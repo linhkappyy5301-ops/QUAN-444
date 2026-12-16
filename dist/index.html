@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="theme-color" content="#100c16"><title>QUÁ TẢI: QUẬN 444</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="living.css"><link rel="stylesheet" href="district25.css"></head><body>
+<audio id="music" preload="metadata" loop src="assets/hem-444-midnight.mp3"></audio><main id="app">
+<div id="viewport"><canvas id="game" width="960" height="540" aria-label="Quận 444 · bản đồ 2.5D"></canvas><div class="crt"></div>
+<header id="hud" class="hidden">
+ <div id="party"></div>
+ <div id="bossbar" class="hidden"><div><span class="eye">◈</span> MỒM CỐNG</div><small id="bossphase">Dị thể cống ngầm B3</small><div class="bar boss"><i id="bossfill"></i></div></div>
+ <div class="mission"><div class="zone"><span id="zone">CHUNG CƯ KHU A</span><button id="pause" aria-label="Tạm dừng">❚❚</button></div><canvas id="minimap" width="150" height="96" aria-label="Sơ đồ khu vực"></canvas><div id="goal">Tìm 5 tinh thể</div><div id="ldContractStatus"></div><div id="sampleCount">TIÊU BẢN 0/3</div></div>
+</header>
+<div id="notice" role="status"></div>
+<div id="ldEffects" class="hidden"></div><div id="ldRadio" class="hidden" role="status"></div><aside id="prompt" class="hidden"></aside>
+<div id="gamebar" class="hidden"><div class="inventory"><div><span class="gem red">◆</span><span id="blood">0</span></div><div><span class="gem green">◆</span><span id="iron">0</span></div><div><span class="gem purple">✦</span><span id="crystals">0/5</span></div><button id="archive" title="Hồ sơ tiêu bản">▤ <span id="samples">0</span></button></div><div id="overload"><div class="over-label"><span>TIẾN HÓA</span><span id="chargeText">0%</span></div><div class="bar power"><i id="charge"></i></div><button id="transform" class="over-btn" disabled>Q • QUÁ TẢI</button></div><div class="quick"><button id="mute" aria-label="Âm thanh">◖))</button><button id="scan" aria-label="Quét tiêu bản">▣</button></div></div>
+</div>
+<div id="supportDock" class="hidden" aria-label="Gọi hỗ trợ"></div>
+<div id="touch" class="hidden"><div class="movement"><div id="joystick" aria-label="Joystick di chuyển tám hướng"><div class="joyRing"></div><div id="joyKnob"></div></div><button id="left" class="hidden" aria-label="Đi trái">◀</button><button id="right" class="hidden" aria-label="Đi phải">▶</button></div><div class="touchmid"><button id="tscan" aria-label="Quét tiêu bản">▣<small>QUÉT</small></button><button id="tult" aria-label="Tiến hóa">◈<small>TIẾN HÓA</small></button></div><div class="actions"><button id="dash" aria-label="Lướt">»<small>LƯỚT</small></button><button id="jump" aria-label="Nhảy">↑<small>NHẢY</small></button><button id="attack" aria-label="Tấn công">✦<small>ĐÁNH</small></button></div></div>
+<div id="keyboard" class="hidden">W A S D / PHÍM MŨI TÊN <b>di chuyển 8 hướng</b>　 SPACE <b>nhảy</b>　 J <b>đánh</b>　 K <b>lướt</b>　 E <b>quét / tương tác</b>　 1 / 2 <b>hỗ trợ</b>　 Q <b>tiến hóa</b></div>
+<section id="overlay">
+ <div id="titleScreen" class="livingTitle">
+  <div class="ldTitleTop"><span>QUÁ TẢI TẠI TÔN ĐẢN</span><span id="menuProfile"></span></div>
+  <div class="ldMenuLayout"><div class="ldMenuHero"><img class="ldLogo" src="assets/graffiti-title.webp" alt="QUẬN 444"><p>Một quận không có trên bản đồ Sài Gòn.</p><div class="ldMenuButtons"><button class="primary" id="start">BẮT ĐẦU CHƠI</button><button class="secondary" id="headquarters">TRỤ SỞ</button><button class="secondary" id="how">CÁCH CHƠI</button></div></div>
+   <div class="ldCast"><div class="ldCastTitle">ĐỘI THÁM HIỂM</div><div class="ldCastSprites"><div><img src="assets/human-idle.png" alt=""><b>LÊ DUY</b></div><div><img src="assets/dung-new.png" alt=""><b>KHỨA DŨNG</b></div><div><img src="assets/linh-new.png" alt=""><b>PHƯƠNG LINH</b></div></div><div class="ldCastBottom">CHỌN MAIN · HAI HỖ TRỢ</div></div>
+  </div><div class="ldTitleFooter"><div><span>ALPHA 4.0</span> <b>HẺM MÁY · 2.5D</b></div><div><button id="menuAudio">♪ CHẠM ĐỂ BẬT NHẠC</button></div></div>
+ </div>
+ <div id="dialog" class="hidden" role="dialog" aria-modal="true"></div>
+</section>
+</main><script src="living.js"></script><script src="game.js"></script><script src="contracts25.js"></script><script src="district25.js"></script></body></html>

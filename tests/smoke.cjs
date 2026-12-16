@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const store=new Map(),els=new Map();let noop=()=>{};
+const ctx=new Proxy({createRadialGradient:()=>({addColorStop:noop})},{get:(t,k)=>t[k]||noop,set:(t,k,v)=>(t[k]=v,true)});
+function el(id){if(!els.has(id))els.set(id,{id,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},getContext:()=>ctx,addEventListener:noop,getAttribute:()=>'',querySelector:()=>el('sub'),play:()=>Promise.resolve(),pause:noop,src:'',textContent:'',innerHTML:'',getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})});return els.get(id)}
+const c=vm.createContext({console,document:{getElementById:el,querySelectorAll:()=>[],addEventListener:noop,createElement:()=>el('temp')},window:{addEventListener:noop},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},Image:class{},requestAnimationFrame:noop,confirm:()=>true,Math,Date,setTimeout:noop,clearTimeout:noop,assert});
+for(const p of ['living','game','contracts25','district25'])vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
+vm.runInContext(`
+for(let zone=0;zone<2;zone++){
+ initBuildings(zone);
+ let visited=new Set(),queue=[[420,380]];visited.add('420,380');
+ for(let i=0;i<queue.length;i++){let [x,y]=queue[i];for(let [dx,dy] of [[20,0],[-20,0],[0,20],[0,-20]]){let a=x+dx,b=y+dy,key=a+','+b;if(clearAt(a,b,16)&&!visited.has(key)){visited.add(key);queue.push([a,b])}}}
+ let pts=[...C_POS,...S_POS,...E_POS,...SHOP_POS,[EXIT.x,EXIT.y]];
+ for(let [x,y] of pts){assert(clearAt(x,y,15),'blocked '+x+','+y);assert(queue.some(([a,b])=>Math.hypot(a-x,b-y)<29),'unreachable '+x+','+y)}
+ console.log('Map '+zone+': '+visited.size+' connected cells; '+pts.length+' objectives and shops reachable');
+}
+for(let i=0;i<200;i++){for(let rank of ['A','S']){let c=ldMake(rank,i);assert(c.rank===rank&&c.c<=6&&c.s<=4&&c.k<=14);assert(ldNPC(c.npc));assert(c.zone===0||c.zone===1)}}
+ldContract=ldMake('A');ldAccepted=true;reset(ldContract.zone);ldPlaceLocations();mode='play';let ox=player.x,oy=player.y;keys={d:true};update(.035);assert(player.x>ox&&player.y>oy);keys={};let target=enemies[0];target.x=player.x+40;target.y=player.y;let hp=target.hp;attack();assert(target.hp<hp);support(1);assert(buffs.length===1);support(2);assert(shield>0&&target.frozen>0);ldFireEvent();draw(1);
+let xu=LD.coins,done=LD.completed,npc=ldContract.npc,trust=ldTrust(npc);found=ldContract.c;archive=Array.from({length:ldContract.s},(_,k)=>({name:'TEST'+k,type:'TEST',desc:'test'}));kills=ldContract.k;if(boss)boss.dead=true;assert(ldReady());ldComplete(true);assert(LD.coins>xu&&LD.completed===done+1&&ldTrust(npc)===trust+1);let saved=ldRead(JSON.parse(localStorage.getItem('qt444-living-v1')));assert(saved.trust[npc]===trust+1&&saved.completed===done+1);let cash=LD.coins;ldComplete(true);assert(LD.coins===cash);
+console.log('400 generated contracts checked, movement, hits, support, drawing, rewards, duplicate reward protection and save checked');
+`,c);
