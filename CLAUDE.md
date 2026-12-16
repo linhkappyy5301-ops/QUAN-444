@@ -1,5 +1,9 @@
 # QUẬN 444 — ALPHA 4.0: HẺM MÁY | Handoff for Claude Code and other coding agents
 
+## Cập nhật 5.7.1
+Tủ skin của Duy tại Trụ sở. Đọc [ALPHA-5.7.1-SKINS.md](docs/ALPHA-5.7.1-SKINS.md) trước khi chỉnh ảnh. Giữ hệ thống cặp trang phục và động lực biến hình gốc.
+
+
 ## Current checkpoint · Alpha 5.7
 
 Read [Xuân Về 5.7](docs/ALPHA-5.7-XUAN-VE.md) before using older notes. The menu slideshow was retired by Duy. Preserve Phố Khối, the Xuân Về room and game progress. The production reference is Duy’s private QUAN_444_AI_HANDOFF_PACK.zip, sections 00 through 04. Consult it for continuity when available. Keep game proposals separate from approved world facts and leave open questions unresolved. Use the approved art for each form. Keep Khứa Dũng at approximately 1.60 m, Phương Linh at 1.65 m and Duy at 1.72 m. Use ice blue for Linh and earthy ochre for Dũng. Never commit the private handoff.

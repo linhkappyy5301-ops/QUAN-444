@@ -126,6 +126,12 @@
      }
      b.insertAdjacentHTML('afterbegin',ink(item?.[2]||'tape'));
    }
+   if(globalThis.Q444Skins?.open){
+     const b=document.createElement('button');b.id='hqSkin';b.type='button';
+     b.innerHTML=ink('adjust')+'<b>SKIN</b><span>Trang phục Duy</span>';
+     b.onclick=()=>Q444Skins.open();stations.append(b);
+     Q444Skins.refresh();
+   }
    stations.append(by('hqHome'));
  }
 
@@ -176,7 +182,7 @@
    const h=panel.querySelector('h2');if(!h||h===rendered)return;
    rendered=h; h.id='panelTitle57';panel.setAttribute('aria-labelledby',h.id);
    panel.scrollTop=0;
-   if(panel.classList.contains('selection'))squad();
+   if(panel.classList.contains('selection')){squad();globalThis.Q444Skins?.refresh?.()}
    const stations=panel.querySelector('.ldHQOptions');
    if(stations)headquarters(stations,h);
    if(panel.classList.contains('ldBoard'))board();

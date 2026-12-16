@@ -13,7 +13,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','interface57'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','interface57'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 assert(html.includes('href="bai444.css"'),'bai444.css linked');
@@ -38,6 +38,33 @@ for(const [i,a] of atlases57.entries()){
  a.run.complete=oldReady;
 }
 ctx.drawImage=drawImageBefore;
+// 5.7.1 Cosmetic pairs: every source rectangle fits a single atlas, four human run steps,
+// all monster actions, saved selection, and a renderer that never mutates gameplay.
+assert.equal(Q444Skins.current,'original');
+assert(!Q444Skins.set('invalid'));
+for(const [id,forms] of Object.entries(Q444_SKIN_DATA)){
+ assert(Q444Skins.set(id));assert.equal(localStorage.getItem('q444-skin-v1'),id);
+ for(const [form,rects] of Object.entries(forms)){
+  assert.equal(rects.length,form==='human'?9:4);
+  assert(fs.existsSync('dist/assets/skins/'+id+'-'+form+'.webp'));
+  const columns=form==='human'?3:2,cell=840/columns;
+  rects.forEach(([x,y,w,h],i)=>{
+   assert(w>0&&h>0&&x>=i%columns*cell&&x+w<=(i%columns+1)*cell&&y>=Math.floor(i/columns)*cell&&y+h<=(Math.floor(i/columns)+1)*cell);
+  });
+ }
+ assert.equal(new Set([0,.25,.5,.75].map(t=>Q444Skins.frame(false,'run',t))).size,4);
+ assert.equal(new Set(['idle','run','attack','jump'].map(m=>Q444Skins.frame(true,m,0))).size,4);
+ const actor={x:0,y:0,face:-1,attack:0,ground:true},before=JSON.stringify(actor);
+ Image.prototype.complete=true;
+ const sources=[];
+ ctx.drawImage=im=>sources.push(im.src);
+ actor57(0,actor,0,[30,40],'human-idle',75,false,1,true);
+ actor57(0,actor,1,[30,40],'duy-idle',84,false,1,true);
+ assert.equal(JSON.stringify(actor),before);
+ assert.deepStrictEqual(sources,['assets/skins/'+id+'-human.webp','assets/skins/'+id+'-quai.webp']);
+ ctx.drawImage=drawImageBefore;delete Image.prototype.complete;
+}
+Q444Skins.set('original');
 assert(!fs.readFileSync('dist/alpha53.js','utf8').includes('setInterval('),'no active gallery timer');
 
 
