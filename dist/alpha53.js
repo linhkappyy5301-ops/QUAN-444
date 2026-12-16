@@ -1,23 +1,10 @@
-// QUẬN 444 — Alpha 5.3: chỗ gắn tài nguyên mới do ChatGPT sản xuất (Claude chỉ lắp và tối ưu, không vẽ thay).
-// 1) MENU (5.5): slide CHUYỆN KỲ DỊ QUẬN 444 (ảnh nền + dị thể + chuyện), xem phần 1 bên dưới. (5.3: bỏ ba nhân vật trình diễn, (màn chọn Lê Duy / Khứa Dũng / Phương Linh vẫn giữ nguyên).
-//    · Có file assets/menu/dithe.json  -> dùng key art của ChatGPT (ảnh nền toàn khung, chuyển mờ chậm).
-//    · Chưa có -> dùng sprite dị thể gốc đang có trong game (Kim Tuyến, Vồ Mái Tôn, Mai Sắt, Sứa Nhiễu, Bào Tử B3, Mồm Cống).
-// 2) THẺ BÀI: assets/the/danh-sach.json khai báo artwork + khung mới cho từng thẻ (q444-next.js đọc Q4THE khi vẽ thẻ).
-//    Luật đấu, chỉ số, độ hiếm, hiệu ứng KHÔNG đổi.
-// Nạp CUỐI CÙNG. Không đụng save qt444-living-v1.
+// 5.7 · Archive the draft story data and keep card artwork support. No menu slideshow.
 (function(){
 'use strict';
 const W=typeof window!=='undefined'?window:globalThis;
 const G=globalThis;
-const $=id=>{try{return document.getElementById(id)}catch(e){return null}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const reduce=(()=>{try{return W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
 const canFetch=typeof fetch==='function'&&!(W.location&&W.location.protocol==='file:');
 
-// ---------- 1. Menu: slide CHUYỆN KỲ DỊ QUẬN 444 (Alpha 5.5) ----------
-// Mỗi slide = 1 ảnh nền (phủ cả menu, mờ tối) + cùng ảnh đó trong khung bên phải + dị thể liên quan + vài dòng chuyện.
-// Chuyện là BẢN NHÁP (chờ Duy duyệt). Ảnh tạm: ảnh có sẵn trong game + ảnh chụp từ chính game (assets/menu/chuyen/game-*.webp).
-// ChatGPT vẽ ảnh riêng -> bỏ vào dist/assets/menu/chuyen/ và khai báo trong assets/menu/chuyen.json (theo id), không cần sửa code.
 const STORIES=[
  {id:'4g44',tieude:'4 GIỜ 44',noi:'Hẻm Tôn Đản',bg:'assets/story/hem-dem.webp',quai:null,
   chuyen:'Bản đồ trên điện thoại tự mọc thêm một con hẻm lúc 4 giờ 44 sáng. Người đi vào kể rằng đèn đường ở đó tắt dần, từng ngọn một, như đang đếm ngược.'},
@@ -36,33 +23,14 @@ const STORIES=[
  {id:'ao-mua',tieude:'CỐNG THOÁT SỐ 4',noi:'Cống thoát nước',bg:'assets/sewer.webp',quai:'assets/saigon444/monsters/ma-ao-mua.webp',
   chuyen:'Trong cống thoát số 4 có một chiếc áo mưa đứng chờ ai đó. Bên trong không có người, nhưng áo lúc nào cũng ướt sũng.'}
 ];
-const M={list:STORIES.map(x=>({...x})),art:false,i:0,t:null,slots:[],bgs:[],dwell:reduce?14000:9000};
+const M={list:STORIES.map(x=>({...x})),art:false};
 const okFile=f=>typeof f==='string'&&/^[\w.\-\/]+\.(webp|png|jpg|jpeg|avif)$/i.test(f)&&!f.includes('..')&&!f.startsWith('/');
-function build(){const box=$('mnDiThe');if(!box||!box.appendChild)return false;
- box.innerHTML='';box.classList.add('mnStory');
- const pic=[0,1].map(()=>{const im=document.createElement('img');im.className='mnPic';im.alt='';im.decoding='async';im.setAttribute('aria-hidden','true');box.appendChild(im);return im});
- const mon=[0,1].map(()=>{const im=document.createElement('img');im.className='mnSlide';im.alt='';im.decoding='async';im.setAttribute('aria-hidden','true');box.appendChild(im);return im});
- M.slots=mon;M.pics=pic;
- // ảnh nền phủ cả menu
- const ov=$('overlay');if(ov&&!$('mnBg')){const bg=document.createElement('div');bg.id='mnBg';bg.setAttribute('aria-hidden','true');M.bgs=[0,1].map(()=>{const im=document.createElement('img');im.alt='';im.decoding='async';bg.appendChild(im);return im});ov.insertBefore(bg,ov.firstChild)}
- else if($('mnBg'))M.bgs=[...$('mnBg').querySelectorAll('img')];
- const nx=$('mnNext');if(nx&&!nx._a53){nx._a53=1;nx.addEventListener('click',e=>{e.stopPropagation();show(M.i+1);restart()})}
- show(0,true);return true}
-function swap(list,i,src){if(!list||!list.length)return;const a=list[i%2],b=list[(i+1)%2];if(src){a.src=src;a.classList.add('on')}else a.classList.remove('on');b.classList.remove('on')}
-function show(i,first){const box=$('mnDiThe');if(!box||!M.slots.length)return;const n=M.list.length;M.i=((i%n)+n)%n;const d=M.list[M.i];
- swap(M.pics,M.i,d.bg);swap(M.slots,M.i,d.quai);swap(M.bgs,M.i,d.bg);
- const cap=$('mnCap');if(cap)cap.innerHTML='<b>'+esc(d.tieude||'')+'</b><small>CHUYỆN '+(M.i+1)+'/'+n+(d.noi?' · '+esc(d.noi):'')+(d.duyet?'':' · BẢN NHÁP')+'</small>'+(d.chuyen?'<p>'+esc(d.chuyen)+'</p>':'');
- const dots=$('mnDots');if(dots)dots.innerHTML=M.list.map((_,k)=>'<i class="'+(k===M.i?'on':'')+'"></i>').join('');
- try{const nx=M.list[(M.i+1)%n];for(const s of [nx.bg,nx.quai])if(s){const pre=new Image();pre.src=s}}catch(e){}}
-function tick(){try{const ts=$('titleScreen');const vis=ts&&!ts.classList.contains('hidden')&&!(document.hidden);if(vis&&M.list.length>1)show(M.i+1)}catch(e){}}
-function restart(){clearInterval(M.t);if(typeof setInterval==='function')M.t=setInterval(tick,M.dwell)}
-function start(){if(!build())return;restart()}
 // assets/menu/chuyen.json: {"chuyen":[{"id":"hem-khoi","anh":"chuyen/hem-khoi.webp","quai":"...","tieude":"...","chuyen":"...","duyet":true}]}
-function useStories(j){try{const arr=j&&Array.isArray(j.chuyen)?j.chuyen:[];let changed=false;
+function useStories(j){try{const arr=j&&Array.isArray(j.chuyen)?j.chuyen:[];
  for(const x of arr){if(!x||typeof x.id!=='string')continue;let d=M.list.find(s=>s.id===x.id);const fresh=!d;if(fresh){if(!x.tieude||!x.chuyen||!okFile(x.anh))continue;d={id:x.id};M.list.push(d)}
   if(okFile(x.anh))d.bg='assets/menu/'+x.anh;if(okFile(x.quai))d.quai='assets/'+x.quai;
-  for(const k of ['tieude','chuyen','noi'])if(typeof x[k]==='string'&&x[k].length<400)d[k]=x[k];if(x.duyet===true)d.duyet=true;changed=true}
- if(changed&&M.slots.length)show(M.i)}catch(e){}}
+  for(const k of ['tieude','chuyen','noi'])if(typeof x[k]==='string'&&x[k].length<400)d[k]=x[k];if(x.duyet===true)d.duyet=true;}
+}catch(e){}}
 // assets/menu/dithe.json (5.3): key art dị thể -> thêm thành slide (không có chuyện kèm)
 function useManifest(j){try{const list=(j&&Array.isArray(j.anh)?j.anh:[]).filter(x=>x&&okFile(x.file));
  for(const x of list)M.list.push({id:'dithe-'+x.file,tieude:x.ten||'DỊ THỂ',noi:x.noi||'',bg:'assets/menu/'+x.file,quai:null,chuyen:x.ma?'Hồ sơ '+x.ma+'.':''});
@@ -75,11 +43,8 @@ function useCards(j){try{if(!j||typeof j!=='object')return;const ok=f=>typeof f=
  for(const [id,v] of Object.entries(j.the||{}))if(v&&ok(v.art))out.the[id]={art:v.art,khung:out.khung[v.khung]?v.khung:null,focus:typeof v.focus==='string'&&/^[\d.% ]+$/.test(v.focus)?v.focus:''};
  G.Q4THE=out}catch(e){}}
 
-try{start()}catch(e){}
 if(canFetch){
- fetch('assets/menu/chuyen.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(useStories).catch(()=>{});
- fetch('assets/menu/dithe.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(useManifest).catch(()=>{});
  fetch('assets/the/danh-sach.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(useCards).catch(()=>{});
 }
-G.Q4A53={menu:M,useManifest,useStories,useCards,show,STORIES};
+G.Q4A53={menu:M,useManifest,useStories,useCards,STORIES};
 })();

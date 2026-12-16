@@ -1,0 +1,227 @@
+/* Quận 444 · 5.7. Keep the renderer, saves, mission hooks and original handlers intact. */
+(() => {
+ 'use strict';
+ if (typeof MutationObserver === 'undefined' || !document.body) return;
+ const by = id => document.getElementById(id);
+ const title=by('titleScreen'), panel=by('dialog'), nav=by('nav57');
+ if (!title || !panel || !nav) return;
+ const paths = {
+   cards:'M8 6h12v15H8z M5 17l-3-13 12-2 M14 10l3 4-3 4-3-4z',
+   bag:'M4 8h16v13H4z M9 8V4h6v4 M4 13h16 M9 12v3m6-3v3',
+   tape:'M2 5h20v14H2z M5 19l2-4h10l2 4 M8 8a2 2 0 1 0 0 4 2 2 0 1 0 0-4 M16 8a2 2 0 1 0 0 4 2 2 0 1 0 0-4 M8 12h8',
+   full:'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6',
+   map:'M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3z M8 2v17 M16 5v17',
+   home:'M2 11L12 3l10 8 M5 9v12h5v-7h4v7h5V9 M16 6V4h3v5',
+   book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15 M5 9l4 1 M5 13l4 1',
+   adjust:'M2 6h4m4 0h12M2 12h12m4 0h4M2 18h6m4 0h10 M6 4h4v4H6z M14 10h4v4h-4z M8 16h4v4H8z',
+   prev:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', pause:'M9 6v12M15 6v12', play:'M7 5l11 7-11 7z',
+   check:'M4 12l5 5L20 6', fork:'M3 3v5q0 2 3 2t3-2V3M6 3v18M20 3q-6 2-6 11h6V3v18'
+ };
+ const ink = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+ title.querySelectorAll('[data-ink]').forEach(el=>el.insertAdjacentHTML('afterbegin',ink(el.dataset.ink)));
+ const full=by('full57');
+ if(!document.fullscreenEnabled) full.remove();
+ else {
+   full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.remove()}};
+   document.addEventListener('fullscreenchange',()=>{full.title=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';full.setAttribute('aria-label',full.title)});
+ }
+ const restArt=['assets/human-idle.png','assets/motion/dung-idle.webp','assets/motion/linh-idle.webp'];
+ const entries=Array.from(nav.children);
+ const mark=el=>entries.forEach(b=>b.classList.toggle('hot57',b===el));
+ entries.forEach(el=>{el.addEventListener('pointerenter',()=>mark(el));el.addEventListener('focus',()=>mark(el))});
+ const storageKey='q444-interface-57';
+ const options=[
+   ['large','Chữ lớn','Tăng cỡ chữ trong menu, hồ sơ và mục tiêu.'],
+   ['contrast','Tương phản cao','Làm tối nền chữ và tăng độ rõ của đường viền.'],
+   ['compact','HUD gọn','Ẩn gợi ý phím và thu gọn thanh đồng đội.'],
+   ['still','Giảm chuyển động','Giảm rung khi giao chiến và tắt chuyển động trang trí.']
+ ];
+ const prefs={still:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
+ try {const p=JSON.parse(localStorage.getItem(storageKey)); for(const [key] of options)if(typeof p?.[key]==='boolean')prefs[key]=p[key]} catch{}
+ const sheet=document.createElement('dialog');
+ sheet.id='settings57';sheet.setAttribute('aria-labelledby','settingsHeader');
+ sheet.innerHTML='<form method="dialog"><header>QUẬN 444　/　GIAO DIỆN</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+
+   options.map(([key,name,description])=>'<label><span><b>'+name+'</b><small>'+description+'</small></span><input type="checkbox" role="switch" id="toggle-'+key+'"></label>').join('')+
+   '<button>XONG</button></form>';
+ document.body.append(sheet);
+ function apply() {
+   for(const [key] of options) document.body.classList.toggle('ui57-'+key,!!prefs[key]);
+   if(window.Q4J) window.Q4J.state.reduce=prefs.still;
+ }
+ for(const [key] of options){
+   const toggle=by('toggle-'+key);toggle.checked=!!prefs[key];
+   toggle.onchange=()=>{
+     prefs[key]=toggle.checked;apply();
+     try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
+   };
+ }
+ apply();
+ by('prefs57').onclick=()=>sheet.showModal();
+ function selectFeedback(){
+   panel.querySelectorAll('.heroCard').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('chosen'))));
+ }
+ // Only reference the current save. Spoken lines are optional flavour, never quest triggers.
+ let lastTrip=null;
+ function campLines(){
+   const n=Number(LD.completed)||0, shots=LD.discovered.length;
+   const tapes=window.Q4S?.state?.seen?.length||0;
+   const intro=[
+     ['Tui mới nghĩ ra một câu rap lúc chạy qua hẻm. Dũng, máy có thu tiếng không?','Đi chuyến này xong là kịp giờ thu. Chắc kịp. Linh ơi, mấy giờ rồi?'],
+     ['Ông Duy muốn lên hình thì đứng yên một chút. Nãy giờ tui chụp được nguyên bộ sưu tập… gáy ông.','Chụp hình cả ba đứa nha. Lần này đặt hẹn giờ, tui cũng muốn có mặt.'],
+     ['Em muốn ghé xem chỗ bán tinh thể. Đợi em đánh dấu đường về đã rồi mình đi.','Đọc kỹ mục tiêu trên sổ lệnh nha. Lấy đủ thứ người ta nhờ rồi hẵng ra cổng.']
+   ];
+   const returnLines=[
+     ['Xong '+n+' hợp đồng rồi. Giờ mà có ai hỏi Quận 444 ở đâu, ông đưa phim đây tôi chỉ.','Chuyến này cho tui đi đầu đi. Dũng canh lúc tui biến hình, đừng quay mỗi cái lưng nữa.'],
+     [shots?'Tụi mình ghi nhận được '+shots+' loại rồi. Vô coi lại hồ sơ với tui không?':'Lần tới thấy dấu vết thì khoan đi tiếp. Đợi tui chụp lại một tấm đã.',tapes?'Có '+tapes+' cuộn băng trong kho rồi. Ông có nghe tiếng gì ở đoạn cuối không?':'Để tui so ảnh cũ coi cái hẻm bữa nay có dài hơn hôm qua không.'],
+     ['Mình còn '+LD.coins+' xu. Để em kiểm lại đồ trước khi đi chuyến nữa.','Anh thấy hai đường cùng tới một chỗ thì chọn đường nào có chỗ rút lui trước nha.']
+   ];
+   const result=n?returnLines:intro;
+   if(lastTrip){
+     const {won,scans}=lastTrip;
+     const banter=won?[
+       'Tối nay diễn lại đoạn cuối cho máy quay nha? Lúc đó tui còn chưa kịp vuốt tóc.',
+       scans?'Chụp được '+scans+' tiêu bản rồi. Tấm cuối hơi rung, tại tui vừa chạy vừa cười.':'Ông chạy một mạch tới cổng. Lần sau chừa tui vài giây lấy góc nha.',
+       'Xong việc rồi. Em giữ lại một phần tiền cho chuyến tới, phần còn lại tụi mình đi ăn.'
+     ]:[
+       'Tui ham đi trước quá. Chuyến sau để người khác dẫn, tui theo sau hỗ trợ.',
+       'Máy vẫn chạy. Để tui tua lại chỗ tụi mình bị kẹt, coi còn đường nào khác.',
+       'Em chưa đi lại ngay đâu. Kiểm tra túi cứu thương rồi mình tính tiếp.'
+     ];
+     result.forEach((set,i)=>set.unshift(banter[i]));
+   }
+   return result;
+ }
+ function headquarters(stations,heading){
+   heading.textContent='TRỤ SỞ XUÂN VỀ';
+   panel.querySelector('.dialogtag').textContent='QUẬN 444　/　ĐỘI THÁM HIỂM';
+   const room=document.createElement('section');room.id='room57';
+   room.setAttribute('aria-label','Trò chuyện cùng đội Xuân Về');
+   const labels=['Lê Duy','Khứa Dũng','Phương Linh'];
+   room.innerHTML='<div class="stage57">'+[1,0,2].map(i=>
+     '<button class="mate57" id="talk57-'+i+'" aria-pressed="false" aria-label="Trò chuyện cùng '+labels[i]+'">'+
+     '<img alt="" src="'+restArt[i]+'"><b>'+labels[i]+'</b></button>').join('')+
+     '</div><div class="comm57"><div aria-live="polite"><strong></strong><p></p></div><button id="more57" aria-label="Câu tiếp theo">'+ink('next')+'</button></div>';
+   stations.before(room);
+   const lines=campLines(), at=[0,0,0];
+   let current=-1;
+   function say(i){
+     if(i===current)at[i]=(at[i]+1)%lines[i].length;
+     current=i;
+     room.querySelectorAll('.mate57').forEach(b=>b.setAttribute('aria-pressed',String(b.id==='talk57-'+i)));
+     room.querySelector('strong').textContent=labels[i];
+     room.querySelector('p').textContent=lines[i][at[i]];
+   }
+   labels.forEach((_,i)=>by('talk57-'+i).onclick=()=>say(i));
+   by('more57').onclick=()=>say(current);
+   say(lastTrip?.leader??(LD.completed%3));
+   const names={
+     hqMissions:['Sổ lệnh','Chọn đội hình','map'],hqBag:['Kho đồ',LD.equipment.length+' trang bị','bag'],
+     hqUpgrade:['Xưởng Sắt','Nâng cấp','adjust'],hqCards:['Bàn bài',LD.cards.length+' lá bài','cards'],
+     hqFriends:['Khu phố','Quan hệ','book'],hqHome:['Ra ngoài','Về menu','home']
+   };
+   for(const b of stations.querySelectorAll('button')){
+     const item=names[b.id];
+     if(item){
+       b.querySelector('b').textContent=item[0];b.querySelector('span').textContent=item[1];
+     }
+     b.insertAdjacentHTML('afterbegin',ink(item?.[2]||'tape'));
+   }
+   stations.append(by('hqHome'));
+ }
+
+ function squad(){
+   panel.querySelectorAll('.heroCard').forEach((card,i)=>{
+     const c=chars[i];
+     const portrait=card.querySelector('.heroArt img');
+     portrait.alt='';portrait.src=restArt[i];
+     card.querySelector('.height').textContent=c.role;
+     const lv=Number(LD.upgrades[i])||0;
+     card.querySelector('.heroHP').textContent=(c.hp+7*lv)+' HP　/　'+(c.atk+2*lv)+' CÔNG　/　'+c.speed+' TỐC ĐỘ';
+     card.insertAdjacentHTML('afterbegin','<span class="num57">0'+(i+1)+'</span><span class="check57">'+ink('check')+'</span>');
+     card.addEventListener('click',selectFeedback);
+   });
+   selectFeedback();
+   by('enterHero').insertAdjacentHTML('beforeend',ink('next'));
+ }
+ function board(){
+   const grid=panel.querySelector('.ldContractGrid');
+   if(!grid)return;
+   const filters=panel.querySelector('.hdFilters'), order=by('demOrder'), note=panel.querySelector('.hdNote');
+   if(note){
+     const ranks=note.querySelectorAll('b');
+     if(ranks.length===2) note.textContent='Hạng đội '+ranks[0].textContent+'　·　Nhận hợp đồng đến hạng '+ranks[1].textContent;
+   }
+   if(order){
+     order.innerHTML=ink('fork')+'<strong>HỘP CƠM THỨ TƯ</strong><span>3 khu vực</span>'+ink('next');
+     (note||filters||grid).before(order);
+   }
+   const music=panel.querySelector('.b4disc');
+   if(music){
+     const more=document.createElement('details');more.className='music57';
+     more.innerHTML='<summary>ĐĨA 444　·　NHIỆM VỤ NHẠC</summary>';
+     music.before(more);more.append(music);
+   }
+   const leader=panel.querySelector('.ldSquad b');
+   if(leader)leader.textContent=leader.textContent.replace('MAIN:','DẪN ĐỘI ·');
+   if(by('ldSwap'))by('ldSwap').textContent='ĐỔI ĐỘI TRƯỞNG';
+   grid.querySelectorAll('.ldContract').forEach((card,i)=>{
+     const c=ldOffers[i];
+     const art=c.a5==='tut'?'menu/chuyen/game-hemkhoi':(['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem');
+     card.style.setProperty('--photo','url("assets/'+art+'.webp")');
+   });
+ }
+ // Only observe replacement of a native panel, never the animation loop or child HUD values.
+ let rendered=null;
+ function decorate(){
+   const h=panel.querySelector('h2');if(!h||h===rendered)return;
+   rendered=h; h.id='panelTitle57';panel.setAttribute('aria-labelledby',h.id);
+   panel.scrollTop=0;
+   if(panel.classList.contains('selection'))squad();
+   const stations=panel.querySelector('.ldHQOptions');
+   if(stations)headquarters(stations,h);
+   if(panel.classList.contains('ldBoard'))board();
+   if(mode==='end'&&ldContract){
+     lastTrip={leader:active,won:!!ldRewarded,scans:archive.length};
+     const back=by('db0');
+     if(back&&back.textContent.includes('TRỤ SỞ'))back.textContent='VỀ TRỤ SỞ XUÂN VỀ';
+   }
+   if(mode==='pause'){
+     const b=document.createElement('button');b.className='secondary';b.textContent='CÀI ĐẶT';b.onclick=()=>sheet.showModal();
+     (by('db0')||h).before(b);
+   }
+   if(!panel.classList.contains('hidden')){
+     h.tabIndex=-1;h.focus({preventScroll:true});
+   }
+ }
+ new MutationObserver(decorate).observe(panel,{childList:true});
+ decorate();
+ document.addEventListener('keydown',e=>{
+   if(sheet.open){
+     e.stopImmediatePropagation();
+     return;
+   }
+   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||by('overlay').classList.contains('hidden'))return;
+   const k=e.key, active=document.activeElement;
+   const onTitle=!title.classList.contains('hidden');
+   const step=['ArrowRight','ArrowDown'].includes(k)?1:['ArrowLeft','ArrowUp'].includes(k)?-1:0;
+   let target=null, focus=false;
+   if(mode==='hq'&&by('room57')&&k==='Escape')target=by('hqHome');
+   if(mode==='board'&&k==='Escape')target=by('ldSwap');
+   if(onTitle && mode==='menu'){
+     const i=entries.findIndex(b=>b.classList.contains('hot57'));
+     if(step){target=entries[(i+step+entries.length)%entries.length];focus=true}
+     else if(k==='Enter'&&active?.tagName!=='BUTTON')target=entries[Math.max(0,i)];
+   }else if(mode==='select'&&panel.classList.contains('selection')){
+     if(k==='Escape')target=by('backSelect');
+     if(k==='Enter'&&(active===rendered||active?.matches('.heroCard.chosen')))target=by('enterHero');
+     if(step||/^[1-3]$/.test(k)){
+       target=by('pick'+(step?(chosen+step+3)%3:Number(k)-1));focus=true;
+     }
+   }
+   if(!target)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(e.repeat&&!step)return;
+   if(focus)target.focus();
+   if(!onTitle||!focus)target.click();
+ },true);
+})();

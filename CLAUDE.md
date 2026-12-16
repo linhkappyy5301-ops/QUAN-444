@@ -1,5 +1,9 @@
 # QUẬN 444 — ALPHA 4.0: HẺM MÁY | Handoff for Claude Code and other coding agents
 
+## Current checkpoint · Alpha 5.7
+
+Read [Xuân Về 5.7](docs/ALPHA-5.7-XUAN-VE.md) before using older notes. The menu slideshow was retired by Duy. Preserve Phố Khối, the Xuân Về room and game progress. The production reference is Duy’s private QUAN_444_AI_HANDOFF_PACK.zip, sections 00 through 04. Consult it for continuity when available. Keep game proposals separate from approved world facts and leave open questions unresolved. Use the approved art for each form. Keep Khứa Dũng at approximately 1.60 m, Phương Linh at 1.65 m and Duy at 1.72 m. Use ice blue for Linh and earthy ochre for Dũng. Never commit the private handoff.
+
 ## Priority
 Continue the EXISTING original game in this repository. Do not rebuild from scratch, substitute placeholder UI, change approved character designs or silently remove existing gameplay. Read this file, README.md, dist/index.html, dist/game.js, dist/living.js, dist/contracts25.js, dist/district25.js and relevant CSS/assets first. The historical Alpha 3.0 specification is in docs/ALPHA-3.0-historical-spec.md; **Alpha 4.0 decisions below supersede all conflicting older instructions.** Preserve unchanged requirements. User is Duy, artist QUÁI! lêDUY, owner of the fictional universe. Respond naturally in Vietnamese if asked.
 
@@ -20,7 +24,7 @@ This is a standalone static browser game in native HTML/CSS/JS and Canvas 2D, wi
 
 ## Character continuity (approved core direction)
 - Lê Duy (1.72m, tallest): human form glasses, dark hair, olive tactical jacket, dark hoodie, burnt orange scarf, cargo pants, boots. Monster: organic black-gray spiked wolf-like head with green visor plates NOT eyes; red actual eye glint, anglerfish-like forward-curved lure correctly attached to forehead, teeth, orange scarf, segmented gunmetal armor with red accents, left shoulder machine/tubes, cargo/boots. Starts HUMAN, becomes monster only after combat hits and full evolution charge. Keep lure anchored/directional and silhouette consistent. Blood/iron, close melee.
-- Lâm Chí Dũng (Khứa Dũng, ~1.67m): photographer, glasses, camera and gear. Evolved Thợ Săn Khung Hình: cybernetic salvaged tech, camera optics, exposed circuit boards, mechanical headset, cables and sensors; maintain human identity. Can repeatedly jump in, flash camera and stack short buff to attack power, speed and evolution; limited to 3 stacks. Ranged camera attacks as MAIN.
+- Khứa Dũng (Anh Dũng, ~1.60m): photographer, glasses, camera and gear. Evolved Thợ Săn Khung Hình: cybernetic salvaged tech, camera optics, exposed circuit boards, mechanical headset, cables and sensors; maintain human identity. Can repeatedly jump in, flash camera and stack short buff to attack power, speed and evolution; limited to 3 stacks. Ranged camera attacks as MAIN.
 - Phương Linh (1.65m): dark hair and glasses, archer. Evolved Tiên Nữ F: lunar/moonstone pastel BLUE/white crystals, airy fairy aesthetic, bow. Signature support **Thạch Anh Trắng**: crystalline white protective shield and immobilization. Ranged crystal arrows as MAIN.
 - Preserve friendship personalities: Duy ambitious/adventurous/discovery; Linh planner/stability/safety; Dũng humorous/friendly/documentary. All three play shared missions; no major canon shifts without approval. Stats, NPC names, new lore and card rules need user approval. Reference art is directional, not authority over established latest user decisions.
 

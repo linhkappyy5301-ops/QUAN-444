@@ -30,6 +30,7 @@ function q4Art(c,cls='q4art'){
  // Alpha 5.3: artwork thẻ mới (ChatGPT) khai báo trong assets/the/danh-sach.json -> globalThis.Q4THE (alpha53.js).
  const nv=(globalThis.Q4THE&&globalThis.Q4THE.the||{})[c.id];
  if(nv)return '<div class="'+cls+' q4newart"><img src="assets/the/'+ESC(nv.art)+'" alt="'+ESC(c.name)+'" loading="lazy"'+(nv.focus?' style="object-position:'+ESC(nv.focus)+'"':'')+'></div>';
+ if(['duy','dung','linh'].includes(c.id))return '<div class="'+cls+' crew57 art57-'+c.id+'" role="img" aria-label="'+ESC(c.name)+'"></div>';
  const crop={m037:'m037',m112:'m112',m127:'m127',m136:'m136',m150:'m150'}[c.art];
  if(crop)return '<div class="'+cls+' q4art-'+crop+'" role="img" aria-label="'+ESC(c.name)+'"></div>';
  const path='assets/'+c.art+(c.art.startsWith('npc-')?'.webp':'.png');

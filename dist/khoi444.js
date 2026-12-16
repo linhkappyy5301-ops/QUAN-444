@@ -26,6 +26,34 @@ const lit=(r,day)=>r<.38?(r<.2?'#f2c278':'#9fe0d4'):'#1c2330';
 
 // ---------- Nhà ống Sài Gòn bằng khối ----------
 // o: {floors, col, shop:'open'|'shutter'|'gate', sign, signCol, awning, balcony, tank, ac, plant, glow}
+// Roof fittings share the native oblique projection and depth order.
+// Never consume layout RNG or put new obstacles into the mission graph.
+function roofPipes(x,y,w,d,h,seed,t){
+ const X=x+8,Y=y+d+2,tip=h+13+(seed%3)*4;
+ if(!inView(X,Y,245))return;
+ const lines=(a,b)=>{
+  q4Line(a,b,'#221813',5);q4Line(a,b,'#99582d',3.5);
+  q4Line([a[0]-.75,a[1],a[2]+.7],[b[0]-.75,b[1],b[2]+.7],'#efbb6b',1);
+ };
+ lines([X,Y,1],[X,Y,h-7]);lines([X,Y,h-7],[X+13,Y,h-7]);lines([X+13,Y,h-7],[X+13,Y,tip]);
+ for(let z=14;z<h-9;z+=27)front(X-3.5,Y+1,z,7,3,'#c48f56','#20170f');
+ q4Prism(X+13,Y,4,tip-2,4,'#8a4926','#d9a05f',8);
+ const dial=pr(X,Y+2,26);
+ ctx.save();
+ ctx.fillStyle='#f6d897';ctx.strokeStyle='#562e1f';ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(dial[0],dial[1],5.3,0,6.29);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(dial[0],dial[1]);ctx.lineTo(dial[0]+2.7,dial[1]-2.1);ctx.strokeStyle='#9c1916';ctx.lineWidth=1.4;ctx.stroke();
+ if(!G.Q4J?.state?.reduce){
+  const outlet=pr(X+13,Y,tip+2);
+  for(let k=0;k<4;k++){
+   const phase=(t*.62+(seed%19)*.12+k*.25)%1;
+   ctx.fillStyle='rgba(226,211,177,'+(.23*(1-phase))+')';
+   ctx.beginPath();ctx.ellipse(outlet[0]+phase*(9+Math.sin(t*2+seed)*4),outlet[1]-phase*24,2+phase*6,2+phase*4,0,0,6.3);ctx.fill();
+  }
+ }
+ ctx.restore();
+}
+
 function house(x,y,w,d,h,o,t){o=o||{};const R=rnd((o.seed||1)+x*7+y*13),Y=y+d,col=o.col||WALL[Math.floor(R()*WALL.length)];
  const F=Math.max(1,o.floors||Math.round(h/40)),fh=h/F,gfh=Math.min(fh,46);
  // bóng đổ xuống nền
@@ -62,6 +90,7 @@ function house(x,y,w,d,h,o,t){o=o||{};const R=rnd((o.seed||1)+x*7+y*13),Y=y+d,co
  if(o.tank!==false&&R()<.75){const tx=x+12+R()*(w-36),ty=y+8+R()*(d-30);box3(tx-2,ty-2,h,14,14,6,'#5a5e64','#3a3e44','#6a6e74');q4Prism(tx+5,ty+5,7,h+6,14,R()<.5?'#c8ccd0':'#3a6aa8','#e0e4e8',10)}
  if(o.ac!==false)for(let k=0;k<1+Math.floor(R()*2);k++)box3(x+w-28-k*20,y+d-16,h,14,9,8,'#b9b5ab','#8a867e','#d4d0c6');
  if(R()<.35){const ax=x+10+R()*(w-20);q4Line([ax,y+10,h],[ax,y+10,h+34],'#9aa1a3',1);q4Line([ax-7,y+10,h+28],[ax+7,y+10,h+28],'#9aa1a3',1)}
+ if(F>1&&w>65&&Math.abs((o.seed||0)+Math.round(x/5))%3!==0)roofPipes(x,y,w,d,h,Math.abs(o.seed||0),Number.isFinite(t)?t:0);
 }
 G.q4House=house;
 

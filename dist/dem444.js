@@ -56,14 +56,6 @@ for(const [i,m] of maps.entries()){
  city.DENS[theme]=[3,0,2][i];
 }
 const art=(m,monster=false)=>'assets/tape/'+(monster?'monsters/':'scenes/')+m.monster+'.webp';
-const gallery=G.Q4A53;
-if(gallery){
- const stories=maps.map((m,i)=>({id:m.id,tieude:m.name,noi:m.boss,bg:art(m),quai:art(m,true),chuyen:['','Ở B3, mặt nước trên trần phản chiếu một thành phố ngược. Có người ở phía đó đang tìm lối ra.','Chiếc đài ở căn nhà số 0 chỉ bắt được một tần số. Sau mỗi bài hát lại có một người quên đường về.'][i]}));
- stories[0].bg='assets/tape/cover.webp';stories[0].quai=null;
- stories[0].chuyen='Dì Sen gói bốn phần cơm cho ba người. Hộp thứ tư ghi địa chỉ một căn nhà đã biến mất từ đêm ngập.';
- // Leave the eight existing stories and the manifest override system intact.
- gallery.menu.list.unshift(...stories);gallery.show(0);
-}
 const board=ldBoard;
 ldBoard=function(){
  const answer=board.apply(this,arguments);
@@ -547,7 +539,7 @@ function companions(add,t){
   add(m.x,m.y,()=>{
    let pose=charPose(m.i,m.walk,true,false,false),h=q444SpriteH(pose),q=pr(m.x,m.y);
    ctx.save();ctx.globalAlpha=opacity;shadow3(m.x,m.y,14);
-   sprite(pose,q[0],q[1]+Math.sin(t*(m.walk?13:3)+m.i)*(m.walk?2:.65),h,m.face,opacity);
+   actor57(m.i,m,t,q,pose,h,m.walk,opacity,false,true);
    ctx.restore();
   });
  }

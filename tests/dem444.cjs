@@ -13,12 +13,34 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','interface57'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 assert(html.includes('href="bai444.css"'),'bai444.css linked');
 for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
 vm.runInContext(`(()=>{
+// 5.7 · Switching art cannot move the collision object, drain energy or change damage.
+assert.deepStrictEqual(chars.map(c=>c.height).join(','),'1m72,1m60,1m65');
+assert(q444SpriteH('human-idle')>q444SpriteH('linh-new')&&q444SpriteH('linh-new')>q444SpriteH('dung-new'));
+const drawImageBefore=ctx.drawImage;
+for(const [i,a] of atlases57.entries()){
+ const o={x:0,y:20,ground:true,face:1,attack:0};
+ const frames=new Set();
+ const oldReady=a.run.complete;
+ a.run.complete=true;
+ ctx.drawImage=(sheet,x,y)=>{if(sheet===a.run)frames.add(x+','+y)};
+ for(let n=0;n<45;n++){
+  o.x=n*2;const before=JSON.stringify(o);
+  actor57(i,o,n/60,[55,70],i?chars[i].normal:'human-run',72,true,1,true);
+  assert.equal(JSON.stringify(o),before,'draw must not change physics');
+ }
+ assert.equal(frames.size,4,'four distinct steps in each cycle');
+ a.run.complete=oldReady;
+}
+ctx.drawImage=drawImageBefore;
+assert(!fs.readFileSync('dist/alpha53.js','utf8').includes('setInterval('),'no active gallery timer');
+
+
 const D=Q4DEM;
 assert.equal(D.maps.length,3);
 for(let run=0;run<6;run++){

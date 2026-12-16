@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1"><meta name="theme-color" content="#100c16"><title>QUÁ TẢI: QUẬN 444</title><meta name="claude:search" content="QUẬN 444 Alpha 5.1 ÂM BẢN + ĐĨA 444, a 2.5D night-city action exploration browser game set in a fictional Saigon district. Players pick a main character, take contracts, explore alleys, scan specimens and fight mutants with touch or keyboard controls. Dark gunmetal, bone and neon-green interface."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="living.css"><link rel="stylesheet" href="district25.css"><link rel="stylesheet" href="ui444.css">
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1515"><title>QUÁ TẢI: QUẬN 444</title><meta name="claude:search" content="QUẬN 444 Alpha 5.7 ÂM BẢN + ĐĨA 444, a 2.5D night-city action exploration browser game set in a fictional Saigon district. Players pick a main character, take contracts, explore alleys, scan specimens and fight mutants with touch or keyboard controls. Night alley, amber and ivory interface."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="living.css"><link rel="stylesheet" href="district25.css"><link rel="stylesheet" href="ui444.css">
 <link rel="stylesheet" href="stages444.css">
 <link rel="stylesheet" href="nhac444.css">
 <link rel="stylesheet" href="q444-next.css">
 <link rel="stylesheet" href="alpha5.css">
-<link rel="stylesheet" href="bai444.css"><link rel="stylesheet" href="alpha53.css"><link rel="stylesheet" href="dem444.css"></head><body>
+<link rel="stylesheet" href="bai444.css"><link rel="stylesheet" href="alpha53.css"><link rel="stylesheet" href="dem444.css"><link rel="stylesheet" href="interface57.css"><link rel="preload" as="image" href="assets/ton-dan.webp"><link rel="icon" type="image/svg+xml" href="assets/mark-444.svg"></head><body>
 <audio id="music" preload="metadata" loop src="assets/hem-444-midnight.mp3"></audio><main id="app">
 <div id="viewport"><canvas id="game" width="960" height="540" aria-label="Quận 444 · bản đồ 2.5D"></canvas><div class="crt"></div>
 <header id="hud" class="hidden">
@@ -19,13 +19,27 @@
 <div id="touch" class="hidden"><div class="movement"><div id="joystick" aria-label="Joystick di chuyển tám hướng"><div class="joyRing"></div><div id="joyKnob"></div></div><button id="left" class="hidden" aria-label="Đi trái">◀</button><button id="right" class="hidden" aria-label="Đi phải">▶</button></div><div class="touchmid"><button id="tscan" aria-label="Quét tiêu bản">▣<small>QUÉT</small></button><button id="tult" aria-label="Tiến hóa">◈<small>TIẾN HÓA</small></button></div><div class="actions"><button id="dash" aria-label="Lướt">»<small>LƯỚT</small></button><button id="jump" aria-label="Nhảy">↑<small>NHẢY</small></button><button id="attack" aria-label="Tấn công">✦<small>ĐÁNH</small></button></div></div>
 <div id="keyboard" class="hidden">W A S D / PHÍM MŨI TÊN <b>di chuyển 8 hướng</b>　 SPACE <b>nhảy</b>　 J <b>đánh</b>　 K <b>lướt</b>　 E <b>quét / tương tác</b>　 1 / 2 <b>hỗ trợ</b>　 Q <b>tiến hóa</b></div>
 <section id="overlay">
- <div id="titleScreen" class="livingTitle">
-  <div class="ldTitleTop"><span>QUÁ TẢI TẠI TÔN ĐẢN</span><span id="menuProfile"></span></div>
-  <div class="ldMenuLayout"><div class="ldMenuHero"><img class="ldLogo" src="assets/graffiti-title.webp" alt="QUẬN 444"><p>Một quận không có trên bản đồ Sài Gòn.</p><div class="ldMenuButtons"><button class="primary" id="start">BẮT ĐẦU CHƠI</button><button class="secondary" id="headquarters">TRỤ SỞ</button><button class="secondary" id="how">CÁCH CHƠI</button></div></div>
-   <div class="ldCast u4Scene"><div class="ldCastTitle">CHUYỆN KỲ DỊ QUẬN 444</div><div class="u4Stage mnStage" aria-label="Những chuyện kỳ dị ở Quận 444, kèm hình"><div class="u4Sky"></div><div class="u4Far"></div><div class="u4Sign"><b>HẺM 444</b><i>CƠM SƯỜN · SỬA XE</i></div><div class="u4Sign2">CẤM VÀO</div><div class="u4Eyes"><i></i><i></i></div><div class="u4Shard"></div><div class="u4Street"></div><div class="mnDiThe" id="mnDiThe" aria-live="off"></div><div class="mnCap" id="mnCap" aria-live="off"></div><canvas class="u4Rain" width="480" height="270"></canvas><div class="u4Fog"></div><div class="u4Scan"></div></div><div class="ldCastBottom mnBottom"><span class="mnDots" id="mnDots" aria-hidden="true"></span><button type="button" class="mnNext" id="mnNext" aria-label="Chuyện kế tiếp">CHUYỆN KẾ ›</button></div></div>
-  </div><div class="ldTitleFooter"><div><span>ALPHA 5.6 · PHỐ KHỐI</span> <b>ÂM BẢN · ĐĨA 444</b></div><div><button id="menuAudio">♪ CHẠM ĐỂ BẬT NHẠC</button></div></div>
+ <div id="titleScreen"><div class="rain57" aria-hidden="true"></div>
+  <header class="t57head">
+   <div class="t57brand"><i data-ink="tape"></i> QUÁ TẢI TẠI TÔN ĐẢN</div>
+   <div class="t57tools"><span id="menuProfile"></span>
+    <button id="menuAudio" type="button">BẬT NHẠC</button>
+    <button id="full57" data-ink="full" aria-label="Toàn màn hình" title="Toàn màn hình"></button>
+   </div>
+  </header>
+  <div class="ldMenuHero">
+   <h1 class="mark57"><span>QUẬN</span><img src="assets/mark-444.svg" alt="444" fetchpriority="high"></h1>
+   <p>Một quận không có trên bản đồ Sài Gòn.</p>
+   <nav aria-label="Menu chính" id="nav57">
+    <button class="hot57" id="start" data-ink="map">THÁM HIỂM</button>
+    <button id="headquarters" data-ink="home">TRỤ SỞ</button>
+    <button id="how" data-ink="book">CÁCH CHƠI</button>
+    <button id="prefs57" data-ink="adjust">CÀI ĐẶT</button>
+   </nav>
+  </div>
+  <footer class="ldTitleFooter"><div><span>ALPHA 5.7</span> <b>PHỐ KHỐI · HỘP CƠM THỨ TƯ</b></div><span><kbd>↑</kbd> <kbd>↓</kbd> Di chuyển　 <kbd>Enter</kbd> Chọn</span></footer>
  </div>
  <div id="dialog" class="hidden" role="dialog" aria-modal="true"></div>
 </section>
 </main><script src="living.js"></script><script src="game.js"></script><script src="contracts25.js"></script><script src="district25.js"></script><script src="stages444.js"></script><script src="ui444.js"></script><script src="q444-rules.js"></script><script src="q444-next.js"></script><script src="q444-frontier.js"></script><script src="hopdong444.js"></script><script src="music444.js"></script><script src="nhac444.js"></script>
-<script src="bai444.js"></script><script src="juice444.js"></script><script src="kyuc444.js"></script><script src="story444.js"></script><script src="alpha53.js"></script><script src="saigon444-data.js"></script><script src="saigon444.js"></script><script src="khoi444.js"></script><script src="dem444-data.js"></script><script src="dem444.js"></script></body></html>
+<script src="bai444.js"></script><script src="juice444.js"></script><script src="kyuc444.js"></script><script src="story444.js"></script><script src="alpha53.js"></script><script src="saigon444-data.js"></script><script src="saigon444.js"></script><script src="khoi444.js"></script><script src="dem444-data.js"></script><script src="dem444.js"></script><script src="interface57.js"></script></body></html>
