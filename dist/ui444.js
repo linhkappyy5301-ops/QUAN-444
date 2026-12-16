@@ -17,8 +17,8 @@ function u4S2W(sx,sy){let b=u4CanvasBox();if(!b)return null;let cx=(sx-b.ox)/b.s
 function u4Steer(dx,dy,mag=1){let det=IX*IX+IY*IY,sx=(IX*dx+IY*dy)/det,sy=(-IY*dx+IX*dy)/det,m=Math.hypot(sx,sy)||1;return {x:sx/m*mag,y:sy/m*mag}}
 
 // ---------- path finding on a 22-unit grid ----------
-function u4Cells(){if(U4.cellsFor===buildings)return U4.cells;let G=U4.G,cols=Math.ceil(IW/G),rows=Math.ceil(IH/G),a=new Uint8Array(cols*rows);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a[r*cols+c]=clearAt(c*G+G/2,r*G+G/2,14)?1:0;U4.cells={a,cols,rows};U4.cellsFor=buildings;return U4.cells}
-function u4LineClear(a,b){let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let j=1;j<=n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,15))return false;return true}
+function u4Cells(){if(U4.cellsFor===buildings)return U4.cells;let G=U4.G,cols=Math.ceil(IW/G),rows=Math.ceil(IH/G),a=new Uint8Array(cols*rows);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a[r*cols+c]=clearAt(c*G+G/2,r*G+G/2,17)?1:0;U4.cells={a,cols,rows};U4.cellsFor=buildings;return U4.cells}
+function u4LineClear(a,b){let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let j=1;j<=n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,17))return false;return true}
 function u4FindPath(from,to){let {a,cols,rows}=u4Cells(),G=U4.G,cell=p=>[Math.max(0,Math.min(cols-1,Math.floor(p.x/G))),Math.max(0,Math.min(rows-1,Math.floor(p.y/G)))];
  let [sc,sr]=cell(from),[tc,tr]=cell(to);if(!a[tr*cols+tc]){let best=null,bd=1e9;for(let r=-4;r<=4;r++)for(let c=-4;c<=4;c++){let cc=tc+c,rr=tr+r;if(cc>=0&&rr>=0&&cc<cols&&rr<rows&&a[rr*cols+cc]&&c*c+r*r<bd){bd=c*c+r*r;best=[cc,rr]}}if(!best)return null;[tc,tr]=best}
  let start=sr*cols+sc,goal=tr*cols+tc,prev=new Int32Array(cols*rows).fill(-1),q=[start];prev[start]=start;
