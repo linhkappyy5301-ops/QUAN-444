@@ -30,3 +30,7 @@ MANIFEST.sha256: per-file checksums (excludes itself).
 - Movement style toggle in pause menu (or key G): Tự do (approved free 8-direction, default) / Theo ô (44-unit tile steps). Stored in localStorage `qt444-ui`, separate from the save.
 - New title font `assets/q444-gaisat.ttf` (Grenze Gotisch OFL + procedural spikes, full Vietnamese; script in `tools/spikefont.py`). Frames in `assets/ui/*.svg` are original.
 - Desktop extras: T toggles tracker, G toggles movement style. Add `?touch=1` to the URL to preview the touch layout on desktop.
+
+## Giao diện v2 (font thống nhất + cảnh menu)
+- Một họ chữ duy nhất: Barlow Condensed (OFL) cho chữ thường/nút/nhãn (`assets/q444-ui-*.ttf`), tiêu đề dùng "Q444 Gai Sắt 2" (Barlow Condensed Black Italic + gai thép, `tools/spikefont.py`). Tên chữ cũ QPunk/QGothic/QBody được trỏ về cùng họ trong `ui444.css`. Không gai trên Ư/Ơ, S, và không gai hướng lên chỗ có dấu.
+- Menu: cảnh "anh em Quận 444 đi khám phá" ghép từ sprite đã duyệt (không vẽ lại nhân vật), chiều cao theo tỉ lệ của PR cân chiều cao (người 75, Dũng 76, Linh 75), mưa canvas, đèn pin, đèn flash máy ảnh, biển neon.

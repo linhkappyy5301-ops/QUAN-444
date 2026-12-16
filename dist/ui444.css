@@ -1,5 +1,5 @@
 /* QUẬN 444 · giao diện "Hẻm Máy": kim loại xám + LCD, đồng-xanh hữu cơ, khung xương-sừng. Tải sau district25.css. */
-@font-face{font-family:QGaiSat;src:url('assets/q444-gaisat.ttf') format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:QGaiSat;src:url('assets/q444-gaisat.ttf?v=3') format('truetype');font-weight:400 900;font-display:swap}
 :root{--u4metal:linear-gradient(180deg,#7d8388,#5a6065 12%,#40464a 55%,#23272a);--u4lcd:#0e1b10;--u4lcdTxt:#9df27a;--u4copper:#b0643a;--u4patina:#4f8f6a;--u4bone:#d8ccb0;--u4blood:#8e1f1a}
 
 /* ---------- Font tiêu đề chrome gai ---------- */
@@ -153,3 +153,125 @@ body.u4portrait #u4info{bottom:auto;top:calc(60px + 56.25vw + 56px);right:16px;w
 body.u4portrait #u4stat{width:40vw}body.u4portrait #u4quest{width:calc(60vw - 66px);right:56px}
 body.u4portrait #u4pad:after{content:'KÉO ĐỂ ĐI · ĐẨY RA MÉP ĐỂ CHẠY\A CHẠM MÀN CHƠI ĐỂ TỚI ĐIỂM';white-space:pre;position:absolute;left:18px;top:calc(60px + 56.25vw + 70px);font:11px/1.6 QPunk,Arial;letter-spacing:1px;color:#9df27a55}
 body.u4land #u4info{top:58px;bottom:auto;right:calc(150px + env(safe-area-inset-right))}
+
+/* =====================================================================
+   v2 · HỆ CHỮ THỐNG NHẤT + GIAO DIỆN CHI TIẾT (2026-12-16)
+   Một họ chữ duy nhất: Barlow Condensed (thân chữ, nút, nhãn) + "Q444 Gai Sắt 2"
+   (cùng khung Barlow Condensed Black Italic, gai thép) cho tiêu đề. Đều đủ dấu tiếng Việt.
+   ===================================================================== */
+@font-face{font-family:QUI;src:url('assets/q444-body.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:QUI;src:url('assets/q444-ui-medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:QUI;src:url('assets/q444-ui-semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:QUI;src:url('assets/q444-ui-bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
+/* Tên chữ cũ (Oswald / Cormorant) trỏ về cùng họ Barlow để cả canvas lẫn CSS cũ đồng bộ */
+@font-face{font-family:QPunk;src:url('assets/q444-ui-bold.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:QGothic;src:url('assets/q444-ui-bold.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:QBody;src:url('assets/q444-ui-medium.ttf') format('truetype');font-weight:100 900;font-display:swap}
+:root{--mono:QUI,'Arial Narrow',sans-serif;--u4ui:QUI,'Arial Narrow',sans-serif;--u4steel:linear-gradient(180deg,#fbfbff 0%,#d9d6e6 30%,#6d6a82 50%,#f1eefb 57%,#a29dbb 78%,#4d4962 100%)}
+html,body,button,input,select,textarea{font-family:var(--u4ui)}
+#goal,#bossbar,.titlecontent p,.support small,.heroInfo strong,#dialog .heroInfo p,.ldRankTabs button,.ldContractBody strong,.ldClientSmall span,.ldObjectives li,#ldRadio,#u4,#u4 button,.u4row.opt span,.u4hint,#u4info p{font-family:var(--u4ui)!important}
+#dialog p,#dialog.ldModal p,#dialog li{font-weight:500}
+.ldContractBody strong{font:700 22px/1.12 var(--u4ui)!important;letter-spacing:.2px!important;text-transform:none}
+
+/* Tiêu đề: một kiểu chrome-gai duy nhất */
+.u4chrome,#dialog h2,#dialog.ldModal h2,.ldCastTitle,.u4infoHead b,.ldRank,.contractHead .ldRank,.briefHero .ldRank,.ldProfile .ldRank{font-family:QGaiSat,var(--u4ui)!important;font-weight:400!important;font-style:normal!important}
+.u4chrome,#dialog h2,#dialog.ldModal h2,.ldCastTitle{letter-spacing:1px!important;background:var(--u4steel);-webkit-background-clip:text;background-clip:text;color:transparent!important;
+ -webkit-text-stroke:1.2px #0d0a12;filter:drop-shadow(0 2px 0 #050407) drop-shadow(0 3px 0 #3a1c14) drop-shadow(0 0 8px #9df27a40)!important;line-height:1.15!important;padding:.06em .12em .1em 0;text-transform:uppercase}
+#dialog h2,#dialog.ldModal h2{font-size:clamp(30px,4.6vw,54px)!important;margin-bottom:4px!important}
+#dialog h2:after,#dialog.ldModal h2:after{content:'';display:block;height:14px;margin:6px 0 2px;background:url('assets/ui/divider.svg') center/100% 100% no-repeat;-webkit-text-stroke:0;filter:none}
+.ldCastTitle{font-size:clamp(22px,2.6vw,32px)!important;text-align:center}
+.ldRank{-webkit-text-stroke:.6px #000}
+#dialog .dialogtag{display:inline-block;font:700 12px/1 var(--u4ui)!important;letter-spacing:2.2px!important;padding:5px 9px 5px 22px!important;margin-bottom:6px;border:1px solid #2c3a28!important;background:linear-gradient(#0c160d,#13210f);box-shadow:inset 0 0 8px #000,0 0 0 1px #000;position:relative}
+#dialog .dialogtag:before{content:'';position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#9df27a;box-shadow:0 0 6px #9df27a;animation:u4blink 2.4s infinite}
+@keyframes u4blink{0%,86%,100%{opacity:1}90%{opacity:.25}}
+
+/* ---------- Nút: đồng khắc (chính) và thép bắt vít (phụ) ---------- */
+#dialog .primary,.ldMenuButtons .primary{position:relative;font:700 clamp(15px,1.6vw,19px)/1 var(--u4ui)!important;letter-spacing:2px!important;text-transform:uppercase;
+ background:linear-gradient(180deg,#ffffff26,transparent 45%),repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 5px),linear-gradient(180deg,#b86a3e,#7c3b22 48%,#55261a 52%,#3a1a12)!important;
+ border:1px solid #f0b47e!important;color:#fff3df!important;text-shadow:0 1px 0 #2a120a,0 0 8px #ffb27a66!important;
+ box-shadow:inset 0 0 0 2px #1d1310,inset 0 0 0 3px #6fae5a,inset 0 -6px 10px #0006,0 0 14px #6dbb4a2e,0 3px 0 #120c0a!important;transition:transform .08s,filter .15s}
+#dialog .secondary,.ldMenuButtons .secondary,#dialog button:not(.primary):not(.ldContract):not(.ldTCG):not(.heroCard){font-family:var(--u4ui)!important;font-weight:700!important;letter-spacing:1.6px!important;
+ background:radial-gradient(circle at 9px 50%,#d9dde0 0 1.6px,#3a3f43 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) 50%,#d9dde0 0 1.6px,#3a3f43 2.2px,transparent 3px),linear-gradient(180deg,#ffffff1c,transparent 40%),var(--u4metal)!important}
+#dialog .primary:hover,.ldMenuButtons .primary:hover,#dialog .secondary:hover,.ldMenuButtons .secondary:hover{filter:brightness(1.15) saturate(1.1)}
+#dialog .primary:active,.ldMenuButtons button:active,#dialog .secondary:active{transform:translateY(2px);filter:brightness(.92)}
+.ldMenuButtons .primary:before{content:'';position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffe9c855 48%,transparent 60%) -200% 0/200% 100% no-repeat;animation:u4sheen 4.5s infinite}
+@keyframes u4sheen{0%,60%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ---------- Màn hình chính ---------- */
+#titleScreen.livingTitle{position:relative}
+#titleScreen.livingTitle:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px),radial-gradient(ellipse at 50% 45%,transparent 55%,#000a 100%)}
+#titleScreen.livingTitle>*{position:relative;z-index:1}
+.ldTitleTop,.ldTitleFooter{font-family:var(--u4ui)!important;font-weight:700;letter-spacing:2px}
+.ldTitleTop{padding:7px 12px;border:1px solid #0b0d0e;background:linear-gradient(180deg,#ffffff14,transparent 50%),linear-gradient(90deg,#1a1f22ee,#2a3034ee 50%,#1a1f22ee);box-shadow:inset 0 1px 0 #c6cdd055,0 3px 10px #0008}
+.ldTitleTop span:last-child,#menuProfile{color:var(--u4lcdTxt)!important;text-shadow:0 0 6px #6dff3d66;background:#0b140b;padding:3px 8px;border:1px solid #203020;box-shadow:inset 0 0 6px #000}
+.ldMenuHero p{position:relative;font:600 clamp(14px,1.5vw,18px)/1.3 var(--u4ui)!important;letter-spacing:.6px;color:#e7d8bd!important;padding-bottom:16px!important}
+.ldMenuHero p:after{content:'';position:absolute;left:0;right:20%;bottom:0;height:12px;background:url('assets/ui/divider.svg') center/100% 100% no-repeat;opacity:.9}
+.ldMenuButtons{padding:10px;border:10px solid;border-image:url('assets/ui/plate.svg') 30 fill / 10px stretch;box-shadow:0 8px 20px #0009}
+.ldTitleFooter button{font-family:var(--u4ui)!important;font-weight:700!important;background:#0b140b!important;color:var(--u4lcdTxt)!important;border:1px solid #2c4a28!important;box-shadow:inset 0 0 6px #000}
+
+/* ---------- Cảnh "anh em Quận 444 đi khám phá" ---------- */
+.ldCast.u4Scene{padding:6px!important;display:flex;flex-direction:column;gap:4px}
+.u4Stage{position:relative;overflow:hidden;container-type:size;aspect-ratio:16/10;min-height:150px;border:1px solid #050607;box-shadow:inset 0 0 0 1px #9c6b4566,inset 0 0 30px #000;background:#07060a;isolation:isolate}
+.u4Stage>*{position:absolute;pointer-events:none}
+.u4Sky{inset:0;background:radial-gradient(ellipse at 78% 18%,#7a1f2a55,transparent 50%),radial-gradient(ellipse at 15% 10%,#2b5e3c44,transparent 45%),linear-gradient(180deg,#120a1a,#1b0f16 60%,#0a0709)}
+.u4Far{inset:-4% -8% 18% -8%;background:url('assets/city.webp') 50% 40%/cover no-repeat;filter:brightness(.62) saturate(1.15) contrast(1.05);animation:u4pan 26s ease-in-out infinite alternate;opacity:.95}
+@keyframes u4pan{from{transform:translateX(-3%) scale(1.04)}to{transform:translateX(3%) scale(1.04)}}
+.u4Sign{left:5%;top:8%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px 3px;border:2px solid #9df27a;border-radius:3px;background:#06110699;box-shadow:0 0 12px #9df27a88,inset 0 0 10px #9df27a44;animation:u4neon 5.5s infinite}
+.u4Sign b{font:400 clamp(11px,6cqh,24px)/1 QGaiSat,var(--u4ui);color:#dfffc9;text-shadow:0 0 6px #9df27a,0 0 14px #5fd23a;letter-spacing:1px}
+.u4Sign i{font:700 clamp(6px,2.3cqh,10px)/1 var(--u4ui);font-style:normal;color:#ffcf8a;text-shadow:0 0 5px #ff9a3a;letter-spacing:1px}
+@keyframes u4neon{0%,100%,40%,44%,46%{opacity:1}42%,45%{opacity:.35}}
+.u4Sign2{right:6%;top:14%;font:700 clamp(8px,3cqh,13px)/1 var(--u4ui);letter-spacing:2px;color:#ffb3a8;padding:3px 6px;border:1px solid #ff4a3a;background:#2a0705aa;box-shadow:0 0 10px #ff3a2a77;text-shadow:0 0 6px #ff3a2a;animation:u4neon 7s 1.3s infinite}
+.u4Eyes{right:11%;top:42%;display:flex;gap:7px;animation:u4eyes 6s infinite}
+.u4Eyes i{width:5px;height:3px;border-radius:50%;background:#ff3b2b;box-shadow:0 0 6px 2px #ff2a1a99}
+@keyframes u4eyes{0%,62%,100%{opacity:0}66%,88%{opacity:1}76%{opacity:.2}}
+.u4Shard{right:7%;bottom:20%;width:clamp(10px,5cqh,22px);aspect-ratio:1/1.8;clip-path:polygon(50% 0,100% 40%,62% 100%,38% 100%,0 40%);background:linear-gradient(160deg,#eaffd8,#9df27a 40%,#2f7a3a);filter:drop-shadow(0 0 6px #9df27a);animation:u4pulse2 2.6s ease-in-out infinite}
+@keyframes u4pulse2{50%{filter:drop-shadow(0 0 14px #9df27a) brightness(1.3)}}
+.u4Street{left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(90deg,transparent 0 22%,#e8d9a018 22% 28%) 0 46%/100% 2px no-repeat,linear-gradient(180deg,#22252b,#121418 35%,#0a0b0e);box-shadow:0 -1px 0 #3a3f47}
+.u4Street:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 18% 30%,#9df27a22,transparent 30%),radial-gradient(ellipse at 85% 25%,#ff3b2b1c,transparent 28%),radial-gradient(ellipse at 60% 60%,#ffcf8a14,transparent 35%)}
+.u4Crew{left:0;right:0;bottom:9%;display:flex;justify-content:center;align-items:flex-end;gap:2%;--h:min(66cqh,31cqw);z-index:2}
+.u4Mem{margin:0;display:flex;flex-direction:column;align-items:center}
+.u4Fig{position:relative;line-height:0}
+.u4Fig img{display:block;width:auto;image-rendering:pixelated;filter:drop-shadow(0 3px 2px #000) drop-shadow(0 0 1px #000);-webkit-box-reflect:below -1px linear-gradient(transparent 62%,#ffffff2e)}
+/* Cùng tỉ lệ với PR cân chiều cao: ảnh người 75, Dũng 76, Linh 75 → đứng chung một đường chân */
+.u4Duy img{height:calc(var(--h)*75/76)}.u4Dung img{height:var(--h)}.u4Linh img{height:calc(var(--h)*75/76)}
+.u4Duy .u4Fig{animation:u4run .42s steps(2) infinite}
+.u4Dung .u4Fig{animation:u4bob 2.8s ease-in-out infinite}.u4Linh .u4Fig{animation:u4bob 3.3s .6s ease-in-out infinite}
+@keyframes u4run{50%{transform:translateY(-2.5%)}}
+@keyframes u4bob{50%{transform:translateY(-1.2%)}}
+.u4Duy .u4Fig:after{content:'';position:absolute;left:62%;top:32%;width:calc(var(--h)*1.4);height:calc(var(--h)*.7);transform:translateY(-35%);background:linear-gradient(90deg,#fff6d055,#ffe9a822 40%,transparent);clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);mix-blend-mode:screen;animation:u4torch 3s infinite}
+@keyframes u4torch{0%,100%{opacity:.9}50%{opacity:.7}53%{opacity:.95}}
+.u4Flash{position:absolute;left:86%;top:23%;width:10%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff 0 18%,#e9f7ff 30%,#9fd8ff55 55%,transparent 70%);opacity:0;animation:u4flash 5.5s 1.2s infinite;mix-blend-mode:screen}
+@keyframes u4flash{0%,90%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}92%{opacity:1;transform:translate(-50%,-50%) scale(5)}96%{opacity:.25;transform:translate(-50%,-50%) scale(3)}}
+.u4Glint{position:absolute;left:97%;top:30%;width:8%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,#f4e9ff 0 15%,#c49aff88 35%,transparent 70%);animation:u4pulse3 1.8s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes u4pulse3{50%{transform:translate(-50%,-50%) scale(1.6);opacity:.6}}
+.u4Mem figcaption{margin-top:calc(var(--h)*.09);text-align:center;line-height:1;padding:3px 7px;background:#0b140bd9;border:1px solid #2c4a28;box-shadow:inset 0 0 6px #000;white-space:nowrap}
+.u4Mem figcaption b{display:block;font:700 clamp(9px,4.4cqh,15px)/1.05 var(--u4ui);letter-spacing:1px;color:#f4e6c8}
+.u4Mem figcaption small{display:block;font:600 clamp(7px,3cqh,10px)/1.2 var(--u4ui);letter-spacing:1.2px;color:var(--u4lcdTxt)}
+.u4Rain{inset:0;width:100%;height:100%;z-index:3;opacity:.8}
+.u4Fog{left:-30%;right:-30%;bottom:8%;height:30%;z-index:3;background:radial-gradient(ellipse at 30% 60%,#9aa8b322,transparent 60%),radial-gradient(ellipse at 75% 50%,#9aa8b31a,transparent 55%);animation:u4fog 18s linear infinite alternate}
+@keyframes u4fog{to{transform:translateX(12%)}}
+.u4Scan{inset:0;z-index:4;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000002a 2px 3px),radial-gradient(ellipse at 50% 50%,transparent 60%,#000b 100%)}
+.ldCast.u4Scene .ldCastBottom{font:700 12px/1 var(--u4ui)!important;letter-spacing:2.5px;color:#e6c79a!important;padding:7px 0 3px!important;border-top:0!important;background:url('assets/ui/divider.svg') center top/80% 8px no-repeat;text-align:center}
+@media (prefers-reduced-motion:reduce){.u4Stage *,.u4Stage *:after{animation:none!important}}
+@media(max-height:520px) and (orientation:landscape){.u4Stage{aspect-ratio:auto;height:min(52vh,210px);min-height:120px}.ldCastTitle{font-size:18px!important;line-height:1!important}.ldCast.u4Scene .ldCastBottom{font-size:10px!important}}
+@media(max-width:600px) and (orientation:portrait){.u4Stage{aspect-ratio:16/9;min-height:0}.ldMenuButtons{padding:6px}}
+
+/* ---------- Thẻ chọn nhân vật: cùng tỉ lệ chiều cao ---------- */
+.heroCard{border:10px solid!important;border-image:url('assets/ui/plate.svg') 30 fill / 10px stretch!important;background:none!important}
+.heroCard.chosen{border-image:url('assets/ui/bone.svg') 64 fill / 16px / 4px stretch!important;filter:drop-shadow(0 0 10px #9df27a55)}
+.heroArt{background:linear-gradient(180deg,transparent 72%,#0a0b0e 72%),radial-gradient(ellipse at 50% 70%,#9df27a1f,transparent 60%),url('assets/city.webp') 50% 35%/cover!important;box-shadow:inset 0 0 26px #000;position:relative}
+.heroArt:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0006,#0000 40%,#0008)}
+.heroArt img,.heroCard:nth-child(2) .heroArt img,.heroCard:nth-child(3) .heroArt img{width:auto!important;max-width:100%;object-fit:contain;object-position:bottom;position:relative;z-index:1;margin-bottom:4%}
+.heroCard:nth-child(1) .heroArt img{height:calc(88%*75/76)!important}.heroCard:nth-child(2) .heroArt img{height:88%!important}.heroCard:nth-child(3) .heroArt img{height:calc(88%*75/76)!important}
+.heroInfo .height{font:700 12px var(--u4ui)!important;letter-spacing:1.5px;color:var(--u4lcdTxt)!important}
+
+/* ---------- Thẻ hợp đồng ---------- */
+#dialog .ldContract{border:12px solid!important;border-image:url('assets/ui/plate.svg') 30 fill / 12px stretch!important;background:none!important;box-shadow:0 6px 14px #0008!important;transition:transform .12s,filter .15s}
+#dialog .ldContract:hover,#dialog .ldContract:focus-visible{transform:translateY(-3px);filter:drop-shadow(0 0 8px #9df27a55)}
+.contractHead{background:linear-gradient(180deg,#ffffff10,transparent),repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 7px),#1b1d20!important;border-bottom:1px solid #000!important;box-shadow:0 1px 0 #b0643a66}
+.ldContract.rankS .contractHead{background:repeating-linear-gradient(135deg,#8e1f1a33 0 8px,transparent 8px 16px),#1d1416!important}
+.contractHead .ldRank,.briefHero .ldRank{font-size:34px!important;text-shadow:0 0 8px currentColor}
+.ldContractBody{background:linear-gradient(180deg,#14171a,#0f1113)}
+.ldHQOptions button,.ldEquip button{letter-spacing:.4px!important;padding-left:24px!important;padding-right:24px!important}
+.u4Duy .u4Fig:after{background:linear-gradient(90deg,#fff6d077,#ffe9a833 40%,transparent)}
+.ldHQOptions button *,.ldEquip button *{letter-spacing:.3px!important}
