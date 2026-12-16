@@ -14,6 +14,10 @@ let rng=1;const rnd=()=>{rng=(rng*16807)%2147483647;return (rng-1)/2147483646};
 const TRACKS={
  'mp3:hem':{name:'Hẻm 444 Lúc Nửa Đêm',genre:'beat hip-hop gốc',file:'assets/hem-444-midnight.mp3'},
  'mp3:b3':{name:'Cống B3 Tần Số Thấp',genre:'beat hip-hop gốc',file:'assets/cong-b3-low-frequency.mp3'},
+ 'mp3:hqcafe':{name:'Cà Phê 4 Giờ Sáng',genre:'lo-fi boom bap',file:'assets/hq-ca-phe-4-gio-sang.mp3'},
+ 'mp3:maiton':{name:'Mái Tôn Ướt',genre:'trap nửa nhịp',file:'assets/mai-ton-uot.mp3'},
+ 'mp3:ongthep':{name:'Ống Thép B3',genre:'industrial kim loại',file:'assets/ong-thep-b3.mp3'},
+ 'mp3:momcong':{name:'Mồm Cống Thức Giấc',genre:'nhạc đánh trùm',file:'assets/mom-cong-thuc-giac.mp3'},
  lofi:{name:'Đèn Vàng Trụ Sở',genre:'lo-fi boom bap',bpm:84,swing:.2,gain:.4},
  trap:{name:'Hẻm Ướt',genre:'trap đêm',bpm:140,swing:0,gain:.28},
  phonk:{name:'Chuông Đồng Tôn Đản',genre:'phonk chuông bò',bpm:132,swing:.08,gain:.56},
@@ -25,11 +29,11 @@ const TRACKS={
 // Bối cảnh -> danh sách bài xoay vòng
 const PLAYLIST={
  menu:['mp3:hem'],
- hq:['lofi'],
- street:['mp3:hem','trap','phonk'],
- b3:['mp3:b3','dub'],
+ hq:['mp3:hqcafe','lofi'],
+ street:['mp3:hem','mp3:maiton','trap','phonk'],
+ b3:['mp3:b3','mp3:ongthep','dub'],
  combat:['dnb'],
- boss:['techno'],
+ boss:['mp3:momcong','techno'],
  duel:['duel'],
 };
 
@@ -181,7 +185,7 @@ function refresh(force){
  let muted=false;try{muted=mute}catch(e){}
  if(muted){if(M.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.05);return}
  if(Date.now()<M.stingerUntil)return;
- const sc=sceneOf();if(sc!==M.context||force){let lc=null;try{lc=ldContract}catch(e){}const enteringZone=(sc==='street'||sc==='b3')&&lc!==M.lastContract;if(enteringZone)M.lastContract=lc;if(enteringZone)M.lastToast='';M.context=sc;play(pick(sc,enteringZone&&M.picked[sc]!=null))}
+ const sc=sceneOf();if(sc!==M.context||force){let lc=null;try{lc=ldContract}catch(e){}const enteringZone=(sc==='street'||sc==='b3')&&lc!==M.lastContract;if(enteringZone)M.lastContract=lc;if(enteringZone&&M.picked.boss!=null)pick('boss',true);if(enteringZone)M.lastToast='';M.context=sc;play(pick(sc,enteringZone&&M.picked[sc]!=null))}
  {const tr=TRACKS[M.curId],m=$m();let un=false;try{un=ldAudioUnlocked}catch(e){}if(tr&&tr.file&&m&&m.paused&&un)fadeMp3(.36,.8)}
  if(M.master&&M.ctx&&M.ctx.state==='running'){M.master.gain.setTargetAtTime(.55,M.ctx.currentTime,.1);try{if(!ldAudioUnlocked){ldAudioUnlocked=true;lbl()}}catch(e){}}
 }
@@ -195,7 +199,7 @@ function stinger(win){const c=ensure();let muted=false;try{muted=mute}catch(e){}
 function wrap(name,before,after){try{const f=W[name]||eval(name);if(typeof f!=='function')return;const g=function(){before&&before.apply(this,arguments);const r=f.apply(this,arguments);after&&after.apply(this,arguments);return r};
  eval(name+'=g')}catch(e){}}
 // Ghi đè ldStartMusic: không còn chỉ 2 bài cố định theo khu vực; bộ chọn bối cảnh quyết định.
-try{ldStartMusic=function(){let muted=false;try{muted=mute}catch(e){}if(muted)return;const c=ensure();if(c&&c.state!=='running')c.resume().then(()=>{refresh(true)}).catch(()=>{});refresh(true)}}catch(e){}
+try{ldStartMusic=function(){try{q444Ctx=q444MusicContext(stage)}catch(e){}let muted=false;try{muted=mute}catch(e){}if(muted)return;const c=ensure();if(c&&c.state!=='running')c.resume().then(()=>{refresh(true)}).catch(()=>{});refresh(true)}}catch(e){}
 wrap('menu',()=>{M.uiCtx='menu'});
 wrap('ldHQ',()=>{M.uiCtx='hq'});
 wrap('ldBoard',()=>{M.uiCtx='hq'});
