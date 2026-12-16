@@ -66,4 +66,4 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Menu shows a slow monster gallery instead of the trio (alpha53.js; key art via `assets/menu/dithe.json`). Character select unchanged. New card art/frames via `assets/the/danh-sach.json`; card rules/stats unchanged.
 - Runtime sprite standard (verified): horizontal strip, 192×227 per frame, feet on bottom edge, centre x≈96 (see juice444.js).
 - Script order: … q444-frontier → hopdong444 → music444 → nhac444 → bai444 → juice444 → kyuc444 → story444 → alpha53. CSS ends with alpha53.css. Tests: 8 suites incl. tests/hopdong444.cjs. Details: docs/ALPHA-5.3-SO-LENH-F-S.md.
-
+- Alpha 5.4 (same day): ChatGPT pack "Sài Gòn Dị Thể R1" integrated via `dist/saigon444-data.js` + `dist/saigon444.js` (loaded after alpha53). 2 maps as Qua-ải stages (35% chance, `?map=hemkhoi|baixe`), 12 image props, 12 idle NPCs, 9 monsters skinned onto existing telegraphed AI (no new stats), S boss sprite unused. Assets in dist/assets/saigon444/ (WebP). Test: tests/saigon444.cjs (9 suites).

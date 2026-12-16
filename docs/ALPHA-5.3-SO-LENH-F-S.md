@@ -66,3 +66,11 @@ Linh và Duy giữ nguyên tới khi Duy chơi thử cảm giác tay.
 ## 6. Chuẩn sprite đã xác minh trên runtime
 Sheet thật duy nhất đang dùng: `assets/motion/duy-nguoi-attack.png` = **1536×227, 8 khung ngang, mỗi khung 192×227**, chân chạm đáy khung,
 tâm ngang x≈96 (juice444.js `FW=192, FH=227`). Thông số cũ "192×208, pivot (96,202)" và "1536×1024 lưới 4×2" KHÔNG khớp runtime; dùng chuẩn 192×227 dải ngang.
+
+## 7. Alpha 5.4 — Sài Gòn Dị Thể R1 (gói asset ChatGPT 17/12, `dist/saigon444.js` + `dist/saigon444-data.js`)
+- Ảnh trong `dist/assets/saigon444/` (đổi PNG → WebP q88: 10,7 MB → 3,7 MB). Không chép `source/` atlas gốc và `tools/` của gói.
+- 2 map thành ải trong Qua ải: HẺM KHÓI 444, BÃI XE VÔ CHỦ. 35% hợp đồng thường có 1 ải ngoài phố đổi sang 1 map này (đề xuất). Ép thử: `?map=hemkhoi` / `?map=baixe`.
+- 12 công trình vẽ bằng ảnh; quán cơm / radio / sửa xe dùng như cửa hàng cũ. 12 NPC đứng idle + tên khi lại gần (chưa hội thoại).
+- 9 dị thể mới chỉ ở 2 map này, dùng AI có báo trước sẵn có theo aiArchetype (jammer→Sứa Nhiễu, pounce→Vồ, sniper→Kim Tuyến, tank→Mai Sắt); máu/sát thương giữ của AI cũ, không dùng hpDraft. Hạng dị thể ≤ hạng hợp đồng + 1.
+- Ông Thần Bếp Than (S) chưa dùng: cần chiêu trùm riêng, chờ Duy. Quét dị thể mới lưu `qt444-saigon-v1`, chưa có thẻ bài.
+- Motion trong gói là biến dạng (nhún/co/lao) 4×5 khung 192×192, chân [96,188] — game vẽ đúng chuẩn đó; chưa phải motion vẽ tay 8 hướng.

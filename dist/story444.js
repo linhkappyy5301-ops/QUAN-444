@@ -412,7 +412,7 @@ function give(k){k=Math.min(k,LD.crystals||0,Math.max(0,S.lost-S.returned));if(k
 function decorateMenu(){try{
  const p=$('menuProfile');if(p&&flag('dem')&&!/TÊN$/.test(p.textContent))p.textContent+=' · '+fmt(pop())+' TÊN';
  const tag=document.querySelector('.ldMenuHero p');if(tag)tag.textContent=S.endings.includes('den')?'Một quận không có trên bản đồ. Nhưng có trong trí nhớ.':S.endings.includes('trang')?'Một quận đã bị xóa khỏi bản đồ Sài Gòn.':'Một quận không có trên bản đồ Sài Gòn.';
- const f=document.querySelector('.ldTitleFooter>div');if(f)f.innerHTML='<span>ALPHA 5.3</span> <b>ÂM BẢN · SỔ LỆNH F–S</b>';
+ const f=document.querySelector('.ldTitleFooter>div');if(f)f.innerHTML='<span>ALPHA 5.4</span> <b>SỔ LỆNH F–S · SÀI GÒN DỊ THỂ</b>';
 }catch(e){}}
 const _menu=ldBuildMenu;ldBuildMenu=function(){_menu.apply(this,arguments);decorateMenu()};
 decorateMenu();
