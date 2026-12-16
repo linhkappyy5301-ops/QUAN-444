@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),R=require('../dist/q444-rules.js');
-assert.equal(R.cards.length,16);
+assert.equal(R.cards.length,20);
 assert.equal(Object.keys(R.beats).length,9);
 for(const c of R.cards){
  assert.ok(c.atk>0&&c.def>0&&c.cost>=2&&c.cost<=7);
@@ -21,7 +21,7 @@ const cost=R.byId.hoa.cost;assert.equal(R.legal({hand:['hoa'],energy:cost},'hoa'
 assert.equal(R.legal({hand:['hoa'],energy:cost+1},'hoa','attack',true),true);
 for(let i=0;i<150;i++){
  const owned=R.cards.filter((c,k)=>(k+i)%3!==0).map(c=>c.id);
- const match=R.makeMatch(owned,owned,R.terrains[i%4]);
+ const match=R.makeMatch(owned,owned,R.terrains[i%R.terrains.length]);
  while(!match.finished){
   const available=match.p.hand.filter(id=>R.legal(match.p,id,'attack'));
   assert.ok(R.resolve(match,available[0]||null,available.length?'attack':'pass'));

@@ -18,11 +18,15 @@ const cards=[
  C('kinh','Mai Kính Gỉ',['Điện','Sắt'],'Kính Gỉ','Thám hiểm',2100,1950,4,'A','npc-mai','kinh','Đọc trận: +350 sức sau một lượt thua.'),
  C('song','Nhiễu Tần Số',['Điện','Hư Không'],'Vũ trụ','Tín hiệu',1900,1300,3,'B','dung-evo-face','song','Tần số cộng hưởng: +500 ATK với lá trước nguồn Vũ trụ.'),
  C('meo','Bóng Rơi',['Bóng','Hư Không'],'Vũ trụ','Dị thể',2450,1500,4,'A','crawler','meo','Mất tín hiệu: +350 ATK khi đối thủ dùng Điện.'),
+ C('kim','Kim Tuyến',['Sắt','Điện'],'Bến hàng 7','Xạ thủ',2200,1250,4,'A','q444/foe-kim','kim','Ngắm chuẩn: +450 ATK khi địch dùng thế thủ.','Q444-M201'),
+ C('vo','Vồ Mái Tôn',['Máu','Bóng'],'Chợ đêm','Dị thể',2000,1500,3,'B','q444/foe-vo','vo','Vồ mồi: +450 ATK nếu lá trước là thẻ thủ.','Q444-M202'),
+ C('mai','Mai Sắt',['Sắt','Tinh thể'],'Bến hàng 7','Hộ giáp',1450,2650,4,'A','q444/foe-mai','mai','Khóa giáp: +450 DEF sau thẻ Sắt.','Q444-M203'),
+ C('nhieu','Sứa Nhiễu',['Điện','Hư Không'],'Chợ đêm','Ký sinh',1750,1850,3,'B','q444/foe-nhieu','nhieu','Rối sóng: +400 sức nếu địch dùng Điện hoặc Ảnh.','Q444-M204'),
  C('an','Tiến sĩ An',['Ảnh','Tinh thể'],'Đội 444','Hỗ trợ',1000,1950,2,'B','npc-an','an','Phân tích: +350 DEF khi địch là Ký sinh; tạo liên kết đội.')
 ];
 const byId=Object.fromEntries(cards.map(c=>[c.id,c]));
 const beats={'Máu':['Sắt'],'Sắt':['Điện'],'Điện':['Máu'],'Ảnh':['Bóng'],'Bóng':['Tinh thể'],'Tinh thể':['Ảnh'],'Ô nhiễm':['Thủy'],'Thủy':['Hư Không'],'Hư Không':['Ô nhiễm']};
-const terrains=['Đô thị','Ống cống','Kênh/Sông','Vũ trụ'];
+const terrains=['Đô thị','Ống cống','Kênh/Sông','Vũ trụ','Chợ đêm','Bến hàng 7'];
 const loaners=['bo','bao','sat','cot','gac','an','song','meo'];
 const roundMax=5, cap=9, startEnergy=5, regen=3;
 const uniq=xs=>[...new Set(xs)].filter(id=>byId[id]);
@@ -33,7 +37,7 @@ function normalizeDeck(ids){const own=uniq(ids||[]).slice(0,8);const fill=loaner
 function prepDeck(owned,chosen){const own=uniq(owned||[]);const desired=uniq(chosen||own).filter(id=>own.includes(id)).slice(0,8);return normalizeDeck(desired)}
 function side(ids){return {hand:ids.slice(),energy:startEnergy,points:0,history:[],mask:false,lastLost:false}}
 function makeMatch(owned,chosen,terrain='Đô thị',enemyIds=null){
- const p=prepDeck(owned,chosen),enemy=normalizeDeck(enemyIds||['kinh','bo','bao','gac','cot','hoa','loc']);
+ const p=prepDeck(owned,chosen),enemy=normalizeDeck(enemyIds||(terrain==='Chợ đêm'?['kinh','vo','nhieu','bo','hoa','an','mai']:terrain==='Bến hàng 7'?['kim','mai','sat','loc','nhieu','gac','kinh']:['kinh','bo','bao','gac','cot','hoa','loc']));
  return {turn:1,max:roundMax,terrain:terrains.includes(terrain)?terrain:terrains[0],p:side(p),e:side(enemy),log:[],finished:false,loans:p.filter(id=>!owned.includes(id)),plan:null};
 }
 function legal(s,id,stance,extra=false){return !!byId[id]&&s.hand.includes(id)&&['attack','guard'].includes(stance)&&(!extra||(id==='hoa'&&stance==='attack'))&&s.energy>=byId[id].cost+(extra?1:0)}
@@ -62,6 +66,10 @@ function calculate(c,stance,other,otherStance,s,terrain,extra=false){
  case 'kinh':if(s.lastLost)add(350,'Đọc trận');break;
  case 'song':if(stance==='attack'&&prev.some(p=>p.origin==='Vũ trụ'))add(500,'Cộng hưởng');break;
  case 'meo':if(stance==='attack'&&other&&has(other,['Điện']))add(350,'Mất tín hiệu');break;
+ case 'kim':if(stance==='attack'&&otherStance==='guard')add(450,'Ngắm chuẩn');break;
+ case 'vo':if(stance==='attack'&&last?.stance==='guard')add(450,'Vồ mồi');break;
+ case 'mai':if(stance==='guard'&&prev.some(p=>has(p,['Sắt'])))add(450,'Khóa giáp');break;
+ case 'nhieu':if(other&&has(other,['Điện','Ảnh']))add(400,'Rối sóng');break;
  case 'an':if(stance==='guard'&&other?.kind==='Ký sinh')add(350,'Phân tích');break;
  }
  if(other?.effect==='hoa'&&stance==='guard'&&!protectedGuard)add(c.effect==='gac'?-600:-900,'Dấu Máu');
