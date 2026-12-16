@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d'),mini=$('minimap').getContext('2d');
 ctx.imageSmoothingEnabled=false;mini.imageSmoothingEnabled=false;
-const VW=960,VH=540;
+let VW=960,VH=540; // v3: máy cảm ứng đổi kích thước khung theo màn hình (ui444.js u4Fit)
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sgn=v=>v<0?-1:1;
 const assets={};for(let name of ['city','sewer','duy-idle','duy-run','duy-jump','duy-attack','dung','linh','crawler','boss','duy-face','dung-face','linh-face','human-idle','human-run','human-jump','human-attack','human-face','dung-evo','linh-evo','dung-evo-face','linh-evo-face','dung-new','linh-new','rival']){const im=new Image();im.src='assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png');assets[name]=im}
 const loaded=n=>assets[n]&&assets[n].complete&&assets[n].naturalWidth>0;

@@ -72,7 +72,7 @@ function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[a
  let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let mag=Math.hypot(sx,sy);
  let dx=IX*sx-IY*sy,dy=IY*sx+IX*sy,dd=Math.hypot(dx,dy);if(dd>.08){dx/=Math.max(1,dd);dy/=Math.max(1,dd);if(!p.dash){p.dx=dx/(Math.hypot(dx,dy)||1);p.dy=dy/(Math.hypot(dx,dy)||1);if(Math.abs(sx)>.08)p.face=sx<0?-1:1}}else{dx=dy=0}if(keys.j||keys.attack)attack();let speed=c.speed*1.40*(over?1.16:1)*(ldHas('speed')?1.16:1);if(p.dash){dx=p.dx;dy=p.dy;speed=510;if(Math.random()<.4)burst(p.x,p.y,'#aaf1bd',2)}
  p.vx=dx*speed;p.vy=dy*speed;moveO(p,p.vx*dt,p.vy*dt,16);if(!p.ground){p.vz-=780*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.ground=true;p.jumps=0;p.vz=0}}p.frame+=dt*(mag>.1?10:3);ixCam+=(p.x-ixCam)*Math.min(1,dt*7);iyCam+=(p.y-iyCam)*Math.min(1,dt*7);
- for(let e of enemies){if(e.dead)continue;for(let k of ['hit','stun','marked','frozen','atk'])e[k]=Math.max(0,(e[k]||0)-dt);let d=dist(e,p);if(!e.stun&&d<286&&visible(e,p)){let ex=(p.x-e.x)/(d||1),ey=(p.y-e.y)/(d||1);e.dir=IX*ex+IY*ey<0?-1:1;let reach=e.type==='fly'?105:35;if(d>reach)moveO(e,ex*dt*(e.type==='fly'?70:92)*ldDifficulty(),ey*dt*(e.type==='fly'?70:92)*ldDifficulty(),16);else if(!e.atk){e.atk=e.type==='fly'?2.1:1.15;if(e.type==='fly')projectiles.push({x:e.x,y:e.y,z:28,vx:ex*175,vy:ey*175,life:1.6,enemy:true,dmg:12,color:'#fa5a8b'});else hurt(14)}}else if(!e.stun&&d>320){let a=Math.sin(areaTime*.55+e.phase)*.5,tx=e.baseX+Math.sin(areaTime*.45+e.phase)*22,ty=e.baseY+Math.cos(areaTime*.45+e.phase)*20;moveO(e,(tx-e.x)*dt,(ty-e.y)*dt,13)}}
+ for(let e of enemies){if(e.dead)continue;for(let k of ['hit','stun','marked','frozen','atk'])e[k]=Math.max(0,(e[k]||0)-dt);if(e.qAI)continue;if(e.ai&&typeof q4AI==='function'&&q4AI(e,p,dt))continue;let d=dist(e,p);if(!e.stun&&d<286&&visible(e,p)){let ex=(p.x-e.x)/(d||1),ey=(p.y-e.y)/(d||1);e.dir=IX*ex+IY*ey<0?-1:1;let reach=e.type==='fly'?105:35;if(d>reach)moveO(e,ex*dt*(e.type==='fly'?70:92)*ldDifficulty(),ey*dt*(e.type==='fly'?70:92)*ldDifficulty(),16);else if(!e.atk){e.atk=e.type==='fly'?2.1:1.15;if(e.type==='fly')projectiles.push({x:e.x,y:e.y,z:28,vx:ex*175,vy:ey*175,life:1.6,enemy:true,dmg:12,color:'#fa5a8b'});else hurt(14)}}else if(!e.stun&&d>320){let a=Math.sin(areaTime*.55+e.phase)*.5,tx=e.baseX+Math.sin(areaTime*.45+e.phase)*22,ty=e.baseY+Math.cos(areaTime*.45+e.phase)*20;moveO(e,(tx-e.x)*dt,(ty-e.y)*dt,13)}}
  if(boss&&!boss.dead){let b=boss;for(let k of ['stun','frozen','marked','flash'])b[k]=Math.max(0,(b[k]||0)-dt);let d=dist(p,b);if(d<340)b.awake=true;if(b.awake&&!b.stun){b.timer-=dt;if(b.action==='warn'&&b.timer<=0){let a=Math.atan2(p.y-b.y,p.x-b.x),count=b.hp<b.max*.45?12:8;for(let i=0;i<count;i++){let k=a+i*Math.PI*2/count;projectiles.push({x:b.x,y:b.y,z:35,vx:Math.cos(k)*205,vy:Math.sin(k)*205,life:2.3,enemy:true,dmg:20,color:'#ff665b'})}if(d<125)hurt(24);b.action='idle';b.timer=2.4}else if(b.action==='idle'&&b.timer<=0){b.action='warn';b.timer=.85}else if(b.action==='idle'&&d<250&&d>90){moveO(b,(p.x-b.x)/d*48*dt,(p.y-b.y)/d*48*dt,42)}}}
  for(let q of projectiles){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(!clearAt(q.x,q.y,2))q.life=0;if(q.life<=0)continue;if(q.enemy){if(dist(p,q)<23&&p.z<35){hurt(q.dmg);q.life=0}}else{let e=enemies.find(e=>!e.dead&&dist(e,q)<24);if(e){hitEnemy(e,q.dmg);if(q.evo&&q.type==='arrow')e.stun=e.frozen=2.1;if(q.type==='scan')e.marked=3;q.life=0}else if(boss&&!boss.dead&&dist(boss,q)<59){hitBoss(q.dmg);if(q.evo&&q.type==='arrow')boss.stun=boss.frozen=1.2;q.life=0}}}
  projectiles=projectiles.filter(e=>e.life>0);particles=particles.filter(e=>(e.life-=dt)>0);for(let e of particles){e.x+=e.vx*dt;e.y+=e.vy*dt;e.z=Math.max(0,e.z+e.vz*dt);e.vz-=210*dt}slash=slash.filter(e=>(e.t-=dt)>0);if(mode!=='play')return;collect();if(areaTime>=hudAt){updateHUD();hudAt=areaTime+.075}
@@ -144,8 +144,8 @@ function drawSample(s,t){let q=pr(s.x,s.y,14),col=s.type==='Máu'?'#f35a93':s.ty
 function mob25(e,t){let z=e.type==='fly'?32+Math.sin(t*5+e.phase)*8:0,q=pr(e.x,e.y,z);shadow3(e.x,e.y,22);sprite('crawler',q[0],q[1],e.mutated?72:e.type==='fly'?44:55,e.dir,e.hit>0?.65:1,e.type==='fly'?.78:1);if(e.frozen>0){light(q[0],q[1]-23,27,'#c0edff88');ctx.strokeStyle='#d5f4ff';ctx.strokeRect(q[0]-18,q[1]-42,36,42)}if(e.marked>0)label(e.x,e.y,z+61,'⌖','#83fddd');ctx.fillStyle='#1c141a';ctx.fillRect(q[0]-18,q[1]-57,36,4);ctx.fillStyle=e.hp>0?'#d6736e':'#222';ctx.fillRect(q[0]-18,q[1]-57,36*clamp(e.hp/e.max,0,1),3)}
 function drawBoss25(b,t){let q=pr(b.x,b.y);shadow3(b.x,b.y,54);if(b.action==='warn'){let r=119+Math.sin(t*12)*5;ctx.strokeStyle='#ff604e';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.57,0,0,7);ctx.stroke()}sprite('boss',q[0],q[1],132,player.x<b.x?-1:1,b.flash?.65:1);if(b.frozen)light(q[0],q[1]-55,67,'#ceefff77');label(b.x,b.y,143,'MỒM CỐNG','#fa9e83',14)}
 function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);shadow3(o.x,o.y,isPlayer?19:16);if(isPlayer){if(shield)light(q[0],q[1]-30,45,'#afe9ff65');if(over)light(q[0],q[1]-30,54,chars[i].color+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=chars[i].color;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],21,10,0,0,7);ctx.stroke()}
- let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,h=(i===0?75:i===1?70:68)*(isPlayer&&over?1.12:1),pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0);sprite(pose,q[0],q[1]+(moving?Math.sin(t*13)*1.5:0),h,o.face||1,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
-function draw(t){if(!player)return;drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
+ let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);sprite(pose,q[0],q[1]+(moving?Math.sin(t*13)*1.5:0),h,o.face||1,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
+function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
  for(let b of buildings)queue.push({d:depth(b.x,b.y+b.d),fn:()=>drawBuilding(b,t)});for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
  for(let c of crystals)if(!c.got)add(c.x,c.y,()=>drawCrystal(c,t));for(let s of specimens)if(!s.got)add(s.x,s.y,()=>drawSample(s,t));
  for(let h of heals)if(!h.got)add(h.x,h.y,()=>{let q=pr(h.x,h.y,7);light(q[0],q[1],18,'#81e8b544');ctx.fillStyle='#4b292c';ctx.fillRect(q[0]-8,q[1]-7,16,14);ctx.fillStyle='#e8e6d7';ctx.fillRect(q[0]-2,q[1]-6,4,11);ctx.fillRect(q[0]-5,q[1]-2,10,3)});
@@ -166,4 +166,31 @@ function joyMove(e){let r=stick.getBoundingClientRect(),radius=r.width*.34,dx=(e
 function joyReset(){joy.x=joy.y=0;joy.id=null;knob.style.transform='translate(-50%,-50%)'}
 stick.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();joy.id=e.pointerId;stick.setPointerCapture(e.pointerId);joyMove(e)});stick.addEventListener('pointermove',e=>{if(joy.id===e.pointerId)joyMove(e)});for(let name of ['pointerup','pointercancel','lostpointercapture'])stick.addEventListener(name,joyReset);
 const oldClear=clearKeys;clearKeys=function(){oldClear();joyReset()};$('transform').onclick=()=>overload();$('tult').onclick=()=>overload();
+// ===== v4.1 · Cân tỉ lệ chiều cao nhân vật (chỉ đổi kích thước vẽ, không vẽ lại art) =====
+// Chiều cao "đỉnh đầu → bàn chân" theo canon: Duy 1m72 > Dũng 1m67 > Linh 1m65.
+// Số dưới đây là chiều cao vẽ của CẢ ẢNH (gồm mũ, cung, gai...). Các tư thế của cùng một bộ
+// (human-*, duy-*) được vẽ cùng mật độ điểm ảnh nên chia theo chiều cao gốc của từng ảnh,
+// để nhân vật không "phình to" khi chuyển sang tư thế đánh/chạy.
+const Q444_SPRITE={
+ 'human-idle':[75,514],'human-run':[75,514,482],'human-jump':[75,514,495],'human-attack':[75,514,451],
+ 'duy-idle':[84,668],'duy-run':[84,668,613],'duy-jump':[84,668,533],'duy-attack':[84,668,522],
+ 'dung-new':[76],'dung-evo':[84],'linh-new':[75],'linh-evo':[82]
+};
+function q444SpriteH(pose){const d=Q444_SPRITE[pose];if(!d)return 72;if(d.length<2)return d[0];let nat=d[2]||d[1];try{if(loaded(pose))nat=assets[pose].naturalHeight}catch{}return d[0]*nat/d[1]}
+
+// ===== v4.1 · Nhạc nền đa dạng: menu, trụ sở, 2 bài mỗi khu (chọn ngẫu nhiên mỗi lần vào), nhạc trùm =====
+const Q444_MUSIC={menu:['assets/hem-444-midnight.mp3'],hq:['assets/hq-ca-phe-4-gio-sang.mp3'],
+ zone0:['assets/hem-444-midnight.mp3','assets/mai-ton-uot.mp3'],zone1:['assets/cong-b3-low-frequency.mp3','assets/ong-thep-b3.mp3'],
+ boss:['assets/mom-cong-thuc-giac.mp3']};
+const Q444_TITLE={'assets/hem-444-midnight.mp3':'Hẻm 444 Lúc Nửa Đêm','assets/cong-b3-low-frequency.mp3':'Cống B3 Tần Số Thấp',
+ 'assets/hq-ca-phe-4-gio-sang.mp3':'Cà Phê 4 Giờ Sáng','assets/mai-ton-uot.mp3':'Mái Tôn Ướt','assets/ong-thep-b3.mp3':'Ống Thép B3',
+ 'assets/mom-cong-thuc-giac.mp3':'Mồm Cống Thức Giấc'};
+let q444Pick={},q444Ctx='',q444NextCheck=0;
+function q444MusicContext(i){if(mode==='play'){if(boss&&boss.awake&&!boss.dead)return 'boss';return 'zone'+(i?1:0)}return mode==='menu'?'menu':'hq'}
+function ldStartMusic(i){if(mute)return;try{const m=$('music'),c=q444MusicContext(i),list=Q444_MUSIC[c];if(!c.startsWith('zone')&&c!=='boss')q444Pick={};
+ if(q444Pick[c]==null)q444Pick[c]=Math.floor(Math.random()*list.length);const src=list[q444Pick[c]]||list[0];
+ if(m.getAttribute('src')!==src){m.src=src;if(mode==='play'&&c!==q444Ctx)try{toast('♪ '+Q444_TITLE[src])}catch{}}
+ q444Ctx=c;m.loop=true;m.volume=c==='boss'?.4:.36;m.play()?.then(()=>{ldAudioUnlocked=true;ldMusicLabel()}).catch(()=>ldMusicLabel())}catch{}}
+function q444MusicTick(t){if(t<q444NextCheck)return;q444NextCheck=t+.6;if(mode!=='play'||mute||!ldAudioUnlocked)return;if(q444MusicContext(stage)!==q444Ctx)ldStartMusic(stage)}
+
 menu();requestAnimationFrame(loop);

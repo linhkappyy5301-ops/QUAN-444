@@ -1,4 +1,6 @@
-# Build "Q444 Gai Sắt": Grenze Gotisch (OFL) instanced bold + procedural horn spikes. Accents untouched.
+# Build "Q444 Gai Sắt" v2: Barlow Condensed Black Italic (OFL) + restrained steel spikes on outer corners.
+# Usage: python3 -I spikefont2.py BarlowCondensed-BlackItalic.ttf out.ttf [embolden=0] [slant_deg=0]
+# Readability first. Vietnamese rules: no spikes on horn letters (Ư/Ơ), no upward spikes over accents or on U/O.
 import sys, math, hashlib
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
@@ -11,7 +13,7 @@ from fontTools import subset
 
 src, out = sys.argv[1], sys.argv[2]
 f = TTFont(src)
-f = instancer.instantiateVariableFont(f, {"wght": 800})
+if "fvar" in f: f = instancer.instantiateVariableFont(f, {"wght": 900})
 upm = f['head'].unitsPerEm
 gs = f.getGlyphSet()
 asc = f['hhea'].ascent; desc = f['hhea'].descent
@@ -58,6 +60,28 @@ for gname in f.getGlyphOrder():
         rp=DecomposingRecordingPen(gs); gs[gname].draw(rp)
         tp0=TTGlyphPen(None); rp.replay(Cu2QuPen(tp0,1.0)); glyf0[gname]=tp0.glyph()
 gs=f.getGlyphSet()
+BOLD=int(sys.argv[3]) if len(sys.argv)>3 else 0
+from fontTools.pens.transformPen import TransformPen
+for gname in (f.getGlyphOrder() if BOLD else []):
+    g=glyf0[gname]
+    if g.isComposite() or not g.numberOfContours: continue
+    base=pathops.Path(); gs[gname].draw(base.getPen())
+    try: base.simplify()
+    except Exception: continue
+    acc=pathops.Path(); acc.addPath(base) if hasattr(acc,'addPath') else None
+    res=base
+    for k in range(8):
+        a=k*math.pi/4; dx,dy=BOLD*math.cos(a),BOLD*math.sin(a)
+        sh=pathops.Path(); base.draw(TransformPen(sh.getPen(),(1,0,0,1,dx,dy)))
+        try: res=pathops.op(res,sh,pathops.PathOp.UNION)
+        except Exception: pass
+    tp=TTGlyphPen(None); res.draw(TransformPen(Cu2QuPen(tp,1.0,reverse_direction=False),(1,0,0,1,BOLD,0)))
+    glyf0[gname]=tp.glyph()
+    f['hmtx'].metrics[gname]=(f['hmtx'][gname][0]+2*BOLD, f['hmtx'][gname][1])
+for gname in (f.getGlyphOrder() if BOLD else []):
+    g=glyf0[gname]
+    if not g.numberOfContours and gname in f['hmtx'].metrics: f['hmtx'].metrics[gname]=(f['hmtx'][gname][0]+2*BOLD, f['hmtx'][gname][1])
+gs=f.getGlyphSet()
 cmap = f.getBestCmap()
 rev = {}
 for cp,g in cmap.items(): rev.setdefault(g,cp)
@@ -71,6 +95,7 @@ for name in f.getGlyphOrder():
     import unicodedata
     nfd=unicodedata.normalize('NFD',ch)
     if '\u031b' in nfd: continue
+    if nfd[0] in 'Ss5$': continue  # v2: spikes on S read as '$'
     noup = nfd[0] in 'UuOo'
     rec = DecomposingRecordingPen(gs); gs[name].draw(rec)
     path = pathops.Path()
@@ -117,34 +142,51 @@ for name in f.getGlyphOrder():
         bot=min(allpts,key=lambda q:q[1]-0.1*q[0]); cands.append((8,bot,(0.3,-0.95)))
     cands.sort(key=lambda c:-c[0])
     chosen=[]
-    maxsp = 5 if ch.isupper() else 3
-    if ch.isdigit(): maxsp=3
+    maxsp = 3 if ch.isupper() else 1
+    if ch.isdigit(): maxsp=2
     for turn,pt,nrm in cands:
         if len(chosen)>=maxsp: break
-        if any(math.hypot(pt[0]-q[0],pt[1]-q[1])<0.16*upm for q,_ in chosen): continue
+        if any(math.hypot(pt[0]-q[0],pt[1]-q[1])<0.13*upm for q,_ in chosen): continue
         if (accents or noup) and nrm[1]>0.25: continue  # no upward spikes when accents sit above
+        if abs(nrm[0])>0.8: continue  # v2: no sideways spikes that collide with neighbours
         if accents and any(pt[0]>ab[0]-60 and pt[0]<ab[2]+60 and pt[1]<ab[1] and pt[1]>ab[1]-180 for ab in accents): continue
         chosen.append((pt,nrm))
-    if not chosen: continue
+    thorns=[]
+    for p in mains:
+        n=len(p)
+        for k in range(n):
+            a,b=p[k],p[(k+1)%n]; e=(b[0]-a[0],b[1]-a[1]); l=math.hypot(*e)
+            if l<0.22*upm: continue
+            nrm=(e[1]/l*sign,-e[0]/l*sign)
+            if (accents or noup) and nrm[1]>0.2: continue
+            if nrm[1]>0.6: continue
+            thorns.append((l,(a[0]+e[0]*0.5,a[1]+e[1]*0.5),nrm,(e[0]/l,e[1]/l)))
+    thorns.sort(key=lambda t:-t[0]); thorns=[]  # v2: no edge thorns (readability)
+    if not chosen and not thorns: continue
     bx0=min(bbox(p)[0] for p in mains); bx1=max(bbox(p)[2] for p in mains)
     sp = pathops.Path(); pen = sp.getPen()
     for k,(pt,nrm) in enumerate(chosen):
         r=rnd(name,k)
-        L=upm*((0.15+0.15*r) if ch.isupper() else (0.10+0.08*r))
-        if abs(nrm[0])>0.7: L*=0.55
+        L=upm*((0.11+0.08*r) if ch.isupper() else (0.07+0.04*r))
+        if abs(nrm[0])>0.7: L*=0.5
         tipx,tipy=pt[0]+nrm[0]*L, pt[1]+nrm[1]*L
         if nrm[1]>0.3: tipx=max(bx0-25,min(bx1+25,tipx))
         # keep inside line box
         tipy=max(desc*1.02, min(asc*0.98, tipy))
         tx,ty=-nrm[1],nrm[0]  # tangent
-        w=upm*0.045
-        bend=(r-0.5)*0.9*L  # horn curvature
+        w=upm*0.05
+        bend=(r-0.5)*0.35*L  # horn curvature
         back=0.04*upm
         p1=(pt[0]+tx*w-nrm[0]*back, pt[1]+ty*w-nrm[1]*back)
         p2=(pt[0]-tx*w-nrm[0]*back, pt[1]-ty*w-nrm[1]*back)
         mx,my=pt[0]+nrm[0]*L*0.55+tx*bend*0.5, pt[1]+nrm[1]*L*0.55+ty*bend*0.5
         tip=(tipx+tx*bend*0.35, tipy+ty*bend*0.35)
         pen.moveTo(p1); pen.qCurveTo((mx+tx*w*0.5,my+ty*w*0.5), tip); pen.qCurveTo((mx-tx*w*0.3,my-ty*w*0.3), p2); pen.closePath()
+    for k,(l,mid,nrm,tg) in enumerate(thorns):
+        r=rnd(name,90+k); L=upm*(0.06+0.05*r); w=upm*0.03
+        tip=(mid[0]+nrm[0]*L+tg[0]*L*0.6, mid[1]+nrm[1]*L+tg[1]*L*0.6)
+        b1=(mid[0]-tg[0]*w-nrm[0]*10, mid[1]-tg[1]*w-nrm[1]*10); b2=(mid[0]+tg[0]*w-nrm[0]*10, mid[1]+tg[1]*w-nrm[1]*10)
+        pen.moveTo(b1); pen.lineTo(tip); pen.lineTo(b2); pen.closePath()
     try:
         res = pathops.op(path, sp, pathops.PathOp.UNION)
     except Exception as e:
@@ -166,14 +208,20 @@ for name in f.getGlyphOrder():
 for n in f.getGlyphOrder():
     g=glyf[n]; g.recalcBounds(glyf)
     if g.numberOfContours: hmtx.metrics[n]=(hmtx[n][0], g.xMin)
+SLANT=math.tan(math.radians(float(sys.argv[4]) if len(sys.argv)>4 else 0))
+for n in f.getGlyphOrder():
+    g=glyf[n]
+    if g.isComposite() or not g.numberOfContours: continue
+    tp=TTGlyphPen(None); g.draw(TransformPen(tp,(1,0,SLANT,1,-SLANT*cap*0.45,0)),glyf); glyf[n]=tp.glyph()
+    glyf[n].recalcBounds(glyf); hmtx.metrics[n]=(hmtx[n][0], glyf[n].xMin)
 # names
 nm=f['name']
 for rec in list(nm.names):
     if rec.nameID in (1,4,16,21): nm.setName('Q444 Gai Sat', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
     elif rec.nameID==6: nm.setName('Q444GaiSat-Bold', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
     elif rec.nameID==2: nm.setName('Regular', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
-    elif rec.nameID==3: nm.setName('Q444 Gai Sat; derived from Grenze Gotisch', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
-    elif rec.nameID==0: nm.setName('Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch). Spike modifications 2026 for QUAN 444.', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
+    elif rec.nameID==3: nm.setName('Q444 Gai Sat 2; derived from Barlow Condensed Black Italic', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
+    elif rec.nameID==0: nm.setName('Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow). Spike modifications 2026 for QUAN 444.', rec.nameID, rec.platformID, rec.platEncID, rec.langID)
 for k in ('STAT','fvar','gvar','avar','HVAR','MVAR','cvar'):
     if k in f: del f[k]
 for g in f.getGlyphOrder():

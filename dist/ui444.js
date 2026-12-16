@@ -8,17 +8,19 @@ function u4Save(){try{localStorage.setItem('qt444-ui',JSON.stringify({grid:U4.gr
 const u4$=id=>document.getElementById(id);
 const u4Portrait=()=>!!(document.body&&document.body.classList&&document.body.classList.contains('u4portrait'));
 const u4h=(tag,attrs={},html='')=>{let e=document.createElement(tag);for(let k in attrs)e.setAttribute(k,attrs[k]);e.innerHTML=html;return e};
+// v3 · khung hình theo màn máy (cảm ứng): ay = vị trí dọc của camera trên màn (0..1), port = đang cầm dọc
+const U4V={ay:.55,port:false,k:1};
 
 // ---------- world <-> screen ----------
 function u4CanvasBox(){let c=u4$('game');if(!c||!c.getBoundingClientRect)return null;let r=c.getBoundingClientRect(),fit=(typeof getComputedStyle==='function'?getComputedStyle(c).objectFit:'contain')||'contain',s=(fit==='cover'?Math.max:Math.min)(r.width/VW,r.height/VH);return {s,ox:r.left+(r.width-VW*s)/2,oy:r.top+(r.height-VH*s)/2}}
 function u4W2S(x,y,z=0){let b=u4CanvasBox();if(!b)return [0,0];let p=pr(x,y,z);return [b.ox+p[0]*b.s,b.oy+p[1]*b.s]}
-function u4S2W(sx,sy){let b=u4CanvasBox();if(!b)return null;let cx=(sx-b.ox)/b.s,cy=(sy-b.oy)/b.s,a=(cx-VW*.5)/IZOOM,bb=(cy-VH*.55)/(ID*IZOOM),det=IX*IX+IY*IY;return {x:ixCam+(IX*a-IY*bb)/det,y:iyCam+(IY*a+IX*bb)/det}}
+function u4S2W(sx,sy){let b=u4CanvasBox();if(!b)return null;let cx=(sx-b.ox)/b.s,cy=(sy-b.oy)/b.s,a=(cx-VW*.5)/IZOOM,bb=(cy-VH*U4V.ay)/(ID*IZOOM),det=IX*IX+IY*IY;return {x:ixCam+(IX*a-IY*bb)/det,y:iyCam+(IY*a+IX*bb)/det}}
 // screen-input vector that update() turns into world direction (dx,dy)
 function u4Steer(dx,dy,mag=1){let det=IX*IX+IY*IY,sx=(IX*dx+IY*dy)/det,sy=(-IY*dx+IX*dy)/det,m=Math.hypot(sx,sy)||1;return {x:sx/m*mag,y:sy/m*mag}}
 
 // ---------- path finding on a 22-unit grid ----------
-function u4Cells(){if(U4.cellsFor===buildings)return U4.cells;let G=U4.G,cols=Math.ceil(IW/G),rows=Math.ceil(IH/G),a=new Uint8Array(cols*rows);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a[r*cols+c]=clearAt(c*G+G/2,r*G+G/2,14)?1:0;U4.cells={a,cols,rows};U4.cellsFor=buildings;return U4.cells}
-function u4LineClear(a,b){let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let j=1;j<=n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,15))return false;return true}
+function u4Cells(){if(U4.cellsFor===buildings)return U4.cells;let G=U4.G,cols=Math.ceil(IW/G),rows=Math.ceil(IH/G),a=new Uint8Array(cols*rows);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a[r*cols+c]=clearAt(c*G+G/2,r*G+G/2,17)?1:0;U4.cells={a,cols,rows};U4.cellsFor=buildings;return U4.cells}
+function u4LineClear(a,b){let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let j=1;j<=n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,17))return false;return true}
 function u4FindPath(from,to){let {a,cols,rows}=u4Cells(),G=U4.G,cell=p=>[Math.max(0,Math.min(cols-1,Math.floor(p.x/G))),Math.max(0,Math.min(rows-1,Math.floor(p.y/G)))];
  let [sc,sr]=cell(from),[tc,tr]=cell(to);if(!a[tr*cols+tc]){let best=null,bd=1e9;for(let r=-4;r<=4;r++)for(let c=-4;c<=4;c++){let cc=tc+c,rr=tr+r;if(cc>=0&&rr>=0&&cc<cols&&rr<rows&&a[rr*cols+cc]&&c*c+r*r<bd){bd=c*c+r*r;best=[cc,rr]}}if(!best)return null;[tc,tr]=best}
  let start=sr*cols+sc,goal=tr*cols+tc,prev=new Int32Array(cols*rows).fill(-1),q=[start];prev[start]=start;
@@ -118,16 +120,19 @@ function u4Bind(){
  pad.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();if(U4.expanded)u4Expand(false);let s=U4.stick;
   if(s.id!==null)return;let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
   s.id=e.pointerId;s.ox=e.clientX;s.oy=e.clientY;s.t0=Date.now();s.moved=false;s.zone=inZone;s.x=s.y=s.mag=0;try{pad.setPointerCapture(e.pointerId)}catch(_){}
-  if(inZone){u4Cancel();let st=u4$('u4stick');st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';st.classList.add('on')}});
+  if(inZone){u4Cancel();let st=u4$('u4stick');st.style.setProperty('--r',u4StickR()+'px');st.classList.remove('idle');st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';st.classList.add('on')}});
  pad.addEventListener('pointermove',e=>{let s=U4.stick;if(s.id!==e.pointerId)return;let R=u4StickR(),dx=(e.clientX-s.ox)/R,dy=(e.clientY-s.oy)/R,m=Math.hypot(dx,dy);if(Math.hypot(e.clientX-s.ox,e.clientY-s.oy)>10)s.moved=true;if(!s.zone)return;
   if(m>1){dx/=m;dy/=m;m=1}s.x=m<.12?0:dx;s.y=m<.12?0:dy;s.mag=m<.12?0:m;let k=document.querySelector('#u4stick .u4knob');k.style.transform='translate(calc(-50% + '+dx*R+'px),calc(-50% + '+dy*R+'px))';u4$('u4stick').classList.toggle('sprint',m>.85)});
- const up=e=>{let s=U4.stick;if(s.id!==e.pointerId)return;s.id=null;let quick=Date.now()-s.t0<260&&!s.moved;s.x=s.y=s.mag=0;let st=u4$('u4stick');st.classList.remove('on','sprint');st.querySelector('.u4knob').style.transform='translate(-50%,-50%)';
+ const up=e=>{let s=U4.stick;if(s.id!==e.pointerId)return;s.id=null;let quick=Date.now()-s.t0<260&&!s.moved;s.x=s.y=s.mag=0;let st=u4$('u4stick');st.classList.remove('on','sprint');st.querySelector('.u4knob').style.transform='translate(-50%,-50%)';u4StickHome();
   if(quick&&e.type==='pointerup'&&mode==='play')u4Tap(e.clientX,e.clientY)};
  for(let n of ['pointerup','pointercancel'])pad.addEventListener(n,up)}
 // in-game confirm (browser confirm() is blocked in sandboxed previews)
 function u4AskRetreat(){if(!['play','pause'].includes(mode))return;ldModal('RÚT LUI?',ldContract?'HỢP ĐỒNG HẠNG '+ldContract.rank:'QUẬN 444','<p>Rời hợp đồng chưa hoàn thành và về menu. Không nhận thưởng của hợp đồng này; tiến trình đã lưu vẫn giữ nguyên.</p>',[['TIẾP TỤC CHIẾN ĐẤU',play],['RÚT VỀ MENU',menu]],'pause')}
-function u4StickR(){return Math.max(36,Math.min(56,innerHeight*.11))}
-function u4InStickZone(x,y,r){if(u4Portrait()){let g=u4$('game').getBoundingClientRect();return y>g.bottom-4&&x<r.left+r.width*.55}return x<r.left+r.width*.45&&y>r.top+r.height*.28}
+function u4StickR(){let m=typeof innerWidth==='number'?Math.min(innerWidth,innerHeight):400;return Math.round(Math.max(36,Math.min(54,m*.118)))}
+function u4InStickZone(x,y,r){if(u4Portrait())return x<r.left+r.width*.56&&y>r.top+r.height*.5;return x<r.left+r.width*.45&&y>r.top+r.height*.28}
+// joystick nghỉ: vòng mờ ở góc trái-dưới để biết chỗ đặt ngón cái; chạm vào vùng trái thì nó nhảy tới ngón tay
+function u4StickHome(){if(!U4.touch)return;try{let st=u4$('u4stick'),L=u4$('u4');if(!st||!L||!L.getBoundingClientRect)return;let R=u4StickR(),r=L.getBoundingClientRect(),m=Math.round(R*1.3+18*U4V.k);
+ st.style.setProperty('--r',R+'px');if(U4.stick.id!==null||!r.height)return;st.style.left=m+'px';st.style.top=(r.height-m-(U4V.port?14:4))+'px';st.classList.add('idle')}catch(e){}}
 function u4Expand(v){U4.expanded=v;U4.expandAt=Date.now();u4$('u4quest').classList.toggle('open',v);if(v){u4RenderQuest(true);if(typeof drawMinimap==='function')drawMinimap()}}
 
 // tap on the world: walk there; tap an object: walk + interact
@@ -155,7 +160,12 @@ update=function(dt){
  let bx=player.x,by=player.y;
  try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.3;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
  if(U4.step){if(Math.hypot(player.x-bx,player.y-by)<.3)U4.stepT+=dt;else U4.stepT=0;if(U4.stepT>.35){U4.step=null;U4.stepT=0}}
- u4Frame(dt)};
+ u4Frame(dt);u4Frame3(dt)};
+// cầm dọc: cả chiều sâu của ải nằm gọn trên màn -> giữ camera ở giữa ải theo chiều sâu, map không trôi lên xuống
+// và theo chiều ngang cho camera đi sát tường hơn một chút, để nhân vật mới vào ải không bị dí sát mép màn
+function u4Frame3(dt){if(!U4V.port||typeof Q4==='undefined'||!Q4.R||!Q4.plan||!player)return;let R=Q4.R,depth=VH/(IX*ID*IZOOM),half=VW*.5/(IX*IZOOM);
+ if(depth>R.y1-R.y0+260)iyCam=(R.y0+R.y1)/2;
+ if(R.x1-R.x0>half*2){if(U4V.cx==null||Math.abs(player.x-U4V.cx)>420)U4V.cx=player.x;U4V.cx+=(player.x-U4V.cx)*Math.min(1,(dt||0)*7);ixCam=clamp(U4V.cx,R.x0+half-120,R.x1-half+120)}}
 function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=player;
  if(U4.step){let d=dist(p,U4.step);if(d<=Math.max(1.5,sp*dt*1.05)){if(clearAt(U4.step.x,U4.step.y,16)){p.x=U4.step.x;p.y=U4.step.y}U4.step=null}else return u4Steer(U4.step.x-p.x,U4.step.y-p.y,1)}
  if(rm<.3)return null;
@@ -182,7 +192,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  supports().forEach((i,k)=>{let b=u4$('u4sup'+k);if(!b)return;let im=b.querySelector('img'),s='assets/'+portraitOf(i)+'.png';if(im.getAttribute('src')!==s)im.setAttribute('src',s);b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i});
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
- u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?'MỒM CỐNG '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HẠNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
+ u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HẠNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
  u4RenderQuest(false)}
 function u4RenderQuest(full){let n=u4NavTarget(),g=typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát';u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
  if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}
@@ -201,16 +211,49 @@ draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let
  let q=pr(n.t.x,n.t.y),r=12+Math.sin(t*5)*3;ctx.globalAlpha=.85;ctx.strokeStyle='#b6f27a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],r+8,(r+8)*.5,0,0,7);ctx.stroke();for(let j=0;j<6;j++){ctx.globalAlpha=.07*(6-j);ctx.fillStyle='#b6f27a';ctx.fillRect(q[0]-3,q[1]-15*(j+1),6,15)}ctx.restore();
  // edge arrow (DOM) when the target is off-screen
  let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=L.getBoundingClientRect?L.getBoundingClientRect():{left:0,top:0,right:100,bottom:100},m=34,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
- if(u4Portrait()){let gr=u4$('game').getBoundingClientRect();inside=s[0]>gr.left+m&&s[0]<gr.right-m&&s[1]>gr.top+m&&s[1]<gr.bottom-m;R={left:gr.left,right:gr.right,top:gr.top,bottom:gr.bottom}}
  e.classList.toggle('on',!inside);if(!inside){let c=u4W2S(player.x,player.y),ang=Math.atan2(s[1]-c[1],s[0]-c[0]),x=Math.max(R.left+m,Math.min(R.right-m,s[0])),y=Math.max(R.top+m+40,Math.min(R.bottom-m,s[1]));let base=L.getBoundingClientRect();e.style.left=x-base.left+'px';e.style.top=y-base.top+'px';e.style.transform='translate(-50%,-50%) rotate('+ang+'rad)'}};
 
 const u4_oldHUD=updateHUD;updateHUD=function(){u4_oldHUD();try{u4RenderHUD()}catch(e){}};
-const u4_oldUi=ui;ui=function(v){u4_oldUi(v);let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}};
-const u4_oldClear=clearKeys;clearKeys=function(){u4_oldClear();let s=U4.stick;s.id=null;s.x=s.y=s.mag=0;let st=u4$('u4stick');if(st)st.classList.remove('on','sprint')};
+const u4_oldUi=ui;ui=function(v){u4_oldUi(v);let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}else{try{u4StickHome()}catch(e){}}};
+const u4_oldClear=clearKeys;clearKeys=function(){u4_oldClear();let s=U4.stick;s.id=null;s.x=s.y=s.mag=0;let st=u4$('u4stick');if(st){st.classList.remove('on','sprint');let k=st.querySelector&&st.querySelector('.u4knob');if(k)k.style.transform='translate(-50%,-50%)'}u4StickHome()};
 const u4_oldPause=pause;pause=function(){u4_oldPause();let ab=[...document.querySelectorAll('#dialog button')].find(b=>/BỎ HỢP ĐỒNG/.test(b.textContent));if(ab)ab.onclick=u4AskRetreat;let ai=u4$('pauseAI');if(!ai||u4$('pauseGrid'))return;let b=u4h('button',{id:'pauseGrid',class:'secondary'},'KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'));ai.after(b);b.onclick=()=>{U4.grid=!U4.grid;U4.step=null;u4Save();b.textContent='KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO')}};
 document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||'').toLowerCase();if(k==='g'&&!e.repeat){U4.grid=!U4.grid;U4.step=null;u4Save();toast('KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'))}if(k==='t'&&!e.repeat)u4Expand(!U4.expanded)});
 
 // mode classes
-function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse;b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth)}
+function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse;b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
+// v3 · TOÀN MÀN HÌNH: trên máy cảm ứng, khung vẽ đổi kích thước logic theo đúng tỉ lệ màn máy (dọc hay ngang đều phủ kín),
+// không cắt hình, không viền đen. Máy tính giữ nguyên 960×540. Điều khiển nằm đè lên map (ui444.css, phần v3).
+function u4Fit(){let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=false,k=1;
+ if(U4.touch&&typeof innerWidth==='number'){let vp=u4$('viewport'),r=vp&&vp.getBoundingClientRect?vp.getBoundingClientRect():null,sw=Math.max(1,(r&&r.width)||innerWidth),sh=Math.max(1,(r&&r.height)||innerHeight);
+  k=Math.max(.86,Math.min(1.25,Math.min(sw,sh)/400));
+  if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.44}
+  else{h=Math.round(Math.max(400,Math.min(560,sh/.88)));w=Math.round(h*sw/sh);if(w<880){w=880;h=Math.round(w*sh/sw)}}}
+ U4V.ay=ay;U4V.port=port;U4V.k=k;if(document.body&&document.body.style&&document.body.style.setProperty)document.body.style.setProperty('--u4k',k.toFixed(3));
+ if(VW!==w||VH!==h){VW=w;VH=h;c.width=w;c.height=h;ctx.imageSmoothingEnabled=false}
+ try{u4StickHome()}catch(e){}}
+// cùng phép chiếu với district25, chỉ đổi điểm neo dọc của camera theo hướng cầm máy
+pr=function(x,y,z=0){let dx=x-ixCam,dy=y-iyCam;return [VW*.5+(IX*dx+IY*dy)*IZOOM,VH*U4V.ay+(-IY*dx+IX*dy)*ID*IZOOM-z*IZ*IZOOM]};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('resize',u4Mode);window.addEventListener('orientationchange',u4Mode)}
-try{u4Mode();u4Build()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}
+try{u4Mode();u4Build();u4Fit()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}
+if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('load',()=>{try{u4Mode()}catch(e){}});if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener('resize',()=>{try{u4Mode()}catch(e){}})}
+
+/* v2 · mưa cho cảnh "anh em Quận 444 đi khám phá" ở menu (chỉ chạy khi menu đang hiện) */
+function u4SceneRain(){
+ if(typeof document==='undefined'||!document.querySelector||typeof requestAnimationFrame!=='function')return;
+ const cv=document.querySelector('.u4Rain');if(!cv||!cv.getContext)return;
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height,drops=[];
+ const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(let i=0;i<(calm?40:120);i++)drops.push({x:Math.random()*W,y:Math.random()*H,v:5+Math.random()*6,l:6+Math.random()*10,a:.15+Math.random()*.35});
+ const splash=[];let last=0;
+ function tick(t){
+  requestAnimationFrame(tick);
+  const ts=document.getElementById('titleScreen');if(!ts||ts.classList.contains('hidden'))return;
+  if(t-last<33)return;last=t;
+  c.clearRect(0,0,W,H);c.lineWidth=1;
+  for(const d of drops){d.y+=d.v;d.x-=d.v*.18;if(d.y>H*.9){if(Math.random()<.35)splash.push({x:d.x,y:H*(.78+Math.random()*.18),r:0});d.y=-d.l;d.x=Math.random()*W*1.2}
+   c.strokeStyle='rgba(200,220,235,'+d.a+')';c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x+d.l*.18,d.y-d.l);c.stroke()}
+  for(let i=splash.length-1;i>=0;i--){const s=splash[i];s.r+=.6;c.strokeStyle='rgba(190,215,230,'+(.4-s.r*.06)+')';c.beginPath();c.ellipse(s.x,s.y,s.r*2,s.r*.6,0,0,Math.PI*2);c.stroke();if(s.r>6)splash.splice(i,1)}
+ }
+ requestAnimationFrame(tick);
+}
+u4SceneRain();
