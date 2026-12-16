@@ -139,7 +139,7 @@ function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
  '</div>';
  vp.appendChild(L);
  // minimap lives inside the expanded tracker
- let more=u4$('u4more');more.innerHTML='<div class="u4list" id="u4list"></div><div class="u4side"><div id="u4mapSlot"></div><div class="u4res" id="u4res"></div></div><div class="u4hint">vuốt lên hoặc chạm ▴ để thu gọn · giữ viên nhiệm vụ để tự đi</div>';
+ let more=u4$('u4more');more.innerHTML='<div class="u4list" id="u4list"></div><div class="u4side"><div id="u4mapSlot"></div><div class="u4res" id="u4res"></div></div><div class="u4hint"><span class="hintTouch59">Vuốt lên để thu gọn · giữ mục tiêu để tự đi</span><span class="hintPC59">↑ ↓ chọn · Enter ghim · N tự đi · Esc đóng</span></div>';
  let mm=u4$('minimap');if(mm)u4$('u4mapSlot').appendChild(mm);
  u4Bind()}
 function u4Bind(){

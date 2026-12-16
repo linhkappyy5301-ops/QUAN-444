@@ -1,0 +1,233 @@
+// Shared keyboard navigation. No game loop polling. All activations use the original buttons.
+(()=>{
+ 'use strict';
+ if(typeof MutationObserver==='undefined'||!document.body||!document.querySelectorAll)return;
+ const G=globalThis,doc=document,by=id=>doc.getElementById(id);
+ const help=doc.createElement('dialog');help.id='guide59';help.setAttribute('aria-label','Điều khiển');
+ const columns=[
+  ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
+  ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
+  ['Giao chiến',['J','Giữ để đánh'],['R · V','Dùng chiêu / Đổi loại'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
+  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['F','Ưu tiên trò chuyện'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+ ];
+ help.innerHTML='<header>QUẬN 444　/　XUÂN VỀ</header><h2>Điều khiển</h2><div>'+columns.map(([t,...a])=>'<section><h3>'+t+'</h3>'+a.map(([k,v])=>'<p><kbd>'+k+'</kbd><span>'+v+'</span></p>').join('')+'</section>').join('')+'</div><p>Đánh trúng kẻ địch có dấu đôi trong 2 giây sau khi gọi hỗ trợ để hồi tối đa 10 EN.</p><p>Sân tập　·　C đổi người, 3 / 4 / 5 chọn trực tiếp, B về vị trí, X rời sân.</p><button type="button">Xong　↵</button>';
+ doc.body.appendChild(help);help.querySelector('button').onclick=()=>help.close();
+ function open(){
+  if(help.open){help.close();return}
+  if(mode==='play')pause();
+  clearKeys();help.showModal();
+ }
+ const exact={
+  start:'1',headquarters:'2',how:'3',prefs57:'4',menuAudio:'m',full57:'f',
+  pick0:'1',pick1:'2',pick2:'3',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
+  demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
+  hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
+  'talk57-0':'d','talk57-1':'k','talk57-2':'l',a5tapes:'b',a5give:'g',
+  skinExit444:'Escape',skinApply444:'e',ldAI:'?',pauseAI:'?',pauseGrid:'g',a5retry:'r'
+ };
+ const show=b=>!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&b.getClientRects().length>0&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('[inert],[hidden],.hidden');
+ const uiSel='button,summary,a[href],select,input:not([type=hidden]),[role=button],[tabindex="0"]';
+ function current(){
+  const native=help.open?help:doc.querySelector('dialog[open]');
+  if(native)return native;
+  if(mode==='perk')return by('a5perk');
+  if(mode==='tape')return doc.querySelector('.a5choices.on');
+  if(mode==='play')return U4.expanded?by('u4list'):null;
+  return mode==='menu'&&!by('titleScreen').classList.contains('hidden')?by('titleScreen'):by('dialog');
+ }
+ function read(root){
+  const controls=[...root.querySelectorAll(uiSel)].filter(show);
+  const map=new Map(),get=id=>controls.find(b=>b.id===id);
+  const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
+  for(const b of controls)put(exact[b.id],b);
+  let back=map.get('Escape');
+  const db=controls.filter(b=>/^db\d+$/.test(b.id));
+  if(!back){
+   if(mode==='pause'&&!root.open)back=get('db0');
+   else if(mode==='end')back=get('db0');
+   else if(root.open)back=controls.find(b=>/^(XONG|ĐÓNG|TRỞ LẠI)/i.test(b.textContent.trim()));
+   else back=db.slice().reverse().find(b=>/^(QUAY|TRỞ|VỀ|ĐỂ SAU|ĐI TIẾP|ĐÓNG|TIẾP TỤC|THÔI|HỦY|DỪNG ĐẤU|RỜI KHỎI|KHÔNG MUA)/i.test(b.textContent.trim()));
+   put('Escape',back);
+  }
+  const def=get('enterHero')||get('start')||get('demOrder')||get('hqMissions')||get('q4a0')||get('db0')||controls[0];
+  const used=new Set(map.values());
+  let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
+  for(const b of controls){
+   if(used.has(b))continue;
+   const key=[...pool].find(k=>!map.has(k));
+   if(!key)break;
+   put(key,b);
+  }
+  return {controls,map,def,back};
+ }
+ function clean(){
+  for(const b of doc.querySelectorAll('.keyHint59'))b.remove();
+ }
+ const display=k=>k==='Escape'?'Esc':k==='Enter'?'↵':k.toUpperCase();
+ let last=null,job=0;
+ function mark(){
+  job=0;
+  const root=current();
+  if(!root||root===help||!doc.body.classList.contains('keyboard59')){
+   clean();last=null;return;
+  }
+  const {map}=read(root);
+  if(last!==root){clean();last=root}
+  const members=new Set(map.values());
+  for(const h of root.querySelectorAll('.keyHint59'))if(!members.has(h.parentElement))h.remove();
+  for(const [k,b] of map){
+   b.setAttribute('aria-keyshortcuts',k);
+   if(b.matches('.a5opt,.a5card,select,input,a'))continue;
+   const label=display(k);
+   let h=b.querySelector(':scope > .keyHint59');
+   if(!h){
+    h=doc.createElement('kbd');h.className='keyHint59';h.setAttribute('aria-hidden','true');
+    if(getComputedStyle(b).position==='static')b.classList.add('keyAnchor59');
+    b.append(h);
+   }
+   if(h.dataset.k!==label)h.dataset.k=label;
+  }
+ }
+ function schedule(){if(!job)job=requestAnimationFrame(mark)}
+ function intent(){doc.body.classList.add('keyboard59');schedule()}
+ function focus(b){
+  if(!b)return;
+  b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ function use(b){
+  if(!b||!show(b))return;
+  if(b.tagName==='SELECT'){focus(b);return}
+  focus(b);b.click();schedule();
+ }
+ function walk(root,row,key,shift){
+  const {controls,def}=row;
+  if(!controls.length)return;
+  const active=doc.activeElement;
+  const step=key==='ArrowUp'||key==='ArrowLeft'||key==='Tab'&&shift?-1:1;
+  let list=controls,from=active;
+  if(root.id==='titleScreen'&&key!=='Tab'&&!active.matches('#menuAudio,#full57')){
+   list=controls.filter(b=>b.closest('#nav57'));from=list.includes(active)?active:root.querySelector('.hot57');
+  }else if(root.classList.contains('selection')&&key!=='Tab'){
+   const hs=controls.filter(b=>b.classList.contains('heroCard'));
+   if(hs.length&&(!controls.includes(active)||hs.includes(active))){
+    const next=hs[(chosen+step+hs.length)%hs.length];use(next);return;
+   }
+  }
+  const index=list.indexOf(from);
+  focus(index<0?(list.includes(def)?def:list[0]):list[(index+step+list.length)%list.length]);
+ }
+ function enter(row){
+  const b=doc.activeElement;
+  if(row.controls.includes(b)){
+   if(b.matches('.heroCard.chosen'))return use(by('enterHero'));
+   return use(b);
+  }
+  use(row.def);
+ }
+ function route(){
+  const n=u4NavTarget();
+  if(n?.t&&u4Go(n.t)){u4Expand(false);toast('TỰ ĐI TỚI · '+n.label.toUpperCase())}
+  else toast('CHƯA CÓ ĐƯỜNG TỚI MỤC TIÊU');
+ }
+ const swallow=e=>{e.preventDefault();e.stopImmediatePropagation()};
+ function inGame(k,e){
+  const p=G.Q59Tap?.active;
+  if(U4.expanded&&(k==='Escape'||k==='t')){swallow(e);if(!e.repeat)u4Expand(false);return true}
+  if(U4.expanded&&(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','Enter'].includes(k)||/^[3-9]$/.test(k)))return false;
+  if(k==='Escape'||k==='x'||k==='h'||k==='n'||k==='Enter'||k==='e'||k==='t'||p&&/^[345]$/.test(k)){
+   swallow(e);if(e.repeat)return true;
+   if(k==='Escape')pause();
+   else if(k==='x')p?G.Q59Tap.exit():u4AskRetreat();
+   else if(k==='t'&&!p)u4Expand(true);
+   else if(k==='h'&&!p)u4UseKit();
+   else if(k==='n'&&!p)route();
+   else if(k==='e'||k==='Enter')p?scan():u4Act();
+   else if(p&&/^[345]$/.test(k))G.Q59Tap.swap(Number(k)-3);
+   schedule();return true;
+  }
+  if(k==='k'&&!e.repeat)u4Cancel();
+  return true;
+ }
+
+ window.addEventListener('keydown',e=>{
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey){
+   // Browser accelerators must never leak into the game's letter shortcuts.
+   e.stopImmediatePropagation();return;
+  }
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(help.open){
+   if(k==='Escape'||k==='Enter'||k==='?'||k==='/'){swallow(e);if(!e.repeat)help.close()}
+   else e.stopImmediatePropagation();
+   return;
+  }
+  if(k==='?'||k==='/'||k==='F1'){swallow(e);if(!e.repeat)open();return}
+  if(mode==='play'){
+   if(k==='t'||k==='Tab'||U4.expanded)intent();
+   if(inGame(k,e))return;
+   U4.expandAt=Date.now();
+  }
+  const root=current();
+  if(!root)return;
+  if(mode==='tape'&&k==='Escape')return;
+  if(mode==='dying')return;
+  if(k==='Shift'||k==='CapsLock')return;
+  intent();
+  const row=read(root);
+  if(k==='Escape'){
+   swallow(e);if(e.repeat)return;
+   if(root.open){root.close();schedule();return}
+   const exp=root.querySelector('details[open]');
+   if(exp&&exp.contains(doc.activeElement)){exp.open=false;focus(exp.querySelector('summary'));schedule();return}
+   if(row.back)use(row.back);
+   else if(mode==='perk'&&G.Q4K?.pending){
+    // Returning to the street defers a gate selection. The next gate interaction reoffers it.
+    const a=G.Q4K;
+    if(a.after){
+     a.pending=false;a.offer=null;a.after=null;root.classList.add('hidden');clearKeys();
+     const dx=player.x-EXIT.x,dy=player.y-EXIT.y,d=Math.hypot(dx,dy);
+     const safe=freeNear(EXIT.x+(d?dx/d:-1)*74,EXIT.y+(d?dy/d:0)*74);
+     Object.assign(player,safe);mode='play';toast('QUAY LẠI CỔNG ĐỂ CHỌN KÝ ỨC');
+    }else{a.pending=false;a.offer=null;a.contract=null;root.classList.add('hidden');ldAccepted=false;clearKeys();ldPrepare()}
+   }else if(mode==='duelEnd5'&&row.controls.length)use(row.controls.at(-1));
+   else if(mode==='menu')focus(by('start'));
+   return;
+  }
+  const arrows=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'];
+  if(k==='Enter'||k===' '){
+   swallow(e);
+   if(!e.repeat)enter(row);
+  }else if(arrows.includes(k)){
+   swallow(e);
+   const b=doc.activeElement;
+   if(b.tagName==='SELECT'&&(k==='ArrowLeft'||k==='ArrowRight')){
+    b.selectedIndex=(b.selectedIndex+(k==='ArrowRight'?1:-1)+b.options.length)%b.options.length;
+    b.dispatchEvent(new Event('change',{bubbles:true}));return;
+   }
+   walk(root,row,k,e.shiftKey);
+  }else if(row.map.has(k)){
+   swallow(e);if(!e.repeat)use(row.map.get(k));
+  }else if(k.length===1)e.stopImmediatePropagation();
+ },true);
+ // Key hints follow only panels being replaced, never per-frame HUD text.
+ const mo=new MutationObserver(rows=>{
+  if(!doc.body.classList.contains('keyboard59'))return;
+  if(rows.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains('keyHint59'))))schedule();
+ });
+ for(const el of [by('dialog'),by('titleScreen'),by('settings57'),by('skin444'),by('u4list'),by('a5perk')]){
+  if(el)mo.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+ }
+ doc.addEventListener('pointerdown',()=>{doc.body.classList.remove('keyboard59');clean()},true);
+ doc.addEventListener('focusin',()=>{if(doc.body.classList.contains('keyboard59'))schedule()});
+ const tracker=doc.querySelector('.u4pill');
+ tracker?.setAttribute('aria-keyshortcuts','t n');
+ help.addEventListener('close',schedule);
+ for(const el of doc.querySelectorAll('dialog'))el.addEventListener('close',schedule);
+ const offer=G.Q4K;
+ if(offer&&typeof Q4!=='undefined')Q4.onEnter.push(()=>{if(offer.el)schedule()});
+ const keyNames={u4attack:'j',u4dash:'k',u4jump:'Space',u4over:'q',u4bag:'h',u4act:'e Enter',u4menu:'Escape',
+  u4sup0:'1',u4sup1:'2',u4run:'x',tap59hero0:'3',tap59hero1:'4',tap59hero2:'5',tap59exit:'x',
+  pause:'Escape',mute:'m',archive:'b',scan:'e Enter',transform:'q',q4skill0:'r',q4skill1:'v',q4dossierBtn:'b'};
+ for(const [id,k] of Object.entries(keyNames))by(id)?.setAttribute('aria-keyshortcuts',k);
+ if(!U4.touch)intent();
+ G.Q59Keys={open};
+})();

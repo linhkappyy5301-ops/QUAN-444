@@ -43,7 +43,6 @@ function ldTick(dt){for(let k of Object.keys(ldTemp)){ldTemp[k]-=dt;if(ldTemp[k]
  if(ldEvent&&!ldEvent.done&&areaTime>7&&dist(player,START)>100)ldFireEvent();let r=ldRival;
  if(r&&['ally','race'].includes(r.state)){r.time-=dt;if(r.time<=0)r.state='departed';else{let tx=player.x+(r.state==='race'?70:-55),ty=player.y+25,dx=tx-r.x,dy=ty-r.y,dd=Math.hypot(dx,dy);if(dd>20){r.face=dx<0?-1:1;moveO(r,dx/dd*125*dt,dy/dd*125*dt,12)}if(r.state==='ally'&&areaTime>=ldRivalAt){let m=enemies.find(e=>!e.dead&&dist(e,r)<145&&visible(r,e));if(m){hitEnemy(m,16,false);ldRivalAt=areaTime+1.45;slash.push({x:m.x,y:m.y,t:.3,max:.3,color:'#73ecd6',r:36})}}}}
  if(ldRace&&!ldRace.done){if(kills-ldRace.start>=2){ldRace.done=true;ldEventBonus+=25;LD.rival=Math.min(5,LD.rival+1);ldSave();toast('THẮNG KÍNH GỈ · +25 XU KHI RÚT VỀ')}else if(areaTime>=ldRace.end){ldRace.done=true;toast('KÍNH GỈ · HẾT THỜI GIAN ĐUA')}}
- if(LD.aid&&areaTime>=ldAIAt&&(enemies.some(e=>!e.dead&&dist(e,player)<140&&visible(player,e))||boss?.awake&&!boss.dead&&dist(boss,player)<230)){let a=supports().filter(i=>supportCD[i]<=0);if(a.length){support(a.includes(2)&&party[active].hp<party[active].maxhp*.65?2:ldRand(a));ldAIAt=areaTime+6.2+Math.random()*2}}
 }
 function burst(x,y,color,count){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,v=20+Math.random()*75;particles.push({x,y,z:18+Math.random()*35,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:15+Math.random()*70,color,life:.2+Math.random()*.55,max:.75,size:1+Math.random()*3})}if(particles.length>350)particles.splice(0,particles.length-350)}
 function ring(x,y,color,r=90,t=.5){slash.push({x,y,t,max:t,color,r})}
@@ -141,8 +140,16 @@ function streetProp(x,y,k){if(!inView(x,y,80))return;let q=pr(x,y),col=stage?'#7
 function drawGate25(t){let q=pr(EXIT.x,EXIT.y);let ready=ldReady(),col=ready?'#b0f69b':'#f97768';ground(EXIT.x-35,EXIT.y-25,70,50,'#202c2d',col);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],33,17,0,0,7);ctx.stroke();light(q[0],q[1]-6,47,ready?'#94fd9c44':'#ff554433');label(EXIT.x,EXIT.y,30,ready?'CỔNG THOÁT · MỞ':'CỔNG THOÁT',col,12)}
 function drawCrystal(c,t){let col=c.type==='blood'?'#ff6b85':'#baff7e',z=12+Math.sin(t*4+c.x)*4,q=pr(c.x,c.y,z);shadow3(c.x,c.y,13);light(q[0],q[1]-8,31,c.type==='blood'?'#ff56894d':'#8fe95a4d');poly([[c.x-8,c.y,z],[c.x,c.y,z+23],[c.x+8,c.y,z],[c.x,c.y,z-8]],col,'#fff2bd');poly([[c.x,c.y,z+23],[c.x+8,c.y,z],[c.x,c.y,z-8]],c.type==='blood'?'#a42b58':'#4a9f54')}
 function drawSample(s,t){let q=pr(s.x,s.y,14),col=s.type==='Máu'?'#f35a93':s.type==='Sắt'?'#83d5b8':'#cbdcff';shadow3(s.x,s.y);light(q[0],q[1],33,col+'55');ctx.strokeStyle=col;ctx.lineWidth=2;for(let j=0;j<5;j++){let a=j*Math.PI*2/5+t*.2;ctx.beginPath();ctx.moveTo(q[0],q[1]+7);ctx.lineTo(q[0]+Math.cos(a)*13,q[1]-6+Math.sin(a)*8);ctx.stroke();ctx.fillStyle=col;ctx.fillRect(q[0]+Math.cos(a)*13-2,q[1]-8+Math.sin(a)*8,4,4)}ctx.fillStyle='#fff3be';ctx.fillRect(q[0]-3,q[1]-3,6,6);label(s.x,s.y,42,'⌖',col,13)}
-function mob25(e,t){let z=e.type==='fly'?32+Math.sin(t*5+e.phase)*8:0,q=pr(e.x,e.y,z);shadow3(e.x,e.y,22);sprite('crawler',q[0],q[1],e.mutated?72:e.type==='fly'?44:55,e.dir,e.hit>0?.65:1,e.type==='fly'?.78:1);if(e.frozen>0){light(q[0],q[1]-23,27,'#c0edff88');ctx.strokeStyle='#d5f4ff';ctx.strokeRect(q[0]-18,q[1]-42,36,42)}if(e.marked>0)label(e.x,e.y,z+61,'⌖','#83fddd');ctx.fillStyle='#1c141a';ctx.fillRect(q[0]-18,q[1]-57,36,4);ctx.fillStyle=e.hp>0?'#d6736e':'#222';ctx.fillRect(q[0]-18,q[1]-57,36*clamp(e.hp/e.max,0,1),3)}
-function drawBoss25(b,t){let q=pr(b.x,b.y);shadow3(b.x,b.y,54);if(b.action==='warn'){let r=119+Math.sin(t*12)*5;ctx.strokeStyle='#ff604e';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.57,0,0,7);ctx.stroke()}sprite('boss',q[0],q[1],132,player.x<b.x?-1:1,b.flash?.65:1);if(b.frozen)light(q[0],q[1]-55,67,'#ceefff77');label(b.x,b.y,143,'MỒM CỐNG','#fa9e83',14)}
+function mob25(e,t){
+ const size=globalThis.Q59Size,z=e.type==='fly'?32+Math.sin(t*5+e.phase)*8:0,q=pr(e.x,e.y,z);
+ const h=size?.height(e)??(e.mutated?72:e.type==='fly'?44:55);
+ shadow3(e.x,e.y,h*.42);
+ sprite('crawler',q[0],q[1],h,e.dir,(e.hit>0?.65:1)*(size?.alpha(e,q,h)??1),e.type==='fly'?.78:1);
+ if(e.frozen>0){light(q[0],q[1]-h*.5,h*.57,'#c0edff88');ctx.strokeStyle='#d5f4ff';ctx.strokeRect(q[0]-h*.45,q[1]-h,h*.9,h)}
+ if(e.marked>0)label(e.x,e.y,z+(size?.z(h,e.qKind?31:17)??61),'⌖','#83fddd');
+ if(size)return size.bar(e,q,h);
+ ctx.fillStyle='#1c141a';ctx.fillRect(q[0]-18,q[1]-57,36,4);ctx.fillStyle=e.hp>0?'#d6736e':'#222';ctx.fillRect(q[0]-18,q[1]-57,36*clamp(e.hp/e.max,0,1),3)}
+function drawBoss25(b,t){const size=globalThis.Q59Size,h=size?.height({type:'boss'})??132,q=pr(b.x,b.y);shadow3(b.x,b.y,h*.42);if(b.action==='warn'){let r=119+Math.sin(t*12)*5;ctx.strokeStyle='#ff604e';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.57,0,0,7);ctx.stroke()}sprite('boss',q[0],q[1],h,player.x<b.x?-1:1,(b.flash?.65:1)*(size?.alpha(b,q,h)??1));if(b.frozen)light(q[0],q[1]-h*.46,h*.52,'#ceefff77');label(b.x,b.y,size?.z(h,9)??143,'MỒM CỐNG','#fa9e83',14)}
 // 5.7 · Animation uses distance traveled, never controls speed, damage or collision.
 const gait57=new WeakMap();
 const atlases57=['duy','dung','linh'].map((id,i)=>{
@@ -151,9 +158,9 @@ const atlases57=['duy','dung','linh'].map((id,i)=>{
 });
 // Axis through the pelvis and bottom of each boot, in quarter-sheet coordinates.
 const soles57=[
- [[.47,.914],[.48,.928],[.47,.934],[.48,.944]],
- [[.53,.905],[.46,.947],[.53,.94],[.46,.956]],
- [[.45,.938],[.45,.937],[.45,.934],[.45,.96]]
+ [[.47,.914],[.48,.928],[.47,.934],[.431,.944]],
+ [[.53,.905],[.443,.947],[.53,.94],[.404,.956]],
+ [[.45,.938],[.407,.937],[.45,.934],[.405,.96]]
 ];
 // A contact stays on its original piece of pavement as the camera tracks the
 // actor. Keep just two recent shoe prints per actor, independent of particles,
@@ -186,14 +193,14 @@ function shoeSpray57(g,t,alpha){
 }
 // A short accent on the contact frame. A burst of light for the shutter,
 // a released string for Linh, and the direction of Duy's three strikes.
-function strike57(i,o,h,p,face,alpha){
+function strike57(i,step,beast,h,p,face,alpha){
  const power=1-Math.abs(p-.4)/.26;
  if(power<=0)return;
  ctx.save();ctx.scale(face,1);ctx.globalAlpha=alpha*power;
  if(i===0){
-  const up=o.q4step===2,beast=over>0;
+  const up=step===2;
   ctx.translate(beast?35:26,-h*(beast?.31:.58));
-  ctx.rotate(up?-1.06:o.q4step===1?-.18:.13);
+  ctx.rotate(up?-1.06:step===1?-.18:.13);
   ctx.fillStyle=beast?'#bdff74':'#ffb65c';
   for(let k=-1;k<=1;k++){
    const len=k?14:24,y=k*6;
@@ -210,81 +217,203 @@ function strike57(i,o,h,p,face,alpha){
  }
  ctx.restore();
 }
-function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
- const still=globalThis.Q4J?.state?.reduce;
- const base=atlases57[i],face=o.face||1,normal=pose===chars[i].normal||pose==='human-run';
+// 5.9 · A stride is two footfalls. Lengths are world units. The camera, feet
+// and effects share the same ground reference, even on a diagonal.
+const stride59=[
+ {span:68,lift:3.4,pitch:.056,brake:.059,breath:2.9}, // Duy drives forward
+ {span:61,lift:2.6,pitch:.031,brake:.048,breath:3.3}, // Dũng steadies the lens
+ {span:71,lift:4.1,pitch:.042,brake:.052,breath:2.5}  // Linh springs off the toe
+];
+function ease59(k){k=clamp(k,0,1);return k*k*(3-2*k)}
+function pulse59(k,peak,end){return k<peak?ease59(k/peak):1-ease59((k-peak)/(end-peak))}
+function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  let g=gait57.get(o);
- if(!g||g.hero!==i||t<g.time||t-g.time>.25){
+ if(!g||g.hero!==i||t<g.time||t-g.time>.25||(o.x-g.x)**2+(o.y-g.y)**2>1600){
   g={hero:i,x:o.x,y:o.y,cycle:i*.23,time:t,air:false,run:false,lean:0,dx:face,dy:0,
-     land:-1,started:-1,stopped:-1,next:0,prints:[{time:-1},{time:-1}]};
+     speed:0,land:-1,started:-1,stopped:-1,moveAt:t,next:0,prints:[{time:-1},{time:-1}]};
   gait57.set(o,g);
  }
  const dt=Math.min(.07,t-g.time),dx=o.x-g.x,dy=o.y-g.y,travel=Math.hypot(dx,dy);
- const landing=isPlayer&&o.ground&&g.air,attack=isPlayer&&o.attack>0;
- const rush=isPlayer&&i===0&&globalThis.Q444Next?.state?.rush;
- const dash=isPlayer&&(o.dash>0||rush),oldCycle=g.cycle;
+ const landing=isPlayer&&o.ground&&g.air,oldCycle=g.cycle,style=stride59[i];
  g.air=isPlayer&&!o.ground;g.x=o.x;g.y=o.y;g.time=t;
- const running=moving&&!attack&&!g.air;
- let advance=0;
- if(moving&&travel>0&&travel<40){
-  g.dx=(IX*dx+IY*dy)/travel;g.dy=(IX*dy-IY*dx)/travel;
-  if(running){advance=travel/[63,57,60][i];g.cycle=(oldCycle+advance)%1}
+ if(travel>.01){
+  g.dx=(IX*dx+IY*dy)/travel;g.dy=(IX*dy-IY*dx)/travel;g.moveAt=t;
  }
+ // Use resolved movement, so walking into a solid wall plants a foot. Keep
+ // small gaps in the follower's sampled trail from resetting the cycle.
+ // Feet keep time under a moving attack. Holding the attack button should
+ // never reset the stride on each shot or silence the next landing.
+ const running=moving&&!g.air&&!dash&&t-g.moveAt<.067;
+ const speed=dt>0?travel/dt:g.speed;
+ if(!running)g.speed=0;
+ else g.speed+=(!g.run?1:1-Math.exp(-16*dt))*(Math.min(speed,410)-g.speed);
+ const pace=g.speed/(1.4*chars[i].speed);
+ g.sprint=ease59((pace-.94)/.38);g.weight=ease59(pace/.92);
+ const span=style.span*(.87+.13*g.weight+.17*g.sprint);
+ const advance=running?travel/span:0;
+ g.cycle=(oldCycle+advance)%1;
  if(landing)g.land=t;
  if(running&&!g.run){g.started=t;g.stopped=-1}
  if(!running&&g.run){
-  g.stopped=g.air||attack?-1:t;g.started=-1;
-  if(!still&&normal&&g.stopped===t)g.cycle=g.cycle<.5?.375:.875;
+  g.stopped=g.air||acting||dash?-1:t;
+  g.started=-1;
+  if(g.stopped===t)g.cycle=g.cycle<.5?.375:.875;
  }
  g.run=running;
  const step=Math.floor(oldCycle*2+.5)!==Math.floor((oldCycle+advance)*2+.5);
- const fast=dt>0&&travel>dt*225&&travel<40;
- if(still||travel>=40){
+ if(isPlayer&&(step||landing)&&mode==='play'){
+  globalThis.Q59Sound?.play?.(landing?'land':'step',i,{x:o.x,y:o.y,speed});
+ }
+ if(still){
   g.prints[0].time=g.prints[1].time=-1;
  }else if(isPlayer){
-  if(landing||!g.air&&fast&&(step||dash&&t-g.prints[g.next].time>.085)){
+  if(landing||!g.air&&(step&&speed>146||dash&&travel>.1&&t-g.prints[g.next].time>.085)){
    shoePrint57(g,o,t,landing,stage===1||hash(Math.floor(o.x/68),Math.floor(o.y/52))>.54);
   }
-  if(t-g.prints[g.next].time<.245){ctx.save();shoeSpray57(g,t,alpha);ctx.restore()}
  }
- // Rigid pivot about the soles. The extending frames briefly leave the ground,
- // while both passing frames stay planted. Never scale or move the hitbox.
- const phase=g.cycle*2%1,flight=phase<.5?Math.sin(phase*Math.PI*2):0;
- const lift=!still&&running?flight*flight*(fast?3.15:2.1):0;
- const stroke=attack?1-clamp(o.attack/.24,0,1):0;
- const contact=attack?Math.max(0,1-Math.abs(stroke-.4)/.32):0;
- const impulse=(i===0?1:-1)*face*contact;
- const start=Math.max(0,1-(t-g.started)/.105),stop=Math.max(0,1-(t-g.stopped)/.155);
- const land=Math.max(0,1-(t-g.land)/.16);
- const lean=dash?.083*g.dx:attack?.042*impulse:
-  g.air?clamp((o.vz||0)/5200,-.04,.04)*face:
-  (running?.024+.055*start:-.054*stop)*g.dx+land*.046*face;
- g.lean=still?0:g.lean+(lean-g.lean)*(1-Math.exp(-30*dt));
- const breathe=still||running||attack||g.air?0:Math.sin(t*2.85+i*1.8)*.008;
- ctx.save();
- ctx.translate(q[0],q[1]-lift);
- if(!still)ctx.rotate(g.lean+breathe);
- // The wardrobe renderer adds its own legacy bob. Counter it at the shared
- // contact point so all skins land on the same beat as the default actors.
+ // Contact -> compression -> push-off -> flight. Pass poses are cells 1,3.
+ g.phase=(g.cycle*2+.5)%1;
+ const start=1-ease59((t-g.started)/.126),stop=pulse59(t-g.stopped,.052,.187);
+ const land=pulse59(t-g.land,.038,.166);
+ const intent=dash?.138*g.dx:g.air?clamp((o.vz||0)/3800,-.075,.075)*face:
+  (running?style.pitch*(g.weight+.95*start+.51*g.sprint):-style.brake*stop)*g.dx+land*.068*face;
+ g.lean=still?0:g.lean+(intent-g.lean)*(1-Math.exp(-34*dt));
+ return g;
+}
+// Evolved Dũng's source is a single camera pose. Pivot the two legs from
+// behind his coat, keeping the lens locked on the target. The cut lines lie
+// inside the trouser folds of the 1101 × 1118 source. No stretched artwork.
+const hunter59=[
+ [[50,955],[300,820],[414,813],[415,941],[366,1040],[358,1118],[126,1118]],
+ [[496,869],[581,828],[742,831],[866,1118],[507,1118]],
+ [[0,0],[1101,0],[1101,800],[768,800],[733,845],[611,889],[475,860],[375,914],[226,900],[50,931],[0,931]]
+];
+function hunterRun59(g,h,face,alpha){
+ const im=assets['dung-evo'];
+ if(!loaded('dung-evo')||im.naturalWidth!==1101||im.naturalHeight!==1118)return false;
+ const stride=Math.sin((g.cycle+.11)*Math.PI*2)*(.18+.18*g.weight);
+ ctx.save();ctx.scale(face*h/1118,h/1118);ctx.translate(-530,-1118);ctx.globalAlpha=alpha;
+ for(let j=0;j<3;j++){
+  ctx.save();
+  if(j<2){
+   const x=j===0?342:590;
+   ctx.translate(x,858);ctx.rotate(j===0?stride:-stride);ctx.translate(-x,-858);
+  }
+  ctx.beginPath();const edge=hunter59[j];
+  ctx.moveTo(edge[0][0],edge[0][1]);
+  for(let k=1;k<edge.length;k++)ctx.lineTo(edge[k][0],edge[k][1]);
+  ctx.closePath();ctx.clip();ctx.drawImage(im,0,0);ctx.restore();
+ }
+ ctx.restore();
+ return true;
+}
+function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
+ const still=!!globalThis.Q4J?.state?.reduce,base=atlases57[i],style=stride59[i];
+ const assist=!isPlayer&&!ally&&o.max>0;
+ const fx=(isPlayer||assist)&&globalThis.Q59FX?.pose?.(i);
+ const special=fx&&(fx.kind==='skill'||fx.kind==='ult'||fx.kind==='support');
+ const rush=isPlayer&&i===0&&globalThis.Q444Next?.state?.rush;
+ const dash=isPlayer&&(o.dash>0||rush);
+ const evo=i===0?pose.startsWith('duy-'):pose===chars[i].evo;
+ const called=assist&&o.t<.41;
+ const acting=!dash&&(called||special||isPlayer&&o.attack>0);
+ const stroke=acting?clamp(special&&fx.duration>0?fx.age/fx.duration:called?o.t/.41:1-(o.attack||0)/.24,0,1):0;
+ // When moving, blend out through the next real stride instead of a held
+ // guard pose. The hit and recoil still play in full.
+ const attack=acting&&(!moving||assist||stroke<.8);
+ const step=called||special?2:o.q4step||0;
+ const face=attack&&fx?.dir?fx.dir:o.face||1;
+ const g=sample59(i,o,t,moving&&!assist,isPlayer,face,still,dash,attack);
+ if(!still&&isPlayer&&t-g.prints[g.next].time<.245){
+  ctx.save();shoeSpray57(g,t,alpha);ctx.restore();
+ }
+ const landing=t-g.land,planting=!still&&!g.air&&!attack&&!dash&&!g.run&&t-g.stopped<.065;
+ // Roll from heel to toe around the point of contact. Rotating back about
+ // the sole cancels the horizontal offset at shoulder level.
+ const running=g.run||planting,phase=g.phase;
+ let x=0,lift=0,angle=g.lean;
+ if(!still){
+  if(g.run){
+   const stride=.48+.52*g.weight+.25*g.sprint;
+   const roll=Math.cos(phase*Math.PI*2)*stride*3.6;
+   x=roll*g.dx;
+   lift=style.lift*stride*Math.sin(Math.PI*clamp((phase-.43)/.57,0,1))**2-roll*g.dy*ID;
+   angle-=x/(h*.81);
+   angle+=Math.sin(g.cycle*Math.PI*2)*.013*face;
+  }else if(!attack&&!dash&&!g.air){
+   const breath=t*style.breath+i*1.97;
+   angle+=(.011*Math.sin(breath)+.004*Math.sin(breath*.42))*face;
+  }
+  if(!g.air&&landing<.18)lift+=1.9*pulse59(landing,.105,.18);
+  if(evo&&i===2&&!g.air){
+   // Wings carry the archer between steps.
+   lift=4+1.65*Math.sin(t*5.3)+lift*.46;
+  }
+  if(attack){
+   // An accelerating wind-up, a held contact and a quieter recovery.
+   // The draw clock follows the combat timer through hit-stop.
+   const wind=pulse59(stroke,.15,.31),release=pulse59(stroke,.39,.75),settle=pulse59(stroke,.75,1);
+   if(i===0){
+    const heavy=step===2;
+    x+=face*(-2.7*wind+(heavy?6.4:4.9)*release-.7*settle);
+    angle+=face*(-.082*wind+(heavy?.031:.085)*release-.025*settle);
+    if(heavy)lift+=pulse59(stroke,.49,.86)*4.2;
+   }else if(i===1){
+    // Brace the camera, absorb the shutter kick and recover over the tripod foot.
+    x+=face*(1.2*wind-2.6*release+.65*settle);
+    angle+=face*(.032*wind-.061*release+.018*settle);
+   }else{
+    x+=face*(-1.2*wind-2.7*release+.5*settle);
+    angle+=face*(.038*wind-.086*release+.021*settle);
+    if(special)lift+=pulse59(stroke,.38,.96)*6;
+   }
+  }
+  if(isPlayer&&fx?.kind==='evolve'&&fx.duration>0){
+   const k=fx.age/fx.duration;
+   lift+=9*pulse59(k,.41,.88);angle-=face*.08*pulse59(k,.34,.69);
+  }
+ }
+ if(assist)alpha*=Math.min(1,(o.max-o.t)/.22);
+ const strideCell=Math.floor(g.cycle*4);
+ // Use Duy's tucked knee at the peak of the running bound in monster form.
+ const bound=!still&&evo&&i===0&&g.run&&phase>.55&&phase<.91;
+ if(bound)lift+=4;
+ const guard=i===0&&!evo&&attack&&stroke>.8;
+ if(i===0){
+  if(attack){
+   if(!evo&&globalThis.Q4J?.state?.sheetOK)
+    pose='duyatk:'+(guard?7:step*2+(stroke<.29?1:2));
+   else pose=evo?'duy-attack':'human-attack';
+  }else{
+   pose=(evo?'duy-':'human-')+(bound||g.air?'jump':running||dash?'run':'idle');
+  }
+  h=q444SpriteH(pose);
+ }
+ ctx.save();ctx.translate(q[0]+x,q[1]-lift);
+ if(!still)ctx.rotate(angle);
  const skins=globalThis.Q444Skins;
- // Hold the planted passing frame for the first 55ms of a stop.
- const planting=!still&&normal&&!g.air&&!attack&&!running&&t-g.stopped<.055;
- const skinned=skins&&(i===0&&skins.current!=='original'||i===2&&skins.currentLinh!=='original');
  let painted=false;
- if(skinned){
-  const origin=[0,!still&&(running||planting)?2*Math.pow(Math.cos(g.cycle*Math.PI*2),2):0];
-  painted=i===0?skins.actor(o,planting?'human-run':pose,origin,g,moving||planting,alpha,isPlayer):
-                skins.actorLinh(o,pose,origin,g,moving||planting,alpha,isPlayer,h);
+ if(skins&&(i===0&&skins.current!=='original'||i===2&&skins.currentLinh!=='original')){
+  const move=attack?'attack':g.air||bound?'jump':running||dash?'run':'idle';
+  if(i===0){
+   const k=guard?2:skins.frame(evo,move,g.cycle,step,stroke);
+   painted=skins.ink(ctx,skins.current,evo,k,0,0,evo?84:75,face,alpha);
+  }else{
+   const k=skins.linFrame(move,phase);
+   painted=skins.linInk(ctx,skins.currentLinh,evo,k,0,0,h,face,alpha);
+  }
  }
+ if(!painted&&i===1&&evo&&g.run&&!still)painted=hunterRun59(g,h,face,alpha);
  if(!painted){
-  const airborne=normal&&g.air&&!attack&&i!==0;
-  const frame=normal&&!attack?(running||airborne||planting?base.run:base.rest):null;
-  if((isPlayer||ally)&&frame&&frame.complete&&frame.naturalWidth>0){
+  const airborne=g.air&&i!==0;
+  const stride=running||airborne||dash;
+  const frame=!evo&&!attack&&(!g.air||airborne)?(stride?base.run:base.rest):null;
+  if(frame&&frame.complete&&frame.naturalWidth>0){
    ctx.save();ctx.globalAlpha=alpha;ctx.scale(face,1);
    const height=[75,70,72][i];
    ctx.imageSmoothingEnabled=true;
-   if(running||airborne||planting){
-    const k=airborne?(o.vz>0?1:2):Math.floor(g.cycle*4);
+   if(stride){
+    const k=dash?0:airborne?(o.vz>85?1:o.vz<-108?3:2):strideCell;
     const [ax,ay]=soles57[i][k],size=height*(i===0?1.035:1.055);
     ctx.drawImage(frame,k%2*256,(k>>1)*256,256,256,-size*ax,-size*ay,size,size);
    }else{
@@ -292,13 +421,9 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
     ctx.drawImage(frame,-w/2,-height,w,height);
    }
    ctx.restore();
-  }else{
-   // The final sheet cell returns Duy's hands to guard before idle.
-   const guard=!still&&pose.startsWith('duyatk:')&&stroke>.8;
-   sprite(guard?'duyatk:7':pose,0,0,h,face,alpha);
-  }
+  }else sprite(pose,0,0,h,face,alpha);
  }
- if(!still&&attack&&!rush)strike57(i,o,h,stroke,face,alpha);
+ if(!still&&attack&&!rush)strike57(i,step,evo,h,stroke,face,alpha);
  ctx.restore();
 }
 
@@ -312,7 +437,6 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  if(ldAccepted)add(EXIT.x,EXIT.y,()=>drawGate25(t));
  for(let e of enemies)if(!e.dead)add(e.x,e.y,()=>mob25(e,t));if(boss&&!boss.dead)add(boss.x,boss.y,()=>drawBoss25(boss,t));
  if(ldRival&&ldRival.state!=='departed'){let r=ldRival;add(r.x,r.y,()=>{let q=pr(r.x,r.y);shadow3(r.x,r.y);sprite('rival',q[0],q[1],68,r.face);label(r.x,r.y,81,r.state==='ally'?'ĐỒNG MINH':r.state==='race'?'ĐỐI THỦ':'KÍNH GỈ · E','#ffd090',11)})}
- globalThis.Q4DEM?.companions(add,t);
  for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));add(player.x,player.y,()=>drawPerson(active,player,t,true));
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}

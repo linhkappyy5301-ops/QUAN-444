@@ -13,7 +13,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 assert(html.includes('href="bai444.css"'),'bai444.css linked');
@@ -145,6 +145,32 @@ for(let run=0;run<6;run++){
  const coins=LD.coins;finish(true);assert.equal(LD.coins,coins);
  assert.equal(Object.keys(Q4SG.MAPS).length,2);
 }
+// In the actual world draw queue, an assist is the only reason to render
+// a second team member. The assisted character disappears on expiry.
+const renderActor=actor57;
+const seenTeam=[];
+actor57=function(i,...rest){seenTeam.push(i);return renderActor(i,...rest)};
+function teamAt(t){seenTeam.length=0;draw(t);return seenTeam.slice().sort().join(',')}
+const oldAid=LD.aid;
+LD.aid=true; // An old save with automatic backup enabled may still exist.
+for(let leader=0;leader<3;leader++){
+ chosen=leader;ldContract=null;ldAccepted=false;ldRewarded=false;
+ ldBrief(D.contract());ldDeploy();
+ for(let t=0;t<7;t++)update(.05);
+ assert.equal(teamAt(.35),String(leader),'solo exploration');
+ enemies.push(q4Enemy('crawler',player.x+45,player.y,0));
+ player.inv=1;update(.05);
+ assert.equal(summons.length,0,'nearby threat must wait for an assist command');
+ assert.equal(teamAt(.4),String(leader),'solo until manual assist');
+ const ally=(leader+1)%3;
+ support(ally);assert.equal(summons.length,1);
+ assert.equal(teamAt(.45),[leader,ally].sort().join(','),'one active assist');
+ for(let t=0;t<32;t++){player.inv=1;update(.05)}
+ assert.equal(summons.length,0);
+ assert.equal(teamAt(2),String(leader),'solo after assist');
+}
+actor57=renderActor;LD.aid=oldAid;
+console.log('PASS dem444: three solo leads, each temporary assist appears and expires.');
 assert.equal(D.book.ends,7);assert.equal(D.book.scans,7);
 console.log('PASS dem444: 6 contracts, 18 reachable XYZ stages, three heroes, three guardians and endings, one payout per run.');
 })()`,c);

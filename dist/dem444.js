@@ -1,4 +1,4 @@
-// QUẬN 444 · Phố Khối 5.8. One extra contract in the original district engine.
+// QUẬN 444 · Phố Khối 5.9. One extra contract in the original district engine.
 // No new canvas, player loop, camera, inventory, or campaign replacement.
 (function(){
 'use strict';
@@ -115,8 +115,10 @@ q4Layout=function(spec){
  try{return layout.apply(this,arguments)}finally{delete sg.MAPS[m.id]}
 };
 const onRoom=(spec,i)=>{
- initWalk();state.coins=[];state.echo=[];state.streak=[];state.timer=0;state.seen.clear();
+ route=[];nextRoute=0;cells=null;
+ state.coins=[];state.echo=[];state.streak=[];state.timer=0;state.seen.clear();
  if(i===0){state.bits=0;state.ending=-1}
+ G.Q59Reel?.enter(spec,i);
  if(!spec.dem)return;
  const m=maps[i];sg.img(art(m,true));
  // Two Saigon encounters, then the local guardian, with the native wave delay.
@@ -140,6 +142,7 @@ q4Enemy=function(type,x,y,k){
  // Let regular hit, stun, bleed, scan, experience and reward logic see one normal enemy.
  delete e.sg;delete e.sgName;delete e.qKind;delete e.qAI;
  Object.assign(e,{hp,max:hp,dem:Q4.idx,ai:true,type:'dem',cool:1.25,st:'track',turn:0,trail:[]});
+ G.Q59Sound?.play('boss',active,{stage:Q4.idx});
  ldSpeak('Dũng',tips[Q4.idx],1,true);return e;
 };
 function nearResident(){
@@ -159,7 +162,7 @@ ldTryInteract=function(force=false){
   else{ldBuff('photo',55);ldBuff('energy',55)}
   play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'TĂNG TẦM QUÉT + HỒI NĂNG LƯỢNG'));
  };
- if(record){
+ if(record&&!G.Q59Reel){
   // A resident's three spoon taps, pipe knocks or bike bell live under the dialogue.
   const soundId=b.record;
   const notes=[[920,920,1160],[235,198],[1460,1820]][soundId];
@@ -168,9 +171,11 @@ ldTryInteract=function(force=false){
   },n*(soundId===0?180:245)));
  }
  ldModal(n.name,record?'BĂNG CƯ DÂN 0'+(b.record+1):'CHUYỆN BÊN ĐƯỜNG',
+ record&&G.Q59Reel ? G.Q59Reel.resident(b.record,n,lines[n.id],memories[b.record]) :
  '<div class="ldClient"><img class="demFace" src="'+n.asset+'" alt=""><p>'+(lines[n.id]||'Đi cẩn thận nghen.')+'</p></div>'+
  (record?'<p class="demTape">▣　'+memories[b.record]+'</p>':''),
  [['NHẬN CƠM · HỒI 30 HP + KHIÊN',()=>accept('heal')],['NHẬN PIN MÁY QUÉT',()=>accept('scan')],['ĐỂ SAU',()=>play()]],'demTalk');
+ if(record)G.Q59Reel?.listen(true);
  return true;
 };
 const oldScan=scan;
@@ -194,15 +199,19 @@ finish=function(win){
  const choices=[['NGẮT SÓNG',()=>settle(0)],['THU MỘT ĐOẠN TRƯỚC KHI TẮT',()=>settle(1)]];
  if(state.bits===7)choices.unshift(['GHÉP NHỊP CỦA CẢ HẺM',()=>settle(2)]);
  choices.push(['QUAY LẠI PHỐ',returnToStreet]);
- ldModal('Sau nhịp hai','BẾN KÊNH · RẠNG SÁNG','<p>“Một, hai…” Lần này Duy nghe rõ cả tiếng lấy hơi của mình. Linh đặt tay lên công tắc. Dũng quay ống kính về phía bạn.</p><p>“Lần đầu nhạc ông lên đài đó. Ông muốn giữ đoạn nào?”</p><p>Đã thu '+bits(state.bits)+'/3 băng cư dân.</p>',choices,'demEnd');
+ const deck=G.Q59Reel?.deck(state.bits)||'<p>Đã thu '+bits(state.bits)+'/3 băng cư dân.</p>';
+ ldModal('Sau nhịp hai','BẾN KÊNH · RẠNG SÁNG',deck+
+  '<p>“Một, hai…” Linh đặt tay lên công tắc. Dũng quay ống kính về phía Duy. “Lần đầu nhạc ông lên đài đó. Ông muốn giữ đoạn nào?”</p>',choices,'demEnd');
+ G.Q59Reel?.listen();
 };
 const bits=n=>Number(!!(n&1))+Number(!!(n&2))+Number(!!(n&4));
 function settle(i){
  if(state.ending!==-1)return;
  state.ending=i;book.ends|=1<<i;remember();
  ldModal(outcomes[i][0],'NHIỄU SÓNG · '+bits(book.ends)+'/3 KẾT',
-  '<img class="demDawn" src="assets/hem/district-2.webp" alt="Chuyến đò sớm dưới cầu lúc bình minh"><p>'+outcomes[i][1]+'</p>',
+  (i===2&&G.Q59Reel?G.Q59Reel.deck(state.bits,true):'<img class="demDawn" src="assets/hem/district-2.webp" alt="Chuyến đò sớm dưới cầu lúc bình minh">')+'<p>'+outcomes[i][1]+'</p>',
   [['TRẢ HỢP ĐỒNG',()=>{if(ldRewarded)return;const earned=state.bits===7?ldContract.bonus:0;ldContract.xp+=earned;try{oldFinish(true)}finally{ldContract.xp-=earned}}]],'demReceipt');
+ if(i===2)G.Q59Reel?.listen(true);
 }
 
 // Elite AI stays in district25's movement, collision, status and hit pipeline.
@@ -311,10 +320,13 @@ hurt=function(n){
 };
 const oldUpdate=update;
 update=function(dt){
+ const roomBefore=Q4.spec,wasClear=Q4.clear;
  const r=oldUpdate.apply(this,arguments);
  if(mode!=='play'||!ldAccepted)return r;
- const before=state.timer;state.timer+=dt;follow(dt);
+ const before=state.timer;state.timer+=dt;guide(dt);
  if(here()){
+  G.Q59Reel?.tick(before,state.timer);
+  if(!wasClear&&roomBefore===Q4.spec&&Q4.clear)G.Q59Sound?.play('clear',active,{stage:Q4.idx});
   const cue=Q4.idx===0?5.7:1.2;
   if(before<cue&&state.timer>=cue&&areaTime-ldTalkAt>1.4){
    const [who,line]=exchanges[Q4.idx];ldSpeak(who,line,Q4.idx,true);
@@ -325,10 +337,12 @@ update=function(dt){
   if(dist(player,v)<29){const hero=party[active];hero.energy=Math.min(100,hero.energy+v.amount);sound(990,.13,'triangle');burst(v.x,v.y,gold,8);return false}
   return v.life>0;
  });
- for(const a of state.echo)a.life-=dt;
- state.echo=state.echo.filter(a=>a.life>0);
- if(player.dash>0)state.streak.push({x:player.x,y:player.y,z:player.z,life:.21,face:player.face});
- state.streak=state.streak.filter(v=>(v.life-=dt)>0).slice(-8);
+ if(!G.Q59FX){
+  for(const a of state.echo)a.life-=dt;
+  state.echo=state.echo.filter(a=>a.life>0);
+  if(player.dash>0)state.streak.push({x:player.x,y:player.y,z:player.z,life:.21,face:player.face});
+  state.streak=state.streak.filter(v=>(v.life-=dt)>0).slice(-8);
+ }
  const b=nearResident();
  if(b&&!closestSample&&!ldNearby()){
   $('prompt').classList.remove('hidden');
@@ -341,7 +355,7 @@ const hit=hitEnemy;
 hitEnemy=function(e,n,own=true){
  const was=e&&!e.dead,hp=e?.hp;
  const r=hit.apply(this,arguments);
- if(was&&own&&ldAccepted&&e.hp<hp){
+ if(!G.Q59FX&&was&&own&&ldAccepted&&e.hp<hp){
   state.echo.push({x:e.x,y:e.y,z:(e.z||0)+27,life:.23,angle:Math.atan2(e.y-player.y,e.x-player.x),color:[gold,cyan,'#d69bff'][active],kill:e.dead});
   if(state.echo.length>14)state.echo.shift();
  }
@@ -375,7 +389,7 @@ function warning(e){
 const mob=mob25;
 mob25=function(e,t){
  if(e.dem==null)return mob.apply(this,arguments);
- const m=maps[e.dem],im=sg.img(art(m,true)),h=[96,116,101][e.dem]*IZOOM;
+ const m=maps[e.dem],im=sg.img(art(m,true)),size=globalThis.Q59Size,h=size?.height(e)??[96,116,101][e.dem]*IZOOM;
  if(!im)return mob.call(this,{...e,type:'pounce',st:'move'},t);
  const w=h*im.naturalWidth/im.naturalHeight;
  const paint=(v,alpha)=>{
@@ -384,13 +398,14 @@ mob25=function(e,t){
   ctx.rotate(e.st==='aim'?Math.sin(t*35)*.035:Math.sin(t*3)*.02);
   ctx.drawImage(im,-w/2,-h+Math.sin(t*4)*2,w,h);ctx.restore();
  };
- shadow3(e.x,e.y,32);
- const a=pr(e.x,e.y,e.z+45);
+ shadow3(e.x,e.y,h*.32);
+ const a=pr(e.x,e.y,e.z+h*.48),feet=pr(e.x,e.y,e.z);
  light(a[0],a[1],72,e.hit>0?'#fff1df99':colors[e.dem]+'42');
  if(e.st==='leap'||e.st==='rewind')e.trail.forEach((v,j)=>paint(v,j*.047));
- paint(e,e.hit>.12?.65:1);
- const aim=e.st==='aim'||e.st==='hold',z=h/IZOOM+20+e.z;
+ paint(e,(e.hit>.12?.65:1)*(size?.alpha(e,feet,h)??1));
+ const aim=e.st==='aim'||e.st==='hold',z=(size?.z(h,19)??h/IZOOM+20)+e.z;
  label(e.x,e.y,z,aim?(e.st==='hold'?'TUA NGƯỢC':['VỒ','GIÁNG XUỐNG','HÚT NĂNG LƯỢNG'][e.dem]):m.boss,aim?red:e.marked>0?cyan:white,13);
+ if(size)return size.bar(e,feet,h);
  let q=pr(e.x,e.y,z-9);
  ctx.fillStyle='#160f19';ctx.fillRect(q[0]-39,q[1],78,6);ctx.fillStyle=e.marked>0?cyan:red;ctx.fillRect(q[0]-38,q[1]+1,76*clamp(e.hp/e.max,0,1),4);
 };
@@ -421,6 +436,7 @@ drawBuilding=function(b,t){
   const v=pr(x+35,y+4,i===0?80:99);
   light(v[0],v[1],44,col+'88');ctx.restore();return;
  }
+ if(ldAccepted&&here()&&b.record!=null&&!state.seen.has(b))G.Q59Reel?.signal(b,t);
  const ans=block.apply(this,arguments);
  if(ldAccepted&&b.kind==='sgnpc'&&!state.seen.has(b)){
   let r=dist(player,b);
@@ -428,7 +444,7 @@ drawBuilding=function(b,t){
  }
  if(here()&&b.kind==='sg'&&b.sgId==='nha-pho'&&inView(x,y,300)&&!q4Fade(b)){
   let col=colors[Q4.idx];
-  q4Sign(x+b.w*.13,y+b.d+3,b.h-32,b.w*.74,19,Q4.idx===0?'TIỆM ĐỒNG HỒ':'BẾN KÊNH',col,'#1c1a2f',10);
+  q4Sign(x+b.w*.13,y+b.d+3,110,b.w*.74,19,Q4.idx===0?'TIỆM ĐỒNG HỒ':'BẾN KÊNH',col,'#1c1a2f',10);
  }
  return ans;
 };
@@ -500,7 +516,7 @@ drawGround=function(t){
 };
 const drawActor=drawPerson;
 drawPerson=function(i,o,t,isPlayer=false){
- if(isPlayer&&ldAccepted&&state.streak.length){
+ if(!G.Q59FX&&isPlayer&&ldAccepted&&state.streak.length){
   ctx.save();
   for(const v of state.streak){
    const q=pr(v.x,v.y,v.z);sprite(over>0?chars[i].evo:chars[i].normal,q[0],q[1],65,v.face,v.life*1.1);
@@ -514,7 +530,7 @@ draw=function(t){
  drawFrame.apply(this,arguments);
  if(mode!=='play'||!ldAccepted)return;
  ctx.save();
- for(const f of state.echo){
+ if(!G.Q59FX)for(const f of state.echo){
   let q=pr(f.x,f.y,f.z),r=(1-f.life/.23)*(f.kill?86:46);
   ctx.save();ctx.globalAlpha=clamp(f.life*6,0,1);ctx.translate(q[0],q[1]);ctx.rotate(f.angle-.6);
   for(let k=0;k<7;k++){
@@ -524,6 +540,7 @@ draw=function(t){
   ctx.restore();
  }
  for(const b of projectiles){
+  if(G.Q59FX&&!b.enemy)continue;
   const z=b.z||12,q=pr(b.x,b.y,z),v=pr(b.x-b.vx*.06,b.y-b.vy*.06,z);
   const color=b.enemy?red:b.color||cyan;
   ctx.beginPath();ctx.moveTo(...q);ctx.lineTo(...v);ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.stroke();
@@ -532,51 +549,17 @@ draw=function(t){
  ctx.restore();
 };
 
-// Sample the leader's real collision-tested trail. Walking behind walls uses the
-// same depth queue as all other actors. In combat the original support AI takes over.
-let train=[],group=[],travel=0,opacity=0,route=[],nextRoute=0,cells=null;
+// Exploration renders the selected leader. Short-lived assists use the engine's
+// summon queue. Only recalculate the guide lights when the route is due.
+let route=[],nextRoute=0,cells=null;
 function point(x,y){return {x,y}}
-function initWalk(){
- train=[{x:player.x,y:player.y,s:0,face:player.face}];travel=0;
- group=supports().map((i,k)=>({i,...freeNear(player.x-50,player.y+(k?1:-1)*67),face:1,walk:0}));
- opacity=0;route=[];nextRoute=0;cells=null;
-}
-function follow(dt){
- const prev=train[train.length-1],delta=prev?dist(prev,player):1e5;
- if(delta>120||group.length!==2){initWalk();return}
- if(delta>2){
-  travel+=delta;train.push({x:player.x,y:player.y,s:travel,face:player.face});
-  while(train.length>2&&train[1].s<travel-163)train.shift();
- }
- const danger=player.attack>0||summons.length||(boss&&boss.awake&&!boss.dead)||enemies.some(e=>!e.dead&&dist(e,player)<214);
- opacity=clamp(opacity+dt*(danger?-6:3),0,.97);
- group.forEach((m,k)=>{
-  const wanted=travel-68*(k+1);
-  let q=train.find(a=>a.s>=wanted);
-  if(!q||wanted<0){m.walk=0;return}
-  const d=dist(q,m);m.walk=d>4?1:0;
-  if(d>4){walk(m,q.x,q.y,Math.min(410,d*7),dt);m.face=q.face}
-  if(dist(q,m)>85&&!visible(m,q)){m.x=q.x;m.y=q.y}
- });
- // Light only the next few turns when the straight objective indicator points at a wall.
+function guide(dt){
  nextRoute-=dt;
- if(nextRoute<=0){
-  nextRoute=.45;
-  const target=typeof u4NavTarget==='function'&&u4NavTarget()?.t;
-  route=!danger&&target&&dist(player,target)>132&&!visible(player,target)?detour(player,target):[];
- }
-}
-function companions(add,t){
- if(!ldAccepted||mode!=='play'||opacity<.04)return;
- for(const m of group){
-  if(summons.some(a=>a.i===m.i)||dist(m,player)<28)continue;
-  add(m.x,m.y,()=>{
-   let pose=charPose(m.i,m.walk,true,false,false),h=q444SpriteH(pose),q=pr(m.x,m.y);
-   ctx.save();ctx.globalAlpha=opacity;shadow3(m.x,m.y,14);
-   actor57(m.i,m,t,q,pose,h,m.walk,opacity,false,true);
-   ctx.restore();
-  });
- }
+ if(nextRoute>0)return;
+ nextRoute=.45;
+ const target=typeof u4NavTarget==='function'&&u4NavTarget()?.t;
+ const danger=player.attack>0||summons.length||(boss&&boss.awake&&!boss.dead)||enemies.some(e=>!e.dead&&dist(e,player)<214);
+ route=!danger&&target&&dist(player,target)>132&&!visible(player,target)?detour(player,target):[];
 }
 function detour(p,target){
  if(!Q4.cells?.length)return [];
@@ -615,5 +598,5 @@ showArchive=function(){
  return r;
 };
 
-G.Q4DEM={contract,maps,state,book,companions,detour,nearResident};
+G.Q4DEM={contract,maps,state,book,detour,nearResident};
 })();

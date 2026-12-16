@@ -85,7 +85,7 @@ sprite=function(name,x,y,h,face=1,alpha=1,stretch=1){const e=SK.e;if(e&&!SK.draw
   const moving=Math.hypot(e.x-(e._sx??e.x),e.y-(e._sy??e.y))>.3;e._sx=e.x;e._sy=e.y;
   const busy=e.qState&&e.qState!=='idle',st=e.hit>0?'hurt':busy?'attack':moving?'walk':'idle';
   if(st!==e._sst){e._sst=st;e._st0=performance.now()/1000}
-  const q=pr(e.x,e.y,0),fc=player&&player.x>e.x?-1:1,H=Math.max(28,Math.min(92,(m.renderHeight||55)*1.15))*IZOOM;
+  const fc=player&&player.x>e.x?-1:1,H=globalThis.Q59Size?h:Math.max(28,Math.min(92,(m.renderHeight||55)*1.15))*IZOOM;
   actor(m,x,y,H,fc,st,performance.now()/1000-(e._st0||0),alpha);return}}
  return _sprite.apply(this,arguments)};
 const _label=label;

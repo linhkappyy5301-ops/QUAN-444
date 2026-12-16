@@ -108,20 +108,45 @@ function update(){
  $s('skinApply444').disabled=preview===equipped();
  if(who==='linh')linForm(preview);else warm(preview);
 }
+// Exercise the equipped atlas and the same boot anchors as the district.
+// The slower cadence here makes the poses easy to compare at wardrobe scale.
 function animate(ms){
  if(!sheet.open)return;
- const t=(ms-started)/1000,cycle=t*1.5%1;
+ const t=(ms-started)/1000,cycle=t*1.88%1,phase=(cycle*2+.5)%1;
+ const lin=who==='linh',hero=lin?2:0,step=Math.floor(t)%3;
+ const still=!!globalThis.Q4J?.state?.reduce,p=clamp((t%1)/.62,0,1);
+ const run=move==='run',attack=move==='attack',jump=move==='jump';
+ const flight=run&&!still?Math.sin(Math.PI*clamp((phase-.43)/.57,0,1))**2:0;
+ const recoil=attack&&!still?pulse59(p,.39,.75):0;
  for(let i=0;i<2;i++){
-  const c=cvs[i],g=c.getContext('2d'),quai=i===1;
-  g.clearRect(0,0,c.width,c.height);
-  const y=230-(move==='jump'&&!globalThis.Q4J?.state?.reduce?Math.sin(Math.PI*(t%1))*22:0);
-  const k=frame(quai,move,cycle,Math.floor(t)%3,t%1);
+  const c=cvs[i],g=c.getContext('2d'),evo=i===1;
+  const bound=run&&!lin&&evo&&!still&&phase>.55&&phase<.91;
+  let action=attack&&p>=1?'idle':bound?'jump':move;
+  const y=230-(still?0:jump?Math.sin(Math.PI*(t%1))*22:flight*8+(bound?10:0));
+  g.clearRect(0,0,c.width,c.height);g.save();
+  g.translate(130+(lin?-4:5)*recoil,y);
+  if(!still)g.rotate(run?.023*Math.sin(phase*Math.PI*2):recoil*(lin?-.05:.05));
   if(preview!=='original'){
-   if(!(who==='linh'?linInk(g,preview,quai,linFrame(move,cycle),quai?131:130,y,quai?184:168,1,1,215):ink(g,preview,quai,k,130,y,quai?204:182))) {g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';g.fillText('Đang tải…',130,130)}
-  } else {
-   const im=who==='linh'?(quai?assets['linh-evo']:move==='attack'?assets['linh-new']:atlases57[2].rest):assets[base[quai?'quai':'human'][move]];
-   if(ready(im)){let h=who==='linh'?Math.min(quai?184:168,215*im.naturalHeight/im.naturalWidth):(quai?204:182)*(im.naturalHeight/(quai?668:514)),w=h*im.naturalWidth/im.naturalHeight;g.drawImage(im,130-w/2,y-h,w,h)}
+   const k=frame(evo,action,cycle,step,p);
+   const painted=lin?linInk(g,preview,evo,linFrame(action,phase),0,0,evo?184:168,1,1,200):
+     ink(g,preview,evo,k,0,0,evo?200:182);
+   if(!painted){g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';g.fillText('Đang tải…',-64,-100)}
+  }else if(!evo&&(run||lin&&jump)&&ready(atlases57[hero].run)){
+   const k=run?Math.floor(cycle*4):t%1<.3?1:t%1<.68?2:3;
+   const [ax,ay]=soles57[hero][k],size=lin?178:188;
+   g.drawImage(atlases57[hero].run,k%2*256,(k>>1)*256,256,256,-ax*size,-ay*size,size,size);
+  }else if(!lin&&!evo&&attack&&globalThis.Q4J?.state?.sheetOK){
+   const k=p>.8?7:step*2+(p<.29?1:2);
+   g.drawImage(globalThis.Q4J.state.sheet,k*192,0,192,227,-82,-194,164,194);
+  }else{
+   const im=lin?(evo?assets['linh-evo']:action==='attack'?assets['linh-new']:atlases57[2].rest):assets[base[evo?'quai':'human'][action]];
+   if(ready(im)){
+    const h=lin?Math.min(evo?184:168,215*im.naturalHeight/im.naturalWidth):(evo?200:182)*im.naturalHeight/(evo?668:514);
+    const w=h*im.naturalWidth/im.naturalHeight;
+    g.drawImage(im,-w/2,-h,w,h);
+   }
   }
+  g.restore();
  }
  raf=requestAnimationFrame(animate);
 }

@@ -157,7 +157,7 @@ draw=function(t){
  if((mode==='play'||mode==='dying')&&sh>0&&!J.reduce)m=Math.min(10,sh*34);
  if(m){ctx.save();ctx.translate((rnd()-.5)*m,(rnd()-.5)*m)}
  _draw(t);
- if(mode==='play')drawReadability();
+ if(mode==='play'){globalThis.Q59FX?.paint();drawReadability()}
  if(mode==='play'||mode==='dying')drawFX(t);
  if(m)ctx.restore();
  if(mode==='dying')drawDying(t);
@@ -211,11 +211,11 @@ const touch=()=>document.body&&document.body.classList.contains('u4touch');
 const HINTS={
  move:()=>touch()?'Kéo bên trái màn hình để đi 8 hướng · chạm một điểm để tự đi tới đó':'W A S D / phím mũi tên: đi 8 hướng',
  attack:()=>touch()?'Giữ nút ĐÁNH: tự nhắm dị thể gần nhất':'Giữ J: đánh liên tục, tự nhắm dị thể gần nhất'+(active===0?' · Duy đánh 3 đòn liền, đòn 3 hất văng':''),
- dash:()=>touch()?'Nút LƯỚT: né đòn, không trúng đạn trong chớp mắt':'K hoặc Shift: LƯỚT né đòn, không trúng đạn trong chớp mắt',
+ dash:()=>touch()?'Nút LƯỚT: né đòn, không trúng đạn trong chớp mắt':'K: LƯỚT né đòn, không trúng đạn trong chớp mắt',
  warn:()=>'Vòng đỏ / đường đỏ là đòn sắp tới. Lướt ra khỏi đó!',
  scan:()=>touch()?'Nút QUÉT khi đứng gần tiêu bản ⌖ để ghi hồ sơ':'E: QUÉT tiêu bản ⌖ khi đứng gần',
  evo:()=>touch()?'QUÁ TẢI đã sẵn sàng! Bấm nút ◈ để tiến hóa 13 giây':'Q: QUÁ TẢI đã sẵn sàng · tiến hóa 13 giây, sát thương ×1.8',
- support:()=>touch()?'Chạm ảnh đồng đội để gọi hỗ trợ':'1 / 2: gọi đồng đội ứng viện',
+ support:()=>touch()?'Chạm đồng đội, đánh địch có dấu đôi trong 2 giây để hồi 10 EN':'1 / 2 gọi đồng đội · đánh dấu đôi trong 2 giây để hồi 10 EN',
  skill:()=>touch()?'Nút R / V: kỹ năng riêng của nhân vật đang dẫn đầu':'R: kỹ năng đặc biệt · V: kỹ năng phụ · B: hồ sơ dị thể',
  door:()=>'Ải đã sạch! Đi tới CỬA ẢI phát sáng bên phải',
  combo:()=>'Hạ dị thể liên tục để tăng NHỊP ×. Bị trúng đòn là mất nhịp.',
