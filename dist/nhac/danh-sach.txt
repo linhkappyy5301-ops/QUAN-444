@@ -1,10 +1,30 @@
-# DANH SÁCH NHẠC CỦA TÔI · QUẬN 444
-# Cách dùng: chép file MP3 vào thư mục này (dist/nhac/), rồi viết thêm 1 dòng bên dưới.
-# Mỗi dòng:   tên-file.mp3 | chỗ phát | Tên bài hiện trong game
-# Chỗ phát (cách nhau bằng dấu phẩy): menu, tru-so, pho, b3, danh-nhau, trum, bai, tat-ca
-# Bỏ trống chỗ phát = phát ngoài phố và dưới cống B3.
-# Dòng bắt đầu bằng dấu # là ghi chú, game bỏ qua.
+# DANH SÁCH NHẠC · QUẬN 444
+# Đây là chỗ "lồng" nhạc thật của Quái! Lê Duy vào từng màn chơi.
 #
-# Ví dụ (xóa dấu # ở đầu dòng để bật):
-# bai-cua-toi.mp3 | pho, b3 | Bài Của Tôi
-# beat-danh-trum.mp3 | trum | Beat Đánh Trùm
+# CÁCH DÙNG (3 bước):
+#  1. Chép file MP3 (hoặc M4A/OGG/WAV) vào thư mục này: dist/nhac/
+#  2. Xóa dấu # ở đầu dòng của bài đó bên dưới (tên file phải khớp).
+#  3. Lưu lại. Ai mở game cũng sẽ nghe bài đó đúng chỗ đã ghi.
+#
+# Mỗi dòng:   tên-file.mp3 | chỗ phát | Tên bài hiện trong game
+# Chỗ phát (cách nhau bằng dấu phẩy):
+#   menu, tru-so, hem (Hẻm Khu A), b3 (Cống B3), cho-dem (Chợ Đêm), ben-hang (Bến Hàng),
+#   danh-nhau, trum (đánh trùm), bai (đấu bài), cot-truyen (các cuộn băng cốt truyện), tat-ca
+# Bỏ trống chỗ phát = phát ở Hẻm Khu A và Cống B3.
+# Dòng bắt đầu bằng # là ghi chú, game bỏ qua.
+#
+# ---- Gợi ý xếp bài (tên bài lấy từ danh sách phát hành đã xác minh của Quái! Lê Duy) ----
+# vndna.mp3 | menu | VNDNA · Quái! Lê Duy
+# ran-den-freestyle.mp3 | hem | RẮN ĐEN FREESTYLE! · Quái! Lê Duy
+# than-chet-khong-co-mieng.mp3 | b3 | THẦN CHẾT KHÔNG CÓ MIỆNG! · Quái! Lê Duy
+# tet-den-roi.mp3 | cho-dem | TẾT ĐẾN RỒI! · Quái! Lê Duy
+# cui-xuong-tan-the-roi.mp3 | danh-nhau, ben-hang | CÚI XUỐNG! (tận thế rồi) · Quái! Lê Duy
+# sao-bang-xe-troi.mp3 | trum | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy
+# tai-vi-sao.mp3 | tru-so | tại vì sao? · Quái! Lê Duy
+# save-my-soul.mp3 | cot-truyen | SAVE MY SOUL! · Quái! Lê Duy
+# xac-thien-than.mp3 | cot-truyen, trum | XÁC THIÊN THẦN! · Quái! Lê Duy
+#
+# ---- Nút "Nghe trên Spotify / YouTube" trong bảng Nhạc của tôi ----
+# Dán link trang nghệ sĩ chính thức (xóa dấu # để bật):
+# @Spotify | https://open.spotify.com/artist/...
+# @YouTube | https://www.youtube.com/@...

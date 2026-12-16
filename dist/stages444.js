@@ -8,14 +8,19 @@
 // File nạp NGAY SAU district25.js và TRƯỚC ui444.js, nên ui444/music444 vẫn bọc lên các hàm thay ở đây.
 // Không đổi save qt444-living-v1, không đổi tạo hình nhân vật, không có giọng nói.
 
-const Q4={plan:null,idx:0,R:{x0:60,y0:60,x1:960,y1:680},spec:null,spawns:[],waves:[],clear:false,fade:0,sprites:{},smoke:[]};
+const Q4={plan:null,idx:0,zone:0,R:{x0:60,y0:60,x1:960,y1:680},spec:null,spawns:[],waves:[],clear:false,fade:0,sprites:{},smoke:[],onEnter:[]};
 const q4R=()=>Math.random();
 const q4Pick=a=>a[Math.floor(Math.random()*a.length)];
 
 // ---------- Danh mục ải & công trình ----------
 const Q4_THEMES={
  hem:{name:'HẺM TÔN ĐẢN',z:0,tiles:['#282d39','#30313a','#2b303b','#242a35']},
- cho:{name:'NGÃ BA CHỢ ĐÊM',z:0,tiles:['#37312e','#3e3632','#342e2b','#3a3330']},
+ cho:{name:'NGÃ BA CHỢ ĐÊM',z:0,zone:2,tiles:['#37312e','#3e3632','#342e2b','#3a3330']},
+ bat:{name:'DÃY SẠP BẠT ĐỎ',z:0,zone:2,tiles:['#37312f','#393330','#302d30','#3d3431']},
+ kho:{name:'KHO CHỢ KHÓA CỬA',z:0,zone:2,tiles:['#33302e','#3a3532','#2e2b2a','#36322f']},
+ ray:{name:'ĐƯỜNG RAY GỈ ĐỎ',z:0,zone:3,tiles:['#29353a','#2c373b','#303b40','#273137']},
+ cont:{name:'BÃI CONTAINER 07',z:0,zone:3,tiles:['#2b3438','#2f383c','#283135','#323b3f']},
+ lanh:{name:'KHO LẠNH BẾN 7',z:0,zone:3,tiles:['#26333a','#2a3840','#233038','#2d3a41']},
  san:{name:'SÂN CHUNG CƯ',z:0,tiles:['#583a31','#603f34','#53362c','#5c3b30']},
  xe:{name:'BÃI GIỮ XE',z:0,tiles:['#36393d','#3c3f43','#33363a','#393c40']},
  kenh:{name:'MÉ KÊNH ĐEN',z:0,tiles:['#2c3335','#32393a','#283031','#2f3637']},
@@ -35,27 +40,41 @@ const Q4_KINDS={
  power:{name:'TRẠM BIẾN ÁP',w:150,d:88,h:62,z:0},
  pump:{name:'TRẠM BƠM B3',w:170,d:108,h:80,z:1},
  tank:{name:'BỂ LẮNG',w:120,d:120,h:56,z:1},
- cabinet:{name:'TỦ ĐIỆN CAO THẾ',w:160,d:44,h:72,z:1}
+ cabinet:{name:'TỦ ĐIỆN CAO THẾ',w:160,d:44,h:72,z:1},
+ // Alpha 5 · công trình Chợ Đêm Tôn Đản & Bến Hàng Số 7 (vẽ từ hình khối của ChatGPT bản 4.2)
+ stall:{name:'SẠP BẠT',w:196,d:118,h:88,z:0},
+ hall:{name:'NHÀ LỒNG CHỢ',w:230,d:140,h:118,z:0},
+ warehouse:{name:'KHO HÀNG',w:236,d:150,h:122,z:0},
+ container:{name:'CONTAINER',w:206,d:72,h:66,z:0}
 };
+// Công trình được phép theo khu (0 Khu A · 1 B3 · 2 Chợ Đêm · 3 Bến Hàng)
+const Q4_ZONEKINDS={0:['radio','repair','com','photo','pawn','chungcu','tower','power'],1:['pump','tank','cabinet'],2:['stall','hall','com','photo','pawn','radio'],3:['warehouse','container','repair','power','tower']};
+const Q4_ZONETHEMES={0:['hem','san','xe','kenh'],1:['ong','bom','loc'],2:['cho','bat','kho'],3:['ray','cont','lanh']};
+const Q4_SIGNS={2:['SẠP ĐÈN','KHO HÀNG','NƯỚC MÍA','SẠP TRÁI CÂY','HÀNG TẠP','SẠP CÁ','BẠT ĐỎ','SẠP VẮNG','KHO 444','CƠM ĐÊM'],3:['KHO 07','HÀNG 444','KHO LẠNH','CỔNG 7','GA CẨU','KHO VẬT CHỨNG','HÀNG NIÊM PHONG','BẾN SỐ 7','CẤM VÀO','CỬA KHO']};
 const Q4_KIOSKS={cafe:{name:'CÀ PHÊ CÓC',shop:'cafe',w:56,d:34,h:52},juice:{name:'XE NƯỚC MÍA',shop:'juice',w:70,d:30,h:40}};
-const Q4_COVER={0:['barrel','crates','bike','barrier','trash'],1:['pipe','drum','pallet','drum']};
-const Q4_EN={crawler:{hp:60},fly:{hp:42},spit:{hp:48,ai:1,name:'ỐC PHUN'},bat:{hp:34,ai:1,name:'DƠI ĂNG-TEN'},pounce:{hp:66,ai:1,name:'CHÓ SẮT'}};
-const Q4_WEIGHT={0:[['crawler',3],['pounce',2],['spit',2],['bat',2],['fly',1]],1:[['crawler',3],['spit',3],['fly',2],['bat',1],['pounce',1]]};
+const Q4_COVER={0:['barrel','crates','bike','barrier','trash'],1:['pipe','drum','pallet','drum'],2:['crates','barrel','trash','bike','crates'],3:['pallet','drum','barrier','crates','barrel']};
+const Q4_EN={crawler:{hp:60},fly:{hp:42},spit:{hp:48,ai:1,name:'ỐC PHUN'},bat:{hp:34,ai:1,name:'DƠI ĂNG-TEN'},pounce:{hp:66,ai:1,name:'CHÓ SẮT'},
+ // 4 dị thể có sprite riêng của ChatGPT (Alpha 4.2): AI báo trước trong q444-frontier.js
+ kim:{hp:52,q:'sniper',base:'crawler',name:'KIM TUYẾN'},vo:{hp:64,q:'pounce',base:'crawler',name:'VỒ MÁI TÔN'},mai:{hp:96,q:'tank',base:'crawler',name:'MAI SẮT'},nhieu:{hp:46,q:'jammer',base:'fly',name:'SỨA NHIỄU'}};
+const Q4_WEIGHT={0:[['crawler',4],['pounce',2],['spit',2],['bat',2],['fly',1],['vo',1]],1:[['crawler',3],['spit',3],['fly',2],['bat',1],['pounce',1],['nhieu',1]],
+ 2:[['vo',3],['nhieu',2],['crawler',2],['bat',2],['spit',1]],3:[['kim',2],['mai',2],['pounce',2],['spit',2],['crawler',1],['vo',1]]};
+// Tên/hồ sơ dị thể thường theo khu (dùng bảng hồ sơ & thẻ của ChatGPT bản 4.1)
+const Q4_VARIANTS={0:{crawler:['bo','gac','hoa','meo'],fly:['song','cot']},1:{crawler:['bo','bao','hoa'],fly:['cot','loc','bao']},2:{crawler:['meo','hoa','bo'],fly:['song','cot']},3:{crawler:['gac','bo'],fly:['loc','song']}};
 
 function q4StageCount(c){if(!c)return 1;let load=(c.c||0)+(c.s||0)+(c.k||0);if(c.rank==='S')return c.boss||load>=15?3:2;return load>=8?2:1}
-function q4Weighted(z){let w=Q4_WEIGHT[z],sum=w.reduce((a,b)=>a+b[1],0),r=q4R()*sum;for(let [t,v] of w){if((r-=v)<0)return t}return 'crawler'}
+function q4Weighted(z){let w=Q4_WEIGHT[z]||Q4_WEIGHT[0],sum=w.reduce((a,b)=>a+b[1],0),r=q4R()*sum;for(let [t,v] of w){if((r-=v)<0)return t}return 'crawler'}
 function q4MakePlan(c){
  c=c||{zone:0,rank:'A',c:4,s:2,k:4,boss:false};
- let n=q4StageCount(c),out=[],used=new Set(),street=ldShuffle(['hem','cho','san','xe','kenh']),b3=ldShuffle(['ong','bom','loc']),shopGiven=false;
+ let n=q4StageCount(c),out=[],used=new Set(),zoneId=[0,1,2,3].includes(c.zone)?c.zone:0,street=ldShuffle([...Q4_ZONETHEMES[zoneId===1?0:zoneId]]),b3=ldShuffle([...Q4_ZONETHEMES[1]]),shopGiven=false;
  for(let i=0;i<n;i++){
-  let last=i===n-1,z=c.zone===1&&(n===1||i>0)?1:0,isBoss=!!(c.boss&&last),theme=isBoss?'xa':z?b3[i%3]:street[i%5];
+  let last=i===n-1,z=c.zone===1&&(n===1||i>0)?1:0,isBoss=!!(c.boss&&last),theme=isBoss?'xa':z?b3[i%3]:street[i%street.length],roomZone=z?1:zoneId===1?0:zoneId;
   let r=q4R(),count=isBoss?0:r<.2?0:r<.65?1:2,kinds=[],kiosk=null;
-  let pool=Object.keys(Q4_KINDS).filter(k=>Q4_KINDS[k].z===z&&!used.has(k));
+  let pool=(Q4_ZONEKINDS[roomZone]||[]).filter(k=>Q4_KINDS[k]&&!used.has(k));
   if(theme==='kenh')pool=pool.filter(k=>k!=='chungcu');
   for(let j=0;j<count&&pool.length;j++){let wantShop=!shopGiven&&z===0,cand=wantShop?pool.filter(k=>Q4_KINDS[k].shop):pool;if(!cand.length)cand=pool;let k=q4Pick(cand);pool=pool.filter(x=>x!==k);used.add(k);kinds.push(k);if(Q4_KINDS[k].shop)shopGiven=true}
-  if(z===0&&!isBoss&&(!shopGiven||q4R()<.45)){let ks=Object.keys(Q4_KIOSKS).filter(k=>!used.has(k));if(ks.length){kiosk=q4Pick(ks);used.add(kiosk);shopGiven=true}}
+  if(z===0&&roomZone!==3&&!isBoss&&(!shopGiven||q4R()<.45)){let ks=Object.keys(Q4_KIOSKS).filter(k=>!used.has(k));if(ks.length){kiosk=q4Pick(ks);used.add(kiosk);shopGiven=true}}
   let cut=(v,j)=>Math.round(v*j/n);
-  out.push({i,n,z,theme,boss:isBoss,kinds,kiosk,down:c.zone===1&&z===0&&!last,
+  out.push({i,n,z,zone:roomZone,theme,boss:isBoss,kinds,kiosk,down:c.zone===1&&z===0&&!last,
    needC:cut(c.c||0,i+1),needS:cut(c.s||0,i+1),addC:cut(c.c||0,i+1)-cut(c.c||0,i),addS:cut(c.s||0,i+1)-cut(c.s||0,i),
    kill:Math.max(2,Math.ceil((c.k||0)*(i+1)/n)-Math.ceil((c.k||0)*i/n))+(c.rank==='S'?2:1)});
  }
@@ -74,12 +93,12 @@ function q4Layout(spec){
   let ok=true;
   for(let kind of spec.kinds){let K=Q4_KINDS[kind],placed=false;
    let slots=ldShuffle([()=>({x:R.x0+150+q4R()*90,y:R.y0+10}),()=>({x:R.x1-150-K.w-q4R()*90,y:R.y0+10}),()=>({x:(R.x0+R.x1)/2-K.w/2+(q4R()-.5)*120,y:mid-K.d/2+(q4R()-.5)*60}),()=>({x:R.x0+160+q4R()*80,y:R.y1-K.d-12}),()=>({x:R.x1-170-K.w-q4R()*60,y:R.y1-K.d-12})]);
-   for(let s of slots){let p=s(),b={x:Math.round(p.x),y:Math.round(p.y),w:K.w,d:K.d,h:kind==='chungcu'?Math.round(165+q4R()*40):K.h,kind,shop:K.shop||null,name:K.name,seed:Math.floor(q4R()*999),k:kind==='chungcu'?q4Pick([7,8,10]):0};if(fits(b)){list.push(b);placed=true;break}}
+   for(let s of slots){let p=s(),b={x:Math.round(p.x),y:Math.round(p.y),w:K.w,d:K.d,h:kind==='chungcu'?Math.round(165+q4R()*40):K.h,kind,shop:K.shop||null,name:K.name,seed:Math.floor(q4R()*999),k:kind==='chungcu'?q4Pick([7,8,10]):Math.floor(q4R()*4),sign:Q4_SIGNS[spec.zone]?q4Pick(Q4_SIGNS[spec.zone]):K.name};if(fits(b)){list.push(b);placed=true;break}}
    if(!placed){ok=false;break}}
   if(!ok)continue;
   if(spec.kiosk){let K=Q4_KIOSKS[spec.kiosk],placed=false;for(let j=0;j<40&&!placed;j++){let b={x:Math.round(R.x0+170+q4R()*(W-380)),y:Math.round(R.y0+40+q4R()*(H-130)),w:K.w,d:K.d,h:K.h,kind:spec.kiosk,shop:K.shop,name:K.name,seed:j};if(fits(b)){list.push(b);placed=true}}if(!placed)continue}
   let ncov=spec.boss?4:2+Math.floor(q4R()*3)+(spec.kinds.length?0:1);
-  for(let j=0,made=0;j<80&&made<ncov;j++){let kind=q4Pick(Q4_COVER[spec.z]),w=kind==='pipe'?70:kind==='bike'?44:kind==='barrier'?62:kind==='crates'?40:kind==='pallet'?46:26,d=kind==='pipe'?26:kind==='barrier'?18:kind==='bike'?16:kind==='crates'?32:kind==='pallet'?40:26;
+  for(let j=0,made=0;j<80&&made<ncov;j++){let kind=q4Pick(Q4_COVER[spec.zone??spec.z]||Q4_COVER[spec.z]),w=kind==='pipe'?70:kind==='bike'?44:kind==='barrier'?62:kind==='crates'?40:kind==='pallet'?46:26,d=kind==='pipe'?26:kind==='barrier'?18:kind==='bike'?16:kind==='crates'?32:kind==='pallet'?40:26;
    let b={x:Math.round(R.x0+170+q4R()*(W-360)),y:Math.round(R.y0+70+q4R()*(H-150)),w,d,h:kind==='pipe'?26:kind==='barrier'?24:kind==='crates'?30:24,kind,cover:true,seed:j};
    if(fits(b)&&Math.hypot(b.x-START.x,b.y-START.y)>170){list.push(b);made++}}
   // đèn đường dựa sát tường sau (không chặn đường)
@@ -99,10 +118,14 @@ function q4Reach(pts){let cells=q4Flood();Q4.cells=cells;return pts.every(([x,y]
 function q4Spot(minP=0,avoid=[]){let cells=Q4.cells||q4Flood();for(let j=0;j<200;j++){let c=q4Pick(cells),x=c[0]+(q4R()-.5)*14,y=c[1]+(q4R()-.5)*14;if(!clearAt(x,y,20))continue;if(Math.hypot(x-START.x,y-START.y)<minP)continue;if(player&&Math.hypot(x-player.x,y-player.y)<minP*.8)continue;if(avoid.some(o=>Math.hypot(o.x-x,o.y-y)<70))continue;return {x,y}}let c=q4Pick(cells);return {x:c[0],y:c[1]}}
 
 // ---------- Vào ải ----------
-function q4Enemy(type,x,y,k){let hp=Math.round(Q4_EN[type].hp*ldDifficulty());return {x,y,baseX:x,baseY:y,type,hp,max:hp,hit:0,stun:0,marked:0,frozen:0,dead:false,atk:0,dir:1,phase:k,ai:!!Q4_EN[type].ai,st:'move',t:0,cool:1+q4R()*1.6,z:type==='bat'?46:0,ang:q4R()*6.28,spin:q4R()<.5?-1:1}}
+function q4Enemy(type,x,y,k){let E=Q4_EN[type]||Q4_EN.crawler,hp=Math.round(E.hp*ldDifficulty()*(typeof q4Scale==='function'?q4Scale():1)),base=E.q?E.base:type;
+ let e={x,y,baseX:x,baseY:y,type:base,hp,max:hp,hit:0,stun:0,marked:0,frozen:0,dead:false,atk:0,dir:1,phase:k,ai:!!E.ai,st:'move',t:0,cool:1+q4R()*1.6,z:type==='bat'?46:0,ang:q4R()*6.28,spin:q4R()<.5?-1:1};
+ if(E.q){e.qKind=type;e.qAI=E.q;e.qState='idle';e.qTime=0;e.qNext=areaTime+1.1+q4R()*1.2;e.qStrike=false}
+ else if(!E.ai){let V=(Q4_VARIANTS[Q4.zone]||Q4_VARIANTS[0])[base];if(V&&q4R()<.75){e.qKind=q4Pick(V);e.qSpecialAt=areaTime+2.5+q4R()*2}}
+ return e}
 function q4QueueWave(list){let avoid=[];for(let k=0;k<list.length;k++){let p=q4Spot(230,avoid);avoid.push(p);Q4.spawns.push({x:p.x,y:p.y,type:list[k],t:.75+k*.16,max:.75+k*.16,k})}}
 function q4Enter(i){
- let s=Q4.plan[i];Q4.idx=i;Q4.spec=s;Q4.clear=false;Q4.spawns=[];Q4.waves=[];stage=s.z;
+ let s=Q4.plan[i];Q4.idx=i;Q4.spec=s;Q4.clear=false;Q4.spawns=[];Q4.waves=[];stage=s.z;Q4.zone=s.zone??s.z;
  q4Layout(s);if(!Q4.cells)q4Flood();
  let th=Q4_THEMES[s.theme];level={...LEVELS[s.z],name:th.name,width:IW,height:IH,required:ldContract?.c||4,exit:EXIT.x,specimens:S_POS};
  Object.assign(player,{x:START.x,y:START.y,z:0,vz:0,vx:0,vy:0,face:1,dx:1,dy:0,inv:1,dash:0,attack:0,ground:true,jumps:0});ixCam=player.x+120;iyCam=player.y;checkpoint={...START};
@@ -110,13 +133,14 @@ function q4Enter(i){
  crystals=[];let nC=s.addC+((ldContract?.c||0)>0?1:0);for(let k=0;k<nC;k++){let p=q4Spot(140,avoid);avoid.push(p);crystals.push({x:p.x,y:p.y,type:(k+i)%2?'iron':'blood',got:false})}
  specimens=[];let base=s.needS-s.addS;for(let k=0;k<s.addS;k++){let p=q4Spot(160,avoid),d=S_POS[(base+k)%S_POS.length];avoid.push(p);specimens.push({x:p.x,y:p.y,name:d[2],type:d[3],desc:d[4],got:false})}
  heals=[];for(let k=0;k<(s.boss?2:1);k++){let p=q4Spot(120,avoid);heals.push({x:p.x,y:p.y,got:false})}
- let list=[];for(let k=0;k<(s.boss?2:s.kill);k++)list.push(k<2&&i===0?q4Pick(['crawler','pounce','crawler']):q4Weighted(s.z));
+ let list=[];for(let k=0;k<(s.boss?2:s.kill);k++)list.push(k<2&&i===0?q4Pick(Q4.zone===2?['crawler','vo','crawler']:Q4.zone===3?['crawler','pounce','kim']:['crawler','pounce','crawler']):q4Weighted(Q4.zone));
  if(s.boss){boss={...q4Spot(0),hp:Math.round(390*ldDifficulty()),max:Math.round(390*ldDifficulty()),timer:2,action:'idle',flash:0,marked:0,stun:0,frozen:0,dead:false,awake:false};boss.x=Math.max(boss.x,(Q4.R.x0+Q4.R.x1)/2+120);let bp=freeNear(boss.x,boss.y);boss.x=bp.x;boss.y=bp.y;Q4.waves=[['spit','bat']]}
  else boss=null;
  let w1=s.boss?list:list.slice(0,Math.ceil(list.length*.6)),w2=s.boss?[]:list.slice(w1.length);enemies=[];q4QueueWave(w1);if(w2.length)Q4.waves.push(w2);
  projectiles=[];particles=[];slash=[];summons=[];closestSample=null;nearExit=false;
  if(ldRival&&ldRival.state!=='departed'){let p=freeNear(START.x+70,START.y+40);ldRival.x=p.x;ldRival.y=p.y}
  ldPlaceLocations();Q4.fade=1;q4Banner();
+ for(const f of Q4.onEnter)try{f(s,i)}catch(e){}
 }
 function q4Final(){return !Q4.plan||Q4.idx>=Q4.plan.length-1}
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
@@ -274,6 +298,16 @@ drawBuilding=function(b,t){if(!b.kind)return q4OldDrawBuilding(b,t);let c=pr(b.x
 
 // ---------- Nền, tường, cửa ----------
 function q4Backdrop(t){let R=Q4.R,th=Q4.spec?.theme;
+ if(Q4.zone===2&&!stage){// Chợ đêm: dây bóng đèn, mái bạt và nhà phố chen chúc phía sau
+  for(let k=0;k<8;k++){let x=R.x0-200+k*((R.x1-R.x0+400)/8),hh=80+hash(k,Q4.idx+5)*120;box3(x,R.y0-150-hash(k,2)*70,0,110,86,hh,'#1a1618','#110e10','#241e20');
+   roof(x+6,R.y0-146-hash(k,2)*70,hh+1,98,30,['#7a2a26','#2f5a4a','#8a6a2a','#3a3a5a'][k%4]);for(let j=0;j<5;j++)if(hash(k*5,j)>.55){let q=pr(x+14+(j%3)*30,R.y0-70-hash(k,2)*70,26+j*16);ctx.fillStyle=hash(j,k)>.5?'#f2b66a':'#e86a5a';ctx.fillRect(q[0],q[1],3,4)}}
+  for(let k=0;k<3;k++){let y=R.y0+40+k*((R.y1-R.y0)/3);for(let x=R.x0;x<R.x1-60;x+=72){let a=pr(x,y,118),b2=pr(x+72,y,118);ctx.strokeStyle='#1a1414';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo((a[0]+b2[0])/2,(a[1]+b2[1])/2+9,b2[0],b2[1]);ctx.stroke();let m=pr(x+36,y,113),on=Math.sin(t*2+x*.1+k)>-.6;light(m[0],m[1],on?18:8,on?'#ffc07a30':'#ffc07a10');ctx.fillStyle=on?'#ffd89a':'#6a5a40';ctx.fillRect(m[0]-1,m[1],3,3)}}
+  return}
+ if(Q4.zone===3&&!stage){// Bến hàng: cần cẩu, container chồng, mặt nước đen
+  ground(R.x0-300,R.y0-200,R.x1-R.x0+600,140,'#07141a');for(let k=0;k<22;k++){let x=R.x0-260+hash(k,7)*(R.x1-R.x0+520),y=R.y0-195+hash(k,3)*120;ground(x+((t*9+k*20)%30),y,22,1.2,k%2?'#d9c27a22':'#7ac2c222')}
+  for(let k=0;k<6;k++){let x=R.x0-140+k*((R.x1-R.x0+280)/6),c=['#5a2a24','#2a4a5a','#5a5a2a','#3a2a4a'][k%4];for(let j=0;j<2+(k%2);j++)box3(x,R.y0-120,j*30,90,34,30,c,'#141414',c)}
+  for(let k=0;k<2;k++){let x=R.x0+120+k*(R.x1-R.x0-300);box3(x,R.y0-230,0,10,10,210,'#8a6a2a','#5a4a1a','#a88a3a');box3(x-120,R.y0-232,200,200,8,8,'#8a6a2a','#5a4a1a','#a88a3a');let q=pr(x+60,R.y0-228,196);ctx.strokeStyle='#2a2a2a';ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(q[0],q[1]+70);ctx.stroke();let on=Math.sin(t*3+k)>0;light(q[0],q[1]-4,on?16:6,'#ff4a3a55')}
+  return}
  if(th==='kenh'){ground(R.x0-300,R.y0-190,R.x1-R.x0+600,170,'#0b1c22');for(let k=0;k<26;k++){let x=R.x0-260+hash(k,5)*(R.x1-R.x0+520),y=R.y0-180+hash(k,9)*150;ground(x+((t*12+k*30)%40),y,26,1.5,k%3?'#ffb26a2a':'#74dccd2a')}for(let k=0;k<7;k++){let x=R.x0-200+k*190;box3(x,R.y0-330,0,120,110,90+hash(k,2)*120,'#141820','#0d1016','#1c212a');for(let j=0;j<5;j++)if(hash(k,j)>.5){let q=pr(x+20+j*18,R.y0-219,40+j*9);ctx.fillStyle='#e0a86a';ctx.fillRect(q[0],q[1],3,4)}}return}
  if(stage){for(let k=0;k<4;k++){box3(R.x0-60,R.y0-50-k*26,110+k*14,R.x1-R.x0+120,18,18,'#26302e','#1a2220','#3a4643')}for(let k=0;k<5;k++){let x=R.x0+60+k*(R.x1-R.x0-120)/4,q=pr(x,R.y0-20,175);light(q[0],q[1],38,'#ffb84a22');ctx.fillStyle='#ffd27a';ctx.fillRect(q[0]-3,q[1],6,3)}return}
  for(let k=0;k<9;k++){let x=R.x0-220+k*((R.x1-R.x0+440)/9),hh=110+hash(k,Q4.idx+3)*190;box3(x,R.y0-150-hash(k,1)*90,0,96+hash(k,4)*40,90,hh,'#151924','#0e1118','#1e2330');for(let j=0;j<7;j++)if(hash(k*7,j)>.62){let q=pr(x+12+(j%3)*26,R.y0-58-hash(k,1)*90,30+j*20);ctx.fillStyle=hash(j,k)>.5?'#e8b06a':'#7fd0c0';ctx.fillRect(q[0],q[1],3,4)}if(k%3===1){let q=pr(x+40,R.y0-60-hash(k,1)*90,hh-20);light(q[0],q[1],30,['#ff4a6a33','#6dffb033','#ffb84a33'][k%3])}}
@@ -301,6 +335,10 @@ drawGround=function(t){
   else{if(v>.8){ground(x+7,y+7,20,9,stage?'#508b803d':'#b66b543b');ground(x+9,y+8,13,1,'#c9c6a64b')}if(v<.12)ground(x+5,y+16,32,2,'#71817d50')}
   for(let j=0;j<2;j++){let u=hash(x+j,y+7),v2=hash(y+j,x+2);ground(x+u*37,y+v2*37,3+u*5,1,stage?'#77938b36':'#ba9b8539')}}
  let W=R.x1-R.x0,Hh=R.y1-R.y0,mid=(R.y0+R.y1)/2;
+ if(id==='bat'||id==='kho'||id==='cho'){for(let x=R.x0+44;x<R.x1-30;x+=90)for(const y of [mid-110,mid+120])if(inView(x,y,65)&&clearAt(x,y,5)){ground(x,y,30,3,'#bc986a65');ground(x+31,y,6,3,'#302b22');if(hash(x,y)>.66){ground(x+17,y+22,16,10,'#a2967c73');ground(x+19,y+24,13,1,'#52463c')}}}
+ if(id==='kho'){for(let k=0;k<10;k++){let x=R.x0+hash(k,21)*W,y=R.y0+hash(k,23)*Hh;ground(x,y,30,18,'#4a3a2a55','#2a2018')}}
+ if(id==='ray'||id==='cont'||id==='lanh'){for(const y of [mid-120,mid+130])for(let x=R.x0+8;x<R.x1-35;x+=50)if(inView(x,y,75)){ground(x,y-14,7,46,'#514c45');ground(x,y-8,39,4,'#a4977c');ground(x,y+21,39,4,'#817c69')}
+  for(const y of [R.y0+40,R.y1-40])for(let x=R.x0+35;x<R.x1-35;x+=85)if(clearAt(x,y,6))ground(x,y,33,4,'#c4ac686d');if(id==='lanh'){for(let k=0;k<12;k++){let x=R.x0+hash(k,31)*W,y=R.y0+hash(k,37)*Hh;ground(x-16,y-8,32,16,'#9ad0e022')}}}
  if(id==='cho'){for(let k=0;k<7;k++)ground(R.x0+W*.45+k*18,mid-60,10,120,'#d8d0c055');for(let k=0;k<30;k++){let x=R.x0+hash(k,2)*W,y=R.y0+hash(k,8)*Hh;ground(x,y,4,2,['#7a9a3a66','#c8b89a55','#9a3a3466'][k%3])}}
  if(id==='xe'){for(let x=R.x0+40;x<R.x1-40;x+=56){ground(x,R.y0+20,2,90,'#d8b13a88');ground(x,R.y1-110,2,90,'#d8b13a88')}for(let k=0;k<8;k++)ground(R.x0+hash(k,4)*W,R.y0+hash(k,6)*Hh,26,12,'#05060744')}
  if(id==='hem'||id==='kenh'){let q=[R.x0+W*.5,mid+40];ground(q[0]-14,q[1]-10,28,20,'#1a1c20','#5a5650');ground(q[0]-10,q[1]-6,20,1,'#5a5650');ground(q[0]-10,q[1]+2,20,1,'#5a5650')}
@@ -386,3 +424,38 @@ drawMinimap=function(){let R=Q4.R,w=150,h=96,RW=R.x1-R.x0,RH=R.y1-R.y0,s=Math.mi
  if(Q4.plan){let n=Q4.plan.length;for(let k=0;k<n;k++){mini.fillStyle=k<Q4.idx?'#6a8a5a':k===Q4.idx?'#e8d9a0':'#3a3c40';mini.fillRect(w/2-n*9+k*18+2,3,14,5)}}};
 const q4OldDraw=draw;
 draw=function(t){q4OldDraw(t);if(Q4.fade>0&&mode==='play'){ctx.fillStyle='rgba(4,5,9,'+Math.min(1,Q4.fade)+')';ctx.fillRect(0,0,VW,VH)}};
+
+// ---------- Alpha 5 · công trình Chợ Đêm & Bến Hàng (khối hình từ q444-frontier của ChatGPT) ----------
+function q4MarketBox(b,t){let {x,y,w,d,h,k}=b,Y=y+d;
+ const cols=[['#664b44','#473b39','#8b6860'],['#6d6550','#463e37','#99906a'],['#4b655e','#30483f','#779081'],['#57535b','#3a3945','#7b7681']][k%4];
+ box3(x,y,0,w,d,h,cols[0],cols[1],cols[2]);
+ if(b.kind==='stall'){
+  for(let xx=x+3;xx<x+w-5;xx+=28){const wid=Math.min(20,x+w-xx);roof(xx,y+3,h+1,wid,d-6,k%2?'#c5ba9a77':'#d9b18c66');front(xx,Y+1,h-17,wid,16,k%2?'#c0ae8b':'#9c6659')}
+  front(x+8,Y+2,4,w-16,h-26,'#1d2529','#5f534c');for(let zz=7;zz<h-27;zz+=7)front(x+10,Y+3,zz,w-20,2,'#817b6c70');
+  for(let a=0;a<3;a++){let xx=x+17+a*42;if(xx+28<x+w){box3(xx,Y+10,0,30,23,16,'#775c46','#4b4034','#8f774e');for(let j=0;j<4;j++)roof(xx+3+j*6,Y+12,16.5,4,17,['#778658','#ad8758','#926954'][a])}}
+  box3(x+6,Y+2,0,6,6,h,'#827962','#4d453b','#9b927b');box3(x+w-12,Y+2,0,6,6,h,'#827962','#4d453b','#9b927b');
+ }else{
+  for(let xx=x+12;xx<x+w-20;xx+=38){front(xx,Y+2,h-54,25,30,'#19232a','#a38b7660');front(xx+4,Y+3,h-50,17,22,'#a9a17a74')}
+  front(x+20,Y+2,0,w-40,45,'#303137','#6e5d52');for(let z=6;z<44;z+=5)front(x+22,Y+3,z,w-44,1,'#a09c7e60');
+ }
+ for(let j=0;j<16;j++){let xx=x+9+hash(k,j)*(w-18),yy=y+7+hash(j,k+8)*(d-14);roof(xx,yy,h+1.1,4+hash(j,k)*10,2,'#e2c9a124')}
+ const c=pr(x+w/2,Y+4,h-31);light(c[0],c[1],49,'#f7b97832');
+ const sign=b.sign||b.name,col='#ecd0a0';front(x+w*.18,Y+4,h-22,w*.64,17,'#171e23',col+'99');label(x+w/2,Y+5,h-17,sign,col,Math.min(11,w/sign.length*1.35))}
+function q4PortBox(b,t){let {x,y,w,d,h,k}=b,Y=y+d;
+ const cols=[['#596866','#374a4b','#748884'],['#80564c','#4d383b','#a17767'],['#60685c','#3a4544','#848b78'],['#555c67','#363d49','#78838a']][k%4];
+ box3(x,y,0,w,d,h,cols[0],cols[1],cols[2]);
+ if(b.kind==='container'){
+  for(let xx=x+8;xx<x+w-8;xx+=13){front(xx,Y+.5,5,3,h-12,'#262f356f');front(xx+3,Y+1,5,2,h-12,'#ddd1ab45');roof(xx,y+4,h+.2,2,d-8,'#222f3580')}
+  front(x+4,Y+1,3,w-8,5,'#292e33');front(x+4,Y+1,h-7,w-8,4,'#bdad9370');
+  for(let a=0;a<4;a++){let xx=x+10+a*(w-20)/4;front(xx,Y+2,7,3,h-17,'#24272b');front(xx-3,Y+3,h*.47,10,4,'#dac8a9')}
+  for(let j=0;j<16;j++){let xx=x+hash(k,j)*(w-9),zz=7+hash(j,k+17)*(h-18);front(xx,Y+3,zz,5,2,'#bb71534e')}
+ }else{
+  for(let xx=x+15;xx<x+w-30;xx+=60){front(xx,Y+1,6,47,Math.min(55,h-13),'#17272d','#9e9d8750');for(let zz=8;zz<55&&zz<h-13;zz+=6)front(xx+2,Y+2,zz,43,2,'#60706d')}
+  for(let yy=y+10;yy<Y-5;yy+=18)roof(x+5,yy,h+.1,w-10,2,'#bbc1ab55');
+  for(let xx=x+8;xx<x+w-4;xx+=56)front(xx,Y+2,h-11,32,6,'#bbaf7866');
+  box3(x+w-48,y+18,h,26,36,26,'#607271','#2f464c','#a5b0a4');
+ }
+ for(let j=0;j<20;j++){let xx=x+5+hash(k+23,j)*(w-14),yy=y+7+hash(j,k)*(d-14);roof(xx,yy,h+.3,6+hash(j,k+5)*8,2,'#c9ad8050')}
+ const c=pr(x+12,Y+3,h-13);light(c[0],c[1],38,'#d4cd8f35');
+ const sign=b.sign||b.name,col='#c4cfb0';front(x+w*.18,Y+4,h-22,w*.64,17,'#171e23',col+'99');label(x+w/2,Y+5,h-17,sign,col,Math.min(11,w/sign.length*1.35))}
+Q4_DRAW.stall=q4MarketBox;Q4_DRAW.hall=q4MarketBox;Q4_DRAW.warehouse=q4PortBox;Q4_DRAW.container=q4PortBox;

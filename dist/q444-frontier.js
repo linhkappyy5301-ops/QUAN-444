@@ -51,134 +51,23 @@ S_CONTRACTS.push(
  ['Sân hàng bị chiếm','Săn dị thể',3,'hai','Tổ xạ thủ và hộ giáp giữ các trục hàng. Tận dụng vật cản rồi giải tỏa.',4,2,9],
  ['Hồ sơ bến số 7','Truy vết',3,'minh','Bằng chứng dị thể còn trong kho bỏ hoang. Xác minh mẫu và thu hồi tinh thể.',5,3,7]
 );
-// Keep the existing contract board UI and rank filters. Every refresh has a route to all settings:
-// one original contract + one per new map, shuffled, while preserving A/A/S or filter.
+// Alpha 5 · Hợp nhất: Chợ Đêm (khu 2) và Bến Hàng (khu 3) giờ là các ẢI trong hệ "Qua ải" (stages444.js).
+// Bản đồ lớn cũ của bản 4.2 không còn nạp; hình khối sạp/kho/container được chuyển vào Q4_DRAW.
+// Sổ lệnh: mỗi lần làm mới có 3 khu khác nhau trong 4 khu, giữ bộ lọc A/S và luật A/A/S.
 ldRoll=function(filter=null){
  const ranks=filter?[filter,filter,filter]:['A','A','S'];
- const zones=[0,2,3];if(Math.random()<.5)zones[0]=1;
- for(let k=zones.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[zones[k],zones[j]]=[zones[j],zones[k]]}
- const offers=ranks.map((rank,i)=>{
-  let m=ldMake(rank,i);for(let k=0;k<160&&m.zone!==zones[i];k++)m=ldMake(rank,i);
+ const zones=ldShuffle([0,1,2,3]).slice(0,3);
+ const offers=[];
+ ranks.forEach((rank,i)=>{
+  let m=ldMake(rank,i);
+  for(let k=0;k<160&&(m.zone!==zones[i]||offers.some(o=>o.title===m.title||o.npc===m.npc));k++)m=ldMake(rank,i);
   if(m.zone!==zones[i]){
    const list=(rank==='S'?S_CONTRACTS:A_CONTRACTS).filter(v=>v[2]===zones[i]),v=ldRand(list);
    const [title,cat,zone,npc,desc,c,s,k,boss]=v;Object.assign(m,{title,cat,zone,npc,desc,c,s,k,boss:!!boss,rare:false,theme:null,optS:s<4?s+1:0,optK:k<11?k+1:0,recommend:cat==='Tiêu bản'||cat==='Truy vết'?1:cat==='Thu hồi'?2:0});
   }
-  return m;
+  offers.push(m);
  });
  ldOffers=offers;return offers;
-};
-const originalInit=initBuildings;
-initBuildings=function(i){
- const m=maps[i];if(!m)return originalInit(i);
- buildings=m.buildings.map(([x,y,w,d,h,kind],k)=>({x,y,w,d,h,kind,k,shop:k<7?LD_LOCATIONS[k]:null,seed:k+1}));
-};
-function place(o,p){const q=clearAt(p[0],p[1],22)?{x:p[0],y:p[1]}:freeNear(...p);o.x=q.x;o.y=q.y;return o}
-const originalLoad=loadLevel;
-loadLevel=function(i,carry=true){
- originalLoad(i,carry);F.fields=[];F.snare=0;u4Cancel();U4.step=null;U4.pin=null;
- const m=maps[i];
- if(m){
-  crystals.forEach((o,j)=>place(o,m.crystals[j]));
-  specimens=m.samples.map(([x,y,name,type,desc])=>place({name,type,desc,got:false},[x,y]));
-  level.specimens=m.samples;heals.forEach((o,j)=>place(o,m.heals[j]));
-  enemies.forEach((o,j)=>{place(o,m.enemies[j]);o.baseX=o.x;o.baseY=o.y});
- }
- for(const e of enemies){if(newKinds[e.qKind]){e.qAI=newKinds[e.qKind];e.qState='idle';e.qTime=0;e.qNext=1.2+e.phase*.26;e.qStrike=false}}
- updateHUD();
-};
-const oldPlaces=ldPlaceLocations;
-ldPlaceLocations=function(){
- oldPlaces();const m=maps[stage];if(m)ldLocations.forEach((o,j)=>place(o,m.shops[j]));
-};
-// Visuals use the existing orthographic camera, pixel-textured geometry, weather and light.
-const oldGround=drawGround;
-drawGround=function(t){
- const m=maps[stage];if(!m)return oldGround(t);
- ctx.fillStyle=stage===2?'#14141a':'#101a22';ctx.fillRect(0,0,VW,VH);
- if(loaded('city')){ctx.globalAlpha=.18;ctx.drawImage(assets.city,0,0,VW,VH);ctx.globalAlpha=1}
- ground(0,0,IW,IH,m.base,'#535250');
- const x0=Math.max(0,Math.floor((ixCam-850)/44)*44),y0=Math.max(0,Math.floor((iyCam-650)/44)*44);
- for(let x=x0;x<IW&&x<ixCam+850;x+=44)for(let y=y0;y<IH&&y<iyCam+650;y+=44){
-  if(!inView(x+22,y+22,70))continue;const v=hash(x,y);
-  ground(x,y,Math.min(44,IW-x),Math.min(44,IH-y),m.floor[Math.floor(v*4)],m.edge);
-  if(v>.86){ground(x+6,y+10,24,11,stage===2?'#6b53435a':'#52738255');ground(x+9,y+12,12,2,'#d1c2a44a')}
-  if(v<.19){ground(x+3,y+14,26,2,'#a29a7b38');ground(x+11,y+24,9,2,'#c4a78133')}
- }
- if(stage===2){
-  // Painted stall boundaries, scattered wet newspaper and drain grates.
-  for(let x=44;x<IW-30;x+=90)for(const y of [365,790,885])if(inView(x,y,65)&&clearAt(x,y,5)){
-   ground(x,y,30,3,'#bc986a65');ground(x+31,y,6,3,'#302b22');
-   if(hash(x,y)>.66){ground(x+17,y+22,16,10,'#a2967c73');ground(x+19,y+24,13,1,'#52463c')}
-  }
-  for(let b of buildings)if(inView(b.x,b.y+b.d,300)){ground(b.x-8,b.y-9,b.w+16,b.d+28,'#534a41','#8d7661');ground(b.x,b.y+b.d+10,b.w,6,'#9d7c61')}
- }else{
-  // Railyard stripes and rails mark long, exposed sightlines.
-  for(const y of [365,840]){
-   for(let x=28;x<IW-35;x+=50)if(inView(x,y,75)){ground(x,y-14,7,46,'#514c45');ground(x,y-8,39,4,'#a4977c');ground(x,y+21,39,4,'#817c69')}
-  }
-  for(const y of [280,770,900])for(let x=35;x<IW-35;x+=85)if(inView(x,y,60)&&clearAt(x,y,6))ground(x,y,33,4,'#c4ac686d');
-  for(let b of buildings)if(inView(b.x,b.y+b.d,250))ground(b.x-9,b.y-8,b.w+18,b.d+18,'#38464b','#7d826c');
- }
-};
-const oldStreet=streetProp;
-streetProp=function(x,y,k){
- if(!maps[stage])return oldStreet(x,y,k);
- if(!inView(x,y,85)||!clearAt(x,y,12))return;
- const market=stage===2,h=market?54:73,col=market?'#e5ac77':'#bed8ca';
- box3(x-4,y-4,0,8,8,h,'#6c6052','#453e3a','#a99c80');
- box3(x-4,y-4,h-4,33,8,5,'#625b53','#353437','#a9aa93');
- const q=pr(x+25,y+2,h-3);light(q[0],q[1],market?78:67,market?'#f9b37a3d':'#83cdb436');
- ground(x-20,y-18,72,42,market?'#eec18a14':'#99cdb914');
- ctx.fillStyle=col;ctx.fillRect(q[0]-5,q[1]-2,10,4);
- if(market){front(x+7,y+2,h-24,10,18,'#9f5148','#5d3836');front(x+9,y+3,h-23,6,14,'#d28c72')}
- else{for(let z=7;z<32;z+=7)front(x-4,y+1,z,8,3,'#c2a965')}
-};
-const oldBuilding=drawBuilding;
-drawBuilding=function(b,t){
- const m=maps[stage];if(!m)return oldBuilding(b,t);
- let {x,y,w,d,h,k}=b,Y=y+d,center=pr(x+w/2,y+d/2,h);
- if(center[0]<-400||center[0]>VW+400||center[1]<-350||center[1]>VH+250)return;
- const occluded=depth(player.x,player.y)<depth(x,Y)&&player.x>x-60&&player.x<x+w+60&&player.y>y-120&&player.y<Y;
- ctx.save();if(occluded&&mode==='play')ctx.globalAlpha=.42;
- if(stage===2){
-  const cols=[['#664b44','#473b39','#8b6860'],['#6d6550','#463e37','#99906a'],['#4b655e','#30483f','#779081'],['#57535b','#3a3945','#7b7681']][k%4];
-  box3(x,y,0,w,d,h,cols[0],cols[1],cols[2]);
-  if(b.kind==='stall'){
-   // Canvas canopies, metal support beams, shutter and produce boxes.
-   for(let xx=x+3;xx<x+w-5;xx+=28){
-    const wid=Math.min(20,x+w-xx);roof(xx,y+3,h+1,wid,d-6,k%2?'#c5ba9a77':'#d9b18c66');
-    front(xx,Y+1,h-17,wid,16,k%2?'#c0ae8b':'#9c6659');
-   }
-   front(x+8,Y+2,4,w-16,h-26,'#1d2529','#5f534c');
-   for(let zz=7;zz<h-27;zz+=7)front(x+10,Y+3,zz,w-20,2,'#817b6c70');
-   for(let a=0;a<3;a++){let xx=x+17+a*42;if(xx+28<x+w){box3(xx,Y+10,0,30,23,16,'#775c46','#4b4034','#8f774e');for(let j=0;j<4;j++)roof(xx+3+j*6,Y+12,16.5,4,17,['#778658','#ad8758','#926954'][a])}}
-   box3(x+6,Y+2,0,6,6,h,'#827962','#4d453b','#9b927b');box3(x+w-12,Y+2,0,6,6,h,'#827962','#4d453b','#9b927b');
-  }else{
-   for(let xx=x+12;xx<x+w-20;xx+=38){front(xx,Y+2,h-54,25,30,'#19232a','#a38b7660');front(xx+4,Y+3,h-50,17,22,'#a9a17a74')}
-   front(x+20,Y+2,0,w-40,45,'#303137','#6e5d52');for(let z=6;z<44;z+=5)front(x+22,Y+3,z,w-44,1,'#a09c7e60');
-  }
-  for(let j=0;j<16;j++){let xx=x+9+hash(k,j)*(w-18),yy=y+7+hash(j,k+8)*(d-14);roof(xx,yy,h+1.1,4+hash(j,k)*10,2,'#e2c9a124')}
-  const c=pr(x+w/2,Y+4,h-31);light(c[0],c[1],49,'#f7b97832');
- }else{
-  const cols=[['#596866','#374a4b','#748884'],['#80564c','#4d383b','#a17767'],['#60685c','#3a4544','#848b78'],['#555c67','#363d49','#78838a']][k%4];
-  box3(x,y,0,w,d,h,cols[0],cols[1],cols[2]);
-  if(b.kind==='container'){
-   for(let xx=x+8;xx<x+w-8;xx+=13){front(xx,Y+.5,5,3,h-12,'#262f356f');front(xx+3,Y+1,5,2,h-12,'#ddd1ab45');roof(xx,y+4,h+.2,2,d-8,'#222f3580')}
-   front(x+4,Y+1,3,w-8,5,'#292e33');front(x+4,Y+1,h-7,w-8,4,'#bdad9370');
-   for(let a=0;a<4;a++){let xx=x+10+a*(w-20)/4;front(xx,Y+2,7,3,h-17,'#24272b');front(xx-3,Y+3,h*.47,10,4,'#dac8a9')}
-   for(let j=0;j<16;j++){let xx=x+hash(k,j)*(w-9),zz=7+hash(j,k+17)*(h-18);front(xx,Y+3,zz,5,2,'#bb71534e')}
-  }else{
-   for(let xx=x+15;xx<x+w-30;xx+=60){front(xx,Y+1,6,47,Math.min(55,h-13),'#17272d','#9e9d8750');for(let zz=8;zz<55&&zz<h-13;zz+=6)front(xx+2,Y+2,zz,43,2,'#60706d')}
-   for(let yy=y+10;yy<Y-5;yy+=18)roof(x+5,yy,h+.1,w-10,2,'#bbc1ab55');
-   for(let xx=x+8;xx<x+w-4;xx+=56)front(xx,Y+2,h-11,32,6,'#bbaf7866');
-   box3(x+w-48,y+18,h,26,36,26,'#607271','#2f464c','#a5b0a4');
-  }
-  for(let j=0;j<20;j++){let xx=x+5+hash(k+23,j)*(w-14),yy=y+7+hash(j,k)*(d-14);roof(xx,yy,h+.3,6+hash(j,k+5)*8,2,'#c9ad8050')}
-  const c=pr(x+12,Y+3,h-13);light(c[0],c[1],38,'#d4cd8f35');
- }
- const sign=b.shop?.name||m.signs[k],col=stage===2?'#ecd0a0':'#c4cfb0';
- front(x+w*.18,Y+4,h-22,w*.64,17,'#171e23',col+'99');label(x+w/2,Y+5,h-17,sign,col,Math.min(11,w/sign.length*1.35));
- ctx.restore();
 };
 // Every monster has a dedicated windup, action and recovery. No duplicate core AI attacks.
 function stepToward(e,x,y,dt,speed,limit=0){
@@ -288,5 +177,5 @@ draw=function(t){
  for(const f of F.fields){if(!inView(f.x,f.y,110))continue;ellipseAt(f.x,f.y,78,'#a998d4','#8d72b52a');ellipseAt(f.x,f.y,30+((t*33)%43),'#c3b0e36a');label(f.x,f.y,12,'NHIỄU EN','#c1aed7',10)}
  if(F.snare>0)label(player.x,player.y,91,'BỊ VỒ · K','#e0a18b',11);
 };
-globalThis.Q444Frontier={maps,kinds:newKinds,state:F,tickEnemy,place};
+globalThis.Q444Frontier={maps,kinds:newKinds,state:F,tickEnemy};
 })();

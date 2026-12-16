@@ -9,8 +9,11 @@
 'use strict';
 const W=typeof window!=='undefined'?window:{};
 const QM=W.Q4Music;if(!QM)return;
-const PLACES=[['menu','Menu'],['hq','Trụ sở'],['street','Ngoài phố'],['b3','Cống B3'],['combat','Đánh nhau'],['boss','Đánh trùm'],['duel','Đánh bài']];
-const ALIAS={menu:'menu','tru-so':'hq',truso:'hq',hq:'hq',pho:'street','ngoai-pho':'street',street:'street',b3:'b3',cong:'b3','cong-b3':'b3','danh-nhau':'combat',combat:'combat',trum:'boss','danh-trum':'boss',boss:'boss',bai:'duel','danh-bai':'duel',duel:'duel','tat-ca':'*',all:'*'};
+const PLACES=[['menu','Menu'],['hq','Trụ sở'],['street','Hẻm Khu A'],['b3','Cống B3'],['market','Chợ Đêm'],['port','Bến Hàng'],['combat','Đánh nhau'],['boss','Đánh trùm'],['duel','Đánh bài'],['story','Cốt truyện']];
+const ALIAS={menu:'menu','tru-so':'hq',truso:'hq',hq:'hq',pho:'street','ngoai-pho':'street',hem:'street','khu-a':'street',street:'street',b3:'b3',cong:'b3','cong-b3':'b3',cho:'market','cho-dem':'market',market:'market',ben:'port','ben-hang':'port',port:'port','danh-nhau':'combat',combat:'combat',trum:'boss','danh-trum':'boss',boss:'boss',bai:'duel','danh-bai':'duel',duel:'duel','cot-truyen':'story',truyen:'story',bang:'story',story:'story','tat-ca':'*',all:'*'};
+// Liên kết chính thức của nghệ sĩ (ghi trong danh-sach.txt bằng dòng bắt đầu bằng @). Chỉ nhận https tới các trang nghe nhạc.
+const LINK_HOSTS=/^(open\.spotify\.com|spotify\.link|(www\.|music\.|m\.)?youtube\.com|youtu\.be|soundcloud\.com|audiomack\.com|music\.apple\.com|(www\.)?nhaccuatui\.com|zingmp3\.vn)$/i;
+let links=[];
 const PREF='qt444-nhac-v1',DEF=['street','b3'];
 const BASE={};for(const k in QM.PLAYLIST)BASE[k]=[...QM.PLAYLIST[k]];
 const S={only:false,vol:1};try{Object.assign(S,JSON.parse(localStorage.getItem(PREF)||'{}'))}catch(e){}
@@ -19,7 +22,8 @@ const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({only:S.only,vol:S.
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function norm(s){return String(s).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/\s+/g,'-')}
 function parsePlaces(s){if(!s||!s.trim())return [...DEF];let out=[];for(const p of s.split(/[,;]/)){const k=ALIAS[norm(p)];if(k==='*')return PLACES.map(x=>x[0]);if(k&&!out.includes(k))out.push(k)}return out.length?out:[...DEF]}
-function parseList(txt){const out=[];txt.split(/\r?\n/).forEach((line,i)=>{line=line.trim();if(!line||line[0]==='#')return;const [f,pl,nm]=line.split('|').map(x=>(x||'').trim());if(!f||/[\\]|\.\.|^[a-z]+:/i.test(f))return;
+function parseList(txt){const out=[];links=[];txt.split(/\r?\n/).forEach((line,i)=>{line=line.trim();if(!line||line[0]==='#')return;
+ if(line[0]==='@'){const [k,u]=line.slice(1).split('|').map(x=>(x||'').trim());try{const url=new URL(u);if(url.protocol==='https:'&&LINK_HOSTS.test(url.hostname))links.push({label:k||url.hostname,url:url.href})}catch(e){}return}const [f,pl,nm]=line.split('|').map(x=>(x||'').trim());if(!f||/[\\]|\.\.|^[a-z]+:/i.test(f))return;
  out.push({id:'dir:'+i,name:nm||f.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' '),places:parsePlaces(pl),url:'nhac/'+f.split('/').map(encodeURIComponent).join('/'),src:'thư mục nhac/'})});return out}
 
 // ---------- Ghép vào danh sách phát của music444 ----------
@@ -54,7 +58,8 @@ function panel(){
   '<div class="n4list">'+(all.length?all.map(songRow).join(''):'<p class="n4empty">Chưa có bài nào. Bấm “THÊM BÀI TỪ MÁY”.</p>')+'</div>'+
   '<label class="n4row"><input type="checkbox" id="n4only" '+(S.only?'checked':'')+'> Chỉ phát nhạc của tôi ở những chỗ đã chọn (tắt nhạc có sẵn ở chỗ đó)</label>'+
   '<label class="n4row">Âm lượng nhạc của tôi <input type="range" id="n4vol" min="20" max="250" step="10" value="'+Math.round(S.vol*100)+'"><b id="n4volv">'+Math.round(S.vol*100)+'%</b></label>'+
-  '<details class="n4help"><summary>Muốn mọi người mở game đều nghe được?</summary><p>Chép file MP3 vào thư mục <code>dist/nhac/</code> trên GitHub, rồi thêm 1 dòng vào <code>dist/nhac/danh-sach.txt</code>, ví dụ:<br><code>bai-cua-toi.mp3 | pho, b3 | Tên bài</code><br>Chỗ phát: menu, tru-so, pho, b3, danh-nhau, trum, bai, tat-ca.</p></details></div>';
+  (links.length?'<div class="n4links">'+links.map(l=>'<a class="n4link" href="'+esc(l.url)+'" target="_blank" rel="noopener">♪ Nghe trên '+esc(l.label)+'</a>').join('')+'</div>':'')+
+  '<details class="n4help"><summary>Muốn mọi người mở game đều nghe được?</summary><p>Chép file MP3 vào thư mục <code>dist/nhac/</code> trên GitHub, rồi thêm 1 dòng vào <code>dist/nhac/danh-sach.txt</code>, ví dụ:<br><code>sao-bang-xe-troi.mp3 | trum | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy</code><br>Chỗ phát: menu, tru-so, hem, b3, cho-dem, ben-hang, danh-nhau, trum, bai, cot-truyen, tat-ca.</p></details></div>';
  ldModal('NHẠC CỦA TÔI','♪ '+all.length+' BÀI',body,[['XONG',close]],'music');
  const $q=s=>document.querySelector(s);
  $q('#n4file').onchange=e=>{addFiles(e.target.files).then(loadMine).then(()=>{rebuild();panel()})};
@@ -69,7 +74,7 @@ function panel(){
 }
 function close(){try{QM.release()}catch(e){}const b=backTo;backTo=null;if(b==='pause'){mode='play';pause()}else menu()}
 function open(from){backTo=from;panel()}
-W.Q4Nhac={open,rebuild,parseList,parsePlaces,state:()=>({folder,mine,settings:S})};
+W.Q4Nhac={open,rebuild,parseList,parsePlaces,links:()=>links.slice(),state:()=>({folder,mine,settings:S,links})};
 
 // ---------- Nút mở bảng ----------
 try{const box=document.querySelector('.ldMenuButtons');if(box&&box.appendChild){const b=document.createElement('button');b.className='secondary';b.id='myMusic';b.textContent='♪ NHẠC CỦA TÔI';b.onclick=()=>open('menu');box.appendChild(b)}}catch(e){}

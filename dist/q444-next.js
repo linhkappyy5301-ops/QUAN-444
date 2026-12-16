@@ -38,11 +38,14 @@ function dossierCard(id){const c=R.byId[id];return '<article class="q4dossier">'
 showArchive=function(fromGame){const list=scans();let body='<div class="q4intro">Hồ sơ dị thể '+list.length+'/'+MON.length+' · Vật chứng nhiệm vụ '+archive.length+'</div>'+ (list.length?list.map(dossierCard).join(''):'<p>Chưa quét dị thể. Đến gần dị thể và bấm E/quét để lưu hình ảnh, hồ sơ và mở thẻ.</p>')+(archive.length?'<h3>VẬT CHỨNG ĐANG MANG VỀ</h3>'+archive.map(a=>'<div class="q4sample"><b>'+ESC(a.name)+'</b> · '+ESC(a.type)+'<p>'+ESC(a.desc)+'</p></div>').join(''):'');ldModal('HỒ SƠ THU THẬP','TRUNG TÂM DỮ LIỆU',body,[['QUAY LẠI',fromGame?play:ldHQ]],'archive5')};
 const oldLoad=loadLevel;
 function decorate(){Q.cool=[0,0];Q.rush=null;Q.ally=null;Q.people=[];Q.lastTrackAt=-99;
- const pool=stage===2?['vo','nhieu','bo','kim','vo','mai','nhieu']:stage===3?['kim','mai','loc','vo','kim','nhieu','mai']:stage===1?['bo','cot','bao','gac','loc','song','meo']:['bo','gac','hoa','loc','meo','song','cot'];
- for(let i=0;i<enemies.length;i++){let e=enemies[i],id=pool[i%pool.length],v=variants[id];e.qKind=id;e.qSpecialAt=3+i*.24;e.type=v.type;e.max=Math.max(25,Math.round(e.max*v.factor));e.hp=e.max}
+ // Alpha 5: dị thể nhận tên/hồ sơ ngay lúc xuất hiện trong ải (stages444 · q4Enemy); ở đây chỉ còn trùm.
+ for(const e of enemies)if(!e.qKind&&!e.ai&&!e.qAI){const pool=['bo','gac','hoa','meo','song','cot'];const id=pool[(e.phase||0)%pool.length],v=variants[id];e.qKind=id;e.qSpecialAt=3+(e.phase||0)*.24;e.type=v.type}
  if(boss)boss.qKind='mom';
- if(ldAccepted){const spots=[[450,690],[900,880],[1350,440]],ids=['ngoc','an','han'];Q.people=spots.map((p,i)=>({...freeNear(...p),id:ids[(i+stage)%ids.length],done:false,role:i}))}
 }
+// Cư dân trong ải: tối đa 1 người mỗi ải (không có ở ải trùm), đứng ở chỗ đi tới được.
+function placeResident(spec){Q.people=Q.people.filter(n=>n.done&&false);if(!ldAccepted||!spec||spec.boss||typeof q4Spot!=='function')return;if(Math.random()>.42)return;
+ const ids=['ngoc','an','han','sen','phuc','tam'],id=ids[Math.floor(Math.random()*ids.length)];if(!ldNPC(id))return;const p=q4Spot(150,[{x:EXIT.x,y:EXIT.y}]);Q.people.push({x:p.x,y:p.y,id,done:false,role:0})}
+if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(spec=>{placeResident(spec);if(boss&&!boss.qKind)boss.qKind='mom'});
 loadLevel=function(i,carry=true){oldLoad(i,carry);decorate()};
 const oldScan=scan;
 scan=function(){const can=mode==='play'&&scanCD<=0;const marked=can?targets(player,160).slice():[];oldScan();if(can&&mode==='play'&&scanCD>0){const fresh=marked.map(e=>e.qKind||(e===boss?'mom':null)).filter(Boolean).filter(record);if(fresh.length){toast('HỒ SƠ MỚI · '+[...new Set(fresh)].map(id=>R.byId[id].name).join(' / '));q4Sfx('scan')}refreshDock()}};
@@ -84,11 +87,18 @@ function q4Sfx(type){if(mute||!ac)return;const seq={rush:[[120,.2,'sawtooth',.03
 }
 const oldAttack=attack;attack=function(){const can=mode==='play'&&atkCD<=0&&party[active]?.energy>=5;oldAttack();if(can&&atkCD>0)q4Sfx(['blade','camera','arrow'][active])};
 const oldHurt=hurt;hurt=function(n){const p=party[active],hp=p?.hp;oldHurt(n);if(p&&p.hp<hp)q4Sfx('hurt')};
-const oldMob=mob25;mob25=function(e,t){const v=variants[e.qKind];if(v){ctx.save();ctx.filter='drop-shadow(0 0 2px '+v.tone+')';oldMob(e,t);ctx.restore();if(dist(e,player)<220||e.marked>0)label(e.x,e.y,e.type==='fly'?98:69,v.name,v.tone,10)}else oldMob(e,t)};
+const oldMob=mob25;mob25=function(e,t){const v=variants[e.qKind];if(v&&!e.qAI){const q=pr(e.x,e.y,e.type==='fly'?30:0);light(q[0],q[1]-22,30,v.tone+'38');oldMob(e,t);if(dist(e,player)<220||e.marked>0)label(e.x,e.y,e.type==='fly'?98:69,v.name,v.tone,10)}else oldMob(e,t)};
 const oldDraw=draw;draw=function(t){oldDraw(t);if(mode!=='play'||!player)return;
  if(Q.ally){const a=Q.ally,v=variants[a.id],q=pr(a.x,a.y,0);shadow3(a.x,a.y,18);ctx.save();ctx.filter='drop-shadow(0 0 5px #a4e2b4)';sprite(v.art,q[0],q[1],a.id==='mom'?70:50,a.face,.85);ctx.restore();label(a.x,a.y,65,'◈ '+v.name+' '+Math.ceil(a.left)+'s','#a8e4b9',10)}
- for(const n of Q.people){if(n.done||!inView(n.x,n.y,100))continue;const q=pr(n.x,n.y);shadow3(n.x,n.y,16);sprite('rival',q[0],q[1],60,player.x<n.x?-1:1,.95);label(n.x,n.y,78,ldNPC(n.id).name,'#e8c697',10);if(dist(n,player)<72)label(n.x,n.y,91,'E · TƯƠNG TÁC','#b9d8a1',9)}
+ for(const n of Q.people){if(n.done||!inView(n.x,n.y,100))continue;q4Resident(n,t)}
 };
+const q4Faces={};
+function q4Resident(n,t){const npc=ldNPC(n.id),q=pr(n.x,n.y),bob=Math.sin(t*2+n.x)*2;shadow3(n.x,n.y,15);
+ // thân người tối giản (áo mưa) + ảnh chân dung thật của cư dân trong khung ảnh thẻ
+ ctx.fillStyle='#1d1a1f';ctx.beginPath();ctx.moveTo(q[0]-11,q[1]);ctx.lineTo(q[0]-8,q[1]-34);ctx.lineTo(q[0]+8,q[1]-34);ctx.lineTo(q[0]+11,q[1]);ctx.closePath();ctx.fill();ctx.fillStyle='#3a3238';ctx.fillRect(q[0]-8,q[1]-34,16,3);
+ let im=q4Faces[n.id];if(!im){im=new Image();im.src='assets/npc-'+n.id+'.webp';q4Faces[n.id]=im}
+ const fx=q[0]-15,fy=q[1]-74+bob;light(q[0],fy+15,30,'#e8c69733');ctx.fillStyle='#e8dcc4';ctx.fillRect(fx-2,fy-2,34,38);if(im.complete&&im.naturalWidth){const sz=Math.min(im.naturalWidth,im.naturalHeight);ctx.drawImage(im,(im.naturalWidth-sz)/2,0,sz,sz,fx,fy,30,30)}else{ctx.fillStyle='#4a3a3a';ctx.fillRect(fx,fy,30,30)}
+ ctx.fillStyle='#2a2226';ctx.fillRect(fx,fy+30,30,4);label(n.x,n.y,90,npc.name,'#e8c697',10);if(dist(n,player)<72)label(n.x,n.y,103,'E · NÓI CHUYỆN','#b9d8a1',9)}
 // Distinct creature specials augment, rather than replace, the existing movement AI.
 // Each emits a readable warning ring and can be dodged; it never records a scan by itself.
 function q4EnemyTick(dt){
@@ -117,7 +127,7 @@ update=function(dt){if(mode==='play'){Q.cool=Q.cool.map(v=>Math.max(0,v-dt));upd
 // Preserve original beats, switch to original extra loops depending on context.
 const tracks={menu:'assets/q444/menu-fossil.mp3',city:'assets/hem-444-midnight.mp3',sewer:'assets/cong-b3-low-frequency.mp3',combat:'assets/q444/combat-iron.mp3',boss:'assets/q444/boss-pressure.mp3',duel:'assets/q444/duel-tape.mp3'};
 function q4Track(){if(mode==='duel5'||mode==='duelEnd5')return 'duel';if(mode==='play'){if(boss?.awake&&!boss.dead&&dist(boss,player)<420)return 'boss';if(typeof U4!=='undefined'&&U4.combat)return 'combat';return stage===1||stage===3?'sewer':'city'}return 'menu'}
-function q4ChooseMusic(force=false){if(mute||(!ldAudioUnlocked&&!force))return;const name=q4Track(),m=$('music');if(!m)return;
+function q4ChooseMusic(force=false){if(globalThis.Q4Music)return;if(mute||(!ldAudioUnlocked&&!force))return;const name=q4Track(),m=$('music');if(!m)return;
  if(Q.track===name&&!force)return;try{if(m.getAttribute('src')!==tracks[name]){m.src=tracks[name];Q.track=name}m.loop=true;m.volume=name==='combat'||name==='boss'?.29:.36;const p=m.play();if(p?.then)p.then(()=>{ldAudioUnlocked=true;ldMusicLabel()}).catch(()=>{});else Q.track=name}catch{}
 }
 ldStartMusic=function(){q4ChooseMusic(true)};

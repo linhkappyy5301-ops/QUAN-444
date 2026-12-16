@@ -25,16 +25,26 @@ const TRACKS={
  dnb:{name:'Va Chạm',genre:'drum & bass',bpm:172,swing:0,gain:.5},
  techno:{name:'Nhịp Quái',genre:'industrial techno',bpm:134,swing:0,gain:.8},
  duel:{name:'Ván Bài Ba Lượt',genre:'ngũ cung căng thẳng',bpm:96,swing:.12,gain:1.25},
+ // Alpha 4.1 (ChatGPT): 4 vòng lặp MP3 gốc, giờ chung một bộ chọn nhạc
+ 'mp3:fossil':{name:'Hóa Thạch Menu',genre:'nhạc nền gốc',file:'assets/q444/menu-fossil.mp3'},
+ 'mp3:iron':{name:'Sắt Va Chạm',genre:'nhạc giao chiến gốc',file:'assets/q444/combat-iron.mp3'},
+ 'mp3:pressure':{name:'Áp Suất Trùm',genre:'nhạc trùm gốc',file:'assets/q444/boss-pressure.mp3'},
+ 'mp3:tape':{name:'Băng Đấu Bài',genre:'nhạc đấu bài gốc',file:'assets/q444/duel-tape.mp3'},
+ // Alpha 5: nền cho các cuộn băng cốt truyện
+ bang:{name:'Băng 04:44',genre:'ambient băng từ',bpm:60,swing:0,gain:.9},
 };
 // Bối cảnh -> danh sách bài xoay vòng
 const PLAYLIST={
- menu:['mp3:hem'],
+ menu:['mp3:hem','mp3:fossil'],
  hq:['mp3:hqcafe','lofi'],
  street:['mp3:hem','mp3:maiton','trap','phonk'],
  b3:['mp3:b3','mp3:ongthep','dub'],
- combat:['dnb'],
- boss:['mp3:momcong','techno'],
- duel:['duel'],
+ market:['phonk','mp3:maiton','trap'],
+ port:['mp3:ongthep','dub','mp3:b3'],
+ combat:['dnb','mp3:iron'],
+ boss:['mp3:momcong','techno','mp3:pressure'],
+ duel:['duel','mp3:tape'],
+ story:['bang'],
 };
 
 // ---------- Trạng thái ----------
@@ -145,6 +155,11 @@ const SONG={
   if(i===12&&bar%4===3)I.swell(o,t,{v:.03,d:s*4,lp0:800,lp1:3000})}},
 };
 
+SONG.bang={setup(o){return{dl:delayBus(o,.62,.55,1600,.6)}},step(o,n,t,s,x){const bar=(n>>4)%8,i=n&15,root=[38,37,41,36][(bar>>1)&3];
+  if(i===0&&bar%2===0)I.pad(o,t,[root+12,root+19,root+22],{v:.05,d:s*32,lp:520,type:'triangle'});
+  if(i===0)I.sub(o,t,root,{v:.26,d:s*14,lp:160});if(i===8&&bar%4===3)I.kick(o,t,{v:.35,f0:70,f1:34,d:.8});
+  if(rnd()<.5)I.crackle(o,t+rnd()*s,{v:.03});if((i===6||i===13)&&rnd()<.35)I.bell(x.dl,t,[69,72,74,76,81][Math.floor(rnd()*5)],{v:.035,d:2.4});
+  if(i===0&&bar===7)I.swell(o,t,{v:.03,d:s*16,lp0:200,lp1:2400})}};
 // ---------- Phát/chuyển bài ----------
 function fadeMp3(to,dur=1.2){const m=$m();if(!m)return;if(typeof setInterval!=='function'){try{m.volume=to;to>0?m.play():m.pause()}catch(e){}return}clearInterval(M.fadeTimer);const from=m.volume,t0=Date.now();if(to>0&&m.paused){try{m.play()?.then(()=>{if(typeof ldAudioUnlocked!=='undefined')ldAudioUnlocked=true;lbl()}).catch(()=>lbl())}catch(e){}}
  M.fadeTimer=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/(dur*1000));try{m.volume=Math.max(0,Math.min(1,from+(to-from)*k))}catch(e){}if(k>=1){clearInterval(M.fadeTimer);if(to===0)try{m.pause()}catch(e){}}},50)}
@@ -158,7 +173,7 @@ function tick(){const c=M.ctx,p=M.cur;if(!c||!p||c.state!=='running')return;cons
 function play(id,fade=1.2){if(M.curId===id)return;M.curId=id;const tr=TRACKS[id];
  if(tr&&tr.file){stopProc(fade);const m=$m();if(m&&m.getAttribute('src')!==tr.file){m.src=tr.file;m.loop=true;m.volume=0}fadeMp3(.36,fade)}
  else{fadeMp3(0,fade);stopProc(fade);startProc(id,fade)}
- if(tr&&(M.context==='street'||M.context==='b3')&&M.lastToast!==id){M.lastToast=id;try{if(mode==='play')toast('♪ '+tr.name+' · '+tr.genre+' (N: đổi bài)')}catch(e){}}}
+ if(tr&&['street','b3','market','port'].includes(M.context)&&M.lastToast!==id){M.lastToast=id;try{if(mode==='play')toast('♪ '+tr.name+' · '+tr.genre+' (N: đổi bài)')}catch(e){}}}
 function pick(ctxName,advance){const list=PLAYLIST[ctxName]||PLAYLIST.menu;if(advance||M.picked[ctxName]==null){const r=((M.rot[ctxName]??-1)+1)%list.length;M.rot[ctxName]=r;M.picked[ctxName]=list[r];savePref()}return M.picked[ctxName]}
 
 // Chọn bối cảnh nhạc từ trạng thái game hiện tại
@@ -174,9 +189,11 @@ function sceneOf(){
   else if(M.inCombat&&pl&&en&&en.some(e=>!e.dead&&Math.hypot(e.x-pl.x,e.y-pl.y)<200))M.combatT=Math.max(M.combatT,Date.now()-2500);
   if(M.inCombat&&Date.now()-M.combatT>6000)M.inCombat=false;
   if(M.inCombat)return 'combat';
-  return st===1?'b3':'street';
+  let zn=0;try{zn=typeof Q4!=='undefined'&&Q4.spec?(Q4.zone||0):0}catch(e){}
+  return st===1?'b3':zn===2?'market':zn===3?'port':'street';
  }
  M.lastEH=null;M.inCombat=false;
+ if(M.force)return M.force;
  if(M.uiCtx==='duel'&&md!=='menu')return 'duel';
  if(md==='menu'||M.uiCtx==='menu')return 'menu';
  return M.uiCtx;
@@ -185,7 +202,7 @@ function refresh(force){
  let muted=false;try{muted=mute}catch(e){}
  if(muted){if(M.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.05);return}
  if(Date.now()<M.stingerUntil)return;
- const sc=sceneOf();if(sc!==M.context||force){let lc=null;try{lc=ldContract}catch(e){}const enteringZone=(sc==='street'||sc==='b3')&&lc!==M.lastContract;if(enteringZone)M.lastContract=lc;if(enteringZone&&M.picked.boss!=null)pick('boss',true);if(enteringZone)M.lastToast='';M.context=sc;play(pick(sc,enteringZone&&M.picked[sc]!=null))}
+ const sc=sceneOf();if(sc!==M.context||force){let lc=null;try{lc=ldContract}catch(e){}const enteringZone=(sc==='street'||sc==='b3'||sc==='market'||sc==='port')&&lc!==M.lastContract;if(enteringZone)M.lastContract=lc;if(enteringZone&&M.picked.boss!=null)pick('boss',true);if(enteringZone)M.lastToast='';M.context=sc;play(pick(sc,enteringZone&&M.picked[sc]!=null))}
  {const tr=TRACKS[M.curId],m=$m();let un=false;try{un=ldAudioUnlocked}catch(e){}if(tr&&tr.file&&m&&m.paused&&un)fadeMp3(.36,.8)}
  if(M.master&&M.ctx&&M.ctx.state==='running'){M.master.gain.setTargetAtTime(.55,M.ctx.currentTime,.1);try{if(!ldAudioUnlocked){ldAudioUnlocked=true;lbl()}}catch(e){}}
 }
@@ -217,6 +234,8 @@ if(typeof setInterval==='function'&&AC){M.timer=setInterval(tick,25);M.poll=setI
 W.Q4Music={TRACKS,PLAYLIST,SONG,I,sceneOf,refresh,stinger,
  preview(id){const c=ensure();if(!c)return false;c.resume();M.stingerUntil=Date.now()+864e5;M.curId=null;play(id,.5);M.master.gain.setTargetAtTime(.55,c.currentTime,.05);return true},
  release(){M.stingerUntil=0;M.context=null;M.curId=null;refresh(true)},
+ // Ép một bối cảnh nhạc (ví dụ 'story' khi chiếu băng cốt truyện); force(null) để trả lại bộ chọn tự động.
+ force(name){M.force=name||null;M.context=null;try{if(name){const c=ensure();if(c&&c.state!=='running')c.resume().catch(()=>{})}}catch(e){}refresh(true)},
  list(){return Object.keys(TRACKS).map(k=>k+' — '+TRACKS[k].name+' ('+TRACKS[k].genre+')')},
  state(){return{context:M.context,track:M.curId,ui:M.uiCtx,running:M.ctx?.state}},
  _M:M};
