@@ -3,7 +3,7 @@ const store=new Map(),els=new Map();let noop=()=>{};
 const ctx=new Proxy({createRadialGradient:()=>({addColorStop:noop})},{get:(t,k)=>t[k]||noop,set:(t,k,v)=>(t[k]=v,true)});
 function el(id){if(!els.has(id))els.set(id,{id,style:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},getContext:()=>ctx,addEventListener:noop,getAttribute:()=>'',querySelector:()=>el('sub'),play:()=>Promise.resolve(),pause:noop,src:'',textContent:'',innerHTML:'',getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})});return els.get(id)}
 const c=vm.createContext({console,document:{getElementById:el,querySelectorAll:()=>[],addEventListener:noop,createElement:()=>el('temp')},window:{addEventListener:noop},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},Image:class{},requestAnimationFrame:noop,confirm:()=>true,Math,Date,setTimeout:noop,clearTimeout:noop,assert});
-for(const p of ['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','music444','nhac444'])vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
+for(const p of ['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444'])vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
 vm.runInContext(`
 const F=Q444Frontier, Q=Q444Next, R=Q444Rules;
 // Alpha 5: Chợ Đêm (khu 2) và Bến Hàng (khu 3) là các ẢI trong hệ Qua ải, 4 quái mới nằm trong đợt quái.
@@ -23,7 +23,7 @@ for(const id of Object.keys(F.kinds))assert(kinds.has(id),id+' never spawns in m
 console.log('Chợ Đêm + Bến Hàng: '+rooms+' rooms reachable, kinds '+[...kinds].sort().join(','));
 for(let i=0;i<100;i++)for(const filter of [null,'A','S']){
  const offers=ldRoll(filter);assert.equal(new Set(offers.map(o=>o.zone)).size,3,'3 different zones');
- assert(offers.every(o=>filter?o.rank===filter:o.rank==='A'||o.rank==='S'));
+ assert(offers.every(o=>filter?o.rank===filter:LD_RANKS.includes(o.rank)&&o.ri<=Q4H.cap(ldRank())));
  assert(offers.every(o=>o.c<=6&&o.s<=4&&o.k<=14&&LEVELS[o.zone]&&ldNPC(o.npc)));
  assert.equal(new Set(offers.map(o=>o.npc)).size,3,'3 different clients');
 }

@@ -1,5 +1,7 @@
-# DANH SÁCH NHẠC · QUẬN 444
-# Đây là chỗ "lồng" nhạc thật của Quái! Lê Duy vào từng màn chơi.
+# CATALOG NHẠC · QUẬN 444 (Alpha 5.3)
+# Nhạc game là nhạc của QUÁI! Lê Duy. Người chơi không tự đổi bài; chỉ nhóm làm game sửa file này.
+# Chỉ dùng file chính thức Duy cung cấp (MP3/OGG/WAV/M4A). Không rip/tải từ Spotify/YouTube.
+# Bài chưa có file: bản đồ của bài đó IM LẶNG (trạng thái "chờ audio của chủ dự án").
 #
 # CÁCH DÙNG (3 bước):
 #  1. Chép file MP3 (hoặc M4A/OGG/WAV) vào thư mục này: dist/nhac/
@@ -28,7 +30,3 @@
 # Muốn một bài vừa có bản đồ riêng vừa phát thêm chỗ khác thì ghi nhiều chỗ, ví dụ:
 # vndna.mp3 | VNDNA, menu | VNDNA · Quái! Lê Duy
 #
-# ---- Nút "Nghe trên Spotify / YouTube" trong bảng Nhạc của tôi ----
-# Dán link trang nghệ sĩ chính thức (xóa dấu # để bật):
-# @Spotify | https://open.spotify.com/artist/...
-# @YouTube | https://www.youtube.com/@...

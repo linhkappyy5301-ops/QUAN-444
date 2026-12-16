@@ -171,9 +171,10 @@ function startProc(id,fade=1.2){const c=ensure();if(!c||!SONG[id])return;const o
 function tick(){const c=M.ctx,p=M.cur;if(!c||!p||c.state!=='running')return;const s=60/p.bpm/4;if(p.next<c.currentTime-.25)p.next=c.currentTime+.05;
  while(p.next<c.currentTime+.14){const sw=(p.n&1)?p.swing*s:0;try{SONG[p.id].step(p.out,p.n,p.next+sw,s,p.x)}catch(e){}p.n++;p.next+=s}}
 function play(id,fade=1.2){if(M.curId===id)return;M.curId=id;const tr=TRACKS[id];
- if(tr&&tr.file){stopProc(fade);const m=$m();if(m&&m.getAttribute('src')!==tr.file){m.src=tr.file;m.loop=true;m.volume=0}fadeMp3(.36,fade)}
+ if(tr&&tr.silent){fadeMp3(0,fade);stopProc(fade)}
+ else if(tr&&tr.file){stopProc(fade);const m=$m();if(m&&m.getAttribute('src')!==tr.file){m.src=tr.file;m.loop=true;m.volume=0}fadeMp3(.36,fade)}
  else{fadeMp3(0,fade);stopProc(fade);startProc(id,fade)}
- if(tr&&['street','b3','market','port'].includes(M.context)&&M.lastToast!==id){M.lastToast=id;try{if(mode==='play')toast('♪ '+tr.name+' · '+tr.genre+' (N: đổi bài)')}catch(e){}}}
+ if(tr&&['street','b3','market','port'].includes(M.context)&&M.lastToast!==id){M.lastToast=id;try{if(mode==='play')toast(tr.silent?'♪ Bài của bản đồ này đang chờ audio':'♪ '+tr.name+' · '+tr.genre)}catch(e){}}}
 function pick(ctxName,advance){const list=PLAYLIST[ctxName]||PLAYLIST.menu;if(advance||M.picked[ctxName]==null){const r=((M.rot[ctxName]??-1)+1)%list.length;M.rot[ctxName]=r;M.picked[ctxName]=list[r];savePref()}return M.picked[ctxName]}
 
 // Chọn bối cảnh nhạc từ trạng thái game hiện tại
@@ -227,8 +228,7 @@ wrap('ldDuelScreen',()=>{M.uiCtx='duel'},()=>refresh());
 wrap('finish',(win)=>{let ok=true;try{ok=mode!=='end'}catch(e){}if(ok){M.uiCtx='hq';stinger(!!win)}});
 wrap('toggleMute',null,()=>{let muted=false;try{muted=mute}catch(e){}if(muted){stopProc(.3);M.curId=null;M.context=null;fadeMp3(0,.3)}else refresh(true)});
 
-if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('keydown',e=>{if(e.repeat||(e.key||'').toLowerCase()!=='n')return;
- const sc=sceneOf(),list=PLAYLIST[sc]||[];if(list.length<2){try{toast('♪ Bối cảnh này chỉ có 1 bài')}catch(x){}return}M.context=sc;M.lastToast='';play(pick(sc,true),.8)});
+// Alpha 5.3: bỏ phím N đổi bài tự do (nhạc game theo catalog của QUÁI! Lê Duy, gắn theo bản đồ/bối cảnh).
 
 if(typeof setInterval==='function'&&AC){M.timer=setInterval(tick,25);M.poll=setInterval(()=>{if(M.ctx)refresh()},400)}
 

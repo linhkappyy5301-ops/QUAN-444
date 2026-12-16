@@ -34,7 +34,7 @@ function ldTrust(id){return LD.trust[id]||0}
 function ldBump(id,n){LD.trust[id]=Math.max(0,Math.min(10,ldTrust(id)+n));ldSave()}
 function ldRand(a){return a[Math.floor(Math.random()*a.length)]}
 function ldShuffle(a){return [...a].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}
-function ldProfile(){let r=ldRank(),next=LD_THRESH[r+1],pct=next?100*(LD.xp-LD_THRESH[r])/(next-LD_THRESH[r]):100;return '<div class="ldProfile"><div class="ldRank rank'+LD_RANKS[r]+'">'+LD_RANKS[r]+'</div><div class="ldStats"><b>NHÀ THÁM HIỂM • CẤP '+(Math.floor(LD.xp/100)+1)+'</b><div class="ldXP"><i style="width:'+pct+'%"></i></div><span>'+LD.xp+' XP'+(next?' / '+next+' · Hạng '+LD_RANKS[r+1]:' · Hạng tối đa')+' · '+LD.completed+' hợp đồng</span></div><div class="ldWallet"><b>◈ '+LD.coins+' XU</b><span>✦ '+LD.crystals+' TINH THỂ</span></div></div>'}
+function ldProfile(){let r=ldRank(),next=LD_THRESH[r+1],pct=next?100*(LD.xp-LD_THRESH[r])/(next-LD_THRESH[r]):100;return '<div class="ldProfile"><div class="ldRank rank'+LD_RANKS[r]+'">'+LD_RANKS[r]+'</div><div class="ldStats"><b>NHÀ THÁM HIỂM · HẠNG '+LD_RANKS[r]+' · CẤP '+(Math.floor(LD.xp/100)+1)+'</b><div class="ldXP"><i style="width:'+pct+'%"></i></div><span>'+LD.xp+' XP'+(next?' / '+next+' · Hạng '+LD_RANKS[r+1]:' · Hạng tối đa')+' · '+LD.completed+' hợp đồng</span></div><div class="ldWallet"><b>◈ '+LD.coins+' XU</b><span>✦ '+LD.crystals+' TINH THỂ</span></div></div>'}
 function ldNPC(id){return LD_NPCS.find(n=>n.id===id)||LD_NPCS[0]}
 function ldPortrait(n){return '<img src="assets/npc-'+n.id+'.webp" alt="'+n.name+'" class="ldPortrait">'}
 function ldMake(rank,variant=0){
