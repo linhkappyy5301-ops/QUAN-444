@@ -1,0 +1,593 @@
+// QUẬN 444 · Phố Khối 5.6. One extra contract in the original district engine.
+// No new canvas, player loop, camera, inventory, or campaign replacement.
+(function(){
+'use strict';
+const G=globalThis, maps=G.Q4DEM_MAPS, sg=G.Q4SG, city=G.Q4KHOI;
+if(!maps||!sg||!city)return;
+const KEY='qt444-dem-v1', gold='#ffd074',cyan='#81f4dc',red='#ff5966',white='#fff3d8';
+const colors=['#ffc36c','#66e6f5','#ffcf86'];
+const objects=['VỎ HỘP CƠM','NƠ ĐỎ TRÊN VAN','MÁY GHI ÂM'];
+const evidence=[
+ 'Ba đứa nhận bốn hộp. Trên nắp hộp lạnh ngắt có chữ “Má. Không hành”. Hóa đơn in ngày mai.',
+ 'Một cô gái giữ van xả suốt 44 giây để ba đứa kịp thoát khỏi B3. Sổ trực lại ghi ca đêm không có người.',
+ 'Máy đã đổi ký ức của cô gái lấy 44 giây mở cửa. Tờ biên nhận có tên cả ba đứa ở mục người thụ hưởng.'
+];
+const memories=[
+ '“Cô Tư, má con ăn cơm không hành. Mai con lãnh lương ở trạm bơm, con trả luôn phần hôm nay nghen.”',
+ '“Mận, bỏ tay ra! Để máy tự đóng!” Có tiếng cười. “Máy biết đếm người hông chú? Còn ba cái bóng kìa.”',
+ '“Má, hồi nhỏ má hay cột nơ đỏ lên áo mưa con. Má nói đông cỡ nào má cũng tìm ra con. Bữa nay tìm giùm con lần nữa nha.”'
+];
+const outcomes=[
+ ['Đã thanh toán','Quầy nhận nuốt luôn cái hộp. Ba đứa quên sạch đêm dưới cống. Không ai còn gặp ác mộng. Từ bữa đó, mỗi lần đặt cơm Duy đều vô thức gọi dư một phần.'],
+ ['Cái chén mẻ','Bà dọn cơm cho ba đứa, rồi ngồi đợi. Linh viết tên Mận lên cái chén úp. Sáng mai chữ có thể biến mất. “Mai tụi con qua viết nữa.”'],
+ ['Phần không hành','Dũng bấm phát. “Má tìm giùm con lần nữa nha.” Bà chạm vào chiếc nơ đỏ rồi cười. “Tao tìm ra mày rồi.” Mặt trời chưa lên. Nhưng cái bóng của bà trên tường đã có người nắm tay.']
+];
+const tips=['Hổ vồ rồi chạy ngược. Lách khỏi đường đỏ.','Né vòng đỏ hoặc nhảy khi Tay Trời giáng xuống.','Né chùm sóng âm. Nhặt lại xu vàng để hồi năng lượng.'];
+const lines={
+ 'co-tu':'Có con nhỏ mặc áo mưa vàng lần nào cũng ghé mua cơm cho má nó. Hôm nay còn bốn hộp mà cô quên mất tên người đặt rồi.',
+ 'chu-bay':'Hồi đó chú ghi tên người trực lên van xả. Sau đêm ngập, tên bay hết. Còn mỗi cái nơ đỏ quấn trên tay quay.',
+ 'ba-ve-chai':'Máy này tính tiền kỳ lắm. Mỗi bữa trễ, nó lấy một kỷ niệm. Hôm qua bà còn nhớ cô ở đây có con.',
+ 'muc':'Để ý chân con hổ. Bóng chạy về chỗ cũ trước nó một nhịp.',
+ 'reu':'Trên trần cống, tụi mình vẫn đang kêu cứu. Đừng có ngước lên lâu.',
+ 'ket':'Máy đòi trả nợ bằng giọng nói. Tắt nó trước khi nó học được giọng của mày.',
+ 'anh-dai':'Qua khỏi đầu hẻm nhớ nhìn sau lưng. Có thứ bắt chước bước chân người.',
+ 'bac':'Đánh dấu bằng máy quét trước khi lao vào. Trên ảnh nó đứng yên một nhịp.',
+ 'be-ti':'Có người để quên một cái ghế. Hồi nãy em thấy nó tự đi kiếm chủ.',
+ 'hoa':'Cái bếp than cuối đường vẫn cháy dù chủ quán đã nghỉ từ năm ngoái.',
+ 'ong-sau':'Tụi nó chạy trong mưa mà không để dấu chân. Nhìn kỹ bóng thôi.',
+ 'khong-so':'Đừng đọc số trên vé thành tiếng. Bãi xe này giữ cả người.'
+};
+let book={scans:0,ends:0};
+try{const save=JSON.parse(localStorage.getItem(KEY));if(save)book={scans:save.scans&7,ends:save.ends&7}}catch{}
+function remember(){try{localStorage.setItem(KEY,JSON.stringify(book))}catch{}}
+const state={bits:0,seen:new Set(),coins:[],echo:[],ending:-1,streak:[],timer:0};
+function here(){return Q4.spec?.dem===true}
+function map(){return maps[Q4.idx]}
+function contract(){
+ const ri=clamp(ldRank(),0,5),rank=LD_RANKS[ri],base=ldMake(rank);
+ return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'sen',title:'Hộp cơm thứ tư',cat:'Truy vết',
+  desc:'Ba đứa cầm bốn hộp cơm. Đem phần không hành về nhà số 0. Nhớ hỏi người có dấu băng nghen.',
+  condition:'Đêm mưa · 04:44',c:3,s:3,k:9,optS:0,optK:0,boss:false,evt:'none',mod:'thuong',recommend:1,
+  coins:base.coins+65,xp:base.xp+80};
+}
+for(const [i,m] of maps.entries()){
+ const theme='sg_'+m.id;
+ Q4_THEMES[theme]={name:m.name,z:i===1?1:0,zone:i===1?1:0,tiles:m.palette};
+ city.DENS[theme]=[3,0,2][i];
+}
+const art=(m,monster=false)=>'assets/tape/'+(monster?'monsters/':'scenes/')+m.monster+'.webp';
+const gallery=G.Q4A53;
+if(gallery){
+ const stories=maps.map((m,i)=>({id:m.id,tieude:m.name,noi:m.boss,bg:art(m),quai:art(m,true),chuyen:['','Ở B3, mặt nước trên trần phản chiếu một thành phố ngược. Có người ở phía đó đang tìm lối ra.','Chiếc đài ở căn nhà số 0 chỉ bắt được một tần số. Sau mỗi bài hát lại có một người quên đường về.'][i]}));
+ stories[0].bg='assets/tape/cover.webp';stories[0].quai=null;
+ stories[0].chuyen='Dì Sen gói bốn phần cơm cho ba người. Hộp thứ tư ghi địa chỉ một căn nhà đã biến mất từ đêm ngập.';
+ // Leave the eight existing stories and the manifest override system intact.
+ gallery.menu.list.unshift(...stories);gallery.show(0);
+}
+const board=ldBoard;
+ldBoard=function(){
+ const answer=board.apply(this,arguments);
+ const tray=$('dialog').querySelector('.ldActions');
+ if(mode==='board'&&tray&&!tray.querySelector?.('#demOrder')){
+  const button=document.createElement('button');button.type='button';button.id='demOrder';button.className='secondary';
+  button.textContent='▣  HỘP CƠM THỨ TƯ';button.onclick=()=>ldBrief(contract());tray.prepend(button);
+ }
+ return answer;
+};
+const brief=ldBrief;
+ldBrief=function(c){
+ const r=brief.apply(this,arguments);
+ if(c?.dem){
+  const box=$('dialog').querySelector('.briefHero');
+  if(box){
+   const label=box.querySelector('small');if(label)label.textContent='Hẻm Kim Giây · B3 · Căn Nhà Số 0';
+   $('dialog').scrollTop=0;
+  }
+  if(box)box.insertAdjacentHTML('afterend','<div class="demRoute">'+maps.map(m=>'<div style="background-image:url('+art(m)+')"><b>'+m.name+'</b><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">♪ '+m.song+' · YouTube</a></div>').join('')+'</div>');
+ }
+ return r;
+};
+const oldOptional=ldOptional;
+ldOptional=function(c){return c?.dem?'Thu đủ 3 băng cư dân để mở lời nhắn cuối':oldOptional.apply(this,arguments)};
+const oldPlan=q4MakePlan,oldCount=q4StageCount;
+q4StageCount=function(c){return c?.dem?3:oldCount.apply(this,arguments)};
+q4MakePlan=function(c){
+ if(!c?.dem)return oldPlan.apply(this,arguments);
+ return maps.map((m,i)=>({dem:true,i,n:3,sg:m.id,theme:'sg_'+m.id,z:i===1?1:0,zone:i===1?1:0,down:i===0,
+  boss:false,kinds:[],kiosk:null,needC:i+1,needS:i+1,addC:1,addS:1,kill:3}));
+};
+const layout=q4Layout;
+q4Layout=function(spec){
+ if(!spec?.dem)return layout.apply(this,arguments);
+ const m=maps[spec.i];
+ // Pass the actual map through 5.4's reachability + shop placement and 5.5's volume pass.
+ sg.MAPS[m.id]=m;
+ try{return layout.apply(this,arguments)}finally{delete sg.MAPS[m.id]}
+};
+const onRoom=(spec,i)=>{
+ initWalk();state.coins=[];state.echo=[];state.streak=[];state.timer=0;state.seen.clear();
+ if(i===0){state.bits=0;state.ending=-1}
+ if(!spec.dem)return;
+ const m=maps[i];sg.img(art(m,true));
+ // Two Saigon encounters, then the local guardian, with the native wave delay.
+ Q4.waves=[['dem'+i]];
+ Object.assign(specimens[0],{name:objects[i],type:['Máu','Sắt','Dữ liệu'][i],desc:evidence[i],dem:i});
+ const people=buildings.filter(b=>b.kind==='sgnpc');
+ if(people.length)people[0].record=i;
+ // Scenic structures are genuine meshes in the world draw queue, not solid traps.
+ for(let j=0;j<3;j++){
+  const [x,y]=[[290,406],[617,210],[872,490]][j];
+  buildings.push({kind:'demLight',x,y,w:3,d:3,h:108,solid:false,seed:j});
+ }
+};
+Q4.onEnter.push(onRoom);
+const chooseEvent=ldChooseEvent;
+ldChooseEvent=function(){const r=chooseEvent.apply(this,arguments);if(ldContract?.dem)ldEvent={type:'none',done:true};return r};
+const originalEnemy=q4Enemy;
+q4Enemy=function(type,x,y,k){
+ if(!here()||type!=='dem'+Q4.idx)return originalEnemy.apply(this,arguments);
+ let e=originalEnemy('pounce',x,y,k),hp=Math.round([165,208,255][Q4.idx]*(.95+.12*ldContract.ri));
+ // Let regular hit, stun, bleed, scan, experience and reward logic see one normal enemy.
+ delete e.sg;delete e.sgName;delete e.qKind;delete e.qAI;
+ Object.assign(e,{hp,max:hp,dem:Q4.idx,ai:true,type:'dem',cool:1.25,st:'track',turn:0,trail:[]});
+ ldSpeak('Dũng',tips[Q4.idx],1,true);return e;
+};
+function nearResident(){
+ if(!ldAccepted||!Q4.spec?.sg||!player)return null;
+ return buildings.find(b=>b.kind==='sgnpc'&&!state.seen.has(b)&&dist(player,b)<78&&visible(player,b));
+}
+const oldInteract=ldTryInteract;
+ldTryInteract=function(force=false){
+ // Give marked targets priority over incidental dialogue, never consume the scan on an NPC.
+ if(!force&&mode==='play'&&here()&&targets(player,160).some(e=>e.dem!=null))return false;
+ const b=nearResident();
+ if(mode!=='play'||!b||ldNearby()||(!force&&specimens.some(o=>!o.got&&dist(player,o)<(ldHas('lens')||ldHas('photo')?130:82)&&visible(player,o))))return oldInteract.apply(this,arguments);
+ let n=b.sgActor,record=b.record!=null;
+ const accept=id=>{
+  state.seen.add(b);if(record)state.bits|=1<<b.record;
+  if(id==='heal'){const hero=party[active];hero.hp=Math.min(hero.maxhp,hero.hp+30);shield=Math.max(shield,1)}
+  else{ldBuff('photo',55);ldBuff('energy',55)}
+  play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'TĂNG TẦM QUÉT + HỒI NĂNG LƯỢNG'));
+ };
+ ldModal(n.name,record?'BĂNG CƯ DÂN 0'+(b.record+1):'CHUYỆN BÊN ĐƯỜNG',
+ '<div class="ldClient"><img class="demFace" src="'+n.asset+'" alt=""><p>'+(lines[n.id]||'Đi cẩn thận nghen.')+'</p></div>'+
+ (record?'<p class="demTape">▣　'+memories[b.record]+'</p>':''),
+ [['NHẬN CƠM · HỒI 30 HP + KHIÊN',()=>accept('heal')],['NHẬN PIN MÁY QUÉT',()=>accept('scan')],['ĐỂ SAU',()=>play()]],'demTalk');
+ return true;
+};
+const oldScan=scan;
+scan=function(){
+ const running=mode==='play'&&here()&&scanCD<=0;
+ const e=running&&targets(player,160).find(e=>e.dem!=null);
+ const before=archive.length;
+ const result=oldScan.apply(this,arguments);
+ if(running&&mode==='play'&&scanCD>0){
+  if(e&&!(book.scans&(1<<e.dem))){book.scans|=1<<e.dem;remember();toast('HỒ SƠ MỚI · '+map().boss+' · '+tips[e.dem])}
+  if(archive.length>before)ldSpeak('Linh',evidence[Q4.idx],2,true);
+ }
+ return result;
+};
+const oldFinish=finish;
+function returnToStreet(){
+ const pos=freeNear(EXIT.x-88,EXIT.y);player.x=pos.x;player.y=pos.y;play();
+}
+finish=function(win){
+ if(!win||!here()||!q4Final()||!ldReady()||state.ending!==-1||!ldAccepted)return oldFinish.apply(this,arguments);
+ const choices=[['GIAO CHO BAN',()=>settle(0)],['GÕ CỬA GỌI MÁ',()=>settle(1)]];
+ if(state.bits===7)choices.unshift(['PHÁT CẢ BA CUỘN BĂNG',()=>settle(2)]);
+ choices.push(['QUAY LẠI PHỐ',returnToStreet]);
+ ldModal('Ai nhận phần cơm?','BAN ĐIỀU PHỐI · 04:44','<p>“Cứ đặt xuống rồi đi. Đổi lại, ba người sẽ quên được tiếng kêu cứu.”</p><p>Bên kia cánh cửa, một người đàn bà kéo ghế. “Mận về hả con?”</p><p>Đã giữ '+bits(state.bits)+'/3 băng cư dân.</p>',choices,'demEnd');
+};
+const bits=n=>Number(!!(n&1))+Number(!!(n&2))+Number(!!(n&4));
+function settle(i){
+ if(state.ending!==-1)return;
+ state.ending=i;book.ends|=1<<i;remember();
+ ldModal(outcomes[i][0],'HỘP CƠM THỨ TƯ · '+bits(book.ends)+'/3 KẾT',
+  '<img class="demDawn" src="assets/tape/dawn.webp" alt="Ghế đỏ, áo mưa vàng và hộp cơm lúc rạng sáng"><p>'+outcomes[i][1]+'</p>',
+  [['TRẢ HỢP ĐỒNG',()=>{if(ldRewarded)return;const earned=state.bits===7?ldContract.bonus:0;ldContract.xp+=earned;try{oldFinish(true)}finally{ldContract.xp-=earned}}]],'demReceipt');
+}
+
+// Elite AI stays in district25's movement, collision, status and hit pipeline.
+function walk(e,tx,ty,speed,dt){
+ const x=tx-e.x,y=ty-e.y,v=Math.min(1,speed*dt/(Math.hypot(x,y)||1));
+ moveO(e,x*v,y*v,14);
+}
+function track(e,p,dt){
+ const d=dist(e,p),los=visible(e,p);
+ if(!los){
+  // Follow a bend in the same clear grid used by the level generator.
+  if(!e.corner||e.routeAt<areaTime||dist(e,e.corner)<17){
+   e.routeAt=areaTime+.65;e.corner=null;
+   let best=1e6;
+   for(const [x,y] of Q4.cells||[]){
+    const v={x,y},a=dist(v,e);if(a<40||a>265||!visible(e,v))continue;
+    let k=dist(v,p)+.22*a+(visible(v,p)?0:160);
+    if(k<best){best=k;e.corner=v}
+   }
+  }
+  const v=e.corner||p;walk(e,v.x,v.y,93,dt);return;
+ }
+ if(d>150)walk(e,p.x,p.y,e.dem===0?118:82,dt);
+ else if(d<78&&e.dem!==0)moveO(e,(e.x-p.x)*dt,(e.y-p.y)*dt,14);
+ if(d>(e.dem===0?246:332)||e.cool>0)return;
+ e.st='aim';e.turn++;e.t=e.duration=(e.hp<e.max*.44?.76:1.07);
+ e.start={x:e.x,y:e.y};e.lock={x:p.x,y:p.y};e.angle=Math.atan2(p.y-e.y,p.x-e.x);
+ if(e.dem===0){
+  for(let j=5;j<=62;j+=5){
+   let x=p.x+Math.cos(e.angle)*j,y=p.y+Math.sin(e.angle)*j;
+   if(!clearAt(x,y,15))break;
+   e.lock={x,y};
+  }
+ }
+ sound(330+e.dem*141,.15,'triangle',.065);
+}
+function fire(e,angle,v,x=e.x,y=e.y){
+ projectiles.push({x,y,z:18,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,life:2.2,dmg:9*ldDifficulty(),enemy:true,
+  color:e.dem===1?'#60e7ff':'#ff935c',debt:e.dem===2});
+}
+function rest(e){e.st='track';e.cool=e.hp<e.max*.44?1.3:1.85;e.z=0}
+function contact(e,p,damage){
+ if(p.z>32||e.tag)return;
+ e.tag=true;
+ if(p.dash>0){perfect(e);return}
+ hurt(damage*ldDifficulty());
+}
+function perfect(e){
+ if(e.perfect===e.turn)return;
+ e.perfect=e.turn;e.marked=3;gainCharge(15);ring(player.x,player.y,cyan,58,.35);sound(910,.18,'triangle',.04);
+ toast('NÉ CHUẨN · +15 QUÁ TẢI · LỘ ĐIỂM YẾU');
+}
+const oldAI=q4AI;
+q4AI=function(e,p,dt){
+ if(e.dem==null)return oldAI.apply(this,arguments);
+ if(e.frozen>0||e.stun>0)return true;
+ e.cool-=dt;e.t-=dt;
+ if(e.st==='track'){
+  e.dir=IX*(p.x-e.x)+IY*(p.y-e.y)>0?-1:1;track(e,p,dt);
+ }else if(e.st==='aim'&&e.t<=0){
+  e.tag=false;
+  if(!e.dem){e.st='leap';e.t=.42;e.path=[{x:e.x,y:e.y}]}
+  else if(e.dem===1){
+   ring(e.lock.x,e.lock.y,red,105,.36);burst(e.lock.x,e.lock.y,cyan,24);sound(68,.34,'sawtooth',.055);
+   if(dist(p,e.lock)<102)contact(e,p,19);
+   if(e.turn%2===0||e.hp<e.max*.5)for(let k=0;k<9;k++)fire(e,k*Math.PI*2/9,134,e.lock.x,e.lock.y);
+   rest(e);
+  }else{
+   for(let k=-2;k<=2;k++)fire(e,e.angle+k*.185,e.hp<e.max*.5?232:192);
+   sound(97,.27,'square',.035);ring(e.x,e.y,gold,74,.44);rest(e);
+  }
+ }else if(e.st==='leap'||e.st==='rewind'){
+  const rev=e.st==='rewind',t=clamp(1-e.t/.42,0,1);
+  if(rev){
+   const v=e.path[Math.floor((e.path.length-1)*(1-t))];e.x=v.x;e.y=v.y;
+  }else{
+   walk(e,e.lock.x,e.lock.y,Math.max(160,dist(e.start,e.lock)/.42),dt);
+   e.path.push({x:e.x,y:e.y});
+  }
+  e.z=24*Math.sin(t*Math.PI);e.trail.push({x:e.x,y:e.y,z:e.z});if(e.trail.length>6)e.trail.shift();
+  if(dist(e,p)<43)contact(e,p,14);
+  if(t>=1){
+   if(rev){e.trail=[];rest(e)}else{e.st='hold';e.t=.49;e.z=0}
+  }
+ }else if(e.st==='hold'&&e.t<=0){
+  e.st='rewind';e.dir*=-1;e.t=.42;e.tag=false;sound(625,.16,'triangle',.06);
+ }
+ return true;
+};
+const oldHurt=hurt;
+hurt=function(n){
+ if(!here()||Q4.idx!==2||mode!=='play')return oldHurt.apply(this,arguments);
+ const q=projectiles.find(b=>b.debt&&b.life>0&&dist(b,player)<23);
+ const hero=party[active],hp=hero.hp;
+ const r=oldHurt.apply(this,arguments);
+ if(q&&player.z<35){
+  if(player.dash>0){
+   const e=enemies.find(b=>b.dem===2&&!b.dead);if(e)perfect(e);
+  }else if(hp>hero.hp){
+   const amount=Math.min(hero.energy,22);hero.energy-=amount;
+   const pos=freeNear(player.x+45,player.y+40);
+   if(amount>0){state.coins.push({...pos,amount,life:8});toast('MẤT '+Math.round(amount)+' NL · NHẶT XU VÀNG ĐỂ LẤY LẠI')}
+  }
+ }
+ return r;
+};
+const oldUpdate=update;
+update=function(dt){
+ const r=oldUpdate.apply(this,arguments);
+ if(mode!=='play'||!ldAccepted)return r;
+ state.timer+=dt;follow(dt);
+ state.coins=state.coins.filter(v=>{
+  v.life-=dt;
+  if(dist(player,v)<29){const hero=party[active];hero.energy=Math.min(100,hero.energy+v.amount);sound(990,.13,'triangle');burst(v.x,v.y,gold,8);return false}
+  return v.life>0;
+ });
+ for(const a of state.echo)a.life-=dt;
+ state.echo=state.echo.filter(a=>a.life>0);
+ if(player.dash>0)state.streak.push({x:player.x,y:player.y,z:player.z,life:.21,face:player.face});
+ state.streak=state.streak.filter(v=>(v.life-=dt)>0).slice(-8);
+ const b=nearResident();
+ if(b&&!closestSample&&!ldNearby()){
+  $('prompt').classList.remove('hidden');
+  $('prompt').textContent='E · '+b.sgActor.name+(b.record!=null?' · Nghe băng cư dân':' · Trò chuyện');
+ }
+ return r;
+};
+// Extra impact strokes in the same XYZ space as every normal contract.
+const hit=hitEnemy;
+hitEnemy=function(e,n,own=true){
+ const was=e&&!e.dead,hp=e?.hp;
+ const r=hit.apply(this,arguments);
+ if(was&&own&&ldAccepted&&e.hp<hp){
+  state.echo.push({x:e.x,y:e.y,z:(e.z||0)+27,life:.23,angle:Math.atan2(e.y-player.y,e.x-player.x),color:[gold,cyan,'#d69bff'][active],kill:e.dead});
+  if(state.echo.length>14)state.echo.shift();
+ }
+ return r;
+};
+function circle(x,y,z,r,fill,line){
+ const pts=[];
+ for(let k=0;k<42;k++){
+  const a=k*Math.PI/21;pts.push([x+Math.cos(a)*r,y+Math.sin(a)*r,z]);
+ }
+ poly(pts,fill,line);
+}
+function strip(a,b,r,col){
+ let angle=Math.atan2(b.y-a.y,b.x-a.x),x=Math.sin(angle)*r,y=-Math.cos(angle)*r;
+ poly([[a.x+x,a.y+y,1],[b.x+x,b.y+y,1],[b.x-x,b.y-y,1],[a.x-x,a.y-y,1]],col,red);
+}
+function warning(e){
+ const v=e.lock,a=e.start;
+ if(e.st!=='aim'&&e.st!=='hold')return;
+ let f=clamp(1-e.t/(e.st==='aim'?e.duration:.49),0,1);
+ if(!e.dem){
+  strip(a,v,39,'#ff2e4c50');q4Line([a.x,a.y,3],[v.x,v.y,3],white,2);
+ }else if(e.dem===1){
+  circle(v.x,v.y,2,102,'#fe34524f',red);circle(v.x,v.y,3,f*102,'#f94f5438',white);
+  for(let k=0;k<4;k++){let t=Math.PI*k/2+f*2;q4Line([v.x+Math.cos(t)*112,v.y+Math.sin(t)*112,2],[v.x+Math.cos(t)*88,v.y+Math.sin(t)*88,2],white,2)}
+ }else for(let k=-2;k<=2;k++){
+  let t=e.angle+k*.185;
+  q4Line([a.x,a.y,5],[a.x+Math.cos(t)*356,a.y+Math.sin(t)*356,5],k?red:gold,1+f);
+ }
+}
+const mob=mob25;
+mob25=function(e,t){
+ if(e.dem==null)return mob.apply(this,arguments);
+ const m=maps[e.dem],im=sg.img(art(m,true)),h=[96,116,101][e.dem]*IZOOM;
+ if(!im)return mob.call(this,{...e,type:'pounce',st:'move'},t);
+ const w=h*im.naturalWidth/im.naturalHeight;
+ const paint=(v,alpha)=>{
+  const a=pr(v.x,v.y,v.z||0);
+  ctx.save();ctx.translate(a[0],a[1]);ctx.scale(e.dir,1);ctx.globalAlpha=alpha;
+  ctx.rotate(e.st==='aim'?Math.sin(t*35)*.035:Math.sin(t*3)*.02);
+  ctx.drawImage(im,-w/2,-h+Math.sin(t*4)*2,w,h);ctx.restore();
+ };
+ shadow3(e.x,e.y,32);
+ const a=pr(e.x,e.y,e.z+45);
+ light(a[0],a[1],72,e.hit>0?'#fff1df99':colors[e.dem]+'42');
+ if(e.st==='leap'||e.st==='rewind')e.trail.forEach((v,j)=>paint(v,j*.047));
+ paint(e,e.hit>.12?.65:1);
+ const aim=e.st==='aim'||e.st==='hold',z=h/IZOOM+20+e.z;
+ label(e.x,e.y,z,aim?(e.st==='hold'?'TUA NGƯỢC':['VỒ','GIÁNG XUỐNG','HÚT NĂNG LƯỢNG'][e.dem]):m.boss,aim?red:e.marked>0?cyan:white,13);
+ let q=pr(e.x,e.y,z-9);
+ ctx.fillStyle='#160f19';ctx.fillRect(q[0]-39,q[1],78,6);ctx.fillStyle=e.marked>0?cyan:red;ctx.fillRect(q[0]-38,q[1]+1,76*clamp(e.hp/e.max,0,1),4);
+};
+
+// Wet pavement, lamps, rooftop signs and reflections use projected X,Y,Z coordinates.
+const block=drawBuilding;
+drawBuilding=function(b,t){
+ const x=b.x,y=b.y;
+ if(b.kind==='demLight'){
+  if(!inView(x,y,190))return;
+  ctx.save();if(dist(player,b)<54&&depth(player.x,player.y)<depth(x,y))ctx.globalAlpha=.36;
+  const i=Q4.idx,col=colors[i];
+  box3(x,y,0,5,5,107,'#554853','#262739','#b1b0aa');
+  box3(x-5,y-4,0,15,13,10,'#564e59','#272738','#867e7a');
+  box3(x,y,104,45,4,4,'#454351','#222532','#9a9494');
+  q4Line([x+2,y+2,80],[x+26,y+2,105],'#191b2b',3);
+  if(i===0){
+   q4Line([x+34,y+2,104],[x+34,y+2,92],'#171226',2);
+   q4Prism(x+34,y+2,9,70,22,'#bb382f','#ffc974',8);
+   q4Prism(x+34,y+2,6,66,4,'#ffb151','#c94f36',8);
+   label(x+34,y+10,76,'444',white,9);
+   if(b.seed===0)q4Wire([x,y,106],[617,210,106],'#1d1724',29);
+  }else{
+   box3(x+30,y,99,18,5,5,col,'#656067',white);
+   q4Sign(x+6,y+3,45,41,19,i===1?'B3':'SỐ 0',col,'#171727',12);
+  }
+  const v=pr(x+35,y+4,i===0?80:99);
+  light(v[0],v[1],44,col+'88');ctx.restore();return;
+ }
+ const ans=block.apply(this,arguments);
+ if(ldAccepted&&b.kind==='sgnpc'&&!state.seen.has(b)){
+  let r=dist(player,b);
+  if(r<210||b.record!=null)label(x+6,y+4,(b.h||66)+33,(r<78?'E · ':'')+(b.record!=null?'▣ BĂNG '+(b.record+1)+'/3':'…'),b.record!=null?gold:cyan,12);
+ }
+ if(here()&&b.kind==='sg'&&b.sgId==='nha-pho'&&inView(x,y,300)&&!q4Fade(b)){
+  let col=colors[Q4.idx];
+  q4Sign(x+b.w*.13,y+b.d+3,b.h-32,b.w*.74,19,Q4.idx===0?'TIỆM ĐỒNG HỒ':'CHUNG CƯ SỐ 0',col,'#1c1a2f',10);
+ }
+ return ans;
+};
+const groundPass=drawGround;
+drawGround=function(t){
+ groundPass(t);if(!ldAccepted||!player)return;
+ ctx.save();
+ const R=Q4.R,zone=here()?Q4.idx:-1,col=zone>=0?colors[zone]:stage?'#75cbb8':'#ffb070';
+ for(const b of buildings){
+  if(!b.shop&&b.kind!=='demLight'&&b.kind!=='lamp'&&b.kind!=='house')continue;
+  const x=b.x+b.w*.5,y=b.y+b.d+9;
+  if(!inView(x,y,140))continue;
+  const p=pr(x,y,1),tone=b.shop?gold:col;
+  light(p[0],p[1],66,tone+'38');
+  for(let k=0;k<12&&y+k*4<R.y1;k++){
+   let u=hash(k,b.seed||x);
+   ground(x+Math.sin(t*1.7+k*.7)*4-10*u,y+k*4,25*u+2,1.4,tone+(k%4?'3a':'69'));
+  }
+ }
+ if(zone>=0){
+  if(zone===1){
+   // Flood channel and a raised service grate, with two footbridges left clear.
+   for(let j=0;j<3;j++){
+    const x=R.x0+j*382;
+    ground(x,360,309,76,'#0c2435d9','#39637a');
+    for(let k=0;k<18;k++)ground(x+(t*31+k*42)%273,366+hash(k,j)*62,12+k,1.7,k%3?'#48d9f55b':'#cb44626a');
+    for(let y of [357,436])ground(x,y,310,4,'#465263','#171e32');
+    for(let k=0;k<8;k++)ground(x+131+k*6,358,4,81,'#75696b','#283545');
+   }
+  }else{
+   for(let k=0;k<30;k++)ground(66+k*35,458,17,2,zone?'#ffbf735f':'#ffdf9354');
+   for(let j=0;j<13;j++)ground(541+j*11,365,6,75,'#d0be9a55');
+  }
+  // Floor dial in the alley, reflected DNA strands at the last address.
+  if(zone===0){
+   circle(607,295,0,83,'#3025394d','#d0955c90');
+   for(let k=0;k<12;k++){
+    const a=k*Math.PI/6;
+    q4Line([607+69*Math.cos(a),295+69*Math.sin(a),1],[607+82*Math.cos(a),295+82*Math.sin(a),1],gold+'99',2);
+   }
+   q4Line([607,295,1],[607+67*Math.cos(t),295-67*Math.sin(t),1],gold+'99',1.7);
+  }
+  if(zone===2)for(let j=0;j<42;j++){
+   let x=94+j*24,y=29*Math.sin(j*.48+t*.72);
+   ground(x,494+y,7,3,gold+'9f');ground(x,494-y,7,3,cyan+'a9');
+   if(j%2===0)q4Line([x,494-y,0],[x,494+y,0],'#ffa9444c');
+  }
+ }
+ for(let j=0;j<36;j++){
+  const x=R.x0+hash(j,42)*(R.x1-R.x0),y=R.y0+hash(j,243)*(R.y1-R.y0);
+  const life=(t*.7+j*.311)%1;
+  if(life>.33||!inView(x,y,18))continue;
+  let q=pr(x,y,1);ctx.strokeStyle='#c4e4ff47';ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(q[0],q[1],4+life*24,1+life*11,0,0,7);ctx.stroke();
+ }
+ for(const [k,v] of route.entries()){
+  const q=pr(v.x,v.y,1);
+  ctx.globalAlpha=.33+.35*(1+Math.sin(t*5-k))*.5;
+  light(q[0],q[1],10,'#ffde8099');
+  ground(v.x-2,v.y-2,4,4,gold);
+ }
+ ctx.globalAlpha=1;
+ for(const e of enemies)if(!e.dead&&e.dem!=null)warning(e);
+ for(const v of state.coins){
+  q4Prism(v.x,v.y,7,9+Math.sin(t*5)*3,5,'#d99138','#ffdb69',10);
+  const q=pr(v.x,v.y,12);light(q[0],q[1],18,'#ffcb5fb0');
+ }
+ ctx.restore();
+};
+const drawActor=drawPerson;
+drawPerson=function(i,o,t,isPlayer=false){
+ if(isPlayer&&ldAccepted&&state.streak.length){
+  ctx.save();
+  for(const v of state.streak){
+   const q=pr(v.x,v.y,v.z);sprite(over>0?chars[i].evo:chars[i].normal,q[0],q[1],65,v.face,v.life*1.1);
+  }
+  ctx.restore();
+ }
+ drawActor.apply(this,arguments);
+};
+const drawFrame=draw;
+draw=function(t){
+ drawFrame.apply(this,arguments);
+ if(mode!=='play'||!ldAccepted)return;
+ ctx.save();
+ for(const f of state.echo){
+  let q=pr(f.x,f.y,f.z),r=(1-f.life/.23)*(f.kill?86:46);
+  ctx.save();ctx.globalAlpha=clamp(f.life*6,0,1);ctx.translate(q[0],q[1]);ctx.rotate(f.angle-.6);
+  for(let k=0;k<7;k++){
+   ctx.rotate(2.399);ctx.fillStyle=k%2?white:f.color;
+   ctx.beginPath();ctx.moveTo(3+r*.45,0);ctx.lineTo(7+r*.68,-2.2);ctx.lineTo(15+r*(k%2?1.12:.86),0);ctx.lineTo(7+r*.68,1.3);ctx.fill();
+  }
+  ctx.restore();
+ }
+ for(const b of projectiles){
+  const z=b.z||12,q=pr(b.x,b.y,z),v=pr(b.x-b.vx*.06,b.y-b.vy*.06,z);
+  const color=b.enemy?red:b.color||cyan;
+  ctx.beginPath();ctx.moveTo(...q);ctx.lineTo(...v);ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.stroke();
+  light(q[0],q[1],13,color+'88');
+ }
+ ctx.restore();
+};
+
+// Sample the leader's real collision-tested trail. Walking behind walls uses the
+// same depth queue as all other actors. In combat the original support AI takes over.
+let train=[],group=[],travel=0,opacity=0,route=[],nextRoute=0,cells=null;
+function point(x,y){return {x,y}}
+function initWalk(){
+ train=[{x:player.x,y:player.y,s:0,face:player.face}];travel=0;
+ group=supports().map((i,k)=>({i,...freeNear(player.x-24,player.y+(k?1:-1)*57),face:1,walk:0}));
+ opacity=0;route=[];nextRoute=0;cells=null;
+}
+function follow(dt){
+ const prev=train[train.length-1],delta=prev?dist(prev,player):1e5;
+ if(delta>120||group.length!==2){initWalk();return}
+ if(delta>2){
+  travel+=delta;train.push({x:player.x,y:player.y,s:travel,face:player.face});
+  while(train.length>2&&train[1].s<travel-163)train.shift();
+ }
+ const danger=player.attack>0||summons.length||(boss&&boss.awake&&!boss.dead)||enemies.some(e=>!e.dead&&dist(e,player)<214);
+ opacity=clamp(opacity+dt*(danger?-6:3),0,.97);
+ group.forEach((m,k)=>{
+  const wanted=travel-58*(k+1);
+  let q=train.find(a=>a.s>=wanted);
+  if(!q||wanted<0){m.walk=0;return}
+  const d=dist(q,m);m.walk=d>4?1:0;
+  if(d>4){walk(m,q.x,q.y,Math.min(410,d*7),dt);m.face=q.face}
+  if(dist(q,m)>85&&!visible(m,q)){m.x=q.x;m.y=q.y}
+ });
+ // Light only the next few turns when the straight objective indicator points at a wall.
+ nextRoute-=dt;
+ if(nextRoute<=0){
+  nextRoute=.45;
+  const target=typeof u4NavTarget==='function'&&u4NavTarget()?.t;
+  route=!danger&&target&&dist(player,target)>132&&!visible(player,target)?detour(player,target):[];
+ }
+}
+function companions(add,t){
+ if(!ldAccepted||mode!=='play'||opacity<.04)return;
+ for(const m of group){
+  if(summons.some(a=>a.i===m.i)||dist(m,player)<28)continue;
+  add(m.x,m.y,()=>{
+   let pose=charPose(m.i,m.walk,true,false,false),h=q444SpriteH(pose),q=pr(m.x,m.y);
+   ctx.save();ctx.globalAlpha=opacity;shadow3(m.x,m.y,14);
+   sprite(pose,q[0],q[1]+Math.sin(t*(m.walk?13:3)+m.i)*(m.walk?2:.65),h,m.face,opacity);
+   ctx.restore();
+  });
+ }
+}
+function detour(p,target){
+ if(!Q4.cells?.length)return [];
+ if(!cells){
+  cells=new Map();
+  for(const [x,y] of Q4.cells)cells.set(x+y*4096,point(x,y));
+ }
+ function closest(v){
+  let best=Infinity,index=null;
+  for(const [key,q] of cells){const d=(v.x-q.x)**2+(v.y-q.y)**2;if(d<best){index=key;best=d}}
+  return index;
+ }
+ const start=closest(p),end=closest(target),queue=[start],parent=new Map([[start,null]]);
+ for(let j=0;j<queue.length;j++){
+  const k=queue[j];if(k===end)break;
+  for(const offset of [20,-20,81920,-81920]){
+   const n=k+offset;
+   if(!cells.has(n)||parent.has(n))continue;
+   const a=cells.get(k),b=cells.get(n);
+   if(clearAt((a.x+b.x)/2,(a.y+b.y)/2,16)){parent.set(n,k);queue.push(n)}
+  }
+ }
+ if(!parent.has(end))return [];
+ const out=[];for(let k=end;k!==start;k=parent.get(k))out.unshift(cells.get(k));
+ return out.slice(1,9);
+}
+const baseBook=showArchive;
+showArchive=function(){
+ const r=baseBook.apply(this,arguments);
+ const h=$('dialog').querySelector('.q4intro');
+ if(h&&(book.scans||here())){
+  const names=maps.map((m,i)=>book.scans&(1<<i)?'<article><img src="'+art(m,true)+'" alt=""><div><b>'+m.boss+'</b><small>'+m.name+'</small><p>'+tips[i]+'</p></div></article>':'').join('');
+  h.insertAdjacentHTML('afterend','<section class="demFile"><h3>HỘP CƠM THỨ TƯ · '+bits(book.scans)+'/3 DỊ THỂ</h3>'+names+
+   (here()?'<small>Đã giữ '+bits(state.bits)+'/3 băng cư dân</small>'+memories.map((line,i)=>state.bits&(1<<i)?'<p>'+line+'</p>':'').join(''):'')+'</section>');
+ }
+ return r;
+};
+
+G.Q4DEM={contract,maps,state,book,companions,detour,nearResident};
+})();

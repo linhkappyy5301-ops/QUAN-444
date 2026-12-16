@@ -153,6 +153,7 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  if(ldAccepted)add(EXIT.x,EXIT.y,()=>drawGate25(t));
  for(let e of enemies)if(!e.dead)add(e.x,e.y,()=>mob25(e,t));if(boss&&!boss.dead)add(boss.x,boss.y,()=>drawBoss25(boss,t));
  if(ldRival&&ldRival.state!=='departed'){let r=ldRival;add(r.x,r.y,()=>{let q=pr(r.x,r.y);shadow3(r.x,r.y);sprite('rival',q[0],q[1],68,r.face);label(r.x,r.y,81,r.state==='ally'?'ĐỒNG MINH':r.state==='race'?'ĐỐI THỦ':'KÍNH GỈ · E','#ffd090',11)})}
+ globalThis.Q4DEM?.companions(add,t);
  for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));add(player.x,player.y,()=>drawPerson(active,player,t,true));
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}

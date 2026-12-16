@@ -196,7 +196,7 @@ function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=pla
 // combat state, context button, HUD
 function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&visible(p,e))||!!(boss&&boss.awake&&!boss.dead&&dist(boss,p)<420);
  if(fight){U4.combat=true;U4.combatT=2}else if(U4.combatT>0&&(U4.combatT-=dt)<=0)U4.combat=false;
- let near=ldNearby(),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=k;
+ let near=ldNearby()||globalThis.Q4DEM?.nearResident(),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=k;
  if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
 function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
  L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');
@@ -237,7 +237,7 @@ const u4_oldPause=pause;pause=function(){u4_oldPause();let ab=[...document.query
 document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||'').toLowerCase();if(k==='g'&&!e.repeat){U4.grid=!U4.grid;U4.step=null;u4Save();toast('KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'))}if(k==='t'&&!e.repeat)u4Expand(!U4.expanded)});
 
 // mode classes
-function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse;b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
+function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse||(typeof innerWidth==="number"&&(innerWidth<=700||(innerWidth<=880&&innerHeight<=440)));b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
 // v3 · TOÀN MÀN HÌNH: trên máy cảm ứng, khung vẽ đổi kích thước logic theo đúng tỉ lệ màn máy (dọc hay ngang đều phủ kín),
 // không cắt hình, không viền đen. Máy tính giữ nguyên 960×540. Điều khiển nằm đè lên map (ui444.css, phần v3).
 function u4Fit(){let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=false,k=1;
