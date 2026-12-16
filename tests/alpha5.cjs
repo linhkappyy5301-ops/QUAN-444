@@ -63,7 +63,7 @@ runContract(offers[0]);assert.equal(Q4S.due(),7);assert(!Q4S.isGood());ldHQ();as
 // Force the edge case: every previously lost memory returned, fewer than the cap.
 S().lost=20;LD.crystals=200;Q4S.returnMem(Q4S.goodNeed());assert(Q4S.isGood(),'good ending ready');
 offers=board();assert.equal(offers[0].a5,'fin');runContract(offers[0]);assert.equal(Q4S.due(),7,'final tape replays');assert(S().lost>20&&Q4S.isGood(),'final mission cannot move an already-earned ending goal');ldHQ();watchTape();assert(S().endings.includes('den'));
-offers=board();assert(!offers.some(o=>o.a5),'no story contract after good ending');
+offers=board();assert(!offers.some(o=>o.a5==='tut'||o.a5==='fin'),'no story contract after good ending');
 assert(Q4S.pop()<=4444&&Q4S.pop()>4444-S().lost,'population '+Q4S.pop());
 console.log('Endings: '+S().endings.join(' + ')+'; returned '+S().returned+'/'+S().lost);
 // ---------- ký ức kết tinh ----------

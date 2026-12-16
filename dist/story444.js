@@ -363,7 +363,7 @@ ldRoll=function(filter=null){const offers=_roll.call(this,filter)||ldOffers;let 
  if((LD.completed||0)===0&&!flag('tut'))sp=tutorial();else if(flag('cuoi')&&!S.endings.includes('den'))sp=finale();
  if(sp&&offers&&offers.length){offers[0]=sp;ldOffers=offers}return offers};
 function decorateBoard(){try{const d=$('dialog');if(!d)return;
- (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(!b||!c.a5)return;b.classList.add(c.a5==='fin'?'a5fin':'a5tut');b.insertAdjacentHTML('afterbegin','<span class="a5ribbon">'+(c.a5==='fin'?'◉ BĂNG CUỐI':'NÊN CHỌN ĐẦU TIÊN')+'</span>')});
+ (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(!b||(c.a5!=='tut'&&c.a5!=='fin'))return;b.classList.add(c.a5==='fin'?'a5fin':'a5tut');b.insertAdjacentHTML('afterbegin','<span class="a5ribbon">'+(c.a5==='fin'?'◉ BĂNG CUỐI':'NÊN CHỌN ĐẦU TIÊN')+'</span>')});
  const tag=d.querySelector('.dialogtag');if(tag&&flag('ban'))tag.innerHTML='<span class="a5g" data-b="BAN GIẢI TỎA · QUẬN 444"><span>BAN ĐIỀU PHỐI · QUẬN 444</span></span>';
  if(flag('vang'))d.querySelectorAll('.ldRewards span:first-child').forEach(s=>{s.innerHTML=s.innerHTML.replace(/ XU\b/,' <span class="a5g" data-b="VÀNG MÃ"><span>XU</span></span>')});
 }catch(e){}}
