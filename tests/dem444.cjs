@@ -13,10 +13,17 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','interface57'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 assert(html.includes('href="bai444.css"'),'bai444.css linked');
+const initialGlobals={...c};
+function reloadBook(){
+ const fresh=vm.createContext({...initialGlobals});
+ fresh.globalThis=fresh.window=fresh;
+ for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),fresh,{filename:p+'.js'});
+ return JSON.parse(JSON.stringify(fresh.Q4DEM.book));
+}
 for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
 vm.runInContext(`(()=>{
 // 5.7 · Switching art cannot move the collision object, drain energy or change damage.
@@ -94,6 +101,8 @@ assert(!fs.readFileSync('dist/alpha53.js','utf8').includes('setInterval('),'no a
 
 const D=Q4DEM;
 assert.equal(D.maps.length,3);
+assert.strictEqual(D.contract().title,'Nhiễu sóng');
+D.maps.forEach((m,i)=>assert(fs.existsSync('dist/'+Q4Street.vista(i))));
 for(let run=0;run<6;run++){
  const order=D.contract();ldContract=null;ldAccepted=false;ldRewarded=false;chosen=run%3;ldGearChoice='medkit';ldBrief(order);ldDeploy();
  assert.equal(Q4.plan.length,3);assert.equal(mode,'play');
@@ -105,6 +114,7 @@ for(let run=0;run<6;run++){
   assert(buildings.some(b=>b.kind==='sg'&&Q4KHOI.SG3D[b.sgId]),'volumetric buildings');
   assert(q4Reach([EXIT,...crystals,...heals,...specimens,...m.npcs].map(v=>[v.x,v.y])),'all paths');
   const b=buildings.find(n=>n.record===i);
+  U4.pin=-1;assert.strictEqual(u4NavTarget().t,b);U4.pin=null;
   function move(p){Object.assign(player,{x:p.x,y:p.y,z:0,inv:0,dash:0})}
   if(run%3!==0){
    move(b);for(const sp of specimens)if(dist(player,sp)<130)move(sp);
@@ -138,3 +148,11 @@ for(let run=0;run<6;run++){
 assert.equal(D.book.ends,7);assert.equal(D.book.scans,7);
 console.log('PASS dem444: 6 contracts, 18 reachable XYZ stages, three heroes, three guardians and endings, one payout per run.');
 })()`,c);
+
+assert.deepStrictEqual(reloadBook(),{scans:7,ends:7});
+store.set('qt444-dem-v1',JSON.stringify({scans:3,ends:7}));
+store.delete('qt444-nhieusong-v1');
+assert.deepStrictEqual(reloadBook(),{scans:3,ends:0});
+store.set('qt444-nhieusong-v1','bad');
+assert.deepStrictEqual(reloadBook(),{scans:3,ends:0});
+console.log('PASS dem444: reload and migration preserve scans, separate endings.');

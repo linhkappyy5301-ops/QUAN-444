@@ -1,3 +1,9 @@
+# QUẬN 444 · Alpha 5.8 · Nhiễu sóng
+
+Bản thử trên nhánh PR #10. Đọc [hướng dẫn 5.8](docs/ALPHA-5.8-NHIEU-SONG.md) và [skin Phương Linh 5.7.2](docs/ALPHA-5.7.2-LINH-SKINS.md) trước khi sửa. Giữ Phố Khối 2.5D, Xuân Về và các bản lưu. Nhiễu sóng là đề xuất nhiệm vụ riêng cho game.
+
+## Ghi chú các bản trước
+
 # QUẬN 444 — ALPHA 4.0: HẺM MÁY | Handoff for Claude Code and other coding agents
 
 ## Cập nhật 5.7.1

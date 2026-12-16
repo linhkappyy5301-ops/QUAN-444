@@ -155,56 +155,150 @@ const soles57=[
  [[.53,.905],[.46,.947],[.53,.94],[.46,.956]],
  [[.45,.938],[.45,.937],[.45,.934],[.45,.96]]
 ];
+// A contact stays on its original piece of pavement as the camera tracks the
+// actor. Keep just two recent shoe prints per actor, independent of particles,
+// gameplay RNG and the collision object. The spray follows a short ballistic arc.
+function shoePrint57(g,o,t,impact,wet){
+ g.next=1-g.next;
+ const mark=g.prints[g.next];
+ mark.time=t;mark.x=o.x;mark.y=o.y;mark.z=o.z||0;
+ mark.dx=g.dx;mark.dy=g.dy;mark.impact=impact;mark.wet=wet;
+}
+function shoeSpray57(g,t,alpha){
+ for(const mark of g.prints){
+  const p=(t-mark.time)/(mark.impact?.245:.17);
+  if(!(p>=0&&p<1))continue;
+  const q=pr(mark.x,mark.y,mark.z),wet=mark.wet;
+  const reach=mark.impact?20:12,fade=(1-p)*alpha;
+  ctx.globalAlpha=fade*.56;ctx.strokeStyle=wet?'#a0e1ec':'#deb68a';ctx.lineWidth=1;
+  ctx.beginPath();ctx.ellipse(q[0],q[1],3+reach*p,1+reach*p*.31,0,.25,2.95);ctx.stroke();
+  for(let k=0;k<(mark.impact?8:4);k++){
+   const side=k%2?1:-1,spread=(3+k%4*2.6)*p;
+   const back=mark.impact?(k<4?1:-1)*reach*p:reach*p;
+   const x=q[0]-mark.dx*back-mark.dy*side*spread;
+   const y=q[1]-(mark.dy*back+mark.dx*side*spread)*ID;
+   const lift=(wet?7:4)*(1+(k*3%5)*.18)*4*p*(1-p);
+   ctx.globalAlpha=fade*(k%2?.76:.96);
+   ctx.fillStyle=wet?(k%2?'#6bced8':'#dbf3e9'):(k%2?'#ac886c':'#ffd7a1');
+   ctx.fillRect(Math.round(x),Math.round(y-lift),wet?2:3,k%2?1:2);
+  }
+ }
+}
+// A short accent on the contact frame. A burst of light for the shutter,
+// a released string for Linh, and the direction of Duy's three strikes.
+function strike57(i,o,h,p,face,alpha){
+ const power=1-Math.abs(p-.4)/.26;
+ if(power<=0)return;
+ ctx.save();ctx.scale(face,1);ctx.globalAlpha=alpha*power;
+ if(i===0){
+  const up=o.q4step===2,beast=over>0;
+  ctx.translate(beast?35:26,-h*(beast?.31:.58));
+  ctx.rotate(up?-1.06:o.q4step===1?-.18:.13);
+  ctx.fillStyle=beast?'#bdff74':'#ffb65c';
+  for(let k=-1;k<=1;k++){
+   const len=k?14:24,y=k*6;
+   ctx.beginPath();ctx.moveTo(-5,y);ctx.lineTo(4,y-1.6);
+   ctx.lineTo(len,y*1.4);ctx.fill();
+  }
+  ctx.fillStyle='#fff5d6';ctx.fillRect(1,-1,11,2);
+ }else{
+  const flash=i===1;
+  ctx.translate(flash?25:27,-h*(flash?.65:.61));
+  light(0,0,flash?19:13,flash?'#ffdf96cd':'#94e4ffcc');
+  ctx.fillStyle=flash?'#fff7de':'#d7f5ff';
+  ctx.fillRect(-5,-1,flash?12:18,2);ctx.fillRect(-1,-5,2,10);
+ }
+ ctx.restore();
+}
 function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  const still=globalThis.Q4J?.state?.reduce;
- const base=atlases57[i], face=o.face||1, normal=pose===chars[i].normal||pose==='human-run';
+ const base=atlases57[i],face=o.face||1,normal=pose===chars[i].normal||pose==='human-run';
  let g=gait57.get(o);
- if(!g){g={x:o.x,y:o.y,cycle:i*.23,idle:0,time:t};gait57.set(o,g)}
- const dt=Math.min(.07,Math.max(0,t-g.time)),travel=Math.hypot(o.x-g.x,o.y-g.y);
- const landing=isPlayer&&o.ground&&g.air;
+ if(!g||g.hero!==i||t<g.time||t-g.time>.25){
+  g={hero:i,x:o.x,y:o.y,cycle:i*.23,time:t,air:false,run:false,lean:0,dx:face,dy:0,
+     land:-1,started:-1,stopped:-1,next:0,prints:[{time:-1},{time:-1}]};
+  gait57.set(o,g);
+ }
+ const dt=Math.min(.07,t-g.time),dx=o.x-g.x,dy=o.y-g.y,travel=Math.hypot(dx,dy);
+ const landing=isPlayer&&o.ground&&g.air,attack=isPlayer&&o.attack>0;
+ const rush=isPlayer&&i===0&&globalThis.Q444Next?.state?.rush;
+ const dash=isPlayer&&(o.dash>0||rush),oldCycle=g.cycle;
  g.air=isPlayer&&!o.ground;g.x=o.x;g.y=o.y;g.time=t;
+ const running=moving&&!attack&&!g.air;
+ let advance=0;
+ if(moving&&travel>0&&travel<40){
+  g.dx=(IX*dx+IY*dy)/travel;g.dy=(IX*dy-IY*dx)/travel;
+  if(running){advance=travel/[63,57,60][i];g.cycle=(oldCycle+advance)%1}
+ }
  if(landing)g.land=t;
- if(moving&&travel<40)g.cycle=(g.cycle+travel/[63,57,60][i])%1;
- if(i===0&&globalThis.Q444Skins?.actor(o,pose,q,g,moving,alpha,isPlayer))return;
- if(i===2&&globalThis.Q444Skins?.actorLinh(o,pose,q,g,moving,alpha,isPlayer,h))return;
- const attack=isPlayer&&o.attack>0, running=moving&&!attack&&!g.air;
- const rest=normal&&!attack&&!running&&!g.air;
- const frame=running&&normal?base.run:rest?base.rest:null;
- const ready=frame&&frame.complete&&frame.naturalWidth>0;
- // Summon attacks retain their distinct combat poses and flash timing.
- if(!isPlayer&&!ally||!ready&&normal&&!attack){
-  sprite(pose,q[0],q[1],h,face,alpha);return;
+ if(running&&!g.run){g.started=t;g.stopped=-1}
+ if(!running&&g.run){
+  g.stopped=g.air||attack?-1:t;g.started=-1;
+  if(!still&&normal&&g.stopped===t)g.cycle=g.cycle<.5?.375:.875;
  }
- g.idle+=(Number(rest)-g.idle)*(1-Math.exp(-12*dt));
- const breath=still?0:(.5+.5*Math.sin(t*3+i*1.9))*g.idle;
- const step=still||!running?0:Math.pow(Math.cos(g.cycle*Math.PI*2),2);
- const hit=attack&&!still?Math.sin(Math.PI*clamp(o.attack/.24,0,1)):0;
- const land=still?0:Math.max(0,1-(t-(g.land??-2))/.12);
- const shift=(i===0?3:-2)*hit*face;
+ g.run=running;
+ const step=Math.floor(oldCycle*2+.5)!==Math.floor((oldCycle+advance)*2+.5);
+ const fast=dt>0&&travel>dt*225&&travel<40;
+ if(still||travel>=40){
+  g.prints[0].time=g.prints[1].time=-1;
+ }else if(isPlayer){
+  if(landing||!g.air&&fast&&(step||dash&&t-g.prints[g.next].time>.085)){
+   shoePrint57(g,o,t,landing,stage===1||hash(Math.floor(o.x/68),Math.floor(o.y/52))>.54);
+  }
+  if(t-g.prints[g.next].time<.245){ctx.save();shoeSpray57(g,t,alpha);ctx.restore()}
+ }
+ // Rigid pivot about the soles. The extending frames briefly leave the ground,
+ // while both passing frames stay planted. Never scale or move the hitbox.
+ const phase=g.cycle*2%1,flight=phase<.5?Math.sin(phase*Math.PI*2):0;
+ const lift=!still&&running?flight*flight*(fast?3.15:2.1):0;
+ const stroke=attack?1-clamp(o.attack/.24,0,1):0;
+ const contact=attack?Math.max(0,1-Math.abs(stroke-.4)/.32):0;
+ const impulse=(i===0?1:-1)*face*contact;
+ const start=Math.max(0,1-(t-g.started)/.105),stop=Math.max(0,1-(t-g.stopped)/.155);
+ const land=Math.max(0,1-(t-g.land)/.16);
+ const lean=dash?.083*g.dx:attack?.042*impulse:
+  g.air?clamp((o.vz||0)/5200,-.04,.04)*face:
+  (running?.024+.055*start:-.054*stop)*g.dx+land*.046*face;
+ g.lean=still?0:g.lean+(lean-g.lean)*(1-Math.exp(-30*dt));
+ const breathe=still||running||attack||g.air?0:Math.sin(t*2.85+i*1.8)*.008;
  ctx.save();
- ctx.translate(q[0]+shift,q[1]-step*2.35);
- ctx.scale(1,1+.013*breath-.035*land);
- if(ready){
-  ctx.globalAlpha=alpha;
-  ctx.scale(face,1);
-  const height=[75,70,72][i];
-  const smoothing=ctx.imageSmoothingEnabled;
-  ctx.imageSmoothingEnabled=true;
-  if(running){
-   const k=Math.floor(g.cycle*4),[ax,ay]=soles57[i][k],size=height*(i===0?1.035:1.055);
-   ctx.drawImage(frame,k%2*256,(k>>1)*256,256,256,-size*ax,-size*ay,size,size);
+ ctx.translate(q[0],q[1]-lift);
+ if(!still)ctx.rotate(g.lean+breathe);
+ // The wardrobe renderer adds its own legacy bob. Counter it at the shared
+ // contact point so all skins land on the same beat as the default actors.
+ const skins=globalThis.Q444Skins;
+ // Hold the planted passing frame for the first 55ms of a stop.
+ const planting=!still&&normal&&!g.air&&!attack&&!running&&t-g.stopped<.055;
+ const skinned=skins&&(i===0&&skins.current!=='original'||i===2&&skins.currentLinh!=='original');
+ let painted=false;
+ if(skinned){
+  const origin=[0,!still&&(running||planting)?2*Math.pow(Math.cos(g.cycle*Math.PI*2),2):0];
+  painted=i===0?skins.actor(o,planting?'human-run':pose,origin,g,moving||planting,alpha,isPlayer):
+                skins.actorLinh(o,pose,origin,g,moving||planting,alpha,isPlayer,h);
+ }
+ if(!painted){
+  const airborne=normal&&g.air&&!attack&&i!==0;
+  const frame=normal&&!attack?(running||airborne||planting?base.run:base.rest):null;
+  if((isPlayer||ally)&&frame&&frame.complete&&frame.naturalWidth>0){
+   ctx.save();ctx.globalAlpha=alpha;ctx.scale(face,1);
+   const height=[75,70,72][i];
+   ctx.imageSmoothingEnabled=true;
+   if(running||airborne||planting){
+    const k=airborne?(o.vz>0?1:2):Math.floor(g.cycle*4);
+    const [ax,ay]=soles57[i][k],size=height*(i===0?1.035:1.055);
+    ctx.drawImage(frame,k%2*256,(k>>1)*256,256,256,-size*ax,-size*ay,size,size);
+   }else{
+    const w=height*frame.naturalWidth/frame.naturalHeight;
+    ctx.drawImage(frame,-w/2,-height,w,height);
+   }
+   ctx.restore();
   }else{
-   const w=height*frame.naturalWidth/frame.naturalHeight;
-   ctx.drawImage(frame,-w/2,-height,w,height);
-  }
-  ctx.imageSmoothingEnabled=smoothing;
- }else{
-  sprite(pose,0,0,h,face,alpha);
-  if(hit>.25&&i!==0&&!over){
-   const x=face*(i===1?28:30),y=-h*(i===1?.67:.61);
-   light(x,y,hit*15,i===1?'#ffe3ac90':'#81d5ff88');
+   // The final sheet cell returns Duy's hands to guard before idle.
+   const guard=!still&&pose.startsWith('duyatk:')&&stroke>.8;
+   sprite(guard?'duyatk:7':pose,0,0,h,face,alpha);
   }
  }
+ if(!still&&attack&&!rush)strike57(i,o,h,stroke,face,alpha);
  ctx.restore();
 }
 
@@ -223,7 +317,8 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
- ctx.fillStyle=stage?'#8cc4b732':'#d0c8cc35';for(let i=0;i<75;i++){let x=(i*137.8+t*(18+i%5*3))%VW,y=(i*73.7+t*(95+i%7*6))%VH;ctx.fillRect(x,y,1,4)}
+ if(globalThis.Q4Street)globalThis.Q4Street.weather(t);
+ else {ctx.fillStyle=stage?'#8cc4b732':'#d0c8cc35';for(let i=0;i<75;i++){let x=(i*137.8+t*(18+i%5*3))%VW,y=(i*73.7+t*(95+i%7*6))%VH;ctx.fillRect(x,y,1,4)}}
  let v=ctx.createRadialGradient(VW*.5,VH*.55,145,VW*.5,VH*.55,VW*.62);v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');ctx.fillStyle=v;ctx.fillRect(0,0,VW,VH);if(flash>0){ctx.fillStyle='rgba(199,245,255,'+flash*.65+')';ctx.fillRect(0,0,VW,VH)}
 }
 function drawMinimap(){let w=150,h=96,sx=w/IW,sy=h/IH;mini.fillStyle='#101a20';mini.fillRect(0,0,w,h);for(let b of buildings){mini.fillStyle='#655b51';mini.fillRect(b.x*sx,b.y*sy,b.w*sx,b.d*sy);mini.strokeStyle='#998775';mini.strokeRect(b.x*sx,b.y*sy,b.w*sx,b.d*sy)}function point(o,c,r=2){mini.fillStyle=c;mini.fillRect(o.x*sx-r/2,o.y*sy-r/2,r,r)}for(let e of enemies)if(!e.dead)point(e,'#e96669');for(let c of crystals)if(!c.got)point(c,'#d5e886',3);for(let s of specimens)if(!s.got)point(s,'#8fd3ff',3);for(let l of ldLocations)point(l,'#b8f0da',2);if(boss&&!boss.dead)point(boss,'#ff535f',5);if(ldRival&&ldRival.state==='pending')point(ldRival,'#ffca7a',4);point(EXIT,ldReady()?'#aafb91':'#e79477',4);point(player,'#fff0b4',5)}

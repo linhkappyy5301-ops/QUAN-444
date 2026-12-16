@@ -15,7 +15,7 @@
    book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15 M5 9l4 1 M5 13l4 1',
    adjust:'M2 6h4m4 0h12M2 12h12m4 0h4M2 18h6m4 0h10 M6 4h4v4H6z M14 10h4v4h-4z M8 16h4v4H8z',
    prev:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', pause:'M9 6v12M15 6v12', play:'M7 5l11 7-11 7z',
-   check:'M4 12l5 5L20 6', fork:'M3 3v5q0 2 3 2t3-2V3M6 3v18M20 3q-6 2-6 11h6V3v18'
+   check:'M4 12l5 5L20 6'
  };
  const ink = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
  title.querySelectorAll('[data-ink]').forEach(el=>el.insertAdjacentHTML('afterbegin',ink(el.dataset.ink)));
@@ -158,7 +158,7 @@
      if(ranks.length===2) note.textContent='Hạng đội '+ranks[0].textContent+'　·　Nhận hợp đồng đến hạng '+ranks[1].textContent;
    }
    if(order){
-     order.innerHTML=ink('fork')+'<strong>HỘP CƠM THỨ TƯ</strong><span>3 khu vực</span>'+ink('next');
+     order.innerHTML=ink('tape')+'<strong>NHIỄU SÓNG</strong><span>3 khu vực</span>'+ink('next');
      (note||filters||grid).before(order);
    }
    const music=panel.querySelector('.b4disc');
@@ -230,4 +230,48 @@
    if(focus)target.focus();
    if(!onTitle||!focus)target.click();
  },true);
+})();
+
+// Only the title screen paints rain. Keep it independent of the game loop and save data.
+(() => {
+ if (typeof MutationObserver === 'undefined' || !document.body) return;
+ const rain = document.getElementById('rain58'), title = document.getElementById('titleScreen');
+ if (!rain || !title) return;
+ const pen = rain.getContext('2d'), overlay = document.getElementById('overlay');
+ if (!pen) return;
+ let frame = 0, then = 0, seed = 444, drops = [];
+ function roll(){ seed = (Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296 }
+ function size(){
+   const width = title.clientWidth, height = title.clientHeight;
+   if(!width || !height) return;
+   const ratio = Math.min(1.3,1600/width);
+   rain.width = Math.round(width * ratio); rain.height = Math.round(height * ratio);
+   drops = Array.from({length:Math.min(210,Math.ceil(width*height/6600))},()=>({
+     x:roll(), y:roll(), speed:.35+roll()*.81, len:.006+roll()*.028, a:roll()*.28
+   }));
+ }
+ function draw(now){
+   frame = requestAnimationFrame(draw);
+   if (now-then < 32) return;
+   then=now;
+   const w=rain.width,h=rain.height;
+   pen.clearRect(0,0,w,h);
+   pen.strokeStyle='#c4eeed';
+   for(const d of drops){
+     const f=(d.y+now*.001*d.speed)%1.04,x=((d.x+.1-f*.072)%1)*w,y=f*h;
+     pen.globalAlpha=d.a; pen.lineWidth=.45+d.a*2;
+     pen.beginPath();pen.moveTo(x,y);pen.lineTo(x-d.len*w*.072,y+h*d.len);pen.stroke();
+   }
+ }
+ function sync(){
+   const run=!document.hidden && !document.body.classList.contains('ui57-still') &&
+       !title.classList.contains('hidden') && !overlay.classList.contains('hidden');
+   if(run && !frame){size();frame=requestAnimationFrame(draw)}
+   if(!run && frame){cancelAnimationFrame(frame);frame=0;pen.clearRect(0,0,rain.width,rain.height)}
+ }
+ const observer=new MutationObserver(sync);
+ for(const el of [document.body,title,overlay])observer.observe(el,{attributes:true,attributeFilter:['class']});
+ window.addEventListener('resize',()=>{if(frame)size()});
+ document.addEventListener('visibilitychange',sync);
+ sync();
 })();

@@ -3,57 +3,13 @@ body{--ink57:#090f0f!important;--paper:#f7e5bc!important;--saffron:#efbc71!impor
 body.ui57-large{--size:1.18!important}
 body.ui57-contrast{--rule:#dce6e0ad!important;--dim:white!important;--paper:white!important;--mat:#05070a!important}
 body.ui57-still #app *,body.ui57-still #app :before,body.ui57-still #app :after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-#app #overlay{background:linear-gradient(#060913c9,#050b11ef),url(assets/ton-dan.webp) center/cover no-repeat!important;overscroll-behavior:contain!important;max-width:none!important;max-height:none!important;inset:0!important;padding:0!important}
+#app #overlay{background:linear-gradient(#060913c9,#050b11ef),url(assets/hem/ton-dan.webp) center/cover no-repeat!important;overscroll-behavior:contain!important;max-width:none!important;max-height:none!important;inset:0!important;padding:0!important}
 #app #overlay.hidden,#app #overlay .hidden{display:none!important}
 #app #overlay :is(button,summary):focus-visible,#settings57 :focus-visible{outline:3px solid #ffdf84!important;outline-offset:3px!important}
 #app #overlay button,#settings57 button{touch-action:manipulation!important;cursor:pointer!important}
 #app #overlay button:disabled{cursor:default!important}
 #app #overlay svg{width:1.1em!important;height:1.1em!important;flex:none!important;display:block!important;pointer-events:none!important}
-#app #overlay #titleScreen:not(.hidden){position:relative!important;display:block!important;isolation:isolate!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:none!important;overflow:hidden!important;margin:0!important;padding:0!important;border:none!important;box-shadow:none!important;border-radius:0!important;text-align:left!important;background:linear-gradient(90deg,#04080973,#060d0c47 26%,#070c1714 60%,transparent),linear-gradient(0deg,#050b14f5,transparent 32%,transparent 84%,#05091375),url(assets/ton-dan.webp) center 35%/cover no-repeat!important;color:var(--paper)!important;font:600 calc(16px * var(--size))/1.2 var(--face)!important}
-#app #overlay #titleScreen:before,#app #overlay #titleScreen:after,#app #overlay #titleScreen button:before,#app #overlay #titleScreen button:after{display:none!important}
-#app #overlay #titleScreen *{box-sizing:border-box!important;font-family:var(--face)!important;text-shadow:none!important;letter-spacing:normal!important}
-#app #overlay #titleScreen button{background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:var(--paper)!important;font-size:inherit!important;font-weight:700!important;letter-spacing:.045em!important;line-height:1.1!important;display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;filter:none!important;transform:none!important;text-transform:none!important;transition:color .15s,background-color .15s!important}
-#app #overlay #titleScreen .t57head,#app #overlay #titleScreen .ldTitleFooter{position:absolute!important;inset:auto var(--edge)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:0!important;border:0!important;background:none!important;margin:0!important;z-index:3!important;font:700 calc(clamp(13px,1.1vw,18px) * var(--size))/1.2 var(--face)!important;width:auto!important;max-width:none!important}
-#app #overlay #titleScreen .t57head{top:max(3.4vh,env(safe-area-inset-top),12px)!important}
-#app #overlay #titleScreen .t57brand,#app #overlay #titleScreen .t57tools{display:flex!important;align-items:center!important;gap:12px!important}
-#app #overlay #titleScreen .t57brand{letter-spacing:.16em!important}
-#app #overlay #titleScreen .t57brand i{background:var(--saffron)!important;color:var(--ink57)!important;padding:1px 5px!important;transform:skew(-8deg)!important;font-size:1.55em!important}
-#app #overlay #titleScreen #menuProfile{padding-right:10px!important;letter-spacing:.06em!important;color:var(--paper)!important;text-shadow:0 1px 4px #000!important}
-#app #overlay #titleScreen .t57tools button{font-size:1em!important;padding:0 14px!important;height:42px!important;min-width:42px!important;border:1px solid #faf3df5c!important;background:#090d15c9!important;box-shadow:0 3px 8px #0003!important}
-#app #overlay #titleScreen #full57{padding:0!important;font-size:1.12em!important}
-#app #overlay #titleScreen .t57tools button:hover{background:var(--saffron)!important;color:var(--ink57)!important}
-#app #overlay #titleScreen .ldMenuHero{position:absolute!important;inset:49% auto auto var(--edge)!important;width:min(39vw,76vh)!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;padding:0!important;margin:0!important;transform:translateY(-50%)!important;max-width:none!important;gap:0!important;z-index:1!important}
-#app #overlay #titleScreen .ldMenuHero p{font:500 calc(clamp(17px,1.6vw,27px) * var(--size))/1.15 var(--face)!important;letter-spacing:.035em!important;text-align:left!important;margin:1vh 0 4vh 1%!important;max-width:100%!important;color:var(--paper)!important;text-shadow:1px 1px 5px black!important}
-#app #overlay #titleScreen #nav57{display:grid!important;width:min(29vw,52vh)!important;min-width:255px!important;gap:clamp(3px,.55vh,12px)!important}
-#app #overlay #titleScreen #nav57 button{position:relative!important;isolation:isolate!important;justify-content:flex-start!important;width:100%!important;gap:.72em!important;padding:0 1em!important;height:clamp(46px,6.45vh,86px)!important;font:700 calc(clamp(22px,min(2.1vw,3.35vh),47px) * var(--size))/1 var(--face)!important;letter-spacing:.055em!important;text-shadow:0 2px 6px #000!important;transition:transform .16s ease-out!important}
-#app #overlay #titleScreen #nav57 button:before{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:linear-gradient(95deg,#0b101aba,#0b101a00)!important;z-index:-1!important;transform:skew(-8deg)!important;border:none!important}
-#app #overlay #titleScreen .ldTitleFooter{bottom:max(2.8vh,env(safe-area-inset-bottom),12px)!important;color:var(--dim)!important;text-align:left!important}
-#app #overlay #titleScreen .ldTitleFooter div{display:flex!important;align-items:center!important;gap:12px!important}
-#app #overlay #titleScreen .ldTitleFooter div span,#app #overlay #titleScreen .ldTitleFooter b{letter-spacing:.11em!important;font:inherit!important;color:inherit!important}
-#app #overlay #titleScreen .ldTitleFooter div span{color:var(--saffron)!important;border-right:1px solid var(--rule)!important;padding-right:12px!important}
-#app #overlay #titleScreen kbd{display:inline-block!important;margin-right:3px!important;padding:2px 6px!important;border:1px solid #f5ebd962!important;border-bottom-width:2px!important;border-radius:3px!important;min-width:22px!important;text-align:center!important;color:var(--paper)!important}
-/* Brass, ink and paper. Both display families are bundled with the original build. */
-@font-face{font-family:Foundry;src:url(assets/q444-gothic.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:Rail;src:url(assets/q444-punk.ttf) format("truetype");font-weight:700;font-display:swap}
-body{--display:Rail,QUI,sans-serif!important;--brass:linear-gradient(#f8d993,#ddab64 48%,#c18c4e)!important;--wash:linear-gradient(110deg,#1c2b2bfa,#101918fa),#0e1515!important;--rivet:radial-gradient(circle at 8px 50%,#ffd794 1px,#8e5f34 2px,transparent 3px),radial-gradient(circle at calc(100% - 8px) 50%,#ffd794 1px,#8e5f34 2px,transparent 3px)!important;--u4lcdTxt:#f5d99b!important;--u4metal:linear-gradient(#2d3934,#14211e)!important;--u4lcd:#101c1b!important;--q4-lcd:#eddfc1!important;--q4-gold:#eac38b!important}
-#app #overlay #titleScreen .ldMenuHero{align-items:center!important;width:min(34vw,65vh)!important;top:49%!important}
-#app #overlay #titleScreen .mark57{position:relative!important;width:100%!important;text-align:center!important;padding:0!important;margin:0!important;filter:drop-shadow(0 5px 4px black)!important;line-height:1!important}
-#app #overlay #titleScreen .mark57 span{font:700 min(6.4vw,11.6vh)/1 Foundry,serif!important;display:block!important;letter-spacing:.12em!important;padding-left:.12em!important;background:linear-gradient(#f7d99f 5%,#ffeac5 40%,#c48042 88%)!important;background-clip:text!important;color:transparent!important;-webkit-background-clip:text!important}
-#app #overlay #titleScreen .mark57 img{display:block!important;width:100%!important;height:auto!important;margin:-1% auto 0!important}
-#app #overlay #titleScreen .ldMenuHero p{font-size:calc(clamp(16px,1.4vw,25px) * var(--size))!important;text-align:center!important;color:#edd8b2!important;margin:1.6vh 0 3.6vh!important}
-#app #overlay #titleScreen #nav57{width:80%!important;gap:.8vh!important}
-#app #overlay #titleScreen #nav57 button{font:700 calc(clamp(17px,min(1.5vw,2.6vh),32px) * var(--size))/1.2 var(--display)!important;padding:0 14%!important;background:linear-gradient(90deg,#09101035,#111e1ef2 24%,#111e1ebd 80%,#09101035)!important;letter-spacing:.11em!important;border-block:1px solid #ad844942!important;gap:1em!important}
-#app #overlay #titleScreen #nav57 button svg{color:var(--saffron)!important}
-#app #overlay #titleScreen #nav57 button:before{display:none!important}
-#app #overlay #titleScreen #nav57 button.hot57{color:#1f1308!important;text-shadow:0 1px #ffedb755!important;background:var(--rivet),var(--brass)!important;border:1px solid #f6d297!important;box-shadow:inset 0 0 0 3px #784324,inset 0 0 0 4px #f4ce89,0 4px 14px #000a!important;clip-path:polygon(0 11%,2% 0,98% 0,100% 11%,100% 89%,98% 100%,2% 100%,0 89%)!important}
-#app #overlay #titleScreen #nav57 button.hot57 svg{color:currentColor!important}
-#app #overlay #titleScreen #nav57 button.hot57:after{display:block!important;position:absolute!important;content:""!important;right:10%!important;top:42%!important;width:.35em!important;height:.35em!important;border:solid currentColor!important;border-width:2px 2px 0 0!important;transform:rotate(45deg)!important;background:none!important}
-#app #overlay #titleScreen .t57brand{color:#f2cd8c!important}
-#app #overlay #titleScreen .t57brand i{background:transparent!important;color:#f2cd8c!important;transform:none!important;padding:0!important;font-size:1.8em!important}
-#app #overlay #titleScreen .t57tools button{border-color:var(--rule)!important;background:#0d1516df!important}
-#app #overlay #titleScreen .rain57{position:absolute!important;inset:0!important;pointer-events:none!important;background-image:linear-gradient(101deg,transparent 47%,#f2e7cb56 48%,transparent 51%),linear-gradient(101deg,transparent 46%,#afcfda69 48%,transparent 50%)!important;background-size:51px 101px,83px 165px!important;background-repeat:repeat!important;mask-image:linear-gradient(to right,transparent 40%,#000 80%,transparent)!important;opacity:.25!important;animation:drizzle 2.9s linear infinite!important}
-#app #overlay #titleScreen .rain57:after{content:""!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse 20% 21% at 79% 25%,#ff822a77,transparent)!important;animation:ember 4s ease-in-out alternate infinite!important}
-body.ui57-contrast #app #overlay #titleScreen #nav57 button:not(.hot57),body.ui57-contrast #app #overlay #titleScreen .ldMenuHero p{background:#030606f5!important}
+body{--brass:linear-gradient(#f8d993,#ddab64 48%,#c18c4e)!important;--wash:linear-gradient(110deg,#1c2b2bfa,#101918fa),#0e1515!important;--rivet:radial-gradient(circle at 8px 50%,#ffd794 1px,#8e5f34 2px,transparent 3px),radial-gradient(circle at calc(100% - 8px) 50%,#ffd794 1px,#8e5f34 2px,transparent 3px)!important;--u4lcdTxt:#f5d99b!important;--u4metal:linear-gradient(#2d3934,#14211e)!important;--u4lcd:#101c1b!important;--q4-lcd:#eddfc1!important;--q4-gold:#eac38b!important}
 #settings57{background:var(--wash)!important;width:min(94vw,500px)!important;padding:clamp(16px,4vw,32px)!important;border:1px solid #cda46d!important;border-top:4px solid #c58e52!important;box-shadow:0 24px 70px #000f!important;color:var(--paper)!important;font:500 calc(18px * var(--size))/1.25 var(--face)!important;max-height:94dvh!important;overflow:auto!important;box-sizing:border-box!important}
 #settings57::backdrop{background:#030505d9!important}
 #settings57 header{font-size:.85em!important;letter-spacing:.16em!important;color:var(--saffron)!important}
@@ -139,7 +95,7 @@ body.ui57-contrast #app #overlay #titleScreen #nav57 button:not(.hot57),body.ui5
 #app #overlay #dialog.ldBoard .ldSquad :is(b,span),#app #overlay #dialog.ldBoard .hdNote{font:600 calc(16px * var(--size))/1.25 var(--face)!important;letter-spacing:.025em!important;color:var(--dim)!important;text-shadow:none!important}
 #app #overlay #dialog.ldBoard .music57{color:var(--saffron)!important;font-weight:700!important;letter-spacing:.06em!important}
 #app #overlay #dialog.ldBoard .music57 summary{cursor:pointer!important;padding:8px 0!important;font-size:calc(15px * var(--size))!important}
-#app #overlay #dialog.ldBoard #demOrder.secondary{display:flex!important;align-items:center!important;gap:12px!important;justify-content:flex-start!important;color:#ffe8b9!important;min-height:64px!important;width:100%!important;background:linear-gradient(90deg,#361b11 4%,#22120bd0 42%,#37180565 80%,#24170f99),url(assets/tape/cover.webp) center 32%/cover!important;border:1px solid #d49557!important;padding:12px 20px!important;margin:5px 0 12px!important;font:700 calc(18px * var(--size))/1.2 var(--face)!important}
+#app #overlay #dialog.ldBoard #demOrder.secondary{display:flex!important;align-items:center!important;gap:12px!important;justify-content:flex-start!important;color:#ffe8b9!important;min-height:64px!important;width:100%!important;background:linear-gradient(90deg,#361b11 4%,#22120bd0 42%,#37180565 80%,#24170f99),url(assets/hem/district-0.webp) center 32%/cover!important;border:1px solid #d49557!important;padding:12px 20px!important;margin:5px 0 12px!important;font:700 calc(18px * var(--size))/1.2 var(--face)!important}
 #app #overlay #dialog.ldBoard #demOrder strong{font:700 calc(20px * var(--size))/1.2 var(--display)!important;letter-spacing:.05em!important}
 #app #overlay #dialog.ldBoard #demOrder span{padding-left:12px!important;border-left:1px solid #f4dcbb69!important}
 #app #overlay #dialog.ldBoard #demOrder svg:last-child{margin-left:auto!important}
@@ -185,14 +141,8 @@ body.ui57-contrast #app :is(.u4pill,#q4Pill,#party .member,#q4skills button,.ldC
 #app #a5perk .a5card b{font-family:var(--display)!important;color:var(--paper)!important}
 #app #a5perk .a5card:is(:hover,:focus-visible){outline:2px solid var(--saffron)!important}
 body.ui57-large #app #a5perk .a5card :is(p,small),body.ui57-large #app #q4skills button span{font-size:16px!important}
-@keyframes drizzle{from{background-position:0 0,0 0}to{background-position:-51px 303px,-83px 495px}}
-@keyframes ember{from{opacity:.4}to{opacity:1}}
 @keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
 @media(max-width:790px){
-#app #overlay #titleScreen #menuProfile,#app #overlay #titleScreen .ldTitleFooter>span{display:none!important}
-#app #overlay #titleScreen .ldTitleFooter{justify-content:center!important}
-#app #overlay #titleScreen .t57brand{letter-spacing:.09em!important}
-#app #overlay #titleScreen .t57tools{gap:6px!important}
 #app #overlay #dialog:has(#room57) .ldProfile{position:static!important;width:auto!important;margin:0 0 10px!important}
 #app #overlay #dialog .ldHQOptions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 #app #overlay #dialog .ldHQOptions button{min-height:74px!important;padding:7px 3px!important}
@@ -218,19 +168,6 @@ body.ui57-large #app #a5perk .a5card :is(p,small),body.ui57-large #app #q4skills
 }
 @media(max-aspect-ratio:4/5){
 body{--edge:4vw!important}
-#app #overlay #titleScreen:not(.hidden){background:linear-gradient(0deg,#070e0ffa 0%,#070e0ff5 14%,#060a0a44 59%,transparent 80%,#0609099c 100%),url(assets/ton-dan.webp) 88% 30%/cover no-repeat!important}
-#app #overlay #titleScreen .t57head{font-size:calc(12px * var(--size))!important;gap:6px!important}
-#app #overlay #titleScreen .t57brand{gap:4px!important;max-width:44%!important}
-#app #overlay #titleScreen #menuAudio{padding:0 8px!important}
-#app #overlay #titleScreen .ldMenuHero{inset:auto 0 max(9vh,55px) 0!important;margin:auto!important;width:min(86vw,48vh)!important;transform:none!important}
-#app #overlay #titleScreen .mark57{width:min(76vw,37vh)!important}
-#app #overlay #titleScreen .mark57 span{font-size:min(14vw,7vh)!important}
-#app #overlay #titleScreen #nav57{width:92%!important;min-width:0!important;gap:.6vh!important}
-#app #overlay #titleScreen #nav57 button{height:clamp(45px,6.1vh,64px)!important;font-size:calc(17px * var(--size))!important;padding:0 15%!important}
-#app #overlay #titleScreen .ldMenuHero p{font-size:calc(16px * var(--size))!important;margin:1.2vh 0 2.2vh!important}
-#app #overlay #titleScreen .ldTitleFooter{font-size:12px!important;bottom:max(2.8vh,env(safe-area-inset-bottom))!important}
-#app #overlay #titleScreen .ldTitleFooter div{gap:8px!important}
-#app #overlay #titleScreen .ldTitleFooter div :is(b,span){letter-spacing:.04em!important}
 }
 @media(max-width:650px) and (orientation:portrait){
 #app #overlay #dialog:not(.hidden){padding:14px 12px!important;width:96vw!important;max-height:95dvh!important}
@@ -251,15 +188,6 @@ body{--edge:4vw!important}
 }
 @media(max-height:610px) and (orientation:landscape){
 body{--edge:4vw!important}
-#app #overlay #titleScreen .t57head{top:max(2.4vh,env(safe-area-inset-top))!important;font-size:12px!important}
-#app #overlay #titleScreen .t57tools button{height:36px!important}
-#app #overlay #titleScreen #menuProfile,#app #overlay #titleScreen .ldTitleFooter>span,#app #overlay #titleScreen .ldMenuHero p{display:none!important}
-#app #overlay #titleScreen .ldMenuHero{top:51%!important;width:39vw!important}
-#app #overlay #titleScreen .mark57{width:min(29vw,53vh)!important;margin:0 0 2.3vh!important}
-#app #overlay #titleScreen .mark57 span{font-size:8vh!important}
-#app #overlay #titleScreen #nav57{width:85%!important;min-width:190px!important;gap:1vh!important}
-#app #overlay #titleScreen #nav57 button{font-size:calc(clamp(14px,3.7vh,19px) * var(--size))!important;height:clamp(31px,9.3vh,47px)!important}
-#app #overlay #titleScreen .ldTitleFooter{justify-content:flex-start!important;font-size:11px!important;bottom:2vh!important}
 #app #overlay #dialog:not(.hidden){padding:12px 16px!important;max-height:96dvh!important}
 #app #overlay #dialog h2#panelTitle57{font-size:21px!important;margin:3px 0 10px!important}
 #app #overlay #dialog.selection .dialogtag,#app #overlay #dialog.selection .num57,#app #overlay #dialog.selection .heroInfo .height{display:none!important}
@@ -273,7 +201,6 @@ body{--edge:4vw!important}
 #app #overlay #dialog .comm57{min-height:50px!important}
 #app #overlay #dialog .comm57 p{font-size:16px!important}
 }
-@media(pointer:coarse){#app #overlay #titleScreen .ldTitleFooter>span{display:none!important}}
 /* Preserve usable space near the action. */
 #app #overlay #dialog .dialogtag{box-shadow:none!important}
 #app #overlay #dialog .ldContract .hdChips span{letter-spacing:.015em!important}
@@ -340,16 +267,10 @@ body.ui57-compact:not(.u4touch) #app #q4skills button{min-height:34px!important}
 #app #overlay #dialog.ldBoard .ldContractBody p{font-size:calc(16px * var(--size))!important}
 }
 @media(max-width:360px) and (orientation:portrait){
-#app #overlay #titleScreen .ldTitleFooter div span{padding-right:5px!important}
-#app #overlay #titleScreen .t57brand{font-size:11px!important}
-#app #overlay #titleScreen .ldMenuHero p{font-size:15px!important}
 #app #overlay #dialog .ldHQOptions button b{font-size:14px!important}
 #app #overlay #dialog .ldHQOptions button span{font-size:13px!important}
 #app #overlay #dialog .ldProfile .ldRank{display:none!important}
 }
-#app #overlay #titleScreen .mark57 img{margin:.4vh auto 0!important}
-#app #overlay #titleScreen #nav57 button:focus-visible{outline:2px solid #ffedce!important;outline-offset:3px!important}
-#app #overlay #titleScreen #nav57 button.hot57:focus-visible{background:var(--rivet),linear-gradient(#fff0cb,#ffc878)!important}
 body.ui57-still #app .rain57{display:none!important}
 #app #overlay #dialog .q4art.crew57{background-image:url(assets/the/xuan-ve.webp)!important;background-size:300% auto!important;background-repeat:no-repeat!important;background-position:center 43%!important;background-color:#17150e!important}
 #app #overlay #dialog .q4art.art57-duy{background-position:left 53%!important}
@@ -401,7 +322,6 @@ body.ui57-contrast #app #overlay #dialog button:not(.primary):not(.chosen):not(.
 #app #overlay #dialog .q4art.q4art-m136{background-position:3% 70%!important}
 body.ui57-still #app #overlay #dialog .stage57 .mate57 img,body.ui57-still #app #overlay #dialog.selection .chosen .heroArt img{animation:none!important}
 @media(prefers-reduced-motion:reduce){
-#app #overlay #titleScreen .rain57{display:none!important}
 }
 body.u4touch #app #u4stat{border:1px solid #af874f!important;border-radius:2px!important;background:#081211ef!important;box-shadow:inset 0 0 0 2px #1e2722!important}
 body.u4touch #app #u4stat .u4face{background:conic-gradient(#f4c783 var(--chg,0%),#493521 0)!important}

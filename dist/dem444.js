@@ -1,32 +1,38 @@
-// QUẬN 444 · Phố Khối 5.6. One extra contract in the original district engine.
+// QUẬN 444 · Phố Khối 5.8. One extra contract in the original district engine.
 // No new canvas, player loop, camera, inventory, or campaign replacement.
 (function(){
 'use strict';
 const G=globalThis, maps=G.Q4DEM_MAPS, sg=G.Q4SG, city=G.Q4KHOI;
 if(!maps||!sg||!city)return;
-const KEY='qt444-dem-v1', gold='#ffd074',cyan='#81f4dc',red='#ff5966',white='#fff3d8';
+const KEY='qt444-nhieusong-v1', gold='#ffd074',cyan='#81f4dc',red='#ff5966',white='#fff3d8';
 const colors=['#ffc36c','#66e6f5','#ffcf86'];
-const objects=['VỎ HỘP CƠM','NƠ ĐỎ TRÊN VAN','MÁY GHI ÂM'];
+// Self-contained game contract. The crew never explains the origin of the signal.
+const objects=['LOA MẤT DÂY','CUỘN CÁP B3','MÁY THU BÊN BẾN'];
 const evidence=[
- 'Ba đứa nhận bốn hộp. Trên nắp hộp lạnh ngắt có chữ “Má. Không hành”. Hóa đơn in ngày mai.',
- 'Một cô gái giữ van xả suốt 44 giây để ba đứa kịp thoát khỏi B3. Sổ trực lại ghi ca đêm không có người.',
- 'Máy đã đổi ký ức của cô gái lấy 44 giây mở cửa. Tờ biên nhận có tên cả ba đứa ở mục người thụ hưởng.'
+ 'Đầu dây loa đứt từ lâu. Vậy mà ngay sau câu của anh còn có tiếng ai gõ muỗng.',
+ 'Ba nhịp muỗng, hai nhịp ống nước. Khoan rút dây. Có người đang đánh nhịp theo anh đó.',
+ 'Máy thu còn chạy. Mỗi lần anh đếm tới hai, kim nhảy như có cả đám người hít vào.'
 ];
 const memories=[
- '“Cô Tư, má con ăn cơm không hành. Mai con lãnh lương ở trạm bơm, con trả luôn phần hôm nay nghen.”',
- '“Mận, bỏ tay ra! Để máy tự đóng!” Có tiếng cười. “Máy biết đếm người hông chú? Còn ba cái bóng kìa.”',
- '“Má, hồi nhỏ má hay cột nơ đỏ lên áo mưa con. Má nói đông cỡ nào má cũng tìm ra con. Bữa nay tìm giùm con lần nữa nha.”'
+ 'Cạch. Cạch. Cạch. “Nó cứ đếm một, hai hoài. Để cô gõ cho nó vô bài.”',
+ 'Hai tiếng cốc khô trên ống sắt. “Cô Tư ở trên gõ nhanh quá. Cho chú bắt nhịp lại coi.”',
+ 'Tiếng chuông xe lắc theo đúng nhịp. “Chừng nào nó hát vậy bây? Tới hồi nó hát nhớ kêu bà dậy nghen.”'
 ];
 const outcomes=[
- ['Đã thanh toán','Quầy nhận nuốt luôn cái hộp. Ba đứa quên sạch đêm dưới cống. Không ai còn gặp ác mộng. Từ bữa đó, mỗi lần đặt cơm Duy đều vô thức gọi dư một phần.'],
- ['Cái chén mẻ','Bà dọn cơm cho ba đứa, rồi ngồi đợi. Linh viết tên Mận lên cái chén úp. Sáng mai chữ có thể biến mất. “Mai tụi con qua viết nữa.”'],
- ['Phần không hành','Dũng bấm phát. “Má tìm giùm con lần nữa nha.” Bà chạm vào chiếc nơ đỏ rồi cười. “Tao tìm ra mày rồi.” Mặt trời chưa lên. Nhưng cái bóng của bà trên tường đã có người nắm tay.']
+ ['Đúng giờ','Duy ngắt điện. Tín chuyển đủ tiền. Sáng đó, trong phòng thu, Duy đếm một, hai. Anh chờ một lát rồi hỏi qua tấm kính. “Có ai gõ giùm em nhịp ba được không?”'],
+ ['Chỗ trống','Dũng bấm quay. Duy rap một hơi cho tới lúc hết mưa. Xem lại, giữa mỗi câu đều có một khoảng im vừa đủ dài. Linh hỏi anh chừa cho ai. Duy nghe lại từ đầu.'],
+ ['Lần đầu lên sóng','Linh nối ba đoạn âm thanh. Dũng đặt máy xuống để vỗ tay. Duy vừa rap được hai câu thì quên lời. Từ quán cô Tư, có người hát tiếp. Lần này Duy ra hiệu cho Dũng cứ để máy chạy.']
+];
+const exchanges=[
+ ['Duy','Tao ước được lên sóng có một lần. Giờ người ta trả tiền cho tao tắt.'],
+ ['Dũng','Tui tua lại rồi. Sau mỗi câu của ông, dưới này có người gõ trả lời.'],
+ ['Linh','Chỗ này bắt được tín hiệu rõ nhất. Để em nghe riêng từng tiếng trước khi mình tắt máy.']
 ];
 const tips=['Hổ vồ rồi chạy ngược. Lách khỏi đường đỏ.','Né vòng đỏ hoặc nhảy khi Tay Trời giáng xuống.','Né chùm sóng âm. Nhặt lại xu vàng để hồi năng lượng.'];
 const lines={
- 'co-tu':'Có con nhỏ mặc áo mưa vàng lần nào cũng ghé mua cơm cho má nó. Hôm nay còn bốn hộp mà cô quên mất tên người đặt rồi.',
- 'chu-bay':'Hồi đó chú ghi tên người trực lên van xả. Sau đêm ngập, tên bay hết. Còn mỗi cái nơ đỏ quấn trên tay quay.',
- 'ba-ve-chai':'Máy này tính tiền kỳ lắm. Mỗi bữa trễ, nó lấy một kỷ niệm. Hôm qua bà còn nhớ cô ở đây có con.',
+ 'co-tu':'Cô rút phích rồi mà cái loa vẫn nói. Con nghe thử đoạn cô thu lúc dọn hàng nè.',
+ 'chu-bay':'Dưới này âm chạy dọc đường ống ra tận bến. Con áp tai vô nghe thử.',
+ 'ba-ve-chai':'Bà đạp xe theo tiếng hát ra đây. Ngộ cái, hễ bà dừng xe là nó cũng ngừng.',
  'muc':'Để ý chân con hổ. Bóng chạy về chỗ cũ trước nó một nhịp.',
  'reu':'Trên trần cống, tụi mình vẫn đang kêu cứu. Đừng có ngước lên lâu.',
  'ket':'Máy đòi trả nợ bằng giọng nói. Tắt nó trước khi nó học được giọng của mày.',
@@ -37,16 +43,24 @@ const lines={
  'ong-sau':'Tụi nó chạy trong mưa mà không để dấu chân. Nhìn kỹ bóng thôi.',
  'khong-so':'Đừng đọc số trên vé thành tiếng. Bãi xe này giữ cả người.'
 };
-let book={scans:0,ends:0};
-try{const save=JSON.parse(localStorage.getItem(KEY));if(save)book={scans:save.scans&7,ends:save.ends&7}}catch{}
+function readBook(){
+ let scans=0;
+ try{scans=JSON.parse(localStorage.getItem('qt444-dem-v1'))?.scans&7}catch{}
+ try{
+  const save=JSON.parse(localStorage.getItem(KEY));
+  if(save && typeof save==='object')return {scans:scans|(save.scans&7),ends:save.ends&7};
+ }catch{}
+ return {scans,ends:0};
+}
+const book=readBook();
 function remember(){try{localStorage.setItem(KEY,JSON.stringify(book))}catch{}}
 const state={bits:0,seen:new Set(),coins:[],echo:[],ending:-1,streak:[],timer:0};
 function here(){return Q4.spec?.dem===true}
 function map(){return maps[Q4.idx]}
 function contract(){
  const ri=clamp(ldRank(),0,5),rank=LD_RANKS[ri],base=ldMake(rank);
- return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'sen',title:'Hộp cơm thứ tư',cat:'Truy vết',
-  desc:'Ba đứa cầm bốn hộp cơm. Đem phần không hành về nhà số 0. Nhớ hỏi người có dấu băng nghen.',
+ return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'tin',title:'Nhiễu sóng',cat:'Truy vết',
+  desc:'Duy, giọng ông đang lặp trên loa cả hẻm. Lần theo đường dây tới bến kênh, ngắt sóng trước khi chợ mở.',
   condition:'Đêm mưa · 04:44',c:3,s:3,k:9,optS:0,optK:0,boss:false,evt:'none',mod:'thuong',recommend:1,
   coins:base.coins+65,xp:base.xp+80};
 }
@@ -55,14 +69,14 @@ for(const [i,m] of maps.entries()){
  Q4_THEMES[theme]={name:m.name,z:i===1?1:0,zone:i===1?1:0,tiles:m.palette};
  city.DENS[theme]=[3,0,2][i];
 }
-const art=(m,monster=false)=>'assets/tape/'+(monster?'monsters/':'scenes/')+m.monster+'.webp';
+const art=(m,monster=false)=>monster?'assets/tape/monsters/'+m.monster+'.webp':'assets/hem/district-'+maps.indexOf(m)+'.webp';
 const board=ldBoard;
 ldBoard=function(){
  const answer=board.apply(this,arguments);
  const tray=$('dialog').querySelector('.ldActions');
  if(mode==='board'&&tray&&!tray.querySelector?.('#demOrder')){
   const button=document.createElement('button');button.type='button';button.id='demOrder';button.className='secondary';
-  button.textContent='▣  HỘP CƠM THỨ TƯ';button.onclick=()=>ldBrief(contract());tray.prepend(button);
+  button.textContent='▣  NHIỄU SÓNG';button.onclick=()=>ldBrief(contract());tray.prepend(button);
  }
  return answer;
 };
@@ -72,7 +86,7 @@ ldBrief=function(c){
  if(c?.dem){
   const box=$('dialog').querySelector('.briefHero');
   if(box){
-   const label=box.querySelector('small');if(label)label.textContent='Hẻm Kim Giây · B3 · Căn Nhà Số 0';
+   const label=box.querySelector('small');if(label)label.textContent='Hẻm Kim Giây · B3 · Bến Kênh';
    $('dialog').scrollTop=0;
   }
   if(box)box.insertAdjacentHTML('afterend','<div class="demRoute">'+maps.map(m=>'<div style="background-image:url('+art(m)+')"><b>'+m.name+'</b><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">♪ '+m.song+' · YouTube</a></div>').join('')+'</div>');
@@ -80,7 +94,11 @@ ldBrief=function(c){
  return r;
 };
 const oldOptional=ldOptional;
-ldOptional=function(c){return c?.dem?'Thu đủ 3 băng cư dân để mở lời nhắn cuối':oldOptional.apply(this,arguments)};
+ldOptional=function(c,progress){
+ if(!c?.dem)return oldOptional.apply(this,arguments);
+ if(!progress)return 'Thu 3 băng cư dân để mở kết thứ ba';
+ return 'Băng cư dân '+bits(state.bits)+'/3'+(here()&&!(state.bits&(1<<Q4.idx))?' · '+(buildings.find(b=>b.record===Q4.idx)?.sgActor?.name||map().name):'');
+};
 const oldPlan=q4MakePlan,oldCount=q4StageCount;
 q4StageCount=function(c){return c?.dem?3:oldCount.apply(this,arguments)};
 q4MakePlan=function(c){
@@ -108,7 +126,7 @@ const onRoom=(spec,i)=>{
  if(people.length)people[0].record=i;
  // Scenic structures are genuine meshes in the world draw queue, not solid traps.
  for(let j=0;j<3;j++){
-  const [x,y]=[[290,406],[617,210],[872,490]][j];
+  const [x,y]=[[[328,395],[617,210],[872,490]],[[325,303],[608,183],[859,466]],[[217,247],[598,257],[854,460]]][i][j];
   buildings.push({kind:'demLight',x,y,w:3,d:3,h:108,solid:false,seed:j});
  }
 };
@@ -141,6 +159,14 @@ ldTryInteract=function(force=false){
   else{ldBuff('photo',55);ldBuff('energy',55)}
   play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'TĂNG TẦM QUÉT + HỒI NĂNG LƯỢNG'));
  };
+ if(record){
+  // A resident's three spoon taps, pipe knocks or bike bell live under the dialogue.
+  const soundId=b.record;
+  const notes=[[920,920,1160],[235,198],[1460,1820]][soundId];
+  notes.forEach((hz,n)=>setTimeout(()=>{
+   if(mode==='demTalk'&&here()&&Q4.idx===soundId)sound(hz,soundId===2?.27:.085,'triangle',.05);
+  },n*(soundId===0?180:245)));
+ }
  ldModal(n.name,record?'BĂNG CƯ DÂN 0'+(b.record+1):'CHUYỆN BÊN ĐƯỜNG',
  '<div class="ldClient"><img class="demFace" src="'+n.asset+'" alt=""><p>'+(lines[n.id]||'Đi cẩn thận nghen.')+'</p></div>'+
  (record?'<p class="demTape">▣　'+memories[b.record]+'</p>':''),
@@ -165,17 +191,17 @@ function returnToStreet(){
 }
 finish=function(win){
  if(!win||!here()||!q4Final()||!ldReady()||state.ending!==-1||!ldAccepted)return oldFinish.apply(this,arguments);
- const choices=[['GIAO CHO BAN',()=>settle(0)],['GÕ CỬA GỌI MÁ',()=>settle(1)]];
- if(state.bits===7)choices.unshift(['PHÁT CẢ BA CUỘN BĂNG',()=>settle(2)]);
+ const choices=[['NGẮT SÓNG',()=>settle(0)],['THU MỘT ĐOẠN TRƯỚC KHI TẮT',()=>settle(1)]];
+ if(state.bits===7)choices.unshift(['GHÉP NHỊP CỦA CẢ HẺM',()=>settle(2)]);
  choices.push(['QUAY LẠI PHỐ',returnToStreet]);
- ldModal('Ai nhận phần cơm?','BAN ĐIỀU PHỐI · 04:44','<p>“Cứ đặt xuống rồi đi. Đổi lại, ba người sẽ quên được tiếng kêu cứu.”</p><p>Bên kia cánh cửa, một người đàn bà kéo ghế. “Mận về hả con?”</p><p>Đã giữ '+bits(state.bits)+'/3 băng cư dân.</p>',choices,'demEnd');
+ ldModal('Sau nhịp hai','BẾN KÊNH · RẠNG SÁNG','<p>“Một, hai…” Lần này Duy nghe rõ cả tiếng lấy hơi của mình. Linh đặt tay lên công tắc. Dũng quay ống kính về phía bạn.</p><p>“Lần đầu nhạc ông lên đài đó. Ông muốn giữ đoạn nào?”</p><p>Đã thu '+bits(state.bits)+'/3 băng cư dân.</p>',choices,'demEnd');
 };
 const bits=n=>Number(!!(n&1))+Number(!!(n&2))+Number(!!(n&4));
 function settle(i){
  if(state.ending!==-1)return;
  state.ending=i;book.ends|=1<<i;remember();
- ldModal(outcomes[i][0],'HỘP CƠM THỨ TƯ · '+bits(book.ends)+'/3 KẾT',
-  '<img class="demDawn" src="assets/tape/dawn.webp" alt="Ghế đỏ, áo mưa vàng và hộp cơm lúc rạng sáng"><p>'+outcomes[i][1]+'</p>',
+ ldModal(outcomes[i][0],'NHIỄU SÓNG · '+bits(book.ends)+'/3 KẾT',
+  '<img class="demDawn" src="assets/hem/district-2.webp" alt="Chuyến đò sớm dưới cầu lúc bình minh"><p>'+outcomes[i][1]+'</p>',
   [['TRẢ HỢP ĐỒNG',()=>{if(ldRewarded)return;const earned=state.bits===7?ldContract.bonus:0;ldContract.xp+=earned;try{oldFinish(true)}finally{ldContract.xp-=earned}}]],'demReceipt');
 }
 
@@ -287,7 +313,13 @@ const oldUpdate=update;
 update=function(dt){
  const r=oldUpdate.apply(this,arguments);
  if(mode!=='play'||!ldAccepted)return r;
- state.timer+=dt;follow(dt);
+ const before=state.timer;state.timer+=dt;follow(dt);
+ if(here()){
+  const cue=Q4.idx===0?5.7:1.2;
+  if(before<cue&&state.timer>=cue&&areaTime-ldTalkAt>1.4){
+   const [who,line]=exchanges[Q4.idx];ldSpeak(who,line,Q4.idx,true);
+  }
+ }
  state.coins=state.coins.filter(v=>{
   v.life-=dt;
   if(dist(player,v)<29){const hero=party[active];hero.energy=Math.min(100,hero.energy+v.amount);sound(990,.13,'triangle');burst(v.x,v.y,gold,8);return false}
@@ -383,8 +415,9 @@ drawBuilding=function(b,t){
    if(b.seed===0)q4Wire([x,y,106],[617,210,106],'#1d1724',29);
   }else{
    box3(x+30,y,99,18,5,5,col,'#656067',white);
-   q4Sign(x+6,y+3,45,41,19,i===1?'B3':'SỐ 0',col,'#171727',12);
+   q4Sign(x+6,y+3,45,41,19,i===1?'B3':'BẾN',col,'#171727',12);
   }
+  G.Q4Street?.cone(b,t);
   const v=pr(x+35,y+4,i===0?80:99);
   light(v[0],v[1],44,col+'88');ctx.restore();return;
  }
@@ -395,7 +428,7 @@ drawBuilding=function(b,t){
  }
  if(here()&&b.kind==='sg'&&b.sgId==='nha-pho'&&inView(x,y,300)&&!q4Fade(b)){
   let col=colors[Q4.idx];
-  q4Sign(x+b.w*.13,y+b.d+3,b.h-32,b.w*.74,19,Q4.idx===0?'TIỆM ĐỒNG HỒ':'CHUNG CƯ SỐ 0',col,'#1c1a2f',10);
+  q4Sign(x+b.w*.13,y+b.d+3,b.h-32,b.w*.74,19,Q4.idx===0?'TIỆM ĐỒNG HỒ':'BẾN KÊNH',col,'#1c1a2f',10);
  }
  return ans;
 };
@@ -403,6 +436,7 @@ const groundPass=drawGround;
 drawGround=function(t){
  groundPass(t);if(!ldAccepted||!player)return;
  ctx.save();
+ G.Q4Street?.lights(t);
  const R=Q4.R,zone=here()?Q4.idx:-1,col=zone>=0?colors[zone]:stage?'#75cbb8':'#ffb070';
  for(const b of buildings){
   if(!b.shop&&b.kind!=='demLight'&&b.kind!=='lamp'&&b.kind!=='house')continue;
@@ -444,7 +478,7 @@ drawGround=function(t){
    if(j%2===0)q4Line([x,494-y,0],[x,494+y,0],'#ffa9444c');
   }
  }
- for(let j=0;j<36;j++){
+ if(!G.Q4J?.state?.reduce&&zone!==2)for(let j=0;j<36;j++){
   const x=R.x0+hash(j,42)*(R.x1-R.x0),y=R.y0+hash(j,243)*(R.y1-R.y0);
   const life=(t*.7+j*.311)%1;
   if(life>.33||!inView(x,y,18))continue;
@@ -504,7 +538,7 @@ let train=[],group=[],travel=0,opacity=0,route=[],nextRoute=0,cells=null;
 function point(x,y){return {x,y}}
 function initWalk(){
  train=[{x:player.x,y:player.y,s:0,face:player.face}];travel=0;
- group=supports().map((i,k)=>({i,...freeNear(player.x-24,player.y+(k?1:-1)*57),face:1,walk:0}));
+ group=supports().map((i,k)=>({i,...freeNear(player.x-50,player.y+(k?1:-1)*67),face:1,walk:0}));
  opacity=0;route=[];nextRoute=0;cells=null;
 }
 function follow(dt){
@@ -517,7 +551,7 @@ function follow(dt){
  const danger=player.attack>0||summons.length||(boss&&boss.awake&&!boss.dead)||enemies.some(e=>!e.dead&&dist(e,player)<214);
  opacity=clamp(opacity+dt*(danger?-6:3),0,.97);
  group.forEach((m,k)=>{
-  const wanted=travel-58*(k+1);
+  const wanted=travel-68*(k+1);
   let q=train.find(a=>a.s>=wanted);
   if(!q||wanted<0){m.walk=0;return}
   const d=dist(q,m);m.walk=d>4?1:0;
@@ -575,7 +609,7 @@ showArchive=function(){
  const h=$('dialog').querySelector('.q4intro');
  if(h&&(book.scans||here())){
   const names=maps.map((m,i)=>book.scans&(1<<i)?'<article><img src="'+art(m,true)+'" alt=""><div><b>'+m.boss+'</b><small>'+m.name+'</small><p>'+tips[i]+'</p></div></article>':'').join('');
-  h.insertAdjacentHTML('afterend','<section class="demFile"><h3>HỘP CƠM THỨ TƯ · '+bits(book.scans)+'/3 DỊ THỂ</h3>'+names+
+  h.insertAdjacentHTML('afterend','<section class="demFile"><h3>NHIỄU SÓNG · '+bits(book.scans)+'/3 DỊ THỂ</h3>'+names+
    (here()?'<small>Đã giữ '+bits(state.bits)+'/3 băng cư dân</small>'+memories.map((line,i)=>state.bits&(1<<i)?'<p>'+line+'</p>':'').join(''):'')+'</section>');
  }
  return r;

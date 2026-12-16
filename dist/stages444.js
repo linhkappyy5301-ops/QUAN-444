@@ -326,10 +326,11 @@ function q4BackWall(t){let R=Q4.R,th=Q4.spec?.theme,W=R.x1-R.x0;
 function q4RightWall(){let R=Q4.R,H=stage?60:44,col=stage?'#2f3d38':'#463e46';side(R.x1,R.y0,0,EXIT.y-46-R.y0,H,col,'#16181c');side(R.x1,EXIT.y+46,0,R.y1-EXIT.y-46,H,col,'#16181c')}
 drawGround=function(t){
  let R=Q4.R,th=Q4_THEMES[Q4.spec?.theme||'hem'],tiles=th.tiles,id=Q4.spec?.theme;
+ if(!globalThis.Q4Street?.horizon(t)){
  ctx.fillStyle=stage?'#040908':'#06080f';ctx.fillRect(0,0,VW,VH);let bg=stage?'sewer':'city';if(loaded(bg)){ctx.globalAlpha=.16;ctx.drawImage(assets[bg],0,0,VW,VH);ctx.globalAlpha=1}
- q4Backdrop(t);
+ q4Backdrop(t)}
  ground(R.x0-12,R.y0,R.x1-R.x0+24,R.y1-R.y0+10,stage?'#16201e':'#1c1f26','#4a4f4a');
- for(let x=R.x0;x<R.x1;x+=44)for(let y=R.y0;y<R.y1;y+=44){if(!inView(x+22,y+22,60))continue;let v=hash(x,y),w=Math.min(44,R.x1-x),d=Math.min(44,R.y1-y);
+ if(!globalThis.Q4Street?.street(t))for(let x=R.x0;x<R.x1;x+=44)for(let y=R.y0;y<R.y1;y+=44){if(!inView(x+22,y+22,60))continue;let v=hash(x,y),w=Math.min(44,R.x1-x),d=Math.min(44,R.y1-y);
   ground(x,y,w,d,tiles[Math.floor(v*4)],id==='san'?'#2a1a14':id==='bom'?'#151a1c':'#20262c80');
   if(id==='bom'){for(let a=6;a<w;a+=8)ground(x+a,y+2,1.5,d-4,'#1a2022')}else if(id==='san'){if(v>.85)ground(x+6,y+6,32,32,'#6a4a3e')}
   else{if(v>.8){ground(x+7,y+7,20,9,stage?'#508b803d':'#b66b543b');ground(x+9,y+8,13,1,'#c9c6a64b')}if(v<.12)ground(x+5,y+16,32,2,'#71817d50')}
@@ -346,7 +347,7 @@ drawGround=function(t){
  if(id==='loc'||id==='xa'){for(let k=0;k<14;k++){let x=R.x0+60+hash(k,11)*(W-120),y=R.y0+60+hash(k,13)*(Hh-120);ground(x-20,y-10,40,20,id==='xa'?'#5a1a2244':'#2a8a6a33');if(id==='xa')ground(x-30,y,60,1.5,'#9a2a3a66')}}
  for(let k=0;k<18;k++){let x=R.x0+40+hash(k,3)*(W-80),y=R.y0+40+hash(k,7)*(Hh-80);if(clearAt(x,y,8)&&inView(x,y,50)){ground(x-18,y-9,36,18,stage?'#174d494f':'#283e584f','#96969828');ground(x-10,y-3,12,2,k%2?'#ffa16245':'#74dccd4f')}}
  for(let b of buildings)if(!b.cover&&b.solid!==false)ground(b.x-8,b.y-6,b.w+16,b.d+16,'#05060730');
- q4BackWall(t);q4RightWall();
+ if(!globalThis.Q4Street?.rail())q4BackWall(t);q4RightWall();
  // Báo hiệu: dị thể sắp xuất hiện, hướng bắn, hướng vồ
  for(let s of Q4.spawns){let q=pr(s.x,s.y),k=1-s.t/s.max;ctx.strokeStyle='rgba(255,80,100,'+(.4+.5*k)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],26*(1.4-k*.6),12*(1.4-k*.6),0,0,7);ctx.stroke();light(q[0],q[1]-6,30,'rgba(255,60,90,'+(.25*k)+')')}
  for(let e of enemies){if(e.dead||!e.ai)continue;if(e.type==='spit'&&e.st==='aim'){ctx.setLineDash([4,5]);q4Line([e.x,e.y,2],[e.x+Math.cos(e.aimA)*150,e.y+Math.sin(e.aimA)*150,2],'rgba(182,242,90,.7)',2);ctx.setLineDash([])}
