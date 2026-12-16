@@ -1,0 +1,216 @@
+'use strict';
+// QUẬN 444 · UI "Hẻm Máy" (mobile touch layer). Loads LAST, after district25.js.
+// Wraps update/draw/updateHUD/ui/pause without editing earlier files. Reversible: remove this script + ui444.css.
+const U4={T:44,G:22,grid:false,stick:{id:null,x:0,y:0,ox:0,oy:0,t0:0,moved:false,mag:0},step:null,stepT:0,path:null,pathGoal:null,pathCB:null,
+ combat:false,combatT:0,pin:null,expanded:false,expandAt:0,navPath:[],navAt:0,cells:null,cellsFor:null,info:null,ctxKind:'scan',touch:false};
+try{U4.grid=JSON.parse(localStorage.getItem('qt444-ui')||'{}').grid===true}catch(e){}
+function u4Save(){try{localStorage.setItem('qt444-ui',JSON.stringify({grid:U4.grid}))}catch(e){}}
+const u4$=id=>document.getElementById(id);
+const u4Portrait=()=>!!(document.body&&document.body.classList&&document.body.classList.contains('u4portrait'));
+const u4h=(tag,attrs={},html='')=>{let e=document.createElement(tag);for(let k in attrs)e.setAttribute(k,attrs[k]);e.innerHTML=html;return e};
+
+// ---------- world <-> screen ----------
+function u4CanvasBox(){let c=u4$('game');if(!c||!c.getBoundingClientRect)return null;let r=c.getBoundingClientRect(),fit=(typeof getComputedStyle==='function'?getComputedStyle(c).objectFit:'contain')||'contain',s=(fit==='cover'?Math.max:Math.min)(r.width/VW,r.height/VH);return {s,ox:r.left+(r.width-VW*s)/2,oy:r.top+(r.height-VH*s)/2}}
+function u4W2S(x,y,z=0){let b=u4CanvasBox();if(!b)return [0,0];let p=pr(x,y,z);return [b.ox+p[0]*b.s,b.oy+p[1]*b.s]}
+function u4S2W(sx,sy){let b=u4CanvasBox();if(!b)return null;let cx=(sx-b.ox)/b.s,cy=(sy-b.oy)/b.s,a=(cx-VW*.5)/IZOOM,bb=(cy-VH*.55)/(ID*IZOOM),det=IX*IX+IY*IY;return {x:ixCam+(IX*a-IY*bb)/det,y:iyCam+(IY*a+IX*bb)/det}}
+// screen-input vector that update() turns into world direction (dx,dy)
+function u4Steer(dx,dy,mag=1){let det=IX*IX+IY*IY,sx=(IX*dx+IY*dy)/det,sy=(-IY*dx+IX*dy)/det,m=Math.hypot(sx,sy)||1;return {x:sx/m*mag,y:sy/m*mag}}
+
+// ---------- path finding on a 22-unit grid ----------
+function u4Cells(){if(U4.cellsFor===buildings)return U4.cells;let G=U4.G,cols=Math.ceil(IW/G),rows=Math.ceil(IH/G),a=new Uint8Array(cols*rows);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a[r*cols+c]=clearAt(c*G+G/2,r*G+G/2,14)?1:0;U4.cells={a,cols,rows};U4.cellsFor=buildings;return U4.cells}
+function u4LineClear(a,b){let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let j=1;j<=n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,15))return false;return true}
+function u4FindPath(from,to){let {a,cols,rows}=u4Cells(),G=U4.G,cell=p=>[Math.max(0,Math.min(cols-1,Math.floor(p.x/G))),Math.max(0,Math.min(rows-1,Math.floor(p.y/G)))];
+ let [sc,sr]=cell(from),[tc,tr]=cell(to);if(!a[tr*cols+tc]){let best=null,bd=1e9;for(let r=-4;r<=4;r++)for(let c=-4;c<=4;c++){let cc=tc+c,rr=tr+r;if(cc>=0&&rr>=0&&cc<cols&&rr<rows&&a[rr*cols+cc]&&c*c+r*r<bd){bd=c*c+r*r;best=[cc,rr]}}if(!best)return null;[tc,tr]=best}
+ let start=sr*cols+sc,goal=tr*cols+tc,prev=new Int32Array(cols*rows).fill(-1),q=[start];prev[start]=start;
+ for(let i=0;i<q.length&&prev[goal]<0;i++){let k=q[i],c=k%cols,r=(k/cols)|0;for(let [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){let nc=c+dc,nr=r+dr;if(nc<0||nr<0||nc>=cols||nr>=rows)continue;let n=nr*cols+nc;if(prev[n]>=0||!a[n])continue;if(dc&&dr&&(!a[r*cols+nc]||!a[nr*cols+c]))continue;prev[n]=k;q.push(n)}}
+ if(prev[goal]<0)return null;let pts=[];for(let k=goal;k!==start;k=prev[k])pts.push({x:(k%cols)*G+G/2,y:((k/cols)|0)*G+G/2});pts.reverse();
+ let out=[],cur={x:from.x,y:from.y};for(let i=0;i<pts.length;i++){let next=pts[i+1];if(!next||!u4LineClear(cur,next)){out.push(pts[i]);cur=pts[i]}}return out}
+function u4Go(target,cb=null){let p=u4FindPath(player,target);if(!p){toast('KHÔNG CÓ ĐƯỜNG TỚI ĐÓ');return false}U4.path=p;U4.pathGoal=target;U4.pathCB=cb;U4.step=null;return true}
+function u4Cancel(){U4.path=null;U4.pathCB=null;U4.pathGoal=null}
+
+// ---------- navigation / quest ----------
+function u4Nearest(list){let best=null,bd=1e9;for(let o of list){let d=dist(o,player);if(d<bd){bd=d;best=o}}return best}
+function u4ObjTarget(label){if(!player)return null;
+ if(label==='Thu tinh thể')return u4Nearest(crystals.filter(c=>!c.got));if(label==='Quét tiêu bản')return u4Nearest(specimens.filter(s=>!s.got));
+ if(label==='Hạ dị thể')return u4Nearest(enemies.filter(e=>!e.dead));if(label==='Hạ Mồm Cống')return boss&&!boss.dead?boss:null;return null}
+function u4Objectives(){return typeof ldObjective==='function'&&ldContract?ldObjective(ldContract,true):[]}
+function u4NavTarget(){let objs=u4Objectives();if(U4.pin!==null){let o=objs[U4.pin];if(o&&o.have<o.need){let t=u4ObjTarget(o.label);if(t)return {t,label:o.label}}U4.pin=null}
+ for(let o of objs)if(o.have<o.need){let t=u4ObjTarget(o.label);if(t)return {t,label:o.label}}return {t:EXIT,label:'Cổng thoát'}}
+
+// ---------- skill info (live numbers) ----------
+function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
+ let he=(ch.role.split('·')[1]||'').trim();
+ if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=c.cd/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
+  let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh quét':'Tên tinh thể',eff=active===0?'Đánh mọi dị thể trong tầm '+(evo?110:86)+' quanh hướng nhắm.':active===1?'Đạn ảnh đánh dấu dị thể 3 s (+25% sát thương nhận vào).':'Tên tinh thể tầm xa.'+(evo?' Tiến hóa: 3 tên, kết tinh địch 2,1 s.':' Tiến hóa: 3 tên + kết tinh.');
+  return {name,he,rows:['Sát thương '+dmg+(buffs.length?' (Flash ×'+buffs.length+')':'')+(evo?' · TIẾN HÓA ×1.8':''),'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm '+(active===0?(evo?110:86):500),eff]}}
+ if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt','Lướt theo hướng đang đi']};
+ if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
+ if(id==='over')return {name:'Quá tải · '+ch.evolution,he:he,rows:[evo?'Đang tiến hóa: còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4','Kéo dài '+EVOTIME+' s · Sát thương ×1.8 · Tốc độ ×1.16','Cần 100% năng lượng tiến hóa và 4 đòn trúng']};
+ if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[ldGear==='medkit'?(ldKitUsed?'Đã dùng trong hợp đồng này':'Chạm để hồi 35 HP ngay (1 lần)'):'Trang bị bị động, đang có hiệu lực',g.desc]}}
+ if(id.startsWith('sup')){let i=+id.slice(3),cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
+  let rows=i===1?['Flash: +19% sức mạnh, +17% tốc đánh mỗi tầng (tối đa 3, 6 s)','Đánh dấu dị thể trong 175 trong 3 s']:i===2?['Khiên chặn 1 đòn trong 5 s','Kết tinh dị thể trong 190: 3,4 s (boss 1,8 s)']:['Đột kích: 39 sát thương (boss 48)','Đánh mọi dị thể trong 145'];
+  return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),rows:['Hồi chiêu '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG')].concat(rows)}}
+ if(id==='act'){let k=U4.ctxKind;return {name:'Nút hành động',he:'Bối cảnh',rows:[k==='talk'?'Chạm: nói chuyện / mở cửa hàng':k==='gate'?'Chạm: tự đi vào cổng thoát':'Chạm: quét tiêu bản, đánh dấu dị thể quanh mình','Giữ: buộc nói chuyện với cửa hàng gần nhất']}}
+ if(id==='run')return {name:'Rút lui',he:'Hợp đồng',rows:['Giữ 1 s để bỏ hợp đồng và về menu','Không nhận thưởng hợp đồng này']};
+ return null}
+function u4ShowInfo(id,anchor){let d=u4SkillInfo(id),el=u4$('u4info');if(!d||!el)return;el.innerHTML='<div class="u4infoHead"><b>'+d.name+'</b><span>hệ: '+(d.he||'—')+'</span></div>'+d.rows.map(r=>'<p>'+r+'</p>').join('');el.classList.add('show');U4.info=id}
+function u4HideInfo(){let el=u4$('u4info');if(el)el.classList.remove('show');U4.info=null}
+
+// ---------- buttons ----------
+// opts: down(fn) fires on press, up(fn) fires on short release, hold(ms)=info delay, holdAct(fn) replaces info, release(fn) always on release
+function u4Btn(el,opts){let timer=null,held=false,pid=null;
+ el.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();e.stopPropagation();pid=e.pointerId;try{el.setPointerCapture(pid)}catch(_){}held=false;el.classList.add('pressed');if(opts.down)opts.down();
+  timer=setTimeout(()=>{held=true;if(opts.holdAct)opts.holdAct();else if(opts.info)u4ShowInfo(typeof opts.info==='function'?opts.info():opts.info,el)},opts.hold||450)});
+ const end=e=>{if(pid===null)return;pid=null;clearTimeout(timer);el.classList.remove('pressed');if(opts.release)opts.release();if(!held&&opts.up&&e.type==='pointerup')opts.up();if(held)u4HideInfo();held=false};
+ for(let n of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,end);el.addEventListener('contextmenu',e=>e.preventDefault())}
+function u4UseKit(){if(mode!=='play')return;let p=party[active];if(ldGear!=='medkit'){toast((LD_GEARS[ldGear]||{name:'TRANG BỊ'}).name.toUpperCase()+' · ĐANG CÓ HIỆU LỰC');return}if(ldKitUsed){toast('TÚI CỨU THƯƠNG ĐÃ DÙNG');return}if(p.hp>=p.maxhp){toast('HP ĐANG ĐẦY');return}p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;burst(player.x,player.y,'#88e5bb',16);toast('TÚI CỨU THƯƠNG · +35 HP')}
+function u4Act(){if(mode!=='play')return;let k=U4.ctxKind;if(k==='talk')ldTryInteract(true);else if(k==='gate')u4Go(EXIT);else scan()}
+
+// ---------- build DOM ----------
+function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
+ let L=u4h('div',{id:'u4',class:'hidden'});
+ L.innerHTML=
+ '<div id="u4pad" aria-label="Vùng di chuyển: kéo để đi, chạm để tới điểm"></div>'+
+ '<div id="u4stick" aria-hidden="true"><div class="u4ring"></div><div class="u4knob"></div></div>'+
+ '<div id="u4stat"><div class="u4face"><img id="u4faceImg" alt=""></div><div class="u4bars"><div class="u4name" id="u4name"></div><div class="u4lcd"><i id="u4hp"></i><span id="u4hpTxt"></span></div><div class="u4lcd en"><i id="u4en"></i></div></div></div>'+
+ '<div id="u4quest" role="button" aria-label="Bảng nhiệm vụ: chạm để mở"><div class="u4pill"><span class="u4gem">◆</span><span id="u4goal"></span><span id="u4arrow">➤</span><span id="u4dist"></span><span class="u4chev">▾</span></div><div class="u4more" id="u4more"></div></div>'+
+ '<div id="u4top"><button id="u4menu" aria-label="Menu tạm dừng">☰</button><button id="u4run" aria-label="Rút lui: giữ 1 giây"><b>RÚT</b><i></i></button></div>'+
+ '<div id="u4edge" aria-hidden="true">➤</div>'+
+ '<div id="u4info" role="status"></div>'+
+ '<div id="u4lcdbar"><span id="u4lcdText"></span><span id="u4lcdMode"></span></div>'+
+ '<div id="u4cluster">'+
+  '<button class="u4b u4main" id="u4attack" aria-label="Đánh"><span>✦</span><small>ĐÁNH</small></button>'+
+  '<button class="u4b u4main" id="u4act" aria-label="Hành động"><span id="u4actIcon">▣</span><small id="u4actTxt">QUÉT</small></button>'+
+  '<button class="u4b" id="u4dash" aria-label="Lướt"><span>»</span><small>LƯỚT</small></button>'+
+  '<button class="u4b" id="u4jump" aria-label="Nhảy"><span>↑</span><small>NHẢY</small></button>'+
+  '<button class="u4b" id="u4over" aria-label="Quá tải"><span>◈</span><small>QUÁ TẢI</small></button>'+
+  '<button class="u4b u4sm" id="u4bag" aria-label="Túi đồ"><span>✚</span><small>TÚI</small></button>'+
+  '<button class="u4b u4sup" id="u4sup0" aria-label="Hỗ trợ 1"><img alt=""><small></small></button>'+
+  '<button class="u4b u4sup" id="u4sup1" aria-label="Hỗ trợ 2"><img alt=""><small></small></button>'+
+ '</div>';
+ vp.appendChild(L);
+ // minimap lives inside the expanded tracker
+ let more=u4$('u4more');more.innerHTML='<div class="u4list" id="u4list"></div><div class="u4side"><div id="u4mapSlot"></div><div class="u4res" id="u4res"></div></div><div class="u4hint">vuốt lên hoặc chạm ▴ để thu gọn · giữ viên nhiệm vụ để tự đi</div>';
+ let mm=u4$('minimap');if(mm)u4$('u4mapSlot').appendChild(mm);
+ u4Bind()}
+function u4Bind(){
+ u4Btn(u4$('u4attack'),{down:()=>{keys.attack=true;attack()},release:()=>{keys.attack=false},info:'attack'});
+ u4Btn(u4$('u4dash'),{down:()=>{u4Cancel();dash()},info:'dash'});
+ u4Btn(u4$('u4jump'),{down:()=>jump(),info:'jump'});
+ u4Btn(u4$('u4over'),{up:()=>overload(),info:'over',hold:350});
+ u4Btn(u4$('u4bag'),{up:u4UseKit,info:'bag',hold:350});
+ u4Btn(u4$('u4act'),{up:u4Act,holdAct:()=>{if(!ldTryInteract(true))u4ShowInfo('act')},hold:400});
+ for(let k=0;k<2;k++)u4Btn(u4$('u4sup'+k),{up:()=>{let i=supports()[k];if(i!==undefined)support(i)},info:()=>'sup'+supports()[k],hold:350});
+ u4$('u4menu').addEventListener('click',()=>{if(mode==='play')pause()});
+ // RÚT: hold 1 s
+ let rb=u4$('u4run'),rt=null;
+ rb.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();rb.classList.add('arming');rt=setTimeout(()=>{rb.classList.remove('arming');u4AskRetreat()},1000)});
+ for(let n of ['pointerup','pointercancel','pointerleave'])rb.addEventListener(n,()=>{clearTimeout(rt);rb.classList.remove('arming')});
+ // quest tracker: tap toggles, swipe down/up, long-press auto-walk
+ let q=u4$('u4quest'),pill=q.querySelector('.u4pill'),qs=null;
+ pill.addEventListener('pointerdown',e=>{e.preventDefault();qs={y:e.clientY,t:Date.now(),long:false};qs.timer=setTimeout(()=>{qs.long=true;let n=u4NavTarget();if(n&&mode==='play'&&u4Go(n.t))toast('TỰ ĐI TỚI · '+n.label.toUpperCase())},500)});
+ pill.addEventListener('pointerup',e=>{if(!qs)return;clearTimeout(qs.timer);let dy=e.clientY-qs.y;if(!qs.long){if(dy>18)u4Expand(true);else if(dy<-18)u4Expand(false);else u4Expand(!U4.expanded)}qs=null});
+ pill.addEventListener('pointercancel',()=>{if(qs)clearTimeout(qs.timer);qs=null});
+ let ms=null;u4$('u4more').addEventListener('pointerdown',e=>{ms=e.clientY;U4.expandAt=Date.now()});u4$('u4more').addEventListener('pointerup',e=>{if(ms!==null&&e.clientY-ms<-25)u4Expand(false);ms=null});
+ u4$('u4list').addEventListener('click',e=>{let b=e.target.closest('[data-pin]');if(!b)return;let i=+b.dataset.pin;U4.pin=U4.pin===i?null:i;U4.expandAt=Date.now();u4RenderQuest(true)});
+ // movement pad: floating joystick + tap-to-move
+ let pad=u4$('u4pad');
+ pad.addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();if(U4.expanded)u4Expand(false);let s=U4.stick;
+  if(s.id!==null)return;let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
+  s.id=e.pointerId;s.ox=e.clientX;s.oy=e.clientY;s.t0=Date.now();s.moved=false;s.zone=inZone;s.x=s.y=s.mag=0;try{pad.setPointerCapture(e.pointerId)}catch(_){}
+  if(inZone){u4Cancel();let st=u4$('u4stick');st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';st.classList.add('on')}});
+ pad.addEventListener('pointermove',e=>{let s=U4.stick;if(s.id!==e.pointerId)return;let R=u4StickR(),dx=(e.clientX-s.ox)/R,dy=(e.clientY-s.oy)/R,m=Math.hypot(dx,dy);if(Math.hypot(e.clientX-s.ox,e.clientY-s.oy)>10)s.moved=true;if(!s.zone)return;
+  if(m>1){dx/=m;dy/=m;m=1}s.x=m<.12?0:dx;s.y=m<.12?0:dy;s.mag=m<.12?0:m;let k=document.querySelector('#u4stick .u4knob');k.style.transform='translate(calc(-50% + '+dx*R+'px),calc(-50% + '+dy*R+'px))';u4$('u4stick').classList.toggle('sprint',m>.85)});
+ const up=e=>{let s=U4.stick;if(s.id!==e.pointerId)return;s.id=null;let quick=Date.now()-s.t0<260&&!s.moved;s.x=s.y=s.mag=0;let st=u4$('u4stick');st.classList.remove('on','sprint');st.querySelector('.u4knob').style.transform='translate(-50%,-50%)';
+  if(quick&&e.type==='pointerup'&&mode==='play')u4Tap(e.clientX,e.clientY)};
+ for(let n of ['pointerup','pointercancel'])pad.addEventListener(n,up)}
+// in-game confirm (browser confirm() is blocked in sandboxed previews)
+function u4AskRetreat(){if(!['play','pause'].includes(mode))return;ldModal('RÚT LUI?',ldContract?'HỢP ĐỒNG HẠNG '+ldContract.rank:'QUẬN 444','<p>Rời hợp đồng chưa hoàn thành và về menu. Không nhận thưởng của hợp đồng này; tiến trình đã lưu vẫn giữ nguyên.</p>',[['TIẾP TỤC CHIẾN ĐẤU',play],['RÚT VỀ MENU',menu]],'pause')}
+function u4StickR(){return Math.max(36,Math.min(56,innerHeight*.11))}
+function u4InStickZone(x,y,r){if(u4Portrait()){let g=u4$('game').getBoundingClientRect();return y>g.bottom-4&&x<r.left+r.width*.55}return x<r.left+r.width*.45&&y>r.top+r.height*.28}
+function u4Expand(v){U4.expanded=v;U4.expandAt=Date.now();u4$('u4quest').classList.toggle('open',v);if(v){u4RenderQuest(true);if(typeof drawMinimap==='function')drawMinimap()}}
+
+// tap on the world: walk there; tap an object: walk + interact
+function u4Tap(sx,sy){let best=null,bd=40;const cand=(o,kind,z=18)=>{if(!o)return;let p=u4W2S(o.x,o.y,z),d=Math.hypot(p[0]-sx,p[1]-sy);if(d<bd){bd=d;best={o,kind}}};
+ if(ldAccepted)for(let l of ldLocations)cand(l,'talk',10);if(ldRival&&ldRival.state==='pending')cand(ldRival,'talk',35);for(let s of specimens)if(!s.got)cand(s,'scan',14);for(let c of crystals)if(!c.got)cand(c,'walk',14);cand(EXIT,'walk',10);
+ let target=best?best.o:u4S2W(sx,sy);if(!target)return;
+ let cb=null;if(best&&best.kind==='talk')cb=()=>{if(dist(player,target)<80)ldTryInteract(true)};else if(best&&best.kind==='scan')cb=()=>scan();
+ if(u4Go(target,cb))u4Ping(sx,sy)}
+function u4Ping(x,y){let r=u4$('u4').getBoundingClientRect(),p=u4h('div',{class:'u4ping'});p.style.left=x-r.left+'px';p.style.top=y-r.top+'px';u4$('u4').appendChild(p);setTimeout(()=>p.remove(),600)}
+
+// ---------- per-frame movement wrapper ----------
+const U4_MOVEKEYS=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
+const u4_oldUpdate=update;
+update=function(dt){
+ if(mode!=='play'||!player){return u4_oldUpdate(dt)}
+ let s=U4.stick,kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+ let rx=s.x+kx,ry=s.y+ky,rm=Math.min(1,Math.hypot(rx,ry));
+ if(rm>.2&&U4.path)u4Cancel();
+ let steer=null,c=party[active],sp=c.speed*1.4;
+ if(U4.path){let wp=U4.path[0];if(!wp){u4Cancel()}else{let d=dist(player,wp);if(d<(U4.path.length>1?14:6)){U4.path.shift();if(!U4.path.length){let cb=U4.pathCB;u4Cancel();if(cb)cb()}}else steer=u4Steer(wp.x-player.x,wp.y-player.y,U4.path.length>1?1:Math.min(1,d/(sp*dt+.01)))}}
+ else if(U4.grid&&!player.dash){steer=u4GridStep(rx,ry,rm,dt,sp)}
+ let saved=null;if(steer||U4.grid){saved={};for(let k of U4_MOVEKEYS){saved[k]=keys[k];keys[k]=false}}
+ if(steer){joy.x=steer.x;joy.y=steer.y}else if(!U4.grid||player.dash){joy.x=s.x;joy.y=s.y}else{joy.x=joy.y=0}
+ let sprint=(s.mag>.85||keys.shiftleft)&&!player.dash;if(sprint)c.speed*=1.3;
+ let bx=player.x,by=player.y;
+ try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.3;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
+ if(U4.step){if(Math.hypot(player.x-bx,player.y-by)<.3)U4.stepT+=dt;else U4.stepT=0;if(U4.stepT>.35){U4.step=null;U4.stepT=0}}
+ u4Frame(dt)};
+function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=player;
+ if(U4.step){let d=dist(p,U4.step);if(d<=Math.max(1.5,sp*dt*1.05)){if(clearAt(U4.step.x,U4.step.y,16)){p.x=U4.step.x;p.y=U4.step.y}U4.step=null}else return u4Steer(U4.step.x-p.x,U4.step.y-p.y,1)}
+ if(rm<.3)return null;
+ let wx=IX*rx-IY*ry,wy=IY*rx+IX*ry,k=Math.round(Math.atan2(wy,wx)/(Math.PI/4)),dx=Math.round(Math.cos(k*Math.PI/4)),dy=Math.round(Math.sin(k*Math.PI/4));
+ let cx=tc(p.x),cy=tc(p.y);if(Math.hypot(p.x-cx,p.y-cy)>3&&clearAt(cx,cy,16)){U4.step={x:cx,y:cy};return u4Steer(cx-p.x,cy-p.y,1)}
+ let opts=[[dx,dy]];if(dx&&dy)opts.push([dx,0],[0,dy]);
+ for(let [ax,ay] of opts){let tx=cx+ax*T,ty=cy+ay*T;if(clearAt(tx,ty,16)&&clearAt((cx+tx)/2,(cy+ty)/2,16)){U4.step={x:tx,y:ty};p.dx=ax/Math.hypot(ax,ay);p.dy=ay/Math.hypot(ax,ay);return u4Steer(tx-p.x,ty-p.y,1)}}
+ // blocked: just turn to face
+ let sx=IX*dx+IY*dy;if(Math.abs(sx)>.05)p.face=sx<0?-1:1;return null}
+
+// combat state, context button, HUD
+function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&visible(p,e))||!!(boss&&boss.awake&&!boss.dead&&dist(boss,p)<420);
+ if(fight){U4.combat=true;U4.combatT=2}else if(U4.combatT>0&&(U4.combatT-=dt)<=0)U4.combat=false;
+ let near=ldNearby(),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=k;
+ if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
+function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
+ L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');
+ let img=u4$('u4faceImg'),src='assets/'+portraitOf(active,over>0)+'.png';if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+ u4$('u4name').textContent=c.name+(over>0?' · TIẾN HÓA':'');u4$('u4hp').style.width=clamp(c.hp/c.maxhp*100,0,100)+'%';u4$('u4hpTxt').textContent=Math.ceil(c.hp);u4$('u4en').style.width=clamp(c.energy,0,100)+'%';
+ let ready=charge>=100&&combatHits>=4&&over<=0;u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
+ let ov=u4$('u4over');ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?'QUÁ TẢI':combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
+ u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
+ let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
+ supports().forEach((i,k)=>{let b=u4$('u4sup'+k);if(!b)return;let im=b.querySelector('img'),s='assets/'+portraitOf(i)+'.png';if(im.getAttribute('src')!==s)im.setAttribute('src',s);b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i});
+ let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];
+ if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
+ u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?'MỒM CỐNG '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HẠNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
+ u4RenderQuest(false)}
+function u4RenderQuest(full){let n=u4NavTarget(),g=typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát';u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
+ if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}
+ if(!U4.expanded&&!full)return;let objs=u4Objectives();
+ u4$('u4list').innerHTML='<div class="u4sec">CHÍNH'+(ldContract?' · HẠNG '+ldContract.rank:'')+'</div>'+objs.map((o,i)=>'<div class="u4row'+(o.have>=o.need?' done':'')+(U4.pin===i?' pinned':'')+'"><span>'+(o.have>=o.need?'✓':U4.pin===i?'◉':'○')+' '+o.label+'</span><b>'+Math.min(o.have,o.need)+'/'+o.need+'</b>'+(o.have<o.need?'<button data-pin="'+i+'" aria-label="Ghim mục tiêu">⌖</button>':'')+'</div>').join('')+
+  '<div class="u4row'+(ldContract&&ldReady()?'':' wait')+'"><span>'+(ldContract&&ldReady()?'◉':'○')+' Về cổng thoát</span><b>'+(ldContract&&ldReady()?'MỞ':'KHÓA')+'</b></div>'+
+  (ldContract?'<div class="u4sec">PHỤ</div><div class="u4row opt"><span>'+ldOptional(ldContract,true)+'</span></div>':'');
+ u4$('u4res').innerHTML='<span class="r">◆ '+blood+'</span><span class="g">◆ '+iron+'</span><span>▤ '+archive.length+'</span>'}
+
+// edge arrow + breadcrumb dots + beacon (drawn after the world)
+const u4_oldDraw=draw;
+draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let n=u4NavTarget();if(!n||!n.t)return;
+ if(Date.now()-U4.navAt>500){U4.navAt=Date.now();U4.navPath=u4FindPath(player,n.t)||[]}
+ let pts=U4.path&&U4.path.length?U4.path:U4.navPath,prev={x:player.x,y:player.y},left=6,acc=0;ctx.save();
+ for(let w of pts){let d=dist(prev,w);for(let s=30-acc;s<d&&left>0;s+=46){let x=prev.x+(w.x-prev.x)*s/d,y=prev.y+(w.y-prev.y)*s/d,q=pr(x,y,2),a=.75-(6-left)*.1+Math.sin(t*6-left)*.15;ctx.globalAlpha=Math.max(.15,a);ctx.fillStyle='#b6f27a';ctx.beginPath();ctx.ellipse(q[0],q[1],4,2.2,0,0,7);ctx.fill();left--}acc=(acc+d)%46;prev=w;if(left<=0)break}
+ let q=pr(n.t.x,n.t.y),r=12+Math.sin(t*5)*3;ctx.globalAlpha=.85;ctx.strokeStyle='#b6f27a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],r+8,(r+8)*.5,0,0,7);ctx.stroke();for(let j=0;j<6;j++){ctx.globalAlpha=.07*(6-j);ctx.fillStyle='#b6f27a';ctx.fillRect(q[0]-3,q[1]-15*(j+1),6,15)}ctx.restore();
+ // edge arrow (DOM) when the target is off-screen
+ let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=L.getBoundingClientRect?L.getBoundingClientRect():{left:0,top:0,right:100,bottom:100},m=34,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
+ if(u4Portrait()){let gr=u4$('game').getBoundingClientRect();inside=s[0]>gr.left+m&&s[0]<gr.right-m&&s[1]>gr.top+m&&s[1]<gr.bottom-m;R={left:gr.left,right:gr.right,top:gr.top,bottom:gr.bottom}}
+ e.classList.toggle('on',!inside);if(!inside){let c=u4W2S(player.x,player.y),ang=Math.atan2(s[1]-c[1],s[0]-c[0]),x=Math.max(R.left+m,Math.min(R.right-m,s[0])),y=Math.max(R.top+m+40,Math.min(R.bottom-m,s[1]));let base=L.getBoundingClientRect();e.style.left=x-base.left+'px';e.style.top=y-base.top+'px';e.style.transform='translate(-50%,-50%) rotate('+ang+'rad)'}};
+
+const u4_oldHUD=updateHUD;updateHUD=function(){u4_oldHUD();try{u4RenderHUD()}catch(e){}};
+const u4_oldUi=ui;ui=function(v){u4_oldUi(v);let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}};
+const u4_oldClear=clearKeys;clearKeys=function(){u4_oldClear();let s=U4.stick;s.id=null;s.x=s.y=s.mag=0;let st=u4$('u4stick');if(st)st.classList.remove('on','sprint')};
+const u4_oldPause=pause;pause=function(){u4_oldPause();let ab=[...document.querySelectorAll('#dialog button')].find(b=>/BỎ HỢP ĐỒNG/.test(b.textContent));if(ab)ab.onclick=u4AskRetreat;let ai=u4$('pauseAI');if(!ai||u4$('pauseGrid'))return;let b=u4h('button',{id:'pauseGrid',class:'secondary'},'KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'));ai.after(b);b.onclick=()=>{U4.grid=!U4.grid;U4.step=null;u4Save();b.textContent='KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO')}};
+document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||'').toLowerCase();if(k==='g'&&!e.repeat){U4.grid=!U4.grid;U4.step=null;u4Save();toast('KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'))}if(k==='t'&&!e.repeat)u4Expand(!U4.expanded)});
+
+// mode classes
+function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse;b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth)}
+if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('resize',u4Mode);window.addEventListener('orientationchange',u4Mode)}
+try{u4Mode();u4Build()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}

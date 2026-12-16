@@ -22,3 +22,11 @@ docs/: historical comprehensive Alpha 3.0 requirements; current CLAUDE.md supers
 art-reference/: retained concept art and portrait atlas; not part of the game runtime.
 tests/: existing smoke checks.
 MANIFEST.sha256: per-file checksums (excludes itself).
+
+## UI "Hẻm Máy" (mobile touch layer, Dec 2026)
+- `dist/ui444.js` + `dist/ui444.css` load last and wrap `update/draw/updateHUD/ui/pause` without editing older files. Remove the two tags in `index.html` to roll back.
+- Touch: floating joystick (left), tap-to-move with path finding, push to edge = sprint, context A button, right-thumb skill cluster (Đánh/Lướt/Nhảy/Quá tải + Túi/Đội), hold any skill for live info, hold RÚT 1 s to retreat. Portrait uses a lower "bảng máy" panel.
+- Quest tracker pill (top centre): tap/swipe to expand, ⌖ to pin, hold to auto-walk; breadcrumb dots, beacon and edge arrow.
+- Movement style toggle in pause menu (or key G): Tự do (approved free 8-direction, default) / Theo ô (44-unit tile steps). Stored in localStorage `qt444-ui`, separate from the save.
+- New title font `assets/q444-gaisat.ttf` (Grenze Gotisch OFL + procedural spikes, full Vietnamese; script in `tools/spikefont.py`). Frames in `assets/ui/*.svg` are original.
+- Desktop extras: T toggles tracker, G toggles movement style. Add `?touch=1` to the URL to preview the touch layout on desktop.
