@@ -244,14 +244,14 @@ update=function(dt){
  let s=U4.stick,kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  let rx=s.x+kx,ry=s.y+ky,rm=Math.min(1,Math.hypot(rx,ry));
  if(rm>.2&&U4.path)u4Cancel();
- let steer=null,c=party[active],sp=c.speed*1.4;
+ let steer=null,c=party[active],sp=c.speed*.72;
  if(U4.path){let wp=U4.path[0];if(!wp){u4Cancel()}else{let d=dist(player,wp);if(d<(U4.path.length>1?14:6)){U4.path.shift();if(!U4.path.length){let cb=U4.pathCB;u4Cancel();if(cb)cb()}}else steer=u4Steer(wp.x-player.x,wp.y-player.y,U4.path.length>1?1:Math.min(1,d/(sp*dt+.01)))}}
  else if(U4.grid&&!player.dash){steer=u4GridStep(rx,ry,rm,dt,sp)}
  let saved=null;if(steer||U4.grid){saved={};for(let k of U4_MOVEKEYS){saved[k]=keys[k];keys[k]=false}}
  if(steer){joy.x=steer.x;joy.y=steer.y}else if(!U4.grid||player.dash){joy.x=s.x;joy.y=s.y}else{joy.x=joy.y=0}
- let sprint=(s.mag>.85||keys.shift)&&!player.dash;if(sprint)c.speed*=1.3;
+ let sprint=(keys.shift||(U4.touch&&s.mag>.93))&&!player.dash;if(sprint)c.speed*=1.65;
  let bx=player.x,by=player.y;
- try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.3;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
+ try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.65;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
  if(U4.step){if(Math.hypot(player.x-bx,player.y-by)<.3)U4.stepT+=dt;else U4.stepT=0;if(U4.stepT>.35){U4.step=null;U4.stepT=0}}
  u4Frame(dt);u4Frame3(dt)};
 // cầm dọc: cả chiều sâu của ải nằm gọn trên màn -> giữ camera ở giữa ải theo chiều sâu, map không trôi lên xuống

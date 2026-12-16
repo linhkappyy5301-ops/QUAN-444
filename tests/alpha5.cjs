@@ -15,7 +15,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59','duy-human24','duy-run24','dung24','linh24','duy24','living-world','street-hub'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
@@ -94,7 +94,7 @@ assert.equal(dist(player,origin),0,'crowd does not move player');
 for(const e of [a,b]){assert(clearAt(e.x,e.y,16),'separation respects walls');assert.equal(e.hp,1000)}
 const before={x:a.x,y:a.y};mode='pause';Q4J.separateCrowd(.05);assert.equal(dist(a,before),0);mode='play';
 enemies=[mob()];const m=enemies[0];m.x=player.x;m.y=player.y;
-for(const i of [0,1,2]){active=i;party[i].energy=100;atkCD=0;attack();assert.equal(j.focus,m,'focus uses nearest target for character '+i);assert(j.focusT>0);draw(4)}
+for(const i of [0,1,2]){active=i;party[i].energy=100;atkCD=0;attack();for(let f=0;f<4;f++)update(.04);assert.equal(j.focus,m,'focus uses nearest target for character '+i);assert(j.focusT>0);draw(4)}
 m.dead=true;update(.05);assert.equal(j.focus,null,'dead target clears');
 // ---------- quest arrow: do not direct to a locked gate after the nominal quota ----------
 found=Math.max(ldContract.c,Q4.spec.needC);while(archive.length<Math.max(ldContract.s,Q4.spec.needS))archive.push({name:'TEST'});

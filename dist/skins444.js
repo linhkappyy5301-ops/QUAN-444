@@ -124,6 +124,13 @@ function animate(ms){
   let action=attack&&p>=1?'idle':bound?'jump':move;
   const y=230-(still?0:jump?Math.sin(Math.PI*(t%1))*22:flight*8+(bound?10:0));
   g.clearRect(0,0,c.width,c.height);g.save();
+  if(!lin&&!still&&globalThis.Duy24){
+   const clock=Duy24.tick(t)/24,k=clamp(clock%1/.62,0,1);
+   g.translate(130,230-(jump?22*Math.sin(Math.PI*(clock%1)):0));
+   const drawn=Duy24.paint(g,{time:clock,move:attack&&k===1?'idle':move,evo,
+    cycle:(clock*1.88)%1,progress:jump?clock%1:k,step,skin:preview,height:evo?200:182});
+   g.restore();if(drawn)continue;g.save();
+  }
   g.translate(130+(lin?-4:5)*recoil,y);
   if(!still)g.rotate(run?.023*Math.sin(phase*Math.PI*2):recoil*(lin?-.05:.05));
   if(preview!=='original'){

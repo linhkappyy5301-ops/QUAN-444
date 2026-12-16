@@ -7,7 +7,7 @@
  const columns=[
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
-  ['Giao chiến',['J','Giữ để đánh'],['R · V','Dùng chiêu / Đổi loại'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
+  ['Giao chiến',['J','Giữ để đánh'],['U · I','Ra chiêu (hoặc R · V)'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
   ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['F','Ưu tiên trò chuyện'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  help.innerHTML='<header>QUẬN 444　/　XUÂN VỀ</header><h2>Điều khiển</h2><div>'+columns.map(([t,...a])=>'<section><h3>'+t+'</h3>'+a.map(([k,v])=>'<p><kbd>'+k+'</kbd><span>'+v+'</span></p>').join('')+'</section>').join('')+'</div><p>Đánh trúng kẻ địch có dấu đôi trong 2 giây sau khi gọi hỗ trợ để hồi tối đa 10 EN.</p><p>Sân tập　·　C đổi người, 3 / 4 / 5 chọn trực tiếp, B về vị trí, X rời sân.</p><button type="button">Xong　↵</button>';
@@ -155,6 +155,8 @@
    e.stopImmediatePropagation();return;
   }
   const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(G.Q444StreetHub?.active)return;
+  if(G.Q444LivingWorld?.state.scene){swallow(e);if(["Enter","Escape"," "].includes(k))G.Q444LivingWorld.endScene();return;}
   if(help.open){
    if(k==='Escape'||k==='Enter'||k==='?'||k==='/'){swallow(e);if(!e.repeat)help.close()}
    else e.stopImmediatePropagation();

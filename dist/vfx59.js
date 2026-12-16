@@ -53,6 +53,7 @@
   if(!ok)return ok;
   if(alt&&i!==0){
    emit('select',i,player,.46,{index:Q.crystal});
+   poses[i]={kind:'ult',i,age:0,duration:.38,dir:player.face||1};
    G.Q59Sound?.play('ult',i,{...at(player),crystal:Q.crystal});return ok;
   }
   const aim=i===0?(Q.rush?.target||targets(player,132)[0]):null;
@@ -65,7 +66,7 @@
  attack=function(){
   if(mode!=='play'||!player||atkCD>0||!(party[active]?.energy>=5))return attack0();
   ensure();const i=active, result=run('attack',i,attack0);
-  if(atkCD>0)action('attack',i,.29,{step:player.q4step||0,strong:i===0&&player.q4step===2});
+  if(atkCD>0)action('attack',i,.56,{step:player.q4step||0,strong:i===0&&player.q4step===2});
   return result;
  };
  dash=function(){
