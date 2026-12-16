@@ -64,7 +64,7 @@ hitBoss=function(n,own=true){
  const hp0=boss.hp;_hitBoss(n,own);const dealt=Math.max(0,hp0-boss.hp);
  if(dealt>0)num(boss.x,boss.y,118,String(Math.round(dealt)),crit?'#ffe36a':'#ffd2c2',crit);
  if(own){J.stop=Math.max(J.stop,crit?.06:.035);J.kick=Math.max(J.kick,.08)}
- if(boss.dead){J.slow=1.1;J.slowK=.2;J.kick=.4;J.score+=2500;J.stamp={t:0,txt:'MỒM CỐNG GỤC',sub:'+2500'}}
+ if(boss.dead){J.slow=1.1;J.slowK=.2;J.kick=.4;J.score+=2500;J.stamp={t:0,txt:(boss.name||'MỒM CỐNG')+' GỤC',sub:boss.song!=null?'BÀI HÁT ĐÃ GIẢI PHÓNG · +2500':'+2500'}}
 };
 const _hurt=hurt;
 hurt=function(n){const c=party[active],hp=c?.hp,sh=shield;_hurt(n);if(c&&c.hp<hp){J.hits++;J.roomHits++;J.combo=0;J.comboT=0;J.kick=Math.max(J.kick,.2);J.stop=Math.max(J.stop,.05);num(player.x,player.y,70,'−'+Math.round(hp-c.hp),'#ff7a7a',true)}else if(sh&&!shield)num(player.x,player.y,70,'CHẶN','#cfefff',true)};

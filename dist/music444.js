@@ -180,6 +180,8 @@ function pick(ctxName,advance){const list=PLAYLIST[ctxName]||PLAYLIST.menu;if(ad
 function sceneOf(){
  let md='menu';try{md=mode}catch(e){}
  if(md==='play'||md==='pause'){
+  // Alpha 5.1: module khác (bai444.js) có thể ép bối cảnh, ví dụ bản đồ bài hát phát đúng bài suốt cả màn.
+  if(M.hook){let h=null;try{h=M.hook(md)}catch(e){}if(h&&PLAYLIST[h])return h}
   let st=0,bs=null,en=[],pl=null;try{st=stage;bs=boss;en=enemies;pl=player}catch(e){}
   if(bs&&bs.awake&&!bs.dead)return 'boss';
   // Vào nhạc giao chiến khi thật sự có đánh nhau (quái mất máu hoặc người chơi mất máu), không chỉ vì đứng gần quái.
@@ -235,6 +237,8 @@ W.Q4Music={TRACKS,PLAYLIST,SONG,I,sceneOf,refresh,stinger,
  preview(id){const c=ensure();if(!c)return false;c.resume();M.stingerUntil=Date.now()+864e5;M.curId=null;play(id,.5);M.master.gain.setTargetAtTime(.55,c.currentTime,.05);return true},
  release(){M.stingerUntil=0;M.context=null;M.curId=null;refresh(true)},
  // Ép một bối cảnh nhạc (ví dụ 'story' khi chiếu băng cốt truyện); force(null) để trả lại bộ chọn tự động.
+ // Móc chọn bối cảnh khi đang chơi: fn(mode) trả tên danh sách phát hoặc null.
+ hook(fn){M.hook=typeof fn==='function'?fn:null;M.context=null},
  force(name){M.force=name||null;M.context=null;try{if(name){const c=ensure();if(c&&c.state!=='running')c.resume().catch(()=>{})}}catch(e){}refresh(true)},
  list(){return Object.keys(TRACKS).map(k=>k+' — '+TRACKS[k].name+' ('+TRACKS[k].genre+')')},
  state(){return{context:M.context,track:M.curId,ui:M.uiCtx,running:M.ctx?.state}},

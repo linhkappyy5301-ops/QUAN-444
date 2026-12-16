@@ -10,19 +10,23 @@
 # Chỗ phát (cách nhau bằng dấu phẩy):
 #   menu, tru-so, hem (Hẻm Khu A), b3 (Cống B3), cho-dem (Chợ Đêm), ben-hang (Bến Hàng),
 #   danh-nhau, trum (đánh trùm), bai (đấu bài), cot-truyen (các cuộn băng cốt truyện), tat-ca
-# Bỏ trống chỗ phát = phát ở Hẻm Khu A và Cống B3.
+#   HOẶC tên một bài trong ĐĨA 444 (ví dụ: XÁC THIÊN THẦN!) = phát suốt bản đồ + trận trùm của bài đó.
+# Bỏ trống chỗ phát: nếu tên file trùng tên bài thì tự gắn vào bản đồ của bài, nếu không thì phát ở Hẻm Khu A và Cống B3.
 # Dòng bắt đầu bằng # là ghi chú, game bỏ qua.
 #
-# ---- Gợi ý xếp bài (tên bài lấy từ danh sách phát hành đã xác minh của Quái! Lê Duy) ----
-# vndna.mp3 | menu | VNDNA · Quái! Lê Duy
-# ran-den-freestyle.mp3 | hem | RẮN ĐEN FREESTYLE! · Quái! Lê Duy
-# than-chet-khong-co-mieng.mp3 | b3 | THẦN CHẾT KHÔNG CÓ MIỆNG! · Quái! Lê Duy
-# tet-den-roi.mp3 | cho-dem | TẾT ĐẾN RỒI! · Quái! Lê Duy
-# cui-xuong-tan-the-roi.mp3 | danh-nhau, ben-hang | CÚI XUỐNG! (tận thế rồi) · Quái! Lê Duy
-# sao-bang-xe-troi.mp3 | trum | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy
-# tai-vi-sao.mp3 | tru-so | tại vì sao? · Quái! Lê Duy
-# save-my-soul.mp3 | cot-truyen | SAVE MY SOUL! · Quái! Lê Duy
-# xac-thien-than.mp3 | cot-truyen, trum | XÁC THIÊN THẦN! · Quái! Lê Duy
+# ---- ĐĨA 444: mỗi bài một bản đồ + một trùm (tên bài lấy từ danh sách phát hành đã xác minh của Quái! Lê Duy) ----
+# vndna.mp3 | VNDNA | VNDNA · Quái! Lê Duy
+# tai-vi-sao.mp3 | tại vì sao? | tại vì sao? · Quái! Lê Duy
+# ran-den-freestyle.mp3 | RẮN ĐEN FREESTYLE! | RẮN ĐEN FREESTYLE! · Quái! Lê Duy
+# tet-den-roi.mp3 | TẾT ĐẾN RỒI! | TẾT ĐẾN RỒI! · Quái! Lê Duy
+# sao-bang-xe-troi.mp3 | SAO BĂNG XÉ TRỜI! | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy
+# save-my-soul.mp3 | SAVE MY SOUL! | SAVE MY SOUL! · Quái! Lê Duy
+# xac-thien-than.mp3 | XÁC THIÊN THẦN! | XÁC THIÊN THẦN! · Quái! Lê Duy
+# cui-xuong-tan-the-roi.mp3 | CÚI XUỐNG! (tận thế rồi) | CÚI XUỐNG! (tận thế rồi) · Quái! Lê Duy
+# than-chet-khong-co-mieng.mp3 | THẦN CHẾT KHÔNG CÓ MIỆNG! | THẦN CHẾT KHÔNG CÓ MIỆNG! · Quái! Lê Duy
+#
+# Muốn một bài vừa có bản đồ riêng vừa phát thêm chỗ khác thì ghi nhiều chỗ, ví dụ:
+# vndna.mp3 | VNDNA, menu | VNDNA · Quái! Lê Duy
 #
 # ---- Nút "Nghe trên Spotify / YouTube" trong bảng Nhạc của tôi ----
 # Dán link trang nghệ sĩ chính thức (xóa dấu # để bật):

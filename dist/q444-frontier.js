@@ -61,10 +61,11 @@ ldRoll=function(filter=null){
  ranks.forEach((rank,i)=>{
   let m=ldMake(rank,i);
   for(let k=0;k<160&&(m.zone!==zones[i]||offers.some(o=>o.title===m.title||o.npc===m.npc));k++)m=ldMake(rank,i);
-  if(m.zone!==zones[i]){
-   const list=(rank==='S'?S_CONTRACTS:A_CONTRACTS).filter(v=>v[2]===zones[i]),v=ldRand(list);
+  if(m.zone!==zones[i]||offers.some(o=>o.title===m.title||o.npc===m.npc)){
+   const all=(rank==='S'?S_CONTRACTS:A_CONTRACTS).filter(v=>v[2]===zones[i]),fresh=all.filter(v=>!offers.some(o=>o.title===v[0]||o.npc===v[3])),v=ldRand(fresh.length?fresh:all);
    const [title,cat,zone,npc,desc,c,s,k,boss]=v;Object.assign(m,{title,cat,zone,npc,desc,c,s,k,boss:!!boss,rare:false,theme:null,optS:s<4?s+1:0,optK:k<11?k+1:0,recommend:cat==='Tiêu bản'||cat==='Truy vết'?1:cat==='Thu hồi'?2:0});
   }
+  if(offers.some(o=>o.npc===m.npc)){const free=LD_NPCS.filter(n=>!offers.some(o=>o.npc===n.id));if(free.length)m.npc=ldRand(free).id}
   offers.push(m);
  });
  ldOffers=offers;return offers;

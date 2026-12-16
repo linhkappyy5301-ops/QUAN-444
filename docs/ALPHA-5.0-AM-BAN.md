@@ -40,3 +40,8 @@ nhac444 → **juice444 → kyuc444 → story444**. `tests/alpha5.cjs` khẳng đ
   chết → thử lại, save cũ/hỏng).
 - Trình duyệt (Playwright/Chromium): máy tính 1280×720, điện thoại ngang 844×390, dọc 390×844; 0 lỗi console.
 - Chưa thử trên điện thoại thật; cân bằng mới kiểm bằng máy + vài lượt chơi ngắn.
+
+## Alpha 5.1 (cùng ngày)
+- **ĐĨA 444**: mỗi bài của Quái! Lê Duy là một bản đồ 3 ải + một trùm riêng → xem `docs/DIA-444.md`.
+- **Điện thoại v3**: map phủ kín màn hình cả dọc lẫn ngang, điều khiển nổi nhỏ và trong suốt (joystick mờ góc trái, cụm nút tròn góc phải, thanh trên mỏng); xoay máy giữa trận vẫn khớp. Máy tính giữ 960×540. Test: `tests/ui-fit.cjs`.
+- Thứ tự script mới: … → nhac444 → **bai444** → juice444 → kyuc444 → story444.

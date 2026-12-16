@@ -15,7 +15,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','music444','nhac444','juice444','kyuc444','story444'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','music444','nhac444','bai444','juice444','kyuc444','story444'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
@@ -70,7 +70,7 @@ let c=ldMake('S');for(let t=0;t<80&&(c.boss||c.zone>1);t++)c=ldMake('S',t);ldCon
 Q4K.api.offer(null);assert.equal(mode,'perk');const sat=Q4K.api.PERKS.find(p=>p.id==='satnung');Q4K.offer=[sat];const atk=party[active].atk;Q4K.api.choose(0);assert.equal(mode,'play');assert(Math.abs(party[active].atk-atk*1.18)<1e-6,'perk applied');
 assert.equal(Q4K.picks.satnung,1);
 clearRoom();player.x=EXIT.x;player.y=EXIT.y;update(.03);assert.equal(mode,'perk','perk offer between rooms');__key('1');assert.equal(mode,'play','key 1 picks perk');assert.equal(Q4.idx,1,'advanced after perk');
-const picks=Object.keys(Q4K.picks).length;assert(picks>=2);
+const picks=Object.values(Q4K.picks).reduce((a,b)=>a+b,0);assert(picks>=2,'two perks picked: '+JSON.stringify(Q4K.picks));
 ldContract=ldMake('A');ldAccepted=false;ldDeploy();assert.equal(Object.keys(Q4K.picks).length,0,'perks reset each contract');
 for(let i=0;i<300;i++){const r=Q4K.api.roll();assert(r.length>=2&&r.length<=3&&new Set(r).size===r.length,'perk roll');assert(r.every(p=>p.only==null||p.only===active))}
 // ---------- chết: TÍN HIỆU MẤT -> màn kết quả + thử lại ----------

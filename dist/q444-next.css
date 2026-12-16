@@ -32,9 +32,13 @@ body{color:var(--q4-ink)}
 #q4skills button span{font-size:13px;line-height:1.15;max-width:175px;overflow-wrap:anywhere}
 #q4skills button small{font:10px/1.2 QPunk,Arial;color:var(--q4-lcd)}
 #q4skills button:disabled{opacity:.65}
-body.u4land #q4skills{bottom:18px;left:45%;max-width:45vw}
-body.u4portrait #q4skills{left:12px;transform:none;bottom:calc(105px + env(safe-area-inset-bottom));flex-direction:column;width:min(135px,35vw)}
-body.u4portrait #q4skills button{min-width:0;width:100%;min-height:51px}
+/* v3 toàn màn hình: R / V / B thành thẻ nhỏ trong suốt — ngang: một hàng giữa joystick và cụm nút; dọc: một cột ngay trên joystick */
+body.u4touch #q4skills{gap:5px;max-width:none}
+body.u4touch #q4skills button{min-width:0;width:calc(var(--u4k,1)*118px);max-width:none;min-height:0;height:calc(var(--u4k,1)*34px);padding:2px 7px;grid-template-columns:16px 1fr;column-gap:5px;opacity:.84;border-radius:6px}
+body.u4touch #q4skills button b{font-size:13px}body.u4touch #q4skills button span{font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}body.u4touch #q4skills button small{font-size:9px;line-height:1.1;white-space:nowrap}
+body.u4land #q4skills{bottom:max(8px,env(safe-area-inset-bottom));left:46%;transform:translateX(-50%);flex-direction:row}
+body.u4portrait #q4skills{left:max(8px,env(safe-area-inset-left));transform:none;bottom:calc(var(--u4k,1)*156px + 14px + env(safe-area-inset-bottom));flex-direction:column;width:auto}
+body.u4portrait #q4skills button{width:calc(var(--u4k,1)*120px)}
 .q4intro,.q4telegraph{padding:10px 12px;border:1px solid #8e7150;background:#18120f;color:var(--q4-bone);font:14px/1.4 QBody,Arial;margin:10px 0}
 .q4telegraph b{color:var(--q4-lcd);display:block;letter-spacing:.06em}.q4telegraph small{display:block;color:var(--q4-muted);margin-top:4px}
 #dialog:has(.q4cardGrid){width:min(1000px,calc(100% - 44px))}

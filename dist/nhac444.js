@@ -21,10 +21,15 @@ let folder=[],mine=[],backTo=null;
 const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({only:S.only,vol:S.vol}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function norm(s){return String(s).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/\s+/g,'-')}
-function parsePlaces(s){if(!s||!s.trim())return [...DEF];let out=[];for(const p of s.split(/[,;]/)){const k=ALIAS[norm(p)];if(k==='*')return PLACES.map(x=>x[0]);if(k&&!out.includes(k))out.push(k)}return out.length?out:[...DEF]}
+function clean(s){return norm(s).replace(/[^a-z0-9]/g,'')}
+// Alpha 5.1: nơi phát thêm từ module khác (bản đồ bài hát của bai444.js). group 'bai' = hiện ở hàng riêng.
+function addPlace(key,label,aliases,group){if(!PLACES.some(x=>x[0]===key))PLACES.push([key,label,group||'']);for(const a of [key,...(aliases||[])]){ALIAS[norm(a)]=key;const c=clean(a);if(c)ALIAS[c]=key}if(!BASE[key])BASE[key]=[...(QM.PLAYLIST[key]||[])]}
+// Đoán chỗ phát từ tên file: file mang tên bài hát -> bản đồ của bài đó.
+function guess(name){const c=clean(String(name||'').replace(/\.[a-z0-9]+$/i,''));if(!c)return null;let best=null,len=0;for(const [k,,g] of PLACES){if(g!=='bai')continue;for(const a in ALIAS)if(ALIAS[a]===k&&/^[a-z0-9]+$/.test(a)&&a.length>=5&&c.includes(a)&&a.length>len){best=k;len=a.length}}return best?[best]:null}
+function parsePlaces(s){if(!s||!s.trim())return [...DEF];let out=[];for(const p of s.split(/[,;]/)){const k=ALIAS[norm(p)]||ALIAS[clean(p)];if(k==='*')return PLACES.map(x=>x[0]);if(k&&!out.includes(k))out.push(k)}return out.length?out:[...DEF]}
 function parseList(txt){const out=[];links=[];txt.split(/\r?\n/).forEach((line,i)=>{line=line.trim();if(!line||line[0]==='#')return;
  if(line[0]==='@'){const [k,u]=line.slice(1).split('|').map(x=>(x||'').trim());try{const url=new URL(u);if(url.protocol==='https:'&&LINK_HOSTS.test(url.hostname))links.push({label:k||url.hostname,url:url.href})}catch(e){}return}const [f,pl,nm]=line.split('|').map(x=>(x||'').trim());if(!f||/[\\]|\.\.|^[a-z]+:/i.test(f))return;
- out.push({id:'dir:'+i,name:nm||f.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' '),places:parsePlaces(pl),url:'nhac/'+f.split('/').map(encodeURIComponent).join('/'),src:'thư mục nhac/'})});return out}
+ out.push({id:'dir:'+i,name:nm||f.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' '),places:pl?parsePlaces(pl):(guess(f.split('/').pop())||guess(nm)||[...DEF]),url:'nhac/'+f.split('/').map(encodeURIComponent).join('/'),src:'thư mục nhac/'})});return out}
 
 // ---------- Ghép vào danh sách phát của music444 ----------
 function rebuild(){
@@ -43,13 +48,13 @@ function db(){return new Promise((res,rej)=>{if(!W.indexedDB)return rej(new Erro
 function tx(mode,fn){return db().then(d=>new Promise((res,rej)=>{const t=d.transaction('songs',mode),st=t.objectStore('songs'),r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}))}
 function loadMine(){return tx('readonly',st=>st.getAll()).then(list=>{for(const s of mine)try{URL.revokeObjectURL(s.url)}catch(e){}mine=(list||[]).sort((a,b)=>a.added-b.added).map(r=>({id:'my:'+r.id,key:r.id,name:r.name,places:r.places||[...DEF],url:URL.createObjectURL(r.blob),src:'máy này'}))}).catch(()=>{})}
 function addFiles(files){const list=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name));if(!list.length){toastSafe('Chưa chọn file nhạc (MP3, M4A, OGG, WAV)');return Promise.resolve()}
- return Promise.all(list.map((f,k)=>tx('readwrite',st=>st.put({id:Date.now().toString(36)+k,name:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ').slice(0,60),places:[...DEF],blob:f,added:Date.now()+k}))))
-  .then(()=>{toastSafe('♪ Đã thêm '+list.length+' bài');try{for(const p of DEF)QM._M.rot[p]=-1}catch(e){}}).catch(()=>toastSafe('Không lưu được bài (trình duyệt chặn lưu trữ hoặc hết dung lượng)'))}
+ return Promise.all(list.map((f,k)=>tx('readwrite',st=>st.put({id:Date.now().toString(36)+k,name:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ').slice(0,60),places:guess(f.name)||[...DEF],blob:f,added:Date.now()+k}))))
+  .then(()=>{const hit=list.filter(f=>guess(f.name)).length;toastSafe('♪ Đã thêm '+list.length+' bài'+(hit?' · '+hit+' bài tự gắn vào bản đồ cùng tên':''));try{for(const p of DEF)QM._M.rot[p]=-1}catch(e){}}).catch(()=>toastSafe('Không lưu được bài (trình duyệt chặn lưu trữ hoặc hết dung lượng)'))}
 function toastSafe(m){try{toast(m)}catch(e){}try{const el=document.getElementById('n4msg');if(el)el.textContent=m}catch(e){}}
 
 // ---------- Bảng "Nhạc của tôi" ----------
 function songRow(s){const own=s.id.startsWith('my:');return '<div class="n4song" data-id="'+esc(s.id)+'"><div class="n4name"><b>'+esc(s.name)+'</b><small>'+esc(s.src)+'</small></div><div class="n4places">'+
- PLACES.map(([k,l])=>'<button class="n4chip'+(s.places.includes(k)?' on':'')+'" data-p="'+k+'" '+(own?'':'disabled')+' aria-pressed="'+s.places.includes(k)+'">'+l+'</button>').join('')+
+ PLACES.map(([k,l,g],j)=>(g==='bai'&&!(PLACES[j-1]||[])[2]?'<span class="n4grp">Bản đồ bài hát:</span>':'')+'<button class="n4chip'+(g==='bai'?' n4bai':'')+(s.places.includes(k)?' on':'')+'" data-p="'+k+'" '+(own?'':'disabled')+' aria-pressed="'+s.places.includes(k)+'">'+l+'</button>').join('')+
  '</div><div class="n4btns"><button class="n4play" aria-label="Nghe thử '+esc(s.name)+'">▶</button>'+(own?'<button class="n4del" aria-label="Xóa '+esc(s.name)+'">✕</button>':'')+'</div></div>'}
 function panel(){
  const all=[...mine,...folder];
@@ -59,7 +64,7 @@ function panel(){
   '<label class="n4row"><input type="checkbox" id="n4only" '+(S.only?'checked':'')+'> Chỉ phát nhạc của tôi ở những chỗ đã chọn (tắt nhạc có sẵn ở chỗ đó)</label>'+
   '<label class="n4row">Âm lượng nhạc của tôi <input type="range" id="n4vol" min="20" max="250" step="10" value="'+Math.round(S.vol*100)+'"><b id="n4volv">'+Math.round(S.vol*100)+'%</b></label>'+
   (links.length?'<div class="n4links">'+links.map(l=>'<a class="n4link" href="'+esc(l.url)+'" target="_blank" rel="noopener">♪ Nghe trên '+esc(l.label)+'</a>').join('')+'</div>':'')+
-  '<details class="n4help"><summary>Muốn mọi người mở game đều nghe được?</summary><p>Chép file MP3 vào thư mục <code>dist/nhac/</code> trên GitHub, rồi thêm 1 dòng vào <code>dist/nhac/danh-sach.txt</code>, ví dụ:<br><code>sao-bang-xe-troi.mp3 | trum | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy</code><br>Chỗ phát: menu, tru-so, hem, b3, cho-dem, ben-hang, danh-nhau, trum, bai, cot-truyen, tat-ca.</p></details></div>';
+  '<details class="n4help"><summary>Muốn mọi người mở game đều nghe được?</summary><p>Chép file MP3 vào thư mục <code>dist/nhac/</code> trên GitHub, rồi thêm 1 dòng vào <code>dist/nhac/danh-sach.txt</code>, ví dụ:<br><code>sao-bang-xe-troi.mp3 | trum | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy</code><br>Chỗ phát: menu, tru-so, hem, b3, cho-dem, ben-hang, danh-nhau, trum, bai, cot-truyen, tat-ca.</p><p><b>Mỗi bài một bản đồ:</b> đặt tên file theo tên bài (ví dụ <code>XÁC THIÊN THẦN!.mp3</code> hoặc <code>xac-thien-than.mp3</code>) là game tự gắn bài vào bản đồ + trùm của bài đó. Hoặc ghi tên bài ở cột chỗ phát: <code>xac-thien-than.mp3 | XÁC THIÊN THẦN!</code>.</p></details></div>';
  ldModal('NHẠC CỦA TÔI','♪ '+all.length+' BÀI',body,[['XONG',close]],'music');
  const $q=s=>document.querySelector(s);
  $q('#n4file').onchange=e=>{addFiles(e.target.files).then(loadMine).then(()=>{rebuild();panel()})};
@@ -74,7 +79,7 @@ function panel(){
 }
 function close(){try{QM.release()}catch(e){}const b=backTo;backTo=null;if(b==='pause'){mode='play';pause()}else menu()}
 function open(from){backTo=from;panel()}
-W.Q4Nhac={open,rebuild,parseList,parsePlaces,links:()=>links.slice(),state:()=>({folder,mine,settings:S,links})};
+W.Q4Nhac={open,rebuild,parseList,parsePlaces,addPlace,guess,places:()=>PLACES.map(x=>x.slice()),links:()=>links.slice(),state:()=>({folder,mine,settings:S,links})};
 
 // ---------- Nút mở bảng ----------
 try{const box=document.querySelector('.ldMenuButtons');if(box&&box.appendChild){const b=document.createElement('button');b.className='secondary';b.id='myMusic';b.textContent='♪ NHẠC CỦA TÔI';b.onclick=()=>open('menu');box.appendChild(b)}}catch(e){}

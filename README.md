@@ -1,3 +1,27 @@
+# QUẬN 444 — Alpha 5.1 "ÂM BẢN + ĐĨA 444" (bản chính thức trên `main`, 16/12/2026)
+
+Chơi: GitHub Pages `https://linhkappyy5301-ops.github.io/QUAN-444/` (mở `dist/`), hoặc chạy máy nhà: `python3 -m http.server 8000 --directory dist`.
+
+**Đã gộp vào bản này** (mọi nhánh trên GitHub tính tới 16/12): Alpha 4.0 gốc · UI cảm ứng Hẻm Máy (PR 1) · cân chiều cao + nhạc (PR 2, 3) · giao diện v2 (PR 4) ·
+Field Kit + Chợ Đêm & Bến Hàng của ChatGPT (PR 5) · Qua ải (PR 6) · sheet đòn đánh Duy + 2 tranh khám phá của ChatGPT (nhánh motion-chatgpt).
+
+| Có gì | Ở đâu trong game | Tài liệu |
+|---|---|---|
+| Đấu thẻ "Đấu điểm" 5 lượt (ChatGPT) | Trụ sở → Thẻ bài / Card Duel → ĐẤU ĐIỂM | `docs/ALPHA-4.1-Q444-FIELD-KIT.md` |
+| Chợ Đêm Tôn Đản, Bến Hàng Số 7 + 4 quái Kim Tuyến, Vồ Mái Tôn, Mai Sắt, Sứa Nhiễu (ChatGPT) | bảng hợp đồng lần nào cũng có 2 khu này | `docs/ALPHA-4.2-FRONTIER.md` |
+| Kỹ năng R / V, hồ sơ dị thể B (ChatGPT) | phím R V B hoặc nút trên màn | `docs/ALPHA-4.1-Q444-FIELD-KIT.md` |
+| Qua ải: hợp đồng chia 1–3 ải nhỏ | mọi hợp đồng | `docs/QUA-AI-v4.2.md` |
+| Cảm giác đánh, Ký ức kết tinh, xếp hạng, thử lại nhanh, mẹo | mọi hợp đồng | `docs/ALPHA-5.0-AM-BAN.md` |
+| Cốt truyện "Âm Bản" 8 cuộn băng, 2 kết | sau mỗi hợp đồng | `docs/STORY.md` (bản nháp chờ duyệt) |
+| **ĐĨA 444**: 9 bài Quái! Lê Duy = 9 bản đồ = 9 trùm | bảng hợp đồng, dải ĐĨA 444 (mở sau hợp đồng đầu; xem hết: thêm `?bai=all`) | `docs/DIA-444.md` (bản nháp chờ duyệt) |
+| Nhạc thật của bạn: thả MP3/WAV, tự gắn theo tên bài | Tạm dừng → ♪ NHẠC CỦA TÔI, hoặc `dist/nhac/` | `docs/AUDIO.md` |
+| **Điện thoại: map tràn toàn màn hình** cả dọc lẫn ngang, nút nhỏ trong suốt đè lên map | tự bật trên máy cảm ứng; xem thử trên máy tính: `?touch=1` | phần v3 trong `dist/ui444.css` |
+
+Kiểm thử: `for t in tests/*.cjs; do node $t; done` (7 bộ: smoke, q444-next, q444-duel, q444-frontier, alpha5, bai444, ui-fit).
+Bản gốc Alpha 4.0 vẫn còn trong lịch sử git (commit `e52a8a3`; `main` cũ trước khi gộp: `f4d2b21`).
+
+---
+
 # QUẬN 444 — Alpha 4.0 portable project
 
 Snapshot of the actual public Alpha 4.0 game on 16 December 2026, source commit 540c6fb2b79aef0b9ce5c9c98ab78d6768debd1b. Git history and hosting-specific configuration/credentials intentionally excluded. All files needed for local gameplay are in dist/. The live game's saved progress remains in each player's browser on the existing origin and is not exported here. The published URL is not modified by editing this downloaded copy.
@@ -25,7 +49,7 @@ MANIFEST.sha256: per-file checksums (excludes itself).
 
 ## UI "Hẻm Máy" (mobile touch layer, Dec 2026)
 - `dist/ui444.js` + `dist/ui444.css` load last and wrap `update/draw/updateHUD/ui/pause` without editing older files. Remove the two tags in `index.html` to roll back.
-- Touch: floating joystick (left), tap-to-move with path finding, push to edge = sprint, context A button, right-thumb skill cluster (Đánh/Lướt/Nhảy/Quá tải + Túi/Đội), hold any skill for live info, hold RÚT 1 s to retreat. Portrait uses a lower "bảng máy" panel.
+- Touch: floating joystick (left), tap-to-move with path finding, push to edge = sprint, context A button, right-thumb skill cluster (Đánh/Lướt/Nhảy/Quá tải + Túi/Đội), hold any skill for live info, hold RÚT 1 s to retreat. Portrait used a lower "bảng máy" panel until v3 (Dec 2026); now both orientations are full-screen with floating controls.
 - Quest tracker pill (top centre): tap/swipe to expand, ⌖ to pin, hold to auto-walk; breadcrumb dots, beacon and edge arrow.
 - Movement style toggle in pause menu (or key G): Tự do (approved free 8-direction, default) / Theo ô (44-unit tile steps). Stored in localStorage `qt444-ui`, separate from the save.
 - New title font `assets/q444-gaisat.ttf` (Grenze Gotisch OFL + procedural spikes, full Vietnamese; script in `tools/spikefont.py`). Frames in `assets/ui/*.svg` are original.
