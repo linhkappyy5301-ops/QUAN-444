@@ -67,3 +67,8 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Runtime sprite standard (verified): horizontal strip, 192×227 per frame, feet on bottom edge, centre x≈96 (see juice444.js).
 - Script order: … q444-frontier → hopdong444 → music444 → nhac444 → bai444 → juice444 → kyuc444 → story444 → alpha53. CSS ends with alpha53.css. Tests: 8 suites incl. tests/hopdong444.cjs. Details: docs/ALPHA-5.3-SO-LENH-F-S.md.
 - Alpha 5.4 (same day): ChatGPT pack "Sài Gòn Dị Thể R1" integrated via `dist/saigon444-data.js` + `dist/saigon444.js` (loaded after alpha53). 2 maps as Qua-ải stages (35% chance, `?map=hemkhoi|baixe`), 12 image props, 12 idle NPCs, 9 monsters skinned onto existing telegraphed AI (no new stats), S boss sprite unused. Assets in dist/assets/saigon444/ (WebP). Test: tests/saigon444.cjs (9 suites).
+
+## Alpha 5.5 decisions (16 Dec 2026)
+- `dist/khoi444.js` (loaded LAST, after saigon444): buildings as 3D blocks (`q4House`), per-place density table `DENS` (dense hẻm/chợ/Hẻm Khói, medium sân chung cư/kho, sparse bãi xe/kênh/bến, none B3; proposal). Adds solid `kind:'house'` blocks along the back wall (reachability checked), richer backdrop rows, and redraws the 8 large ChatGPT pack buildings as 3D blocks (`b.sgId`); small pack props stay images. `?khoi=anh` = old flat images.
+- Menu right panel = "CHUYỆN KỲ DỊ QUẬN 444" slides (alpha53.js `STORIES`, 8 DRAFT stories) + full-menu background `#mnBg`. ChatGPT images go in `assets/menu/chuyen/` via `assets/menu/chuyen.json` (by id). Missing-image list: docs/ALPHA-5.5-PHO-KHOI.md.
+- Script order ends … alpha53 → saigon444-data → saigon444 → khoi444. Tests: 10 suites incl. tests/khoi444.cjs.

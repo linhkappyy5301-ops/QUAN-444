@@ -42,7 +42,7 @@ const _lay=q4Layout;
 q4Layout=function(spec){if(!spec||!spec.sg||!MAPS[spec.sg])return _lay.apply(this,arguments);
  const m=MAPS[spec.sg],R={...m.R};Q4.R=R;START.x=m.START.x;START.y=m.START.y;EXIT.x=m.EXIT.x;EXIT.y=m.EXIT.y;
  const list=[];
- for(const b of m.buildings){const P=PROP[b.assetId];list.push({x:b.x,y:b.y,w:b.w,d:b.d,h:b.h,kind:'sg',sgArt:P?P.asset:null,sgName:b.name,shop:b.shop||null,name:b.name,seed:b.seed||0,solid:b.solid!==false})}
+ for(const b of m.buildings){const P=PROP[b.assetId];list.push({x:b.x,y:b.y,w:b.w,d:b.d,h:b.h,kind:'sg',sgId:b.assetId,sgArt:P?P.asset:null,sgName:b.name,shop:b.shop||null,name:b.name,seed:b.seed||0,solid:b.solid!==false})}
  for(const n of m.npcs){const a=ACT[n.assetId];if(!a)continue;list.push({x:n.x-6,y:n.y-3,w:12,d:6,h:a.renderHeight||68,kind:'sgnpc',sgActor:a,solid:false,seed:list.length})}
  for(let y=R.y0;y<R.y1;y+=60)list.push({x:R.x0-10,y,w:10,d:Math.min(60,R.y1-y),h:22,kind:'wallL',solid:false,door:START.y>y-40&&START.y<y+100});
  for(let x=R.x0-10;x<R.x1+10;x+=64)list.push({x,y:R.y1,w:Math.min(64,R.x1+10-x),d:9,h:16,kind:'wallF',solid:false});
