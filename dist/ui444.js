@@ -214,3 +214,24 @@ document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||''
 function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse;b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth)}
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('resize',u4Mode);window.addEventListener('orientationchange',u4Mode)}
 try{u4Mode();u4Build()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}
+
+/* v2 · mưa cho cảnh "anh em Quận 444 đi khám phá" ở menu (chỉ chạy khi menu đang hiện) */
+function u4SceneRain(){
+ if(typeof document==='undefined'||!document.querySelector||typeof requestAnimationFrame!=='function')return;
+ const cv=document.querySelector('.u4Rain');if(!cv||!cv.getContext)return;
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height,drops=[];
+ const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ for(let i=0;i<(calm?40:120);i++)drops.push({x:Math.random()*W,y:Math.random()*H,v:5+Math.random()*6,l:6+Math.random()*10,a:.15+Math.random()*.35});
+ const splash=[];let last=0;
+ function tick(t){
+  requestAnimationFrame(tick);
+  const ts=document.getElementById('titleScreen');if(!ts||ts.classList.contains('hidden'))return;
+  if(t-last<33)return;last=t;
+  c.clearRect(0,0,W,H);c.lineWidth=1;
+  for(const d of drops){d.y+=d.v;d.x-=d.v*.18;if(d.y>H*.9){if(Math.random()<.35)splash.push({x:d.x,y:H*(.78+Math.random()*.18),r:0});d.y=-d.l;d.x=Math.random()*W*1.2}
+   c.strokeStyle='rgba(200,220,235,'+d.a+')';c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x+d.l*.18,d.y-d.l);c.stroke()}
+  for(let i=splash.length-1;i>=0;i--){const s=splash[i];s.r+=.6;c.strokeStyle='rgba(190,215,230,'+(.4-s.r*.06)+')';c.beginPath();c.ellipse(s.x,s.y,s.r*2,s.r*.6,0,0,Math.PI*2);c.stroke();if(s.r>6)splash.splice(i,1)}
+ }
+ requestAnimationFrame(tick);
+}
+u4SceneRain();
