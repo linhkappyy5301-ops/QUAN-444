@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUẬN 444 · Motion review</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#111817;color:#eae9e2}
+body{max-width:1080px;margin:0 auto;padding:24px} h1{font-size:24px;margin:0 0 8px} h2{font-size:18px;margin:24px 0 10px}
+p{color:#bdc6bd;line-height:1.45;margin:6px 0 14px}canvas{width:100%;display:block;border:1px solid #53635b;background:#172222;border-radius:8px}
+#motion{max-width:640px;image-rendering:pixelated}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button,select{font:inherit;padding:9px 13px;color:#fff;background:#233732;border:1px solid #6c8980;border-radius:6px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid #d4b385;outline-offset:2px}#status{color:#c9d7cf;font-size:14px}
+</style>
+</head>
+<body>
+<h1>QUẬN 444 · Motion &amp; cảnh thám hiểm</h1>
+<p>Bản xem thử tài nguyên, không phải giao diện game.</p>
+<h2>Lê Duy · Combo 3 đòn</h2>
+<canvas id="motion" width="640" height="360" aria-label="Animation tám frame của Lê Duy"></canvas>
+<div class="controls"><button id="play" type="button">Tạm dừng</button><button id="replay" type="button">Phát lại</button><button id="mirror" type="button">Đổi hướng</button><span id="frameLabel"></span></div>
+<h2>Cảnh thám hiểm</h2>
+<canvas id="scene" width="1280" height="720" aria-label="Cảnh thám hiểm hoạt hình"></canvas>
+<div class="controls"><label for="select">Cảnh:</label><select id="select"><option value="0">Vào hẻm đêm</option><option value="1">Dấu vết ở cống ngầm B3</option></select><button id="camera" type="button">Tắt chuyển động máy quay</button></div>
+<p>Cảnh minh họa dùng chuyển động máy quay nhẹ; chuyển động tay chân riêng chỉ có trong sprite combo.</p>
+<p role="status" id="status">Đang nạp tài nguyên…</p>
+<script src="motion-preview.js"></script>
+<script>
+(async () => {
+  'use strict';
+  const A=window.Q444MotionPreview, get=id=>document.getElementById(id);
+  const m=get('motion'), s=get('scene'), mc=m.getContext('2d'), sc=s.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing=!reduced, camera=!reduced, direction=1, selected=0, elapsed=0, sceneElapsed=0, previous=performance.now();
+  const load=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error(src));i.src=src;});
+  try {
+    const [atlas,...images]=await Promise.all([load('duy-nguoi-attack.png'),...A.scenes.map(a=>load(a.src))]);
+    const sync=()=>{get('play').textContent=playing?'Tạm dừng':'Phát';get('camera').textContent=camera?'Tắt chuyển động máy quay':'Bật chuyển động máy quay';};
+    get('play').onclick=()=>{playing=!playing;sync();};
+    get('replay').onclick=()=>{elapsed=0;playing=true;sync();};
+    get('mirror').onclick=()=>{direction*=-1;};
+    get('select').onchange=e=>{selected=Number(e.target.value);sceneElapsed=0;};
+    get('camera').onclick=()=>{camera=!camera;sync();};
+    sync();get('status').textContent='Đã nạp đủ atlas và 2 cảnh.';
+    function tick(now){
+      const dt=Math.max(0,Math.min(100,now-previous));previous=now;
+      if(playing)elapsed+=dt;
+      if(camera)sceneElapsed+=dt;
+      const frame=A.frameAt(elapsed);
+      mc.clearRect(0,0,m.width,m.height);
+      mc.fillStyle='#172222';mc.fillRect(0,0,m.width,m.height);
+      mc.fillStyle='#52635a';mc.fillRect(40,317,m.width-80,1);
+      A.drawSprite(mc,atlas,frame,{x:m.width/2,y:317,height:280,facing:direction});
+      get('frameLabel').textContent=(frame+1)+'/8 · '+A.poses[frame];
+      A.drawScene(sc,images[selected],s.width,s.height,sceneElapsed,A.scenes[selected].ms,!camera);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  } catch(err) { get('status').textContent='Không nạp được tài nguyên: '+err.message; }
+})();
+</script>
+</body>
+</html>
