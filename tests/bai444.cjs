@@ -15,7 +15,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','music444','nhac444','bai444','juice444','kyuc444','story444'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 assert(html.includes('href="bai444.css"'),'bai444.css linked');
@@ -26,7 +26,17 @@ assert.equal(SONGS.length,9);
 assert.deepStrictEqual(SONGS.map(s=>s.title),['VNDNA','tại vì sao?','RẮN ĐEN FREESTYLE!','TẾT ĐẾN RỒI!','SAO BĂNG XÉ TRỜI!','SAVE MY SOUL!','XÁC THIÊN THẦN!','CÚI XUỐNG! (tận thế rồi)','THẦN CHẾT KHÔNG CÓ MIỆNG!'],'verified song titles');
 for(const k of ['ai','haz','boss','id'])assert.equal(new Set(SONGS.map(s=>s[k])).size,9,'9 distinct '+k);
 // ---------- khóa/mở ----------
-assert.equal(LD.completed,0);assert(!Q4B.isOpen(0),'locked before first night');LD.completed=1;assert(Q4B.isOpen(0));assert(!Q4B.isOpen(1));
+assert.equal(LD.completed,0);
+// ---------- Alpha 5.3: pool nhiệm vụ nhạc hiếm theo hạng nhà thám hiểm, không mở tuần tự ----------
+assert(!Q4B.isOpen(0),'no song missions for a rank F explorer');LD.completed=1;assert(!Q4B.isOpen(0),'first night no longer opens VNDNA');
+for(let r=0;r<2;r++){LD.xp=LD_THRESH[r];assert.equal(Q4B.chance(),0);for(let k=0;k<200;k++)assert(!ldRoll().some(o=>o.song!=null),'no song mission below threshold')}
+const seenRate=[];for(let r=2;r<7;r++){LD.xp=LD_THRESH[r];assert(SONGS.every((s,i)=>Q4B.isOpen(i)),'pool open at rank '+LD_RANKS[r]);let n=0;const N=4000;
+ for(let k=0;k<N;k++){const o=ldRoll();const sp=o.filter(x=>x.song!=null);assert(sp.length<=1);if(sp.length){n++;const c=sp[0];assert.equal(c.ri,r,'song contract rank follows explorer rank');assert(c.boss&&c.c>0&&c.k>0)}}
+ const p=n/N;seenRate.push(LD_RANKS[r]+' '+(p*100).toFixed(1)+'%');assert(Math.abs(p-Q4B.chance())<.03,'rate near '+Q4B.chance()+' got '+p)}
+console.log('Song-mission chance per board: '+seenRate.join(', '));
+assert(ldRoll('A').every(o=>o.song==null),'filtered boards never contain song missions');
+assert(Q4B.state.seen.length===9,'meeting songs is recorded');
+LD.xp=LD_THRESH[2];
 // ---------- nhạc: khe riêng mỗi bản đồ + đoán bài từ tên file ----------
 for(const s of SONGS){assert(Q4Music.PLAYLIST['bai_'+s.id]&&Q4Music.PLAYLIST['bai_'+s.id].length,'playlist '+s.id);assert(Q4Music.SONG['bai:'+s.id].step&&Q4Music.TRACKS['bai:'+s.id].bpm,'placeholder '+s.id)}
 assert.deepStrictEqual(Q4Nhac.guess('Quai Le Duy - XÁC THIÊN THẦN!.mp3'),['bai_xacthienthan']);
@@ -45,7 +55,7 @@ assert(Q4Nhac.parsePlaces('tất cả').length>=19,'all places include song maps
 let hurts=0;const _hurt=hurt;hurt=function(n){const c=party[active],hp=c.hp;_hurt(n);if(c.hp<hp)hurts++};
 const keyOff=()=>{for(const k of ['w','a','s','d'])keys[k]=false};
 const report=[];
-for(let i=0;i<9;i++){const s=SONGS[i];assert(Q4B.isOpen(i),'song '+i+' open');if(i<8)assert(!Q4B.isOpen(i+1),'next locked');
+for(let i=0;i<9;i++){const s=SONGS[i];assert(Q4B.isOpen(i),'song '+i+' open');
  const c=Q4B.contract(i);ldContract=c;ldAccepted=false;ldRewarded=false;chosen=i%3;ldGearChoice='medkit';ldBrief(c);ldDeploy();
  assert.equal(mode,'play');assert.equal(Q4.plan.length,3,'3 stages');assert(Q4.plan.every((p,k)=>p.song===i&&p.theme==='bai_'+s.id+'_'+k),'song themes');assert(Q4.plan[2].boss&&!Q4.plan[0].boss);
  assert.equal(Q4.zone,s.zone===1?0:s.zone,'start zone');assert.equal(Q4_THEMES[Q4.spec.theme].name,s.maps[0]);
@@ -97,5 +107,5 @@ localStorage.setItem('qt444-bai-v1','{hỏng');Q4B.reload();assert.equal(Object.
 localStorage.setItem('qt444-bai-v1',JSON.stringify({clear:{vndna:{n:'3',g:'Z',score:-5},nope:{n:1},tet:'x'}}));Q4B.reload();assert.deepStrictEqual(Object.keys(Q4B.state.clear),['vndna']);assert.equal(Q4B.state.clear.vndna.g,'D');assert.equal(Q4B.state.clear.vndna.n,3);
 const main=JSON.parse(localStorage.getItem('qt444-living-v1'));assert(main&&typeof main.completed==='number'&&!('bai' in main),'main save untouched');
 console.log(report.join('\\n'));
-console.log('PASS bai444: 9 songs -> 9 maps (3 stages, own theme, hazard, music slot) -> 9 bosses (all moves + phase 2), unlock chain, first-clear bonus, file-name matching, save tolerance');
+console.log('PASS bai444: 9 songs -> 9 maps (3 stages, own theme, hazard, music slot) -> 9 bosses (all moves + phase 2), rare rank-based pool (no chain), first-clear bonus, file-name matching, save tolerance');
 })()`,c);

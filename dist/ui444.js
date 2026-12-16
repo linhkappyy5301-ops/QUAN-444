@@ -34,10 +34,27 @@ function u4Cancel(){U4.path=null;U4.pathCB=null;U4.pathGoal=null}
 function u4Nearest(list){let best=null,bd=1e9;for(let o of list){let d=dist(o,player);if(d<bd){bd=d;best=o}}return best}
 function u4ObjTarget(label){if(!player)return null;
  if(label==='Thu tinh thể')return u4Nearest(crystals.filter(c=>!c.got));if(label==='Quét tiêu bản')return u4Nearest(specimens.filter(s=>!s.got));
- if(label==='Hạ dị thể')return u4Nearest(enemies.filter(e=>!e.dead));if(label==='Hạ Mồm Cống')return boss&&!boss.dead?boss:null;return null}
+ if(label==='Hạ dị thể')return u4Nearest(enemies.filter(e=>!e.dead));if(label.startsWith('Hạ '))return boss&&!boss.dead?boss:null;return null}
 function u4Objectives(){return typeof ldObjective==='function'&&ldContract?ldObjective(ldContract,true):[]}
-function u4NavTarget(){let objs=u4Objectives();if(U4.pin!==null){let o=objs[U4.pin];if(o&&o.have<o.need){let t=u4ObjTarget(o.label);if(t)return {t,label:o.label}}U4.pin=null}
- for(let o of objs)if(o.have<o.need){let t=u4ObjTarget(o.label);if(t)return {t,label:o.label}}return {t:EXIT,label:'Cổng thoát'}}
+function u4NavTarget(){
+ const room=typeof Q4!=='undefined'&&ldAccepted?Q4.spec:null;
+ // A contract can meet its overall kill quota while a later wave still locks the gate.
+ if(room&&q4StageClear()&&!q4Final()){U4.pin=null;return {t:EXIT,label:'Cửa ải',goal:'Tới cửa ải '+(Q4.idx+2)}}
+ const objs=u4Objectives(),pick=o=>{if(!o||o.have>=o.need)return null;const t=u4ObjTarget(o.label);return t?{t,label:o.label,goal:o.label+' '+Math.min(o.have,o.need)+'/'+o.need}:null};
+ if(U4.pin!==null){const n=pick(objs[U4.pin]);if(n)return n;U4.pin=null}
+ for(const o of objs){const n=pick(o);if(n)return n}
+ if(room&&!q4StageClear()){
+  const mob=u4Nearest(enemies.filter(e=>!e.dead));
+  const remain=enemies.filter(e=>!e.dead).length+Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0);
+  if(mob)return {t:mob,label:'Hạ dị thể',goal:'Dị thể còn lại: '+remain};
+  if(room.boss&&boss&&!boss.dead)return {t:boss,label:'Hạ '+(boss.name||'Mồm Cống'),goal:'Hạ '+(boss.name||'Mồm Cống')};
+  if(remain)return {t:null,label:'Đợt dị thể',goal:'Chờ đợt dị thể'};
+  if(found<room.needC)return {t:u4ObjTarget('Thu tinh thể'),label:'Thu tinh thể',goal:'Thu tinh thể '+found+'/'+room.needC};
+  if(archive.length<room.needS)return {t:u4ObjTarget('Quét tiêu bản'),label:'Quét tiêu bản',goal:'Quét tiêu bản '+archive.length+'/'+room.needS};
+  return {t:null,label:'Cửa ải',goal:'Cửa ải chưa mở'};
+ }
+ return {t:EXIT,label:'Cổng thoát',goal:'Tới cổng thoát'};
+}
 
 // ---------- skill info (live numbers) ----------
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
@@ -110,7 +127,7 @@ function u4Bind(){
  for(let n of ['pointerup','pointercancel','pointerleave'])rb.addEventListener(n,()=>{clearTimeout(rt);rb.classList.remove('arming')});
  // quest tracker: tap toggles, swipe down/up, long-press auto-walk
  let q=u4$('u4quest'),pill=q.querySelector('.u4pill'),qs=null;
- pill.addEventListener('pointerdown',e=>{e.preventDefault();qs={y:e.clientY,t:Date.now(),long:false};qs.timer=setTimeout(()=>{qs.long=true;let n=u4NavTarget();if(n&&mode==='play'&&u4Go(n.t))toast('TỰ ĐI TỚI · '+n.label.toUpperCase())},500)});
+ pill.addEventListener('pointerdown',e=>{e.preventDefault();qs={y:e.clientY,t:Date.now(),long:false};qs.timer=setTimeout(()=>{qs.long=true;let n=u4NavTarget();if(n&&n.t&&mode==='play'&&u4Go(n.t))toast('TỰ ĐI TỚI · '+n.label.toUpperCase())},500)});
  pill.addEventListener('pointerup',e=>{if(!qs)return;clearTimeout(qs.timer);let dy=e.clientY-qs.y;if(!qs.long){if(dy>18)u4Expand(true);else if(dy<-18)u4Expand(false);else u4Expand(!U4.expanded)}qs=null});
  pill.addEventListener('pointercancel',()=>{if(qs)clearTimeout(qs.timer);qs=null});
  let ms=null;u4$('u4more').addEventListener('pointerdown',e=>{ms=e.clientY;U4.expandAt=Date.now()});u4$('u4more').addEventListener('pointerup',e=>{if(ms!==null&&e.clientY-ms<-25)u4Expand(false);ms=null});
@@ -192,12 +209,12 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  supports().forEach((i,k)=>{let b=u4$('u4sup'+k);if(!b)return;let im=b.querySelector('img'),s='assets/'+portraitOf(i)+'.png';if(im.getAttribute('src')!==s)im.setAttribute('src',s);b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i});
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
- u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HẠNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
+ u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
  u4RenderQuest(false)}
-function u4RenderQuest(full){let n=u4NavTarget(),g=typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát';u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
- if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}
+function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
+ if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}else{u4$('u4arrow').style.transform='';u4$('u4dist').textContent='—'}
  if(!U4.expanded&&!full)return;let objs=u4Objectives();
- u4$('u4list').innerHTML='<div class="u4sec">CHÍNH'+(ldContract?' · HẠNG '+ldContract.rank:'')+'</div>'+objs.map((o,i)=>'<div class="u4row'+(o.have>=o.need?' done':'')+(U4.pin===i?' pinned':'')+'"><span>'+(o.have>=o.need?'✓':U4.pin===i?'◉':'○')+' '+o.label+'</span><b>'+Math.min(o.have,o.need)+'/'+o.need+'</b>'+(o.have<o.need?'<button data-pin="'+i+'" aria-label="Ghim mục tiêu">⌖</button>':'')+'</div>').join('')+
+ u4$('u4list').innerHTML='<div class="u4sec">CHÍNH'+(ldContract?' · HỢP ĐỒNG '+ldContract.rank:'')+'</div>'+objs.map((o,i)=>'<div class="u4row'+(o.have>=o.need?' done':'')+(U4.pin===i?' pinned':'')+'"><span>'+(o.have>=o.need?'✓':U4.pin===i?'◉':'○')+' '+o.label+'</span><b>'+Math.min(o.have,o.need)+'/'+o.need+'</b>'+(o.have<o.need?'<button data-pin="'+i+'" aria-label="Ghim mục tiêu">⌖</button>':'')+'</div>').join('')+
   '<div class="u4row'+(ldContract&&ldReady()?'':' wait')+'"><span>'+(ldContract&&ldReady()?'◉':'○')+' Về cổng thoát</span><b>'+(ldContract&&ldReady()?'MỞ':'KHÓA')+'</b></div>'+
   (ldContract?'<div class="u4sec">PHỤ</div><div class="u4row opt"><span>'+ldOptional(ldContract,true)+'</span></div>':'');
  u4$('u4res').innerHTML='<span class="r">◆ '+blood+'</span><span class="g">◆ '+iron+'</span><span>▤ '+archive.length+'</span>'}

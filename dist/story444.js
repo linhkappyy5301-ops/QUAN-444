@@ -30,7 +30,8 @@ const flag=n=>!!S.flags[n];
 const nights=()=>Math.max(0,(LD.completed||0)-(S.base||0));
 const pop=()=>POP0-Math.max(0,S.lost-S.returned);
 const goodNeed=()=>Math.max(1,Math.min(GOOD,S.lost||GOOD));
-const isGood=()=>S.path==='nho'&&S.returned>=goodNeed();
+// Keep the earned ending eligible even if the final contract itself discovers more lost memories.
+const isGood=()=>S.path==='nho'&&(!!S.flags.finalgood||S.endings.includes('den')||S.returned>=goodNeed());
 
 // ---------- Người nói ----------
 const WHO={
@@ -269,7 +270,7 @@ const FX={
   set(el,arg){if(arg!==2)return;const b=el.querySelector('.a5clock b');later(()=>{if(b){b.textContent='04:45';b.parentNode.classList.add('tick');T.clockH='04:45';T.clock=0;blip(1320,.5,'sine',.04)}},900)}},
  names:{make(el){const all=[...NAMES,...MEMS.map(m=>m[0])];let cols='';for(let c=0;c<4;c++){let s='';for(let i=0;i<30;i++)s+='<span>'+ESC(all[(i*7+c*11)%all.length])+'</span>';cols+='<div class="col" style="--d:'+(c*-6)+'s">'+s+s+'</div>'}el.innerHTML='<div class="a5names">'+cols+'</div>'}},
  static:{make(){T.E.root.classList.add('a5static');later(()=>T.E.root.classList.remove('a5static'),650);blip(80,.35,'sawtooth',.03)}},
- credits:{make(el){el.innerHTML='<div class="a5credits"><div class="in"><b>QUẬN 444 · ÂM BẢN</b><span>Thế giới &amp; nhân vật</span><em>QUÁI! lêDUY</em><span>Đội thám hiểm</span><em>Lê Duy · Khứa Dũng · Phương Linh</em><span>Nhạc</span><em>Quái! Lê Duy · thả bài vào "Nhạc của tôi"</em><span>Cốt truyện (bản nháp) &amp; lập trình</span><em>Bản Alpha 5.0 · hoàn thiện cùng Claude, tiếp nối bản ChatGPT</em><b class="last">Cảm ơn bạn đã nhớ.</b></div></div>'}}
+ credits:{make(el){el.innerHTML='<div class="a5credits"><div class="in"><b>QUẬN 444 · ÂM BẢN</b><span>Thế giới &amp; nhân vật</span><em>QUÁI! lêDUY</em><span>Đội thám hiểm</span><em>Lê Duy · Khứa Dũng · Phương Linh</em><span>Nhạc</span><em>QUÁI! Lê Duy (catalog chính thức)</em><span>Cốt truyện (bản nháp) &amp; lập trình</span><em>Bản Alpha 5.0 · hoàn thiện cùng Claude, tiếp nối bản ChatGPT</em><b class="last">Cảm ơn bạn đã nhớ.</b></div></div>'}}
 };
 function drawPhotos(now){for(const p of T.photos){const g=p.g,W=p.cv.width,H=p.cv.height;
  if(now>p.next){p.show=p.show?0:1;p.next=now+(p.show?110+Math.random()*260:500+Math.random()*1300)}
@@ -355,14 +356,14 @@ const _board=ldBoard;
 ldBoard=function(reroll=true,filter=null){if(T.tape)return;const d=due();if(d>0)return play(d,()=>ldBoard(reroll,filter));_board.call(this,reroll,filter);decorateBoard()};
 
 // ---------- Hợp đồng cốt truyện: đêm đầu tiên + băng cuối ----------
-function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'A',ri:5,zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy nghe tiếng lạ ở đầu hẻm. Đi một vòng cho quen tay chân: hạ vài dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
+function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy nghe tiếng lạ ở đầu hẻm. Đi một vòng cho quen tay chân: hạ vài dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
 function finale(){return {id:'A5-FIN-'+Date.now(),rank:'S',ri:6,zone:1,cat:'Săn boss',npc:'minh',desc:'Hạ Người Giữ Tên lần cuối dưới cống B3 và mang cuộn băng về. Người quyết định nộp hay giữ… là bạn.',c:4,s:2,k:8,boss:true,title:'BĂNG CUỐI · 04:44',theme:null,rare:false,condition:'Sóng nhiễu',recommend:0,xp:300,coins:250,optS:3,optK:9,bonus:60,a5:'fin'}}
 const _roll=ldRoll;
 ldRoll=function(filter=null){const offers=_roll.call(this,filter)||ldOffers;let sp=null;
  if((LD.completed||0)===0&&!flag('tut'))sp=tutorial();else if(flag('cuoi')&&!S.endings.includes('den'))sp=finale();
  if(sp&&offers&&offers.length){offers[0]=sp;ldOffers=offers}return offers};
 function decorateBoard(){try{const d=$('dialog');if(!d)return;
- (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(!b||!c.a5)return;b.classList.add(c.a5==='fin'?'a5fin':'a5tut');b.insertAdjacentHTML('afterbegin','<span class="a5ribbon">'+(c.a5==='fin'?'◉ BĂNG CUỐI':'NÊN CHỌN ĐẦU TIÊN')+'</span>')});
+ (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(!b||(c.a5!=='tut'&&c.a5!=='fin'))return;b.classList.add(c.a5==='fin'?'a5fin':'a5tut');b.insertAdjacentHTML('afterbegin','<span class="a5ribbon">'+(c.a5==='fin'?'◉ BĂNG CUỐI':'NÊN CHỌN ĐẦU TIÊN')+'</span>')});
  const tag=d.querySelector('.dialogtag');if(tag&&flag('ban'))tag.innerHTML='<span class="a5g" data-b="BAN GIẢI TỎA · QUẬN 444"><span>BAN ĐIỀU PHỐI · QUẬN 444</span></span>';
  if(flag('vang'))d.querySelectorAll('.ldRewards span:first-child').forEach(s=>{s.innerHTML=s.innerHTML.replace(/ XU\b/,' <span class="a5g" data-b="VÀNG MÃ"><span>XU</span></span>')});
 }catch(e){}}
@@ -377,12 +378,12 @@ ldBrief=function(c){_brief.apply(this,arguments);try{const d=$('dialog'),h=d&&(d
 
 // ---------- Kết quả hợp đồng: dân số, boss, băng mới ----------
 const _done=ldComplete;
-ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found==='number'?found:0,sec=typeof ldSecret==='number'?ldSecret:0,bossDead=!!(typeof boss!=='undefined'&&boss&&boss.dead);
+ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found==='number'?found:0,sec=typeof ldSecret==='number'?ldSecret:0,bossDead=!!(typeof boss!=='undefined'&&boss&&boss.dead),finalGood=c?.a5==='fin'&&isGood();
  _done.apply(this,arguments);
  if((LD.completed||0)<=n0)return;
  const lostNow=Math.max(0,f+sec);S.lost+=lostNow;if(bossDead)S.boss++;
  if(c&&c.a5==='tut')S.flags.tut=1;
- if(c&&c.a5==='fin'){S.flags.finale=1;S.seen=S.seen.filter(x=>x!==7)}
+ if(c&&c.a5==='fin'){S.flags.finale=1;if(finalGood)S.flags.finalgood=1;S.seen=S.seen.filter(x=>x!==7)}
  save();
  try{const dlg=$('dialog'),h=dlg&&dlg.querySelector('h2');if(!h)return;let html='';
   if(flag('dem'))html+='<div class="a5popline">BẢN ĐIỂM DANH · còn <b>'+fmt(pop())+'</b> tên'+(lostNow?' <i>(−'+lostNow+' đêm nay)</i>':'')+'</div>';
@@ -411,7 +412,7 @@ function give(k){k=Math.min(k,LD.crystals||0,Math.max(0,S.lost-S.returned));if(k
 function decorateMenu(){try{
  const p=$('menuProfile');if(p&&flag('dem')&&!/TÊN$/.test(p.textContent))p.textContent+=' · '+fmt(pop())+' TÊN';
  const tag=document.querySelector('.ldMenuHero p');if(tag)tag.textContent=S.endings.includes('den')?'Một quận không có trên bản đồ. Nhưng có trong trí nhớ.':S.endings.includes('trang')?'Một quận đã bị xóa khỏi bản đồ Sài Gòn.':'Một quận không có trên bản đồ Sài Gòn.';
- const f=document.querySelector('.ldTitleFooter>div');if(f)f.innerHTML='<span>ALPHA 5.1</span> <b>ÂM BẢN · ĐĨA 444</b>';
+ const f=document.querySelector('.ldTitleFooter>div');if(f)f.innerHTML='<span>ALPHA 5.3</span> <b>ÂM BẢN · SỔ LỆNH F–S</b>';
 }catch(e){}}
 const _menu=ldBuildMenu;ldBuildMenu=function(){_menu.apply(this,arguments);decorateMenu()};
 decorateMenu();

@@ -58,3 +58,12 @@ This is a standalone static browser game in native HTML/CSS/JS and Canvas 2D, wi
 
 ## Working rules
 Ask for user decisions when changing approved art, main characters, canon, dependency/platform or monetization. If adding mechanics, use original art/code and maintain mobile controls, save compatibility and Vietnamese diacritics. Report files changed and tests and distinguish implementation vs proposals. Never claim a new build is deployed unless verified. The ChatGPT Sites URL is separate from your portable copy; you cannot publish to it without authorized access. Do not overwrite the user's working live site. Never include credentials, API keys or unrelated private inputs.
+
+## Alpha 5.3 decisions (Duy, 17 Dec 2026 handoff; supersede conflicting lines above)
+- Contracts are F–S again (7 ranks) with mixed-rank random boards; explorer rank (`ldRank()`, XP) and contract rank (`c.rank`/`c.ri`) are separate. `dist/hopdong444.js` (after q444-frontier) owns ldMake/ldRoll/ldBoard/ldBrief/ldDifficulty; A=.88 and S=1.28 difficulty unchanged. Numbers in its `H` table are proposals awaiting Duy.
+- ĐĨA 444: no sequential unlock, no "VNDNA after first night". The 9 songs are a rare special-mission pool that appears on the board from explorer rank D with rising chance (bai444.js `SPECIAL`, proposal). `?bai=all` = test mode.
+- Music: only QUÁI! Lê Duy's official files via `dist/nhac/danh-sach.txt`. "Nhạc của tôi" UI and key N removed. Song maps without a file stay silent ("chờ audio của chủ dự án"); `?nhactam=1` = dev placeholder. Never rip Spotify/YouTube.
+- Menu shows a slow monster gallery instead of the trio (alpha53.js; key art via `assets/menu/dithe.json`). Character select unchanged. New card art/frames via `assets/the/danh-sach.json`; card rules/stats unchanged.
+- Runtime sprite standard (verified): horizontal strip, 192×227 per frame, feet on bottom edge, centre x≈96 (see juice444.js).
+- Script order: … q444-frontier → hopdong444 → music444 → nhac444 → bai444 → juice444 → kyuc444 → story444 → alpha53. CSS ends with alpha53.css. Tests: 8 suites incl. tests/hopdong444.cjs. Details: docs/ALPHA-5.3-SO-LENH-F-S.md.
+
