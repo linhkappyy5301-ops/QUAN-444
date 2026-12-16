@@ -30,6 +30,7 @@ This is a standalone static browser game in native HTML/CSS/JS and Canvas 2D, wi
 - `dist/game.js`: base game/char definitions, legacy side-view implementation still present but later runtime overrides it, HUD, sprites, sound, input and menu.
 - `dist/contracts25.js`: effective v4 A/S generation/UI, brief, deployment, captions, difficulty and new NPC data. Loads after living.js and game.js.
 - `dist/district25.js`: effective v4 world generation/rendering, movement, collision, combat, geometry, objectives, NPC/rival support and touch joystick. Loads last and starts main loop. Do not accidentally re-enable legacy functions or change script order.
+- `dist/music444.js`: (audio pass) context-aware multi-genre music: keeps the two original MP3 beats and adds original procedural Web Audio tracks for HQ, street, B3, combat, boss, card duel and win/lose stingers; key N cycles tracks. Loads after district25.js and only wraps audio/screen functions. See docs/AUDIO.md.
 - `dist/style.css`, `dist/living.css`, `dist/district25.css`: base → living district → v4 visual overrides.
 - `dist/assets`: all exact production images, music, original game sprites/portraits and fonts. No remote downloads necessary. `art-reference`: OPTIONAL visual references, not runtime dependencies. No user raw private reference video/photo included.
 - `tests/smoke.cjs`: lightweight VM smoke test of actual source, objective reachability, 400 contract generations, movement, attack/support, draw execution, reward and persistent save. Not a full browser/mobile simulation.
