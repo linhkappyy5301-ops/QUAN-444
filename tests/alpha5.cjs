@@ -60,8 +60,9 @@ const saved=JSON.parse(localStorage.getItem('qt444-living-v1'));assert.equal(sav
 offers=board();assert.equal(offers[0].a5,'fin','final contract on board');assert(offers[0].boss&&offers[0].zone===1);
 runContract(offers[0]);assert.equal(Q4S.due(),7);assert(!Q4S.isGood());ldHQ();assert.equal(Q4S.ui.playing(),7);watchTape();assert(S().endings.includes('trang'));assert(!S().flags.finale);
 // ---------- trả đủ ký ức, đánh lại -> KẾT ĐEN ----------
-LD.crystals=200;Q4S.returnMem(Q4S.goodNeed());assert(Q4S.isGood(),'good ending ready');
-offers=board();assert.equal(offers[0].a5,'fin');runContract(offers[0]);assert.equal(Q4S.due(),7,'final tape replays');ldHQ();watchTape();assert(S().endings.includes('den'));
+// Force the edge case: every previously lost memory returned, fewer than the cap.
+S().lost=20;LD.crystals=200;Q4S.returnMem(Q4S.goodNeed());assert(Q4S.isGood(),'good ending ready');
+offers=board();assert.equal(offers[0].a5,'fin');runContract(offers[0]);assert.equal(Q4S.due(),7,'final tape replays');assert(S().lost>20&&Q4S.isGood(),'final mission cannot move an already-earned ending goal');ldHQ();watchTape();assert(S().endings.includes('den'));
 offers=board();assert(!offers.some(o=>o.a5),'no story contract after good ending');
 assert(Q4S.pop()<=4444&&Q4S.pop()>4444-S().lost,'population '+Q4S.pop());
 console.log('Endings: '+S().endings.join(' + ')+'; returned '+S().returned+'/'+S().lost);
@@ -95,12 +96,20 @@ const before={x:a.x,y:a.y};mode='pause';Q4J.separateCrowd(.05);assert.equal(dist
 enemies=[mob()];const m=enemies[0];m.x=player.x;m.y=player.y;
 for(const i of [0,1,2]){active=i;party[i].energy=100;atkCD=0;attack();assert.equal(j.focus,m,'focus uses nearest target for character '+i);assert(j.focusT>0);draw(4)}
 m.dead=true;update(.05);assert.equal(j.focus,null,'dead target clears');
+// ---------- quest arrow: do not direct to a locked gate after the nominal quota ----------
+found=Math.max(ldContract.c,Q4.spec.needC);while(archive.length<Math.max(ldContract.s,Q4.spec.needS))archive.push({name:'TEST'});
+kills=ldContract.k;Q4.spawns=[];Q4.waves=[];enemies=[mob()];U4.pin=null;
+assert.equal(u4NavTarget().t,enemies[0],'still points to required last enemy');
+assert(u4NavTarget().goal.includes('còn lại'),'explicit remaining wave');
+enemies=[];Q4.spawns=[{x:spot.x,y:spot.y}];assert.equal(u4NavTarget().t,null,'do not point to exit while waiting for wave');
+Q4.spawns=[];Q4.waves=[];assert.equal(u4NavTarget().t,EXIT,'guide to gate only after room clear');
+if(!q4Final())assert.equal(u4NavTarget().label,'Cửa ải');else assert.equal(u4NavTarget().label,'Cổng thoát');
 // ---------- save giữ cấu trúc, đọc lại được ----------
 const saveKeys=Object.keys(JSON.parse(localStorage.getItem('qt444-living-v1'))).sort();assert.deepStrictEqual(saveKeys,Object.keys(LD_DEFAULT()).sort(),'save schema unchanged');
 const back=ldRead(JSON.parse(localStorage.getItem('qt444-living-v1')));assert.equal(back.completed,LD.completed);
 const st=JSON.parse(localStorage.getItem('qt444-story-v1'));assert(st.seen.length===8&&st.endings.length===2);
 draw(5);
-console.log('PASS alpha5: tutorial, 8 tapes + choices, population, return memories, both endings, perks, grade, death/retry, crowd separation, target focus, save schema');
+console.log('PASS alpha5: tutorial, 8 tapes + choices, population, return memories, both endings, perks, grade, death/retry, crowd separation, target focus, locked-gate guidance, stable ending eligibility, save schema');
 })()`,c);
 // ---------- save cũ / save hỏng không làm sập ----------
 for(const raw of ['{"seen":"x","flags":5,"lost":-3,"base":"a"}','not json','{"seen":[0,1,99,1.5],"path":"evil","endings":["den","x"],"lost":12.7}']){

@@ -30,7 +30,8 @@ const flag=n=>!!S.flags[n];
 const nights=()=>Math.max(0,(LD.completed||0)-(S.base||0));
 const pop=()=>POP0-Math.max(0,S.lost-S.returned);
 const goodNeed=()=>Math.max(1,Math.min(GOOD,S.lost||GOOD));
-const isGood=()=>S.path==='nho'&&S.returned>=goodNeed();
+// Keep the earned ending eligible even if the final contract itself discovers more lost memories.
+const isGood=()=>S.path==='nho'&&(!!S.flags.finalgood||S.endings.includes('den')||S.returned>=goodNeed());
 
 // ---------- Người nói ----------
 const WHO={
@@ -377,12 +378,12 @@ ldBrief=function(c){_brief.apply(this,arguments);try{const d=$('dialog'),h=d&&(d
 
 // ---------- Kết quả hợp đồng: dân số, boss, băng mới ----------
 const _done=ldComplete;
-ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found==='number'?found:0,sec=typeof ldSecret==='number'?ldSecret:0,bossDead=!!(typeof boss!=='undefined'&&boss&&boss.dead);
+ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found==='number'?found:0,sec=typeof ldSecret==='number'?ldSecret:0,bossDead=!!(typeof boss!=='undefined'&&boss&&boss.dead),finalGood=c?.a5==='fin'&&isGood();
  _done.apply(this,arguments);
  if((LD.completed||0)<=n0)return;
  const lostNow=Math.max(0,f+sec);S.lost+=lostNow;if(bossDead)S.boss++;
  if(c&&c.a5==='tut')S.flags.tut=1;
- if(c&&c.a5==='fin'){S.flags.finale=1;S.seen=S.seen.filter(x=>x!==7)}
+ if(c&&c.a5==='fin'){S.flags.finale=1;if(finalGood)S.flags.finalgood=1;S.seen=S.seen.filter(x=>x!==7)}
  save();
  try{const dlg=$('dialog'),h=dlg&&dlg.querySelector('h2');if(!h)return;let html='';
   if(flag('dem'))html+='<div class="a5popline">BẢN ĐIỂM DANH · còn <b>'+fmt(pop())+'</b> tên'+(lostNow?' <i>(−'+lostNow+' đêm nay)</i>':'')+'</div>';
