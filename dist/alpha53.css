@@ -36,6 +36,5 @@
 .q4card.q4v2{position:relative;isolation:isolate}
 .q4newart{position:relative;overflow:hidden;aspect-ratio:3/4;background:#101113}
 .q4newart img{display:block;width:100%;height:100%;object-fit:cover}
-.q4card.q4khung:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--khung) center/100% 100% no-repeat}
-.q4card.q4khung .q4cardBody,.q4card.q4khung .q4cardTop{position:relative;z-index:4}
+.q4card.q4khung .q4newart:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--khung) center/100% 100% no-repeat}
 @media (max-width:560px){.hdFilters{flex-wrap:nowrap;gap:3px}.hdFilters button{flex:1 1 0;min-width:0;padding:4px 1px;font-size:12px}.hdFilters button:before,.hdFilters button:after{display:none}}
