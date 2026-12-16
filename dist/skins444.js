@@ -44,33 +44,69 @@ function actor(o,pose,q,g,moving,alpha,lead){
  const bob=still||move!=='run'?0:Math.pow(Math.cos(g.cycle*Math.PI*2),2)*2;
  return ink(ctx,selected,quai,k,q[0],q[1]-bob,quai?84:75,o.face||1,alpha);
 }
-const api={names,get current(){return selected},set,frame,ink,actor,ready,warm};
+const LIN=globalThis.Q444_LINH_SKIN_DATA,linKey='q444-skin-linh-v1',linNames={
+ original:['Nguyên bản','Trang phục Xuân Về','#bd9962'],
+ 'linh-bang':['Băng','Cung tím → giáp băng, cánh pha lê','#9fe8ff'],
+ 'linh-hoa':['Hỏa','Ruby → áo choàng lửa, giáp đỏ','#ff7145'],
+ 'linh-hoang':['Hoàng','Topaz → giáp vàng, tinh thể hoàng kim','#e6b24d'],
+ 'linh-loi':['Lôi','Cung lam → giáp sét, cánh điện','#63ceff']
+};
+let selectedL='original';try{const id=localStorage.getItem(linKey);if(Object.hasOwn(linNames,id))selectedL=id}catch{}
+function linForm(id){
+ if(!LIN[id])return null;
+ if(!atlases.has(id)){const im=new Image();im.decoding='async';im.src='assets/skins/'+id+'.webp';atlases.set(id,im)}
+ return atlases.get(id)
+}
+function setLinh(id){if(!Object.hasOwn(linNames,id))return false;selectedL=id;linForm(id);try{localStorage.setItem(linKey,id)}catch{}return true}
+linForm(selectedL);
+function linFrame(move,cycle){return move==='attack'?3:move==='jump'?1:move==='run'?1+Math.floor(((cycle%1+1)%1)*2):0}
+function linInk(context,id,elf,k,x,y,h,face=1,alpha=1,maxW=Infinity){
+ const im=linForm(id);if(!ready(im))return false;
+ const cells=LIN[id][elf?'elf':'human'],r=cells[k]||cells[0],scale=Math.min(h/cells[0][3],maxW/r[2]);
+ const w=r[2]*scale,v=r[3]*scale,anchor=k===3?.43:.52;
+ context.save();context.translate(x,y);context.scale(face,1);context.globalAlpha=alpha;
+ context.drawImage(im,...r,-w*anchor,-v,w,v);context.restore();return true
+}
+function actorLinh(o,pose,q,g,moving,alpha,lead,h){
+ if(selectedL==='original'||!['linh-new','linh-evo'].includes(pose))return false;
+ const elf=pose==='linh-evo',move=(lead&&o.attack>0)||(!lead&&elf)?'attack':g.air?'jump':moving?'run':'idle';
+ const bob=globalThis.Q4J?.state?.reduce||move!=='run'?0:Math.pow(Math.cos(g.cycle*Math.PI*2),2)*2;
+ return linInk(ctx,selectedL,elf,linFrame(move,g.cycle),q[0],q[1]-bob,h,o.face||1,alpha)
+}
+const api={linNames,get currentLinh(){return selectedL},setLinh,linFrame,linInk,actorLinh,names,get current(){return selected},set,frame,ink,actor,ready,warm};
 globalThis.Q444Skins=api;
 
 // UI is optional in headless game tests. No changes to the native save slot.
 if(typeof MutationObserver==='undefined'||!document.body)return;
 const sheet=document.createElement('dialog');sheet.id='skin444';sheet.setAttribute('aria-labelledby','skinHeading444');
 sheet.innerHTML='<header><div><small>TRỤ SỞ XUÂN VỀ</small><h2 id="skinHeading444">SKIN · QUÁI! LÊ DUY</h2></div><button type="button" id="skinExit444" aria-label="Đóng">×</button></header>'+
- '<div class="skinChoices444">'+ids.map(id=>'<button type="button" data-skin="'+id+'" aria-pressed="false" style="--tone:'+names[id][2]+'"><i></i>'+names[id][0]+'</button>').join('')+'</div>'+
- '<div class="skinScene444"><div><b>DẠNG NGƯỜI</b><canvas id="skinHuman444" width="260" height="250" aria-label="Xem trước dạng người"></canvas></div><span aria-hidden="true">⟶</span><div><b>DẠNG QUÁI</b><canvas id="skinQuai444" width="260" height="250" aria-label="Xem trước dạng Quái"></canvas></div></div>'+
+ '<nav class="skinWho444" aria-label="Nhân vật"><button type="button" data-who="duy">LÊ DUY</button><button type="button" data-who="linh">PHƯƠNG LINH</button></nav><div class="skinChoices444"></div>'+
+ '<div class="skinScene444"><div><b>DẠNG NGƯỜI</b><canvas id="skinHuman444" width="260" height="250" aria-label="Xem trước dạng người"></canvas></div><span aria-hidden="true">⟶</span><div><b id="skinEvo444">DẠNG QUÁI</b><canvas id="skinQuai444" width="260" height="250" aria-label="Xem trước dạng Quái"></canvas></div></div>'+
  '<nav class="skinMoves444" aria-label="Xem chuyển động">'+[['idle','ĐỨNG'],['run','CHẠY'],['attack','ĐÁNH'],['jump','NHẢY']].map(([m,l])=>'<button type="button" data-move="'+m+'" aria-pressed="false">'+l+'</button>').join('')+'</nav>'+
  '<footer><div><b id="skinName444"></b><small id="skinDetail444"></small><small>Trang phục · Không đổi sức mạnh</small></div><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
 document.body.append(sheet);
 const $s=id=>sheet.querySelector('#'+id);
 const cvs=[$s('skinHuman444'),$s('skinQuai444')];
-let preview=selected,move='idle',raf=0,started=0;
+let who='duy',preview=selected,move='idle',raf=0,started=0;
+const choices=()=>who==='linh'?linNames:names, equipped=()=>who==='linh'?selectedL:selected;
+function renderChoices(){sheet.querySelector('.skinChoices444').innerHTML=Object.entries(choices()).map(([id,n])=>'<button type="button" data-skin="'+id+'" aria-pressed="false" style="--tone:'+n[2]+'"><i></i>'+n[0]+'</button>').join('');sheet.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{preview=b.dataset.skin;update()});}
 const base={
  human:{idle:'human-idle',run:'human-run',attack:'human-attack',jump:'human-jump'},
  quai:{idle:'duy-idle',run:'duy-run',attack:'duy-attack',jump:'duy-jump'}
 };
 function update(){
+ sheet.querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===who)));
+ $s('skinHeading444').textContent=who==='linh'?'SKIN · PHƯƠNG LINH':'SKIN · QUÁI! LÊ DUY';
+ $s('skinEvo444').textContent=who==='linh'?'DẠNG ELF':'DẠNG QUÁI';
+ cvs[1].setAttribute('aria-label',who==='linh'?'Xem trước dạng Elf':'Xem trước dạng Quái');
+ sheet.querySelector('[data-move=attack]').textContent=who==='linh'?'BẮN':'ĐÁNH';
  sheet.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===preview)));
  sheet.querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===move)));
- $s('skinName444').textContent=names[preview][0];
- $s('skinDetail444').textContent=names[preview][1];
- $s('skinApply444').textContent=preview===selected?'ĐANG MẶC':'TRANG BỊ';
- $s('skinApply444').disabled=preview===selected;
- warm(preview);
+ $s('skinName444').textContent=choices()[preview][0];
+ $s('skinDetail444').textContent=choices()[preview][1];
+ $s('skinApply444').textContent=preview===equipped()?'ĐANG MẶC':'TRANG BỊ';
+ $s('skinApply444').disabled=preview===equipped();
+ if(who==='linh')linForm(preview);else warm(preview);
 }
 function animate(ms){
  if(!sheet.open)return;
@@ -81,35 +117,33 @@ function animate(ms){
   const y=230-(move==='jump'&&!globalThis.Q4J?.state?.reduce?Math.sin(Math.PI*(t%1))*22:0);
   const k=frame(quai,move,cycle,Math.floor(t)%3,t%1);
   if(preview!=='original'){
-   if(!ink(g,preview,quai,k,130,y,quai?204:182)) {g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';g.fillText('Đang tải…',130,130)}
+   if(!(who==='linh'?linInk(g,preview,quai,linFrame(move,cycle),quai?131:130,y,quai?184:168,1,1,215):ink(g,preview,quai,k,130,y,quai?204:182))) {g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';g.fillText('Đang tải…',130,130)}
   } else {
-   const im=assets[base[quai?'quai':'human'][move]];
-   if(ready(im)){let h=(quai?204:182)*(im.naturalHeight/(quai?668:514)),w=h*im.naturalWidth/im.naturalHeight;g.drawImage(im,130-w/2,y-h,w,h)}
+   const im=who==='linh'?(quai?assets['linh-evo']:move==='attack'?assets['linh-new']:atlases57[2].rest):assets[base[quai?'quai':'human'][move]];
+   if(ready(im)){let h=who==='linh'?Math.min(quai?184:168,215*im.naturalHeight/im.naturalWidth):(quai?204:182)*(im.naturalHeight/(quai?668:514)),w=h*im.naturalWidth/im.naturalHeight;g.drawImage(im,130-w/2,y-h,w,h)}
   }
  }
  raf=requestAnimationFrame(animate);
 }
 function refresh(){
- const id=selected;
- // Use the same selected idle frame for dialogue & squad, while the canon portrait is retained.
- if(id==='original'){
-   document.querySelectorAll('#talk57-0 img,#pick0 .heroArt img').forEach(im=>im.src='assets/human-idle.png');return;
- }
- const im=form(id,false);
- const apply=()=>{if(id!==selected||!ready(im))return;
-   const r=DATA[id].human[0],cut=document.createElement('canvas');cut.width=r[2];cut.height=r[3];
+ for(const [id,isLinh,selector,original] of [[selected,false,'#talk57-0 img,#pick0 .heroArt img','assets/human-idle.png'],[selectedL,true,'#talk57-2 img,#pick2 .heroArt img','assets/motion/linh-idle.webp']]){
+  if(id==='original'){document.querySelectorAll(selector).forEach(im=>{if(!im.src.endsWith(original))im.src=original});continue}
+  const im=isLinh?linForm(id):form(id,false);
+  const apply=()=>{if(id!==(isLinh?selectedL:selected)||!ready(im))return;
+   const r=(isLinh?LIN:DATA)[id].human[0],cut=document.createElement('canvas');cut.width=r[2];cut.height=r[3];
    cut.getContext('2d').drawImage(im,...r,0,0,r[2],r[3]);
    const url=cut.toDataURL('image/png');
-   document.querySelectorAll('#talk57-0 img,#pick0 .heroArt img').forEach(el=>{if(el.src!==url)el.src=url});
- };
- if(ready(im))apply();else im.addEventListener('load',apply,{once:true});
+   document.querySelectorAll(selector).forEach(el=>{if(el.src!==url)el.src=url});
+  };
+  if(ready(im))apply();else im.addEventListener('load',apply,{once:true});
+ }
 }
 api.refresh=refresh;
-api.open=()=>{if(sheet.open)return;preview=selected;move='idle';clearKeys();update();sheet.showModal();started=performance.now();raf=requestAnimationFrame(animate)};
-sheet.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{preview=b.dataset.skin;update()});
+api.open=()=>{if(sheet.open)return;preview=equipped();move='idle';clearKeys();renderChoices();update();sheet.showModal();started=performance.now();raf=requestAnimationFrame(animate)};
+sheet.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{who=b.dataset.who;preview=equipped();renderChoices();update()});
 sheet.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{move=b.dataset.move;started=performance.now();update()});
 $s('skinExit444').onclick=()=>sheet.close();
-$s('skinApply444').onclick=()=>{set(preview);update();refresh()};
+$s('skinApply444').onclick=()=>{if(who==='linh')setLinh(preview);else set(preview);update();refresh()};
 sheet.addEventListener('close',()=>{cancelAnimationFrame(raf);clearKeys()});
 document.addEventListener('keydown',e=>{if(sheet.open)e.stopImmediatePropagation()},true);
 })();

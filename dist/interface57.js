@@ -128,7 +128,7 @@
    }
    if(globalThis.Q444Skins?.open){
      const b=document.createElement('button');b.id='hqSkin';b.type='button';
-     b.innerHTML=ink('adjust')+'<b>SKIN</b><span>Trang phục Duy</span>';
+     b.innerHTML=ink('adjust')+'<b>SKIN</b><span>Trang phục đội</span>';
      b.onclick=()=>Q444Skins.open();stations.append(b);
      Q444Skins.refresh();
    }

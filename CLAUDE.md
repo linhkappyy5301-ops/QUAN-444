@@ -80,3 +80,6 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - `dist/khoi444.js` (loaded LAST, after saigon444): buildings as 3D blocks (`q4House`), per-place density table `DENS` (dense hẻm/chợ/Hẻm Khói, medium sân chung cư/kho, sparse bãi xe/kênh/bến, none B3; proposal). Adds solid `kind:'house'` blocks along the back wall (reachability checked), richer backdrop rows, and redraws the 8 large ChatGPT pack buildings as 3D blocks (`b.sgId`); small pack props stay images. `?khoi=anh` = old flat images.
 - Menu right panel = "CHUYỆN KỲ DỊ QUẬN 444" slides (alpha53.js `STORIES`, 8 DRAFT stories) + full-menu background `#mnBg`. ChatGPT images go in `assets/menu/chuyen/` via `assets/menu/chuyen.json` (by id). Missing-image list: docs/ALPHA-5.5-PHO-KHOI.md.
 - Script order ends … alpha53 → saigon444-data → saigon444 → khoi444. Tests: 10 suites incl. tests/khoi444.cjs.
+
+## Alpha 5.7.2
+- Phương Linh: bốn skin Người → Elf (Băng, Hỏa, Hoàng, Lôi) theo tạo hình được duyệt, không lấy khung giao diện ảnh tham chiếu. Tất cả chỉ là skin, không đổi luật hệ tinh thể. `Q444Skins.setLinh`, `Q444_LINH_SKIN_DATA`, `actorLinh` trong hệ thống skin hiện tại. Xem docs/ALPHA-5.7.2-LINH-SKINS.md.

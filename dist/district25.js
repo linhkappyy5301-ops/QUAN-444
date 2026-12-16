@@ -166,6 +166,7 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  if(landing)g.land=t;
  if(moving&&travel<40)g.cycle=(g.cycle+travel/[63,57,60][i])%1;
  if(i===0&&globalThis.Q444Skins?.actor(o,pose,q,g,moving,alpha,isPlayer))return;
+ if(i===2&&globalThis.Q444Skins?.actorLinh(o,pose,q,g,moving,alpha,isPlayer,h))return;
  const attack=isPlayer&&o.attack>0, running=moving&&!attack&&!g.air;
  const rest=normal&&!attack&&!running&&!g.air;
  const frame=running&&normal?base.run:rest?base.rest:null;

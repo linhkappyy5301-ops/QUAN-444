@@ -65,6 +65,30 @@ for(const [id,forms] of Object.entries(Q444_SKIN_DATA)){
  ctx.drawImage=drawImageBefore;delete Image.prototype.complete;
 }
 Q444Skins.set('original');
+// 5.7.2 Linh keeps her own selection and uses the appropriate form in the native renderer.
+assert.equal(Q444Skins.currentLinh,'original');
+assert(!Q444Skins.setLinh('invalid'));
+for(const [id,forms] of Object.entries(Q444_LINH_SKIN_DATA)){
+ assert(Q444Skins.setLinh(id));assert.equal(localStorage.getItem('q444-skin-linh-v1'),id);
+ assert.equal(Q444Skins.current,'original');
+ assert(fs.existsSync('dist/assets/skins/'+id+'.webp'));
+ for(const [form,rects] of Object.entries(forms)){
+  assert.equal(rects.length,4);
+  rects.forEach(([x,y,w,h],i)=>assert(w>0&&h>0&&x>=i*300&&x+w<=(i+1)*300&&y>=(form==='elf'?300:0)&&y+h<=(form==='elf'?600:300)));
+ }
+ const actor={x:0,y:0,face:-1,attack:0,ground:true},before=JSON.stringify(actor);
+ Image.prototype.complete=true;
+ const sources=[];ctx.drawImage=(im,x,y)=>sources.push([im.src,x,y]);
+ actor57(2,actor,0,[30,40],'linh-new',72,false,1,true);
+ actor57(2,actor,1,[30,40],'linh-evo',82,false,1,true);
+ assert.equal(JSON.stringify(actor),before);
+ assert.equal(sources[0][0],'assets/skins/'+id+'.webp');
+ assert.equal(sources[1][0],sources[0][0]);assert(sources[0][2]<300&&sources[1][2]>=300);
+ ctx.drawImage=drawImageBefore;delete Image.prototype.complete;
+}
+assert.notEqual(Q444Skins.linFrame('run',0),Q444Skins.linFrame('run',.5));
+assert.equal(Q444Skins.linFrame('attack',0),3);
+Q444Skins.setLinh('original');
 assert(!fs.readFileSync('dist/alpha53.js','utf8').includes('setInterval('),'no active gallery timer');
 
 
