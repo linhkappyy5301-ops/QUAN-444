@@ -75,13 +75,32 @@ ldContract=ldMake('A');ldAccepted=false;ldDeploy();assert.equal(Object.keys(Q4K.
 for(let i=0;i<300;i++){const r=Q4K.api.roll();assert(r.length>=2&&r.length<=3&&new Set(r).size===r.length,'perk roll');assert(r.every(p=>p.only==null||p.only===active))}
 // ---------- chết: TÍN HIỆU MẤT -> màn kết quả + thử lại ----------
 mode='play';party[active].hp=1;player.inv=0;player.dash=0;player.z=0;shield=0;hurt(999);assert.equal(mode,'dying');for(let i=0;i<90;i++)draw(i/60);assert.equal(mode,'end','death screen ends in result');
-const cc=ldContract;Q4J.retry(cc);assert.equal(mode,'play','retry redeploys');assert.equal(ldContract,cc);
+const cc=ldContract,j=Q4J.state;
+Object.assign(j,{score:1200,hits:5,rooms:3,maxCombo:4,clean:2,clock:8,duyStep:2,duyLast:7.9,focus:{dead:false},focusT:.3,hintQ:['evo']});
+Q4J.retry(cc);assert.equal(mode,'play','retry redeploys');assert.equal(ldContract,cc);
+assert.equal(j.rooms,1,'retry counts only its first room');
+for(const key of ['score','hits','maxCombo','clean','clock','duyStep','focusT'])assert.equal(j[key],0,'retry resets '+key);
+assert.equal(j.duyLast,-9);assert.equal(j.focus,null);assert.equal(j.hintQ.length,0);
+// ---------- combat clarity: ordinary crawlers spread, without moving specialists or player ----------
+const origin={...player},spot=freeNear(player.x+48,player.y+10);
+const mob=(extra={})=>({x:spot.x,y:spot.y,type:'crawler',hp:1000,max:1000,dead:false,stun:0,frozen:0,dir:1,...extra});
+const a=mob(),b=mob(),ice=mob({frozen:2}),warn=mob({qWarn:{}}),special=mob({qAI:'pounce'}),fly=mob({type:'fly'}),legacy=mob({ai:true});
+enemies=[a,b,ice,warn,special,fly,legacy];boss=null;
+for(let i=0;i<20;i++)Q4J.separateCrowd(.05);
+assert(dist(a,b)>8,'overlapping ordinary enemies separate');
+for(const e of [ice,warn,special,fly,legacy])assert.equal(dist(e,spot),0,'special/frozen/telegraph enemy does not drift');
+assert.equal(dist(player,origin),0,'crowd does not move player');
+for(const e of [a,b]){assert(clearAt(e.x,e.y,16),'separation respects walls');assert.equal(e.hp,1000)}
+const before={x:a.x,y:a.y};mode='pause';Q4J.separateCrowd(.05);assert.equal(dist(a,before),0);mode='play';
+enemies=[mob()];const m=enemies[0];m.x=player.x;m.y=player.y;
+for(const i of [0,1,2]){active=i;party[i].energy=100;atkCD=0;attack();assert.equal(j.focus,m,'focus uses nearest target for character '+i);assert(j.focusT>0);draw(4)}
+m.dead=true;update(.05);assert.equal(j.focus,null,'dead target clears');
 // ---------- save giữ cấu trúc, đọc lại được ----------
 const saveKeys=Object.keys(JSON.parse(localStorage.getItem('qt444-living-v1'))).sort();assert.deepStrictEqual(saveKeys,Object.keys(LD_DEFAULT()).sort(),'save schema unchanged');
 const back=ldRead(JSON.parse(localStorage.getItem('qt444-living-v1')));assert.equal(back.completed,LD.completed);
 const st=JSON.parse(localStorage.getItem('qt444-story-v1'));assert(st.seen.length===8&&st.endings.length===2);
 draw(5);
-console.log('PASS alpha5: tutorial, 8 tapes + choices, population, return memories, both endings, perks, grade, death/retry, save schema');
+console.log('PASS alpha5: tutorial, 8 tapes + choices, population, return memories, both endings, perks, grade, death/retry, crowd separation, target focus, save schema');
 })()`,c);
 // ---------- save cũ / save hỏng không làm sập ----------
 for(const raw of ['{"seen":"x","flags":5,"lost":-3,"base":"a"}','not json','{"seen":[0,1,99,1.5],"path":"evil","endings":["den","x"],"lost":12.7}']){

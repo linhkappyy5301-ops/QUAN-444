@@ -9,7 +9,7 @@
 (function(){
 const J={stop:0,slow:0,slowK:1,kick:0,clock:0,nums:[],decals:[],combo:0,comboT:0,maxCombo:0,score:0,hits:0,roomHits:0,roomT:0,rooms:0,
  clean:0,fast:0,fin:false,duyStep:0,duyLast:-9,crit:.1,dieT:0,dying:false,stamp:null,hintQ:[],hintEl:null,hintT:0,hintAt:0,beatT:0,lastContract:null,
- sheet:null,sheetOK:false,reduce:false,pickPitch:0,pickT:0};
+ sheet:null,sheetOK:false,reduce:false,pickPitch:0,pickT:0,focus:null,focusT:0};
 try{J.reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
 const rnd=Math.random;
 
@@ -73,6 +73,7 @@ hurt=function(n){const c=party[active],hp=c?.hp,sh=shield;_hurt(n);if(c&&c.hp<hp
 const _attack=attack;
 attack=function(){
  const c=party[active],can=mode==='play'&&atkCD<=0&&c&&c.energy>=5;
+ if(can){J.focus=targets(player,active===0?(over>0?110:86):500)[0]||null;J.focusT=J.focus ? .4 : 0}
  if(!can||active!==0)return _attack();
  const step=J.clock-J.duyLast<.66?(J.duyStep+1)%3:0;J.duyStep=step;J.duyLast=J.clock;
  const mult=[1,1.12,1.65][step];c.atk*=mult;J.fin=step===2;
@@ -83,8 +84,15 @@ attack=function(){
 };
 
 // ---------- Hạng & điểm ----------
-function resetRun(){Object.assign(J,{combo:0,comboT:0,maxCombo:0,score:0,hits:0,roomHits:0,roomT:0,rooms:0,clean:0,fast:0,decals:[],nums:[],stamp:null,dying:false,dieT:0,slow:0,stop:0})}
-if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{if(i===0||ldContract!==J.lastContract){if(ldContract!==J.lastContract){J.lastContract=ldContract;resetRun()}}J.rooms++;J.roomHits=0;J.roomT=0;J.decals=[]});
+function resetRun(){
+ Object.assign(J,{combo:0,comboT:0,maxCombo:0,score:0,hits:0,roomHits:0,roomT:0,rooms:0,clean:0,fast:0,decals:[],nums:[],stamp:null,dying:false,dieT:0,slow:0,slowK:1,stop:0,kick:0,clock:0,duyStep:0,duyLast:-9,fin:false,pickPitch:0,pickT:0,beatT:0,hintQ:[],hintT:0,hintAt:0,focus:null,focusT:0});
+ if(J.hintEl)J.hintEl.classList.remove('on');
+}
+if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
+ // Retry reuses the same contract object; stage zero always starts a fresh run.
+ if(i===0||ldContract!==J.lastContract){resetRun();J.lastContract=ldContract}
+ J.rooms++;J.roomHits=0;J.roomT=0;J.decals=[];J.nums=[];J.focus=null;J.focusT=0;
+});
 function grade(){const rooms=Math.max(1,J.rooms),per=J.score/rooms+(found*120+archive.length*200)/rooms-J.hits*90/rooms;
  return per>=2400?'S':per>=1650?'A':per>=1000?'B':per>=550?'C':'D'}
 const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#ffd36a',A:'#b7f764',B:'#8fd3ff',C:'#d9c6a2',D:'#9a8f8a'};
@@ -112,6 +120,21 @@ finish=function(win){if(!win&&mode==='play'&&!J.dying){J.dying=true;J.dieT=0;mod
 function magnet(dt){const R=70*(globalThis.Q4K?.magnet||1),p=player;for(const list of [crystals,heals])for(const o of list){if(o.got)continue;const d=dist(o,p);if(d<R&&d>4){const sp=Math.min(d,(220+(R-d)*4)*dt);o.x+=(p.x-o.x)/d*sp;o.y+=(p.y-o.y)/d*sp}}}
 const _collect=collect;collect=function(){const f0=found;_collect();if(found>f0){J.pickPitch=J.pickT>0?Math.min(6,J.pickPitch+1):0;J.pickT=1.4;sfx([[660+J.pickPitch*90,.14,'sine',.04]]);J.score+=150;num(player.x,player.y,64,'+TINH THỂ','#e9ffb0')}};
 
+// ---------- Khoảng cách trong đám đông ----------
+ // Ordinary, mobile ground enemies only. Do not move telegraphs, specialists,
+ // frozen enemies, the boss, or the player. Reuse world collision and scale by dt.
+function separateCrowd(dt){
+ if(mode!=='play'||!player||dt<=0)return;
+ const group=enemies.filter(e=>!e.dead&&e.type==='crawler'&&!e.ai&&!e.qAI&&!e.qWarn&&!e.frozen&&!e.stun&&dist(e,player)<290);
+ const push=group.map(()=>({x:0,y:0}));
+ for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++){
+  const a=group[i],b=group[j],x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y);
+  if(d>=32)continue;
+  const nx=d>1e-6?x/d:1,ny=d>1e-6?y/d:0,f=(32-d)*2.2;
+  push[i].x-=nx*f;push[i].y-=ny*f;push[j].x+=nx*f;push[j].y+=ny*f;
+ }
+ for(let i=0;i<group.length;i++){const v=push[i],m=Math.hypot(v.x,v.y);if(m>0){const k=Math.min(1,50/m)*Math.min(dt,.05);moveO(group[i],v.x*k,v.y*k,16)}}
+}
 // ---------- Vòng lặp ----------
 const _update=update;
 update=function(dt){
@@ -119,9 +142,11 @@ update=function(dt){
   if(J.stop>0){J.stop-=dt;dt*=.06}else if(J.slow>0){J.slow-=dt;dt*=J.slowK}
   J.clock+=dt;J.roomT+=dt;J.kick=Math.max(0,J.kick-dt*1.6);if(J.comboT>0&&(J.comboT-=dt)<=0)J.combo=0;if(J.pickT>0)J.pickT-=dt;
   magnet(dt);hintTick(dt);
+  if(J.focusT>0)J.focusT=Math.max(0,J.focusT-dt);if(!J.focusT||J.focus?.dead){J.focus=null;J.focusT=0}
   const c=party[active];if(c&&c.hp>0&&c.hp<c.maxhp*.3){J.beatT-=dt;if(J.beatT<=0){J.beatT=.85;sfx([[52,.14,'sine',.07]]);setTimeout(()=>sfx([[48,.12,'sine',.05]]),170)}}
  }
- _update(dt);
+ const prevPlayer=player;_update(dt);
+ if(mode==='play'&&player===prevPlayer)separateCrowd(dt);
  for(const n of J.nums){n.t+=dt;n.x+=n.vx*dt}J.nums=J.nums.filter(n=>n.t<n.max);
 };
 const _drawGround=drawGround;
@@ -132,10 +157,37 @@ draw=function(t){
  if((mode==='play'||mode==='dying')&&sh>0&&!J.reduce)m=Math.min(10,sh*34);
  if(m){ctx.save();ctx.translate((rnd()-.5)*m,(rnd()-.5)*m)}
  _draw(t);
+ if(mode==='play')drawReadability();
  if(mode==='play'||mode==='dying')drawFX(t);
  if(m)ctx.restore();
  if(mode==='dying')drawDying(t);
 };
+// Small visual cues in screen space; no new sprites or targeting rules.
+function drawReadability(){
+ if(!player)return;
+ const p=pr(player.x,player.y,player.z||0),g=pr(player.x,player.y);
+ const nearby=[...enemies.filter(e=>!e.dead),...summons,...(boss&&!boss.dead?[boss]:[])];
+ if(ldRival&&['ally','race','pending'].includes(ldRival.state))nearby.push(ldRival);
+ const overlap=nearby.some(e=>{const q=pr(e.x,e.y,e.z||0),big=e===boss;return Math.abs(p[0]-q[0])<(big?86:35)&&Math.abs(p[1]-q[1])<(big?110:56)});
+ ctx.save();ctx.lineCap='round';
+ if(J.focus&&J.focusT>0&&!J.focus.dead&&inView(J.focus.x,J.focus.y,40)){
+  const q=pr(J.focus.x,J.focus.y),r=J.focus===boss?43:22;
+  // Left/right brackets, distinct from warning rings and HP bars.
+  for(const [col,w] of [['#100d13',4],['#ffd36a',2]]){
+   ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();
+   for(const side of [-1,1]){ctx.moveTo(q[0]+side*(r-7),q[1]-9);ctx.lineTo(q[0]+side*r,q[1]);ctx.lineTo(q[0]+side*(r-7),q[1]+9)}
+   ctx.stroke();
+  }
+ }
+ if(overlap){
+  const col=chars[active].color;
+  for(const [ink,w] of [['#0b1018',5],[col,2.5]]){
+   ctx.strokeStyle=ink;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(g[0],g[1],21,10,0,.12*Math.PI,.88*Math.PI);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(p[0]-6,p[1]-85);ctx.lineTo(p[0],p[1]-78);ctx.lineTo(p[0]+6,p[1]-85);ctx.stroke();
+  }
+ }
+ ctx.restore();
+}
 function drawFX(t){
  ctx.save();ctx.textAlign='center';
  for(const n of J.nums){const k=n.t/n.max,q=pr(n.x,n.y,n.z+k*34);ctx.globalAlpha=Math.min(1,(1-k)*1.6);ctx.font=(n.big?'900 ':'800 ')+(n.big?17:13)*(k<.15?1.25-k:1)+'px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#0b0a10';ctx.strokeText(n.txt,q[0],q[1]);ctx.fillStyle=n.col;ctx.fillText(n.txt,q[0],q[1])}
@@ -191,5 +243,5 @@ function hintTick(dt){
 }
 const _ui=ui;ui=function(v){_ui(v);if(!v&&J.hintEl&&J.hintEl.classList)J.hintEl.classList.remove('on')};
 
-globalThis.Q4J={state:J,grade,num,resetRun,retry,hint,seen:()=>seen,resetHints(){seen={};try{localStorage.removeItem('qt444-hint-v1')}catch(e){}}};
+globalThis.Q4J={state:J,grade,num,resetRun,retry,hint,separateCrowd,seen:()=>seen,resetHints(){seen={};try{localStorage.removeItem('qt444-hint-v1')}catch(e){}}};
 })();
