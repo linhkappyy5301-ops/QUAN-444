@@ -28,7 +28,7 @@ async function check(browser,width,height,reduce=false){
   async function snap(key){
    if(shots)await p.screenshot({path:path.join(shots,key+width+(reduce?'r':'')+'.png')});
   }
-  await p.goto(origin+'/index.html');await p.evaluate(()=>document.fonts.ready);
+  await p.goto(origin+'/index.html?khach');await p.evaluate(()=>document.fonts.ready);
   await p.waitForSelector('#titleScreen.ticket74');
   if(!reduce){
    await p.waitForSelector('.flight74',{state:'attached'});

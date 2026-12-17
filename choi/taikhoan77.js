@@ -1,0 +1,319 @@
+// Quận 444 · 7.7 "Sổ hộ khẩu". Local accounts (email + tên tài khoản), one save
+// per account on this device, daily check-in, daily orders, restart, transfer code.
+// The game keeps reading and writing its usual qt444-*/q444-* keys. Switching
+// account swaps those keys as a whole, so no older module has to change.
+(()=>{
+ 'use strict';
+ const G=globalThis,LS=localStorage,SS=sessionStorage,doc=document;
+ const STORE='qt444-tk77-v1',SNAP='qt444-tk77-snap:',BAK='qt444-tk77-bak:',SESSION='qt444-tk77-in';
+ const DAILY='qt444-nhatlenh-v1';
+ // Device preferences stay shared by every account on this device.
+ const DEVICE=new Set(['q444-interface-57','qt444-ui','q444-music-level','qt444-music-v1','qt444-playtest-v1','qt444-playtest-v1-join']);
+ const mine=k=>/^qt?444-/.test(k)&&!k.startsWith('qt444-tk77')&&!DEVICE.has(k);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ const read=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v??d}catch{return d}};
+ const write=(k,v)=>{try{LS.setItem(k,JSON.stringify(v));return true}catch{return false}};
+ const store=read(STORE,null)||{cur:null,accounts:{}};
+ if(!store.accounts||typeof store.accounts!=='object')store.accounts={};
+ const saveStore=()=>write(STORE,store);
+ const liveKeys=()=>{const a=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(mine(k))a.push(k)}return a};
+ const snapshot=()=>{const o={};for(const k of liveKeys())o[k]=LS.getItem(k);return o};
+ const clearLive=()=>{for(const k of liveKeys())LS.removeItem(k)};
+ const restore=o=>{for(const [k,v] of Object.entries(o||{}))if(mine(k)&&typeof v==='string')LS.setItem(k,v)};
+ let leaving=false;
+ // Nothing may save the old account into the new one while the page reloads.
+ function reload(){leaving=true;G.ldSave=()=>{};location.reload()}
+ const idOf=email=>email.trim().toLowerCase();
+ const okEmail=e=>/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(e);
+ const okName=n=>/^[\p{L}\p{N} _.\-]{2,18}$/u.test(n.trim());
+ const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return today(d)};
+ const acct=()=>store.cur&&store.accounts[store.cur];
+
+ function login(id,name){
+  const now=Date.now();
+  const known=store.accounts[id];
+  if(store.cur===id){known.last=now;saveStore();SS.setItem(SESSION,id);return false}
+  if(store.cur&&store.accounts[store.cur]){
+   if(!write(SNAP+store.cur,snapshot())){alertBox('Máy hết chỗ lưu. Chưa đổi được tài khoản.');return null}
+   clearLive();
+  }else if(known)clearLive();
+  // First account ever adopts the progress already on this device.
+  if(known)restore(read(SNAP+id,{}));
+  store.accounts[id]=known?{...known,last:now}:{email:id==='khach'?'':id,name:name.trim(),created:now,last:now};
+  const changed=!!(store.cur||known);
+  store.cur=id;saveStore();SS.setItem(SESSION,id);
+  return changed;
+ }
+ function logout(){
+  if(acct())write(SNAP+store.cur,snapshot());
+  clearLive();store.cur=null;saveStore();SS.removeItem(SESSION);reload();
+ }
+
+ // ---------- UI helpers ----------
+ const svg=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const IC={
+  user:svg('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9c0-4 3-6 7-6s7 2 7 6'),
+  fire:svg('M12 22c4 0 7-3 7-7 0-5-5-7-4-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-3 5-3 8 0 4 3 7 7 7Z'),
+  gift:svg('M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 4 10 4c2 0 2 5 2 5Zm0 0c3 0 5-5 2-5-2 0-2 5-2 5Z'),
+  key:svg('M15 7a4 4 0 1 1-3 6l-7 7H3v-3l7-7a4 4 0 0 1 5-3Z'),
+  undo:svg('M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3'),
+  check:svg('M4 12l5 5L20 6')
+ };
+ function dialog(id,html,cls=''){
+  let d=doc.getElementById(id);
+  if(!d){d=doc.createElement('dialog');d.id=id;doc.body.append(d)}
+  d.className='tk77 '+cls;d.innerHTML=html;
+  if(!d.open)d.showModal();
+  return d;
+ }
+ function alertBox(msg){
+  const d=dialog('tk77msg','<header>QUẬN 444　/　SỔ HỘ KHẨU</header><p class="tk77lead">'+esc(msg)+'</p><div class="tk77row"><button class="tk77go" type="button">ĐÃ HIỂU</button></div>');
+  d.querySelector('button').onclick=()=>d.close();
+ }
+ let toastT=0;
+ function toast(html){
+  let t=doc.getElementById('tk77toast');
+  if(!t){t=doc.createElement('div');t.id='tk77toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');doc.body.append(t)}
+  t.innerHTML=html;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3600);
+  try{G.Q4Foley?.ui?.('reward')}catch{}
+ }
+
+ // ---------- Login gate ----------
+ function gate(){
+  const list=Object.entries(store.accounts).sort((a,b)=>(b[1].last||0)-(a[1].last||0)).slice(0,4);
+  const hasLocal=!store.cur&&liveKeys().includes('qt444-living-v1');
+  const d=dialog('tk77gate',
+   '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
+   '<header>BẾN TÔN ĐẢN · 04:44　/　SỔ HỘ KHẨU</header>'+
+   '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
+   '<p class="tk77lead">Mỗi tài khoản giữ riêng tiến trình: hợp đồng, xu, đồng đội đã chiêu mộ và chuỗi ngày.</p>'+
+   (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
+    '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
+   '<form class="tk77form" novalidate>'+
+    '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@email.com" required maxlength="120"></label>'+
+    '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" placeholder="Tên hiện trong game" required maxlength="18"></label>'+
+    '<p class="tk77err" role="alert"></p>'+
+    (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
+    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest">Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
+   '</form>'+
+   '<p class="tk77fine">Tiến trình lưu ngay trong trình duyệt của máy này, không gửi đi đâu. Muốn chơi tiếp trên máy khác, dùng <b>Mã chuyển máy</b> trong Cài đặt.</p>','tk77gateBox');
+  d.setAttribute('aria-labelledby','tk77gateTitle');
+  d.addEventListener('cancel',e=>e.preventDefault(),{once:false});
+  const f=d.querySelector('form'),err=d.querySelector('.tk77err');
+  const enter=(id,name)=>{const r=login(id,name);if(r===null)return;if(r)return reload();d.close();welcome()};
+  d.querySelectorAll('.tk77acc').forEach(b=>b.onclick=()=>enter(b.dataset.id,store.accounts[b.dataset.id].name));
+  d.querySelector('#tk77guest').onclick=()=>enter('khach','Khách');
+  f.onsubmit=e=>{
+   e.preventDefault();
+   const email=f.email.value.trim(),name=f.name.value.trim(),id=idOf(email);
+   if(!okEmail(email)){err.textContent='Email chưa đúng dạng, ví dụ: ten@email.com';f.email.focus();return}
+   if(!okName(name)){err.textContent='Tên tài khoản 2–18 ký tự: chữ, số, dấu cách, . _ -';f.name.focus();return}
+   const known=store.accounts[id];
+   if(known&&known.name.toLowerCase()!==name.toLowerCase()){err.textContent='Email này đã có trên máy với tên “'+known.name+'”. Nhập đúng tên đó để vào.';f.name.focus();return}
+   enter(id,name);
+  };
+  setTimeout(()=>(list.length?d.querySelector('.tk77acc'):f.email)?.focus(),60);
+ }
+
+ // ---------- Daily check-in + orders (per account, stored in DAILY) ----------
+ // Numbers are proposals (Duy has not approved them): small, never pay-to-win.
+ const LADDER=[{xu:40},{xu:60},{xp:40},{xu:90},{cr:1},{xu:140},{xu:220,cr:2}];
+ const ORDERS=[
+  {id:'win',t:'Hoàn thành 1 hợp đồng',n:1,k:'win'},
+  {id:'kill',t:'Hạ 25 dị thể',n:25,k:'kill'},
+  {id:'scan',t:'Quét 3 tiêu bản',n:3,k:'scan'},
+  {id:'gem',t:'Nhặt 8 tinh thể',n:8,k:'gem'},
+  {id:'kill2',t:'Hạ 45 dị thể',n:45,k:'kill'},
+  {id:'win2',t:'Hoàn thành 2 hợp đồng',n:2,k:'win'}
+ ];
+ const ORDER_PAY={xu:50,xp:20},CHEST={xu:120,cr:1};
+ const rewardText=r=>[r.xu&&'+'+r.xu+' xu',r.xp&&'+'+r.xp+' XP',r.cr&&'+'+r.cr+' tinh thể'].filter(Boolean).join(' · ');
+ function pay(r){
+  if(typeof LD!=='object')return;
+  if(r.xu)LD.coins+=r.xu;if(r.xp)LD.xp+=r.xp;if(r.cr)LD.crystals+=r.cr;
+  try{ldSave()}catch{}
+  try{if(mode==='menu')ldBuildMenu()}catch{}
+ }
+ function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+ function daily(){
+  const t=today();let s=read(DAILY,null);
+  if(!s||typeof s!=='object')s={streak:0,best:0,last:'',claimed:'',day:'',orders:[],chest:false};
+  if(s.day!==t){
+   let h=hash(t+(store.cur||'')),pool=ORDERS.slice(),pick=[];
+   // One "win" order at most, so a day never needs two different contract goals.
+   while(pick.length<3&&pool.length){const o=pool.splice(h%pool.length,1)[0];h=hash(h+'x');if(pick.some(p=>p.k===o.k))continue;pick.push(o)}
+   s.day=t;s.chest=false;s.orders=pick.map(o=>({id:o.id,have:0,done:false}));
+  }
+  return s;
+ }
+ let D=null;
+ const saveD=()=>{if(!leaving)write(DAILY,D)};
+ function checkIn(){
+  const t=today();
+  if(D.claimed===t)return null;
+  D.streak=D.last===yesterday()?D.streak+1:1;D.best=Math.max(D.best||0,D.streak);
+  D.last=t;D.claimed=t;
+  const r=LADDER[(D.streak-1)%7];pay(r);saveD();return r;
+ }
+ function welcome(){
+  D=daily();saveD();chip();
+  if(D.claimed===today())return;
+  const next=D.last===yesterday()?D.streak+1:1,slot=(next-1)%7;
+  const d=dialog('tk77day',
+   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.name||'bạn')+'</h2>'+
+   '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Đêm đầu của chuỗi. Ghé mỗi ngày để quà lớn dần.')+'</p>'+
+   '<ol class="tk77week">'+LADDER.map((r,i)=>'<li class="'+(i<slot?'got':i===slot?'now':'')+'"><small>Đêm '+(i+1)+'</small><b>'+(r.cr&&!r.xu?'◆'+r.cr:r.xp?r.xp+' XP':r.xu)+'</b><span>'+(r.cr&&!r.xu?'tinh thể':r.xp?'':'xu')+(r.cr&&r.xu?' + ◆'+r.cr:'')+'</span></li>').join('')+'</ol>'+
+   '<div class="tk77row"><button class="tk77go" type="button" id="tk77claim">'+IC.gift+' NHẬN QUÀ ĐÊM '+(slot+1)+'</button></div>');
+  d.querySelector('#tk77claim').onclick=e=>{
+   const r=checkIn();e.currentTarget.disabled=true;
+   d.querySelector('.tk77week .now')?.classList.add('pop');
+   setTimeout(()=>{d.close();chip();if(r)toast(IC.gift+'<span><b>Điểm danh đêm '+D.streak+'</b>'+rewardText(r)+'</span>')},620);
+  };
+ }
+ // Orders progress from deltas of the game's own counters, so they never
+ // touch combat code and cannot double count across reloads.
+ const last={kill:null,scan:null,gem:null,win:null};
+ function read4(){
+  let k=0,s=0,g=0,w=0;
+  try{k=kills|0}catch{}try{s=archive.length|0}catch{}try{g=totalCrystals|0}catch{}try{w=LD.completed|0}catch{}
+  return {kill:k,scan:s,gem:g,win:w};
+ }
+ function tick(){
+  if(!D||leaving)return;
+  if(D.day!==today()){D=daily();saveD();chip()}
+  const now=read4();let moved=false;
+  for(const key of Object.keys(last)){
+   const prev=last[key];last[key]=now[key];
+   if(prev===null||now[key]<=prev)continue;
+   const add=now[key]-prev;
+   for(const o of D.orders){
+    const def=ORDERS.find(x=>x.id===o.id);
+    if(!def||o.done||def.k!==key)continue;
+    o.have=Math.min(def.n,o.have+add);moved=true;
+    if(o.have>=def.n){o.done=true;pay(ORDER_PAY);toast(IC.check+'<span><b>Nhật lệnh xong · '+esc(def.t)+'</b>'+rewardText(ORDER_PAY)+'</span>')}
+   }
+  }
+  if(moved){
+   if(!D.chest&&D.orders.length&&D.orders.every(o=>o.done)){
+    D.chest=true;pay(CHEST);
+    setTimeout(()=>toast(IC.gift+'<span><b>Rương nhật lệnh</b>Đủ 3 lệnh hôm nay · '+rewardText(CHEST)+'</span>'),3800);
+   }
+   saveD();chip();
+  }
+ }
+
+ // ---------- Menu chip + account panel ----------
+ function nextRecruit(){
+  const Q=G.Q75;if(!Q)return '';
+  const names=['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+  for(const i of [2,1,3,4,5])if(!Q.unlocked(i))return {name:names[i],how:Q.condition(i),at:Q.progress(i)};
+  return null;
+ }
+ function chip(){
+  const tools=doc.querySelector('#titleScreen .t57tools');
+  if(!tools||!acct())return;
+  let b=doc.getElementById('tk77chip');
+  if(!b){b=doc.createElement('button');b.id='tk77chip';b.type='button';b.onclick=panel;tools.prepend(b)}
+  const done=D?D.orders.filter(o=>o.done).length:0;
+  b.innerHTML=IC.user+'<span class="tk77n">'+esc(acct().name)+'</span>'+(D&&D.streak?'<span class="tk77s">'+IC.fire+D.streak+'</span>':'')+'<span class="tk77o'+(done===3?' full':'')+'">'+done+'/3</span>';
+  b.setAttribute('aria-label','Tài khoản '+acct().name+', chuỗi '+(D?.streak||0)+' ngày, nhật lệnh '+done+' trên 3');
+ }
+ function panel(){
+  if(!D)D=daily();
+  const a=acct(),nr=nextRecruit();
+  const d=dialog('tk77panel',
+   '<header>QUẬN 444　/　'+esc(a.email||'CHƠI KHÁCH')+'</header><h2>'+esc(a.name)+'</h2>'+
+   '<div class="tk77stats"><span>'+IC.fire+'<b>'+(D.streak||0)+'</b> đêm liền</span><span><b>'+(D.best||0)+'</b> kỷ lục chuỗi</span><span><b>'+(LD.completed|0)+'</b> hợp đồng</span></div>'+
+   '<h3>Nhật lệnh hôm nay</h3><ul class="tk77orders">'+D.orders.map(o=>{const def=ORDERS.find(x=>x.id===o.id);
+    return '<li class="'+(o.done?'done':'')+'"><span>'+(o.done?IC.check:'')+esc(def.t)+'</span><i style="--p:'+(o.have/def.n)+'"></i><b>'+o.have+'/'+def.n+'</b></li>'}).join('')+'</ul>'+
+   '<p class="tk77note">Mỗi lệnh '+rewardText(ORDER_PAY)+'. Đủ 3 lệnh mở rương '+rewardText(CHEST)+'. Lệnh mới lúc nửa đêm.</p>'+
+   (nr?'<h3>Chiêu mộ kế tiếp · '+esc(nr.name)+'</h3><p class="tk77lead">'+esc(nr.how)+'<br><b class="tk77at">'+esc(nr.at)+'</b></p>':'<h3>Đã chiêu mộ đủ 6 người</h3>')+
+   '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77swap">Đổi tài khoản</button><button type="button" class="tk77go" id="tk77ok">XONG</button></div>');
+  d.querySelector('#tk77ok').onclick=()=>d.close();
+  d.querySelector('#tk77swap').onclick=()=>{d.close();logout()};
+ }
+
+ // ---------- Settings: account, transfer code, restart ----------
+ const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+ function transfer(){
+  const a=acct();
+  let code='';try{code='Q444-'+b64e(JSON.stringify({v:1,name:a.name,data:snapshot()}))}catch{}
+  const d=dialog('tk77code',
+   '<header>QUẬN 444　/　MÃ CHUYỂN MÁY</header><h2>Mã chuyển máy</h2>'+
+   '<p class="tk77lead">Chép mã này sang máy khác, mở Cài đặt → Mã chuyển máy → Dán mã. Mã chứa toàn bộ tiến trình của “'+esc(a.name)+'”, đừng đưa cho người lạ.</p>'+
+   '<textarea id="tk77text" rows="4" spellcheck="false" aria-label="Mã chuyển máy">'+esc(code)+'</textarea><p class="tk77err" role="alert"></p>'+
+   '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77copy">Chép mã</button><button type="button" class="tk77ghost" id="tk77paste">Dán mã vào tài khoản này</button><button type="button" class="tk77go" id="tk77ok">XONG</button></div>');
+  const ta=d.querySelector('textarea'),err=d.querySelector('.tk77err');
+  d.querySelector('#tk77ok').onclick=()=>d.close();
+  d.querySelector('#tk77copy').onclick=async()=>{ta.value=code;ta.select();try{await navigator.clipboard.writeText(code);err.textContent='Đã chép.'}catch{try{doc.execCommand('copy');err.textContent='Đã chép.'}catch{err.textContent='Hãy tự chọn và chép mã.'}}};
+  d.querySelector('#tk77paste').onclick=()=>{
+   if(ta.value.trim()===code){ta.value='';ta.focus();err.textContent='Xóa ô, dán mã từ máy kia rồi bấm lại.';return}
+   let p;try{p=JSON.parse(b64d(ta.value.trim().replace(/^Q444-/,'').replace(/\s+/g,'')))}catch{}
+   if(!p||p.v!==1||!p.data||typeof p.data.__proto__!=='object'||!Object.keys(p.data).some(mine)){err.textContent='Mã không đọc được. Kiểm tra đã chép đủ chưa.';return}
+   hold(d.querySelector('#tk77paste'),'Giữ để thay tiến trình',()=>{
+    write(BAK+store.cur,{at:Date.now(),data:snapshot()});clearLive();restore(p.data);reload();
+   });
+  };
+ }
+ // Press-and-hold confirmation: no browser confirm(), hard to trigger by accident.
+ function hold(btn,label,done){
+  btn.classList.add('tk77hold');btn.innerHTML='<span>'+label+'</span><i></i>';
+  let t=null;
+  const stop=()=>{clearTimeout(t);btn.classList.remove('ing')};
+  btn.onpointerdown=e=>{e.preventDefault();btn.classList.add('ing');t=setTimeout(()=>{btn.classList.remove('ing');done()},2000)};
+  btn.onpointerup=btn.onpointerleave=btn.onpointercancel=stop;
+  btn.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){btn.classList.add('ing');t=setTimeout(done,2000)}};
+  btn.onkeyup=stop;btn.onclick=null;
+ }
+ function restart(){
+  const a=acct();
+  const d=dialog('tk77reset',
+   '<header>QUẬN 444　/　CHƠI LẠI TỪ ĐẦU</header><h2>Chơi lại từ đầu?</h2>'+
+   '<p class="tk77lead">Xóa tiến trình của “'+esc(a.name)+'”: hợp đồng, xu, thẻ, đồng đội đã chiêu mộ, băng đã nghe, chuỗi ngày. Cài đặt giao diện và âm lượng giữ nguyên.</p>'+
+   '<p class="tk77note">Bản trước khi xóa được cất lại một lần. Có thể khôi phục trong Cài đặt cho tới lần xóa sau.</p>'+
+   '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77no">Thôi</button><button type="button" class="tk77go tk77red" id="tk77yes"></button></div>');
+  d.querySelector('#tk77no').onclick=()=>d.close();
+  hold(d.querySelector('#tk77yes'),'Giữ 2 giây để xóa',()=>{write(BAK+store.cur,{at:Date.now(),data:snapshot()});clearLive();reload()});
+ }
+ function undo(){
+  const b=read(BAK+store.cur,null);if(!b)return;
+  const d=dialog('tk77undo','<header>QUẬN 444　/　KHÔI PHỤC</header><h2>Khôi phục bản cũ?</h2><p class="tk77lead">Đưa “'+esc(acct().name)+'” về bản lưu lúc '+new Date(b.at).toLocaleString('vi-VN')+'. Tiến trình hiện tại sẽ bị thay.</p><div class="tk77row"><button type="button" class="tk77ghost" id="tk77no">Thôi</button><button type="button" class="tk77go" id="tk77yes"></button></div>');
+  d.querySelector('#tk77no').onclick=()=>d.close();
+  hold(d.querySelector('#tk77yes'),'Giữ để khôi phục',()=>{clearLive();restore(b.data);LS.removeItem(BAK+store.cur);reload()});
+ }
+ function settings(){
+  const sheet=doc.getElementById('settings57');if(!sheet||!acct())return;
+  let box=doc.getElementById('tk77set');
+  if(!box){box=doc.createElement('section');box.id='tk77set';box.setAttribute('aria-label','Tài khoản');const form=sheet.querySelector('form');form.querySelector(':scope > button:last-child')?.before(box)}
+  const a=acct(),bak=read(BAK+store.cur,null);
+  box.innerHTML='<div class="tk77me">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></div>'+
+   '<div class="tk77btns"><button type="button" data-a="swap">Đổi tài khoản</button><button type="button" data-a="code">'+IC.key+'Mã chuyển máy</button>'+
+   (bak?'<button type="button" data-a="undo">'+IC.undo+'Khôi phục bản cũ</button>':'')+
+   '<button type="button" data-a="reset" class="tk77red">Chơi lại từ đầu</button></div>';
+  box.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();sheet.close();({swap:logout,code:transfer,undo,reset:restart})[b.dataset.a]()});
+ }
+
+ // ---------- Boot ----------
+ // Typing an email must never trigger menu shortcuts (1–8, F, Enter...).
+ for(const t of ['keydown','keyup'])G.addEventListener(t,e=>{if(!doc.querySelector('dialog.tk77[open]'))return;e.stopImmediatePropagation();
+  if(t==='keydown'&&e.key==='Enter'&&!e.isComposing&&e.target?.form?.classList.contains('tk77form')&&e.target.tagName==='INPUT'){e.preventDefault();e.target.form.requestSubmit()}},true);
+ G.addEventListener('pagehide',()=>{if(D)saveD()});
+ const params=new URLSearchParams(location.search);
+ function boot(){
+  doc.getElementById('prefs57')?.addEventListener('click',settings,true);
+  if(params.has('khach')&&!store.cur){login('khach','Khách');}
+  else if(params.has('khach')&&store.cur!=='khach'&&SS.getItem(SESSION)!==store.cur){if(login('khach','Khách'))return reload()}
+  if(store.cur&&store.accounts[store.cur]&&(SS.getItem(SESSION)===store.cur||params.has('khach'))){
+   SS.setItem(SESSION,store.cur);D=daily();saveD();chip();if(!params.has('khach'))welcome();
+  }else gate();
+  Object.assign(last,read4());
+  setInterval(tick,700);
+  // Some menus rebuild the title bar; keep the chip in place.
+  new MutationObserver(()=>{if(!doc.getElementById('tk77chip'))chip()}).observe(doc.getElementById('overlay')||doc.body,{childList:true,subtree:true});
+ }
+ G.Q77Acc=Object.freeze({get account(){return acct()},get daily(){return D},login,logout,panel,restart,transfer,tick,ORDERS,LADDER});
+ doc.readyState==='loading'?doc.addEventListener('DOMContentLoaded',boot):boot();
+})();

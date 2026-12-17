@@ -182,6 +182,8 @@
  }
 
  window.addEventListener('keydown',e=>{
+  // 7.7: text fields (account gate, transfer code) keep every key for typing.
+  if(e.target?.matches?.('input[type=email],input[type=text],input:not([type]),textarea'))return;
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey){
    // Browser accelerators must never leak into the game's letter shortcuts.
    e.stopImmediatePropagation();return;
