@@ -483,12 +483,16 @@ document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||''
 // mode classes
 function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse||(typeof innerWidth==="number"&&(innerWidth<=700||(innerWidth<=880&&innerHeight<=440)));b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
 // v3 · TOÀN MÀN HÌNH: trên máy cảm ứng, khung vẽ đổi kích thước logic theo đúng tỉ lệ màn máy (dọc hay ngang đều phủ kín),
-// không cắt hình, không viền đen. Máy tính giữ nguyên 960×540. Điều khiển nằm đè lên map (ui444.css, phần v3).
-function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=false,k=1;
+// không cắt hình, không viền đen. 7.3 · Ngắm rộng theo cùng tỉ lệ để thấy đòn từ xa. Điều khiển nằm đè lên map (ui444.css, phần v3).
+function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120,h=630,ay=.55,port=false,k=1;
  if(U4.touch&&typeof innerWidth==='number'){let vp=u4$('viewport'),r=vp&&vp.getBoundingClientRect?vp.getBoundingClientRect():null,sw=Math.max(1,(r&&r.width)||innerWidth),sh=Math.max(1,(r&&r.height)||innerHeight);
   k=Math.max(.86,Math.min(1.25,Math.min(sw,sh)/400));
   if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.44}
-  else{h=Math.round(Math.max(400,Math.min(560,sh/.88)));w=Math.round(h*sw/sh);if(w<880){w=880;h=Math.round(w*sh/sw)}}}
+  else{h=Math.round(Math.max(400,Math.min(560,sh/.88)));w=Math.round(h*sw/sh);if(w<880){w=880;h=Math.round(w*sh/sw)}
+   // Expand world space, not the hit targets. Limit the extra backing pixels on tablets.
+   const factor=Math.max(1,Math.min(1.14,Math.sqrt(720000/(w*h))));
+   h=Math.round(h*factor);w=Math.round(h*sw/sh);
+  }}
  if(U4V.port!==port){clearKeys();U4V.cx=null}
  U4V.ay=ay;U4V.port=port;U4V.k=k;
  // Read safe-area insets on resize, never on each animation frame.

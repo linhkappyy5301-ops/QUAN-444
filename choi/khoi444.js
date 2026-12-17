@@ -249,6 +249,9 @@ function house(x,y,w,d,h,o,t){
  }
  box3(x,y,0,w,d,h,sh(col,-.18),sh(col,-.62),sh(col,-.22));
  facade(x,Y,w,h,F,col,seed,o.shop,false);
+ const frontType=o.shop==='shutter'?'shutter':o.sign?.match(/CƠM|ỐC ĐÊM|BẾP THAN/)?'kitchen':null;
+ if(frontType)G.Q73Quay?.storefront(x+3,Y,w-6,gfh-6,frontType);
+ if(F>1)G.Q73Quay?.storefront(x+3,Y,w-6,fh-4,'home',fh);
  const trim=sh(col,.07);
  for(let f=1;f<F;f++){
   const z=f*fh;

@@ -663,7 +663,8 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
  if(globalThis.Q4Street)globalThis.Q4Street.weather(t);
  else {ctx.fillStyle=stage?'#8cc4b732':'#d0c8cc35';for(let i=0;i<75;i++){let x=(i*137.8+t*(18+i%5*3))%VW,y=(i*73.7+t*(95+i%7*6))%VH;ctx.fillRect(x,y,1,4)}}
- let v=ctx.createRadialGradient(VW*.5,VH*.55,145,VW*.5,VH*.55,VW*.62);v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');ctx.fillStyle=v;ctx.fillRect(0,0,VW,VH);if(flash>0){ctx.fillStyle='rgba(199,245,255,'+flash*.65+')';ctx.fillRect(0,0,VW,VH)}
+ if(!globalThis.Q73Quay?.grade()){let v=ctx.createRadialGradient(VW*.5,VH*.55,145,VW*.5,VH*.55,VW*.62);v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');ctx.fillStyle=v;ctx.fillRect(0,0,VW,VH);}
+ if(flash>0){ctx.fillStyle='rgba(199,245,255,'+flash*.65+')';ctx.fillRect(0,0,VW,VH)}
 }
 function drawMinimap(){let w=150,h=96,sx=w/IW,sy=h/IH;mini.fillStyle='#101a20';mini.fillRect(0,0,w,h);for(let b of buildings){mini.fillStyle='#655b51';mini.fillRect(b.x*sx,b.y*sy,b.w*sx,b.d*sy);mini.strokeStyle='#998775';mini.strokeRect(b.x*sx,b.y*sy,b.w*sx,b.d*sy)}function point(o,c,r=2){mini.fillStyle=c;mini.fillRect(o.x*sx-r/2,o.y*sy-r/2,r,r)}for(let e of enemies)if(!e.dead)point(e,'#e96669');for(let c of crystals)if(!c.got)point(c,'#d5e886',3);for(let s of specimens)if(!s.got)point(s,'#8fd3ff',3);for(let l of ldLocations)point(l,'#b8f0da',2);if(boss&&!boss.dead)point(boss,'#ff535f',5);if(ldRival&&ldRival.state==='pending')point(ldRival,'#ffca7a',4);point(EXIT,ldReady()?'#aafb91':'#e79477',4);point(player,'#fff0b4',5)}
 const stick=$('joystick'),knob=$('joyKnob');

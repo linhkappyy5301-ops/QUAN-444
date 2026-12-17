@@ -160,7 +160,8 @@
    g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
    c.fillStyle=g;c.fillRect(0,0,128,128);masks.set(col,source);
   }
-  ctx.drawImage(source,x-rx,y-ry,2*rx,2*ry);
+  const smooth=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(source,x-rx,y-ry,2*rx,2*ry);ctx.imageSmoothingEnabled=smooth;
  }
  S.lights=function(t){
   const i=S.scene(), col=warm[i], R=Q4.R, isNight=i!==2;
@@ -231,7 +232,7 @@
   if(!ldAccepted||!Q4.spec)return;
   const i=S.scene(), port=VH>VW;
   ctx.save();
-  if(i===2){
+  if(i===2&&!globalThis.Q73Quay?.grade){
    const ray=ctx.createLinearGradient(0,0,VW*.58,VH*.63);
    ray.addColorStop(0,'#ffb46f59');ray.addColorStop(1,'#ffb46f00');
    ctx.fillStyle=ray;ctx.fillRect(0,0,VW,VH);

@@ -158,7 +158,7 @@ finish=function(win){if(!win&&mode==='play'&&!J.dying){J.dying=true;J.dieT=0;J.d
 
 // ---------- Nam châm nhặt đồ ----------
 function magnet(dt){const R=70*(globalThis.Q4K?.magnet||1),p=player;for(const list of [crystals,heals])for(const o of list){if(o.got)continue;const d=dist(o,p);if(d<R&&d>4){const sp=Math.min(d,(220+(R-d)*4)*dt);o.x+=(p.x-o.x)/d*sp;o.y+=(p.y-o.y)/d*sp}}}
-const _collect=collect;collect=function(){const f0=found;_collect();if(found>f0){J.pickPitch=J.pickT>0?Math.min(6,J.pickPitch+1):0;J.pickT=1.4;sfx([[660+J.pickPitch*90,.14,'sine',.04]]);J.score+=150;num(player.x,player.y,64,'+TINH THỂ','#e9ffb0')}};
+const _collect=collect;collect=function(){const f0=found;_collect();if(found>f0){J.pickPitch=J.pickT>0?Math.min(6,J.pickPitch+1):0;J.pickT=1.4;sfx([[660+J.pickPitch*90,.14,'sine',.04]]);J.score+=150}};
 
 // ---------- Khoảng cách trong đám đông ----------
  // Ordinary, mobile ground enemies only. Do not move telegraphs, specialists,
