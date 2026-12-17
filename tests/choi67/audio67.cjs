@@ -18,7 +18,7 @@ run('Q4S.state.seen.push(0);chosen=0;selectHero();Q59Tap.start()');
 assert(run('mode==="play"&&Q59Tap.active'))
 intervals.forEach(f=>f());assert.equal(new Set(urls.filter(u=>u.includes('pho65/'))).size,3);console.log('Street assets',urls.filter(u=>u.includes('pho65/')))
 function advance(){clock+=3;started.forEach(e=>e.onended?.());started=[]}
-for(let i=0;i<3;i++){
+for(let i=0;i<5;i++){
  c.i=i;
  run('Q59Tap.swap(i);Q59Tap.regroup();')
  advance()
@@ -44,4 +44,4 @@ run('toggleMute()');assert(run('mute'));assert(!c.Q59Sound.play('paper'));assert
 run('toggleMute()');assert(!run('mute'));advance();
 run('ac={state:"suspended"}');assert(run('Q59Sound.play("evolve",0)'),'fallback to running music context')
 assert.equal(speech.length,0);assert(!urls.some(u=>/pho65\/(?!pho-)/.test(u)));
-console.log('PASS full game training: one successful cast for each skill/evolution/support x 3 heroes, no spoken callouts, mute, suspended SFX context fallback; triggered events',played.length)
+console.log('PASS full game training: one successful cast for each skill/evolution/support x 5 heroes, no spoken callouts, mute, suspended SFX context fallback; triggered events',played.length)

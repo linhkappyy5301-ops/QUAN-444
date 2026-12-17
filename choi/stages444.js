@@ -260,7 +260,7 @@ function q4WaveLine(s){
   loc:'Nước rút. Dưới đó còn người.',
   xa:'Đừng dạ nếu nó gọi tên.'
  };
- const lead=['Quất láng luôn!','Dũng ơi, chụp cháy máy luôn!','Linh ơi, tới nữa kìa!'];
+ const lead=['Quất láng luôn!','Dũng ơi, chụp cháy máy luôn!','Linh ơi, tới nữa kìa!','Thầy ơi, còn đứa trốn điểm danh!','Đừng để tụi nó tắt đèn!'];
  const urgent=party[active].hp<party[active].maxhp*.30;
  const line=urgent?'Coi chừng, còn ít máu!':s.i===0&&!s.dem?lead[active]:
    byBlock[s.theme]||'Có tiếng chân sau lưng.';
@@ -275,10 +275,26 @@ function q4Banner(){try{let el=$('q4Banner');if(!el){el=document.createElement('
  el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}catch(e){}}
 
 // ---------- Thay các hàm của district25 ----------
-clearAt=function(x,y,r=15){let R=Q4.R;return x>R.x0+r&&y>R.y0+r&&x<R.x1-r&&y<R.y1-r&&!buildings.some(b=>b.solid!==false&&x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r)};
+// Layout replaces the lot list. Shops append/pop during reachability
+// checks, and infection removes pedestrians. Ignore non-solid scenery on
+// the hot path. A rejected shop can be replaced without changing length.
+let lots72=null, count72=0, tail72=null, solid72=[];
+clearAt=function(x,y,r=15){
+ const R=Q4.R;
+ if(!(x>R.x0+r&&y>R.y0+r&&x<R.x1-r&&y<R.y1-r))return false;
+ if(lots72!==buildings||count72!==buildings.length||tail72!==buildings[count72-1]){
+  lots72=buildings;count72=buildings.length;tail72=buildings[count72-1];
+  solid72=buildings.filter(b=>b.solid!==false);
+ }
+ for(let j=0;j<solid72.length;j++){
+  const b=solid72[j];
+  if(x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r)return false;
+ }
+ return true;
+};
 initBuildings=function(i){Q4.plan=q4MakePlan({zone:i,rank:'S',c:4,s:2,k:6,boss:false});Q4.spec=Q4.plan[0];q4Layout(Q4.spec)};
 loadLevel=function(i,carry=true){
- if(carry){let c=party[active];c.hp=Math.min(c.maxhp,c.hp+45);c.energy=100;buffs=[];shield=0;summons=[];supportCD=[0,0,0]}
+ if(carry){let c=party[active];c.hp=Math.min(c.maxhp,c.hp+45);c.energy=100;buffs=[];shield=0;summons=[];supportCD=chars.map(()=>0)}
  player={x:START.x,y:START.y,z:0,vz:0,vx:0,vy:0,face:1,dx:1,dy:0,inv:0,dash:0,attack:0,ground:true,jumps:0,frame:0,trail:[]};platforms=[];
  Q4.plan=q4MakePlan(ldContract||{zone:i,rank:'A',c:4,s:2,k:4});q4Enter(0);
  areaTime=0;found=0;dashCD=0;atkCD=0;scanCD=0;shake=0;hudAt=0;buildParty();updateHUD();

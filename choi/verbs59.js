@@ -35,6 +35,24 @@
    'M22 2C7 5 10 25 29 20A14 14 0 1 1 22 2 M23 4 30 11 23 19 17 11Z',
    'M23 4 30 11 23 19Z M6 12Q9 25 29 20Q15 36 6 20Z',
    'M17 11 23 4 21 11 23 19Z M3 19Q1 2 22 2Q5 3 3 19'],
+  // Thiện's glinting lenses, then the blade passing through his shadow.
+  vanish:['#90b9f2',
+   'M2 28 10 19 7 14Q6 5 18 2L25 8 26 17 22 21 29 26 13 30 16 26Z M1 10H7L5 13H1Z M2 16H8L6 19H2Z',
+   'M8 15 19 7 26 13 24 19 16 25 10 19Z M22 21 29 26 17 27Z',
+   'M10 14 16 15 15 19 11 18Z M17 15 24 13 22 18 18 19Z M21 8 24 7 25 3 26 7 30 8 26 9 25 13 24 9Z'],
+  pierce:['#ffe084',
+   'M10 16 19 7 31 1 25 14 17 23Z M5 14 18 27 15 29 11 24 5 30 2 27 8 21 3 17Z M1 11 16 4 9 11Z M21 30 28 17 28 24Z',
+   'M14 20 31 1 25 14 17 23Z M8 21 11 24 5 30 2 27Z',
+   'M10 16 19 7 31 1 13 18Z M5 14 18 27 10 21Z'],
+  // Match the amber flame and cool glow of Khang's two forms.
+  lamp:[amber,
+   'M11 7V4L16 1 21 4V7L27 12 25 14 23 24 26 27 24 29H8L6 27 9 24 7 14 5 12Z M1 12 5 15 5 21 1 18Z M31 12 27 15 27 21 31 18Z',
+   'M14 7V5L16 4 18 5V7Z M9 13H23L21 24H11Z M6 27H26L24 29H8Z',
+   'M16 23Q10 20 15 16L16 11Q23 21 16 23 M10 10 15 7H18L14 10Z M3 2 5 5 8 6 5 7 3 10 2 7 0 6 2 5Z'],
+  revenant:['#c8a3ff',
+   'M8 23Q0 18 6 9L10 3 11 9 16 1 21 9 22 3Q35 17 24 23L22 30H10Z',
+   'M7 16 15 19 14 23 9 22Z M25 16 17 19 18 23 23 22Z M14 26 16 22 18 26Z M12 30V26L14 30Z M18 30 20 26V30Z',
+   'M8 18 14 20 11 21Z M24 18 18 20 21 21Z M7 15Q10 10 17 10L12 13Z'],
   switch:[jade,
    'M2 13Q7 2 20 4V1L29 8 20 13V9Q8 7 2 13 M30 19Q25 30 12 28V31L3 24 12 19V23Q24 25 30 19',
    'M20 6V9Q8 7 2 13Q7 5 20 6 M12 26V23Q24 25 30 19Q25 27 12 26',
@@ -49,6 +67,10 @@
    'M12 17 22 11V23Z M6 8A13 13 0 0 1 26 7Q15 1 7 9Z']
  };
  const crystals=['quartz','burst','moon'], names=['Trắng','Tím','Xanh'];
+ const icons={
+  duy:['rush','claw'], dung:['summon','film'], linh:[null,'switch'],
+  thien:['vanish','pierce'], khang:['lamp','revenant']
+ };
  const mounts=new WeakMap();
  function mount(b,key){
   if(mounts.has(b))return mounts.get(b);
@@ -81,7 +103,7 @@
   const state=remaining>0?'cool':missing?'low':empty?'empty':cost||duration?'ready':'swap';
   const meter=state==='cool'?1-remaining/(duration||1):state==='low'?hero.energy/cost:1;
   const progress=Math.max(0,Math.min(100,Math.floor(meter*100)));
-  const sign=active===0?(i?'claw':'rush'):active===1?(i?'film':'summon'):(i?'switch':crystals[Q.crystal]);
+  const sign=icons[hero.key][i]||crystals[Q.crystal];
   if(slot.progress!==progress){
    b.style.setProperty('--v59-fill',progress+'%');
    slot.progress=progress;

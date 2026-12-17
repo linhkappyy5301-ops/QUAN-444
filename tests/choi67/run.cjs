@@ -14,3 +14,6 @@ require('./entry69.cjs');
 require('./talent70.cjs');
 require('./streets70.cjs');
 require('./desk71.cjs');
+require('./duo72.cjs');
+require('./touch72.cjs');
+require('./pace72.cjs');

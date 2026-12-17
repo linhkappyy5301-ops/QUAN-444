@@ -6,7 +6,7 @@
  if(!main||!nav||!quest||typeof main.after!=='function'||!main.onclick)return;
  const story=document.createElement('button');
  story.id='story60';story.type='button';
- story.title='Chọn nhân vật chính và nhận hợp đồng';
+ story.title='Chọn người dẫn đội ở Xuân Về, Chợ Mối hoặc Cống Ngầm ngoài quận';
  story.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3q0-5 7-5t7 5v3M16 4q6 3 0 7m2 3q5 1 4 7"/></svg>CHỌN ĐỘI';
  story.onclick=main.onclick;
  main.after(story);
@@ -54,11 +54,19 @@
   if(go.disabled!==disabled)go.disabled=disabled;
   // A single, steady cue. No flashing, input automation or overlays over combat.
   const low=party[active].hp<party[active].maxhp*.35&&ldGear==='medkit'&&!ldKitUsed;
-  const nearby=enemies.some(e=>!e.dead&&!e.lwSpawn&&dist(player,e)<(active===0?93:250));
-  const skill=nearby&&party[active].hp>(G.Q64Risks?.price(0)||0)&&combatHits>=1&&G.Q444Next?.state?.cool[0]<=0&&!by('q4skill0')?.disabled;
+  // For the two guests, suggest the follow-up only while its target is in
+  // reach. A distant unmarked enemy won't set off a false lamp/dive cue.
+  const foes=active>=3?targets(player,500).filter(e=>!e.lwSpawn&&(e!==boss||e.awake)):null;
+  const nearby=foes?foes.length>0:enemies.some(e=>!e.dead&&!e.lwSpawn&&dist(player,e)<(active===0?93:250));
+  const can=i=>nearby&&combatHits>=1&&party[active].hp>(G.Q64Risks?.price(i)||0)&&
+   G.Q444Next?.state?.cool[i]<=0&&!by('q4skill'+i)?.disabled;
+  let skill=can(0)?'q4skill0':null;
+  if(active===3&&can(1)&&foes.some(e=>e.marked>0&&dist(player,e)<400))skill='q4skill1';
+  if(active===4&&(!skill||!foes.some(e=>e.curse72>0||dist(player,e)<=170)))
+   skill=can(1)?'q4skill1':null;
   focusCue(low&&U4.touch?'u4bag':U4.ctxKind==='sample'&&U4.touch?'u4act':
    charge>=100&&combatHits>=4&&over<=0&&(active!==0||party[0].hp>(G.Q64Risks?.tuning.transform||0))?(U4.touch?'u4over':'transform'):
-   skill?'q4skill0':nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null);
+   skill||(nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null));
  }
  function launch(){
   if(mode!=='menu'||ldAccepted||G.Q444StreetHub?.active||G.Q59Tap?.active)return;

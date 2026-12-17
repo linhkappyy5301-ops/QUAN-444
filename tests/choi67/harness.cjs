@@ -14,7 +14,7 @@ const scripts = [...read('index.html').matchAll(/<script src="([^"]+\.js)(?:\?[^
   .map(match => new vm.Script(read(match[1]), { filename: match[1] }));
 const noop = () => {};
 
-module.exports = function boot(seed = 444) {
+module.exports = function boot(seed = 444, beforeLoad) {
   const math = Object.create(Math);
   math.random = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -106,6 +106,7 @@ module.exports = function boot(seed = 444) {
   el('u4quest').appendChild = b => els.set(b.id, b);
   el('titleScreen').querySelectorAll = () => el('nav57').children;
   el('nav57').children.push(el('start'));
+  beforeLoad?.(c, el);
   for (const script of scripts) script.runInContext(c);
   for (const b of el('nav57').children) {
     b.tagName = 'BUTTON';

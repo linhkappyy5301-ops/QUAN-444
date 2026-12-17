@@ -46,7 +46,7 @@
  how=open;
  const exact={
   start:'1',story60:'2',district60:'3',headquarters:'4',how:'5',prefs57:'6',full57:'f',
-  pick0:'1',pick1:'2',pick2:'3',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
+  pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   harder68:'k',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
   'talk57-0':'d','talk57-1':'k','talk57-2':'l',a5tapes:'b',a5give:'g',
@@ -84,7 +84,7 @@
   const used=new Set(map.values());
   let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   for(const b of controls){
-   if(used.has(b))continue;
+   if(used.has(b)||b.id.startsWith('area72-'))continue;
    const key=[...pool].find(k=>!map.has(k));
    if(!key)break;
    put(key,b);
@@ -165,7 +165,7 @@
   const p=G.Q59Tap?.active;
   if(U4.expanded&&(k==='Escape'||k==='t')){swallow(e);if(!e.repeat)u4Expand(false);return true}
   if(U4.expanded&&(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','Enter'].includes(k)||/^[3-9]$/.test(k)))return false;
-  if(k==='Escape'||k==='x'||k==='h'||k==='n'||k==='Enter'||k==='e'||k==='t'||p&&/^[345]$/.test(k)){
+  if(k==='Escape'||k==='x'||k==='h'||k==='n'||k==='Enter'||k==='e'||k==='t'||p&&/^[3-7]$/.test(k)){
    swallow(e);if(e.repeat)return true;
    if(k==='Escape')pause();
    else if(k==='x')p?G.Q59Tap.exit():u4AskRetreat();
@@ -173,7 +173,7 @@
    else if(k==='h'&&!p)u4UseKit();
    else if(k==='n'&&!p)route();
    else if(k==='e'||k==='Enter')p?scan():u4Act();
-   else if(p&&/^[345]$/.test(k))G.Q59Tap.swap(Number(k)-3);
+   else if(p&&/^[3-7]$/.test(k))G.Q59Tap.swap(Number(k)-3);
    schedule();return true;
   }
   if(k==='k'&&!e.repeat)u4Cancel();
@@ -229,7 +229,7 @@
      const safe=freeNear(EXIT.x+(d?dx/d:-1)*74,EXIT.y+(d?dy/d:0)*74);
      Object.assign(player,safe);mode='play';toast('QUAY LẠI CỔNG ĐỂ CHỌN KÝ ỨC');
     }else{a.pending=false;a.offer=null;a.contract=null;root.classList.add('hidden');ldAccepted=false;clearKeys();ldPrepare()}
-   }else if(mode==='duelEnd5'&&row.controls.length)use(row.controls.at(-1));
+   }else if(mode==='duelEnd5'&&row.controls.length)use(row.controls[row.controls.length-1]);
    else if(mode==='menu')focus(by('start'));
    return;
   }
@@ -266,7 +266,7 @@
  const offer=G.Q4K;
  if(offer&&typeof Q4!=='undefined')Q4.onEnter.push(()=>{if(offer.el)schedule()});
  const keyNames={u4attack:'j',u4dash:'k',u4jump:'Space',u4over:'q',u4bag:'h',u4act:'e Enter',u4menu:'Escape',
-  u4sup0:'1',u4sup1:'2',u4run:'x',tap59hero0:'3',tap59hero1:'4',tap59hero2:'5',tap59exit:'x',
+  u4sup0:'1',u4sup1:'2',u4run:'x',tap59hero0:'3',tap59hero1:'4',tap59hero2:'5',tap59hero3:'6',tap59hero4:'7',tap59exit:'x',
   pause:'Escape',mute:'m',archive:'b',scan:'e Enter',transform:'q',q4skill0:'r',q4skill1:'v',q4dossierBtn:'b'};
  for(const [id,k] of Object.entries(keyNames))by(id)?.setAttribute('aria-keyshortcuts',k);
  if(!U4.touch)intent();

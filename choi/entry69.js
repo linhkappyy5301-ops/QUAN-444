@@ -52,7 +52,7 @@
   }
  }
  function skip(r){
-  if(r===current&&!D.hidden&&!r.paused)finish(r);
+  if(r===current&&!D.hidden)finish(r);
  }
  function tick(r,now){
   if(current!==r||r.paused||D.hidden)return;
@@ -83,6 +83,8 @@
  // while the normal blur-to-pause handler is waiting for play mode.
  G.addEventListener('blur',pauseFrame);
  G.addEventListener('focus',resumeFrame);
+ // Some mobile webviews resume touch before dispatching window.focus.
+ D.addEventListener('pointerdown',resumeFrame,true);
  G.addEventListener('pagehide',pauseFrame);
  G.addEventListener('pageshow',resumeFrame);
 

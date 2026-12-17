@@ -178,7 +178,9 @@ function animate(ms){
 // Supply portraits via CSS so the native HUD can keep swapping its face IDs.
 function refresh(){
  for(const [id,hero,data,original] of [[selected,'duy',DATA,'assets/human-idle.png'],[selectedD,'dung',DUNG,'assets/motion/dung-idle.webp'],[selectedL,'linh',LIN,'assets/motion/linh-idle.webp']]){
-  const i=['duy','dung','linh'].indexOf(hero),selector='#talk57-'+i+' img,#pick'+i+' .heroArt img';
+  // Only Xuân Về has outfits. Check the preview's live id when an atlas finishes
+  // loading so an earlier costume can't replace Thiện or Khang after a tab change.
+  const i=['duy','dung','linh'].indexOf(hero),selector='#talk57-'+i+' img,#pick'+i+' .heroArt img,#figure72[data-lead="'+i+'"]';
   const style=document.documentElement.style;
   if(i)for(const suffix of ['','-evo'])style.removeProperty('--face-'+hero+suffix);
   if(id==='original'){document.querySelectorAll(selector).forEach(im=>{if(!im.src.endsWith(original))im.src=original});continue}

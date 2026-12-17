@@ -42,7 +42,7 @@ function makeMatch(owned,chosen,terrain='Đô thị',enemyIds=null){
 }
 function legal(s,id,stance,extra=false){return !!byId[id]&&s.hand.includes(id)&&['attack','guard'].includes(stance)&&(!extra||(id==='hoa'&&stance==='attack'))&&s.energy>=byId[id].cost+(extra?1:0)}
 function calculate(c,stance,other,otherStance,s,terrain,extra=false){
- const prev=s.history.slice(-2).filter(h=>h.id).map(h=>byId[h.id]);const last=s.history.at(-1);
+ const prev=s.history.slice(-2).filter(h=>h.id).map(h=>byId[h.id]);const last=s.history[s.history.length-1];
  let value=stance==='attack'?c.atk:c.def,notes=[],protectedGuard=c.id==='bo'&&stance==='guard';
  const add=(n,reason)=>{value+=n;notes.push(reason+' '+(n>=0?'+':'')+n)};
  if(other&&beatsCard(c,other)&&!beatsCard(other,c))add(450,'Khắc hệ');

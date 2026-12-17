@@ -3,7 +3,7 @@
 // Reproducible input bot. No teleport, stat edits, forced damage or direct
 // stage transitions. Feed commands to the game every five simulation steps.
 const boot = require('./harness.cjs');
-for (let hero = 0; hero < 3; hero++) {
+for (let hero = 0; hero < 5; hero++) {
   const { c, run, pressEnter } = boot();
   let now = 9000;
   c.performance = { now: () => now };

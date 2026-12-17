@@ -53,6 +53,65 @@
  linear-gradient(110deg,#0411126e 0%,transparent 42%,transparent 87%,#0e111b52);
 }
 
+/* Follow the power up Tôn Đản, from the noodle cart to the far tower.
+   Each reflection is broken into short horizontal bands on the wet road.
+   Coordinates belong to the painting, including its narrower portrait crop. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #titleScreen.wake72 .wet72{
+  inset:var(--top) auto auto var(--left);width:var(--w);height:var(--h);
+  color:var(--light);opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(ellipse closest-side,currentColor,transparent 99%);
+  animation:relay72 1.58s var(--delay) ease-out;
+ }
+ #titleScreen .wet72:after{
+  content:'';position:absolute;inset:var(--road) auto auto var(--offset);
+  width:74%;height:175%;
+  background:radial-gradient(ellipse closest-side,currentColor,transparent);
+  mask-image:repeating-linear-gradient(0deg,#000a 0 1px,#0002 1px 3px,#000 3px 5px,#0003 5px 9px);
+ }
+ #titleScreen .shop72{
+  --top:51.6%;--left:31%;--w:14%;--h:18.5%;--light:#ff9331;
+  --road:132%;--offset:14%;--delay:.18s;
+ }
+ #titleScreen .sign72{
+  --top:39%;--left:48.3%;--w:8%;--h:25%;--light:#ff3222;
+  --road:76%;--offset:9%;--delay:.62s;
+ }
+ #titleScreen .tower72{
+  --top:18%;--left:54.4%;--w:18%;--h:27%;--light:#57ffe57a;
+  --road:136%;--offset:-16%;--delay:1.04s;
+ }
+ #titleScreen .tower72:before{
+  content:'';position:absolute;inset:44% 44% 45% 39%;
+  background:repeating-linear-gradient(90deg,#fff0b5 0 7%,transparent 7% 26%);
+  mask-image:repeating-linear-gradient(0deg,#000 0 13%,transparent 13% 35%);
+  transform:skewY(11deg);
+ }
+ body:not(.ui57-still) #titleScreen.wake72 .optic58:before{
+  content:'';position:absolute;inset:0 -72%;opacity:0;
+  background:radial-gradient(ellipse 49% 4% at center,#fffad4 2%,#ff8359 12%,#f3150c95 38%,transparent),
+   radial-gradient(ellipse 12% 47% at center,#ffd796 3%,#ff341890 34%,transparent);
+  animation:iris72 4.52s ease-in-out;
+ }
+ body:not(.ui57-still) #app #overlay #titleScreen.wake72 .mark57:before{
+  content:'';position:absolute;pointer-events:none;z-index:-1;
+  inset:34% -6% -12%;opacity:0;
+  background:radial-gradient(ellipse closest-side,#ff2b0c85,#e7451642 62%,transparent);
+  animation:relay72 1.64s 2.52s ease-out;
+ }
+}
+@keyframes relay72{
+ 0%,100%{opacity:0}
+ 24%{opacity:.94}
+ 62%{opacity:.34}
+}
+@keyframes iris72{
+ 0%,42%{opacity:0;transform:rotate(-8deg) scale(.08,.42)}
+ 55%{opacity:1;transform:rotate(-8deg) scale(1)}
+ 72%{opacity:.47;transform:rotate(-8deg) scale(.73,.68)}
+ 100%{opacity:0;transform:rotate(-8deg) scale(.18,.45)}
+}
+
 /* Preserve the original copper button cutouts and keep their hit areas fixed. */
 #app #overlay #titleScreen .t57brand{max-width:none;white-space:nowrap;text-shadow:0 1px 3px #120905,0 1px 7px #000}
 #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) b{display:block}
@@ -159,7 +218,7 @@ body.ui57-contrast #app #viewport #u4quest .route67 .here{background:#fff5bc;hei
  body:not(.ui57-still) #titleScreen .lamp67{animation:wick67 8.2s -3.2s ease-in-out infinite alternate}
  body:not(.ui57-still) #titleScreen .ripple67{animation:puddle67 3.2s ease-out infinite}
  body:not(.ui57-still) #titleScreen .ripple67.far67{animation-duration:4.7s;animation-delay:-1.4s}
- body:not(.ui57-still) #titleScreen .visor67:after{animation:catch67 13s .25s ease-in-out infinite}
+ body:not(.ui57-still) #titleScreen .visor67:after{animation:catch67 13s 1.94s ease-in-out infinite}
  body:not(.ui57-still) #titleScreen .scene58{animation:arrive67 2.8s cubic-bezier(.22,.74,.25,1)}
  body:not(.ui57-still) #app #overlay #titleScreen .mark57:after{animation:ink67 .42s .08s both;transform-origin:left}
  body:not(.ui57-still) #app #viewport #u4cluster .u4b{transition:transform .105s ease-out}

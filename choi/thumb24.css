@@ -55,6 +55,27 @@ body.u4touch #app #viewport #q4skills button.v59:is([data-verb="ready"],[data-ve
 }
 body.u4touch #app #viewport #u4 #u4cluster {
  --u4k:1;bottom:var(--hand-row);right:var(--hand-right);width:170px;height:173px;
+ /* Gaps between round buttons are a neutral thumb rest, never a walk target. */
+ pointer-events:auto;
+}
+body.u4touch #app #viewport #q4skills:not(.hidden){pointer-events:auto;touch-action:none}
+body.u4touch #app #viewport #u4 #u4cluster .u4b > *{pointer-events:none;-webkit-user-drag:none}
+body.u4touch #app #viewport #u4 #u4cluster .u4b.pressed{
+ transform:scale(.94);transition:none;opacity:1
+}
+body.u4touch #u4stick.idle{opacity:.5;transition:opacity .15s}
+body.u4touch #u4stick.on{opacity:.96;transition:none}
+body.u4touch #u4stick.on .u4knob{transition:none;will-change:transform}
+body.u4touch #u4stick.on .u4ring{
+ border:1px solid #f3c397ac;border-radius:50%;box-shadow:inset 0 0 14px #ffcd902b
+}
+body.u4touch #u4stick.sprint .u4ring{
+ border-color:var(--hh-ice);box-shadow:inset 0 0 14px #73ecbf55,0 0 5px #73ecbf55;
+ filter:none
+}
+body.u4touch #u4stick.sprint .u4knob{box-shadow:0 0 0 3px var(--hh-ice),0 0 0 5px #1a1d1f}
+@media(prefers-reduced-motion:reduce){
+ body.u4touch #u4stick.idle{transition:none}
 }
 body.u4touch #app #viewport #u4 #u4cluster .u4b {
  padding:0;width:var(--s);height:var(--s);box-sizing:border-box;

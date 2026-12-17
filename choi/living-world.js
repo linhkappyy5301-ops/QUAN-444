@@ -85,7 +85,7 @@ function tickNPC(dt){
 function contact(b,own){const n=b.lw;if(n.contact>0)return;n.contact=1.3;n.panic=4;
  if(own){let cap=Math.max(0,Math.min(15,Math.floor((ldContract?.coins||0)*.15)));let cost=Math.min(3,cap-L.penalty);if(cost>0){L.penalty+=cost;ldEventBonus-=cost}toast('CẨN THẬN DÂN THƯỜNG'+(cost>0?' · −'+cost+' XU':''))}
 }
-function projectile(q){if(q.z>85)return false;const b=L.npcs.find(n=>!n.lw.gripped64&&dist(n,q)<15);if(!b)return false;contact(b,!q.enemy);q.life=0;return true}
+function projectile(q){if(q.duo===4||q.z>85)return false;const b=L.npcs.find(n=>!n.lw.gripped64&&dist(n,q)<15);if(!b)return false;contact(b,!q.enemy);q.life=0;return true}
 // The pose, contact, hold and return share one clock. Do not restart the pose on collision.
 const a0=attack,J=G.Q4J.state;
 let buffer=null,swing=null;
@@ -95,9 +95,10 @@ function cancelAttack(){
 }
 function busy(){
  const pose=G.Q59FX?.pose(active);
- return player.dash>0||G.Q444Next.state.rush||pose&&['skill','ult','evolve'].includes(pose.kind);
+ return player.dash>0||G.Q444Next.state.rush||G.Q72Duo?.rushing||pose&&['skill','ult','evolve'].includes(pose.kind);
 }
 function aim(i){
+ if(i===4)return G.Q72Duo.aim();
  const target=targets(player,i===0?(over>0?110:86):500)[0];
  const x=target?target.x-player.x:player.dx,y=target?target.y-player.y:player.dy;
  const d=Math.hypot(x,y);

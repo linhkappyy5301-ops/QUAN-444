@@ -248,6 +248,45 @@
    c.lineWidth=2;c.strokeStyle=p[0];c.beginPath();c.arc(0,0,r*out(2.5*k),0,TAU);c.stroke();c.restore();
   }
  }
+ // Launch accents end at the hand. Projectiles and summons move in world space.
+ function knife(c,e,k){
+  const p=e.pal;
+  c.scale(e.dir||1,1);
+  if(e.kind==='attack'){
+   c.translate(38,-46);
+   const length=30*out(k);
+   pool(c,p,0,0,24,8,.47*(1-k));
+   fill(c,p[0],-20,0,0,-1.7,5+length,0,0,1.7);
+   star(c,4+length*.35,0,9*(1-k),p,.2+k);
+  }else if(e.kind==='skill'){
+   // A single reflection on the teacher’s glasses as he disappears.
+   star(c,9,-46,11*(1-cl(k*2)),p,-.18);
+   ribbon(c,p,0,-6,30,7,0,3.1,7.4,3,k);
+  }else{
+   for(const side of [-1,1]){
+    const end=-18-36*out(k);
+    fill(c,p[0],end,-31+side*13,-12,-31+side*3,6,-31,end*.57,-31+side*9);
+    line(c,p[2],1,end*.78,-31+side*10,6,-31);
+   }
+  }
+ }
+ function lantern(c,e,k){
+  const p=e.pal,release=e.kind==='attack',r=release?13:21;
+  c.scale(e.dir||1,1);
+  c.translate(release?27:17,release?-44:-58);
+  pool(c,p,0,0,r*1.4,r*1.65,.55*(1-k));
+  star(c,0,0,r*.65*(1-k),p,.12-k*.5);
+  if(!release){
+   c.strokeStyle=p[0];c.lineWidth=1.6*(1-k);
+   c.beginPath();c.arc(0,0,4+r*out(k),0,TAU);c.stroke();
+  }
+  // Embers peel away from the flame, then dim as they rise.
+  for(let j=0;j<(release?4:7);j++){
+   const u=cl(k*1.35-.055*j),d=1-u;
+   const x=Math.sin(j*2.4+3*u)*r*out(u),y=-(15+j*3)*u;
+   fill(c,j%2?p[0]:'#ffd071',x,y-4*d,x+1.5*d,y,x,y+3*d,x-1.5*d,y);
+  }
+ }
  function paint(c,e,k){
   if(!['attack','hit','skill','ult','claw'].includes(e.kind))return false;
   const u=Math.floor(k*e.duration*24+1e-6)/(e.duration*24);
@@ -264,6 +303,8 @@
      else star(c,0,-38,19*(1-u),e.pal);
     }else blood(c,e,u);
    }else if(e.i===1)shutter(c,e,u);
+   else if(e.i===3)knife(c,e,u);
+   else if(e.i===4)lantern(c,e,u);
    else frost(c,e,u);
    return true;
   }finally{c.restore()}

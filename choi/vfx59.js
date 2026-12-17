@@ -19,6 +19,8 @@
    return heat;
   }
   if(i===1)return amber;
+  if(i===3)return ['#ffe06e','#3786c2','#f6ffff'];
+  if(i===4)return ['#d398ff','#682e90','#ffdf8b'];
   const n=G.Q444Skins?.currentLinh;
   if(n==='linh-hoa')return ['#ff7539','#cb292a','#fff0bb'];
   if(n==='linh-hoang')return ['#ffc03d','#a55816','#ffffdb'];
@@ -59,8 +61,8 @@
   const ok=run(alt?'ult':'skill',i,perform);
   if(!ok)return ok;
   G.Q444LivingWorld?.cancelAttack();
-  if(!(alt&&i!==0))player.attack=.32;
-  if(alt&&i!==0){
+  if(!(alt&&i!==0&&i<3))player.attack=.32;
+  if(alt&&i!==0&&i<3){
    emit('select',i,player,.46,{index:Q.crystal});
    poses[i]={kind:'ult',i,age:0,duration:.38,dir:player.face||1};
    G.Q59Sound?.play('ult',i,{...at(player),crystal:Q.crystal});return ok;
@@ -93,7 +95,7 @@
  for(const k of ['tult','transform'])if($(k)?.onclick===evo0)$(k).onclick=overload;
  support=function(i){
   if(mode!=='play'||!player||i===active||supportCD[i]>0)return support0(i);
-  ensure();const list=targets(player,[145,175,190][i]), count=summons.length;
+  ensure();const list=targets(player,[145,175,190,240,210][i]), count=summons.length;
   const result=run('support',i,()=>support0(i));
   if(summons.length>count){
    const s=summons[summons.length-1];
@@ -107,7 +109,7 @@
  function impact(t,hp,own){
   if(!t||!(hp>0&&t.hp<hp)||!player||mode!=='play')return;
   ensure();
-  const i=casting?.i??(own?active:1),strong=t.dead||J.fin||casting?.kind==='ult'||!!Q.rush;
+  const i=casting?.i??(own?active:globalThis.Q72Duo?.allyAttacking?4:1),strong=t.dead||J.fin||casting?.kind==='ult'||!!Q.rush;
   const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift:t===boss?57:t.type==='fly'?46:22});
   if(!J.reduce&&t!==boss&&!t.qAI&&t.dem==null){
    if(!t.dead)hit.target=t;
@@ -318,6 +320,7 @@
    }
    return;
   }
+  if(e.i>=3)return wave(8+ease(k)*15,-32,e.pal);
   if(e.kind==='support'&&e.i===1)wave(22+ease(k*1.7)*111,0,e.pal);
   if(e.i===1)return photo(e,k);
   if(e.i===2)return prism(e,k);
@@ -353,7 +356,7 @@
  }
  function missiles(){
   for(const b of projectiles){
-   if(b.enemy||!inView(b.x,b.y,90))continue;
+   if(b.duo||b.enemy||!inView(b.x,b.y,90))continue;
    const [x,y]=pos(b),a=Math.atan2((-IY*b.vx+IX*b.vy)*ID,IX*b.vx+IY*b.vy);
    spin(x,y,a);const p=palette(b.type==='arrow'?2:1);
    if(!J.reduce){
@@ -407,7 +410,7 @@
   path('#15141a',90,0,106,0,86,H,70,H);
   ctx.restore();
   ctx.textAlign='left';ctx.fillStyle=p[0];ctx.font='bold 11px QUI, sans-serif';
-  ctx.fillText('XUÂN VỀ    /    0'+(i+1),102,16,w-112);
+  ctx.fillText(i===3?'CHỢ MỐI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
   ctx.font='24px Hem444Panel, QUI, sans-serif';ctx.fillStyle='#fff4d8';
   ctx.fillText(chars[i].evolution.toUpperCase(),96,44,w-107);
   ctx.restore();
@@ -415,7 +418,8 @@
  // Render offsets only. The hitbox, ground shadow and target brackets stay put.
  function recoil(t){
   if(!t.hit||J.reduce)return null;
-  const e=fx.findLast(a=>a.target===t);if(!e)return null;
+  let e;for(let i=fx.length-1;i>=0;i--)if(fx[i].target===t){e=fx[i];break}
+  if(!e)return null;
   const k=cap(e.age/.18),r=(1-k*k)*(.6+.4*ease(k*5));
   return {dx:e.dir*r*13,dy:-r*6,angle:e.dir*r*.23};
  }
@@ -435,7 +439,7 @@
   ctx.save();
   trails59();
   const pending=!J.reduce&&G.Q444LivingWorld?.state?.pending;
-  if(pending&&pending.p===player&&pending.i===active&&G.Q60Ink?.windup){
+  if(pending&&pending.p===player&&pending.i===active&&active<3&&G.Q60Ink?.windup){
    const [x,y]=pos(player);ctx.save();ctx.translate(x,y);
    G.Q60Ink.windup(ctx,pending,palette(active));ctx.restore();
   }

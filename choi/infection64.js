@@ -20,9 +20,9 @@
   let best=null,cost=Infinity;
   for(const [x,y] of Q4.cells||[]){
    const p={x,y},d=dist(p,START);
-   if(d<230||d>475||!clearAt(x,y,18)||Q4.spawns.some(o=>o!==slot&&dist(p,o)<74))continue;
+   if(d<230||d>475||.55*Math.abs(d-280)>=cost||!clearAt(x,y,18)||Q4.spawns.some(o=>o!==slot&&dist(p,o)<74))continue;
    let near=Infinity;
-   for(const b of people)if(dist(p,b)<near&&visible(p,b))near=dist(p,b);
+   for(const b of people){const delta=dist(p,b);if(delta<near&&visible(p,b))near=delta}
    const value=Math.abs(near-146)+.55*Math.abs(d-280)+(visible(START,p)?0:78);
    if(value<cost){best=p;cost=value}
   }
