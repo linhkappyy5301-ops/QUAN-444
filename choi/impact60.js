@@ -123,24 +123,27 @@
   }
   c.restore();
  }
+ // The short tail points back to the striker. The long edge and flecks
+ // carry through the target, with a second fracture on a heavy contact.
  function hit(c,e,k){
-  const p=e.pal,r=(e.strong?32:21)*(1-k),a=((e.seq||0)%5-2)*.17;
-  c.save();c.translate(0,-e.lift*.92);c.scale(e.dir||1,1);
-  pool(c,p,0,0,r*1.4,r*1.1,.48*(1-k));
-  if(k<.41){
-   c.save();c.rotate(a-.21);
-   for(let j=0;j<7;j++){
-    const len=r*(j%2?.7:1.28);
-    fill(c,'#250e20',-3,-8,len+3,0,-3,8);
-    fill(c,p[1],-3,-7,len,0,-3,6);
-    fill(c,p[0],0,-4,len*.93,0,0,4);
-    c.rotate(TAU/7);
+  const p=e.pal,heavy=e.strong,a=((e.seq||0)%5-2)*.115-.16;
+  c.translate(0,-e.lift*.92);c.scale(e.dir||1,1);
+  const snap=1-cl(k/(heavy?.42:.36));
+  if(snap>0){
+   const r=(heavy?30:19)*(.54+.46*snap);
+   if(heavy)pool(c,p,0,0,r*1.4,r,.48*snap);
+   c.save();c.rotate(a);c.scale(r,r);
+   fill(c,p[1],-.64,.03,-.18,-.14,-.29,-.61,.07,-.18,1.38,-.04,.2,.16,.06,.55,-.1,.15);
+   fill(c,p[0],-.54,.01,-.11,-.1,-.2,-.48,.07,-.12,1.23,-.04,.14,.11,.04,.44,-.07,.1);
+   fill(c,p[2],-.46,0,-.025,-.09,1.08,-.04,.025,.09);
+   if(heavy){
+    fill(c,p[0],.23,-.21,.87,-.62,.45,-.2);
+    fill(c,p[2],.21,.21,.7,.41,.38,.2);
    }
-   star(c,0,0,r*1.19,p,-.16);c.restore();
+   c.restore();
   }
-  spray(c,p,k,0,0,a-.32,2.7,e.strong?13:7,e.strong?71:48);
-  spray(c,p,k,0,0,-2.82,2.19,e.strong?6:3,e.strong?40:27);
-  c.restore();
+  spray(c,p,k,0,0,a-.15,heavy?2.4:1.95,heavy?7:4,heavy?62:40);
+  if(heavy)spray(c,p,k,0,0,-2.87,1.68,2,29);
  }
  function shutter(c,e,k){
   const p=e.pal;
@@ -287,6 +290,30 @@
    fill(c,j%2?p[0]:'#ffd071',x,y-4*d,x+1.5*d,y,x,y+3*d,x-1.5*d,y);
   }
  }
+ // Dacol's two silver fangs split at the muzzle, slip out of sight on
+ // Mất Sóng and close in on Siết Bóng. ghost.js owns all target echoes.
+ function fang(c,e,k){
+  const shot=e.kind==='attack',bind=e.kind==='ult',p=e.pal;
+  const t=cl(k*(shot?1.1:bind?1.55:2.1));
+  if(t>=1)return;
+  const u=out(t),gap=shot?2+8*u:bind?18-16*u:2+12*u;
+  const w=shot?14:bind?22:26;
+  c.scale(e.dir||1,1);
+  c.translate(shot?22+10*u:0,shot||bind?-33:-9);
+  if(!shot&&!bind)c.scale(1,.5);
+  c.globalAlpha*=1-t*t;
+  for(let j=-1;j<=1;j+=2){
+   const y=j*gap,b=y+j*(shot?6:12);
+   c.beginPath();c.moveTo(-w,y);
+   c.quadraticCurveTo(w*.3,b,w,y-j*2);
+   c.quadraticCurveTo(w*.42,b-j*11,-w,y);
+   c.fillStyle=p[0];c.fill();
+   c.lineWidth=1;c.strokeStyle=p[1];c.stroke();
+   line(c,p[2],1,w*.3,y+j*1.45,w,y-j*2);
+  }
+  const glint=shot?8*(1-u):bind?12*Math.sin(t*Math.PI):0;
+  if(glint>2)star(c,shot?6:0,0,glint,p,shot?.12:-.17);
+ }
  function paint(c,e,k){
   if(!['attack','hit','skill','ult','claw'].includes(e.kind))return false;
   const u=Math.floor(k*e.duration*24+1e-6)/(e.duration*24);
@@ -305,6 +332,7 @@
    }else if(e.i===1)shutter(c,e,u);
    else if(e.i===3)knife(c,e,u);
    else if(e.i===4)lantern(c,e,u);
+   else if(e.i===5)fang(c,e,u);
    else frost(c,e,u);
    return true;
   }finally{c.restore()}

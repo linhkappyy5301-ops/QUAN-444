@@ -111,13 +111,17 @@
   if(!t||!(hp>0&&t.hp<hp)||!player||mode!=='play')return;
   ensure();
   const i=casting?.i??(own?active:globalThis.Q72Duo?.allyAttacking?4:1),strong=t.dead||J.fin||casting?.kind==='ult'||!!Q.rush;
-  const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift:t===boss?57:t.type==='fly'?46:22});
+  const h=G.Q59Size?.height(t)||46,fly=t.type==='fly';
+  const lift=t===boss?57:(fly?32:0)+Math.min(55,h*.52);
+  const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift});
   if(!J.reduce&&t!==boss&&!t.qAI&&t.dem==null){
-   if(!t.dead)hit.target=t;
+   // Sample mass once. Only the painted silhouette receives this impulse.
+   hit.lightness=cap((115-h)/80);
+   if(!t.dead){if(!(t.frozen>0))hit.target=t}
    else{
     const art=G.Q67Art?.art(t)||assets.crawler;
-    if(art&&(art.naturalWidth||art.width)){
-     hit.fall={art,h:G.Q59Size?.height(t)||46,face:t.dir||1,fly:t.type==='fly'};
+    if(art&&(art.naturalWidth||art.width)&&(art.naturalHeight||art.height)){
+     hit.fall={art,h,face:t.dir||1,fly};
     }
    }
   }
@@ -418,21 +422,30 @@
  }
  // Render offsets only. The hitbox, ground shadow and target brackets stay put.
  function recoil(t){
-  if(!t.hit||J.reduce)return null;
+  if(!(t.hit>0)||t.frozen>0||t.dead||J.reduce)return null;
   let e;for(let i=fx.length-1;i>=0;i--)if(fx[i].target===t){e=fx[i];break}
-  if(!e)return null;
-  const k=cap(e.age/.18),r=(1-k*k)*(.6+.4*ease(k*5));
-  return {dx:e.dir*r*13,dy:-r*6,angle:e.dir*r*.23};
+  if(!e||e.age>=.18)return null;
+  const k=e.age/.18,settle=cap((k-.19)/.81);
+  const punch=(.42+.58*ease(k/.19))*(1-settle*settle*(3-2*settle));
+  const r=(.26+.74*e.lightness)*(e.strong?1:.74)*punch;
+  return {dx:e.dir*r*9,dy:-r*3.8,angle:e.dir*r*.154};
  }
  function fallen(e){
-  const {art,h,face,fly}=e.fall,k=cap(Math.floor(e.age*24)/7);
+  // Seven original animation cells, sampled continuously on the game clock.
+  // Pivot at the sole and account for the new footprint as the body rolls.
+  const {art,h,face,fly}=e.fall,k=cap(e.age/(7/24));
   if(k>=1)return;
-  const [x,y]=pos(e,fly?32:0),w=h*(art.naturalWidth||art.width)/(art.naturalHeight||art.height)*(fly?.78:1);
-  const lift=4*k*(1-k);
-  ctx.save();ctx.translate(x+e.dir*(12+42*ease(k)),y-5-17*lift+12*k*k);
-  ctx.rotate(e.dir*(.24+k*1.05));ctx.scale(face,1);
-  ctx.globalAlpha=1-cap((k-.48)/.52);
-  ctx.imageSmoothingEnabled=true;ctx.filter='brightness(.36)';ctx.drawImage(art,-w*.5,-h,w,h);
+  const mass=e.lightness,travel=cap(k/.71),land=cap((k-.71)/.29);
+  const bounce=4*land*(1-land),arc=4*travel*(1-travel);
+  const [x,y]=pos(e,fly?32*(1-travel*travel):0);
+  const w=h*(art.naturalWidth||art.width)/(art.naturalHeight||art.height)*(fly?.78:1);
+  const roll=(.92+.34*mass)*travel*(2-travel)-.09*bounce;
+  const rise=(5+11*mass)*arc+(1+2*mass)*bounce+Math.min(h,w)*.27*Math.sin(roll);
+  ctx.save();ctx.translate(x+e.dir*(9+22*mass)*ease(k),y-rise);
+  ctx.rotate(e.dir*roll);ctx.scale(face,1);
+  const fade=cap((k-.38)/.62);
+  ctx.globalAlpha*=.9*(1-fade*fade*(3-2*fade));
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(art,-w*.5,-h,w,h);
   ctx.restore();
  }
  function paint(){
