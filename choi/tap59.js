@@ -9,7 +9,15 @@
  const chain={hits:0,damage:0,last:-9,best:0};
  let saved=null, bar=null, meter=null, stats=null, faces=[];
  const samples=Object.freeze(['vo','mai','kim','nhieu']);
- const durations=[[1.5,1.5],[3.6,0],[1.5,0]];
+ const combos={thien:'Phi dao → Xuyên ảnh',khang:'Thả bướm → Lên đèn'};
+ const durations=[[1.5,1.5],[3.6,0],[1.5,0],[1.5,1.5],[1.5,3.6]];
+ const tips=[
+  'Đột kích áp sát, Thiết Trảo đánh choáng.',
+  'Mượn 4 mẫu quái. Đổi mẫu rồi gọi ra phụ một tay.',
+  'Trắng tạo khiên · Tím nổ lan · Xanh đóng băng',
+  'Phi dao đánh dấu, Xuyên ảnh đánh xa hơn. Ẩn mình rồi phóng dao cho đau!',
+  'Thả bướm gieo bùa rồi Lên đèn cho nổ. Gọi xác ra phụ một tay.'
+ ];
  const cooldowns=(i=active)=>durations[i];
  G.Q59Tap={get active(){return !!saved},samples,cooldowns,start,exit,swap,regroup,
   get chain(){return {...chain}}};
@@ -33,11 +41,6 @@
   if(!saved)return oldPause.apply(this,arguments);
   if(mode!=='play')return;
   ldStopVoice();
-  const tips=[
-   'Đột kích áp sát, Thiết Trảo đánh choáng.',
-   'Mượn 4 mẫu quái. Đổi mẫu rồi gọi ra phụ một tay.',
-   'Trắng tạo khiên · Tím nổ lan · Xanh đóng băng'
-  ];
   ldModal('TẬP CHIÊU','HẺM KHỐI 444','<p>'+tips[active]+'</p>'+
    '<p>Kỷ lục · '+chain.best+' đòn liên tiếp</p>'+
    '<details class="tapTips70"><summary>Cách tập</summary><p>'+
@@ -90,10 +93,11 @@
  }
  function clearEffects(){
   G.Q444LivingWorld?.cancelAttack();
+  G.Q72Duo?.reset();
   q.ally=q.rush=null;q.cool=[0,0];projectiles=[];particles=[];slash=[];summons=[];
   if(frontier){frontier.snare=0;frontier.fields=[]}
   over=shield=flash=shake=dashCD=atkCD=scanCD=0;
-  supportCD=[0,0,0];buffs=[];heals=[];
+  supportCD=chars.map(()=>0);buffs=[];heals=[];
   Q4J.resetRun();j.hintAt=Infinity;
   G.Q59FX?.reset?.();
   clearKeys();ldStopVoice();
@@ -118,11 +122,11 @@
   toast('VỀ VỊ TRÍ · CHIÊU ĐÃ SẴN SÀNG');
  }
  function swap(i){
-  if(!saved||mode!=='play'||![0,1,2].includes(i)||i===active)return;
+  if(!saved||mode!=='play'||!Number.isInteger(i)||!party[i]||i===active)return;
   active=chosen=i;
   clearEffects();refresh();
   ring(player.x,player.y,chars[i].color,54,.3);
-  toast(chars[i].name+' · '+Q444Next.skillSpec(0).name);
+  toast(chars[i].name+' · '+(combos[chars[i].key]||Q444Next.skillSpec(0).name));
  }
  function start(){
   if(saved||mode!=='select')return;
@@ -141,7 +145,7 @@
     const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
    });
    clearEffects();place();play();refresh();
-   toast(U4.touch?'CHẠM CHÂN DUNG ĐỂ ĐỔI NGƯỜI':'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
+   toast(U4.touch?(combos[chars[active].key]||'Chạm chân dung để đổi người'):'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
   }catch(error){closeRoom();throw error}
  }
  function closeRoom(){
@@ -167,8 +171,8 @@
   if(q.ally)q.ally.left=Math.min(q.ally.left,cds[0]);
   q.cool[0]=q.ally?q.ally.left:Math.min(q.cool[0],cds[0]);
   q.cool[1]=Math.min(q.cool[1],cds[1]);
-  for(let i=0;i<3;i++){
-   supportCD[i]=Math.min(supportCD[i],2);
+  for(let i=0;i<supportCD.length;i++)supportCD[i]=Math.min(supportCD[i],2);
+  for(let i=0;i<homes.length;i++){
    const e=enemies[i];
    if(!e?.dead)continue;
    if(!e.reviveAt)e.reviveAt=areaTime+.9;
@@ -201,7 +205,7 @@
   mount();
   bar=document.createElement('div');bar.id='tap59bar';
   bar.innerHTML='<div class="tap59chain"><small>TỔNG SÁT THƯƠNG</small><b id="tap59stats"></b><i id="tap59meter"></i></div>'+
-   chars.map((c,i)=>'<button type="button" aria-label="Đổi sang '+c.name+'" id="tap59hero'+i+'" title="'+c.name+'"><img alt="" src="assets/'+portraitOf(i)+'.png"></button>').join('')+
+   chars.map((c,i)=>'<button type="button" aria-label="Đổi sang '+c.name+'" id="tap59hero'+i+'" title="'+c.name+'"><img alt="" src="'+portraitURL72(i)+'"></button>').join('')+
    '<button type="button" id="tap59exit">RỜI SÂN</button>';
   $('u4').appendChild(bar);
   faces=chars.map((c,i)=>{const b=$('tap59hero'+i);b.onclick=()=>swap(i);return b});
@@ -213,6 +217,6 @@
  }
  document.addEventListener('keydown',e=>{
   if(!saved||mode!=='play'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
-  if((e.key||'').toLowerCase()==='c'){e.preventDefault();swap((active+1)%3)}
+  if((e.key||'').toLowerCase()==='c'){e.preventDefault();swap((active+1)%chars.length)}
  });
 })();

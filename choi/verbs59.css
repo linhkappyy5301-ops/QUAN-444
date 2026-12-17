@@ -1,4 +1,5 @@
 /* 5.9 • Reuse the native skill buttons, safe areas, brass face and keycap ink. */
+#app #viewport :is(#u4faceImg,#heroFace)[src*="/duo72/"]{image-rendering:auto}
 #app #viewport #q4skills button.v59 {
  --v59-ink:#89d6ce;
  --v59-meter:var(--v59-ink);

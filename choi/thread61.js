@@ -47,7 +47,7 @@
  function start(c){
   hide();run=null;
   if(!c||c.dem||G.Q59Tap?.active||!ldAccepted)return;
-  const s=story.state,last=s.trail.at(-1),id=chapter(c);
+  const s=story.state,last=s.trail[s.trail.length-1],id=chapter(c);
   // Each encounter type has a route through the same central clues.
   // Avoid the previous witness type and the last variant used in this chapter.
   const recent=s.trail.slice().reverse().find(a=>a[0]===id);

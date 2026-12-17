@@ -114,7 +114,7 @@
    }
    labels.forEach((_,i)=>by('talk57-'+i).onclick=()=>say(i));
    by('more57').onclick=()=>say(current);
-   say(lastTrip?.leader??(LD.completed%3));
+   say(lastTrip?.leader<3?lastTrip.leader:LD.completed%3);
    const names={
      hqMissions:['Sổ lệnh','Chọn đội hình','map'],hqBag:['Kho đồ',LD.equipment.length+' trang bị','bag'],
      hqUpgrade:['Xưởng Sắt','Nâng cấp','adjust'],hqCards:['Bàn bài',LD.cards.length+' lá bài','cards'],
@@ -136,22 +136,6 @@
    stations.append(by('hqHome'));
  }
 
- function squad(){
-   panel.querySelectorAll('.heroCard').forEach((card,i)=>{
-     const c=chars[i];
-     const portrait=card.querySelector('.heroArt img');
-     portrait.alt='';portrait.src=restArt[i];
-     card.querySelector('.height').textContent=c.role;
-     const lv=Number(LD.upgrades[i])||0;
-     const desc=card.querySelector('p');card.title=desc.textContent;
-     desc.textContent=['Hóa quái · −12 HP','Máy ảnh · 6 tấm','Cung mạnh · Ít máu'][i];
-     card.querySelector('.heroHP').textContent=(c.hp+7*lv)+' HP　'+(c.atk+2*lv)+' ATK　'+c.speed+' SPD';
-     card.insertAdjacentHTML('afterbegin','<span class="num57">0'+(i+1)+'</span><span class="check57">'+ink('check')+'</span>');
-     card.addEventListener('click',selectFeedback);
-   });
-   selectFeedback();
-   by('enterHero').insertAdjacentHTML('beforeend',ink('next'));
- }
  function board(){
    const grid=panel.querySelector('.ldContractGrid');
    if(!grid)return;
@@ -181,7 +165,7 @@
    const h=panel.querySelector('h2');if(!h||h===rendered)return;
    rendered=h; h.id='panelTitle57';panel.setAttribute('aria-labelledby',h.id);
    panel.scrollTop=0;
-   if(panel.classList.contains('selection')){squad();globalThis.Q444Skins?.refresh?.()}
+   if(panel.classList.contains('selection')){selectFeedback();globalThis.Q444Skins?.refresh?.()}
    const stations=panel.querySelector('.ldHQOptions');
    if(stations)headquarters(stations,h);
    if(panel.classList.contains('ldBoard'))board();
@@ -219,8 +203,8 @@
    }else if(mode==='select'&&panel.classList.contains('selection')){
      if(k==='Escape')target=by('backSelect');
      if(k==='Enter'&&(active===rendered||active?.matches('.heroCard.chosen')))target=by('enterHero');
-     if(step||/^[1-3]$/.test(k)){
-       target=by('pick'+(step?(chosen+step+3)%3:Number(k)-1));focus=true;
+     if(step||/^[1-5]$/.test(k)){
+       target=by('pick'+(step?(chosen+step+chars.length)%chars.length:Number(k)-1));focus=true;
      }
    }
    if(!target)return;

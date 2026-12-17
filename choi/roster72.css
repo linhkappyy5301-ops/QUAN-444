@@ -1,0 +1,169 @@
+/* District directory and a single live character portrait. */
+#app #overlay #dialog.selection:has(.roster72):not(.hidden){
+ width:min(1100px,96vw)!important;max-height:96dvh!important;padding:0!important;margin:0!important;
+ background:#0f191b!important;border:1px solid #876543!important;box-shadow:0 22px 70px #000b!important;
+}
+#app #overlay #dialog.selection:has(.roster72)::before,#app #overlay #dialog.selection:has(.roster72)::after{display:none!important}
+.roster72{
+ --g72:clamp(12px,min(2vw,2.6vh),24px);--rule72:#ae8c5566;--paper72:#f6e6c8;
+ --tile72:clamp(70px,14vh,111px);--row72:clamp(55px,9.5vh,80px);
+ display:grid;grid-template-columns:1.22fr 1fr;grid-template-areas:'scene map' 'footer footer';
+ text-align:left;color:var(--paper72);font:600 calc(16px * var(--size))/1.25 var(--face);isolation:isolate;
+}
+.roster72 *{box-sizing:border-box}
+.roster72 .map72{grid-area:map;padding:var(--g72);min-width:0;background:linear-gradient(140deg,#213034,#101b1e 64%)}
+#app #overlay #dialog.selection .roster72 .map72 h2#panelTitle57,#app #overlay #dialog.selection .roster72 .map72 h2{
+ font:600 calc(clamp(28px,4.8vh,46px) * var(--size))/1.12 Hem444Panel,var(--display)!important;letter-spacing:.05em!important;
+ color:var(--paper72)!important;background:none!important;text-align:left!important;margin:0 0 .33em!important;
+}
+.roster72 .line72{display:flex;align-items:center;gap:10px;color:#eac078;text-transform:uppercase;font-size:.85em;letter-spacing:.17em;margin:0 0 7px}
+.roster72 .line72:after{content:'';flex:1;height:1px;background:var(--rule72)}
+.roster72 .region72+.region72{margin-top:calc(var(--g72)*.9)}
+.roster72 .region72+.region72 .line72{color:#c3acd7}
+.roster72 .zone72{display:grid;gap:8px;align-items:stretch;position:relative}
+.roster72 .trio72{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
+.roster72 .solo72{grid-template-columns:.88fr 1.12fr;align-items:center}
+.roster72 .trio72+.solo72{margin-top:calc(var(--g72)*.6)}
+#app #overlay #dialog.selection .roster72 .map72 button,#app #overlay #dialog.selection .roster72 #form72{
+ font:700 1.04em/1.14 var(--face)!important;letter-spacing:0!important;text-transform:none!important;color:var(--paper72)!important;
+ display:flex!important;align-items:center!important;justify-content:start!important;text-align:left!important;
+ padding:0!important;margin:0!important;width:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;
+ border-radius:2px!important;box-shadow:none!important;background:#0b1316!important;transform:none!important;
+ border:1px solid #566060!important;gap:7px!important;transition:border-color .15s,background-color .15s!important;text-shadow:none!important;
+}
+#app #overlay #dialog.selection .roster72 .map72 button.area72{
+ grid-column:1/-1;background:transparent!important;border:none!important;height:auto!important;align-self:stretch!important;
+ font-size:1.12em!important;flex-direction:row!important
+}
+#app #overlay #dialog.selection .roster72 .map72 .solo72 button.area72{grid-column:1!important}
+#app #overlay #dialog.selection .roster72 .area72 svg{color:#849294!important}
+#app #overlay #dialog.selection .roster72 .area72[aria-pressed=true] svg{color:#ffd082!important}
+.roster72 .area72 small{font-size:.81em;display:block;color:#cfb6e3;font-weight:500;margin-top:4px}
+#app #overlay #dialog.selection .roster72 .map72 button.unit72{
+ position:relative!important;flex-direction:column!important;justify-content:end!important;gap:0!important;height:var(--tile72)!important;
+ overflow:hidden!important;isolation:isolate!important;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--hero) 17%,#192427),#0c1519)!important;
+}
+#app #overlay #dialog.selection .roster72 .map72 button.unit72.chosen{
+ border-color:var(--hero)!important;box-shadow:inset 0 0 0 1px var(--hero)!important;background:linear-gradient(125deg,color-mix(in srgb,var(--hero) 34%,#182123),#0e1819)!important
+}
+#app #overlay #dialog.selection .roster72 .unit72 img{width:92%!important;min-height:0!important;height:calc(100% - 1.5em)!important;object-fit:contain!important;object-position:center bottom!important;image-rendering:auto!important}
+#app #overlay #dialog.selection .roster72 .unit72 strong{
+ width:100%!important;text-align:center!important;line-height:1.48!important;white-space:nowrap!important;font-size:.98em!important;background:#080f12bd!important;
+}
+#app #overlay #dialog.selection .roster72 .chosen strong{color:var(--hero)!important}
+#app #overlay #dialog.selection .roster72 .unit72 svg{display:none!important}
+#app #overlay #dialog.selection .roster72 .unit72.chosen svg{display:block!important;position:absolute!important;right:4px;top:4px;width:16px!important;height:16px!important;background:var(--hero);color:#0c1314;border-radius:50%;padding:1px;stroke-width:3}
+#app #overlay #dialog.selection .roster72 .map72 .solo72 button.unit72{
+ flex-direction:row!important;justify-content:start!important;gap:5%!important;height:var(--row72)!important;
+}
+#app #overlay #dialog.selection .roster72 .solo72 .unit72 img{height:93%!important;width:34%!important;align-self:end}
+#app #overlay #dialog.selection .roster72 .solo72 .unit72 strong{background:none!important;width:auto!important;white-space:normal!important;text-align:left!important;line-height:1.13!important;padding-right:14px}
+#app #overlay #dialog.selection .roster72 .map72 button.unit72:hover{border-color:#ffe7be!important}
+.roster72 .stage72{grid-area:scene;min-width:0;position:relative;overflow:hidden;isolation:isolate;background:#17232a;border-right:1px solid var(--rule72)}
+#set72,#actor72,.stage72:before,.stage72:after{position:absolute;inset:0;pointer-events:none}
+#set72{background-size:cover;background-position:center;z-index:-4;filter:saturate(.96)}
+.stage72:before{content:'';background:linear-gradient(4deg,#060b0ef2 0%,transparent 57%),linear-gradient(90deg,#070d10d9 0%,#090e1166 45%,#12141411 76%);z-index:-3}
+.stage72:after{content:'';background:radial-gradient(ellipse 30% 48% at 73% 58%,var(--glow72),transparent);opacity:.23;z-index:-2}
+#actor72{inset:7% 1% 12% 42%;z-index:-1}
+#actor72:before{content:'';position:absolute;bottom:-3%;left:8%;width:86%;height:8%;background:radial-gradient(ellipse,#000 4%,#0009 32%,transparent 69%)}
+#app #overlay #dialog.selection .roster72 #figure72{
+ display:block!important;width:100%!important;height:100%!important;object-fit:contain;object-position:center bottom;image-rendering:auto!important;
+ filter:drop-shadow(2px 5px 3px #0008);transform-origin:50% 100%;animation:develop72 .28s ease-out both;
+}
+#app #overlay #dialog.selection .roster72 .evolution72 #figure72{filter:drop-shadow(0 0 16px color-mix(in srgb,var(--glow72) 56%,transparent))}
+#actor72:has([src*="swallow"]){bottom:29%}
+#actor72:has([src*="swallow"]):before{bottom:-28%}
+#read72{position:absolute;inset:auto 0 7% 5%;text-shadow:0 2px 5px #050c10,0 0 20px #030608}
+#job72{font:700 1em/1.25 var(--face);color:var(--glow72);text-transform:uppercase;letter-spacing:.11em;margin-bottom:.45em}
+.name72{font:500 clamp(34px,4vw,60px)/1.08 Hem444Panel,var(--display);margin:0 0 .23em;max-width:57%;text-wrap:balance}
+.stats72{font-size:.87em;color:#f2dfba;white-space:nowrap}
+.move72{max-width:43%;font-size:1em;line-height:1.26;margin-top:.8em;min-height:2.55em;color:#faf2df}
+.mates72{display:flex;align-items:center;gap:7px;margin-top:1.1em}
+.mates72 span{letter-spacing:.09em;font-size:.8em;text-transform:uppercase;color:#e7d3ad}
+#app #overlay #dialog.selection .roster72 .mates72 img{height:2.2em!important;width:2.2em!important;object-fit:cover;background:#142124;border:1px solid #eace9b99;border-radius:50%;image-rendering:auto!important}
+#app #overlay #dialog.selection .roster72 #form72{
+ width:auto!important;position:absolute;right:5%;bottom:6.5%;padding:8px 11px!important;gap:6px!important;
+ font-size:.92em!important;color:var(--glow72)!important;border-color:var(--glow72)!important;background:#071215dc!important;
+}
+#app #overlay #dialog.selection .roster72 #form72:is(:hover,[aria-pressed=true]){background:var(--glow72)!important;color:#121619!important}
+#app #overlay #dialog.selection .roster72 .selectActions{
+ grid-area:footer;background:#0e1618!important;position:relative!important;inset:auto!important;border-top:1px solid var(--rule72);
+ padding:calc(var(--g72)*.63) var(--g72)!important;gap:10px!important;margin:0!important;align-items:center!important;display:flex!important
+}
+#app #overlay #dialog.selection .roster72 .selectActions button{
+ font:700 calc(clamp(15px,1.44vw,19px) * var(--size))/1.1 var(--face)!important;
+ width:auto!important;height:2.8em!important;min-height:0!important;margin:0!important;gap:.44em!important;padding:0 1.2em!important;
+ text-transform:uppercase!important;letter-spacing:.035em!important;justify-content:center!important;white-space:nowrap!important
+}
+#app #overlay #dialog.selection .roster72 .selectActions #enterHero{margin-left:auto!important;min-width:30%!important}
+@keyframes develop72{from{opacity:.18;transform:translateX(-4%)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#app #overlay #dialog.selection .roster72 #figure72{animation:none!important}}
+@media(max-width:980px){
+ .roster72{grid-template-columns:1fr 1fr;font-size:calc(14px * var(--size))}
+ .name72{font-size:clamp(29px,4vw,40px)}
+}
+@media(max-width:720px) and (orientation:portrait){
+ .roster72{display:flex;flex-direction:column;--g72:clamp(10px,1.95vh,16px);--tile72:clamp(60px,11vh,110px);--row72:clamp(44px,7.8vh,78px)}
+ .roster72 .stage72{order:-1;height:clamp(183px,33dvh,355px);border-right:0;border-bottom:1px solid var(--rule72)}
+ .roster72 .map72{position:relative}
+ #app #overlay #dialog.selection .roster72 .map72 h2#panelTitle57{font-size:25px!important;margin:0!important;position:absolute;top:calc(var(--g72)*.65);right:var(--g72)}
+ .roster72 .region72:first-of-type .line72{margin-right:122px}
+ .roster72 .trio72{gap:3px 6px}
+ .roster72 .line72{margin-bottom:5px}
+}
+@media(max-height:565px) and (orientation:landscape){
+ .roster72{--g72:clamp(7px,2.65vh,15px);--tile72:clamp(52px,17vh,90px);--row72:clamp(36px,12vh,60px);font-size:calc(clamp(12px,3.6vh,15px) * var(--size));grid-template-columns:1fr 1.06fr}
+ #app #overlay #dialog.selection .roster72 .map72 h2#panelTitle57{position:absolute;right:var(--g72);top:5px;font-size:21px!important;margin:0!important}
+ .roster72 .region72:first-of-type .line72{margin-right:112px}
+ .roster72 .line72{margin-bottom:3px}
+ .roster72 .trio72{gap:3px 6px}
+ .roster72 .region72+.region72{margin-top:7px}
+ #app #overlay #dialog.selection .roster72 .selectActions button{height:2.45em!important}
+}
+@media(max-width:720px),(max-height:500px){
+ #job72{font-size:.87em;margin-bottom:.23em}
+ .name72{font-size:clamp(26px,7.6vw,32px)}
+ .stats72{font-size:.76em}
+ .move72{font-size:.96em;margin-top:.53em;max-width:48%}
+ .mates72{margin-top:.55em}
+ #actor72{inset:4% 1% 17% 47%}
+ #read72{bottom:5%}
+ #app #overlay #dialog.selection .roster72 #form72{font-size:.87em!important;bottom:5%;padding:7px!important}
+ #app #overlay #dialog.selection .roster72 .selectActions{gap:5px!important;padding:8px!important}
+ #app #overlay #dialog.selection .roster72 .selectActions button{padding:0 7px!important;letter-spacing:0!important;font-size:calc(14px * var(--size))!important}
+}
+@media(max-width:420px){
+ #app #overlay #dialog.selection .roster72 .selectActions button{padding:0 6px!important;font-size:calc(13px * var(--size))!important}
+ #app #overlay #dialog.selection .roster72 .selectActions button svg{display:none!important}
+}
+/* Keep the active portrait visible beside keyboard hints. */
+#app #overlay #dialog.selection .roster72 .unit72 .keyHint59{right:auto!important;left:3px!important;top:3px!important}
+#app #overlay #dialog.selection .roster72 #form72 .keyHint59{position:static!important}
+#app #overlay #dialog.selection .roster72 #form72{min-height:38px!important}
+#app #overlay #dialog.selection .roster72 .solo72 .unit72 img{object-position:left bottom!important}
+#app #overlay #dialog.selection .roster72 .map72 .solo72 button.unit72{gap:2%!important;padding-left:5px!important}
+#app #overlay #dialog.selection .roster72 .region72+.region72 .area72 svg{color:#c3acd7!important}
+#actor72{bottom:16%}
+#actor72:before{height:10%;background:radial-gradient(ellipse,#000e 3%,#0009 23%,transparent 60%),radial-gradient(ellipse,color-mix(in srgb,var(--glow72) 46%,transparent),transparent 69%)}
+@media(min-width:721px) and (min-height:566px){
+ #app #overlay #dialog.selection .roster72 .trio72 .area72{min-height:30px!important}
+ #app #overlay #dialog.selection .roster72 #form72{min-height:42px!important}
+}
+@media(max-width:720px),(max-height:565px){
+ #actor72{bottom:22%}
+ #read72{bottom:6.7%}
+ #app #overlay #dialog.selection .roster72 .solo72 .unit72 img{object-position:center bottom!important}
+ #app #overlay #dialog.selection .roster72 .selectActions button{height:42px!important}
+ #app #overlay #dialog.selection .roster72 #form72{min-height:36px!important}
+}
+@media(max-height:380px) and (orientation:landscape){
+ .roster72{--row72:44px;--g72:7px}
+ #actor72{bottom:23%}
+ #app #overlay #dialog.selection .roster72 .selectActions{padding-block:5px!important}
+}
+@media(max-width:380px){
+ .name72{font-size:25px}
+ .move72{max-width:47%}
+ .roster72 .map72{padding:10px}
+ #app #overlay #dialog.selection .roster72 .selectActions button{font-size:12px!important}
+}

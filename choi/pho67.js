@@ -6,7 +6,8 @@
  const clamp01=n=>Math.max(0,Math.min(1,n)),pi2=Math.PI*2;
  const smooth=n=>{n=clamp01(n);return n*n*(3-2*n)};
  const reduce=()=>!!G.Q4J?.state.reduce;
- const valid=()=>ldAccepted&&Q4.spec&&player&&!G.Q59Tap?.active&&!G.Q444StreetHub?.active;
+ const touch=()=>typeof U4!=='undefined'&&U4.touch;
+ const valid=()=>(ldAccepted||G.Q59Tap?.active)&&Q4.spec&&player&&!G.Q444StreetHub?.active;
  const gold='#ff9940',cyan='#40d8f1',jade='#65edbc';
  const lights=new Map();
  function pool(x,y,w,h,c,a){
@@ -22,10 +23,12 @@
   ctx.drawImage(src,x-w,y-h,2*w,2*h);ctx.globalAlpha=old;
  }
  let age=0,safe=0,lamps=[],bursts=[],lastStep=0,pacing=0;
+ let lastX,lastY,airborne=false,side=1;
  const shakeFree=()=>reduce()||document.hidden;
  const tide=()=>G.Q64Meteor?.active&&G.Q64Meteor.state;
  function init(){
   age=safe=pacing=lastStep=0;bursts=[];
+  lastX=player?.x;lastY=player?.y;airborne=false;side=1;
   lamps=buildings.filter(b=>b.kind==='lamp'||b.kind==='demLight'||b.shop).slice(0,7);
  }
  Q4.onEnter.push(init);
@@ -35,38 +38,69 @@
   const value=step.apply(this,arguments);
   if(!valid()||room!==Q4.spec||mode!=='play'||document.hidden)return value;
   age+=dt;
-  if(G.Q61.fighting()||tide())safe=0;
+  if(G.Q59Tap?.active||G.Q61.fighting()||tide())safe=0;
   else if(G.Q61.canTalk())safe+=dt;
-  if(shakeFree())return value;
-  const speed=Math.hypot(player.vx,player.vy);
-  if(player.ground&&speed>36){
-   pacing+=Math.min(speed,400)*dt;
-   if(pacing>27&&age-lastStep>.082){
-    lastStep=age;pacing=0;
-    bursts.push({x:player.x,y:player.y,born:age,dash:player.dash>0});
-    if(bursts.length>6)bursts.shift();
+  const dx=player.x-lastX,dy=player.y-lastY,travel=Math.hypot(dx,dy);
+  lastX=player.x;lastY=player.y;
+  const land=player.ground&&airborne;
+  airborne=!player.ground;
+  while(bursts.length&&age-bursts[0].born>.58)bursts.shift();
+  if(shakeFree()||!(travel<70)||active===3&&over>0){
+   bursts.length=pacing=0;return value;
+  }
+  // Use actual floor contact. A wall, a teleport or a flight never leaves
+  // a wake. Alternating soles push two different rims of the reflection.
+  if(!airborne&&(land||travel>.01)){
+   pacing+=travel;
+   const dash=player.dash>0||G.Q72Duo?.rushing;
+   if(land||pacing>(dash?16:29)&&age-lastStep>(dash?.055:.092)){
+    const k=travel>.01?1/travel:0,off=land?0:4*side;
+    lastStep=age;pacing=0;side=-side;
+    const scene=S.scene();
+    const tint=over?chars[active].color:scene===1?'#81fff1':scene===2?'#ffcf87':'#95ddff';
+    bursts.push({x:player.x-dy*k*off,y:player.y+dx*k*off,born:age,dash,land,tint,
+     angle:Math.atan2(IX*dy-IY*dx,IX*dx+IY*dy)});
+    if(bursts.length>(touch()?4:6))bursts.shift();
    }
   }
   return value;
  };
  function wetTrail(){
   for(const o of bursts){
-   const p=(age-o.born)/.57;if(p>1)continue;
-   const [x,y]=pr(o.x,o.y,1),r=(o.dash?28:14)*Math.sqrt(p)+2;
-   ctx.globalAlpha=(1-p)*(o.dash?.8:.4);ctx.strokeStyle='#bcedea';ctx.lineWidth=.9;
-   ctx.beginPath();ctx.ellipse(x,y,r,r*.44,-.13,0,pi2);ctx.stroke();
-   if(o.dash)for(let j=0;j<5;j++){
-    ctx.fillStyle='#ffe7b8';ctx.fillRect(x+(hash(j,1)-.5)*r*2,y-Math.sin(p*Math.PI)*(4+j*4),2,2);
+   const p=(age-o.born)/.58,r=2+(o.land?39:o.dash?31:17)*Math.sqrt(p);
+   const x=o.u,y=o.v,fade=1-p;
+   ctx.strokeStyle=o.tint;ctx.lineWidth=o.land?1.4:1;
+   ctx.globalAlpha=fade*(o.land?.76:o.dash?.6:.42);
+   // A missing section on the leading edge makes the wake point backwards.
+   const gap=o.land?0:o.dash?1.48:.68;
+   ctx.beginPath();ctx.ellipse(x,y,r,r*ID,0,o.angle+gap,o.angle+pi2-gap);ctx.stroke();
+   if(o.dash||o.land){
+    pool(x,y,32,12,o.tint,.21*fade*fade);
+    ctx.fillStyle='#ffe7b8';
+    for(let j=0;j<4;j++){
+     const a=o.angle+2+j*.84;
+     ctx.fillRect(x+Math.cos(a)*r,y+ID*Math.sin(a)*r-4*p*fade*(5+j*3),2,1.4);
+    }
    }
   }
   ctx.globalAlpha=1;
  }
- function broken(x,y,h,col,opacity,t,seed){
+ function broken(x,y,h,col,opacity,t,seed,react=false){
+  if(x<-50||x>VW+50||y>VH||y+h<0)return;
+  let wave;
+  if(react)for(let j=bursts.length-1;j>=0;j--){
+   const o=bursts[j];
+   if(Math.abs(o.u-x)<35&&o.v>y-20&&o.v<y+h+20){wave=o;break}
+  }
+  const p=wave?(age-wave.born)/.58:1;
   ctx.fillStyle=col;
-  for(let n=0;n<17;n++){
+  const stride=touch()?2:1;
+  for(let n=0;n<17;n+=stride){
    const f=n/17,w=(2+hash(n,seed)*15)*(1+f);
-   ctx.globalAlpha=opacity*(1-f)*(.18+.72*hash(4*n,seed+8));
-   ctx.fillRect(x-w/2+Math.sin(n*21+t*2)*4+hash(seed,n)*4,y+f*h,w,1+hash(n,5)*1.3);
+   const rim=wave?(1-p)*clamp01(1-Math.abs(Math.abs(y+f*h-wave.v)-25*p)/14):0;
+   ctx.globalAlpha=clamp01(opacity*(1-f)*(.18+.72*hash(4*n,seed+8))+.29*rim);
+   ctx.fillRect(x-w/2+Math.sin(n*21+t*2)*4+hash(seed,n)*4+rim*(n%3?13:-13),
+    y+f*h,w*(1+.4*rim),1+hash(n,5)*1.3);
   }
   ctx.globalAlpha=1;
  }
@@ -138,28 +172,37 @@
   const h=tide(),dawn=S.scene()===2;
   ctx.fillStyle=h?'#05082351':dawn?'#5528340b':'#05162826';ctx.fillRect(0,0,VW,VH);
   ctx.globalCompositeOperation='lighter';
+  if(still)bursts.length=0;
+  for(const o of bursts)[o.u,o.v]=pr(o.x,o.y,1);
   for(const b of lamps){
    const [x,y]=pr(b.x+(b.shop?b.w*.48:24),b.y+b.d);
    if(x<-230||x>VW+230||y<-200||y>VH+170)continue;
    const col=stage?cyan:b.shop?b.seed%2?gold:'#f36148':gold;
    const gain=.82+.28*calm+.035*Math.sin(t*2+b.x);
    pool(x+16,y+40,165,91,col,.32*gain);pool(x+20,y+42,83,37,'#ffbc61',.23*gain);
-   broken(x+8,y+6,150,col,.59*gain,t,b.seed|0);
+   broken(x+8,y+6,150,col,.59*gain,t,b.seed|0,true);
   }
   // Breathing room at the entrance, independent of procedural building placement.
-  const a=pr(START.x+62,START.y-41);
+  const a=G.Q59Tap?.active?pr(521,427):pr(START.x+62,START.y-41);
   pool(a[0],a[1],243,145,stage?'#20bcb6':gold,.29+(still?0:.24*(1-smooth(age/4))));
   pool(u,v,133,78,over?chars[active].color:'#ffc878',over?.34:.16);
   pool(u,v+6,65,25,'#ffe19b',.17);
+  if(active===4){
+   // The lamp in Khang's hand casts a separate pool beside his boots.
+   const x=u+(player.face||1)*(over?35:22),f=.94+.06*Math.cos(t*14);
+   const fade=f/(1+Math.max(0,player.z||0)/45);
+   pool(x,v+2,58,20,gold,.31*fade);
+   broken(x,v+4,48,'#ffcf76',.68*fade,t,84,true);
+  }
   for(const c of crystals)if(!c.got&&inView(c.x,c.y,120)){
    const [x,y]=pr(c.x,c.y),tone=c.type==='blood'?'#fc415c':jade;
-   pool(x,y,66,32,tone,.19);broken(x,y,52,tone,.45,t,6);
+   pool(x,y,66,32,tone,.19);broken(x,y,52,tone,.45,t,6,true);
   }
   if(h){
    const [x,y]=pr(h.entity.x,h.entity.y);
    const q=h.phase==='fall'?smooth(h.age/1.2):1;
    pool(x,y,255,148,'#ff481b',.37*q);pool(x,y,114,48,gold,.42*q);
-   broken(x,y,126,gold,.9*q,t,44);
+   broken(x,y,126,gold,.9*q,t,44,true);
   }
   if(safe){
    const [x,y]=pr(EXIT.x,EXIT.y);
@@ -173,11 +216,13 @@
    }
   }
   wetTrail();shadows(u,v);
-  if(!still){
+  if(!still&&!dawn){
    ctx.lineWidth=1;ctx.strokeStyle='#c7ebfc';
-   for(let j=0;j<22;j++){
+   const drops=stage?6:touch()?12:22;
+   for(let j=0;j<drops;j++){
     const R=Q4.R,f=(t*.74+hash(j,2))%1;
     const p=pr(R.x0+hash(j,31)*(R.x1-R.x0),R.y0+hash(j,78)*(R.y1-R.y0));
+    if(p[0]<-14||p[0]>VW+14||p[1]<-6||p[1]>VH+6)continue;
     ctx.globalAlpha=(1-f)*.23;ctx.beginPath();ctx.ellipse(...p,2+11*f,1+4*f,0,0,pi2);ctx.stroke();
    }
   }
@@ -232,7 +277,7 @@
   const wash=stage?cyan:dawn?'#ffd896':'#ff9138';
   const shift=still?0:Math.sin(t*.34+Q4.idx)*17;
   pool(u-35,v-56,112,133,wash,.088);
-  const [sx,sy]=pr(START.x-36,START.y-120,130);
+  const [sx,sy]=G.Q59Tap?.active?pr(430,380,109):pr(START.x-36,START.y-120,130);
   if(!r){
    pool(sx,sy,288,247,wash,dawn?.21:.14);
    beam(sx,sy,242,103,wash,dawn?.34:.19);
@@ -248,7 +293,7 @@
    const m=still?1:smooth((safe-(b.x-Q4.R.x0)/880)/.52);
    pool(x,y,86,101,gold,m*.28);pool(x,y,52,25,'#ffcd83',m*.27);
   }
-  if(!still)for(let j=0;j<(VW<600?14:26);j++){
+  if(!still)for(let j=0;j<(touch()?12:VW<600?14:26);j++){
    const f=hash(j,52),x=((hash(j,12)*VW+Math.sin(j+t*.35)*14-ixCam*.18+VW*3)%VW),
     y=(hash(j,11)*VH-t*(5+8*f)-iyCam*.19+VH*50)%VH;
    if(Math.abs(u-x)<55&&Math.abs(v-39-y)<62)continue;

@@ -29,7 +29,7 @@
  let deck=[];
  function deal(except){
   if(!deck.length)deck=ldShuffle(list);
-  if(deck.at(-1)?.id===except&&deck.length>1)deck.unshift(deck.pop());
+  if(deck[deck.length-1]?.id===except&&deck.length>1)deck.unshift(deck.pop());
   return deck.pop().id;
  }
  function eligible(s,c){

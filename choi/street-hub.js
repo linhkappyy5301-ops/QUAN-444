@@ -100,7 +100,20 @@ const nodes=[];
 for(let y=G;y<H;y+=G)for(let x=G;x<W;x+=G)if(clearAt(x,y))nodes.push({x,y});
 const key=(x,y)=>y*W+x;
 const grid=new Map(nodes.map(n=>[key(n.x,n.y),n]));
-const links=new Map(nodes.map(n=>[n,[-G,0,G].flatMap(dx=>[-G,0,G].map(dy=>grid.get(key(n.x+dx,n.y+dy)))).filter(p=>p&&p!==n&&pass(n.x,n.y,p.x,p.y))]));
+// Build edges only for streets a path actually visits. A new game rarely
+// opens the hub before playing the first contract.
+const links=new Map();
+function neighbors(n){
+ if(!links.has(n)){
+  const exits=[];
+  for(let dx=-G;dx<=G;dx+=G)for(let dy=-G;dy<=G;dy+=G){
+   const p=grid.get(key(n.x+dx,n.y+dy));
+   if(p&&p!==n&&pass(n.x,n.y,p.x,p.y))exits.push(p);
+  }
+  links.set(n,exits);
+ }
+ return links.get(n);
+}
 function nearestNode(x,y,visible){
  let best=null,d=Infinity;
  const gx=Math.round(x/G)*G,gy=Math.round(y/G)*G;
@@ -120,7 +133,7 @@ function route(x,y,tx,ty){
  const queue=[s],prev=new Map([[s,null]]);
  for(let i=0;i<queue.length;i++){
   const q=queue[i];if(q===e)break;
-  for(const n of links.get(q))if(!prev.has(n)){prev.set(n,q);queue.push(n)}
+  for(const n of neighbors(q))if(!prev.has(n)){prev.set(n,q);queue.push(n)}
  }
  if(!prev.has(e))return[];
  const pts=exact?[{x:tx,y:ty}]:[];
@@ -139,7 +152,7 @@ function image(name){if(!assetsHub.has(name)){const i=new Image();i.src='assets/
 function hash(n){const v=Math.sin(n*91.731+5)*43758.5453;return v-Math.floor(v)}
 let fast=false;
 let root,canvas,c,mini,m,scene,sc,px=218,py=292,cx=0,cy=0,vw=900,vh=600,scale=1,raf=0,last=0,open=false,spots=[],npc=[],path=[],near=null,held=new Set(),dir=1,vel=0,walking=false,phase=0,dialogue=false,selected=null,zoneText='';
-let area=home,stick=null;
+let area=home,stick=null,watchSize=null;
 const folk=[
  ['chu-bay','Chú Bảy','Đang sửa xe',258,829,'Nhớ né dân thường, tụi nhỏ hay chạy ngang hẻm.'],
  ['co-tu','Cô Tư','Đang bán cơm',663,226,'Ăn rồi hãy đi làm nhiệm vụ, con.'],
@@ -184,7 +197,10 @@ function stamp(g,id,x,y,size,ink){
 let drawer=false,returnFocus,origin;
 const find=s=>root.querySelector(s);
 function close(){
- open=false;cancelAnimationFrame(raf);stop();root?.remove();root=null;dialogue=drawer=false;
+ open=false;cancelAnimationFrame(raf);watchSize?.disconnect();watchSize=null;stop();root?.remove();root=null;dialogue=drawer=false;
+ // Free the detached canvas and its backing store on constrained phones.
+ canvas=c=mini=m=scene=sc=null;
+ cachedStages.clear();
  if(origin)origin.inert=false;
  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
  clearKeys();
@@ -294,16 +310,19 @@ function enter(){
   if(stick&&stick.id!==e.pointerId){stick.cancelTap=true;return}
   if(drawer||dialogue||stick||e.button!==0)return;
   try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-  stick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,drag:false};
+  stick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,drag:false,box:canvas.getBoundingClientRect()};
  });
  canvas.addEventListener('pointermove',e=>{
   if(!stick||e.pointerId!==stick.id)return;
   const dx=e.clientX-stick.x,dy=e.clientY-stick.y,d=Math.hypot(dx,dy);
   if(!stick.drag&&d<9)return;
-  const ui=find('.shStick'),box=canvas.getBoundingClientRect();
-  if(!stick.drag){stick.drag=true;path=[];selected=null;ui.hidden=false;
-   ui.style.left=stick.x-box.left+'px';ui.style.top=stick.y-box.top+'px'}
-  stick.dx=dx/Math.max(34,d);stick.dy=dy/Math.max(34,d);
+  const ui=find('.shStick'),box=stick.box;
+  if(!stick.drag){stick.drag=true;path=[];selected=null;ui.hidden=false}
+  // Follow an overdrag. Moving a thumb back a few mm now changes direction
+  // even after dragging it right across the pavement.
+  stick.dx=dx/Math.max(30,d);stick.dy=dy/Math.max(30,d);
+  if(d>30){stick.x=e.clientX-stick.dx*30;stick.y=e.clientY-stick.dy*30}
+  ui.style.left=stick.x-box.left+'px';ui.style.top=stick.y-box.top+'px';
   ui.firstElementChild.style.transform='translate('+stick.dx*30+'px,'+stick.dy*30+'px)';
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
@@ -317,6 +336,10 @@ function enter(){
   setTarget(a&&Math.hypot(a.x-q.x,a.y-q.y)<108?a:q)
  });
  buildScene();resize();
+ if(typeof ResizeObserver!=='undefined'){
+  watchSize=new ResizeObserver(()=>{if(open){releaseStick();resize()}});
+  watchSize.observe(canvas);
+ }
  camera(0);
  syncAction();find('#shPlaces').focus({preventScroll:true});raf=requestAnimationFrame(frame);
 }
@@ -324,7 +347,16 @@ function rect(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
 function sprite(g,im,x,y,h,flip=1){if(!im?.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()}
 function npcSprite(n,t){const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
 function heroSprite(t){
- const i=chosen||0,h=[75,70,72][i],tick=Math.floor(t*24/1000)/24,cycle=phase%1;
+ const i=chosen||0,h=[75,70,72,75,78][i],tick=Math.floor(t*24/1000)/24,cycle=phase%1;
+ if(i===3||i===4){
+  const art=globalThis.Q72Art,id=chars[i].normal;
+  const reduced=globalThis.Q4J?.state?.reduce,step=walking&&!reduced?cycle:null;
+  const lift=step==null?0:Math.abs(Math.sin(step*Math.PI*2))*(vel>125?3:1.8);
+  const lean=step==null?0:dir*Math.min(.095,vel*.00053);
+  if(art?.walk&&!reduced)art.walk(c,id,px,py-lift,h,dir,1,lean,tick,step);
+  else art?.draw(c,id,px,py,h,dir);
+  return;
+ }
  const skins=globalThis.Q444Skins,move=walking?'run':'idle',skin=skins?.current||'original';
  if(i===0&&globalThis.Duy24&&!globalThis.Q4J?.state?.reduce){
   c.save();c.translate(px,py);
@@ -626,7 +658,10 @@ function syncAction(){
 }
 function frame(t){
  if(!open)return;
- const dt=last?Math.min(.07,(t-last)/1000):0;last=t;resize();
+ raf=requestAnimationFrame(frame);
+ if(document.hidden){last=0;return}
+ const dt=last?Math.min(.07,(t-last)/1000):0;last=t;
+ if(!watchSize)resize();
  let dx=0,dy=0,strength=1;
  if(!dialogue&&!drawer&&!document.querySelector('dialog[open]')){
   dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));
@@ -641,8 +676,8 @@ function frame(t){
    if(path.length){dx=path[0].x-px;dy=path[0].y-py}
   }
  }
- const mag=Math.hypot(dx,dy),speed=(fast||held.has('shift'))?224:142;
- vel+=((mag?speed*strength:0)-vel)*Math.min(1,dt*12);
+ const mag=Math.hypot(dx,dy),speed=(fast||held.has('shift'))?265:188;
+ vel+=((mag?speed*strength:0)-vel)*(1-Math.exp(-dt*25));
  walking=false;
  if(mag){
   const d=Math.min(vel*dt,path.length?mag:Infinity);
@@ -667,7 +702,7 @@ function frame(t){
   if(!path.length)selected=null;
  }
  syncAction();
- drawWorld(t);drawMini();raf=requestAnimationFrame(frame)
+ drawWorld(t);drawMini()
 }
 window.addEventListener('keydown',e=>{
  if(!open||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
@@ -682,7 +717,10 @@ window.addEventListener('keydown',e=>{
  else if(!dialogue&&!drawer)held.add(k)
 },true);
 window.addEventListener('keyup',e=>{if(open){held.delete(e.key.toLowerCase());e.stopImmediatePropagation()}},true);
-window.addEventListener('blur',()=>{held.clear();releaseStick()});
+for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>{
+ if(open&&stick&&stick.id===e.pointerId)releaseStick();
+});
+window.addEventListener('blur',()=>{if(open)stop()});
 function inject(){const host=document.querySelector('#dialog .ldHQOptions')||document.querySelector('#dialog .ldActions');if(!host||host.querySelector('#streetHubBtn'))return;const b=document.createElement('button');b.id='streetHubBtn';b.innerHTML='<b>VÀO PHỐ</b>';b.title='Cửa hàng và hợp đồng';b.onclick=enter;host.prepend(b)}
 const hq=ldHQ,board=ldBoard;ldHQ=function(){hq.apply(this,arguments);inject()};ldBoard=function(){board.apply(this,arguments);inject()};document.getElementById('headquarters').onclick=ldHQ;
 globalThis.Q444StreetHub={enter,releaseInput(){if(open)stop()},get active(){return open},get position(){return{x:px,y:py,zone:area.i,walking,remaining:path.length}},world:{W,H,ZW,ZH,landmarks,missionLoc,clearAt,route,zones,zoneAt,slide,pass}};

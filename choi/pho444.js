@@ -147,14 +147,26 @@
  const S=globalThis.Q4Street;if(!S)return;
  const warm=['#ffc270','#88dcff','#ffdb8d'];
  const reduced=()=>!!globalThis.Q4J?.state?.reduce;
+ const touch=()=>typeof U4!=='undefined'&&U4.touch;
+ // The six lamp colours and the shop/tunnel lights are constant across rooms.
+ // Reusing their alpha masks avoids gradient construction on every frame.
+ const masks=new Map();
  function spot(x,y,rx,ry,col){
-  ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);light(0,0,rx,col);ctx.restore();
+  if(x+rx<0||x-rx>VW||y+ry<0||y-ry>VH)return;
+  let source=masks.get(col);
+  if(!source){
+   source=document.createElement('canvas');source.width=source.height=128;
+   const c=source.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64);
+   g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
+   c.fillStyle=g;c.fillRect(0,0,128,128);masks.set(col,source);
+  }
+  ctx.drawImage(source,x-rx,y-ry,2*rx,2*ry);
  }
  S.lights=function(t){
   const i=S.scene(), col=warm[i], R=Q4.R, isNight=i!==2;
-  const moving=!reduced();
+  const moving=!reduced(),mobile=touch();
   if(!moving)t=0;
-  ctx.save();
+  ctx.save();ctx.imageSmoothingEnabled=true;
   for(const b of buildings){
    if(!inView(b.x,b.y,340))continue;
    const y=b.y+b.d;
@@ -163,7 +175,7 @@
     const [u,v]=pr(x,y,0);
     spot(u,v,132,68,col+'58');spot(u,v,75,43,col+'5f');
     if(b.kind==='demLight'){
-     for(let n=0;n<27;n++){
+     for(let n=0;n<27;n+=mobile?2:1){
       const w=hash(n,b.x)*27+3;
       const dy=6+3.3*n;
       const px=u+Math.sin(n*.33+t*1.5)*5;
@@ -207,12 +219,14 @@
   ctx.beginPath();ctx.moveTo(top[0]-6,top[1]);ctx.lineTo(top[0]+6,top[1]);
   ctx.ellipse(...base,60,22,0,0,Math.PI);ctx.closePath();ctx.fill();
   ctx.fillStyle=col+'a8';
-  if(!reduced())for(let k=0;k<12;k++){
+  if(!reduced())for(let k=0;k<(touch()?6:12);k++){
    const f=(hash(k,b.x)+t*.21)%1;
    ctx.fillRect(top[0]+(hash(k,b.y)-.5)*(10+78*f)+Math.sin(k+t)*3,top[1]+f*(base[1]-top[1]),1.5,1.5);
   }
   ctx.restore();
  };
+ // Stable drop coordinates persist when switching from touch to a keyboard.
+ const drops=Array.from({length:110},(_,j)=>[hash(j,33),hash(j,52),.84+hash(j,13)*.41]);
  S.weather=function(t){
   if(!ldAccepted||!Q4.spec)return;
   const i=S.scene(), port=VH>VW;
@@ -224,12 +238,12 @@
   }
   if(!reduced()){
    ctx.fillStyle=['#b5dbef54','#abe3ed65','#ffe1a3bc'][i];
-   const n=i===0?(port?60:110):32;
+   const n=i===0?(touch()?(port?44:68):port?60:110):touch()?20:32;
+   const vx=i===0?-48:12,vy=i===0?240:i===1?41:-14;
    for(let j=0;j<n;j++){
-    const vx=i===0?-48:12,vy=i===0?240:i===1?41:-14;
-    const f=.84+hash(j,13)*.41;
-    const x=((VW*hash(j,33)+vx*t*f-ixCam*.21)%VW+VW)%VW;
-    const y=((VH*hash(j,52)+vy*t*f-iyCam*.15)%VH+VH)%VH;
+    const [a,b,f]=drops[j];
+    const x=((VW*a+vx*t*f-ixCam*.21)%VW+VW)%VW;
+    const y=((VH*b+vy*t*f-iyCam*.15)%VH+VH)%VH;
     ctx.fillRect(x|0,y|0,i===0?1:2,i===0?6:2);
    }
   }

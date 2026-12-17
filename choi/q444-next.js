@@ -69,6 +69,7 @@ function resumePerson(n,msg){n.done=true;play();if(msg)toast(msg)}
 const CRYSTALS=[{name:'Thạch Anh Trắng',cost:22,cd:8,col:'#dfefe2',desc:'Khiên 5s và kết tinh kẻ địch quanh mình'},{name:'Tinh Thể Tím',cost:26,cd:7,col:'#c0a1dc',desc:'Bùng nổ diện rộng, sát thương và choáng'},{name:'Nguyệt Thạch Xanh',cost:24,cd:9,col:'#8dcad5',desc:'Hồi máu và đóng băng mục tiêu gần nhất'}];
 function skillSpec(index=0){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới địch nhìn thấy trong tầm xa; dạng Quái tầm 340'}:{name:'Thiết Trảo',cost:22,cd:5,desc:'Quét cận chiến và làm choáng'};
  if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi 1 dị thể đã quét hỗ trợ 10 giây'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
+ if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};
 }
 function damage(e,n,own=true){if(!e||e.dead)return;e===boss?hitBoss(n,own):hitEnemy(e,n,own)}
@@ -77,10 +78,14 @@ function q4Use(index){
  const fx=globalThis.Q59FX;
  return fx?fx.skill(index,()=>trySkill(index)):trySkill(index);
 }
-function trySkill(index){if(mode!=='play'||!player||!party[active])return false;const s=skillSpec(index),p=party[active];
- if(index===1&&active!==0){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('CHƯA CÓ HỒ SƠ DỊ THỂ · QUÉT TRƯỚC');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
+function trySkill(index){if(mode!=='play'||!player||!party[active]||!([0,1].includes(index)))return false;const s=skillSpec(index),p=party[active];
+ if(index===1&&(active===1||active===2)){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('CHƯA CÓ HỒ SƠ DỊ THỂ · QUÉT TRƯỚC');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
  if(Q.cool[index]>0||p.energy<s.cost){toast(Q.cool[index]>0?'KỸ NĂNG ĐANG HỒI':'KHÔNG ĐỦ EN');return false}
  const spend=()=>{p.energy-=s.cost;Q.cool[index]=s.cd;player.attack=.32};
+ if(active>=3){
+  if(!globalThis.Q72Duo.cast(index,spend))return false;
+  refreshDock();return true;
+ }
  if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?340:240)[0];if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.62};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,'#e3aa80',50,.35);q4Sfx('rush');toast(s.name);return true}
  if(active===0){const list=targets(player,over>0?132:102);if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){damage(e,p.atk*(over>0?2.2:1.6));e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,'#d9806c',130,.5);q4Sfx('heavy')}
  else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('QUÉT DỊ THỂ TRƯỚC KHI TRIỆU HỒI');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
@@ -136,7 +141,7 @@ function q4EnemyTick(dt){
  }
 }
 const oldUpdate=update;
-update=function(dt){if(mode==='play'){Q.cool=Q.cool.map(v=>Math.max(0,v-dt));updateRush(dt);updateAlly(dt)}oldUpdate(dt);if(mode==='play'){q4EnemyTick(dt);refreshDock();if(areaTime-Q.lastTrackAt>2){Q.lastTrackAt=areaTime;q4ChooseMusic(false)}}};
+update=function(dt){if(mode==='play'){Q.cool=Q.cool.map(v=>Math.max(0,v-dt));updateRush(dt);updateAlly(dt);globalThis.Q72Duo?.tick(dt)}oldUpdate(dt);if(mode==='play'){q4EnemyTick(dt);refreshDock();if(areaTime-Q.lastTrackAt>2){Q.lastTrackAt=areaTime;q4ChooseMusic(false)}}};
 // Preserve original beats, switch to original extra loops depending on context.
 const tracks={menu:'assets/q444/menu-fossil.mp3',city:'assets/hem-444-midnight.mp3',sewer:'assets/cong-b3-low-frequency.mp3',combat:'assets/q444/combat-iron.mp3',boss:'assets/q444/boss-pressure.mp3',duel:'assets/q444/duel-tape.mp3'};
 function q4Track(){if(mode==='duel5'||mode==='duelEnd5')return 'duel';if(mode==='play'){if(boss?.awake&&!boss.dead&&dist(boss,player)<420)return 'boss';if(typeof U4!=='undefined'&&U4.combat)return 'combat';return stage===1||stage===3?'sewer':'city'}return 'menu'}

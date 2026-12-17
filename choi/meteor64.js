@@ -103,6 +103,7 @@
   if(projectile.apply(this,arguments))return true;
   const e=available();
   if(!q.enemy&&e&&dist(e,q)<28&&visible(q,e)){
+   if(q.duo){G.Q72Duo.collide(q,e);return true}
    q.life=0;hitEnemy(e,q.dmg);
    if(q.type==='scan')e.marked=3;
    if(q.type==='arrow'&&q.evo)e.frozen=1.2;

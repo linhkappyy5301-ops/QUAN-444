@@ -169,7 +169,7 @@
    case 'step':case 'land':{
     const landing=event==='land',force=landing?1.65:limit((o.speed||150)/190,.39,1.14);
     const floor=o.material??['wet','metal','wood'][area];
-    const foot=[148,178,194][hero]||155;
+    const foot=[148,178,194,202,126][hero]||155;
     tone(0,foot,63,landing?.15:.083,.026*force);
     if(floor==='metal'){
      air(.004,1930,535,.091,.038*force);
@@ -184,8 +184,21 @@
     break;
    }
    case 'dash':
+    if(hero===4){
+     for(const at of [0,.047,.097])air(at,1070,360,.12,.055,.013);
+     tone(.022,207,89,.16,.028);break;
+    }
     air(0,470,3020,.145,.102,.039);air(.044,1700,210,.139,.097,.019);break;
    case 'attack':
+    if(hero===3){
+     // A blade cuts through air. In swallow form it whistles on the rise.
+     air(0,4800,900,.113,.093,.012);
+     tone(.008,o.strong?740:1510,o.strong?1870:1090,.105,.019);break;
+    }
+    if(hero===4){
+     for(const at of [0,.037,.079])air(at,1740,680,.072,.061,.014,1.5);
+     layer('triangle',.024,197,304,.112,.021);break;
+    }
     if(hero===0){
      // The jab snaps, the hook sweeps low and the uppercut rises before a
      // short release. A real body impact still comes from the hit event.
@@ -211,17 +224,44 @@
     break;
    case 'hit':
     thud(0,o.strong?.066:.046,hero===0?213:175);
+    if(hero===3){air(0,3950,1750,.071,.062);tone(.009,1330,817,.081,.015);break}
+    if(hero===4){air(.008,1340,281,.138,.075);tone(.014,294,137,.18,.018);break}
     if(hero===0)tone(.006,874,754,.095,.013);
     else if(hero===1)air(.009,2580,645,.082,.072);
     else{tone(.003,glass*1.87,glass*1.64,.145,.021);air(0,5100,1630,.064,.041)}
     break;
    case 'ult':
+    if(hero===3){
+     air(0,605,4200,.182,.125,.052);air(.073,3100,392,.199,.124,.015);
+     thud(.13,.062,235);tone(.094,1680,683,.14,.019);break;
+    }
+    if(hero===4){
+     // Two knocks under the pavement and a scraping answer.
+     thud(0,.074,130);thud(.115,.061,116);
+     air(.085,432,1240,.43,.086,.13,2);
+     layer('triangle',.143,118,68,.52,.046,.085);break;
+    }
     // V cycles the photo or crystal for the other two leads.
     if(hero===1){air(0,3560,1210,.046,.087);air(.045,2340,765,.032,.063);break}
     if(hero===2){tone(0,glass,glass,.2,.032);tone(.025,glass*2.13,glass*2.13,.14,.012);break}
     for(let i=0;i<3;i++)air(.034*i,3780-i*380,365,.12,.082,.01);
     thud(.067,.072,237);tone(.075,638,587,.293,.026);break;
    case 'evolve':{
+    if(hero===3){
+     air(0,262,4060,.38,.103,.068);
+     for(const at of [.04,.152,.281]){
+      tone(at,970,2250,.09,.023,.009);
+      tone(at+.053,2020,1120,.111,.019);
+     }
+     air(.323,4270,560,.33,.1,.018);thud(.33,.054,140);break;
+    }
+    if(hero===4){
+     layer('triangle',0,83,165,.67,.056,.09);
+     for(const at of [.018,.096,.173,.242,.298,.34])
+      air(at,620+at*2300,1830-at*3000,.16,.076,.021);
+     tone(.243,436,331,.59,.039);tone(.246,767,631,.41,.023);
+     thud(.32,.078,170);break;
+    }
     if(hero===0){
      const source=c.createBufferSource(),g=c.createGain();
      source.buffer=noise;source.connect(g).connect(dest);
@@ -240,6 +280,17 @@
     break;
    }
    case 'skill':case 'support':{
+    if(hero===3){
+     air(0,3480,193,.26,.11,.032);
+     layer('triangle',.061,260,113,.223,.036);
+     tone(.128,1280,1450,.117,.014);break;
+    }
+    if(hero===4){
+     // Brass lantern latch with the low breath of the fire underneath.
+     air(0,1980,745,.051,.108);tone(.011,467,438,.41,.029);
+     tone(.019,883,854,.24,.015);air(.034,276,1630,.36,.095,.084);
+     thud(.054,.056,156);break;
+    }
     if(hero===0){
      // Bowed steel, two inharmonic partials and a passing pressure wave.
      layer('triangle',0,93,262,.232,.047,.045);

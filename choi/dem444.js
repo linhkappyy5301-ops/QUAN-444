@@ -388,7 +388,7 @@ hitEnemy=function(e,n,own=true){
  const was=e&&!e.dead,hp=e?.hp;
  const r=hit.apply(this,arguments);
  if(!G.Q59FX&&was&&own&&ldAccepted&&e.hp<hp){
-  state.echo.push({x:e.x,y:e.y,z:(e.z||0)+27,life:.23,angle:Math.atan2(e.y-player.y,e.x-player.x),color:[gold,cyan,'#d69bff'][active],kill:e.dead});
+  state.echo.push({x:e.x,y:e.y,z:(e.z||0)+27,life:.23,angle:Math.atan2(e.y-player.y,e.x-player.x),color:[gold,cyan,'#d69bff'][active]??chars[active].color,kill:e.dead});
   if(state.echo.length>14)state.echo.shift();
  }
  return r;

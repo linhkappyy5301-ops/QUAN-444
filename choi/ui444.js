@@ -1,7 +1,7 @@
 'use strict';
 // QUẬN 444 · UI "Hẻm Máy" (mobile touch layer). Loads LAST, after district25.js.
 // Wraps update/draw/updateHUD/ui/pause without editing earlier files. Reversible: remove this script + ui444.css.
-const U4={T:44,G:22,grid:false,stick:{id:null,x:0,y:0,ox:0,oy:0,t0:0,moved:false,mag:0},step:null,stepT:0,path:null,pathGoal:null,pathCB:null,
+const U4={T:44,G:22,grid:false,stick:{id:null,x:0,y:0,ox:0,oy:0,mag:0},step:null,stepT:0,path:null,pathGoal:null,pathCB:null,
  combat:false,combatT:0,pin:null,expanded:false,expandAt:0,navPath:[],navAt:0,cells:null,cellsFor:null,info:null,ctxKind:'scan',touch:false};
 try{U4.grid=JSON.parse(localStorage.getItem('qt444-ui')||'{}').grid===true}catch(e){}
 function u4Save(){try{localStorage.setItem('qt444-ui',JSON.stringify({grid:U4.grid}))}catch(e){}}
@@ -12,7 +12,16 @@ const u4h=(tag,attrs={},html='')=>{let e=document.createElement(tag);for(let k i
 const U4V={ay:.55,port:false,k:1};
 
 // ---------- world <-> screen ----------
-function u4CanvasBox(){let c=u4$('game');if(!c||!c.getBoundingClientRect)return null;let r=c.getBoundingClientRect(),fit=(typeof getComputedStyle==='function'?getComputedStyle(c).objectFit:'contain')||'contain',s=(fit==='cover'?Math.max:Math.min)(r.width/VW,r.height/VH);return {s,ox:r.left+(r.width-VW*s)/2,oy:r.top+(r.height-VH*s)/2}}
+// Cache geometry until the viewport or HUD changes. Projecting the edge
+// marker and all tap candidates no longer forces layout on each draw.
+function u4CanvasBox(){
+ if(U4V.box)return U4V.box;
+ const c=u4$('game'),r=c?.getBoundingClientRect?.();
+ if(!r?.width||!r.height)return null;
+ const cover=typeof getComputedStyle==='function'&&getComputedStyle(c).objectFit==='cover';
+ const s=(cover?Math.max:Math.min)(r.width/VW,r.height/VH);
+ return U4V.box={s,ox:r.left+(r.width-VW*s)/2,oy:r.top+(r.height-VH*s)/2};
+}
 function u4W2S(x,y,z=0){let b=u4CanvasBox();if(!b)return [0,0];let p=pr(x,y,z);return [b.ox+p[0]*b.s,b.oy+p[1]*b.s]}
 function u4S2W(sx,sy){let b=u4CanvasBox();if(!b)return null;let cx=(sx-b.ox)/b.s,cy=(sy-b.oy)/b.s,a=(cx-VW*.5)/IZOOM,bb=(cy-VH*U4V.ay)/(ID*IZOOM),det=IX*IX+IY*IY;return {x:ixCam+(IX*a-IY*bb)/det,y:iyCam+(IY*a+IX*bb)/det}}
 // screen-input vector that update() turns into world direction (dx,dy)
@@ -65,11 +74,25 @@ function u4NavTarget(){
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
  let he=(ch.role.split('·')[1]||'').trim();
  if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
+  if(ch.key==='thien'||ch.key==='khang'){
+   const dao=ch.key==='thien',split=!dao&&evo;
+   const name=dao?(evo?'Én chớp':'Phi dao'):'Thả bướm';
+   const eff=dao?'Đánh dấu 3 giây để Xuyên ảnh từ xa.':'Ưu tiên hướng đang đi. Gieo bùa 4 giây rồi Lên đèn để kích nổ.';
+   return {name,he,rows:[split?'Sát thương '+Math.round(c.atk*buff*1.8*.68)+' × 3 luồng':'Sát thương '+dmg,
+    'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm 500',eff+(dao&&evo?' Điện giật lan sang một mục tiêu.':'')]};
+  }
   let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh quét':'Tên tinh thể',eff=active===0?'Đánh mọi dị thể trong tầm '+(evo?110:86)+' quanh hướng nhắm.':active===1?'Đạn ảnh đánh dấu dị thể 3 s (+25% sát thương nhận vào).':'Tên tinh thể tầm xa.'+(evo?' Tiến hóa: 3 tên, kết tinh địch 2,1 s.':' Tiến hóa: 3 tên + kết tinh.');
   return {name,he,rows:['Sát thương '+dmg+(buffs.length?' (Flash ×'+buffs.length+')':'')+(evo?' · TIẾN HÓA ×1.8':''),'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm '+(active===0?(evo?110:86):500),eff]}}
- if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt','Lướt theo hướng đang đi']};
+ if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt',ch.key==='khang'?'Lướt thả bướm gieo bùa lên quái gần bên.':'Lướt theo hướng đang đi']};
  if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
- if(id==='over')return {name:'Quá tải · '+ch.evolution,he:he,rows:[evo?'Đang tiến hóa: còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4','Kéo dài '+EVOTIME+' s · Sát thương ×1.8 · Tốc độ ×1.16','Cần 100% năng lượng tiến hóa và 4 đòn trúng']};
+ if(id==='over'){
+  const bonus=ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
+   ch.key==='khang'?'Bướm tách 3 luồng, mỗi luồng gây 68% sát thương.':'';
+  return {name:'Quá tải · '+ch.evolution,he,rows:[
+   evo?'Đang tiến hóa · còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4',
+   'Kéo dài '+EVOTIME+' s · Sát thương ×1,8 · Tốc độ ×1,16',
+   bonus||'Cần 100% năng lượng tiến hóa và 4 đòn trúng']};
+ }
  if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[ldGear==='medkit'?(ldKitUsed?'Đã dùng trong hợp đồng này':'Chạm để hồi 35 HP ngay (1 lần)'):'Trang bị bị động, đang có hiệu lực',g.desc]}}
  if(id.startsWith('sup')){let i=+id.slice(3),cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
   let rows=i===1?['Flash: +19% sức mạnh, +17% tốc đánh mỗi tầng (tối đa 3, 6 s)','Đánh dấu dị thể trong 175 trong 3 s']:i===2?['Khiên chặn 1 đòn trong 5 s','Kết tinh dị thể trong 190: 3,4 s (boss 1,8 s)']:['Đột kích: 39 sát thương (boss 48)','Đánh mọi dị thể trong 145'];
@@ -84,24 +107,49 @@ function u4HideInfo(){let el=u4$('u4info');if(el)el.classList.remove('show');U4.
 // opts: down(fn) fires on press, up(fn) fires on short release, hold(ms)=info delay, holdAct(fn) replaces info, release(fn) always on release
 // Each gesture owns a pointer. Interruptions release every held action without firing taps.
 const u4ReleaseInputs=[];
+// A contact outlives its hit target on some WebViews, particularly when a
+// second finger hides a button. Keep a fallback for failed pointer capture.
+const u4Contacts=new Map();
+function u4Capture(el,e,end,move){
+ const id=e.pointerId;
+ u4Contacts.set(id,{el,end,move});
+ try{el.setPointerCapture(id)}catch(_){}
+}
+for(const type of ['pointermove','pointerup','pointercancel']){
+ document.addEventListener(type,e=>{
+  const c=u4Contacts.get(e.pointerId);
+  if(!c)return;
+  if(e.target===c.el||c.el.contains?.(e.target))return;
+  if(type==='pointermove')c.move?.(e);
+  else c.end(e);
+ },true);
+}
+function u4Inside(el,e,slop=12){
+ if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return true;
+ const r=el.getBoundingClientRect();
+ return e.clientX>=r.left-slop&&e.clientX<=r.left+r.width+slop&&
+  e.clientY>=r.top-slop&&e.clientY<=r.top+r.height+slop;
+}
 function u4Btn(el,opts){
  let timer=null,held=false,pid=null;
  const end=e=>{
   if(pid===null||(e&&e.pointerId!==pid))return;
+  u4Contacts.delete(pid);
   pid=null;clearTimeout(timer);el.classList.remove('pressed');
   const wasHeld=held;held=false;
   if(opts.release)opts.release();
   if(wasHeld)u4HideInfo();
-  if(!wasHeld&&opts.up&&e?.type==='pointerup'&&mode==='play')opts.up();
+  if(!wasHeld&&opts.up&&e?.type==='pointerup'&&mode==='play'&&u4Inside(el,e))opts.up();
  };
+ const move=e=>{if(opts.up&&pid===e.pointerId&&!u4Inside(el,e))end()};
  u4ReleaseInputs.push(()=>end());
  el.addEventListener('pointerdown',e=>{
   if(mode!=='play'||pid!==null||e.button>0)return;
   e.preventDefault();e.stopPropagation();pid=e.pointerId;
-  try{el.setPointerCapture(pid)}catch(_){}
+  u4Capture(el,e,end,move);
   held=false;el.classList.add('pressed');
   if(opts.down)opts.down();
-  if(!opts.info&&!opts.holdAct)return;
+  if(pid===null||(!opts.info&&!opts.holdAct))return;
   timer=setTimeout(()=>{
    if(pid===null||mode!=='play')return;
    held=true;
@@ -109,6 +157,7 @@ function u4Btn(el,opts){
    else if(opts.info)u4ShowInfo(typeof opts.info==='function'?opts.info():opts.info,el)
   },opts.hold||450)
  });
+ el.addEventListener('pointermove',move);
  for(let n of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,end);
  el.addEventListener('contextmenu',e=>e.preventDefault())
 }
@@ -144,7 +193,17 @@ function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
  u4Bind()}
 function u4Bind(){
  u4Btn(u4$('u4attack'),{down:()=>{keys.attack=true;attack()},release:()=>{keys.attack=false}});
- u4Btn(u4$('u4dash'),{down:()=>{u4Cancel();dash()},info:'dash'});
+ u4Btn(u4$('u4dash'),{down:()=>{
+  u4Cancel();
+  // A flick and dash may land in the same frame. Use the current stick,
+  // even before the next physics step has turned the avatar.
+  const s=U4.stick;
+  if(s.mag&&!player.dash&&dashCD<=0&&party[active].energy>=18){
+   const dx=IX*s.x-IY*s.y,dy=IY*s.x+IX*s.y,n=Math.hypot(dx,dy)||1;
+   player.dx=dx/n;player.dy=dy/n;if(Math.abs(s.x)>.08)player.face=Math.sign(s.x);
+  }
+  dash();
+ },info:'dash'});
  u4Btn(u4$('u4jump'),{down:()=>jump(),info:'jump'});
  u4Btn(u4$('u4over'),{up:()=>overload(),info:'over',hold:350});
  u4Btn(u4$('u4bag'),{up:u4UseKit,info:'bag',hold:350});
@@ -190,17 +249,77 @@ function u4Bind(){
  });
  let ms=null;u4$('u4more').addEventListener('pointerdown',e=>{ms=e.clientY;U4.expandAt=Date.now()});u4$('u4more').addEventListener('pointerup',e=>{if(ms!==null&&e.clientY-ms<-25)u4Expand(false);ms=null});
  u4$('u4list').addEventListener('click',e=>{let b=e.target.closest('[data-pin]');if(!b)return;let i=+b.dataset.pin;U4.pin=U4.pin===i?null:i;U4.expandAt=Date.now();u4RenderQuest(true)});
- // movement pad: floating joystick + tap-to-move
- let pad=u4$('u4pad');
- pad.addEventListener('pointerdown',e=>{if(mode!=='play'||e.button>0)return;e.preventDefault();if(U4.expanded){u4Expand(false);return}let s=U4.stick;
-  if(s.id!==null){if(s.id!==e.pointerId)s.moved=true;return}let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
-  s.id=e.pointerId;s.ox=e.clientX;s.oy=e.clientY;s.t0=Date.now();s.moved=false;s.zone=inZone;s.home=inZone&&u4OnStickHome(e.clientX,e.clientY,r);s.x=s.y=s.mag=0;try{pad.setPointerCapture(e.pointerId)}catch(_){}
-  if(inZone){u4Cancel();U4.step=null;let st=u4$('u4stick');st.style.setProperty('--r',u4StickR()+'px');st.classList.remove('idle');st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';st.classList.add('on')}});
- pad.addEventListener('pointermove',e=>{let s=U4.stick;if(s.id!==e.pointerId)return;let R=u4StickR(),dx=(e.clientX-s.ox)/R,dy=(e.clientY-s.oy)/R,m=Math.hypot(dx,dy);if(Math.hypot(e.clientX-s.ox,e.clientY-s.oy)>10)s.moved=true;if(!s.zone)return;
-  if(m>1){dx/=m;dy/=m;m=1}s.x=m<.12?0:dx;s.y=m<.12?0:dy;s.mag=m<.12?0:m;let k=document.querySelector('#u4stick .u4knob');k.style.transform='translate(calc(-50% + '+dx*R+'px),calc(-50% + '+dy*R+'px))';u4$('u4stick').classList.toggle('sprint',m>.85)});
- const up=e=>{let s=U4.stick;if(s.id!==e.pointerId)return;s.id=null;let quick=Date.now()-s.t0<260&&!s.moved;s.x=s.y=s.mag=0;let st=u4$('u4stick');st.classList.remove('on','sprint');st.querySelector('.u4knob').style.transform='translate(-50%,-50%)';u4StickHome();
-  if(quick&&!s.home&&e.type==='pointerup'&&mode==='play')u4Tap(e.clientX,e.clientY)};
- for(let n of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(n,up);
+ // Keep a possible world tap separate from movement. A stray second
+ // finger must never steal the stick or queue auto-walk on release.
+ const pad=u4$('u4pad'),s=U4.stick,st=u4$('u4stick'),knob=st.querySelector('.u4knob');
+ let tap=null;
+ function finishTap(e){
+  if(!tap||(e&&e.pointerId!==tap.id))return;
+  const t=tap;tap=null;u4Contacts.delete(t.id);
+  if(e?.type==='pointerup'&&mode==='play'&&s.id===null&&Date.now()-t.at<260&&
+   Math.hypot(e.clientX-t.x,e.clientY-t.y)<9)u4Tap(e.clientX,e.clientY);
+ }
+ function stopStick(e){
+  if(s.id===null||(e&&s.id!==e.pointerId))return;
+  u4Contacts.delete(s.id);s.id=null;s.x=s.y=s.mag=joy.x=joy.y=0;
+  st.classList.remove('on','sprint');
+  knob.style.transform='translate(-50%,-50%)';
+  u4StickHome();
+ }
+ function move(e){
+  if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>=9)finishTap();
+  if(s.id!==e.pointerId)return;
+  if(mode!=='play'||(e.pointerType==='mouse'&&e.buttons===0)){stopStick(e);return}
+  const R=s.radius;
+  let x=e.clientX-s.ox,y=e.clientY-s.oy,d=Math.hypot(x,y);
+  // Carry the origin with an overextended thumb. Reversal then takes at
+  // most one radius even after a long sweep across the screen.
+  if(d>R){
+   x*=R/d;y*=R/d;d=R;
+   s.ox=e.clientX-x;s.oy=e.clientY-y;
+   st.style.left=s.ox-s.left+'px';st.style.top=s.oy-s.top+'px';
+  }
+  const live=d>=Math.max(4,R*.10);
+  // Undo vertical foreshortening for free thumb steering, then preserve
+  // the original analog magnitude. Grid, keyboard and path vectors are separate.
+  const sy=U4.grid?y:y/ID;
+  s.mag=live?d/R:0;
+  const scale=s.mag/(Math.hypot(x,sy)||1);
+  s.x=joy.x=x*scale;s.y=joy.y=sy*scale;
+  if(live&&U4.path)u4Cancel();
+  knob.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px))';
+  st.classList.toggle('sprint',s.mag>.93);
+ }
+ function end(e){finishTap(e);stopStick(e)}
+ u4ReleaseInputs.push(()=>end());
+ document.addEventListener('pointerdown',e=>{
+  if(tap&&e.pointerId!==tap.id)finishTap();
+ },true);
+ pad.addEventListener('pointerdown',e=>{
+  if(mode!=='play'||e.button>0)return;
+  e.preventDefault();
+  if(U4.expanded){u4Expand(false);return}
+  if(s.id!==null)return;
+  const r=pad.getBoundingClientRect(),x=e.clientX,y=e.clientY;
+  const onRing=u4OnStickHome(x,y,r);
+  if(!onRing&&!u4InStickZone(x,y,r)){
+   if(tap||u4Contacts.size||e.isPrimary===false)return;
+   tap={id:e.pointerId,x,y,at:Date.now()};
+   u4Capture(pad,e,finishTap,move);
+   return;
+  }
+  finishTap();u4Cancel();U4.step=null;
+  const home=u4HomePoint(r);
+  Object.assign(s,{id:e.pointerId,radius:u4StickR(),left:r.left,top:r.top,
+   ox:onRing?r.left+home.x:x,oy:onRing?r.top+home.y:y});
+  u4Capture(pad,e,stopStick,move);
+  st.style.setProperty('--r',s.radius+'px');st.classList.remove('idle');
+  st.style.left=s.ox-r.left+'px';st.style.top=s.oy-r.top+'px';st.classList.add('on');
+  move(e);
+ });
+ pad.addEventListener('pointermove',move);
+ for(const n of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(n,end);
+ pad.addEventListener('contextmenu',e=>e.preventDefault());
  // Desktop target is the actual canvas. Letterbox bars and HUD controls never steer.
  u4$('game').addEventListener('click',e=>{
   if(U4.touch||mode!=='play'||e.button!==0)return;
@@ -250,15 +369,15 @@ update=function(dt){
  if(mode!=='play'||!player){return u4_oldUpdate(dt)}
  let s=U4.stick,kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  let rx=s.x+kx,ry=s.y+ky,rm=Math.min(1,Math.hypot(rx,ry));
- if(rm>.2&&U4.path)u4Cancel();
- let steer=null,c=party[active],sp=c.speed*.72;
+ if((s.mag||rm>.2)&&U4.path)u4Cancel();
+ let steer=null,c=party[active],sp=pace72(c);
  if(U4.path){let wp=U4.path[0];if(!wp){u4Cancel()}else{let d=dist(player,wp);if(d<(U4.path.length>1?14:6)){U4.path.shift();if(!U4.path.length){let cb=U4.pathCB;u4Cancel();if(cb)cb()}}else steer=u4Steer(wp.x-player.x,wp.y-player.y,U4.path.length>1?1:Math.min(1,d/(sp*dt+.01)))}}
  else if(U4.grid&&!player.dash){steer=u4GridStep(rx,ry,rm,dt,sp)}
  let saved=null;if(steer||U4.grid){saved={};for(let k of U4_MOVEKEYS){saved[k]=keys[k];keys[k]=false}}
  if(steer){joy.x=steer.x;joy.y=steer.y}else if(!U4.grid||player.dash){joy.x=s.x;joy.y=s.y}else{joy.x=joy.y=0}
- let sprint=(keys.shift||(U4.touch&&s.mag>.93))&&!player.dash;if(sprint)c.speed*=1.65;
+ let sprint=(keys.shift||(U4.touch&&s.mag>.93))&&!player.dash;if(sprint)c.speed*=1.47;
  let bx=player.x,by=player.y;
- try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.65;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
+ try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.47;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
  if(U4.step){if(Math.hypot(player.x-bx,player.y-by)<.3)U4.stepT+=dt;else U4.stepT=0;if(U4.stepT>.35){U4.step=null;U4.stepT=0}}
  u4Frame(dt);u4Frame3(dt)};
 // cầm dọc: cả chiều sâu của ải nằm gọn trên màn -> giữ camera ở giữa ải theo chiều sâu, map không trôi lên xuống
@@ -303,13 +422,27 @@ function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&
  if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
 function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
  L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');
- let img=u4$('u4faceImg'),src='assets/'+portraitOf(active,over>0)+'.png';if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+ let img=u4$('u4faceImg'),src=portraitURL72(active,over>0);
+ if(img.getAttribute('src')!==src){
+  img.setAttribute('src',src);
+  u4$('u4over').setAttribute('aria-label','Tiến hóa · '+c.evolution);
+  u4$('u4attack').setAttribute('aria-description',u4SkillInfo('attack').rows[2]);
+ }
  u4$('u4name').textContent=c.name+(over>0?' · TIẾN HÓA':'');u4$('u4hp').style.width=clamp(c.hp/c.maxhp*100,0,100)+'%';u4$('u4hpTxt').textContent=Math.ceil(c.hp);u4$('u4en').style.width=clamp(c.energy,0,100)+'%';
  let ready=charge>=100&&combatHits>=4&&over<=0;u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
  let ov=u4$('u4over');ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?'QUÁ TẢI':combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
- supports().forEach((i,k)=>{let b=u4$('u4sup'+k);if(!b)return;let im=b.querySelector('img'),s='assets/'+portraitOf(i)+'.png';if(im.getAttribute('src')!==s)im.setAttribute('src',s);b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i});
+ supports().forEach((i,k)=>{
+  const b=u4$('u4sup'+k);if(!b)return;
+  const im=b.querySelector('img'),s=portraitURL72(i);
+  if(im.getAttribute('src')!==s){
+   im.setAttribute('src',s);
+   b.setAttribute('aria-label',chars[i].name+' · '+chars[i].support);
+  }
+  b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));
+  b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i
+ });
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
  u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
@@ -336,12 +469,12 @@ draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let
  for(let w of pts){let d=dist(prev,w);for(let s=30-acc;s<d&&left>0;s+=46){let x=prev.x+(w.x-prev.x)*s/d,y=prev.y+(w.y-prev.y)*s/d,q=pr(x,y,2),a=.75-(6-left)*.1+Math.sin(t*6-left)*.15;ctx.globalAlpha=Math.max(.15,a);ctx.fillStyle='#b6f27a';ctx.beginPath();ctx.ellipse(q[0],q[1],4,2.2,0,0,7);ctx.fill();left--}acc=(acc+d)%46;prev=w;if(left<=0)break}
  let q=pr(n.t.x,n.t.y),r=12+Math.sin(t*5)*3;ctx.globalAlpha=.85;ctx.strokeStyle='#b6f27a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],r+8,(r+8)*.5,0,0,7);ctx.stroke();for(let j=0;j<6;j++){ctx.globalAlpha=.07*(6-j);ctx.fillStyle='#b6f27a';ctx.fillRect(q[0]-3,q[1]-15*(j+1),6,15)}ctx.restore();
  // edge arrow (DOM) when the target is off-screen
- let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=L.getBoundingClientRect?L.getBoundingClientRect():{left:0,top:0,right:100,bottom:100},m=34,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
+ let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=U4V.edge||(U4V.edge=L.getBoundingClientRect()),m=34,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
  e.classList.toggle('on',!inside);if(!inside){let c=u4W2S(player.x,player.y),ang=Math.atan2(s[1]-c[1],s[0]-c[0]),x=Math.max(R.left+m,Math.min(R.right-m,s[0])),y=Math.max(R.top+m+40,Math.min(R.bottom-m,s[1]));if(U4V.port){y=clamp(y,R.top+U4V.top+166,R.bottom-U4V.bottom-251)}
-  let base=L.getBoundingClientRect();e.style.left=x-base.left+'px';e.style.top=y-base.top+'px';e.style.transform='translate(-50%,-50%) rotate('+ang+'rad)'}};
+  e.style.left=x-R.left+'px';e.style.top=y-R.top+'px';e.style.transform='translate(-50%,-50%) rotate('+ang+'rad)'}};
 
 const u4_oldHUD=updateHUD;updateHUD=function(){u4_oldHUD();try{u4RenderHUD()}catch(e){}};
-const u4_oldUi=ui;ui=function(v){u4_oldUi(v);let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}else{try{u4StickHome()}catch(e){}}};
+const u4_oldUi=ui;ui=function(v){u4_oldUi(v);U4V.box=U4V.edge=null;let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}else{try{u4StickHome()}catch(e){}}};
 const u4_oldClear=clearKeys;clearKeys=function(){u4_oldClear();for(const release of u4ReleaseInputs)release();u4Cancel();U4.step=null;joy.x=joy.y=0;let s=U4.stick;s.id=null;s.x=s.y=s.mag=0;let st=u4$('u4stick');if(st){st.classList.remove('on','sprint');let k=st.querySelector&&st.querySelector('.u4knob');if(k)k.style.transform='translate(-50%,-50%)'}u4StickHome()};
 const u4_oldPause=pause;pause=function(){u4_oldPause();let ab=[...document.querySelectorAll('#dialog button')].find(b=>/BỎ HỢP ĐỒNG/.test(b.textContent));if(ab)ab.onclick=u4AskRetreat;let ai=u4$('pauseAI');if(!ai||u4$('pauseGrid'))return;let b=u4h('button',{id:'pauseGrid',class:'secondary'},'KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'));ai.after(b);b.onclick=()=>{U4.grid=!U4.grid;U4.step=null;u4Save();b.textContent='KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO')}};
 document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||'').toLowerCase();if(k==='g'&&!e.repeat){U4.grid=!U4.grid;U4.step=null;u4Save();toast('KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'))}if(k==='t'&&!e.repeat)u4Expand(!U4.expanded)});
@@ -350,7 +483,7 @@ document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||''
 function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse||(typeof innerWidth==="number"&&(innerWidth<=700||(innerWidth<=880&&innerHeight<=440)));b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
 // v3 · TOÀN MÀN HÌNH: trên máy cảm ứng, khung vẽ đổi kích thước logic theo đúng tỉ lệ màn máy (dọc hay ngang đều phủ kín),
 // không cắt hình, không viền đen. Máy tính giữ nguyên 960×540. Điều khiển nằm đè lên map (ui444.css, phần v3).
-function u4Fit(){let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=false,k=1;
+function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=false,k=1;
  if(U4.touch&&typeof innerWidth==='number'){let vp=u4$('viewport'),r=vp&&vp.getBoundingClientRect?vp.getBoundingClientRect():null,sw=Math.max(1,(r&&r.width)||innerWidth),sh=Math.max(1,(r&&r.height)||innerHeight);
   k=Math.max(.86,Math.min(1.25,Math.min(sw,sh)/400));
   if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.44}
