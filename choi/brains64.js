@@ -309,6 +309,15 @@
  // once on entry, while the older attacks track until their own cutoff.
  const baseAI=q4AI;
  q4AI=function(e,p,dt){
+  // A hard interrupt retires the telegraphed move. Ordinary hit stop only
+  // pauses its combat clock, so the marker cannot outrun the attack.
+  if(!e.hem62&&e.dem==null&&!e.qAI&&basic.has(e.type)&&(e.frozen>0||e.stun>.18)){
+   if(e.st==='warn'||e.st==='dive'||e.st==='aim'||e.st==='leap'||e.st==='crouch'){
+    e.st='move';e.cool=.75;e.hitDone=true;e.t=0;
+    if(e.type==='pounce')e.z=0;
+   }
+   return true;
+  }
   const m=memory.get(e);
   if(!m||excluded(e)||stopped(e)||m.time<.18||e.dem!=null||
      Q4.spec?.practice||globalThis.Q59Tap?.active)return baseAI.apply(this,arguments);

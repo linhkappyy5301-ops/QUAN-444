@@ -478,7 +478,8 @@
    else if(o.attack>0&&timing.duration>start)k=.35+.65*lim(1-o.attack/(timing.duration-start));
   }
   c.save();c.translate(q[0],q[1]);
-  const ok=draw(c,{i,evo,move,time,cycle:(g.cycle+.75)%1,progress:k,step,run,face,span:g.span,alpha:assist?alpha*lim((o.max-o.t)/.22):alpha});
+  const opt76={i,evo,move,time,cycle:(g.cycle+.75)%1,progress:k,step,run,face,span:g.span,alpha:assist?alpha*lim((o.max-o.t)/.22):alpha};
+  const ok=G.Q76Light?G.Q76Light(c,draw,opt76,isPlayer):draw(c,opt76);
   c.restore();return ok;
  }
  G.Q73Rig={draw,render};

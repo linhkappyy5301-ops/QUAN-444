@@ -2,13 +2,57 @@
 // Hero order follows chars[]. No second audio context, network, timer or gameplay RNG.
 (()=>{
  'use strict';
- const G=globalThis,voices=new Set(),last=new Map(),MAX=28;
- const gap={paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.061,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5};
- let audio=null,noise=null,serial=0;
+ const G=globalThis,voices=new Map(),idle=[],last=new Map(),MAX=28;
+ const gap={paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.052,pickup:.09,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5};
+ let audio=null,noise=null,mix=null,seed=0x444076;
  const limit=(v,a,b)=>Math.max(a,Math.min(b,v));
+ // Keep pitch and sample offsets independent of combat rolls and saved maps.
+ function vary(){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  return (seed>>>0)/4294967296;
+ }
+ // Sources are one-shot by design. Reuse their filter, gain and stereo pan
+ // nodes once an envelope ends, with at most MAX lanes per active context.
+ function retire(src){
+  const lane=voices.get(src);
+  if(!lane)return;
+  voices.delete(src);src.onended=null;src.disconnect();
+  lane.filter?.disconnect();lane.g.disconnect();lane.pan?.disconnect();
+  idle.push(lane);
+ }
  function stop(){
-  for(const src of voices){try{src.stop();src.disconnect()}catch{}}
-  voices.clear();last.clear();
+  for(const src of voices.keys()){
+   try{src.stop()}catch{}
+   retire(src);
+  }
+  last.clear();
+ }
+ function connect(src,side,hiss=false){
+  const lane=idle.pop()||{g:audio.createGain()};
+  const g=lane.g;
+  g.gain.cancelScheduledValues?.(0);
+  if(hiss){
+   const f=lane.filter??=audio.createBiquadFilter();
+   f.frequency.cancelScheduledValues?.(0);
+   src.connect(f);f.connect(g);
+  }else src.connect(g);
+  if(audio.createStereoPanner&&Math.abs(side)>.04){
+   const node=lane.pan??=audio.createStereoPanner();
+   node.pan.value=side;g.connect(node);node.connect(mix);
+  }else g.connect(mix);
+  voices.set(src,lane);src.onended=()=>retire(src);
+  return lane;
+ }
+ // A memoryless soft knee preserves the leading edge of a punch. The
+ // limiter belongs solely to these cues, never the score or street ambience.
+ function bus(c){
+  if(!c.createWaveShaper)return c.destination;
+  const out=c.createWaveShaper(),curve=new Float32Array(1025);
+  for(let k=0;k<curve.length;k++){
+   const x=k/512-1;
+   curve[k]=Math.abs(x)<=.32?x:Math.sign(x)*.32*(1+Math.tanh((Math.abs(x)-.32)/.32));
+  }
+  out.curve=curve;out.connect(c.destination);return out;
  }
  function context(){
   // Mobile Safari sometimes keeps only the music context running.
@@ -61,6 +105,9 @@
  function prepare(c){
   if(audio===c)return;
   stop();
+  idle.length=0;
+  if(mix&&mix!==audio?.destination)mix.disconnect();
+  mix=bus(c);
   // One mono sound bank. The first 800 ms hold noise for the short
   // transients, the next two seconds hold the full transformation.
   const b=c.createBuffer(1,Math.ceil(c.sampleRate*2.81),c.sampleRate),d=b.getChannelData(0);
@@ -78,40 +125,41 @@
   const c=context();prepare(c);
   const t=c.currentTime;
   // Simultaneous area hits share a contact accent. Leave headroom for skills.
-  const key=['support','evolve','skill','ult'].includes(event)?event+hero:event;
-  if(t-last.get(key)<gap[event])return false;
+  const pickup=event==='pickup',impact=event==='hit';
+  const kind=pickup?(o.kind==='health'?'health':o.kind==='blood'?'blood':'iron'):'';
+  const key=pickup?event+kind:['support','evolve','skill','ult'].includes(event)?event+hero:event;
+  // A pickup chord replaces the legacy beep. A merged pickup is handled
+  // too, otherwise a stack of crystals would still fire a row of beeps.
+  if(t-last.get(key)<gap[event])return pickup;
   if(event==='step'&&(o.speed<16||t-last.get('land')<.135||t-last.get('dash')<.13))return false;
   // Reserve space for the transformation, even during rapid multi-target hits.
-  const capacity=event==='evolve'?MAX:MAX-5;
-  if(voices.size>=(event==='step'?14:event==='hit'||event==='attack'?19:capacity))return false;
+  const capacity=event==='evolve'?MAX:impact||pickup?MAX-3:MAX-6;
+  if(voices.size>=(event==='step'?12:event==='attack'?18:capacity))return pickup;
   const area=o.stage??G.Q4Street?.scene?.()??0;
   const p=typeof player!=='undefined'?player:null;
   const dx=Number.isFinite(o.x)&&p?o.x-p.x:0,dy=Number.isFinite(o.y)&&p?o.y-p.y:0;
   const side=limit((dx*.96+dy*.28)/380,-.74,.74);
-  let dest=c.destination;
-  if(c.createStereoPanner&&Math.abs(side)>.04){
-   const pan=c.createStereoPanner();pan.pan.value=side;pan.connect(dest);dest=pan;
-  }
-  const power=(o.strong?1.18:1)/(1+Math.hypot(dx,dy)*.0013);
-  const detune=1+((++serial*7)%17-8)*.004;
+  const headroom=1/(1+.032*Math.max(0,voices.size-8));
+  const power=headroom*(o.strong?1.18:1)/(1+Math.hypot(dx,dy)*.0013);
+  // One detune for the entire event preserves the pitch relationships of
+  // the bell, shutter and glass layers. Impacts vary by at most 48 cents.
+  const cents=impact?48:event==='attack'?35:pickup?12:24;
+  const detune=2**((vary()-vary())*cents/1200);
   const first=voices.size;
   // All timing is absolute on the audio clock. A hit stop never delays a tail.
   function layer(type,delay,a,b,len,vol,rise=.002,q=.8){
    if(voices.size>=capacity)return;
-   const at=t+delay,end=at+len,g=c.createGain(),hiss=type==='bandpass'||type==='lowpass';
+   const at=t+delay,end=at+len,hiss=type==='bandpass'||type==='lowpass';
    const src=hiss?c.createBufferSource():c.createOscillator();
-   let filter=src;
-   if(hiss){
-    src.buffer=noise;filter=c.createBiquadFilter();filter.Q.value=q;src.connect(filter);
-   }
+   const lane=connect(src,side,hiss),g=lane.g,filter=hiss?lane.filter:src;
+   if(hiss){src.buffer=noise;filter.Q.value=q}
    filter.type=type;filter.frequency.setValueAtTime(a*detune,at);
    if(a!==b)filter.frequency.exponentialRampToValueAtTime(b*detune,end);
    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol*power,at+rise);
    g.gain.exponentialRampToValueAtTime(.00005,end);
-   filter.connect(g);g.connect(dest);
-   src.onended=()=>{voices.delete(src);src.disconnect();if(hiss)filter.disconnect();g.disconnect()};
-   if(hiss)src.start(at,(serial%7)*.017);else src.start(at);
-   src.stop(end+.004);voices.add(src);
+   g.gain.linearRampToValueAtTime(0,end+.003);
+   if(hiss)src.start(at,Math.min(.18,Math.max(0,.79-len))*vary());else src.start(at);
+   src.stop(end+.004);
   }
   const tone=(...args)=>layer('sine',...args);
   const air=(...args)=>layer('bandpass',...args);
@@ -190,6 +238,10 @@
     }
     air(0,470,3020,.145,.102,.039);air(.044,1700,210,.139,.097,.019);break;
    case 'attack':
+    if(hero===5){
+     air(0,1430,4420,.095,.07,.008,1.7);
+     layer('triangle',.017,186,73,.14,.028);break;
+    }
     if(hero===3){
      // A blade cuts through air. In swallow form it whistles on the rise.
      air(0,4800,900,.113,.093,.012);
@@ -222,8 +274,30 @@
      tone(.019,glass*1.46,glass*1.392,.185,.018);
     }
     break;
+   case 'pickup':{
+    // Blood pulses twice, iron rings against a second partial, health
+    // resolves upward. No delay before the first contact on any material.
+    if(kind==='health'){
+     tone(0,349,392,.134,.037,.006);
+     tone(.064,489,587,.228,.031,.012);
+    }else if(kind==='blood'){
+     tone(0,310,143,.119,.063,.003);tone(.088,418,246,.149,.037,.005);
+     air(.009,1650,318,.09,.045,.013);
+    }else{
+     const chain=G.Q4J?.state;
+     const step=chain?(chain.pickT>0?Math.min(6,chain.pickPitch+1):0):limit((o.count|0)-1,0,6);
+     const f=[659,740,831,988,1109,1245,1319][step];
+     tone(0,f*1.13,f,.156,.044);tone(.021,f*2.43,f*2.39,.126,.012);
+     air(.001,4600,1920,.041,.041);
+    }
+    break;
+   }
    case 'hit':
-    thud(0,o.strong?.066:.046,hero===0?213:175);
+    // The heavy strike has a short dry crack and a lower body, distinct
+    // from the unconfirmed swing. Avoid adding layers to the weakest hits.
+    thud(0,o.strong?.090:.055,(hero===0?213:175)*(o.strong?.79:1));
+    if(o.strong)air(.001,2640,285,.071,.094,.002,1.3);
+    if(hero===5){air(.004,3360,540,.088,.064,.004,1.4);break}
     if(hero===3){air(0,3950,1750,.071,.062);tone(.009,1330,817,.081,.015);break}
     if(hero===4){air(.008,1340,281,.138,.075);tone(.014,294,137,.18,.018);break}
     if(hero===0)tone(.006,874,754,.095,.013);
@@ -231,6 +305,10 @@
     else{tone(.003,glass*1.87,glass*1.64,.145,.021);air(0,5100,1630,.064,.041)}
     break;
    case 'ult':
+    if(hero===5){
+     air(0,2620,303,.28,.118,.043);
+     tone(.06,391,125,.23,.035);thud(.159,.065,135);break;
+    }
     if(hero===3){
      air(0,605,4200,.182,.125,.052);air(.073,3100,392,.199,.124,.015);
      thud(.13,.062,235);tone(.094,1680,683,.14,.019);break;
@@ -247,6 +325,14 @@
     for(let i=0;i<3;i++)air(.034*i,3780-i*380,365,.12,.082,.01);
     thud(.067,.072,237);tone(.075,638,587,.293,.026);break;
    case 'evolve':{
+    if(hero===5){
+     // Two ringing bridge cables. A low answer travels under the deck.
+     air(0,408,3270,.37,.086,.064);
+     tone(.025,585,554,.47,.028);tone(.13,884,832,.46,.023);
+     layer('triangle',.128,80,134,.41,.043,.073);
+     thud(.244,.079,154);air(.238,3610,223,.49,.085,.036);
+     thud(.39,.045,129);break;
+    }
     if(hero===3){
      air(0,262,4060,.38,.103,.068);
      for(const at of [.04,.152,.281]){
@@ -263,10 +349,9 @@
      thud(.32,.078,170);break;
     }
     if(hero===0){
-     const source=c.createBufferSource(),g=c.createGain();
-     source.buffer=noise;source.connect(g).connect(dest);
-     source.onended=()=>{voices.delete(source);source.disconnect();g.disconnect()};
-     source.start(t,.8);source.stop(t+2);voices.add(source);
+     const source=c.createBufferSource(),{g}=connect(source,side);
+     source.buffer=noise;g.gain.setValueAtTime(headroom,t);
+     source.start(t,.8);source.stop(t+2);
      thud(.035,.087,215);air(0,238,1790,.43,.089,.092);
     }else if(hero===1){
      shutter(0,1.41);shutter(.214,1.26);
@@ -280,6 +365,11 @@
     break;
    }
    case 'skill':case 'support':{
+    if(hero===5){
+     layer('triangle',0,253,94,.29,.037,.017);
+     air(.01,384,3190,.217,.079,.025,1.7);
+     tone(.07,584,548,.321,.023);break;
+    }
     if(hero===3){
      air(0,3480,193,.26,.11,.032);
      layer('triangle',.061,260,113,.223,.036);
@@ -351,5 +441,5 @@
   if(button?.onclick)button.onclick=toggleMute; // game.js captured the original reference
  }
  G.document?.addEventListener?.('visibilitychange',()=>{if(G.document.hidden)stop()});
- G.Q59Sound={play,stop};
+ G.Q59Sound={play,stop,hasImpact:()=>ready()&&!!G.Q59FX};
 })();

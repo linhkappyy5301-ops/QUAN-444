@@ -43,6 +43,7 @@
  }
  function action(kind,i,duration,opts={}){
   const e=emit(kind,i,player,duration,opts);
+  if(kind==='evolve'||kind==='skill')G.Q75?.action(kind,i);
   if(!poses[i]||poses[i].kind==='attack'||kind!=='attack')poses[i]={kind,i,age:0,duration:Math.min(duration,.49),dir:e.dir};
   const sounded=G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0,step:e.step||0});
   if(kind==='evolve'){
@@ -95,8 +96,9 @@
  };
  for(const k of ['tult','transform'])if($(k)?.onclick===evo0)$(k).onclick=overload;
  support=function(i){
+  if(!Number.isInteger(i)||!assists75[i]||G.Q75&&!supports().includes(i))return;
   if(mode!=='play'||!player||i===active||supportCD[i]>0)return support0(i);
-  ensure();const list=targets(player,[145,175,190,240,210][i]), count=summons.length;
+  ensure();const list=targets(player,assists75[i].r), count=summons.length;
   const result=run('support',i,()=>support0(i));
   if(summons.length>count){
    const s=summons[summons.length-1];
@@ -148,7 +150,7 @@
   if(mode!=='play'||!player)return origUpdate(dt);
   ensure();
   // Preserve hit-stop on all actors and pause the trails with the actual game clock.
-  const delta=J.stop>0?dt*.06:J.slow>0?dt*J.slowK:dt;
+  const delta=J.simDelta76?J.simDelta76(dt):dt;
   tick+=delta;
   for(let j=fx.length-1;j>=0;j--)if((fx[j].age+=delta)>=fx[j].duration)fx.splice(j,1);
   for(let j=0;j<poses.length;j++)if(poses[j]&&(poses[j].age+=delta)>=poses[j].duration)poses[j]=null;
@@ -415,7 +417,7 @@
   path('#15141a',90,0,106,0,86,H,70,H);
   ctx.restore();
   ctx.textAlign='left';ctx.fillStyle=p[0];ctx.font='bold 11px QUI, sans-serif';
-  ctx.fillText(i===5?'THỦ THIÊM  /  Q.2':i===3?'CHỢ MỐI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
+  ctx.fillText(i===5?'THỦ THIÊM  /  Q.2':i===3?'CHỢ MỚI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
   ctx.font='24px Hem444Panel, QUI, sans-serif';ctx.fillStyle='#fff4d8';
   ctx.fillText(chars[i].evolution.toUpperCase(),96,44,w-107);
   ctx.restore();
@@ -483,6 +485,15 @@
   if(scene&&!J.reduce)cutin(scene);
   ctx.restore();
  }
- G.Q59FX={skill,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,recoil,
+ // Read the live event even if a knife, a dash or a skill replaced the
+ // short pose. Practice reset and room changes clear the same list.
+ function evolution(i){
+  for(let j=fx.length-1;j>=0;j--){
+   const e=fx[j];
+   if(e.kind==='evolve'&&e.i===i)return e;
+  }
+  return null;
+ }
+ G.Q59FX={skill,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,recoil,
   counts:()=>({effects:fx.length,links:links.length,trails:trails.length})};
 })();

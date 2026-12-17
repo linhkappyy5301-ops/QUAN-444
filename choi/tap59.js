@@ -77,7 +77,8 @@
 
  function showChain(){
   if(!stats)return;
-  stats.textContent=chain.hits?chain.hits+' đòn · '+Math.round(chain.damage):'TẬP CHIÊU';
+  stats.textContent=chain.hits?chain.hits+' đòn · '+Math.round(chain.damage):'Tập né  ›';
+  const sub=$('sub76');if(sub)sub.textContent=chain.hits?'TỔNG SÁT THƯƠNG':'4 NHỊP';
   stats.title=chain.hits?'Chuỗi đòn · tổng sát thương':'Thử chiêu tự do. Bấm chân dung để đổi người.';
  }
  function spawn(i){
@@ -93,6 +94,7 @@
   if(over<=0){combatHits=4;charge=100}
  }
  function clearEffects(){
+  G.Q76Beat?.reset();
   G.Q444LivingWorld?.cancelAttack();
   G.Q72Duo?.reset();
   q.ally=q.rush=null;q.cool=[0,0];projectiles=[];particles=[];slash=[];summons=[];
@@ -114,7 +116,14 @@
   U4.combat=true;U4.combatT=2;
  }
  function refresh(){
-  faces.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+  faces.forEach((b,i)=>{
+   const locked=G.Q75&&!G.Q75.unlocked(i);
+   b.setAttribute('aria-pressed',String(i===active));
+   b.classList.toggle('seal75',!!locked);
+   b.disabled=!!locked;
+   b.title=locked?G.Q75.condition(i):chars[i].name;
+   b.setAttribute('aria-label',locked?chars[i].name+' · Chưa mở · '+b.title:'Đổi sang '+chars[i].name);
+  });
   buildParty();updateHUD();G.Q59Verbs?.refresh();
  }
  function regroup(){
@@ -123,14 +132,14 @@
   toast('VỀ VỊ TRÍ · CHIÊU ĐÃ SẴN SÀNG');
  }
  function swap(i){
-  if(!saved||mode!=='play'||!Number.isInteger(i)||!party[i]||i===active)return;
+  if(!saved||mode!=='play'||G.Q76Beat?.training||!Number.isInteger(i)||!party[i]||i===active||(G.Q75&&!G.Q75.unlocked(i)))return;
   active=chosen=i;
   clearEffects();refresh();
   ring(player.x,player.y,chars[i].color,54,.3);
   toast(chars[i].name+' · '+(combos[chars[i].key]||Q444Next.skillSpec(0).name));
  }
  function start(){
-  if(saved||mode!=='select')return;
+  if(saved||mode!=='select'||$('stage72')?.classList.contains('preview75')||(G.Q75&&!G.Q75.unlocked(chosen)))return;
   // The selector is outside play. Keep its mission metadata and settings intact.
   saved={ldContract,ldAccepted,ldRewarded,ldGear,ldKitUsed,ldLocations,ldTemp,ldEvent,ldRival,ldRace,
    ldTalkAt,ldAIAt,gameTime,crystal:q.crystal,selected:q.selected,hintAt:j.hintAt};
@@ -146,7 +155,7 @@
     const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
    });
    clearEffects();place();play();refresh();
-   toast(U4.touch?(combos[chars[active].key]||'Chạm chân dung để đổi người'):'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
+   toast(U4.touch?(combos[chars[active].key]||'Chạm Tập né để thử 4 nhịp'):'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
   }catch(error){closeRoom();throw error}
  }
  function closeRoom(){
@@ -197,7 +206,7 @@
   const row=$('dialog').querySelector('.selectActions');
   if(!row||$('tap59start'))return;
   const b=document.createElement('button');
-  b.id='tap59start';b.type='button';b.className='secondary';b.onclick=start;
+  b.id='tap59start';b.disabled=!!$('stage72')?.classList.contains('preview75');b.type='button';b.className='secondary';b.onclick=start;
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/><circle cx="12" cy="12" r="1"/></svg>TẬP CHIÊU';
   $('enterHero').before(b);
  }
@@ -205,12 +214,13 @@
   new MutationObserver(mount).observe($('dialog'),{childList:true});
   mount();
   bar=document.createElement('div');bar.id='tap59bar';
-  bar.innerHTML='<div class="tap59chain"><small>TỔNG SÁT THƯƠNG</small><b id="tap59stats"></b><i id="tap59meter"></i></div>'+
+  bar.innerHTML='<button type="button" id="beat76" class="tap59chain" aria-label="Tập né bốn nhịp"><small id="sub76">4 NHỊP</small><b id="tap59stats"></b><i id="tap59meter"></i></button>'+
    chars.map((c,i)=>'<button type="button" aria-label="Đổi sang '+c.name+'" id="tap59hero'+i+'" title="'+c.name+'"><img alt="" src="'+portraitURL72(i)+'"></button>').join('')+
    '<button type="button" id="tap59exit">RỜI SÂN</button>';
   $('u4').appendChild(bar);
   faces=chars.map((c,i)=>{const b=$('tap59hero'+i);b.onclick=()=>swap(i);return b});
   $('tap59exit').onclick=exit;
+  $('beat76').onclick=()=>G.Q76Beat?.start();
   meter=$('tap59meter');stats=$('tap59stats');
   const b=document.createElement('button');
   b.type='button';b.id='tap59reset';b.innerHTML='<b>B</b><span>Về vị trí</span><small>HỒI CHIÊU</small>';
@@ -218,6 +228,6 @@
  }
  document.addEventListener('keydown',e=>{
   if(!saved||mode!=='play'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
-  if((e.key||'').toLowerCase()==='c'){e.preventDefault();swap((active+1)%chars.length)}
+  if((e.key||'').toLowerCase()==='c'){e.preventDefault();for(let step=1;step<chars.length;step++){const i=(active+step)%chars.length;if(!G.Q75||G.Q75.unlocked(i)){swap(i);break}}}
  });
 })();

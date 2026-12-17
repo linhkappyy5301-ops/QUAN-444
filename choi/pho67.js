@@ -24,14 +24,38 @@
   const smooth=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
   ctx.drawImage(src,x-w,y-h,2*w,2*h);ctx.globalAlpha=old;ctx.imageSmoothingEnabled=smooth;
  }
- let age=0,safe=0,lamps=[],bursts=[],lastStep=0,pacing=0;
+ let age=0,safe=0,lamps=[],lastStep=0,pacing=0;
+ // Recycle footprint records. Keep the active array oldest first because
+ // reflection ripples need the most recent matching step, not the closest.
+ const prints=Array.from({length:6},()=>({x:0,y:0,u:0,v:0,born:0,dash:false,land:false,tint:'',angle:0}));
+ const bursts=[];
+ let nextPrint=0;
+ const ripples=Array.from({length:22},(_,j)=>({phase:hash(j,2),x:hash(j,31),y:hash(j,78)}));
+ const dust=Array.from({length:26},(_,j)=>({f:hash(j,52),x:hash(j,12),y:hash(j,11)}));
+ const patterns=new Map();
+ function pattern(seed){
+  let rows=patterns.get(seed);
+  if(!rows){
+   rows=Array.from({length:17},(_,n)=>({
+    w:(2+hash(n,seed)*15)*(1+n/17),alpha:(1-n/17)*(.18+.72*hash(4*n,seed+8)),
+    jitter:hash(seed,n)*4,h:1+hash(n,5)*1.3
+   }));
+   patterns.set(seed,rows);
+  }
+  return rows;
+ }
+ let startled=-4,originX=0,originY=0,ready=-4,readyHero=-1,cooling=false;
  let lastX,lastY,airborne=false,side=1;
  const shakeFree=()=>reduce()||document.hidden;
  const tide=()=>G.Q64Meteor?.active&&G.Q64Meteor.state;
  function init(){
-  age=safe=pacing=lastStep=0;bursts=[];
+  age=safe=pacing=lastStep=nextPrint=bursts.length=0;
+  patterns.clear();
+  startled=ready=-4;readyHero=-1;cooling=false;
   lastX=player?.x;lastY=player?.y;airborne=false;side=1;
   lamps=buildings.filter(b=>b.kind==='lamp'||b.kind==='demLight'||b.shop).slice(0,7);
+  for(const b of lamps)pattern(b.seed|0);
+  for(const seed of [6,47,84,44,2,11,20])pattern(seed);
  }
  Q4.onEnter.push(init);
  const step=update;
@@ -40,6 +64,15 @@
   const value=step.apply(this,arguments);
   if(!valid()||room!==Q4.spec||mode!=='play'||document.hidden)return value;
   age+=dt;
+  // Only respond to real movement. The dust uses the simulation clock, so
+  // it never advances while the route, help or pause overlay is open.
+  if(!reduce()&&player.dash>0){
+   startled=age;originX=player.x;originY=player.y;
+  }
+  const waiting=dashCD>0||party[active]?.energy<18;
+  if(cooling&&!waiting&&readyHero===active&&!reduce())ready=age;
+  if(readyHero!==active||waiting||reduce())ready=-4;
+  cooling=waiting;readyHero=active;
   if(G.Q59Tap?.active||G.Q61.fighting()||tide())safe=0;
   else if(G.Q61.canTalk())safe+=dt;
   const dx=player.x-lastX,dy=player.y-lastY,travel=Math.hypot(dx,dy);
@@ -60,9 +93,11 @@
     lastStep=age;pacing=0;side=-side;
     const scene=S.scene();
     const tint=over?chars[active].color:scene===1?'#81fff1':scene===2?'#ffcf87':'#95ddff';
-    bursts.push({x:player.x-dy*k*off,y:player.y+dx*k*off,born:age,dash,land,tint,
-     angle:Math.atan2(IX*dy-IY*dx,IX*dx+IY*dy)});
-    if(bursts.length>(touch()?4:6))bursts.shift();
+    while(bursts.length>=(touch()?4:6))bursts.shift();
+    const o=prints[nextPrint];nextPrint=(nextPrint+1)%prints.length;
+    o.x=player.x-dy*k*off;o.y=player.y+dx*k*off;o.born=age;
+    o.dash=dash;o.land=land;o.tint=tint;o.angle=Math.atan2(IX*dy-IY*dx,IX*dx+IY*dy);
+    bursts.push(o);
    }
   }
   return value;
@@ -96,22 +131,33 @@
   }
   const p=wave?(age-wave.born)/.58:1;
   ctx.fillStyle=col;
-  const stride=touch()?2:1;
+  const stride=touch()?2:1,rows=pattern(seed);
   for(let n=0;n<17;n+=stride){
-   const f=n/17,w=(2+hash(n,seed)*15)*(1+f);
-   const rim=wave?(1-p)*clamp01(1-Math.abs(Math.abs(y+f*h-wave.v)-25*p)/14):0;
-   ctx.globalAlpha=clamp01(opacity*(1-f)*(.18+.72*hash(4*n,seed+8))+.29*rim);
-   ctx.fillRect(x-w/2+Math.sin(n*21+t*2)*4+hash(seed,n)*4+rim*(n%3?13:-13),
-    y+f*h,w*(1+.4*rim),1+hash(n,5)*1.3);
+   const row=rows[n],w=row.w,top=y+n/17*h;
+   if(top+row.h< -16||top>VH+16)continue;
+   const rim=wave?(1-p)*clamp01(1-Math.abs(Math.abs(top-wave.v)-25*p)/14):0;
+   ctx.globalAlpha=clamp01(opacity*row.alpha+.29*rim);
+   ctx.fillRect(x-w/2+Math.sin(n*21+t*2)*4+row.jitter+rim*(n%3?13:-13),
+    top,w*(1+.4*rim),row.h);
   }
   ctx.globalAlpha=1;
  }
+ // The cone moves with the camera. Define its gradient in local space so
+ // all lamps of a colour can share one, even during a pan.
+ const lampBeams=new Map(),streetBeams=new Map();
  function beam(x,y,h,ox,col,strength){
-  const gr=ctx.createLinearGradient(x,y,x+ox,y+h);
-  gr.addColorStop(0,col+'85');gr.addColorStop(.55,col+'24');gr.addColorStop(1,col+'00');
-  ctx.fillStyle=gr;ctx.globalAlpha=strength;
-  ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.lineTo(x+ox+75,y+h);
-  ctx.lineTo(x+ox-78,y+h);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+  if(x+ox+92<0||x-94>VW||y+h+16<0||y-16>VH)return;
+  const beams=h===182?lampBeams:streetBeams;
+  let gr=beams.get(col);
+  if(!gr||gr.h!==h||gr.ox!==ox){
+   const fill=ctx.createLinearGradient(0,0,ox,h);
+   fill.addColorStop(0,col+'85');fill.addColorStop(.55,col+'24');fill.addColorStop(1,col+'00');
+   gr={h,ox,fill};beams.set(col,gr);
+  }
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle=gr.fill;ctx.globalAlpha=strength;
+  ctx.beginPath();ctx.moveTo(-5,0);ctx.lineTo(5,0);ctx.lineTo(ox+75,h);
+  ctx.lineTo(ox-78,h);ctx.closePath();ctx.fill();ctx.restore();
  }
  function amber(x,y,t,b){
   const col=stage?cyan:gold;
@@ -121,10 +167,24 @@
   pool(x,y,67,56,col,strength*.57);pool(x,y,29,17,'#ffe39f',strength*.9);
   pool(x,y,44,2,'#ffe9b7',strength);beam(x,y,182,30,col,strength*.86);
   ctx.fillStyle='#fff5cd';ctx.fillRect(x-6,y-2,12,3);
-  if(!reduce())for(let i=0;i<7;i++){
-   const p=(hash(i,b.seed)+t*.14)%1;
-   ctx.globalAlpha=Math.sin(Math.PI*p)*.55;
-   ctx.fillRect(x+25*p+(hash(i,81)-.5)*92*p+Math.sin(t+i*5)*6,y+145*p,1.45,1.45);
+  if(!reduce()&&x>-105&&x<VW+105&&y>-166&&y<VH+45){
+   const since=age-startled;
+   const near=since<1.65?1-smooth(Math.hypot(b.x-originX,b.y-originY)/186):0;
+   const scatter=near*smooth(since/.19)*(1-smooth((since-.24)/1.41));
+   for(let i=0;i<2;i++){
+    const k=b.seed*.37+i*4+age*(i?2.3:1.84);
+    const xx=x+Math.sin(k)*(21+12*i+52*scatter);
+    const yy=y+16+11*i+Math.cos(1.76*k)*10-37*scatter;
+    const wing=1.5+1.35*Math.cos(17*k);
+    ctx.globalAlpha=.85-.38*scatter;ctx.fillStyle=i?'#ffd380':'#fff2ca';
+    ctx.fillRect(xx-3,yy-wing,2,wing);ctx.fillRect(xx,yy-wing,2,wing);
+   }
+   ctx.fillStyle='#fff5cd';
+   for(let i=0;i<5;i++){
+    const p=(hash(i,b.seed)+age*.14)%1;
+    ctx.globalAlpha=Math.sin(Math.PI*p)*.55;
+    ctx.fillRect(x+25*p+(hash(i,81)-.5)*92*p+Math.sin(age+i*5)*6,y+145*p,1.45,1.45);
+   }
   }
   ctx.restore();
  }
@@ -159,8 +219,9 @@
   const jump=p.z||0;
   shadow(assets[id],u+jump*.18,v+1+jump*.12,q444SpriteH(id)*depth,p.face,angle,.52-.27*clamp01(jump/52));
   for(const e of enemies){
-   if(e.dead||!inView(e.x,e.y,88)||e.meteor64||e.type==='fly'||e.type==='bat')continue;
+   if(e.dead||e.meteor64||e.type==='fly'||e.type==='bat')continue;
    const [x,y]=pr(e.x,e.y);
+   if(x<=-88||x>=VW+88||y<=-88||y>=VH+88)continue;
    shadow(G.Q67Art.art(e),x,y,e.infected64?59:G.Q59Size?.height(e)||46,e.qAI?-e.dir:e.dir||1,.63,.35);
   }
   ctx.restore();
@@ -189,6 +250,19 @@
   pool(a[0],a[1],243,145,stage?'#20bcb6':gold,.29+(still?0:.24*(1-smooth(age/4))));
   pool(u,v,133,78,over?chars[active].color:'#ffc878',over?.34:.16);
   pool(u,v+6,65,25,'#ffe19b',.17);
+  if(over)broken(u,v+8,52,chars[active].color,.44,still?0:t,47,true);
+  // One pair of matching chevrons when dash is usable again. No new HUD.
+  if(!still&&age-ready<.31&&player.ground&&!(active===3&&G.Q72Duo?.hidden())){
+   const f=(age-ready)/.31;
+   ctx.save();ctx.translate(u,v+12);ctx.scale(player.face||1,1);
+   ctx.globalAlpha*=Math.sin(Math.PI*f);ctx.lineWidth=2.2;
+   ctx.strokeStyle='#fff2ba';ctx.beginPath();
+   for(let j=0;j<2;j++){
+    const left=-13+j*8+10*smooth(f);
+    ctx.moveTo(left,-3);ctx.lineTo(left+6,0);ctx.lineTo(left,3);
+   }
+   ctx.stroke();ctx.restore();
+  }
   if(active===4){
    // The lamp in Khang's hand casts a separate pool beside his boots.
    const x=u+(player.face||1)*(over?35:22),f=.94+.06*Math.cos(t*14);
@@ -196,7 +270,7 @@
    pool(x,v+2,58,20,gold,.31*fade);
    broken(x,v+4,48,'#ffcf76',.68*fade,t,84,true);
   }
-  for(const c of crystals)if(!c.got&&inView(c.x,c.y,120)){
+  for(const c of crystals)if(!c.got){
    const [x,y]=pr(c.x,c.y),tone=c.type==='blood'?'#fc415c':jade;
    pool(x,y,66,32,tone,.19);broken(x,y,52,tone,.45,t,6,true);
   }
@@ -222,8 +296,8 @@
    ctx.lineWidth=1;ctx.strokeStyle='#c7ebfc';
    const drops=stage?6:touch()?12:22;
    for(let j=0;j<drops;j++){
-    const R=Q4.R,f=(t*.74+hash(j,2))%1;
-    const p=pr(R.x0+hash(j,31)*(R.x1-R.x0),R.y0+hash(j,78)*(R.y1-R.y0));
+    const R=Q4.R,d=ripples[j],f=(t*.74+d.phase)%1;
+    const p=pr(R.x0+d.x*(R.x1-R.x0),R.y0+d.y*(R.y1-R.y0));
     if(p[0]<-14||p[0]>VW+14||p[1]<-6||p[1]>VH+6)continue;
     ctx.globalAlpha=(1-f)*.23;ctx.beginPath();ctx.ellipse(...p,2+11*f,1+4*f,0,0,pi2);ctx.stroke();
    }
@@ -296,8 +370,8 @@
    pool(x,y,86,101,gold,m*.28);pool(x,y,52,25,'#ffcd83',m*.27);
   }
   if(!still)for(let j=0;j<(touch()?12:VW<600?14:26);j++){
-   const f=hash(j,52),x=((hash(j,12)*VW+Math.sin(j+t*.35)*14-ixCam*.18+VW*3)%VW),
-    y=(hash(j,11)*VH-t*(5+8*f)-iyCam*.19+VH*50)%VH;
+   const d=dust[j],f=d.f,x=((d.x*VW+Math.sin(j+t*.35)*14-ixCam*.18+VW*3)%VW),
+    y=(d.y*VH-t*(5+8*f)-iyCam*.19+VH*50)%VH;
    if(Math.abs(u-x)<55&&Math.abs(v-39-y)<62)continue;
    ctx.fillStyle=j%3?'#ffe7a8':'#a5f9ff';ctx.globalAlpha=(.2+.14*Math.sin(j+2*t))*(1+.6*calm);
    ctx.beginPath();ctx.arc(x,y,.58+f*1.2,0,pi2);ctx.fill();

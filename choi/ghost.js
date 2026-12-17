@@ -258,8 +258,9 @@
   else if(t-g.land<.17){move='land';progress=(t-g.land)/.17}
   const evo=isPlayer&&over>0;
   c.save();c.translate(q[0],q[1]);
-  const ok=rig(c,{move,progress,evo,time:J.clock,cycle:(g.cycle+.75)%1,face:g.side,
-   run:g.stride,alpha:veil>0?.46*alpha:alpha});
+  const opt76={move,progress,evo,time:J.clock,cycle:(g.cycle+.75)%1,face:g.side,
+   run:g.stride,alpha:veil>0?.46*alpha:alpha};
+  const ok=G.Q76Light?G.Q76Light(c,rig,opt76,isPlayer):rig(c,opt76);
   if(isPlayer){
    const y=evo?-92:-82;
    for(let j=0;j<3;j++){
@@ -283,7 +284,8 @@ if(typeof location!=='undefined' && typeof URLSearchParams!=='undefined' &&
    new URLSearchParams(location.search).get('hero')==='dacol'){
  document.addEventListener('DOMContentLoaded',()=>{
   if(mode==='menu'&&chars[5]?.key==='ghost'){
-   chosen=5;selectHero();
+   if(!globalThis.Q75||Q75.unlocked(5))chosen=5;selectHero();
+   if(globalThis.Q75&&!Q75.unlocked(5)&&mode==='select')$('pick5')?.click();
   }
  },{once:true});
 }

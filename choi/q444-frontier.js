@@ -86,13 +86,13 @@ function fire(e,xy){
 function affected(n){const h=party[active].hp;hurt(n);return mode==='play'&&party[active].hp<h}
 function tickEnemy(e,dt){
  if(e.dead||!e.qAI)return;
- if(e.stun>0){if(e.qState!=='idle')recover(e,.9);return}
+ if(e.stun>0||e.frozen>0){if(e.qState!=='idle')recover(e,.9);return}
  let d=dist(e,player),los=visible(e,player),a=e.qAI,col=V[e.qKind].tone;
  if(e.qState!=='idle'){
   e.qTime-=dt;
   if(e.qState==='leap'){
    const t=e.qTarget,moved=stepToward(e,t.x,t.y,dt,420);
-   if(!e.qStrike&&dist(e,player)<45&&visible(e,player)){e.qStrike=true;if(affected(16)){F.snare=.8;toast('BỊ VỒ · LƯỚT ĐỂ THOÁT')}ring(e.x,e.y,col,45,.28);sound(100,.18,'triangle',.04)}
+   if(!e.qStrike&&dist(e,player)<45&&Q76Danger.open(e,player)){e.qStrike=true;if(affected(16)){F.snare=.8;toast('BỊ VỒ · LƯỚT ĐỂ THOÁT')}ring(e.x,e.y,col,45,.28);sound(100,.18,'triangle',.04)}
    if(e.qTime<=0||!moved||dist(e,t)<5)recover(e,2.3);
    return;
   }
@@ -100,7 +100,7 @@ function tickEnemy(e,dt){
   if(e.qState==='aim'){if(visible(e,e.qTarget))fire(e,e.qTarget);recover(e,2.8)}
   else if(e.qState==='crouch'){e.qState='leap';e.qTime=.55;burst(e.x,e.y,col,10)}
   else if(e.qState==='guard'){e.qState='slam';e.qTime=.45;e.qTarget={x:e.x,y:e.y}}
-  else if(e.qState==='slam'){ring(e.x,e.y,col,102,.4);burst(e.x,e.y,col,16);if(d<103&&los)affected(23);sound(65,.23,'triangle',.06);recover(e,2.2)}
+  else if(e.qState==='slam'){ring(e.x,e.y,col,102,.4);burst(e.x,e.y,col,16);if(d<103&&los&&Q76Danger.open(e,player))affected(23);sound(65,.23,'triangle',.06);recover(e,2.2)}
   else if(e.qState==='cast'){if(F.fields.length<7&&clearAt(e.qTarget.x,e.qTarget.y,10)&&visible(e,e.qTarget))F.fields.push({...e.qTarget,left:3.1,pulse:.15,source:e});recover(e,3.6)}
   return;
  }
@@ -142,7 +142,7 @@ update=function(dt){
  for(const z of F.fields){
   z.left-=dt;z.pulse-=dt;
   if(z.source.dead){z.left=0;continue}
-  if(z.left>0&&z.pulse<=0){z.pulse=.62;if(dist(z,p)<78&&p.z<34&&!p.dash&&!p.inv&&visible(z,p)){
+  if(z.left>0&&z.pulse<=0){z.pulse=.62;if(dist(z,p)<78&&p.z<34&&!p.dash&&!p.inv&&Q76Danger.open(z,p)){
    c.energy=Math.max(0,c.energy-7);burst(p.x,p.y,'#b6a3df',6);sound(240,.09,'triangle',.02);
   }}
  }
@@ -170,15 +170,22 @@ mob25=function(e,t){
  if(dist(e,player)<245||e.marked>0)label(e.x,e.y,z+height+15,v.name,v.tone,10);
 };
 function ellipseAt(x,y,r,col,fill=null){const q=pr(x,y,2);ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],r*IZOOM,r*ID*IZOOM,0,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}ctx.stroke()}
-function dangerLine(e,target,col){let a=pr(e.x,e.y,2),b=pr(target.x,target.y,2);ctx.save();ctx.lineWidth=2;ctx.strokeStyle=col;ctx.setLineDash?.([9,6]);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();ctx.restore();ellipseAt(target.x,target.y,22,col)}
 const oldDraw=draw;
 draw=function(t){
  oldDraw(t);if(mode!=='play'||!player)return;
  for(const e of enemies){if(e.dead||!e.qAI||e.qState==='idle'||!inView(e.x,e.y,350))continue;
  const col=V[e.qKind].tone,target=e.qTarget;
- if((e.qState==='aim'||e.qState==='crouch')&&target)dangerLine(e,target,col);
- if(e.qState==='cast'&&target)ellipseAt(target.x,target.y,78,col,col+'1f');
- if(e.qState==='slam')ellipseAt(e.x,e.y,103,col,col+'23');
+ if((e.qState==='aim'||e.qState==='crouch')&&target){
+  const pounce=e.qState==='crouch',k=1-e.qTime/(pounce?.66:.85),L=dist(e,target);
+  const a=Math.atan2(target.y-e.y,target.x-e.x);
+  Q76Danger.ray(e.x,e.y,a,L,col,k);
+  Q76Danger.disc(target.x,target.y,pounce?45:22,col,k);
+ }
+ if(e.qState==='cast'&&target)Q76Danger.disc(target.x,target.y,78,col,1-e.qTime/.9);
+ if(e.qState==='guard'||e.qState==='slam'){
+  const left=e.qTime+(e.qState==='guard'?.45:0);
+  Q76Danger.disc(e.x,e.y,103,col,1-left/1.4);
+ }
  if(e.qState==='crouch'){const size=globalThis.Q59Size;label(e.x,e.y,size?.z(size.height(e))??90,'VỒ!',col,11)}
  }
  for(const f of F.fields){if(!inView(f.x,f.y,110))continue;ellipseAt(f.x,f.y,78,'#a998d4','#8d72b52a');ellipseAt(f.x,f.y,30+((t*33)%43),'#c3b0e36a');label(f.x,f.y,12,'NHIỄU EN','#c1aed7',10)}

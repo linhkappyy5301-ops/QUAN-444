@@ -141,7 +141,7 @@
   }else if(root.classList.contains('selection')&&key!=='Tab'){
    const hs=controls.filter(b=>b.classList.contains('heroCard'));
    if(hs.length&&(!controls.includes(active)||hs.includes(active))){
-    const next=hs[(chosen+step+hs.length)%hs.length];use(next);return;
+    const next=hs[(Math.max(0,hs.findIndex(b=>b.classList.contains('chosen')))+step+hs.length)%hs.length];use(next);return;
    }
   }
   const index=list.indexOf(from);
@@ -162,6 +162,7 @@
  }
  const swallow=e=>{e.preventDefault();e.stopImmediatePropagation()};
  function inGame(k,e){
+  if(G.Q76Beat?.training&&['j','r','i','u','q','l',' ','e','t','h','n','1','2','3','4','5','6','7','8'].includes(k)){swallow(e);return true}
   const p=G.Q59Tap?.active;
   if(U4.expanded&&(k==='Escape'||k==='t')){swallow(e);if(!e.repeat)u4Expand(false);return true}
   if(U4.expanded&&(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','Enter'].includes(k)||/^[3-9]$/.test(k)))return false;
@@ -203,6 +204,9 @@
   }
   if(k==='?'||k==='/'||k==='F1'){swallow(e);if(!e.repeat)open();return}
   if(mode==='play'){
+   // After clearKeys(), an old physical key can still auto-repeat. Wait
+   // for a fresh down event before re-arming held movement or attacks.
+   if(e.repeat&&!U4.expanded&&k!=='Tab'&&!keys[k]){swallow(e);return}
    if(k==='t'||k==='Tab'||U4.expanded)intent();
    if(inGame(k,e))return;
    U4.expandAt=Date.now();

@@ -1,4 +1,4 @@
-// Chợ Mối & ngoài địa phận Quận 444. All clocks below use the same combat
+// Chợ Mới & ngoài địa phận Quận 444. All clocks below use the same combat
 // delta as the skill dock, including hit stop, pause and room transitions.
 (()=>{
  'use strict';
@@ -14,6 +14,7 @@
    {name:'Gọi xác',cost:32,cd:12,desc:'Gọi một xác sống trong 10 giây. Nó ưu tiên quái dính bướm.'}
   ]
  };
+ const cloakSeconds=2;
  let cloak=0,rush=null,ally=null,allyAttacking=false;
  const arcs=[],cursed=new Set();
  function reset(){
@@ -115,7 +116,7 @@
   if(active===3){
    if(rush)return false;
    if(!index){
-    spend();cloak=2;p.inv=Math.max(p.inv,.05);
+    spend();cloak=cloakSeconds;p.inv=Math.max(p.inv,.05);
     ring(p.x,p.y,steel,48,.34);
    }else{
     const list=targets(p,400),t=list.find(e=>e.marked>0)||list.find(e=>dist(p,e)<280);
@@ -153,13 +154,21 @@
   return true;
  }
  function support(i){
-  const bird=i===3,r=bird?240:210;
+  const bird=i===3,ghost=i===5,r=assists75[i].r,col=chars[i].color;
   for(const e of targets(player,r)){
-   hit(e,bird?23:16,false);
-   if(bird)e.marked=Math.max(e.marked||0,3);
+   hit(e,bird?23:ghost?27:16,false);
+   if(!J.reduce&&bird)bolt(player,e,col);
+   if(e.dead)continue;
+   if(ghost){
+    // This is a brief bind from the guest, independent of the lead's charges.
+    e.stun=Math.max(e.stun||0,(e===boss||e.meteor64) ? .4 : 1);
+    if(!J.reduce&&arcs.length<8)arcs.push({bind:e,color:col,left:.38});
+   }
+   else if(bird)e.marked=Math.max(e.marked||0,3);
    else{curse(e);e.stun=Math.max(e.stun||0,e===boss?.52:1.35)}
   }
-  ring(player.x,player.y,bird?volt:violet,r,.5);
+  ring(player.x,player.y,col,r,.5);
+  toast(chars[i].name+' · '+chars[i].support.toUpperCase());
  }
  function dive(dt){
   const p=player,t=rush.target;
@@ -270,6 +279,17 @@
   }
  }
  function drawBolt(a){
+  if(a.bind){
+   if(a.bind.dead)return;
+   const [x,y]=pr(a.bind.x,a.bind.y,18),f=a.left/.38;
+   ctx.save();ctx.globalAlpha*=Math.min(1,f*3);
+   for(let i=0;i<2;i++){
+    ctx.beginPath();ctx.ellipse(x,y-11*i,16+18*f,7,(i-.5)*.45,.4,6);
+    ctx.strokeStyle='#071323';ctx.lineWidth=4;ctx.stroke();
+    ctx.strokeStyle=a.color;ctx.lineWidth=1.5;ctx.stroke();
+   }
+   ctx.restore();return;
+  }
   const [x,y]=pr(a.x,a.y,35),[u,v]=pr(a.u,a.v,35);
   ctx.save();ctx.globalAlpha*=a.left/.21;
   ctx.beginPath();ctx.moveTo(x,y);
@@ -282,7 +302,7 @@
  }
  const oldPaint=FX.paint;
  FX.paint=function(){
-  if(mode==='play'&&(active>=3||cursed.size)){
+  if(mode==='play'&&(active>=3||cursed.size||arcs.length)){
    ctx.save();
    for(const q of projectiles)if(q.duo&&inView(q.x,q.y,48))drawProjectile(q);
    for(const t of cursed)if(!t.dead&&inView(t.x,t.y,100)){
@@ -290,6 +310,18 @@
     const wing=J.reduce?0:Math.sin(13*t.curse72);
     light(x+13,y,13,'#fdb84fa0');
     G.Q72Art.draw(ctx,'moth',x+13,y+wing,15,1,clamp(t.curse72*2,0,1),wing*.24);
+   }
+   // Same clock as stealth. The arc vanishes on the frame a knife or
+   // Xuyên ảnh consumes the bonus. Keep it readable above overlapping foes.
+   if(active===3&&cloak>0){
+    const [x,y]=pr(player.x,player.y);
+    const a=-Math.PI*.5,b=a+Math.PI*2*cloak/cloakSeconds;
+    ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='#041426';
+    ctx.beginPath();ctx.ellipse(x,y+1,25,11,0,0,2*Math.PI);ctx.stroke();
+    ctx.lineWidth=2.6;ctx.strokeStyle=cloak>.55?'#92eaff':volt;
+    ctx.beginPath();ctx.ellipse(x,y+1,25,11,0,a,b);ctx.stroke();
+    ctx.fillStyle='#ffffce';ctx.beginPath();
+    ctx.arc(x+25*Math.cos(b),y+1+11*Math.sin(b),2.6,0,Math.PI*2);ctx.fill();
    }
    for(const a of arcs)drawBolt(a);
    ctx.restore();

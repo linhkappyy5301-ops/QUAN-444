@@ -129,7 +129,7 @@
    }
    if(globalThis.Q444Skins?.open){
      const b=document.createElement('button');b.id='hqSkin';b.type='button';
-     b.innerHTML=ink('adjust')+'<b>Trang phục</b><span>Trang phục đội</span>';
+     b.innerHTML=ink('adjust')+'<b>Trang phục</b><span>4 địa bàn · Chiêu mộ</span>';
      b.onclick=()=>Q444Skins.open();stations.append(b);
      Q444Skins.refresh();
    }
@@ -170,6 +170,20 @@
    if(stations)headquarters(stations,h);
    if(panel.classList.contains('ldBoard'))board();
    if(mode==='end'&&ldContract){
+     // Keep the next actions in reach when several recruits join at once.
+     if(panel.querySelector('.results')&&by('db0')){
+       const summary=document.createElement('section'),actions=document.createElement('footer');
+       summary.className='summary75';summary.tabIndex=0;summary.setAttribute('aria-label','Chi tiết hợp đồng');
+       actions.className='actions75';
+       for(const el of Array.from(panel.children)){
+         if(el===h||el.classList.contains('dialogtag'))continue;
+         if(el.matches('button[id^="db"],#a5retry'))actions.append(el);
+         else summary.append(el);
+       }
+       const notice=summary.querySelector('.join75,.trail75');
+       if(notice)summary.prepend(notice);
+       panel.append(summary,actions);
+     }
      lastTrip={leader:active,won:!!ldRewarded&&ldReady(),scans:archive.length};
      const back=by('db0');
      if(back&&back.textContent.includes('TRỤ SỞ'))back.textContent='VỀ TRỤ SỞ XUÂN VỀ';

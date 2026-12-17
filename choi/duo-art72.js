@@ -371,9 +371,10 @@
   else if(t-g.land<.17){move='land';p=(t-g.land)/.17}
   else if(cloak&&!g.run&&!fly)move='cloak';
   c.save();c.translate(q[0],q[1]);
-  const ok=rig(c,{i,evo,move,time:G.Q4J?.state?.clock??t,face:g.side,moving:g.stride>0,progress:cap(p),
+  const opt76={i,evo,move,time:G.Q4J?.state?.clock??t,face:g.side,moving:g.stride>0,progress:cap(p),
    run:g.stride,span:g.span,
-   alpha:cloak?.55*alpha:alpha,sprint:g.sprint,cycle:(g.cycle+.75)%1,lean:g.lean,recoil:pulse(t-g.hurt,-.01,.036,.21)});
+   alpha:cloak?.55*alpha:alpha,sprint:g.sprint,cycle:(g.cycle+.75)%1,lean:g.lean,recoil:pulse(t-g.hurt,-.01,.036,.21)};
+  const ok=G.Q76Light?G.Q76Light(c,rig,opt76,player):rig(c,opt76);
   c.restore();return ok;
  }
  G.Q72Art={draw,walk,rig,actor,ready};

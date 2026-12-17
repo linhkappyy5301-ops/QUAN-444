@@ -123,20 +123,116 @@
   shard(c,t-.21,-19,-2,71,9,-1.05);
   shard(c,t-.21,22,1,60,8,.86);
  }
- const motifs=[moon,camera,quartz],colors=['#fe4a23','#ffc45d','#73d5ff'];
+ // Hand-inked silhouettes at the same 24 fps as the three original cels.
+ // Coordinates are local to the soles. Preserve the clear centre of the pose.
+ function line(c,col,w,...p){
+  c.beginPath();c.moveTo(p[0],p[1]);
+  for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
+  c.lineWidth=w;c.strokeStyle=col;c.stroke();
+ }
+ function swallow(c,t){
+  // The three whistles place a broken flight path, then the wings eclipse it.
+  const lift=out(t/.33),bank=out((t-.47)/.48);
+  c.save();c.translate(-5+bank*20,-34-lift*10-bank*12);
+  c.scale(.55+.45*lift,.12+.88*lift-.76*bank);
+  const gold='#ffc635',hot='#ffffbb',blue='#11244a';
+  halo(c,-9,-3,111,65,'#2379ff',.68);
+  poly(c,blue,-21,-15,4,-9,16,-18,12,-2,-12,13,-31,13);
+  line(c,hot,2,-51,-17,-25,-8,-6,7,21,-11);
+  poly(c,blue,-6,4,-56,-40,-117,-69,-79,-26,-88,-26,-43,5,-52,8,-22,15);
+  poly(c,blue,-11,0,22,-42,84,-75,64,-48,70,-50,46,-22,54,-23,21,3);
+  poly(c,gold,-14,-1,-60,-41,-117,-69,-70,-27,-92,-32,-47,-2,-63,-17,-42,-12,-72,-37);
+  poly(c,gold,0,-1,21,-43,87,-77,54,-44,67,-50,34,-17,43,-36,30,-29,47,-50,26,-36);
+  poly(c,'#5195ff',-18,2,-68,-28,-47,-9,-59,-12,-19,13);
+  poly(c,'#5195ff',1,-2,33,-28,28,-11,51,-24,19,1);
+  line(c,hot,2,-13,-3,-51,-34,-46,-30,-109,-66);
+  line(c,hot,2,2,-7,24,-42,76,-70);
+  // Notches leave dark gaps between individual feathers.
+  line(c,'#fff7b9',1.4,-38,-19,-24,-7,-14,-4,-1,7);
+  line(c,'#82e6ff',1.6,10,-6,18,-18,20,-13,38,-37);
+  poly(c,blue,-91,-46,-75,-35,-87,-42,-83,-36);
+  for(let i=0;i<3;i++){
+   const a=t-[.04,.152,.281][i];if(a<0)continue;
+   const x=[-90,58,-61][i],y=[-54,-57,-13][i];
+   ray(c,x,y,3+15*fall(a,0,.24),hot);
+  }
+  c.restore();
+  for(let j=0;j<2;j++){
+   const x=-137-12*j+bank*63,y=-33+21*j;
+   line(c,j?gold:hot,1.7,x,y,x+52,y-9,x+43,y-2,-13,-37+j*4);
+  }
+ }
+ const beats=[.018,.096,.173,.242,.298,.34];
+ function moth(c,t){
+  // The brass latch opens, six wingbeats carry embers from the flame.
+  const open=out(t/.32),fold=out((t-.54)/.47);
+  c.save();c.translate(0,-46-17*open-11*fold);
+  const amber='#ffba53',edge='#e39eff',night='#230f32';
+  halo(c,0,0,124,80,'#9832ed',.83);
+  c.lineWidth=1.5;c.strokeStyle=amber;
+  c.beginPath();c.arc(0,0,22+32*open,-Math.PI*.94,-Math.PI*.06);c.stroke();
+  ray(c,0,-22-32*open,11,'#fff7a5');
+  for(const side of [-1,1]){
+   c.save();c.scale(side*(.17+.83*open-.52*fold),1);c.rotate(-.11*open+.28*fold);
+   line(c,amber,1.6,0,-10,18,-39,27,-44);
+   poly(c,edge,3,-6,37,-33,76,-38,100,-31,87,-16,81,-17,77,-6,67,-6,59,5,47,8,60,17,54,34,43,37,34,57,36,36,15,25);
+   poly(c,night,4,-5,38,-31,76,-36,96,-30,86,-18,79,-19,76,-8,65,-8,57,3,41,7,57,18,52,32,41,35,36,46,38,34,16,23);
+   poly(c,'#753397',9,0,38,-29,72,-34,45,-16,82,-24,47,-2,30,2,51,22,27,18);
+   line(c,'#c375d8',1.3,17,-8,47,-18,73,-20,88,-27);
+   line(c,amber,1.2,54,3,66,-11,73,-10,78,-22);
+   disc(c,52,-13,11,night);disc(c,52,-13,8.2,amber);disc(c,52,-13,5.4,'#5b1837');
+   disc(c,53,-15,2.8,'#fffcab');disc(c,45,24,3.2,amber);
+   c.restore();
+  }
+  for(let j=0;j<6;j++){
+   const a=t-beats[j];if(a<0)continue;
+   const x=(j%2?1:-1)*(19+out(a*1.7)*(80-8*j)),y=28-a*104-4*j;
+   ray(c,x,y,3+6*fall(a,0,.65),'#ffdc71');
+  }
+  c.restore();
+ }
+ function river(c,t){
+  // Ba Son's single leaning pylon reflected in a coil of black ink.
+  const rise=out(t/.33),lunge=out((t-.24)/.35),falling=out((t-.59)/.44);
+  c.save();c.translate(0,-19);c.scale(1,.15+.85*rise);
+  const jade='#89ffdf',black='#071723';
+  halo(c,0,-38,123,74,'#14b9b8',.68);
+  for(let j=0;j<6;j++){
+   const x=-97+13*j;
+   line(c,'#73d9e0',1.2,x,-24-j, -25-j*2,-101+j*8,87-j*14,-36+j);
+  }
+  poly(c,black,-53,-22,-25,-117,-21,-117,-39,-22);
+  line(c,jade,2,-49,-25,-24,-115,-41,-25);
+  ray(c,-23,-115,9,'#ff8058');
+  line(c,jade,2,-104,-22,-24,-29,88,-37);
+  for(let i=0;i<8;i++)disc(c,-91+i*24,-26-i*2,1.65,'#ffe7a1');
+  c.save();c.translate(0,falling*25);c.lineJoin='round';c.lineCap='round';
+  const x=6+lunge*67,y=-42-35*lunge;
+  c.beginPath();c.moveTo(-101,5);c.bezierCurveTo(47,40,133,-29,2,-16);
+  c.bezierCurveTo(-88,-2,-83,-73,-46,-74);c.bezierCurveTo(-9,-77,x-42,y-25,x,y);
+  for(const [w,col] of [[13,jade],[10,black]]){c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+  // A row of receding plates picks up the city lights.
+  for(let i=0;i<7;i++){
+   const a=i*.34;
+   const u=-44-23*Math.sin(a),v=-47-25*Math.cos(a);
+   line(c,'#369393',1.3,u-3*Math.sin(a),v-3*Math.cos(a),u+2,v+1);
+  }
+  poly(c,jade,x-23,y+4,x-11,y-13,x+14,y-11,x+23,y-2,x+1,y+1,x+15,y+10,x-8,y+7);
+  poly(c,black,x-18,y+3,x-10,y-11,x+13,y-9,x+19,y-4,x-4,y,x+8,y+7,x-7,y+5);
+  poly(c,'#fffbd8',x+9,y-3,x+14,y-3,x+10,y+4);
+  ray(c,x+1,y-6,7,'#ffe781');
+  c.restore();c.restore();
+ }
+ const motifs=[moon,camera,quartz,swallow,moth,river],colors=['#fe4a23','#ffc45d','#73d5ff','#ffcd4c','#bd69ee','#55ffe0'];
  const drawActor=actor57,other=ink.paint;
- let live=null;
- // Use the existing evolve event in place of its generic particle fan. Its
- // age freezes during pause/hit-stop and expires on the original timeline.
+ // The light is composited behind the hero. Let any future characters
+ // without a signature keep the fallback effect in the foreground pass.
  ink.paint=function(c,e,k){
-  if(e.kind!=='evolve')return other.apply(this,arguments);
-  live={event:e,owner:player,room:Q4.spec};
-  return true;
+  return e.kind==='evolve'&&motifs[e.i]?true:other.apply(this,arguments);
  };
  actor57=function(i,o,t,q,pose,h,moving,alpha,isPlayer){
   if(isPlayer&&mode==='play'&&over>0&&!juice.reduce&&motifs[i]){
-   const first=fx.pose(i),e=live?.owner===o&&live.room===Q4.spec&&live.event.i===i&&
-    live.event.age<live.event.duration?live.event:first?.kind==='evolve'?first:null;
+   const e=fx.evolution(i);
    if(e){
     const age=Math.floor(e.age*24+1e-6)/24;
     const opacity=fall(age,.58,.99);
@@ -151,7 +247,7 @@
      }finally{ctx.restore()}
     }
    }
-  }else if(isPlayer&&(!over||juice.reduce))live=null;
+  }
   return drawActor.apply(this,arguments);
  };
 })();

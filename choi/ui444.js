@@ -30,12 +30,71 @@ function u4Steer(dx,dy,mag=1){let det=IX*IX+IY*IY,sx=(IX*dx+IY*dy)/det,sy=(-IY*d
 // ---------- path finding on a 22-unit grid ----------
 function u4Cells(){if(U4.cellsFor===buildings)return U4.cells;let G=U4.G,cols=Math.ceil(IW/G),rows=Math.ceil(IH/G),a=new Uint8Array(cols*rows);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)a[r*cols+c]=clearAt(c*G+G/2,r*G+G/2,17)?1:0;U4.cells={a,cols,rows};U4.cellsFor=buildings;return U4.cells}
 function u4LineClear(a,b){let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let j=1;j<=n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,17))return false;return true}
+// A* on the existing collision grid. Diagonals cost 14 and orthogonal
+// steps cost 10. The octile heuristic never overestimates either cost.
+// Indices reside in one binary heap per grid. Only final turns escape it.
+function u4Search(grid,start,goal,from){
+ const {a,cols,rows}=grid,n=cols*rows,G=U4.G;
+ const work=grid.search76??={
+  cost:new Int32Array(n),score:new Int32Array(n),prev:new Int32Array(n),
+  at:new Int32Array(n),heap:new Int32Array(n),path:new Int32Array(n)
+ };
+ const {cost,score,prev,at,heap,path}=work;
+ const gx=goal%cols,gy=goal/cols|0;
+ let count=0;
+ const before=(i,j)=>score[i]===score[j]?cost[i]>cost[j]:score[i]<score[j];
+ function put(i){
+  let p=at[i]===-1?count++:at[i];
+  while(p>0){
+   const parent=(p-1)>>1,h=heap[parent];if(!before(i,h))break;
+   heap[p]=h;at[h]=p;p=parent;
+  }
+  heap[p]=i;at[i]=p;
+ }
+ function pop(){
+  const v=heap[0],end=heap[--count];let k=0;
+  while(2*k+1<count){
+   let child=2*k+1;
+   if(child+1<count&&before(heap[child+1],heap[child]))child++;
+   if(!before(heap[child],end))break;
+   heap[k]=heap[child];at[heap[k]]=k;k=child;
+  }
+  if(count){heap[k]=end;at[end]=k}
+  at[v]=-2;return v;
+ }
+ at.fill(-1);cost[start]=score[start]=0;put(start);
+ while(count){
+  const k=pop();if(k===goal)break;
+  const x=k%cols,y=k/cols|0;
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+   const u=x+dx,v=y+dy;if(u<0||v<0||u>=cols||v>=rows)continue;
+   const j=v*cols+u;if(at[j]===-2||!a[j])continue;
+   if(dx&&dy&&(!a[y*cols+u]||!a[v*cols+x]))continue;
+   const g=cost[k]+(dx&&dy?14:10);
+   if(at[j]>=0&&g>=cost[j])continue;
+   const X=Math.abs(u-gx),Y=Math.abs(v-gy);
+   cost[j]=g;score[j]=g+10*Math.max(X,Y)+4*Math.min(X,Y);prev[j]=k;put(j);
+  }
+ }
+ if(at[goal]!==-2)return null;
+ let len=0;
+ for(let k=goal;k!==start;k=prev[k])path[len++]=k;
+ const out=[],probe={x:0,y:0};let cur=from;
+ for(let i=len-1;i>=0;i--){
+  const k=path[i];
+  if(i){
+   const next=path[i-1];
+   probe.x=(next%cols+.5)*G;probe.y=((next/cols|0)+.5)*G;
+   if(u4LineClear(cur,probe))continue;
+  }
+  cur={x:(k%cols+.5)*G,y:((k/cols|0)+.5)*G};out.push(cur);
+ }
+ return out;
+}
 function u4FindPath(from,to){let {a,cols,rows}=u4Cells(),G=U4.G,cell=p=>[Math.max(0,Math.min(cols-1,Math.floor(p.x/G))),Math.max(0,Math.min(rows-1,Math.floor(p.y/G)))];
  let [sc,sr]=cell(from),[tc,tr]=cell(to);if(!a[tr*cols+tc]){let best=null,bd=1e9;for(let r=-4;r<=4;r++)for(let c=-4;c<=4;c++){let cc=tc+c,rr=tr+r;if(cc>=0&&rr>=0&&cc<cols&&rr<rows&&a[rr*cols+cc]&&c*c+r*r<bd){bd=c*c+r*r;best=[cc,rr]}}if(!best)return null;[tc,tr]=best}
- let start=sr*cols+sc,goal=tr*cols+tc,prev=new Int32Array(cols*rows).fill(-1),q=[start];prev[start]=start;
- for(let i=0;i<q.length&&prev[goal]<0;i++){let k=q[i],c=k%cols,r=(k/cols)|0;for(let [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){let nc=c+dc,nr=r+dr;if(nc<0||nr<0||nc>=cols||nr>=rows)continue;let n=nr*cols+nc;if(prev[n]>=0||!a[n])continue;if(dc&&dr&&(!a[r*cols+nc]||!a[nr*cols+c]))continue;prev[n]=k;q.push(n)}}
- if(prev[goal]<0)return null;let pts=[];for(let k=goal;k!==start;k=prev[k])pts.push({x:(k%cols)*G+G/2,y:((k/cols)|0)*G+G/2});pts.reverse();
- let out=[],cur={x:from.x,y:from.y};for(let i=0;i<pts.length;i++){let next=pts[i+1];if(!next||!u4LineClear(cur,next)){out.push(pts[i]);cur=pts[i]}}return out}
+ return u4Search(U4.cells,sr*cols+sc,tr*cols+tc,from);
+}
 function u4Go(target,cb=null){let p=u4FindPath(player,target);if(p&&!p.length)p.push({x:player.x,y:player.y});if(!p){toast('KHÔNG CÓ ĐƯỜNG TỚI ĐÓ');return false}U4.path=p;U4.pathGoal=target;U4.pathCB=cb;U4.step=null;return true}
 function u4Cancel(){U4.path=null;U4.pathCB=null;U4.pathGoal=null}
 
@@ -84,7 +143,7 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
   }
   let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh quét':'Tên tinh thể',eff=active===0?'Đánh mọi dị thể trong tầm '+(evo?110:86)+' quanh hướng nhắm.':active===1?'Đạn ảnh đánh dấu dị thể 3 s (+25% sát thương nhận vào).':'Tên tinh thể tầm xa.'+(evo?' Tiến hóa: 3 tên, kết tinh địch 2,1 s.':' Tiến hóa: 3 tên + kết tinh.');
   return {name,he,rows:['Sát thương '+dmg+(buffs.length?' (Flash ×'+buffs.length+')':'')+(evo?' · TIẾN HÓA ×1.8':''),'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm '+(active===0?(evo?110:86):500),eff]}}
- if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt',ch.key==='khang'?'Lướt thả bướm gieo bùa lên quái gần bên.':'Lướt theo hướng đang đi']};
+ if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Né đúng lúc đòn tới, hồi 8 EN · Miễn sát thương 0,26 s',ch.key==='khang'?'Lướt thả bướm gieo bùa lên quái gần bên.':'Lướt theo hướng đang đi']};
  if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
  if(id==='over'){
   const bonus=ch.key==='ghost'?'Lê Duy đánh cùng. Nanh Bạc lan sang một mục tiêu lân cận.':ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
@@ -95,9 +154,13 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
    bonus||'Cần 100% năng lượng tiến hóa và 4 đòn trúng']};
  }
  if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[ldGear==='medkit'?(ldKitUsed?'Đã dùng trong hợp đồng này':'Chạm để hồi 35 HP ngay (1 lần)'):'Trang bị bị động, đang có hiệu lực',g.desc]}}
- if(id.startsWith('sup')){let i=+id.slice(3),cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
-  let rows=i===1?['Flash: +19% sức mạnh, +17% tốc đánh mỗi tầng (tối đa 3, 6 s)','Đánh dấu dị thể trong 175 trong 3 s']:i===2?['Khiên chặn 1 đòn trong 5 s','Kết tinh dị thể trong 190: 3,4 s (boss 1,8 s)']:['Đột kích: 39 sát thương (boss 48)','Đánh mọi dị thể trong 145'];
-  return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),rows:['Hồi chiêu '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG')].concat(rows)}}
+ if(id.startsWith('sup')){
+  const i=Number(id.slice(3)),spec=assists75[i];
+  if(!spec||!supports().includes(i))return null;
+  const cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
+  return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),
+   rows:['Tầm '+spec.r+' · Hồi '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG'),spec.info]};
+ }
  if(id==='act'){let k=U4.ctxKind;return {name:'Nút hành động',he:'Bối cảnh',rows:[k==='talk'?'Chạm: nói chuyện / mở cửa hàng':k==='gate'?'Chạm: tự đi vào cổng thoát':'Chạm: quét tiêu bản, đánh dấu dị thể quanh mình','Sau khi dọn sạch ải, tới gần người dân để trò chuyện']}}
  if(id==='run')return {name:'Rút lui',he:'Hợp đồng',rows:['Giữ 1 s để bỏ hợp đồng và về menu','Không nhận thưởng hợp đồng này']};
  return null}
@@ -136,6 +199,9 @@ function u4Btn(el,opts){
  const end=e=>{
   if(pid===null||(e&&e.pointerId!==pid))return;
   u4Contacts.delete(pid);
+  // A normal tap survives pointerup. OS cancellation or a lost capture
+  // discards only the command owned by this finger.
+  if(e&&e.type!=='pointerup')globalThis.Q76Control?.cancelPointer(pid);
   pid=null;clearTimeout(timer);el.classList.remove('pressed');
   const wasHeld=held;held=false;
   if(opts.release)opts.release();
@@ -149,7 +215,7 @@ function u4Btn(el,opts){
   e.preventDefault();e.stopPropagation();pid=e.pointerId;
   u4Capture(el,e,end,move);
   held=false;el.classList.add('pressed');
-  if(opts.down)opts.down();
+  if(opts.down)opts.down(pid);
   if(pid===null||(!opts.info&&!opts.holdAct))return;
   timer=setTimeout(()=>{
    if(pid===null||mode!=='play')return;
@@ -194,22 +260,12 @@ function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
  u4Bind()}
 function u4Bind(){
  u4Btn(u4$('u4attack'),{down:()=>{keys.attack=true;attack()},release:()=>{keys.attack=false}});
- u4Btn(u4$('u4dash'),{down:()=>{
-  u4Cancel();
-  // A flick and dash may land in the same frame. Use the current stick,
-  // even before the next physics step has turned the avatar.
-  const s=U4.stick;
-  if(s.mag&&!player.dash&&dashCD<=0&&party[active].energy>=18){
-   const dx=IX*s.x-IY*s.y,dy=IY*s.x+IX*s.y,n=Math.hypot(dx,dy)||1;
-   player.dx=dx/n;player.dy=dy/n;if(Math.abs(s.x)>.08)player.face=Math.sign(s.x);
-  }
-  dash();
- },info:'dash'});
- u4Btn(u4$('u4jump'),{down:()=>jump(),info:'jump'});
+ u4Btn(u4$('u4dash'),{down:id=>{u4Cancel();dash(id)},info:'dash'});
+ u4Btn(u4$('u4jump'),{down:id=>jump(id),info:'jump'});
  u4Btn(u4$('u4over'),{up:()=>overload(),info:'over',hold:350});
  u4Btn(u4$('u4bag'),{up:u4UseKit,info:'bag',hold:350});
  u4Btn(u4$('u4act'),{up:u4Act,holdAct:()=>{if(!ldTryInteract(true))u4ShowInfo('act')},hold:400});
- for(let k=0;k<2;k++)u4Btn(u4$('u4sup'+k),{up:()=>{let i=supports()[k];if(i!==undefined)support(i)},info:()=>'sup'+supports()[k],hold:350});
+ for(let k=0;k<2;k++)u4Btn(u4$('u4sup'+k),{up:()=>{let i=supports()[k];if(i!==undefined)support(i)},info:()=>'sup'+(supports()[k]??-1),hold:350});
  u4$('u4menu').addEventListener('click',()=>{if(mode==='play')pause()});
  // RÚT: hold 1 s
  let rb=u4$('u4run'),rt=null,rid=null;
@@ -434,8 +490,18 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  let ov=u4$('u4over');ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?'QUÁ TẢI':combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
- supports().forEach((i,k)=>{
-  const b=u4$('u4sup'+k);if(!b)return;
+ const crew=supports();
+ for(let k=0;k<2;k++){
+  const b=u4$('u4sup'+k),i=crew[k];if(!b)continue;
+  if(i===undefined){
+   if(!b.disabled){
+    b.disabled=b.hidden=true;b.style.setProperty('display','none','important');
+    if(U4.info==='sup'+b.dataset.sup)u4HideInfo();
+    delete b.dataset.sup;
+   }
+   continue;
+  }
+  if(b.disabled){b.disabled=b.hidden=false;b.style.removeProperty('display')}
   const im=b.querySelector('img'),s=portraitURL72(i);
   if(im.getAttribute('src')!==s){
    im.setAttribute('src',s);
@@ -443,7 +509,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
   }
   b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));
   b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i
- });
+ }
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
  u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';

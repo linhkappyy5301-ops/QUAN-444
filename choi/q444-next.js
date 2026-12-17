@@ -52,7 +52,7 @@ function placeResident(spec){Q.people=Q.people.filter(n=>n.done&&false);if(!ldAc
 if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(spec=>{placeResident(spec);if(boss&&!boss.qKind)boss.qKind='mom'});
 loadLevel=function(i,carry=true){oldLoad(i,carry);decorate()};
 const oldScan=scan;
-scan=function(){const can=mode==='play'&&scanCD<=0;const marked=can?targets(player,160).slice():[];oldScan();if(can&&mode==='play'&&scanCD>0){const fresh=marked.map(e=>e.qKind||(e===boss?'mom':null)).filter(Boolean).filter(record);if(fresh.length){toast('HỒ SƠ MỚI · '+[...new Set(fresh)].map(id=>R.byId[id].name).join(' / '));q4Sfx('scan')}refreshDock()}};
+scan=function(){const can=mode==='play'&&scanCD<=0;const marked=can?targets(player,160).slice():[];oldScan();if(can&&mode==='play'&&scanCD>0){if(marked.some(e=>e.qKind||e===boss))globalThis.Q75?.scanned();const fresh=marked.map(e=>e.qKind||(e===boss?'mom':null)).filter(Boolean).filter(record);if(fresh.length){toast('HỒ SƠ MỚI · '+[...new Set(fresh)].map(id=>R.byId[id].name).join(' / '));q4Sfx('scan')}refreshDock()}};
 const oldNearby=ldNearby;
 function nearPerson(){
  if(!globalThis.Q61?.canTalk())return null;
@@ -66,9 +66,10 @@ ldTryInteract=function(force=false){if(mode!=='play')return false;const sample=s
  ldModal(npc.name,npc.job,'<div class="ldClient">'+ldPortrait(npc)+'<div><b>'+ESC(npc.name)+'</b><p>'+ESC(npc.line)+'</p></div></div>',[...choices,['ĐI TIẾP',()=>resumePerson(n,'')]],'encounter5');return true;
 };
 function resumePerson(n,msg){n.done=true;play();if(msg)toast(msg)}
+const summonHeal=12;
 const CRYSTALS=[{name:'Thạch Anh Trắng',cost:22,cd:8,col:'#dfefe2',desc:'Khiên 5s và kết tinh kẻ địch quanh mình'},{name:'Tinh Thể Tím',cost:26,cd:7,col:'#c0a1dc',desc:'Bùng nổ diện rộng, sát thương và choáng'},{name:'Nguyệt Thạch Xanh',cost:24,cd:9,col:'#8dcad5',desc:'Hồi máu và đóng băng mục tiêu gần nhất'}];
 function skillSpec(index=0){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới địch nhìn thấy trong tầm xa; dạng Quái tầm 340'}:{name:'Thiết Trảo',cost:22,cd:5,desc:'Quét cận chiến và làm choáng'};
- if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi 1 dị thể đã quét hỗ trợ 10 giây'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
+ if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi dị thể trong 10 giây. Mỗi địch nó hạ hồi '+summonHeal+' HP cho Dũng.'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
  if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};
 }
@@ -98,7 +99,31 @@ function updateRush(dt){const r=Q.rush;if(!r)return;const p=player,e=r.target;r.
  if(d<=reach+.001){globalThis.Q59FX?.rushHit(e);damage(e,party[active].atk*(over>0?2.6:1.7));e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,'#df9770',75,.44);q4Sfx('heavy');Q.rush=null;return}
  if(!visible(p,e)){Q.rush=null;return}const dx=(e.x-p.x)/d,dy=(e.y-p.y)/d,step=Math.min(d-reach,720*dt),before={x:p.x,y:p.y};p.dx=dx;p.dy=dy;p.face=IX*dx+IY*dy<0?-1:1;p.inv=Math.max(p.inv,.18);p.attack=.14;moveO(p,dx*step,dy*step,16);if(dist(p,before)<.01)Q.rush=null;else burst(before.x,before.y,'#d79070',3)
 }
-function updateAlly(dt){const a=Q.ally;if(!a)return;a.left-=dt;a.atk=Math.max(0,a.atk-dt);if(a.left<=0){Q.ally=null;return}const t=targets(a,230)[0],dest=t||player,d=dist(a,dest);if(d>(t?42:68)){const dx=(dest.x-a.x)/d,dy=(dest.y-a.y)/d;a.face=IX*dx+IY*dy<0?-1:1;moveO(a,dx*138*dt,dy*138*dt,13)}else if(t&&a.atk<=0){a.atk=1.1;const q=R.byId[a.id];globalThis.Q59FX?.allyHit(a,t);damage(t,Math.round(12+q.atk/200),false);ring(t.x,t.y,variants[a.id].tone,45,.3);q4Sfx('summonHit')}}
+function updateAlly(dt){
+ const a=Q.ally;if(!a)return;
+ a.left-=dt;a.atk=Math.max(0,a.atk-dt);
+ if(a.left<=0){Q.ally=null;return}
+ const t=targets(a,230)[0],dest=t||player,d=dist(a,dest);
+ if(d>(t?42:68)){
+  const dx=(dest.x-a.x)/d,dy=(dest.y-a.y)/d;
+  a.face=IX*dx+IY*dy<0?-1:1;moveO(a,dx*138*dt,dy*138*dt,13);
+ }else if(t&&a.atk<=0){
+  a.atk=1.1;
+  const q=R.byId[a.id];
+  globalThis.Q59FX?.allyHit(a,t);
+  damage(t,Math.round(12+q.atk/200),false);
+  ring(t.x,t.y,variants[a.id].tone,45,.3);q4Sfx('summonHit');
+  // Only this summon’s killing blow qualifies. A camera shot, a support
+  // hit or a dead target from a prior frame must not trigger a second heal.
+  const c=party[1];
+  if(t.dead&&active===1&&c?.hp>0&&c.hp<c.maxhp){
+   const gain=Math.min(summonHeal,c.maxhp-c.hp);
+   c.hp+=gain;hudAt=0;
+   ring(player.x,player.y,'#80ffcc',34,.28);
+   globalThis.Q4J?.num(player.x,player.y,82,'+'+Math.ceil(gain)+' HP','#80ffcc');
+  }
+ }
+}
 function q4Sfx(type){if(mute||!ac||globalThis.Q59FX?.casting())return;const seq={rush:[[120,.2,'sawtooth',.035],[340,.12,'triangle',.03]],heavy:[[80,.18,'triangle',.07],[160,.07,'square',.025]],scan:[[620,.12,'sine',.045],[920,.19,'triangle',.035]],crystal:[[480,.22,'sine',.045],[760,.27,'sine',.03],[1200,.2,'triangle',.015]],summon:[[100,.35,'triangle',.055],[260,.25,'sawtooth',.025]],summonHit:[[100,.1,'square',.018]],blade:[[165,.1,'sawtooth',.025],[400,.06,'triangle',.025]],camera:[[720,.06,'square',.02],[1250,.06,'triangle',.02]],arrow:[[720,.09,'triangle',.03],[1000,.07,'sine',.018]],hurt:[[65,.2,'triangle',.05]],duel:[[425,.11,'triangle',.035],[710,.17,'sine',.035]]}[type]||[];
  for(const args of seq)sound(...args);
  try{if(['heavy','blade','camera','hurt'].includes(type)&&ac.createBuffer){const n=Math.floor(ac.sampleRate*.075),buf=ac.createBuffer(1,n,ac.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n)**2;const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;f.type='lowpass';f.frequency.value=type==='camera'?1200:540;g.gain.value=.045;src.connect(f).connect(g).connect(ac.destination);src.start()}}catch{}
@@ -120,24 +145,23 @@ function q4Resident(n,t){const npc=ldNPC(n.id),q=pr(n.x,n.y),bob=Math.sin(t*2+n.
 // Distinct creature specials augment, rather than replace, the existing movement AI.
 // Each emits a readable warning ring and can be dodged; it never records a scan by itself.
 function q4EnemyTick(dt){
- for(const e of enemies){if(e.dead||!e.qKind||e.qAI)continue;const id=e.qKind,v=variants[id];if(e.stun>0){e.qWarn=null;continue}
+ for(const e of enemies){if(e.dead||!e.qKind||e.qAI)continue;const id=e.qKind,v=variants[id];if(e.stun>0||e.frozen>0){e.qWarn=null;continue}
   const d=dist(e,player);
   if(e.qWarn){e.qWarn.left-=dt;if(e.qWarn.left>0)continue;const at=e.qWarn;e.qWarn=null;
-   if(!visible(e,player))continue;
+   if(!Q76Danger.open(e,player))continue;
    if(['cot','loc','bao','song'].includes(id)){
     const a=Math.atan2(at.y-e.y,at.x-e.x),offsets=id==='loc'?[-.15,.15]:[0];
     for(let off of offsets)projectiles.push({x:e.x,y:e.y,z:26,vx:Math.cos(a+off)*170,vy:Math.sin(a+off)*170,life:1.4,enemy:true,dmg:id==='cot'?8:7,color:v.tone});
    }else if(d<105){
     if(id==='hoa'){hurt(7);e.hp=Math.min(e.max,e.hp+7)}
-    else if(id==='meo'||id==='bo'){const dx=(player.x-e.x)/(d||1),dy=(player.y-e.y)/(d||1);moveO(e,dx*Math.min(42,Math.max(0,d-28)),dy*Math.min(42,Math.max(0,d-28)),14);if(dist(e,player)<45)hurt(8)}
+    else if(id==='meo'||id==='bo'){const dx=(player.x-e.x)/(d||1),dy=(player.y-e.y)/(d||1);moveO(e,dx*Math.min(42,Math.max(0,d-28)),dy*Math.min(42,Math.max(0,d-28)),14);if(dist(e,player)<45&&Q76Danger.open(e,player))hurt(8)}
     else if(id==='gac'){hurt(10);ring(e.x,e.y,v.tone,105,.3)}
    }
    continue;
   }
   if(areaTime<e.qSpecialAt||d>235||!visible(e,player))continue;
   const ranged=['cot','loc','bao','song'].includes(id);if(!ranged&&d>120)continue;
-  e.qSpecialAt=areaTime+(ranged?6.5:7.7);e.qWarn={left:.65,x:player.x,y:player.y};
-  ring(e.x,e.y,v.tone,ranged?45:112,.65);
+  e.qSpecialAt=areaTime+(ranged?6.5:7.7);e.qWarn={left:.65,x:player.x,y:player.y,ranged};
  }
 }
 const oldUpdate=update;

@@ -31,7 +31,7 @@ const chars=[
  {name:'KHỨA DŨNG',key:'dung',role:'Nhiếp ảnh · Điện / Dữ liệu',height:'1m60',evolution:'Thợ Săn Khung Hình',support:'Flash liên hoàn',normal:'dung-new',evo:'dung-evo',hp:115,energy:100,color:'#e3b269',atk:23,cd:.44,speed:136},
  {name:'PHƯƠNG LINH',key:'linh',role:'Cung thủ · Tinh thể',height:'1m65',evolution:'Tiên Nữ F',support:'Thạch Anh Trắng',normal:'linh-new',evo:'linh-evo',hp:110,energy:100,color:'#addfff',atk:26,cd:.45,speed:159},
  {name:'THIỆN TORI',key:'thien',role:'Thầy giáo · Phi dao',height:'1m72',evolution:'Én Chớp',support:'Xuyên ảnh',normal:'thien.idle',evo:'thien.swallow',hp:91,energy:100,color:'#ffdb76',atk:26,cd:.37,speed:169},
- {name:'LÂM DI KHANG',key:'khang',role:'Nhà khoa học · Ký sinh',height:'',evolution:'Đêm Ký Sinh',support:'Thiêu thân',normal:'khang.idle',evo:'khang.ritual',hp:98,energy:100,color:'#d49aff',atk:23,cd:.48,speed:141},
+ {name:'LÂM DI KHANG',key:'khang',role:'Pháp sư B3 · Ký sinh',height:'',evolution:'Đêm Ký Sinh',support:'Thiêu thân',normal:'khang.idle',evo:'khang.ritual',hp:98,energy:100,color:'#d49aff',atk:23,cd:.48,speed:141},
  {name:'DACOL',key:'ghost',role:'Ghost Star · Quận 2',height:'',evolution:'Rắn Đen Freestyle',support:'Siết Bóng',normal:'ghost.idle',evo:'ghost.evolve',hp:105,energy:100,color:'#8ce9d5',atk:24,cd:.41,speed:162}
 ];
 const LEVELS=[
@@ -41,7 +41,7 @@ const LEVELS=[
 const EVOTIME=13;let chosen=0,combatHits=0,buffs=[],shield=0,supportCD=chars.map(()=>0),summons=[],flash=0;let mode='menu',stage=0,level,player,party=[],active=0,enemies=[],platforms=[],crystals=[],heals=[],specimens=[],boss=null,projectiles=[],particles=[],slash=[],cam=0,elapsed=0,areaTime=0,found=0,blood=0,iron=0,charge=0,over=0,totalCrystals=0,kills=0,archive=[],best=0,shake=0,toastTimer=0,keys={},last=0,dashCD=0,scanCD=0,atkCD=0,mute=false,ac,noiseGain,hum,seed=1,step=0,grounded=false,checkpoint={x:80,y:294},worldLayer=null,closestSample=null,nearExit=false,gameTime=0;
 try{best=+(localStorage.getItem('qt444-best')||0)}catch{}
 const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-function reset(zone=0){party=chars.map(c=>({...c,maxhp:c.hp,hp:c.hp,energy:100}));active=chosen;combatHits=0;buffs=[];shield=0;supportCD=chars.map(()=>0);summons=[];flash=0;elapsed=0;totalCrystals=0;kills=0;archive=[];blood=0;iron=0;charge=0;over=0;loadLevel(zone,false)}
+function reset(zone=0){if(globalThis.Q75&&!Q75.unlocked(chosen))chosen=Q75.main;party=chars.map(c=>({...c,maxhp:c.hp,hp:c.hp,energy:100}));active=chosen;combatHits=0;buffs=[];shield=0;supportCD=chars.map(()=>0);summons=[];flash=0;elapsed=0;totalCrystals=0;kills=0;archive=[];blood=0;iron=0;charge=0;over=0;loadLevel(zone,false)}
 function loadLevel(i,carry=true){stage=i;level={...LEVELS[i],required:ldContract?ldContract.c:LEVELS[i].required};if(carry){const p=party[active];p.hp=Math.min(p.maxhp,p.hp+45);p.energy=100;buffs=[];shield=0;summons=[];supportCD=chars.map(()=>0)}player={x:145,y:level.ground[0][2],vx:0,vy:0,face:1,ground:true,jumps:0,inv:0,dash:0,attack:0,frame:0,trail:[]};checkpoint={x:145,y:player.y};platforms=[...level.ground.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:true})),...level.ledges.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:false}))];crystals=level.crystals.map(([x,y,type])=>({x,y,type,got:false}));heals=level.heals.map(([x,y])=>({x,y,got:false}));specimens=level.specimens.map(s=>({...s,got:archive.some(a=>a.name===s.name)}));enemies=level.enemies.map(([x,y,type],k)=>({x,y,baseX:x,baseY:y,type,hp:Math.round((type==='fly'?44:64)*ldDifficulty()),max:Math.round((type==='fly'?44:64)*ldDifficulty()),dir:k%2?-1:1,hit:0,stun:0,marked:0,dead:false,atk:0,vy:0}));boss=level.boss&&ldContract?.boss?{x:level.boss,y:294,hp:Math.round(460*ldDifficulty()),max:Math.round(460*ldDifficulty()),phase:0,timer:2,action:'idle',flash:0,marked:0,stun:0,dead:false,awake:false}:null;projectiles=[];particles=[];slash=[];cam=0;areaTime=0;found=0;dashCD=0;atkCD=0;scanCD=0;shake=0;createWorldLayer();buildParty();updateHUD()}
 function portraitOf(i,evo=false){if(i>=3)return chars[i].key+(evo?".evo":".face");if(i===0)return evo?'duy-face':'human-face';return chars[i].key+(evo?'-evo-face':'-face')}
 function portraitURL72(i,evo=false){
@@ -50,8 +50,10 @@ function portraitURL72(i,evo=false){
  if(id==='dung-evo-face')return hunterArt74[id];
  return i<3?'assets/'+id+'.png':'assets/duo72/'+id+'.webp';
 }
-// Guests lead a two-person detachment from Xuân Về. Slot IDs stay stable across saves.
-function crew72(i){return i===3||i===5?[0,2]:i===4?[0,1]:[0,1,2].filter(j=>j!==i)}
+// The leader is not a support slot. An empty deployment is valid on day one.
+function crew72(i){
+ return globalThis.Q75?.supports(i)??(i===3||i===5?[0,2]:i===4?[0,1]:[0,1,2].filter(j=>j!==i));
+}
 function supports(){return crew72(active)}
 function buildParty(){const c=party[active];$('party').innerHTML='<div class="member active" style="--hero:'+c.color+'"><div class="portrait"><img id="heroFace" src="'+portraitURL72(active)+'" alt=""></div><div class="memberdata"><div class="nameRow">'+c.name+'<span id="formName">NGƯỜI</span></div><div class="bar"><i id="hp"></i></div><div class="bar energy"><i id="en"></i></div><div id="heroStatus" class="heroStatus"></div></div></div>';const dock=$('supportDock');dock.innerHTML=supports().map((i,k)=>'<button class="support" title="'+chars[i].name+' · '+chars[i].support+'" aria-label="'+chars[i].name+' · '+chars[i].support+'" id="support'+k+'" style="--hero:'+chars[i].color+'"><img src="'+portraitURL72(i)+'" alt=""><div><b>'+chars[i].name+'</b><small>'+chars[i].support+'</small></div><span class="supportKey">'+(k+1)+'</span><i></i></button>').join('');supports().forEach((i,k)=>{const b=$('support'+k);b.onclick=()=>support(i);b.addEventListener('pointerdown',e=>{if(mode==='play'&&i===1){keys['support'+k]=true;b.setPointerCapture(e.pointerId)}});for(let ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys['support'+k]=false)})}
 
@@ -60,7 +62,7 @@ function setHUDbar(id,value){$(id).style.width=clamp(value,0,100)+'%'}
 function updateHUD(){if(!player||!party.length)return;let p=party[active];setHUDbar('hp',p.hp/p.maxhp*100);setHUDbar('en',p.energy);$('formName').textContent=over>0?'TIẾN HÓA':'CƠ BẢN';$('heroStatus').textContent=[Math.ceil(p.hp)+' HP',buffs.length?'FLASH ×'+buffs.length:'',shield>0?'KHIÊN '+Math.ceil(shield)+'s':''].filter(Boolean).join('  •  ');let face=portraitURL72(active,over>0);if($('heroFace').getAttribute('src')!==face)$('heroFace').src=face;
  $('zone').textContent=level.name;$('blood').textContent=blood;$('iron').textContent=iron;$('crystals').textContent=found+'/'+level.required;$('samples').textContent=archive.length;$('sampleCount').textContent='TIÊU BẢN '+archive.length+'/'+level.specimens.length;$('goal').textContent=ldContract?ldGoal():'Tới cổng thoát hiểm';ldHUD();
  const ready=charge>=100&&combatHits>=4&&over<=0;$('chargeText').textContent=over>0?Math.ceil(over)+'s':Math.floor(charge)+'%';setHUDbar('charge',over>0?over/EVOTIME*100:charge);$('transform').disabled=!ready;$('transform').classList.toggle('ready',ready);$('transform').textContent=over>0?chars[active].evolution.toUpperCase():'Q · '+(ready?'TIẾN HÓA':combatHits<4?'ĐÁNH '+combatHits+'/4':'TÍCH NĂNG LƯỢNG');$('tult').disabled=!ready;
- supports().forEach((i,k)=>{let b=$('support'+k),cd=supportCD[i];b.classList.toggle('cooling',cd>0);b.querySelector('.supportKey').textContent=cd>0?cd.toFixed(1)+'s':String(k+1);b.querySelector('i').style.width=clamp(cd/supportDelay(i)*100,0,100)+'%'});
+ supports().forEach((i,k)=>{let b=$('support'+k),cd=supportCD[i];if(!b)return;b.classList.toggle('cooling',cd>0);b.querySelector('.supportKey').textContent=cd>0?cd.toFixed(1)+'s':String(k+1);b.querySelector('i').style.width=clamp(cd/supportDelay(i)*100,0,100)+'%'});
  $('bossbar').classList.toggle('hidden',!boss||!boss.awake||boss.dead);if(boss){setHUDbar('bossfill',boss.hp/boss.max*100);$('bossphase').textContent=boss.frozen>0?'KẾT TINH':boss.action==='warn'?'CẢNH BÁO: MỒM CỐNG LAO TỚI':boss.hp<boss.max*.45?'GIAI ĐOẠN 2':'Dị thể cống ngầm B3'}
  drawMinimap()}
 
@@ -81,7 +83,16 @@ function audioStart(){if(mute)return;ldStartMusic(stage);try{if(!ac){ac=new(wind
 function sound(f=320,duration=.12,type='triangle',vol=.06){if(mute||!ac)return;try{const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(32,f*.5),t+duration);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+duration)}catch{}}
 function toggleMute(){mute=!mute;$('mute').textContent=mute?'◖×':'◖))';if(mute){ldStopVoice();if(noiseGain)noiseGain.gain.value=0;try{$('music').pause()}catch{}}else{audioStart();if(noiseGain)noiseGain.gain.value=0}ldMusicLabel()}
 function clearKeys(){keys={};document.querySelectorAll('.pressed').forEach(e=>e.classList.remove('pressed'))}
-function supportDelay(i){return [4.5,1.35,6.5][i]}
+// Permanent hero indices, shared by targeting, combat feedback and both HUDs.
+const assists75=[
+ {cd:4.5,r:145,info:'39 sát thương, 48 lên trùm'},
+ {cd:1.35,r:175,info:'Mỗi tầng tăng 19% sức mạnh và 17% tốc đánh. Tối đa 3 tầng trong 6 giây. Đánh dấu 3 giây.'},
+ {cd:6.5,r:190,info:'Khiên chặn một đòn trong 5 giây. Kết tinh 3,4 giây, trùm 1,8 giây.'},
+ {cd:5,r:240,info:'23 sát thương. Đánh dấu 3 giây để tăng sát thương lên mục tiêu.'},
+ {cd:6,r:210,info:'16 sát thương. Gieo bùa 4 giây. Gây choáng 1,35 giây, trùm 0,52 giây.'},
+ {cd:6,r:220,info:'27 sát thương. Trói 1 giây, trùm 0,4 giây. Không cần tích dấu.'}
+];
+function supportDelay(i){return assists75[i].cd}
 function support(i){if(mode!=='play'||i===active||supportCD[i]>0)return;supportCD[i]=supportDelay(i)*(ldHas('summon')?.7:1);ldSpeak(chars[i].name,chars[i].support,i);let p=player;let sx=clamp(p.x-p.face*42,15,level.width-15);summons.push({i,x:sx,y:p.y,face:p.face,t:0,max:i===1?1.05:1.35});if(i===1){if(buffs.length<3)buffs.push(6);else buffs[buffs.indexOf(Math.min(...buffs))]=6;if(combatHits>0)gainCharge(11);flash=.22;for(let e of enemies)if(!e.dead&&Math.abs(e.x-p.x)<160)e.marked=Math.max(e.marked,2);burst(p.x,p.y-37,'#91f6df',16);sound(760,.08,'square',.035);toast('FLASH ×'+buffs.length+'  •  +SỨC MẠNH / TỐC ĐÁNH / NĂNG LƯỢNG')}
  else if(i===2){shield=5;for(let e of enemies)if(!e.dead&&Math.abs(e.x-p.x)<170&&Math.abs(e.y-p.y)<120){e.stun=Math.max(e.stun,3.4);e.frozen=3.4;burst(e.x,e.y-25,'#e2f7ff',18)}if(boss&&boss.awake&&!boss.dead&&Math.abs(boss.x-p.x)<225){boss.stun=Math.max(boss.stun,1.7);boss.frozen=1.7}slash.push({x:p.x,y:p.y-34,dir:p.face,t:.95,max:.95,color:'#d8efff',scan:true});burst(p.x,p.y-25,'#d9f0ff',32);sound(880,.32,'sine',.07);toast('THẠCH ANH TRẮNG • KHIÊN + KẾT TINH')}
  else{slash.push({x:p.x+p.face*52,y:p.y-31,dir:p.face,t:.45,max:.45,color:'#ff985a',wide:true});for(let e of enemies)if(!e.dead&&Math.abs(e.x-p.x)<140&&Math.abs(e.y-p.y)<95)hitEnemy(e,39,false);if(boss&&boss.awake&&!boss.dead&&Math.abs(boss.x-p.x)<205)hitBoss(48,false);burst(p.x+p.face*40,p.y-30,'#b7ff71',23);toast('QUÁI! LÊ DUY • ĐỘT KÍCH');sound(200,.2,'sawtooth',.06)}}
@@ -135,7 +146,7 @@ function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;ldTick(dt);if(mode!=='
 function burst(x,y,color,count){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,v=15+Math.random()*110;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,color,life:.18+Math.random()*.65,max:.8,size:1+Math.random()*2})}}
 function bindHold(id,key,fn){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!=='play')return;b.setPointerCapture(e.pointerId);keys[key]=true;b.classList.add('pressed');if(fn)fn()});for(let event of ['pointercancel','pointerup','lostpointercapture'])b.addEventListener(event,()=>{keys[key]=false;b.classList.remove('pressed')})}
 bindHold('left','left');bindHold('right','right');bindHold('attack','attack',()=>attack());bindHold('jump','jump',()=>jump());bindHold('dash','dash',()=>dash());$('tscan').onclick=()=>scan();$('tult').onclick=overload;$('transform').onclick=overload;$('scan').onclick=()=>scan();$('archive').onclick=()=>showArchive(true);$('pause').onclick=()=>pause();$('mute').onclick=toggleMute;$('start').onclick=start;$('how').onclick=()=>how(false);
-document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(mode==='play'&&[' ','arrowleft','arrowright','arrowup','arrowdown','tab'].includes(k))e.preventDefault();keys[k]=true;if(e.repeat)return;if(k==='escape'){if(mode==='play')pause();else if(mode==='pause')play();return}if(mode!=='play')return;if(k===' ')jump();if(k==='j')attack();if(k==='k')dash();if(k==='e')scan();if(k==='f')ldTryInteract(true);if(k==='1'||k==='2')support(supports()[+k-1]);if(k==='q')overload();if(k==='m')toggleMute()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{clearKeys();if(mode==='play')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(mode==='play'&&[' ','arrowleft','arrowright','arrowup','arrowdown','tab'].includes(k))e.preventDefault();keys[k]=true;if(e.repeat)return;if(k==='escape'){if(mode==='play')pause();else if(mode==='pause')play();return}if(mode!=='play')return;if(k===' ')jump();if(k==='j')attack();if(k==='k')dash();if(k==='e')scan();if(k==='f')ldTryInteract(true);if(k==='1'||k==='2'){const mate=supports()[+k-1];if(mate!==undefined)support(mate)}if(k==='q')overload();if(k==='m')toggleMute()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{clearKeys();if(mode==='play')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause()});
 function createWorldLayer(){seed=444+stage*883;worldLayer=document.createElement('canvas');worldLayer.width=level.width;worldLayer.height=VH+40;const c=worldLayer.getContext('2d');c.imageSmoothingEnabled=false;
  for(let p of platforms){let x=p.x,y=p.y,w=p.w,h=p.ground?VH+40-y:16;
  c.fillStyle='#090e16';c.fillRect(x-2,y-1,w+4,h+4);c.fillStyle=stage===0?'#29323d':'#263e36';c.fillRect(x,y,w,h);c.fillStyle=stage===0?'#7b5c58':'#55706a';c.fillRect(x,y,w,3);c.fillStyle=stage===0?'#d5a77b':'#9b9d79';c.fillRect(x,y,w,1);
@@ -205,14 +216,26 @@ canvas.addEventListener('contextrestored',()=>{
  ctx.imageSmoothingEnabled=false;last=0;lost72=false;
 });
 document.addEventListener('visibilitychange',()=>{last=0});
+// The display clock can be 30, 60, 90 or 120 Hz. Simulate on the same
+// 60 Hz timeline and never catch up time spent away or on a paused screen.
+const SIM_STEP76=1/60;
+let carry76=0;
 function loop(ms){
  // Queue first, so a transient canvas error cannot strand the only game loop.
  requestAnimationFrame(loop);
  if((mode!=='play'&&mode!=='dying')||lost72||document.hidden||globalThis.Q444StreetHub?.active){last=0;return}
- const t=ms/1000,dt=last?Math.min(.1,Math.max(0,t-last)):0;last=t;
- // Keep collision steps under 35 ms even if the display misses a frame.
- const steps=Math.max(1,Math.ceil(dt/.035));
- for(let i=0;i<steps&&mode==='play';i++)update(dt/steps);
+ const t=ms/1000;
+ if(!last||t<last){
+  carry76=0;last=t;draw(t);return;
+ }
+ carry76+=Math.min(.1,t-last);last=t;
+ // At most six updates after a hitch, with the fractional remainder kept.
+ // Capping duplicate paints protects the GPU on high-refresh phones.
+ if(carry76+1e-9<SIM_STEP76)return;
+ const count=Math.min(6,Math.floor((carry76+1e-9)/SIM_STEP76));
+ carry76=Math.max(0,carry76-count*SIM_STEP76);
+ const owner=player;
+ for(let i=0;i<count&&mode==='play'&&player===owner;i++)update(SIM_STEP76);
  if(mode==='play'||mode==='dying')draw(t);
 }
 // Boot is deferred until district25.js installs the 2.5D engine.

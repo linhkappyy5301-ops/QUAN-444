@@ -85,7 +85,7 @@ function ldPrepare(){
     '<b>'+g.name+flag+'</b><small>'+(effects[id]||g.desc)+'</small>'+(owned?'':'<span class="sr60">Chưa mua</span>')+'</button>';
  }).join('');
  const tag=chars[chosen].name+(ldContract?.loss68?' · THUA −'+ldContract.loss68+' XU':'');
- ldModal('CHỌN MỘT MÓN',tag,'<div class="ldEquip pack60">'+gear+'</div><button id="ldAI" class="secondary">ĐIỀU KHIỂN</button>',[['VÔ TRẬN',ldDeploy],['VỀ HỒ SƠ',()=>ldBrief(ldContract)]],'prepare');
+ ldModal('CHỌN MỘT MÓN',tag,'<div class="ldEquip pack60">'+gear+'</div><button id="ldAI" class="secondary">ĐIỀU KHIỂN</button>',[['XẾP ĐỘI',ldDeploy],['VỀ HỒ SƠ',()=>ldBrief(ldContract)]],'prepare');
  for(const id in LD_GEARS)if(LD.equipment.includes(id))$('gear-'+id).onclick=()=>{ldGearChoice=id;ldPrepare()};
  $('ldAI').onclick=()=>globalThis.Q59Keys?.open();
 }

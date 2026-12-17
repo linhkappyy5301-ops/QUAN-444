@@ -1,0 +1,90 @@
+// Playwright + Chromium. Optionally set CHROMIUM_PATH / Q444_SHOTS.
+// No injected unlocks. Fast-forward combat inside each room and pass the real
+// exits, mission settlement and save code. This also runs on the offline export.
+'use strict';
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path'),assert=require('node:assert/strict');
+const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../choi/index.html'))).href;
+const shots=process.env.Q444_SHOTS;
+async function run(b,width,height){
+ const c=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,offline:true});
+ try{
+  const p=await c.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  p.on('request',r=>{if(!/^(blob|file|data):/.test(r.url()))errors.push(r.url().substring(0,80))});
+  await p.goto(url);await p.waitForSelector('#titleScreen.ticket74');
+  const snap=async name=>{if(shots){await p.waitForTimeout(300);await p.screenshot({path:path.join(shots,name+width+'.png')})}};
+  const play=async(lead,actions='',victory=true)=>p.evaluate(({lead,actions,victory})=>{
+   const check=(x,msg)=>{if(!x)throw Error(msg)};
+   menu();chosen=lead;ldBoard(true);$('ldOffer0').click();$('db0').click();$('db0').click();
+   check(Q75Team.active,'no team prompt');
+   $('doi75Confirm').click();
+   document.querySelector('button[aria-label="Bỏ qua cảnh mở màn"]')?.click();
+   check(mode==='play'&&active===lead,'leader changed at launch '+mode);
+   const n=LD.completed,playing=[active,...supports()];
+   if(actions.includes('scan')){
+    enemies.push(q4Enemy('mai',player.x+34,player.y,1));scanCD=0;scan();
+    check(Q444Next.scans().length,'no live target');
+   }
+   if(actions.includes('summon'))check(Q444Next.useSkill(0),'failed summon');
+   if(actions.includes('hit')){
+    const me=party[lead],hp=me.hp;
+    player.inv=0;player.z=0;shield=0;hurt(1);check(me.hp<hp,'damage blocked');me.hp=me.maxhp;
+   }
+   if(actions.includes('shield')){
+    player.inv=0;shield=1;hurt(50);check(!shield,'shield unused');
+   }
+   if(actions.includes('evo')){
+    charge=100;combatHits=4;overload();check(over>0,'cannot transform');
+   }
+   if(!victory)ldComplete(false);
+   else{
+    const move=t=>Object.assign(player,{x:t.x,y:t.y,z:0,dash:0});
+    for(let room=0;room<Q4.plan.length;room++){
+     check(Q4.idx===room,'incorrect room');
+     for(let f=0;f<800&&!Q61.canTalk();f++){
+      player.inv=5;
+      if(boss&&!boss.dead)boss.awake=true;
+      update(.04);
+      for(const e of enemies)if(!e.dead)hitEnemy(e,99999,false);
+      if(boss&&!boss.dead)hitBoss(99999,false);
+      if(Q64Meteor.state?.phase==='hunt')hitEnemy(Q64Meteor.state.entity,99999,false);
+     }
+     for(const s of specimens)if(!s.got){move(s);scanCD=0;scan()}
+     for(const t of crystals)if(!t.got){move(t);collect()}
+     check(ldReady(),'mission requirements');move(EXIT);collect();
+     if(mode==='perk')Q4K.api.choose(0);
+    }
+   }
+   check(mode==='end'&&ldRewarded,'missing settlement');
+   ldComplete(true);
+   check(LD.completed===n+Number(victory),'duplicate win');
+   check(document.querySelectorAll('#dialog .a5grade').length===1,'duplicate grade');
+   return {...LD.roster75,playing};
+  },{lead,actions,victory});
+  assert.deepEqual(await p.evaluate(()=>LD.roster75.joined),[0]);
+  await p.locator('#story60').tap();await snap('fresh');
+  const first=await play(0,'scan');
+  assert.deepEqual(first.playing,[0]);assert.deepEqual(first.joined,[0]);await snap('first');
+  assert.deepEqual((await play(0,'scan')).joined,[0,2]);await snap('linh');
+  assert.deepEqual((await play(2,'scan')).joined,[0,2,1]);await snap('dung');
+  assert.equal((await play(0,'evo')).clean,1);
+  await p.reload();await p.waitForSelector('#titleScreen.ticket74');
+  assert.equal(await p.evaluate(()=>LD.roster75.clean),1);
+  const healed=await play(0,'evo hit');assert.deepEqual(healed.voices,[0]);assert.equal(healed.clean,0);
+  assert.deepEqual((await play(2,'evo')).joined,[0,2,1,5]);
+  assert.equal((await play(1,'scan summon',false)).clean,0);
+  assert.equal((await play(1,'scan summon')).rites,1);
+  const final=await play(1,'scan summon shield');assert.deepEqual(final.joined,[0,2,1,5,3,4]);
+  await snap('duo');
+  await p.reload();await p.waitForSelector('#titleScreen.ticket74');
+  assert.equal(await p.evaluate(()=>Q75.count),6);
+  assert.deepEqual(await p.evaluate(()=>Array.from(globalThis.__q4demo?.missing||[])),[]);
+  assert.deepEqual(errors,[]);console.log('PASS',width,height,'recruited all 6, shield, heal, loss, repeated leader, simultaneous unlocks, reload');
+ }finally{await c.close()}
+}
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ try{for(const [w,h] of [[390,844],[844,390]])await run(b,w,h)}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

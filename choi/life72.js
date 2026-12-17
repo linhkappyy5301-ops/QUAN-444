@@ -97,7 +97,7 @@
  // only after this calendar launched the board, never by a shared quick-play flag.
  let pending=null,live=null;
  function contract(hero,id=clock()){
-  if(!turnOK(id)||!index(hero,heroes)||ldAccepted||pending)return false;
+  if(!turnOK(id)||!index(hero,heroes)||ldAccepted||pending||(G.Q75&&!G.Q75.unlocked(hero)))return false;
   close();
   pending={hero,id,c:null};chosen=hero;
   G.Q60Quick.launch();
@@ -179,7 +179,11 @@
   return result;
  };
  function returnHome(){menu();open(true)}
- G.Q72Life=Object.freeze({read:()=>copy(s),choose,record,nextWeek,contract,open});
+ function setLead(c,hero){
+  // Preserve the island's original shift token when the final lineup differs.
+  if(pending&&pending.c===c&&index(hero,heroes)&&G.Q75?.unlocked(hero))pending.hero=hero;
+ }
+ G.Q72Life=Object.freeze({read:()=>copy(s),choose,record,nextWeek,contract,open,setLead});
 
 
  // Radio 444 uses the same mixer and volume as the title. Effects are synthesized
@@ -424,9 +428,14 @@
    terrain+(intro?x+opening():bar+caption+tools)+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
  function crew(mission){
-  return title(mission?'Ai dẫn đội?':'Hẹn ai bữa nay?',mission?'Vào ải mới tính 1 lượt':'Chọn người để nghe chuyện')+
-   '<div class="l72crew">'+heroes.map((h,i)=>button((mission?'lead-':'hero-')+i,
-   face(h)+'<span><b>'+esc(h.name)+'</b><small>'+esc(mission?h.place:i===0?'Tìm giọng bè':h.task)+'</small></span>','',mission?'aria-pressed="'+(s.hero===i)+'"':'')).join('')+'</div>'+
+  if(mission&&G.Q75&&!G.Q75.unlocked(s.hero))s.hero=G.Q75.main;
+  return title(mission?'Ai dẫn đội?':'Hẹn ai bữa nay?',mission?'Xếp hỗ trợ trước khi vào ải':'Chọn người để nghe chuyện')+
+   '<div class="l72crew">'+heroes.map((h,i)=>{
+    const locked=mission&&G.Q75&&!G.Q75.unlocked(i);
+    const info=locked?'Khóa · '+G.Q75.progress(i):mission?h.place:i===0?'Tìm giọng bè':h.task;
+    return button((mission?'lead-':'hero-')+i,face(h)+'<span><b>'+esc(h.name)+'</b><small>'+esc(info)+'</small></span>',
+     locked?'lockedLead75':'',mission?'aria-pressed="'+(s.hero===i)+'"'+(locked?' disabled title="'+esc(G.Q75.condition(i))+'"':''):'');
+   }).join('')+'</div>'+
    (mission?button('launch','Xem 3 hợp đồng '+icon('next'),'l72primary'):'');
  }
  function story(){
@@ -514,6 +523,7 @@
  }
  function goto(k,focusCode){
   view=k;page=0;whisper=false;entered=performance.now();
+  if(k==='mission'&&G.Q75)s.hero=G.Q75.main;
   if(k==='home'&&s.slot===14)view='radio';
   if(view==='home'||view==='radio')pick=null;
   if(view==='radio')tape=0;
@@ -543,7 +553,7 @@
    goto(cmd,clue?.pin==='crew'?clue.code:undefined);return;
   }
   if(cmd==='launch'){contract(s.hero,id);return}
-  if(cmd==='lead'){s.hero=i;render(code);return}
+  if(cmd==='lead'){if(G.Q75&&!G.Q75.unlocked(i))return;s.hero=i;render(code);return}
   if(Object.hasOwn(rosters,cmd)){
    pick={kind:cmd,index:i};goto('story');return;
   }
