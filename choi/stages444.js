@@ -87,8 +87,9 @@ function q4MakePlan(c){
   let r=q4R(),count=isBoss?0:r<.2?0:r<.65?1:2,kinds=[],kiosk=null;
   let pool=(Q4_ZONEKINDS[roomZone]||[]).filter(k=>Q4_KINDS[k]&&!used.has(k));
   if(theme==='kenh')pool=pool.filter(k=>k!=='chungcu');
-  for(let j=0;j<count&&pool.length;j++){let wantShop=!shopGiven&&z===0,cand=wantShop?pool.filter(k=>Q4_KINDS[k].shop):pool;if(!cand.length)cand=pool;let k=q4Pick(cand);pool=pool.filter(x=>x!==k);used.add(k);kinds.push(k);if(Q4_KINDS[k].shop)shopGiven=true}
-  if(z===0&&roomZone!==3&&!isBoss&&(!shopGiven||q4R()<.45)){let ks=Object.keys(Q4_KIOSKS).filter(k=>!used.has(k));if(ks.length){kiosk=q4Pick(ks);used.add(kiosk);shopGiven=true}}
+  for(let j=0;j<count&&pool.length;j++){let cand=pool.filter(k=>!Q4_KINDS[k].shop);if(!cand.length)break;let k=q4Pick(cand);pool=pool.filter(x=>x!==k);used.add(k);kinds.push(k);if(Q4_KINDS[k].shop)shopGiven=true}
+  if(false&&z===0&&roomZone!==3&&!isBoss&&(!shopGiven||q4R()<.45)){// 7.8.2: không còn cửa hàng trong ải
+let ks=Object.keys(Q4_KIOSKS).filter(k=>!used.has(k));if(ks.length){kiosk=q4Pick(ks);used.add(kiosk);shopGiven=true}}
   let cut=(v,j)=>Math.round(v*j/n);
   out.push({i,n,z,zone:roomZone,theme,boss:isBoss,kinds,kiosk,down:c.zone===1&&z===0&&!last,
    needC:cut(c.c||0,i+1),needS:cut(c.s||0,i+1),addC:cut(c.c||0,i+1)-cut(c.c||0,i),addS:cut(c.s||0,i+1)-cut(c.s||0,i),

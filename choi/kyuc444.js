@@ -127,7 +127,8 @@ if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
  if(K.shield)shield=Math.max(shield,4);
 });
 const _adv=q4Advance;
-q4Advance=function(){if(K.pending)return;if(mode!=='play')return _adv();offer(()=>_adv())};
+// 7.8.2: bỏ màn chọn Ký ức giữa các ải (theo yêu cầu chủ dự án); qua ải đi thẳng.
+q4Advance=function(){if(K.pending)return;return _adv()};
 
 // ---------- Hiệu ứng ----------
 const _hurt=hurt;hurt=function(n){return _hurt(n*K.dr)};
