@@ -426,11 +426,30 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
   gait57.set(o,g);
  }
  const dt=Math.min(.07,t-g.time),dx=o.x-g.x,dy=o.y-g.y,travel=Math.hypot(dx,dy);
- const landing=isPlayer&&o.ground&&g.air,oldCycle=g.cycle,style=stride59[i];
+ const landing=isPlayer&&o.ground&&g.air,oldCycle=g.cycle,style=stride59[i]||stride59[0];
  g.air=isPlayer&&!o.ground;g.x=o.x;g.y=o.y;g.time=t;
  if(travel>.01){
   g.dx=(IX*dx+IY*dy)/travel;g.dy=(IX*dy-IY*dx)/travel;g.moveAt=t;
  }
+ // Store facing in the camera plane separately from movement. Steering
+ // across a shot must not swivel the hands away from the locked target.
+ let ax=g.dx,ay=g.dy;
+ if(isPlayer){
+  const hp=party?.[i]?.hp;
+  if(g.hp>hp)g.hurt=t;
+  g.hp=hp;
+  const focus=acting&&globalThis.Q4J?.state?.focus;
+  const vx=focus?focus.x-o.x:o.dx,vy=focus?focus.y-o.y:o.dy;
+  if(Math.hypot(vx,vy)>.05&&(acting||!moving||dash||travel<.01)){
+   ax=IX*vx+IY*vy;ay=IX*vy-IY*vx;
+  }
+  if(acting&&!focus&&Math.abs(ax)>.2)ax=face*Math.abs(ax);
+ }
+ g.hurt??=-1;
+ const norm=Math.hypot(ax,ay)||1;
+ g.aimX=ax/norm;g.aimY=ay/norm;
+ const sector=Math.atan2(g.aimX,g.aimY)*4/Math.PI;
+ if(g.sector===undefined||Math.abs((sector-g.sector+12)%8-4)>.59)g.sector=(Math.round(sector)+8)%8;
  // Use resolved movement, so walking into a solid wall plants a foot. Keep
  // small gaps in the follower's sampled trail from resetting the cycle.
  // Feet keep time under a moving attack. Holding the attack button should
@@ -442,6 +461,7 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  const pace=g.speed/(.72*chars[i].speed);
  g.sprint=ease59((pace-1.05)/.60);g.weight=ease59(pace/.92);
  const span=style.span*(.68+.14*g.weight+.35*g.sprint);
+ g.span=span;
  const advance=running?travel/span:0;
  g.cycle=(oldCycle+advance)%1;
  if(landing)g.land=t;
@@ -521,6 +541,7 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  if(!still&&isPlayer&&t-g.prints[g.next].time<.245){
   ctx.save();shoeSpray57(g,t,alpha);ctx.restore();
  }
+ if(!still&&globalThis.Q73Rig?.render(ctx,o,q,{i,evo,g,t,face,alpha,attack:acting,step,stroke,dash,fx,called,isPlayer,assist,timing}))return;
  if(!still&&attack&&timing&&i>0&&globalThis.Q60Pose){
   const skin=(i===2?globalThis.Q444Skins?.currentLinh:globalThis.Q444Skins?.currentDung)||'original';
   ctx.save();ctx.translate(q[0],q[1]);

@@ -167,3 +167,10 @@
  .roster72 .map72{padding:10px}
  #app #overlay #dialog.selection .roster72 .selectActions button{font-size:12px!important}
 }
+
+#app #overlay #dialog.selection .roster72 #stageActor73{
+ position:absolute;inset:0;width:100%!important;height:100%!important;image-rendering:auto!important;
+ pointer-events:none;filter:drop-shadow(2px 5px 3px #0008)
+}
+#app #overlay #dialog.selection .roster72 .evolution72 #stageActor73{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--glow72) 38%,transparent))}
+@media(prefers-reduced-motion:no-preference){#stageActor73.lit73{animation:develop72 .24s ease-out both}}

@@ -17,3 +17,5 @@ require('./desk71.cjs');
 require('./duo72.cjs');
 require('./touch72.cjs');
 require('./pace72.cjs');
+require('./hunt73.cjs');
+require('./motion73.cjs');

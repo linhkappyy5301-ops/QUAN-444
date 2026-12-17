@@ -151,7 +151,7 @@ const assetsHub=new Map();
 function image(name){if(!assetsHub.has(name)){const i=new Image();i.src='assets/'+(name.startsWith('hem/')?'':'saigon444/')+name+'.webp';assetsHub.set(name,i)}return assetsHub.get(name)}
 function hash(n){const v=Math.sin(n*91.731+5)*43758.5453;return v-Math.floor(v)}
 let fast=false;
-let root,canvas,c,mini,m,scene,sc,px=218,py=292,cx=0,cy=0,vw=900,vh=600,scale=1,raf=0,last=0,open=false,spots=[],npc=[],path=[],near=null,held=new Set(),dir=1,vel=0,walking=false,phase=0,dialogue=false,selected=null,zoneText='';
+let root,canvas,c,mini,m,scene,sc,px=218,py=292,cx=0,cy=0,vw=900,vh=600,scale=1,raf=0,last=0,open=false,spots=[],npc=[],path=[],near=null,held=new Set(),dir=1,headingX=1,headingY=0,vel=0,walking=false,phase=0,dialogue=false,selected=null,zoneText='';
 let area=home,stick=null,watchSize=null;
 const folk=[
  ['chu-bay','Chú Bảy','Đang sửa xe',258,829,'Nhớ né dân thường, tụi nhỏ hay chạy ngang hẻm.'],
@@ -267,7 +267,7 @@ function enter(){
   '<div class="shBottom"><button id="shPlaces" aria-label="Tìm địa điểm">'+icon('places')+'<span>Địa điểm</span></button><button id="shAct" disabled></button><button id="shFast">'+icon('orders')+'<span>Sổ lệnh</span></button></div>'+
   '<section id="shDrawer" role="dialog" aria-label="Dẫn đường" aria-modal="true" hidden><div class="shTabs"><button id="shStoreTab">Ghé phố</button><button id="shMissionTab">Nhiệm vụ</button><button id="shHide" aria-label="Đóng">'+icon('close')+'</button></div><div id="shStores"></div><div id="shMissions"></div></section>'+
   '<section id="shTalk" role="dialog" aria-modal="true" hidden><strong></strong><p></p><button>Tiếp tục</button></section>';
- document.body.appendChild(root);canvas=find('#shCanvas');c=canvas.getContext('2d');mini=find('#shMap');m=mini.getContext('2d');open=true;fast=false;area=home;px=218;py=292;cx=0;cy=0;path=[];last=0;vel=0;phase=0;near=null;zoneText='';selected=null;dir=1;
+ document.body.appendChild(root);canvas=find('#shCanvas');c=canvas.getContext('2d');mini=find('#shMap');m=mini.getContext('2d');open=true;fast=false;area=home;px=218;py=292;cx=0;cy=0;path=[];last=0;vel=0;phase=0;near=null;zoneText='';selected=null;dir=1;headingX=1;headingY=0;
  find('.shLegend').innerHTML=ranks.map((r,i)=>'<span style="color:'+colors[i]+'">'+r+'</span>').join('');
  for(const p of spots){
   const b=document.createElement('button'),tag=document.createElement('i'),txt=document.createElement('span');
@@ -348,6 +348,14 @@ function sprite(g,im,x,y,h,flip=1){if(!im?.naturalWidth)return;const w=h*im.natu
 function npcSprite(n,t){const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
 function heroSprite(t){
  const i=chosen||0,h=[75,70,72,75,78][i],tick=Math.floor(t*24/1000)/24,cycle=phase%1;
+ const costume=['current','currentDung','currentLinh'][i];
+ if(globalThis.Q73Rig&&!globalThis.Q4J?.state?.reduce&&(!costume||(globalThis.Q444Skins?.[costume]||'original')==='original')){
+  c.save();c.translate(px,py);
+  const sprint=vel>210;
+  const painted=Q73Rig.draw(c,{i,height:h,face:dir,time:tick,move:walking?(sprint?'run':'walk'):'idle',
+   cycle,sprint:+sprint,span:sprint?92:68,dx:headingX,dy:headingY});
+  c.restore();if(painted)return;
+ }
  if(i===3||i===4){
   const art=globalThis.Q72Art,id=chars[i].normal;
   const reduced=globalThis.Q4J?.state?.reduce,step=walking&&!reduced?cycle:null;
@@ -684,7 +692,8 @@ function frame(t){
   const next=slide(px,py,dx/mag*d,dy/mag*d);
   const moved=Math.hypot(next.x-px,next.y-py);
   if(Math.abs(next.x-px)>.01)dir=next.x>px?1:-1;
-  px=next.x;py=next.y;walking=moved>.001;phase+=moved/84;
+  if(moved>.001){headingX=(next.x-px)/moved;headingY=(next.y-py)/moved}
+  px=next.x;py=next.y;walking=moved>.001;phase+=moved/(vel>210?92:68);
  }
  for(const n of npc){
   if(!n.moving)continue;

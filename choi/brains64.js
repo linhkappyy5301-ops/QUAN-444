@@ -21,7 +21,8 @@
  function reset(){
   memory=new WeakMap();
   pursuit=new WeakMap();
-  stage={next:0,serial:0,awake:0,cooldown:0,shots:0,alert:0,sidestep:0,rest:0};
+  stage={next:0,serial:0,awake:0,cooldown:0,shots:0,alert:0,sidestep:0,rest:0,
+   trail:null,regroup:0};
  }
  // Idle monsters regroup around cover instead of waiting outside their
  // aggro radius. Reuse tap-to-walk's collision grid and stagger route refreshes.
@@ -90,6 +91,87 @@
   const k=Math.min(1,48/(Math.hypot(x,y)||1));
   return {x:x*k,y:y*k};
  }
+ // Two consecutive bends of similar curvature require four visible releases.
+ // The signed radius preserves which side the player is circling around.
+ function readBend(t,next){
+  const bend=Math.atan2(t.ux*next.uy-t.uy*next.ux,t.ux*next.ux+t.uy*next.uy);
+  if(Math.abs(bend)<=.14)return;
+  const radius=(t.len+next.len)/(4*Math.sin(bend/2));
+  if(Math.abs(radius)<115||Math.abs(radius)>340)return;
+  next.radius=radius;
+  if(t.radius&&Math.abs(t.radius/radius-1)<.28&&Math.abs(t.speed/next.speed-1)<.25)
+   next.heading=Math.atan2(next.uy,next.ux)+bend/2;
+ }
+ // Three releases across two long, aligned strides reveal a retreat.
+ // Measure world movement between shots, never held keys or the aim vector.
+ function readRetreat(dt,seen,shot){
+  stage.regroup=Math.max(0,stage.regroup-dt);
+  const p=player,t=stage.trail;
+  if(!seen||p.dash>0||ldContract.a5==='tut'||Q4.spec.boss||Q4.spec.dem||
+     globalThis.Q64Meteor?.active){stage.trail=null;return}
+  if(t){
+   // Recovery precedes movement. Use the previous step when hit stop starts.
+   const step=dist(p,t),dx=p.x-t.x,dy=p.y-t.y,span=t.dt;
+   t.age+=span;t.x=p.x;t.y=p.y;t.dt=dt;
+   t.pause=step<25*span?t.pause+span:0;
+   if(t.hero!==active||t.age>1.45||t.pause>.26||step>340*span||
+      (t.len&&step>25*span&&dx*t.ux+dy*t.uy<step*.55))stage.trail=null;
+  }
+  if(!shot)return;
+  const next={hero:active,x:p.x,y:p.y,fromX:p.x,fromY:p.y,age:0,pause:0,dt};
+  if(stage.trail){
+   const dx=p.x-t.fromX,dy=p.y-t.fromY,len=Math.hypot(dx,dy);
+   if(len>=34&&len>=t.age*58){
+    next.len=len;next.ux=dx/len;next.uy=dy/len;
+    if(t.len&&t.len+len>=86&&t.ux*next.ux+t.uy*next.uy>.78){
+     next.speed=clamp(len/t.age,66,210);
+     readBend(t,next);
+    }
+   }
+  }
+  stage.trail=next;
+ }
+ // Match the rank-scaled windup of the red line in route67.
+ const windup=()=>.96-.015*LD_RANKS.indexOf(ldContract.rank);
+ function crossing(){
+  const t=stage.trail;
+  if(!t?.speed||t.hero!==active||player.dash>0)return null;
+  const lead=t.speed*windup();
+  const goal={x:player.x+t.ux*lead,y:player.y+t.uy*lead};
+  return u4LineClear(player,goal)?goal:null;
+ }
+ // Project one chord of the observed orbit. The centre must be near a
+ // visible monster, so curving down an empty street is no extra signal.
+ function orbitCrossing(){
+  const t=stage.trail;
+  if(t?.heading==null||t.hero!==active||player.dash>0||t.age>.72)return null;
+  const omega=t.speed/t.radius,heading=t.heading+omega*t.age;
+  const center={x:player.x-Math.sin(heading)*t.radius,y:player.y+Math.cos(heading)*t.radius};
+  const angle=heading+omega*windup();
+  const goal={x:center.x+Math.sin(angle)*t.radius,y:center.y-Math.cos(angle)*t.radius};
+  if(!u4LineClear(player,goal))return null;
+  return enemies.some(e=>known(e)&&!stopped(e)&&e.dem==null&&dist(e,center)<Math.abs(t.radius)*.65&&
+   visible(e,player))?goal:null;
+ }
+ // Just one walker cuts ahead. Its partner keeps chasing normally. The
+ // walker spends its existing movement budget and can be baited off course.
+ function pinch(){
+  const goal=crossing();
+  if(!goal)return;
+  let pack=0,runner,best=Infinity;
+  for(const e of enemies){
+   const m=memory.get(e);
+   if(!m||!walking(e)||e.dem!=null)continue;
+   pack++;
+   if(ranged(e)||e.type==='bat'||dist(e,player)<88)continue;
+   const cost=dist(e,goal)+(m.role==='point'?80:0);
+   if(cost<best&&u4LineClear(e,goal)){runner=e;best=cost}
+  }
+  if(pack<2||!runner)return;
+  memory.get(runner).cut={...goal,until:areaTime+.82};
+  stage.regroup=2.7;
+  globalThis.Q4J?.num(runner.x,runner.y,85,'ĐÓN ĐẦU','#ffbc64');
+ }
  // Nearest melee holds centre. The other two lanes alternate around it.
  // One lane assignment per decision, no pairwise neighbour searches.
  function formation(){
@@ -143,7 +225,14 @@
    lateral=(m.side||(m.id%2?1:-1))*162;
   }
   if(!lateral&&!back)return;
-  const vx=-y*lateral-x*back,vy=x*lateral-y*back;
+  let vx=-y*lateral-x*back,vy=x*lateral-y*back;
+  if(m.cut&&m.cut.until>areaTime&&d>58){
+   const len=dist(e,m.cut);
+   if(len>8){
+    const gain=Math.min(132,Math.hypot(vx,vy),len/dt)/len;
+    vx=(m.cut.x-e.x)*gain;vy=(m.cut.y-e.y)*gain;
+   }
+  }
   const r=e.ai||e.qAI?15:16,ox=e.x,oy=e.y;
   if(!clearAt(ox+vx*.15,oy+vy*.15,r))return;
   moveO(e,vx*dt,vy*dt,r);
@@ -170,7 +259,8 @@
   stage.cooldown=atkCD;
   stage.alert=Math.max(0,stage.alert-dt);
   if(!stage.alert||active===0)stage.shots=0;
-  let witnessed=false;
+  let witnessed=false,seen=false;
+  const watch=active===1||active===2;
   stage.next-=dt;
   for(const e of enemies){
    e.march68=false;
@@ -179,8 +269,11 @@
     continue;
    }
    const d=dist(e,player);
-   if(fired&&d>=95&&d<=450&&e.dem==null&&visible(e,player))witnessed=true;
-   if(d>range(e)||!visible(e,player)){
+   const inRange=d<=range(e);
+   const spot=(fired||watch&&stage.trail)&&d>=95&&d<=450&&e.dem==null;
+   const sight=(inRange||spot)&&visible(e,player);
+   if(spot&&sight){if(fired)witnessed=true;if(watch)seen=true}
+   if(!inRange||!sight){
     if(memory.delete(e))stage.next=0;
     closeIn(e,dt,c,d);
     continue;
@@ -194,8 +287,11 @@
   if(witnessed&&!stage.rest){stage.sidestep=.27;stage.rest=2.05}
   const extra=dt*(profile.recovery+.09)*c.tempo;
   if(stage.next<=0){formation();stage.next=profile.think/c.tempo}
+  readRetreat(dt,seen,witnessed);
+  if(witnessed&&!stage.regroup)pinch();
   for(const e of enemies){
    const m=memory.get(e);
+   if(m?.cut&&(m.cut.until<=areaTime||!walking(e)))m.cut=null;
    if(!m||!walking(e))continue;
    if(m.time>.65)recovery(e,e.dem!=null?extra*.5:press?extra+dt*.35:extra);
    if(m.time>(stage.sidestep>0?0:.18))position(e,m,dt,c.advance,press);
@@ -233,11 +329,26 @@
   get alert(){return stage.shots===2},
   intercept(){
    if(stage.shots<2||active===0)return null;
-   let source=null,best=78;
+   const orbit=orbitCrossing(),goal=orbit||crossing();
+   let source=null,best=78,lane=null,clearance=48;
    for(const e of enemies){
     const d=dist(e,player);
-    if(d<=best||d>450||!known(e)||stopped(e)||!walking(e)||e.dem!=null||!visible(e,player))continue;
-    source=e;best=d;
+    if(d<=(goal?78:best)||d>450||!known(e)||stopped(e)||!walking(e)||e.dem!=null||!visible(e,player))continue;
+    if(d>best){source=e;best=d}
+    // The existing line reaches 28 + 9 units to either side. A new crossfire
+    // must leave room to brake. Choose a second monster and the widest gap.
+    if(!goal||memory.get(e)?.cut)continue;
+    const x=goal.x-e.x,y=goal.y-e.y,len=Math.hypot(x,y);
+    if(len<60)continue;
+    const gap=Math.abs(x*(player.y-e.y)-y*(player.x-e.x))/len;
+    if(gap>clearance&&visible(e,goal)){
+     lane={source:e,a:Math.atan2(y,x),L:len+52};
+     clearance=gap;
+    }
+   }
+   if(lane){
+    if(orbit)globalThis.Q4J?.num(lane.source.x,lane.source.y,85,'CẮT VÒNG','#ffbc64');
+    return lane;
    }
    if(!source)return null;
    const off=memory.has(source)?prediction(memory.get(source)):{x:0,y:0};
@@ -246,7 +357,8 @@
   },
   inspect(e){
    const m=memory.get(e);
-   return m?{role:m.role,side:m.side,time:m.time,repeat:m.repeat,swings:m.swings,lead:prediction(m)}:null;
+   return m?{role:m.role,side:m.side,time:m.time,repeat:m.repeat,swings:m.swings,
+    lead:prediction(m),cut:m.cut?{...m.cut}:null}:null;
   }
  });
 })();
