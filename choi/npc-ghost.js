@@ -4,12 +4,12 @@
  const G=globalThis,world=G.Q444LivingWorld;
  if(G.QGhostResidents||!world||typeof Q4==='undefined'||!G.Signal61)return;
  const cast=[
-  ['Cô Tư','Bán cơm tấm','Ăn đi con. Hộp thứ hai cô để phần thằng Duy.','Hồi 35 máu',62],
-  ['Chú Bảy','Đợi khách','Xe chú nổ máy sẵn rồi. Cứ đưa người ra đầu hẻm.','Tăng tốc chạy trong 20 giây',65],
-  ['Tín Vá Vỏ','Sửa xe','Cái khóa khăn này bằng Sắt hả? Để tui siết lại.','Tăng 20% sát thương trong 12 giây',66],
-  ['Bé Mi','Chờ mẹ ở chợ','Bóng nó chạy trước chân nó đó anh!','Làm chậm bước quái thường trong 10 giây',51],
-  ['Ông Sáu Băng','Bán băng cũ','Mặt B còn giọng hai đứa bây. Tao tua tới khúc đó rồi.','Nạp đầy thanh tiến hóa',61],
-  ['Dì Hạnh','Quét đường','Dì quét sạch dấu chân rồi. Đi lẹ đi.','Ẩn thân 5 giây',63]
+  ['Cô Tư','Bán cơm tấm','Ăn đi con. Con nợ cô một hộp. Cô còn chờ con về trả.','Hồi 35 máu',62],
+  ['Chú Bảy','Đợi khách','Chạy thẳng ra đầu hẻm. Chú chở người, khỏi chở xác nghen.','Tăng tốc chạy trong 20 giây',65],
+  ['Tín Vá Vỏ','Sửa xe','Khóa khăn lỏng rồi. Tui siết lại. Giờ ông thử đấm coi!','Tăng 20% sát thương trong 12 giây',66],
+  ['Bé Mi','Chờ mẹ ở chợ','Anh coi cái bóng! Nó chạy trước. Em đạp lên là con quái chậm lại.','Làm chậm bước quái thường trong 10 giây',51],
+  ['Ông Sáu Băng','Bán băng cũ','Nghe mặt B đi con. Hồi thu câu này, con còn chưa biết hóa quái.','Nạp đầy thanh tiến hóa',61],
+  ['Dì Hạnh','Quét đường','Dì quét mất dấu chân con rồi. Đi lẹ, năm giây thôi!','Ẩn thân 5 giây',63]
  ].map(([name,job,line,aid,height],i)=>({
   id:'g444-'+i,role:'resident',facing:'right',name,job,line,aid,height,
   asset:'assets/ghost/npc'+i+'.webp',renderHeight:height/.93,index:i

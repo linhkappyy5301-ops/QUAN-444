@@ -64,26 +64,26 @@
    const n=Number(LD.completed)||0, shots=LD.discovered.length;
    const tapes=window.Q4S?.state?.seen?.length||0;
    const intro=[
-     ['Tui mới nghĩ ra một câu rap lúc chạy qua hẻm. Dũng, máy có thu tiếng không?','Đi chuyến này xong là kịp giờ thu. Chắc kịp. Linh ơi, mấy giờ rồi?'],
+     ['Dũng, mày có thu tiếng lúc tao chạy không? Tao vừa nghĩ ra câu mở bài.','Linh ơi, anh hứa về trước năm giờ. Đồng hồ đứng lúc 04:44 thì anh có trễ đâu.'],
      ['Ông Duy muốn lên hình thì đứng yên một chút. Nãy giờ tui chụp được nguyên bộ sưu tập… gáy ông.','Chụp hình cả ba đứa nha. Lần này đặt hẹn giờ, tui cũng muốn có mặt.'],
-     ['Em muốn ghé xem chỗ bán tinh thể. Đợi em đánh dấu đường về đã rồi mình đi.','Đọc kỹ mục tiêu trên sổ lệnh nha. Lấy đủ thứ người ta nhờ rồi hẵng ra cổng.']
+     ['Em đánh dấu lối về rồi. Hai anh nhớ nhìn xuống đất giùm.','Anh Duy, đọc giùm em dòng dưới tiền thưởng. Ừ, dòng ghi mình phải làm gì đó.']
    ];
    const returnLines=[
-     ['Xong '+n+' hợp đồng rồi. Giờ mà có ai hỏi Quận 444 ở đâu, ông đưa phim đây tôi chỉ.','Chuyến này cho tui đi đầu đi. Dũng canh lúc tui biến hình, đừng quay mỗi cái lưng nữa.'],
+     ['Xong '+n+' kèo rồi. Dũng, trên phim còn đủ mặt mấy người thuê mình không?','Để tao đi đầu. Dũng, lần này lúc tao biến hình, mày quay đằng trước được không?'],
      [shots?'Tụi mình ghi nhận được '+shots+' loại rồi. Vô coi lại hồ sơ với tui không?':'Lần tới thấy dấu vết thì khoan đi tiếp. Đợi tui chụp lại một tấm đã.',tapes?'Có '+tapes+' cuộn băng trong kho rồi. Ông có nghe tiếng gì ở đoạn cuối không?':'Để tui so ảnh cũ coi cái hẻm bữa nay có dài hơn hôm qua không.'],
-     ['Mình còn '+LD.coins+' xu. Để em kiểm lại đồ trước khi đi chuyến nữa.','Anh thấy hai đường cùng tới một chỗ thì chọn đường nào có chỗ rút lui trước nha.']
+     ['Mình còn '+LD.coins+' xu. Để em kiểm lại đồ trước khi đi chuyến nữa.','Đi hẻm nào cũng được. Lần này chọn cái có đường lui giùm em.']
    ];
    const result=n?returnLines:intro;
    if(lastTrip){
      const {won,scans}=lastTrip;
      const banter=won?[
-       'Khúc tui té hồi nãy… ông cắt giùm nghen, Dũng.',
-       scans?'Chụp được '+scans+' tiêu bản rồi. Tấm cuối hơi rung, tại tui vừa chạy vừa cười.':'Ông chạy một mạch tới cổng. Lần sau chừa tui vài giây lấy góc nha.',
+       'Dũng, cắt khúc tao té đi. Giữ khúc tao đứng dậy.',
+       scans?'Chụp được '+scans+' tiêu bản rồi. Tấm cuối bị rung. Ông té đúng lúc tui bấm máy.':'Ông chạy một mạch tới cổng. Lần sau chừa tui vài giây lấy góc nha.',
        'Xong việc rồi. Em giữ lại một phần tiền cho chuyến tới, phần còn lại tụi mình đi ăn.'
      ]:[
-       'Kèo này chua thiệt. Để tui canh tụi nó quẹo hẻm rồi mình vô lại.',
+       'Tao đếm thiếu một con. Hồi nãy trong hẻm có mấy cái bóng, Dũng?',
        'Ủa, lúc đó tui tắt máy rồi. Ai quay khúc tụi mình chạy về vậy?',
-       'Lần sau để em ghim chân nó. Hai anh chạy trước đi.'
+       'Em ghim chân nó. Hai anh nhớ kéo nhau ra. Đừng đứng lại đợi máy lấy nét.'
      ];
      result.forEach((set,i)=>set.unshift(banter[i]));
    }

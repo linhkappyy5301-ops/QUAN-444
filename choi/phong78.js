@@ -11,7 +11,6 @@
 // │         chiêu), vì chiêu đặc trưng nằm rải ở nhiều module, không tách │
 // │         sạch được. Triệu hồi / hỗ trợ (own=false) không được cộng.   │
 // │ COST  = 4 / 6 / 8 / 11 / 15 tinh thể cho cấp 1→5 (tổng 44 / người)  │
-// │ Lời thoại của Thiện, Khang, Dacol: tạm, ngắn, trung tính.            │
 // └─────────────────────────────────────────────────────────────────────┘
 (()=>{
 'use strict';
@@ -42,13 +41,13 @@ const NAMES=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Kh
 const SIGN=[null,null,null,'CHỢ MỚI','CỐNG B3','THỦ THIÊM'];
 const LINES=[
  null,null,null,
- ['Ôn bài trước, ra hẻm sau.','Phi dao phải về đúng tay. Tập thêm vài lượt.','Phòng nhỏ, đủ chỗ cho một tấm bảng.'],
- ['Đèn còn dầu. Tập thêm chút.','Thiêu thân bay chậm thì đốt thêm một tim đèn.','Dưới cống quen rồi, ở đây sáng quá.'],
- ['Ngưng một nhịp. Rồi bắn.','Đếm tới hai rồi hẵng siết cò.','Cửa sổ này nhìn về phía Thủ Thiêm.']
+ ['Tôi điểm danh cả lúc tan trường. Dạo này sợ đếm thiếu.','Phi dao thì dễ. Khó là giữ cho tụi nhỏ đừng bắt chước.','Hôm qua lớp đủ mặt. Sáng nay trên bảng dư một cái tên.'],
+ ['Đừng thổi tắt đèn. Tôi đang đếm thiêu thân.','Chúng bay theo đèn. Từ dưới cống lên đây, tôi chưa đốt đèn lần nào.','Lạ thật. Tắt đèn rồi, cái bóng của tôi vẫn còn.'],
+ ['Duy, đừng rap hết câu. Chừa một nhịp cho tao.','Hai tiếng đầu là tao gõ. Tiếng thứ ba ở dưới cầu.','Cửa sổ khóa trong. Dấu giày ở ngoài. Mình ở tầng mấy?']
 ];
 // Bộ ba: câu riêng khi đứng trước thanh luyện chiêu (không thay câu chuyện trong interface57).
 const TRAIN=[
- ['Năm cấp hả? Tui lên đủ năm trước khi Dũng kịp lau ống kính.','Đưa tinh thể đây. Đêm nay tui muốn đánh một cú cho cả hẻm nghe.'],
+ ['Năm cấp hả? Tao lên đủ năm trước khi Dũng kịp lau ống kính.','Dũng, lùi ra một bước. Tao đền được cái kính, đền không nổi cái máy.'],
  ['Luyện chiêu thì để tui quay lại. Cảnh “trước và sau”, bán được đó.','Tay nhanh, mắt nhanh, chạy cũng nhanh. Mà quay vẫn rung.'],
  ['Luyện thì được, nhưng chừa vài viên tinh thể cho Xưởng Sắt nha.','Em ghi lại từng cấp. Lỡ mai đánh hụt thì biết sai ở đâu.']
 ];

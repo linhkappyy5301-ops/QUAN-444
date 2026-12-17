@@ -156,14 +156,14 @@ let area=home,stick=null,watchSize=null,arrivedAt=0;
 const folk=[
  ['chu-bay','Chú Bảy','Đang sửa xe',258,829,'Nhớ né dân thường, tụi nhỏ hay chạy ngang hẻm.'],
  ['co-tu','Cô Tư','Đang bán cơm',663,226,'Ăn rồi hãy đi làm nhiệm vụ, con.'],
- ['ong-sau','Ông Sáu','Trông kho',1154,834,'Đồ trang bị ở kho kế bên.'],
- ['hoa','Hỏa','Nhà thám hiểm đi qua',392,301,'Đèn trên bản đồ là dấu các hợp đồng.'],
- ['bac','Bạc','Nhà thám hiểm tuần tra',125,912,'Quẹo phía đông là khu chợ.'],
- ['ba-ve-chai','Bà ve chai','Thu gom ve chai',458,955,'Đường này còn trơn, đi từ từ.'],
- ['be-ti','Bé Tí','Đi cùng người nhà',1220,227,'Con đang đợi mẹ ở đây.'],
- ['anh-dai','Anh Đài','Đi qua phố',1350,905,'Bến hàng còn mở cửa.'],
+ ['ong-sau','Ông Sáu','Trông kho',1154,834,'Đồ con ở kho kế bên. Ghi tên lên. Bữa nay nhiều đứa quên tên lắm.'],
+ ['hoa','Hỏa','Nhà thám hiểm đi qua',392,301,'Đèn trên bản đồ là chỗ có kèo. Chọn kỹ. Tui vừa bỏ một cái.'],
+ ['bac','Bạc','Nhà thám hiểm tuần tra',125,912,'Đi về phía đông là tới chợ. Nghe tiếng rao từ dưới cống thì kệ nó.'],
+ ['ba-ve-chai','Bà ve chai','Thu gom ve chai',458,955,'Đi chậm thôi. Nãy giờ bà lượm ba cái kính, chưa thấy ai tới xin lại.'],
+ ['be-ti','Bé Tí','Đi cùng người nhà',1220,227,'Mẹ dặn con đứng đây. Ai kêu tên cũng đừng dạ. Kể cả mẹ.'],
+ ['anh-dai','Anh Đài','Đi qua phố',1350,905,'Bến hàng còn mở. Đừng ký giùm ai. Bữa rồi tui ký, họ cân luôn tui.'],
  ['co-tu','Cô Tư','Dọn hàng',1581,528,'Khuya rồi mà vẫn còn đông.'],
- ['hoa','Người mua hàng','Đi dạo',1391,343,'Phố lên đèn trông khác hẳn.'],
+ ['hoa','Người mua hàng','Đi dạo',1391,343,'Ủa, sạp này bán đồ thất lạc hả? Cái áo đó tui còn đang mặc mà.'],
  ['chu-bay','Chú Bảy','Kiểm tra xe',562,1120,'Đừng đứng giữa đường xe chạy.']
 ];
 function buildNPC(){return (globalThis.QGhostResidents?.folk(folk)||folk).map((a,i)=>({art:a[0],name:a[1],status:a[2],x:a[3],y:a[4],homeX:a[3],homeY:a[4],line:a[5],kind:'npc',phase:i*2.31,moving:i===3||i===4||i===5||i===7||i===9,step:0,face:1}))}

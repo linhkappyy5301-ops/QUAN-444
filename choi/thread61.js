@@ -34,13 +34,13 @@
   const b=book[id][v];
   if(id!==5||!story.flag('hoi')&&!story.flag('giau'))return b;
   const lines=story.flag('hoi')?[
-   'Bữa hỏi tiền công, Ban đóng dấu lên tên tụi con.',
-   'Ban gửi ảnh trả lời vụ tiền công. Ai chụp ba đứa?',
-   'Hỏi vụ tiền giấy hả? Sổ Ban kẹp trúng càng tui!'
+   'Các cậu hỏi tiền công. Ban ghi tên vào sổ đen.',
+   'Hỏi tiền công, Ban gửi ảnh cả ba đứa. Ai chụp?',
+   'Bây hỏi lương, tui tra sổ. Sổ kẹp càng tui!'
   ]:[
-   'Đồng xu giấu bữa đó vừa in dấu lên sổ của Ban.',
-   'Gỡ đồng xu sau ảnh. Ba đứa trong hình, ai chụp?',
-   'Xu bây giấu dính vô sổ. Càng tui kẹt rồi, gỡ coi!'
+   'Sổ đen của Ban ghi cả số xu các cậu giấu.',
+   'Xu giấu bữa đó dính sau ảnh cả ba đứa. Ai chụp?',
+   'Moi đồng xu bây giấu, tui bị sổ đen kẹp càng!'
   ];
   return {...b,line:lines[v]};
  }
@@ -102,7 +102,7 @@
   });
   return true;
  }
- function ending(){return story.isGood()?'04:45 · Cả xóm đồng thanh “Có!”':'04:44 · Trên bản đồ, cả quận trắng xóa.'}
+ function ending(){return story.isGood()?'04:45 · Cả xóm đồng thanh “Có!”':'04:44 · Ba đứa không còn nhận ra nhau.'}
  // The invitation is optional. Leaving the room carries an unanswered
  // thread to the next cleared room. A reply is committed once, never by timer.
  function offer(){

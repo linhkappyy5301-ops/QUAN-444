@@ -84,8 +84,8 @@
  }
  function byline(m){
   const n=m.witness;
-  if(!n)return !m.live?'Tín ghép băng. Mục người làm chứng bị để trống.':
-   m.vocal?'Tên Duy chiếm trọn nhãn đĩa. Phần “giọng khác” ghi tiếng ồn.':'Duy tắt giọng mình. Lần đầu tiên, anh nghe rõ tiếng người gõ cửa.';
+  if(!n)return !m.live?'Tín ghép tiếng phố làm nhạc nền.':
+   m.vocal?'Duy hát chính. Chưa có nhân chứng.':'Bản không lời. Chưa có nhân chứng.';
   return (m.guest?'Dacol giữ nhịp. ':'')+(m.vocal?'Duy nhường câu chót cho ':'Duy lùi khỏi mic. Tín xướng tên ')+n+'.';
  }
  function air(){
@@ -113,7 +113,7 @@
   const who=rosters[kind][i],options=scene(kind,i).choices;
   if(!index(opt,options))return false;
   const c=options[opt];
-  return help({kind,index:i,choice:c.kind,title:who.task,result:c.result,gift:c.gift,sound:c.sound});
+  return help({kind,index:i,choice:c.kind,title:c.label,result:c.result,gift:c.gift,sound:c.sound});
  }
  function wages({kind,index:i,choice,id}){
   const pay=(kind==='job'?12:0)+(choice==='cash'?12:0),trust=choice==='bond'||bond(kind,i)===1;
@@ -152,7 +152,8 @@
   s.mix={track,a,b,vocal,guest:!!guest,witness:witness||''};s.art++;s.rep++;
   const gift='Bản thu · '+tracks[track].title;keep(gift);
   return spend({kind:'mix',choice:'mix',a,b,title:'Thu cùng Lê Duy',text:(guest?'Dacol gõ thêm nhịp. ':'')+
-   (s.mix.vocal?'Giọng Duy ra khỏi loa. ':'Beat vô rồi. ')+(s.clues>=2?'Ủa, ai đếm nhịp trong tai nghe bên trái vậy?':'Tín Radio nhắn “Để đó, Chủ nhật anh cho lên sóng!”'),
+   (s.mix.vocal?'Duy thu xong phần hát. ':'Duy giữ bản không lời. ')+
+   (witness?'Tín ghi tên '+witness+' lên băng. Tuần sau có sẵn 1 manh mối.':'Tín nhắn “Chủ nhật tôi phát bản này. Còn ai làm chứng cho ông?”'),
    gift,sound:a,reward:'+1 sáng tạo · +1 tiếng tăm'});
  }
  function nextWeek(){
@@ -179,12 +180,12 @@
    if(result==='win'){
     const lines={
      rush:'Báo đăng Duy tới sớm ba phút. Cô lao công ở lại trễ ba tiếng.',iron:'Máu Duy dính trên lưỡi thép. Biên lai tính thêm tiền lau.',
-     rice:'Cô bán cơm ghi sổ phần Duy. Cột người trả tiền vẫn còn trống.',market:'Cô Tư nhận ra tiếng rao của mình trong bụng con quái.',
-     film:'Trong ảnh của Dũng, đám đông đang chạy tránh cả Duy.',radio:'Bản tin đọc đúng giờ Duy về trước khi anh kịp rời hiện trường.',
+     rice:'Cô bán cơm ghi sổ phần Duy. Cột người trả tiền vẫn còn trống.',market:'Bụng con quái rao cơm sườn bằng giọng cô Tư. Cô nghe xong, lặng lẽ sờ cổ.',
+     film:'Dũng đưa ảnh. “Con quái chết rồi, ông. Khúc này người ta chạy vì ông đó.”',radio:'Bản tin đọc đúng giờ Duy về trước khi anh kịp rời hiện trường.',
      rescue:'Tiếng kêu cứu lọt vào băng. Trên báo, người ta chỉ chép lời Duy.',shadow:'Máy ảnh chụp hai cái bóng. Cả hai cùng đội mũ của Duy.',
-     hunters:'Nhóm thợ săn nộp thêm một bản tường trình. Ai cũng nhận mình là người đến trước.',
+     hunters:'Ba thợ săn nộp ba bản tường trình. Bản nào cũng mở đầu bằng “Một mình tôi”.',
      drain:'Nắp cống đậy lại. Dưới đó còn người gõ đúng nhịp bài của Duy.',meteor:'Trên phim, sao băng bay từ mặt đất về trời.',
-     repair:'Người thợ gỡ được một cái tên khỏi đế giày Duy.',plate:'Tấm giáp gò từ bảng số nhà. Duy nhớ đã gõ cửa căn đó.',
+     repair:'Vy gỡ miếng sắt dưới đế giày Duy. Đó là thẻ tên của người vừa báo mất tích.',plate:'Tấm giáp gò từ bảng số nhà. Duy nhớ đã gõ cửa căn đó.',
      bandage:'Y tá hỏi Duy có người nhà không. Anh mở danh bạ, rồi tự ký.'
     };
     e.text=lines[e.path]||'Máy ghi âm còn chạy. Sau tiếng vỗ tay là tiếng người đi tìm nhau.';
@@ -370,7 +371,7 @@
  const more=(row)=>'<div class="l72row">'+row+'</div>';
  const dayIndex=()=>Math.min(6,s.slot>>1);
  const person=()=>rosters[pick.kind][pick.index];
- const earned={cash:'Tiền công',clue:'Manh mối',bond:'Thân tình',art:'Sáng tạo'};
+ const earned={cash:'+12 xu',clue:'+1 manh mối',bond:'+1 tiếng tăm',art:'+1 sáng tạo'};
  const roomBg=['xuan-ve','ban71/z0a','ban71/z2a','ban71/z2b','film69/b3','ghost/thuthiem'];
  const jobBg=['ban71/z2b','ban71/z0b','ban71/z3b','ban71/z2a','ban71/z3a'];
  const weekdayBg=['tape/dawn','ban71/z3a','ban71/z0a','xuan-ve','ban71/z2b','ban71/z3a','tape/dawn'];
@@ -384,16 +385,25 @@
   const bg=rec?'xuan-ve':p?(pick.kind==='job'?jobBg[pick.index]:pick.kind==='hero'?roomBg[pick.index]:nightBg[pick.index]):(night?nightBg:weekdayBg)[day];
   const w=view==='radio'?s.tapes[tape]?.week||s.week:s.week,chapter=weekStory(w);
   const sign=scene!==null?heroes[scene].place:rec?(view==='radio'?'ĐÀI TÍN · 04:44':'PHÒNG THU · XUÂN VỀ'):p?p.place:night?'TÔN ĐẢN · 20:44':'TÔN ĐẢN · 07:44';
-  const due=view==='story'&&matches(tonight(),pick),am=due?s.journal.at(-1):null;
-  const reply=am&&(am.kind==='mission'?am.text:am.kind==='mix'?'“Bài nghe hay. Sao tên người ta trong đó mà trên bìa có mình ông?”':
-   am.choice==='clue'?['“Đưa đây, tui rọi phim. Coi ai đứng ngoài khung hình.”','“Đá nhớ cả hơi tay. Anh chắc muốn coi chứ?”','“Tôi cho tụi nhỏ vẽ lại. Người lớn quên nhanh lắm.”','“Để dưới kính đi. Thử coi ai đang nhìn lại mình.”','“Khỏi mở loa. Cái cầu này nghe giùm được.”'][pick.index-1]:
-   am.choice==='bond'?'“Hồi sáng có người nói con chịu làm. Tối nay thử coi.”':
-   ['“Tiền công sáng nay có số sê-ri trùng với tiền chuộc.”','“Đừng đưa tiền. Chú chở đi coi người trả lương cho con.”','“Chú cho con xin đồng xu. Con chỉ chú chỗ họ giấu tên.”','“Tờ này mới in. Sao trên băng cũ đã nghe tiếng đếm?”','“Xu dính mỡ của cô Tư hả? Dì quét ra cả nắm bên miệng cống.”','“Tui cá một đĩa ốc. Tờ này mai trả về tay ông.”','“Có chữ ký của anh trên phiếu trả công. Từ năm ngoái.”'][pick.index]);
-  const quote=reply|| (albumPage()?'Quét lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.':p?p.lines[Math.min(2,bond(pick.kind,pick.index))]:rec?chapter.title:night?nightSignals[(w-1)%nightSignals.length][day]:chapter.days[day]);
+  // Dialogue stays with the speaker. A saved report is never spoken by the next visitor.
+  const due=view==='story'&&matches(tonight(),pick),m=view==='radio'?s.tapes[tape]:null;
+  const news=night?chapter.nights[day]:chapter.days[day];
+  let source=days[day]+' · '+(night?'Tối':'Sáng')+' · Radio 444',quote=news;
+  if(albumPage()){source='Khứa Dũng · Lưu trữ';quote='Quét lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.'}
+  else if(view==='story'){
+   source=p.name+(due?' · Đúng hẹn':'');
+   quote=p.lines[Math.min(2,bond(pick.kind,pick.index))];
+  }else if(view==='radio'){
+   source='BĂNG '+number(w)+' · '+chapter.title;
+   quote=m?(chapter.broadcast.includes(m.broadcast)?chapter.lead:'Bản phát thanh đã lưu · Tuần '+w):chapter.proof[ending()];
+  }else if(view==='studio'){
+   source='Tín Radio · Chủ nhật';
+   quote='Chọn âm thanh của người đã giữ hẹn. Tôi ghi tên họ lên băng.';
+  }
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
    '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
    (rec?cassette(w,view==='radio'?s.tapes[tape]:view==='result'?s.mix:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>')+
-   '<div class="l72caption"><small>'+esc(albumPage()?'Khứa Dũng · Lưu trữ':p?p.name:rec?'BĂNG SỐ '+String(w).padStart(2,'0'):'TUẦN '+w+' · '+chapter.title)+'</small><p>'+esc(quote)+'</p></div></section>';
+   '<div class="l72caption"><small>'+esc(source)+'</small><p>'+esc(quote)+'</p></div></section>';
  }
  function cassette(w,m){
   return '<div class="l72cassette'+(m?.cover?' photo72':'')+'"><div><small>XUÂN VỀ &nbsp; / &nbsp; '+String(w).padStart(2,'0')+'</small><b>'+esc(m?tracks[m.track].title:'Tần số 444')+'</b>'+
@@ -433,53 +443,21 @@
  }
  function opening(){
   const from=s.tapes[0]?.week===s.week-1?s.tapes[0].witness:'';
-  const log=from?from+' đem tới manh mối đầu tiên. “Bữa rồi trên đài, lần đầu tui nghe tên mình mà không phải đi trình diện.”':[
-   '“Muốn cả hẻm nhớ tên con hả?” Chú lái đò cười. “Thử nhớ tên họ trước đi.”',
-   'Tối qua đò nghỉ chạy. Vậy mà sáng nay, ghế nào cũng ướt.',
-   'Từ chung cư vọng ra giọng Duy. Bài này mai mới thu mà.'
-  ][(s.week-1)%3];
+  const guide=from?from+' giúp bạn có sẵn 1 manh mối.':'Mỗi ngày chọn 2 việc. Gom manh mối để đổi kết truyện Chủ nhật.';
   return '<section class="arrival72">'+
     '<small><i></i> Tuần '+number(s.week)+' &nbsp; / &nbsp; Bến Tôn Đản · 04:44</small>'+
     '<h2 id="lifeTitle72">Quận <b>444</b></h2>'+
-    '<strong>Mỗi ngày chọn 2 việc. Gom manh mối để đổi kết truyện Chủ nhật.</strong>'+
-    '<p>'+esc(log)+'</p>'+button('home','Lên đảo '+icon('next'),'sail72')+
+    '<strong>'+esc(weekStory().title)+'</strong>'+
+    '<p>'+esc(weekStory().lead)+'<br>'+esc(guide)+'</p>'+button('home','Lên đảo '+icon('next'),'sail72')+
     '</section>';
  }
  function offers(){
   const d=dayIndex(),night=s.slot%2;
   return {job:(d+2*(s.week-1)+night*3)%jobs.length,local:(d+s.week-1+night*4)%locals.length};
  }
- // The second visit each day answers that morning's transmission.
- const nightSignals=[
-  [
-   'Duy tắt mic. Giọng bè hỏi nhỏ “Rồi chừng nào tới tui?”',
-   'Dũng đem hình ra coi lại. Đôi dép thứ tư quay mũi vô nhà.',
-   'Mở bản lưu lúc cúp điện. Nghe nguyên con hẻm đếm ngược.',
-   'Linh lượm được chữ T. Cầm lên nghe nóng ran cả tay.',
-   'Dì Hạnh lấy bút vẽ lại đường. Mực cứ trôi ra sông.',
-   'Quán cô Tư đóng rồi. Trong hộp cơm có cái bảng số nhà.',
-   'Cả xóm vặn lớn radio. Có người đang dò từng số nhà.'
-  ],[
-   'Vé nào cũng ghế số 4. Bán kiểu này ai ngồi, trời?',
-   'Chú Bảy nói nhỏ “Xe chú còn đậu bên kia. Có ai chạy về kìa.”',
-   'Nước rút. Mấy vạch phấn cũng thấp xuống một gang.',
-   'Có tiếng kéo ghế sát bên. Đứng lên thì nó kéo theo.',
-   'Dũng treo phim lên phơi. Nước sông nhỏ tong tong.',
-   'Dacol nhắn qua “Tui chụp lại rồi. Bên này cũng có mấy ông.”',
-   'Tín rút điện. Tiếng còi thứ tư vẫn còn ngân.'
-  ],[
-   'Lật băng lần nữa. Trên nhãn có nét chữ của mình.',
-   'Thang máy báo tới nhà. Cửa mở ra ngay sân khấu.',
-   'Duy đổi một chữ. Bên kia vách có đứa gõ nhịp, cười khì.',
-   'Dì Hạnh nối băng bằng keo dán thùng. Nghe rõ ghê.',
-   'Cửa nào cũng có dép. Chẳng đôi nào quay ra.',
-   'Có cái ghế ghi tên Duy. Ngồi xuống, cả tòa nhà vỗ tay.',
-   'Tín mở sổ yêu cầu. Cột người nhận toàn là tên mình.'
-  ]
- ];
  // Only point at a clue that is obtainable on this shift with the current bonds.
  function rumor(job,local){
-  if(s.clues>=4)return {line:'Nghe đủ bốn giọng rồi. Chủ nhật nhớ mở Radio 444.',pin:'radio'};
+  if(s.clues>=4)return {line:'Đủ 4 manh mối rồi. Chủ nhật nhớ mở Radio 444.',pin:'radio'};
   const h=tonight();
   if(h)return {line:h.label,pin:pins[h.kind],code:h.kind+'-'+h.i};
   const options=[['local',local],['job',job],...heroes.map((_,i)=>['hero',(i+s.slot)%heroes.length])];
@@ -564,14 +542,14 @@
   const h=tonight(),due=matches(h,pick);
   return title(who.task,due?'Giữ hẹn · +1 manh mối':'Chọn 1 · Tốn 1 lượt')+
    '<div class="l72talk">'+face(who)+'<div><b>'+esc(who.name)+'</b><p>'+esc(v.text)+'</p></div></div>'+
-   v.choices.map((c,j)=>button('decision-'+j,'<span>'+esc(c.label)+'</span><small>'+earned[c.kind]+(s.slot%2?'':' · Tối '+({job:'làm thêm',hero:'hẹn đội',mix:'thu âm',local:'gặp dân'})[invite({...pick,choice:c.kind,sound:c.sound}).kind])+'</small>'+icon('next'),'l72answer')).join('')+
-   '<small class="l72note">'+(pick.kind==='job'?'Tiền công 12 xu. ':'')+
-   esc(due?'Chọn câu nào cũng giữ hẹn. Mốc 2 và 4 manh mối đổi kết truyện Chủ nhật.':h?'Tốn lượt tối. Bạn sẽ lỡ hẹn với '+h.name+'.':s.slot%2?'Chọn một cách đáp để khép lại ngày hôm nay.':'Chọn việc sáng để mở hẹn tối. Giữ hẹn được thêm 1 manh mối.')+'</small>';
+   v.choices.map((c,j)=>button('decision-'+j,'<span>'+esc(c.label)+'</span><small>'+(pick.kind==='job'&&c.kind==='cash'?'Thêm 12 xu':earned[c.kind])+(s.slot%2?'':' · Tối '+({job:'làm thêm',hero:'hẹn đội',mix:'thu âm',local:'gặp dân'})[invite({...pick,choice:c.kind,sound:c.sound}).kind])+'</small>'+icon('next'),'l72answer')).join('')+
+   '<small class="l72note">'+(pick.kind==='job'?'Công 12 xu. ':'')+
+   esc(due?'Cả hai cách đều giữ hẹn. Đủ 2 hoặc 4 manh mối sẽ đổi kết truyện.':h?'Tốn lượt tối. Bạn sẽ lỡ hẹn với '+h.name+'.':s.slot%2?'Chọn xong là hết ngày.':'Làm xong có hẹn tối. Giữ hẹn thêm 1 manh mối.')+'</small>';
  }
  function result(){
   const e=s.journal.at(-1);
-  const note=e.invite?'Tối nay · '+(e.invite.kind==='mix'?'Thu với ':'Gặp ')+e.invite.name+' (+1 manh mối)':e.signed?'Âm của '+e.signed+' · '+sounds[e.sound]:e.missed?'Lỡ hẹn · '+e.missed:'Thêm vào sổ';
-  return title(e.signed?'Đúng hẹn':'Đã ghi sổ',s.slot===14?'Hết tuần':s.slot%2?'Còn 1 lượt tối nay':'Đã hết ngày')+
+  const note=e.invite?'Tối nay · '+(e.invite.kind==='mix'?'Thu với ':'Gặp ')+e.invite.name+' (+1 manh mối)':e.signed?'Đúng hẹn · '+e.signed:e.missed?'Lỡ hẹn · '+e.missed:'Thêm vào sổ';
+  return title(e.title,s.slot===14?'Hết tuần':s.slot%2?'Còn 1 lượt tối nay':'Đã hết ngày')+
    '<div class="l72talk"><p>'+esc(e.text)+'</p></div>'+
    '<div class="l72receipt"><small>'+esc(note)+'</small><b>'+esc(e.gift)+'</b><span>'+icon('mark')+
    esc(sounds[e.sound])+'</span><span>'+esc(e.reward)+'</span></div>'+
@@ -616,10 +594,9 @@
  }
  function radio(){
   const m=s.tapes[tape],done=s.slot===14;
-  if(!m)return title('Radio 444','Còn '+(14-s.slot)+' lượt tới cuối tuần')+
-   '<div class="l72talk"><p>Chủ nhật, Tín kể kết truyện của tuần. Bạn có '+s.clues+' manh mối. '+
-   (s.clues<4?'Cần thêm '+((s.clues<2?2:4)-s.clues)+' để mở kết truyện '+(s.clues<2?'thứ hai.':'thứ ba.'):'Đã mở kết truyện thứ ba.')+'</p></div>'+
-   '<small class="l72note">Giữ hẹn, đào đá hoặc thắng kèo để lấy manh mối. Thu âm người giữ hẹn để tuần sau có sẵn 1 mối.</small>'+
+  if(!m)return title('Radio 444',s.clues+' manh mối · Còn '+(14-s.slot)+' lượt')+
+   '<div class="l72talk"><p>'+esc(weekStory().lead)+' '+(s.clues<4?'Thêm '+((s.clues<2?2:4)-s.clues)+' manh mối để đổi kết truyện.':'Đã đủ 4 manh mối cho kết thứ ba.')+'</p></div>'+
+   '<small class="l72note">Giữ hẹn, đào đá hoặc thắng kèo để lấy manh mối. Chủ nhật, Tín phát kết truyện trên đài.</small>'+
    more((s.clues<4?button('seek','Tìm manh mối','l72primary'):'')+button('studio','Thu âm')+(s.tapes.length?button('tape','Nghe tuần cũ'):''));
   const t=tracks[m.track];
   return title('Radio 444','Tuần '+m.week+' · '+m.clues+' manh mối')+

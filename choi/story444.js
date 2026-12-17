@@ -57,149 +57,149 @@ const FRAG=['mùi nhang muỗi trong phòng trọ tầng ba','tiếng dép lê k
 const OBJ=['NỒI CƠM ĐIỆN?','QUẠT MÁY?','GHẾ GỖ?','RADIO CŨ?','XE ĐẠP MINI?','ĐỒNG HỒ TREO TƯỜNG?','ÁO MƯA VÀNG?','ẤM NHÔM?','ĐÈN DẦU?','BÌNH THỦY?'];
 // Lời nhắn của Ban trên hồ sơ hợp đồng, càng về sau càng lạ.
 const BAN_MSG=[
- ['Chúc đội làm việc an toàn. Nhớ nộp đủ tinh thể.','Ban Điều Phối cảm ơn sự tận tụy của các bạn.','Tinh thể là tài sản của Ban. Không giữ lại.','Dị thể không có tên. Đừng đặt tên cho chúng.'],
- ['Đừng đếm. Đếm không giúp gì.','Tần số 444 không phải đài chính thức. Đừng nghe.','Ảnh chụp trong quận hay bị lỗi. Đừng rửa.','Dân số chỉ là con số. Con số thì thay đổi.'],
- ['Người Giữ Tên là dị thể nguy cấp. Hạ nó.','Mỗi tinh thể nộp về là một sự giải phóng.','Tên của các bạn đã có trong sổ. Đừng lo.','Đội Kính Gỉ không còn là đối tác. Đừng tin họ.'],
- ['Bạn vẫn đang xem à?','Nộp băng. Nộp băng. Nộp băng.','04:44 không bao giờ hết.','Chúng tôi biết bạn đang cầm máy.']
+ ['Chúc đội về đủ người. Đặc biệt là người giữ tinh thể.','Tiền công tính theo hợp đồng. Tăng ca tính vào tinh thần.','Tinh thể nộp về Ban. Của rơi cũng nộp về Ban.','Dị thể không có tên. Nếu nghe nó xưng tên, xin bỏ qua.'],
+ ['Đội chỉ cần đếm tinh thể. Việc đếm dân đã có Ban lo.','Đài 444 phát trái phép. Quý vị nghe rõ xin tắt máy.','Ảnh chụp dị thể thường sai sự thật. Vui lòng nộp cả phim.','Ai thấy thiếu tên mình, vui lòng nhờ người còn nhớ mình khai hộ.'],
+ ['Người Giữ Tên đang đọc danh sách mật. Đề nghị đội hạ ngay.','Mỗi viên tinh thể giúp Ban giảm bớt một hồ sơ cư trú.','Ban đã ghi đủ tên cả đội. Hiện chỉ còn thiếu con dấu.','Đội Kính Gỉ đã nghỉ. Mọi thắc mắc về tiền công xin hỏi Ban.'],
+ ['Bạn ngồi xa màn hình một chút. Chúng tôi muốn thấy mặt bạn.','Đề nghị giao nộp cuộn băng. Kể cả đoạn vừa tua qua.','Giờ tiếp dân từ 04:44 đến 04:44. Đề nghị đến đúng giờ.','Bạn cầm máy vững lắm. Lần này xin quay cả cảnh nộp băng.']
 ];
 const L=(who,text,o)=>[who,text,o||{}];
 
 // ---------- 8 CUỘN BĂNG (bản nháp, sửa thoải mái) ----------
 const TAPES=[
 {id:0,code:'BĂNG 0',name:'04:44',cam:'CAM 01 · ĐẦU HẺM 444',bg:'hem',ts:0,need:()=>false,
- unlock:'Mỗi hợp đồng hoàn thành có thể gửi về một cuộn băng mới.',
+ unlock:'Dọn sạch một ải rồi chọn Trò chuyện hoặc Xem để tìm thêm manh mối.',
  lines:[
- L('sys','Tôn Đản. Trời vừa đổ mưa. Khứa Dũng kê máy lên yên xe, lùi ba bước cho đủ mặt cả đội.'),
+ L('sys','Tôn Đản, 04:44. Trời mưa. Dũng kê máy lên yên xe, lùi lại cho đủ mặt cả đội.'),
  L('duy','Thử tiếng nha. Một, hai… Dũng, bữa nào nhạc tao lên đài, nhớ quay lại giùm tao.'),
  L('dung','Ông nói lại câu đó đi. Tui bấm lộn qua chụp hình rồi.'),
- L('linh','Khoan. Anh Duy nghe cái loa bên kia đường kìa.'),
+ L('linh','Khỏi. Anh Duy nghe cái loa bên kia đường kìa.'),
  L('sys','“Một, hai… Dũng, bữa nào nhạc tao lên đài…”',{fx:'static'}),
- L('duy','…Tao còn chưa hát mà.'),
- L('linh','Tín Radio vừa gửi hợp đồng. Nhiễu sóng. Tiền công đủ thuê phòng thu một buổi đó anh.')
+ L('duy','Ủa, tao lên đài rồi hả? Tao còn chưa hát mà.'),
+ L('linh','Tín Radio gửi kèo “Nhiễu sóng”. Tắt loa cho ảnh là đủ tiền thuê phòng thu một buổi.')
 ]},
 {id:1,code:'BĂNG 1',name:'ẢNH LỖI',cam:'CAM 07 · TIỆM RỬA ẢNH',bg:'dark',ts:7,need:n=>n>=1,
- unlock:'Tinh thể giờ thì thầm ký ức khi bạn nhặt.',end(){S.flags.anh=1},
+ unlock:'Lượm tinh thể, bạn có thể nghe thấy một mẩu ký ức.',end(){S.flags.anh=1},
  lines:[
- L('sys','Tiệm rửa ảnh của chú Hòa. Đèn đỏ. Mùi thuốc hiện hình.'),
- L('dung','Duy. Lại đây coi. Con dị thể tụi mình hạ đêm qua…'),
- L('dung','…lên ảnh thành cái nồi cơm điện.',{fx:'photos',arg:1}),
- L('duy','Phim mày hỏng rồi.'),
- L('dung','Phim tao chưa hỏng bao giờ. Tấm này nè: con bò trên mái tôn. Lên ảnh là cái quạt máy.',{fx:'photos',arg:2}),
- L('dung','Còn tấm dưới cống. Lên ảnh là cái ghế gỗ. Ghế của bà nội nhà ai đó.',{fx:'photos',arg:3}),
- L('linh','Chắc tại đèn neon trong hẻm làm lệch màu. Tui đọc báo thấy người ta nói vậy.'),
- L('dung','Lệch màu thì lệch màu. Chứ cái ghế không có mọc nanh, Linh.'),
- L('duy','Kệ đi. Ban trả xu theo tinh thể, đâu có trả theo ảnh.',{glitch:1}),
- L('sys','Duy cười. Nhưng không nhìn lại mấy tấm ảnh lần thứ hai.',{fx:null}),
- L('dung','Tao giữ âm bản. Lỡ sau này có ai hỏi.')
+ L('sys','Tiệm ảnh chú Hòa. Dũng gắp một tấm hình ra khỏi khay thuốc.'),
+ L('dung','Duy, nhớ con dị thể trong hẻm suýt cắn đứt tay tui hông?'),
+ L('dung','Lên hình ra cái nồi cơm điện nhà chú Hòa. Móp y một chỗ.',{fx:'photos',arg:1}),
+ L('duy','Phim mày hư rồi.'),
+ L('dung','Coi con quái bò trên mái tôn đi. Rửa hình ra cái quạt máy.',{fx:'photos',arg:2}),
+ L('dung','Con dưới cống thành cái ghế gỗ. Sau tấm hình ghi “Ghế của ngoại, đừng bán”.',{fx:'photos',arg:3}),
+ L('linh','Hay tại đèn ngoài hẻm? Chú Hòa nói chụp dưới đèn đó dễ sai màu.'),
+ L('dung','Sai màu thì sao rụng luôn hai cái răng nanh vậy Linh?'),
+ L('duy','Ban trả xu theo tinh thể. Mày đem nồi cơm lên, ai trả?',{glitch:1}),
+ L('sys','Duy cười. Lúc Dũng lật tấm hình lại, Duy quay mặt đi.',{fx:null}),
+ L('dung','Tui giữ âm bản. Lỡ sau này có ai hỏi.')
 ]},
 {id:2,code:'BĂNG 2',name:'ĐIỂM DANH',cam:'CAM 12 · TRẠM PHÁT THANH 444',bg:'radio',ts:12,need:n=>n>=2,
- unlock:'Bản điểm danh dân số hiện ở trụ sở và menu. Tần số 444 điểm danh mỗi hợp đồng.',end(){S.flags.dem=1},
+ unlock:'Trụ sở và menu hiện số tên còn lại trong bản điểm danh lúc 04:44.',end(){S.flags.dem=1},
  lines:[
- L('sys','Trạm phát thanh trên nóc chung cư Khu A. Tín Radio trực ca đêm.'),
- L('tin','Đúng 4 giờ 44 mỗi đêm, tần số 444 tự phát một danh sách. Không ai đọc. Nó tự phát.'),
- L('tin','Tôi gọi nó là bản điểm danh.',{fx:'roll',arg:1}),
+ L('sys','Trên nóc chung cư khu A, Tín Radio rút phích cắm máy phát.'),
+ L('tin','Đêm nào cũng vậy. Đúng 04:44, đài 444 tự lên sóng. Rút điện vẫn phát.'),
+ L('tin','Đây là băng đêm đầu. Nghe nó điểm danh nè.',{fx:'roll',arg:1}),
  L('radio','…Nguyễn Văn Tư… Trần Thị Sáu… Lê Văn Bảy… Huỳnh Thị Hai… Phạm Văn Út…'),
- L('linh','Tui có chép lại. Đêm đầu tiên là 4.444 cái tên. Tui đếm ba lần.'),
- L('linh','Đêm nay còn {{pop}}.',{fx:'roll',arg:2}),
- L('duy','Thiếu {{lost}} người? Ai vậy?'),
- L('linh','Tui… không nhớ. Tui biết là thiếu. Mà không nhớ được là ai.'),
- L('dung','Để tao chụp lại cái danh sách. Có hình mới… ủa. Máy chụp ra toàn trang trắng.'),
- L('tin','Đừng chụp. Đừng ghi. Chỉ nghe thôi. Ghi lại thì {nó|Ban} biết.'),
- L('duy','"Nó" là ai?'),
- L('tin','…'),
- L('sys','Tín Radio tắt máy. Cuộn băng hết ở đây.',{fx:null})
+ L('linh','Đêm đầu em chép được 4.444 tên. Đếm ba lần, lần nào cũng đủ.'),
+ L('linh','Đêm nay đài đọc {{pop}} tên.',{fx:'roll',arg:2}),
+ L('duy','Đài gạch mất {{lost}} tên rồi hả? Gạch tên ai, Linh?'),
+ L('linh','Cái bà bán xôi đầu hẻm… Bả tên gì ta? Mới nãy em còn nhớ mà.'),
+ L('dung','Đưa sổ đây, tui chụp… Ủa? Chữ đầy trang mà lên hình trắng bóc!'),
+ L('tin','Tắt máy ảnh! Hễ mấy đứa ghi lại, {nó|Ban} biết liền.'),
+ L('duy','Anh Tín, “nó” là ai?'),
+ L('tin','Suỵt.'),
+ L('sys','Tín tắt máy. Từ cái loa đã rút điện, có tiếng người “suỵt” lại.',{fx:null})
 ]},
 {id:3,code:'BĂNG 3',name:'TIỀN ÂM PHỦ',cam:'CAM 03 · CHỢ ĐÊM TÔN ĐẢN',bg:'market',ts:3,need:n=>n>=3,
- unlock:'Nhìn kỹ tiền công trong sổ lệnh.',end(){S.flags.vang=1},
+ unlock:'Nhìn kỹ chữ “xu” ở mục tiền công trong sổ lệnh.',end(){S.flags.vang=1},
  lines:[
- L('sys','Chợ Đêm Tôn Đản, sạp cuối dãy bạt đỏ. Mai Kính Gỉ hẹn gặp. Dặn đi một mình.'),
- L('mai','Ba đứa bây làm cho Ban bao lâu rồi? Đưa tao coi tiền công.'),
- L('duy','Xu thật mà. Tao mua đồ tiệm sửa xe bằng xu này hoài.',{fx:'coins',arg:1}),
- L('mai','Ừ. Giờ nhìn qua kính đỏ của tao.'),
- L('sys','Qua kính đỏ, đồng xu là giấy tiền vàng mã. Loại người ta đốt cho người đã khuất.',{fx:'coins',arg:2}),
- L('dung','Ủa… rằm nào tao cũng đốt cái này cho ông nội tao mà.'),
- L('mai','Ban trả tụi bây bằng tiền âm phủ. Còn tụi bây nộp cho nó cái gì? Tinh thể. Mà tinh thể là cái gì?'),
- L('linh','Chị biết thì nói luôn đi.'),
- L('mai','Tao không biết. Tao chỉ biết đội Kính Gỉ nghỉ. Từ đêm nay tụi tao săn tự do, không nộp cho ai hết.'),
- L('duy','Còn vài hợp đồng nữa thôi. Đủ tiền là tao nghỉ.'),
- L('linh','Ông nghe chưa? Mình đang làm cho ai vậy?',{choice:{t:9,def:1,hint:'Im lặng cũng là một lựa chọn',opts:[
-  {label:'HỎI THẲNG BAN ĐIỀU PHỐI',set:'hoi',lines:[L('ban','Câu hỏi của đội đã được ghi nhận. Cảm ơn. Vui lòng nộp tinh thể.'),L('duy','Nó… không trả lời. Nó chỉ cảm ơn.')]},
-  {label:'GIẤU ĐI, LÀM TIẾP',set:'giau',lines:[L('duy','Làm tiếp. Biết đâu Mai nói xạo để giành mối.'),L('linh','…Tui ghi lại câu này của ông đó, Duy.')]}]}}),
- L('sys','Đội Kính Gỉ không bao giờ nhận lệnh từ sổ lệnh nữa.',{fx:null})
+ L('sys','Chợ đêm Tôn Đản. Mai Kính Gỉ lật úp cái chén giữa bàn.'),
+ L('mai','Lấy một đồng xu Ban trả, gõ vô đáy chén. Tao đố tụi bây gõ cho nó kêu.'),
+ L('duy','Xu thiệt mà. Hồi chiều tao mua ruột xe, người ta còn thối tiền.',{fx:'coins',arg:1}),
+ L('mai','Ừ. Đeo kính đỏ của tao vô, coi người ta thối cho mày cái gì.'),
+ L('sys','Qua kính đỏ, từng đồng xu duỗi thẳng thành một tờ vàng mã.',{fx:'coins',arg:2}),
+ L('dung','Y cái xấp tui đốt cho ông nội bữa rằm. Hai ông cháu xài chung một thứ tiền.'),
+ L('mai','Ban lấy vàng mã đổi tinh thể. Tụi bây biết trong tinh thể có gì hông?'),
+ L('linh','Còn chị?'),
+ L('mai','Không. Cho nên tao nghỉ. Từ nay đội Kính Gỉ tự săn, khỏi nộp cho ai.'),
+ L('duy','Cho tao làm thêm vài kèo. Đủ tiền thu bài là tao nghỉ.'),
+ L('linh','Anh Duy, mình hỏi thẳng Ban vụ tiền công hay giấu đồng xu này đi?',{choice:{t:9,def:1,hint:'Hết giờ, đội sẽ giấu xu',opts:[
+  {label:'HỎI BAN VỀ TIỀN CÔNG',set:'hoi',lines:[L('ban','Ban cam kết tiền công của quý đội có giá trị trọn đời. Và lâu hơn nữa.'),L('duy','Lâu hơn đời tao… Vậy là nó nhận rồi.')]},
+  {label:'GIẤU XU, LÀM TIẾP',set:'giau',lines:[L('duy','Giấu đi. Biết đâu Mai hù mình bỏ kèo cho bả hốt.'),L('linh','Dạ. Tới bữa trả tiền phòng thu, nhớ kêu người ta tháo kính ra nghen.')]}]}}),
+ L('sys','Mai gõ đũa vô đáy chén. Keng! Cô gõ lại bằng đồng xu. Cả chợ im phăng phắc.',{fx:null})
 ]},
 {id:4,code:'BĂNG 4',name:'NGƯỜI GIỮ TÊN',cam:'CAM 09 · CỐNG NGẦM B3',bg:'b3',ts:9,need:n=>n>=5||(n>=4&&S.boss>=1),
- unlock:'Từ đêm nay, mỗi tiêu bản quét được và mỗi boss bị hạ trong hợp đồng thắng sẽ gọi một cái tên về lại bản điểm danh.',end(){S.flags.ten=1},
+ unlock:'Khi thắng hợp đồng, mỗi tiêu bản bạn quét gọi về 1 tên. Mỗi boss bạn hạ gọi về 2 tên.',end(){S.flags.ten=1},
  lines:[
- L('sys','Máy ghi âm của Dũng, rớt lại trong cống B3 sau trận với Mồm Cống.',{fx:'wave',arg:1}),
- L('dung','Tao bật chậm lại bốn lần. Mày nghe đi.'),
+ L('sys','Dũng nhặt lại máy ghi âm rớt dưới cống B3. Máy còn lưu tiếng gầm của Mồm Cống.',{fx:'wave',arg:1}),
+ L('dung','Tui cho chạy chậm lại bốn lần. Nghe chỗ nó lấy hơi nè.'),
  L('mom','…bà Sáu bán xôi… ông Bảy sửa đồng hồ… cô Hai vé số… bé Út bán kẹo kéo…',{fx:'wave',arg:2}),
- L('linh','Đó là… tên trong bản điểm danh.'),
- L('dung','Nó không gào. Nó đọc tên. Đọc hoài, đọc hoài, cho khỏi quên.'),
- L('duy','Tụi mình hạ nó. Tụi mình nhặt tinh thể của nó. Rồi đem nộp cho Ban.'),
- L('linh','Tinh thể là ký ức. Của người ta. Mình nộp một viên, quận quên một người.'),
- L('duy','Tao nộp bao nhiêu viên rồi, Linh?'),
- L('linh','{{lost}}.'),
- L('dung','Mồm Cống đâu phải quái. Nó là cuốn sổ điểm danh cuối cùng còn sót lại.'),
- L('duy','Vậy còn tụi mình là cái gì?',{glitch:1}),
- L('sys','Từ đêm nay, ký ức trong tinh thể sẽ hiện tên chủ nhân của nó.',{fx:null})
+ L('linh','Bà Sáu! Trời ơi, bà Sáu bán xôi đầu hẻm! Toàn mấy tên đài 444 bỏ sót.'),
+ L('dung','Đọc tới Út là nó quay lại bà Sáu. Nó đọc đi đọc lại cho khỏi quên.'),
+ L('duy','Khoan. Sao trong viên tinh thể này có tiếng bà Sáu rao xôi?'),
+ L('linh','Tinh thể là ký ức. Mình nộp một viên cho Ban, cả quận quên một người.'),
+ L('duy','Linh. Tụi mình nộp bao nhiêu viên rồi?'),
+ L('linh','{{lost}} viên. Em đếm ba lần rồi.'),
+ L('dung','Mồm Cống là *Người Giữ Tên*. Còn tụi mình lãnh tiền đi bịt miệng nó.'),
+ L('duy','Để có tiền thu giọng tao… tao đem bán giọng bà Sáu.',{glitch:1}),
+ L('sys','Từ đêm đó, mỗi ký ức trong tinh thể đều hiện tên chủ nhân.',{fx:null})
 ]},
 {id:5,code:'BĂNG 5',name:'SỔ ĐEN',cam:'CAM 02 · KHO HỒ SƠ CỦA BAN',bg:'dossier',ts:2,need:n=>n>=6&&n>S.lastN,
- unlock:'Còn hai cuộn băng.',end(){S.flags.so=1},
+ unlock:'Còn hai cuộn băng. Cuộn kế tiếp nằm ở văn phòng Ban.',end(){S.flags.so=1},
  lines:[
- L('sys','Minh Lưu Trữ mở kho hồ sơ của Ban. Lần đầu tiên cho người ngoài vào.'),
- L('minh','Mỗi viên tinh thể các cậu nộp đều được ghi vào đây. Có tên. Có đêm. Có dấu đỏ.',{fx:'ledger',arg:1}),
- L('minh','Dấu đỏ ghi: ĐÃ GIẢI TỎA.'),
- L('linh','Giải tỏa… như giải tỏa nhà?'),
- L('minh','Như giải tỏa nhà. Người ta dọn đi. Rồi không ai nhớ chỗ đó từng có ai ở.'),
- L('minh','Trang cuối có ba cái tên chưa đóng dấu.',{fx:'ledger',arg:2}),
- L('dung','Ha. Ít ra cũng ghi đúng chính tả tên tao.'),
- L('minh','Còn tấm ảnh này kẹp trong sổ. Ai chụp?',{fx:'photo4',arg:1}),
- L('dung','Tao đứng trong hình mà. Đâu phải tao chụp.'),
- L('linh','Ba đứa mình đứng đây hết. Vậy ai cầm máy?'),
- L('sys','Có ai đó đã nhìn tụi mình từ đầu.',{fx:'photo4',arg:2}),
- L('sys','…đúng không?',{fx:'big',arg:'BẠN?'})
+ L('sys','Lần đầu Minh Lưu Trữ cho người ngoài vô kho của Ban. Anh mở cuốn sổ đen.'),
+ L('minh','Các cậu nộp một viên, tôi ghi một tên. Cái dấu tự nhảy tới.',{fx:'ledger',arg:1}),
+ L('minh','Cộp! Đọc đi. *ĐÃ GIẢI TỎA*.'),
+ L('linh','Giải tỏa nhà thì người ta dọn đi đâu, anh Minh?'),
+ L('minh','Nhà còn nguyên. Chỉ mất tên chủ nhà. Chẳng ai nhớ họ thì ai đứng ra đòi đền bù?'),
+ L('minh','Ba dòng cuối là tên các cậu. Tôi mà buông con dấu ra, nó đóng luôn.',{fx:'ledger',arg:2}),
+ L('dung','Lâm Chí Dũng… Má tui cũng chỉ kêu đủ họ tên vậy lúc bả sắp đánh tui.'),
+ L('minh','Còn tấm hình kẹp trong sổ. Đêm đầu ở Tôn Đản. Cậu Dũng chụp hả?',{fx:'photo4',arg:1}),
+ L('dung','Tui có bấm lộn một tấm. Mà bữa đó tui gác máy lên yên xe.'),
+ L('linh','Ba đứa mình ở trong hình. Cái máy trên yên xe cũng ở trong hình!'),
+ L('sys','Trong tròng mắt Dũng, bóng người thứ tư từ từ đưa máy lên.',{fx:'photo4',arg:2}),
+ L('sys','Ai đứng sau ống kính từ đầu tới giờ?',{fx:'big',arg:'BẠN?'})
 ]},
 {id:6,code:'BĂNG 6',name:'BAN GIẢI TỎA',cam:'CAM 00 · VĂN PHÒNG BAN',bg:'office',ts:0,need:n=>n>=8&&n>S.lastN,
- unlock:'Hợp đồng cuối BĂNG CUỐI · 04:44 đã có trong sổ lệnh.',end(){S.flags.ban=1;S.flags.cuoi=1;if(!S.path)S.path='giao'},
+ unlock:'Đã có hợp đồng BĂNG CUỐI · 04:44 trong sổ lệnh.',end(){S.flags.ban=1;S.flags.cuoi=1;if(!S.path)S.path='giao'},
  lines:[
- L('sys','Văn phòng Ban Điều Phối. Không có ai. Chỉ có một cái máy chiếu băng đang chạy.'),
- L('duy','Tấm bảng hiệu bong ra kìa.',{fx:'sign',arg:1}),
- L('sys','Dưới lớp sơn cũ là tên thật.',{fx:'sign',arg:2,set:'ban'}),
- L('ban','Chào đội thám hiểm. Và chào bạn, người đang xem.'),
- L('ban','Quận 444 sẽ được xóa khỏi bản đồ khi bản điểm danh về 0. Mỗi tinh thể là một bước. Các bạn làm rất tốt.'),
- L('linh','Còn {{pop}} người. Nếu tụi tui dừng lại thì sao?'),
- L('ban','Thì 04:44 không bao giờ hết. Trời không sáng. Các bạn đi săn mãi mãi.'),
- L('dung','Nghe giống hợp đồng lao động của tao ghê.'),
- L('ban','Còn một hợp đồng cuối: hạ Người Giữ Tên lần cuối, mang cuộn băng về đây.'),
- L('ban','Người quyết định nộp hay giữ cuộn băng… là bạn.',{choice:{t:10,def:0,hint:'Im lặng là đồng ý',opts:[
-  {label:'NỘP BĂNG CHO BAN',path:'giao',lines:[L('ban','Lựa chọn khôn ngoan. Quận 444 sẽ được giải phóng.'),L('duy','…Ừ. Xong cái này là xong hết.')]},
-  {label:'GIỮ BĂNG LẠI',path:'nho',lines:[L('linh','Giữ. Tui giữ băng. Tên trong sổ tay tui cũng giữ.'),L('dung','Tao giữ âm bản. Duy, mày giữ phần đánh nhau.'),L('duy','Tao giữ tụi mày.'),L('linh','Trước khi đi, quét thêm tiêu bản ngoài hẻm. Mỗi tấm là một cái tên được nhớ lại. Càng nhiều người còn tên, mình càng còn đường về.')]}]}}),
- L('sys','Đã gọi về {{returned}} cái tên. Hợp đồng BĂNG CUỐI · 04:44 đã nằm trong sổ lệnh.',{fx:null})
+ L('sys','Văn phòng Ban Điều Phối vắng tanh. Đầu máy tự nuốt cuộn băng.'),
+ L('duy','Ê. Cái bảng “Phục vụ nhân dân” sắp rớt kìa.',{fx:'sign',arg:1}),
+ L('sys','Tấm bảng rơi đánh rầm. Bên dưới là ba chữ *BAN GIẢI TỎA*.',{fx:'sign',arg:2,set:'ban'}),
+ L('ban','Kính chào đội thám hiểm. Kính chào cả vị đang ngồi xem băng.'),
+ L('ban','Cứ một viên tinh thể, Ban xóa một tên. Hết tên, Ban xóa Quận 444 khỏi bản đồ.'),
+ L('linh','Còn {{pop}} người. Tụi tui nghỉ làm cho mấy ông thì sao?'),
+ L('ban','Đồng hồ sẽ đứng ở 04:44. Trời không sáng. Mà chưa sáng thì chưa hết ca.'),
+ L('dung','Hèn chi hợp đồng ghi “được về lúc trời sáng”.'),
+ L('ban','Việc cuối cùng. Xuống cống B3, hạ Người Giữ Tên rồi đem cuộn băng cuối về đây.'),
+ L('ban','Nộp băng, Ban xóa quận. Giữ băng, phải gọi đủ {{good}} tên mới nhớ được nhau.',{choice:{t:10,def:0,hint:'Im lặng là đồng ý nộp băng',opts:[
+  {label:'NỘP BĂNG, XÓA QUẬN',path:'giao',lines:[L('ban','Thay mặt toàn thể cư dân sắp bị xóa tên, Ban xin chân thành cảm ơn bạn.'),L('duy','Rồi ai còn nhớ mà trả tiền công cho tụi tao?')]},
+  {label:'GIỮ BĂNG, GỌI TÊN',path:'nho',lines:[L('linh','Em giữ băng. Tên ai nhớ được, em ghi vô sổ.'),L('dung','Tui giữ âm bản. Duy, còn ông giữ gì?'),L('duy','Tao giữ tụi mày.'),L('linh','Khoan xuống B3. Thắng kèo, mỗi tiêu bản mình quét gọi về 1 tên. Hạ boss thêm 2.')]}]}}),
+ L('sys','Đã gọi về {{returned}} tên. Mở sổ lệnh để nhận hợp đồng BĂNG CUỐI · 04:44.',{fx:null})
 ]},
 {id:7,code:'BĂNG 7',name:'ÂM BẢN',cam:'CAM ?? · 04:44:44',bg:'b3',ts:44,need:()=>flag('finale'),credits:1,
  end(){const e=isGood()?'den':'trang';if(!S.endings.includes(e))S.endings.push(e);S.flags.finale=0;S.flags.xong=1},
  lines:[
- L('sys','Người Giữ Tên ngã xuống lần cuối. Lần này nó không đọc tên ai. Nó nhìn thẳng vào ống kính.'),
+ L('sys','Cống B3. Người Giữ Tên ngã xuống, nhìn thẳng vào ống kính rồi lấy hơi.'),
  L('mom','…{{main}}…',{glitch:1}),
- L('duy','Nó gọi tên tụi mình.'),
- L('linh','Nó đang giữ tên tụi mình. Cho khỏi quên.'),
+ L('duy','Khoan. Nó đang điểm danh đội mình.'),
+ L('linh','Nó biết rồi. Sắp chẳng còn ai nhớ tên tụi mình nữa.'),
  // KẾT TRẮNG
- L('sys','Cuộn băng được nộp. Ban Giải Tỏa đóng dấu đỏ lên trang cuối.',{if:()=>!isGood()&&S.path!=='nho',fx:'static'}),
- L('sys','Cuộn băng được giữ lại. Nhưng quận còn quá ít người được nhớ. Dấu đỏ tự hiện lên trang cuối.',{if:()=>!isGood()&&S.path==='nho',fx:'static'}),
- L('sys','Sáng hôm sau, chỗ Hẻm 444 là một tòa nhà kính. Đèn trắng. Sạch sẽ. Không ai ở.',{if:()=>!isGood(),bg:'white',fx:null}),
- L('duy','Xin lỗi… mình từng gặp nhau ở đâu chưa?',{if:()=>!isGood()}),
- L('dung','Chắc chưa. Mà không hiểu sao tôi muốn chụp ông một tấm.',{if:()=>!isGood()}),
- L('linh','Hai người đứng giữa đường làm gì vậy? Đèn xanh rồi kìa.',{if:()=>!isGood()}),
+ L('sys','Ban nhận cuộn băng. Con dấu nện xuống ba cái tên cuối cùng. Cộp. Cộp. Cộp.',{if:()=>!isGood()&&S.path!=='nho',fx:'static'}),
+ L('sys','Linh giữ được băng nhưng chưa gọi đủ tên. Con dấu tự nện xuống trang cuối.',{if:()=>!isGood()&&S.path==='nho',fx:'static'}),
+ L('sys','Sáng ra, Hẻm 444 biến thành một cao ốc kính trắng. Không một người ở.',{if:()=>!isGood(),bg:'white',fx:null}),
+ L('duy','Xin lỗi… mình gặp nhau ở đâu rồi hả anh?',{if:()=>!isGood()}),
+ L('dung','Chắc chưa. Mà không hiểu sao tui muốn chụp anh một tấm.',{if:()=>!isGood()}),
+ L('linh','Hai anh còn đứng giữa đường làm gì vậy? Đèn xanh rồi kìa.',{if:()=>!isGood()}),
  L('sys','KẾT TRẮNG · BẢN DƯƠNG. Quận 444 chưa từng tồn tại.',{if:()=>!isGood(),fx:'big',arg:'KẾT TRẮNG'}),
- L('sys','Nhưng đêm nay đồng hồ lại đứng ở 04:44. Còn một kết khác: giữ cuộn băng, và gọi đủ {{good}} cái tên trở về (quét tiêu bản, hạ boss) trước hợp đồng cuối.',{if:()=>!isGood()&&!S.endings.includes('den'),fx:null}),
+ L('sys','Đêm đó lại kẹt ở 04:44. Muốn nhớ nhau, phải giữ băng và gọi đủ {{good}} tên.',{if:()=>!isGood()&&!S.endings.includes('den'),fx:null}),
  // KẾT ĐEN
- L('sys','Cuộn băng không được nộp. Dũng mang âm bản về tiệm chú Hòa.',{if:isGood,bg:'dark'}),
- L('dung','Âm bản thì sáng tối ngược hết. Chỗ nào bị xóa trắng, trên âm bản là đen. Là còn.',{if:isGood}),
- L('sys','Trên âm bản, cả Quận 444 hiện ra. Từng người. Từng cái tên.',{if:isGood,bg:'neg',fx:'names'}),
- L('linh','Bà Sáu bán xôi. Ông Bảy sửa đồng hồ. Cô Hai vé số. Bé Út… Tui đọc hết. Tui đọc tới sáng.',{if:isGood}),
- L('duy','Tụi mình không cứu được cả quận. Nhưng tụi mình nhớ được nó.',{if:isGood}),
- L('sys','Đồng hồ đầu hẻm nhích sang 04:45. Lần đầu tiên.',{if:isGood,fx:'clock',arg:2}),
- L('sys','KẾT ĐEN · ÂM BẢN. Một quận không có trên bản đồ, nhưng có trong trí nhớ.',{if:isGood,fx:'big',arg:'KẾT ĐEN'})
+ L('sys','Linh giữ băng. Dũng chạy về tiệm chú Hòa, mở gói âm bản đêm đầu.',{if:isGood,bg:'dark'}),
+ L('dung','Coi nè. Chỗ Ban xóa trắng trên hình, trên phim vẫn đen thui. Soi đèn thử đi.',{if:isGood}),
+ L('sys','Dũng giơ âm bản lên trước đèn. Cả Quận 444 đứng chen nhau trong một tấm hình.',{if:isGood,bg:'neg',fx:'names'}),
+ L('linh','Bà Sáu! Ông Bảy! Cô Hai ơi! Út ơi!… Anh Duy, em gọi tên nào cũng có người dạ!',{if:isGood}),
+ L('duy','Dũng, bấm quay đi. Lần này ráng lấy cho đủ mặt cả xóm nghen.',{if:isGood}),
+ L('sys','Đồng hồ đầu hẻm nhích qua 04:45. Ba trăm cái trong tiệm ông Bảy cùng gõ theo.',{if:isGood,fx:'clock',arg:2}),
+ L('sys','KẾT ĐEN · ÂM BẢN. Quận 444 mất trên bản đồ, còn nguyên trong trí nhớ.',{if:isGood,fx:'big',arg:'KẾT ĐEN'})
 ]}
 ];
 
@@ -221,7 +221,7 @@ function build(){if(T.E)return T.E;const r=document.createElement('div');r.id='a
  '<div class="a5hud"><span class="a5rec">● REC</span><span class="a5cam"></span><span class="a5time"></span><span class="a5label"></span><span class="a5play">▶ PLAY</span></div>'+
  '<button class="a5skip" type="button" aria-label="Bỏ qua băng">BỎ QUA ⏭</button><div class="a5title"><b></b><i></i></div>'+
  '<div class="a5box"><div class="a5face"><img alt=""></div><div class="a5say"><b class="a5who"></b><p class="a5text"></p></div><span class="a5more">▼</span></div>'+
- '<div class="a5choices"></div><div class="a5endcard"></div><div class="a5tip">Chạm màn hình / Space: đọc tiếp · BỎ QUA / Esc: tua hết băng</div><div class="a5sr" aria-live="polite"></div>';
+ '<div class="a5choices"></div><div class="a5endcard"></div><div class="a5tip">Chạm để đọc tiếp · Bỏ qua để về kho băng</div><div class="a5sr" aria-live="polite"></div>';
  document.body.appendChild(r);
  const q=s=>r.querySelector(s);
  T.E={root:r,bg:q('.a5bg'),fx:q('.a5fx'),noise:q('.a5noise'),cam:q('.a5cam'),time:q('.a5time'),label:q('.a5label'),skip:q('.a5skip'),title:q('.a5title'),box:q('.a5box'),face:q('.a5face'),img:q('.a5face img'),who:q('.a5who'),text:q('.a5text'),more:q('.a5more'),choices:q('.a5choices'),endcard:q('.a5endcard'),tip:q('.a5tip'),sr:q('.a5sr')};
@@ -312,13 +312,15 @@ function tick(now){if(!T.tape)return;T.raf=requestAnimationFrame(tick);const E=T
 function play(id,done,opt={}){const tape=TAPES.find(t=>t.id===id);if(!tape||T.tape){if(done&&!T.tape)done();return}
  const E=build();T.tape=tape;T.done=done||null;T.replay=!!opt.replay;T.lines=tape.lines.slice();T.i=-1;T.prev=mode;T.ending=false;T.choice=null;T.typing=false;T.clockH='04:44';T.clock=tape.ts||0;T.clockAt=0;
  try{mode='tape';clearKeys();$('notice').style.opacity=0}catch(e){}
- if(globalThis.Q60Scene){
+ // During a run keep the short pixel scene. The archive plays the full transcript at the reader’s pace.
+ if(globalThis.Q60Scene&&!T.replay){
   clearLater();T.pixel={last:performance.now(),frame:-1,time:0};
   E.root.classList.remove('hidden','fin','a5static','intro');E.root.classList.add('px60');
   E.choices.className='a5choices';E.skip.textContent='▷▷';E.skip.setAttribute('aria-label','Bỏ qua cảnh');
   E.sr.textContent=tape.name;try{E.skip.focus({preventScroll:true});globalThis.Q4Music?.force('story')}catch{}
   cancelAnimationFrame(T.raf);T.raf=requestAnimationFrame(tick);return;
  }
+ E.skip.textContent='BỎ QUA';E.skip.setAttribute('aria-label','Bỏ qua băng');
  clearLater();T.fx=null;E.fx.innerHTML='';E.fx.className='a5fx';setBg(tape.bg);E.cam.textContent=tape.cam;E.label.textContent=tape.code+' · '+tape.name;E.time.textContent='ĐÊM '+pad(nights()+1)+' · 04:44:'+pad(T.clock);
  E.title.querySelector('b').textContent=tape.code;E.title.querySelector('i').textContent=tape.name;E.title.querySelector('b').dataset.t=tape.code;
  E.box.classList.remove('on');E.choices.className='a5choices';E.choices.innerHTML='';E.endcard.className='a5endcard';E.endcard.innerHTML='';
@@ -326,7 +328,7 @@ function play(id,done,opt={}){const tape=TAPES.find(t=>t.id===id);if(!tape||T.ta
  try{globalThis.Q4Music&&Q4Music.force('story')}catch(e){}
  blip(95,.45,'sawtooth',.03);later(()=>blip(1240,.05,'square',.02),260);
  T.introT=later(introEnd,1900);cancelAnimationFrame(T.raf);T.raf=requestAnimationFrame(tick);
- T.tipN=(tape.id===0&&!T.replay)||!S.seen.length?3:0;E.tip.classList.toggle('on',T.tipN>0);
+ T.tipN=T.replay?3:0;E.tip.classList.toggle('on',T.tipN>0);
 }
 function introEnd(){if(!T.tape||!T.E.root.classList.contains('intro'))return;T.E.root.classList.remove('intro');next()}
 function show(line){const [who,text,o]=line,E=T.E;
@@ -338,7 +340,7 @@ function show(line){const [who,text,o]=line,E=T.E;
  if(o.glitch){E.root.classList.add('a5glitch');later(()=>E.root.classList.remove('a5glitch'),420);if(w.alt){later(()=>E.img.src=w.alt,380);later(()=>E.img.src=w.img,520);later(()=>E.img.src=w.alt,980);later(()=>E.img.src=w.img,1060)}blip(60,.3,'sawtooth',.04)}
  const p=parse(text);T.txt=p.plain;T.html=p.html;T.n=0;T.t0=performance.now();T.typing=true;T.opt=o;E.text.textContent='';E.more.classList.remove('on');E.sr.textContent=(name?name+': ':'')+p.plain}
 function finishType(){if(!T.typing)return;T.typing=false;const E=T.E;E.text.innerHTML=T.html;E.more.classList.add('on');if(T.opt&&T.opt.choice)showChoice(T.opt.choice)}
-function showChoice(c){T.choice=c;T.cEnd=performance.now()+(c.t||0)*1000;const E=T.E;E.more.classList.remove('on');
+function showChoice(c){if(T.replay)c={...c,t:0,hint:'Xem lại · Lựa chọn ở đây không đổi cốt truyện đã lưu.'};T.choice=c;T.cEnd=performance.now()+(c.t||0)*1000;const E=T.E;E.more.classList.remove('on');
  E.choices.innerHTML='<div class="a5opts">'+c.opts.map((o,i)=>'<button type="button" class="a5opt" data-i="'+i+'"><kbd>'+(i+1)+'</kbd>'+ESC(o.label)+'</button>').join('')+'</div>'+(c.t?'<div class="a5timer"><i></i></div>':'')+(c.hint?'<small>'+ESC(c.hint)+'</small>':'');
  E.choices.className='a5choices on';blip(440,.12,'triangle',.03);try{E.choices.querySelector('button').focus({preventScroll:true})}catch(e){}}
 function choose(i){if(!T.choice)return;const o=T.choice.opts[i];if(!o)return;T.choice=null;const E=T.E;E.choices.className='a5choices';E.choices.innerHTML='';
@@ -350,7 +352,7 @@ function next(){if(!T.tape)return;if(T.pixel)return resolvePixel();const E=T.E;i
  if(T.choice)return;
  if(T.ending){close();return}
  for(;;){T.i++;const ln=T.lines[T.i];if(!ln){end();return}const o=ln[2]||{};if(o.if){let ok=false;try{ok=!!o.if()}catch(e){}if(!ok)continue}show(ln);return}}
-function skip(){if(!T.tape)return;if(T.pixel)return resolvePixel();const E=T.E;if(T.ending){close();return}if(T.choice)return;
+function skip(){if(!T.tape)return;if(T.replay)return close();if(T.pixel)return resolvePixel();const E=T.E;if(T.ending){close();return}if(T.choice)return;
  E.root.classList.remove('intro');
  for(;;){T.i++;const ln=T.lines[T.i];if(!ln){end();return}const o=ln[2]||{};if(o.if){let ok=false;try{ok=!!o.if()}catch(e){}if(!ok)continue}if(o.set&&!T.replay)S.flags[o.set]=1;if(o.choice){show(ln);finishType();return}}}
 function end(){const tape=T.tape,E=T.E;
@@ -358,7 +360,7 @@ function end(){const tape=T.tape,E=T.E;
  T.ending=true;T.typing=false;E.box.classList.remove('on');E.choices.className='a5choices';
  if(T.pixel)return;
  if(tape.credits){setBg('credits');setFx('credits')}
- let fin='';if(tape.id===7){const e=isGood()?'den':'trang';fin='<p class="a5unlock '+e+'">'+(e==='den'?'KẾT ĐEN · ÂM BẢN':'KẾT TRẮNG · BẢN DƯƠNG')+'</p><p class="a5unlock">Sổ lệnh vẫn mở. Dị thể vẫn còn. Bạn có thể chơi tiếp'+(e==='den'?'.':' và thử lại hợp đồng BĂNG CUỐI.')+'</p>'}
+ let fin='';if(tape.id===7){const e=isGood()?'den':'trang';fin='<p class="a5unlock '+e+'">'+(e==='den'?'KẾT ĐEN · ÂM BẢN':'KẾT TRẮNG · BẢN DƯƠNG')+'</p><p class="a5unlock">Sổ lệnh vẫn mở. Dị thể vẫn còn. Bạn có thể chơi tiếp'+(e==='den'?'.':S.path==='nho'?' và thử lại hợp đồng BĂNG CUỐI.':'. Bạn đã giao băng cho Ban.')+'</p>'}
  E.endcard.innerHTML='<b>■ STOP</b><span>'+ESC(tape.code)+' · HẾT</span>'+fin+(tape.unlock&&!T.replay?'<p class="a5unlock">MỞ KHÓA · '+ESC(tape.unlock)+'</p>':'')+'<em>Chạm hoặc bấm phím để tiếp tục</em>';
  E.endcard.className='a5endcard on'+(tape.credits?' cr':'');E.root.classList.add('fin');blip(180,.2,'square',.03)}
 function close(){const E=T.E;T.pixel=null;E.root.classList.remove('px60');cancelAnimationFrame(T.raf);clearLater();E.root.classList.add('hidden');E.tip.classList.remove('on');E.root.classList.remove('fin','intro','a5glitch','a5static');T.fx=null;T.photos=null;T.wave=null;E.fx.innerHTML='';
@@ -382,8 +384,8 @@ const _board=ldBoard;
 ldBoard=function(reroll=true,filter=null){if(T.tape)return;_board.call(this,reroll,filter);decorateBoard()};
 
 // ---------- Hợp đồng cốt truyện: đêm đầu tiên + băng cuối ----------
-function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy nghe tiếng lạ ở đầu hẻm. Đi một vòng cho quen tay chân: hạ vài dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
-function finale(){return {id:'A5-FIN-'+Date.now(),rank:'S',ri:6,zone:1,cat:'Săn boss',npc:'minh',desc:'Hạ Người Giữ Tên lần cuối dưới cống B3 và mang cuộn băng về. Người quyết định nộp hay giữ… là bạn.',c:4,s:2,k:8,boss:true,title:'BĂNG CUỐI · 04:44',theme:null,rare:false,condition:'Sóng nhiễu',recommend:0,xp:300,coins:250,optS:3,optK:9,bonus:60,a5:'fin'}}
+function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy đã tháo pin mà đồng hồ vẫn kêu. Ra đầu hẻm hạ 3 dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
+function finale(){return {id:'A5-FIN-'+Date.now(),rank:'S',ri:6,zone:1,cat:'Săn boss',npc:'minh',desc:'Hạ Người Giữ Tên dưới cống B3. Nếu đã chọn giữ băng, nhớ quét thêm tiêu bản để gọi tên người trong hẻm về.',c:4,s:2,k:8,boss:true,title:'BĂNG CUỐI · 04:44',theme:null,rare:false,condition:'Sóng nhiễu',recommend:0,xp:300,coins:250,optS:3,optK:9,bonus:60,a5:'fin'}}
 const _roll=ldRoll;
 ldRoll=function(filter=null){const offers=_roll.call(this,filter)||ldOffers;let sp=null;
  if((LD.completed||0)===0&&!flag('tut'))sp=tutorial();else if(flag('cuoi')&&!S.endings.includes('den'))sp=finale();
@@ -396,8 +398,8 @@ function decorateBoard(){try{const d=$('dialog');if(!d)return;
 function banMsg(c){if(!c||c.dem)return '';
  if(S.endings.includes('den'))return 'Lệnh này không qua Ban nữa. Người trong quận tự nhờ nhau.';
  if(S.endings.includes('trang'))return 'Quận 444 đã được giải tỏa. Lệnh này… không có người gửi.';
- if(c.a5==='tut')return 'Chào mừng đội thám hiểm mới. Ban Điều Phối trả xu cho mỗi hợp đồng hoàn thành.';
- if(c.a5==='fin')return S.path==='nho'?'Mang cuộn băng về. Chúng tôi chờ. Chúng tôi luôn chờ.':'Mang cuộn băng về. Bạn đã hứa.';
+ if(c.a5==='tut')return 'Xong việc, đội lãnh xu. Xin đếm tiền ngay tại quầy.';
+ if(c.a5==='fin')return S.path==='nho'?'Chúng tôi đã ghi nhận ý định giữ băng của bạn. Xin nộp băng để đối chiếu.':'Bạn đã hứa giao băng. Con dấu đang chờ.';
  const lv=S.seen.length<=1?0:S.seen.length<=3?1:S.seen.length<=5?2:3;let h=0;for(const ch of String(c.id||c.title))h=(h*31+ch.charCodeAt(0))>>>0;return BAN_MSG[lv][h%BAN_MSG[lv].length]}
 const _brief=ldBrief;
 ldBrief=function(c){_brief.apply(this,arguments);try{const d=$('dialog'),h=d&&(d.querySelector('.briefHero')||d.querySelector('h2'));const m=banMsg(c),extra=d?.querySelector('.file60');if(h&&m)(extra||h).insertAdjacentHTML(extra?'beforeend':'afterend','<div class="a5msg"><b>◉ LỜI NHẮN TỪ '+(flag('ban')?'BAN GIẢI TỎA':'BAN ĐIỀU PHỐI')+' · 04:44</b><span>“'+ESC(m)+'”</span></div>')}catch(e){}};
