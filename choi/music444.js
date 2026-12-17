@@ -220,7 +220,7 @@ function sceneOf(){
 // One HTML element as a low-cost fallback. Never jump straight from one file to the next.
 function mediaFallback(score,scene,force){
  const m=$m();if(!m)return;
- const id=score.cue(scene),url=score.path(id)+'?mix=63',target=score.level()*.61;
+ const id=score.cue(scene),url=score.path(id)+'?mix=783',target=score.level()*.61;
  const t=Date.now();
  if(M.mediaRequest!==id){M.mediaRequest=id;M.mediaAt=t}
  if(M.mediaTimer){
