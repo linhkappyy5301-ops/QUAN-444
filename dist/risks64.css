@@ -1,0 +1,17 @@
+/* Reuse the existing controls, with the same hit boxes in every state. */
+#app #viewport #q4skills button.v59[data-blood64]:not([data-blood64=""])::before{
+ content:attr(data-blood64);position:absolute;z-index:2;pointer-events:none;
+ bottom:4px;left:4px;padding:1px 3px;border-radius:2px;
+ color:#ffbcac;background:#2b1011;font:750 10px/1.15 var(--face);
+ text-shadow:none;letter-spacing:0;white-space:nowrap
+}
+body.u4touch #app #viewport #u4 #u4cluster #u4attack.reloading64{
+ --well:#563616;border-color:#ffcd79!important
+}
+body.u4touch #app #viewport #u4 #u4cluster #u4attack small{
+ font:750 10px/1.1 var(--face)!important;letter-spacing:0;white-space:nowrap;
+ font-variant-numeric:tabular-nums!important
+}
+body:not(.u4touch) #app #viewport #hud #heroStatus.film64{
+ font-size:12px!important;letter-spacing:0
+}

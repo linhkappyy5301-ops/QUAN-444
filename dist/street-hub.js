@@ -291,8 +291,9 @@ function enter(){
  }
  // Any free patch of pavement can be a thumbstick. A tap still walks there.
  canvas.addEventListener('pointerdown',e=>{
+  if(stick&&stick.id!==e.pointerId){stick.cancelTap=true;return}
   if(drawer||dialogue||stick||e.button!==0)return;
-  canvas.setPointerCapture(e.pointerId);
+  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
   stick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,drag:false};
  });
  canvas.addEventListener('pointermove',e=>{
@@ -307,10 +308,11 @@ function enter(){
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
   if(!stick||e.pointerId!==stick.id)return;
-  const click=!stick.drag&&event==='pointerup';
+  const click=!stick.drag&&!stick.cancelTap&&event==='pointerup';
   releaseStick();if(click)tap(e)
  });
  mini.addEventListener('pointerdown',e=>{
+  if(stick){stick.cancelTap=true;return}
   const q=canvasPoint(e,mini,W,H),a=closest(spots,q.x,q.y);
   setTarget(a&&Math.hypot(a.x-q.x,a.y-q.y)<108?a:q)
  });
@@ -683,5 +685,5 @@ window.addEventListener('keyup',e=>{if(open){held.delete(e.key.toLowerCase());e.
 window.addEventListener('blur',()=>{held.clear();releaseStick()});
 function inject(){const host=document.querySelector('#dialog .ldHQOptions')||document.querySelector('#dialog .ldActions');if(!host||host.querySelector('#streetHubBtn'))return;const b=document.createElement('button');b.id='streetHubBtn';b.innerHTML='<b>VÀO PHỐ</b>';b.title='Cửa hàng và hợp đồng';b.onclick=enter;host.prepend(b)}
 const hq=ldHQ,board=ldBoard;ldHQ=function(){hq.apply(this,arguments);inject()};ldBoard=function(){board.apply(this,arguments);inject()};document.getElementById('headquarters').onclick=ldHQ;
-globalThis.Q444StreetHub={enter,get active(){return open},get position(){return{x:px,y:py,zone:area.i,walking,remaining:path.length}},world:{W,H,ZW,ZH,landmarks,missionLoc,clearAt,route,zones,zoneAt,slide,pass}};
+globalThis.Q444StreetHub={enter,releaseInput(){if(open)stop()},get active(){return open},get position(){return{x:px,y:py,zone:area.i,walking,remaining:path.length}},world:{W,H,ZW,ZH,landmarks,missionLoc,clearAt,route,zones,zoneAt,slide,pass}};
 })();

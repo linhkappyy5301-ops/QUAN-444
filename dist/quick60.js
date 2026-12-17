@@ -56,9 +56,9 @@
   // A single, steady cue. No flashing, input automation or overlays over combat.
   const low=party[active].hp<party[active].maxhp*.35&&ldGear==='medkit'&&!ldKitUsed;
   const nearby=enemies.some(e=>!e.dead&&!e.lwSpawn&&dist(player,e)<(active===0?93:250));
-  const skill=nearby&&combatHits>=1&&G.Q444Next?.state?.cool[0]<=0&&!by('q4skill0')?.disabled;
+  const skill=nearby&&party[active].hp>(G.Q64Risks?.price(0)||0)&&combatHits>=1&&G.Q444Next?.state?.cool[0]<=0&&!by('q4skill0')?.disabled;
   focusCue(low&&U4.touch?'u4bag':U4.ctxKind==='sample'&&U4.touch?'u4act':
-   charge>=100&&combatHits>=4&&over<=0?(U4.touch?'u4over':'transform'):
+   charge>=100&&combatHits>=4&&over<=0&&(active!==0||party[0].hp>(G.Q64Risks?.tuning.transform||0))?(U4.touch?'u4over':'transform'):
    skill?'q4skill0':nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null);
  }
  function pick(){
