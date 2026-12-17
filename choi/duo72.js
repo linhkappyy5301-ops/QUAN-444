@@ -14,6 +14,7 @@
    {name:'Gọi xác',cost:32,cd:12,desc:'Gọi một xác sống trong 10 giây. Nó ưu tiên quái dính bướm.'}
   ]
  };
+ const cloakSeconds=2;
  let cloak=0,rush=null,ally=null,allyAttacking=false;
  const arcs=[],cursed=new Set();
  function reset(){
@@ -115,7 +116,7 @@
   if(active===3){
    if(rush)return false;
    if(!index){
-    spend();cloak=2;p.inv=Math.max(p.inv,.05);
+    spend();cloak=cloakSeconds;p.inv=Math.max(p.inv,.05);
     ring(p.x,p.y,steel,48,.34);
    }else{
     const list=targets(p,400),t=list.find(e=>e.marked>0)||list.find(e=>dist(p,e)<280);
@@ -290,6 +291,18 @@
     const wing=J.reduce?0:Math.sin(13*t.curse72);
     light(x+13,y,13,'#fdb84fa0');
     G.Q72Art.draw(ctx,'moth',x+13,y+wing,15,1,clamp(t.curse72*2,0,1),wing*.24);
+   }
+   // Same clock as stealth. The arc vanishes on the frame a knife or
+   // Xuyên ảnh consumes the bonus. Keep it readable above overlapping foes.
+   if(active===3&&cloak>0){
+    const [x,y]=pr(player.x,player.y);
+    const a=-Math.PI*.5,b=a+Math.PI*2*cloak/cloakSeconds;
+    ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='#041426';
+    ctx.beginPath();ctx.ellipse(x,y+1,25,11,0,0,2*Math.PI);ctx.stroke();
+    ctx.lineWidth=2.6;ctx.strokeStyle=cloak>.55?'#92eaff':volt;
+    ctx.beginPath();ctx.ellipse(x,y+1,25,11,0,a,b);ctx.stroke();
+    ctx.fillStyle='#ffffce';ctx.beginPath();
+    ctx.arc(x+25*Math.cos(b),y+1+11*Math.sin(b),2.6,0,Math.PI*2);ctx.fill();
    }
    for(const a of arcs)drawBolt(a);
    ctx.restore();

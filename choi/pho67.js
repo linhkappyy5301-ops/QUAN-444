@@ -25,11 +25,13 @@
   ctx.drawImage(src,x-w,y-h,2*w,2*h);ctx.globalAlpha=old;ctx.imageSmoothingEnabled=smooth;
  }
  let age=0,safe=0,lamps=[],bursts=[],lastStep=0,pacing=0;
+ let startled=-4,originX=0,originY=0,ready=-4,readyHero=-1,cooling=false;
  let lastX,lastY,airborne=false,side=1;
  const shakeFree=()=>reduce()||document.hidden;
  const tide=()=>G.Q64Meteor?.active&&G.Q64Meteor.state;
  function init(){
   age=safe=pacing=lastStep=0;bursts=[];
+  startled=ready=-4;readyHero=-1;cooling=false;
   lastX=player?.x;lastY=player?.y;airborne=false;side=1;
   lamps=buildings.filter(b=>b.kind==='lamp'||b.kind==='demLight'||b.shop).slice(0,7);
  }
@@ -40,6 +42,15 @@
   const value=step.apply(this,arguments);
   if(!valid()||room!==Q4.spec||mode!=='play'||document.hidden)return value;
   age+=dt;
+  // Only respond to real movement. The dust uses the simulation clock, so
+  // it never advances while the route, help or pause overlay is open.
+  if(!reduce()&&player.dash>0){
+   startled=age;originX=player.x;originY=player.y;
+  }
+  const waiting=dashCD>0||party[active]?.energy<18;
+  if(cooling&&!waiting&&readyHero===active&&!reduce())ready=age;
+  if(readyHero!==active||waiting||reduce())ready=-4;
+  cooling=waiting;readyHero=active;
   if(G.Q59Tap?.active||G.Q61.fighting()||tide())safe=0;
   else if(G.Q61.canTalk())safe+=dt;
   const dx=player.x-lastX,dy=player.y-lastY,travel=Math.hypot(dx,dy);
@@ -121,10 +132,24 @@
   pool(x,y,67,56,col,strength*.57);pool(x,y,29,17,'#ffe39f',strength*.9);
   pool(x,y,44,2,'#ffe9b7',strength);beam(x,y,182,30,col,strength*.86);
   ctx.fillStyle='#fff5cd';ctx.fillRect(x-6,y-2,12,3);
-  if(!reduce())for(let i=0;i<7;i++){
-   const p=(hash(i,b.seed)+t*.14)%1;
-   ctx.globalAlpha=Math.sin(Math.PI*p)*.55;
-   ctx.fillRect(x+25*p+(hash(i,81)-.5)*92*p+Math.sin(t+i*5)*6,y+145*p,1.45,1.45);
+  if(!reduce()&&x>-105&&x<VW+105&&y>-166&&y<VH+45){
+   const since=age-startled;
+   const near=since<1.65?1-smooth(Math.hypot(b.x-originX,b.y-originY)/186):0;
+   const scatter=near*smooth(since/.19)*(1-smooth((since-.24)/1.41));
+   for(let i=0;i<2;i++){
+    const k=b.seed*.37+i*4+age*(i?2.3:1.84);
+    const xx=x+Math.sin(k)*(21+12*i+52*scatter);
+    const yy=y+16+11*i+Math.cos(1.76*k)*10-37*scatter;
+    const wing=1.5+1.35*Math.cos(17*k);
+    ctx.globalAlpha=.85-.38*scatter;ctx.fillStyle=i?'#ffd380':'#fff2ca';
+    ctx.fillRect(xx-3,yy-wing,2,wing);ctx.fillRect(xx,yy-wing,2,wing);
+   }
+   ctx.fillStyle='#fff5cd';
+   for(let i=0;i<5;i++){
+    const p=(hash(i,b.seed)+age*.14)%1;
+    ctx.globalAlpha=Math.sin(Math.PI*p)*.55;
+    ctx.fillRect(x+25*p+(hash(i,81)-.5)*92*p+Math.sin(age+i*5)*6,y+145*p,1.45,1.45);
+   }
   }
   ctx.restore();
  }
@@ -189,6 +214,19 @@
   pool(a[0],a[1],243,145,stage?'#20bcb6':gold,.29+(still?0:.24*(1-smooth(age/4))));
   pool(u,v,133,78,over?chars[active].color:'#ffc878',over?.34:.16);
   pool(u,v+6,65,25,'#ffe19b',.17);
+  if(over)broken(u,v+8,52,chars[active].color,.44,still?0:t,47,true);
+  // One pair of matching chevrons when dash is usable again. No new HUD.
+  if(!still&&age-ready<.31&&player.ground&&!(active===3&&G.Q72Duo?.hidden())){
+   const f=(age-ready)/.31;
+   ctx.save();ctx.translate(u,v+12);ctx.scale(player.face||1,1);
+   ctx.globalAlpha*=Math.sin(Math.PI*f);ctx.lineWidth=2.2;
+   ctx.strokeStyle='#fff2ba';ctx.beginPath();
+   for(let j=0;j<2;j++){
+    const left=-13+j*8+10*smooth(f);
+    ctx.moveTo(left,-3);ctx.lineTo(left+6,0);ctx.lineTo(left,3);
+   }
+   ctx.stroke();ctx.restore();
+  }
   if(active===4){
    // The lamp in Khang's hand casts a separate pool beside his boots.
    const x=u+(player.face||1)*(over?35:22),f=.94+.06*Math.cos(t*14);

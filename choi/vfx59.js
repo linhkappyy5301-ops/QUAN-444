@@ -483,6 +483,15 @@
   if(scene&&!J.reduce)cutin(scene);
   ctx.restore();
  }
- G.Q59FX={skill,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,recoil,
+ // Read the live event even if a knife, a dash or a skill replaced the
+ // short pose. Practice reset and room changes clear the same list.
+ function evolution(i){
+  for(let j=fx.length-1;j>=0;j--){
+   const e=fx[j];
+   if(e.kind==='evolve'&&e.i===i)return e;
+  }
+  return null;
+ }
+ G.Q59FX={skill,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,recoil,
   counts:()=>({effects:fx.length,links:links.length,trails:trails.length})};
 })();

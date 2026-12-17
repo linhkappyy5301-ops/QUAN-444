@@ -197,7 +197,11 @@ drawGround=function(t){_drawGround(t);if(mode!=='play'&&mode!=='dying')return;fo
 const _draw=draw;
 draw=function(t){
  const shake0=typeof shake!=='undefined'?shake:0,sh=Math.max(J.kick*.8,shake0);let m=0;
- if((mode==='play'||mode==='dying')&&sh>0&&!J.reduce)m=Math.min(3.6,sh*14);
+ if((mode==='play'||mode==='dying')&&sh>0&&!J.reduce){
+  // Soft knee: suppress residual jitter while keeping the initial impact.
+  const limit=typeof U4!=='undefined'&&U4.touch?2.15:3.25;
+  m=limit*Math.tanh(sh*14/limit)*Math.min(1,sh/.078);
+ }
  if(m){ctx.save();ctx.translate(m*Math.sin(J.clock*77),m*.68*Math.cos(J.clock*61))}
  _draw(t);
  if(mode==='play'){globalThis.Q59FX?.paint();drawReadability()}

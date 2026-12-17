@@ -1,0 +1,52 @@
+/* Mắt đảo. The signal lives underneath the controls and leaves them usable. */
+#life72 .terrain72 .wave74{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible
+}
+#life72 .wave74 .rim74{stroke:#041819cb;stroke-width:5}
+#life72 .wave74 .path74{stroke:#7fffe9;stroke-width:2;stroke-dasharray:1.3 1}
+#life72 .wave74 .pulse74{stroke:#fffde3;stroke-width:3;opacity:0;stroke-dasharray:6 108}
+#life72 .wave74 circle{fill:#fff1ac;stroke:#153734;stroke-width:1}
+#life72 .tuned72 .pier72.echo72 .disc72{border-color:#8cffe3}
+#life72 .tuned72 .pier72.echo72:after{border-top-color:#76ffdf}
+#life72 .tuned72 .transmission72{background:linear-gradient(90deg,#011413ed,#01141399 76%,transparent)}
+#life72 .tuned72 .pier72.echo72 strong{text-shadow:none}
+#life72 button.heard74{
+ background:linear-gradient(109deg,#153e37,#14272a);border-color:var(--sea);
+ box-shadow:inset 4px 0 var(--sea);color:#f4ffe4
+}
+#life72 button.heard74:hover{background:#185047}
+#life72 button.heard74:focus-visible{outline-offset:2px;outline-color:var(--gold)}
+#life72 .l72crew button.heard74 .l72face{box-shadow:0 0 0 2px var(--sea)}
+#life72 .l72answer.heard74 svg{color:var(--sea);stroke-width:2.6}
+#life72 .l72isle .eye72:focus-visible{outline:2px dashed #ffda94;outline-offset:2px}
+#life72 .clues72 .marks72 i{border-color:#9deddc}
+#life72 .clues72 small{color:#e4f8ee}
+#life72 .l72isle .clues72[aria-pressed=true] small{color:#96ffda}
+#life72 .l72isle .eye72::after{
+ content:"";position:absolute;width:90%;height:64%;border-radius:50%;
+ box-shadow:0 0 17px 5px #6ef7b04a,inset 0 0 13px #00ffaf45;pointer-events:none
+}
+@keyframes send74{
+ from{stroke-dashoffset:6;opacity:0}10%,86%{opacity:1}to{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes relay74{
+ from{fill:#fdf7ab;opacity:0}35%{fill:#fffbd3;opacity:1}to{fill:#8bffe8;opacity:1}
+}
+@keyframes pin74{from{box-shadow:0 0 0 0 #97ffe8}to{box-shadow:0 0 0 14px #97ffe800}}
+@keyframes eye74{0%{transform:scale(.38);opacity:0}12%{opacity:1}100%{transform:scale(1.85);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #life72 .wave74 .pulse74{animation:send74 1.06s linear}
+ body:not(.ui57-still) #life72 .wave74 circle{animation:relay74 .36s var(--time74) ease-out both}
+ body:not(.ui57-still) #life72 .pier72.echo72 .disc72{animation:pin74 .84s .81s ease-out 2}
+ body:not(.ui57-still) #life72 .l72isle .eye72::after{animation:eye74 1.16s .15s ease-out backwards}
+}
+/* Ticket count and pay badges sit beside the bezel even with text scaling. */
+#life72 .l72isle .pier72 em{
+ left:calc(50% + 1.95em);z-index:2;min-width:1.56em;text-align:center;
+ font-variant-numeric:tabular-nums;line-height:1.15;border-radius:4px;top:.36em
+}
+#life72 .l72isle .pier72.mission72 em{border-radius:50%;padding:.22em .4em}
+#life72 .l72isle .pier72.mission72 .disc72{box-shadow:0 0 0 2px #471810,0 0 18px #ff5e2366}
+@media(orientation:landscape) and (max-height:600px){
+ #life72 .l72isle .pier72 em{left:calc(50% + 1.75em);top:.24em}
+}
