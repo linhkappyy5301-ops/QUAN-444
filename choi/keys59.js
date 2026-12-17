@@ -186,6 +186,11 @@
    e.stopImmediatePropagation();return;
   }
   if(G.Q69Entry?.key(e))return;
+  const skip=mode==='board'&&by('skip71');
+  if(skip?.isConnected&&!e.repeat){
+   skip.click();
+   if(['Enter',' ','Escape'].includes(e.key)){swallow(e);return}
+  }
   const k=e.key.length===1?e.key.toLowerCase():e.key;
   if(e.target?.id==='scoreVolume63'&&/^Arrow|^Home$|^End$|^Page/.test(k)){e.stopImmediatePropagation();return}
   if(G.Q444StreetHub?.active)return;

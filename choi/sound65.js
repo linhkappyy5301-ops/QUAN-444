@@ -9,6 +9,9 @@
   typeof ac==='undefined'?null:ac;
  const on=()=>!mute&&!D.hidden;
  const playMode=()=>mode==='play';
+ // Only the two continuous rain bands feed bed. Keep passing cars,
+ // neighbours, character cues and the score at their original levels.
+ const rainGain=.25; // −12 dB
  let world=null, scoreBus=null, tNext=0;
  let rng=44465;
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
@@ -98,7 +101,7 @@
   if(s!==q.place){
    q.place=s;
    param(q.master.gain,s==='silent'?0:1,t,.14);
-   param(q.bed.gain,({drain:.15,market:.46,street:.36,title:.25,quiet:.12})[s]||0,t,.65);
+   param(q.bed.gain,rainGain*({drain:.15,market:.46,street:.36,title:.25,quiet:.12})[s]||0,t,.65);
    param(q.lp.frequency,s==='drain'?118:s==='market'?365:245,t,.6);
    param(q.airGain.gain,s==='drain'?.05:s==='market'?.26:.13,t,.6);
    tNext=t+1.3+rand();

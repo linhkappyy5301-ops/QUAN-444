@@ -13,3 +13,4 @@ require('./pursuit69.cjs');
 require('./entry69.cjs');
 require('./talent70.cjs');
 require('./streets70.cjs');
+require('./desk71.cjs');

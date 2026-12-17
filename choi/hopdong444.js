@@ -84,8 +84,8 @@ try{const _ev=ldChooseEvent;ldChooseEvent=function(){const r=_ev.apply(this,argu
 const lab=c=>c.risk68===2?'LIỀU MẠNG':c.risk68===1?'MẠO HIỂM':c.ri>=0&&c.ri<=6?H.label[c.ri]:(c.rank==='S'?'NGUY CẤP':'NGHIÊM TRỌNG');
 // Use the street minimap palette at every decision point. Letters still carry
 // the rank for players who cannot distinguish the colours.
-const art60=c=>c.dem?'hem/district-0':c.a5==='tut'?'menu/chuyen/game-hemkhoi':
- ['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem';
+const art60=c=>files71.get(c)?.pic||(c.dem?'hem/district-0':c.a5==='tut'?'menu/chuyen/game-hemkhoi':
+ ['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem');
 const zone60=c=>LEVELS[c.zone]?.name||'QUẬN 444';
 const badge60=c=>'<span class="badge60" aria-label="Hạng '+c.rank+' · '+lab(c)+'" title="'+lab(c)+'">'+c.rank+'</span>';
 // Match by label rather than index, since contracts can omit any objective.
@@ -152,19 +152,88 @@ function raise68(board){
  });
  ldOffers=next;
  lastFilter60=null;lastBoard60=next;
+ deal71(next,tier);
  ldBoard(false);
- sound(tier===1?370:494,.13,'triangle',.045);
+ W.Q59Sound?.play('paper');
+}
+// One delivery, three leads. Presentation must never draw a game RNG number.
+// The same objects come back from the brief, so each photo and clue stays put.
+const files71=new WeakMap();
+const stories71=[
+ ['Chú chở có một khách. Mà ổng xuống xe tới ba lần.',
+  'Ổng trả bằng tờ hai chục bị rách góc. Chú còn giữ nè.',
+  'Coi tấm hình đi. Ổng xuống rồi mà kiếng chiếu hậu vẫn còn mặt ổng.',
+  'Về tới nhà chú mới hay. Cả ba tờ hai chục đều trùng số sê-ri.'],
+ ['Ba bì thư kẹt dưới yên xe. Bì nào cũng đề tên con.',
+  'Chỗ người gửi bị bôi đen. Chỉ còn cái dấu mộc của phường.',
+  'Mép thư dính nhớt. Mùi y chang cái xe chú chạy hồi mới vô nghề.',
+  'Nét chữ này chú nhớ. Của chú. Mà chú có viết hồi nào đâu.'],
+ ['Ba chỗ gọi chú tới rước. Cùng một giọng. Cùng một giờ.',
+  'Bên kia nói nhỏ xíu. Chú nghe tiếng xe mình nổ máy trong điện thoại.',
+  'Nghe kỹ coi. Sau tiếng còi có ai gõ ba cái vô nón bảo hiểm.',
+  'Chú gọi lại. Điện thoại trong túi áo chú đổ chuông.'],
+ ['Ba cái hình mới rửa. Tấm nào cũng có chiếc xe của chú.',
+  'Bảng số xe đúng từng con. Kể cả con 4 bị tróc sơn.',
+  'Nhìn cái bóng dưới bánh sau đi. Có người ngồi trên xe đó.',
+  'Lật mặt sau coi. Ngày chụp là ngày mai.']
+];
+let story71=-1;
+function deal71(board,tier){
+ if(!tier)story71=(story71+1)%stories71.length;
+ const seen=new Set();
+ board.forEach((c,i)=>{
+  const z=c.zone;
+  let v=/xe|chân|áp suất|mẫu|tinh thể|niêm phong|quầy|sạp|container|thùng|hàng đỏ|phế liệu/i.test(c.title)?'b':'a';
+  if(seen.has(z+v))v=v==='a'?'b':'a';
+  seen.add(z+v);
+  files71.set(c,{pic:'ban71/z'+z+v,line:stories71[story71][i+1]});
+ });
+}
+function desk71(tier){
+ const line=[stories71[story71][0],'Bộ con tính kiếm tiền hay kiếm chuyện vậy?','Chú để máy nổ. Có gì chạy ra liền nghen.'][tier];
+ return '<div class="bay71"><div class="say71"><b>CHÚ BẢY <i></i> 04:44</b><span>'+line+'</span></div></div>';
+}
+function intro71(){
+ return '<button id="skip71" type="button" aria-label="Bỏ qua cảnh Chú Bảy đặt hồ sơ lên bàn">'+
+   '<span class="eyes71"></span><span class="impact71"></span>'+
+   '<span class="where71">TÔN ĐẢN　/　04:44</span><span class="skipLabel71">Bỏ qua ▸</span></button>';
+}
+function reveal71(opening,fresh){
+ const grid=$('dialog').querySelector('.ldContractGrid'),skip=opening&&$('skip71');
+ const fan=()=>{
+  if(mode!=='board'||!grid?.isConnected)return;
+  grid.classList.add('deal71');
+  grid.addEventListener('animationend',e=>{
+   if(e.animationName==='file71'&&e.target.id==='ldOffer2')grid.classList.remove('deal71');
+  });
+  W.Q59Sound?.play('fan');
+ };
+ if(!skip){if(fresh)fan();return}
+ const finish=()=>{
+  if(!skip.isConnected)return;
+  skip.remove();
+  fan();
+ };
+ skip.onclick=finish;
+ skip.addEventListener('animationstart',e=>{
+  if(e.animationName==='deskImpact71'&&skip.isConnected)W.Q59Sound?.play('paper');
+ });
+ skip.addEventListener('animationend',e=>{if(e.animationName==='delivery71')finish()});
+ // If animations are disabled by the browser, do not leave a blocking layer.
+ if(skip.isConnected)setTimeout(finish,1900);
 }
 function riskBar68(tier){
  const cap=tier===2,rule=stakes68[tier];
  const tip=tier?'Thua −'+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':'Không phạt';
- const label=cap?'Hết cỡ rồi!':tier?'Tăng nữa coi!':'Kèo khó hơn đi!';
- return '<div class="risk68" data-tier="'+tier+'"><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+label+'</button>'+
- '<span aria-live="polite" id="stake68">Bậc '+(tier+1)+'/3 · '+tip+'</span></div>';
+ const label=['Có kèo nào khó hơn không?','Dễ quá vậy, còn kèo nào căng hơn?','Hết cỡ rồi, lựa đi!'][tier];
+ const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
+ return '<div class="risk68" data-tier="'+tier+'"><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
+ '<div aria-live="polite" id="stake68"><b>'+['THƯỜNG','MẠO HIỂM','LIỀU MẠNG'][tier]+' · '+(tier+1)+'/3</b><span>'+tip+'</span></div></div>';
 }
 function card60(c,i){
  // The penalty is shared across the three offers, announced with each via aria-describedby.
  return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" aria-describedby="stake68" style="--photo:url(assets/'+art60(c)+'.webp)">'+
+  '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
   '<span class="shot60">'+badge60(c)+'<span class="place60">'+zone60(c)+'</span></span>'+
   '<span class="info60"><strong class="name60">'+c.title+'</strong>'+
   '<span class="mini70"><span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true)+'</span>'+
@@ -172,6 +241,9 @@ function card60(c,i){
 }
 let lastFilter60=null,lastBoard60=null;
 ldBoard=function(reroll=true,filter=null){
+ const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
+ const opening=redraw&&from!=='board'&&from!=='brief'&&!filter&&!W.Q4J?.state.reduce&&
+  !W.matchMedia?.('(prefers-reduced-motion: reduce)').matches&&!document.body?.classList.contains('ui57-still');
  ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();
  if(reroll||!ldOffers.length){
   declined68.clear();
@@ -185,6 +257,7 @@ ldBoard=function(reroll=true,filter=null){
   declined68.clear();standard68();lastFilter60=filter=null;lastBoard60=ldOffers;
  }else filter=lastFilter60;
  const board=ldOffers,tier=board[0]?.risk68||0;
+ if(redraw)deal71(board,tier);
  const r=ldRank(),cap=capOf(r),cards=board.map(card60).join('');
  const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc theo hạng hợp đồng"><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
   R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
@@ -193,18 +266,23 @@ ldBoard=function(reroll=true,filter=null){
  const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+supportsForChosen().map(i=>chars[i].name).join(' + ')+'</span></div>';
  const profile='<details class="team60"><summary>Hồ sơ đội · Hạng '+R[r]+'</summary>'+ldProfile()+'</details>';
  const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về bậc 1':'Làm mới')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
- const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">Lựa chọn ☰</button><div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?' · Vào trận '+(100-LD.wound68)+'% HP':'')+'</div>';
- ldModal('SỔ LỆNH','BAN ĐIỀU PHỐI · QUẬN 444',note+tabs+riskBar68(tier)+'<div class="ldContractGrid">'+cards+'</div>'+squad+actions+profile,[],'board');
+ const more=filter?'Hạng '+filter+' ☰':'Lựa chọn ☰';
+ const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">'+more+'</button>'+
+  '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?' · '+(100-LD.wound68)+'% HP':'')+'</div>';
+ ldModal('SỔ LỆNH','BAN ĐIỀU PHỐI · QUẬN 444',note+desk71(tier)+tabs+
+  '<div class="ldContractGrid" role="group" aria-label="Chọn một trong ba hồ sơ">'+cards+'</div>'+
+  riskBar68(tier)+squad+actions+profile+(opening?intro71():''),[],'board');
  $('dialog').classList.add('ldBoard');
  $('dialog').classList.remove('aux60');
+ reveal71(opening,redraw||from==='board'&&tier>0);
  $('harder68').onclick=()=>raise68(board);
  if(intro68&&!LD.completed)$('intro68').onclick=()=>ldBrief({...intro68,quick60:true});
  $('boardMore60').onclick=()=>{
   const a=$('dialog').classList.toggle('aux60');
-  $('boardMore60').textContent=a?'‹ Hợp đồng':'Lựa chọn ☰';
+  $('boardMore60').textContent=a?'‹ Hợp đồng':more;
   $('boardMore60').setAttribute('aria-expanded',String(a));$('dialog').scrollTop=0;
  };
- ldOffers.forEach((c,i)=>$('ldOffer'+i).onclick=()=>ldBrief(c));
+ ldOffers.forEach((c,i)=>$('ldOffer'+i).onclick=()=>{W.Q59Sound?.play('leaf');ldBrief(c)});
  $('allRanks').onclick=()=>ldBoard(true);R.forEach((x,i)=>{if(i<=cap)$('hdRank'+i).onclick=()=>ldBoard(true,x)});
  $('ldRandom').onclick=()=>ldBrief(ldRand(ldOffers));$('ldReroll').onclick=()=>ldBoard(true,filter);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
 };
@@ -229,7 +307,9 @@ ldBrief=function(c){
  const report=tip||tag?'<div class="radio60">'+(tip?'<span>'+tip+'</span>':'')+(tag?'<span class="mod70">'+tag+'</span>':'')+'</div>':'';
  const client='<div class="ldClient sender60">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div>';
  const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục tiêu');
- const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Lời nhắn & thưởng thêm')+'</summary>'+client+'<p>'+c.desc+'</p>'+
+ const lead=files71.get(c);
+ const clue=lead?'<p class="clue71">Chú Bảy · “'+lead.line+'”</p>':'';
+ const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Lời nhắn & thưởng thêm')+'</summary>'+clue+client+'<p>'+c.desc+'</p>'+
    '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+
    (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+
    '<p>Thưởng thêm · '+bonus+'</p><p>Chiến lợi phẩm · Tinh thể và tiêu bản</p></details>';

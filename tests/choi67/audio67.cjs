@@ -35,7 +35,12 @@ for(let i=0;i<3;i++){
  assert(played.filter(a=>a.k==='ult'&&a.i===i&&a.ok).length===1);
  advance();run('support((i+1)%3)');assert(played.some(a=>a.k==='support'&&a.i===(i+1)%3&&a.ok));
 }
-run('toggleMute()');assert(run('mute'));assert(!run('Q59Sound.play("skill",1)'));assert(cancelled.length);
+for(const cue of ['paper','fan','leaf']){
+ advance();
+ assert(c.Q59Sound.play(cue));
+ assert(started.length && started.every(node=>node.end-clock < .4), 'bounded paper sounds');
+}
+run('toggleMute()');assert(run('mute'));assert(!c.Q59Sound.play('paper'));assert(!run('Q59Sound.play("skill",1)'));assert(cancelled.length);
 run('toggleMute()');assert(!run('mute'));advance();
 run('ac={state:"suspended"}');assert(run('Q59Sound.play("evolve",0)'),'fallback to running music context')
 assert.equal(speech.length,0);assert(!urls.some(u=>/pho65\/(?!pho-)/.test(u)));
