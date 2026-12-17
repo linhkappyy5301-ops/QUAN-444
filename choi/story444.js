@@ -39,7 +39,7 @@ const isGood=()=>S.path==='nho'&&(!!S.flags.finalgood||S.endings.includes('den')
 // ---------- Người nói ----------
 const WHO={
  duy:{n:'LÊ DUY',c:'#b7f764',img:'assets/human-face.png',alt:'assets/duy-face.png'},
- dung:{n:'KHỨA DŨNG',c:'#66dfd0',img:'assets/dung-face.png',alt:'assets/dung-evo-face.png'},
+ dung:{n:'KHỨA DŨNG',c:'#66dfd0',img:'assets/dung-face.png',alt:portraitURL72(1,true)},
  linh:{n:'PHƯƠNG LINH',c:'#a7d8ff',img:'assets/linh-face.png',alt:'assets/linh-evo-face.png'},
  tin:{n:'TÍN RADIO',c:'#f2c14e',img:'assets/npc-tin.webp'},
  mai:{n:'MAI KÍNH GỈ',c:'#ff7a5c',img:'assets/npc-mai.webp'},

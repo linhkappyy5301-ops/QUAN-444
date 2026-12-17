@@ -144,6 +144,12 @@ function animate(ms){
     cycle:(clock*1.88)%1,progress:jump?clock%1:k,step,skin:preview,height:evo?200:182});
    g.restore();if(drawn)continue;g.save();
   }
+  if(hero===1&&evo&&preview==='original'&&!still&&globalThis.Q73Rig){
+   g.translate(122,230-(jump?22*Math.sin(Math.PI*(t%1)):0));
+   const drawn=Q73Rig.draw(g,{i:hero,evo,move:action,cycle,step,time:t,
+    progress:jump?t%1:p,height:attack?157:175,face:1});
+   g.restore();if(drawn)continue;g.save();
+  }
   if(ranged&&attack&&p<1&&!still&&globalThis.Q60Pose){
    g.translate(122,y);
    const drawn=Q60Pose.draw(g,{i:hero,evo,skin:preview,height:evo?157:150,progress:p,t,duration:.62});
