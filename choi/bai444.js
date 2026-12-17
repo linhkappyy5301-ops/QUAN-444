@@ -101,7 +101,14 @@ q4Weighted=function(z){const s=cur();if(!s)return _weighted.apply(this,arguments
 // ---------- Hệ thống đòn có báo trước (vẽ trên mặt đất) ----------
 const B={fx:[],hz:null,intro:false,barKey:'',flash:0,cardT:0,errs:[]};
 function oops(e){B.errs.push(String(e&&e.stack||e).slice(0,400));if(B.errs.length>20)B.errs.shift()}
-function strike(o){const f=Object.assign({shape:'circle',x:0,y:0,r:50,t:.9,delay:0,dmg:12,col:'#ff5a4a',life:.32,dur:0},o);f.t0=f.t;B.fx.push(f);return f}
+// Only attacks scheduled inside a boss pattern inherit its owner. Room
+// hazards and already launched projectiles continue independently.
+let caster76=null;
+function cast76(owner,fn,...args){
+ const prev=caster76;caster76=owner;
+ try{return fn(...args)}finally{caster76=prev}
+}
+function strike(o){const f=Object.assign({caster:caster76,shape:'circle',x:0,y:0,r:50,t:.9,delay:0,dmg:12,col:'#ff5a4a',life:.32,dur:0},o);f.t0=f.t;B.fx.push(f);return f}
 function later(t,fn){return strike({shape:'none',t,go:fn,dmg:0})}
 function hitTest(f,p){const dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy);
  if(f.shape==='circle')return d<f.r+9;
@@ -110,8 +117,17 @@ function hitTest(f,p){const dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy);
  if(f.shape==='ring')return Math.abs(d-f.rr)<(f.w||16);
  if(f.shape==='wall')return Math.abs(p.x-f.wx)<(f.w||16);
  return false}
-function losOK(f,p){if(f.shape==='wall')return visible({x:Q4.R.x0+14,y:p.y},p);return visible(f.src||f,p)}
-function test(f){if(!f.dmg||mode!=='play'||!player)return;if(!hitTest(f,player))return;if(f.los&&!losOK(f,player))return;hurt(f.dmg)}
+function test(f){
+ const p=player;
+ if(!f.dmg||mode!=='play'||!p||!hitTest(f,p))return;
+ // Crossfire and chase lines have an artificial origin behind the player.
+ // Trace from their actual caster. Physical waves and splashes start at impact.
+ const origin=f.shape==='wall'?{x:Q4.R.x0+14,y:p.y}:
+  f.src||(f.shape==='line'&&f.room67?f.source:null)||f;
+ if(!Q76Danger.open(origin,p))return;
+ if(f.room67&&f.source&&origin!==f.source&&!Q76Danger.open(f.source,p))return;
+ hurt(f.dmg);
+}
 function boom(f){if(f.shape==='none')return;if(f.dmg>0)test(f);
  if(f.shape==='circle'){burst(f.x,f.y,f.col,f.pop?6:12);if(f.r>60)ring(f.x,f.y,f.col,f.r*1.2,.35)}
  if(f.big)shake=Math.max(shake,.16);
@@ -121,15 +137,22 @@ function fxTick(dt){const p=player;
  if(W.Q61&&!W.Q61.fighting())B.fx=B.fx.filter(f=>!f.room67);
  for(const f of B.fx){
   if(f.done){f.life-=dt;continue}
-  if(f.intercept69&&(f.source.dead||f.source.frozen>0||f.source.stun>.18)){
-   f.done=true;f.life=0;continue
+  const owner=f.source||f.stick||f.caster;
+  if(owner&&(owner.dead||owner.frozen>0||owner.stun>.18)&&(!f.hot||f.stick)){
+   // A scripted landing must still settle on walkable ground after a freeze.
+   if(owner.jump?.f===f||owner.zt===190&&f.go&&f.shape==='circle'){
+    owner.jump=null;owner.z=0;owner.zt=0;
+    const safe=freeNear(owner.x,owner.y);owner.x=safe.x;owner.y=safe.y;
+   }
+   f.done=true;f.life=0;continue;
   }
-  if(f.delay>0){f.delay-=dt;if(f.delay>0)continue}
-  if(f.t>0){f.t-=dt;
+  let elapsed=dt;
+  if(f.delay>0){f.delay-=dt;if(f.delay>0)continue;elapsed=-f.delay;f.delay=0}
+  if(f.t>0){f.t-=elapsed;
    if(f.stick&&!f.stick.dead){f.x=f.stick.x;f.y=f.stick.y}
-   if(f.follow&&f.t>f.follow){const d=Math.hypot(p.x-f.x,p.y-f.y),v=Math.min(d,(f.fs||240)*dt);if(d>1){f.x+=(p.x-f.x)/d*v;f.y+=(p.y-f.y)/d*v}}
+   if(f.follow&&f.t>f.follow){const d=Math.hypot(p.x-f.x,p.y-f.y),v=Math.min(d,(f.fs||240)*elapsed);if(d>1){f.x+=(p.x-f.x)/d*v;f.y+=(p.y-f.y)/d*v}}
    if(f.aim&&f.t>f.aim)f.a=Math.atan2(p.y-f.y,p.x-f.x);
-   if(f.t<=0){f.hot=true;if(f.go){try{f.go(f)}catch(e){}}boom(f);if(!(f.dur>0))f.done=true}
+   if(f.t<=0){f.hot=true;if(f.go){try{cast76(f.caster,f.go,f)}catch(e){}}boom(f);if(!(f.dur>0))f.done=true}
    continue}
   f.dur-=dt;if(f.stick&&!f.stick.dead&&f.shape!=='ring'){f.x=f.stick.x;f.y=f.stick.y}
   if(f.va)f.a+=f.va*dt;if(f.vr)f.rr+=f.vr*dt;if(f.vx)f.wx+=f.vx*dt;
@@ -220,14 +243,14 @@ function bossTick(dt){const b=boss,p=player;if(!b||b.dead||b.song==null||!p)retu
  if(!B.intro){B.intro=true;b.st='idle';b.t=1.5}
  const ph=b.hp<b.max*.5?2:1;if(ph>(b.phase||1)){b.phase=ph;burst(b.x,b.y,S.col,40);ring(b.x,b.y,S.col,170,.6);shake=Math.max(shake,.25);toast(b.name+' NỔI ĐIÊN · PHA 2');try{sound(90,.5,'sawtooth',.06)}catch(e){}b.st='idle';b.t=.9;b.dash=null;slowmo(.35,.5)}
  if(b.jump){const j=b.jump;j.t-=dt;const k=Math.min(1,1-j.t/j.max),tx=j.f?j.f.x:b.x,ty=j.f?j.f.y:b.y;b.x=j.x0+(tx-j.x0)*k;b.y=j.y0+(ty-j.y0)*k;b.z=Math.sin(k*Math.PI)*110;if(j.t<=0){b.jump=null;b.z=0}}
+ if(b.stun>0||b.frozen>0){b.dash=null;return}
  if(b.dash){const d=b.dash,ox=b.x,oy=b.y;moveO(b,Math.cos(d.a)*d.v*dt,Math.sin(d.a)*d.v*dt,28);d.t-=dt;
   if(d.burn&&Math.hypot(b.x-d.lx,b.y-d.ly)>40){d.lx=b.x;d.ly=b.y;strike({shape:'circle',x:b.x,y:b.y,r:30,t:.45,dmg:8,col:S.col2,pop:1})}
-  if(dist(b,p)<48)hurt(16);
+  if(dist(b,p)<48&&Q76Danger.open(b,p))hurt(16);
   if(d.t<=0||Math.abs(b.x-ox)+Math.abs(b.y-oy)<.5){b.dash=null;ring(b.x,b.y,S.col,80,.3);shake=Math.max(shake,.12)}}
- if(!b.hide&&!b.jump&&(b.z||0)<30&&dist(b,p)<40)hurt(10);
- if(b.stun>0||b.frozen>0){b.dash=null;return}
+ if(!b.hide&&!b.jump&&(b.z||0)<30&&dist(b,p)<40&&Q76Danger.open(b,p))hurt(10);
  b.t-=dt;
- if(b.st==='idle'){if(A.move&&!b.dash&&!b.jump)A.move(b,p,dt);if(b.t<=0){const list=b.phase>1?A.p2:A.p1,fn=A[list[(b.i=(b.i||0)+1)%list.length]];b.st='act';b.t=fn(b,p)||1.2}}
+ if(b.st==='idle'){if(A.move&&!b.dash&&!b.jump)A.move(b,p,dt);if(b.t<=0){const list=b.phase>1?A.p2:A.p1,fn=A[list[(b.i=(b.i||0)+1)%list.length]];b.st='act';b.t=cast76(b,fn,b,p)||1.2}}
  else if(b.st==='act'&&b.t<=0){b.st='idle';b.t=(A.rest||1)*(b.phase>1?.72:1)}
 }
 
@@ -282,19 +305,61 @@ function rgba(h,a){h=h.replace('#','');const n=parseInt(h.length===3?h.split('')
 function wpath(pts){ctx.beginPath();pts.forEach((p,k)=>{const q=pr(p[0],p[1],p[2]||0);k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath()}
 function circPts(x,y,r,z=1,n=26){const o=[];for(let k=0;k<n;k++){const a=k/n*6.283;o.push([x+Math.cos(a)*r,y+Math.sin(a)*r,z])}return o}
 function shapePts(f){
- if(f.shape==='circle')return circPts(f.x,f.y,f.r);
- if(f.shape==='line'){const ux=Math.cos(f.a),uy=Math.sin(f.a),nx=-uy*f.w/2,ny=ux*f.w/2,ex=f.x+ux*f.L,ey=f.y+uy*f.L;return [[f.x+nx,f.y+ny,1],[ex+nx,ey+ny,1],[ex-nx,ey-ny,1],[f.x-nx,f.y-ny,1]]}
- if(f.shape==='fan'){const o=[[f.x,f.y,1]];for(let k=0;k<=14;k++){const a=f.a-f.span/2+f.span*k/14;o.push([f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r,1])}return o}
- if(f.shape==='wall'){const R=Q4.R;return [[f.wx-f.w,R.y0,1],[f.wx+f.w,R.y0,1],[f.wx+f.w,R.y1,1],[f.wx-f.w,R.y1,1]]}
- return null}
-function drawFx(t){for(const f of B.fx){if(f.shape==='none'||f.delay>0)continue;const k=f.t0>0?Math.min(1,1-Math.max(0,f.t)/f.t0):1,col=f.col;
- if(f.shape==='ring'){if(!f.hot){const q=pr(f.x,f.y,2);light(q[0],q[1],30+30*k,rgba(col,.25+.3*k));wpath(circPts(f.x,f.y,f.rr));ctx.strokeStyle=rgba(col,.35+.4*k);ctx.lineWidth=2;ctx.stroke()}
-  else if(!f.done){wpath(circPts(f.x,f.y,f.rr,1,40));ctx.strokeStyle=rgba(col,.95);ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=rgba('#ffffff',.6);ctx.lineWidth=1.5;ctx.stroke()}continue}
- const pts=shapePts(f);if(!pts)continue;
- if(!f.hot){wpath(pts);ctx.fillStyle=rgba(col,f.dmg?.08+.22*k:.05+.12*k);ctx.fill();ctx.strokeStyle=rgba(col,.35+.55*k*(f.dmg?1:.6));ctx.lineWidth=f.dmg?2:1;ctx.setLineDash(f.dmg?[]:[6,6]);ctx.stroke();ctx.setLineDash([]);
-  if(f.shape==='circle'&&f.dmg){wpath(circPts(f.x,f.y,f.r*k));ctx.strokeStyle=rgba(col,.85);ctx.lineWidth=1.5;ctx.stroke()}}
- else{const a=f.done?Math.max(0,f.life/.32):1;wpath(pts);ctx.fillStyle=rgba(col,(f.beam||f.shape==='wall'?.55:.45)*a);ctx.fill();ctx.strokeStyle=rgba('#ffffff',.55*a);ctx.lineWidth=1.5;ctx.stroke();
-  if(f.shape==='wall'&&!f.done){const q=pr(f.wx,(Q4.R.y0+Q4.R.y1)/2,40);light(q[0],q[1],90,rgba(col,.35))}}}}
+ // Mirror the exact allowances in hitTest. A dash gets its 48-unit
+ // contact radius even though its warning itself does no direct damage.
+ if(f.shape==='circle')return circPts(f.x,f.y,f.r+9);
+ if(f.shape==='line'){
+  const ux=Math.cos(f.a),uy=Math.sin(f.a),half=f.dmg?f.w/2+9:48;
+  const nx=-uy*half,ny=ux*half,x=f.x-12*ux,y=f.y-12*uy,L=f.L+10;
+  const ex=f.x+ux*L,ey=f.y+uy*L;
+  return [[x+nx,y+ny,1],[ex+nx,ey+ny,1],[ex-nx,ey-ny,1],[x-nx,y-ny,1]];
+ }
+ if(f.shape==='fan'){
+  const o=[[f.x,f.y,1]],r=f.r+9;
+  for(let k=0;k<=22;k++){
+   const a=f.a-f.span/2+f.span*k/22;
+   o.push([f.x+Math.cos(a)*r,f.y+Math.sin(a)*r,1]);
+  }
+  return o;
+ }
+ if(f.shape==='wall'){
+  const R=Q4.R,w=f.w||16;
+  return [[f.wx-w,R.y0,1],[f.wx+w,R.y0,1],[f.wx+w,R.y1,1],[f.wx-w,R.y1,1]];
+ }
+ return null;
+}
+function drawFx(t){
+ for(const f of B.fx){
+  if(f.shape==='none'||f.delay>0)continue;
+  const k=f.t0>0?Math.min(1,1-Math.max(0,f.t)/f.t0):1,col=f.col;
+  if(f.shape==='ring'){
+   const w=f.w||16;
+   if(!f.done)Q76Danger.disc(f.x,f.y,f.rr+w,col,k,Math.max(0,f.rr-w),f.hot);
+   continue;
+  }
+  if(!f.hot&&f.shape==='circle'){
+   Q76Danger.disc(f.x,f.y,f.r+9,col,k);continue;
+  }
+  const pts=shapePts(f);if(!pts)continue;
+  wpath(pts);
+  if(!f.hot){
+   ctx.fillStyle=rgba(col,.07+.18*k);ctx.fill();
+   ctx.strokeStyle='#200f20b8';ctx.lineWidth=4;ctx.stroke();
+   ctx.strokeStyle=rgba(col,.7+.3*k);ctx.lineWidth=2;ctx.stroke();
+   if(f.shape==='line'||f.shape==='fan'){
+    const length=f.shape==='line'?f.L+10:f.r+9;
+    Q76Danger.point(f.x,f.y,f.a,length*k,9);
+   }
+  }else{
+   const a=f.done?Math.max(0,f.life/.32):1;
+   ctx.fillStyle=rgba(col,(f.beam||f.shape==='wall'?.55:.45)*a);ctx.fill();
+   ctx.strokeStyle=rgba('#ffffff',.55*a);ctx.lineWidth=1.5;ctx.stroke();
+   if(f.shape==='wall'&&!f.done){
+    const q=pr(f.wx,(Q4.R.y0+Q4.R.y1)/2,40);light(q[0],q[1],90,rgba(col,.35));
+   }
+  }
+ }
+}
 function drawOver(t){const s=cur();if(!s||!B.hz)return;
  // vệt sao/sét/lông rơi từ trên trời xuống chỗ báo trước
  for(const f of B.fx){if(f.hot||f.delay>0||!(f.meteor||f.bolt||f.feather||f.drop))continue;const k=f.t0>0?1-Math.max(0,f.t)/f.t0:1;if(k<.25)continue;const q=pr(f.x,f.y,0),h=(1-k)*360;

@@ -145,24 +145,23 @@ function q4Resident(n,t){const npc=ldNPC(n.id),q=pr(n.x,n.y),bob=Math.sin(t*2+n.
 // Distinct creature specials augment, rather than replace, the existing movement AI.
 // Each emits a readable warning ring and can be dodged; it never records a scan by itself.
 function q4EnemyTick(dt){
- for(const e of enemies){if(e.dead||!e.qKind||e.qAI)continue;const id=e.qKind,v=variants[id];if(e.stun>0){e.qWarn=null;continue}
+ for(const e of enemies){if(e.dead||!e.qKind||e.qAI)continue;const id=e.qKind,v=variants[id];if(e.stun>0||e.frozen>0){e.qWarn=null;continue}
   const d=dist(e,player);
   if(e.qWarn){e.qWarn.left-=dt;if(e.qWarn.left>0)continue;const at=e.qWarn;e.qWarn=null;
-   if(!visible(e,player))continue;
+   if(!Q76Danger.open(e,player))continue;
    if(['cot','loc','bao','song'].includes(id)){
     const a=Math.atan2(at.y-e.y,at.x-e.x),offsets=id==='loc'?[-.15,.15]:[0];
     for(let off of offsets)projectiles.push({x:e.x,y:e.y,z:26,vx:Math.cos(a+off)*170,vy:Math.sin(a+off)*170,life:1.4,enemy:true,dmg:id==='cot'?8:7,color:v.tone});
    }else if(d<105){
     if(id==='hoa'){hurt(7);e.hp=Math.min(e.max,e.hp+7)}
-    else if(id==='meo'||id==='bo'){const dx=(player.x-e.x)/(d||1),dy=(player.y-e.y)/(d||1);moveO(e,dx*Math.min(42,Math.max(0,d-28)),dy*Math.min(42,Math.max(0,d-28)),14);if(dist(e,player)<45)hurt(8)}
+    else if(id==='meo'||id==='bo'){const dx=(player.x-e.x)/(d||1),dy=(player.y-e.y)/(d||1);moveO(e,dx*Math.min(42,Math.max(0,d-28)),dy*Math.min(42,Math.max(0,d-28)),14);if(dist(e,player)<45&&Q76Danger.open(e,player))hurt(8)}
     else if(id==='gac'){hurt(10);ring(e.x,e.y,v.tone,105,.3)}
    }
    continue;
   }
   if(areaTime<e.qSpecialAt||d>235||!visible(e,player))continue;
   const ranged=['cot','loc','bao','song'].includes(id);if(!ranged&&d>120)continue;
-  e.qSpecialAt=areaTime+(ranged?6.5:7.7);e.qWarn={left:.65,x:player.x,y:player.y};
-  ring(e.x,e.y,v.tone,ranged?45:112,.65);
+  e.qSpecialAt=areaTime+(ranged?6.5:7.7);e.qWarn={left:.65,x:player.x,y:player.y,ranged};
  }
 }
 const oldUpdate=update;

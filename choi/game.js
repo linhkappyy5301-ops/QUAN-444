@@ -216,14 +216,26 @@ canvas.addEventListener('contextrestored',()=>{
  ctx.imageSmoothingEnabled=false;last=0;lost72=false;
 });
 document.addEventListener('visibilitychange',()=>{last=0});
+// The display clock can be 30, 60, 90 or 120 Hz. Simulate on the same
+// 60 Hz timeline and never catch up time spent away or on a paused screen.
+const SIM_STEP76=1/60;
+let carry76=0;
 function loop(ms){
  // Queue first, so a transient canvas error cannot strand the only game loop.
  requestAnimationFrame(loop);
  if((mode!=='play'&&mode!=='dying')||lost72||document.hidden||globalThis.Q444StreetHub?.active){last=0;return}
- const t=ms/1000,dt=last?Math.min(.1,Math.max(0,t-last)):0;last=t;
- // Keep collision steps under 35 ms even if the display misses a frame.
- const steps=Math.max(1,Math.ceil(dt/.035));
- for(let i=0;i<steps&&mode==='play';i++)update(dt/steps);
+ const t=ms/1000;
+ if(!last||t<last){
+  carry76=0;last=t;draw(t);return;
+ }
+ carry76+=Math.min(.1,t-last);last=t;
+ // At most six updates after a hitch, with the fractional remainder kept.
+ // Capping duplicate paints protects the GPU on high-refresh phones.
+ if(carry76+1e-9<SIM_STEP76)return;
+ const count=Math.min(6,Math.floor((carry76+1e-9)/SIM_STEP76));
+ carry76=Math.max(0,carry76-count*SIM_STEP76);
+ const owner=player;
+ for(let i=0;i<count&&mode==='play'&&player===owner;i++)update(SIM_STEP76);
  if(mode==='play'||mode==='dying')draw(t);
 }
 // Boot is deferred until district25.js installs the 2.5D engine.

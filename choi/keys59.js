@@ -162,6 +162,7 @@
  }
  const swallow=e=>{e.preventDefault();e.stopImmediatePropagation()};
  function inGame(k,e){
+  if(G.Q76Beat?.training&&['j','r','i','u','q','l',' ','e','t','h','n','1','2','3','4','5','6','7','8'].includes(k)){swallow(e);return true}
   const p=G.Q59Tap?.active;
   if(U4.expanded&&(k==='Escape'||k==='t')){swallow(e);if(!e.repeat)u4Expand(false);return true}
   if(U4.expanded&&(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','Enter'].includes(k)||/^[3-9]$/.test(k)))return false;
@@ -203,6 +204,9 @@
   }
   if(k==='?'||k==='/'||k==='F1'){swallow(e);if(!e.repeat)open();return}
   if(mode==='play'){
+   // After clearKeys(), an old physical key can still auto-repeat. Wait
+   // for a fresh down event before re-arming held movement or attacks.
+   if(e.repeat&&!U4.expanded&&k!=='Tab'&&!keys[k]){swallow(e);return}
    if(k==='t'||k==='Tab'||U4.expanded)intent();
    if(inGame(k,e))return;
    U4.expandAt=Date.now();

@@ -128,7 +128,7 @@
    r.rest=Math.max(.6,rest/(q4Challenge()?.tempo||1));
    sound(92,.23,'sawtooth',.043);
    for(const p of w.points)burst(p.x,p.y,'#ffae67',9);
-   if(visible(e,player)&&w.points.some(p=>dist(player,p)<=w.radius))hurt(w.nova?27:22);
+   if(visible(e,player)&&w.points.some(p=>dist(player,p)<=w.radius&&Q76Danger.open(p,player)))hurt(w.nova?27:22);
    return;
   }
   r.rest=Math.max(0,r.rest-dt);
@@ -209,12 +209,12 @@
     }
     ellipse(x,y,radius,radius*ID,white,3,'#ff753462');
    }else{
-    ellipse(x,y,radius,radius*ID,ink,5,'#df244a42');
-    ellipse(x,y,radius,radius*ID,hot,2.5);
-    ellipse(x,y,radius*f,radius*f*ID,white,2,'#ff814a39');
-    for(let j=0;j<8;j++){
-     const a=TAU*j/8;
-     box(x+Math.cos(a)*radius-2,y+Math.sin(a)*radius*ID-2,5,5,white);
+    Q76Danger.disc(p.x,p.y,w.radius,hot,f);
+    // Nova flows out from the visitor. Falling rocks converge on static marks.
+    for(let j=0;j<4;j++){
+     const a=Math.PI*j/2,L=w.nova?w.radius-11+(10*f):w.radius+16-12*f;
+     const q=pr(p.x+Math.cos(a)*L,p.y+Math.sin(a)*L,1);
+     box(q[0]-2,q[1]-2,4,4,white);
     }
     gleam(x,y,8,gold);
    }

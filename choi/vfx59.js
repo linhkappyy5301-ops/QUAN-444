@@ -150,7 +150,7 @@
   if(mode!=='play'||!player)return origUpdate(dt);
   ensure();
   // Preserve hit-stop on all actors and pause the trails with the actual game clock.
-  const delta=J.stop>0?dt*.06:J.slow>0?dt*J.slowK:dt;
+  const delta=J.simDelta76?J.simDelta76(dt):dt;
   tick+=delta;
   for(let j=fx.length-1;j>=0;j--)if((fx[j].age+=delta)>=fx[j].duration)fx.splice(j,1);
   for(let j=0;j<poses.length;j++)if(poses[j]&&(poses[j].age+=delta)>=poses[j].duration)poses[j]=null;

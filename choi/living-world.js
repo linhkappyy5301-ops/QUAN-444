@@ -49,8 +49,13 @@ function interactAt(target){
 }
 function nearResident(){
  if(!G.Q61?.canTalk())return null;
- return u4Nearest(L.npcs.filter(b=>(!selected||selected===b)&&b.kind==='lwNPC'&&!L.seen.has(b)&&!b.lw.gripped64&&
-  dist(player,b)<78&&visible(player,b)));
+ let best=null,range=78*78;
+ for(const b of L.npcs){
+  if((selected&&selected!==b)||b.kind!=='lwNPC'||L.seen.has(b)||b.lw.gripped64)continue;
+  const x=player.x-b.x,y=player.y-b.y,d=x*x+y*y;
+  if(d<range&&visible(player,b)){best=b;range=d}
+ }
+ return best;
 }
 const interact=ldTryInteract;
 ldTryInteract=function(force=false){
@@ -67,13 +72,52 @@ ldTryInteract=function(force=false){
  });
  return true;
 };
+// Two queries per resident share the same enemy snapshot. Small waves stay
+// linear. For crowds, bucket centres on a 128-unit grid, covering the widest
+// query (125) with nine cells. Hash aliases only cost a distance check.
+const heads=new Int32Array(256),links=new Int32Array(256);
+const bucket=(x,y)=>(x&15)|((y&15)<<4);
+function indexThreats(){
+ const n=enemies.length;
+ if(n<16||L.npcs.length<3||n>links.length)return false;
+ heads.fill(-1);
+ for(let i=n-1;i>=0;i--){
+  const e=enemies[i];if(e.dead)continue;
+  const cell=bucket(Math.floor(e.x/128),Math.floor(e.y/128));
+  links[i]=heads[cell];heads[cell]=i;
+ }
+ return true;
+}
+function inRange(b,e,r,hit){
+ if(e.dead||hit&&!(e.atk>.6))return false;
+ const dx=e.x-b.x,dy=e.y-b.y;
+ return dx*dx+dy*dy<r*r;
+}
+function threatAt(b,grid,hit=false){
+ const r=hit?23:125;
+ if(!grid){
+  for(let i=0;i<enemies.length;i++)if(inRange(b,enemies[i],r,hit))return enemies[i];
+  return null;
+ }
+ // Preserve the original array order even when two foes straddle a cell.
+ let first=enemies.length;
+ const x=Math.floor(b.x/128),y=Math.floor(b.y/128);
+ for(let j=y-1;j<=y+1;j++)for(let k=x-1;k<=x+1;k++){
+  for(let i=heads[bucket(k,j)];i>=0&&i<first;i=links[i]){
+   if(inRange(b,enemies[i],r,hit)){first=i;break}
+  }
+ }
+ return first<enemies.length?enemies[first]:null;
+}
 function tickNPC(dt){
+ if(!L.npcs.length)return;
+ const grid=indexThreats(),peace=G.Q61?.canTalk();
  for(const b of L.npcs){const n=b.lw;n.contact=Math.max(0,n.contact-dt);n.panic=Math.max(0,n.panic-dt);
   if(n.gripped64){n.moving=false;continue}
-  if(G.Q61?.canTalk()&&(U4.pathGoal===b||dist(b,player)<78)){
+  if(peace&&(U4.pathGoal===b||dist(b,player)<78)){
    n.moving=false;n.panic=0;n.face=(player.x-b.x)*IX+(player.y-b.y)*IY<0?-1:1;continue;
   }
-  const threat=enemies.find(e=>!e.dead&&dist(b,e)<125)|| (boss&&!boss.dead&&dist(b,boss)<175?boss:null);
+  const threat=threatAt(b,grid)|| (boss&&!boss.dead&&dist(b,boss)<175?boss:null);
   if(threat)n.panic=2.8;
   const oldX=b.x,oldY=b.y;
   if(n.panic){const t=threat||player,d=Math.max(1,dist(b,t));moveO(b,(b.x-t.x)/d*92*dt,(b.y-t.y)/d*92*dt,10)}
@@ -81,6 +125,7 @@ function tickNPC(dt){
   else{const d=Math.hypot(n.homeX-b.x,n.homeY-b.y);if(d>6)moveO(b,(n.homeX-b.x)/d*38*dt,(n.homeY-b.y)/d*38*dt,10)}
   n.moving=Math.hypot(b.x-oldX,b.y-oldY)>.05;if(n.moving)n.face=(IX*(b.x-oldX)+IY*(b.y-oldY))<0?-1:1;
  }
+ for(const b of L.npcs)if(!b.lw.contact&&threatAt(b,grid,true))contact(b,false);
 }
 function contact(b,own){const n=b.lw;if(n.contact>0)return;n.contact=1.3;n.panic=4;
  if(own){let cap=Math.max(0,Math.min(15,Math.floor((ldContract?.coins||0)*.15)));let cost=Math.min(3,cap-L.penalty);if(cost>0){L.penalty+=cost;ldEventBonus-=cost}toast('CẨN THẬN DÂN THƯỜNG'+(cost>0?' · −'+cost+' XU':''))}
@@ -180,9 +225,8 @@ function tickAttack(dt){
 const u0=update;
 update=function(dt){
  if(mode==='play'&&player){
-  const delta=J.stop>0?dt*.06:J.slow>0?dt*J.slowK:dt;
+  const delta=J.simDelta76?J.simDelta76(dt):dt;
   tickAttack(delta);tickNPC(delta);
-  for(const b of L.npcs){const near=enemies.find(e=>!e.dead&&dist(b,e)<23&&e.atk>.6);if(near)contact(b,false)}
   for(const e of enemies)if(e.lwSpawn>0){e.lwSpawn=Math.max(0,e.lwSpawn-dt);e.stun=Math.max(e.stun,.12)}
  }
  u0(dt);
@@ -199,7 +243,7 @@ mob25=function(e,t){
 const db=drawBuilding;
 drawBuilding=function(b,t){if(!b.lw)return db.apply(this,arguments);
  const n=b.lw,a=n.actor,q=pr(b.x,b.y),h=Math.round(Math.min(66,(a.renderHeight||b.h||62)*.93)),mo=a.motion;
- if(!inView(b.x,b.y,100))return;
+ if(q[0]<=-100||q[0]>=VW+100||q[1]<=-100||q[1]>=VH+100)return;
  shadow3(b.x,b.y,h*.21);ctx.save();ctx.translate(Math.round(q[0]),Math.round(q[1]));
  ctx.imageSmoothingEnabled=true;ctx.scale(n.face*(a.facing==='left'?-1:1),1);
  const state=n.contact>.9?'hurt':n.moving?'walk':n.role==='vendor'&&Math.sin(t*1.9+n.phase)>.2?'attack':'idle';

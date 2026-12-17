@@ -37,11 +37,20 @@
   hum.buffer=noise;hum.loop=true;lp.type='lowpass';lp.frequency.value=245;
   air.type='bandpass';air.frequency.value=1440;air.Q.value=.61;airGain.gain.value=.15;
   hum.connect(lp).connect(bed);hum.connect(air).connect(airGain).connect(bed);hum.start(at);
-  return {c,master,bed,events,noise,lp,airGain,place:'',motion:new Set()};
+  return {c,master,bed,events,noise,lp,airGain,hum,air,cap,place:'',motion:new Set()};
  }
  function mixed(){
   const c=audio();if(!c||c.state!=='running')return null;
-  if(!world||world.c!==c){if(world)quiet();world=makeWorld(c);populate(world)}
+  if(!world||world.c!==c){
+   // The unlocked context can change on mobile. Retire the old rain loop
+   // and graph instead of leaving silent sources running on each switch.
+   if(world){
+    quiet();
+    try{world.hum.stop()}catch{}
+    for(const node of [world.hum,world.lp,world.air,world.airGain,world.bed,world.events,world.master,world.cap])node.disconnect();
+   }
+   world=makeWorld(c);populate(world);
+  }
   return world;
  }
  function duck(seconds=.7,level=.62){
@@ -74,9 +83,9 @@
  }
  function swell(q,kind,vol,pan){
   const c=q.c,t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
-  const dur=kind==='car'?2.9:kind==='growl'?.82:.92;
+  const dur=kind==='car'?2.65+.5*rand():kind==='growl'?.82:.92;
   n.buffer=q.noise;f.type='bandpass';f.Q.value=kind==='growl'?2.1:.8;
-  f.frequency.setValueAtTime(kind==='car'?365:kind==='growl'?440:1650,t);
+  f.frequency.setValueAtTime((kind==='car'?365:kind==='growl'?440:1650)*(.96+.08*rand()),t);
   f.frequency.exponentialRampToValueAtTime(kind==='car'?115:kind==='growl'?120:650,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.23);
   g.gain.exponentialRampToValueAtTime(.00005,t+dur);
