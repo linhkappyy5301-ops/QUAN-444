@@ -10,7 +10,7 @@
  const ok=im=>im.complete!==false&&im.naturalWidth>0;
  const load=file=>{
   const im=new Image();
-  im.decoding='async';im.src='assets/film69/'+file+'.webp';
+  im.decoding='async';im.src='assets/film69/'+file+'.webp'+(file==='eyes'?'?v=691':'');
   return im;
  };
  const gate=load('b3'),faces=load('eyes');

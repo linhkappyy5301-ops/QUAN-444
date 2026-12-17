@@ -34,13 +34,15 @@
   if(mode!=='play')return;
   ldStopVoice();
   const tips=[
-   'Lao tới với Đột kích Huyết Sắt, rồi tung Thiết Trảo khi áp sát.',
-   'Thử bốn mẫu dị thể cho mượn. Đổi mẫu rồi triệu hồi để xem từng con giao chiến.',
-   'Đổi tinh thể rồi dùng chiêu. Thạch Anh Trắng tạo khiên, Tinh Thể Tím gây nổ, Nguyệt Thạch Xanh đóng băng.'
+   'Đột kích áp sát, Thiết Trảo đánh choáng.',
+   'Mượn 4 mẫu quái. Đổi mẫu rồi gọi ra phụ một tay.',
+   'Trắng tạo khiên · Tím nổ lan · Xanh đóng băng'
   ];
   ldModal('TẬP CHIÊU','HẺM KHỐI 444','<p>'+tips[active]+'</p>'+
-   '<p>'+ (U4.touch?'Chạm ảnh để đổi người. Chạm Về vị trí để tập lại.':'R và V dùng kỹ năng. Q tiến hóa. C đổi người. B về vị trí.')+'</p>'+
-   '<p>Kỷ lục lượt tập · '+chain.best+' đòn liên tiếp</p><p>Hồi đầy máu và năng lượng. Mọi kết quả chỉ có trong sân tập.</p>',
+   '<p>Kỷ lục · '+chain.best+' đòn liên tiếp</p>'+
+   '<details class="tapTips70"><summary>Cách tập</summary><p>'+
+   (U4.touch?'Chạm chân dung để đổi người. Chạm Về vị trí để tập lại.':'R / V ra chiêu · Q tiến hóa · C đổi người · B về vị trí')+
+   '</p><p>Đầy máu, đầy năng lượng. Tập ở đây không tính vô hợp đồng.</p></details>',
    [['TẬP TIẾP',play],['RỜI SÂN',exit]],'pause');
  };
  const oldScan=scan;

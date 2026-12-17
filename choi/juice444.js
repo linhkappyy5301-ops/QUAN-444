@@ -62,6 +62,16 @@ function knock(e,k){if(!e||e===boss||e.dead||k<=0)return;if(e.qAI==='tank'&&e.qS
 
 // ---------- Trúng đòn ----------
 function roomAlive(){let n=enemies.filter(e=>!e.dead).length;try{n+=Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0)}catch(e){}return n}
+// The stamp is an exclamation, not a new key item or a gate condition.
+function clearCall(){
+ if(Q4.spec?.dem)return 'IM RỒI…';
+ if(!Q4.idx)return 'LỤM KEY!';
+ const c=party[active];
+ if(c.hp<c.maxhp*.25)return 'HÚ HỒN!';
+ if(q4Final())return ['CHỐT KÈO!','ĐỦ HÌNH RỒI!','GỌN RỒI NHA!'][active];
+ if(Q4.idx===1)return ['NGỌT XỚT!','CHÁY MÁY!','TRÚNG PHÓC!'][active];
+ return Q4.idx%2?'LỤM KEY!':'GỌN HƠ!';
+}
 function onKill(e,own,crit){
  J.combo=Math.min(99,J.combo+1);J.comboT=2.8;J.maxCombo=Math.max(J.maxCombo,J.combo);
  const mult=Math.min(10,J.combo),pts=100*mult+(crit?50:0)+(J.fin?75:0);J.score+=pts;
@@ -70,7 +80,7 @@ function onKill(e,own,crit){
  burst(e.x,e.y,'#ffe0a8',10);ring(e.x,e.y,'#ffd9a0',46,.3);
  sfx([[200+Math.min(8,J.combo)*45,.09,'square',.03],[90,.16,'triangle',.05]]);noiseHit(.06,700,.09);
  J.kick=Math.max(J.kick,.12);J.stop=Math.max(J.stop,own?.07:.03);
- if(roomAlive()===0&&(!boss||boss.dead)&&!globalThis.Q64Meteor?.active){J.slow=.55;J.slowK=.28;J.stamp={t:0,txt:q4StageClear()?'ẢI SẠCH':'HẾT ĐỊCH',sub:J.roomHits===0?'KHÔNG TRẦY XƯỚC · +500':''};if(J.roomHits===0){J.score+=500;J.clean++}if(J.roomT<35){J.score+=300;J.fast++}}
+ if(roomAlive()===0&&(!boss||boss.dead)&&!globalThis.Q64Meteor?.active){J.slow=.55;J.slowK=.28;J.stamp={t:0,txt:clearCall(),sub:J.roomHits===0?'KHÔNG TRẦY MIẾNG NÀO · +500':''};if(J.roomHits===0){J.score+=500;J.clean++}if(J.roomT<35){J.score+=300;J.fast++}}
 }
 const _hitEnemy=hitEnemy;
 hitEnemy=function(e,n,own=true){
@@ -129,9 +139,9 @@ ldComplete=function(win){
  let best={};try{best=JSON.parse(localStorage.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
  const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{localStorage.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
  try{const d=$('dialog');if(d&&d.insertAdjacentHTML){
-  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'XẾP HẠNG ĐÊM NAY':'TÍN HIỆU MẤT')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Nhịp cao nhất ×'+J.maxCombo+' · Bị trúng '+J.hits+' lần · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+(J.clean?'<span>Ải không trầy xước: '+J.clean+'</span>':'')+(best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
+  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'HẠNG ĐÊM NAY':'MẤT SÓNG LÚC 04:44')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Dính '+J.hits+' đòn · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+(J.clean?'<span>Ải không trầy xước: '+J.clean+'</span>':'')+(best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
   const h2=d.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html);
-  if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent=c.loss68?'THỬ LẠI · THUA −'+c.loss68+' XU':'↻ THỬ LẠI NGAY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
+  if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent=c.loss68?'THỬ LẠI · THUA −'+c.loss68+' XU':'LÀM LẠI KÈO NÀY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
  }}catch(e){}
 };
 function retry(c){if(!c)return;try{ldContract=c;ldAccepted=false;ldRewarded=false;ldDeploy()}catch(e){try{ldBrief(c)}catch(_){}}}
@@ -219,7 +229,7 @@ function drawFX(t){
  // NHỊP (combo) bên phải
  if(J.combo>=2){const k=clamp(J.comboT/2.8,0,1),x=VW-92,y=VH*.42;ctx.font='30px Hem444, QPunk, sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#0b0a10';ctx.strokeText('×'+J.combo,x,y);ctx.fillStyle=J.combo>=8?'#ff6a5a':J.combo>=5?'#ffd36a':'#e9f3c8';ctx.fillText('×'+J.combo,x,y);ctx.font='800 11px QPunk, sans-serif';ctx.fillStyle='#d9c6a2';ctx.fillText('NHỊP',x,y-30);ctx.fillStyle='#1a1418';ctx.fillRect(x-36,y+8,72,4);ctx.fillStyle='#ffd36a';ctx.fillRect(x-36,y+8,72*k,4)}
  // dấu ẢI SẠCH
- if(J.stamp){const s=J.stamp;const k=s.t;if(k>2.2)J.stamp=null;else{const a=k<.15?k/.15:k>1.7?(2.2-k)/.5:1,sc=!J.reduce&&k<.15?1.26-k*1.72:1;ctx.save();ctx.globalAlpha=clamp(a,0,1);ctx.translate(VW/2,VH*.32);ctx.scale(sc,sc);ctx.rotate(-.04);ctx.font='40px Hem444, QPunk, sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#0b0a10';ctx.strokeText(s.txt,0,0,VW*.89/sc);ctx.fillStyle='#ffefcf';ctx.fillText(s.txt,0,0,VW*.89/sc);if(s.sub){ctx.font='800 14px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeText(s.sub,0,24);ctx.fillStyle='#ffd36a';ctx.fillText(s.sub,0,24)}ctx.restore()}}
+ if(J.stamp){const s=J.stamp;const k=s.t;if(k>2.2)J.stamp=null;else{const a=k<.15?k/.15:k>1.7?(2.2-k)/.5:1,sc=!J.reduce&&k<.15?1.26-k*1.72:1;ctx.save();ctx.globalAlpha=clamp(a,0,1);ctx.translate(VW/2,VH*.32);ctx.scale(sc,sc);ctx.rotate(-.04);ctx.font='40px Hem444, QPunk, sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#0b0a10';ctx.strokeText(s.txt,0,0,VW*.89/sc);ctx.fillStyle='#ffefcf';ctx.fillText(s.txt,0,0,VW*.89/sc);if(s.sub){ctx.font='700 15px QUI, sans-serif';ctx.lineWidth=3;ctx.strokeText(s.sub,0,24,VW*.9/sc);ctx.fillStyle='#ffd36a';ctx.fillText(s.sub,0,24,VW*.9/sc)}ctx.restore()}}
  ctx.restore();
  // máu thấp: viền đỏ đập theo nhịp tim
  const c=party[active];if(c&&c.hp>0&&c.hp<c.maxhp*.3){const p=.5+.5*Math.sin(t*7.2),g=ctx.createRadialGradient(VW/2,VH/2,VH*.3,VW/2,VH/2,VW*.62);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(160,10,30,'+(.25+.2*p)+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
@@ -233,19 +243,19 @@ function drawDying(t){J.dieT+=1/60;const k=Math.min(1,J.dieT/1.1);ctx.fillStyle=
 let seen={};try{seen=JSON.parse(localStorage.getItem('qt444-hint-v1')||'{}')||{}}catch(e){}
 const touch=()=>document.body&&document.body.classList.contains('u4touch');
 const HINTS={
- move:()=>touch()?'Kéo bên trái màn hình để đi 8 hướng · chạm một điểm để tự đi tới đó':'W A S D / phím mũi tên: đi 8 hướng',
- attack:()=>touch()?'Giữ nút ĐÁNH: tự nhắm dị thể gần nhất':'Giữ J: đánh liên tục, tự nhắm dị thể gần nhất'+(active===0?' · Duy đánh 3 đòn liền, đòn 3 hất văng':''),
- dash:()=>touch()?'Nút LƯỚT: né đòn, không trúng đạn trong chớp mắt':'K: LƯỚT né đòn, không trúng đạn trong chớp mắt',
- warn:()=>'Vòng đỏ / đường đỏ là đòn sắp tới. Lướt ra khỏi đó!',
- scan:()=>touch()?'Nút QUÉT khi đứng gần tiêu bản ⌖ để ghi hồ sơ':'E: QUÉT tiêu bản ⌖ khi đứng gần',
- evo:()=>touch()?'QUÁ TẢI đã sẵn sàng! Bấm nút ◈ để tiến hóa 13 giây':'Q: QUÁ TẢI đã sẵn sàng · tiến hóa 13 giây, sát thương ×1.8',
- support:()=>touch()?'Chạm đồng đội, đánh địch có dấu đôi trong 2 giây để hồi 10 EN':'1 / 2 gọi đồng đội · đánh dấu đôi trong 2 giây để hồi 10 EN',
- skill:()=>touch()?'Chạm hai nút chiêu bên dưới nút đánh':'U / I · Ra chiêu　 R / V · Phím phụ　 B · Hồ sơ',
- door:()=>'Ải đã sạch! Đi tới CỬA ẢI phát sáng bên phải',
- combo:()=>'Hạ dị thể liên tục để tăng NHỊP ×. Bị trúng đòn là mất nhịp.',
- low:()=>'Máu thấp! Nhặt hộp ✚ hoặc gọi Phương Linh (Thạch Anh Trắng) chặn đòn',
- perk:()=>'Ký ức kết tinh chỉ giữ đến hết hợp đồng. Mỗi ải sạch được chọn thêm 1 cái.',
- story:()=>touch()?'Chạm màn hình để đọc tiếp băng · nút BỎ QUA ở góc phải':'Space / Enter: đọc tiếp băng · Esc: bỏ qua'
+ move:()=>touch()?'Kéo bên trái để đi. Chạm để tự đi.':'WASD hoặc phím mũi tên để đi.',
+ attack:()=>touch()?'Giữ ĐÁNH để tự nhắm.':'Giữ J để tự nhắm và đánh.',
+ dash:()=>touch()?'Chạm LƯỚT để né.':'Bấm K để lướt né.',
+ warn:()=>'Thấy vệt đỏ? Né ngang liền!',
+ scan:()=>touch()?'Đứng gần mẫu rồi chạm QUÉT.':'Tới gần mẫu rồi bấm E.',
+ evo:()=>touch()?'Đủ lực rồi! Chạm QUÁ TẢI.':'Đủ lực rồi! Bấm Q để hóa thân.',
+ support:()=>touch()?'Chạm chân dung để gọi viện binh.':'Bấm 1 hoặc 2 để gọi đồng đội.',
+ skill:()=>touch()?'Chiêu nằm dưới nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
+ door:()=>'Cứ theo cửa sáng mà đi.',
+ combo:()=>'Hạ liên tiếp để tăng nhịp.',
+ low:()=>'Còn xíu máu! Kiếm hộp ✚ lẹ!',
+ perk:()=>'Ký ức theo đội tới hết kèo này.',
+ story:()=>touch()?'Chạm để đọc tiếp.':'Space đọc tiếp · Esc bỏ qua'
 };
 function hint(id){if(seen[id]||J.hintQ.includes(id))return;J.hintQ.push(id)}
 function hintTick(dt){
@@ -261,8 +271,14 @@ function hintTick(dt){
  try{if(Q4.clear&&!q4Final())hint('door')}catch(e){}
  // hiển thị
  if(!J.hintEl){J.hintEl=document.createElement('div');J.hintEl.id='a5hint';J.hintEl.setAttribute('role','status');($('viewport')||document.body).appendChild(J.hintEl)}
+ if(J.stamp||toastTimer>0){
+  J.hintEl.classList?.remove('on');return;
+ }
  J.hintT-=.3;if(J.hintT>0)return;if(J.hintEl.classList)J.hintEl.classList.remove('on');
- const id=J.hintQ.shift();if(!id||!HINTS[id])return;seen[id]=1;try{localStorage.setItem('qt444-hint-v1',JSON.stringify(seen))}catch(e){}
+ const id=J.hintQ.shift();if(!id||!HINTS[id])return;
+ if(id==='low'&&c.hp>=c.maxhp*.35||id==='door'&&!Q4.clear||
+    id==='warn'&&!near&&!(boss&&!boss.dead)||id==='evo'&&(over>0||charge<100||combatHits<4))return;
+ seen[id]=1;try{localStorage.setItem('qt444-hint-v1',JSON.stringify(seen))}catch(e){}
  J.hintEl.innerHTML='<b>MẸO</b> '+HINTS[id]();J.hintEl.classList.add('on');J.hintT=5.2;
 }
 const _ui=ui;ui=function(v){_ui(v);if(!v&&J.hintEl&&J.hintEl.classList)J.hintEl.classList.remove('on')};

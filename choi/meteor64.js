@@ -287,7 +287,7 @@
   const cx=Math.round(VW/2),y=Math.round(VH*(portrait?.56:.74));
   const intro=r.phase==='hunt'&&t<2.3&&!r.warn,fighting=r.phase==='hunt'&&!intro;
   const title=r.phase==='fall'?'SAO BĂNG XÉ TRỜI':intro?headline:
-   r.phase==='won'?'HẠ SAO BĂNG  +'+r.reward+' XU':r.phase==='fled'?'HẾT GIỜ · SAO BĂNG ĐÃ BAY ĐI':
+   r.phase==='won'?'LỤM SAO!  +'+r.reward+' XU':r.phase==='fled'?'HẾT GIỜ · SAO CHUỒN RỒI!':
    r.warn?(r.warn.nova?'LÙI KHỎI VÒNG':'NÉ VỆT ĐỎ'):e.awake?'SAO BĂNG':'ĐÁNH ĐỂ SĂN';
   const small=U4.touch&&!portrait&&VH<460;
   const size=portrait?18:small?14:16;

@@ -76,7 +76,7 @@
   if(!wasActive&&run()){
    Q4.fade=0;
    ldStopVoice();
-   toast(U4.touch?'Kéo bên trái để đi · Giữ ĐÁNH khi đến gần':'WASD để đi · Giữ J để đánh · U / I ra chiêu');
+   toast(U4.touch?'Kéo để đi · Giữ ĐÁNH':'WASD di chuyển · Giữ J đánh');
    G.Q4J?.hint('attack');
    G.Q4J?.hint('skill');
   }

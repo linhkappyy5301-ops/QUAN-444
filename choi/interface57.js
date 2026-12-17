@@ -80,13 +80,13 @@
    if(lastTrip){
      const {won,scans}=lastTrip;
      const banter=won?[
-       'Tối nay diễn lại đoạn cuối cho máy quay nha? Lúc đó tui còn chưa kịp vuốt tóc.',
+       'Khúc tui té hồi nãy… ông cắt giùm nghen, Dũng.',
        scans?'Chụp được '+scans+' tiêu bản rồi. Tấm cuối hơi rung, tại tui vừa chạy vừa cười.':'Ông chạy một mạch tới cổng. Lần sau chừa tui vài giây lấy góc nha.',
        'Xong việc rồi. Em giữ lại một phần tiền cho chuyến tới, phần còn lại tụi mình đi ăn.'
      ]:[
-       'Tui ham đi trước quá. Chuyến sau để người khác dẫn, tui theo sau hỗ trợ.',
-       'Máy vẫn chạy. Để tui tua lại chỗ tụi mình bị kẹt, coi còn đường nào khác.',
-       'Em chưa đi lại ngay đâu. Kiểm tra túi cứu thương rồi mình tính tiếp.'
+       'Kèo này chua thiệt. Để tui canh tụi nó quẹo hẻm rồi mình vô lại.',
+       'Ủa, lúc đó tui tắt máy rồi. Ai quay khúc tụi mình chạy về vậy?',
+       'Lần sau để em ghim chân nó. Hai anh chạy trước đi.'
      ];
      result.forEach((set,i)=>set.unshift(banter[i]));
    }
@@ -190,7 +190,7 @@
    if(stations)headquarters(stations,h);
    if(panel.classList.contains('ldBoard'))board();
    if(mode==='end'&&ldContract){
-     lastTrip={leader:active,won:!!ldRewarded,scans:archive.length};
+     lastTrip={leader:active,won:!!ldRewarded&&ldReady(),scans:archive.length};
      const back=by('db0');
      if(back&&back.textContent.includes('TRỤ SỞ'))back.textContent='VỀ TRỤ SỞ XUÂN VỀ';
    }

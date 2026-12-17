@@ -11,3 +11,5 @@ require('./deals68.cjs');
 require('./pressure68.cjs');
 require('./pursuit69.cjs');
 require('./entry69.cjs');
+require('./talent70.cjs');
+require('./streets70.cjs');

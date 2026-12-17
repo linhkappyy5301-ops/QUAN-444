@@ -158,17 +158,17 @@ function raise68(board){
 function riskBar68(tier){
  const cap=tier===2,rule=stakes68[tier];
  const tip=tier?'Thua −'+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':'Không phạt';
- const label=cap?'Đã tới giới hạn':tier?'Khó hơn nữa':'Dễ quá, lên kèo khó hơn';
+ const label=cap?'Hết cỡ rồi!':tier?'Tăng nữa coi!':'Kèo khó hơn đi!';
  return '<div class="risk68" data-tier="'+tier+'"><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+label+'</button>'+
  '<span aria-live="polite" id="stake68">Bậc '+(tier+1)+'/3 · '+tip+'</span></div>';
 }
 function card60(c,i){
- const n=ldNPC(c.npc);
- return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+
+ // The penalty is shared across the three offers, announced with each via aria-describedby.
+ return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" aria-describedby="stake68" style="--photo:url(assets/'+art60(c)+'.webp)">'+
   '<span class="shot60">'+badge60(c)+'<span class="place60">'+zone60(c)+'</span></span>'+
-  '<span class="info60"><span class="by60">'+q4StageCount(c)+' ải · '+c.cat+' · '+n.name+'</span><strong class="name60">'+c.title+'</strong>'+
-  objectives60(c,true)+'<span class="ldRewards"><span>+'+c.coins+' XU · '+c.xp+' XP</span>'+
-  (c.loss68?'<span class="loss68">Thua −'+c.loss68+'</span>':'<span class="open60">Xem <i aria-hidden="true">›</i></span>')+'</span></span></button>';
+  '<span class="info60"><strong class="name60">'+c.title+'</strong>'+
+  '<span class="mini70"><span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true)+'</span>'+
+  '<span class="ldRewards"><span>+'+c.coins+' XU · '+c.xp+' XP</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
 }
 let lastFilter60=null,lastBoard60=null;
 ldBoard=function(reroll=true,filter=null){
@@ -208,20 +208,32 @@ ldBoard=function(reroll=true,filter=null){
  $('allRanks').onclick=()=>ldBoard(true);R.forEach((x,i)=>{if(i<=cap)$('hdRank'+i).onclick=()=>ldBoard(true,x)});
  $('ldRandom').onclick=()=>ldBrief(ldRand(ldOffers));$('ldReroll').onclick=()=>ldBoard(true,filter);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
 };
+// One dispatch line per offer. Reopening a file cannot consume a gameplay roll.
+const tips70={
+ rival:['Coi chừng bị hớt tay trên!','Có đội khác giành kèo đó.','Bên kia cũng nhắm kèo này!','Coi chừng có đứa giành công!'],
+ cache:['Có mạch tinh thể ngay dưới chung cư!','Dưới cống có mạch tinh thể.','Chợ này có mạch tinh thể nghen!','Bến này có mạch tinh thể.'],
+ mutation:['Quái đột biến. Khóa cửa rồi vẫn nghe nó cào.','Quái đột biến. Nó bò ngược dòng.','Quái đột biến. Đừng tới gần.','Quái đột biến. Coi chừng!'],
+ radio:['Radio bắt sóng rồi kìa.','Radio dưới cống tự bắt sóng.','Radio rè rồi. Có ai kêu tên mình?','Radio bắt được tiếng người.'],
+ hazard:['Coi chừng nhiễu điện!','Điện rò dưới cống!','Chợ bị nhiễu điện!','Bến bị nhiễu điện!']
+};
 ldBrief=function(c){
  ldAccepted=false;ldContract=c;
  const n=ldNPC(c.npc),tr=ldTrust(c.npc),line=tr>=3?n.trustLine:n.line,mod=MOD[c.mod];
  const hero='<div class="briefHero scene60 rank'+c.rank+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+badge60(c)+
-   '<div><b>'+q4StageCount(c)+' ẢI · '+c.cat+' · '+lab(c)+'</b><small>'+zone60(c)+' · '+c.condition+'</small></div></div>';
- const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">Về cổng thoát <b>'+c.coins+' XU　+'+c.xp+' XP</b></div>'+
-   (c.loss68?'<div class="terms68">Thua −'+c.loss68+' xu · Lượt sau vào trận với '+(100-c.injury68)+'% HP</div>':'')+
-   (LD.wound68?'<div class="terms68">Đang bị thương · Vào trận với '+(100-LD.wound68)+'% HP</div>':'')+'</div>';
- const report='<div class="radio60">'+(c.evt!=='none'&&EVT[c.evt]?'<span>'+EVT[c.evt]+'</span>':'')+
-   (mod?'<span><b>'+mod.name+'</b> · '+mod.desc+'</span>':'')+'</div>';
+   '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+'</b><small>'+zone60(c)+'</small></div></div>';
+ const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">Dọn sạch rồi ra cổng <b>+'+c.coins+' XU · '+c.xp+' XP</b></div>'+
+   (c.loss68?'<div class="terms68">Thua −'+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+
+   (LD.wound68?'<div class="terms68">Đang bị thương · Còn '+(100-LD.wound68)+'% HP</div>':'')+'</div>';
+ const tip=c.dem?'Loa đầu hẻm đang nhại giọng Duy.':tips70[c.evt]?.[c.zone];
+ const tag=c.mod==='tinhnhue'?'Quái mạnh hơn 12%':'';
+ const report=tip||tag?'<div class="radio60">'+(tip?'<span>'+tip+'</span>':'')+(tag?'<span class="mod70">'+tag+'</span>':'')+'</div>':'';
  const client='<div class="ldClient sender60">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div>';
  const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục tiêu');
- const extra='<details class="file60"><summary>Lời nhắn · Thưởng phụ</summary>'+client+'<p>'+c.desc+'</p><p>Đề xuất · '+chars[c.recommend||0].name+'</p><p>Thưởng phụ · '+bonus+'</p><p>Chiến lợi phẩm · Tinh thể và tiêu bản</p></details>';
- ldModal(c.title,'HỢP ĐỒNG · HẠNG '+c.rank,hero+goals+report+extra,[['CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
+ const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Lời nhắn & thưởng thêm')+'</summary>'+client+'<p>'+c.desc+'</p>'+
+   '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+
+   (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+
+   '<p>Thưởng thêm · '+bonus+'</p><p>Chiến lợi phẩm · Tinh thể và tiêu bản</p></details>';
+ ldModal(c.title,c.cat+' · '+n.name,hero+goals+report+extra,[['CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
 };
 const API={H,R,EVT,MOD,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
 })();

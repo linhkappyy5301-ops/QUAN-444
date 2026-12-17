@@ -408,10 +408,11 @@ const _board=ldBoard;
 ldBoard=function(){const r=_board.apply(this,arguments);try{const d=$('dialog'),sq=d&&d.querySelector('.ldSquad');if(sq&&sq.insertAdjacentHTML&&!d.querySelector('.b4disc')){sq.insertAdjacentHTML('afterend',strip());
  SONGS.forEach((s,i)=>{const b=$('b4trk'+i);if(!b)return;b.onclick=()=>ldBrief(contract(i))})}
  // đánh dấu ô nhiệm vụ nhạc trên bảng
- (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(b&&c&&c.song!=null&&b.classList){b.classList.add('b4special');b.style&&b.style.setProperty&&b.style.setProperty('--c',SONGS[c.song].col);if(b.insertAdjacentHTML)b.insertAdjacentHTML('afterbegin','<span class="b4ribbon">♪ NHIỆM VỤ NHẠC · '+SONGS[c.song].title+'</span>')}})}catch(e){}return r};
+ (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(b&&c&&c.song!=null&&b.classList){b.classList.add('b4special');b.style&&b.style.setProperty&&b.style.setProperty('--c',SONGS[c.song].col);if(b.insertAdjacentHTML)b.insertAdjacentHTML('afterbegin','<span class="b4ribbon">ĐĨA 444</span>')}})}catch(e){}return r};
 const _brief=ldBrief;
 ldBrief=function(c){const r=_brief.apply(this,arguments);try{if(c&&c.song!=null&&SONGS[c.song]){const s=SONGS[c.song],d=$('dialog'),h=d&&(d.querySelector('.briefHero')||d.querySelector('h2')),rec=D.clear[s.id];
- if(h&&h.insertAdjacentHTML)h.insertAdjacentHTML('afterend','<div class="b4brief" style="--c:'+s.col+'"><small>ĐĨA 444 · BÀI '+String(c.song+1).padStart(2,'0')+' / 09</small><b>♪ '+s.title+'</b><ul><li><span>Bản đồ</span>'+route(c).map(j=>Q4_THEMES['bai_'+s.id+'_'+j].name).join(' → ')+'</li><li><span>Trùm</span>'+s.boss+' · '+s.epi+'</li><li><span>Bẫy</span>'+s.hazTxt+'</li><li><span>Nhạc</span>'+trackName(s)+'</li>'+(rec?'<li><span>Kỷ lục</span>Hạng '+rec.g+' · đã hạ '+rec.n+' lần</li>':'<li><span>Lần đầu</span>+'+(60+c.song*15)+' xu thưởng thêm</li>')+'</ul></div>')}}catch(e){}return r};
+ const summary=d?.querySelector('.file60 summary');
+ if(h&&h.insertAdjacentHTML)(summary||h).insertAdjacentHTML('afterend','<div class="b4brief" style="--c:'+s.col+'"><small>ĐĨA 444 · BÀI '+String(c.song+1).padStart(2,'0')+' / 09</small><b>♪ '+s.title+'</b><ul><li><span>Bản đồ</span>'+route(c).map(j=>Q4_THEMES['bai_'+s.id+'_'+j].name).join(' → ')+'</li><li><span>Trùm</span>'+s.boss+' · '+s.epi+'</li><li><span>Bẫy</span>'+s.hazTxt+'</li><li><span>Nhạc</span>'+trackName(s)+'</li>'+(rec?'<li><span>Kỷ lục</span>Hạng '+rec.g+' · đã hạ '+rec.n+' lần</li>':'<li><span>Lần đầu</span>+'+(60+c.song*15)+' xu thưởng thêm</li>')+'</ul></div>')}}catch(e){}return r};
 const _done=ldComplete;
 ldComplete=function(win){const was=ldRewarded,c=ldContract;
  // Thẻ bài 'Mồm Cống' chỉ dành cho trùm Mồm Cống: hạ trùm bài hát không tặng nhầm thẻ này (luật thẻ mới cần chủ thế giới duyệt).

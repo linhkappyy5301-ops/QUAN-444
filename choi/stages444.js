@@ -241,6 +241,31 @@ function q4Enter(i){
  if(boss)q4Reinforce(boss,q4Challenge());
 }
 function q4Final(){return !Q4.plan||Q4.idx>=Q4.plan.length-1}
+// Short radio calls at existing beats only. Never draw from encounter RNG.
+function q4WaveLine(s){
+ if(s.boss)return 'MỒM CỐNG GỌI ĐÀN';
+ const byBlock={
+  hem:'Hẻm cụt. Vậy tụi nó vô đường nào?',
+  cho:'Chợ dẹp rồi. Ai còn rao vậy?',
+  bat:'Dưới sạp có tiếng nhai.',
+  kho:'Cửa kho khóa từ bên trong.',
+  ray:'Đường ray rung. Đâu còn tàu chạy?',
+  cont:'Thùng số 07 vừa gõ lại.',
+  lanh:'Trong kho lạnh có hơi thở.',
+  san:'Cả chung cư vừa tắt đèn.',
+  xe:'Xe không người. Máy vẫn nổ.',
+  kenh:'Cái bóng dưới kênh bơi ngược.',
+  ong:'Trong ống có ai kêu tên mình.',
+  bom:'Máy bơm tắt rồi. Tiếng gì đập vậy?',
+  loc:'Nước rút. Dưới đó còn người.',
+  xa:'Đừng dạ nếu nó gọi tên.'
+ };
+ const lead=['Quất láng luôn!','Dũng ơi, chụp cháy máy luôn!','Linh ơi, tới nữa kìa!'];
+ const urgent=party[active].hp<party[active].maxhp*.30;
+ const line=urgent?'Coi chừng, còn ít máu!':s.i===0&&!s.dem?lead[active]:
+   byBlock[s.theme]||'Có tiếng chân sau lưng.';
+ return 'Đợt 2 · '+line;
+}
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
 function q4Need(){let s=Q4.spec,alive=enemies.filter(e=>!e.dead).length+Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0);
  if(alive)return 'Hạ hết dị thể ('+alive+' còn lại)';if(s&&found<s.needC)return 'Thu tinh thể '+found+'/'+s.needC;if(s&&archive.length<s.needS)return 'Quét tiêu bản '+archive.length+'/'+s.needS;return ldGoal()}
@@ -273,8 +298,8 @@ update=function(dt){
  q4OldUpdate(dt);if(mode!=='play'||!Q4.spec)return;
  Q4.fade=Math.max(0,Q4.fade-dt*1.5);
  for(let s of Q4.spawns)s.t-=dt;let ready=Q4.spawns.filter(s=>s.t<=0);if(ready.length){Q4.spawns=Q4.spawns.filter(s=>s.t>0);for(let s of ready){enemies.push(q4Reinforce(q4Enemy(s.type,s.x,s.y,s.k),challenge));burst(s.x,s.y,'#ff5a6e',16)}}
- if(!Q4.spawns.length&&Q4.waves.length&&q4NextWave(challenge)&&(!Q4.spec.boss||boss?.awake)){q4QueueWave(Q4.waves.shift());toast(Q4.spec.boss?'MỒM CỐNG GỌI ĐÀN':'ĐỢT 2 · DỊ THỂ TRÀN VÀO')}
- let clear=q4StageClear();if(clear&&!Q4.clear){Q4.clear=true;if(!q4Final()){toast(Q4.spec.down?'ẢI SẠCH · NẮP CỐNG ĐÃ MỞ':'ẢI SẠCH · CỬA ẢI ĐÃ MỞ');sound(660,.3,'triangle',.05)}else if(ldReady())toast('ẢI CUỐI SẠCH · VỀ CỔNG THOÁT')}
+ if(!Q4.spawns.length&&Q4.waves.length&&q4NextWave(challenge)&&(!Q4.spec.boss||boss?.awake)){q4QueueWave(Q4.waves.shift());toast(q4WaveLine(Q4.spec))}
+ let clear=q4StageClear();if(clear&&!Q4.clear){Q4.clear=true;if(!q4Final()){toast(Q4.spec.down?'Nắp cống mở rồi · Xuống B3':'Cửa mở rồi · Qua ải '+(Q4.idx+2));sound(660,.3,'triangle',.05)}else if(ldReady())toast('Đủ rồi, ra cổng về thôi!')}
  {let R=Q4.R,mx=Math.min(230,(R.x1-R.x0)/2),my=Math.min(130,(R.y1-R.y0)/2);ixCam=clamp(ixCam,R.x0+mx,R.x1-mx);iyCam=clamp(iyCam,R.y0+my,R.y1-my)}for(let s of Q4.smoke)s.t+=dt;Q4.smoke=Q4.smoke.filter(s=>s.t<s.max);
 };
 const q4OldHUD=updateHUD;

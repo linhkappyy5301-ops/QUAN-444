@@ -99,10 +99,11 @@ ldBrief=function(c){
  if(c?.dem){
   const box=$('dialog').querySelector('.briefHero');
   if(box){
-   const label=box.querySelector('small');if(label)label.textContent=q4StageCount(c)+' ải · Hẻm Kim Giây → B3 → Bến Kênh';
+   const label=box.querySelector('small');if(label)label.textContent='Hẻm Kim Giây → B3 → Bến Kênh';
    $('dialog').scrollTop=0;
   }
-  if(box)box.insertAdjacentHTML('afterend','<div class="demRoute">'+maps.map(m=>'<div style="background-image:url('+art(m)+')"><b>'+m.name+'</b><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">♪ '+m.song+' · YouTube</a></div>').join('')+'</div>');
+  const summary=$('dialog').querySelector('.file60 summary');
+  if(box)(summary||box).insertAdjacentHTML('afterend','<div class="demRoute">'+maps.map(m=>'<div style="background-image:url('+art(m)+')"><b>'+m.name+'</b><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">♪ '+m.song+' · YouTube</a></div>').join('')+'</div>');
  }
  return r;
 };

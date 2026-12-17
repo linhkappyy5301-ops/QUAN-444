@@ -69,7 +69,26 @@ function ldBrief(c){
  let body='<div class="briefHero rank'+c.rank+'"><div class="ldRank">'+c.rank+'</div><div><b>'+(c.rank==='S'?'MỨC NGUY CẤP':'MỨC NGHIÊM TRỌNG')+'</b><small>'+LEVELS[c.zone].name+' · '+c.condition+'</small></div><div class="seal">Q444</div></div><div class="ldClient">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div><p>'+c.desc+'</p><div class="ldBriefMeta"><b>'+c.cat+'</b><span>Đề xuất: '+chars[c.recommend].name+' (tùy chọn)</span></div><h3>MỤC TIÊU BẮT BUỘC</h3>'+ldObjectivesHTML(c)+'<h3>THƯỞNG PHỤ</h3><p>'+ldOptional(c)+' · +'+c.bonus+' XP mỗi mục tiêu</p><div class="ldRewardBanner">◈ '+c.coins+' XU · '+c.xp+' XP · Tinh thể & tiêu bản</div>';
  ldModal(c.title,'HỢP ĐỒNG · '+c.rank,body,[['CHUẨN BỊ TRANG BỊ',ldPrepare],['QUAY VỀ SỔ LỆNH',()=>ldBoard(false)]],'brief')
 }
-function ldPrepare(){ldGearChoice=LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit';ldModal('CHUẨN BỊ','DẪN ĐỘI · '+chars[chosen].name+(ldContract?.loss68?' · THUA −'+ldContract.loss68+' XU':''),'<div class="ldEquip pack60">'+Object.entries(LD_GEARS).map(([id,g])=>'<button id="gear-'+id+'" class="gear '+(id===ldGearChoice?'selected':'')+'" '+(!LD.equipment.includes(id)?'disabled':'')+'><b>'+g.name+'</b><small>'+g.desc+'</small><span>'+(LD.equipment.includes(id)?(id===ldGearChoice?'✓':''):'Chưa mua')+'</span></button>').join('')+'</div><button id="ldAI" class="secondary">ĐIỀU KHIỂN</button>',[['TRIỂN KHAI',ldDeploy],['VỀ HỒ SƠ',()=>ldBrief(ldContract)]],'prepare');for(let id in LD_GEARS)if(LD.equipment.includes(id))$('gear-'+id).onclick=()=>{ldGearChoice=id;ldPrepare()};$('ldAI').onclick=()=>globalThis.Q59Keys?.open()}
+function ldPrepare(){
+ ldGearChoice=LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit';
+ const effects={
+  medkit:'+35 HP ×1 · Tự dùng dưới 40%',
+  armor:'−30% sát thương nhận · 70 giây',
+  lens:'Quét xa · +1 nghiên cứu mỗi mẫu',
+  boots:'+16% tốc độ · Hồi năng lượng nhanh · 80 giây'
+ };
+ const gear=Object.entries(LD_GEARS).map(([id,g])=>{
+  const owned=LD.equipment.includes(id),active=id===ldGearChoice;
+  const icon=owned?'M5 12l5 5 9-10':'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3';
+  const flag=owned&&!active?'':'<svg class="mark70" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="'+icon+'"/></svg>';
+  return '<button id="gear-'+id+'" class="gear '+(active?'selected':'')+'" aria-pressed="'+active+'"'+(owned?'':' disabled')+'>'+
+    '<b>'+g.name+flag+'</b><small>'+(effects[id]||g.desc)+'</small>'+(owned?'':'<span class="sr60">Chưa mua</span>')+'</button>';
+ }).join('');
+ const tag=chars[chosen].name+(ldContract?.loss68?' · THUA −'+ldContract.loss68+' XU':'');
+ ldModal('CHỌN MỘT MÓN',tag,'<div class="ldEquip pack60">'+gear+'</div><button id="ldAI" class="secondary">ĐIỀU KHIỂN</button>',[['VÔ TRẬN',ldDeploy],['VỀ HỒ SƠ',()=>ldBrief(ldContract)]],'prepare');
+ for(const id in LD_GEARS)if(LD.equipment.includes(id))$('gear-'+id).onclick=()=>{ldGearChoice=id;ldPrepare()};
+ $('ldAI').onclick=()=>globalThis.Q59Keys?.open();
+}
 function ldDeploy(){if(!ldContract||ldAccepted)return;let c=ldContract;ldGear=ldGearChoice;ldAccepted=true;ldRewarded=false;ldKitUsed=false;ldTemp={};ldUsed=new Set();ldResearch=0;ldSecret=0;ldEventBonus=0;ldRace=null;ldRival=null;ldAIAt=0;ldTalkAt=-99;ldRivalAt=0;reset(c.zone);ldAccepted=true;ldContract=c;let n=LD.upgrades[active];party[active].maxhp+=n*7;party[active].hp=party[active].maxhp;party[active].atk+=n*2;
  // Apply after upgrades, once per actual deployment. Never adjust max HP.
  if(LD.wound68&&!globalThis.Q59Tap?.active){
