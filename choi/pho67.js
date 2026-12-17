@@ -20,7 +20,9 @@
    g.fillStyle=p;g.fillRect(0,0,160,160);lights.set(c,src);
   }
   const old=ctx.globalAlpha;ctx.globalAlpha=old*clamp01(a);
-  ctx.drawImage(src,x-w,y-h,2*w,2*h);ctx.globalAlpha=old;
+  // A continuous 160-sample light mask needs no expensive image interpolation.
+  const smooth=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(src,x-w,y-h,2*w,2*h);ctx.globalAlpha=old;ctx.imageSmoothingEnabled=smooth;
  }
  let age=0,safe=0,lamps=[],bursts=[],lastStep=0,pacing=0;
  let lastX,lastY,airborne=false,side=1;

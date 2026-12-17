@@ -152,7 +152,7 @@ function image(name){if(!assetsHub.has(name)){const i=new Image();i.src='assets/
 function hash(n){const v=Math.sin(n*91.731+5)*43758.5453;return v-Math.floor(v)}
 let fast=false;
 let root,canvas,c,mini,m,scene,sc,px=218,py=292,cx=0,cy=0,vw=900,vh=600,scale=1,raf=0,last=0,open=false,spots=[],npc=[],path=[],near=null,held=new Set(),dir=1,stride=0,vel=0,walking=false,phase=0,dialogue=false,selected=null,zoneText='';
-let area=home,stick=null,watchSize=null;
+let area=home,stick=null,watchSize=null,arrivedAt=0;
 const folk=[
  ['chu-bay','Chú Bảy','Đang sửa xe',258,829,'Nhớ né dân thường, tụi nhỏ hay chạy ngang hẻm.'],
  ['co-tu','Cô Tư','Đang bán cơm',663,226,'Ăn rồi hãy đi làm nhiệm vụ, con.'],
@@ -200,7 +200,7 @@ function close(){
  open=false;cancelAnimationFrame(raf);watchSize?.disconnect();watchSize=null;stop();root?.remove();root=null;dialogue=drawer=false;
  // Free the detached canvas and its backing store on constrained phones.
  canvas=c=mini=m=scene=sc=null;
- cachedStages.clear();
+ cachedStages.clear();skylinePlate=frontLeaf=lantern=null;
  if(origin)origin.inert=false;
  if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
  clearKeys();
@@ -340,7 +340,7 @@ function enter(){
   watchSize=new ResizeObserver(()=>{if(open){releaseStick();resize()}});
   watchSize.observe(canvas);
  }
- camera(0);
+ camera(0);arrivedAt=0;
  syncAction();find('#shPlaces').focus({preventScroll:true});raf=requestAnimationFrame(frame);
 }
 function rect(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
@@ -390,6 +390,7 @@ function heroSprite(t){
 function line(g,x,y,x2,y2,col,w=1){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke()}
 function shadow(g,x,y,rx,ry){g.fillStyle='#090b10a0';g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
 const cachedStages=new Map();
+const eyeGrate={x:338,y:321};
 function lampGlow(g,x,y,r,color){
  const bloom=g.createRadialGradient(x,y,1,x,y,r);
  bloom.addColorStop(0,color+'61');bloom.addColorStop(.44,color+'1f');bloom.addColorStop(1,color+'00');
@@ -411,7 +412,7 @@ function wetPaving(z){
   rect(sc,x,y,34,9,'#171e26');line(sc,x,y+9,x+34,y+9,'#9796898f');
   for(let k=2;k<32;k+=4)rect(sc,x+k,y+1,1.6,7,'#636265');
  }
- for(const [x,y] of [[312,332],[519,271]]){
+ for(const [x,y] of [[eyeGrate.x,eyeGrate.y],[519,271]]){
   for(const r of [17,14,11]){
    sc.strokeStyle=r===14?'#877e73':'#171f27';sc.lineWidth=r===17?3:1.5;
    sc.beginPath();sc.ellipse(x,y,r,r*.64,0,0,Math.PI*2);sc.stroke()
@@ -452,6 +453,10 @@ function wetPaving(z){
 }
 function buildScene(){
  const z=area;
+ // Queue only the art visible in this neighbourhood as soon as it opens.
+ image('hem/district-'+(z.i>>1));
+ for(const p of z.props)image('props/'+p.art);
+ for(const p of landmarks)if(zoneAt(p.x,p.y)===z)image('props/'+p.prop);
  if(cachedStages.has(z)){scene=cachedStages.get(z);return}
  scene=document.createElement('canvas');scene.width=ZW;scene.height=ZH;sc=scene.getContext('2d');
  rect(sc,0,0,ZW,ZH,z.stone);
@@ -511,6 +516,7 @@ function buildScene(){
    else rect(sc,x+5,y+k,3,20,z.ink+'55');
   }
  }
+ gradeStreet(z);
  cachedStages.set(z,scene);
  for(const gate of z.gates){
   const {dx,dy}=gate,x=gate.x-z.x,y=gate.y-z.y;
@@ -522,7 +528,7 @@ function buildScene(){
 }
 function gateSign(g){
  // Leave the two exit signs in reach when the camera crops a street.
- const x=clamp(g.x-g.dx*82,cx+83,cx+vw-83);
+ const x=clamp(g.x-g.dx*82+(g.dy>0?22*shortView():0),cx+83,cx+vw-83);
  const y=clamp(g.y-g.dy*51-(g.dx?62:0),cy+28,cy+vh-30);
  return{x,y};
 }
@@ -546,11 +552,13 @@ function resize(){
  vw=Math.min(ZW+50,Math.max(428,Math.min(w*1.14,760*w/h)));vh=vw*h/w;
  scale=nw/vw;c.setTransform(scale,0,0,scale,0,0)
 }
+// Leave a clear row for destinations above the controls on landscape phones.
+function shortView(){return clamp((465-vh)/140,0,1)}
 function camera(dt){
  const z=zoneAt(px,py),changed=area!==z;
  if(changed){area=z;buildScene()}
  const ease=changed||!dt?1:Math.min(1,dt*10);
- const x=cx+(px-vw*.5-cx)*ease,y=cy+(py-vh*.57-cy)*ease;
+ const x=cx+(px-vw*.5-cx)*ease,y=cy+(py-vh*(.64-.095*shortView())-cy)*ease;
  cx=vw>ZW+50?z.x+(ZW-vw)/2:clamp(x,z.x-25,z.x+ZW+25-vw);
  cy=vh>ZH+106?z.y+(ZH-vh)/2-29:clamp(y,z.y-82,z.y+ZH+24-vh);
  const miniBox=find('.shMini');
@@ -563,9 +571,15 @@ function camera(dt){
 function drawPin(p){
  const target=selected===p||near===p;
  if(!target&&Math.abs(px-p.x)<37&&Math.abs(py-(p.y-(p.prop?60:0)))<60)return;
- const x=p.x,y=p.y-(p.prop?92:target?103:35);
+ // Leave the painted shop name visible next to its marker.
+ const stall=p.id==='rice'||p.id==='bread'||p.id==='snails';
+ const x=p.x+(p.prop==='chot-bao-ve'||stall?27:0);
+ // Keep the pointer inside the existing tap rectangle, even on short screens.
+ const lift=p.prop?clamp(p.y-cy-(target?52:26),34,stall&&!target?58:96):target?103:clamp(p.y-cy-vh+45,35,41);
+ const y=p.y-lift;
  c.save();c.translate(x,y);
- c.fillStyle='#0e1418';c.strokeStyle=target?'#fff7ce':p.color;c.lineWidth=target?2:1.5;
+ if(target)lampGlow(c,0,0,40,p.color);
+ c.fillStyle=target?'#153333':'#0e1418f0';c.strokeStyle=target?'#fff7ce':p.color;c.lineWidth=target?2:1.5;
  c.beginPath();c.moveTo(-19,-10);c.lineTo(-10,-19);c.lineTo(10,-19);c.lineTo(19,-10);c.lineTo(19,10);c.lineTo(10,19);c.lineTo(3,19);c.lineTo(0,24);c.lineTo(-3,19);c.lineTo(-10,19);c.lineTo(-19,10);c.closePath();c.fill();c.stroke();
  if(p.rank){
   c.fillStyle=p.color;c.font='bold 23px QUI,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(p.rank,0,1)
@@ -579,38 +593,219 @@ function drawPin(p){
  }
  c.restore()
 }
-function skyline(){
- // A strip of neighbouring roofs beyond the kerb on portrait screens.
- const {x,y,ink}=area;
- if(cy<y){
-  const roofs=image('hem/district-'+[0,0,1,1][area.i]);
-  if(roofs?.naturalWidth){
-   c.drawImage(roofs,x-25,y-184,ZW+50,190);
-   rect(c,x-25,y-184,ZW+50,190,area===market?'#6a0d1a45':'#1018223d')
-  }else for(let i=-1;i<24;i++){
-   const a=x+i*42,h=36+Math.floor(hash(i+area.i)*92);
-   rect(c,a,y-h,40,h,'#22252b');
-   rect(c,a+5,y-h-6,13,6,'#22252b');
-   for(let b=12;b<h-3;b+=16)for(let j=6;j<=32;j+=11){
-    rect(c,a+j,y-b,6,7,hash(i*j+b)>.73?ink+'60':'#11161c')
-   }
-  }
+// Projection only. The contact point at the shoes is also the route target.
+function figureScale(y){return .755+.14*clamp((y-area.y)/ZH,0,1)+.077*shortView()}
+function darkenEdges(g,w,h){
+ const v=g.createRadialGradient(w*.5,h*.47,h*.13,w*.5,h*.47,w*.57);
+ v.addColorStop(0,'#09162200');v.addColorStop(.55,'#041b232e');v.addColorStop(1,'#030c18a8');
+ g.fillStyle=v;g.fillRect(0,0,w,h)
+}
+// Cache the wet stone, facade shadows and lamp pools with the district.
+// Draw texture at street resolution, never once per screen pixel per frame.
+function gradeStreet(z){
+ rect(sc,0,0,ZW,ZH,'#0315256b');
+ darkenEdges(sc,ZW,ZH);
+ const tile=document.createElement('canvas');tile.width=192;tile.height=144;
+ const g=tile.getContext('2d');
+ for(let j=0;j<1150;j++){
+  const x=hash(j+3434)*192,y=hash(j*2+999)*144;
+  rect(g,x,y,.7+hash(j+234)*4,hash(j)*1.4,j%4?'#020c1a52':'#cde7c620')
  }
- if(cy+vh>y+ZH){
-  for(let i=0;i<80;i++){
-   const a=x+hash(i+4)*ZW,b=y+ZH+hash(i+54)*120;
-   rect(c,a,b,5+hash(i)*24,1.7,ink+'27');
+ sc.fillStyle=sc.createPattern(tile,'repeat');sc.fillRect(0,0,ZW,ZH);
+ for(const y of [220,380]){
+  const v=sc.createLinearGradient(0,y,0,y+12);v.addColorStop(0,'#07111e96');v.addColorStop(1,'#070f1900');
+  sc.fillStyle=v;sc.fillRect(0,y,360,12);sc.fillRect(520,y,360,12)
+ }
+ for(const p of [...z.props,...landmarks.filter(p=>zoneAt(p.x,p.y)===z)]){
+  const x=p.x-z.x,y=p.y-z.y-(p.prop?8:0),w=p.prop?63:p.h>80?42:22;
+  const dx=x>380?1:-1;
+  sc.fillStyle='#04102066';sc.beginPath();sc.moveTo(x-w,y);sc.lineTo(x+w,y);
+  sc.lineTo(x+w*1.35+dx*w*.76,y+w*.32);sc.lineTo(x-w+dx*w*.76,y+w*.31);sc.closePath();sc.fill();
+  if(!p.prop&&p.h<80)continue;
+  const tone=p.prop?z.light:'#ffc070';
+  lampGlow(sc,x,y+13,109,tone);
+  for(let i=0;i<90;i++){
+   const b=hash(x+320+i),a=x+(hash(3*x+i)-.5)*(54+26*b);
+   rect(sc,a,y+b*113,hash(i+134)*19+2,.7+hash(i)*1.8,(i%6?tone:'#ffe6a0')+(b>.76?'27':'47'))
   }
  }
 }
-function streetSprite(art,x,y,h,flip=1){
+// The far side of each street is seen through rain. Downsample once, then
+// fade the roofs into the paving so the top of the map never forms a seam.
+let skylinePlate,frontLeaf,lantern;
+function skyline(){
+ const {x,y,i}=area;
+ const roofs=image('hem/district-'+(i>>1));
+ if(!roofs?.naturalWidth||cy>y+106)return;
+ if(skylinePlate?.art!==roofs){
+  const sky=document.createElement('canvas');sky.width=648;sky.height=192;
+  const g=sky.getContext('2d');g.drawImage(roofs,0,0,648,192);
+  rect(g,0,0,648,192,'#09202e40');
+  const v=g.createLinearGradient(0,0,0,192);
+  v.addColorStop(.50,'#071820');v.addColorStop(.78,'#071820c0');v.addColorStop(1,'#07182000');
+  g.globalCompositeOperation='destination-in';g.fillStyle=v;g.fillRect(0,0,648,192);
+  skylinePlate={art:roofs,sky}
+ }
+ const parallax=globalThis.Q4J?.state?.reduce?0:(cx+vw*.5-x-440)*.14;
+ c.drawImage(skylinePlate.sky,x-105+parallax,y-187,1090,293);
+}
+function canopy(){
+ // Soft leaves, close to the lens. The edges breathe without covering routes.
+ if(frontLeaf)return frontLeaf;
+ const cv=document.createElement('canvas');cv.width=120;cv.height=86;
+ const g=cv.getContext('2d');
+ for(let j=0;j<6;j++){
+  let x=hash(j)*89,y=70-hash(j+11)*43+x*.24;
+  line(g,-10,91,x,y,'#031119',3);
+  for(let i=0;i<36;i++){
+   const a=hash(j*36+i)*6.28,b=hash(51+j*36+i);
+   g.beginPath();g.ellipse(x+Math.sin(a)*b*29,y+Math.cos(a)*b*21,2+4*b,1+2*b,a*.71,0,6.29);
+   g.fillStyle=['#030d15','#07131a','#0d2225','#16292a','#05131b','#05111d','#1c3430','#10222c'][i%8];g.fill()
+  }
+ }
+ frontLeaf=cv;return cv
+}
+function foreground(t){
+ const w=Math.min(vw*.41,282,vh*.44),h=w*.716;
+ c.save();
+ for(const side of [1,-1]){
+  const distance=side===1?px-cx:cx+vw-px;
+  const drift=t?Math.sin(t*.0016+side*1.9)*3:0;
+  const fade=clamp((distance-w*.65+cy+vh-py)/94,.15,.92);
+  c.save();c.translate(side===1?0:vw,vh);c.scale(side,1);
+  c.globalAlpha=fade;c.drawImage(canopy(),-16+drift,-h+9,w,h);c.restore()
+ }
+ c.restore()
+}
+function canal(t){
+ const y=area.y+ZH;
+ if(y>cy+vh)return;
+ const v=c.createLinearGradient(0,y,0,y+95);
+ v.addColorStop(0,'#10282f');v.addColorStop(1,'#041017');
+ c.fillStyle=v;c.fillRect(cx,y,vw,cy+vh-y);
+ for(let i=0;i<92;i++){
+  const a=area.x+hash(i+6)*ZW,b=y+hash(555+i)*112;
+  rect(c,a+(t?4*Math.sin(t*.001+i):0),b,4+hash(i+4)*23,1.3,(i%3?'#81d6d7':area.ink)+'35')
+ }
+}
+function waterEye(t){
+ const x=area.x+eyeGrate.x,y=area.y+eyeGrate.y;
+ const proximity=clamp((188-Math.hypot(px-x,py-y))/64,0,1);
+ if(proximity<=0)return;
+ const q=t*.001,awake=proximity*(t?clamp(1.3-Math.abs((q%8.8)-2)*.76,0,1):.75);
+ if(!awake)return;
+ c.save();c.translate(x,y);c.globalAlpha=awake;
+ lampGlow(c,0,1,57,'#27ffd2');
+ c.fillStyle='#041f28';c.beginPath();c.ellipse(0,0,12,7,0,0,7);c.fill();
+ c.save();c.scale(1,awake);c.beginPath();c.moveTo(-11,0);c.quadraticCurveTo(0,-10,11,0);c.quadraticCurveTo(0,10,-11,0);
+ c.fillStyle='#6ff7cc';c.fill();
+ const a=clamp((px-x)*.055,-4,4);
+ c.fillStyle='#03323b';c.beginPath();c.ellipse(a,0,1.8,5,0,0,7);c.fill();
+ rect(c,a-1,-2,2,1.5,'#fffad2');c.restore();
+ if(t){
+  const phase=q%1;
+  c.globalAlpha=awake*(1-phase)*.7;c.strokeStyle='#7aecdd';
+  c.beginPath();c.ellipse(0,0,20+phase*21,12+phase*11,0,.31,2.66);c.stroke();
+ }
+ c.restore()
+}
+function lamp(){
+ // A quarter-resolution plate keeps the edges soft even on high-DPI phones.
+ if(lantern)return lantern;
+ const cv=document.createElement('canvas');cv.width=96;cv.height=96;
+ const g=cv.getContext('2d');
+ const v=g.createLinearGradient(0,25,0,86);
+ v.addColorStop(0,'#ffe5990c');v.addColorStop(.6,'#ffcd6807');v.addColorStop(1,'#ffb26700');
+ g.fillStyle=v;
+ for(let j=0;j<8;j++){
+  const w=14+3*j;
+  g.beginPath();g.moveTo(43,24);g.lineTo(53,24);
+  g.lineTo(48+w,86);g.lineTo(48-w,86);g.fill()
+ }
+ lampGlow(g,48,24,24,'#ffb042');
+ lampGlow(g,48,24,8,'#ffecb4');
+ g.translate(48,72);g.scale(1,.37);lampGlow(g,0,0,46,'#ffa452');
+ lantern=cv;return cv
+}
+function shopLight(t){
+ c.save();c.translate(area.x,area.y);
+ // Restore the silhouettes of the lamp heads against the distant houses.
+ c.strokeStyle='#0c101bdd';c.lineWidth=2;
+ c.beginPath();c.moveTo(-30,2);c.quadraticCurveTo(65,37,108,27);
+ c.quadraticCurveTo(404,113,754,48);c.lineTo(ZW,31);c.stroke();
+ for(const [x,y] of [[110,29],[383,158],[754,50]]){
+  if(x!==383){
+   line(c,x-21,y-4,x-21,y+69,'#10161f',4);
+   line(c,x-21,y-4,x+7,y-3,'#171e25',4);
+  }
+  c.globalAlpha=.9+(t?Math.sin(t*.0021+x)*.1:0);
+  c.drawImage(lamp(),x-96,y-48,192,192);
+  rect(c,x-6,y-2,12,4,'#fff1c4');
+  if(t)for(let j=0;j<6;j++){
+   const k=(t*.0004+hash(j+x))%1;
+   rect(c,x+Math.sin(t*.001+7*j)*k*34,y+94*k,1.3,1.3,'#ffefb5c7')
+  }
+ }
+ c.restore()
+}
+// Thin horizontal breaks give reflections the ripples of a wet road.
+function mirror(x,y,h,art,flip){
+ const im=image('props/'+art);
+ if(!im.naturalWidth)return;
+ const w=h*im.naturalWidth/im.naturalHeight;
+ c.save();c.translate(x,y);c.scale(flip,-.53);
+ for(let i=0;i<8;i++){
+  const k=i/8,sy=im.naturalHeight*(1-k-.125);
+  c.globalAlpha=.23*(1-k);
+  c.drawImage(im,0,sy,im.naturalWidth,im.naturalHeight*.125,
+   -w/2+(i%2?1:-1),-h*(k+.125),w,h*.125-1)
+ }
+ c.restore()
+}
+function streetFigure(x,y,n,t){
+ const s=figureScale(y);
+ c.save();c.translate(x,y);c.scale(s,s);
+ const lean=clamp((x-area.x-383)*.26,-26,26);
+ c.save();c.transform(1,0,lean/60,.46,0,0);
+ c.fillStyle='#03091875';c.beginPath();c.moveTo(-7,0);c.lineTo(7,0);
+ c.bezierCurveTo(6,30,20,29,10,43);
+ c.bezierCurveTo(12,63,-12,63,-10,43);
+ c.bezierCurveTo(-20,29,-6,30,-7,0);
+ c.fill();c.restore();shadow(c,0,0,17,5);
+ if(!n){
+  const wave=t&&walking?(phase*2)%1:0;
+  c.strokeStyle='#a3ffde';c.lineWidth=1.8;c.beginPath();c.ellipse(0,1,20,7,0,0,7);c.stroke();
+  if(wave){
+   c.globalAlpha=.75*(1-wave);c.beginPath();c.ellipse(-dir*wave*15,3,19+wave*9,5+wave*5,0,0,7);c.stroke();c.globalAlpha=1;
+  }
+ }
+ c.translate(-x,-y);
+ // A hard, one-pixel cool rim on the unlit side preserves the figure in rain.
+ c.shadowColor=n?'#92e4e16b':'#9aeae78f';
+ c.shadowOffsetX=lean<0?-1:1;
+ if(n)npcSprite(n,t);else heroSprite(t);
+ c.restore()
+}
+function streetSprite(art,x,y,h,flip=1,id){
  // Reveal the player if a roof or stall is between them and the camera.
  const behind=py<y&&py>y-h-10&&Math.abs(px-x)<Math.min(70,h*.7);
  if(behind)c.globalAlpha=.36;
- sprite(c,image('props/'+art),x,y,h,flip);
+ const im=image('props/'+art);
+ sprite(c,im,x,y,h,flip);
+ if(art==='chot-bao-ve'&&im.naturalWidth){
+  // The two booths share one model. Match their nameplates to the actual services.
+  rect(c,x-47,y-93,56,26,'#82684d');
+  rect(c,x-46,y-92,54,24,'#132427');
+  c.fillStyle='#acf7e6';c.font='bold 15px QUI,sans-serif';c.textAlign='center';c.textBaseline='middle';
+  c.fillText(id==='radio'?'RADIO':'KHO 444',x-19,y-80,49)
+ }
  if(behind)c.globalAlpha=1;
 }
-function drawWorld(t){c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#15181d';c.fillRect(0,0,vw,vh);c.save();c.translate(-cx,-cy);skyline();c.drawImage(scene,area.x,area.y);
+function storeHeight(p){return p.prop==='nha-pho'?216:p.prop==='bai-xe'?151:116}
+function drawWorld(t){c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#15181d';c.fillRect(0,0,vw,vh);c.save();c.translate(-cx,-cy);
+ if(!arrivedAt)arrivedAt=t;
+ const clock=globalThis.Q4J?.state?.reduce?0:t-arrivedAt;
+ c.drawImage(scene,area.x,area.y);skyline();canal(clock);
  const grit=image('hem/grit');
  if(grit?.naturalWidth){
   if(!scene._textured){
@@ -620,14 +815,24 @@ function drawWorld(t){c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#15181d';
  }
  c.save();c.beginPath();c.rect(area.x,area.y,ZW,ZH);c.clip();
  const visit=p=>zoneAt(p.x,p.y)===area&&p.x>cx-190&&p.x<cx+vw+190&&p.y>cy-100&&p.y<cy+vh+220;
- for(const x of [area.x+440])for(const y of [area.y+300]){if(!visit({x,y}))continue;const gr=c.createRadialGradient(x-90,y-68,1,x-90,y-68,125);gr.addColorStop(0,'#e49a4d22');gr.addColorStop(1,'#e49a4d00');c.fillStyle=gr;c.fillRect(x-215,y-193,250,250);line(c,x-90,y-70,x-90,y-143,'#161b20',5);line(c,x-90,y-142,x-58,y-142,'#383432',5);rect(c,x-64,y-145,14,5,'#dac288')}
- for(const p of spots){if(!p.prop||!visit(p))continue;const g=c.createRadialGradient(p.x,p.y-14,0,p.x,p.y-14,105);g.addColorStop(0,p.color+'40');g.addColorStop(1,p.color+'00');c.fillStyle=g;c.fillRect(p.x-105,p.y-119,210,210);c.fillStyle=p.color+'55';c.beginPath();c.ellipse(p.x,p.y+36,47,8,0,0,7);c.fill()}
- if(path.length){c.strokeStyle='#d1be8eaa';c.lineWidth=3;c.setLineDash([5,9]);c.beginPath();c.moveTo(px,py);for(const p of path)c.lineTo(p.x,p.y);c.stroke();c.setLineDash([])}
- c.restore();const queue=[];for(const p of area.props)if(visit(p))queue.push({y:p.y,fn:()=>{shadow(c,p.x,p.y,p.h>100?45:20,7);streetSprite(p.art,p.x,p.y,p.h,p.art==='nha-pho'||p.art==='xe-may'&&p.x%2===0?-1:1)}});
- for(const p of spots)if(visit(p)&&p.prop)queue.push({y:p.y-8,fn:()=>{shadow(c,p.x,p.y-8,54,10);streetSprite(p.prop,p.x,p.y-8,p.prop==='nha-pho'?174:115)}});
- for(const n of npc)if(visit(n))queue.push({y:n.y,fn:()=>{shadow(c,n.x,n.y,13,5);npcSprite(n,t)}});
- queue.push({y:py,fn:()=>{shadow(c,px,py,15,6);heroSprite(t);c.strokeStyle='#d9e8b7';c.lineWidth=1.5;c.beginPath();c.ellipse(px,py+2,17,7,0,0,7);c.stroke()}});
- queue.sort((a,b)=>a.y-b.y).forEach(q=>q.fn());for(const p of spots)if(visit(p))drawPin(p);drawGates();
+ const sx=area.x+350,sy=area.y+230;
+ line(c,sx,sy,sx,sy-73,'#161b20',5);line(c,sx,sy-73,sx+32,sy-73,'#191c22',5);
+ for(const p of spots){
+  if(!p.prop||!visit(p))continue;
+  lampGlow(c,p.x,p.y-14,105,p.color);
+  mirror(p.x,p.y-8,storeHeight(p),p.prop,1);
+ }
+ waterEye(clock);
+ if(path.length){c.strokeStyle='#ffe7b8c9';c.lineWidth=3;c.lineCap='round';c.lineDashOffset=-clock*.032;c.setLineDash([3,12]);c.beginPath();c.moveTo(px,py);for(const p of path)c.lineTo(p.x,p.y);c.stroke();c.setLineDash([])}
+ c.restore();const queue=[];for(const p of area.props)if(visit(p))queue.push({y:p.y,fn:()=>{shadow(c,p.x,p.y,p.h>100?45:20,7);streetSprite(p.art,p.x,p.y,p.art==='nha-pho'?160:p.h,p.art==='nha-pho'||p.art==='xe-may'&&p.x%2===0?-1:1)}});
+ for(const p of spots)if(visit(p)&&p.prop)queue.push({y:p.y-8,fn:()=>{shadow(c,p.x,p.y-8,54,10);streetSprite(p.prop,p.x,p.y-8,storeHeight(p),1,p.id)}});
+ for(const n of npc)if(visit(n))queue.push({y:n.y,fn:()=>streetFigure(n.x,n.y,n,clock)});
+ queue.push({y:py,fn:()=>streetFigure(px,py,null,clock)});
+ queue.sort((a,b)=>a.y-b.y).forEach(q=>q.fn());
+ shopLight(clock);
+ c.save();c.translate(cx,cy);foreground(clock);c.restore();
+ for(const p of spots)if(visit(p))drawPin(p);
+ drawGates();
  // Dim rain streaks and wet road glints; fixed count for phones.
  c.restore();c.fillStyle='#080e160d';c.fillRect(0,0,vw,vh);c.strokeStyle='#abced320';c.lineWidth=.7;c.beginPath();for(let i=0;i<(globalThis.Q4J?.state?.reduce?0:55);i++){const x=(hash(i)*vw+t*.024)%vw,y=(hash(i+92)*vh+t*.13)%vh;c.moveTo(x,y);c.lineTo(x-4,y+13)}c.stroke()
 }
