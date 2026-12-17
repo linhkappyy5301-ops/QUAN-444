@@ -102,7 +102,7 @@ run(`(()=>{
 const L=Q444LivingWorld;assert(L&&Q444StreetHub);
 Q4.spec={theme:'sg_hem-khoi-444',sg:'hem-khoi-444',z:0,i:0,n:1,boss:false};
 q4Layout(Q4.spec);ldPlaceLocations();ldAccepted=true;ldContract={coins:100};mode='play';
-for(const f of Q4.onEnter.slice(-1))f(Q4.spec,0);
+for(const f of Q4.onEnter.slice(-2))f(Q4.spec,0);
 assert(L.state.npcs.length>0,'populated district');
 const b=L.state.npcs[0];assert.equal(b.solid,false);const p={x:b.x,y:b.y,z:0,life:1,enemy:false};
 const prior=ldEventBonus;assert(L.projectile(p));assert.equal(p.life,0);assert.equal(ldEventBonus,prior-3);assert(b.lw.panic>0);

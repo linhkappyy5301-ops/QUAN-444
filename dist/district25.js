@@ -491,7 +491,7 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
   ctx.save();shoeSpray57(g,t,alpha);ctx.restore();
  }
  if(!still&&attack&&timing&&i>0&&globalThis.Q60Pose){
-  const skin=i===2?globalThis.Q444Skins?.currentLinh||'original':'original';
+  const skin=(i===2?globalThis.Q444Skins?.currentLinh:globalThis.Q444Skins?.currentDung)||'original';
   ctx.save();ctx.translate(q[0],q[1]);
   const ok=globalThis.Q60Pose.draw(ctx,{i,evo,skin,height:evo?(i===2?82:84):i===1?70:72,face,alpha,progress:stroke,step,t,duration:timing.duration});
   ctx.restore();if(ok)return;
@@ -568,14 +568,15 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  if(!still)ctx.rotate(angle);
  const skins=globalThis.Q444Skins;
  let painted=false;
- if(skins&&(i===0&&skins.current!=='original'||i===2&&skins.currentLinh!=='original')){
+ const equipped=skins&&(i===1?skins.currentDung:i===2?skins.currentLinh:skins.current);
+ if(equipped&&equipped!=='original'){
   const move=attack?'attack':g.air||bound?'jump':running||dash?'run':'idle';
   if(i===0){
    const k=guard?2:skins.frame(evo,move,g.cycle,step,stroke);
    painted=skins.ink(ctx,skins.current,evo,k,0,0,evo?84:75,face,alpha);
   }else{
    const k=skins.linFrame(move,phase);
-   painted=skins.linInk(ctx,skins.currentLinh,evo,k,0,0,h,face,alpha);
+   painted=skins.linInk(ctx,equipped,evo,k,0,0,h,face,alpha,Infinity,t);
   }
  }
  if(!painted&&i===1&&evo&&g.run&&!still)painted=hunterRun59(g,h,face,alpha);
