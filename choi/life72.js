@@ -201,10 +201,13 @@
   audio=null;a.abort?.abort();
   if(a.src){
    const {ctx,master}=a.M;
-   a.src.onended=null;
-   try{a.src.stop()}catch{}
-   a.bus.disconnect();
-   master.gain.setTargetAtTime(mute?.0001:G.Q444Score.level(),ctx.currentTime,.1);
+   a.src.onended=()=>a.bus.disconnect();
+   const g=a.bus.gain,now=ctx.currentTime;
+   if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);
+   else{const v=g.value;g.cancelScheduledValues(now);g.setValueAtTime(v,now)}
+   g.linearRampToValueAtTime(0,now+.18);
+   try{a.src.stop(now+.2)}catch{a.bus.disconnect()}
+   master.gain.setTargetAtTime(mute?.0001:G.Q444Score.level(),ctx.currentTime,.32);
   }
   playLabel('Nghe thử');status(a.caption);
  }
@@ -225,7 +228,7 @@
   ldStartMusic(stage);
   const M=G.Q4Music?._M,c=M?.ctx;
   if(!c||!M.comp){status('Thiết bị chưa mở âm thanh. Thử chạm nghe lại nha.');return}
-  const song=tracks[m.track],url=(m.vocal&&song.vocal||song.beat)+'?mix=66';
+  const song=tracks[m.track],url=(m.vocal&&song.vocal||song.beat)+'?mix=783';
   const a=audio={M,abort:new AbortController(),caption:by('l72status')?.textContent||''};
   playLabel('Đang tải…');
   try{
@@ -244,9 +247,10 @@
    cache={url,buf};
    const src=a.src=c.createBufferSource(),bus=a.bus=c.createGain(),t=c.currentTime+.08;
    src.buffer=buf;src.connect(bus);bus.connect(M.comp);
-   bus.gain.value=G.Q444Score.level()*.68;
+   bus.gain.setValueAtTime(0,t);
+   bus.gain.linearRampToValueAtTime(G.Q444Score.level()*.60,t+.65);
    M.master.gain.setTargetAtTime(.0001,c.currentTime,.03);
-   const n=[59,52,57,52,57][m.track],bar=buf.duration/16;
+   const n=[59,52,57,52,57,55,54,52,57][m.track],bar=buf.duration/16;
    for(let j=0;j<16;j++){
     const start=t+bar*j;
     accent(bus,start+bar*.25,j%2?m.b:m.a,n);

@@ -1,69 +1,64 @@
-// QUẬN 444 • QUÁI! lêDUY. 6.3 • Instrumental edits of the artist's supplied recordings.
-// Each cue starts on a downbeat. The next cue enters on the next downbeat.
+// QUẬN 444 · 7.8.3 · Sixteen bars per passage.
 (()=>{
  'use strict';
  const G=globalThis, qm=G.Q4Music;
  if(!qm)return;
  const songs={
-  save:['SAVE MY SOUL! · Beat',152,'e0Ce6s5Ja8M'],
+  save:['SAVE MY SOUL!',152,'e0Ce6s5Ja8M'],
+  tron:['TRỐN KHỎI QUẬN 4',170],
+  ran:['RẮN ĐEN FREESTYLE ft. Dacol',131],
+  sao:['SAO BĂNG XÉ TRỜI!',130],
+  vndna:['VNDNA ft. Akira',164],
   tet:['TẾT ĐẾN RỒI! · Beat',133,'U-ER9RV3aDk'],
   xac:['XÁC THIÊN THẦN',170,'1-m3QYfOj0U'],
   cui:['CÚI XUỐNG!',158,'fByHGWEzV4A'],
   than:['THẦN CHẾT KHÔNG CÓ MIỆNG!',164,'lok-42r0Acw']
  };
- const chapters={vndna:'cui',taivisao:'xac',randen:'than',tet:'tet',saobang:'save',
+ const chapters={vndna:'vndna',taivisao:'xac',randen:'ran',tet:'tet',saobang:'sao',
     savemysoul:'save',xacthienthan:'xac',cuixuong:'cui',thanchet:'than'};
- const districts=['cui','tet','cui','xac'];
- const vocal=new Set(['cui-low','cui-high','xac-low','xac-high','than-low','than-peak']);
- const path=(id,withVocals=false)=>'nhac/444/'+id.replace(/:v$/,'')+(withVocals||id.endsWith(':v')?'-vocal':'')+'.mp3';
- const useVoice=id=>{const k=id.replace(/:v$/,'');return id.endsWith(':v')||vocal.has(k)&&!k.endsWith('-low')};
- const clean=id=>id.replace(/:v$/,'');
- const mixPath=id=>path(id,useVoice(id));
+ const districts=['tron','ran','vndna','sao'];
+ const rotation=[...districts,'cui','xac','than','save'];
+ const path=id=>(id.startsWith('tet-')?'nhac/444/':'nhac/783/')+id+'.mp3';
+ const useVoice=id=>/-[ab]$/.test(id);
  const title=id=>songs[id.split('-')[0]][0];
- function select({scene,hub,zone,theme,battle,awake}){
-  if(Number.isInteger(hub))return (districts[hub]||'save')+'-low';
-  if(scene==='menu'||scene==='hq')return 'save-low';
-  if(scene==='duel')return 'tet-high';
-  if(scene==='story')return 'xac-low';
+ let run=-1;
+ if(typeof Q4!=='undefined')Q4.onEnter.push((spec,i)=>{
+  if(i===0&&typeof ldAccepted!=='undefined'&&ldAccepted&&!spec?.practice)run=(run+1)%rotation.length;
+ });
+ function select({scene,hub,zone}){
+  if(Number.isInteger(hub))return (districts[hub]||'tron')+'-a';
+  if(scene==='menu')return 'save-bed';
+  if(scene==='hq')return 'save-a';
+  if(scene==='duel')return 'vndna-a';
+  if(scene==='story')return 'xac-a';
   const named=scene.startsWith('bai_')?chapters[scene.slice(4)]:null;
-  if(awake||scene==='boss')return (named||'than')+'-peak';
-  const local=({hem:'save',xe:'cui',san:'save',kenh:'xac',cho:'tet',bat:'tet',kho:'cui',
-   ray:'xac',cont:'cui',lanh:'xac',ong:'than',bom:'than',loc:'than',xa:'than'})[theme];
-  const song=named||local||['save','than','tet','xac'][zone]||'save';
-  return song+(battle||scene==='combat'?'-high':'-low');
+  if(named)return named==='tet'?'tet-high':named+'-a';
+  if(G.Q64Meteor?.active&&G.Q64Meteor.state?.phase==='hunt')return 'sao-a';
+  if(typeof active!=='undefined'&&active===5)return 'ran-a';
+  if(scene==='boss')return 'than-a';
+  return rotation[(Math.max(0,run)+(zone||0))%rotation.length]+'-a';
  }
  // Keep one musical timeline when looking at the case file, pausing or talking.
- const modal=new Set(['pause','perk','demTalk','demEnd','demReceipt','encounter5','archive5','rival','shop','dying','archive','help','dialog']);
+ const modal=new Set(['case77','entry69','pause','perk','demTalk','demEnd','demReceipt','encounter5','archive5','rival','shop','dying','archive','help','dialog']);
  const modeNow=()=>typeof mode==='string'?mode:'';
  const hold=()=>modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
- let area=null;
- let audiblePlace=null;
- // Vocals come in on a stable quiet stretch, then give the street back its
- // instrumental. State follows the location, not every enemy activation.
- function colorCue(id,place){
-  const now=qm._M.ctx?.currentTime||0;
-  if(!audiblePlace||audiblePlace.place!==place)
-   audiblePlace={place,since:now};
-  if(!vocal.has(id)||!id.endsWith('-low'))return id;
-  const age=now-audiblePlace.since;
-  return age>=8&&(age-8)%67<22?id+':v':id;
- }
+ const lastVoice={};
  function cue(scene){
-  let zone,theme,hub,awake=false;
-  const h=G.Q444StreetHub;
-  if(h?.active){hub=h.position.zone;area=null}
-  else if(hold()&&(live||desired))return live?.id||desired;
-  else if(['duel5','duelEnd5'].includes(modeNow()))return 'tet-high';
-  try{
-   zone=Q4.zone;theme=Q4.spec?.theme;awake=!!(boss?.awake&&!boss.dead);
-   if(modeNow()==='play'&&typeof ldContract!=='undefined'&&ldContract){
-    // Adjacent rooms of one district share its opening theme.
-    if(!area||area.contract!==ldContract||area.zone!==zone)area={contract:ldContract,zone,theme};
-    theme=area.theme;
-   }
-  }catch{}
-  const id=select({scene,hub,zone,theme,battle:qm._M.inCombat,awake});
-  return colorCue(id,Number.isInteger(hub)?'hub'+hub:modeNow()==='play'?'mission'+(area?.contract?.id||'')+zone:scene);
+  const M=qm._M,h=G.Q444StreetHub;
+  const current=live?.id||(M.hadMedia?M.curId:null);
+  if(hold()&&(current||desired))return current||desired;
+  if(['duel5','duelEnd5'].includes(modeNow()))scene='duel';
+  const initial=select({scene,hub:h?.active?h.position.zone:null,zone:typeof Q4==='undefined'?0:Q4.zone});
+  const k=song(initial);
+  if(!current||song(current)!==k||k==='tet')return initial;
+  // Leave a few bars for street sounds between vocal passages.
+  const bars=live?(live.c.currentTime-live.at)/live.bar:(Date.now()-M.mediaSince)*songs[k][1]/240000;
+  if(useVoice(current)){
+   lastVoice[k]=current;
+   return bars>=13.1?k+'-bed':current;
+  }
+  if(bars<3)return current;
+  return k+(k!=='cui'&&lastVoice[k]===k+'-a'?'-b':'-a');
  }
  const cache=new Map(),loading=new Map(),missed=new Map(),voices=new Set();
  let desired='',live=null,pending='',seq=0,request='',since=0,settled=0,ending=0;
@@ -98,7 +93,7 @@
   if(cache.has(id)){const b=cache.get(id);cache.delete(id);cache.set(id,b);return b}
   if(loading.has(id))return loading.get(id);
   const job=(async()=>{
-   const response=await fetch(mixPath(id)+'?mix=66',{cache:'force-cache'});
+   const response=await fetch(path(id)+'?mix=783',{cache:'force-cache'});
    if(!response.ok)throw new Error('audio '+response.status);
    const bytes=await response.arrayBuffer();
    const decoded=await new Promise((ok,no)=>c.decodeAudioData(bytes,ok,no));
@@ -111,7 +106,7 @@
   try{return await job}finally{loading.delete(id)}
  }
  function stop(fade=.15){
-  ++seq;desired=pending=request='';since=settled=ending=0;area=null;audiblePlace=null;
+  ++seq;desired=pending=request='';since=settled=ending=0;for(const k in lastVoice)delete lastVoice[k];
   for(const v of voices){
    const now=v.c.currentTime,a=v.out.gain;
    if(a.cancelAndHoldAtTime)a.cancelAndHoldAtTime(now);
@@ -125,17 +120,19 @@
   request=pending='';desired=live?.id||'';seq++;
  }
  const song=id=>id.split('-')[0];
- function ramp(gain,start,duration,base,enter,cross){
-  // Equal-power for related stems. Different tempi get a dip in the middle.
+ function ramp(gain,start,duration,base,enter,cross,aligned){
   for(let i=0;i<=32;i++){
-   const f=i/32,angle=(enter?f:1-f)*Math.PI*.5;
-   const x=base*Math.sin(angle)*(1-(cross?.33:.055)*Math.sin(Math.PI*f)**2);
-   if(!i)gain.setValueAtTime(x,start);else gain.linearRampToValueAtTime(x,start+duration*f);
+   const f=enter?i/32:1-i/32;
+   const t=cross?Math.max(0,(f-.22)/.78):f;
+   // Complementary gains prevent a bump when the instrumental is shared.
+   const x=base*(aligned?t*t*(3-2*t):Math.sin(t*Math.PI*.5));
+   if(!i)gain.setValueAtTime(x,start);else gain.linearRampToValueAtTime(x,start+duration*i/32);
   }
  }
  function schedule(c,master,id,buf){
   const now=c.currentTime,old=live,bar=buf.duration/16;
   const cross=!!old&&song(old.id)!==song(id);
+  const aligned=old&&!cross&&!old.id.endsWith("-b")&&!id.endsWith("-b");
   const count=old?Math.ceil((now+.03-old.at)/old.bar):0;
   const at=old?old.at+count*old.bar:now+.03;
   const fade=old?(cross?Math.max(3.4,2*old.bar):old.bar*2):1.65;
@@ -145,21 +142,20 @@
   let filter;
   if(c.createBiquadFilter){
    filter=c.createBiquadFilter();filter.type='lowpass';filter.Q.value=.45;
-   filter.frequency.setValueAtTime(cross?1050:3300,at);
-   filter.frequency.exponentialRampToValueAtTime(clean(id).endsWith('-low')?8700:12700,at+fade);
+   filter.frequency.setValueAtTime(aligned?12700:cross?1050:3300,at);
+   filter.frequency.exponentialRampToValueAtTime(12700,at+fade);
    out.connect(filter);filter.connect(master);
   }else out.connect(master);
-  const part=clean(id);
-  const gain=part.endsWith('-low')?(useVoice(id)?.56:.606):part.endsWith('-high')?.60:.635;
-  const offset=old&&!cross?((count+old.offset)%4):0;
+  const gain=.60;
+  const offset=aligned?(count+old.offset)%16:0;
   const v={id,node,c,out,filter,at,bar,offset,gain};
   node.onended=()=>{voices.delete(v);node.disconnect();out.disconnect();filter?.disconnect()};
-  ramp(out.gain,at,fade,gain,true,cross);
+  ramp(out.gain,at,fade,gain,true,cross,aligned);
   node.start(at,bar*offset);
   if(old){
-   ramp(old.out.gain,at,fade,old.gain,false,cross);
+   ramp(old.out.gain,at,fade,old.gain,false,cross,aligned);
    if(cross&&old.filter){
-    const f=old.filter.frequency;f.setValueAtTime(clean(old.id).endsWith('-low')?8700:12700,at);
+    const f=old.filter.frequency;f.setValueAtTime(12700,at);
     f.exponentialRampToValueAtTime(820,at+fade*.84);
    }
    old.node.stop(at+fade+.035);
@@ -174,9 +170,9 @@
   if(hold()||now<ending){request='';return live.id}
   if(id!==request){request=id;since=now}
   if(id===live.id||now<settled)return live.id;
-  const peak=clean(id).endsWith('-peak'),different=song(id)!==song(live.id);
-  const delay=peak?1.7:different?1.85:id.endsWith('-high')?2.8:2.3;
-  const minimum=peak?0:different?4.5:8;
+  const different=song(id)!==song(live.id);
+  const delay=different?1.6:.18;
+  const minimum=different?4.5:0;
   if(now-since<delay||now-live.at<minimum)return live.id;
   return id;
  }
@@ -200,10 +196,9 @@
   }
   return live?.id||id;
  }
- for(const [id,info] of Object.entries(songs))for(const part of ['low','high','peak']){
+ for(const [id,info] of Object.entries(songs))for(const part of (id==='tet'?['high']:id==='cui'?['bed','a']:['bed','a','b'])){
   const k=id+'-'+part;
-  qm.TRACKS[k]={name:info[0],bpm:info[1],genre:'QUÁI! lêDUY',official:true,file:mixPath(k)};
-  if(vocal.has(k)&&part==='low')qm.TRACKS[k+':v']={...qm.TRACKS[k],file:mixPath(k+':v')};
+  qm.TRACKS[k]={name:info[0],bpm:info[1],genre:'QUÁI! lêDUY',official:true,file:path(k)};
  }
  // Pause uses the existing eyebrow so the active HUD stays clear.
  if(typeof pause==='function'){
@@ -215,7 +210,7 @@
    const item=songs[playing?.split('-')[0]];
    if(mode==='pause'&&tag&&item&&typeof tag.replaceChildren==='function'){
     const a=document.createElement('a');a.textContent='♪ '+item[0]+(useVoice(playing)?' · Vocal':'')+' ↗';
-    a.href='https://www.youtube.com/watch?v='+item[2];a.target='_blank';a.rel='noopener noreferrer';
+    a.href=item[2]?'https://www.youtube.com/watch?v='+item[2]:'https://www.youtube.com/@QUAILEDUY';a.target='_blank';a.rel='noopener noreferrer';
     a.style.cssText='color:inherit;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none';
     a.title='Nghe bản phát hành của QUÁI! lêDUY trên YouTube';
     tag.replaceChildren(a);

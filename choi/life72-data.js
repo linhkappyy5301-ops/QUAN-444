@@ -4,11 +4,15 @@
  'use strict';
  const sounds=['Mưa mái tôn','Sắt chạm sắt','Còi tàu','Rì rầm chợ','Tách màn trập','Sóng radio'];
  const tracks=[
-  {title:'Cúi xuống!',beat:'nhac/444/cui-high.mp3',vocal:'nhac/444/cui-high-vocal.mp3'},
-  {title:'Xác thiên thần',beat:'nhac/444/xac-high.mp3',vocal:'nhac/444/xac-high-vocal.mp3'},
-  {title:'Thần chết không có miệng!',beat:'nhac/444/than-peak.mp3',vocal:'nhac/444/than-peak-vocal.mp3'},
-  {title:'Save My Soul!',beat:'nhac/444/save-low.mp3',vocal:null},
-  {title:'Tết đến rồi!',beat:'nhac/444/tet-high.mp3',vocal:null}
+  {title:'Cúi xuống!',beat:'nhac/783/cui-bed.mp3',vocal:'nhac/783/cui-a.mp3'},
+  {title:'Xác thiên thần',beat:'nhac/783/xac-bed.mp3',vocal:'nhac/783/xac-a.mp3'},
+  {title:'Thần chết không có miệng!',beat:'nhac/783/than-bed.mp3',vocal:'nhac/783/than-a.mp3'},
+  {title:'Save My Soul!',beat:'nhac/783/save-bed.mp3',vocal:'nhac/783/save-a.mp3'},
+  {title:'Tết đến rồi!',beat:'nhac/444/tet-high.mp3',vocal:null},
+  {title:'Trốn khỏi Quận 4',beat:'nhac/783/tron-bed.mp3',vocal:'nhac/783/tron-a.mp3'},
+  {title:'Rắn Đen Freestyle ft. Dacol',beat:'nhac/783/ran-bed.mp3',vocal:'nhac/783/ran-a.mp3'},
+  {title:'VNDNA ft. Akira',beat:'nhac/783/vndna-bed.mp3',vocal:'nhac/783/vndna-a.mp3'},
+  {title:'Sao Băng Xé Trời!',beat:'nhac/783/sao-bed.mp3',vocal:'nhac/783/sao-a.mp3'}
  ];
  const chapters=[
   {title:'Một tuần trước khi Tôn Đản biến mất',
