@@ -447,6 +447,7 @@ function memToast(){if(!G.memEl){G.memEl=document.createElement('div');G.memEl.i
  let html;if(flag('ten')){const m=pick(MEMS);html='<i>…'+ESC(m[1])+'…</i><small>— ký ức của '+ESC(m[0].charAt(0).toLowerCase()+m[0].slice(1))+'</small>'}else html='<i>…'+ESC(pick(FRAG))+'…</i>';
  G.memEl.innerHTML=html;G.memEl.classList.remove('on');void G.memEl.offsetWidth;G.memEl.classList.add('on');clearTimeout(G.memT);G.memT=setTimeout(()=>G.memEl&&G.memEl.classList.remove('on'),3600)}
 if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(()=>{
+ G.pendingMemory=false;G.memEl?.classList.remove('on');
  if(ldContract?.dem){G.radioIn=0;G.wall=[];return}
  if(ldContract!==G.lastC){G.lastC=ldContract;G.radioIn=flag('dem')?4.5:0;G.found=0}
  G.wall=[];if(flag('ten')){const R=Q4.R;for(let k=0;k<3;k++)for(let j=0;j<30;j++){const x=R.x0+50+Math.random()*Math.max(10,R.x1-R.x0-100),y=R.y0+50+Math.random()*Math.max(10,R.y1-R.y0-100);let ok=true;try{ok=clearAt(x,y,26)}catch(e){}if(ok){G.wall.push({x,y,n:pick(NAMES),r:(Math.random()-.5)*.4,x2:Math.random()<.5});break}}}
@@ -454,7 +455,13 @@ if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(()=>{
 const _upd=update;
 update=function(dt){_upd.apply(this,arguments);if(mode!=='play'||ldContract?.dem)return;
  if(!globalThis.Q61&&G.radioIn>0&&(G.radioIn-=dt)<=0){try{ldSpeak('TẦN SỐ 444','Điểm danh 04:44 · Quận 444 còn '+fmt(pop())+' tên.',-1,true)}catch(e){}}
- if(typeof found==='number'){if(!globalThis.Q61?.showing&&found>G.found&&flag('anh')&&Math.random()<.6)memToast();G.found=found}};
+ if(typeof found==='number'){
+  if(found>G.found&&flag('anh')&&Math.random()<.6)G.pendingMemory=true;
+  G.found=found;
+  if(G.pendingMemory&&globalThis.Q61?.canTalk()&&!globalThis.Q61?.showing&&globalThis.Q61.state?.phase==='done'){
+   G.pendingMemory=false;memToast()
+  }
+ }};
 const _hit=hitEnemy;
 hitEnemy=function(e){const was=!!(e&&e.dead);_hit.apply(this,arguments);try{if(e&&!was&&e.dead&&flag('anh')&&Math.random()<.08&&globalThis.Q4J)Q4J.num(e.x,e.y,58,pick(OBJ),'#c9c1b0')}catch(_){}};
 const _dg=drawGround;

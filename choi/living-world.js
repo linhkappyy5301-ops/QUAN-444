@@ -9,7 +9,7 @@ const img=new Map();
 function art(src){if(!img.has(src)){const i=new Image();i.src=src;img.set(src,i)}return img.get(src)}
 
 function enterResidents(s,i){
- cancelAttack();L.npcs=[];L.room++;if(i===0)L.penalty=0;
+ cancelAttack();L.npcs=[];L.seen.clear();L.room++;if(i===0)L.penalty=0;
  if(!practice()&&!s.boss&&!s.z&&actorList.length){
   const existing=buildings.filter(b=>b.kind==='sgnpc'&&b.sgActor?.role!=='explorer'&&b.record==null);
   for(let j=0;j<existing.length;j++){let b=existing[j];b.lw={actor:b.sgActor,homeX:b.x,homeY:b.y,role:j%3?'walk':'vendor',phase:j*.72,panic:0,contact:0,face:1};L.npcs.push(b)}
@@ -24,9 +24,55 @@ function enterResidents(s,i){
  if(ldAccepted&&!practice())Q4.fade=0;
 }
 Q4.onEnter.push(enterResidents);
+// These passers-by already live on the street. Talk to the actual survivor,
+// without creating another body or granting extra shop/record rewards.
+const accounts={
+ 'chu-bay':['Chú chở khách tới đây ba lần. Lần nào mở cốp, cái nón của khách cũng nằm sẵn trong đó.',
+  'Bữa trước chú chở con qua đây mà. Ủa, con chưa từng ngồi xe chú hả?'],
+ 'co-tu':['Đang gói cơm thì mất điện. Đèn sáng lên, cả chục đôi đũa còn cắm trong không khí.',
+  'Cô dọn bàn hết rồi. Con nhìn trong kiếng coi, bàn cuối còn ai ngồi vậy?'],
+ 'be-ti':['Nãy em trốn dưới gầm xe. Có cái bóng cũng chui vô, nó kêu em ngồi xích qua.',
+  'Anh chị nhìn xuống đất đi. Mình đi tới đâu, mấy dấu chân chạy trước tới đó.'],
+ 'ong-sau':['Tụi nó dứt tiếng là đèn đường sáng lại. Riêng cái bóng dưới chân ông thì chưa về.',
+  'Ông cứ tưởng tiếng ai gõ cửa. Cúi xuống mới thấy nó gõ từ trong viên gạch.'],
+ 'ba-ve-chai':['Bà lượm được tấm hình con hẻm này. Lúc nãy trống trơn. Giờ có mặt tụi con rồi.',
+  'Cái lon này bà đạp bẹp mấy lần. Cứ quay lưng là nó tròn lại, còn ấm tay.'],
+ 'anh-dai':['Tôi nghe trong bộ đàm có người đọc đúng tên mình. Lúc đó máy chưa lắp pin.',
+  'Bên kia vừa báo hẻm mình an toàn. Tin nhắn đề ngày mai.']
+};
+// The exact tap target wins over a shop or another actor on the same tile.
+let selected=null;
+function interactAt(target){
+ if(!target||!G.Q61?.canTalk())return false;
+ selected=target;
+ try{return ldTryInteract(true)}finally{selected=null}
+}
+function nearResident(){
+ if(!G.Q61?.canTalk())return null;
+ return u4Nearest(L.npcs.filter(b=>(!selected||selected===b)&&b.kind==='lwNPC'&&!L.seen.has(b)&&!b.lw.gripped64&&
+  dist(player,b)<78&&visible(player,b)));
+}
+const interact=ldTryInteract;
+ldTryInteract=function(force=false){
+ if(!G.Q61?.canTalk())return false;
+ if(interact.apply(this,arguments))return true;
+ if(!force&&specimens.some(s=>!s.got&&dist(player,s)<(ldHas('lens')||ldHas('photo')?130:82)))return false;
+ const b=nearResident();if(!b)return false;
+ const actor=b.lw.actor;
+ if(G.Q61.state?.beat.who===actor.name&&G.Q61.open())return true;
+ const lines=accounts[actor.id];
+ cancelAttack();
+ G.Signal61.resident(actor,lines?.[Q4.idx%lines.length]||'Hết tiếng động rồi. Cảm ơn mấy đứa nghen.',()=>{
+  L.seen.add(b);play();
+ });
+ return true;
+};
 function tickNPC(dt){
  for(const b of L.npcs){const n=b.lw;n.contact=Math.max(0,n.contact-dt);n.panic=Math.max(0,n.panic-dt);
   if(n.gripped64){n.moving=false;continue}
+  if(G.Q61?.canTalk()&&(U4.pathGoal===b||dist(b,player)<78)){
+   n.moving=false;n.panic=0;n.face=(player.x-b.x)*IX+(player.y-b.y)*IY<0?-1:1;continue;
+  }
   const threat=enemies.find(e=>!e.dead&&dist(b,e)<125)|| (boss&&!boss.dead&&dist(b,boss)<175?boss:null);
   if(threat)n.panic=2.8;
   const oldX=b.x,oldY=b.y;
@@ -136,9 +182,14 @@ drawBuilding=function(b,t){if(!b.lw)return db.apply(this,arguments);
  const at=mo&&art(mo.asset),s=mo?.states[state]||mo?.states.idle;
  if(s&&at?.naturalWidth){const f=Math.floor((t+n.phase)*(n.panic?10:Math.min(s.fps,5)))%s.frames,w=mo.frameWidth,hh=mo.frameHeight,z=h/(mo.contentHeight||hh);ctx.drawImage(at,f*w,s.row*hh,w,hh,-mo.anchorPx[0]*z,-mo.anchorPx[1]*z,w*z,hh*z)}
  else{const im=art(a.asset);if(im.naturalWidth){let w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-w/2,-h,w,h)}}
- ctx.restore();if(n.panic)label(b.x,b.y,(h+10)/(IZ*IZOOM),'!','#ffb578',13);else if(b.kind==='sgnpc'&&!G.Q4DEM?.state.seen.has(b)&&dist(b,player)<120)
-  label(b.x,b.y,(h+10)/(IZ*IZOOM),(dist(b,player)<78?(typeof U4!=='undefined'&&U4.touch?'NÓI · ':'E · '):'')+a.name,'#f0d69d',11);
- else if(dist(b,player)<70)label(b.x,b.y,(h+10)/(IZ*IZOOM),n.role==='vendor'?'ĐANG BUÔN BÁN':'NGƯỜI DÂN','#efcf9b',9)
+ ctx.restore();
+ if(!G.Q61?.canTalk()){
+  if(n.panic)label(b.x,b.y,(h+10)/(IZ*IZOOM),'!','#ffb578',13);
+  return;
+ }
+ if((b.kind==='sgnpc'?G.Q4DEM?.state.seen:L.seen).has(b)||dist(b,player)>=120)return;
+ const close=dist(b,player)<78&&visible(player,b);
+ label(b.x,b.y,(h+10)/(IZ*IZOOM),(close?(U4.touch?'NÓI · ':'E · '):'')+a.name,close?'#92f9dc':'#f0d69d',11);
 };
-G.Q444LivingWorld={state:L,enterResidents,projectile,cancelAttack,attackPose};
+G.Q444LivingWorld={state:L,get selected(){return selected},interactAt,nearResident,enterResidents,projectile,cancelAttack,attackPose};
 })();

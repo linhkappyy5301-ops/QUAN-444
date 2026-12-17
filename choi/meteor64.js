@@ -149,7 +149,7 @@
   if(r.room&&r.room!==Q4.spec)leave();
   if(r.phase==='waiting'){
    r.delay-=dt;
-   if(r.delay<=0&&eligible()&&areaTime>=2&&!Q4.clear&&!G.Q64Infection?.state?.seeded
+   if(r.delay<=0&&G.Q61?.fighting()&&eligible()&&areaTime>=2&&!Q4.clear&&!G.Q64Infection?.state?.seeded
      &&!U4.expanded&&!enemies.some(e=>!e.dead&&dist(e,player)<76)){
     if(!begin())r.delay=.65;
    }
@@ -216,52 +216,19 @@
    ctx.restore();
   }
  }
- // One half of the black-glass mask, reflected about the vertical spine.
- const mask=[
-  'i','ig','iw','iwg','iwgo','igvi','iova..i','igviaig',
-  'iwgvigw','wwggowgvi','gggvogvioi','ovvvvvviooi','vvvavvviii',
-  'aaaaaaaavi','iiiiiiiivi','wwwwwwigvi','wvvwwigvi','wwwigovi',
-  'wwigovvi','iiovvvi','aavvgi','vivgi','vigoi','wgoi','wgi','goi','gi','i'
- ];
+ // The roaming meteor shares its eye with the song boss.
  function visitor(x,y,e,t){
-  const mad=e.hp<=e.max/2,blink=e.hit>.05,frost=e.frozen>0;
-  const accent=frost?ice:mad?hot:gold;
-  const color={i:ink,g:accent,w:blink?'#fff':white,o:frost?'#4a9bc1':'#dc503d',v:blink?'#fc9671':'#483168',a:mad?'#ef527a':'#509fcf'};
-  const pulse=G.Q4J.state.reduce?0:Math.sin(t*3.1),stretch=2.6;
+  const mad=e.hp<=e.max/2,accent=e.frozen>0?ice:mad?hot:gold;
+  const pulse=G.Q4J.state.reduce?0:Math.sin(t*3.1),cy=y-56+pulse*4;
   ellipse(x,y,32,13,'#d7965149',1,'#140c1ecc');
   ellipse(x,y,21,8,accent,1.5);
-  const cy=y-53+pulse*4;
-  light(x,cy,84,accent+'60');
-  ctx.save();ctx.translate(Math.round(x),Math.round(cy));
-  ctx.scale(stretch,stretch);
-  // Floating diamond shards, an aperture that opens when the hunt turns.
-  function shard(px,py,n,slant){
-   for(let j=-n;j<=n;j++){
-    const half=Math.floor((n-Math.abs(j))*.38),u=px+Math.round(j*slant);
-    box(u-half-1,py+j,half*2+3,1,ink);
-    if(Math.abs(j)<n){
-     box(u-half,py+j,half*2+1,1,color.o);
-     box(u-half,py+j,half+1,1,j<0?white:accent);
-    }
-   }
-  }
-  for(const s of [-1,1]){
-   ctx.save();ctx.scale(s,1);
-   const spread=mad?3:0;
-   shard(14+spread,-3+pulse*2,10,-.55);
-   shard(19+spread,2-pulse,7,-.88);
-   shard(12+spread,9+pulse,6,.34);
-   shard(6,13-pulse,5,.14);
-   for(let i=0;i<mask.length;i++){
-    const row=mask[i];
-    for(let j=0;j<row.length;j++)if(color[row[j]])box(j,i-15,1,1,color[row[j]]);
-   }
-   ctx.restore();
-  }
-  const pupil=e.awake?mad?hot:ice:gold;
-  box(-2,0,4,4,ink);box(-1,-1,2,5,pupil);box(-1,0,1,2,white);
-  if(e.marked>0){box(-3,-18,6,1,ice);box(-2,-17,4,1,ice)}
+  light(x,cy,mad?91:72,accent+'60');
+  ctx.save();
+  if(e.hit>.05)ctx.filter='brightness(1.8)';
+  else if(e.frozen>0)ctx.filter='hue-rotate(170deg)';
+  G.Q67Art.paint('meteor',x,cy+46,96,player.x<x?-1:1,1,pulse*.05);
   ctx.restore();
+  if(e.marked>0)ellipse(x,cy-2,54,46,ice,1.5);
   for(let i=0;i<6;i++){
    const a=i*TAU/6+t*.83;
    gleam(x+Math.cos(a)*55,cy+Math.sin(a)*31+Math.cos(a)*13,3+i%3,accent);
@@ -271,13 +238,11 @@
   const dir=x>VW*.5?1:-1,dx=dir*Math.min(VW*.52,360),dy=y+36;
   const p=f*(.6+.4*f),a=x-dx*(1-p),b=y-dy*(1-p);
   ellipse(x,y,39,23,gold,2,'#ff942b34');ellipse(x,y,39*(1-f),23*(1-f),white,1);
-  for(let i=54;i>=0;i--){
-   const t=i/55,u=a-dx*t*.58,v=b-dy*t*.58,w=(1-t)*12;
-   box(u-w,v-w,2*w+2,2*w+2,'#ff57342a');
-   box(u-w*.62,v-w*.62,w*1.24+1,w*1.24+1,i>21?'#e2583fa8':gold);
-   box(u-w*.24,v-w*.24,w*.48+1,w*.48+1,white);
-   if(i%4===0)gleam(u+Math.sin(i*37)*30,v+(i%7)*4,3+i%5,i%3?gold:ice);
-  }
+  const tail=ctx.createLinearGradient(a,b,a-dx*.54,b-dy*.54);
+  tail.addColorStop(0,'#fff7c9');tail.addColorStop(.22,'#ffac3eda');tail.addColorStop(1,'#ff4a1400');
+  ctx.fillStyle=tail;ctx.beginPath();ctx.moveTo(a-16*dir,b+9);ctx.lineTo(a-dx*.57,b-dy*.57);
+  ctx.lineTo(a+16*dir,b-9);ctx.closePath();ctx.fill();
+  G.Q67Art.paint('meteor',a,b+16+12*f,32+24*f,dir,1,1-f);
   light(a,b,75,'#ffb533b0');gleam(a,b,29,white);
  }
  function impact(x,y,t){
@@ -323,7 +288,7 @@
   const small=U4.touch&&!portrait&&VH<460;
   const size=portrait?18:small?14:16;
   ctx.save();
-  ctx.font='bold '+size+(intro||r.phase==='fall'?'px Hem444, Arial, sans-serif':'px Arial, sans-serif');
+  ctx.font='bold '+size+'px QUI, Arial, sans-serif';
   ctx.textBaseline='middle';ctx.textAlign='center';
   const limit=small?310:Math.min(390,VW-26),w=fighting?(portrait?260:227):Math.min(limit,Math.ceil(ctx.measureText(title).width)+(intro?92:46));
   const x=Math.round(cx-w/2),h=size+17;
@@ -336,13 +301,19 @@
    ctx.save();ctx.translate(x+16,y-2);ctx.rotate(Math.atan2(my-py,mx-px));
    ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,7);ctx.lineTo(-3,0);ctx.lineTo(-6,-7);
    ctx.closePath();ctx.fillStyle=accent;ctx.fill();ctx.restore();
-  }else gleam(x+16,y-2,8,accent);
-  ctx.fillStyle=white;ctx.fillText(title,cx+(r.active&&r.phase==='hunt'?-16:6),y-2,w-(r.phase==='hunt'?87:38));
+  }else{
+   // The same eight segments as its health display. The ring tracks time.
+   const ox=x+17,oy=y-2;
+   ctx.lineWidth=2;ctx.strokeStyle='#59444b';ctx.beginPath();ctx.arc(ox,oy,10,0,TAU);ctx.stroke();
+   ctx.strokeStyle=accent;ctx.beginPath();ctx.arc(ox,oy,10,-TAU/4,TAU*(clamp(r.remaining/LIMIT,0,1)-.25));ctx.stroke();
+   gleam(ox,oy,5,accent);
+  }
+  ctx.fillStyle=white;ctx.fillText(title,cx+(r.active&&r.phase==='hunt'?-10:11),y-2,w-(r.phase==='hunt'?87:38));
   if(r.phase==='hunt'){
    ctx.textAlign='right';ctx.fillStyle=accent;
    ctx.fillText(Math.ceil(r.remaining)+'s',x+w-11,y-2);
    box(x+7,y+h/2-6,w-14,4,'#4e3647');
-   box(x+7,y+h/2-6,(w-14)*e.hp/e.max,4,e.frozen?ice:accent);
+   box(x+7,y+h/2-6,(w-14)*clamp(e.hp/e.max,0,1),4,e.frozen?ice:accent);
    for(let i=1;i<8;i++)box(x+7+(w-14)*i/8,y+h/2-6,1,4,ink);
   }
   ctx.restore();

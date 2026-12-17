@@ -43,7 +43,6 @@
  sheet.innerHTML='<form method="dialog"><header>QUẬN 444　/　GIAO DIỆN</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+
    options.map(([key,name,description])=>'<label><span><b>'+name+'</b><small>'+description+'</small></span><input type="checkbox" role="switch" id="toggle-'+key+'"></label>').join('')+
    '<label for="scoreVolume63" class="musicLevel63"><span><b>Nhạc nền</b> <output for="scoreVolume63" id="scoreValue63">60%</output></span><input type="range" min="0" max="100" step="5" value="60" id="scoreVolume63"></label>'+
-   '<label><span><b>Giọng nhân vật</b><small>Tiếng hô khi dùng chiêu và biến hình.</small></span><input type="checkbox" checked role="switch" id="castVoice65"></label>'+
    '<button>XONG</button></form>';
  document.body.append(sheet);
  function apply() {
@@ -62,7 +61,7 @@
  function selectFeedback(){
    panel.querySelectorAll('.heroCard').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('chosen'))));
  }
- // Only reference the current save. Spoken lines are optional flavour, never quest triggers.
+ // Only reference the current save. Camp lines are optional flavour, never quest triggers.
  let lastTrip=null;
  function campLines(){
    const n=Number(LD.completed)||0, shots=LD.discovered.length;

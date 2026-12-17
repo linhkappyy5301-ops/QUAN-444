@@ -1,0 +1,9 @@
+'use strict';
+
+// From the project root, run "node tests/choi67/run.cjs" with Node.js 18+.
+// Each suite also runs independently and creates a fresh game context.
+require('./play67.cjs');
+require('./routes67.cjs');
+require('./after-combat67.cjs');
+require('./signal-route67.cjs');
+require('./audio67.cjs');

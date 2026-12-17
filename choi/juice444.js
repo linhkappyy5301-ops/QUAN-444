@@ -70,7 +70,7 @@ function onKill(e,own,crit){
  burst(e.x,e.y,'#ffe0a8',10);ring(e.x,e.y,'#ffd9a0',46,.3);
  sfx([[200+Math.min(8,J.combo)*45,.09,'square',.03],[90,.16,'triangle',.05]]);noiseHit(.06,700,.09);
  J.kick=Math.max(J.kick,.12);J.stop=Math.max(J.stop,own?.07:.03);
- if(roomAlive()===0){J.slow=.55;J.slowK=.28;J.stamp={t:0,txt:'ẢI SẠCH',sub:J.roomHits===0?'KHÔNG TRẦY XƯỚC · +500':''};if(J.roomHits===0){J.score+=500;J.clean++}if(J.roomT<35){J.score+=300;J.fast++}}
+ if(roomAlive()===0&&(!boss||boss.dead)&&!globalThis.Q64Meteor?.active){J.slow=.55;J.slowK=.28;J.stamp={t:0,txt:q4StageClear()?'ẢI SẠCH':'HẾT ĐỊCH',sub:J.roomHits===0?'KHÔNG TRẦY XƯỚC · +500':''};if(J.roomHits===0){J.score+=500;J.clean++}if(J.roomT<35){J.score+=300;J.fast++}}
 }
 const _hitEnemy=hitEnemy;
 hitEnemy=function(e,n,own=true){
@@ -115,7 +115,7 @@ function resetRun(){
 if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
  // Retry reuses the same contract object; stage zero always starts a fresh run.
  if(i===0||ldContract!==J.lastContract){resetRun();J.lastContract=ldContract}
- J.rooms++;J.roomHits=0;J.roomT=0;J.decals=[];J.nums=[];J.focus=null;J.focusT=0;
+ J.rooms++;J.stamp=null;J.kick=0;J.roomHits=0;J.roomT=0;J.decals=[];J.nums=[];J.focus=null;J.focusT=0;
 });
 function grade(){const rooms=Math.max(1,J.rooms),per=J.score/rooms+(found*120+archive.length*200)/rooms-J.hits*90/rooms;
  return per>=2400?'S':per>=1650?'A':per>=1000?'B':per>=550?'C':'D'}
@@ -164,7 +164,7 @@ const _update=update;
 update=function(dt){
  if(mode==='play'&&player){
   if(J.stop>0){J.stop-=dt;dt*=.06}else if(J.slow>0){J.slow-=dt;dt*=J.slowK}
-  J.clock+=dt;J.roomT+=dt;J.kick=Math.max(0,J.kick-dt*1.6);if(J.comboT>0&&(J.comboT-=dt)<=0)J.combo=0;if(J.pickT>0)J.pickT-=dt;
+  J.clock+=dt;J.roomT+=dt;if(J.stamp)J.stamp.t+=dt;J.kick=Math.max(0,J.kick-dt*1.6);if(J.comboT>0&&(J.comboT-=dt)<=0)J.combo=0;if(J.pickT>0)J.pickT-=dt;
   magnet(dt);hintTick(dt);
   if(J.focusT>0)J.focusT=Math.max(0,J.focusT-dt);if(!J.focusT||J.focus?.dead){J.focus=null;J.focusT=0}
   const c=party[active];if(c&&c.hp>0&&c.hp<c.maxhp*.3){J.beatT-=dt;if(J.beatT<=0){J.beatT=.85;sfx([[52,.14,'sine',.07]]);setTimeout(()=>sfx([[48,.12,'sine',.05]]),170)}}
@@ -178,8 +178,8 @@ drawGround=function(t){_drawGround(t);if(mode!=='play'&&mode!=='dying')return;fo
 const _draw=draw;
 draw=function(t){
  const shake0=typeof shake!=='undefined'?shake:0,sh=Math.max(J.kick*.8,shake0);let m=0;
- if((mode==='play'||mode==='dying')&&sh>0&&!J.reduce)m=Math.min(10,sh*34);
- if(m){ctx.save();ctx.translate((rnd()-.5)*m,(rnd()-.5)*m)}
+ if((mode==='play'||mode==='dying')&&sh>0&&!J.reduce)m=Math.min(3.6,sh*14);
+ if(m){ctx.save();ctx.translate(m*Math.sin(J.clock*77),m*.68*Math.cos(J.clock*61))}
  _draw(t);
  if(mode==='play'){globalThis.Q59FX?.paint();drawReadability()}
  if(mode==='play'||mode==='dying')drawFX(t);
@@ -219,7 +219,7 @@ function drawFX(t){
  // NHỊP (combo) bên phải
  if(J.combo>=2){const k=clamp(J.comboT/2.8,0,1),x=VW-92,y=VH*.42;ctx.font='30px Hem444, QPunk, sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#0b0a10';ctx.strokeText('×'+J.combo,x,y);ctx.fillStyle=J.combo>=8?'#ff6a5a':J.combo>=5?'#ffd36a':'#e9f3c8';ctx.fillText('×'+J.combo,x,y);ctx.font='800 11px QPunk, sans-serif';ctx.fillStyle='#d9c6a2';ctx.fillText('NHỊP',x,y-30);ctx.fillStyle='#1a1418';ctx.fillRect(x-36,y+8,72,4);ctx.fillStyle='#ffd36a';ctx.fillRect(x-36,y+8,72*k,4)}
  // dấu ẢI SẠCH
- if(J.stamp){const s=J.stamp;s.t+=1/60;const k=s.t;if(k>2.2)J.stamp=null;else{const a=k<.15?k/.15:k>1.7?(2.2-k)/.5:1,sc=k<.15?1.6-k*4:1;ctx.save();ctx.globalAlpha=clamp(a,0,1);ctx.translate(VW/2,VH*.32);ctx.scale(sc,sc);ctx.rotate(-.04);ctx.font='40px Hem444, QPunk, sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#0b0a10';ctx.strokeText(s.txt,0,0,VW*.89/sc);ctx.fillStyle='#ffefcf';ctx.fillText(s.txt,0,0,VW*.89/sc);if(s.sub){ctx.font='800 14px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeText(s.sub,0,24);ctx.fillStyle='#ffd36a';ctx.fillText(s.sub,0,24)}ctx.restore()}}
+ if(J.stamp){const s=J.stamp;const k=s.t;if(k>2.2)J.stamp=null;else{const a=k<.15?k/.15:k>1.7?(2.2-k)/.5:1,sc=!J.reduce&&k<.15?1.26-k*1.72:1;ctx.save();ctx.globalAlpha=clamp(a,0,1);ctx.translate(VW/2,VH*.32);ctx.scale(sc,sc);ctx.rotate(-.04);ctx.font='40px Hem444, QPunk, sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#0b0a10';ctx.strokeText(s.txt,0,0,VW*.89/sc);ctx.fillStyle='#ffefcf';ctx.fillText(s.txt,0,0,VW*.89/sc);if(s.sub){ctx.font='800 14px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeText(s.sub,0,24);ctx.fillStyle='#ffd36a';ctx.fillText(s.sub,0,24)}ctx.restore()}}
  ctx.restore();
  // máu thấp: viền đỏ đập theo nhịp tim
  const c=party[active];if(c&&c.hp>0&&c.hp<c.maxhp*.3){const p=.5+.5*Math.sin(t*7.2),g=ctx.createRadialGradient(VW/2,VH/2,VH*.3,VW/2,VH/2,VW*.62);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(160,10,30,'+(.25+.2*p)+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}

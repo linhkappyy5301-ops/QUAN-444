@@ -15,7 +15,7 @@
 
  main.type='button';
  main.title='Nhận ngay hợp đồng hạng F. Kết quả được lưu vào hồ sơ.';
- main.innerHTML='<i class="quickPlay60" aria-hidden="true"></i>CHƠI NGAY<small>Hạng F · Có lưu</small>';
+ main.innerHTML='<i class="quickPlay60" aria-hidden="true"></i>CHƠI NGAY<small>F · 3 ải · Có lưu</small>';
  const go=document.createElement('button');
  go.type='button';go.id='guideGo60';go.hidden=true;
  go.title='Đi tới mục tiêu đang ghim';

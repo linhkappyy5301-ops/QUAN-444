@@ -55,7 +55,7 @@
   const e=q4Reinforce(q4Enemy(type,x,y,enemies.length),q4Challenge());
   if(parent){
    e.generation64=parent.generation64+1;
-   e.look64=b.lw.role==='vendor'?1:2;
+   e.look64=b.lw.role==='vendor'?1:2+(state.converted%2);
    e.max=e.hp=Math.max(1,Math.round(e.hp*.70));
    e.lwTotal=e.lwSpawn=.58;e.stun=.74;e.dir=b.lw.face||1;
   }
@@ -149,68 +149,7 @@
   }
   return true;
  };
- // A battered delivery helmet, a straw nón lá and a torn rain hood. Draw
- // jointed limbs on a 2 px grid so the leading foot plants with each lurch.
- const ink='#141427',skin='#83ca93',shade='#3a766e',glint='#d3ffa6';
- const cloth=[['#ba393a','#fc6842','#ffb469'],['#74365f','#c75986','#ffd294'],['#205782','#348fbe','#7aeddd']];
- function pixel(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
- function head(look,jaw){
-  const r=pixel;
-  r(-5,-1,11,9,ink);r(-3,8,8,2+jaw,ink);
-  r(-4,1,9,5,shade);r(-2,1,7,6,skin);r(5,4,2,2,ink);r(5,4,1,1,glint);
-  r(-5,4,2,2,skin);r(-4,4,1,1,shade);r(-1,6,2,1,shade);
-  r(-2,2,4,3,ink);r(3,2,3,3,ink);
-  r(-1,3,2,1,'#ebff64');r(4,3,1,1,'#ffff9f');r(-1,4,1,1,'#f8a451');
-  r(0,6,6,3+jaw,ink);r(1,6,2,1,'#fffec9');r(4,6,1,1,'#fffec9');
-  r(1,7+jaw,3,1,'#dd4e64');r(-1,8+jaw,6,1,skin);r(1,9+jaw,2,1,shade);
-  if(look===1){
-   for(let j=0;j<5;j++){
-    const w=1+j*2;
-    r(-w-1,j-5,2*w+3,2,ink);r(-w,j-5,w*2+1,1,'#d48d46');r(-w,j-5,w+1,1,'#ffe092');
-   }
-   r(-10,0,20,1,'#8c4a38');r(-9,-1,17,1,'#fff1aa');r(-6,1,2,5,'#cc5067');
-  }else if(look===2){
-   r(-5,-3,9,4,ink);r(-6,-1,3,6,ink);r(-4,-2,7,3,'#247ba2');
-   r(-5,-1,2,5,'#328eb3');r(-3,-2,5,1,'#9ff8ec');r(1,-1,4,1,'#56c8cd');
-   r(-3,1,3,1,ink);r(0,0,2,3,ink);r(4,-1,2,2,ink);
-  }else{
-   r(-5,-3,10,4,ink);r(-3,-4,6,1,ink);r(-6,-1,3,5,ink);
-   r(-4,-2,8,3,'#f67332');r(-3,-3,6,1,'#fba14c');r(-5,-1,2,4,'#b53d30');
-   r(-2,-2,2,3,'#fff19a');r(-3,-2,1,1,'#fff3bf');
-   r(-2,0,10,2,ink);r(-1,0,8,1,'#ffae49');r(-5,1,2,2,'#ffe073');
-  }
- }
- function figure(e,born,k){
-  const r=pixel,look=e.look64,[dark,mid,bright]=cloth[look];
-  const walk=Math.sin(e.step*.093),drift=Math.sin(e.clock*3.2+e.phase);
-  const swing=Math.round(walk*4),lash=e.lash64>.08?1:0;
-  const lean=Math.round(2*k)+lash*3-(e.hit>0?2:0);
-  const bob=Math.round(1.2*Math.abs(walk)+drift*.6+6*(1-born)+1.6*k);
-  for(const side of [1,-1]){
-   const toe=side*(2+swing),knee=Math.round(toe*.52)+1,up=side*walk>0?1:0;
-   r(knee-2,-13+bob,5,8,ink);r(knee-1,-12+bob,3,6,side===1?'#273142':'#474361');
-   r(toe-2,-7,5,6,ink);r(toe-1,-7,3,5,side===1?'#223347':'#454765');
-   r(toe,-6,2,1,shade);r(toe-2,-3-up,7,3,ink);r(toe-1,-3-up,4,1,'#816775');
-   r(toe-1,-1-up,5,1,side===1?'#546877':'#c6b6a0');
-  }
-  ctx.save();ctx.translate(lean,-21+bob);
-  const reach=Math.round(3*k)+2*lash;
-  // The far arm is partly hidden by the hunched shoulder.
-  r(1,1,10+reach,4,ink);r(3,2,8+reach,2,shade);r(8+reach,0,3,2,shade);
-  r(-6,-1,10,11,ink);r(-5,-2,8,2,ink);r(-6,7,2,5,ink);
-  r(-5,0,8,9,dark);r(-4,-1,6,2,mid);r(-1,1,4,6,mid);
-  r(-4,0,6,1,bright);r(-5,6,2,4,mid);r(-5,8,5,1,bright);
-  r(0,7,2,2,ink);r(2,8,1,2,bright);r(-1,0,3,3,shade);
-  r(-2,1,1,3,bright);r(-1,4,2,1,bright);
-  ctx.save();ctx.translate(3+lash,-8+Math.round(drift*.55));head(look,k>.4||lash?1:0);ctx.restore();
-  const elbow=4+Math.round(walk)-Math.round(k*4),hand=7+reach;
-  r(-6,1,5,elbow+4,ink);r(-5,2,3,elbow+2,mid);r(-5,2,2,1,bright);
-  r(-5,elbow,hand+6,4,ink);r(-4,elbow+1,hand+3,2,shade);
-  r(-3,elbow+1,hand+2,1,skin);r(-4,elbow,3,1,bright);
-  r(hand-1,elbow-2,5,5,ink);r(hand,elbow-1,3,3,skin);
-  r(hand+2,elbow-1,3,1,glint);r(hand+3,elbow+1,2,1,skin);r(hand+3,elbow+3,1,1,skin);
-  ctx.restore();
- }
+ const ink='#141427';
  const paint=mob25;
  mob25=function(e,t){
   if(!e.infected64)return paint.apply(this,arguments);
@@ -230,10 +169,13 @@
    }
   }
   light(q[0],q[1]-44,36,warn?'#fa793854':'#a6ff6939');
-  ctx.save();ctx.translate(Math.round(q[0]),Math.round(q[1]));ctx.scale(e.dir*2,2);
-  ctx.globalAlpha=.45+born*.55;
+  const walk=G.Q4J?.state.reduce?0:Math.sin(e.step*.093);
+  const reach=k*3+(e.lash64>.08?7:0);
+  ctx.save();
   if(e.hit>0)ctx.filter='brightness(1.85)';
-  figure(e,born,k);ctx.restore();
+  G.Q67Art.paint('z'+e.look64,q[0]+e.dir*reach,q[1]-Math.abs(walk)*2,h,e.dir,
+    (.45+born*.55)*Q59Size.alpha(e,q,h),walk*.038+k*.09-(e.hit>0?.12:0));
+  ctx.restore();
   if(e.frozen>0)light(q[0],q[1]-29,38,'#95eaff95');
   Q59Size.bar(e,q,h);
   if(warn||e.marked>0||dist(e,player)<320){

@@ -1,0 +1,43 @@
+// District hazards share the native hit geometry, slow motion and warning renderer.
+// A dropped frame never skips the windup. No extra rolls against the gameplay RNG.
+(()=>{
+ 'use strict';
+ const G=globalThis,book=G.Q4B;
+ let wait=0,round=0;
+ const names={chase:'Vệt săn',flood:'Triều ngược',cross:'Cắt chéo',signal:'Nhiễu sóng',embers:'Tàn lửa'};
+ function cast(id,e,rank){
+  const {x,y}=player,a=Math.atan2(y-e.y,x-e.x);
+  const wind=1.32-rank*.045,dmg=9+rank;
+  function strike(def){
+   book.strike({room67:true,source:e,x,y,t:wind,dmg,col:'#ff915e',...def});
+  }
+  // Stop tracking at the start of the warning. Each pattern leaves an escape.
+  const line=(angle,width,delay)=>strike({shape:'line',x:x-Math.cos(angle)*165,y:y-Math.sin(angle)*165,a:angle,w:width,L:330,delay});
+  switch(id){
+   case 'chase':line(a,52,0);break;
+   case 'cross':line(a+.7,32,0);line(a-.7,32,.22);break;
+   case 'flood':strike({shape:'ring',x:e.x,y:e.y,rr:28,w:13,vr:124,dur:1.65,col:'#67e4f0'});break;
+   case 'signal':strike({shape:'fan',x:e.x,y:e.y,a,r:245,span:1.07,col:'#ff718d',los:true});break;
+   case 'embers':
+    for(const j of [0,1,-1])strike({x:x-j*78*Math.sin(a),y:y+j*78*Math.cos(a),delay:Math.abs(j)*.24,r:43,col:'#ff9557',pop:true});
+    break;
+  }
+ }
+ Q4.onEnter.push(s=>{round=0;wait=s.i===0?4.2:3.15});
+ const base=update;
+ update=function(dt){
+  const s=Q4.spec;
+  const ans=base.apply(this,arguments);
+  if(mode!=='play'||!ldAccepted||ldRewarded||!s?.pattern||s!==Q4.spec||s.boss||s.practice||
+    G.Q59Tap?.active||G.Q444StreetHub?.active||G.Q64Meteor?.active||document.hidden||!G.Q61.fighting())return ans;
+  if((wait-=dt)>0||player.inv>.5||book.fx.some(f=>!f.done&&f.dmg))return ans;
+  const leader=enemies.filter(e=>!e.dead&&!e.lwSpawn&&!e.stun&&!e.frozen&&dist(e,player)<315&&visible(e,player))
+    .sort((a,b)=>dist(a,player)-dist(b,player))[0];
+  if(!leader)return ans;
+  const r=LD_RANKS.indexOf(ldContract.rank);
+  cast(s.pattern,leader,r);
+  round++;wait=(s.song!=null?8.4:6.6)-r*.27-s.i*.25;
+  return ans;
+ };
+ G.Q67Threat={get active(){return book.fx.some(f=>f.room67&&!f.done)},get count(){return round},names};
+})();

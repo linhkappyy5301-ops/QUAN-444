@@ -8,13 +8,13 @@
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
   ['Giao chiến',['J','Giữ để đánh'],['U · I','Ra chiêu (hoặc R · V)'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
-  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['F · Z / C','Nói chuyện · chọn lời đáp'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · mở chuyện, chọn lời đáp'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  const phone=[
   ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
   ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
   ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Dùng kỹ năng'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
-  ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Lời gọi','Chạm một trong hai câu'],['Cổng mở','Đi vào để nhận thưởng']]
+  ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Sau trận','Chạm Trò chuyện để nghe kể'],['Cổng mở','Đi vào để nhận thưởng']]
  ];
  let tab=0;
  help.innerHTML='<div class="h60cover"><img alt="" src="assets/human-idle.png"><h2>Điều khiển</h2></div><nav aria-label="Nhóm điều khiển"></nav><section></section><button type="button" class="close60">Xong</button>';
@@ -68,6 +68,9 @@
   const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
   for(const b of controls)put(exact[b.id],b);
   let back=map.get('Escape');
+  if(mode==='encounter5'&&root.querySelector('.benefit61')){
+   put('z',get('db0'));put('c',get('db1'));
+  }
   const db=controls.filter(b=>/^db\d+$/.test(b.id));
   if(!back){
    if(mode==='pause'&&!root.open)back=get('db0');

@@ -60,10 +60,10 @@ drawBuilding=function(b,t){
   if(typeof q4Fade==='function'&&q4Fade(b))ctx.globalAlpha=.42;ctx.drawImage(im,Math.round(q[0]-W/2),Math.round(q[1]-H),Math.round(W),Math.round(H));ctx.restore();return}
  if(b.kind==='sgnpc'){const a=b.sgActor,x=b.x+b.w/2,y=b.y+b.d,q=pr(x,y,0);if(q[0]<-120||q[0]>VW+120||q[1]<-200||q[1]>VH+200)return;
   shadow3(x,y,11);const face=player&&player.x>x?-1:1;actor(a,q[0],q[1],(a.renderHeight||68)*IZOOM,face,'idle',t+(b.seed||0)*.37,1);
-  if(player&&Math.hypot(player.x-x,player.y-y)<150)label(x,y,(a.renderHeight||68)+14,a.name,a.role==='explorer'?'#ffb38f':'#e8c697',10);return}
+  if(player&&G.Q61?.canTalk()&&Math.hypot(player.x-x,player.y-y)<150)label(x,y,(a.renderHeight||68)+14,a.name,a.role==='explorer'?'#ffb38f':'#e8c697',10);return}
  return _db.apply(this,arguments)};
 // Vẽ 1 khung từ atlas motion (4 cột × 5 hàng, khung 192×192, chân ở [96,188]); thiếu atlas thì dùng ảnh tĩnh.
-function actor(a,x,y,h,face,state,t,alpha){const mo=a.motion,at=mo&&img(mo.asset);ctx.save();ctx.globalAlpha*=alpha;ctx.translate(Math.round(x),Math.round(y));ctx.scale(face,1);
+function actor(a,x,y,h,face,state,t,alpha){const mo=a.motion,at=mo&&img(mo.asset);ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalAlpha*=alpha;ctx.translate(Math.round(x),Math.round(y));ctx.scale(face,1);
  if(at){const st=mo.states[state]||mo.states.idle,k=st.loop===false?Math.min(st.frames-1,Math.floor(t*st.fps)):Math.floor(t*st.fps)%st.frames,fw=mo.frameWidth,fh=mo.frameHeight,s=h/(mo.contentHeight||fh);
   ctx.drawImage(at,k*fw,st.row*fh,fw,fh,-mo.anchorPx[0]*s,-mo.anchorPx[1]*s,fw*s,fh*s)}
  else{const im=img(a.asset);if(im){const w=h*im.naturalWidth/im.naturalHeight;ctx.drawImage(im,-w/2,-h,w,h)}}

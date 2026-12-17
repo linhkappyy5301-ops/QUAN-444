@@ -106,7 +106,7 @@ function card60(c,i){
  const n=ldNPC(c.npc);
  return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+
   '<span class="shot60">'+badge60(c)+'<span class="place60">'+zone60(c)+'</span></span>'+
-  '<span class="info60"><span class="by60">'+c.cat+' · '+n.name+'</span><strong class="name60">'+c.title+'</strong>'+
+  '<span class="info60"><span class="by60">'+q4StageCount(c)+' ải · '+c.cat+' · '+n.name+'</span><strong class="name60">'+c.title+'</strong>'+
   objectives60(c,true)+'<span class="ldRewards"><span>'+c.coins+' XU　+'+c.xp+' XP</span><span class="open60">Xem <i aria-hidden="true">›</i></span></span></span></button>';
 }
 let lastFilter60=null,lastBoard60=null;
@@ -144,7 +144,7 @@ ldBrief=function(c){
  ldAccepted=false;ldContract=c;
  const n=ldNPC(c.npc),tr=ldTrust(c.npc),line=tr>=3?n.trustLine:n.line,mod=MOD[c.mod];
  const hero='<div class="briefHero scene60 rank'+c.rank+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+badge60(c)+
-   '<div><b>'+c.cat+' · '+lab(c)+'</b><small>'+zone60(c)+' · '+c.condition+'</small></div></div>';
+   '<div><b>'+q4StageCount(c)+' ẢI · '+c.cat+' · '+lab(c)+'</b><small>'+zone60(c)+' · '+c.condition+'</small></div></div>';
  const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">Về cổng thoát <b>'+c.coins+' XU　+'+c.xp+' XP</b></div></div>';
  const report='<div class="radio60">'+(c.evt!=='none'&&EVT[c.evt]?'<span>'+EVT[c.evt]+'</span>':'')+
    (mod?'<span><b>'+mod.name+'</b> · '+mod.desc+'</span>':'')+'</div>';

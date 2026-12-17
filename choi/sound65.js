@@ -3,23 +3,13 @@
  'use strict';
  const G=globalThis,D=document,M=G.Q4Music?._M;
  if(!M||!G.Q59Sound)return;
- let castVoice=true;
- try{castVoice=localStorage.getItem("q444-cast-voice")!=="off"}catch{}
- const opt=D.getElementById("castVoice65");
- if(opt){opt.checked=castVoice;opt.onchange=()=>{castVoice=opt.checked;try{localStorage.setItem("q444-cast-voice",castVoice?"on":"off")}catch{};if(!castVoice&&voice)try{voice.stop()}catch{}}}
  // Prefer the context that already plays the music. Safari can suspend a
  // second AudioContext while keeping the score audible.
  const audio=()=>M.ctx?.state==='running'?M.ctx:
   typeof ac==='undefined'?null:ac;
  const on=()=>!mute&&!D.hidden;
  const playMode=()=>mode==='play';
- const lines={
-  skill:['duy-rush','dung-skill','linh-skill'],
-  support:['duy-rush','dung-support','linh-skill'],
-  ult:['duy-claw',null,null],
-  evolve:['duy-evolve','dung-evolve','linh-evolve']
- };
- let world=null, scoreBus=null, lastVoice=-Infinity, tNext=0, voice=null, castTicket=0;
+ let world=null, scoreBus=null, tNext=0;
  let rng=44465;
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
  const socket=()=>G.Q444StreetHub?.active? 'street':playMode()?(['ong','bom','loc','xa'].includes(Q4.spec?.theme)||Q4.zone===1&&Q4.spec?.z?'drain':'street'):mode==='menu'?'title':'quiet';
@@ -35,20 +25,20 @@
  const makeNoise=(c,seconds)=>{const b=c.createBuffer(1,Math.round(seconds*c.sampleRate),c.sampleRate),a=b.getChannelData(0);for(let j=0;j<a.length;j++)a[j]=rand()*2-1;return b};
  const param=(p,n,t,k=.18)=>{p.cancelAndHoldAtTime?.(t);p.setTargetAtTime(n,t,k)};
  function makeWorld(c){
-  const master=c.createGain(),bed=c.createGain(),events=c.createGain(),vo=c.createGain(),cap=c.createDynamicsCompressor(),at=c.currentTime;
-  master.gain.value=0;bed.gain.value=0;events.gain.value=.72;vo.gain.value=.93;
+  const master=c.createGain(),bed=c.createGain(),events=c.createGain(),cap=c.createDynamicsCompressor(),at=c.currentTime;
+  master.gain.value=0;bed.gain.value=0;events.gain.value=.72;
   cap.threshold.value=-14;cap.ratio.value=4;cap.attack.value=.009;cap.release.value=.22;
-  bed.connect(master);events.connect(master);vo.connect(master);master.connect(cap).connect(c.destination);
+  bed.connect(master);events.connect(master);master.connect(cap).connect(c.destination);
   const noise=makeNoise(c,3.5);
   const hum=c.createBufferSource(),lp=c.createBiquadFilter(),air=c.createBiquadFilter(),airGain=c.createGain();
   hum.buffer=noise;hum.loop=true;lp.type='lowpass';lp.frequency.value=245;
   air.type='bandpass';air.frequency.value=1440;air.Q.value=.61;airGain.gain.value=.15;
   hum.connect(lp).connect(bed);hum.connect(air).connect(airGain).connect(bed);hum.start(at);
-  return {c,master,bed,events,vo,noise,lp,airGain,place:'',motion:new Set()};
+  return {c,master,bed,events,noise,lp,airGain,place:'',motion:new Set()};
  }
  function mixed(){
   const c=audio();if(!c||c.state!=='running')return null;
-  if(!world||world.c!==c){if(world)quiet();world=makeWorld(c);lastVoice=-Infinity;voice=null;populate(world)}
+  if(!world||world.c!==c){if(world)quiet();world=makeWorld(c);populate(world)}
   return world;
  }
  function duck(seconds=.7,level=.62){
@@ -76,7 +66,7 @@
   n.buffer=b;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.028);
   g.gain.setValueAtTime(gain,t+Math.max(.031,b.duration-.085));g.gain.linearRampToValueAtTime(0,t+b.duration);
   n.connect(g);const pan=withPan(q,g,to,from,panTo,b.duration);
-  n.onended=()=>{n.disconnect();g.disconnect();pan?.disconnect();q.motion.delete(n);if(voice===n)voice=null};
+  n.onended=()=>{n.disconnect();g.disconnect();pan?.disconnect();q.motion.delete(n)};
   q.motion.add(n);n.start();return n;
  }
  function swell(q,kind,vol,pan){
@@ -100,7 +90,7 @@
   }
  }
  function populate(q){
-  for(const id of new Set([...Object.values(lines).flat().filter(Boolean),'pho-1','pho-2','pho-3']))clip(q.c,id).catch(()=>{});
+  for(const id of ['pho-1','pho-2','pho-3'])clip(q.c,id).catch(()=>{});
  }
  function tick(){
   const q=mixed();if(!q)return;
@@ -137,34 +127,10 @@
   if(!e.isTrusted||e.repeat||e.target?.closest?.('#mute'))return;
   wake();
  },{capture:true,passive:true});
- // This hook is invoked only after the combat action commits. Actual skill
- // audio is independent of whether foley played, was throttled, or was muted.
- function announce(kind,hero,o={}){
-  if(!on()||!playMode())return;
-  const id=lines[kind]?.[hero],q=mixed();if(!id||!q)return;
-  const urgent=kind==='evolve',t=q.c.currentTime;
-  if(urgent&&hero===0){
-   const game=D.getElementById('game');
-   if(game&&!G.Q4J?.state?.reduce){game.classList.remove('quai-color65');void game.offsetWidth;game.classList.add('quai-color65')}
-   swell(q,'growl',.32,0);duck(1.22,.44);
-  }
-  if(!castVoice)return;
-  if(!urgent&&(voice||t-lastVoice<.45))return;
-  if(urgent&&voice)try{voice.stop(t+.025)}catch{}
-  const ticket=++castTicket;
-  const heard=()=>{
-   if(ticket!==castTicket||!on()||!castVoice||!playMode()||q!==world||q.c.currentTime-t>.9)return;
-   voice=sample(q,id,q.vo,urgent?1:.93)||null;
-   if(!voice)return;
-   lastVoice=q.c.currentTime;
-   const duration=buffers.get(id).duration;
-   duck(.22+duration,urgent?.35:.42);
-   param(q.events.gain,.36,lastVoice,.047);
-   q.events.gain.setTargetAtTime(.72,lastVoice+duration+.12,.23);
-  };
-  if(buffers.has(id))heard();else clip(q.c,id).then(heard).catch(()=>{});
- }
- G.Q444CastAudio={announce};
+ // Leave the score running and make a little room for the transformation.
+ G.Q444StreetAudio={evolve(hero){
+  if(on()&&playMode())duck(hero===0?1.36:.58,hero===0?.62:.77);
+ }};
  const oldMute=toggleMute;
  toggleMute=function(){
   const r=oldMute.apply(this,arguments);
