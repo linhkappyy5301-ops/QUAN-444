@@ -3,9 +3,10 @@
  'use strict';
  const G=globalThis;
  if(G.Q64Risks||!G.Q59FX||!G.Q444Next)return;
- const tuning=Object.freeze({transform:12,rush:6,claw:8,bonus:1.25,shots:6,reload:2.2,linhHP:78,linhATK:32});
+ const tuning=Object.freeze({transform:12,rush:6,claw:8,bonus:1.25,shots:6,reload:2.2,duyATK:26,linhHP:78,linhATK:32});
  // Set base values once, before the selector, reset() and the ordinary +7/+2
  // upgrade path. Later memory picks and room transitions keep their own numbers.
+ chars[0].atk=tuning.duyATK;
  Object.assign(chars[2],{hp:tuning.linhHP,atk:tuning.linhATK});
  const practice=()=>!!G.Q59Tap?.active;
  const beast=()=>active===0&&over>0;
@@ -82,6 +83,7 @@
  u4SkillInfo=function(id){
   const d=info.apply(this,arguments);
   if(!d)return d;
+  if(id==='attack'&&active===0)d.rows.push('Tự áp sát địch gần nhất khi đứng trên mặt đất.');
   if(id==='attack'&&active===1)d.rows.push('6 ảnh mỗi cuộn · Tự nạp trong 2,2 giây');
   if(active===0&&id==='over'){
    d.rows[1]=EVOTIME+' s · Đòn thường ×2,25 · Tốc độ ×1,16';

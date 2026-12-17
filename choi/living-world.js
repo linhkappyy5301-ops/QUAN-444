@@ -99,7 +99,7 @@ function busy(){
 }
 function aim(i){
  if(i===4)return G.Q72Duo.aim();
- const target=targets(player,i===0?(over>0?110:86):500)[0];
+ const target=basicTarget75(i);
  const x=target?target.x-player.x:player.dx,y=target?target.y-player.y:player.dy;
  const d=Math.hypot(x,y);
  return {target,x:d?x/d:player.face*IX,y:d?y/d:player.face*IY};
@@ -127,9 +127,31 @@ attack=function(held=false){
  const start=active===0?[3,4,5][step]:3,end=active===0?[13,14,16][step]:14;
  buffer=null;
  swing=L.pending={p:player,i:active,start,end,age:0,step,face};
+ if(active===0&&v.target&&player.ground){
+  swing.mark=v.target;
+  swing.stride=over>0?88:78;
+ }
  player.face=face;player.attack=end/24;
  J.focus=v.target||null;J.focusT=v.target?.42:0;
 };
+// Wind-up is also the approach. Integrate a fixed distance on the combat
+// clock, without borrowing dash, invulnerability, or the rush skill.
+function approach(s,dt){
+ const t=s.mark,p=s.p;
+ if(!p.ground||t.dead||t.hide||!visible(p,t)||(t!==boss&&!enemies.includes(t))){
+  s.mark=null;return;
+ }
+ const dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy);
+ const gap=(t===boss?96:56)+(over>0?6:0);
+ if(d<=gap){s.mark=null;return}
+ const before=Math.max(0,1-(s.age-dt)*24/s.start),after=Math.max(0,1-s.age*24/s.start);
+ const step=Math.min(d-gap,s.stride*(before*before-after*after));
+ const n=Math.ceil(step/7);
+ if(!n)return;
+ p.dx=dx/d;p.dy=dy/d;s.face=p.face=IX*dx+IY*dy<0?-1:1;
+ // Short collision steps keep even a low-rate frame on this side of a wall.
+ for(let j=0;j<n;j++)moveO(p,p.dx*step/n,p.dy*step/n,16);
+}
 function tickAttack(dt){
  if(buffer){
   buffer.left-=dt;
@@ -140,8 +162,9 @@ function tickAttack(dt){
  if(s.p!==player||s.i!==active||busy()){cancelAttack();return}
  s.age+=dt;
  if(s!==L.pending){if(s.age>=s.end/24||!player.attack)swing=null;return}
- if(s.age+1e-6<s.start/24)return;
  if(atkCD>0||party[active].energy<5){cancelAttack();return}
+ if(s.mark)approach(s,dt);
+ if(s.age+1e-6<s.start/24)return;
  const v=aim(active),b=active===0&&player.z<=55&&L.npcs.find(n=>!n.lw.gripped64&&inSwing(n,v));
  L.pending=null;
  player.q60Step=s.step;

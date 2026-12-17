@@ -263,7 +263,7 @@ ldBoard=function(reroll=true,filter=null){
   R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
  // Keep both attachment points for the Nhiễu Sóng and Đĩa 444 wrappers below
  // the ordinary missions. The squad and full player stats stay accessible.
- const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+supportsForChosen().map(i=>chars[i].name).join(' + ')+'</span></div>';
+ const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+(supportsForChosen().map(i=>chars[i].name).join(' + ')||'Chưa có đồng đội')+'</span></div>';
  const profile='<details class="team60"><summary>Hồ sơ đội · Hạng '+R[r]+'</summary>'+ldProfile()+'</details>';
  const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về bậc 1':'Làm mới')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
  const more=filter?'Hạng '+filter+' ☰':'Lựa chọn ☰';

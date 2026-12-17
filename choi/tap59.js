@@ -114,7 +114,14 @@
   U4.combat=true;U4.combatT=2;
  }
  function refresh(){
-  faces.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+  faces.forEach((b,i)=>{
+   const locked=G.Q75&&!G.Q75.unlocked(i);
+   b.setAttribute('aria-pressed',String(i===active));
+   b.classList.toggle('seal75',!!locked);
+   b.disabled=!!locked;
+   b.title=locked?G.Q75.condition(i):chars[i].name;
+   b.setAttribute('aria-label',locked?chars[i].name+' · Chưa mở · '+b.title:'Đổi sang '+chars[i].name);
+  });
   buildParty();updateHUD();G.Q59Verbs?.refresh();
  }
  function regroup(){
@@ -123,14 +130,14 @@
   toast('VỀ VỊ TRÍ · CHIÊU ĐÃ SẴN SÀNG');
  }
  function swap(i){
-  if(!saved||mode!=='play'||!Number.isInteger(i)||!party[i]||i===active)return;
+  if(!saved||mode!=='play'||!Number.isInteger(i)||!party[i]||i===active||(G.Q75&&!G.Q75.unlocked(i)))return;
   active=chosen=i;
   clearEffects();refresh();
   ring(player.x,player.y,chars[i].color,54,.3);
   toast(chars[i].name+' · '+(combos[chars[i].key]||Q444Next.skillSpec(0).name));
  }
  function start(){
-  if(saved||mode!=='select')return;
+  if(saved||mode!=='select'||$('stage72')?.classList.contains('preview75')||(G.Q75&&!G.Q75.unlocked(chosen)))return;
   // The selector is outside play. Keep its mission metadata and settings intact.
   saved={ldContract,ldAccepted,ldRewarded,ldGear,ldKitUsed,ldLocations,ldTemp,ldEvent,ldRival,ldRace,
    ldTalkAt,ldAIAt,gameTime,crystal:q.crystal,selected:q.selected,hintAt:j.hintAt};
@@ -197,7 +204,7 @@
   const row=$('dialog').querySelector('.selectActions');
   if(!row||$('tap59start'))return;
   const b=document.createElement('button');
-  b.id='tap59start';b.type='button';b.className='secondary';b.onclick=start;
+  b.id='tap59start';b.disabled=!!$('stage72')?.classList.contains('preview75');b.type='button';b.className='secondary';b.onclick=start;
   b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/><circle cx="12" cy="12" r="1"/></svg>TẬP CHIÊU';
   $('enterHero').before(b);
  }
@@ -218,6 +225,6 @@
  }
  document.addEventListener('keydown',e=>{
   if(!saved||mode!=='play'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
-  if((e.key||'').toLowerCase()==='c'){e.preventDefault();swap((active+1)%chars.length)}
+  if((e.key||'').toLowerCase()==='c'){e.preventDefault();for(let step=1;step<chars.length;step++){const i=(active+step)%chars.length;if(!G.Q75||G.Q75.unlocked(i)){swap(i);break}}}
  });
 })();

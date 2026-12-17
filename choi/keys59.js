@@ -141,7 +141,7 @@
   }else if(root.classList.contains('selection')&&key!=='Tab'){
    const hs=controls.filter(b=>b.classList.contains('heroCard'));
    if(hs.length&&(!controls.includes(active)||hs.includes(active))){
-    const next=hs[(chosen+step+hs.length)%hs.length];use(next);return;
+    const next=hs[(Math.max(0,hs.findIndex(b=>b.classList.contains('chosen')))+step+hs.length)%hs.length];use(next);return;
    }
   }
   const index=list.indexOf(from);

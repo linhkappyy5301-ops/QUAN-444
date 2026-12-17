@@ -2,7 +2,7 @@
 const regions72=[
  {name:'Quận 444',zones:[
   {id:0,title:'Trụ sở Xuân Về',image:'ban71/z0a.webp',heroes:[0,1,2]},
-  {id:1,title:'Chợ Mối',image:'ban71/z2a.webp',heroes:[3]}
+  {id:1,title:'Chợ Mới',image:'ban71/z2a.webp',heroes:[3]}
  ]},
  {name:'Ngoài Quận 444',zones:[
   {id:2,title:'Cống ngầm',sub:'Vùng hoang vắng',image:'film69/b3.webp',heroes:[4]},
@@ -10,13 +10,15 @@ const regions72=[
  ]}
 ];
 function showRoster72(d){
+ const api=globalThis.Q75;
+ const ready=i=>!api||api.unlocked(i);
  const zones=regions72.flatMap(r=>r.zones);
  const bio=[
-  ['Lê Duy','Cận chiến','Lao vô cào. Hóa quái tốn máu.'],
-  ['Dũng','Nhiếp ảnh','Sáu tấm phim. Gọi quái đã quét.'],
+  ['Lê Duy','Cận chiến','Đánh thường tự áp sát. Hóa quái tốn máu.'],
+  ['Dũng','Nhiếp ảnh','Dị thể triệu hồi hạ địch giúp Dũng hồi 12 HP.'],
   ['Linh','Cung thủ','Giữ cự ly. Đổi tinh thể để cứu đội.'],
   ['Thiện Tori','Thầy giáo','Phi dao đánh dấu. Ẩn mình rồi Xuyên ảnh.'],
-  ['Lâm Di Khang','Nhà khoa học','Thả thiêu thân. Lên đèn, gọi xác.'],
+  ['Lâm Di Khang','Pháp sư B3','Thả thiêu thân. Lên đèn, gọi xác.'],
   ['Dacol','Ghost Star · Quận 2','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.']
  ];
  const base=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
@@ -24,7 +26,7 @@ function showRoster72(d){
  const pin=svg('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
  const flare=svg('M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z');
  function card(i){
-  return '<button class="heroCard unit72" type="button" id="pick'+i+'" aria-label="'+chars[i].name+'" style="--hero:'+chars[i].color+'"><img alt="" src="'+portraitURL72(i)+'"><strong>'+bio[i][0]+'</strong>'+svg('M4 12l5 5L20 6')+'</button>';
+  return '<button class="heroCard unit72'+(ready(i)?'':' seal75')+'" type="button" id="pick'+i+'" aria-label="'+chars[i].name+(ready(i)?'':' · Chưa mở · '+api.condition(i))+'" style="--hero:'+chars[i].color+'"><img alt="" src="'+portraitURL72(i)+'"><strong>'+bio[i][0]+'</strong>'+svg('M4 12l5 5L20 6')+'</button>';
  }
  function zone(z){
   return '<div class="zone72 '+(z.heroes.length===1?'solo72':'trio72')+'" id="zone72-'+z.id+'"><button type="button" class="area72" id="area72-'+z.id+'">'+pin+'<span>'+z.title+(z.sub?'<small>'+z.sub+'</small>':'')+'</span></button>'+z.heroes.map(card).join('')+'</div>';
@@ -38,21 +40,26 @@ function showRoster72(d){
    '<button type="button" id="form72">'+flare+'<span id="formLabel72"></span></button>'+
   '</section><div class="selectActions"><button class="secondary" id="backSelect">Về menu</button><button class="primary" id="enterHero">Chọn hợp đồng'+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div></div>';
  const remembered=new Map();
- let evolved=false;
+ let evolved=false,shown=chosen;
  function preview(){
-  const c=chars[chosen];
-  $('dacolSkin72').hidden=chosen!==5;
-  const img=chosen===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(chosen<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[chosen];
-  $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':chosen)+'" src="'+img+'">';
+  const c=chars[shown];
+  $('dacolSkin72').hidden=shown!==5||!ready(shown);
+  const img=shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
+  $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
   $('stage72').classList.toggle('evolution72',evolved);
   $('formLabel72').textContent=evolved?'Về dạng thường':'Xem tiến hóa';
   $('form72').setAttribute('aria-pressed',String(evolved));
-  $('job72').textContent=evolved?c.evolution:bio[chosen][1];
-  if(!evolved&&chosen<3)globalThis.Q444Skins?.refresh?.();
-  stageActor73(chosen,evolved);
+  $('job72').textContent=evolved?c.evolution:bio[shown][1];
+  if(!evolved&&shown<3)globalThis.Q444Skins?.refresh?.();
+  stageActor73(shown,evolved);
  }
  function choose(i){
-  chosen=i;evolved=false;
+  shown=i;evolved=false;
+  const canPlay=ready(i);
+  if(canPlay)chosen=i;
+  $('stage72').classList.toggle('preview75',!canPlay);
+  $('enterHero').disabled=!canPlay;
+  const practice=$('tap59start');if(practice)practice.disabled=!canPlay;
   const c=chars[i],z=zones.find(a=>a.heroes.includes(i)),lv=LD.upgrades[i]||0;
   remembered.set(z.id,i);
   for(const a of zones){
@@ -67,8 +74,12 @@ function showRoster72(d){
   $('set72').style.backgroundImage='url("assets/'+z.image+'")';
   $('read72').innerHTML='<div id="job72"></div><div class="name72">'+c.name+'</div>'+
    '<div class="stats72">'+(c.hp+7*lv)+' HP　'+(c.atk+2*lv)+' ATK　'+c.speed+' SPD</div>'+
-   '<div class="move72">'+bio[i][2]+'</div>'+
-   '<div class="mates72"><span>Hỗ trợ</span>'+crew72(i).map(j=>'<img src="'+portraitURL72(j)+'" alt="'+chars[j].name+'" title="'+chars[j].name+' · '+chars[j].support+'">').join('')+'</div>';
+   '<div class="move72">'+(canPlay?bio[i][2]:api.condition(i))+'</div>'+
+   (canPlay?'<div class="mates72"><button id="bench75" type="button" aria-label="Xếp đội và hỗ trợ">Xếp đội ›</button>'+
+    crew72(i).map(j=>'<img src="'+portraitURL72(j)+'" alt="'+chars[j].name+'" title="'+chars[j].name+' · '+chars[j].support+'">').join('')+
+    '<i aria-hidden="true"></i>'.repeat(Math.max(0,2-crew72(i).length))+'</div>':
+    '<div class="mates72"><strong class="target75">'+api.progress(i)+'</strong></div>');
+  if(canPlay&&api)$('bench75').onclick=()=>api.openTeam();
   preview();
  }
  for(const z of zones){
@@ -76,11 +87,11 @@ function showRoster72(d){
   for(const i of z.heroes)$('pick'+i).onclick=()=>choose(i);
  }
  $('dacolSkin72').onclick=()=>globalThis.Q444Skins.open('dacol');
- $('dacolSkin72').refreshPreview=()=>{if(mode==='select'&&chosen===5)preview()};
- $('form72').onclick=()=>{evolved=!evolved;preview();if(evolved)globalThis.Q59Sound?.play('evolve',chosen)};
+ $('dacolSkin72').refreshPreview=()=>{if(mode==='select'&&shown===5)preview()};
+ $('form72').onclick=()=>{evolved=!evolved;preview();if(evolved)globalThis.Q59Sound?.play('evolve',shown)};
  $('backSelect').onclick=menu;
- $('enterHero').onclick=()=>ldBoard(true);
- choose(chosen);
+ $('enterHero').onclick=()=>{if(ready(shown))ldBoard(true)};
+ choose(ready(chosen)?chosen:0);
 }
 
 // The same joint and prop animation as the street. Keep the source poster

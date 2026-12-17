@@ -46,6 +46,29 @@ function ldFireEvent(){if(!ldEvent||ldEvent.done)return;let type=ldEvent.type;
  else if(type==='radio'){ldResearch++;toast('RADIO 444 · +1 NGHIÊN CỨU');ldSpeak('RADIO 444','Đã thu được tín hiệu trong hẻm.',-1,true)}
  else if(type==='hazard'&&!ldHas('hazard')){party[active].energy=Math.max(0,party[active].energy-25);toast('NHIỄU ĐIỆN · −25 NĂNG LƯỢNG')}
 }
+// Share the cooldown with the manual buttons. Use the run clock, not the
+// room clock, so crossing a gate cannot delay a call by an entire room.
+let nextSlot75=0;
+function aid75(){
+ if(!globalThis.Q75||!LD.aid||!ldAccepted||ldRewarded||mode!=='play'||!player||
+    globalThis.Q59Tap?.active||elapsed<ldAIAt||elapsed<1.2)return;
+ if(ldAIAt===0)nextSlot75=0;
+ ldAIAt=elapsed+.2;
+ const ids=supports();
+ if(!ids.length||summons.length||globalThis.Q72Duo?.hidden?.()||globalThis.QGhost?.veil>0)return;
+ const defensive=ids.indexOf(2);
+ const first=defensive>=0&&party[active].hp<party[active].maxhp*.65?defensive:nextSlot75;
+ for(let k=0;k<ids.length;k++){
+  const slot=(first+k)%ids.length,i=ids[slot];
+  if(supportCD[i]>0||i===2&&shield>0)continue;
+  const r=Math.min(155,assists75[i].r);
+  const close=e=>e&&!e.dead&&!e.hide&&dist(player,e)<r+(e===boss?40:0)&&visible(player,e);
+  if(!enemies.some(close)&&!(boss?.awake&&close(boss)))continue;
+  support(i);
+  if(supportCD[i]>0){nextSlot75=slot+1;ldAIAt=elapsed+7.5}
+  return;
+ }
+}
 function ldTick(dt){for(let k of Object.keys(ldTemp)){ldTemp[k]-=dt;if(ldTemp[k]<=0)delete ldTemp[k]}if(areaTime>=ldCaptionUntil)$('ldRadio').classList.add('hidden');
  if(ldEvent&&!ldEvent.done&&(['rival','radio'].includes(ldEvent.type)?globalThis.Q61?.canTalk():areaTime>7&&dist(player,START)>100))ldFireEvent();let r=ldRival;
  // An alliance or a race accepted after combat starts counting in the next fight.
@@ -55,24 +78,46 @@ function ldTick(dt){for(let k of Object.keys(ldTemp)){ldTemp[k]-=dt;if(ldTemp[k]
  }
  if(r&&['ally','race'].includes(r.state)){r.time-=dt;if(r.time<=0)r.state='departed';else{let tx=player.x+(r.state==='race'?70:-55),ty=player.y+25,dx=tx-r.x,dy=ty-r.y,dd=Math.hypot(dx,dy);if(dd>20){r.face=dx<0?-1:1;moveO(r,dx/dd*125*dt,dy/dd*125*dt,12)}if(r.state==='ally'&&areaTime>=ldRivalAt){let m=enemies.find(e=>!e.dead&&dist(e,r)<145&&visible(r,e));if(m){hitEnemy(m,16,false);ldRivalAt=areaTime+1.45;slash.push({x:m.x,y:m.y,t:.3,max:.3,color:'#73ecd6',r:36})}}}}
  if(ldRace&&!ldRace.done){if(kills-ldRace.start>=2){ldRace.done=true;ldEventBonus+=25;LD.rival=Math.min(5,LD.rival+1);ldSave();toast('THẮNG KÍNH GỈ · +25 XU KHI RÚT VỀ')}else if(areaTime>=ldRace.end){ldRace.done=true;toast('KÍNH GỈ · HẾT THỜI GIAN ĐUA')}}
+ aid75();
 }
 function burst(x,y,color,count){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,v=20+Math.random()*75;particles.push({x,y,z:18+Math.random()*35,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:15+Math.random()*70,color,life:.2+Math.random()*.55,max:.75,size:1+Math.random()*3})}if(particles.length>350)particles.splice(0,particles.length-350)}
 function ring(x,y,color,r=90,t=.5){slash.push({x,y,t,max:t,color,r})}
 function hitEnemy(e,n,own=true){if(e.dead)return;e.hp-=n*(e.marked>0?1.25:1);e.hit=.18;e.stun=Math.max(e.stun,.12);if(own)combatCharge(20);burst(e.x,e.y,'#ffae70',8);sound(135,.06,'square',.025);if(e.hp<=0){e.dead=true;kills++;if(own)gainCharge(6);burst(e.x,e.y,'#da5276',20);const pressure=typeof q4Challenge==='function'&&q4Challenge();if(Math.random()<(pressure?.drop??.40))heals.push({x:e.x,y:e.y,got:false,heal:pressure?.heal})}}
 function hitBoss(n,own=true){if(!boss||boss.dead)return;boss.awake=true;boss.hp=Math.max(0,boss.hp-n*(boss.marked>0?1.25:1));boss.flash=.18;if(own)combatCharge(18);burst(boss.x,boss.y,'#ff6f5e',14);if(!boss.hp){boss.dead=true;kills++;shake=.3;burst(boss.x,boss.y,'#b7f096',52);toast('MỒM CỐNG ĐÃ GỤC · VỀ CỔNG THOÁT')}}
 function targets(p,range){return [...enemies.filter(e=>!e.dead),...(boss&&!boss.dead?[boss]:[])].filter(e=>dist(p,e)<range+(e===boss?40:0)&&visible(p,e)).sort((a,b)=>dist(a,p)-dist(b,p))}
+// Input may acquire a slightly more distant mark. Contact is still resolved
+// against the original melee radius, from Duy's actual position.
+function basicTarget75(i){
+ const range=i!==0?500:player.ground?(over>0?184:154):(over>0?110:86);
+ return targets(player,range).find(e=>!e.hide);
+}
 function attack(){if(mode!=='play'||atkCD>0)return;let c=party[active],p=player;if(c.energy<5)return;let buff=1+buffs.length*.19;c.energy-=5;atkCD=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(over>0?.25:0))*(ldHas('haste')?.75:1);p.attack=.56;let n=c.atk*buff*(over>0?1.8:1),range=active===0?(over>0?110:86):500;let list=targets(p,range),t=list[0],dx=p.dx,dy=p.dy;if(t){let d=dist(p,t)||1;dx=(t.x-p.x)/d;dy=(t.y-p.y)/d;p.face=IX*dx+IY*dy<0?-1:1}
  if(active>=3)return globalThis.Q72Duo.fire(active,n);
  if(active===0){ring(p.x+dx*28,p.y+dy*28,over>0?'#c4ff64':'#ffb25d',over>0?87:60,.25);for(let e of list)if(e===boss)hitBoss(n);else hitEnemy(e,n);sound(240,.13,'sawtooth',.045)}
  else{let a=Math.atan2(dy,dx),angles=over>0&&active===2?[-.14,0,.14]:[0];for(let off of angles){let speed=active===1?360:460;projectiles.push({x:p.x+dx*17,y:p.y+dy*17,z:p.z+31,vx:Math.cos(a+off)*speed,vy:Math.sin(a+off)*speed,life:1.25,color:over&&active===2?'#e4f7ff':c.color,enemy:false,dmg:n*(angles.length>1?.68:1),evo:over>0,type:active===1?'scan':'arrow'})}sound(active===1?510:650,.1,'triangle',.055);if(active===1&&over>0){flash=.08;ring(p.x,p.y,c.color,110,.35)}}
 }
-function support(i){if(mode!=='play'||i===active||supportCD[i]>0)return;let p=player;supportCD[i]=supportDelay(i)*(ldHas('summon')?.7:1);summons.push({i,...freeNear(p.x-p.dx*46,p.y-p.dy*46),face:p.face,t:0,max:1.3});
+function support(i){
+ if(mode!=='play'||!player||!assists75[i]||i===active||supportCD[i]>0||!supports().includes(i))return;
+ const p=player;
+ supportCD[i]=supportDelay(i)*(ldHas('summon')?.7:1);
+ // Stage the two guests on opposite sides in screen space, even when the
+ // leader is moving along the depth axis. Attack ranges stay player-centred.
+ const side=supports().indexOf(i)===1?1:-1;
+ let point;
+ for(const z of [-34,52,-80]){
+  const x=p.x+side*IX*58-IY*z,y=p.y+side*IY*58+IX*z;
+  if(clearAt(x,y,23)&&!enemies.some(e=>!e.dead&&dist(e,{x,y})<48)){
+   point={x,y};break;
+  }
+ }
+ point??=freeNear(p.x+side*IX*58-IY*52,p.y+side*IY*58+IX*52);
+ summons.push({i,...point,face:p.face,t:0,max:1.3});
  if(i>=3)return globalThis.Q72Duo.support(i);
  if(i===1){if(buffs.length<3)buffs.push(6);else buffs[buffs.indexOf(Math.min(...buffs))]=6;if(combatHits)gainCharge(11);for(let e of targets(p,175))e.marked=Math.max(e.marked,3);ring(p.x,p.y,'#8bf8d8',120,.5);flash=.14;toast('FLASH ×'+buffs.length+' · SỨC MẠNH / TỐC ĐÁNH');sound(780,.12,'square',.035)}
  else if(i===2){shield=5;for(let e of targets(p,190)){e.stun=e.frozen=e===boss?1.8:3.4;burst(e.x,e.y,'#d7f6ff',12)}ring(p.x,p.y,'#d8f3ff',170,.75);toast('THẠCH ANH TRẮNG · KHIÊN + KẾT TINH');sound(880,.27,'sine',.06)}
  else{for(let e of targets(p,145))e===boss?hitBoss(48,false):hitEnemy(e,39,false);ring(p.x,p.y,'#bdff64',135,.4);toast('QUÁI! LÊ DUY · ĐỘT KÍCH');sound(210,.17,'sawtooth',.05)}
 }
-function hurt(n){if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1));p.hp=Math.max(0,p.hp-n);player.inv=.8;shake=.17;burst(player.x,player.y,'#ff647d',12);sound(90,.15,'sawtooth',.06);if(ldGear==='medkit'&&!ldKitUsed&&p.hp&&p.hp<p.maxhp*.4){p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;toast('TÚI CỨU THƯƠNG · +35 HP')}else toast('−'+n+' HP');if(!p.hp)finish(false)}
+function hurt(n){if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1));globalThis.Q75?.enemyDamage(n);p.hp=Math.max(0,p.hp-n);player.inv=.8;shake=.17;burst(player.x,player.y,'#ff647d',12);sound(90,.15,'sawtooth',.06);if(ldGear==='medkit'&&!ldKitUsed&&p.hp&&p.hp<p.maxhp*.4){p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;toast('TÚI CỨU THƯƠNG · +35 HP')}else toast('−'+n+' HP');if(!p.hp)finish(false)}
 function jump(){if(mode!=='play'||player.jumps>=2)return;player.vz=player.ground?248:210;player.ground=false;player.jumps++;sound(280,.1,'triangle')}
 function dash(){if(mode!=='play'||dashCD>0||party[active].energy<18)return;dashCD=.8*(ldHas('haste')?.72:1);party[active].energy-=18;player.dash=.20;player.inv=.26;ring(player.x,player.y,'#b4e8bc',35,.28);sound(170,.13,'sawtooth',.04)}
 function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=1.1;shake=.3;ring(player.x,player.y,chars[active].color,145,.7);burst(player.x,player.y,chars[active].color,48);sound(100,.55,'sawtooth',.06);toast('TIẾN HÓA · '+chars[active].evolution.toUpperCase());if(active===5)globalThis.QGhost.evolve()}
@@ -88,7 +133,7 @@ function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[a
  let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let mag=Math.hypot(sx,sy);
  let dx=IX*sx-IY*sy,dy=IY*sx+IX*sy,dd=Math.hypot(dx,dy);if(dd>.08){dx/=Math.max(1,dd);dy/=Math.max(1,dd);if(!p.dash){p.dx=dx/(Math.hypot(dx,dy)||1);p.dy=dy/(Math.hypot(dx,dy)||1);if(Math.abs(sx)>.08)p.face=sx<0?-1:1}}else{dx=dy=0}// Only the held repeat needs a target. A fresh key/touch and a buffered tap
  // still go through the normal wind-up, even in an empty street.
- if((keys.j||keys.attack)&&atkCD<=0&&!globalThis.Q444LivingWorld?.state?.pending&&targets(p,active===0?(over>0?110:86):500).length)attack(true);
+ if((keys.j||keys.attack)&&atkCD<=0&&!globalThis.Q444LivingWorld?.state?.pending&&basicTarget75(active))attack(true);
  let speed=pace72(c);if(p.dash){dx=p.dx;dy=p.dy;speed=510;if(Math.random()<.4)burst(p.x,p.y,'#aaf1bd',2)}
  // Reverse on the next simulation step at normal phone rates. Brake after
  // dashes and on release so momentum cannot push a thumb past a pickup.
@@ -494,6 +539,13 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  return g;
 }
 function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
+ if(i===5&&!isPlayer&&o.max>0){
+  // Siết Bóng uses the same strike cel and selected skin as the leader.
+  ctx.save();ctx.translate(q[0],q[1]);
+  const ok=globalThis.QGhost.rig(ctx,{move:'ult',progress:Math.min(1,o.t/.52),
+   time:t,face:o.face,alpha:alpha*clamp((o.max-o.t)*5,0,1)});
+  ctx.restore();return ok;
+ }
  if(i===5)return globalThis.QGhost.actor(ctx,o,t,q,moving,alpha,isPlayer);
  if(i===3||i===4)return globalThis.Q72Art?.actor(ctx,i,o,t,q,moving,alpha,isPlayer,isPlayer&&over>0);
  const still=!!globalThis.Q4J?.state?.reduce,base=atlases57[i],style=stride59[i];

@@ -100,7 +100,7 @@
       {label:'Núp mưa dưới mái hiên',result:'Linh gõ hai viên thạch anh theo giọt nước, Duy thu lại làm nhạc dạo.',gift:'Nhạc dạo thạch anh',kind:'art',sound:0}
      ]}
    ]},
-  {name:'Thiện Tori',place:'Lớp học Chợ Mối',task:'Phụ đứng lớp',face:'assets/duo72/thien.face.webp',
+  {name:'Thiện Tori',place:'Lớp học Chợ Mới',task:'Phụ đứng lớp',face:'assets/duo72/thien.face.webp',
    lines:['Bữa nay lớp đủ ghế rồi, vô ngồi đi.','Tụi nhỏ hỏi chừng nào anh ghé nữa đó.','Tui còn giữ bài văn đầu tiên của từng đứa.'],
    scenes:[
     {text:'Thầy Thiện kêu vẽ đường về nhà. Cả lớp vẽ chung một cánh cửa.',
@@ -119,7 +119,7 @@
    scenes:[
     {text:'Khang soi giọt nước cống. Dưới kính có một cái chợ đang dọn hàng.',
      choices:[
-      {label:'Đổi độ phóng đại',result:'Một người bán cá ngước lên, lấy tay che đúng chỗ đèn rọi xuống.',gift:'Lam kính Chợ Mối',kind:'clue',sound:3},
+      {label:'Đổi độ phóng đại',result:'Một người bán cá ngước lên, lấy tay che đúng chỗ đèn rọi xuống.',gift:'Lam kính Chợ Mới',kind:'clue',sound:3},
       {label:'Chụp ảnh qua thị kính',result:'Khang in tấm ảnh tím ngắt lên giấy bóng, vừa khít vỏ băng.',gift:'Ảnh vi thể B3',kind:'art',sound:4}
      ]},
     {text:'Con thiêu thân thử nghiệm đậu lên hộp cơm Khang chưa kịp ăn.',

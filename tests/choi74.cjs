@@ -60,6 +60,22 @@ async function check(browser,width,height,reduce=false){
   assert.equal((await read()).slot,start.slot+1);
   assert.match(await p.locator('#start small').textContent(),/Tối thứ Hai/);
   await hit(p.locator('#nav57 button').filter({hasText:'CHỌN ĐỘI'}).first());
+  assert.deepEqual(await p.evaluate(()=>LD.roster75.joined),[0]);
+  await hit(p.locator('#pick3'));
+  assert(await p.locator('#enterHero').isDisabled());
+  assert(await p.locator('#tap59start').isDisabled());
+  await hit(p.locator('#pick0'));
+  await hit(p.locator('#bench75'));await p.waitForSelector('#doi75[open]');
+  await hit(p.locator('#doi75 [data-hero="4"]'));await snap('locked');
+  await hit(p.locator('#doi75Cancel'));
+  assert.equal(await p.evaluate(()=>chosen),0);
+  // Keep the original all-hero FX check on a fully recruited profile.
+  await p.evaluate(()=>{
+   localStorage.setItem('qt444-living-v1',JSON.stringify({...LD,completed:9,
+    roster75:{v:1,joined:[0,1,2,3,4,5],main:0,bench:[5,3]}}));
+  });
+  await p.reload();await p.waitForSelector('#titleScreen.ticket74');
+  await hit(p.locator('#story60'));
   await hit(p.locator('#tap59start'));await p.waitForFunction(()=>Q59Tap.active);
   await hit(p.locator('#tap59hero3'));
   await p.evaluate(()=>{Q59Tap.regroup();for(const e of enemies)e.stun=9});

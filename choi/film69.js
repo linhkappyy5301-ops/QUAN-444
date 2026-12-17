@@ -4,7 +4,7 @@
  const G=globalThis,D=document;
  const cast=['QUÁI! LÊ DUY','KHỨA DŨNG','PHƯƠNG LINH','THIỆN TORI','LÂM DI KHANG'];
  const ink=['#b5ff68','#ffb455','#85eaff','#ffe66c','#edafff'];
- const locations={3:['CHỢ MỐI','QUẬN 444'],4:['CỐNG NGẦM','VÙNG HOANG VẮNG  /  NGOÀI QUẬN 444']};
+ const locations={3:['CHỢ MỚI','QUẬN 444'],4:['CỐNG NGẦM','VÙNG HOANG VẮNG  /  NGOÀI QUẬN 444']};
  const arrival={3:'thien.vanish',4:'khang.idle'},closeup={3:'thien.throw',4:'khang.ritual'};
  const clamp=x=>Math.max(0,Math.min(1,x));
  const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -308,7 +308,7 @@
    'Duy ngẩng đầu, một vệt sáng xanh lướt qua mắt kính.',
    'Dũng đưa máy ảnh lên và bấm hai kiểu liên tiếp.',
    'Linh kéo căng dây cung, mũi tên kết tinh.',
-   'Én chớp đáp xuống Chợ Mối, Quận 444. Thầy Thiện hiện hình rồi phóng dao.',
+   'Én chớp đáp xuống Chợ Mới, Quận 444. Thầy Thiện hiện hình rồi phóng dao.',
    'Trong cống ngầm vùng Hoang Vắng ngoài Quận 444, Khang giơ đèn gọi đàn thiêu thân.'][hero]);
   screen.setAttribute('aria-hidden','true');
   skip.type='button';skip.textContent='Bỏ qua';skip.setAttribute('aria-label','Bỏ qua cảnh mở màn');

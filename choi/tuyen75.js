@@ -1,0 +1,152 @@
+// Recruitment belongs to the existing local profile. The engine still uses
+// the six permanent character indices, independent of the map's sort order.
+(()=>{
+ 'use strict';
+ const G=globalThis;
+ const regions=[
+  {name:'Xuân Về · Quận 444',heroes:[0,1,2]},
+  {name:'Chợ Mới',heroes:[3]},
+  {name:'Ngoài Quận 444',heroes:[4]},
+  {name:'Quận 2',heroes:[5]}
+ ];
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<chars.length;
+ const ids=list=>Array.isArray(list)?[...new Set(list.filter(valid))]:[];
+ const old=LD.roster75;
+ const number=(a,max)=>Number.isInteger(a)&&a>=0?Math.min(max,a):0;
+ const state=LD.roster75={
+  v:1,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,2),
+  rites:number(old?.rites,2),voices:ids(old?.voices).slice(0,2),
+  main:old?.main,bench:ids(old?.bench).slice(0,2)
+ };
+ const unlocked=i=>state.joined.includes(i);
+ function join(i){if(valid(i)&&!unlocked(i))state.joined.push(i)}
+ // Respect past purchases and previously equipped guest costumes. Do not
+ // turn the starter Card Duel deck or previously seen NPCs into recruits.
+ if(!old){
+  LD.upgrades.forEach((lv,i)=>{if(lv>0)join(i)});
+  for(const [i,skin] of [[1,'currentDung'],[2,'currentLinh'],[5,'currentDacol']]){
+   const worn=G.Q444Skins?.[skin];
+   if(typeof worn==='string'&&worn!=='original')join(i);
+  }
+  const island=G.Q72Life?.read?.();
+  if(island?.journal?.some(x=>x.kind==='mission'))join(island.hero);
+ }
+ if(LD.completed>=2)join(2);
+ state.voices=state.voices.filter(unlocked);
+ state.main=unlocked(state.main)?state.main:0;
+ chosen=state.main;
+ // HUD and AI share a read-only roster until the next unlock or confirmation.
+ let cachedBench,cachedCount,teams=[];
+ function supports(i){
+  if(!unlocked(i))return [];
+  if(cachedBench!==state.bench||cachedCount!==state.joined.length){
+   cachedBench=state.bench;cachedCount=state.joined.length;teams=[];
+  }
+  return teams[i]??=Object.freeze([...new Set([...state.bench,...state.joined])].filter(j=>j!==i&&unlocked(j)).slice(0,2));
+ }
+ state.bench=supports(chosen);
+ const trio=()=>unlocked(1)&&unlocked(2);
+ const conditions=[
+  'Người đầu tiên của Xuân Về.',
+  'Sau khi có Linh, quét một dị thể sống rồi thắng kèo đó.',
+  'Hoàn thành 2 hợp đồng.',
+  'Đủ Xuân Về, thắng 2 kèo liền không trúng đòn.',
+  'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 2 kèo thắng.',
+  'Đủ Xuân Về, thắng kèo có tiến hóa với 2 đội trưởng khác nhau.'
+ ];
+ function progress(i){
+  if(unlocked(i))return 'Đã mở';
+  if(i===2)return Math.min(2,LD.completed)+'/2 hợp đồng';
+  if(i===1)return unlocked(2)?'0/1 kèo quét':'Cần mở Linh';
+  if(!trio())return 'Cần đủ Xuân Về';
+  if(i===3)return state.clean+'/2 kèo liền';
+  if(i===4)return state.rites+'/2 kèo';
+  const used=state.voices[0];
+  return state.voices.length+'/2'+(valid(used)?' · Đã có '+['Duy','Dũng','Linh','Thiện','Khang','Dacol'][used]:' đội trưởng');
+ }
+ let run=null;
+ function begin(room,i){
+  if(i!==0||!ldAccepted||!ldContract||room?.practice||G.Q59Tap?.active)return;
+  run={contract:ldContract,lead:chosen,clean:state.clean,hit:false,scan:false,summon:false,evolved:false};
+  // Reserve the prior streak in memory only. Retreat or closing the tab
+  // breaks it. Browsing a board, cancelling or practising never does.
+  if(!unlocked(3)&&state.clean){state.clean=0;ldSave()}
+ }
+ Q4.onEnter.push(begin);
+ const playing=()=>run&&run.contract===ldContract&&ldAccepted&&!ldRewarded&&!G.Q59Tap?.active;
+ function enemyDamage(n){if(playing()&&n>0)run.hit=true}
+ function scanned(){if(playing())run.scan=true}
+ function action(kind,i){
+  if(!playing()||i!==run.lead)return;
+  if(kind==='evolve')run.evolved=true;
+  if(kind==='skill'&&i===1&&G.Q444Next.state.ally)run.summon=true;
+ }
+ // Called only at the canonical settlement, after the win counter advances
+ // and before the first reward save. A claim cannot advance two chapters.
+ function settle(won){
+  if(!run||run.contract!==ldContract||!ldAccepted||G.Q59Tap?.active)return '';
+  const r=run;run=null;
+  const had=state.joined.length;
+  if(won){
+   if(trio()){
+    if(!unlocked(3)){
+     state.clean=r.hit?0:Math.min(2,r.clean+1);
+     if(state.clean===2)join(3);
+    }
+    if(r.summon&&r.lead===1&&!unlocked(4)){
+     if(++state.rites>=2)join(4);
+    }
+    if(r.evolved&&!unlocked(5)&&!state.voices.includes(r.lead)){
+     state.voices.push(r.lead);
+     if(state.voices.length===2)join(5);
+    }
+   }else if(unlocked(2)&&r.scan)join(1);
+   if(LD.completed>=2)join(2);
+  }
+  const recruits=state.joined.slice(had);
+  if(recruits.length)return '<div class="join75" role="status"><strong>GIA NHẬP ĐỘI</strong>'+
+   recruits.map(i=>'<span><img src="'+portraitURL72(i)+'" alt="">'+chars[i].name+'</span>').join('')+'</div>';
+  if(!won)return r.clean&&!unlocked(3)?'<div class="trail75">Thiện Tori · Chuỗi né đòn đã ngắt.</div>':'';
+  const goals=[2,1,3,4,5].filter(i=>!unlocked(i)&& (i<3||trio()));
+  if(!goals.length)return '';
+  const labels=['Duy','Dũng','Linh','Thiện','Khang','Dacol'];
+  const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · Quét dị thể sống rồi thắng kèo':
+   goals.map(i=>labels[i]+' '+[0,0,0,state.clean,state.rites,state.voices.length][i]+'/2').join('　');
+  return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';
+ }
+ function choose(i,bench){
+  if(!unlocked(i))return false;
+  state.main=chosen=i;
+  state.bench=ids(bench).filter(j=>j!==i&&unlocked(j)).slice(0,2);
+  state.bench=supports(i);ldSave();return true;
+ }
+ // The entry movie snapshots the leader. Select the full crew before
+ // starting it, while the equipment / retry view can still be cancelled.
+ function openTeam(done,deploying=false){
+  if(!G.Q75Team||G.Q75Team.active||mode==='play'||mode==='entry69'||G.Q59Tap?.active)return false;
+  const i=unlocked(chosen)?chosen:state.main;
+  const focus=document.activeElement;
+  G.Q75Team.open({main:i,supports:supports(i),confirmLabel:deploying?'Vào trận':'Lưu đội',
+   onConfirm:(lead,bench)=>{
+    if(!choose(lead,bench))return;
+    if(typeof done==='function')done(lead);
+    else if(mode==='select')$('pick'+lead)?.click();
+   },onCancel:()=>{if(focus?.isConnected)focus.focus()}});
+  return true;
+ }
+ const deploy=ldDeploy;
+ ldDeploy=function(...args){
+  if(ldAccepted||!ldContract||mode==='entry69'||G.Q59Tap?.active||G.Q75Team?.active)return;
+  if(!unlocked(chosen))chosen=state.main;
+  const contract=ldContract,phase=mode;
+  const go=lead=>{
+   if(mode!==phase||ldAccepted||contract!==ldContract||!unlocked(lead))return;
+   G.Q72Life?.setLead?.(contract,lead);
+   return deploy.apply(this,args);
+  };
+  if(!openTeam(go,true))return go(chosen);
+ };
+ G.Q75=Object.freeze({regions,unlocked,condition:i=>conditions[i]||'',progress,supports,openTeam,
+  region:i=>regions.find(a=>a.heroes.includes(i))?.name||'',enemyDamage,scanned,action,settle,
+  get main(){return state.main},get count(){return state.joined.length}});
+})();

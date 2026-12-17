@@ -95,9 +95,13 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
    bonus||'Cần 100% năng lượng tiến hóa và 4 đòn trúng']};
  }
  if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[ldGear==='medkit'?(ldKitUsed?'Đã dùng trong hợp đồng này':'Chạm để hồi 35 HP ngay (1 lần)'):'Trang bị bị động, đang có hiệu lực',g.desc]}}
- if(id.startsWith('sup')){let i=+id.slice(3),cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
-  let rows=i===1?['Flash: +19% sức mạnh, +17% tốc đánh mỗi tầng (tối đa 3, 6 s)','Đánh dấu dị thể trong 175 trong 3 s']:i===2?['Khiên chặn 1 đòn trong 5 s','Kết tinh dị thể trong 190: 3,4 s (boss 1,8 s)']:['Đột kích: 39 sát thương (boss 48)','Đánh mọi dị thể trong 145'];
-  return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),rows:['Hồi chiêu '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG')].concat(rows)}}
+ if(id.startsWith('sup')){
+  const i=Number(id.slice(3)),spec=assists75[i];
+  if(!spec||!supports().includes(i))return null;
+  const cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
+  return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),
+   rows:['Tầm '+spec.r+' · Hồi '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG'),spec.info]};
+ }
  if(id==='act'){let k=U4.ctxKind;return {name:'Nút hành động',he:'Bối cảnh',rows:[k==='talk'?'Chạm: nói chuyện / mở cửa hàng':k==='gate'?'Chạm: tự đi vào cổng thoát':'Chạm: quét tiêu bản, đánh dấu dị thể quanh mình','Sau khi dọn sạch ải, tới gần người dân để trò chuyện']}}
  if(id==='run')return {name:'Rút lui',he:'Hợp đồng',rows:['Giữ 1 s để bỏ hợp đồng và về menu','Không nhận thưởng hợp đồng này']};
  return null}
@@ -209,7 +213,7 @@ function u4Bind(){
  u4Btn(u4$('u4over'),{up:()=>overload(),info:'over',hold:350});
  u4Btn(u4$('u4bag'),{up:u4UseKit,info:'bag',hold:350});
  u4Btn(u4$('u4act'),{up:u4Act,holdAct:()=>{if(!ldTryInteract(true))u4ShowInfo('act')},hold:400});
- for(let k=0;k<2;k++)u4Btn(u4$('u4sup'+k),{up:()=>{let i=supports()[k];if(i!==undefined)support(i)},info:()=>'sup'+supports()[k],hold:350});
+ for(let k=0;k<2;k++)u4Btn(u4$('u4sup'+k),{up:()=>{let i=supports()[k];if(i!==undefined)support(i)},info:()=>'sup'+(supports()[k]??-1),hold:350});
  u4$('u4menu').addEventListener('click',()=>{if(mode==='play')pause()});
  // RÚT: hold 1 s
  let rb=u4$('u4run'),rt=null,rid=null;
@@ -434,8 +438,18 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  let ov=u4$('u4over');ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?'QUÁ TẢI':combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
- supports().forEach((i,k)=>{
-  const b=u4$('u4sup'+k);if(!b)return;
+ const crew=supports();
+ for(let k=0;k<2;k++){
+  const b=u4$('u4sup'+k),i=crew[k];if(!b)continue;
+  if(i===undefined){
+   if(!b.disabled){
+    b.disabled=b.hidden=true;b.style.setProperty('display','none','important');
+    if(U4.info==='sup'+b.dataset.sup)u4HideInfo();
+    delete b.dataset.sup;
+   }
+   continue;
+  }
+  if(b.disabled){b.disabled=b.hidden=false;b.style.removeProperty('display')}
   const im=b.querySelector('img'),s=portraitURL72(i);
   if(im.getAttribute('src')!==s){
    im.setAttribute('src',s);
@@ -443,7 +457,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
   }
   b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));
   b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i
- });
+ }
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
  u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';

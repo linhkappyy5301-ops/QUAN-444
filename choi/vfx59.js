@@ -43,6 +43,7 @@
  }
  function action(kind,i,duration,opts={}){
   const e=emit(kind,i,player,duration,opts);
+  if(kind==='evolve'||kind==='skill')G.Q75?.action(kind,i);
   if(!poses[i]||poses[i].kind==='attack'||kind!=='attack')poses[i]={kind,i,age:0,duration:Math.min(duration,.49),dir:e.dir};
   const sounded=G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0,step:e.step||0});
   if(kind==='evolve'){
@@ -95,8 +96,9 @@
  };
  for(const k of ['tult','transform'])if($(k)?.onclick===evo0)$(k).onclick=overload;
  support=function(i){
+  if(!Number.isInteger(i)||!assists75[i]||G.Q75&&!supports().includes(i))return;
   if(mode!=='play'||!player||i===active||supportCD[i]>0)return support0(i);
-  ensure();const list=targets(player,[145,175,190,240,210][i]), count=summons.length;
+  ensure();const list=targets(player,assists75[i].r), count=summons.length;
   const result=run('support',i,()=>support0(i));
   if(summons.length>count){
    const s=summons[summons.length-1];
@@ -415,7 +417,7 @@
   path('#15141a',90,0,106,0,86,H,70,H);
   ctx.restore();
   ctx.textAlign='left';ctx.fillStyle=p[0];ctx.font='bold 11px QUI, sans-serif';
-  ctx.fillText(i===5?'THỦ THIÊM  /  Q.2':i===3?'CHỢ MỐI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
+  ctx.fillText(i===5?'THỦ THIÊM  /  Q.2':i===3?'CHỢ MỚI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
   ctx.font='24px Hem444Panel, QUI, sans-serif';ctx.fillStyle='#fff4d8';
   ctx.fillText(chars[i].evolution.toUpperCase(),96,44,w-107);
   ctx.restore();

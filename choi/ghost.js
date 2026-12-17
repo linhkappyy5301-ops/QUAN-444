@@ -283,7 +283,8 @@ if(typeof location!=='undefined' && typeof URLSearchParams!=='undefined' &&
    new URLSearchParams(location.search).get('hero')==='dacol'){
  document.addEventListener('DOMContentLoaded',()=>{
   if(mode==='menu'&&chars[5]?.key==='ghost'){
-   chosen=5;selectHero();
+   if(!globalThis.Q75||Q75.unlocked(5))chosen=5;selectHero();
+   if(globalThis.Q75&&!Q75.unlocked(5)&&mode==='select')$('pick5')?.click();
   }
  },{once:true});
 }

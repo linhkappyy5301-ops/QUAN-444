@@ -139,6 +139,7 @@ const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#ffd36a',A:'#b7f764',B:
 function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 const _ldComplete=ldComplete;
 ldComplete=function(win){
+ if(ldRewarded||mode==='end')return;
  const was=ldRewarded,c=ldContract;_ldComplete(win);
  const ok=win&&ldRewarded&&!was;let g=win?grade():'D',bonus=ok?GRADE_BONUS[g]:0;
  if(ok&&bonus){LD.coins+=bonus;ldSave();try{const pf=$('dialog').querySelector('.ldProfile');if(pf&&typeof ldProfile==='function')pf.outerHTML=ldProfile()}catch(e){}}
