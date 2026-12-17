@@ -130,14 +130,12 @@ function hall(room){
  fresh.innerHTML=[3,4,5].map(cell).join('');
  const h=document.createElement('div');h.className='hall78';h.append(paint,fresh);
  stage.append(h);stage.classList.add('rooms78');
- // Hai mũi tên chỉ hiện khi màn hẹp phải cuộn ngang.
  room.insertAdjacentHTML('beforeend','<button type="button" class="go78 prev78" id="hallPrev78" aria-label="Về phòng Xuân Về" title="Phòng Xuân Về">‹</button><button type="button" class="go78 next78" id="hallNext78" aria-label="Sang ba phòng kế bên" title="Ba phòng kế bên">›</button>');
  const mid=()=>{for(const g of room.querySelectorAll('.go78'))g.style.top=Math.round(stage.offsetTop+stage.offsetHeight*.42-20)+'px'};
- mid();addEventListener('resize',mid,{passive:true});
- const scrollTo=el=>{const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();stage.scrollBy({left:r.left-s.left,behavior:'smooth'})};
- by('hallPrev78').onclick=()=>scrollTo(paint);by('hallNext78').onclick=()=>scrollTo(fresh);
- const wing=()=>room.classList.toggle('far78',stage.scrollLeft>stage.clientWidth*.4);
- stage.addEventListener('scroll',wing,{passive:true});wing();
+ // Đổi cánh bằng nút. Chỉ giữ nhóm đang xem trong thứ tự bàn phím.
+ const setWing=far=>{room.classList.toggle('far78',far);mid()};
+ by('hallPrev78').onclick=()=>setWing(false);by('hallNext78').onclick=()=>setWing(true);
+ setWing(false);
  [3,4,5].forEach(i=>by('talk57-'+i).onclick=()=>pick(i));
  trio.forEach(b=>{const i=Number(b.id.slice(-1));b.addEventListener('click',()=>{sel=i;paintTrain()})});
  // Nút "câu tiếp" của interface57 chỉ biết bộ ba.

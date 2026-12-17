@@ -64,11 +64,11 @@ async function test(b,width,height){
   assert.deepEqual(await p.evaluate(()=>[document.getElementById('hd78quick').open,JSON.parse(localStorage.getItem('qt444-huongdan-v1')).seen]),[false,1]);
   await p.reload({timeout:90000});await p.waitForTimeout(1600);
   assert.equal(await p.evaluate(()=>document.getElementById('hd78quick').open),false,'skip remembered');
-  // CÁCH CHƠI: four tabs, ten tips, full key sheet still reachable.
+  // CÁCH CHƠI: four tabs, twelve tips, full key sheet still reachable.
   await press('#how');
   assert.equal(await p.evaluate(()=>document.getElementById('hd78guide').open),true);
   assert.deepEqual(await p.locator('#hd78guide .tabs78 button').allTextContents(),['Điều khiển','Vòng chơi','Mẹo','Lộ trình']);
-  await press('#hd78tab-tips');assert.equal(await p.locator('#hd78guide .tips78 li').count(),10);
+  await press('#hd78tab-tips');assert.equal(await p.locator('#hd78guide .tips78 li').count(),12);
   await press('#hd78tab-road');assert.equal(await p.locator('#hd78guide .road78 li').count(),7);
   assert.equal(await p.locator('#hd78guide .road78 .next78').count(),1);
   await press('#hd78tab-keys');await press('#hd78full');

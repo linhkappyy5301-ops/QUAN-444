@@ -220,7 +220,8 @@ function sceneOf(){
 // One HTML element as a low-cost fallback. Never jump straight from one file to the next.
 function mediaFallback(score,scene,force){
  const m=$m();if(!m)return;
- const id=score.cue(scene),url=score.path(id)+'?mix=783',target=score.level()*.61;
+ const id=score.cue(scene),url=score.path(id)+'?mix=783';
+ const targetLevel=()=>score.level()*(score.mixGain?.(id)??.60),target=targetLevel();
  const t=Date.now();
  if(M.mediaRequest!==id){M.mediaRequest=id;M.mediaAt=t}
  if(M.mediaTimer){
@@ -229,22 +230,23 @@ function mediaFallback(score,scene,force){
   if(M.hadMedia)fadeMp3(target,.6);
  }
  function open(){
-  const target=score.level()*.61;
+  const target=targetLevel();
   M.mediaTimer=null;
   let off=false;try{off=mute}catch{}
   if(off||M.score||M.mediaRequest!==id)return;
   if(m.getAttribute('src')!==url)m.src=url;
   m.loop=true;m.volume=0;M.curId=id;M.context=scene;
   M.hadMedia=true;M.mediaLevel=target;M.mediaSince=Date.now();
-  fadeMp3(target,1.65);
+  fadeMp3(target,2.6);
  }
  if(!M.hadMedia){open();return}
  if(M.curId===id){
   if(M.mediaLevel!==target||force&&m.paused){M.mediaLevel=target;fadeMp3(target,.65)}
   return;
  }
- if(t-M.mediaAt<1900||t-M.mediaSince<6800)return;
- M.mediaTarget=id;fadeMp3(0,1.2);M.mediaTimer=setTimeout(open,1260);
+ const sameSong=M.curId?.split('-')[0]===id.split('-')[0];
+ if(t-M.mediaAt<(sameSong?550:2400)||t-M.mediaSince<6800)return;
+ M.mediaTarget=id;fadeMp3(0,1.9);M.mediaTimer=setTimeout(open,1960);
 }
 function refresh(force){
  let muted=false;try{muted=mute}catch(e){}

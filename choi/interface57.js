@@ -19,12 +19,9 @@
  };
  const ink = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
  title.querySelectorAll('[data-ink]').forEach(el=>el.insertAdjacentHTML('afterbegin',ink(el.dataset.ink)));
+ // Trình duyệt không hỗ trợ toàn màn hình vẫn có lối vào bằng biểu tượng trên màn hình chính.
  const full=by('full57');
- if(!document.fullscreenEnabled) full.remove();
- else {
-   full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.remove()}};
-   document.addEventListener('fullscreenchange',()=>{full.title=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';full.setAttribute('aria-label',full.title)});
- }
+ full.onclick=()=>window.Q791Screen?.toggle();
  const restArt=['assets/human-idle.png','assets/motion/dung-idle.webp','assets/motion/linh-idle.webp'];
  const entries=()=>Array.from(nav.children);
  const mark=el=>entries().forEach(b=>b.classList.toggle('hot57',b===el));

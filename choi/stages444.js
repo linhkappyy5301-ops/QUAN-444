@@ -1,6 +1,6 @@
 'use strict';
 // QUẬN 444 · v4.2 "QUA ẢI"
-// Hợp đồng F–S gồm 3–5 khu. Giữ mục tiêu tích luỹ và chỉ trả thưởng ở cổng cuối.
+// Kèo thường gồm 2–3 ải. Giữ mục tiêu tích luỹ và chỉ trả thưởng ở cổng cuối.
 //  · Mỗi ải có 0–2 công trình (không lặp lại trong cùng hợp đồng) + vật cản thấp để núp đạn.
 //  · Dị thể ra theo đợt; dọn sạch ải + đủ phần mục tiêu của ải thì CỬA ẢI mở.
 //  · 3 loại dị thể mới: Ốc Phun (bắn xa), Dơi Ăng-ten (bay, bổ nhào), Chó Sắt (vồ). Tên tạm, chờ chủ dự án duyệt.
@@ -60,8 +60,15 @@ const Q4_WEIGHT={0:[['crawler',4],['pounce',2],['spit',2],['bat',2],['fly',1],['
 // Tên/hồ sơ dị thể thường theo khu (dùng bảng hồ sơ & thẻ của ChatGPT bản 4.1)
 const Q4_VARIANTS={0:{crawler:['bo','gac','hoa','meo'],fly:['song','cot']},1:{crawler:['bo','bao','hoa'],fly:['cot','loc','bao']},2:{crawler:['meo','hoa','bo'],fly:['song','cot']},3:{crawler:['gac','bo'],fly:['loc','song']}};
 
-const Q4_LENGTH={F:3,E:3,D:4,C:4,B:4,A:5,S:5};
-function q4StageCount(c){return c?(Q4_LENGTH[c.rank]||3):1}
+const Q4_STORY_LENGTH={F:3,E:3,D:4,C:4,B:4,A:5,S:5};
+const q4StoryRoute=c=>c.a5||c.dem||c.special||c.song!=null;
+function q4StageCount(c){
+ if(!c)return 1;
+ if(q4StoryRoute(c))return Q4_STORY_LENGTH[c.rank]||3;
+ // Use only terms already on the offer so the card, brief and run agree.
+ const hard=['B','A','S'].includes(c.rank)&&(c.risk68===2||c.mod==='tinhnhue');
+ return c.boss||hard?3:2;
+}
 // Extend each district without recycling a room in the same route.
 for(const [id,base,name,tiles] of [
  ['doc','hem','DỐC CẦU ĐEN',['#253739','#213338','#243136','#1e2a30']],
@@ -82,6 +89,10 @@ function q4Weighted(z){let w=Q4_WEIGHT[z]||Q4_WEIGHT[0],sum=w.reduce((a,b)=>a+b[
 function q4MakePlan(c){
  c=c||{zone:0,rank:'A',c:4,s:2,k:4,boss:false};
  let n=q4StageCount(c),out=[],used=new Set(),zoneId=[0,1,2,3].includes(c.zone)?c.zone:0,street=ldShuffle([...Q4_ZONETHEMES[zoneId===1?0:zoneId]]),b3=ldShuffle([...Q4_ZONETHEMES[1]]),shopGiven=false;
+ // Shortcuts can remove two enemies from each non-boss room after the first.
+ // Count only the two initial escorts in a boss room, never summons.
+ const regular=n-(c.boss?1:0),cuts=q4StoryRoute(c)?0:2*(regular-1);
+ const quota=Math.max(c.k||0,c.optK||0)+cuts-(c.boss?2:0);
  for(let i=0;i<n;i++){
   let last=i===n-1,z=c.zone===1&&(n===1||i>0)?1:0,isBoss=!!(c.boss&&last),theme=isBoss?'xa':z?b3[i-1]:street[i%street.length],roomZone=z?1:zoneId===1?0:zoneId;
   let r=q4R(),count=isBoss?0:r<.2?0:r<.65?1:2,kinds=[],kiosk=null;
@@ -93,8 +104,10 @@ let ks=Object.keys(Q4_KIOSKS).filter(k=>!used.has(k));if(ks.length){kiosk=q4Pick
   let cut=(v,j)=>Math.round(v*j/n);
   out.push({i,n,z,zone:roomZone,theme,boss:isBoss,kinds,kiosk,down:c.zone===1&&z===0&&!last,
    needC:cut(c.c||0,i+1),needS:cut(c.s||0,i+1),addC:cut(c.c||0,i+1)-cut(c.c||0,i),addS:cut(c.s||0,i+1)-cut(c.s||0,i),
-   kill:Math.max(Q4_PRESSURE[c.rank]?.[i]||3,Math.ceil((c.k||0)/n))});
+   kill:Math.max(Q4_PRESSURE[c.rank]?.[i]||3,isBoss?0:Math.floor((quota+i)/regular))});
  }
+ // Offer the extra scan at the final stop. It never locks the gate.
+ out[n-1].addS+=Math.max(0,(c.optS||0)-(c.s||0));
  // A contract has one distinct attack pattern per room. Introduce pursuit
  // before ranged formations on a first run, then vary the route by district.
  const order=c.a5==='tut'?['chase','flood','cross']:ldShuffle(['chase','flood','cross','signal','embers']);
@@ -226,7 +239,7 @@ function q4Enter(i){
  Object.assign(player,{x:START.x,y:START.y,z:0,vz:0,vx:0,vy:0,face:1,dx:1,dy:0,inv:1,dash:0,attack:0,ground:true,jumps:0});ixCam=player.x+120;iyCam=player.y;checkpoint={...START};
  let avoid=[{x:START.x,y:START.y},{x:EXIT.x,y:EXIT.y}];
  crystals=[];let nC=s.addC+((ldContract?.c||0)>0?1:0);for(let k=0;k<nC;k++){let p=q4Spot(140,avoid);avoid.push(p);crystals.push({x:p.x,y:p.y,type:(k+i)%2?'iron':'blood',got:false})}
- specimens=[];let base=s.needS-s.addS;for(let k=0;k<s.addS;k++){let p=q4Spot(160,avoid),d=S_POS[(base+k)%S_POS.length];avoid.push(p);specimens.push({x:p.x,y:p.y,name:d[2],type:d[3],desc:d[4],got:false})}
+ specimens=[];let base=i?Q4.plan[i-1].needS:0;for(let k=0;k<s.addS;k++){let p=q4Spot(160,avoid),d=S_POS[(base+k)%S_POS.length];avoid.push(p);specimens.push({x:p.x,y:p.y,name:d[2],type:d[3],desc:d[4],got:false})}
  heals=[];for(let k=0;k<(s.boss?2:1);k++){let p=q4Spot(120,avoid);heals.push({x:p.x,y:p.y,got:false})}
  const list=[],pack=Q4_PACKS[s.pattern];
  for(let k=0;k<(s.boss?2:s.kill);k++){

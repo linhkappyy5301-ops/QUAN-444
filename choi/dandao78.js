@@ -13,16 +13,16 @@
  const prev=icon('M19 12H5m6-6-6 6 6 6'),next=icon('M5 12h14m-6-6 6 6-6 6');
  function itinerary(root){
   const one=s=>root.querySelector(s);
-  const job=one('.job72 strong').textContent,person=one('.local72 strong').textContent;
+  const person=one('.local72 strong').textContent;
   const calendar=G.Q72Life.read(),left=2-calendar.slot%2;
   return [
-   ['.mission72','Hợp đồng','Bắt đầu từ đây','Thử kèo <b>hạng F</b> cùng Lê Duy. Giữa các ải, chọn <b>1 trong 2 hướng</b> để nâng cấp. Qua ải 3, đến cổng sáng nhận thưởng.','Nhận kèo'],
+   ['.mission72','Hợp đồng','Bắt đầu từ đây','Thử kèo <b>hạng F</b> cùng Lê Duy. Giữa các ải, chọn <b>1 trong 2 hướng</b> để nâng cấp. Qua ải cuối, đến cổng sáng nhận thưởng.','Nhận kèo'],
    ['.shift72','Lịch trên đảo','Mỗi ngày có 2 lượt','Còn <b>'+left+' lượt</b> hôm nay. Sáng chọn việc, tối tới điểm <b>Hẹn</b> để lấy thêm 1 manh mối. Chỉ chốt việc, vào trận hoặc thu bài mới mất lượt.'],
-   ['.job72','Việc làm thêm',job,'Hoàn thành việc này để nhận ít nhất <b>12 xu vào quỹ phòng thu</b>. Dùng quỹ để mời Dacol góp nhịp khi thu âm.','Xem việc'],
+   ['.viec72','Giúp xóm','Giao cơm hay đào đá?','Giao cơm giúp Cô Tư được <b>24 xu quỹ</b>. Đào đá cùng Linh lấy <b>tinh thể</b> để nâng cấp ở Trụ sở. Mỗi việc <b>+1 thân tình</b>.','Chọn việc'],
    ['.local72','Chuyện trong phố',person,'Nghe chuyện của cư dân rồi chọn cách đáp. Ưu tiên câu có nhãn <b>Manh mối</b> nếu muốn điều tra bí ẩn trong tuần.','Gặp cư dân'],
    ['.crew72','Đồng đội','Hẹn đội để làm thân','Gặp đồng đội để nghe chuyện và thu âm thanh mới. Muốn mở <b>Phương Linh</b> vào đội chiến đấu, hãy thắng 3 hợp đồng.','Hẹn đội'],
-   ['.studio72','Phòng thu','Tự phối một bài','Ghép âm của người đã giữ hẹn vào bản thu cuối. Tín sẽ đọc tên họ trên <b>Radio 444</b>. Tuần sau họ tặng 1 manh mối.','Vào phòng thu'],
-   ['.clues72','Mắt đảo','Lạc hướng thì dò sóng','Bật <b>Dò sóng</b> để thấy đường đến manh mối. Tìm đủ 4 trong tuần để mở kết thúc thứ ba. Dò sóng không tốn lượt.','Dò sóng'],
+   ['.studio72','Phòng thu','Tự phối một bài','Mời Dacol tốn <b>12 xu quỹ</b>. Ghép âm của người giữ hẹn để Tín đọc tên họ trên <b>Radio 444</b>. Tuần sau có thêm 1 manh mối.','Vào phòng thu'],
+   ['.clues72','Tìm manh mối','Đổi kết truyện Chủ nhật','Chạm <b>Tìm manh mối</b> rồi bấm gợi ý dưới bản đồ. Chọn câu sáng lên. Mốc <b>2 và 4 manh mối</b> đổi kết truyện trên Radio 444.','Tìm manh mối'],
    ['.dock72','Cuối tuần','Nghe lại chuyện trên đảo','Mở <b>Sổ tay</b> để xem nhật ký và tiêu bản quét được từ quái. Sau 14 lượt, nghe <b>Radio 444</b> để biết tuần này kết thúc ra sao.','Nhận kèo']
   ].map(([selector,tag,title,body,action])=>({target:one(selector),tag,title,body,action}));
  }
@@ -92,12 +92,12 @@
   const vertical=Math.max(top,h-bottom)-pad-space;
   const aside=horizontal>=Math.min(width,310)&&(w>850||vertical<228)||horizontal>=160&&vertical<184;
   if(aside)width=Math.min(width,horizontal);
-  box.classList.remove('compact788','scroll788');
+  box.classList.remove('compact788');box.querySelector('#text788').style.removeProperty('font-size');
   box.style.width=width+'px';
   box.style.maxHeight=(aside?h-2*pad:Math.max(140,vertical))+'px';
   if(box.scrollHeight>box.clientHeight+12){
    box.classList.add('compact788');
-   if(box.scrollHeight>box.clientHeight+12)box.classList.add('scroll788');
+   for(let sz=15;sz>=12&&box.scrollHeight>box.clientHeight+2;sz--)box.querySelector('#text788').style.setProperty('font-size',sz+'px','important');
   }
   const height=box.offsetHeight;
   const below=bottom+space+height<=h-pad||top<h-bottom;
@@ -139,7 +139,8 @@
   help.type='button';help.className='help788';help.innerHTML=compass+'<span>Hướng dẫn</span>';
   help.title='Hướng dẫn trên đảo';help.setAttribute('aria-label',help.title);help.onclick=()=>start(root);
   root.querySelector('.shift72').before(help);
-  if(!toured&&!read()&&((novice()&&!params.has('khach'))||params.has('huongdan')))start(root);
+  G.Q791Screen?.mount(help);
+  if(!toured&&!read()&&params.has('huongdan'))start(root);
  }
  new MutationObserver(attach).observe(dlg,{childList:true,attributes:true,attributeFilter:['open']});
  // Đánh dấu kèo F nhẹ nhất mà không đổi thứ tự hoặc chọn thay người chơi.

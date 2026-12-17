@@ -334,5 +334,24 @@
      ]}
    ]}
  ];
- globalThis.Q72Days={chapters,heroes,jobs,locals,tracks,sounds};
+ // Những việc tự tay làm dùng cùng thân tình, quỹ và lời hẹn với lượt trò chuyện.
+ const errands=[
+  {id:'photo',title:'Chụp quái vật',kind:'hero',index:1,choice:'art',sound:4,
+   place:'Hẻm Tôn Đản',bg:'ban71/z0b',sprite:'motion/dung-idle',
+   ask:'“Canh cho nó vô giữa khung rồi bấm máy nghen!”',
+   gift:'Cuộn phim ba dị thể',result:'Dũng rọi ba tấm ảnh. Con nào cũng ngó thẳng vô ống kính. “Tui có kêu tụi nó cười đâu ta?”'},
+  {id:'mine',title:'Đào tinh thể',kind:'hero',index:2,choice:'clue',sound:1,
+   place:'Cống ngầm B3',bg:'ban71/z1b',sprite:'motion/linh-idle',
+   ask:'“Mỗi hàng một mảnh. Đào theo mũi tên là gặp.”',
+   gift:'Dấu đá B3',result:'Linh ghép ba mảnh thành một viên. “Gom đủ bốn viên thì về Trụ sở luyện chiêu đầu nha.”'},
+  {id:'rice',title:'Giao cơm',kind:'job',index:0,choice:'cash',sound:3,
+   place:'Quán cơm tấm',bg:'tape/dawn',sprite:'saigon444/npc/co-tu',
+   ask:'“Hai hộp, hai chỗ. Đi lẹ cho cơm còn nóng con!”',
+   gift:'Phiếu cơm thêm trứng',result:'Cả hai hộp tới nơi còn nóng. Cô Tư gọi Duy về lấy hộp thứ ba. “Của con. Ngồi xuống ăn cho cô.”'},
+  {id:'leaf',title:'Phát tờ rơi',kind:'job',index:3,choice:'bond',sound:3,
+   place:'Chợ Đêm',bg:'ban71/z2a',sprite:'npc-sen',
+   ask:'“Coi người ta cần gì rồi đưa tờ rơi đúng sạp nha.”',
+   gift:'Tờ rơi Chợ Đêm',result:'Khách tìm tới đúng sạp. Dì Sen cất tờ cuối cho Duy. Lật ra sau có cả đường tắt về nhà.'}
+ ];
+ globalThis.Q72Days={chapters,heroes,jobs,locals,tracks,sounds,errands};
 })();

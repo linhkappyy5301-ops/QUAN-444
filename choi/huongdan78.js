@@ -113,20 +113,22 @@ const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Nhận lệnh','Trên đảo, chọn Nhận kèo. Dùng Lê Duy và chọn hợp đồng hạng F ở mức Thường. Chỉ mất lượt khi vào trận.'],
  ['Vào phố','Theo mũi tên đến mục tiêu. Giữ nút đánh để tự nhắm, lướt ngang khi thấy vệt đỏ.'],
- ['Qua ải','Mỗi kèo có 3–5 ải. Hạ hết quái, nhặt đủ tinh thể và quét đủ mẫu theo yêu cầu. Giữa hai ải, chọn 1 trong 2 hành động để nâng cấp.'],
+ ['Qua ải','Đa số kèo có 2 ải. Kèo khó có thể có 3 ải, kèo đặc biệt có thể dài hơn. Hạ hết quái, nhặt đủ tinh thể và quét đủ vật chứng. Giữa hai ải, chọn 1 trong 2 hành động để nâng cấp.'],
  ['Rút về','Ở ải cuối, hoàn thành mục tiêu rồi đến cổng sáng để nhận xu, kinh nghiệm và tinh thể.'],
  ['Nâng cấp','Về Trụ sở, dùng xu và tinh thể ở Xưởng Sắt để tăng máu và sức đánh trước kèo tiếp theo.']
 ];
-const LATER='Bàn bài, Hẻm lạ, ĐĨA 444, Trang phục, Quan hệ, việc phụ trên đảo (phụ quán, thu âm…), điểm danh mỗi ngày';
+const LATER='Bàn bài, Hẻm lạ, ĐĨA 444, Trang phục, Quan hệ, điểm danh mỗi ngày';
 const TIPS=[
  ['Kèo đầu','Nhận kèo trên đảo để kiếm manh mối. Muốn tập đánh mà giữ lượt trên đảo, chọn Đánh nhanh từ menu.'],
+ ['Giúp xóm','Chụp quái cùng Dũng để tăng sáng tạo. Giao cơm cho Cô Tư được 24 xu quỹ, phát tờ rơi cho Dì Sen tăng tiếng tăm. Mỗi việc cộng 1 thân tình.'],
+ ['Đào đá cùng Linh','Ba mảnh đổi được 1 tinh thể. Nâng cấp đầu ở Xưởng Sắt tốn 2 tinh thể và 50 xu. Luyện chiêu đầu tốn 4 tinh thể.'],
  ['Chọn hạng vừa sức','Hạng càng cao quái càng lì, thưởng càng dày. Mới chơi cứ ăn kèo ngang hoặc thấp hơn hạng mình; bảng luôn có ít nhất một kèo như vậy.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' gần đám quái: tụi nó bị đánh dấu 5 giây, ăn thêm 25% sát thương và khựng một nhịp.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
  ['Khỏi canh hướng',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' là tự nhắm con gần nhất. Lo đứng chỗ an toàn là đủ.'],
  ['Hóa thân đúng lúc','Cần thanh lực đầy và ít nhất 4 đòn trúng; hóa thân kéo dài 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
  ['Đồng đội tới dần','Linh vô đội sau 3 hợp đồng; Dũng tới khi đã có Linh và thắng 2 kèo có quét dị thể sống. Hỗ trợ có hồi chiêu, giữ cho lúc bị vây.'],
- ['Tinh thể chỉ về khi thắng',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
+ ['Tinh thể trong kèo',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
  ['Xài tinh thể có thứ tự','Xưởng Sắt trước (+7 HP, +2 ATK mỗi cấp, cấp đầu rẻ), dư rồi mới Luyện chiêu.'],
  ['Để sau cũng được',LATER+': không gấp, không bỏ lỡ gì. Lo đánh cho quen tay trước.']
 ];

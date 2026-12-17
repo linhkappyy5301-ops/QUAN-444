@@ -29,7 +29,7 @@
 #dialog .join75 img{height:35px;width:35px;object-fit:cover;background:#151e20;border-radius:50%;border:1px solid #b9fae5}
 @media(max-width:600px){#stage72 .mates72{gap:4px}#dialog .trail75{font-size:14px}}
 /* Reward recap. Scroll only the report, never the actions. */
-#app #overlay #dialog.ldModal:has(>.summary75){
+#app #overlay #dialog.ldModal:not(.hidden):has(>.summary75){
  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
  grid-template-rows:auto minmax(0,1fr) auto!important;gap:9px 14px!important;align-content:start!important;
  overflow:hidden!important;max-height:calc(100dvh - 24px)!important;
@@ -54,7 +54,7 @@
  #app #overlay #dialog>.actions75>#db0{flex:1.32 1 0!important}
 }
 @media(orientation:landscape) and (max-height:550px){
- #app #overlay #dialog.ldModal:has(>.summary75){padding:10px 14px!important;gap:5px 12px!important}
+ #app #overlay #dialog.ldModal:not(.hidden):has(>.summary75){padding:10px 14px!important;gap:5px 12px!important}
  #app #overlay #dialog>.summary75{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center;align-content:start}
  #app #overlay #dialog>.summary75 :is(.join75,.trail75,.results){grid-column:1/-1}
  #app #overlay #dialog>.summary75 :is(.join75,.trail75){padding:4px 6px}

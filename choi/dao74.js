@@ -13,6 +13,7 @@
   job:[[775,847],[713,757],[669,697],[626,651],[627,582],[526,461],[474,411],[441,345],[374,297],[342,245]],
   mission:[...eye,[826,464],[809,412],[804,270]],
   crew:[[775,847],[713,757],[634,730],[456,650],[376,629],[288,587],[272,521]],
+  studio:[...eye,[982,541],[1140,538],[1240,526]],
   radio:[...east,[1189,309],[1250,229],[1251,38]]
  };
  function element(name,attrs){
@@ -64,7 +65,7 @@
     [...root.querySelectorAll('.l72answer')].find(b=>b.querySelector('span')?.textContent===link.reply);
    if(target){
     note.id='transmit74';
-    note.textContent=screen==='crew'?'Mắt đảo · Có tín hiệu':'Manh mối · Tốn 1 lượt';
+    note.textContent=screen==='crew'?'Chạm người sáng lên':'Chọn câu sáng · +1 manh mối';
     tag(target);
    }else link=null;
    return;
@@ -75,8 +76,8 @@
   const active=root.classList.contains('tuned72');
   const count=bar.querySelectorAll('.marks72 .lit').length;
   const label=bar.querySelector('small');
-  if(label)label.textContent=(active?'Tắt dò':count===4?'Dò đài':'Dò sóng')+' · '+count+'/4';
-  const tip=(active?'Tắt dò':'Dò manh mối')+' · '+count+'/4 · Không tốn lượt';
+  if(label)label.textContent=(active?'Quay lại':count===4?'Đã đủ':'Tìm manh mối')+' · '+count+'/4';
+  const tip=(active?'Tắt gợi ý':'Tìm manh mối để đổi kết truyện Chủ nhật')+' · '+count+'/4 · Không tốn lượt';
   for(const b of root.querySelectorAll('[data-life="eye"]')){
    b.title=tip;b.setAttribute('aria-label',tip);
   }
@@ -86,7 +87,7 @@
   if(!routes[key])return;
   msg.id='transmit74';pin.setAttribute('aria-describedby',msg.id);
   const head=msg.querySelector('small');
-  if(head)head.textContent='Mắt đảo  /  '+(pin.querySelector('strong')?.textContent||'Radio 444');
+  if(head&&!msg.matches('button'))head.textContent=pin.querySelector('strong')?.textContent||'Radio 444';
   trace(box,routes[key]);
  }
  new MutationObserver(decorate).observe(dialog,{childList:true,attributes:true,attributeFilter:['open']});

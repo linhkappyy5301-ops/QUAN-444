@@ -1,4 +1,4 @@
-// QUẬN 444 · 7.8.7 · Sixteen bars per passage.
+// QUẬN 444 · 7.9.1 · Một dòng nhạc xuyên suốt từ đảo vào trận.
 (()=>{
  'use strict';
  const G=globalThis, qm=G.Q4Music;
@@ -16,27 +16,19 @@
  };
  const chapters={vndna:'vndna',taivisao:'xac',randen:'ran',tet:'tet',saobang:'sao',
     savemysoul:'save',xacthienthan:'xac',cuixuong:'cui',thanchet:'than'};
- const districts=['tron','ran','vndna','sao'];
- const rotation=[...districts,'cui','xac','than','save'];
+ // Only an authored sequence changes the song. Menus, room layouts, bosses,
+ // team swaps and brief hunts share a single ordered listening session.
+ const rotation=['save','tron','ran','vndna','sao','cui','xac','than'];
  const path=id=>(id.startsWith('tet-')?'nhac/444/':'nhac/783/')+id+'.mp3';
  const useVoice=id=>/-[ab]$/.test(id);
+ const mixGain=id=>useVoice(id)?.50:.60;
  const title=id=>songs[id.split('-')[0]][0];
- let run=-1;
- if(typeof Q4!=='undefined')Q4.onEnter.push((spec,i)=>{
-  if(i===0&&typeof ldAccepted!=='undefined'&&ldAccepted&&!spec?.practice)run=(run+1)%rotation.length;
- });
- function select({scene,hub,zone}){
-  if(Number.isInteger(hub))return (districts[hub]||'tron')+'-a';
-  if(scene==='menu')return 'save-bed';
-  if(scene==='hq')return 'save-a';
-  if(scene==='duel')return 'vndna-a';
-  if(scene==='story')return 'xac-a';
-  const named=scene.startsWith('bai_')?chapters[scene.slice(4)]:null;
-  if(named)return named==='tet'?'tet-high':named+'-a';
-  if(G.Q64Meteor?.active&&G.Q64Meteor.state?.phase==='hunt')return 'sao-a';
-  if(typeof active!=='undefined'&&active===5)return 'ran-a';
-  if(scene==='boss')return 'than-a';
-  return rotation[(Math.max(0,run)+(zone||0))%rotation.length]+'-a';
+ const featured=scene=>scene==='story'?'xac':scene==='duel'?'vndna':
+  scene.startsWith('bai_')?chapters[scene.slice(4)]:null;
+ function select({scene,current}){
+  const fixed=featured(scene);
+  if(fixed)return fixed==='tet'?'tet-high':fixed+'-bed';
+  return current&&rotation.includes(song(current))?current:'save-bed';
  }
  // Keep one musical timeline when looking at the case file, pausing or talking.
  const modal=new Set(['route786','case77','entry69','pause','perk','demTalk','demEnd','demReceipt','encounter5','archive5','rival','shop','dying','archive','help','dialog']);
@@ -44,22 +36,24 @@
  const hold=()=>modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
  const lastVoice={};
  function cue(scene){
-  const M=qm._M,h=G.Q444StreetHub;
-  const current=live?.id||(M.hadMedia?M.curId:null);
+  const M=qm._M,current=live?.id||(M.hadMedia?M.curId:null);
   if(hold()&&(current||desired))return current||desired;
   if(['duel5','duelEnd5'].includes(modeNow()))scene='duel';
-  const initial=select({scene,hub:h?.active?h.position.zone:null,zone:typeof Q4==='undefined'?0:Q4.zone});
-  const k=song(initial);
-  if(k==='tet')return initial;
-  // Each arrival opens with a full instrumental phrase, even on named maps.
-  if(!current||song(current)!==k)return k+'-bed';
-  // Leave a few bars for street sounds between vocal passages.
+  const initial=select({scene,current}),k=song(initial);
+  if(!current||song(current)!==k||k==='tet'){delete lastVoice[k];return initial}
+  // Request the next section two bars early. Web Audio starts it on the
+  // sixteen-bar boundary. The media fallback waits for its own fade.
   const bars=live?(live.c.currentTime-live.at)/live.bar:(Date.now()-M.mediaSince)*songs[k][1]/240000;
+  if(bars<14)return current;
+  // Beat → verse A → beat → verse B. Cúi Xuống has just one verse.
+  if(!featured(scene)&&(current.endsWith('-b')||k==='cui'&&!useVoice(current)&&lastVoice[k])){
+   const next=rotation[(rotation.indexOf(k)+1)%rotation.length];
+   delete lastVoice[next];return next+'-bed';
+  }
   if(useVoice(current)){
    lastVoice[k]=current;
-   return bars>=13.1?k+'-bed':current;
+   return k+'-bed';
   }
-  if(bars<5.15)return current;
   return k+(k!=='cui'&&lastVoice[k]===k+'-a'?'-b':'-a');
  }
  const cache=new Map(),loading=new Map(),missed=new Map(),voices=new Set();
@@ -135,9 +129,10 @@
   const now=c.currentTime,old=live,bar=buf.duration/16;
   const cross=!!old&&song(old.id)!==song(id);
   const aligned=old&&!cross&&!old.id.endsWith("-b")&&!id.endsWith("-b");
-  const count=old?Math.ceil((now+.03-old.at)/old.bar):0;
+  const elapsed=old?(now+.03-old.at)/old.bar:0;
+  const count=elapsed>=14?Math.ceil(elapsed/4)*4:Math.ceil(elapsed);
   const at=old?old.at+count*old.bar:now+.03;
-  const fade=old?(cross?Math.max(3.4,2*old.bar):old.bar*(useVoice(id)?3:2)):1.65;
+  const fade=old?old.bar*(cross?4:3):2.2;
   const node=c.createBufferSource(),out=c.createGain();
   node.buffer=buf;node.loop=true;node.connect(out);
   // Smooth the attack of a different tempo as if it were coming round a corner.
@@ -148,7 +143,7 @@
    filter.frequency.exponentialRampToValueAtTime(12700,at+fade);
    out.connect(filter);filter.connect(master);
   }else out.connect(master);
-  const gain=.60;
+  const gain=mixGain(id);
   const offset=aligned?(count+old.offset)%16:0;
   const v={id,node,c,out,filter,at,bar,offset,gain};
   node.onended=()=>{voices.delete(v);node.disconnect();out.disconnect();filter?.disconnect()};
@@ -173,8 +168,8 @@
   if(id!==request){request=id;since=now}
   if(id===live.id||now<settled)return live.id;
   const different=song(id)!==song(live.id);
-  const delay=different?1.6:.18;
-  const minimum=different?4.5:0;
+  const delay=different&&featured(scene)?2.4:.18;
+  const minimum=different?6:0;
   if(now-since<delay||now-live.at<minimum)return live.id;
   return id;
  }
@@ -222,5 +217,5 @@
  }
  const toggle=document.getElementById('mute');
  if(toggle&&typeof toggleMute==='function')toggle.onclick=()=>toggleMute();
- G.Q444Score={update,stop,finish,hold,level,setVolume,select,cue,path,title,chapters,songs,state:()=>({desired,now:live?.id||'',pending,buffers:cache.size,voices:voices.size,volume})};
+ G.Q444Score={update,stop,finish,hold,level,mixGain,setVolume,select,cue,path,title,chapters,songs,state:()=>({desired,now:live?.id||'',pending,buffers:cache.size,voices:voices.size,volume})};
 })();

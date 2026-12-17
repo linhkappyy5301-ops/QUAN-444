@@ -5,7 +5,7 @@
  const dlg=by('life72'),quick=by('life72Open'),main=by('start');
  if(!D||!dlg||!quick||!main||!G.Q60Quick)return;
  const native=typeof dlg.showModal==='function';
- const {heroes,jobs,locals,tracks,sounds,chapters}=D;
+ const {heroes,jobs,locals,tracks,sounds,chapters,errands}=D;
  const days=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
  const key='qt444-life-v1',rosters={hero:heroes,job:jobs,local:locals};
  const index=(n,list)=>Number.isInteger(n)&&n>=0&&n<list.length;
@@ -112,13 +112,37 @@
   if(!turnOK(id)||!Object.hasOwn(rosters,kind)||!index(i,rosters[kind]))return false;
   const who=rosters[kind][i],options=scene(kind,i).choices;
   if(!index(opt,options))return false;
-  const c=options[opt],k=kind+i,level=bond(kind,i),pay=(kind==='job'?12:0)+(c.kind==='cash'?12:0);
-  s.bonds[k]=level+1;
-  const trust=c.kind==='bond'||level===1;
-  s.cash+=pay;if(trust)s.rep++;if(c.kind==='art')s.art++;if(c.kind==='clue')s.clues++;
-  addSound(c.sound);keep(c.gift);
-  const gains=[pay&&'+'+pay+' xu quỹ',trust&&'+1 tiếng tăm',c.kind==='art'&&'+1 sáng tạo',c.kind==='clue'&&'+1 manh mối'].filter(Boolean);
-  return spend({kind,index:i,choice:c.kind,title:who.task,text:c.result,gift:c.gift,sound:c.sound,reward:gains.join(' · ')||'Thân hơn với '+who.name});
+  const c=options[opt];
+  return help({kind,index:i,choice:c.kind,title:who.task,result:c.result,gift:c.gift,sound:c.sound});
+ }
+ function wages({kind,index:i,choice,id}){
+  const pay=(kind==='job'?12:0)+(choice==='cash'?12:0),trust=choice==='bond'||bond(kind,i)===1;
+  const gains=[id==='mine'&&'+1 tinh thể',pay&&'+'+pay+' xu quỹ',trust&&'+1 tiếng tăm',choice==='art'&&'+1 sáng tạo',choice==='clue'&&'+1 manh mối'].filter(Boolean);
+  return {pay,trust,reward:gains.join(' · ')||'Thân hơn với '+rosters[kind][i].name};
+ }
+ function help(task){
+  const {kind,index:i,choice,title,result:text,gift,sound}=task,{pay,trust,reward}=wages(task);
+  s.bonds[kind+i]=bond(kind,i)+1;
+  s.cash+=pay;if(trust)s.rep++;if(choice==='art')s.art++;if(choice==='clue')s.clues++;
+  addSound(sound);keep(gift);
+  if(!spend({kind,index:i,choice,title,text,gift,sound,reward}))return false;
+  if(task.id==='mine'){LD.crystals=(LD.crystals||0)+1;ldSave()}
+  return true;
+ }
+ function errandsView(id,first){
+  const h=tonight();
+  const list=errands.map(t=>({...t,who:rosters[t.kind][t.index],reward:wages(t).reward,
+   timing:h?matches(h,t)?'Giữ hẹn · +1 manh mối':'Sẽ lỡ hẹn với '+h.name:
+      s.slot%2?'Lượt cuối ngày':'Tối nay · '+invite(t).label}));
+  G.Q79Work.mount(dlg,{list,button,icon,esc,first,done:i=>{
+   if(!dlg.open||view!=='viec'||!index(i,errands))return;
+   const t=errands[i];
+   if(!turnOK(id)){goto('home');return}
+   pick={kind:t.kind,index:t.index};
+   const ok=help(t);
+   goto(ok?'result':'home');
+   if(ok)G.Q79News?.island(dlg,s);
+  }});
  }
  function record(track,a,b,vocal,id=clock(),guest=false){
   if(!turnOK(id)||!mixOK({track,a,b,vocal})||!unlocked(track)||!s.sounds.includes(a)||!s.sounds.includes(b)||
@@ -365,7 +389,7 @@
    am.choice==='clue'?['“Đưa đây, tui rọi phim. Coi ai đứng ngoài khung hình.”','“Đá nhớ cả hơi tay. Anh chắc muốn coi chứ?”','“Tôi cho tụi nhỏ vẽ lại. Người lớn quên nhanh lắm.”','“Để dưới kính đi. Thử coi ai đang nhìn lại mình.”','“Khỏi mở loa. Cái cầu này nghe giùm được.”'][pick.index-1]:
    am.choice==='bond'?'“Hồi sáng có người nói con chịu làm. Tối nay thử coi.”':
    ['“Tiền công sáng nay có số sê-ri trùng với tiền chuộc.”','“Đừng đưa tiền. Chú chở đi coi người trả lương cho con.”','“Chú cho con xin đồng xu. Con chỉ chú chỗ họ giấu tên.”','“Tờ này mới in. Sao trên băng cũ đã nghe tiếng đếm?”','“Xu dính mỡ của cô Tư hả? Dì quét ra cả nắm bên miệng cống.”','“Tui cá một đĩa ốc. Tờ này mai trả về tay ông.”','“Có chữ ký của anh trên phiếu trả công. Từ năm ngoái.”'][pick.index]);
-  const quote=reply|| (albumPage()?'Quét lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.':p?p.lines[Math.min(2,bond(pick.kind,pick.index))]:rec?chapter.title:chapter.days[day]);
+  const quote=reply|| (albumPage()?'Quét lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.':p?p.lines[Math.min(2,bond(pick.kind,pick.index))]:rec?chapter.title:night?nightSignals[(w-1)%nightSignals.length][day]:chapter.days[day]);
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
    '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
    (rec?cassette(w,view==='radio'?s.tapes[tape]:view==='result'?s.mix:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>')+
@@ -417,7 +441,7 @@
   return '<section class="arrival72">'+
     '<small><i></i> Tuần '+number(s.week)+' &nbsp; / &nbsp; Bến Tôn Đản · 04:44</small>'+
     '<h2 id="lifeTitle72">Quận <b>444</b></h2>'+
-    '<strong>Sáng nhận việc. Tối giữ hẹn. Chủ nhật lên sóng.</strong>'+
+    '<strong>Mỗi ngày chọn 2 việc. Gom manh mối để đổi kết truyện Chủ nhật.</strong>'+
     '<p>'+esc(log)+'</p>'+button('home','Lên đảo '+icon('next'),'sail72')+
     '</section>';
  }
@@ -456,6 +480,8 @@
  // Only point at a clue that is obtainable on this shift with the current bonds.
  function rumor(job,local){
   if(s.clues>=4)return {line:'Nghe đủ bốn giọng rồi. Chủ nhật nhớ mở Radio 444.',pin:'radio'};
+  const h=tonight();
+  if(h)return {line:h.label,pin:pins[h.kind],code:h.kind+'-'+h.i};
   const options=[['local',local],['job',job],...heroes.map((_,i)=>['hero',(i+s.slot)%heroes.length])];
   for(const [kind,i] of options){
    const clue=scene(kind,i).choices.find(c=>c.kind==='clue');
@@ -463,10 +489,35 @@
   }
   return {line:'Thắng một hợp đồng. Nhớ giữ lại cuộn băng hiện trường.',pin:'mission'};
  }
+ // Mở đúng việc hoặc lời thoại. Chỉ xác nhận ở màn sau mới dùng lượt.
+ function suggestion(call,hint){
+  const count=Math.min(4,s.clues);
+  if(call&&(!hint||count<4)){
+   const mix=call.kind==='mix';
+   return [mix?'studio':call.kind+'-'+call.i,'Hẹn tối nay · +1 manh mối',
+    (mix?'Thu âm với ':'Gặp ')+call.name+' · '+(mix?'Bấm Thu':'Chọn 1 câu')];
+  }
+  if(hint){
+   if(count===4)return ['radio','Đủ 4 manh mối · Kết thứ ba','Xem lịch phát kết truyện'];
+   return [hint.code||'mission','Mốc '+(count<2?2:4)+' đổi kết truyện · Chọn câu sáng',hint.line];
+  }
+  const last=s.journal.at(-1);
+  if(last?.signed&&!s.mix&&s.slot<13)return ['studio','Thu giọng '+last.signed,'Bấm Thu · Tuần sau +1 manh mối'];
+  if(!s.slot&&s.week===1)return ['viec-2','Thử trước · +1 thân tình','Giao cơm cho Cô Tư · +24 xu quỹ'];
+  if(s.slot===13&&s.clues<4)return ['viec-1','Trước giờ phát · +1 manh mối','Đào đá với Linh · +1 tinh thể'];
+  const options=[
+   ['viec-1','Nâng cấp ở Trụ sở','Đào với Linh · +1 tinh thể'],
+   ['viec-0','Giúp Dũng · +1 sáng tạo','Chụp 3 con quái để lấy âm thanh'],
+   ['viec-3','Giúp Dì Sen · +1 tiếng tăm','Phát tờ rơi · +12 xu quỹ'],
+   ['mission','Đổi gió · Thắng lấy 1 manh mối','Nhận kèo · Chọn hạng vừa sức'],
+   ['viec-2','Dành 12 xu mời Dacol thu âm','Giao cơm cho Cô Tư · +24 xu quỹ']
+  ];
+  return options[(dayIndex()+s.week-2+options.length)%options.length];
+ }
  function island(alert){
   const intro=view==='arrival',d=dayIndex(),night=s.slot%2;
   const {job,local}=offers(),hint=whisper?rumor(job,local):null;
-  const call=tonight(),last=s.journal.at(-1);
+  const call=tonight(),[,heading,line]=suggestion(call,hint);
   const pin=(code,art,label,tag='')=>{
    const kind=code.split('-')[0];
    return button(code,'<span class="disc72">'+art+'</span><strong>'+esc(label)+'</strong>'+
@@ -477,9 +528,10 @@
   const spots=intro?'':pin('mission',icon('swords'),'Nhận kèo','3')+
     pin('job-'+job,icon('cash'),jobs[job].task,'+12 xu')+
     pin('local-'+local,face(chosenPlace),'Gặp '+['Tín','chú Bảy','bé Mi','ông Sáu','dì Hạnh','Mai','Minh'][local])+
-    pin('crew',face(heroes[s.hero]),'Hẹn đội')+
+    pin('crew',face(heroes[s.hero]),'Gặp đội')+
     pin('studio',icon('mic'),'Thu âm')+
-    button('eye','<i></i>','eye72','aria-label="Mắt đảo · Dò manh mối" aria-pressed="'+whisper+'"');
+    button('eye','<i></i>','eye72','aria-label="Mắt đảo · Dò manh mối" aria-pressed="'+whisper+'"')+
+    (G.Q79Work?pin('viec',icon('talk'),'Giúp xóm'):'');
   const x=button('exit',icon('x'),'exitIsland72','aria-label="Đóng"');
   const terrain='<div class="terrain72"><div class="plate72"></div>'+lights+spots+'</div>';
   const week=days.map((_,i)=>'<i class="'+(i<d?'past':i===d?'now':'')+'">'+(i===6?'CN':'T'+(i+2))+'</i>').join('');
@@ -487,11 +539,8 @@
    '<h2 id="lifeTitle72">'+days[d]+'</h2></div><div class="week72" aria-hidden="true">'+week+'</div>'+
    '<div class="shift72">'+icon(night?'moon':'sun')+'<span>'+(night?'Tối':'Sáng')+' · '+(night?'1':'2')+' lượt</span></div></div>';
   const marks=[1,2,3,4].map(n=>'<i class="'+(s.clues>=n?'lit':'')+'"></i>').join('');
-  const heading=call?'Chỉ tối nay · Giữ hẹn':last?.signed?'Đúng hẹn · '+last.signed:last?.missed?'Lỡ hẹn · '+last.missed:weekStory().title;
-  const line=call?call.label+' · +1 manh mối':night?nightSignals[(s.week-1)%nightSignals.length][d]:weekStory().days[d];
-  const caption='<div class="transmission72" aria-live="polite"><small>'+
-   (hint?'Mắt đảo · Sóng lạ':esc(heading))+'</small><p>'+
-   esc(hint?hint.line:line)+'</p></div>';
+  const caption=button('suggest','<small>'+esc(heading)+'</small><p>'+esc(line)+'</p>'+icon('next'),
+   'transmission72','aria-live="polite"');
   const tools='<div class="dock72">'+button('book',icon('book')+' Sổ tay')+
    button('eye','<span class="marks72">'+marks+'</span><small>Manh mối '+Math.min(4,s.clues)+'/4</small>','clues72','aria-pressed="'+whisper+'" aria-label="Dò manh mối · '+s.clues+' đã nhặt"')+
    button('radio',icon('tape')+' Radio 444',hint?.pin==='radio'?'echo72':'')+'</div>';
@@ -501,7 +550,7 @@
  function crew(mission){
   if(mission&&G.Q75&&!G.Q75.unlocked(s.hero))s.hero=G.Q75.main;
   const h=tonight();
-  return title(mission?'Ai dẫn đội?':'Hẹn ai bữa nay?',mission?(h?'Vào trận sẽ lỡ hẹn với '+h.name:'Xếp hỗ trợ trước khi vào ải'):h?.kind==='hero'?'Tối nay · '+h.name:'Chọn người để nghe chuyện')+
+  return title(mission?'Ai dẫn đội?':'Gặp ai hôm nay?',mission?(h?'Vào trận sẽ lỡ hẹn với '+h.name:'Xếp hỗ trợ trước khi vào ải'):h?.kind==='hero'?'Tối nay · '+h.name:'Chọn 1 người · +1 thân tình')+
    '<div class="l72crew">'+heroes.map((h,i)=>{
     const locked=mission&&G.Q75&&!G.Q75.unlocked(i);
     const info=locked?'Khóa · '+G.Q75.progress(i):mission?h.place:i===0?'Tìm giọng bè':h.task;
@@ -517,11 +566,11 @@
    '<div class="l72talk">'+face(who)+'<div><b>'+esc(who.name)+'</b><p>'+esc(v.text)+'</p></div></div>'+
    v.choices.map((c,j)=>button('decision-'+j,'<span>'+esc(c.label)+'</span><small>'+earned[c.kind]+(s.slot%2?'':' · Tối '+({job:'làm thêm',hero:'hẹn đội',mix:'thu âm',local:'gặp dân'})[invite({...pick,choice:c.kind,sound:c.sound}).kind])+'</small>'+icon('next'),'l72answer')).join('')+
    '<small class="l72note">'+(pick.kind==='job'?'Tiền công 12 xu. ':'')+
-   esc(due?'Giữ hẹn để lấy âm thanh cho bản thu.':h?'Tốn lượt tối. Bạn sẽ lỡ hẹn với '+h.name+'.':s.slot%2?'Chọn một cách đáp để khép lại ngày hôm nay.':'Chọn việc sáng để mở hẹn tối. Giữ hẹn được thêm 1 manh mối.')+'</small>';
+   esc(due?'Chọn câu nào cũng giữ hẹn. Mốc 2 và 4 manh mối đổi kết truyện Chủ nhật.':h?'Tốn lượt tối. Bạn sẽ lỡ hẹn với '+h.name+'.':s.slot%2?'Chọn một cách đáp để khép lại ngày hôm nay.':'Chọn việc sáng để mở hẹn tối. Giữ hẹn được thêm 1 manh mối.')+'</small>';
  }
  function result(){
   const e=s.journal.at(-1);
-  const note=e.invite?'Tối nay · '+e.invite.label+' (+1 manh mối)':e.signed?'Âm của '+e.signed+' · '+sounds[e.sound]:e.missed?'Lỡ hẹn · '+e.missed:'Thêm vào sổ';
+  const note=e.invite?'Tối nay · '+(e.invite.kind==='mix'?'Thu với ':'Gặp ')+e.invite.name+' (+1 manh mối)':e.signed?'Âm của '+e.signed+' · '+sounds[e.sound]:e.missed?'Lỡ hẹn · '+e.missed:'Thêm vào sổ';
   return title(e.signed?'Đúng hẹn':'Đã ghi sổ',s.slot===14?'Hết tuần':s.slot%2?'Còn 1 lượt tối nay':'Đã hết ngày')+
    '<div class="l72talk"><p>'+esc(e.text)+'</p></div>'+
    '<div class="l72receipt"><small>'+esc(note)+'</small><b>'+esc(e.gift)+'</b><span>'+icon('mark')+
@@ -534,7 +583,7 @@
   const h=tonight(),due=matches(h,{...edit,kind:'mix'}),who=due?h.name:credit(edit);
   const source=s.journal.slice().reverse().find(e=>e.signed);
   const tip=h?.kind==='mix'&&!due?'Hẹn tối nay · Chọn '+sounds[h.audio]+' để giữ hẹn.':
-   who?'Lên sóng cùng '+who+' · Tuần tới +1 manh mối.':source?'Ghép '+sounds[source.sound]+' để ghi tên '+source.signed+' lên sóng.':'Giữ hẹn để có âm thanh của người làm chứng.';
+   due?'Đã chọn âm của '+who+'. Bấm Thu để giữ hẹn, +1 manh mối.':who?'Bấm Thu để lên sóng cùng '+who+'. Tuần tới +1 manh mối.':source?'Ghép '+sounds[source.sound]+' để ghi tên '+source.signed+' lên sóng.':'Giữ hẹn để có âm thanh của người làm chứng.';
   const fader=(side,name)=>button('flip-'+side,'<small>'+name+'</small><b>'+esc(sounds[edit[side]])+'</b>'+icon('next'),'l72pad',s.sounds.length<2?'disabled':'');
   return title('Phòng thu',h&&!due&&h.kind!=='mix'?'Thu sẽ lỡ hẹn với '+h.name:'Bản cuối lên sóng Chủ nhật')+
    button('track','<span><small>BẢN NỀN · '+(edit.track+1)+' / '+count+'</small><b>'+esc(t.title)+'</b></span>'+(count>1?icon('next'):'<small>Thu để mở bài mới</small>'),'l72track',count>1?'':'disabled')+
@@ -544,9 +593,9 @@
    '<small id="l72status" role="status">'+esc(tip)+'</small>'+
    more(playButton()+button('record','Thu · 1 lượt','l72primary'));
  }
- function pager(list){
-  if(list.length<=4)return '';
-  const last=Math.ceil(list.length/4)-1;
+ function pager(list,per=4){
+  if(list.length<=per)return '';
+  const last=Math.ceil(list.length/per)-1;
   return more(button('prev','‹ Trước','',page===0?'disabled':'')+'<small>'+(page+1)+' / '+(last+1)+'</small>'+
     button('next','Sau ›','',page>=last?'disabled':''));
  }
@@ -559,15 +608,19 @@
   }
   const arr=tab==='journal'?s.journal.map((e,i)=>[days[i>>1]+' · '+(i%2?'Tối':'Sáng')+' / '+e.title,e.text+(e.signed?' · Đúng hẹn với '+e.signed+' ('+sounds[e.sound]+')':e.missed?' · Lỡ hẹn với '+e.missed:e.invite?' · Hẹn tối nay · '+e.invite.label:'')]).reverse():
    tab==='items'?s.items.map(gift=>[gift,'']):Object.keys(rosters).flatMap(k=>rosters[k].map((h,i)=>[h.name+' · '+bond(k,i)+' lần',bond(k,i)?h.lines[Math.min(2,bond(k,i))]:''])).filter(r=>r[1]);
+  // Giữ nguyên số mục khi xoay máy để khỏi nhảy qua một đoạn nhật ký.
+  const per=tab==='journal'?2:4;
   return title('Sổ tay','Tuần '+s.week+' · '+s.clues+' manh mối')+tabs+
-    '<div class="l72entries">'+(arr.slice(page*4,page*4+4).map(([k,v])=>'<div><b>'+esc(k)+'</b><span>'+esc(v)+'</span></div>').join('')||
-    '<p>Chưa có gì trong ngăn này. Ghé phố một bữa nghen.</p>')+'</div>'+pager(arr);
+    '<div class="l72entries">'+(arr.slice(page*per,(page+1)*per).map(([k,v])=>'<div><b>'+esc(k)+'</b><span>'+esc(v)+'</span></div>').join('')||
+    '<p>Chưa có gì trong ngăn này. Ghé phố một bữa nghen.</p>')+'</div>'+pager(arr,per);
  }
  function radio(){
   const m=s.tapes[tape],done=s.slot===14;
-  if(!m)return title('Radio 444','Chủ nhật · Sau lượt thứ 14')+
-   '<div class="l72talk"><p>Tín đang chờ băng mới. Thu một bản ở Xuân Về hoặc để Tín ghép lại những âm thanh mày lụm trong tuần.</p></div>'+
-   '<small class="l72note">Mốc 2 và 4 manh mối đổi kết tuần. Thu âm của người giữ hẹn để tuần sau có sẵn 1 manh mối.</small>'+button('studio','Vào phòng thu','l72primary');
+  if(!m)return title('Radio 444','Còn '+(14-s.slot)+' lượt tới cuối tuần')+
+   '<div class="l72talk"><p>Chủ nhật, Tín kể kết truyện của tuần. Bạn có '+s.clues+' manh mối. '+
+   (s.clues<4?'Cần thêm '+((s.clues<2?2:4)-s.clues)+' để mở kết truyện '+(s.clues<2?'thứ hai.':'thứ ba.'):'Đã mở kết truyện thứ ba.')+'</p></div>'+
+   '<small class="l72note">Giữ hẹn, đào đá hoặc thắng kèo để lấy manh mối. Thu âm người giữ hẹn để tuần sau có sẵn 1 mối.</small>'+
+   more((s.clues<4?button('seek','Tìm manh mối','l72primary'):'')+button('studio','Thu âm')+(s.tapes.length?button('tape','Nghe tuần cũ'):''));
   const t=tracks[m.track];
   return title('Radio 444','Tuần '+m.week+' · '+m.clues+' manh mối')+
     '<div class="l72talk"><p>'+esc(m.broadcast||weekStory(m.week).end[m.ending])+'</p></div>'+
@@ -583,9 +636,10 @@
   const alert=offline?'Máy đang chặn lưu. Tiến độ chỉ giữ tới lúc tải lại.':conflict?'Lịch đã đổi ở tab khác. Kiểm tra lại lượt nha.':'';
   conflict=false;
   dlg.classList.toggle('atlas72',map);
+  if(view==='viec'){errandsView(clock(),focusCode);return}
   if(map){
    dlg.innerHTML=island(alert);
-   const target=focusCode||(view==='arrival'?'home':'mission');
+   const target=focusCode||(view==='arrival'?'home':'suggest');
    dlg.querySelector('[data-life="'+target+'"]')?.focus?.({preventScroll:true});
    return;
   }
@@ -611,9 +665,13 @@
   if(k==='mission'&&G.Q75)s.hero=G.Q75.main;
   if(k==='home'&&s.slot===14)view='radio';
   if(view==='home'||view==='radio')pick=null;
-  if(view==='radio')tape=0;
+  if(view==='radio')tape=s.slot===14?0:-1;
   if(view==='book')tab='journal';
-  if(view==='studio')edit=s.mix?{...s.mix,guest:false}:{track:0,a:s.sounds[0],b:s.sounds.at(-1),vocal:true,guest:false};
+  if(view==='studio'){
+   edit=s.mix?{...s.mix,guest:false}:{track:0,a:s.sounds[0],b:s.sounds.at(-1),vocal:true,guest:false};
+   const h=tonight(),sound=h?.kind==='mix'?h.audio:s.journal.slice().reverse().find(e=>e.signed)?.sound;
+   if(s.sounds.includes(sound)&&(!s.mix||h?.kind==='mix'||focusCode==='suggest'))edit.b=sound;
+  }
   render(focusCode);
  }
  function clear(){stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
@@ -627,8 +685,26 @@
  function step(code,id){
   const [cmd,arg]=code.split('-'),i=Number(arg);
   if(cmd==='exit'){close();return}
+  if(cmd==='seek'){goto('home');step('eye',id);return}
+  if(cmd==='suggest'&&view==='home'){
+   const {job,local}=offers();
+   const [dest]=suggestion(tonight(),whisper?rumor(job,local):null);
+   const clue=whisper&&!tonight()&&s.clues<4;
+   if(dest==='studio'){goto('studio','suggest');return}
+   step(dest,id);
+   if(clue&&view==='story'){
+    const at=scene(pick.kind,pick.index).choices.findIndex(c=>c.kind==='clue');
+    const target=dlg.querySelector('[data-life="decision-'+at+'"]');
+    if(target){
+     dlg.querySelector('.l72head small').textContent='Chọn câu sáng · +1 manh mối';
+     target.classList.add('heard74');target.focus({preventScroll:true});
+    }
+   }
+   return;
+  }
+  if(cmd==='viec'&&G.Q79Work&&turnOK(id)){signal('paper');goto('viec',i);return}
   if(cmd==='eye'){
-   whisper=!whisper;signal(whisper?'tape':'leaf');render('eye');return;
+   whisper=!whisper;signal(whisper?'tape':'leaf');render('eye');dlg.querySelector('.clues72')?.focus({preventScroll:true});return;
   }
   if(['home','mission','crew','studio','book','radio'].includes(cmd)){
    if(view==='arrival')signal('bell');

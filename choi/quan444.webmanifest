@@ -1,0 +1,12 @@
+{
+  "name":"Quận 444 · Quá Tải Tại Tôn Đản",
+  "short_name":"Quận 444",
+  "start_url":"./",
+  "scope":"./",
+  "display":"fullscreen",
+  "display_override":["fullscreen","standalone"],
+  "orientation":"any",
+  "background_color":"#0b0e0f",
+  "theme_color":"#0b0e0f",
+  "icons":[{"src":"assets/duy-face.png","sizes":"296x296","type":"image/png"}]
+}
