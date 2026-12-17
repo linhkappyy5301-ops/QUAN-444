@@ -2,8 +2,9 @@
 (()=>{
  'use strict';
  const G=globalThis,D=G.Q72Days,doc=document,by=id=>doc.getElementById(id);
- const dlg=by('life72'),opener=by('life72Open');
- if(!D||!dlg||!opener)return;
+ const dlg=by('life72'),quick=by('life72Open'),main=by('start');
+ if(!D||!dlg||!quick||!main||!G.Q60Quick)return;
+ const native=typeof dlg.showModal==='function';
  const {heroes,jobs,locals,tracks,sounds,chapters}=D;
  const days=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
  const key='qt444-life-v1',rosters={hero:heroes,job:jobs,local:locals};
@@ -99,7 +100,7 @@
   if(!turnOK(id)||!index(hero,heroes)||ldAccepted||pending)return false;
   close();
   pending={hero,id,c:null};chosen=hero;
-  by('start').click();
+  G.Q60Quick.launch();
   if(mode!=='board'){pending=null;return false}
   return true;
  }
@@ -135,7 +136,16 @@
   const r=board.apply(this,arguments);
   if(pending&&mode==='board'){
    const back=by('ldSwap');
-   if(back){back.textContent='VỀ LỊCH';back.onclick=returnHome}
+   if(back){
+    back.onclick=returnHome;
+    // Keep Escape on the same node. Also expose it outside the optional filters.
+    const more=by('boardMore60');
+    if(more&&native){
+     back.classList.remove('secondary');back.classList.add('navBoard60','islandReturn72');more.before(back);
+     // The board decorator assigns its standard Đổi đội caption on insertion.
+     Promise.resolve().then(()=>{if(back.isConnected)back.textContent='‹ Về đảo'});
+    }
+   }
   }
   return r;
  };
@@ -157,15 +167,18 @@
   const result=complete.apply(this,arguments);
   if(watch&&ldRewarded){
    if(!r.settled){r.settled=true;settle(LD.completed>n?'win':'loss')}
-   if(mode==='end'){
-    const b=doc.createElement('button');b.id='lifeBack72';b.type='button';
-    b.textContent=s.slot===14?'RADIO 444':'VỀ LỊCH';b.onclick=returnHome;
-    by('db0')?.before(b);
+   if(mode==='end'&&native){
+    // Enter / Escape both use db0. HQ remains available alongside the team picker.
+    const back=by('db0'),more=by('db1');
+    if(back&&more){
+     more.textContent='TRỤ SỞ';more.onclick=back.onclick;
+     back.textContent=s.slot===14?'RADIO 444':'VỀ ĐẢO';back.onclick=returnHome;
+    }
    }
   }
   return result;
  };
- function returnHome(){menu();open()}
+ function returnHome(){menu();open(true)}
  G.Q72Life=Object.freeze({read:()=>copy(s),choose,record,nextWeek,contract,open});
 
 
@@ -248,6 +261,7 @@
  // keyboard router handles focus, arrows, Escape, number keys and Enter.
  let view='home',pick=null,tape=0,edit,tab='journal',page=0,sceneFrame=0,entered=0;
  const glyph={
+  swords:'M3 3l4 1 10 11-2 2L4 7zM13 18l5-5m-2 3 5 5M3 21l5-5m-2-3 5 5M14 9l4-5 3-1-1 4-4 4M8 12l-2 3 3 3 3-3',
   map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
   cash:'M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 13v3',
   talk:'M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6',
@@ -263,7 +277,6 @@
  const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyph[id]+'"/></svg>';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const button=(code,body,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-life="'+code+'" '+attrs+'>'+body+'</button>';
- const tile=(code,ico,title,sub,tag='')=>button(code,icon(ico)+'<span><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span>'+(tag?'<em>'+esc(tag)+'</em>':icon('next')),'l72tile');
  const face=who=>'<img alt="" src="'+esc(who.face)+'" class="l72face">';
  const title=(t,sub)=>'<div class="l72head"><h2 id="lifeTitle72">'+esc(t)+'</h2>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
  const more=(row)=>'<div class="l72row">'+row+'</div>';
@@ -275,20 +288,21 @@
  const weekdayBg=['tape/dawn','ban71/z3a','ban71/z0a','xuan-ve','ban71/z2b','ban71/z3a','tape/dawn'];
  const nightBg=['ban71/z0b','ghost/thuthiem','ban71/z2a','ban71/z1b','story/hem-dem','xuan-ve','ghost/thuthiem'];
  function cover(){
-  const day=dayIndex(),night=s.slot%2||s.slot===14,show=view==='story'||view==='result';
-  const rec=view==='studio'||view==='radio',p=show&&pick?person():null;
+  const shown=view==='result'?s.slot-1:s.slot;
+  const day=Math.min(6,shown>>1),night=shown%2||shown===14,show=view==='story'||view==='result';
+  const rec=view==='studio'||view==='radio'||view==='result'&&!pick,p=show&&pick?person():null;
   const bg=rec?'xuan-ve':p?(pick.kind==='job'?jobBg[pick.index]:pick.kind==='hero'?roomBg[pick.index]:nightBg[pick.index]):(night?nightBg:weekdayBg)[day];
   const w=view==='radio'?s.tapes[tape]?.week||s.week:s.week,chapter=weekStory(w);
   const sign=rec?(view==='radio'?'ĐÀI TÍN · 04:44':'PHÒNG THU · XUÂN VỀ'):p?p.place:night?'TÔN ĐẢN · 20:44':'TÔN ĐẢN · 07:44';
   const quote=p?p.lines[Math.min(2,bond(pick.kind,pick.index))]:rec?chapter.title:chapter.days[day];
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
    '<div class="l72sky"></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
-   (rec?cassette(w,view==='radio'?s.tapes[tape]:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>')+
+   (rec?cassette(w,view==='radio'?s.tapes[tape]:view==='result'?s.mix:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>')+
    '<div class="l72caption"><small>'+esc(p?p.name:rec?'BĂNG SỐ '+String(w).padStart(2,'0'):'TUẦN '+w+' · '+chapter.title)+'</small><p>'+esc(quote)+'</p></div></section>';
  }
  function cassette(w,m){
   return '<div class="l72cassette'+(m?.cover?' photo72':'')+'"><div><small>XUÂN VỀ &nbsp; / &nbsp; '+String(w).padStart(2,'0')+'</small><b>'+esc(m?tracks[m.track].title:'Tần số 444')+'</b>'+
-   '<i><u></u><u></u></i></div><footer>QUẬN 444 &nbsp; ◆ &nbsp; MẶT A</footer></div>';
+   '<i><u></u><u></u></i></div><footer>QUẬN 444 &nbsp; ◆ &nbsp; MẶT '+((w-1)%3===2?'B':'A')+'</footer></div>';
  }
  function animateActor(){
   const cv=by('l72actor');if(!cv||!cv.ownerDocument||!G.Q73Rig)return;
@@ -313,22 +327,106 @@
  }
 
 
- function home(){
-  const d=dayIndex(),a=(d+2*(s.week-1)+(s.slot%2)*3)%jobs.length,b=(d+s.week-1+(s.slot%2)*4)%locals.length;
-  const strip=days.map((name,j)=>'<i class="'+(j===d?'now':j<d?'past':'')+'"><b>'+(j===6?'CN':'T'+(j+2))+'</b>'+
-   '<span><u></u><u'+(j===d&&s.slot%2?' class="lit"':'')+'></u></span></i>').join('');
-  return title(days[d],s.slot%2?'Buổi tối · Còn 1 lượt':'Buổi sáng · Còn 2 lượt')+
-   '<div class="l72days" aria-hidden="true">'+strip+'</div><div class="l72list">'+
-    tile('mission','map','Nhận hợp đồng','Chọn đội · 3 kèo','Thám hiểm')+
-    tile('job-'+a,'cash',jobs[a].task,jobs[a].place,'+12 xu')+
-    tile('local-'+b,'talk','Gặp '+locals[b].name,locals[b].place)+
-    tile('crew','crew','Hẹn đồng đội','6 người · 6 câu chuyện')+
-    tile('studio','mic','Thu cùng Lê Duy','Xuân Về · '+s.sounds.length+'/6 âm thanh')+'</div>';
+ // The painted shore stays still. Only the beacon, current and pin highlights move.
+ const number=n=>String(n).padStart(2,'0');
+ const signal=name=>G.Q59Sound?.play(name);
+ let arrived=0,whisper=false;
+ function land(){
+  if(!s.slot&&arrived!==s.week){
+   arrived=s.week;goto('arrival');signal('tape');
+  }else goto('home');
+ }
+ function opening(){
+  const log=[
+   'Chú lái đò nhìn tấm vé rồi cười. “Ủa, ai bán con vé khứ hồi?”',
+   'Tối qua đò nghỉ chạy. Vậy mà sáng nay, ghế nào cũng ướt.',
+   'Từ chung cư vọng ra giọng Duy. Bài này mai mới thu mà.'
+  ][(s.week-1)%3];
+  return '<section class="arrival72">'+
+    '<small><i></i> Tuần '+number(s.week)+' &nbsp; / &nbsp; Bến Tôn Đản · 04:44</small>'+
+    '<h2 id="lifeTitle72">Quận <b>444</b></h2>'+
+    '<strong>Một tuần mới trên hòn đảo quái dị.</strong>'+
+    '<p>'+esc(log)+'</p>'+button('home','Lên đảo '+icon('next'),'sail72')+
+    '</section>';
+ }
+ function offers(){
+  const d=dayIndex(),night=s.slot%2;
+  return {job:(d+2*(s.week-1)+night*3)%jobs.length,local:(d+s.week-1+night*4)%locals.length};
+ }
+ // The second visit each day answers that morning's transmission.
+ const nightSignals=[
+  [
+   'Duy tắt mic. Giọng bè hỏi nhỏ “Rồi chừng nào tới tui?”',
+   'Dũng đem hình ra coi lại. Đôi dép thứ tư quay mũi vô nhà.',
+   'Mở bản lưu lúc cúp điện. Nghe nguyên con hẻm đếm ngược.',
+   'Linh lượm được chữ T. Cầm lên nghe nóng ran cả tay.',
+   'Dì Hạnh lấy bút vẽ lại đường. Mực cứ trôi ra sông.',
+   'Quán cô Tư đóng rồi. Trong hộp cơm có cái bảng số nhà.',
+   'Cả xóm vặn lớn radio. Có người đang dò từng số nhà.'
+  ],[
+   'Vé nào cũng ghế số 4. Bán kiểu này ai ngồi, trời?',
+   'Chú Bảy nói nhỏ “Xe chú còn đậu bên kia. Có ai chạy về kìa.”',
+   'Nước rút. Mấy vạch phấn cũng thấp xuống một gang.',
+   'Có tiếng kéo ghế sát bên. Đứng lên thì nó kéo theo.',
+   'Dũng treo phim lên phơi. Nước sông nhỏ tong tong.',
+   'Dacol nhắn qua “Tui chụp lại rồi. Bên này cũng có mấy ông.”',
+   'Tín rút điện. Tiếng còi thứ tư vẫn còn ngân.'
+  ],[
+   'Lật băng lần nữa. Trên nhãn có nét chữ của mình.',
+   'Thang máy báo tới nhà. Cửa mở ra ngay sân khấu.',
+   'Duy đổi một chữ. Bên kia vách có đứa gõ nhịp, cười khì.',
+   'Dì Hạnh nối băng bằng keo dán thùng. Nghe rõ ghê.',
+   'Cửa nào cũng có dép. Chẳng đôi nào quay ra.',
+   'Có cái ghế ghi tên Duy. Ngồi xuống, cả tòa nhà vỗ tay.',
+   'Tín mở sổ yêu cầu. Cột người nhận toàn là tên mình.'
+  ]
+ ];
+ // Only point at a clue that is obtainable on this shift with the current bonds.
+ function rumor(job,local){
+  if(s.clues>=4)return {line:'Nghe đủ bốn giọng rồi. Chủ nhật nhớ mở Radio 444.',pin:'radio'};
+  const options=[['local',local],['job',job],...heroes.map((_,i)=>['hero',(i+s.slot)%heroes.length])];
+  for(const [kind,i] of options){
+   const clue=scene(kind,i).choices.find(c=>c.kind==='clue');
+   if(clue)return {line:rosters[kind][i].name+' · “'+clue.label+'”',pin:kind==='hero'?'crew':kind,code:kind+'-'+i};
+  }
+  return {line:'Thắng một hợp đồng. Nhớ giữ lại cuộn băng hiện trường.',pin:'mission'};
+ }
+ function island(alert){
+  const intro=view==='arrival',d=dayIndex(),night=s.slot%2;
+  const {job,local}=offers(),hint=whisper?rumor(job,local):null;
+  const pin=(code,art,label,tag='')=>{
+   const kind=code.split('-')[0];
+   return button(code,'<span class="disc72">'+art+'</span><strong>'+esc(label)+'</strong>'+
+    (tag?'<em>'+esc(tag)+'</em>':''),'pier72 '+kind+'72'+(hint?.pin===kind?' echo72':''));
+  };
+  const lights='<i class="beacon72"></i><i class="wakeIsland72"></i><i class="haze72"></i>';
+  const chosenPlace=locals[local];
+  const spots=intro?'':pin('mission',icon('swords'),'Nhận kèo','3')+
+    pin('job-'+job,icon('cash'),jobs[job].task,'+12 xu')+
+    pin('local-'+local,face(chosenPlace),'Gặp '+['Tín','chú Bảy','bé Mi','ông Sáu','dì Hạnh','Mai','Minh'][local])+
+    pin('crew',face(heroes[s.hero]),'Hẹn đội')+
+    pin('studio',icon('mic'),'Thu âm')+
+    button('eye','<i></i>','eye72','aria-label="Mắt đảo · Dò manh mối" aria-pressed="'+whisper+'"');
+  const x=button('exit',icon('x'),'exitIsland72','aria-label="Đóng"');
+  const terrain='<div class="terrain72"><div class="plate72"></div>'+lights+spots+'</div>';
+  const week=days.map((_,i)=>'<i class="'+(i<d?'past':i===d?'now':'')+'">'+(i===6?'CN':'T'+(i+2))+'</i>').join('');
+  const bar='<div class="skyline72">'+x+'<div class="date72"><small>Tuần '+number(s.week)+'</small>'+
+   '<h2 id="lifeTitle72">'+days[d]+'</h2></div><div class="week72" aria-hidden="true">'+week+'</div>'+
+   '<div class="shift72">'+icon(night?'moon':'sun')+'<span>'+(night?'Tối':'Sáng')+' · '+(night?'1':'2')+' lượt</span></div></div>';
+  const marks=[1,2,3,4].map(n=>'<i class="'+(s.clues>=n?'lit':'')+'"></i>').join('');
+  const caption='<div class="transmission72" aria-live="polite"><small>'+
+   (hint?'Mắt đảo · Sóng lạ':esc(weekStory().title))+'</small><p>'+
+   esc(hint?hint.line:night?nightSignals[(s.week-1)%nightSignals.length][d]:weekStory().days[d])+'</p></div>';
+  const tools='<div class="dock72">'+button('book',icon('book')+' Sổ tay')+
+   button('eye','<span class="marks72">'+marks+'</span><small>Manh mối '+Math.min(4,s.clues)+'/4</small>','clues72','aria-pressed="'+whisper+'" aria-label="Dò manh mối · '+s.clues+' đã nhặt"')+
+   button('radio',icon('tape')+' Radio 444',hint?.pin==='radio'?'echo72':'')+'</div>';
+  return '<div class="l72wrap l72isle '+(night?'dark72':'')+(whisper?' tuned72':'')+'" data-screen="'+view+'">'+
+   terrain+(intro?x+opening():bar+caption+tools)+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
  function crew(mission){
   return title(mission?'Ai dẫn đội?':'Hẹn ai bữa nay?',mission?'Vào ải mới tính 1 lượt':'Chọn người để nghe chuyện')+
    '<div class="l72crew">'+heroes.map((h,i)=>button((mission?'lead-':'hero-')+i,
-   face(h)+'<span><b>'+esc(h.name)+'</b><small>'+esc(mission?h.place:h.task)+'</small></span>','',mission?'aria-pressed="'+(s.hero===i)+'"':'')).join('')+'</div>'+
+   face(h)+'<span><b>'+esc(h.name)+'</b><small>'+esc(mission?h.place:i===0?'Tìm giọng bè':h.task)+'</small></span>','',mission?'aria-pressed="'+(s.hero===i)+'"':'')).join('')+'</div>'+
    (mission?button('launch','Xem 3 hợp đồng '+icon('next'),'l72primary'):'');
  }
  function story(){
@@ -384,22 +482,30 @@
     '<div class="l72song"><b>'+esc(t.title)+'</b><span>'+esc(sounds[m.a])+' × '+esc(sounds[m.b])+'</span><small id="l72status" role="status">'+
     (m.live?m.vocal?'Vocal · Lê Duy':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
     more(playButton()+(s.tapes.length>1?button('tape','Đổi băng '+icon('next')):''))+
-    (done?button('week','Sang tuần '+(s.week+1)+' '+icon('next'),'l72primary'):button('home','Về lịch','l72primary'));
+    (done?button('week','Sang tuần '+(s.week+1)+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }
  function render(focusCode){
   stop();cancelAnimationFrame(sceneFrame);
-  const atHome=view==='home'||s.slot===14&&view==='radio';
-  const panel=({home,mission:()=>crew(true),crew:()=>crew(false),story,result,studio,book,radio})[view]();
-  const header='<header>'+button(atHome?'exit':'home',icon(atHome?'x':'back'),'l72square','aria-label="'+(atHome?'Đóng':'Về lịch')+'"')+
-   '<b>'+icon(s.slot%2||s.slot===14?'moon':'sun')+' Sống ở 444</b>'+
+  const map=view==='home'||view==='arrival';
+  const alert=offline?'Máy đang chặn lưu. Tiến độ chỉ giữ tới lúc tải lại.':conflict?'Lịch đã đổi ở tab khác. Kiểm tra lại lượt nha.':'';
+  conflict=false;
+  dlg.classList.toggle('atlas72',map);
+  if(map){
+   dlg.innerHTML=island(alert);
+   const target=focusCode||(view==='arrival'?'home':'mission');
+   dlg.querySelector('[data-life="'+target+'"]')?.focus?.({preventScroll:true});
+   return;
+  }
+  const atHome=s.slot===14&&view==='radio';
+  const panel=({mission:()=>crew(true),crew:()=>crew(false),story,result,studio,book,radio})[view]();
+  const header='<header>'+button(atHome?'exit':'home',icon(atHome?'x':'back'),'l72square','aria-label="'+(atHome?'Đóng':'Về đảo')+'"')+
+   '<b>'+icon(s.slot%2||s.slot===14?'moon':'sun')+' Tuần '+number(s.week)+'</b>'+
    '<small>Quỹ <strong>'+s.cash+' xu</strong></small><small>Sáng tạo <strong>'+s.art+'</strong></small><small>Tiếng tăm <strong>'+s.rep+'</strong></small></header>';
-  const footer='<footer>'+button('home',icon('map')+' Lịch','','aria-pressed="'+(view==='home')+'"')+
+  const footer='<footer>'+button('home',icon('map')+' Bản đồ','','aria-pressed="'+(view==='home')+'"')+
    button('book',icon('book')+' Sổ tay','','aria-pressed="'+(view==='book')+'"')+
    button('radio',icon('tape')+' Radio 444','','aria-pressed="'+(view==='radio')+'"')+'</footer>';
-  const alert=offline?'Máy đang chặn lưu. Tiến độ chỉ giữ tới lúc tải lại.':conflict?'Lịch đã đổi ở tab khác. Kiểm tra lại lượt nha.':'';
   dlg.innerHTML='<div class="l72wrap" data-screen="'+view+'">'+header+cover()+'<section class="l72panel">'+
    (alert?'<small role="alert">'+alert+'</small>':'')+panel+'</section>'+footer+'</div>';
-  conflict=false;
   if(dlg.open){
    const target=(focusCode&&dlg.querySelector('[data-life="'+focusCode+'"]'))||dlg.querySelector('.l72panel button:not(:disabled)');
    target?.focus?.({preventScroll:true});
@@ -407,7 +513,7 @@
   }
  }
  function goto(k,focusCode){
-  view=k;page=0;entered=performance.now();
+  view=k;page=0;whisper=false;entered=performance.now();
   if(k==='home'&&s.slot===14)view='radio';
   if(view==='home'||view==='radio')pick=null;
   if(view==='radio')tape=0;
@@ -417,15 +523,25 @@
  }
  function clear(){stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
  function close(){if(dlg.open){clear();dlg.close()}}
- function open(){
-  if(mode!=='menu'||dlg.open||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
+ function open(resume=false){
+  if(!native||mode!=='menu'||dlg.open||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
   if(!offline){sync();if(!offline){s=unpack(raw);recover()}}
-  clearKeys();audioStart();dlg.showModal();goto('home');
+  clearKeys();audioStart();dlg.showModal();
+  if(resume)goto('home');else land();
  }
  function step(code,id){
   const [cmd,arg]=code.split('-'),i=Number(arg);
   if(cmd==='exit'){close();return}
-  if(['home','mission','crew','studio','book','radio'].includes(cmd)){goto(cmd);return}
+  if(cmd==='eye'){
+   whisper=!whisper;signal(whisper?'tape':'leaf');render('eye');return;
+  }
+  if(['home','mission','crew','studio','book','radio'].includes(cmd)){
+   if(view==='arrival')signal('bell');
+   else if(view==='home')signal('leaf');
+   const spot=offers();
+   const clue=whisper&&cmd==='crew'?rumor(spot.job,spot.local):null;
+   goto(cmd,clue?.pin==='crew'?clue.code:undefined);return;
+  }
   if(cmd==='launch'){contract(s.hero,id);return}
   if(cmd==='lead'){s.hero=i;render(code);return}
   if(Object.hasOwn(rosters,cmd)){
@@ -437,7 +553,7 @@
    goto(ok?'result':'home');return;
   }
   if(cmd==='listen'){listen(view==='studio'?edit:s.tapes[tape]);return}
-  if(cmd==='week'){nextWeek();goto('home');return}
+  if(cmd==='week'){if(nextWeek())land();else goto('home');return}
   if(cmd==='track'){
    edit.track=(edit.track+1)%tracks.filter((_,j)=>unlocked(j)).length;
    edit.vocal=!!tracks[edit.track].vocal&&edit.vocal;
@@ -458,5 +574,14 @@
   step(b.dataset.life,clock());
  });
  dlg.addEventListener('close',()=>{if(!dlg.open){clear();dlg.innerHTML=''}});
- opener.onclick=open;opener.hidden=false;
+ // quick60 keeps owning combat. Only the menu entry changes, after the
+ // weekly content and native dialog are both ready to display.
+ if(native){
+  main.title='Bắt đầu hoặc tiếp tục tuần trên đảo Quận 444';
+  main.setAttribute('aria-haspopup','dialog');main.setAttribute('aria-controls','life72');
+  main.innerHTML='<i class="quickPlay60" aria-hidden="true"></i>CHƠI NGAY<small>Đảo 444 · Có lưu</small>';
+  main.onclick=()=>open();
+  quick.title='Vào thẳng 3 hợp đồng, không tốn lượt trên đảo';
+  quick.onclick=G.Q60Quick.launch;quick.hidden=false;
+ }
 })();

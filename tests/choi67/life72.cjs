@@ -8,10 +8,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const key = 'qt444-life-v1', oldKey = 'qt444-living-v1';
 const profile = JSON.stringify({coins:183,crystals:2,upgrades:[2,0,1]});
-function load(save) {
-  const game = boot(444, c => {
+function load(save, prepare) {
+  const game = boot(444, (c,el) => {
     c.localStorage.setItem(oldKey,profile);
     if (save != null) c.localStorage.setItem(key,save);
+    prepare?.(c,el);
   });
   game.run(`
     const life=Q72Life, state=()=>life.read(), token=()=>state().week+'/'+state().slot;
@@ -177,4 +178,70 @@ recovered.run(`
   assert(!state().run);assert.equal(token(),'1/14');assert.equal(state().tapes.length,1);
   assert(life.nextWeek());
 `);
+
+// The base harness intentionally lacks native dialogs. Enable just this one
+// to exercise the primary menu route as well as the quick-play fallback above.
+{
+  const events = {};
+  const game = load(null, (c,el) => {
+    const d = el('life72');
+    d.open = false;
+    d.showModal = () => { assert(!d.open); d.open = true; };
+    d.close = () => { d.open = false; events.close?.(); };
+    d.addEventListener = (name,fn) => { events[name] = fn; };
+    d.contains = b => d.innerHTML.includes(`data-life="${b.dataset.life}"`);
+  });
+  const d = game.el('life72');
+  const screen = name => {
+    assert(d.open, 'weekly dialog should be open');
+    assert(d.innerHTML.includes(`data-screen="${name}"`), 'missing screen '+name);
+  };
+  const tap = life => {
+    const b = {dataset:{life}};
+    assert(d.open && d.contains(b), 'unavailable action '+life);
+    events.click({target:{closest:()=>b}});
+  };
+
+  game.pressEnter();
+  screen('arrival');
+  tap('home');
+  screen('home');
+  tap('eye');
+  assert.match(d.innerHTML,/Mắt đảo · Sóng lạ/);
+  assert.match(d.innerHTML,/echo72/);
+  tap('eye');
+  assert.doesNotMatch(d.innerHTML,/Mắt đảo · Sóng lạ/);
+  for (const pin of ['mission','job-0','local-0','crew','studio']) {
+    assert(d.innerHTML.includes(`data-life="${pin}"`), 'missing island destination '+pin);
+    tap(pin);
+    tap('home');
+  }
+  assert.equal(game.run('lifeSave()'),null,'preview wrote a turn to storage');
+  d.close();
+  game.el('life72Open').click();
+  assert(!d.open);
+  game.run(`
+    deployLife();ldComplete(false);assert.equal(mode,'end');menu();
+    assert.equal(token(),'1/0');assert.equal(lifeSave(),null);
+    assert(life.contract(1));assert.equal(mode,'board');
+    assert(!$('life72').open);deployLife();assert.equal(token(),'1/1');
+    ldComplete(false);assert.equal(mode,'end');$('db0').click();
+    assert.equal(mode,'menu');assert.equal(token(),'1/1');
+  `);
+  screen('home');
+  d.close();
+  game.el('start').click();
+  screen('home');
+  d.close();
+  game.run(`for(let i=1;i<14;i++)assert(life.choose('job',i%5,0))`);
+  game.pressEnter();
+  screen('radio');
+  tap('week');
+  screen('arrival');
+  tap('home');
+  screen('home');
+  assert.equal(game.run('token()'),'2/0');
+  assert.equal(game.run('state().tapes.length'),1);
+}
+console.log('PASS main Enter, island previews, quick combat, mission return, resume and next week');
 console.log('PASS 2 shifts × 7 days, studio, reload, duplicate taps, preview, quick play, retry and Sunday contract');
