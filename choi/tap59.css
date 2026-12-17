@@ -26,8 +26,8 @@ body.tap59 #app #viewport :is(#u4quest,#u4run,#u4edge,#q4Banner,#q4Pill,#ldEffec
 }
 body.tap59 #app #viewport #u4 #q4skills #q4dossierBtn{display:none!important}
 body.tap59 #tap59bar{
- display:grid;grid-template-columns:minmax(0,1fr) repeat(5,44px) 69px;
- max-width:460px;pointer-events:auto;position:absolute;top:14px;
+ display:grid;grid-template-columns:minmax(0,1fr) repeat(6,40px) 69px;
+ max-width:486px;pointer-events:auto;position:absolute;top:14px;
  left:max(262px,calc(50% - 230px));right:68px;
  align-items:stretch;gap:5px;z-index:5;box-sizing:border-box
 }
@@ -72,22 +72,22 @@ body.tap59.u4land #tap59bar{
  right:calc(48px + max(8px,var(--hh-safe-right)))
 }
 @media(max-width:815px){
- body.tap59 #tap59bar{grid-template-columns:minmax(0,1fr) repeat(5,44px) 60px;gap:4px}
+ body.tap59 #tap59bar{grid-template-columns:minmax(0,1fr) repeat(6,40px) 60px;gap:4px}
  #tap59bar small{font-size:9px}
  #tap59stats{font-size:14px}
 }
 @media(max-width:760px){
  body.tap59:not(.u4touch) #tap59bar{left:230px;right:62px}
 }
-/* Put the damage meter next to health so all five targets remain thumb sized. */
+/* Put the damage meter next to health so all six targets remain thumb sized. */
 @media(max-width:435px) and (orientation:portrait){
  body.tap59.u4portrait #app #viewport #u4stat{width:calc(100% - 184px - var(--hh-safe-left) - var(--hh-safe-right))}
- body.tap59.u4portrait #tap59bar{grid-template-columns:repeat(5,minmax(0,50px)) 60px;justify-content:space-between;gap:4px}
+ body.tap59.u4portrait #tap59bar{grid-template-columns:repeat(6,minmax(0,50px)) 60px;justify-content:space-between;gap:4px}
  body.tap59.u4portrait #tap59bar .tap59chain{position:absolute;top:-50px;right:52px;width:108px}
  body.tap59.u4portrait #tap59bar img{object-position:50% 30%}
 }
 @media(max-width:730px) and (orientation:landscape){
- body.tap59.u4land #tap59bar{grid-template-columns:repeat(5,minmax(0,44px)) 60px;justify-content:center}
+ body.tap59.u4land #tap59bar{grid-template-columns:repeat(6,minmax(0,44px)) 60px;justify-content:center}
  body.tap59.u4land #tap59bar .tap59chain{display:none}
 }
 

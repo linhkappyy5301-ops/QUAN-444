@@ -20,6 +20,16 @@
 .roster72 .line72:after{content:'';flex:1;height:1px;background:var(--rule72)}
 .roster72 .region72+.region72{margin-top:calc(var(--g72)*.9)}
 .roster72 .region72+.region72 .line72{color:#c3acd7}
+.roster72 #zone72-3{margin-top:calc(var(--g72)*.45)}
+@media (max-height:740px) and (orientation:portrait){
+ .roster72 .map72{--row72:clamp(38px,6.4dvh,48px);--tile72:clamp(52px,9dvh,66px);--g72:8px}
+ .roster72 .map72 .line72{font-size:.74em}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .roster72 .map72{--row72:clamp(31px,10dvh,43px);--tile72:clamp(43px,14dvh,69px);--g72:6px}
+ .roster72 .map72 .line72{font-size:.78em}
+ .roster72 .map72 .area72 small{margin-top:0}
+}
 .roster72 .zone72{display:grid;gap:8px;align-items:stretch;position:relative}
 .roster72 .trio72{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
 .roster72 .solo72{grid-template-columns:.88fr 1.12fr;align-items:center}

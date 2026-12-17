@@ -6,7 +6,7 @@
  if(!main||!nav||!quest||typeof main.after!=='function'||!main.onclick)return;
  const story=document.createElement('button');
  story.id='story60';story.type='button';
- story.title='Chọn người dẫn đội ở Xuân Về, Chợ Mối hoặc Cống Ngầm ngoài quận';
+ story.title='Chọn người dẫn đội ở Xuân Về, Chợ Mối, Cống ngầm hoặc Thủ Thiêm';
  story.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3q0-5 7-5t7 5v3M16 4q6 3 0 7m2 3q5 1 4 7"/></svg>CHỌN ĐỘI';
  story.onclick=main.onclick;
  main.after(story);

@@ -203,7 +203,7 @@
    }else if(mode==='select'&&panel.classList.contains('selection')){
      if(k==='Escape')target=by('backSelect');
      if(k==='Enter'&&(active===rendered||active?.matches('.heroCard.chosen')))target=by('enterHero');
-     if(step||/^[1-5]$/.test(k)){
+     if(step||/^[1-6]$/.test(k)){
        target=by('pick'+(step?(chosen+step+chars.length)%chars.length:Number(k)-1));focus=true;
      }
    }

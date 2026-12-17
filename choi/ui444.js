@@ -74,6 +74,7 @@ function u4NavTarget(){
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
  let he=(ch.role.split('·')[1]||'').trim();
  if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
+  if(ch.key==='ghost')return {name:'Nanh Bạc',he,rows:['Sát thương '+dmg+' · Tầm 500 · 5 EN','Lowkey · Ngưng bắn 1,5 giây để nhân đôi đòn kế.','Mỗi phát trúng tích một dấu cho Siết Bóng, tối đa 3.']};
   if(ch.key==='thien'||ch.key==='khang'){
    const dao=ch.key==='thien',split=!dao&&evo;
    const name=dao?(evo?'Én chớp':'Phi dao'):'Thả bướm';
@@ -86,7 +87,7 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
  if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt',ch.key==='khang'?'Lướt thả bướm gieo bùa lên quái gần bên.':'Lướt theo hướng đang đi']};
  if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
  if(id==='over'){
-  const bonus=ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
+  const bonus=ch.key==='ghost'?'Lê Duy đánh cùng. Nanh Bạc lan sang một mục tiêu lân cận.':ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
    ch.key==='khang'?'Bướm tách 3 luồng, mỗi luồng gây 68% sát thương.':'';
   return {name:'Quá tải · '+ch.evolution,he,rows:[
    evo?'Đang tiến hóa · còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4',

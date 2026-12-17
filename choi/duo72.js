@@ -17,6 +17,7 @@
  let cloak=0,rush=null,ally=null,allyAttacking=false;
  const arcs=[],cursed=new Set();
  function reset(){
+  G.QGhost?.reset();
   cloak=0;rush=ally=null;allyAttacking=false;arcs.length=0;
   for(const e of cursed)delete e.curse72;
   cursed.clear();
@@ -70,6 +71,7 @@
  // The engine owns EN, startup, haste, cooldown, projectile movement, walls,
  // civilian collisions and cleanup. Origins stay inside the player's radius.
  function fire(i,n){
+  if(i===5)return G.QGhost.fire(n,aim());
   const p=player,v=aim(),bird=i===3,empowered=bird&&cloak>0;
   p.face=facing(v.x,v.y);J.focus=v.target||null;J.focusT=v.target?.42:0;
   const a=Math.atan2(v.y,v.x),speed=bird?560:402,fan=!bird&&over>0;
@@ -99,6 +101,7 @@
   if(!t)return;
   q.life=0;
   hit(t,q.dmg);
+  if(q.duo===5)return G.QGhost.hit(t,q);
   if(q.duo===4){curse(t);return}
   if(!t.dead)t.marked=Math.max(t.marked||0,3);
   if(q.evo){
@@ -107,6 +110,7 @@
   }
  }
  function cast(index,spend){
+  if(active===5)return G.QGhost.cast(index,spend);
   const p=player,c=party[active];
   if(active===3){
    if(rush)return false;
@@ -214,6 +218,7 @@
   return result;
  };
  function tick(dt){
+  G.QGhost?.tick(dt);
   if(cloak>0){
    cloak=Math.max(0,cloak-dt);
    if(cloak>0)player.inv=Math.max(player.inv,dt+.02);
@@ -252,6 +257,7 @@
  function drawProjectile(q){
   const [x,y]=pr(q.x,q.y,q.z),a=Math.atan2(ID*depth(q.vx,q.vy),IX*q.vx+IY*q.vy);
   const wing=J.reduce?0:Math.sin(q.life*34);
+  if(q.duo===5)return G.QGhost.projectile(ctx,q,x,y,a);
   if(q.duo===3){
    ctx.save();ctx.translate(x,y);ctx.rotate(a);
    ctx.strokeStyle=q.color;ctx.lineWidth=1.4;ctx.beginPath();
@@ -291,6 +297,6 @@
   return oldPaint.apply(this,arguments);
  };
  G.Q72Duo=Object.freeze({aim,fire,collide,support,cast,tick,queueAlly,pose,reset,
-  skillSpec:(i,k)=>specs[i][k],hidden:()=>cloak>0,get rushing(){return !!rush},
+  skillSpec:(i,k)=>i===5?G.QGhost.skills[k]:specs[i][k],hidden:()=>cloak>0,get rushing(){return !!rush},
   get ally(){return ally},get allyAttacking(){return allyAttacking}});
 })();

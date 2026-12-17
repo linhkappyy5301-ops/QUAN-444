@@ -19,9 +19,10 @@ function select(hero) {
     const hero = ${hero}, area = hero < 3 ? 0 : hero - 2;
     const saved = () => ldRead(JSON.parse(localStorage.getItem('qt444-living-v1')));
     const checkText = () => assert.doesNotMatch($('dialog').innerHTML, /undefined|NaN/);
-    assert.deepStrictEqual(chars.map(c => c.key), ['duy','dung','linh','thien','khang']);
+    assert.deepStrictEqual(chars.map(c => c.key), ['duy','dung','linh','thien','khang','ghost']);
     LD = ldRead({upgrades:[2,1,3],coins:170,crystals:4});
-    assert.deepStrictEqual(LD.upgrades,[2,1,3,0,0]);
+    assert.deepStrictEqual(LD.upgrades,[2,1,3,0,0,0]);
+    assert.deepStrictEqual(ldRead({upgrades:[2,1,3,4,5]}).upgrades,[2,1,3,4,5,0]);
     if (hero >= 3) {
       ldUpgrade(); checkText();
       $('upgrade-' + hero).click();
@@ -37,8 +38,9 @@ function select(hero) {
     assert.equal(inside.name,'Quận 444'); assert.equal(outside.name,'Ngoài Quận 444');
     assert.deepStrictEqual(inside.zones.map(z => [z.title,z.heroes]),
       [['Trụ sở Xuân Về',[0,1,2]],['Chợ Mối',[3]]]);
-    const sewer = outside.zones[0];
+    const [sewer,bridge] = outside.zones;
     assert.deepStrictEqual([sewer.title,sewer.sub,sewer.heroes],['Cống ngầm','Vùng hoang vắng',[4]]);
+    assert.deepStrictEqual([bridge.title,bridge.sub,bridge.heroes],['Thủ Thiêm','Quận 2',[5]]);
     $('area72-' + area).click();
     assert.equal(chosen,hero < 3 ? 0 : hero);
     assert($('dialog').innerHTML.includes('id="pick' + hero + '"'));
@@ -46,9 +48,15 @@ function select(hero) {
     assert.equal(chosen,hero);
     assert.equal($('pick' + hero).getAttribute('aria-pressed'),'true');
     assert($('read72').innerHTML.includes(chars[hero].name));
+    assert.equal($('dacolSkin72').hidden,hero!==5);
+    if (hero === 5) {
+      assert(Q444Skins.setDacol('bach-kim'));
+      assert($('actor72').innerHTML.includes('ghost/bk-idle.webp'));
+    }
     const normal = $('actor72').innerHTML;
     $('form72').click(); assert.equal($('job72').textContent,chars[hero].evolution);
     assert.notEqual($('actor72').innerHTML,normal);
+    if (hero === 5) assert($('actor72').innerHTML.includes('ghost/bk-evolve.webp'));
     $('form72').click(); assert.equal($('actor72').innerHTML,normal);
     const team = supportsForChosen();
     assert.equal(team.length,2);
@@ -204,4 +212,19 @@ for (const i of [3,4]) {
     assert.equal(saved().upgrades[hero],1);
   `);
 }
-console.log('PASS 5 leaders, original teams, legacy saves, new skills, practice, deployment and single settlement');
+select(5)(`
+  deploy();
+  assert.deepStrictEqual(team,[0,2]);
+  assert.equal(Q444Next.skillSpec(0).name,'Mất Sóng');
+  assert.equal(Q444Next.skillSpec(1).name,'Siết Bóng');
+  assert(!Q444Next.useSkill(1), 'binding requires a fang mark');
+  assert(Q444Next.useSkill(0));
+  assert(player.dash>0 && QGhost.veil>0);
+  draw(gameTime);
+  charge=100; combatHits=4; overload();
+  assert(over>0 && summons.some(s=>s.i===0));
+  draw(gameTime);
+  assert(Q444Skins.setDacol('original'));
+  draw(gameTime);
+`);
+console.log('PASS 6 leaders, original teams, legacy saves, new skills, Dacol skins, practice, deployment and single settlement');

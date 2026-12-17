@@ -8,7 +8,22 @@ const hunterArt74=Object.freeze({
  'dung-evo':'assets/dung74/dung-evo.webp',
  'dung-evo-face':'assets/dung74/dung-evo-face.png'
 });
-const assets={};for(let name of ['city','sewer','duy-idle','duy-run','duy-jump','duy-attack','dung','linh','crawler','boss','duy-face','dung-face','linh-face','human-idle','human-run','human-jump','human-attack','human-face','dung-evo','linh-evo','dung-evo-face','linh-evo-face','dung-new','linh-new','rival']){const im=new Image();im.src=hunterArt74[name]||(name==='linh-new'?'assets/motion/linh-action.webp':'assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png')+(name.startsWith('human-')?'?v=691':''));assets[name]=im}
+const assets={};
+function loadArt(name){
+ const im=new Image();im.decoding='async';
+ im.src=hunterArt74[name]||(name==='linh-new'?'assets/motion/linh-action.webp':'assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png')+(name.startsWith('human-')?'?v=691':''));
+ return im;
+}
+for(const name of ['city','sewer','duy-idle','duy-attack','crawler','boss','duy-face','dung-face','linh-face','human-idle','human-face','dung-evo','linh-evo','dung-evo-face','linh-evo-face','dung-new','linh-new','rival'])assets[name]=loadArt(name);
+// The profile rig runs on the idle art. Keep standalone legacy cels for
+// cutscenes, fallback and reduced motion without decoding them on every boot.
+for(const name of ['duy-run','duy-jump','human-run','human-jump','human-attack','dung','linh']){
+ let image;
+ Object.defineProperty(assets,name,{enumerable:true,get:()=>image??=loadArt(name)});
+}
+if(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+ for(const name of ['duy-run','duy-jump','human-run','human-jump','human-attack'])void assets[name];
+}
 const loaded=n=>assets[n]&&assets[n].complete&&assets[n].naturalWidth>0;
 
 const chars=[
@@ -16,7 +31,8 @@ const chars=[
  {name:'KHỨA DŨNG',key:'dung',role:'Nhiếp ảnh · Điện / Dữ liệu',height:'1m60',evolution:'Thợ Săn Khung Hình',support:'Flash liên hoàn',normal:'dung-new',evo:'dung-evo',hp:115,energy:100,color:'#e3b269',atk:23,cd:.44,speed:136},
  {name:'PHƯƠNG LINH',key:'linh',role:'Cung thủ · Tinh thể',height:'1m65',evolution:'Tiên Nữ F',support:'Thạch Anh Trắng',normal:'linh-new',evo:'linh-evo',hp:110,energy:100,color:'#addfff',atk:26,cd:.45,speed:159},
  {name:'THIỆN TORI',key:'thien',role:'Thầy giáo · Phi dao',height:'1m72',evolution:'Én Chớp',support:'Xuyên ảnh',normal:'thien.idle',evo:'thien.swallow',hp:91,energy:100,color:'#ffdb76',atk:26,cd:.37,speed:169},
- {name:'LÂM DI KHANG',key:'khang',role:'Nhà khoa học · Ký sinh',height:'',evolution:'Đêm Ký Sinh',support:'Thiêu thân',normal:'khang.idle',evo:'khang.ritual',hp:98,energy:100,color:'#d49aff',atk:23,cd:.48,speed:141}
+ {name:'LÂM DI KHANG',key:'khang',role:'Nhà khoa học · Ký sinh',height:'',evolution:'Đêm Ký Sinh',support:'Thiêu thân',normal:'khang.idle',evo:'khang.ritual',hp:98,energy:100,color:'#d49aff',atk:23,cd:.48,speed:141},
+ {name:'DACOL',key:'ghost',role:'Ghost Star · Quận 2',height:'',evolution:'Rắn Đen Freestyle',support:'Siết Bóng',normal:'ghost.idle',evo:'ghost.evolve',hp:105,energy:100,color:'#8ce9d5',atk:24,cd:.41,speed:162}
 ];
 const LEVELS=[
  {name:'CHUNG CƯ KHU A',sub:'TXN ĐXN / NGOẠI VI',intro:'Dị thể xuất hiện quanh khu chung cư. Chọn người dẫn đầu, gọi hai đồng đội ứng viện khi cần. Hãy thu năm tinh thể, vượt các mái nhà và tiếp cận đường xuống cống.',width:3380,exit:3280,required:5,ground:[[0,560,294],[625,1130,282],[1190,1660,292],[1735,2190,278],[2260,2665,290],[2730,3380,294]],ledges:[[260,373,246],[440,535,211],[735,855,231],[975,1080,231],[1375,1485,244],[1530,1630,205],[1850,2010,224],[2350,2450,241],[2535,2620,202],[2910,3040,240]],crystals:[[310,225,'blood'],[790,211,'iron'],[1417,224,'blood'],[1908,204,'iron'],[2572,182,'blood']],heals:[[1080,260],[2440,271]],specimens:[{x:1002,y:222,name:'HOA HUYẾT',type:'Máu',desc:'Hoa đỏ phát nhịp đập lạ trên ban công bỏ hoang.'},{x:1555,y:187,name:'MẢNH SẮT SỐNG',type:'Sắt',desc:'Mảnh kim loại tự rung, phản ứng với trường sinh học.'}],enemies:[[440,294,'crawler'],[872,282,'crawler'],[1050,191,'fly'],[1490,292,'crawler'],[1830,172,'fly'],[2140,278,'crawler'],[2360,290,'crawler'],[2920,294,'crawler'],[3090,208,'fly']]},
@@ -29,12 +45,13 @@ function reset(zone=0){party=chars.map(c=>({...c,maxhp:c.hp,hp:c.hp,energy:100})
 function loadLevel(i,carry=true){stage=i;level={...LEVELS[i],required:ldContract?ldContract.c:LEVELS[i].required};if(carry){const p=party[active];p.hp=Math.min(p.maxhp,p.hp+45);p.energy=100;buffs=[];shield=0;summons=[];supportCD=chars.map(()=>0)}player={x:145,y:level.ground[0][2],vx:0,vy:0,face:1,ground:true,jumps:0,inv:0,dash:0,attack:0,frame:0,trail:[]};checkpoint={x:145,y:player.y};platforms=[...level.ground.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:true})),...level.ledges.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:false}))];crystals=level.crystals.map(([x,y,type])=>({x,y,type,got:false}));heals=level.heals.map(([x,y])=>({x,y,got:false}));specimens=level.specimens.map(s=>({...s,got:archive.some(a=>a.name===s.name)}));enemies=level.enemies.map(([x,y,type],k)=>({x,y,baseX:x,baseY:y,type,hp:Math.round((type==='fly'?44:64)*ldDifficulty()),max:Math.round((type==='fly'?44:64)*ldDifficulty()),dir:k%2?-1:1,hit:0,stun:0,marked:0,dead:false,atk:0,vy:0}));boss=level.boss&&ldContract?.boss?{x:level.boss,y:294,hp:Math.round(460*ldDifficulty()),max:Math.round(460*ldDifficulty()),phase:0,timer:2,action:'idle',flash:0,marked:0,stun:0,dead:false,awake:false}:null;projectiles=[];particles=[];slash=[];cam=0;areaTime=0;found=0;dashCD=0;atkCD=0;scanCD=0;shake=0;createWorldLayer();buildParty();updateHUD()}
 function portraitOf(i,evo=false){if(i>=3)return chars[i].key+(evo?".evo":".face");if(i===0)return evo?'duy-face':'human-face';return chars[i].key+(evo?'-evo-face':'-face')}
 function portraitURL72(i,evo=false){
+ if(i===5)return 'assets/'+(globalThis.Q444Skins?.dacolFile?.('face')??'ghost/face.webp');
  const id=portraitOf(i,evo);
  if(id==='dung-evo-face')return hunterArt74[id];
  return i<3?'assets/'+id+'.png':'assets/duo72/'+id+'.webp';
 }
 // Guests lead a two-person detachment from Xuân Về. Slot IDs stay stable across saves.
-function crew72(i){return i===3?[0,2]:i===4?[0,1]:[0,1,2].filter(j=>j!==i)}
+function crew72(i){return i===3||i===5?[0,2]:i===4?[0,1]:[0,1,2].filter(j=>j!==i)}
 function supports(){return crew72(active)}
 function buildParty(){const c=party[active];$('party').innerHTML='<div class="member active" style="--hero:'+c.color+'"><div class="portrait"><img id="heroFace" src="'+portraitURL72(active)+'" alt=""></div><div class="memberdata"><div class="nameRow">'+c.name+'<span id="formName">NGƯỜI</span></div><div class="bar"><i id="hp"></i></div><div class="bar energy"><i id="en"></i></div><div id="heroStatus" class="heroStatus"></div></div></div>';const dock=$('supportDock');dock.innerHTML=supports().map((i,k)=>'<button class="support" title="'+chars[i].name+' · '+chars[i].support+'" aria-label="'+chars[i].name+' · '+chars[i].support+'" id="support'+k+'" style="--hero:'+chars[i].color+'"><img src="'+portraitURL72(i)+'" alt=""><div><b>'+chars[i].name+'</b><small>'+chars[i].support+'</small></div><span class="supportKey">'+(k+1)+'</span><i></i></button>').join('');supports().forEach((i,k)=>{const b=$('support'+k);b.onclick=()=>support(i);b.addEventListener('pointerdown',e=>{if(mode==='play'&&i===1){keys['support'+k]=true;b.setPointerCapture(e.pointerId)}});for(let ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys['support'+k]=false)})}
 

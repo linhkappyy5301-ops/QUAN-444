@@ -75,7 +75,7 @@ function support(i){if(mode!=='play'||i===active||supportCD[i]>0)return;let p=pl
 function hurt(n){if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1));p.hp=Math.max(0,p.hp-n);player.inv=.8;shake=.17;burst(player.x,player.y,'#ff647d',12);sound(90,.15,'sawtooth',.06);if(ldGear==='medkit'&&!ldKitUsed&&p.hp&&p.hp<p.maxhp*.4){p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;toast('TÚI CỨU THƯƠNG · +35 HP')}else toast('−'+n+' HP');if(!p.hp)finish(false)}
 function jump(){if(mode!=='play'||player.jumps>=2)return;player.vz=player.ground?248:210;player.ground=false;player.jumps++;sound(280,.1,'triangle')}
 function dash(){if(mode!=='play'||dashCD>0||party[active].energy<18)return;dashCD=.8*(ldHas('haste')?.72:1);party[active].energy-=18;player.dash=.20;player.inv=.26;ring(player.x,player.y,'#b4e8bc',35,.28);sound(170,.13,'sawtooth',.04)}
-function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=1.1;shake=.3;ring(player.x,player.y,chars[active].color,145,.7);burst(player.x,player.y,chars[active].color,48);sound(100,.55,'sawtooth',.06);toast('TIẾN HÓA · '+chars[active].evolution.toUpperCase())}
+function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=1.1;shake=.3;ring(player.x,player.y,chars[active].color,145,.7);burst(player.x,player.y,chars[active].color,48);sound(100,.55,'sawtooth',.06);toast('TIẾN HÓA · '+chars[active].evolution.toUpperCase());if(active===5)globalThis.QGhost.evolve()}
 function scan(){if(mode!=='play')return;if(ldTryInteract())return;if(scanCD>0)return;scanCD=.9;let p=player,range=ldHas('photo')||ldHas('lens')?130:82,picked=false;for(let s of specimens){if(!s.got&&dist(s,p)<range&&visible(p,s)){s.got=true;archive.push({name:s.name,type:s.type,desc:s.desc});if(ldHas('lens'))ldResearch++;gainCharge(8);picked=true;burst(s.x,s.y,'#d4edff',17);toast('ĐÃ GHI HỒ SƠ · '+s.name)}}for(let e of targets(p,160)){e.marked=5;e.stun=.8}ring(p.x,p.y,'#79ebd0',range,.48);sound(625,.2,'triangle');if(!picked)toast('QUÉT · ĐÁNH DẤU DỊ THỂ GẦN')}
 function collect(){let p=player;for(let c of crystals)if(!c.got&&dist(c,p)<29&&p.z<65){c.got=true;found++;totalCrystals++;ldOnCrystal();c.type==='blood'?blood++:iron++;gainCharge(8);burst(c.x,c.y,c.type==='blood'?'#ff6380':'#b5fc74',16);sound(700,.2,'sine',.06);toast('TINH THỂ · '+found+'/'+level.required)}for(let h of heals){let c=party[active];if(!h.got&&dist(h,p)<28&&c.hp<c.maxhp){h.got=true;const amount=h.heal||30;c.hp=Math.min(c.maxhp,c.hp+amount);toast('HỒI PHỤC +'+amount+' HP');burst(h.x,h.y,'#88e5bb',12)}}
  closestSample=specimens.find(s=>!s.got&&dist(s,p)<(ldHas('lens')||ldHas('photo')?130:82));nearExit=dist(p,EXIT)<83;let el=$('prompt');el.classList.toggle('hidden',!closestSample&&!nearExit);if(closestSample)el.textContent='E · QUÉT '+closestSample.name;else if(nearExit)el.textContent=ldReady()?'ĐÃ ĐỦ MỤC TIÊU · TIẾN VÀO CỔNG':'CỔNG KHÓA · '+ldGoal();ldPrompt();if(dist(p,EXIT)<42&&ldReady())finish(true)
@@ -422,7 +422,7 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  let g=gait57.get(o);
  if(!g||g.hero!==i||t<g.time||t-g.time>.25||(o.x-g.x)**2+(o.y-g.y)**2>1600){
   g={hero:i,x:o.x,y:o.y,cycle:i*.23,time:t,air:false,run:false,lean:0,dx:face,dy:0,
-     speed:0,land:-1,started:-1,stopped:-1,moveAt:t,next:0,prints:[{time:-1},{time:-1}]};
+     side:face,blend:0,stride:0,fast:false,speed:0,land:-1,started:-1,stopped:-1,moveAt:t,next:0,prints:[{time:-1},{time:-1}]};
   gait57.set(o,g);
  }
  const dt=Math.min(.07,t-g.time),dx=o.x-g.x,dy=o.y-g.y,travel=Math.hypot(dx,dy);
@@ -431,25 +431,17 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  if(travel>.01){
   g.dx=(IX*dx+IY*dy)/travel;g.dy=(IX*dy-IY*dx)/travel;g.moveAt=t;
  }
- // Store facing in the camera plane separately from movement. Steering
- // across a shot must not swivel the hands away from the locked target.
- let ax=g.dx,ay=g.dy;
+ // One three-quarter profile. Ignore thumb drift near vertical. The weapon
+ // follows the committed shot, even when retreating in the other direction.
+ // Keep g.dx/g.dy in camera space for spray and leave o.face to combat.
+ if(acting)g.side=face;
+ else if(travel>.01&&Math.abs(g.dx)>.22)g.side=g.dx<0?-1:1;
  if(isPlayer){
   const hp=party?.[i]?.hp;
   if(g.hp>hp)g.hurt=t;
   g.hp=hp;
-  const focus=acting&&globalThis.Q4J?.state?.focus;
-  const vx=focus?focus.x-o.x:o.dx,vy=focus?focus.y-o.y:o.dy;
-  if(Math.hypot(vx,vy)>.05&&(acting||!moving||dash||travel<.01)){
-   ax=IX*vx+IY*vy;ay=IX*vy-IY*vx;
-  }
-  if(acting&&!focus&&Math.abs(ax)>.2)ax=face*Math.abs(ax);
  }
  g.hurt??=-1;
- const norm=Math.hypot(ax,ay)||1;
- g.aimX=ax/norm;g.aimY=ay/norm;
- const sector=Math.atan2(g.aimX,g.aimY)*4/Math.PI;
- if(g.sector===undefined||Math.abs((sector-g.sector+12)%8-4)>.59)g.sector=(Math.round(sector)+8)%8;
  // Use resolved movement, so walking into a solid wall plants a foot. Keep
  // small gaps in the follower's sampled trail from resetting the cycle.
  // Feet keep time under a moving attack. Holding the attack button should
@@ -461,18 +453,27 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  const pace=g.speed/(.72*chars[i].speed);
  g.sprint=ease59((pace-1.05)/.60);g.weight=ease59(pace/.92);
  const span=style.span*(.68+.14*g.weight+.35*g.sprint);
- g.span=span;
- const advance=running?travel/span:0;
- g.cycle=(oldCycle+advance)%1;
+ // Blend back from the actual foot position, including on short taps.
+ // Keep distance, sound triggers and the contact phase independent of easing.
+ g.blend=still||g.air||dash?0:clamp(g.blend+dt*(running?12:-14),0,1);
+ g.stride=ease59(g.blend);
+ if(running||!g.stride){
+  g.span=span;
+  g.fast=g.weight>(g.fast?.54:.72);
+ }
+ // Backpedal during a committed shot so the planted foot travels against
+ // the screen motion. Mirror the stride clock only, never the aim vector.
+ const advance=running?(acting&&g.dx*g.side<-.22?-travel:travel)/span:0;
+ const nextCycle=oldCycle+advance;
+ g.cycle=nextCycle-Math.floor(nextCycle);
  if(landing)g.land=t;
  if(running&&!g.run){g.started=t;g.stopped=-1}
  if(!running&&g.run){
   g.stopped=g.air||acting||dash?-1:t;
   g.started=-1;
-  if(g.stopped===t)g.cycle=g.cycle<.5?.375:.875;
  }
  g.run=running;
- const step=Math.floor(oldCycle*2+.5)!==Math.floor((oldCycle+advance)*2+.5);
+ const step=Math.floor(oldCycle*2+.5)!==Math.floor(nextCycle*2+.5);
  if(isPlayer&&(step||landing)&&mode==='play'){
   globalThis.Q59Sound?.play?.(landing?'land':'step',i,{x:o.x,y:o.y,speed});
  }
@@ -492,34 +493,8 @@ function sample59(i,o,t,moving,isPlayer,face,still,dash,acting){
  g.lean=still?0:g.lean+(intent-g.lean)*(1-Math.exp(-34*dt));
  return g;
 }
-// Evolved Dũng's source is a single camera pose. Pivot the two legs from
-// behind his coat, keeping the lens locked on the target. The cut lines lie
-// inside the trouser folds of the 1101 × 1118 source. No stretched artwork.
-const hunter59=[
- [[50,955],[300,820],[414,813],[415,941],[366,1040],[358,1118],[126,1118]],
- [[496,869],[581,828],[742,831],[866,1118],[507,1118]],
- [[0,0],[1101,0],[1101,800],[768,800],[733,845],[611,889],[475,860],[375,914],[226,900],[50,931],[0,931]]
-];
-function hunterRun59(g,h,face,alpha){
- const im=assets['dung-evo'];
- if(!loaded('dung-evo')||im.naturalWidth!==1101||im.naturalHeight!==1118)return false;
- const stride=Math.sin((g.cycle+.11)*Math.PI*2)*(.18+.18*g.weight);
- ctx.save();ctx.scale(face*h/1118,h/1118);ctx.translate(-530,-1118);ctx.globalAlpha=alpha;
- for(let j=0;j<3;j++){
-  ctx.save();
-  if(j<2){
-   const x=j===0?342:590;
-   ctx.translate(x,858);ctx.rotate(j===0?stride:-stride);ctx.translate(-x,-858);
-  }
-  ctx.beginPath();const edge=hunter59[j];
-  ctx.moveTo(edge[0][0],edge[0][1]);
-  for(let k=1;k<edge.length;k++)ctx.lineTo(edge[k][0],edge[k][1]);
-  ctx.closePath();ctx.clip();ctx.drawImage(im,0,0);ctx.restore();
- }
- ctx.restore();
- return true;
-}
 function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
+ if(i===5)return globalThis.QGhost.actor(ctx,o,t,q,moving,alpha,isPlayer);
  if(i===3||i===4)return globalThis.Q72Art?.actor(ctx,i,o,t,q,moving,alpha,isPlayer,isPlayer&&over>0);
  const still=!!globalThis.Q4J?.state?.reduce,base=atlases57[i],style=stride59[i];
  const assist=!isPlayer&&!ally&&o.max>0;
@@ -536,8 +511,9 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  // guard pose. The hit and recoil still play in full.
  const attack=acting&&(!moving||assist||stroke<.8);
  const step=timing?timing.step:called||special?2:o.q4step||0;
- const face=timing?timing.face:attack&&fx?.dir?fx.dir:o.face||1;
- const g=sample59(i,o,t,moving&&!assist,isPlayer,face,still,dash,attack);
+ const aim=timing?.face||(acting&&fx?.dir)||o.face||1;
+ const g=sample59(i,o,t,moving&&!assist,isPlayer,aim,still,dash,acting);
+ const face=g.side;
  if(!still&&isPlayer&&t-g.prints[g.next].time<.245){
   ctx.save();shoeSpray57(g,t,alpha);ctx.restore();
  }
@@ -631,7 +607,6 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
    painted=skins.linInk(ctx,equipped,evo,k,0,0,h,face,alpha,Infinity,t);
   }
  }
- if(!painted&&i===1&&evo&&g.run&&!still)painted=hunterRun59(g,h,face,alpha);
  if(!painted){
   const airborne=g.air&&i!==0;
   const stride=running||airborne||dash;
@@ -706,7 +681,7 @@ const Q444_SPRITE={
  'duy-idle':[84,668],'duy-run':[84,668,613],'duy-jump':[84,668,533],'duy-attack':[84,668,522],
  'dung-new':[70],'dung-evo':[84],'linh-new':[72],'linh-evo':[82]
 };
-function q444SpriteH(pose){const d=Q444_SPRITE[pose];if(!d)return 72;if(d.length<2)return d[0];let nat=d[2]||d[1];try{if(loaded(pose))nat=assets[pose].naturalHeight}catch{}return d[0]*nat/d[1]}
+function q444SpriteH(pose){const d=Q444_SPRITE[pose];if(!d)return 72;return d[2]?d[0]*d[2]/d[1]:d[0]}
 
 // ===== v4.1 · Nhạc nền đa dạng: menu, trụ sở, 2 bài mỗi khu (chọn ngẫu nhiên mỗi lần vào), nhạc trùm =====
 const Q444_MUSIC={menu:['assets/hem-444-midnight.mp3'],hq:['assets/hq-ca-phe-4-gio-sang.mp3'],

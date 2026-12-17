@@ -28,8 +28,42 @@
  #app #overlay #dialog:has(#hqSkin) .ldHQOptions button span{display:none!important}
 }
 
-#skin444 .skinWho444{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#skin444 .skinWho444{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 :is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/dung-face.png"]{content:var(--face-dung,normal)}
 :is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/dung-evo-face.png"]{content:var(--face-dung-evo,normal)}
 :is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/linh-face.png"]{content:var(--face-linh,normal)}
 :is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/linh-evo-face.png"]{content:var(--face-linh-evo,normal)}
+
+#app #overlay #dialog.selection .roster72 #dacolSkin72[hidden]{display:none!important}
+#app #overlay #dialog.selection .roster72 #dacolSkin72:not([hidden]){
+ display:inline-flex!important;position:absolute!important;top:4%!important;left:5%!important;z-index:2!important;
+ align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;
+ height:auto!important;min-height:38px!important;max-width:49%!important;padding:6px 10px!important;gap:6px!important;
+ background:#112429f2!important;color:#b8f7e6!important;border:1px solid #8fcfc4!important;border-radius:3px!important;
+ line-height:1.12!important;font:700 .93em/1.12 var(--face)!important;letter-spacing:.02em!important;
+ text-transform:none!important;touch-action:manipulation!important;cursor:pointer;
+}
+#dacolSkin72 svg{width:18px;height:18px;flex:none;color:inherit}
+@media(max-width:500px){
+ #skin444 .skinWho444{gap:3px}
+ #skin444 .skinWho444 button{font-size:13px!important;white-space:normal}
+}
+@media(max-width:720px),(max-height:565px){
+ #app #overlay #dialog.selection .roster72 #dacolSkin72:not([hidden]){
+  top:3%!important;min-height:33px!important;max-width:46%!important;padding:4px 7px!important;
+  font-size:.9em!important;
+ }
+}
+@media(max-height:740px) and (orientation:portrait),(max-height:380px) and (orientation:landscape){
+ #stage72:has(#dacolSkin72:not([hidden])) .move72{margin-top:.3em;font-size:.85em}
+ #stage72:has(#dacolSkin72:not([hidden])) .name72{font-size:25px;margin-bottom:.08em}
+ #stage72:has(#dacolSkin72:not([hidden])) #read72{bottom:3%}
+ #stage72:has(#dacolSkin72:not([hidden])) .mates72{margin-top:.25em}
+ #app #overlay #dialog.selection .roster72 #dacolSkin72:not([hidden]){min-height:29px!important;font-size:12px!important}
+}
+@media (max-height:425px) and (orientation:landscape) {
+ body #skin444 header small,body #skin444 footer small:last-child{display:none!important}
+ body #skin444 .skinScene444 canvas{max-width:clamp(70px,calc(100dvh - 283px),126px)!important}
+ body #skin444 .skinMoves444{margin:0 0 3px!important}
+ body #skin444 footer{padding-top:3px!important}
+}

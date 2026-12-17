@@ -37,6 +37,7 @@
   shutter:'M12 2L16 9H8L12 2ZM14 2Q20 4 22 10L18 12ZM22 12Q22 18 17 21L15 17ZM15 22H9L5 15H12ZM7 21Q2 18 2 12L5 10ZM2 10Q2 4 10 2L6 10Z',
   bow:'M4 2Q21 3 22 20L19 18Q19 7 6 5ZM4 5L6 17L18 20L8 20L4 18ZM7 15L16 6L15 4L22 2L20 9L18 8L9 17Z',
   knife:'M2 19L7 14L5 12L7 10L14 17L12 19L10 17L5 22ZM9 10L22 2Q21 11 14 15ZM13 11L14 12L20 5Z',
+  fang:'M2 3L11 7L10 22L6 11ZM13 7L22 3L18 11L14 22Z',
   moth:'M11 12L6 5L7 4L12 10L17 4L18 5L13 12L12 22ZM10 12Q7 6 1 6Q1 15 7 15L4 18L7 21L11 16ZM14 12Q17 6 23 6Q23 15 17 15L20 18L17 21L13 16Z',
   dash:'M2 4L11 12L2 20L17 12ZM11 4L20 12L11 20L24 12ZM1 10H6L8 12L6 14H1L5 12Z',
   jump:'M2 14L12 2L22 14L14 10L12 19L10 10ZM3 18Q12 22 21 18L18 22H6Z',
@@ -67,7 +68,7 @@
  }
  const partyEl=by('party');
  function leader(){
-  const key=['claw','shutter','bow','knife','moth'][active];
+  const key=['claw','shutter','bow','knife','moth','fang'][active];
   icon(by('u4attack')?.querySelector('span'),key);
  }
  if(partyEl?.ownerDocument&&typeof MutationObserver!=='undefined'){

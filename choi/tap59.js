@@ -9,14 +9,15 @@
  const chain={hits:0,damage:0,last:-9,best:0};
  let saved=null, bar=null, meter=null, stats=null, faces=[];
  const samples=Object.freeze(['vo','mai','kim','nhieu']);
- const combos={thien:'Phi dao → Xuyên ảnh',khang:'Thả bướm → Lên đèn'};
- const durations=[[1.5,1.5],[3.6,0],[1.5,0],[1.5,1.5],[1.5,3.6]];
+ const combos={thien:'Phi dao → Xuyên ảnh',khang:'Thả bướm → Lên đèn',ghost:'Mất Sóng → Nanh Bạc → Siết Bóng'};
+ const durations=[[1.5,1.5],[3.6,0],[1.5,0],[1.5,1.5],[1.5,3.6],[2.5,1.5]];
  const tips=[
   'Đột kích áp sát, Thiết Trảo đánh choáng.',
   'Mượn 4 mẫu quái. Đổi mẫu rồi gọi ra phụ một tay.',
   'Trắng tạo khiên · Tím nổ lan · Xanh đóng băng',
   'Phi dao đánh dấu, Xuyên ảnh đánh xa hơn. Ẩn mình rồi phóng dao cho đau!',
-  'Thả bướm gieo bùa rồi Lên đèn cho nổ. Gọi xác ra phụ một tay.'
+  'Thả bướm gieo bùa rồi Lên đèn cho nổ. Gọi xác ra phụ một tay.',
+  'Ngưng bắn 1,5 giây để nhân đôi sát thương Nanh Bạc. Tích ba dấu, dùng Mất Sóng áp sát rồi Siết Bóng. Khi tiến hóa, Dacol gọi bạn thân Lê Duy song kích Rắn Đen Freestyle.'
  ];
  const cooldowns=(i=active)=>durations[i];
  G.Q59Tap={get active(){return !!saved},samples,cooldowns,start,exit,swap,regroup,

@@ -24,56 +24,50 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 */
-function nb3Pose(kind,frame,dx,dy){
-  const len=Math.hypot(dx,dy);
-  if(len>1e-7){dx/=len;dy/=len}else{dx=0;dy=1}
-  const f=((frame%8)+8)%8, a=f*Math.PI/4, rad=Math.PI/180;
-  const {sin,cos,max,min,hypot}=Math, s=cos(a), b=(1-s)/2;
-  const walk=kind==='walk', run=kind==='run', front=Math.abs(dx)<1e-6;
-  const wave=(arr,phase=0)=>{let i=(Math.floor(f)+phase)%8;return arr[i]+(arr[(i+1)%8]-arr[i])*(f-Math.floor(f))};
-  const bob=run?.35-1.05*sin(2*a):walk?wave([-.15,-1,.12,.95,-.15,-1,.12,.95]):1.05*b;
-  const lean=rad*(run?13.5+2.5*cos(2*a):walk?3.2+cos(2*a):0);
-  const turn=rad*s*(run?16:walk?5.5:0), level=20.8+bob;
-  const project=(x,h,z)=>{
-    const d=z*dy-x*dx, tilt=.4472, up=.894433273349;
-    return [x*dy+z*dx,d*tilt-h*up,d*up+h*tilt];
-  };
-  const center=(height,rot=lean)=>project(0,level+(height-20.8)*cos(rot),(height-20.8)*sin(rot));
-  function side(k){
-    const q=k<0?0:4, cycle=a+q*Math.PI/4, stride=cos(cycle);
-    let forward=2.1*k, lift=0,pitch=0,swing=-k*(5-3*b),curl=16+4*b;
-    if(walk){
-      forward=8.4*(front?.62:1)*wave([.96,.44,-.08,-.66,-.96,-.54,.08,.66],q);
-      lift=3.8*(front?.66:1)*wave([0,0,0,.04,.14,.64,.88,.34],q);
-      pitch=rad*wave([12,0,0,-18,-26,-16,-6,6],q);
-      swing=-14.5*stride*(stride>0?.72:1);
-      curl=27-11*cos(cycle-.45*Math.PI/4);
-    }else if(run){
-      const recovery=max(0,-sin(cycle));
-      forward=(front?7:10)*stride;
-      lift=5.4*(front?.74:1)*(max(recovery**.78,-.52*stride)+.22*max(0,-sin(2*a)));
-      pitch=rad*(-22*recovery+10*max(0,stride));
-      swing=-36*stride;curl=62+14*max(0,-stride);
-    }
-    const hx=k*4.05*cos(-.45*turn), hz=k*4.05*sin(-.45*turn), fx=k*(walk||run?2.997:4.35);
-    const down=level-3.1-lift, reach=forward-hz, distance=hypot(down,reach);
-    const thigh=17.7*.535, shin=17.7*.495, span=min(distance,.996*(thigh+shin));
-    const c=down/distance,t=reach/distance,along=(span*span+thigh*thigh-shin*shin)/(2*span);
-    const bend=Math.sqrt(max(0,thigh*thigh-along*along));
-    const ah=level-c*span, az=hz+t*span;
-    const sx=k*7.7*cos(turn), rotZ=k*7.7*sin(turn);
-    const sh=level+15.6*cos(lean)-rotZ*sin(lean), sz=15.6*sin(lean)+rotZ*cos(lean);
-    const arm=swing*rad+.3*lean, lower=arm+curl*rad;
-    const ex=sx+k*(run?.85:walk?.75:.45), eh=sh-7.45*cos(arm), ez=sz+7.45*sin(arm);
-    return {
-      hip:project(hx,level,hz),
-      knee:project((hx+fx)/2,level-along*c+bend*t,hz+along*t+bend*c),
-      ankle:project(fx,ah,az),
-      toe:project(fx,max(2.75,ah-.35+3.1*sin(pitch)),az+3.1*cos(pitch)),
-      shoulder:project(sx,sh,sz),elbow:project(ex,eh,ez),
-      hand:project(ex+k*.15,eh-6.9*cos(lower),ez+6.9*sin(lower))
-    };
-  }
-  return {r:side(-1),l:side(1),head:center(50.1,rad*.45*(run?13.5:walk?3.2:0)),waist:center(26.1),chest:center(33.8),bob};
-}
-globalThis.nb3Pose=nb3Pose;
+// The camera always sees the same three-quarter profile. Solve a single
+// periodic leg once per gait, then sample opposite halves of that curve.
+// Neither geometry nor the pose clock depends on world heading or frame rate.
+(()=>{
+ const N=64,rad=Math.PI/180,tilt=.4472,up=.894433273349;
+ const walkBob=[-.15,-1,.12,.95,-.15,-1,.12,.95];
+ const step=[.96,.44,-.08,-.66,-.96,-.54,.08,.66];
+ const lift=[0,0,0,.04,.14,.64,.88,.34],pitch=[12,0,0,-18,-26,-16,-6,6];
+ const mix=(a,b,k)=>a+(b-a)*k;
+ function solve(run,n){
+  const f=n*8/N,i=f|0,a=f*Math.PI/4,s=Math.cos(a),recovery=Math.max(0,-Math.sin(a));
+  const wave=arr=>mix(arr[i],arr[(i+1)%8],f-i);
+  const bob=run?.35-1.05*Math.sin(2*a):wave(walkBob);
+  const lean=rad*(run?13.5+2.5*Math.cos(2*a):3.2+Math.cos(2*a));
+  const hip=4.05*Math.sin(.45*rad*s*(run?16:5.5));
+  const forward=run?10*s:8.4*wave(step);
+  const rise=run?5.4*(Math.max(recovery**.78,-.52*s)+.22*Math.max(0,-Math.sin(2*a))):3.8*wave(lift);
+  const angle=rad*(run?-22*recovery+10*Math.max(0,s):wave(pitch));
+  const swing=run?-36*s:-14.5*s*(s>0?.72:1);
+  const curl=run?62+14*Math.max(0,-s):27-11*Math.cos(a-.45*Math.PI/4);
+  const arm=swing*rad+.3*lean,level=20.8+bob;
+  const down=level-3.1-rise,reach=forward-hip,len=Math.hypot(down,reach);
+  const thigh=17.7*.535,shin=17.7*.495,span=Math.min(len,.996*(thigh+shin));
+  const c=down/len,t=reach/len,along=(span*span+thigh*thigh-shin*shin)/(2*span);
+  const bend=Math.sqrt(Math.max(0,thigh*thigh-along*along)),ankle=level-c*span;
+  return {bob,hip,kx:hip+along*t+bend*c,ky:-(level-along*c+bend*t)*up,
+   ax:hip+t*span,ay:-ankle*up,toe:Math.max(2.75,ankle-.35+3.1*Math.sin(angle)),
+   upper:7.45*Math.sin(arm),lower:6.9*Math.sin(arm+curl*rad)};
+ }
+ const cache={};
+ function sample(table,n,k,side){
+  const a=table[n],b=table[(n+1)%N],lane=side*2.997*tilt;
+  return {hip:[mix(a.hip,b.hip,k)],
+   knee:[mix(a.kx,b.kx,k),mix(a.ky,b.ky,k)+side*3.52*tilt],
+   ankle:[mix(a.ax,b.ax,k),mix(a.ay,b.ay,k)+lane],
+   toe:[0,lane-up*mix(a.toe,b.toe,k)],
+   upper:mix(a.upper,b.upper,k),lower:mix(a.lower,b.lower,k)};
+ }
+ globalThis.nb3Pose=function(kind,frame){
+  const u=((frame%8+8)%8)*N/8,n=u|0,k=u-n;
+  if(kind==='idle')return {bob:.525*(1-Math.cos(u*Math.PI*2/N))};
+  const mode=kind==='run'?'run':'walk';
+  const table=cache[mode]??=Array.from({length:N},(_,i)=>solve(mode==='run',i));
+  return {bob:mix(table[n].bob,table[(n+1)%N].bob,k),
+   r:sample(table,n,k,1),l:sample(table,(n+N/2)%N,k,-1)};
+ };
+})();

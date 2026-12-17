@@ -68,14 +68,14 @@ function clearCall(){
  if(!Q4.idx)return 'LỤM KEY!';
  const c=party[active];
  if(c.hp<c.maxhp*.25)return 'HÚ HỒN!';
- if(q4Final())return ['CHỐT KÈO!','ĐỦ HÌNH RỒI!','GỌN RỒI NHA!','TAN HỌC!','TẮT ĐÈN…'][active];
- if(Q4.idx===1)return ['NGỌT XỚT!','CHÁY MÁY!','TRÚNG PHÓC!','MƯỜI ĐIỂM!','IM RỒI…'][active];
+ if(q4Final())return ['CHỐT KÈO!','ĐỦ HÌNH RỒI!','GỌN RỒI NHA!','TAN HỌC!','TẮT ĐÈN…','HẾT BEAT.'][active];
+ if(Q4.idx===1)return ['NGỌT XỚT!','CHÁY MÁY!','TRÚNG PHÓC!','MƯỜI ĐIỂM!','IM RỒI…','VÔ VERSE.'][active];
  return Q4.idx%2?'LỤM KEY!':'GỌN HƠ!';
 }
 // The last hit leaves an afterimage in the puddle. Snapshot just the
 // coordinates and ink, so a freed enemy can never become a live target again.
 function imprint(e,txt,sub,large=false){
- const ink=['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff'][active];
+ const ink=['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff','#8ce9d5'][active];
  return {t:0,age:0,txt,sub,large,hero:active,ink,x:e.x,y:e.y,dir:player.face||1};
 }
 function onKill(e,own,crit){
