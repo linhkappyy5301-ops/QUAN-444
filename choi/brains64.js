@@ -91,6 +91,17 @@
   const k=Math.min(1,48/(Math.hypot(x,y)||1));
   return {x:x*k,y:y*k};
  }
+ // Two consecutive bends of similar curvature require four visible releases.
+ // The signed radius preserves which side the player is circling around.
+ function readBend(t,next){
+  const bend=Math.atan2(t.ux*next.uy-t.uy*next.ux,t.ux*next.ux+t.uy*next.uy);
+  if(Math.abs(bend)<=.14)return;
+  const radius=(t.len+next.len)/(4*Math.sin(bend/2));
+  if(Math.abs(radius)<115||Math.abs(radius)>340)return;
+  next.radius=radius;
+  if(t.radius&&Math.abs(t.radius/radius-1)<.28&&Math.abs(t.speed/next.speed-1)<.25)
+   next.heading=Math.atan2(next.uy,next.ux)+bend/2;
+ }
  // Three releases across two long, aligned strides reveal a retreat.
  // Measure world movement between shots, never held keys or the aim vector.
  function readRetreat(dt,seen,shot){
@@ -112,18 +123,35 @@
    const dx=p.x-t.fromX,dy=p.y-t.fromY,len=Math.hypot(dx,dy);
    if(len>=34&&len>=t.age*58){
     next.len=len;next.ux=dx/len;next.uy=dy/len;
-    if(t.len&&t.len+len>=86&&t.ux*next.ux+t.uy*next.uy>.78)
+    if(t.len&&t.len+len>=86&&t.ux*next.ux+t.uy*next.uy>.78){
      next.speed=clamp(len/t.age,66,210);
+     readBend(t,next);
+    }
    }
   }
   stage.trail=next;
  }
+ // Match the rank-scaled windup of the red line in route67.
+ const windup=()=>.96-.015*LD_RANKS.indexOf(ldContract.rank);
  function crossing(){
   const t=stage.trail;
   if(!t?.speed||t.hero!==active||player.dash>0)return null;
-  const lead=t.speed*(.96-.015*LD_RANKS.indexOf(ldContract.rank));
+  const lead=t.speed*windup();
   const goal={x:player.x+t.ux*lead,y:player.y+t.uy*lead};
   return u4LineClear(player,goal)?goal:null;
+ }
+ // Project one chord of the observed orbit. The centre must be near a
+ // visible monster, so curving down an empty street is no extra signal.
+ function orbitCrossing(){
+  const t=stage.trail;
+  if(t?.heading==null||t.hero!==active||player.dash>0||t.age>.72)return null;
+  const omega=t.speed/t.radius,heading=t.heading+omega*t.age;
+  const center={x:player.x-Math.sin(heading)*t.radius,y:player.y+Math.cos(heading)*t.radius};
+  const angle=heading+omega*windup();
+  const goal={x:center.x+Math.sin(angle)*t.radius,y:center.y-Math.cos(angle)*t.radius};
+  if(!u4LineClear(player,goal))return null;
+  return enemies.some(e=>known(e)&&!stopped(e)&&e.dem==null&&dist(e,center)<Math.abs(t.radius)*.65&&
+   visible(e,player))?goal:null;
  }
  // Just one walker cuts ahead. Its partner keeps chasing normally. The
  // walker spends its existing movement budget and can be baited off course.
@@ -301,7 +329,7 @@
   get alert(){return stage.shots===2},
   intercept(){
    if(stage.shots<2||active===0)return null;
-   const goal=crossing();
+   const orbit=orbitCrossing(),goal=orbit||crossing();
    let source=null,best=78,lane=null,clearance=48;
    for(const e of enemies){
     const d=dist(e,player);
@@ -318,7 +346,10 @@
      clearance=gap;
     }
    }
-   if(lane)return lane;
+   if(lane){
+    if(orbit)globalThis.Q4J?.num(lane.source.x,lane.source.y,85,'CẮT VÒNG','#ffbc64');
+    return lane;
+   }
    if(!source)return null;
    const off=memory.has(source)?prediction(memory.get(source)):{x:0,y:0};
    const a=Math.atan2(player.y+off.y-source.y,player.x+off.x-source.x);
