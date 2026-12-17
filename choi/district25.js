@@ -849,6 +849,7 @@ function lotInView72(b){
 function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
  for(let b of buildings)if(lotInView72(b))queue.push({d:depth(b.x,b.y+b.d),fn:()=>streetCover60(b,t)});for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
  for(let c of crystals)if(!c.got)add(c.x,c.y,()=>drawCrystal(c,t));for(let s of specimens)if(!s.got)add(s.x,s.y,()=>drawSample(s,t));
+ globalThis.Q78Album?.draw(add,t);
  for(let h of heals)if(!h.got)add(h.x,h.y,()=>streetKit60.heal(h,t));
  if(globalThis.Q61?.canTalk())for(let l of ldLocations)add(l.x,l.y,()=>{let q=pr(l.x,l.y,5);shadow3(l.x,l.y,15);ctx.strokeStyle=ldUsed.has(l.id)?'#89847a':l.color;ctx.lineWidth=1.5;ctx.strokeRect(q[0]-9,q[1]-9,18,18);label(l.x,l.y,19,ldUsed.has(l.id)?'✓':'E',l.color,11);if(dist(l,player)<115)label(l.x,l.y,34,l.name,l.color,12)});
  if(ldAccepted)add(EXIT.x,EXIT.y,()=>drawGate25(t));

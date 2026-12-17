@@ -271,7 +271,8 @@
    if(task?.a.id==='meteor'&&!task.done)return out;
    if(task?.done&&task.until-task.age>1.45)return out;
    elapsedClear+=dt;
-   if(elapsedClear>=.75&&!projectiles.some(q=>q.enemy&&q.life>0))show();
+   if(elapsedClear===dt&&G.Q78Album?.pending())toast((U4.touch?'QUÉT':'BẤM E')+' · Lưu tiêu bản còn lại từ xa');
+   if(elapsedClear>=(G.Q78Album?.pending()?3.5:.75)&&!projectiles.some(q=>q.enemy&&q.life>0))show();
   }
   return out;
  };

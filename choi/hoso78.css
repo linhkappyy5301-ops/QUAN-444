@@ -1,0 +1,81 @@
+/* Ghép cảnh từ các lớp tranh có sẵn, dùng chung ở cả ba màn chọn đội. */
+#doi75 .street75[data-scene788],#set72[data-scene788],#life72 .l72sky[data-scene788]{
+ background:var(--street) var(--anchor,center)/cover no-repeat #09202a;
+ overflow:hidden;isolation:isolate;pointer-events:none
+}
+[data-scene788]:before,[data-scene788]:after{content:"";position:absolute;inset:0;pointer-events:none}
+[data-scene788]:before{
+ background:var(--second) var(--focus,center)/cover no-repeat;
+ mask-image:var(--fall);-webkit-mask-image:var(--fall);filter:var(--tint,none)
+}
+[data-scene788]:after{
+ background:radial-gradient(ellipse 55% 48% at var(--key,52%) 49%,var(--lamp),transparent 86%),linear-gradient(0deg,#041119bf,transparent 32%,transparent 79%,#0309105e);
+}
+[data-scene788="0"]{
+ --street:url(assets/xuan-ve.webp);--anchor:40% center;
+ --second:url(assets/ton-dan.webp);--focus:76% 50%;--fall:linear-gradient(115deg,transparent 23%,#0001 33%,#000 76%);
+ --lamp:#ff812d57
+}
+[data-scene788="1"]{
+ --street:url(assets/hem/district-1.webp);--second:url(assets/xuan-ve.webp);
+ --focus:0% 50%;--fall:linear-gradient(95deg,black 5%,#000d 25%,transparent 60%);
+ --lamp:#d8261340
+}
+[data-scene788="2"]{
+ --street:url(assets/ban71/z2a.webp);--anchor:37% center;
+ --second:url(assets/ban71/z1b.webp);--focus:55% 70%;
+ --fall:linear-gradient(148deg,transparent 16%,#0006 38%,#000 71%);
+ --tint:hue-rotate(27deg) saturate(.85);--lamp:#76cfff63
+}
+[data-scene788="3"]{
+ --street:url(assets/ban71/z2a.webp);--anchor:21% center;
+ --second:url(assets/ban71/z3a.webp);--fall:linear-gradient(180deg,black 0%,#000a 20%,transparent 46%);
+ --lamp:#fc983f54
+}
+[data-scene788="4"]{
+ --street:url(assets/film69/b3.webp);--anchor:38% center;
+ --second:url(assets/ban71/z3b.webp);--focus:63% center;
+ --fall:linear-gradient(106deg,transparent 18%,#0006 40%,black 84%);
+ --tint:hue-rotate(151deg);--lamp:#d892ff49
+}
+[data-scene788="5"]{
+ --street:url(assets/ghost/thuthiem.webp);--anchor:64% center;
+ --second:url(assets/hem/district-0.webp);--fall:linear-gradient(180deg,#000e,transparent 42%,transparent 76%,#000d);
+ --tint:hue-rotate(21deg) saturate(.78);--lamp:#518fff52
+}
+#set72[data-scene788]{--key:72%}
+#life72 .l72sky[data-scene788]+.l72glow{display:none}
+#doi75 .view75:after{background:linear-gradient(180deg,#020b1217,transparent 55%,#050f19e6 84%,#061420)}
+@media (orientation:portrait),(max-aspect-ratio:4/5){
+ #life72 .l72sky[data-scene788]{--key:73%}
+ #doi75 .view75:after{background:linear-gradient(103deg,#040e1708,transparent 29%,#06131dbf 53%,#06131d7a)}
+ #doi75 [data-scene788]{--key:21%}
+ #doi75 .read75{text-shadow:0 2px 3px #06121c}
+}
+#life72 [data-screen=book] .l72row:has([data-life=tab-album]){gap:4px}
+#life72 [data-screen=book] .l72row:has([data-life=tab-album]) button{padding-inline:2px;min-width:0;white-space:nowrap;font-size:clamp(13px,3.7vw,17px)}
+#dialog .album788{margin:.6em 0 1em;border-block:1px solid #a48551}
+#dialog .album788 summary{color:#98ebda;padding:12px 0;cursor:pointer}
+#life72 .samples788,#dialog .samples788{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-block:4px}
+:is(#life72,#dialog) .samples788 article{
+ display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;position:relative;gap:7px;
+ background:radial-gradient(ellipse at left,#245358,transparent 75%),#0b1c20;
+ padding:9px 7px;border:1px solid #537475;text-align:left;border-radius:4px
+}
+:is(#life72,#dialog) .samples788 p{grid-column:1/-1;font-size:1.08em;line-height:1.4;color:#eee0c5}
+:is(#life72,#dialog) .samples788 :is(img,canvas){width:100%;height:clamp(54px,10dvh,100px);object-fit:contain;filter:drop-shadow(0 3px 2px #01091080)}
+:is(#life72,#dialog) .samples788 small{display:block;color:#96dfda;font-size:.79em;line-height:1.2}
+:is(#life72,#dialog) .samples788 b{display:block;color:#fff0d4;line-height:1.15;margin:3px 0 16px}
+:is(#life72,#dialog) .samples788 strong{position:absolute;bottom:5px;right:8px;color:#ffbd6c;font-size:.84em}
+@media(max-height:500px) and (orientation:landscape){
+ #life72 .samples788 article{padding:4px;gap:4px;font-size:.91em}
+ #life72 .samples788 :is(img,canvas){height:46px}
+ #life72 [data-screen=book] .l72row:has([data-life=tab-album]) button{font-size:13px}
+}
+@media (max-height:370px) and (orientation:landscape){
+ #life72 [data-screen=book] .l72panel{gap:4px}
+ #life72 [data-screen=book] .l72row button{min-height:34px}
+ #life72 .samples788{gap:4px;margin-block:0}
+ #life72 .samples788 article{font-size:13px}
+ #life72 .samples788 b{margin-bottom:12px}
+}

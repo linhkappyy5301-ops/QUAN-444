@@ -71,7 +71,7 @@ function showRoster72(d){
    }
   }
   $('stage72').style.setProperty('--glow72',c.color);
-  $('set72').style.backgroundImage='url("assets/'+z.image+'")';
+  $('set72').dataset.scene788=i;
   $('read72').innerHTML='<div id="job72"></div><div class="name72">'+c.name+'</div>'+
    '<div class="stats72">'+(c.hp+7*lv)+' HP　'+(c.atk+2*lv)+' ATK　'+c.speed+' SPD</div>'+
    '<div class="move72">'+(canPlay?bio[i][2]:api.condition(i))+'</div>'+

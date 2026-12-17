@@ -460,15 +460,17 @@ const touch=()=>document.body&&document.body.classList.contains('u4touch');
 const HINTS={
  move:()=>touch()?'Kéo bên trái để đi. Chạm để tự đi.':'WASD hoặc phím mũi tên để đi.',
  attack:()=>touch()?'Giữ ĐÁNH để tự nhắm.':'Giữ J để tự nhắm và đánh.',
- dash:()=>touch()?'Chạm LƯỚT để né.':'Bấm K để lướt né.',
+ dash:()=>touch()?'Chạm » để lướt né.':'Bấm K để lướt né.',
  warn:()=>'Thấy vệt đỏ? Né ngang liền!',
  scan:()=>touch()?'Đứng gần mẫu rồi chạm QUÉT.':'Tới gần mẫu rồi bấm E.',
  evo:()=>touch()?'Đủ lực rồi! Chạm QUÁ TẢI.':'Đủ lực rồi! Bấm Q để hóa thân.',
  support:()=>touch()?'Chạm chân dung để gọi viện binh.':'Bấm 1 hoặc 2 để gọi đồng đội.',
  skill:()=>touch()?'Chiêu nằm dưới nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
- door:()=>'Cứ theo cửa sáng mà đi.',
+ door:()=>'Chọn 1 trong 2 lối đi. Ít máu thì ưu tiên hồi phục.',
+ exit:()=>'Đến cổng sáng để nhận thưởng và kết thúc hợp đồng.',
+ nav:()=>touch()?'Giữ thanh mục tiêu để tự đi.':'Bấm N để tự đi đến mục tiêu.',
  combo:()=>'Hạ liên tiếp để tăng nhịp.',
- low:()=>'Còn xíu máu! Kiếm hộp ✚ lẹ!',
+ low:()=>'Máu thấp. Ưu tiên hồi phục khi chọn đường.',
  perk:()=>'Ký ức theo đội tới hết kèo này.',
  story:()=>touch()?'Chạm để đọc tiếp.':'Space đọc tiếp · Esc bỏ qua'
 };
@@ -483,7 +485,7 @@ function hintTick(dt){
  if(charge>=100&&combatHits>=4&&over<=0)hint('evo');
  if(kills>=2)hint('combo');if(kills>=3)hint('skill');if(gameTime>40&&near&&supports().length)hint('support');
  if(c.hp<c.maxhp*.35)hint('low');
- try{if(Q4.clear&&!q4Final())hint('door')}catch(e){}
+ try{if(Q4.clear)hint(q4Final()?'exit':'door');else if(!near&&gameTime>8&&!U4.path)hint('nav')}catch(e){}
  // hiển thị
  if(!J.hintEl){J.hintEl=document.createElement('div');J.hintEl.id='a5hint';J.hintEl.setAttribute('role','status');($('viewport')||document.body).appendChild(J.hintEl)}
  if(J.stamp||toastTimer>0){
@@ -491,7 +493,7 @@ function hintTick(dt){
  }
  J.hintT-=.3;if(J.hintT>0)return;if(J.hintEl.classList)J.hintEl.classList.remove('on');
  const id=J.hintQ.shift();if(!id||!HINTS[id])return;
- if(id==='low'&&c.hp>=c.maxhp*.35||id==='door'&&!Q4.clear||
+ if(id==='low'&&c.hp>=c.maxhp*.35||id==='door'&&(!Q4.clear||q4Final())||id==='exit'&&(!Q4.clear||!q4Final())||id==='nav'&&(near||Q4.clear)||
     id==='warn'&&!near&&!(boss&&!boss.dead)||id==='evo'&&(over>0||charge<100||combatHits<4))return;
  seen[id]=1;try{localStorage.setItem('qt444-hint-v1',JSON.stringify(seen))}catch(e){}
  J.hintEl.innerHTML='<b>MẸO</b> '+HINTS[id]();J.hintEl.classList.add('on');J.hintT=5.2;

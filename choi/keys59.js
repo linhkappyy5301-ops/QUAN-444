@@ -55,7 +55,7 @@
  const show=b=>!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&b.getClientRects().length>0&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('[inert],[hidden],.hidden');
  const uiSel='button,summary,a[href],select,input:not([type=hidden]),[role=button],[tabindex="0"]';
  function current(){
-  if(mode==='entry69'||mode==='case77'||mode==='route786')return null;
+  if(mode==='entry69'||mode==='case77'||mode==='route786'||by('tour788'))return null;
   const native=help.open?help:doc.querySelector('dialog[open]');
   if(native)return native;
   if(mode==='perk')return by('a5perk');
@@ -188,7 +188,7 @@
    // Browser accelerators must never leak into the game's letter shortcuts.
    e.stopImmediatePropagation();return;
   }
-  if(mode==='case77'||mode==='route786')return;
+  if(mode==='case77'||mode==='route786'||by('tour788'))return;
   if(G.Q69Entry?.key(e))return;
   const skip=mode==='board'&&by('skip71');
   if(skip?.isConnected&&!e.repeat){

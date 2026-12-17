@@ -5,8 +5,6 @@
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
  const art=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp',
   'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
- const street=['ban71/z0a.webp','ban71/z0a.webp','ban71/z0a.webp',
-  'ban71/z2a.webp','film69/b3.webp','ghost/thuthiem.webp'];
  const names=['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
@@ -38,7 +36,7 @@
    '<h3>'+pin+'<span></span></h3>'+z.heroes.map(heroButton).join('')+'</section>').join('');
   sheet.innerHTML='<div class="wrap75">'+
    '<section class="view75" aria-live="polite" aria-atomic="true">'+
-    '<img class="street75" alt=""><div class="spot75"><img id="doi75Figure" alt=""></div>'+
+    '<div class="street75" aria-hidden="true"></div><div class="spot75"><img id="doi75Figure" alt=""></div>'+
     '<div class="read75"><div class="place75">'+pin+'<span></span></div>'+
     '<h3></h3><div class="move75"></div><div class="note75"></div></div></section>'+
    '<div class="desk75">'+
@@ -67,7 +65,7 @@
     pic.src='assets/'+(i===5?G.Q444Skins?.dacolFile?.('idle')||art[i]:art[i]);
     const skin=['current','currentDung','currentLinh'][i];
     if(skin&&G.Q444Skins?.[skin]!=='original')G.Q444Skins?.refresh?.();
-    one('.street75').src='assets/'+street[i];
+    one('.street75').dataset.scene788=i;
     one('.view75').style.setProperty('--tone',c.color);
    }
    one('.view75').classList.toggle('locked75',!unlocked);
@@ -95,7 +93,10 @@
     b.setAttribute('aria-label',chars[j].name+', '+(available?s>=0?roles[s]:'Chọn vào vị trí '+roles[seat]:'Chưa mở, xem điều kiện'));
     b.querySelector('i').innerHTML=available?(s<0?'':s===0?'Dẫn':String(s)):lock;
    }
-   one('#doi75Guide').textContent=available.length===1?'Chọn chân dung có khóa để xem cách mở.':
+   const first=confirmLabel==='Vào trận'&&unlocked&&i===0&&!LD.completed;
+   const touch=G.U4?.touch||doc.body.classList.contains('u4touch');
+   const tip=touch?'Kéo bên trái để đi. Giữ ĐÁNH. Thấy vệt đỏ thì lướt né.':'WASD di chuyển. Giữ J để đánh. Bấm K né vệt đỏ.';
+   one('#doi75Guide').textContent=first?tip:available.length===1?'Chọn chân dung có khóa để xem cách mở.':
     'Chọn vị trí, rồi chọn người thay vào.';
   }
   function inspectSeat(s){

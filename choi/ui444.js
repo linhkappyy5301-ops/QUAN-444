@@ -475,7 +475,7 @@ function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=pla
 // combat state, context button, HUD
 function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&visible(p,e))||!!(boss&&boss.awake&&!boss.dead&&dist(boss,p)<420);
  if(fight){U4.combat=true;U4.combatT=2}else if(U4.combatT>0&&(U4.combatT-=dt)<=0)U4.combat=false;
- let near=globalThis.Q61?.canTalk()&&(ldNearby()||globalThis.Q4DEM?.nearResident()||globalThis.Q444LivingWorld?.nearResident()||globalThis.Q444Next?.nearPerson()),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=k;
+ let near=globalThis.Q61?.canTalk()&&(ldNearby()||globalThis.Q4DEM?.nearResident()||globalThis.Q444LivingWorld?.nearResident()||globalThis.Q444Next?.nearPerson()),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=(k==='gate'||k==='scan')&&globalThis.Q78Album?.inReach()?'sample':k;
  if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
 function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
  L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');

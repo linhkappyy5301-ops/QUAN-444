@@ -1,17 +1,14 @@
-// QUẬN 444 · 7.8.5 "HƯỚNG DẪN NGƯỜI MỚI".
-// 1) BẮT ĐẦU NHANH: 4 thẻ ngắn hiện một lần cho người mới (bỏ qua được, mở lại trong CÁCH CHƠI).
+// QUẬN 444 · 7.8.8 "HƯỚNG DẪN NGƯỜI MỚI".
+// 1) BẮT ĐẦU NHANH: 4 thẻ tra cứu trong CÁCH CHƠI.
 // 2) LỘ TRÌNH NGƯỜI MỚI: 7 bước tự đánh dấu theo trạng thái thật của game, góc menu chỉ bước kế tiếp.
 // 3) CÁCH CHƠI (menu): bảng Điều khiển · Vòng chơi · Mẹo · Lộ trình. Trong trận vẫn mở bảng phím cũ (keys59).
 // Không đổi save chính. Lưu ở localStorage 'qt444-huongdan-v1' (taikhoan77 đổi mọi khóa qt444-* theo tài khoản).
-// Người đã có tiến độ (LD.completed>0) không bị ép xem thẻ. Thẻ không tự bật khi chạy tự động (?khach / webdriver),
-// trừ khi có ?huongdan trên URL.
+// Hướng dẫn tự động nằm ngay trên bản đồ đảo. Các thẻ chỉ mở khi được yêu cầu.
 (()=>{
 'use strict';
 const G=globalThis,doc=document,KEY='qt444-huongdan-v1';
 if(!doc.defaultView||!doc.body||typeof how!=='function')return;
 const by=id=>doc.getElementById(id);
-const params=new URLSearchParams(location.search||'');
-const AUTO=params.has('huongdan')||!(params.has('khach')||navigator.webdriver);
 const touch=()=>!!(G.U4&&U4.touch)||doc.body.classList.contains('u4touch');
 
 // ---------- Lưu trữ ----------
@@ -33,10 +30,10 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 const num=v=>Number(v)||0;
 const STEPS=[
  {id:'first',t:'Xong kèo đầu tiên',
-  tip:()=>'Bấm CHƠI NGAY → Lên đảo → Nhận kèo, lấy một kèo hạng F. Quái yếu, vừa đủ quen tay.',
+  tip:()=>'Lên đảo, chọn Nhận kèo rồi chọn hạng F và giữ mức Thường. Mang Túi cứu thương để tự hồi máu khi nguy cấp.',
   ok:()=>num(LD.completed)>=1},
- {id:'scan',t:'Quét một tiêu bản',
-  tip:()=>'Tới gần mẫu vật rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Quét còn đánh dấu quái gần: tụi nó ăn thêm 25% sát thương.',
+ {id:'scan',t:'Quét vật chứng nhiệm vụ',
+  tip:()=>'Theo mũi tên tới vật chứng rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Lọ xanh ghi ALBUM chỉ dùng để sưu tầm.',
   ok:()=>!!S.done.scan||(Array.isArray(LD.discovered)&&LD.discovered.length>0)},
  {id:'evo',t:'Hóa thân lần đầu',
   tip:()=>'Đánh trúng liên tục cho đầy thanh lực rồi '+(touch()?'chạm QUÁ TẢI':'bấm Q')+'. Mạnh hơn hẳn trong 13 giây.',
@@ -108,21 +105,21 @@ const PHONE=[
  ['QUÁ TẢI','Hiện ra khi đủ lực · hóa thân'],
  ['Chân dung','Gọi đồng đội (khi có)'],
  ['Nút chiêu','Hàng nút dưới đáy màn hình'],
- ['Thanh mục tiêu','Chạm để mở bản đồ'],
+ ['Thanh mục tiêu','Chạm để xem danh sách. Giữ nửa giây để tự đi.'],
  ['☰','Tạm dừng']
 ];
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Nhận lệnh','CHƠI NGAY → Lên đảo → Nhận kèo, chọn 1 trong 3 hợp đồng. Hạng F nhẹ nhất, S gắt nhất.'],
- ['Vào phố','Xuống hẻm, theo mũi tên mục tiêu: lượm tinh thể, quét tiêu bản, dẹp dị thể.'],
- ['Qua ải','Mỗi kèo có 1–3 ải. Dọn sạch ải thì cửa sáng mở, đi qua ải kế.'],
- ['Rút về','Xong mục tiêu thì vô cổng để chốt thưởng: xu, XP, tinh thể.'],
- ['Nâng cấp','Về trụ sở: Xưởng Sắt, Luyện chiêu, Kho đồ. Rồi nhận kèo mới.']
+ ['Nhận lệnh','Trên đảo, chọn Nhận kèo. Dùng Lê Duy và chọn hợp đồng hạng F ở mức Thường. Chỉ mất lượt khi vào trận.'],
+ ['Vào phố','Theo mũi tên đến mục tiêu. Giữ nút đánh để tự nhắm, lướt ngang khi thấy vệt đỏ.'],
+ ['Qua ải','Mỗi kèo có 3–5 ải. Hạ hết quái, nhặt đủ tinh thể và quét đủ mẫu theo yêu cầu. Giữa hai ải, chọn 1 trong 2 hành động để nâng cấp.'],
+ ['Rút về','Ở ải cuối, hoàn thành mục tiêu rồi đến cổng sáng để nhận xu, kinh nghiệm và tinh thể.'],
+ ['Nâng cấp','Về Trụ sở, dùng xu và tinh thể ở Xưởng Sắt để tăng máu và sức đánh trước kèo tiếp theo.']
 ];
 const LATER='Bàn bài, Hẻm lạ, ĐĨA 444, Trang phục, Quan hệ, việc phụ trên đảo (phụ quán, thu âm…), điểm danh mỗi ngày';
 const TIPS=[
- ['Kèo đầu','CHƠI NGAY → Lên đảo → Nhận kèo (hoặc CHỌN ĐỘI → Chọn hợp đồng). Lấy kèo hạng F cho quen tay.'],
+ ['Kèo đầu','Nhận kèo trên đảo để kiếm manh mối. Muốn tập đánh mà giữ lượt trên đảo, chọn Đánh nhanh từ menu.'],
  ['Chọn hạng vừa sức','Hạng càng cao quái càng lì, thưởng càng dày. Mới chơi cứ ăn kèo ngang hoặc thấp hơn hạng mình; bảng luôn có ít nhất một kèo như vậy.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' gần đám quái: tụi nó bị đánh dấu 5 giây, ăn thêm 25% sát thương và khựng một nhịp.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
@@ -140,9 +137,9 @@ const rows=list=>'<dl class="keys78">'+list.map(([k,v])=>'<div><dt>'+esc(k)+'</d
 const loopHTML=short=>'<ol class="loop78">'+LOOP.map(([k,v],i)=>'<li><b><i>'+(i+1)+'</i>'+k+'</b>'+(short?'':'<span>'+v+'</span>')+'</li>').join('')+'</ol>';
 const CARDS=[
  ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Một quận không có trên bản đồ Sài Gòn. Bạn nhận kèo của dân trong hẻm, xuống phố dẹp dị thể, lượm tinh thể rồi về trụ sở.</p><p>Mở màn với Lê Duy. Phương Linh, Khứa Dũng và mấy người khác vô đội dần theo từng kèo.</p>'],
- ()=>[touch()?'CẦM MÁY VẦY NÈ':'BÀN PHÍM VẦY NÈ',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
+ ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
  ()=>['MỘT ĐÊM LÀM VIỆC',loopHTML(false)],
- ()=>['ĐỪNG LO MẤY THỨ KHÁC','<p class="lead78">Đêm đầu chỉ cần: đi, đánh, lướt né, về cổng.</p><p>'+LATER+': để sau hẵng tính, không bỏ lỡ gì đâu.</p><p>Góc menu có <b>LỘ TRÌNH</b> chỉ đúng một việc nên làm kế tiếp.</p>']
+ ()=>['ĐỪNG LO MẤY THỨ KHÁC','<p class="lead78">Thử kèo hạng F trước. Hết mỗi ải, chọn một hướng đi. Máu thấp thì ưu tiên hồi phục.</p><p>'+LATER+': để sau hẵng tính, không bỏ lỡ gì đâu.</p><p>Góc menu có <b>LỘ TRÌNH</b> chỉ đúng một việc nên làm kế tiếp.</p>']
 ];
 const quick=doc.createElement('dialog');quick.id='hd78quick';quick.setAttribute('aria-labelledby','hd78qh');
 doc.body.appendChild(quick);
@@ -253,14 +250,7 @@ function paintPill(){
  }
  pill.hidden=false;place();
 }
-let menuSince=0;
-function tickMenu(){
- paintPill();
- if(!menuFree()){menuSince=0;return}
- if(!menuSince)menuSince=now();
- S=read();
- if(AUTO&&S.seen==null&&(num((typeof LD!=='undefined'&&LD?LD.completed:0)))===0&&now()-menuSince>700)openQuick();
-}
+function tickMenu(){paintPill()}
 addEventListener('resize',()=>{if(!pill.hidden)place()});
 setTimeout(paintPill,50);
 

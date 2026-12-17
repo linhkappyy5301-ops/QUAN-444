@@ -295,18 +295,20 @@
  const jobBg=['ban71/z2b','ban71/z0b','ban71/z3b','ban71/z2a','ban71/z3a'];
  const weekdayBg=['tape/dawn','ban71/z3a','ban71/z0a','xuan-ve','ban71/z2b','ban71/z3a','tape/dawn'];
  const nightBg=['ban71/z0b','ghost/thuthiem','ban71/z2a','ban71/z1b','story/hem-dem','xuan-ve','ghost/thuthiem'];
+ const albumPage=()=>view==='book'&&tab==='album';
  function cover(){
+  const scene=albumPage()?1:view==='mission'?s.hero:null;
   const shown=view==='result'?s.slot-1:s.slot;
   const day=Math.min(6,shown>>1),night=shown%2||shown===14,show=view==='story'||view==='result';
   const rec=view==='studio'||view==='radio'||view==='result'&&!pick,p=show&&pick?person():null;
   const bg=rec?'xuan-ve':p?(pick.kind==='job'?jobBg[pick.index]:pick.kind==='hero'?roomBg[pick.index]:nightBg[pick.index]):(night?nightBg:weekdayBg)[day];
   const w=view==='radio'?s.tapes[tape]?.week||s.week:s.week,chapter=weekStory(w);
-  const sign=rec?(view==='radio'?'ĐÀI TÍN · 04:44':'PHÒNG THU · XUÂN VỀ'):p?p.place:night?'TÔN ĐẢN · 20:44':'TÔN ĐẢN · 07:44';
-  const quote=p?p.lines[Math.min(2,bond(pick.kind,pick.index))]:rec?chapter.title:chapter.days[day];
+  const sign=scene!==null?heroes[scene].place:rec?(view==='radio'?'ĐÀI TÍN · 04:44':'PHÒNG THU · XUÂN VỀ'):p?p.place:night?'TÔN ĐẢN · 20:44':'TÔN ĐẢN · 07:44';
+  const quote=albumPage()?'Quét lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.':p?p.lines[Math.min(2,bond(pick.kind,pick.index))]:rec?chapter.title:chapter.days[day];
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
-   '<div class="l72sky"></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
+   '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
    (rec?cassette(w,view==='radio'?s.tapes[tape]:view==='result'?s.mix:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>')+
-   '<div class="l72caption"><small>'+esc(p?p.name:rec?'BĂNG SỐ '+String(w).padStart(2,'0'):'TUẦN '+w+' · '+chapter.title)+'</small><p>'+esc(quote)+'</p></div></section>';
+   '<div class="l72caption"><small>'+esc(albumPage()?'Khứa Dũng · Lưu trữ':p?p.name:rec?'BĂNG SỐ '+String(w).padStart(2,'0'):'TUẦN '+w+' · '+chapter.title)+'</small><p>'+esc(quote)+'</p></div></section>';
  }
  function cassette(w,m){
   return '<div class="l72cassette'+(m?.cover?' photo72':'')+'"><div><small>XUÂN VỀ &nbsp; / &nbsp; '+String(w).padStart(2,'0')+'</small><b>'+esc(m?tracks[m.track].title:'Tần số 444')+'</b>'+
@@ -315,7 +317,7 @@
  function animateActor(){
   const cv=by('l72actor');if(!cv||!cv.ownerDocument||!G.Q73Rig)return;
   const c=cv.getContext('2d'),still=G.Q4J?.state.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const people=pick?.kind==='hero'&&['story','result'].includes(view)&&pick.index!==s.hero?[s.hero,pick.index]:[s.hero];
+  const people=albumPage()?[1]:pick?.kind==='hero'&&['story','result'].includes(view)&&pick.index!==s.hero?[s.hero,pick.index]:[s.hero];
   let prev=-100;
   function tick(now){
    if(!dlg.open||!cv.isConnected)return;
@@ -476,8 +478,12 @@
     button('next','Sau ›','',page>=last?'disabled':''));
  }
  function book(){
-  const opts={journal:'Nhật ký',items:'Đồ lụm',friends:'Thân tình'};
+  const opts={journal:'Nhật ký',items:'Đồ lụm',friends:'Thân tình',album:'Tiêu bản'};
   const tabs=more(Object.entries(opts).map(([k,label])=>button('tab-'+k,label,'','aria-pressed="'+(tab===k)+'"')).join(''));
+  if(tab==='album'){
+   const list=G.Q78Album.collected();
+   return title('Sổ tay',G.Q78Album.progress(list))+tabs+G.Q78Album.grid(list.slice(page*4,page*4+4))+pager(list);
+  }
   const arr=tab==='journal'?s.journal.map((e,i)=>[days[i>>1]+' · '+(i%2?'Tối':'Sáng')+' / '+e.title,e.text]).reverse():
    tab==='items'?s.items.map(gift=>[gift,'']):Object.keys(rosters).flatMap(k=>rosters[k].map((h,i)=>[h.name+' · '+bond(k,i)+' lần',bond(k,i)?h.lines[Math.min(2,bond(k,i))]:''])).filter(r=>r[1]);
   return title('Sổ tay','Tuần '+s.week+' · '+s.clues+' manh mối')+tabs+
@@ -522,6 +528,7 @@
   if(dlg.open){
    const target=(focusCode&&dlg.querySelector('[data-life="'+focusCode+'"]'))||dlg.querySelector('.l72panel button:not(:disabled)');
    target?.focus?.({preventScroll:true});
+   if(albumPage())G.Q78Album.illustrate(dlg);
    animateActor();
   }
  }
