@@ -1,0 +1,50 @@
+.keyAnchor59{position:relative}
+body.keyboard59 #app :is(button,summary,a,input,select):focus-visible,body.keyboard59 dialog :is(input,button):focus-visible{
+ outline:2px solid #8dffe6!important;outline-offset:-3px!important;
+ box-shadow:inset 0 0 0 4px #072323,0 0 10px #54ead964!important
+}
+body.keyboard59 .keyHint59{
+ pointer-events:none!important;position:absolute!important;display:grid!important;place-items:center!important;
+ top:3px!important;right:4px!important;left:auto!important;bottom:auto!important;
+ line-height:1!important;min-width:16px!important;height:15px!important;width:auto!important;
+ background:#100f12ed!important;color:#f8d4a4!important;box-shadow:0 1px 1px #000!important;
+ border:1px solid #a57554!important;border-radius:3px!important;
+ padding:1px 3px!important;margin:0!important;font:700 10px/1 QUI,sans-serif!important;
+ letter-spacing:0!important;transform:none!important;z-index:20!important;text-shadow:none!important
+}
+.keyHint59::before{content:attr(data-k)}
+body.keyboard59 button:focus .keyHint59{color:#9effea!important;border-color:#7de6cf!important}
+body:not(.keyboard59) .keyHint59,.u4touch .keyHint59{display:none!important}
+#guide59{
+ color:#f9e6c5;background:linear-gradient(130deg,#33231e,#171518 64%,#112225);
+ width:min(92vw,680px);max-height:91dvh;overflow-y:auto;border:2px solid #ba8054;
+ box-shadow:0 8px 72px #000a,inset 0 0 0 4px #090c0c,inset 0 0 0 5px #6f5745;
+ padding:clamp(17px,3vw,30px);margin:auto;border-radius:5px;font:500 14px/1.32 QUI,sans-serif;
+}
+#guide59::backdrop{background:#050609cc}
+#guide59 header{font:700 11px QUI;letter-spacing:.15em;color:#f3ab75}
+#guide59 h2{font:32px/1.4 Hem444;margin:0}
+#guide59>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:7px 0 15px}
+#guide59 h3{font:21px Hem444Panel;color:#ffcb8c;margin:0 0 6px}
+#guide59 p{margin:5px 0}
+#guide59 section p{display:flex;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid #88644645;padding-bottom:3px}
+#guide59 kbd{color:#91f5e4;font:bold 13px QUI;flex:none}
+#guide59 section span{text-align:right}
+#guide59 button{color:#fff4d5;background:#942c20;border:1px solid #d48d65;padding:10px;width:100%;margin:8px 0 0;font:20px Hem444Panel;cursor:pointer}
+@media(max-width:620px){#guide59>div{grid-template-columns:1fr}#guide59 section p{margin:3px 0}}
+body.u4touch .hintPC59,body:not(.u4touch) .hintTouch59{display:none}
+body:not(.u4touch) #app #u4quest .u4pill::before,body:not(.u4touch) #u4 #tap59bar button::before,
+body:not(.u4touch) #app #viewport :is(#u4menu,#mute,#scan,#archive)::after{
+ content:attr(aria-keyshortcuts);display:inline-block;font:700 10px/1.2 QUI,sans-serif;
+ border-radius:3px;color:#ffdcac;border:1px solid #8c6547;background:#121416ed;
+ padding:0 3px;text-transform:uppercase;pointer-events:none;letter-spacing:0
+}
+body:not(.u4touch) #app #u4quest .u4pill::before{content:'T';font-size:11px;padding:2px 4px}
+body:not(.u4touch) #app #u4quest .u4gem{display:none}
+body:not(.u4touch) #u4 #tap59bar button::before{position:absolute;bottom:3px;right:2px;z-index:2}
+body:not(.u4touch) #u4 #tap59bar #tap59exit::before{position:static;display:block;width:14px;margin:0 auto 2px}
+body:not(.u4touch) #app #viewport :is(#u4menu,#mute,#scan,#archive)::after{display:block;margin:1px auto 0;width:fit-content}
+body:not(.u4touch) #app #viewport #u4menu::after{content:'Esc'}
+body:not(.u4touch) #app #viewport #scan::after{content:'E'}
+body:not(.u4touch) #app #viewport :is(#u4menu,#mute,#scan,#archive){line-height:1!important;padding-block:2px!important;min-height:40px}
+body:not(.u4touch) #app #viewport #u4list .u4pin .keyHint59{top:50%!important;right:50%!important;transform:translate(50%,-50%)!important}

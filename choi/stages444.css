@@ -1,0 +1,18 @@
+/* QUẬN 444 · v4.2 "Qua ải": thanh tiến trình ải + bảng tên ải khi vào ải mới. */
+#q4Pill{position:absolute;left:50%;top:calc(max(6px,env(safe-area-inset-top)) + 54px);transform:translateX(-50%);display:flex;align-items:center;gap:5px;
+ padding:3px 10px 3px 8px;border-radius:12px;background:#0d1210d9;border:1px solid #4f8f6a99;color:#d8ccb0;font:600 12px/1.2 'Barlow Condensed',QBody,sans-serif;letter-spacing:.8px;pointer-events:none;z-index:2;white-space:nowrap}
+#q4Pill span{width:9px;height:9px;border-radius:2px;background:#2a2e30;border:1px solid #6a6e70;transform:rotate(45deg)}
+#q4Pill span.done{background:#6a8a5a;border-color:#9df27a}
+#q4Pill span.now{background:#e8d9a0;border-color:#fff3c0;box-shadow:0 0 6px #e8d9a0}
+#q4Pill span.boss{border-color:#ff5a5a}
+#q4Pill b{margin-left:4px;font-weight:600}
+#hud.hidden~#q4Pill,#hud.hidden~#q4Banner{display:none}
+#q4Banner{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;z-index:4;color:#efe6cc;text-shadow:0 2px 0 #000,0 0 14px #000}
+#q4Banner small{display:block;font:700 clamp(13px,1.6vw,18px)/1 'Barlow Condensed',QBody,sans-serif;letter-spacing:4px;color:#9df27a}
+#q4Banner b{display:block;margin:.15em 0;font:900 italic clamp(28px,4.6vw,54px)/1.05 QGaiSat,'Barlow Condensed',sans-serif;letter-spacing:2px}
+#q4Banner i{display:flex;justify-content:center;gap:10px;margin-top:6px}
+#q4Banner i span{width:12px;height:12px;transform:rotate(45deg);background:#2a2e30;border:1px solid #8a8e90}
+#q4Banner i span.done{background:#6a8a5a}#q4Banner i span.now{background:#e8d9a0;box-shadow:0 0 10px #e8d9a0}
+#q4Banner.show{animation:q4ban 2.6s ease-out forwards}
+@keyframes q4ban{0%{opacity:0;transform:translate(-50%,-40%) scale(.96)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%)}}
+@media (prefers-reduced-motion:reduce){#q4Banner.show{animation:q4banr 2.6s linear forwards}@keyframes q4banr{0%,80%{opacity:1}100%{opacity:0}}}

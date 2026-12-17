@@ -1,0 +1,32 @@
+# CATALOG NHẠC · QUẬN 444 (Alpha 5.3)
+# Nhạc game là nhạc của QUÁI! Lê Duy. Người chơi không tự đổi bài; chỉ nhóm làm game sửa file này.
+# Chỉ dùng file chính thức Duy cung cấp (MP3/OGG/WAV/M4A). Không rip/tải từ Spotify/YouTube.
+# Bài chưa có file: bản đồ của bài đó IM LẶNG (trạng thái "chờ audio của chủ dự án").
+#
+# CÁCH DÙNG (3 bước):
+#  1. Chép file MP3 (hoặc M4A/OGG/WAV) vào thư mục này: dist/nhac/
+#  2. Xóa dấu # ở đầu dòng của bài đó bên dưới (tên file phải khớp).
+#  3. Lưu lại. Ai mở game cũng sẽ nghe bài đó đúng chỗ đã ghi.
+#
+# Mỗi dòng:   tên-file.mp3 | chỗ phát | Tên bài hiện trong game
+# Chỗ phát (cách nhau bằng dấu phẩy):
+#   menu, tru-so, hem (Hẻm Khu A), b3 (Cống B3), cho-dem (Chợ Đêm), ben-hang (Bến Hàng),
+#   danh-nhau, trum (đánh trùm), bai (đấu bài), cot-truyen (các cuộn băng cốt truyện), tat-ca
+#   HOẶC tên một bài trong ĐĨA 444 (ví dụ: XÁC THIÊN THẦN!) = phát suốt bản đồ + trận trùm của bài đó.
+# Bỏ trống chỗ phát: nếu tên file trùng tên bài thì tự gắn vào bản đồ của bài, nếu không thì phát ở Hẻm Khu A và Cống B3.
+# Dòng bắt đầu bằng # là ghi chú, game bỏ qua.
+#
+# ---- ĐĨA 444: mỗi bài một bản đồ + một trùm (tên bài lấy từ danh sách phát hành đã xác minh của Quái! Lê Duy) ----
+# vndna.mp3 | VNDNA | VNDNA · Quái! Lê Duy
+# tai-vi-sao.mp3 | tại vì sao? | tại vì sao? · Quái! Lê Duy
+# ran-den-freestyle.mp3 | RẮN ĐEN FREESTYLE! | RẮN ĐEN FREESTYLE! · Quái! Lê Duy
+# tet-den-roi.mp3 | TẾT ĐẾN RỒI! | TẾT ĐẾN RỒI! · Quái! Lê Duy
+# sao-bang-xe-troi.mp3 | SAO BĂNG XÉ TRỜI! | SAO BĂNG XÉ TRỜI! · Quái! Lê Duy
+# save-my-soul.mp3 | SAVE MY SOUL! | SAVE MY SOUL! · Quái! Lê Duy
+# xac-thien-than.mp3 | XÁC THIÊN THẦN! | XÁC THIÊN THẦN! · Quái! Lê Duy
+# cui-xuong-tan-the-roi.mp3 | CÚI XUỐNG! (tận thế rồi) | CÚI XUỐNG! (tận thế rồi) · Quái! Lê Duy
+# than-chet-khong-co-mieng.mp3 | THẦN CHẾT KHÔNG CÓ MIỆNG! | THẦN CHẾT KHÔNG CÓ MIỆNG! · Quái! Lê Duy
+#
+# Muốn một bài vừa có bản đồ riêng vừa phát thêm chỗ khác thì ghi nhiều chỗ, ví dụ:
+# vndna.mp3 | VNDNA, menu | VNDNA · Quái! Lê Duy
+#

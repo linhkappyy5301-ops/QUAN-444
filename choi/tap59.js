@@ -1,0 +1,216 @@
+// Quận 444 · Tập chiêu. A non-contract sparring room in the live district engine.
+// Training never calls ldDeploy, claim/retry or the permanent scan pipeline.
+(() => {
+ 'use strict';
+ const G=globalThis;
+ if(!G.Q444Next||!G.Q4J||typeof Q4==='undefined')return;
+ const q=Q444Next.state, j=Q4J.state, frontier=G.Q444Frontier?.state;
+ const homes=[[552,452,'mai'],[363,528,'vo'],[637,397,'kim']];
+ const chain={hits:0,damage:0,last:-9,best:0};
+ let saved=null, bar=null, meter=null, stats=null, faces=[];
+ const samples=Object.freeze(['vo','mai','kim','nhieu']);
+ const durations=[[1.5,1.5],[3.6,0],[1.5,0]];
+ const cooldowns=(i=active)=>durations[i];
+ G.Q59Tap={get active(){return !!saved},samples,cooldowns,start,exit,swap,regroup,
+  get chain(){return {...chain}}};
+
+ // Scope these wrappers to the practice room. Normal gameplay delegates unchanged.
+ const plan=q4MakePlan;
+ q4MakePlan=function(){
+  if(!saved)return plan.apply(this,arguments);
+  return [{i:0,n:1,z:0,zone:0,theme:'sg_hem-khoi-444',sg:'hem-khoi-444',
+   kinds:[],kiosk:null,needC:0,needS:0,addC:0,addS:0,kill:0,boss:false,practice:true}];
+ };
+ const complete=finish,claim=ldComplete,oldMenu=menu,oldPause=pause,oldBook=showArchive;
+ finish=function(){if(!saved)return complete.apply(this,arguments)};
+ ldComplete=function(){if(!saved)return claim.apply(this,arguments)};
+ menu=function(){if(saved)closeRoom();return oldMenu.apply(this,arguments)};
+ showArchive=function(fromGame){
+  if(saved&&fromGame)return regroup();
+  return oldBook.apply(this,arguments);
+ };
+ pause=function(){
+  if(!saved)return oldPause.apply(this,arguments);
+  if(mode!=='play')return;
+  ldStopVoice();
+  const tips=[
+   'Lao tới với Đột kích Huyết Sắt, rồi tung Thiết Trảo khi áp sát.',
+   'Thử bốn mẫu dị thể cho mượn. Đổi mẫu rồi triệu hồi để xem từng con giao chiến.',
+   'Đổi tinh thể rồi dùng chiêu. Thạch Anh Trắng tạo khiên, Tinh Thể Tím gây nổ, Nguyệt Thạch Xanh đóng băng.'
+  ];
+  ldModal('TẬP CHIÊU','HẺM KHỐI 444','<p>'+tips[active]+'</p>'+
+   '<p>'+ (U4.touch?'Chạm ảnh để đổi người. Chạm Về vị trí để tập lại.':'R và V dùng kỹ năng. Q tiến hóa. C đổi người. B về vị trí.')+'</p>'+
+   '<p>Kỷ lục lượt tập · '+chain.best+' đòn liên tiếp</p><p>Hồi đầy máu và năng lượng. Mọi kết quả chỉ có trong sân tập.</p>',
+   [['TẬP TIẾP',play],['RỜI SÂN',exit]],'pause');
+ };
+ const oldScan=scan;
+ scan=function(){
+  if(!saved)return oldScan.apply(this,arguments);
+  if(mode!=='play'||scanCD>0)return;
+  scanCD=.65;
+  for(const e of targets(player,160)){e.marked=5;e.stun=Math.max(.8,e.stun||0)}
+  ring(player.x,player.y,'#82ebd3',160,.48);sound(625,.2,'triangle');
+  toast('QUÉT THỬ · ĐÁNH DẤU TRONG 5 GIÂY');
+ };
+ const oldHit=hitEnemy;
+ hitEnemy=function(e){
+  if(!saved||!e||e.dead)return oldHit.apply(this,arguments);
+  const before=e.hp;
+  const result=oldHit.apply(this,arguments);
+  // Clearing the current trio starts another pass, never a contract result.
+  if(e.dead&&j.stamp){j.stamp=null;j.slow=0}
+  const n=before-Math.max(0,e.hp);
+  if(n>0){
+   if(areaTime-chain.last>2.4){chain.hits=0;chain.damage=0}
+   chain.hits++;chain.damage+=n;chain.last=areaTime;
+   chain.best=Math.max(chain.best,chain.hits);
+   showChain();
+  }
+  return result;
+ };
+
+ function showChain(){
+  if(!stats)return;
+  stats.textContent=chain.hits?chain.hits+' đòn · '+Math.round(chain.damage):'TẬP CHIÊU';
+  stats.title=chain.hits?'Chuỗi đòn · tổng sát thương':'Thử chiêu tự do. Bấm chân dung để đổi người.';
+ }
+ function spawn(i){
+  const [x,y,type]=homes[i];
+  const e=q4Enemy(type,x,y,i);
+  // Match the loaned summons to their exact visual and class in the dossier.
+  delete e.sg;delete e.sgName;
+  Object.assign(e,{max:170,hp:170,qNext:areaTime+2.5+i*1.2,dir:x<player.x?1:-1});
+  return e;
+ }
+ function fill(){
+  const c=party[active];c.hp=c.maxhp;c.energy=100;
+  if(over<=0){combatHits=4;charge=100}
+ }
+ function clearEffects(){
+  G.Q444LivingWorld?.cancelAttack();
+  q.ally=q.rush=null;q.cool=[0,0];projectiles=[];particles=[];slash=[];summons=[];
+  if(frontier){frontier.snare=0;frontier.fields=[]}
+  over=shield=flash=shake=dashCD=atkCD=scanCD=0;
+  supportCD=[0,0,0];buffs=[];heals=[];
+  Q4J.resetRun();j.hintAt=Infinity;
+  G.Q59FX?.reset?.();
+  clearKeys();ldStopVoice();
+  player.attack=player.dash=0;player.inv=.45;
+  fill();
+ }
+ function place(){
+  Object.assign(player,{x:480,y:453,z:0,vx:0,vy:0,vz:0,ground:true,jumps:0,dx:1,dy:0,face:1});
+  ixCam=500;iyCam=453;U4V.cx=null;
+  enemies=homes.map((_,i)=>spawn(i));
+  chain.hits=chain.damage=0;chain.last=-9;showChain();
+  if(meter)meter.style.transform='scaleX(0)';
+  U4.combat=true;U4.combatT=2;
+ }
+ function refresh(){
+  faces.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+  buildParty();updateHUD();G.Q59Verbs?.refresh();
+ }
+ function regroup(){
+  if(!saved||mode!=='play')return;
+  clearEffects();place();refresh();
+  toast('VỀ VỊ TRÍ · CHIÊU ĐÃ SẴN SÀNG');
+ }
+ function swap(i){
+  if(!saved||mode!=='play'||![0,1,2].includes(i)||i===active)return;
+  active=chosen=i;
+  clearEffects();refresh();
+  ring(player.x,player.y,chars[i].color,54,.3);
+  toast(chars[i].name+' · '+Q444Next.skillSpec(0).name);
+ }
+ function start(){
+  if(saved||mode!=='select')return;
+  // The selector is outside play. Keep its mission metadata and settings intact.
+  saved={ldContract,ldAccepted,ldRewarded,ldGear,ldKitUsed,ldLocations,ldTemp,ldEvent,ldRival,ldRace,
+   ldTalkAt,ldAIAt,gameTime,crystal:q.crystal,selected:q.selected,hintAt:j.hintAt};
+  ldContract=ldEvent=ldRival=ldRace=null;ldTemp={};
+  ldAccepted=ldRewarded=false;ldGear='medkit';ldKitUsed=false;ldAIAt=Infinity;
+  q.crystal=q.selected=0;chain.best=0;
+  document.body.classList.add('tap59');
+  try{
+   reset(0);
+   ldLocations=[];buildings=buildings.filter(b=>b.kind!=='sgnpc');
+   crystals=[];specimens=[];Q4.spawns=[];Q4.waves=[];Q4.fade=0;
+   party.forEach((c,i)=>{
+    const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
+   });
+   clearEffects();place();play();refresh();
+   toast(U4.touch?'CHẠM CHÂN DUNG ĐỂ ĐỔI NGƯỜI':'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
+  }catch(error){closeRoom();throw error}
+ }
+ function closeRoom(){
+  if(!saved)return;
+  clearEffects();ui(false);$('notice').style.opacity=0;
+  document.body.classList.remove('tap59');
+  ({ldContract,ldAccepted,ldRewarded,ldGear,ldKitUsed,ldLocations,ldTemp,ldEvent,ldRival,ldRace,
+   ldTalkAt,ldAIAt,gameTime}=saved);
+  q.crystal=saved.crystal;q.selected=saved.selected;j.hintAt=saved.hintAt;
+  saved=null;
+ }
+ function exit(){
+  if(!saved)return;
+  closeRoom();selectHero();
+ }
+ const updatePlay=update;
+ update=function(dt){
+  if(!saved||mode!=='play')return updatePlay.apply(this,arguments);
+  const result=updatePlay.apply(this,arguments);
+  if(!saved||mode!=='play')return result;
+  fill();
+  const cds=cooldowns();
+  if(q.ally)q.ally.left=Math.min(q.ally.left,cds[0]);
+  q.cool[0]=q.ally?q.ally.left:Math.min(q.cool[0],cds[0]);
+  q.cool[1]=Math.min(q.cool[1],cds[1]);
+  for(let i=0;i<3;i++){
+   supportCD[i]=Math.min(supportCD[i],2);
+   const e=enemies[i];
+   if(!e?.dead)continue;
+   if(!e.reviveAt)e.reviveAt=areaTime+.9;
+   if(areaTime>=e.reviveAt){
+    const next=spawn(i);
+    enemies[i]=next;ring(next.x,next.y,'#89d8bd',36,.28);
+   }
+  }
+  heals.length=0;
+  if(chain.hits){
+   const f=Math.max(0,1-(areaTime-chain.last)/2.4);
+   if(meter)meter.style.transform='scaleX('+f.toFixed(3)+')';
+   if(!f){chain.hits=chain.damage=0;showChain()}
+  }
+  return result;
+ };
+
+ // The first story tape renders the original selector via a saved callback.
+ // Observe its actual new button row, including when a player skips the tape.
+ function mount(){
+  const row=$('dialog').querySelector('.selectActions');
+  if(!row||$('tap59start'))return;
+  const b=document.createElement('button');
+  b.id='tap59start';b.type='button';b.className='secondary';b.onclick=start;
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/><circle cx="12" cy="12" r="1"/></svg>TẬP CHIÊU';
+  $('enterHero').before(b);
+ }
+ if(typeof MutationObserver==='function'){
+  new MutationObserver(mount).observe($('dialog'),{childList:true});
+  mount();
+  bar=document.createElement('div');bar.id='tap59bar';
+  bar.innerHTML='<div class="tap59chain"><small>TỔNG SÁT THƯƠNG</small><b id="tap59stats"></b><i id="tap59meter"></i></div>'+
+   chars.map((c,i)=>'<button type="button" aria-label="Đổi sang '+c.name+'" id="tap59hero'+i+'" title="'+c.name+'"><img alt="" src="assets/'+portraitOf(i)+'.png"></button>').join('')+
+   '<button type="button" id="tap59exit">RỜI SÂN</button>';
+  $('u4').appendChild(bar);
+  faces=chars.map((c,i)=>{const b=$('tap59hero'+i);b.onclick=()=>swap(i);return b});
+  $('tap59exit').onclick=exit;
+  meter=$('tap59meter');stats=$('tap59stats');
+  const b=document.createElement('button');
+  b.type='button';b.id='tap59reset';b.innerHTML='<b>B</b><span>Về vị trí</span><small>HỒI CHIÊU</small>';
+  b.onclick=regroup;$('q4skills').appendChild(b);
+ }
+ document.addEventListener('keydown',e=>{
+  if(!saved||mode!=='play'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if((e.key||'').toLowerCase()==='c'){e.preventDefault();swap((active+1)%3)}
+ });
+})();

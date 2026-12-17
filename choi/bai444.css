@@ -1,0 +1,66 @@
+/* QUẬN 444 — Alpha 5.1 "ĐĨA 444": thẻ chương, thẻ trùm, thanh máu trùm, bảng 9 bài, khung giới thiệu/kết quả. */
+/* Một kiểu chữ: QUI (Barlow Condensed) cho chữ thường, QGaiSat cho tên lớn. Đọc rõ trước, đẹp sau. */
+
+/* ---- Thẻ chương (vào bản đồ) + thẻ trùm (trùm thức dậy) ---- */
+.b4card{position:absolute;left:50%;top:19%;transform:translate(-50%,-8px) skewX(-6deg);z-index:6;pointer-events:none;opacity:0;
+ min-width:min(560px,86%);max-width:92%;padding:12px 22px 14px;text-align:center;color:#efe6cc;
+ background:linear-gradient(90deg,transparent,#0b0a0cee 14%,#0b0a0cee 86%,transparent);border-top:2px solid var(--c,#c75049);border-bottom:2px solid var(--c,#c75049);
+ transition:opacity .25s ease,transform .35s cubic-bezier(.2,1.4,.4,1);font-family:QUI,'Barlow Condensed',Arial,sans-serif}
+.b4card.on{opacity:1;transform:translate(-50%,0) skewX(-6deg)}
+.b4card small{display:block;font-weight:700;font-size:12px;letter-spacing:.16em;color:#b9ab8c}
+.b4card b{display:block;font:400 clamp(28px,5.4vw,50px)/1.05 QGaiSat,QUI,Arial,sans-serif;color:#fff2d6;letter-spacing:.02em;margin:4px 0 2px;
+ text-shadow:3px 0 0 #c7504999,-3px 0 0 #3fd0c080,0 0 22px #000}
+.b4card i{display:block;font-style:normal;font-weight:600;font-size:14px;color:#d9c6a2;letter-spacing:.04em}
+.b4card span{display:block;margin-top:6px;font-weight:500;font-size:13px;color:#a9d8c8}
+.b4card.chap{top:30%}
+.b4card.boss{top:16%;border-color:#ff4a3a}
+/* Trong lúc thẻ chương/thẻ trùm hiện: tạm ẩn mẹo và băng tên ải để khỏi chồng chữ */
+body.b4cardon #a5hint,body.b4cardon #q4Banner{opacity:0!important;transition:opacity .15s}
+.b4card.boss b{font-size:clamp(32px,6.6vw,62px);color:#fff;animation:b4shake .09s linear 8}
+.b4card.boss span{color:#ffd2a6;max-width:520px;margin:6px auto 0}
+@keyframes b4shake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+
+/* ---- Thanh máu trùm: dùng #bossbar có sẵn của HUD (bai444.js đổi tên + dòng phụ) ---- */
+@media (max-width:560px){.b4card.boss{top:12%}.b4card span{font-size:12px}}
+/* Điện thoại: thẻ nằm trong khung hình game; khi đánh trùm, ẩn băng tên ải để thanh máu trùm không đè lên */
+body.u4portrait .b4card{min-width:94%;padding:8px 10px 10px}
+body.u4touch.b4boss #q4Pill{opacity:0;pointer-events:none}
+
+/* ---- Bảng ĐĨA 444 trên sổ lệnh ---- */
+.b4disc{margin:8px 0 10px;padding:8px 10px 10px;background:linear-gradient(180deg,#141012f2,#0e0c0de6);border:1px solid #5a4a3a;border-left:4px solid #c75049}
+.b4head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:7px;font-family:QUI,'Barlow Condensed',Arial,sans-serif}
+@media (max-width:560px){.b4head span{order:3;flex-basis:100%;font-size:11px}}
+.b4head b{font:400 22px/1 QGaiSat,QUI,Arial,sans-serif;color:#ffd2a6;letter-spacing:.04em}
+.b4head span{font-weight:600;font-size:12px;letter-spacing:.14em;color:#b9ab8c}
+.b4head em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;color:#efe6cc}
+.b4row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.b4trk{--c:#c75049;position:relative;flex:0 0 156px;scroll-snap-align:start;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto auto;column-gap:7px;align-items:center;text-align:left;
+ min-height:74px;padding:7px 8px;background:#191416;border:1px solid #4a3d36;border-top:3px solid var(--c);color:#efe6cc;cursor:pointer;font-family:QUI,'Barlow Condensed',Arial,sans-serif}
+.b4trk:hover,.b4trk:focus-visible{background:#231b1d;border-color:var(--c);outline:none}
+.b4vin{grid-row:1/4;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--c) 0 5px,#0b0a0b 6px 8px,#1e1a1c 9px 10px,#0b0a0b 11px 12px,#1e1a1c 13px 14px,#0b0a0b 15px);box-shadow:0 0 0 1px #000,0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.b4trk:not(.lock):hover .b4vin{animation:b4spin 1.2s linear infinite}
+@keyframes b4spin{to{transform:rotate(360deg)}}
+.b4no{font-weight:700;font-size:11px;letter-spacing:.12em;color:var(--c)}
+.b4trk b{font-weight:700;font-size:14px;line-height:1.12;color:#fff2d6;overflow-wrap:anywhere}
+.b4trk small{font-weight:500;font-size:11px;line-height:1.2;color:#b9ab8c}
+.b4trk.lock{cursor:not-allowed;filter:saturate(.15);opacity:.62}
+.b4trk.done{background:linear-gradient(180deg,#1f1a14,#151112)}
+.b4g{position:absolute;top:4px;right:6px;font:400 20px/1 QGaiSat,QUI,Arial,sans-serif;font-style:normal;color:#ffd36a;text-shadow:0 0 8px #000}
+.b4g.gA{color:#b7f764}.b4g.gB{color:#8fd3ff}.b4g.gC{color:#d9c6a2}.b4g.gD{color:#9a8f8a}
+@media (min-width:1000px){.b4row{flex-wrap:wrap;overflow:visible}.b4trk{flex:1 1 150px}}
+
+/* ---- Khung bài hát trong hồ sơ + kết quả ---- */
+.b4brief,.b4done{--c:#c75049;margin:8px 0 10px;padding:9px 12px;background:linear-gradient(90deg,#17130fe6,#0f0d0bcc);border:1px solid #5a4a3a;border-left:4px solid var(--c);font-family:QUI,'Barlow Condensed',Arial,sans-serif;color:#efe6cc}
+.b4brief small,.b4done small{display:block;font-weight:700;font-size:11px;letter-spacing:.16em;color:#b9ab8c}
+.b4brief b,.b4done b{display:block;font-weight:700;font-size:18px;color:var(--c);margin:2px 0 5px}
+.b4brief ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.b4brief li{font-size:13px;line-height:1.3;color:#e2d6bc}
+.b4brief li span{display:inline-block;min-width:64px;font-weight:700;font-size:11px;letter-spacing:.1em;color:#b9ab8c;text-transform:uppercase}
+.b4done span{display:block;font-size:14px;color:#e2d6bc}
+.b4done em{display:inline-block;margin-top:6px;padding:3px 8px;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.06em;color:#111;background:var(--c)}
+
+/* ---- Nhạc của tôi: hàng chỗ phát cho bản đồ bài hát ---- */
+.n4grp{flex-basis:100%;font-weight:700;font-size:11px;letter-spacing:.12em;color:#b9ab8c;margin-top:4px}
+.n4chip.n4bai{border-style:dashed}
+
+@media (prefers-reduced-motion:reduce){.b4card,.b4card.on{transition:none}.b4card.boss b{animation:none}.b4trk:not(.lock):hover .b4vin{animation:none}}

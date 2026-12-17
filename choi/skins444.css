@@ -1,0 +1,31 @@
+#skin444{box-sizing:border-box;width:min(760px,96vw);max-height:96dvh;overflow:auto;margin:auto;padding:clamp(10px,2vw,22px);background:#101d1e;border:1px solid #ad8757;border-top:4px solid #d8ae77;color:#f1e3c7;box-shadow:0 18px 80px #000d;font:16px/1.35 var(--face,system-ui);border-radius:2px}
+#skin444::backdrop{background:#010506d9}
+#skin444 header,#skin444 footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#skin444 header small,#skin444 footer small{display:block;color:#bfad92}
+#skin444 h2{margin:3px 0 8px;font:700 clamp(20px,3.5vw,30px)/1.15 var(--display,system-ui);letter-spacing:.03em;color:#ecce96}
+#skin444 button{appearance:none;min-height:40px;box-sizing:border-box;padding:7px 10px;border:1px solid #826d4e;background:#142122;color:#ecd8b1;border-radius:1px;cursor:pointer;font:700 15px/1.2 var(--face,system-ui);touch-action:manipulation}
+#skin444 button:focus-visible{outline:3px solid #ffe0a3;outline-offset:2px}
+#skin444 button[aria-pressed=true]{background:#e4c48a;color:#18201d;border-color:#ffe0ad}
+#skin444 #skinExit444{min-width:40px;font-size:24px}
+#skin444 .skinChoices444{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+#skin444 .skinChoices444 i{display:block;height:4px;background:var(--tone);margin-bottom:6px}
+#skin444 .skinScene444{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 8px;padding:9px;border:1px solid #78664c;background:radial-gradient(ellipse at 30% 48%,#403830,#111e20 65%)}
+#skin444 .skinScene444>div{min-width:0;display:grid;justify-items:center;gap:2px}
+#skin444 .skinScene444 b{font-size:14px;color:#f1d7a8;letter-spacing:.05em}
+#skin444 .skinScene444 canvas{width:100%;max-width:260px;height:auto;display:block}
+#skin444 .skinScene444>span{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:26px;color:#dca865}
+#skin444 .skinMoves444{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+#skin444 footer{border-top:1px solid #78664c;padding-top:8px}
+#skin444 #skinName444{font-size:18px;color:#fff0ce}
+#skin444 #skinApply444{background:#e8bf76;color:#19201b;min-width:125px;white-space:nowrap}
+#skin444 #skinApply444:disabled{background:#30413d;color:#cabd9c;cursor:default}
+@media(max-width:500px){#skin444{padding:10px}#skin444 .skinChoices444{gap:4px}#skin444 .skinChoices444 button{font-size:13px;padding:5px 2px}#skin444 footer small{font-size:12px}#skin444 #skinApply444{min-width:100px;font-size:13px}#skin444 .skinScene444{gap:4px;padding:4px}}
+@media(max-height:500px) and (orientation:landscape){#skin444{max-width:700px;padding:8px 12px}#skin444 .skinScene444{margin:5px 0;padding:2px}#skin444 .skinScene444 canvas{max-width:145px}#skin444 .skinChoices444{margin-top:0}#skin444 button{min-height:32px}#skin444 h2{font-size:20px;margin:0}#skin444 footer small{font-size:12px}#skin444 .skinMoves444{margin-bottom:4px}}
+@media(max-width:790px){
+ #app #overlay #dialog:has(#hqSkin) .ldHQOptions{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #app #overlay #dialog:has(#hqSkin) .ldHQOptions button{min-height:60px!important;padding:4px 1px!important;gap:4px!important}
+ #app #overlay #dialog:has(#hqSkin) .ldHQOptions button b{font-size:calc(14px * var(--size))!important}
+ #app #overlay #dialog:has(#hqSkin) .ldHQOptions button span{display:none!important}
+}
+
+#skin444 .skinWho444{display:grid;grid-template-columns:1fr 1fr;gap:6px}
