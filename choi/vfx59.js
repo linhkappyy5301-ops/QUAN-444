@@ -62,6 +62,7 @@
   const i=active, alt=index===1, hp=party[i]?.hp;
   const ok=run(alt?'ult':'skill',i,perform);
   if(!ok)return ok;
+  G.Q4J?.progressStyle?.('skill',alt?1:0);
   G.Q444LivingWorld?.cancelAttack();
   if(!(alt&&i!==0&&i<3))player.attack=.32;
   if(alt&&i!==0&&i<3){

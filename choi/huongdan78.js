@@ -130,7 +130,7 @@ const TIPS=[
  ['Đồng đội tới dần','Linh vô đội sau 3 hợp đồng; Dũng tới khi đã có Linh và thắng 2 kèo có quét dị thể sống. Hỗ trợ có hồi chiêu, giữ cho lúc bị vây.'],
  ['Tinh thể trong kèo',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
  ['Xài tinh thể có thứ tự','Xưởng Sắt trước (+7 HP, +2 ATK mỗi cấp, cấp đầu rẻ), dư rồi mới Luyện chiêu.'],
- ['Để sau cũng được',LATER+': không gấp, không bỏ lỡ gì. Lo đánh cho quen tay trước.']
+ ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
 ];
 
 // ---------- Thẻ BẮT ĐẦU NHANH ----------

@@ -80,7 +80,7 @@
    else back=db.slice().reverse().find(b=>/^(QUAY|TRỞ|VỀ|ĐỂ SAU|ĐI TIẾP|ĐÓNG|TIẾP TỤC|THÔI|HỦY|DỪNG ĐẤU|RỜI KHỎI|KHÔNG MUA)/i.test(b.textContent.trim()));
    put('Escape',back);
   }
-  const def=get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('db0')||controls[0];
+  const def=get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
   const used=new Set(map.values());
   let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   for(const b of controls){

@@ -60,7 +60,11 @@
    return group.find((_,i)=>(t-=weights[i])<0)||group[0];
   }
   const first=pick(low?list.filter(a=>a.type==='rest'):list);
-  const second=pick(list.filter(a=>a.type!==first.type&&a.perk!==first.perk));
+  // At least one live encounter on a normal fork, with a rest option at low HP.
+  const encounter=a=>['rescue','radio','shadow','hunters','meteor','drain'].includes(a.id);
+  const other=list.filter(a=>a.type!==first.type&&a.perk!==first.perk);
+  const events=other.filter(encounter);
+  const second=pick(!fixed&&!encounter(first)&&events.length?events:other);
   recent=[first.id,second.id,...recent].slice(0,4);
   try{localStorage.setItem(key,JSON.stringify(recent))}catch{}
   return Math.random()<.5?[first,second]:[second,first];

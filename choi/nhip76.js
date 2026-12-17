@@ -34,7 +34,11 @@
   armed=null;
   const c=party[active],n=Math.min(rules.refund,Math.max(0,100-c.energy));
   c.energy+=n;
-  if(ldAccepted&&!ldRewarded)perfect++;
+  if(ldAccepted&&!ldRewarded){
+   perfect++;
+   G.Q4J.progressStyle?.('dodge');
+   if(J.style&&J.combo>0)J.comboT=2.8;
+  }
   accent();
   Q4J.num(player.x,player.y,88,'LÁCH NHỊP'+(n>=1?' +'+Math.floor(n)+' EN':''),mint,true);
  }

@@ -137,6 +137,13 @@
   return true;
  }
  const deploy=ldDeploy;
+ let ready=null;
+ function launchReady(c){
+  if(!c||c!==ldContract||mode!=='brief'||ldAccepted||!unlocked(chosen)||G.Q75Team?.active)return;
+  if(!LD.equipment.includes(ldGearChoice))ldGearChoice='medkit';
+  ready=c;
+  try{return ldDeploy()}finally{ready=null}
+ }
  ldDeploy=function(...args){
   if(ldAccepted||!ldContract||mode==='entry69'||G.Q59Tap?.active||G.Q75Team?.active)return;
   if(!unlocked(chosen))chosen=state.main;
@@ -146,9 +153,13 @@
    G.Q72Life?.setLead?.(contract,lead);
    return deploy.apply(this,args);
   };
+  if(ready===contract&&phase==='brief'){
+   if(choose(chosen,supports(chosen)))return go(chosen);
+   return;
+  }
   if(!openTeam(go,true))return go(chosen);
  };
- G.Q75=Object.freeze({regions,unlocked,condition:i=>conditions[i]||'',progress,supports,openTeam,
+ G.Q75=Object.freeze({regions,launchReady,unlocked,condition:i=>conditions[i]||'',progress,supports,openTeam,
   region:i=>regions.find(a=>a.heroes.includes(i))?.name||'',enemyDamage,scanned,action,settle,
   get main(){return state.main},get count(){return state.joined.length}});
 })();

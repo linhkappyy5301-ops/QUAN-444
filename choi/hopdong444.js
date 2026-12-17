@@ -313,7 +313,14 @@ ldBrief=function(c){
    '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+
    (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+
    '<p>Thưởng thêm · '+bonus+'</p><p>Chiến lợi phẩm · Tinh thể và tiêu bản</p></details>';
- ldModal(c.title,c.cat+' · '+n.name,hero+goals+report+extra,[['CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
+ const a=W.Q4J?.assignment?.(c);
+ const ready=a&&W.Q75?.launchReady&&W.Q75.unlocked(chosen);
+ const side=a?'<div class="style792"><b>'+a.hint+'</b><span>+'+W.Q4J.stylePoints+' điểm nhịp</span></div>':'';
+ const label=['Lê Duy','Khứa Dũng','Linh','Thiện','Khang','Dacol'][chosen];
+ const gear=LD_GEARS[LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit'];
+ const fast=ready?'<button id="ready792" type="button"><b>Vào trận</b><span>'+label+' · '+gear.name+'</span></button>':'';
+ ldModal(c.title,c.cat+' · '+n.name,hero+goals+side+report+extra+fast,[[ready?'ĐỔI ĐỒ & ĐỘI':'CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
+ if(ready)$('ready792').onclick=()=>W.Q75.launchReady(c);
 };
 const API={H,R,EVT,MOD,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
 })();

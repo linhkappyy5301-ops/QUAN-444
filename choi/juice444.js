@@ -127,9 +127,60 @@ function imprint(e,txt,sub,large=false){
  const ink=['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff','#8ce9d5'][active];
  return {t:0,age:0,txt,sub,large,hero:active,ink,x:e.x,y:e.y,dir:player.face||1};
 }
+const styles=[
+ {key:'mark',title:'Quét rồi hạ quái',hint:'Quét rồi hạ 2 quái',need:2},
+ {key:'chain',title:'Hạ nối tiếp',hint:'Chuỗi 3 · Tối đa 2,8 giây mỗi lần hạ',need:3},
+ {key:'skill',title:'Dùng cả hai chiêu',hint:'Dùng cả hai chiêu',need:2},
+ {key:'clean',title:'Hạ mà không mất máu',hint:'Hạ 3 quái không mất máu',need:3},
+ {key:'dodge',title:'Né sát đòn',hint:'Lướt đúng lúc đòn tới',need:1}
+];
+const stylePoints=500,assigned=new WeakMap();
+let lastStyle=-1,round=0;
+function assignment(c){
+ if(!c?.quick60||c.boss||q4StoryRoute(c))return null;
+ if(!assigned.has(c)){
+  // A reroll changes the offer, reopening it or retrying keeps its conditions.
+  const row=typeof ldOffers!=='undefined'&&ldOffers.includes(c)?ldOffers:[c];
+  const count=(LD.completed||0)<2?4:styles.length;
+  const used=new Set(row.map(o=>assigned.get(o)?.key));
+  for(const offer of row){
+   if(assigned.has(offer)||offer.boss||q4StoryRoute(offer))continue;
+   const start=round+(LD.completed||0);
+   let pick;
+   for(let j=0;j<count;j++){
+    const i=(start+j)%count;
+    if(!used.has(styles[i].key)&&i!==lastStyle){pick=styles[i];break}
+   }
+   pick??=styles.find(v=>!used.has(v.key))||styles[0];
+   assigned.set(offer,pick);used.add(pick.key);
+  }
+  round++;
+ }
+ return assigned.get(c);
+}
+function startStyle(c){
+ const a=assignment(c);
+ J.style=a?{...a,contract:c,n:0,mask:0,won:false,points:stylePoints}:null;
+ if(a)lastStyle=styles.indexOf(a);
+}
+function progressStyle(event,value=0){
+ const a=J.style;
+ if(!a||a.won||!ldAccepted||ldRewarded||a.contract!==ldContract||mode!=='play'||globalThis.Q59Tap?.active)return;
+ switch(a.key){
+  case 'mark': if(event!=='kill'||!value)return; a.n++;break;
+  case 'skill': if(event!=='skill')return; a.mask|=1<<value;a.n=a.mask===3?2:1;break;
+  case 'chain': if(event!=='kill')return;a.n=J.combo;break;
+  case 'clean': if(event==='hurt'){a.n=0;return}if(event!=='kill')return;a.n++;break;
+  case 'dodge': if(event!=='dodge')return;a.n=1;break;
+ }
+ if(a.n<a.need)return;
+ a.won=true;a.n=a.need;J.score+=a.points;
+ num(player.x,player.y,98,'+'+a.points+' ĐIỂM NHỊP','#92fce1',true);
+}
 function onKill(e,own,crit){
  J.combo=Math.min(99,J.combo+1);J.comboT=2.8;J.maxCombo=Math.max(J.maxCombo,J.combo);
  const mult=Math.min(10,J.combo),pts=100*mult+(crit?50:0)+(J.fin?75:0);J.score+=pts;
+ progressStyle('kill',e.marked>0);
  if(J.combo>=2)num(e.x,e.y,72,'NHỊP ×'+J.combo,'#ffd36a',true);
  J.decals.push({x:e.x,y:e.y,r:14+rnd()*10,col:e.qKind==='nhieu'||e.type==='fly'?'#3a6a5a':'#5a1a24',a:rnd()*6});if(J.decals.length>30)J.decals.shift();
  burst(e.x,e.y,'#ffe0a8',10);ring(e.x,e.y,'#ffd9a0',46,.3);
@@ -159,7 +210,7 @@ hitBoss=function(n,own=true){
  if(boss.dead){J.slow=1.1;J.slowK=.2;J.score+=2500;J.stamp=imprint(boss,(boss.name||'MỒM CỐNG')+' GỤC',boss.song!=null?'BÀI HÁT ĐÃ GIẢI PHÓNG · +2500':'+2500',true)}
 };
 const _hurt=hurt;
-hurt=function(n){const c=party[active],hp=c?.hp,sh=shield;_hurt(n);if(c&&c.hp<hp){J.hits++;J.roomHits++;J.combo=0;J.comboT=0;impulse(Math.min(.92,.6+(hp-c.hp)/100),.05,-player.face||-1);num(player.x,player.y,70,'−'+Math.round(hp-c.hp),'#ff7a7a',true)}else if(sh&&!shield)num(player.x,player.y,70,'CHẶN','#cfefff',true)};
+hurt=function(n){const c=party[active],hp=c?.hp,sh=shield;_hurt(n);if(c&&c.hp<hp){J.hits++;J.roomHits++;progressStyle('hurt');J.combo=0;J.comboT=0;impulse(Math.min(.92,.6+(hp-c.hp)/100),.05,-player.face||-1);num(player.x,player.y,70,'−'+Math.round(hp-c.hp),'#ff7a7a',true)}else if(sh&&!shield)num(player.x,player.y,70,'CHẶN','#cfefff',true)};
 
 // ---------- Combo 3 đòn của Duy ----------
 const _attack=attack;
@@ -179,14 +230,15 @@ attack=function(){
 function resetRun(){
  settleLens();releaseLabels();
  Object.assign(J,{combo:0,comboT:0,maxCombo:0,score:0,hits:0,roomHits:0,roomT:0,rooms:0,clean:0,fast:0,decals:[],stamp:null,dying:false,dieT:0,slow:0,slowK:1,stop:0,kick:0,clock:0,duyStep:0,duyLast:-9,fin:false,pickPitch:0,pickT:0,beatT:0,hintQ:[],hintT:0,hintAt:0,focus:null,focusT:0});
+ J.style=null;
  if(J.hintEl)J.hintEl.classList.remove('on');
 }
 if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
  // Retry reuses the same contract object; stage zero always starts a fresh run.
- if(i===0||ldContract!==J.lastContract){resetRun();J.lastContract=ldContract}
+ if(i===0||ldContract!==J.lastContract){resetRun();J.lastContract=ldContract;if(!s?.practice)startStyle(ldContract)}
  settleLens();releaseLabels();J.rooms++;J.stamp=null;J.roomHits=0;J.roomT=0;J.decals=[];J.focus=null;J.focusT=0;
 });
-function grade(){const rooms=Math.max(1,J.rooms),per=J.score/rooms+(found*120+archive.length*200)/rooms-J.hits*90/rooms;
+function grade(total=J.rooms){const rooms=Math.max(1,total),per=J.score/rooms+(found*120+archive.length*200)/rooms-J.hits*90/rooms;
  return per>=2400?'S':per>=1650?'A':per>=1000?'B':per>=550?'C':'D'}
 const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#ffd36a',A:'#b7f764',B:'#8fd3ff',C:'#d9c6a2',D:'#9a8f8a'};
 function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
@@ -199,7 +251,7 @@ ldComplete=function(win){
  let best={};try{best=JSON.parse(localStorage.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
  const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{localStorage.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
  try{const d=$('dialog');if(d&&d.insertAdjacentHTML){
-  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'HẠNG ĐÊM NAY':'MẤT SÓNG LÚC 04:44')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Dính '+J.hits+' đòn · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
+  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'HẠNG ĐÊM NAY':'MẤT SÓNG LÚC 04:44')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Dính '+J.hits+' đòn · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(J.style?.won?'<small>✓ '+J.style.title+' · +'+stylePoints+' điểm nhịp</small>':best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
   const h2=d.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html);
   if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent=c.loss68?'THỬ LẠI · THUA −'+c.loss68+' XU':'LÀM LẠI KÈO NÀY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
  }}catch(e){}
@@ -251,6 +303,7 @@ update=function(dt){
  }
  const prevPlayer=player;_update(dt);
  if(mode==='play'&&player===prevPlayer)separateCrowd(dt);
+ if(J.style?.key==='chain'&&!J.style.won)J.style.n=J.combo;
  let count=0;
  for(const n of J.nums){n.t+=dt;n.x+=n.vx*dt;if(n.t<n.max)J.nums[count++]=n;else freeLabels.push(n)}
  J.nums.length=count;
@@ -500,5 +553,5 @@ function hintTick(dt){
 }
 const _ui=ui;ui=function(v){_ui(v);if(!v&&J.hintEl&&J.hintEl.classList)J.hintEl.classList.remove('on')};
 
-globalThis.Q4J={state:J,grade,num,resetRun,retry,hint,separateCrowd,leaderDepth,seen:()=>seen,resetHints(){seen={};try{localStorage.removeItem('qt444-hint-v1')}catch(e){}}};
+globalThis.Q4J={state:J,stylePoints,assignment,progressStyle,grade,num,resetRun,retry,hint,separateCrowd,leaderDepth,seen:()=>seen,resetHints(){seen={};try{localStorage.removeItem('qt444-hint-v1')}catch(e){}}};
 })();
