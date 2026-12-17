@@ -13,10 +13,15 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
-assert(html.includes('id="mnNext"')&&html.includes('id="mnDots"')&&html.includes('CHUYỆN KỲ DỊ QUẬN 444'),'menu story panel');
+assert(!/mnNext|mnDiThe|mnDots|mnCap|CHUYỆN KỲ DỊ/i.test(html),'5.7 has no menu slideshow');
+assert(html.includes('id="headquarters"') && html.includes('aria-label="Quận 444"'));
+assert(html.includes('<span>QUẬN</span> <strong>444</strong>'),'5.8 uses the Vietnamese title as live text');
+for(const file of ['hem444.css','hem-hud.css','hem-panels.css','assets/fonts/Hem444.ttf','assets/fonts/Hem444Panel.ttf','assets/hem/mark.png','assets/hem/ton-dan.webp']){
+  assert(html.includes('href="'+file+'"')&&fs.existsSync('dist/'+file),file);
+}
 for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
 vm.runInContext(`(()=>{
 const K=Q4KHOI;assert(K&&!K.OFF);LD.completed=5;
@@ -49,5 +54,5 @@ for(const s of A.STORIES){assert(s.tieude&&s.chuyen&&s.bg,'story '+s.id);assert(
 const j=JSON.parse(fs.readFileSync('dist/assets/menu/chuyen.json','utf8'));assert(Array.isArray(j.chuyen));
 A.useStories({chuyen:[{id:'bai-xe',anh:'chuyen/x.webp',duyet:true},{id:'moi',tieude:'MỚI',chuyen:'abc',anh:'chuyen/moi.webp'},{id:'xau',anh:'../../etc.webp',tieude:'x',chuyen:'y'}]});
 const bx=A.menu.list.find(s=>s.id==='bai-xe');assert.equal(bx.bg,'assets/menu/chuyen/x.webp');assert(bx.duyet);assert(A.menu.list.some(s=>s.id==='moi'));assert(!A.menu.list.some(s=>s.id==='xau'),'unsafe path rejected');
-console.log('PASS khoi444: houses per room '+JSON.stringify(stat)+'; B3 unchanged; 8 pack buildings as 3D blocks; 8 draft menu stories + chuyen.json overrides');
+console.log('PASS khoi444: houses per room '+JSON.stringify(stat)+'; B3 unchanged; 8 pack buildings as 3D blocks; 8 archived draft stories + chuyen.json overrides');
 })()`,c);

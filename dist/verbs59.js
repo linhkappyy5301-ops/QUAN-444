@@ -1,0 +1,124 @@
+// Quận 444 · brass combat keys. The existing dock owns all input and timing.
+// Inline silhouettes with broad highlights are readable down to 18 CSS pixels.
+(() => {
+ 'use strict';
+ const G=globalThis, N=G.Q444Next;
+ if(!N || !N.state.dock || !document.createElementNS)return;
+ const Q=N.state, amber='#ffbf57', frost='#8edaff', jade='#74e4d6';
+ // Pigment, shadow and bone highlights on a dark inset. No external icon font.
+ const signs={
+  rush:['#ff7555',
+   'M1 29 13 17 6 17 25 4 20 12 31 8 21 21 20 16Z M4 12 4 7 16 6Z M11 29 24 21 19 27Z',
+   'M13 17 20 12 31 8 20 16 1 29Z',
+   'M1 29 17 15 31 8 22 15 20 14Z M4 7 16 6 9 8Z'],
+  claw:['#ff9b6d',
+   'M3 25Q4 10 14 3L13 11Q7 15 3 25 M8 29Q10 13 23 3L21 12Q14 16 8 29 M17 29Q20 16 30 8L28 17Q23 19 17 29',
+   'M3 25 9 12 13 10 7 17Z M8 29 16 13 21 10 14 19Z M17 29 24 16 28 15 22 22Z',
+   'M3 25Q6 10 14 3L11 9Z M8 29Q11 12 23 3L17 12Z M17 29Q21 15 30 8L24 16Z'],
+  summon:[amber,
+   'M1 11V2H11V5H4V11Z M21 2H30V11H27V5H21Z M1 21H4V27H11V30H1Z M21 27H27V21H30V30H21Z M6 7 12 12 16 8 20 12 26 7 24 21 19 24 16 29 13 24 8 21Z',
+   'M6 7 14 16 15 23 9 19Z M26 7 18 16 17 23 23 19Z',
+   'M8 14 14 16 14 20 10 18Z M24 14 18 16 18 20 22 18Z M14 22H18L16 25Z'],
+  film:[amber,
+   'M2 2H21V6H6V22H2Z M9 9H30V30H9Z',
+   'M12 12H27V23H12Z M16 26H27V28H16Z',
+   'M13 22 18 16 21 20 23 18 26 22Z M21 13H24V16H21Z'],
+  quartz:['#bcf7ff',
+   'M2 8 16 2 30 8 27 21 16 31 5 21Z',
+   'M16 5 27 10 24 20 16 27 8 20 5 10Z',
+   'M16 6 21 14 16 24 11 14Z M6 9 16 3 3 9 6 20Z'],
+  burst:['#ce9aff',
+   'M16 1 22 10 16 30 10 10Z M2 7 8 11 13 25 5 20Z M30 7 24 11 19 25 27 20Z M1 24 9 25 11 29Z M31 24 23 25 21 29Z',
+   'M16 1 22 10 16 30Z M2 7 13 25 8 11Z M30 7 19 25 24 11Z',
+   'M10 10 16 1 14 12 16 30Z M2 7 7 15 8 11Z M24 11 30 7 25 15Z'],
+  moon:[frost,
+   'M22 2C7 5 10 25 29 20A14 14 0 1 1 22 2 M23 4 30 11 23 19 17 11Z',
+   'M23 4 30 11 23 19Z M6 12Q9 25 29 20Q15 36 6 20Z',
+   'M17 11 23 4 21 11 23 19Z M3 19Q1 2 22 2Q5 3 3 19'],
+  switch:[jade,
+   'M2 13Q7 2 20 4V1L29 8 20 13V9Q8 7 2 13 M30 19Q25 30 12 28V31L3 24 12 19V23Q24 25 30 19',
+   'M20 6V9Q8 7 2 13Q7 5 20 6 M12 26V23Q24 25 30 19Q25 27 12 26',
+   'M16 10 21 16 16 22 11 16Z'],
+  file:['#e5b77c',
+   'M2 6H12L15 9H29V15H8L5 26H2Z M9 16H32L28 28H5Z',
+   'M5 9H11L14 12H26V14H7L5 21Z M10 23H18V25H10Z',
+   'M6 11H24V14H6Z M11 19H21V21H11Z'],
+  reset:[jade,
+   'M2 4 6 8A13 13 0 1 1 4 22L8 20A9 9 0 1 0 9 11L13 15H2Z',
+   'M2 4 13 15H2Z',
+   'M12 17 22 11V23Z M6 8A13 13 0 0 1 26 7Q15 1 7 9Z']
+ };
+ const crystals=['quartz','burst','moon'], names=['Trắng','Tím','Xanh'];
+ const mounts=new WeakMap();
+ function mount(b,key){
+  if(mounts.has(b))return mounts.get(b);
+  const art=document.createElement('i');
+  art.className='v59-icon';
+  art.setAttribute('aria-hidden','true');
+  b.appendChild(art);
+  b.classList.add('v59');
+  b.setAttribute('aria-keyshortcuts',key);
+  const slot={b,art,name:b.querySelector('span'),label:b.querySelector('small')};
+  mounts.set(b,slot);
+  return slot;
+ }
+ function icon(slot,id){
+  if(slot.id===id)return;
+  slot.id=id;
+  const [color,face,shade,gleam]=signs[id];
+  slot.b.style.setProperty('--v59-ink',color);
+  slot.art.innerHTML='<svg viewBox="0 0 32 32" focusable="false">'+
+    '<path fill="'+color+'" d="'+face+'"/><path fill="#100919" opacity=".46" d="'+shade+
+    '"/><path fill="#fff7df" d="'+gleam+'"/></svg>';
+ }
+ const fmt=n=>String(Math.ceil(n*10)/10).replace('.',',')+' s';
+ function skill(i,hero,practice,samples){
+  const b=document.getElementById('q4skill'+i), slot=mount(b,i?'V':'R');
+  const spec=N.skillSpec(i), remaining=Q.cool[i], cost=practice?0:spec.cost;
+  const duration=practice?(G.Q59Tap.cooldowns?.(active)?.[i]??spec.cd):spec.cd;
+  const missing=Math.max(0,Math.ceil(cost-hero.energy));
+  const empty=active===1 && !samples;
+  const state=remaining>0?'cool':missing?'low':empty?'empty':cost||duration?'ready':'swap';
+  const meter=state==='cool'?1-remaining/(duration||1):state==='low'?hero.energy/cost:1;
+  const progress=Math.max(0,Math.min(100,Math.floor(meter*100)));
+  const sign=active===0?(i?'claw':'rush'):active===1?(i?'film':'summon'):(i?'switch':crystals[Q.crystal]);
+  if(slot.progress!==progress){
+   b.style.setProperty('--v59-fill',progress+'%');
+   slot.progress=progress;
+  }
+  let line;
+  if(state==='cool')line='Hồi '+fmt(remaining);
+  else if(state==='low')line='Thiếu '+missing+' EN';
+  else if(state==='empty')line=i?'0 hồ sơ':'Quét trước';
+  else if(state==='swap')line=active===1?(1+Q.selected%samples)+' / '+samples:'Sang '+names[(Q.crystal+1)%3];
+  else line=practice?'Tập · '+fmt(duration):cost+' EN · '+fmt(duration);
+  if(slot.id===sign&&slot.state===state&&slot.last===line&&slot.title===spec.name)return;
+  icon(slot,sign);
+  if(slot.title!==spec.name){
+   slot.name.textContent=spec.name;
+   b.title=spec.name+' · '+spec.desc;
+   slot.title=spec.name;
+  }
+  if(slot.last!==line){
+   slot.label.textContent=line;
+   slot.last=line;
+  }
+  if(slot.state!==state){
+   b.disabled=state==='cool'||state==='low';
+   b.dataset.verb=state;
+   slot.state=state;
+  }
+  b.setAttribute('aria-description',spec.name+'. '+line+'. '+spec.desc);
+ }
+ function refresh(){
+  if(mode!=='play'||!party[active])return true;
+  const practice=!!G.Q59Tap?.active, count=active===1?N.scans().length:0;
+  skill(0,party[active],practice,count);
+  skill(1,party[active],practice,count);
+  const third=document.getElementById(practice?'tap59reset':'q4dossierBtn');
+  if(third)icon(mount(third,'B'),practice?'reset':'file');
+  return true;
+ }
+ G.Q59Verbs={refresh};
+ refresh();
+})();

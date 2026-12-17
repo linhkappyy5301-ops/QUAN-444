@@ -152,12 +152,18 @@ const oldMob=mob25;
 mob25=function(e,t){
  if(!e.qAI)return oldMob(e,t);
  const v=V[e.qKind],z=e.qAI==='jammer'?31+Math.sin(t*4+e.phase)*6:e.qState==='leap'?14+Math.sin(e.qTime*8)*7:0,q=pr(e.x,e.y,z);
- const height=e.qAI==='tank'?70:e.qAI==='pounce'?59:e.qAI==='sniper'?67:60;
+ const size=globalThis.Q59Size,height=size?.height(e)??(e.qAI==='tank'?70:e.qAI==='pounce'?59:e.qAI==='sniper'?67:60);
  const squash=e.qState==='crouch'?.72:e.qState==='leap'?.9:1;
- shadow3(e.x,e.y,e.qAI==='tank'?32:22);
+ shadow3(e.x,e.y,height*(e.qAI==='tank'?.42:.36));
  if(e.qState==='guard'){light(q[0],q[1]-25,47,'#ead3a34f');ctx.strokeStyle='#e1c998';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1]-14,32,39,0,0,Math.PI*2);ctx.stroke()}
- ctx.save();if(e.hit>0)ctx.filter='brightness(1.6)';sprite(loaded(v.art)?v.art:'crawler',q[0],q[1]+Math.sin(t*6+e.phase),height*squash,-e.dir,1,e.qState==='crouch'?1.2:1);ctx.restore();
- if(e.frozen)light(q[0],q[1]-28,30,'#bfe9ff80');
+ ctx.save();if(e.hit>0)ctx.filter='brightness(1.6)';sprite(loaded(v.art)?v.art:'crawler',q[0],q[1]+Math.sin(t*6+e.phase),height*squash,-e.dir,size?.alpha(e,q,height)??1,e.qState==='crouch'?1.2:1);ctx.restore();
+ if(e.frozen)light(q[0],q[1]-height*.48,height*.53,'#bfe9ff80');
+ if(size){
+  size.bar(e,q,height);
+  if(e.marked>0)label(e.x,e.y,z+size.z(height,31),'⌖','#a7f6dc',12);
+  if(e.qState!=='crouch'&&(dist(e,player)<245||e.marked>0))label(e.x,e.y,z+size.z(height),v.name,v.tone,10);
+  return;
+ }
  if(e.marked>0)label(e.x,e.y,z+height+23,'⌖','#a7f6dc',12);
  ctx.fillStyle='#251e25';ctx.fillRect(q[0]-24,q[1]-height-9,48,5);
  ctx.fillStyle='#d07f75';ctx.fillRect(q[0]-24,q[1]-height-9,48*clamp(e.hp/e.max,0,1),4);
@@ -173,7 +179,7 @@ draw=function(t){
  if((e.qState==='aim'||e.qState==='crouch')&&target)dangerLine(e,target,col);
  if(e.qState==='cast'&&target)ellipseAt(target.x,target.y,78,col,col+'1f');
  if(e.qState==='slam')ellipseAt(e.x,e.y,103,col,col+'23');
- if(e.qState==='crouch')label(e.x,e.y,90,'VỒ!',col,11);
+ if(e.qState==='crouch'){const size=globalThis.Q59Size;label(e.x,e.y,size?.z(size.height(e))??90,'VỒ!',col,11)}
  }
  for(const f of F.fields){if(!inView(f.x,f.y,110))continue;ellipseAt(f.x,f.y,78,'#a998d4','#8d72b52a');ellipseAt(f.x,f.y,30+((t*33)%43),'#c3b0e36a');label(f.x,f.y,12,'NHIỄU EN','#c1aed7',10)}
  if(F.snare>0)label(player.x,player.y,91,'BỊ VỒ · K','#e0a18b',11);

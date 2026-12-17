@@ -1,3 +1,13 @@
+# QUẬN 444 · Alpha 5.9 · Xuân Về
+
+Bản thử trên PR #10. Xem [hướng dẫn chơi và bàn giao 5.9](docs/ALPHA-5.9-XUAN-VE.md). Chọn nhân vật rồi bấm **P** để thử chiêu. Bấm **?** để xem phím. Người dẫn đi một mình, phím **1** và **2** gọi hỗ trợ.
+
+# QUẬN 444 · Alpha 5.8 · Nhiễu sóng
+
+Bản thử trên nhánh PR #10. Đọc [hướng dẫn 5.8](docs/ALPHA-5.8-NHIEU-SONG.md) và [skin Phương Linh 5.7.2](docs/ALPHA-5.7.2-LINH-SKINS.md) trước khi sửa. Giữ Phố Khối 2.5D, Xuân Về và các bản lưu. Nhiễu sóng là đề xuất nhiệm vụ riêng cho game.
+
+## Ghi chú các bản trước
+
 # QUẬN 444 — Alpha 5.1 "ÂM BẢN + ĐĨA 444" (bản chính thức trên `main`, 16/12/2026)
 
 Chơi: GitHub Pages `https://linhkappyy5301-ops.github.io/QUAN-444/` (mở `dist/`), hoặc chạy máy nhà: `python3 -m http.server 8000 --directory dist`.

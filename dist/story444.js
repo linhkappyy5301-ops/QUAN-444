@@ -66,17 +66,13 @@ const TAPES=[
 {id:0,code:'BĂNG 0',name:'04:44',cam:'CAM 01 · ĐẦU HẺM 444',bg:'hem',ts:0,need:()=>false,
  unlock:'Mỗi hợp đồng hoàn thành có thể gửi về một cuộn băng mới.',
  lines:[
- L('sys','Cuộn băng này nằm trong hộc tủ của Ban Điều Phối Quận 444. Nhãn dán ghi: ĐỪNG XEM.'),
- L('sys','Quận 444 không có trên bản đồ Sài Gòn. Nhưng nếu lạc vào hẻm Tôn Đản đúng 4 giờ 44 sáng, bạn sẽ thấy nó.'),
- L('duy','Lại 4 giờ 44. Đồng hồ cả hẻm đứng đúng phút này ba đêm liền rồi.'),
- L('dung','Đứng thì kệ nó đứng. Tao chụp lại hết. Có hình mới có thật.'),
- L('linh','Mấy ông nhớ nè: dị thể ra thì đánh, rớt tinh thể thì nhặt, nhặt xong nộp cho Ban. Không giữ trong người.'),
- L('duy','Ban trả xu sòng phẳng. Làm đủ hợp đồng là tao thuê lại được cái tiệm cho ba.'),
- L('ban','Ban Điều Phối Quận 444 xin chào đội thám hiểm. Đêm nay có {dị thể|người} ở đầu hẻm.',{fx:'static'}),
- L('ban','Nhặt tất cả tinh thể. *Đừng nhìn kỹ.*'),
- L('dung','Khoan. Nó vừa nói gì? "Đừng nhìn kỹ"?'),
- L('linh','Loa rè đó. Đi thôi, trễ rồi.'),
- L('sys','Nếu bạn đang xem cuộn băng này, nghĩa là bạn vẫn còn nhớ.')
+ L('sys','Tôn Đản. Trời vừa đổ mưa. Khứa Dũng kê máy lên yên xe, lùi ba bước cho đủ mặt cả đội.'),
+ L('duy','Thử tiếng nha. Một, hai… Dũng, bữa nào nhạc tao lên đài, nhớ quay lại giùm tao.'),
+ L('dung','Ông nói lại câu đó đi. Tui bấm lộn qua chụp hình rồi.'),
+ L('linh','Khoan. Anh Duy nghe cái loa bên kia đường kìa.'),
+ L('sys','“Một, hai… Dũng, bữa nào nhạc tao lên đài…”',{fx:'static'}),
+ L('duy','…Tao còn chưa hát mà.'),
+ L('linh','Tín Radio vừa gửi hợp đồng. Nhiễu sóng. Tiền công đủ thuê phòng thu một buổi đó anh.')
 ]},
 {id:1,code:'BĂNG 1',name:'ẢNH LỖI',cam:'CAM 07 · TIỆM RỬA ẢNH',bg:'dark',ts:7,need:n=>n>=1,
  unlock:'Tinh thể giờ thì thầm ký ức khi bạn nhặt.',end(){S.flags.anh=1},
@@ -367,7 +363,7 @@ function decorateBoard(){try{const d=$('dialog');if(!d)return;
  const tag=d.querySelector('.dialogtag');if(tag&&flag('ban'))tag.innerHTML='<span class="a5g" data-b="BAN GIẢI TỎA · QUẬN 444"><span>BAN ĐIỀU PHỐI · QUẬN 444</span></span>';
  if(flag('vang'))d.querySelectorAll('.ldRewards span:first-child').forEach(s=>{s.innerHTML=s.innerHTML.replace(/ XU\b/,' <span class="a5g" data-b="VÀNG MÃ"><span>XU</span></span>')});
 }catch(e){}}
-function banMsg(c){if(!c)return '';
+function banMsg(c){if(!c||c.dem)return '';
  if(S.endings.includes('den'))return 'Lệnh này không qua Ban nữa. Người trong quận tự nhờ nhau.';
  if(S.endings.includes('trang'))return 'Quận 444 đã được giải tỏa. Lệnh này… không có người gửi.';
  if(c.a5==='tut')return 'Chào mừng đội thám hiểm mới. Ban Điều Phối trả xu cho mỗi hợp đồng hoàn thành.';
@@ -412,7 +408,6 @@ function give(k){k=Math.min(k,LD.crystals||0,Math.max(0,S.lost-S.returned));if(k
 function decorateMenu(){try{
  const p=$('menuProfile');if(p&&flag('dem')&&!/TÊN$/.test(p.textContent))p.textContent+=' · '+fmt(pop())+' TÊN';
  const tag=document.querySelector('.ldMenuHero p');if(tag)tag.textContent=S.endings.includes('den')?'Một quận không có trên bản đồ. Nhưng có trong trí nhớ.':S.endings.includes('trang')?'Một quận đã bị xóa khỏi bản đồ Sài Gòn.':'Một quận không có trên bản đồ Sài Gòn.';
- const f=document.querySelector('.ldTitleFooter>div');if(f)f.innerHTML='<span>ALPHA 5.5</span> <b>PHỐ KHỐI · CHUYỆN KỲ DỊ</b>';
 }catch(e){}}
 const _menu=ldBuildMenu;ldBuildMenu=function(){_menu.apply(this,arguments);decorateMenu()};
 decorateMenu();
@@ -423,11 +418,12 @@ function memToast(){if(!G.memEl){G.memEl=document.createElement('div');G.memEl.i
  let html;if(flag('ten')){const m=pick(MEMS);html='<i>…'+ESC(m[1])+'…</i><small>— ký ức của '+ESC(m[0].charAt(0).toLowerCase()+m[0].slice(1))+'</small>'}else html='<i>…'+ESC(pick(FRAG))+'…</i>';
  G.memEl.innerHTML=html;G.memEl.classList.remove('on');void G.memEl.offsetWidth;G.memEl.classList.add('on');clearTimeout(G.memT);G.memT=setTimeout(()=>G.memEl&&G.memEl.classList.remove('on'),3600)}
 if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(()=>{
+ if(ldContract?.dem){G.radioIn=0;G.wall=[];return}
  if(ldContract!==G.lastC){G.lastC=ldContract;G.radioIn=flag('dem')?4.5:0;G.found=0}
  G.wall=[];if(flag('ten')){const R=Q4.R;for(let k=0;k<3;k++)for(let j=0;j<30;j++){const x=R.x0+50+Math.random()*Math.max(10,R.x1-R.x0-100),y=R.y0+50+Math.random()*Math.max(10,R.y1-R.y0-100);let ok=true;try{ok=clearAt(x,y,26)}catch(e){}if(ok){G.wall.push({x,y,n:pick(NAMES),r:(Math.random()-.5)*.4,x2:Math.random()<.5});break}}}
 });
 const _upd=update;
-update=function(dt){_upd.apply(this,arguments);if(mode!=='play')return;
+update=function(dt){_upd.apply(this,arguments);if(mode!=='play'||ldContract?.dem)return;
  if(G.radioIn>0&&(G.radioIn-=dt)<=0){try{ldSpeak('TẦN SỐ 444','Điểm danh 04:44 · Quận 444 còn '+fmt(pop())+' tên.',-1,true)}catch(e){}}
  if(typeof found==='number'){if(found>G.found&&flag('anh')&&Math.random()<.6)memToast();G.found=found}};
 const _hit=hitEnemy;

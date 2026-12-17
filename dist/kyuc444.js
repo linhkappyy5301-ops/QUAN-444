@@ -44,8 +44,33 @@ globalThis.q4Scale=function(){const done=LD?.completed||0;return (done===0?.8:1+
 
 // ---------- Bảng chọn ----------
 function build(){if(K.el)return K.el;const el=document.createElement('div');el.id='a5perk';el.className='hidden';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');($('viewport')||document.body).appendChild(el);K.el=el;return el}
+// Context for the existing rolls, without altering odds, power or saved progression.
+const pairings=[
+ ['nhipdoi','maunong','Thêm cơ hội chí mạng khi đánh nhanh'],
+ ['aomua','dasat','Giữ máu sau khi tăng giới hạn'],
+ ['satnung','denpin','Dồn sát thương vào đòn mở đầu'],
+ ['aomua','no','Bù phần máu tối đa bị mất'],
+ ['deplao','giosong','Đổi vị trí nhanh hơn giữa hai lần lướt'],
+ ['radio','nhipdoi','Hồi năng lượng để giữ nhịp đánh'],
+ ['nhipdoi','trangkhuyet','Tăng số lần có thể đóng băng'],
+ ['nhipdoi','moisang','Sớm đến đòn thứ ba hồi máu'],
+ ['phimam','kimthu','Đánh vào nhóm dị thể tụ gần nhau']
+];
+function perkHint(p,stack){
+ const match=pairings.find(pair=>pair[0]===p.id&&K.picks[pair[1]]||pair[1]===p.id&&K.picks[pair[0]]);
+ if(match){
+  const other=PERKS.find(x=>x.id===(match[0]===p.id?match[1]:match[0]));
+  return 'HỢP VỚI '+other.name+' · '+match[2];
+ }
+ if(p.tier==='do')return 'ĐÁNH ĐỔI · Có tác dụng phụ';
+ if(stack)return 'ĐANG CÓ · Tăng lên bậc '+(stack+1);
+ if(p.only!=null)return 'RIÊNG CHO '+chars[p.only].name;
+ if(P()?.hp<P()?.maxhp*.4&&['comsuon','aomua'].includes(p.id))return 'HỒI PHỤC · Máu đang thấp';
+ return p.tier==='hiem'?'KÝ ỨC HIẾM':'KÝ ỨC THƯỜNG';
+}
+
 function cardHTML(p,i){const own=revealed()?p.who:'???',st=K.picks[p.id]||0;
- return '<button class="a5card t-'+p.tier+'" id="a5pick'+i+'" aria-label="Chọn ký ức '+ESC(p.name)+'"><span class="a5key">'+(i+1)+'</span><span class="a5ic">'+p.ic+'</span><b>'+ESC(p.name)+(st?' <small>×'+(st+1)+'</small>':'')+'</b><span class="a5desc">'+ESC(p.desc)+'</span><i class="a5mem">“'+ESC(p.mem)+'”</i><small class="a5who">— ký ức của '+ESC(own)+'</small></button>'}
+ return '<button class="a5card t-'+p.tier+'" id="a5pick'+i+'" aria-label="Chọn ký ức '+ESC(p.name)+'"><span class="a5key">'+(i+1)+'</span><span class="a5ic">'+p.ic+'</span><b>'+ESC(p.name)+(st?' <small>×'+(st+1)+'</small>':'')+'</b><span class="a5desc">'+ESC(p.desc)+'</span><span class="hint57">'+ESC(perkHint(p,st))+'</span><i class="a5mem">“'+ESC(p.mem)+'”</i><small class="a5who">— ký ức của '+ESC(own)+'</small></button>'}
 function offer(after){if(K.pending)return;const list=roll();if(!list.length){if(after)after();return}
  K.pending=true;K.offer=list;K.after=after||null;const el=build();clearKeys();mode='perk';
  const first=!Object.keys(K.picks).length;

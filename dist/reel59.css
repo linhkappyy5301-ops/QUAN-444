@@ -1,0 +1,149 @@
+/* Nhiễu sóng · camera slates live inside the original, non-interactive ải banner. */
+#app #viewport #q4Banner.r59entry {
+ width:min(76%,720px);padding:0;top:29%;opacity:0;
+ background:none;transform:translate(-50%,-50%);pointer-events:none;
+}
+#app #viewport #q4Banner.r59entry.r59on {opacity:1;animation:r59open 2.85s both}
+#app #viewport:has(#a5perk:not(.hidden)) #q4Banner.r59entry {visibility:hidden;animation-play-state:paused}
+.r59slate,.r59shot {position:relative;overflow:hidden;isolation:isolate;background:#080c0e}
+.r59slate {
+ padding:clamp(7px,1.4vh,15px) 0;
+ clip-path:polygon(3% 0,100% 0,98% 14%,100% 14%,95% 100%,0 100%,1% 84%,0 84%);
+ border-block:1px solid var(--ink59);
+}
+.r59still {position:absolute;z-index:-2;inset:0;background:var(--art59) 50% 49%/cover no-repeat}
+.r59slate .r59still {animation:r59track 3.1s ease-out both}
+.r59slate::before,.r59shot::before {
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#100b1230,#0a0a11de 35%,#0a0a11de 65%,#120c1830),
+ repeating-linear-gradient(#04060630 0 1px,transparent 1px 3px);
+}
+#app #viewport #q4Banner.r59entry small {
+ font:700 clamp(12px,1.05vw,15px)/1.32 var(--face);color:var(--ink59);letter-spacing:.14em;
+}
+#app #viewport #q4Banner.r59entry b {
+ margin:0;font:400 clamp(21px,3.3vw,40px)/1.41 var(--punk);text-wrap:balance;
+}
+.r59bars {width:100%;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink59)}
+.r59bars::before,.r59bars::after {content:"";width:12%;border-bottom:1px solid;opacity:.64}
+.r59bars svg {width:76px;height:16px;display:block}
+@keyframes r59track {from{transform:scale(1.15) translateX(-4%)}to{transform:scale(1.04) translateX(2%)}}
+@keyframes r59open {
+ 0%{clip-path:inset(48% 0);opacity:0}
+ 10%,78%{clip-path:inset(0);opacity:1}
+ 100%{opacity:0;clip-path:inset(49% 0)}
+}
+@media(orientation:portrait) {
+ #app #viewport #q4Banner.r59entry {width:94%;top:30%}
+ #app #viewport #q4Banner.r59entry b {font-size:clamp(18px,5.4vw,30px)}
+}
+@media(max-height:610px) {
+ #app #viewport #q4Banner.r59entry {top:32%;width:min(92%,490px)}
+ .r59bars {display:none}
+ .r59slate {padding:4px 0}
+ #app #viewport #q4Banner.r59entry b {font-size:20px}
+}
+@media(max-height:460px){
+ #app #viewport #q4Banner.r59entry{display:none}
+}
+
+/* Keep the street beneath the frame rather than replacing it with the menu background. */
+#app #overlay:has(>#dialog.ldModal>.r59scene) {background:linear-gradient(155deg,#02040769,#060708c2)!important}
+#app #overlay #dialog.ldModal:has(>.r59scene):not(.hidden) {
+ width:min(760px,96vw)!important;padding:clamp(13px,2.4vw,24px)!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+}
+#app #overlay #dialog.ldModal:has(>.r59scene)>:not(button),
+#app #overlay #dialog.ldModal:has(>.r59scene)>button:last-child:nth-of-type(odd){grid-column:1/-1}
+#app #overlay #dialog.ldModal:has(>.r59scene) h2#panelTitle57 {
+ margin:0!important;line-height:1.3!important;font-size:calc(clamp(21px,3.3vw,34px) * var(--size))!important;
+}
+#app #overlay #dialog.ldModal:has(>.r59scene)>button[id] {
+ margin:0!important;min-width:0!important;padding:7px 6px!important;
+ min-height:44px!important;font-size:calc(clamp(14px,1.55vw,17px) * var(--size))!important;
+}
+.r59shot {
+ height:clamp(144px,29dvh,244px);border:1px solid #947454;
+ box-shadow:0 1px 0 #d0a06650,0 -2px 0 #070808;
+}
+.r59shot::before {background:
+ linear-gradient(90deg,#03070cc2 0%,#04070d84 24%,#0c060920 59%,#07070aa8 95%),
+ repeating-linear-gradient(#04060620 0 1px,transparent 1px 3px)}
+.r59shot::after {
+ content:"";position:absolute;inset:7px;pointer-events:none;
+ background:linear-gradient(var(--ink59),var(--ink59)) 0 0/17px 2px,
+ linear-gradient(var(--ink59),var(--ink59)) 0 0/2px 17px,
+ linear-gradient(var(--ink59),var(--ink59)) 100% 100%/17px 2px,
+ linear-gradient(var(--ink59),var(--ink59)) 100% 100%/2px 17px;
+ background-repeat:no-repeat;
+}
+.r59speaker {
+ position:absolute;right:6%;top:4%;height:146%;max-width:46%;object-fit:contain;
+ object-position:50% 0;filter:drop-shadow(5px 3px 3px #0a090bc9);image-rendering:pixelated;
+}
+.r59rec {
+ position:absolute;top:12px;left:13px;font:700 13px/1.35 var(--face);
+ color:#fff1d8;letter-spacing:.13em;padding:3px 7px;background:#0a0c10df;
+}
+.r59rec::before {content:"";display:inline-block;margin-right:7px;width:8px;height:8px;background:#ff5a43;border-radius:50%}
+#app #overlay #dialog .r59shot svg.r59object {
+ position:absolute;left:5%;bottom:2%;height:78%!important;width:38%!important;
+ filter:drop-shadow(4px 5px 3px #080b10bc);
+}
+.r59object .r59ping {fill:none;stroke:#fff3ba;stroke-width:4;opacity:.3}
+.r59play .r59ping {animation:r59ping .49s ease-out}
+.r59play .r59spoon {transform-origin:154px 18px;animation:r59tap .165s ease-out 3}
+.r59play .r59tool {transform-origin:158px 18px;animation:r59tap .232s ease-out 2}
+.r59play .r59bell {transform-origin:90px 80px;animation:r59bell .075s ease-in-out 6}
+@keyframes r59ping {0%,50%{opacity:1}100%{opacity:.3}}
+@keyframes r59tap {0%,100%{transform:rotate(-1deg)}38%{transform:rotate(10deg)}}
+@keyframes r59bell {0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}75%{transform:rotate(7deg)}}
+#app #overlay #dialog.ldModal:has(>.r59scene) p {
+ margin:7px 0!important;line-height:1.27!important;font-size:calc(clamp(16px,1.55vw,19px) * var(--size))!important;
+}
+.r59listen,.r59tracks {display:grid;gap:10px;align-items:center;grid-template-columns:minmax(106px,23%) 1fr}
+.r59listen {
+ border-block:1px solid #705641;background:#070d10af;padding:8px;
+}
+.r59listen q {color:var(--ink59);font:600 calc(clamp(15px,1.5vw,18px) * var(--size))/1.25 var(--face);quotes:"“" "”"}
+#app #overlay #dialog .r59scene button[data-track59] {
+ display:flex!important;flex-direction:column;align-items:center;gap:3px;position:relative;
+ justify-content:center;box-shadow:inset 0 0 6px #010405!important;
+ background:#101d22!important;color:var(--ink59)!important;border:1px solid #8f7758!important;
+ padding:4px!important;min-height:52px!important;width:100%!important;min-width:0!important;
+ font:700 calc(clamp(13px,1.34vw,16px) * var(--size))/1.21 var(--face)!important;
+ text-transform:none!important;text-shadow:none!important;letter-spacing:0!important;margin:0!important;
+}
+#app #overlay #dialog .r59scene button[data-track59]:is(:enabled:hover,.r59hot) {
+ border-color:var(--ink59)!important;background:#203234!important;
+}
+#app #overlay #dialog button[data-track59] svg.r59wave {display:block;width:90%!important;height:20px!important}
+.r59hot::after {content:"";position:absolute;left:5%;top:50%;height:45%;border-right:2px solid white;animation:r59head .6s linear both}
+@keyframes r59head {from{left:5%}to{left:95%}}
+.r59deck .r59shot {height:clamp(90px,19dvh,192px)}
+.r59deck .r59shot::before {background:linear-gradient(#0a0b1324,transparent 72%,#030a1191)}
+.r59tracks {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:6px}
+@media(max-width:590px) {
+ #app #overlay #dialog.ldModal:has(>.r59scene):not(.hidden) {width:100%!important;gap:5px}
+ .r59shot {height:clamp(125px,25dvh,218px)}
+ .r59speaker {right:3%;height:125%}
+ .r59listen {padding:7px 5px;gap:7px;grid-template-columns:minmax(88px,31%) 1fr}
+ .r59deck .r59shot {height:clamp(84px,18dvh,152px)}
+ #app #overlay #dialog.ldModal:has(>.r59scene)>button[id]{grid-column:1/-1}
+}
+@media(max-height:640px) {
+ .r59shot {height:122px}
+ .r59deck .r59shot {height:82px}
+ #app #overlay #dialog.ldModal:has(>.r59scene) p {margin:4px 0!important;font-size:calc(15px * var(--size))!important}
+}
+@media(max-height:480px) and (orientation:landscape) {
+ #app #overlay #dialog.ldModal:has(>.r59scene):not(.hidden) {padding:9px 16px!important;gap:4px}
+ #app #overlay #dialog.ldModal:has(>.r59scene) .dialogtag {display:none!important}
+ #app #overlay #dialog.ldModal:has(>.r59scene) h2#panelTitle57 {font-size:20px!important}
+ .r59shot {height:86px}
+ .r59deck .r59shot {height:56px}
+ .r59listen {padding:2px 6px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .r59scene *,.r59scene *::after,#app #viewport #q4Banner.r59entry,#q4Banner.r59entry * {animation:none!important}
+}

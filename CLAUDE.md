@@ -1,4 +1,22 @@
+# QUẬN 444 · Alpha 5.9 · Xuân Về
+
+Bản thử trên PR #10. Xem [hướng dẫn chơi và bàn giao 5.9](docs/ALPHA-5.9-XUAN-VE.md). Chọn nhân vật rồi bấm **P** để thử chiêu. Bấm **?** để xem phím. Người dẫn đi một mình, phím **1** và **2** gọi hỗ trợ.
+
+# QUẬN 444 · Alpha 5.8 · Nhiễu sóng
+
+Bản thử trên nhánh PR #10. Đọc [hướng dẫn 5.8](docs/ALPHA-5.8-NHIEU-SONG.md) và [skin Phương Linh 5.7.2](docs/ALPHA-5.7.2-LINH-SKINS.md) trước khi sửa. Giữ Phố Khối 2.5D, Xuân Về và các bản lưu. Nhiễu sóng là đề xuất nhiệm vụ riêng cho game.
+
+## Ghi chú các bản trước
+
 # QUẬN 444 — ALPHA 4.0: HẺM MÁY | Handoff for Claude Code and other coding agents
+
+## Cập nhật 5.7.1
+Tủ skin của Duy tại Trụ sở. Đọc [ALPHA-5.7.1-SKINS.md](docs/ALPHA-5.7.1-SKINS.md) trước khi chỉnh ảnh. Giữ hệ thống cặp trang phục và động lực biến hình gốc.
+
+
+## Current checkpoint · Alpha 5.7
+
+Read [Xuân Về 5.7](docs/ALPHA-5.7-XUAN-VE.md) before using older notes. The menu slideshow was retired by Duy. Preserve Phố Khối, the Xuân Về room and game progress. The production reference is Duy’s private QUAN_444_AI_HANDOFF_PACK.zip, sections 00 through 04. Consult it for continuity when available. Keep game proposals separate from approved world facts and leave open questions unresolved. Use the approved art for each form. Keep Khứa Dũng at approximately 1.60 m, Phương Linh at 1.65 m and Duy at 1.72 m. Use ice blue for Linh and earthy ochre for Dũng. Never commit the private handoff.
 
 ## Priority
 Continue the EXISTING original game in this repository. Do not rebuild from scratch, substitute placeholder UI, change approved character designs or silently remove existing gameplay. Read this file, README.md, dist/index.html, dist/game.js, dist/living.js, dist/contracts25.js, dist/district25.js and relevant CSS/assets first. The historical Alpha 3.0 specification is in docs/ALPHA-3.0-historical-spec.md; **Alpha 4.0 decisions below supersede all conflicting older instructions.** Preserve unchanged requirements. User is Duy, artist QUÁI! lêDUY, owner of the fictional universe. Respond naturally in Vietnamese if asked.
@@ -20,7 +38,7 @@ This is a standalone static browser game in native HTML/CSS/JS and Canvas 2D, wi
 
 ## Character continuity (approved core direction)
 - Lê Duy (1.72m, tallest): human form glasses, dark hair, olive tactical jacket, dark hoodie, burnt orange scarf, cargo pants, boots. Monster: organic black-gray spiked wolf-like head with green visor plates NOT eyes; red actual eye glint, anglerfish-like forward-curved lure correctly attached to forehead, teeth, orange scarf, segmented gunmetal armor with red accents, left shoulder machine/tubes, cargo/boots. Starts HUMAN, becomes monster only after combat hits and full evolution charge. Keep lure anchored/directional and silhouette consistent. Blood/iron, close melee.
-- Lâm Chí Dũng (Khứa Dũng, ~1.67m): photographer, glasses, camera and gear. Evolved Thợ Săn Khung Hình: cybernetic salvaged tech, camera optics, exposed circuit boards, mechanical headset, cables and sensors; maintain human identity. Can repeatedly jump in, flash camera and stack short buff to attack power, speed and evolution; limited to 3 stacks. Ranged camera attacks as MAIN.
+- Khứa Dũng (Anh Dũng, ~1.60m): photographer, glasses, camera and gear. Evolved Thợ Săn Khung Hình: cybernetic salvaged tech, camera optics, exposed circuit boards, mechanical headset, cables and sensors; maintain human identity. Can repeatedly jump in, flash camera and stack short buff to attack power, speed and evolution; limited to 3 stacks. Ranged camera attacks as MAIN.
 - Phương Linh (1.65m): dark hair and glasses, archer. Evolved Tiên Nữ F: lunar/moonstone pastel BLUE/white crystals, airy fairy aesthetic, bow. Signature support **Thạch Anh Trắng**: crystalline white protective shield and immobilization. Ranged crystal arrows as MAIN.
 - Preserve friendship personalities: Duy ambitious/adventurous/discovery; Linh planner/stability/safety; Dũng humorous/friendly/documentary. All three play shared missions; no major canon shifts without approval. Stats, NPC names, new lore and card rules need user approval. Reference art is directional, not authority over established latest user decisions.
 
@@ -72,3 +90,6 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - `dist/khoi444.js` (loaded LAST, after saigon444): buildings as 3D blocks (`q4House`), per-place density table `DENS` (dense hẻm/chợ/Hẻm Khói, medium sân chung cư/kho, sparse bãi xe/kênh/bến, none B3; proposal). Adds solid `kind:'house'` blocks along the back wall (reachability checked), richer backdrop rows, and redraws the 8 large ChatGPT pack buildings as 3D blocks (`b.sgId`); small pack props stay images. `?khoi=anh` = old flat images.
 - Menu right panel = "CHUYỆN KỲ DỊ QUẬN 444" slides (alpha53.js `STORIES`, 8 DRAFT stories) + full-menu background `#mnBg`. ChatGPT images go in `assets/menu/chuyen/` via `assets/menu/chuyen.json` (by id). Missing-image list: docs/ALPHA-5.5-PHO-KHOI.md.
 - Script order ends … alpha53 → saigon444-data → saigon444 → khoi444. Tests: 10 suites incl. tests/khoi444.cjs.
+
+## Alpha 5.7.2
+- Phương Linh: bốn skin Người → Elf (Băng, Hỏa, Hoàng, Lôi) theo tạo hình được duyệt, không lấy khung giao diện ảnh tham chiếu. Tất cả chỉ là skin, không đổi luật hệ tinh thể. `Q444Skins.setLinh`, `Q444_LINH_SKIN_DATA`, `actorLinh` trong hệ thống skin hiện tại. Xem docs/ALPHA-5.7.2-LINH-SKINS.md.
