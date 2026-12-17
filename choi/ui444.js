@@ -193,7 +193,7 @@ function u4Bind(){
  // movement pad: floating joystick + tap-to-move
  let pad=u4$('u4pad');
  pad.addEventListener('pointerdown',e=>{if(mode!=='play'||e.button>0)return;e.preventDefault();if(U4.expanded){u4Expand(false);return}let s=U4.stick;
-  if(s.id!==null)return;let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
+  if(s.id!==null){if(s.id!==e.pointerId)s.moved=true;return}let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
   s.id=e.pointerId;s.ox=e.clientX;s.oy=e.clientY;s.t0=Date.now();s.moved=false;s.zone=inZone;s.home=inZone&&u4OnStickHome(e.clientX,e.clientY,r);s.x=s.y=s.mag=0;try{pad.setPointerCapture(e.pointerId)}catch(_){}
   if(inZone){u4Cancel();U4.step=null;let st=u4$('u4stick');st.style.setProperty('--r',u4StickR()+'px');st.classList.remove('idle');st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';st.classList.add('on')}});
  pad.addEventListener('pointermove',e=>{let s=U4.stick;if(s.id!==e.pointerId)return;let R=u4StickR(),dx=(e.clientX-s.ox)/R,dy=(e.clientY-s.oy)/R,m=Math.hypot(dx,dy);if(Math.hypot(e.clientX-s.ox,e.clientY-s.oy)>10)s.moved=true;if(!s.zone)return;
@@ -361,7 +361,7 @@ function u4Fit(){let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=fals
 pr=function(x,y,z=0){let dx=x-ixCam,dy=y-iyCam;return [VW*.5+(IX*dx+IY*dy)*IZOOM,VH*U4V.ay+(-IY*dx+IX*dy)*ID*IZOOM-z*IZ*IZOOM]};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('resize',u4Mode);window.addEventListener('orientationchange',u4Mode)}
 try{u4Mode();u4Build();u4Fit()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}
-if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('load',()=>{try{u4Mode()}catch(e){}});if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener('resize',()=>{try{u4Mode()}catch(e){}})}
+if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('load',()=>{try{u4Mode()}catch(e){}});if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener('resize',()=>{try{if((window.visualViewport.scale||1)<=1.01)u4Mode()}catch(e){}})}
 
 /* v2 · mưa cho cảnh "anh em Quận 444 đi khám phá" ở menu (chỉ chạy khi menu đang hiện) */
 function u4SceneRain(){

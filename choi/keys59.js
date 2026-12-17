@@ -35,7 +35,7 @@
    b.setAttribute('aria-pressed',String(j===n));b.setAttribute('aria-label',items[j][0]);
   });
   help.querySelector('section').innerHTML=items[n].slice(1).map(([key,label])=>'<p><kbd>'+key+'</kbd><span>'+label+'</span></p>').join('')+
-   (n===2?'<small>Đánh theo hướng trống để tránh dân thường.</small>':n===3?'<small>Hoàn thành mục tiêu rồi trở về cổng thoát.</small>':'');
+   (n===2?'<small>Tránh đánh trúng dân. Khi có người bị cắn, đánh xác sống để cứu họ.</small>':n===3?'<small>Săn sao băng trong 30 giây để nhận thêm xu. Hết giờ vẫn có thể về cổng.</small>':'');
  }
  function open(){
   if(help.open){help.close();return}

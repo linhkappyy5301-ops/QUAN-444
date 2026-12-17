@@ -144,7 +144,7 @@
      card.querySelector('.height').textContent=c.role;
      const lv=Number(LD.upgrades[i])||0;
      const desc=card.querySelector('p');card.title=desc.textContent;
-     desc.textContent=['Cận chiến · Quá tải','Máy ảnh · Triệu hồi','Cung · Kết tinh'][i];
+     desc.textContent=['Hóa quái · −12 HP','Máy ảnh · 6 tấm','Cung mạnh · Ít máu'][i];
      card.querySelector('.heroHP').textContent=(c.hp+7*lv)+' HP　'+(c.atk+2*lv)+' ATK　'+c.speed+' SPD';
      card.insertAdjacentHTML('afterbegin','<span class="num57">0'+(i+1)+'</span><span class="check57">'+ink('check')+'</span>');
      card.addEventListener('click',selectFeedback);

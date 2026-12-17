@@ -8,7 +8,7 @@ const practice=()=>!!G.Q59Tap?.active;
 const img=new Map();
 function art(src){if(!img.has(src)){const i=new Image();i.src=src;img.set(src,i)}return img.get(src)}
 
-Q4.onEnter.push((s,i)=>{
+function enterResidents(s,i){
  cancelAttack();L.npcs=[];L.room++;if(i===0)L.penalty=0;
  if(!practice()&&!s.boss&&!s.z&&actorList.length){
   const existing=buildings.filter(b=>b.kind==='sgnpc'&&b.sgActor?.role!=='explorer'&&b.record==null);
@@ -22,9 +22,11 @@ Q4.onEnter.push((s,i)=>{
   }
  }
  if(ldAccepted&&!practice())Q4.fade=0;
-});
+}
+Q4.onEnter.push(enterResidents);
 function tickNPC(dt){
  for(const b of L.npcs){const n=b.lw;n.contact=Math.max(0,n.contact-dt);n.panic=Math.max(0,n.panic-dt);
+  if(n.gripped64){n.moving=false;continue}
   const threat=enemies.find(e=>!e.dead&&dist(b,e)<125)|| (boss&&!boss.dead&&dist(b,boss)<175?boss:null);
   if(threat)n.panic=2.8;
   const oldX=b.x,oldY=b.y;
@@ -37,7 +39,7 @@ function tickNPC(dt){
 function contact(b,own){const n=b.lw;if(n.contact>0)return;n.contact=1.3;n.panic=4;
  if(own){let cap=Math.max(0,Math.min(15,Math.floor((ldContract?.coins||0)*.15)));let cost=Math.min(3,cap-L.penalty);if(cost>0){L.penalty+=cost;ldEventBonus-=cost}toast('CẨN THẬN DÂN THƯỜNG'+(cost>0?' · −'+cost+' XU':''))}
 }
-function projectile(q){if(q.z>85)return false;const b=L.npcs.find(n=>dist(n,q)<15);if(!b)return false;contact(b,!q.enemy);q.life=0;return true}
+function projectile(q){if(q.z>85)return false;const b=L.npcs.find(n=>!n.lw.gripped64&&dist(n,q)<15);if(!b)return false;contact(b,!q.enemy);q.life=0;return true}
 // The pose, contact, hold and return share one clock. Do not restart the pose on collision.
 const a0=attack,J=G.Q4J.state;
 let buffer=null,swing=null;
@@ -93,11 +95,12 @@ function tickAttack(dt){
  if(s!==L.pending){if(s.age>=s.end/24||!player.attack)swing=null;return}
  if(s.age+1e-6<s.start/24)return;
  if(atkCD>0||party[active].energy<5){cancelAttack();return}
- const v=aim(active),b=active===0&&player.z<=55&&L.npcs.find(n=>inSwing(n,v));
+ const v=aim(active),b=active===0&&player.z<=55&&L.npcs.find(n=>!n.lw.gripped64&&inSwing(n,v));
  L.pending=null;
  player.q60Step=s.step;
  try{a0()}finally{delete player.q60Step}
  if(atkCD<=0){cancelAttack();return}
+ G.Q64Risks?.shot(s.i);
  if(b)contact(b,true);
  s.face=player.face;
  // Startup is part of the cooldown. Keep at least a few recovery frames at high haste.
@@ -137,5 +140,5 @@ drawBuilding=function(b,t){if(!b.lw)return db.apply(this,arguments);
   label(b.x,b.y,(h+10)/(IZ*IZOOM),(dist(b,player)<78?(typeof U4!=='undefined'&&U4.touch?'NÓI · ':'E · '):'')+a.name,'#f0d69d',11);
  else if(dist(b,player)<70)label(b.x,b.y,(h+10)/(IZ*IZOOM),n.role==='vendor'?'ĐANG BUÔN BÁN':'NGƯỜI DÂN','#efcf9b',9)
 };
-G.Q444LivingWorld={state:L,projectile,cancelAttack,attackPose};
+G.Q444LivingWorld={state:L,enterResidents,projectile,cancelAttack,attackPose};
 })();
