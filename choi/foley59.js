@@ -3,7 +3,7 @@
 (()=>{
  'use strict';
  const G=globalThis,voices=new Set(),last=new Map(),MAX=28;
- const gap={step:.105,land:.14,dash:.12,attack:.065,hit:.061,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5};
+ const gap={paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.061,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5};
  let audio=null,noise=null,serial=0;
  const limit=(v,a,b)=>Math.max(a,Math.min(b,v));
  function stop(){
@@ -150,6 +150,22 @@
   const crystal=limit((o.crystal??G.Q444Next?.state?.crystal??0)|0,0,2);
   const glass=[1036,697,854][crystal];
   switch(event){
+   // Palm on a stack of papers, followed by the clipped corners bouncing.
+   case 'paper':
+    thud(0,.14,192);tone(.008,247,109,.128,.049);
+    air(0,1030,415,.127,.21,.004,.67);air(.02,4800,1200,.136,.106);
+    air(.081,1700,3640,.087,.072);tone(.088,965,841,.065,.012);
+    break;
+   case 'fan':
+    for(const at of [0,.085,.17]){
+     air(at,1350,3670,.142,.067,.03);air(at+.043,3100,810,.12,.059);
+     tone(at+.057,344,145,.066,.021);
+    }
+    break;
+   case 'leaf':
+    air(0,3600,600,.159,.085,.011);
+    air(.046,900,4800,.128,.06,.027);
+    break;
    case 'step':case 'land':{
     const landing=event==='land',force=landing?1.65:limit((o.speed||150)/190,.39,1.14);
     const floor=o.material??['wet','metal','wood'][area];

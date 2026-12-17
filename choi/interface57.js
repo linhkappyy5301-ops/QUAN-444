@@ -173,11 +173,7 @@
    const leader=panel.querySelector('.ldSquad b');
    if(leader)leader.textContent=leader.textContent.replace('MAIN:','DẪN ĐỘI ·');
    if(by('ldSwap'))by('ldSwap').textContent='ĐỔI ĐỘI';
-   grid.querySelectorAll('.ldContract').forEach((card,i)=>{
-     const c=ldOffers[i];
-     const art=c.a5==='tut'?'menu/chuyen/game-hemkhoi':(['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem');
-     card.style.setProperty('--photo','url("assets/'+art+'.webp")');
-   });
+   // Photos are assigned once per offer in hopdong444, including on return.
  }
  // Only observe replacement of a native panel, never the animation loop or child HUD values.
  let rendered=null;

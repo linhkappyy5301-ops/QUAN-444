@@ -1,0 +1,271 @@
+/* Ba hồ sơ · ca 04:44. Only the main deal uses the desk layout.
+   Lựa chọn retains all the side missions and the profile panel. */
+#app #overlay:has(#dialog.ldBoard:not(.hidden,.aux60)) {
+ background:linear-gradient(180deg,#080b0bc9,#15100bea),url(assets/hem/ton-dan.webp) center / cover!important;
+}
+#app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60) {
+ --edge71:clamp(18px,2.4vw,34px);
+ --gap71:clamp(15px,2.5vh,30px);
+ --h71:clamp(144px,25dvh,270px);
+ --photo71:clamp(104px,17dvh,184px);
+ width:min(1090px,95vw)!important;isolation:isolate;
+ padding:0!important;overflow-x:hidden!important;border-radius:3px!important;border:1px solid #ae7c50!important;border-image:none!important;
+ background:var(--grain444),repeating-linear-gradient(178deg,#26170e20 0 1px,transparent 2px 5px),
+  radial-gradient(ellipse at 35% 12%,#78503470,transparent 60%),linear-gradient(110deg,#382416,#211813 64%,#1b1613)!important;
+ box-shadow:0 18px 80px 15px #000b,inset 0 0 0 4px #0a090930,inset 0 0 26px #0009!important;
+}
+#app #overlay #dialog.ldBoard:not(.aux60)>.dialogtag,
+#app #overlay #dialog.ldBoard.ldModal:not(.aux60)>.hdFilters.contractFilters,
+#app #overlay #dialog.ldBoard.aux60>.bay71 {display:none!important}
+#app #overlay #dialog.ldBoard.aux60>.hdFilters{display:flex!important;float:none!important;flex-wrap:wrap!important;width:100%!important;gap:4px!important;margin-top:17px!important}
+#app #overlay #dialog.ldBoard:not(.aux60)>h2#panelTitle57,
+#app #overlay #dialog.ldBoard:not(.aux60)>h2 {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important}
+#dialog .bay71 {
+ box-sizing:border-box;position:relative;display:flex;align-items:center;
+ min-height:var(--h71);padding:18px var(--edge71);
+ background:linear-gradient(95deg,#090e10ed,#07101495 29%,transparent 47%,transparent 67%,#081215a3),
+ linear-gradient(0deg,#160f0b81,transparent 22%),url(assets/ban71/bay.webp) 44% center /cover no-repeat,#172420;
+ border-bottom:1px solid #edb96f88;box-shadow:0 5px 13px #0f08084a;
+}
+#dialog .say71 {display:grid;gap:9px;width:39%;text-align:left;text-shadow:0 2px 5px #000,0 1px 1px #000;}
+#dialog .say71 b {font:700 calc(16px * var(--size))/1.2 var(--face);letter-spacing:.11em;display:flex;align-items:center;color:#ffca83}
+#dialog .say71 b i {width:25px;margin:0 10px;height:1px;background:#ffca83bb}
+#dialog .say71 span{color:#fff2d8;font:600 calc(clamp(21px,2.2vw,29px) * var(--size))/1.19 var(--face);text-wrap:balance}
+#app #overlay #dialog.ldBoard:not(.aux60) #boardMore60{
+ top:16px;right:var(--edge71);border:1px solid #d9c29a94;background:#0c1517d1;box-shadow:0 1px 3px #0006;
+ color:#ffedd5;letter-spacing:.02em;min-height:42px;margin:0
+}
+#app #overlay #dialog.ldBoard:not(.aux60) #boardMore60:hover{color:#91f2dc;border-color:#91f2dc}
+#app #overlay #dialog.ldBoard:not(.aux60) .cap60 {
+ position:absolute;z-index:3;top:65px;right:var(--edge71);margin:0!important;
+ font-size:calc(16px * var(--size));color:#f5dec2;text-shadow:0 2px 4px black,0 1px 2px black;
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid{
+ display:grid!important;position:relative;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(12px,1.9vw,24px)!important;
+ margin:calc(var(--gap71) + 15px) var(--edge71) var(--gap71)!important;
+}
+#app #overlay #dialog.ldBoard .ldContractGrid button.mission60{
+ --tilt71:-.8deg;
+ --stock71:var(--grain444),linear-gradient(106deg,#b88549 -7%,#f5d9a4 7%,#e8c38a 71%,#d8a669);
+ display:flex!important;flex-direction:column!important;min-height:0!important;
+ box-sizing:border-box;padding:9px!important;position:relative;overflow:visible!important;
+ border-radius:0 4px 3px 3px!important;border:1px solid #d6a15e!important;
+ box-shadow:inset 0 0 0 1px #fce4bb79,inset 0 -2px #432b135c,0 2px #8d562e,0 5px #4c2c18,0 10px 14px #07040485!important;
+ background:var(--stock71)!important;text-shadow:none!important;
+ rotate:var(--tilt71);transition:translate .18s,rotate .18s,filter .2s;
+ -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+#dialog .ldContractGrid button.mission60:nth-child(2){--tilt71:.45deg!important}
+#dialog .ldContractGrid button.mission60:nth-child(3){--tilt71:1.2deg!important}
+#app #overlay #dialog.ldBoard .ldContractGrid button.mission60:focus-visible {
+ outline:3px solid var(--hp-lit)!important;outline-offset:4px;z-index:3
+}
+@media(hover:hover){
+ #app #overlay #dialog.ldBoard .ldContractGrid button.mission60:hover{
+  rotate:0deg;translate:0 -5px;filter:brightness(1.06);z-index:3
+ }
+}
+#app #overlay #dialog.ldBoard .ldContractGrid button.mission60:active{translate:0 3px;transition-duration:55ms}
+#dialog .mission60 .tab71{
+ position:absolute;top:-18px;left:-1px;height:21px;padding:3px 29px 3px 14px;letter-spacing:.1em;
+ background:var(--grain444),linear-gradient(95deg,#d6a065,#efcf97);color:#58331f;
+ font:700 12px/1.25 var(--face);clip-path:polygon(0 0,87% 0,100% 100%,0 100%);border-radius:3px 0 0
+}
+#dialog .mission60 .clip71{
+ position:absolute;z-index:2;top:-5px;right:9%;width:13px;height:39px;border-radius:8px;
+ border:2px solid #cccbc0;box-shadow:inset 1px 1px 1px #21170f,1px 2px 2px #171410;rotate:12deg;
+}
+#dialog .mission60 .clip71::before{content:"";position:absolute;inset:1px 2px 4px -2px;border:1px solid #c4beb5;border-radius:4px;box-shadow:1px 1px 1px #141112}
+#app #overlay #dialog.ldBoard .mission60 .shot60 {
+ position:relative;flex:none;flex-direction:row!important;align-items:flex-end!important;justify-content:flex-start!important;
+ width:100%!important;height:var(--photo71)!important;min-height:0!important;
+ background:linear-gradient(0deg,#08090cf0,transparent 52%),var(--photo) center/cover,#102323!important;
+ border:2px solid #fff2cd!important;padding:10px;box-shadow:0 1px 3px #45221166
+}
+#dialog.ldBoard .mission60 .place60 {font:700 calc(16px * var(--size))/1.16 var(--face);letter-spacing:.045em;color:#fff7e8}
+#app #overlay #dialog.ldBoard .mission60 .badge60{
+ position:absolute;left:8px;top:7px;width:35px;height:38px;filter:drop-shadow(0 2px 1px #171313);
+}
+#app #overlay #dialog.ldBoard .mission60 .info60{
+ padding:10px 5px 1px;display:flex;flex-direction:column;gap:7px;text-align:left;text-shadow:none;
+}
+#app #overlay #dialog.ldBoard .mission60 .name60 {
+ color:#2c1b12;font:400 calc(clamp(19px,2vw,24px) * var(--size))/1.21 var(--hp-label);text-shadow:none
+}
+#app #overlay #dialog.ldBoard .mission60 .mini70{gap:6px 12px}
+#app #overlay #dialog.ldBoard .mission60 .by60 {color:#673c20;font-weight:700;border-color:#76452687}
+#dialog.ldBoard .mission60 .tasks60{gap:10px}
+#dialog.ldBoard .mission60 .task60{gap:4px;color:#271711}
+#dialog.ldBoard .mission60 .task60 svg{stroke:#00545b;stroke-width:2.1}
+#dialog.ldBoard .mission60 .task60 svg[stroke="#d7b3ff"]{stroke:#543274}
+#dialog.ldBoard .mission60 .task60 svg[stroke="#ff9978"]{stroke:#982919}
+#dialog.ldBoard .mission60 .task60 svg[stroke="#ffd475"]{stroke:#67320d}
+#app #overlay #dialog.ldBoard .mission60 .info60 .ldRewards{
+ display:flex!important;width:100%;border:0!important;border-top:1px dashed #62331380!important;
+ background:transparent!important;border-radius:0!important;margin:0!important;padding:5px 0 0!important;
+}
+#app #overlay #dialog.ldBoard .mission60 .info60 .ldRewards>span {
+ display:inline-flex!important;align-items:center;color:#74251a!important;text-shadow:none!important;
+ padding:0!important;background:none!important;border:0!important;
+ font-size:calc(17px * var(--size))!important;font-weight:700!important;
+}
+#dialog .open60 i{font:700 24px/.8 var(--face)}
+#app #overlay #dialog.ldBoard .ldContractGrid .mission60 :is(.a5ribbon,.b4ribbon){
+ display:block!important;top:-6px!important;left:auto!important;right:17%!important;
+ max-width:72%!important;z-index:2;background:#711e15!important;color:#ffe9ba!important;
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .risk68 {
+ display:flex;justify-content:center;flex-direction:row-reverse;align-items:center;
+ gap:clamp(14px,3vw,32px);margin:0 var(--edge71) var(--gap71);padding:0;
+ box-shadow:none;background:transparent
+}
+#app #overlay #dialog.ldBoard .risk68 button#harder68 {
+ border:1px solid #ffab6e!important;max-width:none;flex:1 1 auto;width:auto;
+ min-height:clamp(59px,8dvh,85px);padding:9px 24px!important;
+ background:var(--grain444),linear-gradient(110deg,#7c1d0b,#b73319 31%,#aa2216 76%,#721d11)!important;
+ box-shadow:inset 0 0 0 3px #4d1008,inset 0 0 0 4px #ffaa654f,0 4px #400e07,0 7px 10px #0006!important;
+ color:#fff1d0!important;font:400 calc(clamp(20px,2.25vw,30px) * var(--size))/1.21 var(--hp-label)!important;
+ transition:filter .15s,translate .15s;
+}
+#app #overlay #dialog.ldBoard .risk68 #harder68::before {display:none}
+#dialog.ldBoard #harder68 svg {width:1em;height:1em;flex:none;color:#ffc97a}
+#app #overlay #dialog.ldBoard .risk68 #harder68:enabled:is(:hover,:focus-visible){filter:brightness(1.16);outline:2px solid #ffe9b4;outline-offset:2px}
+#app #overlay #dialog.ldBoard .risk68 #harder68:active:enabled {translate:0 2px}
+#app #overlay #dialog.ldBoard .risk68 button#harder68:disabled {
+ background:var(--hp-iron)!important;color:#d4c5a7!important;border-color:#ac8356!important;box-shadow:var(--hp-press)!important
+}
+#app #overlay #dialog.ldBoard .risk68 #stake68{display:grid;gap:3px;flex:0 0 31%;text-align:left;font-size:calc(16px * var(--size));color:#ffebce}
+#dialog #stake68 b{letter-spacing:.06em;color:#96ebd4}
+#dialog .risk68:not([data-tier="0"]) #stake68 b{color:#ffc581}
+#app #overlay #dialog .file60 p.clue71 {color:#f4c581!important;border-left:2px solid #cc7540;padding-left:10px}
+
+/* Narrow phones get three stacked files, without hiding the consequences. */
+@media(max-width:700px) and (orientation:portrait),(max-width:559px){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60) {
+  --gap71:clamp(13px,2.2dvh,23px);--edge71:clamp(12px,3.5vw,20px);
+  --h71:clamp(118px,24dvh,238px);--photo71:clamp(79px,12.8dvh,134px);
+ }
+ #dialog .bay71{padding:13px var(--edge71);align-items:flex-end;
+  background-position:0 0,0 0,45.5% center;background-image:linear-gradient(90deg,#100e0de0,#100d0da8 35%,transparent 65%),linear-gradient(0deg,#0d0909be,transparent 52%),url(assets/ban71/bay.webp)}
+ #dialog .say71{width:56%;gap:5px;margin-top:28px}
+ #dialog .say71 b{font-size:calc(14px * var(--size))}
+ #dialog .say71 span{font-size:calc(clamp(16px,4.8vw,22px) * var(--size))}
+ #app #overlay #dialog.ldBoard.ldModal:not(.aux60) .cap60 {font-size:14px;left:var(--edge71);right:auto;top:16px}
+ #app #overlay #dialog.ldBoard:not(.aux60) #boardMore60 {top:6px;right:6px;min-height:36px;font-size:14px;padding:5px 8px}
+ #app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid{grid-template-columns:1fr!important;gap:clamp(10px,1.7vh,17px)!important;margin-top:var(--gap71)!important}
+ #app #overlay #dialog.ldBoard .ldContractGrid button.mission60{
+  display:grid!important;grid-template-columns:33% minmax(0,1fr)!important;padding:5px!important;
+  border-radius:2px!important;rotate:calc(var(--tilt71)*.45)
+ }
+ #app #overlay #dialog.ldBoard .mission60 .shot60{height:100%!important;min-height:var(--photo71)!important;padding:4px;text-align:left;align-items:flex-end!important}
+ #app #overlay #dialog.ldBoard .mission60 .place60{font-size:calc(13px * var(--size));letter-spacing:0}
+ #app #overlay #dialog.ldBoard .mission60 .badge60{top:4px;left:4px;width:26px;height:29px;font-size:18px!important}
+ #app #overlay #dialog.ldBoard .mission60 .info60{gap:6px;justify-content:center;padding:3px 4px 1px 10px}
+ #app #overlay #dialog.ldBoard .mission60 .name60{font-size:calc(clamp(16px,4.6vw,22px) * var(--size))}
+ #app #overlay #dialog.ldBoard .mission60 .mini70{gap:4px 7px;margin-top:2px}
+ #dialog.ldBoard .mission60 .tasks60{gap:7px}
+ #dialog.ldBoard .mission60 .task60{gap:2px}
+ #app #overlay #dialog.ldBoard .mission60 .task60 svg{width:16px!important;height:16px!important}
+ #app #overlay #dialog.ldBoard .mission60 .info60 .ldRewards>span{font-size:calc(15px * var(--size))!important}
+ #dialog .mission60 .tab71{display:none}
+ #dialog .deal71>.mission60:first-child{--dx71:6%}
+ #dialog .deal71>.mission60:nth-child(3){--dx71:-6%}
+ #dialog .mission60 .clip71{left:24%;width:11px;height:28px;top:-3px}
+ #app #overlay #dialog.ldBoard:not(.aux60) .risk68 {flex-direction:column-reverse;gap:8px}
+ #app #overlay #dialog.ldBoard .risk68 #stake68{display:flex;gap:4px 9px;justify-content:center;align-items:center;font-size:calc(14px * var(--size))}
+ #dialog #stake68 b{letter-spacing:.02em;white-space:nowrap}
+ #app #overlay #dialog.ldBoard .risk68 button#harder68{min-height:56px;width:100%;font-size:calc(clamp(17px,4.9vw,22px) * var(--size))!important;padding:9px 12px!important;gap:6px}
+ #app #overlay #dialog.ldBoard .ldContractGrid .mission60 :is(.a5ribbon,.b4ribbon){top:42%!important;right:auto!important;left:0!important;font-size:10px!important;padding:2px 3px!important}
+}
+@media(min-width:560px) and (max-height:550px){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){
+  --h71:25dvh;--photo71:20dvh;--edge71:clamp(12px,2vw,24px);--gap71:11px;
+  max-height:98dvh!important
+ }
+ #dialog .bay71{padding-block:7px;background-position:0 0,0 0,center center}
+ #dialog .say71{gap:4px;width:40%}
+ #dialog .say71 b{font-size:calc(13px * var(--size))}
+ #dialog .say71 span{font-size:calc(17px * var(--size))}
+ #app #overlay #dialog.ldBoard.ldModal:not(.aux60) .cap60{top:calc(var(--h71) - 25px);right:var(--edge71);bottom:auto;margin:0!important;font-size:14px}
+ #app #overlay #dialog.ldBoard:not(.aux60) #boardMore60 {min-height:38px;top:7px}
+ #app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid{gap:12px!important;margin-top:20px!important}
+ #app #overlay #dialog.ldBoard .ldContractGrid button.mission60{padding:5px!important;rotate:calc(var(--tilt71)*.5)}
+ #app #overlay #dialog.ldBoard .mission60 .shot60{padding:4px 6px}
+ #app #overlay #dialog.ldBoard .mission60 .place60{font-size:calc(13px * var(--size));letter-spacing:.01em}
+ #app #overlay #dialog.ldBoard .mission60 .badge60{top:4px;left:4px;width:24px;height:26px;font-size:17px!important}
+ #app #overlay #dialog.ldBoard .mission60 .info60{gap:3px;padding:5px 1px 0}
+ #app #overlay #dialog.ldBoard .mission60 .name60{font-size:calc(16px * var(--size))}
+ #app #overlay #dialog.ldBoard .mission60 .mini70{gap:4px 7px}
+ #dialog.ldBoard .mission60 .tasks60{gap:8px}
+ #dialog.ldBoard .mission60 .task60{gap:2px;font-size:14px}
+ #app #overlay #dialog.ldBoard .mission60 .task60 svg{width:15px!important;height:15px!important}
+ #app #overlay #dialog.ldBoard .mission60 .info60 .ldRewards{padding-top:2px!important}
+ #app #overlay #dialog.ldBoard .mission60 .info60 .ldRewards>span{font-size:calc(14px * var(--size))!important}
+ #dialog .open60 i{font-size:17px}
+ #dialog .mission60 .tab71{top:-12px;font-size:10px;padding:0 20px 0 8px;height:14px}
+ #dialog .mission60 .clip71{width:10px;height:24px;top:-3px}
+ #app #overlay #dialog.ldBoard .risk68 #stake68{font-size:calc(14px * var(--size));flex-basis:35%;gap:0}
+ #app #overlay #dialog.ldBoard .risk68 button#harder68{min-height:48px;padding:6px 10px!important;font-size:calc(18px * var(--size))!important}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){--h71:21dvh;--gap71:11px;--photo71:11.7dvh;max-height:97dvh!important}
+ #dialog .say71 span{font-size:calc(16px * var(--size))}
+ #dialog .say71{width:59%;margin-top:26px}
+ #app #overlay #dialog.ldBoard .mission60 .info60{gap:2px}
+ #dialog .bay71{padding-block:9px;background-position:0 0,0 0,43% center}
+ #app #overlay #dialog.ldBoard .mission60 .mini70{margin-top:0}
+ #app #overlay #dialog.ldBoard .mission60 .name60{font-size:calc(15px * var(--size))}
+ #app #overlay #dialog.ldBoard .risk68 button#harder68{min-height:48px}
+}
+@media(max-height:345px) and (min-width:560px){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){--h71:23dvh;--photo71:17dvh;--gap71:8px;--edge71:12px}
+ #dialog .say71 span{font-size:calc(15px * var(--size))}
+ #app #overlay #dialog.ldBoard .mission60 .name60{font-size:calc(14px * var(--size))}
+ #app #overlay #dialog.ldBoard .risk68 button#harder68{font-size:calc(16px * var(--size))!important;min-height:43px;}
+ #app #overlay #dialog.ldBoard .risk68 #stake68{font-size:calc(13px * var(--size))}
+}
+@media(prefers-reduced-motion:reduce){
+ #app #overlay #dialog.ldBoard .ldContractGrid button.mission60,#app #overlay #dialog.ldBoard .risk68 button#harder68{transition:none!important}
+}
+/* The full deal lasts 1.52 s. Dismissal removes just this layer. */
+#app #overlay #dialog.ldBoard #skip71{
+ position:absolute;inset:0;z-index:12;display:block;width:100%;height:100%;
+ color:#ffefd5;background:linear-gradient(#080b0c96,#080908,#0a0909ad),url(assets/hem/ton-dan.webp) center/cover!important;border:0!important;padding:0!important;margin:0!important;cursor:pointer;
+ text-shadow:1px 2px 5px #000;isolation:isolate;overflow:hidden;
+ animation:delivery71 1.52s linear both;
+}
+#skip71 .eyes71,#skip71 .impact71{
+ position:absolute;left:0;height:51%;width:100%;background:#151211 url(assets/ban71/look.webp) 53% 50%/cover no-repeat;
+}
+#skip71 .eyes71{top:0;animation:glance71 1.45s ease-out both}
+#skip71 .impact71{
+ bottom:0;background-image:url(assets/ban71/slam.webp);background-position:51% center;
+ clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);animation:deskImpact71 .44s .5s cubic-bezier(.15,.72,.34,1) both
+}
+#skip71 .where71,#skip71 .skipLabel71{position:absolute;top:13px;left:var(--edge71);padding:6px 9px;color:#ffe3b2;font:700 16px var(--face);letter-spacing:.08em;background:#000b}
+#dialog.ldBoard:has(>#skip71) .ldContractGrid{opacity:0}
+#skip71 .skipLabel71{left:auto;right:var(--edge71);letter-spacing:.03em}
+@media(orientation:portrait){
+ #skip71 .eyes71,#skip71 .impact71{height:30%}
+ #skip71 .eyes71{top:20%;background-position:54.5% center}
+ #skip71 .impact71{bottom:20%;background-position:54% center}
+}
+@keyframes delivery71{0%,84%{opacity:1}100%{opacity:0}}
+@keyframes glance71{from{scale:1.16;translate:0 46%}32%{scale:1.05;translate:0 45%}45%{scale:1;translate:0 -1%}to{scale:1.04;translate:0}}
+@keyframes deskImpact71{0%{opacity:0;translate:0 -11%;scale:1.18}16%{opacity:1;translate:0 2%;scale:1.03}31%{translate:0 -1%}100%{scale:1;translate:0}}
+@keyframes file71{
+ 0%{opacity:0;translate:var(--dx71,0) -26px;scale:.93}
+ 25%{opacity:1}
+ 80%{translate:0 2px;scale:1}
+ to{opacity:1;translate:0 0}
+}
+#dialog .deal71>.mission60:first-child{--dx71:30%}
+#dialog .deal71>.mission60:nth-child(3){--dx71:-30%}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #app #overlay #dialog.ldBoard .deal71 button.mission60 {animation:file71 .34s cubic-bezier(.22,.67,.34,1) backwards!important}
+ body:not(.ui57-still) #app #overlay #dialog.ldBoard .deal71 button.mission60:nth-child(2){animation-delay:85ms!important}
+ body:not(.ui57-still) #app #overlay #dialog.ldBoard .deal71 button.mission60:nth-child(3){animation-delay:170ms!important}
+}
+body.ui57-still #dialog .mission60,body.ui57-still #dialog #harder68 {transition:none!important}
+
