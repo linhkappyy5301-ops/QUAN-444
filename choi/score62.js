@@ -1,4 +1,4 @@
-// QUẬN 444 · 7.8.3 · Sixteen bars per passage.
+// QUẬN 444 · 7.8.7 · Sixteen bars per passage.
 (()=>{
  'use strict';
  const G=globalThis, qm=G.Q4Music;
@@ -39,7 +39,7 @@
   return rotation[(Math.max(0,run)+(zone||0))%rotation.length]+'-a';
  }
  // Keep one musical timeline when looking at the case file, pausing or talking.
- const modal=new Set(['case77','entry69','pause','perk','demTalk','demEnd','demReceipt','encounter5','archive5','rival','shop','dying','archive','help','dialog']);
+ const modal=new Set(['route786','case77','entry69','pause','perk','demTalk','demEnd','demReceipt','encounter5','archive5','rival','shop','dying','archive','help','dialog']);
  const modeNow=()=>typeof mode==='string'?mode:'';
  const hold=()=>modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
  const lastVoice={};
@@ -50,14 +50,16 @@
   if(['duel5','duelEnd5'].includes(modeNow()))scene='duel';
   const initial=select({scene,hub:h?.active?h.position.zone:null,zone:typeof Q4==='undefined'?0:Q4.zone});
   const k=song(initial);
-  if(!current||song(current)!==k||k==='tet')return initial;
+  if(k==='tet')return initial;
+  // Each arrival opens with a full instrumental phrase, even on named maps.
+  if(!current||song(current)!==k)return k+'-bed';
   // Leave a few bars for street sounds between vocal passages.
   const bars=live?(live.c.currentTime-live.at)/live.bar:(Date.now()-M.mediaSince)*songs[k][1]/240000;
   if(useVoice(current)){
    lastVoice[k]=current;
    return bars>=13.1?k+'-bed':current;
   }
-  if(bars<3)return current;
+  if(bars<5.15)return current;
   return k+(k!=='cui'&&lastVoice[k]===k+'-a'?'-b':'-a');
  }
  const cache=new Map(),loading=new Map(),missed=new Map(),voices=new Set();
@@ -135,7 +137,7 @@
   const aligned=old&&!cross&&!old.id.endsWith("-b")&&!id.endsWith("-b");
   const count=old?Math.ceil((now+.03-old.at)/old.bar):0;
   const at=old?old.at+count*old.bar:now+.03;
-  const fade=old?(cross?Math.max(3.4,2*old.bar):old.bar*2):1.65;
+  const fade=old?(cross?Math.max(3.4,2*old.bar):old.bar*(useVoice(id)?3:2)):1.65;
   const node=c.createBufferSource(),out=c.createGain();
   node.buffer=buf;node.loop=true;node.connect(out);
   // Smooth the attack of a different tempo as if it were coming round a corner.

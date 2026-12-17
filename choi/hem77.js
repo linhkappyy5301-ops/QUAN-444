@@ -110,7 +110,7 @@ Q4.onEnter.push((s,i)=>{
   if(save.next!==null){save.next=null;ldSave();updateLabel()}
  }
  if(!playing()||!valid(route[i]))return;
- room={i:route[i],s,used:false,pos:null,call:run.gift!==null};
+ room={i:route[i],s,used:false,labelReady:false,call:run.gift!==null};
  for(const k of ['b','n','m'])load(k+room.i)
 });
 const settle=ldComplete;
@@ -241,7 +241,7 @@ box.onclick=e=>{
   if(page!=='solve')return;
   page='ok';const fresh=!done.has(idx);bonus=record(idx);
   if(live&&room&&!room.used){
-   room.used=true;room.pos=null;visit.hidden=true;
+   room.used=true;visit.hidden=true;
    if(fresh)run.found++
   }
   updateLabel();sound(bonus?988:659,.12,'sine',.04)
@@ -258,27 +258,16 @@ function sync(){
  // The title bar owns its own visibility. Only the invitation is outside the game canvas.
  const hidden=!(mode==='play'&&playing()&&room&&room.s===Q4.spec&&Q4.clear&&!room.used&&!U4.expanded);
  if(visit.hidden!==hidden)visit.hidden=hidden;
- if(!hidden&&!room.pos){
+ if(!hidden&&!room.labelReady){
   visit.textContent=(U4.touch?'':'Y · ')+rows[room.i][0]+' ›';
   visit.setAttribute('aria-label','Khám phá '+rows[room.i][0]);
-  room.pos=freeNear(EXIT.x-109,EXIT.y-94)
+  room.labelReady=true
  }
  if(room?.call&&mode==='play'&&playing()&&Q4.fade<=0){
   room.call=false;const g=gifts[run.gift];if(g)float(g[0].toUpperCase(),g[2])
  }
 }
 const tick=update;update=function(){if(box.open)return;const result=tick.apply(this,arguments);sync();return result};
-G.h77queue=add=>{
- if(visit.hidden||!room?.pos)return;
- const {x,y}=room.pos,i=room.i;
- for(const [k,off,h] of [['b'+i,0,116],['n'+i,-46,52],['m'+i,46,49]]){
-  const im=artCache.get(k);if(!im?.naturalWidth)continue;
-  add(x,y+(off?18:0),()=>{
-   let [u,v]=pr(x,y+(off?18:0)),height=h*IZOOM,w=height*im.naturalWidth/im.naturalHeight;
-   ctx.save();ctx.globalAlpha=off?.99:dist(player,room.pos)<70?.52:.96;ctx.drawImage(im,u+off*IZOOM-w/2,v-height,w,height);ctx.restore()
-  })
- }
-};
 const observer=new MutationObserver(sync);
 for(const el of [$('titleScreen'),$('overlay'),$('dialog')])observer.observe(el,{attributes:true,attributeFilter:['class']});
 sync();

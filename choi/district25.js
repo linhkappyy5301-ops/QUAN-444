@@ -91,7 +91,7 @@ function basicTarget75(i){
  const range=i!==0?500:player.ground?(over>0?184:154):(over>0?110:86);
  return targets(player,range).find(e=>!e.hide);
 }
-function attack(){if(mode!=='play'||atkCD>0)return;let c=party[active],p=player;if(c.energy<5)return;let buff=1+buffs.length*.19;c.energy-=5;atkCD=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(over>0?.25:0))*(ldHas('haste')?.75:1);p.attack=.56;let n=c.atk*buff*(over>0?1.8:1),range=active===0?(over>0?110:86):500;let list=targets(p,range),t=list[0],dx=p.dx,dy=p.dy;if(t){let d=dist(p,t)||1;dx=(t.x-p.x)/d;dy=(t.y-p.y)/d;p.face=IX*dx+IY*dy<0?-1:1}
+function attack(){if(mode!=='play'||atkCD>0)return;let c=party[active],p=player;if(c.energy<5)return;let buff=1+buffs.length*.19;c.energy-=5;atkCD=Math.max(.58,c.cd*1.32)*(active===0?.72:.76)/(1+buffs.length*.17+(over>0?.25:0))*(ldHas('haste')?.75:1);p.attack=.56;let n=c.atk*buff*(over>0?1.8:1),range=active===0?(over>0?110:86):500;let list=targets(p,range),t=list[0],dx=p.dx,dy=p.dy;if(t){let d=dist(p,t)||1;dx=(t.x-p.x)/d;dy=(t.y-p.y)/d;p.face=IX*dx+IY*dy<0?-1:1}
  if(active>=3)return globalThis.Q72Duo.fire(active,n);
  if(active===0){ring(p.x+dx*28,p.y+dy*28,over>0?'#c4ff64':'#ffb25d',over>0?87:60,.25);for(let e of list)if(e===boss)hitBoss(n);else hitEnemy(e,n);sound(240,.13,'sawtooth',.045)}
  else{let a=Math.atan2(dy,dx),angles=over>0&&active===2?[-.14,0,.14]:[0];for(let off of angles){let speed=active===1?360:460;projectiles.push({x:p.x+dx*17,y:p.y+dy*17,z:p.z+31,vx:Math.cos(a+off)*speed,vy:Math.sin(a+off)*speed,life:1.25,color:over&&active===2?'#e4f7ff':c.color,enemy:false,dmg:n*(angles.length>1?.68:1),evo:over>0,type:active===1?'scan':'arrow'})}sound(active===1?510:650,.1,'triangle',.055);if(active===1&&over>0){flash=.08;ring(p.x,p.y,c.color,110,.35)}}
@@ -251,7 +251,7 @@ const sweepShots76=(()=>{
 })();
 // Use the same stride in manual, tap-to-walk and grid modes. Sprint and
 // snare modifiers are applied to c.speed by the movement wrappers.
-function pace72(c){return c.speed*.955*(over?1.16:1)*(ldHas('speed')?1.16:1)}
+function pace72(c){return c.speed*1.16*(over?1.16:1)*(ldHas('speed')?1.16:1)}
 function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[active];ldTick(dt);if(mode!=='play')return;
  if(toastTimer>0&&(toastTimer-=dt)<=0)$('notice').style.opacity=0;for(let k of ['inv','dash','attack'])p[k]=Math.max(0,p[k]-dt);dashCD=Math.max(0,dashCD-dt);atkCD=Math.max(0,atkCD-dt);scanCD=Math.max(0,scanCD-dt);let prev=over;over=Math.max(0,over-dt);if(prev&&!over)toast('TRỞ VỀ DẠNG CƠ BẢN');buffs=buffs.map(t=>t-dt).filter(t=>t>0);shield=Math.max(0,shield-dt);flash=Math.max(0,flash-dt);supportCD=supportCD.map(t=>Math.max(0,t-dt));summons=summons.filter(s=>(s.t+=dt)<s.max);shake=Math.max(0,shake-dt);c.energy=Math.min(100,c.energy+dt*18*(ldHas('energy')?1.6:1));supports().forEach((i,k)=>{if(i===1&&(keys['support'+k]||keys[String(k+1)]))support(i)});
  let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let mag=Math.hypot(sx,sy);
@@ -263,10 +263,10 @@ function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[a
  // dashes and on release so momentum cannot push a thumb past a pickup.
  const instant=p.dash||(typeof U4!=='undefined'&&U4.grid);
  const turning=p.vx*dx+p.vy*dy<0;
- const response=dd<=.08?42:turning?55:24;
+ const response=dd<=.08?42:turning?58:32;
  const blend=instant?1:1-Math.exp(-dt*response);
- if(p.attack>0&&!p.dash)speed*=.72;
- p.vx+=(dx*speed-p.vx)*blend;p.vy+=(dy*speed-p.vy)*blend;if(Math.abs(p.vx)<.4)p.vx=0;if(Math.abs(p.vy)<.4)p.vy=0;moveO(p,p.vx*dt,p.vy*dt,16);if(!p.ground){p.vz-=580*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.ground=true;p.jumps=0;p.vz=0}}p.frame+=dt*(mag>.1?10:3);// Lend a little space to the approaching threat without snapping to a dash.
+ if(p.attack>0&&!p.dash)speed*=.89;
+ p.vx+=(dx*speed-p.vx)*blend;p.vy+=(dy*speed-p.vy)*blend;if(Math.abs(p.vx)<.4)p.vx=0;if(Math.abs(p.vy)<.4)p.vy=0;moveO(p,p.vx*dt,p.vy*dt,16);if(!p.ground){p.vz-=580*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.ground=true;p.jumps=0;p.vz=0}}p.frame+=dt*(mag>.1?12:3);// Lend a little space to the approaching threat without snapping to a dash.
  const look=!globalThis.Q4J?.state.reduce&&VW>VH&&p.ground&&!p.dash ? .107 : 0;
  const ease=1-Math.exp(-dt*7.7);
  ixCam+=(p.x+clamp(p.vx*look,-18,18)+(globalThis.Q4J?.state.aimX76||0)-ixCam)*ease;

@@ -169,7 +169,7 @@ attack=function(held=false){
  }
  const v=aim(active),face=IX*v.x+IY*v.y<0?-1:1;
  const step=active===0&&J.clock-J.duyLast<.96?(J.duyStep+1)%3:0;
- const start=active===0?[3,4,5][step]:3,end=active===0?[13,14,16][step]:14;
+ const start=active===0?[2,2,3][step]:2,end=active===0?[10,10,11][step]:10;
  buffer=null;
  swing=L.pending={p:player,i:active,start,end,age:0,step,face};
  if(active===0&&v.target&&player.ground){
@@ -219,7 +219,7 @@ function tickAttack(dt){
  if(b)contact(b,true);
  s.face=player.face;
  // Startup is part of the cooldown. Keep at least a few recovery frames at high haste.
- atkCD=Math.max(.20,atkCD-s.start/24);
+ atkCD=Math.max(.15,atkCD-s.start/24);
  player.attack=Math.max(0,s.end/24-s.age);
 }
 const u0=update;
