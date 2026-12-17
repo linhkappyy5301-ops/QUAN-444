@@ -141,11 +141,36 @@ function q4ChooseMusic(force=false){if(globalThis.Q4Music)return;if(mute||(!ldAu
 }
 ldStartMusic=function(){q4ChooseMusic(true)};
 const oldToggleMute=toggleMute;toggleMute=function(){oldToggleMute();if(!mute)q4ChooseMusic(true)};
-function buildDock(){const root=document.getElementById('u4')||document.getElementById('viewport');if(!root||typeof root.appendChild!=='function')return;const el=document.createElement('div');el.id='q4skills';el.className='hidden';el.innerHTML='<button id="q4skill0" type="button" aria-label="Kỹ năng đặc biệt R"><b>R</b><span></span><small></small></button><button id="q4skill1" type="button" aria-label="Kỹ năng phụ V"><b>V</b><span></span><small></small></button><button id="q4dossierBtn" type="button" aria-label="Mở hồ sơ dị thể"><b>B</b><span>Hồ sơ</span><small>QUÁI ĐÃ QUÉT</small></button>';root.appendChild(el);Q.dock=el;for(let i=0;i<2;i++)document.getElementById('q4skill'+i).addEventListener('click',e=>{e.stopPropagation();q4Use(i)});document.getElementById('q4dossierBtn').addEventListener('click',e=>{e.stopPropagation();if(mode==='play')showArchive(true)});refreshDock()}
+// Pull the trigger on contact, including a second finger on a moving stick.
+// Preserve keyboard and switch-device activation (click.detail === 0).
+function bindSkill(button,index){
+ let contact=false;
+ button.addEventListener('pointerdown',e=>{
+  if(e.button!==0||mode!=='play'||button.disabled)return;
+  e.preventDefault();e.stopPropagation();contact=true;
+  inputSkill(index);
+ });
+ button.addEventListener('pointercancel',()=>{contact=false});
+ button.addEventListener('click',e=>{
+  e.stopPropagation();
+  const duplicate=contact&&e.detail!==0;contact=false;
+  if(!duplicate)inputSkill(index);
+ });
+}
+function inputSkill(i){
+ if(mode!=='play')return;
+ const b=$('q4skill'+i);
+ if(b?.classList){
+  b.classList.add('pressed');
+  setTimeout(()=>b.classList.remove('pressed'),115);
+ }
+ q4Use(i);
+}
+function buildDock(){const root=document.getElementById('u4')||document.getElementById('viewport');if(!root||typeof root.appendChild!=='function')return;const el=document.createElement('div');el.id='q4skills';el.className='hidden';el.innerHTML='<button id="q4skill0" type="button" aria-label="Kỹ năng đặc biệt U hoặc R"><b>U</b><span></span><small></small></button><button id="q4skill1" type="button" aria-label="Kỹ năng phụ I hoặc V"><b>I</b><span></span><small></small></button><button id="q4dossierBtn" type="button" aria-label="Mở hồ sơ dị thể"><b>B</b><span>Hồ sơ</span><small>QUÁI ĐÃ QUÉT</small></button>';root.appendChild(el);Q.dock=el;for(let i=0;i<2;i++)bindSkill(document.getElementById('q4skill'+i),i);document.getElementById('q4dossierBtn').addEventListener('click',e=>{e.stopPropagation();if(mode==='play')showArchive(true)});refreshDock()}
 function refreshDock(){if(!Q.dock||!party[active])return;Q.dock.classList.toggle('hidden',mode!=='play');if(globalThis.Q59Verbs?.refresh())return;for(let i=0;i<2;i++){let b=$('q4skill'+i),s=skillSpec(i);b.querySelector('span').textContent=s.name;b.querySelector('small').textContent=Q.cool[i]>0?Q.cool[i].toFixed(1)+'s':s.cost?s.cost+' EN · '+s.cd+'s':'CHỌN';b.title=s.desc;b.disabled=Q.cool[i]>.01||party[active].energy<s.cost}}
 const oldUi=ui;ui=function(v){oldUi(v);if(Q.dock)Q.dock.classList.toggle('hidden',!v);refreshDock()};
-document.addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;const k=(e.key||'').toLowerCase();if(k==='r'||k==='v'){e.preventDefault();q4Use(k==='r'?0:1)}if(k==='b'){e.preventDefault();showArchive(true)}});
-const oldHow=how;how=function(fromGame=false){oldHow(fromGame);const d=$('dialog');if(d&&typeof d.insertAdjacentHTML==='function')d.insertAdjacentHTML('beforeend','<div class="q4intro"><b>R</b> kỹ năng đặc biệt · <b>V</b> kỹ năng phụ / đổi tinh thể, dị thể · <b>B</b> hồ sơ. Bấm 1 hoặc 2 gọi đồng đội. Trong 2 giây, đánh trúng địch có dấu đôi để hồi tối đa 10 EN một lần.</div>')};
+document.addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;const k=(e.key||'').toLowerCase();if(k==='u'||k==='i'||k==='r'||k==='v'){e.preventDefault();inputSkill(k==='u'||k==='r'?0:1)}if(k==='b'){e.preventDefault();showArchive(true)}});
+const oldHow=how;how=function(fromGame=false){oldHow(fromGame);const d=$('dialog');if(d&&typeof d.insertAdjacentHTML==='function')d.insertAdjacentHTML('beforeend','<div class="q4intro"><b>U / R</b> kỹ năng đặc biệt · <b>I / V</b> kỹ năng phụ / đổi tinh thể, dị thể · <b>B</b> hồ sơ. Bấm 1 hoặc 2 gọi đồng đội. Trong 2 giây, đánh trúng địch có dấu đôi để hồi tối đa 10 EN một lần.</div>')};
 // New score duel — deck selection uses only collected cards; loaners are practice-only.
 ldCards=function(){const owned=LD.cards.filter(id=>R.byId[id]);let html='<div class="q4intro">Đấu điểm · 5 lượt · 1 điểm cho mỗi lượt thắng. Chọn TẤN CÔNG (ATK) hoặc PHÒNG THỦ (DEF). Năng lượng đầu 5, hồi 3/lượt, tối đa 9. Cộng hưởng cùng hệ +350, cùng nguồn gốc +300 và quen địa bàn +200 (xét hai thẻ trước). Khắc hệ +450. Máu → Sắt → Điện → Máu; Ảnh → Bóng → Tinh thể → Ảnh; Ô nhiễm → Thủy → Hư Không → Ô nhiễm.</div><div class="q4cardGrid">'+owned.map(id=>cardHTML(R.byId[id])).join('')+'</div>';ldModal('KHO THẺ BÀI','HỒ SƠ VẬT CHỨNG',html,[['ĐẤU ĐIỂM',deckScreen],['HỒ SƠ DỊ THỂ',()=>showArchive(false)],['VỀ TRỤ SỞ',ldHQ]],'cards5')};
 function deckScreen(){const owned=LD.cards.filter(id=>R.byId[id]);if(!Q.deck)Q.deck=owned.slice(0,8);Q.deck=Q.deck.filter(id=>owned.includes(id));let count=Q.deck.length;

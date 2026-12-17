@@ -3,7 +3,7 @@
 (()=>{
  'use strict';
  const G=globalThis,voices=new Set(),last=new Map(),MAX=28;
- const gap={step:.105,land:.14,dash:.12,attack:.065,hit:.061,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,boss:.4,clear:.5};
+ const gap={step:.105,land:.14,dash:.12,attack:.065,hit:.061,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5};
  let audio=null,noise=null,serial=0;
  const limit=(v,a,b)=>Math.max(a,Math.min(b,v));
  function stop(){
@@ -108,9 +108,21 @@
     air(0,470,3020,.145,.102,.039);air(.044,1700,210,.139,.097,.019);break;
    case 'attack':
     if(hero===0){
-     air(0,3150,460,.13,.086,.016);
-     layer('triangle',.013,235,76,.14,.031);
-     if(o.strong)air(.053,1900,378,.153,.09);
+     // The jab snaps, the hook sweeps low and the uppercut rises before a
+     // short release. A real body impact still comes from the hit event.
+     const s=o.step||0;
+     if(s===2){
+      air(0,530,3410,.146,.111,.041);
+      layer('triangle',.018,123,332,.103,.026);
+      air(.079,2450,319,.156,.087,.012);
+     }else if(s===1){
+      air(0,2120,273,.157,.099,.022);
+      layer('triangle',.012,175,59,.175,.034);
+     }else{
+      air(0,3590,566,.108,.086,.012);
+      layer('triangle',.009,262,91,.103,.028);
+     }
+     if(o.strong&&s!==2)air(.053,1900,378,.153,.09);
     }else if(hero===1)shutter(0);
     else{
      layer('triangle',0,380,735,.057,.025);
@@ -159,6 +171,12 @@
     // Recorder transport and a quiet advance echo of the local tape.
     air(0,2130,730,.058,.095);air(.056,776,4680,.33,.042,.041);
     tape(.106,.47);break;
+   case 'bell':
+    for(const [i,f] of [1590,2070,1480,1810].entries()){
+     const at=[0,.085,.31,.51][i];
+     air(at,4000,1680,.022,.026);tone(at,f,f*.996,.54,.045-i*.007);
+     tone(at,f*2.37,f*2.36,.27,.008);
+    }break;
    case 'tape':tape(0,1);break;
    case 'boss':
     layer('triangle',0,108,38,.617,.049,.012);

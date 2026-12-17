@@ -11,7 +11,7 @@ const ESC=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Math.max(0,Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const pad=n=>String(n).padStart(2,'0');
-const S0=()=>({v:1,seen:[],flags:{},lost:0,returned:0,base:null,lastN:0,boss:0,path:'',endings:[],mem:[]});
+const S0=()=>({v:1,seen:[],flags:{},lost:0,returned:0,base:null,lastN:0,boss:0,path:'',endings:[],mem:[],trail:[]});
 let S=S0();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){const d=S0();
  if(Array.isArray(r.seen))d.seen=[...new Set(r.seen.filter(n=>Number.isInteger(n)&&n>=0&&n<16))];
@@ -21,6 +21,9 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='obje
  d.path=r.path==='nho'||r.path==='giao'?r.path:'';
  if(Array.isArray(r.endings))d.endings=[...new Set(r.endings.filter(x=>x==='trang'||x==='den'))];
  if(Array.isArray(r.mem))d.mem=r.mem.filter(x=>typeof x==='string').slice(-12);
+ // Only store keys into the encounter catalogue, never player-provided text.
+ if(Array.isArray(r.trail))d.trail=r.trail.filter(a=>Array.isArray(a)&&a.length===3&&
+   a.every(Number.isInteger)&&a[0]>=0&&a[0]<=10&&a[1]>=0&&a[1]<3&&a[2]>=0&&a[2]<2).slice(-16);
  S=d}}catch(e){}
 // Người chơi cũ: cốt truyện tính từ lúc cập nhật, không bắt chơi lại.
 if(S.base==null)S.base=(typeof LD!=='undefined'&&LD.completed)||0;
@@ -279,7 +282,27 @@ function drawWave(now){const w=T.wave,g=w.g,W=w.cv.width,H=w.cv.height,t=now/100
  g.fillStyle='#f2c14e55';g.fillRect(0,H/2,W,1)}
 function drawNoise(){const cv=T.E.noise,g=cv.getContext('2d'),d=g.createImageData(cv.width,cv.height),a=d.data;for(let i=0;i<a.length;i+=4){const v=Math.random()*255|0;a[i]=a[i+1]=a[i+2]=v;a[i+3]=255}g.putImageData(d,0,0)}
 
+// Interactive pixel performances use the same story flags, choices, endings and saves.
+function resolvePixel(){
+ if(!T.tape||T.choice)return;
+ const act=T.lines.find(line=>line[2]?.choice);
+ T.lines=[];
+ if(act){showChoice({...act[2].choice,t:0,hint:''});return}
+ end();close();
+}
 function tick(now){if(!T.tape)return;T.raf=requestAnimationFrame(tick);const E=T.E;
+ if(T.pixel){
+  if(document.hidden){T.pixel.last=now;return}
+  const elapsed=Math.min(.1,Math.max(0,(now-T.pixel.last)/1000));T.pixel.last=now;
+  if(!T.choice)T.pixel.time+=elapsed;
+  const frame=Math.floor(T.pixel.time*24);
+  if(frame!==T.pixel.frame){
+   T.pixel.frame=frame;
+   globalThis.Q60Scene.draw(E.noise,T.tape.id,frame/24,isGood());
+  }
+  if(!T.choice&&T.pixel.time>=globalThis.Q60Scene.length(T.tape.id))resolvePixel();
+  return;
+ }
  if(T.typing){const n=Math.min(T.txt.length,Math.floor((now-T.t0)*.048));if(n!==T.n){if(Math.floor(n/3)!==Math.floor(T.n/3)&&T.txt[n-1]!==' ')blip(1500+Math.random()*300,.018,'square',.006);T.n=n;E.text.textContent=T.txt.slice(0,n)}if(n>=T.txt.length)finishType()}
  if((T.noiseF=(T.noiseF+1)%3)===0)drawNoise();
  if(now-T.clockAt>=1000){T.clockAt=now;T.clock=(T.clock+1)%60;if(T.clock===0&&T.clockH==='04:44'){E.root.classList.add('a5jump');later(()=>E.root.classList.remove('a5jump'),180)}E.time.textContent='ĐÊM '+pad(nights()+1)+' · '+T.clockH+':'+pad(T.clock)}
@@ -289,6 +312,13 @@ function tick(now){if(!T.tape)return;T.raf=requestAnimationFrame(tick);const E=T
 function play(id,done,opt={}){const tape=TAPES.find(t=>t.id===id);if(!tape||T.tape){if(done&&!T.tape)done();return}
  const E=build();T.tape=tape;T.done=done||null;T.replay=!!opt.replay;T.lines=tape.lines.slice();T.i=-1;T.prev=mode;T.ending=false;T.choice=null;T.typing=false;T.clockH='04:44';T.clock=tape.ts||0;T.clockAt=0;
  try{mode='tape';clearKeys();$('notice').style.opacity=0}catch(e){}
+ if(globalThis.Q60Scene){
+  clearLater();T.pixel={last:performance.now(),frame:-1,time:0};
+  E.root.classList.remove('hidden','fin','a5static','intro');E.root.classList.add('px60');
+  E.choices.className='a5choices';E.skip.textContent='▷▷';E.skip.setAttribute('aria-label','Bỏ qua cảnh');
+  E.sr.textContent=tape.name;try{E.skip.focus({preventScroll:true});globalThis.Q4Music?.force('story')}catch{}
+  cancelAnimationFrame(T.raf);T.raf=requestAnimationFrame(tick);return;
+ }
  clearLater();T.fx=null;E.fx.innerHTML='';E.fx.className='a5fx';setBg(tape.bg);E.cam.textContent=tape.cam;E.label.textContent=tape.code+' · '+tape.name;E.time.textContent='ĐÊM '+pad(nights()+1)+' · 04:44:'+pad(T.clock);
  E.title.querySelector('b').textContent=tape.code;E.title.querySelector('i').textContent=tape.name;E.title.querySelector('b').dataset.t=tape.code;
  E.box.classList.remove('on');E.choices.className='a5choices';E.choices.innerHTML='';E.endcard.className='a5endcard';E.endcard.innerHTML='';
@@ -314,23 +344,24 @@ function showChoice(c){T.choice=c;T.cEnd=performance.now()+(c.t||0)*1000;const E
 function choose(i){if(!T.choice)return;const o=T.choice.opts[i];if(!o)return;T.choice=null;const E=T.E;E.choices.className='a5choices';E.choices.innerHTML='';
  if(!T.replay){if(o.set)S.flags[o.set]=1;if(o.path)S.path=o.path;save()}
  if(o.lines)T.lines.splice(T.i+1,0,...o.lines);blip(660,.1,'sine',.04);next()}
-function next(){if(!T.tape)return;const E=T.E;if(T.tipN>0&&--T.tipN<=0)E.tip.classList.remove('on');
+function next(){if(!T.tape)return;if(T.pixel)return resolvePixel();const E=T.E;if(T.tipN>0&&--T.tipN<=0)E.tip.classList.remove('on');
  if(E.root.classList.contains('intro')){introEnd();return}
  if(T.typing){finishType();return}
  if(T.choice)return;
  if(T.ending){close();return}
  for(;;){T.i++;const ln=T.lines[T.i];if(!ln){end();return}const o=ln[2]||{};if(o.if){let ok=false;try{ok=!!o.if()}catch(e){}if(!ok)continue}show(ln);return}}
-function skip(){if(!T.tape)return;const E=T.E;if(T.ending){close();return}if(T.choice)return;
+function skip(){if(!T.tape)return;if(T.pixel)return resolvePixel();const E=T.E;if(T.ending){close();return}if(T.choice)return;
  E.root.classList.remove('intro');
  for(;;){T.i++;const ln=T.lines[T.i];if(!ln){end();return}const o=ln[2]||{};if(o.if){let ok=false;try{ok=!!o.if()}catch(e){}if(!ok)continue}if(o.set&&!T.replay)S.flags[o.set]=1;if(o.choice){show(ln);finishType();return}}}
 function end(){const tape=T.tape,E=T.E;
  if(!T.replay){if(!S.seen.includes(tape.id))S.seen.push(tape.id);S.lastN=nights();try{tape.end&&tape.end()}catch(e){}save()}
  T.ending=true;T.typing=false;E.box.classList.remove('on');E.choices.className='a5choices';
+ if(T.pixel)return;
  if(tape.credits){setBg('credits');setFx('credits')}
  let fin='';if(tape.id===7){const e=isGood()?'den':'trang';fin='<p class="a5unlock '+e+'">'+(e==='den'?'KẾT ĐEN · ÂM BẢN':'KẾT TRẮNG · BẢN DƯƠNG')+'</p><p class="a5unlock">Sổ lệnh vẫn mở. Dị thể vẫn còn. Bạn có thể chơi tiếp'+(e==='den'?'.':' và thử lại hợp đồng BĂNG CUỐI.')+'</p>'}
  E.endcard.innerHTML='<b>■ STOP</b><span>'+ESC(tape.code)+' · HẾT</span>'+fin+(tape.unlock&&!T.replay?'<p class="a5unlock">MỞ KHÓA · '+ESC(tape.unlock)+'</p>':'')+'<em>Chạm hoặc bấm phím để tiếp tục</em>';
  E.endcard.className='a5endcard on'+(tape.credits?' cr':'');E.root.classList.add('fin');blip(180,.2,'square',.03)}
-function close(){const E=T.E;cancelAnimationFrame(T.raf);clearLater();E.root.classList.add('hidden');E.tip.classList.remove('on');E.root.classList.remove('fin','intro','a5glitch','a5static');T.fx=null;T.photos=null;T.wave=null;E.fx.innerHTML='';
+function close(){const E=T.E;T.pixel=null;E.root.classList.remove('px60');cancelAnimationFrame(T.raf);clearLater();E.root.classList.add('hidden');E.tip.classList.remove('on');E.root.classList.remove('fin','intro','a5glitch','a5static');T.fx=null;T.photos=null;T.wave=null;E.fx.innerHTML='';
  const d=T.done;T.tape=null;T.done=null;T.ending=false;T.choice=null;try{mode=T.prev&&T.prev!=='tape'?T.prev:'menu';clearKeys()}catch(e){}
  try{globalThis.Q4Music&&Q4Music.force(null)}catch(e){}
  if(d)try{d()}catch(e){console.error(e)}}
@@ -340,16 +371,15 @@ document.addEventListener('keydown',e=>{if(!T.tape)return;const k=e.key;
  else if(T.choice&&(k==='1'||k==='2'||k==='3')){e.preventDefault();choose(+k-1)}},true);
 
 // ---------- Khi nào phát băng ----------
-function due(){if(!S.seen.includes(0))return -1;const n=nights();for(const t of TAPES){if(t.id===0||S.seen.includes(t.id))continue;let ok=false;try{ok=!!t.need(n)}catch(e){}return ok?t.id:-1}return -1}
+function due(){const n=nights();for(const t of TAPES){if(t.id===0||S.seen.includes(t.id))continue;let ok=false;try{ok=!!t.need(n)}catch(e){}return ok?t.id:-1}return -1}
 const _sel=selectHero;
 selectHero=function(){const a=arguments,self=this;if(T.tape)return;
- if(!S.seen.includes(0))return play(0,()=>_sel.apply(self,a));
- const d=due();if(d>0)return play(d,()=>_sel.apply(self,a));
+ // Hero selection always opens directly. Only the archive can play the prologue.
  return _sel.apply(self,a)};
 const _hq=ldHQ;
-ldHQ=function(){if(T.tape)return;const d=due();if(d>0)return play(d,()=>ldHQ());_hq.apply(this,arguments);decorateHQ()};
+ldHQ=function(){if(T.tape)return;_hq.apply(this,arguments);decorateHQ()};
 const _board=ldBoard;
-ldBoard=function(reroll=true,filter=null){if(T.tape)return;const d=due();if(d>0)return play(d,()=>ldBoard(reroll,filter));_board.call(this,reroll,filter);decorateBoard()};
+ldBoard=function(reroll=true,filter=null){if(T.tape)return;_board.call(this,reroll,filter);decorateBoard()};
 
 // ---------- Hợp đồng cốt truyện: đêm đầu tiên + băng cuối ----------
 function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy nghe tiếng lạ ở đầu hẻm. Đi một vòng cho quen tay chân: hạ vài dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
@@ -370,7 +400,7 @@ function banMsg(c){if(!c||c.dem)return '';
  if(c.a5==='fin')return S.path==='nho'?'Mang cuộn băng về. Chúng tôi chờ. Chúng tôi luôn chờ.':'Mang cuộn băng về. Bạn đã hứa.';
  const lv=S.seen.length<=1?0:S.seen.length<=3?1:S.seen.length<=5?2:3;let h=0;for(const ch of String(c.id||c.title))h=(h*31+ch.charCodeAt(0))>>>0;return BAN_MSG[lv][h%BAN_MSG[lv].length]}
 const _brief=ldBrief;
-ldBrief=function(c){_brief.apply(this,arguments);try{const d=$('dialog'),h=d&&(d.querySelector('.briefHero')||d.querySelector('h2'));const m=banMsg(c);if(h&&m)h.insertAdjacentHTML('afterend','<div class="a5msg"><b>◉ LỜI NHẮN TỪ '+(flag('ban')?'BAN GIẢI TỎA':'BAN ĐIỀU PHỐI')+' · 04:44</b><span>“'+ESC(m)+'”</span></div>')}catch(e){}};
+ldBrief=function(c){_brief.apply(this,arguments);try{const d=$('dialog'),h=d&&(d.querySelector('.briefHero')||d.querySelector('h2'));const m=banMsg(c),extra=d?.querySelector('.file60');if(h&&m)(extra||h).insertAdjacentHTML(extra?'beforeend':'afterend','<div class="a5msg"><b>◉ LỜI NHẮN TỪ '+(flag('ban')?'BAN GIẢI TỎA':'BAN ĐIỀU PHỐI')+' · 04:44</b><span>“'+ESC(m)+'”</span></div>')}catch(e){}};
 
 // ---------- Kết quả hợp đồng: dân số, boss, băng mới ----------
 const _done=ldComplete;
@@ -383,18 +413,17 @@ ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found===
  save();
  try{const dlg=$('dialog'),h=dlg&&dlg.querySelector('h2');if(!h)return;let html='';
   if(flag('dem'))html+='<div class="a5popline">BẢN ĐIỂM DANH · còn <b>'+fmt(pop())+'</b> tên'+(lostNow?' <i>(−'+lostNow+' đêm nay)</i>':'')+'</div>';
-  const d=due();if(d>0){const t=TAPES.find(x=>x.id===d);html+='<div class="a5newtape"><b>◉ CÓ BĂNG MỚI GỬI TỚI TRỤ SỞ</b><span>'+ESC(t.code+' · '+t.name)+'</span><small>Băng sẽ phát khi bạn rời màn hình này</small></div>'}
   if(html)h.insertAdjacentHTML('afterend',html)}catch(e){}};
 
 // ---------- Trụ sở: băng ghi hình + trả ký ức ----------
 function popHTML(){return '<div class="a5pop"><small>BẢN ĐIỂM DANH 04:44</small><b>'+fmt(pop())+'</b><span>/ 4.444 TÊN</span></div>'}
 function decorateHQ(){try{const d=$('dialog'),opts=d&&d.querySelector('.ldHQOptions');if(!opts)return;
  if(flag('dem')){const h=d.querySelector('h2');if(h)h.insertAdjacentHTML('afterend',popHTML())}
- if(S.seen.length)opts.insertAdjacentHTML('beforeend','<button id="a5tapes" class="a5hqTape"><b>Băng ghi hình</b><span>'+S.seen.length+'/'+TAPES.length+' cuộn · xem lại</span></button>');
+ if(S.seen.length||nights()>0)opts.insertAdjacentHTML('beforeend','<button id="a5tapes" class="a5hqTape"><b>Băng ghi hình</b><span>'+S.seen.filter(id=>id>0).length+'/7 cuộn · xem lại</span></button>');
  if(flag('ten'))opts.insertAdjacentHTML('beforeend','<button id="a5give" class="a5hqGive"><b>Trả ký ức</b><span>Còn '+fmt(pop())+' tên · ✦ '+(LD.crystals||0)+' tinh thể</span></button>');
  const a=$('a5tapes');if(a)a.onclick=tapesUI;const g=$('a5give');if(g)g.onclick=()=>giveUI();
 }catch(e){}}
-function tapesUI(){ldModal('BĂNG GHI HÌNH','TRỤ SỞ · KHO BĂNG','<div class="a5list">'+TAPES.map(t=>{const ok=S.seen.includes(t.id)||(t.id===7&&S.endings.length);return '<button type="button" class="a5tapeBtn'+(ok?'':' locked')+'" id="a5t'+t.id+'"'+(ok?'':' disabled')+'><b>'+t.code+'</b><span>'+(ok?ESC(t.name):'? ? ?')+'</span><small>'+(ok?ESC(t.cam):'Chưa nhận được')+'</small></button>'}).join('')+'</div>'+(S.endings.length?'<p class="a5ends">Kết đã xem: '+S.endings.map(e=>e==='den'?'KẾT ĐEN · ÂM BẢN':'KẾT TRẮNG · BẢN DƯƠNG').join(' · ')+'</p>':''),[['VỀ TRỤ SỞ',ldHQ]],'hq');
+function tapesUI(){ldModal('BĂNG GHI HÌNH','TRỤ SỞ · KHO BĂNG','<div class="a5list">'+TAPES.map(t=>{const ok=t.id===0||S.seen.includes(t.id)||(t.id===7&&S.endings.length);return '<button type="button" class="a5tapeBtn'+(ok?'':' locked')+'" id="a5t'+t.id+'"'+(ok?'':' disabled')+'><b>'+t.code+'</b><span>'+(ok?ESC(t.name):'? ? ?')+'</span><small>'+(ok?ESC(t.cam):'Chưa nhận được')+'</small></button>'}).join('')+'</div>'+(S.endings.length?'<p class="a5ends">Kết đã xem: '+S.endings.map(e=>e==='den'?'KẾT ĐEN · ÂM BẢN':'KẾT TRẮNG · BẢN DƯƠNG').join(' · ')+'</p>':''),[['VỀ TRỤ SỞ',ldHQ]],'hq');
  TAPES.forEach(t=>{const b=$('a5t'+t.id);if(b&&!b.disabled)b.onclick=()=>play(t.id,tapesUI,{replay:true})})}
 function giveUI(){const can=LD.crystals||0,room=Math.max(0,S.lost-S.returned);
  ldModal('TRẢ KÝ ỨC','BẢN ĐIỂM DANH · 04:44',popHTML()+'<p class="a5lead">Mỗi tinh thể trong kho vẫn còn vang một ký ức. Đập vỡ nó trước bản điểm danh, một cái tên quay về với quận. Tinh thể đã trả thì không dùng để nâng cấp được nữa.</p>'+
@@ -424,8 +453,8 @@ if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(()=>{
 });
 const _upd=update;
 update=function(dt){_upd.apply(this,arguments);if(mode!=='play'||ldContract?.dem)return;
- if(G.radioIn>0&&(G.radioIn-=dt)<=0){try{ldSpeak('TẦN SỐ 444','Điểm danh 04:44 · Quận 444 còn '+fmt(pop())+' tên.',-1,true)}catch(e){}}
- if(typeof found==='number'){if(found>G.found&&flag('anh')&&Math.random()<.6)memToast();G.found=found}};
+ if(!globalThis.Q61&&G.radioIn>0&&(G.radioIn-=dt)<=0){try{ldSpeak('TẦN SỐ 444','Điểm danh 04:44 · Quận 444 còn '+fmt(pop())+' tên.',-1,true)}catch(e){}}
+ if(typeof found==='number'){if(!globalThis.Q61?.showing&&found>G.found&&flag('anh')&&Math.random()<.6)memToast();G.found=found}};
 const _hit=hitEnemy;
 hitEnemy=function(e){const was=!!(e&&e.dead);_hit.apply(this,arguments);try{if(e&&!was&&e.dead&&flag('anh')&&Math.random()<.08&&globalThis.Q4J)Q4J.num(e.x,e.y,58,pick(OBJ),'#c9c1b0')}catch(_){}};
 const _dg=drawGround;
@@ -434,7 +463,19 @@ drawGround=function(t){_dg.apply(this,arguments);if(!G.wall.length||(mode!=='pla
  for(const w of G.wall){const q=pr(w.x,w.y,0);if(q[0]<-160||q[0]>VW+160||q[1]<-40||q[1]>VH+40)continue;ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(w.r);ctx.scale(1,.62);ctx.globalAlpha=.34;ctx.fillStyle='#efe6d2';ctx.fillText(w.n,0,0);if(w.x2){const m=ctx.measureText(w.n).width;ctx.globalAlpha=.5;ctx.fillStyle='#c2343c';ctx.fillRect(-m/2-4,-6,m+8,2.4)}ctx.restore()}
  ctx.restore()};
 
-globalThis.Q4S={get state(){return S},TAPES,flag,pop,due,play,nights,goodNeed,isGood,
+// Only deliberate field choices advance the story. B3 still requires a win.
+function resolveField(id,index){
+ if(!Number.isInteger(id)||![0,1].includes(index)||S.seen.includes(id)||
+    (id===0?S.seen.length>0:id!==due()))return false;
+ const tape=TAPES.find(t=>t.id===id);if(!tape)return false;
+ if(id===3)S.flags[index?'giau':'hoi']=1;
+ if(id===6)S.path=index?'nho':'giao';
+ S.seen.push(id);S.lastN=nights();tape.end?.();save();return true;
+}
+function remember(id,variant,index){
+ S.trail.push([id,variant,index]);S.trail=S.trail.slice(-16);save()
+}
+globalThis.Q4S={resolveField,remember,get state(){return S},TAPES,flag,pop,due,play,nights,goodNeed,isGood,
  open:tapesUI,give:giveUI,returnMem:give,
  ui:{next,skip,choose,close,choice:()=>T.choice,playing:()=>T.tape&&T.tape.id},
  reset(){S=S0();S.base=LD.completed||0;save()}};

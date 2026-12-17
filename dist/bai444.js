@@ -203,7 +203,7 @@ function bossTick(dt){const b=boss,p=player;if(!b||b.dead||b.song==null||!p)retu
  // vệt thân rắn
  const tr=b.trail||(b.trail=[]);if(!tr.length||Math.hypot(tr[0].x-b.x,tr[0].y-b.y)>6){tr.unshift({x:b.x,y:b.y});if(tr.length>70)tr.pop()}
  if(!b.awake)return;
- if(!B.intro){B.intro=true;introCard(b);b.st='idle';b.t=1.5;slowmo(.35,.9)}
+ if(!B.intro){B.intro=true;b.st='idle';b.t=1.5}
  const ph=b.hp<b.max*.5?2:1;if(ph>(b.phase||1)){b.phase=ph;burst(b.x,b.y,S.col,40);ring(b.x,b.y,S.col,170,.6);shake=Math.max(shake,.25);toast(b.name+' NỔI ĐIÊN · PHA 2');try{sound(90,.5,'sawtooth',.06)}catch(e){}b.st='idle';b.t=.9;b.dash=null;slowmo(.35,.5)}
  if(b.jump){const j=b.jump;j.t-=dt;const k=Math.min(1,1-j.t/j.max),tx=j.f?j.f.x:b.x,ty=j.f?j.f.y:b.y;b.x=j.x0+(tx-j.x0)*k;b.y=j.y0+(ty-j.y0)*k;b.z=Math.sin(k*Math.PI)*110;if(j.t<=0){b.jump=null;b.z=0}}
  if(b.dash){const d=b.dash,ox=b.x,oy=b.y;moveO(b,Math.cos(d.a)*d.v*dt,Math.sin(d.a)*d.v*dt,28);d.t-=dt;
@@ -243,7 +243,7 @@ function hzTick(dt){const h=B.hz,s=cur();if(!h||!s||!Q4.spec)return;const H=HZ[s
 Q4.onEnter.push((spec,i)=>{B.fx=[];B.flash=0;const s=spec&&spec.song!=null?SONGS[spec.song]:null;B.hz=null;
  if(!s)return;
  B.hz={type:s.haz};try{HZ[s.haz].init(B.hz,spec)}catch(e){oops(e);B.hz=null}
- if(i===0){B.intro=false;chapterCard(spec)}
+ if(i===0){B.intro=false}
  if(spec.boss&&boss){const k=s.hp*(typeof q4Scale==='function'?q4Scale():1),hp=Math.round(boss.max*k);
   Object.assign(boss,{song:spec.song,kind:s.id,name:s.boss,hp,max:hp,action:'song',st:'idle',t:1.5,i:-1,phase:1,z:s.ai==='meteor'?40:s.ai==='sos'?36:s.ai==='angel'?34:0,zt:s.ai==='meteor'?40:s.ai==='sos'?36:s.ai==='angel'?34:null,trail:[],anim:0});
   Q4.waves=[];B.intro=false}
@@ -415,7 +415,7 @@ drawBoss25=function(b,t){if(!b||b.song==null)return _db.apply(this,arguments);if
 function el(id,cls){let e=null;try{e=$(id)}catch(x){}if(!e||!e.appendChild||!e.isConnected&&e.isConnected!==undefined){try{e=document.createElement('div');e.id=id;if(cls)e.className=cls;const vp=$('viewport')||document.body;vp.appendChild(e)}catch(x){return null}}return e}
 function showCard(html,cls,ms){const c=el('b4card');if(!c)return;c.className='b4card '+cls;c.innerHTML=html;c.setAttribute('role','status');void c.offsetWidth;c.classList.add('on');try{document.body.classList.add('b4cardon')}catch(e){}
  clearTimeout(B.cardT);B.cardT=setTimeout(()=>{try{c.classList.remove('on');document.body.classList.remove('b4cardon')}catch(e){}},ms)}
-function trackName(s){try{const id=(W.Q4Music.PLAYLIST['bai_'+s.id]||[])[0],tr=W.Q4Music.TRACKS[id];if(tr&&tr.mine)return '♪ '+tr.name;}catch(e){}return '♪ '+s.title+' · chờ audio của chủ dự án'}
+function trackName(s){try{const score=W.Q444Score;if(score)return "♪ "+score.title(score.chapters[s.id]);const id=(W.Q4Music.PLAYLIST['bai_'+s.id]||[])[0],tr=W.Q4Music.TRACKS[id];if(tr&&tr.mine)return '♪ '+tr.name;}catch(e){}return '♪ '+s.title+' · chờ audio của chủ dự án'}
 function chapterCard(spec){const s=SONGS[spec.song],i=spec.song;showCard('<small>ĐĨA 444 · BÀI '+String(i+1).padStart(2,'0')+' / 09 · QUÁI! LÊ DUY</small><b>'+s.title+'</b><i>'+s.maps.join(' → ')+'</i><span>'+trackName(s)+'</span>','chap',2900)}
 function introCard(b){const s=S_(b);try{sound(70,.6,'sawtooth',.07)}catch(e){}showCard('<small>TRÙM · BÀI '+String(b.song+1).padStart(2,'0')+'</small><b>'+s.boss+'</b><i>'+s.epi+'</i><span>'+s.tip+'</span>','boss',3200)}
 // Dùng thanh máu trùm có sẵn của HUD (#bossbar): đổi tên + dòng phụ cho trùm bài hát, trả lại MỒM CỐNG cho trùm cũ.

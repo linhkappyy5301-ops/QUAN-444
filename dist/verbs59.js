@@ -73,7 +73,7 @@
  }
  const fmt=n=>String(Math.ceil(n*10)/10).replace('.',',')+' s';
  function skill(i,hero,practice,samples){
-  const b=document.getElementById('q4skill'+i), slot=mount(b,i?'V':'R');
+  const b=document.getElementById('q4skill'+i), slot=mount(b,i?'I V':'U R');
   const spec=N.skillSpec(i), remaining=Q.cool[i], cost=practice?0:spec.cost;
   const duration=practice?(G.Q59Tap.cooldowns?.(active)?.[i]??spec.cd):spec.cd;
   const missing=Math.max(0,Math.ceil(cost-hero.energy));

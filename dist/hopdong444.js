@@ -80,24 +80,78 @@ ldDifficulty=function(){const c=ldContract;if(!c)return 1;let d=c.ri==null||c.ri
 // Sự kiện trong màn đúng như TIN BÁO trên hợp đồng.
 try{const _ev=ldChooseEvent;ldChooseEvent=function(){const r=_ev.apply(this,arguments);try{const c=ldContract;if(c&&c.evt&&EVT[c.evt]&&ldEvent)ldEvent.type=c.evt}catch(e){}return r}}catch(e){}
 
-const icons={'Khảo sát':'⌖','Truy vết':'◉','Tiêu bản':'◇','Săn dị thể':'⚔','Thu hồi':'◈','Săn boss':'☣'};
 const lab=c=>c.ri>=0&&c.ri<=6?H.label[c.ri]:(c.rank==='S'?'NGUY CẤP':'NGHIÊM TRỌNG');
-function chips(c){return (c.evt&&EVT[c.evt]?'<span class="hdChip hdEvt">TIN BÁO: '+EVT[c.evt]+'</span>':'')+(c.mod&&MOD[c.mod]?'<span class="hdChip hdMod" title="'+MOD[c.mod].desc+'">'+MOD[c.mod].name+'</span>':'')}
+// Use the street minimap palette at every decision point. Letters still carry
+// the rank for players who cannot distinguish the colours.
+const art60=c=>c.dem?'hem/district-0':c.a5==='tut'?'menu/chuyen/game-hemkhoi':
+ ['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem';
+const zone60=c=>LEVELS[c.zone]?.name||'QUẬN 444';
+const badge60=c=>'<span class="badge60" aria-label="Hạng '+c.rank+' · '+lab(c)+'" title="'+lab(c)+'">'+c.rank+'</span>';
+// Match by label rather than index, since contracts can omit any objective.
+const marks60={
+ 'Thu tinh thể':['#7fe7f2','M12 2 5 9l3 9 4 4 4-4 3-9zM5 9h14M12 2 9 9l3 13 3-13z'],
+ 'Quét tiêu bản':['#d7b3ff','M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20M7 9l5-3 5 3m0 6-5 3-5-3'],
+ 'Hạ dị thể':['#ff9978','M3 3l6 3 3-1 3 1 6-3-2 8 1 5-8 6-8-6 1-5zM7 11l3 2m7-2-3 2M10 17h4'],
+ boss:['#ffd475','M3 7 8 10 12 3l4 7 5-3-2 10H5zM5 21h14']
+};
+function objectives60(c,short=false){
+ const icons=ldObjective(c).map(({label,need})=>{
+  const [color,path]=marks60[label]||marks60.boss;
+  const svg='<svg viewBox="0 0 24 24" fill="none" stroke="'+color+'" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  return '<span class="task60" title="'+label+' × '+need+'">'+svg+'<span'+(short?' class="sr60"':'')+'>'+label+'</span><b>'+need+'</b></span>';
+ });
+ return '<span class="tasks60">'+icons.join('')+'</span>';
+}
+function card60(c,i){
+ const n=ldNPC(c.npc);
+ return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+
+  '<span class="shot60">'+badge60(c)+'<span class="place60">'+zone60(c)+'</span></span>'+
+  '<span class="info60"><span class="by60">'+c.cat+' · '+n.name+'</span><strong class="name60">'+c.title+'</strong>'+
+  objectives60(c,true)+'<span class="ldRewards"><span>'+c.coins+' XU　+'+c.xp+' XP</span><span class="open60">Xem <i aria-hidden="true">›</i></span></span></span></button>';
+}
+let lastFilter60=null,lastBoard60=null;
 ldBoard=function(reroll=true,filter=null){
- ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();if(reroll||!ldOffers.length)ldRoll(filter);
- const r=ldRank(),cap=capOf(r);
- const cards=ldOffers.map((c,i)=>{const n=ldNPC(c.npc);return '<button class="ldContract rank'+c.rank+'" id="ldOffer'+i+'"><div class="contractHead"><span class="ldRank">'+c.rank+'</span><div><span class="contractClass">HỢP ĐỒNG '+c.rank+' · '+lab(c)+'</span><span class="contractType">'+(icons[c.cat]||'◈')+' '+c.cat+'</span></div><span class="seal">444</span></div><div class="ldContractBody"><strong>'+c.title+'</strong><div class="ldClientSmall">'+ldPortrait(n)+'<span>'+n.name+'<small>'+n.job+'</small></span></div><p>'+c.desc+'</p><div class="ldContractMeta">'+(LEVELS[c.zone]?LEVELS[c.zone].name:'Quận 444')+' · '+c.condition+'</div><div class="ldContractMeta">Mục tiêu: '+ldObjective(c).map(o=>o.label+' ×'+o.need).join(' · ')+'</div><div class="hdChips">'+chips(c)+'</div><div class="ldRewards"><span>◈ '+c.coins+' XU · +'+c.xp+' XP</span><span>NHẬN HỒ SƠ</span></div></div></button>'}).join('');
- const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc theo hạng hợp đồng"><button id="allRanks" class="'+(!filter?'selected':'')+'">TẤT CẢ</button>'+R.map((x,i)=>'<button id="hdRank'+i+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
- const note='<div class="hdNote">Hạng NHÀ THÁM HIỂM của bạn: <b class="rank'+R[r]+'">'+R[r]+'</b> · nhận được hợp đồng tới hạng <b class="rank'+R[cap]+'">'+R[cap]+'</b>. Hạng hợp đồng = độ khó, không phải hạng của bạn.</div>';
- ldModal('SỔ LỆNH THÁM HIỂM','BAN ĐIỀU PHỐI · QUẬN 444',ldProfile()+'<div class="ldSquad"><b>MAIN: '+chars[chosen].name+'</b><span>HỖ TRỢ: '+supportsForChosen().map(i=>chars[i].name).join(' + ')+'</span></div>'+note+tabs+'<div class="ldContractGrid">'+cards+'</div><div class="ldActions"><button id="ldRandom" class="primary">BỐC HỢP ĐỒNG</button><button id="ldReroll" class="secondary">LÀM MỚI</button><button id="ldHQ" class="secondary">TRỤ SỞ</button><button id="ldSwap" class="secondary">ĐỔI MAIN</button></div>',[],'board');
- $('dialog').classList.add('ldBoard');ldOffers.forEach((c,i)=>$('ldOffer'+i).onclick=()=>ldBrief(c));
+ ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();
+ if(reroll||!ldOffers.length){
+  ldRoll(filter);
+  // Story wrappers pin a tutorial or finale to slot one. Suppress an
+  // out-of-filter pin only here. All ranks still offers the original pin.
+  if(filter&&ldOffers.some(c=>c.rank!==filter))roll(filter);
+  lastFilter60=filter;lastBoard60=ldOffers;
+ }else filter=ldOffers===lastBoard60?lastFilter60:null;
+ const r=ldRank(),cap=capOf(r),cards=ldOffers.map(card60).join('');
+ const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc theo hạng hợp đồng"><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
+  R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
+ // Keep both attachment points for the Nhiễu Sóng and Đĩa 444 wrappers below
+ // the ordinary missions. The squad and full player stats stay accessible.
+ const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+supportsForChosen().map(i=>chars[i].name).join(' + ')+'</span></div>';
+ const profile='<details class="team60"><summary>Hồ sơ đội · Hạng '+R[r]+'</summary>'+ldProfile()+'</details>';
+ const actions='<div class="ldActions"><button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">Làm mới</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
+ const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">Lựa chọn ☰</button><div class="cap60">Đội <b>'+R[r]+'</b>　→　<b>'+R[cap]+'</b></div>';
+ ldModal('SỔ LỆNH','BAN ĐIỀU PHỐI · QUẬN 444',note+tabs+'<div class="ldContractGrid">'+cards+'</div>'+squad+actions+profile,[],'board');
+ $('dialog').classList.add('ldBoard');
+ $('dialog').classList.remove('aux60');
+ $('boardMore60').onclick=()=>{
+  const a=$('dialog').classList.toggle('aux60');
+  $('boardMore60').textContent=a?'‹ Hợp đồng':'Lựa chọn ☰';
+  $('boardMore60').setAttribute('aria-expanded',String(a));$('dialog').scrollTop=0;
+ };
+ ldOffers.forEach((c,i)=>$('ldOffer'+i).onclick=()=>ldBrief(c));
  $('allRanks').onclick=()=>ldBoard(true);R.forEach((x,i)=>{if(i<=cap)$('hdRank'+i).onclick=()=>ldBoard(true,x)});
  $('ldRandom').onclick=()=>ldBrief(ldRand(ldOffers));$('ldReroll').onclick=()=>ldBoard(true,filter);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
 };
 ldBrief=function(c){
- ldAccepted=false;ldContract=c;const n=ldNPC(c.npc),tr=ldTrust(c.npc),line=tr>=3?n.trustLine:n.line;
- const body='<div class="briefHero rank'+c.rank+'"><div class="ldRank">'+c.rank+'</div><div><b>HỢP ĐỒNG HẠNG '+c.rank+' · '+lab(c)+'</b><small>'+(LEVELS[c.zone]?LEVELS[c.zone].name:'Quận 444')+' · '+c.condition+'</small></div><div class="seal">Q444</div></div><div class="ldClient">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div><p>'+c.desc+'</p>'+(chips(c)?'<div class="hdChips">'+chips(c)+'</div>':'')+(c.mod&&MOD[c.mod]?'<p class="hdModTxt">'+MOD[c.mod].desc+'</p>':'')+'<div class="ldBriefMeta"><b>'+c.cat+'</b><span>Đề xuất: '+chars[c.recommend||0].name+' (tùy chọn)</span></div><h3>MỤC TIÊU BẮT BUỘC</h3>'+ldObjectivesHTML(c)+'<h3>THƯỞNG PHỤ</h3><p>'+ldOptional(c)+' · +'+c.bonus+' XP mỗi mục tiêu</p><div class="ldRewardBanner">◈ '+c.coins+' XU · '+c.xp+' XP · Tinh thể & tiêu bản</div>';
- ldModal(c.title,'HỢP ĐỒNG · HẠNG '+c.rank,body,[['CHUẨN BỊ TRANG BỊ',ldPrepare],['QUAY VỀ SỔ LỆNH',()=>ldBoard(false)]],'brief')
+ ldAccepted=false;ldContract=c;
+ const n=ldNPC(c.npc),tr=ldTrust(c.npc),line=tr>=3?n.trustLine:n.line,mod=MOD[c.mod];
+ const hero='<div class="briefHero scene60 rank'+c.rank+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+badge60(c)+
+   '<div><b>'+c.cat+' · '+lab(c)+'</b><small>'+zone60(c)+' · '+c.condition+'</small></div></div>';
+ const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">Về cổng thoát <b>'+c.coins+' XU　+'+c.xp+' XP</b></div></div>';
+ const report='<div class="radio60">'+(c.evt!=='none'&&EVT[c.evt]?'<span>'+EVT[c.evt]+'</span>':'')+
+   (mod?'<span><b>'+mod.name+'</b> · '+mod.desc+'</span>':'')+'</div>';
+ const client='<div class="ldClient sender60">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div>';
+ const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục tiêu');
+ const extra='<details class="file60"><summary>Lời nhắn · Thưởng phụ</summary>'+client+'<p>'+c.desc+'</p><p>Đề xuất · '+chars[c.recommend||0].name+'</p><p>Thưởng phụ · '+bonus+'</p><p>Chiến lợi phẩm · Tinh thể và tiêu bản</p></details>';
+ ldModal(c.title,'HỢP ĐỒNG · HẠNG '+c.rank,hero+goals+report+extra,[['CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
 };
 const API={H,R,EVT,MOD,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
 })();

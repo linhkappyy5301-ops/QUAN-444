@@ -1,0 +1,103 @@
+/* The route cards and lanterns share the same symbols. Keep the play field open. */
+#streetHub{
+ --plate:linear-gradient(105deg,#43332d33,transparent 29%,transparent 70%,#5e3b2740),linear-gradient(#302b28,#161819 31%,#13191a 75%,#201a18);
+ --rim:inset 0 0 0 1px #0a0b0d,inset 0 2px #ffce962e,inset 0 -3px #070807a3,0 3px 9px #0007;
+ position:fixed;inset:0;z-index:9999;isolation:isolate;display:flex;flex-direction:column;
+ color:#ffedcf;background:#101315;
+ font:600 16px/1.2 var(--face,system-ui,sans-serif);overflow:hidden;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ box-sizing:border-box;user-select:none;
+}
+#streetHub [hidden]{display:none!important}
+#streetHub button{
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ min-width:44px;min-height:44px;margin:0;cursor:pointer;
+ background:var(--plate);box-shadow:var(--rim);border:1px solid #845e47;border-radius:5px;
+ color:#ffedcf;font:700 16px/1.14 var(--face,system-ui,sans-serif);
+ letter-spacing:.02em;padding:6px 12px;touch-action:manipulation
+}
+#streetHub svg{width:22px;height:22px;color:var(--accent,#e8b17f);flex:none;pointer-events:none}
+#streetHub button:disabled{opacity:.53}
+#streetHub button:is(:hover,:focus-visible):enabled{border-color:#f4cc90;color:#fff4de}
+#streetHub button:focus-visible{outline:2px solid #88e2d3;outline-offset:1px}
+#streetHub button:active:enabled{filter:brightness(1.2)}
+#streetHub .shHead,#streetHub .shBottom{
+ display:flex;align-items:center;gap:10px;flex:none;padding:4px 10px;
+ background:repeating-linear-gradient(175deg,#f7c89b05 0 1px,transparent 1px 5px),#111516;
+}
+#streetHub .shHead{border-bottom:1px solid #92623e}
+#shZone{font:700 clamp(18px,4.6vw,24px)/1.2 var(--press444,system-ui,sans-serif);letter-spacing:.025em}
+#streetHub #shPace{margin-left:auto;color:#aee8de;--accent:#aee8de}
+#streetHub #shPace[aria-pressed=true]{background:#193330;border-color:#7ed8c7}
+#streetHub :is(#shExit,#shHide){padding:6px;width:44px}
+#streetHub .shView{position:relative;flex:1;min-height:0;overflow:hidden}
+#shCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#streetHub .shMini{
+ position:absolute;right:12px;top:12px;width:clamp(145px,17vw,216px);box-sizing:border-box;
+ background:var(--plate);border:1px solid #b77a53;box-shadow:var(--rim);border-radius:5px;padding:5px
+}
+#shMap{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+#streetHub .shLegend{display:flex;justify-content:space-around;font:800 12px/1.4 var(--face,system-ui,sans-serif)}
+#streetHub .shStatus{
+ position:absolute;left:12px;bottom:12px;display:flex;align-items:center;
+ max-width:80%;pointer-events:none;gap:7px;padding:6px 10px;
+ background:#10191ce8;border-left:2px solid #85e3d2;font-size:15px
+}
+#streetHub .shLight{width:7px;height:7px;flex:none;border-radius:50%;background:#8cffe7;box-shadow:0 0 9px #65b89e}
+#streetHub .shBottom{border-top:1px solid #956544;justify-content:center}
+#streetHub .shBottom button{flex:1;max-width:155px;min-height:47px}
+#streetHub #shAct{flex:1.5;max-width:214px;--accent:#ffdda1;background:linear-gradient(105deg,#58251c,#8e3025,#652a23);border-color:#cc8358}
+#streetHub #shAct:disabled{background:var(--plate);border-color:#79523a}
+#streetHub kbd{font:700 12px monospace;border:1px solid #cc966b;padding:3px 4px;background:#171312;color:#ffdda7}
+#streetHub :is(#shDrawer,#shTalk){
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;
+ flex-direction:column;gap:10px;width:min(408px,calc(100% - 24px));max-height:calc(100% - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ background:var(--plate);border:1px solid #b77a53;border-radius:7px;padding:12px;
+ box-sizing:border-box;box-shadow:var(--rim),0 0 0 100vmax #090b0dc9
+}
+#streetHub .shTabs{display:flex;gap:6px}
+#streetHub .shTabs button:not(#shHide){flex:1}
+#streetHub .shTabs button[aria-pressed=true]{border-color:#8ae0ca;color:#9df2dc;background:linear-gradient(#0c2021,#193a38)}
+#streetHub :is(#shStores,#shMissions){
+ display:grid;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;gap:6px;padding:3px
+}
+#streetHub #shStores{grid-template-columns:repeat(3,minmax(0,1fr))}
+#streetHub #shStores button{flex-direction:column;gap:4px;min-height:clamp(66px,11vh,92px);padding:5px 0;font-size:16px}
+#streetHub #shStores button:nth-child(-n+4){border-color:color-mix(in srgb,var(--accent) 57%,#221a13)}
+#streetHub #shStores svg{display:block;width:30px;height:30px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 30%,transparent))}
+#streetHub #shMissions button{justify-content:flex-start;gap:12px;text-align:left;min-height:51px}
+#streetHub #shMissions i{font:800 25px var(--press444,system-ui);color:var(--accent);width:24px;text-align:center;flex:none}
+#streetHub #shTalk{overflow:auto}
+#shTalk strong{font-size:21px;color:#f4bf8e}
+#shTalk p{margin:2px 0 10px;line-height:1.35;color:#fff2d9}
+@media(max-width:600px),(pointer:coarse){
+ #streetHub .shMini{right:7px;top:7px;width:clamp(118px,35vw,148px);padding:4px}
+ #streetHub .shHead,#streetHub .shBottom{gap:6px;padding:4px 7px}
+ #streetHub button{font-size:15px;padding:5px 7px}
+ #streetHub .shBottom button{flex-direction:column;gap:3px;font-size:14px;min-height:51px}
+ #streetHub .shBottom button span{white-space:nowrap}
+ #streetHub kbd{display:none}
+ #streetHub .shStatus{left:7px;bottom:7px;font-size:14px}
+}
+@media(max-height:440px){
+ #streetHub .shMini{width:116px}
+ #streetHub .shLegend{display:none}
+ #streetHub .shHead,#streetHub .shBottom{padding-block:3px}
+ #streetHub .shBottom button{min-height:44px;flex-direction:row}
+ #streetHub #shStores{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #streetHub #shDrawer{width:min(548px,calc(100% - 24px))}
+ #streetHub #shStores button{min-height:58px;font-size:14px}
+}
+
+#streetHub .shStick{
+ position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
+ width:86px;height:86px;border:1px solid #eec489ac;border-radius:50%;
+ background:#0d141a66;box-shadow:inset 0 0 15px #06090aaa;pointer-events:none
+}
+#streetHub .shStick i{
+ width:34px;height:34px;border-radius:50%;border:2px solid #ffdfad;
+ background:#975337ca;box-shadow:0 2px 8px #06090a80
+}
+#streetHub .shStatus{font-size:13px}
+#streetHub .shMini{transition:opacity .16s}
+#streetHub .shMini.dim:not(:hover){opacity:.28}

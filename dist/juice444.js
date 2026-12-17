@@ -25,7 +25,7 @@ sprite=function(name,x,y,h,face=1,alpha=1,stretch=1){
  return _sprite(name,x,y,h,face,alpha,stretch)};
 const _charPose=charPose;
 charPose=function(i,moving,ground,att,evo=over>0){
- if(i===0&&!evo&&att&&J.sheetOK&&player&&ground){const prog=1-clamp((player.attack||0)/.24,0,1),seq=[[1,2,2],[3,4,4],[5,6,6]][player.q4step||0];return 'duyatk:'+seq[Math.min(2,Math.floor(prog*3))]}
+ if(i===0&&!evo&&att&&J.sheetOK&&player&&ground){const prog=1-clamp((player.attack||0)/.56,0,1),seq=[[1,2,2],[3,4,4],[5,6,6]][player.q4step||0];return 'duyatk:'+seq[Math.min(2,Math.floor(prog*3))]}
  return _charPose(i,moving,ground,att,evo)};
 
 // ---------- Âm thanh nhỏ ----------
@@ -33,7 +33,31 @@ function sfx(seq){if(mute||!ac)return;for(const a of seq)try{sound(...a)}catch(e
 function noiseHit(v=.05,lp=900,d=.07){if(mute||!ac||!ac.createBuffer)return;try{const n=Math.floor(ac.sampleRate*d),buf=ac.createBuffer(1,n,ac.sampleRate),c=buf.getChannelData(0);for(let i=0;i<n;i++)c[i]=(rnd()*2-1)*(1-i/n)**2.2;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;f.type='lowpass';f.frequency.value=lp;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}}
 
 // ---------- Số sát thương ----------
-function num(x,y,z,txt,col,big=false){J.nums.push({x:x+(rnd()-.5)*14,y,z,txt,col,big,t:0,max:big?.95:.75,vx:(rnd()-.5)*26});if(J.nums.length>40)J.nums.shift()}
+// Choose a free label position once on impact. A crowd should not reshuffle
+// older damage numbers when a fresh hit, combo or energy award comes in.
+function num(x,y,z,txt,col,big=false){
+ const n={x:x+(rnd()-.5)*14,y,z,txt,col,big,t:0,max:big?.95:.75,vx:(rnd()-.5)*26,
+  dx:0,dy:0,w:Math.min(160,Math.max(24,String(txt).length*(big?12:10)+8))};
+ if(J.reduce)n.vx=0;
+ if(J.nums.length){
+  const [a,b]=pr(n.x,y,z),near=[];
+  for(const m of J.nums){
+   if(m.t>m.max*.88)continue;
+   const q=pr(m.x,m.y,m.z+m.t/m.max*34);
+   const u=q[0]+(m.dx||0)-a,v=q[1]+(m.dy||0)-b;
+   if(Math.abs(u)<186&&Math.abs(v)<94)near.push([u,v,(n.w+(m.w||30))*.5+4,big||m.big?23:19]);
+  }
+  const step=n.w*.5+19;
+  let best=Infinity;
+  for(const [dx,dy] of [[0,0],[0,-23],[step,-6],[-step,-6],[0,-46],[step,-30],[-step,-30],[0,-69],[step,-54],[-step,-54]]){
+   let cost=b+dy<20||a+dx<n.w*.5||a+dx>VW-n.w*.5?2:0;
+   for(const [u,v,w,h] of near)if(Math.abs(dx-u)<w&&Math.abs(dy-v)<h)cost++;
+   if(cost<best){best=cost;n.dx=dx;n.dy=dy}
+   if(!cost)break;
+  }
+ }
+ J.nums.push(n);if(J.nums.length>40)J.nums.shift();
+}
 function knock(e,k){if(!e||e===boss||e.dead||k<=0)return;if(e.qAI==='tank'&&e.qState==='guard')return;const d=dist(e,player)||1;moveO(e,(e.x-player.x)/d*k,(e.y-player.y)/d*k,15)}
 
 // ---------- Trúng đòn ----------
@@ -75,7 +99,7 @@ attack=function(){
  const c=party[active],can=mode==='play'&&atkCD<=0&&c&&c.energy>=5;
  if(can){J.focus=targets(player,active===0?(over>0?110:86):500)[0]||null;J.focusT=J.focus ? .4 : 0}
  if(!can||active!==0)return _attack();
- const step=J.clock-J.duyLast<.66?(J.duyStep+1)%3:0;J.duyStep=step;J.duyLast=J.clock;
+ const step=player.q60Step??(J.clock-J.duyLast<.96?(J.duyStep+1)%3:0);J.duyStep=step;J.duyLast=J.clock;
  const mult=[1,1.12,1.65][step];c.atk*=mult;J.fin=step===2;
  try{_attack()}finally{c.atk/=mult;J.fin=false}
  player.q4step=step;
@@ -190,7 +214,7 @@ function drawReadability(){
 }
 function drawFX(t){
  ctx.save();ctx.textAlign='center';
- for(const n of J.nums){const k=n.t/n.max,q=pr(n.x,n.y,n.z+k*34);ctx.globalAlpha=Math.min(1,(1-k)*1.6);ctx.font=(n.big?'900 ':'800 ')+(n.big?17:13)*(k<.15?1.25-k:1)+'px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#0b0a10';ctx.strokeText(n.txt,q[0],q[1]);ctx.fillStyle=n.col;ctx.fillText(n.txt,q[0],q[1])}
+ for(const n of J.nums){const k=n.t/n.max,q=pr(n.x,n.y,n.z+k*34);q[0]+=n.dx||0;q[1]+=n.dy||0;ctx.globalAlpha=Math.min(1,(1-k)*1.6);ctx.font=(n.big?'900 ':'800 ')+(n.big?17:13)*(!J.reduce&&k<.15?1.25-k:1)+'px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#0b0a10';ctx.strokeText(n.txt,q[0],q[1]);ctx.fillStyle=n.col;ctx.fillText(n.txt,q[0],q[1])}
  ctx.globalAlpha=1;
  // NHỊP (combo) bên phải
  if(J.combo>=2){const k=clamp(J.comboT/2.8,0,1),x=VW-92,y=VH*.42;ctx.font='30px Hem444, QPunk, sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#0b0a10';ctx.strokeText('×'+J.combo,x,y);ctx.fillStyle=J.combo>=8?'#ff6a5a':J.combo>=5?'#ffd36a':'#e9f3c8';ctx.fillText('×'+J.combo,x,y);ctx.font='800 11px QPunk, sans-serif';ctx.fillStyle='#d9c6a2';ctx.fillText('NHỊP',x,y-30);ctx.fillStyle='#1a1418';ctx.fillRect(x-36,y+8,72,4);ctx.fillStyle='#ffd36a';ctx.fillRect(x-36,y+8,72*k,4)}
@@ -216,7 +240,7 @@ const HINTS={
  scan:()=>touch()?'Nút QUÉT khi đứng gần tiêu bản ⌖ để ghi hồ sơ':'E: QUÉT tiêu bản ⌖ khi đứng gần',
  evo:()=>touch()?'QUÁ TẢI đã sẵn sàng! Bấm nút ◈ để tiến hóa 13 giây':'Q: QUÁ TẢI đã sẵn sàng · tiến hóa 13 giây, sát thương ×1.8',
  support:()=>touch()?'Chạm đồng đội, đánh địch có dấu đôi trong 2 giây để hồi 10 EN':'1 / 2 gọi đồng đội · đánh dấu đôi trong 2 giây để hồi 10 EN',
- skill:()=>touch()?'Nút R / V: kỹ năng riêng của nhân vật đang dẫn đầu':'R: kỹ năng đặc biệt · V: kỹ năng phụ · B: hồ sơ dị thể',
+ skill:()=>touch()?'Chạm hai nút chiêu bên dưới nút đánh':'U / I · Ra chiêu　 R / V · Phím phụ　 B · Hồ sơ',
  door:()=>'Ải đã sạch! Đi tới CỬA ẢI phát sáng bên phải',
  combo:()=>'Hạ dị thể liên tục để tăng NHỊP ×. Bị trúng đòn là mất nhịp.',
  low:()=>'Máu thấp! Nhặt hộp ✚ hoặc gọi Phương Linh (Thạch Anh Trắng) chặn đòn',

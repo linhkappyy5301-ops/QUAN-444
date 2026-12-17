@@ -87,6 +87,7 @@
   if(over<=0){combatHits=4;charge=100}
  }
  function clearEffects(){
+  G.Q444LivingWorld?.cancelAttack();
   q.ally=q.rush=null;q.cool=[0,0];projectiles=[];particles=[];slash=[];summons=[];
   if(frontier){frontier.snare=0;frontier.fields=[]}
   over=shield=flash=shake=dashCD=atkCD=scanCD=0;
@@ -138,7 +139,7 @@
     const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
    });
    clearEffects();place();play();refresh();
-   toast(U4.touch?'CHẠM CHÂN DUNG ĐỂ ĐỔI NGƯỜI':'R / V · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
+   toast(U4.touch?'CHẠM CHÂN DUNG ĐỂ ĐỔI NGƯỜI':'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
   }catch(error){closeRoom();throw error}
  }
  function closeRoom(){

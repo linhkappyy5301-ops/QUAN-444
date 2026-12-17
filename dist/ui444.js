@@ -64,7 +64,7 @@ function u4NavTarget(){
 // ---------- skill info (live numbers) ----------
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
  let he=(ch.role.split('·')[1]||'').trim();
- if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=c.cd/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
+ if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
   let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh quét':'Tên tinh thể',eff=active===0?'Đánh mọi dị thể trong tầm '+(evo?110:86)+' quanh hướng nhắm.':active===1?'Đạn ảnh đánh dấu dị thể 3 s (+25% sát thương nhận vào).':'Tên tinh thể tầm xa.'+(evo?' Tiến hóa: 3 tên, kết tinh địch 2,1 s.':' Tiến hóa: 3 tên + kết tinh.');
   return {name,he,rows:['Sát thương '+dmg+(buffs.length?' (Flash ×'+buffs.length+')':'')+(evo?' · TIẾN HÓA ×1.8':''),'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm '+(active===0?(evo?110:86):500),eff]}}
  if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt','Lướt theo hướng đang đi']};
@@ -193,7 +193,7 @@ function u4Bind(){
  // movement pad: floating joystick + tap-to-move
  let pad=u4$('u4pad');
  pad.addEventListener('pointerdown',e=>{if(mode!=='play'||e.button>0)return;e.preventDefault();if(U4.expanded){u4Expand(false);return}let s=U4.stick;
-  if(s.id!==null)return;let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
+  if(s.id!==null){if(s.id!==e.pointerId)s.moved=true;return}let r=pad.getBoundingClientRect(),inZone=u4InStickZone(e.clientX,e.clientY,r);
   s.id=e.pointerId;s.ox=e.clientX;s.oy=e.clientY;s.t0=Date.now();s.moved=false;s.zone=inZone;s.home=inZone&&u4OnStickHome(e.clientX,e.clientY,r);s.x=s.y=s.mag=0;try{pad.setPointerCapture(e.pointerId)}catch(_){}
   if(inZone){u4Cancel();U4.step=null;let st=u4$('u4stick');st.style.setProperty('--r',u4StickR()+'px');st.classList.remove('idle');st.style.left=e.clientX-r.left+'px';st.style.top=e.clientY-r.top+'px';st.classList.add('on')}});
  pad.addEventListener('pointermove',e=>{let s=U4.stick;if(s.id!==e.pointerId)return;let R=u4StickR(),dx=(e.clientX-s.ox)/R,dy=(e.clientY-s.oy)/R,m=Math.hypot(dx,dy);if(Math.hypot(e.clientX-s.ox,e.clientY-s.oy)>10)s.moved=true;if(!s.zone)return;
@@ -244,14 +244,14 @@ update=function(dt){
  let s=U4.stick,kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
  let rx=s.x+kx,ry=s.y+ky,rm=Math.min(1,Math.hypot(rx,ry));
  if(rm>.2&&U4.path)u4Cancel();
- let steer=null,c=party[active],sp=c.speed*1.4;
+ let steer=null,c=party[active],sp=c.speed*.72;
  if(U4.path){let wp=U4.path[0];if(!wp){u4Cancel()}else{let d=dist(player,wp);if(d<(U4.path.length>1?14:6)){U4.path.shift();if(!U4.path.length){let cb=U4.pathCB;u4Cancel();if(cb)cb()}}else steer=u4Steer(wp.x-player.x,wp.y-player.y,U4.path.length>1?1:Math.min(1,d/(sp*dt+.01)))}}
  else if(U4.grid&&!player.dash){steer=u4GridStep(rx,ry,rm,dt,sp)}
  let saved=null;if(steer||U4.grid){saved={};for(let k of U4_MOVEKEYS){saved[k]=keys[k];keys[k]=false}}
  if(steer){joy.x=steer.x;joy.y=steer.y}else if(!U4.grid||player.dash){joy.x=s.x;joy.y=s.y}else{joy.x=joy.y=0}
- let sprint=(s.mag>.85||keys.shift)&&!player.dash;if(sprint)c.speed*=1.3;
+ let sprint=(keys.shift||(U4.touch&&s.mag>.93))&&!player.dash;if(sprint)c.speed*=1.65;
  let bx=player.x,by=player.y;
- try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.3;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
+ try{u4_oldUpdate(dt)}finally{if(sprint)c.speed/=1.65;if(saved)for(let k in saved)if(keys[k]===false)keys[k]=saved[k];joy.x=s.x;joy.y=s.y}
  if(U4.step){if(Math.hypot(player.x-bx,player.y-by)<.3)U4.stepT+=dt;else U4.stepT=0;if(U4.stepT>.35){U4.step=null;U4.stepT=0}}
  u4Frame(dt);u4Frame3(dt)};
 // cầm dọc: cả chiều sâu của ải nằm gọn trên màn -> giữ camera ở giữa ải theo chiều sâu, map không trôi lên xuống
@@ -267,7 +267,7 @@ function u4KeepActorVisible(){
  if(!U4V.port||!player)return;
  const px=U4V.px||1,foot=pr(player.x,player.y,0),head=pr(player.x,player.y,player.z||0);
  const left=(46+U4V.left)/px,right=VW-(46+U4V.right)/px;
- const ceiling=(U4V.top+158)/px+86+(foot[1]-head[1]);
+ const ceiling=(U4V.top+(globalThis.Signal61?.open?196:158))/px+86+(foot[1]-head[1]);
  const floor=VH-(U4V.bottom+240+Math.min(62,Math.max(20,VH*px-550)))/px;
  const lo=Math.min(floor,ceiling),hi=floor;
  const deltaX=(foot[0]-clamp(foot[0],left,right))/IZOOM;
@@ -307,7 +307,9 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
  u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
  u4RenderQuest(false)}
-function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
+function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');const gem=u4$('u4quest').querySelector('.u4gem'),rank=ldContract?.rank||'◆';
+ if(gem&&gem.textContent!==rank){gem.textContent=rank;gem.style.color=({F:'#cfdddc',E:'#8fd899',D:'#78c7ef',C:'#d0a9fc',B:'#f1ca69',A:'#ff965e',S:'#ff635b'})[rank]||''}
+ u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
  if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}else{u4$('u4arrow').style.transform='';u4$('u4dist').textContent='—'}
  if(!U4.expanded&&!full)return;let objs=u4Objectives();
  // Keep the actual pin button mounted across pointerdown/up and while it has focus.
@@ -359,7 +361,7 @@ function u4Fit(){let c=u4$('game');if(!c)return;let w=960,h=540,ay=.55,port=fals
 pr=function(x,y,z=0){let dx=x-ixCam,dy=y-iyCam;return [VW*.5+(IX*dx+IY*dy)*IZOOM,VH*U4V.ay+(-IY*dx+IX*dy)*ID*IZOOM-z*IZ*IZOOM]};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('resize',u4Mode);window.addEventListener('orientationchange',u4Mode)}
 try{u4Mode();u4Build();u4Fit()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}
-if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('load',()=>{try{u4Mode()}catch(e){}});if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener('resize',()=>{try{u4Mode()}catch(e){}})}
+if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('load',()=>{try{u4Mode()}catch(e){}});if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener('resize',()=>{try{if((window.visualViewport.scale||1)<=1.01)u4Mode()}catch(e){}})}
 
 /* v2 · mưa cho cảnh "anh em Quận 444 đi khám phá" ở menu (chỉ chạy khi menu đang hiện) */
 function u4SceneRain(){

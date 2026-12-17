@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const dom=fs.readFileSync('tests/khoi444.cjs','utf8').split('const ORDER=')[0];
 const c=vm.runInNewContext(dom+'\nc',{require,console,performance,structuredClone});
-for(const [,p] of fs.readFileSync('dist/index.html','utf8').matchAll(/<script src="([^"]+\.js)"><\/script>/g))
+for(const [,p] of fs.readFileSync('dist/index.html','utf8').matchAll(/<script src="([^"]+\.js)(?:\?[^"]*)?"><\/script>/g))
  vm.runInContext(fs.readFileSync('dist/'+p,'utf8'),c,{filename:p});
 const create=c.document.createElement;
 const rects=[];

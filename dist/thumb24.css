@@ -1,0 +1,93 @@
+/* A common thumb layout for the street and the practice room. Physical
+   positions stay fixed when combat, cooldowns or interact hints change. */
+body.u4touch #app {
+ --hand-right:max(8px,var(--hh-safe-right));
+ --hand-base:calc(8px + var(--hh-safe-bottom));
+ --hand-key:64px;
+ --hand-row:calc(var(--hand-base) + var(--hand-key) + 9px);
+ --hh-caption:calc(var(--hand-row) + 179px);
+}
+body.u4touch #app #viewport #q4skills:not(.hidden) {
+ left:auto;right:var(--hand-right);bottom:var(--hand-base);transform:none;
+ width:min(364px,calc(100% - var(--hand-right) - max(8px,var(--hh-safe-left))));
+ max-width:none;height:var(--hand-key);
+ display:grid;align-items:stretch;grid-template-columns:62px minmax(0,1fr) minmax(0,1.16fr);
+ grid-template-areas:"tool alt main";gap:8px;
+}
+body.u4touch #app #viewport #q4skills #q4skill0 {grid-area:main}
+body.u4touch #app #viewport #q4skills #q4skill1 {grid-area:alt}
+body.u4touch #app #viewport #q4skills button.v59 {
+ --v59-size:clamp(22px,6.8vw,29px);
+ box-sizing:border-box;width:100%;height:var(--hand-key);min-width:0;max-width:none;
+ grid-template-columns:var(--v59-size) minmax(0,1fr);
+ grid-template-rows:1fr auto;column-gap:6px;
+ padding:4px 6px 7px;border-radius:9px!important;
+ touch-action:none;-webkit-tap-highlight-color:transparent;
+}
+body.u4touch #app #viewport #q4skills button.v59 span {
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ overflow:hidden;overflow-wrap:anywhere;text-overflow:ellipsis;
+ font:700 12px/1.2 var(--face)!important;white-space:normal
+}
+body.u4touch #app #viewport #q4skills button.v59 small {
+ font:600 10px/1.2 var(--face)!important;font-variant-numeric:tabular-nums
+}
+body.u4touch #app #viewport #q4skills button.v59:is(#tap59reset,#q4dossierBtn) {
+ grid-area:tool;grid-template-columns:1fr;grid-template-rows:1fr auto;
+ justify-items:center;gap:1px;padding:4px 2px 6px;
+}
+body.u4touch #app #viewport #q4skills button:is(#tap59reset,#q4dossierBtn) .v59-icon {
+ grid-column:1;grid-row:1;width:24px;height:24px
+}
+body.u4touch #app #viewport #q4skills button:is(#tap59reset,#q4dossierBtn) span {
+ grid-column:1;grid-row:2;text-align:center;font-size:11px!important;
+}
+body.u4touch #app #viewport #q4skills button:is(#tap59reset,#q4dossierBtn) small {display:none}
+body.u4touch:not(.ui57-contrast) #app #viewport #q4skills button:is(#q4skill0,#q4skill1):not(:disabled) {
+ background:linear-gradient(125deg,color-mix(in srgb,var(--v59-ink) 18%,transparent),transparent 75%),var(--hh-pin),var(--hh-plate)!important;
+ border-color:color-mix(in srgb,var(--v59-ink) 63%,#967153)!important;
+}
+body.u4touch #app #viewport #q4skills button.v59:is(:active,.pressed) {
+ box-shadow:inset 0 0 0 2px currentColor,inset 0 0 16px var(--v59-ink)!important;
+}
+body.u4touch #app #viewport #q4skills button.v59:is([data-verb="ready"],[data-verb="cool"],[data-verb="low"])::after {
+ height:3px;bottom:3px;left:8px;right:8px;
+}
+body.u4touch #app #viewport #u4 #u4cluster {
+ --u4k:1;bottom:var(--hand-row);right:var(--hand-right);width:170px;height:173px;
+}
+body.u4touch #app #viewport #u4 #u4cluster .u4b {
+ padding:0;width:var(--s);height:var(--s);box-sizing:border-box;
+}
+body.u4touch #app #viewport #u4 #u4cluster #u4attack {
+ display:flex;--s:62px;--x:3px;--y:0px;width:62px;height:62px;
+}
+body.u4touch #app #viewport #u4 #u4cluster #u4dash {--s:52px;--x:77px;--y:5px}
+body.u4touch #app #viewport #u4 #u4cluster #u4jump {--s:48px;--x:5px;--y:69px}
+body.u4touch #app #viewport #u4 #u4cluster #u4over {--s:48px;--x:63px;--y:69px}
+body.u4touch #app #viewport #u4 #u4cluster #u4bag {--s:48px;--x:120px;--y:69px}
+body.u4touch #app #viewport #u4 #u4cluster #u4sup0 {--s:48px;--x:63px;--y:125px}
+body.u4touch #app #viewport #u4 #u4cluster #u4sup1 {--s:48px;--x:5px;--y:125px}
+body.u4touch #app #viewport #u4 #u4cluster button.u4b#u4act {
+ display:flex;--s:48px;--x:120px;--y:125px;width:48px;height:48px
+}
+body.u4touch #app #viewport #u4 #u4cluster #u4act span {font-size:17px}
+body.u4touch #app #viewport #u4 #u4cluster .u4b small {font-size:9px;line-height:1.2}
+body.u4touch #app #viewport #u4 #u4cluster .u4sup small {bottom:-4px;padding-inline:3px}
+body.u4land #app #viewport #q4skills:not(.hidden) {
+ max-width:calc(100% - var(--hand-right) - var(--hh-safe-left) - 156px)
+}
+body.u4land #app #viewport #ldRadio {
+ bottom:var(--hand-row)!important;left:45%!important;max-width:min(36vw,360px)!important
+}
+@media (max-width:354px) {
+ body.u4portrait #app #viewport #q4skills:not(.hidden) {grid-template-columns:55px minmax(0,1fr) minmax(0,1.14fr);gap:6px}
+ body.u4portrait #app #viewport #q4skills button.v59 {--v59-size:21px;column-gap:4px;padding-inline:4px}
+ body.u4portrait #app #viewport #q4skills button.v59 span {font-size:11px!important}
+}
+@media (max-height:359px) and (orientation:landscape) {
+ body.u4land #app {--hand-key:56px;--hand-base:calc(5px + var(--hh-safe-bottom))}
+}
+@media (min-height:580px) {
+ body:not(.u4touch) #app #viewport #q4skills :is(#q4skill0,#q4skill1) {min-height:54px}
+}
