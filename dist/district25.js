@@ -69,7 +69,10 @@ function collect(){let p=player;for(let c of crystals)if(!c.got&&dist(c,p)<29&&p
 function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[active];ldTick(dt);if(mode!=='play')return;
  if(toastTimer>0&&(toastTimer-=dt)<=0)$('notice').style.opacity=0;for(let k of ['inv','dash','attack'])p[k]=Math.max(0,p[k]-dt);dashCD=Math.max(0,dashCD-dt);atkCD=Math.max(0,atkCD-dt);scanCD=Math.max(0,scanCD-dt);let prev=over;over=Math.max(0,over-dt);if(prev&&!over)toast('TRỞ VỀ DẠNG CƠ BẢN');buffs=buffs.map(t=>t-dt).filter(t=>t>0);shield=Math.max(0,shield-dt);flash=Math.max(0,flash-dt);supportCD=supportCD.map(t=>Math.max(0,t-dt));summons=summons.filter(s=>(s.t+=dt)<s.max);shake=Math.max(0,shake-dt);c.energy=Math.min(100,c.energy+dt*18*(ldHas('energy')?1.6:1));supports().forEach((i,k)=>{if(i===1&&(keys['support'+k]||keys[String(k+1)]))support(i)});
  let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let mag=Math.hypot(sx,sy);
- let dx=IX*sx-IY*sy,dy=IY*sx+IX*sy,dd=Math.hypot(dx,dy);if(dd>.08){dx/=Math.max(1,dd);dy/=Math.max(1,dd);if(!p.dash){p.dx=dx/(Math.hypot(dx,dy)||1);p.dy=dy/(Math.hypot(dx,dy)||1);if(Math.abs(sx)>.08)p.face=sx<0?-1:1}}else{dx=dy=0}if(keys.j||keys.attack)attack(true);let speed=c.speed*.72*(over?1.16:1)*(ldHas('speed')?1.16:1);if(p.dash){dx=p.dx;dy=p.dy;speed=510;if(Math.random()<.4)burst(p.x,p.y,'#aaf1bd',2)}
+ let dx=IX*sx-IY*sy,dy=IY*sx+IX*sy,dd=Math.hypot(dx,dy);if(dd>.08){dx/=Math.max(1,dd);dy/=Math.max(1,dd);if(!p.dash){p.dx=dx/(Math.hypot(dx,dy)||1);p.dy=dy/(Math.hypot(dx,dy)||1);if(Math.abs(sx)>.08)p.face=sx<0?-1:1}}else{dx=dy=0}// Only the held repeat needs a target. A fresh key/touch and a buffered tap
+ // still go through the normal wind-up, even in an empty street.
+ if((keys.j||keys.attack)&&atkCD<=0&&!globalThis.Q444LivingWorld?.state?.pending&&targets(p,active===0?(over>0?110:86):500).length)attack(true);
+ let speed=c.speed*.72*(over?1.16:1)*(ldHas('speed')?1.16:1);if(p.dash){dx=p.dx;dy=p.dy;speed=510;if(Math.random()<.4)burst(p.x,p.y,'#aaf1bd',2)}
  let blend=p.dash||globalThis.U4?.grid|| (typeof U4!=="undefined"&&U4.grid)?1:1-Math.exp(-dt*(dd>.08?10:17));if(p.attack>0&&!p.dash)speed*=.56;p.vx+=(dx*speed-p.vx)*blend;p.vy+=(dy*speed-p.vy)*blend;if(Math.abs(p.vx)<.4)p.vx=0;if(Math.abs(p.vy)<.4)p.vy=0;moveO(p,p.vx*dt,p.vy*dt,16);if(!p.ground){p.vz-=580*dt;p.z+=p.vz*dt;if(p.z<=0){p.z=0;p.ground=true;p.jumps=0;p.vz=0}}p.frame+=dt*(mag>.1?10:3);ixCam+=(p.x-ixCam)*Math.min(1,dt*7);iyCam+=(p.y-iyCam)*Math.min(1,dt*7);
  for(let e of enemies){if(e.dead)continue;for(let k of ['hit','stun','marked','frozen','atk'])e[k]=Math.max(0,(e[k]||0)-dt);if(e.qAI)continue;if(e.ai&&typeof q4AI==='function'&&q4AI(e,p,dt))continue;let d=dist(e,p);if(!e.stun&&d<286&&visible(e,p)){let ex=(p.x-e.x)/(d||1),ey=(p.y-e.y)/(d||1);e.dir=IX*ex+IY*ey<0?-1:1;let reach=e.type==='fly'?105:35;if(d>reach)moveO(e,ex*dt*(e.type==='fly'?70:92)*ldDifficulty(),ey*dt*(e.type==='fly'?70:92)*ldDifficulty(),16);else if(!e.atk){e.atk=e.type==='fly'?2.1:1.15;if(e.type==='fly')projectiles.push({x:e.x,y:e.y,z:28,vx:ex*175,vy:ey*175,life:1.6,enemy:true,dmg:12,color:'#fa5a8b'});else hurt(14)}}else if(!e.stun&&d>320){let a=Math.sin(areaTime*.55+e.phase)*.5,tx=e.baseX+Math.sin(areaTime*.45+e.phase)*22,ty=e.baseY+Math.cos(areaTime*.45+e.phase)*20;moveO(e,(tx-e.x)*dt,(ty-e.y)*dt,13)}}
  if(boss&&!boss.dead){let b=boss;for(let k of ['stun','frozen','marked','flash'])b[k]=Math.max(0,(b[k]||0)-dt);let d=dist(p,b);if(d<340)b.awake=true;if(b.awake&&!b.stun){b.timer-=dt;if(b.action==='warn'&&b.timer<=0){let a=Math.atan2(p.y-b.y,p.x-b.x),count=b.hp<b.max*.45?12:8;for(let i=0;i<count;i++){let k=a+i*Math.PI*2/count;projectiles.push({x:b.x,y:b.y,z:35,vx:Math.cos(k)*205,vy:Math.sin(k)*205,life:2.3,enemy:true,dmg:20,color:'#ff665b'})}if(d<125)hurt(24);b.action='idle';b.timer=2.4}else if(b.action==='idle'&&b.timer<=0){b.action='warn';b.timer=.85}else if(b.action==='idle'&&d<250&&d>90){moveO(b,(p.x-b.x)/d*48*dt,(p.y-b.y)/d*48*dt,42)}}}
@@ -135,7 +138,16 @@ function drawBuilding(b,t){
  if(k===7||k===11){label(x+w*.5,Y+4,h-38,'444','#c75049',38)}
  ctx.restore()
 }
-function shadow3(x,y,r=20){let q=pr(x,y);ctx.fillStyle='#0306098f';ctx.beginPath();ctx.ellipse(q[0],q[1],r,Math.max(4,r*.4),0,0,Math.PI*2);ctx.fill()}
+function shadow3(x,y,r=20){
+ const [u,v]=pr(x,y),dawn=globalThis.Q4Street?.scene?.()===2;
+ const shade=(dx,dy,w,h,angle,ink)=>{
+  ctx.fillStyle=ink;ctx.beginPath();ctx.ellipse(u+dx,v+dy,w,h,angle,0,Math.PI*2);ctx.fill()
+ };
+ // The low sun projects down the same diagonal as the canal rail.
+ if(dawn)shade(r*.93,r*.51,r*1.53,r*.43,.52,'#140e2866');
+ shade(0,1,r*1.24,Math.max(4,r*.43),-.05,'#03051551');
+ shade(0,0,r*.85,Math.max(3,r*.28),-.05,'#020611ad')
+}
 function streetProp(x,y,k){if(!inView(x,y,80))return;let q=pr(x,y),col=stage?'#7ce3a3':'#ffc180';box3(x-4,y-4,0,8,8,65,'#605748','#332f2b','#aaa18a');box3(x-4,y-4,62,34,8,5,'#6c6154','#3b3931','#b3baa4');let g=pr(x+25,y+3,62);light(g[0],g[1],65,stage?'#63e8bb30':'#ffb26032');ground(x-14,y-18,57,33,stage?'#6bf0bd13':'#ffb56a15');ctx.fillStyle=col;ctx.fillRect(g[0]-4,g[1]-2,8,4)}
 // Small street objects use the same oblique projection as their collision footprint.
 // Rasterize their static detail once. The lamps, glints and pickup motion stay live.
@@ -287,7 +299,14 @@ function mob25(e,t){
  const size=globalThis.Q59Size,z=e.type==='fly'?32+Math.sin(t*5+e.phase)*8:0,q=pr(e.x,e.y,z);
  const h=size?.height(e)??(e.mutated?72:e.type==='fly'?44:55);
  shadow3(e.x,e.y,h*.42);
- sprite('crawler',q[0],q[1],h,e.dir,(e.hit>0?.65:1)*(size?.alpha(e,q,h)??1),e.type==='fly'?.78:1);
+ const recoil=globalThis.Q59FX?.recoil(e,q,h);
+ if(recoil)ctx.save();
+ if(recoil){
+  ctx.translate(q[0]+recoil.dx,q[1]+recoil.dy);ctx.rotate(recoil.angle);
+  ctx.translate(-q[0],-q[1]);
+ }
+ sprite('crawler',q[0],q[1],h,e.dir,(size?.alpha(e,q,h)??1),e.type==='fly'?.78:1);
+ if(recoil)ctx.restore();
  if(e.frozen>0){light(q[0],q[1]-h*.5,h*.57,'#c0edff88');ctx.strokeStyle='#d5f4ff';ctx.strokeRect(q[0]-h*.45,q[1]-h,h*.9,h)}
  if(e.marked>0)label(e.x,e.y,z+(size?.z(h,e.qKind?31:17)??61),'⌖','#83fddd');
  if(size)return size.bar(e,q,h);
@@ -585,8 +604,15 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
 
 function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);shadow3(o.x,o.y,isPlayer?19:16);if(isPlayer){if(shield)light(q[0],q[1]-30,45,'#afe9ff65');if(over)light(q[0],q[1]-30,54,chars[i].color+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=chars[i].color;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],21,10,0,0,7);ctx.stroke()}
  let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);actor57(i,o,t,q,pose,h,moving,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1,isPlayer);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
+// Keep parked bikes visible as cover, but ease them back under a nearby fighter.
+function streetCover60(b,t){
+ if(b.kind!=='bike'&&b.sgId!=='xe-may')return drawBuilding(b,t);
+ const a=pr(b.x+b.w/2,b.y+b.d),p=pr(player.x,player.y,player.z||0);
+ const fade=clamp((78-Math.abs(a[0]-p[0]))/40,0,1)*clamp((71-Math.abs(a[1]-p[1]+19))/35,0,1);
+ ctx.save();ctx.globalAlpha*=1-.75*fade;drawBuilding(b,t);ctx.restore();
+}
 function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
- for(let b of buildings)queue.push({d:depth(b.x,b.y+b.d),fn:()=>drawBuilding(b,t)});for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
+ for(let b of buildings)queue.push({d:depth(b.x,b.y+b.d),fn:()=>streetCover60(b,t)});for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
  for(let c of crystals)if(!c.got)add(c.x,c.y,()=>drawCrystal(c,t));for(let s of specimens)if(!s.got)add(s.x,s.y,()=>drawSample(s,t));
  for(let h of heals)if(!h.got)add(h.x,h.y,()=>streetKit60.heal(h,t));
  if(ldAccepted)for(let l of ldLocations)add(l.x,l.y,()=>{let q=pr(l.x,l.y,5);shadow3(l.x,l.y,15);ctx.strokeStyle=ldUsed.has(l.id)?'#89847a':l.color;ctx.lineWidth=1.5;ctx.strokeRect(q[0]-9,q[1]-9,18,18);label(l.x,l.y,19,ldUsed.has(l.id)?'✓':'E',l.color,11);if(dist(l,player)<115)label(l.x,l.y,34,l.name,l.color,12)});

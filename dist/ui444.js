@@ -267,7 +267,7 @@ function u4KeepActorVisible(){
  if(!U4V.port||!player)return;
  const px=U4V.px||1,foot=pr(player.x,player.y,0),head=pr(player.x,player.y,player.z||0);
  const left=(46+U4V.left)/px,right=VW-(46+U4V.right)/px;
- const ceiling=(U4V.top+158)/px+86+(foot[1]-head[1]);
+ const ceiling=(U4V.top+(globalThis.Signal61?.open?196:158))/px+86+(foot[1]-head[1]);
  const floor=VH-(U4V.bottom+240+Math.min(62,Math.max(20,VH*px-550)))/px;
  const lo=Math.min(floor,ceiling),hi=floor;
  const deltaX=(foot[0]-clamp(foot[0],left,right))/IZOOM;

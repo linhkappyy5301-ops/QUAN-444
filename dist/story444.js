@@ -11,7 +11,7 @@ const ESC=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Math.max(0,Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const pad=n=>String(n).padStart(2,'0');
-const S0=()=>({v:1,seen:[],flags:{},lost:0,returned:0,base:null,lastN:0,boss:0,path:'',endings:[],mem:[]});
+const S0=()=>({v:1,seen:[],flags:{},lost:0,returned:0,base:null,lastN:0,boss:0,path:'',endings:[],mem:[],trail:[]});
 let S=S0();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){const d=S0();
  if(Array.isArray(r.seen))d.seen=[...new Set(r.seen.filter(n=>Number.isInteger(n)&&n>=0&&n<16))];
@@ -21,6 +21,9 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='obje
  d.path=r.path==='nho'||r.path==='giao'?r.path:'';
  if(Array.isArray(r.endings))d.endings=[...new Set(r.endings.filter(x=>x==='trang'||x==='den'))];
  if(Array.isArray(r.mem))d.mem=r.mem.filter(x=>typeof x==='string').slice(-12);
+ // Only store keys into the encounter catalogue, never player-provided text.
+ if(Array.isArray(r.trail))d.trail=r.trail.filter(a=>Array.isArray(a)&&a.length===3&&
+   a.every(Number.isInteger)&&a[0]>=0&&a[0]<=10&&a[1]>=0&&a[1]<3&&a[2]>=0&&a[2]<2).slice(-16);
  S=d}}catch(e){}
 // Người chơi cũ: cốt truyện tính từ lúc cập nhật, không bắt chơi lại.
 if(S.base==null)S.base=(typeof LD!=='undefined'&&LD.completed)||0;
@@ -374,9 +377,9 @@ selectHero=function(){const a=arguments,self=this;if(T.tape)return;
  // Hero selection always opens directly. Only the archive can play the prologue.
  return _sel.apply(self,a)};
 const _hq=ldHQ;
-ldHQ=function(){if(T.tape)return;const d=due();if(d>0)return play(d,()=>ldHQ());_hq.apply(this,arguments);decorateHQ()};
+ldHQ=function(){if(T.tape)return;_hq.apply(this,arguments);decorateHQ()};
 const _board=ldBoard;
-ldBoard=function(reroll=true,filter=null){if(T.tape)return;const d=due();if(d>0)return play(d,()=>ldBoard(reroll,filter));_board.call(this,reroll,filter);decorateBoard()};
+ldBoard=function(reroll=true,filter=null){if(T.tape)return;_board.call(this,reroll,filter);decorateBoard()};
 
 // ---------- Hợp đồng cốt truyện: đêm đầu tiên + băng cuối ----------
 function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy nghe tiếng lạ ở đầu hẻm. Đi một vòng cho quen tay chân: hạ vài dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
@@ -410,7 +413,6 @@ ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found===
  save();
  try{const dlg=$('dialog'),h=dlg&&dlg.querySelector('h2');if(!h)return;let html='';
   if(flag('dem'))html+='<div class="a5popline">BẢN ĐIỂM DANH · còn <b>'+fmt(pop())+'</b> tên'+(lostNow?' <i>(−'+lostNow+' đêm nay)</i>':'')+'</div>';
-  const d=due();if(d>0){const t=TAPES.find(x=>x.id===d);html+='<div class="a5newtape"><b>◉ CÓ BĂNG MỚI GỬI TỚI TRỤ SỞ</b><span>'+ESC(t.code+' · '+t.name)+'</span><small>Băng sẽ phát khi bạn rời màn hình này</small></div>'}
   if(html)h.insertAdjacentHTML('afterend',html)}catch(e){}};
 
 // ---------- Trụ sở: băng ghi hình + trả ký ức ----------
@@ -451,8 +453,8 @@ if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(()=>{
 });
 const _upd=update;
 update=function(dt){_upd.apply(this,arguments);if(mode!=='play'||ldContract?.dem)return;
- if(G.radioIn>0&&(G.radioIn-=dt)<=0){try{ldSpeak('TẦN SỐ 444','Điểm danh 04:44 · Quận 444 còn '+fmt(pop())+' tên.',-1,true)}catch(e){}}
- if(typeof found==='number'){if(found>G.found&&flag('anh')&&Math.random()<.6)memToast();G.found=found}};
+ if(!globalThis.Q61&&G.radioIn>0&&(G.radioIn-=dt)<=0){try{ldSpeak('TẦN SỐ 444','Điểm danh 04:44 · Quận 444 còn '+fmt(pop())+' tên.',-1,true)}catch(e){}}
+ if(typeof found==='number'){if(!globalThis.Q61?.showing&&found>G.found&&flag('anh')&&Math.random()<.6)memToast();G.found=found}};
 const _hit=hitEnemy;
 hitEnemy=function(e){const was=!!(e&&e.dead);_hit.apply(this,arguments);try{if(e&&!was&&e.dead&&flag('anh')&&Math.random()<.08&&globalThis.Q4J)Q4J.num(e.x,e.y,58,pick(OBJ),'#c9c1b0')}catch(_){}};
 const _dg=drawGround;
@@ -461,7 +463,19 @@ drawGround=function(t){_dg.apply(this,arguments);if(!G.wall.length||(mode!=='pla
  for(const w of G.wall){const q=pr(w.x,w.y,0);if(q[0]<-160||q[0]>VW+160||q[1]<-40||q[1]>VH+40)continue;ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(w.r);ctx.scale(1,.62);ctx.globalAlpha=.34;ctx.fillStyle='#efe6d2';ctx.fillText(w.n,0,0);if(w.x2){const m=ctx.measureText(w.n).width;ctx.globalAlpha=.5;ctx.fillStyle='#c2343c';ctx.fillRect(-m/2-4,-6,m+8,2.4)}ctx.restore()}
  ctx.restore()};
 
-globalThis.Q4S={get state(){return S},TAPES,flag,pop,due,play,nights,goodNeed,isGood,
+// Only deliberate field choices advance the story. B3 still requires a win.
+function resolveField(id,index){
+ if(!Number.isInteger(id)||![0,1].includes(index)||S.seen.includes(id)||
+    (id===0?S.seen.length>0:id!==due()))return false;
+ const tape=TAPES.find(t=>t.id===id);if(!tape)return false;
+ if(id===3)S.flags[index?'giau':'hoi']=1;
+ if(id===6)S.path=index?'nho':'giao';
+ S.seen.push(id);S.lastN=nights();tape.end?.();save();return true;
+}
+function remember(id,variant,index){
+ S.trail.push([id,variant,index]);S.trail=S.trail.slice(-16);save()
+}
+globalThis.Q4S={resolveField,remember,get state(){return S},TAPES,flag,pop,due,play,nights,goodNeed,isGood,
  open:tapesUI,give:giveUI,returnMem:give,
  ui:{next,skip,choose,close,choice:()=>T.choice,playing:()=>T.tape&&T.tape.id},
  reset(){S=S0();S.base=LD.completed||0;save()}};

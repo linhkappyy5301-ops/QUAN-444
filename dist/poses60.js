@@ -30,6 +30,18 @@
  function link(c,x,y,a,b,w,col){
   c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke();
  }
+ // The three focus marks move with the rotated lens or nocked arrow.
+ function focus(c,p,size,ink){
+  if(p<=0||p>=.34||globalThis.Q4J?.state?.reduce)return;
+  const k=Math.min(1,p/.25);
+  c.save();c.scale(size,size);c.globalAlpha*=.34+.66*k;
+  for(let j=-1;j<=1;j++){
+   const r=1.45+(1-k)*2.7;
+   link(c,r,j*r*.78,r+1.3,j*(r+1.3)*.78,.25,ink);
+  }
+  if(p>.14)patch(c,[-1,0,-.15,-.16,.05,-1.58,.26,-.13,2.02,0,.19,.18,.06,1.5,-.13,.26],'#fff9e5');
+  c.restore();
+ }
  // Two sets of physical landmarks, recorded in the native sprite coordinates.
  const dRig=[
   {w:473,h:564,cx:232,belt:[220,362],joint:[189,242],lens:[445,219,23],
@@ -65,6 +77,7 @@
   c.beginPath();c.ellipse(0,0,.37,.78,0,0,Math.PI*2);c.stroke();
   c.fillStyle=blink>.2?'#fff4db':'#29aead';c.beginPath();
   c.ellipse(.04,0,.13+.32*blink,.22+.78*blink,0,0,Math.PI*2);c.fill();
+  focus(c,p,1,'#ffe299');
   if(blink>.1){
    c.globalAlpha*=blink;
    patch(c,[-.35,0,-.06,-.32,.21,-1.86,.31,-.33,2.28,0,.33,.24,.11,1.97,-.09,.33],'#fff8e6');
@@ -122,6 +135,7 @@
    c.save();c.translate(tx+travel,ty);c.scale(f,f);
    patch(c,[2,0,-43,-20,-32,-5,-63,0,-32,5,-43,20],hue);
    patch(c,[0,0,-29,-7,-22,0,-29,7],'#fff');
+   focus(c,p,23,hue);
    c.restore();
   }
   c.restore();

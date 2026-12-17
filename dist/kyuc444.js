@@ -88,16 +88,7 @@ document.addEventListener('keydown',e=>{if(mode!=='perk'||!K.pending||e.repeat)r
 // ---------- Mốc mở bảng ----------
 if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
  if(ldContract!==K.contract){K.contract=ldContract;reset();
-  if(ldAccepted&&!ldContract?.quick60&&(LD.completed||0)>=1){
-   const started=ldContract;
-   function opening(){
-    if(started!==ldContract||!ldAccepted||mode!=='play'||K.pending)return;
-    const entry=globalThis.Q444LivingWorld?.state.scene;
-    if(entry){entry.onEnd=opening;return}
-    offer(null);
-   }
-   setTimeout(opening,650);
-  }}
+ }
  if(K.shield)shield=Math.max(shield,4);
 });
 const _adv=q4Advance;

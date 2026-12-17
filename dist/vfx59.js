@@ -41,7 +41,7 @@
  function action(kind,i,duration,opts={}){
   const e=emit(kind,i,player,duration,opts);
   if(!poses[i]||poses[i].kind==='attack'||kind!=='attack')poses[i]={kind,i,age:0,duration:Math.min(duration,.49),dir:e.dir};
-  G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0});
+  G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0,step:e.step||0});
   return e;
  }
  function face(t){return t?(IX*(t.x-player.x)+IY*(t.y-player.y)<0?-1:1):player.face||1}
@@ -101,7 +101,16 @@
   if(!t||!(hp>0&&t.hp<hp)||!player||mode!=='play')return;
   ensure();
   const i=casting?.i??(own?active:1),strong=t.dead||J.fin||casting?.kind==='ult'||!!Q.rush;
-  emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift:t===boss?57:t.type==='fly'?46:22});
+  const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift:t===boss?57:t.type==='fly'?46:22});
+  if(!J.reduce&&t!==boss&&!t.qAI&&t.dem==null){
+   if(!t.dead)hit.target=t;
+   else{
+    const art=t.ai?q4Spr(t.type==='pounce'?'pounce:leap':t.type+':0'):assets.crawler;
+    if(art&&(art.naturalWidth||art.width)){
+     hit.fall={art,h:G.Q59Size?.height(t)||46,face:t.dir||1,fly:t.type==='fly'};
+    }
+   }
+  }
   G.Q59Sound?.play('hit',i,{...at(t),strong});
   if(!own||casting?.kind==='support')return;
   const k=links.findIndex(b=>b.end>tick&&b.marked.includes(t));
@@ -340,6 +349,15 @@
    if(b.enemy||!inView(b.x,b.y,90))continue;
    const [x,y]=pos(b),a=Math.atan2((-IY*b.vx+IX*b.vy)*ID,IX*b.vx+IY*b.vy);
    spin(x,y,a);const p=palette(b.type==='arrow'?2:1);
+   if(!J.reduce){
+    // Stagger the highlights along the projectile in its actual direction.
+    const t=Math.floor(tick*24)%4;
+    for(let j of [-1,1]){
+     const z=-12-6*((t+(j>0?2:0))%4);
+     path(p[0],z-22,j*6,z-4,j*4.8,z,j*3.3);
+     if(b.type!=='arrow')ctx.fillRect(z-18,j*5,3,2);
+    }
+   }
    if(b.type==='arrow'){
     path(p[1],-44,0,1,-3,12,0,1,3);
     path(p[0],-38,0,2,-1,11,0,2,1);
@@ -387,10 +405,34 @@
   ctx.fillText(chars[i].evolution.toUpperCase(),96,44,w-107);
   ctx.restore();
  }
+ // Render offsets only. The hitbox, ground shadow and target brackets stay put.
+ function recoil(t){
+  if(!t.hit||J.reduce)return null;
+  const e=fx.findLast(a=>a.target===t);if(!e)return null;
+  const k=cap(e.age/.18),r=(1-k*k)*(.6+.4*ease(k*5));
+  return {dx:e.dir*r*13,dy:-r*6,angle:e.dir*r*.23};
+ }
+ function fallen(e){
+  const {art,h,face,fly}=e.fall,k=cap(Math.floor(e.age*24)/7);
+  if(k>=1)return;
+  const [x,y]=pos(e,fly?32:0),w=h*(art.naturalWidth||art.width)/(art.naturalHeight||art.height)*(fly?.78:1);
+  const lift=4*k*(1-k);
+  ctx.save();ctx.translate(x+e.dir*(12+42*ease(k)),y-5-17*lift+12*k*k);
+  ctx.rotate(e.dir*(.24+k*1.05));ctx.scale(face,1);
+  ctx.globalAlpha=1-cap((k-.48)/.52);
+  ctx.filter='brightness(.36)';ctx.drawImage(art,-w*.5,-h,w,h);
+  ctx.restore();
+ }
  function paint(){
   if(!player||owner!==player||mode!=='play')return;
   ctx.save();
   trails59();
+  const pending=!J.reduce&&G.Q444LivingWorld?.state?.pending;
+  if(pending&&pending.p===player&&pending.i===active&&G.Q60Ink?.windup){
+   const [x,y]=pos(player);ctx.save();ctx.translate(x,y);
+   G.Q60Ink.windup(ctx,pending,palette(active));ctx.restore();
+  }
+  if(!J.reduce)for(const e of fx)if(e.fall&&inView(e.x,e.y,180))fallen(e);
   let scene=null;
   for(const e of fx){
    if(e.kind==='evolve')scene=e;
@@ -416,6 +458,6 @@
   if(scene&&!J.reduce)cutin(scene);
   ctx.restore();
  }
- G.Q59FX={skill,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,
+ G.Q59FX={skill,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,recoil,
   counts:()=>({effects:fx.length,links:links.length,trails:trails.length})};
 })();

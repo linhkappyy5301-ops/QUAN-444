@@ -8,13 +8,13 @@
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
   ['Giao chiến',['J','Giữ để đánh'],['U · I','Ra chiêu (hoặc R · V)'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
-  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['F','Ưu tiên trò chuyện'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['F · Z / C','Nói chuyện · chọn lời đáp'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  const phone=[
   ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
   ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
   ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Dùng kỹ năng'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
-  ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Cổng mở','Đi vào để nhận thưởng']]
+  ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Lời gọi','Chạm một trong hai câu'],['Cổng mở','Đi vào để nhận thưởng']]
  ];
  let tab=0;
  help.innerHTML='<div class="h60cover"><img alt="" src="assets/human-idle.png"><h2>Điều khiển</h2></div><nav aria-label="Nhóm điều khiển"></nav><section></section><button type="button" class="close60">Xong</button>';
@@ -183,7 +183,7 @@
   }
   const k=e.key.length===1?e.key.toLowerCase():e.key;
   if(G.Q444StreetHub?.active)return;
-  if(G.Q444LivingWorld?.state.scene){swallow(e);if(["Enter","Escape"," "].includes(k))G.Q444LivingWorld.endScene();return;}
+
   if(help.open){
    if(k==='Escape'||k==='?'||k==='/'){swallow(e);if(!e.repeat)help.close()}
    else if(['ArrowRight','ArrowLeft'].includes(k)){swallow(e);page((tab+(k==='ArrowRight'?1:3))%4)}

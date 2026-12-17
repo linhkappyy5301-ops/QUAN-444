@@ -22,18 +22,18 @@
 #streetHub button:focus-visible{outline:2px solid #88e2d3;outline-offset:1px}
 #streetHub button:active:enabled{filter:brightness(1.2)}
 #streetHub .shHead,#streetHub .shBottom{
- display:flex;align-items:center;gap:12px;flex:none;padding:7px 14px;
+ display:flex;align-items:center;gap:10px;flex:none;padding:4px 10px;
  background:repeating-linear-gradient(175deg,#f7c89b05 0 1px,transparent 1px 5px),#111516;
 }
 #streetHub .shHead{border-bottom:1px solid #92623e}
-#shZone{font:700 clamp(19px,4.8vw,27px)/1.2 var(--press444,system-ui,sans-serif);letter-spacing:.025em}
+#shZone{font:700 clamp(18px,4.6vw,24px)/1.2 var(--press444,system-ui,sans-serif);letter-spacing:.025em}
 #streetHub #shPace{margin-left:auto;color:#aee8de;--accent:#aee8de}
 #streetHub #shPace[aria-pressed=true]{background:#193330;border-color:#7ed8c7}
 #streetHub :is(#shExit,#shHide){padding:6px;width:44px}
 #streetHub .shView{position:relative;flex:1;min-height:0;overflow:hidden}
 #shCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #streetHub .shMini{
- position:absolute;right:12px;top:12px;width:clamp(152px,19vw,246px);box-sizing:border-box;
+ position:absolute;right:12px;top:12px;width:clamp(145px,17vw,216px);box-sizing:border-box;
  background:var(--plate);border:1px solid #b77a53;box-shadow:var(--rim);border-radius:5px;padding:5px
 }
 #shMap{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
@@ -45,8 +45,8 @@
 }
 #streetHub .shLight{width:7px;height:7px;flex:none;border-radius:50%;background:#8cffe7;box-shadow:0 0 9px #65b89e}
 #streetHub .shBottom{border-top:1px solid #956544;justify-content:center}
-#streetHub .shBottom button{flex:1;max-width:165px;min-height:53px}
-#streetHub #shAct{flex:1.5;max-width:238px;--accent:#ffdda1;background:linear-gradient(105deg,#58251c,#8e3025,#652a23);border-color:#cc8358}
+#streetHub .shBottom button{flex:1;max-width:155px;min-height:47px}
+#streetHub #shAct{flex:1.5;max-width:214px;--accent:#ffdda1;background:linear-gradient(105deg,#58251c,#8e3025,#652a23);border-color:#cc8358}
 #streetHub #shAct:disabled{background:var(--plate);border-color:#79523a}
 #streetHub kbd{font:700 12px monospace;border:1px solid #cc966b;padding:3px 4px;background:#171312;color:#ffdda7}
 #streetHub :is(#shDrawer,#shTalk){
@@ -71,10 +71,10 @@
 #shTalk strong{font-size:21px;color:#f4bf8e}
 #shTalk p{margin:2px 0 10px;line-height:1.35;color:#fff2d9}
 @media(max-width:600px),(pointer:coarse){
- #streetHub .shMini{right:7px;top:7px;width:clamp(126px,39vw,162px);padding:4px}
- #streetHub .shHead,#streetHub .shBottom{gap:6px;padding:6px 8px}
+ #streetHub .shMini{right:7px;top:7px;width:clamp(118px,35vw,148px);padding:4px}
+ #streetHub .shHead,#streetHub .shBottom{gap:6px;padding:4px 7px}
  #streetHub button{font-size:15px;padding:5px 7px}
- #streetHub .shBottom button{flex-direction:column;gap:3px;font-size:14px;min-height:57px}
+ #streetHub .shBottom button{flex-direction:column;gap:3px;font-size:14px;min-height:51px}
  #streetHub .shBottom button span{white-space:nowrap}
  #streetHub kbd{display:none}
  #streetHub .shStatus{left:7px;bottom:7px;font-size:14px}
@@ -88,3 +88,16 @@
  #streetHub #shDrawer{width:min(548px,calc(100% - 24px))}
  #streetHub #shStores button{min-height:58px;font-size:14px}
 }
+
+#streetHub .shStick{
+ position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
+ width:86px;height:86px;border:1px solid #eec489ac;border-radius:50%;
+ background:#0d141a66;box-shadow:inset 0 0 15px #06090aaa;pointer-events:none
+}
+#streetHub .shStick i{
+ width:34px;height:34px;border-radius:50%;border:2px solid #ffdfad;
+ background:#975337ca;box-shadow:0 2px 8px #06090a80
+}
+#streetHub .shStatus{font-size:13px}
+#streetHub .shMini{transition:opacity .16s}
+#streetHub .shMini.dim:not(:hover){opacity:.28}
