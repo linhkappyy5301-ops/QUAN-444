@@ -4,10 +4,6 @@
  'use strict';
  const rigs={
   original:[[111,139,194,231,153,68,157,218],[135,138,226,272,176,77,184,203]],
-  'linh-bang':[[153,120,233,271,190,46,199,197],[155,122,238,280,197,49,202,195]],
-  'linh-hoa':[[131,128,227,270,190,48,185,210],[134,126,232,276,193,50,191,209]],
-  'linh-hoang':[[138,125,226,271,179,52,192,198],[141,121,231,274,188,44,192,204]],
-  'linh-loi':[[142,129,231,272,192,45,194,208],[151,128,237,281,193,51,198,203]]
  };
  const colour=['#c5f6ff','#d28bff','#44daff'],edge=['#2394ce','#7527c2','#1761c7'];
  const s=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)};
@@ -66,15 +62,42 @@
   const G=globalThis,api=G.Q444Skins,form=+!!evo;
   const id=kind==='support'?0:[0,1,2].includes(crystal)?crystal:0;
   const change=kind==='ult',k=Math.max(0,Math.min(1,progress)),h=height/230;
+  // New hairstyles, bows and wing silhouettes cross the original mask seams.
+  // Preserve each silhouette and let its own arrowhead drive the release trail.
+  if(skin!=='original'){
+   const cell=G.Q444_LINH_SKIN_DATA?.[skin]?.[evo?'elf':'human']?.[change?0:3];
+   if(!cell||!api?.linInk)return false;
+   const draw=s(k/.30)-s((k-.31)/.14),snap=s((k-.32)/.10)-s((k-.44)/.47);
+   const rise=Math.sin(k*Math.PI);
+   c.save();
+   try{
+    c.globalAlpha=alpha;c.scale(face*h,h);
+    c.translate(-5*draw-8*snap,-(evo?11+8*rise:0));
+    c.rotate(change?-.06*rise:-.058*draw+.073*snap);
+    if(!api.linInk(c,skin,evo,change?0:3,0,0,230,1,alpha))return false;
+    if(change){
+     c.globalAlpha*=rise;
+     for(let j=0;j<3;j++){
+      const a=(j-id)*Math.PI*2/3+k*4.2-2.1;
+      jewel(c,Math.cos(a)*99,-138+Math.sin(a)*58-15*rise,j===id?14:7,j,a*.32+time*.09);
+     }
+    }else if(k<.68){
+     const travel=s((k-.31)/.37),tip=.53*230*cell[2]/cell[3]+72*travel;
+     c.globalAlpha*=1-travel;
+     line(c,tip-13-65*travel,-122,tip,-122,api.linNames[skin][2],4);
+     jewel(c,tip,-122,5+4*draw,id,Math.PI/2);
+    }
+    return true;
+   }finally{c.restore()}
+  }
   const rig=rigs[skin]?.[form];
   if(!rig)return false;
-  const im=skin==='original'?(change&&!evo&&typeof atlases57!=='undefined'&&atlases57[2]?.rest?.naturalWidth?atlases57[2].rest:typeof assets!=='undefined'&&assets[evo?'linh-evo':'linh-new']):null;
-  if(skin==='original'?!im?.naturalWidth||im.complete===false:!api?.linInk)return false;
-  let ok=true;
-  const src=()=>{if(im){
+  const im=change&&!evo&&typeof atlases57!=='undefined'&&atlases57[2]?.rest?.naturalWidth?atlases57[2].rest:typeof assets!=='undefined'&&assets[evo?'linh-evo':'linh-new'];
+  if(!im?.naturalWidth||im.complete===false)return false;
+  const src=()=>{
    const w=230*im.naturalWidth/im.naturalHeight;
    c.drawImage(im,132-w/2,50,w,230);
-  }else ok=api.linInk(c,skin,evo,change?0:3,132,280,230,1,alpha)};
+  };
   c.save();
   try{
    const pulse=Math.sin(Math.PI*k);
@@ -82,14 +105,13 @@
    if(change){
     pivot(c,132,280,-.044*pulse);
     src();
-    if(!ok)return false;
     c.globalAlpha=alpha*pulse;
     for(let j=0;j<3;j++){
      const a=(j-id)*Math.PI*2/3+k*4.2-2.1;
      jewel(c,139+Math.cos(a)*99,142+Math.sin(a)*58-15*pulse,j===id?14:7,j,a*.32+time*.09);
     }
    }else release(c,k,rig,src,id);
-   return ok;
+   return true;
   }finally{c.restore()}
  };
 })();

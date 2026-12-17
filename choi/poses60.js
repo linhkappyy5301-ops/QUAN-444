@@ -149,6 +149,9 @@
   const ticks=Math.max(1,duration*24),clamped=Math.min(1,Math.max(0,progress));
   const p=Math.min(1,Math.round(ticks*clamped)/ticks);
   const crystal=globalThis.Q444Next?.state?.crystal||0;
+  if(i===1&&skin&&skin!=='original'){
+   return !!globalThis.dungCast24?.(c,{kind:'attack',progress:p,evo,height:h,face,alpha,time:t,skin});
+  }
   if(i===2&&skin&&skin!=='original'){
    return !!globalThis.linhCast24?.(c,{kind:'attack',progress:p,evo,height:h,face,alpha,time:t,crystal,skin});
   }

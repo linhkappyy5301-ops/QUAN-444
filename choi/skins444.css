@@ -7,7 +7,7 @@
 #skin444 button:focus-visible{outline:3px solid #ffe0a3;outline-offset:2px}
 #skin444 button[aria-pressed=true]{background:#e4c48a;color:#18201d;border-color:#ffe0ad}
 #skin444 #skinExit444{min-width:40px;font-size:24px}
-#skin444 .skinChoices444{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+#skin444 .skinChoices444{display:grid;grid-template-columns:repeat(var(--count,5),minmax(0,1fr));gap:6px;margin-top:8px}
 #skin444 .skinChoices444 i{display:block;height:4px;background:var(--tone);margin-bottom:6px}
 #skin444 .skinScene444{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 8px;padding:9px;border:1px solid #78664c;background:radial-gradient(ellipse at 30% 48%,#403830,#111e20 65%)}
 #skin444 .skinScene444>div{min-width:0;display:grid;justify-items:center;gap:2px}
@@ -28,4 +28,8 @@
  #app #overlay #dialog:has(#hqSkin) .ldHQOptions button span{display:none!important}
 }
 
-#skin444 .skinWho444{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#skin444 .skinWho444{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+:is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/dung-face.png"]{content:var(--face-dung,normal)}
+:is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/dung-evo-face.png"]{content:var(--face-dung-evo,normal)}
+:is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/linh-face.png"]{content:var(--face-linh,normal)}
+:is(#u4faceImg,#heroFace,[id^=u4sup] img,[id^=tap59hero] img,#supportDock img)[src$="/linh-evo-face.png"]{content:var(--face-linh-evo,normal)}
