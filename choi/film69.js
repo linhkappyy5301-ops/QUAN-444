@@ -15,7 +15,8 @@
   im.decoding='async';im.fetchPriority='low';im.src='assets/'+folder+'/'+file+'.webp'+(file==='eyes'?'?v=691':'');
   return im;
  };
- const gate=load('b3'),faces=load('eyes');
+ const gate=load('b3'),faces=load('eyes'),beast=load('quai77');beast.fetchPriority='high';
+ const backup=new Image();backup.src='assets/duy-face.png';
  const exterior={3:load('z2a','ban71'),4:load('z1a','ban71')};
  const steps=[.18,.44,.7,.96,1.22,1.48];
  const poses=t=>1-Math.pow(1-clamp(t/1.65),1.22);
@@ -203,7 +204,7 @@
  // Each crop has different eye, camera and arrow coordinates in the painted strip.
  // Project them into view space after aspect-ratio compensation, never stretch a face.
  function reveal(c,hero,t,W,H){
-  if(t<1.96||(!closeup[hero]&&!ok(faces)))return;
+  if(t<1.96||(hero!==0&&!closeup[hero]&&!ok(faces)))return;
   const u=ease((t-1.96)/.245),slide=ease((t-2.06)/1.54),col=ink[hero];
   const middle=H*.468,opening=Math.min(.35*H,.258*W+.04*H),half=opening*u;
   const tilt=Math.min(H*.047,W*.042),slope=tilt*u;
@@ -218,6 +219,14 @@
   line(c,0,b+slope,W,b-slope,col+'77',1.1);
  }
  function eyeStrip(c,hero,t,W,H,middle,opening,tilt,slide,col){
+  if(hero===0){
+   const ready=ok(beast),im=ready?beast:backup;
+   if(!ok(im))return;
+   const ratio=im.naturalWidth/im.naturalHeight;
+   const h=Math.max(2*(opening+tilt)+3,W/(ready?ratio:1.45))*(1+.068*slide),w=h*ratio;
+   const x=W*.5-w*(ready?.513:.495),y=middle-h*(ready?.5:.585);
+   c.drawImage(im,x,y,w,h);flash(c,W*.5,middle,Math.min(H,W)*.16,'#ff3729',pulse(t-2.74,.20));return
+  }
   const h=Math.max(2*(opening+tilt)+2,W*.332)*(1.05+.095*slide);
   const w=h*3.033;
   const x=Math.max(W-w,Math.min(0,W*(.516-.018*slide-(hero&&W<H?.1:0))-w*[.59,.545,.576][hero]));
@@ -225,15 +234,7 @@
   const row=faces.naturalHeight/3;
   c.drawImage(faces,0,Math.round(row*hero)+3,faces.naturalWidth,Math.floor(row)-6,x,y,w,h);
   c.translate(x,y);c.scale(w/1254,h/412);
-  if(hero===0){
-   const v=ease((t-2.26)/.55),p=pulse(t-2.7,.32);
-   const xx=567+388*v;
-   c.save();c.globalCompositeOperation='lighter';
-   tint(c,xx,133+17*v,64,61,col,p*.46);
-   line(c,xx-95,122+17*v,xx,133+17*v,'rgba(196,255,82,'+.65*p+')',2);c.restore();
-   flash(c,xx,133+17*v,158,col,p);
-   tint(c,669,140,13,18,col,.22*pulse(t-3.05,.185));
-  }else if(hero===1){
+  if(hero===1){
    // Dual shutter on Dũng's camera, focused around the lens rather than the eye.
    const p=pulse(t-2.65,.048)+pulse(t-2.83,.043);
    const r=131+34*(1-ease((t-2.28)/.29));
@@ -305,7 +306,7 @@
   const c=screen.getContext('2d',{alpha:false});if(!c)return null;
   root.id='film69';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
   root.setAttribute('aria-label',cast[hero]+(guest?'. ':' vào cống ngầm B3. ')+[
-   'Duy ngẩng đầu, một vệt sáng xanh lướt qua mắt kính.',
+   'Cận mặt Quái Lê Duy, một mắt đỏ bừng lên dưới lớp kính xanh.',
    'Dũng đưa máy ảnh lên và bấm hai kiểu liên tiếp.',
    'Linh kéo căng dây cung, mũi tên kết tinh.',
    'Én chớp đáp xuống Chợ Mới, Quận 444. Thầy Thiện hiện hình rồi phóng dao.',
