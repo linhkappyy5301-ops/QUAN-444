@@ -7,7 +7,10 @@
  try{castVoice=localStorage.getItem("q444-cast-voice")!=="off"}catch{}
  const opt=D.getElementById("castVoice65");
  if(opt){opt.checked=castVoice;opt.onchange=()=>{castVoice=opt.checked;try{localStorage.setItem("q444-cast-voice",castVoice?"on":"off")}catch{};if(!castVoice&&voice)try{voice.stop()}catch{}}}
- const audio=()=>typeof ac==='undefined'?null:ac;
+ // Prefer the context that already plays the music. Safari can suspend a
+ // second AudioContext while keeping the score audible.
+ const audio=()=>M.ctx?.state==='running'?M.ctx:
+  typeof ac==='undefined'?null:ac;
  const on=()=>!mute&&!D.hidden;
  const playMode=()=>mode==='play';
  const lines={
@@ -16,7 +19,7 @@
   ult:['duy-claw',null,null],
   evolve:['duy-evolve','dung-evolve','linh-evolve']
  };
- let world=null, scoreBus=null, lastVoice=-Infinity, tNext=0, voice=null;
+ let world=null, scoreBus=null, lastVoice=-Infinity, tNext=0, voice=null, castTicket=0;
  let rng=44465;
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
  const socket=()=>G.Q444StreetHub?.active? 'street':playMode()?(['ong','bom','loc','xa'].includes(Q4.spec?.theme)||Q4.zone===1&&Q4.spec?.z?'drain':'street'):mode==='menu'?'title':'quiet';
@@ -26,14 +29,14 @@
   if(buffers.has(id))return Promise.resolve(buffers.get(id));
   if(pending.has(id))return pending.get(id);
   const p=fetch('nhac/pho65/'+id+'.mp3?v=65').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
-   .then(a=>c.decodeAudioData(a)).then(b=>{buffers.set(id,b);return b}).finally(()=>pending.delete(id));
+   .then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{buffers.set(id,b);return b}).finally(()=>pending.delete(id));
   pending.set(id,p);return p;
  }
  const makeNoise=(c,seconds)=>{const b=c.createBuffer(1,Math.round(seconds*c.sampleRate),c.sampleRate),a=b.getChannelData(0);for(let j=0;j<a.length;j++)a[j]=rand()*2-1;return b};
  const param=(p,n,t,k=.18)=>{p.cancelAndHoldAtTime?.(t);p.setTargetAtTime(n,t,k)};
  function makeWorld(c){
   const master=c.createGain(),bed=c.createGain(),events=c.createGain(),vo=c.createGain(),cap=c.createDynamicsCompressor(),at=c.currentTime;
-  master.gain.value=0;bed.gain.value=0;events.gain.value=.72;vo.gain.value=.60;
+  master.gain.value=0;bed.gain.value=0;events.gain.value=.72;vo.gain.value=.93;
   cap.threshold.value=-14;cap.ratio.value=4;cap.attack.value=.009;cap.release.value=.22;
   bed.connect(master);events.connect(master);vo.connect(master);master.connect(cap).connect(c.destination);
   const noise=makeNoise(c,3.5);
@@ -45,7 +48,7 @@
  }
  function mixed(){
   const c=audio();if(!c||c.state!=='running')return null;
-  if(!world||world.c!==c){world=makeWorld(c);populate(world)}
+  if(!world||world.c!==c){if(world)quiet();world=makeWorld(c);lastVoice=-Infinity;voice=null;populate(world)}
   return world;
  }
  function duck(seconds=.7,level=.62){
@@ -58,7 +61,7 @@
   }
   const a=scoreBus.out.gain,end=Math.max(scoreBus.end,t+seconds);
   if(a.cancelAndHoldAtTime)a.cancelAndHoldAtTime(t);else{a.cancelScheduledValues(t);a.setValueAtTime(a.value,t)}
-  a.setTargetAtTime(level,t,.06);
+  a.setTargetAtTime(level,t,.028);
   a.setTargetAtTime(1,end,.29);
   scoreBus.end=end;
  }
@@ -131,30 +134,37 @@
  }
  // The first normal action is the unlock on Safari/Chrome; no separate prompt.
  for(const e of ['pointerup','click','keydown'])D.addEventListener(e,e=>{
-  if(!e.isTrusted||e.repeat||e.target.closest?.('#mute'))return;
+  if(!e.isTrusted||e.repeat||e.target?.closest?.('#mute'))return;
   wake();
  },{capture:true,passive:true});
- const playBase=G.Q59Sound.play;
- G.Q59Sound.play=function(kind,hero,o){
-  const done=playBase.apply(this,arguments);
-  if(!on()||!playMode())return done;
-  const id=lines[kind]?.[hero],q=mixed();
-  if(!id||!q)return done;
-  if(kind==='evolve'&&hero===0){
+ // This hook is invoked only after the combat action commits. Actual skill
+ // audio is independent of whether foley played, was throttled, or was muted.
+ function announce(kind,hero,o={}){
+  if(!on()||!playMode())return;
+  const id=lines[kind]?.[hero],q=mixed();if(!id||!q)return;
+  const urgent=kind==='evolve',t=q.c.currentTime;
+  if(urgent&&hero===0){
    const game=D.getElementById('game');
    if(game&&!G.Q4J?.state?.reduce){game.classList.remove('quai-color65');void game.offsetWidth;game.classList.add('quai-color65')}
-   swell(q,'growl',.45,0);duck(1.22,.48);
+   swell(q,'growl',.32,0);duck(1.22,.44);
   }
-  if(!castVoice||!done&&kind!=='evolve')return done;
-  const t=q.c.currentTime,urgent=kind==='evolve';
+  if(!castVoice)return;
+  if(!urgent&&(voice||t-lastVoice<.45))return;
   if(urgent&&voice)try{voice.stop(t+.025)}catch{}
-  if(!urgent&&(voice||t-lastVoice<1.25))return done;
-  if(buffers.has(id)){
-   voice=sample(q,id,q.vo,urgent?.86:.79)||null;
-   if(voice){lastVoice=t;duck(.19+buffers.get(id).duration,urgent?.50:.61)}
-  }
-  return done;
- };
+  const ticket=++castTicket;
+  const heard=()=>{
+   if(ticket!==castTicket||!on()||!castVoice||!playMode()||q!==world||q.c.currentTime-t>.9)return;
+   voice=sample(q,id,q.vo,urgent?1:.93)||null;
+   if(!voice)return;
+   lastVoice=q.c.currentTime;
+   const duration=buffers.get(id).duration;
+   duck(.22+duration,urgent?.35:.42);
+   param(q.events.gain,.36,lastVoice,.047);
+   q.events.gain.setTargetAtTime(.72,lastVoice+duration+.12,.23);
+  };
+  if(buffers.has(id))heard();else clip(q.c,id).then(heard).catch(()=>{});
+ }
+ G.Q444CastAudio={announce};
  const oldMute=toggleMute;
  toggleMute=function(){
   const r=oldMute.apply(this,arguments);

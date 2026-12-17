@@ -13,9 +13,12 @@
  };
  const chapters={vndna:'cui',taivisao:'xac',randen:'than',tet:'tet',saobang:'save',
     savemysoul:'save',xacthienthan:'xac',cuixuong:'cui',thanchet:'than'};
- const districts=['save','tet','cui','xac'];
- const vocal=new Set(['cui-high','xac-high','than-peak']);
- const path=id=>'nhac/444/'+id+(vocal.has(id)?'-vocal':'')+'.mp3';
+ const districts=['cui','tet','cui','xac'];
+ const vocal=new Set(['cui-low','cui-high','xac-low','xac-high','than-low','than-peak']);
+ const path=(id,withVocals=false)=>'nhac/444/'+id.replace(/:v$/,'')+(withVocals||id.endsWith(':v')?'-vocal':'')+'.mp3';
+ const useVoice=id=>{const k=id.replace(/:v$/,'');return id.endsWith(':v')||vocal.has(k)&&!k.endsWith('-low')};
+ const clean=id=>id.replace(/:v$/,'');
+ const mixPath=id=>path(id,useVoice(id));
  const title=id=>songs[id.split('-')[0]][0];
  function select({scene,hub,zone,theme,battle,awake}){
   if(Number.isInteger(hub))return (districts[hub]||'save')+'-low';
@@ -34,6 +37,17 @@
  const modeNow=()=>typeof mode==='string'?mode:'';
  const hold=()=>modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
  let area=null;
+ let audiblePlace=null;
+ // Vocals come in on a stable quiet stretch, then give the street back its
+ // instrumental. State follows the location, not every enemy activation.
+ function colorCue(id,place){
+  const now=qm._M.ctx?.currentTime||0;
+  if(!audiblePlace||audiblePlace.place!==place)
+   audiblePlace={place,since:now};
+  if(!vocal.has(id)||!id.endsWith('-low'))return id;
+  const age=now-audiblePlace.since;
+  return age>=8&&(age-8)%67<22?id+':v':id;
+ }
  function cue(scene){
   let zone,theme,hub,awake=false;
   const h=G.Q444StreetHub;
@@ -48,7 +62,8 @@
     theme=area.theme;
    }
   }catch{}
-  return select({scene,hub,zone,theme,battle:qm._M.inCombat,awake});
+  const id=select({scene,hub,zone,theme,battle:qm._M.inCombat,awake});
+  return colorCue(id,Number.isInteger(hub)?'hub'+hub:modeNow()==='play'?'mission'+(area?.contract?.id||'')+zone:scene);
  }
  const cache=new Map(),loading=new Map(),missed=new Map(),voices=new Set();
  let desired='',live=null,pending='',seq=0,request='',since=0,settled=0,ending=0;
@@ -83,7 +98,7 @@
   if(cache.has(id)){const b=cache.get(id);cache.delete(id);cache.set(id,b);return b}
   if(loading.has(id))return loading.get(id);
   const job=(async()=>{
-   const response=await fetch(path(id)+'?mix=65',{cache:'force-cache'});
+   const response=await fetch(mixPath(id)+'?mix=66',{cache:'force-cache'});
    if(!response.ok)throw new Error('audio '+response.status);
    const bytes=await response.arrayBuffer();
    const decoded=await new Promise((ok,no)=>c.decodeAudioData(bytes,ok,no));
@@ -96,7 +111,7 @@
   try{return await job}finally{loading.delete(id)}
  }
  function stop(fade=.15){
-  ++seq;desired=pending=request='';since=settled=ending=0;area=null;
+  ++seq;desired=pending=request='';since=settled=ending=0;area=null;audiblePlace=null;
   for(const v of voices){
    const now=v.c.currentTime,a=v.out.gain;
    if(a.cancelAndHoldAtTime)a.cancelAndHoldAtTime(now);
@@ -131,10 +146,11 @@
   if(c.createBiquadFilter){
    filter=c.createBiquadFilter();filter.type='lowpass';filter.Q.value=.45;
    filter.frequency.setValueAtTime(cross?1050:3300,at);
-   filter.frequency.exponentialRampToValueAtTime(id.endsWith('-low')?8700:12700,at+fade);
+   filter.frequency.exponentialRampToValueAtTime(clean(id).endsWith('-low')?8700:12700,at+fade);
    out.connect(filter);filter.connect(master);
   }else out.connect(master);
-  const gain=id.endsWith('-low')?.606:id.endsWith('-high')?.60:.635;
+  const part=clean(id);
+  const gain=part.endsWith('-low')?(useVoice(id)?.56:.606):part.endsWith('-high')?.60:.635;
   const offset=old&&!cross?((count+old.offset)%4):0;
   const v={id,node,c,out,filter,at,bar,offset,gain};
   node.onended=()=>{voices.delete(v);node.disconnect();out.disconnect();filter?.disconnect()};
@@ -143,7 +159,7 @@
   if(old){
    ramp(old.out.gain,at,fade,old.gain,false,cross);
    if(cross&&old.filter){
-    const f=old.filter.frequency;f.setValueAtTime(old.id.endsWith('-low')?8700:12700,at);
+    const f=old.filter.frequency;f.setValueAtTime(clean(old.id).endsWith('-low')?8700:12700,at);
     f.exponentialRampToValueAtTime(820,at+fade*.84);
    }
    old.node.stop(at+fade+.035);
@@ -158,7 +174,7 @@
   if(hold()||now<ending){request='';return live.id}
   if(id!==request){request=id;since=now}
   if(id===live.id||now<settled)return live.id;
-  const peak=id.endsWith('-peak'),different=song(id)!==song(live.id);
+  const peak=clean(id).endsWith('-peak'),different=song(id)!==song(live.id);
   const delay=peak?1.7:different?1.85:id.endsWith('-high')?2.8:2.3;
   const minimum=peak?0:different?4.5:8;
   if(now-since<delay||now-live.at<minimum)return live.id;
@@ -186,7 +202,8 @@
  }
  for(const [id,info] of Object.entries(songs))for(const part of ['low','high','peak']){
   const k=id+'-'+part;
-  qm.TRACKS[k]={name:info[0],bpm:info[1],genre:'QUÁI! lêDUY',official:true,file:path(k)};
+  qm.TRACKS[k]={name:info[0],bpm:info[1],genre:'QUÁI! lêDUY',official:true,file:mixPath(k)};
+  if(vocal.has(k)&&part==='low')qm.TRACKS[k+':v']={...qm.TRACKS[k],file:mixPath(k+':v')};
  }
  // Pause uses the existing eyebrow so the active HUD stays clear.
  if(typeof pause==='function'){
@@ -197,7 +214,7 @@
    const playing=live?.id||qm._M.curId;
    const item=songs[playing?.split('-')[0]];
    if(mode==='pause'&&tag&&item&&typeof tag.replaceChildren==='function'){
-    const a=document.createElement('a');a.textContent='♪ '+item[0]+(vocal.has(playing)?' · Vocal':'')+' ↗';
+    const a=document.createElement('a');a.textContent='♪ '+item[0]+(useVoice(playing)?' · Vocal':'')+' ↗';
     a.href='https://www.youtube.com/watch?v='+item[2];a.target='_blank';a.rel='noopener noreferrer';
     a.style.cssText='color:inherit;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none';
     a.title='Nghe bản phát hành của QUÁI! lêDUY trên YouTube';

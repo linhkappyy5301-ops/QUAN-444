@@ -42,6 +42,7 @@
   const e=emit(kind,i,player,duration,opts);
   if(!poses[i]||poses[i].kind==='attack'||kind!=='attack')poses[i]={kind,i,age:0,duration:Math.min(duration,.49),dir:e.dir};
   G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0,step:e.step||0});
+  if(['skill','ult','support','evolve'].includes(kind))G.Q444CastAudio?.announce(kind,i,e);
   return e;
  }
  function face(t){return t?(IX*(t.x-player.x)+IY*(t.y-player.y)<0?-1:1):player.face||1}
