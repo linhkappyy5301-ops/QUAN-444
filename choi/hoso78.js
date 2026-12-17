@@ -23,7 +23,50 @@
  const eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&Q4.spec&&!Q4.spec.practice&&
   !G.Q59Tap?.active&&!G.Q444StreetHub?.active&&!G.Q76Beat?.training;
  const pending=()=>!!drops.length&&!!eligible();
- Q4.onEnter.push(()=>{drops.length=0});
+ let receipt=null,expire=0,revealUntil=0;
+ function dismiss(){
+  clearTimeout(expire);receipt?.remove();receipt=null;revealUntil=0;
+ }
+ Q4.onEnter.push(()=>{drops.length=0;dismiss()});
+ const photo=m=>m.src?'<img src="'+m.src+'" alt="">':'<canvas width="144" height="144" data-frame788="'+m.frame+'" aria-hidden="true"></canvas>';
+ function celebrate(m,head,foot,total=1,first=false){
+  dismiss();
+  const slip=receipt=document.createElement('aside');
+  slip.id='print789';slip.setAttribute('role','status');
+  if(first)slip.className='fresh789';
+  slip.innerHTML='<div class="printPic789">'+photo(m)+'</div><div class="printLine789"><small></small><strong></strong><span></span></div><i aria-hidden="true">✓</i>';
+  slip.querySelector('small').textContent=head+(total>1?'  +'+(total-1):'');
+  slip.querySelector('strong').textContent=m.name;
+  slip.querySelector('span').textContent=foot;
+  document.body.append(slip);illustrate(slip);
+  const duration=first?2050:1540;
+  slip.style.setProperty('--life',duration+'ms');
+  revealUntil=performance.now()+Math.min(duration-220,1320);
+  expire=setTimeout(dismiss,duration);
+  if(first&&!mute)G.Q59Sound?.play('pickup',active,{kind:'iron',count:1});
+ }
+ // Nhận diện hồ sơ sống mới bằng thay đổi của sổ gốc. Không tự ghi thẻ, XP hoặc tiến độ.
+ function known(){
+  return new Set([...G.Q444Next.scans(),...G.Q62Hem.seen,...Object.keys(G.Q4SG.state.seen)]);
+ }
+ function normalScan(args){
+  if(!eligible()||scanCD>0)return normal.apply(null,args);
+  const n=archive.length,before=known(),bits=G.Q4DEM?.book.scans||0;
+  const result=normal.apply(null,args);
+  if(mode!=='play'||scanCD<=0)return result;
+  const fresh=[...known()].filter(k=>!before.has(k)).map(k=>types.get(k)).filter(Boolean);
+  const changed=(G.Q4DEM?.book.scans||0)&~bits;
+  for(const [i,m] of (G.Q4DEM?.maps||[]).entries())if(changed&(1<<i))fresh.push({name:m.boss,src:'assets/tape/monsters/'+m.monster+'.webp'});
+  if(!before.has('mom')&&G.Q444Next.scans().includes('mom'))fresh.push({name:'Mồm Cống',src:'assets/boss.png'});
+  const count=archive.length-n;
+  if(count>0){
+   const sample=archive[n];
+   const art=sample.name==='HOA HUYẾT'?types.get('hoa'):sample.name==='BÀO TỬ CỐNG'?types.get('bao'):null;
+   celebrate({...art,name:sample.name,src:art?null:'assets/dung-face.png'},'Đã quét vật chứng',
+    fresh.length?'Hồ sơ mới · '+fresh[0].name:'Nhiệm vụ · '+archive.length+' vật chứng',count+fresh.length,!!fresh.length);
+  }else if(fresh.length)celebrate(fresh[0],'Hồ sơ mới','Đã ghi nhận dị thể',fresh.length,true);
+  return result;
+ }
  const hit=hitEnemy;
  hitEnemy=function(e){
   const living=e&&!e.dead&&e.hp>0&&e!==boss&&!e.meteor64&&e.dem==null;
@@ -44,10 +87,11 @@
  const inReach=()=>pending()&&(sweep()||drops.some(close));
  const normal=scan;
  scan=function(){
-  if(!inReach()||specimens.some(d=>!d.got&&close(d))||U4.ctxKind==='talk')return normal.apply(this,arguments);
+  if(!inReach()||specimens.some(d=>!d.got&&close(d))||U4.ctxKind==='talk')return normalScan(arguments);
   if(scanCD>0)return;
   const all=sweep(),take=drops.filter(d=>all||close(d));
   if(!take.length)return;
+  const fresh=take.find(d=>!book[d.id]),main=fresh||take[0];
   scanCD=.65;
   for(const d of take){
    book[d.id]=(book[d.id]||0)+1;
@@ -55,9 +99,11 @@
    burst(d.x,d.y,'#9bddff',10);
   }
   ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle');
-  let label=take.length===1?types.get(take[0].id).name:take.length+' tiêu bản';
-  try{localStorage.setItem(key,JSON.stringify(book))}catch{label+=' · Chưa lưu được trên máy'}
-  toast('SỔ TAY · '+label);
+  const count=Object.keys(book).length;
+  let foot='Sổ tay · '+count+'/'+types.size+' loài';
+  try{localStorage.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
+  const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã quét · ×'+book[main.id];
+  celebrate(types.get(main.id),tag,foot,take.length,!!fresh);
  };
  function draw(queue,t){
   if(!pending())return;
@@ -69,7 +115,7 @@
   });
  }
  const grid=list=>'<div class="samples788">'+(list.length?list.map(m=>
-  '<article>'+(m.src?'<img src="'+m.src+'" alt="">':'<canvas width="144" height="144" data-frame788="'+m.frame+'" aria-hidden="true"></canvas>')+
+  '<article>'+photo(m)+
   '<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong>×'+m.count+'</strong></article>'
  ).join(''):'<p>Quái bị hạ có thể rơi lọ tiêu bản màu xanh lam. Đến gần và '+(U4.touch?'chạm QUÉT':'bấm E')+' để lưu vào đây. Sau khi dọn ải, bạn có thể quét tất cả lọ còn lại từ xa.</p>')+'</div>';
  function illustrate(root){
@@ -97,5 +143,5 @@
   }
   return out;
  };
- G.Q78Album=Object.freeze({collected,progress,grid,illustrate,draw,inReach,pending});
+ G.Q78Album=Object.freeze({collected,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
 })();

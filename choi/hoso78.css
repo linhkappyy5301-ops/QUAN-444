@@ -79,3 +79,55 @@
  #life72 .samples788 article{font-size:13px}
  #life72 .samples788 b{margin-bottom:12px}
 }
+
+/* Hẹn tối và phiếu rửa phim. Giữ chỗ cho thanh mục tiêu và bàn điều khiển. */
+#life72 .l72isle .due789 strong,#life72 .l72crew button.due789{border-color:#ffe19a;box-shadow:0 0 0 2px #f2b86099,0 0 20px #ffbd4a96}
+#life72 .due789:before{content:"Hẹn";display:block;position:absolute;top:-5px;left:0;z-index:4;background:#ffcf7e;color:#1e1411;border:1px solid #331609;border-radius:4px;padding:3px 6px;font:700 14px/1 var(--face);text-shadow:none}
+#life72 .l72crew .due789{position:relative}
+#life72 .l72crew .due789:before{top:3px;left:3px;font-size:12px}
+#life72 .l72panel button.l72answer small{display:block;white-space:normal;max-width:48%;text-align:right;font-size:.86em}
+#life72 .l72wrap[data-screen=radio] .l72note{color:#9decda}
+#life72 .l72wrap[data-screen=radio] .l72talk p{font-size:1.02em;line-height:1.28}
+#life72 .l72wrap[data-screen=result] .l72receipt small{letter-spacing:.02em}
+@media(max-height:400px),(max-width:380px){
+ #life72 .l72wrap:is([data-screen=radio],[data-screen=story],[data-screen=result]) .l72panel{gap:5px}
+ #life72 .l72wrap:is([data-screen=radio],[data-screen=story],[data-screen=result]) .l72talk{padding:.5em}
+ #life72 .l72wrap:is([data-screen=radio],[data-screen=story],[data-screen=result]) .l72talk p{font-size:.98em;line-height:1.2}
+ #life72 .l72panel .l72note{font-size:.92em}
+ #life72 .l72wrap[data-screen=radio] .l72song{gap:2px;padding:5px 9px}
+}
+#print789{
+ --a:#8fedd3;--b:#17463d;position:fixed;z-index:89;pointer-events:none;user-select:none;
+ right:max(3vw,env(safe-area-inset-right));top:18%;box-sizing:border-box;
+ display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:282px;
+ background:linear-gradient(110deg,var(--b),#101f23 60%);color:#fff2d4;
+ border:1px solid var(--a);border-left:4px solid var(--a);border-radius:3px;
+ box-shadow:0 6px 25px #0009,inset 0 0 0 3px #07101260;
+ padding:9px 10px;font:600 16px/1.2 var(--face),sans-serif;
+ animation:paper789 var(--life) both
+}
+#print789.fresh789{--a:#ffcf7b;--b:#744221}
+#print789 :is(small,strong,span){display:block;text-shadow:0 1px 2px #0005}
+#print789 small{color:var(--a);font-size:.84em;text-transform:uppercase;letter-spacing:.08em;padding-right:18px}
+#print789 strong{font-size:1.24em;line-height:1.14;margin:3px 0}
+#print789 span{font-size:.88em;color:#c0eade}
+#print789 i{position:absolute;right:7px;top:6px;border-radius:50%;border:2px solid var(--a);color:var(--a);display:grid;place-items:center;width:20px;height:20px;font:900 14px/1 sans-serif;animation:stamp789 .28s .36s both}
+#print789 .printPic789{aspect-ratio:1;position:relative;background:#e4dbc0;border:3px solid #f3e7ce;border-bottom-width:6px;transform:rotate(-5deg);box-shadow:1px 2px 7px #01060ca6;overflow:hidden;animation:develop789 .48s ease-out both}
+#print789 :is(img,canvas){width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain}
+#print789 .printPic789:after{content:"";position:absolute;inset:0 0 auto;height:3px;background:#d4fff9;box-shadow:0 1px 10px #47ffd8;animation:beam789 .47s .06s linear both}
+@keyframes paper789{0%{opacity:0;transform:translateY(-10px)}10%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px)}}
+@keyframes stamp789{0%{opacity:0;transform:scale(1.65) rotate(-14deg)}55%{opacity:1;transform:scale(.85)}100%{transform:rotate(-9deg)}}
+@keyframes develop789{from{filter:brightness(.15) grayscale(1)}to{filter:none}}
+@keyframes beam789{0%{top:-4px}97%{opacity:1}100%{top:100%;opacity:0}}
+@media(orientation:portrait){
+ #print789{width:min(248px,88vw);top:clamp(112px,19dvh,210px);right:50%;margin-right:max(-124px,-44vw);grid-template-columns:52px minmax(0,1fr);font-size:15px;padding:7px 9px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #print789{left:max(8px,env(safe-area-inset-left));right:auto;top:52px;width:min(214px,33vw);grid-template-columns:40px minmax(0,1fr);font-size:13px;gap:6px;padding:5px 6px}
+ #print789 i{width:15px;height:15px;font-size:11px}
+ #print789 strong{font-size:1.1em}
+}
+@media(prefers-reduced-motion:reduce){
+ #print789,#print789 i,#print789 .printPic789,#print789 .printPic789:after{animation:none}
+ #print789 .printPic789:after{display:none}
+}

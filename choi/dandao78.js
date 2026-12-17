@@ -17,11 +17,11 @@
   const calendar=G.Q72Life.read(),left=2-calendar.slot%2;
   return [
    ['.mission72','Hợp đồng','Bắt đầu từ đây','Thử kèo <b>hạng F</b> cùng Lê Duy. Giữa các ải, chọn <b>1 trong 2 hướng</b> để nâng cấp. Qua ải 3, đến cổng sáng nhận thưởng.','Nhận kèo'],
-   ['.shift72','Lịch trên đảo','Mỗi ngày có 2 lượt','Còn <b>'+left+' lượt</b> hôm nay. Vào trận, chốt một lựa chọn trong hội thoại hoặc thu một bài sẽ dùng 1 lượt. Xem bản đồ và hồ sơ đều miễn phí.'],
+   ['.shift72','Lịch trên đảo','Mỗi ngày có 2 lượt','Còn <b>'+left+' lượt</b> hôm nay. Sáng chọn việc, tối tới điểm <b>Hẹn</b> để lấy thêm 1 manh mối. Chỉ chốt việc, vào trận hoặc thu bài mới mất lượt.'],
    ['.job72','Việc làm thêm',job,'Hoàn thành việc này để nhận ít nhất <b>12 xu vào quỹ phòng thu</b>. Dùng quỹ để mời Dacol góp nhịp khi thu âm.','Xem việc'],
    ['.local72','Chuyện trong phố',person,'Nghe chuyện của cư dân rồi chọn cách đáp. Ưu tiên câu có nhãn <b>Manh mối</b> nếu muốn điều tra bí ẩn trong tuần.','Gặp cư dân'],
    ['.crew72','Đồng đội','Hẹn đội để làm thân','Gặp đồng đội để nghe chuyện và thu âm thanh mới. Muốn mở <b>Phương Linh</b> vào đội chiến đấu, hãy thắng 3 hợp đồng.','Hẹn đội'],
-   ['.studio72','Phòng thu','Tự phối một bài','Chọn bài nền, ghép hai âm thanh từ phố rồi <b>nghe thử miễn phí</b>. Bản cuối bạn thu trong tuần sẽ lên Radio 444.','Vào phòng thu'],
+   ['.studio72','Phòng thu','Tự phối một bài','Ghép âm của người đã giữ hẹn vào bản thu cuối. Tín sẽ đọc tên họ trên <b>Radio 444</b>. Tuần sau họ tặng 1 manh mối.','Vào phòng thu'],
    ['.clues72','Mắt đảo','Lạc hướng thì dò sóng','Bật <b>Dò sóng</b> để thấy đường đến manh mối. Tìm đủ 4 trong tuần để mở kết thúc thứ ba. Dò sóng không tốn lượt.','Dò sóng'],
    ['.dock72','Cuối tuần','Nghe lại chuyện trên đảo','Mở <b>Sổ tay</b> để xem nhật ký và tiêu bản quét được từ quái. Sau 14 lượt, nghe <b>Radio 444</b> để biết tuần này kết thúc ra sao.','Nhận kèo']
   ].map(([selector,tag,title,body,action])=>({target:one(selector),tag,title,body,action}));
@@ -131,7 +131,7 @@
   if(!dlg.open||!root)return;
   if(root.dataset.screen==='mission'&&novice()){
    const title=root.querySelector('.l72head small'),caption=root.querySelector('.l72caption');
-   if(title)title.textContent='Xem kèo chưa mất lượt';
+   if(title&&!title.textContent.includes('lỡ hẹn'))title.textContent='Xem kèo chưa mất lượt';
    if(caption)caption.innerHTML='<small>KÈO ĐẦU TIÊN</small><p>Đi cùng Duy. Chọn hạng F, mức Thường và mang Túi cứu thương.</p>';
   }
   if(root.dataset.screen!=='home'||root.querySelector('.help788'))return;

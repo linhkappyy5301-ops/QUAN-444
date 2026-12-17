@@ -17,14 +17,19 @@
  const chapters=[
   {title:'Một tuần trước khi Tôn Đản biến mất',
    days:[
-    'Tín nhắn lúc 04:44. “Ai thu bè cho Duy vậy?”',
-    'Dũng đếm ba đôi dép trước phòng thu. Trong hình có bốn.',
-    'Mưa dột ngay ổ điện. Bản thu tự lưu thêm một lần.',
-    'Biển Tôn Đản rụng chữ T. Trong băng, ai đó cũng nói ngọng.',
-    'Bản đồ mới in chừa trắng nguyên con đường.',
-    'Cô Tư dặn mai nhớ ghé. Cổ nói nhỏ như sợ ai nghe.',
-    'Tín chừa sóng cho cả hẻm. Đừng quên mở loa ngoài.'
-   ],
+     "Ban thu phí xác nhận còn sống. Người chết được miễn, nếu tự tới ký.",
+     "Áp phích gọi Duy là ân nhân. Tiền in trừ vào phần gạo cứu trợ.",
+     "Dũng rửa ảnh lễ tuyên dương. Hàng ghế nạn nhân ngồi quay lưng.",
+     "Linh hỏi “Anh cứu con hẻm hay cứu cái tên anh trên bảng?”",
+     "Duy xé áp phích. Bên dưới là giấy khai tử cả đường Tôn Đản.",
+     "Cô Tư gói cho Duy hai phần. “Một cho con. Một cho thằng trong hình.”",
+     "Tối nay đài đọc tên người sống. Bản thảo có mỗi tên Duy."
+    ],
+   broadcast:[
+     "Đài đọc tên Duy mười bốn lần. Cả hẻm vỗ tay đủ mười bốn lần. Cái loa thứ hai làm việc đó.",
+     "Giữa bài diễn văn, tiếng dao chặt sườn lọt lên sóng. Ban đính chính rằng con hẻm đã chết, riêng quán cơm còn mở.",
+     "Duy đặt huy chương lên thớt. Cô Tư lấy nó gõ nhịp cho cả hẻm tự xưng tên. Tờ khai tử chật chữ tới mức hết chỗ đóng dấu."
+    ],
    end:[
     'Đài đọc tới tên đường thì rè. Cái bảng đầu hẻm cũng trống trơn.',
     'Trong đoạn bè, nghe rõ tiếng ai rao cơm tấm. Cô Tư thề cổ đâu có vô phòng thu.',
@@ -32,14 +37,19 @@
    ]},
   {title:'Chuyến đò không ghé bến',
    days:[
-    'Nước lớn. Mấy tờ vé đò chui qua khe cửa trụ sở.',
-    'Chú Bảy chở một khách ra bến. Bữa nay chú về bằng xe buýt.',
-    'Dưới chân cầu có vạch phấn ghi chiều cao của từng đứa.',
-    'Đài báo cấm tàu. Ngoài sông vẫn có tiếng kéo ghế.',
-    'Dũng rửa phim. Trong mỗi ô, mặt nước dâng thêm một chút.',
-    'Dacol nhận được hình mình đứng bên bờ đối diện.',
-    'Tàu kéo ba hồi còi. Tín nghe thêm một hồi từ trong máy.'
-   ],
+     "Cả hẻm nhận vé đò miễn phí. Dòng chữ nhỏ ghi “một chiều”.",
+     "Chú Bảy đòi vé về. Nhà đò bảo cứ chết bên kia rồi tính.",
+     "Dũng rọi phim. Dưới mỗi ghế có một cái miệng đang tập cười.",
+     "Giữa sông, loa đọc tên Duy. Mười bốn người đứng dậy.",
+     "Linh lấy móng tay cạo chữ VIP. Dưới lớp nhũ là chữ VẬT THẾ.",
+     "Dacol gọi từ bờ kia. “Đừng hát điệp khúc. Nó đếm người theo nhịp.”",
+     "Tín đặt tay lên nút phát. Con đò đã cập sát cửa phòng thu."
+    ],
+   broadcast:[
+     "Duy bước xuống bến. Chú Bảy đưa tiền thối. “Khỏi đếm, chuyến này chú có chở ai đâu.” Trong túi anh là mười bốn cái răng.",
+     "Duy hát sai một nhịp. Con đò khựng lại cho một người kịp nhảy lên bờ. Người đó đội cái mũ y hệt anh.",
+     "Duy ngậm miệng. Từng người gõ nhịp riêng lên mạn đò. Máy đếm báo hỏng. Chú Bảy mở cổng cho cả bến đi bộ về."
+    ],
    end:[
     'Nghe hết bản tin, mấy tấm vé ướt nhẹp. Số ghế bị nhòe mất rồi.',
     'Tín tách được tiếng gõ dưới sàn đò. Có người gõ lại từ sàn phòng thu.',
@@ -47,14 +57,19 @@
    ]},
   {title:'Mặt B của khu chung cư',
    days:[
-    'Ông Sáu đem tới cuộn băng có hai mặt đều ghi chữ B.',
-    'Chung cư sửa thang máy. Nút sân thượng mọc thêm một tầng.',
-    'Bên kia bức vách có đứa tập đúng câu Duy vừa viết.',
-    'Dì Hạnh quét được cả đống vụn băng dưới chân cầu thang.',
-    'Tiếng dép của người đi làm ca đêm chạy ngược vô nhà.',
-    'Từng căn hộ đem ghế lên sân thượng. Ai mời vậy ta?',
-    'Trước giờ phát, một người xin tặng bài này cho chính mình.'
-   ],
+     "Ban treo giải cho bài hát hay nhất. Tác giả phải ký nhường giọng.",
+     "Mỗi lần Duy hát chữ “nhà”, chung cư tắt điện một căn.",
+     "Bản tin khen khu phố yên tĩnh. Cả lầu vừa mất tiếng.",
+     "Linh gõ vào viên đá. Bên trong, giọng Duy xin lỗi từ ba năm trước.",
+     "“Chữ ký anh đây.” Dũng đưa băng. Duy nhận ra tiếng bật quẹt của mình.",
+     "Một người xin lại bốn giây trên đĩa. “Má tui cười có nhiêu đó.”",
+     "Tín hỏi “Đọc tên ca sĩ trước hay đọc tên mấy người bị lấy giọng?”"
+    ],
+   broadcast:[
+     "Duy nhận giải Giọng ca của nhân dân. Lúc anh cảm ơn, cả chung cư cùng há miệng.",
+     "Tín trả bốn giây tiếng cười. Một căn hộ sáng đèn. Trong buổi lễ, Duy đứng chờ tiếng vỗ tay tới sáng.",
+     "Duy xé giấy nhường giọng ngay trước mic. Từ căn đầu tới căn cuối, người ta chửi anh, khóc, rồi hỏi nhau ăn cơm chưa. Cả tòa nhà sáng đèn."
+    ],
    end:[
     'Đài ngưng phát. Trên sân thượng còn một cái ghế đang đung đưa.',
     'Tua ngược câu cuối nghe ra lời dặn “Nhớ chừa cửa cho má về”.',
@@ -65,10 +80,10 @@
   {name:'QUÁI! Lê Duy',place:'Phòng thu Xuân Về',task:'Thu âm',face:'assets/human-face.png',
    lines:['Chờ tao tắt cái quạt. Nó bè lớn hơn tao nữa.','Vô đây nghe thử. Tao mới sửa đúng một chữ.','Tao chừa nguyên khúc mày cười ở cuối bài đó.'],
    scenes:[
-    {text:'Duy vừa dứt câu. Tai nghe bên trái có người lấy hơi hát tiếp.',
+    {text:'Tờ hợp đồng ghi “độc quyền giọng hát”. Duy vừa ký thì tai nghe bên trái hỏi “Ủa, ông ký giùm tui luôn hả?”',
      choices:[
-      {label:'Tách riêng giọng bè',result:'Trước nhịp đếm, ai đó nói nhỏ “Để tao hát khúc mày quên”.',gift:'Giọng bè 04:44',kind:'clue',sound:5},
-      {label:'Thu luôn tiếng mưa',result:'Duy nhích mic sát cửa sổ, lấy tiếng mái tôn làm nhịp trống.',gift:'Bản nháp trời mưa',kind:'art',sound:0}
+      {label:'Tách riêng giọng bè',result:'Băng thu từ hôm qua. Giọng bè đọc đúng từng chữ trong hợp đồng sáng nay, kể cả chỗ Duy viết sai tên.',gift:'Giọng bè 04:44',kind:'clue',sound:5},
+      {label:'Thu luôn tiếng mưa',result:'Duy kéo tiếng mưa lên cho át câu hỏi. Đoạn đó lọt vào bản phối. Tín khen nghe rất thật.',gift:'Bản nháp trời mưa',kind:'art',sound:0}
      ]},
     {text:'Còn đúng một lượt thu. Ngoài hẻm, cô bán bánh mì rao trúng tông.',
      choices:[
@@ -79,7 +94,7 @@
   {name:'Khứa Dũng',place:'Tiệm rửa phim',task:'Chụp bìa',face:'assets/dung-face.png',
    lines:['Đứng yên nghen, cuộn này mua thiếu đó.','Đưa máy đây tui thay phim cho.','Có tấm này tui chưa dám đưa ai coi hết á.'],
    scenes:[
-    {text:'Ảnh bìa đẹp hết sảy. Riêng cái bóng của Duy đang nhìn thẳng vô máy.',
+    {text:'“Ông muốn tấm cứu được người hay tấm thấy rõ mặt?” Dũng chìa hai tấm. Duy im. Cái bóng trong ảnh chỉ tấm thứ nhì.',
      choices:[
       {label:'Rọi lớn cái bóng',result:'Trong tay cái bóng là một tấm hình chụp Dũng từ sau lưng.',gift:'Âm bản số 13',kind:'clue',sound:4},
       {label:'Chụp qua kính ướt',result:'Đèn xe loang thành vệt đỏ ôm gọn cái mũ nâu của Duy.',gift:'Bìa đèn thắng',kind:'art',sound:0}
@@ -93,10 +108,10 @@
   {name:'Phương Linh',place:'Sạp đá Chợ Đêm',task:'Mài đá',face:'assets/linh-face.png',
    lines:['Thử đưa viên này ra nắng coi.','Em lựa được màu hợp với cái khăn cam rồi.','Bữa nay mình nghỉ sớm một chút đi anh.'],
    scenes:[
-    {text:'Dưới ánh đèn, viên đá mặt trăng hắt chữ lên tấm bạt sau sạp.',
+    {text:'“Đừng kể em nghe anh đã cứu bao nhiêu người.” Linh giơ viên đá lên. “Đọc cho em một cái tên.”',
      choices:[
-      {label:'Xoay viên đá lại',result:'Linh chép được địa chỉ một căn hộ chỉ có số tầng, thiếu số nhà.',gift:'Địa chỉ trên bạt',kind:'clue',sound:5},
-      {label:'Mài thành mặt dây',result:'Cô bán bông tai mua liền, kêu gói cho đẹp đặng cổ tự tặng mình.',gift:'Hộp nhung xanh',kind:'cash',sound:1}
+      {label:'Xoay viên đá lại',result:'Ánh đá rọi ra địa chỉ nhà hai đứa. Ô tên người chờ anh về bị cạo trắng.',gift:'Địa chỉ trên bạt',kind:'clue',sound:5},
+      {label:'Mài thành mặt dây',result:'Mạt đá rơi ra nghe như tiếng gọi cửa. Linh đếm tiền hai lần. Cả hai lần đều thiếu một tiếng “về”.',gift:'Hộp nhung xanh',kind:'cash',sound:1}
      ]},
     {text:'Linh giơ hai ly trà tắc. “Đi đâu mà khỏi nghe bộ đàm chút coi?”',
      choices:[
@@ -151,10 +166,10 @@
   {name:'Cô Tư',place:'Cơm tấm Cô Tư',task:'Phụ quán',face:'assets/ghost/npc0.webp',
    lines:['Bưng hai tay nghen, nước mắm còn nóng.','Biết rồi, cơm thêm mỡ hành, khỏi dặn.','Cái hộp có trứng kép là của con đó.'],
    scenes:[
-    {text:'Còn miếng sườn chót. Hai ông chạy xe ôm cùng kêu một dĩa.',
+    {text:'Hai chú xe ôm cầm phiếu cơm cứu trợ. Mặt phiếu in hình Duy. Cô Tư lật mặt sau. “Nó cứu tụi bây. Còn ai trả tiền sườn cho cô?”',
      choices:[
-      {label:'Chia đôi, thêm bì',result:'Hai chú gom tiền lẻ bo luôn cho đứa lanh nhất quán.',gift:'Đồng xu dính mỡ',kind:'cash',sound:3},
-      {label:'Nướng thêm mẻ mới',result:'Cô Tư chỉ cách trở sườn đúng lúc nước đường kéo chỉ.',gift:'Công thức của cô',kind:'bond',sound:1}
+      {label:'Chia đôi, thêm bì',result:'Hai chú nhường nhau cục xương. Duy lén trả phần thiếu. Tối đó hình anh lên báo với dòng “Nhà tài trợ ẩn danh”.',gift:'Đồng xu dính mỡ',kind:'cash',sound:3},
+      {label:'Nướng thêm mẻ mới',result:'Cô Tư dạy Duy đứng bếp. “Cứu người nhớ trở mặt kia nghe con. Để lâu nó khét.”',gift:'Công thức của cô',kind:'bond',sound:1}
      ]},
     {text:'Hộp cơm ghi “giao đầu hẻm” đã nguội. Khách gọi tới lần thứ tư.',
      choices:[
@@ -223,7 +238,7 @@
   {name:'Tín Radio',place:'Đài 444',task:'Dò sóng',face:'assets/npc-tin.webp',
    lines:['Ngồi xa cái loa coi chừng hú.','Tôi để trống một khung giờ cho ông đó.','Nếu nghe tên tôi trên đài, đừng trả lời nghen.'],
    scenes:[
-    {text:'Tín mở đường dây yêu cầu nhạc. Người gọi chỉ xin nghe tiếng mưa.',
+    {text:'“Cho xin tiếng mưa nhà tui.” Tín hỏi tên để đọc lên sóng. “Đừng. Bữa trước đọc xong họ tới dỡ nhà.”',
      choices:[
       {label:'Đưa mic ra ban công',result:'Đầu dây im hồi lâu rồi cười “Ừ, đúng mưa bên nhà tui rồi”.',gift:'Lời cảm ơn từ xa',kind:'bond',sound:0},
       {label:'Rà lại số gọi tới',result:'Số hiện trên màn hình trùng với số nội bộ của phòng phát.',gift:'Cuộc gọi số 444',kind:'clue',sound:5}
