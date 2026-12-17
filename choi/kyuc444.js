@@ -43,7 +43,7 @@ function reset(){Object.assign(K,{picks:{},crit:0,dr:1,regen:0,energy:0,dash:fal
 globalThis.q4Scale=function(){const done=LD?.completed||0;return (done===0?.8:1+Math.min(.42,done*.03))*K.ehp};
 
 // ---------- Bảng chọn ----------
-function build(){if(K.el)return K.el;const el=document.createElement('div');el.id='a5perk';el.className='hidden';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');($('viewport')||document.body).appendChild(el);K.el=el;return el}
+function build(){if(K.el)return K.el;const el=document.createElement('div');el.id='a5perk';el.className='hidden';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','memoryTitle70');el.setAttribute('aria-describedby','memoryLead70');($('viewport')||document.body).appendChild(el);K.el=el;return el}
 // Context for the existing rolls, without altering odds, power or saved progression.
 const pairings=[
  ['nhipdoi','maunong','Thêm cơ hội chí mạng khi đánh nhanh'],
@@ -69,12 +69,47 @@ function perkHint(p,stack){
  return p.tier==='hiem'?'KÝ ỨC HIẾM':'KÝ ỨC THƯỜNG';
 }
 
-function cardHTML(p,i){const own=revealed()?p.who:'???',st=K.picks[p.id]||0;
- return '<button class="a5card t-'+p.tier+'" id="a5pick'+i+'" aria-label="Chọn ký ức '+ESC(p.name)+' · '+ESC(p.desc)+'" title="'+ESC(p.mem)+'"><span class="a5key">'+(i+1)+'</span><span class="a5ic">'+p.ic+'</span><b>'+ESC(p.name)+(st?' <small>×'+(st+1)+'</small>':'')+'</b><span class="a5desc">'+ESC(p.desc)+'</span><span class="hint57">'+ESC(perkHint(p,st))+'</span><i class="a5mem">“'+ESC(p.mem)+'”</i><small class="a5who">— ký ức của '+ESC(own)+'</small></button>'}
+// The face of a memory describes the choice. The optional reverse carries its story.
+const effects={
+ maunong:'+10% chí mạng · ×1,6',
+ nhipdoi:'+15% tốc độ đánh',aomua:'+25 HP tối đa · Hồi 25 HP',
+ comsuon:'Hồi 1 HP mỗi 2 giây',dasat:'Giảm 15% sát thương nhận',
+ deplao:'+12% tốc chạy',giosong:'Lướt hoàn 8 EN · −25% thời gian hồi',
+ radio:'+35% hồi năng lượng',binam:'Tầm hút hộp máu và tinh thể ×2,2',
+ timdap:'Tích lực +35% · Biến hình lâu hơn 3 giây',
+ denpin:'+50% đòn đầu lên mỗi quái',kimthu:'Hạ quái, nổ lan 14 sát thương',
+ dacuoi:'Chặn 1 đòn mỗi ải',moisang:'Đòn thứ 3 hút 4 HP mỗi quái',
+ phimam:'Đạn ảnh nổ lan 40% sát thương',trangkhuyet:'Mũi tên có 22% cơ hội đóng băng',
+ tienle:'Thắng kèo, thêm 30 xu',
+ no:'+35% sát thương',quen:'+40% xu cuối kèo'
+};
+const risks={no:'−20 HP tối đa',quen:'Quái thêm 15% máu'};
+function cardHTML(p,i){
+ const st=K.picks[p.id]||0,bonus=effects[p.id]||p.desc,risk=risks[p.id];
+ const label=p.name+(st?' ×'+(st+1):'');
+ const tag=risk?'Đánh đổi':p.tier==='hiem'?'Hiếm':'';
+ return '<button type="button" class="a5card t-'+p.tier+'" id="a5pick'+i+'" aria-keyshortcuts="'+(i+1)+'" aria-label="Chọn '+ESC([label,tag,bonus,risk].filter(Boolean).join(' · '))+'">'+
+   '<span class="a5key" aria-hidden="true">'+(i+1)+'</span><span class="a5ic" aria-hidden="true">'+p.ic+'</span>'+
+   '<b>'+ESC(label)+'</b><span class="a5desc">'+ESC(bonus)+'</span>'+
+   (risk?'<span class="risk70">'+ESC(risk)+'</span>':'')+
+   (p.tier==='hiem'?'<span class="rare70">HIẾM</span>':'')+'</button>';
+}
+function notes(list){
+ const held=Object.keys(K.picks).map(id=>{
+  const p=PERKS.find(x=>x.id===id);return ESC(p.name)+(K.picks[id]>1?' ×'+K.picks[id]:'');
+ });
+ const openNames=revealed();
+ return '<details class="notes70"><summary>Chuyện trong hẻm'+(held.length?' · Đang mang '+held.length+' món':'')+'</summary>'+
+  (held.length?'<div class="a5have">'+held.join(' · ')+'</div>':'')+
+  list.map(p=>'<div class="line70"><b>'+ESC(p.name)+'</b> · '+ESC(perkHint(p,K.picks[p.id]||0))+
+    '<p>“'+ESC(p.mem)+'”'+(openNames?' — '+ESC(p.who):'')+'</p></div>').join('')+'</details>';
+}
 function offer(after){if(K.pending)return;const list=roll();if(!list.length){if(after)after();return}
  K.pending=true;K.offer=list;K.after=after||null;const el=build();clearKeys();mode='perk';
- const first=!Object.keys(K.picks).length;
- el.innerHTML='<div class="a5perkBox"><div class="a5perkTag">'+(first?'MỞ ĐẦU HỢP ĐỒNG':'ẢI SẠCH · TINH THỂ VỠ RA')+'</div><h2>KÝ ỨC KẾT TINH</h2><p class="a5perkLead">'+(revealed()?'Mỗi viên là một người. Chọn một ký ức để mang theo đến hết đêm nay.':'Chọn một hiệu ứng cho hợp đồng này.')+'</p><div class="a5cards">'+list.map(cardHTML).join('')+'</div>'+(Object.keys(K.picks).length?'<div class="a5have">ĐANG MANG: '+Object.keys(K.picks).map(id=>{const p=PERKS.find(x=>x.id===id);return ESC(p.name)+(K.picks[id]>1?' ×'+K.picks[id]:'')}).join(' · ')+'</div>':'')+'<div class="a5perkHint">Bấm thẻ hoặc phím 1 · 2 · 3</div></div>';
+ const lead=list.some(p=>p.tier==='do')?'Lựa một món tới hết kèo. Thẻ đỏ có giá đó nghen!':'Lựa một món xài tới hết kèo.';
+ el.innerHTML='<div class="a5perkBox"><h2 id="memoryTitle70">KÝ ỨC KẾT TINH</h2>'+
+  '<p id="memoryLead70" class="a5perkLead">'+lead+'</p><div class="a5cards">'+
+  list.map(cardHTML).join('')+'</div>'+notes(list)+'</div>';
  el.classList.remove('hidden');list.forEach((p,i)=>{const b=document.getElementById('a5pick'+i);if(b)b.onclick=()=>choose(i)});
  try{if(globalThis.Q4J&&!Q4J.seen().perk){Q4J.hint('perk')}}catch(e){}
  try{sound(520,.18,'sine',.04);setTimeout(()=>sound(780,.22,'sine',.03),120)}catch(e){}

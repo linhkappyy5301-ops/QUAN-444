@@ -1,12 +1,25 @@
 // Tần số 04:44 • one optional street encounter per contract.
-// No dialogue mode or time scaling. The engine keeps its ordinary update loop.
+// Residents wait for the room to clear. Conversations use the standard paused UI.
 (()=>{
  'use strict';
  const G=globalThis, story=G.Q4S, book=G.BEATS61, hud=G.Signal61;
  if(!story||!book||!hud)return;
- let run=null, shown='';
+ let run=null;
+ // A wave gap, a hidden boss, a falling meteor and a projectile already in
+ // flight are still combat. Never rely on proximity or the first kill.
+ function fighting(){
+  return !!(Q4.spawns.length||Q4.waves.length||enemies.some(e=>!e.dead)||
+   (boss&&!boss.dead)||(Q4.spec?.boss&&!boss));
+ }
+ function safeRoom(){
+  return !!(ldContract&&ldAccepted&&!ldRewarded&&player&&Q4.spec&&!G.Q59Tap?.active&&
+    !G.Q444StreetHub?.active&&!fighting()&&!G.Q67Threat?.active&&
+    !G.Q64Meteor?.active&&!projectiles.some(q=>q.enemy&&q.life>0)&&
+    !G.Q4B?.fx?.some(f=>!f.done&&(f.dmg>0||f.go)));
+ }
+ const canTalk=()=>mode==='play'&&safeRoom();
  const valid=()=>run&&run.contract===ldContract&&ldAccepted&&!G.Q59Tap?.active&&!ldRewarded;
- const live=()=>valid()&&mode==='play'&&!U4.expanded&&!document.hidden;
+ const live=()=>valid()&&canTalk()&&!U4.expanded&&!document.hidden;
  const trace=record=>record&&book[record[0]]?.[record[1]]?.actions?.[record[2]];
  function chapter(c){
   const s=story.state;
@@ -39,9 +52,8 @@
   // Avoid the previous witness type and the last variant used in this chapter.
   const recent=s.trail.slice().reverse().find(a=>a[0]===id);
   const pool=[0,1,2].filter(i=>i!==last?.[1]&&i!==recent?.[1]);
-  const v=pool[Math.floor(Math.random()*pool.length)],beat=witness(id,v);
-  run={contract:c,id,v,beat,age:0,startX:player.x,startY:player.y,room:Q4.idx,
-    prev:trace(last),phase:'waiting',point:null,reply:'',left:0,reveal:0,picked:null};
+  const v=id===0&&!last?0:pool[Math.floor(Math.random()*pool.length)],beat=witness(id,v);
+  run={contract:c,id,v,beat,prev:trace(last),phase:'waiting',reply:'',reveal:0,picked:null};
  }
  const deploy=ldDeploy;
  ldDeploy=function(){
@@ -49,32 +61,20 @@
   if(!started&&ldAccepted)start(ldContract);
   return result;
  };
- function hide(){if(shown){hud.hide();shown=''}}
- function paint(){
-  if(!live()||run.phase==='done'||run.phase==='waiting'){hide();return}
-  const r=run;
-  if(shown===r.phase)return;
-  shown=r.phase;
-  if(shown==='ask')hud.show(r.beat,i=>{if(r===run)pick(i)});
-  else if(shown==='fold')hud.fold(r.beat,unfold);
-  else hud.echo(shown==='echo'?r.prev.echo:r.reply);
- }
- function unfold(){
-  if(!live()||run.phase!=='fold')return;
-  run.phase='ask';run.left=11;paint();
- }
- function fieldPoint(){
-  let best,score=-Infinity;
-  for(let j=0;j<16;j++){
-   const a=j*Math.PI/8,dx=110*Math.cos(a),dy=92*Math.sin(a);
-   const p={x:player.x+dx*IX-dy*IY,y:player.y+dx*IY+dy*IX};
-   if(!clearAt(p.x,p.y,10)||!visible(player,p))continue;
-   const [x,y]=pr(p.x,p.y);
-   const s=Math.abs(dx)-Math.abs(dy-15)*.4-(x<35||x>VW-35||y<110||y>VH-38?180:0)
-    -(enemies.some(e=>!e.dead&&dist(p,e)<50)?125:0);
-   if(s>score){score=s;best=p}
-  }
-  return best||freeNear(player.x+62,player.y+32);
+ function hide(){hud.hide()}
+ Q4.onEnter.push(()=>{
+  hide();ldStopVoice();
+  if(run&&run.phase==='fold')run.phase='waiting';
+ });
+ function open(){
+  if(!live()||run.phase!=='fold')return false;
+  const r=run;r.phase='ask';
+  G.Q444LivingWorld?.cancelAttack();ldStopVoice();
+  hud.show(r.beat,i=>{if(r===run)pick(i)},()=>{
+   if(r!==run||r.phase!=='ask')return;
+   r.phase='fold';play();
+  },r.prev?.echo);
+  return true;
  }
  function reward(effect,echo=false){
   const p=party[active];
@@ -87,52 +87,43 @@
   if(effect==='scan'){ldBuff('lens',echo?9:35);run.reveal=echo?3:8}
  }
  function pick(i){
-  if(!live()||run.phase!=='ask'||(i!==0&&i!==1))return false;
+  if(!valid()||!safeRoom()||mode!=='encounter5'||run.phase!=='ask'||(i!==0&&i!==1))return false;
   const r=run,a=r.beat.actions[i];
-  r.picked=i;r.phase='answer';r.reply=a.reply;r.left=2.8;
+  r.picked=i;r.phase='answer';r.reply=a.reply;
   if(r.id<8&&(r.id!==7||r.contract.a5!=='fin'))story.resolveField(r.id,i);
   if(r.id===7&&r.contract.a5!=='fin')r.reply=ending();
   story.remember(r.id,r.v,i);reward(a.effect);
   ring(player.x,player.y,['#7ef2d7','#ffb254','#f6a8db'][r.v],60,.44);
-  if(r.id===8&&r.v===1&&i===1)G.Q59Sound?.play('bell',active,r.point||{});
+  if(r.id===8&&r.v===1&&i===1)G.Q59Sound?.play('bell',active,{});
   else sound(520,.09,'sine',.025);
-  paint();return true;
+  hud.reply(r.beat,r.reply,()=>{
+   if(r!==run||r.phase!=='answer')return;
+   r.phase='done';play();
+  });
+  return true;
  }
  function ending(){return story.isGood()?'04:45 · Cả xóm đồng thanh “Có!”':'04:44 · Trên bản đồ, cả quận trắng xóa.'}
- // Give the player the first blow. At a quiet moment place the witness by
- // the route actually travelled, rather than pinning it to a specific map.
- function tick(dt){
-  if(!live()){hide();return}
-  const r=run;r.age+=dt;r.reveal=Math.max(0,r.reveal-dt);
-  if(r.room!==Q4.idx){r.room=Q4.idx;r.point=null}
-  if(r.phase==='answer'&&(r.left-=dt)<=0)r.phase='done';
-  if(r.phase==='echo'&&(r.left-=dt)<=0)r.phase='waiting';
-  if(r.phase==='waiting'){
-   if(r.prev&&!r.ack&&r.age>=1.4){
-    r.ack=true;r.phase='echo';r.left=2.4;reward(r.prev.effect,true);
-   }else if((r.age>=4.3&&(kills||found||Math.hypot(player.x-r.startX,player.y-r.startY)>120)
-     && !enemies.some(e=>!e.dead&&dist(e,player)<108))||r.age>=8||Q4.clear&&r.age>=2.5){
-    r.phase='ask';r.left=12;ldStopVoice();
-   }
+ // The invitation is optional. Leaving the room carries an unanswered
+ // thread to the next cleared room. A reply is committed once, never by timer.
+ function offer(){
+  if(!live()||run.phase==='done'){hide();return}
+  if(run.phase==='waiting'){
+   if(run.prev&&!run.ack){run.ack=true;reward(run.prev.effect,true)}
+   run.phase='fold';
   }
-  if(r.phase==='ask'&&(r.left-=dt)<=0&&!hud.focused)r.phase='fold';
-  if(r.phase==='ask'&&!r.point)r.point=fieldPoint();
-  paint();
+  if(run.phase==='fold'&&!hud.open)hud.fold(run.beat,open);
  }
  const update0=update;
- update=function(dt){update0.apply(this,arguments);if(run)tick(dt)};
+ update=function(dt){
+  const result=update0.apply(this,arguments);
+  if(valid()&&mode==='play')run.reveal=Math.max(0,run.reveal-dt);
+  offer();return result;
+ };
  const render=draw;
  draw=function(t){
   render.apply(this,arguments);
-  if(!run)return;
   if(!live()){hide();return}
-  paint();
-  if(run.point&&(run.phase==='ask'||run.phase==='answer')){
-   const [x,y]=pr(run.point.x,run.point.y);
-   if(x>10&&x<VW-10&&y>55&&y<VH&&dist(player,run.point)>40){
-    ctx.save();hud.mark(run.beat.kind,x,y,t,run.id%3);ctx.restore()
-   }
-  }
+  if(!hud.open)offer();
   if(run.reveal>0){
    ctx.save();ctx.strokeStyle='#a2ffe0';ctx.lineWidth=1.5;
    for(const p of specimens)if(!p.got){
@@ -154,10 +145,10 @@
  const ui0=ui;
  ui=function(v){if(!v)hide();return ui0.apply(this,arguments)};
  document.addEventListener('keydown',e=>{
-  if(!live()||!['ask','fold'].includes(shown)||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
-  const k=e.key.toLowerCase();
-  if((k==='z'||k==='c')&&shown==='fold'){unfold();e.preventDefault();e.stopImmediatePropagation?.();return}
-  if((k==='z'||k==='c')&&pick(k==='z'?0:1)){e.preventDefault();e.stopImmediatePropagation?.()}
+  if(!live()||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
+  if(['z','c'].includes(e.key.toLowerCase())&&open()){
+   e.preventDefault();e.stopImmediatePropagation();
+  }
  },true);
- G.Q61={get state(){return run},pick,get showing(){return !!shown}};
+ G.Q61={get state(){return run},pick,open,canTalk,fighting,get showing(){return hud.open}};
 })();

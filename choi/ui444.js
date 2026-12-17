@@ -39,9 +39,9 @@ function u4Objectives(){return typeof ldObjective==='function'&&ldContract?ldObj
 function u4NavTarget(){
  const room=typeof Q4!=='undefined'&&ldAccepted?Q4.spec:null;
  // A contract can meet its overall kill quota while a later wave still locks the gate.
- if(room?.dem&&U4.pin===-1){
-  const b=buildings.find(v=>v.record===Q4.idx);
-  if(b&&!(globalThis.Q4DEM.state.bits&(1<<Q4.idx)))return {t:b,label:'Băng cư dân',goal:'Gặp '+b.sgActor.name};
+ if(room?.dem&&U4.pin===-1&&globalThis.Q61?.canTalk()){
+  const b=buildings.find(v=>v.record===room.chapter);
+  if(b&&!(globalThis.Q4DEM.state.bits&(1<<room.chapter)))return {t:b,label:'Băng cư dân',goal:'Gặp '+b.sgActor.name};
   U4.pin=null;
  }
  if(room&&q4StageClear()&&!q4Final()){U4.pin=null;return {t:EXIT,label:'Cửa ải',goal:'Tới cửa ải '+(Q4.idx+2)}}
@@ -74,7 +74,7 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
  if(id.startsWith('sup')){let i=+id.slice(3),cd=fx(supportDelay(i)*(ldHas('summon')?.7:1));
   let rows=i===1?['Flash: +19% sức mạnh, +17% tốc đánh mỗi tầng (tối đa 3, 6 s)','Đánh dấu dị thể trong 175 trong 3 s']:i===2?['Khiên chặn 1 đòn trong 5 s','Kết tinh dị thể trong 190: 3,4 s (boss 1,8 s)']:['Đột kích: 39 sát thương (boss 48)','Đánh mọi dị thể trong 145'];
   return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),rows:['Hồi chiêu '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG')].concat(rows)}}
- if(id==='act'){let k=U4.ctxKind;return {name:'Nút hành động',he:'Bối cảnh',rows:[k==='talk'?'Chạm: nói chuyện / mở cửa hàng':k==='gate'?'Chạm: tự đi vào cổng thoát':'Chạm: quét tiêu bản, đánh dấu dị thể quanh mình','Giữ: buộc nói chuyện với cửa hàng gần nhất']}}
+ if(id==='act'){let k=U4.ctxKind;return {name:'Nút hành động',he:'Bối cảnh',rows:[k==='talk'?'Chạm: nói chuyện / mở cửa hàng':k==='gate'?'Chạm: tự đi vào cổng thoát':'Chạm: quét tiêu bản, đánh dấu dị thể quanh mình','Sau khi dọn sạch ải, tới gần người dân để trò chuyện']}}
  if(id==='run')return {name:'Rút lui',he:'Hợp đồng',rows:['Giữ 1 s để bỏ hợp đồng và về menu','Không nhận thưởng hợp đồng này']};
  return null}
 function u4ShowInfo(id,anchor){let d=u4SkillInfo(id),el=u4$('u4info');if(!d||!el)return;el.innerHTML='<div class="u4infoHead"><b>'+d.name+'</b><span>hệ: '+(d.he||'—')+'</span></div>'+d.rows.map(r=>'<p>'+r+'</p>').join('');el.classList.add('show');U4.info=id}
@@ -228,11 +228,18 @@ function u4Expand(v){U4.expanded=v;U4.expandAt=Date.now();u4$('u4quest').classLi
 
 // tap on the world: walk there; tap an object: walk + interact
 function u4Tap(sx,sy){let best=null,bd=40;const cand=(o,kind,z=18)=>{if(!o)return;let p=u4W2S(o.x,o.y,z),d=Math.hypot(p[0]-sx,p[1]-sy);if(d<bd){bd=d;best={o,kind}}};
- if(ldAccepted)for(let l of ldLocations)cand(l,'talk',10);
- if(ldAccepted&&globalThis.Q4DEM?.state?.seen)for(const b of buildings)if(b.kind==='sgnpc'&&!Q4DEM.state.seen.has(b))cand(b,'talk',28);
- if(ldRival&&ldRival.state==='pending')cand(ldRival,'talk',35);for(let s of specimens)if(!s.got)cand(s,'scan',14);for(let c of crystals)if(!c.got)cand(c,'walk',14);cand(EXIT,'walk',10);
+ if(globalThis.Q61?.canTalk()){
+  for(let l of ldLocations)cand(l,'talk',10);
+  for(const b of buildings){
+   if(b.kind==='sgnpc'&&!Q4DEM.state.seen.has(b))cand(b,'talk',28);
+   if(b.kind==='lwNPC'&&!Q444LivingWorld.state.seen.has(b))cand(b,'talk',28);
+  }
+  for(const p of Q444Next.state.people)if(!p.done)cand(p,'talk',35);
+  if(ldRival?.state==='pending')cand(ldRival,'talk',35);
+ }
+ for(let s of specimens)if(!s.got)cand(s,'scan',14);for(let c of crystals)if(!c.got)cand(c,'walk',14);cand(EXIT,'walk',10);
  let target=best?best.o:u4S2W(sx,sy);if(!target)return;
- let cb=null;if(best&&best.kind==='talk')cb=()=>{if(dist(player,target)<80)ldTryInteract(true)};else if(best&&best.kind==='scan')cb=()=>scan();
+ let cb=null;if(best&&best.kind==='talk')cb=()=>{if(dist(player,target)<80)globalThis.Q444LivingWorld.interactAt(target)};else if(best&&best.kind==='scan')cb=()=>scan();
  if(u4Go(target,cb))u4Ping(sx,sy)}
 function u4Ping(x,y){let r=u4$('u4').getBoundingClientRect(),p=u4h('div',{class:'u4ping'});p.style.left=x-r.left+'px';p.style.top=y-r.top+'px';u4$('u4').appendChild(p);setTimeout(()=>p.remove(),600)}
 
@@ -292,7 +299,7 @@ function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=pla
 // combat state, context button, HUD
 function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&visible(p,e))||!!(boss&&boss.awake&&!boss.dead&&dist(boss,p)<420);
  if(fight){U4.combat=true;U4.combatT=2}else if(U4.combatT>0&&(U4.combatT-=dt)<=0)U4.combat=false;
- let near=ldNearby()||globalThis.Q4DEM?.nearResident(),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=k;
+ let near=globalThis.Q61?.canTalk()&&(ldNearby()||globalThis.Q4DEM?.nearResident()||globalThis.Q444LivingWorld?.nearResident()||globalThis.Q444Next?.nearPerson()),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=k;
  if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
 function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
  L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');
@@ -303,20 +310,20 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
  supports().forEach((i,k)=>{let b=u4$('u4sup'+k);if(!b)return;let im=b.querySelector('img'),s='assets/'+portraitOf(i)+'.png';if(im.getAttribute('src')!==s)im.setAttribute('src',s);b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i});
- let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];
+ let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
  u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
  u4RenderQuest(false)}
 function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');const gem=u4$('u4quest').querySelector('.u4gem'),rank=ldContract?.rank||'◆';
  if(gem&&gem.textContent!==rank){gem.textContent=rank;gem.style.color=({F:'#cfdddc',E:'#8fd899',D:'#78c7ef',C:'#d0a9fc',B:'#f1ca69',A:'#ff965e',S:'#ff635b'})[rank]||''}
- u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
+ u4$('u4goal').textContent=(Q4.spec?.n>1?(Q4.idx+1)+'/'+Q4.spec.n+' · ':'')+g+(U4.pin!==null?' ⌖':'');
  if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}else{u4$('u4arrow').style.transform='';u4$('u4dist').textContent='—'}
  if(!U4.expanded&&!full)return;let objs=u4Objectives();
  // Keep the actual pin button mounted across pointerdown/up and while it has focus.
  let list='<div class="u4sec">CHÍNH'+(ldContract?' · HỢP ĐỒNG '+ldContract.rank:'')+'</div>'+objs.map((o,i)=>'<div class="u4row'+(o.have>=o.need?' done':'')+(U4.pin===i?' pinned':'')+'"><span>'+(o.have>=o.need?'✓':U4.pin===i?'◉':'○')+' '+o.label+'</span><b>'+Math.min(o.have,o.need)+'/'+o.need+'</b>'+(o.have<o.need?'<button data-pin="'+i+'" aria-label="Ghim mục tiêu">⌖</button>':'')+'</div>').join('')+
   '<div class="u4row'+(ldContract&&ldReady()?'':' wait')+'"><span>'+(ldContract&&ldReady()?'◉':'○')+' Về cổng thoát</span><b>'+(ldContract&&ldReady()?'MỞ':'KHÓA')+'</b></div>'+
   (ldContract?'<div class="u4sec">PHỤ</div><div class="u4row opt"><span>'+ldOptional(ldContract,true)+'</span>'+
-    (ldContract.dem&&!(globalThis.Q4DEM.state.bits&(1<<Q4.idx))?'<button class="u4pin" data-pin="-1" aria-label="Dẫn tới người giữ băng">⌖</button>':'')+'</div>':'');
+    (Q4.spec?.dem&&globalThis.Q61?.canTalk()&&!(globalThis.Q4DEM.state.bits&(1<<Q4.spec.chapter))?'<button class="u4pin" data-pin="-1" aria-label="Dẫn tới người giữ băng">⌖</button>':'')+'</div>':'');
  if(U4.listMarkup!==list){u4$('u4list').innerHTML=list;U4.listMarkup=list}
  const resources='<span class="r">◆ '+blood+'</span><span class="g">◆ '+iron+'</span><span>▤ '+archive.length+'</span>';
  if(U4.resMarkup!==resources){u4$('u4res').innerHTML=resources;U4.resMarkup=resources}}

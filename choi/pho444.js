@@ -6,7 +6,7 @@
  if(!G.Q4SG||typeof Q4==='undefined')return;
  const vista=i=>'assets/hem/district-'+i+'.webp';
  const calm=()=>G.Q4J?.state?.reduce;
- const scene=()=>stage?1:(Q4.spec?.dem&&Q4.idx===2||Q4.spec?.theme==='kenh'||Q4.zone===3)?2:0;
+ const scene=()=>stage?1:(Q4.spec?.dem&&Q4.spec.chapter===2||Q4.spec?.theme==='kenh'||Q4.zone===3)?2:0;
  let floor=null,plan=null;
  Q4.onEnter.push(()=>{
   G.Q4SG.img(vista(scene()));

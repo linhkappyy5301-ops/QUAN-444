@@ -1,5 +1,4 @@
-// Instant entry to one real F contract. All combat, rewards, tape choices and saves
-// stay in the original campaign pipeline. Only the opening menus are bypassed.
+// CHƠI NGAY now opens three real offers. Keep quick navigation after deployment.
 (()=>{
  'use strict';
  const by=id=>document.getElementById(id), G=globalThis;
@@ -14,8 +13,8 @@
  by('district60').onclick=()=>{if(mode==='menu'){audioStart();G.Q444StreetHub.enter()}};
 
  main.type='button';
- main.title='Nhận ngay hợp đồng hạng F. Kết quả được lưu vào hồ sơ.';
- main.innerHTML='<i class="quickPlay60" aria-hidden="true"></i>CHƠI NGAY<small>Hạng F · Có lưu</small>';
+ main.title='Chọn một trong ba hợp đồng. Có thể yêu cầu kèo khó hơn.';
+ main.innerHTML='<i class="quickPlay60" aria-hidden="true"></i>CHƠI NGAY<small>3 kèo · Có lưu</small>';
  const go=document.createElement('button');
  go.type='button';go.id='guideGo60';go.hidden=true;
  go.title='Đi tới mục tiêu đang ghim';
@@ -61,33 +60,13 @@
    charge>=100&&combatHits>=4&&over<=0&&(active!==0||party[0].hp>(G.Q64Risks?.tuning.transform||0))?(U4.touch?'u4over':'transform'):
    skill?'q4skill0':nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null);
  }
- function pick(){
-  // Let the story module author the tutorial. A quick roll must not replace the
-  // player's existing board or silently select a finale or special story order.
-  if(!LD.completed&&!G.Q4S?.flag('tut')){
-   const previous=ldOffers;
-   try{
-    const intro=ldRoll('F').find(c=>c.a5==='tut');
-    if(intro)return intro;
-   }finally{ldOffers=previous}
-  }
-  return ldMake('F');
- }
  function launch(){
   if(mode!=='menu'||ldAccepted||G.Q444StreetHub?.active||G.Q59Tap?.active)return;
-  const c=pick();
-  if(!c||c.rank!=='F'||c.boss||c.dem||c.a5==='fin')return story.click();
   ldStopVoice();clearKeys();u4Cancel();u4Expand(false);
   if(!Number.isInteger(chosen)||!chars[chosen])chosen=0;
   if(!LD.equipment.includes(ldGearChoice))ldGearChoice='medkit';
-  ldContract={...c,quick60:true};
-  ldDeploy();
-  if(!run())return;
-  Q4.fade=0;
-  // Keep the title underneath the hidden overlay from retaining focus or showing
-  // through the first pause panel when the hero selector was never visited.
   main.blur();by('titleScreen').classList.add('hidden');
-  paint();
+  ldBoard(true);
  }
  main.onclick=launch;
  const deploy=ldDeploy;
@@ -95,8 +74,9 @@
   const wasActive=ldAccepted;
   const result=deploy.apply(this,arguments);
   if(!wasActive&&run()){
+   Q4.fade=0;
    ldStopVoice();
-   toast(U4.touch?'Kéo bên trái để đi · Giữ ĐÁNH khi đến gần':'WASD để đi · Giữ J để đánh · U / I ra chiêu');
+   toast(U4.touch?'Kéo để đi · Giữ ĐÁNH':'WASD di chuyển · Giữ J đánh');
    G.Q4J?.hint('attack');
    G.Q4J?.hint('skill');
   }

@@ -10,26 +10,80 @@
   for(const src of voices){try{src.stop();src.disconnect()}catch{}}
   voices.clear();last.clear();
  }
- function ready(){
-  return typeof mute!=='undefined'&&!mute&&typeof ac!=='undefined'&&ac?.state==='running'&&
-   !G.document?.hidden&&!!ac.createBuffer&&!!ac.createBiquadFilter;
+ function context(){
+  // Mobile Safari sometimes keeps only the music context running.
+  const score=G.Q4Music?._M?.ctx;
+  return score?.state==='running'?score:typeof ac==='undefined'?null:ac;
  }
+ function ready(){
+  const c=context();
+  return typeof mute!=='undefined'&&!mute&&!G.document?.hidden&&
+   c?.state==='running'&&!!c.createBuffer&&!!c.createBiquadFilter;
+ }
+ // Duy's open-jaw roar folds down into a slower throat rattle. Two irregular
+ // pulse trains and turbulent air excite moving resonances. Cache the result
+ // once, using a local seed so this never changes combat or encounter rolls.
+ let roar=null;
+ function makeBeast(){
+  if(roar)return roar;
+  const tau=2*Math.PI,rate=12000,out=new Float32Array(2*rate);
+  let seed=44467,phase=0,sub=0,wander=0,tremor=0;
+  function resonator(width){
+   const r=Math.exp(-Math.PI*width/rate);
+   let a=0,z=0;
+   return (x,hz)=>{
+    const y=(1-r)*x+2*r*Math.cos(tau*hz/rate)*a-r*r*z;
+    const signal=y-z;z=a;a=y;return signal;
+   };
+  }
+  const chest=resonator(132),jaw=resonator(210),teeth=resonator(515);
+  for(let i=0;i<out.length;i++){
+   const t=i/rate,n=(seed=Math.imul(seed,1664525)+1013904223|0)/2147483648;
+   wander+=405/rate*(n-wander);
+   const open=limit(Math.min(t/.145,(.92-t)/.59),0,1);
+   const snarl=limit(Math.min((t-.72)/.26,(2-t)/.52),0,1);
+   const f=49+67*open+14*snarl+78*wander+4*Math.sin(29*t)+3*Math.sin(11*t);
+   phase=(phase+f/rate)%1;
+   sub=(sub+f*(.546+wander)/rate)%1;
+   tremor+=tau*(24+9*open+27*wander+3*Math.sin(8*t))/rate;
+   const pulse=2*phase-1+1.45*(sub-.5);
+   const rasp=.71+.27*Math.sin(tremor)+.15*Math.sin(tremor*1.61);
+   const air=pulse*rasp+n*(.5+.45*open);
+   const body=chest(air,155+105*open)+1.35*jaw(air,364+294*open+110*wander)
+    +.62*teeth(air,1230+392*open);
+   const level=open*(1-.44*t)+snarl*(.32+.05*Math.sin(17*t));
+   out[i]=.29*level*Math.tanh(2.15*body);
+  }
+  return roar=out;
+ }
+ // Do the synthesis while the title screen is idle when possible.
+ G.requestIdleCallback?.(makeBeast);
  function prepare(c){
   if(audio===c)return;
   stop();
-  const b=c.createBuffer(1,Math.ceil(c.sampleRate*.8),c.sampleRate),d=b.getChannelData(0);
+  // One mono sound bank. The first 800 ms hold noise for the short
+  // transients, the next two seconds hold the full transformation.
+  const b=c.createBuffer(1,Math.ceil(c.sampleRate*2.81),c.sampleRate),d=b.getChannelData(0);
   let r=444;
-  for(let i=0;i<d.length;i++){r=Math.imul(r,1664525)+1013904223|0;d[i]=r/2147483648}
+  const offset=Math.round(c.sampleRate*.8);
+  for(let i=0;i<offset;i++){r=Math.imul(r,1664525)+1013904223|0;d[i]=r/2147483648}
+  const clip=makeBeast(),step=clip.length/(2*c.sampleRate);
+  for(let i=0;i<2*c.sampleRate;i++){
+   const x=i*step,j=x|0;
+   d[offset+i]=clip[j]+((clip[j+1]||0)-clip[j])*(x-j);
+  }
   audio=c;noise=b;
  }
  function cue(event,hero,o){
-  const c=ac;prepare(c);
+  const c=context();prepare(c);
   const t=c.currentTime;
   // Simultaneous area hits share a contact accent. Leave headroom for skills.
-  const key=event==='support'?event+hero:event;
+  const key=['support','evolve','skill','ult'].includes(event)?event+hero:event;
   if(t-last.get(key)<gap[event])return false;
   if(event==='step'&&(o.speed<16||t-last.get('land')<.135||t-last.get('dash')<.13))return false;
-  if(voices.size>=(event==='step'?14:event==='hit'||event==='attack'?21:MAX))return false;
+  // Reserve space for the transformation, even during rapid multi-target hits.
+  const capacity=event==='evolve'?MAX:MAX-5;
+  if(voices.size>=(event==='step'?14:event==='hit'||event==='attack'?19:capacity))return false;
   const area=o.stage??G.Q4Street?.scene?.()??0;
   const p=typeof player!=='undefined'?player:null;
   const dx=Number.isFinite(o.x)&&p?o.x-p.x:0,dy=Number.isFinite(o.y)&&p?o.y-p.y:0;
@@ -43,7 +97,7 @@
   const first=voices.size;
   // All timing is absolute on the audio clock. A hit stop never delays a tail.
   function layer(type,delay,a,b,len,vol,rise=.002,q=.8){
-   if(voices.size>=MAX)return;
+   if(voices.size>=capacity)return;
    const at=t+delay,end=at+len,g=c.createGain(),hiss=type==='bandpass'||type==='lowpass';
    const src=hiss?c.createBufferSource():c.createOscillator();
    let filter=src;
@@ -62,9 +116,18 @@
   const tone=(...args)=>layer('sine',...args);
   const air=(...args)=>layer('bandpass',...args);
   const thud=(at,vol,base=172)=>tone(at,base,50,.185,vol,.003);
-  const shutter=at=>{
-   air(at,3100,920,.038,.11);tone(at,990,370,.033,.031);
-   air(at+.052,1450,4200,.045,.071);
+  const shutter=(at,v=1)=>{
+   // Mirror slap, metal catch and trailing curtain.
+   air(at,3900,925,.045,.19*v);tone(at,760,311,.051,.057*v);
+   air(at+.011,1180,785,.047,.115*v,.001,2.1);
+   air(at+.058,1690,5130,.055,.155*v);
+   tone(at+.061,1850,1320,.038,.031*v);
+  };
+  const chime=(at,f,v)=>{
+   // Inharmonic glass partials and a detuned pair leave a beating tail.
+   tone(at,f,f,1.04,.051*v);tone(at+.004,f*1.006,f*1.006,.93,.027*v);
+   tone(at,f*2.16,f*2.16,.59,.023*v);
+   tone(at+.011,f*3.72,f*3.72,.30,.009*v);
   };
   function tape(at,v){
    if(area===1){
@@ -142,17 +205,33 @@
     if(hero===2){tone(0,glass,glass,.2,.032);tone(.025,glass*2.13,glass*2.13,.14,.012);break}
     for(let i=0;i<3;i++)air(.034*i,3780-i*380,365,.12,.082,.01);
     thud(.067,.072,237);tone(.075,638,587,.293,.026);break;
-   case 'skill':case 'support':case 'evolve':{
-    const large=event==='evolve';
-    if(large){air(0,220,2440,.49,.102,.13);thud(.137,.076,286)}
+   case 'evolve':{
+    if(hero===0){
+     const source=c.createBufferSource(),g=c.createGain();
+     source.buffer=noise;source.connect(g).connect(dest);
+     source.onended=()=>{voices.delete(source);source.disconnect();g.disconnect()};
+     source.start(t,.8);source.stop(t+2);voices.add(source);
+     thud(.035,.087,215);air(0,238,1790,.43,.089,.092);
+    }else if(hero===1){
+     shutter(0,1.41);shutter(.214,1.26);
+     air(.085,772,2090,.13,.065,.043,2.9);
+     air(.291,1840,372,.30,.087,.08,2.4);
+     layer('triangle',.291,295,110,.30,.024,.08);
+    }else{
+     chime(0,glass*.75,1.04);chime(.09,glass*1.125,.87);chime(.21,glass*1.5,.72);
+     air(.022,422,5210,.47,.096,.13);
+    }
+    break;
+   }
+   case 'skill':case 'support':{
     if(hero===0){
      // Bowed steel, two inharmonic partials and a passing pressure wave.
      layer('triangle',0,93,262,.232,.047,.045);
      air(0,424,3380,.22,.109,.075);air(.063,2400,237,.224,.124,.04);
      tone(.042,615,510,.37,.024);tone(.049,1013,947,.28,.016);
     }else if(hero===1){
-     shutter(0);
-     if(event==='support'){shutter(.18);break}
+     shutter(0,1.2);
+     if(event==='support'){shutter(.18,.92);break}
      // A second, reversed breath emerges after the mechanical shutter closes.
      air(.052,950,240,.49,.146,.138,2.3);
      layer('triangle',.052,83,197,.51,.048,.145);
@@ -160,8 +239,7 @@
     }else{
      const f=event==='support'?1036:glass;
      air(0,3470,980,.25,.07,.025);
-     tone(0,f*.503,f*.5,.539,.042);tone(.022,f,f,.478,.031);
-     tone(.041,f*2.13,f*2.12,.386,.018);
+     tone(0,f*.503,f*.5,.539,.042);chime(.022,f,.81);
      if(crystal===1&&event==='skill')thud(.044,.057,246);
      else tone(.092,f*1.487,f*1.494,.46,.017,.064);
     }

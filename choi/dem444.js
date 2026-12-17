@@ -56,12 +56,25 @@ const book=readBook();
 function remember(){try{localStorage.setItem(KEY,JSON.stringify(book))}catch{}}
 const state={bits:0,seen:new Set(),coins:[],echo:[],ending:-1,streak:[],timer:0};
 function here(){return Q4.spec?.dem===true}
-function map(){return maps[Q4.idx]}
+// Story tapes keep slots 0–2 even when the contract has extra combat stops.
+function chapter(){return Q4.spec?.chapter}
+function map(){return maps[chapter()]}
+const relays=[
+ {theme:'demEcho',name:'PHÒNG VỌNG B3',base:'bom',z:1,zone:1,kinds:['cabinet','pump'],
+  wave:['bat','nhieu','spit','trieu-cuong','pounce']},
+ {theme:'demCable',name:'BÃI CÁP BẾN 7',base:'cont',z:0,zone:3,kinds:['container','warehouse'],
+  wave:['kim','vo','bat','pounce','tru-dien','mai']}
+];
+for(const r of relays){
+ Q4_THEMES[r.theme]={...Q4_THEMES[r.base],name:r.name};
+ city.DENS[r.theme]=city.DENS[r.base]??0;
+}
 function contract(){
- const ri=clamp(ldRank(),0,5),rank=LD_RANKS[ri],base=ldMake(rank);
+ const ri=clamp(ldRank(),0,LD_RANKS.length-1),rank=LD_RANKS[ri],base=ldMake(rank);
+ const k=9+relays.slice(0,q4StageCount(base)-maps.length).reduce((sum,r)=>sum+r.wave.length,0);
  return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'tin',title:'Nhiễu sóng',cat:'Truy vết',
   desc:'Duy, giọng ông đang lặp trên loa cả hẻm. Lần theo đường dây tới bến kênh, ngắt sóng trước khi chợ mở.',
-  condition:'Đêm mưa · 04:44',c:3,s:3,k:9,optS:0,optK:0,boss:false,evt:'none',mod:'thuong',recommend:1,
+  condition:'Đêm mưa · 04:44',c:3,s:3,k,optS:0,optK:0,boss:false,evt:'none',mod:'thuong',recommend:1,
   coins:base.coins+65,xp:base.xp+80};
 }
 for(const [i,m] of maps.entries()){
@@ -86,10 +99,11 @@ ldBrief=function(c){
  if(c?.dem){
   const box=$('dialog').querySelector('.briefHero');
   if(box){
-   const label=box.querySelector('small');if(label)label.textContent='Hẻm Kim Giây · B3 · Bến Kênh';
+   const label=box.querySelector('small');if(label)label.textContent='Hẻm Kim Giây → B3 → Bến Kênh';
    $('dialog').scrollTop=0;
   }
-  if(box)box.insertAdjacentHTML('afterend','<div class="demRoute">'+maps.map(m=>'<div style="background-image:url('+art(m)+')"><b>'+m.name+'</b><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">♪ '+m.song+' · YouTube</a></div>').join('')+'</div>');
+  const summary=$('dialog').querySelector('.file60 summary');
+  if(box)(summary||box).insertAdjacentHTML('afterend','<div class="demRoute">'+maps.map(m=>'<div style="background-image:url('+art(m)+')"><b>'+m.name+'</b><a href="'+m.url+'" target="_blank" rel="noopener noreferrer">♪ '+m.song+' · YouTube</a></div>').join('')+'</div>');
  }
  return r;
 };
@@ -97,28 +111,43 @@ const oldOptional=ldOptional;
 ldOptional=function(c,progress){
  if(!c?.dem)return oldOptional.apply(this,arguments);
  if(!progress)return 'Thu 3 băng cư dân để mở kết thứ ba';
- return 'Băng cư dân '+bits(state.bits)+'/3'+(here()&&!(state.bits&(1<<Q4.idx))?' · '+(buildings.find(b=>b.record===Q4.idx)?.sgActor?.name||map().name):'');
+ return 'Băng cư dân '+bits(state.bits)+'/3'+(here()&&!(state.bits&(1<<chapter()))?' · '+(buildings.find(b=>b.record===chapter())?.sgActor?.name||map().name):'');
 };
-const oldPlan=q4MakePlan,oldCount=q4StageCount;
-q4StageCount=function(c){return c?.dem?3:oldCount.apply(this,arguments)};
+const oldPlan=q4MakePlan;
 q4MakePlan=function(c){
  if(!c?.dem)return oldPlan.apply(this,arguments);
- return maps.map((m,i)=>({dem:true,i,n:3,sg:m.id,theme:'sg_'+m.id,z:i===1?1:0,zone:i===1?1:0,down:i===0,
-  boss:false,kinds:[],kiosk:null,needC:i+1,needS:i+1,addC:1,addS:1,kill:3}));
+ const n=q4StageCount(c),out=[];
+ for(const [i,m] of maps.entries()){
+  out.push({dem:true,chapter:i,i:out.length,n,sg:m.id,theme:'sg_'+m.id,z:i===1?1:0,zone:i===1?1:0,down:i===0,
+   boss:false,kinds:[],kiosk:null,needC:i+1,needS:i+1,addC:1,addS:1,kill:3});
+  if(i>=n-maps.length)continue;
+  const r=relays[i];
+  out.push({relay:i+1,i:out.length,n,theme:r.theme,z:r.z,zone:r.zone,down:false,boss:false,
+   kinds:[...r.kinds],kiosk:null,needC:i+1,needS:i+1,addC:0,addS:0,kill:r.wave.length});
+ }
+ return out;
 };
 const layout=q4Layout;
 q4Layout=function(spec){
  if(!spec?.dem)return layout.apply(this,arguments);
- const m=maps[spec.i];
+ const m=maps[spec.chapter];
  // Pass the actual map through 5.4's reachability + shop placement and 5.5's volume pass.
  sg.MAPS[m.id]=m;
  try{return layout.apply(this,arguments)}finally{delete sg.MAPS[m.id]}
 };
-const onRoom=(spec,i)=>{
+const onRoom=(spec,index)=>{
  route=[];nextRoute=0;cells=null;
  state.coins=[];state.echo=[];state.streak=[];state.timer=0;state.seen.clear();
- if(i===0){state.bits=0;state.ending=-1}
+ if(index===0){state.bits=0;state.ending=-1}
+ const i=spec.chapter;
  G.Q59Reel?.enter(spec,i);
+ if(spec.relay){
+  // Reuse the engine's reachable spawn points and telegraphed wave timings.
+  const squad=relays[spec.relay-1].wave;
+  Q4.spawns.forEach((slot,j)=>{slot.type=squad[j]});
+  Q4.waves=[squad.slice(Q4.spawns.length)];
+  return;
+ }
  if(!spec.dem)return;
  const m=maps[i];sg.img(art(m,true));
  // Two Saigon encounters, then the local guardian, with the native wave delay.
@@ -137,17 +166,21 @@ const chooseEvent=ldChooseEvent;
 ldChooseEvent=function(){const r=chooseEvent.apply(this,arguments);if(ldContract?.dem)ldEvent={type:'none',done:true};return r};
 const originalEnemy=q4Enemy;
 q4Enemy=function(type,x,y,k){
- if(!here()||type!=='dem'+Q4.idx)return originalEnemy.apply(this,arguments);
- let e=originalEnemy('pounce',x,y,k),hp=Math.round([165,208,255][Q4.idx]*(.95+.12*ldContract.ri));
+ if(!here()||type!=='dem'+chapter())return originalEnemy.apply(this,arguments);
+ const i=chapter();
+ let e=originalEnemy('pounce',x,y,k),hp=Math.round([165,208,255][i]*(.95+.12*ldContract.ri));
  // Let regular hit, stun, bleed, scan, experience and reward logic see one normal enemy.
  delete e.sg;delete e.sgName;delete e.qKind;delete e.qAI;
- Object.assign(e,{hp,max:hp,dem:Q4.idx,ai:true,type:'dem',cool:1.25,st:'track',turn:0,trail:[]});
- G.Q59Sound?.play('boss',active,{stage:Q4.idx});
- ldSpeak('Dũng',tips[Q4.idx],1,true);return e;
+ Object.assign(e,{hp,max:hp,dem:i,ai:true,type:'dem',cool:1.25,st:'track',turn:0,trail:[]});
+ G.Q59Sound?.play('boss',active,{stage:i});
+ toast(tips[i]);return e;
 };
 function nearResident(){
- if(!ldAccepted||!Q4.spec?.sg||!player)return null;
- return buildings.find(b=>b.kind==='sgnpc'&&!state.seen.has(b)&&dist(player,b)<78&&visible(player,b));
+ if(!ldAccepted||!Q4.spec?.sg||!player||!G.Q61?.canTalk())return null;
+ const near=buildings.filter(b=>b.kind==='sgnpc'&&!state.seen.has(b)&&dist(player,b)<78&&visible(player,b));
+ const selected=G.Q444LivingWorld?.selected;
+ if(selected)return near.includes(selected)?selected:null;
+ return near.find(b=>b.record!=null)||u4Nearest(near);
 }
 const oldInteract=ldTryInteract;
 ldTryInteract=function(force=false){
@@ -160,14 +193,19 @@ ldTryInteract=function(force=false){
   state.seen.add(b);if(record)state.bits|=1<<b.record;
   if(id==='heal'){const hero=party[active];hero.hp=Math.min(hero.maxhp,hero.hp+30);shield=Math.max(shield,1)}
   else{ldBuff('photo',55);ldBuff('energy',55)}
-  play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'TĂNG TẦM QUÉT + HỒI NĂNG LƯỢNG'));
+  const resume=()=>{play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'TĂNG TẦM QUÉT + HỒI NĂNG LƯỢNG'))};
+  if(!record){resume();return}
+  const [who,line]=exchanges[b.record];
+  ldModal('Nghe lại đoạn băng','BĂNG CƯ DÂN 0'+(b.record+1),
+   '<section class="witness61"><div><small>Linh · '+evidence[b.record]+'</small><p>'+who+' · '+line+'</p></div></section>',
+   [['TIẾP TỤC',resume]],'demTalk');
  };
  if(record&&!G.Q59Reel){
   // A resident's three spoon taps, pipe knocks or bike bell live under the dialogue.
   const soundId=b.record;
   const notes=[[920,920,1160],[235,198],[1460,1820]][soundId];
   notes.forEach((hz,n)=>setTimeout(()=>{
-   if(mode==='demTalk'&&here()&&Q4.idx===soundId)sound(hz,soundId===2?.27:.085,'triangle',.05);
+   if(mode==='demTalk'&&here()&&chapter()===soundId)sound(hz,soundId===2?.27:.085,'triangle',.05);
   },n*(soundId===0?180:245)));
  }
  ldModal(n.name,record?'BĂNG CƯ DÂN 0'+(b.record+1):'CHUYỆN BÊN ĐƯỜNG',
@@ -182,11 +220,9 @@ const oldScan=scan;
 scan=function(){
  const running=mode==='play'&&here()&&scanCD<=0;
  const e=running&&targets(player,160).find(e=>e.dem!=null);
- const before=archive.length;
  const result=oldScan.apply(this,arguments);
  if(running&&mode==='play'&&scanCD>0){
   if(e&&!(book.scans&(1<<e.dem))){book.scans|=1<<e.dem;remember();toast('HỒ SƠ MỚI · '+map().boss+' · '+tips[e.dem])}
-  if(archive.length>before)ldSpeak('Linh',evidence[Q4.idx],2,true);
  }
  return result;
 };
@@ -303,7 +339,7 @@ q4AI=function(e,p,dt){
 };
 const oldHurt=hurt;
 hurt=function(n){
- if(!here()||Q4.idx!==2||mode!=='play')return oldHurt.apply(this,arguments);
+ if(!here()||chapter()!==2||mode!=='play')return oldHurt.apply(this,arguments);
  const q=projectiles.find(b=>b.debt&&b.life>0&&dist(b,player)<23);
  const hero=party[active],hp=hero.hp;
  const r=oldHurt.apply(this,arguments);
@@ -326,11 +362,7 @@ update=function(dt){
  const before=state.timer;state.timer+=dt;guide(dt);
  if(here()){
   G.Q59Reel?.tick(before,state.timer);
-  if(!wasClear&&roomBefore===Q4.spec&&Q4.clear)G.Q59Sound?.play('clear',active,{stage:Q4.idx});
-  const cue=Q4.idx===0?5.7:1.2;
-  if(before<cue&&state.timer>=cue&&areaTime-ldTalkAt>1.4){
-   const [who,line]=exchanges[Q4.idx];ldSpeak(who,line,Q4.idx,true);
-  }
+  if(!wasClear&&roomBefore===Q4.spec&&Q4.clear)G.Q59Sound?.play('clear',active,{stage:chapter()});
  }
  state.coins=state.coins.filter(v=>{
   v.life-=dt;
@@ -417,7 +449,7 @@ drawBuilding=function(b,t){
  if(b.kind==='demLight'){
   if(!inView(x,y,190))return;
   ctx.save();if(dist(player,b)<54&&depth(player.x,player.y)<depth(x,y))ctx.globalAlpha=.36;
-  const i=Q4.idx,col=colors[i];
+  const i=chapter(),col=colors[i];
   box3(x,y,0,5,5,107,'#554853','#262739','#b1b0aa');
   box3(x-5,y-4,0,15,13,10,'#564e59','#272738','#867e7a');
   box3(x,y,104,45,4,4,'#454351','#222532','#9a9494');
@@ -436,15 +468,15 @@ drawBuilding=function(b,t){
   const v=pr(x+35,y+4,i===0?80:99);
   light(v[0],v[1],44,col+'88');ctx.restore();return;
  }
- if(ldAccepted&&here()&&b.record!=null&&!state.seen.has(b))G.Q59Reel?.signal(b,t);
+ if(G.Q61?.canTalk()&&here()&&b.record!=null&&!state.seen.has(b))G.Q59Reel?.signal(b,t);
  const ans=block.apply(this,arguments);
- if(ldAccepted&&b.kind==='sgnpc'&&!state.seen.has(b)){
+ if(G.Q61?.canTalk()&&b.kind==='sgnpc'&&!state.seen.has(b)){
   let r=dist(player,b);
   if(r<210||b.record!=null)label(x+6,y+4,(b.h||66)+33,(r<78?'E · ':'')+(b.record!=null?'▣ BĂNG '+(b.record+1)+'/3':'…'),b.record!=null?gold:cyan,12);
  }
  if(here()&&b.kind==='sg'&&b.sgId==='nha-pho'&&inView(x,y,300)&&!q4Fade(b)){
-  let col=colors[Q4.idx];
-  q4Sign(x+b.w*.13,y+b.d+3,110,b.w*.74,19,Q4.idx===0?'TIỆM ĐỒNG HỒ':'BẾN KÊNH',col,'#1c1a2f',10);
+  let col=colors[chapter()];
+  q4Sign(x+b.w*.13,y+b.d+3,110,b.w*.74,19,chapter()===0?'TIỆM ĐỒNG HỒ':'BẾN KÊNH',col,'#1c1a2f',10);
  }
  return ans;
 };
@@ -453,7 +485,7 @@ drawGround=function(t){
  groundPass(t);if(!ldAccepted||!player)return;
  ctx.save();
  G.Q4Street?.lights(t);
- const R=Q4.R,zone=here()?Q4.idx:-1,col=zone>=0?colors[zone]:stage?'#75cbb8':'#ffb070';
+ const R=Q4.R,zone=here()?chapter():-1,col=zone>=0?colors[zone]:stage?'#75cbb8':'#ffb070';
  for(const b of buildings){
   if(!b.shop&&b.kind!=='demLight'&&b.kind!=='lamp'&&b.kind!=='house')continue;
   const x=b.x+b.w*.5,y=b.y+b.d+9;

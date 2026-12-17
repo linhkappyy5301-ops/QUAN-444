@@ -1,0 +1,275 @@
+// QUẬN 444 • Ánh đèn trở lại. Ground light, silhouettes and foreground pass.
+// World-space reflections, particles and sources are deterministic and bounded.
+(()=>{
+ 'use strict';
+ const G=globalThis,S=G.Q4Street;
+ const clamp01=n=>Math.max(0,Math.min(1,n)),pi2=Math.PI*2;
+ const smooth=n=>{n=clamp01(n);return n*n*(3-2*n)};
+ const reduce=()=>!!G.Q4J?.state.reduce;
+ const valid=()=>ldAccepted&&Q4.spec&&player&&!G.Q59Tap?.active&&!G.Q444StreetHub?.active;
+ const gold='#ff9940',cyan='#40d8f1',jade='#65edbc';
+ const lights=new Map();
+ function pool(x,y,w,h,c,a){
+  if(a<=0||x+w<0||y+h<0||x-w>VW||y-h>VH)return;
+  let src=lights.get(c);
+  if(!src){
+   src=document.createElement('canvas');src.width=src.height=160;
+   const g=src.getContext('2d'),p=g.createRadialGradient(80,80,0,80,80,80);
+   for(const [k,tone] of [[0,'ff'],[.3,'ab'],[.68,'31'],[1,'00']])p.addColorStop(k,c+tone);
+   g.fillStyle=p;g.fillRect(0,0,160,160);lights.set(c,src);
+  }
+  const old=ctx.globalAlpha;ctx.globalAlpha=old*clamp01(a);
+  ctx.drawImage(src,x-w,y-h,2*w,2*h);ctx.globalAlpha=old;
+ }
+ let age=0,safe=0,lamps=[],bursts=[],lastStep=0,pacing=0;
+ const shakeFree=()=>reduce()||document.hidden;
+ const tide=()=>G.Q64Meteor?.active&&G.Q64Meteor.state;
+ function init(){
+  age=safe=pacing=lastStep=0;bursts=[];
+  lamps=buildings.filter(b=>b.kind==='lamp'||b.kind==='demLight'||b.shop).slice(0,7);
+ }
+ Q4.onEnter.push(init);
+ const step=update;
+ update=function(dt){
+  const room=Q4.spec;
+  const value=step.apply(this,arguments);
+  if(!valid()||room!==Q4.spec||mode!=='play'||document.hidden)return value;
+  age+=dt;
+  if(G.Q61.fighting()||tide())safe=0;
+  else if(G.Q61.canTalk())safe+=dt;
+  if(shakeFree())return value;
+  const speed=Math.hypot(player.vx,player.vy);
+  if(player.ground&&speed>36){
+   pacing+=Math.min(speed,400)*dt;
+   if(pacing>27&&age-lastStep>.082){
+    lastStep=age;pacing=0;
+    bursts.push({x:player.x,y:player.y,born:age,dash:player.dash>0});
+    if(bursts.length>6)bursts.shift();
+   }
+  }
+  return value;
+ };
+ function wetTrail(){
+  for(const o of bursts){
+   const p=(age-o.born)/.57;if(p>1)continue;
+   const [x,y]=pr(o.x,o.y,1),r=(o.dash?28:14)*Math.sqrt(p)+2;
+   ctx.globalAlpha=(1-p)*(o.dash?.8:.4);ctx.strokeStyle='#bcedea';ctx.lineWidth=.9;
+   ctx.beginPath();ctx.ellipse(x,y,r,r*.44,-.13,0,pi2);ctx.stroke();
+   if(o.dash)for(let j=0;j<5;j++){
+    ctx.fillStyle='#ffe7b8';ctx.fillRect(x+(hash(j,1)-.5)*r*2,y-Math.sin(p*Math.PI)*(4+j*4),2,2);
+   }
+  }
+  ctx.globalAlpha=1;
+ }
+ function broken(x,y,h,col,opacity,t,seed){
+  ctx.fillStyle=col;
+  for(let n=0;n<17;n++){
+   const f=n/17,w=(2+hash(n,seed)*15)*(1+f);
+   ctx.globalAlpha=opacity*(1-f)*(.18+.72*hash(4*n,seed+8));
+   ctx.fillRect(x-w/2+Math.sin(n*21+t*2)*4+hash(seed,n)*4,y+f*h,w,1+hash(n,5)*1.3);
+  }
+  ctx.globalAlpha=1;
+ }
+ function beam(x,y,h,ox,col,strength){
+  const gr=ctx.createLinearGradient(x,y,x+ox,y+h);
+  gr.addColorStop(0,col+'85');gr.addColorStop(.55,col+'24');gr.addColorStop(1,col+'00');
+  ctx.fillStyle=gr;ctx.globalAlpha=strength;
+  ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.lineTo(x+ox+75,y+h);
+  ctx.lineTo(x+ox-78,y+h);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+ }
+ function amber(x,y,t,b){
+  const col=stage?cyan:gold;
+  const flicker=reduce()?1:.975+.025*Math.sin(t*4+b.seed);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const strength=flicker*(.63+.26*smooth(safe));
+  pool(x,y,67,56,col,strength*.57);pool(x,y,29,17,'#ffe39f',strength*.9);
+  pool(x,y,44,2,'#ffe9b7',strength);beam(x,y,182,30,col,strength*.86);
+  ctx.fillStyle='#fff5cd';ctx.fillRect(x-6,y-2,12,3);
+  if(!reduce())for(let i=0;i<7;i++){
+   const p=(hash(i,b.seed)+t*.14)%1;
+   ctx.globalAlpha=Math.sin(Math.PI*p)*.55;
+   ctx.fillRect(x+25*p+(hash(i,81)-.5)*92*p+Math.sin(t+i*5)*6,y+145*p,1.45,1.45);
+  }
+  ctx.restore();
+ }
+ // Flatten the alpha mask of the current pose along the light vector.
+ // Masks are made once per source. No readback or live CSS blur on mobile.
+ const ink=new WeakMap();
+ function shadow(image,x,y,h,face,angle,fade){
+  if(!image||!(image.naturalWidth||image.width))return;
+  let mat=ink.get(image);
+  if(!mat){
+   mat=document.createElement('canvas');mat.height=112;
+   mat.width=Math.max(1,Math.round(112*(image.naturalWidth||image.width)/(image.naturalHeight||image.height)));
+   const g=mat.getContext('2d');g.drawImage(image,0,0,mat.width,112);
+   g.globalCompositeOperation='source-in';g.fillStyle='#080817';g.fillRect(0,0,mat.width,112);ink.set(image,mat);
+  }
+  const w=h*mat.width/112;
+  ctx.save();ctx.globalAlpha=fade;ctx.transform(face,0,angle,.34,x,y);
+  ctx.drawImage(mat,-w/2,0,w,h);ctx.restore();
+ }
+ function shadows(u,v){
+  const p=player;
+  const id=charPose(active,Math.hypot(p.vx,p.vy)>9,p.ground,p.attack>0,over>0);
+  let angle=.67,depth=1;
+  const star=tide();
+  if(star&&star.entity){
+   const [mx,my]=pr(star.entity.x,star.entity.y);
+   const fall=star.phase==='fall'?smooth(star.age/1.2):1;
+   const k=(1-smooth(Math.hypot(u-mx,v-my)/310))*fall;
+   angle+=(clamp((u-mx)/86,-1,1)-angle)*k;depth+=.43*k;
+  }
+  ctx.save();ctx.globalCompositeOperation='source-over';
+  const jump=p.z||0;
+  shadow(assets[id],u+jump*.18,v+1+jump*.12,q444SpriteH(id)*depth,p.face,angle,.52-.27*clamp01(jump/52));
+  for(const e of enemies){
+   if(e.dead||!inView(e.x,e.y,88)||e.meteor64||e.type==='fly'||e.type==='bat')continue;
+   const [x,y]=pr(e.x,e.y);
+   shadow(G.Q67Art.art(e),x,y,e.infected64?59:G.Q59Size?.height(e)||46,e.qAI?-e.dir:e.dir||1,.63,.35);
+  }
+  ctx.restore();
+ }
+ // Project warm light diagonally from the practicals. No postprocess on hazard marks.
+ function deck(t){
+  if(!valid())return;
+  const [u,v]=pr(player.x,player.y),still=reduce(),calm=smooth(safe/1.4);
+  if(still)t=0;
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  const h=tide(),dawn=S.scene()===2;
+  ctx.fillStyle=h?'#05082351':dawn?'#5528340b':'#05162826';ctx.fillRect(0,0,VW,VH);
+  ctx.globalCompositeOperation='lighter';
+  for(const b of lamps){
+   const [x,y]=pr(b.x+(b.shop?b.w*.48:24),b.y+b.d);
+   if(x<-230||x>VW+230||y<-200||y>VH+170)continue;
+   const col=stage?cyan:b.shop?b.seed%2?gold:'#f36148':gold;
+   const gain=.82+.28*calm+.035*Math.sin(t*2+b.x);
+   pool(x+16,y+40,165,91,col,.32*gain);pool(x+20,y+42,83,37,'#ffbc61',.23*gain);
+   broken(x+8,y+6,150,col,.59*gain,t,b.seed|0);
+  }
+  // Breathing room at the entrance, independent of procedural building placement.
+  const a=pr(START.x+62,START.y-41);
+  pool(a[0],a[1],243,145,stage?'#20bcb6':gold,.29+(still?0:.24*(1-smooth(age/4))));
+  pool(u,v,133,78,over?chars[active].color:'#ffc878',over?.34:.16);
+  pool(u,v+6,65,25,'#ffe19b',.17);
+  for(const c of crystals)if(!c.got&&inView(c.x,c.y,120)){
+   const [x,y]=pr(c.x,c.y),tone=c.type==='blood'?'#fc415c':jade;
+   pool(x,y,66,32,tone,.19);broken(x,y,52,tone,.45,t,6);
+  }
+  if(h){
+   const [x,y]=pr(h.entity.x,h.entity.y);
+   const q=h.phase==='fall'?smooth(h.age/1.2):1;
+   pool(x,y,255,148,'#ff481b',.37*q);pool(x,y,114,48,gold,.42*q);
+   broken(x,y,126,gold,.9*q,t,44);
+  }
+  if(safe){
+   const [x,y]=pr(EXIT.x,EXIT.y);
+   pool(x,y,144,63,jade,calm*.47);
+   if(!still&&safe<2.8){
+    for(let j=0;j<=12;j++){
+     const p=j/12,gain=1-smooth((safe-.88*p-.86)/.95);
+     const [a,b]=pr(player.x+(EXIT.x-player.x)*p,player.y+(EXIT.y-player.y)*p);
+     pool(a,b,58,28,'#ffb358',gain*smooth((safe-p*.88)/.44)*.26);
+    }
+   }
+  }
+  wetTrail();shadows(u,v);
+  if(!still){
+   ctx.lineWidth=1;ctx.strokeStyle='#c7ebfc';
+   for(let j=0;j<22;j++){
+    const R=Q4.R,f=(t*.74+hash(j,2))%1;
+    const p=pr(R.x0+hash(j,31)*(R.x1-R.x0),R.y0+hash(j,78)*(R.y1-R.y0));
+    ctx.globalAlpha=(1-f)*.23;ctx.beginPath();ctx.ellipse(...p,2+11*f,1+4*f,0,0,pi2);ctx.stroke();
+   }
+  }
+  ctx.restore();
+ }
+ const lamp=Q4_DRAW.lamp;
+ Q4_DRAW.lamp=function(b,t){
+  lamp(b,t);if(!valid())return;
+  const [x,y]=pr(b.x+21,b.y+4,b.h<100?62:b.h-2);
+  amber(x,y,t,b);
+ };
+ // Far roofs are graded independently of the actors and combat plane.
+ const horizon=S.horizon;
+ S.horizon=function(t){
+  const ok=horizon(t);
+  if(!ok||!valid()||stage)return ok;
+  const y0=pr(ixCam,Q4.R.y0)[1];
+  if(y0<5)return ok;
+  const h=Math.min(VH*.46,y0+50),dusk=S.scene()===2;
+  ctx.save();
+  const haze=ctx.createLinearGradient(0,0,0,h);
+  haze.addColorStop(0,dusk?'#ffb57922':'#1723421a');
+  haze.addColorStop(.68,dusk?'#eeb28644':'#52899c43');
+  haze.addColorStop(1,'#15455800');
+  ctx.fillStyle=haze;ctx.fillRect(0,0,VW,h);
+  if(VH>VW&&h>VH*.22){
+   // Utility wires and pairs of porch bulbs high over Tôn Đản.
+   const sway=reduce()?0:Math.sin(t*.85)*1.8,base=h*.53;
+   ctx.lineWidth=1.55;ctx.strokeStyle='#0d1425ae';
+   for(let j=0;j<2;j++){
+    const d=j*8;ctx.beginPath();ctx.moveTo(-1,base-d);
+    ctx.quadraticCurveTo(VW*.5,base+57+sway-1.8*d,VW+1,base-41+d);ctx.stroke();
+   }
+   for(let n=0;n<9;n++){
+    const q=(n+.4)/9,x=q*VW,y=base+2*q*(1-q)*(57+sway)-41*q*q;
+    const lit=hash(n,22)>.51||safe>(.13*n+.15);
+    ctx.fillStyle=lit?'#ffd896':'#221f26';ctx.fillRect(x-1.5,y,3,5);
+    if(lit)pool(x,y+4,18,17,gold,.48);
+   }
+  }
+  ctx.restore();return ok;
+ };
+ // Keep edges atmospheric without blurring the interactive plane or painting over the HUD.
+ const weather=S.weather;
+ S.weather=function(t){
+  weather(t);if(!valid())return;
+  const still=reduce(),r=tide(),calm=smooth(safe/1.1),dawn=S.scene()===2;
+  if(still)t=0;
+  const [u,v]=pr(player.x,player.y);
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  ctx.globalCompositeOperation='lighter';
+  const wash=stage?cyan:dawn?'#ffd896':'#ff9138';
+  const shift=still?0:Math.sin(t*.34+Q4.idx)*17;
+  pool(u-35,v-56,112,133,wash,.088);
+  const [sx,sy]=pr(START.x-36,START.y-120,130);
+  if(!r){
+   pool(sx,sy,288,247,wash,dawn?.21:.14);
+   beam(sx,sy,242,103,wash,dawn?.34:.19);
+  }else{
+   const [x,y]=pr(r.entity.x,r.entity.y);
+   pool(x,y-53,176,125,'#ff5319',.17);
+   pool(x,y-51,128,1.7,'#ffb749',.54);
+  }
+  // After the last blow the residents light their windows, from west to east.
+  if(safe)for(const b of buildings){
+   if(!b.shop&&b.kind!=='house')continue;
+   const [x,y]=pr(b.x+b.w*.48,b.y+b.d,47);
+   const m=still?1:smooth((safe-(b.x-Q4.R.x0)/880)/.52);
+   pool(x,y,86,101,gold,m*.28);pool(x,y,52,25,'#ffcd83',m*.27);
+  }
+  if(!still)for(let j=0;j<(VW<600?14:26);j++){
+   const f=hash(j,52),x=((hash(j,12)*VW+Math.sin(j+t*.35)*14-ixCam*.18+VW*3)%VW),
+    y=(hash(j,11)*VH-t*(5+8*f)-iyCam*.19+VH*50)%VH;
+   if(Math.abs(u-x)<55&&Math.abs(v-39-y)<62)continue;
+   ctx.fillStyle=j%3?'#ffe7a8':'#a5f9ff';ctx.globalAlpha=(.2+.14*Math.sin(j+2*t))*(1+.6*calm);
+   ctx.beginPath();ctx.arc(x,y,.58+f*1.2,0,pi2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  if(VH>VW){
+   // Out-of-focus lamps reflected in the canal on tall screens.
+   const near=pr(ixCam,Q4.R.y1)[1]+42;
+   if(near<VH-80){
+    for(let j=0;j<3;j++){
+     const x=VW*(.15+.34*j)+shift, y=near+64+hash(j,5)*98;
+     const col=j===1?gold:cyan;
+     pool(x,y,71,192,col,.14);broken(x,y-62,158,col,.51,t,9*j+2);
+    }
+   }
+  }
+  pool(VW*.79+shift,0,246,123,cyan,dawn?.045:.11);
+  pool(0,VH,.32*VW,.31*VH,'#ff8348',.12);
+  ctx.restore();
+ };
+ G.Q67Street={deck,get safe(){return safe}};
+})();

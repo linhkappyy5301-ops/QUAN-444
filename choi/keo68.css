@@ -1,0 +1,122 @@
+/* Sổ lệnh · the challenge and its current stakes are a single line on the radio. */
+#app #overlay #dialog.ldBoard.aux60>.risk68{display:none!important}
+#app #overlay #dialog.ldBoard .risk68{
+ display:flex;align-items:center;gap:clamp(7px,1.5vw,18px);
+ margin:0 0 10px;padding-right:clamp(7px,1.5vw,18px);
+ background:var(--hp-glass);box-shadow:var(--hp-well);text-align:left;
+}
+#app #overlay #dialog.ldBoard .risk68 #harder68{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+ width:auto;max-width:57%;min-width:0;min-height:44px;flex:0 0 auto;
+ padding:6px clamp(10px,1.4vw,18px);margin:0;cursor:pointer;
+ background:linear-gradient(112deg,#8f41234f,transparent),var(--hp-key)!important;
+ color:#ffdfaa!important;border:1px solid #bc7948!important;border-radius:2px;box-shadow:var(--hp-press)!important;
+ font:700 calc(17px * var(--size))/1.16 var(--face)!important;letter-spacing:.01em!important;
+ white-space:normal;text-transform:none;text-wrap:balance;text-shadow:0 1px 3px #120d09;
+}
+#app #overlay #dialog.ldBoard #harder68::before{
+ content:"";display:block;flex:none;width:.83em;height:.94em;background:#ffad66;
+ clip-path:polygon(0 29%,50% 0,100% 29%,100% 52%,50% 23%,0 52%,0 75%,50% 46%,100% 75%,100% 98%,50% 69%,0 98%);
+}
+#app #overlay #dialog.ldBoard #harder68:disabled{
+ opacity:1;color:#c9bcaa!important;background:var(--hp-iron)!important;border-color:#806451!important;cursor:default;
+}
+#app #overlay #dialog.ldBoard #harder68:disabled::before{background:currentColor}
+#app #overlay #dialog.ldBoard #harder68:enabled:is(:hover,:focus-visible){border-color:#ffcf8e!important;color:#fff3cc!important}
+#app #overlay #dialog.ldBoard #harder68:focus-visible{outline:2px solid var(--hp-lit)!important;outline-offset:1px}
+#app #overlay #dialog.ldBoard #harder68:active:enabled{box-shadow:var(--hp-well)!important}
+#app #overlay #dialog.ldBoard.aux60 .ldActions:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app #overlay #dialog.ldBoard #stake68,
+#app #overlay #dialog.ldModal .goals60 .terms68{
+ font:600 calc(16px * var(--size))/1.23 var(--face);letter-spacing:.012em;
+ font-variant-numeric:tabular-nums;text-wrap:balance;color:var(--hp-lit);
+}
+#app #overlay #dialog.ldBoard:has(.loss68) #stake68,
+#app #overlay #dialog.ldModal .goals60 .terms68,
+#app #overlay #dialog.ldBoard .ldContract.mission60 .ldRewards>span.loss68{
+ color:#ffab93!important;text-shadow:none!important;
+}
+/* Old compact layouts suppress the final reward. Never suppress the cost. */
+#app #overlay #dialog.ldBoard .ldContract.mission60 .ldRewards>span.loss68{
+ display:inline-flex!important;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums!important;
+}
+#app #overlay #dialog.ldModal .goals60 .terms68{
+ padding:5px 8px;margin-top:7px;border-left:2px solid #fa8b69;text-align:left;
+ background:linear-gradient(95deg,#902c253d,transparent);
+}
+body.keyboard59 #app #overlay #dialog.ldBoard #harder68:has(.keyHint59){padding-right:24px}
+body.keyboard59 #app #overlay #dialog.ldBoard .navBoard60:has(.keyHint59){padding-right:24px}
+body.keyboard59 #app #overlay #dialog.ldBoard .hdFilters button:has(.keyHint59){
+ padding-block:0 13px!important;line-height:1.1!important;
+}
+body.keyboard59 #app #overlay #dialog.ldBoard .hdFilters .keyHint59{
+ inset:auto auto 1px 50%!important;transform:translateX(-50%)!important;height:13px!important;
+}
+@media(max-width:790px),(max-height:545px){
+ #app #overlay #dialog.ldBoard .risk68{gap:8px;margin-bottom:7px;padding-right:6px}
+ #app #overlay #dialog.ldBoard .risk68 #harder68{padding:5px 9px;font-size:calc(15px * var(--size))!important;gap:.4em}
+ #app #overlay #dialog.ldBoard #stake68,
+ #app #overlay #dialog.ldModal .goals60 .terms68{font-size:calc(14px * var(--size))}
+}
+@media(max-width:370px){
+ #app #overlay #dialog.ldBoard .risk68 #harder68{font-size:calc(14px * var(--size))!important;padding-inline:6px}
+ #app #overlay #dialog.ldBoard .mission60 .info60{padding-inline:7px}
+}
+@media(max-width:790px){
+ #app #overlay #dialog.ldBoard.aux60 .ldActions:has(>:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app #overlay #dialog.ldBoard.aux60 .ldActions:has(>:nth-child(6)) #streetHubBtn{grid-column:auto}
+}
+/* Shallow windows share one row between the filters and the challenge. Leave
+   the secondary menu in its native scroll container and all text wrappable. */
+@media(min-width:560px) and (max-height:545px){
+ #app #overlay #dialog.ldBoard:not(.aux60):has(>.risk68) .cap60{position:absolute;right:165px;top:29px}
+ #app #overlay #dialog.ldBoard:not(.aux60):has(>.risk68) h2#panelTitle57{margin:3px 0 8px!important}
+ #app #overlay #dialog.ldBoard:not(.aux60):has(>.risk68) .hdFilters{
+  float:left;width:52%!important;display:grid!important;gap:3px!important;
+  grid-template-columns:minmax(44px,1.5fr) repeat(7,minmax(0,1fr));margin:0 9px 7px 0!important;
+ }
+ #app #overlay #dialog.ldBoard .contractFilters.hdFilters button{
+  min-width:0!important;padding:4px 0!important;min-height:42px!important;font-size:calc(15px * var(--size))!important;
+ }
+ #app #overlay #dialog.ldBoard .risk68 #harder68{min-height:42px;padding-inline:7px}
+ #app #overlay #dialog.ldBoard:not(.aux60) .risk68+.ldContractGrid{
+  clear:both!important;width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+ }
+ #app #overlay #dialog.ldBoard .risk68+.ldContractGrid button.mission60{display:flex!important}
+ #app #overlay #dialog.ldBoard .risk68+.ldContractGrid .mission60 .shot60{
+  flex-direction:row;align-items:flex-end!important;justify-content:flex-start;
+  padding:7px;gap:6px;text-align:left;border-right:0;border-bottom:2px solid var(--grade60)!important;
+  min-height:clamp(66px,20dvh,98px);
+ }
+ #app #overlay #dialog.ldBoard .risk68+.ldContractGrid .mission60 :is(.a5ribbon,.b4ribbon){
+  position:absolute!important;padding:3px 6px!important;font-size:12px!important;
+ }
+ #app #overlay #dialog.ldBoard .mission60 .badge60{width:29px;height:32px;font-size:19px!important}
+ #dialog.ldBoard .mission60 .place60{font-size:calc(13px * var(--size));letter-spacing:.01em}
+ #dialog.ldBoard .mission60 .info60{gap:3px;padding:7px}
+ #dialog.ldBoard .mission60 .by60{font-size:calc(14px * var(--size))}
+ #dialog.ldBoard .mission60 .name60{font-size:calc(17px * var(--size));line-height:1.22}
+ #dialog.ldBoard .mission60 .tasks60{gap:4px 10px}
+ #app #overlay #dialog.ldBoard .mission60 .ldRewards{padding-top:4px!important;gap:3px 5px!important}
+ #app #overlay #dialog.ldBoard .mission60 .ldRewards>span{font-size:calc(14px * var(--size))!important}
+ #app #overlay #dialog.ldModal:has(>#db0):has(.terms68)>.briefHero.scene60{grid-column:1;margin:4px 0!important}
+ #app #overlay #dialog.ldModal:has(>#db0)>.goals60:has(.terms68){grid-column:2;margin:4px 0;padding:8px}
+ #dialog.ldModal .goals60:has(.terms68) .tasks60{gap:6px 10px}
+ #dialog.ldModal .goals60:has(.terms68) :is(.task60,.payout60){font-size:calc(15px * var(--size))}
+ #dialog.ldModal .goals60:has(.terms68) .payout60{margin-top:6px;padding-top:5px}
+ #app #overlay #dialog.ldModal .goals60 .terms68{margin-top:4px;padding-block:3px}
+}
+@media(min-width:560px) and (max-height:355px){
+ #app #overlay #dialog.ldBoard:not(.aux60):has(>.risk68)>.dialogtag{
+  position:absolute;left:25%;top:31px;font-size:12px!important;letter-spacing:.02em!important;
+ }
+ #app #overlay #dialog.ldBoard:not(.aux60):has(>.risk68) h2#panelTitle57{margin:6px 0 12px!important}
+ #app #overlay #dialog.ldBoard .risk68+.ldContractGrid .mission60 .shot60{min-height:52px;padding:4px}
+ #app #overlay #dialog.ldBoard .risk68+.ldContractGrid .mission60:has(.a5ribbon,.b4ribbon) .shot60{min-height:65px}
+ #app #overlay #dialog.ldBoard .risk68 #harder68::before{display:none}
+ #app #overlay #dialog.ldBoard .risk68 #harder68,#app #overlay #dialog.ldBoard .contractFilters.hdFilters button{
+  font-size:calc(14px * var(--size))!important;
+ }
+ #dialog.ldBoard .mission60 .info60{padding:5px;gap:2px}
+ #dialog.ldBoard .mission60 .name60{font-size:calc(16px * var(--size))}
+}

@@ -43,7 +43,6 @@
  sheet.innerHTML='<form method="dialog"><header>QUẬN 444　/　GIAO DIỆN</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+
    options.map(([key,name,description])=>'<label><span><b>'+name+'</b><small>'+description+'</small></span><input type="checkbox" role="switch" id="toggle-'+key+'"></label>').join('')+
    '<label for="scoreVolume63" class="musicLevel63"><span><b>Nhạc nền</b> <output for="scoreVolume63" id="scoreValue63">60%</output></span><input type="range" min="0" max="100" step="5" value="60" id="scoreVolume63"></label>'+
-   '<label><span><b>Giọng nhân vật</b><small>Tiếng hô khi dùng chiêu và biến hình.</small></span><input type="checkbox" checked role="switch" id="castVoice65"></label>'+
    '<button>XONG</button></form>';
  document.body.append(sheet);
  function apply() {
@@ -62,7 +61,7 @@
  function selectFeedback(){
    panel.querySelectorAll('.heroCard').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.classList.contains('chosen'))));
  }
- // Only reference the current save. Spoken lines are optional flavour, never quest triggers.
+ // Only reference the current save. Camp lines are optional flavour, never quest triggers.
  let lastTrip=null;
  function campLines(){
    const n=Number(LD.completed)||0, shots=LD.discovered.length;
@@ -81,13 +80,13 @@
    if(lastTrip){
      const {won,scans}=lastTrip;
      const banter=won?[
-       'Tối nay diễn lại đoạn cuối cho máy quay nha? Lúc đó tui còn chưa kịp vuốt tóc.',
+       'Khúc tui té hồi nãy… ông cắt giùm nghen, Dũng.',
        scans?'Chụp được '+scans+' tiêu bản rồi. Tấm cuối hơi rung, tại tui vừa chạy vừa cười.':'Ông chạy một mạch tới cổng. Lần sau chừa tui vài giây lấy góc nha.',
        'Xong việc rồi. Em giữ lại một phần tiền cho chuyến tới, phần còn lại tụi mình đi ăn.'
      ]:[
-       'Tui ham đi trước quá. Chuyến sau để người khác dẫn, tui theo sau hỗ trợ.',
-       'Máy vẫn chạy. Để tui tua lại chỗ tụi mình bị kẹt, coi còn đường nào khác.',
-       'Em chưa đi lại ngay đâu. Kiểm tra túi cứu thương rồi mình tính tiếp.'
+       'Kèo này chua thiệt. Để tui canh tụi nó quẹo hẻm rồi mình vô lại.',
+       'Ủa, lúc đó tui tắt máy rồi. Ai quay khúc tụi mình chạy về vậy?',
+       'Lần sau để em ghim chân nó. Hai anh chạy trước đi.'
      ];
      result.forEach((set,i)=>set.unshift(banter[i]));
    }
@@ -191,7 +190,7 @@
    if(stations)headquarters(stations,h);
    if(panel.classList.contains('ldBoard'))board();
    if(mode==='end'&&ldContract){
-     lastTrip={leader:active,won:!!ldRewarded,scans:archive.length};
+     lastTrip={leader:active,won:!!ldRewarded&&ldReady(),scans:archive.length};
      const back=by('db0');
      if(back&&back.textContent.includes('TRỤ SỞ'))back.textContent='VỀ TRỤ SỞ XUÂN VỀ';
    }

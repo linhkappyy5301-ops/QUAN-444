@@ -124,7 +124,7 @@
   const m=G.Q4DEM.maps[i];
   el.classList.remove('show');el.classList.add('r59entry');
   el.innerHTML=`<div class="r59slate" style="${tone(i)}"><div class="r59still"></div>
-   <small>ẢI 0${i+1} / 03　·　${tracks[i].hint.toUpperCase()}</small><b>${m.name}</b>
+   <small>ẢI 0${spec.i+1} / 0${spec.n}　·　${tracks[i].hint.toUpperCase()}</small><b>${m.name}</b>
    <div class="r59bars">${wave(i)}</div>
   </div>`;
   banner=el;
@@ -133,7 +133,7 @@
   if(!banner)return;
   if(now>3.1||player.attack>0||player.dash>0||enemies.some(e=>!e.dead&&dist(e,player)<162)){skip();return}
   if(before<.18&&now>=.18){
-   banner.classList.add('r59on');sfx('entry',Q4.idx);
+   banner.classList.add('r59on');sfx('entry',Q4.spec.chapter);
   }
  }
  // Sound waves emerge from the resident, not from the HUD. Muted players can still count each pulse.
