@@ -121,6 +121,9 @@ function fxTick(dt){const p=player;
  if(W.Q61&&!W.Q61.fighting())B.fx=B.fx.filter(f=>!f.room67);
  for(const f of B.fx){
   if(f.done){f.life-=dt;continue}
+  if(f.intercept69&&(f.source.dead||f.source.frozen>0||f.source.stun>.18)){
+   f.done=true;f.life=0;continue
+  }
   if(f.delay>0){f.delay-=dt;if(f.delay>0)continue}
   if(f.t>0){f.t-=dt;
    if(f.stick&&!f.stick.dead){f.x=f.stick.x;f.y=f.stick.y}

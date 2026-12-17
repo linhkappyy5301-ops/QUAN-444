@@ -55,6 +55,7 @@
  const show=b=>!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&b.getClientRects().length>0&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('[inert],[hidden],.hidden');
  const uiSel='button,summary,a[href],select,input:not([type=hidden]),[role=button],[tabindex="0"]';
  function current(){
+  if(mode==='entry69')return null;
   const native=help.open?help:doc.querySelector('dialog[open]');
   if(native)return native;
   if(mode==='perk')return by('a5perk');
@@ -184,6 +185,7 @@
    // Browser accelerators must never leak into the game's letter shortcuts.
    e.stopImmediatePropagation();return;
   }
+  if(G.Q69Entry?.key(e))return;
   const k=e.key.length===1?e.key.toLowerCase():e.key;
   if(e.target?.id==='scoreVolume63'&&/^Arrow|^Home$|^End$|^Page/.test(k)){e.stopImmediatePropagation();return}
   if(G.Q444StreetHub?.active)return;

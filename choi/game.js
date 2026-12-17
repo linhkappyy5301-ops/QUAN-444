@@ -165,7 +165,7 @@ function draw(t){ctx.imageSmoothingEnabled=false;let xcam=mode==='menu'?220+Math
 function drawMinimap(){let width=150,height=42;mini.fillStyle='#0d111b';mini.fillRect(0,0,width,height);let sx=width/level.width,sy=.11;mini.fillStyle='#9999a0';for(let p of platforms)mini.fillRect(Math.floor(p.x*sx),Math.round(p.y*sy-7),Math.max(1,Math.ceil(p.w*sx)),2);mini.fillStyle='#ffbd7c';for(let c of crystals)if(!c.got)mini.fillRect(Math.round(c.x*sx),Math.round(c.y*sy-7),2,2);mini.fillStyle='#ce7690';for(let e of enemies)if(!e.dead)mini.fillRect(Math.round(e.x*sx),Math.round(e.y*sy-9),2,2);if(boss&&!boss.dead){mini.fillStyle='#ff4e65';mini.fillRect(Math.round(boss.x*sx)-2,Math.round(boss.y*sy-15),4,4)}mini.fillStyle='#64dfe9';for(let l of ldLocations)if(!ldUsed.has(l.id))mini.fillRect(Math.round(l.x*sx),Math.round(l.y*sy-13),2,3);mini.fillStyle='#a8f593';mini.fillRect(Math.round(level.exit*sx)-2,Math.round(294*sy-10),3,6);mini.fillStyle='#f4f8b7';mini.fillRect(Math.round(player.x*sx)-1,Math.round(player.y*sy-9),3,4);}
 function loop(ms){
  const t=ms/1000,dt=last?Math.min(.1,Math.max(0,t-last)):0;last=t;
- if(!globalThis.Q444StreetHub?.active&&!document.hidden){
+ if(mode!=='entry69'&&!globalThis.Q444StreetHub?.active&&!document.hidden){
   // Avoid time dilation on 15–30 fps devices. Collisions still step at most 35ms.
   const steps=Math.max(1,Math.ceil(dt/.035));
   for(let i=0;i<steps&&mode==='play';i++)update(dt/steps);

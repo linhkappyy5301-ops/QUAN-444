@@ -21,7 +21,7 @@
  function reset(){
   memory=new WeakMap();
   pursuit=new WeakMap();
-  stage={next:0,serial:0,awake:0};
+  stage={next:0,serial:0,awake:0,cooldown:0,shots:0,alert:0,sidestep:0,rest:0};
  }
  // Idle monsters regroup around cover instead of waiting outside their
  // aggro radius. Reuse tap-to-walk's collision grid and stagger route refreshes.
@@ -39,7 +39,7 @@
    if(!goal)return;
   }
   const dx=goal.x-e.x,dy=goal.y-e.y,len=Math.hypot(dx,dy)||1;
-  const step=Math.min(len,dt*(110+10*c.tier));
+  const step=Math.min(len,dt*(123+10*c.tier));
   moveO(e,dx*step/len,dy*step/len,16);
   e.march68=true;
  }
@@ -112,7 +112,7 @@
  }
  // Advance in formation, then drop the bonus at melee range. This routine
  // runs only while walking with clear sight, never during a tell or lunge.
- function position(e,m,dt,advance){
+ function position(e,m,dt,advance,press){
   if(e.type==='bat'||e.dem!=null)return;
   const d=dist(e,player);
   if(d<2)return;
@@ -124,16 +124,23 @@
    const ready=e.qAI?e.qNext-areaTime:e.type==='fly'?e.atk:e.cool;
    // A short withdrawal between shots leaves time to close for melee.
    if(d<near&&ready>.38&&e.type!=='spit'&&!e.qAI)back=repeat?42:29;
-   if(d<range(e)*.81&&ready>.22&&e.type!=='spit')lateral=m.side*(repeat?26:17);
+   if(d<range(e)*.81&&ready>.22&&e.type!=='spit')lateral=m.side*(press?46:repeat?26:17);
    if(e.type==='spit'&&d>=165&&d<=260)e.spin=m.side;
   }else{
    const speed=cfg?.speed||(e.qAI==='tank'?50:e.type==='pounce'?105:92)*ldDifficulty();
    const lead=prediction(m);
    const side=m.side||(repeat?(m.id%2?1:-1):0);
    const gain=clamp((d-41)/54,0,1);
+   // Point closes on the shooter. Flanks cut across their observed path.
+   const cross=x*m.vy-y*m.vx;
    const turn=side*m.profile.flank+(x*lead.y-y*lead.x)/Math.max(72,d);
-   lateral=clamp(turn,-.5,.5)*speed*gain;
-   back=-(22+speed*advance)*gain;
+   lateral=(clamp(turn,-.5,.5)*speed+(press?clamp(cross*.58,-58,58):0))*gain;
+   back=-(31+speed*advance+(press?(m.role==='point'?67:46):0))*gain;
+  }
+  // Slip across the line of fire once per volley, at walking speed.
+  // The next shot can connect, and corners still prevent the sidestep.
+  if(stage.sidestep>0&&d>112&&d<320){
+   lateral=(m.side||(m.id%2?1:-1))*162;
   }
   if(!lateral&&!back)return;
   const vx=-y*lateral-x*back,vy=x*lateral-y*back;
@@ -157,7 +164,13 @@
   if(!(dt>0)||!player||Q4.spec?.practice||globalThis.Q59Tap?.active)return;
   const profile=ranks[LD_RANKS.indexOf(ldContract?.rank)];
   if(!profile)return;
-  const extra=dt*profile.recovery*c.tempo;
+  // The attack clock rises only on release, never on an empty camera click
+  // or a cancelled windup. A visible second shot alerts the whole pack.
+  const fired=active!==0&&atkCD>stage.cooldown+.08;
+  stage.cooldown=atkCD;
+  stage.alert=Math.max(0,stage.alert-dt);
+  if(!stage.alert||active===0)stage.shots=0;
+  let witnessed=false;
   stage.next-=dt;
   for(const e of enemies){
    e.march68=false;
@@ -166,6 +179,7 @@
     continue;
    }
    const d=dist(e,player);
+   if(fired&&d>=95&&d<=450&&e.dem==null&&visible(e,player))witnessed=true;
    if(d>range(e)||!visible(e,player)){
     if(memory.delete(e))stage.next=0;
     closeIn(e,dt,c,d);
@@ -173,12 +187,18 @@
    }
    see(e,dt,profile);
   }
+  if(witnessed){stage.shots=Math.min(2,stage.shots+1);stage.alert=1.8}
+  const press=stage.shots===2;
+  stage.rest=Math.max(0,stage.rest-dt);
+  stage.sidestep=Math.max(0,stage.sidestep-dt);
+  if(witnessed&&!stage.rest){stage.sidestep=.27;stage.rest=2.05}
+  const extra=dt*(profile.recovery+.09)*c.tempo;
   if(stage.next<=0){formation();stage.next=profile.think/c.tempo}
   for(const e of enemies){
    const m=memory.get(e);
    if(!m||!walking(e))continue;
-   if(m.time>.65)recovery(e,e.dem!=null?extra*.5:extra);
-   if(m.time>.18)position(e,m,dt,c.advance);
+   if(m.time>.65)recovery(e,e.dem!=null?extra*.5:press?extra+dt*.35:extra);
+   if(m.time>(stage.sidestep>0?0:.18))position(e,m,dt,c.advance,press);
   }
   // Only idle space between boss patterns. Preserve intros, dashes, guard,
   // explicit rest animations and every authored telegraph.
@@ -209,6 +229,21 @@
  };
  globalThis.Q64Brains=Object.freeze({
   ranks:Object.freeze(ranks),
+  // One clear lane, chosen at cast time. No knowledge of the player's input.
+  get alert(){return stage.shots===2},
+  intercept(){
+   if(stage.shots<2||active===0)return null;
+   let source=null,best=78;
+   for(const e of enemies){
+    const d=dist(e,player);
+    if(d<=best||d>450||!known(e)||stopped(e)||!walking(e)||e.dem!=null||!visible(e,player))continue;
+    source=e;best=d;
+   }
+   if(!source)return null;
+   const off=memory.has(source)?prediction(memory.get(source)):{x:0,y:0};
+   const a=Math.atan2(player.y+off.y-source.y,player.x+off.x-source.x);
+   return {source,a,L:best+110};
+  },
   inspect(e){
    const m=memory.get(e);
    return m?{role:m.role,side:m.side,time:m.time,repeat:m.repeat,swings:m.swings,lead:prediction(m)}:null;
