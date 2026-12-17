@@ -182,6 +182,7 @@
    e.stopImmediatePropagation();return;
   }
   const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(e.target?.id==='scoreVolume63'&&/^Arrow|^Home$|^End$|^Page/.test(k)){e.stopImmediatePropagation();return}
   if(G.Q444StreetHub?.active)return;
 
   if(help.open){

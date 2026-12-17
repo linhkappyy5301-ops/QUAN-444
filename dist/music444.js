@@ -180,50 +180,95 @@ function pick(ctxName,advance){const list=PLAYLIST[ctxName]||PLAYLIST.menu;if(ad
 // Chọn bối cảnh nhạc từ trạng thái game hiện tại
 function sceneOf(){
  let md='menu';try{md=mode}catch(e){}
+ if(W.Q444Score?.hold())return M.context||'street';
  if(md==='play'||md==='pause'){
   // Alpha 5.1: module khác (bai444.js) có thể ép bối cảnh, ví dụ bản đồ bài hát phát đúng bài suốt cả màn.
   let chapter=null;if(M.hook)try{chapter=M.hook(md)}catch(e){}
   let st=0,bs=null,en=[],pl=null;try{st=stage;bs=boss;en=enemies;pl=player}catch(e){}
   if(bs&&bs.awake&&!bs.dead)return chapter&&PLAYLIST[chapter]?chapter:'boss';
   // Vào nhạc giao chiến khi thật sự có đánh nhau (quái mất máu hoặc người chơi mất máu), không chỉ vì đứng gần quái.
-  let eh=0,ph=0;try{for(const e of en)if(!e.dead)eh+=e.hp;eh-=en.filter(e=>e.dead).length*1e4;ph=party[active].hp}catch(e){}
-  const hurt=M.lastEH!=null&&(eh<M.lastEH-.01||ph<M.lastPH-.01);M.lastEH=eh;M.lastPH=ph;
-  if(hurt){M.inCombat=true;M.combatT=Date.now()}
-  else if(M.inCombat&&pl&&en&&en.some(e=>!e.dead&&Math.hypot(e.x-pl.x,e.y-pl.y)<200))M.combatT=Math.max(M.combatT,Date.now()-2500);
-  if(M.inCombat&&Date.now()-M.combatT>6000)M.inCombat=false;
+  // Compare the same actors, never the sum of a changing wave or a swapped hero.
+  let room=null,group=[];
+  try{room=Q4.spec;group=party}catch{}
+  if(!M.hp||room!==M.room){M.room=room;M.hp=new WeakMap();M.firstHit=null;M.inCombat=false}
+  const now=M.ctx?M.ctx.currentTime:Date.now()/1000;
+  let hurt=false;
+  for(const e of [...(en||[]),...group]){
+   if(!e||!Number.isFinite(e.hp))continue;
+   const last=M.hp.get(e);
+   if(last!==undefined&&e.hp<last-.01)hurt=true;
+   M.hp.set(e,e.hp);
+  }
+  if(hurt){
+   if(M.firstHit!=null&&now-M.firstHit<5.5)M.inCombat=true;
+   M.firstHit=M.combatT=now;
+  }else if(M.inCombat&&pl&&en?.some(e=>!e.dead&&Math.hypot(e.x-pl.x,e.y-pl.y)<205)){
+   M.combatT=Math.max(M.combatT,now-6);
+  }
+  if(M.inCombat&&now-M.combatT>11)M.inCombat=false;
   if(chapter&&PLAYLIST[chapter])return chapter;
   if(M.inCombat)return 'combat';
   let zn=0;try{zn=typeof Q4!=='undefined'&&Q4.spec?(Q4.zone||0):0}catch(e){}
   return st===1?'b3':zn===2?'market':zn===3?'port':'street';
  }
- M.lastEH=null;M.inCombat=false;
+ M.hp=null;M.firstHit=null;M.inCombat=false;
  if(M.force)return M.force;
  if(M.uiCtx==='duel'&&md!=='menu')return 'duel';
  if(md==='menu'||M.uiCtx==='menu')return 'menu';
  return M.uiCtx;
 }
-function mdPaused(){try{return mode==='pause'}catch{return false}}
+// One HTML element as a low-cost fallback. Never jump straight from one file to the next.
+function mediaFallback(score,scene,force){
+ const m=$m();if(!m)return;
+ const id=score.cue(scene),url=score.path(id)+'?mix=63',target=score.level()*.61;
+ const t=Date.now();
+ if(M.mediaRequest!==id){M.mediaRequest=id;M.mediaAt=t}
+ if(M.mediaTimer){
+  if(M.mediaTarget===id)return;
+  clearTimeout(M.mediaTimer);M.mediaTimer=null;
+  if(M.hadMedia)fadeMp3(target,.6);
+ }
+ function open(){
+  const target=score.level()*.61;
+  M.mediaTimer=null;
+  let off=false;try{off=mute}catch{}
+  if(off||M.score||M.mediaRequest!==id)return;
+  if(m.getAttribute('src')!==url)m.src=url;
+  m.loop=true;m.volume=0;M.curId=id;M.context=scene;
+  M.hadMedia=true;M.mediaLevel=target;M.mediaSince=Date.now();
+  fadeMp3(target,1.65);
+ }
+ if(!M.hadMedia){open();return}
+ if(M.curId===id){
+  if(M.mediaLevel!==target||force&&m.paused){M.mediaLevel=target;fadeMp3(target,.65)}
+  return;
+ }
+ if(t-M.mediaAt<1900||t-M.mediaSince<6800)return;
+ M.mediaTarget=id;fadeMp3(0,1.2);M.mediaTimer=setTimeout(open,1260);
+}
 function refresh(force){
  let muted=false;try{muted=mute}catch(e){}
- if(muted){W.Q444Score?.stop(.08);if(M.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.05);return}
+ if(muted){M.lastLevel=null;W.Q444Score?.stop(.08);if(M.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.05);return}
  if(Date.now()<M.stingerUntil)return;
  const sc=sceneOf(),score=W.Q444Score;
  if(score&&M.ctx?.state==='running'){
   const id=score.update(sc,M.ctx,M.master);
   if(id){
-   if(!M.score){stopProc(.12);fadeMp3(0,.12)}
+   if(!M.score){stopProc(.25);fadeMp3(0,.32);M.hadMedia=false;M.lastLevel=null}
    M.score=true;M.context=sc;M.curId=id;
-   M.master.gain.setTargetAtTime(mdPaused()?.19:.55,M.ctx.currentTime,.08);
+   const level=score.level();
+   if(level!==M.lastLevel){M.master.gain.setTargetAtTime(level,M.ctx.currentTime,.38);M.lastLevel=level}
    try{if(!ldAudioUnlocked){ldAudioUnlocked=true;lbl()}}catch{}
    return;
   }
   if(M.score){M.score=false;M.curId=M.context=null}
- }else if(score&&M.ctx?.state==='suspended')return;
+ }else if(score&&M.ctx&&M.ctx.state!=='running')return;
+ if(score){mediaFallback(score,sc,force);return}
  if(sc!==M.context||force){let lc=null;try{lc=ldContract}catch(e){}const enteringZone=(sc==='street'||sc==='b3'||sc==='market'||sc==='port')&&lc!==M.lastContract;if(enteringZone)M.lastContract=lc;if(enteringZone&&M.picked.boss!=null)pick('boss',true);if(enteringZone)M.lastToast='';M.context=sc;play(score?score.cue(sc):pick(sc,enteringZone&&M.picked[sc]!=null))}
  {const tr=TRACKS[M.curId],m=$m();let un=false;try{un=ldAudioUnlocked}catch(e){}if(tr&&tr.file&&m&&m.paused&&un)fadeMp3(.36,.8)}
  if(M.master&&M.ctx&&M.ctx.state==='running'){M.master.gain.setTargetAtTime(.55,M.ctx.currentTime,.1);try{if(!ldAudioUnlocked){ldAudioUnlocked=true;lbl()}}catch(e){}}
 }
-function stinger(win){const c=ensure();let muted=false;try{muted=mute}catch(e){}if(!c||muted)return;W.Q444Score?.stop(.32);M.stingerUntil=Date.now()+(win?4200:3600);fadeMp3(0,.6);stopProc(.6);M.curId=null;M.context=null;
+function stinger(win){const c=ensure();let muted=false;try{muted=mute}catch(e){}if(!c||muted)return;if(W.Q444Score){W.Q444Score.finish();return}M.stingerUntil=Date.now()+(win?4200:3600);fadeMp3(0,.6);stopProc(.6);M.curId=null;M.context=null;
  const out=c.createGain();out.gain.value=win?1.5:.8;out.connect(M.master);const t=c.currentTime+.15,dl=delayBus(out,.3,.35,2500,.4);M.master.gain.setTargetAtTime(.55,c.currentTime,.05);
  if(win){[57,60,64,69,72,76].forEach((m,k)=>I.pluck(dl,t+k*.11,m,{v:.13,d:.9,type:'triangle',lp:3500}));I.pad(out,t+.6,[57,64,69,72],{v:.06,d:3,lp:1600,type:'triangle'});I.bell(dl,t+.66,81,{v:.08,d:2.6});I.kick(out,t+.66,{v:.6,f0:100,f1:40,d:.6})}
  else{[64,63,58,52].forEach((m,k)=>I.pluck(dl,t+k*.32,m,{v:.12,d:.8,type:'sawtooth',lp:900}));I.sub(out,t+1.2,28,{v:.4,d:2.2,lp:180});I.swell(out,t,{v:.04,d:1.6,lp0:2000,lp1:200})}
@@ -240,11 +285,14 @@ wrap('ldBoard',()=>{M.uiCtx='hq'});
 wrap('ldCards',()=>{M.uiCtx='hq'},()=>refresh());
 wrap('ldDuelScreen',()=>{M.uiCtx='duel'},()=>refresh());
 wrap('finish',(win)=>{let ok=true;try{ok=mode!=='end'}catch(e){}if(ok){M.uiCtx='hq';stinger(!!win)}});
-wrap('toggleMute',null,()=>{let muted=false;try{muted=mute}catch(e){}if(muted){W.Q444Score?.stop(.08);stopProc(.3);M.curId=null;M.context=null;fadeMp3(0,.3)}else refresh(true)});
+wrap('toggleMute',null,()=>{let muted=false;try{muted=mute}catch(e){}if(muted){clearTimeout(M.mediaTimer);M.mediaTimer=null;M.hadMedia=false;M.lastLevel=null;W.Q444Score?.stop(.08);stopProc(.3);M.curId=null;M.context=null;fadeMp3(0,.3)}else refresh(true)});
 
 // Alpha 5.3: bỏ phím N đổi bài tự do (nhạc game theo catalog của QUÁI! Lê Duy, gắn theo bản đồ/bối cảnh).
 
-if(typeof setInterval==='function'&&AC){M.timer=setInterval(tick,25);M.poll=setInterval(()=>{if(M.ctx)refresh()},400)}
+if(typeof setInterval==='function'){
+ if(AC)M.timer=setInterval(tick,25);
+ M.poll=setInterval(()=>{if(M.ctx||M.hadMedia)refresh()},400);
+}
 
 // Công cụ nghe thử/kiểm tra: Q4Music.preview('trap'), Q4Music.list(), Q4Music.state()
 W.Q4Music={TRACKS,PLAYLIST,SONG,I,sceneOf,refresh,stinger,

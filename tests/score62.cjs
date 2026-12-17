@@ -20,23 +20,39 @@ for(const [id,t] of Object.entries(g.Q4Music.TRACKS)){
  const file='dist/'+t.file;assert(t.official&&fs.statSync(file).size<490000&&fs.statSync(file).size>100000);
  assert.equal(t.file,s.path(id));
 }
-const waiting=[],started=[],stopped=[];
+const waiting=[],started=[],stopped=[],voices=[],filters=[];
 g.fetch=url=>new Promise(resolve=>waiting.push(()=>resolve({ok:true,arrayBuffer:()=>url})));
-const c={state:'running',currentTime:2,decodeAudioData:(file,ok)=>ok({duration:26,file}),
- createBufferSource:()=>({connect(){},start(t){started.push([this.buffer.file,t,this.loop])},stop(t){stopped.push(t)}}),
- createGain:()=>({connect(){},gain:{cancelScheduledValues(){},setValueAtTime(){},linearRampToValueAtTime(){}}})};
+const param=()=>({value:0,ramps:[],cancelScheduledValues(){},setValueAtTime(v,t){this.value=v;this.ramps.push([v,t])},
+ linearRampToValueAtTime(v,t){this.ramps.push([v,t])},exponentialRampToValueAtTime(v,t){this.ramps.push([v,t])}});
+const c={state:'running',currentTime:2,decodeAudioData:(file,ok)=>ok({duration:3840/s.songs[file.split('/').pop().split('-')[0]][1],file}),
+ createBufferSource:()=>({connect(){},disconnect(){},start(t,o){started.push([this.buffer.file,t,this.loop,o])},stop(t){stopped.push(t)}}),
+ createBiquadFilter:()=>{const b={connect(){},disconnect(){},frequency:param(),Q:param()};filters.push(b);return b},
+ createGain:()=>{const o={connect(){},disconnect(){},gain:param()};voices.push(o);return o}};
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
-const run=sc=>s.update(sc,c,{});
+const run=(scene,at=c.currentTime)=>{c.currentTime=at;return s.update(scene,c,{})};
+async function play(sc,at){run(sc,at);while(waiting.length)waiting.pop()();await tick()}
 (async()=>{
  run('menu');run('menu');assert.equal(waiting.length,1);
  run('bai_tet');waiting.pop()();await tick();waiting.pop()();await tick();
  assert.equal(s.state().now,'tet-low');assert.equal(started.length,1);
- c.currentTime+=.3;run('boss');waiting.pop()();await tick();assert.equal(s.state().now,'than-peak');
- assert(stopped[0]>started[1][1]);assert(started.every(v=>v[2]));
- const beats=(started[1][1]-started[0][1])*133/60;assert(Math.abs(Math.round(beats)-beats)<1e-6);
- g.mode='pause';assert.equal(s.cue('menu'),'than-peak');g.mode='play';
- run('bai_cuixuong');s.stop();waiting.pop()();await tick();
- assert.equal(s.state().now,'');assert.equal(started.length,2);
- for(const key of Object.keys(s.chapters)){run('bai_'+key);while(waiting.length)waiting.pop()();await tick();assert(s.state().buffers<=3)}
- console.log('PASS 5 recordings • 15 loops • 4 districts • 9 stages/bosses • quantization, pause, races, mute, LRU');
+ run('boss',3);run('boss',4);run('bai_tet',4.1);assert.equal(waiting.length,0,'short boss ignored');
+ g.mode='pause';assert.equal(s.cue('menu'),'tet-low');assert(s.level()<.25);
+ g.mode='play';assert.equal(s.state().volume,60);s.setVolume(0);assert.equal(s.level(),0);s.setVolume(60);
+ run('boss',6);await play('boss',8);
+ assert.equal(s.state().now,'than-peak');
+ assert(stopped[0]>started[1][1]+3.3);assert(started.every(v=>v[2]));
+ const bars=(started[1][1]-started[0][1])*133/240;
+ assert(Math.abs(Math.round(bars)-bars)<1e-6,'transition on a bar');
+ assert(filters[0].frequency.ramps.at(-1)[0]<900);
+ for(const a of voices){assert(a.gain.ramps.every(([v])=>v>=0&&v<=.68));assert(a.gain.ramps.length>=33)}
+ run('bai_cuixuong',19);run('bai_cuixuong',22);assert.equal(waiting.length,1);
+ s.stop();waiting.pop()();await tick();assert.equal(s.state().now,'');assert.equal(started.length,2);
+ assert(stopped.length>=3,'mute includes the old sources as well as the new one');
+ let t=25;
+ for(const k of Object.keys(s.chapters)){t+=11;await play('bai_'+k,t);await play('bai_'+k,t+2.6);assert.equal(s.state().now,s.chapters[k]+'-low');assert(s.state().buffers<=3)}
+ g.Q4Music._M.inCombat=true;run('bai_thanchet',t+12);await play('bai_thanchet',t+15.1);
+ assert.equal(s.state().now,'than-high');
+ assert(stopped.at(-1)-started.at(-1)[1]>2.8);
+ const before=started.length;s.finish();await play('menu',t+15.4);assert.equal(started.length,before);
+ console.log('PASS music • 15 cues, races, downbeats, fades, source retirement, pause, silence, LRU');
 })().catch(e=>{console.error(e);process.exitCode=1});

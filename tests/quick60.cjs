@@ -14,7 +14,7 @@ const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[]
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
 const loadedScripts=fs.readFileSync('dist/index.html','utf8');
-const files=[...loadedScripts.matchAll(/<script src="([^"]+\.js)"><\/script>/g)].map(x=>x[1]);
+const files=[...loadedScripts.matchAll(/<script src="([^"]+\.js)(?:\?[^"]*)?"><\/script>/g)].map(x=>x[1]);
 assert(files.includes('quick60.js'),'include quick60.js in the page');
 const run=s=>vm.runInContext(s,c);
 const pageEvents={};

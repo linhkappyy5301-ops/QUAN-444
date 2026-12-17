@@ -334,3 +334,8 @@ body.u4touch.ui57-compact #app #u4stat:not(.ready) .u4name{display:none!importan
 body.u4touch.ui57-compact #app #u4cluster .u4b:not(:active) small{display:none!important}
 body.ui57-contrast #app #u4stat,body.ui57-contrast #app #u4cluster .u4b{border-color:white!important}
 body.ui57-still #app #u4stat.ready .u4face{animation:none!important}
+
+#settings57 input#scoreVolume63{appearance:auto!important;padding:0!important;width:min(42%,178px)!important;min-height:30px!important;accent-color:#ecc080!important;border:0!important;background:transparent!important;cursor:pointer!important;touch-action:pan-y}
+#settings57 input#scoreVolume63:after{display:none!important}
+#settings57 #scoreValue63{font-size:.88em;font-variant-numeric:tabular-nums;color:var(--saffron)}
+@media(max-height:690px){#settings57 label{padding:7px 0!important}#settings57 h2{margin-bottom:6px!important}#settings57 small{line-height:1.25!important}}
