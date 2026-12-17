@@ -61,7 +61,7 @@
         act('Tua chậm bốn lần', '…cô Hai vé số… bé Út bán kẹo kéo…', 'Máy hết pin vẫn đọc tên bé Út.', 'scan'),
         act('Đọc phụ một hơi', 'Hết gầm. Có tiếng lấy hơi ở đầu dây kia.', 'Có người chờ mình đọc tiếp.', 'charge')),
       beat('beast', 'Mồm Cống', 'Mỗi viên bây nộp, quận quên một người. Tao nhớ.',
-        act('Hỏi cách trả tên', 'Trả ký ức ở trụ sở. Một viên, một tên.', 'Mồm Cống chừa một nhịp chờ tên.', 'guard'),
+        act('Hỏi cách trả tên', 'Quét một tiêu bản, một cái tên về nhà.', 'Mồm Cống chừa một nhịp chờ tên.', 'guard'),
         act('Xin nghe tên Út', 'Phạm Văn Út… nghe kéo cắt kẹo hông?', 'Kéo của Út lại kêu leng keng.', 'heal'))
     ],
     // 5 · Sổ đen
@@ -80,13 +80,13 @@
     [
       beat('person', 'Mai Kính Gỉ', 'Ban Giải Tỏa đòi băng cuối. Hết tên là mất quận.',
         act('Hứa nộp băng', 'Ừ. Mai mốt gặp, lỡ tao quên thì kêu Mai.', 'Mai nhắc tên mình thêm một lần.', 'charge', 'giao'),
-        act('Giữ băng lại', 'Trả đủ ký ức trước chuyến cuối nghen.', 'Mai gửi kính đỏ cho người giữ băng.', 'guard', 'nho')),
+        act('Giữ băng lại', 'Quét đủ tiêu bản trước chuyến cuối nghen.', 'Mai gửi kính đỏ cho người giữ băng.', 'guard', 'nho')),
       beat('event', 'Ban Giải Tỏa', 'Người đang xem, bạn sẽ giao băng cuối cho Ban?',
         act('Nộp băng cho Ban', 'Cảm ơn. Bản đồ mới sẽ không còn Quận 444.', 'Bản đồ của Ban trắng một góc.', 'scan', 'giao'),
-        act('Tui giữ băng', 'Bạn định trả đủ ký ức cho cả xóm sao?', 'Ban dò sóng tìm cuộn băng.', 'guard', 'nho')),
+        act('Tui giữ băng', 'Bạn định gọi tên lại cho cả xóm sao?', 'Ban dò sóng tìm cuộn băng.', 'guard', 'nho')),
       beat('beast', 'Ma Áo Mưa', 'Ban Giải Tỏa xin băng. Bây muốn quên tui hả?',
         act('Chọn nộp băng', 'Vậy cho tui che mưa cho bây lần chót.', 'Áo mưa còn đó. Ai mặc ta?', 'guard', 'giao'),
-        act('Chọn giữ băng', 'Nhớ trả ký ức. Tui còn nhớ đường về nhà.', 'Giọt mưa trên băng có mùi cơm.', 'heal', 'nho'))
+        act('Chọn giữ băng', 'Nhớ gọi tên tui. Tui còn nhớ đường về nhà.', 'Giọt mưa trên băng có mùi cơm.', 'heal', 'nho'))
     ],
     // 7 · Âm bản
     [

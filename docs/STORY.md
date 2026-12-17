@@ -35,13 +35,14 @@ bản đồ. Người chơi (người "đang xem băng") là người quyết đ
 ## Hai kết thúc
 - **KẾT TRẮNG · BẢN DƯƠNG**: nộp băng, hoặc giữ băng mà chưa trả đủ ký ức. Quận thành tòa nhà kính; ba người gặp nhau
   như người lạ. Hợp đồng BĂNG CUỐI vẫn còn để thử lại.
-- **KẾT ĐEN · ÂM BẢN**: giữ băng **và** trả đủ 24 ký ức (hoặc bằng số tên đã mất nếu ít hơn). Dũng rửa âm bản, cả quận
+- **KẾT ĐEN · ÂM BẢN**: giữ băng **và** gọi về đủ 24 tên (hoặc bằng số tên đã mất nếu ít hơn). Dũng rửa âm bản, cả quận
   hiện ra, Linh đọc tên tới sáng, đồng hồ nhích sang 04:45. Menu đổi dòng chữ.
 
 ## Dân số & trả ký ức
 - Bản điểm danh bắt đầu 4.444 tên; mỗi tinh thể nộp khi hoàn thành hợp đồng = 1 tên mất.
-- Sau băng 4, trụ sở có **Trả ký ức**: tiêu tinh thể trong kho (cũng là tiền nâng cấp) để trả tên về. Đây là đánh đổi
-  sức mạnh ↔ trí nhớ, quyết định kết thúc.
+- Sau băng 4, tên được gọi về **trong lúc chơi** (7.8.4, bỏ nút Trả ký ức ở trụ sở theo quyết định của Duy): mỗi hợp
+  đồng thắng trả về 1 tên cho mỗi tiêu bản đã quét + 2 tên cho mỗi boss bị hạ (đề xuất), không vượt số tên đã mất.
+  Kết đen vẫn cần giữ băng và gọi về đủ 24 tên (hoặc bằng số tên đã mất nếu ít hơn). Không tốn tinh thể.
 
 ## Nhân vật & giọng
 - Duy: tham vọng, muốn thuê lại tiệm cho ba, xưng "tao/mày" với Dũng. Dũng: hài, "có hình mới có thật", giữ âm bản.

@@ -2,11 +2,11 @@
 // QUẬN 444 · Alpha 5 "ÂM BẢN" — cốt truyện kể bằng các cuộn băng VHS / camera an ninh.
 // BẢN NHÁP CỐT TRUYỆN: mọi lời thoại nằm trong mảng TAPES bên dưới để chủ dự án sửa trực tiếp.
 // Lưu riêng ở localStorage 'qt444-story-v1' (không đổi cấu trúc save chính qt444-living-v1; chỉ trừ tinh thể
-// khi người chơi tự bấm "Trả ký ức"). Không có giọng đọc hay tổng hợp tiếng nói: chỉ chữ trên màn hình.
+// khi tên người được gọi về trong lúc chơi: quét tiêu bản, hạ boss; 7.8.4 bỏ nút "Trả ký ức" ở trụ sở). Không có giọng đọc hay tổng hợp tiếng nói: chỉ chữ trên màn hình.
 // Cú pháp lời thoại: {chữ hiện|chữ thật} = chữ chớp nhiễu · [[...]] = bị bôi đen · *...* = nhấn mạnh ·
 // {{pop}} {{lost}} {{returned}} {{main}} {{good}} {{night}} = số liệu thật của người chơi.
 (function(){
-const KEY='qt444-story-v1',POP0=4444,GOOD=24;
+const KEY='qt444-story-v1',POP0=4444,GOOD=24,RETURN_BOSS=2;
 const ESC=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.max(0,Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -128,7 +128,7 @@ const TAPES=[
  L('sys','Đội Kính Gỉ không bao giờ nhận lệnh từ sổ lệnh nữa.',{fx:null})
 ]},
 {id:4,code:'BĂNG 4',name:'NGƯỜI GIỮ TÊN',cam:'CAM 09 · CỐNG NGẦM B3',bg:'b3',ts:9,need:n=>n>=5||(n>=4&&S.boss>=1),
- unlock:'Trụ sở → TRẢ KÝ ỨC: đổi tinh thể lấy lại tên người cho quận. Tinh thể đã trả thì không dùng nâng cấp được.',end(){S.flags.ten=1},
+ unlock:'Từ đêm nay, mỗi tiêu bản quét được và mỗi boss bị hạ trong hợp đồng thắng sẽ gọi một cái tên về lại bản điểm danh.',end(){S.flags.ten=1},
  lines:[
  L('sys','Máy ghi âm của Dũng, rớt lại trong cống B3 sau trận với Mồm Cống.',{fx:'wave',arg:1}),
  L('dung','Tao bật chậm lại bốn lần. Mày nghe đi.'),
@@ -173,8 +173,8 @@ const TAPES=[
  L('ban','Còn một hợp đồng cuối: hạ Người Giữ Tên lần cuối, mang cuộn băng về đây.'),
  L('ban','Người quyết định nộp hay giữ cuộn băng… là bạn.',{choice:{t:10,def:0,hint:'Im lặng là đồng ý',opts:[
   {label:'NỘP BĂNG CHO BAN',path:'giao',lines:[L('ban','Lựa chọn khôn ngoan. Quận 444 sẽ được giải phóng.'),L('duy','…Ừ. Xong cái này là xong hết.')]},
-  {label:'GIỮ BĂNG LẠI',path:'nho',lines:[L('linh','Giữ. Tui giữ băng. Tên trong sổ tay tui cũng giữ.'),L('dung','Tao giữ âm bản. Duy, mày giữ phần đánh nhau.'),L('duy','Tao giữ tụi mày.'),L('linh','Trước khi đi, trả bớt ký ức về cho quận. Càng nhiều người còn tên, mình càng còn đường về.')]}]}}),
- L('sys','Đã trả {{returned}} ký ức. Hợp đồng BĂNG CUỐI · 04:44 đã nằm trong sổ lệnh.',{fx:null})
+  {label:'GIỮ BĂNG LẠI',path:'nho',lines:[L('linh','Giữ. Tui giữ băng. Tên trong sổ tay tui cũng giữ.'),L('dung','Tao giữ âm bản. Duy, mày giữ phần đánh nhau.'),L('duy','Tao giữ tụi mày.'),L('linh','Trước khi đi, quét thêm tiêu bản ngoài hẻm. Mỗi tấm là một cái tên được nhớ lại. Càng nhiều người còn tên, mình càng còn đường về.')]}]}}),
+ L('sys','Đã gọi về {{returned}} cái tên. Hợp đồng BĂNG CUỐI · 04:44 đã nằm trong sổ lệnh.',{fx:null})
 ]},
 {id:7,code:'BĂNG 7',name:'ÂM BẢN',cam:'CAM ?? · 04:44:44',bg:'b3',ts:44,need:()=>flag('finale'),credits:1,
  end(){const e=isGood()?'den':'trang';if(!S.endings.includes(e))S.endings.push(e);S.flags.finale=0;S.flags.xong=1},
@@ -191,7 +191,7 @@ const TAPES=[
  L('dung','Chắc chưa. Mà không hiểu sao tôi muốn chụp ông một tấm.',{if:()=>!isGood()}),
  L('linh','Hai người đứng giữa đường làm gì vậy? Đèn xanh rồi kìa.',{if:()=>!isGood()}),
  L('sys','KẾT TRẮNG · BẢN DƯƠNG. Quận 444 chưa từng tồn tại.',{if:()=>!isGood(),fx:'big',arg:'KẾT TRẮNG'}),
- L('sys','Nhưng đêm nay đồng hồ lại đứng ở 04:44. Còn một kết khác: giữ cuộn băng, và trả đủ {{good}} ký ức trước hợp đồng cuối.',{if:()=>!isGood()&&!S.endings.includes('den'),fx:null}),
+ L('sys','Nhưng đêm nay đồng hồ lại đứng ở 04:44. Còn một kết khác: giữ cuộn băng, và gọi đủ {{good}} cái tên trở về (quét tiêu bản, hạ boss) trước hợp đồng cuối.',{if:()=>!isGood()&&!S.endings.includes('den'),fx:null}),
  // KẾT ĐEN
  L('sys','Cuộn băng không được nộp. Dũng mang âm bản về tiệm chú Hòa.',{if:isGood,bg:'dark'}),
  L('dung','Âm bản thì sáng tối ngược hết. Chỗ nào bị xóa trắng, trên âm bản là đen. Là còn.',{if:isGood}),
@@ -409,19 +409,22 @@ ldComplete=function(win){const n0=LD.completed||0,c=ldContract,f=typeof found===
  if((LD.completed||0)<=n0)return;
  const lostNow=Math.max(0,f+sec);S.lost+=lostNow;if(bossDead)S.boss++;
  if(c&&c.a5==='tut')S.flags.tut=1;
- if(c&&c.a5==='fin'){S.flags.finale=1;if(finalGood)S.flags.finalgood=1;S.seen=S.seen.filter(x=>x!==7)}
+ // 7.8.4: no HQ button. After tape 4, a won contract calls names back by itself:
+ // 1 per specimen scanned this contract + RETURN_BOSS per boss (PROPOSAL, chờ Duy duyệt).
+ const backNow=flag('ten')?Math.min(Math.max(0,S.lost-S.returned),(Array.isArray(archive)?archive.length:0)+(bossDead?RETURN_BOSS:0)):0;
+ if(backNow>0){S.returned+=backNow;for(let i=0;i<Math.min(backNow,3);i++){const m=pick(MEMS);S.mem.push(m[0]+' nhớ lại: '+m[1]+'.')}S.mem=S.mem.slice(-12)}
+ if(c&&c.a5==='fin'){S.flags.finale=1;if(finalGood||isGood())S.flags.finalgood=1;S.seen=S.seen.filter(x=>x!==7)}
  save();
  try{const dlg=$('dialog'),h=dlg&&dlg.querySelector('h2');if(!h)return;let html='';
-  if(flag('dem'))html+='<div class="a5popline">BẢN ĐIỂM DANH · còn <b>'+fmt(pop())+'</b> tên'+(lostNow?' <i>(−'+lostNow+' đêm nay)</i>':'')+'</div>';
+  if(flag('dem'))html+='<div class="a5popline">BẢN ĐIỂM DANH · còn <b>'+fmt(pop())+'</b> tên'+(lostNow?' <i>(−'+lostNow+' đêm nay)</i>':'')+(backNow?' <i>(+'+backNow+' tên được nhớ lại)</i>':'')+'</div>';
   if(html)h.insertAdjacentHTML('afterend',html)}catch(e){}};
 
-// ---------- Trụ sở: băng ghi hình + trả ký ức ----------
+// ---------- Trụ sở: băng ghi hình (7.8.4: bỏ nút Trả ký ức; giveUI/give giữ cho Q4S API và test) ----------
 function popHTML(){return '<div class="a5pop"><small>BẢN ĐIỂM DANH 04:44</small><b>'+fmt(pop())+'</b><span>/ 4.444 TÊN</span></div>'}
 function decorateHQ(){try{const d=$('dialog'),opts=d&&d.querySelector('.ldHQOptions');if(!opts)return;
  if(flag('dem')){const h=d.querySelector('h2');if(h)h.insertAdjacentHTML('afterend',popHTML())}
  if(S.seen.length||nights()>0)opts.insertAdjacentHTML('beforeend','<button id="a5tapes" class="a5hqTape"><b>Băng ghi hình</b><span>'+S.seen.filter(id=>id>0).length+'/7 cuộn · xem lại</span></button>');
- if(flag('ten'))opts.insertAdjacentHTML('beforeend','<button id="a5give" class="a5hqGive"><b>Trả ký ức</b><span>Còn '+fmt(pop())+' tên · ✦ '+(LD.crystals||0)+' tinh thể</span></button>');
- const a=$('a5tapes');if(a)a.onclick=tapesUI;const g=$('a5give');if(g)g.onclick=()=>giveUI();
+ const a=$('a5tapes');if(a)a.onclick=tapesUI;
 }catch(e){}}
 function tapesUI(){ldModal('BĂNG GHI HÌNH','TRỤ SỞ · KHO BĂNG','<div class="a5list">'+TAPES.map(t=>{const ok=t.id===0||S.seen.includes(t.id)||(t.id===7&&S.endings.length);return '<button type="button" class="a5tapeBtn'+(ok?'':' locked')+'" id="a5t'+t.id+'"'+(ok?'':' disabled')+'><b>'+t.code+'</b><span>'+(ok?ESC(t.name):'? ? ?')+'</span><small>'+(ok?ESC(t.cam):'Chưa nhận được')+'</small></button>'}).join('')+'</div>'+(S.endings.length?'<p class="a5ends">Kết đã xem: '+S.endings.map(e=>e==='den'?'KẾT ĐEN · ÂM BẢN':'KẾT TRẮNG · BẢN DƯƠNG').join(' · ')+'</p>':''),[['VỀ TRỤ SỞ',ldHQ]],'hq');
  TAPES.forEach(t=>{const b=$('a5t'+t.id);if(b&&!b.disabled)b.onclick=()=>play(t.id,tapesUI,{replay:true})})}
