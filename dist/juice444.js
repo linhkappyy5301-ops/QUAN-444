@@ -25,7 +25,7 @@ sprite=function(name,x,y,h,face=1,alpha=1,stretch=1){
  return _sprite(name,x,y,h,face,alpha,stretch)};
 const _charPose=charPose;
 charPose=function(i,moving,ground,att,evo=over>0){
- if(i===0&&!evo&&att&&J.sheetOK&&player&&ground){const prog=1-clamp((player.attack||0)/.24,0,1),seq=[[1,2,2],[3,4,4],[5,6,6]][player.q4step||0];return 'duyatk:'+seq[Math.min(2,Math.floor(prog*3))]}
+ if(i===0&&!evo&&att&&J.sheetOK&&player&&ground){const prog=1-clamp((player.attack||0)/.56,0,1),seq=[[1,2,2],[3,4,4],[5,6,6]][player.q4step||0];return 'duyatk:'+seq[Math.min(2,Math.floor(prog*3))]}
  return _charPose(i,moving,ground,att,evo)};
 
 // ---------- Âm thanh nhỏ ----------
@@ -75,7 +75,7 @@ attack=function(){
  const c=party[active],can=mode==='play'&&atkCD<=0&&c&&c.energy>=5;
  if(can){J.focus=targets(player,active===0?(over>0?110:86):500)[0]||null;J.focusT=J.focus ? .4 : 0}
  if(!can||active!==0)return _attack();
- const step=J.clock-J.duyLast<.66?(J.duyStep+1)%3:0;J.duyStep=step;J.duyLast=J.clock;
+ const step=player.q60Step??(J.clock-J.duyLast<.96?(J.duyStep+1)%3:0);J.duyStep=step;J.duyLast=J.clock;
  const mult=[1,1.12,1.65][step];c.atk*=mult;J.fin=step===2;
  try{_attack()}finally{c.atk/=mult;J.fin=false}
  player.q4step=step;

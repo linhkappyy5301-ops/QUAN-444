@@ -47,7 +47,7 @@
   tail:[0,144,163,162,219,218,166,238,162,253,121,272,88,305,0,339]
  };
  function claw(c,im,k,step,time){
-  const wind=beat(k,-.08,.13,.31),reach=beat(k,.12,.38,.82),recover=beat(k,.4,.66,1);
+  const wind=beat(k,-.08,.13,.31),reach=beat(k,.17,.35,.75),recover=beat(k,.4,.66,1);
   const angle=[.34*wind-.91*reach+.17*recover,-1.07*wind-.78*reach+.3*recover,.2*wind-1.39*reach-.38*recover][step];
   cut(c,im,rake.tail,198,211,.084*Math.sin(time*19)+.16*reach);
   c.fillStyle='#2d2016';c.beginPath();c.ellipse(363,348,44,31,-.47,0,TAU);c.fill();
@@ -69,12 +69,21 @@
  function punch(c,k,step,h){
   const J=G.Q4J?.state;
   if(!J?.sheetOK)return false;
-  const idx=k<.1?0:k<.29?step*2+1:k<.7?step*2+2:k<.82?step*2+1:7;
+  const idx=k<.08?0:k<.335?step*2+1:k<[.56,.63,.68][step]?step*2+2:k<.8?step*2+1:7;
   // Each cell has its own lead foot. Register the rear ankle instead of
   // centering the fist, so extension can't pull the whole body backwards.
   const anchors=[90,89,86,88,86,90,90,90];
   const s=h/205;
-  c.drawImage(J.sheet,idx*192,0,192,227,-anchors[idx]*s,-224*s,192*s,227*s);
+  // A short jab, a low cross and a rising finish share a single contact beat.
+  // Feet stay planted. Let the chest turn through the hips and settle late.
+  const load=beat(k,0,.19,.34),snap=beat(k,.19,.35,.71),brake=beat(k,.43,.7,1);
+  const turn=[-.06,-.12,.07][step]*load+[.035,.135,-.125][step]*snap-.034*brake;
+  const sink=[2,5,8][step]*load+(step===2?-4:0)*snap+2*brake;
+  c.save();c.scale(s,s);c.translate(-anchors[idx],-224);
+  c.drawImage(J.sheet,idx*192,141,192,86,0,141,192,86);
+  c.translate(96+snap*3,145+sink);c.rotate(turn);c.translate(-96,-145);
+  c.drawImage(J.sheet,idx*192,0,192,151,0,0,192,151);
+  c.restore();
   return true;
  }
  function paint(c,o){
@@ -84,9 +93,10 @@
   const phase=(cycle%1+1)%1,heel=(phase*2)%1,flight=beat(heel,.48,.79,1.05);
   const wind=attack?beat(k,-.04,.14,.32):0,reach=attack?beat(k,.13,.37,.78):0;
   const charge=evolve?beat(k,-.07,.43,1.04):0;
-  const x=attack?-.044*wind+.081*reach:0;
-  const lift=run&&!dash?(.034+.025*sprint)*flight:evolve?.087*charge:attack&&step===2?.045*reach:0;
-  const roll=attack?-.083*wind+(.09-.047*step)*reach:jump?-.058+.139*k:run?
+  const planted=attack&&!evo&&skin==='original'&&G.Q4J?.state?.sheetOK;
+  const x=attack&&!planted?-.044*wind+.081*reach:0;
+  const lift=run&&!dash?(.034+.025*sprint)*flight:evolve?.087*charge:attack&&!planted&&step===2?.045*reach:0;
+  const roll=planted?0:attack?-.083*wind+(.09-.047*step)*reach:jump?-.058+.139*k:run?
     (dash?.168:.038+.031*sprint)+Math.sin(TAU*phase)*.011:-.072*charge;
   c.save();
   try{
@@ -135,7 +145,7 @@
    if(!pen||typeof pen.clip!=='function'||typeof pen.drawImage!=='function')return false;
    cell={canvas,pen,frame:-1};frames.set(o,cell);
   }
-  const id=[i,evo,skin,move,kind,face,step,crystal].join('|');
+  const id=[i,evo,skin,move,kind,face,step,crystal,attack&&!cast?Math.round(stroke*100):0].join('|');
   if(cell.frame!==frame||cell.id!==id||cell.fx!==fx){
    const k=move==='jump'?cap(.5-(o.vz||0)/570):
     cast||move==='evolve'?cap(fx.age/fx.duration):stroke;

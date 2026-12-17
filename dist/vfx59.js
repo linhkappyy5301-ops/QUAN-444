@@ -51,6 +51,8 @@
   const i=active, alt=index===1, hp=party[i]?.hp;
   const ok=run(alt?'ult':'skill',i,perform);
   if(!ok)return ok;
+  G.Q444LivingWorld?.cancelAttack();
+  if(!(alt&&i!==0))player.attack=.32;
   if(alt&&i!==0){
    emit('select',i,player,.46,{index:Q.crystal});
    poses[i]={kind:'ult',i,age:0,duration:.38,dir:player.face||1};
@@ -58,7 +60,7 @@
   }
   const aim=i===0?(Q.rush?.target||targets(player,132)[0]):null;
   const e=action(alt?'ult':'skill',i,i===0?(alt?.51:.42):.88,{index:Q.crystal,dir:face(aim),strong:alt||over>0});
-  if(i===1&&Q.ally)Object.assign(e,at(Q.ally));
+  if(i===1&&Q.ally){e.from=at(player);Object.assign(e,at(Q.ally))}
   if(i===2&&Q.crystal===2&&party[i].hp>hp)G.Q4J.num(player.x,player.y,82,'+'+Math.round(party[i].hp-hp)+' HP',cold[2]);
   return ok;
  }
@@ -66,19 +68,19 @@
  attack=function(){
   if(mode!=='play'||!player||atkCD>0||!(party[active]?.energy>=5))return attack0();
   ensure();const i=active, result=run('attack',i,attack0);
-  if(atkCD>0)action('attack',i,.56,{step:player.q4step||0,strong:i===0&&player.q4step===2});
+  if(atkCD>0)action('attack',i,i===0&&player.q4step===2?.42:.31,{step:player.q4step||0,strong:i===0&&player.q4step===2});
   return result;
  };
  dash=function(){
   if(mode!=='play'||!player||dashCD>0)return dash0();
   ensure();const result=run('dash',active,dash0);
-  if(dashCD>0){action('dash',active,.27)}
+  if(dashCD>0){G.Q444LivingWorld?.cancelAttack();action('dash',active,.27)}
   return result;
  };
  overload=function(){
   if(mode!=='play'||!player||over>0)return evo0();
   ensure();const result=run('evolve',active,evo0);
-  if(over>0)action('evolve',active,1.03,{strong:true});
+  if(over>0){G.Q444LivingWorld?.cancelAttack();action('evolve',active,1.03,{strong:true})}
   return result;
  };
  for(const k of ['tult','transform'])if($(k)?.onclick===evo0)$(k).onclick=overload;
@@ -279,6 +281,7 @@
   }
  }
  function round59(e,k){
+  if(!J.reduce&&G.Q60Ink?.paint(ctx,e,k))return;
   if(e.kind==='hit')return sparks(e,k);
   if(e.kind==='link'||e.kind==='trace'){
    const [x,y]=pos(e),[u,v]=pos(e.from);ctx.translate(0,-25);

@@ -26,17 +26,17 @@
    document.addEventListener('fullscreenchange',()=>{full.title=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình';full.setAttribute('aria-label',full.title)});
  }
  const restArt=['assets/human-idle.png','assets/motion/dung-idle.webp','assets/motion/linh-idle.webp'];
- const entries=Array.from(nav.children);
- const mark=el=>entries.forEach(b=>b.classList.toggle('hot57',b===el));
- entries.forEach(el=>{el.addEventListener('pointerenter',()=>mark(el));el.addEventListener('focus',()=>mark(el))});
+ const entries=()=>Array.from(nav.children);
+ const mark=el=>entries().forEach(b=>b.classList.toggle('hot57',b===el));
+ for(const event of ['pointerover','focusin'])nav.addEventListener(event,e=>{const b=e.target.closest('button');if(b&&b.parentElement===nav)mark(b)});
  const storageKey='q444-interface-57';
  const options=[
    ['large','Chữ lớn','Tăng cỡ chữ trong menu, hồ sơ và mục tiêu.'],
    ['contrast','Tương phản cao','Làm tối nền chữ và tăng độ rõ của đường viền.'],
-   ['compact','HUD gọn','Ẩn gợi ý phím và thu gọn thanh đồng đội.'],
+   ['compact','HUD gọn','Dùng biểu tượng khi đánh. Tắt để hiện đủ tên chiêu và phím.'],
    ['still','Giảm chuyển động','Giảm rung khi giao chiến và tắt chuyển động trang trí.']
  ];
- const prefs={still:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
+ const prefs={compact:true,still:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
  try {const p=JSON.parse(localStorage.getItem(storageKey)); for(const [key] of options)if(typeof p?.[key]==='boolean')prefs[key]=p[key]} catch{}
  const sheet=document.createElement('dialog');
  sheet.id='settings57';sheet.setAttribute('aria-labelledby','settingsHeader');
@@ -117,7 +117,7 @@
    const names={
      hqMissions:['Sổ lệnh','Chọn đội hình','map'],hqBag:['Kho đồ',LD.equipment.length+' trang bị','bag'],
      hqUpgrade:['Xưởng Sắt','Nâng cấp','adjust'],hqCards:['Bàn bài',LD.cards.length+' lá bài','cards'],
-     hqFriends:['Khu phố','Quan hệ','book'],hqHome:['Ra ngoài','Về menu','home']
+     hqFriends:['Quan hệ','Cư dân','book'],hqHome:['Về menu','Ra ngoài','home']
    };
    for(const b of stations.querySelectorAll('button')){
      const item=names[b.id];
@@ -128,7 +128,7 @@
    }
    if(globalThis.Q444Skins?.open){
      const b=document.createElement('button');b.id='hqSkin';b.type='button';
-     b.innerHTML=ink('adjust')+'<b>SKIN</b><span>Trang phục đội</span>';
+     b.innerHTML=ink('adjust')+'<b>Trang phục</b><span>Trang phục đội</span>';
      b.onclick=()=>Q444Skins.open();stations.append(b);
      Q444Skins.refresh();
    }
@@ -142,7 +142,9 @@
      portrait.alt='';portrait.src=restArt[i];
      card.querySelector('.height').textContent=c.role;
      const lv=Number(LD.upgrades[i])||0;
-     card.querySelector('.heroHP').textContent=(c.hp+7*lv)+' HP　/　'+(c.atk+2*lv)+' CÔNG　/　'+c.speed+' TỐC ĐỘ';
+     const desc=card.querySelector('p');card.title=desc.textContent;
+     desc.textContent=['Cận chiến · Quá tải','Máy ảnh · Triệu hồi','Cung · Kết tinh'][i];
+     card.querySelector('.heroHP').textContent=(c.hp+7*lv)+' HP　'+(c.atk+2*lv)+' ATK　'+c.speed+' SPD';
      card.insertAdjacentHTML('afterbegin','<span class="num57">0'+(i+1)+'</span><span class="check57">'+ink('check')+'</span>');
      card.addEventListener('click',selectFeedback);
    });
@@ -169,7 +171,7 @@
    }
    const leader=panel.querySelector('.ldSquad b');
    if(leader)leader.textContent=leader.textContent.replace('MAIN:','DẪN ĐỘI ·');
-   if(by('ldSwap'))by('ldSwap').textContent='ĐỔI ĐỘI TRƯỞNG';
+   if(by('ldSwap'))by('ldSwap').textContent='ĐỔI ĐỘI';
    grid.querySelectorAll('.ldContract').forEach((card,i)=>{
      const c=ldOffers[i];
      const art=c.a5==='tut'?'menu/chuyen/game-hemkhoi':(['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem');
@@ -214,9 +216,9 @@
    if(mode==='hq'&&by('room57')&&k==='Escape')target=by('hqHome');
    if(mode==='board'&&k==='Escape')target=by('ldSwap');
    if(onTitle && mode==='menu'){
-     const i=entries.findIndex(b=>b.classList.contains('hot57'));
-     if(step){target=entries[(i+step+entries.length)%entries.length];focus=true}
-     else if(k==='Enter'&&active?.tagName!=='BUTTON')target=entries[Math.max(0,i)];
+     const items=entries(),i=items.findIndex(b=>b.classList.contains('hot57'));
+     if(step){target=items[(i+step+items.length)%items.length];focus=true}
+     else if(k==='Enter'&&active?.tagName!=='BUTTON')target=items[Math.max(0,i)];
    }else if(mode==='select'&&panel.classList.contains('selection')){
      if(k==='Escape')target=by('backSelect');
      if(k==='Enter'&&(active===rendered||active?.matches('.heroCard.chosen')))target=by('enterHero');

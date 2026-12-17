@@ -91,7 +91,7 @@ function ldBuildMenu(){ldMusicLabel();$('menuAudio').onclick=ldMenuAudioClick;$(
 function ldBuff(id,secs){ldTemp[id]=Math.max(ldTemp[id]||0,secs)}
 function ldHas(id){return (ldTemp[id]||0)>0}
 function ldOnCrystal(){if(ldHas('extract'))ldSecret++}
-function ldHUD(){let e=$('ldEffects'),parts=Object.entries(ldTemp).filter(([k,v])=>v>0).map(([k,v])=>LD_EFFECTS[k]+' '+(v>900?'∞':Math.ceil(v)+'s'));if(ldGear==='medkit'&&!ldKitUsed)parts.push('TÚI CỨU THƯƠNG ×1');if(ldRace&&!ldRace.done)parts.push('ĐUA '+Math.min(2,kills-ldRace.start)+'/2');let s=parts.join(' · ');if(e.textContent!==s)e.textContent=s;e.classList.toggle('hidden',!s);$('ldContractStatus').textContent=ldContract?'HỢP ĐỒNG '+ldContract.rank+' · ◈ '+LD.coins+' XU':''}
+function ldHUD(){let e=$('ldEffects'),parts=Object.entries(ldTemp).filter(([k,v])=>v>0).map(([k,v])=>LD_EFFECTS[k]+' '+(v>900?'∞':Math.ceil(v)+'s'));if(ldGear==='medkit'&&!ldKitUsed)parts.push(document.body?.classList.contains('ui57-compact')?(typeof U4!=='undefined'&&U4.touch?'✚ 1':'✚ 1 · H'):'TÚI CỨU THƯƠNG ×1');if(ldRace&&!ldRace.done)parts.push('ĐUA '+Math.min(2,kills-ldRace.start)+'/2');let s=parts.join(' · ');if(e.textContent!==s)e.textContent=s;e.classList.toggle('hidden',!s);$('ldContractStatus').textContent=ldContract?'HỢP ĐỒNG '+ldContract.rank+' · ◈ '+LD.coins+' XU':''}
 const LD_LOCATIONS=[
  {id:'com',name:'QUÁN CƠM SƯỜN',npc:'ba',color:'#f2aa6b',cost:20,desc:'Một dĩa cơm sườn nóng. +45 HP, giảm sát thương 30% trong 30 giây.',line:'Ngồi xuống ăn cái đã, có sức mới đi săn được.'},
  {id:'radio',name:'TRẠM RADIO',npc:'tin',color:'#a6fa9b',cost:0,desc:'Nghe phát sóng, +1 nghiên cứu và kháng nhiễu 35 giây.',line:'Tần số 444 đang phát một thông điệp lạ.'},

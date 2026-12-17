@@ -13,7 +13,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{set src(v){this._s=v;this.naturalWidth=192;this.naturalHeight=192;if(this.onload)this.onload()}get src(){return this._s}},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;c.fs=fs;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59','duy-human24','duy-run24','dung24','linh24','duy24','living-world','street-hub'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59','duy-human24','duy-run24','dung24','linh24','duy24','living-world','street-hub','poses60','impact60','quick60','pixel60'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 assert(html.includes('href="bai444.css"'),'bai444.css linked');
@@ -30,6 +30,22 @@ vm.runInContext(`(()=>{
 assert.deepStrictEqual(chars.map(c=>c.height).join(','),'1m72,1m60,1m65');
 assert(q444SpriteH('human-idle')>q444SpriteH('linh-new')&&q444SpriteH('linh-new')>q444SpriteH('dung-new'));
 const drawImageBefore=ctx.drawImage;
+// The new 24 Hz rig paints Duy through a cached canvas. Exercise it, then
+// simulate a missing 2D context to test the four-cell fallback independently.
+const rig=globalThis.Duy24,clock=Q4J.state.clock;
+const actor24={x:0,y:20,ground:true,face:1,attack:0};
+const blits=[];
+ctx.drawImage=(im,...args)=>{if(im.width===464&&im.height===320)blits.push(im)};
+for(let i=0;i<30;i++){
+ Q4J.state.clock=i/24;actor24.x=2*i;
+ const before=JSON.stringify(actor24);
+ actor57(0,actor24,i/24,[55,70],'human-run',72,true,1,true);
+ assert.equal(JSON.stringify(actor24),before);
+}
+assert.equal(blits.length,30,'24 Hz rig must render each sample');
+assert.equal(new Set(blits).size,1,'reuse the actor canvas');
+Q4J.state.clock=clock;globalThis.Duy24=undefined;
+
 for(const [i,a] of atlases57.entries()){
  const o={x:0,y:20,ground:true,face:1,attack:0};
  const frames=new Set();
@@ -44,7 +60,7 @@ for(const [i,a] of atlases57.entries()){
  assert.equal(frames.size,4,'four distinct steps in each cycle');
  a.run.complete=oldReady;
 }
-ctx.drawImage=drawImageBefore;
+ctx.drawImage=drawImageBefore;globalThis.Duy24=rig;
 // 5.7.1 Cosmetic pairs: every source rectangle fits a single atlas, four human run steps,
 // all monster actions, saved selection, and a renderer that never mutates gameplay.
 assert.equal(Q444Skins.current,'original');
@@ -64,7 +80,7 @@ for(const [id,forms] of Object.entries(Q444_SKIN_DATA)){
  const actor={x:0,y:0,face:-1,attack:0,ground:true},before=JSON.stringify(actor);
  Image.prototype.complete=true;
  const sources=[];
- ctx.drawImage=im=>sources.push(im.src);
+ ctx.drawImage=im=>{if(im.src)sources.push(im.src)};
  actor57(0,actor,0,[30,40],'human-idle',75,false,1,true);
  actor57(0,actor,1,[30,40],'duy-idle',84,false,1,true);
  assert.equal(JSON.stringify(actor),before);

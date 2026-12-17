@@ -70,11 +70,11 @@ function perkHint(p,stack){
 }
 
 function cardHTML(p,i){const own=revealed()?p.who:'???',st=K.picks[p.id]||0;
- return '<button class="a5card t-'+p.tier+'" id="a5pick'+i+'" aria-label="Chọn ký ức '+ESC(p.name)+'"><span class="a5key">'+(i+1)+'</span><span class="a5ic">'+p.ic+'</span><b>'+ESC(p.name)+(st?' <small>×'+(st+1)+'</small>':'')+'</b><span class="a5desc">'+ESC(p.desc)+'</span><span class="hint57">'+ESC(perkHint(p,st))+'</span><i class="a5mem">“'+ESC(p.mem)+'”</i><small class="a5who">— ký ức của '+ESC(own)+'</small></button>'}
+ return '<button class="a5card t-'+p.tier+'" id="a5pick'+i+'" aria-label="Chọn ký ức '+ESC(p.name)+' · '+ESC(p.desc)+'" title="'+ESC(p.mem)+'"><span class="a5key">'+(i+1)+'</span><span class="a5ic">'+p.ic+'</span><b>'+ESC(p.name)+(st?' <small>×'+(st+1)+'</small>':'')+'</b><span class="a5desc">'+ESC(p.desc)+'</span><span class="hint57">'+ESC(perkHint(p,st))+'</span><i class="a5mem">“'+ESC(p.mem)+'”</i><small class="a5who">— ký ức của '+ESC(own)+'</small></button>'}
 function offer(after){if(K.pending)return;const list=roll();if(!list.length){if(after)after();return}
  K.pending=true;K.offer=list;K.after=after||null;const el=build();clearKeys();mode='perk';
  const first=!Object.keys(K.picks).length;
- el.innerHTML='<div class="a5perkBox"><div class="a5perkTag">'+(first?'MỞ ĐẦU HỢP ĐỒNG':'ẢI SẠCH · TINH THỂ VỠ RA')+'</div><h2>KÝ ỨC KẾT TINH</h2><p class="a5perkLead">'+(revealed()?'Mỗi viên là một người. Chọn một ký ức để mang theo đến hết đêm nay.':'Bên trong tinh thể có thứ gì đó… ấm. Chọn 1 để mang theo đến hết hợp đồng.')+'</p><div class="a5cards">'+list.map(cardHTML).join('')+'</div>'+(Object.keys(K.picks).length?'<div class="a5have">ĐANG MANG: '+Object.keys(K.picks).map(id=>{const p=PERKS.find(x=>x.id===id);return ESC(p.name)+(K.picks[id]>1?' ×'+K.picks[id]:'')}).join(' · ')+'</div>':'')+'<div class="a5perkHint">Bấm thẻ hoặc phím 1 · 2 · 3</div></div>';
+ el.innerHTML='<div class="a5perkBox"><div class="a5perkTag">'+(first?'MỞ ĐẦU HỢP ĐỒNG':'ẢI SẠCH · TINH THỂ VỠ RA')+'</div><h2>KÝ ỨC KẾT TINH</h2><p class="a5perkLead">'+(revealed()?'Mỗi viên là một người. Chọn một ký ức để mang theo đến hết đêm nay.':'Chọn một hiệu ứng cho hợp đồng này.')+'</p><div class="a5cards">'+list.map(cardHTML).join('')+'</div>'+(Object.keys(K.picks).length?'<div class="a5have">ĐANG MANG: '+Object.keys(K.picks).map(id=>{const p=PERKS.find(x=>x.id===id);return ESC(p.name)+(K.picks[id]>1?' ×'+K.picks[id]:'')}).join(' · ')+'</div>':'')+'<div class="a5perkHint">Bấm thẻ hoặc phím 1 · 2 · 3</div></div>';
  el.classList.remove('hidden');list.forEach((p,i)=>{const b=document.getElementById('a5pick'+i);if(b)b.onclick=()=>choose(i)});
  try{if(globalThis.Q4J&&!Q4J.seen().perk){Q4J.hint('perk')}}catch(e){}
  try{sound(520,.18,'sine',.04);setTimeout(()=>sound(780,.22,'sine',.03),120)}catch(e){}
@@ -88,7 +88,16 @@ document.addEventListener('keydown',e=>{if(mode!=='perk'||!K.pending||e.repeat)r
 // ---------- Mốc mở bảng ----------
 if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
  if(ldContract!==K.contract){K.contract=ldContract;reset();
-  if(ldAccepted&&(LD.completed||0)>=1)setTimeout(()=>{if(mode==='play'&&!K.pending)offer(null)},650)}
+  if(ldAccepted&&!ldContract?.quick60&&(LD.completed||0)>=1){
+   const started=ldContract;
+   function opening(){
+    if(started!==ldContract||!ldAccepted||mode!=='play'||K.pending)return;
+    const entry=globalThis.Q444LivingWorld?.state.scene;
+    if(entry){entry.onEnd=opening;return}
+    offer(null);
+   }
+   setTimeout(opening,650);
+  }}
  if(K.shield)shield=Math.max(shield,4);
 });
 const _adv=q4Advance;

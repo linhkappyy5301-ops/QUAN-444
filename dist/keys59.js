@@ -10,17 +10,44 @@
   ['Giao chiến',['J','Giữ để đánh'],['U · I','Ra chiêu (hoặc R · V)'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
   ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['F','Ưu tiên trò chuyện'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
- help.innerHTML='<header>QUẬN 444　/　XUÂN VỀ</header><h2>Điều khiển</h2><div>'+columns.map(([t,...a])=>'<section><h3>'+t+'</h3>'+a.map(([k,v])=>'<p><kbd>'+k+'</kbd><span>'+v+'</span></p>').join('')+'</section>').join('')+'</div><p>Đánh trúng kẻ địch có dấu đôi trong 2 giây sau khi gọi hỗ trợ để hồi tối đa 10 EN.</p><p>Sân tập　·　C đổi người, 3 / 4 / 5 chọn trực tiếp, B về vị trí, X rời sân.</p><button type="button">Xong　↵</button>';
- doc.body.appendChild(help);help.querySelector('button').onclick=()=>help.close();
+ const phone=[
+  ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
+  ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
+  ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Dùng kỹ năng'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
+  ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Cổng mở','Đi vào để nhận thưởng']]
+ ];
+ let tab=0;
+ help.innerHTML='<div class="h60cover"><img alt="" src="assets/human-idle.png"><h2>Điều khiển</h2></div><nav aria-label="Nhóm điều khiển"></nav><section></section><button type="button" class="close60">Xong</button>';
+ doc.body.appendChild(help);help.querySelector('.close60').onclick=()=>help.close();
+ function page(n){
+  tab=n;
+  const touch=U4.touch,items=touch?phone:columns;
+  help.querySelector('img').src=['assets/human-idle.png','assets/human-run.png','assets/duy-attack.png','assets/motion/linh-idle.webp'][n];
+  help.querySelector('h2').textContent=items[n][0];
+  const nav=help.querySelector('nav');
+  if(!nav.children.length){
+   for(let j=0;j<4;j++){
+    const b=doc.createElement('button');b.type='button';b.onclick=()=>page(j);nav.appendChild(b);
+   }
+  }
+  Array.from(nav.children).forEach((b,j)=>{
+   b.textContent=(touch?['Phố','Đi','Đánh','Việc']:['Menu','Đi','Đánh','Việc'])[j];
+   b.setAttribute('aria-pressed',String(j===n));b.setAttribute('aria-label',items[j][0]);
+  });
+  help.querySelector('section').innerHTML=items[n].slice(1).map(([key,label])=>'<p><kbd>'+key+'</kbd><span>'+label+'</span></p>').join('')+
+   (n===2?'<small>Đánh theo hướng trống để tránh dân thường.</small>':n===3?'<small>Hoàn thành mục tiêu rồi trở về cổng thoát.</small>':'');
+ }
  function open(){
   if(help.open){help.close();return}
+  const ingame=mode==='play'||mode==='pause';
   if(mode==='play')pause();
-  clearKeys();help.showModal();
+  page(ingame?2:0);clearKeys();help.showModal();
  }
+ how=open;
  const exact={
-  start:'1',headquarters:'2',how:'3',prefs57:'4',menuAudio:'m',full57:'f',
+  start:'1',story60:'2',district60:'3',headquarters:'4',how:'5',prefs57:'6',menuAudio:'m',full57:'f',
   pick0:'1',pick1:'2',pick2:'3',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
-  demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
+  ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
   'talk57-0':'d','talk57-1':'k','talk57-2':'l',a5tapes:'b',a5give:'g',
   skinExit444:'Escape',skinApply444:'e',ldAI:'?',pauseAI:'?',pauseGrid:'g',a5retry:'r'
@@ -49,7 +76,7 @@
    else back=db.slice().reverse().find(b=>/^(QUAY|TRỞ|VỀ|ĐỂ SAU|ĐI TIẾP|ĐÓNG|TIẾP TỤC|THÔI|HỦY|DỪNG ĐẤU|RỜI KHỎI|KHÔNG MUA)/i.test(b.textContent.trim()));
    put('Escape',back);
   }
-  const def=get('enterHero')||get('start')||get('demOrder')||get('hqMissions')||get('q4a0')||get('db0')||controls[0];
+  const def=get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('db0')||controls[0];
   const used=new Set(map.values());
   let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   for(const b of controls){
@@ -158,7 +185,8 @@
   if(G.Q444StreetHub?.active)return;
   if(G.Q444LivingWorld?.state.scene){swallow(e);if(["Enter","Escape"," "].includes(k))G.Q444LivingWorld.endScene();return;}
   if(help.open){
-   if(k==='Escape'||k==='Enter'||k==='?'||k==='/'){swallow(e);if(!e.repeat)help.close()}
+   if(k==='Escape'||k==='?'||k==='/'){swallow(e);if(!e.repeat)help.close()}
+   else if(['ArrowRight','ArrowLeft'].includes(k)){swallow(e);page((tab+(k==='ArrowRight'?1:3))%4)}
    else e.stopImmediatePropagation();
    return;
   }

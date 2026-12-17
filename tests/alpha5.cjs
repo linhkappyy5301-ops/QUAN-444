@@ -15,7 +15,7 @@ const body=mk('body');const docListeners={};
 const document={getElementById:el,querySelector:()=>mk(),querySelectorAll:()=>[],addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)},createElement:()=>mk(),body,documentElement:mk('html'),hidden:false};
 const c=vm.createContext({console,document,window:{addEventListener:noop,speechSynthesis:null},navigator:{},localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},Image:class{},requestAnimationFrame:()=>1,cancelAnimationFrame:noop,performance,confirm:()=>true,Math,Date,JSON,setTimeout:()=>0,clearTimeout:noop,setInterval:()=>0,clearInterval:noop,assert,structuredClone});
 c.globalThis=c;c.window=c;c.window.addEventListener=noop;
-const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59','duy-human24','duy-run24','dung24','linh24','duy24','living-world','street-hub'];
+const ORDER=['living','game','contracts25','district25','stages444','ui444','q444-rules','q444-next','q444-frontier','hopdong444','music444','nhac444','bai444','juice444','kyuc444','story444','alpha53','saigon444-data','saigon444','khoi444','dem444-data','dem444','skins444-data','skins444','pho444','interface57','foley59','creatures59','vfx59','reel59','verbs59','tap59','keys59','duy-human24','duy-run24','dung24','linh24','duy24','living-world','street-hub','poses60','impact60','quick60','pixel60'];
 const html=fs.readFileSync('dist/index.html','utf8');const inPage=[...html.matchAll(/<script src="([^"]+)\.js"><\/script>/g)].map(m=>m[1]);
 assert.deepStrictEqual(inPage,ORDER,'index.html script order changed: '+inPage.join(','));
 for(const p of ORDER)vm.runInContext(fs.readFileSync('dist/'+p+'.js','utf8'),c,{filename:p+'.js'});
@@ -32,9 +32,9 @@ function runContract(c,opt={}){ldContract=c;ldAccepted=false;ldRewarded=false;ch
  return c}
 function board(){ldBoard(true);if(Q4S.ui.playing()!=null)watchTape(boardPick);return ldOffers}
 let boardPick=null;
-// ---------- 0. người chơi mới: băng 0 khi bấm BẮT ĐẦU, hợp đồng đêm đầu tiên ----------
+// ---------- 0. người chơi mới: vào chọn đội trực tiếp, hợp đồng đêm đầu tiên ----------
 assert.equal(LD.completed,0);assert.equal(S().base,0);assert.equal(Q4S.due(),-1);
-selectHero();assert.equal(mode,'tape','tape 0 should play before hero select');assert.equal(Q4S.ui.playing(),0);watchTape();assert.equal(mode,'select');assert(S().seen.includes(0));
+selectHero();assert.equal(mode,'select');assert.equal(Q4S.ui.playing(),null);assert(!S().seen.includes(0));
 let offers=board();assert.equal(offers[0].a5,'tut','tutorial first');assert(offers[0].c+offers[0].s+offers[0].k<8,'tutorial = 1 room');
 runContract(offers[0]);assert.equal(Q4.plan.length,1);assert(S().flags.tut);assert(S().lost>=2,'crystals counted as lost names');
 assert.equal(Q4S.due(),1,'tape 1 due after first night');
@@ -107,9 +107,11 @@ if(!q4Final())assert.equal(u4NavTarget().label,'Cửa ải');else assert.equal(u
 // ---------- save giữ cấu trúc, đọc lại được ----------
 const saveKeys=Object.keys(JSON.parse(localStorage.getItem('qt444-living-v1'))).sort();assert.deepStrictEqual(saveKeys,Object.keys(LD_DEFAULT()).sort(),'save schema unchanged');
 const back=ldRead(JSON.parse(localStorage.getItem('qt444-living-v1')));assert.equal(back.completed,LD.completed);
-const st=JSON.parse(localStorage.getItem('qt444-story-v1'));assert(st.seen.length===8&&st.endings.length===2);
+const st=JSON.parse(localStorage.getItem('qt444-story-v1'));assert.equal(st.seen.slice().sort().join(','),'1,2,3,4,5,6,7');assert.equal(st.endings.length,2);
+Q4S.play(0,null,{replay:true});assert.equal(Q4S.ui.playing(),0);watchTape();
+assert.equal(JSON.stringify(st),localStorage.getItem('qt444-story-v1'),'optional prologue replay leaves the story intact');
 draw(5);
-console.log('PASS alpha5: tutorial, 8 tapes + choices, population, return memories, both endings, perks, grade, death/retry, crowd separation, target focus, locked-gate guidance, stable ending eligibility, save schema');
+console.log('PASS alpha5: tutorial, 7 pixel scenes + choices, population, return memories, both endings, perks, grade, death/retry, crowd separation, target focus, locked-gate guidance, stable ending eligibility, save schema');
 })()`,c);
 // ---------- save cũ / save hỏng không làm sập ----------
 for(const raw of ['{"seen":"x","flags":5,"lost":-3,"base":"a"}','not json','{"seen":[0,1,99,1.5],"path":"evil","endings":["den","x"],"lost":12.7}']){

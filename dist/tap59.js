@@ -87,6 +87,7 @@
   if(over<=0){combatHits=4;charge=100}
  }
  function clearEffects(){
+  G.Q444LivingWorld?.cancelAttack();
   q.ally=q.rush=null;q.cool=[0,0];projectiles=[];particles=[];slash=[];summons=[];
   if(frontier){frontier.snare=0;frontier.fields=[]}
   over=shield=flash=shake=dashCD=atkCD=scanCD=0;

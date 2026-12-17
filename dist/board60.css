@@ -1,0 +1,128 @@
+/* Sổ lệnh • Rank colours match the pins in street-hub.js. */
+#dialog :is(.mission60,.scene60,.hdFilters button).rankF{--grade60:#aab4b5}
+#dialog :is(.mission60,.scene60,.hdFilters button).rankE{--grade60:#83c99a}
+#dialog :is(.mission60,.scene60,.hdFilters button).rankD{--grade60:#78c7ef}
+#dialog :is(.mission60,.scene60,.hdFilters button).rankC{--grade60:#c4a1ef}
+#dialog :is(.mission60,.scene60,.hdFilters button).rankB{--grade60:#f1ca69}
+#dialog :is(.mission60,.scene60,.hdFilters button).rankA{--grade60:#ff965e}
+#dialog :is(.mission60,.scene60,.hdFilters button).rankS{--grade60:#ff596c}
+#app #overlay #dialog.ldBoard .hdFilters button:not(.selected):enabled{
+ color:var(--grade60,var(--hp-ivory))!important;
+}
+#app #overlay #dialog.ldBoard .hdFilters button:disabled{opacity:.6!important}
+#app #overlay #dialog.ldBoard .cap60{
+ color:#dbc6ac;font:600 calc(16px * var(--size))/1.25 var(--face);margin-bottom:8px;text-align:left
+}
+#dialog .cap60 b{color:var(--hp-lit)}
+#app #overlay #dialog.ldBoard .ldContractGrid button.mission60{
+ display:flex!important;align-items:stretch!important;justify-content:start!important;
+ text-align:left!important;text-transform:none!important;letter-spacing:0!important;gap:0!important;
+ min-width:0;width:100%!important;white-space:normal!important;border-color:#714c39!important;
+}
+#app #overlay #dialog.ldBoard .ldContractGrid button.mission60:is(:hover,:focus-visible){
+ border-color:var(--grade60)!important;box-shadow:0 0 0 1px var(--grade60)!important
+}
+#app #overlay #dialog .mission60 .shot60,#app #overlay #dialog.ldModal .briefHero.scene60{
+ display:flex!important;align-items:flex-end!important;gap:10px;box-sizing:border-box;
+ padding:12px;background:linear-gradient(0deg,#0a0b0cfa,transparent 74%),
+ var(--photo) center 46%/cover no-repeat!important;border-bottom:2px solid var(--grade60)!important
+}
+#dialog .mission60 .shot60{min-height:clamp(112px,18dvh,183px)}
+#dialog .mission60 .place60{font:700 calc(15px * var(--size))/1.2 var(--face);color:#fff0d8;text-shadow:0 2px 2px #000;letter-spacing:.055em}
+#app #overlay #dialog :is(.scene60,.mission60) .badge60{
+ background:var(--grade60,#b7ece2);color:#0b1417!important;display:grid;place-items:center;
+ width:40px;height:44px;flex-shrink:0;box-shadow:inset 0 0 0 3px #0002;clip-path:polygon(50% 0,100% 11%,94% 77%,50% 100%,6% 77%,0 11%);
+ font:400 25px/1 var(--hp-label)!important;text-shadow:none!important
+}
+#dialog .mission60 .info60{display:flex;flex:1;flex-direction:column;gap:6px;min-width:0;padding:12px 15px}
+#dialog .mission60 .by60{color:var(--hp-copper);font:600 calc(16px * var(--size))/1.18 var(--face)}
+#dialog .mission60 .name60{color:var(--hp-ivory);font:400 calc(20px * var(--size))/1.3 var(--hp-label);overflow-wrap:anywhere}
+#app #overlay #dialog.ldBoard .mission60 .ldRewards{
+ padding:8px 0 0!important;margin-top:2px!important;align-items:center;justify-content:space-between;
+}
+#app #overlay #dialog.ldBoard .mission60 .ldRewards>span{font:700 calc(16px * var(--size))/1.2 var(--face)!important;letter-spacing:0!important}
+#dialog .open60 i{font-style:normal;font-size:1.3em;vertical-align:-.05em}
+#dialog .tasks60{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;margin-top:auto}
+#dialog .task60{display:inline-flex;align-items:center;gap:5px;color:#f6ead9;font:600 calc(17px * var(--size))/1.2 var(--face)}
+#app #overlay #dialog .task60 svg{width:20px!important;height:20px!important}
+#dialog .sr60{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#app #overlay #dialog.ldBoard .ldContractGrid .mission60 :is(.a5ribbon,.b4ribbon){
+ position:absolute!important;inset:0 auto auto 0!important;width:auto!important;max-width:100%!important;
+ text-align:left!important;padding:5px 10px!important;transform:none!important;margin:0!important;
+ font:700 calc(13px * var(--size))/1.2 var(--face)!important;letter-spacing:.05em!important
+}
+#app #overlay #dialog.ldBoard button#demOrder.secondary{margin:10px 0 0!important;min-height:48px!important}
+#app #overlay #dialog.ldBoard .hdNote.ldSquad{
+ display:flex!important;float:none!important;max-width:none!important;gap:5px 14px!important;
+ padding:5px 0!important;margin:6px 0 0!important
+}
+#app #overlay #dialog.ldBoard .ldActions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+#app #overlay #dialog.ldBoard .ldActions button{min-width:0!important;padding:7px!important;min-height:44px!important;white-space:normal!important}
+#app #overlay #dialog.ldBoard .ldActions #streetHubBtn{
+ background:var(--hp-glass);color:var(--hp-lit);border:1px solid #599a89;box-shadow:var(--hp-well);font:700 calc(16px * var(--size))/1.2 var(--face)
+}
+#dialog.ldBoard #streetHubBtn span{display:none}
+#app #overlay #dialog.ldBoard .team60 .ldProfile{
+ position:static!important;width:100%!important;max-width:100%!important
+}
+#app #overlay #dialog.ldBoard .team60 summary,#app #overlay #dialog.ldModal .file60 summary{
+ cursor:pointer;min-height:42px;padding:11px 0;color:var(--hp-lit);font:600 calc(16px * var(--size))/1.2 var(--face)
+}
+#dialog .team60,#dialog .file60{text-align:left}
+#app #overlay #dialog.ldModal .briefHero.scene60{
+ min-height:clamp(87px,14dvh,147px);padding:12px!important;margin:4px 0!important;
+ justify-content:flex-start;flex-wrap:nowrap;text-align:left
+}
+#app #overlay #dialog.ldModal .scene60>div{min-width:0;display:grid;gap:3px;text-shadow:0 2px 3px black}
+#app #overlay #dialog.ldModal .briefHero.scene60 b{color:var(--grade60)!important;font-size:calc(18px * var(--size))!important}
+#app #overlay #dialog.ldModal .briefHero.scene60 small{color:#fff7ec!important}
+#app #overlay #dialog.ldModal .goals60{
+ background:var(--hp-glass);box-shadow:var(--hp-well);padding:12px;margin:6px 0;border:1px solid #5d4d3e
+}
+#dialog .goals60 .tasks60{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+#dialog .goals60 .task60 b{margin-left:auto;color:var(--hp-lit)}
+#dialog .goals60 .payout60{border-top:1px solid #bca78b52;padding-top:8px;margin-top:10px;color:#f6ead9;
+ display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;justify-content:space-between;font:600 calc(17px * var(--size))/1.2 var(--face)}
+#dialog .payout60 b{color:#ffd48e}
+#dialog .radio60{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 calc(16px * var(--size))/1.3 var(--face);color:var(--hp-lit)}
+#dialog .radio60 span+span{color:#ffb499}
+#dialog .file60 p{margin:3px 0 7px}
+#app #overlay #dialog.ldModal:has(>.scene60)>button#db0{background:var(--hp-red)!important;color:#fff2d0!important;border-color:#e56443!important}
+#app #overlay #dialog.ldModal:has(>.scene60)>button#db1{color:#dbc6ae!important}
+@media(min-width:791px){
+ #app #overlay #dialog.ldBoard .cap60{float:right;margin:9px 0 5px 12px}
+ #app #overlay #dialog.ldBoard .ldContractGrid{clear:both}
+}
+@media(max-width:790px){
+ #app #overlay #dialog.ldBoard .cap60{margin:3px 0 6px;font-size:calc(15px * var(--size))}
+ #app #overlay #dialog.ldBoard .ldContractGrid{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+ #app #overlay #dialog.ldBoard .ldContractGrid button.mission60{
+  display:grid!important;grid-template-columns:clamp(76px,24vw,150px) minmax(0,1fr)!important
+ }
+ #app #overlay #dialog .mission60 .shot60{
+  min-height:90px;flex-direction:column;justify-content:center;align-items:center!important;
+  gap:6px;padding:7px 4px;text-align:center;border-bottom:none!important;border-right:2px solid var(--grade60)
+ }
+ #app #overlay #dialog .mission60 .badge60{width:32px;height:35px;font-size:21px!important}
+ #dialog .mission60 .place60{font-size:calc(13px * var(--size));letter-spacing:0}
+ #dialog .mission60 .info60{gap:3px;padding:7px 10px}
+ #dialog .mission60 .by60{font-size:calc(14px * var(--size))}
+ #dialog .mission60 .name60{font-size:calc(clamp(16px,4.35vw,19px) * var(--size))}
+ #dialog .mission60 .tasks60{gap:5px 12px}
+ #app #overlay #dialog .mission60 .task60 svg{width:17px!important;height:17px!important}
+ #dialog .mission60 .task60{font-size:15px;gap:2px}
+ #app #overlay #dialog.ldBoard .mission60 .ldRewards{padding-top:3px!important;gap:4px!important}
+ #app #overlay #dialog.ldBoard .mission60 .ldRewards>span{font-size:calc(14px * var(--size))!important}
+ #app #overlay #dialog.ldBoard .ldContractGrid .mission60 :is(.a5ribbon,.b4ribbon){
+  position:static!important;grid-column:1/-1;padding:3px 9px!important
+ }
+ #app #overlay #dialog.ldBoard .ldActions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #dialog.ldBoard .ldActions #streetHubBtn{grid-column:1/-1}
+ #dialog .goals60 .tasks60{gap:8px 13px}
+ #dialog .goals60 .task60{font-size:calc(15px * var(--size))}
+ #app #overlay #dialog.ldModal .goals60{padding:10px}
+}
+@media(max-width:360px){
+ #dialog .goals60 .tasks60{grid-template-columns:1fr}
+ #dialog .mission60 .tasks60{gap:3px 8px}
+}

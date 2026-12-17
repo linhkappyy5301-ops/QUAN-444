@@ -117,6 +117,55 @@ function q4Flood(){let G=20,seen=new Set(),q=[[Math.round(START.x/G)*G,Math.roun
 function q4Reach(pts){let cells=q4Flood();Q4.cells=cells;return pts.every(([x,y])=>cells.some(([a,b])=>Math.abs(a-x)<=21&&Math.abs(b-y)<=21))}
 function q4Spot(minP=0,avoid=[]){let cells=Q4.cells||q4Flood();for(let j=0;j<200;j++){let c=q4Pick(cells),x=c[0]+(q4R()-.5)*14,y=c[1]+(q4R()-.5)*14;if(!clearAt(x,y,20))continue;if(Math.hypot(x-START.x,y-START.y)<minP)continue;if(player&&Math.hypot(x-player.x,y-player.y)<minP*.8)continue;if(avoid.some(o=>Math.hypot(o.x-x,o.y-y)<70))continue;return {x,y}}let c=q4Pick(cells);return {x:c[0],y:c[1]}}
 
+// ---------- Áp lực giao chiến theo hạng hợp đồng ----------
+// Keep the contract's base difficulty, elite modifier and progression scaling.
+// These percentages only affect active combat, never payouts or the practice room.
+const Q4_CHALLENGE=LD_RANKS.map((rank,i)=>({
+ hp:12+4*i,damage:10+2*i,recovery:6+3*i,overlap:i>=5?2:i>=3?1:0
+}));
+function q4Challenge(){
+ if(!ldAccepted||!ldContract||Q4.spec?.practice)return null;
+ return Q4_CHALLENGE[ldContract.ri]||Q4_CHALLENGE[LD_RANKS.indexOf(ldContract.rank)];
+}
+function q4Reinforce(e,challenge){
+ if(!challenge)return e;
+ // Apply once, after song bosses and Nhiễu sóng guardians set their own HP.
+ const bonus=e===boss||e.dem!=null?challenge.hp/2:challenge.hp;
+ e.max=e.hp=Math.round(e.max*(100+bonus)/100);
+ return e;
+}
+const q4BaseHurt=hurt;
+hurt=function(n){
+ const c=q4Challenge();
+ return q4BaseHurt(c?n*(100+c.damage)/100:n);
+};
+function q4Recovery(dt,c){
+ // Only accelerate idle cooldowns. Keep all telegraphs, spawn grace, stun,
+ // projectile speeds and vulnerable post-strike animations at their full length.
+ const extra=dt*c.recovery/100;
+ for(const e of enemies){
+  if(e.dead||e.stun>0||e.frozen>0||e.lwSpawn>0||e.qWarn)continue;
+  if(e.qAI){
+   if(e.qState==='idle'&&e.qNext>areaTime)e.qNext-=extra;
+   continue;
+  }
+  if(e.ai&&e.st!=='move'&&e.st!=='track')continue;
+  if(e.atk>0)e.atk=Math.max(0,e.atk-extra);
+  if(e.cool>0)e.cool=Math.max(0,e.cool-extra);
+  if(e.qSpecialAt>areaTime)e.qSpecialAt-=extra;
+ }
+ if(!boss?.awake||boss.dead||boss.stun>0||boss.frozen>0)return;
+ if(boss.action==='idle')boss.timer-=extra;
+ else if(boss.action==='song'&&boss.st==='idle'&&boss.i>=0)boss.t-=extra;
+}
+function q4NextWave(c){
+ // No extra enemies or objective changes. Scripted guardians and boss
+ // reinforcements always keep the original full-clear trigger.
+ if(enemies.every(e=>e.dead))return true;
+ if(!c?.overlap||Q4.spec.boss||Q4.spec.dem||!enemies.some(e=>e.dead))return false;
+ return enemies.reduce((count,e)=>count+(!e.dead?1:0),0)<=c.overlap;
+}
+
 // ---------- Vào ải ----------
 function q4Enemy(type,x,y,k){let E=Q4_EN[type]||Q4_EN.crawler,hp=Math.round(E.hp*ldDifficulty()*(typeof q4Scale==='function'?q4Scale():1)),base=E.q?E.base:type;
  let e={x,y,baseX:x,baseY:y,type:base,hp,max:hp,hit:0,stun:0,marked:0,frozen:0,dead:false,atk:0,dir:1,phase:k,ai:!!E.ai,st:'move',t:0,cool:1+q4R()*1.6,z:type==='bat'?46:0,ang:q4R()*6.28,spin:q4R()<.5?-1:1};
@@ -141,6 +190,7 @@ function q4Enter(i){
  if(ldRival&&ldRival.state!=='departed'){let p=freeNear(START.x+70,START.y+40);ldRival.x=p.x;ldRival.y=p.y}
  ldPlaceLocations();Q4.fade=1;q4Banner();
  for(const f of Q4.onEnter)try{f(s,i)}catch(e){}
+ if(boss)q4Reinforce(boss,q4Challenge());
 }
 function q4Final(){return !Q4.plan||Q4.idx>=Q4.plan.length-1}
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
@@ -169,10 +219,13 @@ collect=function(){if(!q4Final()&&mode==='play'&&q4StageClear()&&dist(player,EXI
  else if(nearExit&&!closestSample&&!ldReady()&&!ldNearby())$('prompt').textContent='CỔNG KHÓA · '+q4Need();
 };
 const q4OldUpdate=update;
-update=function(dt){q4OldUpdate(dt);if(mode!=='play'||!Q4.spec)return;
+update=function(dt){
+ const challenge=q4Challenge();
+ if(challenge&&mode==='play')q4Recovery(dt,challenge);
+ q4OldUpdate(dt);if(mode!=='play'||!Q4.spec)return;
  Q4.fade=Math.max(0,Q4.fade-dt*1.5);
- for(let s of Q4.spawns)s.t-=dt;let ready=Q4.spawns.filter(s=>s.t<=0);if(ready.length){Q4.spawns=Q4.spawns.filter(s=>s.t>0);for(let s of ready){enemies.push(q4Enemy(s.type,s.x,s.y,s.k));burst(s.x,s.y,'#ff5a6e',16)}}
- if(!Q4.spawns.length&&Q4.waves.length&&enemies.every(e=>e.dead)&&(!Q4.spec.boss||boss?.awake)){q4QueueWave(Q4.waves.shift());toast(Q4.spec.boss?'MỒM CỐNG GỌI ĐÀN':'ĐỢT 2 · DỊ THỂ TRÀN VÀO')}
+ for(let s of Q4.spawns)s.t-=dt;let ready=Q4.spawns.filter(s=>s.t<=0);if(ready.length){Q4.spawns=Q4.spawns.filter(s=>s.t>0);for(let s of ready){enemies.push(q4Reinforce(q4Enemy(s.type,s.x,s.y,s.k),challenge));burst(s.x,s.y,'#ff5a6e',16)}}
+ if(!Q4.spawns.length&&Q4.waves.length&&q4NextWave(challenge)&&(!Q4.spec.boss||boss?.awake)){q4QueueWave(Q4.waves.shift());toast(Q4.spec.boss?'MỒM CỐNG GỌI ĐÀN':'ĐỢT 2 · DỊ THỂ TRÀN VÀO')}
  let clear=q4StageClear();if(clear&&!Q4.clear){Q4.clear=true;if(!q4Final()){toast(Q4.spec.down?'ẢI SẠCH · NẮP CỐNG ĐÃ MỞ':'ẢI SẠCH · CỬA ẢI ĐÃ MỞ');sound(660,.3,'triangle',.05)}else if(ldReady())toast('ẢI CUỐI SẠCH · VỀ CỔNG THOÁT')}
  {let R=Q4.R,mx=Math.min(230,(R.x1-R.x0)/2),my=Math.min(130,(R.y1-R.y0)/2);ixCam=clamp(ixCam,R.x0+mx,R.x1-mx);iyCam=clamp(iyCam,R.y0+my,R.y1-my)}for(let s of Q4.smoke)s.t+=dt;Q4.smoke=Q4.smoke.filter(s=>s.t<s.max);
 };
@@ -189,7 +242,13 @@ function q4Prism(cx,cy,r,z,h,col,top,n=8,edge='#0c0f14'){let pts=[];for(let i=0;
 function q4Line(a,b,col,w=1){let p=pr(...a),q=pr(...b);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
 function q4Wire(a,b,col,sag=14){let p=pr(...a),q=pr(...b);ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.quadraticCurveTo((p[0]+q[0])/2,(p[1]+q[1])/2+sag,q[0],q[1]);ctx.stroke()}
 function q4Stool(x,y,col='#c8323a'){box3(x,y,0,12,12,15,col,q4Shade(col,-.35),q4Shade(col,.3))}
+const bikes60=new Image();bikes60.src='assets/saigon444/props/xe-may.webp';
 function q4Bike(x,y,col,t,z=0){
+ if(bikes60.complete&&bikes60.naturalWidth){
+  if(!z)shadow3(x+33,y+5,26);
+  const [cx,cy]=pr(x+33,y+8,z),w=64*IZOOM,h=w*bikes60.naturalHeight/bikes60.naturalWidth;
+  ctx.drawImage(bikes60,cx-w*.5,cy-h+3,w,h);return
+ }
  if(!z)shadow3(x+33,y+5,29);
  for(const dx of [10,56]){
   const q=pr(x+dx,y+5,z+11);
@@ -293,9 +352,12 @@ const Q4_DRAW={
   box3(x+6,y+4,30,w-30,d-8,16,'rgba(190,240,220,.25)','rgba(190,240,220,.18)','rgba(220,255,240,.3)');box3(x+w-24,y+6,30,16,16,12,'#8a8e92','#5a5e62','#b4b8bc');
   for(let k=0;k<6;k++)box3(x+10+k*5,y+8,30,3,d-14,2,k%2?'#8ab84a':'#a07a3a','#5a6a2a','#b8d870');for(let k=0;k<5;k++)q4Line([x+w+4,y+4+k*4,0],[x+w-2,y+4+k*4,58],k%2?'#7aa83a':'#9a7a34',2.5)},
  barrel(b,t){q4Prism(b.x+b.w/2,b.y+b.d/2,12,0,26,b.seed%2?'#8a4a2a':'#3a5a7a',b.seed%2?'#6a3820':'#2a4058',8);for(let z of [8,18])q4Prism(b.x+b.w/2,b.y+b.d/2,12.5,z,1.5,'#2a2a2a',null,8,null)},
- crates(b,t){let {x,y,w,d}=b;box3(x,y,0,w,d,15,'#d8d4c8','#a8a49a','#ecebe4');box3(x+4,y+4,15,w-10,d-8,13,'#e0dcd0','#b0aca2','#f4f2ea');box3(x+w-16,y+d-14,0,14,12,10,'#c9a12a','#8a6e1a','#e0bc40')},
+ crates(b,t){streetKit60.crate(b,t)},
  bike(b,t){q4Bike(b.x+b.w/2-33,b.y+4,['#7a7d82','#a5312c','#c9a12a'][b.seed%3],t);let q=pr(b.x+20,b.y+8,4);ctx.fillStyle='#05060755';ctx.fillRect(q[0]-12,q[1],24,4)},
- barrier(b,t){let {x,y,w,d,h}=b;box3(x,y,0,w,d,h,'#9a948a','#6a655d','#b2ada2');for(let a=0;a<w;a+=16)front(x+a,y+d+.3,h-9,8,6,a%32?'#d23a2a':'#e8e0d0')},
+ barrier(b,t){let {x,y,w,d,h}=b;box3(x,y,0,w,d,h,'#665752','#382c2f','#908174');
+  front(x,y+d+.3,1,w,5,'#352f30');front(x,y+d+.4,h-11,w,8,'#312c30');
+  for(let a=0;a<w-6;a+=12)front(x+a,y+d+.5,h-10,6,6,a%24?'#b4472e':'#dac7a2');
+  for(const dx of [3,w-6]){front(x+dx,y+d+.6,0,3,h,'#4a3732');front(x+dx,y+d+.7,h-5,2,2,'#c99264')}},
  trash(b,t){for(let k=0;k<3;k++){let q=pr(b.x+8+k*7,b.y+8+(k%2)*8,8);ctx.fillStyle=['#1d2a22','#222a30','#2a2220'][k];ctx.beginPath();ctx.ellipse(q[0],q[1],11,9,0,0,7);ctx.fill();ctx.fillStyle='#3a4a40';ctx.fillRect(q[0]-2,q[1]-9,4,3)}},
  pipe(b,t){let {x,y,w,d}=b;box3(x,y,0,w,d,d,'#6a6e6a','#4a4e4a','#8a8e88');side(x-.5,y+3,3,d-6,d-6,'#1a1c1a');ground(x-8,y+d,18,10,'#3a7a6a44')},
  drum(b,t){q4Prism(b.x+b.w/2,b.y+b.d/2,12,0,24,'#c9a12a','#8a6e1a',8);label(b.x+b.w/2,b.y+b.d,13,'☣','#1a1a1a',10)},

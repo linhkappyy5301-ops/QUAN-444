@@ -64,7 +64,7 @@ function u4NavTarget(){
 // ---------- skill info (live numbers) ----------
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
  let he=(ch.role.split('·')[1]||'').trim();
- if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=c.cd/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
+ if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
   let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh quét':'Tên tinh thể',eff=active===0?'Đánh mọi dị thể trong tầm '+(evo?110:86)+' quanh hướng nhắm.':active===1?'Đạn ảnh đánh dấu dị thể 3 s (+25% sát thương nhận vào).':'Tên tinh thể tầm xa.'+(evo?' Tiến hóa: 3 tên, kết tinh địch 2,1 s.':' Tiến hóa: 3 tên + kết tinh.');
   return {name,he,rows:['Sát thương '+dmg+(buffs.length?' (Flash ×'+buffs.length+')':'')+(evo?' · TIẾN HÓA ×1.8':''),'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm '+(active===0?(evo?110:86):500),eff]}}
  if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Bất tử 0,26 s khi lướt','Lướt theo hướng đang đi']};
@@ -307,7 +307,9 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
  u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
  u4RenderQuest(false)}
-function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
+function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');const gem=u4$('u4quest').querySelector('.u4gem'),rank=ldContract?.rank||'◆';
+ if(gem&&gem.textContent!==rank){gem.textContent=rank;gem.style.color=({F:'#cfdddc',E:'#8fd899',D:'#78c7ef',C:'#d0a9fc',B:'#f1ca69',A:'#ff965e',S:'#ff635b'})[rank]||''}
+ u4$('u4goal').textContent=g+(U4.pin!==null?' ⌖':'');
  if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}else{u4$('u4arrow').style.transform='';u4$('u4dist').textContent='—'}
  if(!U4.expanded&&!full)return;let objs=u4Objectives();
  // Keep the actual pin button mounted across pointerdown/up and while it has focus.
