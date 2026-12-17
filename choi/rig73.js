@@ -31,13 +31,25 @@
     body:[102,127,160,123,190,139,182,167,161,186,179,209,207,210,235,264,175,283,87,263,84,215],
     pack:[0,113,131,113,127,145,103,177,99,222,73,282,0,278],
     gun:[100,167,119,145,140,141,171,166,195,171,213,158,230,130,250,118,250,76,339,76,339,198,277,195,249,231,221,214,217,198,165,215,127,199]}},
-  {key:'dung-evo',belt:[183,291],neck:[179,165],arm:[155,212],ink:'#171521',fabric:'#302c37',
-   legs:[[144,295,115,342,93,379,51,166],[211,295,219,342,230,379,165,292]],hem:295,
+  // The powered-up photographer shares Dũng's proportions. The viewfinder
+  // rides on the glasses and the camera pivots at the rolled sleeve.
+  {key:'dung-evo',belt:[163,264],neck:[176,131],arm:[135,169],ink:'#321e25',fabric:'#493342',
+   legs:[[127,266,82,316,43,371,0,155],[192,268,225,312,219,370,156,285]],hem:257,
    cuts:{
-    hat:[42,0,286,0,286,106,252,111,224,122,232,152,241,174,222,190,150,173,95,162,65,122],
-    body:[89,160,169,157,214,182,207,222,245,242,279,317,253,339,207,315,181,304,140,339,73,328,49,342,14,321,72,272],
-    pack:[0,48,63,42,89,98,99,176,76,229,70,279,20,313,0,298],
-    gun:[153,245,173,208,201,191,231,185,254,161,226,154,229,111,255,112,278,138,285,74,398,74,398,222,337,229,288,270,243,262,222,245,170,254]}},
+    hat:[66,0,280,0,278,72,253,80,253,115,232,117,218,145,183,144,132,130,70,118],
+    lens:[224,91,246,90,248,109,227,110,224,108],
+    cap:[75,0,268,0,269,61,262,70,253,77,239,82,245,65,234,52,210,52,172,63,134,79,109,95,104,115,76,116],
+    earpad:[113,99,119,90,129,87,138,90,143,99,138,112,128,119,116,113],
+    knee:[211,302,217,295,239,295,249,301,250,318,244,326,216,326,211,322],
+    glass:[296,154,300,141,305,134,318,128,328,132,335,145,335,168,327,179,317,185,306,181,299,172],
+    // Uncut toes and buckles survive extreme angles at the top of a jump.
+    sole0:[13,355,68,355,66,367,82,374,82,401,7,401,7,373],
+    sole1:[190,356,248,355,258,365,283,370,283,401,186,401],
+    lower0:[45,309,84,319,98,327,79,346,62,371,17,368],
+    lower1:[189,317,241,300,251,331,247,362,233,375,194,373,182,332],
+    body:[92,142,138,128,180,139,206,152,209,165,183,177,117,186,117,197,159,213,180,216,201,208,206,225,220,233,227,255,202,263,190,268,165,268,155,279,88,255,88,210],
+    pack:[0,117,115,117,123,137,114,150,108,181,92,210,88,258,73,273,0,278],
+    gun:[109,173,117,157,130,149,142,151,164,172,184,178,206,169,218,155,221,129,252,112,253,75,338,75,338,193,281,192,257,207,243,224,225,228,202,216,201,204,179,214,166,215,129,199,113,188]}},
   {key:'linh-new',belt:[141,244],neck:[151,145],arm:[177,183],ink:'#281e2b',fabric:'#453548',
    legs:[[120,249,82,316,52,373,0,139],[163,249,189,316,205,373,137,272]],hem:235,
    cuts:{
@@ -87,13 +99,13 @@
     [[55,253,100,253,99,299,84,346,25,346,25,288,54,279],[98,253,147,253,150,284,160,310,156,345,98,345]],
     [[91,254,121,254,122,340,58,340,58,303,91,296],[119,252,166,252,179,299,178,340,120,340]],
     [[91,264,158,265,157,294,102,352,28,339,48,305],[156,262,229,262,253,285,255,341,186,341,190,310,155,296]],
-    [[89,311,167,302,170,345,127,367,70,364],[171,295,245,288,256,351,196,362,170,340]],
+    [[86,258,154,272,153,293,101,335,72,338,54,324,60,289],[153,265,216,260,247,280,248,316,243,325,225,328,187,312,151,294]],
     [[83,251,140,244,139,283,93,344,49,337],[141,246,171,242,203,268,218,339,171,342,136,283]],
     [[198,287,244,287,222,308,174,353,143,339],[265,270,306,270,327,329,301,343,274,297]]
    ][data.indexOf(r)][j];
    p['upper'+j]=cut(im,folded);
-   p['lower'+j]=cut(im,[Math.max(l,x-45),y-15,Math.min(h,x+(r===data[4]&&j?26:43)),y-15,Math.min(h,u+21),v+3,Math.max(l,u-21),v+3]);
-   p['sole'+j]=cut(im,[Math.max(l,u-32),v-17,Math.min(h,u+27),v-17,Math.min(h,u+59),401,Math.max(l,u-39),401]);
+   p['lower'+j]??=cut(im,[Math.max(l,x-45),y-15,Math.min(h,x+(r===data[4]&&j?26:43)),y-15,Math.min(h,u+21),v+3,Math.max(l,u-21),v+3]);
+   p['sole'+j]??=cut(im,[Math.max(l,u-32),v-17,Math.min(h,u+27),v-17,Math.min(h,u+59),401,Math.max(l,u-39),401]);
   }
   if(r===data[1]&&assets['duy-attack']?.naturalWidth){
    p.claw=cut(assets['duy-attack'],[295,353,318,334,362,335,419,348,425,400,296,400]);
@@ -111,19 +123,26 @@
  }
  function leg(c,r,p,j,f,m,shadow){
   const [hx,hy,kx,ky,ax,ay]=r.legs[j];
-  const [x,y,u,v,X,Y,tilt]=f;
+  let [x,y,u,v,X,Y,tilt]=f;
+  // Keep the short shin from telescoping through the brass knee brace.
+  if(p.knee){
+   const length=Math.hypot(u-x,v-y);
+   const ratio=Math.min(1,76/Math.max(1,length));
+   u=x+(u-x)*ratio;v=y+(v-y)*ratio;
+  }
   // Underpaint trouser folds and the ankle cuff behind the overlapping cuts.
   const w=m.i===2&&m.evo?24:m.i===0?39:35;
   line(c,x,y,u,v,w,r.ink);line(c,u,v,X,Y,w*.78,r.ink);
   link(c,p['upper'+j],hx,hy,kx,ky,x,y,u,v);
   link(c,p['lower'+j],kx,ky,ax,ay,u,v,X,Y);
+  if(p.knee)paint(c,p.knee,230,311,Math.atan2(X-u,Y-v)*-.28,u+5,v,1,1);
   paint(c,p['sole'+j],ax,ay,tilt,X,Y,1-.09*Math.abs(m.dy));
  }
  // Measured heel extents, toe extents and tread depths at the ankle pivot.
  // The oblique ground is evaluated at the active support point as the boot rolls.
  const treads=[
   [[31,31,27],[26,52,25]],[[31,30,28],[30,42,25]],
-  [[38,26,29],[25,55,27]],[[29,16,21],[25,45,20]],
+  [[38,26,29],[25,55,27]],[[35,33,28],[29,58,29]],
   [[26,23,25],[17,53,23]],[[24,29,22],[18,46,22]]
  ];
  function feet(r,m,j){
@@ -176,13 +195,30 @@
  }
  // Front view. The inner face is paired about its nose bridge, retaining
  // the existing crown, hats, pins, asymmetric bangs and collar underneath.
+ function fieldHat74(c,p,mid,back){
+  // Level the field hat's tilted brim without mirroring the hardware.
+  c.save();c.translate(mid,back?77:75);c.rotate(.285);c.translate(-170,-76);
+  paint(c,p.cap);c.restore();
+ }
  function frontHead(c,m,r,p){
   const {i,evo}=m;
+  if(p.lens){
+   // Join at the bridge. Both sides share one continuous hat and chin.
+   const mid=171;
+   for(let d of [-1,1]){
+    c.save();c.translate(mid,0);c.scale(d,1);
+    c.drawImage(p.hat.cv,113-p.hat.x,40,105,104,-69,40,69.5,104);
+    c.restore();
+   }
+   fieldHat74(c,p,mid,false);
+   paint(c,p.lens,236,100,0,188,99,1.35,1.38);
+   return;
+  }
   const [cx,base,x,y,w,h]=[
    [95,125,62,54,69,74,69],
    [128,170,77,61,79,107,73],
    [172,140,144,66,82,74,80],
-   [177,180,132,94,96,86,106],
+   [172,139,142,67,79,73,80],
    [147,147,104,76,76,75,86],
    [251,151,220,92,66,60,102]
   ][2*i+(+evo)];
@@ -203,10 +239,27 @@
  }
  function rearHead(c,m,r,p){
   const {i,evo,dx}=m;
+  if(p.lens){
+   // The crown, leather band and ear pads wrap around the back, keeping
+   // hair between the hat and the developer. No reflected face.
+   c.save();c.translate(170-7*dx,0);
+   oval(c,0,89,63,50,'#16111a');
+   oval(c,0,82,58,51,'#251e2a');
+   for(let n=-3;n<=3;n++){
+    const x=n*14,y=111-1.1*n*n;
+    polygon(c,[x-14,73,x+6,69,x+11,y+15,x+2,y+24,x-9,y],n%2?'#1b1520':'#261c29');
+    line(c,x-2,91,x+3,110-1.2*n*n,4,'#342737');
+   }
+   fieldHat74(c,p,0,true);
+   for(const d of [-1,1]){
+    c.save();c.scale(d,1);paint(c,p.earpad,128,102,0,-55,99);c.restore();
+   }
+   c.restore();return;
+  }
   // Retain the actual hats, hair crowns, rim, spines and headset. On a
   // rear view their lower half is occluded by dark hair or the backplate.
   const a=i===0?evo?[124,110,65,59,69]:[95,83,58,47,65]:
-     i===1?evo?[185,135,66,49,99]:[186,100,60,42,79]:
+     i===1?evo?[175,99,59,42,79]:[186,100,60,42,79]:
      evo?[249,116,54,43,82]:[150,110,54,47,69];
   const [cx,cy,w,h,edge]=a;
   c.save();c.translate(-8*dx,0);
@@ -218,7 +271,7 @@
   }
   // Fold the hair-bearing part of the crown behind the skull. Reusing its
   // actual locks keeps the pixel highlights and removes all frontal features.
-  const tex=i===0?evo?[52,39,44,121]:[35,8,71,64]:i===1?evo?[122,38,96,101]:[146,79,20,99]:evo?[212,77,33,120]:[78,69,45,112];
+  const tex=i===0?evo?[52,39,44,121]:[35,8,71,64]:i===1?evo?[151,81,17,95]:[146,79,20,99]:evo?[212,77,33,120]:[78,69,45,112];
   const [tx,ty,tw,th]=tex;
   c.save();c.beginPath();c.ellipse(cx,cy,w+2,h+1,0,0,T);c.clip();
   for(let n of [-1,1]){
@@ -244,9 +297,6 @@
     polygon(c,[93,y-9,147,y,172,y+12,112,y+7],'#1c1518');
     line(c,95,y-8,151,y+2,2,'#775444');
    }
-  }else if(i===1&&evo){
-   line(c,134,135,236,119,13,'#110e17');line(c,135,133,235,117,6,'#57484c');
-   oval(c,231,117,15,22,'#171420');oval(c,230,115,10,17,'#917769');
   }
   c.restore();
  }
@@ -331,12 +381,18 @@
   const focus=act*beat(k,0,.27,.81),discharge=act*beat(k,.29,.36,.55);
   const pitch=angle+(i===1?(evo?.26:.39):.48)*(1-focus)+.12*wind-.18*snap+.14*settle+.4*dash+.21*land-.37*charge-.41*air-.32*hit-(select?.6:skill?.15:0)*act;
   const depthScale=1-turn*(.23+(i===2?.16:.30)*turn**4);
-  c.rotate(pitch);c.scale(depthScale,1);c.translate(-x,-y);
+  c.rotate(p.lens?pitch*(1-frontal*.73):pitch);c.scale(depthScale,1);c.translate(-x,-y);
   if(i===1){
    line(c,x,y,x+49,y+9,evo?28:21,r.fabric);
-   const lx=evo?365:315,ly=evo?177:155;
+   const lx=evo?315+7*wind-9*snap:315,ly=155;
    paint(c,p.gun,x,y,0,x+7*wind-9*snap,y);
-   const w=(evo?16:11)*(1+.30*frontal);
+   const w=11*(1+.30*frontal);
+   if(evo&&turn<=.8){
+    c.save();c.translate(lx,ly);c.rotate(.04);c.beginPath();
+    c.ellipse(0,1,17,25,0,-1.25,1.4);
+    c.strokeStyle='#5dfce9';c.lineWidth=3+snap*2;c.stroke();
+    c.restore();
+   }
    if((skill||select)&&act>.01){
     c.save();c.translate(lx,ly);c.globalAlpha*=act;
     if(select){
@@ -363,10 +419,18 @@
     }
     c.restore();
    }
-   oval(c,lx,ly,w*(1+turn*.62),w*1.63,'#141323');
-   oval(c,lx,ly,w*.76*(1+turn*.62),w*1.36,'#31a39d');
-   oval(c,lx+2,ly,w*.64*(1+turn*.62),w*1.13,'#112e39');
-   oval(c,lx+4,ly-6,3,7,'#dffff2');
+   // Keep the painted optical glass in profile. Foreshorten the brass
+   // barrel towards a circular lens when it points at the viewer.
+   if(evo&&turn>.8){
+    c.save();c.translate(lx-9,ly);c.scale(1/depthScale,1);
+    oval(c,0,0,31,31,'#1a121a');oval(c,0,0,28,28,'#ce8c44');
+    paint(c,p.glass,316,157,.09,0,0,1.28,.96);c.restore();
+   }else if(!evo){
+    oval(c,lx,ly,w*(1+turn*.62),w*1.63,'#141323');
+    oval(c,lx,ly,w*.76*(1+turn*.62),w*1.36,'#31a39d');
+    oval(c,lx+2,ly,w*.64*(1+turn*.62),w*1.13,'#112e39');
+    oval(c,lx+4,ly-6,3,7,'#dffff2');
+   }
    if(discharge){
     c.save();c.globalAlpha*=discharge;
     polygon(c,[lx-27,ly,lx-6,ly-8,lx+3,ly-52,lx+9,ly-9,lx+63,ly,lx+8,ly+7,lx,ly+47,lx-6,ly+7],'#fffcc6');
@@ -421,6 +485,33 @@
    paint(c,p.hand,a-57,b+4,.83*(1-focus)-.14*wind-.23*snap+.15*dash+.06*run*Math.cos(T*phase),a-57-12*snap,b+4);
   }
  }
+ function opticGlow74(c,x,y,r,amount){
+  const glow=c.createRadialGradient(x,y,0,x,y,r);
+  glow.addColorStop(0,'rgba(75,255,213,'+amount+')');
+  glow.addColorStop(1,'rgba(50,250,210,0)');
+  oval(c,x,y,r,r,glow);
+ }
+ // The exposure meter reacts to the shutter, including from behind.
+ // Its motion is purely visual, independent of the ammo counter.
+ function filmPack74(c,p,m,back){
+  c.save();
+  if(back){c.translate(182,205);c.rotate(-.12);c.scale(1.1,.9);c.translate(-98,-202)}
+  else{
+   c.translate(96,190-5*m.run*Math.cos(T*m.phase));
+   c.rotate(.045*Math.sin(m.t*3)-.105*m.run);c.translate(-96,-190);
+  }
+  paint(c,p.pack);
+  const light=Math.max(m.snap,m.charge),level=2+Math.round(1.6*light+.44*Math.sin(3*m.t));
+  c.fillStyle='#0e2b30';c.fillRect(43,174,30,17);
+  for(let j=0;j<4;j++){
+   c.fillStyle=j<level?'#78ffe4':'#266661';
+   c.fillRect(45+7*j,185-3*j,5,5+3*j);
+  }
+  line(c,42,209,51,209,3,'#4be8d5');
+  line(c,64,209,73,209,3,'#4be8d5');
+  if(light>.08)opticGlow74(c,58,182,32,light*.64);
+  c.restore();
+ }
  function torso(c,r,p,m){
   const {i,evo,dx,dy,axis,sink,t,phase,run,charge,land,air,dash,hit,act,snap,tilt}=m;
   const [x,y]=r.belt,[a,b]=r.neck,back=dy<-.42;
@@ -428,11 +519,24 @@
   const flutter=.13*Math.sin(t*5-.8)+run*(.25+.12*Math.cos(T*phase))+dash*.63+.35*charge;
   const pack=()=>{if(p.pack)paint(c,p.pack,x-67,y-74,i===2&&evo?-.16*Math.sin(t*7)+.32*charge:.045*Math.sin(t*3)-.105*run, x-67+(back?47:0),y-74-5*run*Math.cos(T*phase))};
   if(p.cloth&&!back)paint(c,p.cloth,x-66,y-47,flutter);
-  if(!back)pack();
+  if(!back){if(p.lens)filmPack74(c,p,m,false);else pack()}
   if(i===0&&dy<.9)arm(c,m,p,r,1);
   else if(back)gear(c,m,p,r);
   oval(c,x,y-35,52,49,r.fabric);
+  if(p.lens){
+   polygon(c,[109,168,152,146,207,162,208,203,200,225,130,230,100,204],'#211820');
+   polygon(c,[111,167,161,156,203,167,201,219,129,224,106,209],'#423041');
+   line(c,168,178,168,217,6,'#1b141d');
+   line(c,182,177,185,219,4,'#8b582d');
+  }
   paint(c,p.body,x,y,0,x,y,1+Math.abs(dy)*.055);
+  if(p.lens){
+   // Hide the painted sleeve on the source chest behind the live arm.
+   polygon(c,[109,164,130,151,155,169,180,181,197,177,205,200,170,218,150,211,111,191],'#231824');
+   line(c,118,183,144,162,25,'#493441');
+   line(c,121,205,158,176,9,'#805036');
+   line(c,159,177,190,174,5,'#ad793e');
+  }
   if(back&&i===0){
    c.save();c.beginPath();c.ellipse(x,y-42,50,48,0,0,T);c.clip();
    const from=evo?p.upper:p.body;
@@ -444,10 +548,16 @@
   c.save();c.translate(a,b);c.rotate(-.6*tilt+.023*Math.sin(t*2.8-.56)+.08*hit-.07*charge);
   c.translate(-a,-b-2*Math.sin(t*3)+4*land);
   if(back)rearHead(c,m,r,p);else if(dy>.96)frontHead(c,m,r,p);else paint(c,p.hat);
+  if(p.lens&&!back){
+   const cx=dy>.96?188:236,pulse=Math.max(snap,charge);
+   opticGlow74(c,cx,99,28+9*pulse,.32+.36*pulse);
+   if(pulse>.04)line(c,cx-22*pulse,99,cx+22*pulse,99,2.5,'#cbffff');
+  }
   c.restore();
   if(i===0){if(dy>=.9)arm(c,m,p,r,1);arm(c,m,p,r,0)}else if(!back)gear(c,m,p,r);
   if(back){if(i!==1)pack();if(p.cloth)paint(c,p.cloth,x-66,y-47,flutter,x-33,y-47);
-   if(i===1)paint(c,p.pack,x-65,y-62,-.12,x+20,y-59,1.1,.9);
+   if(p.lens)filmPack74(c,p,m,true);
+   else if(i===1)paint(c,p.pack,x-65,y-62,-.12,x+20,y-59,1.1,.9);
   }
   c.restore();
  }

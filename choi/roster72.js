@@ -38,8 +38,8 @@ function showRoster72(d){
  let evolved=false;
  function preview(){
   const c=chars[chosen];
-  const img=evolved?(chosen<3?c.evo+'.png':'duo72/'+c.evo+'.webp'):base[chosen];
-  $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':chosen)+'" src="assets/'+img+'">';
+  const img=evolved?(hunterArt74[c.evo]||'assets/'+(chosen<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[chosen];
+  $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':chosen)+'" src="'+img+'">';
   $('stage72').classList.toggle('evolution72',evolved);
   $('formLabel72').textContent=evolved?'Về dạng thường':'Xem tiến hóa';
   $('form72').setAttribute('aria-pressed',String(evolved));
