@@ -64,6 +64,7 @@
    age:0,cycle:0,rest:.85,entity:{...p,type:'meteor',name:'SAO BĂNG XÉ TRỜI',meteor64:true,
    max:hp,hp,hit:0,stun:0,marked:0,frozen:0,dead:false,awake:false}});
   sound(960,.56,'triangle',.05);sound(1460,.85,'sine',.026);
+  G.Q79News?.meteor('fall',r.reward,LIMIT);
   return true;
  }
  function settle(won){
@@ -75,6 +76,7 @@
    burst(e.x,e.y,'#ffe99a',32);ring(e.x,e.y,'#88fff9',135,.52);
    for(const f of [523,784,1047])sound(f,.43,'sine',.035);
   }else sound(390,.5,'triangle',.04);
+  G.Q79News?.meteor(r.phase,r.reward);
  }
  // Register only in combat queries. The objective list, minimap, kill quota,
  // drops, exit predicate and wave scheduler all retain their original roster.
@@ -332,7 +334,7 @@
    if(r.phase==='fall'){
     ctx.save();fall(...pr(r.entity.x,r.entity.y),r.age/FALL);ctx.restore();
    }
-   if(!U4.expanded)readout();
+   if(!U4.expanded&&(r.phase==='hunt'||!G.Q79News?.showing('meteor')))readout();
   }
   return result;
  };

@@ -30,6 +30,7 @@
  Q4.onEnter.push(()=>{drops.length=0;dismiss()});
  const photo=m=>m.src?'<img src="'+m.src+'" alt="">':'<canvas width="144" height="144" data-frame788="'+m.frame+'" aria-hidden="true"></canvas>';
  function celebrate(m,head,foot,total=1,first=false){
+  G.Q79News?.clear();
   dismiss();
   const slip=receipt=document.createElement('aside');
   slip.id='print789';slip.setAttribute('role','status');
@@ -130,7 +131,7 @@
     return true;
    }
    if(!place()){
-    const img=new Image();img.onload=place;img.src='assets/hem67/alley.webp';
+    const img=new Image();img.onload=place;img.src='assets/hem67/'+(id==='meteor'||id==='sos'?'night':'alley')+'.webp';
    }
   }
  }

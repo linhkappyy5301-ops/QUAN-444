@@ -141,12 +141,13 @@
  function resolve(text,bonus=0){
   if(task.done)return;
   task.done=true;task.target=null;
-  if(bonus)pay(bonus);
+  if(bonus){pay(bonus);G.Q79News?.route(task.a.id,bonus)}
   report(text+(bonus?' · +'+bonus+' xu khi thắng':''),3);
   sound(bonus?850:425,.24,'triangle',.04);
  }
  function ambush(){
   Q4.waves.push(['vo','pounce']);
+  G.Q79News?.route(task.a.id,0);
  }
  const makeEnemy=q4Enemy;
  q4Enemy=function(type,x,y,k){
@@ -241,7 +242,7 @@
   }
   const msg=t.age<t.until?t.message:!t.done&&t.target?t.hint+(t.limit?' · '+Math.ceil(t.limit-t.age)+'s':''):'';
   if(signal.textContent!==msg)signal.textContent=msg;
-  signal.hidden=!msg||!!G.Q64Meteor?.active||mode!=='play'||U4.expanded;
+  signal.hidden=!msg||G.Q79News?.showing('route')||!!G.Q64Meteor?.active||mode!=='play'||U4.expanded;
  }
  // Keep a moving target legible even when the camera cannot show it yet.
  draw=function(){

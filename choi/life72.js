@@ -645,7 +645,9 @@
   if(cmd==='decision'||cmd==='record'){
    const ok=cmd==='decision'?choose(pick.kind,pick.index,i,id):record(edit.track,edit.a,edit.b,edit.vocal,id,edit.guest);
    if(cmd==='record')pick=null;
-   goto(ok?'result':'home');return;
+   goto(ok?'result':'home');
+   if(ok)G.Q79News?.island(dlg,s);
+   return;
   }
   if(cmd==='listen'){listen(view==='studio'?edit:s.tapes[tape]);return}
   if(cmd==='week'){if(nextWeek())land();else goto('home');return}
