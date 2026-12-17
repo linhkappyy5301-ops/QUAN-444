@@ -21,3 +21,4 @@ require('./hunt73.cjs');
 require('./motion73.cjs');
 require('./hunter74.cjs');
 require('./impact75.cjs');
+require('./life72.cjs');
