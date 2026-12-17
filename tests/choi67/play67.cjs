@@ -10,6 +10,10 @@ for (let hero = 0; hero < 3; hero++) {
   c.nextFrame = () => { now += 1000 / 30; };
   run('chosen=' + hero);
   pressEnter();
+  // Starting from the first board, play a real randomly dealt F contract.
+  run(`assert.equal(mode, 'board');assert.equal(ldOffers.length,3);
+    $('ldOffer'+ldOffers.findIndex(c=>c.rank==='F'&&c.song==null)).click();
+    assert.equal(mode,'brief');$('db0').click();assert.equal(mode,'prepare');$('db0').click();`);
   run(`(() => {
     const leader = active, completed = LD.completed;
     assert.equal(leader, ${hero});
@@ -70,6 +74,6 @@ for (let hero = 0; hero < 3; hero++) {
     assert(kills >= ldContract.k && kills > 0);
     assert(transformations > 0);
     console.log('PASS', chars[leader].name, 'F, 3 rooms,', kills, 'kills,',
-      transformations, '× transformation and reward');
+      transformations, '× transformation and reward', party[active].hp, 'HP left', Q4J.state.hits, 'hits taken');
   })()`);
 }

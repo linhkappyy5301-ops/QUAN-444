@@ -138,26 +138,44 @@ function q4Reach(pts){let cells=q4Flood();Q4.cells=cells;return pts.every(([x,y]
 function q4Spot(minP=0,avoid=[]){let cells=Q4.cells||q4Flood();for(let j=0;j<200;j++){let c=q4Pick(cells),x=c[0]+(q4R()-.5)*14,y=c[1]+(q4R()-.5)*14;if(!clearAt(x,y,20))continue;if(Math.hypot(x-START.x,y-START.y)<minP)continue;if(player&&Math.hypot(x-player.x,y-player.y)<minP*.8)continue;if(avoid.some(o=>Math.hypot(o.x-x,o.y-y)<70))continue;return {x,y}}let c=q4Pick(cells);return {x:c[0],y:c[1]}}
 
 // ---------- Áp lực giao chiến theo hạng hợp đồng ----------
-// Keep the contract's base difficulty, elite modifier and progression scaling.
-// These percentages only affect active combat, never payouts or the practice room.
-const Q4_CHALLENGE=LD_RANKS.map((rank,i)=>({
- hp:12+4*i,damage:10+2*i,recovery:6+3*i,overlap:i>=5?2:i>=3?1:0
-}));
+// Relative to the same 6.7 rank, modifiers and campaign progress. For a
+// regular foe the nominal pressure is life × force × idle tempo (~5 / 7.5 / 10).
+// Actual hits still depend on dodges, line of sight, windups and the hit cap.
+const Q4_RISK68=[
+ {life:2,  force:1.56,tempo:1.60,cap:.36,bossLife:1.70,advance:.14},
+ {life:2.5,force:1.75,tempo:1.72,cap:.39,bossLife:2.00,advance:.20},
+ {life:3,  force:1.85,tempo:1.80,cap:.42,bossLife:2.40,advance:.26}
+];
+const Q4_CHALLENGE=LD_RANKS.map((rank,i)=>Q4_RISK68.map((risk,tier)=>({
+ ...risk,rank,tier,drop:.12-.03*tier,heal:18-2*tier,rest:12-3*tier,
+ hp:12+4*i,damage:10+2*i,recovery:(106+3*i)*risk.tempo-100,
+ overlap:Math.min(3,(i>=5?2:i>=3?1:0)+1+(tier===2?1:0))
+})));
 function q4Challenge(){
- if(!ldAccepted||!ldContract||Q4.spec?.practice)return null;
- return Q4_CHALLENGE[ldContract.ri]||Q4_CHALLENGE[LD_RANKS.indexOf(ldContract.rank)];
+ if(!ldAccepted||ldRewarded||!ldContract||!Q4.spec||Q4.spec.practice||
+    globalThis.Q59Tap?.active||globalThis.Q444StreetHub?.active)return null;
+ const row=Q4_CHALLENGE[LD_RANKS.indexOf(ldContract.rank)],tier=ldContract.risk68;
+ return row?.[tier===1||tier===2?tier:0]||null;
 }
+const q4Scaled68=new WeakSet();
 function q4Reinforce(e,challenge){
- if(!challenge)return e;
+ if(!challenge||q4Scaled68.has(e))return e;
  // Apply once, after song bosses and Nhiễu sóng guardians set their own HP.
- const bonus=e===boss||e.dem!=null?challenge.hp/2:challenge.hp;
- e.max=e.hp=Math.round(e.max*(100+bonus)/100);
+ const large=e===boss||e.dem!=null;
+ const hp67=Math.round(e.max*(100+(large?challenge.hp/2:challenge.hp))/100);
+ e.max=e.hp=Math.round(hp67*(large?challenge.bossLife:challenge.life));
+ q4Scaled68.add(e);
  return e;
 }
 const q4BaseHurt=hurt;
 hurt=function(n){
  const c=q4Challenge();
- return q4BaseHurt(c?n*(100+c.damage)/100:n);
+ if(!c)return q4BaseHurt(n);
+ // The base handler applies rank scaling and armour. Cap before armour so
+ // that equipment still helps against heavy attacks. Dash, shield and
+ // post-hit immunity remain entirely in the original handler.
+ const limit=Math.floor(party[active].maxhp*c.cap)/ldDifficulty();
+ return q4BaseHurt(Math.min(n*(100+c.damage)/100*c.force,limit));
 };
 function q4Recovery(dt,c){
  // Only accelerate idle cooldowns. Keep all telegraphs, spawn grace, stun,
@@ -226,7 +244,7 @@ function q4Final(){return !Q4.plan||Q4.idx>=Q4.plan.length-1}
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
 function q4Need(){let s=Q4.spec,alive=enemies.filter(e=>!e.dead).length+Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0);
  if(alive)return 'Hạ hết dị thể ('+alive+' còn lại)';if(s&&found<s.needC)return 'Thu tinh thể '+found+'/'+s.needC;if(s&&archive.length<s.needS)return 'Quét tiêu bản '+archive.length+'/'+s.needS;return ldGoal()}
-function q4Advance(){if(q4Final())return;let c=party[active];c.hp=Math.min(c.maxhp,c.hp+20);c.energy=100;sound(520,.25,'triangle',.05);q4Enter(Q4.idx+1);toast('ẢI '+(Q4.idx+1)+'/'+Q4.plan.length+' · '+Q4_THEMES[Q4.spec.theme].name+' · +20 HP');updateHUD()}
+function q4Advance(){if(q4Final())return;let c=party[active],rest=q4Challenge()?.rest??20;c.hp=Math.min(c.maxhp,c.hp+rest);c.energy=100;sound(520,.25,'triangle',.05);q4Enter(Q4.idx+1);toast('ẢI '+(Q4.idx+1)+'/'+Q4.plan.length+' · '+Q4_THEMES[Q4.spec.theme].name+' · +'+rest+' HP');updateHUD()}
 function q4Banner(){try{let el=$('q4Banner');if(!el){el=document.createElement('div');el.id='q4Banner';el.setAttribute('role','status');$('viewport').appendChild(el)}let s=Q4.spec;
  el.innerHTML='<small>ẢI '+(s.i+1)+' / '+s.n+(s.boss?' · TRÙM':'')+'</small><b>'+Q4_THEMES[s.theme].name+'</b><i>'+Q4.plan.map((p,k)=>'<span class="'+(k<s.i?'done':k===s.i?'now':'')+'"></span>').join('')+'</i>';
  el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}catch(e){}}

@@ -7,3 +7,5 @@ require('./routes67.cjs');
 require('./after-combat67.cjs');
 require('./signal-route67.cjs');
 require('./audio67.cjs');
+require('./deals68.cjs');
+require('./pressure68.cjs');

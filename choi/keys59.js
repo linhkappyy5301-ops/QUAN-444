@@ -47,7 +47,7 @@
  const exact={
   start:'1',story60:'2',district60:'3',headquarters:'4',how:'5',prefs57:'6',full57:'f',
   pick0:'1',pick1:'2',pick2:'3',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
-  ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
+  harder68:'k',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
   'talk57-0':'d','talk57-1':'k','talk57-2':'l',a5tapes:'b',a5give:'g',
   skinExit444:'Escape',skinApply444:'e',ldAI:'?',pauseAI:'?',pauseGrid:'g',a5retry:'r'

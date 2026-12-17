@@ -131,7 +131,7 @@ ldComplete=function(win){
  try{const d=$('dialog');if(d&&d.insertAdjacentHTML){
   const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'XẾP HẠNG ĐÊM NAY':'TÍN HIỆU MẤT')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Nhịp cao nhất ×'+J.maxCombo+' · Bị trúng '+J.hits+' lần · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+(J.clean?'<span>Ải không trầy xước: '+J.clean+'</span>':'')+(best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
   const h2=d.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html);
-  if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent='↻ THỬ LẠI NGAY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
+  if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent=c.loss68?'THỬ LẠI · THUA −'+c.loss68+' XU':'↻ THỬ LẠI NGAY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
  }}catch(e){}
 };
 function retry(c){if(!c)return;try{ldContract=c;ldAccepted=false;ldRewarded=false;ldDeploy()}catch(e){try{ldBrief(c)}catch(_){}}}

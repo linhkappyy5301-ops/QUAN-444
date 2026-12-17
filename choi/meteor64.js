@@ -56,7 +56,10 @@
  function begin(){
   if(!eligible()||session().spent)return false;
   const p=landing();if(!p)return false;
-  const hp=Math.round((450+85*r.rank)*clamp(q4Scale(),.9,1.25));
+  // The optional hunt still lasts 30 seconds. Scale less than a stage boss,
+  // keep the opening respite and snapshot each attack at its normal windup.
+  const risk=q4Challenge(),base=Math.round((450+85*r.rank)*clamp(q4Scale(),.9,1.25));
+  const hp=risk?Math.round(base*(1.10+.05*risk.tier)):base;
   Object.assign(r,{active:true,spent:true,phase:'fall',remaining:LIMIT,room:Q4.spec,
    age:0,cycle:0,rest:.85,entity:{...p,type:'meteor',name:'SAO BĂNG XÉ TRỜI',meteor64:true,
    max:hp,hp,hit:0,stun:0,marked:0,frozen:0,dead:false,awake:false}});
@@ -120,7 +123,8 @@
    const w=r.warn;w.left-=dt;
    if(w.left>0)return;
    r.warn=null;r.strike={...w,age:0};
-   r.rest=1.52-.08*r.rank-(hot?.35:0);
+   const rest=1.52-.08*r.rank-(hot?.35:0);
+   r.rest=Math.max(.6,rest/(q4Challenge()?.tempo||1));
    sound(92,.23,'sawtooth',.043);
    for(const p of w.points)burst(p.x,p.y,'#ffae67',9);
    if(visible(e,player)&&w.points.some(p=>dist(player,p)<=w.radius))hurt(w.nova?27:22);

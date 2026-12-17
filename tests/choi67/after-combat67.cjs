@@ -17,6 +17,7 @@ function key(k){
  for(const f of [...pageEvents.keydown,...docListeners.keydown]){f(event);if(event.halt)break}
 }
 pressEnter();
+run("assert.equal(mode,'board');$('boardMore60').click();$('intro68').click();$('db0').click();$('db0').click();");
 run(`
 assert.equal(mode,'play');
 assert.equal(Q61.state.id,0);assert.equal(Q61.state.beat.who,'Chú Bảy');

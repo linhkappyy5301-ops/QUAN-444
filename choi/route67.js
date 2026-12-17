@@ -3,11 +3,11 @@
 (()=>{
  'use strict';
  const G=globalThis,book=G.Q4B;
- let wait=0,round=0;
+ let wait=0,round=0,anchor,still=0,flank=0;
  const names={chase:'Vệt săn',flood:'Triều ngược',cross:'Cắt chéo',signal:'Nhiễu sóng',embers:'Tàn lửa'};
  function cast(id,e,rank){
   const {x,y}=player,a=Math.atan2(y-e.y,x-e.x);
-  const wind=1.32-rank*.045,dmg=9+rank;
+  const wind=1.32-rank*.045,dmg=13+rank;
   function strike(def){
    book.strike({room67:true,source:e,x,y,t:wind,dmg,col:'#ff915e',...def});
   }
@@ -23,20 +23,35 @@
     break;
   }
  }
- Q4.onEnter.push(s=>{round=0;wait=s.i===0?4.2:3.15});
+ Q4.onEnter.push(s=>{round=still=0;anchor=null;flank=2;wait=s.i===0?3.35:2.65});
  const base=update;
  update=function(dt){
   const s=Q4.spec;
   const ans=base.apply(this,arguments);
   if(mode!=='play'||!ldAccepted||ldRewarded||!s?.pattern||s!==Q4.spec||s.boss||s.practice||
     G.Q59Tap?.active||G.Q444StreetHub?.active||G.Q64Meteor?.active||document.hidden||!G.Q61.fighting())return ans;
-  if((wait-=dt)>0||player.inv>.5||book.fx.some(f=>!f.done&&f.dmg))return ans;
+  if(!anchor||dist(anchor,player)>20){anchor={x:player.x,y:player.y};still=0}
+  still+=dt;flank-=dt;wait-=dt;
+  const pressure=q4Challenge();
+  const rooted=pressure&&!s.dem&&still>1.05&&flank<=0;
+  if((wait>0&&!rooted)||player.inv>.5||book.fx.some(f=>!f.done&&f.dmg))return ans;
   const leader=enemies.filter(e=>!e.dead&&!e.lwSpawn&&!e.stun&&!e.frozen&&dist(e,player)<315&&visible(e,player))
     .sort((a,b)=>dist(a,player)-dist(b,player))[0];
   if(!leader)return ans;
   const r=LD_RANKS.indexOf(ldContract.rank);
+  // Give a stationary target a fixed impact circle. It never follows a dodge,
+  // overlaps another ground warning or survives the end of combat.
+  if(wait>0){
+   book.strike({room67:true,camp68:true,source:leader,x:player.x,y:player.y,
+    r:47,t:1.1,dmg:19+r,col:'#ff785f',los:true,src:leader});
+   flank=4.6-.4*pressure.tier;wait=Math.max(wait,1.95);
+   return ans;
+  }
   cast(s.pattern,leader,r);
-  round++;wait=(s.song!=null?8.4:6.6)-r*.27-s.i*.25;
+  flank=Math.max(flank,1.95);
+  // Keep the opening grace period, every warning and enough space to reset.
+  const interval=(s.song!=null?8.4:6.6)-r*.27-s.i*.25;
+  round++;wait=Math.max(2.85,interval/(pressure?.tempo||1));
   return ans;
  };
  G.Q67Threat={get active(){return book.fx.some(f=>f.room67&&!f.done)},get count(){return round},names};

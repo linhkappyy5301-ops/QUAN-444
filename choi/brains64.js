@@ -17,10 +17,31 @@
   e.type==='fly'||e.type==='spit'||shooters.has(e.hem62);
  const range=e=>e.dem!=null?360:e.qAI?365:e.hem62?352:
   e.type==='spit'?440:e.type==='pounce'?460:e.type==='bat'?480:286;
- let memory,stage;
+ let memory,stage,pursuit;
  function reset(){
   memory=new WeakMap();
+  pursuit=new WeakMap();
   stage={next:0,serial:0,awake:0};
+ }
+ // Idle monsters regroup around cover instead of waiting outside their
+ // aggro radius. Reuse tap-to-walk's collision grid and stagger route refreshes.
+ // Reaching line of sight hands movement back to the authored combat state.
+ function closeIn(e,dt,c,d){
+  if(!walking(e)||e.dem!=null||d<36)return;
+  let route=pursuit.get(e),goal=player;
+  if(!visible(e,player)||!u4LineClear(e,player)){
+   if(!route||areaTime>=route.at){
+    route={points:u4FindPath(e,player)||[],at:areaTime+.65+(e.phase%4)*.08};
+    pursuit.set(e,route);
+   }
+   while(route.points.length&&dist(e,route.points[0])<10)route.points.shift();
+   goal=route.points[0];
+   if(!goal)return;
+  }
+  const dx=goal.x-e.x,dy=goal.y-e.y,len=Math.hypot(dx,dy)||1;
+  const step=Math.min(len,dt*(110+10*c.tier));
+  moveO(e,dx*step/len,dy*step/len,16);
+  e.march68=true;
  }
  reset();
  Q4.onEnter.push(reset);
@@ -89,9 +110,9 @@
    m.side=left;left=-left;m.role=m.side>0?'left':'right';
   }
  }
- // Small lateral steps complement the normal AI's forward motion. The profile
- // limits extra transverse speed to 32–48% (at most ~11% faster diagonally).
- function position(e,m,dt){
+ // Advance in formation, then drop the bonus at melee range. This routine
+ // runs only while walking with clear sight, never during a tell or lunge.
+ function position(e,m,dt,advance){
   if(e.type==='bat'||e.dem!=null)return;
   const d=dist(e,player);
   if(d<2)return;
@@ -112,6 +133,7 @@
    const gain=clamp((d-41)/54,0,1);
    const turn=side*m.profile.flank+(x*lead.y-y*lead.x)/Math.max(72,d);
    lateral=clamp(turn,-.5,.5)*speed*gain;
+   back=-(22+speed*advance)*gain;
   }
   if(!lateral&&!back)return;
   const vx=-y*lateral-x*back,vy=x*lateral-y*back;
@@ -135,21 +157,28 @@
   if(!(dt>0)||!player||Q4.spec?.practice||globalThis.Q59Tap?.active)return;
   const profile=ranks[LD_RANKS.indexOf(ldContract?.rank)];
   if(!profile)return;
-  const extra=dt*profile.recovery;
+  const extra=dt*profile.recovery*c.tempo;
   stage.next-=dt;
   for(const e of enemies){
-   if(!known(e)||stopped(e)||dist(e,player)>range(e)||!visible(e,player)){
+   e.march68=false;
+   if(!known(e)||stopped(e)){
     if(memory.delete(e))stage.next=0;
+    continue;
+   }
+   const d=dist(e,player);
+   if(d>range(e)||!visible(e,player)){
+    if(memory.delete(e))stage.next=0;
+    closeIn(e,dt,c,d);
     continue;
    }
    see(e,dt,profile);
   }
-  if(stage.next<=0){formation();stage.next=profile.think}
+  if(stage.next<=0){formation();stage.next=profile.think/c.tempo}
   for(const e of enemies){
    const m=memory.get(e);
    if(!m||!walking(e))continue;
    if(m.time>.65)recovery(e,e.dem!=null?extra*.5:extra);
-   if(m.time>.18)position(e,m,dt);
+   if(m.time>.18)position(e,m,dt,c.advance);
   }
   // Only idle space between boss patterns. Preserve intros, dashes, guard,
   // explicit rest animations and every authored telegraph.
