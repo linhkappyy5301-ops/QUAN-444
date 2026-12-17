@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path'),assert=require('node:assert/strict');
-const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../choi/index.html'))).href;
+const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../choi/index.html'))).href+'?khach';
 const shots=process.env.Q444_SHOTS;
 async function run(b,width,height){
  const c=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,offline:true});
@@ -67,15 +67,21 @@ async function run(b,width,height){
   await p.locator('#story60').tap();await snap('fresh');
   const first=await play(0,'scan');
   assert.deepEqual(first.playing,[0]);assert.deepEqual(first.joined,[0]);await snap('first');
+  // 7.7: recruit goals are one step longer (Linh 3 contracts, Dũng 2 scan wins,
+  // Thiện 3 clean wins, Khang 3 rites, Dacol 3 evolved leaders).
+  assert.deepEqual((await play(0,'scan')).joined,[0]);
   assert.deepEqual((await play(0,'scan')).joined,[0,2]);await snap('linh');
+  const half=await play(2,'scan');assert.deepEqual(half.joined,[0,2]);assert.equal(half.scans,1);
   assert.deepEqual((await play(2,'scan')).joined,[0,2,1]);await snap('dung');
   assert.equal((await play(0,'evo')).clean,1);
   await p.reload();await p.waitForSelector('#titleScreen.ticket74');
   assert.equal(await p.evaluate(()=>LD.roster75.clean),1);
   const healed=await play(0,'evo hit');assert.deepEqual(healed.voices,[0]);assert.equal(healed.clean,0);
-  assert.deepEqual((await play(2,'evo')).joined,[0,2,1,5]);
+  const two=await play(2,'evo');assert.deepEqual(two.joined,[0,2,1]);assert.deepEqual(two.voices,[0,2]);
+  assert.deepEqual((await play(1,'evo')).joined,[0,2,1,5]);
   assert.equal((await play(1,'scan summon',false)).clean,0);
   assert.equal((await play(1,'scan summon')).rites,1);
+  const pre=await play(1,'scan summon');assert.equal(pre.rites,2);assert.deepEqual(pre.joined,[0,2,1,5]);
   const final=await play(1,'scan summon shield');assert.deepEqual(final.joined,[0,2,1,5,3,4]);
   await snap('duo');
   await p.reload();await p.waitForSelector('#titleScreen.ticket74');

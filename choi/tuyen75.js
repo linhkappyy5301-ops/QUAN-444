@@ -12,10 +12,12 @@
  const valid=i=>Number.isInteger(i)&&i>=0&&i<chars.length;
  const ids=list=>Array.isArray(list)?[...new Set(list.filter(valid))]:[];
  const old=LD.roster75;
+ // 7.7: recruit goals are one step longer. Heroes already joined stay joined.
+ const NEED={linh:3,scans:2,clean:3,rites:3,voices:3};
  const number=(a,max)=>Number.isInteger(a)&&a>=0?Math.min(max,a):0;
  const state=LD.roster75={
-  v:1,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,2),
-  rites:number(old?.rites,2),voices:ids(old?.voices).slice(0,2),
+  v:1,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,NEED.clean),
+  rites:number(old?.rites,NEED.rites),scans:number(old?.scans,NEED.scans),voices:ids(old?.voices).slice(0,NEED.voices),
   main:old?.main,bench:ids(old?.bench).slice(0,2)
  };
  const unlocked=i=>state.joined.includes(i);
@@ -31,7 +33,7 @@
   const island=G.Q72Life?.read?.();
   if(island?.journal?.some(x=>x.kind==='mission'))join(island.hero);
  }
- if(LD.completed>=2)join(2);
+ if(LD.completed>=NEED.linh)join(2);
  state.voices=state.voices.filter(unlocked);
  state.main=unlocked(state.main)?state.main:0;
  chosen=state.main;
@@ -48,21 +50,21 @@
  const trio=()=>unlocked(1)&&unlocked(2);
  const conditions=[
   'Người đầu tiên của Xuân Về.',
-  'Sau khi có Linh, quét một dị thể sống rồi thắng kèo đó.',
-  'Hoàn thành 2 hợp đồng.',
-  'Đủ Xuân Về, thắng 2 kèo liền không trúng đòn.',
-  'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 2 kèo thắng.',
-  'Đủ Xuân Về, thắng kèo có tiến hóa với 2 đội trưởng khác nhau.'
+  'Sau khi có Linh, thắng 2 kèo mà trong kèo có quét một dị thể sống.',
+  'Hoàn thành 3 hợp đồng.',
+  'Đủ Xuân Về, thắng 3 kèo liền không trúng đòn.',
+  'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
+  'Đủ Xuân Về, thắng kèo có tiến hóa với 3 đội trưởng khác nhau.'
  ];
  function progress(i){
   if(unlocked(i))return 'Đã mở';
-  if(i===2)return Math.min(2,LD.completed)+'/2 hợp đồng';
-  if(i===1)return unlocked(2)?'0/1 kèo quét':'Cần mở Linh';
+  if(i===2)return Math.min(NEED.linh,LD.completed)+'/'+NEED.linh+' hợp đồng';
+  if(i===1)return unlocked(2)?state.scans+'/'+NEED.scans+' kèo quét':'Cần mở Linh';
   if(!trio())return 'Cần đủ Xuân Về';
-  if(i===3)return state.clean+'/2 kèo liền';
-  if(i===4)return state.rites+'/2 kèo';
+  if(i===3)return state.clean+'/'+NEED.clean+' kèo liền';
+  if(i===4)return state.rites+'/'+NEED.rites+' kèo';
   const used=state.voices[0];
-  return state.voices.length+'/2'+(valid(used)?' · Đã có '+['Duy','Dũng','Linh','Thiện','Khang','Dacol'][used]:' đội trưởng');
+  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['Duy','Dũng','Linh','Thiện','Khang','Dacol'][used]:' đội trưởng');
  }
  let run=null;
  function begin(room,i){
@@ -90,18 +92,18 @@
   if(won){
    if(trio()){
     if(!unlocked(3)){
-     state.clean=r.hit?0:Math.min(2,r.clean+1);
-     if(state.clean===2)join(3);
+     state.clean=r.hit?0:Math.min(NEED.clean,r.clean+1);
+     if(state.clean===NEED.clean)join(3);
     }
     if(r.summon&&r.lead===1&&!unlocked(4)){
-     if(++state.rites>=2)join(4);
+     if(++state.rites>=NEED.rites)join(4);
     }
     if(r.evolved&&!unlocked(5)&&!state.voices.includes(r.lead)){
      state.voices.push(r.lead);
-     if(state.voices.length===2)join(5);
+     if(state.voices.length>=NEED.voices)join(5);
     }
-   }else if(unlocked(2)&&r.scan)join(1);
-   if(LD.completed>=2)join(2);
+   }else if(unlocked(2)&&r.scan&&++state.scans>=NEED.scans)join(1);
+   if(LD.completed>=NEED.linh)join(2);
   }
   const recruits=state.joined.slice(had);
   if(recruits.length)return '<div class="join75" role="status"><strong>GIA NHẬP ĐỘI</strong>'+
@@ -110,8 +112,8 @@
   const goals=[2,1,3,4,5].filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
   const labels=['Duy','Dũng','Linh','Thiện','Khang','Dacol'];
-  const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · Quét dị thể sống rồi thắng kèo':
-   goals.map(i=>labels[i]+' '+[0,0,0,state.clean,state.rites,state.voices.length][i]+'/2').join('　');
+  const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét dị thể sống rồi thắng)':
+   goals.map(i=>labels[i]+' '+progress(i)).join('　');
   return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';
  }
  function choose(i,bench){

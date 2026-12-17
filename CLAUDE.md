@@ -72,3 +72,10 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - `dist/khoi444.js` (loaded LAST, after saigon444): buildings as 3D blocks (`q4House`), per-place density table `DENS` (dense hẻm/chợ/Hẻm Khói, medium sân chung cư/kho, sparse bãi xe/kênh/bến, none B3; proposal). Adds solid `kind:'house'` blocks along the back wall (reachability checked), richer backdrop rows, and redraws the 8 large ChatGPT pack buildings as 3D blocks (`b.sgId`); small pack props stay images. `?khoi=anh` = old flat images.
 - Menu right panel = "CHUYỆN KỲ DỊ QUẬN 444" slides (alpha53.js `STORIES`, 8 DRAFT stories) + full-menu background `#mnBg`. ChatGPT images go in `assets/menu/chuyen/` via `assets/menu/chuyen.json` (by id). Missing-image list: docs/ALPHA-5.5-PHO-KHOI.md.
 - Script order ends … alpha53 → saigon444-data → saigon444 → khoi444. Tests: 10 suites incl. tests/khoi444.cjs.
+
+## Alpha 7.7 "Sổ hộ khẩu" (17 Dec 2026, live build is /choi/)
+- `choi/taikhoan77.js` + `.css` (loaded last): local accounts (email + tên tài khoản, no password, no server). Each account owns all `qt444-*`/`q444-*` save keys; switching swaps them (snapshots in `qt444-tk77-snap:<email>`, registry `qt444-tk77-v1`). Device prefs (`q444-interface-57`, `qt444-ui`, music level/pref, playtest) stay shared. First account adopts an existing save (never reset silently). `?khach` = guest login without the gate (tests use it).
+- Settings: Đổi tài khoản, Mã chuyển máy (base64 save code, import needs hold-to-confirm), Chơi lại từ đầu (hold 2 s, keeps one backup `qt444-tk77-bak:<email>` → "Khôi phục bản cũ").
+- Daily: 7-night check-in ladder + 3 daily orders + chest, per account in `qt444-nhatlenh-v1`. Orders count deltas of `kills`, `archive`, `totalCrystals`, `LD.completed`. All reward numbers are PROPOSALS awaiting Duy.
+- Recruit goals harder (`NEED` in tuyen75.js): Linh 3 contracts, Dũng 2 scan wins, Thiện 3 clean wins, Khang 3 rites, Dacol 3 evolved leaders. Already-joined heroes stay.
+- keys59.js ignores keydown from text inputs. Touch HUD labels floored at 11–12 px. Tests: 14 suites incl. tests/taikhoan77.cjs.
