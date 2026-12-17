@@ -85,9 +85,8 @@ let ldCaptionUntil=0;
 function ldStopVoice(){try{window.speechSynthesis?.cancel()}catch{}ldVoiceToken++;let e=$('ldRadio');if(e)e.classList.add('hidden')}
 function ldSpeak(name,line,i=-1,force=false){if(mode==='play'&&!force&&areaTime-ldTalkAt<4)return;ldTalkAt=areaTime;let el=$('ldRadio');if(mode==='play'&&el){el.textContent=name+' — '+line;el.classList.remove('hidden');ldCaptionUntil=areaTime+6}if(!LD.voice||mute)return;try{let synth=window.speechSynthesis,voices=synth.getVoices(),vi=voices.find(v=>v.lang.toLowerCase().startsWith('vi'));if(!vi)return;let u=new SpeechSynthesisUtterance(line);u.voice=vi;u.lang='vi-VN';u.rate=i===1?1.08:.96;u.pitch=i===2?1.15:i===0?.88:1;synth.cancel();synth.speak(u)}catch{}}
 function ldStartMusic(i){if(mute)return;try{const m=$('music'),src=i===0?'assets/hem-444-midnight.mp3':'assets/cong-b3-low-frequency.mp3';if(m.getAttribute('src')!==src)m.src=src;m.loop=true;m.volume=.36;m.play()?.then(()=>{ldAudioUnlocked=true;ldMusicLabel()}).catch(()=>ldMusicLabel())}catch{}}
-function ldMusicLabel(){const b=$('menuAudio');if(b){const playing=!!(ldAudioUnlocked&&!mute);b.textContent=playing?'NHẠC BẬT':'BẬT NHẠC';b.setAttribute?.('aria-pressed',String(playing));b.title=playing?'Tắt nhạc':'Bật nhạc'}const v=$('voiceToggle');if(v)v.textContent='GIỌNG: '+(LD.voice?'BẬT':'TẮT')}
-function ldMenuAudioClick(){if(!ldAudioUnlocked&&!mute)audioStart();else toggleMute();ldMusicLabel()}
-function ldBuildMenu(){ldMusicLabel();$('menuAudio').onclick=ldMenuAudioClick;$('voiceToggle').onclick=()=>{LD.voice=!LD.voice;ldSave();ldStopVoice();ldMusicLabel()};$('headquarters').onclick=ldHQ;$('menuProfile').textContent='HẠNG '+LD_RANKS[ldRank()]+' · '+LD.completed+' HỢP ĐỒNG · ◈ '+LD.coins+' XU'}
+function ldMusicLabel(){const v=$('voiceToggle');if(v)v.textContent='GIỌNG: '+(LD.voice?'BẬT':'TẮT')}
+function ldBuildMenu(){ldMusicLabel();$('voiceToggle').onclick=()=>{LD.voice=!LD.voice;ldSave();ldStopVoice();ldMusicLabel()};$('headquarters').onclick=ldHQ;$('menuProfile').textContent='HẠNG '+LD_RANKS[ldRank()]+' · '+LD.completed+' HỢP ĐỒNG · ◈ '+LD.coins+' XU'}
 function ldBuff(id,secs){ldTemp[id]=Math.max(ldTemp[id]||0,secs)}
 function ldHas(id){return (ldTemp[id]||0)>0}
 function ldOnCrystal(){if(ldHas('extract'))ldSecret++}

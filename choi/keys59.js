@@ -45,7 +45,7 @@
  }
  how=open;
  const exact={
-  start:'1',story60:'2',district60:'3',headquarters:'4',how:'5',prefs57:'6',menuAudio:'m',full57:'f',
+  start:'1',story60:'2',district60:'3',headquarters:'4',how:'5',prefs57:'6',full57:'f',
   pick0:'1',pick1:'2',pick2:'3',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
@@ -132,7 +132,7 @@
   const active=doc.activeElement;
   const step=key==='ArrowUp'||key==='ArrowLeft'||key==='Tab'&&shift?-1:1;
   let list=controls,from=active;
-  if(root.id==='titleScreen'&&key!=='Tab'&&!active.matches('#menuAudio,#full57')){
+  if(root.id==='titleScreen'&&key!=='Tab'&&!active.matches('#full57')){
    list=controls.filter(b=>b.closest('#nav57'));from=list.includes(active)?active:root.querySelector('.hot57');
   }else if(root.classList.contains('selection')&&key!=='Tab'){
    const hs=controls.filter(b=>b.classList.contains('heroCard'));

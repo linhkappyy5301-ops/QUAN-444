@@ -14,7 +14,8 @@
  const chapters={vndna:'cui',taivisao:'xac',randen:'than',tet:'tet',saobang:'save',
     savemysoul:'save',xacthienthan:'xac',cuixuong:'cui',thanchet:'than'};
  const districts=['save','tet','cui','xac'];
- const path=id=>'nhac/444/'+id+'.mp3';
+ const vocal=new Set(['cui-high','xac-high','than-peak']);
+ const path=id=>'nhac/444/'+id+(vocal.has(id)?'-vocal':'')+'.mp3';
  const title=id=>songs[id.split('-')[0]][0];
  function select({scene,hub,zone,theme,battle,awake}){
   if(Number.isInteger(hub))return (districts[hub]||'save')+'-low';
@@ -75,14 +76,14 @@
  }
  function level(){
   const t=qm._M.ctx?.currentTime||0;
-  return .68*volume/100*(hold()?.55:(t<ending||modeNow()==='end')?.65:1);
+  return .58*volume/100*(hold()?.55:(t<ending||modeNow()==='end')?.65:1);
  }
  // Cache the three last decoded passages; stale fetches may fill this cache but never take over playback.
  async function load(c,id){
   if(cache.has(id)){const b=cache.get(id);cache.delete(id);cache.set(id,b);return b}
   if(loading.has(id))return loading.get(id);
   const job=(async()=>{
-   const response=await fetch(path(id)+'?mix=63',{cache:'force-cache'});
+   const response=await fetch(path(id)+'?mix=65',{cache:'force-cache'});
    if(!response.ok)throw new Error('audio '+response.status);
    const bytes=await response.arrayBuffer();
    const decoded=await new Promise((ok,no)=>c.decodeAudioData(bytes,ok,no));
@@ -133,7 +134,7 @@
    filter.frequency.exponentialRampToValueAtTime(id.endsWith('-low')?8700:12700,at+fade);
    out.connect(filter);filter.connect(master);
   }else out.connect(master);
-  const gain=id.endsWith('-low')?.606:id.endsWith('-high')?.638:.675;
+  const gain=id.endsWith('-low')?.606:id.endsWith('-high')?.60:.635;
   const offset=old&&!cross?((count+old.offset)%4):0;
   const v={id,node,c,out,filter,at,bar,offset,gain};
   node.onended=()=>{voices.delete(v);node.disconnect();out.disconnect();filter?.disconnect()};
@@ -196,7 +197,7 @@
    const playing=live?.id||qm._M.curId;
    const item=songs[playing?.split('-')[0]];
    if(mode==='pause'&&tag&&item&&typeof tag.replaceChildren==='function'){
-    const a=document.createElement('a');a.textContent='♪ '+item[0]+' ↗';
+    const a=document.createElement('a');a.textContent='♪ '+item[0]+(vocal.has(playing)?' · Vocal':'')+' ↗';
     a.href='https://www.youtube.com/watch?v='+item[2];a.target='_blank';a.rel='noopener noreferrer';
     a.style.cssText='color:inherit;display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none';
     a.title='Nghe bản phát hành của QUÁI! lêDUY trên YouTube';
