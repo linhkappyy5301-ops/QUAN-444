@@ -20,6 +20,7 @@
   }
   if(i===1)return amber;
   if(i===3)return ['#ffe06e','#3786c2','#f6ffff'];
+  if(i===5)return ['#8ce9d5','#1d3846','#e6fff7'];
   if(i===4)return ['#d398ff','#682e90','#ffdf8b'];
   const n=G.Q444Skins?.currentLinh;
   if(n==='linh-hoa')return ['#ff7539','#cb292a','#fff0bb'];
@@ -410,7 +411,7 @@
   path('#15141a',90,0,106,0,86,H,70,H);
   ctx.restore();
   ctx.textAlign='left';ctx.fillStyle=p[0];ctx.font='bold 11px QUI, sans-serif';
-  ctx.fillText(i===3?'CHỢ MỐI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
+  ctx.fillText(i===5?'THỦ THIÊM  /  Q.2':i===3?'CHỢ MỐI':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
   ctx.font='24px Hem444Panel, QUI, sans-serif';ctx.fillStyle='#fff4d8';
   ctx.fillText(chars[i].evolution.toUpperCase(),96,44,w-107);
   ctx.restore();

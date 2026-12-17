@@ -5,7 +5,8 @@ const regions72=[
   {id:1,title:'Chợ Mối',image:'ban71/z2a.webp',heroes:[3]}
  ]},
  {name:'Ngoài Quận 444',zones:[
-  {id:2,title:'Cống ngầm',sub:'Vùng hoang vắng',image:'film69/b3.webp',heroes:[4]}
+  {id:2,title:'Cống ngầm',sub:'Vùng hoang vắng',image:'film69/b3.webp',heroes:[4]},
+  {id:3,title:'Thủ Thiêm',sub:'Quận 2',image:'ghost/thuthiem.webp',heroes:[5]}
  ]}
 ];
 function showRoster72(d){
@@ -15,9 +16,10 @@ function showRoster72(d){
   ['Dũng','Nhiếp ảnh','Sáu tấm phim. Gọi quái đã quét.'],
   ['Linh','Cung thủ','Giữ cự ly. Đổi tinh thể để cứu đội.'],
   ['Thiện Tori','Thầy giáo','Phi dao đánh dấu. Ẩn mình rồi Xuyên ảnh.'],
-  ['Lâm Di Khang','Nhà khoa học','Thả thiêu thân. Lên đèn, gọi xác.']
+  ['Lâm Di Khang','Nhà khoa học','Thả thiêu thân. Lên đèn, gọi xác.'],
+  ['Dacol','Ghost Star · Quận 2','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.']
  ];
- const base=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp'];
+ const base=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
  const pin=svg('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
  const flare=svg('M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z');
@@ -32,13 +34,15 @@ function showRoster72(d){
   '</div><section class="stage72" id="stage72" aria-label="Người dẫn đội">'+
    '<div id="set72"></div><div id="actor72"></div>'+
    '<div class="read72" aria-live="polite" aria-atomic="true" id="read72"></div>'+
+   '<button type="button" id="dacolSkin72" hidden aria-label="Chọn trang phục Dacol">'+svg('M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3c-1 4-7 4-8 0Z')+'<span>Trang phục</span></button>'+
    '<button type="button" id="form72">'+flare+'<span id="formLabel72"></span></button>'+
   '</section><div class="selectActions"><button class="secondary" id="backSelect">Về menu</button><button class="primary" id="enterHero">Chọn hợp đồng'+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div></div>';
  const remembered=new Map();
  let evolved=false;
  function preview(){
   const c=chars[chosen];
-  const img=evolved?(hunterArt74[c.evo]||'assets/'+(chosen<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[chosen];
+  $('dacolSkin72').hidden=chosen!==5;
+  const img=chosen===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(chosen<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[chosen];
   $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':chosen)+'" src="'+img+'">';
   $('stage72').classList.toggle('evolution72',evolved);
   $('formLabel72').textContent=evolved?'Về dạng thường':'Xem tiến hóa';
@@ -71,6 +75,8 @@ function showRoster72(d){
   $('area72-'+z.id).onclick=()=>choose(remembered.get(z.id)??z.heroes[0]);
   for(const i of z.heroes)$('pick'+i).onclick=()=>choose(i);
  }
+ $('dacolSkin72').onclick=()=>globalThis.Q444Skins.open('dacol');
+ $('dacolSkin72').refreshPreview=()=>{if(mode==='select'&&chosen===5)preview()};
  $('form72').onclick=()=>{evolved=!evolved;preview();if(evolved)globalThis.Q59Sound?.play('evolve',chosen)};
  $('backSelect').onclick=menu;
  $('enterHero').onclick=()=>ldBoard(true);
@@ -102,7 +108,7 @@ function stageActor73(i,evo){
    }
    const time=shown?(t-start)/1000:0;
    const aim=evo&&time<.64;
-   const height=Math.min(h*(evo?.856:.945),w/(evo?[.81,1.02,1.45,2.53,1.36][i]:[.64,.92,.97,.71,1.02][i]));
+   const height=Math.min(h*(evo?.856:.945),w/(evo?[.81,1.02,1.45,2.53,1.36,1.12][i]:[.64,.92,.97,.71,1.02,.72][i]));
    pen.setTransform(cv.width/w,0,0,cv.height/h,0,0);pen.clearRect(0,0,w,h);
    pen.save();
    pen.translate(w*(bird?.565:i===4?.53:i===2?.508:.5),bird?h*.53+34*height/51:h*.983);

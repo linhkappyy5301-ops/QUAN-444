@@ -36,6 +36,14 @@
    'M23 4 30 11 23 19Z M6 12Q9 25 29 20Q15 36 6 20Z',
    'M17 11 23 4 21 11 23 19Z M3 19Q1 2 22 2Q5 3 3 19'],
   // Thiện's glinting lenses, then the blade passing through his shadow.
+  silent:[jade,
+   'M2 8H12L8 13H2ZM1 16H8L5 21H1ZM5 27L19 3H30L21 12H30L16 29L18 20Z',
+   'M5 27L19 15L26 15L16 29L18 20Z',
+   'M19 3H30L20 7L10 21Z M2 8H12L7 10H2Z'],
+  coil:['#c1ffe3',
+   'M9 8L16 2L25 3L30 8L25 14L19 11L20 8L16 10L27 18Q34 26 21 30L7 28L3 23L7 18L17 19L20 22L10 22L12 25L23 24L22 21L10 14Z',
+   'M11 12L26 19L27 24L22 28L7 28L3 23L12 25L23 24L22 21Z',
+   'M22 5L27 8L22 9Z M9 8L16 2L22 3L15 5Z M8 20L15 20L4 22Z'],
   vanish:['#90b9f2',
    'M2 28 10 19 7 14Q6 5 18 2L25 8 26 17 22 21 29 26 13 30 16 26Z M1 10H7L5 13H1Z M2 16H8L6 19H2Z',
    'M8 15 19 7 26 13 24 19 16 25 10 19Z M22 21 29 26 17 27Z',
@@ -69,7 +77,7 @@
  const crystals=['quartz','burst','moon'], names=['Trắng','Tím','Xanh'];
  const icons={
   duy:['rush','claw'], dung:['summon','film'], linh:[null,'switch'],
-  thien:['vanish','pierce'], khang:['lamp','revenant']
+  thien:['vanish','pierce'], khang:['lamp','revenant'], ghost:['silent','coil']
  };
  const mounts=new WeakMap();
  function mount(b,key){

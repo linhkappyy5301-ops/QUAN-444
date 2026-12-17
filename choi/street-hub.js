@@ -166,7 +166,7 @@ const folk=[
  ['hoa','Người mua hàng','Đi dạo',1391,343,'Phố lên đèn trông khác hẳn.'],
  ['chu-bay','Chú Bảy','Kiểm tra xe',562,1120,'Đừng đứng giữa đường xe chạy.']
 ];
-function buildNPC(){return folk.map((a,i)=>({art:a[0],name:a[1],status:a[2],x:a[3],y:a[4],homeX:a[3],homeY:a[4],line:a[5],kind:'npc',phase:i*2.31,moving:i===3||i===4||i===5||i===7||i===9,step:0,face:1}))}
+function buildNPC(){return (globalThis.QGhostResidents?.folk(folk)||folk).map((a,i)=>({art:a[0],name:a[1],status:a[2],x:a[3],y:a[4],homeX:a[3],homeY:a[4],line:a[5],kind:'npc',phase:i*2.31,moving:i===3||i===4||i===5||i===7||i===9,step:0,face:1}))}
 // The same engraved symbols appear on the shop lanterns, pocket map and route cards.
 // Coordinates are local to a 24-unit stamp, drawn with round copper strokes.
 const marks={
@@ -345,9 +345,9 @@ function enter(){
 }
 function rect(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
 function sprite(g,im,x,y,h,flip=1){if(!im?.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()}
-function npcSprite(n,t){const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
+function npcSprite(n,t){if(globalThis.QGhostResidents?.drawHub(c,n,t))return;const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
 function heroSprite(t){
- const i=chosen||0,h=[75,70,72,75,78][i],tick=Math.floor(t*24/1000)/24,cycle=phase%1;
+ const i=chosen||0,h=[75,70,72,75,78,75][i],tick=Math.floor(t*24/1000)/24,cycle=phase%1;
  const costume=['current','currentDung','currentLinh'][i];
  if(globalThis.Q73Rig&&!globalThis.Q4J?.state?.reduce&&(!costume||(globalThis.Q444Skins?.[costume]||'original')==='original')){
   c.save();c.translate(px,py);
@@ -355,6 +355,11 @@ function heroSprite(t){
   const painted=Q73Rig.draw(c,{i,height:h,face:dir,time:tick,move:walking?(sprint?'run':'walk'):'idle',
    cycle,sprint:+sprint,span:sprint?92:68,dx:headingX,dy:headingY});
   c.restore();if(painted)return;
+ }
+ if(i===5){
+  c.save();c.translate(px,py);
+  globalThis.QGhost.rig(c,{i,face:dir,height:h,move:'idle'});
+  c.restore();return;
  }
  if(i===3||i===4){
   const art=globalThis.Q72Art,id=chars[i].normal;
