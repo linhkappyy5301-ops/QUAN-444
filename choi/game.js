@@ -8,7 +8,22 @@ const hunterArt74=Object.freeze({
  'dung-evo':'assets/dung74/dung-evo.webp',
  'dung-evo-face':'assets/dung74/dung-evo-face.png'
 });
-const assets={};for(let name of ['city','sewer','duy-idle','duy-run','duy-jump','duy-attack','dung','linh','crawler','boss','duy-face','dung-face','linh-face','human-idle','human-run','human-jump','human-attack','human-face','dung-evo','linh-evo','dung-evo-face','linh-evo-face','dung-new','linh-new','rival']){const im=new Image();im.src=hunterArt74[name]||(name==='linh-new'?'assets/motion/linh-action.webp':'assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png')+(name.startsWith('human-')?'?v=691':''));assets[name]=im}
+const assets={};
+function loadArt(name){
+ const im=new Image();im.decoding='async';
+ im.src=hunterArt74[name]||(name==='linh-new'?'assets/motion/linh-action.webp':'assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png')+(name.startsWith('human-')?'?v=691':''));
+ return im;
+}
+for(const name of ['city','sewer','duy-idle','duy-attack','crawler','boss','duy-face','dung-face','linh-face','human-idle','human-face','dung-evo','linh-evo','dung-evo-face','linh-evo-face','dung-new','linh-new','rival'])assets[name]=loadArt(name);
+// The profile rig runs on the idle art. Keep standalone legacy cels for
+// cutscenes, fallback and reduced motion without decoding them on every boot.
+for(const name of ['duy-run','duy-jump','human-run','human-jump','human-attack','dung','linh']){
+ let image;
+ Object.defineProperty(assets,name,{enumerable:true,get:()=>image??=loadArt(name)});
+}
+if(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+ for(const name of ['duy-run','duy-jump','human-run','human-jump','human-attack'])void assets[name];
+}
 const loaded=n=>assets[n]&&assets[n].complete&&assets[n].naturalWidth>0;
 
 const chars=[

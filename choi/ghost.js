@@ -173,8 +173,7 @@
  function rig(c,opt){
   const {move='idle',evo=false,face=1,time=0,cycle=0,progress=0,alpha=1}=opt;
   const t=time, Still=J.reduce, p=clamp(progress,0,1);
-  const dx=opt.dx??face,dy=opt.dy||0,sign=Math.abs(dx)>.05?Math.sign(dx):face;
-  const h=opt.height||(evo?86:75),run=!Still&&(move==='walk'||move==='run');
+  const h=opt.height||(evo?86:75),stride=opt.run??+(move==='walk'||move==='run');
   const strike=!evo&&(move==='attack'||move==='ult')&&p>.23&&p<.73;
   const dash=move==='dash'||move==='skill';
   const key=evo?'evolve':strike?'strike':dash||move==='jump'?'run':'idle';
@@ -183,55 +182,61 @@
   if(!ready(image))return false;
   const pulse=Math.sin(p*Math.PI);
   c.save();c.globalAlpha*=alpha;c.imageSmoothingEnabled=true;
-  c.scale(sign,1);
+  c.scale(face,1);
   if(image===sprites.strike||image===sprites.run||Still){
    const H=h*(image===sprites.run?.92:image===sprites.strike?.955:1),W=H*image.naturalWidth/image.naturalHeight;
    c.drawImage(image,-W*(image===sprites.strike?.42:.5),-H,W,H);
    c.restore();return true;
   }
   const S=prepare(image,evo),W=h*S.w/S.h;
-  const model=G.nb3Pose(run?move:'idle',run?cycle*8:t*3.2,Math.abs(dx),dy);
-  const bob=run?-model.bob*.014:.004*Math.sin(t*3.2);
-  const lean=run?.065*Math.abs(dx):move==='hit'?-.13*pulse:move==='attack'?.1*pulse:move==='ult'?.085*pulse:.008*Math.cos(t*2.8);
-  const sink=move==='land'?.066*pulse:move==='hit'?.032*pulse:0;
+  // Reuse a partial stride for the evolved form's takeoff and dash.
+  // This leaves the ground stride intact when the feet touch down.
+  const leap=evo&&move==='jump',slide=evo&&move==='dash';
+  const run=leap?.86*pulse:slide?pulse:stride;
+  const phase=leap?.48+.36*p:slide?.86+.19*p:cycle;
+  const model=run?G.nb3Pose(move==='walk'?'walk':'run',phase*8):null;
+  const bob=(1-run)*.004*Math.sin(t*3.2)-(model?.bob||0)*.014*run;
+  const shot=evo&&move==='attack'?.22*pulse59(p,.34,.82)-.095*pulse59(p,.13,.27):0;
+  const lean=slide?.34*run:leap?(.23-.3*p)*run:move==='hit'?-.13*pulse:
+   move==='attack'?(evo?shot:.1*pulse):move==='ult'?.085*pulse:.065*run+.008*(1-run)*Math.cos(t*2.8);
+  const sink=slide?.067*run:move==='land'?.066*pulse:move==='hit'?.032*pulse:shot*.08;
   const hips=S.hem+bob+sink;
   const rise=move==='evolve'&&!Still?.065*pulse:0;
   c.translate(-W*.5,-h*(1+rise));
-  function stamp(part,x,y,angle=0){
-   c.save();c.translate(x*W,y*h);c.rotate(angle);c.drawImage(part.cv,(part.x-x)*W,(part.y-y)*h,W*part.cv.width/S.w,h*part.cv.height/S.h);c.restore();
+  function stamp(part){
+   c.drawImage(part.cv,part.x*W,part.y*h,W*part.cv.width/S.w,h*part.cv.height/S.h);
   }
   if(!run){
    // Keep the complete stationary cel for the original silhouette.
    c.save();c.translate(.5*W,h*hips);c.rotate(lean);c.translate(-.5*W,-h*S.hem);
-   stamp(S.torso,.5,S.hem);c.restore();
+   stamp(S.torso);c.restore();
    for(const leg of S.legs){
-    stamp(leg.thigh,leg.ax,S.hem);stamp(leg.shin,leg.ax,.77);stamp(leg.foot,leg.ax,S.boot);
+    stamp(leg.thigh);stamp(leg.shin);stamp(leg.foot);
    }
   }else{
    function segment(piece,ax,a,b,u,v,x,y){
     c.save();c.translate(u,v);c.rotate(Math.atan2(u-x,y-v));
     c.scale(1,Math.hypot(x-u,y-v)/(h*(b-a)));c.translate(-ax*W,-a*h);
-    stamp(piece,ax,a);c.restore();
+    stamp(piece);c.restore();
    }
    function drawLeg(j){
     const seg=S.legs[j],leg=j?model.l:model.r;
-    const xx=seg.ax*W,step=(move==='walk'?.011:.014)*h;
-    const x=(.5+(j?.106:-.106))*W,y=hips*h;
-    const u=xx*.43+.57*x+step*leg.knee[0],v=y+h*.122+step*.09*leg.knee[1];
+    const xx=seg.ax*W,step=run*(move==='walk'?.011:.014)*h;
+    const x=xx+((.5+(j?.106:-.106))*W-xx)*run,y=hips*h;
+    const u=xx*.43+.57*x+step*leg.knee[0],v=y+h*(.77-S.hem+(.122-.77+S.hem)*run)+step*.09*leg.knee[1];
     const X=(xx*.42+x*.58)+step*leg.ankle[0];
     const lift=Math.max(0,-leg.ankle[1]-2.6)*.011;
-    const Y=(S.boot-lift+.008*dy*leg.ankle[2])*h;
+    const Y=(S.boot-lift*run)*h;
     c.save();c.strokeStyle='#302734';c.lineWidth=h*.082;c.lineCap='round';
     c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineTo(X,Y);c.stroke();c.restore();
     segment(seg.thigh,seg.ax,S.hem,.77,x,y,u,v);
     segment(seg.shin,seg.ax,.77,S.boot,u,v,X,Y);
-    c.save();c.translate(X-xx,Y-h*S.boot);
-    stamp(seg.foot,seg.ax,S.boot,clamp((leg.toe[1]-leg.ankle[1])*.125,-.27,.27));c.restore();
+    c.save();c.translate(X,Y);c.rotate(run*clamp((leg.toe[1]-leg.ankle[1])*.125,-.27,.27));
+    c.translate(-xx,-h*S.boot);stamp(seg.foot);c.restore();
    }
-   const front=model.r.ankle[2]>model.l.ankle[2]?0:1;
-   drawLeg(1-front);drawLeg(front);
+   drawLeg(1);drawLeg(0);
    c.save();c.translate(.5*W,h*hips);c.rotate(lean);c.translate(-.5*W,-h*S.hem);
-   stamp(S.torso,.5,S.hem);c.restore();
+   stamp(S.torso);c.restore();
   }
   c.restore();return true;
  }
@@ -239,22 +244,22 @@
  G.Q72Art.rig=function(c,opt){return opt.i===ID?rig(c,opt):baseRig.apply(this,arguments)};
  function actor(c,o,t,q,moving,alpha,isPlayer){
   const timing=isPlayer&&G.Q444LivingWorld?.attackPose(o),fx=isPlayer&&FX.pose(ID);
-  const dash=o.dash>0,face=timing?.face||o.face||1;
+  const dash=o.dash>0,face=timing?.face||fx?.dir||o.face||1;
   const g=sample59(ID,o,t,moving,isPlayer,face,J.reduce,dash,!!timing||!!fx);
   if(!J.reduce&&isPlayer&&t-g.prints[g.next].time<.245){
    c.save();shoeSpray57(g,t,alpha);c.restore();
   }
-  let move=g.run?g.weight>.67?'run':'walk':'idle',progress=0;
+  let move=g.stride?g.fast?'run':'walk':'idle',progress=0;
   if(dash){move='dash';progress=1-o.dash/.235}
   else if(timing){move='attack';progress=timing.progress}
   else if(fx){move=fx.kind;progress=fx.age/fx.duration}
   else if(t-g.hurt<.21){move='hit';progress=(t-g.hurt)/.21}
-  else if(g.air)move='jump';
+  else if(g.air){move='jump';progress=.5-(o.vz||0)/496}
   else if(t-g.land<.17){move='land';progress=(t-g.land)/.17}
-  const dx=Math.sin(g.sector*tau/8),dy=Math.cos(g.sector*tau/8),evo=isPlayer&&over>0;
+  const evo=isPlayer&&over>0;
   c.save();c.translate(q[0],q[1]);
-  const ok=rig(c,{move,progress,evo,time:J.clock,cycle:g.cycle,face,
-   dx:timing?face*Math.abs(dx):dx,dy,alpha:veil>0?.46*alpha:alpha});
+  const ok=rig(c,{move,progress,evo,time:J.clock,cycle:(g.cycle+.75)%1,face:g.side,
+   run:g.stride,alpha:veil>0?.46*alpha:alpha});
   if(isPlayer){
    const y=evo?-92:-82;
    for(let j=0;j<3;j++){

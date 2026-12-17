@@ -148,7 +148,8 @@ function update(){
 // The slower cadence here makes the poses easy to compare at wardrobe scale.
 function animate(ms){
  if(!sheet.open)return;
- const t=Math.floor(Math.max(0,ms-started)*.024)/24,cycle=t*1.88%1,phase=(cycle*2+.5)%1;
+ const elapsed=Math.max(0,ms-started)*.001;
+ const t=move==='run'?elapsed:Math.floor(elapsed*24)/24,cycle=t*1.88%1,phase=(cycle*2+.5)%1;
  const ranged=who!=='duy',hero=who==='dung'?1:ranged?2:0,step=Math.floor(t)%3;
  const still=!!globalThis.Q4J?.state?.reduce,p=clamp((t%1)/.62,0,1);
  const run=move==='run',attack=move==='attack',jump=move==='jump';
@@ -161,13 +162,22 @@ function animate(ms){
   const y=230-(still?0:jump?Math.sin(Math.PI*(t%1))*22:flight*8+(bound?10:0));
   g.clearRect(0,0,c.width,c.height);g.save();
   if(who==='dacol'){
-   g.translate(130,y);
-   const drawn=globalThis.QGhost?.rig?.(g,{i:5,evo,skin:preview,time:t,cycle,move:action,dx:1,dy:0,progress:p,height:evo?193:172});
+   g.translate(130,run?230:y);
+   const drawn=globalThis.QGhost?.rig?.(g,{i:5,evo,skin:preview,time:t,cycle,move:action,face:1,progress:jump?t%1:p,height:evo?193:172});
    if(!drawn){
     g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';
     g.fillText('Đang tải…',0,-100);
    }
    g.restore();continue;
+  }
+  // Show the same gait in the wardrobe and the street. Scale the travel
+  // with the preview so the feet keep their full stride on both canvases.
+  if(run&&!still&&preview==='original'&&globalThis.Q73Rig){
+   const height=hero===2?(evo?157:162):hero===1?(evo?175:162):(evo?196:180);
+   const actual=evo?(hero===2?82:84):[75,70,72][hero];
+   g.translate(hero===1?116:126,230);
+   const drawn=Q73Rig.draw(g,{i:hero,evo,move:'run',cycle,time:t,height,span:stride59[hero].span*height/actual});
+   g.restore();if(drawn)continue;g.save();
   }
   if(!ranged&&!still&&globalThis.Duy24){
    const clock=Duy24.tick(t)/24,k=clamp(clock%1/.62,0,1);
