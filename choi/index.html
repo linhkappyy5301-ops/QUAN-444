@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="thumb24.css?v=700">
 <style>.lw-cinematic #hud,.lw-cinematic #gamebar,.lw-cinematic #supportDock,.lw-cinematic #touch,.lw-cinematic #keyboard,.lw-cinematic #u4,.lw-cinematic #notice,.lw-cinematic #ldRadio,.lw-cinematic #ldEffects,.lw-cinematic #q4Banner,.lw-cinematic #q4Pill{visibility:hidden!important}</style><link rel="stylesheet" href="street-hub.css"><link rel="stylesheet" href="quick60.css"><link rel="stylesheet" href="board60.css"><link rel="stylesheet" href="focus60.css"><link rel="stylesheet" href="signal61.css?v=67"><link rel="stylesheet" href="observe62.css"><link rel="stylesheet" href="risks64.css"><link rel="stylesheet" href="touch64.css"><link rel="stylesheet" href="sound65.css"><link rel="stylesheet" href="menu67.css?v=700"><link rel="stylesheet" href="keo68.css?v=68"><link rel="stylesheet" href="film69.css?v=69"><link rel="stylesheet" href="brief70.css?v=691"><link rel="stylesheet" href="talent70.css?v=691"><link rel="stylesheet" href="ban71.css?v=692">
 <link rel="preload" as="image" fetchpriority="low" href="assets/ban71/look.webp"><link rel="preload" as="image" fetchpriority="low" href="assets/ban71/slam.webp"><link rel="preload" as="image" fetchpriority="low" href="assets/ban71/bay.webp">
-<link rel="stylesheet" href="roster72.css?v=711dacol2"></head><body>
+<link rel="stylesheet" href="roster72.css?v=711dacol2">
+<link rel="stylesheet" href="life72.css?v=720"></head><body>
 <audio id="music" preload="none" loop src="nhac/444/save-low.mp3?mix=63"></audio><main id="app">
 <div id="viewport"><canvas id="game" width="960" height="540" aria-label="Quận 444 · bản đồ 2.5D"></canvas><div class="crt"></div>
 <header id="hud" class="hidden">
@@ -47,13 +48,14 @@
    <p>Một quận không có trên bản đồ Sài Gòn.</p>
    <nav aria-label="Menu chính" id="nav57">
     <button class="hot57" id="start" data-ink="map">THÁM HIỂM</button>
+    <button id="life72Open" type="button" aria-haspopup="dialog" aria-controls="life72" hidden>SỐNG Ở 444</button>
     <button id="district60" data-ink="map">VÀO PHỐ</button>
     <button id="headquarters" data-ink="home">TRỤ SỞ</button>
     <button id="how" data-ink="book">CÁCH CHƠI</button>
     <button id="prefs57" data-ink="adjust">CÀI ĐẶT</button>
    </nav>
   </div>
-  <footer class="ldTitleFooter"><div><span>ALPHA 7.1.3</span> <b>DACOL · QUẬN 2</b></div><span><kbd>↵</kbd> Chọn　<kbd>?</kbd> Phím</span></footer>
+  <footer class="ldTitleFooter"><div><span>ALPHA 7.2.0</span> <b>NHỊP SỐNG TÔN ĐẢN</b></div><span><kbd>↵</kbd> Chọn　<kbd>?</kbd> Phím</span></footer>
  </div>
  <div id="dialog" class="hidden" role="dialog" aria-modal="true"></div>
 </section>
@@ -69,4 +71,7 @@
 <script src="duo72.js?v=711dacol2"></script>
 <script src="ghost.js?v=712"></script>
 <script src="npc-ghost.js?v=711dacol2"></script>
+<dialog id="life72" aria-labelledby="lifeTitle72"></dialog>
+<script src="life72-data.js?v=720"></script>
+<script src="life72.js?v=720"></script>
 </body></html>
