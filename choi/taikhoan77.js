@@ -140,11 +140,21 @@
  function daily(){
   const t=today();let s=read(DAILY,null);
   if(!s||typeof s!=='object')s={streak:0,best:0,last:'',claimed:'',day:'',orders:[],chest:false};
-  if(s.day!==t){
+  // The wallet and the rewards it has received are saved together.
+  const saved=LD.missions82?.daily;
+  if(saved?.day===t&&Array.isArray(saved.orders)&&saved.orders.length===3&&saved.orders.every(o=>ORDERS.some(d=>d.id===o?.id))){
+   s.day=t;s.orders=saved.orders;s.chest=!!saved.chest;
+  }
+  if(s.day!==t||!Array.isArray(s.orders)||s.orders.length!==3||!s.orders.every(o=>ORDERS.some(d=>d.id===o?.id))){
    let h=hash(t+(store.cur||'')),pool=ORDERS.slice(),pick=[];
    // One "win" order at most, so a day never needs two different contract goals.
    while(pick.length<3&&pool.length){const o=pool.splice(h%pool.length,1)[0];h=hash(h+'x');if(pick.some(p=>p.k===o.k))continue;pick.push(o)}
    s.day=t;s.chest=false;s.orders=pick.map(o=>({id:o.id,have:0,done:false}));
+  }
+  for(const o of s.orders){
+   const n=ORDERS.find(x=>x.id===o.id).n;
+   o.have=o.done?n:Math.max(0,Math.min(n-1,Math.floor(Number(o.have)||0)));
+   o.done=o.have===n;
   }
   return s;
  }
@@ -158,7 +168,7 @@
   const r=LADDER[(D.streak-1)%7];pay(r);saveD();return r;
  }
  function welcome(){
-  D=daily();saveD();chip();
+  D=daily();saveD();chip();G.Q82?.refresh();
   if(D.claimed===today())return;
   const next=D.last===yesterday()?D.streak+1:1,slot=(next-1)%7;
   const d=dialog('tk77day',
@@ -172,37 +182,12 @@
    setTimeout(()=>{d.close();chip();if(r)toast(IC.gift+'<span><b>Điểm danh đêm '+D.streak+'</b>'+rewardText(r)+'</span>')},620);
   };
  }
- // Orders progress from deltas of the game's own counters, so they never
- // touch combat code and cannot double count across reloads.
- const last={kill:null,scan:null,gem:null,win:null};
- function read4(){
-  let k=0,s=0,g=0,w=0;
-  try{k=kills|0}catch{}try{s=archive.length|0}catch{}try{g=totalCrystals|0}catch{}try{w=LD.completed|0}catch{}
-  return {kill:k,scan:s,gem:g,win:w};
- }
+ // Contract actions, not sampled HUD counters, now advance the orders.
  function tick(){
   if(!D||leaving)return;
-  if(D.day!==today()){D=daily();saveD();chip()}
-  const now=read4();let moved=false;
-  for(const key of Object.keys(last)){
-   const prev=last[key];last[key]=now[key];
-   if(prev===null||now[key]<=prev)continue;
-   const add=now[key]-prev;
-   for(const o of D.orders){
-    const def=ORDERS.find(x=>x.id===o.id);
-    if(!def||o.done||def.k!==key)continue;
-    o.have=Math.min(def.n,o.have+add);moved=true;
-    if(o.have>=def.n){o.done=true;pay(ORDER_PAY);toast(IC.check+'<span><b>Nhật lệnh xong · '+esc(def.t)+'</b>'+rewardText(ORDER_PAY)+'</span>')}
-   }
-  }
-  if(moved){
-   if(!D.chest&&D.orders.length&&D.orders.every(o=>o.done)){
-    D.chest=true;pay(CHEST);
-    setTimeout(()=>toast(IC.gift+'<span><b>Rương nhật lệnh</b>Đủ 3 lệnh hôm nay · '+rewardText(CHEST)+'</span>'),3800);
-   }
-   saveD();chip();
-  }
+  if(D.day!==today()){D=daily();saveD();chip();G.Q82?.refresh()}
  }
+ function reflect(){if(D&&!leaving){saveD();chip()}}
 
  // ---------- Menu chip + account panel ----------
  function nextRecruit(){
@@ -221,7 +206,7 @@
   b.setAttribute('aria-label','Tài khoản '+acct().name+', chuỗi '+(D?.streak||0)+' ngày, nhật lệnh '+done+' trên 3');
  }
  function panel(){
-  if(!D)D=daily();
+  tick();if(!D)D=daily();
   const a=acct(),nr=nextRecruit();
   const d=dialog('tk77panel',
    '<header>QUẬN 444　/　'+esc(a.email||'CHƠI KHÁCH')+'</header><h2>'+esc(a.name)+'</h2>'+
@@ -309,11 +294,11 @@
   if(store.cur&&store.accounts[store.cur]&&(SS.getItem(SESSION)===store.cur||params.has('khach'))){
    SS.setItem(SESSION,store.cur);D=daily();saveD();chip();if(!params.has('khach'))welcome();
   }else gate();
-  Object.assign(last,read4());
+  G.Q82?.refresh();
   setInterval(tick,700);
   // Some menus rebuild the title bar; keep the chip in place.
   new MutationObserver(()=>{if(!doc.getElementById('tk77chip'))chip()}).observe(doc.getElementById('overlay')||doc.body,{childList:true,subtree:true});
  }
- G.Q77Acc=Object.freeze({get account(){return acct()},get daily(){return D},login,logout,panel,restart,transfer,tick,ORDERS,LADDER});
+ G.Q77Acc=Object.freeze({get account(){return acct()},get daily(){return D},login,logout,panel,restart,transfer,tick,ORDERS,LADDER,ORDER_PAY,CHEST,reflect});
  doc.readyState==='loading'?doc.addEventListener('DOMContentLoaded',boot):boot();
 })();

@@ -27,7 +27,7 @@
    ['.clues72','Điều tra','Tìm câu trả lời','Chạm <b>Tìm manh mối</b>, mở dòng gợi ý rồi chọn câu sáng lên. Thắng kèo săn cũng cho 1 manh mối.','Tìm manh mối'],
    ['.studio72','Thu âm','Đưa nhân chứng lên đài','Giữ hẹn rồi vào đây bấm <b>Thu</b> với âm chọn sẵn. Giữ bản thu đến Chủ nhật để tuần sau có 1 manh mối.','Thu âm'],
    ['.mission72','Diễn live','Lên sân khấu để mạnh hơn','Thu một mình +1 tiếng tăm, mời Dacol với 12 xu +2. Có bản thu và đủ 2, <b>Diễn live</b> giúp kèo tới mạnh hơn 10%.','Xem kèo'],
-   ['.crew72','Gặp đội','Làm quen với đồng đội','Ở đây bạn trò chuyện để tăng thân tình. Thắng 3 hợp đồng mở Linh. Muốn đổi người trước trận, chọn <b>Đổi đồ & đội</b>.','Gặp đội'],
+   ['.crew72','Gặp đội','Làm quen với đồng đội','Vào buổi tối, chọn <b>Phương Linh</b> rồi rủ đi chơi để mở cô ấy. Muốn đổi người trước trận, chọn <b>Đổi đồ & đội</b>.','Gặp đội'],
    ['.mission72','Săn dị thể','Chọn trận vừa sức','Chạm <b>Săn dị thể</b>, chọn hạng F. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
    ['.dock72 [data-life=book]','Sổ tay','Xem những gì đã giữ lại','<b>Nhật ký</b> lưu việc và lời hẹn. <b>Đồ lụm</b> lưu quà. <b>Thân tình</b> ghi người đã gặp. Quét lọ xanh sau khi hạ quái để thêm <b>Tiêu bản</b>.','Sổ tay'],
    ['.dock72 [data-life=radio]','Radio 444','Nghe kết truyện','Trong tuần, đài cho biết còn thiếu bao nhiêu manh mối. Hết <b>14 lượt</b>, Tín phát kết truyện. Có thể nghe lại các tuần cũ.','Mở đài'],
@@ -182,7 +182,7 @@
   const touch=G.U4?.touch||matchMedia('(pointer:coarse)').matches;
   if(screen==='crew')teach(root,screen,[
    ['Gặp đội','Chọn người để trò chuyện, kể cả khi chưa mở khóa. Trả lời mới mất lượt.'],
-   ['Chiêu mộ','Thắng 3 hợp đồng mở Linh. Sau đó thắng 2 kèo có quét quái sống để mở Dũng.'],
+   ['Chiêu mộ','Hẹn Linh đi chơi một tối để mở cô ấy. Sau đó thắng 2 kèo có quét quái sống để mở Dũng.'],
    ['Hỗ trợ',touch?'Trong trận, chạm chân dung để gọi đồng đội hỗ trợ.':'Trong trận, bấm 1 hoặc 2 để gọi đồng đội hỗ trợ.']
   ]);
   if(screen==='studio'&&G.Q72Life.read().slot%2===0)teach(root,screen,[

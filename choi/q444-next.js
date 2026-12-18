@@ -68,7 +68,18 @@ ldTryInteract=function(force=false){if(mode!=='play')return false;const sample=s
 function resumePerson(n,msg){n.done=true;play();if(msg)toast(msg)}
 const summonHeal=12;
 const CRYSTALS=[{name:'Thạch Anh Trắng',cost:22,cd:8,col:'#dfefe2',desc:'Khiên 5s và kết tinh kẻ địch quanh mình'},{name:'Tinh Thể Tím',cost:26,cd:7,col:'#c0a1dc',desc:'Bùng nổ diện rộng, sát thương và choáng'},{name:'Nguyệt Thạch Xanh',cost:24,cd:9,col:'#8dcad5',desc:'Hồi máu và đóng băng mục tiêu gần nhất'}];
-function skillSpec(index=0){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới địch nhìn thấy trong tầm xa; dạng Quái tầm 340'}:{name:'Thiết Trảo',cost:22,cd:5,desc:'Quét cận chiến và làm choáng'};
+function skillSpec(index=0){
+ const kit=globalThis.Q82Combat;
+ if(kit?.locked(active,index))return {name:kit.base(active,index),locked:true,cost:0,cd:0,desc:'Mở tại Nhiệm vụ → Chiêu'};
+ const sample=kit?.sample(active,index);
+ if(sample)return sample;
+ if(kit?.cycle(active,index)){
+  const s=nativeSkill(0);
+  return {...s,cycle:true,desc:s.desc+' Tự đổi sau khi dùng.'};
+ }
+ return nativeSkill(index);
+}
+function nativeSkill(index){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới địch nhìn thấy trong tầm xa; dạng Quái tầm 340'}:{name:'Thiết Trảo',cost:22,cd:5,desc:'Quét cận chiến và làm choáng'};
  if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi dị thể trong 10 giây. Mỗi địch nó hạ hồi '+summonHeal+' HP cho Dũng.'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
  if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};
@@ -76,13 +87,25 @@ function skillSpec(index=0){if(active===0)return index===0?{name:'Đột kích H
 function damage(e,n,own=true){if(!e||e.dead)return false;return e===boss?hitBoss(n,own):hitEnemy(e,n,own)}
 // Capture only accepted casts. Click, key and public API share this single entry.
 function q4Use(index){
- const fx=globalThis.Q59FX;
- return fx?fx.skill(index,()=>trySkill(index)):trySkill(index);
+ if(mode!=='play'||!player||!party[active]||![0,1].includes(index))return false;
+ const s=skillSpec(index),fx=globalThis.Q59FX;
+ if(s.locked){toast('Chiêu 2 đang khóa · Nhiệm vụ → Chiêu');return false}
+ const perform=()=>trySkill(index,s);
+ const ok=fx?fx.skill(index,perform,s):perform();
+ if(!ok)return false;
+ if(s.cycle){
+  if(active===2)Q.crystal=(Q.crystal+1)%CRYSTALS.length;
+  else Q.selected=(Q.selected+1)%Math.max(1,scans().length);
+ }
+ refreshDock();
+ globalThis.Q82Combat?.record(index,s);
+ return true;
 }
-function trySkill(index){if(mode!=='play'||!player||!party[active]||!([0,1].includes(index)))return false;const s=skillSpec(index),p=party[active];
- if(index===1&&(active===1||active===2)){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('CHƯA CÓ HỒ SƠ DỊ THỂ · QUÉT TRƯỚC');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
+function trySkill(index,s){const p=party[active];
+ if(!s.sample&&!s.cycle&&index===1&&(active===1||active===2)){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('CHƯA CÓ HỒ SƠ DỊ THỂ · QUÉT TRƯỚC');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
  if(Q.cool[index]>0||p.energy<s.cost){toast(Q.cool[index]>0?'KỸ NĂNG ĐANG HỒI':'KHÔNG ĐỦ EN');return false}
  const spend=()=>{p.energy-=s.cost;Q.cool[index]=s.cd;player.attack=.32};
+ if(s.sample)return globalThis.Q82Combat.cast(s,p,spend);
  if(active>=3){
   if(!globalThis.Q72Duo.cast(index,spend))return false;
   refreshDock();return true;
@@ -200,10 +223,10 @@ function inputSkill(i){
  q4Use(i);
 }
 function buildDock(){const root=document.getElementById('u4')||document.getElementById('viewport');if(!root||typeof root.appendChild!=='function')return;const el=document.createElement('div');el.id='q4skills';el.className='hidden';el.innerHTML='<button id="q4skill0" type="button" aria-label="Kỹ năng đặc biệt U hoặc R"><b>U</b><span></span><small></small></button><button id="q4skill1" type="button" aria-label="Kỹ năng phụ I hoặc V"><b>I</b><span></span><small></small></button><button id="q4dossierBtn" type="button" aria-label="Mở hồ sơ dị thể"><b>B</b><span>Hồ sơ</span><small>QUÁI ĐÃ QUÉT</small></button>';root.appendChild(el);Q.dock=el;for(let i=0;i<2;i++)bindSkill(document.getElementById('q4skill'+i),i);document.getElementById('q4dossierBtn').addEventListener('click',e=>{e.stopPropagation();if(mode==='play')showArchive(true)});refreshDock()}
-function refreshDock(){if(!Q.dock||!party[active])return;Q.dock.classList.toggle('hidden',mode!=='play');if(globalThis.Q59Verbs?.refresh())return;for(let i=0;i<2;i++){let b=$('q4skill'+i),s=skillSpec(i);b.querySelector('span').textContent=s.name;b.querySelector('small').textContent=Q.cool[i]>0?Q.cool[i].toFixed(1)+'s':s.cost?s.cost+' EN · '+s.cd+'s':'CHỌN';b.title=s.desc;b.disabled=Q.cool[i]>.01||party[active].energy<s.cost}}
+function refreshDock(){if(!Q.dock||!party[active])return;Q.dock.classList.toggle('hidden',mode!=='play');if(globalThis.Q59Verbs?.refresh())return;for(let i=0;i<2;i++){let b=$('q4skill'+i),s=skillSpec(i);b.querySelector('span').textContent=s.name;b.querySelector('small').textContent=Q.cool[i]>0?Q.cool[i].toFixed(1)+'s':s.cost?s.cost+' EN · '+s.cd+'s':'CHỌN';b.title=s.desc;b.disabled=!!s.locked||Q.cool[i]>.01||party[active].energy<s.cost}}
 const oldUi=ui;ui=function(v){oldUi(v);if(Q.dock)Q.dock.classList.toggle('hidden',!v);refreshDock()};
 document.addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;const k=(e.key||'').toLowerCase();if(k==='u'||k==='i'||k==='r'||k==='v'){e.preventDefault();inputSkill(k==='u'||k==='r'?0:1)}if(k==='b'){e.preventDefault();showArchive(true)}});
-const oldHow=how;how=function(fromGame=false){oldHow(fromGame);const d=$('dialog');if(d&&typeof d.insertAdjacentHTML==='function')d.insertAdjacentHTML('beforeend','<div class="q4intro"><b>U / R</b> kỹ năng đặc biệt · <b>I / V</b> kỹ năng phụ / đổi tinh thể, dị thể · <b>B</b> hồ sơ. Bấm 1 hoặc 2 gọi đồng đội. Trong 2 giây, đánh trúng địch có dấu đôi để hồi tối đa 10 EN một lần.</div>')};
+const oldHow=how;how=function(fromGame=false){oldHow(fromGame);const d=$('dialog');if(d&&typeof d.insertAdjacentHTML==='function')d.insertAdjacentHTML('beforeend','<div class="q4intro"><b>U / R</b> kỹ năng đặc biệt · <b>I / V</b> mở chiêu 2 ở Nhiệm vụ → Chiêu · <b>B</b> hồ sơ. Bấm 1 hoặc 2 gọi đồng đội. Trong 2 giây, đánh trúng địch có dấu đôi để hồi tối đa 10 EN một lần.</div>')};
 // New score duel — deck selection uses only collected cards; loaners are practice-only.
 ldCards=function(){const owned=LD.cards.filter(id=>R.byId[id]);let html='<div class="q4intro">Đấu điểm · 5 lượt · 1 điểm cho mỗi lượt thắng. Chọn TẤN CÔNG (ATK) hoặc PHÒNG THỦ (DEF). Năng lượng đầu 5, hồi 3/lượt, tối đa 9. Cộng hưởng cùng hệ +350, cùng nguồn gốc +300 và quen địa bàn +200 (xét hai thẻ trước). Khắc hệ +450. Máu → Sắt → Điện → Máu; Ảnh → Bóng → Tinh thể → Ảnh; Ô nhiễm → Thủy → Hư Không → Ô nhiễm.</div><div class="q4cardGrid">'+owned.map(id=>cardHTML(R.byId[id])).join('')+'</div>';ldModal('KHO THẺ BÀI','HỒ SƠ VẬT CHỨNG',html,[['ĐẤU ĐIỂM',deckScreen],['HỒ SƠ DỊ THỂ',()=>showArchive(false)],['VỀ TRỤ SỞ',ldHQ]],'cards5')};
 function deckScreen(){const owned=LD.cards.filter(id=>R.byId[id]);if(!Q.deck)Q.deck=owned.slice(0,8);Q.deck=Q.deck.filter(id=>owned.includes(id));let count=Q.deck.length;

@@ -12,8 +12,8 @@
  const valid=i=>Number.isInteger(i)&&i>=0&&i<chars.length;
  const ids=list=>Array.isArray(list)?[...new Set(list.filter(valid))]:[];
  const old=LD.roster75;
- // 7.7: recruit goals are one step longer. Heroes already joined stay joined.
- const NEED={linh:3,scans:2,clean:3,rites:3,voices:3};
+ // Membership from older saves is permanent. Only a completed evening outing recruits Linh.
+ const NEED={scans:2,clean:3,rites:3,voices:3};
  const number=(a,max)=>Number.isInteger(a)&&a>=0?Math.min(max,a):0;
  const state=LD.roster75={
   v:1,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,NEED.clean),
@@ -33,7 +33,13 @@
   const island=G.Q72Life?.read?.();
   if(island?.journal?.some(x=>x.kind==='mission'))join(island.hero);
  }
- if(LD.completed>=NEED.linh)join(2);
+ // The calendar writes its receipt first. Recover if the tab closed between
+ // that write and the profile save. Unrelated Linh errands never qualify.
+ function recruitLinh(){
+  if(unlocked(2)||!G.Q72Life?.datedLinh?.())return false;
+  join(2);ldSave();return true;
+ }
+ recruitLinh();
  state.voices=state.voices.filter(unlocked);
  state.main=unlocked(state.main)?state.main:0;
  chosen=state.main;
@@ -51,14 +57,14 @@
  const conditions=[
   'Người đầu tiên của Xuân Về.',
   'Sau khi có Linh, thắng 2 kèo mà trong kèo có quét một dị thể sống.',
-  'Hoàn thành 3 hợp đồng.',
+  'Buổi tối, vào Gặp đội và rủ Phương Linh đi chơi.',
   'Đủ Xuân Về, thắng 3 kèo liền không trúng đòn.',
   'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
   'Đủ Xuân Về, thắng kèo có tiến hóa với 3 đội trưởng khác nhau.'
  ];
  function progress(i){
   if(unlocked(i))return 'Đã mở';
-  if(i===2)return Math.min(NEED.linh,LD.completed)+'/'+NEED.linh+' hợp đồng';
+  if(i===2)return '0/1 buổi hẹn tối';
   if(i===1)return unlocked(2)?state.scans+'/'+NEED.scans+' kèo quét':'Cần mở Linh';
   if(!trio())return 'Cần đủ Xuân Về';
   if(i===3)return state.clean+'/'+NEED.clean+' kèo liền';
@@ -103,7 +109,6 @@
      if(state.voices.length>=NEED.voices)join(5);
     }
    }else if(unlocked(2)&&r.scan&&++state.scans>=NEED.scans)join(1);
-   if(LD.completed>=NEED.linh)join(2);
   }
   const recruits=state.joined.slice(had);
   if(recruits.length)return '<div class="join75" role="status"><strong>GIA NHẬP ĐỘI</strong>'+
@@ -159,7 +164,7 @@
   }
   if(!openTeam(go,true))return go(chosen);
  };
- G.Q75=Object.freeze({regions,launchReady,unlocked,condition:i=>conditions[i]||'',progress,supports,openTeam,
+ G.Q75=Object.freeze({regions,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
   region:i=>regions.find(a=>a.heroes.includes(i))?.name||'',enemyDamage,scanned,action,settle,
   get main(){return state.main},get count(){return state.joined.length}});
 })();

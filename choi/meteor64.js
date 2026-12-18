@@ -72,7 +72,7 @@
   if(!r.active||e.dead)return;
   e.dead=true;r.active=false;r.phase=won?'won':'fled';r.warn=r.strike=null;r.age=0;
   if(won&&!r.paid){
-   r.paid=true;LD.coins+=r.reward;ldSave();
+   r.paid=true;LD.coins+=r.reward;G.Q82?.defeat(e);ldSave();
    burst(e.x,e.y,'#ffe99a',32);ring(e.x,e.y,'#88fff9',135,.52);
    for(const f of [523,784,1047])sound(f,.43,'sine',.035);
   }else sound(390,.5,'triangle',.04);

@@ -4,7 +4,14 @@
  const G=globalThis;
  if(G.Q444CutEvents||typeof update!=='function'||typeof Q4==='undefined')return;
  let room,team,guardian,awakened,defeated,meteor,transformed=false;
- let hits=0,danger=false,horde=false;
+ let hits=0,danger=false,horde=false,backlog=0,combo=0;
+ // Cut at the second wave rather than stacking location clips on the
+ // deployment film. The hints are memories, not extra spawns or tasks.
+ const memory={
+  xe:'garage', 'sg_bai-xe-vo-chu':'garage',
+  cho:'market',bat:'market',kho:'market',
+  mai81:'storm',cho81:'storm',phao81:'storm'
+ };
 
  // Q4.waves is a backlog. Only Q4.spawns is already telegraphed on the map.
  // Standard contracts cap waves at 2–3. A bite can turn a pair into a pack.
@@ -33,6 +40,7 @@
   if(room!==Q4.spec||team!==party){
    if(team!==party)transformed=false;
    room=Q4.spec;team=party;guardian=null;meteor=danger=horde=false;hits=0;
+   backlog=Q4.waves.length;combo=G.Q4J?.state?.combo||0;
   }
   if(guardian!==boss){
    guardian=boss;awakened=defeated=false;
@@ -44,18 +52,26 @@
   const wounded=n>hits&&!danger&&lead.hp<=lead.maxhp*.25;
   if(wounded)danger=true;
   hits=n;
-  const evolve=active===0&&over>0&&!transformed;
+  const evolve=over>0&&!transformed;
   transformed=over>0;
   const falling=!!G.Q64Meteor?.active,arrival=falling&&!meteor;
+  const caught=meteor&&!falling&&G.Q64Meteor?.state?.phase==='won';
   meteor=falling;
   const win=boss?.dead&&!defeated,wake=boss?.awake&&!boss.dead&&!awakened;
   if(win)defeated=true;
   if(wake)awakened=true;
   const wave=!horde&&!boss&&!falling&&!Q4.clear&&crowd();
   if(wave)horde=true;
+  const next=Q4.waves.length<backlog&&Q4.spawns.length&&!boss&&!falling&&
+   !room.dem&&!room.special&&room.song==null&&!ldContract.a5&&memory[room.theme];
+  backlog=Q4.waves.length;
+  const count=G.Q4J?.state?.combo||0;
+  const chain=combo<3&&count>=3&&!G.Q4J?.state?.stamp&&!falling&&!boss;
+  combo=count;
   // Consume coincident edges together. Never show a stale alert a frame later.
-  const type=win?'victory':arrival?'meteor':evolve?'transform':wake?'boss':
-   wounded?'danger':wave?'horde':null;
+  const type=win?'victory':caught?(active===0?'shard':'catch'):arrival?'meteor':
+   evolve?(active===0?'transform':'ascend'):wake?'boss':
+   wounded?'danger':next||(chain?'chain':wave?'horde':null);
   if(!type||typeof U4!=='undefined'&&U4.expanded)return null;
   try{G.Q444Cut?.(type)}catch(error){console.warn('Q444Cut',error)}
   return type;

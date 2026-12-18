@@ -19,7 +19,22 @@
   'Thả bướm gieo bùa rồi Lên đèn cho nổ. Gọi xác ra phụ một tay.',
   'Ngưng bắn 1,5 giây để nhân đôi sát thương Nanh Bạc. Tích ba dấu, dùng Mất Sóng áp sát rồi Siết Bóng. Khi tiến hóa, Dacol gọi bạn thân Lê Duy song kích Rắn Đen Freestyle.'
  ];
- const cooldowns=(i=active)=>durations[i];
+ function cooldowns(i=active){
+  const kit=G.Q82Combat;
+  if(!kit)return durations[i];
+  return durations[i].map((cd,k)=>kit.sample(i,k)?2:kit.cycle(i,k)?durations[i][0]:cd);
+ }
+ function prompt(){
+  const first=G.Q444Next.skillSpec(0),second=G.Q444Next.skillSpec(1);
+  if(second.locked)return first.name+' · Mở chiêu 2 ở Nhiệm vụ → Chiêu';
+  if(first.sample||second.sample)return first.name+' · '+second.name;
+  return combos[chars[active].key]||first.name+' · '+second.name;
+ }
+ function tip(){
+  const a=G.Q444Next.skillSpec(0),b=G.Q444Next.skillSpec(1);
+  if(!a.sample&&!b.sample&&!b.locked)return tips[active];
+  return a.name+' · '+a.desc+'<br>'+b.name+' · '+b.desc;
+ }
  G.Q59Tap={get active(){return !!saved},samples,cooldowns,start,exit,swap,regroup,
   get chain(){return {...chain}}};
 
@@ -42,7 +57,7 @@
   if(!saved)return oldPause.apply(this,arguments);
   if(mode!=='play')return;
   ldStopVoice();
-  ldModal('TẬP CHIÊU','HẺM KHỐI 444','<p>'+tips[active]+'</p>'+
+  ldModal('TẬP CHIÊU','HẺM KHỐI 444','<p>'+tip()+'</p>'+
    '<p>Kỷ lục · '+chain.best+' đòn liên tiếp</p>'+
    '<details class="tapTips70"><summary>Cách tập</summary><p>'+
    (U4.touch?'Chạm chân dung để đổi người. Chạm Về vị trí để tập lại.':'R / V ra chiêu · Q tiến hóa · C đổi người · B về vị trí')+
@@ -136,7 +151,7 @@
   active=chosen=i;
   clearEffects();refresh();
   ring(player.x,player.y,chars[i].color,54,.3);
-  toast(chars[i].name+' · '+(combos[chars[i].key]||Q444Next.skillSpec(0).name));
+  toast(prompt());
  }
  function start(){
   if(saved||mode!=='select'||$('stage72')?.classList.contains('preview75')||(G.Q75&&!G.Q75.unlocked(chosen)))return;
@@ -155,7 +170,7 @@
     const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
    });
    clearEffects();place();play();refresh();
-   toast(U4.touch?(combos[chars[active].key]||'Chạm Tập né để thử 4 nhịp'):'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
+   toast(G.Q444Next.skillSpec(1).locked||U4.touch?prompt():'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
   }catch(error){closeRoom();throw error}
  }
  function closeRoom(){
@@ -178,9 +193,9 @@
   if(!saved||mode!=='play')return result;
   fill();
   const cds=cooldowns();
-  if(q.ally)q.ally.left=Math.min(q.ally.left,cds[0]);
-  q.cool[0]=q.ally?q.ally.left:Math.min(q.cool[0],cds[0]);
-  q.cool[1]=Math.min(q.cool[1],cds[1]);
+  const allySlot=G.Q82Combat?.cycle(active,1)?1:0;
+  if(q.ally)q.ally.left=Math.min(q.ally.left,cds[allySlot]);
+  for(let k=0;k<2;k++)q.cool[k]=q.ally&&k===allySlot?q.ally.left:Math.min(q.cool[k],cds[k]);
   for(let i=0;i<supportCD.length;i++)supportCD[i]=Math.min(supportCD[i],2);
   for(let i=0;i<homes.length;i++){
    const e=enemies[i];

@@ -1,0 +1,26 @@
+/* Same palette and character frames on the concert stage and in the field. */
+#life72 .stage794 .cast794 canvas{position:static}
+#life72 .cast794 span canvas{height:100%;width:auto;display:block}
+#life72 .cast794>canvas{width:25%;height:71%;object-fit:contain;object-position:center bottom;transform:scaleX(-1)}
+/* Reserve enough room for the seventh outfit and its longer name. */
+#skin444.regions75 .skinChoices444[data-member=duy]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#skin444.regions75 .skinChoices444[data-member=duy] button:first-child{grid-column:auto}
+#skin444.regions75 .skinChoices444[data-member=duy] button:last-child{grid-column:1/-1;justify-content:center}
+#skin444.regions75 .skinChoices444[data-member=duy] button{padding-inline:7px;gap:6px}
+#skin444.regions75 .skinChoices444 :is([data-skin=ben-cang],[data-skin=trang-non]) i{
+ background:linear-gradient(135deg,#f8d799 20%,var(--tone) 22% 65%,#8a70b8 66%)
+}
+@media(max-width:680px) and (orientation:portrait),(max-width:550px),(max-height:500px) and (orientation:landscape){
+ #skin444.regions75 .skinChoices444[data-member=duy]{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #skin444.regions75 .skinChoices444[data-member=duy] button:nth-child(n){grid-column:span 2;min-height:38px;gap:4px;flex-direction:row;padding:3px;font-size:14px;line-height:1.1}
+ #skin444.regions75 .skinChoices444[data-member=duy] button:last-child{grid-column:span 4}
+ #skin444.regions75 .skinChoices444[data-member=duy] button i{width:4px;height:17px}
+}
+@media(max-height:390px) and (orientation:landscape){
+ #skin444.regions75 .skinChoices444[data-member=duy] button:nth-child(n){min-height:31px;font-size:13px}
+ #skin444.regions75 .skinChoices444[data-member=linh]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:370px),(max-width:690px) and (orientation:landscape){
+ #skin444.regions75 .skinChoices444[data-member=duy] button:nth-child(n){font-size:13px;padding-inline:1px;min-height:33px}
+ #skin444.regions75 .skinChoices444[data-member=duy] button i{display:none}
+}

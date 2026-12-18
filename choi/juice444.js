@@ -156,7 +156,9 @@ function assignment(c){
   }
   round++;
  }
- return assigned.get(c);
+ const style=assigned.get(c);
+ // Offers survive a changed team on the island. Recheck the current leader.
+ return style?.key==='skill'&&globalThis.Q82Combat?.locked(chosen,1)?styles[0]:style;
 }
 function startStyle(c){
  const a=assignment(c);
@@ -518,7 +520,9 @@ const HINTS={
  scan:()=>touch()?'Đứng gần mẫu rồi chạm QUÉT.':'Tới gần mẫu rồi bấm E.',
  evo:()=>touch()?'Đủ lực rồi! Chạm QUÁ TẢI.':'Đủ lực rồi! Bấm Q để hóa thân.',
  support:()=>touch()?'Chạm chân dung để gọi viện binh.':'Bấm 1 hoặc 2 để gọi đồng đội.',
- skill:()=>touch()?'Hai chiêu nằm phía trên nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
+ skill:()=>globalThis.Q82Combat?.locked(active,1)
+  ?(touch()?'Chiêu ở phía trên ĐÁNH.':'U ra chiêu.')+' Mở chiêu 2 ở Nhiệm vụ → Chiêu.'
+  :touch()?'Hai chiêu nằm phía trên nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
  door:()=>'Chọn 1 trong 2 lối đi. Ít máu thì ưu tiên hồi phục.',
  exit:()=>'Đến cổng sáng để nhận thưởng và kết thúc hợp đồng.',
  nav:()=>touch()?'Giữ thanh mục tiêu để tự đi.':'Bấm N để tự đi đến mục tiêu.',

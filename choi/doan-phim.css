@@ -31,6 +31,12 @@
 }
 #q444Film b::before{content:'';display:inline-block;width:9px;height:.7em;margin-right:6px;transform:skew(-19deg);background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px)}
 #q444Film[data-cut=meteor] b{font:700 clamp(11px,1.75vh,16px)/1.2 QUI,sans-serif;letter-spacing:.065em}
+#q444Film.lens82{animation-name:q444sky}
+#q444Film.lens82 b{font-size:clamp(11px,1.9vh,16px);letter-spacing:.035em}
+#q444Film.lens82::after{
+ background:repeating-linear-gradient(90deg,var(--ink) 0 7px,transparent 7px 12px);
+ clip-path:polygon(8% 0,96% 0,96% 5%,8% 5%,8% 95%,90% 95%,90% 100%,8% 100%)
+}
 @keyframes q444slash{
  0%{transform:translateX(-57%) scale(.95,.08);opacity:0}
  10%,80%{transform:translateX(-50%);opacity:1}

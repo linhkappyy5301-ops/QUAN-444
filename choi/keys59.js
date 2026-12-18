@@ -7,13 +7,13 @@
  const columns=[
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
-  ['Giao chiến',['J','Giữ để đánh'],['U · I','Ra chiêu (hoặc R · V)'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
+  ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
   ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · mở chuyện, chọn lời đáp'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  const phone=[
   ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
   ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
-  ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Dùng kỹ năng'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
+  ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
   ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Sau trận','Chạm Trò chuyện để nghe kể'],['Cổng mở','Đi vào để nhận thưởng']]
  ];
  let tab=0;

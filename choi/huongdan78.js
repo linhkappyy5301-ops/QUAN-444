@@ -42,7 +42,7 @@ const STEPS=[
   tip:()=>'Trụ sở → Xưởng Sắt. Cấp đầu chỉ 50 xu + 2 tinh thể, được +7 HP và +2 ATK luôn.',
   ok:()=>Array.isArray(LD.upgrades)&&LD.upgrades.some(n=>num(n)>0)},
  {id:'sup',t:'Gọi đồng đội hỗ trợ',
-  tip:()=>'Xong 3 hợp đồng là Phương Linh vô đội. Có người rồi thì '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' lúc bị vây.',
+  tip:()=>'Tối vào Gặp đội, hẹn Linh đi chơi để mời cô ấy vô đội. Có người rồi thì '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' lúc bị vây.',
   ok:()=>!!S.done.sup},
  {id:'train',t:'Luyện chiêu một lần',
   tip:()=>'Trụ sở → chọn phòng một người → LUYỆN CHIÊU. Mỗi cấp +5% sát thương khi người đó dẫn đội.',
@@ -91,20 +91,20 @@ const PC=[
  ['Space','Nhảy'],
  ['Q','Hóa thân khi thanh lực đầy'],
  ['1 · 2','Gọi đồng đội (khi có)'],
- ['U · I','Ra chiêu'],
+ ['U · I','U ra chiêu. Mở I ở Nhiệm vụ → Chiêu.'],
  ['H','Túi cứu thương'],
  ['T · N','Bảng mục tiêu · tự đi tới mục tiêu'],
  ['Esc · ?','Tạm dừng · bảng phím']
 ];
 const PHONE=[
  ['Cần bên trái','Kéo để đi, kéo sát mép để chạy'],
- ['ĐÁNH (giữ)','Tự nhắm quái. Hai chiêu ở ngay trên.'],
+ ['ĐÁNH (giữ)','Tự nhắm quái. Chiêu ở ngay trên.'],
  ['»','Lướt né, lúc lướt không dính đòn'],
  ['QUÉT','Quét tiêu bản · nói chuyện'],
  ['NHẢY','Nhảy'],
  ['QUÁ TẢI','Hiện ra khi đủ lực · hóa thân'],
  ['Chân dung','Trên cần trái, chạm để gọi hỗ trợ'],
- ['Hai chiêu','Ngay trên ĐÁNH. Số giây hiện khi hồi chiêu.'],
+ ['Ô chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu. Có thể gắn một tiêu bản đặc biệt.'],
  ['Thanh mục tiêu','Chạm để xem danh sách. Giữ nửa giây để tự đi.'],
  ['☰','Tạm dừng']
 ];
@@ -125,7 +125,7 @@ const TIPS=[
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
  ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Duy nhảy đánh hoặc chờ nó đáp. Linh có thể bắn khi nó còn bay.'],
  ['Hóa thân đúng lúc','Đánh trúng ít nhất 4 đòn và nạp đầy lực để hóa thân 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
- ['Đồng đội tới dần','Thắng 3 kèo mở Linh. Để mở Dũng, thắng thêm 2 kèo và quét quái sống trong cả hai. Hỗ trợ có hồi chiêu, giữ cho lúc bị vây.'],
+ ['Đồng đội tới dần','Tối vào Gặp đội, hẹn Linh đi chơi để mở cô ấy. Để mở Dũng, thắng thêm 2 kèo và quét quái sống trong cả hai. Hỗ trợ có hồi chiêu, giữ cho lúc bị vây.'],
  ['Tinh thể trong kèo',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
  ['Ống kính phân tích','Quét vật chứng rồi thắng để nhận nghiên cứu. Đủ 6 điểm, ghé Kho đồ nhận ống kính miễn phí.'],
  ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
@@ -143,7 +143,7 @@ function collectionHTML(){
  const c=G.Q72Life.collection();
  const rows=[
   ['Bài nhạc',c.songs,c.totalSongs,'Thu âm để mở nhạc QUÁI! lêDUY.'],
-  ['Nhân vật',c.heroes,c.totalHeroes,c.heroes<2?'Thắng 3 kèo mở Linh.':'Xem cách mở từng người ở Mục tiêu.'],
+  ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Hẹn Linh đi chơi một tối.':'Xem cách mở từng người ở Mục tiêu.'],
   ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, quét lọ xanh để lưu tiêu bản.']
  ];
  return '<div class="collect78"><h3>Sưu tầm trọn bộ Quận 444</h3><dl>'+
@@ -151,7 +151,7 @@ function collectionHTML(){
   '</dl></div>';
 }
 const CARDS=[
- ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô và cả hẻm đã chết. Gom 4 manh mối để Tín lên đài chặn xe ủi tối Chủ nhật.</p><p>Mở màn với Lê Duy. Phương Linh, Khứa Dũng và mấy người khác vô đội dần theo từng kèo.</p>'],
+ ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô và cả hẻm đã chết. Gom 4 manh mối để Tín lên đài chặn xe ủi tối Chủ nhật.</p><p>Mở màn với Lê Duy. Dành một tối đi chơi với Linh để mở cô ấy. Vào Mục tiêu để xem cách mở những người còn lại.</p>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
  ()=>['MỘT NGÀY TRÊN ĐẢO',dayHTML()],
  ()=>['ĐÍCH ĐẾN CỦA BẠN',collectionHTML()+'<p>Muốn mở bài ở Phòng thu? Tăng sáng tạo bằng cách chụp quái, tăng tiếng tăm bằng cách phát tờ rơi. Thu âm tăng cả hai.</p>']

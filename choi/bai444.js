@@ -78,7 +78,7 @@ function cur(){try{const s=Q4.spec;return s&&s.song!=null?SONGS[s.song]:null}cat
 
 // ---------- Đĩa 444 · ba địa điểm chính và chặng phụ theo hạng ----------
 SONGS.forEach(s=>s.maps.forEach((nm,k)=>{Q4_THEMES['bai_'+s.id+'_'+k]={name:nm,z:s.zone===1&&k>0?1:0,zone:s.zone,tiles:s.tiles}}));
-function contract(i){const s=SONGS[i],R=LD_RANKS,ri=Math.max(SPECIAL.from,Math.min(6,rankNow())),H=typeof Q4H!=='undefined'?Q4H.H:null,xp=H?Math.round(H.xp[ri]*1.6):160+i*30,coins=H?Math.round(H.coins[ri]*1.5):150+i*22;
+function contract(i,requestedRank=rankNow()){const s=SONGS[i],R=LD_RANKS,ri=Math.max(SPECIAL.from,Math.min(6,requestedRank)),H=typeof Q4H!=='undefined'?Q4H.H:null,xp=H?Math.round(H.xp[ri]*1.6):160+i*30,coins=H?Math.round(H.coins[ri]*1.5):150+i*22;
  return {id:'BAI-'+s.id+'-'+Date.now(),rank:R[ri],ri,zone:s.zone,cat:'Săn boss',npc:'tin',desc:s.desc,c:3,s:1,k:6+Math.floor(i/2),boss:true,
  title:'♪ '+s.title,theme:null,rare:false,condition:s.cond,recommend:0,xp,coins,optS:2,optK:9+i,bonus:H?H.bonus[ri]*2:40+i*5,song:i,a5:'song',evt:'none',special:true}}
 // Keep each original opening, middle and boss location.

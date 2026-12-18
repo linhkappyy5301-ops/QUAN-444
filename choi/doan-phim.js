@@ -1,96 +1,148 @@
-// QUẬN 444 • Cắt trực tiếp từ Xác Thiên Thần và trailer Quá Tải Tại TXN ĐXN.
-// Six columns of silent, pre-cut frames per reel. Advance by wall time so a
-// dropped frame never stalls the fight or delays the last visual beat.
+// QUẬN 444 • Montage at 20 fps. Each silent reel is a sheet of six columns.
+// The panel samples wall time, never the simulation clock or the combat RNG.
 (()=>{
  'use strict';
  const G=globalThis,D=document;
  if(G.Q444Cut||typeof Q4==='undefined')return;
- // frames, height, priority, repeat lockout (s), accent, caption
+ // Frames, height, priority, repeat lockout (s), accent, caption, width.
+ // A zero width selects the second camera. No camera frames are persisted.
  const reels={
-  horde:    [30,208,1, 50,'#ff7548','BẦY QUÁI ẬP TỚI'],
-  danger:   [24,208,2, 75,'#ff4b50','RÁNG THỞ!'],
-  boss:     [36,216,3, 24,'#ff6556','NÓ DẬY RỒI.'],
-  transform:[30,208,4, 42,'#8afcbb','QUÁ TẢI!'],
-  meteor:   [48,270,5, 22,'#9fecff','ĐỪNG BUÔNG TAY.'],
-  victory:  [36,226,6, 20,'#fed180','CÒN SỐNG.']
+  // Xác Thiên Thần & Quá Tải Tại TXN ĐXN
+  horde:    [30,208,1, 70,'#ff7548','BẦY QUÁI ẬP TỚI'],
+  danger:   [24,208,2, 80,'#ff4b50','RÁNG THỞ!'],
+  boss:     [36,216,3, 45,'#ff6556','NÓ DẬY RỒI.'],
+  transform:[30,208,4, 54,'#8afcbb','QUÁ TẢI!'],
+  meteor:   [48,270,5, 45,'#9fecff','ĐỪNG BUÔNG TAY.'],
+  victory:  [36,226,6, 35,'#fed180','CÒN SỐNG.'],
+  // Bãi Xe Vô Chủ, Bánh Mì Mang Đi, Cô Tư Hóa Ma, Săn Sao Băng, Quái to White Form
+  garage:   [24,160,1,100,'#ff8c77','AI NỔ MÁY VẬY?',432],
+  market:   [30,172,1,100,'#ffc473','BÁNH MÌ BIẾT CẮN!',432],
+  cotu:     [30,194,4, 80,'#9cf9e1','CÔ TƯ…?',432],
+  shard:    [24,166,5, 45,'#ffdb80','LỤM SAO!',432],
+  storm:    [24,160,1, 95,'#bde6ff','GIÔNG TỚI RỒI!',432],
+  // Frame the actual player, costume and VFX, including guest characters.
+  cast:     [22,214,3, 75,'#97f9ec','KÍCH HOẠT TIÊU BẢN',0],
+  specimen: [30,222,6, 45,'#ffd586','TIÊU BẢN ĐẶC BIỆT',0],
+  chain:    [20,208,2, 78,'#ffc077','LIỀN TAY!',0],
+  ascend:   [24,222,4, 54,'#bcdcff','TIẾN HÓA',0],
+  catch:    [24,212,5, 45,'#ffdb80','LỤM SAO!',0]
  };
  const reduce=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const quiet=()=>reduce?.matches||G.Q4J?.state?.reduce;
  const clear=()=>mode==='play'&&ldAccepted&&!ldRewarded&&!D.hidden&&!quiet()&&party[active]?.hp>0&&
-   !G.Q69Entry?.active&&!G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q444StreetHub?.active&&
-   !D.querySelector('dialog[open]')&&!(typeof U4!=='undefined'&&U4.expanded);
- const src=k=>'assets/phim811/'+k+'.webp';
+   !Q4.spec?.practice&&!G.Q69Entry?.active&&!G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training&&
+   !G.Q444StreetHub?.active&&!D.querySelector('dialog[open]')&&!(typeof U4!=='undefined'&&U4.expanded);
  const box=D.createElement('div'),film=D.createElement('canvas'),tag=D.createElement('b');
  box.id='q444Film';box.setAttribute('aria-hidden','true');
  box.append(film,tag);
  const pencil=film.getContext('2d',{alpha:false}),locks=new Map();
- let running=null,gate=0,job=0;
+ let running=null,gate=0,job=0,lastRoom,lastParty,shown=0;
  function close(){
   if(!running)return;
+  clearTimeout(running.wait);
   cancelAnimationFrame(job);running=null;
   box.remove();delete box.dataset.cut;
  }
  D.addEventListener('visibilitychange',()=>{if(D.hidden)close()});
  function valid(shot){
   return shot===running&&shot.room===Q4.spec&&shot.party===party&&clear()&&
-   (shot.key!=='meteor'||G.Q64Meteor?.active)&&(shot.key!=='horde'||!Q4.clear);
+   (shot.key!=='meteor'||G.Q64Meteor?.active)&&(shot.rank>1||!Q4.clear);
+ }
+ // Second camera. Follow the character in logical world coordinates, then crop
+ // the already painted canvas at the actual backing density. Never rerun draw().
+ function live(shot,t){
+  const x=canvas.width/VW,y=canvas.height/VH;
+  const w=film.width,h=film.height;
+  const [px,py]=pr(player.x,player.y,(player.z||0)+38);
+  const full=shot.key==='cast'||shot.key==='ascend';
+  const zoom=full?1-Math.pow(1-t,3):Math.min(1,t*4);
+  const span=Math.min(VW,VH*w/h,full?282+116*zoom:390-96*zoom);
+  const tall=span*h/w;
+  const left=clamp(px-span/2+(player.face||1)*span*.075,0,VW-span);
+  const top=clamp(py-tall*.50,0,VH-tall);
+  pencil.drawImage(canvas,left*x,top*y,span*x,tall*y,0,0,w,h);
+  pencil.save();
+  const ink=shot.tone;
+  // Sliding registration marks and a single travelling scanner pass.
+  const pad=Math.round(38+24*(1-zoom)),d=17;
+  pencil.strokeStyle=ink;pencil.lineWidth=3;pencil.globalAlpha=.87;
+  pencil.beginPath();
+  for(const i of [-1,1])for(const j of [-1,1]){
+   const a=i<0?pad:w-pad,b=j<0?16:h-16;
+   pencil.moveTo(a-i*d,b);pencil.lineTo(a,b);pencil.lineTo(a,b-j*d);
+  }
+  pencil.stroke();
+  const edge=w*t;
+  const line=pencil.createLinearGradient(edge-60,0,edge,0);
+  line.addColorStop(0,ink+'00');line.addColorStop(1,ink+'46');
+  pencil.fillStyle=line;pencil.fillRect(edge-60,0,60,h);
+  pencil.fillStyle=ink+'88';pencil.fillRect(edge,0,2,h);
+  pencil.restore();
  }
  function draw(shot,now){
   if(shot!==running)return;
-  const [length,h]=reels[shot.key];
+  const [length,h]=reels[shot.key],w=film.width;
   const frame=Math.max(0,Math.floor((now-shot.start)/50));
   if(!valid(shot)||frame>=length){close();return}
   if(frame!==shot.frame){
    shot.frame=frame;
-   pencil.drawImage(shot.im,frame%6*576,Math.floor(frame/6)*h,576,h,0,0,576,h);
+   if(shot.im)pencil.drawImage(shot.im,frame%6*w,Math.floor(frame/6)*h,w,h,0,0,w,h);
+   else live(shot,frame/length);
   }
   job=requestAnimationFrame(t=>draw(shot,t));
  }
- function reveal(shot){
-  if(shot!==running)return;
+ function reveal(shot,im){
+  if(shot!==running||shot.start!=null)return;
+  clearTimeout(shot.wait);
   const now=performance.now(),k=shot.key;
-  const [length,h,,lock,tone,caption]=reels[k];
-  if(!valid(shot)||now-shot.request>1250||shot.im.naturalWidth!==3456||shot.im.naturalHeight!==length/6*h){
-   close();return;
-  }
-  locks.set(k,now+lock*1000);gate=now+7800;
-  film.width=576;film.height=h;
-  tag.textContent=caption;box.dataset.cut=k;
+  const [length,h,,lock,tone,caption,width=576]=reels[k];
+  if(!valid(shot)||now-shot.request>1250){close();return}
+  if(im?.naturalWidth===6*width&&im.naturalHeight===length/6*h)shot.im=im;
+  // Every event shares a gap. A second cut in this room must be a major beat.
+  locks.set(k,now+lock*1000);locks.set(shot.event,now+reels[shot.event][3]*1000);
+  gate=now+12000;shown++;
+  film.width=shot.im?width:576;film.height=h;
+  const skill=k==='cast'&&G.Q82Combat?.samples?.[shot.sample];
+  shot.tone=k==='ascend'?chars[active].color:skill?.tone||tone;
+  tag.textContent=k==='ascend'?chars[active].evolution.toUpperCase():
+   skill?.name?'TIÊU BẢN · '+skill.name.toUpperCase():caption;
+  box.dataset.cut=k;
   box.classList.toggle('guardian',!!boss||k==='victory');
-  box.style.setProperty('--ink',tone);
+  box.classList.toggle('lens82',!shot.im);
+  box.style.setProperty('--ink',shot.tone);
   box.style.setProperty('--duration',(length*50)+'ms');
-  box.style.setProperty('--ratio','576 / '+h);
+  box.style.setProperty('--ratio',film.width+' / '+h);
   (D.fullscreenElement||D.body).append(box);
   shot.start=now;
-  // Let the original meteor chime, growl and combat impacts speak.
   if(k==='horde'&&typeof sound==='function')sound(135,.32,'triangle',.036);
   draw(shot,now);
  }
- function show(k){
+ function show(k,sample){
   if(!Object.prototype.hasOwnProperty.call(reels,k)||!pencil||!clear())return false;
-  const now=performance.now(),rank=reels[k][2];
-  if(locks.get(k)>now||rank<3&&now<gate)return false;
-  if(running&&rank<=reels[running.key][2])return false;
+  const now=performance.now(),event=k;
+  // Cut to Cô Tư's counter only if Duy transforms near a rice stall.
+  if(k==='transform'&&!boss&&!Q4.spec.z&&active===0&&!(locks.get('cotu')>now)&&
+    buildings.some(b=>(b.shop==='com'||b.sgId==='com-tam')&&dist(player,b)<320))k='cotu';
+  const rank=reels[k][2],width=reels[k][6];
+  if(lastRoom!==Q4.spec||lastParty!==party){lastRoom=Q4.spec;lastParty=party;shown=0}
+  if(locks.get(event)>now||locks.get(k)>now||now<gate||shown>=2||shown&&rank<3)return false;
+  // Upgrade a pending decode only. Never interrupt a visible shot or queue
+  // an old event for later, even when multiple enemies die in a single tick.
+  if(running&&running.room===Q4.spec&&running.party===party&&rank<=running.rank)return false;
   close();
-  const im=new Image(),shot=running={key:k,im,request:now,frame:-1,room:Q4.spec,party};
-  im.decoding='async';im.src=src(k);
-  im.decode().then(()=>reveal(shot)).catch(()=>{if(running===shot)close()});
+  const shot=running={key:k,event,sample,request:now,frame:-1,room:Q4.spec,party,rank};
+  const connection=G.navigator?.connection;
+  if(width===0||connection?.saveData||/2g/.test(connection?.effectiveType||'')){
+   reveal(shot);return true;
+  }
+  // Request only the reel that won the current beat. Slow connections and
+  // unreadable assets cut to the live camera before the moment is lost.
+  const im=new Image();
+  im.decoding='async';
+  im.src='assets/'+(width===432?'phim82':'phim811')+'/'+k+'.webp';
+  shot.wait=setTimeout(()=>reveal(shot),800);
+  im.decode().then(()=>reveal(shot,im),()=>reveal(shot));
   return true;
  }
  G.Q444Cut=show;
- // Warm only compressed assets, after a player has interacted. Never keep
- // six decoded reels in memory or request films on a data-saving connection.
- function warm(){
-  D.removeEventListener('keydown',warm);D.removeEventListener('pointerdown',warm);
-  if(quiet()||G.navigator?.connection?.saveData||/2g/.test(G.navigator?.connection?.effectiveType||''))return;
-  const queue=['horde','transform','meteor','danger','boss','victory'];
-  async function one(){
-   if(quiet()||D.hidden||!queue.length)return;
-   try{const res=await fetch(src(queue.shift()),{priority:'low',cache:'force-cache'});await res.blob()}catch{}
-   if(queue.length)setTimeout(one,650);
-  }
-  setTimeout(one,1200);
- }
- D.addEventListener('pointerdown',warm,{passive:true});
- D.addEventListener('keydown',warm);
 })();

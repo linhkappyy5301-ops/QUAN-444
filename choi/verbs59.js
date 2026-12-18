@@ -7,6 +7,17 @@
  const Q=N.state, amber='#ffbf57', frost='#8edaff', jade='#74e4d6';
  // Pigment, shadow and bone highlights on a dark inset. No external icon font.
  const signs={
+  locked:['#e8cca1','M6 13H26V29H6Z M9 13V9A7 7 0 1 1 23 9V13H19V9A3 3 0 1 0 13 9V13Z',
+    'M14 17H18L19 21L17 22V26H15V22L13 21Z','M7 14H25V15H7Z'],
+  mom:['#a6ed95','M1 9L8 13L16 8L24 13L31 9V14L24 18L16 13L8 18L1 14Z M1 18L8 22L16 17L24 22L31 18V23L24 27L16 22L8 27L1 23Z',
+    'M1 13L8 16L16 11L24 16L31 13L24 18L16 13L8 18Z','M7 8L16 2L25 8L16 6Z'],
+  meteor:['#ffc369','M30 1L26 12L30 10L21 25L14 30L5 28L1 20L4 12L17 5L14 10Z',
+    'M5 13L13 11L20 17L18 25L10 27L4 22Z','M4 19L8 13L13 15L8 17L6 22Z M19 13L29 2L22 14Z'],
+  thanchet:['#cec1ff','M3 18Q3 0 20 4Q29 6 30 13Q20 6 13 15L24 28L21 30L10 16Z',
+    'M9 13Q14 3 26 9Q19 8 13 15Z','M4 16Q5 2 20 5Q9 6 4 16Z'],
+  hoa:['#ff7498','M16 1L22 11L31 10L24 21L26 30L16 25L6 30L8 21L1 10L10 11Z',
+    'M16 8L22 18L16 24L10 18Z','M16 11L19 18L16 21L13 18Z'],
+
   rush:['#ff7555',
    'M1 29 13 17 6 17 25 4 20 12 31 8 21 21 20 16Z M4 12 4 7 16 6Z M11 29 24 21 19 27Z',
    'M13 17 20 12 31 8 20 16 1 29Z',
@@ -80,6 +91,10 @@
   thien:['vanish','pierce'], khang:['lamp','revenant'], ghost:['silent','coil']
  };
  const mounts=new WeakMap();
+ signs.randen=['#72e8d2',
+  'M2 4L16 9L30 4L28 15L20 28L22 15L16 17L10 15L12 28L4 15Z',
+  'M4 9L13 11L12 14L7 13Z M28 9L19 11L20 14L25 13Z',
+  'M6 9L11 11L10 12Z M26 9L21 11L22 12Z M16 20L18 24L16 30L14 24Z'];
  function mount(b,key){
   if(mounts.has(b))return mounts.get(b);
   const art=document.createElement('i');
@@ -107,40 +122,43 @@
   const spec=N.skillSpec(i), remaining=Q.cool[i], cost=practice?0:spec.cost;
   const duration=practice?(G.Q59Tap.cooldowns?.(active)?.[i]??spec.cd):spec.cd;
   const missing=Math.max(0,Math.ceil(cost-hero.energy));
-  const empty=active===1 && !samples;
-  const state=remaining>0?'cool':missing?'low':empty?'empty':cost||duration?'ready':'swap';
+  const empty=active===1&&!spec.sample&&!samples;
+  const state=spec.locked?'locked':remaining>0?'cool':missing?'low':empty?'empty':cost||duration?'ready':'swap';
   const meter=state==='cool'?1-remaining/(duration||1):state==='low'?hero.energy/cost:1;
   const progress=Math.max(0,Math.min(100,Math.floor(meter*100)));
-  const sign=icons[hero.key][i]||crystals[Q.crystal];
+  const sign=spec.locked?'locked':spec.sample||icons[hero.key][spec.cycle?0:i]||crystals[Q.crystal];
   if(slot.progress!==progress){
    b.style.setProperty('--v59-fill',progress+'%');
    slot.progress=progress;
   }
   let line;
-  if(state==='cool')line='Hồi '+fmt(remaining);
+  if(state==='locked')line='Khóa';
+  else if(state==='cool')line='Hồi '+fmt(remaining);
   else if(state==='low')line='Thiếu '+missing+' EN';
   else if(state==='empty')line=i?'0 hồ sơ':'Quét trước';
   else if(state==='swap')line=active===1?(1+Q.selected%samples)+' / '+samples:'Sang '+names[(Q.crystal+1)%3];
   else line=practice?'Tập · '+fmt(duration):cost+' EN · '+fmt(duration);
-  if(slot.id===sign&&slot.state===state&&slot.last===line&&slot.title===spec.name)return;
+  if(slot.id===sign&&slot.state===state&&slot.last===line&&slot.title===spec.name&&slot.desc===spec.desc)return;
   icon(slot,sign);
-  if(slot.title!==spec.name){
+  if(b.dataset.sample!==(spec.sample||''))b.dataset.sample=spec.sample||'';
+  if(slot.title!==spec.name||slot.desc!==spec.desc){
    slot.name.textContent=spec.name;
    // Keep the full name and description for keyboard, tooltips and screen readers.
-   slot.name.dataset.short=sign==='rush'?'Đột kích':sign==='summon'?'Triệu hồi':
-    active===2&&!i?['Khiên','Bùng nổ','Hồi máu'][Q.crystal]:spec.name;
+   slot.name.dataset.short=spec.short|| (sign==='rush'?'Đột kích':sign==='summon'?'Triệu hồi':
+    active===2&&(!i||spec.cycle)?['Khiên','Bùng nổ','Hồi máu'][Q.crystal]:spec.name);
    b.title=spec.name+' · '+spec.desc;
-   slot.title=spec.name;
+   slot.title=spec.name;slot.desc=spec.desc;
   }
   if(slot.last!==line){
    slot.label.textContent=line;
    slot.last=line;
   }
   if(slot.state!==state){
-   b.disabled=state==='cool'||state==='low';
+   b.disabled=state==='locked'||state==='cool'||state==='low';
    b.dataset.verb=state;
    slot.state=state;
   }
+  b.setAttribute('aria-label',spec.name+' · '+(i?'I / V':'U / R')+(spec.locked?' · Đang khóa':''));
   b.setAttribute('aria-description',spec.name+'. '+line+'. '+spec.desc);
  }
  function refresh(){

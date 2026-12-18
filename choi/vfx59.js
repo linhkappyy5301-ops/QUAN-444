@@ -56,14 +56,22 @@
   return e;
  }
  function face(t){return t?(IX*(t.x-player.x)+IY*(t.y-player.y)<0?-1:1):player.face||1}
- function skill(index,perform){
+ function specimen(spec,at){
+  emit('specimen',active,at,.58,{spec});
+ }
+ function skill(index,perform,spec){
   if(mode!=='play'||!player)return perform();
   ensure();
-  const i=active, alt=index===1, hp=party[i]?.hp;
+  const i=active, alt=index===1&&!spec?.cycle, hp=party[i]?.hp;
   const ok=run(alt?'ult':'skill',i,perform);
   if(!ok)return ok;
-  G.Q4J?.progressStyle?.('skill',alt?1:0);
+  G.Q4J?.progressStyle?.('skill',index);
   G.Q444LivingWorld?.cancelAttack();
+  if(spec?.sample){
+   poses[i]={kind:'skill',i,age:0,duration:.4,dir:player.face||1};
+   G.Q59Sound?.play('skill',i,{...at(player),strong:true});
+   return ok;
+  }
   if(!(alt&&i!==0&&i<3))player.attack=.32;
   if(alt&&i!==0&&i<3){
    emit('select',i,player,.46,{index:Q.crystal});
@@ -315,6 +323,7 @@
   }
  }
  function round59(e,k){
+  if(e.kind==='specimen')return G.Q82Combat?.paint(e,k);
   if(!J.reduce&&G.Q60Ink?.paint(ctx,e,k))return;
   if(e.kind==='hit')return sparks(e,k);
   if(e.kind==='link'||e.kind==='trace'){
@@ -524,6 +533,6 @@
   }
   return null;
  }
- G.Q59FX={skill,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,floorImpact,reset,recoil,
+ G.Q59FX={skill,specimen,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,floorImpact,reset,recoil,
   counts:()=>({effects:fx.length,links:links.length,trails:trails.length})};
 })();

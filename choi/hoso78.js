@@ -131,6 +131,7 @@
   if(previous<wideAt&&count>=wideAt)foot='Mở khóa · Quét lọ xanh xa hơn';
   if(previous<markAt&&count>=markAt)foot='Mở khóa · Đánh dấu để lấy mẫu mới';
   try{localStorage.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
+  globalThis.Q82?.event('scan',take.length);
   const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã quét · ×'+book[main.id];
   celebrate(types.get(main.id),tag,foot,take.length,!!fresh);
  };

@@ -10,7 +10,7 @@
  Object.assign(chars[2],{hp:tuning.linhHP,atk:tuning.linhATK});
  const practice=()=>!!G.Q59Tap?.active;
  const beast=()=>active===0&&over>0;
- const price=i=>!practice()&&beast()?(i===0?tuning.rush:i===1?tuning.claw:0):0;
+ const price=i=>!practice()&&beast()&&!G.Q82Combat?.locked(active,i)?(i===0?tuning.rush:i===1?tuning.claw:0):0;
  function affordable(c,cost){
   if(!cost||c.hp>=cost+1)return true;
   toast('Cần ít nhất '+(cost+1)+' HP');
@@ -87,7 +87,7 @@
   if(id==='attack'&&active===1)d.rows.push('6 ảnh mỗi cuộn · Tự nạp trong 2,2 giây');
   if(active===0&&id==='over'){
    d.rows[1]=EVOTIME+' s · Đòn thường ×2,25 · Tốc độ ×1,16';
-   if(!practice())d.rows.push('Hóa quái −12 HP · Đột kích −6 HP · Thiết Trảo −8 HP');
+   if(!practice())d.rows.push('Hóa quái −12 HP · Chiêu 1 −6 HP'+(G.Q82Combat?.locked(0,1)?'':' · Chiêu 2 −8 HP'));
   }
   if(id==='attack'&&beast()){
    const atk=Math.round(party[0].atk*(1+buffs.length*.19)*1.8*tuning.bonus);
@@ -123,7 +123,7 @@
    if(b.dataset.blood64!==text){
     b.dataset.blood64=text;
     b.setAttribute('aria-label',cost?G.Q444Next.skillSpec(i).name+' · '+text:
-     i?'Kỹ năng phụ I hoặc V':'Kỹ năng đặc biệt U hoặc R');
+     i?(G.Q82Combat?.locked(active,1)?'Chiêu 2 đang khóa':'Kỹ năng phụ I hoặc V'):'Kỹ năng đặc biệt U hoặc R');
    }
   }
   return result;
