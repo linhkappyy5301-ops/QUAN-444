@@ -17,15 +17,15 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  await tap('.keo794 [data-life=goals]');await tap('[data-life=replay]');await tap('.skip794');
  if(await p.locator('.goals794').count())await tap('.goals794 [data-life=home]');
  for(let j=0;j<2;j++){
-  await tap('.studio72');await p.waitForTimeout(320);await tap('[data-life=record]');await tap('.l72primary');
+  await tap('.studio72');await p.waitForTimeout(320);await tap('[data-life=record]');await tap('footer [data-life=home]');
  }
  assert.equal((await read()).rep,2);
  await tap('.mission72');await tap('[data-life=show]');const hit='[data-show=tap]';await tap(hit);
  for(let i=0;i<3;i++){await p.waitForTimeout(340);await p.waitForSelector('.cue794.lit794');await tap(hit)}
- await p.waitForTimeout(360);await tap(hit);await tap('.l72primary');
+ await p.waitForTimeout(360);await tap(hit);await tap('footer [data-life=home]');
  const paid=await read();assert.deepEqual([paid.slot,paid.rep,paid.encore,paid.performed],[3,4,true,true]);
  await p.reload({waitUntil:'domcontentloaded'});await tap('#start');assert.deepEqual(await read(),paid);
- await tap('.mission72');await tap('[data-life=hunt]');await tap('[data-life=launch]');
+ await tap('.mission72');await tap('[data-life=hunt]');
  if(await p.locator('#skip71:visible').count())await tap('#skip71');
  await tap('.first788');await tap('#ready792');await p.waitForFunction(()=>mode==='play');
  assert.deepEqual(await p.evaluate(()=>[Q72Life.read().slot,Q72Life.read().encore,Q72Life.boosted()]),[4,false,true]);

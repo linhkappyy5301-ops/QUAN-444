@@ -28,7 +28,7 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  for(let i=3;i<=total;i++){await tick();assert.equal(await step(),i)}
  assert(await p.locator('.transmission72').isVisible());await tick();
  assert.equal(await p.locator('#tour788').count(),0);assert.equal((await read()).slot,0);
- await p.setViewportSize({width:320,height:568});await tap('.transmission72');await tap('[data-life=viec-2]');await snap('rice');
+ await p.setViewportSize({width:320,height:568});await tap('.transmission72');await snap('rice');
  assert.match(await p.locator('.talk79').innerText(),/ký sổ/);
  for(let j=0;j<2;j++){
   const steps=await p.evaluate(()=>{
@@ -55,12 +55,12 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  await snap('appointment');assert.match(await p.locator('.l72talk').innerText(),/ký nợ/);
  await tap('[data-life=decision-0]');await p.waitForSelector('[data-screen=result]');
  const s=await read();assert.deepEqual([s.slot,s.clues,s.journal[1].signed],[2,2,'Dì Hạnh']);
- await tap('.l72primary');await tap('.transmission72');await p.waitForTimeout(350);
+ await tap('.l72primary[data-life=witness]');await p.waitForTimeout(350);
  await tap('[data-life=record]');assert.equal((await read()).mix.witness,'Dì Hạnh');
  // Use a separate guest storage state to take the other path at the counter.
  await p.evaluate(()=>localStorage.removeItem('qt444-life-v1'));await p.reload({waitUntil:'domcontentloaded'});await tap('#start');
  await tap('.skip794');await tap('.job72');await p.waitForTimeout(320);await tap('[data-life=decision-1]');
- await tap('.l72primary');await tap('.transmission72');await snap('sen');
+ await tap('.l72primary[data-life=meet]');assert.equal((await read()).slot,1);await snap('sen');
  assert.match(await p.locator('.l72talk').innerText(),/mượn bút/);
  await p.waitForTimeout(320);await tap('[data-life=decision-1]');assert.equal((await read()).journal[1].signed,'Dì Sen');
  assert.deepEqual(errors,[]);console.log('PASS automatic film, tour, pause, resume, reminders, signatures, Hạnh, Sen, record');

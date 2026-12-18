@@ -10,7 +10,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
  p.setDefaultTimeout(8000);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(url);const tap=s=>p.tap(s);
- await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');await tap('.mission72');await tap('[data-life=hunt]');await tap('[data-life=launch]');
+ await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');await tap('.mission72');await tap('[data-life=hunt]');
  if(await p.locator('#skip71:visible').count())await tap('#skip71');
  await tap('.first788');await p.waitForSelector('#ready792');
  const target=await p.evaluate(()=>Q4J.assignment(ldContract).key);

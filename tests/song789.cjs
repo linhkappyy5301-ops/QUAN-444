@@ -18,7 +18,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
  await page.tap('.due789');await snap('789scene');
  await page.tap('[data-life=decision-1]');await page.waitForSelector('[data-screen=result]');
  const v=await read();assert.equal(v.slot,2);assert.equal(v.journal[1].signed,h.name);assert.equal(v.clues,1);
- await page.tap('.l72primary');await page.tap('.studio72');await snap('789studio');
+ await page.tap('.l72primary[data-life=witness]');await snap('789studio');
  await page.evaluate(()=>{
   const life=Q72Life,voice=life.read().journal[1].sound;
   if(!life.record(0,0,voice,true))throw Error('recording failed');

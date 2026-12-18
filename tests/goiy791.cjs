@@ -26,14 +26,13 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
    assert.deepEqual(bad,[],JSON.stringify(bad)+' at '+name+' '+width);
   }
   await p.goto(url);await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');await map('first');
-  await tap('.transmission72');await tap('[data-life=viec-2]');await p.waitForSelector('.road79');
+  await tap('.transmission72');await p.waitForSelector('.road79');
   await tap('[data-work=back]');await tap('.viec79 [data-life=home]');
-  await tap('.dock72 [data-life=radio]');await tap('[data-life=seek]');await map('seek');
-  await tap('.transmission72');await p.waitForSelector('.heard74');
+  await tap('.dock72 [data-life=radio]');await tap('[data-life=seek]');await p.waitForSelector('.heard74');
   assert.equal((await read()).slot,0);
-  await p.waitForTimeout(280);await tap('.heard74');await tap('.l72primary');await map('meet');
+  await p.waitForTimeout(280);await tap('.heard74');await tap('footer [data-life=home]');await map('meet');
   await tap('.transmission72');await p.waitForSelector('.l72answer');await p.waitForTimeout(280);
-  await tap('.l72answer:first-of-type');await tap('.l72primary');
+  await tap('.l72answer:first-of-type');await tap('footer [data-life=home]');
   assert((await read()).journal[1].signed);await map('witness');
   await tap('.transmission72');await p.waitForSelector('[data-life=record]');await p.waitForTimeout(280);
   await tap('[data-life=record]');await p.waitForSelector('[data-screen=result]');

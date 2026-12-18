@@ -35,16 +35,16 @@
    ['.clues72','Điều tra','Tìm câu trả lời','Chạm <b>Tìm manh mối</b>, mở dòng gợi ý rồi chọn câu sáng lên. Thắng kèo săn cũng cho 1 manh mối.','Tìm manh mối'],
    ['.studio72','Thu âm','Đưa nhân chứng lên đài','Giữ hẹn rồi vào đây bấm <b>Thu</b> với âm chọn sẵn. Giữ bản thu đến Chủ nhật để tuần sau có 1 manh mối.','Thu âm'],
    ['.mission72','Diễn live','Lên sân khấu để mạnh hơn','Thu một mình +1 tiếng tăm, mời Dacol với 12 xu quỹ +2. Có bản thu và đủ 2, <b>Diễn live</b> giúp kèo tới mạnh hơn 10%.','Xem kèo'],
-   ['.crew72','Gặp đội','Làm quen với đồng đội','Ở đây bạn trò chuyện để tăng thân tình. Thắng 3 hợp đồng mở Linh. Khi đi săn, vào <b>Săn dị thể</b> để chọn người dẫn đội.','Gặp đội'],
-   ['.mission72','Săn dị thể','Chọn trận vừa sức','Thử <b>Duy → hạng F</b>. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
+   ['.crew72','Gặp đội','Làm quen với đồng đội','Ở đây bạn trò chuyện để tăng thân tình. Thắng 3 hợp đồng mở Linh. Muốn đổi người trước trận, chọn <b>Đổi đồ & đội</b>.','Gặp đội'],
+   ['.mission72','Săn dị thể','Chọn trận vừa sức','Chạm <b>Săn dị thể</b>, chọn hạng F. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
    ['.dock72 [data-life=book]','Sổ tay','Xem những gì đã giữ lại','<b>Nhật ký</b> lưu việc và lời hẹn. <b>Đồ lụm</b> lưu quà. <b>Thân tình</b> ghi người đã gặp. Quét lọ xanh sau khi hạ quái để thêm <b>Tiêu bản</b>.','Sổ tay'],
    ['.dock72 [data-life=radio]','Radio 444','Nghe kết truyện','Trong tuần, đài cho biết còn thiếu bao nhiêu manh mối. Hết <b>14 lượt</b>, Tín phát kết truyện. Có thể nghe lại các tuần cũ.','Mở đài'],
    ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm từng mục để đi ngay. <b>3 việc</b> cho dân mở bộ Tôn Đản. <b>4 tinh thể</b> luyện chiêu đầu ở Trụ sở.','Mục tiêu'],
    ['.exitIsland72','Về menu','Muốn đổi gió?','<b>×</b> về menu. <b>Đánh nhanh</b> không mất lượt. <b>Vào phố</b> để gặp dân, <b>Hẻm lạ</b> để kiếm trợ lực. <b>Trụ sở</b> để nâng cấp.'],
    ['.help788','Tiện ích','Xem lại bất cứ lúc nào','<b>La bàn</b> mở lại hướng dẫn. Nút bốn góc mở toàn màn hình. Về menu, chọn <b>Cách chơi</b> để xem nút đánh, <b>Cài đặt</b> để chỉnh âm.'],
    ['.transmission72','Đến lượt bạn',first?'Giao cơm cho cô Tư':'Việc nên làm tiếp',
-    first?'Chạm dòng sáng, chọn <b>Giao cơm</b>. Lấy chữ ký của hai nhà rồi tối gặp dì Hạnh. Bạn cũng có thể tự chọn việc khác.':
-    'Dòng sáng đổi theo việc vừa làm và người đang chờ. Chạm để đi ngay, hoặc chọn việc khác trên đảo.','Xem gợi ý']
+    first?'Chạm dòng sáng để <b>Giao cơm</b>. Lấy chữ ký của hai nhà rồi tối gặp dì Hạnh. Bạn cũng có thể tự chọn việc khác.':
+    'Dòng sáng đổi theo việc vừa làm và người đang chờ. Chạm để đi ngay, hoặc chọn việc khác trên đảo.',first?'Giao cơm':'Xem gợi ý']
   ];
   return list.map(([selector,tag,title,body,action])=>({target:root.querySelector(selector),tag,title,body,action})).filter(s=>s.target);
  }
@@ -219,12 +219,6 @@
   }
   const screen=root.dataset.screen;
   const touch=G.U4?.touch||matchMedia('(pointer:coarse)').matches;
-  if(screen==='mission'&&!G.Q72Life.read().encore)teach(root,screen,[
-   ['Đi săn','Chọn đội trưởng, rồi chọn hợp đồng. Hạng F dễ nhất.'],
-   ['Di chuyển và đánh',touch?'Kéo cần trái để đi. Giữ ĐÁNH để tự nhắm. Chạm » để né.':'Đi bằng WASD, giữ J tự đánh, bấm K để né vệt đỏ.'],
-   ['Tìm vật chứng',touch?'Giữ thanh mục tiêu để tự đi. Tới gần vật chứng, chạm QUÉT.':'Bấm T xem mục tiêu, N tự đi. Tới gần vật chứng, bấm E.'],
-   ['Kỹ năng',touch?'Dùng nút chiêu để đánh mạnh. Đầy lực, chạm QUÁ TẢI để hóa thân.':'Bấm U hoặc I để ra chiêu. Đầy lực, bấm Q để hóa thân.']
-  ]);
   if(screen==='crew')teach(root,screen,[
    ['Gặp đội','Chọn người để trò chuyện, kể cả khi chưa mở khóa. Trả lời mới mất lượt.'],
    ['Chiêu mộ','Thắng 3 hợp đồng mở Linh. Sau đó thắng 2 kèo có quét quái sống để mở Dũng.'],
@@ -261,7 +255,15 @@
   const pin=doc.getElementById('ldOffer'+ldOffers.indexOf(candidate)),say=board.querySelector('.say71 span');
   if(!pin||pin.classList.contains('first788'))return;
   pin.classList.add('first788');pin.setAttribute('aria-label','Gợi ý cho người mới. '+pin.innerText);
-  if(say)say.textContent='Kèo đầu, chọn hồ sơ có dấu sao. Giữ mức Thường nha con.';
+  if(!say)return;
+  say.textContent='Chọn kèo có dấu sao. Đổi đồ & đội ở bước sau.';
+  const touch=G.U4?.touch||matchMedia('(pointer:coarse)').matches;
+  explain(say.closest('.say71'),say.parentElement.querySelector('b')?.firstChild,say,'mission',[
+   ['CHÚ BẢY ','Chọn kèo có dấu sao. Xem trước chưa mất lượt.'],
+   ['ĐÁNH ',touch?'Kéo cần trái, giữ ĐÁNH để tự nhắm. Chạm » để né.':'Đi bằng WASD, giữ J tự đánh, bấm K để né vệt đỏ.'],
+   ['QUÉT ',touch?'Chạm Tự đi. Đến gần lọ xanh, bấm QUÉT.':'Bấm T xem mục tiêu, N tự đi. Tới gần vật chứng, bấm E.'],
+   ['CHIÊU ',touch?'Hai chiêu ngay trên ĐÁNH. Đầy lực, chạm mắt để hóa thân.':'Bấm U hoặc I để ra chiêu. Đầy lực, bấm Q để hóa thân.']
+  ]);
  }
  new MutationObserver(suggest).observe(board,{childList:true});
 })();

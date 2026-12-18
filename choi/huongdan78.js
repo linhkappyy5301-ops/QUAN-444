@@ -30,7 +30,7 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 const num=v=>Number(v)||0;
 const STEPS=[
  {id:'first',t:'Xong kèo đầu tiên',
-  tip:()=>'Nhận kèo → Săn dị thể → Duy → hạng F. Giữ mức Thường. Mang Túi cứu thương để tự hồi máu khi nguy cấp.',
+  tip:()=>'Nhận kèo → Săn dị thể → hạng F. Chạm Vào trận để dùng đội hiện tại hoặc Đổi đồ & đội để chỉnh.',
   ok:()=>num(LD.completed)>=1},
  {id:'scan',t:'Quét vật chứng nhiệm vụ',
   tip:()=>'Theo mũi tên tới vật chứng rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Lọ xanh ghi ALBUM chỉ dùng để sưu tầm.',
@@ -98,13 +98,13 @@ const PC=[
 ];
 const PHONE=[
  ['Cần bên trái','Kéo để đi, kéo sát mép để chạy'],
- ['ĐÁNH (giữ)','Đánh, tự nhắm con gần nhất'],
+ ['ĐÁNH (giữ)','Tự nhắm quái. Hai chiêu ở ngay trên.'],
  ['»','Lướt né, lúc lướt không dính đòn'],
  ['QUÉT','Quét tiêu bản · nói chuyện'],
  ['NHẢY','Nhảy'],
  ['QUÁ TẢI','Hiện ra khi đủ lực · hóa thân'],
- ['Chân dung','Gọi đồng đội (khi có)'],
- ['Nút chiêu','Hàng nút dưới đáy màn hình'],
+ ['Chân dung','Trên cần trái, chạm để gọi hỗ trợ'],
+ ['Hai chiêu','Ngay trên ĐÁNH. Số giây hiện khi hồi chiêu.'],
  ['Thanh mục tiêu','Chạm để xem danh sách. Giữ nửa giây để tự đi.'],
  ['☰','Tạm dừng']
 ];
@@ -113,7 +113,7 @@ const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Trên đảo','Gom 4 manh mối trước tối Chủ nhật. Mỗi ngày có 2 lượt. Chạm gợi ý dưới bản đồ để đi ngay.'],
  ['Sáng và tối','Sáng đầu giao cơm lấy chữ ký. Tối gặp dì Hạnh làm chứng. Thu giọng dì để tuần sau có sẵn 1 manh mối.'],
- ['Đi săn','Nhận kèo → Săn dị thể → Duy → hạng F. Hạ quái, nhặt tinh thể, quét vật chứng. Qua ải đầu có thể làm Việc phụ miễn lượt rồi chọn 1 trong 2 hướng.'],
+ ['Đi săn','Nhận kèo → Săn dị thể → hạng F. Hạ quái, nhặt tinh thể, quét vật chứng. Qua ải đầu có thể làm Việc phụ miễn lượt rồi chọn 1 trong 2 hướng.'],
  ['Đi diễn','Thu 2 lần hoặc mời Dacol thu chung 1 lần để có 2 tiếng tăm. Nhận kèo → Diễn live để tăng 10% sát thương kèo săn kế.'],
  ['Phá án','Thắng kèo săn, đào đá hoặc giữ hẹn lấy manh mối. Mốc 2 và 4 đổi kết truyện phát trên Radio 444 sau 14 lượt.']
 ];

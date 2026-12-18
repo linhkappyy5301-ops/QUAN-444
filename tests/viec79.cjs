@@ -32,7 +32,7 @@ async function run(browser,width,height,reduce){
   await receipt.tap();
   await p.waitForSelector('[data-screen=result]');
   assert.equal((await read()).slot,slot+1);
-  await tap('.l72primary');
+  await tap('footer [data-life=home]');
  }
  // Serve files under a single origin so the in-game wardrobe can crop its canvas portraits.
  await p.route('**/*',route=>{
@@ -121,7 +121,7 @@ async function run(browser,width,height,reduce){
  assert.deepEqual(await read(),s);
  assert.equal(await p.evaluate(()=>LD.crystals),1);
  await tap('.studio72');await tap('[data-life=guest]');await p.waitForTimeout(265);await snap('guest');
- await tap('[data-life=record]');await tap('.l72primary');
+ await tap('[data-life=record]');await tap('footer [data-life=home]');
  const guest=await read();assert.deepEqual([guest.cash,guest.rep,guest.mix.guest],[s.cash-12,s.rep+2,true]);
  await tap('.mission72');assert(await p.locator('[data-life=show]').isEnabled());
  assert.deepEqual(errors,[]);

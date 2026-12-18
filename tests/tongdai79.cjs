@@ -18,8 +18,8 @@ async function run(browser,width,height,win){
  await p.tap('[data-life=decision-0]');const bond=p.locator('#bond790');
  assert.match(await bond.textContent(),/Thân tình \+1Cô Tư/);
  await snap('bond');
- await p.tap('.l72primary');assert.equal(await bond.count(),0);
- await p.tap('.due789');await p.waitForTimeout(340);await p.tap('[data-life=decision-1]');
+ await p.tap('.l72primary[data-life=meet]');assert.equal(await bond.count(),0);
+ await p.waitForTimeout(340);await p.tap('[data-life=decision-1]');
  assert.match(await bond.textContent(),/Dì HạnhGiữ hẹn/);
  await snap('meet');
  await p.reload();

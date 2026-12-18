@@ -54,8 +54,7 @@ async function test(b,width,height){
   await island();assert.equal(await p.locator('#tour788').count(),0);
   await press('.help788');await p.keyboard.press('ArrowRight');assert.equal(await p.locator('.filled788').count(),2);
   await p.keyboard.press('Escape');assert.equal(await p.locator('#tour788').count(),0);
-  await press('.help788');await press('[data-tour=next]');await press('[data-tour=next]');await press('[data-tour=go]');await press('[data-life=hunt]');await p.waitForSelector('.l72crew');
-  await press('[data-life=launch]');await p.waitForSelector('.first788');
+  await press('.help788');await press('[data-tour=next]');await press('[data-tour=next]');await press('[data-tour=go]');await press('[data-life=hunt]');await p.waitForSelector('.first788');
   assert.equal(await p.locator('.first788').count(),1);
   assert.deepEqual(await p.evaluate(()=>[Q72Life.read().slot,ldOffers[+document.querySelector('.first788').id.slice(7)].rank]),[before,'F']);
   await p.goto(at(),{timeout:90000});

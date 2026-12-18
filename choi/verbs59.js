@@ -126,6 +126,9 @@
   icon(slot,sign);
   if(slot.title!==spec.name){
    slot.name.textContent=spec.name;
+   // Keep the full name and description for keyboard, tooltips and screen readers.
+   slot.name.dataset.short=sign==='rush'?'Đột kích':sign==='summon'?'Triệu hồi':
+    active===2&&!i?['Khiên','Bùng nổ','Hồi máu'][Q.crystal]:spec.name;
    b.title=spec.name+' · '+spec.desc;
    slot.title=spec.name;
   }
