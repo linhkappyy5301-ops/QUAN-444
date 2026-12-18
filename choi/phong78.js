@@ -71,25 +71,51 @@ function cell(i){
   '<b>'+NAMES[i]+'</b></button></div>';
 }
 function trainHTML(){
- return '<div id="train78" role="group" aria-label="Luyện chiêu"><span class="tlabel78"><b>LUYỆN CHIÊU</b><em id="pct78"></em></span>'+
-  '<span class="pips78" id="pips78" aria-hidden="true">'+'<i></i>'.repeat(MAX)+'</span>'+
-  '<button type="button" id="train78btn"></button></div>';
+ const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+
+  '<b>'+label+' <i></i></b><span class="effect982">'+gain+'</span><span class="price982"></span></button>';
+ return '<div id="train78" role="group" aria-label="Nâng cấp và luyện chiêu">'+
+  action('hqUpgrade','NÂNG CẤP','+7 HP · +2 ATK')+action('train78btn','LUYỆN CHIÊU','+5% sát thương')+'</div>';
 }
-function wallet(){const w=document.querySelector('#dialog .ldWallet span');if(w)w.textContent='✦ '+crystals()+' TINH THỂ'}
+function wallet(){
+ const w=document.querySelector('#dialog .ldWallet');
+ if(!w)return;
+ w.querySelector('b').textContent='◈ '+LD.coins+' XU';
+ w.querySelector('span').textContent='✦ '+crystals()+' TINH THỂ';
+}
 function paintTrain(){
  const box=by('train78');if(!box)return;
- const i=sel,lv=level(i),open=has(i),cost=COST[lv],btn=by('train78btn');
- box.style.setProperty('--tone',(typeof chars!=='undefined'&&chars[i]?.color)||'#d8995b');
- by('pct78').textContent=lv?'+'+Math.round(STEP*lv*100)+'% sát thương':'chưa luyện';
- by('pips78').querySelectorAll('i').forEach((p,k)=>p.classList.toggle('on',k<lv));
- let label,why='';
- if(!open){label='CHƯA VÀO ĐỘI';why='Mở phòng trước rồi mới luyện được.'}
- else if(lv>=MAX){label='ĐÃ TỐI ĐA'}
- else{label='LUYỆN · ✦ '+cost;if(crystals()<cost)why='Cần ✦ '+cost+' tinh thể, đang có ✦ '+crystals()+'.'}
- btn.innerHTML=esc(label).replace('✦','<i class="cr78" aria-hidden="true">✦</i>');btn.disabled=!open||lv>=MAX||crystals()<cost;
- btn.title=why||(NAMES[i]+' · cấp '+(lv+1)+'/'+MAX+': +'+Math.round(STEP*(lv+1)*100)+'% sát thương khi dẫn đội');
- btn.setAttribute('aria-label',NAMES[i]+' · luyện chiêu cấp '+lv+'/'+MAX+' · '+(why||label));
- box.classList.toggle('max78',lv>=MAX);box.classList.toggle('shut78',!open);
+ const i=sel,open=has(i),price=ldForgePrice(i);
+ box.setAttribute('aria-label',NAMES[i]+' · Nâng cấp và luyện chiêu');
+ function paint(id,lv,coins,gem,name,gain){
+  const btn=by(id),max=lv>=MAX;
+  const cost=(coins?coins+' xu · ':'')+gem+' tinh thể';
+  const label=!open?'Chưa vào đội':max?'Tối đa':cost;
+  const shortCoins=Math.max(0,coins-LD.coins),shortGem=Math.max(0,gem-crystals());
+  const need=[shortCoins&&shortCoins+' xu',shortGem&&shortGem+' tinh thể'].filter(Boolean).join(' và ');
+  btn.disabled=!open||max||!!need;
+  btn.querySelector('b i').textContent=lv+'/'+MAX;
+  btn.querySelector('.price982').textContent=label;
+  btn.querySelector('.effect982').textContent=max?gain(lv):gain(1);
+  btn.title=NAMES[i]+' · '+name+' '+lv+'/'+MAX+' · '+label+
+    (open&&!max&&need?' · Thiếu '+need:'')+(open?' · '+(max?'Tổng ':'Mỗi cấp ')+gain(max?MAX:1):'');
+  btn.setAttribute('aria-label',btn.title);
+  btn.style.setProperty('--lv982',lv*100/MAX+'%');
+  btn.classList.toggle('max78',max);
+ }
+ paint('hqUpgrade',price.level,price.coins,price.crystals,'Nâng cấp',n=>'+'+n*7+' HP · +'+n*2+' ATK');
+ paint('train78btn',level(i),0,COST[level(i)]||0,'Luyện chiêu',n=>'+'+Math.round(n*STEP*100)+'% sát thương');
+}
+function upgrade(){
+ if(!ldForge(sel))return;
+ const n=LD.upgrades[sel];
+ speak(sel,'Cấp '+n+'/'+MAX+' · Tổng cộng +'+7*n+' HP và +'+2*n+' ATK.');
+ celebrate(sel)
+}
+function celebrate(i){
+ const room=by('talk57-'+i);
+ if(room){room.classList.remove('up78');void room.offsetWidth;room.classList.add('up78')}
+ wallet();paintTrain();
+ try{sound(520,.12,'triangle',.05);setTimeout(()=>{try{sound(780,.16,'triangle',.045)}catch(e){}},110)}catch(e){}
 }
 function speak(i,text){
  const room=by('room57');if(!room)return;
@@ -100,6 +126,8 @@ function speak(i,text){
 }
 function pick(i,again){
  const same=sel===i;sel=i;
+ by('room57')?.classList.toggle('far78',i>=3);
+ if(i<3&&by('talk57-'+i)?.getAttribute('aria-pressed')==='false')by('talk57-'+i).click();
  if(i>=3){
   if(same&&again!==false)at[i]=(at[i]+1)%LINES[i].length;
   speak(i,has(i)?LINES[i][at[i]]:'Cửa còn khóa. '+goal(i));
@@ -113,11 +141,9 @@ function train(){
  const i=sel,lv=level(i),cost=COST[lv];
  if(!has(i)||lv>=MAX||crystals()<cost)return false;
  LD.crystals=crystals()-cost;ldSave();S.lv[i]=lv+1;save();
- try{sound(520,.12,'triangle',.05);setTimeout(()=>{try{sound(780,.16,'triangle',.045)}catch(e){}},110)}catch(e){}
  const line=i<3?TRAIN[i][lv%2]:LINES[i][(lv+1)%LINES[i].length];
  speak(i,line);
- const room=by('talk57-'+i);if(room){room.classList.remove('up78');void room.offsetWidth;room.classList.add('up78')}
- wallet();paintTrain();
+ celebrate(i);
  return true;
 }
 function hall(room){
@@ -127,16 +153,19 @@ function hall(room){
  trio.forEach(b=>paint.append(b));
  const fresh=document.createElement('div');fresh.className='wing78 new78';fresh.setAttribute('aria-label','Phòng mới');
  fresh.innerHTML=[3,4,5].map(cell).join('');
- const h=document.createElement('div');h.className='hall78';h.append(paint,fresh);
+ const h=document.createElement('div');h.id='hall78';h.className='hall78';h.append(paint,fresh);
  stage.append(h);stage.classList.add('rooms78');
  room.insertAdjacentHTML('beforeend','<button type="button" class="go78 prev78" id="hallPrev78" aria-label="Về phòng Xuân Về" title="Phòng Xuân Về">‹</button><button type="button" class="go78 next78" id="hallNext78" aria-label="Sang ba phòng kế bên" title="Ba phòng kế bên">›</button>');
  const mid=()=>{for(const g of room.querySelectorAll('.go78'))g.style.top=Math.round(stage.offsetTop+stage.offsetHeight*.42-20)+'px'};
  // Đổi cánh bằng nút. Chỉ giữ nhóm đang xem trong thứ tự bàn phím.
- const setWing=far=>{room.classList.toggle('far78',far);mid()};
+ const setWing=far=>{
+  const target=far?[3,4,5]:[0,1,2];
+  pick(target.find(has)??target[0],false);mid()
+ };
  by('hallPrev78').onclick=()=>setWing(false);by('hallNext78').onclick=()=>setWing(true);
- setWing(false);
+ mid();
  [3,4,5].forEach(i=>by('talk57-'+i).onclick=()=>pick(i));
- trio.forEach(b=>{const i=Number(b.id.slice(-1));b.addEventListener('click',()=>{sel=i;paintTrain()})});
+ trio.forEach(b=>{const i=Number(b.id.slice(-1));b.addEventListener('click',()=>{sel=i;room.classList.remove('far78');paintTrain()})});
  // Nút "câu tiếp" của interface57 chỉ biết bộ ba.
  const more=by('more57');if(more){const next=more.onclick;more.onclick=function(){if(sel>=3)return pick(sel);return next?.apply(this,arguments)}}
 }
@@ -161,9 +190,10 @@ function decorate(){
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
+ by('hqUpgrade').onclick=upgrade;
  dock(opts);
  const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.slice(-1)):0;
- paintTrain();
+ pick(G.Q75?.main??sel,false);
 }
 const panel=by('dialog');
 if(panel&&typeof MutationObserver!=='undefined')new MutationObserver(decorate).observe(panel,{childList:true});

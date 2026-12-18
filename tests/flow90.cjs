@@ -30,7 +30,7 @@ async function check(b,width){
  }
  try{
   await p.goto(url||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded',timeout:140000});
-  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.8\.1/);
+  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.8\.2/);
   const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95|96|97|981)\.(css|js)$/.test(a)));
   log('modules',modules);assert(modules.includes('home90.js')&&modules.includes('hud90.css')&&modules.includes('lens90.js'));
   for(const asset of ['ben95.js','ben95.css','board95.css','hud95.css','punk96.css','letters96.js','mau-sat96.css',

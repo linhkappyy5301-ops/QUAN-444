@@ -47,7 +47,7 @@
   return {total:Math.min(total,10),plus:Math.min(plus,5),kinds:Math.min(kinds,2)};
  }
  // This ledger belongs to the fresh season. No pre-reset ownership grants.
- const marks=s.tailor85={ultimate98:true,sea:number(prior?.sea,5)};
+ const marks=s.tailor85={ultimate98:true,legend982:true,sea:number(prior?.sea,5)};
  const tiers=[
   ['Thường','#b8e0ae'],['Hiếm','#78d7ff'],['Sử thi','#d4a6ff'],
   ['Huyền thoại','#ffad54'],['Ultimate','#c4ff50']
@@ -63,7 +63,10 @@
   // Reserve five of ten slots for S+ and the final slot for diversity.
   return Math.min(total,5+plus,kinds===2?10:9);
  }
- const spring={3:'thien-dieu-xuan-ve',4:'tiet-thanh-minh'};
+ const legends={
+  guard:'anh-hung',fury:'bao-luc-va-nghe-thuat',ice:'linh-hoang',
+  knife:'thien-dieu-xuan-ve',lantern:'tiet-thanh-minh',bind:'bach-kim'
+ };
  const catalog=[
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào đá hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
@@ -74,18 +77,29 @@
   ['qua-tai',0,2,16,'quái','Hạ 16 dị thể khi Duy đang hóa quái.'],
   ['dung-long',1,2,12,'quái','Dũng dẫn đội hạ 12 quái còn dấu quét.'],
   ['linh-loi',2,2,18,'lần','Linh ra chiêu tốn năng lượng 18 lần.'],
-  ['anh-hung',0,3,3,'kèo','Duy thắng 3 kèo không trúng đòn.'],
-  ['linh-hoang',2,3,4,'kèo','Linh dẫn đội thắng 4 kèo hạng D trở lên.'],
-  ['bach-kim',5,3,3,'kèo','Dacol tiến hóa và thắng 3 kèo hạng C trở lên.'],
-  [spring[3],3,3,1,'kèo S','Thiện dẫn đội thắng kèo hạng S.'],
-  [spring[4],4,3,1,'kèo S','Khang dẫn đội thắng kèo hạng S.'],
+  [legends.guard,0,3,2,'kèo S','Duy dẫn đội, không trúng đòn.'],
+  [legends.fury,0,3,3,'kèo S','Duy dẫn đội, hóa quái và đạt Frenzy ×5.'],
+  [legends.ice,2,3,3,'kèo S','Linh dẫn đội, hạ 3 quái đang đóng băng.'],
+  [legends.bind,5,3,3,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
+  [legends.knife,3,3,3,'kèo S','Thiện dẫn đội, 2 lần phi dao trúng từ Ẩn mình.'],
+  [legends.lantern,4,3,3,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
   ['ben-cang',0,4,20,'mốc','Đủ 3 việc mỗi tuần. Duy dẫn đội.',port],
   ['trang-non',2,4,10,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
   ['xuan-ve',0,4,5,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.']
  ];
  const bySkin=new Map(catalog.map(row=>[row[0],row]));
- for(const [id,,,need,,,read] of catalog)if(!read)marks[id]=number(prior?.[id],need);
- for(const id of Object.values(spring))if(!hero(bySkin.get(id)[1]))marks[id]=0;
+ // Only full, issued 9.8.0/1 receipts carry over. Old D/C wins cannot
+ // stand in for an S challenge, and e.g. 2/3 clean wins must not become 2/2.
+ // A migrated receipt is stored in the same season and survives reloading.
+ const oldCaps={[legends.guard]:3,[legends.ice]:4,[legends.bind]:3,[legends.knife]:1,[legends.lantern]:1};
+ for(const [id,who,tier,need,,,read] of catalog){
+  if(read)continue;
+  const count=prior?.[id];
+  if(tier!==3)marks[id]=number(count,need);
+  else if(!hero(who)||!Number.isSafeInteger(count)||count<=0)marks[id]=0;
+  else if(prior.legend982===true)marks[id]=count<=need?count:0;
+  else marks[id]=prior.ultimate98===true&&count===oldCaps[id]?need:0;
+ }
  const wardrobeKeys=['names','dungNames','linNames','thienNames','khangNames','dacolNames'];
  function progress(row){
   const [id,,,need,,,read]=row;
@@ -97,7 +111,7 @@
   const have=progress(row),owned=have>=need;
   const names=G.Q444Skins?.[wardrobeKeys[who]];
   const goal=owned&&(who===3||who===4||tier===4)?names?.[id]?.[1]||text:text;
-  let steps='';
+  let steps=!owned&&tier===3?'Thắng '+have+'/'+need+' kèo S':'';
   if(!owned&&id==='ben-cang')steps=Math.min(s.weeks,5)+'/5 tuần · Thắng '+marks.sea+'/5 kèo S';
   if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/5 kèo S';
   if(!owned&&id==='trang-non'){
@@ -108,6 +122,17 @@
  }
  const skin=id=>{const row=bySkin.get(id);return id==='original'||!!row&&progress(row)>=row[3]};
  const outfits=()=>catalog.map(([id])=>outfit(id));
+ // Record only landed actions during this attempt. Nothing here is saved
+ // until the canonical contract win, even if a daily reward triggers a save.
+ let feat;
+ Q4.onEnter.push((room,i)=>{
+  if(i===0)feat={contract:ldContract,knife:0,ice:0,lantern:0,bind:0};
+ });
+ function technique(name){
+  if(!fighting()||ldContract.rank!=='S'||feat?.contract!==ldContract)return;
+  const challenge=bySkin.get(legends[name]);
+  if(challenge?.[1]===active&&G.Q75.trial?.lead===active)feat[name]++;
+ }
  function countOutfits(key,n){
   let changed=false;
   function add(id,amount=1){
@@ -121,19 +146,21 @@
   if(!run)return changed;
   const lead=run.lead;
   if(key==='win'){
-   const rank=LD_RANKS.indexOf(ldContract.rank);
-   if(lead===0){
-    add('hac-hoa');
-    if(!run.hit)add('anh-hung');
-    if(ldContract.rank==='S'){
+   if(lead===0)add('hac-hoa');
+   if(ldContract.rank==='S'&&hero(lead)){
+    if(lead===0){
      if(marks.sea<5){marks.sea++;changed=true}
      if(run.evolved)add('xuan-ve');
+     if(!run.hit)add(legends.guard);
+     if(run.evolved&&G.Q4J.state.maxCombo>=5)add(legends.fury);
+    }
+    if(feat?.contract===ldContract){
+     if(lead===2&&feat.ice>=3)add(legends.ice);
+     if(lead===3&&feat.knife>=2)add(legends.knife);
+     if(lead===4&&feat.lantern)add(legends.lantern);
+     if(lead===5&&run.evolved&&feat.bind)add(legends.bind);
     }
    }
-   if(lead===2&&rank>=2)add('linh-hoang');
-   // Use the captain recorded at deployment, independent of active supports.
-   if(spring[lead]&&hero(lead)&&ldContract.rank==='S')add(spring[lead]);
-   if(lead===5&&rank>=3&&run.evolved)add('bach-kim');
   }
   if(key==='kill'&&lead===2)add('linh-hoa');
   if(key==='kill'&&lead===0&&active===0&&over>0)add('qua-tai');
@@ -225,9 +252,10 @@
  // Hooked at the actual damage/settlement sites. Despawns, scene changes,
  // damage against corpses and add cleanup after a boss never count as hunts.
  const credited=new WeakSet(),bossClaims=new WeakSet();
- function defeat(e){
+ function defeat(e,own=false){
   if(!fighting()||!e?.dead||e.hp>0||e.lwSpawn||credited.has(e))return;
   credited.add(e);
+  if(own&&active===2&&e.frozen>0)technique('ice');
   let id=null;
   if(e.meteor64&&G.Q64Meteor?.state?.entity===e&&G.Q64Meteor.state.phase==='won')id='meteor';
   else if(e===boss){
@@ -267,7 +295,7 @@
   if(!save()){s.gear[i]=previous;return false}
   return true;
  }
- G.Q82=Object.freeze({hasSecond,equipped,event,defeat,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
+ G.Q82=Object.freeze({hasSecond,equipped,event,defeat,technique,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
   price:PRICE,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
   get state(){return s},get used(){return used()},get storageError(){return storageError}});
  // A weekly reset also works with a menu left open over Sunday midnight.

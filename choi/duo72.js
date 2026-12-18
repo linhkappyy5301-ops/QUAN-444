@@ -85,7 +85,7 @@
   const color=bird?(empowered||over>0?volt:steel):violet;
   for(const offset of fan?[0,-.23,.23]:[0]){
    const dx=Math.cos(a+offset),dy=Math.sin(a+offset);
-   projectiles.push({duo:i,type:bird?'knife':'moth',aim80:v.target?.c80?.wing?v.target:null,color,enemy:false,evo:over>0,
+   projectiles.push({duo:i,empowered,type:bird?'knife':'moth',aim80:v.target?.c80?.wing?v.target:null,color,enemy:false,evo:over>0,
     x:p.x+dx*11,y:p.y+dy*11,z:p.z+34,vx:dx*speed,vy:dy*speed,life:545/speed,
     dmg:n*(fan?.68:1),target:!bird&&!offset?v.target:null});
   }
@@ -106,7 +106,12 @@
    (boss&&!boss.dead&&dist(boss,q)<59?boss:null);
   if(!t)return;
   q.life=0;
+  const before=t.hp;
   hit(t,q.dmg,true,q);
+  if(q.duo===3&&q.empowered&&t.hp<before){
+   q.empowered=false;
+   G.Q82?.technique('knife');
+  }
   if(q.duo===5)return G.QGhost.hit(t,q);
   if(q.duo===4){curse(t);return}
   if(!t.dead)t.marked=Math.max(t.marked||0,3);
@@ -143,7 +148,9 @@
     if(tagged){
      bolt(p,e,violet);cursed.delete(e);delete e.curse72;
     }
+    const before=e.hp;
     hit(e,c.atk*(tagged?2.25:1.3)*(over>0?1.38:1));
+    if(ally&&tagged&&e.hp<before)G.Q82?.technique('lantern');
     e.stun=Math.max(e.stun||0,e===boss?.5:tagged?1.6:.76);
     burst(e.x,e.y,amber,J.reduce?3:9);
    }

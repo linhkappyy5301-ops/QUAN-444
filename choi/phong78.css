@@ -140,4 +140,74 @@ html body #app #overlay #dialog #train78 .cr78{font:700 14px/1 Arial,'Segoe UI S
  html body #app #overlay #dialog #hqDock78.tidy78 .more78 button[id]{justify-content:center!important;padding:2px 3px!important}
  html body #app #overlay #dialog #hqDock78.tidy78 .more78 button[id] svg{display:none!important}
 }
-@keyframes nudge78{0%,100%{translate:0}50%{translate:3px}}
+@keyframes nudge78{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+/* One shared workbench beneath the selected room, with separate cost and level rails. */
+html body #app #overlay #dialog #room57 #train78{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;border-left:0;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982[id]{
+ --light982:#ffc271;--base982:#633017;
+ position:relative;isolation:isolate;box-sizing:border-box;display:grid!important;
+ grid-template-columns:1fr auto;grid-template-rows:1fr 1fr;align-items:center!important;justify-items:start;
+ gap:1px 8px!important;min-width:0!important;width:100%;min-height:46px!important;height:auto!important;
+ font:700 14px/1.05 var(--face)!important;letter-spacing:0!important;
+ text-align:left!important;white-space:nowrap!important;
+ padding:5px 10px 7px!important;margin:0!important;
+ opacity:1!important;filter:none!important;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982:is(#hqUpgrade,#train78btn){
+ border:1px solid var(--light982)!important;box-shadow:inset 0 0 0 2px #0e1012!important;
+ background:var(--grain444),linear-gradient(109deg,var(--base982),#141919 85%)!important;
+ opacity:1!important;filter:none!important;
+}
+html body #app #overlay #dialog #room57 #train78 #train78btn.mod982{
+ --light982:#79fadd;--base982:#124a42;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982:is(#hqUpgrade,#train78btn):disabled{
+ --base982:#212822;border-color:#6b735b!important;cursor:default;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982:is(#hqUpgrade,#train78btn):enabled:is(:hover,:focus-visible){filter:brightness(1.25)!important}
+html body #app #overlay #dialog #room57 #train78 .mod982[id] b{
+ font:800 15px/1.1 var(--ben95)!important;color:var(--light982)!important;letter-spacing:.03em!important;white-space:nowrap!important
+}
+html body #app #overlay #dialog #room57 #train78 .mod982[id] i{
+ font:800 13px/1 var(--ben95)!important;color:#ffefd1;margin-left:3px;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982[id] span{
+ display:block!important;font:600 13px/1.05 var(--face)!important;letter-spacing:0!important;white-space:nowrap!important;color:#dddac8!important;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982[id] .price982{
+ grid-area:1/2/3/3;justify-self:end;color:#fff2d6!important;
+}
+html body #app #overlay #dialog #room57 #train78 .mod982[id]::after{
+ content:'';position:absolute;inset:auto 7px 3px;height:3px;pointer-events:none;
+ background:repeating-linear-gradient(to right,transparent 0 calc(20% - 3px),#0d1110 calc(20% - 3px) 20%),
+ linear-gradient(to right,var(--light982) var(--lv982),#61635b var(--lv982))
+}
+html body #app #overlay #dialog #room57 #train78 .mod982[id]:disabled::after{opacity:.74}
+html body #app #overlay #dialog #room57 #hall78 .wing78 button.mate57[aria-pressed=true] b{
+ background:linear-gradient(117deg,#daff88,#a5d455)!important;color:#171d0c!important;border-color:#e1ffa1!important;text-shadow:none!important;
+ box-shadow:inset 0 -3px #c3f570,0 0 6px #0009!important;
+}
+html body.keyboard59 #app #overlay #dialog #room57 #train78 .mod982[id]{padding-right:28px!important}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin):has(#hqBag){
+ grid-template-columns:repeat(4,minmax(0,1fr))!important
+}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin):has(#hqBag) #hqHome{grid-column:span 1}
+@media(max-width:700px) and (orientation:portrait),(max-height:440px) and (orientation:landscape){
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin):has(#hqBag){grid-template-columns:repeat(12,minmax(0,1fr))!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin):has(#hqBag) button[id]{grid-column:span 4}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin):has(#hqBag) #hqHome{grid-area:1/10/2/13}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin):has(#hqBag) button#hqSkin{grid-area:1/1/2/10}
+}
+@media(max-width:640px),(max-height:440px){
+ html body #app #overlay #dialog #room57 #train78 .mod982[id]{
+  grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:50px!important;justify-items:center;
+  padding:3px 2px 7px!important;gap:1px!important;
+ }
+ html body #app #overlay #dialog #room57 #train78 .mod982[id] .price982{grid-area:auto;justify-self:center}
+ html body #app #overlay #dialog #room57 #train78 .mod982[id] b{font-size:14px!important}
+ html body #app #overlay #dialog #room57 #train78 .mod982[id] span{font-size:12px!important}
+ html body.keyboard59 #app #overlay #dialog #room57 #train78 .mod982[id]{padding-right:2px!important}
+ html body #app #overlay #dialog #room57 #train78 .mod982 .keyHint59{display:none}
+}

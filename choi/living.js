@@ -98,7 +98,7 @@ function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=
  let score=Math.max(0,Math.round(totalCrystals*250+kills*110+archive.length*350+(ok?1500:0)+party[active].hp-elapsed));if(score>best){best=score;try{Q98Save.local.setItem('qt444-best',String(best))}catch{}}
  sound(ok?600:70,.36,ok?'sine':'sawtooth');const body=recruit+'<p class="report80">'+(ok?ldHomeLine(c):[loss,globalThis.Q80?.counter()].filter(Boolean).join(' ')||'Còn nguyên đồ. Lần sau thử đổi đội hoặc trang bị.')+'</p>'+ldProfile()+(ok?'<div class="ldRewardBanner">◈ +'+coins+' xu · +'+xp+' XP · +'+(found+ldSecret)+' tinh thể · +'+(archive.length+ldResearch)+' nghiên cứu</div><p>Tin cậy '+ldNPC(c.npc).name+': '+ldTrust(c.npc)+'/10'+(newCard?' · Thẻ mới: '+LD_CARDS.find(a=>a.id===newCard).name:'')+'</p>':'')+(ldRank()>oldRank?'<div class="ldRewardBanner">THĂNG HẠNG '+LD_RANKS[oldRank]+' → '+LD_RANKS[ldRank()]+'!</div>':'')+'<div class="results"><div>TINH THỂ<strong>'+found+'</strong></div><div>TIÊU BẢN<strong>'+archive.length+'</strong></div><div>DỊ THỂ<strong>'+kills+'</strong></div><div>ĐIỂM / KỶ LỤC<strong>'+score+' / '+best+'</strong></div></div>';
  ldModal(ok?'XONG KÈO!':'BỂ KÈO RỒI!',(c?'HẠNG '+c.rank:'QUẬN 444'),body,[['VỀ TRỤ SỞ',ldHQ],['HỢP ĐỒNG MỚI',()=>ldBoard(true)],['ĐỔI ĐỘI TRƯỞNG',selectHero]],'end');ldSpeak(chars[active].name,ok?['Xong rồi, về thôi!','Có hình có bằng chứng, khỏi cãi!','An toàn rồi. Mình về nghỉ nhé.','Mai thầy kiểm tra miệng nha!','Đừng ngoái lại.','Tao qua cầu đây.'][active]:'Rút lui thôi. Chuẩn bị kỹ hơn lần sau.',active)}
-function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 444','HỒ SƠ NHÀ THÁM HIỂM',ldProfile()+'<div class="ldHQOptions"><button id="hqMissions"><b>Hợp đồng mới</b><span>Chọn MAIN, chọn nhiệm vụ</span></button><button id="hqBag"><b>Kho & trang bị</b><span>'+LD.equipment.length+' món · '+LD.research+' nghiên cứu</span></button><button id="hqUpgrade"><b>Nâng cấp nhân vật</b><span>Giáp, sức mạnh, HP</span></button><button id="hqCards"><b>Thẻ bài / Card Duel</b><span>'+LD.cards.length+' thẻ đã thu</span></button><button id="hqFriends"><b>Quan hệ khu phố</b><span>'+LD_NPCS.length+' hồ sơ · đội Kính Gỉ</span></button><button id="hqHome"><b>Về menu</b><span>QUẬN 444</span></button></div>',[],'hq');$('hqMissions').onclick=selectHero;$('hqBag').onclick=ldInventory;$('hqUpgrade').onclick=ldUpgrade;$('hqCards').onclick=ldCards;$('hqFriends').onclick=ldRelationships;$('hqHome').onclick=menu}
+function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 444','HỒ SƠ NHÀ THÁM HIỂM',ldProfile()+'<div class="ldHQOptions"><button id="hqMissions"><b>Hợp đồng mới</b><span>Chọn MAIN, chọn nhiệm vụ</span></button><button id="hqBag"><b>Kho & trang bị</b><span>'+LD.equipment.length+' món · '+LD.research+' nghiên cứu</span></button><button id="hqCards"><b>Thẻ bài / Card Duel</b><span>'+LD.cards.length+' thẻ đã thu</span></button><button id="hqFriends"><b>Quan hệ khu phố</b><span>'+LD_NPCS.length+' hồ sơ · đội Kính Gỉ</span></button><button id="hqHome"><b>Về menu</b><span>QUẬN 444</span></button></div>',[],'hq');$('hqMissions').onclick=selectHero;$('hqBag').onclick=ldInventory;$('hqCards').onclick=ldCards;$('hqFriends').onclick=ldRelationships;$('hqHome').onclick=menu}
 // A dossier benefits hunters who already own the lens too. Research is
 // cumulative. Gear is a single permanent purchase and can be equipped in a brief.
 function ldInventory(){
@@ -106,7 +106,29 @@ function ldInventory(){
  const status=LD.equipment.includes('lens')?'Chọn ống kính khi nhận kèo để quét xa hơn.':
    LD.research>=6?'Đủ 6 nghiên cứu · Nhận ống kính miễn phí.':'Mỗi điểm nghiên cứu giảm 15 xu cho ống kính.';
  ldModal('KHO & TRANG BỊ','TRỤ SỞ',ldProfile()+'<p>'+LD.research+' nghiên cứu · '+status+'</p><div class="ldEquip">'+Object.entries(LD_GEARS).map(([id,g])=>'<button class="gear" id="buy-'+id+'" '+(LD.equipment.includes(id)||LD.coins<(price[id]||0)?'disabled':'')+'><b>'+g.name+'</b><small>'+g.desc+'</small><span>'+(LD.equipment.includes(id)?'ĐÃ SỞ HỮU':price[id]===0?'NHẬN MIỄN PHÍ':'MUA ◈ '+price[id]+' XU')+'</span></button>').join('')+'</div>',[['VỀ TRỤ SỞ',ldHQ]],'inventory');for(let id of Object.keys(price))$('buy-'+id).onclick=()=>{if(!LD.equipment.includes(id)&&LD.coins>=price[id]){LD.coins-=price[id];LD.equipment.push(id);ldSave()}ldInventory()}}
-function ldUpgrade(){ldModal('NÂNG CẤP','TRỤ SỞ',ldProfile()+'<p class="upgrade70">Mỗi cấp thêm 7 HP và 2 ATK</p><div class="ldEquip">'+chars.map((c,i)=>{if(globalThis.Q75&&!Q75.unlocked(i))return '<button class="gear" disabled id="upgrade-'+i+'"><b>'+c.name+' · Chưa mở</b><span>'+Q75.progress(i)+'</span></button>';let n=LD.upgrades[i]??0,cost=50+n*35,cr=2+n;return '<button class="gear" id="upgrade-'+i+'" '+(n>=5||LD.coins<cost||LD.crystals<cr?'disabled':'')+'><b>'+c.name+' · Cấp '+n+'/5</b><span>'+(n>=5?'TỐI ĐA':'◈ '+cost+' xu · ✦ '+cr+' tinh thể')+'</span></button>'}).join('')+'</div>',[['VỀ TRỤ SỞ',ldHQ]],'upgrade');chars.forEach((_,i)=>$('upgrade-'+i).onclick=()=>{if(globalThis.Q75&&!Q75.unlocked(i))return;let n=LD.upgrades[i]??0,cost=50+n*35,cr=2+n;if(n<5&&LD.coins>=cost&&LD.crystals>=cr){LD.coins-=cost;LD.crystals-=cr;LD.upgrades[i]=n+1;ldSave()}ldUpgrade()})}
+// The two permanent improvements share a room but retain separate costs.
+function ldForgePrice(i){
+ const level=LD.upgrades[i]??0;
+ return {level,coins:50+level*35,crystals:2+level}
+}
+function ldForge(i){
+ if(!Number.isInteger(i)||!chars[i]||(globalThis.Q75&&!Q75.unlocked(i)))return false;
+ const p=ldForgePrice(i);
+ if(p.level>=5||LD.coins<p.coins||LD.crystals<p.crystals)return false;
+ LD.coins-=p.coins;LD.crystals-=p.crystals;LD.upgrades[i]=p.level+1;
+ ldSave();return true
+}
+// Island goals and the street workshop open the leader's room, without spending.
+function ldUpgrade(){
+ ldHQ();
+ queueMicrotask(()=>{
+  const button=$('hqUpgrade');
+  if(!button||mode!=='hq')return;
+  const lead=globalThis.Q75?.main??0;
+  globalThis.Q78Phong?.select(lead);
+  if(!button.disabled)button.focus({preventScroll:true})
+ })
+}
 function ldRelationships(){ldModal('QUAN HỆ KHU PHỐ','TRỤ SỞ',ldProfile()+LD_NPCS.map(n=>'<div class="ldClient">'+ldPortrait(n)+'<div><b>'+n.name+' · '+ldTrust(n.id)+'/10</b><small>'+n.job+' · '+n.tone+'</small><span>'+n.motive+' · '+(ldTrust(n.id)>=3?'Tin mật, chiết khấu đã mở':'Làm thêm hợp đồng để tăng tin cậy')+'</span></div></div>').join('')+'<p>ĐỘI KÍNH GỈ • Quan hệ '+LD.rival+' / 5</p>',[['VỀ TRỤ SỞ',ldHQ]],'relations')}
 function ldCardHTML(c,click=false,idx=0){return '<'+(click?'button id="duelCard'+idx+'"':'div')+' class="ldTCG rank'+c.rarity+'"><img src="assets/'+(c.art.startsWith('npc-')?c.art+'.webp':c.art+'.png')+'" alt=""><b>'+c.name+'</b><span>'+c.kind+' · Sức '+c.power+' · '+c.rarity+'</span></'+(click?'button':'div')+'>'}
 function ldCards(){ldModal('KHO THẺ BÀI','TRỤ SỞ',ldProfile()+'<div class="ldCardGrid">'+LD.cards.map(id=>ldCardHTML(LD_CARDS.find(c=>c.id===id))).join('')+'</div><p>Card Duel: 3 lượt. Máu thắng Điện, Điện thắng Sắt, Sắt thắng Máu (+3 sức). Chọn một thẻ mỗi lượt, không dùng lại.</p>',[['ĐẤU VỚI KÍNH GỈ',ldBeginDuel],['VỀ TRỤ SỞ',ldHQ]],'cards')}

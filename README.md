@@ -1,8 +1,25 @@
-# QUẬN 444 · 9.8.1
+# QUẬN 444 · 9.8.2
 
 [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/98/)
 
 Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
+
+## Bản 9.8.2
+
+**Trụ sở** gộp Nâng cấp và Luyện chiêu dưới phòng nhân vật. Hai nút vẫn giữ giá và cấp riêng. Phím 3 và 6 chọn từng nút, Enter xác nhận. Trong Trang phục, chọn Lê Duy rồi **Bạo Lực Và Nghệ Thuật** để xem trước dạng người, dạng quái và chuỗi tung chiêu.
+
+Mỗi kèo hạng S cần đúng đội trưởng, thắng và hoàn thành điều kiện trong cùng kèo. Xem tiến độ ở Mục tiêu → Phần thưởng. Trang phục đã mở và lựa chọn đang mặc được giữ. Các mốc Huyền thoại dở dang của bản 9.8.1 bắt đầu lại theo điều kiện mới. Các bậc khác giữ tiến độ.
+
+| Huyền thoại | Đội trưởng | Kèo S | Điều kiện mỗi kèo |
+| --- | --- | ---: | --- |
+| Bạo Lực Và Nghệ Thuật | Lê Duy | 3 | Hóa quái và đạt Frenzy ×5. |
+| Anh Hùng | Lê Duy | 2 | Không trúng đòn. |
+| Hoàng | Phương Linh | 3 | Hạ 3 quái đang đóng băng. |
+| Thiên Điểu Xuân Về | Thiện Tori | 3 | Phi dao trúng từ Ẩn mình 2 lần. |
+| Tiết Thanh Minh | Lâm Di Khang | 3 | Lên đèn trúng quái dính bướm khi còn xác sống. |
+| Bạch Kim | Dacol | 3 | Tiến hóa và Siết Bóng đủ 3 dấu. |
+
+Kiểm tra bằng `node tests/xuan97.cjs --fury`, `node tests/legend982.cjs`, `node tests/spring97.cjs`, `node tests/rewards982.cjs`, `node tests/phong78.cjs` và `node tests/dock97.cjs`.
 
 ## Bản 9.8.1
 

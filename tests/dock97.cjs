@@ -22,7 +22,15 @@ if(shots)require('node:fs').mkdirSync(shots,{recursive:true});
     const tile=document.getElementById('hqSkin'),bag=document.getElementById('hqBag'),area=e=>rect(e).height*rect(e).width;
     if(area(tile)<1.4*area(bag))bad.push('small wardrobe');
     if(!tile.querySelector('small').innerText.includes('đã mở'))bad.push('missing count');
-    if(all.length!==8)bad.push('missing action');
+    if(all.length!==7||!document.querySelector('#train78 #hqUpgrade')||!document.querySelector('#train78 #train78btn'))bad.push('missing action');
+    for(const btn of document.querySelectorAll('#train78 button')){
+     const a=rect(btn);
+     if(a.top<0||a.bottom>innerHeight+.5||btn.scrollWidth>btn.clientWidth+1||btn.scrollHeight>btn.clientHeight+1||!btn.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)))bad.push(btn.id+' clipped or covered');
+     for(const mark of btn.querySelectorAll('b,span')){
+      const r=rect(mark);
+      if(r.left<a.left-1||r.right>a.right+1||r.top<a.top-1||r.bottom>a.bottom+1||mark.scrollWidth>mark.clientWidth+1)bad.push(btn.id+' clipped '+mark.className)
+     }
+    }
     for(const btn of all){
      const a=rect(btn),el=btn.querySelector('b');
      if(a.left<0||a.right>innerWidth+.5||a.top<0||a.bottom>innerHeight+.5||!btn.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)))bad.push(btn.id+' off screen');

@@ -449,7 +449,7 @@
  const nextRecruit=()=>[2,1,3,4,5].find(i=>!G.Q75?.unlocked(i));
  function milestones(){
   const c=weekStory(),n=Math.min(4,s.clues);
-  const lead=G.Q75?.main??s.hero,v=LD.upgrades[lead]||0,gem=2+v,price=50+35*v;
+  const lead=G.Q75?.main??s.hero,{level:v,crystals:gem,coins:price}=ldForgePrice(lead);
   const role=nextRecruit();
   const book=G.Q78Album.status(),r=ldRank(),need=LD_THRESH[r+1];
   const stage=showReady(),wear=s.favors>=3;
@@ -467,7 +467,7 @@
    goal('skin',wear?'skin':'board','Bộ Hip Hop',wear?'Đã mở':s.favors+'/3',wear?'Mặc thử bộ của Duy':'Xong 3 kèo ảnh, đá hoặc làm thêm',s.favors,3,wear?'Mặc thử ngay':'Chụp, đào trúng, giao cơm hoặc phát tờ rơi'),
    goal('show',show,'Sân khấu',s.encore?'+10%':stage?'Sẵn sàng':Math.min(s.rep,2)+'/2',
     s.encore?'Săn với +10% sát thương':stage?'Diễn để tăng 10% sát thương':s.rep>=2?'Thu một bài để diễn':'Thu nhạc lấy 2 tiếng tăm',Math.min(2,s.rep)+(stage||s.encore?1:0),3),
-   goal('practice',craft.startsWith('viec-')?'mission':craft,'Xưởng Sắt',v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tinh thể',v,5,
+   goal('practice',craft.startsWith('viec-')?'mission':craft,'Nâng cấp',v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tinh thể',v,5,
     v>=5?'Luyện chiêu tại Trụ sở':craft==='forge'?'Dùng '+price+' xu, '+gem+' tinh thể · +7 HP, +2 ATK':craft==='viec-1'?'Đào đá · Thiếu '+(gem-LD.crystals)+' tinh thể':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
    goal('hunt',role===2?'date82':'hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol'][role],team||'6/6',
     role==null?'Chọn kèo đi săn':['','Quét quái sống rồi thắng','Hẹn đi chơi một tối','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng'][role],nums[0]||0,nums[1]||1),

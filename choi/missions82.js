@@ -28,7 +28,8 @@
  const face=i=>'<img src="'+portraitURL72(i)+'" alt="">';
  const actor=(i,cls='')=>'<img class="actor82 '+cls+'" alt="" src="assets/'+full[i]+'">';
  const art=id=>id==='mom'?'<img alt="" src="assets/boss.png">':'<canvas width="320" height="320" data-frame788="'+P.hunts[id].art+'" aria-hidden="true"></canvas>';
- const preview=id=>'<canvas data-look82="'+id+'" width="250" height="370" aria-hidden="true"></canvas>';
+ const beast='bao-luc-va-nghe-thuat';
+ const preview=id=>'<canvas data-look82="'+id+'" width="'+(id===beast?420:250)+'" height="370" aria-hidden="true"></canvas>';
  const meter=(n,m)=>'<i class="track82" aria-hidden="true"><i style="width:'+Math.min(100,100*n/m)+'%"></i></i>';
  const label=(a,b)=>'<div class="label82"><b>'+a+'</b><span>'+b+'</span></div>';
  const action=(id,title,disabled=false)=>btn(id,title+(disabled?'':icon('next')),'go82',disabled);
@@ -78,7 +79,8 @@
    '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
   const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
     '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',
-    'coat85'+(o.owned?' earned85':''),false,'style="--tint85:'+o.tone+'" aria-pressed="'+(o.id===prize)+'"')).join('');
+    'coat85'+(o.owned?' earned85':''),false,'style="--tint85:'+o.tone+'" aria-pressed="'+(o.id===prize)+'" '+
+    'aria-label="'+o.name+' · '+o.rarity+' · '+(o.owned?'Đã mở':o.have+'/'+o.need)+'"')).join('');
   const profile=list.length<4?'<div class="profile85">'+actor(owner)+'<div><b>'+cast[owner]+'</b><p>'+
     (hero(owner)?chars[owner].role:G.Q75.condition(owner))+'</p></div></div>':'';
   const links=btn('p-team',icon('gift')+'Đồng đội · '+G.Q75.count+'/6','',false,'aria-pressed="'+team+'"')+
@@ -225,7 +227,7 @@
   desk.classList.remove('running84');
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
-  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82);
+  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.dataset.look82===beast);
   G.Q78Album?.illustrate(desk);
   note.textContent=P.storageError?'Máy hết chỗ lưu. Chưa ghi được thay đổi.':message||foot();
   note.classList.toggle('good82',!!message);

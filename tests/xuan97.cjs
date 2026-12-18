@@ -3,7 +3,9 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
 const url=pathToFileURL(path.join(__dirname,'../index.html')).href+'?khach';
-const id='xuan-ve';
+// --fury exercises the new Legendary with the same checks and play inputs.
+const fury=process.argv.includes('--fury');
+const id=fury?'bao-luc-va-nghe-thuat':'xuan-ve';
 
 function previewsPainted(ids){
  return ids.every(name=>{
@@ -13,7 +15,7 @@ function previewsPainted(ids){
 }
 
 // Render the real atlas in both directions, independent of wardrobe VFX.
-// This detects missing atlas cells even when petals are still visible.
+// This detects missing atlas cells even when effects are still visible.
 function checkArt(id){
  const canvas=document.createElement('canvas');canvas.width=canvas.height=320;
  const c=canvas.getContext('2d',{willReadFrequently:true});
@@ -31,7 +33,7 @@ function checkArt(id){
  }
  return true;
 }
-function checkCombat(){
+function checkCombat(layerKey){
  // One practice room with a reachable target and a deterministic clock.
  menu();chosen=0;LD.completed=40;LD.xp=50000;LD.missions82.second[0]=true;
  ldContract={...ldMake('E'),risk68:0,boss:false,zone:0,evt:'none',mod:'thuong'};
@@ -46,8 +48,8 @@ function checkCombat(){
  ixCam=460;iyCam=400;party[0].energy=100;atkCD=over=0;
  const target=q4Enemy('crawler',517,400,0);delete target.qKind;
  Object.assign(target,{lwSpawn:0,hp:9999,max:9999,stun:50,atk:1});enemies=[target];
- const fx=globalThis.Q97Blossom,seen=new Set(),step=n=>{for(let i=0;i<n;i++)update(1/60);draw(gameTime)};
- globalThis.Q97Blossom={...fx,draw(c,part,o){
+ const fx=globalThis[layerKey],seen=new Set(),step=n=>{for(let i=0;i<n;i++)update(1/60);draw(gameTime)};
+ globalThis[layerKey]={...fx,draw(c,part,o){
   if(!o.preview&&!o.reel)seen.add([o.evo?'beast':'human',o.action,part].join('/'));
   return fx.draw(c,part,o);
  }};
@@ -65,9 +67,9 @@ function checkCombat(){
   seen.clear();
   if(!Q444Skins.set('original'))throw Error('unequip failed');
   step(6);
-  if(seen.size)throw Error('petals leaked into another outfit');
+  if(seen.size)throw Error('effects leaked into another outfit');
   return effects;
- }finally{globalThis.Q97Blossom=fx}
+ }finally{globalThis[layerKey]=fx}
 }
 async function check(b,width,height){
  const touch=width<1000,p=await b.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch});
@@ -78,11 +80,11 @@ async function check(b,width,height){
   await p.goto(url);
   // The unlock path is covered by ultimate98. Use a completed profile to
   // isolate artwork, combat rendering and equip persistence in this test.
-  await p.evaluate(id=>{LD.missions82.tailor85[id]=5;ldSave()},id);
+  await p.evaluate(id=>{LD.missions82.tailor85[id]=Q82.outfit(id).need;ldSave()},id);
   await p.reload();await press('#start');await press('.dock92 [data-life=hq]');await press('#hqSkin');
   const before=await wallet();
   const item=await p.evaluate(id=>Q82.outfit(id),id);
-  assert.deepEqual([item.name,item.hero,item.tier,item.rarity,item.owned],['Xuân Về',0,4,'Ultimate',true]);
+  assert.deepEqual([item.name,item.hero,item.tier,item.rarity,item.owned],fury?['Bạo Lực Và Nghệ Thuật',0,3,'Huyền thoại',true]:['Xuân Về',0,4,'Ultimate',true]);
   const covered=await p.locator('#skin444 [data-skin]').evaluateAll(list=>list.filter(btn=>{
    const r=btn.getBoundingClientRect();
    return !btn.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
@@ -107,12 +109,12 @@ async function check(b,width,height){
   await p.reload();
   assert.equal(await p.evaluate(()=>Q444Skins.current),id,'outfit lost on reload');
   await p.waitForFunction(()=>!!Q444Skins.evolvedFace(0));
-  const effects=await p.evaluate(checkCombat);
+  const effects=await p.evaluate(checkCombat,fury?'Q982Fury':'Q97Blossom');
   for(const move of ['human/hit','human/rush','beast/evolve','beast/idle','beast/claw']){
    for(const layer of ['back','front'])assert(effects.includes(move+'/'+layer),move+' / '+effects.join(', '));
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS',width,height,'Xuân Về · wardrobe, poses, equip, reload, rush and transformation');
+  console.log('PASS',width,height,item.name,'· wardrobe, poses, equip, reload, rush and transformation');
  }finally{await p.close()}
 }
 (async()=>{

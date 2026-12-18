@@ -95,12 +95,16 @@
   spend();
   const n=marks,atk=party[ID].atk*(.55+.52*n)*(over>0?1.38:1);
   marks=0;quiet=0;
+  let landed=false;
   for(const e of group){
+   const before=e.hp;
    damage(e,atk);
+   if(e.hp<before)landed=true;
    const lock=(.5+.5*n)*((e===boss||e.meteor64) ? .4 : 1);
    e.stun=Math.max(e.stun||0,lock);
    trace('bind',p,e,lock,true);
   }
+  if(n===3&&landed)G.Q82?.technique('bind');
   ring(p.x,p.y,mint,220,.42);return true;
  }
  function evolve(){

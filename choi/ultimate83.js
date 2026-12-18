@@ -1,10 +1,11 @@
-// Cosmetic animation for Ultimate outfits. World coordinates,
+// Cosmetic animation for signature outfits. World coordinates,
 // combat clocks, random numbers, equipment, and hit resolution stay with the game.
 (()=>{
  'use strict';
  const G=globalThis,events=new WeakMap(),lengths={hit:.33,rush:.81,claw:.71,crystal:1.32,sample:1.19,evolve:1.36};
  const clock=()=>G.Q4J?.state?.clock??0,skins=G.Q444Skins;
- const wearing=i=>i===0?(skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
+ const fury='bao-luc-va-nghe-thuat';
+ const wearing=i=>i===0?(skins?.current===fury||skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
  const reduced=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const low=()=>!!(G.Q4J?.state?.reduce||reduced?.matches);
  function trigger(o,i,action){
@@ -18,6 +19,7 @@
  const draw=(c,i,part,o)=>{
   c.save();
   try{
+   if(i===0&&o.skin===fury)return G.Q982Fury?.draw(c,part,o);
    if(i===0&&o.skin==='xuan-ve')return G.Q97Blossom?.draw(c,part,o);
    // Leave headroom for the anglerfish lure in the bounded preview.
    if(o.reel&&i===0&&o.action==='evolve')c.scale(.94,.925);
@@ -81,14 +83,15 @@
   const attack=s&&(phase<.62||still),p=still?.37:Math.min(phase/.62,1);
   const action=attack?'hit':'idle';
   const lift=jump?21*Math.sin(Math.PI*phase):move==='run'&&!still?Math.abs(Math.sin(cycle*6.28))*6:0;
-  const h=linh?s?160:evo?175:169:evo?181:173;
+  const h=id===fury?(evo?s?153:169:168):linh?s?160:evo?175:169:evo?181:173;
   g.save();g.clearRect(0,0,canvas.width,canvas.height);g.scale(canvas.width/260,canvas.height/250);
-  paint(g,i,id,{evo,move:s&&!attack?'idle':move,time:t,cycle,action,p,still,compact:false,preview:true},linh?(s?111:133):141,221-lift,h,Math.floor(t)%3);
+  paint(g,i,id,{evo,move:s&&!attack?'idle':move,time:t,cycle,action,p,still,compact:false,preview:true},id===fury?(s?108:130):linh?(s?111:133):141,221-lift,h,Math.floor(t)%3);
   g.restore();
  }
  function reel(canvas,i,id,t,still){
   const g=canvas.getContext('2d'),moon=i===2;
   // The wardrobe is a self-contained loop, never a simulated combat input.
+  if(id===fury&&G.Q982Fury)return G.Q982Fury.reel(canvas,t,still,paint);
   const r=still?(moon?3.74:id==='xuan-ve'?3.84:2.21):t%5.7;
   const phase=r<1.77?0:r<3.14?1:2;
   const p=phase===0?r/1.53:phase===1?(r-1.77)/1.37:(r-3.14)/1.71;

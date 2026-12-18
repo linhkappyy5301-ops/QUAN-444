@@ -170,8 +170,8 @@
  function suggest(){
   const room=board.querySelector('#room57');
   if(room)explain(room,room.querySelector('.comm57 strong'),room.querySelector('.comm57 p'),'hq',[
-   ['Phòng đội','Chọn người rồi bấm Luyện. Cấp đầu cần 4 tinh thể, tăng 5% sát thương.'],
-   ['Xưởng Sắt','Dùng xu và tinh thể để tăng máu và sức đánh. Kho đồ cất trang bị.'],
+   ['Phòng đội','Chọn một người rồi bấm Nâng cấp hoặc Luyện chiêu ngay dưới phòng.'],
+   ['Nâng cấp','Mỗi cấp thêm 7 HP và 2 ATK. Luyện chiêu tăng 5% sát thương khi dẫn đội.'],
    ['Trang phục','Xem thử ở Trang phục. Mỗi bộ có một thử thách theo độ hiếm.'],
    ['Bàn bài','Đấu 5 lượt bằng lá đã có. Thắng một ván nhận 20 xu.'],
    ['Chọn đội','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']

@@ -48,7 +48,7 @@
   start:'1',life72Open:'2',prefs57:'3',full57:'f',
   pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',pick5:'6',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   harder68:'k',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
-  hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
+  hqMissions:'1',hqBag:'2',hqUpgrade:'3',train78btn:'6',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
   'talk57-0':'d','talk57-1':'k','talk57-2':'l',a5tapes:'b',
   skinExit444:'Escape',skinApply444:'e',ldAI:'?',pauseAI:'?',pauseGrid:'g',a5retry:'r'
  };
@@ -83,6 +83,7 @@
   const def=get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
   const used=new Set(map.values());
   let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
+  if(root.querySelector('#train78'))pool=pool.replace(/[36]/g,'');
   for(const b of controls){
    if(used.has(b)||b.id.startsWith('area72-'))continue;
    const key=[...pool].find(k=>!map.has(k));
@@ -268,7 +269,10 @@
    }
    walk(root,row,k,e.shiftKey);
   }else if(row.map.has(k)){
-   swallow(e);if(!e.repeat)use(row.map.get(k));
+   swallow(e);if(e.repeat)return;
+   const action=row.map.get(k);
+   // Room shortcuts point to a purchase. Only Enter or an explicit tap pays.
+   if(action.closest('#train78'))focus(action);else use(action);
   }else if(k.length===1)e.stopImmediatePropagation();
  },true);
  // Key hints follow only panels being replaced, never per-frame HUD text.
