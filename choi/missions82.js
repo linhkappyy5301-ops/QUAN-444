@@ -41,7 +41,7 @@
   '<div class="spread82"></div><div role="status" class="note82"></div>';
  D.body.append(book);
  const desk=book.querySelector('.spread82'),note=book.querySelector('.note82');
- const main=by('tasks82');by('start').after(main);
+
  const banner=(tag,title,media,subtitle,cta='',extra='')=>'<aside class="cover82 '+extra+'"><div class="shot82">'+media+'</div>'+
   '<div class="caption82"><small>'+tag+'</small><h3>'+title+'</h3><p>'+subtitle+'</p>'+cta+'</div></aside>';
  const page=html=>'<section class="sheet82">'+html+'</section>';
@@ -239,7 +239,7 @@
   book.showModal();render();return true;
  }
  function changed(){
-  main.classList.toggle('ready82',cast.some((_,i)=>P.buyable(i)));
+  D.body.classList.toggle('ready82',cast.some((_,i)=>P.buyable(i)));
   if(book.open&&!onAir())render();
  }
  function act(code){
@@ -285,6 +285,6 @@
   eject();automatic=false;
   clearKeys();if(!D.querySelector('dialog[open]')&&returnTo?.isConnected)returnTo.focus({preventScroll:true});
  });
- main.onclick=()=>open();
+
  G.Q82UI=Object.freeze({open,changed});changed();
 })();

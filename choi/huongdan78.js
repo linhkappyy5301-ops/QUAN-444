@@ -1,7 +1,7 @@
 // QUẬN 444 · HƯỚNG DẪN NGƯỜI MỚI.
 // 1) BẮT ĐẦU NHANH: 4 thẻ tra cứu trong CÁCH CHƠI.
-// 2) LỘ TRÌNH NGƯỜI MỚI: 7 bước tự đánh dấu theo trạng thái thật của game, góc menu chỉ bước kế tiếp.
-// 3) CÁCH CHƠI (menu): bảng Điều khiển · Vòng chơi · Mẹo · Lộ trình. Trong trận vẫn mở bảng phím cũ (keys59).
+// 2) LỘ TRÌNH NGƯỜI MỚI: 7 bước tự đánh dấu theo trạng thái thật của game, xem trong Cách chơi trên đảo.
+// 3) CÁCH CHƠI (đảo): bảng Điều khiển · Vòng chơi · Mẹo · Lộ trình. Trong trận vẫn mở bảng phím cũ (keys59).
 // Không đổi save chính. Lưu ở localStorage 'qt444-huongdan-v1' (taikhoan77 đổi mọi khóa qt444-* theo tài khoản).
 // Bài tập, các thẻ và la bàn chỉ mở khi được yêu cầu.
 (()=>{
@@ -59,7 +59,7 @@ function status(){
 }
 
 // ---------- Ghi nhận trong trận (không đổi luật chơi) ----------
-function mark(k){if(S.done[k])return;S=read();if(S.done[k])return;S.done[k]=1;save();paintPill()}
+function mark(k){if(S.done[k])return;S=read();if(S.done[k])return;S.done[k]=1;save()}
 let userAt=-1e9;
 const now=()=>performance.now();
 addEventListener('keydown',e=>{if(e.key==='1'||e.key==='2')userAt=now()},true);
@@ -78,7 +78,6 @@ setInterval(()=>{
    if(typeof over!=='undefined'&&over>0)mark('evo');
    if(typeof archive!=='undefined'&&archive.length>0)mark('scan');
   }
-  if(mode==='menu')tickMenu();else hidePill();
  }catch(e){}
 },400);
 
@@ -120,7 +119,7 @@ const TIPS=[
  ['Lên hạng từ F đến S','Săn ảnh, đào đá, giao cơm và phát tờ rơi có hạng riêng. Càng hoàn thành nhiều lần, kèo đó càng khó và thưởng càng cao.'],
  ['Đào đá','Đọc gợi ý rồi chọn tối đa 3 ô. Trúng nhận tinh thể và 1 manh mối. Trượt cả 3 là trắng tay. Hạng càng cao, càng nhiều ô.'],
  ['Trong hẻm','Ghé đây nếu muốn trò chuyện, nghe Radio, thu âm hoặc diễn live. Bạn có thể giải vụ án chỉ bằng đi săn và đào đá.'],
- ['Mở trang phục','Hoàn thành tổng cộng 3 kèo Săn ảnh, Đào đá hoặc Làm thêm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
+ ['Mở trang phục','Hoàn thành tổng cộng 3 kèo Săn ảnh, Đào đá hoặc Làm thêm để mở Hip Hop. Mở Mục tiêu → Nhiệm vụ → Phần thưởng để xem từng bộ.'],
  ['Chọn hạng vừa sức','Tập Săn quái ở Đánh nhanh để giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' để đánh dấu quái trong 5 giây. Quái khựng lại và nhận thêm 25% sát thương.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
@@ -174,8 +173,8 @@ function paintCard(){
  if(by('hd78go'))by('hd78go').onclick=()=>{closeQuick();if(mode==='menu')by('start')?.click()};
  (by('hd78next')||by('hd78go'))?.focus({preventScroll:true});
 }
-function closeQuick(){S=read();S.seen=1;save();if(quick.open)quick.close();paintPill()}
-quick.addEventListener('cancel',()=>{S=read();S.seen=1;save();setTimeout(paintPill)});
+function closeQuick(){S=read();S.seen=1;save();if(quick.open)quick.close()}
+quick.addEventListener('cancel',()=>{S=read();S.seen=1;save()});
 function openQuick(){
  if(guide.open)guide.close();
  card=0;paintCard();
@@ -194,13 +193,12 @@ function roadHTML(){
   const d=st.done[i],cur=i===st.next,ahead=!d&&!cur&&i>st.next+1;
   return '<li class="'+(d?'done78':cur?'next78':ahead?'far78':'soon78')+'"><i aria-hidden="true">'+(d?'✓':i+1)+'</i><div><b>'+(ahead?'Mở sau':s.t)+'</b>'+
    (cur?'<span>'+esc(s.tip())+'</span>':'')+'</div>'+(d?'<em class="sr78">xong</em>':'')+'</li>'}).join('');
- return '<p class="small78">'+(st.all?'Xong hết lộ trình. Giờ muốn chơi gì thì chơi.':'Xong '+st.count+'/'+STEPS.length+' · tự đánh dấu khi bạn làm được.')+'</p><ol class="road78">'+items+'</ol>'+
-  '<button type="button" id="hd78hide" class="ghost78 wide78">'+(S.hide?'Hiện lộ trình ở menu':'Ẩn lộ trình khỏi menu')+'</button>';
+ return '<p class="small78">'+(st.all?'Xong hết lộ trình. Giờ muốn chơi gì thì chơi.':'Xong '+st.count+'/'+STEPS.length+' · tự đánh dấu khi bạn làm được.')+'</p><ol class="road78">'+items+'</ol>';
 }
 function tabHTML(){
  if(tab==='keys')return rows(touch()?PHONE:PC)+'<button type="button" id="hd78full" class="ghost78 wide78">Bảng phím đầy đủ</button>';
  if(tab==='loop')return dayHTML()+collectionHTML();
- if(tab==='tips')return '<ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
+ if(tab==='tips')return '<button type="button" id="hd78cards" class="ghost78 wide78">Xem thẻ bắt đầu nhanh</button><ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
  return roadHTML();
 }
 function paintGuide(){
@@ -209,7 +207,7 @@ function paintGuide(){
   '<nav class="tabs78" role="tablist" aria-label="Mục hướng dẫn">'+TABS.map(([id,n])=>'<button type="button" role="tab" id="hd78tab-'+id+'" aria-selected="'+(id===tab)+'">'+n+'</button>').join('')+'</nav>'+
   '<section class="body78" role="tabpanel">'+tabHTML()+'</section>'+
   '<footer><button type="button" id="hd78again" class="go78">Tập chiến đấu</button>'+
-  (tab==='loop'?'<button type="button" id="hd78cards" class="ghost78">Thẻ nhanh</button>':'')+
+  (tab==='loop'?'<button type="button" id="hd78tour" class="ghost78">Dẫn đường</button>':'')+
   '<button type="button" id="hd78done" class="ghost78">Xong</button></footer>';
  for(const [id] of TABS)by('hd78tab-'+id).onclick=()=>{tab=id;paintGuide();by('hd78tab-'+id)?.focus({preventScroll:true})};
  by('hd78done').onclick=()=>guide.close();
@@ -218,13 +216,12 @@ function paintGuide(){
   guide.close();G.Q80Training.replay();
  };
  if(by('hd78cards'))by('hd78cards').onclick=openQuick;
+ if(by('hd78tour'))by('hd78tour').onclick=()=>guide.close('tour92');
  if(by('hd78full'))by('hd78full').onclick=()=>{guide.close();how0(false)};
- if(by('hd78hide'))by('hd78hide').onclick=()=>{S=read();S.hide=S.hide?0:1;save();paintGuide();paintPill()};
 }
-guide.addEventListener('close',()=>paintPill());
 function openGuide(which){
  if(quick.open)quick.close();
- tab=which||'loop';paintGuide();
+ guide.returnValue='';tab=which||'loop';paintGuide();
  try{if(typeof clearKeys==='function')clearKeys()}catch(e){}
  if(!guide.open)guide.showModal();
  by('hd78tab-'+tab)?.focus({preventScroll:true});
@@ -236,49 +233,6 @@ how=function(fromGame=false){
  openGuide('loop');
 };
 
-// ---------- Góc menu: bước kế tiếp ----------
-const title=by('titleScreen');
-const pill=doc.createElement('button');pill.type='button';pill.id='hd78pill';pill.hidden=true;
-pill.onclick=()=>{if(menuFree())openGuide('road')};
-title?.appendChild(pill);
-function menuFree(){
- return mode==='menu'&&title&&!title.classList.contains('hidden')&&!by('overlay')?.classList.contains('hidden')&&
-  !doc.querySelector('dialog[open]')&&by('dialog')?.classList.contains('hidden')!==false;
-}
-function hidePill(){if(!pill.hidden)pill.hidden=true}
-function place(){
- const t=title.getBoundingClientRect(),k=t.width/(title.offsetWidth||t.width)||1;
- const nav=by('nav57')?.getBoundingClientRect(),chip=by('open77')?.getBoundingClientRect();
- const portrait=innerHeight>innerWidth;
- pill.style.removeProperty('right');
- if(!portrait&&nav&&nav.width){
-  const left=(nav.right-t.left)/k+12,width=Math.max(150,Math.min(250,t.width/k-left-16));
-  const foot=title.querySelector('.ldTitleFooter')?.getBoundingClientRect();
-  const limit=foot?.height&&t.left+k*(left+width)>foot.left?foot.top-9:nav.bottom;
-  const bottom=(t.bottom-Math.min(limit,nav.bottom))/k;
-  pill.style.left=left+'px';pill.style.top='auto';pill.style.bottom=bottom+'px';pill.style.width=width+'px';
- }else if(chip&&chip.width){
-  const left=(chip.right-t.left)/k+8,top=(chip.top-t.top)/k;
-  pill.style.left=left+'px';pill.style.bottom='auto';pill.style.top=top+'px';pill.style.width=Math.max(150,Math.min(260,t.width/k-left-(t.right-chip.right>40?25:12)))+'px';
- }else{pill.style.left='16px';pill.style.top='60px';pill.style.bottom='auto';pill.style.width='240px'}
-}
-let shownKey='';
-function paintPill(){
- if(!title)return;
- const st=status();
- if(st.all||S.hide||!menuFree()){hidePill();return}
- const s=STEPS[st.next],key=st.next+'|'+st.count;
- if(shownKey!==key){
-  shownKey=key;
-  pill.innerHTML='<small>LỘ TRÌNH '+st.count+'/'+STEPS.length+'</small><b>'+esc(s.t)+'</b><span class="bar78" aria-hidden="true"><i style="width:'+Math.round(100*st.count/STEPS.length)+'%"></i></span>';
-  pill.setAttribute('aria-label','Lộ trình người mới · '+st.count+' trên '+STEPS.length+' · việc kế tiếp: '+s.t);
- }
- pill.hidden=false;place();
-}
-function tickMenu(){paintPill()}
-addEventListener('resize',()=>{if(!pill.hidden)place()});
-setTimeout(paintPill,50);
-
 G.Q78HuongDan=Object.freeze({KEY,STEPS:STEPS.map(s=>s.id),TIPS:TIPS.map(t=>t[0]),status,openQuick,openGuide,
- get state(){return JSON.parse(JSON.stringify(read()))},reload(){S=read();shownKey='';paintPill()},mark});
+ get state(){return JSON.parse(JSON.stringify(read()))},reload(){S=read()},mark});
 })();

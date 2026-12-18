@@ -48,18 +48,12 @@ function load(k){
 }
 const badge=n=>String(n+1).padStart(2,'0');
 const make=(tag,id,parent=D.body)=>{const e=D.createElement(tag);e.id=id;parent.appendChild(e);return e};
-const open=make('button','open77',D.querySelector('#titleScreen .t57tools'));
 const visit=make('button','visit77'),box=make('dialog','h77');
-box.setAttribute('aria-label','Hồ sơ hẻm lạ');open.type=visit.type='button';
+box.setAttribute('aria-label','Hồ sơ hẻm lạ');visit.type='button';
 let idx=0,room=null,prior='',page='story',live=false,flip=false,bonus=0,chosenGift=null;
 let run=null,route=[],gridStart=0;
 const compact=matchMedia('(orientation:portrait), (max-height:480px)');
 compact.addEventListener?.('change',()=>{if(box.open&&page==='all'){gridStart=idx;render()}});
-function updateLabel(){
- open.innerHTML='<span>HẺM LẠ</span><b>'+done.size+'/15</b>';
- open.setAttribute('aria-label','15 hẻm lạ · '+done.size+' vật chứng'+(save.next!==null?' · '+gifts[save.next][0]:''))
-}
-updateLabel();
 // Shuffle each group separately. Even when only one case remains it is offered first.
 function shuffled(list){
  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
@@ -107,7 +101,7 @@ Q4.onEnter.push((s,i)=>{
  if(!ldAccepted||!ldContract||s?.practice||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
  if(i===0){
   route=newFirst();run={contract:ldContract,gift:save.next,hits:0,found:0};
-  if(save.next!==null){save.next=null;ldSave();updateLabel()}
+  if(save.next!==null){save.next=null;ldSave()}
  }
  if(!playing()||!valid(route[i]))return;
  room={i:route[i],s,used:false,labelReady:false,call:run.gift!==null};
@@ -138,7 +132,7 @@ function show(n,inRoom=false){
 function close(){
  if(!box.open)return;
  box.close();mode=prior;clearKeys();last=0;sync();
- if(mode==='menu'){ldBuildMenu();open.focus({preventScroll:true})}
+ if(mode==='menu')ldBuildMenu();
 }
 box.oncancel=e=>{e.preventDefault();close()};
 const btn=(id,t,attr='')=>'<button type="button" data-a="'+id+'" '+attr+'>'+t+'</button>';
@@ -235,7 +229,7 @@ box.onclick=e=>{
   if(page!=='ok'||chosenGift!==null)return;
   chosenGift=+a.slice(-1);
   if(live&&!q4Final()){run.gift=chosenGift;run.hits=0}
-  else{save.next=chosenGift;ldSave();updateLabel()}
+  else{save.next=chosenGift;ldSave()}
   sound(880,.09,'sine',.03)
  }else if(a==='ok'){
   if(page!=='solve')return;
@@ -244,7 +238,7 @@ box.onclick=e=>{
    room.used=true;visit.hidden=true;
    if(fresh)run.found++
   }
-  updateLabel();sound(bonus?988:659,.12,'sine',.04)
+  sound(bonus?988:659,.12,'sine',.04)
  }else page=a;
  render()
 };
@@ -252,10 +246,13 @@ G.addEventListener('keydown',e=>{
  if(box.open){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();close()}return}
  if(!e.repeat&&e.key.toLowerCase()==='y'&&!visit.hidden&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&mode==='play'){e.preventDefault();e.stopImmediatePropagation();visit.click()}
 },true);
-open.onclick=()=>{if(mode==='menu')show(Math.max(0,rows.findIndex((_,i)=>!done.has(i))))};
+G.Q77Hem=Object.freeze({
+ get count(){return done.size+'/'+rows.length},
+ open(){if(mode==='menu')show(Math.max(0,rows.findIndex((_,i)=>!done.has(i))))}
+});
 visit.onclick=()=>{if(mode==='play'&&playing()&&room&&!room.used&&Q4.clear)show(room.i,true)};
 function sync(){
- // The title bar owns its own visibility. Only the invitation is outside the game canvas.
+ // Only the invitation is outside the game canvas.
  const hidden=!(mode==='play'&&playing()&&room&&room.s===Q4.spec&&Q4.clear&&!room.used&&!U4.expanded);
  if(visit.hidden!==hidden)visit.hidden=hidden;
  if(!hidden&&!room.labelReady){

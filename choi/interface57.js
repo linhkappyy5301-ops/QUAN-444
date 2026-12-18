@@ -113,9 +113,9 @@
    by('more57').onclick=()=>say(current);
    say(lastTrip?.leader<3?lastTrip.leader:LD.completed%3);
    const names={
-     hqMissions:['Sổ lệnh','Chọn đội hình','map'],hqBag:['Kho đồ',LD.equipment.length+' trang bị','bag'],
+     hqMissions:['Chọn đội','Đội hình và tập luyện','map'],hqBag:['Kho đồ',LD.equipment.length+' trang bị','bag'],
      hqUpgrade:['Xưởng Sắt','Nâng cấp','adjust'],hqCards:['Bàn bài',LD.cards.length+' lá bài','cards'],
-     hqFriends:['Quan hệ','Cư dân','book'],hqHome:['Về menu','Ra ngoài','home']
+     hqFriends:['Quan hệ','Cư dân','book'],hqHome:['Về đảo','Quận 444','home']
    };
    for(const b of stations.querySelectorAll('button')){
      const item=names[b.id];
@@ -130,7 +130,9 @@
      b.onclick=()=>Q444Skins.open();stations.append(b);
      Q444Skins.refresh();
    }
-   stations.append(by('hqHome'));
+   const back=by('hqHome');
+   if(globalThis.Q72Life)back.onclick=()=>{menu();Q72Life.open(true)};
+   stations.append(back);
  }
 
  function board(){

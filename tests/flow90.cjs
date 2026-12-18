@@ -1,8 +1,8 @@
 // Fresh local/public profile smoke. Usage: node tests/flow90.cjs [pc | phone]
-// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=910 node tests/flow90.cjs
+// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=9.2.0 node tests/flow90.cjs
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
-const url=process.env.Q444_URL,root=path.resolve(__dirname,'../choi'),out=path.join(__dirname,'../qa',url?'live91':'smoke91');
+const url=process.env.Q444_URL,root=path.resolve(__dirname,'../choi'),out=path.join(__dirname,'../qa',url?'live92':'smoke92');
 const remote=url&&!['localhost','127.0.0.1'].includes(new URL(url).hostname);
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((q,res)=>{
@@ -30,7 +30,7 @@ async function check(b,width){
  }
  try{
   await p.goto(url||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded',timeout:140000});
-  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.1\.0/);
+  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.2\.0/);
   const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/90\.(css|js)$/.test(a)));
   log('modules',modules);assert(modules.includes('home90.js')&&modules.includes('hud90.css')&&modules.includes('lens90.js'));
   await click('#tk77guest');await click('#tk77claim');await wait(850);await snap('title');

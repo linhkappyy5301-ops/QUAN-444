@@ -45,7 +45,7 @@
  }
  how=open;
  const exact={
-  start:'1',story60:'2',district60:'3',headquarters:'4',how:'5',prefs57:'6',full57:'f',
+  start:'1',life72Open:'2',prefs57:'3',
   pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',pick5:'6',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   harder68:'k',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',

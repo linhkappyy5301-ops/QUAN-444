@@ -40,7 +40,11 @@
    <button id="observe62Cancel" type="button">Hủy</button>
   </div>
   <p role="status" aria-live="polite"></p>`;
- doc.body.append(panel);foot.append(button);
+ doc.body.append(panel);
+ const settings=doc.getElementById('settings57');
+ const done=settings?.querySelector('form > button:last-child');
+ if(done){done.before(button);button.addEventListener('click',()=>settings.close())}
+ else foot.append(button);
  const el=id=>panel.querySelector('#observe62'+id),status=panel.querySelector('[role=status]');
  const fields=panel.querySelector('fieldset'),checks=[...fields.querySelectorAll('input')];
  const selected=()=>interests.filter((_,i)=>checks[i].checked);

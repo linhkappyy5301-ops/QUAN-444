@@ -1,4 +1,3 @@
-// First-run roadmap, account and postal buttons must not overlap on small screens.
 'use strict';
 const {chromium}=require('playwright'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const shots=process.env.Q444_SHOTS;
@@ -22,13 +21,13 @@ if(shots)require('node:fs').mkdirSync(shots,{recursive:true});
     for(const f of all){if(e===f)continue;const c=rect(f);
      if(Math.min(a.right,c.right)>Math.max(a.left,c.left)+1&&Math.min(a.bottom,c.bottom)>Math.max(a.top,c.top)+1)bad.push('overlap '+e.id+'/'+f.id)}
    }
-   const scene=document.querySelector('#quan91');
-   const rgba=scene.getContext('2d').getImageData(1,1,1,1).data;
-   if(rgba[3]===0)bad.push('missing street');
-   if(!document.fonts.check('700 22px Bang91','QUẬN'))bad.push('missing font');
-   return {bad,total:nav.length,art:scene.width,view:[innerWidth,innerHeight]};
+   const art=getComputedStyle(document.querySelector('.scene58')).backgroundImage;
+   if(!art.includes('ton-dan.webp'))bad.push('missing street');
+   if(!getComputedStyle(document.querySelector('.mark57 strong')).fontFamily.includes('Hem444')||!document.fonts.check('400 44px Hem444','QUẬN'))bad.push('missing font');
+   if(nav.join()!=='start,life72Open,prefs57'||all.length!==3)bad.push('unexpected actions '+all.map(n=>n.id).join());
+   return {bad,total:nav.length,art,view:[innerWidth,innerHeight]};
   });
-  if(state.total!==8||state.bad.length){console.log('FAIL',width,height,state);process.exitCode=1}else console.log('PASS',width,height);
+  if(state.total!==3||state.bad.length){console.log('FAIL',width,height,state);process.exitCode=1}else console.log('PASS',width,height);
   if(shots)await p.screenshot({path:path.join(shots,'menu'+width+'x'+height+'.png')})
  }
  }finally{await b.close()}

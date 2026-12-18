@@ -86,19 +86,19 @@
   const hasLocal=!store.cur&&liveKeys().includes('qt444-living-v1');
   const d=dialog('tk77gate',
    '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
-   '<header>BẾN TÔN ĐẢN · 04:44<br>SỔ HỘ KHẨU</header>'+
+   '<header>BẾN TÔN ĐẢN · 04:44　/　SỔ HỘ KHẨU</header>'+
    '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
-   '<p class="tk77lead">Lần đầu qua bến? Ghi tên hoặc chơi khách. Mỗi người có một sổ riêng.</p>'+
+   '<p class="tk77lead">Mỗi tài khoản giữ riêng tiến trình: hợp đồng, xu, đồng đội đã chiêu mộ và chuỗi ngày.</p>'+
    (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
     '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
    '<form class="tk77form" novalidate>'+
     '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@email.com" required maxlength="120"></label>'+
-    '<label><span>Tên trong game</span><input name="name" autocomplete="nickname" placeholder="Bạn bè gọi bạn là gì?" required maxlength="18"></label>'+
+    '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" placeholder="Tên hiện trong game" required maxlength="18"></label>'+
     '<p class="tk77err" role="alert"></p>'+
     (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
     '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest">Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
    '</form>'+
-   '<p class="tk77fine">Sổ lưu trong trình duyệt này. Muốn chơi trên máy khác, vào Cài đặt lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
+   '<p class="tk77fine">Tiến trình lưu ngay trong trình duyệt của máy này, không gửi đi đâu. Muốn chơi tiếp trên máy khác, dùng <b>Mã chuyển máy</b> trong Cài đặt.</p>','tk77gateBox');
   d.setAttribute('aria-labelledby','tk77gateTitle');
   d.addEventListener('cancel',e=>e.preventDefault(),{once:false});
   const f=d.querySelector('form'),err=d.querySelector('.tk77err');
@@ -172,8 +172,8 @@
   if(D.claimed===today())return;
   const next=D.last===yesterday()?D.streak+1:1,slot=(next-1)%7;
   const d=dialog('tk77day',
-   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.email?acct().name:'bạn')+'</h2>'+
-   '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Ghé bảy đêm liền. Đêm cuối nhận '+LADDER[6].xu+' xu và '+LADDER[6].cr+' tinh thể.')+'</p>'+
+   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.name||'bạn')+'</h2>'+
+   '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Đêm đầu của chuỗi. Ghé mỗi ngày để quà lớn dần.')+'</p>'+
    '<div id="dailyFilm84"></div>'+
    '<ol class="tk77week">'+LADDER.map((r,i)=>'<li class="'+(i<slot?'got':i===slot?'now':'')+'"><small>Đêm '+(i+1)+'</small><b>'+(r.cr&&!r.xu?'◆'+r.cr:r.xp?r.xp+' XP':r.xu)+'</b><span>'+(r.cr&&!r.xu?'tinh thể':r.xp?'':'xu')+(r.cr&&r.xu?' + ◆'+r.cr:'')+'</span></li>').join('')+'</ol>'+
    '<div class="tk77row"><button class="tk77go" type="button" id="tk77claim">'+IC.gift+' NHẬN QUÀ ĐÊM '+(slot+1)+'</button></div>');
@@ -207,12 +207,12 @@
   return null;
  }
  function chip(){
-  const tools=doc.querySelector('#titleScreen .t57tools');
+  const tools=doc.querySelector('#settings57 form');
   if(!tools||!acct())return;
   let b=doc.getElementById('tk77chip');
-  if(!b){b=doc.createElement('button');b.id='tk77chip';b.type='button';b.onclick=panel;tools.prepend(b)}
+  if(!b){b=doc.createElement('button');b.id='tk77chip';b.type='button';b.onclick=()=>{tools.closest('dialog').close();panel()};tools.querySelector(':scope > button:last-child').before(b)}
   const done=D?D.orders.filter(o=>o.done).length:0;
-  b.innerHTML=IC.user+'<span class="tk77n">'+esc(acct().name)+'</span>'+(D&&D.streak?'<span class="tk77s">'+IC.fire+D.streak+'</span>':'')+'<span class="tk77o'+(done===3?' full':'')+'">'+done+'/3</span>';
+  b.innerHTML=IC.user+'<span class="tk77n">'+esc(acct().name)+'</span>'+(D&&D.streak?'<span class="tk77s">'+IC.fire+D.streak+'</span>':'')+'Nhật lệnh <span class="tk77o'+(done===3?' full':'')+'">'+done+'/3</span>';
   b.setAttribute('aria-label','Tài khoản '+acct().name+', chuỗi '+(D?.streak||0)+' ngày, nhật lệnh '+done+' trên 3');
  }
  function panel(){
@@ -283,9 +283,8 @@
   const sheet=doc.getElementById('settings57');if(!sheet||!acct())return;
   let box=doc.getElementById('tk77set');
   if(!box){box=doc.createElement('section');box.id='tk77set';box.setAttribute('aria-label','Tài khoản');const form=sheet.querySelector('form');form.querySelector(':scope > button:last-child')?.before(box)}
-  const a=acct(),bak=read(BAK+store.cur,null);
-  box.innerHTML='<div class="tk77me">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></div>'+
-   '<div class="tk77btns"><button type="button" data-a="swap">Đổi tài khoản</button><button type="button" data-a="code">'+IC.key+'Mã chuyển máy</button>'+
+  const bak=read(BAK+store.cur,null);
+  box.innerHTML='<div class="tk77btns"><button type="button" data-a="swap">Đổi tài khoản</button><button type="button" data-a="code">'+IC.key+'Mã chuyển máy</button>'+
    (bak?'<button type="button" data-a="undo">'+IC.undo+'Khôi phục bản cũ</button>':'')+
    '<button type="button" data-a="reset" class="tk77red">Chơi lại từ đầu</button></div>';
   box.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();sheet.close();({swap:logout,code:transfer,undo,reset:restart})[b.dataset.a]()});
@@ -306,8 +305,7 @@
   }else gate();
   G.Q82?.refresh();
   setInterval(tick,700);
-  // Some menus rebuild the title bar; keep the chip in place.
-  new MutationObserver(()=>{if(!doc.getElementById('tk77chip'))chip()}).observe(doc.getElementById('overlay')||doc.body,{childList:true,subtree:true});
+
  }
  G.Q77Acc=Object.freeze({get account(){return acct()},get daily(){return D},login,logout,panel,restart,transfer,tick,ORDERS,LADDER,ORDER_PAY,CHEST,reflect});
  doc.readyState==='loading'?doc.addEventListener('DOMContentLoaded',boot):boot();

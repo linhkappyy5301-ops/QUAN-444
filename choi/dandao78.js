@@ -3,7 +3,7 @@
  'use strict';
  const doc=document,dlg=doc.getElementById('life72'),G=globalThis;
  if(!dlg||!G.Q72Life)return;
- // Chỉ mở khi người chơi chạm la bàn.
+ // Mở hướng dẫn trên đảo từ Cách chơi.
  let active=null,frame=0;
  const novice=()=>Number(LD?.completed||0)===0;
  const compass='<svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 1v5m0 20v5M1 16h5m20 0h5M10 23l4-9 9-5-5 9Z"/><path d="m14 14 4 4"/></svg>';
@@ -33,7 +33,7 @@
   const {layer,root,back}=active;active=null;
   cancelAnimationFrame(frame);
   layer.remove();for(const el of back)el.inert=false;
-  if(returnFocus&&root.isConnected&&dlg.open)root.querySelector('.help788')?.focus({preventScroll:true});
+  if(returnFocus&&root.isConnected&&dlg.open)root.querySelector('[data-life=guide92]')?.focus({preventScroll:true});
  }
  function start(root){
   if(active||!dlg.open||!root.isConnected)return;
@@ -158,13 +158,12 @@
  function attach(){
   const root=dlg.firstElementChild;
   if(active&&(!dlg.open||active.root!==root))finish(false);
-  if(!dlg.open||root?.dataset.screen!=='home'||root.querySelector('.help788'))return;
-  const help=doc.createElement('button');
-  help.type='button';help.className='help788';help.innerHTML=compass+'<span>Hướng dẫn</span>';
-  help.title='Hướng dẫn trên đảo';help.setAttribute('aria-label',help.title);help.onclick=()=>start(root);
-  root.querySelector('.shift72').before(help);
-  G.Q791Screen?.mount(help);
+  if(dlg.open&&root?.dataset.screen==='home')G.Q791Screen?.mount(root.querySelector('.shift72'));
  }
+ G.Q78Tour=Object.freeze({start(){
+  const root=dlg.firstElementChild;
+  if(root?.dataset.screen==='home')start(root);
+ }});
  new MutationObserver(attach).observe(dlg,{childList:true,attributes:true,attributeFilter:['open']});
  // Đánh dấu kèo F nhẹ nhất mà không đổi thứ tự hoặc chọn thay người chơi.
  const board=doc.getElementById('dialog');
@@ -175,7 +174,7 @@
    ['Xưởng Sắt','Dùng xu và tinh thể để tăng máu và sức đánh. Kho đồ cất trang bị.'],
    ['Trang phục','Xem thử ở Trang phục. Mỗi bộ có một thử thách theo độ hiếm.'],
    ['Bàn bài','Đấu 5 lượt bằng lá đã có. Thắng một ván nhận 20 xu.'],
-   ['Sổ lệnh','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
+   ['Chọn đội','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
   ]);
   if(!novice()||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
   const score=c=>c.k+2*c.s+c.c+(c.mod==='tinhnhue'?4:0)+(c.mission80==='sweep'?0:2);

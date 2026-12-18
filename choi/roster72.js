@@ -38,7 +38,7 @@ function showRoster72(d){
    '<div class="read72" aria-live="polite" aria-atomic="true" id="read72"></div>'+
    '<button type="button" id="dacolSkin72" hidden aria-label="Chọn trang phục Dacol">'+svg('M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3c-1 4-7 4-8 0Z')+'<span>Trang phục</span></button>'+
    '<button type="button" id="form72">'+flare+'<span id="formLabel72"></span></button>'+
-  '</section><div class="selectActions"><button class="secondary" id="backSelect">Về menu</button><button class="primary" id="enterHero">Chọn hợp đồng'+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div></div>';
+  '</section><div class="selectActions"><button class="secondary" id="backSelect">Trụ sở</button><button class="primary" id="enterHero">Chọn hợp đồng'+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div></div>';
  const remembered=new Map();
  let evolved=false,shown=chosen;
  function preview(){
@@ -99,7 +99,7 @@ function showRoster72(d){
  $('dacolSkin72').onclick=()=>globalThis.Q444Skins.open('dacol');
  $('dacolSkin72').refreshPreview=()=>{if(mode==='select'&&shown===5)preview()};
  $('form72').onclick=()=>{evolved=!evolved;preview();if(evolved)globalThis.Q59Sound?.play('evolve',shown)};
- $('backSelect').onclick=menu;
+ $('backSelect').onclick=ldHQ;
  $('enterHero').onclick=()=>{if(ready(shown))ldBoard(true)};
  choose(ready(chosen)?chosen:0);
 }

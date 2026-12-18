@@ -4,14 +4,7 @@
  const by=id=>document.getElementById(id), G=globalThis;
  const main=by('start'),nav=by('nav57'),quest=by('u4quest');
  if(!main||!nav||!quest||typeof main.after!=='function'||!main.onclick)return;
- const story=document.createElement('button');
- story.id='story60';story.type='button';
- story.title='Chọn người dẫn đội ở Xuân Về, Chợ Mới, Cống ngầm hoặc Thủ Thiêm';
- story.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3q0-5 7-5t7 5v3M16 4q6 3 0 7m2 3q5 1 4 7"/></svg>CHỌN ĐỘI';
- story.onclick=main.onclick;
- main.after(story);
- by('district60').onclick=()=>{if(mode==='menu'){audioStart();G.Q444StreetHub.enter()}};
-
+ // Chọn đội và Vào phố dùng chung lối vào tại trụ sở trên đảo.
  main.type='button';
  main.title='Chọn một trong ba hợp đồng. Có thể yêu cầu kèo khó hơn.';
  main.innerHTML='<i class="quickPlay60" aria-hidden="true"></i>CHƠI NGAY<small>3 kèo · Có lưu</small>';
