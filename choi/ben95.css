@@ -1,0 +1,157 @@
+/* Bến Tôn Đản. The sign painter's alphabet is reserved for signs, verbs and
+   names. Narrative, counters and user names retain mixed case. */
+@font-face{
+ font-family:"Q444 Ben Tau";src:url("assets/fonts/Q444BenTau.woff2") format("woff2");
+ font-weight:800;font-style:normal;font-display:swap
+}
+:root{
+ --ben95:"Q444 Ben Tau",Hem444Panel,QUI,sans-serif;
+ --iron95:var(--grain444),linear-gradient(115deg,#1e3435,#0d1d21 55%,#101b20);
+ --copper95:#f9b573;
+ --stitch95:repeating-linear-gradient(90deg,#db9a595e 0 5px,transparent 5px 9px);
+ --plate95:inset 0 0 0 2px #061012,inset 0 0 0 3px #c597614a,0 4px 8px #0008;
+}
+html body dialog.tk77 :is(h2,.tk77go,.tk77ghost,.tk77week b),
+html body #app #overlay #titleScreen.ticket74 #nav57 :is(#start,#life72Open,#prefs57),
+html body #life72 .home86 :is(.date72 h2,.dock92 b,.log87 .case86 b,.map87 .pier72 strong),
+html body #doi75 :is(h2,.read75 h3,footer button,#doi75Confirm span),
+html body #app #overlay #dialog.ldModal:has(>.pack60) :is(h2#panelTitle57,button:is(.primary,.secondary),.gear b){
+ font-family:var(--ben95)!important;font-weight:800!important;letter-spacing:.023em;
+ line-height:1.18!important;font-style:normal!important
+}
+/* Passenger register. The hero art occupies the right side of the window. */
+body:not(.ui57-contrast) dialog#tk77gate::backdrop{
+ backdrop-filter:none;
+ background:linear-gradient(90deg,#010709ef,#010708e3 23%,#03080e36 59%,#050c1008),
+ linear-gradient(0deg,#0108097d,transparent 18% 91%,#03090d50)
+}
+body:not(.ui57-contrast) dialog#tk77gate,body:not(.ui57-contrast) dialog#tk77day{
+ --rim95:linear-gradient(115deg,#8b542d,#ffcc88 19%,#5a3020 36%,#8e5838 80%,#ffc080);
+ border:2px solid transparent;border-image:none;box-shadow:0 0 0 4px #050c0ee8,0 15px 58px #020403c4,inset 0 0 0 4px #071214,inset 0 0 0 5px #e7ba674d;
+ background:var(--grain444) padding-box,
+ linear-gradient(115deg,#101e20 1%,#0b2022f5 46%,#0c171aed 73%,#0b1518f6) padding-box,
+ url(assets/dao444.webp) 52% 35% / cover padding-box,var(--rim95) border-box;
+ color:#fae8c5
+}
+@media(min-aspect-ratio:6/5) and (min-width:890px){
+ html body #tk77gate{margin:auto auto auto clamp(48px,7vw,220px);width:clamp(426px,36vw,565px)}
+ body:has(#tk77gate[open]) #titleScreen :is(.ldMenuHero,.t57head,.ldTitleFooter){visibility:hidden}
+}
+#tk77gate .tk77mark{margin:0 0 11px;align-items:baseline;position:relative;letter-spacing:.03em;gap:.42em}
+#tk77gate .tk77mark b{color:#ffe9ba}
+#tk77gate .tk77mark i{color:#ff5130}
+#tk77gate .tk77mark:after{
+ content:"";width:clamp(56px,7vw,86px);aspect-ratio:1;position:absolute;right:0;top:-6%;transform:rotate(14deg);
+ background:url(assets/dau95.svg) center/contain no-repeat;opacity:.86;pointer-events:none
+}
+#tk77gate header{font-size:.8em;text-transform:uppercase;color:var(--copper95);letter-spacing:.115em}
+#tk77gate h2{font-size:clamp(26px,4.6dvh,42px);margin:.5em 0 .1em;text-shadow:0 2px #120d08}
+#tk77gate .tk77lead{color:#d7e1cf;margin:.35em 0 1em;line-height:1.35}
+#tk77gate .tk77form input{background:#051215df;border:1px solid #8b795e;box-shadow:inset 3px 0 #91634544}
+#tk77gate .tk77form input::placeholder{color:#a8b2ae}
+#tk77gate .tk77form input:focus{border-color:#88e6c4;box-shadow:inset 3px 0 #74dfc1,0 0 14px #00d79e1c;outline-offset:1px;outline-width:1px}
+#tk77gate .tk77form label>span{color:#f5c788;letter-spacing:.045em;font-size:.94em}
+#tk77gate .tk77err:empty{min-height:0;margin:0}
+#tk77gate .tk77row{margin:18px 0 0}
+#tk77gate .tk77ghost{background:var(--iron95);color:#fde8c4}
+#tk77gate .tk77row button,#tk77day .tk77go{font-size:1.1em;box-shadow:var(--plate95);padding-inline:.65em}
+#tk77gate .tk77go,#tk77day .tk77go{
+ background:var(--grain444),linear-gradient(164deg,#d24121,#982716 65%,#691d16);color:#fff4cf;border-color:#f9b567
+}
+#tk77gate .tk77fine{
+ margin:18px 0 0;padding-top:13px;border:none;background:var(--stitch95) top / 100% 1px no-repeat;
+ font-size:.9em;color:#c2cec2;line-height:1.4
+}
+#tk77gate .tk77fine b{color:#f4cd90}
+#tk77day .tk77week li.now{background:linear-gradient(#654020,#341915);color:#ffda8b;border-color:#ffb55e}
+#tk77day .tk77week b{color:#fff6d2}
+@media(max-width:500px){
+ #tk77gate{width:92vw;padding:clamp(17px,5.5vw,24px)}
+ #tk77gate header{font-size:.73em;letter-spacing:.07em}
+ #tk77gate .tk77mark:after{width:14%;top:3%}
+ #tk77gate .tk77row button{min-width:0;flex:1 1 0;font-size:clamp(14px,4.4vw,18px);gap:4px}
+ #tk77gate .tk77mark b,#tk77gate .tk77mark i{font-size:2em}
+}
+@media(max-height:605px){
+ #tk77gate .tk77lead{display:none}
+ #tk77gate .tk77form label{margin-bottom:5px}
+ #tk77gate .tk77row,#tk77gate .tk77fine{margin-top:8px}
+}
+@media(max-height:475px) and (min-width:600px){
+ #tk77gate{width:min(94vw,688px);padding:16px 22px}
+ #tk77gate .tk77mark{float:right;margin:4px 0}
+ #tk77gate .tk77mark :is(i,b){font-size:1.7em}
+ #tk77gate .tk77mark:after{display:none}
+ #tk77gate .tk77form{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+ #tk77gate .tk77form :is(.tk77row,p){grid-column:1/-1}
+ #tk77gate .tk77fine{padding-top:6px}
+ #tk77gate h2{margin:.12em 0}
+}
+#dialog .pack60 #gear-medkit{
+ --cut91:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 6h5V3h10v3h5v15H2z M9 5v1h6V5z M10 9v3H7v3h3v3h4v-3h3v-3h-3V9zM4 8v11h1V8zm15 0v11h1V8z'/%3E%3C/svg%3E")
+}
+#dialog .pack60 #gear-armor{
+ --cut91:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 6l6-4 4 4 4-4 6 4-2 5-2-1 1 10-7 2-7-2 1-10-2 1zM8 9l4 2 4-2v2l-4 2-4-2zm0 5 4 2 4-2v2l-4 2-4-2z'/%3E%3C/svg%3E")
+}
+#dialog .pack60 #gear-lens{
+ --cut91:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 8 8 3h9l5 5v8l-5 5H8l-5-5V8zm3 1v6l3 3h5l4-3V9l-4-3h-5zm2 1 2-2h3l3 2v4l-3 2h-3l-2-2zm1 0v3l3-3z' fill-rule='evenodd'/%3E%3C/svg%3E")
+}
+#dialog .pack60 #gear-boots{
+ --cut91:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 3h11l-1 8 8 4 1 3H3l1-6z M3 19h19v2H12v-1H8v1H3z M8 6v1h5V6zM8 9v1h4V9zm1 3v1h4v-1z'/%3E%3C/svg%3E")
+}
+/* Brass trims on the navigation plates, plus the same sign-paint on the dock. */
+#titleScreen #nav57 button{text-shadow:0 2px #2b1309,0 0 12px #ffdc9440}
+#titleScreen .t57brand,#titleScreen .ldTitleFooter b{color:#ffd396}
+#life72 .home86 .date72 h2,#life72 .home86 .log87 .case86 b{color:#ffebbc;text-shadow:1px 2px 0 #401914}
+#life72 .home86 .mission72 strong{color:#fff0c8}
+#life72 .home86 .map87 button.mission72{filter:drop-shadow(0 0 8px #ff711b69)}
+#life72 .home86 .dock92 button{box-shadow:var(--plate95)}
+#life72 .home86 .log87 .case86{
+ background:var(--grain444),linear-gradient(109deg,#211d19fa,#102023f1 48%,#112522e8),url(assets/dao444.webp) center/cover
+}
+#life72 .home86 .log87 .case86 p{border-top:none;background:var(--stitch95) left top / 100% 1px no-repeat}
+#doi75 .desk75{background:var(--iron95)}
+#doi75 .desk75>header{background:var(--stitch95) bottom/100% 1px no-repeat;padding-bottom:4px}
+#doi75 .view75 .read75{background:linear-gradient(0deg,#061018f5 28%,transparent);color:#ffe5ac}
+#doi75 .read75 h3{color:#ffe9bf;text-shadow:0 2px #823622}
+#doi75 footer #doi75Confirm{background:var(--grain444),linear-gradient(161deg,#bf4024,#771b13);box-shadow:var(--plate95);border-color:#f7b67e}
+#doi75 .zone75 button[data-hero]{box-shadow:var(--plate95)}
+#doi75 .zone75 button[data-hero]:is(:focus-visible,:hover){border-color:#ffe4a2}
+#doi75 .view75 .spot75 img{filter:drop-shadow(1px 1px 0 #ffca7270) drop-shadow(0 5px 14px #090e16ab)}
+body:not(.ui57-contrast) #app #overlay #dialog.ldModal:has(>.pack60){
+ background:var(--grain444),linear-gradient(119deg,#0c191bee,#102328f2 48%,#121917ec),url(assets/dao444.webp) center/cover!important
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear{
+ background:var(--iron95)!important;border-color:#8c7654!important;box-shadow:var(--plate95)!important
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear.selected{
+ background:var(--grain444),linear-gradient(115deg,#1d544a,#0c2625)!important;border-color:#87ffd3!important
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear b{display:flex;align-items:center;justify-content:flex-start;gap:6px}
+#app #overlay #dialog .ldEquip.pack60 button.gear b svg{margin-left:auto}
+#app #overlay #dialog .ldEquip.pack60 button.gear:not(:disabled) b{color:#fcf0c7!important}
+#app #overlay #dialog .ldEquip.pack60 button.gear:disabled{opacity:.84!important}
+@media(min-width:385px) and (min-height:490px),(min-width:730px){
+ #app #overlay #dialog .ldEquip.pack60 button.gear b:before{
+  content:'';display:block;width:1.28em;height:1.28em;flex:none;background:var(--copper95);
+  -webkit-mask:var(--cut91) center/contain no-repeat;mask:var(--cut91) center/contain no-repeat
+ }
+ #app #overlay #dialog .ldEquip.pack60 button.gear.selected b:before{background:#92ffda}
+}
+body:has(#tk77gate[open]) #titleScreen :is(.ldMenuHero,.t57head,.ldTitleFooter){visibility:hidden}
+@media(orientation:portrait) and (min-height:655px){
+ html body #tk77gate{margin:auto auto max(6dvh,env(safe-area-inset-bottom,0px)) auto;max-height:89dvh}
+ body:not(.ui57-contrast) dialog#tk77gate::backdrop{background:linear-gradient(0deg,#030d10bb,#080b1661 58%,transparent 88%)}
+}
+/* Keep the same hierarchy in the workshop, the roster and the outfit viewer. */
+html body #settings57 h2,html body #file80 h2,html body #missions82 h2,
+html body #app #overlay #dialog.ldModal:has(#room57,.selectActions,.ldHQOptions) h2#panelTitle57,
+html body #skin444.regions75 :is(h2#skinHeading444,footer #skinName444,button#skinApply444),
+html body #app #overlay #dialog .ldHQOptions button b{
+ font-family:var(--ben95)!important;font-weight:800!important;letter-spacing:.015em!important;
+ font-style:normal!important
+}
+body:not(.ui57-contrast) dialog#skin444.regions75[open]{background:var(--iron95)!important;border-color:#b99567;box-shadow:var(--plate95)}
+#skin444.regions75 .skinScene444{box-shadow:0 1px #ddb2806b,0 0 0 3px #020911}
+#skin444.regions75 footer #skinName444{color:#ffedc7;line-height:1.2}
+#skin444.regions75 .skinMoves444 button[aria-pressed=true]{background:linear-gradient(120deg,#ffe5a6,#cd995c);color:#16191c}

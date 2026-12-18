@@ -174,37 +174,79 @@
  const w=208,h=146,cx=104,cy=118;
  const make=()=>{const s=document.createElement('canvas');s.width=w;s.height=h;return s.getContext('2d')};
  const pose=make(),rim=make();if(!pose||!rim)return;
- let density=1;
- const colors=['#ffcc7b','#8efed9','#ffe39b'];
+ let sx=1,sy=1,px=cx,py=cy;
+ const colors=['#ffb55d','#70ffde','#ffd77e'];
+ const washes=new Map();
+ function wash(col){
+  let tint=washes.get(col);
+  if(!tint){
+   tint=rim.createLinearGradient(0,py-82*sy,0,py);
+   tint.addColorStop(0,'#fff6d2');tint.addColorStop(.27,col);
+   tint.addColorStop(.60,col);tint.addColorStop(.93,'#231626');
+   tint.addColorStop(1,'#080516');washes.set(col,tint);
+  }
+  return tint;
+ }
+ // The ground pass runs before the actors. Consume only the last completed
+ // pose, retaining its actual foot pivot, facing and leg separation. Never
+ // reuse a mask after a switch, effect-only pass, room change or long frame.
+ let owner,hero,room,powered,stamp;
+ function cast(c,x,y,angle,depth,fade){
+  const valid=owner===player&&hero===active&&room===Q4.R&&powered===(over>0)
+   &&Math.abs(G.Q4J.state.clock-stamp)<.075;
+  owner=null;
+  if(!valid)return false;
+  rim.globalCompositeOperation='source-in';rim.fillStyle='#080817';
+  rim.fillRect(0,0,rim.canvas.width,rim.canvas.height);
+  c.save();c.globalAlpha=fade;
+  c.transform(1,0,-angle*depth,-.34*depth,x,y);
+  c.drawImage(rim.canvas,-px/sx,-py/sy,rim.canvas.width/sx,rim.canvas.height/sy);
+  c.restore();return true;
+ }
+ // Reflect the boots most strongly. Successively fainter, displaced bands
+ // break up the torso in the ripples without a blur pass or extra texture.
+ function puddle(c,opt){
+  const width=pose.canvas.width,x=-px/sx,W=width/sx;
+  const drift=G.Q4J.state.reduce?0:Math.sin((opt.time||0)*4.3),alpha=c.globalAlpha;
+  c.save();c.transform(1,0,.13,-.37,0,1);
+  for(let j=0;j<4;j++){
+   c.globalAlpha=alpha*(.22-.054*j);
+   c.drawImage(pose.canvas,0,py-(j+1)*16*sy,width,16*sy,
+     x+drift*j*(j%2?1:-1),-16*(j+1),W,16);
+  }
+  c.restore();
+ }
  G.Q76Light=function(c,draw,opt,lead){
   if(!lead||mode!=='play'||opt.alpha<.9||opt.move==='evolve'||opt.move==='skill'||opt.move==='ult'||opt.move==='support')return draw(c,opt);
-  // Match the main backing store. Keep the pose in logical units and
-  // copy its alpha into the rim at 1:1 physical pixels.
-  const output=c.canvas?.width/VW||1;
-  if(output!==density){
-   density=output;
-   pose.canvas.width=rim.canvas.width=Math.round(w*density);
-   pose.canvas.height=rim.canvas.height=Math.round(h*density);
-   pose.setTransform(pose.canvas.width/w,0,0,pose.canvas.height/h,0,0);
+  // Match the exact two backing scales (including a fractional desktop DPR).
+  // Round only the final screen-space foot anchor, never the world position
+  // or the joints. The final cel and its edge then copy at 1:1, even on pan.
+  const view=c.getTransform();
+  if(view.b||view.c||view.a<=0||view.d<=0)return draw(c,opt);
+  if(view.a!==sx||view.d!==sy){
+   sx=view.a;sy=view.d;px=Math.round(cx*sx);py=Math.round(cy*sy);
+   pose.canvas.width=rim.canvas.width=Math.round(w*sx);
+   pose.canvas.height=rim.canvas.height=Math.round(h*sy);
+   washes.clear();
   }
   const pw=pose.canvas.width,ph=pose.canvas.height;
-  pose.clearRect(0,0,w,h);pose.save();pose.translate(cx,cy);
+  pose.clearRect(0,0,pw,ph);pose.save();pose.setTransform(sx,0,0,sy,px,py);
   let ok;
   try{ok=draw(pose,opt)}finally{pose.restore()}
   if(!ok)return ok;
   const scene=G.Q4Street?.scene?.()??0,flare=G.Q4J.state.reduce?0:Math.min(1,G.Q4J.state.kick*1.6);
+  const key=G.Q67Street?.key,angle=key?.angle??.67,power=key?.power||0;
   const type=opt.evo?chars[active].color:(colors[scene]||colors[0]);
-  // Clear on copy. No new gradient, blur filter or readback per actor.
   rim.globalCompositeOperation='copy';rim.drawImage(pose.canvas,0,0);
-  rim.globalCompositeOperation='source-in';rim.fillStyle=type;rim.fillRect(0,0,pw,ph);
+  rim.globalCompositeOperation='source-in';rim.fillStyle=wash(type);rim.fillRect(0,0,pw,ph);
+  if(player.ground&&scene!==2&&!G.Q76Beat?.training)puddle(c,opt);
   c.save();c.imageSmoothingEnabled=false;
-  if(player.ground&&scene!==2&&!G.Q76Beat?.training){
-   c.save();c.globalAlpha*=.14;c.transform(1,0,.17,-.34,0,1);
-   c.drawImage(pose.canvas,0,(cy-70)*ph/h,pw,70*ph/h,-cx,-70,w,70);c.restore();
-  }
-  c.save();c.globalAlpha*=.53+flare*.34;
-  c.drawImage(rim.canvas,-cx+(scene===1?1:-1),-cy-1,w,h);c.restore();
-  c.drawImage(pose.canvas,-cx,-cy,w,h);c.restore();
+  c.setTransform(1,0,0,1,Math.round(view.e)-px,Math.round(view.f)-py);
+  c.save();c.globalAlpha*=.55+.19*power+.24*flare;
+  c.drawImage(rim.canvas,Math.round(-angle*1.54*sx),-Math.round(sy));c.restore();
+  c.drawImage(pose.canvas,0,0);c.restore();
+  owner=player;hero=active;room=Q4.R;powered=over>0;stamp=G.Q4J.state.clock;
   return true;
  };
+ G.Q76Light.cast=cast;
 })();

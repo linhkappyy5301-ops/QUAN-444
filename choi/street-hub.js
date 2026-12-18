@@ -150,6 +150,9 @@ function route(x,y,tx,ty){
 const assetsHub=new Map();
 function image(name){if(!assetsHub.has(name)){const i=new Image();i.src='assets/'+(name.startsWith('hem/')?'':'saigon444/')+name+'.webp';assetsHub.set(name,i)}return assetsHub.get(name)}
 function hash(n){const v=Math.sin(n*91.731+5)*43758.5453;return v-Math.floor(v)}
+// This map has its own movement loop. Keep ordinary walking below the
+// sprint threshold so the longer step is still reserved for running.
+const streetPace95={walk:220,run:310,sprintAt:245};
 let fast=false;
 let root,canvas,c,mini,m,scene,sc,px=218,py=292,cx=0,cy=0,vw=900,vh=600,scale=1,raf=0,last=0,open=false,spots=[],npc=[],path=[],near=null,held=new Set(),dir=1,stride=0,vel=0,walking=false,phase=0,dialogue=false,selected=null,zoneText='';
 let area=home,stick=null,watchSize=null,arrivedAt=0;
@@ -356,7 +359,7 @@ function heroSprite(t){
  const costume=['current','currentDung','currentLinh'][i];
  if(globalThis.Q73Rig&&!globalThis.Q4J?.state?.reduce&&(!costume||(globalThis.Q444Skins?.[costume]||'original')==='original')){
   c.save();c.translate(px,py);
-  const sprint=vel>210,run=ease59(stride);
+  const sprint=vel>streetPace95.sprintAt,run=ease59(stride);
   const painted=Q73Rig.draw(c,{i,height:h,face:dir,time:tick,move:run?(sprint?'run':'walk'):'idle',
    cycle,run,sprint:+sprint,span:sprint?92:68});
   c.restore();if(painted)return;
@@ -899,7 +902,7 @@ function frame(t){
    if(path.length){dx=path[0].x-px;dy=path[0].y-py}
   }
  }
- const mag=Math.hypot(dx,dy),speed=(fast||held.has('shift'))?265:188;
+ const mag=Math.hypot(dx,dy),speed=(fast||held.has('shift'))?streetPace95.run:streetPace95.walk;
  vel+=((mag?speed*strength:0)-vel)*(1-Math.exp(-dt*25));
  walking=false;
  if(mag){
@@ -907,7 +910,7 @@ function frame(t){
   const next=slide(px,py,dx/mag*d,dy/mag*d);
   const moved=Math.hypot(next.x-px,next.y-py);
   if(moved>.001&&Math.abs(next.x-px)>.22*moved)dir=next.x>px?1:-1;
-  px=next.x;py=next.y;walking=moved>.001;phase+=moved/(vel>210?92:68);
+  px=next.x;py=next.y;walking=moved>.001;phase+=moved/(vel>streetPace95.sprintAt?92:68);
  }
  stride=clamp(stride+dt*(walking?12:-14),0,1);
  for(const n of npc){

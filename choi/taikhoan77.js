@@ -88,7 +88,7 @@
    '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
    '<header>BẾN TÔN ĐẢN · 04:44　/　SỔ HỘ KHẨU</header>'+
    '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
-   '<p class="tk77lead">Mỗi tài khoản giữ riêng tiến trình: hợp đồng, xu, đồng đội đã chiêu mộ và chuỗi ngày.</p>'+
+   '<p class="tk77lead">Mỗi người một hồ sơ riêng, từ số xu trong túi đến đồng đội đã chiêu mộ.</p>'+
    (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
     '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
    '<form class="tk77form" novalidate>'+
@@ -98,7 +98,7 @@
     (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
     '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest">Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
    '</form>'+
-   '<p class="tk77fine">Tiến trình lưu ngay trong trình duyệt của máy này, không gửi đi đâu. Muốn chơi tiếp trên máy khác, dùng <b>Mã chuyển máy</b> trong Cài đặt.</p>','tk77gateBox');
+   '<p class="tk77fine">Hồ sơ chỉ lưu trên trình duyệt này. Để chơi ở thiết bị khác, vào <b>Cài đặt</b> lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
   d.setAttribute('aria-labelledby','tk77gateTitle');
   d.addEventListener('cancel',e=>e.preventDefault(),{once:false});
   const f=d.querySelector('form'),err=d.querySelector('.tk77err');

@@ -133,6 +133,9 @@ function contact(b,own){const n=b.lw;if(n.contact>0)return;n.contact=1.3;n.panic
 function projectile(q){if(q.duo===4||q.z>85)return false;const b=L.npcs.find(n=>!n.lw.gripped64&&dist(n,q)<15);if(!b)return false;contact(b,!q.enemy);q.life=0;return true}
 // The pose, contact, hold and return share one clock. Do not restart the pose on collision.
 const a0=attack,J=G.Q4J.state;
+// Sample the 24 fps source cels at 30 fps. At 60 Hz this lands contact on
+// tick 4 (6 for the finisher). Only the pose and its approach use cel time.
+const swingRate95=30/24;
 let buffer=null,swing=null;
 function cancelAttack(){
  if(swing&&swing.p===player)player.attack=0;
@@ -158,7 +161,8 @@ function attackPose(o){
  const s=swing,pre=s===L.pending;
  const f=Math.floor(s.age*24+1e-5);
  const progress=pre?.31*f/s.start:.35+.65*clamp01((f-s.start)/(s.end-s.start));
- return {progress,step:s.step,face:s.face,duration:s.end/24};
+ return {progress,step:s.step,face:s.face,duration:s.end/(24*swingRate95),
+  startup:s.start/(24*swingRate95),windup:pre?clamp01(s.age*24/s.start):null};
 }
 attack=function(held=false){
  if(mode!=='play'||!player||L.scene||L.pending||busy()||!(party[active]?.energy>=5))return;
@@ -176,7 +180,7 @@ attack=function(held=false){
   swing.mark=v.target;
   swing.stride=over>0?88:78;
  }
- player.face=face;player.attack=end/24;
+ player.face=face;player.attack=end/(24*swingRate95);
  J.focus=v.target||null;J.focusT=v.target?.42:0;
 };
 // Wind-up is also the approach. Integrate a fixed distance on the combat
@@ -205,10 +209,11 @@ function tickAttack(dt){
  }
  const s=swing;if(!s)return;
  if(s.p!==player||s.i!==active||busy()){cancelAttack();return}
- s.age+=dt;
+ const celDt=dt*swingRate95;
+ s.age+=celDt;
  if(s!==L.pending){if(s.age>=s.end/24||!player.attack)swing=null;return}
  if(atkCD>0||party[active].energy<5){cancelAttack();return}
- if(s.mark)approach(s,dt);
+ if(s.mark)approach(s,celDt);
  if(s.age+1e-6<s.start/24)return;
  const v=aim(active),b=active===0&&player.z<=55&&L.npcs.find(n=>!n.lw.gripped64&&inSwing(n,v));
  L.pending=null;
@@ -219,8 +224,8 @@ function tickAttack(dt){
  if(b)contact(b,true);
  s.face=player.face;
  // Startup is part of the cooldown. Keep at least a few recovery frames at high haste.
- atkCD=Math.max(.15,atkCD-s.start/24);
- player.attack=Math.max(0,s.end/24-s.age);
+ atkCD=Math.max(.15,atkCD-s.start/(24*swingRate95));
+ player.attack=Math.max(0,s.end/24-s.age)/swingRate95;
 }
 const u0=update;
 update=function(dt){

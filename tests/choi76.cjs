@@ -18,7 +18,9 @@ async function check(browser,width,height,reduce){
   });
   const snap=async name=>{if(shots)await p.screenshot({path:path.join(shots,name+width+'.png')})};
   const hit=async s=>{const b=p.locator(s);await (touch?b.tap():b.click())};
-  await p.goto(url);await p.evaluate(()=>document.fonts.ready);await hit('#story60');await hit('#tap59start');
+  await p.goto(url);await p.evaluate(()=>document.fonts.ready);// The selector now lives in the island HQ.
+  await hit('#start');await hit('#life72 .dock92 [data-life=hq]');
+  await hit('#hqMissions');await hit('#tap59start');
   await p.waitForSelector('#beat76');await p.waitForTimeout(180);
   const first=await p.evaluate(()=>JSON.stringify(LD.roster75));
   assert.deepEqual(await p.evaluate(()=>{

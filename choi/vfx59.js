@@ -105,7 +105,7 @@
  attack=function(){
   if(mode!=='play'||!player||atkCD>0||!(party[active]?.energy>=5))return attack0();
   ensure();const i=active, result=run('attack',i,attack0);
-  if(atkCD>0)action('attack',i,i===0&&player.q4step===2?.42:.31,{step:player.q4step||0,strong:i===0&&player.q4step===2});
+  if(atkCD>0)action('attack',i,(i===0&&player.q4step===2?.42:.31)/BASIC_RATE95,{step:player.q4step||0,strong:i===0&&player.q4step===2});
   return result;
  };
  dash=function(){

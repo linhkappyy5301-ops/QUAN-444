@@ -132,7 +132,7 @@ function u4NavTarget(){
 // ---------- skill info (live numbers) ----------
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
  let he=(ch.role.split('·')[1]||'').trim();
- if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=Math.max(.58,c.cd*1.32)/(1+buffs.length*.17+(evo?.25:0))*(ldHas('haste')?.75:1);
+ if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=basicPeriod95(c);
   if(ch.key==='ghost')return {name:'Nanh Bạc',he,rows:['Sát thương '+dmg+' · Tầm 500 · 5 EN','Lowkey · Ngưng bắn 1,5 giây để nhân đôi đòn kế.','Mỗi phát trúng tích một dấu cho Siết Bóng, tối đa 3.']};
   if(ch.key==='thien'||ch.key==='khang'){
    const dao=ch.key==='thien',split=!dao&&evo;

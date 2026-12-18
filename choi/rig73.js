@@ -497,10 +497,8 @@
   // Reconstruct the inter-frame pose at display rate. Do not lead the
   // actual damage event during startup, hit-stop or a queued second hit.
   if(timing&&move==='attack'){
-   const pending=G.Q444LivingWorld?.state?.pending;
-   const start=(i===0?[3,4,5][step]:3)/24;
-   if(pending)k=.31*lim(pending.age/start);
-   else if(o.attack>0&&timing.duration>start)k=.35+.65*lim(1-o.attack/(timing.duration-start));
+   if(timing.windup!=null)k=.31*timing.windup;
+   else if(o.attack>0&&timing.duration>timing.startup)k=.35+.65*lim(1-o.attack/(timing.duration-timing.startup));
   }
   c.save();c.translate(q[0],q[1]);
   const opt76={i,evo,move,time,cycle:(g.cycle+.75)%1,progress:k,step,run,face,span:g.span,alpha:assist?alpha*lim((o.max-o.t)/.22):alpha};

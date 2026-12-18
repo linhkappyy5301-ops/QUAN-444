@@ -173,7 +173,7 @@
  const deep='#120f19',bone='#e6cf96';
  function letter(g,t,x,y,max,size,c,slant=0){
   g.save();g.translate(x,y);g.transform(1,0,slant,1,0,0);
-  g.textAlign='center';g.textBaseline='middle';g.font='700 '+size+'px QUI, sans-serif';
+  g.textAlign='center';g.textBaseline='middle';g.font='800 '+size+'px "Q444 Ben Tau", QUI, sans-serif' ;
   g.fillStyle=c;g.fillText(t,0,0,max);g.restore()
  }
  function wear(g,w,h,n,count){

@@ -523,6 +523,7 @@ function q4BackWall(t){if(globalThis.Q90Canal?.backWall(t))return;let R=Q4.R,th=
 function q4RightWall(){if(globalThis.Q94Ward?.abutment())return;let R=Q4.R,H=stage?60:44,col=stage?'#2f3d38':'#463e46';side(R.x1,R.y0,0,EXIT.y-46-R.y0,H,col,'#16181c');side(R.x1,EXIT.y+46,0,R.y1-EXIT.y-46,H,col,'#16181c')}
 // The quay, roadway and wet light paths are baked in projected coordinates.
 // The camera only translates the result. Keep the random stream local to the surface.
+let wetRoom444;
 const wetQuay444=(()=>{
  let room, plate, left, top, gleams, material, vista81, surface81, surface90, density=1, pw, ph;
  function bake(R,scene){
@@ -720,6 +721,7 @@ const wetQuay444=(()=>{
   if(surface90!==pic90||room!==R||material!==atlas||pic81!==vista81||floor81!==surface81||density!==scale){
    surface90=pic90;surface81=floor81;room=R;material=atlas;vista81=pic81;density=scale;plate=bake(R,scene);
   }
+  wetRoom444=plate?R:null;
   if(!plate)return false;
   const p=pr(R.x0,R.y0),x=Math.round(p[0]-left),y=Math.round(p[1]-top);
   ctx.save();
@@ -745,12 +747,22 @@ const wetQuay444=(()=>{
 })();
 drawGround=function(t){
  let R=Q4.R,th=Q4_THEMES[Q4.spec?.theme||'hem'],tiles=th.tiles,id=Q4.spec?.theme;
+ // Clip sky and far-bank lighting below the opaque part of the pre-baked
+ // river. Never clip during a room transition or beyond either plate edge.
+ const [left,water]=pr(R.x0,R.y0);
+ const clip=wetRoom444===R&&left<435&&left+(R.x1-R.x0)*IX*IZOOM+435>VW;
+ if(clip){
+  ctx.save();ctx.beginPath();
+  ctx.rect(0,0,VW,Math.max(0,Math.ceil(water+Math.max(0,left)*.18+14)));ctx.clip()
+ }
  if(!globalThis.Q4Street?.horizon(t)){
  ctx.fillStyle=stage?'#040908':'#06080f';ctx.fillRect(0,0,VW,VH);let bg=stage?'sewer':'city';if(loaded(bg)){ctx.globalAlpha=.16;ctx.drawImage(assets[bg],0,0,VW,VH);ctx.globalAlpha=1}
  q4Backdrop(t)}
+ if(clip)ctx.restore();
  ground(R.x0-12,R.y0,R.x1-R.x0+24,R.y1-R.y0+10,stage?'#16201e':'#1c1f26','#4a4f4a');
  globalThis.Q802Quay?.begin();
  const wet=wetQuay444(R,t);
+ if(wet)globalThis.Q95Ben?.strike();
  globalThis.Q81Scenery?.backdrop(t);
  if(!wet&&!globalThis.Q4Street?.street(t))for(let x=R.x0;x<R.x1;x+=44)for(let y=R.y0;y<R.y1;y+=44){if(!inView(x+22,y+22,60))continue;let v=hash(x,y),w=Math.min(44,R.x1-x),d=Math.min(44,R.y1-y);
   ground(x,y,w,d,tiles[Math.floor(v*4)],id==='san'?'#2a1a14':id==='bom'?'#151a1c':'#20262c80');

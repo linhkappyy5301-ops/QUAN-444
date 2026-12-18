@@ -231,18 +231,40 @@
   }
   ctx.restore();return true
  }
+ // A railing consists of many little angled quads. Reuse one high-density
+ // raster per shape instead of transforming a cladding texture per baluster.
+ const rails=new Map();
+ function railing(w,d,side,door){
+  const id=[+!!stage,w,d,+side,+!!door].join('/');
+  let frame=rails.get(id);
+  if(frame)return frame;
+  const ox=2,oy=49,ww=Math.ceil(w*A+d*B)+8,hh=Math.ceil(d*A*ID)+oy+6;
+  const n=canvas(ww*2,hh*2),g=n.getContext('2d');
+  g.scale(2,2);
+  const {block}=mesh(g,[ox,oy]),edge=stage?'#40615c':'#86654c';
+  const mat=clad(stage?4:6,'#0c151846','#041426cb');
+  if(side){
+   block(0,0,0,w,d,15,mat,black,edge);block(0,1,13,w+1,7,22,black,board,rim);
+   if(!door)for(const z of [19,29])block(4,0,z,4,d,2,black,board,'#ad8764');
+  }else{
+   block(0,0,0,w,d,10,black,mat,edge);
+   for(const z of [14,23])block(0,4,z,w,3,2,black,black,edge);
+   block(0,2,9,5,6,19,black,board,edge);
+  }
+  if(rails.size>=36)rails.clear();
+  rails.set(id,frame={n,ww,hh,ox,oy});return frame
+ }
  const flow=Q4_DRAW.wallL,front=Q4_DRAW.wallF;
  for(const type of ['wallL','wallF']){
   Q4_DRAW[type]=function(b,t){
    if(!active())return (type==='wallL'?flow:front).apply(this,arguments);
-   const {x,y,w,d}=b,[u,v]=pr(x,y),{block,panel}=mesh(ctx,[u,v]);
-   const side=type==='wallL';
-   const edge=stage?'#40615c':'#86654c';
+   const {x,y,w,d}=b,[u,v]=pr(x,y),side=type==='wallL';
+   if(u< -129||u>VW+95||v< -122||v>VH+165)return;
    const num=side?Math.round((y-Q4.R.y0)/60):Math.round((x-Q4.R.x0+10)/64);
-   const mat=clad(stage?4:6,'#0c151846','#041426cb');
+   const {n,ww,hh,ox,oy}=railing(w,d,side,b.door);
+   const smooth=ctx.imageSmoothingEnabled;
+   ctx.imageSmoothingEnabled=true;ctx.drawImage(n,u-ox,v-oy,ww,hh);ctx.imageSmoothingEnabled=smooth;
    if(side){
-    block(0,0,0,w,d,15,mat,black,edge);block(0,1,13,w+1,7,22,black,board,rim);
-    if(!b.door)for(const z of [19,29])block(4,0,z,4,d,2,black,board,'#ad8764');
     if(num%4===1&&!b.door)post(ctx,u+6,v,stage?aqua:gold,.7);
     if(START.y>=y&&START.y<y+d){
      
@@ -253,9 +275,6 @@
      label(x-5,START.y,46,'LỐI VÀO','#ffe0a0',11);
     }
    }else{
-    block(0,0,0,w,d,10,black,mat,edge);
-    for(const z of [14,23])block(0,4,z,w,3,2,black,black,edge);
-    block(0,2,9,5,6,19,black,board,edge);
     if(num%4===1){
      const [px,py]=pr(player.x,player.y);
      if(Math.abs(px-u)<60&&py>=v-108)ctx.globalAlpha*=.19;

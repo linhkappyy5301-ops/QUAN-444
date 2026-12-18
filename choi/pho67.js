@@ -201,28 +201,51 @@
    g.globalCompositeOperation='source-in';g.fillStyle='#080817';g.fillRect(0,0,mat.width,112);ink.set(image,mat);
   }
   const w=h*mat.width/112;
-  ctx.save();ctx.globalAlpha=fade;ctx.transform(face,0,angle,.34,x,y);
-  ctx.drawImage(mat,-w/2,0,w,h);ctx.restore();
+  // The sole (bottom row) is the fixed point. A vertical atlas coordinate
+  // above it projects forwards along the ground, away from the source.
+  ctx.save();ctx.globalAlpha=fade;ctx.transform(face,0,-angle,-.34,x,y);
+  ctx.drawImage(mat,-w/2,-h,w,h);ctx.restore();
+ }
+ // Project each light once, then reuse its position for every actor nearby.
+ // A soft falloff keeps the key continuous between adjacent shop windows.
+ const key={angle:.67,power:0},fixtures=new Float32Array(14);
+ let count=0,ambient=.67,strength=.29;
+ function project(u,v,output){
+  let axis=ambient*strength,weight=strength,power=0;
+  for(let i=0;i<count;i+=2){
+   const dx=u-fixtures[i],dy=v-fixtures[i+1];
+   const fall=1-(dx*dx+dy*dy*1.7)/42000;
+   if(fall<=0)continue;
+   axis+=clamp(dx/86,-1,1)*fall*fall;weight+=fall*fall;
+   power=Math.max(power,fall);
+  }
+  if(output)output.power=power;
+  return axis/weight;
  }
  function shadows(u,v){
   const p=player;
-  const id=charPose(active,Math.hypot(p.vx,p.vy)>9,p.ground,p.attack>0,over>0);
-  let angle=.67,depth=1;
+  let depth=1,angle=project(u,v,key);
   const star=tide();
   if(star&&star.entity){
    const [mx,my]=pr(star.entity.x,star.entity.y);
    const fall=star.phase==='fall'?smooth(star.age/1.2):1;
    const k=(1-smooth(Math.hypot(u-mx,v-my)/310))*fall;
    angle+=(clamp((u-mx)/86,-1,1)-angle)*k;depth+=.43*k;
+   key.power=Math.max(key.power,k);
   }
   ctx.save();ctx.globalCompositeOperation='source-over';
-  const jump=p.z||0;
-  shadow(assets[id],u+jump*.18,v+1+jump*.12,q444SpriteH(id)*depth,p.face,angle,.52-.27*clamp01(jump/52));
+  key.angle=angle;
+  const jump=p.z||0,x=u+jump*.29*angle,y=v+1+jump*.12;
+  const fade=.44+.12*key.power-.27*clamp01(jump/52);
+  if(!G.Q76Light?.cast?.(ctx,x,y,angle,depth,fade)){
+   const id=charPose(active,Math.hypot(p.vx,p.vy)>9,p.ground,p.attack>0,over>0);
+   shadow(assets[id],x,y,q444SpriteH(id)*depth,p.face,angle,fade);
+  }
   for(const e of enemies){
    if(e.dead||e.meteor64||e.type==='fly'||e.type==='bat')continue;
    const [x,y]=pr(e.x,e.y);
    if(x<=-88||x>=VW+88||y<=-88||y>=VH+88)continue;
-   shadow(G.Q67Art.art(e),x,y,e.infected64?59:G.Q59Size?.height(e)||46,e.qAI?-e.dir:e.dir||1,.63,.35);
+   shadow(G.Q67Art.art(e),x,y,e.infected64?59:G.Q59Size?.height(e)||46,e.qAI?-e.dir:e.dir||1,project(x,y),.35);
   }
   ctx.restore();
  }
@@ -237,10 +260,12 @@
   ctx.globalCompositeOperation='lighter';
   if(still)bursts.length=0;
   for(const o of bursts)[o.u,o.v]=pr(o.x,o.y,1);
+  count=0;strength=dawn?1.4:.29;ambient=S.scene()===1?-.59:.67;
   for(const b of lamps){
    const [x,y]=pr(b.x+(b.shop?b.w*.48:24),b.y+b.d);
    if(x<-230||x>VW+230||y<-200||y>VH+170)continue;
    const col=stage?cyan:b.shop?b.seed%2?gold:'#f36148':gold;
+   fixtures[count++]=x;fixtures[count++]=y+16;
    const gain=.82+.28*calm+.035*Math.sin(t*2+b.x);
    pool(x+16,y+40,165,91,col,.32*gain);pool(x+20,y+42,83,37,'#ffbc61',.23*gain);
    broken(x+8,y+6,150,col,.59*gain,t,b.seed|0,true);
@@ -392,5 +417,5 @@
   pool(0,VH,.32*VW,.31*VH,'#ff8348',.12);
   ctx.restore();
  };
- G.Q67Street={deck,get safe(){return safe}};
+ G.Q67Street={deck,key,get safe(){return safe}};
 })();

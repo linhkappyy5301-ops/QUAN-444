@@ -294,9 +294,9 @@
   ctx.restore();
   label(x+13,y,161,(final?'CỔNG THOÁT':down?'XUỐNG CỐNG B3':'ẢI '+(Q4.idx+2))+(ready?' · MỞ':' · KHÓA'),col,12)
  };
- // Near and far layers are sampled only outside the actor band. The source
- // covers a narrow part of the viewport and stays entirely on the GPU.
- let cache,focus,room,anchor,occluded;
+ // One shared light sample for the lens and the glow. Keep the actor band
+ // native. Never read pixels back from the main canvas.
+ let cache,focus,room,anchor,occluded,lastDraw=0,late=0,lean=false,weight=1;
  function begin(){
   if(!live()||!ctx.canvas||mode!=='play'){focus=null;return}
   const [x,y]=pr(player.x,player.y,player.z||0);
@@ -325,28 +325,46 @@
   }
   return act.apply(this,arguments);
  };
- function feather(y,h,top,amount){
-  if(h<32)return;
-  if(!cache)cache=canvas(1,1);
-  const w=Math.ceil(VW/4),hh=Math.ceil(VH/4);
-  if(cache.width!==w||cache.height!==hh){cache.width=w;cache.height=hh}
-  const c=cache.getContext('2d'),s=ctx.canvas,bh=Math.ceil(h/4);
+ function expose(y,center,power){
+  // Ease out the two post effects together on sustained missed frames.
+  // Keep native resolution, materials, lights and combat effects throughout.
+  const now=performance.now(),span=now-lastDraw;lastDraw=now;
+  if(span>0&&span<1000){
+   if(span>22)late=min(12,late+1);else if(span<18.5)late=max(0,late-.2);
+   if(late>=8)lean=true;else if(late<=1)lean=false;
+  }
+  weight=cap(weight+(lean?-.25:.125));
+  if(!weight||enemies.length>9||still())return;
+  const w=Math.ceil(VW/4),h=Math.ceil(VH/4);
+  if(cache?.width!==w||cache?.height!==h)cache=canvas(w,h);
+  const c=cache.getContext('2d');
   c.globalCompositeOperation='copy';c.imageSmoothingEnabled=true;
-  c.drawImage(s,0,Math.floor(s.height*y/VH),s.width,Math.floor(s.height*h/VH),0,0,w,bh);
-  const m=c.createLinearGradient(0,0,0,bh);
-  m.addColorStop(0,top?'#000':'#0000');m.addColorStop(.55,top?'#0006':'#0005');m.addColorStop(1,top?'#0000':'#000');
-  c.globalCompositeOperation='destination-in';c.fillStyle=m;c.fillRect(0,0,w,bh);
-  ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalAlpha*=amount;
-  ctx.drawImage(cache,0,0,w,bh,0,y,VW,h);ctx.restore()
+  c.drawImage(ctx.canvas,0,0,w,h);
+  G.Q94Ward?.meter?.(cache,weight);
+  if(enemies.length>8)return;
+  const top=Math.floor(max(0,min(y-131,center-91+power*21,VH*.36))*h/VH);
+  const bottom=Math.ceil(min(VH,max(y+82,center+135-power*33,VH*.65))*h/VH);
+  // Both edges fade out completely before reaching combatants.
+  const m=c.createLinearGradient(0,0,0,h);
+  m.addColorStop(0,'#000');m.addColorStop(.55*top/h,'#0006');m.addColorStop(top/h,'#0000');
+  m.addColorStop(bottom/h,'#0000');m.addColorStop(.55+.45*bottom/h,'#0005');m.addColorStop(1,'#000');
+  c.globalCompositeOperation='destination-in';c.fillStyle=m;c.fillRect(0,0,w,h);
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  const k=ctx.globalAlpha*weight;
+  if(top>=8){
+   ctx.globalAlpha=k*(.71+.26*power);
+   ctx.drawImage(cache,0,0,w,top,0,0,VW,top*VH/h)
+  }
+  if(h-bottom>=8){
+   ctx.globalAlpha=k*(.89+.09*power);
+   ctx.drawImage(cache,0,bottom,w,h-bottom,0,bottom*VH/h,VW,(h-bottom)*VH/h)
+  }
+  ctx.restore()
  }
  function finish(t){
   if(!focus||!live())return;
   const {x,y,center,power}=focus;
-  const top=Math.floor(max(0,min(y-131,center-91+power*21,VH*.36)));
-  const bottom=Math.ceil(min(VH,max(y+82,center+135-power*33,VH*.65)));
-  if(enemies.length<=8&&!still()){
-   feather(0,top,true,.71+.26*power);feather(bottom,VH-bottom,false,.89+.09*power)
-  }
+  expose(y,center,power);
   ctx.save();ctx.globalCompositeOperation='lighter';
   if(power>0)glow(ctx,x,y-32,130,109,active===0?'#ff8c30':active===2?'#4bbaff':'#d4c36b',.115*power);
   if(!still()&&enemies.length<7){

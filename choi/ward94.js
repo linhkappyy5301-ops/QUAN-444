@@ -176,12 +176,19 @@
    }
   }
  }
+ let sidewall;
  function abutment(){
   if(!active())return false;
   const R=Q4.R,[x,y]=pr(R.x1,R.y0),h=R.y1-R.y0,door=EXIT.y-R.y0;
   if(x>VW+35)return true;
-  const [c,a]=palette(),{block,v}=mesh(ctx,[x,y]);
-  ctx.save();
+  // All spans share a single stationary plane, including the pilaster glints.
+  const ox=80,oy=115;
+  if(sidewall?.room===R&&sidewall.door===door){
+   const {n}=sidewall;
+   ctx.drawImage(n,round(x-ox),round(y-oy));return true
+  }
+  const n=canvas(ox+ceil(B*h)+99,oy+ceil(h*A*ID)+56),g=n.getContext('2d');
+  const [c,a]=palette(),{block,v}=mesh(g,[ox,oy]);
   for(let dir of [-1,1]){
    const start=dir===1?door+49:0,len=dir===1?h-start:door-49;
    if(len<=0)continue;
@@ -191,10 +198,10 @@
     block(2,start+i,14,3.5,b,3,'#766357','#271c19',brass);
     block(2,start+i,26,4,b,3,ink,edge,'#ab8659');
     block(0,start+i,13,9,6,24,'#31262a',ink,'#946646');
-    if(i===0||i===159)lamp(ctx,...v(4,start+i,37),dir===1?c:a,.95)
+    if(i===0||i===159)lamp(g,...v(4,start+i,37),dir===1?c:a,.95)
    }
   }
-  ctx.restore();return true
+  sidewall={n,room:R,door};ctx.drawImage(n,round(x-ox),round(y-oy));return true
  }
  // Temper the ambient wash; stone speculars, shafts of light and shadows
  // must be projected into the same ground plate before the combat indicators.
@@ -208,6 +215,7 @@
   const lane=g.createLinearGradient(0,0,0,H);
   for(const [t,a] of [[0,'99'],[.17,'40'],[.48,'16'],[.73,'33'],[1,'78']])lane.addColorStop(t,dark+a);
   box(g,0,0,W,H,lane);
+  G.Q95Ben?.relief(g,W,H,hot,fill,cold);
   // Where the warm windows meet the water. Light grazes just the stone lips.
   function spill(x,y,w,h,c,k){
    shine(g,x,y,w,h,c,.24*k);shine(g,x,y,w*.45,h*.68,c,.23*k);
@@ -339,31 +347,28 @@
  }
  // One tiny threshold pyramid. Raising the downsampled light to the fourth
  // power suppresses the asphalt; the sprite itself is never downsampled.
- let bloom,small,lastDraw=0,late=0,lean=false;
- function grade(){
-  if(!active()||mode!=='play'||!ctx.canvas||G.Q4J?.state?.reduce||enemies.length>9)return;
-  // Hysteresis keeps the halo stable during a single heavy frame or tab switch.
-  const now=performance.now(),span=now-lastDraw;lastDraw=now;
-  if(span>0&&span<160){
-   if(span>30)late=min(24,late+1);else if(span<21)late=max(0,late-.35);
-   if(late>=20)lean=true;else if(late<=2)lean=false;
-  }
-  if(lean)return;
+ let bloom,small,ready=0;
+ function meter(sample,weight){
+  if(!active()||mode!=='play'||G.Q4J?.state?.reduce)return;
   const w=ceil(VW/9),h=ceil(VH/9);
   if(bloom?.width!==w||bloom?.height!==h){
    bloom=canvas(w,h);small=canvas(w*.36,h*.36)
   }
   const a=bloom.getContext('2d'),b=small.getContext('2d');
   a.globalCompositeOperation='copy';a.imageSmoothingEnabled=true;
-  a.drawImage(ctx.canvas,0,0,w,h);
+  a.drawImage(sample,0,0,w,h);
   a.globalCompositeOperation='multiply';a.drawImage(bloom,0,0);a.drawImage(bloom,0,0);
   b.globalCompositeOperation='copy';b.drawImage(bloom,0,0,small.width,small.height);
-  ctx.save();ctx.imageSmoothingEnabled=true;
   a.globalCompositeOperation='lighter';a.globalAlpha=.83;
   a.drawImage(small,0,0,w,h);a.globalAlpha=1;
-  ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.42;
+  ready=weight;
+ }
+ function grade(){
+  if(!ready)return;
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=.34*ready;ready=0;
   ctx.drawImage(bloom,0,0,VW,VH);ctx.restore()
  }
- G.Q94Ward=Object.freeze({raised,street,floor,foundation,abutment,near,grade});
+ G.Q94Ward=Object.freeze({raised,street,floor,foundation,abutment,near,meter,grade});
  sheet();
 })();
