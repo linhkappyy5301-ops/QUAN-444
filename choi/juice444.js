@@ -245,8 +245,8 @@ function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(
 const _ldComplete=ldComplete;
 ldComplete=function(win){
  if(ldRewarded||mode==='end')return;
- const was=ldRewarded,c=ldContract;_ldComplete(win);
- const ok=win&&ldRewarded&&!was;let g=win?grade():'D',bonus=ok?GRADE_BONUS[g]:0;
+ const was=ldRewarded,c=ldContract,before=LD.completed;_ldComplete(win);
+ const ok=win&&ldRewarded&&!was&&LD.completed>before;let g=win?grade():'D',bonus=ok?GRADE_BONUS[g]:0;
  if(ok&&bonus){LD.coins+=bonus;ldSave();try{const pf=$('dialog').querySelector('.ldProfile');if(pf&&typeof ldProfile==='function')pf.outerHTML=ldProfile()}catch(e){}}
  let best={};try{best=JSON.parse(localStorage.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
  const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{localStorage.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}

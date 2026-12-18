@@ -24,8 +24,16 @@ async function run(b,width,height){
    check(mode==='play'&&active===lead,'leader changed at launch '+mode);
    const n=LD.completed,playing=[active,...supports()];
    if(actions.includes('scan')){
-    enemies.push(q4Enemy('mai',player.x+34,player.y,1));scanCD=0;scan();
-    check(Q444Next.scans().length,'no live target');
+    // Recruit credit accepts every live species. Only named variants also
+    // add a summon. A known entry in an old album cannot prove a new scan.
+    const plain=LD.completed===4;
+    const target=q4Enemy(plain?'crawler':'mai',player.x+5,player.y,1);
+    if(plain){delete target.qKind;delete target.sg}
+    enemies.push(target);scanCD=0;
+    check(targets(player,160).includes(target),'fixture not in sight');
+    scan();
+    check(scanCD>0&&target.marked>0,'no live scan '+mode+' '+target.type);
+    if(!plain)check(Q444Next.scans().length,'no summon recorded');
    }
    if(actions.includes('summon'))check(Q444Next.useSkill(0),'failed summon');
    if(actions.includes('hit')){
@@ -42,8 +50,10 @@ async function run(b,width,height){
    else{
     const move=t=>Object.assign(player,{x:t.x,y:t.y,z:0,dash:0});
     for(let room=0;room<Q4.plan.length;room++){
-     check(Q4.idx===room,'incorrect room');
-     for(let f=0;f<800&&!Q61.canTalk();f++){
+     check(Q4.idx===room&&mode==='play','incorrect room '+room+' in '+mode);
+     const task=globalThis.Q80Director?.state?.task;
+     for(let f=0;f<800&&(!Q61.canTalk()||task&&!task.done);f++){
+      if(task&&!task.wait&&!task.done)move(task.target);
       player.inv=5;
       if(boss&&!boss.dead)boss.awake=true;
       update(.04);
@@ -53,8 +63,13 @@ async function run(b,width,height){
      }
      for(const s of specimens)if(!s.got){move(s);scanCD=0;scan()}
      for(const t of crystals)if(!t.got){move(t);collect()}
-     check(ldReady(),'mission requirements');move(EXIT);collect();
-     if(mode==='perk')Q4K.api.choose(0);
+     check(ldReady(),'mission requirements '+ldContract.rank+' '+room+' '+q4Need());move(EXIT);collect();
+     if(room<Q4.plan.length-1){
+      const options=document.querySelectorAll('#route786[open] [data-route]');
+      check(mode==='route786'&&options.length===2,'expected two routes, got '+mode);
+      options[(n+room)%2].click();
+      check(Q4.idx===room+1,'route did not advance');
+     }
     }
    }
    check(mode==='end'&&ldRewarded,'missing settlement');

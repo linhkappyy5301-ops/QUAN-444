@@ -38,7 +38,7 @@
   S:[
    ['pulse','Sóng ngược','Đổi vòng theo tín hiệu. Lệch nhịp bị hụt EN.', ['pulse','power']],
    ['static','Mất liên lạc','Mở máy thu rồi giữ hai vòng khi nhiễu sóng.', ['listen','pulse']],
-   ['blackout','Đêm mất điện','Nạp trạm, chuyển vòng. Kịp nhịp được thêm mẫu.', ['power','pulse']]
+   ['blackout','Đêm mất điện','Nạp trạm, chuyển vòng. Kịp nhịp được thêm nghiên cứu.', ['power','pulse']]
   ]
  };
  const ranks=Object.fromEntries(Object.entries(templates).map(([rank,rows])=>
@@ -416,19 +416,19 @@
    t.kind='recover';t.target=t.steps[0];
    notice('Cư dân đã nhiễm · Lấy mẫu thay thế');
   }
-  const near=dist(t.target,player)<=t.radius&&visible(player,t.target);
-  if(t.kind==='pulse'&&!near&&t.age>2){
+  const actor=G.Q80.contributor(t.target,t.radius,visible);
+  if(t.kind==='pulse'&&!actor&&t.age>2){
    const h=party[active];
    // Natural recovery is 18 EN/s. Leave enough for one escape dash.
    h.energy=Math.max(Math.min(h.energy,18),h.energy-dt*34);
   }
-  if(!near)return;
+  if(!actor)return;
   switch(t.kind){
    case 'aid':case 'guide':case 'evac':
     if(!t.person.lw.gripped64)rescue(t);
     break;
    case 'power':{
-    const h=party[active];
+    const h=actor.stats;
     if(!t.paid&&G.Q76Beat?.count>room.dodges){
      room.dodges=G.Q76Beat.count;t.paid=true;notice('Né chuẩn · Nạp miễn phí',1.4);
     }else if(!t.paid&&h.energy>=42){h.energy-=24;t.paid=true;notice('−24 EN · Nạp nhanh',1.4)}

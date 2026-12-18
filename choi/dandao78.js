@@ -31,7 +31,7 @@
    ['.mission72','Săn dị thể','Chọn trận vừa sức','Chạm <b>Săn dị thể</b>, chọn hạng F. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
    ['.dock72 [data-life=book]','Sổ tay','Xem những gì đã giữ lại','<b>Nhật ký</b> lưu việc và lời hẹn. <b>Đồ lụm</b> lưu quà. <b>Thân tình</b> ghi người đã gặp. Quét lọ xanh sau khi hạ quái để thêm <b>Tiêu bản</b>.','Sổ tay'],
    ['.dock72 [data-life=radio]','Radio 444','Nghe kết truyện','Trong tuần, đài cho biết còn thiếu bao nhiêu manh mối. Hết <b>14 lượt</b>, Tín phát kết truyện. Có thể nghe lại các tuần cũ.','Mở đài'],
-   ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm từng mục để đi ngay. <b>3 việc</b> cho dân mở bộ Tôn Đản. <b>4 tinh thể</b> luyện chiêu đầu ở Trụ sở.','Mục tiêu'],
+   ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm một mục để <b>ghim</b> việc cần làm lên đảo. Làm <b>3 việc</b> cho dân mở bộ Tôn Đản. Chọn <b>Bỏ ghim</b> để xem gợi ý cũ.','Mục tiêu'],
    ['.exitIsland72','Về menu','Muốn đổi gió?','<b>×</b> về menu. <b>Đánh nhanh</b> không mất lượt. <b>Vào phố</b> để gặp dân, <b>Hẻm lạ</b> để kiếm trợ lực. <b>Trụ sở</b> để nâng cấp.'],
    ['.help788','Tiện ích','Xem lại bất cứ lúc nào','<b>La bàn</b> mở lại hướng dẫn. Nút bốn góc mở toàn màn hình. Về menu, chọn <b>Cách chơi</b> để xem nút đánh, <b>Cài đặt</b> để chỉnh âm.'],
    ['.transmission72','Đến lượt bạn',first?'Giao cơm cho cô Tư':'Việc nên làm tiếp',

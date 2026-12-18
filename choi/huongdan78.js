@@ -111,7 +111,7 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Trên đảo','Gom 4 manh mối trước tối Chủ nhật. Mỗi ngày có 2 lượt. Chạm gợi ý dưới bản đồ để đi ngay.'],
+ ['Trên đảo','Mỗi ngày có 2 lượt. Ghim một Mục tiêu để đi ngay. Hẹn tối hiện trước vì qua đêm sẽ lỡ hẹn.'],
  ['Sáng và tối','Sáng đầu giao cơm lấy chữ ký. Tối gặp dì Hạnh làm chứng. Thu giọng dì để tuần sau có sẵn 1 manh mối.'],
  ['Đi săn','Nhận kèo → Săn dị thể → hạng F. Hạ quái, nhặt tinh thể, quét vật chứng. Qua ải đầu có thể làm Việc phụ miễn lượt rồi chọn 1 trong 2 hướng.'],
  ['Đi diễn','Thu 2 lần hoặc mời Dacol thu chung 1 lần để có 2 tiếng tăm. Nhận kèo → Diễn live để tăng 10% sát thương kèo săn kế.'],
@@ -125,11 +125,11 @@ const TIPS=[
  ['Chọn hạng vừa sức','Hạng F tập dọn đường và kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' gần đám quái: tụi nó bị đánh dấu 5 giây, ăn thêm 25% sát thương và khựng một nhịp.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
- ['Khỏi canh hướng',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' là tự nhắm con gần nhất. Lo đứng chỗ an toàn là đủ.'],
+ ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Duy nhảy đánh hoặc chờ nó đáp. Linh có thể bắn khi nó còn bay.'],
  ['Hóa thân đúng lúc','Cần thanh lực đầy và ít nhất 4 đòn trúng; hóa thân kéo dài 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
  ['Đồng đội tới dần','Linh vô đội sau 3 hợp đồng; Dũng tới khi đã có Linh và thắng 2 kèo có quét dị thể sống. Hỗ trợ có hồi chiêu, giữ cho lúc bị vây.'],
  ['Tinh thể trong kèo',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
- ['Xài tinh thể có thứ tự','Xưởng Sắt trước (+7 HP, +2 ATK mỗi cấp, cấp đầu rẻ), dư rồi mới Luyện chiêu.'],
+ ['Ống kính phân tích','Quét vật chứng rồi thắng để nhận nghiên cứu. Đủ 6 điểm, ghé Kho đồ nhận ống kính miễn phí.'],
  ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
 ];
 

@@ -111,7 +111,7 @@
  };
 
  const close=(r,p,range)=>dist(r.point,p)<=range&&canSee(r.point,p);
- const standing=r=>player.z<22&&close(r,player,width);
+ const standing=r=>!!G.Q80.contributor(r.point,width,canSee,true);
  const alive=e=>!e.dead&&e.hp>0&&!e.lwSpawn&&(!e.hide||e.c80?.buried)&&e.dem==null&&!e.meteor64;
  const flight=e=>e.type==='fly'||e.type==='bat';
  const activeRoom=()=>mode==='play'&&!document.hidden&&player&&party[active]?.hp>0&&
@@ -181,6 +181,7 @@
  }
  function tick(r,dt){
   const inside=standing(r);
+  G.Q80.landmark(r);
   r.wait=Math.max(0,r.wait-dt);
   if(!r.wait){
    const h=party[active];
