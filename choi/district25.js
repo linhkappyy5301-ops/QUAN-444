@@ -824,9 +824,11 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
    if(stride){
     const k=dash?0:airborne?(o.vz>85?1:o.vz<-108?3:2):strideCell;
     const [ax,ay]=soles57[i][k],size=height*(i===0?1.035:1.055);
+    if(isPlayer)globalThis.Q802Quay?.rim(frame,face,k,-size*ax,-size*ay,size,size);
     ctx.drawImage(frame,k%2*256,(k>>1)*256,256,256,-size*ax,-size*ay,size,size);
    }else{
     const w=height*frame.naturalWidth/frame.naturalHeight;
+    if(isPlayer)globalThis.Q802Quay?.rim(frame,face,-1,-w/2,-height,w,height);
     ctx.drawImage(frame,-w/2,-height,w,height);
    }
    ctx.restore();
@@ -836,7 +838,7 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  ctx.restore();
 }
 
-function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);shadow3(o.x,o.y,isPlayer?19:16);if(isPlayer){if(shield)light(q[0],q[1]-30,45,'#afe9ff65');if(over)light(q[0],q[1]-30,54,chars[i].color+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=chars[i].color;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],21,10,0,0,7);ctx.stroke()}
+function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);shadow3(o.x,o.y,isPlayer?19:16);if(isPlayer){globalThis.Q802Quay?.key(q,i);if(shield)light(q[0],q[1]-30,45,'#afe9ff65');if(over)light(q[0],q[1]-30,54,chars[i].color+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=chars[i].color;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],21,10,0,0,7);ctx.stroke()}
  let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);actor57(i,o,t,q,pose,h,moving,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1,isPlayer);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
 // Keep parked bikes visible as cover, but ease them back under a nearby fighter.
 function streetCover60(b,t){
@@ -855,7 +857,16 @@ function lotInView72(b){
  return x>=-w&&x<=VW+w&&y>=-d&&y<=VH+d+Math.max(90,b.h||0)*IZ*IZOOM;
 }
 function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
- for(let b of buildings)if(lotInView72(b))queue.push({d:depth(b.x,b.y+b.d),fn:()=>streetCover60(b,t)});for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
+ // Keep the leader in front of a faded roof. Sample the same pose only once.
+ const quay=globalThis.Q802Quay;
+ let leader=globalThis.Q4J?.leaderDepth?.()??depth(player.x,player.y);
+ for(const b of buildings)if(lotInView72(b)){
+  const d=depth(b.x,b.y+b.d);
+  const behind=quay?.occludes(b);
+  if(behind&&d>=leader)leader=d+.01;
+  queue.push({d,fn:()=>{streetCover60(b,t);if(!behind)quay?.frontage(b,t)}});
+ }
+ for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
  for(let c of crystals)if(!c.got)add(c.x,c.y,()=>drawCrystal(c,t));for(let s of specimens)if(!s.got)add(s.x,s.y,()=>drawSample(s,t));
  globalThis.Q78Album?.draw(add,t);
  for(let h of heals)if(!h.got)add(h.x,h.y,()=>streetKit60.heal(h,t));
@@ -864,7 +875,7 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  for(let e of enemies)if(!e.dead)add(e.x,e.y,()=>mob25(e,t));if(boss&&!boss.dead)add(boss.x,boss.y,()=>drawBoss25(boss,t));
  if(ldRival&&ldRival.state!=='departed'&&(ldRival.state!=='pending'||globalThis.Q61?.canTalk())){let r=ldRival;add(r.x,r.y,()=>{let q=pr(r.x,r.y);shadow3(r.x,r.y);sprite('rival',q[0],q[1],68,r.face);label(r.x,r.y,81,r.state==='ally'?'ĐỒNG MINH':r.state==='race'?'ĐỐI THỦ':'KÍNH GỈ · E','#ffd090',11)})}
  globalThis.Q72Duo?.queueAlly?.(add);globalThis.h77queue?.(add);
- for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));queue.push({d:globalThis.Q4J?.leaderDepth?.()??depth(player.x,player.y),fn:()=>drawPerson(active,player,t,true)});
+ for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));queue.push({d:leader,fn:()=>drawPerson(active,player,t,true)});
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;

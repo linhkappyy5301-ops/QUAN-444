@@ -51,6 +51,43 @@
   g.addColorStop(0,p[2]);g.addColorStop(.27,p[0]);g.addColorStop(1,p[0]+'00');
   c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
  }
+ // Local +X follows the blow on the pavement. A short, broken reflection
+ // opens on contact, then peels off in two unequal curls. Never close the
+ // shape into a ring, which would resemble a hazard or a target marker.
+ function floor(c,e,k){
+  const p=ice[e.crystal]||e.pal,open=out(.18+1.27*k),tail=out((k-.18)/.86);
+  c.globalCompositeOperation='lighter';
+  c.globalAlpha*=e.strong?1:.78;
+  pool(c,p,9*open,0,56+30*open,31+20*open,.56*(1-k));
+  pool(c,p,25*open,0,47+18*open,7+6*open,.55*(1-k)**2);
+  c.globalAlpha*=(1-k*k)**2;
+  for(let j=0;j<2;j++){
+   c.save();
+   c.scale(j?.71*open:open,j?-.84*open:open);
+   if(j)c.globalAlpha*=.68;
+   const x=-29+61*tail,y=5+20*tail,tip=62+12*k;
+   pool(c,p,44,20,39,19,.46*(1-k));
+   c.beginPath();c.moveTo(x,y);
+   c.bezierCurveTo(x+22,29,tip-8,47,tip,16);
+   c.quadraticCurveTo(tip+2,3,tip-14,6);
+   c.quadraticCurveTo(tip-4,7,tip-6,14);
+   c.bezierCurveTo(tip-14,34,x+22,19,x,y);
+   c.fillStyle=p[0];c.fill();
+   const v=y+9*(1-tail);
+   c.beginPath();c.moveTo(x+12,v);
+   c.bezierCurveTo(x+26,26,tip-1,42,tip-2,11);
+   c.bezierCurveTo(tip-4,36,x+22,23,x+12,v);
+   c.fillStyle=p[2];c.fill();
+   // Fast pinpricks detach from the bright edge and skip down the street.
+   for(let m=0;m<3;m++){
+    const u=cl((k-m*.055-j*.08)*1.33);
+    if(!u||u>=1)continue;
+    const a=27+15*m+29*out(u),b=46-8*m-25*u*u,l=(m===1?9:5)*(1-u);
+    fill(c,m===1?p[2]:p[0],a-l*2,b+u*l,a,b-2.2,a+l*.6,b-u*l,a,b+2.2);
+   }
+   c.restore();
+  }
+ }
  // Sparks retain their heading across cels. Gravity takes over as the streaks cool.
  function spray(c,p,k,x,y,angle,spread,n,reach){
   if(k<0||k>=1)return;
@@ -337,5 +374,5 @@
    return true;
   }finally{c.restore()}
  }
- globalThis.Q60Ink={paint,windup};
+ globalThis.Q60Ink={paint,windup,floor};
 })();

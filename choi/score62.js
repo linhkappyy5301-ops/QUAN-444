@@ -1,4 +1,4 @@
-// QUẬN 444 · 7.9.1 · Một dòng nhạc xuyên suốt từ đảo vào trận.
+// QUẬN 444 · 8.0.2 · Một dòng nhạc xuyên suốt từ đảo vào trận.
 (()=>{
  'use strict';
  const G=globalThis, qm=G.Q4Music;
@@ -16,45 +16,67 @@
  };
  const chapters={vndna:'vndna',taivisao:'xac',randen:'ran',tet:'tet',saobang:'sao',
     savemysoul:'save',xacthienthan:'xac',cuixuong:'cui',thanchet:'than'};
- // Only an authored sequence changes the song. Menus, room layouts, bosses,
- // team swaps and brief hunts share a single ordered listening session.
- const rotation=['save','tron','ran','vndna','sao','cui','xac','than'];
+ // Neighbouring tempos form a ring. Vary the starting point and direction
+ // independently of combat RNG, then play the least recently heard song.
+ const rotation=['save','than','tron','xac','vndna','cui','tet','sao','ran'];
+ const old=qm._M.rot?.catalog;
+ let order=rotation.slice();
+ if(Array.isArray(old?.order)&&old.order.length===order.length&&order.every(k=>old.order.includes(k))){
+  order=old.order.slice();
+ }else if(G.crypto?.getRandomValues){
+  const [start,reverse]=G.crypto.getRandomValues(new Uint32Array(2));
+  if(reverse&1)order.reverse();
+  order.push(...order.splice(0,start%order.length));
+ }
+ const verses={};
+ for(const k of rotation)if(['a','b'].includes(old?.verses?.[k]))verses[k]=old.verses[k];
+ const song=id=>id.split('-')[0];
+ const intro=k=>k==='tet'?'tet-high':k+'-bed';
  const path=id=>(id.startsWith('tet-')?'nhac/444/':'nhac/783/')+id+'.mp3';
  const useVoice=id=>/-[ab]$/.test(id);
  const mixGain=id=>useVoice(id)?.50:.60;
  const title=id=>songs[id.split('-')[0]][0];
  const featured=scene=>scene==='story'?'xac':scene==='duel'?'vndna':
   scene.startsWith('bai_')?chapters[scene.slice(4)]:null;
+ // Only commit actual starts, never lookups, abandoned requests or previews.
+ function heard(id){
+  const k=song(id);
+  if(!rotation.includes(k))return;
+  if(useVoice(id))verses[k]=id.slice(-1);
+  order.splice(order.indexOf(k),1);order.push(k);
+  qm.saveRotation?.({order,verses});
+ }
+ function next(current){
+  const k=order.find(k=>k!==current&&!(missed.get(intro(k))>Date.now()));
+  return k?intro(k):intro(current||order[0]);
+ }
  function select({scene,current}){
   const fixed=featured(scene);
-  if(fixed)return fixed==='tet'?'tet-high':fixed+'-bed';
-  return current&&rotation.includes(song(current))?current:'save-bed';
+  if(fixed)return intro(fixed);
+  return current&&rotation.includes(song(current))?current:next();
  }
  // Keep one musical timeline when looking at the case file, pausing or talking.
  const modal=new Set(['route786','case77','entry69','pause','perk','demTalk','demEnd','demReceipt','encounter5','archive5','rival','shop','dying','archive','help','dialog']);
  const modeNow=()=>typeof mode==='string'?mode:'';
  const hold=()=>modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
- const lastVoice={};
  function cue(scene){
   const M=qm._M,current=live?.id||(M.hadMedia?M.curId:null);
   if(hold()&&(current||desired))return current||desired;
   if(['duel5','duelEnd5'].includes(modeNow()))scene='duel';
   const initial=select({scene,current}),k=song(initial);
-  if(!current||song(current)!==k||k==='tet'){delete lastVoice[k];return initial}
+  if(!current||song(current)!==k)return initial;
+  const fixed=featured(scene);
+  if(fixed&&k==='tet')return initial;
   // Request the next section two bars early. Web Audio starts it on the
   // sixteen-bar boundary. The media fallback waits for its own fade.
   const bars=live?(live.c.currentTime-live.at)/live.bar:(Date.now()-M.mediaSince)*songs[k][1]/240000;
   if(bars<14)return current;
-  // Beat → verse A → beat → verse B. Cúi Xuống has just one verse.
-  if(!featured(scene)&&(current.endsWith('-b')||k==='cui'&&!useVoice(current)&&lastVoice[k])){
-   const next=rotation[(rotation.indexOf(k)+1)%rotation.length];
-   delete lastVoice[next];return next+'-bed';
-  }
-  if(useVoice(current)){
-   lastVoice[k]=current;
-   return k+'-bed';
-  }
-  return k+(k!=='cui'&&lastVoice[k]===k+'-a'?'-b':'-a');
+  // A full beat and one quieter verse per visit. On Save-Data connections
+  // let the beat run twice without downloading more. Tết has no verse.
+  if(!fixed&&!useVoice(current)&&G.navigator?.connection?.saveData&&bars<30)return current;
+  if(k==='tet'||useVoice(current))return fixed?intro(k):next(k);
+  const verse=k+(k!=='cui'&&verses[k]==='a'?'-b':'-a');
+  return !fixed&&missed.get(verse)>Date.now()?next(k):verse;
  }
  const cache=new Map(),loading=new Map(),missed=new Map(),voices=new Set();
  let desired='',live=null,pending='',seq=0,request='',since=0,settled=0,ending=0;
@@ -102,7 +124,7 @@
   try{return await job}finally{loading.delete(id)}
  }
  function stop(fade=.15){
-  ++seq;desired=pending=request='';since=settled=ending=0;for(const k in lastVoice)delete lastVoice[k];
+  ++seq;desired=pending=request='';since=settled=ending=0;
   for(const v of voices){
    const now=v.c.currentTime,a=v.out.gain;
    if(a.cancelAndHoldAtTime)a.cancelAndHoldAtTime(now);
@@ -115,7 +137,6 @@
   ending=(qm._M.ctx?.currentTime||0)+3.6;
   request=pending='';desired=live?.id||'';seq++;
  }
- const song=id=>id.split('-')[0];
  function ramp(gain,start,duration,base,enter,cross,aligned){
   for(let i=0;i<=32;i++){
    const f=enter?i/32:1-i/32;
@@ -158,6 +179,9 @@
    old.node.stop(at+fade+.035);
   }
   voices.add(v);live=v;settled=at+fade;
+  // A crossfade may be scheduled several seconds ahead. Closing the game
+  // before that bar should leave the unheard song at the front of the queue.
+  if(old)v.queued=true;else heard(id);
   const b=document.getElementById('mute');
   if(b)b.title='♪ '+title(id)+' · QUÁI! lêDUY';
  }
@@ -175,6 +199,7 @@
  }
  function update(scene,c,master){
   if(c?.state!=='running'||!master||!c.createBufferSource||!c.decodeAudioData||typeof fetch!=='function')return '';
+  if(live?.queued&&c.currentTime>=live.at){live.queued=false;heard(live.id)}
   const id=choose(scene,c.currentTime);
   if(id!==desired){desired=id;seq++;pending=''}
   if((missed.get(id)||0)>Date.now())return live?.id||'';
@@ -217,5 +242,5 @@
  }
  const toggle=document.getElementById('mute');
  if(toggle&&typeof toggleMute==='function')toggle.onclick=()=>toggleMute();
- G.Q444Score={update,stop,finish,hold,level,mixGain,setVolume,select,cue,path,title,chapters,songs,state:()=>({desired,now:live?.id||'',pending,buffers:cache.size,voices:voices.size,volume})};
+ G.Q444Score={update,stop,finish,hold,level,mixGain,setVolume,select,cue,path,title,chapters,songs,heard,state:()=>({desired,now:live?.id||'',pending,buffers:cache.size,voices:voices.size,volume})};
 })();

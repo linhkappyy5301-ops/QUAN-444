@@ -50,7 +50,7 @@ const PLAYLIST={
 // ---------- Trạng thái ----------
 const M={ctx:null,master:null,comp:null,noise:null,shaper:null,cur:null,curId:null,context:null,uiCtx:'menu',
  rot:{},picked:{},combatT:0,inCombat:false,stingerUntil:0,lastToast:'',fadeTimer:null,timer:null,poll:null};
-try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');if(p&&typeof p==='object'&&p.rot)M.rot=p.rot}catch(e){}
+try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');if(p?.rot&&typeof p.rot==='object'&&!Array.isArray(p.rot))M.rot=p.rot}catch(e){}
 function savePref(){try{localStorage.setItem(PREF,JSON.stringify({rot:M.rot}))}catch(e){}}
 
 function ensure(){
@@ -233,10 +233,15 @@ function mediaFallback(score,scene,force){
   const target=targetLevel();
   M.mediaTimer=null;
   let off=false;try{off=mute}catch{}
-  if(off||M.score||M.mediaRequest!==id)return;
+  if(off||M.score||M.mediaRequest!==id||!target||Date.now()<M.stingerUntil)return;
   if(m.getAttribute('src')!==url)m.src=url;
   m.loop=true;m.volume=0;M.curId=id;M.context=scene;
   M.hadMedia=true;M.mediaLevel=target;M.mediaSince=Date.now();
+  m.onplaying=()=>{
+   if(M.hadMedia&&M.curId===id&&Date.now()>=M.stingerUntil){
+    m.onplaying=null;score.heard?.(id);
+   }
+  };
   fadeMp3(target,2.6);
  }
  if(!M.hadMedia){open();return}
@@ -252,7 +257,19 @@ function refresh(force){
  let muted=false;try{muted=mute}catch(e){}
  if(muted){M.lastLevel=null;W.Q444Score?.stop(.08);if(M.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.05);return}
  if(Date.now()<M.stingerUntil)return;
- const sc=sceneOf(),score=W.Q444Score;
+ const score=W.Q444Score;
+ if(score){
+  if(!score.level()){
+   if(M.score||M.hadMedia){
+    score.stop(.12);M.lastLevel=null;M.score=false;M.hadMedia=false;
+    clearTimeout(M.mediaTimer);M.mediaTimer=null;M.curId=M.context=null;fadeMp3(0,.18);
+   }
+   return;
+  }
+  // Radio 444 temporarily owns the music bus until its preview ends.
+  if(document.getElementById('life72')?.classList?.contains('playing72'))return;
+ }
+ const sc=sceneOf();
  if(score&&M.ctx?.state==='running'){
   const id=score.update(sc,M.ctx,M.master);
   if(id){
@@ -298,7 +315,8 @@ if(typeof setInterval==='function'){
 
 // Công cụ nghe thử/kiểm tra: Q4Music.preview('trap'), Q4Music.list(), Q4Music.state()
 W.Q4Music={TRACKS,PLAYLIST,SONG,I,sceneOf,refresh,stinger,
- preview(id){W.Q444Score?.stop();const c=ensure();if(!c)return false;c.resume();M.stingerUntil=Date.now()+864e5;M.curId=null;play(id,.5);M.master.gain.setTargetAtTime(.55,c.currentTime,.05);return true},
+ saveRotation(catalog){M.rot.catalog=catalog;savePref()},
+ preview(id){const c=ensure();if(!c)return false;W.Q444Score?.stop();M.score=M.hadMedia=false;clearTimeout(M.mediaTimer);M.mediaTimer=null;c.resume();M.stingerUntil=Date.now()+864e5;M.curId=null;play(id,.5);M.master.gain.setTargetAtTime(.55,c.currentTime,.05);return true},
  release(){M.stingerUntil=0;M.context=null;M.curId=null;refresh(true)},
  // Ép một bối cảnh nhạc (ví dụ 'story' khi chiếu băng cốt truyện); force(null) để trả lại bộ chọn tự động.
  // Móc chọn bối cảnh khi đang chơi: fn(mode) trả tên danh sách phát hoặc null.

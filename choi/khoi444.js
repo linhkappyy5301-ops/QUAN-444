@@ -395,7 +395,7 @@ const PROPBYART={};try{for(const p of (G.Q4SG&&G.Q4SG.PK.props)||[])PROPBYART[p.
 Q4_DRAW.house=(b,t)=>house(b.x,b.y,b.w,b.d,b.h,{...b.ho,floors:2},t);
 if(!OFF){
  Q4_DRAW.chungcu=(b,t)=>{
-  ctx.save();if(q4Fade(b))ctx.globalAlpha=.42;
+  ctx.save();if(q4Fade(b))ctx.globalAlpha=globalThis.Q802Quay?.occludes(b) ? .14 : .42;
   house(b.x,b.y,b.w,b.d,b.h,{floors:3,shop:'gate',seed:b.seed,col:'#736575',
    sign:b.k===8?'HẺM TÔN ĐẢN':b.k===10?'KHU TẬP THỂ':'CHUNG CƯ 444',awning:false},t);
   ctx.restore();
@@ -459,7 +459,7 @@ drawBuilding=function(b,t){
   if(h!==b.h)b={...b,h};
  }
  if(!OFF&&b.kind==='sg'){const id=b.sgId||PROPBYART[b.sgArt],f=SG3D[id];if(f){const c=pr(b.x+b.w/2,b.y+b.d/2,b.h/2);if(c[0]<-460||c[0]>VW+460||c[1]<-460||c[1]>VH+320)return;
-  ctx.save();if(q4Fade(b))ctx.globalAlpha=.42;try{f(b,t)}catch(e){}ctx.restore();
+  ctx.save();if(q4Fade(b))ctx.globalAlpha=globalThis.Q802Quay?.occludes(b) ? .14 : .42;try{f(b,t)}catch(e){}ctx.restore();
   if(b.shop==null&&(id==='oc'||id==='bep-than')){for(const s of Q4.smoke){const q=pr(s.x+Math.sin(s.t*3)*4,s.y,33+s.t*34);ctx.fillStyle='rgba(200,200,205,'+(.22*(1-s.t/s.max))+')';ctx.beginPath();ctx.arc(q[0],q[1],3+s.t*5,0,7);ctx.fill()}}
   return}}
  return _db.call(this,b,t)};

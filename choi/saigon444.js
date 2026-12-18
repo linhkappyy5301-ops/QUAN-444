@@ -57,7 +57,7 @@ drawBuilding=function(b,t){
  if(b.kind==='sg'){const im=img(b.sgArt);if(!im)return _db.call(this,{...b,kind:'crates'},t);
   const q=pr(b.x+b.w/2,b.y+b.d,0);if(q[0]<-500||q[0]>VW+500||q[1]<-300||q[1]>VH+600)return;
   const H=(b.h*.88+b.d*.45)*IZOOM,W=H*im.naturalWidth/im.naturalHeight;ctx.save();
-  if(typeof q4Fade==='function'&&q4Fade(b))ctx.globalAlpha=.42;ctx.drawImage(im,Math.round(q[0]-W/2),Math.round(q[1]-H),Math.round(W),Math.round(H));ctx.restore();return}
+  if(typeof q4Fade==='function'&&q4Fade(b))ctx.globalAlpha=globalThis.Q802Quay?.occludes(b) ? .14 : .42;ctx.drawImage(im,Math.round(q[0]-W/2),Math.round(q[1]-H),Math.round(W),Math.round(H));ctx.restore();return}
  if(b.kind==='sgnpc'){const a=b.sgActor,x=b.x+b.w/2,y=b.y+b.d,q=pr(x,y,0);if(q[0]<-120||q[0]>VW+120||q[1]<-200||q[1]>VH+200)return;
   shadow3(x,y,11);const face=player&&player.x>x?-1:1;actor(a,q[0],q[1],(a.renderHeight||68)*IZOOM,face,'idle',t+(b.seed||0)*.37,1);
   if(player&&G.Q61?.canTalk()&&Math.hypot(player.x-x,player.y-y)<150)label(x,y,(a.renderHeight||68)+14,a.name,a.role==='explorer'?'#ffb38f':'#e8c697',10);return}

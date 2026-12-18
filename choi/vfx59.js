@@ -117,6 +117,14 @@
   const h=G.Q59Size?.height(t)||46,fly=t.type==='fly';
   const lift=t===boss?57:(fly?32:0)+Math.min(55,h*.52);
   const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift});
+  // A reflected stroke belongs to this confirmed contact, including its
+  // pause, expiry and room reset. Flying targets have no contact with the road.
+  if(own&&!J.reduce&&hit.z<=12&&(!fly||t.c80?.wing)&&
+    (strong||casting?.kind==='skill'||hp-t.hp>=Math.max(40,(party[i]?.atk||26)*1.5))){
+   const dx=t.x-player.x,dy=t.y-player.y;
+   hit.floorAngle=dx||dy?Math.atan2(-IY*dx+IX*dy,IX*dx+IY*dy):hit.dir<0?Math.PI:0;
+   if(i===2&&casting?.kind==='skill')hit.crystal=Q.crystal;
+  }
   if(!J.reduce&&t!==boss&&!t.qAI&&t.dem==null){
    // Sample mass once. Only the painted silhouette receives this impulse.
    hit.lightness=cap((115-h)/80);
@@ -451,6 +459,27 @@
   ctx.imageSmoothingEnabled=true;ctx.drawImage(art,-w*.5,-h,w,h);
   ctx.restore();
  }
+ // Draw on the street, before warning paths and depth-sorted bodies. One
+ // reflection per cluster keeps simultaneous hits from bleaching the floor.
+ const reflected=new Float32Array(6);
+ function floorImpact(){
+  if(J.reduce||!player||owner!==player||mode!=='play'||!G.Q60Ink?.floor)return;
+  let used=0;
+  const limit=typeof U4!=='undefined'&&U4.touch?4:6;
+  next:for(let i=fx.length-1;i>=0&&used<limit;i--){
+   const e=fx[i];
+   if(e.floorAngle===undefined)continue;
+   const [x,y]=pr(e.x,e.y);
+   if(x < -100||x>VW+100||y < -64||y>VH+64)continue;
+   for(let j=0;j<used;j+=2){
+    const dx=reflected[j]-x,dy=(reflected[j+1]-y)/ID;
+    if(dx*dx+dy*dy<58*58)continue next;
+   }
+   reflected[used++]=x;reflected[used++]=y;
+   ctx.save();ctx.translate(x,y);ctx.scale(IZOOM,ID*IZOOM);ctx.rotate(e.floorAngle);
+   G.Q60Ink.floor(ctx,e,cap(e.age/e.duration));ctx.restore();
+  }
+ }
  function paint(){
   if(!player||owner!==player||mode!=='play')return;
   ctx.save();
@@ -495,6 +524,6 @@
   }
   return null;
  }
- G.Q59FX={skill,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,reset,recoil,
+ G.Q59FX={skill,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,floorImpact,reset,recoil,
   counts:()=>({effects:fx.length,links:links.length,trails:trails.length})};
 })();

@@ -20,12 +20,13 @@ const q=env.Q444Score;
   context.currentTime+=.4;
  }
  const scenes=['menu','hq','street','market','combat','b3','port','boss'];
- for(let j=0;j<1900;j++){
+ for(let j=0;j<2080;j++){
   env.Q4.zone=j%4;env.active=j%6;env.Q64Meteor={active:j%2,state:{phase:'hunt'}};
   await tick(scenes[j%scenes.length]);
  }
- const expected=['save','tron','ran','vndna','sao','cui','xac','than'].flatMap(s=>
-  ['bed','a','bed',...(s==='cui'?[]:['b'])].map(x=>s+'-'+x));
+ const order=['save','than','tron','xac','vndna','cui','tet','sao','ran'];
+ const expected=['a','b'].flatMap(verse=>order.flatMap(s=>
+  s==='tet'?['tet-high']:[s+'-bed',s+'-'+(s==='cui'?'a':verse)]));
  assert.deepEqual(ids,[...expected,'save-bed']);
  starts.slice(1).forEach((t,i)=>assert(Math.abs(t-starts[i]-24)<.001));
  assert(q.mixGain('save-a')<q.mixGain('save-bed'));
@@ -35,6 +36,22 @@ const q=env.Q444Score;
  assert.equal(ids.at(-1),'tet-high');
  env.mode='play';for(let i=0;i<14;i++)await tick('story');
  assert.equal(ids.at(-1),'xac-bed');
+ for(let i=0;i<180;i++)await tick('story');
+ assert.deepEqual(ids.slice(-4),['xac-bed','xac-a','xac-bed','xac-b']);
+ env.mode='duel5';for(let i=0;i<34;i++)await tick('menu');
+ assert.equal(ids.at(-1),'vndna-bed');
  q.stop();assert.equal(q.state().voices,0);
- console.log('PASS 8 songs in order, 31 complete passages, named level, pause, story and mute');
+ env.mode='menu';env.navigator={connection:{saveData:true}};
+ const count=starts.length;
+ for(let i=0;i<100;i++)await tick('menu');
+ assert.equal(starts.length,count+1);
+ for(let i=0;i<30;i++)await tick('menu');
+ assert(Math.abs(starts.at(-1)-starts.at(-2)-48)<.001);
+ const oldSong=ids.at(-1).split('-')[0];
+ for(let i=0;i<65&&ids.at(-1).startsWith(oldSong+'-');i++)await tick('menu');
+ assert(starts.at(-1)>context.currentTime);
+ const scheduled=q.state().now;
+ q.stop();await tick('menu');
+ assert.equal(q.state().now,scheduled,'an unheard queued song stays next');
+ console.log('PASS 9 songs per rotation, 34 passages over two rotations, named level, pause, story, duel, mute, Save-Data and interrupted crossfade');
 })().catch(e=>{console.error(e);process.exitCode=1});

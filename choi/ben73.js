@@ -51,6 +51,7 @@
  const box=box3;
  box3=function(x,y,z,w,d,h,face,wall,lid){
   box(x,y,z,w,d,h,face,wall,lid);
+  if(z===0&&w>=76&&d>=32&&h>=52&&Q4.R&&y>=Q4.R.y0-8)G.Q802Quay?.masonry(x,y,w,d,h);
   if(z!==0||w<77||d<33||h<87||!Q4.R||y<Q4.R.y0-8)return;
   const image=material();
   if(!image)return;
@@ -90,7 +91,7 @@
    c.drawImage(atlas,sx,sy,sw,sh,0,0,cv.width,cv.height);
   }
   ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);
-  if(blur){ctx.imageSmoothingEnabled=false;ctx.drawImage(soft[k],-w*.5,-h,w,h)}
+  if(blur){ctx.imageSmoothingEnabled=true;ctx.drawImage(soft[k],-w*.5,-h,w,h)}
   else ctx.drawImage(atlas,sx,sy,sw,sh,-w*.5,-h,w,h);
   ctx.restore();
  }
@@ -110,6 +111,7 @@
   }
   ctx.globalAlpha=1;
   prop(im,1,0,7,176,96);
+  G.Q802Quay?.bow(t);
   for(const k of [-64,31]){
    lightAt(k,-54,28,26,'#ffbe46',.56);lightAt(k,22,12,41,'#ff9927',.4);
    for(let j=0;j<9;j++){
@@ -177,9 +179,12 @@
     sun.addColorStop(0,'#ffb46f41');sun.addColorStop(1,'#ffb46f00');
     c.fillStyle=sun;c.fillRect(0,0,width,height);
    }
-   const v=c.createRadialGradient(width*.5,height*.55,145,width*.5,height*.55,width*.62);
-   v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');
-   c.fillStyle=v;c.fillRect(0,0,width,height);
+   // Keep the upper street and the reflection under it readable on tall phones.
+   if(height>width)c.scale(1,height/width);
+   const cy=height>width?width*.46:height*.55;
+   const v=c.createRadialGradient(width*.5,cy,Math.min(145,width*.23),width*.5,cy,width*.65);
+   v.addColorStop(0,'transparent');v.addColorStop(1,height>width?'#02040d72':'#02040d82');
+   c.fillStyle=v;c.fillRect(0,0,width,Math.min(height,width));
   }
   const smooth=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=false;
   ctx.drawImage(lens,0,0,VW,VH);ctx.imageSmoothingEnabled=smooth;return true;

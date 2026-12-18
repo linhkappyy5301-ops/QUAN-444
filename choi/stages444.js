@@ -484,7 +484,7 @@ const Q4_DRAW={
 const q4OldDrawBuilding=drawBuilding,q4OldStreetProp=streetProp;
 streetProp=function(){};
 drawBuilding=function(b,t){if(!b.kind)return q4OldDrawBuilding(b,t);let c=pr(b.x+b.w/2,b.y+b.d/2,(b.h||40)/2);if(c[0]<-420||c[0]>VW+420||c[1]<-420||c[1]>VH+300)return;let f=Q4_DRAW[b.kind];if(!f)return;
- if(b.kind==='chungcu')return f(b,t);ctx.save();if(!b.cover&&b.kind!=='lamp'&&!b.kind.startsWith('wall')&&q4Fade(b))ctx.globalAlpha=.42;try{f(b,t)}catch(e){}ctx.restore()};
+ if(b.kind==='chungcu')return f(b,t);ctx.save();if(!b.cover&&b.kind!=='lamp'&&!b.kind.startsWith('wall')&&q4Fade(b))ctx.globalAlpha=globalThis.Q802Quay?.occludes(b) ? .14 : .42;try{f(b,t)}catch(e){}ctx.restore()};
 
 // ---------- Nền, tường, cửa ----------
 function q4Backdrop(t){let R=Q4.R,th=Q4.spec?.theme;
@@ -505,6 +505,7 @@ function q4Backdrop(t){let R=Q4.R,th=Q4.spec?.theme;
 function q4BackWall(t){let R=Q4.R,th=Q4.spec?.theme,W=R.x1-R.x0;
  if(th==='kenh'){for(let x=R.x0;x<R.x1;x+=40)box3(x,R.y0-4,0,4,4,26,'#7a7470','#4a4644','#8a8480');front(R.x0,R.y0,22,W,3,'#8a8480');front(R.x0,R.y0,12,W,2,'#6a6460');return}
  let H=stage?84:72,base=stage?'#33433d':'#4a4148';front(R.x0,R.y0,0,W,H,base,'#1a1c20');
+ globalThis.Q802Quay?.rear(R,H);
  if(stage){for(let k=0;k<3;k++){let z=18+k*20;front(R.x0,R.y0+.5,z,W,9,'#5a6664');front(R.x0,R.y0+.8,z+7,W,1,'#9aa6a2')}for(let x=R.x0+60;x<R.x1;x+=140){front(x,R.y0+1,0,14,H,'#2a3430');label(x+7,R.y0+1,H-14,'B3-'+((x/140|0)%9+1),'#d8b13a',9);let q=pr(x+30,R.y0+1,12);if(Math.sin(t*2+x)>.85){ctx.fillStyle='#8ad0c0';ctx.fillRect(q[0],q[1],2,6)}}
   if(th==='xa'||th==='loc'){let cx=(R.x0+R.x1)/2,q=pr(cx,R.y0+1,40);ctx.fillStyle='#0a0f0e';ctx.beginPath();ctx.ellipse(q[0],q[1],46,38,0,0,7);ctx.fill();ctx.strokeStyle='#5a6a66';ctx.lineWidth=4;ctx.stroke();ctx.lineWidth=2;for(let k=-3;k<=3;k++){ctx.beginPath();ctx.moveTo(q[0]+k*12,q[1]-34);ctx.lineTo(q[0]+k*12,q[1]+34);ctx.stroke()}light(q[0],q[1],56,th==='xa'?'#ff4a3a30':'#6dffb030');ground(cx-50,R.y0,100,60,th==='xa'?'#5a1a1a55':'#3a8a6a40')}
   return}
@@ -689,6 +690,7 @@ const wetQuay444=(()=>{
    gleams.push([a,v,ink])
   }
   g.restore();left=ox;top=oy;
+  globalThis.Q802Quay?.bake(g,R,scene,at,gleams);
   return c
  }
  return function(R,t){
@@ -707,7 +709,7 @@ const wetQuay444=(()=>{
   const sx=Math.max(0,-x),sy=Math.max(0,-y),w=Math.min(VW-x,plate.width)-sx,h=Math.min(VH-y,plate.height)-sy;
   if(w>0&&h>0)ctx.drawImage(plate,sx,sy,w,h,x+sx,y+sy,w,h);
   if(!globalThis.Q4J?.state?.reduce)for(const [a,v,ink] of gleams){
-   if(x+a<0||x+a>VW)continue;
+   if(x+a<0||x+a>VW||y+v>VH||y+v< -116)continue;
    ctx.fillStyle=ink;
    for(let i=0;i<11;i++){
     const pulse=Math.sin(i*11.7+t*(2+i%4));
@@ -724,6 +726,7 @@ drawGround=function(t){
  ctx.fillStyle=stage?'#040908':'#06080f';ctx.fillRect(0,0,VW,VH);let bg=stage?'sewer':'city';if(loaded(bg)){ctx.globalAlpha=.16;ctx.drawImage(assets[bg],0,0,VW,VH);ctx.globalAlpha=1}
  q4Backdrop(t)}
  ground(R.x0-12,R.y0,R.x1-R.x0+24,R.y1-R.y0+10,stage?'#16201e':'#1c1f26','#4a4f4a');
+ globalThis.Q802Quay?.begin();
  const wet=wetQuay444(R,t);
  if(!wet&&!globalThis.Q4Street?.street(t))for(let x=R.x0;x<R.x1;x+=44)for(let y=R.y0;y<R.y1;y+=44){if(!inView(x+22,y+22,60))continue;let v=hash(x,y),w=Math.min(44,R.x1-x),d=Math.min(44,R.y1-y);
   ground(x,y,w,d,tiles[Math.floor(v*4)],id==='san'?'#2a1a14':id==='bom'?'#151a1c':'#20262c80');
@@ -744,6 +747,7 @@ drawGround=function(t){
  for(let b of buildings)if(!b.cover&&b.solid!==false)ground(b.x-8,b.y-6,b.w+16,b.d+16,'#05060730');
  globalThis.Q73Quay?.shore(t);
  globalThis.Q67Street?.deck(t);
+ globalThis.Q59FX?.floorImpact?.();
  if(!globalThis.Q4Street?.rail())q4BackWall(t);q4RightWall();
  // Báo hiệu: dị thể sắp xuất hiện, hướng bắn, hướng vồ
  for(const s of Q4.spawns){
