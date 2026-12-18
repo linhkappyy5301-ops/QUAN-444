@@ -61,7 +61,7 @@ async function run(browser,width,height){
  await page.click('[data-route="0"]');await page.waitForTimeout(300);
  assert.deepEqual(await page.evaluate(()=>[Q4.idx,Q78Album.pending()]),[1,false]);
  await page.evaluate(()=>showArchive(true));assert.equal(await page.locator('.album788 article').count(),5);
- await page.reload();await page.click('#start');if(await page.locator('.sail72').count())await page.click('.sail72');
+ await page.reload();await page.click('#start');if(await page.locator('.skip794').count())await page.click('.skip794');if(await page.locator('#tour788').count())await page.click('[data-tour=skip]');
  await page.click('.dock72 [data-life=book]');await page.click('[data-life=tab-album]');await page.waitForTimeout(600);
  await snap('book');
  assert.equal(await page.locator('.samples788 article').count(),4);

@@ -1,5 +1,5 @@
-// Playwright: 7.8.8 "Hướng dẫn người mới" on the public /choi/ build.
-// On-island tour (only with ?huongdan under automation), skip is remembered, returning players are
+// Playwright: 7.9.4 "Hướng dẫn người mới" on the public /choi/ build.
+// On-island tour (auto for beginners), skip is remembered, returning players are
 // never forced, CÁCH CHƠI tabs, roadmap ticks from real game state (scan, evolution, support by input,
 // Xưởng Sắt, luyện chiêu, Bàn bài), in-game help still opens the key sheet, per-account storage,
 // and the menu corner never covers a menu button.
@@ -28,14 +28,14 @@ async function test(b,width,height){
   assert.deepEqual(corner.hit,[],'corner overlaps '+corner.hit);assert(corner.inside,'corner on screen');
   // First visit: the island is the guide. Reading and replaying cost no turns.
   const island=async()=>{
-   await press('#start');await press('.sail72');await p.waitForSelector('.help788');
+   await press('#start');await press('.skip794');await p.waitForSelector('.help788');
   };
   await p.goto(at({huongdan:'1'}),{timeout:90000});await p.waitForTimeout(1600);
   assert.equal(await p.evaluate(()=>document.getElementById('hd78quick').open),false);
   await island();
-  await p.waitForSelector('#tour788');assert.match(await p.locator('#text788').innerText(),/hạng F/);
+  await p.waitForSelector('#tour788');assert.match(await p.locator('#text788').innerText(),/4 manh mối/);
   const before=await p.evaluate(()=>Q72Life.read().slot);
-  for(let i=1;i<=8;i++){
+  for(let i=1;i<=9;i++){
    if(i!==1)await press('[data-tour=next]');
    assert.equal(await p.locator('.filled788').count(),i);
    await p.waitForTimeout(200);const fits=await p.evaluate(()=>{
@@ -45,13 +45,13 @@ async function test(b,width,height){
      r.left>=0&&r.top>=0&&act.bottom<=innerHeight&&act.right<=innerWidth;
    });if(!fits)await p.screenshot({path:'check/failtour.png'});assert(fits,'tour '+i+' fits');
   }
-  await press('[data-tour=back]');assert.equal(await p.locator('.filled788').count(),7);
+  await press('[data-tour=back]');assert.equal(await p.locator('.filled788').count(),8);
   await press('[data-tour=skip]');
   assert.equal(await p.evaluate(()=>Q72Life.read().slot),before);
-  await p.reload({timeout:90000});await island();assert.equal(await p.locator('#tour788').count(),0);
+  await p.goto(at(),{timeout:90000});await island();assert.equal(await p.locator('#tour788').count(),0);
   await press('.help788');await p.keyboard.press('ArrowRight');assert.equal(await p.locator('.filled788').count(),2);
   await p.keyboard.press('Escape');assert.equal(await p.locator('#tour788').count(),0);
-  await press('.help788');await press('[data-tour=go]');await p.waitForSelector('.l72crew');
+  await press('.help788');await press('[data-tour=go]');await press('[data-life=hunt]');await p.waitForSelector('.l72crew');
   await press('[data-life=launch]');await p.waitForSelector('.first788');
   assert.equal(await p.locator('.first788').count(),1);
   assert.deepEqual(await p.evaluate(()=>[Q72Life.read().slot,ldOffers[+document.querySelector('.first788').id.slice(7)].rank]),[before,'F']);
@@ -105,8 +105,8 @@ async function test(b,width,height){
   assert.deepEqual(await p.evaluate(()=>[document.getElementById('hd78quick').open,Q78HuongDan.state.seen]),[false,1]);
   // Per account: taikhoan77 swaps qt444-* keys.
   assert.deepEqual(await p.evaluate(()=>{
-   Q77Acc.login('huongdan78@test.vn','HD Test');const other=localStorage.getItem('qt444-huongdan-v1'),tour=localStorage.getItem('qt444-tour-v1');
-   Q77Acc.login('khach','Khách');return [other,tour,localStorage.getItem('qt444-tour-v1'),JSON.parse(localStorage.getItem('qt444-huongdan-v1')).seen]
+   Q77Acc.login('huongdan78@test.vn','HD Test');const other=localStorage.getItem('qt444-huongdan-v1'),tour=localStorage.getItem('qt444-tour-v2');
+   Q77Acc.login('khach','Khách');return [other,tour,localStorage.getItem('qt444-tour-v2'),JSON.parse(localStorage.getItem('qt444-huongdan-v1')).seen]
   }),[null,null,'done',1]);
   assert.deepEqual(errors,[]);
   console.log('PASS',width,height,'map tour, recommended contract, skip memory, CÁCH CHƠI tabs, roadmap from game state, accounts');

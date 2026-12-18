@@ -30,7 +30,7 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 const num=v=>Number(v)||0;
 const STEPS=[
  {id:'first',t:'Xong kèo đầu tiên',
-  tip:()=>'Lên đảo, chọn Nhận kèo rồi chọn hạng F và giữ mức Thường. Mang Túi cứu thương để tự hồi máu khi nguy cấp.',
+  tip:()=>'Nhận kèo → Săn dị thể → Duy → hạng F. Giữ mức Thường. Mang Túi cứu thương để tự hồi máu khi nguy cấp.',
   ok:()=>num(LD.completed)>=1},
  {id:'scan',t:'Quét vật chứng nhiệm vụ',
   tip:()=>'Theo mũi tên tới vật chứng rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Lọ xanh ghi ALBUM chỉ dùng để sưu tầm.',
@@ -111,16 +111,16 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Nhận lệnh','Trên đảo, chọn Nhận kèo. Dùng Lê Duy và chọn hợp đồng hạng F ở mức Thường. Chỉ mất lượt khi vào trận.'],
- ['Vào phố','Theo mũi tên đến mục tiêu. Giữ nút đánh để tự nhắm, lướt ngang khi thấy vệt đỏ.'],
- ['Qua ải','Đa số kèo có 2 ải. Kèo khó có thể có 3 ải, kèo đặc biệt có thể dài hơn. Hạ hết quái, nhặt đủ tinh thể và quét đủ vật chứng. Giữa hai ải, chọn 1 trong 2 hành động để nâng cấp.'],
- ['Rút về','Ở ải cuối, hoàn thành mục tiêu rồi đến cổng sáng để nhận xu, kinh nghiệm và tinh thể.'],
- ['Nâng cấp','Về Trụ sở, dùng xu và tinh thể ở Xưởng Sắt để tăng máu và sức đánh trước kèo tiếp theo.']
+ ['Trên đảo','Gom 4 manh mối trước tối Chủ nhật. Mỗi ngày có 2 lượt. Chạm gợi ý dưới bản đồ để đi ngay.'],
+ ['Sáng và tối','Sáng nhận kèo giao cơm. Tối gặp người có chữ Hẹn để lấy 1 manh mối. Thu âm họ để tuần sau có thêm 1 mối.'],
+ ['Đi săn','Nhận kèo → Săn dị thể → Duy → hạng F. Hạ quái, nhặt tinh thể, quét vật chứng. Qua ải đầu có thể làm Việc phụ miễn lượt rồi chọn 1 trong 2 hướng.'],
+ ['Đi diễn','Thu 2 lần hoặc mời Dacol thu chung 1 lần để có 2 tiếng tăm. Nhận kèo → Diễn live để tăng 10% sát thương kèo săn kế.'],
+ ['Phá án','Thắng kèo săn, đào đá hoặc giữ hẹn lấy manh mối. Mốc 2 và 4 đổi kết truyện phát trên Radio 444 sau 14 lượt.']
 ];
 const LATER='Bàn bài, Hẻm lạ, ĐĨA 444, Trang phục, Quan hệ, điểm danh mỗi ngày';
 const TIPS=[
  ['Kèo đầu','Nhận kèo trên đảo để kiếm manh mối. Muốn tập đánh mà giữ lượt trên đảo, chọn Đánh nhanh từ menu.'],
- ['Giúp xóm','Chụp quái cùng Dũng để tăng sáng tạo. Giao cơm cho Cô Tư được 24 xu quỹ, phát tờ rơi cho Dì Sen tăng tiếng tăm. Mỗi việc cộng 1 thân tình.'],
+ ['Nhận kèo','Chụp ảnh, đào đá, giao cơm hoặc phát tờ rơi đủ 3 lần để mở bộ Tôn Đản. Chạm Mục tiêu trên đảo để xem tiến độ và mặc thử.'],
  ['Đào đá cùng Linh','Ba mảnh đổi được 1 tinh thể. Nâng cấp đầu ở Xưởng Sắt tốn 2 tinh thể và 50 xu. Luyện chiêu đầu tốn 4 tinh thể.'],
  ['Chọn hạng vừa sức','Hạng càng cao quái càng lì, thưởng càng dày. Mới chơi cứ ăn kèo ngang hoặc thấp hơn hạng mình; bảng luôn có ít nhất một kèo như vậy.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' gần đám quái: tụi nó bị đánh dấu 5 giây, ăn thêm 25% sát thương và khựng một nhịp.'],
@@ -138,7 +138,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rows=list=>'<dl class="keys78">'+list.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
 const loopHTML=short=>'<ol class="loop78">'+LOOP.map(([k,v],i)=>'<li><b><i>'+(i+1)+'</i>'+k+'</b>'+(short?'':'<span>'+v+'</span>')+'</li>').join('')+'</ol>';
 const CARDS=[
- ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Một quận không có trên bản đồ Sài Gòn. Bạn nhận kèo của dân trong hẻm, xuống phố dẹp dị thể, lượm tinh thể rồi về trụ sở.</p><p>Mở màn với Lê Duy. Phương Linh, Khứa Dũng và mấy người khác vô đội dần theo từng kèo.</p>'],
+ ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Cả hẻm Tôn Đản bị khai tử. Giúp Duy gom 4 manh mối trước khi Tín lên sóng tối Chủ nhật để cứu cả xóm.</p><p>Mở màn với Lê Duy. Phương Linh, Khứa Dũng và mấy người khác vô đội dần theo từng kèo.</p>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
  ()=>['MỘT ĐÊM LÀM VIỆC',loopHTML(false)],
  ()=>['ĐỪNG LO MẤY THỨ KHÁC','<p class="lead78">Thử kèo hạng F trước. Hết mỗi ải, chọn một hướng đi. Máu thấp thì ưu tiên hồi phục.</p><p>'+LATER+': để sau hẵng tính, không bỏ lỡ gì đâu.</p><p>Góc menu có <b>LỘ TRÌNH</b> chỉ đúng một việc nên làm kế tiếp.</p>']

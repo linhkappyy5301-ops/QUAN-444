@@ -11,7 +11,7 @@
  const index=(n,list)=>Number.isInteger(n)&&n>=0&&n<list.length;
  const copy=o=>JSON.parse(JSON.stringify(o)),clock=()=>s.week+'/'+s.slot;
  const fresh=()=>({v:1,week:1,slot:0,hero:0,cash:0,art:0,rep:0,clues:0,sounds:[0],
-  journal:[],bonds:{},tapes:[],items:[],mix:null,run:false});
+  journal:[],bonds:{},tapes:[],items:[],mix:null,run:false,favors:0,encore:false,performed:false});
  const mixOK=m=>m&&index(m.track,tracks)&&index(m.a,sounds)&&index(m.b,sounds)&&typeof m.vocal==='boolean';
  function unpack(raw){
   try{
@@ -24,6 +24,13 @@
     !Array.isArray(o.items)||!Array.isArray(o.tapes)||!o.tapes.every(m=>mixOK(m)&&Number.isSafeInteger(m.week)&&m.week>0&&m.week<=o.week&&index(m.ending,chapters[0].end))||
     !o.bonds||typeof o.bonds!=='object'||Array.isArray(o.bonds)||(o.mix&&!mixOK(o.mix))||
     ![o.cash,o.rep,o.art,o.clues,...Object.values(o.bonds)].every(n=>Number.isSafeInteger(n)&&n>=0))return fresh();
+   // Credit old receipts, including repeats still present in this week's journal.
+   if(!Number.isSafeInteger(o.favors)||o.favors<0){
+    const gifts=new Set(errands.map(t=>t.gift));
+    const recent=o.journal.filter(e=>gifts.has(e.gift)).map(e=>e.gift);
+    o.favors=recent.length+o.items.filter(g=>gifts.has(g)&&!recent.includes(g)).length;
+   }
+   o.encore=o.encore===true;o.performed=o.performed===true;
    return o;
   }catch{return fresh()}
  }
@@ -125,18 +132,89 @@
   s.bonds[kind+i]=bond(kind,i)+1;
   s.cash+=pay;if(trust)s.rep++;if(choice==='art')s.art++;if(choice==='clue')s.clues++;
   addSound(sound);keep(gift);
-  if(!spend({kind,index:i,choice,title,text,gift,sound,reward}))return false;
+  const badge=task.id?stamp():'';
+  if(!spend({kind,index:i,choice,title,text,gift,sound,reward:reward+(badge?' · '+badge:'')}))return false;
   if(task.id==='mine'){LD.crystals=(LD.crystals||0)+1;ldSave()}
   return true;
  }
- function errandsView(id,first){
+ // One calendar owns the board, recording, side gigs and rewards. No separate job clock.
+ function errandList(){
   const h=tonight();
-  const list=errands.map(t=>({...t,who:rosters[t.kind][t.index],reward:wages(t).reward,
+  return errands.map(t=>({...t,who:rosters[t.kind][t.index],reward:wages(t).reward,
    timing:h?matches(h,t)?'Giữ hẹn · +1 manh mối':'Sẽ lỡ hẹn với '+h.name:
       s.slot%2?'Lượt cuối ngày':'Tối nay · '+invite(t).label}));
-  G.Q79Work.mount(dlg,{list,button,icon,esc,first,done:i=>{
+ }
+ function stamp(){
+  const prev=s.favors;s.favors++;
+  return prev===2?'Đã mở bộ Tôn Đản':prev<2?'Bộ Tôn Đản · '+s.favors+'/3':'';
+ }
+ const stageMix=()=>s.mix||s.tapes.find(m=>m.live);
+ const showReady=()=>!!(stageMix()&&s.rep>=2&&!s.encore&&!s.performed);
+ const showHint=()=>s.encore?'Đã có +10% · Đi săn':s.performed?'Thu bài tiếp theo':!stageMix()?'Cần 1 bản thu · 2 tiếng tăm':s.rep<2?'Cần thêm '+(2-s.rep)+' tiếng tăm':'+10% sát thương kèo tới';
+ const sideAvailable=()=>!!(live&&!live.extra&&s.run&&ldAccepted&&!ldRewarded&&ldContract===live.c&&
+  Q4.idx===0&&!Q4.spec?.practice&&mode==='route786'&&by('route786')?.open);
+ let side=null;
+ function sideOpen(){return !!side&&dlg.open}
+ function fieldStart(trigger){
+  if(dlg.open||!sideAvailable())return;
+  side={trigger,run:live,room:Q4.spec};clearKeys();dlg.showModal();goto('board');
+ }
+ function fieldClose(){
+  stop();clearKeys();
+  const b=side?.trigger;side=null;
+  if(dlg.open)dlg.close();
+  if(b?.isConnected)(b.disabled?by('route786')?.querySelector('[data-route]'):b)?.focus({preventScroll:true});
+ }
+ const inField=()=>!!(side&&side.run===live&&side.room===Q4.spec&&sideAvailable()&&dlg.open);
+ function fieldPay(t){
+  if(!inField())return;
+  const e=s.journal.at(-1);
+  if(e.kind!=='mission'||e.extra)return;
+  const before=copy(s);
+  let reward;
+  if(t){
+   const {trust}=wages(t);
+   s.bonds[t.kind+t.index]=bond(t.kind,t.index)+1;
+   if(trust)s.rep++;
+   if(t.choice==='art')s.art++;
+   if(t.choice==='clue')s.clues++;
+   addSound(t.sound);keep(t.gift);
+   reward=[t.id==='mine'?'+1 tinh thể · +1 manh mối':'+1 sáng tạo',trust?'+1 tiếng tăm':'',stamp()].filter(Boolean).join(' · ');
+  }else{
+   if(!showReady())return;
+   s.rep+=2;s.encore=true;s.performed=true;
+   reward='+2 tiếng tăm · +10% sát thương kèo tới';
+  }
+  e.extra={title:t?t.title:'Diễn live',reward};
+  if(!save()){
+   if(!conflict)s=before;
+   fieldClose();return;
+  }
+  if(t?.id==='mine'){LD.crystals=(LD.crystals||0)+1;ldSave()}
+  live.extra=e.extra;
+  const b=side.trigger;b.disabled=true;b.textContent='✓ '+reward;
+  fieldClose();
+ }
+ function playShow(id){
+  const m=stageMix(),field=!!side;
+  if(!showReady()||!G.Q794Show){goto('board');return}
+  G.Q794Show.mount(dlg,{title:tracks[m.track].title,field,play:()=>{if(!audio)listen(m)},stop,back:()=>goto('board'),finish:()=>{
+   if(!dlg.open||view!=='show'||!showReady())return;
+   if(field){fieldPay(null);return}
+   if(!turnOK(id)){goto('home');return}
+   stop();s.rep+=2;s.encore=true;s.performed=true;pick=null;
+   const e={kind:'show',choice:'mix',sound:m.a,title:'Diễn live',gift:'Đêm diễn · '+tracks[m.track].title,
+    text:'Duy hạ mic. Cả hẻm hát nốt câu cuối. Đội trưởng được thêm 10% sát thương trong kèo săn tiếp theo trên đảo.',
+    reward:'+2 tiếng tăm · +10% sát thương kèo tới'};
+   keep(e.gift);goto(spend(e)?'result':'home');
+  }});
+ }
+ function errandsView(id,first){
+  const field=!!side;
+  G.Q79Work.mount(dlg,{list:errandList(),icon,esc,first,field,back:()=>goto('board',first),done:i=>{
    if(!dlg.open||view!=='viec'||!index(i,errands))return;
    const t=errands[i];
+   if(field){if(i<2)fieldPay(t);return}
    if(!turnOK(id)){goto('home');return}
    pick={kind:t.kind,index:t.index};
    const ok=help(t);
@@ -144,17 +222,67 @@
    if(ok)G.Q79News?.island(dlg,s);
   }});
  }
+ function boardView(first){
+  const field=!!side,h=tonight(),intro=!s.slot&&s.week===1,stage=showReady();
+  const card=(code,bg,pic,owner,label,benefit,tag='')=>button(code,
+   '<img alt="" src="assets/'+pic+'"><span><small>'+esc(owner)+'</small><b>'+esc(label)+'</b><em>'+esc(benefit)+'</em></span>',
+   tag,'style="--scene:url(assets/'+bg+'.webp)"');
+  const names=['Chụp quái','Đào đá','Giao cơm','Phát tờ rơi'],help=['+1 sáng tạo · Mở nhạc','+1 tinh thể · +1 manh mối','+24 xu quỹ · Mời Dacol','+12 xu quỹ · +1 tiếng tăm'];
+  const work=errands.map((t,i)=>card('viec-'+i,t.bg,t.sprite+'.webp',rosters[t.kind][t.index].name,names[i],help[i],
+   !field&&((h&&matches(h,t))||intro&&i===2)?'focus794':''));
+  const fight=card('hunt','ban71/z3a','human-idle.png',s.encore?'Đội trưởng +10% sát thương':'Chọn 1 trong 3 hợp đồng','Săn dị thể','Thắng · +1 manh mối',s.encore?'focus794':'');
+  const music=card(stage?'show':field?'locked':s.encore?'hunt':'studio','xuan-ve','ghost/idle.webp',
+   stage?'Đã nhận lịch diễn':s.encore?'Đã diễn':field?'Cần thu âm trên đảo':'Tới phòng thu','Diễn live',showHint(),stage?'focus794':'');
+  const guide=field?'Làm 1 việc miễn phí rồi chọn hướng đi. Bỏ qua vẫn đánh tiếp.':
+   h?'Hẹn '+h.name+' · Về đảo, chạm Hẹn để giữ lời. Kèo khác sẽ lỡ hẹn.':
+   intro?'Giao cơm trước. Tối về đảo, chạm Hẹn để lấy manh mối.':
+   s.favors<3?'Chụp, đào, giao hoặc phát đủ 3 lần để mở bộ Tôn Đản.':'Thắng kèo săn lấy manh mối. Diễn live để đánh mạnh hơn.';
+  dlg.innerHTML='<div class="viec79 keo794'+(field?' side794':'')+'" data-screen="board">'+
+   '<div class="ve79">'+button(field?'leave':'home',icon('back'),'l72square','aria-label="'+(field?'Về ngã rẽ':'Về đảo')+'"')+
+   '<h2 id="lifeTitle72">'+(field?'Việc giữa ải':'Nhận kèo')+'</h2><strong>'+(field?'Không mất lượt':s.slot%2?'Tối · 1 lượt':'Sáng · 2 lượt')+'</strong></div>'+
+   '<p>'+esc(guide)+'</p><div class="choices79">'+(field?work[0]+work[1]+music:fight+work[2]+work[0]+work[1]+work[3]+music)+'</div>'+
+   '<footer>'+(field?button('leave','Bỏ qua · Chọn hướng đi'):button('goals',icon('mark')+' Mục tiêu')+'<span>'+esc(s.favors<3?'Bộ Tôn Đản · '+s.favors+'/3':'Bộ Tôn Đản ✓')+' · '+s.rep+' tiếng tăm</span>')+'</footer></div>';
+  const locked=dlg.querySelector('[data-life=locked]');if(locked)locked.disabled=true;
+  (dlg.querySelector('[data-life="viec-'+first+'"]')||dlg.querySelector('.choices79 .focus794')||dlg.querySelector('.choices79 button'))?.focus({preventScroll:true});
+ }
+ function goalsView(){
+  const c=weekStory(),n=Math.min(4,s.clues),h=tonight(),wear=s.favors>=3;
+  const next=[2,1,3,4,5].find(i=>!G.Q75?.unlocked(i));
+  const line=(code,label,value,why)=>button(code,'<span><b>'+esc(label)+'</b><small>'+esc(why)+'</small></span><strong>'+esc(value)+'</strong>'+icon('next'));
+  const goal=n<4?'seek':'radio';
+  const signed=s.journal.some(e=>e.signed);
+  const proof=h?'meet':signed?'witness':s.slot%2?'seek':'board';
+  const how=h?h.kind==='mix'?'Bấm Thu với âm đã chọn để giữ hẹn.':'Chọn một câu trả lời tối nay. Sau đó thu giọng họ để tuần tới có 1 manh mối.':
+   s.mix?.witness?'Giữ bản thu có tên '+s.mix.witness+' đến Chủ nhật. Tuần sau có sẵn 1 manh mối.':
+   signed?'Bấm Thu với âm đã chọn. Giữ bản thu đến Chủ nhật để tuần sau có 1 manh mối.':
+   s.slot%2?'Sáng mai nhận kèo, tối gặp đúng người. Giờ bạn có thể tìm manh mối khác.':
+   'Sáng giao cơm, tối gặp người được hẹn. Thu giọng họ để tuần sau có 1 manh mối.';
+  const stage=showReady(),music=s.encore?'hunt':stage?'show':'studio';
+  const list=[
+   line(goal,c.title,n+'/4',n<4?'Giữ hẹn, đào đá hoặc thắng kèo săn. Mốc 2 và 4 đổi kết truyện Chủ nhật.':'Đủ chứng cứ. Hoàn thành tuần để nghe kết trên Radio 444.'),
+   line(proof,h?'Hẹn '+h.name:'Thu lời chứng',h?'+1 mối':s.mix?.witness?'Đã thu':signed?'Thu ngay':'Tuần sau',how),
+   line(wear?'skin':'board','Bộ Tôn Đản',wear?'Mặc thử':s.favors+'/3',wear?'Duy mặc Hip Hop, hóa quái trong giáp Anh Hùng.':'Giao cơm, phát tờ rơi, chụp hoặc đào. Việc giữa ải cũng tính.'),
+   line(music,'Sân khấu',s.encore?'+10%':stage?'Diễn ngay':Math.min(2,s.rep)+'/2 tiếng tăm',s.encore?'Vào kèo săn trên đảo để dùng thưởng sát thương.':stage?'Diễn xong, đội trưởng đánh mạnh hơn 10% trong kèo săn kế.':s.performed?'Thu thêm một bản để nhận lịch diễn tiếp.':'Cần bản thu và 2 tiếng tăm. Thu một mình +1, mời Dacol thu chung +2.'),
+   line(LD.crystals>=4?'hq':'viec-1','Luyện chiêu',LD.crystals+' tinh thể',LD.crystals>=4?'Vào Trụ sở, chọn người rồi bấm Luyện. Kiểm tra giá từng cấp.':'Đào 3 mảnh lấy 1 tinh thể. 4 viên luyện cấp đầu ở Trụ sở, +5% sát thương.'),
+   line('hunt',next==null?'Sưu tầm tiêu bản':'Mở '+heroes[next].name,next==null?'Đi săn':G.Q75?.progress(next)||'',next==null?'Hạ quái rồi quét lọ xanh. Xem bộ sưu tập trong Sổ tay.':G.Q75?.condition(next)||'Thắng hợp đồng để thêm đồng đội.')
+  ];
+  dlg.innerHTML='<div class="goals794" data-screen="goals"><header>'+button('home',icon('back'),'l72square','aria-label="Về đảo"')+
+   '<h2 id="lifeTitle72">Mục tiêu</h2>'+button('replay','Xem lại phim')+'</header>'+
+   '<p>'+esc(c.lead)+'</p><div>'+list.join('')+'</div><footer>Chạm một mục để đi tới nơi cần làm.</footer></div>';
+  dlg.querySelector('.goals794>div button').focus({preventScroll:true});
+ }
  function record(track,a,b,vocal,id=clock(),guest=false){
   if(!turnOK(id)||!mixOK({track,a,b,vocal})||!unlocked(track)||!s.sounds.includes(a)||!s.sounds.includes(b)||
     (vocal&&!tracks[track].vocal)||guest&&s.cash<12)return false;
   if(guest)s.cash-=12;
   const h=tonight(),witness=matches(h,{kind:'mix',a,b})?h.name:credit({a,b});
-  s.mix={track,a,b,vocal,guest:!!guest,witness:witness||''};s.art++;s.rep++;
+  s.performed=false;
+  s.mix={track,a,b,vocal,guest:!!guest,witness:witness||''};s.art++;s.rep+=(guest?2:1);
   const gift='Bản thu · '+tracks[track].title;keep(gift);
   return spend({kind:'mix',choice:'mix',a,b,title:'Thu cùng Lê Duy',text:(guest?'Dacol gõ thêm nhịp. ':'')+
    (s.mix.vocal?'Duy thu xong phần hát. ':'Duy giữ bản không lời. ')+
    (witness?'Tín ghi tên '+witness+' lên băng. Tuần sau có sẵn 1 manh mối.':'Tín nhắn “Chủ nhật tôi phát bản này. Còn ai làm chứng cho ông?”'),
-   gift,sound:a,reward:'+1 sáng tạo · +1 tiếng tăm'});
+   gift,sound:a,reward:'+1 sáng tạo · +'+(guest?2:1)+' tiếng tăm'});
  }
  function nextWeek(){
   if(mode!=='menu'||s.slot!==14||s.run||s.tapes[0]?.week!==s.week)return false;
@@ -195,6 +323,7 @@
     e.text=result==='loss'?'Cả đội rút về trụ sở. Để bữa khác gỡ lại.':'Cả đội đã rời hiện trường.';
     delete e.sound;e.lost=true;
    }
+   if(e.extra)e.text+=' · '+e.extra.title+' · '+e.extra.reward;
    if(s.slot%2)e.invite=invite(e,s.slot-1);
    else if(s.journal.at(-2)?.invite)e.missed=s.journal.at(-2).invite.name;
   }
@@ -238,8 +367,8 @@
   if(!pending||i!==0||room?.practice||!ldAccepted||pending.c!==ldContract||pending.hero!==chosen)return;
   const run=pending;pending=null;
   if(s.run||run.id!==clock()||s.slot>=14)return;
-  s.run=true;s.hero=run.hero;
-  if(spend({kind:'mission',title:String(run.c.title||'Hợp đồng'),sound:[1,5,2,4,3,0][run.hero],
+  s.run=true;s.hero=run.hero;run.boost=s.encore;s.encore=false;
+  if(spend({kind:'mission',boost:run.boost,title:String(run.c.title||'Hợp đồng'),sound:[1,5,2,4,3,0][run.hero],
    text:'Đang thám hiểm'}))live=run;
  });
  ldComplete=function(){
@@ -264,7 +393,9 @@
   // Preserve the island's original shift token when the final lineup differs.
   if(pending&&pending.c===c&&index(hero,heroes)&&G.Q75?.unlocked(hero))pending.hero=hero;
  }
- G.Q72Life=Object.freeze({read:()=>copy(s),choose,record,nextWeek,contract,open,setLead});
+ G.Q72Life=Object.freeze({read:()=>copy(s),choose,record,nextWeek,contract,open,setLead,
+  favors:()=>s.favors,fieldStart,sideOpen,sideAvailable,
+  boosted:()=>!!(live?.boost&&s.run&&ldAccepted&&!ldRewarded&&live.c===ldContract)});
 
 
  // Radio 444 uses the same mixer and volume as the title. Effects are synthesized
@@ -324,7 +455,7 @@
     buf=await new Promise((yes,no)=>c.decodeAudioData(bytes,yes,no));
    }
    if(audio!==a)return;
-   if(!dlg.open||doc.hidden||mute||mode!=='menu'||c.state!=='running'){stop();return}
+   if(!dlg.open||doc.hidden||mute||(mode!=='menu'&&!inField())||c.state!=='running'){stop();return}
    cache={url,buf};
    const src=a.src=c.createBufferSource(),bus=a.bus=c.createGain(),t=c.currentTime+.08;
    src.buffer=buf;src.connect(bus);bus.connect(M.comp);
@@ -390,7 +521,10 @@
   const news=night?chapter.nights[day]:chapter.days[day];
   let source=days[day]+' · '+(night?'Tối':'Sáng')+' · Radio 444',quote=news;
   if(albumPage()){source='Khứa Dũng · Lưu trữ';quote='Quét lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.'}
-  else if(view==='story'){
+  else if(view==='mission'){
+   source=s.encore?'Đội trưởng · +10% sát thương':'Săn dị thể · 1 lượt khi vào trận';
+   quote='Qua ải đầu, mở Việc phụ trước khi chọn đường. Không tốn thêm lượt.';
+  }else if(view==='story'){
    source=p.name+(due?' · Đúng hẹn':'');
    quote=p.lines[Math.min(2,bond(pick.kind,pick.index))];
   }else if(view==='radio'){
@@ -398,7 +532,7 @@
    quote=m?(chapter.broadcast.includes(m.broadcast)?chapter.lead:'Bản phát thanh đã lưu · Tuần '+w):chapter.proof[ending()];
   }else if(view==='studio'){
    source='Tín Radio · Chủ nhật';
-   quote='Chọn âm thanh của người đã giữ hẹn. Tôi ghi tên họ lên băng.';
+   quote=s.rep>=2?'Thu bài rồi nhận kèo Diễn live để tăng sát thương.':'Thu một mình +1 tiếng tăm, có Dacol +2. Đủ 2 thì đi diễn.';
   }
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
    '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
@@ -438,8 +572,14 @@
  let arrived=0,whisper=false;
  function land(){
   if(!s.slot&&arrived!==s.week){
-   arrived=s.week;goto('arrival');signal('tape');
+   arrived=s.week;
+   if(G.Q794Scene&&s.week<=chapters.length){film();return}
+   goto('arrival');signal('tape');
   }else goto('home');
+ }
+ function film(){
+  stop();cancelAnimationFrame(sceneFrame);view='cinema';
+  G.Q794Scene.play(dlg,s.week,()=>{if(dlg.open&&view==='cinema')goto('home')});
  }
  function opening(){
   const from=s.tapes[0]?.week===s.week-1?s.tapes[0].witness:'';
@@ -465,7 +605,7 @@
    const clue=scene(kind,i).choices.find(c=>c.kind==='clue');
    if(clue)return {line:rosters[kind][i].name+' · “'+clue.label+'”',pin:kind==='hero'?'crew':kind,code:kind+'-'+i};
   }
-  return {line:'Thắng một hợp đồng. Nhớ giữ lại cuộn băng hiện trường.',pin:'mission'};
+  return {line:'Thắng một kèo săn để lấy 1 manh mối.',pin:'mission',code:'hunt'};
  }
  // Mở đúng việc hoặc lời thoại. Chỉ xác nhận ở màn sau mới dùng lượt.
  function suggestion(call,hint){
@@ -477,17 +617,27 @@
   }
   if(hint){
    if(count===4)return ['radio','Đủ 4 manh mối · Kết thứ ba','Xem lịch phát kết truyện'];
-   return [hint.code||'mission','Mốc '+(count<2?2:4)+' đổi kết truyện · Chọn câu sáng',hint.line];
+   return [hint.code||'mission','Mốc '+(count<2?2:4)+' đổi kết · Chọn câu sáng lên',hint.line];
   }
   const last=s.journal.at(-1);
-  if(last?.signed&&!s.mix&&s.slot<13)return ['studio','Thu giọng '+last.signed,'Bấm Thu · Tuần sau +1 manh mối'];
-  if(!s.slot&&s.week===1)return ['viec-2','Thử trước · +1 thân tình','Giao cơm cho Cô Tư · +24 xu quỹ'];
+  if(last?.signed&&!s.mix&&s.slot<13&&!s.encore)return ['studio','Thu giọng '+last.signed,'Bấm Thu · Tuần sau +1 manh mối'];
+  if(s.encore)return ['hunt','Thưởng đêm diễn · +10% sát thương','Săn dị thể · Dùng thưởng trong kèo này'];
+  if(!s.slot&&s.week===1)return ['board','Mở Nhận kèo · Giao cơm trước','Lấy 24 xu quỹ. Mời Dacol thu để đi diễn'];
+  if(showReady()&&(last?.kind==='mix'||s.journal.at(-2)?.kind==='mix'))return ['show','Đã có lịch diễn · +2 tiếng tăm','Lên sân khấu lấy +10% sát thương'];
+  if(last?.kind==='mix'&&s.rep<2)return ['studio','Cần 2 tiếng tăm để đi diễn','Thu thêm 1 bài · +1 tiếng tăm'];
+  if(s.week===1&&s.slot===2&&!s.mix)return ['studio','Thu nhạc · +1 tiếng tăm','Thu bài đầu tiên để mở lịch diễn'];
   if(s.slot===13&&s.clues<4)return ['viec-1','Trước giờ phát · +1 manh mối','Đào đá với Linh · +1 tinh thể'];
+  if(s.clues<4&&s.slot%2===0){
+   const n=Math.min(4,s.clues);
+   return [n%2?'seek':'hunt',weekStory().title+' · '+n+'/4',n%2?'Tìm lời chứng · +1 manh mối':'Thắng kèo săn · +1 manh mối'];
+  }
+  if(showReady())return ['show','Có lịch diễn · +2 tiếng tăm','Lấy +10% sát thương cho kèo săn'];
+  if(s.favors<3)return ['board','Mở bộ Tôn Đản · '+s.favors+'/3','Chụp, đào, giao cơm hoặc phát tờ rơi'];
   const options=[
    ['viec-1','Nâng cấp ở Trụ sở','Đào với Linh · +1 tinh thể'],
    ['viec-0','Giúp Dũng · +1 sáng tạo','Chụp 3 con quái để lấy âm thanh'],
    ['viec-3','Giúp Dì Sen · +1 tiếng tăm','Phát tờ rơi · +12 xu quỹ'],
-   ['mission','Đổi gió · Thắng lấy 1 manh mối','Nhận kèo · Chọn hạng vừa sức'],
+   ['hunt','Đổi gió · Thắng lấy 1 manh mối','Nhận kèo · Chọn hạng vừa sức'],
    ['viec-2','Dành 12 xu mời Dacol thu âm','Giao cơm cho Cô Tư · +24 xu quỹ']
   ];
   return options[(dayIndex()+s.week-2+options.length)%options.length];
@@ -503,13 +653,13 @@
   };
   const lights='<i class="beacon72"></i><i class="wakeIsland72"></i><i class="haze72"></i>';
   const chosenPlace=locals[local];
-  const spots=intro?'':pin('mission',icon('swords'),'Nhận kèo','3')+
-    pin('job-'+job,icon('cash'),jobs[job].task,'+12 xu')+
+  const spots=intro?'':pin('mission',icon('swords'),'Nhận kèo',s.encore?'+10%':'')+
+    pin('job-'+job,face(jobs[job]),['Cô Tư','Anh Hải','Vy Sửa Xe','Dì Sen','Bình Gác Đêm'][job],'+12 xu')+
     pin('local-'+local,face(chosenPlace),'Gặp '+['Tín','chú Bảy','bé Mi','ông Sáu','dì Hạnh','Mai','Minh'][local])+
     pin('crew',face(heroes[s.hero]),'Gặp đội')+
     pin('studio',icon('mic'),'Thu âm')+
     button('eye','<i></i>','eye72','aria-label="Mắt đảo · Dò manh mối" aria-pressed="'+whisper+'"')+
-    (G.Q79Work?pin('viec',icon('talk'),'Giúp xóm'):'');
+    pin('goals',icon('mark'),'Mục tiêu');
   const x=button('exit',icon('x'),'exitIsland72','aria-label="Đóng"');
   const terrain='<div class="terrain72"><div class="plate72"></div>'+lights+spots+'</div>';
   const week=days.map((_,i)=>'<i class="'+(i<d?'past':i===d?'now':'')+'">'+(i===6?'CN':'T'+(i+2))+'</i>').join('');
@@ -561,13 +711,13 @@
   const h=tonight(),due=matches(h,{...edit,kind:'mix'}),who=due?h.name:credit(edit);
   const source=s.journal.slice().reverse().find(e=>e.signed);
   const tip=h?.kind==='mix'&&!due?'Hẹn tối nay · Chọn '+sounds[h.audio]+' để giữ hẹn.':
-   due?'Đã chọn âm của '+who+'. Bấm Thu để giữ hẹn, +1 manh mối.':who?'Bấm Thu để lên sóng cùng '+who+'. Tuần tới +1 manh mối.':source?'Ghép '+sounds[source.sound]+' để ghi tên '+source.signed+' lên sóng.':'Giữ hẹn để có âm thanh của người làm chứng.';
+   due?'Đã chọn âm của '+who+'. Bấm Thu để giữ hẹn, +1 manh mối.':who?'Bấm Thu để lên sóng cùng '+who+'. Tuần tới +1 manh mối.':source?'Ghép '+sounds[source.sound]+' để ghi tên '+source.signed+' lên sóng.':'Thu một mình +1 tiếng tăm, thu với Dacol +2. Đủ 2 mở Diễn live.';
   const fader=(side,name)=>button('flip-'+side,'<small>'+name+'</small><b>'+esc(sounds[edit[side]])+'</b>'+icon('next'),'l72pad',s.sounds.length<2?'disabled':'');
   return title('Phòng thu',h&&!due&&h.kind!=='mix'?'Thu sẽ lỡ hẹn với '+h.name:'Bản cuối lên sóng Chủ nhật')+
    button('track','<span><small>BẢN NỀN · '+(edit.track+1)+' / '+count+'</small><b>'+esc(t.title)+'</b></span>'+(count>1?icon('next'):'<small>Thu để mở bài mới</small>'),'l72track',count>1?'':'disabled')+
    more(fader('a','ÂM A')+fader('b','ÂM B'))+
    more(button('voice',edit.vocal?'Có giọng Duy':'Chỉ beat','',t.vocal?'aria-pressed="'+edit.vocal+'"':'disabled')+
-    button('guest',withGuest?'Dacol · Đã mời':'Mời Dacol · 12 xu','',s.cash<12?'disabled':'aria-pressed="'+withGuest+'"'))+
+    button('guest',withGuest?'Cùng Dacol · +2 tiếng tăm':'Mời Dacol · 12 xu','',s.cash<12?'disabled':'aria-pressed="'+withGuest+'"'))+
    '<small id="l72status" role="status">'+esc(tip)+'</small>'+
    more(playButton()+button('record','Thu · 1 lượt','l72primary'));
  }
@@ -613,6 +763,9 @@
   const alert=offline?'Máy đang chặn lưu. Tiến độ chỉ giữ tới lúc tải lại.':conflict?'Lịch đã đổi ở tab khác. Kiểm tra lại lượt nha.':'';
   conflict=false;
   dlg.classList.toggle('atlas72',map);
+  if(view==='board'){boardView(focusCode);return}
+  if(view==='goals'){goalsView();return}
+  if(view==='show'){playShow(clock());return}
   if(view==='viec'){errandsView(clock(),focusCode);return}
   if(map){
    dlg.innerHTML=island(alert);
@@ -622,7 +775,7 @@
   }
   const atHome=s.slot===14&&view==='radio';
   const panel=({mission:()=>crew(true),crew:()=>crew(false),story,result,studio,book,radio})[view]();
-  const header='<header>'+button(atHome?'exit':'home',icon(atHome?'x':'back'),'l72square','aria-label="'+(atHome?'Đóng':'Về đảo')+'"')+
+  const header='<header>'+button(atHome?'exit':view==='mission'?'board':'home',icon(atHome?'x':'back'),'l72square','aria-label="'+(atHome?'Đóng':view==='mission'?'Đổi kèo':'Về đảo')+'"')+
    '<b>'+icon(s.slot%2||s.slot===14?'moon':'sun')+' Tuần '+number(s.week)+'</b>'+
    '<small>Quỹ <strong>'+s.cash+' xu</strong></small><small>Sáng tạo <strong>'+s.art+'</strong></small><small>Tiếng tăm <strong>'+s.rep+'</strong></small></header>';
   const footer='<footer>'+button('home',icon('map')+' Bản đồ','','aria-pressed="'+(view==='home')+'"')+
@@ -673,17 +826,29 @@
     const at=scene(pick.kind,pick.index).choices.findIndex(c=>c.kind==='clue');
     const target=dlg.querySelector('[data-life="decision-'+at+'"]');
     if(target){
-     dlg.querySelector('.l72head small').textContent='Chọn câu sáng · +1 manh mối';
+     dlg.querySelector('.l72head small').textContent='Chọn câu sáng lên · +1 manh mối';
      target.classList.add('heard74');target.focus({preventScroll:true});
     }
    }
    return;
   }
-  if(cmd==='viec'&&G.Q79Work&&turnOK(id)){signal('paper');goto('viec',i);return}
+  if(cmd==='leave'&&side){fieldClose();return}
+  if(cmd==='board'||cmd==='mission'){signal('paper');goto('board');return}
+  if(cmd==='hunt'&&!side){goto('mission');return}
+  if(cmd==='show'&&(turnOK(id)||inField())&&showReady()){goto('show');return}
+  if(cmd==='viec'&&G.Q79Work&&index(i,errands)&&(turnOK(id)||inField()&&i<2)){signal('paper');goto('viec',i);return}
+  if(cmd==='goals'){goto('goals');return}
+  if(cmd==='replay'){film();return}
+  if(cmd==='witness'){goto('studio','suggest');return}
+  if(cmd==='meet'&&tonight()){
+   const h=tonight();if(h.kind==='mix')goto('studio');else step(h.kind+'-'+h.i,id);return
+  }
+  if(cmd==='skin'){G.Q444Skins?.open('ton-dan');return}
+  if(cmd==='hq'){close();ldHQ();return}
   if(cmd==='eye'){
    whisper=!whisper;signal(whisper?'tape':'leaf');render('eye');dlg.querySelector('.clues72')?.focus({preventScroll:true});return;
   }
-  if(['home','mission','crew','studio','book','radio'].includes(cmd)){
+  if(['home','crew','studio','book','radio'].includes(cmd)){
    if(view==='arrival')signal('bell');
    else if(view==='home')signal('leaf');
    const spot=offers();
@@ -723,7 +888,8 @@
   if(e.isTrusted&&e.detail&&performance.now()-entered<230&&/^(decision-|record$)/.test(b.dataset.life))return;
   step(b.dataset.life,clock());
  });
- dlg.addEventListener('close',()=>{if(!dlg.open){clear();dlg.innerHTML=''}});
+ dlg.addEventListener('cancel',e=>{if(side){e.preventDefault();fieldClose()}});
+ dlg.addEventListener('close',()=>{if(!dlg.open){side=null;clear();dlg.innerHTML=''}});
  // quick60 keeps owning combat. Only the menu entry changes, after the
  // weekly content and native dialog are both ready to display.
  if(native){

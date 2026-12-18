@@ -1,8 +1,8 @@
 // Playwright. Guest save only. Exercise a finger tap, a drag and the keyboard path.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const path=require('node:path'),fs=require('node:fs');
+const url='https://game.test/index.html?khach',root=path.resolve(__dirname,'../choi');
 async function run(browser,width,height,reduce){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:reduce?'reduce':'no-preference'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);
@@ -21,9 +21,9 @@ async function run(browser,width,height,reduce){
   assert.deepEqual(bad,[]);
  }
  async function open(i){
-  await tap('.viec72');await fit();
+  await tap('.mission72');await p.waitForSelector('.keo794');
   if(!i)await snap('help');
-  await tap('.choices79 button[data-work="'+i+'"]');await fit();
+  await tap('[data-life="viec-'+i+'"]');await fit();
  }
  async function accept(slot){
   const receipt=p.locator('[data-work=finish]');
@@ -34,11 +34,17 @@ async function run(browser,width,height,reduce){
   assert.equal((await read()).slot,slot+1);
   await tap('.l72primary');
  }
- await p.goto(url);await tap('#start');await tap('.sail72');
+ // Serve files under a single origin so the in-game wardrobe can crop its canvas portraits.
+ await p.route('**/*',route=>{
+  const u=new URL(route.request().url()),file=path.resolve(root,'.'+decodeURIComponent(u.pathname));
+  if(u.origin!=='https://game.test'||!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.abort();
+  return route.fulfill({path:file});
+ });
+ await p.goto(url);await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');
  await p.waitForTimeout(410);
  assert.deepEqual(await p.evaluate(()=>{
-  const a=document.querySelector('.viec72').getBoundingClientRect();
-  return [...document.querySelectorAll('#life72 button:not(.viec72)')].filter(b=>{
+  const a=document.querySelector('.mission72').getBoundingClientRect();
+  return [...document.querySelectorAll('#life72 button:not(.mission72)')].filter(b=>{
    const r=b.getBoundingClientRect();return a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top;
   }).map(b=>b.className);
  }),[]);
@@ -87,7 +93,12 @@ async function run(browser,width,height,reduce){
   for(const at of steps)await tap('.road79 [data-work="'+at+'"]');
   await tap('[data-work=deliver]');
  }
- await accept(2);await open(3);
+ await accept(2);
+ assert.equal((await read()).favors,3);
+ await tap('.goals72');await tap('[data-life=skin]');await p.waitForTimeout(320);await snap('outfit');
+ assert.equal(await p.locator('#skinName444').textContent(),'Tôn Đản');
+ await tap('#skinApply444');assert.equal(await p.evaluate(()=>localStorage.getItem('q444-skin-v1')),'ton-dan');
+ await tap('#skinExit444');await tap('.goals794 [data-life=home]');await open(3);
  for(let j=0;j<3;j++){
   const label=await p.locator('.flyer79 b').textContent();
   const needed={'Sạp vải':'Mua lụa','Sạp băng':'Mua băng nhạc','Sạp đá':'Tìm thạch anh'}[label];
@@ -104,11 +115,17 @@ async function run(browser,width,height,reduce){
  assert.deepEqual(s.bonds,{hero1:1,hero2:1,job0:1,job3:1});
  assert.deepEqual([s.art,s.rep,s.clues,s.cash,s.items.length],[1,1,1,36,4]);
  assert.deepEqual(s.sounds,[0,4,1,3]);
+ // Loading the old schema recovers progress from receipts without double-counting gifts.
+ await p.evaluate(()=>{const v=Q72Life.read();delete v.favors;delete v.encore;delete v.performed;localStorage.setItem('qt444-life-v1',JSON.stringify(v))});
  await p.reload();await tap('#start');
  assert.deepEqual(await read(),s);
  assert.equal(await p.evaluate(()=>LD.crystals),1);
+ await tap('.studio72');await tap('[data-life=guest]');await p.waitForTimeout(265);await snap('guest');
+ await tap('[data-life=record]');await tap('.l72primary');
+ const guest=await read();assert.deepEqual([guest.cash,guest.rep,guest.mix.guest],[s.cash-12,s.rep+2,true]);
+ await tap('.mission72');assert(await p.locator('[data-life=show]').isEnabled());
  assert.deepEqual(errors,[]);
- await p.close();console.log('PASS Giúp xóm',width,height);
+ await p.close();console.log('PASS Nhận kèo',width,height);
 }
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});

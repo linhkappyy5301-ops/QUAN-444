@@ -6,19 +6,24 @@ const DATA=globalThis.Q444_SKIN_DATA,KEY='q444-skin-v1', names={
  'hac-hoa':['Hắc Hóa','Denim & khăn đỏ → giáp hắc thiết','#b9544d'],
  'hip-hop':['Hip Hop','Áo vest đường phố → loa, puffer & cassette','#e8a34c'],
  'qua-tai':['Quá Tải','Đồ thợ máy → lò phản ứng rực đỏ','#ff7238'],
- 'anh-hung':['Anh Hùng','Bomber & khăn đỏ → giáp vàng, mặt nạ xanh','#91c969']
+ 'anh-hung':['Anh Hùng','Bomber & khăn đỏ → giáp vàng, mặt nạ xanh','#91c969'],
+ 'ton-dan':['Tôn Đản','Hip Hop → giáp Anh Hùng · Quà từ người trong hẻm','#78efda']
 };
 const ids=Object.keys(names), allowed=id=>Object.hasOwn(names,id), atlases=new Map();
 let selected='original';
 try{const id=localStorage.getItem(KEY);if(allowed(id))selected=id}catch{}
+// The outfit combines two existing atlases. Previously owned costumes remain available.
+const source=(id,evo)=>id==='ton-dan'?(evo?'anh-hung':'hip-hop'):id;
+const owed=id=>id==='ton-dan'&&(globalThis.Q72Life?.favors?.()||0)<3;
 function form(id,quai){
+ id=source(id,quai);
  const f=quai?'quai':'human',key=id+'-'+f;
  if(!DATA[id])return null;
  if(!atlases.has(key)){const im=new Image();im.decoding='async';im.src='assets/skins/'+key+'.webp';atlases.set(key,im)}
  return atlases.get(key);
 }
 function warm(id){form(id,false);form(id,true)}
-function set(id){if(!allowed(id))return false;selected=id;warm(id);try{localStorage.setItem(KEY,id)}catch{}return true}
+function set(id){if(!allowed(id)||owed(id))return false;selected=id;warm(id);try{localStorage.setItem(KEY,id)}catch{}return true}
 warm(selected);
 function ready(im){return !!(im&&im.complete&&im.naturalWidth)}
 function frame(quai,move,cycle,attackStep=0,progress=1){
@@ -30,7 +35,7 @@ function frame(quai,move,cycle,attackStep=0,progress=1){
 function ink(context,id,quai,k,x,y,h,face=1,alpha=1){
  const im=form(id,quai);
  if(!ready(im))return false;
- const cells=DATA[id][quai?'quai':'human'],r=cells[k]||cells[0],scale=h/cells[0][3];
+ const cells=DATA[source(id,quai)][quai?'quai':'human'],r=cells[k]||cells[0],scale=h/cells[0][3];
  const w=r[2]*scale,v=r[3]*scale;
  const anchor=quai?([.61,.55,.55,.57][k]??.55):([.53,.58,.52,.54,.55,.53,.52,.49,.51][k]??.52);
  context.save();context.translate(x,y);context.scale(face,1);context.globalAlpha=alpha;
@@ -210,8 +215,9 @@ function update(){
  $s('skinName444').textContent=locked?mode75.progress(i):choices()[preview][0];
  $s('skinDetail444').textContent=locked?mode75.condition(i):choices()[preview][1];
  const equip=$s('skinApply444');
- equip.disabled=locked||preview===equipped();
- equip.textContent=locked?'CHƯA MỞ':equip.disabled?'ĐANG MẶC':'TRANG BỊ';
+ if(owed(preview))$s('skinDetail444').textContent='Chụp, đào, giao cơm hoặc phát tờ rơi · '+(globalThis.Q72Life?.favors?.()||0)+'/3';
+ equip.disabled=locked||owed(preview)||preview===equipped();
+ equip.textContent=locked||owed(preview)?'CHƯA MỞ':equip.disabled?'ĐANG MẶC':'TRANG BỊ';
  if(i===5)globalThis.QGhost?.skinSet?.(preview);else if(i===1||i===2)linForm(preview);else if(!i)warm(preview);
 }
 function animate(ms){
@@ -318,7 +324,7 @@ function refresh(){
   const im=i?linForm(id):form(id,false);
   if(!im)continue;
   const apply=()=>{if(id!==[selected,selectedD,selectedL][i]||!ready(im))return;
-   const r=data[id].human[0],cut=document.createElement('canvas');cut.width=r[2];cut.height=r[3];
+   const r=data[source(id,false)].human[0],cut=document.createElement('canvas');cut.width=r[2];cut.height=r[3];
    const pen=cut.getContext('2d');pen.drawImage(im,...r,0,0,r[2],r[3]);
    const url=cut.toDataURL('image/png');
    document.querySelectorAll(selector).forEach(el=>{if(el.src!==url)el.src=url});
@@ -342,6 +348,7 @@ api.open=(target)=>{
  move='idle';clearKeys();
  delete sheet.querySelector('.skinWho444').dataset.station;
  stations();show(hero);
+ if(target==='ton-dan'){show(0);preview='ton-dan';update()}
  $s('teamFrom75').hidden=!(typeof mode!=='undefined'&&mode==='hq'&&globalThis.Q75?.openTeam);
  sheet.showModal();sheet.querySelector('.stations75 [aria-pressed=true]').focus({preventScroll:true});
  started=performance.now();raf=requestAnimationFrame(animate);
@@ -350,7 +357,7 @@ sheet.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{move=b.dataset.m
 $s('teamFrom75').onclick=()=>{sheet.close();globalThis.Q75?.openTeam?.()};
 $s('skinExit444').onclick=()=>sheet.close();
 $s('skinApply444').onclick=()=>{
- if(!unlocked(index())||preview===equipped())return;
+ if(!unlocked(index())||owed(preview)||preview===equipped())return;
  if(who==='dacol')setDacol(preview);
  else if(who==='linh')setLinh(preview);
  else if(who==='dung')setDung(preview);

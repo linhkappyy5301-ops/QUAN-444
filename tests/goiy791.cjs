@@ -25,8 +25,8 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
    });
    assert.deepEqual(bad,[],JSON.stringify(bad)+' at '+name+' '+width);
   }
-  await p.goto(url);await tap('#start');await tap('.sail72');await map('first');
-  await tap('.transmission72');await p.waitForSelector('.road79');
+  await p.goto(url);await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');await map('first');
+  await tap('.transmission72');await tap('[data-life=viec-2]');await p.waitForSelector('.road79');
   await tap('[data-work=back]');await tap('.viec79 [data-life=home]');
   await tap('.dock72 [data-life=radio]');await tap('[data-life=seek]');await map('seek');
   await tap('.transmission72');await p.waitForSelector('.heard74');
@@ -38,8 +38,8 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
   await tap('.transmission72');await p.waitForSelector('[data-life=record]');await p.waitForTimeout(280);
   await tap('[data-life=record]');await p.waitForSelector('[data-screen=result]');
   assert.equal((await read()).mix.witness,(await read()).journal[1].signed);
-  await p.evaluate(()=>{$('life72').close();menu();chosen=0;ldBoard(true);$('skip71')?.click();$('ldOffer0').click();$('db0').click();$('db0').click();
-   $('doi75Confirm').click();document.querySelector('button[aria-label="Bỏ qua cảnh mở màn"]')?.click();
+  await p.evaluate(()=>{$('life72').close();menu();chosen=0;ldBoard(true);$('skip71')?.click();$('ldOffer0').click();$('ready792').click();
+   $('doi75Confirm')?.click();document.querySelector('button[aria-label="Bỏ qua cảnh mở màn"]')?.click();
    q4Enter(Q4.plan.length-1);Q4.spawns=[];Q4.waves=[];enemies=[];found=ldContract.c+6;kills=ldContract.k+20;
    if(boss)boss.dead=true;while(archive.length<ldContract.s+5)archive.push({name:'Test',type:'Test',desc:''});ldComplete(true);
   });

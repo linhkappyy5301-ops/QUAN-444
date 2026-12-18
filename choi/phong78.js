@@ -30,7 +30,7 @@ const bonus=i=>1+STEP*level(i);
 const has=i=>!G.Q75||G.Q75.unlocked(i);
 
 // ---------- Trong trận: nhân sát thương của chính người dẫn đội ----------
-const mul=own=>{if(!own||mode!=='play'||typeof active!=='number')return 1;return bonus(active)};
+const mul=own=>{if(!own||mode!=='play'||typeof active!=='number')return 1;return bonus(active)*(G.Q72Life?.boosted()?1.10:1)};
 if(typeof hitEnemy==='function'){const mob=hitEnemy;hitEnemy=function(e,n,own=true,...rest){return mob.call(this,e,typeof n==='number'?n*mul(own):n,own,...rest)}}
 if(typeof hitBoss==='function'){const big=hitBoss;hitBoss=function(n,own=true,...rest){return big.call(this,typeof n==='number'?n*mul(own):n,own,...rest)}}
 // Đổi tài khoản / nhập mã chuyển máy có thể thay khóa dưới chân: đọc lại trước mỗi trận và mỗi lần mở trụ sở.

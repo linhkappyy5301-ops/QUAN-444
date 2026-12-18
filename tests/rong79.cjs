@@ -21,7 +21,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
   };
   await p.goto(url);await p.evaluate(()=>document.fonts.ready);
   await tap('#full57');await p.waitForFunction(()=>!!document.fullscreenElement);
-  await tap('#start');await tap('.sail72');await p.waitForSelector('#life72 .full791');
+  await tap('#start');await tap('.skip794');await p.waitForSelector('#life72 .full791');
   if(await p.locator('#tour788').count())await tap('[data-tour=skip]');
   const session=await p.context().newCDPSession(p);
   await session.send('Emulation.setDeviceMetricsOverride',{width:568,height:320,deviceScaleFactor:1,mobile:true,screenOrientation:{angle:90,type:'landscapePrimary'}});

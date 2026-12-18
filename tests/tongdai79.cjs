@@ -13,7 +13,7 @@ async function run(browser,width,height,win){
   }
  }
  await p.goto(url);
- await p.tap('#start');await p.tap('.sail72');await p.tap('.job72');await p.waitForTimeout(330);
+ await p.tap('#start');await p.tap('.skip794');await p.tap('[data-tour=skip]');await p.tap('.job72');await p.waitForTimeout(330);
  assert.equal(await p.locator('#bond790').count(),0);
  await p.tap('[data-life=decision-0]');const bond=p.locator('#bond790');
  assert.match(await bond.textContent(),/Thân tình \+1Cô Tư/);

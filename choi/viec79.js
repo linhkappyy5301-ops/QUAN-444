@@ -1,4 +1,4 @@
-// Giúp xóm. Mỗi bảng tự giữ tiến độ tạm. Chỉ nút cuối mới trả việc về lịch tuần.
+// Dùng chung bốn thao tác cho bảng nhận kèo và chặng nghỉ giữa hai ải.
 (()=>{
  'use strict';
  const G=globalThis,sg=G.Q4SG;
@@ -17,23 +17,8 @@
  const focus=b=>b?.focus({preventScroll:true});
  const still=()=>G.Q4J?.state?.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const tasks={photo,mine,rice,leaf};
- function mount(dlg,{list,icon,button,esc,done,first}){
+ function mount(dlg,{list,icon,esc,done,first,field:inRun,back:goBack}){
   const back=icon('back');
-  function choose(first=0){
-   dlg.innerHTML='<div class="viec79" data-screen="viec">'+
-    '<div class="ve79">'+button('home',back,'l72square','aria-label="Về đảo"')+
-    '<h2 id="lifeTitle72">Giúp xóm</h2><strong>+1 thân tình</strong></div>'+
-    '<div class="choices79">'+list.map((t,i)=>action(i,
-     img('assets/'+t.sprite+'.webp')+'<span><small>'+esc(t.who.name)+'</small><b>'+t.title+'</b><em>'+esc(t.reward)+'</em></span>',
-     'style="--scene:url(assets/'+t.bg+'.webp)"')).join('')+'</div>'+
-    '<p>Làm xong, nhận thưởng mới tốn 1 lượt.</p></div>';
-   const board=dlg.querySelector('.choices79');
-   board.onclick=e=>{
-    const b=e.target.closest('[data-work]');
-    if(b&&board.contains(b))start(+b.dataset.work);
-   };
-   focus(board.children[first]);
-  }
   function start(i){
    const t=list[i],limit=t.id==='rice'?2:3;
    sound('leaf');
@@ -43,14 +28,14 @@
     '<div class="field79"></div><section class="talk79">'+
     '<div class="host79">'+img(t.who.face)+'<div><b>'+esc(t.who.name)+'</b><small>'+t.place+'</small></div></div>'+
     '<p>'+esc(t.ask)+'</p><div class="status79" role="status" aria-atomic="true"></div>'+
-    '<div class="controls79"></div><div class="prize79"><b>'+esc(t.reward)+'</b><small>'+esc(t.timing)+'</small></div>'+
+    '<div class="controls79"></div><div class="prize79"><b>'+esc(t.reward)+'</b><small>'+esc(inRun?'Giữa ải · Không tốn lượt':t.timing)+'</small></div>'+
     '</section></div>';
    const root=dlg.firstElementChild,field=root.querySelector('.field79'),controls=root.querySelector('.controls79');
    const say=msg=>{root.querySelector('.status79').textContent=msg};
    const meter=n=>{root.querySelector('.ve79 strong').textContent=n+' / '+limit};
    const open=()=>dlg.open&&root.isConnected&&!field.inert;
    let n=0;
-   root.querySelector('[data-work=back]').onclick=()=>choose(i);
+   root.querySelector('[data-work=back]').onclick=goBack;
    meter(n);
    const point=msg=>{
     if(!open())return;
@@ -58,7 +43,7 @@
     say(msg);
     if(n===limit){
      field.inert=true;root.classList.add('done79');
-     controls.innerHTML=action('finish','Nhận thưởng · 1 lượt','class="l72primary"');
+     controls.innerHTML=action('finish',inRun?'Nhận thưởng · Về ngã rẽ':'Nhận thưởng · 1 lượt','class="l72primary"');
      const submit=controls.firstElementChild;
      submit.onclick=()=>{
       if(submit.disabled||!dlg.open||!root.isConnected)return;
@@ -71,7 +56,7 @@
    tasks[t.id]({field,controls,icon,say,point,open});
    focus(controls.querySelector('button')||field.querySelector('button:enabled'));
   }
-  if(Number.isInteger(first)&&list[first])start(first);else choose();
+  if(Number.isInteger(first)&&list[first])start(first);else goBack();
  }
 
  // Bấm trực tiếp lên dị thể để khóa nét hoặc canh khoảnh khắc nó vào khung giữa.

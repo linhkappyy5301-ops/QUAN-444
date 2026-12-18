@@ -100,7 +100,14 @@
    '<p>Chọn 1 hành động. Nâng cấp giữ đến hết hợp đồng.</p>'+
    '<section>'+pair.items.map(card).join('')+'</section>'+
    '<footer><span>Xu lộ trình khi thắng　<b>'+signed(delta)+'</b></span><span>Esc · Ở lại ải này</span></footer>';
-  box.showModal();box.querySelector('button').focus({preventScroll:true});
+  box.showModal();
+  if(G.Q72Life?.sideAvailable()){
+   const work=document.createElement('button');work.type='button';work.id='extra794';
+   work.textContent='Việc phụ · Chụp quái, đào đá hoặc diễn trước khi chọn đường';
+   work.onclick=()=>G.Q72Life.fieldStart(work);
+   box.querySelector('p').replaceWith(work);
+  }
+  box.querySelector('[data-route]').focus({preventScroll:true});
  }
  function close(){box.close();clearKeys();mode='play';last=0}
  function choose(i){
@@ -127,7 +134,7 @@
  box.onclose=()=>{if(mode==='route786'&&!box.open){clearKeys();mode='play';last=0}};
  box.oncancel=e=>{e.preventDefault();close()};
  G.addEventListener('keydown',e=>{
-  if(!box.open)return;
+  if(!box.open||G.Q72Life?.sideOpen())return;
   e.stopImmediatePropagation();
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();box.querySelector('[data-route="'+(e.key==='ArrowLeft'?0:1)+'"]').focus();return}
   if(/^[12]$/.test(e.key)){e.preventDefault();if(!e.repeat)choose(+e.key-1)}
