@@ -45,6 +45,10 @@ function reset(zone=0){if(globalThis.Q75&&!Q75.unlocked(chosen))chosen=Q75.main;
 function loadLevel(i,carry=true){stage=i;level={...LEVELS[i],required:ldContract?ldContract.c:LEVELS[i].required};if(carry){const p=party[active];p.hp=Math.min(p.maxhp,p.hp+45);p.energy=100;buffs=[];shield=0;summons=[];supportCD=chars.map(()=>0)}player={x:145,y:level.ground[0][2],vx:0,vy:0,face:1,ground:true,jumps:0,inv:0,dash:0,attack:0,frame:0,trail:[]};checkpoint={x:145,y:player.y};platforms=[...level.ground.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:true})),...level.ledges.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:false}))];crystals=level.crystals.map(([x,y,type])=>({x,y,type,got:false}));heals=level.heals.map(([x,y])=>({x,y,got:false}));specimens=level.specimens.map(s=>({...s,got:archive.some(a=>a.name===s.name)}));enemies=level.enemies.map(([x,y,type],k)=>({x,y,baseX:x,baseY:y,type,hp:Math.round((type==='fly'?44:64)*ldDifficulty()),max:Math.round((type==='fly'?44:64)*ldDifficulty()),dir:k%2?-1:1,hit:0,stun:0,marked:0,dead:false,atk:0,vy:0}));boss=level.boss&&ldContract?.boss?{x:level.boss,y:294,hp:Math.round(460*ldDifficulty()),max:Math.round(460*ldDifficulty()),phase:0,timer:2,action:'idle',flash:0,marked:0,stun:0,dead:false,awake:false}:null;projectiles=[];particles=[];slash=[];cam=0;areaTime=0;found=0;dashCD=0;atkCD=0;scanCD=0;shake=0;createWorldLayer();buildParty();updateHUD()}
 function portraitOf(i,evo=false){if(i>=3)return chars[i].key+(evo?".evo":".face");if(i===0)return evo?'duy-face':'human-face';return chars[i].key+(evo?'-evo-face':'-face')}
 function portraitURL72(i,evo=false){
+ if((i===3||i===4)&&globalThis.Q444Skins?.currentGuest?.(i)!=='original'){
+  const uri=globalThis.Q444Spring?.portrait?.(i,evo);
+  if(uri)return uri;
+ }
  if(i===5)return 'assets/'+(globalThis.Q444Skins?.dacolFile?.('face')??'ghost/face.webp');
  const id=portraitOf(i,evo);
  if(id==='dung-evo-face')return hunterArt74[id];

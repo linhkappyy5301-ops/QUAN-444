@@ -43,12 +43,20 @@ function showRoster72(d){
  let evolved=false,shown=chosen;
  function preview(){
   const c=chars[shown];
-  $('dacolSkin72').hidden=shown!==5||!ready(shown);
+  $('dacolSkin72').hidden=shown<3||!ready(shown);
+  $('dacolSkin72').setAttribute('aria-label','Chọn trang phục '+c.name);
   const img=shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
   $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
+  const guest=globalThis.Q444Skins?.currentGuest?.(shown);
+  if(guest&&guest!=='original'){
+   const canvas=document.createElement('canvas');canvas.width=340;canvas.height=320;
+   canvas.id='figure72';canvas.dataset.lead=evolved?'evo':shown;
+   $('actor72').replaceChildren(canvas);
+   globalThis.Q444Skins.rewardPreview(canvas,guest,evolved);
+  }
   if(evolved&&(shown===0||shown===2)){
    const api=globalThis.Q444Skins,skin=shown===0?api?.current:api?.currentLinh;
-   if(skin==='ben-cang'||skin==='trang-non'){
+   if((shown===0&&skin&&skin!=='original')||skin==='trang-non'){
     const canvas=document.createElement('canvas');canvas.width=300;canvas.height=320;
     canvas.id='figure72';canvas.dataset.lead='evo';
     api.rewardPreview(canvas,skin,true);$('actor72').replaceChildren(canvas);
@@ -96,8 +104,8 @@ function showRoster72(d){
   $('area72-'+z.id).onclick=()=>choose(remembered.get(z.id)??z.heroes[0]);
   for(const i of z.heroes)$('pick'+i).onclick=()=>choose(i);
  }
- $('dacolSkin72').onclick=()=>globalThis.Q444Skins.open('dacol');
- $('dacolSkin72').refreshPreview=()=>{if(mode==='select'&&shown===5)preview()};
+ $('dacolSkin72').onclick=()=>globalThis.Q444Skins.open(shown);
+ $('dacolSkin72').refreshPreview=()=>{if(mode==='select'&&shown>=3)preview()};
  $('form72').onclick=()=>{evolved=!evolved;preview();if(evolved)globalThis.Q59Sound?.play('evolve',shown)};
  $('backSelect').onclick=ldHQ;
  $('enterHero').onclick=()=>{if(ready(shown))ldBoard(true)};

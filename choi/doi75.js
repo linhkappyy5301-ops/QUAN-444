@@ -63,6 +63,11 @@
     const pic=one('#doi75Figure');
     pic.dataset.lead=i;
     pic.src='assets/'+(i===5?G.Q444Skins?.dacolFile?.('idle')||art[i]:art[i]);
+    const guest=G.Q444Skins?.currentGuest?.(i);
+    if(guest&&guest!=='original'&&G.Q444Spring?.ready(i)){
+     const cv=doc.createElement('canvas');cv.width=320;cv.height=340;
+     if(G.Q444Skins.rewardPreview(cv,guest))pic.src=cv.toDataURL();
+    }
     const skin=['current','currentDung','currentLinh'][i];
     if(skin&&G.Q444Skins?.[skin]!=='original')G.Q444Skins?.refresh?.();
     one('.street75').dataset.scene788=i;

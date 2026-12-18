@@ -520,7 +520,7 @@ function q4BackWall(t){if(globalThis.Q90Canal?.backWall(t))return;let R=Q4.R,th=
  label(R.x0+W*.35,R.y0+1,24,'QUÁ TẢI','#c75049',16);label(R.x0+W*.72,R.y0+1,46,'444','#ed8b6b',22);
  for(let x=R.x0;x<R.x1;x+=180)q4Wire([x,R.y0,H+18],[x+180,R.y0,H+18],'#0e1014',10);
 }
-function q4RightWall(){let R=Q4.R,H=stage?60:44,col=stage?'#2f3d38':'#463e46';side(R.x1,R.y0,0,EXIT.y-46-R.y0,H,col,'#16181c');side(R.x1,EXIT.y+46,0,R.y1-EXIT.y-46,H,col,'#16181c')}
+function q4RightWall(){if(globalThis.Q94Ward?.abutment())return;let R=Q4.R,H=stage?60:44,col=stage?'#2f3d38':'#463e46';side(R.x1,R.y0,0,EXIT.y-46-R.y0,H,col,'#16181c');side(R.x1,EXIT.y+46,0,R.y1-EXIT.y-46,H,col,'#16181c')}
 // The quay, roadway and wet light paths are baked in projected coordinates.
 // The camera only translates the result. Keep the random stream local to the surface.
 const wetQuay444=(()=>{
@@ -705,6 +705,7 @@ const wetQuay444=(()=>{
   globalThis.Q802Quay?.bake(g,R,scene,at,gleams);
   globalThis.Q81Scenery?.bake(g,R,Q4.spec?.theme,at);
   globalThis.Q90Block?.ink(g,R,at);
+  globalThis.Q94Ward?.floor(g,R,at);
   return c
  }
  return function(R,t){
@@ -770,10 +771,12 @@ drawGround=function(t){
  for(let b of buildings)if(!b.cover&&b.solid!==false)ground(b.x-8,b.y-6,b.w+16,b.d+16,'#05060730');
  globalThis.Q90Canal?.bank(t);
  globalThis.Q73Quay?.shore(t);
+ globalThis.Q94Ward?.street();
  globalThis.Q67Street?.deck(t);
  globalThis.Q81Weather?.paint();
  globalThis.Q59FX?.floorImpact?.();
- if(!globalThis.Q4Street?.rail())q4BackWall(t);q4RightWall();
+ if(!globalThis.Q4Street?.rail())q4BackWall(t);
+ q4RightWall();
  // Báo hiệu: dị thể sắp xuất hiện, hướng bắn, hướng vồ
  for(const s of Q4.spawns){
   if(!inView(s.x,s.y,50))continue;

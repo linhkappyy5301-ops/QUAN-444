@@ -58,7 +58,7 @@
     '<div class="chest82 '+(done===3?'done82':'')+'">'+icon('gift')+'<div><b>'+(done===3?'Đã nhận thưởng':(w?'Thưởng tuần':'Thưởng ngày')+' · '+done+'/3')+'</b><p>+120 xu'+(w?'':' · 1 tinh thể')+'</p></div>'+
     action('play','Nhận kèo')+'</div>');
  }
- const captains=[0,1,2,5];
+ const captains=[0,1,2,3,4,5];
  const tally=list=>list.filter(row=>row.owned).length+'/'+list.length;
  function prizes(){
   // The wardrobe and this page read the same requirements. Only the selection
@@ -74,7 +74,7 @@
    banner(cast[owner]+' · '+rarity,name,preview(shown.id),goal,
     '<div class="progress85">'+icon(owned?'check':'lock')+progress+meter(have,need)+'</div>'+
     action('p-preview',owned&&hero(owner)?'Mở tủ đồ':'Xem thử'),'dossier85');
-  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['Duy','Dũng','Linh','Dacol'][k]+'<small>'+tally(of(j))+'</small></span>',
+  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['Duy','Dũng','Linh','Thiện','Khang','Dacol'][k]+'<small>'+tally(of(j))+'</small></span>',
    '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
   const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
     '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',

@@ -172,7 +172,7 @@
   const R=Q4.R;if(still())t=0;
   if(cached?.R!==R){cached=yard(R);back=null}
   ctx.save();ctx.imageSmoothingEnabled=true;
-  if(rear()){
+  if(rear()&&!G.Q94Ward?.raised()){
    if(!back)back=alley(R);
    const [ax,ay]=pr(R.x0-462,R.y0),{soft,w,h,origin}=back;
    const x=ax-origin[0],y=ay-origin[1];
@@ -181,7 +181,7 @@
     if(!stage)for(const [dx,dy] of back.rs)if(visible(x+dx,y+dy,60))glow(ctx,x+dx,y+dy,83,102,'#ff7d27',.1+.04*Math.sin(t*1.2+dx));
    }
   }
-  if(!stage&&Q4.spec.theme!=='lo81'){
+  if(!G.Q94Ward?.raised()&&!stage&&Q4.spec.theme!=='lo81'){
    for(let j=0;j<7;j++){
     const [x,y]=pr(R.x0+8+j*232,R.y0-8,0),h=147+hash(j,11)*67;
     if(visible(x,y,h))G.Q90Tree?.paint(ctx,x,y,h,(j+Q4.idx)%3===0?1:0)

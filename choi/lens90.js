@@ -95,48 +95,204 @@
    }
   }
  }
- // A mechanical tide lock powers up only when the actual exit can be used.
- const native=drawGate25;
+ // Cửa van 444. Cache the ironwork and the light it casts as two variants.
+ // Both use the original exit position, trigger radius and readiness check.
+ const native=drawGate25,sluices=[];
+ function sluice(on){
+  if(sluices[+on])return sluices[+on];
+  const n=canvas(560,566),g=n.getContext('2d');
+  g.scale(2,2);g.translate(140,177);
+  const ink='#080e16',petrol='#152727',ore='#865030',leaf='#13352b',gold='#dda055';
+  const neon=on?'#1dffd0':'#ff4529',rim=on?'#acffdc':'#ffb156',spill=on?'#039b78':'#962122';
+  const box=(x,y,w,h,c)=>rectangle(g,x,y,w,h,c);
+  const poly=(ps,c,w=0)=>pts(g,ps,c,w);
+  const grad=(x,y,u,v,...cs)=>{
+   const h=g.createLinearGradient(x,y,u,v);
+   cs.forEach((c,i)=>h.addColorStop(i/(cs.length-1),c));return h
+  };
+  const radial=(x,y,r,...cs)=>{
+   const h=g.createRadialGradient(x,y,0,x,y,r);
+   cs.forEach((c,i)=>h.addColorStop(i/(cs.length-1),c));return h
+  };
+  const bronze=grad(-52,-43,42,60,'#845435','#edbb6a','#45291d','#805237','#df9642','#291922');
+  const disc=(r,c)=>{g.beginPath();g.arc(0,0,r,0,TAU);g.fillStyle=c;g.fill()};
+  const loop=(r,c,w=1,a=0,b=TAU)=>arc(g,0,0,r,r,a,b,c,w);
+  const pin=(x,y)=>{
+   box(x-1,y-1,3,3,ink);box(x-1,y-1,2,2,ore);box(x-1,y-1,1.7,1,gold)
+  };
+  const crown=(x,y,s)=>{
+   g.save();g.translate(x,y);g.scale(s,1);
+   for(let i=0;i<10;i++){
+    const a=hash(481+x,i),d=hash(i,407+x);
+    const u=(i-4)*2.8,v=abs(u)*.53-3,h=3+22*a;
+    poly([[u,v],[u+d*8-5,v+h/2],[u+2,v+h]],'#0d211f',1.4);
+    for(let j=0;j<h;j+=1.9){
+     const t=hash(i*28+j|0,87+x),k=hash(139+x,j*5+i|0);
+     const p=u+9*(t-.43),q=v+j-2*t;
+     box(p-1,q-1,4.2,4,'#101419ba');
+     box(p,q-1,3.4,2.6,k<.31?'#42754e':k<.76?leaf:'#8a904a');
+     if(k>.78)box(p+1,q-1,2,1,on?'#82d589':'#b3894e')
+    }
+   }
+   g.restore()
+  };
+  glow(g,1,3,111,51,'#010516',.84);
+  // A fan of wet basalt steps resting on the quay.
+  g.save();g.scale(1,.49);g.rotate(.13);
+  for(let j=0;j<4;j++){
+   const r=69-j*5;
+   g.translate(1,-6);
+   arc(g,0,5,r,r*.95,0,PI,ink,11);
+   disc(r,grad(-r,0,r,0,'#221921','#664337','#a1835c','#4c4440','#191d25'));
+   loop(r,'#b09364',1.8,0,PI);
+   for(let t=0;t<120;t++){
+    const a=hash(t,j)*PI,d=r-6*hash(j,t);
+    box(d*cos(a),d*sin(a),1+hash(t,j+12)*4,1.4,t%3?'#130e1954':'#e7ae7038')
+   }
+   for(let k=0;k<11;k++){
+    const a=k*PI/11;poly([[(r-6)*cos(a),(r-6)*sin(a)],[r*cos(a),r*sin(a)]],ink,1.35)
+   }
+  }
+  disc(49,petrol);loop(46,gold,1.5);loop(43,ink,4);loop(43,neon,1.4);
+  for(let k=0;k<24;k++){
+   const a=k*PI/12;loop(38,k%2?ore:'#584734',4,a,a+.17)
+  }
+  g.restore();
+  glow(g,12,-13,52,13,'#00040d',.88);
+  // A double-walled cast-iron opening. Painted in ring space so the
+  // fasteners, closed iris and luminous rim share a single tilted axis.
+  g.save();g.translate(14,-67);g.transform(.91,.092,0,1,0,0);
+  for(let j=12;j>=0;j--){
+   g.save();g.translate(j,-j*.46);disc(58,ink);
+   loop(57,j%6===0?ore:petrol,2);
+   for(let k=0;k<11;k++){
+    const a=-PI/2+k*.29;loop(57,'#927046',1.8,a,a+.023)
+   }
+   g.restore();
+  }
+  disc(58,bronze);disc(56,ink);
+  for(let j=0;j<24;j++){
+   const a=j*PI/12,b=a+PI/12-.022;
+   loop(52,j%3===1?'#416058':'#343334',7,a,b);
+   loop(55,'#bd9158',.85,a,b);loop(49,'#735333',1.3,a,b);
+   if(j%3===1)loop(52,neon,2,a+.04,b-.04);
+   else pin(cos(a+.12)*52,sin(a+.12)*52)
+  }
+  loop(46,bronze,3);loop(39,petrol,8);
+  for(let k=0;k<48;k++){
+   const a=k*TAU/48;loop(41,k%3?ore:gold,4,a,a+.045)
+  }
+  for(let k=0;k<8;k++){
+   g.save();g.rotate(PI*k/4);
+   poly([[-6,-63],[6,-63],[5,-47],[0,-44],[-5,-47]],ink);
+   poly([[-4,-62],[5,-62],[3,-48],[0,-46],[-3,-48]],grad(-5,0,5,0,ore,gold,'#6d492c',ore,ink));
+   box(-3,-58,6,6,petrol);pin(0,-55);g.restore()
+  }
+  if(on){
+   disc(39,radial(6,-5,43,'#001c29','#004941','#007656','#38ffb3','#dafff1'));
+   g.save();g.globalCompositeOperation='lighter';
+   for(let i=0;i<145;i++){
+    const a=i*2.39,r=7+30*hash(i,461);
+    const x=r*cos(a),y=r*sin(a);
+    box(x,y,i%7?.9:1.6,1.6,i%4?'#2fedb67a':'#abffe7')
+   }
+   loop(35,'#ecffff',2.4);loop(32,'#78f7ce',1);
+   glow(g,0,0,87,100,'#00df95',.34);
+   glow(g,0,0,25,25,'#50ffca',.89);
+   g.restore()
+  }else{
+   disc(39,radial(0,0,41,'#7d301b','#30212a','#12161c'));
+   for(let j=0;j<12;j++){
+    g.save();g.rotate(j*TAU/12);
+    const stop=grad(-16,-31,6,-16,'#422b2c','#252a2d','#12121c');
+    poly([[0,-38],[18.8,-33],[4,-11],[0,-9],[-5,-11]],stop);
+    poly([[-5,-11],[0,-38]],'#976139',1.1);
+    poly([[0,-37],[2,-29]],'#f45130',1.6);g.restore();
+   }
+   loop(36,neon,1.5);disc(17,ink);loop(15,bronze,2);loop(12,'#cc3420',2);
+   glow(g,0,0,32,32,'#ff330e',.6)
+  }
+  loop(38,rim,on?2:1.4);
+  // District power seal and corrugated brass crest.
+  for(let k=-3;k<=3;k++){
+   const h=15-abs(k)*2;
+   box(k*5-2.5,-54-h,5,h,ink);box(k*5-2,-53-h,3.5,h,ore);box(k*5-2,-53-h,1.3,h,gold)
+  }
+  box(-16,-64,32,14,ink);box(-15,-63,30,12,bronze);box(-14,-62,28,10,'#2a2421');
+  for(let k=-1;k<=1;k++){
+   const x=k*7;
+   poly([[x+1,-60],[x-2,-56],[x+3,-56]],'#edc184',1.4);box(x+.15,-60,1.45,7,'#edc184')
+  }
+  crown(-39,-45,1);crown(36,-48,-1);
+  g.restore();
+  // Fluted piers and caged sodium lamps cast independent orange pools.
+  for(const s of [-1,1]){
+   g.save();g.translate(8+57*s,1+s*6);
+   const {block}=mesh(g,[0,0]);
+   const face=(g,w,h)=>box(0,0,w,h,grad(0,0,w,0,'#2a1f1e','#675240','#402b23','#241b1a'));
+   const stone=clad(6,'#26212428','#171215b0');
+   block(-14,-8,0,24,18,13,ink,stone,ore);
+   block(-11,-8,13,18,16,39,ink,face,'#886447');
+   for(let j=-8;j<8;j+=5)block(j,8,13,2,2,37,ink,ore,light);
+   for(const h of [7,13,45,51]){
+    block(-14,-10,h,24,20,4,ink,'#533e2d','#c78445');
+    block(-13,-9,h+3,22,18,1,ink,ore,'#936a43')
+   }
+   crown(-8*s,-38,s);
+   box(-6,-71,12,20,ink);box(-5,-70,10,17,'#9b4921');
+   box(-4,-68,8,13,'#ff9b32');box(-3,-67,5,10,'#ffe88e');
+   for(const j of [-4,2])box(j,-69,1.6,17,'#53271d');
+   box(-8,-71,16,3,ink);box(-7,-71,14,1.3,gold);
+   poly([[-7,-71],[0,-78],[7,-71]],ore);box(-1,-80,2,5,gold);
+   g.globalCompositeOperation='lighter';
+   glow(g,0,-60,35,38,'#ff640d',.67);glow(g,0,-61,11,14,'#ffbe4b',.7);
+   glow(g,0,-8,23,29,'#e07a25',.31);g.restore()
+  }
+  g.globalCompositeOperation='lighter';
+  glow(g,12,-60,97,97,spill,on?.49:.20);
+  glow(g,-16,24,122,71,spill,on?.32:.14);
+  glow(g,5,4,106,48,spill,on?.7:.23);
+  glow(g,12,0,50,26,neon,on?.46:.11);
+  for(let k=0;k<156;k++){
+   const d=hash(k,883),x=(hash(k,96)-.44)*(56-28*d);
+   g.globalAlpha=(1-d)*(on?.45:.17);box(x,3+d*84,1+hash(k,27)*14,1.2,k%4?neon:rim)
+  }
+  return sluices[+on]=n
+ }
  drawGate25=function(t){
   if(!effects())return native.apply(this,arguments);
-  const {x,y}=EXIT,[u,v]=pr(x,y),final=q4Final(),down=Q4.spec?.down&&!final,ready=ldReady();
-  const mint='#67ffce',amber='#fa7548',col=ready?mint:amber;
-  const quiet=still();if(quiet)t=0;
-  ctx.save();ctx.translate(u,v);
-  const near=Math.hypot(player.x-x,player.y-y)<73;
-  ctx.fillStyle='#061224aa';ctx.beginPath();ctx.ellipse(0,0,48,27,0,0,TAU);ctx.fill();
-  for(let i=0;i<3;i++)arc(ctx,0,0,45-i*4,26-i*2.3,0,TAU,[brass,dark,col][i],i===1?5:1.7);
-  for(let j=0;j<12;j++)arc(ctx,0,0,41,23,j*TAU/12+t*.37,j*TAU/12+.17+t*.37,ready?'#cdfff7':brass,2);
-  glow(ctx,4,0,102,48,col,ready?.57:.16);
-  ctx.translate(9,-50);
-  if(near)ctx.globalAlpha=.32;
-  const turn=ready?t*.33:0;
-  for(let j=0;j<8;j++){
-   const a=j*TAU/8,b=a+TAU/8-.024;
-   arc(ctx,0,0,40,49,a,b,dark,13);arc(ctx,0,0,40,49,a,b,brass,7);
-   arc(ctx,0,-1,40,49,a,b,'#43312a',5);arc(ctx,0,-1,40,49,a,a+.11,light,2);
-   arc(ctx,0,0,36,45,a+turn,b+turn,col,2);
-  }
-  ctx.fillStyle=ready?'#04403f86':'#180e15ca';ctx.beginPath();ctx.ellipse(0,0,34,42,0,0,TAU);ctx.fill();
+  const {x,y}=EXIT,[u,v]=pr(x,y),final=q4Final(),down=Q4.spec?.down&&!final,ready=!!ldReady();
+  const col=ready?'#67ffce':'#ff9861';
+  if(still())t=0;
+  // Fade a gate in front of an actor, never one behind the actor.
+  const behindGate=o=>{
+   if(!o||o.dead||o.got||depth(o.x,o.y)>depth(x,y))return false;
+   const [a,b]=pr(o.x,o.y,o.z||0);
+   return abs(a-u-10)<104&&b>v-156
+  };
+  const fade=behindGate(player)||behindGate(boss)||enemies.some(behindGate)||summons.some(behindGate)||
+   crystals.some(behindGate)||specimens.some(behindGate)||heals.some(behindGate);
+  ctx.save();ctx.translate(u,v);ctx.imageSmoothingEnabled=true;
+  if(fade)ctx.globalAlpha*=.19;
+  ctx.drawImage(sluice(ready),-140,-177,280,283);
+  ctx.globalCompositeOperation='lighter';
+  glow(ctx,-27,22,124,64,ready?'#07dea3':'#ff6031',ready?.18:.11);
+  ctx.globalCompositeOperation='source-over';
+  ctx.translate(14,-67);ctx.transform(.91,.092,0,1,0,0);
   if(ready){
    ctx.globalCompositeOperation='lighter';
-   glow(ctx,0,0,84,110,'#06fba7',.49);glow(ctx,0,0,33,42,'#68ffdc',.8);
    for(let i=0;i<6;i++){
     const f=(t*.84+i/6)%1;
-    arc(ctx,0,0,9+f*25,11+f*31,turn*8+i,turn*8+i+3.4,'#a0fff1',.85+f);
+    arc(ctx,0,0,9+f*25,11+f*23,t*2.64+i,t*2.64+i+3.4,'#83ffe499',.65+f);
    }
    for(let j=0;j<19;j++){
     const a=j*4.71+t*(.55+hash(j,6)),d=.45+hash(j,33);
-    rectangle(ctx,Math.cos(a)*d*43,Math.sin(a)*d*54,j%3?2:3,3,'#b0fffc');
+    rectangle(ctx,cos(a)*d*40,sin(a)*d*40,j%3?2:3,2,'#b0fffc');
    }
-   pts(ctx,[[0,-18],[8,0],[0,18],[-8,0]],'#fffbd4');
-  }else{
-   for(const m of [-1,1])pts(ctx,[[-24*m,-30],[24*m,30]],'#6b4232',5);
-   rectangle(ctx,-10,-7,20,18,'#d78742');arc(ctx,0,-7,7,10,PI,TAU,'#ffc47a',3);
-   rectangle(ctx,-2,-2,4,8,dark);
-  }
+   pts(ctx,[[0,-15],[6,0],[0,15],[-6,0]],'#fffbd4');
+  }else pts(ctx,[[0,-8],[5,0],[0,8],[-5,0]],'#ffe497');
   ctx.restore();
-  label(x+6,y,125,(final?'CỔNG THOÁT':down?'XUỐNG CỐNG B3':'ẢI '+(Q4.idx+2))+(ready?' · MỞ':' · KHÓA'),col,12)
+  label(x+13,y,161,(final?'CỔNG THOÁT':down?'XUỐNG CỐNG B3':'ẢI '+(Q4.idx+2))+(ready?' · MỞ':' · KHÓA'),col,12)
  };
  // Near and far layers are sampled only outside the actor band. The source
  // covers a narrow part of the viewport and stays entirely on the GPU.

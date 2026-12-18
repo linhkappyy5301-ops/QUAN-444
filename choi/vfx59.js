@@ -449,8 +449,8 @@
    const x=(j*73)%w,r=(j*17)%H;
    line(x,r,x+27,r-2,j%3?p[0]+'50':'#211e22',j%2?1:2);
   }
-  const pic=assets[portraitOf(i,true)],s=93;
-  if(pic?.complete&&pic.naturalWidth)ctx.drawImage(pic,9,-14,s,s);
+  const face=globalThis.Q444Skins?.evolvedFace?.(i),pic=face||assets[portraitOf(i,true)],s=93;
+  if(face||pic?.complete&&pic.naturalWidth)ctx.drawImage(pic,9,-14,s,s);
   path('#15141a',90,0,106,0,86,H,70,H);
   ctx.restore();
   ctx.textAlign='left';ctx.fillStyle=p[0];ctx.font='bold 11px QUI, sans-serif';

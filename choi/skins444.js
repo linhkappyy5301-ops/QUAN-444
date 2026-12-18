@@ -20,6 +20,7 @@ const reduced83=()=>globalThis.Q83?.low()||document.body?.classList.contains('ui
 const clock83=()=>reduced83()?0:(typeof mode!=='undefined'&&mode==='play'?globalThis.Q4J?.state?.clock||0:performance.now()*.001);
 function costume(c,id,im,r,k,evo,w,h,anchor,time){
  const art=id==='ben-cang'?globalThis.Q83Port:id==='trang-non'?globalThis.Q83Moon:null;
+ if(evo&&globalThis.Q444Heads?.paint(c,id,{im,r,k,w,h,anchor,time:time??clock83(),still:!!reduced83()},art))return true;
  if(art)return art.paint(c,{im,r,k,evo,w,h,anchor,time:time??clock83(),still:!!reduced83()});
  c.drawImage(im,...r,-w*anchor,-h,w,h);
 }
@@ -135,13 +136,48 @@ function setDacol(id){
  if(button?.refreshPreview)button.refreshPreview();
  return true;
 }
-const api={dacolNames,dacolFile,setDacol,get currentDacol(){return selectedG},dungNames,get currentDung(){return selectedD},setDung,dungFrame:linFrame,dungInk:linInk,linNames,get currentLinh(){return selectedL},setLinh,linFrame,linInk,actorLinh,names,get current(){return selected},set,frame,ink,actor,ready,warm};
+// Two spring tributes. Selection is a cosmetic preference, never a recruitment receipt.
+const guestNames=[
+ {original:['Áo thầy giáo','Vest xanh đậm, sơ mi tím nhạt → Én Chớp','#ffe570'],
+  'thien-dieu-xuan-ve':['Thiên Điểu Xuân Về','XUÂNVỀ tặng Trí Thiện','#65ffda']},
+ {original:['Áo choàng đen','Đèn đồng và thiêu thân → Đêm Ký Sinh','#d49aff'],
+  'tiet-thanh-minh':['Tiết Thanh Minh','Khang thắp đèn. Người cũ tìm đường về.','#ff70ac']}
+];
+const guestKeys=['q444-skin-thien-v1','q444-skin-khang-v1'];
+const guestChoice=['original','original'];
+const spring=id=>id==='thien-dieu-xuan-ve'||id==='tiet-thanh-minh';
+const hasReel=id=>spring(id)||!!reward(id);
+const currentGuest=i=>(i===3||i===4)&&globalThis.Q75?.unlocked(i)?guestChoice[i-3]:'original';
+function setGuest(i,id){
+ if((i!==3&&i!==4)||!Object.hasOwn(guestNames[i-3],id)||!canWear(id,i))return false;
+ guestChoice[i-3]=id;
+ try{localStorage.setItem(guestKeys[i-3],id)}catch{}
+ document.getElementById?.('dacolSkin72')?.refreshPreview?.();
+ return true;
+}
+const api={thienNames:guestNames[0],khangNames:guestNames[1],currentGuest,setGuest,dacolNames,dacolFile,setDacol,get currentDacol(){return selectedG},dungNames,get currentDung(){return selectedD},setDung,dungFrame:linFrame,dungInk:linInk,linNames,get currentLinh(){return selectedL},setLinh,linFrame,linInk,actorLinh,names,get current(){return selected},set,frame,ink,actor,ready,warm};
 globalThis.Q444Skins=api;
 const previewRequests=new WeakMap();
 api.rewardPreview=(canvas,id,evo=false)=>{
  const data=rule(id);
  if(!canvas||!data)return false;
  const token={};previewRequests.set(canvas,token);
+ if(spring(id)){
+  const i=data.hero,w=canvas.width,h=canvas.height,fly=evo&&i===3;
+  const pen=canvas.getContext('2d'),height=Math.min(h*.82,w*(fly?.4:i===4?.62:.81));
+  const start=performance.now();
+  function drawGuest(){
+   if(previewRequests.get(canvas)!==token)return;
+   const live=globalThis.Q444Spring?.ready(i);
+   pen.clearRect(0,0,w,h);
+   pen.save();pen.translate(w*.5,fly?h*.51+height*.67:Math.min(h*.93,(h+height)*.5));
+   try{
+    globalThis.Q72Art?.rig(pen,{i,evo,height,skin:live?id:'original',time:.36,move:'idle',face:1});
+   }finally{pen.restore()}
+   if(!live&&canvas.isConnected&&performance.now()-start<8000)setTimeout(drawGuest,150);
+  }
+  drawGuest();return true;
+ }
  const human=data.hero===0,ghost=data.hero===5;
  const im=ghost?globalThis.QGhost?.skinSet(id)?.[evo?'evolve':'idle']:human?form(id,evo):linForm(id,evo);
  if(!im)return false;
@@ -177,10 +213,6 @@ sheet.innerHTML='<header><div><small id="skinStation75"></small><h2 id="skinHead
 document.body.append(sheet);
 const $s=id=>sheet.querySelector('#'+id);
 const cvs=[$s('skinHuman444'),$s('skinQuai444')];
-const guestNames=[
- {original:['Áo thầy giáo','Vest xanh đậm, sơ mi tím nhạt → Én Chớp','#ffe570']},
- {original:['Áo choàng đen','Đèn đồng và thiêu thân → Đêm Ký Sinh','#d49aff']}
-];
 const keys=['duy','dung','linh','thien','khang','dacol'];
 const areas=['ban71/z0a.webp','ban71/z2a.webp','film69/b3.webp','ghost/thuthiem.webp'];
 const fallback=[
@@ -196,7 +228,7 @@ const remembered=new Map();
 let who='duy',preview=selected,move='idle',raf=0,started=0,last=-100;
 const index=()=>keys.indexOf(who);
 const choices=()=>[names,dungNames,linNames,...guestNames,dacolNames][index()];
-const equipped=()=>[selected,selectedD,selectedL,'original','original',selectedG][index()];
+const equipped=()=>[selected,selectedD,selectedL,currentGuest(3),currentGuest(4),selectedG][index()];
 function stations(){
  const nav=sheet.querySelector('.stations75');
  nav.innerHTML=locations().map((zone,j)=>{
@@ -250,7 +282,7 @@ function show(i){
  if(list.children.length===1){
   const info=document.createElement('small');info.textContent=choices().original[1];list.firstElementChild.append(info);
  }
- list.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{preview=b.dataset.skin;move=reward(preview)?'skill':move==='skill'?'idle':move;started=performance.now();update()});
+ list.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{preview=b.dataset.skin;move=hasReel(preview)?'skill':move==='skill'?'idle':move;started=performance.now();update()});
  update();
 }
 const base={
@@ -262,7 +294,7 @@ function update(){
  sheet.querySelectorAll('button[data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===who)));
  sheet.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===preview)));
  sheet.querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===move)));
- const prize=reward(preview),pending=owed(preview);
+ const prize=hasReel(preview),pending=owed(preview);
  const reel=!!prize&&move==='skill';
  sheet.dataset.ultimate=prize?preview:'';
  sheet.classList.toggle('playing83',reel);
@@ -270,7 +302,7 @@ function update(){
  skill.hidden=!prize;
  $s('reel83').hidden=!reel;
  $s('reel83').setAttribute('aria-label','Xem hiệu ứng '+choices()[preview][0]);
- $s('skinStation75').textContent=prize?'Ultimate  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
+ $s('skinStation75').textContent=prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
  sheet.style.setProperty('--hero',prize?choices()[preview][2]:chars[i].color);
  sheet.classList.toggle('locked75',locked||pending);
  const info=rule(preview),name=$s('skinName444'),detail=$s('skinDetail444'),grade=$s('grade85'),meter=$s('meter85');
@@ -292,16 +324,40 @@ function update(){
  equip.textContent=pending?'CHƯA MỞ':locked?'CHƯA VÀO ĐỘI':equip.disabled?'ĐANG MẶC':'TRANG BỊ';
  if(i===5)globalThis.QGhost?.skinSet?.(preview);else if(i===1||i===2){linForm(preview);linForm(preview,true)}else if(!i)warm(preview);
 }
+// Self-contained previews only. Never invoke combat, queue an ally or spend energy.
+function guestReel(canvas,i,id,t,still){
+ const c=canvas.getContext('2d'),u=still?3.62:t%5.4,stage=Math.floor(u/1.5);
+ const p=Math.min(1,(u-stage*1.5)/1.24),evo=stage>=2,bird=i===3&&evo;
+ const move=p===1?'idle':['skill','ult','evolve','attack'][stage];
+ const x=i===3?226:210,y=214;
+ c.save();
+ try{
+  c.clearRect(0,0,canvas.width,canvas.height);
+  c.scale(canvas.width/520,canvas.height/268);
+  const art=globalThis.Q444Spring;
+  if(i===4&&u>1.78&&u<5.35&&art?.ready(4)){
+   const a=Math.min(1,(u-1.78)*5,(5.35-u)*5);
+   art.prop(c,'rider.turned',376,217,105,1,a,0,t);
+  }
+  c.translate(x,y);
+  globalThis.Q72Art?.rig(c,{i,skin:id,evo,move,time:t,cycle:t*1.88%1,
+   progress:p,face:1,height:bird?106:146});
+ }finally{c.restore()}
+}
 function animate(ms){
  if(!sheet.open)return;
  if(ms-last<1000/30){raf=requestAnimationFrame(animate);return}
  last=ms;
- const still=!!globalThis.Q4J?.state?.reduce||document.body.classList.contains('ui57-still')||!!reward(preview)&&!!reduced83();
+ const still=!!globalThis.Q4J?.state?.reduce||document.body.classList.contains('ui57-still')||hasReel(preview)&&!!reduced83();
  const elapsed=still?(move==='attack'?.26:move==='jump'?.5:0):Math.max(0,ms-started)*.001;
  const t=move==='run'?elapsed:Math.floor(elapsed*24)/24,cycle=t*1.88%1,phase=(cycle*2+.5)%1;
  const ranged=who!=='duy',hero=index(),step=Math.floor(t)%3;
  const p=clamp((t%1)/.62,0,1);
  const run=move==='run',attack=move==='attack',jump=move==='jump';
+ if(spring(preview)&&move==='skill'){
+  guestReel($s('reel83'),hero,preview,t,still);
+  raf=requestAnimationFrame(animate);return;
+ }
  if(reward(preview)&&globalThis.Q83){
   if(move==='skill')globalThis.Q83.reel($s('reel83'),hero,preview,t,still);
   else for(let j=0;j<2;j++)globalThis.Q83.scene(cvs[j],hero,preview,!!j,move,t,still);
@@ -318,9 +374,9 @@ function animate(ms){
   if(hero===3||hero===4){
    const bird=hero===3&&evo;
    // Flight uses a raised pivot above the soles, as in the street.
-   g.translate(bird?143:hero===4?125:121,bird?205:y);
+   g.translate(spring(preview)?130:bird?143:hero===4?125:121,bird?205:y);
    const drawn=globalThis.Q72Art?.rig(g,{i:hero,evo,time:t,cycle,move:action,face:1,
-    progress:jump?t%1:p,height:bird?98:hero===4?158:178});
+    skin:preview,progress:jump?t%1:p,height:spring(preview)?(bird?92:155):bird?98:hero===4?158:178});
    if(!drawn){
     g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';
     g.fillText('Đang tải…',0,-100);
@@ -389,6 +445,11 @@ function animate(ms){
  }
  raf=requestAnimationFrame(animate);
 }
+const faces94=new Map();
+api.evolvedFace=i=>{
+ if(i===3||i===4)return currentGuest(i)==='original'?null:globalThis.Q444Spring?.portrait(i,true,true);
+ return faces94.get([selected,selectedD,selectedL][i]);
+};
 // Supply portraits via CSS so the native HUD can keep swapping its face IDs.
 function refresh(){
  for(const [id,hero,data,original] of [[selected,'duy',DATA,'assets/human-idle.png'],[selectedD,'dung',DUNG,'assets/motion/dung-idle.webp'],[selectedL,'linh',LIN,'assets/motion/linh-idle.webp']]){
@@ -409,17 +470,20 @@ function refresh(){
    }else pen.drawImage(im,...r,0,0,r[2],r[3]);
    const url=cut.toDataURL('image/png');
    document.querySelectorAll(selector).forEach(el=>{if(el.src!==url)el.src=url});
-   if(i||reward(id))for(const row of ['human','elf']){
+   for(const row of i||reward(id)?['human','elf']:['elf']){
     const evo=row==='elf',cell=i?data[id][row][0]:DATA[source(id,evo)][evo?'quai':'human'][0];
     const [x,y,w,h]=cell,size=reward(id)?h*(i?.67:evo?.81:.6):Math.min(w,h*.64);
     cut.width=cut.height=108;
     const atlas=i?linForm(id,evo):form(id,evo);
     if(!ready(atlas)){atlas.addEventListener('load',apply,{once:true});continue}
-    if(reward(id)){
+    if(!i&&evo&&globalThis.Q444Heads){
+     globalThis.Q444Heads.portrait(pen,id,atlas,[x,y,w,h],id==='ben-cang'?globalThis.Q83Port:null);
+    }else if(reward(id)){
      const k=108/size;
      pen.save();pen.scale(k,k);pen.translate(size/2+(i||!evo?0:-h*.07),h+h*(i?.07:evo?.024:.12));
      costume(pen,id,atlas,[x,y,w,h],0,evo,w,h,.5,.32);pen.restore();
     }else pen.drawImage(atlas,x+(w-size)*.5,y,size,size,0,0,108,108);
+    if(evo)faces94.set(id,cut);
     style.setProperty('--face-'+hero+(row==='elf'?'-evo':''),'url("'+cut.toDataURL('image/png')+'")');
    }
   };
@@ -429,7 +493,8 @@ function refresh(){
 // Preferences are restored only after the profile, island and rewards have loaded.
 // Ignore stale preferences for deleted, unearned or unavailable outfits.
 document.addEventListener('DOMContentLoaded',()=>{
- for(const [key,wear] of [[KEY,set],[dungKey,setDung],[linKey,setLinh],[dacolKey,setDacol]]){
+ for(const [key,wear] of [[KEY,set],[dungKey,setDung],[linKey,setLinh],[dacolKey,setDacol],
+  [guestKeys[0],id=>setGuest(3,id)],[guestKeys[1],id=>setGuest(4,id)]]){
   try{
    const id=localStorage.getItem(key);
    if(id&&id!=='original'&&!wear(id))localStorage.setItem(key,'original');
@@ -447,7 +512,7 @@ api.open=(target)=>{
  delete sheet.querySelector('.skinWho444').dataset.station;
  const outfit=rule(target);
  stations();show(outfit?.hero??hero);
- if(outfit){preview=target;if(reward(target))move='skill';update()}
+ if(outfit){preview=target;if(hasReel(target))move='skill';update()}
  $s('teamFrom75').hidden=!(typeof mode!=='undefined'&&mode==='hq'&&globalThis.Q75?.openTeam);
  sheet.showModal();sheet.querySelector('.stations75 [aria-pressed=true]').focus({preventScroll:true});
  started=performance.now();raf=requestAnimationFrame(animate);
@@ -457,12 +522,17 @@ $s('teamFrom75').onclick=()=>{sheet.close();globalThis.Q75?.openTeam?.()};
 $s('skinExit444').onclick=()=>sheet.close();
 $s('skinApply444').onclick=()=>{
  if(!unlocked(index())||owed(preview)||preview===equipped())return;
- if(who==='dacol')setDacol(preview);
+ if(index()===3||index()===4)setGuest(index(),preview);
+ else if(who==='dacol')setDacol(preview);
  else if(who==='linh')setLinh(preview);
  else if(who==='dung')setDung(preview);
  else if(who==='duy')set(preview);
  update();refresh();
- if(who==='dacol')sheet.querySelector('.role75 img').src=portraitURL72(5);
+ if(who==='dacol'||who==='thien'||who==='khang'){
+  sheet.querySelector('.role75 img').src=portraitURL72(index());
+  const pic=document.querySelector('#pick'+index()+' img');
+  if(pic)pic.src=portraitURL72(index());
+ }
 };
 sheet.addEventListener('close',()=>{cancelAnimationFrame(raf);clearKeys()});
 document.addEventListener('keydown',e=>{

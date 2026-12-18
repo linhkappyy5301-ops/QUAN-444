@@ -539,8 +539,43 @@ const u4_oldDraw=draw;
 draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let n=u4NavTarget();if(!n||!n.t){u4$('u4edge')?.classList.remove('on');return}
  if(Date.now()-U4.navAt>500){U4.navAt=Date.now();U4.navPath=u4FindPath(player,n.t)||[]}
  let pts=U4.path&&U4.path.length?U4.path:U4.navPath,prev={x:player.x,y:player.y},left=6,acc=0;ctx.save();
- for(let w of pts){let d=dist(prev,w);for(let s=30-acc;s<d&&left>0;s+=46){let x=prev.x+(w.x-prev.x)*s/d,y=prev.y+(w.y-prev.y)*s/d,q=pr(x,y,2),a=.75-(6-left)*.1+Math.sin(t*6-left)*.15;ctx.globalAlpha=Math.max(.15,a);ctx.fillStyle='#b6f27a';ctx.beginPath();ctx.ellipse(q[0],q[1],4,2.2,0,0,7);ctx.fill();left--}acc=(acc+d)%46;prev=w;if(left<=0)break}
- let q=pr(n.t.x,n.t.y),r=12+Math.sin(t*5)*3;ctx.globalAlpha=.85;ctx.strokeStyle='#b6f27a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],r+8,(r+8)*.5,0,0,7);ctx.stroke();for(let j=0;j<6;j++){ctx.globalAlpha=.07*(6-j);ctx.fillStyle='#b6f27a';ctx.fillRect(q[0]-3,q[1]-15*(j+1),6,15)}ctx.restore();
+ // The target follows the same navigation path when it is under a roof.
+ // Keep the core of the light narrow so the pickup remains visible.
+ const well=globalThis.Q90Block?.glow;
+ for(const w of pts){
+  const d=dist(prev,w);
+  for(let s=30-acc;s<d&&left>0;s+=46){
+   const x=prev.x+(w.x-prev.x)*s/d,y=prev.y+(w.y-prev.y)*s/d,[u,v]=pr(x,y,2);
+   const a=.75-(6-left)*.1+Math.sin(t*6-left)*.15;
+   ctx.globalAlpha=Math.max(.15,a);
+   well?.(ctx,u,v,16,10,'#a6ff78',.65);
+   ctx.fillStyle='#e5ff9e';ctx.beginPath();
+   ctx.moveTo(u-4,v);ctx.lineTo(u,v-2.6);ctx.lineTo(u+4,v);ctx.lineTo(u,v+2.6);ctx.fill();
+   left--
+  }
+  acc=(acc+d)%46;prev=w;if(left<=0)break
+ }
+ const [u,v]=pr(n.t.x,n.t.y),r=20+Math.sin(t*5)*3;
+ if(u>-62&&u<VW+62&&v>-40&&v<VH+100){
+  ctx.translate(u,v);ctx.globalAlpha=1;
+  ctx.globalCompositeOperation='lighter';
+  well?.(ctx,0,0,52,25,'#adff69',.27);
+  well?.(ctx,0,-6,22,17,'#cfff77',.32);
+  well?.(ctx,0,-29,8,65,'#bcff76',.33);
+  ctx.globalCompositeOperation='source-over';
+  ctx.lineWidth=2;ctx.strokeStyle='#c0ff89';
+  for(let j=0;j<4;j++){
+   const a=j*Math.PI/2;
+   ctx.beginPath();ctx.ellipse(0,0,r,r*.51,0,a+.14,a+1.42);ctx.stroke();
+   const x=r*Math.cos(a),y=r*.51*Math.sin(a);
+   ctx.fillStyle='#ffffbc';ctx.fillRect(x-1.5,y-1.5,3,3)
+  }
+  for(let j=0;j<6;j++){
+   ctx.globalAlpha=.072*(6-j);ctx.fillStyle='#c2fa88';
+   ctx.fillRect(-1.1,-15*(j+1),2.2,15)
+  }
+ }
+ ctx.restore();
  // edge arrow (DOM) when the target is off-screen
  let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=U4V.edge||(U4V.edge=L.getBoundingClientRect()),k=U4V.displayScale,m=34*k,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
  e.classList.toggle('on',!inside);if(!inside){let c=u4W2S(player.x,player.y),ang=Math.atan2(s[1]-c[1],s[0]-c[0]),x=Math.max(R.left+m,Math.min(R.right-m,s[0])),y=Math.max(R.top+m+40*k,Math.min(R.bottom-m,s[1]));if(U4V.port){y=clamp(y,R.top+(U4V.top+166)*k,R.bottom-(U4V.bottom+251)*k)}
@@ -556,13 +591,13 @@ document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||''
 function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse||(typeof innerWidth==="number"&&(innerWidth<=700||(innerWidth<=880&&innerHeight<=440)));b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
 // v3 · TOÀN MÀN HÌNH: trên máy cảm ứng, khung vẽ đổi kích thước logic theo đúng tỉ lệ màn máy (dọc hay ngang đều phủ kín),
 // không cắt hình, không viền đen. 7.3 · Ngắm rộng theo cùng tỉ lệ để thấy đòn từ xa. Điều khiển nằm đè lên map (ui444.css, phần v3).
-function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120,h=630,ay=.55,port=false,k=1,sw;
+function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120,h=630,ay=.591,port=false,k=1,sw;
  if(U4.touch&&typeof innerWidth==='number'){
   // Camera dimensions are layout pixels, independent of any visual viewport correction.
   const vp=u4$('viewport'),sh=vp?.clientHeight||innerHeight||1;
   sw=vp?.clientWidth||innerWidth||1;
   k=Math.max(.86,Math.min(1.25,Math.min(sw,sh)/400));
-  if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.44}
+  if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.456}
   else{h=Math.round(Math.max(400,Math.min(560,sh/.88)));w=Math.round(h*sw/sh);if(w<880){w=880;h=Math.round(w*sh/sw)}
    // Expand world space, not the hit targets. Limit the extra backing pixels on tablets.
    const factor=Math.max(1,Math.min(1.14,Math.sqrt(720000/(w*h))));

@@ -164,8 +164,11 @@
   const glow=ctx.createRadialGradient(0,0,5,0,0,62);
   glow.addColorStop(0,'#fff5caa6');glow.addColorStop(1,'#ffa93a36');
   disk(0,0,60,glow,'#ffdc86',2);
+  const falloff=ctx.createRadialGradient(0,0,34,0,0,90);
+  falloff.addColorStop(0,'#fff9be89');falloff.addColorStop(.65,'#ffce6048');falloff.addColorStop(1,'#ffad3100');
+  disk(0,0,90,falloff);
   ctx.save();ctx.rotate(.12*t);
-  ctx.setLineDash([6,8]);disk(0,0,52,null,'#fff3bc',4);ctx.setLineDash([]);
+  ctx.setLineDash([5,6]);disk(0,0,54,null,'#fff3bc',2.7);ctx.setLineDash([]);
   // Film reel punched through the centre of the projected light.
   disk(0,0,26,'#552e1373','#fff1b5',2);
   for(let i=0;i<5;i++){disk(0,-15,6,'#ffe49c');ctx.rotate(TAU/5)}
@@ -173,9 +176,13 @@
  }
  function lion(p,still){
   const ready=!p.cool,gold=ready?'#ffdb77':'#b77a50',jade=ready?'#9fff86':'#617e67';
-  disk(0,4,60,'#170f1a','#522629',3);disk(0,0,59,ready?'#b82424':'#5e2328',gold,3);
-  disk(0,0,46,ready?'#e64131':'#78332b','#762021',3);
-  for(let i=0;i<16;i++){disk(0,-52,2.6,gold);ctx.rotate(TAU/16)}
+  G.Q80Streets?.inlay?.(ready?'#ff7742':'#943f34','coil',60,60);
+  const leather=ctx.createRadialGradient(-9,-13,6,0,0,46);
+  leather.addColorStop(0,ready?'#da442b':'#773831');
+  leather.addColorStop(.7,ready?'#ab271a':'#672625');
+  leather.addColorStop(1,'#4b1c1b');
+  disk(0,0,46,leather,gold,1.5);
+  for(let i=0;i<16;i++){disk(0,-42,1.6,gold);ctx.rotate(TAU/16)}
   // Two curved brows, pearl and scalloped beard of a dance lion.
   disk(0,-25,6,jade,'#59221a',2);
   for(let i=0;i<2;i++){
@@ -196,11 +203,7 @@
  }
  function ice(r,t){
   const on=r.phase==='active',warn=r.phase==='warn',c=on?'#e5ffff':warn?'#ffda83':'#95eadc';
-  disk(0,0,60,'#122933d9','#496875',4);disk(0,0,53,on?'#51c9d1':'#132631',c,2);
-  for(let x=-42;x<=42;x+=12){
-   const h=Math.sqrt(47*47-x*x);
-   path([[x,-h],[x,h]],on?'#b7fff6':'#426774',5);
-  }
+  G.Q80Streets?.inlay?.(c,'grate',60,60);
   disk(0,0,30,'#153945',c);
   for(let i=0;i<6;i++){
    path([[0,0],[0,-24]],c,3);path([[-6,-15],[0,-9],[6,-15]],c,3);
@@ -221,7 +224,17 @@
  function court(p,t){
   const c=p.cool?'#af784f':'#ff9839';
   path([[-60,-36],[-50,-60],[50,-60],[60,-36],[60,36],[50,60],[-50,60],[-60,36]],c,3,'#101f39');
-  ctx.fillStyle=p.cool?'#324b65':'#2260a4';ctx.fillRect(-50,-46,100,92);
+  const enamel=ctx.createLinearGradient(-42,-41,33,44);
+  enamel.addColorStop(0,p.cool?'#324b65':'#426581');
+  enamel.addColorStop(.4,'#0c1a2b');enamel.addColorStop(1,p.cool?'#192831':'#245576');
+  ctx.fillStyle=enamel;ctx.fillRect(-50,-46,100,92);
+  for(let y=-44;y<=44;y+=7){
+   ctx.fillStyle='#08132095';ctx.fillRect(-50,y,100,2);
+   ctx.fillStyle='#b8d9fa54';ctx.fillRect(-50,y+2,100,1);
+  }
+  for(const side of [-1,1])for(let k=-2;k<=2;k++){
+   disk(19*k,side*52,3,'#684838',c,1);disk(19*k-1,side*52-1,1,'#ffe2a8')
+  }
   for(let i=0;i<3;i++){
    const x=-43+21*i;
    const glow=Math.cos(4*t-i*1.4);

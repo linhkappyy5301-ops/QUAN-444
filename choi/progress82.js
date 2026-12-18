@@ -64,12 +64,15 @@
   ['anh-hung',0,3,3,'kèo','Duy thắng 3 kèo không trúng đòn.'],
   ['linh-hoang',2,3,4,'kèo','Linh dẫn đội thắng 4 kèo hạng D trở lên.'],
   ['bach-kim',5,3,3,'kèo','Dacol tiến hóa và thắng 3 kèo hạng C trở lên.'],
+  // Membership owns the gift. No second unlock, wallet charge or new save field.
+  ['thien-dieu-xuan-ve',3,3,1,'đồng đội','Mở Thiện Tori để nhận quà của XUÂNVỀ.',()=>+hero(3)],
+  ['tiet-thanh-minh',4,3,1,'đồng đội','Mở Lâm Di Khang để nhận trang phục.',()=>+hero(4)],
   ['ben-cang',0,4,4,'mốc','Xong 3 nhiệm vụ cùng tuần và thắng kèo S với Duy.',port],
   ['trang-non',2,4,2,'loại','Sưu tầm 2 loại tiêu bản, có ít nhất 1 loại S+.',moon]
  ];
  const bySkin=new Map(catalog.map(row=>[row[0],row]));
  for(const [id,,,need,,,read] of catalog)if(!read)marks[id]=number(prior?.[id],need);
- const wardrobeKeys=['names','dungNames','linNames',null,null,'dacolNames'];
+ const wardrobeKeys=['names','dungNames','linNames','thienNames','khangNames','dacolNames'];
  function progress(row){
   const [id,,,need,,,read]=row;
   return number(read?read():marks[id],need);
@@ -79,7 +82,7 @@
   const [,who,tier,need,unit,text]=row,[rarity,tone]=tiers[tier];
   const have=progress(row),owned=have>=need;
   const names=G.Q444Skins?.[wardrobeKeys[who]];
-  let goal=text;
+  let goal=owned&&(who===3||who===4)?names?.[id]?.[1]||text:text;
   if(id==='ben-cang'&&!owned){
    if(s.weeks)goal='Còn lại · Duy dẫn đội thắng 1 kèo hạng S.';
    else if(marks.sea)goal='Còn lại · Xong cả 3 nhiệm vụ trong cùng tuần.';

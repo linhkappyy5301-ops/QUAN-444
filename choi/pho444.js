@@ -57,6 +57,7 @@
   return true;
  }
  function rail(){
+  if(G.Q94Ward?.raised())return true;
   const R=Q4.R, i=scene(), y=R.y0, left=R.x0, W=R.x1-left;
   if(!Q4.spec?.dem&&i!==2&&!G.Q81Scenery?.has(Q4.spec?.theme))return false;
   const metal=i===2?'#795157':'#223443',edge=i===2?'#ffbd80':'#799096';

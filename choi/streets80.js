@@ -220,7 +220,117 @@
   return out;
  };
 
- // Painted road signs, never interactive HUD elements. Draw below people.
+ // Raised cast-iron surrounds, sunk into the same floor plane as the
+ // footprint. Share the still art across rooms. Only the fixed colour and
+ // material presets are used as keys. No scene or encounter RNG is used.
+ const plates=new Map(),turn=2*Math.PI;
+ function foundry(tone,finish){
+  const c=document.createElement('canvas');
+  c.width=c.height=340;
+  const g=c.getContext('2d');
+  g.translate(170,170);g.scale(1.7,1.7);
+  const radial=(x,y,r,stops)=>{
+   const m=g.createRadialGradient(x,y,0,x,y,r);
+   for(const [n,col] of stops)m.addColorStop(n,col);
+   return m
+  };
+  const bevel=(a,b,col)=>{
+   const m=g.createLinearGradient(-a,-b,a,b);
+   col.forEach((v,i)=>m.addColorStop(i/(col.length-1),v));return m
+  };
+  function disk(x,y,r,col){
+   g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,turn);g.fill()
+  }
+  function arc(r,x,y,col,w){
+   g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(0,0,r,x,y);g.stroke()
+  }
+  const rim=bevel(32,47,['#ffdfa1','#88603c','#f9bf7b','#775642','#453336','#936941','#2a2333']);
+  const steel=bevel(-42,32,['#80664e','#6b6862','#233337','#3b3b39','#130f1d']);
+  const edge='#0a1018',service=finish==='sign',depth=service?34:22;
+  disk(0,2,82,radial(0,2,82,[[0,edge],[.68,'#03070eeb'],[.76,'#0b0511ae'],[1,'#180d1600']]));
+  disk(0,0,62,rim);disk(0,0,60,edge);disk(0,0,58,steel);
+  disk(0,0,50,edge);disk(0,0,48,radial(-8,-5,58,[[0,tone+'60'],[.8,tone+'27'],[1,edge]]));
+  g.save();g.beginPath();g.arc(0,0,48,0,turn);g.clip();
+  if(finish==='gust'){
+   for(let i=0;i<10;i++){
+    g.rotate(turn/10);g.beginPath();g.moveTo(3,0);g.quadraticCurveTo(8,-37,39,-40);
+    g.lineTo(51,-16);g.quadraticCurveTo(23,-17,8,7);
+    g.fillStyle=steel;g.fill();g.strokeStyle='#0a0e1a';g.lineWidth=1.5;g.stroke();
+   }
+   disk(0,0,10,rim);disk(0,0,7,edge);
+  }else if(finish==='surge'){
+   for(let i=0;i<6;i++){
+    g.rotate(turn/6);arc(32,.05,.79,tone+'7a',1.3);
+    arc(39,.23,.98,'#629596',3);arc(44,.3,.95,'#223d4e',4);
+   }
+   disk(0,0,42,radial(0,1,42,[[0,'#40767cac'],[1,'#083d5a22']]));
+  }else{
+   const hot=finish==='grate';
+   if(hot)disk(0,0,48,radial(3,4,53,[[0,'#fffbca'],[.68,tone],[1,'#210d1f']]));
+   for(let j=-6;j<=6;j++){
+    const x=j*8;
+    g.fillStyle='#060d16';g.fillRect(x-3,-50,6,100);
+    g.fillStyle=steel;g.fillRect(x-2,-50,3.4,100);
+    g.fillStyle=tone+'83';g.fillRect(x-2.6,-50,.9,100);
+   }
+   if(!hot)for(const y of [-33,0,33]){
+    g.fillStyle=edge;g.fillRect(-50,y-2,100,6);g.fillStyle=steel;g.fillRect(-50,y-2,100,4)
+   }
+   if(finish==='coil'){
+    for(const r of [26,34,42])arc(r,0,turn,'#080e1b',4);
+    for(const r of [26,34,42])arc(r,0,turn,tone+'99',1.6)
+   }
+   disk(0,0,depth+4,edge);disk(0,0,depth+2,rim);disk(0,0,depth,'#0b131d');
+   disk(0,0,depth,radial(-4,0,depth+4,[[0,tone+'38'],[1,tone+'06']]));
+  }
+  g.restore();
+  // Recessed locks, brass ribs and radial light slots.
+  const motors=finish==='gust',waste=finish==='drain';
+  const n=motors?10:waste?6:finish==='surge'?8:12;
+  for(let j=0;j<n;j++){
+   const a=j*turn/n,b=a+turn/n;
+   arc(54,a+.01,b-.01,edge,9);
+   arc(54,a+.037,b-.037,waste||motors?steel:rim,6.8);
+   arc(54,a+.061,b-.06,'#211929',3);
+   if(!waste)arc(54,a+.061,b-.06,tone+(service?'92':'72'),1.7);
+   arc(48,a+.045,b-.045,tone+'9c',1.5);
+   const x=Math.cos(a)*54,y=Math.sin(a)*54;
+   disk(x,y,3.7,edge);disk(x,y,2.35,j%3?'#936444':'#e4a870');
+   disk(x-.7,y-.86,1.16,'#ffe3aa');
+   if(!waste&&!(j%3))arc(59,a-.115,a+.115,tone,2)
+  }
+  if(waste||motors)disk(0,0,62,motors?'#13202a61':'#112a26af');
+  // Wear around the stones, broken glints in puddles and offset reflections.
+  let seed=994;
+  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  for(let i=0;i<435;i++){
+   const a=rnd()*turn,d=25+rnd()*50,x=Math.cos(a)*d,y=Math.sin(a)*d;
+   g.fillStyle=i%4?'#07061668':'#efdc9c61';
+   g.fillRect(x,y,1+rnd()*2,.4+rnd()*1.3)
+  }
+  g.globalCompositeOperation='lighter';
+  g.globalAlpha=waste?.35:motors?.56:service?.9:.64;
+  for(let j=0;j<8;j++){
+   const a=j*turn/8,x=Math.cos(a)*53,y=Math.sin(a)*53;
+   disk(x,y,39,radial(x,y,39,[[0,tone+'65'],[.32,tone+'26'],[1,tone+'00']]))
+  }
+  g.save();g.rotate(.255);
+  for(let i=0;i<36;i++){
+   const x=rnd()*86-43,y=Math.sqrt(62*62-x*x)+rnd()*22;
+   g.fillStyle=tone+(i%3?'2e':'60');g.fillRect(x,y,1+rnd()*7,.5+rnd()*.8)
+  }
+  g.restore();return c
+ }
+ function inlay(tone,finish,rx,ry){
+  if(typeof document==='undefined'||!document.createElement)return false;
+  const id=finish+tone;
+  let c=plates.get(id);
+  if(!c){c=foundry(tone,finish);plates.set(id,c)}
+  ctx.save();ctx.imageSmoothingEnabled=true;
+  ctx.scale(rx/60,ry/60);ctx.drawImage(c,-100,-100,200,200);ctx.restore();
+  return true
+ }
+ // Draw below people.
  const glyphs={
   dash:[[[-12,-7],[-5,0],[-12,7]],[[0,-7],[7,0],[0,7]]],
   aid:[[[-10,0],[10,0]],[[0,-9],[0,9]]],
@@ -238,17 +348,20 @@
   ctx.save();
   if(r.armed)Q76Danger.disc(x,y,blast,col,1-r.armed/wind);
   ctx.translate(Math.round(a),Math.round(b));ctx.globalAlpha=r.wait?.42:1;
-  ctx.fillStyle='#111728ce';ctx.strokeStyle=col;ctx.lineWidth=2;
-  ctx.beginPath();ctx.ellipse(0,0,21,14,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  inlay(col,'sign',width*IZOOM,width*ID*IZOOM);
+  ctx.lineJoin='round';
   ctx.beginPath();
   for(const line of glyphs[r.id]){
    ctx.moveTo(...line[0]);
    for(let j=1;j<line.length;j++)ctx.lineTo(...line[j]);
   }
-  ctx.lineWidth=3;ctx.stroke();
+  ctx.lineWidth=6;ctx.strokeStyle='#080f1a';ctx.stroke();
+  ctx.lineWidth=3.5;ctx.strokeStyle=col;ctx.stroke();
+  ctx.lineWidth=1;ctx.strokeStyle='#ffffdbbe';ctx.stroke();
   if(!r.armed){
+   ctx.strokeStyle=col;
    ctx.beginPath();ctx.lineWidth=1.5;
-   if(!r.wait)ctx.setLineDash([6,5]);
+   if(!r.wait)ctx.setLineDash([5,7]);
    ctx.ellipse(0,0,width*IZOOM,width*ID*IZOOM,0,-Math.PI/2,Math.PI*(1.5-2*r.wait/r.cooldown));
    ctx.stroke();
   }
@@ -258,5 +371,5 @@
   }
   return out;
  };
- G.Q80Streets=Object.freeze({current});
+ G.Q80Streets=Object.freeze({current,inlay});
 })();

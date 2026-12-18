@@ -30,6 +30,18 @@
   c.scale(face<0?-s:s,s);c.translate(-px,-py);
  }
  function draw(c,id,x,y,H,face=1,alpha=1,angle=0){
+  const guest=id==='thien.idle'?3:id==='khang.idle'?4:0;
+  if(guest&&G.Q444Skins?.currentGuest?.(guest)!=='original'&&G.Q444Spring?.ready(guest)){
+   c.save();c.translate(x,y);c.rotate(angle);
+   const ok=G.Q444Spring.rig(c,{i:guest,move:'idle',face,alpha,height:H,still:true});
+   c.restore();if(ok)return true;
+  }
+  const i=id==='knife'?3:id==='moth'||id==='rider.turned'||id==='rider.marked'?4:0;
+  const skin=i&&G.Q444Skins?.currentGuest?.(i);
+  if(skin&&skin!=='original'&&G.Q444Spring?.ready(i)){
+   const t=G.Q4J?.state?.reduce?0:G.Q4J?.state?.clock??0;
+   if(G.Q444Spring.prop(c,id==='rider.marked'?'rider.turned':id,x,y,H,face,alpha,angle,t))return true;
+  }
   if(!frames[id]||!ready(id))return false;
   place(c,id,x,y,H,face,alpha,angle);
   c.drawImage(images[id],0,0);c.restore();
@@ -261,6 +273,11 @@
  // World travel still controls heel contacts in every direction.
  function rig(c,opt){
   const {i,evo=false,time:t=0,cycle=0,progress:p=0,move='idle',alpha=1}=opt;
+  // Pass the guest outfit explicitly in the fitting room. Combat and the
+  // island follow the saved choice. Fall back to the original until loaded.
+  const skin=opt.skin??G.Q444Skins?.currentGuest?.(i);
+  if((i===3&&skin==='thien-dieu-xuan-ve'||i===4&&skin==='tiet-thanh-minh')&&
+    G.Q444Spring?.ready(i)&&G.Q444Spring.rig(c,opt))return true;
   const teacher=i===3,fly=teacher&&evo,advancing=move==='walk'||move==='run'||!!opt.moving;
   const face=(opt.face||opt.dx||1)<0?-1:1;
   const stride=advancing?cap(opt.run??1):0;

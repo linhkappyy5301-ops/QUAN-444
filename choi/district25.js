@@ -1,6 +1,6 @@
 'use strict';
 // 2.5D: explicit world-space X/Y/Z meshes, orthographic oblique camera, billboard pixel sprites.
-const IW=1840,IH=1200,IX=.96,IY=.28,IZ=.88,ID=.62,IZOOM=1.04;
+const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,ID=.555,IZOOM=1.04;
 const START={x:425,y:373},EXIT={x:1760,y:1100};
 let ixCam=START.x,iyCam=START.y,buildings=[],joy={x:0,y:0,id:null},hudAt=0;
 const SHOP_POS=[[260,333],[685,333],[1130,333],[1575,333],[235,793],[680,793],[1145,793]];
@@ -9,7 +9,7 @@ const S_POS=[[500,430,'HOA HUYẾT','Máu','Hoa phát nhịp đập bất thư�
 const E_POS=[[635,405],[865,345],[1135,425],[1370,380],[1740,420],[420,615],[890,660],[1325,650],[390,880],[720,850],[1150,885],[1710,855],[910,1090],[1370,1100]];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function depth(x,y){return -IY*x+IX*y}
-function pr(x,y,z=0){let dx=x-ixCam,dy=y-iyCam;return [VW*.5+(IX*dx+IY*dy)*IZOOM,VH*.55+(-IY*dx+IX*dy)*ID*IZOOM-z*IZ*IZOOM]}
+function pr(x,y,z=0){let dx=x-ixCam,dy=y-iyCam;return [VW*.5+(IX*dx+IY*dy)*IZOOM,VH*(VH>VW?.55:.59)+(-IY*dx+IX*dy)*ID*IZOOM-z*IZ*IZOOM]}
 function clearAt(x,y,r=15){return x>r+6&&y>r+6&&x<IW-r-6&&y<IH-r-6&&!buildings.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r)}
 function moveO(o,dx,dy,r=14){if(clearAt(o.x+dx,o.y,r))o.x+=dx;if(clearAt(o.x,o.y+dy,r))o.y+=dy}
 function visible(a,b){let d=dist(a,b),n=Math.ceil(d/25);for(let j=1;j<n;j++)if(!clearAt(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,2))return false;return true}
@@ -868,7 +868,7 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
   if(behind&&d>=leader)leader=d+.01;
   queue.push({d,fn:()=>{
    if(veiled){ctx.save();ctx.globalAlpha*=.28}
-   try{streetCover60(b,t);if(!behind&&!veiled)quay?.frontage(b,t)}
+   try{streetCover60(b,t);if(!behind&&!veiled){quay?.frontage(b,t);globalThis.Q94Ward?.foundation(b)}}
    finally{if(veiled)ctx.restore()}
   }});
  }
@@ -884,12 +884,14 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
  for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));queue.push({d:leader,fn:()=>drawPerson(active,player,t,true)});
  globalThis.Q90Canal?.border(queue,t);
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
+ globalThis.Q94Ward?.near();
  globalThis.Q90Lens?.finish(t);
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
  if(globalThis.Q4Street){globalThis.Q4Street.weather(t);globalThis.Q81Scenery?.weather(t)}
  else {ctx.fillStyle=stage?'#8cc4b732':'#d0c8cc35';for(let i=0;i<75;i++){let x=(i*137.8+t*(18+i%5*3))%VW,y=(i*73.7+t*(95+i%7*6))%VH;ctx.fillRect(x,y,1,4)}}
  if(!globalThis.Q73Quay?.grade()){let v=ctx.createRadialGradient(VW*.5,VH*.55,145,VW*.5,VH*.55,VW*.62);v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');ctx.fillStyle=v;ctx.fillRect(0,0,VW,VH);}
+ globalThis.Q94Ward?.grade();
  if(flash>0){ctx.fillStyle='rgba(199,245,255,'+flash*.65+')';ctx.fillRect(0,0,VW,VH)}
 }
 function drawMinimap(){let w=150,h=96,sx=w/IW,sy=h/IH;mini.fillStyle='#101a20';mini.fillRect(0,0,w,h);for(let b of buildings){mini.fillStyle='#655b51';mini.fillRect(b.x*sx,b.y*sy,b.w*sx,b.d*sy);mini.strokeStyle='#998775';mini.strokeRect(b.x*sx,b.y*sy,b.w*sx,b.d*sy)}function point(o,c,r=2){mini.fillStyle=c;mini.fillRect(o.x*sx-r/2,o.y*sy-r/2,r,r)}for(let e of enemies)if(!e.dead)point(e,'#e96669');for(let c of crystals)if(!c.got)point(c,'#d5e886',3);for(let s of specimens)if(!s.got)point(s,'#8fd3ff',3);for(let l of ldLocations)point(l,'#b8f0da',2);if(boss&&!boss.dead)point(boss,'#ff535f',5);if(ldRival&&ldRival.state==='pending')point(ldRival,'#ffca7a',4);point(EXIT,ldReady()?'#aafb91':'#e79477',4);point(player,'#fff0b4',5)}
