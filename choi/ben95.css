@@ -4,7 +4,7 @@
  font-family:"Q444 Ben Tau";src:url("assets/fonts/Q444BenTau.woff2") format("woff2");
  font-weight:800;font-style:normal;font-display:swap
 }
-:root{
+body{
  --ben95:"Q444 Ben Tau",Hem444Panel,QUI,sans-serif;
  --iron95:var(--grain444),linear-gradient(115deg,#1e3435,#0d1d21 55%,#101b20);
  --copper95:#f9b573;
