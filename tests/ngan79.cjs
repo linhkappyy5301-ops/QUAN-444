@@ -59,7 +59,9 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
     check(mode==='play'&&Q4.plan.length===n,'start '+rank);
     for(let i=0;i<n;i++){
      check(Q4.idx===i&&!ldReady()&&!!boss===(c.boss&&i===n-1),'room '+i);
-     for(let f=0;f<500&&!Q61.canTalk();f++){
+     const task=globalThis.Q80Director?.state?.task;
+     for(let f=0;f<700&&(!Q61.canTalk()||task&&!task.done);f++){
+      if(task&&!task.wait&&!task.done)move(task.target);
       player.inv=5;if(boss)boss.awake=true;update(.04);
       for(const e of enemies)if(!e.dead)hitEnemy(e,99999,false);
       if(boss&&!boss.dead)hitBoss(99999,false);

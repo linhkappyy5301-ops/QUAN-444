@@ -72,7 +72,12 @@
  // The engine owns EN, startup, haste, cooldown, projectile movement, walls,
  // civilian collisions and cleanup. Origins stay inside the player's radius.
  function fire(i,n){
-  if(i===5)return G.QGhost.fire(n,aim());
+  if(i===5){
+   const v=aim(),index=projectiles.length;
+   G.QGhost.fire(n,v);
+   if(v.target?.c80?.wing&&projectiles[index])projectiles[index].aim80=v.target;
+   return;
+  }
   const p=player,v=aim(),bird=i===3,empowered=bird&&cloak>0;
   p.face=facing(v.x,v.y);J.focus=v.target||null;J.focusT=v.target?.42:0;
   const a=Math.atan2(v.y,v.x),speed=bird?560:402,fan=!bird&&over>0;
@@ -80,13 +85,13 @@
   const color=bird?(empowered||over>0?volt:steel):violet;
   for(const offset of fan?[0,-.23,.23]:[0]){
    const dx=Math.cos(a+offset),dy=Math.sin(a+offset);
-   projectiles.push({duo:i,type:bird?'knife':'moth',color,enemy:false,evo:over>0,
+   projectiles.push({duo:i,type:bird?'knife':'moth',aim80:v.target?.c80?.wing?v.target:null,color,enemy:false,evo:over>0,
     x:p.x+dx*11,y:p.y+dy*11,z:p.z+34,vx:dx*speed,vy:dy*speed,life:545/speed,
     dmg:n*(fan?.68:1),target:!bird&&!offset?v.target:null});
   }
  }
- function hit(t,n,own=true){
-  if(t===boss)hitBoss(n,own);else hitEnemy(t,n,own);
+ function hit(t,n,own=true,shot){
+  if(t===boss)hitBoss(n,own);else hitEnemy(t,n,own,shot);
  }
  function curse(t){
   if(t.dead)return;
@@ -101,7 +106,7 @@
    (boss&&!boss.dead&&dist(boss,q)<59?boss:null);
   if(!t)return;
   q.life=0;
-  hit(t,q.dmg);
+  hit(t,q.dmg,true,q);
   if(q.duo===5)return G.QGhost.hit(t,q);
   if(q.duo===4){curse(t);return}
   if(!t.dead)t.marked=Math.max(t.marked||0,3);

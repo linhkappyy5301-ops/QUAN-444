@@ -3,7 +3,7 @@
 // 2) LỘ TRÌNH NGƯỜI MỚI: 7 bước tự đánh dấu theo trạng thái thật của game, góc menu chỉ bước kế tiếp.
 // 3) CÁCH CHƠI (menu): bảng Điều khiển · Vòng chơi · Mẹo · Lộ trình. Trong trận vẫn mở bảng phím cũ (keys59).
 // Không đổi save chính. Lưu ở localStorage 'qt444-huongdan-v1' (taikhoan77 đổi mọi khóa qt444-* theo tài khoản).
-// Hướng dẫn tự động nằm ngay trên bản đồ đảo. Các thẻ chỉ mở khi được yêu cầu.
+// Bài tập thực hành mở khi chơi lần đầu. Các thẻ và la bàn chỉ mở khi được yêu cầu.
 (()=>{
 'use strict';
 const G=globalThis,doc=document,KEY='qt444-huongdan-v1';
@@ -69,12 +69,12 @@ if(typeof support==='function'){
  support=function(i){
   const before=typeof supportCD!=='undefined'?supportCD[i]:0;
   const r=sup0.apply(this,arguments);
-  try{if(now()-userAt<600&&!(before>0)&&supportCD[i]>0)mark('sup')}catch(e){}
+  try{if(!G.Q59Tap?.active&&now()-userAt<600&&!(before>0)&&supportCD[i]>0)mark('sup')}catch(e){}
   return r};
 }
 setInterval(()=>{
  try{
-  if(mode==='play'){
+  if(mode==='play'&&!G.Q59Tap?.active){
    if(typeof over!=='undefined'&&over>0)mark('evo');
    if(typeof archive!=='undefined'&&archive.length>0)mark('scan');
   }
@@ -122,7 +122,7 @@ const TIPS=[
  ['Kèo đầu','Nhận kèo trên đảo để kiếm manh mối. Muốn tập đánh mà giữ lượt trên đảo, chọn Đánh nhanh từ menu.'],
  ['Nhận kèo','Chụp ảnh, đào đá, giao cơm hoặc phát tờ rơi đủ 3 lần để mở bộ Tôn Đản. Chạm Mục tiêu trên đảo để xem tiến độ và mặc thử.'],
  ['Đào đá cùng Linh','Ba mảnh đổi được 1 tinh thể. Nâng cấp đầu ở Xưởng Sắt tốn 2 tinh thể và 50 xu. Luyện chiêu đầu tốn 4 tinh thể.'],
- ['Chọn hạng vừa sức','Hạng càng cao quái càng lì, thưởng càng dày. Mới chơi cứ ăn kèo ngang hoặc thấp hơn hạng mình; bảng luôn có ít nhất một kèo như vậy.'],
+ ['Chọn hạng vừa sức','Hạng F tập dọn đường và kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' gần đám quái: tụi nó bị đánh dấu 5 giây, ăn thêm 25% sát thương và khựng một nhịp.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
  ['Khỏi canh hướng',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' là tự nhắm con gần nhất. Lo đứng chỗ an toàn là đủ.'],
@@ -185,18 +185,22 @@ function roadHTML(){
 }
 function tabHTML(){
  if(tab==='keys')return rows(touch()?PHONE:PC)+'<button type="button" id="hd78full" class="ghost78 wide78">Bảng phím đầy đủ</button>';
- if(tab==='loop')return loopHTML(false)+'<p class="small78"><b>Trụ sở:</b> Sổ lệnh nhận kèo · Kho đồ mua trang bị · Xưởng Sắt tăng HP/ATK · Luyện chiêu tăng sát thương · Bàn bài đấu lá · Quan hệ với khách quen · Trang phục.</p>';
+ if(tab==='loop')return '<button type="button" id="hd78cards" class="ghost78 wide78">Xem thẻ Bắt đầu nhanh</button>'+loopHTML(false)+'<p class="small78"><b>Trụ sở:</b> Sổ lệnh nhận kèo · Kho đồ mua trang bị · Xưởng Sắt tăng HP/ATK · Luyện chiêu tăng sát thương · Bàn bài đấu lá · Quan hệ với khách quen · Trang phục.</p>';
  if(tab==='tips')return '<ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
  return roadHTML();
 }
 function paintGuide(){
- guide.innerHTML='<header><span>CÁCH CHƠI · NGƯỜI MỚI</span></header><h2 id="hd78gh">'+TABS.find(t=>t[0]===tab)[1]+'</h2>'+
+ guide.innerHTML='<header><span>CÁCH CHƠI</span><button type="button" id="hd78again" class="go78">Tập chiến đấu</button></header><h2 id="hd78gh">'+TABS.find(t=>t[0]===tab)[1]+'</h2>'+
   '<nav class="tabs78" role="tablist" aria-label="Mục hướng dẫn">'+TABS.map(([id,n])=>'<button type="button" role="tab" id="hd78tab-'+id+'" aria-selected="'+(id===tab)+'">'+n+'</button>').join('')+'</nav>'+
   '<section class="body78" role="tabpanel">'+tabHTML()+'</section>'+
-  '<footer><button type="button" id="hd78again" class="ghost78">Xem lại Bắt đầu nhanh</button><button type="button" id="hd78done" class="go78">Xong</button></footer>';
+  '<footer><button type="button" id="hd78done" class="go78">Xong</button></footer>';
  for(const [id] of TABS)by('hd78tab-'+id).onclick=()=>{tab=id;paintGuide();by('hd78tab-'+id)?.focus({preventScroll:true})};
  by('hd78done').onclick=()=>guide.close();
- by('hd78again').onclick=()=>openQuick();
+ by('hd78again').onclick=()=>{
+  if(!G.Q80Training)return openQuick();
+  guide.close();G.Q80Training.replay();
+ };
+ if(by('hd78cards'))by('hd78cards').onclick=openQuick;
  if(by('hd78full'))by('hd78full').onclick=()=>{guide.close();how0(false)};
  if(by('hd78hide'))by('hd78hide').onclick=()=>{S=read();S.hide=S.hide?0:1;save();paintGuide();paintPill()};
 }
@@ -218,59 +222,26 @@ how=function(fromGame=false){
 // ---------- Góc menu: bước kế tiếp ----------
 const title=by('titleScreen');
 const pill=doc.createElement('button');pill.type='button';pill.id='hd78pill';pill.hidden=true;
-// Describe the visible menu buttons without taking over focus or blocking play.
-const overview=[
- ['start','Chơi ngay','Vào đảo phá án'],
- ['story60','Chọn đội','Chọn đội trưởng'],
- ['life72Open','Đánh nhanh','Giữ lượt trên đảo'],
- ['district60','Vào phố','Ghé quán, gặp dân'],
- ['headquarters','Trụ sở','Luyện chiêu'],
- ['open77','Hẻm lạ','Tìm vật chứng'],
- ['tk77chip','Hồ sơ','Xem nhật lệnh'],
- ['how','Cách chơi','Nút đánh và né'],
- ['prefs57','Cài đặt','Chỉnh âm lượng']
-];
-let cursor=0,since=0,lit=null;
-function unlight(){lit?.classList.remove('tourMenu795');lit=null}
-pill.onclick=()=>{
- if(!lit){openGuide('road');return}
- const b=lit.matches('button')?lit:lit.querySelector('button');
- if(b&&menuFree())b.click();
-};
-function introduce(){
- if(cursor>=overview.length)return false;
- if(!G.Q795Guide?.pending()){if(G.Q795Guide)cursor=overview.length;return false}
- const now=performance.now();
- if(!since)since=now;
- if(now-since>=3850&&!doc.hidden&&!pill.matches(':focus-visible')){
-  since=now;cursor++;
- }
- if(cursor>=overview.length)return false;
- const [id,what,why]=overview[cursor],target=by(id);
- if(!target?.offsetWidth){cursor++;since=0;return introduce()}
- if(lit!==target){
-  unlight();lit=target;lit.classList.add('tourMenu795');
-  shownKey='';
-  pill.innerHTML='<small>'+what+'</small><b>'+why+'</b><span class="bar78" aria-hidden="true"><i style="width:'+Math.round((cursor+1)*100/overview.length)+'%"></i></span>';
-  pill.setAttribute('aria-label',what+' · '+why);
- }
- pill.hidden=false;place();return true;
-}
+// Keep the first action stable while the player chooses how to start.
+const start=by('start');
+pill.onclick=()=>{if(!menuFree())return;if(G.Q80Training?.pending())start.click();else openGuide('road')};
 title?.appendChild(pill);
 function menuFree(){
  return mode==='menu'&&title&&!title.classList.contains('hidden')&&!by('overlay')?.classList.contains('hidden')&&
   !doc.querySelector('dialog[open]')&&by('dialog')?.classList.contains('hidden')!==false;
 }
-function hidePill(){if(!pill.hidden)pill.hidden=true;unlight();since=0}
+function hidePill(){if(!pill.hidden)pill.hidden=true;start?.classList.remove('tourMenu795')}
 function place(){
  const t=title.getBoundingClientRect(),k=t.width/(title.offsetWidth||t.width)||1;
  const nav=by('nav57')?.getBoundingClientRect(),chip=by('open77')?.getBoundingClientRect();
  const portrait=innerHeight>innerWidth;
  pill.style.removeProperty('right');
  if(!portrait&&nav&&nav.width){
-  const left=(nav.right-t.left)/k+12,bottom=(t.bottom-nav.bottom)/k;
-  const room=t.width/k-left-16;
-  pill.style.left=left+'px';pill.style.top='auto';pill.style.bottom=bottom+'px';pill.style.width=Math.max(150,Math.min(250,room))+'px';
+  const left=(nav.right-t.left)/k+12,width=Math.max(150,Math.min(250,t.width/k-left-16));
+  const foot=title.querySelector('.ldTitleFooter')?.getBoundingClientRect();
+  const limit=foot?.height&&t.left+k*(left+width)>foot.left?foot.top-9:nav.bottom;
+  const bottom=(t.bottom-Math.min(limit,nav.bottom))/k;
+  pill.style.left=left+'px';pill.style.top='auto';pill.style.bottom=bottom+'px';pill.style.width=width+'px';
  }else if(chip&&chip.width){
   const left=(chip.right-t.left)/k+8,top=(chip.top-t.top)/k;
   pill.style.left=left+'px';pill.style.bottom='auto';pill.style.top=top+'px';pill.style.width=Math.max(150,Math.min(260,t.width/k-left-(t.right-chip.right>40?25:12)))+'px';
@@ -281,8 +252,14 @@ function paintPill(){
  if(!title)return;
  const st=status();
  if(st.all||S.hide||!menuFree()){hidePill();return}
- if(introduce())return;
- unlight();
+ if(G.Q80Training?.pending()){
+  if(shownKey!=='intro'){
+   shownKey='intro';pill.innerHTML='<small>Tập chiến đấu</small><b>Không mất lượt</b>';
+   pill.setAttribute('aria-label','Tập chiến đấu · Không mất lượt');
+  }
+  start.classList.add('tourMenu795');pill.hidden=false;place();return;
+ }
+ start?.classList.remove('tourMenu795');
  const s=STEPS[st.next],key=st.next+'|'+st.count;
  if(shownKey!==key){
   shownKey=key;

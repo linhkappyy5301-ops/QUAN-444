@@ -7,6 +7,7 @@ async function run(browser,width,height,reduce){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:reduce?'reduce':'no-preference'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);
  const read=()=>p.evaluate(()=>Q72Life.read());
+ const wallet=async amount=>assert.deepEqual(await p.evaluate(()=>[LD.coins,Q72Life.read().cash]),[amount,amount]);
  const tap=s=>p.tap(s);
  const snap=async name=>{if(process.env.Q444_SHOTS)await p.screenshot({path:path.join(process.env.Q444_SHOTS,name+width+'.png')})};
  async function fit(){
@@ -25,13 +26,16 @@ async function run(browser,width,height,reduce){
   if(!i)await snap('help');
   await tap('[data-life="viec-'+i+'"]');await fit();
  }
+ const balances=[120,120,120,144,156]; // Photos, mine, delivery (+24), flyers (+12).
  async function accept(slot){
   const receipt=p.locator('[data-work=finish]');
   await receipt.waitFor();assert.equal((await read()).slot,slot);
+  await wallet(balances[slot]);
   await fit();await snap('work'+slot);
   await receipt.tap();
   await p.waitForSelector('[data-screen=result]');
   assert.equal((await read()).slot,slot+1);
+  await wallet(balances[slot+1]);
   await tap('footer [data-life=home]');
  }
  // Serve files under a single origin so the in-game wardrobe can crop its canvas portraits.
@@ -40,7 +44,8 @@ async function run(browser,width,height,reduce){
   if(u.origin!=='https://game.test'||!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.abort();
   return route.fulfill({path:file});
  });
- await p.goto(url);await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');
+ await p.goto(url);await tap('#start');await tap('#skipTraining80');
+ await wallet(120);
  await p.waitForTimeout(410);
  assert.deepEqual(await p.evaluate(()=>{
   const a=document.querySelector('.mission72').getBoundingClientRect();
@@ -113,17 +118,38 @@ async function run(browser,width,height,reduce){
  await accept(3);
  const s=await read();
  assert.deepEqual(s.bonds,{hero1:1,hero2:1,job0:1,job3:1});
- assert.deepEqual([s.art,s.rep,s.clues,s.cash,s.items.length],[1,1,1,36,4]);
+ assert.deepEqual([s.art,s.rep,s.clues,s.cash,s.items.length],[1,1,1,120+36,4]);
  assert.deepEqual(s.sounds,[0,4,1,3]);
  // Loading the old schema recovers progress from receipts without double-counting gifts.
- await p.evaluate(()=>{const v=Q72Life.read();delete v.favors;delete v.encore;delete v.performed;localStorage.setItem('qt444-life-v1',JSON.stringify(v))});
+ await p.evaluate(()=>{
+  const v=JSON.parse(localStorage.getItem('qt444-life-v1'));
+  delete v.favors;delete v.encore;delete v.performed;
+  localStorage.setItem('qt444-life-v1',JSON.stringify(v));
+ });
  await p.reload();await tap('#start');
  assert.deepEqual(await read(),s);
+ await wallet(156);
  assert.equal(await p.evaluate(()=>LD.crystals),1);
+ const beforeGuest=await p.evaluate(()=>localStorage.getItem('qt444-living-v1'));
  await tap('.studio72');await tap('[data-life=guest]');await p.waitForTimeout(265);await snap('guest');
  await tap('[data-life=record]');await tap('footer [data-life=home]');
  const guest=await read();assert.deepEqual([guest.cash,guest.rep,guest.mix.guest],[s.cash-12,s.rep+2,true]);
+ await wallet(144);
  await tap('.mission72');assert(await p.locator('[data-life=show]').isEnabled());
+ await p.reload();assert.deepEqual(await read(),guest);await wallet(144);
+ // Simulate closing the game between saving the recording and posting its debit.
+ await p.evaluate(profile=>localStorage.setItem('qt444-living-v1',profile),beforeGuest);
+ await p.reload();assert.deepEqual(await read(),guest);await wallet(144);
+ await p.reload();await wallet(144);
+ // A 7.x island purse transfers once, even on repeated reloads.
+ await p.evaluate(()=>{
+  const v=JSON.parse(localStorage.getItem('qt444-life-v1'));
+  delete v.shared80;delete v.post80;v.cash=36;
+  localStorage.setItem('qt444-life-v1',JSON.stringify(v));
+ });
+ await p.reload();await wallet(180);
+ assert.deepEqual((await read()).journal,guest.journal);
+ await p.reload();await wallet(180);
  assert.deepEqual(errors,[]);
  await p.close();console.log('PASS Nhận kèo',width,height);
 }

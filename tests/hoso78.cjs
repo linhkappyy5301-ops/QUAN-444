@@ -24,8 +24,9 @@ async function run(browser,width,height){
    else m.type=id;
    enemies.push(m);
    // Exercise real death handlers, keeping the variants independent of the random stage seed.
-   const roll=Math.random;
-   try{Math.random=()=>odds;hitEnemy(m,die?99999:1,true);if(die)hitEnemy(m,99999,true)}
+   // Use a ranged hit so the real wing-height and melee obstruction checks stay enabled.
+   const roll=Math.random,shot={vx:1,vy:0};
+   try{Math.random=()=>odds;hitEnemy(m,die?99999:1,true,shot);if(die)hitEnemy(m,99999,true,shot)}
    finally{Math.random=roll}
    enemies=enemies.filter(e=>e!==m);
   };
@@ -61,7 +62,7 @@ async function run(browser,width,height){
  await page.click('[data-route="0"]');await page.waitForTimeout(300);
  assert.deepEqual(await page.evaluate(()=>[Q4.idx,Q78Album.pending()]),[1,false]);
  await page.evaluate(()=>showArchive(true));assert.equal(await page.locator('.album788 article').count(),5);
- await page.reload();await page.click('#start');if(await page.locator('.skip794').count())await page.click('.skip794');if(await page.locator('#tour788').count())await page.click('[data-tour=skip]');
+ await page.reload();await page.click('#start');if(await page.locator('#skipTraining80').count())await page.click('#skipTraining80');if(await page.locator('.skip794').count())await page.click('.skip794');if(await page.locator('#tour788').count())await page.click('[data-tour=skip]');
  await page.click('.dock72 [data-life=book]');await page.click('[data-life=tab-album]');await page.waitForTimeout(600);
  await snap('book');
  assert.equal(await page.locator('.samples788 article').count(),4);

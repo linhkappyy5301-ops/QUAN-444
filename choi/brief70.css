@@ -43,3 +43,9 @@
  #dialog.ldModal .goals60 .payout60 {margin-top:6px;padding-top:5px}
  #dialog.ldModal .radio60 {font-size:calc(15px * var(--size))}
 }
+/* Keep the risk, objective and launch button together on compact phones. */
+@media (orientation:portrait) and (max-height:620px) and (max-width:365px) {
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .tasks60 {row-gap:4px!important}
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .payout60 {margin-top:4px;padding-top:4px}
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .terms68 {padding-block:3px;margin-top:4px}
+}

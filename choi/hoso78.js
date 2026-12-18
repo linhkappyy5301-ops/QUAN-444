@@ -17,11 +17,21 @@
    return Object.fromEntries(Object.entries(raw).filter(([id,n])=>types.has(id)&&Number.isSafeInteger(n)&&n>0));
   }catch{return {}}
  }
- let book=read();
+ const book=read(),wideAt=3,markAt=6;
+ let species=Object.keys(book).length;
+ // Quyền lợi suy ra từ số loài, không có giao dịch nhận thưởng để phát lại.
+ const baseRange=()=>ldHas('photo')||ldHas('lens')?130:82;
+ const range=()=>baseRange()+(species>=wideAt?40:0);
+ function status(){
+  const [threshold,next]=species<wideAt?[wideAt,'Quét lọ xanh xa hơn']:
+   species<markAt?[markAt,'Hạ quái đã đánh dấu để lấy mẫu mới']:[types.size,'Đủ bộ tiêu bản'];
+  return {count:species,total:types.size,range:range(),threshold,next};
+ }
+ const odds=(id,marked)=>book[id]?0.08:marked&&species>=markAt?1:0.25;
  const collected=()=>Object.keys(book).reverse().map(id=>({...types.get(id),count:book[id]}));
  const progress=list=>'Tiêu bản · '+list.length+'/'+types.size+' loài';
  const eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&Q4.spec&&!Q4.spec.practice&&
-  !G.Q59Tap?.active&&!G.Q444StreetHub?.active&&!G.Q76Beat?.training;
+  !G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q444StreetHub?.active&&!G.Q76Beat?.training;
  const pending=()=>!!drops.length&&!!eligible();
  let receipt=null,expire=0,revealUntil=0;
  function dismiss(){
@@ -71,10 +81,11 @@
  const hit=hitEnemy;
  hitEnemy=function(e){
   const living=e&&!e.dead&&e.hp>0&&e!==boss&&!e.meteor64&&e.dem==null;
+  const marked=e?.marked>0;
   const r=hit.apply(this,arguments);
   if(!living||!e.dead||!eligible())return r;
   const id=e.hem62||e.sg||(e.infected64?'zombie64':e.qKind||e.type);
-  if(!types.has(id)||Math.random()>=(book[id]?0.08:0.25))return r;
+  if(!types.has(id)||Math.random()>=odds(id,marked))return r;
   // Một lọ cho mỗi loài tại cùng một điểm. Không tạo thêm vật cản.
   if(!drops.some(d=>d.id===id&&dist(d,e)<38)){
    drops.push({id,x:e.x,y:e.y,type:'Dữ liệu'});
@@ -83,25 +94,27 @@
   return r;
  };
  const sweep=()=>Q4.clear&&q4StageClear();
- const range=()=>ldHas('photo')||ldHas('lens')?130:82;
+ // Nới tầm cho lọ xanh riêng. Vật chứng ưu tiên trong đúng tầm của quét gốc.
  const close=d=>dist(player,d)<range()&&visible(player,d);
  const inReach=()=>pending()&&(sweep()||drops.some(close));
  const normal=scan;
  scan=function(){
-  if(!inReach()||specimens.some(d=>!d.got&&close(d))||U4.ctxKind==='talk')return normalScan(arguments);
+  if(!inReach()||specimens.some(d=>!d.got&&dist(player,d)<baseRange()&&visible(player,d))||U4.ctxKind==='talk')return normalScan(arguments);
   if(scanCD>0)return;
   const all=sweep(),take=drops.filter(d=>all||close(d));
   if(!take.length)return;
   const fresh=take.find(d=>!book[d.id]),main=fresh||take[0];
   scanCD=.65;
   for(const d of take){
-   book[d.id]=(book[d.id]||0)+1;
+   book[d.id]=Math.min(Number.MAX_SAFE_INTEGER,(book[d.id]||0)+1);
    drops.splice(drops.indexOf(d),1);
    burst(d.x,d.y,'#9bddff',10);
   }
   ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle');
-  const count=Object.keys(book).length;
+  const previous=species,count=species=Object.keys(book).length;
   let foot='Sổ tay · '+count+'/'+types.size+' loài';
+  if(previous<wideAt&&count>=wideAt)foot='Mở khóa · Quét lọ xanh xa hơn';
+  if(previous<markAt&&count>=markAt)foot='Mở khóa · Đánh dấu để lấy mẫu mới';
   try{localStorage.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
   const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã quét · ×'+book[main.id];
   celebrate(types.get(main.id),tag,foot,take.length,!!fresh);
@@ -115,11 +128,96 @@
    }
   });
  }
- const grid=list=>'<div class="samples788">'+(list.length?list.map(m=>
-  '<article>'+photo(m)+
-  '<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong>×'+m.count+'</strong></article>'
- ).join(''):'<p>Quái bị hạ có thể rơi lọ tiêu bản màu xanh lam. Đến gần và '+(U4.touch?'chạm QUÉT':'bấm E')+' để lưu vào đây. Sau khi dọn ải, bạn có thể quét tất cả lọ còn lại từ xa.</p>')+'</div>';
+ // Hai bản đồ Sài Gòn dùng các đòn gốc của q444-frontier, không dùng biến thể chiến đấu mới.
+ const localNotes={
+  jammer:['Hút năng lượng','Vòng tím ghim vào chỗ bạn đứng.','Lướt ra ngoài hoặc hạ nguồn gây nhiễu.'],
+  pounce:['Vồ giữ chân','Co chân, vệt sáng chĩa vào mục tiêu.','Né ngang. Nếu bị giữ, lướt để thoát.'],
+  sniper:['Bắn tỉa','Vệt ngắm khóa thẳng vào bạn.','Đổi hướng lúc đường ngắm đứng yên.'],
+  tank:['Thủ rồi nện','Đỡ đòn rồi nện trong vòng tròn.','Rời vòng, phản đòn sau cú nện.'],
+  bao:['Bắn bào tử','Vệt ngắm ghim vào chỗ bạn đứng.','Bước ngang qua vệt, núp sau tường.']
+ };
+ function habitat(id){
+  const sg=G.Q4SG.MON[id];
+  if(sg){
+   const ranks=['F','E','D','C','B','A','S'];
+   return 'Hẻm Khói 444, Bãi Xe Vô Chủ · từ '+ranks[Math.max(0,ranks.indexOf(sg.rank)-1)];
+  }
+  if(G.Q62Hem.byId[id]){
+   const near={'ca-phe':'Khu A','trieu-cuong':'Cống B3','hu-tieu':'Chợ đêm','banh-trang':'Chợ đêm','ba-gac':'Bến hàng'};
+   return near[id]?near[id]+' · ải thường':'Trong hẻm · đợt sau ở ải thường';
+  }
+  if(id==='zombie64')return 'Ngoài phố · nơi có cư dân';
+  // Danh sách gợi ý theo bảng địch thường. Đợt theo kịch bản có thể ở nơi khác.
+  const cfg=G.Q80Director?.config;
+  const zones=['Khu A','Cống B3','Chợ đêm','Bến hàng'].filter((name,z)=>
+   Q4_WEIGHT[z].some(([base])=>base===id||Q4_VARIANTS[z][base]?.includes(id)));
+  if(cfg&&id!=='crawler')for(const [rank,rows] of Object.entries(cfg.ranks)){
+   const quest=rows.find(r=>cfg.packs[r.first]?.[1]?.includes(id));
+   if(quest)return zones[0]+' · Kèo '+rank+' “'+quest.name+'”';
+  }
+  if(cfg&&['fly','cot','loc','song'].includes(id))return zones.join(', ')+' · D trở lên';
+  return zones.join(', ');
+ }
+ function profile(id){
+  const m=types.get(id);if(!m)return;
+  const sg=G.Q4SG.MON[id];
+  let info=G.Q80Combat?.profile(id);
+  if(sg||!info){
+   const [label,tell,weak]=localNotes[sg?.aiArchetype||id]||['Theo dõi','Để ý vệt báo trên mặt đất.','Quét ở gần để làm choáng.'];
+   info={label,tell,weak};
+  }
+  return {...m,...info,place:habitat(id),count:book[id]||0,chance:odds(id,false)};
+ }
+ function grid(list){
+  const {count,threshold,next}=status();
+  const hint=count===types.size?'Đã đủ bộ · Quét lọ xanh tầm xa':count>=markAt?'Hạ loài còn thiếu khi có dấu quét để lấy mẫu.':count+'/'+threshold+' loài · '+next;
+  const guide='<button type="button" class="index80" data-file80="all"><span>'+hint+'</span><b>Tra cứu ›</b></button>';
+  return '<div class="samples788">'+guide+(list.length?list.map(m=>
+   '<article>'+photo(m)+'<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong>×'+m.count+'</strong>'+
+   '<button type="button" data-file80="'+m.id+'" aria-label="Xem hồ sơ '+m.name+', '+m.count+' mẫu"></button></article>'
+  ).join(''):'<p>Hạ quái, đến gần lọ xanh rồi '+(U4.touch?'chạm Quét':'bấm E')+'. Dọn xong ải có thể quét mọi lọ từ xa.</p>')+'</div>';
+ }
+ function openFile(id){
+  const ids=[...types.keys()],missing=ids.filter(k=>!book[k]),scans=known();
+  let list=id==='all'&&missing.length?missing:ids;
+  let index=Math.max(0,list.indexOf(id));
+  const sheet=document.createElement('dialog');
+  sheet.id='file80';sheet.setAttribute('aria-label','Hồ sơ dị thể');
+  sheet.innerHTML='<header><b>Hồ sơ dị thể</b><button type="button" data-filter80>Còn thiếu</button><button type="button" data-done80>Đóng</button></header>'+
+   '<section aria-live="polite"></section><footer><button type="button" data-step80="-1">‹ Trước</button><label><output></output><select aria-label="Chọn loài"></select></label><button type="button" data-step80="1">Sau ›</button></footer>';
+  const filter=sheet.querySelector('[data-filter80]'),body=sheet.querySelector('section');
+  const jump=sheet.querySelector('select');
+  function choices(){
+   jump.replaceChildren(...list.map(key=>new Option(types.get(key).name+(book[key]?'  ×'+book[key]:''),key)));
+  }
+  jump.onchange=()=>{index=jump.selectedIndex;paint()};
+  filter.disabled=!missing.length;choices();
+  function paint(){
+   const key=list[index],m=profile(key),live=scans.has(key);
+   jump.selectedIndex=index;
+   const mark=m.count?'Đã thu ×'+m.count:live?'Đã quét · thiếu mẫu':'Chưa thu mẫu';
+   const drop='Lọ xanh · '+(m.chance*100)+'%'+(!m.count&&species>=markAt?', có dấu quét 100%':' khi hạ');
+   filter.setAttribute('aria-pressed',String(list===missing));
+   body.innerHTML='<div class="print80">'+photo(m)+'<small>'+mark+'</small></div>'+
+    '<div class="notes80"><small>'+m.label+'</small><h2>'+m.name+'</h2>'+
+    '<dl><dt>Thường gặp</dt><dd>'+m.place+'</dd><dt>Báo đòn</dt><dd>'+m.tell+'</dd>'+
+    '<dt>Đối phó</dt><dd>'+m.weak+'</dd><dt>Tiêu bản</dt><dd>'+drop+'</dd></dl></div>';
+   sheet.querySelector('output').textContent=(index+1)+' / '+list.length;
+   illustrate(body);
+  }
+  filter.onclick=()=>{
+   const current=list[index];list=list===ids?missing:ids;index=Math.max(0,list.indexOf(current));choices();paint();
+  };
+  for(const b of sheet.querySelectorAll('[data-step80]'))b.onclick=()=>{
+   index=(index+Number(b.dataset.step80)+list.length)%list.length;paint();
+  };
+  sheet.querySelector('[data-done80]').onclick=()=>sheet.close();
+  sheet.addEventListener('close',()=>sheet.remove(),{once:true});
+  // keys59 điều hướng hộp thoại đang mở đầu tiên trong DOM.
+  document.body.prepend(sheet);paint();sheet.showModal();
+ }
  function illustrate(root){
+  for(const button of root.querySelectorAll('[data-file80]'))button.onclick=()=>openFile(button.dataset.file80);
   for(const node of root.querySelectorAll('[data-frame788]')){
    const id=node.dataset.frame788;
    function place(){
@@ -144,5 +242,5 @@
   }
   return out;
  };
- G.Q78Album=Object.freeze({collected,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
+ G.Q78Album=Object.freeze({collected,profile,status,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
 })();

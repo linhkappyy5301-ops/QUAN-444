@@ -13,7 +13,7 @@ async function run(browser,width,height,win){
   }
  }
  await p.goto(url);
- await p.tap('#start');await p.tap('.skip794');await p.tap('[data-tour=skip]');await p.tap('.job72');await p.waitForTimeout(330);
+ await p.tap('#start');await p.tap('#skipTraining80');await p.tap('.job72');await p.waitForTimeout(330);
  assert.equal(await p.locator('#bond790').count(),0);
  await p.tap('[data-life=decision-0]');const bond=p.locator('#bond790');
  assert.match(await bond.textContent(),/Thân tình \+1Cô Tư/);
@@ -59,7 +59,8 @@ async function run(browser,width,height,win){
  },win);
  await p.waitForFunction(w=>Q64Meteor.state.phase===(w?'won':'fled'),win);
  assert.match(await note.textContent(),win?/Đã nhận \+16 xu/:/Sao đã vụt qua/);
- assert.equal(await p.evaluate(()=>LD.coins),coins+(win?16:0));
+ const paid=coins+(win?16:0);
+ assert.deepEqual(await p.evaluate(()=>[LD.coins,Q72Life.read().cash]),[paid,paid]);
  await snap('starEnd');
  await p.evaluate(()=>{
   const random=Math.random;
@@ -90,6 +91,7 @@ async function run(browser,width,height,win){
   ldComplete(win);
  },win);
  assert.equal(await note.count(),0);
+ assert.equal(await p.evaluate(()=>Q72Life.read().cash),await p.evaluate(()=>LD.coins));
  assert.equal(await p.evaluate(()=>ldTrust('bay')),win?3:2);
  const result=p.locator('.trust790');
  if(win)assert.match(await result.textContent(),/3\/10Mở tin mật · Giảm 15%/);

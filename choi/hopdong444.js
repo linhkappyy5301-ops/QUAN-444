@@ -23,6 +23,7 @@ const H={
  // xác suất theo độ lệch (hạng hợp đồng − hạng nhà thám hiểm); hạng ngoài [F, trần] bị bỏ rồi chia lại
  offset:{'-4':.04,'-3':.07,'-2':.13,'-1':.22,'0':.34,'1':.15},
  above:1, // trần: tối đa cao hơn hạng nhà thám hiểm 1 bậc
+ rareS:.23, // S appears sparingly on mixed boards. The explicit S filter is unchanged.
  slots:3,
  // tin báo sự kiện (giống tỉ lệ cũ của district25)
  events:[['rival',.30],['cache',.18],['mutation',.16],['radio',.12],['hazard',.10],['none',.14]],
@@ -32,7 +33,7 @@ const EVT={rival:'Có đội khác tranh công',cache:'Có kho đồ giấu',mut
 const MOD={thuong:null,tinhnhue:{name:'DỊ THỂ TINH NHUỆ',desc:'Quái khỏe hơn 12%, thưởng xu +20%'},nhieutt:{name:'NHIỀU TINH THỂ',desc:'Thêm 1 tinh thể phải thu, thưởng xu +10%'}};
 const pickW=list=>{let s=list.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const [k,w] of list){if((r-=w)<0)return k}return list[list.length-1][0]};
 const capOf=r=>Math.min(6,r+H.above);
-function weights(r){const cap=capOf(r),out=[];for(let k=0;k<=cap;k++){const w=H.offset[String(k-r)]||0;if(w>0)out.push([k,w])}
+function weights(r){const cap=capOf(r),out=[];for(let k=0;k<=cap;k++){const w=H.offset[String(k-r)]||0;if(w>0)out.push([k,k===6?w*H.rareS:w])}
  // người chơi hạng thấp: hạng F luôn có mặt trong bảng xác suất
  if(!out.length)out.push([0,1]);return out}
 function chance(r){const w=weights(r),s=w.reduce((a,b)=>a+b[1],0);const o={};for(const [k,v] of w)o[R[k]]=v/s;return o}
@@ -41,7 +42,7 @@ function rollRanks(r,n=H.slots){const w=weights(r);let ks=[];for(let t=0;t<40;t+
   const distinct=new Set(ks).size>1||w.length<2,safe=ks.some(k=>k<=r);if(distinct&&safe)break}
  return ks.sort((a,b)=>a-b)}
 function scaled(v,sc,min){return Math.max(min,Math.round(v*sc))}
-function make(rank,variant=0,source=null){
+function make(rank,variant=0,source=null,others=[]){
  let ri=typeof rank==='number'?rank:R.indexOf(rank);if(ri<0)ri=5;rank=R[ri];
  let src;
  if(source)src=source;
@@ -56,18 +57,23 @@ function make(rank,variant=0,source=null){
  if(mod==='nhieutt'&&c<6)c+=1;
  const evt=(LD.completed||0)===0?'rival':pickW(H.events);
  let coins=H.coins[ri]+Math.min(20,ldTrust(npc)*3);if(mod==='tinhnhue')coins=Math.round(coins*1.2);if(mod==='nhieutt')coins=Math.round(coins*1.1);
- return {id:rank+'-'+Date.now()+'-'+variant+'-'+Math.floor(Math.random()*1e5),rank,ri,zone,cat,npc,desc,c,s,k,boss:!!boss,title,theme:null,rare:false,
+ const offer={id:rank+'-'+Date.now()+'-'+variant+'-'+Math.floor(Math.random()*1e5),rank,ri,zone,cat,npc,desc,c,s,k,boss:!!boss,title,theme:null,rare:false,
   condition:ldRand(['Mưa bụi','Mất điện cục bộ','Sóng nhiễu','Sương mù nhiễm từ','Mưa về đêm','Đèn chập chờn']),
   recommend:cat==='Tiêu bản'||cat==='Truy vết'?1:cat==='Thu hồi'?2:0,xp:H.xp[ri],coins,optS:s<4?s+1:0,optK:k<11?k+(ri<3?1:2):0,bonus:H.bonus[ri],evt,mod,v:'fs'};
+ W.Q80Director?.assign(offer,others);
+ return offer;
 }
 // Bốc cả bảng: hạng khác nhau, khu khác nhau khi được, không trùng khách/tiêu đề.
 function roll(filter=null){
  const r=ldRank();let ks;
  if(filter){const fi=R.indexOf(filter);ks=[fi,fi,fi]}else ks=rollRanks(r);
  const zones=ldShuffle([0,1,2,3]),offers=[];
- ks.forEach((ri,i)=>{let m=make(ri,i);
-  const bad=(x,t)=>x.zone!==zones[i]||offers.some(o=>o.title===x.title||(t<80&&o.npc===x.npc));
-  for(let t=0;t<240&&bad(m,t);t++)m=make(ri,i);
+ ks.forEach((ri,i)=>{
+  const sources=ri===6?S_CONTRACTS:ri===4&&Math.random()<.3?S_CONTRACTS.filter(v=>!v[8]):A_CONTRACTS;
+  const local=sources.filter(x=>x[2]===zones[i]&&!offers.some(o=>o.title===x[0]));
+  const fresh=local.filter(x=>!offers.some(o=>o.npc===x[3]));
+  const pool=fresh.length?fresh:local.length?local:sources;
+  const m=make(ri,i,W.Q80Director?.source(pool)||ldRand(pool),offers);
   if(offers.some(o=>o.npc===m.npc)){const free=LD_NPCS.filter(n=>n.id!=='mai'&&!offers.some(o=>o.npc===n.id));if(free.length)m.npc=ldRand(free).id}
   offers.push(m)});
  ldOffers=offers;return offers;
@@ -123,7 +129,8 @@ function redraw68(rank,excluded,other,slot){
   !excluded.has(x[0])&&!other.some(o=>o.title===x[0]));
  const fresh=pool.filter(x=>!other.some(o=>o.npc===x[3]));
  const different=fresh.filter(x=>!other.some(o=>o.zone===x[2]));
- return make(rank,slot,ldRand(different.length?different:fresh.length?fresh:pool));
+ const choices=different.length?different:fresh.length?fresh:pool;
+ return make(rank,slot,W.Q80Director?.source(choices)||ldRand(choices),other);
 }
 let intro68=null;
 const declined68=new Set();
@@ -297,20 +304,23 @@ const tips70={
 ldBrief=function(c){
  ldAccepted=false;ldContract=c;
  const n=ldNPC(c.npc),tr=ldTrust(c.npc),line=tr>=3?n.trustLine:n.line,mod=MOD[c.mod];
+ const tag=c.mod==='tinhnhue'?' · Quái +12%':'';
+ const wound=LD.wound68?' · Còn '+(100-LD.wound68)+'% HP':'';
  const hero='<div class="briefHero scene60 rank'+c.rank+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+badge60(c)+
-   '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+'</b><small>'+zone60(c)+'</small></div></div>';
- const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">Dọn sạch rồi ra cổng <b>+'+c.coins+' XU · '+c.xp+' XP</b></div>'+
-   (c.loss68?'<div class="terms68">Thua −'+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+
-   (LD.wound68?'<div class="terms68">Đang bị thương · Còn '+(100-LD.wound68)+'% HP</div>':'')+'</div>';
+   '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+tag+'</b><small>'+zone60(c)+wound+'</small></div></div>';
+ const mission=W.Q80Director?.describe(c);
+ const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn sạch rồi ra cổng')+' <b>+'+c.coins+' XU · '+c.xp+' XP</b></div>'+
+   (c.loss68?'<div class="terms68">Thua −'+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+'</div>';
  const tip=c.dem?'Loa đầu hẻm đang nhại giọng Duy.':tips70[c.evt]?.[c.zone];
- const tag=c.mod==='tinhnhue'?'Quái mạnh hơn 12%':'';
- const report=tip||tag?'<div class="radio60">'+(tip?'<span>'+tip+'</span>':'')+(tag?'<span class="mod70">'+tag+'</span>':'')+'</div>':'';
+ const radio=mission?.hint||tip;
+ const report=radio?'<div class="radio60"><span>'+radio+'</span></div>':'';
  const client='<div class="ldClient sender60">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div>';
  const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục tiêu');
  const lead=files71.get(c);
  const clue=lead?'<p class="clue71">Chú Bảy · “'+lead.line+'”</p>':'';
  const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Lời nhắn & thưởng thêm')+'</summary>'+clue+client+'<p>'+c.desc+'</p>'+
-   '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+
+   (mission?.detail?'<p>'+mission.detail+'</p>':'')+
+   '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+(mission&&tip?'<p>'+tip+'</p>':'')+
    (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+
    '<p>Thưởng thêm · '+bonus+'</p><p>Chiến lợi phẩm · Tinh thể và tiêu bản</p></details>';
  const a=W.Q4J?.assignment?.(c);

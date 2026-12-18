@@ -57,13 +57,13 @@
   // 2. Slightly longer hit-stop: normal contact must hold for at least ~2 frames.
   J.stop=Math.max(J.stop||0,big&&dead?0:dead?.085:heavy?.07:big?.045:.042);
   // 3. Short slide away from the hero (collision-safe, never the boss or a guarding tank).
-  if(!big&&!dead&&!(e.frozen>0)&&!(e.qAI==='tank'&&e.qState==='guard')){
+  if(!big&&!dead&&!e.c80?.hold&&!(e.frozen>0)&&!(e.qAI==='tank'&&e.qState==='guard')){
    const k=(heavy?150:95)*(e.type==='fly'?1.2:1);
    e.h78vx=dx/d*k;e.h78vy=dy/d*k;e.h78t=.11;
   }
   if(calm())return;
   // 4. Sparks along the strike line, from the contact point on the hero's side.
-  const h=heightOf(e),fly=e.type==='fly'?32:0,z=fly+h*(big?.5:.56);
+  const h=heightOf(e),fly=e.c80?.wing?e.z:e.type==='fly'?32:0,z=fly+h*(big?.5:.56);
   const cx=e.x-dx/d*(big?20:8),cy=e.y-dy/d*(big?20:8);
   const c=ink(hero),ux=dx/d,uy=dy/d;
   const st=stars[si];si=(si+1)%MAXS;
@@ -167,7 +167,7 @@
   const sim=J.simDelta76?J.simDelta76(dt):dt;
   for(const e of flashing){
    e.h78f-=dt;
-   if(e.h78t>0&&!e.dead&&sim>0){
+   if(e.h78t>0&&!e.dead&&!e.c80?.hold&&sim>0){
     const k=Math.min(sim,e.h78t);e.h78t-=k;
     const f=e.h78t/.11;moveO(e,e.h78vx*k*f*1.6,e.h78vy*k*f*1.6,14);
    }
@@ -264,3 +264,4 @@
  };
  G.Q78Hit=Object.freeze({get flashing(){return flashing.size},get sparks(){return parts.filter(p=>p.life>0).length},cap:MAXP});
 })();
+

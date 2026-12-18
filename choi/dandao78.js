@@ -3,17 +3,9 @@
  'use strict';
  const doc=document,dlg=doc.getElementById('life72'),G=globalThis;
  if(!dlg||!G.Q72Life)return;
- const storage='qt444-tour-v3',params=new URLSearchParams(location.search);
- let active=null,frame=0,timer=0,toured=false;
+ // Island reference only. The interactive lesson owns first play and progress.
+ let active=null,frame=0;
  const novice=()=>Number(LD?.completed||0)===0;
- const progress=()=>{try{return localStorage.getItem(storage)}catch{return toured?'done':null}};
- function remember(value){
-  toured=value==='done';
-  try{localStorage.setItem(storage,String(value))}catch{}
- }
- const forced=()=>params.has('huongdan')&&!toured;
- const pending=()=>forced()||progress()!=='done';
- G.Q795Guide={pending,resuming:()=>/^\d+$/.test(progress()||'')};
  const compass='<svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 1v5m0 20v5M1 16h5m20 0h5M10 23l4-9 9-5-5 9Z"/><path d="m14 14 4 4"/></svg>';
  const pad=n=>String(n).padStart(2,'0');
  const icon=(d)=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
@@ -27,14 +19,14 @@
     calendar.week===1?'Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô đã chết. Cần <b>2 manh mối</b> để giữ quán, <b>4 manh mối</b> để cứu cả hẻm.':
     'Mở <b>Mục tiêu</b> để biết cần làm gì. Gom <b>4 manh mối</b> trước tối Chủ nhật. Chạm từng mục để đến đúng nơi.','Mục tiêu'],
    ['.shift72','Lịch đảo','Hôm nay còn '+left+' lượt','Mỗi ngày có <b>sáng và tối</b>. Chốt việc, thu âm hoặc vào trận tốn 1 lượt. Xem trước không mất lượt.'],
-   ['.mission72','Nhận kèo','Chọn việc có ích cho bạn','<b>Giao cơm</b> kiếm 24 xu quỹ. <b>Phát tờ rơi</b> tăng tiếng tăm. <b>Chụp quái</b> mở nhạc. <b>Đào đá</b> lấy tinh thể và manh mối.','Nhận kèo'],
+   ['.mission72','Nhận kèo','Chọn việc có ích cho bạn','<b>Giao cơm</b> kiếm 24 xu. <b>Phát tờ rơi</b> tăng tiếng tăm. <b>Chụp quái</b> mở nhạc. <b>Đào đá</b> lấy tinh thể và manh mối.','Nhận kèo'],
    ['.job72','Phụ việc',first?'Tìm sổ nợ cho cô Tư':'Giúp người, nhận tiền công',first?'Tới quán, bạn có thể <b>coi quầy</b> hoặc <b>tìm sổ</b>. Mỗi cách dẫn tới một nhân chứng khác nhau vào buổi tối.':'Mỗi lựa chọn có tiền công hoặc quà riêng. Xem trước phần thưởng và người hẹn tối nay.','Xem việc'],
    ['.local72','Người trong hẻm','Gặp ai vào buổi tối?',
     first?'Sáng nay ở đây có Tín. Nếu bạn giao cơm, tối <b>dì Hạnh</b> sẽ tới. Gặp dì làm chứng để có 1 manh mối.':
     'Gặp người trong hẻm để tăng thân tình. Tối chạm <b>Hẹn</b> và trả lời để thêm 1 manh mối. Làm việc khác sẽ lỡ hẹn.','Gặp cư dân'],
    ['.clues72','Điều tra','Tìm câu trả lời','Chạm <b>Tìm manh mối</b>, mở dòng gợi ý rồi chọn câu sáng lên. Thắng kèo săn cũng cho 1 manh mối.','Tìm manh mối'],
    ['.studio72','Thu âm','Đưa nhân chứng lên đài','Giữ hẹn rồi vào đây bấm <b>Thu</b> với âm chọn sẵn. Giữ bản thu đến Chủ nhật để tuần sau có 1 manh mối.','Thu âm'],
-   ['.mission72','Diễn live','Lên sân khấu để mạnh hơn','Thu một mình +1 tiếng tăm, mời Dacol với 12 xu quỹ +2. Có bản thu và đủ 2, <b>Diễn live</b> giúp kèo tới mạnh hơn 10%.','Xem kèo'],
+   ['.mission72','Diễn live','Lên sân khấu để mạnh hơn','Thu một mình +1 tiếng tăm, mời Dacol với 12 xu +2. Có bản thu và đủ 2, <b>Diễn live</b> giúp kèo tới mạnh hơn 10%.','Xem kèo'],
    ['.crew72','Gặp đội','Làm quen với đồng đội','Ở đây bạn trò chuyện để tăng thân tình. Thắng 3 hợp đồng mở Linh. Muốn đổi người trước trận, chọn <b>Đổi đồ & đội</b>.','Gặp đội'],
    ['.mission72','Săn dị thể','Chọn trận vừa sức','Chạm <b>Săn dị thể</b>, chọn hạng F. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
    ['.dock72 [data-life=book]','Sổ tay','Xem những gì đã giữ lại','<b>Nhật ký</b> lưu việc và lời hẹn. <b>Đồ lụm</b> lưu quà. <b>Thân tình</b> ghi người đã gặp. Quét lọ xanh sau khi hạ quái để thêm <b>Tiêu bản</b>.','Sổ tay'],
@@ -48,16 +40,14 @@
   ];
   return list.map(([selector,tag,title,body,action])=>({target:root.querySelector(selector),tag,title,body,action})).filter(s=>s.target);
  }
- function finish(returnFocus=true,completed=true){
+ function finish(returnFocus=true){
   if(!active)return;
-  const {layer,root,back,automatic}=active;active=null;
-  cancelAnimationFrame(frame);clearTimeout(timer);
-  if(completed)remember('done');
-  root.classList.remove('guiding795');
+  const {layer,root,back}=active;active=null;
+  cancelAnimationFrame(frame);
   layer.remove();for(const el of back)el.inert=false;
-  if(returnFocus&&root.isConnected&&dlg.open)root.querySelector(automatic?'.transmission72':'.help788')?.focus({preventScroll:true});
+  if(returnFocus&&root.isConnected&&dlg.open)root.querySelector('.help788')?.focus({preventScroll:true});
  }
- function start(root,automatic=false){
+ function start(root){
   if(active||!dlg.open||!root.isConnected)return;
   const steps=itinerary(root),layer=doc.createElement('div');
   layer.id='tour788';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');
@@ -65,69 +55,40 @@
   const back=[...root.children].filter(el=>!el.inert);
   for(const el of back)el.inert=true;
   root.appendChild(layer);
-  const saved=automatic&&!forced()?Number(progress()):0;
-  active={layer,root,steps,back,i:0,automatic,paused:!automatic};
+  active={layer,root,steps,back,i:0};
   layer.onclick=e=>{
    if(!active)return;
    const cmd=e.target.closest('button')?.dataset.tour,i=active.i;
    if(cmd==='skip'){finish();return}
-   if(cmd==='pause'){active.paused=!active.paused;arm();return}
-   if(cmd==='back')active.paused=true;
    if(cmd==='back'||cmd==='next'){page(i+(cmd==='next'?1:-1));return}
    if(cmd==='go'){finish(false);steps[i].target.click();return}
    if(e.target.closest('.note788'))return;
    const hit=({target})=>{
     const r=target.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
    };
-   if(automatic&&i<steps.length-1){
-    if(hit(steps[i]))page(i+1);
-    return;
-   }
    if(steps[i].action&&hit(steps[i])){finish(false);steps[i].target.click();return}
    const index=steps.findIndex(hit);
    if(index>=0&&index!==i)page(index);
   };
-  page(Number.isSafeInteger(saved)?saved:0);
+  page(0);
  }
- // A reading clock, independent of game turns. Never submit a choice on a timer.
- function arm(){
-  clearTimeout(timer);
-  if(!active)return;
-  const tour=active,{i,layer,paused,steps}=tour;
-  const btn=layer.querySelector('[data-tour=pause]');
-  btn.textContent=paused?'Tự chạy':'Tạm dừng';
-  const bar=layer.querySelector('.time795');
-  bar.getAnimations?.().forEach(a=>a.cancel());
-  if(paused||doc.hidden){bar.style.transform='scaleX(0)';return}
-  const words=layer.querySelector('#text788').textContent.trim().split(/\s+/).length;
-  const ms=Math.max(5200,Math.min(9000,850+words*235));
-  if(!G.matchMedia?.('(prefers-reduced-motion:reduce)').matches)bar.animate?.([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:ms,fill:'forwards'});
-  timer=setTimeout(()=>{
-   if(active!==tour||doc.hidden||i!==tour.i||!dlg.open||!tour.root.isConnected)return;
-   if(i===steps.length-1)finish();else page(i+1);
-  },ms);
- }
- doc.addEventListener('visibilitychange',arm);
  function page(i){
-  const {steps,layer,root,automatic}=active;
+  const {steps,layer}=active;
   i=Math.min(steps.length-1,Math.max(0,i));active.i=i;
   const s=steps[i],last=i===steps.length-1;
-  if(automatic)remember(i);
-  root.classList.toggle('guiding795',automatic&&!last);
   layer.dataset.step=String(i+1);
-  const route=last||(!automatic&&s.action);
+  const route=last||s.action;
   layer.innerHTML='<div class="aim788" aria-hidden="true"></div><div class="note788">'+
    '<div class="row788"><div>'+compass+'<span>'+pad(i+1)+' / '+pad(steps.length)+'　'+s.tag+'</span></div>'+
    '<button type="button" data-tour="skip">'+(last?'Về đảo':'Bỏ qua')+'</button></div>'+
    '<div class="bar788" aria-hidden="true">'+steps.map((_,j)=>'<i class="'+(j<=i?'filled788':'')+'"></i>').join('')+'</div>'+
    '<div aria-live="polite" aria-atomic="true"><h3 id="topic788"></h3><p id="text788">'+s.body+'</p></div>'+
    '<div class="actions788">'+(i?'<button type="button" data-tour="back" aria-label="Quay lại">'+prev+'</button>':'')+
-   '<button type="button" data-tour="pause"></button>'+
    (route?'<button type="button" data-tour="go" class="'+(last?'primary788':'')+'">'+s.action+'</button>':'')+
    (last?'':'<button type="button" data-tour="next" class="primary788">Tiếp '+next+'</button>')+
-   '</div><div class="time795"></div></div>';
+   '</div></div>';
   layer.querySelector('h3').textContent=s.title;
-  arm();position();reflow();
+  position();reflow();
   layer.querySelector(last?'[data-tour=skip]':'.primary788').focus({preventScroll:true});
  }
  function position(){
@@ -172,7 +133,7 @@
   e.stopImmediatePropagation();
   if(e.key==='Escape'){e.preventDefault();finish()}
   else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-   e.preventDefault();if(e.key==='ArrowLeft')active.paused=true;if(!e.repeat)page(active.i+(e.key==='ArrowRight'?1:-1));
+   e.preventDefault();if(!e.repeat)page(active.i+(e.key==='ArrowRight'?1:-1));
   }else if(e.key==='Tab'){
    const all=[...active.layer.querySelectorAll('button')],n=all.indexOf(doc.activeElement);
    e.preventDefault();all[(n+(e.shiftKey?-1:1)+all.length)%all.length].focus();
@@ -210,7 +171,7 @@
  }
  function attach(){
   const root=dlg.firstElementChild;
-  if(active&&(!dlg.open||active.root!==root))finish(false,false);
+  if(active&&(!dlg.open||active.root!==root))finish(false);
   if(!dlg.open||!root)return;
   if(root.dataset.screen==='mission'&&novice()){
    const title=root.querySelector('.l72head small'),caption=root.querySelector('.l72caption');
@@ -234,7 +195,6 @@
   help.title='Hướng dẫn trên đảo';help.setAttribute('aria-label',help.title);help.onclick=()=>start(root);
   root.querySelector('.shift72').before(help);
   G.Q791Screen?.mount(help);
-  if(pending())start(root,true);
  }
  new MutationObserver(attach).observe(dlg,{childList:true,attributes:true,attributeFilter:['open']});
  // Đánh dấu kèo F nhẹ nhất mà không đổi thứ tự hoặc chọn thay người chơi.

@@ -25,7 +25,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
    });
    assert.deepEqual(bad,[],JSON.stringify(bad)+' at '+name+' '+width);
   }
-  await p.goto(url);await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');await map('first');
+  await p.goto(url);await tap('#start');await tap('#skipTraining80');await map('first');
   await tap('.transmission72');await p.waitForSelector('.road79');
   await tap('[data-work=back]');await tap('.viec79 [data-life=home]');
   await tap('.dock72 [data-life=radio]');await tap('[data-life=seek]');await p.waitForSelector('.heard74');

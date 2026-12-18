@@ -15,7 +15,7 @@ async function check(browser,touch){
   return route.fulfill({path:file});
  });
  await p.goto(url,{waitUntil:'domcontentloaded'});
- await press('#start');await press('.skip794');await press('[data-tour=skip]');
+ await press('#start');await press('#skipTraining80');
  await press('.goals72');await press('[data-life=seek]');await p.waitForSelector('.heard74');
  await press('footer [data-life=home]');
  if(touch){

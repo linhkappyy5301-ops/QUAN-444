@@ -1,0 +1,10 @@
+/* Chỉ một tin nổi, giữ thanh mục tiêu và vùng đánh luôn trống. */
+body:has(#wire790,#print789,[data-step]#training80) #tk77toast,
+body:has(#wire790,#print789) #app #viewport #notice{visibility:hidden}
+body.u4touch:has(#u4quest:not([hidden])) #tk77toast{top:23dvh;max-width:65vw}
+body.u4touch.u4land:has(#u4quest:not([hidden])) #tk77toast{top:24dvh;max-width:42vw}
+body.u4touch #app #viewport #notice{
+ background:linear-gradient(90deg,transparent,#0a1215ed 12% 88%,transparent);
+ white-space:normal;line-height:1.17;text-wrap:balance;
+ padding:4px 14px;max-width:min(91vw,430px);pointer-events:none
+}

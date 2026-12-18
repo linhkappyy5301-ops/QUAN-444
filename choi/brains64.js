@@ -10,7 +10,7 @@
  const shooters=new Set(['tru-dien','hu-tieu','lu-ga','kem-dao','nuoc-sam']);
  const excluded=e=>e.dead||e.infected64||e.meteor64;
  const stopped=e=>e.stun>0||e.frozen>0||e.lwSpawn>0;
- const walking=e=>!e.qWarn&&(e.qAI?e.qState==='idle':e.st==='move'||e.st==='track');
+ const walking=e=>!e.c80?.hold&&!e.qWarn&&(e.qAI?e.qState==='idle':e.st==='move'||e.st==='track');
  const hem=e=>globalThis.Q62Hem?.byId[e.hem62];
  const known=e=>!excluded(e)&&(e.dem!=null||hem(e)||(e.qAI?frontier.has(e.qAI):basic.has(e.type)));
  const ranged=e=>e.qAI?e.qAI==='sniper'||e.qAI==='jammer':
@@ -249,6 +249,7 @@
  }
  const baseRecovery=q4Recovery;
  q4Recovery=function(dt,c){
+  globalThis.Q80Combat?.step(dt);
   baseRecovery.apply(this,arguments);
   if(!(dt>0)||!player||Q4.spec?.practice||globalThis.Q59Tap?.active)return;
   const profile=ranks[LD_RANKS.indexOf(ldContract?.rank)];
@@ -264,7 +265,7 @@
   stage.next-=dt;
   for(const e of enemies){
    e.march68=false;
-   if(!known(e)||stopped(e)){
+   if(!known(e)||stopped(e)||e.c80?.hold){
     if(memory.delete(e))stage.next=0;
     continue;
    }

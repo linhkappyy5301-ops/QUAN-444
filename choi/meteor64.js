@@ -156,7 +156,7 @@
   if(r.room&&r.room!==Q4.spec)leave();
   if(r.phase==='waiting'){
    r.delay-=dt;
-   if(r.delay<=0&&G.Q61?.fighting()&&eligible()&&areaTime>=2&&!Q4.clear&&!G.Q64Infection?.state?.seeded
+   if(r.delay<=0&&G.Q61?.fighting()&&eligible()&&G.Q80Director?.canMeteor()!==false&&areaTime>=2&&!Q4.clear&&!G.Q64Infection?.state?.seeded
      &&!U4.expanded&&!enemies.some(e=>!e.dead&&dist(e,player)<76)){
     if(!begin())r.delay=.65;
    }

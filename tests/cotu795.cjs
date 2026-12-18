@@ -1,4 +1,4 @@
-// First visit runs hands-free. Speed up only the reading clock in this guest profile.
+// The training, film replay and compass tour now wait for a player's input.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
@@ -12,21 +12,29 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  p.on('pageerror',e=>errors.push(e.message));
  const snap=async file=>{if(process.env.Q444_SHOTS)await p.screenshot({path:path.join(process.env.Q444_SHOTS,file+'.png')})};
  await p.clock.install();await p.goto(url,{waitUntil:'domcontentloaded'});await tap('#start');
- await p.waitForSelector('.scene794');await p.waitForTimeout(320);await snap('opening');
- assert.match(await p.locator('.line794 p').textContent(),/ký nợ/);
  const tick=()=>p.clock.fastForward(11000);
- await tick();assert.match(await p.locator('.line794 p').textContent(),/đền bù/);
- await tick();await tick();await p.waitForSelector('#tour788');
+ await tick();await p.waitForSelector('#training80[data-step=move]');
+ await tap('#skipTraining80');await p.waitForSelector('.transmission72.nextTraining80');
+ assert.equal(await p.locator('.scene794,#tour788').count(),0);
+ await tap('.goals72');await tap('[data-life=replay]');
+ await p.waitForSelector('.scene794');await p.waitForTimeout(320);await snap('opening');
+ await tick();assert.match(await p.locator('.line794 p').textContent(),/ký nợ/);
+ await tap('.next794');await tick();assert.match(await p.locator('.line794 p').textContent(),/đền bù/);
+ await tap('.next794');assert.match(await p.locator('.line794 p').textContent(),/4 manh mối/);
+ await tap('.next794');await tap('.help788');await p.waitForSelector('#tour788');
  const step=()=>p.locator('.filled788').count();
  const total=await p.locator('.bar788 i').count();
- assert.equal(await step(),1);assert.equal(await p.locator('.transmission72').isVisible(),false);
- await tick();assert.equal(await step(),2);
- await tap('[data-tour=pause]');await tick();assert.equal(await step(),2);
- await p.reload({waitUntil:'domcontentloaded'});await tap('#start');await p.waitForSelector('#tour788');
- assert.equal(await step(),2);
+ assert.equal(total,16);await tick();assert.equal(await step(),1);
+ assert(await p.locator('.transmission72').evaluate(el=>!!el.closest('[inert]')));
+ await tap('[data-tour=next]');await tick();assert.equal(await step(),2);
+ await p.reload({waitUntil:'domcontentloaded'});await tap('#start');await tap('.skip794');
+ assert.equal(await p.locator('#training80,#tour788').count(),0);
+ await tap('.help788');assert.equal(await step(),1);
  await p.setViewportSize({width:568,height:320});
- for(let i=3;i<=total;i++){await tick();assert.equal(await step(),i)}
- assert(await p.locator('.transmission72').isVisible());await tick();
+ for(let i=2;i<=total;i++){await tap('[data-tour=next]');assert.equal(await step(),i)}
+ await tick();assert.equal(await step(),total);
+ assert.match(await p.locator('[data-tour=go]').innerText(),/Giao cơm/);
+ await tap('[data-tour=skip]');assert(await p.locator('.transmission72').isVisible());
  assert.equal(await p.locator('#tour788').count(),0);assert.equal((await read()).slot,0);
  await p.setViewportSize({width:320,height:568});await tap('.transmission72');await snap('rice');
  assert.match(await p.locator('.talk79').innerText(),/ký sổ/);
@@ -57,12 +65,19 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  const s=await read();assert.deepEqual([s.slot,s.clues,s.journal[1].signed],[2,2,'Dì Hạnh']);
  await tap('.l72primary[data-life=witness]');await p.waitForTimeout(350);
  await tap('[data-life=record]');assert.equal((await read()).mix.witness,'Dì Hạnh');
- // Use a separate guest storage state to take the other path at the counter.
- await p.evaluate(()=>localStorage.removeItem('qt444-life-v1'));await p.reload({waitUntil:'domcontentloaded'});await tap('#start');
+ // Try the other path as a 7.x guest who already saw the old island tour.
+ await p.evaluate(()=>{
+  localStorage.removeItem('qt444-life-v1');localStorage.removeItem('qt444-living-v1');
+  localStorage.setItem('qt444-tour-v3','done');
+ });
+ await p.reload({waitUntil:'domcontentloaded'});
+ assert.deepEqual(await p.evaluate(()=>[!!LD.training80,Q80Training.pending(),LD.coins]),[false,false,120]);
+ await tap('#start');
  await tap('.skip794');await tap('.job72');await p.waitForTimeout(320);await tap('[data-life=decision-1]');
  await tap('.l72primary[data-life=meet]');assert.equal((await read()).slot,1);await snap('sen');
+ assert.deepEqual(await p.evaluate(()=>[LD.coins,Q72Life.read().cash]),[132,132]);
  assert.match(await p.locator('.l72talk').innerText(),/mượn bút/);
  await p.waitForTimeout(320);await tap('[data-life=decision-1]');assert.equal((await read()).journal[1].signed,'Dì Sen');
- assert.deepEqual(errors,[]);console.log('PASS automatic film, tour, pause, resume, reminders, signatures, Hạnh, Sen, record');
+ assert.deepEqual(errors,[]);console.log('PASS manual film and compass, no clock, reload, reminders, signatures, Hạnh, Sen, record');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

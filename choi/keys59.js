@@ -189,6 +189,7 @@
    e.stopImmediatePropagation();return;
   }
   if(mode==='case77'||mode==='route786'||by('tour788'))return;
+  if(G.Q80Training?.active&&G.Q80Training.key(e))return;
   if(G.Q69Entry?.key(e))return;
   const skip=mode==='board'&&by('skip71');
   if(skip?.isConnected&&!e.repeat){

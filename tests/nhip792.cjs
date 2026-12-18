@@ -10,7 +10,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
  p.setDefaultTimeout(8000);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(url);const tap=s=>p.tap(s);
- await tap('#start');await tap('.skip794');await tap('[data-tour=skip]');await tap('.mission72');await tap('[data-life=hunt]');
+ await tap('#start');await tap('#skipTraining80');await tap('.mission72');await tap('[data-life=hunt]');
  if(await p.locator('#skip71:visible').count())await tap('#skip71');
  await tap('.first788');await p.waitForSelector('#ready792');
  const target=await p.evaluate(()=>Q4J.assignment(ldContract).key);
@@ -40,7 +40,9 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
    check(a.n===0&&!a.won,'reset challenge');
    check(!Q4J.assignment({...c,boss:true})&&!Q4J.assignment({...c,song:0}),'fixed rooms');
    const kill=marked=>{
-    const e=q4Enemy('bat',player.x+26,player.y,0);enemies.push(e);e.marked=marked;hitEnemy(e,99999);
+    // A ground strike should connect regardless of the new bat's flight height.
+    const e=q4Enemy('crawler',player.x+26,player.y,0);enemies.push(e);e.marked=marked;hitEnemy(e,99999);
+    check(e.dead,'ground strike missed');
    };
    if(a.key==='skill'){
     Q4J.progressStyle('skill',0);Q4J.progressStyle('skill',0);check(a.n===1,'repeated skill');

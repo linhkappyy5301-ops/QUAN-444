@@ -11,8 +11,10 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(process.env.Q444_URL?40000:6000);
  try{
  await p.goto(url,{waitUntil:'domcontentloaded'});await tap('#start');
+ await tap('#skipTraining80');await tap('.goals72');await tap('[data-life=replay]');
  for(let i=0;i<3;i++)await tap('.next794');
- await tap('[data-tour=skip]');await tap('.mission72');
+ await tap('.help788');await tap('[data-tour=skip]');await tap('.mission72');
+ assert.equal((await read()).slot,0);
  assert.equal(await p.locator('.choices79 button').count(),6);
  await tap('.keo794 [data-life=goals]');await tap('[data-life=replay]');await tap('.skip794');
  if(await p.locator('.goals794').count())await tap('.goals794 [data-life=home]');

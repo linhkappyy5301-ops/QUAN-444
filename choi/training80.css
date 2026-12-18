@@ -1,0 +1,53 @@
+/* Reuse the actual thumb positions, revealing just the control being taught. */
+body[data-training80] #app #viewport #u4 :is(#u4stat,#u4top,#u4lcdbar,#tap59bar,#tap59reset,#u4info,#q4skill1),
+body[data-training80] #app #viewport #u4 #u4cluster button.u4b:not(#u4attack),
+body[data-training80] #app #supportDock,
+body[data-training80] #app #viewport :is(#gamebar,#hud,#notice,#keyboard,#ldRadio,#prompt,#u4edge,#q4Banner,#u4quest),
+body[data-training80]:not([data-training80=move]) #app #viewport #u4 :is(#u4stick,#u4pad),
+body[data-training80]:not([data-training80=attack]) #app #viewport #u4 #u4cluster #u4attack,
+body[data-training80]:not([data-training80=skill]) #app #viewport #u4 #q4skills button#q4skill0 {
+ display:none!important
+}
+body[data-training80] #app #viewport #u4 #u4cluster::before {content:none}
+#app #viewport #u4 #training80 {
+ position:absolute;z-index:20;pointer-events:none;
+ top:max(12px,calc(var(--hh-safe-top,0px) + 6px));
+ left:max(10px,var(--hh-safe-left,0px));right:max(10px,var(--hh-safe-right,0px));
+ max-width:450px;margin:auto;padding:9px 10px 9px 16px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ color:#ffefcc;background:linear-gradient(112deg,#193932f5,#0a191df5 75%);
+ border:1px solid #619b87;border-left:4px solid #93ecd0;border-radius:5px;
+ box-shadow:inset 0 0 0 3px #02191677,0 5px 20px #030c1077;
+ font-family:var(--face),sans-serif;box-sizing:border-box
+}
+#training80 small {font:700 12px/1.2 var(--face),sans-serif;color:#91efcc;letter-spacing:.07em}
+#training80 p {margin:3px 0 0;font:600 18px/1.33 var(--face),sans-serif;text-wrap:balance}
+#training80 kbd {color:#092320;background:#98f5d9;border-radius:4px;padding:1px 6px;font:700 18px/1.25 var(--face),sans-serif}
+#training80 strong {color:#a1ffe1}
+#app #viewport #u4 #training80 button {
+ flex:none;pointer-events:auto;touch-action:manipulation;min-height:44px;
+ background:#142529;border:1px solid #79948c;border-radius:4px;
+ color:#e8eee5;padding:6px 12px;font:600 15px/1.2 var(--face),sans-serif
+}
+#app #viewport #u4 #training80 button:is(:focus-visible,:hover) {outline:2px solid #9bfddd}
+#app #viewport #u4 #training80[data-step=reward] {border-color:#e5b475}
+#training80[data-step=reward] small {font-size:16px;color:#ffd79f}
+#training80[data-step=reward] p {font-size:15px}
+#app #viewport #u4 #training80[data-step=reward] button {background:#8bf0ce;color:#082923}
+body[data-training80] #app #viewport #u4 #u4stick.idle {opacity:1}
+body[data-training80=move] #app #viewport #u4 #u4stick .u4ring,
+body[data-training80=attack] #app #viewport #u4 #u4cluster button#u4attack,
+body[data-training80=skill] #app #viewport #u4 #q4skills button#q4skill0,
+#life72 .l72isle button.nextTraining80 {
+ outline:3px solid #94ffde!important;outline-offset:3px;
+ box-shadow:0 0 17px 3px #43edbb80!important
+}
+body[data-training80=move] #app #viewport #u4 #u4stick .u4ring {border-radius:50%}
+@media (max-width:500px),(max-height:420px) {
+ #app #viewport #u4 #training80 {padding:6px 8px 6px 11px;gap:6px}
+ #training80 p {font-size:16px}
+ #training80 small {font-size:11px}
+ #app #viewport #u4 #training80 button {padding:5px 9px;font-size:14px}
+ #training80[data-step=reward] small {font-size:14px}
+ #training80[data-step=reward] p {font-size:14px}
+}

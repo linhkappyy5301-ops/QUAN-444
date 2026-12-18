@@ -32,7 +32,7 @@
  Q4.onEnter.push(s=>{
   const rank=Math.max(0,LD_RANKS.indexOf(ldContract?.rank));
   Object.assign(state,{seeded:false,converted:0,cap:0,rank});
-  if(!ldAccepted||!eligible(s,ldContract))return;
+  if(!ldAccepted||!eligible(s,ldContract)||G.Q80Director?.allowInfection(s)===false)return;
   const people=residents();
   state.cap=rank<3?2:rank<5?3:4;
   if(people.length<2||rolled===Q4.plan||Q4.spawns.length<2)return;

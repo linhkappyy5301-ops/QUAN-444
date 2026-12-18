@@ -29,6 +29,7 @@
   const h=hero(),low=h.hp/h.maxhp<.4,z=Q4.zone,r=ldContract.ri??Math.max(0,LD_RANKS.indexOf(ldContract.rank));
   const pool=[],less=Math.min(2,Math.max(0,next.kill-1));
   const add=(id,type,name,sub,perk,pay,opts={})=>{
+   if(G.Q80Director?.allowRoute(next,id)===false)return;
    if((perk==='giosong'&&Q4K.dash)||(perk==='denpin'&&Q4K.first))return;
    pool.push({id,type,name,sub,perk,pay,weight:1,...opts});
   };
@@ -209,7 +210,8 @@
   if(i===0){discount=delta=0;Q4K.api.reset()}
   shown=false;elapsedClear=0;pair=task=null;signal.hidden=true;
   if(box.open)box.close();
-  if(s.route786)start(s.route786);
+  G.Q80Director?.enter(s,i);
+  if(s.route786){start(s.route786);G.Q80Director?.afterRoute()}
  });
  function tick(dt){
   const t=task,{id,bonus}=t.a;

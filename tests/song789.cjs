@@ -7,10 +7,14 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
  try{
  const page=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(6200);
- const snap=async n=>{if(process.env.Q444_SHOTS){await page.waitForTimeout(350);await page.screenshot({path:path.join(process.env.Q444_SHOTS,n+'.png')})}};
+ const snap=async n=>{
+  // Give each new decision panel time to unlock even when screenshots are off.
+  await page.waitForTimeout(350);
+  if(process.env.Q444_SHOTS)await page.screenshot({path:path.join(process.env.Q444_SHOTS,n+'.png')});
+ };
  const read=()=>page.evaluate(()=>Q72Life.read());
  await page.goto(url);
- await page.tap('#start');await page.tap('.skip794');await page.tap('[data-tour=skip]');await page.tap('.job72');await snap('789am');
+ await page.tap('#start');await page.tap('#skipTraining80');await page.tap('.job72');await snap('789am');
  await page.tap('[data-life=decision-0]');await page.waitForSelector('[data-screen=result]');await snap('789result');
  const h=(await read()).journal[0].invite;
  assert.equal(h.kind,'local');assert.equal(h.name,'Dì Hạnh');

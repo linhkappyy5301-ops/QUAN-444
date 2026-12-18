@@ -107,7 +107,7 @@ function num(x,y,z,txt,col,big=false){
  }
  J.nums.push(n);
 }
-function knock(e,k){if(!e||e===boss||e.dead||k<=0)return;if(e.qAI==='tank'&&e.qState==='guard')return;const d=dist(e,player)||1;moveO(e,(e.x-player.x)/d*k,(e.y-player.y)/d*k,15)}
+function knock(e,k){if(!e||e===boss||e.dead||k<=0)return;if(e.c80?.hold||e.qAI==='tank'&&e.qState==='guard')return;const d=dist(e,player)||1;moveO(e,(e.x-player.x)/d*k,(e.y-player.y)/d*k,15)}
 
 // ---------- Trúng đòn ----------
 function roomAlive(){let n=enemies.filter(e=>!e.dead).length;try{n+=Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0)}catch(e){}return n}
@@ -195,7 +195,7 @@ hitEnemy=function(e,n,own=true){
  if(!e||e.dead)return _hitEnemy(e,n,own);
  let crit=false;if(own&&rnd()<J.crit+(globalThis.Q4K?.crit||0)){n*=1.6;crit=true}
  const hp0=e.hp;_hitEnemy(e,n,own);const dealt=Math.max(0,hp0-Math.max(0,e.hp));
- if(dealt>0)num(e.x,e.y,e.type==='fly'?58:48,String(Math.round(dealt)),crit?'#ffe36a':own?'#fff2dc':'#a9e9d0',crit);
+ if(dealt>0)num(e.x,e.y,e.c80?.wing?e.z+29:e.type==='fly'?58:48,String(Math.round(dealt)),crit?'#ffe36a':own?'#fff2dc':'#a9e9d0',crit);
  impact(e,dealt,own,crit);
  if(own&&dealt>0){knock(e,J.fin?26:crit?16:9);if(J.fin)e.stun=Math.max(e.stun||0,.6);noiseHit(crit?.07:.045,crit?1300:850,.06)}
  if(e.dead)onKill(e,own,crit);

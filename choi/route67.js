@@ -48,7 +48,7 @@
    return ans;
   }
   if(wait>0&&!rooted)return ans;
-  const leader=enemies.filter(e=>!e.dead&&!e.lwSpawn&&!e.stun&&!e.frozen&&dist(e,player)<(G.Q64Brains.alert?420:325)&&visible(e,player))
+  const leader=enemies.filter(e=>!e.c80?.hold&&!e.dead&&!e.lwSpawn&&!e.stun&&!e.frozen&&dist(e,player)<(G.Q64Brains.alert?420:325)&&visible(e,player))
     .sort((a,b)=>dist(a,player)-dist(b,player))[0];
   if(!leader)return ans;
   // Give a stationary target a fixed impact circle. It never follows a dodge,

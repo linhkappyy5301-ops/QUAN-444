@@ -42,7 +42,8 @@ async function check(browser,width,height,reduce=false){
   await snap('menu');
   const read=()=>p.evaluate(()=>Q72Life.read()),start=await read();
   if(touch)await hit(p.locator('#start'));else await p.keyboard.press('Enter');
-  await hit(p.locator('dialog[open] .skip794'));await hit(p.locator('[data-tour=skip]'));
+  await hit(p.locator('#skipTraining80'));
+  assert.equal(await p.locator('.scene794,#tour788').count(),0);
   await p.waitForSelector('.clues72');await snap('life');
   await hit(p.locator('.clues72'));await p.waitForSelector('.wave74');
   await p.waitForTimeout(680);await snap('trace');

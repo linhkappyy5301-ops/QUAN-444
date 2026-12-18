@@ -73,7 +73,7 @@ function skillSpec(index=0){if(active===0)return index===0?{name:'Đột kích H
  if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};
 }
-function damage(e,n,own=true){if(!e||e.dead)return;e===boss?hitBoss(n,own):hitEnemy(e,n,own)}
+function damage(e,n,own=true){if(!e||e.dead)return false;return e===boss?hitBoss(n,own):hitEnemy(e,n,own)}
 // Capture only accepted casts. Click, key and public API share this single entry.
 function q4Use(index){
  const fx=globalThis.Q59FX;
@@ -87,8 +87,8 @@ function trySkill(index){if(mode!=='play'||!player||!party[active]||!([0,1].incl
   if(!globalThis.Q72Duo.cast(index,spend))return false;
   refreshDock();return true;
  }
- if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?340:240)[0];if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.62};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,'#e3aa80',50,.35);q4Sfx('rush');toast(s.name);return true}
- if(active===0){const list=targets(player,over>0?132:102);if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){damage(e,p.atk*(over>0?2.2:1.6));e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,'#d9806c',130,.5);q4Sfx('heavy')}
+ if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?340:240).find(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.62};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,'#e3aa80',50,.35);q4Sfx('rush');toast(s.name);return true}
+ if(active===0){const list=targets(player,over>0?132:102).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){if(damage(e,p.atk*(over>0?2.2:1.6))===false)continue;e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,'#d9806c',130,.5);q4Sfx('heavy')}
  else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('QUÉT DỊ THỂ TRƯỚC KHI TRIỆU HỒI');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
  else{spend();if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6}ring(player.x,player.y,s.col,175,.75)}
  else if(Q.crystal===1){for(const e of targets(player,160)){damage(e,p.atk*(over>0?1.9:1.45));e.stun=Math.max(e.stun||0,.65)}ring(player.x,player.y,s.col,160,.6);burst(player.x,player.y,s.col,26)}
@@ -96,7 +96,7 @@ function trySkill(index){if(mode!=='play'||!player||!party[active]||!([0,1].incl
  toast(s.name.toUpperCase());refreshDock();return true;
 }
 function updateRush(dt){const r=Q.rush;if(!r)return;const p=player,e=r.target;r.left-=dt;if(!e||e.dead||r.left<=0){Q.rush=null;return}const d=dist(p,e),reach=e===boss?80:41;
- if(d<=reach+.001){globalThis.Q59FX?.rushHit(e);damage(e,party[active].atk*(over>0?2.6:1.7));e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,'#df9770',75,.44);q4Sfx('heavy');Q.rush=null;return}
+ if(d<=reach+.001){if(damage(e,party[active].atk*(over>0?2.6:1.7))===false){Q.rush=null;return}globalThis.Q59FX?.rushHit(e);e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,'#df9770',75,.44);q4Sfx('heavy');Q.rush=null;return}
  if(!visible(p,e)){Q.rush=null;return}const dx=(e.x-p.x)/d,dy=(e.y-p.y)/d,step=Math.min(d-reach,720*dt),before={x:p.x,y:p.y};p.dx=dx;p.dy=dy;p.face=IX*dx+IY*dy<0?-1:1;p.inv=Math.max(p.inv,.18);p.attack=.14;moveO(p,dx*step,dy*step,16);if(dist(p,before)<.01)Q.rush=null;else burst(before.x,before.y,'#d79070',3)
 }
 function updateAlly(dt){
@@ -130,7 +130,7 @@ function q4Sfx(type){if(mute||!ac||globalThis.Q59FX?.casting())return;const seq=
 }
 const oldAttack=attack;attack=function(){const can=mode==='play'&&atkCD<=0&&party[active]?.energy>=5;oldAttack();if(can&&atkCD>0)q4Sfx(['blade','camera','arrow'][active])};
 const oldHurt=hurt;hurt=function(n){const p=party[active],hp=p?.hp;oldHurt(n);if(p&&p.hp<hp)q4Sfx('hurt')};
-const oldMob=mob25;mob25=function(e,t){const v=variants[e.qKind];if(v&&!e.qAI){const size=globalThis.Q59Size,z=e.type==='fly'?32+Math.sin(t*5+e.phase)*8:0,q=pr(e.x,e.y,z);light(q[0],q[1]-22,30,v.tone+'38');oldMob(e,t);if(dist(e,player)<220||e.marked>0)label(e.x,e.y,size?z+size.z(size.height(e)):e.type==='fly'?98:69,v.name,v.tone,10)}else oldMob(e,t)};
+const oldMob=mob25;mob25=function(e,t){const v=variants[e.qKind];if(v&&!e.qAI){const size=globalThis.Q59Size,z=e.c80?.wing?e.z:e.type==='fly'?32+Math.sin(t*5+e.phase)*8:0,q=pr(e.x,e.y,z);light(q[0],q[1]-22,30,v.tone+'38');oldMob(e,t);if(dist(e,player)<220||e.marked>0)label(e.x,e.y,size?z+size.z(size.height(e)):e.type==='fly'?98:69,v.name,v.tone,10)}else oldMob(e,t)};
 const oldDraw=draw;draw=function(t){oldDraw(t);if(mode!=='play'||!player)return;
  if(Q.ally){const a=Q.ally,v=variants[a.id],q=pr(a.x,a.y,0),size=globalThis.Q59Size,h=size?.summon(a.id)??(a.id==='mom'?70:50);shadow3(a.x,a.y,h*.36);ctx.save();ctx.filter='drop-shadow(0 0 5px #a4e2b4)';if(globalThis.Q67Art?.frame(a.id))Q67Art.paint(a.id,q[0],q[1],h,a.face,.85);else sprite(v.art,q[0],q[1],h,a.face,.85);ctx.restore();label(a.x,a.y,size?.z(h,9)??65,'◈ '+v.name+' '+Math.ceil(a.left)+'s','#a8e4b9',10)}
  if(globalThis.Q61?.canTalk())for(const n of Q.people){if(n.done||!inView(n.x,n.y,100))continue;q4Resident(n,t)}
@@ -145,7 +145,7 @@ function q4Resident(n,t){const npc=ldNPC(n.id),q=pr(n.x,n.y),bob=Math.sin(t*2+n.
 // Distinct creature specials augment, rather than replace, the existing movement AI.
 // Each emits a readable warning ring and can be dodged; it never records a scan by itself.
 function q4EnemyTick(dt){
- for(const e of enemies){if(e.dead||!e.qKind||e.qAI)continue;const id=e.qKind,v=variants[id];if(e.stun>0||e.frozen>0){e.qWarn=null;continue}
+ for(const e of enemies){if(e.dead||!e.qKind||e.qAI||e.c80?.hold)continue;const id=e.qKind,v=variants[id];if(e.stun>0||e.frozen>0){e.qWarn=null;continue}
   const d=dist(e,player);
   if(e.qWarn){e.qWarn.left-=dt;if(e.qWarn.left>0)continue;const at=e.qWarn;e.qWarn=null;
    if(!Q76Danger.open(e,player))continue;
