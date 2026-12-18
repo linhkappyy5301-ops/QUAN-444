@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path'),assert=require('node:assert/strict');
-const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../choi/index.html'))).href+'?khach';
+const url=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../index.html'))).href+'?khach';
 const shots=process.env.Q444_SHOTS;
 async function run(b,width,height){
  const c=await b.newContext({viewport:{width,height},hasTouch:true,isMobile:true,offline:true});

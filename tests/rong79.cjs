@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  try{
@@ -21,7 +21,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
   };
   await p.goto(url);await p.evaluate(()=>document.fonts.ready);
   await tap('#full57');await p.waitForFunction(()=>!!document.fullscreenElement);
-  await tap('#start');await tap('#skipTraining80');await p.waitForSelector('#life72 .full791');
+  await tap('#start');await p.waitForSelector('#life72 .full791');
   assert.equal(await p.locator('#tour788,.scene794').count(),0);
   const session=await p.context().newCDPSession(p);
   await session.send('Emulation.setDeviceMetricsOverride',{width:568,height:320,deviceScaleFactor:1,mobile:true,screenOrientation:{angle:90,type:'landscapePrimary'}});
@@ -51,8 +51,8 @@ const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?kha
    console.log('PASS',width,height,total,'residents');
   }
   await p.addInitScript(()=>Object.defineProperty(document,'fullscreenEnabled',{value:false}));
-  await p.reload();await tap('#full57');await check('#tip791');await tap('#tip791 button');
-  await p.waitForSelector('#tip791',{state:'detached'});
+  await p.reload();await tap('#full57');await p.waitForSelector('html.q97-focus');await tap('#full57');
+  await p.waitForSelector('html.q97-focus',{state:'detached'});
   assert.deepEqual(errors,[]);
   console.log('PASS mobile fullscreen, rotation and fallback');
  }finally{await b.close()}

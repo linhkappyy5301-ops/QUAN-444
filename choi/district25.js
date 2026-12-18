@@ -322,7 +322,7 @@ function box3(x,y,z,w,d,h,a,b,c){side(x,y,z,d,h,b,'#0a1118');front(x,y+d,z,w,h,a
 function hash(a,b){return ((Math.imul(a+41,1103515245)^Math.imul(b+17,2654435761))>>>0)%997/997}
 function inView(x,y,pad=100){let a=pr(x,y);return a[0]>-pad&&a[0]<VW+pad&&a[1]>-pad&&a[1]<VH+pad}
 function light(x,y,r,col){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
-function label(x,y,z,s,col='#d9c6a2',n=12){let a=pr(x,y,z);ctx.font='bold '+n+'px QPunk, sans-serif';ctx.textAlign='center';ctx.strokeStyle='#101018';ctx.lineWidth=3;ctx.strokeText(s,a[0],a[1]);ctx.fillStyle=col;ctx.fillText(s,a[0],a[1])}
+function label(x,y,z,s,col='#d9c6a2',n=12){if(globalThis.Q97Boss?.actor)return;let a=pr(x,y,z);ctx.font='bold '+n+'px QPunk, sans-serif';ctx.textAlign='center';ctx.strokeStyle='#101018';ctx.lineWidth=3;ctx.strokeText(s,a[0],a[1]);ctx.fillStyle=col;ctx.fillText(s,a[0],a[1])}
 function drawGround(t){
  ctx.fillStyle=stage?'#081715':'#0b101a';ctx.fillRect(0,0,VW,VH);let bg=stage?'sewer':'city';if(loaded(bg)){let im=assets[bg];ctx.globalAlpha=.32;ctx.drawImage(im,0,0,VW,VH);ctx.globalAlpha=1}
  ground(0,0,IW,IH,stage?'#1c3434':'#272b35','#59615a');
@@ -884,7 +884,10 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
  for(let h of heals)if(!h.got)add(h.x,h.y,()=>streetKit60.heal(h,t));
  if(globalThis.Q61?.canTalk())for(let l of ldLocations)add(l.x,l.y,()=>{let q=pr(l.x,l.y,5);shadow3(l.x,l.y,15);ctx.strokeStyle=ldUsed.has(l.id)?'#89847a':l.color;ctx.lineWidth=1.5;ctx.strokeRect(q[0]-9,q[1]-9,18,18);label(l.x,l.y,19,ldUsed.has(l.id)?'✓':'E',l.color,11);if(dist(l,player)<115)label(l.x,l.y,34,l.name,l.color,12)});
  if(ldAccepted)add(EXIT.x,EXIT.y,()=>drawGate25(t));
- for(let e of enemies)if(!e.dead)add(e.x,e.y,()=>mob25(e,t));if(boss&&!boss.dead)add(boss.x,boss.y,()=>drawBoss25(boss,t));
+ // The introduction paints its subject once, after rooftops and night fog.
+ const subject=globalThis.Q97Boss?.actor;
+ for(let e of enemies)if(!e.dead&&e!==subject)add(e.x,e.y,()=>mob25(e,t));
+ if(boss&&!boss.dead&&boss!==subject)add(boss.x,boss.y,()=>drawBoss25(boss,t));
  if(ldRival&&ldRival.state!=='departed'&&(ldRival.state!=='pending'||globalThis.Q61?.canTalk())){let r=ldRival;add(r.x,r.y,()=>{let q=pr(r.x,r.y);shadow3(r.x,r.y);sprite('rival',q[0],q[1],68,r.face);label(r.x,r.y,81,r.state==='ally'?'ĐỒNG MINH':r.state==='race'?'ĐỐI THỦ':'KÍNH GỈ · E','#ffd090',11)})}
  globalThis.Q72Duo?.queueAlly?.(add);globalThis.h77queue?.(add);
  for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));queue.push({d:leader,fn:()=>drawPerson(active,player,t,true)});

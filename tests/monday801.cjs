@@ -3,7 +3,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
 const pub=process.env.Q444_URL;
-const url=pub||require('node:url').pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=pub||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,...(pub&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,ignoreHTTPSErrors:!!pub,reducedMotion:'reduce'});

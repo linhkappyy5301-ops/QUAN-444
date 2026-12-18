@@ -3,7 +3,7 @@
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const {chromium}=require('playwright');
-const root=path.resolve(__dirname,'../choi'),remote=process.env.Q444_URL;
+const root=path.resolve(__dirname,'..'),remote=process.env.Q444_URL;
 const url=new URL(remote||'https://game.test/index.html');url.searchParams.set('khach','1');
 const failures=[];
 async function inspect({i,evo,locked}){

@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
-const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,...(process.env.Q444_URL&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  try{

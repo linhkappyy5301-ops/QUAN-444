@@ -82,7 +82,10 @@
 
  // ---------- Login gate ----------
  function gate(){
-  const list=Object.entries(store.accounts).sort((a,b)=>(b[1].last||0)-(a[1].last||0)).slice(0,4);
+  // The guest slot has its own button. Leave all four shortcuts for named saves.
+  const recent=Object.entries(store.accounts).sort((a,b)=>(b[1].last||0)-(a[1].last||0));
+  const list=recent.filter(([id])=>id!=='khach').slice(0,4);
+  const guestFirst=recent[0]?.[0]==='khach';
   const hasLocal=!store.cur&&liveKeys().includes('qt444-living-v1');
   const d=dialog('tk77gate',
    '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
@@ -90,13 +93,13 @@
    '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
    '<p class="tk77lead">Mỗi người một hồ sơ riêng, từ số xu trong túi đến đồng đội đã chiêu mộ.</p>'+
    (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
-    '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
+    '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||id)+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
    '<form class="tk77form" novalidate>'+
     '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@email.com" required maxlength="120"></label>'+
     '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" placeholder="Tên hiện trong game" required maxlength="18"></label>'+
     '<p class="tk77err" role="alert"></p>'+
     (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
-    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest">Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
+    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest"'+(guestFirst?' autofocus':'')+'>Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
    '</form>'+
    '<p class="tk77fine">Hồ sơ chỉ lưu trên trình duyệt này. Để chơi ở thiết bị khác, vào <b>Cài đặt</b> lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
   d.setAttribute('aria-labelledby','tk77gateTitle');
@@ -114,7 +117,6 @@
    if(known&&known.name.toLowerCase()!==name.toLowerCase()){err.textContent='Email này đã có trên máy với tên “'+known.name+'”. Nhập đúng tên đó để vào.';f.name.focus();return}
    enter(id,name);
   };
-  setTimeout(()=>(list.length?d.querySelector('.tk77acc'):f.email)?.focus(),60);
  }
 
  // ---------- Daily check-in + orders (per account, stored in DAILY) ----------

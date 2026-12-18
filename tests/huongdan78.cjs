@@ -1,4 +1,4 @@
-// Playwright: "Hướng dẫn người mới" on the public /choi/ build.
+// Playwright: "Hướng dẫn người mới" on the public build.
 // First-time training, optional compass tour, skip is remembered, returning players are
 // never forced, CÁCH CHƠI tabs, roadmap ticks from real game state (scan, evolution, support by input,
 // Xưởng Sắt, luyện chiêu, Bàn bài), in-game help still opens the key sheet, per-account storage,
@@ -6,7 +6,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../choi/index.html')));
+const base=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')));
 const at=extra=>{const u=new URL(base.href);u.searchParams.set('khach','1');for(const [k,v] of Object.entries(extra||{}))u.searchParams.set(k,v);return u.href};
 async function test(b,width,height){
  const touch=width<900;

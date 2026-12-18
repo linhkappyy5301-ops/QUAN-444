@@ -1,7 +1,7 @@
 // Exercise counters in isolation, then native spawns and terrain in the five districts.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
-const url=process.env.Q444_URL||require('node:url').pathToFileURL(path.join(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_URL||require('node:url').pathToFileURL(path.join(__dirname,'../index.html')).href+'?khach';
 async function test(browser,width,height){
  const touch=width<1000,p=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,ignoreHTTPSErrors:!!process.env.Q444_URL});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));

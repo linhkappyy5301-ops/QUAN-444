@@ -1,7 +1,7 @@
 // Fresh guest. Exercise the real board, mission director, street art and collision fields.
 'use strict';
 const {chromium}=require('playwright'),path=require('node:path'),assert=require('node:assert/strict');
-const url=process.env.Q444_URL||require('node:url').pathToFileURL(path.join(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_URL||require('node:url').pathToFileURL(path.join(__dirname,'../index.html')).href+'?khach';
 async function test(b,width,height){
  const touch=width<1000,p=await b.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,ignoreHTTPSErrors:!!process.env.Q444_URL});
  const errors=[];

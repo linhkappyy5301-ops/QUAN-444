@@ -3,32 +3,70 @@
  'use strict';
  const D=document,G=globalThis,by=id=>D.getElementById(id),html=D.documentElement,main=by('full57');
  const native=()=>D.fullscreenElement||D.webkitFullscreenElement;
- const installed=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
- const supported=()=>html.requestFullscreen?D.fullscreenEnabled!==false:!!html.webkitRequestFullscreen&&D.webkitFullscreenEnabled!==false;
+ const standalone=matchMedia('(display-mode: standalone)'),fullWindow=matchMedia('(display-mode: fullscreen)');
+ const installed=()=>navigator.standalone||standalone.matches||fullWindow.matches;
+ const request=()=>html.requestFullscreen?D.fullscreenEnabled!==false&&html.requestFullscreen:
+   D.webkitFullscreenEnabled!==false&&html.webkitRequestFullscreen;
+ // Installed apps may already fill the display. The optional closer view
+ // stays reversible and never scales the DOM, HUD, or pointer coordinates.
+ const focused=()=>html.classList.contains('q97-focus');
+ let pending=null,settle=0,tipTimer=0;
  function label(){
-  const on=!!native()||installed(),text=native()?'Thoát toàn màn hình':installed()?'Đang toàn màn hình':'Toàn màn hình';
+  const on=!!native()||focused();
+  const text=native()?'Thoát toàn màn hình':focused()?'Thu nhỏ':installed()||!request()?'Phóng to':'Toàn màn hình';
   for(const b of D.querySelectorAll('#full57,.full791')){
-   b.title=text;b.setAttribute('aria-label',text);b.setAttribute('aria-pressed',String(on));
-   const caption=b.querySelector('span');if(caption)caption.textContent=text;
+   b.title=text+' (F)';b.setAttribute('aria-label',text);b.setAttribute('aria-pressed',String(on));
+   b.setAttribute('aria-keyshortcuts','F');
+   const caption=b.querySelector('span');
+   if(caption)caption.textContent=native()?'Thu nhỏ':text;
+   b.querySelector('path')?.setAttribute('d',on?'M9 3v6H3 M15 3v6h6 M9 21v-6H3 M15 21v-6h6':'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6');
   }
  }
- function tip(){
-  const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-  const sheet=D.createElement('dialog');sheet.id='tip791';
-  sheet.setAttribute('aria-label','Mở trọn màn hình');
-  const hint=installed()?'Game đã mở trọn màn hình. Xoay máy để đổi chiều chơi.':
-   apple?'Mở link bằng Safari. Nhấn Chia sẻ → Thêm vào Màn hình chính. Bật Mở dưới dạng ứng dụng web nếu có, rồi chạm biểu tượng Quận 444.':
-   'Trình duyệt chưa cho mở toàn màn hình. Mở link trong trình duyệt của máy, chọn Thêm vào màn hình chính hoặc Cài đặt ứng dụng nếu có, rồi mở lại từ biểu tượng Quận 444.';
-  sheet.innerHTML='<strong>Toàn màn hình</strong><p>'+hint+'</p><small>Nếu máy chưa xoay theo game, tắt khóa xoay màn hình.</small><form method="dialog"><button>Đã hiểu</button></form>';
-  D.body.append(sheet);sheet.addEventListener('close',()=>sheet.remove(),{once:true});sheet.showModal();
- }
- async function toggle(){
-  try{
-   if(native())await (D.exitFullscreen||D.webkitExitFullscreen).call(D);
-   else if(installed()||!supported())return tip();
-   else await (html.requestFullscreen||html.webkitRequestFullscreen).call(html);
-  }catch{return tip()}
+ function refit(){
+  if(native())html.classList.remove('q97-focus');
+  html.classList.toggle('q97-fill',!!native()||!!installed()||focused());
   label();
+  if(!settle)settle=requestAnimationFrame(()=>{settle=0;G.dispatchEvent(new Event('resize'))});
+ }
+ function note(message){
+  clearTimeout(tipTimer);by('viewNote97')?.remove();
+  if(!message)return;
+  const host=by('settings57')?.open?by('settings57'):by('life72')?.open?by('life72'):D.body;
+  const tip=D.createElement('div');tip.id='viewNote97';tip.setAttribute('role','status');tip.textContent=message;
+  host.append(tip);tipTimer=setTimeout(()=>tip.remove(),4700);
+ }
+ function focusView(){
+  html.classList.add('q97-focus');refit();
+  if(installed())return;
+  const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  note(apple?'Đã phóng to. Để ẩn thanh Safari, chọn Chia sẻ → Thêm vào Màn hình chính.':
+   'Đã phóng to trong trang. Trình duyệt chưa cho phép ẩn thanh công cụ.');
+ }
+ function finish(job){
+  if(!job||job!==pending)return;
+  clearTimeout(job.timer);pending=null;
+  if(job.enter&&!native())focusView();
+  else{
+   refit();
+   if(!job.enter&&native())note('Chưa thoát được. Dùng nút thoát của trình duyệt.');
+  }
+ }
+ function toggle(){
+  if(pending)return;
+  note();
+  if(focused()){html.classList.remove('q97-focus');refit();return}
+  const enter=!native(),action=enter?request():D.exitFullscreen||D.webkitExitFullscreen;
+  if(enter&&(installed()||!action)){focusView();return}
+  const job=pending={enter};
+  // Legacy WebKit can return void. Treat fullscreenchange as authoritative
+  // and recover from WebViews that neither reject nor emit an event.
+  job.timer=setTimeout(()=>finish(job),1600);
+  try{
+   // A modal dialog is not a valid fullscreen target. Keep both dialogs and
+   // gameplay inside the document root and consume the user gesture now.
+   const result=enter?action.call(html,{navigationUI:'hide'}):action.call(D);
+   result?.then(()=>finish(job),()=>finish(job));
+  }catch{finish(job)}
  }
  function mount(before,caption=false){
   if(!before||before.previousElementSibling?.classList.contains('full791'))return;
@@ -38,11 +76,14 @@
  }
  G.Q791Screen={toggle,mount};
  for(const event of ['fullscreenchange','webkitfullscreenchange'])D.addEventListener(event,()=>{
-  label();requestAnimationFrame(()=>G.dispatchEvent(new Event('resize')));
+  note();if(pending)finish(pending);else refit();
  });
+ for(const event of ['fullscreenerror','webkitfullscreenerror'])D.addEventListener(event,()=>finish(pending));
+ for(const media of [standalone,fullWindow])media.addEventListener?.('change',refit);
+ G.addEventListener('pageshow',refit);
  const settings=by('settings57');
  mount(settings.querySelector('form > button:last-child'),true);
- label();
+ refit();
  // Đo sau khi hộp thoại dựng xong. Không thăm dò trong vòng lặp chiến đấu.
  const panel=by('dialog'),island=by('life72');
  const children=n=>Array.from(n?.children||[]);
@@ -167,7 +208,7 @@
   frame=0;
   const life=island.querySelector('.l72panel');
   if(island.open&&life)fit(life);
-  const roots=D.querySelectorAll('dialog[open]:not(#life72,#tip791,#missions82),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
+  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
   for(const el of roots)fit(el);
   if(panel.clientWidth){
    fit(panel.querySelector('.summary75'));fit(panel);

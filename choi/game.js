@@ -227,6 +227,8 @@ let carry76=0;
 function loop(ms){
  // Queue first, so a transient canvas error cannot strand the only game loop.
  requestAnimationFrame(loop);
+ // An encounter intro paints with the live renderer but owns no physics steps.
+ if(globalThis.Q97Boss?.frame(ms)){last=0;carry76=0;return}
  if((mode!=='play'&&mode!=='dying')||lost72||document.hidden||globalThis.Q444StreetHub?.active){last=0;return}
  const t=ms/1000;
  if(!last||t<last){

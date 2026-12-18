@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
-const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  try{

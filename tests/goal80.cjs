@@ -1,7 +1,7 @@
 // Exercise the same registered buttons used on the island and after a reload.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
-const url=process.env.Q444_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,...(process.env.Q444_URL&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',ignoreHTTPSErrors:!!process.env.Q444_URL});

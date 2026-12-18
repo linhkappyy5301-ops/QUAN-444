@@ -6,7 +6,7 @@ if(shots)require('node:fs').mkdirSync(shots,{recursive:true});
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--allow-file-access-from-files']});
  try{
  const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});p.on('pageerror',e=>{console.error(e);process.exitCode=1});
- await p.goto(pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach=1');await p.waitForSelector('#start');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(4600);
+ await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach=1');await p.waitForSelector('#start');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(4600);
  for(const [width,height] of [[1366,768],[1280,720],[1024,768],[820,1180],[768,1024],[768,768],[600,720],[744,383],[844,390],[640,360],[568,320],[320,480],[320,568],[360,640],[375,667],[390,844],[430,932],[400,960],[412,915]]){
   await p.setViewportSize({width,height});await p.waitForTimeout(260);
   const state=await p.evaluate(()=>{
@@ -23,8 +23,9 @@ if(shots)require('node:fs').mkdirSync(shots,{recursive:true});
    }
    const art=getComputedStyle(document.querySelector('.scene58')).backgroundImage;
    if(!art.includes('ton-dan.webp'))bad.push('missing street');
+   if(!getComputedStyle(document.querySelector('.mark57')).backgroundImage.includes('quan97.webp'))bad.push('missing punk logo');
    if(!getComputedStyle(document.querySelector('.mark57 strong')).fontFamily.includes('Hem444')||!document.fonts.check('400 44px Hem444','QUẬN'))bad.push('missing font');
-   if(nav.join()!=='start,life72Open,prefs57'||all.length!==3)bad.push('unexpected actions '+all.map(n=>n.id).join());
+   if(nav.join()!=='start,life72Open,prefs57'||all.length!==4||!all.some(n=>n.id==='full57'))bad.push('unexpected actions '+all.map(n=>n.id).join());
    return {bad,total:nav.length,art,view:[innerWidth,innerHeight]};
   });
   if(state.total!==3||state.bad.length){console.log('FAIL',width,height,state);process.exitCode=1}else console.log('PASS',width,height);

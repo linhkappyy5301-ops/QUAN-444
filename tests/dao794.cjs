@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,...(process.env.Q444_URL&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  const p=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,isMobile:true,reducedMotion:'reduce',ignoreHTTPSErrors:!!process.env.Q444_URL});

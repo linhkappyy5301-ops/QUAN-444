@@ -5,7 +5,7 @@
  const G=globalThis,doc=document,by=id=>doc.getElementById(id);
  const help=doc.createElement('dialog');help.id='guide59';help.setAttribute('aria-label','Điều khiển');
  const columns=[
-  ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
+  ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['F','Phóng to / thu nhỏ'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
   ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
   ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · mở chuyện, chọn lời đáp'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
@@ -45,7 +45,7 @@
  }
  how=open;
  const exact={
-  start:'1',life72Open:'2',prefs57:'3',
+  start:'1',life72Open:'2',prefs57:'3',full57:'f',
   pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',pick5:'6',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   harder68:'k',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
@@ -67,7 +67,7 @@
   const controls=[...root.querySelectorAll(uiSel)].filter(show);
   const map=new Map(),get=id=>controls.find(b=>b.id===id);
   const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
-  for(const b of controls)put(exact[b.id],b);
+  for(const b of controls)put(b.classList.contains('full791')?'f':exact[b.id],b);
   let back=map.get('Escape');
   if(mode==='encounter5'&&root.querySelector('.benefit61')){
    put('z',get('db0'));put('c',get('db1'));
@@ -182,11 +182,19 @@
  }
 
  window.addEventListener('keydown',e=>{
+  if(G.Q97Boss?.key(e))return;
   // 7.7: text fields (account gate, transfer code) keep every key for typing.
   if(e.target?.matches?.('input[type=email],input[type=text],input:not([type]),textarea'))return;
   if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey){
    // Browser accelerators must never leak into the game's letter shortcuts.
    e.stopImmediatePropagation();return;
+  }
+  // F works from the title, the island and combat. Leave form typing,
+  // browser shortcuts and other panels' dynamic key assignments alone.
+  if((e.key==='f'||e.key==='F')&&G.Q791Screen&&!e.target?.isContentEditable&&
+    !e.target?.matches?.('textarea,select,input:not([type=checkbox],[type=range])')&&
+    (mode==='play'||mode==='pause'||G.Q444StreetHub?.active||(!doc.querySelector('dialog[open]')&&show(by('full57')))||doc.querySelector('dialog[open] .full791'))){
+   swallow(e);if(!e.repeat)G.Q791Screen.toggle();return;
   }
   // The job grids own both axes. Route arrows before the title screen
   // and the generic dialog handler turn up/down into previous/next.

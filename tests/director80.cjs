@@ -3,7 +3,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),path=require('node:path');
-const url=process.env.Q444_TEST_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_TEST_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  const errors=[];

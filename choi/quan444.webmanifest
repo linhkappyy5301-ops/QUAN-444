@@ -1,8 +1,8 @@
 {
   "name":"Quận 444 · Quá Tải Tại Tôn Đản",
   "short_name":"Quận 444",
-  "start_url":"./",
-  "scope":"./",
+  "start_url":"../",
+  "scope":"../",
   "display":"fullscreen",
   "display_override":["fullscreen","standalone"],
   "orientation":"any",

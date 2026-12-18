@@ -5,6 +5,10 @@
  const by = id => document.getElementById(id);
  const title=by('titleScreen'), panel=by('dialog'), nav=by('nav57');
  if (!title || !panel || !nav) return;
+ // Leave the readable title in place until the hand-lettered artwork is ready.
+ const brush=new Image();
+ brush.onload=()=>title.querySelector('.mark57')?.classList.add('brush97');
+ brush.src='assets/quan97.webp';
  const paths = {
    cards:'M8 6h12v15H8z M5 17l-3-13 12-2 M14 10l3 4-3 4-3-4z',
    bag:'M4 8h16v13H4z M9 8V4h6v4 M4 13h16 M9 12v3m6-3v3',
@@ -126,7 +130,9 @@
    }
    if(globalThis.Q444Skins?.open){
      const b=document.createElement('button');b.id='hqSkin';b.type='button';
-     b.innerHTML=ink('adjust')+'<b>Trang phục</b><span>4 địa bàn · Chiêu mộ</span>';
+     const outfits=globalThis.Q82?.outfits()||[];
+     const count=outfits.length?outfits.filter(x=>x.owned).length+'/'+outfits.length+' đã mở':'Bộ sưu tập';
+     b.innerHTML='<i class="crest97" aria-hidden="true"></i><b>Trang phục</b><small>'+count+'</small>';
      b.onclick=()=>Q444Skins.open();stations.append(b);
      Q444Skins.refresh();
    }

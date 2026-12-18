@@ -1,4 +1,4 @@
-// Browser check for all nine song encounters + Mồm Cống on the current /choi/ build.
+// Browser check for all nine song encounters + Mồm Cống on the current build.
 // CHROMIUM_PATH=/path/to/chromium BOSS_W=844 BOSS_H=390 node tests/boss90.cjs
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url');
@@ -9,7 +9,7 @@ try{
  const page=await b.newPage({viewport:{width,height},isMobile:phone,hasTouch:phone,reducedMotion:process.env.BOSS_REDUCE?'reduce':'no-preference'});
  page.on('pageerror',e=>errors.push(e.stack));
  await page.addInitScript(()=>{const sched=requestAnimationFrame;window.requestAnimationFrame=fn=>fn.name==='loop'?0:sched.call(window,fn);localStorage.setItem('qt444-tour-v3','done')});
- await page.goto(pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach=1&bai=all');
+ await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach=1&bai=all');
  if(await page.locator('script[src*="boss90.js"]').count()!==1)throw Error('boss script missing or duplicated');
  await page.evaluate(()=>{
   let seed=22;

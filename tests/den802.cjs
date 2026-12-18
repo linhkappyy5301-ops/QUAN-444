@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=process.env.Q444_URL||pathToFileURL(path.join(__dirname,'../choi/index.html')).href+'?khach';
+const url=process.env.Q444_URL||pathToFileURL(path.join(__dirname,'../index.html')).href+'?khach';
 async function check(b,width,height){
  const touch=width<1000;
  const p=await b.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,ignoreHTTPSErrors:!!process.env.Q444_URL});

@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 async function run(browser,width,height){
  const mobile=width<900;
  const page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile});

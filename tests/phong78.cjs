@@ -1,10 +1,10 @@
-// Playwright: 7.8.4 "Dãy phòng của đội" on the public /choi/ build.
+// Playwright: 7.8.4 "Dãy phòng của đội" on the public build.
 // HQ rooms for all six heroes, locked doors, grouped buttons, crystal training,
 // damage actually applied in combat, persistence per account, no "Trả ký ức" button.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../choi/index.html')));
+const url=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')));
 url.searchParams.set('khach','1');
 const IDS=['hqMissions','streetHubBtn','hqBag','hqUpgrade','hqCards','hqFriends','hqSkin','hqHome'];
 async function test(b,width,height){

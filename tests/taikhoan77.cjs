@@ -4,7 +4,7 @@
 'use strict';
 const {chromium}=require('playwright');const assert=require('assert');
 const {pathToFileURL}=require('node:url');const path=require('node:path');
-const U=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../choi/index.html'))).href;
+const U=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../index.html'))).href;
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});const ctx=await b.newContext({viewport:{width:1280,height:720}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(U);await p.waitForTimeout(1500);
 // pre-existing legacy save: write before first login
@@ -55,9 +55,20 @@ await p.evaluate(()=>{document.querySelector('#tk77day[open]')?.close();Q77Acc.t
 await p.fill('#tk77text',code);await p.click('#tk77paste');
 const hb=await (await p.$('#tk77paste')).boundingBox();await p.mouse.move(hb.x+20,hb.y+10);await p.mouse.down();await p.waitForTimeout(2300);await p.mouse.up();await p.waitForTimeout(1500);
 assert.equal(await p.evaluate(()=>LD.coins),4444,'code import');
-// daily order counts kills from the game's own counter
-await p.evaluate(()=>{document.querySelector('#tk77day[open]')?.close();const D=Q77Acc.daily;D.orders=[{id:'kill',have:0,done:false},{id:'scan',have:0,done:false},{id:'gem',have:0,done:false}];kills+=30});
-await p.waitForTimeout(1000);
+// Only unique defeats inside accepted contracts count toward daily orders.
+await p.evaluate(()=>{
+ document.querySelector('#tk77day[open]')?.close();
+ menu();chosen=0;
+ ldContract={...ldMake('F'),risk68:0,boss:false,zone:0,evt:'none',mod:'thuong'};
+ ldAccepted=false;ldDeploy();document.getElementById('doi75Confirm').click();
+ document.querySelector('button[aria-label="Bỏ qua cảnh mở màn"]')?.click();
+});
+await p.waitForFunction(()=>mode==='play'&&ldAccepted&&Q4.spec&&!Q4.spec.practice);
+await p.evaluate(()=>{
+ const D=Q77Acc.daily;
+ D.orders=['kill','scan','gem'].map(id=>({id,have:0,done:false}));
+ for(let i=0;i<30;i++)Q82.defeat({dead:true,hp:0});
+});
 const o=await p.evaluate(()=>Q77Acc.daily.orders[0]);assert.ok(o.done&&o.have===25,'kill order '+JSON.stringify(o));
 assert.equal(await p.evaluate(()=>LD.coins),4494,'order reward');
 assert.deepEqual(errs,[]);console.log('PASS accounts, adopt, switch, wrong name, restart+backup, transfer code, daily order');

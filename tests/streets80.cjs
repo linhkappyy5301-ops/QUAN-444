@@ -3,7 +3,7 @@
 'use strict';
 const assert=require('node:assert/strict'),{chromium}=require('playwright');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
-const url=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../choi/index.html')));
+const url=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')));
 url.searchParams.set('khach','1');
 async function test(browser,width,height){
  const touch=width<1000;

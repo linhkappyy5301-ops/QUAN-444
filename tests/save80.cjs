@@ -2,7 +2,7 @@
 // is fast-forwarded, after exercising defeat and reloading a running hunt.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
-const url=new URL(process.env.Q444_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../choi/index.html')));
+const url=new URL(process.env.Q444_URL||require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')));
 url.searchParams.set('khach','1');
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,...(process.env.Q444_URL&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});

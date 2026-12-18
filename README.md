@@ -1,6 +1,17 @@
-# QUẬN 444 — Alpha 5.1 "ÂM BẢN + ĐĨA 444" (bản chính thức trên `main`, 16/12/2026)
+# QUẬN 444 · 9.7.0
 
-Chơi: GitHub Pages `https://linhkappyy5301-ops.github.io/QUAN-444/` (mở `dist/`), hoặc chạy máy nhà: `python3 -m http.server 8000 --directory dist`.
+[Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/)
+
+Chạy `python3 -m http.server 8000` tại thư mục gốc, rồi mở `http://localhost:8000/`. Sửa `index.html` ở thư mục gốc khi phát hành. Game nạp tài nguyên từ `choi/`. Hai địa chỉ cũ `choi/` và `dist/` đã đóng.
+
+- Trụ sở → Trang phục → Lê Duy → Xuân Về. Bộ Ultimate tặng sẵn, người chơi tự trang bị.
+- Thiện Tori và Lâm Di Khang cần dẫn đội thắng một hợp đồng hạng S mỗi người để nhận trang phục Huyền thoại. Giữ nguyên quà đã nhận trên hồ sơ cũ.
+- Màn giới thiệu trùm dừng thời gian trong trận. Chạm Bỏ qua hoặc bấm Enter, Space hoặc Esc.
+- Dùng nút toàn màn hình hoặc phím F. Nếu trình duyệt chặn, game phóng to cảnh và giữ nguyên vị trí nút.
+
+## Tư liệu bản cũ · 5.1
+
+Các đường dẫn và hướng dẫn bên dưới chỉ áp dụng cho bản lưu trữ.
 
 **Đã gộp vào bản này** (mọi nhánh trên GitHub tính tới 16/12): Alpha 4.0 gốc · UI cảm ứng Hẻm Máy (PR 1) · cân chiều cao + nhạc (PR 2, 3) · giao diện v2 (PR 4) ·
 Field Kit + Chợ Đêm & Bến Hàng của ChatGPT (PR 5) · Qua ải (PR 6) · sheet đòn đánh Duy + 2 tranh khám phá của ChatGPT (nhánh motion-chatgpt).

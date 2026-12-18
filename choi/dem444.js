@@ -435,6 +435,7 @@ mob25=function(e,t){
  light(a[0],a[1],72,e.hit>0?'#fff1df99':colors[e.dem]+'42');
  if(e.st==='leap'||e.st==='rewind')e.trail.forEach((v,j)=>paint(v,j*.047));
  paint(e,(e.hit>.12?.65:1)*(size?.alpha(e,feet,h)??1));
+ if(G.Q97Boss?.actor===e)return;
  const aim=e.st==='aim'||e.st==='hold',z=(size?.z(h,19)??h/IZOOM+20)+e.z;
  label(e.x,e.y,z,aim?(e.st==='hold'?'TUA NGƯỢC':['VỒ','GIÁNG XUỐNG','HÚT NĂNG LƯỢNG'][e.dem]):m.boss,aim?red:e.marked>0?cyan:white,13);
  if(size)return size.bar(e,feet,h);

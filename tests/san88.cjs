@@ -4,7 +4,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
-const url=new URL(process.env.Q444_URL||pathToFileURL(path.join(__dirname,'../choi/index.html')));
+const url=new URL(process.env.Q444_URL||pathToFileURL(path.join(__dirname,'../index.html')));
 url.searchParams.set('khach','1');
 
 function combat(){

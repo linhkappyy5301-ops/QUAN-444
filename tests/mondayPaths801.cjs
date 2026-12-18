@@ -2,7 +2,7 @@
 // the actual receipt even when the guest loses or picks a non-combat job.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path');
-const url=require('node:url').pathToFileURL(path.resolve(__dirname,'../choi/index.html')).href+'?khach';
+const url=require('node:url').pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  try{

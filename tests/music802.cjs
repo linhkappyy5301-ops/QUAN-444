@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs');
-const root=path.resolve(__dirname,'../choi');
+const root=path.resolve(__dirname,'..');
 const url=new URL(process.env.Q444_URL||'https://game.test/index.html');
 url.searchParams.set('khach','1');
 (async()=>{

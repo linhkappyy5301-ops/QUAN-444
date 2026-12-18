@@ -3,7 +3,7 @@
 const {chromium}=require('playwright'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const reference=process.argv[2];
-const url=pathToFileURL(reference?path.resolve(reference):path.join(__dirname,'../choi/index.html')).href+'?khach';
+const url=pathToFileURL(reference?path.resolve(reference):path.join(__dirname,'../index.html')).href+'?khach';
 async function check(browser,touch){
  const viewport=touch?{width:390,height:844}:{width:1280,height:720};
  const p=await browser.newPage({viewport,hasTouch:touch,isMobile:touch});

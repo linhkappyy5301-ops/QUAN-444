@@ -7,11 +7,13 @@ const DATA=globalThis.Q444_SKIN_DATA,KEY='q444-skin-v1', names={
  'hip-hop':['Hip Hop','Áo vest đường phố → loa, puffer & cassette','#e8a34c'],
  'qua-tai':['Quá Tải','Đồ thợ máy → lò phản ứng rực đỏ','#ff7238'],
  'anh-hung':['Anh Hùng','Bomber & khăn đỏ → giáp vàng, mặt nạ xanh','#91c969'],
- 'ben-cang':['Đêm Bến Cảng','Áo thuyền trưởng · Vuốt sóng và thủy quái','#64caff']
+ 'ben-cang':['Đêm Bến Cảng','Áo thuyền trưởng · Vuốt sóng và thủy quái','#64caff'],
+ 'xuan-ve':['Xuân Về','Giáp bạch lang · Trảo hoa anh đào','#ff95c4']
 };
-// The two Ultimate outfits use the original pose anchors, plus articulated
+// The Ultimate outfits use the original pose anchors, plus articulated
 // clothing, armor and ornaments. Rewards and equipped save ids stay unchanged.
 const rewardSkins={
+ 'xuan-ve':{hero:0,base:'xuan-ve',evo:'xuan-ve'},
  'ben-cang':{hero:0,base:'anh-hung',evo:'qua-tai'},
  'trang-non':{hero:2,base:'linh-bang',evo:'linh-hoang'}
 };
@@ -23,7 +25,7 @@ const clock83=()=>reduced83()?0:(typeof mode!=='undefined'&&mode==='play'?global
 const classicHead=id=>id==='hac-hoa'||id==='anh-hung';
 function costume(c,id,im,r,k,evo,w,h,anchor,time){
  const art=id==='ben-cang'?globalThis.Q83Port:id==='trang-non'?globalThis.Q83Moon:null;
- if(evo&&!classicHead(id)&&globalThis.Q444Heads?.paint(c,id,{im,r,k,w,h,anchor,time:time??clock83(),still:!!reduced83()},art))return true;
+ if(evo&&id!=='xuan-ve'&&!classicHead(id)&&globalThis.Q444Heads?.paint(c,id,{im,r,k,w,h,anchor,time:time??clock83(),still:!!reduced83()},art))return true;
  if(art)return art.paint(c,{im,r,k,evo,w,h,anchor,time:time??clock83(),still:!!reduced83()});
  c.drawImage(im,...r,-w*anchor,-h,w,h);
 }
@@ -50,12 +52,14 @@ function frame(quai,move,cycle,attackStep=0,progress=1){
  if(move==='attack')return progress<.25?2:attackStep===2?8:7;
  return move==='jump'?1:0;
 }
+// Place the hips above the contact point independently of the long scarf.
+const blossomAnchor=[[.63,.58,.56,.54,.54,.55,.56,.45,.52],[.604,.567,.521,.552]];
 function ink(context,id,quai,k,x,y,h,face=1,alpha=1,time){
  const im=form(id,quai);
  if(!ready(im))return false;
  const cells=DATA[source(id,quai)][quai?'quai':'human'],r=cells[k]||cells[0],scale=h/cells[0][3];
  const w=r[2]*scale,v=r[3]*scale;
- const anchor=quai?([.61,.55,.55,.57][k]??.55):([.53,.58,.52,.54,.55,.53,.52,.49,.51][k]??.52);
+ const anchor=id==='xuan-ve'?(blossomAnchor[+quai][k]??.5):quai?([.61,.55,.55,.57][k]??.55):([.53,.58,.52,.54,.55,.53,.52,.49,.51][k]??.52);
  context.save();context.translate(x,y);context.scale(face,1);context.globalAlpha=alpha;
  costume(context,id,im,r,k,quai,w,v,anchor,time);context.restore();return true;
 }
@@ -480,7 +484,10 @@ function refresh(){
     cut.width=cut.height=108;
     const atlas=i?linForm(id,evo):form(id,evo);
     if(!ready(atlas)){atlas.addEventListener('load',apply,{once:true});continue}
-    if(!i&&evo&&globalThis.Q444Heads){
+    if(id==='xuan-ve'){
+     const box=evo?[147,0,368,368]:[126,0,173,173];
+     pen.drawImage(atlas,...box,0,0,108,108);
+    }else if(!i&&evo&&globalThis.Q444Heads){
      globalThis.Q444Heads.portrait(pen,id,atlas,[x,y,w,h],id==='ben-cang'?globalThis.Q83Port:null);
     }else if(reward(id)){
      const k=108/size;

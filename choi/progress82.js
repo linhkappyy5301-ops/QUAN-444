@@ -51,6 +51,7 @@
   const collection=ids.filter(got);
   return collection.some(id=>targets82[id].rank==='S+')?Math.min(2,collection.length):Math.min(1,collection.length);
  }
+ const spring={3:'thien-dieu-xuan-ve',4:'tiet-thanh-minh'};
  const catalog=[
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào đá hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
@@ -64,14 +65,21 @@
   ['anh-hung',0,3,3,'kèo','Duy thắng 3 kèo không trúng đòn.'],
   ['linh-hoang',2,3,4,'kèo','Linh dẫn đội thắng 4 kèo hạng D trở lên.'],
   ['bach-kim',5,3,3,'kèo','Dacol tiến hóa và thắng 3 kèo hạng C trở lên.'],
-  // Membership owns the gift. No second unlock, wallet charge or new save field.
-  ['thien-dieu-xuan-ve',3,3,1,'đồng đội','Mở Thiện Tori để nhận quà của XUÂNVỀ.',()=>+hero(3)],
-  ['tiet-thanh-minh',4,3,1,'đồng đội','Mở Lâm Di Khang để nhận trang phục.',()=>+hero(4)],
+  [spring[3],3,3,1,'kèo S','Thiện dẫn đội thắng kèo hạng S.'],
+  [spring[4],4,3,1,'kèo S','Khang dẫn đội thắng kèo hạng S.'],
   ['ben-cang',0,4,4,'mốc','Xong 3 nhiệm vụ cùng tuần và thắng kèo S với Duy.',port],
-  ['trang-non',2,4,2,'loại','Sưu tầm 2 loại tiêu bản, có ít nhất 1 loại S+.',moon]
+  ['trang-non',2,4,2,'loại','Sưu tầm 2 loại tiêu bản, có ít nhất 1 loại S+.',moon],
+  ['xuan-ve',0,4,1,'đồng đội','Quà Xuân Về dành cho Lê Duy.',()=>+hero(0)]
  ];
  const bySkin=new Map(catalog.map(row=>[row[0],row]));
  for(const [id,,,need,,,read] of catalog)if(!read)marks[id]=number(prior?.[id],need);
+ // Pre-9.7 wardrobe saves granted these outfits on recruitment. Migrate
+ // existing members once. A zero is a real locked receipt on all later saves.
+ const oldGifts=prior&&typeof prior.port==='boolean'&&Object.values(spring).every(id=>!Object.hasOwn(prior,id));
+ for(const id of Object.values(spring)){
+  if(!hero(bySkin.get(id)[1]))marks[id]=0;
+  else if(oldGifts)marks[id]=1;
+ }
  const wardrobeKeys=['names','dungNames','linNames','thienNames','khangNames','dacolNames'];
  function progress(row){
   const [id,,,need,,,read]=row;
@@ -113,6 +121,8 @@
     if(ldContract.rank==='S'&&!marks.sea){marks.sea=1;changed=true}
    }
    if(lead===2&&rank>=2)add('linh-hoang');
+   // Use the captain recorded at deployment, independent of active supports.
+   if(spring[lead]&&hero(lead)&&ldContract.rank==='S'&&q4Final()&&ldReady())add(spring[lead]);
    if(lead===5&&rank>=3&&run.evolved)add('bach-kim');
   }
   if(key==='kill'&&lead===2)add('linh-hoa');

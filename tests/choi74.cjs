@@ -4,7 +4,7 @@
 'use strict';
 const {chromium}=require('playwright');
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../choi'),shots=process.env.Q444_SHOTS;
+const root=path.resolve(__dirname,'..'),shots=process.env.Q444_SHOTS;
 const origin='https://game.test';
 async function check(browser,width,height,reduce=false){
  const touch=width<980;

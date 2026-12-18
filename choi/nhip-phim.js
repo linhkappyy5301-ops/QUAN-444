@@ -107,7 +107,7 @@
   if(escape)escaped=true;
   // Consume coincident edges together. Never show a stale alert a frame later.
   const type=win?'victory':caught?(active===0?'shard':'catch'):arrival?'meteor':
-   evolve?(active===0?'transform':'ascend'):wake?'boss':
+   evolve?(active===0?'transform':'ascend'):wake&&!G.Q97Boss?.shown(boss)?'boss':
    wounded?'danger':rage?'embers':next||(trace?'trace':fever?'fever':
     chain?'chain':escape?'escape':watch?'watch':wave?'horde':pursuit?'pursuit':null);
   if(!type||typeof U4!=='undefined'&&U4.expanded)return null;

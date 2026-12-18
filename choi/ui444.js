@@ -603,6 +603,17 @@ function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120
    const factor=Math.max(1,Math.min(1.14,Math.sqrt(720000/(w*h))));
    h=Math.round(h*factor);w=Math.round(h*sw/sh);
   }}
+ // Fullscreen and embedded-browser focus share the same world/cursor
+ // transform. The UI remains in device CSS pixels. Mobile already fills
+ // the viewport, so only its scene is enlarged when native fullscreen fails.
+ const view=document.documentElement?.classList,near=view?.contains('q97-focus');
+ if(!U4.touch&&view?.contains('q97-fill')){
+  const vp=u4$('viewport'),sh=vp?.clientHeight||innerHeight||1;
+  sw=vp?.clientWidth||innerWidth||1;
+  port=sh>sw;ay=port ? .456 : .591;
+  h=Math.round(Math.max(630,Math.min(990,900*sh/sw)));w=Math.round(h*sw/sh);
+ }
+ if(near){h=Math.round(h/1.1);w=Math.round(w/1.1)}
  if(U4V.port!==port){clearKeys();U4V.cx=null}
  U4V.ay=ay;U4V.port=port;U4V.k=k;
  // Read safe-area insets on resize, never on each animation frame.

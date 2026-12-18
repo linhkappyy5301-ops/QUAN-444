@@ -1,9 +1,9 @@
-// Playwright checks for the public /choi/ build, local or already deployed.
+// Playwright checks for the public build, local or already deployed.
 // All profile and battle fixtures run inside a fresh temporary browser context.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
-const url=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../choi/index.html')));
+const url=new URL(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')));
 url.searchParams.set('khach','1');
 async function test(b,width,height){
  const touch=width<1000;

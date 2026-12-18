@@ -1,7 +1,7 @@
 // Playwright · check the real controls at touch coordinates, including a held joystick.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const path=require('node:path'),fs=require('node:fs'),root=path.resolve(__dirname,'../choi');
+const path=require('node:path'),fs=require('node:fs'),root=path.resolve(__dirname,'..');
 const url=process.env.Q444_URL||'https://game.test/index.html?khach';
 async function check(browser,touch){
  const p=await browser.newPage({viewport:touch?{width:390,height:844}:{width:1280,height:720},hasTouch:touch,isMobile:touch,ignoreHTTPSErrors:!!process.env.Q444_URL});

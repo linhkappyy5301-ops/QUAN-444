@@ -1,7 +1,7 @@
 // Board → contract → room. Route branches must work even without launch flags.
 'use strict';
 const {chromium}=require('playwright'),path=require('node:path'),assert=require('node:assert/strict');
-const url=new URL(process.env.Q444_URL||require('node:url').pathToFileURL(path.join(__dirname,'../choi/index.html')));
+const url=new URL(process.env.Q444_URL||require('node:url').pathToFileURL(path.join(__dirname,'../index.html')));
 url.searchParams.set('khach','1');
 const ids=['rap88','lan88','da88','bong88'];
 async function test(browser,width,height){

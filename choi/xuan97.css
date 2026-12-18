@@ -1,0 +1,94 @@
+/* Lettering on the cover only. Keep the heading as selectable, accessible text. */
+html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97{
+ background:transparent url(assets/quan97.webp) center/contain no-repeat!important;
+ transform:none!important;filter:drop-shadow(2px 3px 0 #0c0908) drop-shadow(0 4px 10px #000c)!important
+}
+html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97 :is(span,strong){
+ opacity:0!important
+}
+html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97:after{display:none!important}
+@media (forced-colors:active){
+ html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97{background:none!important}
+ html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97 :is(span,strong){opacity:1!important;color:CanvasText!important}
+}
+/* Keep the gift on a full-width row. */
+#skin444.regions75[data-ultimate="xuan-ve"]{
+ --water83:#ffb2cc;--dusk83:#4d193555;--stage83:url(assets/ban71/z0a.webp)
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy]{
+ grid-template-columns:repeat(3,minmax(0,1fr))
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button:first-child{grid-column:auto}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin="xuan-ve"]{
+ grid-column:1/-1;justify-content:center;border-color:#bd7892!important;color:#ffd7ec!important;
+ background:var(--grain444),linear-gradient(110deg,#281d26,#592441 47%,#221520)!important
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin="xuan-ve"] i{
+ background:linear-gradient(155deg,#ffdfab,#fff1e4 43%,#ff568a 48%,#ff96ce)!important
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin="xuan-ve"] span{flex:0 1 auto}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin="xuan-ve"]:after{
+ content:'ULTIMATE';letter-spacing:.05em;font-size:.81em;color:#ffeb99
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin="xuan-ve"][aria-pressed=true]{
+ background:var(--grain444),linear-gradient(160deg,#963957,#501931 83%)!important;
+ box-shadow:inset 0 -2px #ff9fc5,0 0 7px #ff65934d!important;border-color:#ffd4e9!important;color:white!important
+}
+#missions82 .coats85[data-count="6"]{grid-template-rows:repeat(6,minmax(0,1fr))}
+@media (max-height:560px) and (orientation:landscape), (max-width:370px){
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin]{min-height:clamp(27px,8.6dvh,33px);padding-block:1px;letter-spacing:0}
+}
+
+/* Trụ sở · Featured wardrobe. Keep the eight original controls and their keys.
+   The mask uses the first pose of the actual Xuân Về atlas. */
+html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin){
+ grid-template-columns:repeat(5,minmax(0,1fr))
+}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) #hqHome{grid-column:span 2}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78 button#hqSkin{
+ grid-area:1/1/3/3;position:relative;overflow:hidden;isolation:isolate;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ padding:2px clamp(7px,1.1vw,18px)!important;gap:3px!important;
+ border:1px solid #ffb2bf!important;
+ background:var(--grain444),linear-gradient(112deg,#ffc477 0 2%,#52192a 2.4%,#771a3a 38%,#bd3b63 40%,#391b2b 41%,#260f1f 51%,#ed698b 92%,#5b1f33)!important;
+ box-shadow:inset 0 0 0 2px #2e0a16,inset 0 0 0 3px #ffc99e68,0 0 10px #f451783b!important
+}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin .crest97{
+ position:absolute;display:block;right:0;top:0;height:100%;aspect-ratio:1.58;max-width:55%;
+ background:url(assets/skins/xuan-ve-quai.webp) 22% 3% / auto 438% no-repeat;
+ transform:scaleX(-1);z-index:-1;filter:drop-shadow(1px 2px 2px #340817);pointer-events:none
+}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin b{
+ color:#fff2d6!important;letter-spacing:.012em!important;white-space:nowrap;
+ font:800 clamp(18px,1.84vw,26px)/1.14 var(--ben95)!important;
+ text-shadow:1px 2px #460518,0 0 5px #470518!important
+}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin small{
+ font:800 12px/1.14 var(--ben95);letter-spacing:.05em;color:#5c0c23;white-space:nowrap;
+ background:#ffd0ba;padding:2px 5px;transform:skewX(-6deg)
+}
+html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin:is(:focus-visible,:hover){
+ border-color:#fff7e1!important;filter:brightness(1.16)
+}
+@media(orientation:portrait) and (max-width:700px){
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin){grid-template-columns:repeat(4,minmax(0,1fr))}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) #hqHome{grid-area:1/4}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 button#hqSkin{grid-area:1/1/2/4;padding-left:4%!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin b{font-size:clamp(17px,5.3vw,22px)!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin small{font-size:11px;padding:1px 4px}
+}
+@media(orientation:landscape) and (max-height:440px){
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) button[id]{grid-column:span 3}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) #hqHome{grid-area:1/5/2/7}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) button#hqSkin{grid-area:1/1/2/5;min-height:43px!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin small{display:none}
+}
+@media(min-width:701px) and (max-width:1000px) and (min-height:441px), (orientation:landscape) and (min-height:441px) and (max-width:700px){
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) button[id]{padding:3px!important;justify-content:center!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) button[id] svg{display:none!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78:has(#hqSkin) button[id]:not(#hqSkin) b{font-size:12px!important;letter-spacing:0!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin .crest97{right:-4%;background-size:auto 380%;background-position:24% 1%}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin b{font-size:14px!important}
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin small{font-size:11px}
+}

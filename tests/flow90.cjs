@@ -1,8 +1,8 @@
 // Fresh local/public profile smoke. Usage: node tests/flow90.cjs [pc | phone]
-// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=9.6.0 node tests/flow90.cjs
+// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/ node tests/flow90.cjs
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
-const url=process.env.Q444_URL,root=path.resolve(__dirname,'../choi'),out=path.join(__dirname,'../qa',url?'live92':'smoke92');
+const url=process.env.Q444_URL,root=path.resolve(__dirname,'..'),out=path.join(__dirname,'../qa',url?'live92':'smoke92');
 const remote=url&&!['localhost','127.0.0.1'].includes(new URL(url).hostname);
 fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((q,res)=>{
@@ -30,11 +30,11 @@ async function check(b,width){
  }
  try{
   await p.goto(url||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded',timeout:140000});
-  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.6\.0/);
-  const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95|96)\.(css|js)$/.test(a)));
+  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.7\.0/);
+  const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95|96|97)\.(css|js)$/.test(a)));
   log('modules',modules);assert(modules.includes('home90.js')&&modules.includes('hud90.css')&&modules.includes('lens90.js'));
   for(const asset of ['ben95.js','ben95.css','board95.css','hud95.css','punk96.css','letters96.js','mau-sat96.css',
-    'toxic-board96.css','toxic-lab96.css','toxic-hud96.css'])assert(modules.includes(asset),asset);
+    'toxic-board96.css','toxic-lab96.css','toxic-hud96.css','xuan97.js','xuan97.css','boss97.js','boss97.css'])assert(modules.includes(asset),asset);
   await p.locator('#tk77gateTitle').waitFor({state:'visible'});
   const display=await p.evaluate(async()=>{
    const faces=await document.fonts.load('800 24px "Q444 Ben Tau Punk"','QUẬN 444 BẾN TÀU');

@@ -2,7 +2,7 @@
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs');
-const url='https://game.test/index.html?khach',root=path.resolve(__dirname,'../choi');
+const url='https://game.test/index.html?khach',root=path.resolve(__dirname,'..');
 async function run(browser,width,height,reduce){
  const p=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:reduce?'reduce':'no-preference'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);

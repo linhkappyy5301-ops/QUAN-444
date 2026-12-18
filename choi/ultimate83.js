@@ -1,10 +1,10 @@
-// Cosmetic animation for the two weekly/collection outfits. World coordinates,
+// Cosmetic animation for Ultimate outfits. World coordinates,
 // combat clocks, random numbers, equipment, and hit resolution stay with the game.
 (()=>{
  'use strict';
  const G=globalThis,events=new WeakMap(),lengths={hit:.33,rush:.81,claw:.71,crystal:1.32,sample:1.19,evolve:1.36};
  const clock=()=>G.Q4J?.state?.clock??0,skins=G.Q444Skins;
- const wearing=i=>i===0?skins?.current==='ben-cang':i===2&&skins?.currentLinh==='trang-non';
+ const wearing=i=>i===0?(skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
  const reduced=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const low=()=>!!(G.Q4J?.state?.reduce||reduced?.matches);
  function trigger(o,i,action){
@@ -18,6 +18,7 @@
  const draw=(c,i,part,o)=>{
   c.save();
   try{
+   if(i===0&&o.skin==='xuan-ve')return G.Q97Blossom?.draw(c,part,o);
    // Leave headroom for the anglerfish lure in the bounded preview.
    if(o.reel&&i===0&&o.action==='evolve')c.scale(.94,.925);
    if(o.preview&&i===0&&o.move==='run')c.scale(.81,1);
@@ -39,7 +40,7 @@
   if(still){if(action==='hit')action='idle';p=.39}
   const evo=i===0?pose.startsWith('duy-'):pose===chars[2].evo;
   const fx=G.Q59FX?.pose?.(i),dir=fx?.dir||obj.face||1;
-  const o={evo,move:obj.ground===false?'jump':moving?'run':obj.attack>0?'attack':'idle',time:still?.34:Math.floor(now*24)/24,
+  const o={skin:skins.current,evo,move:obj.ground===false?'jump':moving?'run':obj.attack>0?'attack':'idle',time:still?.34:Math.floor(now*24)/24,
    cycle:still?.12:(now*1.84)%1,action,p,still,compact:(typeof U4!=='undefined'&&!!U4.touch)||assist,preview:false};
   const scale=(i===2?evo?82:72:evo?84:75)*.01;
   const layer=part=>{
@@ -57,6 +58,7 @@
  // Run the same two passes around the real character animation in the wardrobe.
  // A wide camera is used only by the dedicated skill reel, so it can show wakes.
  function paint(c,i,id,o,x,y,h,step=0){
+  o.skin=id;
   c.save();c.translate(x,y);c.scale(h/100,h/100);
   draw(c,i,'back',o);
   const t=o.time,p=o.p,wind=o.move==='attack',swing=Math.min(1,p*1.62),e=o.evo;
@@ -87,7 +89,7 @@
  function reel(canvas,i,id,t,still){
   const g=canvas.getContext('2d'),moon=i===2;
   // The wardrobe is a self-contained loop, never a simulated combat input.
-  const r=still?(moon?3.74:2.21):t%5.7;
+  const r=still?(moon?3.74:id==='xuan-ve'?3.84:2.21):t%5.7;
   const phase=r<1.77?0:r<3.14?1:2;
   const p=phase===0?r/1.53:phase===1?(r-1.77)/1.37:(r-3.14)/1.71;
   const evo=r>=1.94,action=p>1?'idle':phase===1?'evolve':moon?'crystal':!phase?'rush':'claw';
