@@ -28,6 +28,7 @@
   shard:    [24,166,5, 45,'#ffdb80','LỤM SAO!',432],
   storm:    [24,160,1, 95,'#bde6ff','GIÔNG TỚI RỒI!',432],
   // Frame the actual player, costume and VFX, including guest characters.
+  burst:    [20,214,4, 36,'#ffcf75','XẢ CHIÊU',0],
   cast:     [22,214,3, 75,'#97f9ec','KÍCH HOẠT TIÊU BẢN',0],
   specimen: [30,222,6, 45,'#ffd586','TIÊU BẢN ĐẶC BIỆT',0],
   chain:    [20,208,2, 78,'#ffc077','LIỀN TAY!',0],
@@ -38,7 +39,7 @@
   pursuit:'Truy đuổi',trace:'Manh mối',fever:'Liên kích',watch:'Cảnh giới',embers:'Trùm · Nguy cấp',escape:'Mở đường',
   horde:'Báo động',danger:'Mất máu',boss:'Chạm trán',transform:'Biến hình',meteor:'Sao băng',victory:'Hạ trùm',
   garage:'Bãi xe',market:'Chợ đêm',cotu:'Cơm tấm',shard:'Săn sao',storm:'Dự báo',
-  cast:'Kích hoạt',specimen:'Thu thập',chain:'Liên kích',ascend:'Chuyển dạng',catch:'Săn sao'
+  burst:'Tuyệt chiêu',cast:'Kích hoạt',specimen:'Thu thập',chain:'Liên kích',ascend:'Chuyển dạng',catch:'Săn sao'
  };
  const reduce=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const quiet=()=>reduce?.matches||G.Q4J?.state?.reduce;
@@ -49,6 +50,10 @@
  box.id='q444Film';box.setAttribute('aria-hidden','true');
  const panel=G.Q84Film.plate(box,film);panel.frame.classList.add('rolling84');
  const pencil=film.getContext('2d',{alpha:false}),locks=new Map();
+ // Fast insert from the original film, then cut on impact to the player's real skill.
+ const inserts=[['pulse',6],['wire',21],['night',10],['stage',26],['route',14],['memory',29]];
+ let editIndex=0,ambient=0;
+ const recent=[];
  let running=null,lastCut=-Infinity,firstCut=0,job=0,lastRoom,lastParty,shown=0;
  function close(){
   if(!running)return;
@@ -67,7 +72,7 @@
   const x=canvas.width/VW,y=canvas.height/VH;
   const w=film.width,h=film.height;
   const [px,py]=pr(player.x,player.y,(player.z||0)+38);
-  const full=shot.key==='cast'||shot.key==='ascend';
+  const full=shot.key==='burst'||shot.key==='cast'||shot.key==='ascend';
   const zoom=full?1-Math.pow(1-t,3):Math.min(1,t*4);
   const span=Math.min(VW,VH*w/h,full?282+116*zoom:390-96*zoom);
   const tall=span*h/w;
@@ -99,7 +104,10 @@
   if(!valid(shot)||frame>=length){close();return}
   if(frame!==shot.frame){
    shot.frame=frame;
-   if(shot.im)pencil.drawImage(shot.im,frame%6*w,Math.floor(frame/6)*h,w,h,0,0,w,h);
+   if(shot.insert&&frame<7){
+    const n=shot.offset+frame;
+    pencil.drawImage(shot.insert,n%6*480,Math.floor(n/6)*200,480,200,0,0,w,h);
+   }else if(shot.im)pencil.drawImage(shot.im,frame%6*w,Math.floor(frame/6)*h,w,h,0,0,w,h);
    else live(shot,frame/length);
   }
   job=requestAnimationFrame(t=>draw(shot,t));
@@ -113,11 +121,12 @@
   if(im?.naturalWidth===6*width&&im.naturalHeight===length/6*h)shot.im=im;
   // Start the cooldown on the first visible frame, not the network request.
   locks.set(k,now+lock*1000);locks.set(shot.event,now+reels[shot.event][3]*1000);
+  recent.push(k);if(recent.length>3)recent.shift();
   lastCut=now;if(!shown)firstCut=now;shown++;
   film.width=shot.im?width:576;film.height=h;
   const skill=k==='cast'&&G.Q82Combat?.samples?.[shot.sample];
-  shot.tone=k==='ascend'?chars[active].color:skill?.tone||tone;
-  panel.title(tags[k],k==='ascend'?chars[active].evolution.toUpperCase():
+  shot.tone=k==='ascend'||k==='burst'?chars[active].color:skill?.tone||tone;
+  panel.title(tags[k],k==='burst'?String(shot.sample||caption).toUpperCase():k==='ascend'?chars[active].evolution.toUpperCase():
    skill?.name?'TIÊU BẢN · '+skill.name.toUpperCase():caption);
   box.dataset.cut=k;
   box.classList.toggle('guardian',!!boss||k==='victory');
@@ -138,17 +147,29 @@
     buildings.some(b=>(b.shop==='com'||b.sgId==='com-tam')&&dist(player,b)<320))k='cotu';
   const rank=reels[k][2],width=reels[k][6];
   if(lastRoom!==Q4.spec||lastParty!==party){lastRoom=Q4.spec;lastParty=party;shown=0}
-  // Reserve the second beat for a discovery, streak or change of stakes.
-  // Only a long fight can earn a third, decisive shot. Never queue old news.
-  const gap=rank>=5?4400:rank===4?5300:7200;
+  // Reserve the second shot for a decisive moment in a long fight.
+  if(rank<3&&++ambient%5!==0)return false;
+  if(k!=='burst'&&recent.includes(k))return false;
+  const gap=rank>=5?12000:20000;
   if(locks.get(event)>now||locks.get(k)>now||now-lastCut<gap||shown&&rank<3||
-     shown>=3||shown>=2&&(now-firstCut<21000||rank<4))return false;
+     shown>=2||shown>=1&&(now-firstCut<30000||rank<4))return false;
   // Upgrade a pending decode only. Never interrupt a visible shot or queue
   // an old event for later, even when multiple enemies die in a single tick.
   if(running&&running.room===Q4.spec&&running.party===party&&rank<=running.rank)return false;
   close();
   const shot=running={key:k,event,sample,request:now,frame:-1,room:Q4.spec,party,rank};
   const connection=G.navigator?.connection;
+  if(k==='burst'&&!connection?.saveData&&!/2g/.test(connection?.effectiveType||'')){
+   const [source,offset]=inserts[editIndex++%inserts.length];
+   shot.offset=offset;
+   // Only delay the overlay, never the skill. Cut straight to gameplay on slow decodes.
+   shot.wait=setTimeout(()=>reveal(shot),180);
+   G.Q84Film.load(source).then(im=>{
+    if(shot!==running||shot.start!=null)return;
+    shot.insert=im;reveal(shot);
+   });
+   return true;
+  }
   if(width===0||connection?.saveData||/2g/.test(connection?.effectiveType||'')){
    reveal(shot);return true;
   }
@@ -166,5 +187,6 @@
   im.decode().then(()=>reveal(shot,im),()=>reveal(shot));
   return true;
  }
+ show.warmSkill=()=>G.Q84Film?.warm?.(inserts[editIndex%inserts.length][0]);
  G.Q444Cut=show;
 })();

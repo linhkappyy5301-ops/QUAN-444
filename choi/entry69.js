@@ -88,10 +88,13 @@
  G.addEventListener('pagehide',pauseFrame);
  G.addEventListener('pageshow',resumeFrame);
 
+ const introductions=new Set();
  ldDeploy=function(...args){
   if(current||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
   if(!ldContract||ldAccepted||!D.defaultView||!G.Q69Film?.start||!G.requestAnimationFrame)
    return deploy.apply(this,args);
+  const arrival=(G.Q72Life?.read?.().week||1)+'/'+chosen;
+  if(introductions.has(arrival))return deploy.apply(this,args);
   const r=current={hero:chosen,contract:ldContract,before:mode,inert:app.inert,
    launch:()=>deploy.apply(this,args),time:0,stamp:null,raf:null,paused:false};
   mode='entry69';
@@ -102,6 +105,7 @@
    const reduced=!!(G.Q4J?.state?.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
    const f=r.film=G.Q69Film.start({hero:r.hero,contract:r.contract,reduced});
    if(f?.root&&f.skip&&typeof f.frame==='function'&&Number.isFinite(f.duration)&&f.duration>0){
+    introductions.add(arrival);
     f.skip.onclick=e=>{e?.stopPropagation();skip(r)};
     f.skip.focus({preventScroll:true});
     r.step=now=>tick(r,now);

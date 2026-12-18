@@ -26,7 +26,7 @@
   if(!r||r.key!==key){
    leave();
    if(!runs.has(key)){
-    const rank=clamp(ldContract.ri??LD_RANKS.indexOf(ldContract.rank),0,6),chance=(14+2*rank)/100;
+    const rank=clamp(ldContract.ri??LD_RANKS.indexOf(ldContract.rank),0,6),chance=(2+rank*.5)/100;
     const rolled=Math.random()<chance;
     runs.set(key,{key,rank,chance,phase:rolled?'waiting':'quiet',delay:8+Math.random()*7,
      active:false,spent:false,entity:null,reward:16+4*rank,remaining:LIMIT,paid:false});

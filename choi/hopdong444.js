@@ -23,7 +23,7 @@ const H={
  // xác suất theo độ lệch (hạng hợp đồng − hạng nhà thám hiểm); hạng ngoài [F, trần] bị bỏ rồi chia lại
  offset:{'-4':.04,'-3':.07,'-2':.13,'-1':.22,'0':.34,'1':.15},
  above:1, // trần: tối đa cao hơn hạng nhà thám hiểm 1 bậc
- rareS:.23, // S appears sparingly on mixed boards. The explicit S filter is unchanged.
+ rareS:.055, // S appears sparingly on mixed boards. The explicit S filter is unchanged.
  slots:3,
  // tin báo sự kiện (giống tỉ lệ cũ của district25)
  events:[['rival',.30],['cache',.18],['mutation',.16],['radio',.12],['hazard',.10],['none',.14]],
@@ -261,6 +261,9 @@ function hand87(board,tier){
   const regular=board.filter(c=>c.ri<=ldRank()+tier);
   const pool=regular.length&&(!LD.completed||Math.random()<.78)?regular:board;
   const keep=special.length?special:[ldRand(pool)];
+  // Keep story contracts. Four hands in five carry a second hunt.
+  if(keep.length===1&&board.length===3&&Math.random()<.8)
+   keep.push(ldRand(board.filter(c=>!keep.includes(c))));
   // The cash contract pays more than the hunt displayed beside it.
   // Carry the same reference into the game and its signed receipt.
   const huntPay=Math.max(...keep.map(c=>c.coins));
@@ -299,10 +302,11 @@ function dossier87({c,t,id},i){
   '<span class="mini70">'+rule+'</span>'+
   '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
 }
+let dealt93=false;
 let lastFilter60=null,lastBoard60=null,dealTier87=0;
 ldBoard=function(reroll=true,filter=null){
  const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
- const opening=redraw&&from!=='board'&&from!=='brief'&&!filter&&!W.Q4J?.state.reduce&&
+ const opening=!dealt93&&redraw&&from!=='board'&&from!=='brief'&&!filter&&!W.Q4J?.state.reduce&&
   !W.matchMedia?.('(prefers-reduced-motion: reduce)').matches&&!document.body?.classList.contains('ui57-still');
  ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();
  if(reroll||!ldOffers.length){
@@ -335,6 +339,7 @@ ldBoard=function(reroll=true,filter=null){
   riskBar68(tier,hand)+squad+actions+profile+(opening?intro71():''),[],'board');
  $('dialog').classList.add('ldBoard');
  $('dialog').classList.remove('aux60');
+ if(opening)dealt93=true;
  reveal71(opening,redraw||from==='board'&&tier>0);
  $('harder68').onclick=()=>raise68(board);
  $('draw87').onclick=()=>{

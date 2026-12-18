@@ -26,7 +26,10 @@ function scenario(render){
  const tick=()=>{for(let i=0;i<6;i++)update(1/60)};
  q4QueueWave(['crawler','crawler','fly','bat']);
  tick();
- if(render)return {events,accepted};
+ if(render){
+  const burst=present('burst','Đột kích Huyết Sắt');
+  return {events,accepted,burst};
+ }
 
  // The transformation costs HP. Only a real enemy hit should fire danger.
  party[active].hp=Math.floor(party[active].maxhp*.25)+5;
@@ -61,14 +64,15 @@ function scenario(render){
   await p.goto(url.href,opts);
   const first=await p.evaluate(scenario,true);
   assert.deepEqual(first.events,['horde']);
-  assert.equal(first.accepted,true,'First wave should play a cut');
-  await p.waitForFunction(()=>document.getElementById('q444Film')?.dataset.cut==='horde');
+  assert.equal(first.accepted,false,'Opening wave should leave space for skills');
+  assert.equal(first.burst,true);
+  await p.waitForFunction(()=>document.getElementById('q444Film')?.dataset.cut==='burst');
   // Reset the presentation cooldown. Observe the fast sequence independently
   // of clip loading, transfer latency and the UI's anti-repeat policy.
   await p.reload(opts);
   const result=await p.evaluate(scenario,false);
   assert.deepEqual(result.events,['horde','transform','danger','meteor','boss','victory']);
   assert.deepEqual(errors,[]);
-  console.log('PASS rendered horde and six distinct combat events:',result.events.join(', '));
+  console.log('PASS rendered skill and six distinct combat events:',result.events.join(', '));
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

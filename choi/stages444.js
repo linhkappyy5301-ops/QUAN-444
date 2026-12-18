@@ -228,7 +228,7 @@ function q4Enemy(type,x,y,k){let E=Q4_EN[type]||Q4_EN.crawler,hp=Math.round(E.hp
   return e;
  }
  if(E.q){e.qKind=type;e.qAI=E.q;e.qState='idle';e.qTime=0;e.qNext=areaTime+1.1+q4R()*1.2;e.qStrike=false}
- else if(!E.ai){let V=(Q4_VARIANTS[Q4.zone]||Q4_VARIANTS[0])[base];if(V&&q4R()<.75){e.qKind=q4Pick(V);e.qSpecialAt=areaTime+2.5+q4R()*2}}
+ else if(!E.ai){let V=(Q4_VARIANTS[Q4.zone]||Q4_VARIANTS[0])[base];if(V&&q4R()<.75){e.qKind=q4Pick(V);if(e.qKind==='hoa'&&q4R()<.85)e.qKind=q4Pick(V.filter(id=>id!=='hoa'));e.qSpecialAt=areaTime+2.5+q4R()*2}}
  return e}
 function q4QueueWave(list){let avoid=[];for(let k=0;k<list.length;k++){let p=q4Spot(230,avoid);avoid.push(p);Q4.spawns.push({x:p.x,y:p.y,type:list[k],t:.75+k*.16,max:.75+k*.16,k})}}
 const Q4_PACKS={

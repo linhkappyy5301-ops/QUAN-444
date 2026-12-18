@@ -50,10 +50,14 @@
  function ferry(terrain,t){
   if(!quay.naturalWidth)return;
   const period=75,u=frac(t/period+.197),right=u<.5;
-  const x=-147+1830*(right?u*2:2-u*2);
+  const landing=terrain.closest('.landing93');
+  if(landing&&!landing.dataset.ferry)landing.dataset.ferry=String(performance.now());
+  const progress=landing?(still?1:Math.min(1,(performance.now()-Number(landing.dataset.ferry))/3000)):0;
+  const x=landing?660-340*(1-progress)**2:-147+1830*(right?u*2:2-u*2);
+  if(landing)crossing=75*((x+147)/3660-.197);
   const y=862+82*Math.exp(-((x-780)**2)/118000)+2.2*sin(3.1*t);
   const s=1.04+sin(x*.002)*.05;
-  pen.save();pen.translate(x,y);pen.scale(right?s:-s,s);
+  pen.save();pen.translate(x,y);pen.scale(landing||right?s:-s,s);
   pen.globalCompositeOperation='source-over';
   pen.globalAlpha=.64;pen.fillStyle='#020d11';pen.beginPath();pen.ellipse(-6,-5,69,10,-.09,0,pi*2);pen.fill();
   pen.globalCompositeOperation='lighter';

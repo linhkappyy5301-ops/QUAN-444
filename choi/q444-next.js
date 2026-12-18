@@ -43,7 +43,7 @@ showArchive=function(fromGame){const list=scans();let body='<div class="q4intro"
 const oldLoad=loadLevel;
 function decorate(){Q.cool=[0,0];Q.rush=null;Q.ally=null;Q.people=[];Q.lastTrackAt=-99;
  // Alpha 5: dị thể nhận tên/hồ sơ ngay lúc xuất hiện trong ải (stages444 · q4Enemy); ở đây chỉ còn trùm.
- for(const e of enemies)if(!e.qKind&&!e.ai&&!e.qAI){const pool=['bo','gac','hoa','meo','song','cot'];const id=pool[(e.phase||0)%pool.length],v=variants[id];e.qKind=id;e.qSpecialAt=3+(e.phase||0)*.24;e.type=v.type}
+ for(const e of enemies)if(!e.qKind&&!e.ai&&!e.qAI){const pool=['bo','gac','bo','meo','song','cot'];const id=pool[(e.phase||0)%pool.length],v=variants[id];e.qKind=id;e.qSpecialAt=3+(e.phase||0)*.24;e.type=v.type}
  if(boss)boss.qKind='mom';
 }
 // Cư dân trong ải: tối đa 1 người mỗi ải (không có ở ải trùm), đứng ở chỗ đi tới được.

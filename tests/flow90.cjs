@@ -1,5 +1,5 @@
 // Fresh local/public profile smoke. Usage: node tests/flow90.cjs [pc | phone]
-// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=9.2.1 node tests/flow90.cjs
+// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=9.3.0 node tests/flow90.cjs
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const url=process.env.Q444_URL,root=path.resolve(__dirname,'../choi'),out=path.join(__dirname,'../qa',url?'live92':'smoke92');
@@ -30,7 +30,7 @@ async function check(b,width){
  }
  try{
   await p.goto(url||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded',timeout:140000});
-  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.2\.1/);
+  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.3\.0/);
   const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/90\.(css|js)$/.test(a)));
   log('modules',modules);assert(modules.includes('home90.js')&&modules.includes('hud90.css')&&modules.includes('lens90.js'));
   await click('#tk77guest');await click('#tk77claim');await wait(850);await snap('title');
@@ -44,7 +44,7 @@ async function check(b,width){
   async function dossiers(){
    await inspect('#dialog button.mission60',3);
    const hand=await p.locator('#dialog button.mission60').evaluateAll(list=>list.map(b=>[b.dataset.kind87,b.querySelector('.type87').innerText,b.querySelector('.name60').innerText]));
-   log('draw',hand);assert.equal(hand.filter(v=>v[0]==='hunt').length,1);
+   log('draw',hand);assert([1,2].includes(hand.filter(v=>v[0]==='hunt').length));
    for(const [kind,label]of hand)assert.equal(label,({hunt:'SĂN QUÁI',mine:'ĐÀO ĐÁ',rice:'LÀM THÊM',leaf:'LÀM THÊM',photo:'SĂN ẢNH'})[kind]);
   }
   await dossiers();assert.equal(await p.locator('canvas.light90').count(),0);await snap('board');

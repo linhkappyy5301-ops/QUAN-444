@@ -867,6 +867,26 @@
   return {job:(d+2*(s.week-1)+night*3)%jobs.length,local:(d+s.week-1+night*4)%locals.length};
  }
  const cases86=['Cứu hẻm cô Tư','Tìm 14 người mất tích','Trả giọng cho cả khu'];
+ // Film the live harbour once per save, after the weekly rollover.
+ function arrival93(){
+  const root=dlg.querySelector('.home86'),skip=doc.createElement('button');
+  const still=G.matchMedia?.('(prefers-reduced-motion: reduce)').matches||G.Q4J?.state?.reduce;
+  root.classList.add('landing93');
+  const controls=root.querySelectorAll('.skyline72,.pier72,.dock92,.log87');
+  controls.forEach(el=>el.inert=true);
+  skip.type='button';skip.className='week93';skip.textContent='TUẦN '+number(s.week);
+  skip.setAttribute('aria-label','Tuần '+s.week+' · Bỏ qua');
+  root.append(skip);skip.focus({preventScroll:true});
+  const timer=setTimeout(finish,still?1150:3400);
+  function finish(){
+   clearTimeout(timer);dlg.removeEventListener('close',finish);
+   if(!root.isConnected)return;
+   root.classList.remove('landing93');skip.remove();
+   controls.forEach(el=>el.inert=false);
+   if(dlg.open)root.querySelector('.mission72').focus({preventScroll:true});
+  }
+  skip.onclick=finish;dlg.addEventListener('close',finish);
+ }
  function island(alert){
   const d=dayIndex(),night=s.slot%2;
   const x=button('exit',icon('x'),'exitIsland72','aria-label="Đóng"');
@@ -1085,6 +1105,10 @@
   if(view==='viec'){errandsView(clock(),focusCode);return}
   if(map){
    dlg.innerHTML=island(alert);
+   if(!alert&&s.week>1&&s.slot===0&&s.arrived93!==s.week){
+    s.arrived93=s.week;
+    if(save()){arrival93();return}
+   }
    const target=focusCode||'mission';
    dlg.querySelector('[data-life="'+target+'"]')?.focus?.({preventScroll:true});
    return;

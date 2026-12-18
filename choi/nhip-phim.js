@@ -85,7 +85,7 @@
   let pursuit=false,watch=false;
   if(field&&!warmed&&!pursued&&!wave&&!next&&!traced&&age<3.2&&enemies.some(e=>!e.dead&&e.hp>0)){
    warmed=true;
-   try{G.Q84Film?.warm?.('pursuit')}catch(error){console.warn('Q84Film',error)}
+   try{G.Q444Cut?.warmSkill?.()}catch(error){console.warn('Q84Film',error)}
   }
   if(field&&age>=1.8&&(!pursued||!watched)){
    for(const mob of enemies){

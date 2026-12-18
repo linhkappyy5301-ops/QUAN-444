@@ -97,14 +97,27 @@ body.ready82 #life72 .home86 .goals72 small:after{content:' ◆'}
 #life72 .home86 .map87 .pier72 .disc72 svg{width:1.13em;height:1.13em}
 #life72 .home86 .map87 .pier72 strong{min-width:0;padding:.27em .55em;font-size:1em}
 #life72 .home86 .map87 .pier72 strong small{display:none}
-#life72 .home86 .map87 button.mission72{--py:73%}
+#life72 .home86 .map87 button.mission72{--py:61%}
 #life72 .home86 .map87 .mission72 .disc72{width:2.57em;height:2.57em}
 #life72 .home86 .map87 .mission72 strong{font-size:1.13em;padding:.33em .7em}
 body.ready82 #life72 .home86 .map87 .goals72 .disc72{box-shadow:0 0 0 2px #c8ff72,0 0 12px #9dff60}
 @container (max-height:360px){
  #life72 .home86 .map87 button.pier72{--top87:19%;--low87:77%;--left87:17%;--right87:83%}
- #life72 .home86 .map87 button.mission72{--py:76%}
+ #life72 .home86 .map87 button.mission72{--py:62%}
 }
 @container (min-aspect-ratio: 3/2){
  #life72 .home86 .map87 button.pier72{--left87:22%;--right87:78%}
 }
+#life72 .home86 .map87 button.pier72:after{display:none}
+#life72 .home86.landing93 .map87{grid-area:auto;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#life72 .home86.landing93 .terrain72{height:100%;width:max(100%,150cqh);top:50%;transform-origin:50% 91%}
+#life72 .landing93 :is(.skyline72,.pier72,.dock92,.log87){visibility:hidden}
+#life72 .home86 button.week93{position:absolute;inset:0;z-index:9;width:100%;height:100%;border:0;align-items:start;padding-top:11dvh;
+ color:#ffebc2;font:400 clamp(34px,7vmin,74px)/1.25 var(--punk)!important;text-shadow:2px 3px #7f2214,0 3px 14px #000;
+ background:linear-gradient(#031115e8,transparent 36%,transparent 92%,#031115)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #life72 .landing93 .terrain72{animation:port93 3.3s ease-out both}
+}
+@keyframes port93{from{transform:translate(-50%,-50%) scale(1.45)}to{transform:translate(-50%,-50%) scale(1)}}
+#life72 .home86.landing93{padding:0;isolation:isolate}
+#life72 .home86.landing93 .map87{grid-area:1/1/-1/-1;position:relative;z-index:0}
