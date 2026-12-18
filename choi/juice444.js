@@ -273,7 +273,7 @@ const group=[],push=[];
 function separateCrowd(dt){
  if(mode!=='play'||!player||dt<=0)return;
  for(const e of enemies){
-  if(e.dead||e.type!=='crawler'||e.ai||e.qAI||e.qWarn||e.frozen||e.stun||dist(e,player)>=290)continue;
+  if(e.dead||e.type!=='crawler'||e.ai||e.qAI||e.qWarn||e.c80?.hold||e.frozen||e.stun||dist(e,player)>=290)continue;
   const v=push[group.length]??={};v.x=v.y=0;group.push(e);
  }
  for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++){

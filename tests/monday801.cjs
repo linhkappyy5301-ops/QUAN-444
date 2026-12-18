@@ -69,7 +69,7 @@ const url=pub||require('node:url').pathToFileURL(path.resolve(__dirname,'../choi
   await tap('[data-life=flip-b]');await wait('[data-life=record].step801');
   await p.waitForTimeout(310);await tap('[data-life=record]');await wait('.day801');
   const end=await get();assert.deepEqual([end.slot,end.clues,end.rep,end.art,end.mix.witness],[2,2,2,1,'Tín Radio']);
-  assert.deepEqual(await p.evaluate(()=>Q72Life.collection()),{songs:3,totalSongs:9,heroes:1,totalHeroes:6,samples:0,totalSamples:37});
+  assert.deepEqual(await p.evaluate(()=>Q72Life.collection()),{songs:3,totalSongs:9,heroes:1,totalHeroes:6,samples:0,totalSamples:47});
   await reload();await wait('.day801');assert.deepEqual(await get(),end);
   await layouts('end','.day801');
   await tap('[data-life=finish801]');await wait('.mission72');assert.match(await p.locator('#lifeTitle72').innerText(),/Thứ Ba/i);

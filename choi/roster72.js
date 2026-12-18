@@ -51,7 +51,9 @@ function showRoster72(d){
   $('form72').setAttribute('aria-pressed',String(evolved));
   $('job72').textContent=evolved?c.evolution:bio[shown][1];
   if(!evolved&&shown<3)globalThis.Q444Skins?.refresh?.();
-  stageActor73(shown,evolved);
+  // Use the intact, native-resolution pose. The combat rig is segmented
+  // for small, moving sprites and can split the hands at portrait size.
+  $('figure72').draggable=false;
  }
  function choose(i){
   shown=i;evolved=false;
@@ -92,43 +94,4 @@ function showRoster72(d){
  $('backSelect').onclick=menu;
  $('enterHero').onclick=()=>{if(ready(shown))ldBoard(true)};
  choose(ready(chosen)?chosen:0);
-}
-
-// The same joint and prop animation as the street. Keep the source poster
-// visible through loading, reduced motion, and the original costume atlas.
-function stageActor73(i,evo){
- const G=globalThis,box=$('actor72'),photo=$('figure72');
- const skin=['current','currentDung','currentLinh'][i];
- if(!box.isConnected||!G.Q73Rig||G.Q4J?.state?.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches||
-    (!evo&&skin&&(G.Q444Skins?.[skin]||'original')!=='original'))return;
- const cv=document.createElement('canvas'),pen=cv.getContext('2d');
- if(!pen)return;
- cv.id='stageActor73';cv.setAttribute('aria-hidden','true');box.appendChild(cv);
- const bird=i===3&&evo;
- let start=0,shown=false,last=-100,w=0,h=0;
- function draw(t){
-  if(mode!=='select'||!cv.isConnected)return;
-  if(document.hidden||t-last<40){requestAnimationFrame(draw);return}
-  last=t;
-  const W=box.clientWidth,H=box.clientHeight;
-  if(W&&H){
-   if(w!==W||h!==H){
-    w=W;h=H;
-    const ratio=Math.min(2,G.devicePixelRatio||1,820/Math.max(w,h));
-    cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio);
-   }
-   const time=shown?(t-start)/1000:0;
-   const aim=evo&&time<.64;
-   const height=Math.min(h*(evo?.856:.945),w/(evo?[.81,1.02,1.45,2.53,1.36,1.12][i]:[.64,.92,.97,.71,1.02,.72][i]));
-   pen.setTransform(cv.width/w,0,0,cv.height/h,0,0);pen.clearRect(0,0,w,h);
-   pen.save();
-   pen.translate(w*(bird?.565:i===4?.53:i===2?.508:.5),bird?h*.53+34*height/51:h*.983);
-   const ok=G.Q73Rig.draw(pen,{i,evo,face:1,dx:1,dy:0,move:aim?'evolve':'idle',time,progress:aim?time/.64:0,height});
-   pen.restore();
-   if(ok&&!shown){shown=true;start=t;photo.style.visibility='hidden';cv.classList.add('lit73')}
-   if(!ok&&!shown&&photo.complete&&photo.naturalWidth===0)return;
-  }
-  requestAnimationFrame(draw);
- }
- requestAnimationFrame(draw);
 }

@@ -142,7 +142,7 @@
   const im=sg.img(sheet),scene=S.scene(),freeze=still(),r=Q4.R;
   if(freeze)t=0;
   ctx.save();ctx.imageSmoothingEnabled=true;
-  if(im&&scene!==1)ferry(im,t,freeze);
+  if(im&&scene!==1&&!['lo81','mai81'].includes(Q4.spec?.theme))ferry(im,t,freeze);
   if(scene===1||scene===2){
    for(let x=r.x0+278;x<r.x1;x+=530){
     const p=pr(x,r.y0+(r.y1-r.y0)*.34);

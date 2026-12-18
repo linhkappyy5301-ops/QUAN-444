@@ -48,6 +48,8 @@
 /* Let cloth, wet stone and projected diagonals survive fractional phone scaling.
    Keep the brass dials and the red action key. Let less chrome sit over the fight. */
 body.u4 #app #viewport #game{image-rendering:auto}
+/* The box already fills the viewport. Avoid a composited half-pixel offset. */
+body.u4:not(.u4touch) #app #viewport #game{left:0;top:0;transform:none}
 body.u4:not(.ui57-contrast) #app #viewport .crt{
  background:linear-gradient(180deg,#0719261f,transparent 21%,transparent 76%,#020e182b);
  box-shadow:inset 0 0 50px #05101e44

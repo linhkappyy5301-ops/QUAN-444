@@ -22,13 +22,15 @@
  role('meo','Thính tai','Nghe tiếng đánh và chạy đến chỗ phát ra.','Ra đòn rồi đổi vị trí.');
  role('crawler','Săn bầy','Tách sang hai bên khi truy đuổi.','Lùi qua khe hẹp để tách bầy.');
  role('zombie64','Lây nhiễm','Ghì lấy người dân trước khi cắn.','Đánh ngay khi nó giữ người.');
+ const local=G.Q81AI;
+ if(local)for(const id of Object.keys(Q4_EN))if(local.has(id))notes[id]=local.profile(id);
  function profile(id){
   const h=G.Q62Hem?.byId[id];
   if(h){
    const [tell,...more]=h.tip.split('. ');
    return {label:h.call,tell:tell+'.',weak:more.join('. ')};
   }
-  return notes[id]||null;
+  return notes[id]||local?.profile(id)||null;
  }
  const live=()=>mode==='play'&&player&&q4Challenge()&&
   !Q4.spec.boss&&!Q4.spec.dem&&Q4.spec.song==null&&(!Q4.spec.sg||G.Q80Director?.active())&&
@@ -37,7 +39,7 @@
  const ready=e=>!e.dead&&!(e.lwSpawn>0||e.frozen>0||e.stun>.18);
  const open=(a,b)=>Q76Danger.open(a,b);
  const aim=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
- const crowded=()=>G.Q67Threat?.active||enemies.some(e=>!e.dead&&
+ const crowded=()=>G.Q67Threat?.active||local?.busy()||enemies.some(e=>!e.dead&&
   (['burrow','counter','reveal'].includes(e.c80?.phase)||e.qState==='slam'));
  const near=(a,b,r)=>Math.abs(a.x-b.x)<r&&Math.abs(a.y-b.y)<r&&dist(a,b)<r;
  const seen=new Set();
@@ -203,6 +205,7 @@
    if(m.link)m.link.c80.ward=e;
   }
  }
+ const localTools=Object.freeze({advance,expose,say,crowded,arc,tether});
  function step(dt){
   if(!(dt>0)||!live())return;
   advice-=dt;
@@ -225,7 +228,8 @@
     continue;
    }
    if(m.armour)track(e,m,dt);
-   if(m.wing)flight(e,m,dt);else ground(e,m,dt);
+   if(local?.has(m.id))local.step(e,m,dt,localTools);
+   else if(m.wing)flight(e,m,dt);else ground(e,m,dt);
    if(mode!=='play')return;
    if(m.id==='cot'&&linked(e,m)){
     const t=m.link;
@@ -255,6 +259,7 @@
   // and homing moths. The shooter's new position cannot turn a shot around.
   const prior=e.stun;
   let blocked=false,weak=false;
+  if(n>0&&local?.has(m.id))n*=local.hit(e,m,localTools);
   if(m.armour&&own){
    const a=shot?Math.atan2(-shot.vy,-shot.vx):aim(e,player);
    const dot=Math.cos(a-m.face);
@@ -319,6 +324,7 @@
   ctx.fillStyle='#fff';ctx.fillRect(p[0]+(q[0]-p[0])*k-2,p[1]+(q[1]-p[1])*k-2,4,4);
  }
  function tell(e,m,t){
+  if(local?.has(m.id))return local.draw(e,m,localTools);
   const k=m.total?1-m.time/m.total:0;
   if(m.phase==='crate'){
    streetKit60.crate({x:e.x-20,y:e.y-16,w:40,d:32,seed:e.phase},t);

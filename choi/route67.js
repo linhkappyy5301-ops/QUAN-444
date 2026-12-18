@@ -36,6 +36,7 @@
   const rooted=pressure&&!s.dem&&still>(G.Q64Brains.alert ? .60 : .85)&&flank<=0;
   const ready=pressure&&!s.dem&&reply<=0&&G.Q64Brains.alert;
   if((wait>0&&!rooted&&!ready)||player.inv>.5||book.fx.some(f=>!f.done&&f.dmg))return ans;
+  if(G.Q81AI?.busy()||G.Q81Weather?.warning())return ans;
   const r=LD_RANKS.indexOf(ldContract.rank);
   // Hold the firing lane, including a short distance behind the shooter.
   // Moving sideways beats the fixed line. A stun interrupts the windup.

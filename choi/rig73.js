@@ -49,15 +49,15 @@
   {key:'linh-new',belt:[141,244],neck:[151,145],arm:[177,183],ink:'#281e2b',fabric:'#453548',
    legs:[[120,249,82,316,52,373,0,139],[163,249,189,316,205,373,137,272]],hem:235,
    cuts:{
-    hat:[46,24,196,26,218,94,216,153,157,153,112,149,60,147],
+    hat:[46,24,196,26,218,94,198,139,182,150,155,150,138,144,125,145,77,141,47,129],
     body:[77,155,124,138,167,151,186,175,176,220,199,257,135,255,89,278,59,287,77,248,106,228,116,189],
     pack:[0,62,58,76,67,149,60,180,101,213,94,254,52,253,0,154],
-    hand:[50,153,104,147,152,148,150,172,134,181,93,196,61,188],
+    hand:[50,153,104,147,135,145,153,151,154,156,147,160,143,173,116,175,109,190,94,197,61,191],
     bow:[199,0,314,0,315,254,236,328,214,310,239,261,265,233,278,186,254,186,236,205,183,206,169,164,268,160,293,158,273,109,246,67,212,35]}},
   {key:'linh-evo',belt:[254,235],neck:[258,151],arm:[285,179],ink:'#24253e',fabric:'#536698',
    legs:[[216,259,176,328,152,378,112,235],[271,259,309,328,328,378,244,378]],hem:261,
    cuts:{
-    hat:[171,41,298,41,305,106,297,153,251,150,204,145,166,141],
+    hat:[171,41,298,41,305,106,287,149,266,149,247,141,204,143,166,141],
     body:[183,157,226,144,272,149,292,178,288,221,324,273,272,281,253,306,187,299,136,318,169,269,209,225,212,191],
     pack:[0,0,175,0,179,135,221,177,200,211,146,198,72,192,0,162],
     cloth:[0,219,104,201,136,176,215,176,192,236,118,282,81,359,0,354],
@@ -105,6 +105,21 @@
   }
   if(r===data[1]&&assets['duy-attack']?.naturalWidth){
    p.claw=cut(assets['duy-attack'],[295,353,318,334,362,335,419,348,425,400,296,400]);
+  }
+  if(p.hand){
+   // The reference cel has its own drawing hand and arrow over the collar.
+   // Fill only the occluded fabric on the cached chest before posing the
+   // independent arm. Both archer forms share this shoulder landmark.
+   const c=p.body.cv.getContext('2d'),ice=r===data[5];
+   c.save();c.resetTransform();c.translate(-p.body.x+(ice?113:0),-p.body.y+(ice?-3:0));
+   polygon(c,[77,154,118,138,154,139,184,157,190,178,175,190,154,201,119,182,100,183,89,177],r.ink);
+   polygon(c,[86,156,120,142,154,143,177,157,183,175,166,195,122,179,93,174],ice?'#8da4d7':'#514050');
+   polygon(c,[118,144,158,145,174,158,167,178,156,191,139,170],ice?'#e2efff':'#fff3e7');
+   polygon(c,[129,144,156,145,161,158,156,173,141,159],ice?'#7583b2':'#df9268');
+   line(c,115,149,124,183,4,ice?'#edf3ff':'#322637');
+   line(c,167,157,178,176,3,ice?'#cadcff':'#38273a');
+   if(ice)crystal(c,1,156,180,10,0);
+   c.restore();
   }
   if(p.knee){
    // Dũng's rolled sleeve and leather straps are static on the chest.
@@ -435,7 +450,17 @@
   if(!G.nb3Pose||typeof assets==='undefined'||!data[2*i+(+!!evo)]||skin!=='original')return false;
   const r=data[2*i+(+!!evo)],im=assets[r.key];
   if(!im?.naturalWidth||im.complete===false||!im.naturalHeight||typeof document==='undefined')return false;
-  const p=prepare(r,im),h=o.height||(evo?(i===2?82:84):[75,70,72][i]);
+  const h=o.height||(evo?(i===2?82:84):[75,70,72][i]);
+  // At rest the intact source has finer detail than the joint atlas.
+  // Keep the foot pivot identical to the next stride and the same scale.
+  if(move==='idle'&&!o.run){
+   const w=h*im.naturalWidth/im.naturalHeight;
+   const lift=i===2&&evo?(19+7*Math.sin(t*5.4))*h/400:0;
+   c.save();c.globalAlpha*=alpha;c.imageSmoothingEnabled=true;
+   c.scale(face,1);c.drawImage(im,-r.belt[0]*h/400,-h-lift,w,h);
+   c.restore();return true;
+  }
+  const p=prepare(r,im);
   const k=lim(o.progress||0);
   const isRun=move==='run'||move==='walk',run=o.run??(+isRun),phase=cycle-Math.floor(cycle);
   const s=run?G.nb3Pose(move==='walk'?'walk':'run',phase*8):null;

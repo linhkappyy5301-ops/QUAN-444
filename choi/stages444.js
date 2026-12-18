@@ -127,6 +127,8 @@ function q4Layout(spec){
   let ok=true;
   for(let kind of spec.kinds){let K=Q4_KINDS[kind],placed=false;
    let slots=ldShuffle([()=>({x:R.x0+150+q4R()*90,y:R.y0+10}),()=>({x:R.x1-150-K.w-q4R()*90,y:R.y0+10}),()=>({x:(R.x0+R.x1)/2-K.w/2+(q4R()-.5)*120,y:mid-K.d/2+(q4R()-.5)*60}),()=>({x:R.x0+160+q4R()*80,y:R.y1-K.d-12}),()=>({x:R.x1-170-K.w-q4R()*60,y:R.y1-K.d-12})]);
+   const anchor=globalThis.Q81Weather?.lot(spec,kind,K,R,tries);
+   if(anchor)slots.unshift(()=>anchor);
    for(let s of slots){let p=s(),b={x:Math.round(p.x),y:Math.round(p.y),w:K.w,d:K.d,h:kind==='chungcu'?Math.round(165+q4R()*40):K.h,kind,shop:K.shop||null,name:K.name,seed:Math.floor(q4R()*999),k:kind==='chungcu'?q4Pick([7,8,10]):Math.floor(q4R()*4),sign:Q4_SIGNS[spec.zone]?q4Pick(Q4_SIGNS[spec.zone]):K.name};if(fits(b)){list.push(b);placed=true;break}}
    if(!placed){ok=false;break}}
   if(!ok)continue;
@@ -221,6 +223,10 @@ function q4NextWave(c){
 // ---------- Vào ải ----------
 function q4Enemy(type,x,y,k){let E=Q4_EN[type]||Q4_EN.crawler,hp=Math.round(E.hp*ldDifficulty()*(typeof q4Scale==='function'?q4Scale():1)),base=E.q?E.base:type;
  let e={x,y,baseX:x,baseY:y,type:base,hp,max:hp,hit:0,stun:0,marked:0,frozen:0,dead:false,atk:0,dir:1,phase:k,ai:!!E.ai,st:'move',t:0,cool:1+q4R()*1.6,z:type==='bat'?46:0,ang:q4R()*6.28,spin:q4R()<.5?-1:1};
+ if(globalThis.Q81Atlas?.byId[type]){
+  e.type='crawler';e.qKind=type;e.qSpecialAt=Infinity;e.atk=60;
+  return e;
+ }
  if(E.q){e.qKind=type;e.qAI=E.q;e.qState='idle';e.qTime=0;e.qNext=areaTime+1.1+q4R()*1.2;e.qStrike=false}
  else if(!E.ai){let V=(Q4_VARIANTS[Q4.zone]||Q4_VARIANTS[0])[base];if(V&&q4R()<.75){e.qKind=q4Pick(V);e.qSpecialAt=areaTime+2.5+q4R()*2}}
  return e}
@@ -277,7 +283,7 @@ function q4WaveLine(s){
  const lead=['Quất láng luôn!','Dũng ơi, chụp cháy máy luôn!','Linh ơi, tới nữa kìa!','Thầy ơi, còn đứa trốn điểm danh!','Đừng để tụi nó tắt đèn!'];
  const urgent=party[active].hp<party[active].maxhp*.30;
  const line=urgent?'Coi chừng, còn ít máu!':s.i===0&&!s.dem?lead[active]:
-   byBlock[s.theme]||'Có tiếng chân sau lưng.';
+   globalThis.Q81Atlas?.maps[s.theme]?.line||byBlock[s.theme]||'Có tiếng chân sau lưng.';
  return 'Đợt 2 · '+line;
 }
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
@@ -518,14 +524,18 @@ function q4RightWall(){let R=Q4.R,H=stage?60:44,col=stage?'#2f3d38':'#463e46';si
 // The quay, roadway and wet light paths are baked in projected coordinates.
 // The camera only translates the result. Keep the random stream local to the surface.
 const wetQuay444=(()=>{
- let room, plate, left, top, gleams, material;
+ let room, plate, left, top, gleams, material, vista81, surface81, density=1, pw, ph;
  function bake(R,scene){
   const dawn=scene===2,drain=scene===1;
   const W=R.x1-R.x0,H=R.y1-R.y0, X=IX*IZOOM,Y=IY*IZOOM;
   const w=Math.ceil(X*W+Y*H),h=Math.ceil((X*H+Y*W)*ID)+136;
   const ox=440,oy=Math.ceil(Y*W*ID)+136,c=document.createElement('canvas');
-  c.width=w+ox*2;c.height=h+440;
+  // Render the static floor once at the output density. Keep the buffer
+  // bounded and all projection, light and collision units in world space.
+  pw=w+ox*2;ph=h+440;
+  c.width=Math.ceil(pw*density);c.height=Math.ceil(ph*density);
   const g=c.getContext('2d');if(!g||g===ctx||typeof g.createLinearGradient!=='function'||!g.createLinearGradient(0,0,1,0)?.addColorStop)return;
+  if(density!==1)g.scale(density,density);
   let seed=444+scene*122+W;
   const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
   const rect=(x,y,a,b,col)=>{g.fillStyle=col;g.fillRect(x|0,y|0,a|0,b|0)};
@@ -562,20 +572,20 @@ const wetQuay444=(()=>{
   // Reflected skyline. Vertical columns break into short wind-driven wavelets.
   const water=g.createLinearGradient(0,0,0,h+220);
   const colors=dawn?['#a46861','#5b3c50','#282039','#111626']:drain?['#18475a','#103044','#091b27','#04101b']:['#204059','#12253b','#091a2c','#070f20'];
-  colors.forEach((col,j)=>water.addColorStop(j/3,col));rect(0,0,c.width,c.height,water);
-  if(material)globalThis.Q73Quay.surface(g,material,'river',0,0,c.width,c.height);
+  colors.forEach((col,j)=>water.addColorStop(j/3,col));rect(0,0,pw,ph,water);
+  if(material)globalThis.Q73Quay.surface(g,material,'river',0,0,pw,ph);
   for(let j=0;j<23;j++){
    const x=j%2?rnd()*(ox+180):ox+w-210+rnd()*(ox+200);
    if(x>ox+230&&x<ox+w-220)continue;
    band(x,rnd()*h*.7,8+rnd()*39,90+rnd()*275,dawn?'#f59660':j%4?'#439bc4':'#ff6451',dawn?'#ffd07c':'#b6fff7',.23);
   }
   if(dawn)band(ox-35,oy-58,77,445,'#ff923c','#ffe296',.87);
-  grain(true,0,0,c.width,c.height);
+  grain(true,0,0,pw,ph);
   // Let the far water meet the existing skyline without a diagonal cut.
   const fade=g.createLinearGradient(ox,oy-62,ox+12,oy+5);
   fade.addColorStop(0,'#00000000');fade.addColorStop(1,'#000000');
   g.globalCompositeOperation='destination-in';
-  rect(0,0,c.width,c.height,fade);
+  rect(0,0,pw,ph,fade);
   g.globalCompositeOperation='source-over';
   // Damp vertical concrete face directly beneath the deck.
   for(let j=0;j<2;j++){
@@ -691,23 +701,31 @@ const wetQuay444=(()=>{
   }
   g.restore();left=ox;top=oy;
   globalThis.Q802Quay?.bake(g,R,scene,at,gleams);
+  globalThis.Q81Scenery?.bake(g,R,Q4.spec?.theme,at);
   return c
  }
  return function(R,t){
   if(typeof document==='undefined'||!document.createElement)return false;
   const scene=globalThis.Q4Street?.scene?.()??(stage?1:0);
   const atlas=globalThis.Q73Quay?.material();
-  if(room!==R||material!==atlas){room=R;material=atlas;plate=bake(R,scene)}
+  const pic81=globalThis.Q81Scenery?.vista(Q4.spec?.theme);
+  const floor81=globalThis.Q81Materials?.tile(Q4.spec?.theme,2);
+  const output=ctx.canvas?.width/VW||1;
+  const scale=output>=1.45?1.5:output>=1.18?1.25:1;
+  if(room!==R||material!==atlas||pic81!==vista81||floor81!==surface81||density!==scale){
+   surface81=floor81;room=R;material=atlas;vista81=pic81;density=scale;plate=bake(R,scene);
+  }
   if(!plate)return false;
   const p=pr(R.x0,R.y0),x=Math.round(p[0]-left),y=Math.round(p[1]-top);
   ctx.save();
+  if(density>1)ctx.imageSmoothingEnabled=true;
   // On tall phones extend the last dark water band to the safe-area edge.
-  if(y+plate.height<VH){
-   const gap=VH-y-plate.height;
-   ctx.drawImage(plate,0,plate.height-152,plate.width,152,x,y+plate.height,plate.width,gap)
+  if(y+ph<VH){
+   const gap=VH-y-ph;
+   ctx.drawImage(plate,0,(ph-152)*density,pw*density,152*density,x,y+ph,pw,gap)
   }
-  const sx=Math.max(0,-x),sy=Math.max(0,-y),w=Math.min(VW-x,plate.width)-sx,h=Math.min(VH-y,plate.height)-sy;
-  if(w>0&&h>0)ctx.drawImage(plate,sx,sy,w,h,x+sx,y+sy,w,h);
+  const sx=Math.max(0,-x),sy=Math.max(0,-y),w=Math.min(VW-x,pw)-sx,h=Math.min(VH-y,ph)-sy;
+  if(w>0&&h>0)ctx.drawImage(plate,sx*density,sy*density,w*density,h*density,x+sx,y+sy,w,h);
   if(!globalThis.Q4J?.state?.reduce)for(const [a,v,ink] of gleams){
    if(x+a<0||x+a>VW||y+v>VH||y+v< -116)continue;
    ctx.fillStyle=ink;
@@ -728,6 +746,7 @@ drawGround=function(t){
  ground(R.x0-12,R.y0,R.x1-R.x0+24,R.y1-R.y0+10,stage?'#16201e':'#1c1f26','#4a4f4a');
  globalThis.Q802Quay?.begin();
  const wet=wetQuay444(R,t);
+ globalThis.Q81Scenery?.backdrop(t);
  if(!wet&&!globalThis.Q4Street?.street(t))for(let x=R.x0;x<R.x1;x+=44)for(let y=R.y0;y<R.y1;y+=44){if(!inView(x+22,y+22,60))continue;let v=hash(x,y),w=Math.min(44,R.x1-x),d=Math.min(44,R.y1-y);
   ground(x,y,w,d,tiles[Math.floor(v*4)],id==='san'?'#2a1a14':id==='bom'?'#151a1c':'#20262c80');
   if(id==='bom'){for(let a=6;a<w;a+=8)ground(x+a,y+2,1.5,d-4,'#1a2022')}else if(id==='san'){if(v>.85)ground(x+6,y+6,32,32,'#6a4a3e')}
@@ -747,6 +766,7 @@ drawGround=function(t){
  for(let b of buildings)if(!b.cover&&b.solid!==false)ground(b.x-8,b.y-6,b.w+16,b.d+16,'#05060730');
  globalThis.Q73Quay?.shore(t);
  globalThis.Q67Street?.deck(t);
+ globalThis.Q81Weather?.paint();
  globalThis.Q59FX?.floorImpact?.();
  if(!globalThis.Q4Street?.rail())q4BackWall(t);q4RightWall();
  // Báo hiệu: dị thể sắp xuất hiện, hướng bắn, hướng vồ

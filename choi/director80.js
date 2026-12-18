@@ -229,6 +229,7 @@
   if(infection.seeded&&!line.includes('zombie64'))line[line.length-1]='zombie64';
   if(outbreak){infection.seeded=true;infection.cap=1}
   if(infection.seeded){infection.cap=Math.min(1,infection.cap);record.infection=true}
+  G.Q81Atlas?.populate(line,s,d,history);
   Q4.spawns=[];Q4.waves=wavesFor(line,rank,true);
   // A clue can hold the initial wave. Keep it in the normal queue to
   // prevent premature dialogue, stage completion or a hidden reward.

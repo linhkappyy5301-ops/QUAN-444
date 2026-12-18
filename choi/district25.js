@@ -266,7 +266,7 @@ function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[a
  let dx=IX*sx-IY*sy,dy=IY*sx+IX*sy,dd=Math.hypot(dx,dy);if(dd>.08){dx/=Math.max(1,dd);dy/=Math.max(1,dd);if(!p.dash){p.dx=dx/(Math.hypot(dx,dy)||1);p.dy=dy/(Math.hypot(dx,dy)||1);if(Math.abs(sx)>.08)p.face=sx<0?-1:1}}else{dx=dy=0}// Only the held repeat needs a target. A fresh key/touch and a buffered tap
  // still go through the normal wind-up, even in an empty street.
  if((keys.j||keys.attack)&&atkCD<=0&&!globalThis.Q444LivingWorld?.state?.pending&&basicTarget75(active))attack(true);
- let speed=pace72(c);if(p.dash){dx=p.dx;dy=p.dy;speed=510;if(Math.random()<.4)burst(p.x,p.y,'#aaf1bd',2)}
+ let speed=pace72(c)*(globalThis.Q81Weather?.pace(dx,dy)??1);if(p.dash){dx=p.dx;dy=p.dy;speed=510;if(Math.random()<.4)burst(p.x,p.y,'#aaf1bd',2)}
  // Reverse on the next simulation step at normal phone rates. Brake after
  // dashes and on release so momentum cannot push a thumb past a pickup.
  const instant=p.dash||(typeof U4!=='undefined'&&U4.grid);
@@ -879,7 +879,7 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
- if(globalThis.Q4Street)globalThis.Q4Street.weather(t);
+ if(globalThis.Q4Street){globalThis.Q4Street.weather(t);globalThis.Q81Scenery?.weather(t)}
  else {ctx.fillStyle=stage?'#8cc4b732':'#d0c8cc35';for(let i=0;i<75;i++){let x=(i*137.8+t*(18+i%5*3))%VW,y=(i*73.7+t*(95+i%7*6))%VH;ctx.fillRect(x,y,1,4)}}
  if(!globalThis.Q73Quay?.grade()){let v=ctx.createRadialGradient(VW*.5,VH*.55,145,VW*.5,VH*.55,VW*.62);v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');ctx.fillStyle=v;ctx.fillRect(0,0,VW,VH);}
  if(flash>0){ctx.fillStyle='rgba(199,245,255,'+flash*.65+')';ctx.fillRect(0,0,VW,VH)}

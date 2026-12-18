@@ -11,6 +11,14 @@
  }
  for(const m of G.Q62Hem.list)add(m.id,m.name,'Hẻm đêm',m.src);
  for(const m of G.Q4SG.USABLE)add(m.id,m.name,'Sài Gòn',m.asset);
+ // Keep live sightings separate from collected bottles, cards and summons.
+ // Append before reading the album, so every previously found species survives.
+ const fieldKey='qt444-field81-v1',sightings=new Set(),field=G.Q81Atlas;
+ for(const m of field?.list||[])add(m.id,m.name,field.terrain(m.theme).short,null,m.id);
+ try{
+  const ids=JSON.parse(localStorage.getItem(fieldKey)||'[]');
+  if(Array.isArray(ids))for(const id of ids)if(field&&Object.hasOwn(field.byId,id))sightings.add(id);
+ }catch{}
  function read(){
   try{
    const raw=JSON.parse(localStorage.getItem(key)||'{}');
@@ -58,13 +66,20 @@
  }
  // Nhận diện hồ sơ sống mới bằng thay đổi của sổ gốc. Không tự ghi thẻ, XP hoặc tiến độ.
  function known(){
-  return new Set([...G.Q444Next.scans(),...G.Q62Hem.seen,...Object.keys(G.Q4SG.state.seen)]);
+  return new Set([...G.Q444Next.scans(),...G.Q62Hem.seen,...Object.keys(G.Q4SG.state.seen),...sightings]);
  }
  function normalScan(args){
   if(!eligible()||scanCD>0)return normal.apply(null,args);
   const n=archive.length,before=known(),bits=G.Q4DEM?.book.scans||0;
   const result=normal.apply(null,args);
   if(mode!=='play'||scanCD<=0)return result;
+  if(field&&sightings.size<field.list.length&&enemies.some(e=>field.byId[e.qKind])){
+   const prev=sightings.size;
+   for(const e of targets(player,160)){
+    if(e.marked>0&&e.hp>0&&field.byId[e.qKind])sightings.add(e.qKind);
+   }
+   if(sightings.size!==prev)try{localStorage.setItem(fieldKey,JSON.stringify([...sightings]))}catch{}
+  }
   const fresh=[...known()].filter(k=>!before.has(k)).map(k=>types.get(k)).filter(Boolean);
   const changed=(G.Q4DEM?.book.scans||0)&~bits;
   for(const [i,m] of (G.Q4DEM?.maps||[]).entries())if(changed&(1<<i))fresh.push({name:m.boss,src:'assets/tape/monsters/'+m.monster+'.webp'});
@@ -137,6 +152,7 @@
   bao:['Bắn bào tử','Vệt ngắm ghim vào chỗ bạn đứng.','Bước ngang qua vệt, núp sau tường.']
  };
  function habitat(id){
+  if(field?.byId[id])return field.byId[id].place+' · kèo thường';
   const sg=G.Q4SG.MON[id];
   if(sg){
    const ranks=['F','E','D','C','B','A','S'];
@@ -228,7 +244,7 @@
     node.getContext('2d').drawImage(image,(node.width-k*image.width)/2,(node.height-k*image.height)/2,k*image.width,k*image.height);
     return true;
    }
-   if(!place()){
+   if(!place()&&!G.Q81Art?.ready?.(id,place)){
     const img=new Image();img.onload=place;img.src='assets/hem67/'+(id==='meteor'||id==='sos'?'night':'alley')+'.webp';
    }
   }

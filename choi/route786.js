@@ -41,6 +41,18 @@
   add('bandage','rest','Tạt vào trạm y tế','Cô y tá còn một cuộn băng sạch.','aomua',-rate(7),{weight:fixed?2:.4});
   add('film','guard','Nhờ Dũng soi âm bản','Lộ điểm yếu của từng dị thể.','denpin',0);
   if(!fixed){
+   if(G.Q81Atlas?.ordinary(ldContract)){
+    const variants=[
+     ['phao81','guard','Bám phà qua bến','Nước đẩy cả bầy. Lướt cắt dòng triều.','giosong',6],
+     ['mai81','rush','Băng qua sân thượng','Chạy xuôi gió để đuổi kịp Diều Đứt.','deplao',7],
+     ['cho81','guard','Che bạt chợ mưa','Dụ quái vào vũng nước sắp phóng điện.','radio',6],
+     ['lo81','rush','Qua lò đúc Tôn Đản','Né lửa đỏ. Vỉ nguội màu xanh hồi EN.','satnung',9]
+    ];
+    for(const [id,type,title,hint,perk,pct] of variants){
+     if(Q4.plan.slice(0,next.i).some(s=>s.theme===id))continue;
+     add(id,type,title,hint,perk,rate(pct),{map:id,weight:G.Q81Atlas.maps[id].zone===z?3.6:1.7});
+    }
+   }
    add('rush','rush','Lao thẳng vào ổ quái','Thêm 2 quái. Chúng ra đòn dồn dập hơn.','satnung',rate(16),{count:2,weight:2+r/3});
    add('market','rest','Ghé cô Tư ở chợ đêm','Sang chợ Tôn Đản, bớt '+less+' quái.','aomua',-rate(8),{map:'cho',count:-less,weight:z===2?5:2.7});
    add('rescue','guard','Chạy về phía tiếng kêu','Đến gần cứu người ở sân chung cư trong 35 giây.','dasat',0,{map:'san',bonus:rate(14),weight:z===0?3:2});
@@ -118,7 +130,8 @@
   const perk=Q4K.api.PERKS.find(p=>p.id===a.perk);
   close();
   if(a.map){
-   const [z,zone,kinds]=maps[a.map];
+   const m=G.Q81Atlas?.maps[a.map];
+   const [z,zone,kinds]=m?[0,m.zone,m.kinds]:maps[a.map];
    delete next.sg;
    Object.assign(next,{z,zone,theme:a.map,kinds:kinds.slice(),kiosk:null,down:!z&&Q4.plan[next.i+1]?.z===1});
   }

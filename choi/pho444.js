@@ -6,21 +6,21 @@
  if(!G.Q4SG||typeof Q4==='undefined')return;
  const vista=i=>'assets/hem/district-'+i+'.webp';
  const calm=()=>G.Q4J?.state?.reduce;
- const scene=()=>stage?1:(Q4.spec?.dem&&Q4.spec.chapter===2||Q4.spec?.theme==='kenh'||Q4.zone===3)?2:0;
+ const scene=()=>stage?1:['phao81','lo81'].includes(Q4.spec?.theme)?0:(Q4.spec?.theme==='mai81'||Q4.spec?.dem&&Q4.spec.chapter===2||Q4.spec?.theme==='kenh'||Q4.zone===3)?2:0;
  let floor=null,plan=null;
  Q4.onEnter.push(()=>{
-  G.Q4SG.img(vista(scene()));
+  G.Q81Scenery?.vista?.(Q4.spec?.theme)||G.Q4SG.img(vista(scene()));
   floor=null; plan=null;
  });
  // A long lens for the far bank. The street itself keeps the original XYZ projection.
  function horizon(t){
-  const R=Q4.R, i=scene(), still=calm(),pic=G.Q4SG.img(vista(i));
+  const R=Q4.R, i=scene(), still=calm(),pic=G.Q81Scenery?.vista?.(Q4.spec?.theme)||G.Q4SG.img(vista(i));
   if(!pic)return false;
   const port=VH>VW;
   const frontY=pr(ixCam,R.y0,0)[1];
   const cut=Math.round(clamp(frontY+20,port?VH*.21:126,VH*.67));
   const h=Math.max(cut,Math.round(VW*.23),port?300:180);
-  const w=Math.round(h*pic.naturalWidth/pic.naturalHeight);
+  const w=Math.round(h*(pic.naturalWidth||pic.width)/(pic.naturalHeight||pic.height));
   const shift=clamp((ixCam-R.x0)/(R.x1-R.x0),0,1);
   const fraction=i===2?.23+shift*.57:.25+.47*shift;
   const sx=Math.round((VW-w)*fraction),top=Math.min(0,Math.round((cut-h)*.76));
@@ -53,12 +53,12 @@
   ground(l,d,r-l,650,ink);
   ctx.restore();
   // Keep the dense apartment layers on procedural neighborhood missions.
-  if(!Q4.spec?.dem && i===0)q4Backdrop(t);
+  if(!Q4.spec?.dem && i===0&&!G.Q81Scenery?.has?.(Q4.spec?.theme))q4Backdrop(t);
   return true;
  }
  function rail(){
   const R=Q4.R, i=scene(), y=R.y0, left=R.x0, W=R.x1-left;
-  if(!Q4.spec?.dem&&i!==2)return false;
+  if(!Q4.spec?.dem&&i!==2&&!G.Q81Scenery?.has(Q4.spec?.theme))return false;
   const metal=i===2?'#795157':'#223443',edge=i===2?'#ffbd80':'#799096';
   front(left,y,0,W,10,metal,'#070e1b');
   for(const z of [16,28]){
@@ -237,7 +237,7 @@
    ray.addColorStop(0,'#ffb46f59');ray.addColorStop(1,'#ffb46f00');
    ctx.fillStyle=ray;ctx.fillRect(0,0,VW,VH);
   }
-  if(!reduced()){
+  if(!reduced()&&Q4.spec?.theme!=='lo81'){
    ctx.fillStyle=['#b5dbef54','#abe3ed65','#ffe1a3bc'][i];
    const n=i===0?(touch()?(port?44:68):port?60:110):touch()?20:32;
    const vx=i===0?-48:12,vy=i===0?240:i===1?41:-14;

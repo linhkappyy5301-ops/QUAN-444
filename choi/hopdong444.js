@@ -92,7 +92,13 @@ const lab=c=>c.risk68===2?'LIỀU MẠNG':c.risk68===1?'MẠO HIỂM':c.ri>=0&&c
 // the rank for players who cannot distinguish the colours.
 const art60=c=>files71.get(c)?.pic||(c.dem?'hem/district-0':c.a5==='tut'?'menu/chuyen/game-hemkhoi':
  ['story/hem-dem','story/cong-b3','menu/chuyen/game-cho','menu/chuyen/game-ben'][c.zone]||'story/hem-dem');
-const zone60=c=>LEVELS[c.zone]?.name||'QUẬN 444';
+const photo81=c=>{
+ const m=W.Q81Atlas?.featured(c);
+ if(!m)return '--photo:url(assets/'+art60(c)+'.webp)';
+ const strip={phao81:0.5,mai81:33.5,cho81:66.5,lo81:99.5}[c.street81];
+ return '--photo:url(assets/canh81.webp);--strip81:'+strip+'%';
+};
+const zone60=c=>W.Q81Atlas?.featured(c)?.short.toUpperCase()||LEVELS[c.zone]?.name||'QUẬN 444';
 const badge60=c=>'<span class="badge60" aria-label="Hạng '+c.rank+' · '+lab(c)+'" title="'+lab(c)+'">'+c.rank+'</span>';
 // Match by label rather than index, since contracts can omit any objective.
 const marks60={
@@ -159,6 +165,7 @@ function raise68(board){
  });
  ldOffers=next;
  lastFilter60=null;lastBoard60=next;
+ W.Q81Atlas?.locations(next,W.Q80Director?.history);
  deal71(next,tier);
  ldBoard(false);
  W.Q59Sound?.play('paper');
@@ -239,7 +246,7 @@ function riskBar68(tier){
 }
 function card60(c,i){
  // The penalty is shared across the three offers, announced with each via aria-describedby.
- return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" aria-describedby="stake68" style="--photo:url(assets/'+art60(c)+'.webp)">'+
+ return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" aria-describedby="stake68" style="'+photo81(c)+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
   '<span class="shot60">'+badge60(c)+'<span class="place60">'+zone60(c)+'</span></span>'+
   '<span class="info60"><strong class="name60">'+c.title+'</strong>'+
@@ -264,7 +271,7 @@ ldBoard=function(reroll=true,filter=null){
   declined68.clear();standard68();lastFilter60=filter=null;lastBoard60=ldOffers;
  }else filter=lastFilter60;
  const board=ldOffers,tier=board[0]?.risk68||0;
- if(redraw)deal71(board,tier);
+ if(redraw){W.Q81Atlas?.locations(board,W.Q80Director?.history);deal71(board,tier)}
  const r=ldRank(),cap=capOf(r),cards=board.map(card60).join('');
  const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc theo hạng hợp đồng"><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
   R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
@@ -306,19 +313,20 @@ ldBrief=function(c){
  const n=ldNPC(c.npc),tr=ldTrust(c.npc),line=tr>=3?n.trustLine:n.line,mod=MOD[c.mod];
  const tag=c.mod==='tinhnhue'?' · Quái +12%':'';
  const wound=LD.wound68?' · Còn '+(100-LD.wound68)+'% HP':'';
- const hero='<div class="briefHero scene60 rank'+c.rank+'" style="--photo:url(assets/'+art60(c)+'.webp)">'+badge60(c)+
+ const hero='<div class="briefHero scene60 rank'+c.rank+'" style="'+photo81(c)+'">'+badge60(c)+
    '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+tag+'</b><small>'+zone60(c)+wound+'</small></div></div>';
  const mission=W.Q80Director?.describe(c);
  const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn sạch rồi ra cổng')+' <b>+'+c.coins+' XU · '+c.xp+' XP</b></div>'+
    (c.loss68?'<div class="terms68">Thua −'+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+'</div>';
  const tip=c.dem?'Loa đầu hẻm đang nhại giọng Duy.':tips70[c.evt]?.[c.zone];
- const radio=mission?.hint||tip;
+ const radio=W.Q81Atlas?.featured(c)?.tip||mission?.hint||tip;
  const report=radio?'<div class="radio60"><span>'+radio+'</span></div>':'';
  const client='<div class="ldClient sender60">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small><span>“'+line+'”</span></div></div>';
  const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục tiêu');
  const lead=files71.get(c);
  const clue=lead?'<p class="clue71">Chú Bảy · “'+lead.line+'”</p>':'';
  const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Lời nhắn & thưởng thêm')+'</summary>'+clue+client+'<p>'+c.desc+'</p>'+
+   (mission&&W.Q81Atlas?.featured(c)?'<p>'+mission.hint+'</p>':'')+
    (mission?.detail?'<p>'+mission.detail+'</p>':'')+
    '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+(mission&&tip?'<p>'+tip+'</p>':'')+
    (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+

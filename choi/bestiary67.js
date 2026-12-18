@@ -21,7 +21,9 @@
  });
  function frame(id){
   if(frames.has(id))return frames.get(id);
-  const p=plates[id];if(!p||!p.im.naturalWidth||p.im.complete===false)return null;
+  const p=plates[id];
+  if(!p)return G.Q81Art?.frame(id)||null;
+  if(!p.im.naturalWidth||p.im.complete===false)return null;
   const {im,r:[x,y,x1,y1]}=p,k=im.naturalWidth/1254;
   const c=document.createElement('canvas');
   c.width=Math.round((x1-x)*k);c.height=Math.round((y1-y)*k);

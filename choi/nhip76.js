@@ -174,9 +174,20 @@
  const w=208,h=146,cx=104,cy=118;
  const make=()=>{const s=document.createElement('canvas');s.width=w;s.height=h;return s.getContext('2d')};
  const pose=make(),rim=make();if(!pose||!rim)return;
+ let density=1;
  const colors=['#ffcc7b','#8efed9','#ffe39b'];
  G.Q76Light=function(c,draw,opt,lead){
   if(!lead||mode!=='play'||opt.alpha<.9||opt.move==='evolve'||opt.move==='skill'||opt.move==='ult'||opt.move==='support')return draw(c,opt);
+  // Match the main backing store. Keep the pose in logical units and
+  // copy its alpha into the rim at 1:1 physical pixels.
+  const output=c.canvas?.width/VW||1;
+  if(output!==density){
+   density=output;
+   pose.canvas.width=rim.canvas.width=Math.round(w*density);
+   pose.canvas.height=rim.canvas.height=Math.round(h*density);
+   pose.setTransform(pose.canvas.width/w,0,0,pose.canvas.height/h,0,0);
+  }
+  const pw=pose.canvas.width,ph=pose.canvas.height;
   pose.clearRect(0,0,w,h);pose.save();pose.translate(cx,cy);
   let ok;
   try{ok=draw(pose,opt)}finally{pose.restore()}
@@ -185,15 +196,15 @@
   const type=opt.evo?chars[active].color:(colors[scene]||colors[0]);
   // Clear on copy. No new gradient, blur filter or readback per actor.
   rim.globalCompositeOperation='copy';rim.drawImage(pose.canvas,0,0);
-  rim.globalCompositeOperation='source-in';rim.fillStyle=type;rim.fillRect(0,0,w,h);
+  rim.globalCompositeOperation='source-in';rim.fillStyle=type;rim.fillRect(0,0,pw,ph);
   c.save();c.imageSmoothingEnabled=false;
   if(player.ground&&scene!==2&&!G.Q76Beat?.training){
    c.save();c.globalAlpha*=.14;c.transform(1,0,.17,-.34,0,1);
-   c.drawImage(pose.canvas,0,cy-70,w,70,-cx,-70,w,70);c.restore();
+   c.drawImage(pose.canvas,0,(cy-70)*ph/h,pw,70*ph/h,-cx,-70,w,70);c.restore();
   }
   c.save();c.globalAlpha*=.53+flare*.34;
-  c.drawImage(rim.canvas,-cx+(scene===1?1:-1),-cy-1);c.restore();
-  c.drawImage(pose.canvas,-cx,-cy);c.restore();
+  c.drawImage(rim.canvas,-cx+(scene===1?1:-1),-cy-1,w,h);c.restore();
+  c.drawImage(pose.canvas,-cx,-cy,w,h);c.restore();
   return true;
  };
 })();

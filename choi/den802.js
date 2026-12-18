@@ -113,6 +113,7 @@
   }
   // Individual lamps along the rail. Extend the existing water glints
   // only below the concrete face, clear of hazards and character feet.
+  if(Q4.spec.theme==='mai81'||Q4.spec.theme==='lo81'){g.restore();return}
   for(let j=0;54+j*184<W;j++){
    const [u,y]=at(54+j*184,r.y1-r.y0+6),v=y-16*IZ*IZOOM;
    const col=i===1?(j%2?blue:violet):(j%3===2?mint:warm);

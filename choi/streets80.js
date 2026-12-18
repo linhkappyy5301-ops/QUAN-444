@@ -56,10 +56,11 @@
  const layout=q4Layout;
  q4Layout=function(s){
   room=null;
-  const rule=ordinary(s)&&lots[s.theme];
+  const site=G.Q81Atlas?.maps[s.theme];
+  const rule=ordinary(s)&&(site?[site.kinds[0],site.action,site.kinds[1]]:lots[s.theme]);
   if(!rule)return layout.apply(this,arguments);
   const [kind,id,service]=rule;
-  if(!s.sg&&!s.route786?.map){
+  if(!site&&!s.sg&&!s.route786?.map){
    const used=new Set(Q4.plan.slice(0,s.i).flatMap(prev=>prev.kinds));
    const reserved=Q4.plan.slice(s.i+1).map(next=>lots[next.theme]?.[0]);
    const keep=k=>k!==kind&&!used.has(k)&&!reserved.includes(k);
@@ -146,7 +147,7 @@
  // A competing cast always wins. Once a warning is downgraded to a safe
  // pulse it cannot turn dangerous again, even if the encounter disappears.
  function competing(){
-  return G.Q80Director?.busy()||G.Q67Threat?.active||Q4.spawns.length||
+  return G.Q81AI?.busy()||G.Q81Weather?.warning()||G.Q80Director?.busy()||G.Q67Threat?.active||Q4.spawns.length||
    ['hazard','mutation'].includes(ldContract.evt)||
    G.Q4B.fx.some(f=>!f.done&&(f.dmg||f.go))||
    projectiles.some(q=>q.enemy&&q.life>0)||

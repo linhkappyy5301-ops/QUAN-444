@@ -566,12 +566,32 @@ function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120
  for(const edge of ['top','bottom','left','right'])U4V[edge]=parseFloat(style?.getPropertyValue?.('--hh-safe-'+edge))||0;
  U4V.px=U4.touch&&typeof innerWidth==='number'?(u4$('viewport')?.getBoundingClientRect?.().width||innerWidth)/w:1;
  if(document.body&&document.body.style&&document.body.style.setProperty)document.body.style.setProperty('--u4k',k.toFixed(3));
- if(VW!==w||VH!==h){VW=w;VH=h;c.width=w;c.height=h;ctx.imageSmoothingEnabled=false}
+ // Desktop uses a fixed camera. Paint the 16:9 content at display density
+ // without scaling input coordinates or allocating the letterbox gutters.
+ const bounds=!U4.touch&&c.getBoundingClientRect?.();
+ const fit=bounds?.width&&bounds.height?Math.min(bounds.width/w,bounds.height/h):0;
+ const scale=Math.max(1,Math.min(2560/1120,fit*(globalThis.devicePixelRatio||1)));
+ const bw=Math.round(w*scale),bh=Math.round(h*scale);
+ VW=w;VH=h;
+ if(c.width!==bw)c.width=bw;
+ if(c.height!==bh)c.height=bh;
+ ctx.setTransform?.(bw/w,0,0,bh/h,0,0);
+ ctx.imageSmoothingEnabled=false;
  try{u4StickHome()}catch(e){}}
 // cùng phép chiếu với district25, chỉ đổi điểm neo dọc của camera theo hướng cầm máy
 pr=function(x,y,z=0){let dx=x-ixCam,dy=y-iyCam;return [VW*.5+(IX*dx+IY*dy)*IZOOM,VH*U4V.ay+(-IY*dx+IX*dy)*ID*IZOOM-z*IZ*IZOOM]};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('resize',u4Mode);window.addEventListener('orientationchange',u4Mode)}
 try{u4Mode();u4Build();u4Fit()}catch(e){if(typeof console!=='undefined')console.warn('ui444',e)}
+u4$('game')?.addEventListener?.('contextrestored',u4Fit);
+// A window can change monitors without a CSS resize.
+function u4WatchDensity(){
+ const dpr=globalThis.devicePixelRatio;
+ if(dpr&&typeof matchMedia==='function')matchMedia('(resolution: '+dpr+'dppx)').addEventListener?.('change',()=>{
+  if(!U4.touch)u4Fit();
+  u4WatchDensity();
+ },{once:true});
+}
+u4WatchDensity();
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('load',()=>{try{u4Mode()}catch(e){}});if(window.visualViewport&&window.visualViewport.addEventListener)window.visualViewport.addEventListener('resize',()=>{try{if((window.visualViewport.scale||1)<=1.01)u4Mode()}catch(e){}})}
 
 /* v2 · mưa cho cảnh "anh em Quận 444 đi khám phá" ở menu (chỉ chạy khi menu đang hiện) */

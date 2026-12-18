@@ -52,7 +52,7 @@ async function test(browser,width,height){
     check(dist(me,target)<28&&visible(me,target),'missed '+label+' '+dist(me,target));
     checks++;
    };
-   const themes=[...Object.values(Q4_ZONETHEMES).flat(),'sg_hem-khoi-444','sg_bai-xe-vo-chu'];
+   const themes=[...Object.values(Q4_ZONETHEMES).flat(),...Object.keys(Q81Atlas.maps),'sg_hem-khoi-444','sg_bai-xe-vo-chu'];
    const actions=new Set(),shops=new Set();
    for(let k=0;k<(touch?2:6);k++)for(const theme of themes){
     const r=enter(theme,k);count++;actions.add(r.id);

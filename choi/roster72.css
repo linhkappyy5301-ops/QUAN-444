@@ -177,10 +177,29 @@
  .roster72 .map72{padding:10px}
  #app #overlay #dialog.selection .roster72 .selectActions button{font-size:12px!important}
 }
-
-#app #overlay #dialog.selection .roster72 #stageActor73{
- position:absolute;inset:0;width:100%!important;height:100%!important;image-rendering:auto!important;
- pointer-events:none;filter:drop-shadow(2px 5px 3px #0008)
+/* One native artwork layer at all pixel ratios. Reserve separate columns
+   for long names and full silhouettes, including the bow and camera. */
+#stage72 #actor72{left:48%;right:3%}
+#stage72 .name72,#stage72 #job72,#stage72 .move72,#stage72.preview75 #read72 .move72{max-width:43%}
+#stage72 .name72{text-wrap:balance}
+#stage72 #actor72:before{bottom:-3%;height:8%}
+#stage72.evolution72:after{opacity:.36}
+@keyframes focus81{from{opacity:.18}to{opacity:1}}
+@keyframes light81{0%,100%{opacity:.22}50%{opacity:.36}}
+@media(prefers-reduced-motion:no-preference){
+ #app #overlay #dialog.selection .roster72 #figure72{animation:focus81 .21s ease-out both}
+ #stage72:after{animation:light81 4s ease-in-out infinite}
 }
-#app #overlay #dialog.selection .roster72 .evolution72 #stageActor73{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--glow72) 38%,transparent))}
-@media(prefers-reduced-motion:no-preference){#stageActor73.lit73{animation:develop72 .24s ease-out both}}
+@media(max-width:720px),(max-height:565px){
+ #stage72 #actor72{left:52%;right:2%}
+ #stage72 .name72,#stage72 #job72,#stage72 .move72,#stage72.preview75 #read72 .move72{max-width:48%}
+}
+@media(orientation:portrait) and (max-width:720px) and (max-height:740px){
+ #stage72 #actor72{bottom:29%}
+}
+@media(orientation:portrait) and (max-height:660px) and (max-width:380px){
+ #stage72.preview75 .name72{font-size:1.4em;margin-bottom:.1em}
+ #stage72.preview75 #read72 .move72{font-size:.88em;margin-top:.3em;min-height:0}
+ #stage72.preview75 #job72{font-size:.78em;margin-bottom:.18em}
+ #stage72.preview75 .mates72{margin-top:.35em}
+}
