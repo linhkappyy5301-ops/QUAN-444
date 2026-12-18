@@ -859,7 +859,7 @@
  const signal=name=>G.Q59Sound?.play(name);
  // Đi thẳng vào bản đồ. Phim đầu tuần chỉ phát khi chọn xem lại.
  function film(auto=false){
-  endBulletin84?.();stopStation();stop();cancelAnimationFrame(sceneFrame);view='cinema';
+  stopStation();stop();cancelAnimationFrame(sceneFrame);view='cinema';
   G.Q794Scene.play(dlg,s.week,()=>{if(dlg.open&&view==='cinema')goto('home')},auto);
  }
  function offers(){
@@ -1021,67 +1021,8 @@
     more(playButton()+(s.tapes.length>1?button('tape','Đổi băng '+icon('next')):''))+
     (done?button('week','Sang tuần '+(s.week+1)+(s.tapes[0]?.witness?' · +1 manh mối':'')+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }
- // Island entry is silent. Keep opt-in clips in the studio, radio and saved encounters.
- const editions84=new Set();
- let endBulletin84;
- function bulletin84(){
-  if(!dlg.open||!G.Q84Film?.mount)return;
-  const h=tonight(),due=h&&(view==='studio'?h.kind==='mix':view==='story'&&matches(h,pick));
-  let id=clock(),key,tag,caption;
-  if(due){
-   if(s.run||s.slot>=14)return;
-   tag=(s.slot%2?'Tối ':'Sáng ')+days[dayIndex()].toLowerCase();
-   key=h.kind==='mix'?'stage':h.kind==='local'&&h.i===0?'wire':'night';
-   caption=(h.kind==='mix'?'Thu với ':'Hẹn ')+h.name;
-  }else if(view==='radio'){
-   const m=s.tapes[tape];
-   id=(m?'tape/':'wire/')+(m?.week||s.week);
-   key=m?'memory':'wire';tag='Đài 444 · Tuần '+number(m?.week||s.week);
-   caption=m?(m.witness?'Cùng '+m.witness:Number.isInteger(m.clues)?m.clues+' manh mối':'Băng đã lưu'):'Phát tối Chủ nhật';
-  }else if(view==='studio'){
-   id='stage/'+s.week;key='stage';tag='Phòng thu · 444';
-   caption=showReady()?'Đã có lịch diễn':'Thu cho đài Chủ nhật';
-  }else return;
-  if(!caption||editions84.has(id))return;
-  const area=dlg.querySelector('.l72isle,.l72scene'),host=doc.createElement('div');
-  const target=area.querySelector('.l72reel')||area;
-  host.className='island84';
-  // The live station can change height. Fit the
-  // inset to a clear band without ever pushing a button off the screen.
-  function fit(){
-   const bounds=area.getBoundingClientRect(),rect=sel=>area.querySelector(sel)?.getBoundingClientRect();
-   let width=bounds.width-24,top,bottom;
-   if(view==='radio'){
-    const r=rect('.l72reel');
-    top=r.top+5;bottom=r.bottom-5;width=Math.min(462,r.width-12);
-   }else{
-    top=Math.max(bounds.top,rect('.l72sign').bottom)+8;
-    bottom=rect('.l72caption small').top-8;
-    width=Math.min(width,462);
-   }
-   const height=Math.min(bottom-top,width*.54);
-   width=Math.min(width,height*2.48);
-   if(width<190||height<82)return false;
-   host.style.cssText='width:'+width+'px;height:'+height+'px;top:'+((top+bottom-height)/2-target.getBoundingClientRect().top)+'px';
-   return true;
-  }
-  if(!fit())return;
-  target.append(host);
-  const dispose=G.Q84Film.mount(host,{key,tag,caption,hold:true});
-  editions84.add(id);
-  target.classList.add('onAir84');
-  const watch=new ResizeObserver(()=>{if(!fit())endBulletin84?.()});
-  watch.observe(target);
-  if(view!=='radio')watch.observe(area.querySelector('.skyline72,.l72caption'));
-  const timer=setTimeout(()=>endBulletin84?.(),5900);
-  endBulletin84=()=>{
-   endBulletin84=null;clearTimeout(timer);watch.disconnect();dispose?.();
-   host.remove();target.classList.remove('onAir84');
-  };
- }
  function render(focusCode){
   if(view!=='viec')returning86=null;
-  endBulletin84?.();
   if(view!=='radio')stopStation();
   stop();cancelAnimationFrame(sceneFrame);
   const map=view==='home';
@@ -1129,7 +1070,6 @@
    target?.focus?.({preventScroll:true});
    if(albumPage())G.Q78Album.illustrate(dlg);
    animateActor();
-   if(!alert)bulletin84();
   }
  }
  function goto(k,focusCode){
@@ -1154,7 +1094,7 @@
   }
   render(focusCode);
  }
- function clear(){endBulletin84?.();stopStation();stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
+ function clear(){stopStation();stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
  function close(){if(dlg.open){clear();dlg.close()}}
  function open(resume=false){
   if(!native||mode!=='menu'||dlg.open||G.Q59Tap?.active||G.Q444StreetHub?.active)return;

@@ -30,15 +30,17 @@ async function check(b,width){
  }
  try{
   await p.goto(url||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded',timeout:140000});
-  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.8\.0/);
-  const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95|96|97)\.(css|js)$/.test(a)));
+  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.8\.1/);
+  const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95|96|97|981)\.(css|js)$/.test(a)));
   log('modules',modules);assert(modules.includes('home90.js')&&modules.includes('hud90.css')&&modules.includes('lens90.js'));
   for(const asset of ['ben95.js','ben95.css','board95.css','hud95.css','punk96.css','letters96.js','mau-sat96.css',
-    'toxic-board96.css','toxic-lab96.css','toxic-hud96.css','xuan97.js','xuan97.css','boss97.js','boss97.css'])assert(modules.includes(asset),asset);
+    'toxic-board96.css','toxic-lab96.css','toxic-hud96.css','xuan97.js','xuan97.css','boss97.js','boss97.css','muc981.css','nhat981.js'])assert(modules.includes(asset),asset);
   await p.locator('#tk77gateTitle').waitFor({state:'visible'});
   const display=await p.evaluate(async()=>{
-   const faces=await document.fonts.load('800 24px "Q444 Ben Tau Punk"','QUẬN 444 BẾN TÀU');
-   return faces.length>0&&getComputedStyle(document.querySelector('#tk77gateTitle')).fontFamily.includes('Q444 Ben Tau Punk')&&
+   const sample='QUẬN 444 BẾN TÀU';
+   const [faces,copy]=await Promise.all([document.fonts.load('800 24px MauKho',sample),document.fonts.load('500 16px BuiSat',sample)]);
+   return faces.length>0&&copy.length>0&&getComputedStyle(document.querySelector('#tk77gateTitle')).fontFamily.startsWith('MauKho')&&
+    getComputedStyle(document.querySelector('#tk77gate input')).fontFamily.startsWith('BuiSat')&&
     ['relief','overhead','strike'].every(method=>typeof globalThis.Q95Ben?.[method]==='function')
   });
   assert(display,'display font or lighting module unavailable');

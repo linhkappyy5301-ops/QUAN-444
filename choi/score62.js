@@ -235,8 +235,7 @@
  }
  function level(){
   const t=qm._M.ctx?.currentTime||0;
-  const duck=G.document?.getElementById?.('q444Film') ? .87:1;
-  return .58*duck*volume/100*(hold()?.55:(t<ending||modeNow()==='end')?.65:1);
+  return .58*volume/100*(hold()?.55:(t<ending||modeNow()==='end')?.65:1);
  }
  // Cache the three last decoded passages; stale fetches may fill this cache but never take over playback.
  async function load(c,id){

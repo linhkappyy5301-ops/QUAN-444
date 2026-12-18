@@ -132,7 +132,7 @@
      const b=document.createElement('button');b.id='hqSkin';b.type='button';
      const outfits=globalThis.Q82?.outfits()||[];
      const count=outfits.length?outfits.filter(x=>x.owned).length+'/'+outfits.length+' đã mở':'Bộ sưu tập';
-     b.innerHTML='<i class="crest97" aria-hidden="true"></i><b>Trang phục</b><small>'+count+'</small>';
+     b.innerHTML='<i class="posters981" aria-hidden="true"><i data-cover981="thien-dieu-xuan-ve"></i><i data-cover981="xuan-ve"></i><i data-cover981="tiet-thanh-minh"></i></i><b>Trang phục</b><small>'+count+'</small>';
      b.onclick=()=>Q444Skins.open();stations.append(b);
      Q444Skins.refresh();
    }

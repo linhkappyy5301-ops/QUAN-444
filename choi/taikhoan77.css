@@ -149,12 +149,17 @@ body.u4touch #app #viewport :is(#u4cluster button,#q4skills button):active{trans
  linear-gradient(105deg,#77311f,#9a3a25 50%,#69291c);
  border-color:#e77a5a;box-shadow:inset 0 0 0 2px #38140d,inset 0 0 0 3px #c96845
 }
-#dailyFilm84{position:relative;width:100%;aspect-ratio:12/5;filter:drop-shadow(0 3px 5px #000a)}
-#dailyFilm84:empty{display:none}
+#tk77day .dailyOrder77{
+ display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;
+ background:var(--grain444),linear-gradient(105deg,#293720,#0a1813);
+ padding:7px 11px;border:1px solid #637244;border-left:3px solid #c7f85b;
+ font:600 clamp(13px,3.35vw,16px)/1.24 var(--face);color:#f7efcb
+}
+#tk77day .dailyOrder77 span{font:800 .93em/1.2 var(--ben95);color:#d0ff83;text-transform:uppercase;letter-spacing:.035em}
 @media(orientation:landscape) and (max-height:530px){
- #tk77day[open]{display:grid;grid-template-columns:1fr minmax(266px,1.16fr);align-items:center;column-gap:14px;width:min(95vw,830px);padding:12px}
- #tk77day>*{grid-column:2;margin-block:2px}
- #tk77day #dailyFilm84{grid-column:1;grid-row:1/6;margin:0}
+ #tk77day[open]{width:min(95vw,680px);padding:12px}
+ #tk77day>*{margin-block:2px}
+ #tk77day .dailyOrder77{padding-block:4px}
  #tk77day .tk77lead{font-size:.87em;margin-bottom:2px}
  #tk77day .tk77week{margin-top:4px}
  #tk77day .tk77row{margin:5px 0 0}

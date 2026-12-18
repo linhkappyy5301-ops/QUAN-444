@@ -23,8 +23,8 @@ if(shots)require('node:fs').mkdirSync(shots,{recursive:true});
    }
    const art=getComputedStyle(document.querySelector('.scene58')).backgroundImage;
    if(!art.includes('ton-dan.webp'))bad.push('missing street');
-   if(!getComputedStyle(document.querySelector('.mark57')).backgroundImage.includes('quan97.webp'))bad.push('missing punk logo');
-   if(!getComputedStyle(document.querySelector('.mark57 strong')).fontFamily.includes('Hem444')||!document.fonts.check('400 44px Hem444','QUẬN'))bad.push('missing font');
+   if(!getComputedStyle(document.querySelector('.mark57')).backgroundImage.includes('quan981.webp'))bad.push('missing punk logo');
+   if(!getComputedStyle(document.querySelector('.mark57 strong')).fontFamily.includes('MauKho')||!document.fonts.check('400 44px MauKho','QUẬN'))bad.push('missing font');
    if(nav.join()!=='start,life72Open,prefs57'||all.length!==4||!all.some(n=>n.id==='full57'))bad.push('unexpected actions '+all.map(n=>n.id).join());
    return {bad,total:nav.length,art,view:[innerWidth,innerHeight]};
   });

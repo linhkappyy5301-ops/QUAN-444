@@ -864,7 +864,7 @@ function drawMini(){
   m.beginPath();m.arc(x,y,r,0,7);m.fillStyle=p.kind==='service'?'#101115':p.color;m.fill();
   m.strokeStyle=selected===p?'#ffffff':p.kind==='service'?p.color:'#111519';m.lineWidth=selected===p?3:1.5;m.stroke();
   if(p.kind==='service')stamp(m,p.id,x,y,17,p.color);
-  if(p.rank){m.fillStyle='#12161a';m.textAlign='center';m.textBaseline='middle';m.font='bold 14px sans-serif';m.fillText(p.rank,x,y+1)}
+  if(p.rank){m.fillStyle='#12161a';m.textAlign='center';m.textBaseline='middle';m.font='bold 14px BuiSat,sans-serif';m.fillText(p.rank,x,y+1)}
  }
  m.fillStyle='#fff';m.strokeStyle='#0d1215';m.lineWidth=2;m.beginPath();m.arc(px*.2,py*.2,6,0,7);m.fill();m.stroke();
 }

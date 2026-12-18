@@ -187,6 +187,7 @@ function progressStyle(event,value=0){
 }
 function onKill(e,own,crit){
  J.combo=Math.min(99,J.combo+1);J.comboT=2.8;J.maxCombo=Math.max(J.maxCombo,J.combo);
+ globalThis.Q981Ink?.onKill();
  const mult=Math.min(10,J.combo),pts=100*mult+(crit?50:0)+(J.fin?75:0);J.score+=pts;
  progressStyle('kill',e.marked>0);
  if(J.combo>=2)num(e.x,e.y,72,'NHỊP ×'+J.combo,'#ffd36a',true);
@@ -207,6 +208,7 @@ hitEnemy=function(e,n,own=true){
  impact(e,dealt,own,crit);
  if(own&&dealt>0){knock(e,J.fin?26:crit?16:9);if(J.fin)e.stun=Math.max(e.stun||0,.6);noiseHit(crit?.07:.045,crit?1300:850,.06)}
  if(e.dead)onKill(e,own,crit);
+ if(own&&dealt>0)globalThis.Q981Ink?.hit(e);
 };
 const _hitBoss=hitBoss;
 hitBoss=function(n,own=true){
@@ -215,10 +217,11 @@ hitBoss=function(n,own=true){
  const hp0=boss.hp;_hitBoss(n,own);const dealt=Math.max(0,hp0-boss.hp);
  if(dealt>0)num(boss.x,boss.y,118,String(Math.round(dealt)),crit?'#ffe36a':'#ffd2c2',crit);
  impact(boss,dealt,own,crit);
+ if(own&&dealt>0&&!boss.dead)globalThis.Q981Ink?.hit(boss);
  if(boss.dead){J.slow=1.1;J.slowK=.2;J.score+=2500;J.stamp=imprint(boss,(boss.name||'MỒM CỐNG')+' GỤC',boss.song!=null?'BÀI HÁT ĐÃ GIẢI PHÓNG · +2500':'+2500',true)}
 };
 const _hurt=hurt;
-hurt=function(n){const c=party[active],hp=c?.hp,sh=shield;_hurt(n);if(c&&c.hp<hp){J.hits++;J.roomHits++;progressStyle('hurt');J.combo=0;J.comboT=0;impulse(Math.min(.92,.6+(hp-c.hp)/100),.05,-player.face||-1);num(player.x,player.y,70,'−'+Math.round(hp-c.hp),'#ff7a7a',true)}else if(sh&&!shield)num(player.x,player.y,70,'CHẶN','#cfefff',true)};
+hurt=function(n){const c=party[active],hp=c?.hp,sh=shield;_hurt(n);if(c&&c.hp<hp){J.hits++;J.roomHits++;globalThis.Q981Ink?.hurt();progressStyle('hurt');J.combo=0;J.comboT=0;impulse(Math.min(.92,.6+(hp-c.hp)/100),.05,-player.face||-1);num(player.x,player.y,70,'−'+Math.round(hp-c.hp),'#ff7a7a',true)}else if(sh&&!shield)num(player.x,player.y,70,'CHẶN','#cfefff',true)};
 
 // ---------- Combo 3 đòn của Duy ----------
 const _attack=attack;
@@ -237,6 +240,7 @@ attack=function(){
 // ---------- Hạng & điểm ----------
 function resetRun(){
  settleLens();releaseLabels();
+ globalThis.Q981Ink?.reset();
  Object.assign(J,{combo:0,comboT:0,maxCombo:0,score:0,hits:0,roomHits:0,roomT:0,rooms:0,clean:0,fast:0,decals:[],stamp:null,dying:false,dieT:0,slow:0,slowK:1,stop:0,kick:0,clock:0,duyStep:0,duyLast:-9,fin:false,pickPitch:0,pickT:0,beatT:0,hintQ:[],hintT:0,hintAt:0,focus:null,focusT:0});
  J.style=null;
  if(J.hintEl)J.hintEl.classList.remove('on');
@@ -301,6 +305,7 @@ update=function(dt){
   // Paper and light follow presentation time. Never extend hit stop for
   // the stamp, and never wait for a render to retire it.
   if(J.stamp&&(J.stamp.age+=dt)>2.2)J.stamp=null;
+  globalThis.Q981Ink?.tick(dt);
   J.recoilAge+=dt;J.kick=J.reduce?0:Math.max(0,J.kick-dt*4.2);
   dt=J.simDelta76(dt,true);
   J.clock+=dt;J.roomT+=dt;if(J.stamp)J.stamp.t+=dt;if(J.comboT>0&&(J.comboT-=dt)<=0)J.combo=0;if(J.pickT>0)J.pickT-=dt;
@@ -330,7 +335,7 @@ draw=function(t){
   ctx.save();ctx.translate(side*m*(.81*Math.cos(age*79)+.19*Math.cos(age*123)),m*.55*Math.sin(age*98));
  }
  _draw(t);
- if(mode==='play'){globalThis.Q59FX?.paint();drawReadability()}
+ if(mode==='play'){globalThis.Q59FX?.paint();globalThis.Q981Ink?.paint();drawReadability()}
  if(mode==='play'||mode==='dying')drawFX(t);
  if(recoil)ctx.restore();
  if(mode==='play'&&J.stamp)ticket(J.stamp);
@@ -504,13 +509,15 @@ function streak96(){
  const inset=typeof U4V!=='undefined'&&U4V.right?U4V.right/(U4V.px||1):0;
  const x=VW-47-inset,y=Math.round(VH*(VH>VW?.354:.395));
  const k=clamp(J.comboT/2.8,0,1);
- const punch=J.combo>=8?'#ff704e':J.combo>=5?'#ffd468':'#acf7d2';
+ const frenzy=globalThis.Q981Ink?.frenzy;
+ if(frenzy)globalThis.Q981Ink.fire(x,y);
+ const punch=J.combo>=8?'#ff704e':frenzy?'#ffad44':'#acf7d2';
  ctx.save();ctx.translate(x,y);
  strokeInk('#080c13ed',-32,-21,-15,-23,-26,-30,35,-35,29,-21,34,-22,27,10,-32,12,-27,6,-39,7,-28,0);
  strokeInk('#49211b',-26,-18,30,-24,25,1,-28,4);
  strokeInk('#100f16',-19,-18,30,-21,23,3,-34,5);
  strokeInk(punch,-24,-33,24,-35,17,-22,-20,-20,-17,-23,-27,-22);
- ctx.fillStyle='#141019';ctx.font='800 12'+type96;ctx.fillText('NHỊP',-2,-23);
+ ctx.fillStyle='#141019';ctx.font='800 12'+type96;ctx.fillText(frenzy?'FRENZY':'NHỊP',-2,-23,39);
  ctx.font='800 26'+type96;
  ctx.strokeStyle='#100c11';ctx.lineWidth=3.5;
  const txt='×'+J.combo;

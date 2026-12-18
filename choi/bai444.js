@@ -429,7 +429,7 @@ function body(b,t,X,Y){
  light(X,Y-h*.5,h*.57,rgba(rage?s.col2:s.col,active?.36:.15));
  W.Q67Art.paint(id,X,Y+lift,h,turn,1,active?.07:pulse*.018);
  if(id==='sos'&&active&&b.morse!=null){
-  ctx.font='bold 16px monospace';ctx.textAlign='center';
+  ctx.font='bold 16px BuiSat,sans-serif';ctx.textAlign='center';
   for(let k=0;k<9;k++){ctx.fillStyle=k<b.morse?s.col2:'#acc4d9';ctx.fillText('···–––···'[k],X-40+k*10,Y-h-4)}
  }
  return h;

@@ -1,0 +1,55 @@
+/* Máu Khô for the hand-cut signage. Bụi Sắt retains both cases and separate
+   Vietnamese tones for dialogue, labels and small control copy. */
+@font-face{font-family:MauKho;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:BuiSat;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 550;font-display:swap}
+@font-face{font-family:BuiSat;src:url(assets/fonts/BuiSatDam981.woff2) format('woff2');font-weight:551 900;font-display:swap}
+/* Legacy canvas signs and HUDs look up these names directly. They share
+   the same three WOFF2 resources as the DOM. */
+@font-face{font-family:QUI;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 550;font-display:swap}
+@font-face{font-family:QUI;src:url(assets/fonts/BuiSatDam981.woff2) format('woff2');font-weight:551 900;font-display:swap}
+@font-face{font-family:QPunk;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:QBody;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:QGothic;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:QGaiSat;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444Panel;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau Punk";src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau";src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:800;font-display:swap}
+html:root,html body{
+ --paint981:MauKho,BuiSat,sans-serif;
+ --copy981:BuiSat,'Arial Narrow',sans-serif;
+ --ben95:var(--paint981)!important;--bang91:var(--paint981)!important;
+ --chu91:var(--copy981)!important;--viet91:var(--copy981)!important;
+ --tem91:var(--copy981)!important;--u4ui:var(--copy981)!important;
+ --display:var(--paint981)!important;--punk:var(--paint981)!important;
+ --press444:var(--paint981)!important;--face:var(--copy981)!important;
+ --mono:var(--copy981)!important;
+ font-family:var(--copy981)
+}
+html body :is(input,textarea,select){font-family:var(--copy981)!important}
+html body :is(input,textarea){letter-spacing:.01em}
+html body :is(button,h2,h3,b,strong,small,p){font-synthesis:none}
+html body #app #overlay #titleScreen.ticket74 #nav57 :is(#start,#life72Open,#prefs57){
+ font-size:clamp(15px,5.5cqw,25px)!important;letter-spacing:.05em!important
+}
+html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97{
+ filter:drop-shadow(1px 2px 1px #050708) drop-shadow(0 0 3px #99ff3844) drop-shadow(0 5px 9px #000c)!important
+}
+html body #tk77gate.tk77gateBox .tk77mark::before{filter:drop-shadow(0 0 2px #9fff343d) drop-shadow(1px 2px 1px #020804)}
+html body #tk77gate .tk77lead,html body #tk77day .tk77lead{font:500 clamp(14px,2.05dvh,16px)/1.35 var(--copy981)}
+html body #tk77gate label span{font:700 15px/1.22 var(--copy981)}
+html body #tk77gate .tk77form input{font-size:16px;line-height:1.26}
+html body #tk77gate :is(.tk77fine,.tk77lead){overflow-wrap:break-word}
+html body #tk77gate header{font-size:clamp(12px,1.85dvh,15px);letter-spacing:.06em}
+html body #tk77gate .tk77form .tk77row button{font-size:clamp(15px,2.35dvh,20px);min-width:0}
+html body #tk77gate .tk77who .tk77acc :is(b,small){display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #tk77gate .tk77who .tk77acc span{min-width:0}
+@media(forced-colors:active){
+ html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97{filter:none!important}
+}
+
+@media (orientation:landscape) and (max-width:830px){
+ html body #app #overlay #dialog #train78 .tlabel78{flex-direction:column;align-items:flex-start;gap:1px}
+ html body #app #overlay #dialog #train78 .tlabel78 :is(em,b){font-size:11px;white-space:nowrap}
+ html body #app #overlay #dialog #train78 #train78btn{min-width:94px;padding-inline:6px!important}
+}

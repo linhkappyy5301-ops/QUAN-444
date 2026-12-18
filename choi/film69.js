@@ -12,11 +12,10 @@
  const ok=im=>im.complete!==false&&im.naturalWidth>0;
  const load=(file,folder='film69')=>{
   const im=new Image();
-  im.decoding='async';im.fetchPriority='low';im.src='assets/'+folder+'/'+file+'.webp'+(file==='eyes'?'?v=691':'');
+  im.decoding='async';im.fetchPriority='low';im.src='assets/'+folder+'/'+file+'.webp';
   return im;
  };
- const gate=load('b3'),faces=load('eyes'),beast=load('quai77');beast.fetchPriority='high';
- const backup=new Image();backup.src='assets/duy-face.png';
+ const gate=load('b3');
  const exterior={3:load('z2a','ban71'),4:load('z1a','ban71')};
  const steps=[.18,.44,.7,.96,1.22,1.48];
  const poses=t=>1-Math.pow(1-clamp(t/1.65),1.22);
@@ -201,10 +200,8 @@
    }
   }
  }
- // Each crop has different eye, camera and arrow coordinates in the painted strip.
- // Project them into view space after aspect-ratio compensation, never stretch a face.
  function reveal(c,hero,t,W,H){
-  if(t<1.96||(hero!==0&&!closeup[hero]&&!ok(faces)))return;
+  if(!closeup[hero]||t<1.96)return;
   const u=ease((t-1.96)/.245),slide=ease((t-2.06)/1.54),col=ink[hero];
   const middle=H*.468,opening=Math.min(.35*H,.258*W+.04*H),half=opening*u;
   const tilt=Math.min(H*.047,W*.042),slope=tilt*u;
@@ -212,53 +209,13 @@
   c.save();c.fillStyle='rgba(2,6,9,'+u*.85+')';c.fillRect(0,0,W,H);
   c.beginPath();c.moveTo(0,a+slope);c.lineTo(W,a-slope);
   c.lineTo(W,b-slope);c.lineTo(0,b+slope);c.closePath();c.clip();
-  if(closeup[hero])gesture(c,hero,t,W,H,middle,opening,slide);
-  else eyeStrip(c,hero,t,W,H,middle,opening,tilt,slide,col);
+  gesture(c,hero,t,W,H,middle,opening,slide);
   c.restore();
   line(c,0,a+slope,W,a-slope,col+'ba',1.4);
   line(c,0,b+slope,W,b-slope,col+'77',1.1);
  }
- function eyeStrip(c,hero,t,W,H,middle,opening,tilt,slide,col){
-  if(hero===0){
-   const ready=ok(beast),im=ready?beast:backup;
-   if(!ok(im))return;
-   const ratio=im.naturalWidth/im.naturalHeight;
-   const h=Math.max(2*(opening+tilt)+3,W/(ready?ratio:1.45))*(1+.068*slide),w=h*ratio;
-   const x=W*.5-w*(ready?.513:.495),y=middle-h*(ready?.5:.585);
-   c.drawImage(im,x,y,w,h);flash(c,W*.5,middle,Math.min(H,W)*.16,'#ff3729',pulse(t-2.74,.20));return
-  }
-  const h=Math.max(2*(opening+tilt)+2,W*.332)*(1.05+.095*slide);
-  const w=h*3.033;
-  const x=Math.max(W-w,Math.min(0,W*(.516-.018*slide-(hero&&W<H?.1:0))-w*[.59,.545,.576][hero]));
-  const y=middle-h*.5;
-  const row=faces.naturalHeight/3;
-  c.drawImage(faces,0,Math.round(row*hero)+3,faces.naturalWidth,Math.floor(row)-6,x,y,w,h);
-  c.translate(x,y);c.scale(w/1254,h/412);
-  if(hero===1){
-   // Dual shutter on Dũng's camera, focused around the lens rather than the eye.
-   const p=pulse(t-2.65,.048)+pulse(t-2.83,.043);
-   const r=131+34*(1-ease((t-2.28)/.29));
-   c.save();c.translate(1100,355);c.rotate(.28*slide);
-   for(let j=0;j<9;j++){
-    c.rotate(Math.PI*2/9);
-    line(c,r,0,r*.88-70*p,r*.51,col+'82',2);
-   }
-   c.restore();
-   flash(c,1100,355,370,col,p);flash(c,584,164,82,'#faffff',p*.8);
-  }else{
-   const v=ease((t-2.31)/.76),xx=490+694*v,yy=322-41*v;
-   flash(c,xx,yy,163,col,pulse(t-2.86,.36));
-   for(let j=0;j<12;j++){
-    const q=(key(j,4)+.68*t)%1;
-    c.save();c.globalAlpha=Math.sin(q*Math.PI)*.88;
-    c.translate(426+key(j,11)*765,317-q*(126+key(j,3)*136));c.rotate(q*4+j);
-    c.beginPath();c.moveTo(0,-12);c.lineTo(-3,0);c.lineTo(0,12);c.lineTo(3,0);
-    c.closePath();c.fillStyle=col;c.fill();c.strokeStyle='#efffff';c.stroke();c.restore();
-   }
-  }
- }
  function captions(c,hero,t,W,H,contract,reduced){
-  const u=ease((t-2.07)/.23),col=ink[hero];
+  const u=ease((t-(arrival[hero]?2.07:1.42))/.23),col=ink[hero];
   const pad=Math.max(16,W*.05),size=Math.min(Math.max(24,.082*H),W*.098,73);
   const sm=Math.max(12,Math.min(21,.031*H,W*.037));
   c.save();
@@ -292,7 +249,7 @@
   }
   c.restore();
   if(!reduced){
-   const fade=1-ease(t/.16)+ease((t-3.53)/.25);
+   const fade=1-ease(t/.16)+ease((t-(arrival[hero]?3.53:2.24))/.25);
    if(fade>0){c.fillStyle='rgba(2,6,9,'+fade+')';c.fillRect(0,0,W,H)}
   }
  }
@@ -301,21 +258,18 @@
   if(!cast[hero])return null;
   if(guest){
    if(!G.Q72Art?.ready(arrival[hero])||!G.Q72Art.ready(closeup[hero]))return null;
-  }else if(!G.Q69Stride||(!ok(gate)&&!ok(faces)))return null;
+  }else if(!G.Q69Stride||!ok(gate))return null;
   const root=D.createElement('section'),screen=D.createElement('canvas'),skip=D.createElement('button');
   const c=screen.getContext('2d',{alpha:false});if(!c)return null;
   root.id='film69';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
-  root.setAttribute('aria-label',cast[hero]+(guest?'. ':' vào cống ngầm B3. ')+[
-   'Cận mặt Quái Lê Duy, một mắt đỏ bừng lên dưới lớp kính xanh.',
-   'Dũng đưa máy ảnh lên và bấm hai kiểu liên tiếp.',
-   'Linh kéo căng dây cung, mũi tên kết tinh.',
-   'Én chớp đáp xuống Chợ Mới, Quận 444. Thầy Thiện hiện hình rồi phóng dao.',
-   'Trong cống ngầm vùng Hoang Vắng ngoài Quận 444, Khang giơ đèn gọi đàn thiêu thân.'][hero]);
+  root.setAttribute('aria-label',cast[hero]+(guest?
+   hero===3?' đáp xuống Chợ Mới và phóng dao.':' giơ đèn gọi đàn thiêu thân trong cống ngầm.':
+   ' tiến vào cống ngầm B3.'));
   screen.setAttribute('aria-hidden','true');
   skip.type='button';skip.textContent='Bỏ qua';skip.setAttribute('aria-label','Bỏ qua cảnh mở màn');
   root.appendChild(screen);root.appendChild(skip);
-  const duration=reduced?.85:3.8;
-  let last=-1,stopped=false,portraitOnly=false;
+  const duration=reduced?.85:guest?3.8:2.5;
+  let last=-1,stopped=false;
   function frame(time){
    if(stopped)return;
    const W=root.clientWidth||G.innerWidth,H=root.clientHeight||G.innerHeight;
@@ -328,11 +282,11 @@
    c.setTransform(w/W,0,0,h/H,0,0);
    c.fillStyle='#04090c';c.fillRect(0,0,W,H);
    const t=reduced?2.54:time;
-   if(guest)neighbourhood(c,hero,t,W,H);
-   else if(!portraitOnly&&!approach(c,hero,t,W,H))portraitOnly=ok(faces);
-   const clock=portraitOnly?2.2+.34*t:t;
-   reveal(c,hero,clock,W,H);
-   captions(c,hero,clock,W,H,contract,reduced);
+   if(guest){
+    neighbourhood(c,hero,t,W,H);
+    reveal(c,hero,t,W,H);
+   }else approach(c,hero,t,W,H);
+   captions(c,hero,t,W,H,contract,reduced);
    if(!reduced){
     const hit=at=>last<at&&time>=at&&time-at<.15;
     const cue=(name,options)=>G.Q59Sound?.play(name,hero,options);
@@ -341,11 +295,8 @@
      if(hero===3&&hit(.9))cue('land',{speed:234,material:'wet'});
      if(hit(2.44))cue(hero===3?'attack':'skill');
     }else{
-     if(!portraitOnly){
-      for(const at of steps)if(hit(at))cue(at===1.48?'land':'step',{speed:203,material:at===1.48?'wet':'metal'});
-      if(hit(1.94))cue('dash');
-     }
-     if(hit([2.27,2.65,2.32][hero]))cue(hero===1?'support':'skill',{crystal:0});
+     for(const at of steps)if(hit(at))cue(at===1.48?'land':'step',{speed:203,material:at===1.48?'wet':'metal'});
+
     }
    }
    last=time;

@@ -208,7 +208,13 @@ if(typeof MutationObserver==='undefined'||!document.body)return;
 const sheet=document.createElement('dialog');sheet.id='skin444';sheet.className='regions75';sheet.setAttribute('aria-labelledby','skinHeading444');
 const svg=path=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+path+'"/></svg>';
 const padlock=svg('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2');
+// Same outfits as the three HQ posters. A preview never changes equipment.
+const spotlight981=['thien-dieu-xuan-ve','xuan-ve','tiet-thanh-minh'];
 sheet.innerHTML='<header><div><small id="skinStation75"></small><h2 id="skinHeading444" aria-live="polite"></h2></div>'+
+ '<nav class="rack981" aria-label="Trang phục nổi bật">'+spotlight981.map(id=>{
+  const name=id==='xuan-ve'?names[id][0]:(guestNames[0][id]||guestNames[1][id])[0];
+  return '<button type="button" data-cover981="'+id+'" aria-label="Xem trước '+name+'" title="'+name+'"><span>'+name+'</span></button>';
+ }).join('')+'</nav>'+
  '<button id="teamFrom75" type="button" hidden>'+svg('M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8ZM2 20a7 6 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 7M18 15q4 1 4 5')+'Chọn đội</button>'+
  '<button type="button" id="skinExit444" aria-label="Đóng">×</button></header>'+
  '<nav class="stations75" aria-label="Địa bàn"></nav>'+
@@ -301,6 +307,7 @@ function update(){
  sheet.querySelectorAll('button[data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===who)));
  sheet.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===preview)));
  sheet.querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===move)));
+ sheet.querySelectorAll('[data-cover981]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cover981===preview)));
  const prize=hasReel(preview),pending=owed(preview);
  const reel=!!prize&&move==='skill';
  sheet.dataset.ultimate=prize?preview:'';
@@ -385,7 +392,7 @@ function animate(ms){
    const drawn=globalThis.Q72Art?.rig(g,{i:hero,evo,time:t,cycle,move:action,face:1,
     skin:preview,progress:jump?t%1:p,height:spring(preview)?(bird?92:155):bird?98:hero===4?158:178});
    if(!drawn){
-    g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';
+    g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px BuiSat,sans-serif';
     g.fillText('Đang tải…',0,-100);
    }
    g.restore();continue;
@@ -394,7 +401,7 @@ function animate(ms){
    g.translate(130,run?230:y);
    const drawn=globalThis.QGhost?.rig?.(g,{i:5,evo,skin:preview,time:t,cycle,move:action,face:1,progress:jump?t%1:p,height:evo?193:172});
    if(!drawn){
-    g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';
+    g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px BuiSat,sans-serif';
     g.fillText('Đang tải…',0,-100);
    }
    g.restore();continue;
@@ -432,7 +439,7 @@ function animate(ms){
    const k=frame(evo,action,cycle,step,p);
    const painted=ranged?linInk(g,preview,evo,linFrame(action,phase),0,0,evo?184:168,1,1,200,t):
      ink(g,preview,evo,k,0,0,evo?200:182);
-   if(!painted){g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px sans-serif';g.fillText('Đang tải…',-64,-100)}
+   if(!painted){g.fillStyle='#e8cc9d';g.textAlign='center';g.font='14px BuiSat,sans-serif';g.fillText('Đang tải…',-64,-100)}
   }else if(!evo&&(run||ranged&&jump)&&ready(atlases57[hero].run)){
    const k=run?Math.floor(cycle*4):t%1<.3?1:t%1<.68?2:3;
    const [ax,ay]=soles57[hero][k],size=ranged?178:188;
@@ -528,6 +535,12 @@ api.open=(target)=>{
  sheet.showModal();sheet.querySelector('.stations75 [aria-pressed=true]').focus({preventScroll:true});
  started=performance.now();raf=requestAnimationFrame(animate);
 };
+sheet.querySelectorAll('[data-cover981]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.cover981,look=rule(id);
+ if(!look)return;
+ if(index()!==look.hero)show(look.hero);
+ preview=id;move=hasReel(id)?'skill':'idle';started=performance.now();update();
+});
 sheet.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{move=b.dataset.move;started=performance.now();update()});
 $s('teamFrom75').onclick=()=>{sheet.close();globalThis.Q75?.openTeam?.()};
 $s('skinExit444').onclick=()=>sheet.close();

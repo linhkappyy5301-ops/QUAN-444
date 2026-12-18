@@ -1,67 +1,12 @@
-/* Bến Tôn Đản · the same cover, from signing the register to setting out.
-   The main title remains the unaltered hand-inked quan97 plate. */
-body.ink98{
- --eyes98:url(assets/film69/eyes.webp);
- --hatch98:repeating-linear-gradient(114deg,#080d0a 0 3px,#d4eb7d 3px 6px,#13160a 6px 8px)
-}
-html body #app #overlay #titleScreen .cast98{
- display:flex;position:absolute;z-index:1;pointer-events:none;isolation:isolate;
- width:min(59vw,117dvh);height:min(17dvh,9.9vw);right:1%;bottom:13.8%;
- transform:rotate(-4deg);transform-origin:right center;
- filter:drop-shadow(0 6px 4px #000c)
-}
-#titleScreen .cast98 i{
- --tip:11%;--mid:0%;--tone:#ffd980;
- position:relative;display:block;flex:none;width:36%;height:100%;margin-right:-3.6%;
- clip-path:polygon(var(--tip) 0,100% 0,calc(100% - var(--tip)) 100%,0 100%);
- background:linear-gradient(105deg,#070b09 0 8%,var(--tone) 23%,#fff2b3 60%,#39210d 90%)
-}
-#titleScreen .cast98 i:nth-child(2){--tone:#f39651;--mid:45.6%}
-#titleScreen .cast98 i:last-child{--tone:#7fd0fc;--mid:90.4%;width:35%}
-#titleScreen .cast98 i::before,#titleScreen .cast98 i::after{
- content:'';position:absolute;inset:2px 4px;clip-path:inherit;pointer-events:none
-}
-#titleScreen .cast98 i::before{
- background:linear-gradient(90deg,#050c0bbd,transparent 35% 80%,#0006),var(--eyes98) 59% var(--mid)/auto 448% no-repeat;
- box-shadow:inset 0 0 12px #140d06
-}
-#titleScreen .cast98 i::after{
- background:radial-gradient(#100801ad .6px,transparent 1px) center/4px 4px;
- mask-image:linear-gradient(90deg,#000,transparent 37% 67%,#000);
-}
-#titleScreen .cast98::before,#titleScreen .cast98::after{
- content:'';position:absolute;pointer-events:none;height:3px;background:var(--hatch98);
- right:7%;top:-6px;width:20%
-}
-#titleScreen .cast98::after{right:auto;top:auto;bottom:-6px;left:3%;width:11%}
-body:has(>:is(#tk77day,#tk77gate)[open]) #titleScreen .cast98,
+/* The harbour cover stays visible behind the register and the menu. */
 body:has(>#tk77day[open]) #titleScreen :is(.ldMenuHero,.t57head,.ldTitleFooter){visibility:hidden}
 @media(max-aspect-ratio:4/5){
- html body #app #overlay #titleScreen .cast98{
-  width:102vw;right:-1vw;bottom:auto;top:28dvh;height:min(19vw,8.7dvh)
- }
  html body:not(.ui57-contrast) #app #overlay #titleScreen .night58:after{
-  background:linear-gradient(0deg,#020807 5%,#050b0a 36%,#0a0a07aa 51%,transparent 75%,#0006);
+  background:linear-gradient(0deg,#020807 5%,#050b0afc 32%,#0a0a0790 50%,transparent 71%,#0005)
  }
 }
-@media (min-aspect-ratio:54/100) and (max-aspect-ratio:4/5){
- html body #app #overlay #titleScreen .cast98{top:23dvh;height:8.7dvh;transform:rotate(-2deg)}
-}
-@media (max-aspect-ratio:4/5) and (max-height:550px){
- html body #app #overlay #titleScreen .cast98{top:22dvh}
-}
-@media(prefers-reduced-motion:no-preference){
- body:not(.ui57-still):not(:has(>:is(#tk77gate,#tk77day)[open])) #titleScreen .cast98 i{
-  animation:panel98 .32s var(--beat98,0s) cubic-bezier(.21,.72,.3,1) backwards
- }
- #titleScreen .cast98 i:nth-child(2){--beat98:.065s}
- #titleScreen .cast98 i:last-child{--beat98:.13s}
-}
-@keyframes panel98{from{opacity:0;transform:translate(12%,-5%)}}
-/* The existing biohazard frame encloses a torn panel from Duy's encounter.
-   The register remains useful if the optional cover has not loaded. */
 html body dialog#tk77gate.tk77gateBox[open]{
- --turn98:clamp(82px,15.5dvh,150px);--in98:clamp(19px,2.1vw,32px);
+ --turn98:clamp(80px,14dvh,130px);--in98:clamp(19px,2.1vw,32px);
  padding:var(--in98);max-height:calc(100dvh - max(40px,env(safe-area-inset-top)) - max(22px,env(safe-area-inset-bottom)));
 }
 html body:not(.ui57-contrast) dialog#tk77gate.tk77gateBox[open],
@@ -70,20 +15,14 @@ html body:not(.ui57-contrast) dialog#tk77day.tk77[open]{
  linear-gradient(113deg,#15261dfa 2%,#0c1918ee 44%,#11201bd9 87%,#122219f2),url(assets/dao444.webp) 40% top/cover!important
 }
 html body #tk77gate.tk77gateBox .tk77mark{
- width:100%;height:var(--turn98);position:relative;isolation:isolate;display:block;float:none;
- margin:-5px 0 8px;pointer-events:none;
- background:var(--rail96) right 5% top 7%/32% 4px no-repeat;
+ width:100%;height:var(--turn98);position:relative;display:block;float:none;
+ margin:-5px 0 7px;pointer-events:none;
 }
 html body #tk77gate.tk77gateBox .tk77mark :is(b,i){opacity:0}
-html body #tk77gate.tk77gateBox .tk77mark::after{
- display:block;position:absolute;content:'';inset:8% 0 5% 34%;width:auto;aspect-ratio:auto;
- z-index:-1;opacity:1;transform:rotate(-2deg);clip-path:polygon(13% 1%,100% 0,94% 98%,0 100%);
- background:linear-gradient(105deg,#030909 6%,transparent 41%),var(--eyes98,url(assets/hem/ton-dan.webp)) 62% 0% / auto 420% no-repeat;
- border-block:2px solid #d0a86e;box-shadow:inset 0 0 18px 5px #0c100dd6;
-}
+html body #tk77gate.tk77gateBox .tk77mark::after{content:none}
 html body #tk77gate.tk77gateBox .tk77mark::before{
- content:'';position:absolute;inset:0;z-index:1;filter:drop-shadow(2px 2px 0 #070907);
- background:url(assets/quan97.webp) left center / contain no-repeat
+ content:'';position:absolute;inset:0;filter:drop-shadow(2px 3px 0 #070907);
+ background:url(assets/quan981.webp) center / contain no-repeat
 }
 html body #tk77gate header,html body #tk77day header{
  display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:clamp(12px,1.88dvh,15px)
@@ -95,7 +34,7 @@ html body #tk77gate header::after,html body #tk77day header::after{
 }
 html body #tk77gate #tk77gateTitle,html body #tk77day #tk77dayTitle{
  margin:9px 0 3px;letter-spacing:.02em;line-height:1.1;overflow-wrap:anywhere;
- font-size:clamp(25px,4.1dvh,38px);text-shadow:1px 2px #92301c,0 4px #080b0b;
+ font-size:clamp(24px,3.8dvh,34px);text-shadow:1px 2px #92301c,0 4px #080b0b;
 }
 html body #tk77gate .tk77lead,html body #tk77day .tk77lead{margin:4px 0 12px;color:#e4ead1;font-size:1em}
 html body #tk77gate label span{font-size:15px;letter-spacing:.02em}
@@ -176,7 +115,7 @@ html body:has(#titleScreen:not(.hidden)) #tk77toast svg{width:17px;height:17px}
 }
 @media (max-height:510px) and (min-width:550px){
  html body dialog#tk77gate.tk77gateBox[open]{--in98:15px;width:clamp(420px,58vw,600px);margin:auto auto auto max(6vw,env(safe-area-inset-left))}
- html body #tk77gate.tk77gateBox .tk77mark{width:42%;position:absolute;right:15px;top:12px;height:58px}
+ html body #tk77gate.tk77gateBox .tk77mark{width:23%;position:absolute;right:17px;top:13px;height:58px}
  html body #tk77gate #tk77gateTitle{font-size:22px;margin-bottom:6px}
  html body #tk77gate .tk77form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
  html body #tk77gate .tk77form :is(.tk77row,p){grid-column:1/-1}
@@ -188,8 +127,7 @@ html body:has(#titleScreen:not(.hidden)) #tk77toast svg{width:17px;height:17px}
 @media(forced-colors:active){
  html body #tk77gate.tk77gateBox .tk77mark :is(b,i){opacity:1;color:CanvasText}
  html body #tk77gate.tk77gateBox .tk77mark::before,
- html body #tk77gate.tk77gateBox .tk77mark::after,
- #titleScreen .cast98{visibility:hidden}
+ html body #tk77gate.tk77gateBox .tk77mark::after{visibility:hidden}
 }
 
 /* Long-press can copy the canonical link, while activation opens the share sheet. */

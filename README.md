@@ -1,10 +1,17 @@
-# QUẬN 444 · 9.8.0
+# QUẬN 444 · 9.8.1
 
 [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/98/)
 
 Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
 
-## Mùa mới
+## Bản 9.8.1
+
+- Hạ liên tiếp 5 quái để vào **Frenzy**. Mỗi lần hạ kéo dài chuỗi thêm 2,8 giây. Mất máu hoặc hết giờ sẽ ngắt chuỗi. Cảnh zombie lửa trong MV **Quá Tải** phát đúng một lần khi vào Frenzy, trong 1,2 giây. Những đoạn MV khác vẫn có trong kho phim.
+- Vệt xanh đánh dấu 3 nhịp đánh trúng liên tiếp mà chưa mất máu, sau đó cứ thêm 5 nhịp lại hiện. Vệt đỏ dành cho combo hạ quái. Bật giảm chuyển động để chỉ dùng bộ đếm. Sát thương, điểm và tốc độ đánh giữ nguyên.
+- Menu và sổ đăng ký dùng logo đỏ đất viền xanh, bộ chữ Máu Khô và Bụi Sắt. Trụ sở giới thiệu ba trang phục Xuân Về, Thiên Điểu Xuân Về và Tiết Thanh Minh. Xem thử không thay đổi trang phục đang mặc.
+- Kiểm tra bằng `node tests/phim444.cjs`, `node tests/rack981.cjs` và `node tests/menu91.cjs`. Bản 9.8.1 tiếp tục dùng hồ sơ 9.8.
+
+## Mùa mới 9.8.0
 
 Tất cả hồ sơ bắt đầu lại từ đầu, gồm cả khách. Tên trên máy, cài đặt âm thanh và giao diện được giữ. Tiến độ được lưu riêng trong trình duyệt từ lần đầu vào mùa mới. Không nhận mã chuyển máy của mùa cũ. Các thẻ trình duyệt cũ cần tải lại để vào mùa mới.
 
@@ -18,7 +25,7 @@ Thiện Tori và Lâm Di Khang mỗi người dẫn đội thắng 1 hợp đồ
 
 ## Chơi và kiểm tra
 
-- Mắt Đảo chỉ đường tới địa điểm đang chọn. Cá Đèn nổi lên ở tinh thể đầu tiên mỗi ải. Khi trùm gục, máy ảnh của Dũng ghi lại khoảnh khắc kết liễu.
+- Chọn **Nhận kèo** ở giữa đảo. Cá Đèn nổi lên ở tinh thể đầu tiên mỗi ải. Khi trùm gục, máy ảnh của Dũng ghi lại khoảnh khắc kết liễu.
 - Ở ngã rẽ, chọn bằng phím mũi tên và Enter, phím 1 hoặc 2, hoặc chạm trực tiếp. Chọn **Ở lại ải này** để quay lại lấy đồ. Phần thưởng giữ theo hợp đồng.
 - Giữ J để đánh, K để lướt, Space để nhảy. Dùng F để đổi toàn màn hình. Màn giới thiệu trùm dừng thời gian trong trận.
 - Chạy `python3 -m http.server 8000` tại thư mục gốc và mở `http://localhost:8000/98/`. Trang gốc dùng cùng bản phát hành. Khi sửa `index.html`, chạy `node tools/release98.cjs` để cập nhật lối vào `98/`. Hai đường dẫn cũ `choi/` và `dist/` đã đóng.

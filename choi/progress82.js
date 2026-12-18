@@ -188,7 +188,7 @@
   acc.tick();refresh();
   const d=acc.daily,labels=[];
   const priorUnlocks=catalog.map(row=>progress(row)>=row[3]);
-  let changed=countOutfits(key,n),newSpecimen=false;
+  let changed=countOutfits(key,n);
   for(const o of d?.orders||[]){
    const def=acc.ORDERS.find(a=>a.id===o.id);
    if(o.done||def.k!==key)continue;
@@ -213,13 +213,11 @@
   });
   if(hunt&&s.hunts[hunt]<limit(hunt)&&(!got(hunt)||!skin('trang-non'))){
    changed=true;
-   const h=targets82[hunt],first=!got(hunt),count=++s.hunts[hunt];
-   newSpecimen=first&&got(hunt);
+   const h=targets82[hunt],count=++s.hunts[hunt];
    labels.push(count%h.n?h.name+' · '+(count%h.n)+'/'+h.n:'Tiêu bản '+h.rank+' · '+h.name);
   }
   if(!changed)return;
   if(!save())return notify('Máy hết chỗ lưu · Tiến trình chỉ giữ trong phiên này');
-  if(newSpecimen)G.Q444Cut?.('specimen');
   const gifts=catalog.flatMap(([id],i)=>!priorUnlocks[i]&&skin(id)?[outfit(id).name]:[]);
   if(gifts.length)labels.push('Mở trang phục · '+gifts.join(' · '));
   if(labels.length)notify(labels.at(-1));

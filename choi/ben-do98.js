@@ -1,5 +1,4 @@
-// The three close-ups come from the story reel. Decode off the critical path.
-// Native dialogs, title controls and the old rain layer keep their own events.
+// The title retains its original navigation and native sharing.
 (()=>{
  'use strict';
  // The public link never contains the player's URL, query or profile.
@@ -48,20 +47,7 @@
   const title=document.getElementById('titleScreen');
   if(!title)return;
   sharing(title);
-  if(title.querySelector('.cast98')||navigator.connection?.saveData||
-    matchMedia('(forced-colors: active)').matches)return;
-  const atlas=new Image();
-  atlas.decoding='async';
-  atlas.fetchPriority='low';
-  atlas.onload=()=>{
-   const strip=document.createElement('div');
-   strip.className='cast98';
-   strip.setAttribute('aria-hidden','true');
-   for(let i=0;i<3;i++)strip.append(document.createElement('i'));
-   title.prepend(strip);
-   document.body.classList.add('ink98');
-  };
-  atlas.src='assets/film69/eyes.webp';
+
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
  else mount();

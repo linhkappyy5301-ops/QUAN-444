@@ -35,11 +35,7 @@
  function record(i,s){
   if(!eligible()||s.cost===0)return;
   G.Q82?.event('skill',i);
-  if(!s.sample)G.Q444Cut?.('burst',s.name||native[active]?.[i]);
-  if(s.sample){
-   G.Q82?.event('sample',s.sample);
-   try{G.Q444Cut?.('cast',s.sample)}catch(error){console.warn('Q444Cut',error)}
-  }
+  if(s.sample)G.Q82?.event('sample',s.sample);
  }
  function strike(e,n,ranged){
   const hp=e.hp;
