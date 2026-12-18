@@ -544,7 +544,7 @@ function drawBoss25(b,t){const size=globalThis.Q59Size,h=size?.height({type:'bos
 // 5.7 · Animation uses distance traveled, never controls speed, damage or collision.
 const gait57=new WeakMap();
 const atlases57=['duy','dung','linh'].map((id,i)=>{
- const file=name=>{const im=new Image();im.decoding='async';im.src='assets/motion/'+id+'-'+name+'.webp';return im};
+ const file=name=>{const im=new Image();im.decoding='async';im.src='assets/motion/'+id+'-'+name+'.webp'+(id==='duy'?'?v=880':'');return im};
  return {run:file('run57'),rest:i?file('idle'):assets['human-idle']};
 });
 // Axis through the pelvis and bottom of each boot, in quarter-sheet coordinates.

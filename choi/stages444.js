@@ -640,6 +640,7 @@ const wetQuay444=(()=>{
    }
   }
   if(drain&&material)globalThis.Q73Quay.surface(g,material,'stone',0,0,W,H);
+  globalThis.Q88Street?.floor?.(g,W,H,Q4.spec?.theme);
   g.restore();
   for(let n=0;n<104;n++){
    const x=ox+rnd()*w,y=rnd()*h;
@@ -709,7 +710,7 @@ const wetQuay444=(()=>{
   const scene=globalThis.Q4Street?.scene?.()??(stage?1:0);
   const atlas=globalThis.Q73Quay?.material();
   const pic81=globalThis.Q81Scenery?.vista(Q4.spec?.theme);
-  const floor81=globalThis.Q81Materials?.tile(Q4.spec?.theme,2);
+  const floor81=globalThis.Q88Street?.tile(Q4.spec?.theme)??globalThis.Q81Materials?.tile(Q4.spec?.theme,2);
   const output=ctx.canvas?.width/VW||1;
   const scale=output>=1.45?1.5:output>=1.18?1.25:1;
   if(room!==R||material!==atlas||pic81!==vista81||floor81!==surface81||density!==scale){

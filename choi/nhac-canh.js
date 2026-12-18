@@ -12,6 +12,8 @@
   // Weather is attached to the current map, not the contract's first stop.
   // A branch may leave the ferry or roof while the offer still advertises it.
   if(place==='b3')return 'clear';
+  const local=G.Q81Atlas?.maps?.[room?.theme]?.weather;
+  if(local)return local;
   switch(room?.theme){
    case 'phao81':return 'tide';
    case 'mai81':return 'wind';

@@ -278,3 +278,26 @@ body.ui57-still #dialog .mission60,body.ui57-still #dialog #harder68 {transition
  background-position:center,center var(--strip81)!important;
  background-repeat:no-repeat!important
 }
+/* The top row is four square facades. Crop the same tile around its centre
+   on a tall phone card and the wide mission brief. */
+#app #overlay #dialog.ldBoard .mission60[style*="--facade88"] .shot60,
+#app #overlay #dialog.ldModal .briefHero.scene60[style*="--facade88"]{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:#102323!important
+}
+#dialog .mission60[style*="--facade88"] .shot60::before,
+#dialog .briefHero[style*="--facade88"]::before{
+ content:"";position:absolute;left:50%;top:50%;z-index:-1;pointer-events:none;
+ transform:translate(-50%,-50%);width:max(100%,var(--photo71,0px));aspect-ratio:1;min-height:100%;
+ background:linear-gradient(0deg,#06070bf7,#06070b52 45%,transparent 73%),
+ var(--photo) calc((var(--facade88) * 101% + .5%) / 3.04) .6% /404% 303% no-repeat
+}
+#dialog .briefHero[style*="--facade88"]::before{
+ background-image:linear-gradient(90deg,#06070bde,transparent 78%),var(--photo)
+}
+@media(min-width:560px){
+ #dialog.ldModal .briefHero[style*="--facade88"]::before{
+  left:auto;right:0;transform:translateY(-50%);width:min(100%,460px);
+  background-image:linear-gradient(90deg,#102323,transparent 38%),var(--photo)
+ }
+}

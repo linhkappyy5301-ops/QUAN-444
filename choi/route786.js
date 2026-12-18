@@ -46,7 +46,11 @@
      ['phao81','guard','Bám phà qua bến','Nước đẩy cả bầy. Lướt cắt dòng triều.','giosong',6],
      ['mai81','rush','Băng qua sân thượng','Chạy xuôi gió để đuổi kịp Diều Đứt.','deplao',7],
      ['cho81','guard','Che bạt chợ mưa','Dụ quái vào vũng nước sắp phóng điện.','radio',6],
-     ['lo81','rush','Qua lò đúc Tôn Đản','Né lửa đỏ. Vỉ nguội màu xanh hồi EN.','satnung',9]
+     ['lo81','rush','Qua lò đúc Tôn Đản','Né lửa đỏ. Vỉ nguội màu xanh hồi EN.','satnung',9],
+     ['rap88','guard','Suất khuya ở rạp Vĩnh Hội','Quái bị đèn chiếu đánh dấu nhận thêm 25% sát thương.','kimthu',6],
+     ['lan88','rush','Gióng trống lò lân Xóm Chiếu','Bước lên mặt trống để hất văng và làm choáng cả bầy.','timdap',7],
+     ['da88','guard','Lách qua xưởng đá cây','Lướt qua vỉ lạnh viền vàng để dụ quái vào băng.','dasat',6],
+     ['bong88','rush','Bứt tốc ở sân rổ chân cầu','Qua vạch tiếp sức để hồi lượt lướt và nhận 18 EN.','deplao',7]
     ];
     for(const [id,type,title,hint,perk,pct] of variants){
      if(Q4.plan.slice(0,next.i).some(s=>s.theme===id))continue;

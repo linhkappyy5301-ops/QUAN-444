@@ -11,7 +11,7 @@ const hunterArt74=Object.freeze({
 const assets={};
 function loadArt(name){
  const im=new Image();im.decoding='async';
- im.src=hunterArt74[name]||(name==='linh-new'?'assets/motion/linh-action.webp':'assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png')+(name.startsWith('human-')?'?v=691':''));
+ im.src=hunterArt74[name]||(name==='linh-new'?'assets/motion/linh-action.webp':'assets/'+name+(name==='city'||name==='sewer'?'.webp':'.png')+(name.startsWith('human-')?'?v=880':''));
  return im;
 }
 for(const name of ['city','sewer','duy-idle','duy-attack','crawler','boss','duy-face','dung-face','linh-face','human-idle','human-face','dung-evo','linh-evo','dung-evo-face','linh-evo-face','dung-new','linh-new','rival'])assets[name]=loadArt(name);

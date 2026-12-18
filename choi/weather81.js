@@ -16,6 +16,10 @@
    case 'mai81':return kind==='tower'?{x:R,y:B}:{x:L,y:T};
    case 'lo81':return kind==='power'?{x:R,y:T}:{x:L,y:T};
    case 'cho81':return kind==='stall'?{x:L,y:B}:{x:R,y:B};
+   case 'rap88':return kind==='rap88A'?{x:L,y:T}:{x:R,y:T+48};
+   case 'lan88':return kind==='lan88A'?{x:R-42,y:T}:{x:L,y:B};
+   case 'da88':return kind==='da88A'?{x:L,y:(T+B)/2}:{x:R,y:T};
+   case 'bong88':return kind==='bong88A'?{x:L,y:T}:{x:R,y:B};
   }
  }
  const current=()=>field&&field.spec===Q4.spec&&field.contract===ldContract&&ldAccepted&&!ldRewarded?field:null;
@@ -25,7 +29,7 @@
  const patch=(r,o)=>r.patches.find(p=>inside(p,o));
  const above=o=>o.z>8||o.dash>0||o.ground===false;
  const inPatch=o=>{const r=current();return !!(r?.sewer&&!above(o)&&patch(r,o))};
- const warning=()=>{const r=current();return !!(r&&!r.sewer&&r.phase!=='calm'&&r.theme!=='mai81'&&!Q4.clear)};
+ const warning=()=>{const r=current();return !!(G.Q88Field?.warning()||r&&!r.sewer&&r.phase!=='calm'&&r.theme!=='mai81'&&!Q4.clear)};
  // Choose reachable, obstacle-free patches without hiding a door, pickup,
  // director objective, field service or either end of the room.
  function place(r,fx,fy,rx,ry){
@@ -51,7 +55,7 @@
  Q4.onEnter.push(s=>{
   field=null;
   const m=A.terrain(s.theme);
-  if(!m||s.special||s.boss||s.practice||s.dem||s.song!=null||s.relay||s.sg||
+  if(!m||m.field88||s.special||s.boss||s.practice||s.dem||s.song!=null||s.relay||s.sg||
     !ldAccepted||!ldContract||ldContract.boss||q4StoryRoute(ldContract)||G.Q72Life?.guidedHunt?.()||
     G.Q80Training?.active||G.Q59Tap?.active||G.Q444StreetHub?.active||G.Q76Beat?.training)return;
   const r=field={theme:s.theme,contract:ldContract,spec:s,sewer:m.zone===1,clock:0,dir:1,power:0,
@@ -64,6 +68,7 @@
    o.type!=='fly'&&o.type!=='bat'&&!o.meteor64&&!above(o);
  function pace(dx,dy){
   const r=current();
+  if(!r)return G.Q88Field?.pace()??1;
   if(!live(r)||above(player))return 1;
   if(r.sewer)return patch(r,player) ? .56 : 1;
   if(r.theme==='mai81'&&r.phase==='active'&&patch(r,player))return 1+.42*r.dir*dx;
@@ -246,6 +251,7 @@
   }
  }
  function paint(){
+  G.Q88Field?.paint();
   const r=current();if(!r||G.Q64Meteor?.active)return;
   const t=reduced?.matches||G.Q4J?.state?.reduce?0:r.clock;
   const v=Q4.clear?0:r.power,on=v===1;

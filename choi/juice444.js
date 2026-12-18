@@ -55,7 +55,7 @@ function frameTarget(p){
 }
 
 // ---------- Sheet đòn đánh Duy (dạng người) ----------
-J.sheet=new Image();J.sheet.onload=()=>{J.sheetOK=J.sheet.naturalWidth>=1500};J.sheet.src='assets/motion/duy-nguoi-attack.png';
+J.sheet=new Image();J.sheet.onload=()=>{J.sheetOK=J.sheet.naturalWidth>=1500};J.sheet.src='assets/motion/duy-nguoi-attack.png?v=880';
 const FW=192,FH=227,FDRAW=80; // khung 192×227, bàn chân ở đáy; vẽ cao 80 px ≈ chiều cao dáng đứng human-idle (75)
 try{for(let k=0;k<8;k++)Q444_SPRITE['duyatk:'+k]=[FDRAW]}catch(e){}
 const _sprite=sprite;

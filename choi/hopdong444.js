@@ -95,6 +95,7 @@ const art60=c=>files71.get(c)?.pic||(c.dem?'hem/district-0':c.a5==='tut'?'menu/c
 const photo81=c=>{
  const m=W.Q81Atlas?.featured(c);
  if(!m)return '--photo:url(assets/'+art60(c)+'.webp)';
+ if(m.field88)return '--photo:url(assets/mat-pho88.webp);--facade88:'+m.facade88;
  const strip={phao81:0.5,mai81:33.5,cho81:66.5,lo81:99.5}[c.street81];
  return '--photo:url(assets/canh81.webp);--strip81:'+strip+'%';
 };
@@ -166,7 +167,6 @@ function raise68(board){
  });
  ldOffers=next;
  lastFilter60=null;lastBoard60=next;
- W.Q81Atlas?.locations(next,W.Q80Director?.history);
  deal71(next,tier);
  ldBoard(false);
  W.Q59Sound?.play('paper');
@@ -277,6 +277,9 @@ function hand87(board,tier){
   lastPair87=key(chosen);
   chosen.forEach((t,n)=>{cards[slots[n]]={t,id:t.id,huntPay}});
  }
+ // Only spend a destination on a hunt the player can actually pick. A
+ // return from its brief uses the cached hand and keeps the same street.
+ W.Q81Atlas?.locations(cards.filter(o=>o.id==='hunt').map(o=>o.c),W.Q80Director?.history);
  hands87.set(board,{shift,cards});
  return cards;
 }
@@ -314,7 +317,7 @@ ldBoard=function(reroll=true,filter=null){
   declined68.clear();standard68();lastFilter60=filter=null;lastBoard60=ldOffers;
  }else filter=lastFilter60;
  const board=ldOffers,tier=board[0]?.risk68||0;
- if(redraw){W.Q81Atlas?.locations(board,W.Q80Director?.history);deal71(board,tier)}
+ if(redraw)deal71(board,tier);
  const hand=hand87(board,tier);
  const r=ldRank(),cap=capOf(r),cards=hand.map(dossier87).join('');
  const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc hạng săn quái"><span class="huntFilter87">Hạng săn quái</span><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+

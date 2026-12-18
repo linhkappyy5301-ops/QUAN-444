@@ -19,15 +19,16 @@ async function test(b,width,height){
    window.check81=(v,msg)=>{if(!v)throw Error(msg)};
    menu();chosen=0;LD.xp=LD_THRESH[6];LD.completed=12;
    const seen=new Set();
-   for(let i=0;i<35;i++){
+   window.oldHunt81=(c,n)=>c.street81&&!Q81Atlas.maps[c.street81].field88&&$('ldOffer'+n)?.dataset.kind87==='hunt';
+   for(let i=0;i<95;i++){
     ldBoard(true,'F');
-    for(const [n,c] of ldOffers.entries())if(c.street81){
+    for(const [n,c] of ldOffers.entries())if(oldHunt81(c,n)){
      const loc=Q81Atlas.featured(c);
      check81(loc&&document.querySelector('#ldOffer'+n).textContent.includes(loc.short.toUpperCase()),'card '+c.street81);
      check81(q4MakePlan(c)[0].theme===c.street81,'wrong destination '+c.street81);
      seen.add(c.street81);
     }
-    if(seen.size===4&&ldOffers.some(c=>c.street81))break;
+    if(seen.size===4&&ldOffers.some(oldHunt81))break;
    }
    return [...seen];
   });
@@ -36,7 +37,7 @@ async function test(b,width,height){
    if(process.env.Q444_SHOTS)await p.screenshot({path:path.join(process.env.Q444_SHOTS,'wet-'+width+'-'+id+'.png')});
   };
   await p.waitForTimeout(300);await screen('board');
-  await p.evaluate(()=>{window.offer81=ldOffers.findIndex(c=>c.street81);$('ldOffer'+offer81).click()});
+  await p.evaluate(()=>{window.offer81=ldOffers.findIndex(oldHunt81);$('ldOffer'+offer81).click()});
   await p.waitForTimeout(210);await screen('brief');
   const board=await p.evaluate(()=>{
    const c=ldOffers[offer81];$('ready792').click();
@@ -65,7 +66,7 @@ async function test(b,width,height){
   });
   const summary=await p.evaluate(()=>{
    const hits={};
-   for(const theme of [...Object.keys(Q81Atlas.maps),'ong','bom','loc','nap']){
+   for(const theme of [...Object.keys(Q81Atlas.maps).filter(id=>!Q81Atlas.maps[id].field88),'ong','bom','loc','nap']){
     for(let i=0;i<5;i++)room81(theme);
     const r=room81(theme),hot=r.patches[0],hero=party[active];
     Q4.spawns=[];Q4.waves=[];Q4.clear=false;Q4.fade=0;ldRival=ldEvent=null;ldAIAt=Infinity;
