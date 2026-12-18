@@ -3,9 +3,9 @@
  'use strict';
  const G=globalThis;
  const cases=[
-  ['ban71/z2b','Cô Tư','Cô chết cả tháng rồi, Duy. Giấy khai tử ghi vậy. Chớ hồi sáng con ăn cơm của ai?',
-   'Lê Duy','Cả hẻm còn mỗi tên con trong sổ. Chủ nhật họ tới ủi nhà. Cô còn giữ biên lai tiền chợ hông?',
-   'Gom đủ 4 manh mối trước giờ phát Chủ nhật. Tôi sẽ cho cả hẻm lên sóng, coi ai dám nói họ chết rồi.'],
+  ['ban71/z2b','Cô Tư','Duy, giấy khai tử này ghi cô chết tháng trước. Sáng nay ông ký giấy còn ghé ăn cơm. Ăn xong, ổng ký nợ.',
+   'Lê Duy','Ban giải tỏa ghi cả hẻm chết hết, trừ con. Chủ nhật họ ủi nhà, chỉ đền bù cho con. Cô giữ sổ nợ nghen!',
+   'Duy, tìm người làm chứng. Gom đủ 4 manh mối, tối Chủ nhật tôi cho cả hẻm lên đài để chặn xe ủi.'],
   ['ghost/thuthiem','Dacol','Đò chở đi mười bốn người. Lúc về còn mười bốn đôi dép. Mày nghe tiếng gì dưới ghế không?',
    'Lê Duy','Tiếng gõ. Tao tắt nhạc rồi mà dưới đó vẫn gõ theo. Dacol, có người bị nhốt dưới sàn đò!',
    'Tìm đủ 4 manh mối trước giờ phát Chủ nhật. Tôi nối đài vô loa đò, hai ông tìm cách cứu cả mười bốn người.'],
@@ -14,7 +14,7 @@
    'Gom đủ 4 manh mối trước giờ phát Chủ nhật. Mình phải tìm cách trả giọng cho cả chung cư.']
  ];
  const paths=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','ghost/npc0.webp','ghost/idle.webp'];
- function play(dlg,week,done){
+ function play(dlg,week,done,auto=false){
   if(!dlg?.open||!G.Q72Days?.chapters?.length){done();return}
   const idx=(week-1)%cases.length,script=cases[idx],partner=[3,4,2][idx];
   const root=document.createElement('section');
@@ -31,9 +31,35 @@
   root.classList.toggle('still794',still);
   q('h2').textContent=G.Q72Days.chapters[idx].title;
   dlg.classList.add('atlas72');dlg.replaceChildren(root);
+  // Let the first visit run into the tour hands-free. Replays stay manual.
+  let timer=0,paused=false,pause;
+  function advance(){
+   if(closed||!root.isConnected||!dlg.open)return;
+   if(index===2){stop();return}
+   index++;render();
+  }
+  function arm(){
+   clearTimeout(timer);
+   if(!pause||closed)return;
+   pause.textContent=paused?'Tự chạy':'Tạm dừng';
+   if(paused||document.hidden)return;
+   const words=q('.line794 p').textContent.split(/\s+/).length;
+   timer=setTimeout(advance,Math.max(5700,1000+words*255));
+  }
+  function clean(){
+   clearTimeout(timer);
+   document.removeEventListener('visibilitychange',arm);
+   dlg.removeEventListener('close',clean);
+  }
+  if(auto){
+   pause=document.createElement('button');pause.type='button';pause.className='auto795';
+   q('.stage794').append(pause);
+   document.addEventListener('visibilitychange',arm);
+   dlg.addEventListener('close',clean);
+  }
   function stop(){
    if(closed)return;
-   closed=true;cancelAnimationFrame(frame);resize?.disconnect();root.onclick=null;done();
+   closed=true;clean();cancelAnimationFrame(frame);resize?.disconnect();root.onclick=null;done();
   }
   // The first cut establishes the pair. Reverse the focus on Duy, then pull back to the team.
   function draw(now){
@@ -84,12 +110,13 @@
    q('.line794 b').textContent=radio?'Tín Radio  ·  04:44':script[1+index*2];
    q('.line794 p').textContent=script[radio?5:2+index*2];
    next.textContent=radio?'Vào đảo':'Tiếp';
-   next.focus({preventScroll:true});
+   next.focus({preventScroll:true});arm();
    cancelAnimationFrame(frame);last=-100;draw(performance.now());
   }
   root.onclick=e=>{
-   if(e.target.closest('.skip794')||index===2){stop();return}
-   index++;render();
+   if(e.target.closest('.skip794')){stop();return}
+   if(e.target===pause){paused=!paused;arm();return}
+   advance();
   };
   if(resize)resize.observe(cv);
   render();

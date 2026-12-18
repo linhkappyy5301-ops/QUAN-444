@@ -112,7 +112,7 @@ const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Trên đảo','Gom 4 manh mối trước tối Chủ nhật. Mỗi ngày có 2 lượt. Chạm gợi ý dưới bản đồ để đi ngay.'],
- ['Sáng và tối','Sáng nhận kèo giao cơm. Tối gặp người có chữ Hẹn để lấy 1 manh mối. Thu âm họ để tuần sau có thêm 1 mối.'],
+ ['Sáng và tối','Sáng đầu giao cơm lấy chữ ký. Tối gặp dì Hạnh làm chứng. Thu giọng dì để tuần sau có sẵn 1 manh mối.'],
  ['Đi săn','Nhận kèo → Săn dị thể → Duy → hạng F. Hạ quái, nhặt tinh thể, quét vật chứng. Qua ải đầu có thể làm Việc phụ miễn lượt rồi chọn 1 trong 2 hướng.'],
  ['Đi diễn','Thu 2 lần hoặc mời Dacol thu chung 1 lần để có 2 tiếng tăm. Nhận kèo → Diễn live để tăng 10% sát thương kèo săn kế.'],
  ['Phá án','Thắng kèo săn, đào đá hoặc giữ hẹn lấy manh mối. Mốc 2 và 4 đổi kết truyện phát trên Radio 444 sau 14 lượt.']
@@ -138,7 +138,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rows=list=>'<dl class="keys78">'+list.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
 const loopHTML=short=>'<ol class="loop78">'+LOOP.map(([k,v],i)=>'<li><b><i>'+(i+1)+'</i>'+k+'</b>'+(short?'':'<span>'+v+'</span>')+'</li>').join('')+'</ol>';
 const CARDS=[
- ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Cả hẻm Tôn Đản bị khai tử. Giúp Duy gom 4 manh mối trước khi Tín lên sóng tối Chủ nhật để cứu cả xóm.</p><p>Mở màn với Lê Duy. Phương Linh, Khứa Dũng và mấy người khác vô đội dần theo từng kèo.</p>'],
+ ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô và cả hẻm đã chết. Gom 4 manh mối để Tín lên đài chặn xe ủi tối Chủ nhật.</p><p>Mở màn với Lê Duy. Phương Linh, Khứa Dũng và mấy người khác vô đội dần theo từng kèo.</p>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
  ()=>['MỘT ĐÊM LÀM VIỆC',loopHTML(false)],
  ()=>['ĐỪNG LO MẤY THỨ KHÁC','<p class="lead78">Thử kèo hạng F trước. Hết mỗi ải, chọn một hướng đi. Máu thấp thì ưu tiên hồi phục.</p><p>'+LATER+': để sau hẵng tính, không bỏ lỡ gì đâu.</p><p>Góc menu có <b>LỘ TRÌNH</b> chỉ đúng một việc nên làm kế tiếp.</p>']
@@ -218,13 +218,50 @@ how=function(fromGame=false){
 // ---------- Góc menu: bước kế tiếp ----------
 const title=by('titleScreen');
 const pill=doc.createElement('button');pill.type='button';pill.id='hd78pill';pill.hidden=true;
-pill.onclick=()=>openGuide('road');
+// Describe the visible menu buttons without taking over focus or blocking play.
+const overview=[
+ ['start','Chơi ngay','Vào đảo phá án'],
+ ['story60','Chọn đội','Chọn đội trưởng'],
+ ['life72Open','Đánh nhanh','Giữ lượt trên đảo'],
+ ['district60','Vào phố','Ghé quán, gặp dân'],
+ ['headquarters','Trụ sở','Luyện chiêu'],
+ ['open77','Hẻm lạ','Tìm vật chứng'],
+ ['tk77chip','Hồ sơ','Xem nhật lệnh'],
+ ['how','Cách chơi','Nút đánh và né'],
+ ['prefs57','Cài đặt','Chỉnh âm lượng']
+];
+let cursor=0,since=0,lit=null;
+function unlight(){lit?.classList.remove('tourMenu795');lit=null}
+pill.onclick=()=>{
+ if(!lit){openGuide('road');return}
+ const b=lit.matches('button')?lit:lit.querySelector('button');
+ if(b&&menuFree())b.click();
+};
+function introduce(){
+ if(cursor>=overview.length)return false;
+ if(!G.Q795Guide?.pending()){if(G.Q795Guide)cursor=overview.length;return false}
+ const now=performance.now();
+ if(!since)since=now;
+ if(now-since>=3850&&!doc.hidden&&!pill.matches(':focus-visible')){
+  since=now;cursor++;
+ }
+ if(cursor>=overview.length)return false;
+ const [id,what,why]=overview[cursor],target=by(id);
+ if(!target?.offsetWidth){cursor++;since=0;return introduce()}
+ if(lit!==target){
+  unlight();lit=target;lit.classList.add('tourMenu795');
+  shownKey='';
+  pill.innerHTML='<small>'+what+'</small><b>'+why+'</b><span class="bar78" aria-hidden="true"><i style="width:'+Math.round((cursor+1)*100/overview.length)+'%"></i></span>';
+  pill.setAttribute('aria-label',what+' · '+why);
+ }
+ pill.hidden=false;place();return true;
+}
 title?.appendChild(pill);
 function menuFree(){
  return mode==='menu'&&title&&!title.classList.contains('hidden')&&!by('overlay')?.classList.contains('hidden')&&
   !doc.querySelector('dialog[open]')&&by('dialog')?.classList.contains('hidden')!==false;
 }
-function hidePill(){if(!pill.hidden)pill.hidden=true}
+function hidePill(){if(!pill.hidden)pill.hidden=true;unlight();since=0}
 function place(){
  const t=title.getBoundingClientRect(),k=t.width/(title.offsetWidth||t.width)||1;
  const nav=by('nav57')?.getBoundingClientRect(),chip=by('open77')?.getBoundingClientRect();
@@ -244,6 +281,8 @@ function paintPill(){
  if(!title)return;
  const st=status();
  if(st.all||S.hide||!menuFree()){hidePill();return}
+ if(introduce())return;
+ unlight();
  const s=STEPS[st.next],key=st.next+'|'+st.count;
  if(shownKey!==key){
   shownKey=key;

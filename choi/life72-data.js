@@ -16,40 +16,72 @@
  ];
  const chapters=[
   {title:"Giấy khai tử Tôn Đản",
-   lead:"Cả hẻm bị khai tử, trừ Duy. Chủ nhật xe ủi tới. Giúp Tín chứng minh cả hẻm còn sống.",
+   lead:"Giấy tờ ghi cả hẻm đã chết, trừ Duy. Gom 4 manh mối để chặn xe ủi tối Chủ nhật.",
    days:[
-     "Cô Tư đọc giấy. “Cô chết từ tháng trước. Sáng qua ai thu tiền chợ của cô?”",
-     "Cô Tư đi cải chính. Ông cán bộ xin giấy xác nhận cô còn sống.",
-     "Ban giải tỏa treo hình Duy. Dưới ghi “Người duy nhất sống sót”.",
-     "Dũng rửa ảnh lễ trao huy chương. Cả hẻm đứng sau lưng Duy.",
-     "Linh hỏi Duy. “Anh nhận huy chương rồi ai dám nói mình còn sống?”",
-     "Tài xế xe ủi dặn cô Tư để phần cơm. “Mai con tới ủi quán cô.”",
-     "Loa phường thử mic. Danh sách người sống dài đúng hai tiếng. Lê Duy."
+     "Cô Tư đặt hai chữ ký cạnh nhau. Một bên là giấy khai tử của cô. Một bên là sổ nợ tiền cơm.",
+     "Cô Tư ra phường sửa giấy. “Chị đem theo người làm chứng là chị còn sống.”",
+     "Ban giải tỏa niêm yết tiền đền bù. Cả hẻm có một người được nhận. Lê Duy.",
+     "Dũng chụp được cảnh ông ký giấy khai tử ngồi ăn ở quán cô Tư.",
+     "Linh đưa Duy tờ biên nhận. “Anh đọc kỹ dòng cuối rồi hãy ký.”",
+     "Tài xế xe ủi đặt cơm. “Mai con tới dỡ quán cô. Cô làm sớm giùm con.”",
+     "Ban giải tỏa giăng dây đầu hẻm. Tối nay xe ủi tới. Cô Tư vẫn kê đủ mười cái bàn."
     ],
    nights:[
-     "Cô Tư lục túi tạp dề. Biên lai hôm qua còn dính mỡ hành.",
-     "“Ai ký giấy cho cô?” Ông cán bộ chỉ vô hình Duy trên tường.",
-     "Duy lật áp phích. Tiền in trừ thẳng vô gạo cứu trợ của xóm.",
-     "Dũng chỉ hàng chót. Ông ký giấy khai tử đang xếp hàng mua cơm.",
-     "Duy đem huy chương xuống quán. “Cô cho con mượn cái thớt.”",
-     "Cô Tư múc thêm canh. “Ăn cho no. Mai coi kỹ rồi hẵng ủi.”",
-     "Tín bật mic ngoài hẻm. Chiếc xe ủi nổ máy ngay trước quán."
+     "Tín nhắn Duy. “Có chữ ký rồi. Giờ mình cần người thấy ổng ký.”",
+     "Cô Tư dắt ông cán bộ ra trước gương. “Anh thấy mấy người? Đếm lớn cho cô nghe.”",
+     "Duy hỏi tiền của cả xóm đâu. “Theo hồ sơ, xóm này còn mình anh.”",
+     "Dũng phóng lớn tấm ảnh. Ông cán bộ đang cầm bút. Dưới tay ổng là cuốn sổ nợ.",
+     "Dòng cuối ghi “Toàn thể cư dân đã đồng ý di dời.” Duy trả bút. “Để con về hỏi toàn thể đã.”",
+     "Duy hỏi sao cô vẫn nhận nấu. “Mai nó ngồi ăn ở đây, con hỏi nó định ủi ai.”",
+     "Tín kéo dây mic ra tận quán. Tiếng xe ủi át cả tiếng cô Tư gọi món."
     ],
    proof:[
-     "Duy còn tên trong sổ. Cô Tư chỉ còn tờ biên lai.",
-     "Đủ chứng cứ cứu quán cô Tư. Còn cả xóm thì sao?",
-     "Đủ người làm chứng. Chủ nhật, Tín sẽ gọi tên cả hẻm."
+     "Chưa đủ chứng cứ. Cần 2 manh mối để giữ quán cô Tư.",
+     "Đủ chứng cứ giữ quán cô Tư. Cần 4 manh mối để cứu cả hẻm.",
+     "Đủ chứng cứ cho cả hẻm. Tối Chủ nhật, Tín sẽ phát lời bà con."
     ],
    broadcast:[
-     "Loa chỉ đọc tên Duy. Xe ủi cán qua quán. Cô Tư cầm hộp cơm chạy theo đòi tiền.",
-     "Tín đọc biên lai của cô Tư. Xe ủi né quán, quẹo vô hẻm. Cô hét “Còn nhà tụi nó kìa!”",
-     "Duy gõ huy chương lên thớt. Từng nhà xưng tên qua mic. Tài xế tắt máy. “Ghi con nữa. Con ở cuối hẻm.”"
+     "Tín chưa kịp tìm đủ người làm chứng. Xe ủi hất đổ quán. Cô Tư phủi bụi cuốn sổ. “Quán mất rồi. Nợ thì còn.”",
+     "Tín đọc hai chữ ký trên đài. Ban giải tỏa phải chừa quán cô Tư. Xe ủi đi tiếp. Cô chụp lấy mic. “Khoan! Còn mấy nhà trong kia!”",
+     "Tín gọi từng số nhà trên sóng. Cả hẻm đáp “Có!” Tới số 44, tài xế xe ủi tắt máy. “Dạ, nhà con.” Cả hẻm được giữ lại."
     ],
    end:[
-     "Đài đọc tới tên đường thì rè. Cái bảng đầu hẻm cũng trống trơn.",
-     "Trong đoạn bè, nghe rõ tiếng ai rao cơm tấm. Cô Tư thề cổ đâu có vô phòng thu.",
-     "Duy tắt mic. Cả hẻm hát nốt câu cuối. Hai chữ Tôn Đản hiện lại trên tấm kính mờ."
+     "Không đủ chứng cứ. Quán cô Tư bị phá dỡ.",
+     "Quán cô Tư được giữ lại. Những nhà phía sau vẫn phải dời đi.",
+     "Bà con lên đài làm chứng. Ban giải tỏa dừng phá dỡ cả hẻm."
+    ],
+   counter:{
+    task:'Tìm sổ nợ',line:'Ông ký giấy khai tử chê cơm cô còn sống. Cô hỏi “Còn tui?” Ổng cúi xuống ăn tiếp.',
+    text:'“Cô cần cuốn sổ nợ để so chữ ký của ổng với chữ ký trên giấy khai tử. Con coi quầy hay kiếm sổ với cô?”',
+    choices:[
+     {label:'Coi quầy cho cô',result:'Cô Tư tìm thấy sổ dưới khay đũa. “Tối đem qua dì Hạnh. Dì đứng kế bên lúc ổng ký.”',gift:'Bản chép sổ nợ',kind:'cash',sound:3},
+     {label:'Phụ cô tìm sổ',result:'Duy tìm thấy sổ dưới khay đũa. Cô Tư chỉ vết mực. “Tối gặp dì Sen ở chợ. Cây bút ổng mượn là của dì.”',gift:'Trang sổ dính mực',kind:'bond',sound:1}
     ]},
+   hanh:{
+    task:'Nhờ dì làm chứng',line:'Dì quét ngay chân bàn ổng mà. Dì thấy hết.',
+    text:'“Chính mắt dì thấy ổng ký nợ sáng nay. Trên giấy khai tử của cô Tư cũng chữ ký đó. Con muốn dì kể cho ai nghe?”',
+    choices:[
+     {label:'Gọi Tín nghe ngay',result:'Dì Hạnh đọc cả ngày lẫn giờ. Tín tìm được đoạn ghi âm buổi sáng. Giữa tiếng chổi có tiếng ông cán bộ xin ghi nợ.',gift:'Băng ghi âm ở quán',kind:'clue',sound:0},
+     {label:'Mời dì lên đài',result:'Dì Hạnh nhận lời. “Ổng xin thiếu tới tháng sau. Đã khai cô Tư chết rồi, tháng sau tính trả cho ai?”',gift:'Lời chứng của dì Hạnh',kind:'bond',sound:3}
+    ]},
+   sen:{
+    task:'Hỏi về cây bút',line:'Cái ông ăn cơm thiếu đó hả? Còn cầm luôn cây bút của dì.',
+    text:'“Dì cho ổng mượn bút ký sổ nợ. Cô Tư đứng đó chờ lấy tiền. Con cần dì xác nhận phải không?”',
+    choices:[
+     {label:'Ghi lời dì kể',result:'Dì Sen ký tên làm chứng rồi trả tiền công cho Duy phụ dọn sạp. “Cất kỹ nghen. Dì còn có cây bút này.”',gift:'Giấy làm chứng',kind:'cash',sound:0},
+     {label:'Thu giọng dì Sen',result:'Dì Sen ghé sát mic. “Tui xác nhận cô Tư còn sống. Tiện đây, ai cầm bút của tui làm ơn trả.”',gift:'Lời chứng của dì Sen',kind:'art',sound:4}
+    ]},
+   tin:{
+    task:'Tìm nhân chứng',line:'Duy, tôi cần tiếng của chính người trong hẻm.',
+    text:'“Ban giải tỏa bảo cô Tư chết rồi. Quán cô đang đông khách lắm. Ông muốn thính giả nghe gì?”',
+    choices:[
+     {label:'Cho nghe tiếng quán',result:'Duy đưa mic ra cửa. Cô Tư la “Hai sườn bì!” Tín cười. “Cái giọng này thì cả quận biết.”',gift:'Tiếng quán buổi sáng',kind:'bond',sound:0},
+     {label:'Gọi cô Tư lên sóng',result:'Tín hỏi cô còn bán cơm không. “Còn. Nhắn giùm cô ông ký giấy khai tử. Tới trả tiền cơm!”',gift:'Bản ghi cuộc gọi',kind:'clue',sound:5}
+    ]},
+   rice:{
+    receipt:true,ask:'“Giao hai hộp, nhờ từng nhà ký sổ. Cô đem sổ đi chứng minh cả hẻm còn sống.”',
+    result:'Hai nhà ký nhận cơm. Cô Tư lật lại trang đầu. “Chữ ký ông cán bộ nè. Tối đem sổ qua dì Hạnh, dì thấy ổng ký.”'
+   }},
   {title:"Vé đò một chiều",
    lead:"Đò miễn phí chở đi 14 người. Lúc về chỉ còn 14 đôi dép. Dacol nghe tiếng họ dưới ghế.",
    days:[
@@ -209,17 +241,17 @@
  ];
  const jobs=[
   {name:'Cô Tư',place:'Cơm tấm Cô Tư',task:'Phụ quán',face:'assets/ghost/npc0.webp',
-   lines:['Bưng hai tay nghen, nước mắm còn nóng.','Biết rồi, cơm thêm mỡ hành, khỏi dặn.','Cái hộp có trứng kép là của con đó.'],
+   lines:['Bưng hai tay nghen, coi chừng đổ canh.','Khỏi dặn. Cơm thêm mỡ hành, đúng hông?','Hộp có hai cái trứng là của con đó.'],
    scenes:[
-    {text:'Hai chú xe ôm đưa phiếu cơm in mặt Duy. Cô Tư hỏi “Con cứu được cả quận, cứu cô tiền hai miếng sườn được hông?”',
+    {text:'“Hai chú xe ôm ghé trễ, cô còn đúng một miếng sườn. Chia cho hai chú hay con phụ cô nướng thêm?”',
      choices:[
-      {label:'Chia đôi, thêm bì',result:'Cô Tư dúi tiền công cho Duy. “Cô trả con rồi đó. Giờ ai trả cô?” Hai chú xe ôm cùng chỉ vô tấm phiếu.',gift:'Đồng xu dính mỡ',kind:'cash',sound:3},
-      {label:'Nướng thêm mẻ mới',result:'Cô Tư đưa kẹp cho Duy. “Trở mặt đi con.” Duy khựng lại. “Miếng sườn! Cô nói miếng sườn!”',gift:'Công thức của cô',kind:'bond',sound:1}
+      {label:'Chia sườn, thêm bì',result:'Hai chú ăn hết sạch. Cô Tư trả thêm tiền công. “Mai con tới sớm. Cô để dành cho con nguyên miếng.”',gift:'Đồng xu dính mỡ',kind:'cash',sound:3},
+      {label:'Nướng thêm sườn',result:'Cô Tư đưa kẹp cho Duy. “Trở mặt đi con.” Duy khựng lại. “Miếng sườn! Cô nói miếng sườn!”',gift:'Công thức của cô',kind:'bond',sound:1}
      ]},
-    {text:'Khách gọi lần thứ tư. “Đứng ngay trước cửa nè.” Cô Tư nhìn ra. Ngoài cửa chỉ có Duy, tay cầm hộp cơm.',
+    {text:'“Một người đặt cơm. Hai người tới lấy. Cả hai đều có phiếu số 44. Con coi giùm cô ai in thêm phiếu.”',
      choices:[
-      {label:'Hỏi số nhà',result:'Khách đọc địa chỉ quán. Duy hỏi tên. Đầu dây bên kia cũng hỏi “Tên gì?” bằng đúng giọng anh.',gift:'Biên lai hai đầu',kind:'clue',sound:5},
-      {label:'Đứng giao ở cửa',result:'Chị chạy bàn bên kia đường vẫy tay. Duy giao tận cửa. Chị dúi tiền công. “Cửa quán tui chớ cửa nào!”',gift:'Tờ tiền gấp tư',kind:'cash',sound:0}
+      {label:'So hai tờ phiếu',result:'Một phiếu in ngày mai. Cô Tư cầm lên soi. “Mai cô nghỉ bán. Để cô coi đứa nào mở quán.”',gift:'Biên lai hai đầu',kind:'clue',sound:5},
+      {label:'Bán thêm một hộp',result:'Duy bán thêm một phần. Khách trả bằng tờ tiền gấp tư. Cô Tư vuốt phẳng. “Tiền thiệt. Vậy được.”',gift:'Tờ tiền gấp tư',kind:'cash',sound:0}
      ]}
    ]},
   {name:'Anh Hải',place:'Bãi giữ xe',task:'Giữ xe',face:'assets/npc-hai.webp',

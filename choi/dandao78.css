@@ -78,3 +78,18 @@
 #tour788 .compact788 .actions788{margin-top:7px}
 #tour788 .scroll788{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 #tour788 .scroll788:after{display:none}
+#life72 .guiding795 .transmission72{visibility:hidden}
+#tour788 .time795{position:absolute;bottom:1px;left:3px;right:3px;height:3px;border-radius:3px;background:var(--c);transform:scaleX(0);transform-origin:left}
+#life72 #tour788 .actions788 button{min-width:0;padding-inline:4px;overflow-wrap:normal}
+#life72 #tour788 .actions788 button[data-tour=pause]{font-size:.9em}
+#life72 #tour788 .actions788 [data-tour=next] svg{width:1em;flex-shrink:0}
+#life72 #tour788 .actions788:has([data-tour=go]) [data-tour=next] svg{display:none}
+#life72 #tour788 .note788 .row788>div{letter-spacing:.025em}
+
+#life72 .scene794 button.auto795{
+ position:absolute;right:var(--pad794);top:8px;min-height:34px;padding:4px 10px;color:#a5f4d9;
+ background:#041614de;border:1px solid #88ebc480
+}
+
+#app #titleScreen .tourMenu795{outline:2px solid #92e9cc!important;outline-offset:1px;filter:brightness(1.14)}
+#titleScreen #hd78pill small{text-transform:uppercase}

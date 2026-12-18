@@ -111,7 +111,21 @@
   }
   s.slot++;s.journal.push(e);air();return save();
  }
+ // Keep the counter, the two deliveries and the evening witness on the same case.
+ // Read the saved appointment, so other jobs and later visits keep their own dialogue.
+ function tuCase(kind,i){
+  if(s.week!==1)return null;
+  const c=weekStory(),am=s.journal[0];
+  if(s.slot===0&&kind==='job'&&i===0)return c.counter;
+  if(s.slot===0&&kind==='local'&&i===0)return c.tin;
+  if(s.slot!==1||am.kind!=='job'||am.index!==0||!matches(tonight(),{kind,index:i}))return null;
+  if(kind==='local'&&i===4)return c.hanh;
+  if(kind==='job'&&i===3)return c.sen;
+  return null;
+ }
  function scene(kind,i){
+  const guest=tuCase(kind,i);
+  if(guest)return guest;
   const who=rosters[kind][i];
   return who.scenes[(bond(kind,i)+s.week-1)%who.scenes.length];
  }
@@ -140,7 +154,7 @@
  // One calendar owns the board, recording, side gigs and rewards. No separate job clock.
  function errandList(){
   const h=tonight();
-  return errands.map(t=>({...t,who:rosters[t.kind][t.index],reward:wages(t).reward,
+  return errands.map(t=>({...t,...(t.id==='rice'&&s.week===1&&!s.slot?weekStory().rice:{}),who:rosters[t.kind][t.index],reward:wages(t).reward,
    timing:h?matches(h,t)?'Giữ hẹn · +1 manh mối':'Sẽ lỡ hẹn với '+h.name:
       s.slot%2?'Lượt cuối ngày':'Tối nay · '+invite(t).label}));
  }
@@ -210,10 +224,10 @@
   }});
  }
  function errandsView(id,first){
-  const field=!!side;
-  G.Q79Work.mount(dlg,{list:errandList(),icon,esc,first,field,back:()=>goto('board',first),done:i=>{
+  const field=!!side,list=errandList();
+  G.Q79Work.mount(dlg,{list,icon,esc,first,field,back:()=>goto('board',first),done:i=>{
    if(!dlg.open||view!=='viec'||!index(i,errands))return;
-   const t=errands[i];
+   const t=list[i];
    if(field){if(i<2)fieldPay(t);return}
    if(!turnOK(id)){goto('home');return}
    pick={kind:t.kind,index:t.index};
@@ -227,7 +241,7 @@
   const card=(code,bg,pic,owner,label,benefit,tag='')=>button(code,
    '<img alt="" src="assets/'+pic+'"><span><small>'+esc(owner)+'</small><b>'+esc(label)+'</b><em>'+esc(benefit)+'</em></span>',
    tag,'style="--scene:url(assets/'+bg+'.webp)"');
-  const names=['Chụp quái','Đào đá','Giao cơm','Phát tờ rơi'],help=['+1 sáng tạo · Mở nhạc','+1 tinh thể · +1 manh mối','+24 xu quỹ · Mời Dacol','+12 xu quỹ · +1 tiếng tăm'];
+  const names=['Chụp quái','Đào đá','Giao cơm','Phát tờ rơi'],help=['+1 sáng tạo · Mở nhạc','+1 tinh thể · +1 manh mối',intro?'+24 xu · Hẹn dì Hạnh':'+24 xu quỹ · Mời Dacol','+12 xu quỹ · +1 tiếng tăm'];
   const work=errands.map((t,i)=>card('viec-'+i,t.bg,t.sprite+'.webp',rosters[t.kind][t.index].name,names[i],help[i],
    !field&&((h&&matches(h,t))||intro&&i===2)?'focus794':''));
   const fight=card('hunt','ban71/z3a','human-idle.png',s.encore?'Đội trưởng +10% sát thương':'Chọn 1 trong 3 hợp đồng','Săn dị thể','Thắng · +1 manh mối',s.encore?'focus794':'');
@@ -235,7 +249,7 @@
    stage?'Đã nhận lịch diễn':s.encore?'Đã diễn':field?'Cần thu âm trên đảo':'Tới phòng thu','Diễn live',showHint(),stage?'focus794':'');
   const guide=field?'Làm 1 việc miễn phí rồi chọn hướng đi. Bỏ qua vẫn đánh tiếp.':
    h?'Hẹn '+h.name+' · Về đảo, chạm Hẹn để giữ lời. Kèo khác sẽ lỡ hẹn.':
-   intro?'Giao cơm trước. Tối về đảo, chạm Hẹn để lấy manh mối.':
+   intro?'Giao cơm lấy chữ ký. Tối gặp dì Hạnh làm chứng.':
    s.favors<3?'Chụp, đào, giao hoặc phát đủ 3 lần để mở bộ Tôn Đản.':'Thắng kèo săn lấy manh mối. Diễn live để đánh mạnh hơn.';
   dlg.innerHTML='<div class="viec79 keo794'+(field?' side794':'')+'" data-screen="board">'+
    '<div class="ve79">'+button(field?'leave':'home',icon('back'),'l72square','aria-label="'+(field?'Về ngã rẽ':'Về đảo')+'"')+
@@ -259,7 +273,7 @@
    'Sáng giao cơm, tối gặp người được hẹn. Thu giọng họ để tuần sau có 1 manh mối.';
   const stage=showReady(),music=s.encore?'hunt':stage?'show':'studio';
   const list=[
-   line(goal,c.title,n+'/4',n<4?'Giữ hẹn, đào đá hoặc thắng kèo săn. Mốc 2 và 4 đổi kết truyện Chủ nhật.':'Đủ chứng cứ. Hoàn thành tuần để nghe kết trên Radio 444.'),
+   line(goal,c.title,n+'/4',c===chapters[0]?c.proof[ending()]:n<4?'Giữ hẹn, đào đá hoặc thắng kèo săn. Mốc 2 và 4 đổi kết truyện Chủ nhật.':'Đủ chứng cứ. Hoàn thành tuần để nghe kết trên Radio 444.'),
    line(proof,h?'Hẹn '+h.name:'Thu lời chứng',h?'+1 mối':s.mix?.witness?'Đã thu':signed?'Thu ngay':'Tuần sau',how),
    line(wear?'skin':'board','Bộ Tôn Đản',wear?'Mặc thử':s.favors+'/3',wear?'Duy mặc Hip Hop, hóa quái trong giáp Anh Hùng.':'Giao cơm, phát tờ rơi, chụp hoặc đào. Việc giữa ải cũng tính.'),
    line(music,'Sân khấu',s.encore?'+10%':stage?'Diễn ngay':Math.min(2,s.rep)+'/2 tiếng tăm',s.encore?'Vào kèo săn trên đảo để dùng thưởng sát thương.':stage?'Diễn xong, đội trưởng đánh mạnh hơn 10% trong kèo săn kế.':s.performed?'Thu thêm một bản để nhận lịch diễn tiếp.':'Cần bản thu và 2 tiếng tăm. Thu một mình +1, mời Dacol thu chung +2.'),
@@ -526,7 +540,11 @@
    quote='Qua ải đầu, mở Việc phụ trước khi chọn đường. Không tốn thêm lượt.';
   }else if(view==='story'){
    source=p.name+(due?' · Đúng hẹn':'');
-   quote=p.lines[Math.min(2,bond(pick.kind,pick.index))];
+   quote=tuCase(pick.kind,pick.index)?.line||p.lines[Math.min(2,bond(pick.kind,pick.index))];
+  }else if(view==='result'&&s.week===1&&s.slot===2&&s.journal[0].kind==='job'&&s.journal[0].index===0){
+   source='Tín Radio · Đài 444';
+   const e=s.journal[1];
+   quote=e.signed?'Sáng mai thu giọng '+e.signed+' để tuần sau có sẵn 1 manh mối.':'Lỡ hẹn rồi. Vẫn có thể đào đá hoặc thắng kèo săn để tìm manh mối.';
   }else if(view==='radio'){
    source='BĂNG '+number(w)+' · '+chapter.title;
    quote=m?(chapter.broadcast.includes(m.broadcast)?chapter.lead:'Bản phát thanh đã lưu · Tuần '+w):chapter.proof[ending()];
@@ -573,13 +591,14 @@
  function land(){
   if(!s.slot&&arrived!==s.week){
    arrived=s.week;
-   if(G.Q794Scene&&s.week<=chapters.length){film();return}
+   if(G.Q795Guide?.resuming()){goto('home');return}
+   if(G.Q794Scene&&s.week<=chapters.length){film(G.Q795Guide?.pending());return}
    goto('arrival');signal('tape');
   }else goto('home');
  }
- function film(){
+ function film(auto=false){
   stop();cancelAnimationFrame(sceneFrame);view='cinema';
-  G.Q794Scene.play(dlg,s.week,()=>{if(dlg.open&&view==='cinema')goto('home')});
+  G.Q794Scene.play(dlg,s.week,()=>{if(dlg.open&&view==='cinema')goto('home')},auto);
  }
  function opening(){
   const from=s.tapes[0]?.week===s.week-1?s.tapes[0].witness:'';
@@ -612,6 +631,7 @@
   const count=Math.min(4,s.clues);
   if(call&&(!hint||count<4)){
    const mix=call.kind==='mix';
+   if(tuCase(call.kind,call.i))return [call.kind+'-'+call.i,'Hẹn tối nay · +1 manh mối','Gặp '+call.name+' làm chứng cho cô Tư'];
    return [mix?'studio':call.kind+'-'+call.i,'Hẹn tối nay · +1 manh mối',
     (mix?'Thu âm với ':'Gặp ')+call.name+' · '+(mix?'Bấm Thu':'Chọn 1 câu')];
   }
@@ -622,7 +642,7 @@
   const last=s.journal.at(-1);
   if(last?.signed&&!s.mix&&s.slot<13&&!s.encore)return ['studio','Thu giọng '+last.signed,'Bấm Thu · Tuần sau +1 manh mối'];
   if(s.encore)return ['hunt','Thưởng đêm diễn · +10% sát thương','Săn dị thể · Dùng thưởng trong kèo này'];
-  if(!s.slot&&s.week===1)return ['board','Mở Nhận kèo · Giao cơm trước','Lấy 24 xu quỹ. Mời Dacol thu để đi diễn'];
+  if(!s.slot&&s.week===1)return ['board','Mở Nhận kèo · Giao cơm trước','Giao cơm lấy chữ ký, tối gặp dì Hạnh'];
   if(showReady()&&(last?.kind==='mix'||s.journal.at(-2)?.kind==='mix'))return ['show','Đã có lịch diễn · +2 tiếng tăm','Lên sân khấu lấy +10% sát thương'];
   if(last?.kind==='mix'&&s.rep<2)return ['studio','Cần 2 tiếng tăm để đi diễn','Thu thêm 1 bài · +1 tiếng tăm'];
   if(s.week===1&&s.slot===2&&!s.mix)return ['studio','Thu nhạc · +1 tiếng tăm','Thu bài đầu tiên để mở lịch diễn'];
@@ -690,15 +710,23 @@
  function story(){
   const who=person(),v=scene(pick.kind,pick.index);
   const h=tonight(),due=matches(h,pick);
-  return title(who.task,due?'Giữ hẹn · +1 manh mối':'Chọn 1 · Tốn 1 lượt')+
+  function hint(c){
+   const reward=pick.kind==='job'&&c.kind==='cash'?'Thêm 12 xu':earned[c.kind];
+   if(s.slot%2)return reward;
+   const at=invite({...pick,choice:c.kind,sound:c.sound});
+   if(v===chapters[0].counter)return reward+' · '+at.name;
+   return reward+' · Tối '+({job:'làm thêm',hero:'hẹn đội',mix:'thu âm',local:'gặp dân'})[at.kind];
+  }
+  return title(v.task||who.task,due?'Giữ hẹn · +1 manh mối':'Chọn 1 · Tốn 1 lượt')+
    '<div class="l72talk">'+face(who)+'<div><b>'+esc(who.name)+'</b><p>'+esc(v.text)+'</p></div></div>'+
-   v.choices.map((c,j)=>button('decision-'+j,'<span>'+esc(c.label)+'</span><small>'+(pick.kind==='job'&&c.kind==='cash'?'Thêm 12 xu':earned[c.kind])+(s.slot%2?'':' · Tối '+({job:'làm thêm',hero:'hẹn đội',mix:'thu âm',local:'gặp dân'})[invite({...pick,choice:c.kind,sound:c.sound}).kind])+'</small>'+icon('next'),'l72answer')).join('')+
+   v.choices.map((c,j)=>button('decision-'+j,'<span>'+esc(c.label)+'</span><small>'+esc(hint(c))+'</small>'+icon('next'),'l72answer')).join('')+
    '<small class="l72note">'+(pick.kind==='job'?'Công 12 xu. ':'')+
    esc(due?'Cả hai cách đều giữ hẹn. Đủ 2 hoặc 4 manh mối sẽ đổi kết truyện.':h?'Tốn lượt tối. Bạn sẽ lỡ hẹn với '+h.name+'.':s.slot%2?'Chọn xong là hết ngày.':'Làm xong có hẹn tối. Giữ hẹn thêm 1 manh mối.')+'</small>';
  }
  function result(){
   const e=s.journal.at(-1);
-  const note=e.invite?'Tối nay · '+(e.invite.kind==='mix'?'Thu với ':'Gặp ')+e.invite.name+' (+1 manh mối)':e.signed?'Đúng hẹn · '+e.signed:e.missed?'Lỡ hẹn · '+e.missed:'Thêm vào sổ';
+  const proof=e.signed&&s.week===1&&s.slot===2&&s.journal[0].kind==='job'&&s.journal[0].index===0;
+  const note=proof?'Đã có lời chứng · '+s.clues+'/4 manh mối':e.invite?'Tối nay · '+(e.invite.kind==='mix'?'Thu với ':'Gặp ')+e.invite.name+' (+1 manh mối)':e.signed?'Đúng hẹn · '+e.signed:e.missed?'Lỡ hẹn · '+e.missed:'Thêm vào sổ';
   return title(e.title,s.slot===14?'Hết tuần':s.slot%2?'Còn 1 lượt tối nay':'Đã hết ngày')+
    '<div class="l72talk"><p>'+esc(e.text)+'</p></div>'+
    '<div class="l72receipt"><small>'+esc(note)+'</small><b>'+esc(e.gift)+'</b><span>'+icon('mark')+

@@ -12,7 +12,7 @@ const url=process.env.Q444_URL||pathToFileURL(path.resolve(__dirname,'../choi/in
  try{
  await p.goto(url,{waitUntil:'domcontentloaded'});await tap('#start');
  for(let i=0;i<3;i++)await tap('.next794');
- await tap('[data-tour=go]');
+ await tap('[data-tour=skip]');await tap('.mission72');
  assert.equal(await p.locator('.choices79 button').count(),6);
  await tap('.keo794 [data-life=goals]');await tap('[data-life=replay]');await tap('.skip794');
  if(await p.locator('.goals794').count())await tap('.goals794 [data-life=home]');

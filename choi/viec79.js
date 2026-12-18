@@ -53,7 +53,7 @@
     }
     return n;
    };
-   tasks[t.id]({field,controls,icon,say,point,open});
+   tasks[t.id]({field,controls,icon,say,point,open,receipt:t.receipt});
    focus(controls.querySelector('button')||field.querySelector('button:enabled'));
   }
   if(Number.isInteger(first)&&list[first])start(first);else goBack();
@@ -138,7 +138,7 @@
  }
 
  // Tự tìm đường qua hẻm. Đứng đúng chỗ mới có thể giao, đi nhầm không trừ lượt.
- function rice({field,controls,icon,say,point,open}){
+ function rice({field,controls,icon,say,point,open,receipt}){
   const stops=shuffle([0,3,11]).slice(0,2);
   const sites={0:'sua-xe',3:'bai-xe',11:'oc'};
   const blocked=shuffle([[1,10],[2,5],[6,9]])[0];
@@ -164,7 +164,7 @@
     b.style.setProperty('--dir',({1:0,'-1':180,4:90,'-4':-90})[j-at]+'deg');
    });
    give.disabled=next!==at;
-   say(place.name+' · '+(give.disabled?'Chạm từng ô kề bên để đi tới nơi sáng đèn.':'Tới nơi rồi. Bấm Giao cơm!'));
+   say((receipt&&n?'Đã ký 1/2 · ':'')+place.name+' · '+(give.disabled?'Đi từng ô tới chỗ sáng đèn.':receipt?'Giao cơm để khách ký sổ.':'Bấm Giao cơm!'));
    focus(give.disabled?road.querySelector('button:enabled'):give);
   }
   road.onclick=e=>{
@@ -175,7 +175,7 @@
   give.onclick=()=>{
    if(!open()||at!==stops[n])return;
    sound('bell');tiles[at].classList.add('sent79');
-   n=point('Hai hộp cơm đã giao tận tay khách!');
+   n=point(receipt?'Cả hai nhà đã ký sổ. Đem về cho cô Tư!':'Hai hộp cơm đã giao tận tay khách!');
    if(n<2)move(at);
   };
   move(at);
