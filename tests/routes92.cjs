@@ -19,13 +19,13 @@ async function routes(browser,phone){
   else await p.locator('#start').press('Enter');
   await visible(dock);
   const actions=await p.locator(dock+' button:visible').evaluateAll(nodes=>nodes.map(b=>b.dataset.life));
-  assert.deepEqual(actions.sort(),['alley92','guide92','hq']);
+  assert.deepEqual(actions.sort(),['guide92','hq']);
   await click('#life72 .goals72');
   await click('#life72 .questLink82');
   await click('#missions82 .close82');
   await click('#life72 [data-screen=goals] [data-life=home]');
   await visible(dock);
-  for(const [action,back] of [['hq','#hqHome'],['guide92','#hd78done'],['alley92','#h77 .htop [data-a=close]']]){
+  for(const [action,back] of [['hq','#hqHome'],['guide92','#hd78done']]){
    await click(dock+' [data-life='+action+']');
    await visible(back);
    assert.equal(await p.locator('#life72').isVisible(),false,action);
@@ -50,7 +50,7 @@ async function routes(browser,phone){
   await visible('#ldOffer0');
   assert.equal(await p.locator('#dialog button.mission60:visible').count(),3);
   assert.deepEqual(errors,[]);
-  console.log('PASS',viewport.width,'guest > island > goals, quests, HQ, roster, guide, tour, alley > title > settings > quick board');
+  console.log('PASS',viewport.width,'guest > island > goals, quests, HQ, roster, guide, tour > title > settings > quick board');
  }finally{await p.close()}
 }
 (async()=>{

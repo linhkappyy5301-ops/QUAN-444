@@ -32,8 +32,8 @@ html body #app #overlay #titleScreen.ticket74 #nav57 :is(#life72Open,#prefs57) s
  grid-template-areas:'bar' 'island' 'dock' 'log';grid-template-rows:auto minmax(0,1fr) auto auto
 }
 #life72 .home86 .dock92{
- grid-area:dock;z-index:2;display:grid;grid-template-columns:1.18fr 1fr 1fr;
- gap:clamp(4px,.65vw,10px);align-self:center;justify-self:center;width:min(100%,42em)
+ grid-area:dock;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(4px,.65vw,10px);align-self:center;justify-self:center;width:min(100%,29em)
 }
 #life72 .home86 .dock92 button{
  --lamp:#8ef7d9;min-width:0;min-height:44px;gap:.45em;padding:.52em .28em;position:relative;
@@ -87,4 +87,24 @@ body.ready82 #life72 .home86 .goals72 small:after{content:' ◆'}
 @media(max-width:460px){
  #hd78guide footer{gap:4px}
  #hd78guide footer button{font-size:clamp(12px,3.55vw,16px);padding:6px 3px}
+}
+/* Keep the clock tower, central streets and canal mouth unobstructed. */
+#life72 .home86 .map87 button.pier72{
+ --left87:15%;--right87:85%;--top87:16%;--low87:68%;
+ font-size:clamp(13px,min(3.8cqw,4.5cqh),17px);min-width:44px;min-height:44px
+}
+#life72 .home86 .map87 .pier72 .disc72{width:2.12em;height:2.12em}
+#life72 .home86 .map87 .pier72 .disc72 svg{width:1.13em;height:1.13em}
+#life72 .home86 .map87 .pier72 strong{min-width:0;padding:.27em .55em;font-size:1em}
+#life72 .home86 .map87 .pier72 strong small{display:none}
+#life72 .home86 .map87 button.mission72{--py:73%}
+#life72 .home86 .map87 .mission72 .disc72{width:2.57em;height:2.57em}
+#life72 .home86 .map87 .mission72 strong{font-size:1.13em;padding:.33em .7em}
+body.ready82 #life72 .home86 .map87 .goals72 .disc72{box-shadow:0 0 0 2px #c8ff72,0 0 12px #9dff60}
+@container (max-height:360px){
+ #life72 .home86 .map87 button.pier72{--top87:19%;--low87:77%;--left87:17%;--right87:83%}
+ #life72 .home86 .map87 button.mission72{--py:76%}
+}
+@container (min-aspect-ratio: 3/2){
+ #life72 .home86 .map87 button.pier72{--left87:22%;--right87:78%}
 }

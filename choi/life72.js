@@ -739,7 +739,6 @@
  let view='home',pick=null,tape=0,edit,tab='journal',page=0,sceneFrame=0,entered=0;
  const glyph={
   fort:'M3 21V8l4-3v4l5-6 5 6V5l4 3v13zM10 21v-6h4v6M12 9v3M10.5 10.5h3',
-  alley:'M4 21V6l16-3v18M7 21V9l10-2v14M2 21h20M12 10v3m-2 0h4v3h-4z',
   swords:'M3 3l4 1 10 11-2 2L4 7zM13 18l5-5m-2 3 5 5M3 21l5-5m-2-3 5 5M14 9l4-5 3-1-1 4-4 4M8 12l-2 3 3 3 3-3',
   map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
   cash:'M3 7h18v13H3zM8 7V4h8v3M3 11l9 3 9-3M12 13v3',
@@ -884,7 +883,7 @@
   // The map uses the same actions as the guide and keyboard shortcuts.
   const spot=(cmd,cls,art,label,detail='')=>button(cmd,
    '<span class="disc72">'+art+'</span><strong>'+esc(label)+(detail?'<small>'+esc(detail)+'</small>':'')+'</strong>',
-   'pier72 '+cls);
+   'pier72 '+cls,detail?'aria-label="'+esc(label+' · '+detail)+'" title="'+esc(detail)+'"':'');
   const pins=spot('mission','mission72',icon('swords'),'Nhận kèo',s.encore?'Săn quái +10% sát thương':'3 hồ sơ ngẫu nhiên')+
    spot('goals','goals72',icon('mark'),'Mục tiêu','Nhiệm vụ')+
    spot('book','book87',icon('book'),'Sổ tay')+
@@ -895,7 +894,6 @@
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
    slip('hq','fort','Trụ sở','Chọn đội · Vào phố')+
-   slip('alley92','alley','Hẻm lạ',G.Q77Hem.count+' vật chứng')+
    slip('guide92','book','Cách chơi','Dẫn đường · Mẹo')+'</nav>';
   return '<div class="l72wrap l72isle home86 '+(night?'dark72':'')+'" data-screen="home">'+bar+
     '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+
@@ -1150,7 +1148,7 @@
    open(true);
    if(id==='hd78guide'&&page?.returnValue==='tour92')G.Q78Tour.start();
    else if(id==='missions82'&&view==='home')goto('goals');
-   else dlg.querySelector('[data-life="'+(id==='h77'?'alley92':'guide92')+'"]')?.focus({preventScroll:true});
+   else dlg.querySelector('[data-life=guide92]')?.focus({preventScroll:true});
   };
   if(page?.open)page.addEventListener('close',back,{once:true});
   else back();
@@ -1161,7 +1159,6 @@
   if(s.dig85||side&&live?.dig85)return;
   if(cmd==='quests82'&&G.Q82)return visit92('missions82',()=>G.Q82.open());
   if(cmd==='guide92')return visit92('hd78guide',()=>G.Q78HuongDan.openGuide('loop'));
-  if(cmd==='alley92')return visit92('h77',()=>G.Q77Hem.open());
   if((cmd==='date82'||cmd==='hero'&&i===2)&&needsDate()){openDate();return}
   if(cmd==='solo82'&&view==='date82'&&s.slot%2===0){pick={kind:'hero',index:2};goto('story');return}
   if(cmd==='plan82'&&view==='date82'){const ok=plan(id);if(ok)signal('leaf');goto(ok?'date82':'home');return}
