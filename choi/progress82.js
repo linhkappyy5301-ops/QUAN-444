@@ -52,7 +52,7 @@
   return collection.some(id=>targets82[id].rank==='S+')?Math.min(2,collection.length):Math.min(1,collection.length);
  }
  const catalog=[
-  ['hip-hop',0,0,3,'việc','Hoàn thành 3 việc phụ.',()=>G.Q72Life?.favors?.()],
+  ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào đá hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
   ['linh-bang',2,0,8,'viên','Nhặt 8 tinh thể trong hợp đồng.'],
   ['hac-hoa',0,1,2,'kèo','Duy dẫn đội thắng 2 hợp đồng.'],

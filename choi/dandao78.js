@@ -22,9 +22,9 @@
    ['.case86','Vụ án tuần này',need>0?'Thêm '+need+' manh mối':'Đã đủ manh mối',
     (need>0?stakes[(week-1)%stakes.length]:'Bạn đã mở kết truyện tốt nhất. Cứ nhận kèo tùy thích.')+' Tối Chủ nhật, kết quả tự hiện.'],
    ['.shift72','Lượt chơi',slot%2?'Còn 1 lượt tối':'Còn 2 lượt hôm nay',
-    'Sáng và tối, mỗi buổi có <b>1 lượt</b> săn hoặc làm việc. Vào <b>Trong hẻm</b> nếu muốn trò chuyện, thu âm hay nghe đài.'],
-   ['.mission72','Nhận kèo','Săn hay làm việc?',
-    'Chạm một việc như <b>Đào đá</b> để làm ngay. Mỗi việc lên hạng riêng từ <b>F</b> đến <b>S</b>. Đi săn thì chọn kèo rồi bấm <b>Vào trận</b>.','Nhận kèo']
+    'Sáng và tối, mỗi buổi nhận <b>1 kèo</b>. Chạm biểu tượng <b>Trong hẻm</b> để trò chuyện, thu âm hay nghe đài.'],
+   ['.mission72','Nhận kèo','Chọn 1 trong 3 hồ sơ',
+    'Mỗi lần mở bảng có <b>3 hồ sơ ngẫu nhiên</b>. Đọc nhãn và phần thưởng trên thẻ. Chưa thấy loại mình cần thì chọn <b>Bốc lại</b>.','Nhận kèo']
   ];
   return list.map(([selector,tag,title,body,action])=>({target:root.querySelector(selector),tag,title,body,action})).filter(s=>s.target);
  }
@@ -179,7 +179,9 @@
   ]);
   if(!novice()||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
   const score=c=>c.k+2*c.s+c.c+(c.mod==='tinhnhue'?4:0)+(c.mission80==='sweep'?0:2);
-  const candidate=ldOffers.filter(c=>c.rank==='F'&&!c.boss&&!c.dem&&c.song==null&&!q4StoryRoute(c)).sort((a,b)=>score(a)-score(b))[0];
+  // Slots are shared by hunts and noncombat dossiers. Only star a hunt on this board.
+  const candidate=ldOffers.filter((c,i)=>doc.getElementById('ldOffer'+i)?.dataset.kind87==='hunt'&&
+   c.rank==='F'&&!c.boss&&!c.dem&&c.song==null&&!q4StoryRoute(c)).sort((a,b)=>score(a)-score(b))[0];
   if(!candidate)return;
   const pin=doc.getElementById('ldOffer'+ldOffers.indexOf(candidate));
   if(!pin||pin.classList.contains('first788'))return;

@@ -116,7 +116,7 @@
   box.showModal();
   if(G.Q72Life?.sideAvailable()){
    const work=document.createElement('button');work.type='button';work.id='extra794';
-   work.textContent='Việc phụ · Chụp quái, đào đá hoặc diễn trước khi chọn đường';
+   work.textContent='Giữa ải · Săn ảnh, đào đá hoặc diễn live';
    work.onclick=()=>G.Q72Life.fieldStart(work);
    box.querySelector('p').replaceWith(work);
   }

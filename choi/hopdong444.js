@@ -126,7 +126,7 @@ function quote68(c,tier,prior){
  const terms=stakes68[tier];
  return {...c,quick60:true,risk68:tier,loss68:terms.loss,injury68:terms.wound,
   coins:Math.max(Math.round(c.coins*terms.pay),prior?prior.coins+15:0),
-  xp:Math.max(Math.round(c.xp*terms.xp),prior?prior.xp+10:0)};
+  xp:Math.max(Math.round(c.xp*1.2*terms.xp),prior?prior.xp+10:0)};
 }
 // Choose without replacement. Prefer distinct clients and neighbourhoods,
 // even at S where additional pressure has to come from the monsters.
@@ -140,7 +140,7 @@ function redraw68(rank,excluded,other,slot){
 }
 let intro68=null;
 const declined68=new Set();
-function standard68(){
+function standard68(tier=0){
  // The tutorial stays available from Lựa chọn, freeing all three slots.
  const raw=ldOffers.slice();
  intro68=raw.find(c=>c.a5==='tut')||null;
@@ -148,9 +148,10 @@ function standard68(){
  raw.forEach((item,i)=>{
   const same=output.some(c=>c.title===item.title);
   const fresh=item===intro68||same?redraw68(item.ri,new Set(),[...output,...raw.slice(i+1)],i):item;
-  output.push(quote68(fresh,0));
+  const higher=tier?redraw68(Math.min(6,R.indexOf(fresh.rank)+tier),declined68,output,i):fresh;
+  output.push(quote68(higher,tier));
  });
- ldOffers=output;
+ ldOffers=ldShuffle(output);
 }
 function raise68(board){
  if(mode!=='board'||board!==ldOffers||board.length!==3)return;
@@ -205,8 +206,8 @@ function deal71(board,tier){
 }
 function desk71(tier){
  const line=[stories71[story71][0],'Bộ con tính kiếm tiền hay kiếm chuyện vậy?','Chú để máy nổ. Có gì chạy ra liền nghen.'][tier];
- return '<div class="bay71"><div class="say71"><b>NHẬN KÈO <i></i> 04:44</b><span>'+line+'</span>'+
-  '<span class="easy86">Chạm ★ để xem kèo dễ nhất.</span></div></div>';
+ return '<div class="bay71"><div class="say71"><b>NHẬN KÈO <i></i> '+(W.Q72Life?.shift86?.()||'04:44')+'</b><span>'+line+'</span>'+
+  '<span class="easy86">Chạm ★ để xem kèo săn hạng F.</span></div></div>';
 }
 function intro71(){
  return '<button id="skip71" type="button" aria-label="Bỏ qua cảnh Chú Bảy đặt hồ sơ lên bàn">'+
@@ -237,42 +238,65 @@ function reveal71(opening,fresh){
  // If animations are disabled by the browser, do not leave a blocking layer.
  if(skip.isConnected)setTimeout(finish,1900);
 }
-function riskBar68(tier){
+function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
- const tip=tier?'Thua −'+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':'Không phạt';
- const label=['Có kèo nào khó hơn không?','Dễ quá vậy, còn kèo nào căng hơn?','Hết cỡ rồi, lựa đi!'][tier];
+ const tip=tier?'Thua săn −'+rule.loss+' xu · −'+rule.wound+'% HP lượt sau':hand.some(t=>t.id==='mine')?'Đào trượt 3 nhát sẽ trắng tay':'Bốc lại không mất lượt';
+ const label=['Kèo khó hơn','Tăng độ khó','Khó nhất'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
- return '<div class="risk68" data-tier="'+tier+'"><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
+ return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Bốc lại</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
  '<div aria-live="polite" id="stake68"><b>'+['THƯỜNG','MẠO HIỂM','LIỀU MẠNG'][tier]+' · '+(tier+1)+'/3</b><span>'+tip+'</span></div></div>';
 }
-function card60(c,i){
- // The penalty is shared across the three offers, announced with each via aria-describedby.
- return '<button type="button" class="ldContract mission60 rank'+c.rank+'" id="ldOffer'+i+'" aria-describedby="stake68" style="'+photo81(c)+'">'+
+// ldOffers is also used by the street map and story wrappers. Keep its
+// combat objects valid and retain their indices when dealing a mixed hand.
+const hands87=new WeakMap();
+const categories87={hunt:'SĂN QUÁI',photo:'SĂN ẢNH',mine:'ĐÀO ĐÁ',rice:'LÀM THÊM',leaf:'LÀM THÊM'};
+let lastPair87='';
+function hand87(board,tier){
+ const life=W.Q72Life,shift=life?.shift86?.(),old=hands87.get(board);
+ if(old&&old.shift===shift)return old.cards;
+ const available=shift&&shift!=='Hết tuần';
+ const cards=board.map(c=>({c,id:'hunt'}));
+ if(available){
+  const special=board.filter(c=>c.a5==='fin'||c.song!=null||c.dem);
+  const regular=board.filter(c=>c.ri<=ldRank()+tier);
+  const pool=regular.length&&(!LD.completed||Math.random()<.78)?regular:board;
+  const keep=special.length?special:[ldRand(pool)];
+  // The cash contract pays more than the hunt displayed beside it.
+  // Carry the same reference into the game and its signed receipt.
+  const huntPay=Math.max(...keep.map(c=>c.coins));
+  const jobs=life.jobs86(tier,huntPay);
+  const slots=ldShuffle(board.map((c,i)=>keep.includes(c)?-1:i).filter(i=>i>=0));
+  // Two different professions, with delivery and leaflets sharing one draw.
+  const labour=jobs.filter(t=>t.i>=2),others=jobs.filter(t=>t.i<2);
+  if(labour.length)others.push(ldRand(labour));
+  let chosen=ldShuffle(others).slice(0,slots.length);
+  const key=list=>list.map(t=>t.id).sort().join('/');
+  if(chosen.length===2&&others.length>2&&key(chosen)===lastPair87){
+   chosen[1]=others.find(t=>!chosen.includes(t));
+  }
+  lastPair87=key(chosen);
+  chosen.forEach((t,n)=>{cards[slots[n]]={t,id:t.id,huntPay}});
+ }
+ hands87.set(board,{shift,cards});
+ return cards;
+}
+function dossier87({c,t,id},i){
+ const rank=t?t.rank:c.rank;
+ const label=categories87[id],title=t?t.title:c.title;
+ const site=t?t.place.toUpperCase():zone60(c);
+ const photo=t?'--photo:url('+t.bg+')':photo81(c);
+ const rule=t?'<span class="rule87">'+t.rule+'</span>':'<span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true);
+ const reward=t?t.benefit.toUpperCase()+(id==='mine'?' · +1 MANH MỐI':id==='photo'?' · +1 SÁNG TẠO':''):
+  '+'+c.xp+' XP · +'+c.coins+' XU';
+ const tag=t?' data-job86="'+t.i+'" title="'+t.rule+' · '+t.timing+'"':' aria-describedby="stake68"';
+ return '<button type="button" class="ldContract mission60 rank'+rank+'" id="ldOffer'+i+'" data-kind87="'+id+'"'+tag+' style="'+photo+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
-  '<span class="shot60">'+badge60(c)+'<span class="place60">'+zone60(c)+'</span></span>'+
-  '<span class="info60"><strong class="name60">'+c.title+'</strong>'+
-  '<span class="mini70"><span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true)+'</span>'+
-  '<span class="ldRewards"><span>+'+c.coins+' XU · '+c.xp+' XP</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
+  '<span class="shot60">'+(t?'<img class="actor87" alt="" src="'+t.pic+'">':'')+badge60(t?{rank,ri:t.level}:c)+'<span class="place60">'+site+'</span></span>'+
+  '<span class="info60"><span class="type87">'+label+'</span><strong class="name60">'+title+'</strong>'+
+  '<span class="mini70">'+rule+'</span>'+
+  '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
 }
-// The calendar owns job difficulty, resumable digs, and the cost of a shift.
-// Reading these offers never spends a turn or re-rolls the three hunts.
-function jobs86(){
- const life=W.Q72Life,shift=life?.shift86?.();
- if(!shift)return '';
- const jobs=life.jobs86();
- if(!jobs.length)return '';
- const digging=jobs.length===1&&jobs[0].id==='mine',closed=shift==='Hết tuần';
- const cards=jobs.map(j=>{
-  const progress=j.next==null?'Hạng cao nhất':j.done+'/'+j.next+' lần thành công để lên hạng';
-  return '<button type="button" class="job86" data-job86="'+j.i+'" data-rank="'+j.rank+'" title="'+j.rule+' · '+progress+'">'+
-   '<span class="art86" style="background-image:url('+j.bg+')" aria-hidden="true"><img src="'+j.pic+'" alt=""></span>'+
-   '<span class="rank86" aria-label="Hạng '+j.rank+'">'+j.rank+'</span>'+
-   '<span class="pay86"><strong>'+(digging?'Đào tiếp':j.label)+'</strong><span>'+j.benefit+'</span></span></button>';
- }).join('');
- return '<div class="jobs86" role="group" aria-labelledby="shift86"><div id="shift86"><b>Việc phụ'+(digging||closed?'':' · 1 lượt')+'</b>'+
-  (digging||closed?'':'<span>Thắng để lên hạng</span>')+'<strong>'+shift+(closed?' · Xem tổng kết':'')+'</strong></div><div class="deck86">'+cards+'</div></div>';
-}
-let lastFilter60=null,lastBoard60=null;
+let lastFilter60=null,lastBoard60=null,dealTier87=0;
 ldBoard=function(reroll=true,filter=null){
  const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
  const opening=redraw&&from!=='board'&&from!=='brief'&&!filter&&!W.Q4J?.state.reduce&&
@@ -284,41 +308,51 @@ ldBoard=function(reroll=true,filter=null){
   // Story wrappers pin a tutorial or finale to slot one. Suppress an
   // out-of-filter pin only here. All ranks still offers the original pin.
   if(filter&&ldOffers.some(c=>c.rank!==filter))roll(filter);
-  standard68();lastFilter60=filter;lastBoard60=ldOffers;
+  standard68(dealTier87);lastFilter60=filter;lastBoard60=ldOffers;
  }else if(ldOffers!==lastBoard60){
   // A board can also originate from the street hub.
   declined68.clear();standard68();lastFilter60=filter=null;lastBoard60=ldOffers;
  }else filter=lastFilter60;
  const board=ldOffers,tier=board[0]?.risk68||0;
  if(redraw){W.Q81Atlas?.locations(board,W.Q80Director?.history);deal71(board,tier)}
- const r=ldRank(),cap=capOf(r),cards=board.map(card60).join('');
- const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc theo hạng hợp đồng"><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
+ const hand=hand87(board,tier);
+ const r=ldRank(),cap=capOf(r),cards=hand.map(dossier87).join('');
+ const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc hạng săn quái"><span class="huntFilter87">Hạng săn quái</span><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
   R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
  // Keep both attachment points for the Nhiễu Sóng and Đĩa 444 wrappers below
  // the ordinary missions. The squad and full player stats stay accessible.
  const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+(supportsForChosen().map(i=>chars[i].name).join(' + ')||'Chưa có đồng đội')+'</span></div>';
  const profile='<details class="team60"><summary>Hồ sơ đội · Hạng '+R[r]+'</summary>'+ldProfile()+'</details>';
  const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về bậc 1':'Làm mới')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
- const more=filter?'Hạng '+filter+' ☰':'Lựa chọn ☰';
+ const more=filter?'Săn '+filter+' ☰':'Lựa chọn ☰';
  const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">'+more+'</button>'+
   '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?'<span class="hurt86">'+(100-LD.wound68)+'% HP</span>':'')+'</div>';
  ldModal('NHẬN KÈO','BAN ĐIỀU PHỐI · QUẬN 444',note+desk71(tier)+tabs+
   '<div class="ldContractGrid" role="group" aria-label="Chọn một trong ba hồ sơ">'+cards+'</div>'+
-  riskBar68(tier)+jobs86()+squad+actions+profile+(opening?intro71():''),[],'board');
+  riskBar68(tier,hand)+squad+actions+profile+(opening?intro71():''),[],'board');
  $('dialog').classList.add('ldBoard');
  $('dialog').classList.remove('aux60');
  reveal71(opening,redraw||from==='board'&&tier>0);
  $('harder68').onclick=()=>raise68(board);
- $('dialog').querySelectorAll('[data-job86]').forEach(b=>b.onclick=()=>W.Q72Life.take86(+b.dataset.job86));
+ $('draw87').onclick=()=>{
+  if(mode!=='board'||board!==ldOffers)return;
+  dealTier87=tier;
+  try{ldBoard(true,filter)}finally{dealTier87=0}
+ };
  if(intro68&&!LD.completed)$('intro68').onclick=()=>ldBrief({...intro68,quick60:true});
  $('boardMore60').onclick=()=>{
   const a=$('dialog').classList.toggle('aux60');
   $('boardMore60').textContent=a?'‹ Hợp đồng':more;
   $('boardMore60').setAttribute('aria-expanded',String(a));$('dialog').scrollTop=0;
  };
- ldOffers.forEach((c,i)=>$('ldOffer'+i).onclick=()=>{W.Q59Sound?.play('leaf');ldBrief(c)});
+ const accept=offer=>{
+  if(mode!=='board'||board!==ldOffers)return;
+  if(offer.t){W.Q72Life.take86(offer.t.i,offer.huntPay);return}
+  W.Q59Sound?.play('leaf');ldBrief(offer.c);
+ };
+ hand.forEach((o,i)=>$('ldOffer'+i).onclick=()=>accept(o));
  $('allRanks').onclick=()=>ldBoard(true);R.forEach((x,i)=>{if(i<=cap)$('hdRank'+i).onclick=()=>ldBoard(true,x)});
- $('ldRandom').onclick=()=>ldBrief(ldRand(ldOffers));$('ldReroll').onclick=()=>ldBoard(true,filter);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
+ $('ldRandom').onclick=()=>accept(ldRand(hand));$('ldReroll').onclick=()=>ldBoard(true,filter);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
 };
 // One dispatch line per offer. Reopening a file cannot consume a gameplay roll.
 const tips70={

@@ -29,8 +29,8 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 // ---------- Lộ trình: mỗi bước đọc trạng thái thật ----------
 const num=v=>Number(v)||0;
 const STEPS=[
- {id:'first',t:'Thắng kèo săn',
-  tip:()=>'Trên đảo, chọn Nhận kèo. Chọn kèo hạng F rồi bấm Vào trận. Thắng để lấy 1 manh mối.',
+ {id:'first',t:'Thắng kèo Săn quái',
+  tip:()=>'Trên đảo, mở Nhận kèo. Tìm hồ sơ Săn quái hạng F rồi bấm Vào trận. Thắng để lấy 1 manh mối.',
   ok:()=>num(LD.completed)>=1},
  {id:'scan',t:'Quét vật chứng nhiệm vụ',
   tip:()=>'Theo mũi tên tới vật chứng rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Lọ xanh thêm loài vào album. Đủ 3 loài sẽ quét lọ xa hơn.',
@@ -111,23 +111,24 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Chọn','Mở <b>Nhận kèo</b>. Chạm một việc để làm ngay hoặc chọn kèo săn rồi bấm <b>Vào trận</b>.'],
- ['Lượt','Mỗi ngày có <b>1 lượt sáng</b> và <b>1 lượt tối</b>. Đi săn hay làm việc đều tốn 1 lượt.'],
- ['Vụ án','Thắng kèo săn hoặc đào trúng đá được <b>1 manh mối</b>. Mốc <b>2</b> và <b>4</b> đổi kết truyện.']
+ ['Chọn','Chạm <b>Nhận kèo</b> trên bản đồ để xem <b>3 hồ sơ ngẫu nhiên</b>. Muốn đổi kèo, chọn <b>Bốc lại</b>.'],
+ ['Lượt','Mỗi ngày có <b>1 lượt sáng</b> và <b>1 lượt tối</b>. Mỗi kèo tốn 1 lượt. Xem hồ sơ miễn phí.'],
+ ['Vụ án','Thắng kèo <b>Săn quái</b> hoặc đào trúng đá được <b>1 manh mối</b>. Mốc <b>2</b> và <b>4</b> đổi kết truyện.']
 ];
 const TIPS=[
- ['Bốn việc trong Nhận kèo','Chụp quái, Đào đá, Giao cơm và Phát tờ rơi lên hạng riêng từ F đến S theo số lần hoàn thành. Hạng việc độc lập với hạng thợ săn.'],
- ['Đào đá','Đọc gợi ý rồi chọn tối đa 3 ô. Trúng nhận 1 tinh thể và 1 manh mối. Trượt cả 3 là trắng tay. Hạng càng cao, càng nhiều ô.'],
+ ['Chọn kèo theo phần thưởng','Săn quái để kiếm XP. Săn ảnh lấy điểm nghiên cứu. Đào đá kiếm tinh thể. Làm thêm kiếm xu bằng cách giao cơm hoặc phát tờ rơi.'],
+ ['Lên hạng từ F đến S','Săn ảnh, đào đá, giao cơm và phát tờ rơi có hạng riêng. Càng hoàn thành nhiều lần, kèo đó càng khó và thưởng càng cao.'],
+ ['Đào đá','Đọc gợi ý rồi chọn tối đa 3 ô. Trúng nhận tinh thể và 1 manh mối. Trượt cả 3 là trắng tay. Hạng càng cao, càng nhiều ô.'],
  ['Trong hẻm','Ghé đây nếu muốn trò chuyện, nghe Radio, thu âm hoặc diễn live. Bạn có thể giải vụ án chỉ bằng đi săn và đào đá.'],
- ['Mở trang phục','Xong 3 việc phụ để mở Hip Hop. Xem điều kiện của từng bộ trong Nhiệm vụ → Phần thưởng.'],
- ['Chọn hạng vừa sức','Đánh nhanh ở menu để tập mà giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
+ ['Mở trang phục','Hoàn thành tổng cộng 3 kèo Săn ảnh, Đào đá hoặc Làm thêm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
+ ['Chọn hạng vừa sức','Tập Săn quái ở Đánh nhanh để giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' để đánh dấu quái trong 5 giây. Quái khựng lại và nhận thêm 25% sát thương.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
  ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Nếu đánh cận chiến, hãy nhảy đánh hoặc chờ quái đáp xuống.'],
  ['Hóa thân đúng lúc','Đánh trúng ít nhất 4 đòn và nạp đầy lực để hóa thân 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
  ['Thêm đồng đội','Dành một lượt tối cho Hẹn Linh trên đảo. Sau đó, thắng 2 kèo có quét quái sống để mở đồng đội tiếp theo. Xem tiến độ trong Mục tiêu.'],
  ['Tinh thể trong kèo',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
- ['Ống kính phân tích','Quét vật chứng rồi thắng để nhận nghiên cứu. Đủ 6 điểm, ghé Kho đồ nhận ống kính miễn phí.'],
+ ['Ống kính phân tích','Hoàn thành Săn ảnh hoặc quét vật chứng rồi thắng kèo Săn quái để nhận điểm nghiên cứu. Đủ 6 điểm, ghé Kho đồ nhận ống kính miễn phí.'],
  ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
 ];
 
@@ -142,7 +143,7 @@ function dayHTML(){
 function collectionHTML(){
  const c=G.Q72Life.collection();
  const rows=[
-  ['Bài nhạc',c.songs,c.totalSongs,'Chụp quái hoặc phát tờ rơi để mở nhạc.'],
+  ['Bài nhạc',c.songs,c.totalSongs,'Săn ảnh hoặc phát tờ rơi để mở nhạc.'],
   ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Tối chọn Hẹn Linh, rồi chọn nơi đi chơi.':'Xem cách mở từng người ở Mục tiêu.'],
   ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, quét lọ xanh để lưu tiêu bản.']
  ];
@@ -151,7 +152,7 @@ function collectionHTML(){
   '</dl></div>';
 }
 const CARDS=[
- ()=>['BẮT ĐẦU TỪ ĐÂU?','<p class="lead78">Chọn <b>Chơi ngay</b> để lên đảo. Mở <b>Nhận kèo</b> để đi săn, chụp quái, đào đá, giao cơm hoặc phát tờ rơi.</p><p>Muốn đổi kết truyện? Gom 4 manh mối bằng cách thắng kèo săn hoặc đào trúng đá.</p>'],
+ ()=>['BẮT ĐẦU TỪ ĐÂU?','<p class="lead78">Chọn <b>Chơi ngay</b>, rồi chạm biểu tượng <b>Nhận kèo</b> trên đảo. Mỗi lần bốc có 3 hồ sơ ngẫu nhiên.</p><p><b>Săn quái</b> để kiếm XP, <b>Săn ảnh</b> để lấy điểm nghiên cứu, <b>Đào đá</b> để lấy tinh thể và <b>Làm thêm</b> để kiếm xu.</p>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
  ()=>['GIẢI VỤ ÁN',dayHTML()],
  ()=>['SƯU TẦM',collectionHTML()+'<p>Mở <b>Trong hẻm</b> nếu muốn nghe đài, thu âm hoặc trò chuyện. Các hoạt động này đều tùy chọn.</p>']
