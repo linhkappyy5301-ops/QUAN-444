@@ -15,7 +15,7 @@ const Q25_NEW_NPCS=[
  ['minh','Minh Lưu Trữ','Người lưu hồ sơ','Truy vết','Tài liệu cũ nhắc tới một mẫu vật không còn trong sổ. Tìm dùm tôi.','Xác minh hồ sơ thất lạc']
 ];
 for(const [id,name,job,like,line,motive] of Q25_NEW_NPCS)LD_NPCS.push({id,name,job,likes:[like],line,motive,tone:'Nói chuyện khu phố',trustLine:'Tụi mình từng làm việc rồi. Lần này tôi có thêm thông tin cho cả đội.'});
-try{LD=ldRead(JSON.parse(localStorage.getItem('qt444-living-v1')||'null'))}catch{}
+try{LD=ldRead(JSON.parse(Q98Save.local.getItem('qt444-living-v1')||'null'))}catch{}
 for(const n of Q25_NEW_NPCS)if(!Number.isFinite(LD.trust[n[0]]))LD.trust[n[0]]=0;
 LD.voice=false;
 const A_CONTRACTS=[

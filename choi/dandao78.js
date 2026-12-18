@@ -132,7 +132,7 @@
  function explain(scope,label,copy,key,lines){
   if(!scope||!label||!copy||scope.dataset.lesson795)return;
   const stamp='qt444-lesson795-'+key;
-  try{if(localStorage.getItem(stamp)==='done')return}catch{}
+  try{if(Q98Save.local.getItem(stamp)==='done')return}catch{}
   scope.dataset.lesson795='yes';
   const original=[label.textContent,copy.textContent];
   let t=0,i=0;
@@ -146,7 +146,7 @@
    if(!scope.isConnected||!copy.isConnected||!label.isConnected||i&&copy.textContent!==lines[i-1][1]){end();return}
    if(doc.hidden){t=setTimeout(run,1500);return}
    if(i===lines.length){
-    try{localStorage.setItem(stamp,'done')}catch{}
+    try{Q98Save.local.setItem(stamp,'done')}catch{}
     end();return;
    }
    label.textContent=lines[i][0];copy.textContent=lines[i][1];i++;

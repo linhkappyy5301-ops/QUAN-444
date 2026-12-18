@@ -242,9 +242,14 @@
   if(player.ground&&scene!==2&&!G.Q76Beat?.training)puddle(c,opt);
   c.save();c.imageSmoothingEnabled=false;
   c.setTransform(1,0,0,1,Math.round(view.e)-px,Math.round(view.f)-py);
-  c.save();c.globalAlpha*=.55+.19*power+.24*flare;
+  // A sliver of cool ink separates the far edge from yellow puddles.
+  // Same alpha mask as the shadow, no readback or second rig evaluation.
+  c.save();c.globalAlpha*=.65+.15*power+.2*flare;
   c.drawImage(rim.canvas,Math.round(-angle*1.54*sx),-Math.round(sy));c.restore();
-  c.drawImage(pose.canvas,0,0);c.restore();
+  rim.fillStyle='#07111a';rim.fillRect(0,0,pw,ph);
+  c.save();c.globalAlpha*=.71;
+  c.drawImage(rim.canvas,Math.max(1,Math.round(sx)),Math.max(1,Math.round(sy)));
+  c.restore();c.drawImage(pose.canvas,0,0);c.restore();
   owner=player;hero=active;room=Q4.R;powered=over>0;stamp=G.Q4J.state.clock;
   return true;
  };

@@ -20,11 +20,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const N=6;
 function read(){
  const d={v:1,lv:Array(N).fill(0)};
- try{const r=JSON.parse(localStorage.getItem(KEY)||'null');
+ try{const r=JSON.parse(Q98Save.local.getItem(KEY)||'null');
   if(r&&Array.isArray(r.lv))r.lv.slice(0,N).forEach((x,i)=>{d.lv[i]=Number.isInteger(x)?Math.max(0,Math.min(MAX,x)):0})}catch(e){}
  return d}
 let S=read();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{Q98Save.local.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const level=i=>S.lv[i]||0;
 const bonus=i=>1+STEP*level(i);
 const has=i=>!G.Q75||G.Q75.unlocked(i);

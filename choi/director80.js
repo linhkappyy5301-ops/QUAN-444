@@ -70,10 +70,10 @@
  const training=()=>!!(G.Q59Tap?.active||G.Q80Training?.active||G.Q76Beat?.training||G.Q444StreetHub?.active);
  let history=[];
  try{
-  const data=JSON.parse(localStorage.getItem(key));
+  const data=JSON.parse(Q98Save.local.getItem(key));
   if(Array.isArray(data))history=data.filter(t=>typeof t?.id==='string'&&Array.isArray(t.packs)).slice(0,8);
  }catch{}
- const save=()=>{try{localStorage.setItem(key,JSON.stringify(history))}catch{}};
+ const save=()=>{try{Q98Save.local.setItem(key,JSON.stringify(history))}catch{}};
  const prefer=(list,fn)=>{const matches=list.filter(fn);return matches.length?matches:list};
  function weighted(list,weight){
   const odds=list.map(weight);

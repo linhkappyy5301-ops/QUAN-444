@@ -106,8 +106,9 @@
  }
  function tick(){
   const q=mixed();if(!q)return;
-  const t=q.c.currentTime,s=on()?scene():'silent';
+  const t=q.c.currentTime,s=on()&&mode!=='pause'?scene():'silent';
   if(s!==q.place){
+   if(s==='silent')quiet();
    q.place=s;
    param(q.master.gain,s==='silent'?0:1,t,.14);
    param(q.bed.gain,rainGain*({drain:.15,market:.46,street:.36,title:.25,quiet:.12})[s]||0,t,.65);
@@ -115,6 +116,7 @@
    param(q.airGain.gain,s==='drain'?.05:s==='market'?.26:.13,t,.6);
    tNext=t+1.3+rand();
   }
+  if(G.Q98Foley?.space(q,s,t))return;
   if(t<tNext||q.motion.size>5||!['street','market','title','drain'].includes(s))return;
   const pan=(rand()-.5)*1.45,r=rand();
   const crowd=s==='market'||s==='street'&&(
@@ -151,6 +153,7 @@
  };
  D.getElementById('mute').onclick=toggleMute;
  function quiet(){
+  G.Q98Foley?.hush();
   if(!world)return;
   const t=world.c.currentTime;param(world.master.gain,0,t,.052);world.place='silent';
   for(const n of world.motion)try{n.stop(t+.10)}catch{}

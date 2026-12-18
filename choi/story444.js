@@ -13,7 +13,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const pad=n=>String(n).padStart(2,'0');
 const S0=()=>({v:1,seen:[],flags:{},lost:0,returned:0,base:null,lastN:0,boss:0,path:'',endings:[],mem:[],trail:[]});
 let S=S0();
-try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object'){const d=S0();
+try{const r=JSON.parse(Q98Save.local.getItem(KEY)||'null');if(r&&typeof r==='object'){const d=S0();
  if(Array.isArray(r.seen))d.seen=[...new Set(r.seen.filter(n=>Number.isInteger(n)&&n>=0&&n<16))];
  if(r.flags&&typeof r.flags==='object')for(const [k,v] of Object.entries(r.flags))if(/^[a-z0-9]{1,16}$/.test(k)&&v)d.flags[k]=1;
  for(const k of ['lost','returned','lastN','boss'])if(Number.isFinite(r[k]))d[k]=Math.max(0,Math.floor(r[k]));
@@ -27,7 +27,7 @@ try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='obje
  S=d}}catch(e){}
 // Người chơi cũ: cốt truyện tính từ lúc cập nhật, không bắt chơi lại.
 if(S.base==null)S.base=(typeof LD!=='undefined'&&LD.completed)||0;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{Q98Save.local.setItem(KEY,JSON.stringify(S))}catch(e){}}
 save();
 const flag=n=>!!S.flags[n];
 const nights=()=>Math.max(0,(LD.completed||0)-(S.base||0));

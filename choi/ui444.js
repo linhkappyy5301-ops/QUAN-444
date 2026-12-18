@@ -465,7 +465,7 @@ function u4KeepActorVisible(){
 }
 // Routes, combat status and pins belong to a room, not to the next spawn.
 if(typeof Q4!=='undefined'&&Array.isArray(Q4.onEnter))Q4.onEnter.push(()=>{
- u4Cancel();U4.step=null;U4.pin=null;U4.navAt=0;U4.navPath=[];
+ u4Cancel();U4.step=null;U4.pin=null;U4.navAt=0;U4.navSubject98=null;U4.navPath=[];
  U4V.cx=null;U4.combat=false;U4.combatT=0;U4.ctxKind='scan'
 });
 function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=player;
@@ -536,15 +536,15 @@ function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='fu
 
 // edge arrow + breadcrumb dots + beacon (drawn after the world)
 const u4_oldDraw=draw;
-draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let n=u4NavTarget();if(!n||!n.t){u4$('u4edge')?.classList.remove('on');return}
- if(Date.now()-U4.navAt>500){U4.navAt=Date.now();U4.navPath=u4FindPath(player,n.t)||[]}
+draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let n=u4NavTarget();if(!n||!n.t){U4.navSubject98=null;if(U4.navPath.length)U4.navPath=[];u4$('u4edge')?.classList.remove('on');return}
+ if(U4.navSubject98!==n.t||Date.now()-U4.navAt>500){U4.navSubject98=n.t;U4.navAt=Date.now();U4.navPath=u4FindPath(player,n.t)||[]}
  let pts=U4.path&&U4.path.length?U4.path:U4.navPath,prev={x:player.x,y:player.y},left=6,acc=0;ctx.save();
  // The target follows the same navigation path when it is under a roof.
  // Keep the core of the light narrow so the pickup remains visible.
  const well=globalThis.Q90Block?.glow;
  for(const w of pts){
   const d=dist(prev,w);
-  for(let s=30-acc;s<d&&left>0;s+=46){
+  for(let s=(76-acc)%46;s<d&&left>0;s+=46){
    const x=prev.x+(w.x-prev.x)*s/d,y=prev.y+(w.y-prev.y)*s/d,[u,v]=pr(x,y,2);
    const a=.75-(6-left)*.1+Math.sin(t*6-left)*.15;
    ctx.globalAlpha=Math.max(.15,a);

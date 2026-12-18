@@ -60,7 +60,7 @@
  let offline=false,raw=null;
  function sync(){
   if(offline)return;
-  try{raw=localStorage.getItem(key)}catch{offline=true}
+  try{raw=Q98Save.local.getItem(key)}catch{offline=true}
  }
  sync();
  let s=unpack(raw),conflict=false;
@@ -81,9 +81,9 @@
 
   if(!offline){
    try{
-    const current=localStorage.getItem(key);
+    const current=Q98Save.local.getItem(key);
     if(current!==raw){raw=current;s=unpack(raw);reconcile();recover();conflict=true;return false}
-    const json=JSON.stringify(s);localStorage.setItem(key,json);raw=json;
+    const json=JSON.stringify(s);Q98Save.local.setItem(key,json);raw=json;
    }catch{offline=true}
   }
   post();

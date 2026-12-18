@@ -6,7 +6,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
 const url=pathToFileURL(path.join(__dirname,'../index.html')).href+'?khach';
 const ids=['thien-dieu-xuan-ve','tiet-thanh-minh'];
 
-function contract({lead,rank,win}){
+function contract({lead,rank,win,evolve=false}){
  const verify=(ok,msg)=>{if(!ok)throw Error(lead+' / '+rank+' / '+msg)};
  menu();chosen=lead;LD.xp=5000;LD.completed=Math.max(10,LD.completed);
  LD.roster75.bench=[3,4];
@@ -16,6 +16,10 @@ function contract({lead,rank,win}){
  document.querySelector('button[aria-label="Bỏ qua cảnh mở màn"]')?.click();
  verify(mode==='play'&&Q75.trial?.lead===lead,'captain at launch '+mode);
  if(!lead)verify(supports().includes(3)&&supports().includes(4),'missing supports');
+ if(evolve){
+  charge=100;combatHits=4;overload();
+  verify(Q75.trial.evolved,'evolution receipt');
+ }
  const was=LD.completed,move=t=>Object.assign(player,{x:t.x,y:t.y,z:0,dash:0});
  if(!win)ldComplete(false);
  else for(let i=0;i<Q4.plan.length;i++){
@@ -46,8 +50,8 @@ async function run(p){
  // Newly recruited heroes plus stale local preferences cannot bypass a receipt.
  await p.evaluate(ids=>{
   LD.roster75.joined.push(1,2,3,4);ldSave();
-  localStorage.setItem('q444-skin-thien-v1',ids[0]);
-  localStorage.setItem('q444-skin-khang-v1',ids[1]);
+  Q98Save.local.setItem('q444-skin-thien-v1',ids[0]);
+  Q98Save.local.setItem('q444-skin-khang-v1',ids[1]);
  },ids);
  await p.reload();
  for(const [j,id] of ids.entries()){
@@ -74,19 +78,19 @@ async function run(p){
   await p.reload();
   assert.equal(await p.evaluate(i=>Q444Skins.currentGuest(i),3+j),id);
  }
- // Simulate a pre-change wardrobe with only Thiện recruited. Old ownership
- // persists. Recruiting Khang after migration must not mint another gift.
+ // Missing receipts in this season never mint old recruitment gifts.
  await p.evaluate(ids=>{
-  for(const id of ids)delete LD.missions82.tailor85[id];
+  for(const id of [...ids,'xuan-ve','ultimate98'])delete LD.missions82.tailor85[id];
   LD.roster75.joined=LD.roster75.joined.filter(i=>i!==4);ldSave();
  },ids);
- await p.reload();assert.deepEqual(await owned(),[true,false]);
+ await p.reload();assert.deepEqual(await owned(),[false,false]);
  await p.evaluate(()=>{LD.roster75.joined.push(4);ldSave()});
- await p.reload();assert.deepEqual(await owned(),[true,false]);
+ await p.reload();assert.deepEqual(await owned(),[false,false]);
  assert.deepEqual(errors,[]);
- console.log('PASS S captain rewards, loss, supports, wardrobe, persistence and legacy receipts');
+ console.log('PASS S captain rewards, loss, supports, wardrobe, persistence and missing receipts');
 }
-(async()=>{
+module.exports={contract};
+if(require.main===module)(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--allow-file-access-from-files']});
  try{await run(await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true}))}
  finally{await b.close()}

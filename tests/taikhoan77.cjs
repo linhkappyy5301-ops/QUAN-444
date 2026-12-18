@@ -1,5 +1,5 @@
 // Quận 444 · 7.7 Sổ hộ khẩu. Playwright + Chromium on the local files.
-// Login gate, per-account saves, legacy save adoption, switching, wrong name,
+// Login gate, per-account saves, current-season save adoption, switching, wrong name,
 // restart with backup, transfer code, typing safety and daily orders.
 'use strict';
 const {chromium}=require('playwright');const assert=require('assert');
@@ -7,7 +7,7 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
 const U=pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'../index.html'))).href;
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});const ctx=await b.newContext({viewport:{width:1280,height:720}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(U);await p.waitForTimeout(1500);
-// pre-existing legacy save: write before first login
+// pre-existing current-season save: write before first login
 await p.evaluate(()=>{LD.coins=999;LD.completed=5;ldSave()});
 await p.reload();await p.waitForTimeout(1500);
 await p.type('.tk77form input[name=email]','a1@x.vn');await p.fill('.tk77form input[name=name]','An');
@@ -38,7 +38,7 @@ await p.evaluate(()=>{document.querySelector('#tk77day[open]')?.close()});
 await p.click('#prefs57');await p.waitForTimeout(300);
 await p.click('#tk77set [data-a=reset]');await p.waitForTimeout(300);
 const yes=await p.$('#tk77yes');const bb=await yes.boundingBox();await p.mouse.move(bb.x+20,bb.y+10);await p.mouse.down();await p.waitForTimeout(2100);await p.mouse.up();await p.waitForTimeout(1800);
-s=await p.evaluate(()=>({c:LD.coins,n:LD.completed,acc:Q77Acc.account?.name,bak:!!localStorage.getItem('qt444-tk77-bak:b2@x.vn')}));console.log('B reset',s);assert.equal(s.c,120);
+s=await p.evaluate(()=>({c:LD.coins,n:LD.completed,acc:Q77Acc.account?.name,bak:!!Q98Save.local.getItem('qt444-tk77-bak:b2@x.vn')}));console.log('B reset',s);assert.equal(s.c,120);
 await p.evaluate(()=>{document.querySelector('#tk77day[open]')?.close()});
 await p.click('#prefs57');await p.waitForTimeout(300);
 assert.ok(await p.$('#tk77set [data-a=undo]'));

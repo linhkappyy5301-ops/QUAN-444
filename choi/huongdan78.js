@@ -14,7 +14,7 @@ const touch=()=>!!(G.U4&&U4.touch)||doc.body.classList.contains('u4touch');
 // ---------- Lưu trữ ----------
 function read(){
  const d={v:1,seen:null,hide:0,done:{}};
- try{const r=JSON.parse(localStorage.getItem(KEY)||'null');
+ try{const r=JSON.parse(Q98Save.local.getItem(KEY)||'null');
   if(r&&typeof r==='object'){
    if(r.seen===0||r.seen===1)d.seen=r.seen;
    d.hide=r.hide?1:0;
@@ -22,7 +22,7 @@ function read(){
   }}catch(e){}
  return d}
 let S=read();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{Q98Save.local.setItem(KEY,JSON.stringify(S))}catch(e){}}
 // Người chơi cũ: coi như đã xem thẻ, không ép hiện.
 if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.seen=1;save()}
 

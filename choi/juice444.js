@@ -34,6 +34,7 @@ function impulse(power,pause,side){
  J.kick=Math.min(1,Math.max(power,J.kick)+Math.min(power,J.kick)*.12);
 }
 function impact(target,dealt,own,crit){
+ target.crit98=crit;
  if(!dealt||!player||(!own&&!target.dead))return;
  const dead=target.dead,big=target===boss,fin=J.fin||globalThis.Q444Next?.state.rush?.target===target;
  const heavy=fin||crit||dealt>=Math.max(40,(party[active]?.atk||26)*1.5);
@@ -124,8 +125,13 @@ function clearCall(){
 // The last hit leaves an afterimage in the puddle. Snapshot just the
 // coordinates and ink, so a freed enemy can never become a live target again.
 function imprint(e,txt,sub,large=false){
+ // An area hit can resolve the last minion after the boss on the same tick.
+ // Keep the developing boss plate, without changing either kill's rewards.
+ if(!large&&J.stamp?.negative98&&J.stamp.age<1.07)return J.stamp;
  const ink=globalThis.Q59FX?.cosmetic?.(active)?.[0]||['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff','#8ce9d5'][active];
- return {t:0,age:0,txt,sub,large,hero:active,ink,x:e.x,y:e.y,dir:player.face||1};
+ const stamp={t:0,age:0,txt,sub,large,hero:active,ink,x:e.x,y:e.y,dir:player.face||1};
+ if(large||e.dem!=null&&q4Final())globalThis.Q98Negative?.seal(stamp,e);
+ return stamp;
 }
 const styles=[
  {key:'mark',title:'Quét rồi hạ quái',hint:'Quét rồi hạ 2 quái',need:2},
@@ -250,8 +256,8 @@ ldComplete=function(win){
  const was=ldRewarded,c=ldContract,before=LD.completed;_ldComplete(win);
  const ok=win&&ldRewarded&&!was&&LD.completed>before;let g=win?grade():'D',bonus=ok?GRADE_BONUS[g]:0;
  if(ok&&bonus){LD.coins+=bonus;ldSave();try{const pf=$('dialog').querySelector('.ldProfile');if(pf&&typeof ldProfile==='function')pf.outerHTML=ldProfile()}catch(e){}}
- let best={};try{best=JSON.parse(localStorage.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
- const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{localStorage.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
+ let best={};try{best=JSON.parse(Q98Save.local.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
+ const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{Q98Save.local.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
  try{const d=$('dialog');if(d&&d.insertAdjacentHTML){
   const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'HẠNG ĐÊM NAY':'MẤT SÓNG LÚC 04:44')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Dính '+J.hits+' đòn · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(J.style?.won?'<small>✓ '+J.style.title+' · +'+stylePoints+' điểm nhịp</small>':best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
   const h2=d.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html);
@@ -390,6 +396,7 @@ function strokeInk(col,...points){
  ctx.closePath();ctx.fill();
 }
 function reflection(s){
+ if(s.negative98&&globalThis.Q98Negative?.expose(s))return;
  const t=s.age/(s.large?1.03:.79);
  if(t>=1||J.reduce||!inView(s.x,s.y,140))return;
  const [x,y]=pr(s.x,s.y),grow=open(t*1.7),r=26+grow*68;
@@ -454,7 +461,7 @@ const type96='px "Q444 Ben Tau Punk", "Q444 Ben Tau", QUI, sans-serif';
 // A screen-space ticket stays still during camera shake. Cache its placement
 // for one room clear, including a resize when a phone turns sideways.
 function ticket(s){
- const age=s.age,drop=J.reduce?1:open((age-.11)/.2);
+ const age=s.age,drop=J.reduce?1:open((age-(s.negative98 ? .74 : .11))/.2);
  if(!drop)return;
  const small=VH<470,scale=Math.min(1,VW/444,small?.84:1);
  const sub=!!s.sub,H=sub?76:58;
@@ -550,7 +557,7 @@ function drawDying(t){
  if(J.dieT>1.15){J.dying=false;mode='play';_finish(false)}}
 
 // ---------- Mẹo cho người mới (mỗi mẹo hiện một lần) ----------
-let seen={};try{seen=JSON.parse(localStorage.getItem('qt444-hint-v1')||'{}')||{}}catch(e){}
+let seen={};try{seen=JSON.parse(Q98Save.local.getItem('qt444-hint-v1')||'{}')||{}}catch(e){}
 const touch=()=>document.body&&document.body.classList.contains('u4touch');
 const HINTS={
  move:()=>touch()?'Kéo bên trái để đi. Chạm để tự đi.':'WASD hoặc phím mũi tên để đi.',
@@ -597,10 +604,10 @@ function hintTick(dt){
  const id=J.hintQ.shift();if(!id||!HINTS[id])return;
  if(id==='low'&&c.hp>=c.maxhp*.35||id==='door'&&(!Q4.clear||q4Final())||id==='exit'&&(!Q4.clear||!q4Final())||id==='nav'&&(near||Q4.clear)||
     id==='warn'&&!near&&!(boss&&!boss.dead)||id==='evo'&&(over>0||charge<100||combatHits<4))return;
- seen[id]=1;try{localStorage.setItem('qt444-hint-v1',JSON.stringify(seen))}catch(e){}
+ seen[id]=1;try{Q98Save.local.setItem('qt444-hint-v1',JSON.stringify(seen))}catch(e){}
  J.hintEl.innerHTML='<b>MẸO</b> '+HINTS[id]();J.hintEl.classList.add('on');J.hintT=5.2;
 }
 const _ui=ui;ui=function(v){_ui(v);if(!v&&J.hintEl&&J.hintEl.classList)J.hintEl.classList.remove('on')};
 
-globalThis.Q4J={state:J,stylePoints,assignment,progressStyle,grade,num,resetRun,retry,hint,separateCrowd,leaderDepth,seen:()=>seen,resetHints(){seen={};try{localStorage.removeItem('qt444-hint-v1')}catch(e){}}};
+globalThis.Q4J={state:J,stylePoints,assignment,progressStyle,grade,num,resetRun,retry,hint,separateCrowd,leaderDepth,seen:()=>seen,resetHints(){seen={};try{Q98Save.local.removeItem('qt444-hint-v1')}catch(e){}}};
 })();

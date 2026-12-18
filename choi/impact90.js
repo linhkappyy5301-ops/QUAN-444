@@ -97,7 +97,9 @@
  }
  // The white impact flash and victim silhouette already live in hit78.
  // Here only charged contacts throw a molten plume. Light hits just skim.
+ const tools98={poly,line,halo,star,fan,curl};
  function contact(g,e,t,p){
+  if(G.Q98Negative)return G.Q98Negative.contact(g,e,t,p,tools98);
   const big=e.strong,r=e.seq%3;
   g.translate(0,-e.lift*.92);g.rotate((r-1)*.21);
   const f=1-cap(t*2.1);
@@ -436,7 +438,7 @@
      g.save();g.globalAlpha*=.73;relay(g,e,t/.31,p);g.restore();
     }
     g.scale(e.dir<0?-1:1,1);
-    const key=[kind,e.i,p[0],p[1],p[2],shape,e.step,frames,cell,hit?e.seq%3:0,hit&&e.lift,!!e.strong].join(':');
+    const key=[kind,e.i,p[0],p[1],p[2],shape,e.step,frames,cell,hit?e.seq%3:0,hit&&e.lift,!!e.strong,!!e.crit98].join(':');
     cel(g,key,hit?contact:heroes[e.i],e,t,p);
    }
    return true;

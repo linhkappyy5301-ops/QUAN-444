@@ -1,13 +1,28 @@
-# QUẬN 444 · 9.7.0
+# QUẬN 444 · 9.8.0
 
-[Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/)
+[Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/98/)
 
-Chạy `python3 -m http.server 8000` tại thư mục gốc, rồi mở `http://localhost:8000/`. Sửa `index.html` ở thư mục gốc khi phát hành. Game nạp tài nguyên từ `choi/`. Hai địa chỉ cũ `choi/` và `dist/` đã đóng.
+Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
 
-- Trụ sở → Trang phục → Lê Duy → Xuân Về. Bộ Ultimate tặng sẵn, người chơi tự trang bị.
-- Thiện Tori và Lâm Di Khang cần dẫn đội thắng một hợp đồng hạng S mỗi người để nhận trang phục Huyền thoại. Giữ nguyên quà đã nhận trên hồ sơ cũ.
-- Màn giới thiệu trùm dừng thời gian trong trận. Chạm Bỏ qua hoặc bấm Enter, Space hoặc Esc.
-- Dùng nút toàn màn hình hoặc phím F. Nếu trình duyệt chặn, game phóng to cảnh và giữ nguyên vị trí nút.
+## Mùa mới
+
+Tất cả hồ sơ bắt đầu lại từ đầu, gồm cả khách. Tên trên máy, cài đặt âm thanh và giao diện được giữ. Tiến độ được lưu riêng trong trình duyệt từ lần đầu vào mùa mới. Không nhận mã chuyển máy của mùa cũ. Các thẻ trình duyệt cũ cần tải lại để vào mùa mới.
+
+| Trang phục Ultimate | Điều kiện |
+| --- | --- |
+| Xuân Về | Duy dẫn đội thắng 5 hợp đồng S và hóa quái trong từng hợp đồng. |
+| Đêm Bến Cảng | Làm đủ 3 việc tuần trong 5 tuần bất kỳ và thắng 5 hợp đồng S do Duy dẫn đội. |
+| Trăng Non | Thu đủ 10 bộ tiêu bản, gồm ít nhất 5 bộ S+ và 2 loài. Tính cả bộ lặp. |
+
+Thiện Tori và Lâm Di Khang mỗi người dẫn đội thắng 1 hợp đồng S để nhận trang phục Huyền thoại. Ở trụ sở, vào **Trang phục** để xem tiến độ.
+
+## Chơi và kiểm tra
+
+- Mắt Đảo chỉ đường tới địa điểm đang chọn. Cá Đèn nổi lên ở tinh thể đầu tiên mỗi ải. Khi trùm gục, máy ảnh của Dũng ghi lại khoảnh khắc kết liễu.
+- Ở ngã rẽ, chọn bằng phím mũi tên và Enter, phím 1 hoặc 2, hoặc chạm trực tiếp. Chọn **Ở lại ải này** để quay lại lấy đồ. Phần thưởng giữ theo hợp đồng.
+- Giữ J để đánh, K để lướt, Space để nhảy. Dùng F để đổi toàn màn hình. Màn giới thiệu trùm dừng thời gian trong trận.
+- Chạy `python3 -m http.server 8000` tại thư mục gốc và mở `http://localhost:8000/98/`. Trang gốc dùng cùng bản phát hành. Khi sửa `index.html`, chạy `node tools/release98.cjs` để cập nhật lối vào `98/`. Hai đường dẫn cũ `choi/` và `dist/` đã đóng.
+- Dùng Node, Playwright và Chromium cho `node tests/reset98.cjs`, `node tests/ultimate98.cjs`, `node tests/song98.cjs`, `node tests/share98.cjs` và `node tests/flow90.cjs`. Biến `CHROMIUM_PATH` cho phép chỉ định trình duyệt có sẵn.
 
 ## Tư liệu bản cũ · 5.1
 

@@ -21,9 +21,9 @@ const variants={
  nhieu:{art:'q444/foe-nhieu',tone:'#b5a1e0',factor:.92,type:'fly',name:'Sứa Nhiễu',special:'Vùng nhiễu hút EN'}
 };
 for(const c of R.cards){const x=LD_CARDS.find(a=>a.id===c.id),entry={...c,category:c.kind,kind:c.elements[0]};if(x)Object.assign(x,entry);else LD_CARDS.push(entry)}
-try{const raw=JSON.parse(localStorage.getItem('qt444-living-v1')||'null');if(raw){LD=ldRead(raw);LD.voice=false}}catch{}
-let book={};try{const v=JSON.parse(localStorage.getItem(K)||'{}');if(v&&typeof v==='object')for(const id of MON)if(v[id]&&typeof v[id]==='object')book[id]={count:Math.max(1,Math.min(999,Math.floor(+v[id].count||1)))}}catch{}
-function saveBook(){try{localStorage.setItem(K,JSON.stringify(book))}catch{}}
+try{const raw=JSON.parse(Q98Save.local.getItem('qt444-living-v1')||'null');if(raw){LD=ldRead(raw);LD.voice=false}}catch{}
+let book={};try{const v=JSON.parse(Q98Save.local.getItem(K)||'{}');if(v&&typeof v==='object')for(const id of MON)if(v[id]&&typeof v[id]==='object')book[id]={count:Math.max(1,Math.min(999,Math.floor(+v[id].count||1)))}}catch{}
+function saveBook(){try{Q98Save.local.setItem(K,JSON.stringify(book))}catch{}}
 function record(id){if(globalThis.Q59Tap?.active||!MON.includes(id))return false;const fresh=!book[id];if(fresh){book[id]={count:1};saveBook();if(!LD.cards.includes(id)){LD.cards.push(id);ldSave()}return true}return false}
 function scans(){return globalThis.Q59Tap?.active?globalThis.Q59Tap.samples:MON.filter(id=>book[id])}
 function q4Art(c,cls='q4art'){

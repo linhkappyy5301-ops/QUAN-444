@@ -43,7 +43,7 @@ function form(id,quai){
  return atlases.get(key);
 }
 function warm(id){form(id,false);form(id,true)}
-function set(id){if(!allowed(id)||!canWear(id,0))return false;selected=id;warm(id);try{localStorage.setItem(KEY,id)}catch{}return true}
+function set(id){if(!allowed(id)||!canWear(id,0))return false;selected=id;warm(id);try{Q98Save.local.setItem(KEY,id)}catch{}return true}
 warm(selected);
 function ready(im){return !!(im&&im.complete&&im.naturalWidth)}
 function frame(quai,move,cycle,attackStep=0,progress=1){
@@ -90,7 +90,7 @@ const DUNG=globalThis.Q444_DUNG_SKIN_DATA||{},dungKey='q444-skin-dung-v1',dungNa
 let selectedD='original';
 function setDung(id){
  if(!Object.hasOwn(dungNames,id)||!canWear(id,1))return false;
- selectedD=id;linForm(id);try{localStorage.setItem(dungKey,id)}catch{}return true
+ selectedD=id;linForm(id);try{Q98Save.local.setItem(dungKey,id)}catch{}return true
 }
 let selectedL='original';
 function linForm(id,elf=false){
@@ -101,7 +101,7 @@ function linForm(id,elf=false){
 }
 function setLinh(id){
  if(!Object.hasOwn(linNames,id)||!canWear(id,2))return false;
- selectedL=id;linForm(id);linForm(id,true);try{localStorage.setItem(linKey,id)}catch{}return true
+ selectedL=id;linForm(id);linForm(id,true);try{Q98Save.local.setItem(linKey,id)}catch{}return true
 }
 linForm(selectedL);
 linForm(selectedL,true);
@@ -132,7 +132,7 @@ function dacolFile(key,id=selectedG){return 'ghost/'+(id==='bach-kim'?'bk-':'')+
 function setDacol(id){
  if(!Object.hasOwn(dacolNames,id)||!canWear(id,5))return false;
  selectedG=id;
- try{localStorage.setItem(dacolKey,id)}catch{}
+ try{Q98Save.local.setItem(dacolKey,id)}catch{}
  globalThis.QGhost?.equipSkin?.(id);
  const face='assets/'+dacolFile('face');
  document.querySelectorAll('#tap59hero5 img,#pick5 img').forEach(el=>el.src=face);
@@ -158,7 +158,7 @@ const currentGuest=i=>(i===3||i===4)&&globalThis.Q75?.unlocked(i)?guestChoice[i-
 function setGuest(i,id){
  if((i!==3&&i!==4)||!Object.hasOwn(guestNames[i-3],id)||!canWear(id,i))return false;
  guestChoice[i-3]=id;
- try{localStorage.setItem(guestKeys[i-3],id)}catch{}
+ try{Q98Save.local.setItem(guestKeys[i-3],id)}catch{}
  document.getElementById?.('dacolSkin72')?.refreshPreview?.();
  return true;
 }
@@ -321,7 +321,7 @@ function update(){
   name.textContent=info.name;
   detail.textContent=pending?info.goal:locked?mode75.condition(i):choices()[preview][1];
   meter.firstElementChild.style.setProperty('--pct',100*info.have/info.need+'%');
-  meter.lastElementChild.textContent=info.have+'/'+info.need+' '+info.unit;
+  meter.lastElementChild.textContent=info.steps||info.have+'/'+info.need+' '+info.unit;
  }else{
   name.textContent=locked?mode75.progress(i):choices()[preview][0];
   detail.textContent=locked?mode75.condition(i):choices()[preview][1];
@@ -507,8 +507,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  for(const [key,wear] of [[KEY,set],[dungKey,setDung],[linKey,setLinh],[dacolKey,setDacol],
   [guestKeys[0],id=>setGuest(3,id)],[guestKeys[1],id=>setGuest(4,id)]]){
   try{
-   const id=localStorage.getItem(key);
-   if(id&&id!=='original'&&!wear(id))localStorage.setItem(key,'original');
+   const id=Q98Save.local.getItem(key);
+   if(id&&id!=='original'&&!wear(id))Q98Save.local.setItem(key,'original');
   }catch{}
  }
  refresh();

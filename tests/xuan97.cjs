@@ -75,7 +75,11 @@ async function check(b,width,height){
  const wallet=()=>p.evaluate(()=>[LD.coins,LD.crystals,LD.xp,LD.completed]);
  p.on('pageerror',e=>errors.push(e.message));
  try{
-  await p.goto(url);await press('#start');await press('.dock92 [data-life=hq]');await press('#hqSkin');
+  await p.goto(url);
+  // The unlock path is covered by ultimate98. Use a completed profile to
+  // isolate artwork, combat rendering and equip persistence in this test.
+  await p.evaluate(id=>{LD.missions82.tailor85[id]=5;ldSave()},id);
+  await p.reload();await press('#start');await press('.dock92 [data-life=hq]');await press('#hqSkin');
   const before=await wallet();
   const item=await p.evaluate(id=>Q82.outfit(id),id);
   assert.deepEqual([item.name,item.hero,item.tier,item.rarity,item.owned],['Xuân Về',0,4,'Ultimate',true]);

@@ -48,7 +48,7 @@
  function quests(w){
   const list=w?P.weekRows():P.rows(),done=list.filter(o=>o.done).length;
   const port=w&&P.outfit(weeklyOutfit);
-  const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit),port.owned?'Đã có trong tủ đồ của Duy.':port.goal,action('look0','Xem trang phục')):
+  const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit),port.owned?'Đã có trong tủ đồ của Duy.':port.goal+'<br>'+port.steps,action('look0','Xem trang phục')):
    !hero(2)?banner('Mở nhân vật','Hẹn Phương Linh',actor(0,'duy82')+actor(2,'linh82'),G.Q82Date.status(),action('date','Hẹn đi chơi'),'meet82'):
    banner('Đội Xuân Về',cast[lead],actor(lead),P.hasSecond(lead)?'Cả hai ô chiêu đã mở.':P.buyable(lead)?'Đã đủ điều kiện mở chiêu thứ hai.':'Làm nhiệm vụ để mở chiêu thứ hai.',action('skills','Xếp chiêu'));
   return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'Đổi lúc 0h thứ Hai':'Đổi lúc 0h mỗi ngày')+
@@ -68,7 +68,7 @@
   const shown=list.find(o=>o.id===prize)||list.find(o=>!o.owned)||list[0];
   if(!team)prize=shown.id;
   const {rarity,name,goal,have,need,owned,unit,tone}=shown;
-  const progress=owned?(hero(owner)?'Đã mở vĩnh viễn':'Đã nhận · Cần mở '+cast[owner]):have+'/'+need+' '+unit;
+  const progress=owned?(hero(owner)?'Đã mở vĩnh viễn':'Đã nhận · Cần mở '+cast[owner]):shown.steps||have+'/'+need+' '+unit;
   const cover=team?banner('Đồng đội · '+(h==null?'6/6':G.Q75.progress(i)),h==null?'Đủ 6 thành viên':cast[i],actor(i),
    h==null?'Cả đội đã sẵn sàng.':G.Q75.condition(i),h===2?action('date','Hẹn đi chơi'):action('team','Xem đội'),'dossier85'):
    banner(cast[owner]+' · '+rarity,name,preview(shown.id),goal,
@@ -110,7 +110,8 @@
  }
  function hunt(){
   const id=specimen,t=P.hunts[id],item=C.samples[id],owned=P.got(id),n=P.state.hunts[id],worn=P.state.gear[lead]?.id===id;
-  const cover=banner('Tiêu bản đặc biệt · '+t.rank,t.name,art(id),owned?'Đã lưu vĩnh viễn':t.how,
+  const repeat=owned&&!P.skin('trang-non')&&n<10*t.n;
+  const cover=banner('Tiêu bản đặc biệt · '+t.rank,t.name,art(id),repeat?'Đã lưu · Mẫu tiếp theo '+(n%t.n)+'/'+t.n:owned?'Đã lưu vĩnh viễn':t.how,
    owned?'':meter(n,t.n)+'<small>'+n+' / '+t.n+'</small>','beast82');
   const strip='<div class="types82">'+ids.map(k=>btn('beast-'+k,art(k)+'<span>'+P.hunts[k].rank+'</span>'+ (P.got(k)?icon('check'):''),
     '',false,'aria-label="'+P.hunts[k].name+'" aria-pressed="'+(id===k)+'"')).join('')+'</div>';

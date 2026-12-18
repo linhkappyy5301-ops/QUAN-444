@@ -45,15 +45,15 @@ const lines={
 };
 function readBook(){
  let scans=0;
- try{scans=JSON.parse(localStorage.getItem('qt444-dem-v1'))?.scans&7}catch{}
+ try{scans=JSON.parse(Q98Save.local.getItem('qt444-dem-v1'))?.scans&7}catch{}
  try{
-  const save=JSON.parse(localStorage.getItem(KEY));
+  const save=JSON.parse(Q98Save.local.getItem(KEY));
   if(save && typeof save==='object')return {scans:scans|(save.scans&7),ends:save.ends&7};
  }catch{}
  return {scans,ends:0};
 }
 const book=readBook();
-function remember(){try{localStorage.setItem(KEY,JSON.stringify(book))}catch{}}
+function remember(){try{Q98Save.local.setItem(KEY,JSON.stringify(book))}catch{}}
 const state={bits:0,seen:new Set(),coins:[],echo:[],ending:-1,streak:[],timer:0};
 function here(){return Q4.spec?.dem===true}
 // Story tapes keep slots 0–2 even when the contract has extra combat stops.

@@ -19,8 +19,8 @@ const MAPS={};for(const m of PK.maps)MAPS[m.id]=m;
 const ALIAS={hemkhoi:'hem-khoi-444','hem-khoi':'hem-khoi-444','hem-khoi-444':'hem-khoi-444',baixe:'bai-xe-vo-chu','bai-xe':'bai-xe-vo-chu','bai-xe-vo-chu':'bai-xe-vo-chu'};
 const MON={},ACT={},PROP={};for(const m of PK.monsters)MON[m.id]=m;for(const a of PK.actors)ACT[a.id]=a;for(const p of PK.props)PROP[p.id]=p;
 const USABLE=PK.monsters.filter(m=>m.rank!=='S'&&AI2TYPE[m.aiArchetype]);
-let S={v:1,seen:{}};try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.seen&&typeof d.seen==='object')for(const k in d.seen)if(MON[k])S.seen[k]=Math.max(1,+d.seen[k]||1)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S={v:1,seen:{}};try{const d=JSON.parse(Q98Save.local.getItem(KEY)||'null');if(d&&d.seen&&typeof d.seen==='object')for(const k in d.seen)if(MON[k])S.seen[k]=Math.max(1,+d.seen[k]||1)}catch(e){}
+const save=()=>{try{Q98Save.local.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const FORCE=(()=>{try{const m=/[?&#]map=([a-z-]+)/.exec(String(location.search+location.hash));return m?ALIAS[m[1]]||null:null}catch(e){return null}})();
 
 // ---------- ảnh ----------

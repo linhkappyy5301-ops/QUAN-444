@@ -4,7 +4,7 @@
 // account swaps those keys as a whole, so no older module has to change.
 (()=>{
  'use strict';
- const G=globalThis,LS=localStorage,SS=sessionStorage,doc=document;
+ const G=globalThis,LS=Q98Save.local,SS=Q98Save.session,doc=document;
  const STORE='qt444-tk77-v1',SNAP='qt444-tk77-snap:',BAK='qt444-tk77-bak:',SESSION='qt444-tk77-in';
  const DAILY='qt444-nhatlenh-v1';
  // Device preferences stay shared by every account on this device.
@@ -13,10 +13,12 @@
  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const read=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v??d}catch{return d}};
  const write=(k,v)=>{try{LS.setItem(k,JSON.stringify(v));return true}catch{return false}};
- const store=read(STORE,null)||{cur:null,accounts:{}};
+ const registry=read(STORE,null);
+ const store=registry||Q98Save.directory();
+ const returning=!registry&&Object.keys(store.accounts).length>0;
  if(!store.accounts||typeof store.accounts!=='object')store.accounts={};
  const saveStore=()=>write(STORE,store);
- const liveKeys=()=>{const a=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(mine(k))a.push(k)}return a};
+ const liveKeys=()=>LS.keys().filter(mine);
  const snapshot=()=>{const o={};for(const k of liveKeys())o[k]=LS.getItem(k);return o};
  const clearLive=()=>{for(const k of liveKeys())LS.removeItem(k)};
  const restore=o=>{for(const [k,v] of Object.entries(o||{}))if(mine(k)&&typeof v==='string')LS.setItem(k,v)};
@@ -85,23 +87,24 @@
   // The guest slot has its own button. Leave all four shortcuts for named saves.
   const recent=Object.entries(store.accounts).sort((a,b)=>(b[1].last||0)-(a[1].last||0));
   const list=recent.filter(([id])=>id!=='khach').slice(0,4);
-  const guestFirst=recent[0]?.[0]==='khach';
+  // On a fresh visit keep the soft keyboard closed until the player taps a field.
+  const guestFirst=!recent.length||recent[0][0]==='khach';
   const hasLocal=!store.cur&&liveKeys().includes('qt444-living-v1');
   const d=dialog('tk77gate',
    '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
    '<header>BẾN TÔN ĐẢN · 04:44　/　SỔ HỘ KHẨU</header>'+
    '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
-   '<p class="tk77lead">Mỗi người một hồ sơ riêng, từ số xu trong túi đến đồng đội đã chiêu mộ.</p>'+
+   '<p class="tk77lead">'+(returning?'Mùa mới · Giữ tên, chơi lại từ đầu.':'Chơi khách ngay hoặc nhập thông tin để dùng hồ sơ riêng.')+'</p>'+
    (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
     '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||id)+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
    '<form class="tk77form" novalidate>'+
-    '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@email.com" required maxlength="120"></label>'+
-    '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" placeholder="Tên hiện trong game" required maxlength="18"></label>'+
+    '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ten@email.com" required maxlength="120"></label>'+
+    '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" enterkeyhint="go" placeholder="Tên trong game (2–18 ký tự)" required maxlength="18"></label>'+
     '<p class="tk77err" role="alert"></p>'+
     (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
-    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest"'+(guestFirst?' autofocus':'')+'>Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
+    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest"'+(guestFirst?' autofocus':'')+'>'+IC.user+'Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
    '</form>'+
-   '<p class="tk77fine">Hồ sơ chỉ lưu trên trình duyệt này. Để chơi ở thiết bị khác, vào <b>Cài đặt</b> lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
+   '<p class="tk77fine">Hồ sơ chỉ lưu trên trình duyệt này. Đổi máy? Vào <b>Cài đặt</b> lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
   d.setAttribute('aria-labelledby','tk77gateTitle');
   d.addEventListener('cancel',e=>e.preventDefault(),{once:false});
   const f=d.querySelector('form'),err=d.querySelector('.tk77err');
@@ -174,11 +177,13 @@
   if(D.claimed===today())return;
   const next=D.last===yesterday()?D.streak+1:1,slot=(next-1)%7;
   const d=dialog('tk77day',
-   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.name||'bạn')+'</h2>'+
+   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2 id="tk77dayTitle">Chào '+esc(acct()?.name||'bạn')+'</h2>'+
    '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Đêm đầu của chuỗi. Ghé mỗi ngày để quà lớn dần.')+'</p>'+
    '<div id="dailyFilm84"></div>'+
    '<ol class="tk77week">'+LADDER.map((r,i)=>'<li class="'+(i<slot?'got':i===slot?'now':'')+'"><small>Đêm '+(i+1)+'</small><b>'+(r.cr&&!r.xu?'◆'+r.cr:r.xp?r.xp+' XP':r.xu)+'</b><span>'+(r.cr&&!r.xu?'tinh thể':r.xp?'':'xu')+(r.cr&&r.xu?' + ◆'+r.cr:'')+'</span></li>').join('')+'</ol>'+
    '<div class="tk77row"><button class="tk77go" type="button" id="tk77claim">'+IC.gift+' NHẬN QUÀ ĐÊM '+(slot+1)+'</button></div>');
+  d.setAttribute('aria-labelledby','tk77dayTitle');
+  d.querySelector('.tk77week .now').setAttribute('aria-current','step');
   // Feature one of today's real orders. No extra claim, task or wait.
   const order=D.orders.find(o=>!o.done);
   const headline=ORDERS.find(o=>o.id===order?.id);
@@ -237,7 +242,7 @@
  const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
  function transfer(){
   const a=acct();
-  let code='';try{code='Q444-'+b64e(JSON.stringify({v:1,name:a.name,data:snapshot()}))}catch{}
+  let code='';try{code='Q444-'+b64e(JSON.stringify({v:2,season:Q98Save.season,name:a.name,data:snapshot()}))}catch{}
   const d=dialog('tk77code',
    '<header>QUẬN 444　/　MÃ CHUYỂN MÁY</header><h2>Mã chuyển máy</h2>'+
    '<p class="tk77lead">Chép mã này sang máy khác, mở Cài đặt → Mã chuyển máy → Dán mã. Mã chứa toàn bộ tiến trình của “'+esc(a.name)+'”, đừng đưa cho người lạ.</p>'+
@@ -249,7 +254,8 @@
   d.querySelector('#tk77paste').onclick=()=>{
    if(ta.value.trim()===code){ta.value='';ta.focus();err.textContent='Xóa ô, dán mã từ máy kia rồi bấm lại.';return}
    let p;try{p=JSON.parse(b64d(ta.value.trim().replace(/^Q444-/,'').replace(/\s+/g,'')))}catch{}
-   if(!p||p.v!==1||!p.data||typeof p.data.__proto__!=='object'||!Object.keys(p.data).some(mine)){err.textContent='Mã không đọc được. Kiểm tra đã chép đủ chưa.';return}
+   if(p&&(p.v===1||p.v===2&&p.season!==Q98Save.season)){err.textContent='Mã của mùa cũ. Hãy lấy mã từ bản 9.8.';return}
+   if(!p||p.v!==2||!p.data||typeof p.data!=='object'||Array.isArray(p.data)||!Object.keys(p.data).some(mine)){err.textContent='Mã không đọc được. Kiểm tra đã chép đủ chưa.';return}
    hold(d.querySelector('#tk77paste'),'Giữ để thay tiến trình',()=>{
     write(BAK+store.cur,{at:Date.now(),data:snapshot()});clearLive();restore(p.data);reload();
    });
@@ -300,7 +306,7 @@
  const params=new URLSearchParams(location.search);
  function boot(){
   doc.getElementById('prefs57')?.addEventListener('click',settings,true);
-  if(params.has('khach')&&!store.cur){login('khach','Khách');}
+  if(params.has('khach')&&!store.cur){if(login('khach','Khách'))return reload()}
   else if(params.has('khach')&&store.cur!=='khach'&&SS.getItem(SESSION)!==store.cur){if(login('khach','Khách'))return reload()}
   if(store.cur&&store.accounts[store.cur]&&(SS.getItem(SESSION)===store.cur||params.has('khach'))){
    SS.setItem(SESSION,store.cur);D=daily();saveD();chip();if(!params.has('khach'))welcome();

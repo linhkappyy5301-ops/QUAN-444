@@ -360,7 +360,7 @@
  // Scans share the existing cooldown and line-of-sight checks. These entries
  // have their own save key, so an alley sighting cannot mint a legacy card.
  const KEY='qt444-hem62-v1',seen=new Set();
- try{for(const id of JSON.parse(localStorage.getItem(KEY)||'[]'))if(byId[id])seen.add(id)}catch{}
+ try{for(const id of JSON.parse(Q98Save.local.getItem(KEY)||'[]'))if(byId[id])seen.add(id)}catch{}
  const nativeScan=scan;
  scan=function(){
   const near=mode==='play'&&scanCD<=0&&!G.Q59Tap?.active?targets(player,160).filter(e=>e.hem62):[];
@@ -369,7 +369,7 @@
    const fresh=near.filter(e=>e.marked>0&&!seen.has(e.hem62));
    if(fresh.length){
     for(const e of fresh)seen.add(e.hem62);
-    try{localStorage.setItem(KEY,JSON.stringify([...seen]))}catch{}
+    try{Q98Save.local.setItem(KEY,JSON.stringify([...seen]))}catch{}
     toast('ĐÃ QUÉT · '+byId[fresh[0].hem62].name.toUpperCase()+' · '+seen.size+'/10');
    }
   }

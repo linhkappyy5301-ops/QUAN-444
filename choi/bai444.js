@@ -57,12 +57,12 @@ const SONGS=[
 ];
 
 // ---------- Lưu tiến độ (khóa riêng, chịu được dữ liệu hỏng) ----------
-function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}const out={v:1,clear:{},seen:[]};
+function load(){let d=null;try{d=JSON.parse(Q98Save.local.getItem(KEY)||'null')}catch(e){}const out={v:1,clear:{},seen:[]};
  if(d&&Array.isArray(d.seen))out.seen=d.seen.filter(x=>SONGS.some(s=>s.id===x));
  if(d&&typeof d==='object'&&d.clear&&typeof d.clear==='object')for(const s of SONGS){const r=d.clear[s.id];if(r&&typeof r==='object')out.clear[s.id]={n:Math.max(1,Math.floor(+r.n||1)),g:typeof r.g==='string'&&r.g.length===1&&'SABCD'.includes(r.g)?r.g:'D',score:Math.max(0,Math.floor(+r.score||0)),at:+r.at||0}}
  return out}
 let D=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function save(){try{Q98Save.local.setItem(KEY,JSON.stringify(D))}catch(e){}}
 const ALL=(()=>{try{return /[?&#]bai=all\b/.test(String((W.location&&(W.location.search+W.location.hash))||''))}catch(e){return false}})();
 const cleared=i=>!!(SONGS[i]&&D.clear[SONGS[i].id]);
 // Alpha 5.3 (quyết định của Duy): BỎ mở khóa tuần tự bài 1 → 9 và bỏ "mở VNDNA sau đêm đầu".

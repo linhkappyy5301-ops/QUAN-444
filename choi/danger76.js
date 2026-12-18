@@ -28,6 +28,7 @@
  // The outer boundary stays still. A bright sector fills clockwise from 12.
  function disc(x,y,r,col,progress,inner=0,hot=false){
   const q=pr(x,y,1),k=fraction(progress);
+  globalThis.Q98Grip?.disc(x,y,r,inner,k);
   function arc(radius,end=tau){
    const a=radius*IZOOM;
    ctx.moveTo(q[0],q[1]-a*ID);ctx.ellipse(q[0],q[1],a,a*ID,0,top,top+end);
@@ -43,6 +44,7 @@
  function ray(x,y,a,L,col,progress,side=false){
   const vx=Math.cos(a)*L,vy=Math.sin(a)*L,limit=Math.min(1,reach(x,y,vx,vy));
   if(limit<=0)return;
+  globalThis.Q98Grip?.ray(x,y,vx,vy,limit,progress);
   const p=pr(x,y,2),q=pr(x+vx*limit,y+vy*limit,2);
   const dx=q[0]-p[0],dy=q[1]-p[1],k=fraction(progress);
   ctx.save();ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);

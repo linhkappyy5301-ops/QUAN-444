@@ -143,7 +143,7 @@
   const i=casting?.i??(own?active:globalThis.Q72Duo?.allyAttacking?4:1),strong=t.dead||J.fin||casting?.kind==='ult'||!!Q.rush;
   const h=G.Q59Size?.height(t)||46,fly=t.type==='fly';
   const lift=t===boss?57:(fly?32:0)+Math.min(55,h*.52);
-  const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift});
+  const hit=emit('hit',i,t,strong?.34:.22,{strong,dir:face(t),lift,crit98:!!t.crit98});
   // A reflected stroke belongs to this confirmed contact, including its
   // pause, expiry and room reset. Flying targets have no contact with the road.
   if(own&&!J.reduce&&hit.z<=12&&(!fly||t.c80?.wing)&&

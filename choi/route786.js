@@ -10,17 +10,18 @@
    !Q4.spec.practice&&!G.Q59Tap?.active&&!G.Q444StreetHub?.active;
  const key='q444-routes-recent-1';
  let recent=[],pair=null,shown=false,elapsedClear=0,discount=0,delta=0,task=null;
- try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a))recent=a.slice(0,4)}catch{}
+ try{const a=JSON.parse(Q98Save.local.getItem(key));if(Array.isArray(a))recent=a.slice(0,4)}catch{}
  const perks={
   satnung:'+18% sát thương',aomua:'+25 HP tối đa và hồi 25 HP',deplao:'+12% tốc độ chạy',
   dasat:'Giảm 15% sát thương nhận vào',radio:'+35% hồi năng lượng',comsuon:'Hồi 1 HP mỗi 2 giây',
-  giosong:'Lướt nhanh hồi, tốn ít năng lượng',timdap:'Tích biến hình nhanh hơn 35%, kéo dài thêm 3 giây',
+  giosong:'Lướt nhanh hồi, tốn ít năng lượng',timdap:'Tích lực +35% · Biến hình lâu hơn 3 giây',
   denpin:'Đòn đầu lên mỗi quái mạnh hơn 50%',kimthu:'Hạ quái gây nổ lan 14 sát thương'
  };
  const maps={
   cho:[0,2,['stall','hall']],xe:[0,0,['power']],ong:[1,1,['pump']],san:[0,0,['chungcu']],
   ray:[0,3,['container']],bat:[0,2,['stall']],kenh:[0,0,['tower']]
  };
+ const odds={hunters:35,drain:45,shadow:60};
  const rate=n=>Math.max(1,Math.round(ldContract.coins*n/100));
  const signed=n=>n>0?'+'+n:n<0?'−'+(-n):'±0';
  function choices(next){
@@ -61,8 +62,8 @@
    add('market','rest','Ghé cô Tư ở chợ đêm','Sang chợ Tôn Đản, bớt '+less+' quái.','aomua',-rate(8),{map:'cho',count:-less,weight:z===2?5:2.7});
    add('rescue','guard','Chạy về phía tiếng kêu','Đến gần cứu người ở sân chung cư trong 35 giây.','dasat',0,{map:'san',bonus:rate(14),weight:z===0?3:2});
    add('shadow','rush','Bám theo bóng đen','60% gặp Mai Sắt dị biến ở đường ray. Hạ nó để lĩnh thưởng.','kimthu',0,{map:'ray',bonus:rate(20),weight:z===3?3:1.6});
-   add('hunters','rush','Đi cùng nhóm thợ săn','Họ bắn yểm trợ hoặc trở mặt, thả 2 quái phục kích.','timdap',rate(9),{weight:1.7+r/4});
-   add('drain','guard','Chui xuống đường cống','Đi tắt, bớt '+less+' quái. Có thể bị 2 con vồ bất ngờ.','giosong',0,{map:'ong',count:-less,weight:z===1?4:2});
+   add('hunters','rush','Đi cùng nhóm thợ săn','Họ bắn yểm trợ. Có '+odds.hunters+'% nguy cơ bị 2 quái phục kích.','timdap',rate(9),{weight:1.7+r/4});
+   add('drain','guard','Chui xuống đường cống','Đi tắt, bớt '+less+' quái. Có '+odds.drain+'% nguy cơ bị 2 con vồ.','giosong',0,{map:'ong',count:-less,weight:z===1?4:2});
    add('radio','guard','Dò tần số 04:44','Tìm 2 nguồn phát bên kênh trong 40 giây để giải mã tin nhắn.','radio',0,{map:'kenh',bonus:rate(15),weight:z===1?3:2});
    if(!G.Q64Meteor?.state?.spent&&G.Q64Meteor?.force)
     add('meteor','rush','Đuổi theo sao băng','Săn sao trong 30 giây. Thắng nhận xu săn và 1 tinh thể.','timdap',0,{map:'bat',weight:.65+r*.35});
@@ -83,7 +84,7 @@
   const events=other.filter(encounter);
   const second=pick(!fixed&&!encounter(first)&&events.length?events:other);
   recent=[first.id,second.id,...recent].slice(0,4);
-  try{localStorage.setItem(key,JSON.stringify(recent))}catch{}
+  try{Q98Save.local.setItem(key,JSON.stringify(recent))}catch{}
   return Math.random()<.5?[first,second]:[second,first];
  }
  function pay(n){ldEventBonus+=n;delta+=n}
@@ -102,8 +103,8 @@
   rest:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z'
  };
  function card(a,i){
-  const xu=a.bonus?'Thành công +'+a.bonus+' xu':a.pay?signed(a.pay)+' xu':a.id==='meteor'?'Thưởng săn hiếm':'Giữ nguyên xu';
-  return '<button type="button" data-route="'+i+'" data-action="'+a.id+'" class="'+a.type+'">'+
+  const xu=a.bonus?'Thành công +'+a.bonus+' xu':a.pay?signed(a.pay)+' xu':a.id==='meteor'?'Thưởng săn hiếm':'Không tốn xu';
+  return '<button type="button" data-route="'+i+'" data-action="'+a.id+'" class="'+a.type+'">'+G.Q98Turn.plate(a,hero())+
    '<span class="line786"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+icons[a.type]+'"/></svg>'+
    '<b>'+xu+'</b><kbd>'+(i+1)+'</kbd></span><strong>'+a.name+'</strong><small>'+a.sub+'</small><em>'+perks[a.perk]+'</em></button>';
  }
@@ -114,9 +115,9 @@
   shown=true;signal.hidden=true;clearKeys();u4Cancel();mode='route786';
   box.innerHTML='<header><span>QUẬN 444　/　ẢI '+(Q4.idx+1)+' TRÊN '+Q4.plan.length+'</span><b>'+Math.ceil(hero().hp)+' / '+hero().maxhp+' HP</b></header>'+
    '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':G.Q72Life?.guidedHunt?.()?'Chọn 1 trong 2 lối đi':'Đi đâu tiếp?')+'</h2>'+
-   '<p>Chọn 1 hành động. Nâng cấp giữ đến hết hợp đồng.</p>'+
+   '<p>Giữ nâng cấp đến hết hợp đồng.</p>'+
    '<section>'+pair.items.map(card).join('')+'</section>'+
-   '<footer><span>Xu lộ trình khi thắng　<b>'+signed(delta)+'</b></span><span>Esc · Ở lại ải này</span></footer>';
+   '<footer><span>Xu lộ trình khi thắng　<b>'+signed(delta)+'</b></span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải này</button></footer>';
   box.showModal();
   if(G.Q72Life?.sideAvailable()){
    const work=document.createElement('button');work.type='button';work.id='extra794';
@@ -148,13 +149,13 @@
   pay(a.pay);perk.on();Q4K.picks[perk.id]=(Q4K.picks[perk.id]||0)+1;
   advance();
  }
- box.onclick=e=>{const b=e.target.closest('[data-route]');if(b)choose(+b.dataset.route)};
+ box.onclick=e=>{if(e.target.closest('.stay98')){close();return}const b=e.target.closest('[data-route]');if(b)choose(+b.dataset.route)};
  box.onclose=()=>{if(mode==='route786'&&!box.open){clearKeys();mode='play';last=0}};
  box.oncancel=e=>{e.preventDefault();close()};
  G.addEventListener('keydown',e=>{
   if(!box.open||G.Q72Life?.sideOpen())return;
   e.stopImmediatePropagation();
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();box.querySelector('[data-route="'+(e.key==='ArrowLeft'?0:1)+'"]').focus();return}
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();box.querySelector('[data-route="'+(['ArrowUp','ArrowLeft'].includes(e.key)?0:1)+'"]').focus();return}
   if(/^[12]$/.test(e.key)){e.preventDefault();if(!e.repeat)choose(+e.key-1)}
   else if(e.key==='Escape'){e.preventDefault();close()}
   else if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault();
@@ -206,15 +207,15 @@
    case 'radio':
     t.target=q4Spot(155);t.limit=40;t.hint='Dò sóng 1/2';t.found=0;break;
    case 'hunters':
-    if(Math.random()<.35){ambush();resolve('Thợ săn trở mặt · Coi chừng đợt phục kích!')}
+    if(Math.random()<odds.hunters/100){ambush();resolve('Thợ săn trở mặt · Coi chừng đợt phục kích!')}
     else report('Thợ săn đang bắn yểm trợ',5);
     break;
    case 'drain':
-    if(Math.random()<.45){ambush();resolve('Tiếng chân trong cống · Có phục kích!')}
+    if(Math.random()<odds.drain/100){ambush();resolve('Tiếng chân trong cống · Có phục kích!')}
     else resolve('Lối tắt an toàn · Không ai bám theo');
     break;
    case 'shadow':
-    if(Math.random()<.6){
+    if(Math.random()<odds.shadow/100){
      q4QueueWave(['mai']);t.slot=Q4.spawns[Q4.spawns.length-1];
      t.hint='Hạ Mai Sắt dị biến';report('Bóng đen lộ diện · Mai Sắt dị biến');
     }else resolve('Mất dấu bóng đen · Vẫn giữ nâng cấp');

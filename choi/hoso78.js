@@ -16,12 +16,12 @@
  const fieldKey='qt444-field81-v1',sightings=new Set(),field=G.Q81Atlas;
  for(const m of field?.list||[])add(m.id,m.name,field.terrain(m.theme).short,null,m.id);
  try{
-  const ids=JSON.parse(localStorage.getItem(fieldKey)||'[]');
+  const ids=JSON.parse(Q98Save.local.getItem(fieldKey)||'[]');
   if(Array.isArray(ids))for(const id of ids)if(field&&Object.hasOwn(field.byId,id))sightings.add(id);
  }catch{}
  function read(){
   try{
-   const raw=JSON.parse(localStorage.getItem(key)||'{}');
+   const raw=JSON.parse(Q98Save.local.getItem(key)||'{}');
    return Object.fromEntries(Object.entries(raw).filter(([id,n])=>types.has(id)&&Number.isSafeInteger(n)&&n>0));
   }catch{return {}}
  }
@@ -78,7 +78,7 @@
    for(const e of targets(player,160)){
     if(e.marked>0&&e.hp>0&&field.byId[e.qKind])sightings.add(e.qKind);
    }
-   if(sightings.size!==prev)try{localStorage.setItem(fieldKey,JSON.stringify([...sightings]))}catch{}
+   if(sightings.size!==prev)try{Q98Save.local.setItem(fieldKey,JSON.stringify([...sightings]))}catch{}
   }
   const fresh=[...known()].filter(k=>!before.has(k)).map(k=>types.get(k)).filter(Boolean);
   const changed=(G.Q4DEM?.book.scans||0)&~bits;
@@ -130,7 +130,7 @@
   let foot='Sổ tay · '+count+'/'+types.size+' loài';
   if(previous<wideAt&&count>=wideAt)foot='Mở khóa · Quét lọ xanh xa hơn';
   if(previous<markAt&&count>=markAt)foot='Mở khóa · Đánh dấu để lấy mẫu mới';
-  try{localStorage.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
+  try{Q98Save.local.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
   globalThis.Q82?.event('scan',take.length);
   const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã quét · ×'+book[main.id];
   celebrate(types.get(main.id),tag,foot,take.length,!!fresh);
