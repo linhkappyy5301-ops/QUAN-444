@@ -7,7 +7,7 @@ if(shots)require('node:fs').mkdirSync(shots,{recursive:true});
  try{
  const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});p.on('pageerror',e=>{console.error(e);process.exitCode=1});
  await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href+'?khach=1');await p.waitForSelector('#start');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(4600);
- for(const [width,height] of [[1366,768],[1280,720],[1024,768],[820,1180],[768,1024],[768,768],[600,720],[744,383],[844,390],[640,360],[568,320],[320,480],[320,568],[360,640],[375,667],[390,844],[430,932],[400,960],[412,915]]){
+ for(const [width,height] of [[1363,936],[1366,768],[1280,720],[1024,768],[820,1180],[768,1024],[768,768],[600,720],[744,383],[844,390],[640,360],[568,320],[320,480],[320,568],[360,640],[375,667],[390,844],[430,932],[400,960],[412,915]]){
   await p.setViewportSize({width,height});await p.waitForTimeout(260);
   const state=await p.evaluate(()=>{
    const bad=[],nav=[],rect=e=>e.getBoundingClientRect(),all=Array.from(document.querySelectorAll('#titleScreen button')).filter(k=>k.offsetWidth);

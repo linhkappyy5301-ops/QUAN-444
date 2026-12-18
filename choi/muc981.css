@@ -53,3 +53,9 @@ html body #tk77gate .tk77who .tk77acc span{min-width:0}
  html body #app #overlay #dialog #train78 .tlabel78 :is(em,b){font-size:11px;white-space:nowrap}
  html body #app #overlay #dialog #train78 #train78btn{min-width:94px;padding-inline:6px!important}
 }
+/* Keep the build and keyboard hints inside the title's steel corner caps. */
+@media(min-width:601px){
+ html body:not(.ui57-contrast) #app #overlay #titleScreen .ldTitleFooter{
+  padding-inline:max(4vw,calc(clamp(63px,min(11.6vw,18dvh),169px) + 10px - var(--g)))!important
+ }
+}
