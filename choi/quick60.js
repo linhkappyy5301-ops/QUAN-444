@@ -61,11 +61,37 @@
   highlighted=next;
   highlighted?.classList.add('cue60');
  }
+ // On the first guided hunt the existing score strip teaches one action at a
+ // time. It still yields to transmissions, specimen reveals and special events.
+ const guided=()=>ldContract?.rank==='F'&&G.Q72Life?.guidedHunt?.()&&!q4StoryRoute(ldContract)&&
+   !G.Q64Meteor?.active&&!G.Q79News?.showing('route')&&(!G.Q80Director?.busy()||Q4.clear&&ldReady());
+ function morning(target,low,nearby){
+  const touch=U4.touch,move=touch?'Tự đi':'Bấm N';
+  let text='',cue=null;
+  if(U4.ctxKind==='sample'&&scanCD<=0){
+   text=touch?'Chạm QUÉT để lấy mẫu':'Bấm E để lấy mẫu';cue='u4act';
+  }else if(Q4.clear&&ldReady()){
+   if(!U4.path){
+    text=(touch?'Chạm Ra cổng':'Bấm N')+(q4Final()?' để nhận thưởng':' để chọn lối đi');cue=go.id;
+   }
+  }else if(low){
+   text=touch?'Chạm túi ✚ để hồi máu':'Bấm H để hồi máu';cue='u4bag';
+  }else if(nearby){
+   text=touch?'Giữ ĐÁNH · Chạm » để né':'Giữ J đánh · K né vệt đỏ';cue='u4attack';
+  }else if(target?.t&&!U4.path){
+   text=move+(crystals.includes(target.t)?' để nhặt tinh thể':specimens.includes(target.t)?' tới chỗ quét mẫu':' để tới mục tiêu');
+   cue=go.id;
+  }
+  focusCue(touch||cue===go.id?cue:null);
+  if(!text){paintStyle(false);return}
+  if(previous===text)return;
+  previous=text;ticker.hidden=false;ticker.classList.remove('won');
+  grade.textContent='Sáng';task.textContent=text;meter.style.transform='scaleX(0)';
+ }
  function paint(){
   const show=!!run();
   if(go.hidden===show){go.hidden=!show;quest.classList.toggle('guided60',show)}
-  paintStyle(show);
-  if(!show||U4.expanded){focusCue(null);return}
+  if(!show||U4.expanded){paintStyle(false);focusCue(null);return}
   const moving=!!U4.path;
   const label=moving?'Dừng':Q4.clear?'Ra cổng':'Tự đi';
   if(go.textContent!==label){
@@ -73,7 +99,8 @@
    go.title=moving?'Dừng tự đi':'Tự đi tới mục tiêu đang ghim';
    go.setAttribute('aria-label',go.title);
   }
-  const disabled=!moving&&!u4NavTarget()?.t;
+  const target=moving?null:u4NavTarget();
+  const disabled=!moving&&!target?.t;
   if(go.disabled!==disabled)go.disabled=disabled;
   // A single, steady cue. No flashing, input automation or overlays over combat.
   const low=party[active].hp<party[active].maxhp*.35&&ldGear==='medkit'&&!ldKitUsed;
@@ -81,6 +108,10 @@
   // reach. A distant unmarked enemy won't set off a false lamp/dive cue.
   const foes=active>=3?targets(player,500).filter(e=>!e.lwSpawn&&(e!==boss||e.awake)):null;
   const nearby=foes?foes.length>0:enemies.some(e=>!e.dead&&!e.lwSpawn&&dist(player,e)<(active===0?93:250));
+  if(guided()){
+   morning(target,low,nearby);return;
+  }
+  paintStyle(show);
   const can=i=>nearby&&combatHits>=1&&party[active].hp>(G.Q64Risks?.price(i)||0)&&
    G.Q444Next?.state?.cool[i]<=0&&!by('q4skill'+i)?.disabled;
   let skill=can(0)?'q4skill0':null;
@@ -129,5 +160,5 @@
   else if(run())paint();
   return result;
  };
- G.Q60Quick={launch,get active(){return !!run()}};
+ G.Q60Quick={launch,get active(){return !!run()},get guided(){return !!run()&&guided()}};
 })();

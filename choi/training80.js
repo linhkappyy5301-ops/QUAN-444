@@ -28,19 +28,21 @@
   const lines=U4.touch
    ?['Kéo cần trái tới vòng sáng','Chạm <strong>ĐÁNH</strong> để tấn công','Chạm <strong>Đột kích</strong> để lao tới']
    :[lesson.steer?'Dùng <kbd>W A S D</kbd> tới vòng sáng':'Giữ <kbd>D</kbd> hoặc <kbd>→</kbd> tới vòng sáng','Bấm <kbd>J</kbd> để đánh trúng','Bấm <kbd>U</kbd> để Đột kích'];
-  const label=end?(paid?'✦ +2 TINH THỂ':'ĐÃ TẬP XONG · ĐÃ NHẬN QUÀ'):'SÂN TẬP　'+(i+1)+' / 3';
+  const label=end?(paid?'✦ +2 TINH THỂ':'ĐÃ TẬP XONG · ĐÃ NHẬN QUÀ'):(lesson.replay?'SÂN TẬP':'THỨ HAI · TẬP ĐÁNH')+'　'+(i+1)+' / 3';
   box.dataset.step=doc.body.dataset.training80=step;
   box.querySelector('small').textContent=label;
-  box.querySelector('p').innerHTML=end?'Trụ sở → Xưởng Sắt · 2 tinh thể và 50 xu để tăng máu và sức đánh lần đầu.':lines[i];
+  box.querySelector('p').innerHTML=end?(lesson.replay?'Trụ sở → Xưởng Sắt · 2 tinh thể và 50 xu để tăng máu và sức đánh lần đầu.':
+   'Còn đủ <strong>2 lượt</strong>. Sáng đi săn lấy băng, tối thu âm với Tín.'):lines[i];
   const button=box.querySelector('button');
-  button.textContent=end?'Lên đảo':'Bỏ qua';
-  button.setAttribute('aria-label',end?'Lên đảo xem việc tiếp theo':'Bỏ qua bài tập, lên đảo');
+  button.textContent=end?'Lên đảo':lesson.replay?'Bỏ qua':'Tự chơi';
+  button.setAttribute('aria-label',end?'Lên đảo xem việc tiếp theo':lesson.replay?'Bỏ qua bài tập, lên đảo':'Bỏ hướng dẫn và tự chơi trên đảo');
  }
  function next(step){
   clearKeys();
   lesson.step=step;
   if(step==='reward'){
    lesson.paid=LD.training80!=='done';
+   if(!lesson.replay)life.beginMonday();
    save('done');
    G.Q59Sound?.play('bell');
    enemies=[]; // The ordinary practice room would regenerate the defeated trio.
@@ -63,7 +65,7 @@
   box.innerHTML='<div role="status" aria-live="polite" aria-atomic="true"><small></small><p></p></div><button type="button" id="skipTraining80"></button>';
   box.querySelector('button').onclick=leave;
   $('u4').appendChild(box);
-  lesson={box,chosen,grid:U4.grid,step:'move',enemy:null,paid:false};
+  lesson={box,replay,chosen,grid:U4.grid,step:'move',enemy:null,paid:false};
   chosen=0;mode='select';U4.grid=false;
   doc.body.dataset.training80='move';
   room.start();
@@ -89,7 +91,7 @@
   cleanup();
   // menu() closes the non-contract room and restores the previous team.
   menu();life.open(true);
-  const goal=$('life72').querySelector('.transmission72');
+  const goal=$('life72').querySelector('.step801')||$('life72').querySelector('.transmission72');
   if(goal){
    goal.classList.add('nextTraining80');
    goal.focus({preventScroll:true});

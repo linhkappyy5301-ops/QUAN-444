@@ -518,7 +518,7 @@ const HINTS={
  scan:()=>touch()?'Đứng gần mẫu rồi chạm QUÉT.':'Tới gần mẫu rồi bấm E.',
  evo:()=>touch()?'Đủ lực rồi! Chạm QUÁ TẢI.':'Đủ lực rồi! Bấm Q để hóa thân.',
  support:()=>touch()?'Chạm chân dung để gọi viện binh.':'Bấm 1 hoặc 2 để gọi đồng đội.',
- skill:()=>touch()?'Chiêu nằm dưới nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
+ skill:()=>touch()?'Hai chiêu nằm phía trên nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
  door:()=>'Chọn 1 trong 2 lối đi. Ít máu thì ưu tiên hồi phục.',
  exit:()=>'Đến cổng sáng để nhận thưởng và kết thúc hợp đồng.',
  nav:()=>touch()?'Giữ thanh mục tiêu để tự đi.':'Bấm N để tự đi đến mục tiêu.',
@@ -527,7 +527,12 @@ const HINTS={
  perk:()=>'Ký ức theo đội tới hết kèo này.',
  story:()=>touch()?'Chạm để đọc tiếp.':'Space đọc tiếp · Esc bỏ qua'
 };
-function hint(id){if(seen[id]||J.hintQ.includes(id))return;J.hintQ.push(id)}
+// The guided morning already shows these controls on the live objective.
+const morningTips=new Set(['move','attack','dash','scan','door','exit','nav']);
+function hint(id){
+ if(seen[id]||J.hintQ.includes(id)||morningTips.has(id)&&globalThis.Q60Quick?.guided)return;
+ J.hintQ.push(id);
+}
 function hintTick(dt){
  J.hintAt-=dt;if(J.hintAt>0)return;J.hintAt=.3;const p=player,c=party[active];if(!p||!c)return;
  if(gameTime>1.2)hint('move');

@@ -13,7 +13,7 @@
  function itinerary(root){
   const calendar=G.Q72Life.read(),left=2-calendar.slot%2;
   const chapter=G.Q72Days.chapters[(calendar.week-1)%G.Q72Days.chapters.length];
-  const first=calendar.week===1&&!calendar.slot;
+  const first=calendar.week===1&&!calendar.slot,lesson=first&&calendar.monday801;
   const list=[
    ['.goals72','Vụ án tuần này',chapter.title,
     calendar.week===1?'Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô đã chết. Cần <b>2 manh mối</b> để giữ quán, <b>4 manh mối</b> để cứu cả hẻm.':
@@ -34,9 +34,9 @@
    ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm một mục để <b>ghim</b> việc cần làm lên đảo. Làm <b>3 việc</b> cho dân mở bộ Tôn Đản. Chọn <b>Bỏ ghim</b> để xem gợi ý cũ.','Mục tiêu'],
    ['.exitIsland72','Về menu','Muốn đổi gió?','<b>×</b> về menu. <b>Đánh nhanh</b> không mất lượt. <b>Vào phố</b> để gặp dân, <b>Hẻm lạ</b> để kiếm trợ lực. <b>Trụ sở</b> để nâng cấp.'],
    ['.help788','Tiện ích','Xem lại bất cứ lúc nào','<b>La bàn</b> mở lại hướng dẫn. Nút bốn góc mở toàn màn hình. Về menu, chọn <b>Cách chơi</b> để xem nút đánh, <b>Cài đặt</b> để chỉnh âm.'],
-   ['.transmission72','Đến lượt bạn',first?'Giao cơm cho cô Tư':'Việc nên làm tiếp',
-    first?'Chạm dòng sáng để <b>Giao cơm</b>. Lấy chữ ký của hai nhà rồi tối gặp dì Hạnh. Bạn cũng có thể tự chọn việc khác.':
-    'Dòng sáng đổi theo việc vừa làm và người đang chờ. Chạm để đi ngay, hoặc chọn việc khác trên đảo.',first?'Giao cơm':'Xem gợi ý']
+   ['.transmission72','Đến lượt bạn',lesson?'Nhận kèo đầu tiên':first?'Giao cơm cho cô Tư':'Việc nên làm tiếp',
+    lesson?'Chọn <b>Săn dị thể</b> rồi chọn kèo F có dấu sao. Thắng lấy băng, tối thu âm với Tín để tìm thêm manh mối.':first?'Chạm dòng sáng để <b>Giao cơm</b>. Lấy chữ ký của hai nhà rồi tối gặp dì Hạnh. Bạn cũng có thể tự chọn việc khác.':
+    'Dòng sáng đổi theo việc vừa làm và người đang chờ. Chạm để đi ngay, hoặc chọn việc khác trên đảo.',lesson?'Nhận kèo':first?'Giao cơm':'Xem gợi ý']
   ];
   return list.map(([selector,tag,title,body,action])=>({target:root.querySelector(selector),tag,title,body,action})).filter(s=>s.target);
  }
@@ -208,16 +208,35 @@
    ['Bàn bài','Đấu 5 lượt bằng lá đã có. Thắng một ván nhận 20 xu.'],
    ['Sổ lệnh','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
   ]);
-  if(!novice()||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
-  const score=c=>c.k+2*c.s+c.c;
-  const candidate=ldOffers.filter(c=>c.rank==='F'&&!c.boss&&!c.dem&&c.song==null).sort((a,b)=>score(a)-score(b))[0];
+  const monday=G.Q72Life.guidedHunt?.();
+  if(monday&&board.querySelector('#ready792')){
+   // Keep the optional style challenge in the details, and use its single
+   // line to explain exactly when the morning is spent.
+   const strip=board.querySelector('.style792'),extra=board.querySelector('.file60');
+   if(!strip||!extra||strip.dataset.day801)return;
+   strip.dataset.day801='yes';
+   const side=doc.createElement('p');
+   side.textContent=strip.querySelector('b').textContent+' · '+strip.querySelector('span').textContent;
+   extra.append(side);
+   strip.querySelector('b').textContent='Vào trận tốn lượt sáng';
+   strip.querySelector('span').textContent='Thắng +1 manh mối';
+   return;
+  }
+  if((!monday&&!novice())||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
+  const score=c=>c.k+2*c.s+c.c+(monday?(c.mod==='tinhnhue'?4:0)+(c.mission80==='sweep'?0:2):0);
+  const candidate=ldOffers.filter(c=>c.rank==='F'&&!c.boss&&!c.dem&&c.song==null&&(!monday||!q4StoryRoute(c))).sort((a,b)=>score(a)-score(b))[0];
   if(!candidate)return;
   const pin=doc.getElementById('ldOffer'+ldOffers.indexOf(candidate)),say=board.querySelector('.say71 span');
   if(!pin||pin.classList.contains('first788'))return;
   pin.classList.add('first788');pin.setAttribute('aria-label','Gợi ý cho người mới. '+pin.innerText);
   if(!say)return;
+  const touch=monday?U4.touch:G.U4?.touch||matchMedia('(pointer:coarse)').matches;
+  if(monday){
+   say.textContent=touch?'Chạm kèo F có ★ để xem trước.':'Kèo F có ★ dễ nhất. Bấm '+(ldOffers.indexOf(candidate)+1)+' để xem.';
+   pin.focus({preventScroll:true});
+   return;
+  }
   say.textContent='Chọn kèo có dấu sao. Đổi đồ & đội ở bước sau.';
-  const touch=G.U4?.touch||matchMedia('(pointer:coarse)').matches;
   explain(say.closest('.say71'),say.parentElement.querySelector('b')?.firstChild,say,'mission',[
    ['CHÚ BẢY ','Chọn kèo có dấu sao. Xem trước chưa mất lượt.'],
    ['ĐÁNH ',touch?'Kéo cần trái, giữ ĐÁNH để tự nhắm. Chạm » để né.':'Đi bằng WASD, giữ J tự đánh, bấm K để né vệt đỏ.'],

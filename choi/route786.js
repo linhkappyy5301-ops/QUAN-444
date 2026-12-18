@@ -97,7 +97,7 @@
   if(!pair)pair={room:Q4.spec,next,items:choices(next)};
   shown=true;signal.hidden=true;clearKeys();u4Cancel();mode='route786';
   box.innerHTML='<header><span>QUẬN 444　/　ẢI '+(Q4.idx+1)+' TRÊN '+Q4.plan.length+'</span><b>'+Math.ceil(hero().hp)+' / '+hero().maxhp+' HP</b></header>'+
-   '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':'Đi đâu tiếp?')+'</h2>'+
+   '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':G.Q72Life?.guidedHunt?.()?'Chọn 1 trong 2 lối đi':'Đi đâu tiếp?')+'</h2>'+
    '<p>Chọn 1 hành động. Nâng cấp giữ đến hết hợp đồng.</p>'+
    '<section>'+pair.items.map(card).join('')+'</section>'+
    '<footer><span>Xu lộ trình khi thắng　<b>'+signed(delta)+'</b></span><span>Esc · Ở lại ải này</span></footer>';

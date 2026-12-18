@@ -29,11 +29,6 @@
 .keys78 dt{color:#91f5e4;font:700 13px QUI,sans-serif;flex:none}
 .keys78 dd{margin:0;text-align:right;color:#f4e2c4}
 /* vòng chơi */
-.loop78{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.loop78 li{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center;background:#120f1199;border:1px solid #5d4636;border-radius:3px;padding:6px 8px}
-.loop78 b{display:flex;align-items:center;gap:6px;font:17px Hem444Panel,QUI,sans-serif;color:#ffcb8c}
-.loop78 b i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#942c20;color:#fff;font:700 12px QUI,sans-serif;flex:none}
-.loop78 span{font-size:13px;color:#ead6b7}
 /* tabs */
 .tabs78{display:flex;gap:4px;margin:0 0 10px;border-bottom:1px solid #6f5745}
 #hd78guide .tabs78 button{flex:1;min-height:36px;padding:6px 4px;font-size:15px;color:#cdb593;background:transparent;border:1px solid transparent;border-bottom:0;border-radius:3px 3px 0 0}
@@ -78,7 +73,6 @@
 /* điện thoại */
 @media (max-width:520px){
  #hd78quick,#hd78guide{width:94vw;padding:14px}
- .loop78 li{grid-template-columns:1fr;gap:2px}
  #hd78guide .tabs78 button{font-size:14px}
  :is(#hd78quick,#hd78guide) footer button{flex:1}
 }
@@ -88,11 +82,49 @@
  #hd78quick .body78{min-height:0}
  #hd78guide .body78{min-height:0}
  #hd78quick .keys78,#hd78guide .keys78{grid-template-columns:1fr 1fr;column-gap:20px}
- .loop78 li{padding:4px 8px}
  .tips78{grid-template-columns:1fr 1fr;column-gap:26px}
  .keys78>div{padding:3px 0}
  :is(#hd78quick,#hd78guide) footer{margin-top:6px}
  :is(#hd78quick,#hd78guide) button{min-height:34px;padding:5px 12px}
  #titleScreen #hd78pill{padding:4px 8px 5px}
  #titleScreen #hd78pill b{font-size:14px}
+}
+/* A complete sample day and the player's own collection on one spread. */
+html body #hd78guide[open] footer #hd78again{margin-right:auto}
+html body #hd78guide[open][data-tab=loop] .body78{
+ display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:stretch;
+}
+html body :is(#hd78guide,#hd78quick) :is(.day78,.collect78){
+ font:500 16px/1.27 var(--face);color:#f8e8d0;min-width:0;
+}
+:is(.day78,.collect78) h3{
+ color:#ffcd95;margin:0;padding:6px 8px;
+ background:#41261e;border-left:3px solid #ff9258;font:bold 1.11em/1.25 var(--face);
+}
+.collect78 h3{color:#9af7db;background:#193230;border-color:#84e9ca}
+:is(.day78,.collect78) dl{margin:0;padding:0}
+:is(.day78,.collect78) dl>div{padding:8px;background:#100e118a;border-bottom:1px solid #9d794136}
+.day78 dl>div{display:grid;grid-template-columns:3.5em 1fr;align-items:baseline;gap:6px}
+:is(.day78,.collect78) dt{color:#ffa86f;font-weight:700}
+.collect78 dt{display:flex;gap:6px;justify-content:space-between;color:#9af7db}
+:is(.day78,.collect78) dd{margin:0}
+.collect78 strong{color:#fff4cf;font-variant-numeric:tabular-nums}
+html body :is(#hd78guide,#hd78quick) .day78 p{margin:0;padding:8px;background:#39271d73;color:#fae2bd}
+@media(max-width:540px){
+ html body #hd78guide[open][data-tab=loop] .body78{grid-template-columns:1fr;gap:7px}
+ html body #hd78guide[open] .collect78 dl>div{display:grid;grid-template-columns:6.3em 1fr;gap:10px;align-items:baseline}
+ html body #hd78guide[open] footer button{flex:auto;white-space:nowrap;padding-inline:6px}
+}
+@media(max-width:360px),(max-height:670px){
+ html body #hd78guide[open]{padding:8px}
+ html body :is(#hd78guide,#hd78quick) :is(.day78,.collect78){font-size:15px;line-height:1.17}
+ :is(.day78,.collect78) h3{padding:4px 6px;font-size:1.04em}
+ :is(.day78,.collect78) dl>div,html body :is(#hd78guide,#hd78quick) .day78 p{padding:5px 6px}
+ html body #hd78guide[open] :is(header,h2){display:none}
+ html body #hd78guide[open] .tabs78{margin-bottom:5px}
+}
+@media(max-height:370px) and (orientation:landscape){
+ html body #hd78guide[open][data-tab=loop] .body78{gap:6px}
+ html body :is(#hd78guide,#hd78quick) :is(.day78,.collect78){font-size:14px;line-height:1.12}
+ :is(.day78,.collect78) dl>div,html body :is(#hd78guide,#hd78quick) .day78 p{padding:4px 6px}
 }

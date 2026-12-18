@@ -80,13 +80,13 @@ async function check(browser,touch){
   assert.deepEqual(await profile(),end);
   assert.match(await p.locator('#training80').innerText(),/2 TINH THỂ/);
   if(touch)await press('#skipTraining80');else await p.keyboard.press('Enter');
-  await p.waitForSelector('.transmission72.nextTraining80');await p.waitForTimeout(390);await snap('next');
-  assert.match(await p.locator('.transmission72').innerText(),/giao cơm/i);
+  await p.waitForSelector('.nextTraining80');await p.waitForTimeout(390);await snap('next');
+  assert.match(await p.locator('.transmission72').innerText(),touch?/giao cơm/i:/săn dị thể/i);
   assert(await p.evaluate(()=>!Q59Tap.active&&!Q80Training.active&&mode==='menu'));
   await press('.goals72');await press('[data-life=replay]');await press('.skip794');
   await p.waitForSelector('.help788');
   assert.equal(await p.locator('#tour788').count(),0);
-  await restart();await press('.skip794');await press('.exitIsland72');
+  await restart();if(touch)await press('.skip794');await press('.exitIsland72');
   assert.deepEqual(await profile(),end);
   await replay();await move();await attack();await cast();
   assert.deepEqual(await profile(),end);
@@ -94,7 +94,7 @@ async function check(browser,touch){
   await p.keyboard.press('Escape');await press('.exitIsland72');await replay();await press('#skipTraining80');
   assert.deepEqual(await profile(),end);
   await p.evaluate(()=>{delete LD.training80;LD.completed=3;LD.roster75.joined=[0,2];LD.roster75.main=2;ldSave()});
-  await restart();await press('.skip794');await press('.exitIsland72');
+  await restart();if(touch)await press('.skip794');await press('.exitIsland72');
   await replay();await move();await attack();await cast();await p.keyboard.press('Escape');
   assert.deepEqual(await p.evaluate(()=>[chosen,LD.roster75.main,LD.completed,LD.crystals,Q72Life.read().slot]),[2,2,3,first[1]+4,0]);
   await press('.exitIsland72');await press('#story60');await press('#tap59start');
