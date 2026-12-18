@@ -125,13 +125,13 @@
    charge>=100&&combatHits>=4&&over<=0&&(active!==0||party[0].hp>(G.Q64Risks?.tuning.transform||0))?(U4.touch?'u4over':'transform'):
    skill||(nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null));
  }
- function launch(){
+ function launch(resume=false){
   if(mode!=='menu'||ldAccepted||G.Q444StreetHub?.active||G.Q59Tap?.active)return;
   ldStopVoice();clearKeys();u4Cancel();u4Expand(false);
   if(!Number.isInteger(chosen)||!chars[chosen]||(G.Q75&&!G.Q75.unlocked(chosen)))chosen=G.Q75?.main??0;
   if(!LD.equipment.includes(ldGearChoice))ldGearChoice='medkit';
   main.blur();by('titleScreen').classList.add('hidden');
-  ldBoard(true);
+  ldBoard(resume!==true);
  }
  main.onclick=launch;
  const deploy=ldDeploy;

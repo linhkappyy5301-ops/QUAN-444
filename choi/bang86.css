@@ -1,0 +1,174 @@
+/* Nhận kèo · three case files and a single tray of local jobs.
+   Keep the old Lựa chọn panel and the calendar's unavailable state intact. */
+#dialog.ldBoard.aux60 .jobs86, #dialog .say71 .easy86 {display:none}
+#dialog.ldBoard:has(.first788) .say71 .easy86 {display:block}
+#dialog.ldBoard:has(.first788) .say71 span:first-of-type {display:none}
+#dialog.ldBoard .hurt86:before{content:" · "}
+#app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60):has(#shift86) {
+ --h71:clamp(100px,18dvh,216px);
+ --photo71:clamp(80px,15dvh,170px);
+ --gap71:clamp(12px,2dvh,25px);
+ --job86:clamp(66px,10dvh,100px);
+ --space86:clamp(8px,1.2vw,14px);
+ padding:0!important;max-height:calc(100% - 8px)!important;
+}
+#dialog.ldBoard:has(.jobs86) .bay71{padding-block:9px}
+#dialog.ldBoard:has(.jobs86) .say71{gap:5px}
+#dialog.ldBoard:has(.jobs86) .say71 span{font-size:calc(clamp(18px,1.8vw,25px) * var(--size))}
+#dialog.ldBoard .jobs86{
+ background:var(--grain444),linear-gradient(125deg,#233439,#112222 45%,#0c1516);
+ border-top:1px solid #a4835e;box-shadow:inset 0 3px 8px #0009;
+ padding:var(--space86) var(--edge71) var(--gap71);
+}
+#dialog #shift86{
+ display:flex;align-items:center;gap:.6em;margin-bottom:var(--space86);
+ font:600 calc(clamp(16px,1.4vw,20px) * var(--size))/1.1 var(--face);
+ color:#fff4e4;letter-spacing:.02em;
+}
+#dialog #shift86 b{display:flex;align-items:center;gap:.5em;text-transform:uppercase}
+#dialog #shift86 b:before{
+ content:"";width:1.4em;height:.8em;transform:skewX(-22deg);
+ background:repeating-linear-gradient(90deg,#df6d4f 0 22%,transparent 22% 33%);
+}
+#dialog #shift86 span{color:#c1d3c8;font-size:.9em}
+#dialog #shift86 strong{margin-left:auto;color:#d2ff83;white-space:nowrap}
+#dialog .jobs86 .deck86{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space86)}
+#app #overlay #dialog.ldBoard .jobs86 button.job86{
+ --grade86:#cad7d8;
+ display:flex!important;align-items:stretch!important;justify-content:flex-start!important;
+ position:relative;isolation:isolate;min-width:0!important;width:100%!important;
+ padding:0!important;margin:0!important;gap:0!important;min-height:var(--job86)!important;
+ font:600 calc(clamp(17px,1.65vw,24px) * var(--size))/1.08 var(--face)!important;
+ letter-spacing:0!important;text-transform:none!important;text-align:left!important;
+ border:1px solid #788e83!important;border-radius:2px!important;
+ color:#fff9ef!important;text-shadow:0 1px 2px #000!important;
+ background:var(--grain444),linear-gradient(115deg,#1d292a,#172a2a 50%,#101b1d)!important;
+ box-shadow:inset 0 0 0 2px #0c1111,inset 0 3px #9cb4aa55,0 3px 2px #0007!important;
+}
+#app #overlay #dialog.ldBoard .jobs86 .job86::before,
+#app #overlay #dialog.ldBoard .jobs86 .job86::after {display:none!important}
+#app #overlay #dialog.ldBoard .jobs86 button.job86:is(:hover,:focus-visible){
+ border-color:#caff82!important;outline:2px solid #caff8266;filter:brightness(1.2)
+}
+#app #overlay #dialog.ldBoard .jobs86 button.job86:active{translate:0 2px}
+#dialog .art86{
+ position:relative;flex:none;width:39%;margin:2px;overflow:hidden;
+ background-position:center;background-size:cover;clip-path:polygon(0 0,100% 0,82% 100%,0 100%);
+}
+#dialog .art86 img{
+ position:absolute;left:56%;top:4%;translate:-50% 0;width:auto;height:145%;max-width:none;
+ filter:drop-shadow(0 1px 2px black);
+}
+#dialog .job86 .rank86{
+ position:absolute;bottom:4%;left:3%;display:grid;place-items:center;
+ width:1.18em;height:1.28em;background:var(--grade86);color:#10181a;text-shadow:none;
+ font:400 .94em/1 var(--hp-label);clip-path:polygon(50% 0,100% 11%,94% 77%,50% 100%,6% 77%,0 11%);
+ box-shadow:inset 0 0 0 2px #0003;
+}
+#dialog [data-rank=E] .rank86{--grade86:#83c99a}
+#dialog [data-rank=D] .rank86{--grade86:#78c7ef}
+#dialog [data-rank=C] .rank86{--grade86:#c4a1ef}
+#dialog [data-rank=B] .rank86{--grade86:#f1ca69}
+#dialog [data-rank=A] .rank86{--grade86:#ff965e}
+#dialog [data-rank=S] .rank86{--grade86:#ff6577}
+#dialog .pay86{display:grid;align-content:center;gap:.2em;padding:.16em .1em .16em .18em}
+#dialog .pay86 span{color:#d2ff83;font-size:.78em}
+
+/* Narrow phones: each case is a single strip and all four jobs are in reach. */
+@media(max-width:700px) and (orientation:portrait),(max-width:559px){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60):has(#shift86){
+  --h71:clamp(96px,15.5dvh,170px);--photo71:clamp(60px,10dvh,112px);
+  --gap71:clamp(10px,1.55dvh,16px);--edge71:clamp(8px,2.8vw,14px);
+  --job86:clamp(48px,7.6dvh,80px);--space86:clamp(5px,.95dvh,10px);
+ }
+ #dialog.ldBoard:has(.jobs86) .say71{gap:3px;width:58%;margin-top:44px}
+ #dialog.ldBoard:has(.jobs86) .say71 span{font-size:calc(clamp(15px,4.35vw,20px) * var(--size))}
+ #dialog.ldBoard:has(.jobs86) .bay71{
+  padding-block:7px;
+  background-position:0 0,0 0,calc(50% + 21vw) 46px;
+  background-size:100% 100%,100% 100%,auto calc(100% - 46px);
+ }
+ #app #dialog.ldBoard:has(.jobs86) .first788 .shot60:after{bottom:auto;top:3px;right:3px;width:19px;height:19px;font-size:14px}
+ #dialog.ldBoard:has(.jobs86) .first788 .clip71{left:17%}
+ #app #overlay #dialog.ldBoard:not(.aux60):has(.jobs86) .ldContractGrid{gap:clamp(8px,1.35dvh,15px)!important}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .info60{gap:3px}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .risk68{gap:5px}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .risk68 button#harder68{min-height:clamp(44px,5.8dvh,56px);padding-block:5px!important}
+ #dialog .jobs86 .deck86{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dialog #shift86{font-size:calc(clamp(14px,4vw,18px) * var(--size))}
+ #dialog #shift86 span{font-size:.8em;letter-spacing:0}
+ #app #overlay #dialog.ldBoard .jobs86 button.job86{font-size:calc(clamp(16px,4.7vw,21px) * var(--size))!important}
+}
+@media(max-width:559px) and (max-height:700px){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60):has(#shift86){
+  --h71:clamp(101px,15.5dvh,109px);--photo71:9.5dvh;--gap71:9px;--job86:clamp(44px,7.7dvh,54px);
+ }
+ #app #overlay #dialog.ldBoard:has(.jobs86) .ldContractGrid button.mission60{padding:3px!important}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .info60{gap:1px;padding:1px 3px 1px 6px}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .info60 .ldRewards{padding-top:1px!important}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .risk68{gap:2px}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .risk68 #stake68{font-size:13px}
+ #dialog.ldBoard:has(.jobs86) .say71{width:60%;margin-top:44px}
+ #dialog.ldBoard:has(.jobs86) .say71 span{font-size:14px}
+ #dialog.ldBoard:has(.jobs86) .bay71{padding-block:5px}
+}
+@media(min-width:560px) and (max-height:660px) and (orientation:landscape){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60):has(#shift86){
+  --h71:clamp(46px,15dvh,99px);--photo71:clamp(42px,16dvh,94px);
+  --gap71:clamp(7px,2.5dvh,13px);--edge71:clamp(8px,1.7vw,18px);
+  --job86:clamp(44px,13dvh,68px);--space86:clamp(5px,1.5dvh,9px);
+ }
+ #dialog.ldBoard:has(.jobs86) .bay71{padding-block:4px;background-position:0 0,0 0,center 39%}
+ #dialog.ldBoard:has(.jobs86) .say71{gap:2px;width:41%}
+ #dialog.ldBoard:has(.jobs86) .say71 b{font-size:13px}
+ #dialog.ldBoard:has(.jobs86) .say71 span{font-size:calc(clamp(14px,1.9vw,17px) * var(--size));line-height:1.08}
+ #app #overlay #dialog.ldBoard:not(.aux60):has(.jobs86) :is(#boardMore60,#ldSwap.islandReturn72){
+  top:calc((var(--h71) - 36px)/2);min-height:36px;padding:4px 8px;font-size:14px;
+ }
+ #app #overlay #dialog.ldBoard:not(.aux60):has(.jobs86) #ldSwap.islandReturn72{right:calc(var(--edge71) + 104px)}
+ #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(.jobs86) .cap60{
+  top:calc(var(--h71)/2 - 9px);right:calc(var(--edge71) + 190px);font-size:14px;
+ }
+ #app #overlay #dialog.ldBoard:not(.aux60):has(.jobs86) .ldContractGrid{gap:10px!important;margin-top:17px!important}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .ldContractGrid button.mission60{padding:4px!important}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .info60{padding:4px 1px 0;gap:2px}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .name60{font-size:calc(clamp(14px,2vw,18px) * var(--size))}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .risk68 button#harder68{min-height:clamp(36px,10dvh,49px);padding:4px 8px!important;font-size:calc(clamp(15px,2.1vw,19px) * var(--size))!important}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .risk68 #stake68{font-size:clamp(13px,1.8vw,16px);line-height:1.12}
+ #dialog #shift86{font-size:clamp(14px,1.85vw,18px)}
+}
+@media(min-width:560px) and (max-height:359px){
+ #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60):has(#shift86){--photo71:14dvh;--h71:44px}
+ #dialog.ldBoard:has(.jobs86):not(:has(.first788)) .say71 span{display:none}
+ #app #overlay #dialog.ldBoard:not(.aux60):has(.jobs86) .ldContractGrid{margin-top:10px!important}
+ #dialog.ldBoard:has(.jobs86) .mission60 .tab71{display:none}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .shot60{padding:2px}
+ #app #overlay #dialog.ldBoard:has(.jobs86) .mission60 .badge60{width:20px;height:21px;top:2px}
+}
+@media(max-width:359px){
+ #dialog #shift86 span{display:none}
+ #app #overlay #dialog.ldBoard.ldModal:not(.aux60) .cap60:has(.hurt86){top:7px}
+}
+@media(max-width:359px),(min-width:560px) and (max-width:780px) and (max-height:660px){
+ #dialog.ldBoard .hurt86{display:block}
+ #dialog.ldBoard .hurt86:before{content:none}
+}
+@media(min-width:560px) and (max-width:780px) and (max-height:660px) and (orientation:landscape){
+ #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(.jobs86) .cap60{
+  top:calc(var(--h71)/2);translate:0 -50%;right:calc(var(--edge71) + 205px);text-align:right;font-size:13px
+ }
+ #dialog.ldBoard:has(.jobs86) .bay71{background-position:0 0,0 0,calc(50% - 6vw) 39%}
+ #dialog.ldBoard:has(.jobs86) .say71{width:36%}
+}
+@media(max-width:840px){
+ body.keyboard59 #app #overlay #dialog.ldBoard .jobs86 .job86 .keyHint59{left:3px!important;right:auto!important;top:3px!important}
+}
+@media(min-width:701px) and (orientation:portrait){
+ #dialog.ldBoard:has(.jobs86) .bay71{background-position:0 0,0 0,center center}
+ #dialog.ldBoard:has(.jobs86) .art86 img{max-height:97px}
+}
+#dialog .deck86:has(:only-child.job86){grid-template-columns:minmax(0,1fr)}
+#dialog .deck86 .job86:only-child .art86{max-width:120px}
+@media(max-height:700px),(max-width:700px){
+ body:has(#dialog.ldBoard:not(.hidden,.aux60) .jobs86) #q444SongName{visibility:hidden}
+}

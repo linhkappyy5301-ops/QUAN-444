@@ -1,13 +1,4 @@
-/* Giúp xóm. Một điểm trên bản đồ, bốn việc trong lịch ngày. */
-#life72 .l72isle button.viec72{
- --px:50%;--py:64%;--tint:#d5ff93;min-width:76px
-}
-#life72 .pier72.viec72 strong{min-width:0;padding-inline:.48em}
-@media(max-height:445px),(max-width:399px){
- #life72 .l72isle button.viec72{font-size:14px}
- #life72 .viec72 .disc72{width:1.77em;height:1.77em}
- #life72 .viec72 .disc72 svg{width:1.08em}
-}
+/* Bốn việc trên bảng nhận kèo. */
 #life72 .viec79{
  --g:clamp(9px,min(2vw,2vh),18px);
  --h:clamp(22px,min(4.9vw,5vh),34px);
@@ -16,10 +7,6 @@
  background:linear-gradient(123deg,#263430,#0c1a1d 62%);color:var(--pearl);
  font:600 clamp(15px,min(1.8vw,2.6vh),19px)/1.2 var(--face);
  user-select:none;-webkit-user-select:none;touch-action:manipulation;
-}
-#life72 .viec79[data-screen=viec]{
- grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;
- background:linear-gradient(136deg,#0c181ce6,#07191bf7),url(assets/dao444.webp) center/cover
 }
 #life72 .ve79{display:flex;align-items:center;gap:.8em;grid-column:1/-1}
 #life72 .ve79 button{padding:.36em .58em}
@@ -72,7 +59,7 @@
 #life72 [data-screen=photo] .field79{grid-template-rows:1fr 23%}
 #life72 .lens79{position:relative}
 #life72 .lens79 i{
- position:absolute;left:29%;top:12%;width:42%;height:76%;border:2px dashed #ffe4b3;
+ position:absolute;left:calc((100% - var(--focus86))/2);top:12%;width:var(--focus86);height:76%;border:2px dashed #ffe4b3;
  box-shadow:0 0 0 100vmax #06181851;z-index:1;pointer-events:none
 }
 #life72 .lens79.lock79 i{border:3px solid var(--sea)}
@@ -83,14 +70,15 @@
 #life72 .lens79 img{width:100%;height:100%;object-fit:contain}
 @keyframes walkAcross79{from{left:0}to{left:64%}}
 @media(prefers-reduced-motion:no-preference){
- body:not(.ui57-still) #life72 .lens79:not(.rest79):not(.lock79) button{animation:walkAcross79 2.45s ease-in-out infinite alternate}
+ body:not(.ui57-still) #life72 .lens79:not(.rest79):not(.lock79) button{animation:walkAcross79 var(--speed86) cubic-bezier(.3,.14,.7,.86) infinite alternate}
+ body:not(.ui57-still) #life72 .lens79.flip86:not(.rest79):not(.lock79) button{animation-direction:alternate-reverse}
 }
 #life72 .roll79{display:flex;gap:3%;padding:1.6%;justify-content:center;position:relative;background:#041315dd}
 #life72 .roll79 div{display:grid;width:27%;background:#112020;border:1px dashed #d5b98b8a;overflow:hidden}
 #life72 .roll79 img{width:100%;height:100%;min-height:0;object-fit:contain;background:var(--scene) center/cover;border:3px solid var(--pearl)}
 
-/* Cống B3 · a small vein behind twelve oxidized rock plates. */
-#life72 .viec79[data-screen=mine]{
+/* Màu cảnh báo và viền kim loại của bảng nhận kèo. */
+#life72 .viec79:not(.keo794){
  background:repeating-linear-gradient(125deg,#0002 0 1px,transparent 1px 4px),
  radial-gradient(ellipse at 80% 0,#592c20a1,transparent 57%),#101917;
  color:#fff6e8
@@ -101,25 +89,25 @@
  box-shadow:inset 0 0 0 3px #130f0b,inset 0 0 0 4px #c6784966,inset 0 0 32px #000
 }
 #life72 [data-screen=mine] .ve79 h2:focus{outline:none}
-#life72 [data-screen=mine] .ve79 strong{
+#life72 .viec79:not(.keo794) .ve79 strong{
  white-space:nowrap;color:#c4ff59;background:#15190e;border:1px solid #748448;
  border-radius:3px;padding:.34em .62em;box-shadow:inset 0 0 0 2px #23251e
 }
 #life72 [data-screen=mine] [data-work=back][hidden]{display:none}
-#life72 [data-screen=mine] .host79 b{color:#f48964}
-#life72 [data-screen=mine] .host79 img{border-color:#ad6547}
-#life72 [data-screen=mine] .status79{
+#life72 .viec79 .host79 b{color:#f48964}
+#life72 .viec79 .host79 img{border-color:#ad6547}
+#life72 .viec79 .status79{
  border-left:3px solid #b6ef45;background:linear-gradient(100deg,#242f18,#101611);
  color:#d0ff78;padding:.6em .74em
 }
-#life72 [data-screen=mine] .prize79 b{color:#fff2db}
-#life72 [data-screen=mine] .controls79 .l72primary{
+#life72 .viec79 .prize79 b{color:#fff2db}
+#life72 .viec79 .controls79 .l72primary:enabled{
  border-color:#e4794c;background:linear-gradient(115deg,#732c1f,#9c3e24 55%,#692e20);color:#fff4ec;
  box-shadow:inset 0 0 0 2px #281614,inset 0 0 0 3px #e394664d
 }
 #life72 .earth79,#life72 .road79{position:absolute;inset:6% 5%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
 #life72 .earth79{gap:3%;inset:6% 4.8%}
-#life72 .earth79>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.25%}
+#life72 .earth79>div{display:grid;grid-template-columns:repeat(var(--cols86),minmax(0,1fr));gap:clamp(3px,1.1vw,10px)}
 #life72 .earth79 button{
  --x:98%;--y:4%;min-height:0;padding:0;isolation:isolate;
  border:1px solid #c58c67a8;
@@ -152,7 +140,7 @@
 }
 /* Hẻm chạy cơm. Các ô chính là nút đi bộ. */
 #life72 [data-screen=rice] .field79{background:url(assets/saigon444/terrain/hem-khoi.webp) center/cover}
-#life72 .road79{inset:2%;grid-template-columns:repeat(4,minmax(0,1fr))}
+#life72 .road79{inset:2%;grid-template-columns:repeat(var(--cols86),minmax(0,1fr))}
 #life72 .road79 button{
  background:transparent;min-height:0;padding:0;border:1px solid #e3c99528;
  border-radius:2px;display:grid;place-items:center;color:var(--sea)
@@ -166,7 +154,7 @@
 #life72 .road79 button.at79 img{opacity:.38}
 #life72 .road79 button svg{rotate:var(--dir);width:1.65em;height:1.65em}
 #life72 .road79 button:disabled svg{display:none}
-#life72 .rider79{pointer-events:none;position:absolute;width:25%;height:33.333%;display:flex;justify-content:center;filter:drop-shadow(0 2px 2px #170612)}
+#life72 .rider79{pointer-events:none;position:absolute;width:calc(100% / var(--cols86));height:33.333%;display:flex;justify-content:center;filter:drop-shadow(0 2px 2px #170612)}
 #life72 .rider79 img{width:94%;height:94%;object-fit:contain}
 @media(prefers-reduced-motion:no-preference){
  body:not(.ui57-still) #life72 .rider79{transition:left .21s ease-out,top .21s ease-out}
@@ -176,12 +164,13 @@
 #life72 .walk79{position:absolute;inset:19% 1.5% 6%;display:flex;gap:1%}
 #life72 .walk79 button{
  flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;
- padding:0 0 6px;background:transparent;border:1px solid transparent
+ gap:0;padding:0;background:transparent;border:1px solid transparent
 }
-#life72 .walk79 button img{height:70%;min-height:0;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 5px #061114)}
+#life72 .walk79 button img{height:0;flex:1;min-height:0;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 5px #061114)}
 #life72 .walk79 button b{
- padding:.46em .28em;border-radius:3px;display:grid;place-items:center;width:100%;
- background:#0b1c1de8;border:1px solid var(--edge);text-align:center;min-height:3.25em
+ border-radius:3px;display:grid;place-items:center;width:100%;text-align:center;
+ background:#101915ed;color:#fff3e4;border:1px solid #c47c51;
+ min-height:2.9em;text-wrap:balance;padding:.23em
 }
 #life72 .walk79 button:enabled:hover,#life72 .walk79 button.over79{border-color:var(--sea);background:#2c524b80}
 #life72 .field79 .sent79:after{
@@ -197,8 +186,8 @@
 #life72 .flyer79 b{font:590 1.3em/1.05 Hem444Panel,var(--face);text-transform:uppercase}
 #life72 .flyer79.drag79{cursor:grabbing;pointer-events:none;z-index:3;opacity:.84}
 
-@media(max-width:670px) and (orientation:portrait),(max-width:510px),(max-aspect-ratio:4/5){
- #life72 .viec79:not([data-screen=viec]){
+@media(max-width:670px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #life72 .viec79{
   grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto
  }
  #life72 .talk79{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;padding:0}
@@ -229,14 +218,51 @@
  #life72 .choices79 button span{gap:2px}
  #life72 .choices79 button b{font-size:21px}
  #life72 .choices79 button small{font-size:1em}
- #life72 [data-screen=mine] .controls79 .l72primary{min-height:36px}
- #life72 [data-screen=mine] .status79{padding:.35em .55em}
- #life72 [data-screen=mine] .talk79{gap:5px}
+ #life72 .viec79 .controls79 .l72primary:enabled{min-height:36px}
+ #life72 .viec79 .status79{padding:.35em .55em}
+ #life72 .viec79 .talk79{gap:5px}
 }
 @media(max-width:370px){
  #life72 .viec79{--g:7px;font-size:14px}
- #life72 .ve79{gap:8px}
+ #life72 .ve79{gap:6px}
  #life72 .talk79{gap:5px}
  #life72 .ve79 strong{font-size:.94em}
  #life72 .walk79 button b{font-size:13px}
+}
+
+#life72 .viec79:not(.keo794) .ve79 h2{display:flex;align-items:center;gap:.32em}
+#life72 .rank86{
+ color:#fff0e7;font:800 .76em/1 var(--face);text-align:center;padding:.22em 0;
+ width:1.52em;flex:none;border:1px solid #dd825a;border-radius:3px;background:#843723;
+ box-shadow:inset 0 0 0 2px #371912
+}
+#life72 .lens79 button em{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+ width:13px;height:13px;border-radius:50%;background:#ddff60;box-shadow:0 0 0 2px #0d180d,0 0 0 3px #fffff0
+}
+#life72 .lens79 .shots86{
+ position:absolute;left:2%;top:2%;z-index:2;padding:.3em .65em;pointer-events:none;
+ border-left:3px solid #c4ff59;color:#d0ff78;background:#11190bea
+}
+#life72 .walk79:not([data-crowd="3"]){
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+ inset:3% 2%;gap:5px
+}
+#life72 .walk79[data-crowd="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:420px){
+ #life72 .earth79{inset-inline:2%}
+ #life72 .ve79{gap:6px}
+ #life72 .viec79:not(.keo794) .ve79 h2{font-size:clamp(16px,5.15vw,22px)}
+ #life72 .viec79:not(.keo794) .ve79 strong{padding:.34em .4em}
+}
+@media(orientation:landscape) and (max-height:360px){
+ #life72 .host79{display:none}
+ #life72 .viec79{--g:5px}
+ #life72 .walk79 button b{font-size:13px}
+}
+@media(orientation:landscape) and (max-width:520px){
+ #life72 .ve79 button span{display:none}
+ #life72 .earth79{inset-inline:2%}
+ #life72 .earth79>div{gap:3px}
+ #life72 .viec79{grid-template-columns:minmax(0,1fr) minmax(180px,42%)}
 }

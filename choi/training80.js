@@ -1,19 +1,13 @@
-// Bài tập mở màn · dùng sân tập, nhân vật và va chạm của trận thật.
+// Sân tập tùy chọn trong Cách chơi. Giữ nguyên phím và va chạm của trận thật.
 (()=>{
  'use strict';
  const G=globalThis,doc=document,room=G.Q59Tap,life=G.Q72Life,fx=G.Q59FX;
- if(!room||!life||!fx||!$('u4')||!$('start'))return;
+ if(!room||!life||!fx||!$('u4'))return;
  const steps=['move','attack','skill'],radius=36;
  let lesson=null;
  const point=(p,d)=>({x:p.x+IX*d,y:p.y+IY*d});
- function pending(){
-  if(LD.training80)return steps.includes(LD.training80);
-  // Existing saves can opt in through Cách chơi, including the old island tour.
-  if(LD.completed||LD.history.length||LD.duels||LD.upgrades.some(Boolean))return false;
-  try{if(localStorage.getItem('qt444-tour-v3'))return false}catch{}
-  const s=life.read();
-  return s.week===1&&s.slot===0;
- }
+ // Người chơi cũ có thể tiếp tục bài tập dang dở mà không bị chặn ở Chơi ngay.
+ const pending=()=>steps.includes(LD.training80);
  function save(step){
   // A single profile write commits the lesson and its reward together.
   // Never replace 'done' with an earlier checkpoint, even on replay or skip.
@@ -28,21 +22,20 @@
   const lines=U4.touch
    ?['Kéo cần trái tới vòng sáng','Chạm <strong>ĐÁNH</strong> để tấn công','Chạm <strong>Đột kích</strong> để lao tới']
    :[lesson.steer?'Dùng <kbd>W A S D</kbd> tới vòng sáng':'Giữ <kbd>D</kbd> hoặc <kbd>→</kbd> tới vòng sáng','Bấm <kbd>J</kbd> để đánh trúng','Bấm <kbd>U</kbd> để Đột kích'];
-  const label=end?(paid?'✦ +2 TINH THỂ':'ĐÃ TẬP XONG · ĐÃ NHẬN QUÀ'):(lesson.replay?'SÂN TẬP':'THỨ HAI · TẬP ĐÁNH')+'　'+(i+1)+' / 3';
+  const label=end?(paid?'✦ +2 TINH THỂ':'ĐÃ TẬP XONG · ĐÃ NHẬN QUÀ'):'SÂN TẬP　'+(i+1)+' / 3';
   box.dataset.step=doc.body.dataset.training80=step;
   box.querySelector('small').textContent=label;
-  box.querySelector('p').innerHTML=end?(lesson.replay?'Trụ sở → Xưởng Sắt · 2 tinh thể và 50 xu để tăng máu và sức đánh lần đầu.':
-   'Còn đủ <strong>2 lượt</strong>. Sáng đi săn lấy băng, tối thu âm với Tín.'):lines[i];
+  box.querySelector('p').innerHTML=end?
+   'Tập không mất lượt. Lên đảo, chọn <strong>Nhận kèo</strong> để đi săn hoặc làm việc.':lines[i];
   const button=box.querySelector('button');
-  button.textContent=end?'Lên đảo':lesson.replay?'Bỏ qua':'Tự chơi';
-  button.setAttribute('aria-label',end?'Lên đảo xem việc tiếp theo':lesson.replay?'Bỏ qua bài tập, lên đảo':'Bỏ hướng dẫn và tự chơi trên đảo');
+  button.textContent=end?'Lên đảo':'Bỏ qua';
+  button.setAttribute('aria-label',end?'Lên đảo':'Bỏ qua bài tập, lên đảo');
  }
  function next(step){
   clearKeys();
   lesson.step=step;
   if(step==='reward'){
    lesson.paid=LD.training80!=='done';
-   if(!lesson.replay)life.beginMonday();
    save('done');
    G.Q59Sound?.play('bell');
    enemies=[]; // The ordinary practice room would regenerate the defeated trio.
@@ -58,14 +51,14 @@
   }
   instruction();
  }
- function enter(replay=false){
+ function enter(){
   if(lesson||mode!=='menu'||room.active||G.Q444StreetHub?.active||doc.querySelector('dialog[open]'))return false;
   const box=doc.createElement('section');
   box.id='training80';
   box.innerHTML='<div role="status" aria-live="polite" aria-atomic="true"><small></small><p></p></div><button type="button" id="skipTraining80"></button>';
   box.querySelector('button').onclick=leave;
   $('u4').appendChild(box);
-  lesson={box,replay,chosen,grid:U4.grid,step:'move',enemy:null,paid:false};
+  lesson={box,chosen,grid:U4.grid,step:'move',enemy:null,paid:false};
   chosen=0;mode='select';U4.grid=false;
   doc.body.dataset.training80='move';
   room.start();
@@ -74,7 +67,7 @@
   buildings=buildings.filter(b=>b.kind!=='ghostGuest');
   enemies=[];
   lesson.mark=point(player,116);
-  const step=!replay&&steps.includes(LD.training80)?LD.training80:'move';
+  const step=pending()?LD.training80:'move';
   if(step!=='move')Object.assign(player,lesson.mark);
   next(step);
   return true;
@@ -91,7 +84,7 @@
   cleanup();
   // menu() closes the non-contract room and restores the previous team.
   menu();life.open(true);
-  const goal=$('life72').querySelector('.step801')||$('life72').querySelector('.transmission72');
+  const goal=$('life72').querySelector('.mission72');
   if(goal){
    goal.classList.add('nextTraining80');
    goal.focus({preventScroll:true});
@@ -109,11 +102,7 @@
   }
   return true;
  }
- const previous=$('start').onclick;
- $('start').onclick=function(){
-  if(!pending()||!enter())return previous.apply(this,arguments);
- };
- G.Q80Training=Object.freeze({get active(){return !!lesson},get step(){return lesson?.step},pending,replay:()=>enter(true),key});
+ G.Q80Training=Object.freeze({get active(){return !!lesson},get step(){return lesson?.step},pending,replay:enter,key});
  G.addEventListener('resize',instruction);
  // No contracts, dialogue or practice controls may advance the sequence.
  // On arrival, release steering so a held thumb cannot run past the target.

@@ -54,7 +54,7 @@
     task:'Tìm sổ nợ',line:'Ông ký giấy khai tử chê cơm cô còn sống. Cô hỏi “Còn tui?” Ổng cúi xuống ăn tiếp.',
     text:'“Cô cần cuốn sổ nợ để so chữ ký của ổng với chữ ký trên giấy khai tử. Con coi quầy hay kiếm sổ với cô?”',
     choices:[
-     {label:'Coi quầy cho cô',result:'Cô Tư tìm thấy sổ dưới khay đũa. “Tối đem qua dì Hạnh. Dì đứng kế bên lúc ổng ký.”',gift:'Bản chép sổ nợ',kind:'cash',sound:3},
+     {label:'Coi quầy cho cô',result:'Cô Tư tìm thấy sổ dưới khay đũa. “Dì Hạnh đứng kế bên lúc ổng ký.”',gift:'Bản chép sổ nợ',kind:'cash',sound:3},
      {label:'Phụ cô tìm sổ',result:'Duy tìm thấy sổ dưới khay đũa. Cô Tư chỉ vết mực. “Tối gặp dì Sen ở chợ. Cây bút ổng mượn là của dì.”',gift:'Trang sổ dính mực',kind:'bond',sound:1}
     ]},
    hanh:{
@@ -80,7 +80,7 @@
     ]},
    rice:{
     receipt:true,ask:'“Giao hai hộp, nhờ từng nhà ký sổ. Cô đem sổ đi chứng minh cả hẻm còn sống.”',
-    result:'Hai nhà ký nhận cơm. Cô Tư lật lại trang đầu. “Chữ ký ông cán bộ nè. Tối đem sổ qua dì Hạnh, dì thấy ổng ký.”'
+    result:'Hai nhà ký nhận cơm. Cô Tư lật lại trang đầu. “Chữ ký ông cán bộ nè. Khai tui chết mà còn ký sổ nợ cơm tui.”'
    }},
   {title:"Vé đò một chiều",
    lead:"Đò miễn phí chở đi 14 người. Lúc về chỉ còn 14 đôi dép. Dacol nghe tiếng họ dưới ghế.",

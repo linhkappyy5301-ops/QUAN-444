@@ -3,7 +3,7 @@
  'use strict';
  const doc=document,dlg=doc.getElementById('life72'),G=globalThis;
  if(!dlg||!G.Q72Life)return;
- // Island reference only. The interactive lesson owns first play and progress.
+ // Chỉ mở khi người chơi chạm la bàn.
  let active=null,frame=0;
  const novice=()=>Number(LD?.completed||0)===0;
  const compass='<svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 1v5m0 20v5M1 16h5m20 0h5M10 23l4-9 9-5-5 9Z"/><path d="m14 14 4 4"/></svg>';
@@ -11,32 +11,20 @@
  const icon=(d)=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
  const prev=icon('M19 12H5m6-6-6 6 6 6'),next=icon('M5 12h14m-6-6 6 6-6 6');
  function itinerary(root){
-  const calendar=G.Q72Life.read(),left=2-calendar.slot%2;
-  const chapter=G.Q72Days.chapters[(calendar.week-1)%G.Q72Days.chapters.length];
-  const first=calendar.week===1&&!calendar.slot,lesson=first&&calendar.monday801;
+  const {clues,slot,week}=G.Q72Life.read();
+  const stakes=[
+   'Có <b>2 manh mối</b> thì giữ được quán cơm. Đủ <b>4</b> thì cứu cả hẻm.',
+   'Có <b>2 manh mối</b> thì cứu được một người. Đủ <b>4</b> thì cứu cả 14 khách trên đò.',
+   'Có <b>2 manh mối</b> thì lấy lại được một giọng nói. Đủ <b>4</b> thì cả chung cư nói được.'
+  ];
+  const need=(clues<2?2:4)-clues;
   const list=[
-   ['.goals72','Vụ án tuần này',chapter.title,
-    calendar.week===1?'Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô đã chết. Cần <b>2 manh mối</b> để giữ quán, <b>4 manh mối</b> để cứu cả hẻm.':
-    'Mở <b>Mục tiêu</b> để biết cần làm gì. Gom <b>4 manh mối</b> trước tối Chủ nhật. Chạm từng mục để đến đúng nơi.','Mục tiêu'],
-   ['.shift72','Lịch đảo','Hôm nay còn '+left+' lượt','Mỗi ngày có <b>sáng và tối</b>. Chốt việc, thu âm hoặc vào trận tốn 1 lượt. Xem trước không mất lượt.'],
-   ['.mission72','Nhận kèo','Chọn việc có ích cho bạn','<b>Giao cơm</b> kiếm 24 xu. <b>Phát tờ rơi</b> tăng tiếng tăm. <b>Chụp quái</b> mở nhạc. <b>Đào đá</b> có 3 nhát. Trúng mới được thưởng.','Nhận kèo'],
-   ['.job72','Phụ việc',first?'Tìm sổ nợ cho cô Tư':'Giúp người, nhận tiền công',first?'Tới quán, bạn có thể <b>coi quầy</b> hoặc <b>tìm sổ</b>. Mỗi cách dẫn tới một nhân chứng khác nhau vào buổi tối.':'Mỗi lựa chọn có tiền công hoặc quà riêng. Xem trước phần thưởng và người hẹn tối nay.','Xem việc'],
-   ['.local72','Người trong hẻm','Gặp ai vào buổi tối?',
-    first?'Sáng nay ở đây có Tín. Nếu bạn giao cơm, tối <b>dì Hạnh</b> sẽ tới. Gặp dì làm chứng để có 1 manh mối.':
-    'Gặp người trong hẻm để tăng thân tình. Tối chạm <b>Hẹn</b> và trả lời để thêm 1 manh mối. Làm việc khác sẽ lỡ hẹn.','Gặp cư dân'],
-   ['.clues72','Điều tra','Tìm câu trả lời','Chạm <b>Tìm manh mối</b>, mở dòng gợi ý rồi chọn câu sáng lên. Thắng kèo săn cũng cho 1 manh mối.','Tìm manh mối'],
-   ['.studio72','Thu âm','Đưa nhân chứng lên đài','Giữ hẹn rồi vào đây bấm <b>Thu</b> với âm chọn sẵn. Giữ bản thu đến Chủ nhật để tuần sau có 1 manh mối.','Thu âm'],
-   ['.mission72','Diễn live','Lên sân khấu để mạnh hơn','Thu một mình +1 tiếng tăm, mời Dacol với 12 xu +2. Có bản thu và đủ 2, <b>Diễn live</b> giúp kèo tới mạnh hơn 10%.','Xem kèo'],
-   ['.crew72','Gặp đội','Làm quen với đồng đội','Vào buổi tối, chọn <b>Phương Linh</b> rồi rủ đi chơi để mở cô ấy. Muốn đổi người trước trận, chọn <b>Đổi đồ & đội</b>.','Gặp đội'],
-   ['.mission72','Săn dị thể','Chọn trận vừa sức','Chạm <b>Săn dị thể</b>, chọn hạng F. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
-   ['.dock72 [data-life=book]','Sổ tay','Xem những gì đã giữ lại','<b>Nhật ký</b> lưu việc và lời hẹn. <b>Đồ lụm</b> lưu quà. <b>Thân tình</b> ghi người đã gặp. Quét lọ xanh sau khi hạ quái để thêm <b>Tiêu bản</b>.','Sổ tay'],
-   ['.dock72 [data-life=radio]','Radio 444','Nghe kết truyện','Trong tuần, đài cho biết còn thiếu bao nhiêu manh mối. Hết <b>14 lượt</b>, Tín phát kết truyện. Có thể nghe lại các tuần cũ.','Mở đài'],
-   ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm một mục để <b>ghim</b> việc cần làm lên đảo. Xong <b>3 việc phụ</b> để mở Hip Hop. Chọn <b>Bỏ ghim</b> để xem gợi ý cũ.','Mục tiêu'],
-   ['.exitIsland72','Về menu','Muốn đổi gió?','<b>×</b> về menu. <b>Đánh nhanh</b> không mất lượt. <b>Vào phố</b> để gặp dân, <b>Hẻm lạ</b> để kiếm trợ lực. <b>Trụ sở</b> để nâng cấp.'],
-   ['.help788','Tiện ích','Xem lại bất cứ lúc nào','<b>La bàn</b> mở lại hướng dẫn. Nút bốn góc mở toàn màn hình. Về menu, chọn <b>Cách chơi</b> để xem nút đánh, <b>Cài đặt</b> để chỉnh âm.'],
-   ['.transmission72','Đến lượt bạn',lesson?'Nhận kèo đầu tiên':first?'Giao cơm cho cô Tư':'Việc nên làm tiếp',
-    lesson?'Chọn <b>Săn dị thể</b> rồi chọn kèo F có dấu sao. Thắng lấy băng, tối thu âm với Tín để tìm thêm manh mối.':first?'Chạm dòng sáng để <b>Giao cơm</b>. Lấy chữ ký của hai nhà rồi tối gặp dì Hạnh. Bạn cũng có thể tự chọn việc khác.':
-    'Dòng sáng đổi theo việc vừa làm và người đang chờ. Chạm để đi ngay, hoặc chọn việc khác trên đảo.',lesson?'Nhận kèo':first?'Giao cơm':'Xem gợi ý']
+   ['.case86','Vụ án tuần này',need>0?'Thêm '+need+' manh mối':'Đã đủ manh mối',
+    (need>0?stakes[(week-1)%stakes.length]:'Bạn đã mở kết truyện tốt nhất. Cứ nhận kèo tùy thích.')+' Tối Chủ nhật, kết quả tự hiện.'],
+   ['.shift72','Lượt chơi',slot%2?'Còn 1 lượt tối':'Còn 2 lượt hôm nay',
+    'Sáng và tối, mỗi buổi có <b>1 lượt</b> săn hoặc làm việc. Vào <b>Trong hẻm</b> nếu muốn trò chuyện, thu âm hay nghe đài.'],
+   ['.mission72','Nhận kèo','Săn hay làm việc?',
+    'Chạm một việc như <b>Đào đá</b> để làm ngay. Mỗi việc lên hạng riêng từ <b>F</b> đến <b>S</b>. Đi săn thì chọn kèo rồi bấm <b>Vào trận</b>.','Nhận kèo']
   ];
   return list.map(([selector,tag,title,body,action])=>({target:root.querySelector(selector),tag,title,body,action})).filter(s=>s.target);
  }
@@ -50,6 +38,7 @@
  function start(root){
   if(active||!dlg.open||!root.isConnected)return;
   const steps=itinerary(root),layer=doc.createElement('div');
+  if(!steps.length)return;
   layer.id='tour788';layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');
   layer.setAttribute('aria-labelledby','topic788');layer.setAttribute('aria-describedby','text788');
   const back=[...root.children].filter(el=>!el.inert);
@@ -77,19 +66,18 @@
   i=Math.min(steps.length-1,Math.max(0,i));active.i=i;
   const s=steps[i],last=i===steps.length-1;
   layer.dataset.step=String(i+1);
-  const route=last||s.action;
   layer.innerHTML='<div class="aim788" aria-hidden="true"></div><div class="note788">'+
    '<div class="row788"><div>'+compass+'<span>'+pad(i+1)+' / '+pad(steps.length)+'　'+s.tag+'</span></div>'+
    '<button type="button" data-tour="skip">'+(last?'Về đảo':'Bỏ qua')+'</button></div>'+
    '<div class="bar788" aria-hidden="true">'+steps.map((_,j)=>'<i class="'+(j<=i?'filled788':'')+'"></i>').join('')+'</div>'+
    '<div aria-live="polite" aria-atomic="true"><h3 id="topic788"></h3><p id="text788">'+s.body+'</p></div>'+
    '<div class="actions788">'+(i?'<button type="button" data-tour="back" aria-label="Quay lại">'+prev+'</button>':'')+
-   (route?'<button type="button" data-tour="go" class="'+(last?'primary788':'')+'">'+s.action+'</button>':'')+
+   (s.action?'<button type="button" data-tour="go" class="'+(last?'primary788':'')+'">'+s.action+'</button>':'')+
    (last?'':'<button type="button" data-tour="next" class="primary788">Tiếp '+next+'</button>')+
    '</div></div>';
   layer.querySelector('h3').textContent=s.title;
   position();reflow();
-  layer.querySelector(last?'[data-tour=skip]':'.primary788').focus({preventScroll:true});
+  layer.querySelector('.primary788, [data-tour=go]')?.focus({preventScroll:true});
  }
  function position(){
   if(!active)return;
@@ -106,13 +94,14 @@
   const vertical=Math.max(top,h-bottom)-pad-space;
   const aside=horizontal>=Math.min(width,310)&&(w>850||vertical<228)||horizontal>=160&&vertical<184;
   if(aside)width=Math.min(width,horizontal);
-  box.classList.remove('compact788');box.querySelector('#text788').style.removeProperty('font-size');
+  box.classList.remove('compact788','scroll788');box.querySelector('#text788').style.removeProperty('font-size');
   box.style.width=width+'px';
   box.style.maxHeight=(aside?h-2*pad:Math.max(140,vertical))+'px';
   if(box.scrollHeight>box.clientHeight+12){
    box.classList.add('compact788');
    for(let sz=15;sz>=12&&box.scrollHeight>box.clientHeight+2;sz--)box.querySelector('#text788').style.setProperty('font-size',sz+'px','important');
   }
+  if(box.scrollHeight>box.clientHeight+2)box.classList.add('scroll788');
   const height=box.offsetHeight;
   const below=bottom+space+height<=h-pad||top<h-bottom;
   const x=aside?(left>w-right?left-width-space:right+space):clamp(midX-width/2,pad,w-width-pad);
@@ -136,7 +125,7 @@
    e.preventDefault();if(!e.repeat)page(active.i+(e.key==='ArrowRight'?1:-1));
   }else if(e.key==='Tab'){
    const all=[...active.layer.querySelectorAll('button')],n=all.indexOf(doc.activeElement);
-   e.preventDefault();all[(n+(e.shiftKey?-1:1)+all.length)%all.length].focus();
+   e.preventDefault();all[(n+(e.shiftKey?-1:1)+all.length)%all.length].focus({preventScroll:true});
   }else if(e.repeat)e.preventDefault();
  },true);
  // Let the player act at any time. Stop the explanation on input or a change of screen.
@@ -166,30 +155,10 @@
   scope.addEventListener('pointerdown',end,true);scope.addEventListener('keydown',end,true);
   run();
  }
- function teach(root,key,lines){
-  explain(root,root.querySelector('.l72caption small'),root.querySelector('.l72caption p'),key,lines);
- }
  function attach(){
   const root=dlg.firstElementChild;
   if(active&&(!dlg.open||active.root!==root))finish(false);
-  if(!dlg.open||!root)return;
-  if(root.dataset.screen==='mission'&&novice()){
-   const title=root.querySelector('.l72head small'),caption=root.querySelector('.l72caption');
-   if(title&&!title.textContent.includes('lỡ hẹn'))title.textContent='Xem kèo chưa mất lượt';
-   if(caption&&!G.Q72Life.read().encore)caption.innerHTML='<small>KÈO ĐẦU TIÊN</small><p>Chọn Duy, xem hợp đồng hạng F. Qua ải đầu có Việc phụ miễn lượt.</p>';
-  }
-  const screen=root.dataset.screen;
-  const touch=G.U4?.touch||matchMedia('(pointer:coarse)').matches;
-  if(screen==='crew')teach(root,screen,[
-   ['Gặp đội','Chọn người để trò chuyện, kể cả khi chưa mở khóa. Trả lời mới mất lượt.'],
-   ['Chiêu mộ','Hẹn Linh đi chơi một tối để mở cô ấy. Sau đó thắng 2 kèo có quét quái sống để mở Dũng.'],
-   ['Hỗ trợ',touch?'Trong trận, chạm chân dung để gọi đồng đội hỗ trợ.':'Trong trận, bấm 1 hoặc 2 để gọi đồng đội hỗ trợ.']
-  ]);
-  if(screen==='studio'&&G.Q72Life.read().slot%2===0)teach(root,screen,[
-   ['Bản nền','Chạm tên bài để đổi nhạc đã mở. Âm A và Âm B là tiếng phố bạn đã nhặt.'],
-   ['Nghe trước','Nghe thử miễn phí. Bấm Thu dùng 1 lượt và thay bản phát Chủ nhật.']
-  ]);
-  if(screen!=='home'||root.querySelector('.help788'))return;
+  if(!dlg.open||root?.dataset.screen!=='home'||root.querySelector('.help788'))return;
   const help=doc.createElement('button');
   help.type='button';help.className='help788';help.innerHTML=compass+'<span>Hướng dẫn</span>';
   help.title='Hướng dẫn trên đảo';help.setAttribute('aria-label',help.title);help.onclick=()=>start(root);
@@ -208,41 +177,13 @@
    ['Bàn bài','Đấu 5 lượt bằng lá đã có. Thắng một ván nhận 20 xu.'],
    ['Sổ lệnh','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
   ]);
-  const monday=G.Q72Life.guidedHunt?.();
-  if(monday&&board.querySelector('#ready792')){
-   // Keep the optional style challenge in the details, and use its single
-   // line to explain exactly when the morning is spent.
-   const strip=board.querySelector('.style792'),extra=board.querySelector('.file60');
-   if(!strip||!extra||strip.dataset.day801)return;
-   strip.dataset.day801='yes';
-   const side=doc.createElement('p');
-   side.textContent=strip.querySelector('b').textContent+' · '+strip.querySelector('span').textContent;
-   extra.append(side);
-   strip.querySelector('b').textContent='Vào trận tốn lượt sáng';
-   strip.querySelector('span').textContent='Thắng +1 manh mối';
-   return;
-  }
-  if((!monday&&!novice())||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
-  const score=c=>c.k+2*c.s+c.c+(monday?(c.mod==='tinhnhue'?4:0)+(c.mission80==='sweep'?0:2):0);
-  const candidate=ldOffers.filter(c=>c.rank==='F'&&!c.boss&&!c.dem&&c.song==null&&(!monday||!q4StoryRoute(c))).sort((a,b)=>score(a)-score(b))[0];
+  if(!novice()||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
+  const score=c=>c.k+2*c.s+c.c+(c.mod==='tinhnhue'?4:0)+(c.mission80==='sweep'?0:2);
+  const candidate=ldOffers.filter(c=>c.rank==='F'&&!c.boss&&!c.dem&&c.song==null&&!q4StoryRoute(c)).sort((a,b)=>score(a)-score(b))[0];
   if(!candidate)return;
-  const pin=doc.getElementById('ldOffer'+ldOffers.indexOf(candidate)),say=board.querySelector('.say71 span');
+  const pin=doc.getElementById('ldOffer'+ldOffers.indexOf(candidate));
   if(!pin||pin.classList.contains('first788'))return;
   pin.classList.add('first788');pin.setAttribute('aria-label','Gợi ý cho người mới. '+pin.innerText);
-  if(!say)return;
-  const touch=monday?U4.touch:G.U4?.touch||matchMedia('(pointer:coarse)').matches;
-  if(monday){
-   say.textContent=touch?'Chạm kèo F có ★ để xem trước.':'Kèo F có ★ dễ nhất. Bấm '+(ldOffers.indexOf(candidate)+1)+' để xem.';
-   pin.focus({preventScroll:true});
-   return;
-  }
-  say.textContent='Chọn kèo có dấu sao. Đổi đồ & đội ở bước sau.';
-  explain(say.closest('.say71'),say.parentElement.querySelector('b')?.firstChild,say,'mission',[
-   ['CHÚ BẢY ','Chọn kèo có dấu sao. Xem trước chưa mất lượt.'],
-   ['ĐÁNH ',touch?'Kéo cần trái, giữ ĐÁNH để tự nhắm. Chạm » để né.':'Đi bằng WASD, giữ J tự đánh, bấm K để né vệt đỏ.'],
-   ['QUÉT ',touch?'Chạm Tự đi. Đến gần lọ xanh, bấm QUÉT.':'Bấm T xem mục tiêu, N tự đi. Tới gần vật chứng, bấm E.'],
-   ['CHIÊU ',touch?'Hai chiêu ngay trên ĐÁNH. Đầy lực, chạm mắt để hóa thân.':'Bấm U hoặc I để ra chiêu. Đầy lực, bấm Q để hóa thân.']
-  ]);
  }
  new MutationObserver(suggest).observe(board,{childList:true});
 })();

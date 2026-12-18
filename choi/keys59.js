@@ -188,6 +188,12 @@
    // Browser accelerators must never leak into the game's letter shortcuts.
    e.stopImmediatePropagation();return;
   }
+  // The job grids own both axes. Route arrows before the title screen
+  // and the generic dialog handler turn up/down into previous/next.
+  if(e.key.startsWith('Arrow')){
+   const grid=e.target?.closest?.('#life72[open] .earth79,#life72[open] .road79');
+   if(grid?.onkeydown){intent();swallow(e);grid.onkeydown(e);return}
+  }
   if(mode==='case77'||mode==='route786'||by('tour788'))return;
   if(G.Q80Training?.active&&G.Q80Training.key(e))return;
   if(G.Q69Entry?.key(e))return;

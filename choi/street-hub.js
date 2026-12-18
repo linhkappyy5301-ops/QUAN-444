@@ -311,19 +311,23 @@ function enter(){
   if(stick&&stick.id!==e.pointerId){stick.cancelTap=true;return}
   if(drawer||dialogue||stick||e.button!==0)return;
   try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-  stick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,drag:false,box:canvas.getBoundingClientRect()};
+  // The floating stick is drawn in layout pixels, even if the browser kept
+  // a page zoom and the whole scene has been fitted to the visual viewport.
+  const box=canvas.getBoundingClientRect(),k=canvas.clientWidth/box.width;
+  stick={id:e.pointerId,x:(e.clientX-box.left)*k,y:(e.clientY-box.top)*k,dx:0,dy:0,drag:false,box,k};
  });
  canvas.addEventListener('pointermove',e=>{
   if(!stick||e.pointerId!==stick.id)return;
-  const dx=e.clientX-stick.x,dy=e.clientY-stick.y,d=Math.hypot(dx,dy);
+  const x=(e.clientX-stick.box.left)*stick.k,y=(e.clientY-stick.box.top)*stick.k;
+  const dx=x-stick.x,dy=y-stick.y,d=Math.hypot(dx,dy);
   if(!stick.drag&&d<9)return;
-  const ui=find('.shStick'),box=stick.box;
+  const ui=find('.shStick');
   if(!stick.drag){stick.drag=true;path=[];selected=null;ui.hidden=false}
   // Follow an overdrag. Moving a thumb back a few mm now changes direction
   // even after dragging it right across the pavement.
   stick.dx=dx/Math.max(30,d);stick.dy=dy/Math.max(30,d);
-  if(d>30){stick.x=e.clientX-stick.dx*30;stick.y=e.clientY-stick.dy*30}
-  ui.style.left=stick.x-box.left+'px';ui.style.top=stick.y-box.top+'px';
+  if(d>30){stick.x=x-stick.dx*30;stick.y=y-stick.dy*30}
+  ui.style.left=stick.x+'px';ui.style.top=stick.y+'px';
   ui.firstElementChild.style.transform='translate('+stick.dx*30+'px,'+stick.dy*30+'px)';
  });
  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
@@ -545,7 +549,7 @@ function drawGates(){
  }
 }
 function resize(){
- const b=canvas.getBoundingClientRect(),w=Math.max(1,b.width),h=Math.max(1,b.height),dpr=Math.min(1.5,globalThis.devicePixelRatio||1);
+ const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),dpr=Math.min(1.5,globalThis.devicePixelRatio||1);
  const nw=Math.round(w*dpr),nh=Math.round(h*dpr);
  if(canvas.width!==nw||canvas.height!==nh){canvas.width=nw;canvas.height=nh}
  // Frame one neighbourhood at a time. Tall phones pan sideways, ultrawide

@@ -205,7 +205,8 @@ function deal71(board,tier){
 }
 function desk71(tier){
  const line=[stories71[story71][0],'Bộ con tính kiếm tiền hay kiếm chuyện vậy?','Chú để máy nổ. Có gì chạy ra liền nghen.'][tier];
- return '<div class="bay71"><div class="say71"><b>CHÚ BẢY <i></i> 04:44</b><span>'+line+'</span></div></div>';
+ return '<div class="bay71"><div class="say71"><b>NHẬN KÈO <i></i> 04:44</b><span>'+line+'</span>'+
+  '<span class="easy86">Chạm ★ để xem kèo dễ nhất.</span></div></div>';
 }
 function intro71(){
  return '<button id="skip71" type="button" aria-label="Bỏ qua cảnh Chú Bảy đặt hồ sơ lên bàn">'+
@@ -253,6 +254,24 @@ function card60(c,i){
   '<span class="mini70"><span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true)+'</span>'+
   '<span class="ldRewards"><span>+'+c.coins+' XU · '+c.xp+' XP</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
 }
+// The calendar owns job difficulty, resumable digs, and the cost of a shift.
+// Reading these offers never spends a turn or re-rolls the three hunts.
+function jobs86(){
+ const life=W.Q72Life,shift=life?.shift86?.();
+ if(!shift)return '';
+ const jobs=life.jobs86();
+ if(!jobs.length)return '';
+ const digging=jobs.length===1&&jobs[0].id==='mine',closed=shift==='Hết tuần';
+ const cards=jobs.map(j=>{
+  const progress=j.next==null?'Hạng cao nhất':j.done+'/'+j.next+' lần thành công để lên hạng';
+  return '<button type="button" class="job86" data-job86="'+j.i+'" data-rank="'+j.rank+'" title="'+j.rule+' · '+progress+'">'+
+   '<span class="art86" style="background-image:url('+j.bg+')" aria-hidden="true"><img src="'+j.pic+'" alt=""></span>'+
+   '<span class="rank86" aria-label="Hạng '+j.rank+'">'+j.rank+'</span>'+
+   '<span class="pay86"><strong>'+(digging?'Đào tiếp':j.label)+'</strong><span>'+j.benefit+'</span></span></button>';
+ }).join('');
+ return '<div class="jobs86" role="group" aria-labelledby="shift86"><div id="shift86"><b>Việc phụ'+(digging||closed?'':' · 1 lượt')+'</b>'+
+  (digging||closed?'':'<span>Thắng để lên hạng</span>')+'<strong>'+shift+(closed?' · Xem tổng kết':'')+'</strong></div><div class="deck86">'+cards+'</div></div>';
+}
 let lastFilter60=null,lastBoard60=null;
 ldBoard=function(reroll=true,filter=null){
  const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
@@ -282,14 +301,15 @@ ldBoard=function(reroll=true,filter=null){
  const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về bậc 1':'Làm mới')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
  const more=filter?'Hạng '+filter+' ☰':'Lựa chọn ☰';
  const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">'+more+'</button>'+
-  '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?' · '+(100-LD.wound68)+'% HP':'')+'</div>';
- ldModal('SỔ LỆNH','BAN ĐIỀU PHỐI · QUẬN 444',note+desk71(tier)+tabs+
+  '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?'<span class="hurt86">'+(100-LD.wound68)+'% HP</span>':'')+'</div>';
+ ldModal('NHẬN KÈO','BAN ĐIỀU PHỐI · QUẬN 444',note+desk71(tier)+tabs+
   '<div class="ldContractGrid" role="group" aria-label="Chọn một trong ba hồ sơ">'+cards+'</div>'+
-  riskBar68(tier)+squad+actions+profile+(opening?intro71():''),[],'board');
+  riskBar68(tier)+jobs86()+squad+actions+profile+(opening?intro71():''),[],'board');
  $('dialog').classList.add('ldBoard');
  $('dialog').classList.remove('aux60');
  reveal71(opening,redraw||from==='board'&&tier>0);
  $('harder68').onclick=()=>raise68(board);
+ $('dialog').querySelectorAll('[data-job86]').forEach(b=>b.onclick=()=>W.Q72Life.take86(+b.dataset.job86));
  if(intro68&&!LD.completed)$('intro68').onclick=()=>ldBrief({...intro68,quick60:true});
  $('boardMore60').onclick=()=>{
   const a=$('dialog').classList.toggle('aux60');

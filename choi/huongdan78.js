@@ -1,9 +1,9 @@
-// QUẬN 444 · 7.8.8 "HƯỚNG DẪN NGƯỜI MỚI".
+// QUẬN 444 · HƯỚNG DẪN NGƯỜI MỚI.
 // 1) BẮT ĐẦU NHANH: 4 thẻ tra cứu trong CÁCH CHƠI.
 // 2) LỘ TRÌNH NGƯỜI MỚI: 7 bước tự đánh dấu theo trạng thái thật của game, góc menu chỉ bước kế tiếp.
 // 3) CÁCH CHƠI (menu): bảng Điều khiển · Vòng chơi · Mẹo · Lộ trình. Trong trận vẫn mở bảng phím cũ (keys59).
 // Không đổi save chính. Lưu ở localStorage 'qt444-huongdan-v1' (taikhoan77 đổi mọi khóa qt444-* theo tài khoản).
-// Bài tập thực hành mở khi chơi lần đầu. Các thẻ và la bàn chỉ mở khi được yêu cầu.
+// Bài tập, các thẻ và la bàn chỉ mở khi được yêu cầu.
 (()=>{
 'use strict';
 const G=globalThis,doc=document,KEY='qt444-huongdan-v1';
@@ -29,8 +29,8 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 // ---------- Lộ trình: mỗi bước đọc trạng thái thật ----------
 const num=v=>Number(v)||0;
 const STEPS=[
- {id:'first',t:'Xong kèo đầu tiên',
-  tip:()=>'Nhận kèo → Săn dị thể → hạng F. Chạm Vào trận để dùng đội hiện tại hoặc Đổi đồ & đội để chỉnh.',
+ {id:'first',t:'Thắng kèo săn',
+  tip:()=>'Trên đảo, chọn Nhận kèo. Chọn kèo hạng F rồi bấm Vào trận. Thắng để lấy 1 manh mối.',
   ok:()=>num(LD.completed)>=1},
  {id:'scan',t:'Quét vật chứng nhiệm vụ',
   tip:()=>'Theo mũi tên tới vật chứng rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Lọ xanh thêm loài vào album. Đủ 3 loài sẽ quét lọ xa hơn.',
@@ -42,7 +42,7 @@ const STEPS=[
   tip:()=>'Trụ sở → Xưởng Sắt. Cấp đầu chỉ 50 xu + 2 tinh thể, được +7 HP và +2 ATK luôn.',
   ok:()=>Array.isArray(LD.upgrades)&&LD.upgrades.some(n=>num(n)>0)},
  {id:'sup',t:'Gọi đồng đội hỗ trợ',
-  tip:()=>'Tối vào Gặp đội, hẹn Linh đi chơi để mời cô ấy vô đội. Có người rồi thì '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' lúc bị vây.',
+  tip:()=>G.Q75.unlocked(2)?'Khi bị vây, '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' để gọi hỗ trợ.':'Muốn thêm đồng đội, buổi tối chọn Hẹn Linh trên đảo rồi chọn nơi đi chơi.',
   ok:()=>!!S.done.sup},
  {id:'train',t:'Luyện chiêu một lần',
   tip:()=>'Trụ sở → chọn phòng một người → LUYỆN CHIÊU. Mỗi cấp +5% sát thương khi người đó dẫn đội.',
@@ -110,22 +110,22 @@ const PHONE=[
 ];
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
-// The first Monday is one example. Later weeks have their own mysteries.
 const LOOP=[
- ['Sáng','<b>Nhận kèo → Săn dị thể</b>. Chọn hạng F rồi bấm <b>Vào trận</b>. Thắng được 1 manh mối.'],
- ['Tối','Chạm lời hẹn <b>Thu âm</b> với Tín. Giữ âm hiện trường chọn sẵn rồi bấm <b>Thu</b> để thêm 1 manh mối.'],
- ['Từ mai','Ghim việc ở <b>Mục tiêu</b>. Đào trúng mới có tinh thể. Có bản thu và 2 tiếng tăm thì <b>Diễn live</b> để tăng 10% sức đánh cho kèo sau.']
+ ['Chọn','Mở <b>Nhận kèo</b>. Chạm một việc để làm ngay hoặc chọn kèo săn rồi bấm <b>Vào trận</b>.'],
+ ['Lượt','Mỗi ngày có <b>1 lượt sáng</b> và <b>1 lượt tối</b>. Đi săn hay làm việc đều tốn 1 lượt.'],
+ ['Vụ án','Thắng kèo săn hoặc đào trúng đá được <b>1 manh mối</b>. Mốc <b>2</b> và <b>4</b> đổi kết truyện.']
 ];
 const TIPS=[
- ['Một ngày không đánh nhau','Sáng giao cơm lấy 24 xu. Tối gặp người đã hẹn để có 1 manh mối. Nếu giao cơm sáng thứ Hai đầu tiên, tối gặp dì Hạnh.'],
- ['Nhận kèo','Xong 3 việc phụ để mở Hip Hop. Xem điều kiện của từng bộ trong Nhiệm vụ → Phần thưởng.'],
- ['Đào đá cùng Linh','Có 1 viên trong 12 ô. Nghe gợi ý của Linh rồi chọn tối đa 3 ô. Trúng lấy 1 tinh thể và 1 manh mối. Trượt cả 3 là trắng tay.'],
+ ['Bốn việc trong Nhận kèo','Chụp quái, Đào đá, Giao cơm và Phát tờ rơi lên hạng riêng từ F đến S theo số lần hoàn thành. Hạng việc độc lập với hạng thợ săn.'],
+ ['Đào đá','Đọc gợi ý rồi chọn tối đa 3 ô. Trúng nhận 1 tinh thể và 1 manh mối. Trượt cả 3 là trắng tay. Hạng càng cao, càng nhiều ô.'],
+ ['Trong hẻm','Ghé đây nếu muốn trò chuyện, nghe Radio, thu âm hoặc diễn live. Bạn có thể giải vụ án chỉ bằng đi săn và đào đá.'],
+ ['Mở trang phục','Xong 3 việc phụ để mở Hip Hop. Xem điều kiện của từng bộ trong Nhiệm vụ → Phần thưởng.'],
  ['Chọn hạng vừa sức','Đánh nhanh ở menu để tập mà giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' để đánh dấu quái trong 5 giây. Quái khựng lại và nhận thêm 25% sát thương.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
- ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Duy nhảy đánh hoặc chờ nó đáp. Linh có thể bắn khi nó còn bay.'],
+ ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Nếu đánh cận chiến, hãy nhảy đánh hoặc chờ quái đáp xuống.'],
  ['Hóa thân đúng lúc','Đánh trúng ít nhất 4 đòn và nạp đầy lực để hóa thân 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
- ['Đồng đội tới dần','Tối vào Gặp đội, hẹn Linh đi chơi để mở cô ấy. Để mở Dũng, thắng thêm 2 kèo và quét quái sống trong cả hai. Hỗ trợ có hồi chiêu, giữ cho lúc bị vây.'],
+ ['Thêm đồng đội','Dành một lượt tối cho Hẹn Linh trên đảo. Sau đó, thắng 2 kèo có quét quái sống để mở đồng đội tiếp theo. Xem tiến độ trong Mục tiêu.'],
  ['Tinh thể trong kèo',()=>'Tinh thể lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
  ['Ống kính phân tích','Quét vật chứng rồi thắng để nhận nghiên cứu. Đủ 6 điểm, ghé Kho đồ nhận ống kính miễn phí.'],
  ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
@@ -135,15 +135,15 @@ const TIPS=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rows=list=>'<dl class="keys78">'+list.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
 function dayHTML(){
- return '<div class="day78"><h3>Thứ Hai đầu tiên · Mỗi ngày 2 lượt</h3><dl>'+
+ return '<div class="day78"><h3>Chơi một tuần trên đảo</h3><dl>'+
   LOOP.map(([name,tip])=>'<div><dt>'+name+'</dt><dd>'+tip+'</dd></div>').join('')+
-  '</dl><p><b>Tối Chủ nhật</b> · Nghe Tín trên <b>Radio 444</b>. Tuần đầu, 2 manh mối giữ quán cô Tư, 4 cứu cả hẻm.</p></div>';
+  '</dl><p>Hết tối Chủ nhật, <b>Tổng kết tuần</b> tự mở. Chọn <b>Sang tuần</b> để chơi tiếp.</p></div>';
 }
 function collectionHTML(){
  const c=G.Q72Life.collection();
  const rows=[
-  ['Bài nhạc',c.songs,c.totalSongs,'Thu âm để mở nhạc QUÁI! lêDUY.'],
-  ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Hẹn Linh đi chơi một tối.':'Xem cách mở từng người ở Mục tiêu.'],
+  ['Bài nhạc',c.songs,c.totalSongs,'Chụp quái hoặc phát tờ rơi để mở nhạc.'],
+  ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Tối chọn Hẹn Linh, rồi chọn nơi đi chơi.':'Xem cách mở từng người ở Mục tiêu.'],
   ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, quét lọ xanh để lưu tiêu bản.']
  ];
  return '<div class="collect78"><h3>Sưu tầm trọn bộ Quận 444</h3><dl>'+
@@ -151,10 +151,10 @@ function collectionHTML(){
   '</dl></div>';
 }
 const CARDS=[
- ()=>['QUẬN 444 LÀ GÌ?','<p class="lead78">Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô và cả hẻm đã chết. Gom 4 manh mối để Tín lên đài chặn xe ủi tối Chủ nhật.</p><p>Mở màn với Lê Duy. Dành một tối đi chơi với Linh để mở cô ấy. Vào Mục tiêu để xem cách mở những người còn lại.</p>'],
+ ()=>['BẮT ĐẦU TỪ ĐÂU?','<p class="lead78">Chọn <b>Chơi ngay</b> để lên đảo. Mở <b>Nhận kèo</b> để đi săn, chụp quái, đào đá, giao cơm hoặc phát tờ rơi.</p><p>Muốn đổi kết truyện? Gom 4 manh mối bằng cách thắng kèo săn hoặc đào trúng đá.</p>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
- ()=>['MỘT NGÀY TRÊN ĐẢO',dayHTML()],
- ()=>['ĐÍCH ĐẾN CỦA BẠN',collectionHTML()+'<p>Muốn mở bài ở Phòng thu? Tăng sáng tạo bằng cách chụp quái, tăng tiếng tăm bằng cách phát tờ rơi. Thu âm tăng cả hai.</p>']
+ ()=>['GIẢI VỤ ÁN',dayHTML()],
+ ()=>['SƯU TẦM',collectionHTML()+'<p>Mở <b>Trong hẻm</b> nếu muốn nghe đài, thu âm hoặc trò chuyện. Các hoạt động này đều tùy chọn.</p>']
 ];
 const quick=doc.createElement('dialog');quick.id='hd78quick';quick.setAttribute('aria-labelledby','hd78qh');
 doc.body.appendChild(quick);
@@ -238,15 +238,13 @@ how=function(fromGame=false){
 // ---------- Góc menu: bước kế tiếp ----------
 const title=by('titleScreen');
 const pill=doc.createElement('button');pill.type='button';pill.id='hd78pill';pill.hidden=true;
-// Keep the first action stable while the player chooses how to start.
-const start=by('start');
-pill.onclick=()=>{if(!menuFree())return;if(G.Q80Training?.pending())start.click();else openGuide('road')};
+pill.onclick=()=>{if(menuFree())openGuide('road')};
 title?.appendChild(pill);
 function menuFree(){
  return mode==='menu'&&title&&!title.classList.contains('hidden')&&!by('overlay')?.classList.contains('hidden')&&
   !doc.querySelector('dialog[open]')&&by('dialog')?.classList.contains('hidden')!==false;
 }
-function hidePill(){if(!pill.hidden)pill.hidden=true;start?.classList.remove('tourMenu795')}
+function hidePill(){if(!pill.hidden)pill.hidden=true}
 function place(){
  const t=title.getBoundingClientRect(),k=t.width/(title.offsetWidth||t.width)||1;
  const nav=by('nav57')?.getBoundingClientRect(),chip=by('open77')?.getBoundingClientRect();
@@ -268,14 +266,6 @@ function paintPill(){
  if(!title)return;
  const st=status();
  if(st.all||S.hide||!menuFree()){hidePill();return}
- if(G.Q80Training?.pending()){
-  if(shownKey!=='intro'){
-   shownKey='intro';pill.innerHTML='<small>Tập chiến đấu</small><b>Không mất lượt</b>';
-   pill.setAttribute('aria-label','Tập chiến đấu · Không mất lượt');
-  }
-  start.classList.add('tourMenu795');pill.hidden=false;place();return;
- }
- start?.classList.remove('tourMenu795');
  const s=STEPS[st.next],key=st.next+'|'+st.count;
  if(shownKey!==key){
   shownKey=key;

@@ -28,14 +28,13 @@
   const dialog=scene?scene.line:night?'Hai ly trà tắc, một ly ít đường. Anh tắt bộ đàm được một tối hông?':
    'Anh rảnh tối nay hông? Em gói xong mớ đá này là hết việc rồi.';
   const reward=scene?scene.gift+(entry.signed?' · +1 manh mối':''):
-   night?'Mở Linh · 1 lượt tối'+(due?' · +1 manh mối':''):'Dành một tối đi chơi để mở Phương Linh.';
-  const warn=night&&invite&&!due?(invite.kind==='mix'?'Sẽ lỡ buổi thu với ':'Sẽ lỡ hẹn với ')+invite.name+'.':'';
+   night?'Mở Linh · 1 lượt tối'+(due?' · +1 manh mối':''):'Làm xong một việc buổi sáng, chọn chỗ đi chơi tối để mở Linh.';
   const back=scene?'':button('home',icon('back')+'<span>Về đảo</span>','henBack82','aria-label="Về đảo"');
   const first=scene?button('team82','Xếp đội ngay '+icon('crew'),'henYes82'):
    night?paths.map((p,i)=>button('outing82-'+i,esc(p.label)+icon('next'),i?'henAlt82':'henYes82')).join(''):
    button('plan82','Phụ Linh gói đá · 1 lượt sáng'+icon('next'),'henYes82')+
-   button('solo82','Trò chuyện trước','henAlt82');
-  const next=scene?button('home',weekEnd?'Mở Radio 444':recap?'Tổng kết ngày':'Về đảo','henAlt82'):'';
+   button('mission','Nhận kèo sáng','henAlt82');
+  const next=scene?button('home',weekEnd?'Tổng kết tuần':'Về đảo','henAlt82'):'';
   const still=G.Q4J?.state?.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   dlg.innerHTML='<div class="hen82'+(scene?' henDone82':'')+(still?' henStill82':'')+'" data-screen="date82" style="--place82:url(assets/'+art+'.webp)">'+
    '<div class="henStage82"><div class="henSky82"></div>'+
@@ -47,7 +46,6 @@
     '<h2 id="lifeTitle72">'+esc(title)+'</h2>'+
     '<div class="henVoice82"><img alt="" src="assets/linh-face.png"><div><b>Phương Linh</b><p>“'+esc(dialog)+'”</p></div></div>'+
     '<div class="henPrize82">'+icon(scene?'book':night?'moon':'crew')+'<span>'+esc(reward)+'</span></div>'+
-    (warn?'<small class="henWarn82">'+esc(warn)+'</small>':'')+
     (alert?'<small role="alert">'+esc(alert)+'</small>':'')+
     '<div class="henActions82">'+first+next+'</div>'+
     '</section></div>';

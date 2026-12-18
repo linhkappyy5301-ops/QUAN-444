@@ -9,7 +9,7 @@ const u4$=id=>document.getElementById(id);
 const u4Portrait=()=>!!(document.body&&document.body.classList&&document.body.classList.contains('u4portrait'));
 const u4h=(tag,attrs={},html='')=>{let e=document.createElement(tag);for(let k in attrs)e.setAttribute(k,attrs[k]);e.innerHTML=html;return e};
 // v3 · khung hình theo màn máy (cảm ứng): ay = vị trí dọc của camera trên màn (0..1), port = đang cầm dọc
-const U4V={ay:.55,port:false,k:1};
+const U4V={ay:.55,port:false,k:1,displayScale:1};
 
 // ---------- world <-> screen ----------
 // Cache geometry until the viewport or HUD changes. Projecting the edge
@@ -189,6 +189,7 @@ for(const type of ['pointermove','pointerup','pointercancel']){
  },true);
 }
 function u4Inside(el,e,slop=12){
+ slop*=U4V.displayScale;
  if(!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return true;
  const r=el.getBoundingClientRect();
  return e.clientX>=r.left-slop&&e.clientX<=r.left+r.width+slop&&
@@ -283,7 +284,7 @@ function u4Bind(){
   if(!qs||(e&&e.pointerId!==qs.id))return;
   const old=qs;clearTimeout(qs.timer);qs=null;
   if(e?.type!=='pointerup'||old.long||mode!=='play')return;
-  const dy=e.clientY-old.y;
+  const dy=(e.clientY-old.y)/U4V.displayScale;
   u4Expand(Math.abs(dy)>18?dy>0:!U4.expanded)
  }
  pill.addEventListener('pointerdown',e=>{
@@ -296,7 +297,7 @@ function u4Bind(){
    if(n?.t&&u4Go(n.t)){u4Expand(false);toast('TỰ ĐI TỚI · '+n.label.toUpperCase())}
   },500)
  });
- pill.addEventListener('pointermove',e=>{if(qs&&qs.id===e.pointerId&&Math.abs(e.clientY-qs.y)>12)clearTimeout(qs.timer)});
+ pill.addEventListener('pointermove',e=>{if(qs&&qs.id===e.pointerId&&Math.abs(e.clientY-qs.y)>12*U4V.displayScale)clearTimeout(qs.timer)});
  for(const n of ['pointerup','pointercancel','lostpointercapture'])pill.addEventListener(n,endQuest);
  u4ReleaseInputs.push(()=>endQuest());
  pill.addEventListener('keydown',e=>{
@@ -304,7 +305,7 @@ function u4Bind(){
     e.preventDefault();e.stopPropagation();u4Expand(!U4.expanded)
   }
  });
- let ms=null;u4$('u4more').addEventListener('pointerdown',e=>{ms=e.clientY;U4.expandAt=Date.now()});u4$('u4more').addEventListener('pointerup',e=>{if(ms!==null&&e.clientY-ms<-25)u4Expand(false);ms=null});
+ let ms=null;u4$('u4more').addEventListener('pointerdown',e=>{ms=e.clientY;U4.expandAt=Date.now()});u4$('u4more').addEventListener('pointerup',e=>{if(ms!==null&&e.clientY-ms<-25*U4V.displayScale)u4Expand(false);ms=null});
  u4$('u4list').addEventListener('click',e=>{let b=e.target.closest('[data-pin]');if(!b)return;let i=+b.dataset.pin;U4.pin=U4.pin===i?null:i;U4.expandAt=Date.now();u4RenderQuest(true)});
  // Keep a possible world tap separate from movement. A stray second
  // finger must never steal the stick or queue auto-walk on release.
@@ -314,7 +315,7 @@ function u4Bind(){
   if(!tap||(e&&e.pointerId!==tap.id))return;
   const t=tap;tap=null;u4Contacts.delete(t.id);
   if(e?.type==='pointerup'&&mode==='play'&&s.id===null&&Date.now()-t.at<260&&
-   Math.hypot(e.clientX-t.x,e.clientY-t.y)<9)u4Tap(e.clientX,e.clientY);
+   Math.hypot(e.clientX-t.x,e.clientY-t.y)<9*U4V.displayScale)u4Tap(e.clientX,e.clientY);
  }
  function stopStick(e){
   if(s.id===null||(e&&s.id!==e.pointerId))return;
@@ -324,16 +325,16 @@ function u4Bind(){
   u4StickHome();
  }
  function move(e){
-  if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>=9)finishTap();
+  if(tap?.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>=9*U4V.displayScale)finishTap();
   if(s.id!==e.pointerId)return;
   if(mode!=='play'||(e.pointerType==='mouse'&&e.buttons===0)){stopStick(e);return}
-  const R=s.radius;
-  let x=e.clientX-s.ox,y=e.clientY-s.oy,d=Math.hypot(x,y);
+  const R=s.radius,px=e.clientX/U4V.displayScale,py=e.clientY/U4V.displayScale;
+  let x=px-s.ox,y=py-s.oy,d=Math.hypot(x,y);
   // Carry the origin with an overextended thumb. Reversal then takes at
   // most one radius even after a long sweep across the screen.
   if(d>R){
    x*=R/d;y*=R/d;d=R;
-   s.ox=e.clientX-x;s.oy=e.clientY-y;
+   s.ox=px-x;s.oy=py-y;
    st.style.left=s.ox-s.left+'px';st.style.top=s.oy-s.top+'px';
   }
   const live=d>=Math.max(4,R*.10);
@@ -357,11 +358,11 @@ function u4Bind(){
   e.preventDefault();
   if(U4.expanded){u4Expand(false);return}
   if(s.id!==null)return;
-  const r=pad.getBoundingClientRect(),x=e.clientX,y=e.clientY;
+  const r=u4StickBox(pad),x=e.clientX/U4V.displayScale,y=e.clientY/U4V.displayScale;
   const onRing=u4OnStickHome(x,y,r);
   if(!onRing&&!u4InStickZone(x,y,r)){
    if(tap||u4Contacts.size||e.isPrimary===false)return;
-   tap={id:e.pointerId,x,y,at:Date.now()};
+   tap={id:e.pointerId,x:e.clientX,y:e.clientY,at:Date.now()};
    u4Capture(pad,e,finishTap,move);
    return;
   }
@@ -388,6 +389,11 @@ function u4Bind(){
 }
 // in-game confirm (browser confirm() is blocked in sandboxed previews)
 function u4AskRetreat(){if(!['play','pause'].includes(mode))return;ldModal('RÚT LUI?',ldContract?'HỢP ĐỒNG HẠNG '+ldContract.rank:'QUẬN 444','<p>Rời hợp đồng chưa hoàn thành và về menu. Không nhận thưởng của hợp đồng này; tiến trình đã lưu vẫn giữ nguyên.</p>',[['TIẾP TỤC CHIẾN ĐẤU',play],['RÚT VỀ MENU',menu]],'pause')}
+// Stick CSS uses unscaled local pixels. Taps and projection stay in client coordinates.
+function u4StickBox(el){
+ const r=el.getBoundingClientRect(),k=U4V.displayScale;
+ return k===1?r:{left:r.left/k,top:r.top/k,width:r.width/k,height:r.height/k};
+}
 function u4StickR(){let m=typeof innerWidth==='number'?Math.min(innerWidth,innerHeight):400;return Math.round(Math.max(36,Math.min(54,m*.118)))}
 function u4InStickZone(x,y,r){if(u4Portrait())return x<r.left+r.width*.56&&y>r.top+r.height*.5;return x<r.left+r.width*.45&&y>r.top+r.height*.28}
 // joystick nghỉ: vòng mờ ở góc trái-dưới để biết chỗ đặt ngón cái; chạm vào vùng trái thì nó nhảy tới ngón tay
@@ -398,12 +404,12 @@ function u4HomePoint(r){
 function u4OnStickHome(x,y,r){
  const p=u4HomePoint(r);return Math.hypot(x-r.left-p.x,y-r.top-p.y)<u4StickR()*1.25
 }
-function u4StickHome(){if(!U4.touch)return;try{let st=u4$('u4stick'),L=u4$('u4');if(!st||!L||!L.getBoundingClientRect)return;let R=u4StickR(),r=L.getBoundingClientRect(),home=u4HomePoint(r);
+function u4StickHome(){if(!U4.touch)return;try{let st=u4$('u4stick'),L=u4$('u4');if(!st||!L||!L.getBoundingClientRect)return;let R=u4StickR(),r=u4StickBox(L),home=u4HomePoint(r);
  st.style.setProperty('--r',R+'px');if(U4.stick.id!==null||!r.height)return;st.style.left=home.x+'px';st.style.top=home.y+'px';st.classList.add('idle')}catch(e){}}
 function u4Expand(v){U4.expanded=v;U4.expandAt=Date.now();u4$('u4quest').classList.toggle('open',v);u4$('u4quest').querySelector?.('.u4pill')?.setAttribute?.('aria-expanded',String(v));if(v){u4RenderQuest(true);if(typeof drawMinimap==='function')drawMinimap()}}
 
 // tap on the world: walk there; tap an object: walk + interact
-function u4Tap(sx,sy){let best=null,bd=40;const cand=(o,kind,z=18)=>{if(!o)return;let p=u4W2S(o.x,o.y,z),d=Math.hypot(p[0]-sx,p[1]-sy);if(d<bd){bd=d;best={o,kind}}};
+function u4Tap(sx,sy){let best=null,bd=40*U4V.displayScale;const cand=(o,kind,z=18)=>{if(!o)return;let p=u4W2S(o.x,o.y,z),d=Math.hypot(p[0]-sx,p[1]-sy);if(d<bd){bd=d;best={o,kind}}};
  if(globalThis.Q61?.canTalk()){
   for(let l of ldLocations)cand(l,'talk',10);
   for(const b of buildings){
@@ -417,7 +423,7 @@ function u4Tap(sx,sy){let best=null,bd=40;const cand=(o,kind,z=18)=>{if(!o)retur
  let target=best?best.o:u4S2W(sx,sy);if(!target)return;
  let cb=null;if(best&&best.kind==='talk')cb=()=>{if(dist(player,target)<80)globalThis.Q444LivingWorld.interactAt(target)};else if(best&&best.kind==='scan')cb=()=>scan();
  if(u4Go(target,cb))u4Ping(sx,sy)}
-function u4Ping(x,y){let r=u4$('u4').getBoundingClientRect(),p=u4h('div',{class:'u4ping'});p.style.left=x-r.left+'px';p.style.top=y-r.top+'px';u4$('u4').appendChild(p);setTimeout(()=>p.remove(),600)}
+function u4Ping(x,y){let r=u4$('u4').getBoundingClientRect(),p=u4h('div',{class:'u4ping'});p.style.left=(x-r.left)/U4V.displayScale+'px';p.style.top=(y-r.top)/U4V.displayScale+'px';u4$('u4').appendChild(p);setTimeout(()=>p.remove(),600)}
 
 // ---------- per-frame movement wrapper ----------
 const U4_MOVEKEYS=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
@@ -536,9 +542,9 @@ draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let
  for(let w of pts){let d=dist(prev,w);for(let s=30-acc;s<d&&left>0;s+=46){let x=prev.x+(w.x-prev.x)*s/d,y=prev.y+(w.y-prev.y)*s/d,q=pr(x,y,2),a=.75-(6-left)*.1+Math.sin(t*6-left)*.15;ctx.globalAlpha=Math.max(.15,a);ctx.fillStyle='#b6f27a';ctx.beginPath();ctx.ellipse(q[0],q[1],4,2.2,0,0,7);ctx.fill();left--}acc=(acc+d)%46;prev=w;if(left<=0)break}
  let q=pr(n.t.x,n.t.y),r=12+Math.sin(t*5)*3;ctx.globalAlpha=.85;ctx.strokeStyle='#b6f27a';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q[0],q[1],r+8,(r+8)*.5,0,0,7);ctx.stroke();for(let j=0;j<6;j++){ctx.globalAlpha=.07*(6-j);ctx.fillStyle='#b6f27a';ctx.fillRect(q[0]-3,q[1]-15*(j+1),6,15)}ctx.restore();
  // edge arrow (DOM) when the target is off-screen
- let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=U4V.edge||(U4V.edge=L.getBoundingClientRect()),m=34,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
- e.classList.toggle('on',!inside);if(!inside){let c=u4W2S(player.x,player.y),ang=Math.atan2(s[1]-c[1],s[0]-c[0]),x=Math.max(R.left+m,Math.min(R.right-m,s[0])),y=Math.max(R.top+m+40,Math.min(R.bottom-m,s[1]));if(U4V.port){y=clamp(y,R.top+U4V.top+166,R.bottom-U4V.bottom-251)}
-  e.style.left=x-R.left+'px';e.style.top=y-R.top+'px';e.style.transform='translate(-50%,-50%) rotate('+ang+'rad)'}};
+ let e=u4$('u4edge'),L=u4$('u4');if(!e||!L)return;let s=u4W2S(n.t.x,n.t.y),R=U4V.edge||(U4V.edge=L.getBoundingClientRect()),k=U4V.displayScale,m=34*k,inside=s[0]>R.left+m&&s[0]<R.right-m&&s[1]>R.top+m&&s[1]<R.bottom-m;
+ e.classList.toggle('on',!inside);if(!inside){let c=u4W2S(player.x,player.y),ang=Math.atan2(s[1]-c[1],s[0]-c[0]),x=Math.max(R.left+m,Math.min(R.right-m,s[0])),y=Math.max(R.top+m+40*k,Math.min(R.bottom-m,s[1]));if(U4V.port){y=clamp(y,R.top+(U4V.top+166)*k,R.bottom-(U4V.bottom+251)*k)}
+  e.style.left=(x-R.left)/k+'px';e.style.top=(y-R.top)/k+'px';e.style.transform='translate(-50%,-50%) rotate('+ang+'rad)'}};
 
 const u4_oldHUD=updateHUD;updateHUD=function(){u4_oldHUD();try{u4RenderHUD()}catch(e){}};
 const u4_oldUi=ui;ui=function(v){u4_oldUi(v);U4V.box=U4V.edge=null;let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}else{try{u4StickHome()}catch(e){}}};
@@ -550,8 +556,11 @@ document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||''
 function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse||(typeof innerWidth==="number"&&(innerWidth<=700||(innerWidth<=880&&innerHeight<=440)));b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}
 // v3 · TOÀN MÀN HÌNH: trên máy cảm ứng, khung vẽ đổi kích thước logic theo đúng tỉ lệ màn máy (dọc hay ngang đều phủ kín),
 // không cắt hình, không viền đen. 7.3 · Ngắm rộng theo cùng tỉ lệ để thấy đòn từ xa. Điều khiển nằm đè lên map (ui444.css, phần v3).
-function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120,h=630,ay=.55,port=false,k=1;
- if(U4.touch&&typeof innerWidth==='number'){let vp=u4$('viewport'),r=vp&&vp.getBoundingClientRect?vp.getBoundingClientRect():null,sw=Math.max(1,(r&&r.width)||innerWidth),sh=Math.max(1,(r&&r.height)||innerHeight);
+function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120,h=630,ay=.55,port=false,k=1,sw;
+ if(U4.touch&&typeof innerWidth==='number'){
+  // Camera dimensions are layout pixels, independent of any visual viewport correction.
+  const vp=u4$('viewport'),sh=vp?.clientHeight||innerHeight||1;
+  sw=vp?.clientWidth||innerWidth||1;
   k=Math.max(.86,Math.min(1.25,Math.min(sw,sh)/400));
   if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.44}
   else{h=Math.round(Math.max(400,Math.min(560,sh/.88)));w=Math.round(h*sw/sh);if(w<880){w=880;h=Math.round(w*sh/sw)}
@@ -564,7 +573,7 @@ function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120
  // Read safe-area insets on resize, never on each animation frame.
  const style=typeof getComputedStyle==='function'&&document.body?getComputedStyle(document.body):null;
  for(const edge of ['top','bottom','left','right'])U4V[edge]=parseFloat(style?.getPropertyValue?.('--hh-safe-'+edge))||0;
- U4V.px=U4.touch&&typeof innerWidth==='number'?(u4$('viewport')?.getBoundingClientRect?.().width||innerWidth)/w:1;
+ U4V.px=sw?sw/w:1;
  if(document.body&&document.body.style&&document.body.style.setProperty)document.body.style.setProperty('--u4k',k.toFixed(3));
  // Desktop uses a fixed camera. Paint the 16:9 content at display density
  // without scaling input coordinates or allocating the letterbox gutters.

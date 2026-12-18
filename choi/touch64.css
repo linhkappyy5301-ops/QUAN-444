@@ -1,24 +1,26 @@
 /* Two thumbs may move independently. Keep ordinary menu zoom and list scrolling. */
-html:not(.q64-zoomed) body:has(#u4:not(.hidden)),
-html:not(.q64-zoomed) body:has(#streetHub),
-html:not(.q64-zoomed) #app:has(#u4:not(.hidden)),
-html:not(.q64-zoomed) #u4,
-html:not(.q64-zoomed) #streetHub{touch-action:pan-x pan-y!important}
-html:not(.q64-zoomed) #app #game,
-html:not(.q64-zoomed) #app #u4pad,
-html:not(.q64-zoomed) #app #u4cluster,
-html:not(.q64-zoomed) #app #u4top,
-html:not(.q64-zoomed) #app #u4quest .u4pill,
-html:not(.q64-zoomed) #app #q4skill0,
-html:not(.q64-zoomed) #app #q4skill1,
-html:not(.q64-zoomed) #streetHub canvas{touch-action:none!important}
-html:not(.q64-zoomed) #app #u4more,
-html:not(.q64-zoomed) #streetHub #shDrawer{touch-action:pan-y!important}
-/* If already enlarged (browser restore / menu), a pinch must work everywhere,
-   including over the pad, until the visual viewport is back at 1x. */
-html.q64-zoomed,html.q64-zoomed body,
-html.q64-zoomed body #app,html.q64-zoomed body #app#app#app *,
-html.q64-zoomed body #streetHub,html.q64-zoomed #streetHub#streetHub *{touch-action:auto!important}
-#restore64{position:fixed;top:0;left:0;z-index:2147483646;pointer-events:none;
- transform-origin:0 0;white-space:nowrap;padding:7px 12px;color:#fdf2d6;
- border:1px solid #b99552;background:#121713ed;font:600 13px system-ui,sans-serif;border-radius:5px}
+html.q64-play,html.q64-play body,html.q64-play #app,html.q64-play #viewport {
+ overscroll-behavior:none;overflow:clip!important;touch-action:pan-x pan-y!important;
+}
+html.q64-play body.u4touch #app{height:var(--q64-height,100dvh)!important}
+html.q64-refit body{
+ transform-origin:0 0;
+ transform:translate3d(var(--q64-x),var(--q64-y),0) scale(var(--q64-fit));
+}
+html.q64-play #app #game,
+html.q64-play #app #u4pad,
+html.q64-play #app #u4cluster,
+html.q64-play #app #u4top,
+html.q64-play #app #u4quest .u4pill,
+html.q64-play #app #q4skill0,
+html.q64-play #app #q4skill1,
+html.q64-play #streetHub canvas{touch-action:none!important}
+html.q64-play #app #u4more,
+html.q64-play #streetHub #shDrawer{touch-action:pan-y!important}
+@media (pointer:coarse){
+ button,[role=button]{touch-action:manipulation}
+}
+/* Avoid Safari's focus zoom without taking pinch-to-zoom away from forms. */
+@media (any-pointer:coarse){
+ .tk77 .tk77form input,.tk77 textarea#tk77text{font-size:max(16px,1.05em)}
+}

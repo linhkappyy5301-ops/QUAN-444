@@ -71,13 +71,12 @@
   let el;
   if(who){
    const count=s.bonds[e.kind+e.index];
-   const foot=e.signed?'Giữ hẹn · +1 manh mối':e.missed?'Lỡ hẹn với '+e.missed:
-    'Lần gặp thứ '+count+(e.choice==='bond'||count===2?' · +1 tiếng tăm':'');
-   el=card(stage,'bond790',e.signed?'gold790':'',who.face,'Thân tình +1',who.name,foot,ms);
+   const clue=e.choice==='clue';
+   const foot='Lần gặp thứ '+count+(clue?' · +1 manh mối':e.choice==='bond'||count===2?' · +1 tiếng tăm':'');
+   el=card(stage,'bond790',clue?'gold790':'',who.face,'Thân tình +1',who.name,foot,ms);
   }else if(e.kind==='mix'){
    const m=s.mix;
-   el=card(stage,'bond790','gold790','assets/npc-tin.webp','Đã thu  /  Đài 444',d.tracks[m.track].title,
-    m.witness?'Có lời chứng · '+m.witness:'Chờ phát sóng Chủ nhật',ms);
+   el=card(stage,'bond790','gold790','assets/npc-tin.webp','Đã lưu bản thu',d.tracks[m.track].title,e.reward,ms);
   }
   if(el)setTimeout(()=>el.remove(),ms);
  }

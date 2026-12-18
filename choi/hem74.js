@@ -14,7 +14,7 @@
  function date(){
   const s=globalThis.Q72Life?.read?.();
   if(!s)return;
-  label.textContent=s.slot===14?'Radio 444':!s.slot&&s.week===1?initial:
+  label.textContent=s.slot===14?'Tổng kết tuần':!s.slot&&s.week===1?initial:
    (s.slot%2?'Tối ':'Sáng ')+days[s.slot>>1];
  }
  date();

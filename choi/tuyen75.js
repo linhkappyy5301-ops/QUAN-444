@@ -53,7 +53,7 @@
  const conditions=[
   'Người đầu tiên của Xuân Về.',
   'Sau khi có Linh, thắng 2 kèo mà trong kèo có quét một dị thể sống.',
-  'Buổi tối, vào Gặp đội và rủ Phương Linh đi chơi.',
+  'Buổi tối, chọn Hẹn Linh trên đảo rồi chọn nơi đi chơi.',
   'Đủ Xuân Về, thắng 3 kèo liền không trúng đòn.',
   'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
   'Đủ Xuân Về, thắng kèo có tiến hóa với 3 đội trưởng khác nhau.'
