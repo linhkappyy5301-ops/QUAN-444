@@ -19,7 +19,7 @@
     calendar.week===1?'Cô Tư vẫn bán cơm, nhưng giấy tờ ghi cô đã chết. Cần <b>2 manh mối</b> để giữ quán, <b>4 manh mối</b> để cứu cả hẻm.':
     'Mở <b>Mục tiêu</b> để biết cần làm gì. Gom <b>4 manh mối</b> trước tối Chủ nhật. Chạm từng mục để đến đúng nơi.','Mục tiêu'],
    ['.shift72','Lịch đảo','Hôm nay còn '+left+' lượt','Mỗi ngày có <b>sáng và tối</b>. Chốt việc, thu âm hoặc vào trận tốn 1 lượt. Xem trước không mất lượt.'],
-   ['.mission72','Nhận kèo','Chọn việc có ích cho bạn','<b>Giao cơm</b> kiếm 24 xu. <b>Phát tờ rơi</b> tăng tiếng tăm. <b>Chụp quái</b> mở nhạc. <b>Đào đá</b> lấy tinh thể và manh mối.','Nhận kèo'],
+   ['.mission72','Nhận kèo','Chọn việc có ích cho bạn','<b>Giao cơm</b> kiếm 24 xu. <b>Phát tờ rơi</b> tăng tiếng tăm. <b>Chụp quái</b> mở nhạc. <b>Đào đá</b> có 3 nhát. Trúng mới được thưởng.','Nhận kèo'],
    ['.job72','Phụ việc',first?'Tìm sổ nợ cho cô Tư':'Giúp người, nhận tiền công',first?'Tới quán, bạn có thể <b>coi quầy</b> hoặc <b>tìm sổ</b>. Mỗi cách dẫn tới một nhân chứng khác nhau vào buổi tối.':'Mỗi lựa chọn có tiền công hoặc quà riêng. Xem trước phần thưởng và người hẹn tối nay.','Xem việc'],
    ['.local72','Người trong hẻm','Gặp ai vào buổi tối?',
     first?'Sáng nay ở đây có Tín. Nếu bạn giao cơm, tối <b>dì Hạnh</b> sẽ tới. Gặp dì làm chứng để có 1 manh mối.':
@@ -31,7 +31,7 @@
    ['.mission72','Săn dị thể','Chọn trận vừa sức','Chạm <b>Săn dị thể</b>, chọn hạng F. Qua ải đầu có <b>Việc phụ</b> miễn lượt. Chọn 1 trong 2 hướng để nâng cấp và đi tiếp.','Xem kèo'],
    ['.dock72 [data-life=book]','Sổ tay','Xem những gì đã giữ lại','<b>Nhật ký</b> lưu việc và lời hẹn. <b>Đồ lụm</b> lưu quà. <b>Thân tình</b> ghi người đã gặp. Quét lọ xanh sau khi hạ quái để thêm <b>Tiêu bản</b>.','Sổ tay'],
    ['.dock72 [data-life=radio]','Radio 444','Nghe kết truyện','Trong tuần, đài cho biết còn thiếu bao nhiêu manh mối. Hết <b>14 lượt</b>, Tín phát kết truyện. Có thể nghe lại các tuần cũ.','Mở đài'],
-   ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm một mục để <b>ghim</b> việc cần làm lên đảo. Làm <b>3 việc</b> cho dân mở bộ Tôn Đản. Chọn <b>Bỏ ghim</b> để xem gợi ý cũ.','Mục tiêu'],
+   ['.goals72','Mục tiêu','Muốn mở gì tiếp?','Chạm một mục để <b>ghim</b> việc cần làm lên đảo. Xong <b>3 việc phụ</b> để mở Hip Hop. Chọn <b>Bỏ ghim</b> để xem gợi ý cũ.','Mục tiêu'],
    ['.exitIsland72','Về menu','Muốn đổi gió?','<b>×</b> về menu. <b>Đánh nhanh</b> không mất lượt. <b>Vào phố</b> để gặp dân, <b>Hẻm lạ</b> để kiếm trợ lực. <b>Trụ sở</b> để nâng cấp.'],
    ['.help788','Tiện ích','Xem lại bất cứ lúc nào','<b>La bàn</b> mở lại hướng dẫn. Nút bốn góc mở toàn màn hình. Về menu, chọn <b>Cách chơi</b> để xem nút đánh, <b>Cài đặt</b> để chỉnh âm.'],
    ['.transmission72','Đến lượt bạn',lesson?'Nhận kèo đầu tiên':first?'Giao cơm cho cô Tư':'Việc nên làm tiếp',
@@ -204,7 +204,7 @@
   if(room)explain(room,room.querySelector('.comm57 strong'),room.querySelector('.comm57 p'),'hq',[
    ['Phòng đội','Chọn người rồi bấm Luyện. Cấp đầu cần 4 tinh thể, tăng 5% sát thương.'],
    ['Xưởng Sắt','Dùng xu và tinh thể để tăng máu và sức đánh. Kho đồ cất trang bị.'],
-   ['Trang phục','Đổi diện mạo tại Trang phục. Xem người quen ở Quan hệ.'],
+   ['Trang phục','Xem thử ở Trang phục. Mỗi bộ có một thử thách theo độ hiếm.'],
    ['Bàn bài','Đấu 5 lượt bằng lá đã có. Thắng một ván nhận 20 xu.'],
    ['Sổ lệnh','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
   ]);

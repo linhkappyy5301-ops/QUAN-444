@@ -114,12 +114,12 @@ const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Sáng','<b>Nhận kèo → Săn dị thể</b>. Chọn hạng F rồi bấm <b>Vào trận</b>. Thắng được 1 manh mối.'],
  ['Tối','Chạm lời hẹn <b>Thu âm</b> với Tín. Giữ âm hiện trường chọn sẵn rồi bấm <b>Thu</b> để thêm 1 manh mối.'],
- ['Từ mai','Ghim việc ở <b>Mục tiêu</b>. Đào đá lấy tinh thể. Có bản thu và 2 tiếng tăm thì <b>Diễn live</b> để tăng 10% sức đánh cho kèo sau.']
+ ['Từ mai','Ghim việc ở <b>Mục tiêu</b>. Đào trúng mới có tinh thể. Có bản thu và 2 tiếng tăm thì <b>Diễn live</b> để tăng 10% sức đánh cho kèo sau.']
 ];
 const TIPS=[
  ['Một ngày không đánh nhau','Sáng giao cơm lấy 24 xu. Tối gặp người đã hẹn để có 1 manh mối. Nếu giao cơm sáng thứ Hai đầu tiên, tối gặp dì Hạnh.'],
- ['Nhận kèo','Chụp ảnh, đào đá, giao cơm hoặc phát tờ rơi đủ 3 lần để mở bộ Tôn Đản. Chạm Mục tiêu trên đảo để xem tiến độ và mặc thử.'],
- ['Đào đá cùng Linh','Ba mảnh đổi được 1 tinh thể. Nâng cấp đầu ở Xưởng Sắt tốn 2 tinh thể và 50 xu. Luyện chiêu đầu tốn 4 tinh thể.'],
+ ['Nhận kèo','Xong 3 việc phụ để mở Hip Hop. Xem điều kiện của từng bộ trong Nhiệm vụ → Phần thưởng.'],
+ ['Đào đá cùng Linh','Có 1 viên trong 12 ô. Nghe gợi ý của Linh rồi chọn tối đa 3 ô. Trúng lấy 1 tinh thể và 1 manh mối. Trượt cả 3 là trắng tay.'],
  ['Chọn hạng vừa sức','Đánh nhanh ở menu để tập mà giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' để đánh dấu quái trong 5 giây. Quái khựng lại và nhận thêm 25% sát thương.'],
  ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],

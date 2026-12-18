@@ -17,7 +17,7 @@
  const focus=b=>b?.focus({preventScroll:true});
  const still=()=>G.Q4J?.state?.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const tasks={photo,mine,rice,leaf};
- function mount(dlg,{list,icon,esc,done,first,field:inRun,back:goBack}){
+ function mount(dlg,{list,icon,esc,done,first,shaft,field:inRun,back:goBack}){
   const back=icon('back');
   function start(i){
    const t=list[i],limit=t.id==='rice'?2:3;
@@ -53,8 +53,8 @@
     }
     return n;
    };
-   tasks[t.id]({field,controls,icon,say,point,open,receipt:t.receipt});
-   focus(controls.querySelector('button')||field.querySelector('button:enabled'));
+   tasks[t.id]({field,controls,icon,say,point,open,shaft,inRun,t,receipt:t.receipt});
+   if(t.id!=='mine')focus(controls.querySelector('button')||field.querySelector('button:enabled'));
   }
   if(Number.isInteger(first)&&list[first])start(first);else goBack();
  }
@@ -99,41 +99,83 @@
   target();
  }
 
- // Biểu tượng Thu tinh thể của bảng hợp đồng (hopdong444.js).
+ // A clue describes an area, never the exact stone. The same vein remains
+ // under the same tiles for all three strikes, including a resumed shift.
+ const whispers=[
+  'Tui nghe đất rung phía bên trái.',
+  'Bên phải có tiếng gì như thủy tinh…',
+  'Mạch đá men theo một trong hai cột sát mép.',
+  'Ánh xanh le lói ở hai cột giữa.',
+  'Đất hàng trên cùng khô rang. Chắc ở dưới đó.',
+  'Hàng giữa toàn bùn. Ngó trên với dưới coi!',
+  'Nước ngập hàng cuối. Thử hai hàng trên đi.'
+ ];
  const gem='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 5 9l3 9 4 4 4-4 3-9zM5 9h14M12 2 9 9l3 13 3-13z"/></svg>';
- function mine({field,icon,say,point,open}){
-  const veins=Array.from({length:3},()=>Math.floor(Math.random()*4));
-  field.innerHTML='<div class="earth79">'+veins.map((_,row)=>'<div>'+
-   [0,1,2,3].map(c=>action(4*row+c,'','aria-label="Đào hàng '+(row+1)+', ô '+(c+1)+'"')).join('')+'</div>').join('')+'</div>';
-  const earth=field.firstElementChild;
-  say('Chạm ô đá để đào. Chạm lần nữa để nhặt mảnh đá.');
+ const crack='<svg aria-hidden="true" viewBox="0 0 46 36"><path d="m3 7 10 4 6-1 5 5 4-4 6 1 7-6-3 8-9 5 6 11-10-6-3 2-3-5-8 5 4-9z"/><path d="m13 11 2 6m-3-2-6 1m17 9-3 7m15-13 6 2"/></svg>';
+ function mine({field,controls,say,open,shaft,inRun,t}){
+  const root=field.parentElement,back=root.querySelector('[data-work=back]'),prize=root.querySelector('.prize79');
+  const meter=root.querySelector('.ve79 strong'),title=root.querySelector('h2');
+  title.tabIndex=-1;focus(title);
+  root.addEventListener('keydown',e=>{if(e.repeat&&(e.key===' '||e.key==='Enter'))e.preventDefault()});
+  const label=i=>'Hàng '+(1+(i>>2))+', ô '+(i%4+1);
+  field.innerHTML='<div class="earth79">'+[0,1,2].map(r=>'<div>'+
+   [0,1,2,3].map(c=>action(4*r+c,'<i aria-hidden="true"></i>','aria-label="Đào '+label(4*r+c)+'"')).join('')+'</div>').join('')+'</div>';
+  const earth=field.firstElementChild,tiles=[...earth.querySelectorAll('button')];
+  const hint=whispers[shaft.hint];
+  const missed=i=>{
+   const b=tiles[i];b.disabled=true;b.className='miss85';b.innerHTML=crack;b.setAttribute('aria-label',label(i)+' trống');
+  };
+  const display=(n,result)=>{
+   meter.textContent=result==='hit'?'Trúng rồi!':result==='dry'?'Hết nhát':'Còn '+(3-n)+' nhát';
+   if(n){
+    back.onclick=shaft.pause;
+    back.querySelector('span').textContent='Tạm dừng';back.setAttribute('aria-label','Tạm dừng đào');
+   }
+   say((n?'Hụt rồi! ':'')+hint);
+   prize.firstElementChild.textContent='Trúng · '+t.reward;
+   prize.lastElementChild.textContent=inRun?'Đào là dùng lượt phụ giữa ải':(n?'Đã giữ 1 lượt':'Bắt đầu đào tốn 1 lượt')+' · '+t.timing;
+  };
+  shaft.dug.forEach(missed);
+  let count=shaft.dug.length;
+  display(count);
+  earth.onkeydown=e=>{
+   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key],at=tiles.indexOf(e.target);
+   if(!delta||at<0)return;
+   e.preventDefault();
+   for(let j=at+delta;tiles[j]&&(Math.abs(delta)===4||j>>2===at>>2);j+=delta){
+    if(!tiles[j].disabled){focus(tiles[j]);break}
+   }
+  };
   earth.onclick=e=>{
-   const b=e.target.closest('[data-work]');
+   const b=e.target.closest('button');
    if(!b||b.disabled||!open())return;
-   const pos=+b.dataset.work,r=pos>>2,c=pos%4;
-   if(c!==veins[r]){
-    const left=veins[r]<c,move=left?'trái':'phải';
-    b.disabled=true;b.className=left?'left79':'right79';b.innerHTML=icon('next');
-    b.setAttribute('aria-label','Đào sang '+move);
-    say('Hàng '+(r+1)+' · Đào sang '+move+'.');
-    sound('land',2,{material:'metal'});
-    const next=[...b.parentNode.querySelectorAll('button:enabled')].filter(el=>left?+el.dataset.work<pos:+el.dataset.work>pos);
-    focus(left?next.at(-1):next[0]);
-   }else if(!b.classList.contains('gem79')){
-    b.innerHTML=gem+'<b>Nhặt</b>';b.className='gem79';b.setAttribute('aria-label','Nhặt mảnh tinh thể');
-    say('Lộ mảnh đá rồi. Nhặt lên nào!');
-    sound('attack',2);focus(b);
-   }else{
-    b.parentNode.className='dug79';
-    for(const tile of b.parentNode.children)tile.disabled=true;
-    b.innerHTML=gem;b.setAttribute('aria-label','Đã nhặt');
-    sound('pickup',2,{kind:'iron',count:1});
-    const n=point('Đủ ba mảnh, ghép được một viên!');
-    if(n<3){
-     say('Nhặt được một mảnh. Còn '+(3-n)+' hàng nữa.');
-     focus(earth.querySelector('button:enabled'));
+   const pos=+b.dataset.work,result=shaft.strike(pos);
+   if(!result||!open())return;
+   display(++count,result);
+   const hit=result==='hit';
+   if(!hit){
+    missed(pos);sound('land',2,{material:'metal'});
+    if(result==='miss'){
+     focus(e.detail?title:tiles.slice(pos+1).concat(tiles).find(t=>!t.disabled));
+     return;
     }
    }
+   // All tiles become inert before showing the result, including the
+   // unclaimed gem revealed only after three misses.
+   field.inert=true;root.classList.add('done79',hit?'found85':'dry85');
+   back.hidden=true;
+   for(const tile of tiles)tile.disabled=true;
+   const stone=shaft.reveal(),target=tiles[stone];
+   target.className='gem79';target.innerHTML=gem;
+   target.setAttribute('aria-label',label(stone)+(hit?' · Đã nhặt':' · Đá bỏ lỡ'));
+   say(hit?'Nhát thứ '+count+' · Linh lượm được tinh thể!':'Hụt cả 3 nhát. Đá nằm ở '+label(stone).toLowerCase()+'.');
+   prize.firstElementChild.textContent=hit?t.reward:'Về tay không';
+   prize.lastElementChild.textContent=inRun?'Đã dùng lượt phụ giữa ải':'Đã dùng 1 lượt trên đảo';
+   controls.innerHTML=action('finish',inRun?'Về ngã rẽ':hit?'Xem kết quả':'Về đảo','class="l72primary"');
+   const next=controls.firstElementChild;
+   next.onclick=()=>{if(!next.disabled&&root.isConnected){next.disabled=true;shaft.finish(hit)}};
+   if(hit)sound('pickup',2,{kind:'iron',count:1});
+   focus(next);
   };
  }
 

@@ -20,11 +20,11 @@
   const close=q('[data-show=back]'),tap=q('[data-show=tap]'),msg=q('[role=status]'),cue=q('.cue794'),phase=q('h3');
   q('.stage794 strong').textContent=title;
   // The idle cel comes from the same outfit as the party leader.
-  const worn=G.Q444Skins?.current,skin=worn==='ton-dan'?'hip-hop':worn,cel=G.Q444_SKIN_DATA?.[skin]?.human?.[0];
-  if(worn==='ben-cang'){
+  const skin=G.Q444Skins?.current,cel=G.Q444_SKIN_DATA?.[skin]?.human?.[0];
+  if(skin==='ben-cang'){
    const look=document.createElement('canvas');
    look.width=134;look.height=265;
-   G.Q444Skins.rewardPreview(look,worn);
+   G.Q444Skins.rewardPreview(look,skin);
    q('.cast794 span').replaceChildren(look);
   }else if(cel){
    const [x,y,w,h]=cel,img=new Image(),box=q('.cast794 span');

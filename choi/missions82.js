@@ -7,7 +7,7 @@
  const ids=Object.keys(P.hunts),count=()=>ids.filter(P.got).length;
  const cast=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const full=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
- const looks=['ben-cang','trang-non'];
+ const weeklyOutfit='ben-cang';
  const cuts=['ban71/z2a','ghost/thuthiem','xuan-ve','ban71/z0a','film69/b3'];
  const glyph={
   kill:'M4 3l5 2 9 10-3 3L5 8zM14 19l5-5m-2 3 4 4M20 3l-4 2-3 3M4 21l6-6m-5-1 5 5',
@@ -34,7 +34,7 @@
  const action=(id,title,disabled=false)=>btn(id,title+(disabled?'':icon('next')),'go82',disabled);
  const hint={win:'Ra cổng cuối để nhận thưởng.',gem:'Nhặt tinh thể sáng dọc đường.',kill:'Tính quái hạ được trong hợp đồng.',scan:'Quét vật chứng hoặc lọ xanh.'};
  const next=()=>[2,1,3,4,5].find(i=>!hero(i));
- let pane='day',lead=0,specimen='hoa',prize=0,returnTo=null;
+ let pane='day',lead=0,specimen='hoa',prize='',owner=0,returnTo=null;
  book.id='missions82';book.setAttribute('aria-labelledby','title82');
  book.innerHTML='<header><h2 id="title82">Nhiệm vụ</h2><span id="purse82"></span>'+btn('close',icon('close'),'close82',false,'aria-label="Đóng"')+'</header>'+
   '<nav aria-label="Sổ nhiệm vụ">'+Object.entries(tabs).map(([k,t])=>btn(k,t,'',false,'data-pane="'+k+'"')).join('')+'</nav>'+
@@ -47,7 +47,8 @@
  const page=html=>'<section class="sheet82">'+html+'</section>';
  function quests(w){
   const list=w?P.weekRows():P.rows(),done=list.filter(o=>o.done).length;
-  const cover=w?banner('Trang phục tuần','Đêm Bến Cảng',preview(looks[0]),P.skin(looks[0])?'Đã có trong tủ đồ của Duy.':'Xong cả 3 việc tuần để mở vĩnh viễn.',action('look0','Xem trang phục')):
+  const port=w&&P.outfit(weeklyOutfit);
+  const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit),port.owned?'Đã có trong tủ đồ của Duy.':port.goal,action('look0','Xem trang phục')):
    !hero(2)?banner('Mở nhân vật','Hẹn Phương Linh',actor(0,'duy82')+actor(2,'linh82'),G.Q82Date.status(),action('date','Hẹn đi chơi'),'meet82'):
    banner('Đội Xuân Về',cast[lead],actor(lead),P.hasSecond(lead)?'Cả hai ô chiêu đã mở.':P.buyable(lead)?'Đã đủ điều kiện mở chiêu thứ hai.':'Làm nhiệm vụ để mở chiêu thứ hai.',action('skills','Xếp chiêu'));
   return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'Đổi lúc 0h thứ Hai':'Đổi lúc 0h mỗi ngày')+
@@ -57,18 +58,34 @@
     '<div class="chest82 '+(done===3?'done82':'')+'">'+icon('gift')+'<div><b>'+(done===3?'Đã nhận thưởng':(w?'Thưởng tuần':'Thưởng ngày')+' · '+done+'/3')+'</b><p>+120 xu'+(w?'':' · 1 tinh thể')+'</p></div>'+
     action('play','Nhận kèo')+'</div>');
  }
+ const captains=[0,1,2,5];
+ const tally=list=>list.filter(row=>row.owned).length+'/'+list.length;
  function prizes(){
-  const h=next(),i=h??2,complete=h==null;
-  const opts=[['Đồng đội',complete?'Đủ 6 thành viên':cast[i],complete?'6/6':G.Q75.progress(i),face(i)],
-   ['Trang phục · Lê Duy','Đêm Bến Cảng',P.skin(looks[0])?'Đã mở':P.weekRows().filter(r=>r.done).length+'/3 việc tuần',preview(looks[0])],
-   ['Trang phục · Phương Linh','Trăng Non',P.skin(looks[1])?'Đã mở':count()+'/2 tiêu bản hiếm',preview(looks[1])]];
-  const outfit=looks[prize-1],earned=outfit&&P.skin(outfit);
-  return banner(opts[prize][0],opts[prize][1],prize?preview(outfit):actor(i),
-   prize?(earned?(prize===2&&!hero(2)?'Đã nhận. Hẹn Linh để cô ấy vào đội.':'Đã nhận vĩnh viễn.'):prize===1?'Hoàn thành cả 3 nhiệm vụ trong cùng tuần.':'Sưu tầm 2 loài tiêu bản đặc biệt khác nhau.'):
-   complete?'Cả đội đã sẵn sàng.':G.Q75.condition(i),prize?action('look'+(prize-1),earned?'Mở tủ đồ':'Xem thử'):h===2?action('date','Hẹn đi chơi'):action('team','Xem đội'))+
-   page(label('Mở khóa','Giữ vĩnh viễn')+'<div class="list82">'+opts.map(([tag,title,detail,pic],n)=>
-    btn('prize'+n,'<i>'+pic+'</i><div><small>'+tag+'</small><strong>'+title+'</strong></div><span>'+detail+'</span>','gift82',false,'aria-pressed="'+(n===prize)+'"')).join('')+'</div>'+
-    '<div class="chest82">'+icon('skill')+'<div><b>Chiêu thứ hai</b><p>'+P.used+'/6 người đã mở</p></div>'+action('skills','Xếp chiêu')+'</div>');
+  // The wardrobe and this page read the same requirements. Only the selection
+  // lives in this dialog, never a second copy of a player's rewards.
+  const all=P.outfits(),of=i=>all.filter(o=>o.hero===i),list=of(owner);
+  const team=prize==='team',h=next(),i=h??2;
+  const shown=list.find(o=>o.id===prize)||list.find(o=>!o.owned)||list[0];
+  if(!team)prize=shown.id;
+  const {rarity,name,goal,have,need,owned,unit,tone}=shown;
+  const progress=owned?(hero(owner)?'Đã mở vĩnh viễn':'Đã nhận · Cần mở '+cast[owner]):have+'/'+need+' '+unit;
+  const cover=team?banner('Đồng đội · '+(h==null?'6/6':G.Q75.progress(i)),h==null?'Đủ 6 thành viên':cast[i],actor(i),
+   h==null?'Cả đội đã sẵn sàng.':G.Q75.condition(i),h===2?action('date','Hẹn đi chơi'):action('team','Xem đội'),'dossier85'):
+   banner(cast[owner]+' · '+rarity,name,preview(shown.id),goal,
+    '<div class="progress85">'+icon(owned?'check':'lock')+progress+meter(have,need)+'</div>'+
+    action('p-preview',owned&&hero(owner)?'Mở tủ đồ':'Xem thử'),'dossier85');
+  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['Duy','Dũng','Linh','Dacol'][k]+'<small>'+tally(of(j))+'</small></span>',
+   '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
+  const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
+    '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',
+    'coat85'+(o.owned?' earned85':''),false,'style="--tint85:'+o.tone+'" aria-pressed="'+(o.id===prize)+'"')).join('');
+  const profile=list.length<4?'<div class="profile85">'+actor(owner)+'<div><b>'+cast[owner]+'</b><p>'+
+    (hero(owner)?chars[owner].role:G.Q75.condition(owner))+'</p></div></div>':'';
+  const links=btn('p-team',icon('gift')+'Đồng đội · '+G.Q75.count+'/6','',false,'aria-pressed="'+team+'"')+
+   btn('skills',icon('skill')+'Chiêu thứ hai · '+P.used+'/6');
+  desk.style.setProperty('--glow85',team?'#f79767':tone);
+  return cover+'<section class="rack85"><div class="owners85">'+strip+'</div>'+
+   '<div class="coats85" data-count="'+list.length+'">'+cards+profile+'</div><div class="links85">'+links+'</div></section>';
  }
  function crew(){
   return '<div class="cast82">'+cast.map((name,i)=>btn('hero'+i,face(i)+(!hero(i)?icon('lock'):''),'',false,'aria-label="'+name+(hero(i)?'':' · Chưa mở')+'" aria-pressed="'+(lead===i)+'"')).join('')+'</div>';
@@ -110,7 +127,8 @@
   return cover+page(label('Bộ sưu tập',count()+' / '+ids.length+' loài')+strip+
    '<div class="effect82"><small>'+item.cost+' EN　·　Hồi '+item.cd+' giây</small><h3>'+item.name+'</h3><p>'+item.desc+'</p></div>'+options);
  }
- const foot=()=>({day:'Thưởng tự cộng vào ví. Chỉ tính khi làm hợp đồng.',week:'Hoàn thành cả ba trong tuần để nhận thêm 120 xu.',prizes:'Chọn từng phần thưởng để xem cách mở.',skills:'Mở riêng cho từng người. Chiêu đã mở được giữ vĩnh viễn.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để lấy lại chiêu gốc.'})[pane];
+ const foot=()=>pane==='prizes'?'Trang phục · '+tally(P.outfits())+' đã mở · Đủ điều kiện sẽ tự nhận.':
+  ({day:'Thưởng tự cộng vào ví. Chỉ tính khi làm hợp đồng.',week:'Hoàn thành cả ba trong tuần để nhận thêm 120 xu.',skills:'Mở riêng cho từng người. Chiêu đã mở được giữ vĩnh viễn.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để lấy lại chiêu gốc.'})[pane];
  // Đài 444 is an opt-in edit of the footage. Browsing a tape never fires a
  // combat cue, advances the calendar or writes to the player's save.
  const chapters=['Mở ca','Truy đuổi','Quá tải','Sau trận'];
@@ -217,7 +235,7 @@
   if(!P.resting()||book.open||D.querySelector('dialog[open]'))return false;
   returnTo=D.activeElement;clearKeys();G.Q77Acc.tick();P.refresh();
   lead=hero(i)?i:0;pane=Object.hasOwn(tabs,where)?where:'day';
-  specimen=P.state.gear[lead]?.id||ids.find(P.got)||ids[0];prize=0;
+  specimen=P.state.gear[lead]?.id||ids.find(P.got)||ids[0];prize='';owner=captains.includes(lead)?lead:0;
   book.showModal();render();return true;
  }
  function changed(){
@@ -240,11 +258,17 @@
     ldBrief(c);
    });
   }
-  if(code.startsWith('look'))return exit(()=>G.Q444Skins.open(looks[+code.at(-1)]));
+  if(code==='look0')return exit(()=>G.Q444Skins.open(weeklyOutfit));
+  if(code==='p-preview'){
+   if(mode==='hq')return exit(()=>G.Q444Skins.open(prize));
+   return G.Q444Skins.open(prize);
+  }
   let msg='';
   if(Object.hasOwn(tabs,code))pane=code;
   if(code.startsWith('hero'))lead=+code.at(-1);
-  if(code.startsWith('prize')&&code!=='prizes')prize=+code.at(-1);
+  if(code.startsWith('p-hero-')){owner=Number(code.slice(7));prize=''}
+  if(code.startsWith('p-id-'))prize=code.slice(5);
+  if(code==='p-team')prize='team';
   if(code.startsWith('beast-'))specimen=code.slice(6);
   if(code==='unlock'&&P.unlock(lead)){
    msg='Đã mở '+C.base(lead,1)+' cho '+cast[lead]+'.';G.Q59Sound?.play('bell');

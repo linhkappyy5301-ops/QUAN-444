@@ -7,14 +7,13 @@ const DATA=globalThis.Q444_SKIN_DATA,KEY='q444-skin-v1', names={
  'hip-hop':['Hip Hop','Áo vest đường phố → loa, puffer & cassette','#e8a34c'],
  'qua-tai':['Quá Tải','Đồ thợ máy → lò phản ứng rực đỏ','#ff7238'],
  'anh-hung':['Anh Hùng','Bomber & khăn đỏ → giáp vàng, mặt nạ xanh','#91c969'],
- 'ton-dan':['Tôn Đản','Hip Hop → giáp Anh Hùng · Quà từ người trong hẻm','#78efda'],
  'ben-cang':['Đêm Bến Cảng','Áo thuyền trưởng · Vuốt sóng và thủy quái','#64caff']
 };
 // The two Ultimate outfits use the original pose anchors, plus articulated
 // clothing, armor and ornaments. Rewards and equipped save ids stay unchanged.
 const rewardSkins={
- 'ben-cang':{hero:0,base:'anh-hung',evo:'qua-tai',goal:'Hoàn thành 3 nhiệm vụ tuần trong cùng một tuần.'},
- 'trang-non':{hero:2,base:'linh-bang',evo:'linh-hoang',goal:'Sưu tầm 2 loại tiêu bản đặc biệt trong mục Nhiệm vụ.'}
+ 'ben-cang':{hero:0,base:'anh-hung',evo:'qua-tai'},
+ 'trang-non':{hero:2,base:'linh-bang',evo:'linh-hoang'}
 };
 const reward=id=>Object.hasOwn(rewardSkins,id)?rewardSkins[id]:null;
 const reduced83=()=>globalThis.Q83?.low()||document.body?.classList.contains('ui57-still');
@@ -24,12 +23,12 @@ function costume(c,id,im,r,k,evo,w,h,anchor,time){
  if(art)return art.paint(c,{im,r,k,evo,w,h,anchor,time:time??clock83(),still:!!reduced83()});
  c.drawImage(im,...r,-w*anchor,-h,w,h);
 }
-const ids=Object.keys(names), allowed=id=>Object.hasOwn(names,id), atlases=new Map();
+const allowed=id=>Object.hasOwn(names,id), atlases=new Map();
 let selected='original';
-try{const id=localStorage.getItem(KEY);if(allowed(id))selected=id}catch{}
-// The outfit combines two existing atlases. Previously owned costumes remain available.
-const source=(id,evo)=>reward(id)?.[evo?'evo':'base']??(id==='ton-dan'?(evo?'anh-hung':'hip-hop'):id);
-const owed=id=>reward(id)?!globalThis.Q82?.skin?.(id):id==='ton-dan'&&(globalThis.Q72Life?.favors?.()||0)<3;
+const source=(id,evo)=>reward(id)?.[evo?'evo':'base']??id;
+const rule=id=>globalThis.Q82?.outfit(id);
+const owed=id=>id!=='original'&&!globalThis.Q82?.skin(id);
+const canWear=(id,i)=>id==='original'||!!globalThis.Q75?.unlocked(i)&&!owed(id)&&rule(id)?.hero===i;
 function form(id,quai){
  id=source(id,quai);
  const f=quai?'quai':'human',key=id+'-'+f;
@@ -38,7 +37,7 @@ function form(id,quai){
  return atlases.get(key);
 }
 function warm(id){form(id,false);form(id,true)}
-function set(id){if(!allowed(id)||owed(id))return false;selected=id;warm(id);try{localStorage.setItem(KEY,id)}catch{}return true}
+function set(id){if(!allowed(id)||!canWear(id,0))return false;selected=id;warm(id);try{localStorage.setItem(KEY,id)}catch{}return true}
 warm(selected);
 function ready(im){return !!(im&&im.complete&&im.naturalWidth)}
 function frame(quai,move,cycle,attackStep=0,progress=1){
@@ -81,17 +80,11 @@ const DUNG=globalThis.Q444_DUNG_SKIN_DATA||{},dungKey='q444-skin-dung-v1',dungNa
  'dung-long':['Trung Hoa','Khăn đỏ, máy ảnh → long giáp','#ff7947']
 };
 let selectedD='original';
-try{const id=localStorage.getItem(dungKey);if(Object.hasOwn(dungNames,id))selectedD=id}catch{}
-function setDung(id){if(!Object.hasOwn(dungNames,id))return false;selectedD=id;linForm(id);try{localStorage.setItem(dungKey,id)}catch{}return true}
-linForm(selectedD);
-let selectedL='original',savedRewardL=null;
-try{
- const id=localStorage.getItem(linKey);
- // A reward outfit from this version must never trigger the migration of
- // pre-roster saves that infers membership from an old costume.
- if(id==='trang-non')savedRewardL=id;
- else if(Object.hasOwn(linNames,id))selectedL=id;
-}catch{}
+function setDung(id){
+ if(!Object.hasOwn(dungNames,id)||!canWear(id,1))return false;
+ selectedD=id;linForm(id);try{localStorage.setItem(dungKey,id)}catch{}return true
+}
+let selectedL='original';
 function linForm(id,elf=false){
  id=source(id,elf);
  if(!LIN[id]&&!DUNG[id])return null;
@@ -99,7 +92,7 @@ function linForm(id,elf=false){
  return atlases.get(id)
 }
 function setLinh(id){
- if(!Object.hasOwn(linNames,id)||owed(id)||reward(id)&&!globalThis.Q75?.unlocked(2))return false;
+ if(!Object.hasOwn(linNames,id)||!canWear(id,2))return false;
  selectedL=id;linForm(id);linForm(id,true);try{localStorage.setItem(linKey,id)}catch{}return true
 }
 linForm(selectedL);
@@ -127,10 +120,9 @@ const dacolNames={
  'bach-kim':['Bạch Kim','Áo trắng, quần xám và rắn xanh bạc','#acd6ff']
 };
 let selectedG='original';
-try{const id=localStorage.getItem(dacolKey);if(Object.hasOwn(dacolNames,id))selectedG=id}catch{}
 function dacolFile(key,id=selectedG){return 'ghost/'+(id==='bach-kim'?'bk-':'')+key+'.webp'}
 function setDacol(id){
- if(!Object.hasOwn(dacolNames,id))return false;
+ if(!Object.hasOwn(dacolNames,id)||!canWear(id,5))return false;
  selectedG=id;
  try{localStorage.setItem(dacolKey,id)}catch{}
  globalThis.QGhost?.equipSkin?.(id);
@@ -147,19 +139,22 @@ const api={dacolNames,dacolFile,setDacol,get currentDacol(){return selectedG},du
 globalThis.Q444Skins=api;
 const previewRequests=new WeakMap();
 api.rewardPreview=(canvas,id,evo=false)=>{
- const data=reward(id);
+ const data=rule(id);
  if(!canvas||!data)return false;
  const token={};previewRequests.set(canvas,token);
- const human=data.hero===0;
- const im=human?form(id,evo):linForm(id,evo);
- const cel=human?DATA[source(id,evo)][evo?'quai':'human'][0]:LIN[id][evo?'elf':'human'][0];
+ const human=data.hero===0,ghost=data.hero===5;
+ const im=ghost?globalThis.QGhost?.skinSet(id)?.[evo?'evolve':'idle']:human?form(id,evo):linForm(id,evo);
+ if(!im)return false;
+ const table=human?DATA:data.hero===1?DUNG:LIN;
+ const cel=ghost?null:table[source(id,evo)][evo?human?'quai':'elf':'human'][0];
  const draw=()=>{
   if(previewRequests.get(canvas)!==token||!ready(im))return;
   const pen=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
-  const ch=Math.min(w/(human&&!evo?.82:1.11),h*.85),cw=ch*cel[2]/cel[3];
+  const r=cel||[0,0,im.naturalWidth,im.naturalHeight];
+  const ch=Math.min(w/(human&&!evo?.82:1.11),h*.85,w*.96*r[3]/r[2]),cw=ch*r[2]/r[3];
   pen.clearRect(0,0,w,h);
   pen.save();pen.translate(w*(human?.58:.52),h*.98);
-  costume(pen,id,im,cel,0,evo,cw,ch,.5,.34);pen.restore();
+  costume(pen,id,im,r,0,evo,cw,ch,.5,.34);pen.restore();
  };
  if(ready(im))draw();else im.addEventListener('load',draw,{once:true});
  return true;
@@ -178,7 +173,7 @@ sheet.innerHTML='<header><div><small id="skinStation75"></small><h2 id="skinHead
  '<div class="skinScene444"><canvas id="reel83" width="1040" height="536" aria-label="Xem hiệu ứng trang phục"></canvas><div><b>DẠNG NGƯỜI</b><canvas id="skinHuman444" width="260" height="250" aria-label="Xem trước dạng người"></canvas></div><span aria-hidden="true">'+svg('M3 12h18m-6-6 6 6-6 6')+'</span><div><b id="skinEvo444"></b><canvas id="skinQuai444" width="260" height="250"></canvas></div></div>'+
  '<nav class="skinMoves444" aria-label="Xem chuyển động">'+[['idle','Đứng'],['run','Chạy'],['attack','Đánh'],['jump','Nhảy'],['skill','Ra chiêu']].map(([m,l])=>'<button type="button" data-move="'+m+'" aria-pressed="false">'+l+'</button>').join('')+'</nav>'+
  '<nav class="skinChoices444" aria-label="Trang phục"></nav>'+
- '<footer><div role="status"><b id="skinName444"></b><small id="skinDetail444"></small></div><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
+ '<footer><div role="status"><div class="meta85"><b id="skinName444"></b><span id="grade85"></span></div><small id="skinDetail444"></small><div id="meter85" hidden><span></span><b></b></div></div><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
 document.body.append(sheet);
 const $s=id=>sheet.querySelector('#'+id);
 const cvs=[$s('skinHuman444'),$s('skinQuai444')];
@@ -244,7 +239,13 @@ function show(i){
  sheet.querySelector('[data-move=attack]').textContent=['Đánh','Chụp','Bắn','Phi dao','Thả bướm','Đánh'][i];
  const list=sheet.querySelector('.skinChoices444');
  list.dataset.member=who;
- list.innerHTML=Object.entries(choices()).map(([id,n])=>'<button type="button" data-skin="'+id+'" style="--tone:'+n[2]+'"><i></i>'+n[0]+'</button>').join('');
+ const ordered=Object.entries(choices()).sort(([a],[b])=>(rule(a)?.tier??-1)-(rule(b)?.tier??-1));
+ list.innerHTML=ordered.map(([id,n])=>{
+  const item=rule(id),pending=owed(id);
+  const hint=item?' · '+item.rarity+(pending?' · Chưa mở':' · Đã mở'):'';
+  return '<button type="button" data-skin="'+id+'" aria-label="'+n[0]+hint+'" style="--tone:'+n[2]+';--grade85:'+(item?.tone||n[2])+'">'+
+   '<i></i><span>'+n[0]+'</span>'+(pending?padlock:'')+'</button>';
+ }).join('');
  list.style.setProperty('--count',Object.keys(choices()).length);
  if(list.children.length===1){
   const info=document.createElement('small');info.textContent=choices().original[1];list.firstElementChild.append(info);
@@ -271,16 +272,24 @@ function update(){
  $s('reel83').setAttribute('aria-label','Xem hiệu ứng '+choices()[preview][0]);
  $s('skinStation75').textContent=prize?'Ultimate  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
  sheet.style.setProperty('--hero',prize?choices()[preview][2]:chars[i].color);
- sheet.classList.toggle('locked75',locked||!!prize&&pending);
- $s('skinName444').textContent=locked?mode75.progress(i):choices()[preview][0];
- $s('skinDetail444').textContent=locked?mode75.condition(i):choices()[preview][1];
+ sheet.classList.toggle('locked75',locked||pending);
+ const info=rule(preview),name=$s('skinName444'),detail=$s('skinDetail444'),grade=$s('grade85'),meter=$s('meter85');
+ grade.hidden=!info;
+ meter.hidden=!info||!pending;
+ if(info){
+  sheet.style.setProperty('--grade85',info.tone);
+  grade.textContent=info.rarity;
+  name.textContent=info.name;
+  detail.textContent=pending?info.goal:locked?mode75.condition(i):choices()[preview][1];
+  meter.firstElementChild.style.setProperty('--pct',100*info.have/info.need+'%');
+  meter.lastElementChild.textContent=info.have+'/'+info.need+' '+info.unit;
+ }else{
+  name.textContent=locked?mode75.progress(i):choices()[preview][0];
+  detail.textContent=locked?mode75.condition(i):choices()[preview][1];
+ }
  const equip=$s('skinApply444');
- if(prize){
-  $s('skinName444').textContent=choices()[preview][0]+(pending?' · Quà nhiệm vụ':' · Đã nhận');
-  $s('skinDetail444').textContent=pending?prize.goal:locked?'Hẹn Linh một tối để cô ấy vào đội.':choices()[preview][1];
- }else if(pending)$s('skinDetail444').textContent='Chụp, đào, giao cơm hoặc phát tờ rơi · '+(globalThis.Q72Life?.favors?.()||0)+'/3';
  equip.disabled=locked||pending||preview===equipped();
- equip.textContent=locked||pending?'CHƯA MỞ':equip.disabled?'ĐANG MẶC':'TRANG BỊ';
+ equip.textContent=pending?'CHƯA MỞ':locked?'CHƯA VÀO ĐỘI':equip.disabled?'ĐANG MẶC':'TRANG BỊ';
  if(i===5)globalThis.QGhost?.skinSet?.(preview);else if(i===1||i===2){linForm(preview);linForm(preview,true)}else if(!i)warm(preview);
 }
 function animate(ms){
@@ -417,12 +426,15 @@ function refresh(){
   if(ready(im))apply();else im.addEventListener('load',apply,{once:true});
  }
 }
-if(selectedD!=='original'||selectedL!=='original')refresh();
-// Q82 and the saved roster load after this module. Reconcile only the new
-// reward outfits once they are ready so old wardrobes are left untouched.
+// Preferences are restored only after the profile, island and rewards have loaded.
+// Ignore stale preferences for deleted, unearned or unavailable outfits.
 document.addEventListener('DOMContentLoaded',()=>{
- if(reward(selected)&&owed(selected))set('original');
- if(savedRewardL&&!owed(savedRewardL)&&unlocked(2))setLinh(savedRewardL);
+ for(const [key,wear] of [[KEY,set],[dungKey,setDung],[linKey,setLinh],[dacolKey,setDacol]]){
+  try{
+   const id=localStorage.getItem(key);
+   if(id&&id!=='original'&&!wear(id))localStorage.setItem(key,'original');
+  }catch{}
+ }
  refresh();
 },{once:true});
 api.refresh=refresh;
@@ -433,8 +445,9 @@ api.open=(target)=>{
  const hero=keys[direct]?direct:keys[current]&&unlocked(current)?current:0;
  move='idle';clearKeys();
  delete sheet.querySelector('.skinWho444').dataset.station;
- stations();show(reward(target)?.hero??(target==='ton-dan'?0:hero));
- if(target==='ton-dan'||reward(target)){preview=target;if(reward(target))move='skill';update()}
+ const outfit=rule(target);
+ stations();show(outfit?.hero??hero);
+ if(outfit){preview=target;if(reward(target))move='skill';update()}
  $s('teamFrom75').hidden=!(typeof mode!=='undefined'&&mode==='hq'&&globalThis.Q75?.openTeam);
  sheet.showModal();sheet.querySelector('.stations75 [aria-pressed=true]').focus({preventScroll:true});
  started=performance.now();raf=requestAnimationFrame(animate);
@@ -452,5 +465,9 @@ $s('skinApply444').onclick=()=>{
  if(who==='dacol')sheet.querySelector('.role75 img').src=portraitURL72(5);
 };
 sheet.addEventListener('close',()=>{cancelAnimationFrame(raf);clearKeys()});
-document.addEventListener('keydown',e=>{if(sheet.open)e.stopImmediatePropagation()},true);
+document.addEventListener('keydown',e=>{
+ if(!sheet.open)return;
+ if(e.key==='Escape'){e.preventDefault();sheet.close()}
+ e.stopImmediatePropagation();
+},true);
 })();

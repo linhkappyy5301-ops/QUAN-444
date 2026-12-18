@@ -89,24 +89,67 @@
 #life72 .roll79 div{display:grid;width:27%;background:#112020;border:1px dashed #d5b98b8a;overflow:hidden}
 #life72 .roll79 img{width:100%;height:100%;min-height:0;object-fit:contain;background:var(--scene) center/cover;border:3px solid var(--pearl)}
 
-/* Đào từng hàng đá. */
-#life72 .earth79,#life72 .road79{position:absolute;inset:6% 5%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
-#life72 .earth79{gap:4%}
-#life72 .earth79>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2%}
-#life72 .earth79 button{
- min-height:0;padding:0;border:1px solid #ffdcacaa;background:url(assets/mat73.webp) top right/200% 200%;
- box-shadow:inset 0 -6px 0 #0006,0 3px 6px #0009;transition:filter .1s
+/* Cống B3 · a small vein behind twelve oxidized rock plates. */
+#life72 .viec79[data-screen=mine]{
+ background:repeating-linear-gradient(125deg,#0002 0 1px,transparent 1px 4px),
+ radial-gradient(ellipse at 80% 0,#592c20a1,transparent 57%),#101917;
+ color:#fff6e8
 }
-#life72 .earth79 button:nth-child(2n){background-position:94% 5%}
-#life72 .earth79 button:enabled:hover{filter:brightness(1.4)}
-#life72 .earth79 button:disabled{background:#061c22de;color:var(--gold);box-shadow:inset 1px 1px 10px #000b;border-color:#255458}
-#life72 .earth79 button svg{width:2em;height:2em}
-#life72 .earth79 button.left79 svg{rotate:180deg}
-#life72 .earth79 button.gem79{color:#96ffff;background:#0d5555ce;flex-direction:column;gap:0;border-color:#c1ffff}
-#life72 .earth79 button.gem79 svg{fill:#0f8989;filter:drop-shadow(0 0 5px #4bcfcf)}
-#life72 .earth79 button.gem79 b{font-size:.8em}
-#life72 .earth79 .dug79 button:not(.gem79){opacity:.64}
-
+#life72 [data-screen=mine] .field79{
+ border:1px solid #99563c;border-radius:5px;
+ background:linear-gradient(#03090560,#07070774),var(--scene) center/cover;
+ box-shadow:inset 0 0 0 3px #130f0b,inset 0 0 0 4px #c6784966,inset 0 0 32px #000
+}
+#life72 [data-screen=mine] .ve79 h2:focus{outline:none}
+#life72 [data-screen=mine] .ve79 strong{
+ white-space:nowrap;color:#c4ff59;background:#15190e;border:1px solid #748448;
+ border-radius:3px;padding:.34em .62em;box-shadow:inset 0 0 0 2px #23251e
+}
+#life72 [data-screen=mine] [data-work=back][hidden]{display:none}
+#life72 [data-screen=mine] .host79 b{color:#f48964}
+#life72 [data-screen=mine] .host79 img{border-color:#ad6547}
+#life72 [data-screen=mine] .status79{
+ border-left:3px solid #b6ef45;background:linear-gradient(100deg,#242f18,#101611);
+ color:#d0ff78;padding:.6em .74em
+}
+#life72 [data-screen=mine] .prize79 b{color:#fff2db}
+#life72 [data-screen=mine] .controls79 .l72primary{
+ border-color:#e4794c;background:linear-gradient(115deg,#732c1f,#9c3e24 55%,#692e20);color:#fff4ec;
+ box-shadow:inset 0 0 0 2px #281614,inset 0 0 0 3px #e394664d
+}
+#life72 .earth79,#life72 .road79{position:absolute;inset:6% 5%;display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+#life72 .earth79{gap:3%;inset:6% 4.8%}
+#life72 .earth79>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.25%}
+#life72 .earth79 button{
+ --x:98%;--y:4%;min-height:0;padding:0;isolation:isolate;
+ border:1px solid #c58c67a8;
+ background:linear-gradient(#90562b44,#2516136e),url(assets/mat73.webp) var(--x) var(--y)/242% 251%;
+ box-shadow:inset 0 2px 0 #f1c59680,inset 0 -6px 0 #1f1511a8,inset 0 0 14px #27140ec9,0 3px 6px #000c;
+ transition:filter .1s
+}
+#life72 .earth79 button:nth-child(2n){--x:93%;--y:7%}
+#life72 .earth79>div:nth-child(2) button{--y:11%}
+#life72 .earth79>div:nth-child(3) button{--y:2%}
+#life72 .earth79 button:nth-child(3n){--x:89%}
+#life72 .earth79 button i{
+ position:absolute;inset:6% 5%;pointer-events:none;
+ background:linear-gradient(140deg,#f6c1999c,#e6b48538 58%,#170f0c);
+ clip-path:polygon(0 0,28% 0,22% 4%,4% 4%,4% 21%,0 25%,0 0,100% 100%,71% 100%,78% 96%,96% 96%,96% 78%,100% 71%,100% 100%)
+}
+@media(hover:hover){#life72 .earth79 button:enabled:hover{filter:brightness(1.23)}}
+#life72 .earth79 button:focus-visible{filter:brightness(1.25);outline:2px solid #ffe9c8;outline-offset:-3px}
+#life72 .earth79 button.miss85{background:#121715da;box-shadow:inset 0 2px 14px #030708;border-color:#583327}
+#life72 .earth79 button.miss85 svg{width:75%;height:72%;stroke-width:1.2;stroke:#95513b;fill:#0c0c0c}
+#life72 .earth79 button.gem79{background:radial-gradient(#47664d,#143528);border-color:#b8fc70}
+#life72 .earth79 button.gem79 svg{width:72%;height:80%;stroke:#f2ffbe;fill:#97d738;stroke-width:1.25;filter:drop-shadow(0 0 7px #c4ff53aa)}
+#life72 .done79 .earth79 button:not(.gem79,.miss85){filter:brightness(.52)}
+#life72 .dry85 .earth79 button.gem79{background:#39231c;border:1px dashed #e98d56}
+#life72 .dry85 .earth79 button.gem79 svg{stroke:#f99f74;fill:none;filter:none}
+#life72 [data-screen=mine].dry85 :is(.ve79 strong,.status79){color:#ff936f;background:#281813;border-color:#d96a49}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #life72 .earth79 button:is(.gem79,.miss85) svg{animation:strike85 .2s ease-out}
+ @keyframes strike85{0%{scale:.5;opacity:.25}70%{scale:1.09}100%{scale:1}}
+}
 /* Hẻm chạy cơm. Các ô chính là nút đi bộ. */
 #life72 [data-screen=rice] .field79{background:url(assets/saigon444/terrain/hem-khoi.webp) center/cover}
 #life72 .road79{inset:2%;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -186,7 +229,9 @@
  #life72 .choices79 button span{gap:2px}
  #life72 .choices79 button b{font-size:21px}
  #life72 .choices79 button small{font-size:1em}
- #life72 .earth79 button.gem79 svg{height:1.56em}
+ #life72 [data-screen=mine] .controls79 .l72primary{min-height:36px}
+ #life72 [data-screen=mine] .status79{padding:.35em .55em}
+ #life72 [data-screen=mine] .talk79{gap:5px}
 }
 @media(max-width:370px){
  #life72 .viec79{--g:7px;font-size:14px}

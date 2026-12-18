@@ -21,6 +21,7 @@
   return outfits.get(id);
  }
  function equipSkin(id){
+  if(id!==(G.Q444Skins?.currentDacol??'original'))return false;
   const frames=skinSet(id);
   for(const [key,im] of Object.entries(frames))assets['ghost.'+key]=im;
   assets['ghost.evo']=frames.face;

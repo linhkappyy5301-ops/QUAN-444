@@ -30,7 +30,95 @@
   second:chars.map((_,i)=>hero(i)&&old.second?.[i]===true),gear:[]};
  const hasSecond=i=>hero(i)&&s.second[i]===true;
  const got=id=>ids.includes(id)&&s.hunts[id]>=targets82[id].n;
- const skin=id=>id==='ben-cang'?s.weeks>=1:id==='trang-non'?ids.filter(got).length>=2:false;
+ // v8.5. One catalogue for the wardrobe, rewards desk and equip checks.
+ // Permanent milestones never use the wallet balance or consume a skill unlock.
+ const prior=old.tailor85;
+ const marks=s.tailor85={
+  port:prior?prior.port===true:s.weeks>0,
+  moon:prior?prior.moon===true:ids.filter(got).length>=2,
+  sea:number(prior?.sea,1)
+ };
+ const tiers=[
+  ['Thường','#b8e0ae'],['Hiếm','#78d7ff'],['Sử thi','#d4a6ff'],
+  ['Huyền thoại','#ffad54'],['Ultimate','#c4ff50']
+ ];
+ function port(){
+  if(marks.port)return 4;
+  return (s.weeks?3:weekly.filter((w,i)=>s.counts[i]===w.n).length)+marks.sea;
+ }
+ function moon(){
+  if(marks.moon)return 2;
+  const collection=ids.filter(got);
+  return collection.some(id=>targets82[id].rank==='S+')?Math.min(2,collection.length):Math.min(1,collection.length);
+ }
+ const catalog=[
+  ['hip-hop',0,0,3,'việc','Hoàn thành 3 việc phụ.',()=>G.Q72Life?.favors?.()],
+  ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
+  ['linh-bang',2,0,8,'viên','Nhặt 8 tinh thể trong hợp đồng.'],
+  ['hac-hoa',0,1,2,'kèo','Duy dẫn đội thắng 2 hợp đồng.'],
+  ['dung-hao',1,1,5,'chuyến','Giao cơm thành công 5 chuyến.',()=>G.Q72Life?.deliveries?.()],
+  ['linh-hoa',2,1,18,'quái','Linh dẫn đội hạ 18 dị thể.'],
+  ['qua-tai',0,2,16,'quái','Hạ 16 dị thể khi Duy đang hóa quái.'],
+  ['dung-long',1,2,12,'quái','Dũng dẫn đội hạ 12 quái còn dấu quét.'],
+  ['linh-loi',2,2,18,'lần','Linh ra chiêu tốn năng lượng 18 lần.'],
+  ['anh-hung',0,3,3,'kèo','Duy thắng 3 kèo không trúng đòn.'],
+  ['linh-hoang',2,3,4,'kèo','Linh dẫn đội thắng 4 kèo hạng D trở lên.'],
+  ['bach-kim',5,3,3,'kèo','Dacol tiến hóa và thắng 3 kèo hạng C trở lên.'],
+  ['ben-cang',0,4,4,'mốc','Xong 3 nhiệm vụ cùng tuần và thắng kèo S với Duy.',port],
+  ['trang-non',2,4,2,'loại','Sưu tầm 2 loại tiêu bản, có ít nhất 1 loại S+.',moon]
+ ];
+ const bySkin=new Map(catalog.map(row=>[row[0],row]));
+ for(const [id,,,need,,,read] of catalog)if(!read)marks[id]=number(prior?.[id],need);
+ const wardrobeKeys=['names','dungNames','linNames',null,null,'dacolNames'];
+ function progress(row){
+  const [id,,,need,,,read]=row;
+  return number(read?read():marks[id],need);
+ }
+ function outfit(id){
+  const row=bySkin.get(id);if(!row)return null;
+  const [,who,tier,need,unit,text]=row,[rarity,tone]=tiers[tier];
+  const have=progress(row),owned=have>=need;
+  const names=G.Q444Skins?.[wardrobeKeys[who]];
+  let goal=text;
+  if(id==='ben-cang'&&!owned){
+   if(s.weeks)goal='Còn lại · Duy dẫn đội thắng 1 kèo hạng S.';
+   else if(marks.sea)goal='Còn lại · Xong cả 3 nhiệm vụ trong cùng tuần.';
+  }else if(id==='trang-non'&&!owned&&have===1){
+   goal=ids.some(k=>got(k)&&targets82[k].rank==='S+')?'Thêm 1 loại tiêu bản đặc biệt khác.':'Sưu tầm thêm 1 loại tiêu bản hạng S+.';
+  }
+  return {id,hero:who,name:names?.[id]?.[0]||id,rarity,tier,tone,goal,have,need,owned,unit};
+ }
+ const skin=id=>{const row=bySkin.get(id);return id==='original'||!!row&&progress(row)>=row[3]};
+ const outfits=()=>catalog.map(([id])=>outfit(id));
+ function countOutfits(key,n){
+  let changed=false;
+  function add(id,amount=1){
+   const cap=bySkin.get(id)[3];
+   if(marks[id]>=cap)return;
+   marks[id]=Math.min(cap,marks[id]+amount);changed=true;
+  }
+  const run=G.Q75.trial;
+  if(key==='scan')add('dung-may',n);
+  if(key==='gem')add('linh-bang');
+  if(!run)return changed;
+  const lead=run.lead;
+  if(key==='win'){
+   const rank=LD_RANKS.indexOf(ldContract.rank);
+   if(lead===0){
+    add('hac-hoa');
+    if(!run.hit)add('anh-hung');
+    if(ldContract.rank==='S'&&!marks.sea){marks.sea=1;changed=true}
+   }
+   if(lead===2&&rank>=2)add('linh-hoang');
+   if(lead===5&&rank>=3&&run.evolved)add('bach-kim');
+  }
+  if(key==='kill'&&lead===2)add('linh-hoa');
+  if(key==='kill'&&lead===0&&active===0&&over>0)add('qua-tai');
+  if(key==='mark'&&lead===1)add('dung-long');
+  if(key==='skill'&&active===2)add('linh-loi');
+  return changed;
+ }
+
  const used=()=>s.second.filter(Boolean).length;
  const validSlot=(i,j)=>hero(i)&&(j===0||j===1&&hasSecond(i));
  s.gear=chars.map((_,i)=>{
@@ -76,7 +164,8 @@
  function advance(key,n=1,hunt=null){
   acc.tick();refresh();
   const d=acc.daily,labels=[];
-  let changed=false,newSpecimen=false;
+  const priorUnlocks=catalog.map(row=>progress(row)>=row[3]);
+  let changed=countOutfits(key,n),newSpecimen=false;
   for(const o of d?.orders||[]){
    const def=acc.ORDERS.find(a=>a.id===o.id);
    if(o.done||def.k!==key)continue;
@@ -95,7 +184,7 @@
     s.done++;award(w);labels.push('Nhiệm vụ tuần · +'+w.xu+' xu');
     if(weekRows().every(x=>x.done)){
      s.weeks++;award({xu:120});
-     labels.push(s.weeks===1?'Trang phục mới · Đêm Bến Cảng':'Xong tuần · Thưởng thêm 120 xu');
+     labels.push('Xong tuần · Thưởng thêm 120 xu');
     }
    }
   });
@@ -108,6 +197,8 @@
   if(!changed)return;
   if(!save())return notify('Máy hết chỗ lưu · Tiến trình chỉ giữ trong phiên này');
   if(newSpecimen)G.Q444Cut?.('specimen');
+  const gifts=catalog.flatMap(([id],i)=>!priorUnlocks[i]&&skin(id)?[outfit(id).name]:[]);
+  if(gifts.length)labels.push('Mở trang phục · '+gifts.join(' · '));
   if(labels.length)notify(labels.at(-1));
  }
  // Hooked at the actual damage/settlement sites. Despawns, scene changes,
@@ -152,7 +243,7 @@
   if(!save()){s.gear[i]=previous;return false}
   return true;
  }
- G.Q82=Object.freeze({hasSecond,equipped,event,defeat,skin,refresh,got,rows,weekRows,hunts:targets82,
+ G.Q82=Object.freeze({hasSecond,equipped,event,defeat,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
   price:PRICE,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
   get state(){return s},get used(){return used()},get storageError(){return storageError}});
  // A weekly reset also works with a menu left open over Sunday midnight.

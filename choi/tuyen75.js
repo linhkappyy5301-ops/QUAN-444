@@ -22,14 +22,10 @@
  };
  const unlocked=i=>state.joined.includes(i);
  function join(i){if(valid(i)&&!unlocked(i))state.joined.push(i)}
- // Respect past purchases and previously equipped guest costumes. Do not
- // turn the starter Card Duel deck or previously seen NPCs into recruits.
+ // Old upgrades and actual island contracts are valid roster evidence.
+ // An outfit preference from a free wardrobe is not a recruitment receipt.
  if(!old){
   LD.upgrades.forEach((lv,i)=>{if(lv>0)join(i)});
-  for(const [i,skin] of [[1,'currentDung'],[2,'currentLinh'],[5,'currentDacol']]){
-   const worn=G.Q444Skins?.[skin];
-   if(typeof worn==='string'&&worn!=='original')join(i);
-  }
   const island=G.Q72Life?.read?.();
   if(island?.journal?.some(x=>x.kind==='mission'))join(island.hero);
  }
@@ -166,5 +162,6 @@
  };
  G.Q75=Object.freeze({regions,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
   region:i=>regions.find(a=>a.heroes.includes(i))?.name||'',enemyDamage,scanned,action,settle,
+  get trial(){return run&&run.contract===ldContract?{lead:run.lead,hit:run.hit,evolved:run.evolved}:null},
   get main(){return state.main},get count(){return state.joined.length}});
 })();
