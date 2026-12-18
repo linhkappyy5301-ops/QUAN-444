@@ -1,8 +1,7 @@
-/* 5.8 • QUẬN 444 — Hẻm 444
-   Hand-cut display and a less distressed, heavier alphabet for short labels.
-   Body copy stays mixed case to keep long dossier text easy to read. */
-@font-face{font-family:Hem444;font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/Hem444.ttf) format("truetype")}
-@font-face{font-family:Hem444Panel;font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/Hem444Panel.ttf) format("truetype")}
+/* QUẬN 444. The two historical family names also occur in the canvas cutscenes.
+   Keep their names for existing scripts, with the same Vietnamese face as the signs. */
+@font-face{font-family:Hem444;font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/sairacondensed700.ttf) format("truetype")}
+@font-face{font-family:Hem444Panel;font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/sairacondensed700.ttf) format("truetype")}
 body{
  --punk:Hem444,QUI,sans-serif;--press444:Hem444Panel,QUI,sans-serif;
  --display:var(--press444)!important;--face:QUI,Arial,sans-serif!important;

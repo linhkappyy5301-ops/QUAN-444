@@ -1,35 +1,7 @@
-// Tôn Đản • small practical lights share the painted scene's coordinate system.
-// The rain canvas, title buttons, key bindings and virtual pads remain native.
+// QUẬN 444 · Combat controls.
 (()=>{
  'use strict';
  const by=id=>document.getElementById(id);
- const scene=by('titleScreen')?.querySelector?.('.scene58');
- if(scene?.ownerDocument && !scene.querySelector('.visor67')){
-  scene.insertAdjacentHTML('beforeend',
-   '<b class="visor67"></b><b class="stall67"></b><b class="lamp67"></b>'+
-   '<b class="ripple67"></b><b class="ripple67 far67"></b>'+
-   '<b class="lantern67"></b><b class="lantern67 rear67"></b>');
-
-  // Wait for the painted street before lighting it. Keep this independent
-  // of both game time and the rain loop. Returning to the menu stays quiet.
-  const title=by('titleScreen'),street=new Image();
-  street.onload=()=>{
-   if(document.body.classList.contains('ui57-still')||
-      globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
-   scene.insertAdjacentHTML('beforeend',
-    '<b class="wet72 shop72"></b><b class="wet72 sign72"></b><b class="wet72 tower72"></b>');
-   title.classList.add('wake72');
-   function settle(event){
-    if(event.animationName!=='iris72')return;
-    title.classList.remove('wake72');
-    for(const light of scene.querySelectorAll('.wet72'))light.remove();
-    for(const name of ['animationend','animationcancel'])scene.removeEventListener(name,settle);
-   }
-   for(const name of ['animationend','animationcancel'])scene.addEventListener(name,settle);
-  };
-  street.src='assets/hem/ton-dan.webp';
- }
-
  // Use solid silhouettes inside the thumb pads. The icon changes with the
  // leader in practice, without replacing a button or disturbing pointer capture.
  const marks={

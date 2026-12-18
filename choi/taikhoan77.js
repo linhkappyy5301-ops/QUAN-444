@@ -86,19 +86,19 @@
   const hasLocal=!store.cur&&liveKeys().includes('qt444-living-v1');
   const d=dialog('tk77gate',
    '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
-   '<header>BẾN TÔN ĐẢN · 04:44　/　SỔ HỘ KHẨU</header>'+
+   '<header>BẾN TÔN ĐẢN · 04:44<br>SỔ HỘ KHẨU</header>'+
    '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
-   '<p class="tk77lead">Mỗi tài khoản giữ riêng tiến trình: hợp đồng, xu, đồng đội đã chiêu mộ và chuỗi ngày.</p>'+
+   '<p class="tk77lead">Lần đầu qua bến? Ghi tên hoặc chơi khách. Mỗi người có một sổ riêng.</p>'+
    (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
     '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||'Chơi khách')+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
    '<form class="tk77form" novalidate>'+
     '<label><span>Email</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ten@email.com" required maxlength="120"></label>'+
-    '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" placeholder="Tên hiện trong game" required maxlength="18"></label>'+
+    '<label><span>Tên trong game</span><input name="name" autocomplete="nickname" placeholder="Bạn bè gọi bạn là gì?" required maxlength="18"></label>'+
     '<p class="tk77err" role="alert"></p>'+
     (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
     '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest">Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
    '</form>'+
-   '<p class="tk77fine">Tiến trình lưu ngay trong trình duyệt của máy này, không gửi đi đâu. Muốn chơi tiếp trên máy khác, dùng <b>Mã chuyển máy</b> trong Cài đặt.</p>','tk77gateBox');
+   '<p class="tk77fine">Sổ lưu trong trình duyệt này. Muốn chơi trên máy khác, vào Cài đặt lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
   d.setAttribute('aria-labelledby','tk77gateTitle');
   d.addEventListener('cancel',e=>e.preventDefault(),{once:false});
   const f=d.querySelector('form'),err=d.querySelector('.tk77err');
@@ -172,8 +172,8 @@
   if(D.claimed===today())return;
   const next=D.last===yesterday()?D.streak+1:1,slot=(next-1)%7;
   const d=dialog('tk77day',
-   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.name||'bạn')+'</h2>'+
-   '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Đêm đầu của chuỗi. Ghé mỗi ngày để quà lớn dần.')+'</p>'+
+   '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.email?acct().name:'bạn')+'</h2>'+
+   '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Ghé bảy đêm liền. Đêm cuối nhận '+LADDER[6].xu+' xu và '+LADDER[6].cr+' tinh thể.')+'</p>'+
    '<div id="dailyFilm84"></div>'+
    '<ol class="tk77week">'+LADDER.map((r,i)=>'<li class="'+(i<slot?'got':i===slot?'now':'')+'"><small>Đêm '+(i+1)+'</small><b>'+(r.cr&&!r.xu?'◆'+r.cr:r.xp?r.xp+' XP':r.xu)+'</b><span>'+(r.cr&&!r.xu?'tinh thể':r.xp?'':'xu')+(r.cr&&r.xu?' + ◆'+r.cr:'')+'</span></li>').join('')+'</ol>'+
    '<div class="tk77row"><button class="tk77go" type="button" id="tk77claim">'+IC.gift+' NHẬN QUÀ ĐÊM '+(slot+1)+'</button></div>');
