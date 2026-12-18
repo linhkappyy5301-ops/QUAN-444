@@ -55,7 +55,7 @@
  // opens on contact, then peels off in two unequal curls. Never close the
  // shape into a ring, which would resemble a hazard or a target marker.
  function floor(c,e,k){
-  const p=ice[e.crystal]||e.pal,open=out(.18+1.27*k),tail=out((k-.18)/.86);
+  const p=globalThis.Q59FX?.cosmetic?.(e.i,e.crystal)||ice[e.crystal]||e.pal,open=out(.18+1.27*k),tail=out((k-.18)/.86);
   c.globalCompositeOperation='lighter';
   c.globalAlpha*=e.strong?1:.78;
   pool(c,p,9*open,0,56+30*open,31+20*open,.56*(1-k));
@@ -238,7 +238,7 @@
   }
  }
  function frost(c,e,k){
-  const id=e.index||0,p=ice[id];
+  const id=e.index||0,p=globalThis.Q59FX?.cosmetic?.(2,id)||ice[id];
   if(e.kind==='attack'){
    c.translate(26*e.dir,-43);c.scale(e.dir,1);
    pool(c,e.pal,9,0,37,23,.54*(1-k));

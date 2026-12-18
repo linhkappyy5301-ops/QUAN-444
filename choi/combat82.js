@@ -84,7 +84,7 @@
    const splash=list.filter(e=>e!==t&&dist(e,t)<105&&visible(t,e));
    strike(t,atk*2.8,true);
    for(const e of splash)if(!e.dead)strike(e,atk*1.35,true);
-   ring(at.x,at.y,s.tone,105,.46);
+   ring(at.x,at.y,G.Q59FX?.cosmetic?.(active)?.[0]||s.tone,105,.46);
   }else if(id==='thanchet'){
    if(strike(t,atk*(fraction(t)<=.35?3.8:1.9),true)&&t.dead)heal(p,18);
   }else if(id==='hoa'){
@@ -93,13 +93,13 @@
    heal(p,Math.min(3,count)*5);
   }
   G.Q59FX?.specimen(s,at);
-  burst(at.x,at.y,s.tone,12);
+  burst(at.x,at.y,G.Q59FX?.cosmetic?.(active)?.[0]||s.tone,12);
   return true;
  }
  // Effects are queued by the existing hit clock. No DOM overlays or
  // independent timers. The reduced-motion path supplies a static phase.
  function paint(e,k){
-  const {sample:id,tone}=e.spec,turn=Math.PI*2,rise=(1-(1-k)**3);
+  const id=e.spec.sample,tone=G.Q59FX?.cosmetic?.(e.i)?.[0]||e.spec.tone,turn=Math.PI*2,rise=(1-(1-k)**3);
   const line=(color,w)=>{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()};
   const blade=(x,y,w,h,a)=>{
    ctx.save();ctx.translate(x,y);ctx.rotate(a);

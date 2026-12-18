@@ -7,9 +7,19 @@
  const tau=Math.PI*2, cap=n=>clamp(n,0,1), ease=n=>1-(1-cap(n))**3;
  const cold=['#b9f3ff','#cb8aff','#54e5ff'], heat=['#ff6337','#811f3d','#fff1c2'];
  const amber=['#ffc45d','#cd572a','#fff2a4'], ice=['#80dfff','#3661cd','#eeffff'];
+ // Reuse the same three inks at the feet, along a projectile and at contact.
+ // Trăng Non keeps a distinct colour for each of Linh's three crystals.
+ const tide=['#48caff','#155be0','#edffff'], moon=['#bdbaff','#735ddd','#fff0ac'];
+ const facets=[moon,['#ffda88','#9d6fe3','#fffae4'],['#86f8d6','#527cca','#effffb']];
+ function cosmetic(i,crystal){
+  if(i===0&&G.Q444Skins?.current==='ben-cang')return tide;
+  if(i===2&&G.Q444Skins?.currentLinh==='trang-non')return facets[crystal]||moon;
+  return null;
+ }
  const poses=[null,null,null], fx=[], links=[], trails=[];
  let id=0, tick=0, owner=null, casting=null, lastTrail=null;
  function palette(i){
+  const worn=cosmetic(i);if(worn)return worn;
   if(i===0){
    const name=G.Q444Skins?.current;
    if(name==='hac-hoa')return ['#ff4262','#65113f','#fff0dd'];
@@ -29,7 +39,7 @@
   return ice;
  }
  const at=o=>({x:o.x,y:o.y,z:o.z||0}), pos=(o,h=0)=>pr(o.x,o.y,(o.z||0)+h);
- function reset(){fx.length=links.length=trails.length=0;poses.fill(null);tick=0;owner=player;lastTrail=null}
+ function reset(){fx.length=links.length=trails.length=0;poses.fill(null);tick=0;owner=player;lastTrail=null;G.Q83?.reset?.(player)}
  function ensure(){if(player!==owner)reset()}
  Q4.onEnter.push(reset);
  function emit(kind,i,o,duration,opts={}){
@@ -43,6 +53,10 @@
  }
  function action(kind,i,duration,opts={}){
   const e=emit(kind,i,player,duration,opts);
+  if(i===active&&cosmetic(i)){
+   if(kind==='evolve')G.Q83?.trigger?.(player,i,'evolve');
+   else if(kind==='attack'&&(!poses[i]||poses[i].kind==='attack'))G.Q83?.trigger?.(player,i,'hit');
+  }
   if(kind==='evolve'||kind==='skill')G.Q75?.action(kind,i);
   if(!poses[i]||poses[i].kind==='attack'||kind!=='attack')poses[i]={kind,i,age:0,duration:Math.min(duration,.49),dir:e.dir};
   const sounded=G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0,step:e.step||0});
@@ -67,6 +81,9 @@
   if(!ok)return ok;
   G.Q4J?.progressStyle?.('skill',index);
   G.Q444LivingWorld?.cancelAttack();
+  // The same committed cast path serves touch, keyboard and practice. Fire
+  // before the early returns for specimen skills and changing crystals.
+  if(cosmetic(i))G.Q83?.trigger?.(player,i,spec?.sample?'sample':i===2?'crystal':alt?'claw':'rush');
   if(spec?.sample){
    poses[i]={kind:'skill',i,age:0,duration:.4,dir:player.face||1};
    G.Q59Sound?.play('skill',i,{...at(player),strong:true});
@@ -81,7 +98,7 @@
   const aim=i===0?(Q.rush?.target||targets(player,132)[0]):null;
   const e=action(alt?'ult':'skill',i,i===0?(alt?.51:.42):.88,{index:Q.crystal,dir:face(aim),strong:alt||over>0});
   if(i===1&&Q.ally){e.from=at(player);Object.assign(e,at(Q.ally))}
-  if(i===2&&Q.crystal===2&&party[i].hp>hp)G.Q4J.num(player.x,player.y,82,'+'+Math.round(party[i].hp-hp)+' HP',cold[2]);
+  if(i===2&&Q.crystal===2&&party[i].hp>hp)G.Q4J.num(player.x,player.y,82,'+'+Math.round(party[i].hp-hp)+' HP',cosmetic(i,2)?.[0]||cold[2]);
   return ok;
  }
  const attack0=attack,dash0=dash,evo0=overload,support0=support;
@@ -295,7 +312,7 @@
   shutter(r,p,k,entry?k<.51:e.kind!=='support');
  }
  function prism(e,k){
-  const i=e.index||0,p=[cold[i],['#5889bb','#7533ad','#147498'][i],'#f5ffff'];
+  const i=e.index||0,p=cosmetic(2,i)||[cold[i],['#5889bb','#7533ad','#147498'][i],'#f5ffff'];
   if(e.kind==='attack'){
    ctx.translate(e.dir*21,-39);ctx.scale(e.dir,1);
    for(let j=-1;j<=1;j++)facet(6+j*4,5+j*7,3,27*(1-k),1.57+j*.38,e.pal);
@@ -304,7 +321,7 @@
   if(i===2){
    ctx.translate(0,-33);
    const r=33*ease(k*3);
-   ctx.fillStyle='#46d8ff';ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.arc(9,-8,r*.91,0,tau,true);ctx.fill('evenodd');
+   ctx.fillStyle=cosmetic(2,i)?.[0]||'#46d8ff';ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.arc(9,-8,r*.91,0,tau,true);ctx.fill('evenodd');
    for(let n=0;n<7;n++){
     const x=42*Math.sin(n*7),y=30-((k*80+n*27)%90);
     gleam(x,y,5+(n%2)*3,p[2]);
@@ -333,7 +350,7 @@
   }
   if(e.kind==='select'){
    ctx.translate(e.dir*29,-63);
-   if(e.i===2)facet(0,0,7,22,.27,[cold[e.index],'#5454a2','#f9ffff']);
+   if(e.i===2)facet(0,0,7,22,.27,cosmetic(2,e.index)||[cold[e.index],'#5454a2','#f9ffff']);
    else shutter(12,e.pal,k,false);return;
   }
   if(e.kind==='dash')return wave(9+ease(k)*34,0,e.pal);
@@ -352,6 +369,8 @@
   if(e.kind==='skill')return wave(20+ease(k)*44,-8,e.pal);
   if(e.kind==='ult'||e.kind==='support'){
    wave(21+ease(k*1.7)*(e.kind==='ult'?83:115),0,e.pal);
+   // The marine outfit has its own three blades behind the player.
+   if(e.pal===tide&&G.Q83Sea)return;
    claw(e,k,1.24);claw({...e,dir:-e.dir,step:1},k,1.1);return;
   }
   claw(e,k,e.kind==='claw'?1.35:e.strong?1.17:.88);
@@ -511,12 +530,12 @@
   }
   for(const t of enemies)status(t);status(boss);
   if(shield>0){
-   const [x,y]=pos(player,34);
+   const [x,y]=pos(player,34),shade=(active===2&&cosmetic(2))||ice;
    spin(x,y,0);
    ctx.globalAlpha=.72*cap(shield*3);
    for(let j=0;j<8;j++){
     const a=j*tau/8+(J.reduce?0:.6*tick);
-    facet(38*Math.cos(a),43*Math.sin(a),3,10,a+Math.PI*.5,ice);
+    facet(38*Math.cos(a),43*Math.sin(a),3,10,a+Math.PI*.5,shade);
    }
    ctx.restore();
   }
@@ -533,6 +552,6 @@
   }
   return null;
  }
- G.Q59FX={skill,specimen,evolution,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,floorImpact,reset,recoil,
+ G.Q59FX={skill,specimen,evolution,cosmetic,pose:i=>poses[i],casting:()=>!!casting,rushHit,allyHit,paint,floorImpact,reset,recoil,
   counts:()=>({effects:fx.length,links:links.length,trails:trails.length})};
 })();

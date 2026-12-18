@@ -46,6 +46,14 @@ function showRoster72(d){
   $('dacolSkin72').hidden=shown!==5||!ready(shown);
   const img=shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
   $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
+  if(evolved&&(shown===0||shown===2)){
+   const api=globalThis.Q444Skins,skin=shown===0?api?.current:api?.currentLinh;
+   if(skin==='ben-cang'||skin==='trang-non'){
+    const canvas=document.createElement('canvas');canvas.width=300;canvas.height=320;
+    canvas.id='figure72';canvas.dataset.lead='evo';
+    api.rewardPreview(canvas,skin,true);$('actor72').replaceChildren(canvas);
+   }
+  }
   $('stage72').classList.toggle('evolution72',evolved);
   $('formLabel72').textContent=evolved?'Về dạng thường':'Xem tiến hóa';
   $('form72').setAttribute('aria-pressed',String(evolved));

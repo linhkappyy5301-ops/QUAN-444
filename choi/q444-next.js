@@ -101,6 +101,7 @@ function q4Use(index){
  globalThis.Q82Combat?.record(index,s);
  return true;
 }
+const marine=base=>globalThis.Q59FX?.cosmetic?.(0)?.[0]||base;
 function trySkill(index,s){const p=party[active];
  if(!s.sample&&!s.cycle&&index===1&&(active===1||active===2)){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('CHƯA CÓ HỒ SƠ DỊ THỂ · QUÉT TRƯỚC');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
  if(Q.cool[index]>0||p.energy<s.cost){toast(Q.cool[index]>0?'KỸ NĂNG ĐANG HỒI':'KHÔNG ĐỦ EN');return false}
@@ -110,17 +111,17 @@ function trySkill(index,s){const p=party[active];
   if(!globalThis.Q72Duo.cast(index,spend))return false;
   refreshDock();return true;
  }
- if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?340:240).find(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.62};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,'#e3aa80',50,.35);q4Sfx('rush');toast(s.name);return true}
- if(active===0){const list=targets(player,over>0?132:102).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){if(damage(e,p.atk*(over>0?2.2:1.6))===false)continue;e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,'#d9806c',130,.5);q4Sfx('heavy')}
+ if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?340:240).find(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.62};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,marine('#e3aa80'),50,.35);q4Sfx('rush');toast(s.name);return true}
+ if(active===0){const list=targets(player,over>0?132:102).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){if(damage(e,p.atk*(over>0?2.2:1.6))===false)continue;e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,marine('#d9806c'),130,.5);q4Sfx('heavy')}
  else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('QUÉT DỊ THỂ TRƯỚC KHI TRIỆU HỒI');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
- else{spend();if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6}ring(player.x,player.y,s.col,175,.75)}
- else if(Q.crystal===1){for(const e of targets(player,160)){damage(e,p.atk*(over>0?1.9:1.45));e.stun=Math.max(e.stun||0,.65)}ring(player.x,player.y,s.col,160,.6);burst(player.x,player.y,s.col,26)}
- else{p.hp=Math.min(p.maxhp,p.hp+22);const e=targets(player,240)[0];if(e){damage(e,p.atk*.8);e.stun=e.frozen=e===boss?1.2:3}ring(player.x,player.y,s.col,105,.65)}q4Sfx('crystal')}
+ else{spend();const tint=globalThis.Q59FX?.cosmetic?.(2,Q.crystal)?.[0]||s.col;if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6}ring(player.x,player.y,tint,175,.75)}
+ else if(Q.crystal===1){for(const e of targets(player,160)){damage(e,p.atk*(over>0?1.9:1.45));e.stun=Math.max(e.stun||0,.65)}ring(player.x,player.y,tint,160,.6);burst(player.x,player.y,tint,26)}
+ else{p.hp=Math.min(p.maxhp,p.hp+22);const e=targets(player,240)[0];if(e){damage(e,p.atk*.8);e.stun=e.frozen=e===boss?1.2:3}ring(player.x,player.y,tint,105,.65)}q4Sfx('crystal')}
  toast(s.name.toUpperCase());refreshDock();return true;
 }
 function updateRush(dt){const r=Q.rush;if(!r)return;const p=player,e=r.target;r.left-=dt;if(!e||e.dead||r.left<=0){Q.rush=null;return}const d=dist(p,e),reach=e===boss?80:41;
- if(d<=reach+.001){if(damage(e,party[active].atk*(over>0?2.6:1.7))===false){Q.rush=null;return}globalThis.Q59FX?.rushHit(e);e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,'#df9770',75,.44);q4Sfx('heavy');Q.rush=null;return}
- if(!visible(p,e)){Q.rush=null;return}const dx=(e.x-p.x)/d,dy=(e.y-p.y)/d,step=Math.min(d-reach,720*dt),before={x:p.x,y:p.y};p.dx=dx;p.dy=dy;p.face=IX*dx+IY*dy<0?-1:1;p.inv=Math.max(p.inv,.18);p.attack=.14;moveO(p,dx*step,dy*step,16);if(dist(p,before)<.01)Q.rush=null;else burst(before.x,before.y,'#d79070',3)
+ if(d<=reach+.001){if(damage(e,party[active].atk*(over>0?2.6:1.7))===false){Q.rush=null;return}globalThis.Q59FX?.rushHit(e);e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,marine('#df9770'),75,.44);q4Sfx('heavy');Q.rush=null;return}
+ if(!visible(p,e)){Q.rush=null;return}const dx=(e.x-p.x)/d,dy=(e.y-p.y)/d,step=Math.min(d-reach,720*dt),before={x:p.x,y:p.y};p.dx=dx;p.dy=dy;p.face=IX*dx+IY*dy<0?-1:1;p.inv=Math.max(p.inv,.18);p.attack=.14;moveO(p,dx*step,dy*step,16);if(dist(p,before)<.01)Q.rush=null;else burst(before.x,before.y,marine('#d79070'),3)
 }
 function updateAlly(dt){
  const a=Q.ally;if(!a)return;

@@ -124,7 +124,7 @@ function clearCall(){
 // The last hit leaves an afterimage in the puddle. Snapshot just the
 // coordinates and ink, so a freed enemy can never become a live target again.
 function imprint(e,txt,sub,large=false){
- const ink=['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff','#8ce9d5'][active];
+ const ink=globalThis.Q59FX?.cosmetic?.(active)?.[0]||['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff','#8ce9d5'][active];
  return {t:0,age:0,txt,sub,large,hero:active,ink,x:e.x,y:e.y,dir:player.face||1};
 }
 const styles=[
@@ -224,7 +224,7 @@ attack=function(){
  const mult=[1,1.12,1.65][step];c.atk*=mult;J.fin=step===2;
  try{_attack()}finally{c.atk/=mult;J.fin=false}
  player.q4step=step;
- if(step===2){ring(player.x+player.dx*30,player.y+player.dy*30,over>0?'#c4ff64':'#ff9a5d',96,.32);sfx([[120,.16,'sawtooth',.05],[260,.08,'square',.03]])}
+ if(step===2){ring(player.x+player.dx*30,player.y+player.dy*30,globalThis.Q59FX?.cosmetic?.(0)?.[0]||(over>0?'#c4ff64':'#ff9a5d'),96,.32);sfx([[120,.16,'sawtooth',.05],[260,.08,'square',.03]])}
  else sfx([[300+step*60,.05,'square',.02]]);
 };
 
@@ -373,7 +373,7 @@ function drawReadability(){
   }
  }
  if(overlap){
-  const col=chars[active].color;
+  const col=globalThis.Q59FX?.cosmetic?.(active)?.[0]||chars[active].color;
   for(const [ink,w] of [['#0b1018',5],[col,2.5]]){
    ctx.strokeStyle=ink;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(g[0],g[1],21,10,0,.12*Math.PI,.88*Math.PI);ctx.stroke();
    ctx.beginPath();ctx.moveTo(p[0]-6,p[1]-85);ctx.lineTo(p[0],p[1]-78);ctx.lineTo(p[0]+6,p[1]-85);ctx.stroke();

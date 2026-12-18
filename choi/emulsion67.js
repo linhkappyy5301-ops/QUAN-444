@@ -231,7 +231,8 @@
   return e.kind==='evolve'&&motifs[e.i]?true:other.apply(this,arguments);
  };
  actor57=function(i,o,t,q,pose,h,moving,alpha,isPlayer){
-  if(isPlayer&&mode==='play'&&over>0&&!juice.reduce&&motifs[i]){
+  // The two ultimate costumes already paint a custom silhouette in this pass.
+  if(isPlayer&&mode==='play'&&over>0&&!juice.reduce&&motifs[i]&&!(G.Q83&&fx.cosmetic?.(i))){
    const e=fx.evolution(i);
    if(e){
     const age=Math.floor(e.age*24+1e-6)/24;

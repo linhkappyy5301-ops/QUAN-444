@@ -23,7 +23,8 @@
   ['#f2fffb','#8ce9d5','#4c9e8c']
  ];
  const OUTLINE='#120a10';
- const ink=i=>INK[i]||INK[0];
+ const sea=['#ebffff','#46c9ff','#387bff'],moon=['#fff9e0','#c0afff','#91f9d6'];
+ const ink=i=>i===0&&G.Q59FX?.cosmetic?.(i)?sea:i===2&&G.Q59FX?.cosmetic?.(i)?moon:INK[i]||INK[0];
 
  // ---------- Pools (preallocated; no per-hit allocation) ----------
  const MAXP=touch?26:52,MAXS=6,MAXF=touch?4:8;
@@ -246,7 +247,7 @@
    ctx.font='900 '+size.toFixed(1)+'px QPunk, sans-serif';
    const txt=crit?n.h78+'!':n.h78,hero=n.h78hero;
    ctx.lineWidth=size*.34;ctx.strokeStyle=OUTLINE;ctx.strokeText(txt,x,y);
-   ctx.lineWidth=size*.13;ctx.strokeStyle=hero<0?'#6fd8b4':crit?'#ff5a2a':RIM[hero]||RIM[0];ctx.strokeText(txt,x,y);
+   ctx.lineWidth=size*.13;ctx.strokeStyle=hero<0?'#6fd8b4':G.Q59FX?.cosmetic?.(hero)?.[1]||(crit?'#ff5a2a':RIM[hero]||RIM[0]);ctx.strokeText(txt,x,y);
    ctx.fillStyle=k<.06&&!calm()?'#ffffff':hero<0?'#c9f5e4':crit?'#ffe36a':'#fff6ea';ctx.fillText(txt,x,y);
   }
  }
