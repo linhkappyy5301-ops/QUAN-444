@@ -96,6 +96,51 @@
   light(3,u-7,v,9,8,a*.66);light(1,u,v,12,9,a);light(0,u+6,v+4,18,5,a*.67);
   glint(u,v,1.25,a);
  }
+ // The clock lens tracks a pier across three planes (mist, roofs, rail).
+ // Read coordinates on entry only. Never move the controls with the beam.
+ let sight=null,angle=1.27,reach=504;
+ function aim(e){
+  if(!active||active===street||still||e.pointerType==='touch')return;
+  const pin=e.target.closest?.('.pier72');
+  if(!pin)return;
+  if(e.type==='focusout'||e.type==='pointerout'){
+   if(sight?.pin===pin&&!pin.contains(e.relatedTarget))sight=null;
+   return;
+  }
+  if(sight?.pin===pin)return;
+  const sea=active.getBoundingClientRect(),r=(pin.querySelector('.disc72')||pin).getBoundingClientRect();
+  if(!sea.width||!sea.height)return;
+  const x=(r.left+r.width/2-sea.left)*1536/sea.width-805;
+  const y=(r.top+r.height/2-sea.top)*1024/sea.height-270;
+  sight={pin,angle:Math.atan2(y,x),reach:Math.hypot(x,y)};
+ }
+ for(const evt of ['focusin','focusout','pointerover','pointerout'])life.addEventListener(evt,aim,{passive:true});
+ function watchLight(t){
+  const turn=(sight?.angle??(pi*.5+sin(t*.47)*1.21))-angle;
+  angle+=Math.atan2(sin(turn),Math.cos(turn))*.34;
+  reach+=((sight?.reach??(537+32*sin(t)))-reach)*.31;
+  const power=sight ? .99 : .68+.13*sin(t*1.83);
+  pen.save();pen.translate(805,270);pen.rotate(angle);
+  const end=reach*1.14,spread=end*.139;
+  const haze=pen.createLinearGradient(0,0,end,0);
+  haze.addColorStop(0,'#fcffe9c4');haze.addColorStop(.12,'#f6ffb851');
+  haze.addColorStop(.42,'#96ffc22a');haze.addColorStop(.85,'#74ffbc19');haze.addColorStop(1,'#88ff9c00');
+  pen.fillStyle=haze;
+  for(const scale of [1,.82,.66,.23]){
+   const w=spread*scale;
+   pen.globalAlpha=power*(scale<.3 ? .16 : .36);
+   pen.beginPath();pen.moveTo(0,-4);pen.lineTo(end,-w);pen.lineTo(end,w);pen.lineTo(0,4);pen.fill();
+  }
+  for(let j=1;j<=23;j++){
+   const f=frac(.104*t+.371*j),y=sin(j*43+t*.83)*spread*f*.82;
+   pen.globalAlpha=sin(f*pi)*power*.7;pen.fillStyle=colors[j%2?2:5];pen.fillRect(reach*f,y,2.5,1.7);
+  }
+  pen.restore();
+  const ax=805+Math.cos(angle)*reach,ay=270+sin(angle)*reach;
+  light(5,805,270,47,46,power);light(1,805,270,84,4,power);glint(805,270,3.5,power);
+  light(2,ax,ay,115,62,power*.57);
+  if(sight)light(5,ax,ay,67,49,power*.7);
+ }
  function harbor(terrain,t){
   pen.globalCompositeOperation='lighter';
   windows.forEach(([x,y,color],i)=>{
@@ -107,6 +152,7 @@
   light(night?4:0,499,213,474,173,night ? .16 : .24);
   light(2,317,548,170,111,.18);light(0,1138,606,163,83,.19);
   for(let i=0;i<streets.length;i++)traffic(streets[i],t,i);
+  watchLight(t);
   // Mắt đảo, with a reflection that breathes in phase with the iris.
   const beat=.5+.5*sin(1.56*t);
   light(2,775,847,66,56,.44+.43*beat);
@@ -181,7 +227,7 @@
   if(active===target&&still===pause)return;
   cancelAnimationFrame(frame);
   if(active){active.classList.remove('underway90');surface.remove();surface=pen=null}
-  still=pause;active=target;
+  still=pause;active=target;sight=null;angle=1.27;reach=504;
   if(!active)return;
   const port=active!==street;
   night=port&&!!active.closest('.dark72');

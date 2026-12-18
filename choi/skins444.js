@@ -18,9 +18,12 @@ const rewardSkins={
 const reward=id=>Object.hasOwn(rewardSkins,id)?rewardSkins[id]:null;
 const reduced83=()=>globalThis.Q83?.low()||document.body?.classList.contains('ui57-still');
 const clock83=()=>reduced83()?0:(typeof mode!=='undefined'&&mode==='play'?globalThis.Q4J?.state?.clock||0:performance.now()*.001);
+// Hắc Hóa and Anh Hùng retain the full pre-9.4 cels and stock HUD portraits.
+// Check the equipped outfit, since Bến Cảng borrows sheets from other outfits.
+const classicHead=id=>id==='hac-hoa'||id==='anh-hung';
 function costume(c,id,im,r,k,evo,w,h,anchor,time){
  const art=id==='ben-cang'?globalThis.Q83Port:id==='trang-non'?globalThis.Q83Moon:null;
- if(evo&&globalThis.Q444Heads?.paint(c,id,{im,r,k,w,h,anchor,time:time??clock83(),still:!!reduced83()},art))return true;
+ if(evo&&!classicHead(id)&&globalThis.Q444Heads?.paint(c,id,{im,r,k,w,h,anchor,time:time??clock83(),still:!!reduced83()},art))return true;
  if(art)return art.paint(c,{im,r,k,evo,w,h,anchor,time:time??clock83(),still:!!reduced83()});
  c.drawImage(im,...r,-w*anchor,-h,w,h);
 }
@@ -470,6 +473,7 @@ function refresh(){
    }else pen.drawImage(im,...r,0,0,r[2],r[3]);
    const url=cut.toDataURL('image/png');
    document.querySelectorAll(selector).forEach(el=>{if(el.src!==url)el.src=url});
+   if(!i&&classicHead(id))return;
    for(const row of i||reward(id)?['human','elf']:['elf']){
     const evo=row==='elf',cell=i?data[id][row][0]:DATA[source(id,evo)][evo?'quai':'human'][0];
     const [x,y,w,h]=cell,size=reward(id)?h*(i?.67:evo?.81:.6):Math.min(w,h*.64);

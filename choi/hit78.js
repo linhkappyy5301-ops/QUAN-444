@@ -233,7 +233,7 @@
  }
  const RIM=['#ff2b36','#5feaff','#8fc8ff','#ffd84a','#d08cff','#6fe0c6'];
  function paintNumbers(){
-  const base=17;
+  const base=VW<VH?17:16;
   ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.lineJoin='round';
   for(const n of J.nums){
    if(!n.h78||n.txt!=='')continue;
@@ -241,13 +241,23 @@
    const q=pr(n.x,n.y,n.z);
    const pop=calm()?1:k<.12?1.55-.55*out(k/.12):1;
    const rise=calm()?18*k:38*out(k*1.4),drift=calm()?0:n.h78dir*10*out(k*1.6);
-   const x=q[0]+(n.dx||0)+drift,y=q[1]+(n.dy||0)-rise;
-   const size=(crit?base*1.25:base)*pop;
+   const x=Math.round(q[0]+(n.dx||0)+drift),y=Math.round(q[1]+(n.dy||0)-rise);
+   const size=Math.round((crit?base*1.24:base)*pop);
    ctx.globalAlpha=k<.62?1:Math.max(0,1-(k-.62)/.38);
-   ctx.font='900 '+size.toFixed(1)+'px QPunk, sans-serif';
+   ctx.font='800 '+size+'px "Q444 Ben Tau Punk", "Q444 Ben Tau", QUI, sans-serif';
    const txt=crit?n.h78+'!':n.h78,hero=n.h78hero;
-   ctx.lineWidth=size*.34;ctx.strokeStyle=OUTLINE;ctx.strokeText(txt,x,y);
-   ctx.lineWidth=size*.13;ctx.strokeStyle=hero<0?'#6fd8b4':G.Q59FX?.cosmetic?.(hero)?.[1]||(crit?'#ff5a2a':RIM[hero]||RIM[0]);ctx.strokeText(txt,x,y);
+   const rim=hero<0?'#6fd8b4':G.Q59FX?.cosmetic?.(hero)?.[1]||(crit?'#ff5a2a':RIM[hero]||RIM[0]);
+   // Two broken brush marks underline a critical. Length follows the number
+   // of digits without measuring a moving string on every frame.
+   if(crit){
+    const w=(.18+.24*txt.length)*size;
+    ctx.beginPath();ctx.moveTo(x-w-4,y+3);ctx.lineTo(x+w+4,y-2);
+    ctx.lineTo(x+w-2,y+3);ctx.lineTo(x-w-1,y+5);
+    ctx.moveTo(x+w*.14,y+6);ctx.lineTo(x+w+2,y+4);ctx.lineTo(x+w-4,y+7);
+    ctx.fillStyle=rim;ctx.fill()
+   }
+   ctx.lineWidth=size*.28;ctx.strokeStyle=OUTLINE;ctx.strokeText(txt,x,y);
+   ctx.lineWidth=size*.1;ctx.strokeStyle=rim;ctx.strokeText(txt,x,y+.5);
    ctx.fillStyle=k<.06&&!calm()?'#ffffff':hero<0?'#c9f5e4':crit?'#ffe36a':'#fff6ea';ctx.fillText(txt,x,y);
   }
  }

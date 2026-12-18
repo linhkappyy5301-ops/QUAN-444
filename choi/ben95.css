@@ -1,11 +1,15 @@
 /* Bến Tôn Đản. The sign painter's alphabet is reserved for signs, verbs and
    names. Narrative, counters and user names retain mixed case. */
 @font-face{
+ font-family:"Q444 Ben Tau Punk";src:url("assets/fonts/Q444BenTauPunk.woff2") format("woff2");
+ font-weight:800;font-style:normal;font-display:swap
+}
+@font-face{
  font-family:"Q444 Ben Tau";src:url("assets/fonts/Q444BenTau.woff2") format("woff2");
  font-weight:800;font-style:normal;font-display:swap
 }
 body{
- --ben95:"Q444 Ben Tau",Hem444Panel,QUI,sans-serif;
+ --ben95:"Q444 Ben Tau Punk","Q444 Ben Tau",Hem444Panel,QUI,sans-serif;
  --iron95:var(--grain444),linear-gradient(115deg,#1e3435,#0d1d21 55%,#101b20);
  --copper95:#f9b573;
  --stitch95:repeating-linear-gradient(90deg,#db9a595e 0 5px,transparent 5px 9px);
@@ -45,7 +49,7 @@ body:not(.ui57-contrast) dialog#tk77gate,body:not(.ui57-contrast) dialog#tk77day
  background:url(assets/dau95.svg) center/contain no-repeat;opacity:.86;pointer-events:none
 }
 #tk77gate header{font-size:.8em;text-transform:uppercase;color:var(--copper95);letter-spacing:.115em}
-#tk77gate h2{font-size:clamp(26px,4.6dvh,42px);margin:.5em 0 .1em;text-shadow:0 2px #120d08}
+#tk77gate h2{font-size:clamp(24px,4dvh,37px);margin:.5em 0 .1em;text-shadow:0 2px #120d08}
 #tk77gate .tk77lead{color:#d7e1cf;margin:.35em 0 1em;line-height:1.35}
 #tk77gate .tk77form input{background:#051215df;border:1px solid #8b795e;box-shadow:inset 3px 0 #91634544}
 #tk77gate .tk77form input::placeholder{color:#a8b2ae}

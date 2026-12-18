@@ -448,6 +448,9 @@ function reflection(s){
  }
  ctx.restore();
 }
+// The same slashed display face as the contract desk, with a narrow fallback
+// while the WOFF2 loads. These labels share no clock with the strike itself.
+const type96='px "Q444 Ben Tau Punk", "Q444 Ben Tau", QUI, sans-serif';
 // A screen-space ticket stays still during camera shake. Cache its placement
 // for one room clear, including a resize when a phone turns sideways.
 function ticket(s){
@@ -456,7 +459,7 @@ function ticket(s){
  const small=VH<470,scale=Math.min(1,VW/444,small?.84:1);
  const sub=!!s.sub,H=sub?76:58;
  ctx.save();
- ctx.textAlign='center';ctx.font='31px Hem444Panel, Hem444, sans-serif';
+ ctx.textAlign='center';ctx.font='800 28'+type96;
  if(!s.layout||s.layout.w!==VW||s.layout.h!==VH){
   const text=ctx.measureText(s.txt).width;
   const width=clamp(text+98,sub?322:244,396);
@@ -480,7 +483,7 @@ function ticket(s){
  ctx.strokeStyle=s.ink;ctx.lineWidth=2;
  ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle=s.ink;ctx.fillRect(-11,-10,22,1);ctx.fillRect(-11,9,22,1);
- ctx.font='16px Hem444Panel, sans-serif';ctx.fillText('444',0,6,29);ctx.restore();
+ ctx.font='800 15'+type96;ctx.fillText('444',0,5,29);ctx.restore();
  ctx.fillStyle='#fff3da';ctx.fillText(s.txt,22,sub?6:12,width-79);
  if(sub){
   ctx.fillStyle=s.ink;ctx.font='700 15px QUI, sans-serif';
@@ -488,14 +491,51 @@ function ticket(s){
  }
  ctx.restore();
 }
+// A torn ticket at the outer edge, away from the leader and the exit arrow.
+// The drying ink at the bottom tracks the full 2.8 s window continuously.
+function streak96(){
+ const inset=typeof U4V!=='undefined'&&U4V.right?U4V.right/(U4V.px||1):0;
+ const x=VW-47-inset,y=Math.round(VH*(VH>VW?.354:.395));
+ const k=clamp(J.comboT/2.8,0,1);
+ const punch=J.combo>=8?'#ff704e':J.combo>=5?'#ffd468':'#acf7d2';
+ ctx.save();ctx.translate(x,y);
+ strokeInk('#080c13ed',-32,-21,-15,-23,-26,-30,35,-35,29,-21,34,-22,27,10,-32,12,-27,6,-39,7,-28,0);
+ strokeInk('#49211b',-26,-18,30,-24,25,1,-28,4);
+ strokeInk('#100f16',-19,-18,30,-21,23,3,-34,5);
+ strokeInk(punch,-24,-33,24,-35,17,-22,-20,-20,-17,-23,-27,-22);
+ ctx.fillStyle='#141019';ctx.font='800 12'+type96;ctx.fillText('NHỊP',-2,-23);
+ ctx.font='800 26'+type96;
+ ctx.strokeStyle='#100c11';ctx.lineWidth=3.5;
+ const txt='×'+J.combo;
+ ctx.strokeText(txt,0,0,44);ctx.fillStyle=punch;ctx.fillText(txt,1,1,44);
+ ctx.fillStyle='#fff4d6';ctx.fillText(txt,0,-1,44);
+ for(let i=0;i<3;i++){
+  const a=26+i*4;strokeInk(i===0?'#ff633c':punch,a,-34,a+3,-34,a-2,-25,a-5,-25);
+ }
+ ctx.fillStyle='#512f2b';ctx.fillRect(-25,5,50,3);
+ ctx.fillStyle=punch;ctx.fillRect(-25,5,50*k,3);
+ ctx.restore()
+}
 function drawFX(t){
  if(J.stamp&&mode==='play')reflection(J.stamp);
- ctx.save();ctx.textAlign='center';
- for(const n of J.nums){const k=n.t/n.max,q=pr(n.x,n.y,n.z+k*34);q[0]+=n.dx||0;q[1]+=n.dy||0;ctx.globalAlpha=Math.min(1,(1-k)*1.6);ctx.font=(n.big?'900 ':'800 ')+(n.big?17:13)*(!J.reduce&&k<.15?1.25-k:1)+'px QPunk, sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#0b0a10';ctx.strokeText(n.txt,q[0],q[1]);ctx.fillStyle=n.col;ctx.fillText(n.txt,q[0],q[1])}
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.lineJoin='round';
+ const phone=VW<VH;
+ for(const n of J.nums){
+  // hit78 owns the numeric cels. Avoid issuing two empty text draws per hit.
+  if(n.txt==='')continue;
+  const k=n.t/n.max,q=pr(n.x,n.y,n.z+k*34);
+  const size=(n.big?16:12)+(phone?1:0);
+  const px=Math.round(size*(!J.reduce&&k<.15?1.2-k:1));
+  const maxWidth=Math.max(36,n.w+9),margin=maxWidth/2+3;
+  const rawX=q[0]+(n.dx||0);
+  const x=Math.round(q[0]<0||q[0]>VW?rawX:clamp(rawX,margin,VW-margin));
+  const y=Math.round(q[1]+(n.dy||0));
+  ctx.globalAlpha=Math.min(1,(1-k)*1.6);ctx.font='800 '+px+type96;
+  ctx.lineWidth=3;ctx.strokeStyle='#090b11';
+  ctx.strokeText(n.txt,x,y,maxWidth);ctx.fillStyle=n.col;ctx.fillText(n.txt,x,y,maxWidth);
+ }
  ctx.globalAlpha=1;
- // NHỊP (combo) bên phải
- if(J.combo>=2){const k=clamp(J.comboT/2.8,0,1),x=VW-92,y=VH*.42;ctx.font='30px Hem444, QPunk, sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#0b0a10';ctx.strokeText('×'+J.combo,x,y);ctx.fillStyle=J.combo>=8?'#ff6a5a':J.combo>=5?'#ffd36a':'#e9f3c8';ctx.fillText('×'+J.combo,x,y);ctx.font='800 11px QPunk, sans-serif';ctx.fillStyle='#d9c6a2';ctx.fillText('NHỊP',x,y-30);ctx.fillStyle='#1a1418';ctx.fillRect(x-36,y+8,72,4);ctx.fillStyle='#ffd36a';ctx.fillRect(x-36,y+8,72*k,4)}
-
+ if(J.combo>=2)streak96();
  ctx.restore();
  // máu thấp: viền đỏ đập theo nhịp tim
  const c=party[active];if(c&&c.hp>0&&c.hp<c.maxhp*.3){const p=J.reduce?.35:.5+.5*Math.sin(t*7.2),g=ctx.createRadialGradient(VW/2,VH/2,VH*.3,VW/2,VH/2,VW*.62);g.addColorStop(0,'transparent');g.addColorStop(1,'rgba(160,10,30,'+(.25+.2*p)+')');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
@@ -506,7 +546,7 @@ function drawDying(t){
  J.dieFrame=t;
  const k=Math.min(1,J.dieT/1.1);ctx.fillStyle='rgba(20,0,6,'+(.35+k*.45)+')';ctx.fillRect(0,0,VW,VH);
  if(!J.reduce)for(let i=0;i<14;i++){const y=rnd()*VH;ctx.fillStyle=rnd()<.5?'rgba(255,60,80,.25)':'rgba(120,255,220,.18)';ctx.fillRect(0,y,VW,1+rnd()*3)}
- ctx.save();ctx.textAlign='center';ctx.font='44px Hem444, QPunk, sans-serif';const x=VW/2,y=VH*.46,j=J.reduce?0:(rnd()-.5)*6;ctx.fillStyle='#ff3a5a';ctx.fillText('TÍN HIỆU MẤT',x+j+3,y,VW*.91);ctx.fillStyle='#4affe0';ctx.fillText('TÍN HIỆU MẤT',x-j-3,y,VW*.91);ctx.fillStyle='#f4ead8';ctx.fillText('TÍN HIỆU MẤT',x,y,VW*.91);ctx.font='800 13px QPunk, sans-serif';ctx.fillStyle='#d9c6a2';ctx.fillText('REC ● '+new Date(Date.UTC(0,0,1,4,44,Math.floor(gameTime))).toISOString().slice(11,19),x,y+30);ctx.restore();
+ ctx.save();ctx.textAlign='center';ctx.font='800 40'+type96;const x=VW/2,y=VH*.46,j=J.reduce?0:(rnd()-.5)*6;ctx.fillStyle='#ff3a5a';ctx.fillText('TÍN HIỆU MẤT',x+j+3,y,VW*.91);ctx.fillStyle='#4affe0';ctx.fillText('TÍN HIỆU MẤT',x-j-3,y,VW*.91);ctx.fillStyle='#f4ead8';ctx.fillText('TÍN HIỆU MẤT',x,y,VW*.91);ctx.font='800 13px QPunk, sans-serif';ctx.fillStyle='#d9c6a2';ctx.fillText('REC ● '+new Date(Date.UTC(0,0,1,4,44,Math.floor(gameTime))).toISOString().slice(11,19),x,y+30);ctx.restore();
  if(J.dieT>1.15){J.dying=false;mode='play';_finish(false)}}
 
 // ---------- Mẹo cho người mới (mỗi mẹo hiện một lần) ----------

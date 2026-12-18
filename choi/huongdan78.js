@@ -110,9 +110,9 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Chọn','Chạm <b>Nhận kèo</b> trên bản đồ để xem <b>3 hồ sơ ngẫu nhiên</b>. Muốn đổi kèo, chọn <b>Bốc lại</b>.'],
- ['Lượt','Mỗi ngày có <b>1 lượt sáng</b> và <b>1 lượt tối</b>. Mỗi kèo tốn 1 lượt. Xem hồ sơ miễn phí.'],
- ['Vụ án','Thắng kèo <b>Săn quái</b> hoặc đào trúng đá được <b>1 manh mối</b>. Mốc <b>2</b> và <b>4</b> đổi kết truyện.']
+ ['Chọn','Chạm <b>Nhận kèo</b> trên đảo.','Xem <b>3 hồ sơ ngẫu nhiên</b>.','Chọn <b>Bốc lại</b> để đổi kèo.'],
+ ['Lượt','<b>1 lượt sáng</b> và <b>1 lượt tối</b>.','Mỗi kèo tốn 1 lượt.','Xem hồ sơ miễn phí.'],
+ ['Vụ án','Thắng <b>Săn quái</b> hoặc đào trúng đá','để lấy <b>1 manh mối</b>.','Mốc <b>2</b> và <b>4</b> đổi kết truyện.']
 ];
 const TIPS=[
  ['Chọn kèo theo phần thưởng','Săn quái để kiếm XP. Săn ảnh lấy điểm nghiên cứu. Đào đá kiếm tinh thể. Làm thêm kiếm xu bằng cách giao cơm hoặc phát tờ rơi.'],
@@ -136,7 +136,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const rows=list=>'<dl class="keys78">'+list.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
 function dayHTML(){
  return '<div class="day78"><h3>Chơi một tuần trên đảo</h3><dl>'+
-  LOOP.map(([name,tip])=>'<div><dt>'+name+'</dt><dd>'+tip+'</dd></div>').join('')+
+  LOOP.map(([name,...tips])=>'<div><dt>'+name+'</dt><dd>'+tips.map(line=>'<span>'+line+'</span>').join(' ')+'</dd></div>').join('')+
   '</dl><p>Hết tối Chủ nhật, <b>Tổng kết tuần</b> tự mở. Chọn <b>Sang tuần</b> để chơi tiếp.</p></div>';
 }
 function collectionHTML(){

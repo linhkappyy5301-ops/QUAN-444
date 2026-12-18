@@ -1,5 +1,5 @@
 // Fresh local/public profile smoke. Usage: node tests/flow90.cjs [pc | phone]
-// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=9.5.0 node tests/flow90.cjs
+// Q444_URL=https://linhkappyy5301-ops.github.io/QUAN-444/choi/?v=9.6.0 node tests/flow90.cjs
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const url=process.env.Q444_URL,root=path.resolve(__dirname,'../choi'),out=path.join(__dirname,'../qa',url?'live92':'smoke92');
@@ -30,14 +30,15 @@ async function check(b,width){
  }
  try{
   await p.goto(url||'http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded',timeout:140000});
-  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.5\.0/);
-  const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95)\.(css|js)$/.test(a)));
+  const ver=await p.locator('.ldTitleFooter').textContent();log(ver);assert.match(ver,/9\.6\.0/);
+  const modules=await p.evaluate(()=>[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>(e.src||e.href).split('/').at(-1).split('?')[0]).filter(a=>/(90|95|96)\.(css|js)$/.test(a)));
   log('modules',modules);assert(modules.includes('home90.js')&&modules.includes('hud90.css')&&modules.includes('lens90.js'));
-  for(const asset of ['ben95.js','ben95.css','board95.css','hud95.css'])assert(modules.includes(asset),asset);
+  for(const asset of ['ben95.js','ben95.css','board95.css','hud95.css','punk96.css','letters96.js','mau-sat96.css',
+    'toxic-board96.css','toxic-lab96.css','toxic-hud96.css'])assert(modules.includes(asset),asset);
   await p.locator('#tk77gateTitle').waitFor({state:'visible'});
   const display=await p.evaluate(async()=>{
-   const faces=await document.fonts.load('800 24px "Q444 Ben Tau"','QUẬN 444 BẾN TÀU');
-   return faces.length>0&&getComputedStyle(document.querySelector('#tk77gateTitle')).fontFamily.includes('Q444 Ben Tau')&&
+   const faces=await document.fonts.load('800 24px "Q444 Ben Tau Punk"','QUẬN 444 BẾN TÀU');
+   return faces.length>0&&getComputedStyle(document.querySelector('#tk77gateTitle')).fontFamily.includes('Q444 Ben Tau Punk')&&
     ['relief','overhead','strike'].every(method=>typeof globalThis.Q95Ben?.[method]==='function')
   });
   assert(display,'display font or lighting module unavailable');
@@ -57,6 +58,20 @@ async function check(b,width){
    for(const [kind,label]of hand)assert.equal(label,({hunt:'SĂN QUÁI',mine:'ĐÀO ĐÁ',rice:'LÀM THÊM',leaf:'LÀM THÊM',photo:'SĂN ẢNH'})[kind]);
   }
   await dossiers();assert.equal(await p.locator('canvas.light90').count(),0);await snap('board');
+  // Stress the actual slots with three seven-word names. The next draw
+  // repaints these headings from the unchanged in-memory offers.
+  const lines=await p.locator('#dialog .mission60 .name60').evaluateAll(async labels=>{
+   const names=['Người khách không tên ở Tôn Đản','Tiếng chuông cuối cùng ngoài bến tàu','Quái vật dưới chân cầu Khánh Hội'];
+   labels.forEach((el,i)=>el.textContent=names[i]);
+   await document.fonts.ready;
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   return labels.map(el=>{
+    const line=document.createRange();line.selectNodeContents(el);
+    const bounds=el.getBoundingClientRect(),ink=line.getBoundingClientRect();
+    return line.getClientRects().length===1&&ink.left>=bounds.left-1&&ink.right<=bounds.right+1;
+   });
+  });
+  assert.deepEqual(lines,[true,true,true],'mission titles must fit one line');
   await click('#draw87');await wait(1000);await dossiers();await snap('redraw');
   await click('[data-kind87=hunt]');await p.waitForFunction(()=>mode==='brief');await wait(400);await snap('brief');log('brief',await steps());
   await click(p.locator('#dialog button').filter({hasText:/ĐỔI ĐỒ|CHỌN TRANG BỊ/i}));
