@@ -586,6 +586,7 @@
  async function listen(m){
   if(audio){stop();return}
   if(mute||!G.Q444Score?.level()){status('Bật âm thanh và tăng âm lượng trong Cài đặt để nghe.');return}
+  stopStation();
   ldStartMusic(stage);
   const M=G.Q4Music?._M,c=M?.ctx;
   if(!c||!M.comp){status('Thiết bị chưa mở âm thanh. Thử chạm nghe lại nha.');return}
@@ -623,7 +624,7 @@
   }catch{if(audio===a){stop();status('Chưa nghe được. Kiểm tra mạng rồi thử lại nha.')}}
  }
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stop()});
- G.addEventListener('pagehide',stop);
+ G.addEventListener('pagehide',()=>{stopStation();stop()});
  G.addEventListener('keyup',()=>{if(audio&&mute)stop()});
 
  // Native dialog keeps all weekly input out of the combat layer. The existing
@@ -657,6 +658,31 @@
  const weekdayBg=['tape/dawn','ban71/z3a','ban71/z0a','xuan-ve','ban71/z2b','ban71/z3a','tape/dawn'];
  const nightBg=['ban71/z0b','ghost/thuthiem','ban71/z2a','ban71/z1b','story/hem-dem','xuan-ve','ghost/thuthiem'];
  const albumPage=()=>view==='book'&&tab==='album';
+ // The live station belongs to the score. It never edits the weekly mix or its unlocks.
+ function station(){
+  return '<section id="l72station" aria-label="Nghe Radio 444">'+
+   '<div><small><i></i><span>Đài Tín · Ngẫu nhiên</span></small>'+
+   '<b role="status" aria-atomic="true">Ưu tiên bài ít nghe</b></div>'+
+   button('station','<span>Bật đài</span>','l72primary','aria-label="Bật đài phát ngẫu nhiên các bài ít nghe"')+
+   button('silence','Dừng','','hidden aria-label="Dừng phát đài"')+'</section>';
+ }
+ function refreshStation(error){
+  const el=by('l72station');
+  if(!el||!dlg.open||view!=='radio')return;
+  const state=G.Q444Score?.radioState?.(),on=!!state?.active;
+  const toggle=el.querySelector('[data-life=station]'),end=el.querySelector('[data-life=silence]');
+  el.classList.toggle('live72',on);
+  el.querySelector('small span').textContent=on?(state.tuning?'Đài Tín · Đang dò sóng…':'Đài Tín · Đang phát'):'Đài Tín · Ngẫu nhiên';
+  el.querySelector('b').textContent=error||(on?state.title||'Đang bắt sóng…':'Ưu tiên bài ít nghe');
+  toggle.querySelector('span').textContent=on?'Bài khác':'Bật đài';
+  toggle.setAttribute('aria-label',on?'Phát bài ít nghe tiếp theo':'Bật đài phát ngẫu nhiên các bài ít nghe');
+  if(!on&&doc.activeElement===end)toggle.focus({preventScroll:true});
+  end.hidden=!on;
+ }
+ function stopStation(){
+  if(G.Q444Score?.radioState?.()?.active)G.Q444Score.radioStop();
+ }
+ doc.addEventListener('q444radio',()=>refreshStation());
  function cover(){
   const scene=albumPage()?1:view==='mission'?s.hero:null;
   const shown=view==='result'?s.slot-1:s.slot;
@@ -692,8 +718,10 @@
    quote=s.rep>=2?'Thu bài rồi nhận kèo Diễn live để tăng sát thương.':'Thu một mình +1 tiếng tăm, có Dacol +2. Đủ 2 thì đi diễn.';
   }
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
-   '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i><div class="l72sign"><i></i>'+esc(sign)+'</div>'+
-   (rec?cassette(w,view==='radio'?s.tapes[tape]:view==='result'?s.mix:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>')+
+   '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i>'+
+   (view==='radio'?station()+'<div class="l72reel">'+cassette(w,m)+'</div>':
+   '<div class="l72sign"><i></i>'+esc(sign)+'</div>'+
+   (rec?cassette(w,view==='result'?s.mix:edit):'<canvas id="l72actor" aria-hidden="true" width="450" height="340"></canvas>'))+
    '<div class="l72caption"><small>'+esc(source)+'</small><p>'+esc(quote)+'</p></div></section>';
  }
  function cassette(w,m){
@@ -735,7 +763,7 @@
   }else goto('home');
  }
  function film(auto=false){
-  stop();cancelAnimationFrame(sceneFrame);view='cinema';
+  stopStation();stop();cancelAnimationFrame(sceneFrame);view='cinema';
   G.Q794Scene.play(dlg,s.week,()=>{if(dlg.open&&view==='cinema')goto('home')},auto);
  }
  function opening(){
@@ -933,6 +961,7 @@
     (done?button('week','Sang tuần '+(s.week+1)+(s.tapes[0]?.witness?' · +1 manh mối':'')+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }
  function render(focusCode){
+  if(view!=='radio')stopStation();
   stop();cancelAnimationFrame(sceneFrame);
   const map=view==='home'||view==='arrival';
   const alert=offline?'Máy đang chặn lưu. Tiến độ chỉ giữ tới lúc tải lại.':conflict?'Lịch đã đổi ở tab khác. Kiểm tra lại lượt nha.':'';
@@ -960,7 +989,8 @@
   dlg.innerHTML='<div class="l72wrap" data-screen="'+view+'">'+header+cover()+'<section class="l72panel">'+
    (alert?'<small role="alert">'+alert+'</small>':'')+panel+'</section>'+footer+'</div>';
   if(dlg.open){
-   const target=(focusCode&&dlg.querySelector('[data-life="'+focusCode+'"]'))||dlg.querySelector('.l72panel button:not(:disabled)');
+   if(view==='radio')refreshStation();
+   const target=(focusCode&&dlg.querySelector('[data-life="'+focusCode+'"]'))||dlg.querySelector('[data-life=station],.l72panel button:not(:disabled)');
    target?.focus?.({preventScroll:true});
    if(albumPage())G.Q78Album.illustrate(dlg);
    animateActor();
@@ -981,7 +1011,7 @@
   }
   render(focusCode);
  }
- function clear(){stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
+ function clear(){stopStation();stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
  function close(){if(dlg.open){clear();dlg.close()}}
  function open(resume=false){
   if(!native||mode!=='menu'||dlg.open||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
@@ -1055,6 +1085,14 @@
    if(ok)G.Q79News?.island(dlg,s);
    return;
   }
+  if(cmd==='station'&&view==='radio'){
+   if(mute||!G.Q444Score?.level()){refreshStation('Bật âm thanh trong Cài đặt');return}
+   stop();audioStart();
+   G.Q444Score.radioStart?.();
+   refreshStation(G.Q444Score.radioState?.()?.active?'':'Chưa bắt được sóng. Thử lại nha.');
+   return;
+  }
+  if(cmd==='silence'&&view==='radio'){stopStation();refreshStation();return}
   if(cmd==='listen'){listen(view==='studio'?edit:s.tapes[tape]);return}
   if(cmd==='week'){if(nextWeek())land();else goto('home');return}
   if(cmd==='track'){

@@ -8,7 +8,7 @@
   {title:'Xác thiên thần',beat:'nhac/783/xac-bed.mp3',vocal:'nhac/783/xac-a.mp3'},
   {title:'Thần chết không có miệng!',beat:'nhac/783/than-bed.mp3',vocal:'nhac/783/than-a.mp3'},
   {title:'Save My Soul!',beat:'nhac/783/save-bed.mp3',vocal:'nhac/783/save-a.mp3'},
-  {title:'Tết đến rồi!',beat:'nhac/444/tet-high.mp3',vocal:null},
+  {title:'Tết Đến Rồi! ft. BIG GRIMM',beat:'nhac/803/tet-bed.mp3',vocal:'nhac/803/tet-a.mp3'},
   {title:'Trốn khỏi Quận 4',beat:'nhac/783/tron-bed.mp3',vocal:'nhac/783/tron-a.mp3'},
   {title:'Rắn Đen Freestyle ft. Dacol',beat:'nhac/783/ran-bed.mp3',vocal:'nhac/783/ran-a.mp3'},
   {title:'VNDNA ft. Akira',beat:'nhac/783/vndna-bed.mp3',vocal:'nhac/783/vndna-a.mp3'},

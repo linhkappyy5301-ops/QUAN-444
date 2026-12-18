@@ -261,6 +261,7 @@
       t.target=q4Spot(150,[t.target]);t.hint='Dò sóng 2/2';
      }else{
       gainCharge(35);
+      G.Q444Score?.radioOnce?.();
       resolve('04:44 · “Đừng tin tiếng rao.”  +35 biến hình',bonus);
      }
     }

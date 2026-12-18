@@ -488,3 +488,42 @@
 @media(prefers-reduced-motion:reduce){#life72 .l72isle *,#life72 .l72isle *:before,#life72 .l72isle *:after{animation:none!important}}
 .ui57-still #life72 .l72isle *:before,.ui57-still #life72 .l72isle *:after{animation:none!important}
 
+
+/* Live radio and the player's tape are independent. Reserve space for the
+   controls above the cassette, even before any recordings have been made. */
+#life72 [data-screen=radio] .l72scene{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0
+}
+#life72 [data-screen=radio] .l72caption{position:relative;padding:0 var(--pad) var(--pad);align-self:center}
+#life72 .l72reel{position:relative;min-height:0;min-width:0;container-type:size}
+#life72 .l72reel .l72cassette{left:50%;top:50%;width:min(81%,128cqh,380px)}
+#life72 #l72station{
+ position:relative;display:flex;align-items:center;gap:.4em;margin:var(--pad);margin-bottom:0;
+ background:linear-gradient(110deg,#101f21ee,#122526fa);border:1px solid var(--edge);border-radius:6px;
+ padding:.55em;box-shadow:0 4px 15px #03131575
+}
+#life72 #l72station div{flex:1;min-width:0;padding-left:.21em}
+#life72 #l72station small{
+ display:flex;align-items:center;gap:.55em;color:var(--gold);font-size:.72em;line-height:1.2;letter-spacing:.04em;text-transform:uppercase
+}
+#life72 #l72station i{width:.62em;height:.62em;background:currentColor;border-radius:50%;flex:none}
+#life72 #l72station.live72 small{color:var(--sea)}
+#life72 #l72station.live72 i{box-shadow:0 0 8px #62ffcf}
+#life72 #l72station b{display:block;margin-top:.25em;font:700 .98em/1.18 var(--face);text-wrap:balance}
+#life72 #l72station button{font-size:.92em;white-space:nowrap;padding-inline:.75em}
+#life72 #l72station button[hidden]{display:none}
+@media(max-width:640px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ #life72 [data-screen=radio] .l72scene{grid-template-rows:auto minmax(0,1fr);grid-template-columns:1.1fr 1fr}
+ #life72 #l72station{grid-column:1/-1}
+ #life72 .l72reel{grid-area:2 / 2;align-self:stretch}
+ #life72 [data-screen=radio] .l72caption{grid-area:2 / 1;padding:0 0 0 var(--pad)}
+ #life72 .l72reel .l72cassette{width:min(85%,125cqh)}
+}
+@media(max-width:370px),(max-height:480px) and (orientation:landscape){
+ #life72 #l72station{margin:6px 6px 0;padding:5px;gap:4px}
+ #life72 #l72station button{min-height:40px;padding:6px .52em}
+ #life72 #l72station small{letter-spacing:0}
+ #life72 #l72station b{font-size:.92em}
+ #life72 [data-screen=radio] .l72caption p{font-size:1em;line-height:1.15}
+ #life72 [data-screen=radio] .l72caption small{font-size:.72em;letter-spacing:.03em}
+}

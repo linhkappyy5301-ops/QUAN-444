@@ -229,6 +229,7 @@ function overlay(id,visible){
  if(visible){held.clear();releaseStick()}
 }
 function showTalk(p){
+ if(p.id==='radio')globalThis.Q444Score?.radioOnce?.();
  dialogue=true;stop();overlay('#shTalk',true);
  find('#shTalk strong').textContent=p.name;
  find('#shTalk p').textContent=p.line;
