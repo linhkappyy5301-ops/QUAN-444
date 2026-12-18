@@ -3,7 +3,7 @@
  'use strict';
  const G=globalThis,D=document,P=G.Q82,C=G.Q82Combat,hero=i=>G.Q75.unlocked(i);
  const by=id=>D.getElementById(id),book=D.createElement('dialog');
- const tabs={day:'Hôm nay',week:'Tuần',prizes:'Phần thưởng',skills:'Chiêu',hunt:'Tiêu bản'};
+ const tabs={day:'Hôm nay',week:'Tuần',prizes:'Phần thưởng',skills:'Chiêu',hunt:'Tiêu bản',film:'Phim'};
  const ids=Object.keys(P.hunts),count=()=>ids.filter(P.got).length;
  const cast=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const full=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
@@ -20,7 +20,8 @@
   check:'M4 12l5 5L20 6',close:'M5 5l14 14M19 5 5 19',
   gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C3 9 5 1 9 4Q12 6 12 9M12 9C21 9 19 1 15 4Q12 6 12 9',
   coin:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9h6v6H9z',
-  moon:'M20 15A9 9 0 1 1 9 4a8 8 0 0 0 11 11z',next:'M8 4l8 8-8 8'
+  moon:'M20 15A9 9 0 1 1 9 4a8 8 0 0 0 11 11z',next:'M8 4l8 8-8 8',prev:'M16 4l-8 8 8 8',
+  replay:'M3 4v6h6M3 10a9 9 0 1 1 1 8',roll:'M4 5v14l10-7zM18 5v14',stop:'M5 5h14v14H5z'
  };
  const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+glyph[k]+'"/></svg>';
  const btn=(id,label,cls='',off=false,attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+(off?'disabled ':'')+attrs+'>'+label+'</button>';
@@ -110,11 +111,99 @@
    '<div class="effect82"><small>'+item.cost+' EN　·　Hồi '+item.cd+' giây</small><h3>'+item.name+'</h3><p>'+item.desc+'</p></div>'+options);
  }
  const foot=()=>({day:'Thưởng tự cộng vào ví. Chỉ tính khi làm hợp đồng.',week:'Hoàn thành cả ba trong tuần để nhận thêm 120 xu.',prizes:'Chọn từng phần thưởng để xem cách mở.',skills:'Mở riêng cho từng người. Chiêu đã mở được giữ vĩnh viễn.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để lấy lại chiêu gốc.'})[pane];
+ // Đài 444 is an opt-in edit of the footage. Browsing a tape never fires a
+ // combat cue, advances the calendar or writes to the player's save.
+ const chapters=['Mở ca','Truy đuổi','Quá tải','Sau trận'];
+ const source=['Xác Thiên Thần','Quá Tải tại TXN ĐXN','Xác Thiên Thần × Quá Tải tại TXN ĐXN'];
+ const reels=[
+  ['morning','Bình minh','DẬY ĐI!',0],
+  ['wire','Dò sóng','BẮT ĐƯỢC TÍN HIỆU!',2],
+  ['route','Tấm bản đồ','ĐI ĐƯỜNG NÀY!',0],
+  ['departure','Rời bến','LÊN ĐƯỜNG!',2],
+  ['trace','Dấu vết đầu tiên','THẤY DẤU RỒI!',0],
+  ['watch','Trong bóng tối','NÓ ĐANG RÌNH!',0],
+  ['pursuit','Bám đuôi','CÓ ĐUÔI!',0],
+  ['horde','Vỡ trận','BẦY QUÁI ẬP TỚI',0],
+  ['fever','Liên hoàn','CHÁY MÁY!',2],
+  ['danger','Hấp hối','RÁNG THỞ!',0],
+  ['pulse','Nhịp máu','TIM ĐẬP DỒN',2],
+  ['transform','Hóa quái','QUÁ TẢI!',2],
+  ['meteor','Sao băng','ĐỪNG BUÔNG TAY.',1],
+  ['boss','Đánh thức','NÓ DẬY RỒI.',1],
+  ['embers','Cuồng nộ','NÓ NỔI ĐIÊN!',0],
+  ['escape','Thoát vây','ĐƯỜNG THÔNG RỒI!',0],
+  ['victory','Sống sót','CÒN SỐNG.',0],
+  ['night','Phố lên đèn','ĐÊM XUỐNG RỒI',2],
+  ['stage','Sân khấu','LÊN ĐÈN!',1],
+  ['memory','Hồi ức','HẸN GẶP LẠI.',0]
+ ];
+ const num=n=>String(n+1).padStart(2,'0');
+ const arrow=(id,key,label)=>btn(id,icon(key),'',false,'aria-label="'+label+'" title="'+label+'"');
+ const studio=()=>'<section class="deck84" aria-label="Đài 444"><div class="freq84">Đài 444<i></i><span></span></div>'+
+  '<div class="window84"><div class="tube84" aria-hidden="true"></div></div>'+
+  '<div class="transport84">'+arrow('t-prev','prev','Cảnh trước')+btn('t-back',icon('replay')+'Xem lại')+
+  arrow('t-next','next','Cảnh tiếp theo')+btn('t-auto','')+'</div></section>'+
+  '<section class="chapters84" aria-label="Chọn cảnh"><div class="chapter84">'+arrow('t-left','prev','Hồi trước')+
+  '<h3></h3>'+arrow('t-right','next','Hồi tiếp theo')+'</div>'+
+  Array.from({length:5},(_,i)=>btn('t-go'+i,'<span></span><strong></strong><i></i>')).join('')+'</section>';
+ let index=0,automatic=false,timer=0,detach=null,serial=0;
+ const onAir=()=>book.open&&pane==='film';
+ function eject(){
+  ++serial;clearTimeout(timer);detach?.();detach=null;
+ }
+ function setAuto(enabled){
+  automatic=enabled;
+  const button=desk.querySelector('[data-do="t-auto"]');
+  button.setAttribute('aria-pressed',String(enabled));
+  button.innerHTML=enabled?icon('stop')+'Tắt tự phát':icon('roll')+'Xem liền';
+ }
+ function tune(n){
+  eject();
+  index=(n+reels.length)%reels.length;
+  const chapter=Math.floor(index/5),[key,title,caption,credit]=reels[index];
+  const ticket=serial,host=desk.querySelector('.tube84');
+  desk.querySelector('.freq84 span').textContent=num(index)+' / '+reels.length;
+  desk.querySelector('.chapter84 h3').textContent='Hồi '+(chapter+1)+' · '+chapters[chapter];
+  desk.querySelectorAll('.chapters84 > button').forEach((row,j)=>{
+   const i=chapter*5+j;
+   row.querySelector('span').textContent=num(i);
+   row.querySelector('strong').textContent=reels[i][1];
+   row.setAttribute('aria-pressed',String(index===i));
+  });
+  note.textContent='Dựng từ '+source[credit];
+  desk.classList.add('running84');
+  function onEnd(){
+   if(ticket!==serial||!onAir())return;
+   desk.classList.remove('running84');
+   if(!automatic)return;
+   if(index===reels.length-1||D.hidden){setAuto(false);return}
+   timer=setTimeout(()=>{if(ticket===serial&&automatic&&onAir()&&!D.hidden)tune(index+1)},450);
+  }
+  if(!G.Q84Film){host.textContent='Chưa tải được phim.';setAuto(false);onEnd();return}
+  detach=G.Q84Film.mount(host,{key,tag:title.toUpperCase(),caption,manual:true,hold:true,onEnd});
+ }
+ function selectTape(code){
+  if(code==='t-auto'){
+   clearTimeout(timer);setAuto(!automatic);
+   if(automatic)tune(index===reels.length-1?0:index);
+  }else if(code==='t-left'||code==='t-right')tune(5*Math.floor(index/5)+(code==='t-left'?-5:5));
+  else if(code.startsWith('t-go'))tune(5*Math.floor(index/5)+Number(code.at(-1)));
+  else tune(index+(code==='t-next'?1:code==='t-prev'?-1:0));
+ }
+ D.addEventListener('visibilitychange',()=>{
+  if(D.hidden&&automatic&&onAir()){clearTimeout(timer);setAuto(false)}
+ });
  function render(message='',focus=''){
   if(!book.open)return;
+  eject();automatic=false;
   book.dataset.page=pane;
   by('purse82').innerHTML=icon('coin')+LD.coins+' xu';
   for(const b of book.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===pane));
+  if(pane==='film'){
+   desk.innerHTML=studio();setAuto(false);note.classList.remove('good82');tune(index);
+   book.querySelector('[data-pane="film"]').focus({preventScroll:true});return;
+  }
+  desk.classList.remove('running84');
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
   for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82);
@@ -133,10 +222,11 @@
  }
  function changed(){
   main.classList.toggle('ready82',cast.some((_,i)=>P.buyable(i)));
-  if(book.open)render();
+  if(book.open&&!onAir())render();
  }
  function act(code){
   if(!book.open)return;
+  if(onAir()&&code.startsWith('t-'))return selectTape(code);
   const exit=fn=>{book.close();clearKeys();fn()};
   if(code==='close')return book.close();
   if(code==='date')return exit(()=>G.Q82Date.open());
@@ -166,7 +256,11 @@
   render(msg,code);
  }
  book.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(b&&!b.disabled)act(b.dataset.do)});
- book.addEventListener('close',()=>{clearKeys();if(!D.querySelector('dialog[open]')&&returnTo?.isConnected)returnTo.focus({preventScroll:true})});
+ book.addEventListener('close',()=>{
+  if(book.open)return;
+  eject();automatic=false;
+  clearKeys();if(!D.querySelector('dialog[open]')&&returnTo?.isConnected)returnTo.focus({preventScroll:true});
+ });
  main.onclick=()=>open();
  G.Q82UI=Object.freeze({open,changed});changed();
 })();

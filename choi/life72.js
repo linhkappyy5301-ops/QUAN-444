@@ -797,7 +797,7 @@
   }else goto('home');
  }
  function film(auto=false){
-  stopStation();stop();cancelAnimationFrame(sceneFrame);view='cinema';
+  endBulletin84?.();stopStation();stop();cancelAnimationFrame(sceneFrame);view='cinema';
   G.Q794Scene.play(dlg,s.week,()=>{if(dlg.open&&view==='cinema')goto('home')},auto);
  }
  function opening(){
@@ -997,7 +997,96 @@
     more(playButton()+(s.tapes.length>1?button('tape','Đổi băng '+icon('next')):''))+
     (done?button('week','Sang tuần '+(s.week+1)+(s.tapes[0]?.witness?' · +1 manh mối':'')+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }
+ // Headlines follow chapters[].days / nights in calendar order. Appointments
+ // take precedence over the night edition, even when Gặp bypasses the map.
+ const headlines84=[
+  ['Ai ký giấy khai tử?','Tìm người làm chứng','Cô Tư lên phường','Nhìn vào gương đi!','Ai nhận tiền đền bù?','Cả xóm còn mình Duy?',
+   'Ai ngồi quán cô Tư?','Phóng lớn cuốn sổ','Đọc kỹ dòng cuối','Ai đồng ý di dời?','Tài xế xe ủi đặt cơm','Mai định ủi ai?','Dây giăng đầu hẻm','Tiếng xe át tiếng cô'],
+  ['Vé đò miễn phí?','Ai la dưới sàn?','14 miệng dưới ghế','Xỉa răng bằng vé?','Ghế cắn dây giày','Còn một sợi dây…',
+   '14 người, một nhịp','Có tiếng đập cửa','Ai ở trong phim?','Cửa sập theo nhịp','Ghế số ba há miệng','Đừng sửa nhịp tao!','14 đôi dép lên đò','Nối đài vào loa đò'],
+  ['Căn 401 tắt đèn','Ai gọi con trong bè?','Gõ cửa căn 402','Giọng ai trên đĩa?','Chung cư im nhất?','Thử tắt giọng Duy',
+   'Xin bốn giây thôi','Má nó cười đó!','Dưới chữ ký Duy…','Ai giữ giọng cả khu?','Duy đòi hủy hợp đồng','Xé giấy trước mic','Sân khấu đã dựng','Chờ tiếng má cười']
+ ];
+ // Each chapter has its own visual motifs: a paper trail, the crossing,
+ // then the voices stolen from the apartments.
+ const shots84=[
+  ['morning','night','route','memory','departure','watch','trace','route','route','departure','morning','embers','departure','wire'],
+  ['departure','watch','pulse','night','route','pulse','stage','watch','memory','pulse','trace','stage','departure','wire'],
+  ['pulse','wire','route','stage','morning','wire','memory','stage','route','pulse','departure','embers','stage','wire']
+ ];
+ const editions84=new Set();
+ let endBulletin84;
+ function bulletin84(){
+  if(!dlg.open||!G.Q84Film?.mount)return;
+  const h=tonight(),due=h&&(view==='studio'?h.kind==='mix':view==='story'&&matches(h,pick));
+  let id=clock(),key,tag,caption;
+  if(view==='home'||due){
+   if(whisper||s.run||s.slot>=14)return;
+   const night=s.slot%2,story=(s.week-1)%chapters.length;
+   tag=(night?'Tối ':'Sáng ')+days[dayIndex()].toLowerCase();
+   key=h?(h.kind==='mix'?'stage':h.kind==='local'&&h.i===0?'wire':'night'):shots84[story]?.[s.slot];
+   caption=h?(h.kind==='mix'?'Thu với ':'Hẹn ')+h.name:headlines84[story]?.[s.slot];
+  }else if(view==='radio'){
+   const m=s.tapes[tape];
+   id=(m?'tape/':'wire/')+(m?.week||s.week);
+   key=m?'memory':'wire';tag='Đài 444 · Tuần '+number(m?.week||s.week);
+   caption=m?(m.witness?'Cùng '+m.witness:Number.isInteger(m.clues)?m.clues+' manh mối':'Băng đã lưu'):'Phát tối Chủ nhật';
+  }else if(view==='studio'){
+   id='stage/'+s.week;key='stage';tag='Phòng thu · 444';
+   caption=showReady()?'Đã có lịch diễn':'Thu cho đài Chủ nhật';
+  }else return;
+  if(!caption||editions84.has(id))return;
+  const area=dlg.querySelector('.l72isle,.l72scene'),host=doc.createElement('div');
+  const target=area.querySelector('.l72reel')||area;
+  host.className='island84';
+  // Pins animate into view and the live station can change height. Fit the
+  // inset to a clear band without ever pushing a button off the screen.
+  function fit(){
+   const bounds=area.getBoundingClientRect(),rect=sel=>area.querySelector(sel)?.getBoundingClientRect();
+   let width=bounds.width-24,top,bottom;
+   if(view==='home'){
+    const mid=bounds.left+bounds.width/2,pad=bounds.width<350?5:8;
+    top=Math.max(rect('.skyline72').bottom,rect('.week72').bottom)+8;
+    bottom=Math.min(rect('.dock72').top,rect('.transmission72').top)-pad;
+    width=Math.min(388,width,(bottom-top)*.66);
+    let above=bottom,below=top;
+    for(const el of area.querySelectorAll('.pier72,.pier72 em')){
+     const r=el.getBoundingClientRect();
+     if(r.right<mid-width/2-8||r.left>mid+width/2+8)continue;
+     above=Math.min(above,r.top-18);below=Math.max(below,r.bottom+pad);
+    }
+    if(above-top>=Math.min(110,width/2.2)||above-top>=bottom-below)bottom=above;
+    else top=below;
+   }else if(view==='radio'){
+    const r=rect('.l72reel');
+    top=r.top+5;bottom=r.bottom-5;width=Math.min(462,r.width-12);
+   }else{
+    top=Math.max(bounds.top,rect('.l72sign').bottom)+8;
+    bottom=rect('.l72caption small').top-8;
+    width=Math.min(width,462);
+   }
+   const height=Math.min(bottom-top,width*.54);
+   width=Math.min(width,height*2.48);
+   if(width<190||height<82)return false;
+   host.style.cssText='width:'+width+'px;height:'+height+'px;top:'+((top+bottom-height)/2-target.getBoundingClientRect().top)+'px';
+   return true;
+  }
+  if(!fit())return;
+  target.append(host);
+  const dispose=G.Q84Film.mount(host,{key,tag,caption,hold:true});
+  editions84.add(id);
+  target.classList.add('onAir84');
+  const watch=new ResizeObserver(()=>{if(!fit())endBulletin84?.()});
+  watch.observe(target);
+  if(view!=='radio')watch.observe(area.querySelector('.skyline72,.l72caption'));
+  const timer=setTimeout(()=>endBulletin84?.(),5900);
+  endBulletin84=()=>{
+   endBulletin84=null;clearTimeout(timer);watch.disconnect();dispose?.();
+   host.remove();target.classList.remove('onAir84');
+  };
+ }
  function render(focusCode){
+  endBulletin84?.();
   if(view!=='radio')stopStation();
   stop();cancelAnimationFrame(sceneFrame);
   const map=view==='home'||view==='arrival';
@@ -1018,6 +1107,7 @@
    dlg.innerHTML=island(alert);
    const target=focusCode||(view==='arrival'?'home':'suggest');
    dlg.querySelector('[data-life="'+target+'"]')?.focus?.({preventScroll:true});
+   if(!alert)bulletin84();
    return;
   }
   const atHome=s.slot===14&&view==='radio';
@@ -1036,6 +1126,7 @@
    target?.focus?.({preventScroll:true});
    if(albumPage())G.Q78Album.illustrate(dlg);
    animateActor();
+   if(!alert)bulletin84();
   }
  }
  function goto(k,focusCode){
@@ -1053,7 +1144,7 @@
   }
   render(focusCode);
  }
- function clear(){stopStation();stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
+ function clear(){endBulletin84?.();stopStation();stop();cancelAnimationFrame(sceneFrame);clearKeys();cache=null}
  function close(){if(dlg.open){clear();dlg.close()}}
  function open(resume=false){
   if(!native||mode!=='menu'||dlg.open||G.Q59Tap?.active||G.Q444StreetHub?.active)return;

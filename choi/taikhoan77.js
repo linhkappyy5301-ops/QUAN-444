@@ -174,8 +174,18 @@
   const d=dialog('tk77day',
    '<header>QUẬN 444　/　ĐIỂM DANH</header><h2>Chào '+esc(acct()?.name||'bạn')+'</h2>'+
    '<p class="tk77lead">'+(next>1?'Chuỗi '+next+' đêm liền. Quận vẫn chờ.':'Đêm đầu của chuỗi. Ghé mỗi ngày để quà lớn dần.')+'</p>'+
+   '<div id="dailyFilm84"></div>'+
    '<ol class="tk77week">'+LADDER.map((r,i)=>'<li class="'+(i<slot?'got':i===slot?'now':'')+'"><small>Đêm '+(i+1)+'</small><b>'+(r.cr&&!r.xu?'◆'+r.cr:r.xp?r.xp+' XP':r.xu)+'</b><span>'+(r.cr&&!r.xu?'tinh thể':r.xp?'':'xu')+(r.cr&&r.xu?' + ◆'+r.cr:'')+'</span></li>').join('')+'</ol>'+
    '<div class="tk77row"><button class="tk77go" type="button" id="tk77claim">'+IC.gift+' NHẬN QUÀ ĐÊM '+(slot+1)+'</button></div>');
+  // Feature one of today's real orders. No extra claim, task or wait.
+  const order=D.orders.find(o=>!o.done);
+  const headline=ORDERS.find(o=>o.id===order?.id);
+  const clip={win:'departure',win2:'route',kill:'pursuit',kill2:'pulse',gem:'night',scan:'trace'};
+  const stop=G.Q84Film?.mount(d.querySelector('#dailyFilm84'),{
+   key:clip[order?.id]||'stage',tag:'Nhật lệnh · '+D.day.slice(-2)+'/'+D.day.slice(5,7),
+   caption:headline?.t||'Đã xong nhật lệnh'
+  });
+  if(stop)d.addEventListener('close',stop,{once:true});
   d.querySelector('#tk77claim').onclick=e=>{
    const r=checkIn();e.currentTarget.disabled=true;
    d.querySelector('.tk77week .now')?.classList.add('pop');

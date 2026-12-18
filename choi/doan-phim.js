@@ -14,6 +14,13 @@
   transform:[30,208,4, 54,'#8afcbb','QUÁ TẢI!'],
   meteor:   [48,270,5, 45,'#9fecff','ĐỪNG BUÔNG TAY.'],
   victory:  [36,226,6, 35,'#fed180','CÒN SỐNG.'],
+  // Đài 444. New negatives from the two music films.
+  pursuit:  [30,200,1, 34,'#bcff44','CÓ ĐUÔI!',480],
+  trace:    [30,200,3, 38,'#bcff44','THẤY DẤU RỒI!',480],
+  fever:    [30,200,3, 40,'#f28262','CHÁY MÁY!',480],
+  watch:    [36,200,2, 42,'#ef795d','NÓ ĐANG RÌNH!',480],
+  embers:   [36,200,5, 42,'#ef795d','NÓ NỔI ĐIÊN!',480],
+  escape:   [30,200,4, 33,'#bcff44','ĐƯỜNG THÔNG RỒI!',480],
   // Bãi Xe Vô Chủ, Bánh Mì Mang Đi, Cô Tư Hóa Ma, Săn Sao Băng, Quái to White Form
   garage:   [24,160,1,100,'#ff8c77','AI NỔ MÁY VẬY?',432],
   market:   [30,172,1,100,'#ffc473','BÁNH MÌ BIẾT CẮN!',432],
@@ -27,16 +34,22 @@
   ascend:   [24,222,4, 54,'#bcdcff','TIẾN HÓA',0],
   catch:    [24,212,5, 45,'#ffdb80','LỤM SAO!',0]
  };
+ const tags={
+  pursuit:'Truy đuổi',trace:'Manh mối',fever:'Liên kích',watch:'Cảnh giới',embers:'Trùm · Nguy cấp',escape:'Mở đường',
+  horde:'Báo động',danger:'Mất máu',boss:'Chạm trán',transform:'Biến hình',meteor:'Sao băng',victory:'Hạ trùm',
+  garage:'Bãi xe',market:'Chợ đêm',cotu:'Cơm tấm',shard:'Săn sao',storm:'Dự báo',
+  cast:'Kích hoạt',specimen:'Thu thập',chain:'Liên kích',ascend:'Chuyển dạng',catch:'Săn sao'
+ };
  const reduce=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const quiet=()=>reduce?.matches||G.Q4J?.state?.reduce;
  const clear=()=>mode==='play'&&ldAccepted&&!ldRewarded&&!D.hidden&&!quiet()&&party[active]?.hp>0&&
    !Q4.spec?.practice&&!G.Q69Entry?.active&&!G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training&&
    !G.Q444StreetHub?.active&&!D.querySelector('dialog[open]')&&!(typeof U4!=='undefined'&&U4.expanded);
- const box=D.createElement('div'),film=D.createElement('canvas'),tag=D.createElement('b');
+ const box=D.createElement('div'),film=D.createElement('canvas');
  box.id='q444Film';box.setAttribute('aria-hidden','true');
- box.append(film,tag);
+ const panel=G.Q84Film.plate(box,film);panel.frame.classList.add('rolling84');
  const pencil=film.getContext('2d',{alpha:false}),locks=new Map();
- let running=null,gate=0,job=0,lastRoom,lastParty,shown=0;
+ let running=null,lastCut=-Infinity,firstCut=0,job=0,lastRoom,lastParty,shown=0;
  function close(){
   if(!running)return;
   clearTimeout(running.wait);
@@ -46,7 +59,7 @@
  D.addEventListener('visibilitychange',()=>{if(D.hidden)close()});
  function valid(shot){
   return shot===running&&shot.room===Q4.spec&&shot.party===party&&clear()&&
-   (shot.key!=='meteor'||G.Q64Meteor?.active)&&(shot.rank>1||!Q4.clear);
+   (shot.key!=='meteor'||G.Q64Meteor?.active)&&(!Q4.clear||!['horde','watch','pursuit','market','storm','garage'].includes(shot.key));
  }
  // Second camera. Follow the character in logical world coordinates, then crop
  // the already painted canvas at the actual backing density. Never rerun draw().
@@ -98,14 +111,14 @@
   const [length,h,,lock,tone,caption,width=576]=reels[k];
   if(!valid(shot)||now-shot.request>1250){close();return}
   if(im?.naturalWidth===6*width&&im.naturalHeight===length/6*h)shot.im=im;
-  // Every event shares a gap. A second cut in this room must be a major beat.
+  // Start the cooldown on the first visible frame, not the network request.
   locks.set(k,now+lock*1000);locks.set(shot.event,now+reels[shot.event][3]*1000);
-  gate=now+12000;shown++;
+  lastCut=now;if(!shown)firstCut=now;shown++;
   film.width=shot.im?width:576;film.height=h;
   const skill=k==='cast'&&G.Q82Combat?.samples?.[shot.sample];
   shot.tone=k==='ascend'?chars[active].color:skill?.tone||tone;
-  tag.textContent=k==='ascend'?chars[active].evolution.toUpperCase():
-   skill?.name?'TIÊU BẢN · '+skill.name.toUpperCase():caption;
+  panel.title(tags[k],k==='ascend'?chars[active].evolution.toUpperCase():
+   skill?.name?'TIÊU BẢN · '+skill.name.toUpperCase():caption);
   box.dataset.cut=k;
   box.classList.toggle('guardian',!!boss||k==='victory');
   box.classList.toggle('lens82',!shot.im);
@@ -125,7 +138,11 @@
     buildings.some(b=>(b.shop==='com'||b.sgId==='com-tam')&&dist(player,b)<320))k='cotu';
   const rank=reels[k][2],width=reels[k][6];
   if(lastRoom!==Q4.spec||lastParty!==party){lastRoom=Q4.spec;lastParty=party;shown=0}
-  if(locks.get(event)>now||locks.get(k)>now||now<gate||shown>=2||shown&&rank<3)return false;
+  // Reserve the second beat for a discovery, streak or change of stakes.
+  // Only a long fight can earn a third, decisive shot. Never queue old news.
+  const gap=rank>=5?4400:rank===4?5300:7200;
+  if(locks.get(event)>now||locks.get(k)>now||now-lastCut<gap||shown&&rank<3||
+     shown>=3||shown>=2&&(now-firstCut<21000||rank<4))return false;
   // Upgrade a pending decode only. Never interrupt a visible shot or queue
   // an old event for later, even when multiple enemies die in a single tick.
   if(running&&running.room===Q4.spec&&running.party===party&&rank<=running.rank)return false;
@@ -137,6 +154,11 @@
   }
   // Request only the reel that won the current beat. Slow connections and
   // unreadable assets cut to the live camera before the moment is lost.
+  if(width===480){
+   shot.wait=setTimeout(()=>reveal(shot),980);
+   G.Q84Film.load(k).then(im=>reveal(shot,im));
+   return true;
+  }
   const im=new Image();
   im.decoding='async';
   im.src='assets/'+(width===432?'phim82':'phim811')+'/'+k+'.webp';
