@@ -439,10 +439,26 @@ drawBoss25=function(b,t){if(!b||b.song==null)return _db.apply(this,arguments);if
  const s=S_(b),z=b.z||0,q=pr(b.x,b.y,z),face=player.x<b.x?-1:1;shadow3(b.x,b.y,s.ai==='snake'?22:s.ai==='doom'?40:34);
  if(z>40){const g=pr(b.x,b.y,0);ctx.strokeStyle=rgba(s.col,.3);ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(g[0],g[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();ctx.setLineDash([])}
  ctx.save();let H=120;try{H=body(b,t,q[0],q[1])}catch(e){oops(e)}ctx.restore();ctx.globalAlpha=1;
- if(b.say){ctx.font='900 italic 26px QPunk, sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#120404';const sh=Math.sin(t*40)*2;ctx.strokeText(b.say.txt,q[0]+sh,q[1]-H-30);ctx.fillStyle=s.col;ctx.fillText(b.say.txt,q[0]+sh,q[1]-H-30)}
+ // Keep the shout clear of the fixed boss meter, including in landscape.
+ const safe90=VW<VH?216:VH<610?90:111;
+ if(b.say){
+  const side=q[1]-H-30<safe90+24;
+  const x=side?clamp(q[0]+(q[0]>VW/2?-1:1)*118,83,VW-83):clamp(q[0],98,VW-98);
+  const y=side?clamp(q[1]-H*.42,safe90+14,VH-62):q[1]-H-30;
+  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  ctx.font=side?'900 italic 18px QPunk, sans-serif':'900 italic 25px QPunk, sans-serif';
+  const w=Math.min(144,Math.ceil(ctx.measureText(b.say.txt).width))+18;
+  if(side){
+   ctx.fillStyle='#180909e6';ctx.fillRect(x-w/2,y-15,w,30);
+   ctx.fillStyle=s.col;ctx.fillRect(x-w/2,y+14,w,1.5);
+  }
+  ctx.lineWidth=4;ctx.strokeStyle='#170805';
+  ctx.strokeText(b.say.txt,x,y,side?144:188);ctx.fillStyle=side?'#ffdfaa':s.col;
+  ctx.fillText(b.say.txt,x,y,side?144:188);ctx.restore();
+ }
  if(b.flash){light(q[0],q[1]-H*.5,H*.55,'rgba(255,255,255,.45)')}if(b.frozen)light(q[0],q[1]-H*.5,H*.5,'#ceefff66');
  if(b.stun>0){for(let k=0;k<3;k++){const a=t*5+k*2.1;ctx.fillStyle='#ffe36a';ctx.fillRect(q[0]+Math.cos(a)*20-2,q[1]-H-6+Math.sin(a)*5,4,4)}}
- label(b.x,b.y,z+H+14,b.name,s.col,14)};
+ if(q[1]-H-14>safe90)label(b.x,b.y,z+H+14,b.name,s.col,14)};
 
 // ---------- Thẻ chương, thẻ trùm, thanh máu ----------
 function el(id,cls){let e=null;try{e=$(id)}catch(x){}if(!e||!e.appendChild||!e.isConnected&&e.isConnected!==undefined){try{e=document.createElement('div');e.id=id;if(cls)e.className=cls;const vp=$('viewport')||document.body;vp.appendChild(e)}catch(x){return null}}return e}

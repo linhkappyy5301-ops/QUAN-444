@@ -842,6 +842,7 @@ function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);shadow3(o.x,o
  let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);actor57(i,o,t,q,pose,h,moving,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1,isPlayer);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
 // Keep parked bikes visible as cover, but ease them back under a nearby fighter.
 function streetCover60(b,t){
+ if(globalThis.Q90Block?.lot(b,t))return;
  if(b.kind!=='bike'&&b.sgId!=='xe-may')return drawBuilding(b,t);
  const a=pr(b.x+b.w/2,b.y+b.d),p=pr(player.x,player.y,player.z||0);
  const fade=clamp((78-Math.abs(a[0]-p[0]))/40,0,1)*clamp((71-Math.abs(a[1]-p[1]+19))/35,0,1);
@@ -856,15 +857,20 @@ function lotInView72(b){
  const d=(b.w*IY+b.d*IX)*ID*IZOOM*.5+75;
  return x>=-w&&x<=VW+w&&y>=-d&&y<=VH+d+Math.max(90,b.h||0)*IZ*IZOOM;
 }
-function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
+function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();drawGround(t);let queue=[];const add=(x,y,fn)=>{if(inView(x,y,180))queue.push({d:depth(x,y),fn})};
  // Keep the leader in front of a faded roof. Sample the same pose only once.
  const quay=globalThis.Q802Quay;
  let leader=globalThis.Q4J?.leaderDepth?.()??depth(player.x,player.y);
  for(const b of buildings)if(lotInView72(b)){
   const d=depth(b.x,b.y+b.d);
   const behind=quay?.occludes(b);
+  const veiled=!behind&&globalThis.Q90Lens?.cover(b);
   if(behind&&d>=leader)leader=d+.01;
-  queue.push({d,fn:()=>{streetCover60(b,t);if(!behind)quay?.frontage(b,t)}});
+  queue.push({d,fn:()=>{
+   if(veiled){ctx.save();ctx.globalAlpha*=.28}
+   try{streetCover60(b,t);if(!behind&&!veiled)quay?.frontage(b,t)}
+   finally{if(veiled)ctx.restore()}
+  }});
  }
  for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
  for(let c of crystals)if(!c.got)add(c.x,c.y,()=>drawCrystal(c,t));for(let s of specimens)if(!s.got)add(s.x,s.y,()=>drawSample(s,t));
@@ -876,7 +882,9 @@ function draw(t){if(!player)return;q444MusicTick(t);drawGround(t);let queue=[];c
  if(ldRival&&ldRival.state!=='departed'&&(ldRival.state!=='pending'||globalThis.Q61?.canTalk())){let r=ldRival;add(r.x,r.y,()=>{let q=pr(r.x,r.y);shadow3(r.x,r.y);sprite('rival',q[0],q[1],68,r.face);label(r.x,r.y,81,r.state==='ally'?'ĐỒNG MINH':r.state==='race'?'ĐỐI THỦ':'KÍNH GỈ · E','#ffd090',11)})}
  globalThis.Q72Duo?.queueAlly?.(add);globalThis.h77queue?.(add);
  for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));queue.push({d:leader,fn:()=>drawPerson(active,player,t,true)});
+ globalThis.Q90Canal?.border(queue,t);
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
+ globalThis.Q90Lens?.finish(t);
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
  if(globalThis.Q4Street){globalThis.Q4Street.weather(t);globalThis.Q81Scenery?.weather(t)}

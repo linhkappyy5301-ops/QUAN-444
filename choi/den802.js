@@ -164,7 +164,11 @@
  function occludes(b){
   if(!b.kind||b.kind.startsWith('wall')||b.lw||b.sgActor||b.kind==='lamp'||b.kind==='demLight'||!live())return false;
   const h=G.Q4KHOI?.visualHeight(b)||b.h;
-  if(b.w<22||b.d<13||h<18||!q4Fade(h===b.h?b:{...b,h}))return false;
+  if(b.w<22||b.d<13||h<18)return false;
+  // Test the projected silhouette, including the rear roof pitch. A low
+  // pump can hide a whole sprite at the far end of its return wall.
+  if(G.Q90Lens?.behind(b,h,player,76))return true;
+  if(!q4Fade(h===b.h?b:{...b,h}))return false;
   const [x,y]=pr(player.x,player.y,player.z||0),left=pr(b.x,b.y),right=pr(b.x+b.w,b.y+b.d);
   if(x<left[0]-17||x>right[0]+17)return false;
   return y+5>pr(b.x+b.w,b.y,h+12)[1];

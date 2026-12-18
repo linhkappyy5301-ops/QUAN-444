@@ -3,7 +3,8 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs');
 const root=path.resolve(__dirname,'../choi');
-const url=process.env.Q444_URL||'https://game.test/index.html?khach';
+const url=new URL(process.env.Q444_URL||'https://game.test/index.html');
+url.searchParams.set('khach','1');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,...(process.env.Q444_URL&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  try{
@@ -20,7 +21,7 @@ const url=process.env.Q444_URL||'https://game.test/index.html?khach';
   const ready=()=>p.waitForFunction(()=>Q444Score.state().voices===1&&Q4Music._M.ctx.state==='running');
   const pref=()=>p.evaluate(()=>JSON.parse(localStorage['qt444-music-v1']).rot.catalog);
   const opts={waitUntil:'domcontentloaded'};
-  await p.goto(url,opts);
+  await p.goto(url.href,opts);
   for(let i=0;i<9;i++){
    if(i)await p.reload(opts);
    await p.tap('#start');
@@ -78,9 +79,9 @@ const url=process.env.Q444_URL||'https://game.test/index.html?khach';
    localStorage['qt444-music-v1']=JSON.stringify(data);
   });
   await p.reload(opts);
-  await p.evaluate(()=>Q72Life.open(true));
+  await p.tap('#start');
   const visit=cmd=>p.tap('#life72 [data-life='+cmd+']');
-  await visit('radio');await ready();
+  await visit('extras');await visit('radio');await ready();
   const original=await p.evaluate(()=>JSON.stringify(Q72Life.read()));
   await visit('station');
   await p.waitForFunction(()=>Q444Score.state().heard==='tet');

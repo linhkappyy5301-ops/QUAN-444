@@ -1,0 +1,237 @@
+/* Tôn Đản • the night boat. Interactive areas stay fixed while the harbour moves. */
+#titleScreen .scene58 canvas.light90,#life72 .terrain72 canvas.light90{
+ position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none
+}
+#titleScreen .scene58 canvas.light90{mix-blend-mode:screen}
+#life72 .terrain72.underway90::after{display:none}
+#life72 .home86 .terrain72 canvas.light90{
+ mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent),linear-gradient(transparent,#000 16% 94%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect
+}
+
+/* Keep the hand lettering and copperwork. Catch the light only on the raised ink. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ body:not(.ui57-contrast) #app #overlay #titleScreen .mark57 :is(span,strong){
+  padding-block:.19em;margin-block:-.19em;color:transparent;text-shadow:none;
+  background:var(--grain444),linear-gradient(165deg,#ffeab7 2%,#fffff4 45%,#fddaad 76%,#c9884d);
+  background-clip:text;-webkit-background-clip:text;filter:drop-shadow(.013em .024em #592614)
+ }
+ body:not(.ui57-contrast) #app #overlay #titleScreen .mark57 strong{
+  background-image:var(--grain444),linear-gradient(165deg,#ffd597,#ff7548 26%,#fd391d 53%,#c41d0f 79%,#7a0f12);
+  filter:drop-shadow(.008em .027em #6d1309) drop-shadow(0 0 .09em #fc321b3b)
+ }
+}
+body:not(.ui57-contrast) #titleScreen .scene58:before{
+ background:radial-gradient(ellipse 23% 61% at 55% 39%,#82ffef31,transparent),
+  radial-gradient(ellipse 26% 25% at 38% 62%,#e7934a1a,transparent),
+  linear-gradient(110deg,#0310158f 0%,transparent 42% 86%,#11090a5c)
+}
+#app #overlay #titleScreen #nav57{isolation:isolate;position:relative}
+#app #overlay #titleScreen #nav57:before{
+ content:"";pointer-events:none;position:absolute;inset:-7% -8%;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#1c372d95,#08201f7a 55%,transparent)
+}
+body:not(.ui57-contrast) #app #overlay #titleScreen #nav57 button.hot57{
+ filter:brightness(1.11) drop-shadow(0 0 .5em #ff6d304f)
+}
+body:not(.ui57-contrast) dialog.tk77gateBox{
+ background:var(--grain444),linear-gradient(112deg,#0c161bf7 22%,#0b2021d6 68%,#39281591),url(assets/dao444.webp) 61% 43%/cover
+}
+body:not(.ui57-contrast) dialog.tk77gateBox::backdrop{
+ background:radial-gradient(ellipse at center,#02060571,#0315169c 65%,#030706d8 100%)
+}
+
+/* The skyline sits in haze, behind the bell tower. The main navigation is the focal plane. */
+#life72 .l72isle.home86{
+ --ring86:#a8794e;--acid86:#ccff83;
+ --steel90:var(--grain444),linear-gradient(130deg,#233031,#0a1d20 65%,#111b1a);
+ --rim90:inset 0 0 0 2px #041012,inset 0 0 0 3px #dfaa6455,0 2px 8px #010f0fd9;
+ background:radial-gradient(ellipse at 27% 22%,#5f4230,#0b2a2a 52%,#041719 81%)
+}
+#life72 .l72isle.home86.dark72{background:radial-gradient(ellipse at 30% 24%,#143246,#071e2e 60%,#031315)}
+#life72 .l72isle.home86:before{
+ inset:-14px;opacity:.42;filter:blur(9px);background-position:50% 70%
+}
+#life72 .l72isle.home86:after{
+ background:linear-gradient(180deg,#030d10f0 0%,#08171789 8%,transparent 17% 83%,#0311169c 100%),
+  radial-gradient(ellipse 70% 62% at center,transparent 64%,#00111188 99%)
+}
+#life72 .home86 .terrain72 .plate72:after{
+ background:linear-gradient(#09151b5b,transparent 21% 74%,#01181e44 94%,#01181eaf),
+  radial-gradient(ellipse 65% 64% at center,transparent 55%,#0716196b)
+}
+#life72 .home86 .terrain72 .plate72{
+ mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent),linear-gradient(transparent,#000 7% 91%,transparent)
+}
+#life72 .home86 .terrain72:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(160deg,#ffba5e24,transparent 50%),url(assets/dao444.webp) center/100% 100%;
+ mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(transparent,#000 7%,transparent 22%);
+ -webkit-mask-composite:source-in;mask-composite:intersect;filter:blur(2px)
+}
+#life72 .home86.dark72 .terrain72:before{filter:blur(2px) brightness(.65) saturate(.72)}
+#life72 .home86 .terrain72 .beacon72{z-index:2}
+#life72 .home86 .wakeIsland72{display:none}
+#life72 .home86 .map87:before,#life72 .home86 .map87:after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ width:clamp(170px,31vw,570px);height:auto;aspect-ratio:1;opacity:.79;
+ background-image:url(assets/ben73.webp);background-size:200% auto;background-repeat:no-repeat;
+ transform-origin:70% 100%;filter:brightness(.53) saturate(.9) blur(2.6px) drop-shadow(0 8px 12px #000c)
+}
+#life72 .home86 .map87:before{
+ left:-12%;top:76%;background-position:100% 100%;rotate:-17deg
+}
+#life72 .home86 .map87:after{
+ right:-6%;top:81%;background-position:0 0;rotate:12deg;transform:scaleX(-1)
+}
+#life72 .home86 .skyline72:after{
+ content:"";position:absolute;left:0;right:0;bottom:-9px;height:6px;pointer-events:none;
+ background:linear-gradient(90deg,#d49a59,#ffc78361 17%,#ebbf6a1c 50%,#ffc78361 84%,#d49a59) center/100% 1px no-repeat,
+  repeating-linear-gradient(90deg,#fada8d9c 0 1px,transparent 1px 4px) left center/21px 100% no-repeat,
+  repeating-linear-gradient(90deg,#fada8d9c 0 1px,transparent 1px 4px) right center/21px 100% no-repeat
+}
+#life72 .home86 .skyline72 button{
+ background:var(--steel90);box-shadow:var(--rim90);border-radius:2px
+}
+#life72 .home86 .skyline72 .week72 i.now{
+ background:linear-gradient(130deg,#ffe3a4,#e0a964);color:#321910;
+ box-shadow:0 1px 6px #ff922728,inset 0 0 0 1px #ffc471
+}
+#life72 .home86 .pier72 .disc72{
+ border-width:1.5px;background:radial-gradient(ellipse at 56% -15%,#51726c,#143434 32%,#061718 75%);
+ box-shadow:inset 0 0 0 2px #06171b,inset 0 0 0 3px #ffc67e99,0 0 0 2px #051915,0 0 15px #021416bd
+}
+#life72 .home86 .pier72 .disc72:before{
+ content:"";position:absolute;inset:2px;border-radius:50%;pointer-events:none;z-index:1;
+ background:repeating-conic-gradient(from 0deg,#ffe5a5e6 0deg 2.6deg,transparent 2.6deg 15deg);
+ mask-image:radial-gradient(closest-side,#0000 0% 78%,#000 79% 95%,#0000 98%)
+}
+#life72 .home86 .pier72 .disc72 img{border-radius:50%;scale:.9}
+#life72 .home86 .pier72 .disc72 svg{filter:drop-shadow(0 0 5px #fbd49155)}
+#life72 .home86 .pier72 strong{
+ background:var(--steel90);border-radius:1px;
+ box-shadow:var(--rim90),0 0 0 1px #071716;position:relative
+}
+#life72 .home86 .mission72 .disc72{
+ background:radial-gradient(ellipse at 41% 6%,#f87d35,#ad351c 40%,#631315 86%);
+ box-shadow:inset 0 0 0 2px #63160d,inset 0 0 0 3px #eeab60a3,0 0 0 2px #2f1711,0 0 18px #ff8f39ad
+}
+#life72 .home86 .mission72 .disc72:after{
+ content:"";position:absolute;pointer-events:none;inset:0;
+ background:linear-gradient(120deg,transparent 31%,#fff5d277 47%,transparent 55%);transform:translateX(-110%)
+}
+#life72 .home86 .mission72 strong{
+ background:var(--grain444),radial-gradient(ellipse at top,#ba4525,#772016 70%,#491218);border-color:#ffca7b;
+ box-shadow:inset 0 0 0 2px #581610,inset 0 0 0 3px #fdc07470,0 0 0 1px #3b1713,0 4px 10px #331209c4
+}
+#life72 .home86 .mission72 strong:before,#life72 .home86 .mission72 strong:after{
+ content:"";position:absolute;top:43%;width:5px;height:5px;transform:rotate(45deg);
+ background:#ffc880;border:1px solid #6c371b;box-shadow:0 0 0 1px #fac9748c
+}
+#life72 .home86 .mission72 strong:before{left:-4px}
+#life72 .home86 .mission72 strong:after{right:-4px}
+#life72 .home86 .case86{
+ border-color:#c2905a;border-left-color:#ce5734;
+ box-shadow:var(--rim90),0 6px 30px #031016b3;
+ background:var(--grain444),linear-gradient(98deg,#101b1cfa,#0b1c1ee0 63%,#102529ca),url(assets/dao444.webp) 57% 49%/cover
+}
+#life72 .home86 .case86 p{border-color:#ce995993}
+#life72 .home86 .count86 i{background:#0a191a;border-color:#a38c6a}
+#life72 .home86 .count86 i.lit{background:linear-gradient(#fff190,#aff967);border-color:#dbff9b}
+@container (aspect-ratio >= 1/1){
+ #life72 .home86 .terrain72{height:119%;top:50%}
+}
+@media(orientation:portrait){
+ #life72 .home86 .map87:before{left:-32%;top:79%;width:69vw}
+ #life72 .home86 .map87:after{right:-22%;top:80%;width:60vw}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #life72 .home86 .map87:before{left:-21%}
+ #life72 .home86 .map87:after{right:-22%}
+ #life72 .home86 .skyline72:after{bottom:-6px}
+}
+
+/* Case files. The cut ink stamp also marks up the paper underneath the photograph. */
+#dialog.ldBoard .mission60[data-kind87=hunt]{
+ --mark90:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 2l5 1 12 12 2-2 2 2-2 2 3 3-3 3-3-3-2 2-2-2 2-2L3 6zm22 0-2 5-6 6-3-3 6-7zM8 12l3 3-3 3 2 2-2 2-2-2-3 3-3-3 3-3-2-2 2-2 2 2z'/%3E%3C/svg%3E")
+}
+#dialog.ldBoard .mission60[data-kind87=photo]{
+ --mark90:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M0 6h6l2-3h8l2 3h6v15H0zm6 7a6 6 0 1 0 12 0 6 6 0 1 0-12 0zm3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0z'/%3E%3C/svg%3E")
+}
+#dialog.ldBoard .mission60[data-kind87=mine]{
+ --mark90:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 8l5-6h3L6 8zm7 0 3-6h2l3 6zm10 0-3-6h3l5 6zM1 10h5l4 11zm7 0h8l-4 13zm10 0h5l-9 11z'/%3E%3C/svg%3E")
+}
+#dialog.ldBoard .mission60:is([data-kind87=leaf],[data-kind87=rice]){
+ --mark90:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M1 7h5V3h12v4h5v6H1zm8 0h6V5H9zM1 15h9v2h4v-2h9v6H1z'/%3E%3C/svg%3E")
+}
+#dialog.ldBoard .mission60[data-kind87] .type87:before{
+ width:.86em;height:.84em;background:#ffdfa0;mask:var(--mark90) center/contain no-repeat;transform:none
+}
+#dialog.ldBoard .mission60[data-kind87] .info60{
+ position:relative;isolation:isolate
+}
+#dialog.ldBoard .mission60[data-kind87] .info60:before{
+ content:"";position:absolute;right:2%;top:2%;height:56%;aspect-ratio:1;z-index:-1;
+ background:var(--stamp87);mask:var(--mark90) center/74% no-repeat;opacity:.094;transform:rotate(-19deg);pointer-events:none
+}
+#dialog.ldBoard .mission60[data-kind87] .info60:after{
+ content:"";position:absolute;right:2%;top:2%;height:56%;aspect-ratio:1;z-index:-1;
+ border-radius:50%;border:2px solid var(--stamp87);box-shadow:inset 0 0 0 2px #efcd94,inset 0 0 0 3px var(--stamp87);
+ opacity:.12;pointer-events:none
+}
+#app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){
+ background:var(--grain444),linear-gradient(115deg,#201a18d8,#171919e2 46%,#101c1de0),url(assets/ban71/bay.webp) center/cover!important;
+ box-shadow:0 18px 69px 13px #000a,inset 0 0 0 4px #090c0eab,inset 0 0 0 5px #ca975884,inset 0 0 31px #0009!important
+}
+#app #overlay #dialog.ldBoard:not(.aux60) :is(#boardMore60,#ldSwap.islandReturn72){
+ border:1px solid #bc8c5b!important;background:var(--grain444),linear-gradient(147deg,#273434,#09181b)!important;
+ box-shadow:inset 0 0 0 2px #041012,inset 0 0 0 3px #bf925947,0 3px 6px #000b!important;color:#fff2d2!important
+}
+#app #overlay #dialog.ldBoard:not(.aux60) :is(#boardMore60,#ldSwap.islandReturn72):is(:hover,:focus-visible){
+ color:#b2ffe3!important;border-color:#98f5da!important
+}
+#dialog.ldBoard .bay71{overflow:hidden}
+#dialog.ldBoard .bay71:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#ffedb6 28%,#f690559b 49%,#79d7cbbe 67%,transparent) center bottom/100% 1px no-repeat,
+  radial-gradient(ellipse 11% 54% at 16% 8%,#ffbc5733,transparent),radial-gradient(ellipse 16% 72% at 82% 51%,#74e1da2e,transparent)
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid button.mission60{
+ --stock71:var(--grain444),linear-gradient(114deg,transparent 79%,#aa704022 82%,#fff5cf31 83%,transparent 87%),
+  radial-gradient(ellipse 93% 118% at 42% 51%,#ffedc3,#e7c38b 78%,#c59151)
+}
+#app #overlay #dialog.ldBoard .mission60 .shot60{
+ box-shadow:inset 0 -5px 21px #1007035e,0 1px 2px 1px #43251a96
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #life72 .home86 .map87:before{animation:sway90 8s ease-in-out infinite alternate}
+ body:not(.ui57-still) #life72 .home86 .map87:after{animation:sway90 11s -3s ease-in-out infinite alternate-reverse}
+ body:not(.ui57-still) #life72 .home86 .mission72 .disc72:after{animation:sheen90 7.7s 1.3s ease-in-out infinite}
+ body:not(.ui57-still) #dialog.ldBoard .bay71:after{animation:shift90 4.7s ease-in-out infinite alternate}
+ body:not(.ui57-still) #dialog.ldBoard .risk68 #draw87:active svg{transform:rotate(-120deg);transition:transform .14s}
+ body:not(.ui57-still) #life72 .home86 .pier72 .disc72{transition:transform .18s ease,box-shadow .18s ease}
+ body:not(.ui57-still) #life72 .home86 .pier72:is(:focus-visible,:hover) .disc72{transform:translateY(-2px)}
+}
+@keyframes sway90{to{translate:5px 9px}}
+@keyframes sheen90{0%{transform:translateX(-110%)}16%,100%{transform:translateX(110%)}}
+@keyframes shift90{to{opacity:.6}}
+
+/* A tiny amount of look-around on a mouse. Touch targets stay on the screen plane. */
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ body:not(.ui57-still) #life72 .home86 .map87 .terrain72{
+  translate:calc(var(--az90,0) * -4px) calc(var(--el90,0) * -3px);
+  transition:translate .65s ease-out
+ }
+ body:not(.ui57-still) #life72 .home86 .map87:before,
+ body:not(.ui57-still) #life72 .home86 .map87:after{
+  margin-left:calc(var(--az90,0) * -14px);margin-right:calc(var(--az90,0) * 14px);
+  margin-top:calc(var(--el90,0) * -11px);transition:margin .72s ease-out
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #life72 .home86 .terrain72 :is(.haze72,.beacon72){animation:none}
+}
+body.ui57-still #life72 .home86 .terrain72 :is(.haze72,.beacon72){animation:none}
+@media(forced-colors:active){
+ #app #overlay #titleScreen .mark57 :is(span,strong){color:CanvasText!important}
+}

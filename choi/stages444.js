@@ -508,7 +508,7 @@ function q4Backdrop(t){let R=Q4.R,th=Q4.spec?.theme;
  if(stage){for(let k=0;k<4;k++){box3(R.x0-60,R.y0-50-k*26,110+k*14,R.x1-R.x0+120,18,18,'#26302e','#1a2220','#3a4643')}for(let k=0;k<5;k++){let x=R.x0+60+k*(R.x1-R.x0-120)/4,q=pr(x,R.y0-20,175);light(q[0],q[1],38,'#ffb84a22');ctx.fillStyle='#ffd27a';ctx.fillRect(q[0]-3,q[1],6,3)}return}
  for(let k=0;k<9;k++){let x=R.x0-220+k*((R.x1-R.x0+440)/9),hh=110+hash(k,Q4.idx+3)*190;box3(x,R.y0-150-hash(k,1)*90,0,96+hash(k,4)*40,90,hh,'#151924','#0e1118','#1e2330');for(let j=0;j<7;j++)if(hash(k*7,j)>.62){let q=pr(x+12+(j%3)*26,R.y0-58-hash(k,1)*90,30+j*20);ctx.fillStyle=hash(j,k)>.5?'#e8b06a':'#7fd0c0';ctx.fillRect(q[0],q[1],3,4)}if(k%3===1){let q=pr(x+40,R.y0-60-hash(k,1)*90,hh-20);light(q[0],q[1],30,['#ff4a6a33','#6dffb033','#ffb84a33'][k%3])}}
 }
-function q4BackWall(t){let R=Q4.R,th=Q4.spec?.theme,W=R.x1-R.x0;
+function q4BackWall(t){if(globalThis.Q90Canal?.backWall(t))return;let R=Q4.R,th=Q4.spec?.theme,W=R.x1-R.x0;
  if(th==='kenh'){for(let x=R.x0;x<R.x1;x+=40)box3(x,R.y0-4,0,4,4,26,'#7a7470','#4a4644','#8a8480');front(R.x0,R.y0,22,W,3,'#8a8480');front(R.x0,R.y0,12,W,2,'#6a6460');return}
  let H=stage?84:72,base=stage?'#33433d':'#4a4148';front(R.x0,R.y0,0,W,H,base,'#1a1c20');
  globalThis.Q802Quay?.rear(R,H);
@@ -524,7 +524,7 @@ function q4RightWall(){let R=Q4.R,H=stage?60:44,col=stage?'#2f3d38':'#463e46';si
 // The quay, roadway and wet light paths are baked in projected coordinates.
 // The camera only translates the result. Keep the random stream local to the surface.
 const wetQuay444=(()=>{
- let room, plate, left, top, gleams, material, vista81, surface81, density=1, pw, ph;
+ let room, plate, left, top, gleams, material, vista81, surface81, surface90, density=1, pw, ph;
  function bake(R,scene){
   const dawn=scene===2,drain=scene===1;
   const W=R.x1-R.x0,H=R.y1-R.y0, X=IX*IZOOM,Y=IY*IZOOM;
@@ -640,6 +640,7 @@ const wetQuay444=(()=>{
    }
   }
   if(drain&&material)globalThis.Q73Quay.surface(g,material,'stone',0,0,W,H);
+  globalThis.Q90Block?.floor(g,W,H,Q4.spec?.theme);
   globalThis.Q88Street?.floor?.(g,W,H,Q4.spec?.theme);
   g.restore();
   for(let n=0;n<104;n++){
@@ -703,6 +704,7 @@ const wetQuay444=(()=>{
   g.restore();left=ox;top=oy;
   globalThis.Q802Quay?.bake(g,R,scene,at,gleams);
   globalThis.Q81Scenery?.bake(g,R,Q4.spec?.theme,at);
+  globalThis.Q90Block?.ink(g,R,at);
   return c
  }
  return function(R,t){
@@ -711,10 +713,11 @@ const wetQuay444=(()=>{
   const atlas=globalThis.Q73Quay?.material();
   const pic81=globalThis.Q81Scenery?.vista(Q4.spec?.theme);
   const floor81=globalThis.Q88Street?.tile(Q4.spec?.theme)??globalThis.Q81Materials?.tile(Q4.spec?.theme,2);
+  const pic90=globalThis.Q90Block?.art();
   const output=ctx.canvas?.width/VW||1;
   const scale=output>=1.45?1.5:output>=1.18?1.25:1;
-  if(room!==R||material!==atlas||pic81!==vista81||floor81!==surface81||density!==scale){
-   surface81=floor81;room=R;material=atlas;vista81=pic81;density=scale;plate=bake(R,scene);
+  if(surface90!==pic90||room!==R||material!==atlas||pic81!==vista81||floor81!==surface81||density!==scale){
+   surface90=pic90;surface81=floor81;room=R;material=atlas;vista81=pic81;density=scale;plate=bake(R,scene);
   }
   if(!plate)return false;
   const p=pr(R.x0,R.y0),x=Math.round(p[0]-left),y=Math.round(p[1]-top);
@@ -765,6 +768,7 @@ drawGround=function(t){
  if(id==='loc'||id==='xa'){for(let k=0;k<14;k++){let x=R.x0+60+hash(k,11)*(W-120),y=R.y0+60+hash(k,13)*(Hh-120);ground(x-20,y-10,40,20,id==='xa'?'#5a1a2244':'#2a8a6a33');if(id==='xa')ground(x-30,y,60,1.5,'#9a2a3a66')}}
  if(!wet)for(let k=0;k<18;k++){let x=R.x0+40+hash(k,3)*(W-80),y=R.y0+40+hash(k,7)*(Hh-80);if(clearAt(x,y,8)&&inView(x,y,50)){ground(x-18,y-9,36,18,stage?'#174d494f':'#283e584f','#96969828');ground(x-10,y-3,12,2,k%2?'#ffa16245':'#74dccd4f')}}
  for(let b of buildings)if(!b.cover&&b.solid!==false)ground(b.x-8,b.y-6,b.w+16,b.d+16,'#05060730');
+ globalThis.Q90Canal?.bank(t);
  globalThis.Q73Quay?.shore(t);
  globalThis.Q67Street?.deck(t);
  globalThis.Q81Weather?.paint();
