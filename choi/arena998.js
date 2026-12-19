@@ -185,10 +185,20 @@
   const t=nearest(u);if(!t)return;
   const d=dist(u,t),pref=u.range*(u.id===0?.72:.76);
   let dx=0,dy=0;
-  if(u.style==='rush'||u.id===0){if(d>pref*.85){dx=t.x-u.x;dy=t.y-u.y}else{dx=(t.x-u.x)*.12+(u.side==='red'?0:0);dy=(t.y-u.y)*.12;}}
-  else if(d>pref+25){dx=t.x-u.x;dy=t.y-u.y}
-  else if(d<pref*.52){dx=u.x-t.x;dy=u.y-t.y}
-  else{const sign=Math.sin((u.slot+1)*2.1+u.x*.01)>0?1:-1;dx=(t.y-u.y)*.18*sign;dy=(u.x-t.x)*.18*sign}
+  if(u.style==='rush'||u.id===0){
+   if(d>pref*.82){dx=t.x-u.x;dy=t.y-u.y}else{dx=(t.x-u.x)*.08;dy=(t.y-u.y)*.08}
+  }else if(u.style==='kite'){
+   if(d>pref+22){dx=t.x-u.x;dy=t.y-u.y}
+   else if(d<pref*.62){dx=u.x-t.x;dy=u.y-t.y}
+   else{const sign=Math.sin((u.slot+1)*2.1+u.x*.01)>0?1:-1;dx=(t.y-u.y)*.2*sign;dy=(u.x-t.x)*.2*sign}
+  }else if(u.style==='counter'){
+   if(d>pref+8){dx=t.x-u.x;dy=t.y-u.y}
+   else{const sign=Math.sin((u.slot+2)*1.7+u.y*.02)>0?1:-1;dx=(t.y-u.y)*.28*sign;dy=(u.x-t.x)*.28*sign}
+  }else{
+   const side=u.side==='red'?-1:1;
+   if(d>pref*.72){dx=t.x-u.x+(t.y-u.y)*.22*side;dy=t.y-u.y-(t.x-u.x)*.22*side}
+   else{dx=(t.y-u.y)*.35*side;dy=(u.x-t.x)*.35*side}
+  }
   if(Math.abs(dx)+Math.abs(dy)>.01)move(u,dx,dy,dt);
   if(u.dashCd<=0&&d<100&&Math.random()<dt*.8)dash(u,t.x-u.x,t.y-u.y);
   if(u.skillCd<=0&&(d<u.range*1.25||u.id===2||u.id===4)&&Math.random()<dt*1.7)skill(u,false);
@@ -316,6 +326,7 @@
   if(['INPUT','TEXTAREA'].includes(e.target?.tagName))return;
   const key=e.code;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','KeyE','KeyR','Tab','Escape'].includes(key))e.preventDefault();
+  e.stopImmediatePropagation();
   if(key==='Escape'){action('pause');return}
   if(key==='Tab'){action('switch');return}
   if(key==='Space'&&!e.repeat){action('dash');return}
@@ -323,7 +334,7 @@
   if(key==='KeyR'&&!e.repeat){action('assist');return}
   keys.add(key);
  }
- function keyup(e){keys.delete(e.code)}
+ function keyup(e){if(dlg.open&&view==='fight')e.stopImmediatePropagation();keys.delete(e.code)}
  dlg.addEventListener('click',e=>{
   const b=e.target.closest?.('button');if(!b)return;
   if(b.dataset.act){action(b.dataset.act);return}
