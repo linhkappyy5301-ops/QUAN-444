@@ -27,7 +27,7 @@
  G.Q82Glyph=icon;
  const btn=(id,label,cls='',off=false,attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+(off?'disabled ':'')+attrs+'>'+label+'</button>';
  const face=i=>'<img src="'+portraitURL72(i)+'" alt="">';
- const actor=(i,cls='')=>'<img class="actor82 '+cls+'" alt="" src="assets/'+full[i]+'">';
+ const actor=(i,cls='')=>'<img class="actor82 '+cls+'" alt="" src="'+((i===3&&G.Q995Jet?.standee())||'assets/'+full[i])+'">';
  const art=id=>id==='mom'?'<img alt="" src="assets/boss.png">':'<canvas width="320" height="320" data-frame788="'+P.hunts[id].art+'" aria-hidden="true"></canvas>';
  const beast='bao-luc-va-nghe-thuat';
  const preview=id=>'<canvas data-look82="'+id+'" width="'+(id===beast?420:250)+'" height="370" aria-hidden="true"></canvas>';

@@ -32,7 +32,7 @@
   return P.MAX;
  };
  function layout(){
-  const path='assets/'+faces[hero];
+  const path=hero===3&&G.Q995Jet?.worn()?portraitURL72(3):'assets/'+faces[hero];
   tree.style.setProperty('--hero992',tones[hero]);
   q('#treeRoot992 img').src=path;
   q('#treeRoot992 b').textContent=cast[hero];

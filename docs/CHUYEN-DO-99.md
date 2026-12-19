@@ -1,12 +1,12 @@
 # Quận 444 · Chuyến đò 0 giờ
 
-Bản 9.9.5 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+Bản 9.9.6 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
 
 ## Én Siêu Thanh · Huyền thoại của Thiện Tori
 
 > “Nghe tiếng thầy rồi hả? Vậy là né trễ rồi.”
 
-Vào **Trụ sở → Trang phục → Chợ Mới → Thiện Tori → Én Siêu Thanh** hoặc thêm `?v=995#en-sieu-thanh` vào đường dẫn. Sau khi chọn hồ sơ, bạn có thể xem thử kể cả lúc chưa tuyển Thiện. Bấm **Đứng** để so sánh bộ đồ viền plasma và chim máy hai động cơ. Bấm **Ra chiêu** để xem phi dao, ẩn mình, xoáy biến hình và cú lao xuyên vòng âm. Thẻ **Phá tường âm** ghi điều kiện của bốn phi vụ. Trang phục giữ nguyên chỉ số, tầm đánh và vùng va chạm.
+Vào **Trụ sở → Trang phục → Chợ Mới → Thiện Tori → Én Siêu Thanh** hoặc thêm `?v=996#en-sieu-thanh` vào đường dẫn. Sau khi chọn hồ sơ, bạn có thể xem thử kể cả lúc chưa tuyển Thiện. Bấm **Đứng** để xem cả hai dạng. Thiện có tóc xanh neon và kính đen liền với một vạch laser. Khi biến hình, chim máy có mỏ quặp, thân giáp ngắn, cánh tam giác viền plasma và hai động cơ xếp dọc. Cánh dựng chữ V khi bay tại chỗ, mở ngang khi lượn và thu lại lúc lao tới. **Thiên Điểu Xuân Về** giữ nguyên tóc bạc, kính tròn và đuôi én dài. Bấm **Ra chiêu** để xem phi dao, ẩn mình, xoáy biến hình và cú lao xuyên vòng âm. Thẻ **Phá tường âm** ghi điều kiện của bốn phi vụ. Trang phục giữ nguyên chỉ số, tầm đánh và vùng va chạm.
 
 Cho Thiện dẫn đội ở kèo săn hạng **S**, giáp **×80**. Mỗi lần thắng chỉ ghi một phi vụ theo thứ tự. Thua hoặc thiếu điều kiện thì làm lại phi vụ hiện tại. Các mốc của **Thiên Điểu Xuân Về** được tính riêng.
 
@@ -126,7 +126,7 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 | Đường dẫn | Nội dung |
 | --- | --- |
 | /tests/skin995.html?w=960&h=540&play=1 | Thử 13 tư thế, mở khóa, trang bị, dùng Q, U, I trong sân tập với Thiện |
-| /tests/skin995.html?w=390&h=844&touch=1&rack=1&pause=selected,details,idle,last,rack,equipped | Xem Phá tường âm, hai dạng, bước 3/4, bảng phần thưởng và trang bị. Thử lại ở 568×320 để kiểm tra màn ngang |
+| /tests/skin995.html?w=390&h=844&touch=1&rack=1&pause=selected,details,spring,idle,run,attack,jump,last,rack,equipped | Xem Phá tường âm, đối chiếu với Thiên Điểu Xuân Về, kiểm tra các dáng bay, bước 3/4, bảng phần thưởng và trang bị. Thử lại ở 568×320 để kiểm tra màn ngang |
 | /tests/skin994.html?w=960&h=540&play=1 | Tủ đồ, 13 tư thế mới, đổi giữa hai S+, 3/4 vẫn khóa, 4/4 trang bị được, Q/U/I trong sân tập |
 | /tests/skin994.html?w=390&h=844&touch=1&pause=selected,details,idle,last,equipped | Kiểm tra hai dạng, thẻ, mốc cuối và nút trang bị trên điện thoại |
 | /tests/skin993.html?w=960&h=540&play=1 | Hồ sơ khách tạm, 13 tư thế, hai dạng, sáu đèn, kiểm tra khóa ở 5/6, thử trang bị ở 6/6 và Q, U, I trong sân tập |

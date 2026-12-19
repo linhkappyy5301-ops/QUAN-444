@@ -8,22 +8,25 @@
  const pulse=(p,a,b,d)=>ease((p-a)/(b-a))*ease((d-p)/(d-b));
  const worn=()=>G.Q444Skins?.currentGuest?.(3)===id;
  const low=()=>G.Q83?.low?.()||!!G.Q4J?.state?.reduce;
+ // v996. Atlas coordinates stay local to the pose, including the visor and
+ // the two stacked nozzles. The fuselage centre stays put when the wings fold.
  const frames=[
-  [[110,7,198,406],[488,10,229,333],[903,22,251,388],[44,434,285,380],[460,436,306,351],
-   [923,443,222,375],[31,857,279,376],[408,864,380,371],[847,879,355,352]],
-  [[22,28,577,455],[651,211,581,274],[17,794,590,270],[647,782,586,442]]
+  [[106,4,205,413],[477,3,236,347],[881,12,266,401],[38,429,296,389],[452,428,315,361],
+   [891,431,234,390],[29,845,286,390],[391,850,391,389],[817,865,375,372]],
+  [[0,0,585,590],[585,278,669,312],[32,839,570,235],[684,720,525,530]]
  ];
- const hip=[.59,.53,.56,.52,.49,.51,.55,.42,.47];
- // The visual horizon follows the eye, independent of the variable wingspan.
- const eye=[[.8943,.5956],[.8933,.365],[.9,.3741],[.8959,.2217]];
- const exhaust=[[[.5009,.8242],[.5806,.822]],[[.5026,.708],[.58,.708]],[[.5051,.7],[.5831,.6963]],[[.4932,.4208],[.5717,.4186]]];
+ const hip=[117,124,144,156,155,117,157,171,180];
+ const visor=[[136,88],[186,89],[186,96],[224,91],[224,92],[191,94],[225,94],[220,94],[338,94]];
+ const fuselage=[[350,459],[392,181],[325,112],[280,198]];
+ const eye=[[495,421],[537,143],[486,97],[441,160]];
+ const exhaust=[[173,433,501],[216,155,223],[98,88,155],[100,166,233]];
  const sheets=[],portraits=[],spots=new Map();
  let pending;
  function load(){
   if(!pending)pending=Promise.all(['human','bird'].map((form,i)=>new Promise(resolve=>{
    const im=sheets[i]=new Image();im.decoding='async';
    im.onload=()=>resolve(im.naturalWidth===1254&&im.naturalHeight===1254);
-   im.onerror=()=>resolve(false);im.src='assets/skins/'+id+'-'+form+'.webp';
+   im.onerror=()=>resolve(false);im.src='assets/skins/'+id+'-'+form+'.webp?v=996';
   }))).then(flags=>flags.every(Boolean));
   return pending;
  }
@@ -36,11 +39,22 @@
   const i=+!!evo;
   if(!portraits[i]){
    const cv=D.createElement('canvas');cv.width=cv.height=128;
-   const c=cv.getContext('2d'),box=i?[321,123,293,293]:[127,1,174,174];
+   const c=cv.getContext('2d'),box=i?[324,283,259,259]:[121,0,178,178];
    c.drawImage(sheets[i],...box,0,0,128,128);
    portraits[i]=[cv.toDataURL('image/png'),cv];
   }
   return portraits[i][+!!canvas];
+ }
+ let standing;
+ function standee(){
+  if(!worn()||!ready())return null;
+  if(!standing){
+   const r=frames[0][0],cv=D.createElement('canvas');
+   cv.width=r[2];cv.height=r[3];
+   cv.getContext('2d').drawImage(sheets[0],...r,0,0,r[2],r[3]);
+   standing=cv.toDataURL('image/png');
+  }
+  return standing;
  }
  function glow(c,x,y,w,h,color,strength){
   if(w<=0||h<=0||!(strength>.01))return;
@@ -73,8 +87,8 @@
   c.restore();
  }
  // Twin vector nozzles. A tapered flame, shock diamonds and two luminous cores.
- function engine(c,x,y,side,t,boost,still){
-  c.save();c.translate(x,y);c.rotate(side*.077-.13);
+ function engine(c,x,y,side,t,boost,still,tilt){
+  c.save();c.translate(x,y);c.rotate(side*.044-tilt);
   const l=still?15:22+4*sin(t*29+side)+33*boost,w=3+boost;
   glow(c,-l*.42,0,l*.92,w*3.8,blue,.67);
   polygon(c,'#0a53f4b5',1,-w*1.6,-l*.73,-w,-l*1.38,0,-l*.57,w,1,w*1.6);
@@ -149,28 +163,36 @@
   c.restore();
  }
  function aircraft(c,o,h,t,still,p){
-  const m=o.move,boost=m==='dash'||m==='ult'||m==='support'||m==='attack';
-  const v=boost?(still?.6:pulse(p,-.07,.3,1)):m==='run'||m==='walk'||o.moving?.37:0;
-  const phase=still?0:(t*(o.moving?2.6:1.68))%1;
-  const k=o.frame??(v>.53?2:[0,0,1,3,3,1][Math.floor(phase*6)]??0);
-  const r=frames[1][k],w=r[2],z=r[3],s=h/365;
-  const x=-.587*w*s,y=-(eye[k][1]*z+59)*s;
-  c.translate(0,(-.78+(still?0:.047*sin(t*5)))*h);
-  c.rotate((still?0:.042*sin(t*5.2))-.09*v+(m==='jump'?.12*(2*p-1):0));
+  const m=o.move,burst=m==='dash'||m==='ult'||m==='support'||m==='attack';
+  const moving=m==='run'||m==='walk'||o.moving;
+  const v=burst?(still?.8:pulse(p,-.07,.3,1)):moving?.38:0;
+  // Vector thrust for hover, extended delta for cruise, bank to turn,
+  // sweep back for a dive. The jet never beats its wings in place.
+  let k=0;
+  if(burst)k=v>.57?2:p<.3?1:3;
+  else if(m==='jump'||m==='cloak'||m==='skill'||m==='hit')k=3;
+  else if(moving||m==='evolve'&&p<.75)k=1;
+  k=o.frame??k;
+  const r=frames[1][k],s=h/442,x=-fuselage[k][0]*s,y=-fuselage[k][1]*s;
+  const bob=still?0:.035*sin(t*4.8)*(1-v);
+  c.translate(0,h*(bob-(k===3?.78:.65)));
+  c.rotate((still?0:.034*sin(t*3.2))-.08*v+(m==='jump'?.15*(2*p-1):0));
   if(!still&&v>.02)wake(c,t,v);
-  c.drawImage(sheets[1],...r,x,y,w*s,z*s);
-  const ex=x+w*s*eye[k][0],ey=y+z*s*eye[k][1];
+  c.drawImage(sheets[1],...r,x,y,r[2]*s,r[3]*s);
+  const ex=x+s*eye[k][0],ey=y+s*eye[k][1];
+  const [nx,top,bottom]=exhaust[k],tilt=k===0?.48+(still?0:.055*cos(t*4.8)):k===3?.22:.035;
   c.save();c.scale(h/60,h/60);
-  exhaust[k].forEach(([u,b],n)=>engine(c,(x+w*s*u)*60/h,(y+z*s*b)*60/h,n?1:-1,t,v,still));
+  for(let i=0;i<2;i++)engine(c,(x+s*nx)*60/h,(y+s*(i?bottom:top))*60/h,i?1:-1,t,v,still,tilt);
   c.restore();
-  glow(c,ex,ey,h*.33,h*.028,cyan,.87);glow(c,ex,ey,h*.061,h*.06,white,.75);
+  glow(c,ex,ey,h*(.25+.23*v),h*.03,cyan,.82);
+  glow(c,ex,ey,h*.061,h*.046,white,.69);
  }
  function pilot(c,o,h,t,still,p){
   const m=o.move,go=m==='walk'||m==='run'||o.moving,casting=m==='attack'||m==='support';
   const blur=m==='dash'||m==='ult'||m==='cloak'||(m==='skill'&&p>.19);
   const cycle=still?0:((o.cycle??t*1.67)%1+1)%1;
   const k=o.frame??(blur?8:casting?p<.24||p>.82?2:7:m==='jump'?1:go?3+Math.floor(cycle*4):m==='skill'||m==='evolve'||m==='hit'?2:0);
-  const r=frames[0][k],s=h/406,x=-r[2]*hip[k]*s,y=-r[3]*s;
+  const r=frames[0][k],s=h/413,x=-hip[k]*s,y=-r[3]*s;
   c.translate(0,still?0:go?-h*.045*Math.abs(sin(cycle*tau)):m==='jump'?0:-h*.008*(1+sin(t*3)));
   c.rotate((o.lean||0)*.33+(casting?.055*pulse(p,.16,.4,.8):0));
   if(blur&&!still){
@@ -180,10 +202,14 @@
    c.save();c.scale(h/100,h/100);wake(c,t,.78);c.restore();
   }
   c.drawImage(sheets[0],...r,x,y,r[2]*s,r[3]*s);
-  if(!k){
-   glow(c,x+24*s,y+336*s,h*.099,h*.119,cyan,.79);
-   glow(c,x+124*s,y+79*s,h*.115,h*.024,white,still?.2:.43*max(0,cos(t*3)));
-  }
+  if(!k)glow(c,x+27*s,y+339*s,h*.099,h*.119,cyan,.79);
+  const [vx,vy]=visor[k],scan=still?.5:(t*.87)%1;
+  const dx=(scan-.5)*49*s,glint=still?.32:pulse(scan,0,.43,1);
+  c.save();c.translate(x+vx*s,y+vy*s);c.rotate(-.088);
+  glow(c,0,0,h*.14,h*.018,cyan,.45);
+  glow(c,dx,0,h*.034,h*.026,white,glint*.97);
+  if(blur||casting)glow(c,0,0,h*.29,h*.012,cyan,.63);
+  c.restore();
  }
  function rig(c,o={}){
   if(!ready())return false;
@@ -223,9 +249,9 @@
   const m=move==='attack'&&k>=1?'idle':move;
   c.clearRect(0,0,cv.width,cv.height);c.save();c.scale(cv.width/260,cv.height/250);
   c.translate(evo?144:m==='attack'?107:135,222-(m==='jump'&&!still?21*sin(PI*phase):0));
-  const o={move:m,evo,time:t,cycle:t*1.74%1,progress:m==='jump'?phase:k,still,height:evo?125:175};
+  const o={move:m,evo,time:t,cycle:t*1.74%1,progress:m==='jump'?phase:k,still,height:evo?113:175};
   rig(c,o);
-  if(m==='attack'&&k>.34&&k<.78)dart(c,(evo?86:103)+(k-.4)*104,evo?-116:-110,1.16);
+  if(m==='attack'&&k>.34&&k<.78)dart(c,(evo?86:103)+(k-.4)*104,evo?-86:-110,1.16);
   c.restore();
  }
  // A closed 8-second loop. It follows the same transformation and pose code
@@ -248,18 +274,18 @@
   c.globalAlpha=min(1,.12+u*5,(8-u)*3);
   glow(c,x,232,140,10,cyan,.5);glow(c,x,135,146,132,blue,evo?.43:.22);
   c.save();c.translate(x,232);c.scale(1,.11);c.beginPath();c.arc(0,0,evo?82:68,0,tau);c.fillStyle='#051527c4';c.fill();c.restore();
-  const o={i:3,skin:id,evo,move:m,height:evo?131:174,time:t,progress:p,still};
+  const o={i:3,skin:id,evo,move:m,height:evo?124:174,time:t,progress:p,still};
   c.save();c.translate(x,y);
   c.save();c.scale(1.82,1.82);effects(c,o);c.restore();
   rig(c,o);c.restore();
   if(m==='attack'&&p>.32&&p<.93){
-   const k=(p-.32)/.61,q=x+80+229*k,z=evo?110:111;
+   const k=(p-.32)/.61,q=x+80+229*k,z=evo?141:111;
    dart(c,q,z,1.55);
    if(evo){dart(c,q-34,z-23*k,1);dart(c,q-34,z+23*k,1)}
   }
   if(m==='ult'&&p>.12&&p<.72){
    c.save();c.globalAlpha*=sin(PI*(p-.12)/.6);
-   ray(c,x+78,y-125,484,100);
+   ray(c,x+52,y-85,484,119);
    c.restore();
   }
   c.restore();
@@ -270,7 +296,7 @@
   if(!item||card?.open)return;
   if(!card){
    card=D.createElement('dialog');card.id='lamps995';card.setAttribute('aria-labelledby','title995');
-   card.innerHTML='<figure><img alt="Én Siêu Thanh phá tường âm trên sông Sài Gòn" src="assets/skins/en-sieu-thanh-card.webp">'+
+   card.innerHTML='<figure><img alt="Thiện tóc xanh neon, kính liền và chim máy cánh tam giác trên sông Sài Gòn" src="assets/skins/en-sieu-thanh-card.webp?v=996">'+
     '<figcaption>“Nghe tiếng thầy rồi hả? Vậy là né trễ rồi.”</figcaption></figure>'+
     '<section><small>HUYỀN THOẠI &nbsp; / &nbsp; THIỆN TORI</small><h2 id="title995">Én Siêu Thanh</h2>'+
     '<p>Cho Thiện dẫn đội thắng bốn kèo S ×80. Mỗi kèo hoàn thành một phi vụ theo thứ tự. Thua vẫn giữ mốc đã đạt.</p>'+
@@ -297,13 +323,14 @@
   }
   report.append(note);
  }
- G.Q995Jet=Object.freeze({id,worn,ready,get loaded(){return load()},portrait,prop,preview,rig,scene,reel,effects,ray,trial,result});
+ G.Q995Jet=Object.freeze({id,worn,ready,get loaded(){return load()},portrait,standee,prop,preview,rig,scene,reel,effects,ray,trial,result});
  // With a saved loadout the portrait may be requested in the first frame.
  // Delay loading for other players until the outfit is actually previewed.
  if(D.defaultView)D.addEventListener('DOMContentLoaded',()=>{
   if(worn())load().then(ok=>{
    if(!ok||!worn())return;
-   D.querySelectorAll('#pick3 img,#tap59hero3 img,#talk57-3 img').forEach(img=>{img.src=portrait()});
+   D.querySelectorAll('#pick3 img,#tap59hero3 img').forEach(img=>{img.src=portrait()});
+   const room=D.querySelector('#talk57-3 img');if(room)room.src=standee();
   });
  },{once:true});
 })();

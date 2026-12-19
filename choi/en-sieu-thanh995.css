@@ -37,7 +37,7 @@ html body #skin444.regions75[data-ultimate=en-sieu-thanh] #card993:not([hidden])
  color:#e4fcff
 }
 #lamps995 figure{border-color:#4286b4}
-#lamps995 figure img{object-position:60% 55%}
+#lamps995 figure img{object-position:50% 22%}
 #lamps995 figcaption{background:linear-gradient(transparent,#010b22f2 70%);color:#e4ffff}
 #lamps995 section{background:radial-gradient(ellipse at top right,#113f73c2,transparent 65%)}
 #lamps995 small,#lamps995 h3 span{color:#91d5ff}
@@ -50,7 +50,16 @@ html body #lamps995 button{background:#84ecff;border-color:#e4ffff;color:#041633
 #dialog .report80 #lit995{background:linear-gradient(120deg,#0b355e,#0e1e2e);color:#bafaff;border-color:#40acd9}
 @media(orientation:portrait) and (max-width:680px){
  #lamps995[open]{grid-template-rows:clamp(105px,26dvh,236px) auto}
- #lamps995 figure img{object-position:60% 51%}
+ #lamps995 figure{background:linear-gradient(110deg,#0b4177,#030920)}
+ #lamps995 figure img{
+  width:min(68%,29dvh);object-position:50% 17%;
+  mask-image:linear-gradient(to right,#000 87%,transparent);
+  -webkit-mask-image:linear-gradient(to right,#000 87%,transparent)
+ }
+ #lamps995 figcaption{
+  inset:0 0 0 min(65%,27dvh);display:flex;align-items:center;background:none;
+  padding:8px 12px 8px 5px;color:#a6f7ff;font-style:italic;font-size:1.12em;line-height:1.18;text-wrap:balance
+ }
  #lamps995 li{padding-block:5px}
  html body #skin444.regions75 .skinChoices444[data-member=thien] button[data-skin]{font-size:clamp(12px,3.4vw,14px);gap:3px;white-space:normal;line-height:1.07}
 }

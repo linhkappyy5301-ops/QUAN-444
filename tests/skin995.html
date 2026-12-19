@@ -260,16 +260,25 @@ try{
  await until(()=>q('#reel83')&&inked(q('#reel83')),'nonempty skill loop');
  for(const s of ['#reel83','#trial995','#skinName444','#grade85',move('skill')])inView(s);
  verify(!q('#trial993')&&!q('#trial994'),'Wrong challenge button');
+ const face=()=>q(dialog+' .role75 img')?.getAttribute('src');
+ await until(()=>face()===g.Q995Jet.portrait(),'visor portrait');
+ verify(!g.Q995Jet.standee(),'Locked outfit shown outside preview');
  log('9 tư thế người và 4 pha chim có hình · xem chiêu khi khóa · chưa thể mặc');
  await pause('selected');
  click('#trial995');await until(()=>q('#lamps995[open]')&&q('#closeLamps995'),'flight details');
  await nextFrame();inView('#closeLamps995');
  verify(q('#lamps995[open]').innerText.toLowerCase().includes('phá tường âm'),'Trial name');
  verify(all('#lamps995[open] li').length===4,'Expected 4 objectives');
+ await until(()=>q('#lamps995 figure img').naturalWidth===680,'card image');
+ verify(q('#lamps995 figure img').getAttribute('src').endsWith('?v=996'),'stale card');
  await pause('details');
  click('#closeLamps995');await until(()=>!q('#lamps995[open]')&&q(dialog),'back to wardrobe');
  click(dialog+' [data-skin="'+other+'"]');
  await until(()=>!q('#trial995')&&q(dialog+' [data-skin="'+other+'"][aria-pressed=true]'),'previous outfit');
+ verify(face()!==g.Q995Jet.portrait(),'Stale hair in Xuân Về');
+ if(pauses.has('spring')){
+  click(move('idle'));await nextFrame();await pause('spring');
+ }
  click(option);
  await until(()=>q('#trial995')&&!q('#trial993')&&!q('#trial994'),'new challenge');
  click(move('idle'));
@@ -280,7 +289,7 @@ try{
  for(const action of ['run','attack','jump']){
   click(move(action));await nextFrame();
   verify(q(move(action)+'[aria-pressed=true]'),'Missing preview '+action);
-  await sleep(180);locked();
+  await sleep(180);locked();await pause(action);
  }
  for(const zone of [0,2,3]){
   click(station(zone));await nextFrame();
@@ -310,12 +319,16 @@ try{
  verify(!g.Q444Skins.setGuest(3,other)&&info().worn===key,'New outfit unlocked Thiên Điểu Xuân Về');
  verify(!g.Q444Skins.setGuest(4,key)&&!g.Q444Skins.set(key),'Outfit incorrectly equippable by another hero');
  await nextFrame();
+ verify(g.Q59FX.cosmetic(3)?.[0]==='#26eaff','Default wing overlay still enabled');
+ verify(g.Q995Jet.standee()?.startsWith('data:image/')&&g.Q995Jet.standee()!==g.Q995Jet.portrait(),'Standing sprite missing');
  log('Hồ sơ thử • 3/4 khóa, 4/4 mặc được, lưu đúng cho Thiện');
  await pause('equipped');
  await close();click('#hqSkin');await selectTeacher();
  await until(()=>q(option+'[aria-pressed=true]'),'remembered selection');
  click(dialog+' [data-skin=original]');click(equipped);
  verify(info().worn==='original'&&info().saved==='original','Restore original');
+ verify(!g.Q59FX.cosmetic(3),'Plasma still enabled on original');
+ verify(!g.Q995Jet.standee()&&face()!==g.Q995Jet.portrait(),'Neon visor after removing outfit');
  click(option);click(equipped);
  verify(info().worn===key&&info().saved===key,'Re-equip Én Siêu Thanh');
  await close();account();

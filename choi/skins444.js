@@ -166,7 +166,7 @@ const jet='en-sieu-thanh';
 const guestNames=[
  {original:['Áo thầy giáo','Vest xanh đậm, sơ mi tím nhạt → Én Chớp','#ffe570'],
   'thien-dieu-xuan-ve':['Thiên Điểu Xuân Về','XUÂNVỀ tặng Trí Thiện','#65ffda'],
-  [jet]:['Én Siêu Thanh','Giáp phản lực · Phi dao plasma','#55eaff']},
+  [jet]:['Én Siêu Thanh','Kính quét laser · Cánh tam giác','#55eaff']},
  {original:['Áo choàng đen','Đèn đồng và thiêu thân → Đêm Ký Sinh','#d49aff'],
   'tiet-thanh-minh':['Tiết Thanh Minh','Khang thắp đèn. Người cũ tìm đường về.','#ff70ac']}
 ];
@@ -345,6 +345,18 @@ function update(){
  sheet.querySelectorAll('[data-cover981]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cover981===preview)));
  const prize=hasReel(preview),pending=owed(preview);
  const reel=!!prize&&move==='skill';
+ // In the wardrobe only, the portrait follows the highlighted look. A
+ // delayed atlas must not replace the next portrait after a quick switch.
+ if(i===3){
+  const img=sheet.querySelector('.role75 img'),art=globalThis.Q995Jet;
+  const paint=()=>{
+   if(!img||index()!==3)return;
+   const uri=preview===jet?art?.portrait():spring(preview)?globalThis.Q444Spring?.portrait(3):null;
+   img.src=uri||'assets/duo72/thien.face.webp';
+  };
+  paint();
+  if(preview===jet&&art&&!art.ready())art.loaded.then(ok=>{if(ok&&preview===jet)paint()});
+ }
  const formName=preview===jet?'Én siêu thanh':i===3?'Én Chớp':preview===abyss?'Đọa quỷ':preview===sun?'Hóa thân':i===0?'Quái thể':chars[i].evolution;
  $s('skinEvo444').textContent=formName.toUpperCase();
  cvs[1].setAttribute('aria-label','Xem trước '+formName);
@@ -624,6 +636,12 @@ $s('skinApply444').onclick=()=>{
   sheet.querySelector('.role75 img').src=portraitURL72(index());
   const pic=document.querySelector('#pick'+index()+' img');
   if(pic)pic.src=portraitURL72(index());
+  if(index()===3){
+   const room=document.querySelector('#talk57-3 img');
+   if(room)room.src=globalThis.Q995Jet?.standee()||'assets/duo72/thien.idle.webp';
+   const spar=document.querySelector('#tap59hero3 img');
+   if(spar)spar.src=portraitURL72(3);
+  }
  }
 };
 sheet.addEventListener('close',()=>{cancelAnimationFrame(raf);clearKeys()});

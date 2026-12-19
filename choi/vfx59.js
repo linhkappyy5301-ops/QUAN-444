@@ -15,7 +15,10 @@
  const blossom=['#ff669f','#982969','#fff4da'];
  const tide=['#48caff','#155be0','#edffff'], moon=['#bdbaff','#735ddd','#fff0ac'];
  const facets=[moon,['#ffda88','#9d6fe3','#fffae4'],['#86f8d6','#527cca','#effffb']];
+ const plasma=['#26eaff','#215bff','#eaffff'];
  function cosmetic(i,crystal){
+  // A registered palette also suppresses the stock swallow's gold wing overlay.
+  if(i===3&&G.Q995Jet?.worn())return plasma;
   if(i===0&&G.Q444Skins?.current==='khong-ngay-tro-ve')return abyss;
   if(i===0&&G.Q444Skins?.current==='thien-menh-anh-hung')return dawn;
   if(i===0&&G.Q444Skins?.current==='bao-luc-va-nghe-thuat')return furnace;
@@ -37,7 +40,7 @@
    return heat;
   }
   if(i===1)return amber;
-  if(i===3)return G.Q995Jet?.worn()?['#26eaff','#215bff','#eaffff']:['#ffe06e','#3786c2','#f6ffff'];
+  if(i===3)return ['#ffe06e','#3786c2','#f6ffff'];
   if(i===5)return ['#8ce9d5','#1d3846','#e6fff7'];
   if(i===4)return ['#d398ff','#682e90','#ffdf8b'];
   const n=G.Q444Skins?.currentLinh;

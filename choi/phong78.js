@@ -52,6 +52,7 @@ const TRAIN=[
  ['Luyện thì được, nhưng chừa vài viên tinh thể cho Xưởng Sắt nha.','Em ghi lại từng cấp. Lỡ mai đánh hụt thì biết sai ở đâu.']
 ];
 function art(i){
+ if(i===3&&G.Q995Jet?.worn())return G.Q995Jet.standee()||'assets/duo72/thien.idle.webp';
  if(i===5)return 'assets/'+(G.Q444Skins?.dacolFile?.('idle')||'ghost/idle.webp');
  return 'assets/'+['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp'][i];
 }

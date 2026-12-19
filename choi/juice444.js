@@ -129,7 +129,7 @@ function imprint(e,txt,sub,large=false){
  // Keep the developing boss plate, without changing either kill's rewards.
  if(!large&&J.stamp?.negative98&&J.stamp.age<1.07)return J.stamp;
  const ink=globalThis.Q59FX?.cosmetic?.(active)?.[0]||['#ff8055','#ffc064','#81dbff','#ffe568','#dc99ff','#8ce9d5'][active];
- const stamp={t:0,age:0,txt,sub,large,hero:active,ink,x:e.x,y:e.y,dir:player.face||1};
+ const stamp={t:0,age:0,txt,sub,large,hero:active,jet:active===3&&!!globalThis.Q995Jet?.worn(),ink,x:e.x,y:e.y,dir:player.face||1};
  if(large||e.dem!=null&&q4Final())globalThis.Q98Negative?.seal(stamp,e);
  return stamp;
 }
@@ -446,6 +446,12 @@ function reflection(s){
    strokeInk(ink,0,0,-6,-h*.57,0,-h,7,-h*.66);
    strokeInk(lit,0,-h,7,-h*.66,0,-h*.4);ctx.restore();
   }
+ }else if(s.jet){ // The delta and twin contrails reflected in the puddle
+  ctx.translate(51*grow-34,-26*grow);
+  strokeInk(ink,-39,-32,26,-3,-39,20,-23,-1);
+  strokeInk('#0d3175',-31,-24,14,-3,-31,13,-18,-1);
+  strokeInk(lit,26,-3,-8,-7,-19,-3,-8,0);
+  for(const y of [-7,2])strokeInk(ink,-20,y-2,-82,y,-20,y+2);
  }else if(s.hero===3){ // Swallow's swept wings and forked tail
   ctx.translate(51*grow-34,-26*grow);
   strokeInk(ink,-73,-13,-9,-4,-34,-36,0,-9,19,-7,5,-3,-26,17,-10,0,-75,7,-24,-3);
