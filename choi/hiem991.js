@@ -1,9 +1,9 @@
-/* Quận 444 • Giáp ×100. Apply the multiplier after all native room/rank
+/* Quận 444 • Giáp ×80. Apply the multiplier after all native room/rank
  * adjustments. Only the preference is saved. Combo history belongs to actors.
  */
 (()=>{
  'use strict';
- const G=globalThis,slot='qt444-hiem991',factor=100;
+ const G=globalThis,slot='qt444-hiem991',factor=80;
  let enabled=true;
  try{enabled=G.Q98Save.local.getItem(slot)!=='off'}catch{}
  const running=()=>!!(ldAccepted&&!ldRewarded&&ldContract);
@@ -45,22 +45,27 @@
   return result;
  };
  const hit=hitEnemy,large=hitBoss;
+ // Apply leader talents after deriving armour damage, including ×1 contracts.
+ function resolve(fn,obj,e,args,i){
+  if(e&&args[i]>0&&G.QPressure992)args[i]*=G.QPressure992.dealt();
+  return G.QBranch992?G.QBranch992.hit(fn,obj,e,args,i):fn.apply(obj,args);
+ }
  function charged(fn,obj,e,args,i){
   const n=args[i];
-  if(mode!=='play'||!eligible()||!e||e.dead||!(n>0)||!Number.isFinite(n))return fn.apply(obj,args);
+  if(mode!=='play'||!eligible()||!e||e.dead||!(n>0)||!Number.isFinite(n))return resolve(fn,obj,e,args,i);
   if(!armour.has(e)&&(e===boss||enemies.includes(e)||e===G.Q64Meteor?.state?.entity))plate(e);
   const a=armour.get(e);
-  if(!a)return fn.apply(obj,args);
+  if(!a)return resolve(fn,obj,e,args,i);
   const own=args[i+1]===undefined||args[i+1]===true;
   // Support fire can help to finish an exposed target but never spends the
   // player's counter or chains nested splash damage into more breaks.
   if(!own){
    if((e.marked>0||e.frozen>0)&&n<e.max*.01)args[i]=n*12;
-   return fn.apply(obj,args);
+   return resolve(fn,obj,e,args,i);
   }
   arm();
   const dt=elapsed-a.time;
-  if(dt>=0&&dt<.08)return fn.apply(obj,args); // one beat per volley
+  if(dt>=0&&dt<.08)return resolve(fn,obj,e,args,i); // one beat per volley
   const count=(dt>=0&&dt<=1.75?a.hits:0)+1;
   const counter=until>=elapsed,strong=e===boss||e.dem!=null||e.meteor64;
   const exposed=e.marked>0||e.frozen>0||over>0;
@@ -70,8 +75,8 @@
   if(counter)power=strong?.19:.85;
   else if(count>=3)power=strong?(exposed?.076:.042):(exposed?.51:.30);
   const before=e.hp;
-  if(power)args[i]=n+e.max*power;
-  const result=fn.apply(obj,args);
+  if(power)args[i]=n+e.max*power*(G.QPressure992?.breakScale()??1);
+  const result=resolve(fn,obj,e,args,i);
   if(e.hp<before){
    a.time=elapsed;
    a.hits=power?0:count;

@@ -683,7 +683,14 @@
   // Preserve the island's original shift token when the final lineup differs.
   if(pending&&pending.c===c&&index(hero,heroes)&&G.Q75?.unlocked(hero))pending.hero=hero;
  }
- G.Q72Life=Object.freeze({read:()=>({...copy(s),cash:LD.coins}),choose,record,nextWeek,contract,open,setLead,jobs86,shift86,take86,
+ // Shortcuts only preview a choice. Paying for a shift still requires
+ // confirming it in the original studio or work panel.
+ function activity992(target,i){
+  if(mode!=='menu'||!dlg.open||view!=='home'||!turnOK(clock()))return false;
+  if(target==='viec'&&(!index(i,errands)||!G.Q79Work))return false;
+  goto(target,i);return true;
+ }
+ G.Q72Life=Object.freeze({work992:i=>activity992('viec',i),studio992:()=>activity992('studio'),read:()=>({...copy(s),cash:LD.coins}),choose,record,nextWeek,contract,open,setLead,jobs86,shift86,take86,
   beginMonday,collection,openDate,pray99,prayed99,clue99,datedLinh:()=>s.datedLinh82===true,
   guidedHunt:()=>guided()&&(!s.slot&&!!pending||s.slot===1&&s.run&&live?.c===ldContract&&!ldRewarded),
   goal:tracked,favors:()=>s.favors,deliveries:()=>s.rice85,fieldStart,sideOpen,sideAvailable,

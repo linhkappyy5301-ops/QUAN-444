@@ -5,9 +5,10 @@
  const G=globalThis,acc=G.Q77Acc,PRICE=180;
  const weekly=[
   {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:110},
-  {k:'skill',n:12,t:'Dùng chiêu 12 lần',hint:'Ra chiêu tốn năng lượng trong kèo.',xu:70},
+  {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:70},
   {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:90}
  ];
+ const weekChest={xu:120};
  const targets82={
   hoa:{name:'Hoa Huyết',rank:'S',art:'hoa',n:2,how:'Đánh dấu rồi hạ 2 con khi dấu còn sáng.',where:'Hẻm, chợ hoặc cống từ hạng E.'},
   mom:{name:'Mồm Cống',rank:'S',art:'boss',n:2,how:'Hạ trùm Mồm Cống 2 lần.',where:'Hợp đồng săn trùm hạng S.'},
@@ -53,10 +54,9 @@
   ['Huyền thoại','#ffad54'],['Ultimate','#c4ff50']
  ];
  function port(){
-  // A completed set is already in s.weeks. Never count this week's three
-  // tasks twice, or combine partial sets across the Monday reset.
-  const done=weekly.filter((w,i)=>s.counts[i]===w.n).length;
-  return Math.min(15,3*s.weeks+(done===3?0:done))+marks.sea;
+  // The weekly page shows partial sets. The wardrobe shows only banked
+  // milestones, so its progress never drops when Monday clears the board.
+  return 3*Math.min(5,s.weeks)+marks.sea;
  }
  function moon(){
   const {total,plus,kinds}=samples();
@@ -83,7 +83,7 @@
   [legends.bind,5,3,3,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
   [legends.knife,3,3,3,'kèo S','Thiện dẫn đội, 2 lần phi dao trúng từ Ẩn mình.'],
   [legends.lantern,4,3,3,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
-  ['ben-cang',0,4,20,'mốc','Đủ 3 việc mỗi tuần. Duy dẫn đội.',port],
+  ['ben-cang',0,4,20,'mốc','Đủ 3 việc/tuần. Duy dẫn kèo S.',port],
   ['trang-non',2,4,10,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
   ['xuan-ve',0,4,5,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.']
  ];
@@ -179,22 +179,26 @@
  const eligible=()=>ldAccepted&&ldContract&&Q4.spec&&!Q4.spec.practice&&!G.Q59Tap?.active&&
   !G.Q80Training?.active&&!G.Q76Beat?.training&&!G.Q444StreetHub?.active;
  const fighting=()=>mode==='play'&&!ldRewarded&&eligible();
- const newDay=()=>{
-  const d=acc.daily;
-  if(!d)return false;
-  if(s.daily?.day!==d.day){
-   // Count pre-update completed orders once without paying for them twice.
-   if(!s.daily)s.done+=d.orders.filter(o=>o.done).length;
-   s.daily={day:d.day,orders:d.orders,chest:d.chest};
-   return true;
-  }
-  s.daily.orders=d.orders;
-  return false;
- };
+ let init=true;
  function refresh(){
-  const key=monday(),different=s.week!==key,day=newDay();
+  const d=acc.daily,key=monday(),different=s.week!==key;
   if(different){s.week=key;s.counts=weekly.map(()=>0)}
-  if(different||day)G.Q82UI?.changed();
+  if(!d)return;
+  const day=s.daily?.day!==d.day;
+  let changed=different||day||s.daily?.chest!==d.chest;
+  if(init){
+   // Recover missing skill credits on older saves. Completed sets are
+   // already in weeks. Never replay their wallet rewards on load.
+   const partial=weekly.filter((w,i)=>old.counts?.[i]===w.n).length;
+   const receipts=day&&Array.isArray(s.daily?.orders)?s.daily.orders:d.orders;
+   const earned=3*s.weeks+(partial===weekly.length?0:partial)+receipts.slice(0,3).filter(o=>o?.done===true).length;
+   const total=Math.max(s.done,used(),number(earned));
+   if(total!==s.done||old.week!==key)changed=true;
+   s.done=total;init=false;
+  }
+  if(day)s.daily={day:d.day};
+  s.daily.orders=d.orders;s.daily.chest=d.chest;
+  if(changed){save();G.Q82UI?.changed()}
  }
  const rows=()=>acc.daily?.orders.map(o=>({...acc.ORDERS.find(d=>d.id===o.id),have:o.have,done:o.done}))||[];
  const weekRows=()=>weekly.map((w,i)=>({...w,have:s.counts[i],done:s.counts[i]===w.n}));
@@ -208,33 +212,33 @@
   G.Q82UI?.changed();
   if(mode==='play')toast(label);
  }
- function award(r){
-  LD.coins+=r.xu||0;LD.xp+=r.xp||0;LD.crystals+=r.cr||0;
- }
- function advance(key,n=1,hunt=null){
+ function advance(key,n=1,hunt=null,marked=false){
   acc.tick();refresh();
-  const d=acc.daily,labels=[];
+  const d=acc.daily,labels=[],rewards={xu:0,xp:0,cr:0};
+  function award(r){
+   rewards.xu+=r.xu||0;rewards.xp+=r.xp||0;rewards.cr+=r.cr||0;
+  }
   const priorUnlocks=catalog.map(row=>progress(row)>=row[3]);
   let changed=countOutfits(key,n);
+  if(marked)changed=countOutfits('mark',1)||changed;
   for(const o of d?.orders||[]){
    const def=acc.ORDERS.find(a=>a.id===o.id);
    if(o.done||def.k!==key)continue;
    changed=true;o.have=Math.min(def.n,o.have+n);
    if(o.have===def.n){
-    o.done=true;s.done++;award(acc.ORDER_PAY);labels.push('Nhiệm vụ ngày · +50 xu · +20 XP');
+    o.done=true;s.done++;award(acc.ORDER_PAY);labels.push('Việc ngày');
     if(!d.chest&&d.orders.every(a=>a.done)){
-     s.daily.chest=d.chest=true;award(acc.CHEST);labels[labels.length-1]='Đủ 3 việc · +170 xu · +20 XP · +1 tinh thể';
+     s.daily.chest=d.chest=true;award(acc.CHEST);labels[labels.length-1]='Đủ việc ngày';
     }
    }
   }
   weekly.forEach((w,i)=>{
-   if(w.k!==key||s.counts[i]>=w.n)return;
+   if((w.k!==key&&!(marked&&w.k==='mark'))||s.counts[i]>=w.n)return;
    changed=true;s.counts[i]=Math.min(w.n,s.counts[i]+n);
    if(s.counts[i]===w.n){
-    s.done++;award(w);labels.push('Nhiệm vụ tuần · +'+w.xu+' xu');
+    s.done++;award(w);labels.push('Việc tuần');
     if(weekRows().every(x=>x.done)){
-     s.weeks++;award({xu:120});
-     labels.push('Xong tuần · Thưởng thêm 120 xu');
+     s.weeks++;award(weekChest);labels[labels.length-1]='Đủ việc tuần';
     }
    }
   });
@@ -244,10 +248,16 @@
    labels.push(count%h.n?h.name+' · '+(count%h.n)+'/'+h.n:'Tiêu bản '+h.rank+' · '+h.name);
   }
   if(!changed)return;
+  // One marked defeat can finish both boards. Commit both receipts,
+  // the combined payout and any unlocks in a single save.
+  LD.coins+=rewards.xu;LD.xp+=rewards.xp;LD.crystals+=rewards.cr;
   if(!save())return notify('Máy hết chỗ lưu · Tiến trình chỉ giữ trong phiên này');
+  if(rewards.xu)labels.push('+'+rewards.xu+' xu');
+  if(rewards.xp)labels.push('+'+rewards.xp+' XP');
+  if(rewards.cr)labels.push('+'+rewards.cr+' tinh thể');
   const gifts=catalog.flatMap(([id],i)=>!priorUnlocks[i]&&skin(id)?[outfit(id).name]:[]);
   if(gifts.length)labels.push('Mở trang phục · '+gifts.join(' · '));
-  if(labels.length)notify(labels.at(-1));
+  if(labels.length)notify(labels.join(' · '));
  }
  // Hooked at the actual damage/settlement sites. Despawns, scene changes,
  // damage against corpses and add cleanup after a boss never count as hunts.
@@ -266,8 +276,7 @@
     if(id)bossClaims.add(ldContract);
    }
   }else if(e.qKind==='hoa'&&enemies.includes(e)&&!e.hem62&&!e.sg&&!e.infected64&&e.dem==null&&e.marked>0)id='hoa';
-  advance('kill',1,id);
-  if(e.marked>0)advance('mark');
+  advance('kill',1,id,e.marked>0);
  }
  function event(k,n){
   if(k==='date'){
@@ -296,7 +305,7 @@
   return true;
  }
  G.Q82=Object.freeze({hasSecond,equipped,event,defeat,technique,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
-  price:PRICE,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
+  price:PRICE,weekChest,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
   get state(){return s},get used(){return used()},get storageError(){return storageError}});
  // A weekly reset also works with a menu left open over Sunday midnight.
  G.addEventListener('focus',()=>{acc.tick();refresh()});

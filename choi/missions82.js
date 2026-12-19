@@ -24,6 +24,7 @@
   replay:'M3 4v6h6M3 10a9 9 0 1 1 1 8',roll:'M4 5v14l10-7zM18 5v14',stop:'M5 5h14v14H5z'
  };
  const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+glyph[k]+'"/></svg>';
+ G.Q82Glyph=icon;
  const btn=(id,label,cls='',off=false,attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+(off?'disabled ':'')+attrs+'>'+label+'</button>';
  const face=i=>'<img src="'+portraitURL72(i)+'" alt="">';
  const actor=(i,cls='')=>'<img class="actor82 '+cls+'" alt="" src="assets/'+full[i]+'">';
@@ -46,18 +47,23 @@
  const banner=(tag,title,media,subtitle,cta='',extra='')=>'<aside class="cover82 '+extra+'"><div class="shot82">'+media+'</div>'+
   '<div class="caption82"><small>'+tag+'</small><h3>'+title+'</h3><p>'+subtitle+'</p>'+cta+'</div></aside>';
  const page=html=>'<section class="sheet82">'+html+'</section>';
+ const credits=()=>Math.max(0,Math.min(cast.length,P.state.done)-P.used);
+ const payout=r=>'+'+r.xu+' xu'+(r.xp?' · '+r.xp+' XP':'')+(r.cr?' · '+r.cr+' tinh thể':'');
  function quests(w){
   const list=w?P.weekRows():P.rows(),done=list.filter(o=>o.done).length;
-  const port=w&&P.outfit(weeklyOutfit);
+  const port=w&&P.outfit(weeklyOutfit),acc=G.Q77Acc;
+  const full=done===3,chest=w?P.weekChest:acc.CHEST;
+  const nextStep=!full?action('play','Đánh nhanh'):P.buyable(lead)?action('skills','Mở chiêu I'):
+   !w&&P.weekRows().some(o=>!o.done)?action('week','Việc tuần'):action('prizes','Trang phục');
   const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit),port.owned?'Đã có trong tủ đồ của Duy.':port.goal+'<br>'+port.steps,action('look0','Xem trang phục')):
    !hero(2)?banner('Mở nhân vật','Hẹn Phương Linh',actor(0,'duy82')+actor(2,'linh82'),G.Q82Date.status(),action('date','Hẹn đi chơi'),'meet82'):
    banner('Đội Xuân Về',cast[lead],actor(lead),P.hasSecond(lead)?'Cả hai ô chiêu đã mở.':P.buyable(lead)?'Đã đủ điều kiện mở chiêu thứ hai.':'Làm nhiệm vụ để mở chiêu thứ hai.',action('skills','Xếp chiêu'));
-  return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'Đổi lúc 0h thứ Hai':'Đổi lúc 0h mỗi ngày')+
+  return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'0h thứ Hai · giờ máy':'0h mỗi ngày · giờ máy')+
    '<div class="list82">'+list.map(o=>'<article class="order82 '+(o.done?'done82':'')+'"><i>'+icon(o.done?'check':o.k)+'</i>'+
     '<div><strong>'+o.t+'</strong><p>'+(o.hint||hint[o.k])+'</p>'+meter(o.have,o.n)+'</div>'+
-    '<div class="amount82"><b>'+o.have+'/'+o.n+'</b><small>'+(o.done?'Đã nhận':w?'+'+o.xu+' xu':'+50 xu · 20 XP')+'</small></div></article>').join('')+'</div>'+
-    '<div class="chest82 '+(done===3?'done82':'')+'">'+icon('gift')+'<div><b>'+(done===3?'Đã nhận thưởng':(w?'Thưởng tuần':'Thưởng ngày')+' · '+done+'/3')+'</b><p>+120 xu'+(w?'':' · 1 tinh thể')+'</p></div>'+
-    action('play','Nhận kèo')+'</div>');
+    '<div class="amount82"><b>'+(o.done?'Đã nhận':o.have+'/'+o.n)+'</b><small>'+payout(w?o:acc.ORDER_PAY)+'</small></div></article>').join('')+'</div>'+
+    '<div class="chest82 '+(full?'done82':'')+'">'+icon('gift')+'<div><b>'+(full?'Đã nhận thưởng':(w?'Thưởng tuần':'Thưởng ngày')+' · '+done+'/3')+'</b><p>'+payout(chest)+'</p></div>'+
+    nextStep+'</div>');
  }
  const captains=[0,1,2,3,4,5];
  const tally=list=>list.filter(row=>row.owned).length+'/'+list.length;
@@ -107,7 +113,7 @@
    page(label('Chọn nhân vật',joined?(both?'2/2 ô':'1/2 ô'):'Chưa gia nhập')+crew()+
     '<div class="list82">'+body+'</div><div class="chest82"><div>'+
     (!joined?'<b>Chưa mở nhân vật</b><p>'+G.Q75.progress(lead)+'</p>':both?'<b>Tiêu bản hiếm</b><p>Thay tối đa 1 chiêu.</p>':
-     '<b>'+P.state.done+' / '+(P.used+1)+' nhiệm vụ</b><p>Mỗi lần mở cần thêm 1 việc.</p>')+
+     '<b>Còn '+credits()+' lượt mở</b><p>1 việc ngày hoặc tuần = 1 lượt.</p>')+
      '</div>'+(!joined?action('team','Xem đội'):both?action('hunt','Chọn mẫu'):action('unlock','Mở · '+P.price+' xu',!ready))+'</div>');
  }
  function hunt(){
@@ -131,7 +137,8 @@
    '<div class="effect82"><small>'+item.cost+' EN　·　Hồi '+item.cd+' giây</small><h3>'+item.name+'</h3><p>'+item.desc+'</p></div>'+options);
  }
  const foot=()=>pane==='prizes'?'Trang phục · '+tally(P.outfits())+' đã mở · Đủ điều kiện sẽ tự nhận.':
-  ({day:'Thưởng tự cộng vào ví. Chỉ tính khi làm hợp đồng.',week:'Hoàn thành cả ba trong tuần để nhận thêm 120 xu.',skills:'Mở riêng cho từng người. Chiêu đã mở được giữ vĩnh viễn.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để lấy lại chiêu gốc.'})[pane];
+  pane==='day'||pane==='week'?'Làm hợp đồng · Tự nhận quà'+(P.used<cast.length?' · '+credits()+' lượt mở ô I':''):
+  ({skills:'Mở riêng cho từng người. Chiêu đã mở được giữ vĩnh viễn.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để lấy lại chiêu gốc.'})[pane];
  // Đài 444 is an opt-in edit of the footage. Browsing a tape never fires a
  // combat cue, advances the calendar or writes to the player's save.
  const chapters=['Mở ca','Truy đuổi','Quá tải','Sau trận'];

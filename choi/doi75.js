@@ -12,7 +12,7 @@
  const pin=svg('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
  const arrow=svg('M3 12h18 M14 5l7 7-7 7');
  let dialog=null;
- function open({main=0,supports=[],onConfirm,onCancel,confirmLabel='Chốt đội'}={}){
+ function open({main=0,supports=[],onConfirm,onCancel,rankS=false,confirmLabel='Chốt đội'}={}){
   const api=G.Q75;
   if(dialog||!api||!doc.body?.prepend)return false;
   const available=chars.map((_,i)=>i).filter(i=>api.unlocked(i));
@@ -103,6 +103,14 @@
    const tip=touch?'Kéo bên trái để đi. Giữ ĐÁNH. Thấy vệt đỏ thì lướt né.':'WASD di chuyển. Giữ J để đánh. Bấm K né vệt đỏ.';
    one('#doi75Guide').textContent=first?tip:available.length===1?'Chọn chân dung có khóa để xem cách mở.':
     'Chọn vị trí, rồi chọn người thay vào.';
+   if(rankS&&G.QRank992){
+    const ok=G.QRank992.ready(team[0]);
+    one('#doi75Guide').textContent='Hạng S · '+G.QRank992.summary(team[0]);
+    if(ok&&seat===0&&unlocked&&G.QRank992.pressure(team[0]))
+     one('.note75').textContent=G.QRank992.pressure(team[0]);
+    one('#doi75Confirm').disabled=!ok;
+    one('#doi75Confirm span').textContent=ok?confirmLabel:'Đổi đội trưởng';
+   }
   }
   function inspectSeat(s){
    if(s>=team.length){
@@ -143,7 +151,7 @@
   // the first open dialog directly, including when the island is underneath.
   sheet.addEventListener('close',()=>finish(false),{once:true});
   doc.body.prepend(sheet);dialog=sheet;
-  show(team[0]);sheet.showModal();one('#doi75Confirm').focus({preventScroll:true});
+  show(team[0]);sheet.showModal();(one('#doi75Confirm').disabled?seats[0]:one('#doi75Confirm')).focus({preventScroll:true});
   return true;
  }
  G.Q75Team=Object.freeze({open,get active(){return !!dialog?.open}});

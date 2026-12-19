@@ -4,7 +4,55 @@
  const G=globalThis,cast=['Duy','Dũng','Linh','Thiện','Khang','Dacol'];
  const next=['Gặp An ở Vĩnh Khánh.','Hỏi bé Mi ở quán ốc.','Theo dấu vàng ra bến.','Gõ chuông ở miếu ven sông.','Lên đò qua sông.','Nhận kèo xuống cống B3.','Đưa lá thư cho chú Bảy.'];
  const words={win:'kèo thắng',kill:'dị thể',gem:'tinh thể',scan:'tiêu bản',mark:'quái còn dấu',skill:'chiêu tốn EN'};
- function list(){
+ // Every destination opens a preview. Even on the loss screen the player
+ // still decides whether to spend a turn, pay crystals, or change a branch.
+ function follow(task){
+  const life=G.Q72Life,role=task.hero??G.Q75.main;
+  if(!['tree992','forge992','studio992','stage992','mine992','rice992'].includes(task.action))return false;
+  const island=document.getElementById('life72');
+  if(!island?.open||!island.querySelector('.home86'))return false;
+  if(task.action==='stage992'){
+   // Leave the actual performance button for the player. It spends a turn.
+   island.querySelector('[data-life=extras]')?.click();
+   island.querySelector('[data-life=show]:enabled')?.focus({preventScroll:true});
+  }else if(task.action==='studio992'){
+   if(!life.studio992?.())island.querySelector('[data-life=extras]')?.click();
+  }else if(task.action==='mine992'||task.action==='rice992'){
+   if(!life.work992?.(task.action==='mine992'?1:2))island.querySelector('[data-life=mission]')?.click();
+  }else{
+   island.querySelector('[data-life=hq]')?.click();
+   // The native room buttons are inserted by the original HQ observer.
+   queueMicrotask(()=>{
+    if(mode!=='hq'||!document.getElementById('train78btn')||!G.Q75.unlocked(role))return;
+    G.Q78Phong.select(role);
+    if(task.action==='tree992')G.Q78Phong.train();
+    else document.getElementById('hqUpgrade')?.focus({preventScroll:true});
+   });
+  }
+  return true;
+ }
+ const stageReady=s=>s.rep>=2&&!s.encore&&!s.performed&&(s.mix||s.tapes?.some(m=>m.live));
+ function preparedness(i,s,forge=false){
+  const skill=G.Q78Phong,stats=ldForgePrice(i),paid=skill.level(i);
+  let level=0;
+  for(let t=0;t<paid;t++)if(skill.choice(i,t)!==-1)level++;
+  const name=cast[i],n=forge?stats.level:level;
+  if(n>=5)return null;
+  const title=(forge?'Chỉ số':'Luyện chiêu')+' · '+name;
+  const plan=(action,cta,advice,ready=false)=>({action,cta,title,advice,ready,progress:n+'/5 tầng',hero:i});
+  if(!forge&&level<paid)return plan('tree992','Chọn nhánh',
+   'Còn '+(paid-level)+' tầng đã luyện. Chọn một nhánh cho mỗi tầng, miễn phí.',true);
+  const gems=(forge?stats.crystals:skill.COST[n])-LD.crystals;
+  const rep=forge?0:skill.REP[n]-s.rep;
+  if(rep>0&&stageReady(s))return plan('stage992','Diễn live','Thiếu '+rep+' tiếng tăm. Chọn Diễn live trong hẻm để thêm 2 điểm và tăng 10% sát thương kèo tới.');
+  if(rep>0)return plan('studio992','Thu âm','Thiếu '+rep+' tiếng tăm để mở tầng '+(n+1)+'. Thu một mình +1, mời Dacol +2 với 12 xu.');
+  if(gems>0)return plan('mine992','Đào đá','Thiếu '+gems+' tinh thể. Đào trúng đá để lấy tinh thể'+
+   (G.Q82.skin('hip-hop')?' và một manh mối.':' và tiến tới bộ Hip Hop.'));
+  if(forge&&LD.coins<stats.coins)return plan('rice992','Giao cơm','Thiếu '+(stats.coins-LD.coins)+' xu để nâng chỉ số cho '+name+'. Chạy vài chuyến giao cơm kiếm thêm.');
+  if(forge)return plan('forge992','Nâng chỉ số','Dùng '+stats.coins+' xu và '+stats.crystals+' tinh thể để tăng 7 HP và 2 ATK.',true);
+  return plan('tree992','Luyện chiêu','Đủ '+skill.COST[n]+' tinh thể. Chọn một trong hai nhánh ở tầng '+(n+1)+'. Đổi nhánh ở Trụ sở miễn phí.',true);
+ }
+ function list(defeat=false){
   const P=G.Q82,T=G.Q75,L=G.Q72Life;
   if(!P||!T||!L)return [];
   const s=L.read(),stage=G.QDo99?.state?.stage,rows=[],owned=T.unlocked;
@@ -29,6 +77,25 @@
   const rank=ldRank(),cap=G.Q4H.cap(rank),canS=cap>=6;
   const roster=LD.roster75,items=P.outfits(),skins=new Map(items.map(o=>[o.id,o]));
   const lead=T.main,has=i=>owned(i)&&!P.hasSecond(i);
+  const lost=defeat||s.journal?.at(-1)?.lost===true;
+  const ready=i=>G.QRank992?.ready(i)??true;
+  const sGoals=new Set();
+  if(canS)for(const o of items){
+   if(!o.owned&&owned(o.hero)&&(o.tier===3||o.id==='xuan-ve'||o.id==='ben-cang'&&P.state.tailor85.sea<5)&&!ready(o.hero))sGoals.add(o.hero);
+  }
+  // Recommend adjacent goals before a locked S hunt. The active leader
+  // comes first, otherwise point to the next character with an S reward.
+  if(G.Q78Phong?.choice){
+   const other=[...sGoals].find(i=>i!==lead);
+   for(const i of other==null?[lead]:[lead,other]){
+    for(const forge of [false,true]){
+     const p=preparedness(i,s,forge);if(!p)continue;
+     const weight=i!==lead?61:p.ready?(forge?108:129):sGoals.has(i)&&!forge?118:rank>=3?93:65;
+     const note=sGoals.has(i)&&!forge?' Chọn 3 nhánh để nhận kèo S.':canS?' Nên luyện đủ 5 nhánh và nâng chỉ số 5/5 trước kèo S.':'';
+     add(weight-(forge?1:0),(forge?'forge-':'tree-')+i,p.title,forge?p.progress.replace('tầng','cấp'):p.progress,p.advice+note,p.action,p.cta,i);
+    }
+   }
+  }
   const pendingScan=owned(2)&&!owned(1),activeSkin=!P.skin('hac-hoa');
   const progress=i=>T.progress(i).split(' · ')[0];
   const remaining=key=>{const o=skins.get(key);return o.need-o.have};
@@ -70,7 +137,7 @@
    const done=all.length-todo.length,day=which==='day';
    const remaining=todo.map(o=>(o.n-o.have)+' '+words[o.k]).join(', ');
    const reward=day?'120 xu + 1 tinh thể':'120 xu';
-   add((day?73:68)+done*15,which,day?'Rương hôm nay':'Thưởng tuần này',done+'/'+all.length+' việc',
+   add((day?56:52)+done*10,which,day?'Rương hôm nay':'Thưởng tuần này',done+'/'+all.length+' việc',
     'Còn '+remaining+'. Xong cả bộ thêm '+reward+'. Đổi lúc 0h'+(day?' mỗi ngày.':' thứ Hai.'),
     which,day?'Xem việc ngày':'Xem việc tuần');
   }
@@ -78,8 +145,8 @@
   for(const o of items){
    const {hero:i,id,have,need,owned:got,tier}=o;
    if(got||!owned(i))continue;
-   if((tier===3||id==='xuan-ve')&&!canS)continue;
-   if(id==='ben-cang'&&(!canS||P.state.tailor85.sea>=5))continue;
+   if((tier===3||id==='xuan-ve'||id==='ben-cang')&&(!canS||!ready(i)))continue;
+   if(id==='ben-cang'&&P.state.tailor85.sea>=5)continue;
    if(id==='trang-non'&&cap<2)continue;
    // Exact base techniques are needed for these S trials. A sample in the
    // required slot has to be removed before accepting the hunt.
@@ -93,9 +160,12 @@
     advice='Cho Duy dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo quét một quái sống để rủ luôn Dũng.':!owned(2)?' Đến tối hẹn Linh để mở thêm đồng đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
-    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(owned(1)&&!P.skin('dung-hao')?' Giao cơm để tích cả Há Cảo.':' Chọn Săn ảnh, Đào đá hoặc Làm thêm.')+' Đào trúng đá còn cho manh mối.';
+    const rice=owned(1)&&!P.skin('dung-hao');
+    action=rice?'rice992':'mine992';cta=rice?'Giao cơm':'Đào đá';
+    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(rice?' Giao cơm để tích cả Há Cảo.':' Săn ảnh, Đào đá hoặc Làm thêm đều tính. Đào trúng còn cho tinh thể luyện chiêu.');
    }else if(id==='dung-hao'){
-    advice='Chọn Làm thêm, giao cơm thành công thêm '+remaining(id)+' chuyến.'+(!P.skin('hip-hop')?' Mỗi chuyến cũng tính cho Hip Hop.':'');
+    action='rice992';cta='Giao cơm';
+    advice='Giao cơm thành công thêm '+remaining(id)+' chuyến.'+(!P.skin('hip-hop')?' Mỗi chuyến cũng tính cho Hip Hop.':'');
    }else if(id==='dung-long'&&!owned(4)&&(!P.equipped(1,0)||P.hasSecond(1))){
     advice='Dũng dẫn đội, hạ quái còn dấu. Dùng Triệu hồi rồi thắng để rủ thêm Khang.';
    }else if(tier===3||id==='xuan-ve'){
@@ -114,13 +184,14 @@
    const i=lacking.find(j=>blocked.has(j))??(lacking.includes(lead)?lead:lacking[0]);
    const short=P.state.done<=P.used,missing=Math.max(0,P.price-LD.coins);
    const task=P.rows().some(r=>!r.done)?'day':P.weekRows().some(r=>!r.done)?'week':null;
-   if(!short||task)add(blocked.has(i)?94:61,'skill-'+i,'Chiêu thứ hai · '+cast[i],
+   if(!short||task)add(blocked.has(i)?101:68,'skill-'+i,'Chiêu thứ hai · '+cast[i],
     short?'Thiếu 1 việc':'Thiếu '+missing+' xu',
     (short?'Hoàn thành một việc '+(task==='day'?'ngày':'tuần')+'. ':'')+(missing?'Cần thêm '+missing+' xu. ':'')+
-    'Đủ điều kiện thì vào Bộ chiêu của '+cast[i]+' để mở ô thứ hai.',short?task:'mission',short?'Xem nhiệm vụ':'Kiếm xu',i);
+    'Đủ điều kiện thì vào Bộ chiêu của '+cast[i]+' để mở ô thứ hai.',short?task:'rice992',short?'Xem nhiệm vụ':'Giao cơm',i);
   }
   for(const [id,target] of Object.entries(P.hunts)){
    if(P.got(id)||cap<({hoa:1,meteor:2}[id]??6))continue;
+   if(id!=='hoa'&&id!=='meteor'&&!ready(lead))continue;
    if((id==='randen'||id==='thanchet')&&!G.Q4B?.isOpen(id==='randen'?2:8))continue;
    add(38+30*P.state.hunts[id],'sample-'+id,target.name,P.state.hunts[id]+'/'+target.n+' · '+target.rank,
     target.how+' '+target.where,'hunt','Xem tiêu bản',lead);
@@ -135,12 +206,21 @@
    next[stage]+(stage===5?' Hạ Cá Nuốt Chuông để lấy tấm vé rồi bám theo dấu vảy tới gốc đa.':' Đi phố không tốn lượt.'),
    'street99','Vào phố');
   const music=L.collection();
-  if(music.songs<music.totalSongs)add(44,'studio','Phòng thu Xuân Về',music.songs+'/'+music.totalSongs+' bài',
-   'Vào Trong hẻm, chọn Thu âm. Mỗi bản thu tăng sáng tạo và tiếng tăm để mở thêm bài.','extras','Vào trong hẻm');
+  if(lost&&stageReady(s))add(72,'live','Diễn live','Đã có bản thu','Chọn Diễn live trong hẻm để tăng 10% sát thương kèo tới và thêm 2 tiếng tăm.','stage992','Diễn live');
+  if(music.songs<music.totalSongs||lost)add(44,'studio','Phòng thu Xuân Về',music.songs+'/'+music.totalSongs+' bài',
+   'Thu âm để tăng tiếng tăm. Có bản thu và 2 tiếng tăm thì diễn live để cộng 10% sát thương cho kèo kế tiếp.','studio992','Thu âm');
   if(!canS)add(47,'rank','Lên hạng '+LD_RANKS[rank+1],LD.xp+'/'+LD_THRESH[rank+1]+' XP',
-   'Thắng kèo và làm việc ngày để lấy XP. Từ hạng A, bạn có thể nhận kèo S săn trang phục huyền thoại.','mission','Nhận kèo');
+   'Thắng kèo và làm việc ngày để lấy XP. Từ hạng A, đội trưởng đã chọn ít nhất 3 nhánh có thể nhận kèo S.','mission','Nhận kèo');
+  if(lost){
+   const find=id=>rows.find(r=>r.item.id===id);
+   const tree=find('tree-'+lead),forge=find('forge-'+lead);
+   const choice=[tree,forge].find(r=>r&&['tree992','forge992'].includes(r.item.action))||
+    (tree?.item.action==='studio992'||tree?.item.action==='stage992'||rank>=3?tree:null)||(rank>=3?forge:null)||find('live')||find('skin-hip-hop')||tree||forge||find('skin-dung-hao')||find('studio');
+   choice.weight=183;
+   choice.item.advice=(choice.item.action==='tree992'||choice.item.action==='forge992'?'Trước khi thử lại, ghé Trụ sở. ':'Tạm nghỉ săn. ')+choice.item.advice;
+  }
   if(!rows.length)add(1,'collection','Bộ sưu tập',items.filter(o=>o.owned).length+'/'+items.length+' bộ','Xem trang phục của đội và thử những bộ đã mở.','prizes','Xem trang phục',lead);
   return sorted();
  }
- G.QPlan991=Object.freeze({list});
+ G.QPlan991=Object.freeze({list,follow});
 })();

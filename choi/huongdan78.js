@@ -45,7 +45,7 @@ const STEPS=[
   tip:()=>G.Q75.unlocked(2)?'Khi bị vây, '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' để gọi hỗ trợ.':'Muốn thêm đồng đội, buổi tối chọn Hẹn Linh trên đảo rồi chọn nơi đi chơi.',
   ok:()=>!!S.done.sup},
  {id:'train',t:'Luyện chiêu một lần',
-  tip:()=>'Trụ sở → chọn phòng một người → LUYỆN CHIÊU. Mỗi cấp +5% sát thương khi người đó dẫn đội.',
+  tip:()=>'Trụ sở → chọn phòng một người → LUYỆN CHIÊU. Mỗi tầng chọn một trong hai nhánh. Tích tiếng tăm bằng cách thu âm hoặc diễn live.',
   ok:()=>{const P=G.Q78Phong;if(!P)return false;for(let i=0;i<6;i++)if(P.level(i)>0)return true;return false}},
  {id:'cards',t:'Thử một ván Bàn bài',
   tip:()=>'Trụ sở → Bàn bài. Đấu 5 lượt bằng lá đang có, thắng ván được thêm 20 xu.',

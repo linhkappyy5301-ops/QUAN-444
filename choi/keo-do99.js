@@ -72,8 +72,8 @@
   go.focus({preventScroll:true});
   sound(740,.42,'triangle',.055);
  }
- function dossier(){
-  const ri=ldRank(),H=G.Q4H.H;
+ function dossier(lead){
+  const ri=G.QRank992?.ferryRank(lead)??ldRank(),H=G.Q4H.H;
   return {id:'do99-'+Date.now(),do99:true,special:true,v:'fs',rank:LD_RANKS[ri],ri,
    title:'Chuyến đò 0 giờ',cat:'Săn boss',npc:'tin',zone:1,condition:'Triều lên lúc nửa đêm',
    desc:'Lần theo tiếng chuông dưới B3. Tìm Long Đò dưới gốc đa rồi về bến gặp chú Bảy.',
@@ -90,7 +90,7 @@
   // board. Resume the existing hand so returning from the street can't reroll it.
   if(mode==='board')menu();
   if(!G.Q72Life.contract(lead,undefined,true))return false;
-  const c=dossier();
+  const c=dossier(lead);
   ldBrief(c);
   G.Q75.launchReady(c);
   return ldContract===c&&(ldAccepted||mode==='entry69');

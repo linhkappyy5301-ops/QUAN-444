@@ -216,7 +216,7 @@ async function room(name,first=true,stay=false){
  const s=info();
  verify(g.qaProbe.probePoint()<.01,'Camera round trip failed '+name);
  verify(s.hp>0&&s.contract&&s.accepted,'Wrong encounter '+name);
- verify(g.QHard991.enabled&&g.QHard991.multiplier===100&&s.max%100===0&&s.max>24000,'Missing ×100 on '+name+' · '+s.max);
+ verify(g.QHard991.enabled&&g.QHard991.multiplier===80&&s.max%80===0&&s.max>19000,'Missing ×80 on '+name+' · '+s.max);
  verify(!g.QHard991.set(false),'Armour changed mid-contract');
  verify(!g.QDo99.active&&!g.Q444StreetHub.active,'Street still active');
  log(name+' · '+s.max+' HP · ải '+(s.idx+1));
@@ -236,8 +236,8 @@ const timer=setInterval(detail,210);
 try{
  await until(()=>g.QDo99&&g.qaProbe&&g.QRun99&&g.QStreet99&&q('#start')&&g.document.readyState!=='loading','boot',36000);
  log('Khởi động · tài khoản khách tạm');
- verify(g.QHard991?.enabled&&g.QHard991.multiplier===100,'Default ×100');
- verify(g.QHard991.set(false)&&g.QHard991.multiplier===1&&g.QHard991.set(true)&&g.QHard991.multiplier===100,'Armour toggle');
+ verify(g.QHard991?.enabled&&g.QHard991.multiplier===80,'Default ×80');
+ verify(g.QHard991.set(false)&&g.QHard991.multiplier===1&&g.QHard991.set(true)&&g.QHard991.multiplier===80,'Armour toggle');
  await enterHQ();
  await walkTo(()=>state().view==='walk'&&btn('#do99Quest'),'market');
  await sleep(320);
@@ -304,6 +304,9 @@ try{
   await room('fish',true,true);
   g.qaProbe.lose();
   await until(()=>info().mode==='end','defeat');
+  await until(()=>q('#alt992'),'alternative after loss');
+  log('Gợi ý sau khi thua · '+q('#alt992').innerText);
+  await pause('loss');
   verify(info().done===before.done&&!info().run&&info().clues===before.clues+1,'Loss not settled');
   click('#db1');await sleep(150);await enterHQ();
   await walkTo(()=>btn('[data-do=accept]'),'retry');

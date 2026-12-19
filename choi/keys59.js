@@ -100,7 +100,7 @@
  function mark(){
   job=0;
   const root=current();
-  if(!root||root===help||!doc.body.classList.contains('keyboard59')){
+  if(!root||root===help||root.id==='tree992'||!doc.body.classList.contains('keyboard59')){
    clean();last=null;return;
   }
   const {map}=read(root);
@@ -183,6 +183,7 @@
  }
 
  window.addEventListener('keydown',e=>{
+  if(by('tree992')?.open&&G.QTree992?.key(e))return;
   if(G.Q97Boss?.key(e))return;
   // 7.7: text fields (account gate, transfer code) keep every key for typing.
   if(e.target?.matches?.('input[type=email],input[type=text],input:not([type]),textarea'))return;

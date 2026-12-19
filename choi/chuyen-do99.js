@@ -242,10 +242,14 @@
  }
  function hunt(){
   const hard=G.QHard991.enabled;
+  const lead=mode==='board'&&G.Q75.unlocked(chosen)?chosen:G.Q75.main;
+  const lower=G.QRank992&&G.QRank992.ferryRank(lead)<ldRank();
+  const warn=ldRank()===6&&G.QRank992&&!G.QRank992.progress(lead).max;
   panel('Kèo đặc biệt   /   1 buổi · 2 thủy quái','Dưới lòng bến',
+   (lower?'Hạng A · Đội trưởng chọn 3 nhánh để mở kèo S.\n':warn?'Hạng S · Nên đủ 5 nhánh và Nâng cấp 5/5.\n':'')+
    'Hạ Cá Nuốt Chuông, xem manh mối rồi tìm Long Đò. Đưa thư cho chú Bảy khi nước rút.'+
-   (hard?'\n\nMáu quái ×100. Đánh liên tiếp ba đòn vào cùng mục tiêu để phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'\n\n'+(touch()?'Giữ Đánh để ra đòn. Bấm Lướt tránh vùng đỏ.':'Giữ J để đánh. Nhấn K để lướt khỏi vùng đỏ.')),
-   [['accept','Xuống cống B3',launch],['hard',hard?'Chuyển về máu ×1':'Bật máu quái ×100',()=>{G.QHard991.set(!hard);hunt()}],['later','Ở lại trên bến',()=>walk()]]);
+   (hard?'\n\nMáu quái ×80. Đánh liên tiếp ba đòn vào cùng mục tiêu để phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'\n\n'+(touch()?'Giữ Đánh để ra đòn. Bấm Lướt tránh vùng đỏ.':'Giữ J để đánh. Nhấn K để lướt khỏi vùng đỏ.')),
+   [['accept',lower?'Xuống B3 · Hạng A':'Xuống cống B3',launch],['hard',hard?'Chuyển về máu ×1':'Bật máu quái ×80',()=>{G.QHard991.set(!hard);hunt()}],['later','Ở lại trên bến',()=>walk()]]);
  }
  function launch(){
   save();close(false);

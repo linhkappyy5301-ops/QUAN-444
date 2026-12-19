@@ -40,6 +40,7 @@
  popup.oncancel=()=>{if(current?.isConnected)showCard(current)};
  function goTo(t){
   leavePopup();
+  if(G.QPlan991.follow?.(t))return;
   if(!current?.isConnected)return;
   const act=t.action,nav=cmd=>current.querySelector('[data-life="'+cmd+'"]');
   if(['skills','prizes','day','week','hunt'].includes(act)){
@@ -66,13 +67,13 @@
   }else if(page==='stats'){
    html='<h3>'+safe(chapter.title)+'</h3><p><b>'+cl+'/4 manh mối</b> · '+safe(chapter.proof[cl>=4?2:cl>=2?1:0])+'</p>'+
     '<p>Mốc 2 và 4 thay đổi kết cục tối Chủ nhật. Thắng kèo săn, đào đá hoặc giữ hẹn để tìm manh mối.</p>'+
-    '<h3>'+state.rep+' tiếng tăm</h3><p>Mở thêm bài thu cùng điểm sáng tạo. Thu một mình được 1 điểm, mời Dacol được 2. Có bản thu và 2 điểm thì vào Trong hẻm → Diễn live.</p>'+
+    '<h3>'+state.rep+' tiếng tăm</h3><p>Mở bài thu và các tầng Luyện chiêu ở mốc 2, 4, 7, 10. Học chiêu giữ nguyên tiếng tăm. Thu một mình được 1 điểm, mời Dacol được 2. Có bản thu và 2 điểm thì vào Trong hẻm → Diễn live.</p>'+
     '<p>Diễn xong được 2 tiếng tăm và tăng 10% sát thương cho kèo tới. Tiếng tăm giữ qua tuần.</p>'+btn('return','Về nhiệm vụ','go991');
   }else{
    html='<article><small>'+safe(task.progress)+(task.hero!=null?'   /   '+safe(people[task.hero]):'')+'</small><h3>'+safe(task.title)+'</h3><p>'+safe(task.advice)+'</p></article>'+
      '<div class="pair991">'+btn('go',task.cta+'  ›','go991')+btn('pin',task.id===pinned?'Bỏ ghim':'Ghim mục tiêu')+'</div>'+
      '<div class="pair991">'+btn('list','Mục tiêu khác')+btn('stats',state.rep+' tiếng tăm · '+cl+'/4 manh mối')+'</div>'+
-     '<footer>'+btn('hard','Máu quái ×'+(hard?100:1)+'  ⇄')+'<span>'+(hard?'Ba đòn liên tiếp phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'Chạm để chuyển sang thử thách ×100. Sân tập luôn giữ sức mạnh gốc.')+'</span></footer>';
+     '<footer>'+btn('hard','Máu quái ×'+(hard?80:1)+'  ⇄')+'<span>'+(hard?'Ba đòn liên tiếp phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'Chạm để chuyển sang thử thách ×80. Sân tập luôn giữ sức mạnh gốc.')+'</span></footer>';
   }
   popup.innerHTML=banner+html;
   popup.querySelector('[data-focus=back]').setAttribute('aria-label','Đóng nhiệm vụ');

@@ -1,6 +1,6 @@
 # Quận 444 · Chuyến đò 0 giờ
 
-Bản 9.9.1 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+Bản 9.9.2 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
 
 ## Bắt đầu trên đảo
 
@@ -15,6 +15,19 @@ Bản 9.9.1 chạy từ trang gốc và /98/. Người chơi cùng trình duyệ
 
 **Manh mối** quyết định kết cục tối Chủ nhật. Tuần đầu, 0–1 khiến quán bị dỡ, 2–3 giữ được quán cô Tư, 4 trở lên giữ được cả hẻm. Thắng một kèo săn thường cho 1 manh mối và 1 tiếng tăm. Đào trúng đá hoặc giữ đúng hẹn cũng có thể cho manh mối. Sang tuần mới bắt đầu lại từ 0, hoặc 1 nếu có tên nhân chứng trên băng tuần trước.
 
+## Luyện chiêu
+
+Vào **Trụ sở**, chọn nhân vật rồi chọn **Luyện chiêu**. Mỗi cây có một gốc và năm cặp chiêu. Chọn một chiêu cho mỗi tầng. Có thể xem trước, đổi hướng miễn phí và giữ các tầng đã mua từ bản cũ. Mỗi nhân vật giữ lựa chọn riêng. Để vào hạng S, nhớ chọn nhánh ở các tầng đã mua.
+
+| Tầng | I | II | III | IV | V |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tinh thể cần trả | 4 | 6 | 8 | 11 | 15 |
+| Tiếng tăm cần có | 0 | 2 | 4 | 7 | 10 |
+
+Học chiêu giữ nguyên Tiếng tăm. Nếu thiếu điểm, đến phòng thu hoặc đi diễn. Với Duy, có thể chọn Lao vồ để áp sát, Bộc phá để dồn sát thương vào đòn thứ ba, rồi chọn Hút máu ở tầng IV để hồi 14 HP khi chính U hoặc I hạ địch.
+
+Ô **Nhiệm vụ hiện tại** ưu tiên trang phục và chiêu theo tiến độ. Sau một kèo thua, nếu còn lượt, có thể chọn gợi ý như đào đá, thu âm hay nâng cấp. Nút gợi ý chỉ mở nơi cần đến. Sổ ngày và tuần ghi đủ hai phần thưởng khi hoàn thành cùng lúc. Tiến độ trang phục Bến Cảng giữ các tuần đã hoàn thành.
+
 ## Đi phố
 
 - Chọn **Vào phố** trên đảo hoặc trong Trụ sở. Dùng WASD, phím mũi tên, cần cảm ứng hoặc chạm mặt đường để đi ngang và đi sâu vào phố. Chạm tên mục tiêu, dấu ! hoặc nhấn Enter để đến việc kế tiếp. Dùng E để tương tác gần mình. Phím M mở bản đồ.
@@ -27,11 +40,23 @@ Bản 9.9.1 chạy từ trang gốc và /98/. Người chơi cùng trình duyệ
 
 ## Mức thử thách
 
-Mặc định nhân 100 máu thực của quái và trùm trong kèo chiến đấu. Ba đòn nối tiếp trúng cùng mục tiêu phá giáp. Né đúng nhịp rồi phản công trong 2 giây để gây sát thương theo máu tối đa. Mục tiêu bị đánh dấu hoặc đóng băng chịu đòn phá giáp mạnh hơn. Có thể đổi ×100 và ×1 trước trận trong **Nhiệm vụ hiện tại**, phần **Cách chơi** trên phố hoặc bảng kèo B3. Hệ số áp dụng cho máu, thời gian hạ quái còn tùy cách đánh.
+Máu mặc định của quái và trùm giảm 20%, từ ×100 xuống ×80. Ba đòn nối tiếp trúng cùng mục tiêu phá giáp. Né đúng nhịp rồi phản công trong 2 giây để gây sát thương theo máu tối đa. Mục tiêu bị đánh dấu hoặc đóng băng chịu đòn phá giáp mạnh hơn. Có thể đổi ×80 và ×1 trước trận trong **Nhiệm vụ hiện tại**, phần **Cách chơi** trên phố hoặc bảng kèo B3.
+
+Từ hạng C, lực đánh trước khi giới hạn sát thương, tốc độ áp sát và tốc độ hồi chiêu của địch tăng thêm theo từng hạng. Hệ số mới lần lượt là C ×1,38, B ×1,90, A ×2,63 và S ×3,63. Chiêu báo trước và đạn ở gần giữ thời gian để né. Sân tập giữ mức cũ.
+
+Khi đã mở được kèo săn hạng S, **đội trưởng cần chọn ít nhất 3 nhánh**. Có thể vào dù chỉ số chưa đủ 5. Bảng sau tính với Nâng cấp 5/5, trước các hiệu ứng riêng của chiêu, trang bị và giới hạn sát thương.
+
+| Nhánh đã chọn | Sát thương cả đội gây ra | Sức đánh của địch so với mức S chuẩn |
+| --- | ---: | ---: |
+| 3/5 | 45% | 132% |
+| 4/5 | 70% | 116% |
+| 5/5 | 100% | 100% |
+
+Mỗi cấp Nâng cấp còn thiếu nhân thêm 0,92 vào sát thương đội và cộng 5 điểm phần trăm vào sức đánh của địch. Đổi đội trưởng sẽ xét lại trước khi trừ lượt. Riêng chuyến đò cốt truyện, nếu đã lên S nhưng chưa chọn đủ ba nhánh, kèo và thưởng sẽ theo hạng A.
 
 ## Kiểm tra
 
-Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Hai trang dùng hồ sơ khách trong bộ nhớ, không sửa hồ sơ đang chơi. Giữ thẻ đang chạy ở phía trước để trò chơi nhận khung hình.
+Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Các trang dùng hồ sơ khách trong bộ nhớ, không sửa hồ sơ đang chơi. Giữ thẻ đang chạy ở phía trước để trò chơi nhận khung hình.
 
 | Đường dẫn | Nội dung |
 | --- | --- |
@@ -39,7 +64,17 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Hai
 | /tests/guide991.html?w=844&h=390&touch=1 | Bố cục ngang, la bàn và nhiệm vụ |
 | /tests/trip99.html?direct=1 | Đến bến bằng bản đồ, miếu, chuông, ba thuyền, hai trận, tấm vé, hai lời nhắn và bản đồ cũ |
 | /tests/trip99.html?w=390&h=844&retry=1 | Đến bến bằng lối đi, thua sau tấm vé, thử lại, kiểm tra lịch, manh mối và thanh toán |
+| /tests/skill992.html?w=568&h=320&touch=1 | Năm tầng, đổi nhánh, sáu nhân vật, điều kiện học và hồ sơ cũ |
 
-Bài thử chuyến đò dùng hàm kiểm thử để hạ trùm và mô phỏng thua. Nó kiểm tra tiến trình và tọa độ, không đo độ khó với người chơi. Đã đối chiếu hệ số ×1 và ×100 bằng mô phỏng chiến đấu riêng. Các khung dọc và ngang kiểm tra trên Chrome, chưa xác nhận trên iPhone thật.
+Bài thử chuyến đò dùng hàm kiểm thử để hạ trùm và mô phỏng thua. Nó kiểm tra tiến trình và tọa độ, không đo độ khó với người chơi. Các khung dọc và ngang kiểm tra trên Chrome, chưa xác nhận trên iPhone thật.
 
-Trong 11 bài Node cũ, nhac791 và q444-duel đạt. Chín bài còn lại gặp cùng lỗi như bản nền 9.8.2. Bốn bài thiếu setAttribute trên phần tử giả, năm bài kiểm tra danh sách script cũ. Hai trang kiểm thử mới dùng bộ script từ trang thật.
+Từ thư mục gốc, chạy bốn bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần.
+
+```sh
+node tests/combat992.cjs
+node tests/rank992.cjs
+node tests/ap-luc992.cjs
+node tests/ngaytuan992.cjs
+```
+
+Trong 11 bài Node cũ, nhac791 và q444-duel đạt. Chín bài còn lại gặp cùng lỗi như bản nền 9.9.1. Bốn bài thiếu setAttribute trên phần tử giả, năm bài kiểm tra danh sách script cũ.
