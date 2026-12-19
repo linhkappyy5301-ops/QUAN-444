@@ -228,7 +228,7 @@
    const score=list=>list.reduce((n,u)=>n+u.hp+(u.alive?25:0)+u.lives*20,0);
    endMatch(score(blue)>=score(red)?'win':'loss');
   }
-  if(Math.floor(timeLeft)!==Math.floor(timeLeft+dt))paintTeamLine();
+  if(Math.floor(timeLeft*4)!==Math.floor((timeLeft+dt)*4))paintTeamLine();
  }
  function roundRect(c,x,y,w,h,r,fill,stroke){
   c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
@@ -304,7 +304,6 @@
   const at=blue.findIndex(x=>x.i===active),next=blue[(at+1)%blue.length];active=next.i;paintTeamLine();toast('Điều khiển '+names[next.u.id]);
  }
  function wireBattleControls(){
-  dlg.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.act)));
   dlg.querySelectorAll('[data-dir]').forEach(b=>{
    const code={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'}[b.dataset.dir];
    const down=e=>{e.preventDefault();keys.add(code);b.classList.add('pressed')};
