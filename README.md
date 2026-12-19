@@ -4,6 +4,19 @@
 
 Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
 
+## Đấu trường 9.9.9
+
+Đấu trường cũ (sàn đấu giả lập kiểu cờ tự động) đã được gỡ. **Đấu trường** mới đặt hai đội nhà thám hiểm vào bản đồ của chế độ chính và đánh như một trận trùm.
+
+- Chọn đội trưởng và 2 hỗ trợ trong đủ 6 người. Đấu trường cho mượn cả người chưa tuyển, không đổi hồ sơ tuyển người.
+- Mỗi trận bốc ngẫu nhiên bản đồ (21 khu của chế độ chính) và 3 người của đội đối thủ.
+- Đối thủ ra sân lần lượt như trùm, có màn giới thiệu và thanh máu trùm. Hai người chưa ra sân nhảy vào hỗ trợ bằng một chiêu có báo trước. Dưới nửa máu, đối thủ tiến hóa. Sau mỗi chiêu, đối thủ có nhịp **SƠ HỞ** để phản công.
+- Điều khiển, hỗ trợ 1/2, tiến hóa, lướt và Giáp ×80 của chế độ Huyền Thoại giữ nguyên như chế độ chính. Sát thương nhận vào dùng một mức cố định, không theo hạng kèo.
+- Không có thưởng hợp đồng và không tính tiến độ tuyển người hay trang phục. Thành tích thắng/thua lưu ở `q444-arena999-v1`. Rút lui giữa trận tính là thua.
+- Đối thủ là BOT. Chưa có PvP giữa hai máy vì game chưa có máy chủ ghép trận.
+
+Mã ở `choi/dau-truong999.js` và `choi/dau-truong999.css`. Kiểm tra bằng `node tests/arena999.cjs`.
+
 ## Bản 9.8.2
 
 **Trụ sở** gộp Nâng cấp và Luyện chiêu dưới phòng nhân vật. Hai nút vẫn giữ giá và cấp riêng. Phím 3 và 6 chọn từng nút, Enter xác nhận. Trong Trang phục, chọn Lê Duy rồi **Bạo Lực Và Nghệ Thuật** để xem trước dạng người, dạng quái và chuỗi tung chiêu.
