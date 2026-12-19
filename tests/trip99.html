@@ -34,18 +34,20 @@ if(params.has('frame')){
   addEventListener('unhandledrejection',e=>parent.qaError(String(e.reason)));
   // Access the game's classic-script globals, including top-level let bindings.
   window.qaProbe={
-   snapshot(){return {mode,enc:window.QRun99?.encounter(),idx:Q4?.idx,slot:Q72Life.read().slot,
-    journal:Q72Life.read().journal.at(-1)?.title,done:LD.completed,coins:LD.coins,
-    card:LD.cards.includes('mom'),run:Q72Life.read().run,accepted:!!ldAccepted,
+   snapshot(){const life=Q72Life.read();return {mode,enc:window.QRun99?.encounter(),idx:Q4?.idx,slot:life.slot,
+    journal:life.journal.at(-1)?.title,done:LD.completed,coins:LD.coins,gems:LD.crystals,
+    clues:life.clues,rep:life.rep,tickets:life.journal.filter(e=>e.clue99).length,
+    card:LD.cards.includes('mom'),run:life.run,accepted:!!ldAccepted,
     contract:!!ldContract?.do99,finished:!!ldRewarded,hero:chosen,
-    hp:typeof boss==='object'&&boss?boss.hp:0,album:window.Q4B?.errs?.length||0}},
+    hp:boss?.hp||0,max:boss?.max||0,album:window.Q4B?.errs?.length||0}},
    probePoint(){
     const px=u4W2S(player.x,player.y),back=u4S2W(...px);
     return back?Math.hypot(back.x-player.x,back.y-player.y):Infinity;
    },
    clearRoom(){
     if(mode!=='play'||!ldContract?.do99||!boss)throw Error('Cannot clear '+mode);
-    hitBoss(99999);
+    hitBoss(boss.max*10);
+    if(mode==='clue99')return;
     if(!ldReady())throw Error('Goal incomplete '+q4Need());
     Object.assign(player,EXIT);collect();
    },
@@ -142,11 +144,20 @@ async function walkTo(cond,label){
  }
  inspect();
 }
+let sawGuide=false;
 async function enterHQ(){
  if(!q('#streetHubBtn')){
   if(!q('#life72[open]'))click('#start');
   await until(()=>q('.dock92 [data-life=hq]'),'island');
   q('.week93')?.click();
+  await until(()=>!q('.week93'),'arrival');
+  if(!sawGuide){
+   await until(()=>q('[data-tour=skip]'),'automatic tutorial');
+   await pause('guide');
+   click('[data-tour=skip]');
+   await until(()=>!q('[data-tour=skip]'),'dismiss tutorial');
+   sawGuide=true;log('Hướng dẫn tự mở · bỏ qua');
+  }
   click('.dock92 [data-life=hq]');
  }
  await until(()=>q('#streetHubBtn'),'street entry');
@@ -156,7 +167,6 @@ async function enterHQ(){
  frame.focus();
 }
 async function boat(area){
- if(!params.has('all'))return;
  local('#doMem');
  await until(()=>btn('[data-do=search]'),'paper boat search');
  local('[data-do=search]');
@@ -164,6 +174,27 @@ async function boat(area){
  local('#do99Next');
  await until(()=>state().view==='walk','boat return '+area);
  verify(state().found===(1<<(area+1))-1,'Lost a paper boat');
+}
+async function prayer(){
+ const before=info();
+ verify(!g.Q72Life.prayed99(),'New save already prayed');
+ local('[data-do=places]');
+ await until(()=>btn('[data-do=shrine]'),'shrine marker');
+ local('[data-do=shrine]');
+ await until(()=>btn('[data-do=pray]'),'prayer at shrine',15000);
+ await pause('shrine');
+ local('[data-do=pray]');
+ await until(()=>btn('#do99Next')&&g.Q72Life.prayed99(),'prayer gift');
+ const after=info(),coins=after.coins-before.coins,gems=after.gems-before.gems;
+ verify(after.slot===before.slot&&['12/0','0/1','6/1'].includes(coins+'/'+gems),'Invalid shrine gift '+coins+'/'+gems);
+ local('#do99Next');
+ await walkTo(()=>btn('[data-do=ring]'),'return to shrine');
+ const pray=g.document.querySelector('#do99 [data-do=pray]');
+ verify(pray&&pray.disabled,'Pray button must lock until tomorrow');
+ const refused=g.Q72Life.pray99();
+ verify(!refused.ok&&refused.reason==='claimed'&&info().coins===after.coins&&info().gems===after.gems&&info().slot===after.slot,'Duplicate daily prayer');
+ log('Cầu một lần · +'+coins+' xu · +'+gems+' tinh thể');
+ local('[data-do=ring]');
 }
 async function launch(){
  local('[data-do=accept]');
@@ -173,7 +204,7 @@ async function launch(){
   return info().mode==='play'&&info().enc==='fish';
  },'fish battle',10000);
 }
-async function room(name){
+async function room(name,first=true,stay=false){
  await until(()=>info().enc===name&&info().mode==='play',name+' entry');
  await sleep(430);
  await pause(name);
@@ -185,14 +216,28 @@ async function room(name){
  const s=info();
  verify(g.qaProbe.probePoint()<.01,'Camera round trip failed '+name);
  verify(s.hp>0&&s.contract&&s.accepted,'Wrong encounter '+name);
+ verify(g.QHard991.enabled&&g.QHard991.multiplier===100&&s.max%100===0&&s.max>24000,'Missing ×100 on '+name+' · '+s.max);
+ verify(!g.QHard991.set(false),'Armour changed mid-contract');
  verify(!g.QDo99.active&&!g.Q444StreetHub.active,'Street still active');
- log(name+' · '+s.hp+' HP · ải '+(s.idx+1));
+ log(name+' · '+s.max+' HP · ải '+(s.idx+1));
  g.qaProbe.clearRoom();
+ if(name==='fish'){
+  await until(()=>q('#do99Evidence[open]')&&q('#do99Continue')&&q('#do99Stay'),'ticket');
+  verify(info().mode==='clue99'&&g.QRun99.clueOpen,'Ticket failed to pause');
+  verify(info().clues===s.clues+(first?1:0)&&info().tickets===1,'Ticket credit');
+  verify(!g.Q72Life.clue99()&&info().tickets===1&&info().clues===s.clues+(first?1:0),'Duplicate ticket');
+  await pause('ticket');
+  click(stay?'#do99Stay':'#do99Continue');
+  await until(()=>!g.QRun99.clueOpen&&info().mode==='play'&&info().enc===(stay?'fish':'king'),'ticket response');
+  log(first?'Tấm vé · +1 manh mối':'Tấm vé đã lưu · không cộng lại');
+ }
 }
 const timer=setInterval(detail,210);
 try{
  await until(()=>g.QDo99&&g.qaProbe&&g.QRun99&&g.QStreet99&&q('#start')&&g.document.readyState!=='loading','boot',36000);
  log('Khởi động · tài khoản khách tạm');
+ verify(g.QHard991?.enabled&&g.QHard991.multiplier===100,'Default ×100');
+ verify(g.QHard991.set(false)&&g.QHard991.multiplier===1&&g.QHard991.set(true)&&g.QHard991.multiplier===100,'Armour toggle');
  await enterHQ();
  await walkTo(()=>state().view==='walk'&&btn('#do99Quest'),'market');
  await sleep(320);
@@ -210,7 +255,9 @@ try{
  const dx=Math.round(g.Q444StreetHub.position.x-x);
  verify(dx>0,'D movement missing, Δx '+dx);
  log('Trụ sở → Vào phố · D +'+dx);
- await walkTo(()=>state().stage===1&&state().view==='walk','An');
+ await walkTo(()=>btn('[data-do=letter]'),'An');
+ local('[data-do=letter]');
+ await walkTo(()=>state().stage===1&&state().view==='walk','accept letter');
  log('Gặp An · đã nhận thư');
  await pause('an');
  g.QDo99.close();
@@ -222,15 +269,20 @@ try{
  await boat(0);
  await walkTo(()=>state().stage===2&&state().view==='walk','Mi');
  log('Hỏi Mi → bến đò');
+ if(params.has('direct')){
+  local('[data-do=places]');
+  await until(()=>btn('[data-do=area1]'),'Bến Nhà Rồng');
+  local('[data-do=area1]');
+ }
  await walkTo(()=>state().area===1&&state().view==='walk','river');
+ verify(state().stage===3,'Bến Nhà Rồng chưa chuyển sang miếu');
  await pause('river');
  await boat(1);
+ await prayer();
  await walkTo(()=>btn('[data-note=low]'),'bells');
  await pause('bells');
- if(params.has('all')){
-  local('[data-note=mid]');await sleep(120);
-  verify(state().stage===3&&btn('[data-note=low]'),'Wrong note did not reset');
- }
+ local('[data-note=mid]');await sleep(120);
+ verify(state().stage===3&&btn('[data-note=low]'),'Wrong note did not reset');
  for(const k of ['low','high','mid']){
   await until(()=>btn('[data-note='+k+']'),'bell '+k);
   local('[data-note='+k+']');await sleep(310);
@@ -240,32 +292,36 @@ try{
  await walkTo(()=>state().area===2&&state().view==='walk','tree');
  await pause('tree');
  await boat(2);
- if(params.has('all'))log('3 thuyền giấy · 3/3');
+ log('3 thuyền giấy · 3/3');
  await walkTo(()=>btn('[data-do=accept]'),'contract');
  verify(info().slot===before.slot,'Exploration consumed a shift');
  log('Bến bên kia · chưa tốn ca');
  await pause('accept');
+ const preHunt=info();
  await launch();
  let spent=1;
  if(params.has('retry')){
-  q('#bossIntro97 .skip97')?.click();g.qaProbe.lose();
+  await room('fish',true,true);
+  g.qaProbe.lose();
   await until(()=>info().mode==='end','defeat');
-  verify(info().done===before.done&&!info().run,'Loss not settled');
+  verify(info().done===before.done&&!info().run&&info().clues===before.clues+1,'Loss not settled');
   click('#db1');await sleep(150);await enterHQ();
   await walkTo(()=>btn('[data-do=accept]'),'retry');
   await launch();spent++;log('Thua, giữ mốc, nhận lại kèo');
  }
  verify(info().slot===before.slot+spent,'Incorrect slot at launch');
- for(const kind of ['fish','king','reaper'])await room(kind);
+ await room('fish',spent===1);
+ await room('king');
  await until(()=>info().mode==='end'&&info().finished,'settlement',10000);
  const done=info();
  verify(done.done===before.done+1&&!done.run&&done.slot===before.slot+spent,'Incorrect settlement');
  verify(done.journal==='Chuyến đò 0 giờ','Journal title '+done.journal);
+ verify(done.clues===before.clues+1&&done.rep===before.rep+1&&done.tickets===1,'Clue or reputation paid twice');
  verify(done.card===before.card,'Wrong Mồm Cống card');
  verify(!done.enc&&!g.QClose99?.kind,'Camera still active');
  g.qaProbe.duplicate();
- verify(info().done===done.done&&info().coins===done.coins,'Double settlement');
- log('Hoàn tất · +'+(done.coins-before.coins)+' xu · trả đúng một lần');
+ verify(info().done===done.done&&info().coins===done.coins&&info().clues===done.clues&&info().rep===done.rep,'Double settlement');
+ log('Hoàn tất · +'+(done.coins-preHunt.coins)+' xu · trả đúng một lần');
  await pause('reward');
  if(!g.QDo99.active){
   await until(()=>q('#db1')&&/trao thư/i.test(q('#db1').innerText),'victory letter');
@@ -278,12 +334,10 @@ try{
  await pause('choice');
  local('[data-do=give]');
  await walkTo(()=>btn('[data-do=back]'),'letter');
- if(params.has('all')){
-  local('[data-do=again]');await until(()=>btn('[data-do=send]'),'other ending');
-  local('[data-do=send]');await walkTo(()=>btn('[data-do=back]'),'message by boat');
-  verify(g.document.querySelector('#doPaper small').textContent.includes('2 trong 2'),'Both endings');
-  log('Hai kết truyện');
- }
+ local('[data-do=again]');await until(()=>btn('[data-do=send]'),'other ending');
+ local('[data-do=send]');await walkTo(()=>btn('[data-do=back]'),'message by boat');
+ verify(g.document.querySelector('#doPaper small').textContent.includes('2 trong 2'),'Both endings');
+ log('Hai kết truyện');
  local('[data-do=back]');
  await walkTo(()=>state().view==='walk'&&state().stage===7,'postgame');
  log('Trả thư · đã ghi kết');

@@ -12,7 +12,7 @@
  function scene(){
   const s=Q4.spec;
   if(!s||!player||!ldAccepted||ldRewarded||s.practice||G.Q59Tap?.active||G.Q444StreetHub?.active||
-     !['play','dying','pause','perk'].includes(mode))return null;
+     !['play','dying','pause','perk','clue99'].includes(mode))return null;
   const mission=G.QRun99?.encounter?.()||G.QDo99?.encounter?.();
   if(mission==='king'||mission==='fish'||mission==='reaper')return mission;
   if(boss?.kind==='thanchet'||(s.boss&&s.song===8)||s.theme==='bai_thanchet_2')return 'reaper';
@@ -20,11 +20,18 @@
   // Other B3 rooms, e.g. the pump hall or the ordinary sewer boss, stay wide.
   return /^(?:ong|nap|bai_randen_[01]|bai_thanchet_[0134])$/.test(s.theme)?'pipe':null;
  }
+ // The two floodgate fights have full square collision bounds. Reserve space
+ // for a dodge above and below the hero, including the thumb controls. If an
+ // extreme separation won't fit, keep the hero visible and pan toward the foe.
+ function framePair(pos,heroLo,heroHi,foeLo,foeHi){
+  return clamp(clamp(pos,foeLo,foeHi),heroLo,heroHi);
+ }
  function camera(kind,t){
   const R=Q4.R,port=U4V.port,reduced=!!G.Q4J?.state?.reduce;
-  const duel=kind!=='pipe',tree=kind==='king'||kind==='reaper';
+  const duel=kind!=='pipe',tree=kind==='king'||kind==='reaper',arena=kind==='fish'||kind==='king';
   const intro=!!G.Q97Boss?.actor;
   const previous=last?.room===R&&last.hero===player&&last.kind===kind&&last.w===VW&&last.h===VH?last:null;
+  if(previous&&mode==='clue99')return previous;
   const dt=previous?clamp(t-previous.t,0,.1):0;
   const cx=(R.x0+R.x1)/2,cy=(R.y0+R.y1)/2;
   const row=along(cx,cy),lane=depth(cx,cy),u=along(player.x,player.y),v=depth(player.x,player.y);
@@ -32,31 +39,46 @@
   const du=enemy?along(enemy.x,enemy.y)-u:0,dv=enemy?depth(enemy.x,enemy.y)-v:0;
   // Pull back just far enough for an incoming charge. On a phone in portrait,
   // keep Duy inside the playable band when the exit is still a room away.
-  const tilt=port ? .32 : duel ? .255 : .29;
-  const close=port?1.34:clamp(VH/(duel?355:399),1.18,1.83);
-  const widest=port?1.03:1.09;
-  const padding=kind==='fish'||kind==='king'?201:150;
-  let zoom=reduced?min(close,port?1.17:1.34):clamp(VW*.9/(abs(du)*IZOOM+padding),widest,close);
+  const tilt=arena ? (port ? .48 : U4.touch ? .315 : .337) : port ? .32 : duel ? .255 : .29;
+  const close=arena ? (port?1.3:clamp(VH/442,1.08,1.53)) : port?1.34:clamp(VH/(duel?355:399),1.18,1.83);
+  const widest=arena ? (port ? clamp(VW/862,.52,.84) : U4.touch ? .72 : .84) : port?1.03:1.09;
+  const bossHeight=kind==='fish'?118:154;
+  const fitX=VW*.9/(abs(du)*IZOOM+(arena?196:150));
+  const fitY=VH*(port ? .52 : U4.touch ? .66 : .75)/(abs(dv)*tilt*IZOOM+(dv<0?bossHeight:82)+15);
+  const steady=arena ? clamp(min(VW/852,VH/540),widest,close) : min(close,port?1.17:1.34);
+  let zoom=reduced?steady:clamp(arena?min(fitX,fitY):fitX,widest,close);
   if(previous&&!reduced)zoom=previous.zoom+(zoom-previous.zoom)*(1-exp(-dt*(zoom<previous.zoom?11:4)));
-  let ay=port ? .49 : U4.touch ? .63 : .685;
+  let ay=arena ? (port ? .47 : U4.touch ? .595 : .62) : port ? .49 : U4.touch ? .63 : .685;
   if(previous&&!reduced)ay=previous.ay+(ay-previous.ay)*(1-exp(-dt*7));
   const scale=IZOOM*zoom,half=VW/scale,high=VH/(scale*tilt);
   const span=(IX*(R.x1-R.x0)+IY*(R.y1-R.y0))*.5;
-  const limit=max(0,span-half*.29);
+  const limit=max(0,span-half*(arena ? .4 : .29));
   let x=clamp(u+clamp(.545*du,-half*.347,half*.347),row-limit,row+limit);
-  let y=lane+(v+.39*dv-lane)*(port ? .49 : .73);
+  let y=lane+(v+(arena ? .48 : .39)*dv-lane)*(port ? .49 : arena ? .64 : .73);
   if(previous&&!reduced){
    const ease=1-exp(-dt*8);
    x=previous.row+(x-previous.row)*ease;
    y=previous.lane+(y-previous.lane)*ease;
   }
-  x=clamp(x,u-half*.355,u+half*.355);
-  y=clamp(y,v-high*.116,v+high*.141);
+  if(arena){
+   const a=half*(port ? .39 : .38),b=half*.5-min(124,half*.18);
+   const floorHero=port ? .64 : U4.touch ? .775 : .84;
+   const floorFoe=port ? .71 : U4.touch ? .83 : .91;
+   const ceiling=port ? .18 : U4.touch ? .14 : .11;
+   const head=ceiling+(82+(player.z||0)*IZ)*zoom/VH;
+   const top=ceiling+(bossHeight+4)*zoom/VH;
+   x=framePair(x,u-a,u+a,u+du-b,u+du+b);
+   y=framePair(y,v-(floorHero-ay)*high,v+(ay-head)*high,
+    v+dv-(floorFoe-ay)*high,v+dv+(ay-top)*high);
+  }else{
+   x=clamp(x,u-half*.355,u+half*.355);
+   y=clamp(y,v-high*.116,v+high*.141);
+  }
   if(intro){
    // The 9.7 intro already zooms the whole scene and draws the boss last.
    x=along(ixCam,iyCam);y=depth(ixCam,iyCam);zoom=1;ay=U4V.ay;
   }
-  return {kind,tree,room:R,hero:player,w:VW,h:VH,t,zoom,tilt,ay,row:x,lane:y,scroll:x-row,
+  return {kind,tree,arena,room:R,hero:player,w:VW,h:VH,t,zoom,tilt,ay,row:x,lane:y,scroll:x-row,
    x:(IX*x-IY*y)/det,y:(IY*x+IX*y)/det,reduced};
  }
 
@@ -123,7 +145,32 @@
    wash.addColorStop(1,'#08213924');
    ctx.fillStyle=wash;ctx.fillRect(0,0,VW,line);
   }else if(G.drawFloodTunnel){
-   G.drawFloodTunnel(ctx,VW,VH,t,f.scroll,line,f.reduced);
+   // A portrait screen has much more space above the action. Keep the
+   // sluice at a believable scale, extending the ceiling behind the HUD.
+   const h=min(line,max(255,VW*.58)),roof=line-h;
+   if(roof>0){
+    ctx.fillStyle='#090e17';ctx.fillRect(0,0,VW,roof+1);
+    const shift=(f.scroll*.39%198+198)%198;
+    for(let x=-shift;x<VW;x+=198){
+     ctx.fillStyle='#161e27';ctx.fillRect(x,0,13,roof);
+     ctx.fillStyle='#314049';ctx.fillRect(x+3,0,2,roof);
+     ctx.fillStyle='#06080e';ctx.fillRect(x+13,0,6,roof);
+    }
+    for(let y=roof-38;y>-33;y-=62){
+     ctx.fillStyle='#03070c';ctx.fillRect(0,y,VW,32);
+     ctx.fillStyle='#272935';ctx.fillRect(0,y+3,VW,17);
+     ctx.fillStyle='#3c3940';ctx.fillRect(0,y+5,VW,3);
+    }
+   }
+   ctx.save();ctx.translate(0,roof);
+   G.drawFloodTunnel(ctx,VW,VH,t,f.scroll,h,f.reduced);
+   ctx.restore();
+   if(roof>0){
+    const cover=ctx.createLinearGradient(0,roof-45,0,roof+42);
+    cover.addColorStop(0,'#05091200');cover.addColorStop(.51,'#050912');
+    cover.addColorStop(1,'#05091200');
+    ctx.fillStyle=cover;ctx.fillRect(0,roof-45,VW,87);
+   }
   }
   const water=ctx.createLinearGradient(0,line,0,VH);
   water.addColorStop(0,tree?'#06312d46':'#093840');
@@ -135,6 +182,31 @@
    const y=line+s*(VH-line);
    ctx.fillStyle=j%5?'#50b8a743':'#ff955036';
    ctx.fillRect(floor(x+sin(t+25*px)*4),floor(y),3+px*(7+19*s),1);
+  }
+ }
+ function perimeter(w,d,wood){
+  for(let i=0;i<2;i++){
+   const x=i?w-13:0;
+   ctx.fillStyle='#081822';ctx.fillRect(x,0,13,d);
+   ctx.fillStyle=wood?'#32544e':'#475258';ctx.fillRect(x+2,0,9,d);
+   ctx.fillStyle=wood?'#97c2ab':'#94a3a8';ctx.fillRect(x+2,0,1.5,d);
+   for(let y=2;y<d-33;y+=68){
+    ctx.fillStyle='#071820';ctx.fillRect(x,y,13,6);
+    ctx.fillStyle=wood?'#d4c599':'#f4be72';ctx.fillRect(x+5,y+11,5,16);
+    ctx.fillStyle=wood?'#53e4c975':'#f4be72a6';ctx.fillRect(i?x-4:x+13,y+10,3,21);
+   }
+   if(wood){
+    const y=i?d-12:7;
+    ctx.fillStyle='#132828';ctx.fillRect(0,y,w,8);
+    ctx.fillStyle='#64b49e';ctx.fillRect(0,y+6,w,3);
+    for(let a=24;a<w-50;a+=106)ctx.fillRect(a,y+1,36,3);
+   }
+   // Four low corner cleats sit inside the actual movement limits.
+   for(const end of [0,d-23]){
+    ctx.fillStyle='#18252f';ctx.fillRect(x-2,end,17,23);
+    ctx.fillStyle=wood?'#a8e7cf':'#feb353';ctx.fillRect(x-2,end,17,5);
+    ctx.fillStyle='#928773';ctx.fillRect(x+3,end+9,6,8);
+   }
   }
  }
  function platform(f,t){
@@ -168,7 +240,9 @@
    ctx.fillStyle='#bf8454';ctx.fillRect(i,5,3,6);
    ctx.fillStyle='#afdfca66';ctx.fillRect(i+4,4,23,1.5);
   }
+  if(f.arena)perimeter(w,d,wood);
   ctx.restore();
+  if(f.arena)side(R.x0,R.y0,-19,d,19,'#13242f','#08121c');
   // The lower fascia and its bolts sell depth without occluding feet.
   front(R.x0,R.y1,-19,w,19,wood?'#161922':'#12232e','#030817');
   front(R.x0,R.y1,-4,w,2,wood?'#649e93':'#3d676e');

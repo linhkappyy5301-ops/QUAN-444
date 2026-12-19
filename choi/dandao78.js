@@ -11,6 +11,8 @@
  const icon=(d)=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
  const prev=icon('M19 12H5m6-6-6 6 6 6'),next=icon('M5 12h14m-6-6 6 6-6 6');
  function itinerary(root){
+  if(G.QCompass991)return G.QCompass991.steps(root);
+
   const {clues,slot,week}=G.Q72Life.read();
   const stakes=[
    'Có <b>2 manh mối</b> thì giữ được quán cơm. Đủ <b>4</b> thì cứu cả hẻm.',
@@ -31,9 +33,10 @@
  function finish(returnFocus=true){
   if(!active)return;
   const {layer,root,back}=active;active=null;
+  if(returnFocus)G.QCompass991?.skip();
   cancelAnimationFrame(frame);
   layer.remove();for(const el of back)el.inert=false;
-  if(returnFocus&&root.isConnected&&dlg.open)root.querySelector('[data-life=guide92]')?.focus({preventScroll:true});
+  if(returnFocus&&root.isConnected&&dlg.open)root.querySelector('.help788,[data-life=guide92]')?.focus({preventScroll:true});
  }
  function start(root){
   if(active||!dlg.open||!root.isConnected)return;
@@ -50,12 +53,12 @@
    const cmd=e.target.closest('button')?.dataset.tour,i=active.i;
    if(cmd==='skip'){finish();return}
    if(cmd==='back'||cmd==='next'){page(i+(cmd==='next'?1:-1));return}
-   if(cmd==='go'){finish(false);steps[i].target.click();return}
+   if(cmd==='go'){finish(false);if(steps[i].run)steps[i].run();else steps[i].target.click();return}
    if(e.target.closest('.note788'))return;
    const hit=({target})=>{
     const r=target.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
    };
-   if(steps[i].action&&hit(steps[i])){finish(false);steps[i].target.click();return}
+   if(steps[i].action&&hit(steps[i])){finish(false);if(steps[i].run)steps[i].run();else steps[i].target.click();return}
    const index=steps.findIndex(hit);
    if(index>=0&&index!==i)page(index);
   };
@@ -68,7 +71,7 @@
   layer.dataset.step=String(i+1);
   layer.innerHTML='<div class="aim788" aria-hidden="true"></div><div class="note788">'+
    '<div class="row788"><div>'+compass+'<span>'+pad(i+1)+' / '+pad(steps.length)+'　'+s.tag+'</span></div>'+
-   '<button type="button" data-tour="skip">'+(last?'Về đảo':'Bỏ qua')+'</button></div>'+
+   '<button type="button" data-tour="skip">'+'Bỏ qua'+'</button></div>'+
    '<div class="bar788" aria-hidden="true">'+steps.map((_,j)=>'<i class="'+(j<=i?'filled788':'')+'"></i>').join('')+'</div>'+
    '<div aria-live="polite" aria-atomic="true"><h3 id="topic788"></h3><p id="text788">'+s.body+'</p></div>'+
    '<div class="actions788">'+(i?'<button type="button" data-tour="back" aria-label="Quay lại">'+prev+'</button>':'')+
@@ -158,7 +161,7 @@
  function attach(){
   const root=dlg.firstElementChild;
   if(active&&(!dlg.open||active.root!==root))finish(false);
-  if(dlg.open&&root?.dataset.screen==='home')G.Q791Screen?.mount(root.querySelector('.shift72'));
+  if(dlg.open&&root?.dataset.screen==='home')G.QCompass991?.mount(root);
  }
  G.Q78Tour=Object.freeze({start(){
   const root=dlg.firstElementChild;

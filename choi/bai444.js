@@ -497,9 +497,9 @@ ldBrief=function(c){const r=_brief.apply(this,arguments);try{if(c&&c.song!=null&
 const _done=ldComplete;
 ldComplete=function(win){const was=ldRewarded,c=ldContract;
  // Thẻ bài 'Mồm Cống' chỉ dành cho trùm Mồm Cống: hạ trùm bài hát không tặng nhầm thẻ này (luật thẻ mới cần chủ thế giới duyệt).
- const hold=!!(c&&c.song!=null&&LD&&Array.isArray(LD.cards)&&!LD.cards.includes('mom'));if(hold)LD.cards.push('mom');
+ const hold=!!(c&&(c.song!=null||c.do99)&&LD&&Array.isArray(LD.cards)&&!LD.cards.includes('mom'));if(hold)LD.cards.push('mom');
  let r;try{r=_done.apply(this,arguments)}finally{if(hold){const k=LD.cards.indexOf('mom');if(k>=0)LD.cards.splice(k,1);try{ldSave()}catch(e){}}}
- try{if(c&&c.song!=null&&SONGS[c.song]&&win&&ldRewarded&&!was&&(!c.do99||c.disc99)){const i=c.song,s=SONGS[i],prev=D.clear[s.id],first=!prev;let g='D';try{g=W.Q4J?W.Q4J.grade():'B'}catch(e){}
+ try{if(c&&c.song!=null&&SONGS[c.song]&&win&&ldRewarded&&!was){const i=c.song,s=SONGS[i],prev=D.clear[s.id],first=!prev;let g='D';try{g=W.Q4J?W.Q4J.grade():'B'}catch(e){}
   const order='DCBAS',score=W.Q4J&&W.Q4J.state?W.Q4J.state.score|0:0;D.clear[s.id]={n:(prev?prev.n:0)+1,g:prev&&order.indexOf(prev.g)>order.indexOf(g)?prev.g:g,score:Math.max(prev?prev.score:0,score),at:Date.now()};save();
   let bonus=0;if(first){bonus=60+i*15;LD.coins+=bonus;ldSave()}
   const d=$('dialog'),h2=d&&d.querySelector('h2');
