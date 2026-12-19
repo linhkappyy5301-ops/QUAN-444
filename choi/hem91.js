@@ -301,8 +301,7 @@
     g.globalAlpha=(.69+.14*sin(t*2-i*.4))*(i%5===1?.4:1);
     g.drawImage(quai,0,quai.naturalHeight*(.979-i/49),quai.naturalWidth,quai.naturalHeight/49,X-25+wave,220+i,54,1)
    }
-   g.globalAlpha=1;light(X+4,253,15,'#de5944ac',.39);
-   dot(X+4,253,'#fd3c27',4)
+   g.globalAlpha=1;
   }
   light(X,219,44,'#110c1ccd',.12);
   if(duy.naturalWidth){

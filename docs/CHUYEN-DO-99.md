@@ -52,7 +52,7 @@ Sân tập và giáp ×1 không tính. Thua giữ các mốc đã hoàn tất. H
 
 Trong một Quận 444 khác, Quái! Lê Duy đã tính sẵn sáu nước đi trước khi Thần Chết kịp vung lưỡi hái. Mỗi ngọn đèn cậu thắp lên là một đường đưa người dân về nhà.
 
-Vào **Trụ sở → Trang phục → Lê Duy → Thiên Mệnh Anh Hùng**, chọn **Ra chiêu** hoặc **Sáu ngọn đèn**. Đường dẫn kết thúc bằng `#thien-menh-anh-hung` mở phần xem thử sau khi chọn hồ sơ và điểm danh. Xem thử miễn phí. Duy dạng người có tóc bạc, kính chữ nhật và khăn cam. Khi mặc, Q đổi tên thành **Hóa thân**. Kính giáp xanh có chấm đỏ, tua đèn phát sáng. Sáu tay năng lượng hiện khi dùng Q, U và I. Trang phục giữ nguyên chỉ số, chi phí và tầm đánh.
+Vào **Trụ sở → Trang phục → Lê Duy → Thiên Mệnh Anh Hùng**, chọn **Ra chiêu** hoặc **Sáu ngọn đèn**. Đường dẫn kết thúc bằng `#thien-menh-anh-hung` mở phần xem thử sau khi chọn hồ sơ và điểm danh. Xem thử miễn phí. Duy dạng người có tóc bạc, kính chữ nhật và khăn cam. Khi mặc, Q đổi tên thành **Hóa thân**. Kính giáp xanh, tua đèn phát sáng. Sáu tay năng lượng hiện khi dùng Q, U và I. Trang phục giữ nguyên chỉ số, chi phí và tầm đánh.
 
 Mỗi kèo phải do Duy dẫn đội, hạng S, giáp ×80, có hóa quái và giành chiến thắng. Chỉ xét ngọn đèn kế tiếp. Thua vẫn giữ đèn đã thắp. Không tính sân tập hay giáp ×1.
 

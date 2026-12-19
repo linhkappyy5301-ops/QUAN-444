@@ -136,7 +136,6 @@
   }
   c.globalAlpha=base;
   if(!back&&o.evo&&o.move==='idle'&&!evolve){
-   glow(c,4.4,-73,10,6,'#ff1220',.74);
    glow(c,26,-73,10,10,blush,.55+.27*sin(t*4.7));
    spark(c,26,-73,1.65+sin(t*4.7)*.64,snow)
   }

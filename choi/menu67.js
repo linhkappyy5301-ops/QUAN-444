@@ -19,13 +19,11 @@
    scene.insertAdjacentHTML('beforeend',
     '<b class="wet72 shop72"></b><b class="wet72 sign72"></b><b class="wet72 tower72"></b>');
    title.classList.add('wake72');
-   function settle(event){
-    if(event.animationName!=='iris72')return;
+   // Keep the original opening duration independent of the visor artwork.
+   setTimeout(()=>{
     title.classList.remove('wake72');
     for(const light of scene.querySelectorAll('.wet72'))light.remove();
-    for(const name of ['animationend','animationcancel'])scene.removeEventListener(name,settle);
-   }
-   for(const name of ['animationend','animationcancel'])scene.addEventListener(name,settle);
+   },4520);
   };
   street.src='assets/hem/ton-dan.webp';
  }

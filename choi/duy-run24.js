@@ -23,7 +23,7 @@
   [.58,-113,430,1.39],[.66,-70,452,1.29],[.73,-8,472,.91],
   [.81,56,473,.18],[.89,106,487,-.24],[.94,117,510,-.37],[1,94,534,-.33]
  ];
- globalThis.duyRun24=function(ctx,im,phase,sprint=0,dash=false,glow){
+ globalThis.duyRun24=function(ctx,im,phase,sprint=0,dash=false){
   // Near foot is the first plant in both forms.
   const u=(phase%1+1.5)%1,a=2*Math.PI*u,beat=Math.sin(2*a-.65);
   function part(mask,x=0,y=0,r=0,X=x,Y=y){
@@ -61,10 +61,6 @@
   leg(dash ? .405 : (u+.5)%1,true);
   const nod=.035*beat+(dash ? .06 : 0);
   part(skull,312,259,nod);
-  if(glow){
-   ctx.save();ctx.translate(312,259);ctx.rotate(nod);
-   glow(ctx,60,-62,23+6*beat+8*sprint+(dash?22:0));ctx.restore();
-  }
   const arc=.08-(.75+1.45*sprint)*swing;
   part(arm,217,298,arc);
   const co=Math.cos(arc),si=Math.sin(arc);

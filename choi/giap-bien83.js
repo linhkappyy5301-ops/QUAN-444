@@ -34,7 +34,7 @@ const docks=[
  [[86,0,.04],[66,92],[47,146],[45,111,.23],[45,132,-1.64],[87,150],[152,104,-1.62]],
  [[73,-1,-.12],[64,92],[53,147],[48,110,-.12],[54,134,-2.28],[100,156],[150,66,-2.52]]
 ];
-// Eye, forehead ornament, lantern tip, round shoulder joint, bracers, knees.
+// Visor, forehead ornament, lantern tip, round shoulder joint, bracers, knees.
 const reefs=[
  [[183,115],[192,51,.22],[273,135],[108,181],[99,252,-.21],[239,248,-.26],[138,323,.34],[210,327,.21]],
  [[243,126],[254,56,.25],[335,145],[141,172],[69,222,.49],[257,233,-1.96],[202,291,-.9],[107,302,.83]],
@@ -70,12 +70,12 @@ function dye(img,evo,k){
    ramp(p,i,soot,v/27);
   }else{
    const dx=x-a[0][0],dy=y-a[0][1];
-   // Preserve the faceted green faceplate, eye, and teeth.
+   // Preserve the faceted green faceplate and teeth.
    if(dx>-51&&dx<53&&dy>-67&&dy<65){
     if(g>b+3&&g>r*.70&&dy<32&&dy>.55*dx-58){
      p[i]=r*.72;p[i+1]=g*1.28;p[i+2]=b*.9+g*.4;continue;
     }
-    if(dx*dx+dy*dy<138||dy>dx*.66+12&&dy<dx*.66+47&&dx<38&&r>127&&g>103)continue;
+    if(dy>dx*.66+12&&dy<dx*.66+47&&dx<38&&r>127&&g>103)continue;
    }
    // Remove the old exhaust cores where the articulated fins attach.
    const sx=x-a[3][0],sy=y-a[3][1];

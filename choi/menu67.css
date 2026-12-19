@@ -87,12 +87,6 @@
   mask-image:repeating-linear-gradient(0deg,#000 0 13%,transparent 13% 35%);
   transform:skewY(11deg);
  }
- body:not(.ui57-still) #titleScreen.wake72 .optic58:before{
-  content:'';position:absolute;inset:0 -72%;opacity:0;
-  background:radial-gradient(ellipse 49% 4% at center,#fffad4 2%,#ff8359 12%,#f3150c95 38%,transparent),
-   radial-gradient(ellipse 12% 47% at center,#ffd796 3%,#ff341890 34%,transparent);
-  animation:iris72 4.52s ease-in-out;
- }
  body:not(.ui57-still) #app #overlay #titleScreen.wake72 .mark57:before{
   content:'';position:absolute;pointer-events:none;z-index:-1;
   inset:34% -6% -12%;opacity:0;
@@ -104,12 +98,6 @@
  0%,100%{opacity:0}
  24%{opacity:.94}
  62%{opacity:.34}
-}
-@keyframes iris72{
- 0%,42%{opacity:0;transform:rotate(-8deg) scale(.08,.42)}
- 55%{opacity:1;transform:rotate(-8deg) scale(1)}
- 72%{opacity:.47;transform:rotate(-8deg) scale(.73,.68)}
- 100%{opacity:0;transform:rotate(-8deg) scale(.18,.45)}
 }
 
 /* Preserve the original copper button cutouts and keep their hit areas fixed. */

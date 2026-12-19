@@ -1,5 +1,5 @@
 // QUẬN 444 · Five illustrated monster helmets. Positions are relative to the
-// illuminated eye on each original animation cel. Collision and movement stay
+// visor anchor on each original animation cel. Collision and movement stay
 // with the actor. Only the five head tiles are cached, at source resolution.
 (()=>{
 'use strict';
@@ -358,7 +358,6 @@ function forge(id){
   line('M-9 -6L9 -6 M-7 10L8 10 M0 -7L0 12',base,2.6);
  }
  dot(-1,-2,2.5,ice);c.restore();
- dot(0,0,7,'#780b15','#3b0c0e',1.5);dot(0,0,5.5,'#fb1730');dot(0,0,2.8,'#fff8d8');
  // Pixel clusters at the scale of the source sprite, with stable metal grain.
  // Use a few high-contrast seam marks to read even in the 84-px combat silhouette.
  for(let j=0;j<3;j++)line('M'+(-14+7*j)+' '+(-12+j*3)+'l2 6','#f4ff9455',1.45);
@@ -402,7 +401,6 @@ function paint(c,id,{im,r,k,w,h,anchor,time,still},art){
   c.translate(-19,41);c.rotate(lean+(still?0:.011*Math.sin(3*t)));c.translate(19,-41);
   c.drawImage(entries.get(id),-192,-146);
   const [u,v,tint]=beacons[id],beat=still?.5:.5+.5*Math.sin(t*4.5);
-  halo(c,0,0,12+beat*8,'#ff1620',.85);
   halo(c,u,v,18+beat*13,tint,.54+beat*.21);
   if(id==='qua-tai')halo(c,-111,-51,24+beat*5,'#ff4014',.41+beat*.35);
   if(id==='ben-cang')halo(c,-63,-16,19,'#47eaff',.4+.25*beat);

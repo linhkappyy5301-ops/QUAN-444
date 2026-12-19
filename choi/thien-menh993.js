@@ -17,7 +17,6 @@
   ['#34195a','#712db2','#b46aff','#ffbeff']
  ];
  const lamps=[[.947,.2741],[.9528,.2811],[.9415,.339],[.9495,.2901]];
- const eyes=[[.6534,.2757],[.7169,.2811],[.7224,.3296],[.7121,.2816]];
  const spots=new Map();
  function glow(c,x,y,rx,ry,color,power){
   if(power<.01)return;
@@ -43,14 +42,12 @@
   poly(c,col,[-r,0,-r*.14,-r*.13,0,-r*1.18,r*.14,-r*.13,r,0,r*.14,r*.13,0,r*1.18,-r*.14,r*.13]);c.restore();
  }
  function lamp(c,k,w,h,a,t,low){
-  const [u,v]=lamps[k]||lamps[0],[ex,ey]=eyes[k]||eyes[0];
+  const [u,v]=lamps[k]||lamps[0];
   const x=(u-a)*w,y=(v-1)*h,s=h*(low?.12:.124+.018*sin(t*4));
   glow(c,x,y,s*1.88,s*1.88,'#ff981c',.64);
   glow(c,x,y,s,s,gold,.89);
   glow(c,x,y,s*1.28,s*.075,'#ffed84',.95);
   disc(c,x,y,s*.18,pearl);star(c,x,y,s*.65,pearl);
-  glow(c,(ex-a)*w,(ey-1)*h,h*.049,h*.045,'#ff1623',.56);
-  disc(c,(ex-a)*w,(ey-1)*h,h*.009,'#fff2a8');
  }
  // Hinges, plated gauntlets and fingers have separate pivots. Draw their
  // pixel-detail once at 3x instead of building hundreds of paths per frame.

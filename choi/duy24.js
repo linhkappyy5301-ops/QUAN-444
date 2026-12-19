@@ -14,13 +14,6 @@
   for(let j=2;j<path.length;j+=2)c.lineTo(path[j],path[j+1]);
   c.closePath();c.clip();c.drawImage(im,0,0);c.restore();
  }
- function glow(c,x,y,r){
-  const hot=c.createRadialGradient(x,y,0,x,y,r);
-  hot.addColorStop(0,'#fffdda');hot.addColorStop(.1,'#ff5b21dc');
-  hot.addColorStop(.37,'#ff2b0944');hot.addColorStop(1,'#ff230000');
-  c.save();c.globalCompositeOperation='lighter';c.fillStyle=hot;
-  c.fillRect(x-r,y-r,r*2,r*2);c.restore();
- }
  const still={
   legs:[0,668,402,668,402,386,120,386,124,488,82,498,81,546,0,579],
   cloth:[0,316,80,331,93,356,75,396,86,500,96,511,96,591,0,591],
@@ -35,7 +28,6 @@
    cut(c,im,still.legs);
    c.translate(204,410);c.rotate(.011*s-.041*charge);c.translate(-204,-410-5*w-7*charge);
    cut(c,im,still.body);
-   glow(c,218,190,20+8*w+66*charge);
   }else{
    cut(c,im,still.hLegs);
    cut(c,im,still.hBody,129,319,.009*s-.032*charge,0,-3*w-4*charge);
@@ -53,7 +45,6 @@
   c.fillStyle='#2d2016';c.beginPath();c.ellipse(363,348,44,31,-.47,0,TAU);c.fill();
   cut(c,im,rake.body);
   cut(c,im,rake.arm,366,347,angle,8*reach,2*wind);
-  glow(c,360,215,22+reach*50);
  }
  const thigh=[
   [0,533,256,533,272,372,208,351,115,429,0,437],
@@ -64,7 +55,7 @@
   const tuck=beat(k,0,.45,.91),fall=smooth((k-.54)/.46);
   cut(c,im,thigh[1],308,375,-.13*tuck+.23*fall);
   cut(c,im,thigh[0],214,406,.24*tuck-.16*fall);
-  cut(c,im,thigh[2]);glow(c,314,178,21+12*tuck);
+  cut(c,im,thigh[2]);
  }
  function punch(c,k,step,h){
   const J=G.Q4J?.state;
@@ -117,7 +108,7 @@
    if(run){
     const draw=evo?G.duyRun24:G.duyHumanRun24;
     if(!draw)return false;
-    draw(c,im,phase,sprint,dash,glow);
+    draw(c,im,phase,sprint,dash);
    }else if(attack&&evo)claw(c,im,k,step,t);
    else if(jump&&evo)air(c,im,k);
    else if(jump||attack)c.drawImage(im,0,0);

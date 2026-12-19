@@ -1,7 +1,67 @@
 const base=self.registration.scope,cacheName='quan444-offline-997a',marker=base+'tai/complete-997a';
 const pathOf=url=>url.startsWith(base)?url.slice(base.length).split('?')[0]:null;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// Only refresh the changed art and its renderers. Existing audio and levels remain playable.
+const artMarker=base+'tai/visor-9972';
+const updated=[
+ '98/index.html',
+ 'tai/index.html',
+ 'tai/icon192.png',
+ 'tai/icon512.png',
+ 'choi/quan444.webmanifest',
+ 'choi/duy24.js',
+ 'choi/duy-run24.js',
+ 'choi/giap-bien83.js',
+ 'choi/heads444.js',
+ 'choi/hem444.css',
+ 'choi/hem91.js',
+ 'choi/home90.js',
+ 'choi/mau982.js',
+ 'choi/menu67.css',
+ 'choi/menu67.js',
+ 'choi/thien-menh993.js',
+ 'choi/xuan97.js',
+ 'choi/assets/duy-face.png',
+ 'choi/assets/duy-idle.png',
+ 'choi/assets/duy-run.png',
+ 'choi/assets/duy-jump.png',
+ 'choi/assets/duy-attack.png',
+ 'choi/assets/hem/ton-dan.webp',
+ 'choi/assets/the/xuan-ve.webp',
+ 'choi/assets/film69/quai77.webp',
+ 'choi/assets/skins/thien-menh-anh-hung-card.webp',
+ 'choi/assets/skins/anh-hung-quai.webp',
+ 'choi/assets/skins/hac-hoa-quai.webp',
+ 'choi/assets/skins/hip-hop-quai.webp',
+ 'choi/assets/skins/qua-tai-quai.webp',
+ 'choi/assets/skins/thien-menh-anh-hung-quai.webp',
+ 'choi/assets/skins/xuan-ve-quai.webp',
+ 'choi/assets/skins/bao-luc-va-nghe-thuat-quai.webp'
+];
+let refreshing;
+function refreshArt(){
+ if(refreshing)return refreshing;
+ refreshing=(async()=>{
+  const cache=await caches.open(cacheName);
+  if(await cache.match(artMarker))return;
+  let next=0,failed=false;
+  async function replace(){
+   while(next<updated.length){
+    const key=base+updated[next++];
+    if(!await cache.match(key))continue;
+    try{
+     const r=await fetch(key+'?v=9972',{cache:'reload',signal:AbortSignal.timeout(15000)});
+     if(!r.ok||r.redirected)throw Error('update');
+     await cache.put(key,r);
+    }catch{failed=true}
+   }
+  }
+  await Promise.all(Array.from({length:5},replace));
+  if(!failed)await cache.put(artMarker,new Response('ready'));
+ })().finally(()=>refreshing=null);
+ return refreshing;
+}
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),refreshArt().catch(()=>{})])));
 let job;
 async function offline(){
  const cache=await caches.open(cacheName);
@@ -32,9 +92,15 @@ self.addEventListener('message',e=>{
  if(!e.source?.url.startsWith(base+'tai/')||!['status','download'].includes(e.data?.type))return;
  e.waitUntil((async()=>{
   try{
+   await refreshArt();
    if(e.data.type==='download'&&!job)job=offline().finally(()=>job=null);
    if(job)await job;
-   const ready=!!await (await caches.open(cacheName)).match(marker);
+   const cache=await caches.open(cacheName);
+   const ready=!!await cache.match(marker);
+   if(ready&&!await cache.match(artMarker)){
+    e.source.postMessage({channel:'q444',ready,msg:'Bản cũ vẫn chơi được. Khi có mạng, bấm kiểm tra lại để cập nhật hình ảnh.'});
+    return;
+   }
    e.source.postMessage({channel:'q444',ready,msg:ready?'Đã tải xong. Có thể chơi ngoại tuyến.':'Chưa tải đủ dữ liệu ngoại tuyến.'});
   }catch{e.source.postMessage({channel:'q444',msg:'Tải chưa xong. Kiểm tra mạng và dung lượng rồi bấm tải tiếp.'})}
  })())
