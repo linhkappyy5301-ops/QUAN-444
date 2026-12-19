@@ -23,6 +23,7 @@ function load(){
   Q4:{spec:{},onEnter:[]},LD:structuredClone(snapshot),chars:Array(6).fill({}),active:0,over:0,
   mode:'play',ldContract:{rank:'F'},ldAccepted:true,ldRewarded:false,boss:null,enemies:[],
   q4Final:()=>true,ldReady:()=>true,messages,toast:msg=>messages.push(msg),
+  ldUpgradeCoins:(base,level)=>{assert.equal(level,0);return base*10},
   ldSave(){writes++;snapshot=structuredClone(g.LD);return true}
  });
  for(const name of ['taikhoan77','progress82'])vm.runInContext(source(name),g);
@@ -64,6 +65,9 @@ game=load();
 assert.deepEqual(wallet(game),[660,60,1,6,1]);
 assert.ok([...game.Q82.rows(),...game.Q82.weekRows()].every(o=>o.done));
 game.mode='end';
+assert.equal(game.Q82.price,1800);
+assert.equal(game.Q82.unlock(0),false,'660 coins no longer cover a second skill');
+game.LD.coins+=game.Q82.price-180; // Additional hunt income leaves the same calendar balance.
 assert.ok(game.Q82.unlock(0));
 assert.equal(game.Q82.unlock(0),false);
 assert.equal(game.Q82.used,1);

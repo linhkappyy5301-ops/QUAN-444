@@ -248,11 +248,19 @@
  let badge;
  const quest=typeof u4RenderQuest==='function'&&u4RenderQuest;
  function count(){
+  const flight=G.Q82?.flightRun995;
   const a=G.Q82?.lampRun993,curse=G.Q994Abyss?.status();
-  if(!a&&!curse){if(badge)badge.hidden=true;return}
+  if(!a&&!curse&&!flight){if(badge)badge.hidden=true;return}
   if(!badge){
    const hub=D.getElementById('u4quest');if(!hub)return;
    badge=D.createElement('div');badge.id='lampRun993';hub.append(badge);
+  }
+  if(flight){
+   const label='Én '+(flight.index+1)+'/4 · '+flight.label;
+   badge.hidden=false;
+   badge.className=flight.met?'met':flight.index===3&&flight.hit?'lost':'jet995';
+   if(badge.textContent!==label)badge.textContent=label;
+   return;
   }
   if(!a){
    badge.hidden=false;badge.className='dark994';
@@ -278,8 +286,12 @@
  ldComplete=function(){
   const before=G.Q82.outfit(id).have,other=G.Q994Abyss;
   const old=other&&G.Q82.outfit(other.id)?.have;
+  const jet=G.Q995Jet,sorties=jet&&G.Q82.outfit(jet.id)?.have;
   const result=settle.apply(this,arguments);
-  if(mode==='end'&&D.defaultView&&other)other.result(old);
+  if(mode==='end'&&D.defaultView){
+   other?.result(old);
+   jet?.result(sorties);
+  }
   const item=G.Q82.outfit(id);
   if(mode==='end'&&D.defaultView&&item.have>before){
    const report=D.querySelector('#dialog .report80');
@@ -297,7 +309,7 @@
  // A link to the wardrobe waits for the usual profile and check-in dialogs.
  // Never switch account, consume a turn, grant the item or auto-equip.
  const deepLink=D.defaultView?location.hash.slice(1):'';
- if(deepLink===id||deepLink==='khong-ngay-tro-ve'){
+ if(deepLink===id||deepLink==='khong-ngay-tro-ve'||deepLink==='en-sieu-thanh'){
   const preview=()=>{
    const modal=D.querySelector('dialog[open]');
    if(modal){modal.addEventListener('close',preview,{once:true});return}

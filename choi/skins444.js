@@ -162,16 +162,18 @@ function setDacol(id){
  return true;
 }
 // Two spring tributes. Selection is a cosmetic preference, never a recruitment receipt.
+const jet='en-sieu-thanh';
 const guestNames=[
  {original:['Áo thầy giáo','Vest xanh đậm, sơ mi tím nhạt → Én Chớp','#ffe570'],
-  'thien-dieu-xuan-ve':['Thiên Điểu Xuân Về','XUÂNVỀ tặng Trí Thiện','#65ffda']},
+  'thien-dieu-xuan-ve':['Thiên Điểu Xuân Về','XUÂNVỀ tặng Trí Thiện','#65ffda'],
+  [jet]:['Én Siêu Thanh','Giáp phản lực · Phi dao plasma','#55eaff']},
  {original:['Áo choàng đen','Đèn đồng và thiêu thân → Đêm Ký Sinh','#d49aff'],
   'tiet-thanh-minh':['Tiết Thanh Minh','Khang thắp đèn. Người cũ tìm đường về.','#ff70ac']}
 ];
 const guestKeys=['q444-skin-thien-v1','q444-skin-khang-v1'];
 const guestChoice=['original','original'];
 const spring=id=>id==='thien-dieu-xuan-ve'||id==='tiet-thanh-minh';
-const hasReel=id=>spring(id)||!!reward(id);
+const hasReel=id=>id===jet||spring(id)||!!reward(id);
 const currentGuest=i=>(i===3||i===4)&&globalThis.Q75?.unlocked(i)?guestChoice[i-3]:'original';
 function setGuest(i,id){
  if((i!==3&&i!==4)||!Object.hasOwn(guestNames[i-3],id)||!canWear(id,i))return false;
@@ -187,6 +189,15 @@ api.rewardPreview=(canvas,id,evo=false)=>{
  const data=rule(id);
  if(!canvas||!data)return false;
  const token={};previewRequests.set(canvas,token);
+ if(id===jet){
+  const art=globalThis.Q995Jet;
+  if(!art)return false;
+  const display=()=>{
+   if(previewRequests.get(canvas)===token)art.preview(canvas,evo);
+  };
+  if(art.ready())display();else art.loaded.then(ok=>{if(ok)display()});
+  return true;
+ }
  if(spring(id)){
   const i=data.hero,w=canvas.width,h=canvas.height,fly=evo&&i===3;
   const pen=canvas.getContext('2d'),height=Math.min(h*.82,w*(fly?.4:i===4?.62:.81));
@@ -240,12 +251,12 @@ sheet.innerHTML='<header><div><small id="skinStation75"></small><h2 id="skinHead
  '<div class="skinScene444"><canvas id="reel83" width="1040" height="536" aria-label="Xem hiệu ứng trang phục"></canvas><div><b>DẠNG NGƯỜI</b><canvas id="skinHuman444" width="260" height="250" aria-label="Xem trước dạng người"></canvas></div><span aria-hidden="true">'+svg('M3 12h18m-6-6 6 6-6 6')+'</span><div><b id="skinEvo444"></b><canvas id="skinQuai444" width="260" height="250"></canvas></div></div>'+
  '<nav class="skinMoves444" aria-label="Xem chuyển động">'+[['idle','Đứng'],['run','Chạy'],['attack','Đánh'],['jump','Nhảy'],['skill','Ra chiêu']].map(([m,l])=>'<button type="button" data-move="'+m+'" aria-pressed="false">'+l+'</button>').join('')+'</nav>'+
  '<nav class="skinChoices444" aria-label="Trang phục"></nav>'+
- '<footer><div role="status"><div class="meta85"><b id="skinName444"></b><span id="grade85"></span></div><small id="skinDetail444"></small><div id="meter85" hidden><span></span><b></b></div></div><button id="trial994" type="button" hidden>Bốn lời nguyền</button><button id="trial993" type="button" hidden>Sáu ngọn đèn</button><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
+ '<footer><div role="status"><div class="meta85"><b id="skinName444"></b><span id="grade85"></span></div><small id="skinDetail444"></small><div id="meter85" hidden><span></span><b></b></div></div><button id="trial995" type="button" hidden>Phá tường âm</button><button id="trial994" type="button" hidden>Bốn lời nguyền</button><button id="trial993" type="button" hidden>Sáu ngọn đèn</button><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
 document.body.append(sheet);
 const $s=id=>sheet.querySelector('#'+id);
 const card993=document.createElement('button');
 card993.type='button';card993.id='card993';card993.hidden=true;card993.textContent='Xem thẻ';
-card993.onclick=()=>(preview===abyss?globalThis.Q994Abyss:globalThis.Q993Sun)?.trial();
+card993.onclick=()=>(preview===jet?globalThis.Q995Jet:preview===abyss?globalThis.Q994Abyss:globalThis.Q993Sun)?.trial();
 $s('grade85').after(card993);
 const cvs=[$s('skinHuman444'),$s('skinQuai444')];
 const keys=['duy','dung','linh','thien','khang','dacol'];
@@ -334,12 +345,13 @@ function update(){
  sheet.querySelectorAll('[data-cover981]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cover981===preview)));
  const prize=hasReel(preview),pending=owed(preview);
  const reel=!!prize&&move==='skill';
- const formName=preview===abyss?'Đọa quỷ':preview===sun?'Hóa thân':i===0?'Quái thể':chars[i].evolution;
+ const formName=preview===jet?'Én siêu thanh':i===3?'Én Chớp':preview===abyss?'Đọa quỷ':preview===sun?'Hóa thân':i===0?'Quái thể':chars[i].evolution;
  $s('skinEvo444').textContent=formName.toUpperCase();
  cvs[1].setAttribute('aria-label','Xem trước '+formName);
  $s('trial993').hidden=preview!==sun||!pending;
  $s('trial994').hidden=preview!==abyss||!pending;
- const special=preview===abyss||preview===sun;
+ $s('trial995').hidden=preview!==jet||!pending;
+ const special=preview===abyss||preview===sun||preview===jet;
  $s('skinApply444').hidden=special&&pending;
  card993.hidden=!special||pending;
  sheet.dataset.ultimate=prize?preview:'';
@@ -348,7 +360,7 @@ function update(){
  skill.hidden=!prize;
  $s('reel83').hidden=!reel;
  $s('reel83').setAttribute('aria-label','Xem hiệu ứng '+choices()[preview][0]);
- $s('skinStation75').textContent=special?'S+  /  '+formName:preview===fury?'Huyền thoại  /  Hạng S':prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
+ $s('skinStation75').textContent=preview===jet?'Huyền thoại  /  Chợ Mới':special?'S+  /  '+formName:preview===fury?'Huyền thoại  /  Hạng S':prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
  sheet.style.setProperty('--hero',prize?choices()[preview][2]:chars[i].color);
  sheet.classList.toggle('locked75',locked||pending);
  const info=rule(preview),name=$s('skinName444'),detail=$s('skinDetail444'),grade=$s('grade85'),meter=$s('meter85');
@@ -400,6 +412,11 @@ function animate(ms){
  const ranged=who!=='duy',hero=index(),step=Math.floor(t)%3;
  const p=clamp((t%1)/.62,0,1);
  const run=move==='run',attack=move==='attack',jump=move==='jump';
+ if(preview===jet&&globalThis.Q995Jet){
+  if(move==='skill')globalThis.Q995Jet.reel($s('reel83'),t,still);
+  else cvs.forEach((cv,j)=>globalThis.Q995Jet.scene(cv,!!j,move,t,still));
+  raf=requestAnimationFrame(animate);return;
+ }
  if(spring(preview)&&move==='skill'){
   guestReel($s('reel83'),hero,preview,t,still);
   raf=requestAnimationFrame(animate);return;
@@ -496,6 +513,7 @@ const sunFaces=[],fallenFaces=[];
 api.fallenPortrait=evo=>selected===abyss?fallenFaces[+!!evo]:null;
 api.sunPortrait=evo=>selected===sun?sunFaces[+!!evo]:null;
 api.evolvedFace=i=>{
+ if(i===3&&currentGuest(i)===jet)return globalThis.Q995Jet?.portrait(true,true);
  if(i===3||i===4)return currentGuest(i)==='original'?null:globalThis.Q444Spring?.portrait(i,true,true);
  return faces94.get([selected,selectedD,selectedL][i]);
 };
@@ -591,6 +609,7 @@ sheet.querySelectorAll('[data-cover981]').forEach(b=>b.onclick=()=>{
 sheet.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{move=b.dataset.move;started=performance.now();update()});
 $s('teamFrom75').onclick=()=>{sheet.close();globalThis.Q75?.openTeam?.()};
 $s('skinExit444').onclick=()=>sheet.close();
+$s('trial995').onclick=()=>globalThis.Q995Jet?.trial();
 $s('trial994').onclick=()=>globalThis.Q994Abyss?.trial();
 $s('trial993').onclick=()=>globalThis.Q993Sun?.trial();
 $s('skinApply444').onclick=()=>{
@@ -610,7 +629,7 @@ $s('skinApply444').onclick=()=>{
 sheet.addEventListener('close',()=>{cancelAnimationFrame(raf);clearKeys()});
 document.addEventListener('keydown',e=>{
  if(!sheet.open)return;
- if(document.getElementById('lamps993')?.open||document.getElementById('lamps994')?.open)return;
+ if(document.getElementById('lamps995')?.open||document.getElementById('lamps993')?.open||document.getElementById('lamps994')?.open)return;
  if(e.key==='Escape'){e.preventDefault();sheet.close()}
  e.stopImmediatePropagation();
 },true);

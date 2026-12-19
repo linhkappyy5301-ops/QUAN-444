@@ -39,7 +39,7 @@ const STEPS=[
   tip:()=>'Đánh trúng liên tục cho đầy thanh lực rồi '+(touch()?'chạm QUÁ TẢI':'bấm Q')+'. Mạnh hơn hẳn trong 13 giây.',
   ok:()=>!!S.done.evo},
  {id:'forge',t:'Nâng cấp nhân vật',
-  tip:()=>'Trụ sở → chọn một người → Nâng cấp. Cấp đầu cần 50 xu và 2 tinh thể, cộng 7 HP và 2 ATK.',
+  tip:()=>{const p=ldForgeQuote(0);return 'Trụ sở → chọn một người → Nâng cấp. Cấp đầu cần '+p.coins+' xu và '+p.crystals+' tinh thể, cộng 7 HP và 2 ATK.'},
   ok:()=>Array.isArray(LD.upgrades)&&LD.upgrades.some(n=>num(n)>0)},
  {id:'sup',t:'Gọi đồng đội hỗ trợ',
   tip:()=>G.Q75.unlocked(2)?'Khi bị vây, '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' để gọi hỗ trợ.':'Muốn thêm đồng đội, buổi tối chọn Hẹn Linh trên đảo rồi chọn nơi đi chơi.',

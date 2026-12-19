@@ -57,7 +57,7 @@
    !w&&P.weekRows().some(o=>!o.done)?action('week','Việc tuần'):action('prizes','Trang phục');
   const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit),port.owned?'Đã có trong tủ đồ của Duy.':port.goal+'<br>'+port.steps,action('look0','Xem trang phục')):
    !hero(2)?banner('Mở nhân vật','Hẹn Phương Linh',actor(0,'duy82')+actor(2,'linh82'),G.Q82Date.status(),action('date','Hẹn đi chơi'),'meet82'):
-   banner('Đội Xuân Về',cast[lead],actor(lead),P.hasSecond(lead)?'Cả hai ô chiêu đã mở.':P.buyable(lead)?'Đã đủ điều kiện mở chiêu thứ hai.':'Làm nhiệm vụ để mở chiêu thứ hai.',action('skills','Xếp chiêu'));
+   banner('Đội Xuân Về',cast[lead],actor(lead),P.hasSecond(lead)?'Cả hai ô chiêu đã mở.':P.buyable(lead)?'Đã đủ điều kiện mở chiêu thứ hai.':credits()&&LD.coins<P.price?'Còn thiếu '+(P.price-LD.coins)+' xu để mở chiêu I.':'Làm nhiệm vụ để mở chiêu thứ hai.',action('skills','Xếp chiêu'));
   return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'0h thứ Hai · giờ máy':'0h mỗi ngày · giờ máy')+
    '<div class="list82">'+list.map(o=>'<article class="order82 '+(o.done?'done82':'')+'"><i>'+icon(o.done?'check':o.k)+'</i>'+
     '<div><strong>'+o.t+'</strong><p>'+(o.hint||hint[o.k])+'</p>'+meter(o.have,o.n)+'</div>'+
@@ -234,7 +234,7 @@
   desk.classList.remove('running84');
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
-  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.dataset.look82===beast||cv.dataset.look82==='thien-menh-anh-hung'||cv.dataset.look82==='khong-ngay-tro-ve');
+  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.dataset.look82===beast||cv.dataset.look82==='thien-menh-anh-hung'||cv.dataset.look82==='khong-ngay-tro-ve'||cv.dataset.look82==='en-sieu-thanh');
   G.Q78Album?.illustrate(desk);
   note.textContent=P.storageError?'Máy hết chỗ lưu. Chưa ghi được thay đổi.':message||foot();
   note.classList.toggle('good82',!!message);

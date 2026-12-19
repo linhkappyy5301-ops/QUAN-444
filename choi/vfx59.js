@@ -37,7 +37,7 @@
    return heat;
   }
   if(i===1)return amber;
-  if(i===3)return ['#ffe06e','#3786c2','#f6ffff'];
+  if(i===3)return G.Q995Jet?.worn()?['#26eaff','#215bff','#eaffff']:['#ffe06e','#3786c2','#f6ffff'];
   if(i===5)return ['#8ce9d5','#1d3846','#e6fff7'];
   if(i===4)return ['#d398ff','#682e90','#ffdf8b'];
   const n=G.Q444Skins?.currentLinh;

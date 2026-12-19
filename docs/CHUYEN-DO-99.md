@@ -1,6 +1,33 @@
 # Quận 444 · Chuyến đò 0 giờ
 
-Bản 9.9.4 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+Bản 9.9.5 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+
+## Én Siêu Thanh · Huyền thoại của Thiện Tori
+
+> “Nghe tiếng thầy rồi hả? Vậy là né trễ rồi.”
+
+Vào **Trụ sở → Trang phục → Chợ Mới → Thiện Tori → Én Siêu Thanh** hoặc thêm `?v=995#en-sieu-thanh` vào đường dẫn. Sau khi chọn hồ sơ, bạn có thể xem thử kể cả lúc chưa tuyển Thiện. Bấm **Đứng** để so sánh bộ đồ viền plasma và chim máy hai động cơ. Bấm **Ra chiêu** để xem phi dao, ẩn mình, xoáy biến hình và cú lao xuyên vòng âm. Thẻ **Phá tường âm** ghi điều kiện của bốn phi vụ. Trang phục giữ nguyên chỉ số, tầm đánh và vùng va chạm.
+
+Cho Thiện dẫn đội ở kèo săn hạng **S**, giáp **×80**. Mỗi lần thắng chỉ ghi một phi vụ theo thứ tự. Thua hoặc thiếu điều kiện thì làm lại phi vụ hiện tại. Các mốc của **Thiên Điểu Xuân Về** được tính riêng.
+
+| Phi vụ | Điều kiện trong cùng một kèo |
+| --- | --- |
+| 1 · Dao khuất | Dùng Ẩn mình (U) rồi đánh thường. Phi dao trúng từ Ẩn mình 4 lần. |
+| 2 · Lách sóng | Phản đòn 4 lần. Mỗi lần, né chuẩn rồi đánh trúng trong 2 giây. |
+| 3 · Phá âm | Phản đòn 2 lần và đánh trúng 24 đòn ở dạng chim (Q). |
+| 4 · Tàng hình | Không trúng đòn suốt kèo. Phi dao trúng từ Ẩn mình 4 lần, phản đòn 3 lần và đánh trúng 30 đòn ở dạng chim. |
+
+## Giá nâng cấp cho cả sáu nhân vật
+
+| Cấp mới | Hệ số xu | Xu | Tinh thể |
+| --- | ---: | ---: | ---: |
+| 1 | ×10 | 500 | 2 |
+| 2 | ×12 | 1.020 | 3 |
+| 3 | ×15 | 1.800 | 4 |
+| 4 | ×18 | 2.790 | 5 |
+| 5 | ×20 | 3.800 | 6 |
+
+Để nâng từ 0 lên 5/5, mỗi nhân vật cần **9.910 xu và 20 tinh thể**. Mở thêm ô chiêu I tốn **1.800 xu** (×10) và một suất từ hợp đồng đã hoàn thành. Tổng cộng là **11.710 xu** nếu mua cả hai từ đầu. Các cấp và ô chiêu đã có vẫn được giữ. Khi thiếu xu có thể đi giao cơm, thiếu tinh thể thì đi đào đá. Chi phí tinh thể, yêu cầu Tiếng tăm của cây chiêu và quyền đổi nhánh miễn phí giữ nguyên.
 
 ## Không Ngày Trở Về · S+
 
@@ -98,6 +125,8 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 
 | Đường dẫn | Nội dung |
 | --- | --- |
+| /tests/skin995.html?w=960&h=540&play=1 | Thử 13 tư thế, mở khóa, trang bị, dùng Q, U, I trong sân tập với Thiện |
+| /tests/skin995.html?w=390&h=844&touch=1&rack=1&pause=selected,details,idle,last,rack,equipped | Xem Phá tường âm, hai dạng, bước 3/4, bảng phần thưởng và trang bị. Thử lại ở 568×320 để kiểm tra màn ngang |
 | /tests/skin994.html?w=960&h=540&play=1 | Tủ đồ, 13 tư thế mới, đổi giữa hai S+, 3/4 vẫn khóa, 4/4 trang bị được, Q/U/I trong sân tập |
 | /tests/skin994.html?w=390&h=844&touch=1&pause=selected,details,idle,last,equipped | Kiểm tra hai dạng, thẻ, mốc cuối và nút trang bị trên điện thoại |
 | /tests/skin993.html?w=960&h=540&play=1 | Hồ sơ khách tạm, 13 tư thế, hai dạng, sáu đèn, kiểm tra khóa ở 5/6, thử trang bị ở 6/6 và Q, U, I trong sân tập |
@@ -110,7 +139,7 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 
 Bài thử chuyến đò dùng hàm kiểm thử để hạ trùm và mô phỏng thua. Nó kiểm tra tiến trình và tọa độ, không đo độ khó với người chơi. Các khung dọc và ngang kiểm tra trên Chrome, chưa xác nhận trên iPhone thật.
 
-Từ thư mục gốc, chạy tám bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần, nhãn Hóa thân, Đọa quỷ và hai thử thách S+. Bài thu-thach994 mô phỏng năm kèo B3 để xác nhận chỉ mở khi đạt cả điều kiện máu ở lần thắng cuối. Bài thử giao diện cấp tạm tiến độ cho hồ sơ khách. Bài thử thu-thach993 kiểm tra từng điều kiện và mô phỏng thắng kèo hai trùm B3 ở đèn cuối bằng hành động chiến đấu.
+Từ thư mục gốc, chạy mười bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần, nhãn Hóa thân, Đọa quỷ cùng hai thử thách S+, Phá tường âm và giá nâng cấp. Bài gia995 kiểm tra cả sáu nhân vật, số tiền thiếu, hoàn xu khi lỗi ghi dữ liệu và hồ sơ cũ. Bài thu-thach995 mô phỏng năm lần săn ở B3. Lần thứ tư, Thiện trúng đòn nên vẫn ở 3/4. Lần thứ năm đủ điều kiện nhận trang phục. Bài thu-thach994 mô phỏng năm kèo B3 để xác nhận chỉ mở khi đạt cả điều kiện máu ở lần thắng cuối. Bài thử giao diện cấp tạm tiến độ cho hồ sơ khách. Bài thử thu-thach993 kiểm tra từng điều kiện và mô phỏng thắng kèo hai trùm B3 ở đèn cuối bằng hành động chiến đấu.
 
 ```sh
 node tests/combat992.cjs
@@ -121,6 +150,8 @@ node tests/danh993.cjs
 node tests/thu-thach993.cjs
 node tests/danh994.cjs
 node tests/thu-thach994.cjs
+node tests/gia995.cjs
+node tests/thu-thach995.cjs
 ```
 
 Trong 11 bài Node cũ, nhac791 và q444-duel đạt. Chín bài còn lại gặp cùng lỗi như bản nền 9.9.1. Bốn bài thiếu setAttribute trên phần tử giả, năm bài kiểm tra danh sách script cũ.

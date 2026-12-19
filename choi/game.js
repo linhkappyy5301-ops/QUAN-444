@@ -41,7 +41,7 @@ const chars=[
  {name:'QUÁI! LÊ DUY',key:'duy',role:'Cận chiến · Máu / Sắt',height:'1m72',get evolution(){return duyForm994(0)?.name||'Quái thể'},support:'Đột kích',normal:'human-idle',evo:'duy-idle',hp:135,energy:100,color:'#b7f764',atk:24,cd:.34,speed:150},
  {name:'KHỨA DŨNG',key:'dung',role:'Nhiếp ảnh · Điện / Dữ liệu',height:'1m60',evolution:'Thợ Săn Khung Hình',support:'Flash liên hoàn',normal:'dung-new',evo:'dung-evo',hp:115,energy:100,color:'#e3b269',atk:23,cd:.44,speed:136},
  {name:'PHƯƠNG LINH',key:'linh',role:'Cung thủ · Tinh thể',height:'1m65',evolution:'Tiên Nữ F',support:'Thạch Anh Trắng',normal:'linh-new',evo:'linh-evo',hp:110,energy:100,color:'#addfff',atk:26,cd:.45,speed:159},
- {name:'THIỆN TORI',key:'thien',role:'Thầy giáo · Phi dao',height:'1m72',evolution:'Én Chớp',support:'Xuyên ảnh',normal:'thien.idle',evo:'thien.swallow',hp:91,energy:100,color:'#ffdb76',atk:26,cd:.37,speed:169},
+ {name:'THIỆN TORI',key:'thien',role:'Thầy giáo · Phi dao',height:'1m72',get evolution(){return globalThis.Q444Skins?.currentGuest?.(3)==='en-sieu-thanh'?'Én Siêu Thanh':'Én Chớp'},support:'Xuyên ảnh',normal:'thien.idle',evo:'thien.swallow',hp:91,energy:100,color:'#ffdb76',atk:26,cd:.37,speed:169},
  {name:'LÂM DI KHANG',key:'khang',role:'Pháp sư B3 · Ký sinh',height:'',evolution:'Đêm Ký Sinh',support:'Thiêu thân',normal:'khang.idle',evo:'khang.ritual',hp:98,energy:100,color:'#d49aff',atk:23,cd:.48,speed:141},
  {name:'DACOL',key:'ghost',role:'Ghost Star · Quận 2',height:'',evolution:'Rắn Đen Freestyle',support:'Siết Bóng',normal:'ghost.idle',evo:'ghost.evolve',hp:105,energy:100,color:'#8ce9d5',atk:24,cd:.41,speed:162}
 ];
@@ -62,7 +62,8 @@ function portraitURL72(i,evo=false){
   if(uri)return uri;
  }
  if((i===3||i===4)&&globalThis.Q444Skins?.currentGuest?.(i)!=='original'){
-  const uri=globalThis.Q444Spring?.portrait?.(i,evo);
+  const uri=i===3&&globalThis.Q444Skins?.currentGuest?.(3)==='en-sieu-thanh'?
+   globalThis.Q995Jet?.portrait(evo):globalThis.Q444Spring?.portrait?.(i,evo);
   if(uri)return uri;
  }
  if(i===5)return 'assets/'+(globalThis.Q444Skins?.dacolFile?.('face')??'ghost/face.webp');

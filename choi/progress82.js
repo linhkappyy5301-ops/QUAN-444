@@ -2,7 +2,7 @@
 // quest receipts and the wallet travel together in the active save.
 (()=>{
  'use strict';
- const G=globalThis,acc=G.Q77Acc,PRICE=180;
+ const G=globalThis,acc=G.Q77Acc,PRICE=ldUpgradeCoins(180,0);
  const weekly=[
   {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:110},
   {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:70},
@@ -89,6 +89,18 @@
    a=>a.hits>=30&&a.casts>=4&&a.hpPct>0&&a.hpPct<=50]
  ];
  const curses994=Object.freeze(curses.map(a=>a[1]));
+ // Én Siêu Thanh. A hunt banks one sortie, independently of Thiên Điểu.
+ const jet='en-sieu-thanh';
+ const sorties=[
+  {name:'Dao khuất',knives:4,counters:0,hits:0},
+  {name:'Lách sóng',knives:0,counters:4,hits:0},
+  {name:'Phá âm',knives:0,counters:2,hits:24},
+  {name:'Tàng hình',knives:4,counters:3,hits:30,clean:true}
+ ];
+ const sorties995=Object.freeze(sorties.map(a=>[
+  a.clean&&'không bị trúng đòn',a.knives&&'phi dao trúng từ Ẩn mình '+a.knives+' lần',
+  a.counters&&'phản đòn '+a.counters+' lần',a.hits&&'đánh trúng '+a.hits+' đòn ở dạng chim'
+ ].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())));
  const catalog=[
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào đá hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
@@ -104,6 +116,7 @@
   [legends.ice,2,3,3,'kèo S','Linh dẫn đội, hạ 3 quái đang đóng băng.'],
   [legends.bind,5,3,3,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
   [legends.knife,3,3,3,'kèo S','Thiện dẫn đội, 2 lần phi dao trúng từ Ẩn mình.'],
+  [jet,3,3,sorties.length,'phi vụ','Én Siêu Thanh · Cánh phản lực plasma'],
   [legends.lantern,4,3,3,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
   ['ben-cang',0,4,20,'mốc','Đủ 3 việc/tuần. Duy dẫn kèo S.',port],
   ['trang-non',2,4,10,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
@@ -135,7 +148,7 @@
   const [,who,tier,need,unit,text]=row,[rarity,tint]=tiers[tier];
   const have=progress(row),owned=have>=need;
   const names=G.Q444Skins?.[wardrobeKeys[who]];
-  const tone=tier===5?names?.[id]?.[2]||tint:tint;
+  const tone=tier===5||id===jet?names?.[id]?.[2]||tint:tint;
   let goal=owned&&(who===3||who===4||tier===4)?names?.[id]?.[1]||text:text;
   let steps=!owned&&tier===3?'Thắng '+have+'/'+need+' kèo S':'';
   if(id===fate&&!owned){
@@ -146,6 +159,10 @@
    steps=have+'/'+need+' lời nguyền · '+curses[have][0];
    const task=curses994[have];
    goal='Duy dẫn kèo S ×80. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
+  }
+  if(id===jet&&!owned){
+   steps=have+'/'+need+' phi vụ · '+sorties[have].name;
+   goal='Thiện dẫn kèo S ×80. '+(have===3?'Né hết, 4 dao ẩn, 3 phản đòn, 30 đòn dạng chim':sorties995[have])+'.';
   }
   if(!owned&&id==='ben-cang')steps=Math.min(s.weeks,5)+'/5 tuần · Thắng '+marks.sea+'/5 kèo S';
   if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/5 kèo S';
@@ -163,10 +180,12 @@
  Q4.onEnter.push((room,i)=>{
   if(i===0){
    feat={contract:ldContract,knife:0,ice:0,lantern:0,bind:0};
-   if(ldContract?.rank==='S'&&G.Q75.trial?.lead===0&&G.QHard991?.multiplier===80&&
+   if(ldContract?.rank==='S'&&G.QHard991?.multiplier===80&&
       !room?.practice&&eligible()&&!ldRewarded){
-    if(marks[fate]<lamps.length)feat.lamp={index:marks[fate],chain:0,best:0,counters:0,casts:0,at:-Infinity,hits:0};
-    if(marks[doom]<curses.length)feat.curse={index:marks[doom],hits:0,casts:0,counters:0,at:-Infinity};
+    const lead=G.Q75.trial?.lead;
+    if(lead===0&&marks[fate]<lamps.length)feat.lamp={index:marks[fate],chain:0,best:0,counters:0,casts:0,at:-Infinity,hits:0};
+    if(lead===0&&marks[doom]<curses.length)feat.curse={index:marks[doom],hits:0,casts:0,counters:0,at:-Infinity};
+    if(lead===3&&marks[jet]<sorties.length)feat.flight={index:marks[jet],hits:0,counters:0,at:-Infinity};
    }
   }
  });
@@ -178,6 +197,10 @@
   return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
     feat?.curse?.index===marks[doom]?feat.curse:null;
  }
+ function flightForRun(){
+  return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
+    feat?.flight?.index===marks[jet]?feat.flight:null;
+ }
  function chain(a){
   return G.Q4J.state.hits===a.hits&&elapsed-a.at<2.8?a.chain:0;
  }
@@ -186,7 +209,15 @@
  function strike993(counter){
   // The blow that kills Cá Nuốt Chuông opens the clue before hitBoss
   // returns. Count it even though the game has already paused for dialogue.
-  if(active!==0||(!feat?.lamp&&!feat?.curse)||ldRewarded||!eligible())return;
+  if(ldRewarded||!eligible())return;
+  if(active===3){
+   const a=flightForRun();
+   if(!a)return;
+   if(counter)a.counters++;
+   if(over>0&&elapsed-a.at>=.08){a.at=elapsed;a.hits++}
+   return;
+  }
+  if(active!==0||(!feat?.lamp&&!feat?.curse))return;
   const c=over>0&&curseForRun();
   if(c){
    if(counter)c.counters++;
@@ -215,8 +246,25 @@
   progress.met=run.evolved&&curses[index][2](progress);
   return progress;
  }
+ function flightProgress(run){
+  const a=flightForRun();
+  if(!a||run?.lead!==3||ldContract.rank!=='S')return null;
+  const {index,hits,counters}=a,{hit,evolved}=run,knives=feat.knife;
+  const progress={index,hits,counters,knives,hit,evolved,inForm:active===3&&over>0};
+  const goal=sorties[index],missed=goal.clean&&hit;
+  progress.met=!missed&&knives>=goal.knives&&counters>=goal.counters&&
+   (!goal.hits||evolved&&hits>=goal.hits);
+  const tally=(prefix,n,need)=>need?prefix+' '+Math.min(n,need)+'/'+need:'';
+  progress.label=missed?'Đã trúng đòn':progress.met?'Thắng để ghi mốc':[
+   tally('Dao',knives,goal.knives),tally('Phản',counters,goal.counters),
+   tally('Chim',hits,goal.hits)
+  ].filter(Boolean).join(' · ');
+  return progress;
+ }
  function technique(name){
-  if(!fighting()||ldContract.rank!=='S'||feat?.contract!==ldContract)return;
+  // A final empowered knife can open B3's evidence before collide returns.
+  if(!(fighting()||name==='knife'&&mode==='clue99'&&!ldRewarded&&eligible())||
+     ldContract.rank!=='S'||feat?.contract!==ldContract)return;
   const challenge=bySkin.get(legends[name]);
   if(challenge?.[1]===active&&G.Q75.trial?.lead===active)feat[name]++;
  }
@@ -246,6 +294,7 @@
     if(feat?.contract===ldContract){
      if(lead===2&&feat.ice>=3)add(legends.ice);
      if(lead===3&&feat.knife>=2)add(legends.knife);
+     if(lead===3&&flightProgress(run)?.met)add(jet);
      if(lead===4&&feat.lantern)add(legends.lantern);
      if(lead===5&&run.evolved&&feat.bind)add(legends.bind);
     }
@@ -402,6 +451,7 @@
  G.Q82=Object.freeze({hasSecond,equipped,event,defeat,technique,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
   lamps993,strike993,get lampRun993(){return fighting()?lampProgress(G.Q75.trial):null},
   curses994,get curseRun994(){return fighting()?curseProgress(G.Q75.trial):null},
+  sorties995,get flightRun995(){return fighting()?flightProgress(G.Q75.trial):null},
   price:PRICE,weekChest,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
   get state(){return s},get used(){return used()},get storageError(){return storageError}});
  // A weekly reset also works with a menu left open over Sunday midnight.

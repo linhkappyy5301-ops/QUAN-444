@@ -100,7 +100,7 @@
   const result=render.apply(this,arguments);
   if(!player||!party[active])return result;
   const camera=active===1,attackKey=$('u4attack'),pc=$('heroStatus');
-  const label=camera?caption():active===3?(over>0?'ÉN CHỚP':'PHI DAO'):active===4?'THẢ BƯỚM':active===5?'NANH '+(G.QGhost?.marks||0)+'/3':'ĐÁNH';
+  const label=camera?caption():active===3?(over>0?(G.Q995Jet?.worn()?'SIÊU THANH':'ÉN CHỚP'):'PHI DAO'):active===4?'THẢ BƯỚM':active===5?'NANH '+(G.QGhost?.marks||0)+'/3':'ĐÁNH';
   const sub=attackKey?.querySelector('small');
   if(sub&&sub.textContent!==label)sub.textContent=label;
   if(attackKey){

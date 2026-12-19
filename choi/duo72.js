@@ -3,6 +3,7 @@
 (()=>{
  'use strict';
  const G=globalThis, J=G.Q4J.state, FX=G.Q59FX;
+ const tint=color=>G.Q995Jet?.worn()?(color===steel?'#adfaff':'#19dfff'):color;
  const steel='#e6ecff',volt='#ffe664',amber='#ffbb59',violet='#c092f8';
  const specs={
   3:[
@@ -82,7 +83,7 @@
   p.face=facing(v.x,v.y);J.focus=v.target||null;J.focusT=v.target?.42:0;
   const a=Math.atan2(v.y,v.x),speed=bird?560:402,fan=!bird&&over>0;
   if(empowered){n*=1.55;cloak=0}
-  const color=bird?(empowered||over>0?volt:steel):violet;
+  const color=bird?tint(empowered||over>0?volt:steel):violet;
   for(const offset of fan?[0,-.23,.23]:[0]){
    const dx=Math.cos(a+offset),dy=Math.sin(a+offset);
    projectiles.push({duo:i,empowered,type:bird?'knife':'moth',aim80:v.target?.c80?.wing?v.target:null,color,enemy:false,evo:over>0,
@@ -117,7 +118,7 @@
   if(!t.dead)t.marked=Math.max(t.marked||0,3);
   if(q.evo){
    const next=targets(t,135).find(e=>e!==t);
-   if(next){bolt(t,next,volt);hit(next,q.dmg*.52)}
+   if(next){bolt(t,next,tint(volt));hit(next,q.dmg*.52)}
   }
  }
  function cast(index,spend){
@@ -127,7 +128,7 @@
    if(rush)return false;
    if(!index){
     spend();cloak=cloakSeconds;p.inv=Math.max(p.inv,.05);
-    ring(p.x,p.y,steel,48,.34);
+    ring(p.x,p.y,tint(steel),48,.34);
    }else{
     const list=targets(p,400),t=list.find(e=>e.marked>0)||list.find(e=>dist(p,e)<280);
     if(!t){toast('Xa quá thầy ơi! Phi dao lấy dấu trước.');return false}
@@ -137,7 +138,7 @@
     if(typeof u4Cancel==='function')u4Cancel();
     if(typeof U4!=='undefined')U4.step=null;
     p.face=facing(t.x-p.x,t.y-p.y);
-    bolt(p,t,volt);
+    bolt(p,t,tint(volt));
    }
   }else if(!index){
    spend();
@@ -166,7 +167,7 @@
   return true;
  }
  function support(i){
-  const bird=i===3,ghost=i===5,r=assists75[i].r,col=chars[i].color;
+  const bird=i===3,ghost=i===5,r=assists75[i].r,col=bird?tint(chars[i].color):chars[i].color;
   for(const e of targets(player,r)){
    hit(e,bird?23:ghost?27:16,false);
    if(!J.reduce&&bird)bolt(player,e,col);
@@ -193,7 +194,7 @@
    p.dx=dx;p.dy=dy;p.face=facing(dx,dy);p.attack=.15;
    moveO(p,step*dx,step*dy,16);
    if(dist(p,start)<.01){rush=null;return}
-   if(!J.reduce)burst(start.x,start.y,volt,2);
+   if(!J.reduce)burst(start.x,start.y,tint(volt),2);
    // Resolve on arrival. Waiting a frame lets a retreating target move
    // just beyond reach repeatedly while the dash chases the same last step.
    if(dist(p,t)>reach+.001)return;
@@ -202,7 +203,7 @@
   rush=null;
   hit(t,n);
   if(marked)t.stun=Math.max(t.stun||0,t===boss?.6:1.3);
-  ring(t.x,t.y,volt,55,.26);
+  ring(t.x,t.y,tint(volt),55,.26);
  }
  function summonTick(dt){
   const a=ally;
@@ -304,6 +305,10 @@
   }
   const [x,y]=pr(a.x,a.y,35),[u,v]=pr(a.u,a.v,35);
   ctx.save();ctx.globalAlpha*=a.left/.21;
+  if(a.color==='#19dfff'){
+   G.Q995Jet?.ray(ctx,x,y,u,v);
+   ctx.restore();return;
+  }
   ctx.beginPath();ctx.moveTo(x,y);
   for(let i=1;i<7;i++){
    const sign=J.reduce?0:i%2?1:-1;
@@ -330,7 +335,7 @@
     const a=-Math.PI*.5,b=a+Math.PI*2*cloak/cloakSeconds;
     ctx.lineCap='round';ctx.lineWidth=5;ctx.strokeStyle='#041426';
     ctx.beginPath();ctx.ellipse(x,y+1,25,11,0,0,2*Math.PI);ctx.stroke();
-    ctx.lineWidth=2.6;ctx.strokeStyle=cloak>.55?'#92eaff':volt;
+    ctx.lineWidth=2.6;ctx.strokeStyle=cloak>.55?'#92eaff':tint(volt);
     ctx.beginPath();ctx.ellipse(x,y+1,25,11,0,a,b);ctx.stroke();
     ctx.fillStyle='#ffffce';ctx.beginPath();
     ctx.arc(x+25*Math.cos(b),y+1+11*Math.sin(b),2.6,0,Math.PI*2);ctx.fill();

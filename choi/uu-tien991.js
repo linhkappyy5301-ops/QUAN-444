@@ -5,16 +5,17 @@
  const next=['Gặp An ở Vĩnh Khánh.','Hỏi bé Mi ở quán ốc.','Theo dấu vàng ra bến.','Gõ chuông ở miếu ven sông.','Lên đò qua sông.','Nhận kèo xuống cống B3.','Đưa lá thư cho chú Bảy.'];
  const words={win:'kèo thắng',kill:'dị thể',gem:'tinh thể',scan:'tiêu bản',mark:'quái còn dấu',skill:'chiêu tốn EN'};
  const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
- const duel=id=>id===fate||id===doom;
+ const jet='en-sieu-thanh',duel=id=>id===fate||id===doom||id===jet;
  // Every destination opens a preview. Even on the loss screen the player
  // still decides whether to spend a turn, pay crystals, or change a branch.
  function follow(task){
   const life=G.Q72Life,role=task.hero??G.Q75.main;
   // Use the normal calendar reservation and board filter. The player
   // still chooses a hunt and confirms the captain before spending a turn.
-  if(duel(task.skin)){
-   if(!document.getElementById('life72')?.open||!G.QRank992.ready(0)||G.Q4H.cap(ldRank())<6)return false;
-   if(!life.contract(0))return false;
+  if(duel(task.skin)&&task.action!=='skills'){
+   const captain=task.skin===jet?3:0;
+   if(!document.getElementById('life72')?.open||!G.QRank992.ready(captain)||G.Q4H.cap(ldRank())<6)return false;
+   if(!life.contract(captain))return false;
    if(task.action==='armour993')G.QHard991.set(true);
    ldBoard(true,'S');
    return true;
@@ -161,7 +162,8 @@
    if(id==='trang-non'&&cap<2)continue;
    // Exact base techniques are needed for these S trials. A sample in the
    // required slot has to be removed before accepting the hunt.
-   const slots=id==='bach-kim'?[1]:id==='tiet-thanh-minh'?[0,1]:id==='thien-dieu-xuan-ve'?[0]:[];
+   const slots=id==='bach-kim'?[1]:id==='tiet-thanh-minh'?[0,1]:
+    id==='thien-dieu-xuan-ve'||id===jet&&(have===0||have===3)?[0]:[];
    if(slots.includes(1)&&!P.hasSecond(i)){blocked.add(i);continue}
    const swap=slots.some(j=>P.equipped(i,j));
    const score=remaining(id)===1?114:62+Math.round(36*have/need);
@@ -183,13 +185,16 @@
     const armour=G.QHard991.enabled;
     points=armour?score:45;
     advice=(armour?'':'Đổi máu quái sang ×80. ')+o.goal;
-    if(id===doom){
+    if(id===jet){
+     advice+=have===0||have===3?' Dùng U rồi đánh thường khi còn ẩn.':' Né chuẩn rồi đánh trúng trong 2 giây.';
+    }else if(id===doom){
      advice+=have===3?' HP tính lúc ra cổng.':
       have===2?' Né chuẩn rồi đánh trúng trong 2 giây.':' Các lần hóa quái trong kèo được cộng dồn. Thắng để ghi mốc.';
     }else advice+=(have===1||have===5?' Lách nhịp rồi đánh trúng trong 2 giây.':
      have===0||have===3?' Đừng trúng đòn hoặc ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
     if(!armour)action='armour993';
     cta=armour?'Chọn kèo S':'Bật ×80 · Kèo S';
+    if(swap){action='skills';cta='Chỉnh chiêu';advice='Gỡ mẫu ở ô U để dùng Ẩn mình. '+advice}
    }else if(tier===3||id==='xuan-ve'){
     advice='Thắng kèo hạng S. '+o.goal;
     if(swap){action='skills';cta='Chỉnh chiêu';advice='Gỡ mẫu thay chiêu gốc trước. '+advice}
