@@ -76,8 +76,8 @@
      !Number.isSafeInteger(LD.coins+tx.xu)||LD.coins+tx.xu<0)return;
   LD.coins+=tx.xu;LD.crystals+=tx.gem;LD.research+=research;LD.receipt80=tx.id;if(ldSave()===false)offline=true;
  }
- function save(xu=0,gem=0,research=0){
-  if(xu||gem||research)s.post80={id:s.week+'/'+s.slot+'/'+(s.run?'extra':'turn'),xu,gem,research};
+ function save(xu=0,gem=0,research=0,receipt=''){
+  if(xu||gem||research)s.post80={id:receipt||s.week+'/'+s.slot+'/'+(s.run?'extra':'turn'),xu,gem,research};
 
   if(!offline){
    try{
@@ -101,6 +101,21 @@
   post();
  }
  reconcile();
+ // A visit to the shrine is free. Its receipt must differ from a paid job
+ // on the same shift, even if the tab closes between the two wallet writes.
+ const shrineDay99=()=>s.week+'/'+dayIndex();
+ function prayed99(){return s.prayer99===shrineDay99()}
+ function pray99(){
+  const fail=reason=>({ok:false,coins:0,gems:0,reason});
+  if(s.run||G.Q59Tap?.active||!['menu','hq','board'].includes(mode))return fail('busy');
+  if(prayed99())return fail('claimed');
+  const roll=Math.floor(Math.random()*3);
+  const coins=roll===0?12:roll===1?0:6,gems=roll===0?0:1;
+  if(!Number.isSafeInteger(LD.coins+coins)||!Number.isSafeInteger(LD.crystals+gems))return fail('wallet');
+  s.prayer99=shrineDay99();
+  if(!save(coins,gems,0,'shrine/'+s.prayer99))return fail('conflict');
+  return {ok:true,coins,gems};
+ }
  // Derive the lesson from the real calendar. It cannot consume a shift,
  // advance a contract or pay the player. Practice replays never rearm it.
  const guided=()=>s.monday801===true&&s.week===1&&s.slot<2;
@@ -550,6 +565,17 @@
   if(mode!=='board'){pending=null;return false}
   return true;
  }
+ // The fish carries the delivery's normal clue. Keep it through a defeat,
+ // a reload or a week change. Later replays pay out at the last gate.
+ function clue99(){
+  const e=s.journal.at(-1);
+  if(!s.run||!e?.ferry99||s.ferry99||live?.c!==ldContract||!ldAccepted||ldRewarded||
+     Q4.spec?.do99!=='fish'||!boss?.dead)return false;
+  s.ferry99='found';e.clue99=true;s.clues++;
+  e.text='Trong miệng cá có tấm vé của chú Bảy. Dấu vảy rồng dẫn tới gốc đa.';
+  e.reward='+1 manh mối';
+  return save();
+ }
  function settle(result,persist=true){
   if(!s.run)return;
   const e=s.journal[s.slot-1];
@@ -567,11 +593,21 @@
      bandage:'Y tá hỏi Duy có người nhà không. Anh mở danh bạ, rồi tự ký.'
     };
     e.text=lines[e.path]||'Tín nhận băng hiện trường. “Được rồi, thêm một bằng chứng để phát tối Chủ nhật.”';
-    e.reward='+1 tiếng tăm · +1 manh mối';s.rep++;s.clues++;
+    const early=e.ferry99&&s.ferry99==='found';
+    if(e.ferry99){
+     s.ferry99='closed';
+     e.text='Đã tìm được chú Bảy ở bến bên kia.';
+    }
+    e.reward='+1 tiếng tăm'+(early?'':' · +1 manh mối');
+    s.rep++;if(!early)s.clues++;
     e.gift='Băng hiện trường · '+e.title;keep(e.gift);addSound(e.sound);
    }else{
     e.text=result==='loss'?'Cả đội rút về trụ sở. Để bữa khác gỡ lại.':'Cả đội đã rời hiện trường.';
     delete e.sound;e.lost=true;
+   }
+   if(e.clue99){
+    e.text+=' Cả đội giữ được tấm vé có vảy rồng ở B3.';
+    if(!e.lost)e.reward+=' · +1 manh mối ở B3';
    }
    if(e.extra)e.text+=' · '+e.extra.title+' · '+e.extra.reward;
   }
@@ -616,7 +652,7 @@
   const run=pending;pending=null;
   if(s.run||run.id!==clock()||s.slot>=14)return;
   s.run=true;s.hero=run.hero;run.boost=s.encore;s.encore=false;
-  if(spend({kind:'mission',boost:run.boost,title:String(run.c.title||'Hợp đồng'),sound:[1,5,2,4,3,0][run.hero],
+  if(spend({kind:'mission',...(run.c.do99?{ferry99:true}:{}),boost:run.boost,title:String(run.c.title||'Hợp đồng'),sound:[1,5,2,4,3,0][run.hero],
    text:'Đang thám hiểm'}))live=run;
  });
  ldComplete=function(){
@@ -647,8 +683,15 @@
   // Preserve the island's original shift token when the final lineup differs.
   if(pending&&pending.c===c&&index(hero,heroes)&&G.Q75?.unlocked(hero))pending.hero=hero;
  }
- G.Q72Life=Object.freeze({read:()=>({...copy(s),cash:LD.coins}),choose,record,nextWeek,contract,open,setLead,jobs86,shift86,take86,
-  beginMonday,collection,openDate,datedLinh:()=>s.datedLinh82===true,
+ // Shortcuts only preview a choice. Paying for a shift still requires
+ // confirming it in the original studio or work panel.
+ function activity992(target,i){
+  if(mode!=='menu'||!dlg.open||view!=='home'||!turnOK(clock()))return false;
+  if(target==='viec'&&(!index(i,errands)||!G.Q79Work))return false;
+  goto(target,i);return true;
+ }
+ G.Q72Life=Object.freeze({work992:i=>activity992('viec',i),studio992:()=>activity992('studio'),read:()=>({...copy(s),cash:LD.coins}),choose,record,nextWeek,contract,open,setLead,jobs86,shift86,take86,
+  beginMonday,collection,openDate,pray99,prayed99,clue99,datedLinh:()=>s.datedLinh82===true,
   guidedHunt:()=>guided()&&(!s.slot&&!!pending||s.slot===1&&s.run&&live?.c===ldContract&&!ldRewarded),
   goal:tracked,favors:()=>s.favors,deliveries:()=>s.rice85,fieldStart,sideOpen,sideAvailable,
   boosted:()=>!!(live?.boost&&s.run&&ldAccepted&&!ldRewarded&&live.c===ldContract)});
@@ -813,12 +856,15 @@
   }else if(view==='result'){
    source='Đã xong · '+days[day];
    quote=s.clues>=4?'Đã đủ manh mối cho tuần này.':s.clues+'/4 manh mối · Đi săn hoặc đào đá để tìm thêm.';
+  }else if(view==='book'&&tab==='journal'){
+   source='Vụ án tuần '+number(s.week);
+   quote='Gom 2 hoặc 4 manh mối để đổi kết truyện tối Chủ nhật. Qua tuần, bạn điều tra vụ mới.';
   }else if(view==='radio'){
    source=m?'BĂNG '+number(w)+' · '+chapter.title:'ĐÀI TÍN · 04:44';
    quote=m?(chapter.broadcast.includes(m.broadcast)?chapter.lead:'Bản phát thanh đã lưu · Tuần '+w):'Bài ít nghe sẽ được ưu tiên phát trước.';
   }else if(view==='studio'){
    source='Tín Radio · Chủ nhật';
-   quote=s.rep>=2?'Vào Trong hẻm → Diễn live để tăng sát thương.':'Thu một mình +1 tiếng tăm, có Dacol +2. Đủ 2 thì đi diễn.';
+   quote=s.rep>=2?'Có bản thu và 2 tiếng tăm thì diễn live được. Diễn xong, kèo săn tới tăng 10% sát thương.':'Thu một mình +1 tiếng tăm, có Dacol +2. Đủ 2 thì đi diễn.';
   }
   return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
    '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i>'+
@@ -913,10 +959,11 @@
   const pin=g&&g.code!=='date82'&&g.key!=='case'?button(g.code,icon('mark')+'<strong>'+esc(g.title)+'</strong><span>'+esc(g.progress)+'</span>'+icon('next'),'pin86'):'';
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
-   slip('hq','fort','Trụ sở','Chọn đội · Vào phố')+
-   slip('guide92','book','Cách chơi','Dẫn đường · Mẹo')+'</nav>';
+   slip('hq','fort','Trụ sở','Đội hình')+
+   slip('street99','map','Vào phố',G.QDo99?.invitation()||'Chuyến đò')+
+   slip('guide92','book','Cách chơi','Dẫn đường')+'</nav>';
   return '<div class="l72wrap l72isle home86 '+(night?'dark72':'')+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Quản lý nhân vật">'+button('team997','Đổi đội trưởng')+button('stats997','Nâng cấp')+button('skill997','Luyện kỹ năng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
  function extras86(){
@@ -926,7 +973,7 @@
   return '<section class="alley86" data-screen="extras"><header>'+button('home',icon('back'),'l72square','aria-label="Về đảo"')+
    '<h2 id="lifeTitle72">Trong hẻm</h2><strong>'+shift86()+'</strong></header><p>Nghe đài miễn phí. Việc khác tốn 1 lượt khi xác nhận.</p><div>'+
    link('radio',icon('tape'),'Radio 444','Nghe nhạc và băng cũ')+
-   link('studio',icon('mic'),'Thu âm','Thu 1 bài để mở nhạc')+
+   link('studio',icon('mic'),'Thu âm','+1 tiếng tăm · Mở nhạc')+
    link('show',face(heroes[5]),'Diễn live',showHint(),showReady()?'':'disabled')+
    (needsDate()?link('crew',face(heroes[s.hero]),'Gặp đội','Chọn người trò chuyện'):'')+
    link('job-'+job,face(jobs[job]),jobs[job].name,'Phụ việc · +12 xu')+
@@ -1154,6 +1201,9 @@
    const h=tonight();if(h.kind==='mix')goto('studio');else step(h.kind+'-'+h.i,id);return
   }
   if(cmd==='skin'){G.Q444Skins?.open('hip-hop');return}
+  if(cmd==='street99'){close();if(!G.QDo99?.enter(true))ldHQ();return}
+  if(cmd==='team997'){close();ldHQ();G.Q75?.openTeam(()=>ldHQ());return}
+  if(cmd==='stats997'||cmd==='skill997'){close();ldHQ();setTimeout(()=>{G.Q78Phong?.select(G.Q75?.main??chosen);if(cmd==='skill997')G.Q78Phong?.train();else by('hqUpgrade')?.focus()},80);return}
   if(cmd==='hq'){close();ldHQ();return}
   if(['home','extras','crew','studio','book','radio'].includes(cmd)){
    if(view==='home')signal('leaf');

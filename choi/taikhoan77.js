@@ -48,7 +48,7 @@
   return changed;
  }
  function logout(){
-  if(acct())write(SNAP+store.cur,snapshot());
+  if(acct()&&!write(SNAP+store.cur,snapshot())){alertBox('Máy hết chỗ lưu. Chưa đăng xuất để giữ tiến độ.');return;}
   clearLive();store.cur=null;saveStore();SS.removeItem(SESSION);reload();
  }
 

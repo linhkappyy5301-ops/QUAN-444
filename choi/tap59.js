@@ -26,6 +26,8 @@
  }
  function prompt(){
   const first=G.Q444Next.skillSpec(0),second=G.Q444Next.skillSpec(1);
+  const form=duyForm994(active);
+  if(form)return (U4.touch?'Chạm '+form.name:'Q · '+form.upper)+' · Dùng '+first.name+(form.sixArms?' để hiện sáu tay':'');
   if(second.locked)return first.name+' · Mở chiêu 2 ở Nhiệm vụ → Chiêu';
   if(first.sample||second.sample)return first.name+' · '+second.name;
   return combos[chars[active].key]||first.name+' · '+second.name;
@@ -60,7 +62,7 @@
   ldModal('TẬP CHIÊU','HẺM KHỐI 444','<p>'+tip()+'</p>'+
    '<p>Kỷ lục · '+chain.best+' đòn liên tiếp</p>'+
    '<details class="tapTips70"><summary>Cách tập</summary><p>'+
-   (U4.touch?'Chạm chân dung để đổi người. Chạm Về vị trí để tập lại.':'R / V ra chiêu · Q tiến hóa · C đổi người · B về vị trí')+
+   (U4.touch?'Chạm chân dung để đổi người. Chạm Về vị trí để tập lại.':'R / V ra chiêu · Q '+(duyForm994(active)?.name.toLowerCase()||'tiến hóa')+' · C đổi người · B về vị trí')+
    '</p><p>Đầy máu, đầy năng lượng. Tập ở đây không tính vô hợp đồng.</p></details>',
    [['TẬP TIẾP',play],['RỜI SÂN',exit]],'pause');
  };
@@ -170,7 +172,7 @@
     const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
    });
    clearEffects();place();play();refresh();
-   toast(G.Q444Next.skillSpec(1).locked||U4.touch?prompt():'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
+   toast(duyForm994(active)||G.Q444Next.skillSpec(1).locked||U4.touch?prompt():'U / I · DÙNG CHIÊU　 Q · TIẾN HÓA　 C · ĐỔI NGƯỜI');
   }catch(error){closeRoom();throw error}
  }
  function closeRoom(){

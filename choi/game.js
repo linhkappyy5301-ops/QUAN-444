@@ -26,11 +26,22 @@ if(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
 }
 const loaded=n=>assets[n]&&assets[n].complete&&assets[n].naturalWidth>0;
 
+// Resolve the equipped outfit at display time. Wardrobe previews never change
+// the name of an ability, and no costume state is copied into the save.
+const duyForm994=(()=>{
+ const forms=new Map();
+ function add(id,name,outfit,portrait,sixArms=false){
+  forms.set(id,{name,upper:name.toUpperCase(),title:name+' · '+outfit,portrait,sixArms});
+ }
+ add('thien-menh-anh-hung','Hóa thân','Thiên Mệnh Anh Hùng','sunPortrait',true);
+ add('khong-ngay-tro-ve','Đọa quỷ','Không Ngày Trở Về','fallenPortrait');
+ return i=>i===0?forms.get(globalThis.Q444Skins?.current):undefined;
+})();
 const chars=[
- {name:'QUÁI! LÊ DUY',key:'duy',role:'Cận chiến · Máu / Sắt',height:'1m72',evolution:'Quái thể',support:'Đột kích',normal:'human-idle',evo:'duy-idle',hp:135,energy:100,color:'#b7f764',atk:24,cd:.34,speed:150},
+ {name:'QUÁI! LÊ DUY',key:'duy',role:'Cận chiến · Máu / Sắt',height:'1m72',get evolution(){return duyForm994(0)?.name||'Quái thể'},support:'Đột kích',normal:'human-idle',evo:'duy-idle',hp:135,energy:100,color:'#b7f764',atk:24,cd:.34,speed:150},
  {name:'KHỨA DŨNG',key:'dung',role:'Nhiếp ảnh · Điện / Dữ liệu',height:'1m60',evolution:'Thợ Săn Khung Hình',support:'Flash liên hoàn',normal:'dung-new',evo:'dung-evo',hp:115,energy:100,color:'#e3b269',atk:23,cd:.44,speed:136},
  {name:'PHƯƠNG LINH',key:'linh',role:'Cung thủ · Tinh thể',height:'1m65',evolution:'Tiên Nữ F',support:'Thạch Anh Trắng',normal:'linh-new',evo:'linh-evo',hp:110,energy:100,color:'#addfff',atk:26,cd:.45,speed:159},
- {name:'THIỆN TORI',key:'thien',role:'Thầy giáo · Phi dao',height:'1m72',evolution:'Én Chớp',support:'Xuyên ảnh',normal:'thien.idle',evo:'thien.swallow',hp:91,energy:100,color:'#ffdb76',atk:26,cd:.37,speed:169},
+ {name:'THIỆN TORI',key:'thien',role:'Thầy giáo · Phi dao',height:'1m72',get evolution(){return globalThis.Q444Skins?.currentGuest?.(3)==='en-sieu-thanh'?'Én Siêu Thanh':'Én Chớp'},support:'Xuyên ảnh',normal:'thien.idle',evo:'thien.swallow',hp:91,energy:100,color:'#ffdb76',atk:26,cd:.37,speed:169},
  {name:'LÂM DI KHANG',key:'khang',role:'Pháp sư B3 · Ký sinh',height:'',evolution:'Đêm Ký Sinh',support:'Thiêu thân',normal:'khang.idle',evo:'khang.ritual',hp:98,energy:100,color:'#d49aff',atk:23,cd:.48,speed:141},
  {name:'DACOL',key:'ghost',role:'Ghost Star · Quận 2',height:'',evolution:'Rắn Đen Freestyle',support:'Siết Bóng',normal:'ghost.idle',evo:'ghost.evolve',hp:105,energy:100,color:'#8ce9d5',atk:24,cd:.41,speed:162}
 ];
@@ -45,8 +56,14 @@ function reset(zone=0){if(globalThis.Q75&&!Q75.unlocked(chosen))chosen=Q75.main;
 function loadLevel(i,carry=true){stage=i;level={...LEVELS[i],required:ldContract?ldContract.c:LEVELS[i].required};if(carry){const p=party[active];p.hp=Math.min(p.maxhp,p.hp+45);p.energy=100;buffs=[];shield=0;summons=[];supportCD=chars.map(()=>0)}player={x:145,y:level.ground[0][2],vx:0,vy:0,face:1,ground:true,jumps:0,inv:0,dash:0,attack:0,frame:0,trail:[]};checkpoint={x:145,y:player.y};platforms=[...level.ground.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:true})),...level.ledges.map(a=>({x:a[0],w:a[1]-a[0],y:a[2],ground:false}))];crystals=level.crystals.map(([x,y,type])=>({x,y,type,got:false}));heals=level.heals.map(([x,y])=>({x,y,got:false}));specimens=level.specimens.map(s=>({...s,got:archive.some(a=>a.name===s.name)}));enemies=level.enemies.map(([x,y,type],k)=>({x,y,baseX:x,baseY:y,type,hp:Math.round((type==='fly'?44:64)*ldDifficulty()),max:Math.round((type==='fly'?44:64)*ldDifficulty()),dir:k%2?-1:1,hit:0,stun:0,marked:0,dead:false,atk:0,vy:0}));boss=level.boss&&ldContract?.boss?{x:level.boss,y:294,hp:Math.round(460*ldDifficulty()),max:Math.round(460*ldDifficulty()),phase:0,timer:2,action:'idle',flash:0,marked:0,stun:0,dead:false,awake:false}:null;projectiles=[];particles=[];slash=[];cam=0;areaTime=0;found=0;dashCD=0;atkCD=0;scanCD=0;shake=0;createWorldLayer();buildParty();updateHUD()}
 function portraitOf(i,evo=false){if(i>=3)return chars[i].key+(evo?".evo":".face");if(i===0)return evo?'duy-face':'human-face';return chars[i].key+(evo?'-evo-face':'-face')}
 function portraitURL72(i,evo=false){
+ const form=duyForm994(i);
+ if(form){
+  const uri=globalThis.Q444Skins?.[form.portrait]?.(evo);
+  if(uri)return uri;
+ }
  if((i===3||i===4)&&globalThis.Q444Skins?.currentGuest?.(i)!=='original'){
-  const uri=globalThis.Q444Spring?.portrait?.(i,evo);
+  const uri=i===3&&globalThis.Q444Skins?.currentGuest?.(3)==='en-sieu-thanh'?
+   globalThis.Q995Jet?.portrait(evo):globalThis.Q444Spring?.portrait?.(i,evo);
   if(uri)return uri;
  }
  if(i===5)return 'assets/'+(globalThis.Q444Skins?.dacolFile?.('face')??'ghost/face.webp');
@@ -63,9 +80,25 @@ function buildParty(){const c=party[active];$('party').innerHTML='<div class="me
 
 function ui(v){for(let id of ['hud','gamebar','touch','keyboard','supportDock'])$(id).classList.toggle('hidden',!v);if(!v){$('prompt').classList.add('hidden');$('ldEffects').classList.add('hidden');$('ldRadio').classList.add('hidden')}}
 function setHUDbar(id,value){$(id).style.width=clamp(value,0,100)+'%'}
-function updateHUD(){if(!player||!party.length)return;let p=party[active];setHUDbar('hp',p.hp/p.maxhp*100);setHUDbar('en',p.energy);$('formName').textContent=over>0?'TIẾN HÓA':'CƠ BẢN';$('heroStatus').textContent=[Math.ceil(p.hp)+' HP',buffs.length?'FLASH ×'+buffs.length:'',shield>0?'KHIÊN '+Math.ceil(shield)+'s':''].filter(Boolean).join('  •  ');let face=portraitURL72(active,over>0);if($('heroFace').getAttribute('src')!==face)$('heroFace').src=face;
+let lastFormLabel994='TIẾN HÓA';
+function updateHUD(){
+ if(!player||!party.length)return;
+ const form=duyForm994(active),label=form?.upper||'TIẾN HÓA';
+ // Static desktop / legacy touch hints only need changing when switching
+ // captain or outfit. The live cost and timer are still owned by risks64.
+ if(lastFormLabel994!==label){
+  const previous=lastFormLabel994.toLowerCase();
+  lastFormLabel994=label;
+  const heading=$('overload')?.querySelector('.over-label span');
+  const shortcut=Array.from($('keyboard')?.querySelectorAll('b')||[]).find(el=>el.textContent===previous);
+  if(heading)heading.textContent=label;
+  if(shortcut)shortcut.textContent=label.toLowerCase();
+  $('tult').setAttribute('aria-label',form?.name||'Tiến hóa');
+  const pad=$('tult').querySelector('small');if(pad)pad.textContent=label;
+ }
+ let p=party[active];setHUDbar('hp',p.hp/p.maxhp*100);setHUDbar('en',p.energy);$('formName').textContent=over>0?label:'CƠ BẢN';$('heroStatus').textContent=[Math.ceil(p.hp)+' HP',buffs.length?'FLASH ×'+buffs.length:'',shield>0?'KHIÊN '+Math.ceil(shield)+'s':''].filter(Boolean).join('  •  ');let face=portraitURL72(active,over>0);if($('heroFace').getAttribute('src')!==face)$('heroFace').src=face;
  $('zone').textContent=level.name;$('blood').textContent=blood;$('iron').textContent=iron;$('crystals').textContent=found+'/'+level.required;$('samples').textContent=archive.length;$('sampleCount').textContent='TIÊU BẢN '+archive.length+'/'+level.specimens.length;$('goal').textContent=ldContract?ldGoal():'Tới cổng thoát hiểm';ldHUD();
- const ready=charge>=100&&combatHits>=4&&over<=0;$('chargeText').textContent=over>0?Math.ceil(over)+'s':Math.floor(charge)+'%';setHUDbar('charge',over>0?over/EVOTIME*100:charge);$('transform').disabled=!ready;$('transform').classList.toggle('ready',ready);$('transform').textContent=over>0?chars[active].evolution.toUpperCase():'Q · '+(ready?'TIẾN HÓA':combatHits<4?'ĐÁNH '+combatHits+'/4':'TÍCH NĂNG LƯỢNG');$('tult').disabled=!ready;
+ const ready=charge>=100&&combatHits>=4&&over<=0;$('chargeText').textContent=over>0?Math.ceil(over)+'s':Math.floor(charge)+'%';setHUDbar('charge',over>0?over/EVOTIME*100:charge);$('transform').disabled=!ready;$('transform').classList.toggle('ready',ready);$('transform').textContent=over>0?chars[active].evolution.toUpperCase():'Q · '+(ready?label:combatHits<4?'ĐÁNH '+combatHits+'/4':'TÍCH NĂNG LƯỢNG');$('tult').disabled=!ready;
  supports().forEach((i,k)=>{let b=$('support'+k),cd=supportCD[i];if(!b)return;b.classList.toggle('cooling',cd>0);b.querySelector('.supportKey').textContent=cd>0?cd.toFixed(1)+'s':String(k+1);b.querySelector('i').style.width=clamp(cd/supportDelay(i)*100,0,100)+'%'});
  $('bossbar').classList.toggle('hidden',!boss||!boss.awake||boss.dead);if(boss){setHUDbar('bossfill',boss.hp/boss.max*100);$('bossphase').textContent=boss.frozen>0?'KẾT TINH':boss.action==='warn'?(boss.count76?'Ra khỏi vòng · Né giữa các tia':'CẢNH BÁO: MỒM CỐNG LAO TỚI'):boss.hp<boss.max*.45?'GIAI ĐOẠN 2':'Dị thể cống ngầm B3'}
  drawMinimap()}
@@ -104,7 +137,7 @@ function hurt(n){if(player.inv>0||player.dash>0||mode!=='play')return;if(shield>
 
 function jump(){if(mode!=='play')return;if(player.ground||player.jumps<2){player.vy=player.ground?-315:-275;player.jumps=player.ground?1:player.jumps+1;player.ground=false;burst(player.x,player.y,'#c8b6a387',5);sound(280,.09,'triangle')}}
 function dash(){if(mode!=='play'||dashCD>0||party[active].energy<18)return;dashCD=.85*(ldHas('haste')?.72:1);party[active].energy-=18;player.dash=.19;player.inv=Math.max(player.inv,.23);player.vy=0;sound(170,.15,'sawtooth',.035);burst(player.x,player.y-23,'#a9f7b7',12)}
-function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=Math.max(player.inv,1.1);shake=.35;let col=chars[active].color;burst(player.x,player.y-28,'#fff1c4',38);burst(player.x,player.y-26,col,48);sound(100,.65,'sawtooth',.065);toast('TIẾN HÓA • '+chars[active].evolution.toUpperCase());ldSpeak(chars[active].name,chars[active].evolution,active,true)}
+function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=Math.max(player.inv,1.1);shake=.35;let col=chars[active].color;burst(player.x,player.y-28,'#fff1c4',38);burst(player.x,player.y-26,col,48);sound(100,.65,'sawtooth',.065);toast(duyForm994(active)?.title.toUpperCase()||'TIẾN HÓA • '+chars[active].evolution.toUpperCase());ldSpeak(chars[active].name,chars[active].evolution,active,true)}
 function gainCharge(v){if(over<=0)charge=Math.min(100,charge+v)}
 function combatCharge(v){if(over<=0){combatHits++;gainCharge(v)}}
 function attack(){if(mode!=='play'||atkCD>0)return;let c=party[active];if(c.energy<5)return;c.energy=Math.max(0,c.energy-5);atkCD=c.cd/(1+buffs.length*.17+(over>0?.25:0))*(ldHas('haste')?.75:1);player.attack=.24;let mult=(over>0?1.8:1)*(1+buffs.length*.19);

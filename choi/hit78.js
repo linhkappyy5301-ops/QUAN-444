@@ -24,7 +24,7 @@
  ];
  const OUTLINE='#120a10';
  const sea=['#ebffff','#46c9ff','#387bff'],moon=['#fff9e0','#c0afff','#91f9d6'];
- const ink=i=>i===0&&G.Q59FX?.cosmetic?.(i)?sea:i===2&&G.Q59FX?.cosmetic?.(i)?moon:INK[i]||INK[0];
+ const ink=i=>(i===0||i===3)&&G.Q59FX?.cosmetic?.(i)?sea:i===2&&G.Q59FX?.cosmetic?.(i)?moon:INK[i]||INK[0];
 
  // ---------- Pools (preallocated; no per-hit allocation) ----------
  const MAXP=touch?26:52,MAXS=6,MAXF=touch?4:8;

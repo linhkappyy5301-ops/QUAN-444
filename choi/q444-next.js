@@ -120,7 +120,7 @@ function trySkill(index,s){const p=party[active];
  toast(s.name.toUpperCase());refreshDock();return true;
 }
 function updateRush(dt){const r=Q.rush;if(!r)return;const p=player,e=r.target;r.left-=dt;if(!e||e.dead||r.left<=0){Q.rush=null;return}const d=dist(p,e),reach=e===boss?80:41;
- if(d<=reach+.001){if(damage(e,party[active].atk*(over>0?2.6:1.7))===false){Q.rush=null;return}globalThis.Q59FX?.rushHit(e);e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,marine('#df9770'),75,.44);q4Sfx('heavy');Q.rush=null;return}
+ if(d<=reach+.001){const impact=()=>damage(e,party[active].atk*(over>0?2.6:1.7));if((globalThis.QBranch992?QBranch992.rush(r,impact):impact())===false){Q.rush=null;return}globalThis.Q59FX?.rushHit(e);e.stun=Math.max(e.stun||0,e===boss?.6:1.25);p.attack=.35;ring(e.x,e.y,marine('#df9770'),75,.44);q4Sfx('heavy');Q.rush=null;return}
  if(!visible(p,e)){Q.rush=null;return}const dx=(e.x-p.x)/d,dy=(e.y-p.y)/d,step=Math.min(d-reach,720*dt),before={x:p.x,y:p.y};p.dx=dx;p.dy=dy;p.face=IX*dx+IY*dy<0?-1:1;p.inv=Math.max(p.inv,.18);p.attack=.14;moveO(p,dx*step,dy*step,16);if(dist(p,before)<.01)Q.rush=null;else burst(before.x,before.y,marine('#d79070'),3)
 }
 function updateAlly(dt){

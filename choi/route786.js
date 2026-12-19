@@ -7,7 +7,7 @@
  document.body.append(box,signal);
  const advance=q4Advance,step=update,paint=draw,objectives=ldObjective;
  const hero=()=>party[active],eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&Q4.spec&&!q4Final()&&
-   !Q4.spec.practice&&!G.Q59Tap?.active&&!G.Q444StreetHub?.active;
+   !Q4.spec.practice&&!Q4.spec.do99&&!G.Q59Tap?.active&&!G.Q444StreetHub?.active;
  const key='q444-routes-recent-1';
  let recent=[],pair=null,shown=false,elapsedClear=0,discount=0,delta=0,task=null;
  try{const a=JSON.parse(Q98Save.local.getItem(key));if(Array.isArray(a))recent=a.slice(0,4)}catch{}

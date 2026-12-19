@@ -1,30 +1,30 @@
 // QUẬN 444 · 7.8.4 "DÃY PHÒNG CỦA ĐỘI". Trụ sở thành một dãy phòng: bộ ba giữ phòng vẽ tay
 // (assets/xuan-ve.webp), Thiện Tori / Lâm Di Khang / Dacol có phòng dựng bằng CSS với sprite sẵn có.
-// Mỗi người có thanh LUYỆN CHIÊU (tinh thể → % sát thương của chính người đó khi dẫn đội).
-// Không thêm ảnh mới. Không đổi save chính: cấp luyện nằm ở localStorage 'qt444-phong-v1'
-// (taikhoan77.js tự đổi mọi khóa qt444-* theo tài khoản, kể cả khóa này).
-//
-// ┌──────────────── ĐỀ XUẤT · chờ Duy duyệt (PROPOSALS) ────────────────┐
-// │ MAX   = 5 cấp luyện chiêu cho mỗi người                             │
-// │ STEP  = +5% sát thương mỗi cấp (tối đa +25%)                         │
-// │         Áp lên mọi đòn "own" của người đang dẫn đội (đánh thường +   │
-// │         chiêu), vì chiêu đặc trưng nằm rải ở nhiều module, không tách │
-// │         sạch được. Triệu hồi / hỗ trợ (own=false) không được cộng.   │
-// │ COST  = 4 / 6 / 8 / 11 / 15 tinh thể cho cấp 1→5 (tổng 44 / người)  │
-// └─────────────────────────────────────────────────────────────────────┘
+// Mùa 98 · Cấp đã trả tiền giữ nguyên +5% sát thương. "picks" lưu hướng
+// đã chọn cho từng tầng của từng nhân vật, dùng chung hồ sơ qt444-phong-v1.
 (()=>{
 'use strict';
-const G=globalThis,KEY='qt444-phong-v1',MAX=5,STEP=.05,COST=[4,6,8,11,15];
+const G=globalThis,KEY='qt444-phong-v1',MAX=5,STEP=.05,COST=Object.freeze([4,6,8,11,15]),REP=Object.freeze([0,2,4,7,10]);
 const by=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=6;
 function read(){
- const d={v:1,lv:Array(N).fill(0)};
- try{const r=JSON.parse(Q98Save.local.getItem(KEY)||'null');
-  if(r&&Array.isArray(r.lv))r.lv.slice(0,N).forEach((x,i)=>{d.lv[i]=Number.isInteger(x)?Math.max(0,Math.min(MAX,x)):0})}catch(e){}
- return d}
+ const d={v:1,lv:Array(N).fill(0),picks:Array.from({length:N},()=>Array(MAX).fill(-1))};
+ try{
+  const r=JSON.parse(Q98Save.local.getItem(KEY)||'null');
+  if(Array.isArray(r?.lv))r.lv.slice(0,N).forEach((x,i)=>{
+   d.lv[i]=Number.isInteger(x)?Math.max(0,Math.min(MAX,x)):0;
+   for(let t=0;t<d.lv[i];t++){
+    const picked=r.picks?.[i]?.[t];
+    if(picked===0||picked===1)d.picks[i][t]=picked;
+   }
+  });
+ }catch{}
+ return d;
+}
 let S=read();
-function save(){try{Q98Save.local.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const choice=(i,t)=>S.picks[i]?.[t]??-1;
+const reputation=()=>G.Q72Life?.read()?.rep||0;
 const level=i=>S.lv[i]||0;
 const bonus=i=>1+STEP*level(i);
 const has=i=>!G.Q75||G.Q75.unlocked(i);
@@ -52,6 +52,7 @@ const TRAIN=[
  ['Luyện thì được, nhưng chừa vài viên tinh thể cho Xưởng Sắt nha.','Em ghi lại từng cấp. Lỡ mai đánh hụt thì biết sai ở đâu.']
 ];
 function art(i){
+ if(i===3&&G.Q995Jet?.worn())return G.Q995Jet.standee()||'assets/duo72/thien.idle.webp';
  if(i===5)return 'assets/'+(G.Q444Skins?.dacolFile?.('idle')||'ghost/idle.webp');
  return 'assets/'+['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp'][i];
 }
@@ -73,8 +74,8 @@ function cell(i){
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+
   '<b>'+label+' <i></i></b><span class="effect982">'+gain+'</span><span class="price982"></span></button>';
- return '<div id="train78" role="group" aria-label="Nâng cấp và luyện chiêu">'+
-  action('hqUpgrade','NÂNG CẤP','+7 HP · +2 ATK')+action('train78btn','LUYỆN CHIÊU','+5% sát thương')+'</div>';
+ return '<div id="train78" role="group" aria-label="Quản lý nhân vật"><button type="button" id="captain997" class="captain997">Đổi đội trưởng</button>'+
+  action('hqUpgrade','NÂNG CẤP','+7 HP · +2 ATK')+action('train78btn','LUYỆN CHIÊU','Cây kỹ năng')+'</div>';
 }
 function wallet(){
  const w=document.querySelector('#dialog .ldWallet');
@@ -103,7 +104,15 @@ function paintTrain(){
   btn.classList.toggle('max78',max);
  }
  paint('hqUpgrade',price.level,price.coins,price.crystals,'Nâng cấp',n=>'+'+n*7+' HP · +'+n*2+' ATK');
- paint('train78btn',level(i),0,COST[level(i)]||0,'Luyện chiêu',n=>'+'+Math.round(n*STEP*100)+'% sát thương');
+ const tree=by('train78btn'),lv=level(i);
+ tree.disabled=!open;
+ tree.setAttribute('aria-haspopup','dialog');
+ tree.querySelector('b i').textContent=lv+'/'+MAX;
+ tree.querySelector('.effect982').textContent=open?'Cây kỹ năng':'Chưa vào đội';
+ tree.querySelector('.price982').textContent=!open?'':lv===MAX?'Đổi nhánh':S.picks[i].slice(0,lv).includes(-1)?'Chọn nhánh':COST[lv]+' tinh thể';
+ tree.title=NAMES[i]+' · Cây kỹ năng · '+lv+'/'+MAX;
+ tree.setAttribute('aria-label','Luyện chiêu · '+tree.title);
+ tree.style.setProperty('--lv982',lv*100/MAX+'%');
 }
 function upgrade(){
  if(!ldForge(sel))return;
@@ -137,12 +146,36 @@ function pick(i,again){
  const st=document.querySelector('#room57 .stage57'),wing=by('talk57-'+i)?.closest('.wing78');
  if(st&&wing&&st.scrollWidth>st.clientWidth+4){const x=wing.getBoundingClientRect().left-st.getBoundingClientRect().left+st.scrollLeft;if(Math.abs(x-st.scrollLeft)>4)st.scrollTo({left:x,behavior:'smooth'})}
 }
-function train(){
- const i=sel,lv=level(i),cost=COST[lv];
- if(!has(i)||lv>=MAX||crystals()<cost)return false;
- LD.crystals=crystals()-cost;ldSave();S.lv[i]=lv+1;save();
- const line=i<3?TRAIN[i][lv%2]:LINES[i][(lv+1)%LINES[i].length];
- speak(i,line);
+function train(){return G.QTree992?.open(sel)??false}
+function learn(i,t,side){
+ if(mode!=='hq'||i!==sel||!Number.isInteger(i)||i<0||i>=N||!has(i)||
+    !Number.isInteger(t)||t<0||t>=MAX||(side!==0&&side!==1)||!G.QBranch992?.trees[i]?.[t]?.[side])return false;
+ const lv=level(i),cost=t===lv?COST[t]:0;
+ if(t>lv||choice(i,t)===side||(cost&&(reputation()<REP[t]||crystals()<cost)))return false;
+ // Rebuild the save from the current account. Fail closed if another tab has
+ // already spent these crystals or changed any of the six trees.
+ const store=Q98Save.local,old=LD.crystals;
+ let previous;
+ try{
+  previous=store.getItem(KEY);
+  const disk=read();
+  if(JSON.stringify(disk)!==JSON.stringify(S))return false;
+  const wallet=JSON.parse(store.getItem('qt444-living-v1')||'null');
+  if(cost&&wallet&&wallet.crystals!==old)return false;
+  disk.picks[i][t]=side;
+  if(cost)disk.lv[i]++;
+  store.setItem(KEY,JSON.stringify(disk));
+  if(cost){
+   LD.crystals=old-cost;
+   if(!ldSave()){
+    LD.crystals=old;
+    if(previous===null)store.removeItem(KEY);else store.setItem(KEY,previous);
+    return false;
+   }
+  }
+  S=disk;
+ }catch{LD.crystals=old;return false}
+ speak(i,i<3?TRAIN[i][t%2]:LINES[i][(t+1)%LINES[i].length]);
  celebrate(i);
  return true;
 }
@@ -190,7 +223,7 @@ function decorate(){
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
- by('hqUpgrade').onclick=upgrade;
+ by('hqUpgrade').onclick=upgrade;by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
  dock(opts);
  const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.slice(-1)):0;
  pick(G.Q75?.main??sel,false);
@@ -199,7 +232,7 @@ const panel=by('dialog');
 if(panel&&typeof MutationObserver!=='undefined')new MutationObserver(decorate).observe(panel,{childList:true});
 decorate();
 
-G.Q78Phong=Object.freeze({KEY,MAX,STEP,COST,level,bonus,
- get state(){return {v:S.v,lv:S.lv.slice()}},reload(){S=read();paintTrain()},
+G.Q78Phong=Object.freeze({KEY,MAX,STEP,COST,REP,level,bonus,choice,learn,reputation,
+ get state(){return {v:S.v,lv:S.lv.slice(),picks:S.picks.map(p=>p.slice())}},reload(){S=read();paintTrain()},
  select:i=>{if(Number.isInteger(i)&&i>=0&&i<N)pick(i,false)},train,get selected(){return sel}});
 })();

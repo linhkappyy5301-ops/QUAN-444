@@ -14,7 +14,7 @@ async function test(b,width,height){
  const press=s=>touch?p.locator(s).tap():p.locator(s).click();
  try{
   await p.goto(url.href,{timeout:90000});await p.evaluate(()=>document.fonts.ready);
-  await press('#start');await press('.dock92 [data-life=hq]');await p.waitForSelector('#hqSkin');
+  await press('#start');await press('[data-tour=skip]');await press('.dock92 [data-life=hq]');await p.waitForSelector('#hqSkin');
   const hq=await p.evaluate(ids=>({
    title:document.querySelector('#dialog h2').textContent,
    rooms:[0,1,2,3,4,5].map(i=>!!document.getElementById('talk57-'+i)),
@@ -52,11 +52,15 @@ async function test(b,width,height){
   assert.deepEqual(await p.evaluate(()=>[mode,LD.coins,LD.crystals,LD.upgrades[0]]),['hq',82,20,1]);
   assert(await p.locator('#hqUpgrade').isDisabled());
   await press('#train78btn');
+  await press('#tree992 [data-tier="0"][data-side="1"]');
+  assert.equal(await p.evaluate(()=>LD.crystals),20);
+  await press('#treeLearn992');
+  await press('#treeExit992');
   assert.deepEqual(await p.evaluate(()=>[LD.crystals,Q78Phong.level(0),JSON.parse(Q98Save.local.getItem('qt444-phong-v1')).lv[0],
    JSON.parse(Q98Save.local.getItem('qt444-living-v1')).crystals]),[16,1,1,16]);
   // Combat: the same hit deals exactly +5% per level for the training hero only.
   const dmg=await p.evaluate(()=>{
-   menu();chosen=0;globalThis.Q69Film=null;
+   menu();QHard991.set(false);chosen=0;globalThis.Q69Film=null;
    const c={...ldMake('F'),risk68:0,boss:false,zone:0,evt:'none',mod:'thuong'};
    ldBrief(c);Q75.launchReady(c);if(mode==='perk')$('a5pick0')?.click();
    // Pin random crits/procs so only the training multiplier differs between hits.
@@ -76,13 +80,22 @@ async function test(b,width,height){
   // Persistence through reload and per-account isolation (taikhoan77 swaps qt444-* keys).
   await p.reload({timeout:90000});
   assert.deepEqual(await p.evaluate(()=>[Q78Phong.level(0),LD.upgrades[0]]),[1,1]);
-  await p.evaluate(()=>{LD.coins=600;LD.crystals=80;ldUpgrade()});
+  await p.evaluate(()=>{const s=Q72Life.read();s.rep=10;s.cash=0;
+   Q98Save.local.setItem('qt444-life-v1',JSON.stringify(s));
+   Q72Life.open(true);document.querySelector('#life72 [data-life=hq]').click();
+   LD.coins=600;LD.crystals=80;ldSave()});
   await p.waitForSelector('#train78 #hqUpgrade');
   const max=await p.evaluate(()=>{
-   for(let n=0;n<7;n++){$('hqUpgrade').click();$('train78btn').click()}
+   for(let n=0;n<7;n++)$('hqUpgrade').click();
+   $('train78btn').click();
+   for(let n=1;n<5;n++){
+    document.querySelector('#tree992 [data-tier="'+n+'"][data-side="1"]').click();
+    $('treeLearn992').click();
+   }
+   $('treeExit992').click();
    return [Q78Phong.level(0),LD.upgrades[0],LD.coins,LD.crystals,$('hqUpgrade').disabled,$('train78btn').disabled]
   });
-  assert.deepEqual(max,[5,5,50,22,true,true]);
+  assert.deepEqual(max,[5,5,50,22,true,false]);
   assert.deepEqual(await p.evaluate(()=>{
    Q77Acc.login('phong78@test.vn','Phong Test');const other=Q98Save.local.getItem('qt444-phong-v1');
    Q77Acc.login('khach','Khách');return [other,JSON.parse(Q98Save.local.getItem('qt444-phong-v1')).lv[0]]

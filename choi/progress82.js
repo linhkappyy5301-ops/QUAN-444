@@ -2,12 +2,13 @@
 // quest receipts and the wallet travel together in the active save.
 (()=>{
  'use strict';
- const G=globalThis,acc=G.Q77Acc,PRICE=180;
+ const G=globalThis,acc=G.Q77Acc,PRICE=ldUpgradeCoins(180,0);
  const weekly=[
   {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:110},
-  {k:'skill',n:12,t:'Dùng chiêu 12 lần',hint:'Ra chiêu tốn năng lượng trong kèo.',xu:70},
+  {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:70},
   {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:90}
  ];
+ const weekChest={xu:120};
  const targets82={
   hoa:{name:'Hoa Huyết',rank:'S',art:'hoa',n:2,how:'Đánh dấu rồi hạ 2 con khi dấu còn sáng.',where:'Hẻm, chợ hoặc cống từ hạng E.'},
   mom:{name:'Mồm Cống',rank:'S',art:'boss',n:2,how:'Hạ trùm Mồm Cống 2 lần.',where:'Hợp đồng săn trùm hạng S.'},
@@ -50,13 +51,12 @@
  const marks=s.tailor85={ultimate98:true,legend982:true,sea:number(prior?.sea,5)};
  const tiers=[
   ['Thường','#b8e0ae'],['Hiếm','#78d7ff'],['Sử thi','#d4a6ff'],
-  ['Huyền thoại','#ffad54'],['Ultimate','#c4ff50']
+  ['Huyền thoại','#ffad54'],['Ultimate','#c4ff50'],['S+','#ffdb80']
  ];
  function port(){
-  // A completed set is already in s.weeks. Never count this week's three
-  // tasks twice, or combine partial sets across the Monday reset.
-  const done=weekly.filter((w,i)=>s.counts[i]===w.n).length;
-  return Math.min(15,3*s.weeks+(done===3?0:done))+marks.sea;
+  // The weekly page shows partial sets. The wardrobe shows only banked
+  // milestones, so its progress never drops when Monday clears the board.
+  return 3*Math.min(5,s.weeks)+marks.sea;
  }
  function moon(){
   const {total,plus,kinds}=samples();
@@ -67,6 +67,40 @@
   guard:'anh-hung',fury:'bao-luc-va-nghe-thuat',ice:'linh-hoang',
   knife:'thien-dieu-xuan-ve',lantern:'tiet-thanh-minh',bind:'bach-kim'
  };
+ // Six distinct wins. The lamp chain counts direct strikes, not J.combo
+ // (which counts kills and would make a 20-chain impossible in most rooms).
+ const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
+ const lamps=[
+  ['Tia lửa','Nối 12 đòn trúng đích',a=>a.best>=12],
+  ['Gương sáng','Phản đòn thành công 2 lần',a=>a.counters>=2],
+  ['Bừng lên','Dùng U hoặc I tốn EN 3 lần',a=>a.casts>=3],
+  ['Rực cháy','Nối 20 đòn trúng đích',a=>a.best>=20],
+  ['Bất khuất','Không trúng đòn',a=>!a.hit],
+  ['Bình minh','Không trúng đòn, nối 15 đòn và phản đòn 2 lần',a=>!a.hit&&a.best>=15&&a.counters>=2]
+ ];
+ const lamps993=Object.freeze(lamps.map(a=>a[1]));
+ // A separate S+ path. Accumulate only actions in Duy's transformed body,
+ // across every Q in this hunt. Check remaining HP at the actual exit.
+ const curses=[
+  ['Đói khát','Đánh trúng 16 đòn',a=>a.hits>=16],
+  ['Hiến tế','Dùng U hoặc I tốn EN 4 lần',a=>a.casts>=4],
+  ['Báo oán','Đánh trúng 18 đòn và phản đòn 2 lần',a=>a.hits>=18&&a.counters>=2],
+  ['Tận diệt','Đánh trúng 30 đòn, dùng U/I 4 lần và thắng với ≤50% HP',
+   a=>a.hits>=30&&a.casts>=4&&a.hpPct>0&&a.hpPct<=50]
+ ];
+ const curses994=Object.freeze(curses.map(a=>a[1]));
+ // Én Siêu Thanh. A hunt banks one sortie, independently of Thiên Điểu.
+ const jet='en-sieu-thanh';
+ const sorties=[
+  {name:'Dao khuất',knives:4,counters:0,hits:0},
+  {name:'Lách sóng',knives:0,counters:4,hits:0},
+  {name:'Phá âm',knives:0,counters:2,hits:24},
+  {name:'Tàng hình',knives:4,counters:3,hits:30,clean:true}
+ ];
+ const sorties995=Object.freeze(sorties.map(a=>[
+  a.clean&&'không bị trúng đòn',a.knives&&'phi dao trúng từ Ẩn mình '+a.knives+' lần',
+  a.counters&&'phản đòn '+a.counters+' lần',a.hits&&'đánh trúng '+a.hits+' đòn ở dạng chim'
+ ].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())));
  const catalog=[
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào đá hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
@@ -82,10 +116,13 @@
   [legends.ice,2,3,3,'kèo S','Linh dẫn đội, hạ 3 quái đang đóng băng.'],
   [legends.bind,5,3,3,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
   [legends.knife,3,3,3,'kèo S','Thiện dẫn đội, 2 lần phi dao trúng từ Ẩn mình.'],
+  [jet,3,3,sorties.length,'phi vụ','Én Siêu Thanh · Cánh phản lực plasma'],
   [legends.lantern,4,3,3,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
-  ['ben-cang',0,4,20,'mốc','Đủ 3 việc mỗi tuần. Duy dẫn đội.',port],
+  ['ben-cang',0,4,20,'mốc','Đủ 3 việc/tuần. Duy dẫn kèo S.',port],
   ['trang-non',2,4,10,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
-  ['xuan-ve',0,4,5,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.']
+  ['xuan-ve',0,4,5,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.'],
+  [fate,0,5,lamps.length,'đèn','Ánh đèn hy vọng · Hóa thân sáu tay'],
+  [doom,0,5,curses.length,'lời nguyền','Đọa quỷ · Giáp gai và đuôi lưỡi hái']
  ];
  const bySkin=new Map(catalog.map(row=>[row[0],row]));
  // Only full, issued 9.8.0/1 receipts carry over. Old D/C wins cannot
@@ -95,7 +132,8 @@
  for(const [id,who,tier,need,,,read] of catalog){
   if(read)continue;
   const count=prior?.[id];
-  if(tier!==3)marks[id]=number(count,need);
+  if(id===fate||id===doom)marks[id]=count<=need?number(count,need):0;
+  else if(tier!==3)marks[id]=number(count,need);
   else if(!hero(who)||!Number.isSafeInteger(count)||count<=0)marks[id]=0;
   else if(prior.legend982===true)marks[id]=count<=need?count:0;
   else marks[id]=prior.ultimate98===true&&count===oldCaps[id]?need:0;
@@ -107,11 +145,25 @@
  }
  function outfit(id){
   const row=bySkin.get(id);if(!row)return null;
-  const [,who,tier,need,unit,text]=row,[rarity,tone]=tiers[tier];
+  const [,who,tier,need,unit,text]=row,[rarity,tint]=tiers[tier];
   const have=progress(row),owned=have>=need;
   const names=G.Q444Skins?.[wardrobeKeys[who]];
-  const goal=owned&&(who===3||who===4||tier===4)?names?.[id]?.[1]||text:text;
+  const tone=tier===5||id===jet?names?.[id]?.[2]||tint:tint;
+  let goal=owned&&(who===3||who===4||tier===4)?names?.[id]?.[1]||text:text;
   let steps=!owned&&tier===3?'Thắng '+have+'/'+need+' kèo S':'';
+  if(id===fate&&!owned){
+   steps=have+'/'+need+' đèn · '+lamps[have][0];
+   goal='Duy dẫn kèo S · Thử thách Huyền Thoại, hóa quái. '+lamps993[have]+'.';
+  }
+  if(id===doom&&!owned){
+   steps=have+'/'+need+' lời nguyền · '+curses[have][0];
+   const task=curses994[have];
+   goal='Duy dẫn kèo S · Thử thách Huyền Thoại. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
+  }
+  if(id===jet&&!owned){
+   steps=have+'/'+need+' phi vụ · '+sorties[have].name;
+   goal='Thiện dẫn kèo S · Thử thách Huyền Thoại. '+(have===3?'Né hết, 4 dao ẩn, 3 phản đòn, 30 đòn dạng chim':sorties995[have])+'.';
+  }
   if(!owned&&id==='ben-cang')steps=Math.min(s.weeks,5)+'/5 tuần · Thắng '+marks.sea+'/5 kèo S';
   if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/5 kèo S';
   if(!owned&&id==='trang-non'){
@@ -126,10 +178,93 @@
  // until the canonical contract win, even if a daily reward triggers a save.
  let feat;
  Q4.onEnter.push((room,i)=>{
-  if(i===0)feat={contract:ldContract,knife:0,ice:0,lantern:0,bind:0};
+  if(i===0){
+   feat={contract:ldContract,knife:0,ice:0,lantern:0,bind:0};
+   if(ldContract?.rank==='S'&&G.QHard991?.multiplier===80&&
+      !room?.practice&&eligible()&&!ldRewarded){
+    const lead=G.Q75.trial?.lead;
+    if(lead===0&&marks[fate]<lamps.length)feat.lamp={index:marks[fate],chain:0,best:0,counters:0,casts:0,at:-Infinity,hits:0};
+    if(lead===0&&marks[doom]<curses.length)feat.curse={index:marks[doom],hits:0,casts:0,counters:0,at:-Infinity};
+    if(lead===3&&marks[jet]<sorties.length)feat.flight={index:marks[jet],hits:0,counters:0,at:-Infinity};
+   }
+  }
  });
+ function lampForRun(){
+  return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
+    feat?.lamp?.index===marks[fate]?feat.lamp:null;
+ }
+ function curseForRun(){
+  return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
+    feat?.curse?.index===marks[doom]?feat.curse:null;
+ }
+ function flightForRun(){
+  return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
+    feat?.flight?.index===marks[jet]?feat.flight:null;
+ }
+ function chain(a){
+  return G.Q4J.state.hits===a.hits&&elapsed-a.at<2.8?a.chain:0;
+ }
+ // hiem991 emits once for a damaging player hit. An area attack can hit
+ // several targets at once but contributes only one beat to this combo.
+ function strike993(counter){
+  // The blow that kills Cá Nuốt Chuông opens the clue before hitBoss
+  // returns. Count it even though the game has already paused for dialogue.
+  if(ldRewarded||!eligible())return;
+  if(active===3){
+   const a=flightForRun();
+   if(!a)return;
+   if(counter)a.counters++;
+   if(over>0&&elapsed-a.at>=.08){a.at=elapsed;a.hits++}
+   return;
+  }
+  if(active!==0||(!feat?.lamp&&!feat?.curse))return;
+  const c=over>0&&curseForRun();
+  if(c){
+   if(counter)c.counters++;
+   if(elapsed-c.at>=.08){c.at=elapsed;c.hits++}
+  }
+  const a=lampForRun();if(!a)return;
+  if(counter)a.counters++;
+  if(elapsed-a.at<.08)return;
+  a.chain=chain(a)+1;a.best=Math.max(a.best,a.chain);
+  a.at=elapsed;a.hits=G.Q4J.state.hits;
+ }
+ function lampProgress(run){
+  const a=lampForRun();
+  if(!a||run?.lead!==0||ldContract.rank!=='S')return null;
+  const {index,best,counters,casts}=a,{hit,evolved}=run;
+  const progress={index,chain:chain(a),best,counters,casts,hit,evolved};
+  progress.met=evolved&&lamps[index][2](progress);
+  return progress;
+ }
+ function curseProgress(run){
+  const a=curseForRun();
+  if(!a||run?.lead!==0||ldContract.rank!=='S')return null;
+  const {index,hits,casts,counters}=a,duy=party[0];
+  const hpPct=duy?.maxhp>0?Math.ceil(100*duy.hp/duy.maxhp):0;
+  const progress={index,hits,casts,counters,hpPct,evolved:run.evolved,inForm:active===0&&over>0};
+  progress.met=run.evolved&&curses[index][2](progress);
+  return progress;
+ }
+ function flightProgress(run){
+  const a=flightForRun();
+  if(!a||run?.lead!==3||ldContract.rank!=='S')return null;
+  const {index,hits,counters}=a,{hit,evolved}=run,knives=feat.knife;
+  const progress={index,hits,counters,knives,hit,evolved,inForm:active===3&&over>0};
+  const goal=sorties[index],missed=goal.clean&&hit;
+  progress.met=!missed&&knives>=goal.knives&&counters>=goal.counters&&
+   (!goal.hits||evolved&&hits>=goal.hits);
+  const tally=(prefix,n,need)=>need?prefix+' '+Math.min(n,need)+'/'+need:'';
+  progress.label=missed?'Đã trúng đòn':progress.met?'Thắng để ghi mốc':[
+   tally('Dao',knives,goal.knives),tally('Phản',counters,goal.counters),
+   tally('Chim',hits,goal.hits)
+  ].filter(Boolean).join(' · ');
+  return progress;
+ }
  function technique(name){
-  if(!fighting()||ldContract.rank!=='S'||feat?.contract!==ldContract)return;
+  // A final empowered knife can open B3's evidence before collide returns.
+  if(!(fighting()||name==='knife'&&mode==='clue99'&&!ldRewarded&&eligible())||
+     ldContract.rank!=='S'||feat?.contract!==ldContract)return;
   const challenge=bySkin.get(legends[name]);
   if(challenge?.[1]===active&&G.Q75.trial?.lead===active)feat[name]++;
  }
@@ -153,10 +288,13 @@
      if(run.evolved)add('xuan-ve');
      if(!run.hit)add(legends.guard);
      if(run.evolved&&G.Q4J.state.maxCombo>=5)add(legends.fury);
+     if(lampProgress(run)?.met)add(fate);
+     if(curseProgress(run)?.met)add(doom);
     }
     if(feat?.contract===ldContract){
      if(lead===2&&feat.ice>=3)add(legends.ice);
      if(lead===3&&feat.knife>=2)add(legends.knife);
+     if(lead===3&&flightProgress(run)?.met)add(jet);
      if(lead===4&&feat.lantern)add(legends.lantern);
      if(lead===5&&run.evolved&&feat.bind)add(legends.bind);
     }
@@ -179,22 +317,26 @@
  const eligible=()=>ldAccepted&&ldContract&&Q4.spec&&!Q4.spec.practice&&!G.Q59Tap?.active&&
   !G.Q80Training?.active&&!G.Q76Beat?.training&&!G.Q444StreetHub?.active;
  const fighting=()=>mode==='play'&&!ldRewarded&&eligible();
- const newDay=()=>{
-  const d=acc.daily;
-  if(!d)return false;
-  if(s.daily?.day!==d.day){
-   // Count pre-update completed orders once without paying for them twice.
-   if(!s.daily)s.done+=d.orders.filter(o=>o.done).length;
-   s.daily={day:d.day,orders:d.orders,chest:d.chest};
-   return true;
-  }
-  s.daily.orders=d.orders;
-  return false;
- };
+ let init=true;
  function refresh(){
-  const key=monday(),different=s.week!==key,day=newDay();
+  const d=acc.daily,key=monday(),different=s.week!==key;
   if(different){s.week=key;s.counts=weekly.map(()=>0)}
-  if(different||day)G.Q82UI?.changed();
+  if(!d)return;
+  const day=s.daily?.day!==d.day;
+  let changed=different||day||s.daily?.chest!==d.chest;
+  if(init){
+   // Recover missing skill credits on older saves. Completed sets are
+   // already in weeks. Never replay their wallet rewards on load.
+   const partial=weekly.filter((w,i)=>old.counts?.[i]===w.n).length;
+   const receipts=day&&Array.isArray(s.daily?.orders)?s.daily.orders:d.orders;
+   const earned=3*s.weeks+(partial===weekly.length?0:partial)+receipts.slice(0,3).filter(o=>o?.done===true).length;
+   const total=Math.max(s.done,used(),number(earned));
+   if(total!==s.done||old.week!==key)changed=true;
+   s.done=total;init=false;
+  }
+  if(day)s.daily={day:d.day};
+  s.daily.orders=d.orders;s.daily.chest=d.chest;
+  if(changed){save();G.Q82UI?.changed()}
  }
  const rows=()=>acc.daily?.orders.map(o=>({...acc.ORDERS.find(d=>d.id===o.id),have:o.have,done:o.done}))||[];
  const weekRows=()=>weekly.map((w,i)=>({...w,have:s.counts[i],done:s.counts[i]===w.n}));
@@ -208,33 +350,33 @@
   G.Q82UI?.changed();
   if(mode==='play')toast(label);
  }
- function award(r){
-  LD.coins+=r.xu||0;LD.xp+=r.xp||0;LD.crystals+=r.cr||0;
- }
- function advance(key,n=1,hunt=null){
+ function advance(key,n=1,hunt=null,marked=false){
   acc.tick();refresh();
-  const d=acc.daily,labels=[];
+  const d=acc.daily,labels=[],rewards={xu:0,xp:0,cr:0};
+  function award(r){
+   rewards.xu+=r.xu||0;rewards.xp+=r.xp||0;rewards.cr+=r.cr||0;
+  }
   const priorUnlocks=catalog.map(row=>progress(row)>=row[3]);
   let changed=countOutfits(key,n);
+  if(marked)changed=countOutfits('mark',1)||changed;
   for(const o of d?.orders||[]){
    const def=acc.ORDERS.find(a=>a.id===o.id);
    if(o.done||def.k!==key)continue;
    changed=true;o.have=Math.min(def.n,o.have+n);
    if(o.have===def.n){
-    o.done=true;s.done++;award(acc.ORDER_PAY);labels.push('Nhiệm vụ ngày · +50 xu · +20 XP');
+    o.done=true;s.done++;award(acc.ORDER_PAY);labels.push('Việc ngày');
     if(!d.chest&&d.orders.every(a=>a.done)){
-     s.daily.chest=d.chest=true;award(acc.CHEST);labels[labels.length-1]='Đủ 3 việc · +170 xu · +20 XP · +1 tinh thể';
+     s.daily.chest=d.chest=true;award(acc.CHEST);labels[labels.length-1]='Đủ việc ngày';
     }
    }
   }
   weekly.forEach((w,i)=>{
-   if(w.k!==key||s.counts[i]>=w.n)return;
+   if((w.k!==key&&!(marked&&w.k==='mark'))||s.counts[i]>=w.n)return;
    changed=true;s.counts[i]=Math.min(w.n,s.counts[i]+n);
    if(s.counts[i]===w.n){
-    s.done++;award(w);labels.push('Nhiệm vụ tuần · +'+w.xu+' xu');
+    s.done++;award(w);labels.push('Việc tuần');
     if(weekRows().every(x=>x.done)){
-     s.weeks++;award({xu:120});
-     labels.push('Xong tuần · Thưởng thêm 120 xu');
+     s.weeks++;award(weekChest);labels[labels.length-1]='Đủ việc tuần';
     }
    }
   });
@@ -244,10 +386,16 @@
    labels.push(count%h.n?h.name+' · '+(count%h.n)+'/'+h.n:'Tiêu bản '+h.rank+' · '+h.name);
   }
   if(!changed)return;
+  // One marked defeat can finish both boards. Commit both receipts,
+  // the combined payout and any unlocks in a single save.
+  LD.coins+=rewards.xu;LD.xp+=rewards.xp;LD.crystals+=rewards.cr;
   if(!save())return notify('Máy hết chỗ lưu · Tiến trình chỉ giữ trong phiên này');
+  if(rewards.xu)labels.push('+'+rewards.xu+' xu');
+  if(rewards.xp)labels.push('+'+rewards.xp+' XP');
+  if(rewards.cr)labels.push('+'+rewards.cr+' tinh thể');
   const gifts=catalog.flatMap(([id],i)=>!priorUnlocks[i]&&skin(id)?[outfit(id).name]:[]);
   if(gifts.length)labels.push('Mở trang phục · '+gifts.join(' · '));
-  if(labels.length)notify(labels.at(-1));
+  if(labels.length)notify(labels.join(' · '));
  }
  // Hooked at the actual damage/settlement sites. Despawns, scene changes,
  // damage against corpses and add cleanup after a boss never count as hunts.
@@ -266,8 +414,7 @@
     if(id)bossClaims.add(ldContract);
    }
   }else if(e.qKind==='hoa'&&enemies.includes(e)&&!e.hem62&&!e.sg&&!e.infected64&&e.dem==null&&e.marked>0)id='hoa';
-  advance('kill',1,id);
-  if(e.marked>0)advance('mark');
+  advance('kill',1,id,e.marked>0);
  }
  function event(k,n){
   if(k==='date'){
@@ -276,7 +423,13 @@
    if(eligible()&&ldRewarded&&G.Q75.trial&&q4Final()&&ldReady()&&!credited.has(ldContract)){
     credited.add(ldContract);advance('win');
    }
-  }else if(fighting()&&['scan','gem','skill'].includes(k))advance(k,k==='scan'&&Number.isInteger(n)&&n>0?n:1);
+  }else if(fighting()&&['scan','gem','skill'].includes(k)){
+   if(k==='skill'&&active===0&&(n===0||n===1)){
+    const a=lampForRun();if(a)a.casts++;
+    const c=over>0&&curseForRun();if(c)c.casts++;
+   }
+   advance(k,k==='scan'&&Number.isInteger(n)&&n>0?n:1);
+  }
  }
  const resting=()=>['menu','hq','select','board','end'].includes(mode)&&!G.Q59Tap?.active;
  const buyable=i=>hero(i)&&!hasSecond(i)&&s.done>used()&&LD.coins>=PRICE;
@@ -296,7 +449,10 @@
   return true;
  }
  G.Q82=Object.freeze({hasSecond,equipped,event,defeat,technique,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
-  price:PRICE,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
+  lamps993,strike993,get lampRun993(){return fighting()?lampProgress(G.Q75.trial):null},
+  curses994,get curseRun994(){return fighting()?curseProgress(G.Q75.trial):null},
+  sorties995,get flightRun995(){return fighting()?flightProgress(G.Q75.trial):null},
+  price:PRICE,weekChest,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
   get state(){return s},get used(){return used()},get storageError(){return storageError}});
  // A weekly reset also works with a menu left open over Sunday midnight.
  G.addEventListener('focus',()=>{acc.tick();refresh()});

@@ -106,7 +106,7 @@
     const key=attack?'attack':jump||run&&evo&&!dash&&heel>.64&&heel<.95?'jump':run?'run':'idle';
     const cell=skins.frame(evo,key,phase,step,k);
     if(move==='idle')c.rotate(.009*Math.sin(t*3));
-    return skins.ink(c,skin,evo,cell,0,0,h,1,alpha);
+    return skins.ink(c,skin,evo,cell,0,0,h,1,alpha,t);
    }
    if(!evo&&attack&&punch(c,k,step,h))return true;
    const key=(evo?'duy-':'human-')+(run?'run':attack?'attack':jump?'jump':'idle');
@@ -134,7 +134,7 @@
   const time=G.Q4J?.state?.clock??a.t;
   const move=dash?'dash':attack||cast||called?'attack':g.air?'jump':fx?.kind==='evolve'?'evolve':g.run?'run':'idle';
   const kind=cast?fx.kind:called?'support':move;
-  const height=evo?(i===2?82:84):[75,70,72][i];
+  const height=i===0&&G.Q444Skins?.duyHeight?G.Q444Skins.duyHeight(evo):evo?(i===2?82:84):[75,70,72][i];
   const skin=(i===2?G.Q444Skins?.currentLinh:i===1?G.Q444Skins?.currentDung:G.Q444Skins?.current)||'original';
   const frame=tick(time),crystal=G.Q444Next?.state?.crystal||0;
   let cell=frames.get(o);

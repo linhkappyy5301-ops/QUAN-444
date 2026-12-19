@@ -26,6 +26,7 @@
  const ease=k=>k*k*(3-2*k);
  const lerp=(a,b,k)=>a+(b-a)*k;
  function record(actor){
+  if(actor.intro99)return actor.intro99;
   const song=G.Q4B?.SONGS?.[actor.song],chapter=actor.dem,story=ldContract?.a5==='fin';
   const map=G.Q4DEM_MAPS?.[chapter];
   return {

@@ -1,0 +1,106 @@
+/* Two opposing S+ silhouettes share the last row. */
+html body #skin444.regions75 .skinChoices444[data-member=duy]{
+ grid-template-columns:repeat(4,minmax(0,1fr))
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin]{
+ min-width:0;gap:4px;padding-inline:5px
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin] span{
+ min-width:0;white-space:normal;overflow-wrap:normal;line-height:1.08
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button:is([data-skin=thien-menh-anh-hung],[data-skin=khong-ngay-tro-ve]){
+ grid-column:span 2;justify-content:flex-start;gap:7px
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin=khong-ngay-tro-ve]{
+ background:linear-gradient(118deg,#471616,#210d14 72%,#322422)!important;
+ color:#ffd8b8!important;border-color:#d35d41!important;text-shadow:0 1px 1px #070607
+}
+html body #skin444.regions75 button[data-skin=khong-ngay-tro-ve] em{font:900 1em var(--face,sans-serif);color:#b0ff62}
+html body #skin444.regions75 .skinChoices444 button[data-skin=khong-ngay-tro-ve] i{
+ width:5px;height:85%;min-height:21px;flex:none;background:linear-gradient(#ff5434,#95192c 37%,#d9ff9d 44%,#8af72e 66%,#244916)
+}
+html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin=khong-ngay-tro-ve][aria-pressed=true]{
+ border-color:#acfa5b!important;box-shadow:0 0 9px #e4482066,inset 0 -2px #a8ff64!important
+}
+#skin444.regions75[data-ultimate=khong-ngay-tro-ve]{
+ --water83:#b3ff72;--dusk83:#34101880;--stage83:url(ben-art99/market.webp)
+}
+html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] .skinScene444{
+ background:radial-gradient(ellipse 54% 11% at 50% 86%,#ef45254e,transparent),radial-gradient(ellipse at 50% 42%,#951c2336 8%,#150710bd 85%),
+ linear-gradient(#110613a6,#21091491),var(--stage83) center 55%/cover;
+ border-color:#ab4733
+}
+html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] footer #trial994{
+ background:linear-gradient(148deg,#e2ffbc,#9feb5a)!important;color:#11250b!important;border-color:#c1fd78!important
+}
+html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] footer .meta85{gap:4px}
+html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] footer #skinName444{font-size:clamp(13px,min(3.8vw,2.6dvh),18px);letter-spacing:0}
+html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] #meter85>span{
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#09180c calc(25% - 2px) 25%),
+ linear-gradient(90deg,#a7ff55 var(--pct),#5b3028 var(--pct))
+}
+html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] #card993:not([hidden]){
+ background:#202b1e!important;color:#cdff80!important;border-color:#77bc53
+}
+#missions82 .coats85[data-count="9"]{grid-template-rows:repeat(9,minmax(0,1fr))}
+#missions82 .coat85[data-do=p-id-khong-ngay-tro-ve] b{color:#c2fa83}
+@media(max-width:700px),(max-height:560px){
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin]{
+  gap:3px;padding-inline:3px;letter-spacing:0
+ }
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin] span{
+  font-size:clamp(11.5px,3.32vw,14px)!important;white-space:normal!important;line-height:1.05!important
+ }
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin] svg{flex:0 0 11px}
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin=bao-luc-va-nghe-thuat] span{
+  font-size:clamp(10px,2.97vw,12px)!important
+ }
+}
+@media(max-width:425px){
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin]:nth-child(-n+8) i{display:none}
+}
+@media(orientation:portrait) and (max-height:706px),(orientation:landscape) and (max-height:497px),(max-width:680px) and (min-height:551px) and (max-height:690px){
+ #missions82 .coats85[data-count="9"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
+ #missions82 .coats85[data-count="9"] .coat85{grid-template-columns:14% 1fr auto;gap:.18em;padding-inline:.3em}
+ #missions82 .coats85[data-count="9"] .coat85:first-child{grid-column:span 2}
+ #missions82 .coats85[data-count="9"] .coat85 small{display:none}
+ #missions82 .coats85[data-count="9"] .coat85 :is(b,span){font-size:12px;white-space:normal;line-height:1.06}
+}
+#lamps994[open]{border-color:#d45031;background:var(--grain444,none),#170f15}
+#lamps994 figure{border-color:#b84831}
+#lamps994 figure img{object-position:50% 24%}
+#lamps994 figcaption{background:linear-gradient(transparent,#160405ed 70%);color:#ffe2ca}
+#lamps994 section{background:radial-gradient(ellipse at top right,#772e1b74,transparent 62%)}
+#lamps994 small,#lamps994 h3 span{color:#bdff73}
+#lamps994 h2{color:#ff8966}
+#lamps994 li{border-top-color:#71393380;padding-block:9px}
+#lamps994 li.now{background:linear-gradient(90deg,#fb53292b,transparent);color:#ffaf81}
+#lamps994 .note993{color:#d3c6bd}
+html body #lamps994 button{background:#b6fc6e;border-color:#dcffa8;color:#172010}
+#lampRun993{white-space:pre-line}
+#lampRun993.dark994{color:#c8ff80;border-color:#c45536}
+#dialog .report80 #lit994{background:linear-gradient(120deg,#481719,#1f1617);color:#dbffad;border-color:#b75133}
+@media(orientation:portrait) and (max-width:680px){
+ #lamps994[open]{grid-template-rows:clamp(120px,32dvh,300px) auto}
+ #lamps994 figure img{object-position:50% 22%}
+ #lamps994 li{padding-block:6px}
+}
+@media(max-height:540px),(orientation:portrait) and (max-height:710px){
+ #lamps994 li{padding-block:3px}
+}
+@media(max-height:350px){
+ #lamps994 li{padding-block:2px}
+ #lampRun993{font-size:11px}
+}
+@media(orientation:landscape) and (min-width:551px) and (max-height:365px){
+ html body #skin444.regions75[open]:has(.skinChoices444[data-member=duy]){
+  row-gap:3px!important;padding-block:5px;max-height:98dvh
+ }
+ html body #skin444.regions75[open]:has(.skinChoices444[data-member=duy]) .stations75 button{height:34px;padding-block:3px}
+ html body #skin444.regions75 .skinChoices444[data-member=duy]{row-gap:3px}
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin]:nth-child(-n+8) i{display:none}
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin] span{font-size:12px!important}
+ html body #skin444.regions75 .skinChoices444[data-member=duy] button[data-skin=bao-luc-va-nghe-thuat] span{font-size:10px!important}
+ html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] footer{padding:2px 4px!important;gap:4px}
+ html body #skin444.regions75[data-ultimate=khong-ngay-tro-ve] footer #skinDetail444{line-height:1.06}
+}

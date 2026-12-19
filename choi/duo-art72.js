@@ -30,15 +30,17 @@
   c.scale(face<0?-s:s,s);c.translate(-px,-py);
  }
  function draw(c,id,x,y,H,face=1,alpha=1,angle=0){
+  const jet=G.Q995Jet?.worn()&&G.Q995Jet.ready();
+  if(jet&&(id==='knife'||id.startsWith('thien.'))&&G.Q995Jet.prop(c,id,x,y,H,face,alpha,angle))return true;
   const guest=id==='thien.idle'?3:id==='khang.idle'?4:0;
-  if(guest&&G.Q444Skins?.currentGuest?.(guest)!=='original'&&G.Q444Spring?.ready(guest)){
+  if(guest&&G.Q444Skins?.currentGuest?.(guest)!=='en-sieu-thanh'&&G.Q444Skins?.currentGuest?.(guest)!=='original'&&G.Q444Spring?.ready(guest)){
    c.save();c.translate(x,y);c.rotate(angle);
    const ok=G.Q444Spring.rig(c,{i:guest,move:'idle',face,alpha,height:H,still:true});
    c.restore();if(ok)return true;
   }
   const i=id==='knife'?3:id==='moth'||id==='rider.turned'||id==='rider.marked'?4:0;
   const skin=i&&G.Q444Skins?.currentGuest?.(i);
-  if(skin&&skin!=='original'&&G.Q444Spring?.ready(i)){
+  if(skin&&skin!=='original'&&skin!=='en-sieu-thanh'&&G.Q444Spring?.ready(i)){
    const t=G.Q4J?.state?.reduce?0:G.Q4J?.state?.clock??0;
    if(G.Q444Spring.prop(c,id==='rider.marked'?'rider.turned':id,x,y,H,face,alpha,angle,t))return true;
   }
@@ -276,6 +278,7 @@
   // Pass the guest outfit explicitly in the fitting room. Combat and the
   // island follow the saved choice. Fall back to the original until loaded.
   const skin=opt.skin??G.Q444Skins?.currentGuest?.(i);
+  if(i===3&&skin==='en-sieu-thanh'&&G.Q995Jet?.rig(c,opt))return true;
   if((i===3&&skin==='thien-dieu-xuan-ve'||i===4&&skin==='tiet-thanh-minh')&&
     G.Q444Spring?.ready(i)&&G.Q444Spring.rig(c,opt))return true;
   const teacher=i===3,fly=teacher&&evo,advancing=move==='walk'||move==='run'||!!opt.moving;
@@ -391,6 +394,8 @@
   const opt76={i,evo,move,time:G.Q4J?.state?.clock??t,face:g.side,moving:g.stride>0,progress:cap(p),
    run:g.stride,span:g.span,
    alpha:cloak?.55*alpha:alpha,sprint:g.sprint,cycle:(g.cycle+.75)%1,lean:g.lean,recoil:pulse(t-g.hurt,-.01,.036,.21)};
+  const jet=i===3&&G.Q995Jet?.worn();
+  if(jet&&player&&!still)G.Q995Jet.effects(c,opt76,G.Q59FX?.evolution?.(3));
   const ok=G.Q76Light?G.Q76Light(c,rig,opt76,player):rig(c,opt76);
   c.restore();return ok;
  }

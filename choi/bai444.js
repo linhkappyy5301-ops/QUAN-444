@@ -373,7 +373,7 @@ function drawOver(t){const s=cur();if(!s||!B.hz)return;
  if(ty==='feather'){for(let k=0;k<14;k++){const x=(k*131.1+Math.sin(t*.9+k)*40)%VW,y=(k*71.9+t*(22+k%4*7))%VH;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*2+k));ctx.fillStyle='rgba(242,239,230,.55)';ctx.fillRect(-1.5,-6,3,12);ctx.restore()}}
  if(ty==='sweep'){ctx.fillStyle='rgba(120,10,0,.10)';ctx.fillRect(0,0,VW,VH);for(let k=0;k<26;k++){const x=(k*117.3+t*20)%VW,y=(k*57.1+t*(16+k%6*5))%VH;ctx.fillStyle='rgba(60,50,48,.55)';ctx.fillRect(x,y,2,2)}}
  if(ty==='meteor'){ctx.fillStyle='rgba(255,120,40,.05)';ctx.fillRect(0,0,VW,VH)}
- if(ty==='dark'&&player){const q=pr(player.x,player.y,30),bossNear=boss&&!boss.dead&&boss.awake,r0=bossNear?120:135,r1=bossNear?250:290;const g=ctx.createRadialGradient(q[0],q[1],r0,q[0],q[1],r1);g.addColorStop(0,'rgba(2,2,4,0)');g.addColorStop(1,'rgba(2,2,4,.9)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}
+ if(ty==='dark'&&player){const q=pr(player.x,player.y,30),bossNear=boss&&!boss.dead&&boss.awake,r0=bossNear?120:135,r1=bossNear?250:290;if(!W.QClose99?.dark(q,r0,r1)){const g=ctx.createRadialGradient(q[0],q[1],r0,q[0],q[1],r1);g.addColorStop(0,'rgba(2,2,4,0)');g.addColorStop(1,'rgba(2,2,4,.9)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH)}}
  if(B.flash>0){ctx.fillStyle='rgba(230,240,255,'+(B.flash*2.6).toFixed(3)+')';ctx.fillRect(0,0,VW,VH)}}
 // Nền trời phía sau mỗi bản đồ
 const _bd=q4Backdrop;
@@ -497,7 +497,7 @@ ldBrief=function(c){const r=_brief.apply(this,arguments);try{if(c&&c.song!=null&
 const _done=ldComplete;
 ldComplete=function(win){const was=ldRewarded,c=ldContract;
  // Thẻ bài 'Mồm Cống' chỉ dành cho trùm Mồm Cống: hạ trùm bài hát không tặng nhầm thẻ này (luật thẻ mới cần chủ thế giới duyệt).
- const hold=!!(c&&c.song!=null&&LD&&Array.isArray(LD.cards)&&!LD.cards.includes('mom'));if(hold)LD.cards.push('mom');
+ const hold=!!(c&&(c.song!=null||c.do99)&&LD&&Array.isArray(LD.cards)&&!LD.cards.includes('mom'));if(hold)LD.cards.push('mom');
  let r;try{r=_done.apply(this,arguments)}finally{if(hold){const k=LD.cards.indexOf('mom');if(k>=0)LD.cards.splice(k,1);try{ldSave()}catch(e){}}}
  try{if(c&&c.song!=null&&SONGS[c.song]&&win&&ldRewarded&&!was){const i=c.song,s=SONGS[i],prev=D.clear[s.id],first=!prev;let g='D';try{g=W.Q4J?W.Q4J.grade():'B'}catch(e){}
   const order='DCBAS',score=W.Q4J&&W.Q4J.state?W.Q4J.state.score|0:0;D.clear[s.id]={n:(prev?prev.n:0)+1,g:prev&&order.indexOf(prev.g)>order.indexOf(g)?prev.g:g,score:Math.max(prev?prev.score:0,score),at:Date.now()};save();

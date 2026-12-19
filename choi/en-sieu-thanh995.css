@@ -1,0 +1,73 @@
+/* Chợ Mới · Én Siêu Thanh */
+#skin444.regions75[data-ultimate=en-sieu-thanh]{
+ --water83:#73edff;--dusk83:#092558aa;--stage83:url(ben-art99/river.webp)
+}
+html body #skin444.regions75[data-ultimate=en-sieu-thanh] .skinScene444{
+ background:radial-gradient(ellipse 44% 9% at 49% 86%,#32fcff26,transparent),
+ radial-gradient(ellipse at 46% 40%,#06327b30,#050d23ae 85%),
+ linear-gradient(#01102b9e,#00163669),var(--stage83) center 49%/cover;
+ border-color:#4399b8
+}
+html body #skin444.regions75 .skinChoices444[data-member=thien] button[data-skin=en-sieu-thanh]{
+ background:linear-gradient(119deg,#042c53,#071930 68%,#154956)!important;
+ color:#9efaff!important;border-color:#42b7de!important;text-shadow:0 1px #000;line-height:1.05
+}
+html body #skin444.regions75 .skinChoices444[data-member=thien] button[data-skin=en-sieu-thanh][aria-pressed=true]{
+ border-color:#83faff!important;box-shadow:0 0 8px #148feb85,inset 0 -2px #50f8ff!important
+}
+html body #skin444.regions75 .skinChoices444 button[data-skin=en-sieu-thanh] i{
+ flex:none;min-height:22px;background:linear-gradient(#3572ff,#e1feff,#00ebff 70%,#1256c9)
+}
+html body #skin444.regions75[data-ultimate=en-sieu-thanh] footer #trial995{
+ background:linear-gradient(145deg,#e2faff,#3be0ff)!important;color:#071630!important;border-color:#a2ffff!important
+}
+html body #skin444.regions75[data-ultimate=en-sieu-thanh] footer .meta85{gap:4px}
+html body #skin444.regions75[data-ultimate=en-sieu-thanh] footer #skinName444{font-size:clamp(13px,min(3.8vw,2.6dvh),18px);letter-spacing:0}
+html body #skin444.regions75[data-ultimate=en-sieu-thanh] #meter85>span{
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#021628 calc(25% - 2px) 25%),
+ linear-gradient(90deg,#59faff var(--pct),#254562 var(--pct))
+}
+html body #skin444.regions75[data-ultimate=en-sieu-thanh] #card993:not([hidden]){
+ background:#05162c!important;color:#a8ffff!important;border-color:#48cbe6
+}
+#missions82 .coat85[data-do=p-id-en-sieu-thanh] b{color:#88f6ff}
+#missions82 .coats85[data-count="2"] .profile85{grid-row:3/-1}
+#lamps995[open]{
+ border-color:#68edff;background:var(--grain444,none),#071222;
+ color:#e4fcff
+}
+#lamps995 figure{border-color:#4286b4}
+#lamps995 figure img{object-position:50% 22%}
+#lamps995 figcaption{background:linear-gradient(transparent,#010b22f2 70%);color:#e4ffff}
+#lamps995 section{background:radial-gradient(ellipse at top right,#113f73c2,transparent 65%)}
+#lamps995 small,#lamps995 h3 span{color:#91d5ff}
+#lamps995 h2{color:#5cfafe}
+#lamps995 li{border-top-color:#396e8a7d;padding-block:8px;color:#ecf7fc}
+#lamps995 li.now{background:linear-gradient(90deg,#068dbe3b,transparent);color:#61ffff}
+#lamps995 .note993{color:#bcdfea}
+html body #lamps995 button{background:#84ecff;border-color:#e4ffff;color:#041633}
+#lampRun993.jet995{color:#b5ffff;border-color:#4bccf7}
+#dialog .report80 #lit995{background:linear-gradient(120deg,#0b355e,#0e1e2e);color:#bafaff;border-color:#40acd9}
+@media(orientation:portrait) and (max-width:680px){
+ #lamps995[open]{grid-template-rows:clamp(105px,26dvh,236px) auto}
+ #lamps995 figure{background:linear-gradient(110deg,#0b4177,#030920)}
+ #lamps995 figure img{
+  width:min(68%,29dvh);object-position:50% 17%;
+  mask-image:linear-gradient(to right,#000 87%,transparent);
+  -webkit-mask-image:linear-gradient(to right,#000 87%,transparent)
+ }
+ #lamps995 figcaption{
+  inset:0 0 0 min(65%,27dvh);display:flex;align-items:center;background:none;
+  padding:8px 12px 8px 5px;color:#a6f7ff;font-style:italic;font-size:1.12em;line-height:1.18;text-wrap:balance
+ }
+ #lamps995 li{padding-block:5px}
+ html body #skin444.regions75 .skinChoices444[data-member=thien] button[data-skin]{font-size:clamp(12px,3.4vw,14px);gap:3px;white-space:normal;line-height:1.07}
+}
+@media (max-height:540px),(orientation:portrait) and (max-height:710px){
+ #lamps995 li{padding-block:3px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ #lamps995 li{padding-block:1.5px}
+ html body #skin444.regions75[data-ultimate=en-sieu-thanh] footer{padding:3px 4px!important;gap:4px}
+ html body #skin444.regions75[data-ultimate=en-sieu-thanh] footer #skinDetail444{line-height:1.09}
+}

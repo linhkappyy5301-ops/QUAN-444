@@ -1,88 +1,18 @@
-// Không khóa hướng máy. Toàn màn hình chỉ mở khi người chơi tự chọn.
+// Fit the current viewport, including installations opened from the home screen.
 (()=>{
  'use strict';
- const D=document,G=globalThis,by=id=>D.getElementById(id),html=D.documentElement,main=by('full57');
- const native=()=>D.fullscreenElement||D.webkitFullscreenElement;
+ const D=document,G=globalThis,by=id=>D.getElementById(id),html=D.documentElement;
  const standalone=matchMedia('(display-mode: standalone)'),fullWindow=matchMedia('(display-mode: fullscreen)');
- const installed=()=>navigator.standalone||standalone.matches||fullWindow.matches;
- const request=()=>html.requestFullscreen?D.fullscreenEnabled!==false&&html.requestFullscreen:
-   D.webkitFullscreenEnabled!==false&&html.webkitRequestFullscreen;
- // Installed apps may already fill the display. The optional closer view
- // stays reversible and never scales the DOM, HUD, or pointer coordinates.
- const focused=()=>html.classList.contains('q97-focus');
- let pending=null,settle=0,tipTimer=0;
- function label(){
-  const on=!!native()||focused();
-  const text=native()?'Thoát toàn màn hình':focused()?'Thu nhỏ':installed()||!request()?'Phóng to':'Toàn màn hình';
-  for(const b of D.querySelectorAll('#full57,.full791')){
-   b.title=text+' (F)';b.setAttribute('aria-label',text);b.setAttribute('aria-pressed',String(on));
-   b.setAttribute('aria-keyshortcuts','F');
-   const caption=b.querySelector('span');
-   if(caption)caption.textContent=native()?'Thu nhỏ':text;
-   b.querySelector('path')?.setAttribute('d',on?'M9 3v6H3 M15 3v6h6 M9 21v-6H3 M15 21v-6h6':'M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6');
-  }
- }
+ const settings=by('settings57');
  function refit(){
-  if(native())html.classList.remove('q97-focus');
-  html.classList.toggle('q97-fill',!!native()||!!installed()||focused());
-  label();
-  if(!settle)settle=requestAnimationFrame(()=>{settle=0;G.dispatchEvent(new Event('resize'))});
+  html.classList.remove('q97-focus');
+  html.classList.toggle('q97-fill',!!(D.fullscreenElement||D.webkitFullscreenElement||navigator.standalone||standalone.matches||fullWindow.matches));
  }
- function note(message){
-  clearTimeout(tipTimer);by('viewNote97')?.remove();
-  if(!message)return;
-  const host=by('settings57')?.open?by('settings57'):by('life72')?.open?by('life72'):D.body;
-  const tip=D.createElement('div');tip.id='viewNote97';tip.setAttribute('role','status');tip.textContent=message;
-  host.append(tip);tipTimer=setTimeout(()=>tip.remove(),4700);
- }
- function focusView(){
-  html.classList.add('q97-focus');refit();
-  if(installed())return;
-  const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-  note(apple?'Đã phóng to. Để ẩn thanh Safari, chọn Chia sẻ → Thêm vào Màn hình chính.':
-   'Đã phóng to trong trang. Trình duyệt chưa cho phép ẩn thanh công cụ.');
- }
- function finish(job){
-  if(!job||job!==pending)return;
-  clearTimeout(job.timer);pending=null;
-  if(job.enter&&!native())focusView();
-  else{
-   refit();
-   if(!job.enter&&native())note('Chưa thoát được. Dùng nút thoát của trình duyệt.');
-  }
- }
- function toggle(){
-  if(pending)return;
-  note();
-  if(focused()){html.classList.remove('q97-focus');refit();return}
-  const enter=!native(),action=enter?request():D.exitFullscreen||D.webkitExitFullscreen;
-  if(enter&&(installed()||!action)){focusView();return}
-  const job=pending={enter};
-  // Legacy WebKit can return void. Treat fullscreenchange as authoritative
-  // and recover from WebViews that neither reject nor emit an event.
-  job.timer=setTimeout(()=>finish(job),1600);
-  try{
-   // A modal dialog is not a valid fullscreen target. Keep both dialogs and
-   // gameplay inside the document root and consume the user gesture now.
-   const result=enter?action.call(html,{navigationUI:'hide'}):action.call(D);
-   result?.then(()=>finish(job),()=>finish(job));
-  }catch{finish(job)}
- }
- function mount(before,caption=false){
-  if(!before||before.previousElementSibling?.classList.contains('full791'))return;
-  const b=D.createElement('button');b.type='button';b.className='full791';
-  b.innerHTML=main.querySelector('svg').outerHTML+(caption?'<span></span>':'');
-  b.onclick=toggle;before.before(b);label();
- }
- G.Q791Screen={toggle,mount};
- for(const event of ['fullscreenchange','webkitfullscreenchange'])D.addEventListener(event,()=>{
-  note();if(pending)finish(pending);else refit();
- });
- for(const event of ['fullscreenerror','webkitfullscreenerror'])D.addEventListener(event,()=>finish(pending));
+ for(const event of ['fullscreenchange','webkitfullscreenchange'])D.addEventListener(event,refit);
  for(const media of [standalone,fullWindow])media.addEventListener?.('change',refit);
  G.addEventListener('pageshow',refit);
- const settings=by('settings57');
- mount(settings.querySelector('form > button:last-child'),true);
+ const oldView=by('full57');
+ if(oldView){oldView.hidden=true;oldView.disabled=true}
  refit();
  // Đo sau khi hộp thoại dựng xong. Không thăm dò trong vòng lặp chiến đấu.
  const panel=by('dialog'),island=by('life72');
@@ -208,7 +138,7 @@
   frame=0;
   const life=island.querySelector('.l72panel');
   if(island.open&&life)fit(life);
-  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
+  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82,#tree992,#mission991,#do99,#do99Evidence),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
   for(const el of roots)fit(el);
   if(panel.clientWidth){
    fit(panel.querySelector('.summary75'));fit(panel);

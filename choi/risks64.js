@@ -87,11 +87,11 @@
   if(id==='attack'&&active===1)d.rows.push('6 ảnh mỗi cuộn · Tự nạp trong 2,2 giây');
   if(active===0&&id==='over'){
    d.rows[1]=EVOTIME+' s · Đòn thường ×2,25 · Tốc độ ×1,16';
-   if(!practice())d.rows.push('Hóa quái −12 HP · Chiêu 1 −6 HP'+(G.Q82Combat?.locked(0,1)?'':' · Chiêu 2 −8 HP'));
+   if(!practice())d.rows.push((duyForm994(0)?.name||'Hóa quái')+' −12 HP · Chiêu 1 −6 HP'+(G.Q82Combat?.locked(0,1)?'':' · Chiêu 2 −8 HP'));
   }
   if(id==='attack'&&beast()){
    const atk=Math.round(party[0].atk*(1+buffs.length*.19)*1.8*tuning.bonus);
-   d.rows[0]='Sát thương '+atk+' · Quái thể ×2,25';
+   d.rows[0]='Sát thương '+atk+' · '+chars[0].evolution+' ×2,25';
   }
   return d;
  };
@@ -100,7 +100,7 @@
   const result=render.apply(this,arguments);
   if(!player||!party[active])return result;
   const camera=active===1,attackKey=$('u4attack'),pc=$('heroStatus');
-  const label=camera?caption():active===3?(over>0?'ÉN CHỚP':'PHI DAO'):active===4?'THẢ BƯỚM':active===5?'NANH '+(G.QGhost?.marks||0)+'/3':'ĐÁNH';
+  const label=camera?caption():active===3?(over>0?(G.Q995Jet?.worn()?'SIÊU THANH':'ÉN CHỚP'):'PHI DAO'):active===4?'THẢ BƯỚM':active===5?'NANH '+(G.QGhost?.marks||0)+'/3':'ĐÁNH';
   const sub=attackKey?.querySelector('small');
   if(sub&&sub.textContent!==label)sub.textContent=label;
   if(attackKey){
@@ -110,12 +110,14 @@
   pc?.classList.toggle('film64',camera);
   if(camera&&pc)pc.textContent=pc.textContent.replace(' HP',' HP · '+label);
   if(active===0&&!practice()&&over<=0&&charge>=100&&combatHits>=4){
-   const low=party[0].hp<tuning.transform+1;
-   $('transform').textContent=low?'Q · CẦN 13 HP':'Q · HÓA QUÁI −12 HP';
+   const low=party[0].hp<tuning.transform+1,action=duyForm994(0)?.upper;
+   $('transform').textContent=low?'Q · CẦN 13 HP':'Q · '+(action||'HÓA QUÁI')+' −12 HP';
    const q=$('u4over')?.querySelector('small');
-   if(q)q.textContent=low?'CẦN 13':'−12 HP';
+   if(q)q.textContent=low?'CẦN 13':action||'−12 HP';
+   // Keep the HP charge legible beside the fill gauge on a narrow screen.
+   if(action&&$('u4name'))$('u4name').textContent=action+(low?' · CẦN 13 HP':' · −12 HP');
   }
-  if(beast())$('transform').textContent='QUÁI ×2,25 · '+Math.ceil(over)+'s';
+  if(beast())$('transform').textContent=(duyForm994(0)?.upper||'QUÁI')+' ×2,25 · '+Math.ceil(over)+'s';
   for(let i=0;i<2;i++){
    const b=$('q4skill'+i),cost=price(i);
    if(!b)continue;

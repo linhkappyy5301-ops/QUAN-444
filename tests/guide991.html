@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUẬN 444 · Kiểm thử hướng dẫn đầu game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11181d;color:#fae5bc;font:14px/1.5 ui-monospace,monospace}
+main{display:flex;align-items:center;gap:12px;padding:8px}#frame{transform-origin:top left;border:0}
+#view{flex:none;overflow:hidden}article{flex:1;overflow-wrap:anywhere}p{margin:5px 0;color:#92d8dc}ol{padding-left:28px;margin:5px 0}
+button{padding:10px 14px;background:#eee;color:#111;border:0}b{font-size:1.2em}li.fail{color:#ff9070}
+@media (max-width:900px){main{flex-direction:column}article{width:100%}}
+</style>
+<main><div id="view"></div><article><b id="status">Đang kiểm tra…</b>
+<p id="detail">Đang tải dữ liệu</p><button id="resume" hidden>Tiếp tục kiểm thử</button><ol id="log"></ol></article></main>
+<script>
+(async()=>{
+'use strict';
+const params=new URLSearchParams(location.search);
+// Fetch the actual title page unchanged, with in-memory storage instead of the
+// player's saves. The loaded app sees the same base URL, room hooks and assets.
+if(params.has('frame')){
+ try{
+  const source="../index.html?khach=1"+(params.has("touch")?"&touch=1":"");
+  const response=await fetch(source,{cache:"no-store"});
+  if(!response.ok)throw Error('index '+response.status);
+  const html=await response.text();
+  history.replaceState(null,"",source);
+  document.open();
+  for(const key of ['sessionStorage','localStorage']){
+   const m=new Map();
+   const mem={get length(){return m.size},key:i=>[...m.keys()][i]??null,
+    setItem:(a,b)=>{m.set(String(a),String(b))},getItem:a=>m.get(String(a))??null,
+    removeItem:a=>{m.delete(String(a))},clear:()=>m.clear()};
+   Object.defineProperty(window,key,{configurable:true,value:mem});
+  }
+  addEventListener('error',e=>parent.qaError(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));
+  addEventListener('unhandledrejection',e=>parent.qaError(String(e.reason)));
+  // Access the game's classic-script globals, including top-level let bindings.
+  // Read-only probe. All movement, attacks, dialog transitions and payments
+  // must go through the game's normal input handlers.
+  window.qaProbe={snapshot(){
+   const s=Q72Life.read(),e=enemies[0];
+   return {mode,week:s.week,slot:s.slot,run:!!s.run,clues:s.clues,
+    done:LD.completed,coins:LD.coins,crystals:LD.crystals,progress:LD.training80,
+    lesson:Q80Training.step,practice:Q80Training.active,tap:Q59Tap.active,accepted:!!ldAccepted,
+    x:player?.x,y:player?.y,count:enemies.length,hp:e?.hp,max:e?.max,
+    hits:Q59Tap.chain?.hits,cool:Q444Next.state.cool?.[0]};
+  }};
+  document.write(html);document.close();
+ }catch(err){parent.qaError(String(err))}
+ return;
+}
+const id=x=>document.getElementById(x),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let errors=[],begin=performance.now(),extra=0;
+function log(s,fail=false){
+ const item=document.createElement('li');item.textContent=s;
+ if(fail)item.className='fail';
+ id('log').append(item);
+}
+window.qaError=s=>{if(!errors.includes(s)&&errors.length<5){errors.push(s);log(s,true)}};
+const frame=document.createElement('iframe');
+const width=Math.max(320,Math.min(1920,Number(params.get('w'))||960)),height=Math.max(320,Math.min(1200,Number(params.get('h'))||540));
+frame.id='frame';frame.width=width;frame.height=height;frame.title='Bản chạy thật';
+const fit=()=>{
+ const wide=innerWidth>900;
+ const scale=Math.min(1,(innerWidth-(wide?345:16))/width,(innerHeight*(wide?.94:.64))/height);
+ id('view').style.width=width*scale+'px';id('view').style.height=height*scale+'px';
+ frame.style.transform='scale('+scale+')';
+};
+fit();addEventListener('resize',fit);
+frame.src='./guide991.html?frame=1'+(params.has('touch')?'&touch=1':'');
+id('view').append(frame);
+const g=frame.contentWindow;
+const all=s=>Array.from(g.document.querySelectorAll(s));
+const visible=e=>e&&!e.disabled&&e.getClientRects().length&&g.getComputedStyle(e).visibility!=='hidden';
+const q=s=>all(s).find(visible);
+const info=()=>g.qaProbe?.snapshot()||{};
+const verify=(ok,s)=>{if(!ok)throw Error(s)};
+const click=(s)=>{const b=q(s);verify(b,'Button missing '+s);b.click()};
+const now=()=>performance.now()-extra;
+const until=async(fn,label,ms=8000)=>{
+ const start=now();
+ do{
+  if(errors.length)throw Error('Runtime error');
+  if(fn())return;
+  await sleep(80);
+ }while(now()-start<ms);
+ throw Error('Timeout '+label);
+};
+const pauses=new Set((params.get('pause')||'').split(','));
+async function pause(name){
+ if(!pauses.has(name))return;
+ pauses.delete(name);const started=performance.now();
+ id('status').textContent='Dừng tại '+name;id('resume').hidden=false;
+ await new Promise(r=>{id('resume').onclick=r});
+ id('resume').hidden=true;id('status').textContent='Đang kiểm tra…';extra+=performance.now()-started;
+ frame.focus();
+}
+const tour='#tour788',compass='#life72[open] .skyline72 #compass991';
+const action=cmd=>tour+' [data-tour="'+cmd+'"]';
+const ready=()=>g.Q80Training&&g.Q72Life&&g.qaProbe&&g.document.readyState!=='loading';
+function detail(){
+ try{
+  const a=ready()?info():{},s=[a.mode,a.lesson,q('#topic788')?.innerText,
+   a.slot==null?'':'ca '+a.slot,a.crystals==null?'':a.crystals+' tinh thể'];
+  id('detail').textContent=s.filter(Boolean).join(' · ')+' · '+width+'×'+height+' · '+Math.round((now()-begin)/1000)+'s';
+ }catch{}
+}
+function describe(){
+ return all('#tour788 button,dialog[open] button,#training80 button,#dialog button').filter(visible)
+  .slice(0,8).map(e=>[e.id||e.dataset.tour||e.dataset.focus,(e.innerText||e.title||'').trim().slice(0,27)]
+   .filter(Boolean).join(' ')).join(' / ');
+}
+let profile;
+function account(crystals){
+ const s=info();
+ for(const k of ['week','slot','clues','done','coins'])
+  verify(s[k]===profile[k],k+' changed '+profile[k]+' → '+s[k]);
+ verify(!s.run&&!s.accepted,'Practice incorrectly started a contract');
+ verify(s.crystals===profile.crystals+crystals,'Tinh thể '+s.crystals+' / '+(profile.crystals+crystals));
+}
+async function island(){
+ await until(()=>q('#life72[open] .home86'),'island');
+ q('.week93')?.click();
+ await until(()=>q(compass),'compass');
+}
+async function intro(){
+ await until(()=>q(action('go'))&&q(action('skip')),'first tutorial card');
+ verify(!q('#mission991[open]')&&!info().practice,'Unexpected modal on first card');
+}
+async function quiet(){
+ // Wait through the deferred arrival + tour auto-start. Re-entering a screen
+ // must not start another tutorial or reopen the mission chooser.
+ await island();
+ await sleep(1250);
+ verify(!q(tour)&&!q('#mission991[open]')&&!info().practice,'Guide reopened automatically');
+}
+async function reopen(){
+ click('.exitIsland72');
+ await until(()=>!q('#life72[open]')&&q('#start'),'return to title');
+ click('#start');await quiet();
+}
+function key(kind,k){
+ const target=g.document.activeElement||g.document.body;
+ target.dispatchEvent(new g.KeyboardEvent(kind,{key:k,code:'Key'+k.toUpperCase(),bubbles:true,cancelable:true}));
+}
+async function step(name){
+ await until(()=>info().lesson===name&&q('#training80[data-step="'+name+'"]')&&q('#skipTraining80'),name);
+ const a=info();
+ verify(a.mode==='play'&&a.practice&&a.tap&&!a.accepted,'Not in free training '+name);
+ verify(!q(tour)&&!q('dialog[open]'),'Overlapping practice dialog '+name);
+}
+async function startLesson(){
+ await intro();click(action('go'));await step('move');
+ frame.focus();
+ await until(()=>!g.document.hidden,'game visible');
+ await new Promise(resolve=>g.requestAnimationFrame(()=>g.requestAnimationFrame(resolve)));
+}
+async function press(k,name){
+ key('keydown',k);
+ try{await step(name)}finally{key('keyup',k)}
+}
+async function complete(replay=false){
+ await startLesson();
+ await pause('move');
+ const initial=info();
+ await press('d','attack');
+ const target=info(),d=Math.hypot(target.x-initial.x,target.y-initial.y);
+ verify(d>70&&target.count===1&&target.hp>0,'Missing movement or training target');
+ if(!replay)log('D · di chuyển '+Math.round(d)+' đơn vị đến vòng sáng');
+ await pause('attack');
+ await press('j','skill');
+ const hit=info();
+ verify(hit.hp<target.hp&&hit.hp>0,'J did not damage a live target');
+ if(!replay)log('J · máu mục tiêu '+target.hp+' → '+hit.hp);
+ await pause('skill');
+ await press('u','reward');
+ const won=info();
+ verify(won.progress==='done'&&won.count===0&&won.cool>0,'No actual skill hit');
+ account(2);
+ log(replay?'Tập lại · không phát thưởng lần hai':'U · hạ mục tiêu, +2 tinh thể, không mất ca');
+ await pause('reward');
+ click('#skipTraining80');
+ await island();
+ await until(()=>!info().practice&&!info().tap,'leaving free practice');
+ account(2);
+}
+async function followMap(){
+ for(let i=1;i<=2;i++){
+  await until(()=>q(tour+'[data-step="'+i+'"]')&&q(action('next')),'island tip '+i);
+  await pause('island'+i);
+  click(action('next'));
+ }
+ await until(()=>q(tour+'[data-step="3"]')&&q(action('go')),'island destination');
+ await pause('island3');
+ click(action('go'));
+ await until(()=>q('dialog#mission991[open] [data-focus=back]'),'mission dialog');
+ verify(!q(tour),'Island tour still open behind choices');
+ log('Hướng dẫn trên đảo · 3 bước → chọn nhiệm vụ');
+ await pause('mission');
+ const target=a=>'#mission991 [data-focus='+a+']';
+ click(target('stats'));
+ verify(q('#mission991').innerText.includes('Chủ nhật'),'Week help');
+ click(target('return'));click(target('hard'));
+ verify(!g.QHard991.enabled,'Toggle off');
+ click(target('hard'));verify(g.QHard991.enabled,'Toggle on');
+ click(target('list'));
+ await until(()=>q(target('pick1')),'second task');
+ click(target('pick1'));
+ const chosen=q('#mission991 h3').textContent;
+ click(target('pin'));
+ verify(q('.now991 .task991 b').textContent===chosen,'Pin not saved on island');
+ click(target('pin'));
+ log('Giải thích chỉ số · đổi độ khó · ghim và bỏ ghim');
+ key('keydown','Escape');key('keyup','Escape');
+ await until(()=>!q('#mission991[open]')&&q('#life72[open]'),'Esc outside nested dialog');
+ click('#life72 .now991');await until(()=>q('#mission991[open]'),'reopen task');
+ click('#mission991 [data-focus=back]');
+ await quiet();account(2);
+ log('Quay lại đảo · không tự mở lại, không mất ca');
+}
+async function skipTour(paid){
+ await intro();click(action('skip'));await quiet();await reopen();account(paid);
+ log('Bỏ qua hướng dẫn · đóng và mở lại đảo không bị hỏi lại');
+}
+async function skipPractice(paid){
+ click(compass);await startLesson();click('#skipTraining80');
+ await island();
+ await until(()=>!info().practice&&!info().tap,'skip lesson');
+ await sleep(950);
+ if(q(action('skip')))click(action('skip'));
+ await quiet();account(paid);
+ if(!paid)verify(info().progress==='skipped','Missing skipped checkpoint');
+ else verify(info().progress==='done','Skip erased paid checkpoint');
+ await reopen();
+ log('Bỏ qua sân tập · giữ nguyên tiến độ, tinh thể và ca');
+}
+const timer=setInterval(detail,210);
+try{
+ await until(()=>ready()&&q('#start'),'boot',36000);
+ profile=info();
+ verify(!profile.run&&!profile.progress,'Unexpected existing profile');
+ log('Khởi động · khách tạm · '+profile.crystals+' tinh thể');
+ click('#start');await island();await intro();
+ log('Đảo · tự hiện lời mời tập');
+ await pause('intro');
+ if(params.has('skip')){
+  await skipTour(0);await skipPractice(0);
+  click(compass);
+ }
+ await complete();await followMap();
+ click(compass);await skipTour(2);await skipPractice(2);
+ click(compass);await complete(true);
+ await sleep(950);
+ if(q(action('skip')))click(action('skip'));
+ await quiet();account(2);
+ verify(!errors.length,'Runtime errors');
+ id('status').textContent='PASS · HƯỚNG DẪN ĐẦU GAME';
+}catch(e){
+ id('status').textContent='FAIL · '+String(e.message||e);detail();
+ try{log(describe(),true);if(ready())log(JSON.stringify(info()),true)}catch{}
+}finally{clearInterval(timer);detail()}
+})();
+</script>
+</html>

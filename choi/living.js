@@ -106,17 +106,24 @@ function ldInventory(){
  const status=LD.equipment.includes('lens')?'Chọn ống kính khi nhận kèo để quét xa hơn.':
    LD.research>=6?'Đủ 6 nghiên cứu · Nhận ống kính miễn phí.':'Mỗi điểm nghiên cứu giảm 15 xu cho ống kính.';
  ldModal('KHO & TRANG BỊ','TRỤ SỞ',ldProfile()+'<p>'+LD.research+' nghiên cứu · '+status+'</p><div class="ldEquip">'+Object.entries(LD_GEARS).map(([id,g])=>'<button class="gear" id="buy-'+id+'" '+(LD.equipment.includes(id)||LD.coins<(price[id]||0)?'disabled':'')+'><b>'+g.name+'</b><small>'+g.desc+'</small><span>'+(LD.equipment.includes(id)?'ĐÃ SỞ HỮU':price[id]===0?'NHẬN MIỄN PHÍ':'MUA ◈ '+price[id]+' XU')+'</span></button>').join('')+'</div>',[['VỀ TRỤ SỞ',ldHQ]],'inventory');for(let id of Object.keys(price))$('buy-'+id).onclick=()=>{if(!LD.equipment.includes(id)&&LD.coins>=price[id]){LD.coins-=price[id];LD.equipment.push(id);ldSave()}ldInventory()}}
-// The two permanent improvements share a room but retain separate costs.
-function ldForgePrice(i){
- const level=LD.upgrades[i]??0;
- return {level,coins:50+level*35,crystals:2+level}
+// Permanent upgrades only. The second skill slot uses the entry multiplier.
+// The five tree choices, equipment and consumables have separate economies.
+const LD_UPGRADE_RATES=Object.freeze([10,12,15,18,20]);
+function ldUpgradeCoins(base,level=0){
+ return base*LD_UPGRADE_RATES[Math.min(level,LD_UPGRADE_RATES.length-1)]
 }
+function ldForgeQuote(level){
+ return {level,coins:ldUpgradeCoins(50+level*35,level),crystals:2+level}
+}
+function ldForgePrice(i){return ldForgeQuote(LD.upgrades[i]??0)}
 function ldForge(i){
  if(!Number.isInteger(i)||!chars[i]||(globalThis.Q75&&!Q75.unlocked(i)))return false;
  const p=ldForgePrice(i);
  if(p.level>=5||LD.coins<p.coins||LD.crystals<p.crystals)return false;
  LD.coins-=p.coins;LD.crystals-=p.crystals;LD.upgrades[i]=p.level+1;
- ldSave();return true
+ if(ldSave())return true;
+ LD.coins+=p.coins;LD.crystals+=p.crystals;LD.upgrades[i]=p.level;
+ return false
 }
 // Island goals and the street workshop open the leader's room, without spending.
 function ldUpgrade(){

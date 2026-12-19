@@ -1,6 +1,7 @@
 'use strict';
 // 2.5D: explicit world-space X/Y/Z meshes, orthographic oblique camera, billboard pixel sprites.
-const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,ID=.555,IZOOM=1.04;
+const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,IZOOM=1.04;
+let ID=.555; // Depth scale. The low camera changes it only while painting a frame.
 const START={x:425,y:373},EXIT={x:1760,y:1100};
 let ixCam=START.x,iyCam=START.y,buildings=[],joy={x:0,y:0,id:null},hudAt=0;
 const SHOP_POS=[[260,333],[685,333],[1130,333],[1575,333],[235,793],[680,793],[1145,793]];
@@ -128,7 +129,7 @@ function support(i){
 function hurt(n){if(player.dash>0&&n>0)globalThis.Q76Beat?.contact();if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1));globalThis.Q75?.enemyDamage(n);p.hp=Math.max(0,p.hp-n);player.inv=.8;shake=.17;burst(player.x,player.y,'#ff647d',12);sound(90,.15,'sawtooth',.06);if(ldGear==='medkit'&&!ldKitUsed&&p.hp&&p.hp<p.maxhp*.4){p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;toast('TÚI CỨU THƯƠNG · +35 HP')}else toast('−'+n+' HP');if(!p.hp)finish(false)}
 function jump(){if(mode!=='play'||player.jumps>=2)return;player.vz=player.ground?248:210;player.ground=false;player.jumps++;sound(280,.1,'triangle')}
 function dash(){if(mode!=='play'||dashCD>0||party[active].energy<18)return;dashCD=.8*(ldHas('haste')?.72:1);party[active].energy-=18;globalThis.Q76Beat?.begin();globalThis.Q78Hem?.dash();player.dash=.20;player.inv=Math.max(player.inv,.26);ring(player.x,player.y,globalThis.Q59FX?.cosmetic?.(active)?.[0]||'#b4e8bc',35,.28);sound(170,.13,'sawtooth',.04)}
-function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=1.1;shake=.3;const tint=globalThis.Q59FX?.cosmetic?.(active)?.[0]||chars[active].color;ring(player.x,player.y,tint,145,.7);burst(player.x,player.y,tint,48);sound(100,.55,'sawtooth',.06);toast('TIẾN HÓA · '+chars[active].evolution.toUpperCase());if(active===5)globalThis.QGhost.evolve()}
+function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=1.1;shake=.3;const tint=globalThis.Q59FX?.cosmetic?.(active)?.[0]||chars[active].color;ring(player.x,player.y,tint,145,.7);burst(player.x,player.y,tint,48);sound(100,.55,'sawtooth',.06);toast(duyForm994(active)?.title.toUpperCase()||'TIẾN HÓA · '+chars[active].evolution.toUpperCase());if(active===5)globalThis.QGhost.evolve()}
 function scan(){if(mode!=='play')return;if(ldTryInteract())return;if(scanCD>0)return;scanCD=.9;let p=player,range=ldHas('photo')||ldHas('lens')?130:82,picked=false;for(let s of specimens){if(!s.got&&dist(s,p)<range&&visible(p,s)){s.got=true;archive.push({name:s.name,type:s.type,desc:s.desc});globalThis.Q82?.event('scan');if(ldHas('lens'))ldResearch++;gainCharge(8);picked=true;burst(s.x,s.y,'#d4edff',17);toast('ĐÃ GHI HỒ SƠ · '+s.name)}}for(let e of targets(p,160)){e.marked=5;e.stun=.8}ring(p.x,p.y,'#79ebd0',range,.48);sound(625,.2,'triangle');if(!picked)toast('QUÉT · ĐÁNH DẤU DỊ THỂ GẦN')}
 function collect(){let p=player;for(let c of crystals)if(!c.got&&dist(c,p)<29&&p.z<65){c.got=true;found++;totalCrystals++;globalThis.Q98Song?.wake(c);globalThis.Q82?.event('gem');ldOnCrystal();c.type==='blood'?blood++:iron++;gainCharge(8);burst(c.x,c.y,c.type==='blood'?'#ff6380':'#b5fc74',16);if(!globalThis.Q59Sound?.play('pickup',active,{x:c.x,y:c.y,kind:c.type,count:found}))sound(700,.2,'sine',.06);toast('TINH THỂ · '+found+'/'+level.required)}for(let h of heals){let c=party[active];if(!h.got&&dist(h,p)<28&&c.hp<c.maxhp){h.got=true;const amount=h.heal||30;c.hp=Math.min(c.maxhp,c.hp+amount);toast('HỒI PHỤC +'+amount+' HP');burst(h.x,h.y,'#88e5bb',12);globalThis.Q59Sound?.play('pickup',active,{x:h.x,y:h.y,kind:'health'})}}
  closestSample=specimens.find(s=>!s.got&&dist(s,p)<(ldHas('lens')||ldHas('photo')?130:82));nearExit=dist(p,EXIT)<83;let el=$('prompt');el.classList.toggle('hidden',!closestSample&&!nearExit);if(closestSample)el.textContent='E · QUÉT '+closestSample.name;else if(nearExit)el.textContent=ldReady()?'ĐÃ ĐỦ MỤC TIÊU · TIẾN VÀO CỔNG':'CỔNG KHÓA · '+ldGoal();ldPrompt();if(dist(p,EXIT)<42&&ldReady())finish(true)
@@ -813,7 +814,7 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
   const move=attack?'attack':g.air||bound?'jump':running||dash?'run':'idle';
   if(i===0){
    const k=guard?2:skins.frame(evo,move,g.cycle,step,stroke);
-   painted=skins.ink(ctx,skins.current,evo,k,0,0,evo?84:75,face,alpha);
+   painted=skins.ink(ctx,skins.current,evo,k,0,0,skins.duyHeight(evo),face,alpha);
   }else{
    const k=skins.linFrame(move,phase);
    painted=skins.linInk(ctx,equipped,evo,k,0,0,h,face,alpha,Infinity,t);

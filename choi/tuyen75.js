@@ -130,7 +130,9 @@
   const i=unlocked(chosen)?chosen:state.main;
   const focus=document.activeElement;
   G.Q75Team.open({main:i,supports:supports(i),confirmLabel:deploying?'Vào trận':'Lưu đội',
+   rankS:deploying&&G.QRank992?.required(ldContract),
    onConfirm:(lead,bench)=>{
+    if(deploying&&G.QRank992&&!G.QRank992.show(ldContract,lead))return;
     if(!choose(lead,bench))return;
     if(typeof done==='function')done(lead);
     else if(mode==='select')$('pick'+lead)?.click();
@@ -149,12 +151,16 @@
   if(ldAccepted||!ldContract||mode==='entry69'||G.Q59Tap?.active||G.Q75Team?.active)return;
   if(!unlocked(chosen))chosen=state.main;
   const contract=ldContract,phase=mode;
+  const rank=G.QRank992;
+  if(rank?.required(contract)&&!rank.eligible().length){rank.show(contract,chosen);return}
   const go=lead=>{
    if(mode!==phase||ldAccepted||contract!==ldContract||!unlocked(lead))return;
+   if(rank&&!rank.show(contract,lead))return;
    G.Q72Life?.setLead?.(contract,lead);
    return deploy.apply(this,args);
   };
   if(ready===contract&&phase==='brief'){
+   if(rank&&!rank.show(contract,chosen))return;
    if(choose(chosen,supports(chosen)))return go(chosen);
    return;
   }

@@ -146,12 +146,13 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
  if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Né đúng lúc đòn tới, hồi 8 EN · Miễn sát thương 0,26 s',ch.key==='khang'?'Lướt thả bướm gieo bùa lên quái gần bên.':'Lướt theo hướng đang đi']};
  if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
  if(id==='over'){
+  const form=duyForm994(active);
   const bonus=ch.key==='ghost'?'Lê Duy đánh cùng. Nanh Bạc lan sang một mục tiêu lân cận.':ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
    ch.key==='khang'?'Bướm tách 3 luồng, mỗi luồng gây 68% sát thương.':'';
-  return {name:'Quá tải · '+ch.evolution,he,rows:[
-   evo?'Đang tiến hóa · còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4',
+  return {name:form?.title||'Quá tải · '+ch.evolution,he,rows:[
+   evo?'Đang '+(form?.name.toLowerCase()||'tiến hóa')+' · còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4',
    'Kéo dài '+EVOTIME+' s · Sát thương ×1,8 · Tốc độ ×1,16',
-   bonus||'Cần 100% năng lượng tiến hóa và 4 đòn trúng']};
+   bonus||(form?'Cần đầy thanh lực và 4 đòn trúng.'+(form.sixArms?' Ra chiêu để hiện sáu tay.':''):'Cần 100% năng lượng tiến hóa và 4 đòn trúng')]};
  }
  if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[ldGear==='medkit'?(ldKitUsed?'Đã dùng trong hợp đồng này':'Chạm để hồi 35 HP ngay (1 lần)'):'Trang bị bị động, đang có hiệu lực',g.desc]}}
  if(id.startsWith('sup')){
@@ -485,15 +486,17 @@ function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&
  if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
 function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
  L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');
+ const form=duyForm994(active),ov=u4$('u4over');
+ const label=form?.title||'Tiến hóa · '+chars[active].evolution;
+ if(ov.getAttribute('aria-label')!==label)ov.setAttribute('aria-label',label);
  let img=u4$('u4faceImg'),src=portraitURL72(active,over>0);
  if(img.getAttribute('src')!==src){
   img.setAttribute('src',src);
-  u4$('u4over').setAttribute('aria-label','Tiến hóa · '+c.evolution);
   u4$('u4attack').setAttribute('aria-description',u4SkillInfo('attack').rows[2]);
  }
- u4$('u4name').textContent=c.name+(over>0?' · TIẾN HÓA':'');u4$('u4hp').style.width=clamp(c.hp/c.maxhp*100,0,100)+'%';u4$('u4hpTxt').textContent=Math.ceil(c.hp);u4$('u4en').style.width=clamp(c.energy,0,100)+'%';
+ u4$('u4name').textContent=c.name+(over>0?' · '+(form?.upper||'TIẾN HÓA'):'');u4$('u4hp').style.width=clamp(c.hp/c.maxhp*100,0,100)+'%';u4$('u4hpTxt').textContent=Math.ceil(c.hp);u4$('u4en').style.width=clamp(c.energy,0,100)+'%';
  let ready=charge>=100&&combatHits>=4&&over<=0;u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
- let ov=u4$('u4over');ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?'QUÁ TẢI':combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
+ ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?(form?.upper||'QUÁ TẢI'):combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
  const crew=supports();
