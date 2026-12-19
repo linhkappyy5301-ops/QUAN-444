@@ -9,9 +9,10 @@ Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. C
 Đấu trường cũ (sàn đấu giả lập kiểu cờ tự động) đã được gỡ. **Đấu trường** mới đặt hai đội nhà thám hiểm vào bản đồ của chế độ chính và đánh như một trận trùm.
 
 - Chọn đội trưởng và 2 hỗ trợ trong đủ 6 người. Đấu trường cho mượn cả người chưa tuyển, không đổi hồ sơ tuyển người.
-- Mỗi trận bốc ngẫu nhiên bản đồ (21 khu của chế độ chính) và 3 người của đội đối thủ.
+- Mỗi trận bốc ngẫu nhiên bản đồ (21 khu của chế độ chính) và 3 người của đội đối thủ. Không có nút đổi đối thủ: đã bốc thì giữ nguyên tới khi vào trận, kể cả khi quay lại đổi đội.
+- Đối thủ mạnh ×1,7 so với đội trưởng hiện tại của người chơi: mỗi đối thủ có máu bằng 1,7 lần máu tối đa của đội trưởng, sát thương nhân 1,7 lần tỉ lệ công đã nâng cấp. Ở chế độ Giáp ×80, máu tính theo phần trăm nên chỉ phần sát thương làm trận khó hơn.
 - Đối thủ ra sân lần lượt như trùm, có màn giới thiệu và thanh máu trùm. Hai người chưa ra sân nhảy vào hỗ trợ bằng một chiêu có báo trước. Dưới nửa máu, đối thủ tiến hóa. Sau mỗi chiêu, đối thủ có nhịp **SƠ HỞ** để phản công.
-- Điều khiển, hỗ trợ 1/2, tiến hóa, lướt và Giáp ×80 của chế độ Huyền Thoại giữ nguyên như chế độ chính. Sát thương nhận vào dùng một mức cố định, không theo hạng kèo.
+- Điều khiển, hỗ trợ 1/2, tiến hóa, lướt và Giáp ×80 của chế độ Huyền Thoại giữ nguyên như chế độ chính. Sát thương nhận vào theo mức ×1,7 ở trên, không theo hạng kèo.
 - Không có thưởng hợp đồng và không tính tiến độ tuyển người hay trang phục. Thành tích thắng/thua lưu ở `q444-arena999-v1`. Rút lui giữa trận tính là thua.
 - Đối thủ là BOT. Chưa có PvP giữa hai máy vì game chưa có máy chủ ghép trận.
 

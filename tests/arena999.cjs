@@ -13,9 +13,18 @@ const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,
   for(const id of [3,4,5]){await p.click('[data-hero="'+id+'"]')}
   assert.deepEqual(await p.evaluate(()=>QArena999.state.team),[3,4,5]);
   await p.click('[data-act=find]');await p.waitForSelector('[data-act=go]:not([disabled])');
+  assert.equal(await p.locator('[data-act=reroll]').count(),0,'không có nút đổi đối thủ');
+  const drawn=await p.evaluate(()=>QArena999.state.foes.join());
+  // Quay lại đổi đội rồi tìm lại: đối thủ phải giữ nguyên.
+  await p.click('.a9match [data-act=pick]');await p.click('[data-act=find]');
+  assert.equal(await p.evaluate(()=>QArena999.state.foes.join()),drawn);
+  await p.waitForSelector('[data-act=go]:not([disabled])');
   await p.click('[data-act=go]');await p.waitForFunction(()=>mode==='play'&&boss?.ar,null,{timeout:8000});
   const start=await p.evaluate(()=>({active,sup:supports(),plan:Q4.plan.length,enemies:enemies.length+Q4.spawns.length,foe:boss.hero,crystals:crystals.length}));
   console.log('start',start);
+  const power=await p.evaluate(()=>{const b=boss,pw=QArena999.state.pw,base=b.max/(QHard991.enabled?80:1);return {base,want:Math.round(1.7*party[active].maxhp),force:q4Challenge().force,pw}});
+  console.log('power',power);
+  assert.ok(Math.abs(power.base-power.want)<=2);assert.ok(Math.abs(power.force-1.7*power.pw.atk)<1e-9);
   assert.equal(start.active,3);assert.deepEqual(start.sup,[4,5]);assert.equal(start.plan,1);assert.equal(start.enemies,0);assert.equal(start.crystals,0);
   for(let k=1;k<=3;k++){
    // Giáp ×80 của chế độ Huyền Thoại có thể bọc đối thủ mới ở cú đánh đầu.

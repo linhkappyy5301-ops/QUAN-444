@@ -21,6 +21,11 @@ openBtn.title='Hai đội nhà thám hiểm đấu nhau như trận trùm';
 nav.insertBefore(openBtn,prefs);
 
 const N=6,HEROES=[0,1,2,3,4,5];
+// Đội đối thủ mạnh hơn sức mạnh hiện tại của đội trưởng người chơi ×1,7
+// (máu tối đa và công sau Nâng cấp).
+const POWER=1.7;
+function previewPower(lead){let n=0;try{n=LD.upgrades?.[lead]||0}catch{}return {hp:chars[lead].hp+n*7,atk:(chars[lead].atk+n*2)/chars[lead].atk}}
+function livePower(){const c=party[active],b=chars[active];return {hp:c.maxhp,atk:Math.max(1,c.atk/b.atk)}}
 const short=i=>String(chars[i]?.name||'').replace('QUÁI! ','');
 const face=i=>{try{return portraitURL72(i)}catch{return 'assets/duy-face.png'}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -129,7 +134,7 @@ function makeFoe(id,slot){
  const k=KITS[id],R=Q4.R,p=player||{x:R.x0+60,y:(R.y0+R.y1)/2};
  let best=null;
  for(let j=0;j<24;j++){const c=freeNear(R.x0+80+Math.random()*(R.x1-R.x0-160),R.y0+70+Math.random()*(R.y1-R.y0-140));const d=Math.hypot(c.x-p.x,c.y-p.y);if(!best||d>best.d)best={...c,d};if(d>330)break}
- const hp=Math.round(250*k.hp*ldDifficulty());
+ const pw=A.pw||previewPower(A.team[0]),hp=Math.round(POWER*pw.hp);
  return {x:best.x,y:best.y,z:0,vx:0,vy:0,hp,max:hp,timer:99,action:'arena',flash:0,marked:0,stun:0,frozen:0,dead:false,awake:true,phase:1,face:-1,hero:id,
   name:short(id),
   intro99:{serial:900+slot,name:chars[id].name,tag:'Đội đối thủ · Ra sân '+(slot+1)+'/3',ink:chars[id].color||k.col,glow:'#ff5a4a',h:118},
@@ -214,12 +219,14 @@ function tick(dt){
 }
 // Sát thương nhận vào theo một mức cố định cho đấu trường, không theo hạng kèo.
 if(typeof q4Challenge==='function'){
- const ch0=q4Challenge,rows=new WeakMap();
+ const ch0=q4Challenge,rows=new Map();
  q4Challenge=function(){
   const c=ch0.apply(this,arguments);
   if(!c||!A.live||!ldContract?.arena999)return c;
-  if(!rows.has(c))rows.set(c,{...c,force:1.45,damage:0,cap:.34,hp:0,bossLife:1});
-  return rows.get(c);
+  // Một đối tượng cố định cho mỗi mức sức mạnh, để các module cache theo đối tượng vẫn đúng.
+  const atk=A.pw?.atk||1,key=c.rank+'|'+c.tier+'|'+atk;
+  if(!rows.has(key))rows.set(key,{...c,force:POWER*atk,damage:0,cap:.4,hp:0,bossLife:1});
+  return rows.get(key);
  };
 }
 const update0=update;
@@ -371,13 +378,15 @@ function screenPick(){
 }
 function screenMatch(){
  clearTimeout(matchTimer);
- const m=pickMap();A.zone=m.zone;A.theme=m.theme;A.mapName=m.name;
- A.foes=shuffle(HEROES).slice(0,3);
+ // Đã bốc thì giữ nguyên đối thủ và bản đồ cho tới khi vào trận. Không đổi đối thủ.
+ if(!A.drawn){const m=pickMap();A.drawn={zone:m.zone,theme:m.theme,name:m.name,foes:shuffle(HEROES).slice(0,3)}}
+ const m=A.drawn;A.zone=m.zone;A.theme=m.theme;A.mapName=m.name;A.foes=m.foes.slice();
+ const pw=previewPower(A.team[0]),foeHp=Math.round(POWER*pw.hp);
  const side=(list,foe)=>list.map((id,i)=>'<li style="--hero:'+chars[id].color+'"><img src="'+esc(face(id))+'" alt=""><span><small>'+(foe?'RA SÂN '+(i+1):i?'HỖ TRỢ '+i:'ĐỘI TRƯỞNG')+'</small><b>'+esc(short(id))+'</b></span></li>').join('');
  dlg.innerHTML='<div class="a9wrap a9match searching"><header class="a9head"><div><small>ĐẤU TRƯỜNG · GHÉP TRẬN</small><h2 id="a999title">ĐANG TÌM ĐỐI THỦ…</h2><p class="a9map">Bản đồ: <b>'+esc(m.name)+'</b></p></div><button type="button" class="a9x" data-act="pick" aria-label="Quay lại">×</button></header>'+
   '<section class="a9vs"><div class="a9side blue"><h3>ĐỘI CỦA BẠN</h3><ul>'+side(A.team,false)+'</ul></div><div class="a9mid">VS</div><div class="a9side red"><h3>ĐỘI ĐỐI THỦ · BOT</h3><ul>'+side(A.foes,true)+'</ul></div></section>'+
-  '<p class="a9how">Đối thủ ra sân lần lượt như trùm. Hai người chưa ra sân sẽ nhảy vào hỗ trợ. Hạ đủ 3 người để thắng. Mỗi lần hạ một người, bạn hồi 25 HP.</p>'+
-  '<footer class="a9foot"><button type="button" class="a9ghost" data-act="reroll">Đổi đối thủ</button><button type="button" class="a9go" data-act="go" disabled>VÀO TRẬN →</button></footer></div>';
+  '<p class="a9how"><b>Đối thủ mạnh ×1,7 so với '+esc(short(A.team[0]))+' hiện tại:</b> mỗi người '+foeHp+' máu (bạn '+pw.hp+'), sát thương ×'+(POWER*pw.atk).toFixed(2).replace('.',',')+'. Đối thủ ra sân lần lượt như trùm. Hai người chưa ra sân sẽ nhảy vào hỗ trợ. Hạ đủ 3 người để thắng. Mỗi lần hạ một người, bạn hồi 25 HP.</p>'+
+  '<footer class="a9foot"><button type="button" class="a9ghost" data-act="pick">Đổi đội</button><button type="button" class="a9go" data-act="go" disabled>VÀO TRẬN →</button></footer></div>';
  matchTimer=setTimeout(()=>{const w=dlg.querySelector('.a9match');if(!w)return;w.classList.remove('searching');const h=by('a999title');if(h)h.textContent='ĐÃ TÌM THẤY ĐỐI THỦ';const go=dlg.querySelector('[data-act=go]');if(go){go.disabled=false;go.focus()}},1100);
 }
 function showResult(){
@@ -398,6 +407,7 @@ function launch(){
  const c=ldMake('A',0);
  Object.assign(c,{arena999:true,boss:true,zone:A.zone,c:0,s:0,k:0,optS:0,optK:0,special:false,song:null,dem:null,a5:null,do99:false,boss997:undefined,
   risk68:0,mod:null,coins:0,xp:0,bonus:0,title:'Đấu trường · '+(A.mapName||''),cat:'Đấu trường',condition:'3 đấu 3 · đội BOT'});
+ A.drawn=null;A.pw=previewPower(A.team[0]);
  A.contract=c;A.on=true;A.pending=c;A.live=true;
  if(dlg.open)dlg.close();
  try{
@@ -419,12 +429,16 @@ function launch(){
   return;
  }
  A.lead=0;
+ // Tính lại theo sức mạnh thật sau khi vào trận (Nâng cấp đã cộng vào đội trưởng).
+ const pw=livePower(),b=boss;
+ if(b?.ar&&!b.dead&&A.pw?.hp){const f=pw.hp/A.pw.hp;b.hp=Math.round(b.hp*f);b.max=Math.round(b.max*f)}
+ A.pw=pw;
 }
 function act(a){
  if(a==='close'){clearTimeout(matchTimer);dlg.close();return}
  if(a==='pick'||a==='team'){clearTimeout(matchTimer);if(A.on&&!A.live)leave(true);screenPick();if(!dlg.open)dlg.showModal();return}
  if(a==='random'){A.team=shuffle(HEROES).slice(0,3);seat=0;screenPick();return}
- if(a==='find'||a==='reroll'){screenMatch();return}
+ if(a==='find'){screenMatch();return}
  if(a==='go'){launch();return}
  if(a==='again'){leave(true);screenMatch();if(!dlg.open)dlg.showModal();return}
  if(a==='menu'){leave(true);return}
