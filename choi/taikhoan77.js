@@ -231,26 +231,54 @@
  }
 
  // ---------- Settings: account, transfer code, restart ----------
- const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+ const b64e=s=>{
+  const bytes=new TextEncoder().encode(s);let out='';
+  for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(out);
+ };
  const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
  function transfer(){
   const a=acct();
-  let code='';try{code='Q444-'+b64e(JSON.stringify({v:2,season:Q98Save.season,name:a.name,data:snapshot()}))}catch{}
+  let code='';try{code='Q444-'+b64e(JSON.stringify({v:2,season:Q98Save.season,name:a.name,at:Date.now(),data:snapshot()}))}catch{}
   const d=dialog('tk77code',
    '<header>QUẬN 444　/　MÃ CHUYỂN MÁY</header><h2>Mã chuyển máy</h2>'+
    '<p class="tk77lead">Chép mã này sang máy khác, mở Cài đặt → Mã chuyển máy → Dán mã. Mã chứa toàn bộ tiến trình của “'+esc(a.name)+'”, đừng đưa cho người lạ.</p>'+
-   '<textarea id="tk77text" rows="4" spellcheck="false" aria-label="Mã chuyển máy">'+esc(code)+'</textarea><p class="tk77err" role="alert"></p>'+
+   '<div class="tk77row"><button type="button" id="saveFile77">Tải tệp lưu</button><button type="button" id="openFile77">Mở tệp lưu</button><input hidden type="file" id="file77" accept=".txt,text/plain"></div><textarea id="tk77text" rows="4" spellcheck="false" aria-label="Mã chuyển máy">'+esc(code)+'</textarea><p class="tk77err" role="alert"></p>'+
    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77copy">Chép mã</button><button type="button" class="tk77ghost" id="tk77paste">Dán mã vào tài khoản này</button><button type="button" class="tk77go" id="tk77ok">XONG</button></div>');
   const ta=d.querySelector('textarea'),err=d.querySelector('.tk77err');
   d.querySelector('#tk77ok').onclick=()=>d.close();
+  const file=d.querySelector('#file77'),paste=d.querySelector('#tk77paste');
+  const lock=()=>{ta.readOnly=true;for(const id of ['tk77copy','saveFile77','openFile77'])d.querySelector('#'+id).disabled=true};
+  if(!code){err.textContent='Chưa tạo được mã. Hãy thử lại.';d.querySelector('#saveFile77').disabled=true;d.querySelector('#tk77copy').disabled=true}
+  d.querySelector('#saveFile77').onclick=()=>{
+   const url=URL.createObjectURL(new Blob([code],{type:'text/plain'})),link=doc.createElement('a');
+   link.href=url;link.download='Quan444-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';
+   d.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  };
+  d.querySelector('#openFile77').onclick=()=>file.click();
+  file.onchange=async()=>{
+   const f=file.files[0];file.value='';if(!f)return;
+   if(f.size>8000000){err.textContent='Tệp quá lớn.';return}
+   try{ta.value=(await f.text()).trim();paste.click()}catch{err.textContent='Không đọc được tệp.'}
+  };
   d.querySelector('#tk77copy').onclick=async()=>{ta.value=code;ta.select();try{await navigator.clipboard.writeText(code);err.textContent='Đã chép.'}catch{try{doc.execCommand('copy');err.textContent='Đã chép.'}catch{err.textContent='Hãy tự chọn và chép mã.'}}};
   d.querySelector('#tk77paste').onclick=()=>{
-   if(ta.value.trim()===code){ta.value='';ta.focus();err.textContent='Xóa ô, dán mã từ máy kia rồi bấm lại.';return}
+   if(code&&ta.value.trim()===code){ta.value='';ta.focus();err.textContent='Xóa ô, dán mã từ máy kia rồi bấm lại.';return}
    let p;try{p=JSON.parse(b64d(ta.value.trim().replace(/^Q444-/,'').replace(/\s+/g,'')))}catch{}
    if(p&&(p.v===1||p.v===2&&p.season!==Q98Save.season)){err.textContent='Mã của mùa cũ. Hãy lấy mã từ bản 9.8.';return}
    if(!p||p.v!==2||!p.data||typeof p.data!=='object'||Array.isArray(p.data)||!Object.keys(p.data).some(mine)){err.textContent='Mã không đọc được. Kiểm tra đã chép đủ chưa.';return}
-   hold(d.querySelector('#tk77paste'),'Giữ để thay tiến trình',()=>{
-    write(BAK+store.cur,{at:Date.now(),data:snapshot()});clearLive();restore(p.data);reload();
+   let profile;try{profile=JSON.parse(p.data['qt444-living-v1'])}catch{}
+   if(!profile||typeof profile!=='object'||!Number.isFinite(profile.coins)||!Number.isFinite(profile.completed)||Object.entries(p.data).some(([k,v])=>!mine(k)||typeof v!=='string')){
+    err.textContent='Bản lưu thiếu dữ liệu. Tiến độ hiện tại vẫn được giữ.';return
+   }
+   lock();
+   err.textContent='Nhập '+String(p.name||'Khách').slice(0,30)+' · '+profile.completed+' kèo · '+profile.coins+' xu'+(Number.isFinite(p.at)?' · '+new Date(p.at).toLocaleString('vi-VN'):'')+'. Sẽ thay hồ sơ hiện tại ('+LD.completed+' kèo). Giữ 2 giây để xác nhận.';
+   hold(paste,'Giữ 2 giây để nhập',()=>{
+    const old=snapshot();
+    if(!write(BAK+store.cur,{at:Date.now(),data:old})){err.textContent='Máy thiếu chỗ sao lưu. Chưa thay tiến độ.';return}
+    try{clearLive();restore(p.data)}
+    catch{clearLive();restore(old);err.textContent='Không đủ chỗ nhập. Đã giữ hồ sơ cũ.';return}
+    reload();
    });
   };
  }
@@ -287,15 +315,15 @@
   const bak=read(BAK+store.cur,null);
   box.innerHTML='<div class="tk77btns"><button type="button" data-a="swap">Đổi tài khoản</button><button type="button" data-a="code">'+IC.key+'Mã chuyển máy</button>'+
    (bak?'<button type="button" data-a="undo">'+IC.undo+'Khôi phục bản cũ</button>':'')+
-   '<button type="button" data-a="reset" class="tk77red">Chơi lại từ đầu</button></div>';
-  box.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();sheet.close();({swap:logout,code:transfer,undo,reset:restart})[b.dataset.a]()});
+   '<button type="button" data-a="install">Cài game / Tải offline</button><button type="button" data-a="reset" class="tk77red">Chơi lại từ đầu</button></div>';
+  box.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.preventDefault();sheet.close();({swap:logout,code:transfer,undo,install:()=>location.assign(new URL('../tai/',doc.baseURI)),reset:restart})[b.dataset.a]()});
  }
 
  // ---------- Boot ----------
  // Typing an email must never trigger menu shortcuts (1–8, F, Enter...).
  for(const t of ['keydown','keyup'])G.addEventListener(t,e=>{if(!doc.querySelector('dialog.tk77[open]'))return;e.stopImmediatePropagation();
   if(t==='keydown'&&e.key==='Enter'&&!e.isComposing&&e.target?.form?.classList.contains('tk77form')&&e.target.tagName==='INPUT'){e.preventDefault();e.target.form.requestSubmit()}},true);
- G.addEventListener('pagehide',()=>{if(D)saveD()});
+ G.addEventListener('pagehide',()=>{if(D&&!leaving)saveD()});
  const params=new URLSearchParams(location.search);
  function boot(){
   doc.getElementById('prefs57')?.addEventListener('click',settings,true);
