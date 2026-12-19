@@ -73,7 +73,7 @@
    html='<article><small>'+safe(task.progress)+(task.hero!=null?'   /   '+safe(people[task.hero]):'')+'</small><h3>'+safe(task.title)+'</h3><p>'+safe(task.advice)+'</p></article>'+
      '<div class="pair991">'+btn('go',task.cta+'  ›','go991')+btn('pin',task.id===pinned?'Bỏ ghim':'Ghim mục tiêu')+'</div>'+
      '<div class="pair991">'+btn('list','Mục tiêu khác')+btn('stats',state.rep+' tiếng tăm · '+cl+'/4 manh mối')+'</div>'+
-     '<footer>'+btn('hard','Máu quái ×'+(hard?80:1)+'  ⇄')+'<span>'+(hard?'Ba đòn liên tiếp phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'Chạm để chuyển sang thử thách ×80. Sân tập luôn giữ sức mạnh gốc.')+'</span></footer>';
+     '<footer>'+btn('hard',(hard?'Thử thách Huyền Thoại':'Tiêu chuẩn')+' ⇄')+'<span>'+(hard?'Ba đòn liên tiếp phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'Chạm để chuyển sang Thử thách Huyền Thoại. Sân tập luôn giữ sức mạnh gốc.')+'</span></footer>';
   }
   popup.innerHTML=banner+html;
   popup.querySelector('[data-focus=back]').setAttribute('aria-label','Đóng nhiệm vụ');

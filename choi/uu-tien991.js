@@ -184,7 +184,7 @@
    }else if(duel(id)){
     const armour=G.QHard991.enabled;
     points=armour?score:45;
-    advice=(armour?'':'Đổi máu quái sang ×80. ')+o.goal;
+    advice=(armour?'':'Bật Thử thách Huyền Thoại. ')+o.goal;
     if(id===jet){
      advice+=have===0||have===3?' Dùng U rồi đánh thường khi còn ẩn.':' Né chuẩn rồi đánh trúng trong 2 giây.';
     }else if(id===doom){
@@ -193,7 +193,7 @@
     }else advice+=(have===1||have===5?' Lách nhịp rồi đánh trúng trong 2 giây.':
      have===0||have===3?' Đừng trúng đòn hoặc ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
     if(!armour)action='armour993';
-    cta=armour?'Chọn kèo S':'Bật ×80 · Kèo S';
+    cta=armour?'Chọn kèo S':'Bật Huyền Thoại · Kèo S';
     if(swap){action='skills';cta='Chỉnh chiêu';advice='Gỡ mẫu ở ô U để dùng Ẩn mình. '+advice}
    }else if(tier===3||id==='xuan-ve'){
     advice='Thắng kèo hạng S. '+o.goal;

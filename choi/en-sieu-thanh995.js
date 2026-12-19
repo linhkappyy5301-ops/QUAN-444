@@ -299,7 +299,7 @@
    card.innerHTML='<figure><img alt="Thiện tóc xanh neon, kính liền và chim máy cánh tam giác trên sông Sài Gòn" src="assets/skins/en-sieu-thanh-card.webp?v=996">'+
     '<figcaption>“Nghe tiếng thầy rồi hả? Vậy là né trễ rồi.”</figcaption></figure>'+
     '<section><small>HUYỀN THOẠI &nbsp; / &nbsp; THIỆN TORI</small><h2 id="title995">Én Siêu Thanh</h2>'+
-    '<p>Cho Thiện dẫn đội thắng bốn kèo S ×80. Mỗi kèo hoàn thành một phi vụ theo thứ tự. Thua vẫn giữ mốc đã đạt.</p>'+
+    '<p>Cho Thiện dẫn đội thắng bốn kèo S · Thử thách Huyền Thoại. Mỗi kèo hoàn thành một phi vụ theo thứ tự. Thua vẫn giữ mốc đã đạt.</p>'+
     '<h3>Phá tường âm <span></span></h3><ol></ol>'+
     '<p class="note993">Dùng Ẩn mình (U) rồi đánh thường để phi dao. Né chuẩn rồi đánh trúng trong 2 giây để phản đòn. Bấm Q để hóa chim.</p>'+
     '<button id="closeLamps995" type="button">Về tủ đồ</button></section>';

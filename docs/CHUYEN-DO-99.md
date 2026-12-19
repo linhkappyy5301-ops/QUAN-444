@@ -1,6 +1,6 @@
 # Quận 444 · Chuyến đò 0 giờ
 
-Bản 9.9.6 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+Bản 9.9.7 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
 
 ## Én Siêu Thanh · Huyền thoại của Thiện Tori
 
@@ -155,3 +155,11 @@ node tests/thu-thach995.cjs
 ```
 
 Trong 11 bài Node cũ, nhac791 và q444-duel đạt. Chín bài còn lại gặp cùng lỗi như bản nền 9.9.1. Bốn bài thiếu setAttribute trên phần tử giả, năm bài kiểm tra danh sách script cũ.
+
+## 9.9.7 · Dị thể đặc biệt
+- Tiêu chuẩn / Thử thách Huyền Thoại dùng cùng khóa qt444-hiem991, giữ hệ số và toàn bộ mốc mở skin cũ; không đổi namespace q98.
+- Một kèo săn mới có thể xuất hiện trong mỗi bảng nhận kèo đủ hạng, sau hai kèo đầu. Các boss nhạc, cống B3 và cốt truyện vẫn nguyên.
+- C: Cá Trê Điện (vũng điện, xả điện rồi sơ hở); B: Ông Miếu (giáp đá, nhử đập); A: Rết Ngàn Đốt (giáp trước, đuôi và đào đất); S: Thiên Nhãn (bay, tia ngắm, hạ thấp) và Kẻ Phản Chiếu (lặp đòn sẽ bị phản chiếu, đổi chiêu).
+- Chỉ các map tối có nền xanh/tím dùng vết rách không gian, map khác giữ cổng gốc. Điều kiện mở lối không đổi.
+- Đảo có lối tắt đổi đội trưởng, nâng cấp và luyện kỹ năng; menu hợp đồng có nút đổi thử thách. Đăng xuất bị chặn nếu ghi bản lưu thất bại.
+- Kiểm thử logic Node: boss997, combat992, rank992, thu-thach993/994/995, gia995, ngaytuan992.

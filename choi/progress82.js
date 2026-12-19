@@ -153,16 +153,16 @@
   let steps=!owned&&tier===3?'Thắng '+have+'/'+need+' kèo S':'';
   if(id===fate&&!owned){
    steps=have+'/'+need+' đèn · '+lamps[have][0];
-   goal='Duy dẫn kèo S ×80, hóa quái. '+lamps993[have]+'.';
+   goal='Duy dẫn kèo S · Thử thách Huyền Thoại, hóa quái. '+lamps993[have]+'.';
   }
   if(id===doom&&!owned){
    steps=have+'/'+need+' lời nguyền · '+curses[have][0];
    const task=curses994[have];
-   goal='Duy dẫn kèo S ×80. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
+   goal='Duy dẫn kèo S · Thử thách Huyền Thoại. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
   }
   if(id===jet&&!owned){
    steps=have+'/'+need+' phi vụ · '+sorties[have].name;
-   goal='Thiện dẫn kèo S ×80. '+(have===3?'Né hết, 4 dao ẩn, 3 phản đòn, 30 đòn dạng chim':sorties995[have])+'.';
+   goal='Thiện dẫn kèo S · Thử thách Huyền Thoại. '+(have===3?'Né hết, 4 dao ẩn, 3 phản đòn, 30 đòn dạng chim':sorties995[have])+'.';
   }
   if(!owned&&id==='ben-cang')steps=Math.min(s.weeks,5)+'/5 tuần · Thắng '+marks.sea+'/5 kèo S';
   if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/5 kèo S';

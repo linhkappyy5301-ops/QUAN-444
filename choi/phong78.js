@@ -74,7 +74,7 @@ function cell(i){
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+
   '<b>'+label+' <i></i></b><span class="effect982">'+gain+'</span><span class="price982"></span></button>';
- return '<div id="train78" role="group" aria-label="Nâng cấp và luyện chiêu">'+
+ return '<div id="train78" role="group" aria-label="Quản lý nhân vật"><button type="button" id="captain997" class="captain997">Đổi đội trưởng</button>'+
   action('hqUpgrade','NÂNG CẤP','+7 HP · +2 ATK')+action('train78btn','LUYỆN CHIÊU','Cây kỹ năng')+'</div>';
 }
 function wallet(){
@@ -223,7 +223,7 @@ function decorate(){
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
- by('hqUpgrade').onclick=upgrade;
+ by('hqUpgrade').onclick=upgrade;by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
  dock(opts);
  const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.slice(-1)):0;
  pick(G.Q75?.main??sel,false);

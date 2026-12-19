@@ -182,7 +182,7 @@
  function guide(){
   panel('Sổ tay   /   Dạo phố','Chuyến đò 0 giờ',
    'Kéo cần, chạm đường hoặc dùng WASD. Dấu ! trên đầu người là việc mới. Mũi tên dẫn qua khu kế bên. Đến gần rồi nhấn E hoặc chạm biểu tượng.\n\nĐi phố và cầu bình an miễn lượt. Mỗi ngày nhận lộc một lần ở bất kỳ miếu nào. Muốn đi săn, xem mức máu quái trước khi vào trận.',
-   [['tips',s.tipsOff?'Bật gợi ý':'Ẩn gợi ý',()=>{s.tipsOff=!s.tipsOff;walk()}],['hard','Máu quái ×'+G.QHard991.multiplier+' · Đổi',()=>{G.QHard991.set(!G.QHard991.enabled);guide()}],['places','Bản đồ',map],back],map);
+   [['tips',s.tipsOff?'Bật gợi ý':'Ẩn gợi ý',()=>{s.tipsOff=!s.tipsOff;walk()}],['hard',(G.QHard991.enabled?'Thử thách Huyền Thoại':'Tiêu chuẩn')+' · Đổi',()=>{G.QHard991.set(!G.QHard991.enabled);guide()}],['places','Bản đồ',map],back],map);
  }
  function localTalk(p){
   const lines={
@@ -248,8 +248,8 @@
   panel('Kèo đặc biệt   /   1 buổi · 2 thủy quái','Dưới lòng bến',
    (lower?'Hạng A · Đội trưởng chọn 3 nhánh để mở kèo S.\n':warn?'Hạng S · Nên đủ 5 nhánh và Nâng cấp 5/5.\n':'')+
    'Hạ Cá Nuốt Chuông, xem manh mối rồi tìm Long Đò. Đưa thư cho chú Bảy khi nước rút.'+
-   (hard?'\n\nMáu quái ×80. Đánh liên tiếp ba đòn vào cùng mục tiêu để phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'\n\n'+(touch()?'Giữ Đánh để ra đòn. Bấm Lướt tránh vùng đỏ.':'Giữ J để đánh. Nhấn K để lướt khỏi vùng đỏ.')),
-   [['accept',lower?'Xuống B3 · Hạng A':'Xuống cống B3',launch],['hard',hard?'Chuyển về máu ×1':'Bật máu quái ×80',()=>{G.QHard991.set(!hard);hunt()}],['later','Ở lại trên bến',()=>walk()]]);
+   (hard?'\n\nThử thách Huyền Thoại. Đánh liên tiếp ba đòn vào cùng mục tiêu để phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'\n\n'+(touch()?'Giữ Đánh để ra đòn. Bấm Lướt tránh vùng đỏ.':'Giữ J để đánh. Nhấn K để lướt khỏi vùng đỏ.')),
+   [['accept',lower?'Xuống B3 · Hạng A':'Xuống cống B3',launch],['hard',hard?'Chuyển về Tiêu chuẩn':'Bật Thử thách Huyền Thoại',()=>{G.QHard991.set(!hard);hunt()}],['later','Ở lại trên bến',()=>walk()]]);
  }
  function launch(){
   save();close(false);

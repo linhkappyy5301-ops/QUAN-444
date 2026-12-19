@@ -963,7 +963,7 @@
    slip('street99','map','Vào phố',G.QDo99?.invitation()||'Chuyến đò')+
    slip('guide92','book','Cách chơi','Dẫn đường')+'</nav>';
   return '<div class="l72wrap l72isle home86 '+(night?'dark72':'')+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Quản lý nhân vật">'+button('team997','Đổi đội trưởng')+button('stats997','Nâng cấp')+button('skill997','Luyện kỹ năng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
  function extras86(){
@@ -1202,6 +1202,8 @@
   }
   if(cmd==='skin'){G.Q444Skins?.open('hip-hop');return}
   if(cmd==='street99'){close();if(!G.QDo99?.enter(true))ldHQ();return}
+  if(cmd==='team997'){close();ldHQ();G.Q75?.openTeam(()=>ldHQ());return}
+  if(cmd==='stats997'||cmd==='skill997'){close();ldHQ();setTimeout(()=>{G.Q78Phong?.select(G.Q75?.main??chosen);if(cmd==='skill997')G.Q78Phong?.train();else by('hqUpgrade')?.focus()},80);return}
   if(cmd==='hq'){close();ldHQ();return}
   if(['home','extras','crew','studio','book','radio'].includes(cmd)){
    if(view==='home')signal('leaf');
