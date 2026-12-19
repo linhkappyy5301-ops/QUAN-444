@@ -174,7 +174,8 @@ const guestKeys=['q444-skin-thien-v1','q444-skin-khang-v1'];
 const guestChoice=['original','original'];
 const spring=id=>id==='thien-dieu-xuan-ve'||id==='tiet-thanh-minh';
 const hasReel=id=>id===jet||spring(id)||!!reward(id);
-const currentGuest=i=>(i===3||i===4)&&globalThis.Q75?.unlocked(i)?guestChoice[i-3]:'original';
+let borrowing=-1;
+const currentGuest=i=>(i===3||i===4)&&(borrowing===i||globalThis.Q75?.unlocked(i))?guestChoice[i-3]:'original';
 function setGuest(i,id){
  if((i!==3&&i!==4)||!Object.hasOwn(guestNames[i-3],id)||!canWear(id,i))return false;
  guestChoice[i-3]=id;
@@ -183,6 +184,19 @@ function setGuest(i,id){
  return true;
 }
 const api={duyHeight,thienNames:guestNames[0],khangNames:guestNames[1],currentGuest,setGuest,dacolNames,dacolFile,setDacol,get currentDacol(){return selectedG},dungNames,get currentDung(){return selectedD},setDung,dungFrame:linFrame,dungInk:linInk,linNames,get currentLinh(){return selectedL},setLinh,linFrame,linInk,actorLinh,names,get current(){return selected},set,frame,ink,actor,ready,warm};
+// Đấu trường: mặc tạm một skin cho một lần vẽ (đội đối thủ). Không lưu, không đổi skin của người chơi,
+// không cần sở hữu. Gọi lồng nhau hoặc khi đang vẽ người khác đều trả lại đúng lựa chọn cũ.
+const borrowNames=i=>[names,dungNames,linNames,guestNames[0],guestNames[1],dacolNames][i];
+api.skinIds=i=>Object.keys(borrowNames(i)||{});
+api.preload=(i,id)=>{try{if(i===0)warm(id);else if(i===1||i===2){linForm(id);linForm(id,true)}else if(i===5)globalThis.QGhost?.skinSet?.(id);else if(i===3&&id===jet)void globalThis.Q995Jet?.loaded}catch{}};
+api.borrow=(i,id,draw)=>{
+ const list=borrowNames(i);
+ if(!list||!Object.hasOwn(list,id)||borrowing>=0)return draw();
+ const old=[selected,selectedD,selectedL,guestChoice[0],guestChoice[1],selectedG][i];
+ const put=v=>{if(i===0)selected=v;else if(i===1)selectedD=v;else if(i===2)selectedL=v;else if(i===3||i===4)guestChoice[i-3]=v;else{selectedG=v;globalThis.QGhost?.equipSkin?.(v)}};
+ borrowing=i;put(id);
+ try{return draw()}finally{put(old);borrowing=-1}
+};
 globalThis.Q444Skins=api;
 const previewRequests=new WeakMap();
 api.rewardPreview=(canvas,id,evo=false)=>{

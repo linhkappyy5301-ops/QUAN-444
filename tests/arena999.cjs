@@ -10,10 +10,19 @@ const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,
   await p.goto(url+'?khach=1',{waitUntil:'load'});await p.waitForTimeout(1500);
   assert.equal(await p.locator('#arena998Open').count(),0,'đấu trường cũ phải bị gỡ');
   await p.click('#arena999Open');
+  // Hồ sơ mới chỉ có Lê Duy: 5 người còn lại bị khóa, đội chỉ có 1 người.
+  assert.equal(await p.locator('.a9hero.locked').count(),5);
+  assert.deepEqual(await p.evaluate(()=>QArena999.state.team),[0]);
+  await p.click('#arena999 [data-act=close]');
+  await p.evaluate(()=>{LD.roster75.joined.push(3,4,5);ldSave()});
+  await p.click('#arena999Open');
   for(const id of [3,4,5]){await p.click('[data-hero="'+id+'"]')}
   assert.deepEqual(await p.evaluate(()=>QArena999.state.team),[3,4,5]);
   await p.click('[data-act=find]');await p.waitForSelector('[data-act=go]:not([disabled])');
   assert.equal(await p.locator('[data-act=reroll]').count(),0,'không có nút đổi đối thủ');
+  const vs=await p.locator('#arena999').innerText();
+  assert.doesNotMatch(vs,/máu|sát thương|công /i,'không lộ chỉ số');
+  assert.equal(await p.evaluate(()=>QArena999.state.foeRank),await p.evaluate(()=>ldRank()));
   const drawn=await p.evaluate(()=>QArena999.state.foes.join());
   // Quay lại đổi đội rồi tìm lại: đối thủ phải giữ nguyên.
   await p.click('.a9match [data-act=pick]');await p.click('[data-act=find]');
@@ -22,9 +31,9 @@ const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,
   await p.click('[data-act=go]');await p.waitForFunction(()=>mode==='play'&&boss?.ar,null,{timeout:8000});
   const start=await p.evaluate(()=>({active,sup:supports(),plan:Q4.plan.length,enemies:enemies.length+Q4.spawns.length,foe:boss.hero,crystals:crystals.length}));
   console.log('start',start);
-  const power=await p.evaluate(()=>{const b=boss,pw=QArena999.state.pw,base=b.max/(QHard991.enabled?80:1);return {base,want:Math.round(1.7*party[active].maxhp),force:q4Challenge().force,pw}});
+  const power=await p.evaluate(()=>{const b=boss,pw=QArena999.state.pw,base=b.max/(QHard991.enabled?80:1);return {base,want:Math.round(2*party[active].maxhp),force:q4Challenge().force*ldDifficulty(),pw}});
   console.log('power',power);
-  assert.ok(Math.abs(power.base-power.want)<=2);assert.ok(Math.abs(power.force-1.7*power.pw.atk)<1e-9);
+  assert.ok(Math.abs(power.base-power.want)<=2);assert.ok(Math.abs(power.force-2*power.pw.atk)<1e-9);
   assert.equal(start.active,3);assert.deepEqual(start.sup,[4,5]);assert.equal(start.plan,1);assert.equal(start.enemies,0);assert.equal(start.crystals,0);
   for(let k=1;k<=3;k++){
    // Giáp ×80 của chế độ Huyền Thoại có thể bọc đối thủ mới ở cú đánh đầu.

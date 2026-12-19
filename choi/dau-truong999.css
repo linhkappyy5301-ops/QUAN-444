@@ -1,17 +1,6 @@
 /* QUẬN 444 · 9.9.9 · Đấu trường hai đội thám hiểm */
-#app #overlay #titleScreen #nav57{grid-template-columns:repeat(2,minmax(0,1fr))}
-#app #overlay #titleScreen #nav57 #start{grid-column:1/-1}
-#app #overlay #titleScreen #nav57 #life72Open{grid-column:1;grid-row:2;font-size:clamp(12px,5.2cqw,21px)}
-#app #overlay #titleScreen #nav57 #arena999Open{grid-column:2;grid-row:2}
-#app #overlay #titleScreen #nav57 #prefs57{grid-column:1/-1;grid-row:3}
-#app #overlay #titleScreen #nav57 #arena999Open{
- display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
- padding:5px 3%;min-width:0;white-space:normal;font-size:clamp(12px,5.2cqw,21px);
- color:#ffd19b;border-color:#9a704a;background:#241c18
-}
-#app #overlay #titleScreen #nav57 #arena999Open small{
- display:block;font:600 clamp(9px,3.1cqw,13px)/1.15 var(--face,system-ui);letter-spacing:0;text-transform:none;color:#d9bda0
-}
+/* Nút menu: kiểu dáng được chép từ nút PVE lúc chạy (dau-truong999.js · cloneMenuStyle). */
+#app #overlay #titleScreen #nav57 #arena999Open{--label96:#ffb08f}
 
 #arena999{
  --bg:#0d0f10;--panel:#161b1b;--line:#4c574f;--text:#f1eadb;--muted:#aeb6ad;--blue:#8fdcff;--red:#ff8a73;--gold:#f2c27a;
@@ -74,6 +63,17 @@
 #arena999 .a9how{border-left:3px solid #c9945a;padding-left:10px}
 #arena999 .a9result.win h2{color:#b8f78a}
 #arena999 .a9result.loss h2{color:#ff8a73}
+#arena999 .a9rank{display:inline-grid;place-items:center;width:1.9em;height:1.9em;margin-right:.5em;vertical-align:middle;border-radius:3px;font:900 13px/1 system-ui;color:#101210;background:var(--rk,#8c9a8f);box-shadow:inset 0 -3px #0005,0 0 0 1px #000}
+#arena999 .a9rank.big{width:64px;height:64px;font-size:34px;margin:0;flex:none;border-radius:6px;box-shadow:inset 0 -6px #0005,0 0 0 2px #000,0 0 24px var(--rk)}
+#arena999 .rF{--rk:#8c9a8f}#arena999 .rE{--rk:#9fc98a}#arena999 .rD{--rk:#6fd3a8}#arena999 .rC{--rk:#6fb8ff}#arena999 .rB{--rk:#b597ff}#arena999 .rA{--rk:#ffb45c}#arena999 .rS{--rk:#ff5a4a;color:#fff6e8}
+#arena999 .a9me{display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#121716}
+#arena999 .a9me>div{display:flex;flex-direction:column;gap:2px}
+#arena999 .a9me small{font-size:11px;color:#9fd4b8}
+#arena999 .a9me b{font-size:22px;color:var(--text)}
+#arena999 .a9hero.locked{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+#arena999 .a9hero.locked i{font-size:14px}
+#arena999 .a9skin{color:#ffd38a!important}
+#arena999 .a9side h3{display:flex;align-items:center}
 @media (max-width:700px){
  #arena999 .a9pick{grid-template-columns:1fr}
  #arena999 .a9roster{grid-template-columns:1fr 1fr}
