@@ -127,7 +127,7 @@
    target.alive=false;target.lives--;target.ko++;target.respawn=target.lives>0?3.2:0;
    const killer=units.find(u=>u.side!==target.side&&u.alive&&dist(u,target)<150);
    if(killer)killer.energy=Math.min(100,killer.energy+18);
-   if(target.side==='blue'&&target.slot===0){const next=units.findIndex(u=>u.side==='blue'&&u.alive);if(next>=0)active=next}
+   if(target.side==='blue'&&units.indexOf(target)===active){const next=units.findIndex(u=>u.side==='blue'&&u.alive);if(next>=0)active=next}
   }
  }
  function dash(u,dx,dy){
