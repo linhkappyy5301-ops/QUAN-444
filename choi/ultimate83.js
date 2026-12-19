@@ -4,8 +4,8 @@
  'use strict';
  const G=globalThis,events=new WeakMap(),lengths={hit:.33,rush:.81,claw:.71,crystal:1.32,sample:1.19,evolve:1.36};
  const clock=()=>G.Q4J?.state?.clock??0,skins=G.Q444Skins;
- const fury='bao-luc-va-nghe-thuat';
- const wearing=i=>i===0?(skins?.current===fury||skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
+ const fury='bao-luc-va-nghe-thuat',sun='thien-menh-anh-hung';
+ const wearing=i=>i===0?(skins?.current===sun||skins?.current===fury||skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
  const reduced=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const low=()=>!!(G.Q4J?.state?.reduce||reduced?.matches);
  function trigger(o,i,action){
@@ -14,11 +14,13 @@
   // One apparition per player. Ordinary attacks never erase a spell in flight.
   if(last&&last.i===i&&action==='crystal'&&last.action==='crystal'&&at>=last.at&&at-last.at<.2)return;
   if(action==='hit'&&last&&last.i===i&&last.action!=='hit'&&at>=last.at&&at-last.at<last.span)return;
-  events.set(o,{i,at,span:lengths[action],action});
+  const span=i===0&&skins?.current===sun&&action!=='hit'?Math.max(1.08,lengths[action]):lengths[action];
+  events.set(o,{i,at,span,action});
  }
  const draw=(c,i,part,o)=>{
   c.save();
   try{
+   if(i===0&&o.skin===sun)return G.Q993Sun?.draw(c,part,o);
    if(i===0&&o.skin===fury)return G.Q982Fury?.draw(c,part,o);
    if(i===0&&o.skin==='xuan-ve')return G.Q97Blossom?.draw(c,part,o);
    // Leave headroom for the anglerfish lure in the bounded preview.
@@ -83,14 +85,15 @@
   const attack=s&&(phase<.62||still),p=still?.37:Math.min(phase/.62,1);
   const action=attack?'hit':'idle';
   const lift=jump?21*Math.sin(Math.PI*phase):move==='run'&&!still?Math.abs(Math.sin(cycle*6.28))*6:0;
-  const h=id===fury?(evo?s?153:169:168):linh?s?160:evo?175:169:evo?181:173;
+  const h=id===sun?(s?157:move==='jump'?165:185):id===fury?(evo?s?153:169:168):linh?s?160:evo?175:169:evo?181:173;
   g.save();g.clearRect(0,0,canvas.width,canvas.height);g.scale(canvas.width/260,canvas.height/250);
-  paint(g,i,id,{evo,move:s&&!attack?'idle':move,time:t,cycle,action,p,still,compact:false,preview:true},id===fury?(s?108:130):linh?(s?111:133):141,221-lift,h,Math.floor(t)%3);
+  paint(g,i,id,{evo,move:s&&!attack?'idle':move,time:t,cycle,action,p,still,compact:false,preview:true},id===sun?(evo?138:126):id===fury?(s?108:130):linh?(s?111:133):141,221-lift,h,Math.floor(t)%3);
   g.restore();
  }
  function reel(canvas,i,id,t,still){
   const g=canvas.getContext('2d'),moon=i===2;
   // The wardrobe is a self-contained loop, never a simulated combat input.
+  if(id===sun&&G.Q993Sun)return G.Q993Sun.reel(canvas,t,still,paint);
   if(id===fury&&G.Q982Fury)return G.Q982Fury.reel(canvas,t,still,paint);
   const r=still?(moon?3.74:id==='xuan-ve'?3.84:2.21):t%5.7;
   const phase=r<1.77?0:r<3.14?1:2;

@@ -106,7 +106,7 @@
     const key=attack?'attack':jump||run&&evo&&!dash&&heel>.64&&heel<.95?'jump':run?'run':'idle';
     const cell=skins.frame(evo,key,phase,step,k);
     if(move==='idle')c.rotate(.009*Math.sin(t*3));
-    return skins.ink(c,skin,evo,cell,0,0,h,1,alpha);
+    return skins.ink(c,skin,evo,cell,0,0,h,1,alpha,t);
    }
    if(!evo&&attack&&punch(c,k,step,h))return true;
    const key=(evo?'duy-':'human-')+(run?'run':attack?'attack':jump?'jump':'idle');

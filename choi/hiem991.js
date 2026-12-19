@@ -81,6 +81,7 @@
    a.time=elapsed;
    a.hits=power?0:count;
    if(counter)until=-1;
+   G.Q82?.strike993?.(counter);
    if(power&&!e.dead&&(counter||elapsed-lastLabel>.48)){
     lastLabel=elapsed;
     const tint=counter?'#9ffce2':exposed?'#ffe198':'#ffb882';

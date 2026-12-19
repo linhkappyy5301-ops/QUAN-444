@@ -234,7 +234,7 @@
   desk.classList.remove('running84');
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
-  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.dataset.look82===beast);
+  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.dataset.look82===beast||cv.dataset.look82==='thien-menh-anh-hung');
   G.Q78Album?.illustrate(desk);
   note.textContent=P.storageError?'Máy hết chỗ lưu. Chưa ghi được thay đổi.':message||foot();
   note.classList.toggle('good82',!!message);

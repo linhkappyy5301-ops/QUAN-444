@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUẬN 444 · Kiểm thử Thiên Mệnh Anh Hùng</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11181d;color:#fae5bc;font:14px/1.5 ui-monospace,monospace}
+main{display:flex;align-items:center;gap:12px;padding:8px}#frame{transform-origin:top left;border:0}
+#view{flex:none;overflow:hidden}article{flex:1;overflow-wrap:anywhere}p{margin:5px 0;color:#92d8dc}ol{padding-left:28px;margin:5px 0}
+button{padding:10px 14px;background:#eee;color:#111;border:0}b{font-size:1.2em}li.fail{color:#ff9070}
+@media (max-width:900px){main{flex-direction:column}article{width:100%}}
+</style>
+<main><div id="view"></div><article><b id="status">Đang kiểm tra…</b>
+<p id="detail">Đang tải dữ liệu</p><button id="resume" hidden>Tiếp tục kiểm thử</button><ol id="log"></ol></article></main>
+<script>
+(async()=>{
+'use strict';
+const params=new URLSearchParams(location.search);
+// Fetch the actual title page unchanged, with in-memory storage instead of the
+// player's saves. The loaded app sees the same base URL, room hooks and assets.
+if(params.has('frame')){
+ try{
+  const source="../index.html?khach=1"+(params.has("touch")?"&touch=1":"");
+  const response=await fetch(source,{cache:"no-store"});
+  if(!response.ok)throw Error('index '+response.status);
+  const html=await response.text();
+  history.replaceState(null,"",source);
+  document.open();
+  for(const key of ['sessionStorage','localStorage']){
+   const m=new Map();
+   const mem={get length(){return m.size},key:i=>[...m.keys()][i]??null,
+    setItem:(a,b)=>{m.set(String(a),String(b))},getItem:a=>m.get(String(a))??null,
+    removeItem:a=>{m.delete(String(a))},clear:()=>m.clear()};
+   Object.defineProperty(window,key,{configurable:true,value:mem});
+  }
+  addEventListener('error',e=>parent.qaError(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));
+  addEventListener('unhandledrejection',e=>parent.qaError(String(e.reason)));
+  // This guest owns only the progress explicitly supplied here. The earning
+  // rules have separate tests. Equipment and casts use the game's real controls.
+  window.qaProbe={
+   snapshot(){
+    const s=Q72Life.read();
+    return {mode,week:s.week,slot:s.slot,run:!!s.run,clues:s.clues,rep:s.rep,
+     done:LD.completed,coins:LD.coins,crystals:LD.crystals,accepted:!!ldAccepted,
+     active,over,charge,cool:Q444Next.state.cool.slice(),practice:Q59Tap.active,
+     worn:Q444Skins.current,saved:Q98Save.local.getItem('q444-skin-v1')};
+   },
+   lamps(n){
+    Q82.state.tailor85['thien-menh-anh-hung']=n;
+    ldSave();
+   },
+   second(){
+    Q82.state.second[0]=true;
+    ldSave();
+   }
+  };
+  document.write(html);document.close();
+ }catch(err){parent.qaError(String(err))}
+ return;
+}
+const id=x=>document.getElementById(x),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let errors=[],begin=performance.now(),extra=0;
+function log(s,fail=false){
+ const item=document.createElement('li');item.textContent=s;
+ if(fail)item.className='fail';
+ id('log').append(item);
+}
+window.qaError=s=>{if(!errors.includes(s)&&errors.length<5){errors.push(s);log(s,true)}};
+const frame=document.createElement('iframe');
+const width=Math.max(320,Math.min(1920,Number(params.get('w'))||960)),height=Math.max(320,Math.min(1200,Number(params.get('h'))||540));
+frame.id='frame';frame.width=width;frame.height=height;frame.title='Bản chạy thật';
+const fit=()=>{
+ const wide=innerWidth>900;
+ const scale=Math.min(1,(innerWidth-(wide?345:16))/width,(innerHeight*(wide?.94:.64))/height);
+ id('view').style.width=width*scale+'px';id('view').style.height=height*scale+'px';
+ frame.style.transform='scale('+scale+')';
+};
+fit();addEventListener('resize',fit);
+frame.src='./skin993.html?frame=1'+(params.has('touch')?'&touch=1':'');
+id('view').append(frame);
+const g=frame.contentWindow;
+const all=s=>Array.from(g.document.querySelectorAll(s));
+const visible=e=>e&&!e.disabled&&e.getClientRects().length&&g.getComputedStyle(e).visibility!=='hidden';
+const q=s=>all(s).find(visible);
+const info=()=>g.qaProbe?.snapshot()||{};
+const verify=(ok,s)=>{if(!ok)throw Error(s)};
+const click=(s)=>{const b=q(s);verify(b,'Button missing '+s);b.click()};
+const now=()=>performance.now()-extra;
+const until=async(fn,label,ms=8000)=>{
+ const start=now();
+ do{
+  if(errors.length)throw Error('Runtime error');
+  if(fn())return;
+  await sleep(80);
+ }while(now()-start<ms);
+ throw Error('Timeout '+label);
+};
+const pauses=new Set((params.get('pause')||'').split(','));
+async function pause(name){
+ if(!pauses.has(name))return;
+ pauses.delete(name);const started=performance.now();
+ id('status').textContent='Dừng tại '+name;id('resume').hidden=false;
+ await new Promise(r=>{id('resume').onclick=r});
+ id('resume').hidden=true;id('status').textContent='Đang kiểm tra…';extra+=performance.now()-started;
+ frame.focus();
+}
+const key='thien-menh-anh-hung',dialog='#skin444[open]',option=dialog+' [data-skin="'+key+'"]';
+const equipped='#skinApply444',exit='#skinExit444',move=m=>dialog+' [data-move="'+m+'"]';
+const ready=()=>g.Q444Skins&&g.Q82&&g.Q72Life&&g.Q75&&g.qaProbe&&g.document.readyState!=='loading';
+const nextFrame=()=>new Promise(r=>g.requestAnimationFrame(()=>g.requestAnimationFrame(r)));
+const item=()=>g.Q82.outfit(key);
+function detail(){
+ try{
+  const a=ready()?info():{},s=[a.mode,a.worn,item()?.steps,a.practice?'Tập chiêu · Q '+Math.ceil(a.over)+'s':''];
+  id('detail').textContent=s.filter(Boolean).join(' · ')+' · '+width+'×'+height+' · '+Math.round((now()-begin)/1000)+'s';
+ }catch{}
+}
+function describe(){
+ return all('#tour788 button,dialog[open] button,#dialog button').filter(visible)
+  .slice(-18).map(e=>[e.id||e.dataset.skin||e.dataset.who,(e.innerText||e.title||'').trim().slice(0,27)]
+   .filter(Boolean).join(' ')).join(' / ');
+}
+let profile;
+function account(){
+ const a=info();
+ for(const k of ['week','slot','clues','rep','done','coins','crystals'])
+  verify(a[k]===profile[k],k+' changed '+profile[k]+' → '+a[k]);
+ verify(!a.run&&!a.accepted,'Unexpected contract');
+}
+function inView(s){
+ const e=all(s);
+ verify(e.length===1,'Expected one '+s+' got '+e.length);
+ const r=e[0].getBoundingClientRect();
+ verify(r.width>0&&r.height>0&&g.getComputedStyle(e[0]).visibility!=='hidden','Invisible '+s);
+ verify(r.left>=-2&&r.right<=width+2&&r.top>=-2&&r.bottom<=height+2,
+  'Outside viewport '+s+' · '+[r.left,r.top,r.right,r.bottom].map(Math.round).join(','));
+}
+const surface=document.createElement('canvas');surface.width=200;surface.height=180;
+const pen=surface.getContext('2d',{willReadFrequently:true});
+function inked(canvas){
+ const rgba=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+ let n=0;
+ for(let i=3;i<rgba.length;i+=4)if(rgba[i]>125&&++n>200)return true;
+ return false;
+}
+function atlas(evo,k){
+ pen.clearRect(0,0,surface.width,surface.height);
+ return g.Q444Skins.ink(pen,key,evo,k,100,158,124,1,1,.25)&&inked(surface);
+}
+async function open(){
+ await until(()=>q('#hqSkin'),'wardrobe shortcut');
+ click('#hqSkin');
+ await until(()=>q(dialog)&&q(option),'Duy wardrobe');
+ await nextFrame();inView(option);
+ click(option);
+ await until(()=>q(option+'[aria-pressed=true]')&&q('#reel83'),'skill reel');
+ await nextFrame();
+}
+async function close(){
+ click(exit);await until(()=>!q(dialog)&&q('#hqSkin'),'return from wardrobe');
+ await nextFrame();account();
+}
+function locked(){
+ verify(!item().owned&&!g.Q82.skin(key),'Unissued reward unlocked');
+ verify(!q(equipped)&&!g.Q444Skins.set(key),'Could equip before six lamps');
+ verify(info().worn==='original'&&info().saved!==key,'Preview changed saved skin');
+ account();
+}
+function press(k){
+ for(const kind of ['keydown','keyup']){
+  const target=g.document.activeElement||g.document.body;
+  target.dispatchEvent(new g.KeyboardEvent(kind,{key:k,code:'Key'+k.toUpperCase(),bubbles:true,cancelable:true}));
+ }
+}
+async function spar(){
+ g.qaProbe.second();
+ click('#hqMissions');
+ await until(()=>q('#tap59start')&&info().mode==='select','character select');
+ click('#tap59start');
+ await until(()=>info().mode==='play'&&info().practice&&info().charge===100,'free practice');
+ // Chrome may pause the game on blur while moving focus to the iframe.
+ // Resume only the training room through its own visible control.
+ async function focusPractice(){
+  await nextFrame();
+  if(info().mode==='pause'&&info().practice&&q('#db0')?.innerText.includes('TẬP TIẾP'))click('#db0');
+  await until(()=>info().mode==='play'&&info().practice,'resume practice');
+ }
+ await focusPractice();
+ verify(info().active===0&&info().worn===key,'Wrong hero in free practice');
+ await until(()=>/HÓA THÂN/i.test(g.document.getElementById('transform')?.textContent||'')||
+  /HÓA THÂN/i.test(g.document.getElementById('u4over')?.textContent||''),'Q caption');
+ log('Sân tập · Quái Lê Duy · Hóa thân');
+ await pause('fight');
+ await focusPractice();
+ // Restore the formation after manual inspection, then send the same keys
+ // as the PC client. Check the in-game cooldown receipt of each accepted cast.
+ g.Q59Tap.regroup();await nextFrame();
+ press('q');await until(()=>info().over>0,'Q');
+ await until(()=>/HÓA THÂN/i.test(g.document.getElementById('formName')?.textContent||'')||
+  /HÓA THÂN/i.test(g.document.getElementById('u4name')?.textContent||''),'transformed HUD');
+ await sleep(1250);
+ press('u');await until(()=>info().cool[0]>0,'U cast');await sleep(450);
+ press('i');await until(()=>info().cool[1]>0,'I cast');
+ await sleep(650);
+ verify(info().over>0&&info().worn===key&&item().owned,'Q or outfit missing');
+ log('Q, U, I · chiêu có hiệu lực · không trừ ca');
+ await pause('cast');
+ account();
+}
+const timer=setInterval(detail,210);
+try{
+ await until(()=>ready()&&q('#start'),'boot',36000);
+ verify(g.Q75.count===1&&info().worn==='original','Existing account');
+ click('#start');await until(()=>q('#life72[open] .home86'),'island');
+ q('.week93')?.click();
+ await until(()=>q('#tour788 [data-tour=skip]'),'tutorial');
+ click('#tour788 [data-tour=skip]');
+ await until(()=>!q('#tour788')&&q('.dock92 [data-life=hq]'),'skip');
+ click('.dock92 [data-life=hq]');
+ await until(()=>q('#hqSkin')&&info().mode==='hq','HQ');
+ profile=info();
+ const o=item();
+ verify(o?.hero===0&&o.rarity==='S+'&&o.have===0&&o.need===6,'Wrong catalog '+JSON.stringify(o));
+ verify(g.Q82.outfits().filter(v=>v.id===key).length===1,'Duplicate reward');
+ verify(g.Q82.lamps993?.length===6,'Missing lamp descriptions');
+ log('Trụ sở → Trang phục · Duy · S+ · 0/6');
+ await open();locked();
+ await until(()=>atlas(false,0)&&atlas(true,0),'both sprite sheets',15000);
+ for(const evo of [false,true])for(let k=0;k<(evo?4:9);k++)verify(atlas(evo,k),'Empty sprite '+evo+'/'+k);
+ await until(()=>q('#reel83')&&inked(q('#reel83')),'nonempty skill loop');
+ for(const s of ['#reel83','#trial993','#skinName444','#grade85',move('skill')])inView(s);
+ log('13 tư thế có hình · xem chiêu khi khóa · chưa thể mặc');
+ await pause('selected');
+ click('#trial993');await until(()=>q('#lamps993[open]')&&q('#closeLamps993'),'lamp details');
+ await nextFrame();inView('#closeLamps993');
+ await pause('details');
+ click('#closeLamps993');await until(()=>!q('#lamps993[open]')&&q(dialog),'back to wardrobe');
+ click(move('idle'));
+ await until(()=>q('#skinHuman444')&&q('#skinQuai444')&&inked(q('#skinHuman444'))&&inked(q('#skinQuai444')),'two idle poses');
+ verify(q('#skinEvo444')?.textContent.trim().toUpperCase()==='HÓA THÂN','Hóa thân label');
+ for(const s of ['#skinHuman444','#skinQuai444'])inView(s);
+ await pause('idle');
+ for(const action of ['run','attack','jump']){
+  click(move(action));await nextFrame();
+  verify(q(move(action)+'[aria-pressed=true]'),'Missing preview '+action);
+  await sleep(180);locked();
+ }
+ for(const who of ['dung','linh']){
+  click(dialog+' .skinWho444 button[data-who='+who+']');
+  await until(()=>!all(option).length,'exclusive to Duy');
+  locked();
+ }
+ log('Sáu đèn, dạng thường, Hóa thân · không xuất hiện trong tủ Dũng và Linh');
+ await close();
+ g.qaProbe.lamps(5);await open();locked();verify(item().have===5,'Fifth lamp');
+ await close();
+ g.qaProbe.lamps(6);await open();
+ await until(()=>item().owned&&q(equipped),'unlocked');
+ verify(info().worn==='original','Auto equipped on first preview');
+ click(equipped);
+ await until(()=>info().worn===key&&info().saved===key,'equipped and persisted');
+ await nextFrame();
+ log('Hồ sơ thử • 5/6 khóa, 6/6 mặc được, lưu đúng cho Duy');
+ await pause('equipped');
+ await close();click('#hqSkin');
+ await until(()=>q(option+'[aria-pressed=true]'),'remembered selection');
+ click(dialog+' [data-skin=original]');click(equipped);
+ verify(info().worn==='original'&&info().saved==='original','Restore original');
+ click(option);click(equipped);
+ verify(info().worn===key&&info().saved===key,'Re-equip S+');
+ await close();account();
+ log('Mở lại tủ đồ, đổi bản gốc và mặc lại · giữ tài nguyên');
+ if(params.has('play')||pauses.has('fight')||pauses.has('cast'))await spar();
+ verify(!errors.length,'Runtime errors');
+ id('status').textContent='PASS · THIÊN MỆNH ANH HÙNG';
+}catch(e){
+ id('status').textContent='FAIL · '+String(e.message||e);
+ try{log(describe(),true);if(ready())log(JSON.stringify(info()),true)}catch{}
+}finally{clearInterval(timer);detail()}
+})();
+</script>
+</html>

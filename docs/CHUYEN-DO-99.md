@@ -1,6 +1,25 @@
 # Quận 444 · Chuyến đò 0 giờ
 
-Bản 9.9.2 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+Bản 9.9.3 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+
+## Thiên Mệnh Anh Hùng · S+
+
+Trong một Quận 444 khác, Quái! Lê Duy đã tính sẵn sáu nước đi trước khi Thần Chết kịp vung lưỡi hái. Mỗi ngọn đèn cậu thắp lên là một đường đưa người dân về nhà.
+
+Vào **Trụ sở → Trang phục → Lê Duy → Thiên Mệnh Anh Hùng**, chọn **Ra chiêu** hoặc **Sáu ngọn đèn**. Đường dẫn kết thúc bằng `#thien-menh-anh-hung` mở phần xem thử sau khi chọn hồ sơ và điểm danh. Xem thử miễn phí. Duy dạng người có tóc bạc, kính chữ nhật và khăn cam. Khi mặc, Q đổi tên thành **Hóa thân**. Kính giáp xanh có chấm đỏ, tua đèn phát sáng. Sáu tay năng lượng hiện khi dùng Q, U và I. Trang phục giữ nguyên chỉ số, chi phí và tầm đánh.
+
+Mỗi kèo phải do Duy dẫn đội, hạng S, giáp ×80, có hóa quái và giành chiến thắng. Chỉ xét ngọn đèn kế tiếp. Thua vẫn giữ đèn đã thắp. Không tính sân tập hay giáp ×1.
+
+| Đèn | Mục tiêu trong kèo |
+| --- | --- |
+| 1 · Tia lửa | Nối 12 đòn trúng đích |
+| 2 · Gương sáng | Phản đòn thành công 2 lần |
+| 3 · Bừng lên | Dùng U hoặc I có tốn EN tổng cộng 3 lần |
+| 4 · Rực cháy | Nối 20 đòn trúng đích |
+| 5 · Bất khuất | Không trúng đòn |
+| 6 · Bình minh | Không trúng đòn, nối 15 đòn và phản đòn thành công 2 lần |
+
+Chuỗi đếm đòn Duy đánh trúng trực tiếp, độc lập với số quái bị hạ. Giữ khoảng cách giữa hai đòn dưới 2,8 giây. Trúng đòn sẽ mất chuỗi đang nối. Tự hao máu khi dùng chiêu vẫn giữ chuỗi. Để phản đòn, né chuẩn rồi đánh trúng trong 2 giây. Đủ sáu đèn, mở tủ đồ và chọn **Trang bị**.
 
 ## Bắt đầu trên đảo
 
@@ -60,6 +79,8 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 
 | Đường dẫn | Nội dung |
 | --- | --- |
+| /tests/skin993.html?w=960&h=540&play=1 | Hồ sơ khách tạm, 13 tư thế, hai dạng, sáu đèn, kiểm tra khóa ở 5/6, thử trang bị ở 6/6 và Q, U, I trong sân tập |
+| /tests/skin993.html?w=390&h=844&touch=1&pause=selected,details,idle | Xem chiêu, tranh thẻ và bảng thử thách trên màn hình dọc |
 | /tests/guide991.html?w=390&h=844&touch=1&skip=1 | Hồ sơ mới, bỏ qua, tập thật với D/J/U, về đảo, ba bước chỉ dẫn, giải thích chỉ số, đổi hệ số, ghim, Esc, tập lại không nhân thưởng |
 | /tests/guide991.html?w=844&h=390&touch=1 | Bố cục ngang, la bàn và nhiệm vụ |
 | /tests/trip99.html?direct=1 | Đến bến bằng bản đồ, miếu, chuông, ba thuyền, hai trận, tấm vé, hai lời nhắn và bản đồ cũ |
@@ -68,13 +89,15 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 
 Bài thử chuyến đò dùng hàm kiểm thử để hạ trùm và mô phỏng thua. Nó kiểm tra tiến trình và tọa độ, không đo độ khó với người chơi. Các khung dọc và ngang kiểm tra trên Chrome, chưa xác nhận trên iPhone thật.
 
-Từ thư mục gốc, chạy bốn bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần.
+Từ thư mục gốc, chạy sáu bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần, nhãn Hóa thân cùng quá trình thắp đèn. Bài thử giao diện cấp tạm tiến độ cho hồ sơ khách. Bài thử thu-thach993 kiểm tra từng điều kiện và mô phỏng thắng kèo hai trùm B3 ở đèn cuối bằng hành động chiến đấu.
 
 ```sh
 node tests/combat992.cjs
 node tests/rank992.cjs
 node tests/ap-luc992.cjs
 node tests/ngaytuan992.cjs
+node tests/danh993.cjs
+node tests/thu-thach993.cjs
 ```
 
 Trong 11 bài Node cũ, nhac791 và q444-duel đạt. Chín bài còn lại gặp cùng lỗi như bản nền 9.9.1. Bốn bài thiếu setAttribute trên phần tử giả, năm bài kiểm tra danh sách script cũ.

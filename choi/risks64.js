@@ -87,11 +87,11 @@
   if(id==='attack'&&active===1)d.rows.push('6 ảnh mỗi cuộn · Tự nạp trong 2,2 giây');
   if(active===0&&id==='over'){
    d.rows[1]=EVOTIME+' s · Đòn thường ×2,25 · Tốc độ ×1,16';
-   if(!practice())d.rows.push('Hóa quái −12 HP · Chiêu 1 −6 HP'+(G.Q82Combat?.locked(0,1)?'':' · Chiêu 2 −8 HP'));
+   if(!practice())d.rows.push((wearsDestiny993(0)?'Hóa thân':'Hóa quái')+' −12 HP · Chiêu 1 −6 HP'+(G.Q82Combat?.locked(0,1)?'':' · Chiêu 2 −8 HP'));
   }
   if(id==='attack'&&beast()){
    const atk=Math.round(party[0].atk*(1+buffs.length*.19)*1.8*tuning.bonus);
-   d.rows[0]='Sát thương '+atk+' · Quái thể ×2,25';
+   d.rows[0]='Sát thương '+atk+' · '+chars[0].evolution+' ×2,25';
   }
   return d;
  };
@@ -110,12 +110,14 @@
   pc?.classList.toggle('film64',camera);
   if(camera&&pc)pc.textContent=pc.textContent.replace(' HP',' HP · '+label);
   if(active===0&&!practice()&&over<=0&&charge>=100&&combatHits>=4){
-   const low=party[0].hp<tuning.transform+1;
-   $('transform').textContent=low?'Q · CẦN 13 HP':'Q · HÓA QUÁI −12 HP';
+   const low=party[0].hp<tuning.transform+1,destiny=wearsDestiny993(0);
+   $('transform').textContent=low?'Q · CẦN 13 HP':destiny?'Q · HÓA THÂN −12 HP':'Q · HÓA QUÁI −12 HP';
    const q=$('u4over')?.querySelector('small');
-   if(q)q.textContent=low?'CẦN 13':'−12 HP';
+   if(q)q.textContent=low?'CẦN 13':destiny?'HÓA THÂN':'−12 HP';
+   // Keep the HP charge legible beside the fill gauge on a narrow screen.
+   if(destiny&&$('u4name'))$('u4name').textContent=low?'HÓA THÂN · CẦN 13 HP':'HÓA THÂN · −12 HP';
   }
-  if(beast())$('transform').textContent='QUÁI ×2,25 · '+Math.ceil(over)+'s';
+  if(beast())$('transform').textContent=(wearsDestiny993(0)?'HÓA THÂN':'QUÁI')+' ×2,25 · '+Math.ceil(over)+'s';
   for(let i=0;i<2;i++){
    const b=$('q4skill'+i),cost=price(i);
    if(!b)continue;
