@@ -1,6 +1,7 @@
 'use strict';
 // 2.5D: explicit world-space X/Y/Z meshes, orthographic oblique camera, billboard pixel sprites.
-const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,ID=.555,IZOOM=1.04;
+const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,IZOOM=1.04;
+let ID=.555; // Depth scale. The low camera changes it only while painting a frame.
 const START={x:425,y:373},EXIT={x:1760,y:1100};
 let ixCam=START.x,iyCam=START.y,buildings=[],joy={x:0,y:0,id:null},hudAt=0;
 const SHOP_POS=[[260,333],[685,333],[1130,333],[1575,333],[235,793],[680,793],[1145,793]];

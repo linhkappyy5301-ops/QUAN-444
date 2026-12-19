@@ -508,7 +508,7 @@ function q4Backdrop(t){let R=Q4.R,th=Q4.spec?.theme;
  if(stage){for(let k=0;k<4;k++){box3(R.x0-60,R.y0-50-k*26,110+k*14,R.x1-R.x0+120,18,18,'#26302e','#1a2220','#3a4643')}for(let k=0;k<5;k++){let x=R.x0+60+k*(R.x1-R.x0-120)/4,q=pr(x,R.y0-20,175);light(q[0],q[1],38,'#ffb84a22');ctx.fillStyle='#ffd27a';ctx.fillRect(q[0]-3,q[1],6,3)}return}
  for(let k=0;k<9;k++){let x=R.x0-220+k*((R.x1-R.x0+440)/9),hh=110+hash(k,Q4.idx+3)*190;box3(x,R.y0-150-hash(k,1)*90,0,96+hash(k,4)*40,90,hh,'#151924','#0e1118','#1e2330');for(let j=0;j<7;j++)if(hash(k*7,j)>.62){let q=pr(x+12+(j%3)*26,R.y0-58-hash(k,1)*90,30+j*20);ctx.fillStyle=hash(j,k)>.5?'#e8b06a':'#7fd0c0';ctx.fillRect(q[0],q[1],3,4)}if(k%3===1){let q=pr(x+40,R.y0-60-hash(k,1)*90,hh-20);light(q[0],q[1],30,['#ff4a6a33','#6dffb033','#ffb84a33'][k%3])}}
 }
-function q4BackWall(t){if(globalThis.Q90Canal?.backWall(t))return;let R=Q4.R,th=Q4.spec?.theme,W=R.x1-R.x0;
+function q4BackWall(t){if(globalThis.QClose99?.active||globalThis.Q90Canal?.backWall(t))return;let R=Q4.R,th=Q4.spec?.theme,W=R.x1-R.x0;
  if(th==='kenh'){for(let x=R.x0;x<R.x1;x+=40)box3(x,R.y0-4,0,4,4,26,'#7a7470','#4a4644','#8a8480');front(R.x0,R.y0,22,W,3,'#8a8480');front(R.x0,R.y0,12,W,2,'#6a6460');return}
  let H=stage?84:72,base=stage?'#33433d':'#4a4148';front(R.x0,R.y0,0,W,H,base,'#1a1c20');
  globalThis.Q802Quay?.rear(R,H);
@@ -747,6 +747,7 @@ const wetQuay444=(()=>{
 })();
 drawGround=function(t){
  let R=Q4.R,th=Q4_THEMES[Q4.spec?.theme||'hem'],tiles=th.tiles,id=Q4.spec?.theme;
+ if(!globalThis.QClose99?.ground(t)){
  // Clip sky and far-bank lighting below the opaque part of the pre-baked
  // river. Never clip during a room transition or beyond either plate edge.
  const [left,water]=pr(R.x0,R.y0);
@@ -786,6 +787,7 @@ drawGround=function(t){
  globalThis.Q94Ward?.street();
  globalThis.Q67Street?.deck(t);
  globalThis.Q81Weather?.paint();
+ }
  globalThis.Q59FX?.floorImpact?.();
  if(!globalThis.Q4Street?.rail())q4BackWall(t);
  q4RightWall();

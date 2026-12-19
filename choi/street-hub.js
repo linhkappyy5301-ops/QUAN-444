@@ -948,7 +948,8 @@ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>
  if(open&&stick&&stick.id===e.pointerId)releaseStick();
 });
 window.addEventListener('blur',()=>{if(open)stop()});
-function inject(){const host=document.querySelector('#dialog .ldHQOptions')||document.querySelector('#dialog .ldActions');if(!host||host.querySelector('#streetHubBtn'))return;const b=document.createElement('button');b.id='streetHubBtn';b.innerHTML='<b>VÀO PHỐ</b>';b.title='Cửa hàng và hợp đồng';b.onclick=enter;host.prepend(b)}
+function inject(){const host=document.querySelector('#dialog .ldHQOptions')||document.querySelector('#dialog .ldActions');if(!host||host.querySelector('#streetHubBtn'))return;const b=document.createElement('button');b.id='streetHubBtn';b.innerHTML='<b>VÀO PHỐ</b>';b.title='Chuyến đò 0 giờ · Cửa hàng và hợp đồng';b.onclick=visit;host.prepend(b)}
 const hq=ldHQ,board=ldBoard;ldHQ=function(){hq.apply(this,arguments);inject()};ldBoard=function(){board.apply(this,arguments);inject()};document.getElementById('headquarters').onclick=ldHQ;
-globalThis.Q444StreetHub={enter,releaseInput(){if(open)stop()},get active(){return open},get position(){return{x:px,y:py,zone:area.i,walking,remaining:path.length}},world:{W,H,ZW,ZH,landmarks,missionLoc,clearAt,route,zones,zoneAt,slide,pass}};
+function visit(){if(!globalThis.QDo99?.enter())enter()}
+globalThis.Q444StreetHub={enter:visit,enterClassic:enter,releaseInput(){if(open)stop();globalThis.QDo99?.releaseInput()},get active(){return open||!!globalThis.QDo99?.active},get position(){if(globalThis.QDo99?.active)return globalThis.QDo99.position;return{x:px,y:py,zone:area.i,walking,remaining:path.length}},world:{W,H,ZW,ZH,landmarks,missionLoc,clearAt,route,zones,zoneAt,slide,pass}};
 })();

@@ -913,8 +913,9 @@
   const pin=g&&g.code!=='date82'&&g.key!=='case'?button(g.code,icon('mark')+'<strong>'+esc(g.title)+'</strong><span>'+esc(g.progress)+'</span>'+icon('next'),'pin86'):'';
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
-   slip('hq','fort','Trụ sở','Chọn đội · Vào phố')+
-   slip('guide92','book','Cách chơi','Dẫn đường · Mẹo')+'</nav>';
+   slip('hq','fort','Trụ sở','Đội hình')+
+   slip('street99','map','Vào phố',G.QDo99?.invitation()||'Chuyến đò')+
+   slip('guide92','book','Cách chơi','Dẫn đường')+'</nav>';
   return '<div class="l72wrap l72isle home86 '+(night?'dark72':'')+'" data-screen="home">'+bar+
     '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
@@ -1154,6 +1155,7 @@
    const h=tonight();if(h.kind==='mix')goto('studio');else step(h.kind+'-'+h.i,id);return
   }
   if(cmd==='skin'){G.Q444Skins?.open('hip-hop');return}
+  if(cmd==='street99'){close();if(!G.QDo99?.enter(true))ldHQ();return}
   if(cmd==='hq'){close();ldHQ();return}
   if(['home','extras','crew','studio','book','radio'].includes(cmd)){
    if(view==='home')signal('leaf');
