@@ -134,7 +134,7 @@
   const time=G.Q4J?.state?.clock??a.t;
   const move=dash?'dash':attack||cast||called?'attack':g.air?'jump':fx?.kind==='evolve'?'evolve':g.run?'run':'idle';
   const kind=cast?fx.kind:called?'support':move;
-  const height=evo?(i===2?82:84):[75,70,72][i];
+  const height=i===0&&G.Q444Skins?.duyHeight?G.Q444Skins.duyHeight(evo):evo?(i===2?82:84):[75,70,72][i];
   const skin=(i===2?G.Q444Skins?.currentLinh:i===1?G.Q444Skins?.currentDung:G.Q444Skins?.current)||'original';
   const frame=tick(time),crystal=G.Q444Next?.state?.crystal||0;
   let cell=frames.get(o);

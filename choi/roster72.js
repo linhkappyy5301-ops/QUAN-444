@@ -13,8 +13,10 @@ function showRoster72(d){
  const api=globalThis.Q75;
  const ready=i=>!api||api.unlocked(i);
  const zones=regions72.flatMap(r=>r.zones);
+ const form=duyForm994(0);
+ const cost=(form?.name||'Hóa quái')+(form?' tốn 12 HP.':' tốn máu.');
  const bio=[
-  ['Lê Duy','Cận chiến',wearsDestiny993(0)?'Hóa thân tốn 12 HP. Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. Hóa quái tốn máu.'],
+  ['Lê Duy','Cận chiến',form?.sixArms?cost+' Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. '+cost],
   ['Dũng','Nhiếp ảnh','Dị thể triệu hồi hạ địch giúp Dũng hồi 12 HP.'],
   ['Linh','Cung thủ','Giữ cự ly. Đổi tinh thể để cứu đội.'],
   ['Thiện Tori','Thầy giáo','Phi dao đánh dấu. Ẩn mình rồi Xuyên ảnh.'],
@@ -63,7 +65,7 @@ function showRoster72(d){
    }
   }
   $('stage72').classList.toggle('evolution72',evolved);
-  $('formLabel72').textContent=evolved?'Về dạng thường':wearsDestiny993(shown)?'Xem hóa thân':'Xem tiến hóa';
+  $('formLabel72').textContent=evolved?'Về dạng thường':'Xem '+(duyForm994(shown)?.name.toLowerCase()||'tiến hóa');
   $('form72').setAttribute('aria-pressed',String(evolved));
   $('job72').textContent=evolved?c.evolution:bio[shown][1];
   if(!evolved&&shown<3)globalThis.Q444Skins?.refresh?.();

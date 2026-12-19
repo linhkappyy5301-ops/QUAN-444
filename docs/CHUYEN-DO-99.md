@@ -1,6 +1,25 @@
 # Quận 444 · Chuyến đò 0 giờ
 
-Bản 9.9.3 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+Bản 9.9.4 chạy từ trang gốc và /98/. Người chơi cùng trình duyệt, cùng tên miền và cùng hồ sơ vẫn dùng vùng lưu mùa 98. Bản thử riêng và trang GitHub Pages có vùng lưu tách biệt. Game Quận 4 độc lập vẫn giữ nguyên.
+
+## Không Ngày Trở Về · S+
+
+> “Tui nghe họ kêu cứu bên kia cầu. Tui vẫn châm lửa.”
+
+Duy đã chọn con đường ác. Vào **Trụ sở → Trang phục → Lê Duy → Không Ngày Trở Về**, bấm **Đứng** để đối chiếu hai dạng, **Ra chiêu** để xem chuyển động hoặc **Bốn lời nguyền** để xem thẻ. Liên kết có đuôi `?v=994#khong-ngay-tro-ve` mở thẳng trang phục sau khi chọn hồ sơ và điểm danh. Xem trước miễn phí, không đổi trang phục đang mặc.
+
+Dạng người mặc bomber đỏ đen, đeo kính chữ nhật và để tóc xanh lá neon. Khi mặc, Q đổi thành **Đọa quỷ**. Gai giáp trồi lên, mắt và lõi ngực phát sáng. U để lại ba vệt vuốt, I bổ một đường đỏ xuống đất. Kích thước vẽ riêng của dạng quái giữ nguyên vị trí tiếp đất, vùng va chạm, tầm đánh, chi phí và sát thương.
+
+Cho Duy dẫn đội thắng bốn kèo hạng S ở mức giáp ×80. Mỗi kèo chỉ tính mốc kế tiếp trong bảng. Các đòn trúng và lần dùng U hoặc I tiêu hao năng lượng chỉ tính khi Duy đang ở dạng quái, cộng dồn qua mọi lần bấm Q trong cùng kèo.
+
+| Mốc | Điều kiện |
+| --- | --- |
+| Đói khát | Đánh trúng 16 đòn. |
+| Hiến tế | Dùng U hoặc I tổng cộng 4 lần. |
+| Báo oán | Đánh trúng 18 đòn, trong đó có 2 phản đòn. Né chuẩn rồi đánh trúng trong vòng 2 giây để phản đòn. |
+| Tận diệt | Đánh trúng 30 đòn, dùng U hoặc I tổng cộng 4 lần. Khi ra cổng, Duy còn sống và có tối đa 50% HP. |
+
+Sân tập và giáp ×1 không tính. Thua giữ các mốc đã hoàn tất. Hai trang phục S+ có tiến độ riêng và có thể cùng tiến một mốc trong một kèo. Không cần sở hữu trang phục kia. Sau khi mở, chọn **Trang bị** để mặc, **Xem thẻ** để đọc lại điều kiện.
 
 ## Thiên Mệnh Anh Hùng · S+
 
@@ -79,6 +98,8 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 
 | Đường dẫn | Nội dung |
 | --- | --- |
+| /tests/skin994.html?w=960&h=540&play=1 | Tủ đồ, 13 tư thế mới, đổi giữa hai S+, 3/4 vẫn khóa, 4/4 trang bị được, Q/U/I trong sân tập |
+| /tests/skin994.html?w=390&h=844&touch=1&pause=selected,details,idle,last,equipped | Kiểm tra hai dạng, thẻ, mốc cuối và nút trang bị trên điện thoại |
 | /tests/skin993.html?w=960&h=540&play=1 | Hồ sơ khách tạm, 13 tư thế, hai dạng, sáu đèn, kiểm tra khóa ở 5/6, thử trang bị ở 6/6 và Q, U, I trong sân tập |
 | /tests/skin993.html?w=390&h=844&touch=1&pause=selected,details,idle | Xem chiêu, tranh thẻ và bảng thử thách trên màn hình dọc |
 | /tests/guide991.html?w=390&h=844&touch=1&skip=1 | Hồ sơ mới, bỏ qua, tập thật với D/J/U, về đảo, ba bước chỉ dẫn, giải thích chỉ số, đổi hệ số, ghim, Esc, tập lại không nhân thưởng |
@@ -89,7 +110,7 @@ Chạy máy chủ tĩnh ở gốc kho mã và mở các trang dưới đây. Cá
 
 Bài thử chuyến đò dùng hàm kiểm thử để hạ trùm và mô phỏng thua. Nó kiểm tra tiến trình và tọa độ, không đo độ khó với người chơi. Các khung dọc và ngang kiểm tra trên Chrome, chưa xác nhận trên iPhone thật.
 
-Từ thư mục gốc, chạy sáu bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần, nhãn Hóa thân cùng quá trình thắp đèn. Bài thử giao diện cấp tạm tiến độ cho hồ sơ khách. Bài thử thu-thach993 kiểm tra từng điều kiện và mô phỏng thắng kèo hai trùm B3 ở đèn cuối bằng hành động chiến đấu.
+Từ thư mục gốc, chạy tám bài Node sau để kiểm tra hiệu ứng chiêu, điều kiện vào kèo, hệ số ×1 và ×80, ngày và tuần, nhãn Hóa thân, Đọa quỷ và hai thử thách S+. Bài thu-thach994 mô phỏng năm kèo B3 để xác nhận chỉ mở khi đạt cả điều kiện máu ở lần thắng cuối. Bài thử giao diện cấp tạm tiến độ cho hồ sơ khách. Bài thử thu-thach993 kiểm tra từng điều kiện và mô phỏng thắng kèo hai trùm B3 ở đèn cuối bằng hành động chiến đấu.
 
 ```sh
 node tests/combat992.cjs
@@ -98,6 +119,8 @@ node tests/ap-luc992.cjs
 node tests/ngaytuan992.cjs
 node tests/danh993.cjs
 node tests/thu-thach993.cjs
+node tests/danh994.cjs
+node tests/thu-thach994.cjs
 ```
 
 Trong 11 bài Node cũ, nhac791 và q444-duel đạt. Chín bài còn lại gặp cùng lỗi như bản nền 9.9.1. Bốn bài thiếu setAttribute trên phần tử giả, năm bài kiểm tra danh sách script cũ.

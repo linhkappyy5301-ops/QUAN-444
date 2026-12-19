@@ -248,17 +248,22 @@
  let badge;
  const quest=typeof u4RenderQuest==='function'&&u4RenderQuest;
  function count(){
-  const a=G.Q82?.lampRun993;
-  if(!a){if(badge)badge.hidden=true;return}
+  const a=G.Q82?.lampRun993,curse=G.Q994Abyss?.status();
+  if(!a&&!curse){if(badge)badge.hidden=true;return}
   if(!badge){
    const hub=D.getElementById('u4quest');if(!hub)return;
    badge=D.createElement('div');badge.id='lampRun993';hub.append(badge);
+  }
+  if(!a){
+   badge.hidden=false;badge.className='dark994';
+   if(badge.textContent!==curse)badge.textContent=curse;
+   return;
   }
   const {index,chain,best,counters,casts,hit,evolved,met}=a;
   const n=[12,0,0,20,0,15][index],combo=(best>=n?n:chain)+'/'+n;
   const info=['Nối '+combo,'Phản đòn '+min(2,counters)+'/2','U hoặc I · '+min(3,casts)+'/3','Nối '+combo,'Giữ sạch đòn','Nối '+combo+' · Phản '+min(2,counters)+'/2'][index];
   const lost=index>=4&&hit;
-  const label='S+ · '+(index+1)+'/6 · '+(lost?'Đã trúng đòn':met?'Thắng để thắp đèn':info+(evolved?'':' · Cần Q'));
+  const label='Đèn '+(index+1)+'/6 · '+(lost?'Đã trúng đòn':met?'Thắng để thắp đèn':info+(evolved?'':' · Cần Q'))+(curse?'\n'+curse:'');
   badge.hidden=false;
   if(badge.textContent!==label){
    badge.textContent=label;badge.className=lost?'lost':met?'met':'';
@@ -271,8 +276,10 @@
  // a failed attempt never produces a success message.
  const settle=ldComplete;
  ldComplete=function(){
-  const before=G.Q82.outfit(id).have;
+  const before=G.Q82.outfit(id).have,other=G.Q994Abyss;
+  const old=other&&G.Q82.outfit(other.id)?.have;
   const result=settle.apply(this,arguments);
+  if(mode==='end'&&D.defaultView&&other)other.result(old);
   const item=G.Q82.outfit(id);
   if(mode==='end'&&D.defaultView&&item.have>before){
    const report=D.querySelector('#dialog .report80');
@@ -289,11 +296,12 @@
  };
  // A link to the wardrobe waits for the usual profile and check-in dialogs.
  // Never switch account, consume a turn, grant the item or auto-equip.
- if(D.defaultView&&location.hash==='#'+id){
+ const deepLink=D.defaultView?location.hash.slice(1):'';
+ if(deepLink===id||deepLink==='khong-ngay-tro-ve'){
   const preview=()=>{
    const modal=D.querySelector('dialog[open]');
    if(modal){modal.addEventListener('close',preview,{once:true});return}
-   if(mode==='menu')G.Q444Skins?.open(id);
+   if(mode==='menu')G.Q444Skins?.open(deepLink);
   };
   D.addEventListener('DOMContentLoaded',()=>queueMicrotask(preview),{once:true});
  }

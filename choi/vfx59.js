@@ -9,12 +9,14 @@
  const amber=['#ffc45d','#cd572a','#fff2a4'], ice=['#80dfff','#3661cd','#eeffff'];
  // Reuse the same three inks at the feet, along a projectile and at contact.
  // Trăng Non keeps a distinct colour for each of Linh's three crystals.
+ const abyss=['#eb4126','#83ff28','#e2ffaf'];
  const dawn=['#ffcc55','#07f5a8','#fffbee'];
  const furnace=['#ff3d21','#00cfdb','#fff2ce'];
  const blossom=['#ff669f','#982969','#fff4da'];
  const tide=['#48caff','#155be0','#edffff'], moon=['#bdbaff','#735ddd','#fff0ac'];
  const facets=[moon,['#ffda88','#9d6fe3','#fffae4'],['#86f8d6','#527cca','#effffb']];
  function cosmetic(i,crystal){
+  if(i===0&&G.Q444Skins?.current==='khong-ngay-tro-ve')return abyss;
   if(i===0&&G.Q444Skins?.current==='thien-menh-anh-hung')return dawn;
   if(i===0&&G.Q444Skins?.current==='bao-luc-va-nghe-thuat')return furnace;
   if(i===0&&G.Q444Skins?.current==='xuan-ve')return blossom;
@@ -376,7 +378,7 @@
   if(e.kind==='ult'||e.kind==='support'){
    wave(21+ease(k*1.7)*(e.kind==='ult'?83:115),0,e.pal);
    // The marine outfit has its own three blades behind the player.
-   if((e.pal===furnace&&G.Q982Fury)||(e.pal===tide&&G.Q83Sea)||(e.pal===blossom&&G.Q97Blossom))return;
+   if((e.pal===abyss&&G.Q994Abyss)||(e.pal===furnace&&G.Q982Fury)||(e.pal===tide&&G.Q83Sea)||(e.pal===blossom&&G.Q97Blossom))return;
    claw(e,k,1.24);claw({...e,dir:-e.dir,step:1},k,1.1);return;
   }
   claw(e,k,e.kind==='claw'?1.35:e.strong?1.17:.88);

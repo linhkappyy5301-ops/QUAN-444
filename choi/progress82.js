@@ -69,7 +69,7 @@
  };
  // Six distinct wins. The lamp chain counts direct strikes, not J.combo
  // (which counts kills and would make a 20-chain impossible in most rooms).
- const fate='thien-menh-anh-hung';
+ const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
  const lamps=[
   ['Tia lửa','Nối 12 đòn trúng đích',a=>a.best>=12],
   ['Gương sáng','Phản đòn thành công 2 lần',a=>a.counters>=2],
@@ -79,6 +79,16 @@
   ['Bình minh','Không trúng đòn, nối 15 đòn và phản đòn 2 lần',a=>!a.hit&&a.best>=15&&a.counters>=2]
  ];
  const lamps993=Object.freeze(lamps.map(a=>a[1]));
+ // A separate S+ path. Accumulate only actions in Duy's transformed body,
+ // across every Q in this hunt. Check remaining HP at the actual exit.
+ const curses=[
+  ['Đói khát','Đánh trúng 16 đòn',a=>a.hits>=16],
+  ['Hiến tế','Dùng U hoặc I tốn EN 4 lần',a=>a.casts>=4],
+  ['Báo oán','Đánh trúng 18 đòn và phản đòn 2 lần',a=>a.hits>=18&&a.counters>=2],
+  ['Tận diệt','Đánh trúng 30 đòn, dùng U/I 4 lần và thắng với ≤50% HP',
+   a=>a.hits>=30&&a.casts>=4&&a.hpPct>0&&a.hpPct<=50]
+ ];
+ const curses994=Object.freeze(curses.map(a=>a[1]));
  const catalog=[
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào đá hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,4,'mẫu','Quét 4 tiêu bản trong hợp đồng.'],
@@ -98,7 +108,8 @@
   ['ben-cang',0,4,20,'mốc','Đủ 3 việc/tuần. Duy dẫn kèo S.',port],
   ['trang-non',2,4,10,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
   ['xuan-ve',0,4,5,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.'],
-  [fate,0,5,lamps.length,'đèn','Ánh đèn hy vọng · Hóa thân sáu tay']
+  [fate,0,5,lamps.length,'đèn','Ánh đèn hy vọng · Hóa thân sáu tay'],
+  [doom,0,5,curses.length,'lời nguyền','Đọa quỷ · Giáp gai và đuôi lưỡi hái']
  ];
  const bySkin=new Map(catalog.map(row=>[row[0],row]));
  // Only full, issued 9.8.0/1 receipts carry over. Old D/C wins cannot
@@ -108,7 +119,7 @@
  for(const [id,who,tier,need,,,read] of catalog){
   if(read)continue;
   const count=prior?.[id];
-  if(id===fate)marks[id]=count<=need?number(count,need):0;
+  if(id===fate||id===doom)marks[id]=count<=need?number(count,need):0;
   else if(tier!==3)marks[id]=number(count,need);
   else if(!hero(who)||!Number.isSafeInteger(count)||count<=0)marks[id]=0;
   else if(prior.legend982===true)marks[id]=count<=need?count:0;
@@ -121,14 +132,20 @@
  }
  function outfit(id){
   const row=bySkin.get(id);if(!row)return null;
-  const [,who,tier,need,unit,text]=row,[rarity,tone]=tiers[tier];
+  const [,who,tier,need,unit,text]=row,[rarity,tint]=tiers[tier];
   const have=progress(row),owned=have>=need;
   const names=G.Q444Skins?.[wardrobeKeys[who]];
+  const tone=tier===5?names?.[id]?.[2]||tint:tint;
   let goal=owned&&(who===3||who===4||tier===4)?names?.[id]?.[1]||text:text;
   let steps=!owned&&tier===3?'Thắng '+have+'/'+need+' kèo S':'';
   if(id===fate&&!owned){
    steps=have+'/'+need+' đèn · '+lamps[have][0];
    goal='Duy dẫn kèo S ×80, hóa quái. '+lamps993[have]+'.';
+  }
+  if(id===doom&&!owned){
+   steps=have+'/'+need+' lời nguyền · '+curses[have][0];
+   const task=curses994[have];
+   goal='Duy dẫn kèo S ×80. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
   }
   if(!owned&&id==='ben-cang')steps=Math.min(s.weeks,5)+'/5 tuần · Thắng '+marks.sea+'/5 kèo S';
   if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/5 kèo S';
@@ -147,14 +164,19 @@
   if(i===0){
    feat={contract:ldContract,knife:0,ice:0,lantern:0,bind:0};
    if(ldContract?.rank==='S'&&G.Q75.trial?.lead===0&&G.QHard991?.multiplier===80&&
-      !room?.practice&&eligible()&&!ldRewarded&&marks[fate]<lamps.length){
-    feat.lamp={index:marks[fate],chain:0,best:0,counters:0,casts:0,at:-Infinity,hits:0};
+      !room?.practice&&eligible()&&!ldRewarded){
+    if(marks[fate]<lamps.length)feat.lamp={index:marks[fate],chain:0,best:0,counters:0,casts:0,at:-Infinity,hits:0};
+    if(marks[doom]<curses.length)feat.curse={index:marks[doom],hits:0,casts:0,counters:0,at:-Infinity};
    }
   }
  });
  function lampForRun(){
   return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
     feat?.lamp?.index===marks[fate]?feat.lamp:null;
+ }
+ function curseForRun(){
+  return feat?.contract===ldContract&&G.QHard991?.multiplier===80&&
+    feat?.curse?.index===marks[doom]?feat.curse:null;
  }
  function chain(a){
   return G.Q4J.state.hits===a.hits&&elapsed-a.at<2.8?a.chain:0;
@@ -164,7 +186,12 @@
  function strike993(counter){
   // The blow that kills Cá Nuốt Chuông opens the clue before hitBoss
   // returns. Count it even though the game has already paused for dialogue.
-  if(active!==0||!feat?.lamp||ldRewarded||!eligible())return;
+  if(active!==0||(!feat?.lamp&&!feat?.curse)||ldRewarded||!eligible())return;
+  const c=over>0&&curseForRun();
+  if(c){
+   if(counter)c.counters++;
+   if(elapsed-c.at>=.08){c.at=elapsed;c.hits++}
+  }
   const a=lampForRun();if(!a)return;
   if(counter)a.counters++;
   if(elapsed-a.at<.08)return;
@@ -177,6 +204,15 @@
   const {index,best,counters,casts}=a,{hit,evolved}=run;
   const progress={index,chain:chain(a),best,counters,casts,hit,evolved};
   progress.met=evolved&&lamps[index][2](progress);
+  return progress;
+ }
+ function curseProgress(run){
+  const a=curseForRun();
+  if(!a||run?.lead!==0||ldContract.rank!=='S')return null;
+  const {index,hits,casts,counters}=a,duy=party[0];
+  const hpPct=duy?.maxhp>0?Math.ceil(100*duy.hp/duy.maxhp):0;
+  const progress={index,hits,casts,counters,hpPct,evolved:run.evolved,inForm:active===0&&over>0};
+  progress.met=run.evolved&&curses[index][2](progress);
   return progress;
  }
  function technique(name){
@@ -205,6 +241,7 @@
      if(!run.hit)add(legends.guard);
      if(run.evolved&&G.Q4J.state.maxCombo>=5)add(legends.fury);
      if(lampProgress(run)?.met)add(fate);
+     if(curseProgress(run)?.met)add(doom);
     }
     if(feat?.contract===ldContract){
      if(lead===2&&feat.ice>=3)add(legends.ice);
@@ -340,6 +377,7 @@
   }else if(fighting()&&['scan','gem','skill'].includes(k)){
    if(k==='skill'&&active===0&&(n===0||n===1)){
     const a=lampForRun();if(a)a.casts++;
+    const c=over>0&&curseForRun();if(c)c.casts++;
    }
    advance(k,k==='scan'&&Number.isInteger(n)&&n>0?n:1);
   }
@@ -363,6 +401,7 @@
  }
  G.Q82=Object.freeze({hasSecond,equipped,event,defeat,technique,skin,outfit,outfits,refresh,got,rows,weekRows,hunts:targets82,
   lamps993,strike993,get lampRun993(){return fighting()?lampProgress(G.Q75.trial):null},
+  curses994,get curseRun994(){return fighting()?curseProgress(G.Q75.trial):null},
   price:PRICE,weekChest,buyable,unlock,equip,resting,open:(...args)=>G.Q82UI?.open(...args),
   get state(){return s},get used(){return used()},get storageError(){return storageError}});
  // A weekly reset also works with a menu left open over Sunday midnight.

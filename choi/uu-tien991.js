@@ -4,14 +4,15 @@
  const G=globalThis,cast=['Duy','Dũng','Linh','Thiện','Khang','Dacol'];
  const next=['Gặp An ở Vĩnh Khánh.','Hỏi bé Mi ở quán ốc.','Theo dấu vàng ra bến.','Gõ chuông ở miếu ven sông.','Lên đò qua sông.','Nhận kèo xuống cống B3.','Đưa lá thư cho chú Bảy.'];
  const words={win:'kèo thắng',kill:'dị thể',gem:'tinh thể',scan:'tiêu bản',mark:'quái còn dấu',skill:'chiêu tốn EN'};
- const fate='thien-menh-anh-hung';
+ const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
+ const duel=id=>id===fate||id===doom;
  // Every destination opens a preview. Even on the loss screen the player
  // still decides whether to spend a turn, pay crystals, or change a branch.
  function follow(task){
   const life=G.Q72Life,role=task.hero??G.Q75.main;
   // Use the normal calendar reservation and board filter. The player
   // still chooses a hunt and confirms the captain before spending a turn.
-  if(task.skin===fate){
+  if(duel(task.skin)){
    if(!document.getElementById('life72')?.open||!G.QRank992.ready(0)||G.Q4H.cap(ldRank())<6)return false;
    if(!life.contract(0))return false;
    if(task.action==='armour993')G.QHard991.set(true);
@@ -91,7 +92,7 @@
   const ready=i=>G.QRank992?.ready(i)??true;
   const sGoals=new Set();
   if(canS)for(const o of items){
-   if(!o.owned&&owned(o.hero)&&(o.tier===3||o.id===fate||o.id==='xuan-ve'||o.id==='ben-cang'&&P.state.tailor85.sea<5)&&!ready(o.hero))sGoals.add(o.hero);
+   if(!o.owned&&owned(o.hero)&&(o.tier===3||duel(o.id)||o.id==='xuan-ve'||o.id==='ben-cang'&&P.state.tailor85.sea<5)&&!ready(o.hero))sGoals.add(o.hero);
   }
   // Recommend adjacent goals before a locked S hunt. The active leader
   // comes first, otherwise point to the next character with an S reward.
@@ -155,7 +156,7 @@
   for(const o of items){
    const {hero:i,id,have,need,owned:got,tier}=o;
    if(got||!owned(i))continue;
-   if((tier===3||id===fate||id==='xuan-ve'||id==='ben-cang')&&(!canS||!ready(i)))continue;
+   if((tier===3||duel(id)||id==='xuan-ve'||id==='ben-cang')&&(!canS||!ready(i)))continue;
    if(id==='ben-cang'&&P.state.tailor85.sea>=5)continue;
    if(id==='trang-non'&&cap<2)continue;
    // Exact base techniques are needed for these S trials. A sample in the
@@ -178,12 +179,15 @@
     advice='Giao cơm thành công thêm '+remaining(id)+' chuyến.'+(!P.skin('hip-hop')?' Mỗi chuyến cũng tính cho Hip Hop.':'');
    }else if(id==='dung-long'&&!owned(4)&&(!P.equipped(1,0)||P.hasSecond(1))){
     advice='Dũng dẫn đội, hạ quái còn dấu. Dùng Triệu hồi rồi thắng để rủ thêm Khang.';
-   }else if(id===fate){
+   }else if(duel(id)){
     const armour=G.QHard991.enabled;
     points=armour?score:45;
-    advice=(armour?'':'Đổi máu quái sang ×80. ')+o.goal+
-     (have===1||have===5?' Lách nhịp rồi đánh trúng trong 2 giây.':
-      have===0||have===3?' Đừng trúng đòn hoặc ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
+    advice=(armour?'':'Đổi máu quái sang ×80. ')+o.goal;
+    if(id===doom){
+     advice+=have===3?' HP tính lúc ra cổng.':
+      have===2?' Né chuẩn rồi đánh trúng trong 2 giây.':' Các lần hóa quái trong kèo được cộng dồn. Thắng để ghi mốc.';
+    }else advice+=(have===1||have===5?' Lách nhịp rồi đánh trúng trong 2 giây.':
+     have===0||have===3?' Đừng trúng đòn hoặc ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
     if(!armour)action='armour993';
     cta=armour?'Chọn kèo S':'Bật ×80 · Kèo S';
    }else if(tier===3||id==='xuan-ve'){

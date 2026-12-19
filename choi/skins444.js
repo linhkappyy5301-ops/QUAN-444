@@ -1,7 +1,7 @@
 /* Cosmetic pairs only. Game logic still uses original form, collision, energy and combo. */
 (() => {
 'use strict';
-const fury='bao-luc-va-nghe-thuat',sun='thien-menh-anh-hung';
+const fury='bao-luc-va-nghe-thuat',sun='thien-menh-anh-hung',abyss='khong-ngay-tro-ve';
 const DATA=globalThis.Q444_SKIN_DATA,KEY='q444-skin-v1', names={
  original:['Nguyên bản','Bộ thám hiểm Xuân Về','#bd9962'],
  'hac-hoa':['Hắc Hóa','Denim & khăn đỏ → giáp hắc thiết','#b9544d'],
@@ -10,12 +10,14 @@ const DATA=globalThis.Q444_SKIN_DATA,KEY='q444-skin-v1', names={
  'anh-hung':['Anh Hùng','Bomber & khăn đỏ → giáp vàng, mặt nạ xanh','#91c969'],
  'ben-cang':['Đêm Bến Cảng','Áo thuyền trưởng · Vuốt sóng và thủy quái','#64caff'],
  [sun]:['Thiên Mệnh Anh Hùng','Ánh đèn hy vọng · Hóa thân sáu tay','#ffdb80'],
+ [abyss]:['Không Ngày Trở Về','Bomber đỏ đen · Giáp gai và đuôi lưỡi hái','#a1ff56'],
  [fury]:['Bạo Lực Và Nghệ Thuật','Vuốt dung nham · Hàm plasma','#ff6543'],
  'xuan-ve':['Xuân Về','Giáp bạch lang · Trảo hoa anh đào','#ff95c4']
 };
 // The Ultimate outfits use the original pose anchors, plus articulated
 // clothing, armor and ornaments. Rewards and equipped save ids stay unchanged.
 const rewardSkins={
+ [abyss]:{hero:0,base:abyss,evo:abyss},
  [sun]:{hero:0,base:sun,evo:sun},
  [fury]:{hero:0,base:fury,evo:fury},
  'xuan-ve':{hero:0,base:'xuan-ve',evo:'xuan-ve'},
@@ -29,9 +31,9 @@ const clock83=()=>reduced83()?0:(typeof mode!=='undefined'&&mode==='play'?global
 // Check the equipped outfit, since Bến Cảng borrows sheets from other outfits.
 const classicHead=id=>id==='hac-hoa'||id==='anh-hung';
 function costume(c,id,im,r,k,evo,w,h,anchor,time){
- if(id===sun){
+ if(id===sun||id===abyss){
   c.drawImage(im,...r,-w*anchor,-h,w,h);
-  if(evo)globalThis.Q993Sun?.lamp(c,k,w,h,anchor,time??clock83(),reduced83());
+  if(evo)(id===sun?globalThis.Q993Sun:globalThis.Q994Abyss)?.lamp(c,k,w,h,anchor,time??clock83(),reduced83());
   return true;
  }
  const art=id==='ben-cang'?globalThis.Q83Port:id==='trang-non'?globalThis.Q83Moon:null;
@@ -63,6 +65,7 @@ function frame(quai,move,cycle,attackStep=0,progress=1){
  return move==='jump'?1:0;
 }
 // Place the hips above the contact point independently of the long scarf.
+const abyssAnchor=[[.51,.43,.47,.48,.48,.42,.51,.39,.42],[.648,.534,.395,.562]];
 const sunAnchor=[[.53,.45,.49,.48,.50,.44,.55,.44,.49],[.5982,.5408,.4749,.5682]];
 const furyAnchor=[[.49,.45,.54,.5,.52,.47,.55,.4,.49],[.49,.47,.43,.46]];
 const blossomAnchor=[[.63,.58,.56,.54,.54,.55,.56,.45,.52],[.604,.567,.521,.552]];
@@ -71,17 +74,20 @@ function ink(context,id,quai,k,x,y,h,face=1,alpha=1,time){
  if(!ready(im))return false;
  const cells=DATA[source(id,quai)][quai?'quai':'human'],r=cells[k]||cells[0],scale=h/cells[0][3];
  const w=r[2]*scale,v=r[3]*scale;
- const anchor=id===sun?(sunAnchor[+quai][k]??.5):id===fury?(furyAnchor[+quai][k]??.5):id==='xuan-ve'?(blossomAnchor[+quai][k]??.5):quai?([.61,.55,.55,.57][k]??.55):([.53,.58,.52,.54,.55,.53,.52,.49,.51][k]??.52);
+ const anchor=id===abyss?(abyssAnchor[+quai][k]??.5):id===sun?(sunAnchor[+quai][k]??.5):id===fury?(furyAnchor[+quai][k]??.5):id==='xuan-ve'?(blossomAnchor[+quai][k]??.5):quai?([.61,.55,.55,.57][k]??.55):([.53,.58,.52,.54,.55,.53,.52,.49,.51][k]??.52);
  context.save();context.translate(x,y);context.scale(face,1);context.globalAlpha=alpha;
  costume(context,id,im,r,k,quai,w,v,anchor,time);context.restore();return true;
 }
 function moveOf(pose){return pose.includes('attack')||pose.startsWith('duyatk:')?'attack':pose.endsWith('jump')?'jump':pose.endsWith('run')?'run':'idle'}
+// The spiked crown and tail extend beyond the original body. Enlarge
+// the visual silhouette only, anchored at the same ground contact.
+const duyHeight=(evo,id=selected)=>evo?id===abyss?99:84:75;
 function actor(o,pose,q,g,moving,alpha,lead){
  if(selected==='original'||!(/^(human-|duy-|duyatk:)/.test(pose)))return false;
  const quai=pose.startsWith('duy-'),move=moveOf(pose),p=lead?1-Math.min(1,(o.attack||0)/.24):1;
  const k=frame(quai,move,g.cycle,o.q4step||0,p),still=globalThis.Q4J?.state?.reduce;
  const bob=still||move!=='run'?0:Math.pow(Math.cos(g.cycle*Math.PI*2),2)*2;
- return ink(ctx,selected,quai,k,q[0],q[1]-bob,quai?84:75,o.face||1,alpha);
+ return ink(ctx,selected,quai,k,q[0],q[1]-bob,duyHeight(quai),o.face||1,alpha);
 }
 const LIN=globalThis.Q444_LINH_SKIN_DATA,linKey='q444-skin-linh-v1',linNames={
  original:['Nguyên bản','Trang phục Xuân Về','#bd9962'],
@@ -174,7 +180,7 @@ function setGuest(i,id){
  document.getElementById?.('dacolSkin72')?.refreshPreview?.();
  return true;
 }
-const api={thienNames:guestNames[0],khangNames:guestNames[1],currentGuest,setGuest,dacolNames,dacolFile,setDacol,get currentDacol(){return selectedG},dungNames,get currentDung(){return selectedD},setDung,dungFrame:linFrame,dungInk:linInk,linNames,get currentLinh(){return selectedL},setLinh,linFrame,linInk,actorLinh,names,get current(){return selected},set,frame,ink,actor,ready,warm};
+const api={duyHeight,thienNames:guestNames[0],khangNames:guestNames[1],currentGuest,setGuest,dacolNames,dacolFile,setDacol,get currentDacol(){return selectedG},dungNames,get currentDung(){return selectedD},setDung,dungFrame:linFrame,dungInk:linInk,linNames,get currentLinh(){return selectedL},setLinh,linFrame,linInk,actorLinh,names,get current(){return selected},set,frame,ink,actor,ready,warm};
 globalThis.Q444Skins=api;
 const previewRequests=new WeakMap();
 api.rewardPreview=(canvas,id,evo=false)=>{
@@ -208,7 +214,7 @@ api.rewardPreview=(canvas,id,evo=false)=>{
   const r=cel||[0,0,im.naturalWidth,im.naturalHeight];
   const ch=Math.min(w/(human&&!evo?.82:1.11),h*.85,w*.96*r[3]/r[2]),cw=ch*r[2]/r[3];
   pen.clearRect(0,0,w,h);
-  pen.save();pen.translate(w*((id===fury||id===sun)?.5:human?.58:.52),h*.98);
+  pen.save();pen.translate(w*((id===fury||id===sun||id===abyss)?.5:human?.58:.52),h*.98);
   costume(pen,id,im,r,0,evo,cw,ch,.5,.34);pen.restore();
  };
  if(ready(im))draw();else im.addEventListener('load',draw,{once:true});
@@ -234,12 +240,12 @@ sheet.innerHTML='<header><div><small id="skinStation75"></small><h2 id="skinHead
  '<div class="skinScene444"><canvas id="reel83" width="1040" height="536" aria-label="Xem hiệu ứng trang phục"></canvas><div><b>DẠNG NGƯỜI</b><canvas id="skinHuman444" width="260" height="250" aria-label="Xem trước dạng người"></canvas></div><span aria-hidden="true">'+svg('M3 12h18m-6-6 6 6-6 6')+'</span><div><b id="skinEvo444"></b><canvas id="skinQuai444" width="260" height="250"></canvas></div></div>'+
  '<nav class="skinMoves444" aria-label="Xem chuyển động">'+[['idle','Đứng'],['run','Chạy'],['attack','Đánh'],['jump','Nhảy'],['skill','Ra chiêu']].map(([m,l])=>'<button type="button" data-move="'+m+'" aria-pressed="false">'+l+'</button>').join('')+'</nav>'+
  '<nav class="skinChoices444" aria-label="Trang phục"></nav>'+
- '<footer><div role="status"><div class="meta85"><b id="skinName444"></b><span id="grade85"></span></div><small id="skinDetail444"></small><div id="meter85" hidden><span></span><b></b></div></div><button id="trial993" type="button" hidden>Sáu ngọn đèn</button><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
+ '<footer><div role="status"><div class="meta85"><b id="skinName444"></b><span id="grade85"></span></div><small id="skinDetail444"></small><div id="meter85" hidden><span></span><b></b></div></div><button id="trial994" type="button" hidden>Bốn lời nguyền</button><button id="trial993" type="button" hidden>Sáu ngọn đèn</button><button id="skinApply444" type="button">TRANG BỊ</button></footer>';
 document.body.append(sheet);
 const $s=id=>sheet.querySelector('#'+id);
 const card993=document.createElement('button');
 card993.type='button';card993.id='card993';card993.hidden=true;card993.textContent='Xem thẻ';
-card993.onclick=()=>globalThis.Q993Sun?.trial();
+card993.onclick=()=>(preview===abyss?globalThis.Q994Abyss:globalThis.Q993Sun)?.trial();
 $s('grade85').after(card993);
 const cvs=[$s('skinHuman444'),$s('skinQuai444')];
 const keys=['duy','dung','linh','thien','khang','dacol'];
@@ -307,7 +313,7 @@ function show(i){
   const item=rule(id),pending=owed(id);
   const hint=item?' · '+item.rarity+(pending?' · Chưa mở':' · Đã mở'):'';
   return '<button type="button" data-skin="'+id+'" aria-label="'+n[0]+hint+'" style="--tone:'+n[2]+';--grade85:'+(item?.tone||n[2])+'">'+
-   '<i></i><span>'+(id===sun?'<em>S+</em> ':'')+n[0]+'</span>'+(pending?padlock:'')+'</button>';
+   '<i></i><span>'+(id===sun||id===abyss?'<em>S+</em> ':'')+n[0]+'</span>'+(pending?padlock:'')+'</button>';
  }).join('');
  list.style.setProperty('--count',Object.keys(choices()).length);
  if(list.children.length===1){
@@ -328,19 +334,21 @@ function update(){
  sheet.querySelectorAll('[data-cover981]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cover981===preview)));
  const prize=hasReel(preview),pending=owed(preview);
  const reel=!!prize&&move==='skill';
- const formName=preview===sun?'Hóa thân':i===0?'Quái thể':chars[i].evolution;
+ const formName=preview===abyss?'Đọa quỷ':preview===sun?'Hóa thân':i===0?'Quái thể':chars[i].evolution;
  $s('skinEvo444').textContent=formName.toUpperCase();
  cvs[1].setAttribute('aria-label','Xem trước '+formName);
  $s('trial993').hidden=preview!==sun||!pending;
- $s('skinApply444').hidden=preview===sun&&pending;
- card993.hidden=preview!==sun||pending;
+ $s('trial994').hidden=preview!==abyss||!pending;
+ const special=preview===abyss||preview===sun;
+ $s('skinApply444').hidden=special&&pending;
+ card993.hidden=!special||pending;
  sheet.dataset.ultimate=prize?preview:'';
  sheet.classList.toggle('playing83',reel);
  const skill=sheet.querySelector('[data-move=skill]');
  skill.hidden=!prize;
  $s('reel83').hidden=!reel;
  $s('reel83').setAttribute('aria-label','Xem hiệu ứng '+choices()[preview][0]);
- $s('skinStation75').textContent=preview===sun?'S+  /  Hóa thân':preview===fury?'Huyền thoại  /  Hạng S':prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
+ $s('skinStation75').textContent=special?'S+  /  '+formName:preview===fury?'Huyền thoại  /  Hạng S':prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
  sheet.style.setProperty('--hero',prize?choices()[preview][2]:chars[i].color);
  sheet.classList.toggle('locked75',locked||pending);
  const info=rule(preview),name=$s('skinName444'),detail=$s('skinDetail444'),grade=$s('grade85'),meter=$s('meter85');
@@ -484,7 +492,8 @@ function animate(ms){
  raf=requestAnimationFrame(animate);
 }
 const faces94=new Map();
-const sunFaces=[];
+const sunFaces=[],fallenFaces=[];
+api.fallenPortrait=evo=>selected===abyss?fallenFaces[+!!evo]:null;
 api.sunPortrait=evo=>selected===sun?sunFaces[+!!evo]:null;
 api.evolvedFace=i=>{
  if(i===3||i===4)return currentGuest(i)==='original'?null:globalThis.Q444Spring?.portrait(i,true,true);
@@ -517,7 +526,10 @@ function refresh(){
     cut.width=cut.height=108;
     const atlas=i?linForm(id,evo):form(id,evo);
     if(!ready(atlas)){atlas.addEventListener('load',apply,{once:true});continue}
-    if(id===sun){
+    if(id===abyss){
+     const box=evo?[187,3,337,337]:[115,4,173,173];
+     pen.drawImage(atlas,...box,0,0,108,108);
+    }else if(id===sun){
      const box=evo?[192,26,340,340]:[123,12,195,195];
      pen.drawImage(atlas,...box,0,0,108,108);
     }else if(id===fury){
@@ -535,6 +547,7 @@ function refresh(){
     }else pen.drawImage(atlas,x+(w-size)*.5,y,size,size,0,0,108,108);
     if(evo)faces94.set(id,cut);
     const png=cut.toDataURL('image/png');
+    if(id===abyss)fallenFaces[+evo]=png;
     if(id===sun)sunFaces[+evo]=png;
     style.setProperty('--face-'+hero+(row==='elf'?'-evo':''),'url("'+png+'")');
    }
@@ -578,6 +591,7 @@ sheet.querySelectorAll('[data-cover981]').forEach(b=>b.onclick=()=>{
 sheet.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{move=b.dataset.move;started=performance.now();update()});
 $s('teamFrom75').onclick=()=>{sheet.close();globalThis.Q75?.openTeam?.()};
 $s('skinExit444').onclick=()=>sheet.close();
+$s('trial994').onclick=()=>globalThis.Q994Abyss?.trial();
 $s('trial993').onclick=()=>globalThis.Q993Sun?.trial();
 $s('skinApply444').onclick=()=>{
  if(!unlocked(index())||owed(preview)||preview===equipped())return;
@@ -596,7 +610,7 @@ $s('skinApply444').onclick=()=>{
 sheet.addEventListener('close',()=>{cancelAnimationFrame(raf);clearKeys()});
 document.addEventListener('keydown',e=>{
  if(!sheet.open)return;
- if(document.getElementById('lamps993')?.open)return;
+ if(document.getElementById('lamps993')?.open||document.getElementById('lamps994')?.open)return;
  if(e.key==='Escape'){e.preventDefault();sheet.close()}
  e.stopImmediatePropagation();
 },true);

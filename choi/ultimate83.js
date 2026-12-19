@@ -4,8 +4,8 @@
  'use strict';
  const G=globalThis,events=new WeakMap(),lengths={hit:.33,rush:.81,claw:.71,crystal:1.32,sample:1.19,evolve:1.36};
  const clock=()=>G.Q4J?.state?.clock??0,skins=G.Q444Skins;
- const fury='bao-luc-va-nghe-thuat',sun='thien-menh-anh-hung';
- const wearing=i=>i===0?(skins?.current===sun||skins?.current===fury||skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
+ const fury='bao-luc-va-nghe-thuat',sun='thien-menh-anh-hung',abyss='khong-ngay-tro-ve';
+ const wearing=i=>i===0?(skins?.current===abyss||skins?.current===sun||skins?.current===fury||skins?.current==='ben-cang'||skins?.current==='xuan-ve'):i===2&&skins?.currentLinh==='trang-non';
  const reduced=G.matchMedia?.('(prefers-reduced-motion: reduce)');
  const low=()=>!!(G.Q4J?.state?.reduce||reduced?.matches);
  function trigger(o,i,action){
@@ -20,6 +20,7 @@
  const draw=(c,i,part,o)=>{
   c.save();
   try{
+   if(i===0&&o.skin===abyss)return G.Q994Abyss?.draw(c,part,o);
    if(i===0&&o.skin===sun)return G.Q993Sun?.draw(c,part,o);
    if(i===0&&o.skin===fury)return G.Q982Fury?.draw(c,part,o);
    if(i===0&&o.skin==='xuan-ve')return G.Q97Blossom?.draw(c,part,o);
@@ -46,7 +47,7 @@
   const fx=G.Q59FX?.pose?.(i),dir=fx?.dir||obj.face||1;
   const o={skin:skins.current,evo,move:obj.ground===false?'jump':moving?'run':obj.attack>0?'attack':'idle',time:still?.34:Math.floor(now*24)/24,
    cycle:still?.12:(now*1.84)%1,action,p,still,compact:(typeof U4!=='undefined'&&!!U4.touch)||assist,preview:false};
-  const scale=(i===2?evo?82:72:evo?84:75)*.01;
+  const scale=(i===2?evo?82:72:skins.duyHeight(evo))*.01;
   const layer=part=>{
    ctx.save();
    try{
@@ -68,7 +69,7 @@
   const t=o.time,p=o.p,wind=o.move==='attack',swing=Math.min(1,p*1.62),e=o.evo;
   let ok=false;
   if(i===0&&G.Duy24){
-   ok=G.Duy24.paint(c,{time:t,move:o.action==='evolve'?'evolve':o.move,progress:wind?swing:p,evo:e,cycle:o.cycle,
+   ok=G.Duy24.paint(c,{time:t,move:o.action==='evolve'&&(e||id!==abyss)?'evolve':o.move,progress:wind?swing:p,evo:e,cycle:o.cycle,
     step,face:1,skin:id,height:100});
   }else if(i===2&&wind&&G.linhCast24){
    ok=G.linhCast24(c,{kind:'skill',progress:swing,evo:e,height:100,time:t,skin:id});
@@ -85,14 +86,15 @@
   const attack=s&&(phase<.62||still),p=still?.37:Math.min(phase/.62,1);
   const action=attack?'hit':'idle';
   const lift=jump?21*Math.sin(Math.PI*phase):move==='run'&&!still?Math.abs(Math.sin(cycle*6.28))*6:0;
-  const h=id===sun?(s?157:move==='jump'?165:185):id===fury?(evo?s?153:169:168):linh?s?160:evo?175:169:evo?181:173;
+  const h=id===abyss?(evo?s?155:jump?169:move==='run'?177:193:s?155:164):id===sun?(s?157:move==='jump'?165:185):id===fury?(evo?s?153:169:168):linh?s?160:evo?175:169:evo?181:173;
   g.save();g.clearRect(0,0,canvas.width,canvas.height);g.scale(canvas.width/260,canvas.height/250);
-  paint(g,i,id,{evo,move:s&&!attack?'idle':move,time:t,cycle,action,p,still,compact:false,preview:true},id===sun?(evo?138:126):id===fury?(s?108:130):linh?(s?111:133):141,221-lift,h,Math.floor(t)%3);
+  paint(g,i,id,{evo,move:s&&!attack?'idle':move,time:t,cycle,action,p,still,compact:false,preview:true},id===abyss?(evo?s?116:149:s?104:124):id===sun?(evo?138:126):id===fury?(s?108:130):linh?(s?111:133):141,221-lift,h,Math.floor(t)%3);
   g.restore();
  }
  function reel(canvas,i,id,t,still){
   const g=canvas.getContext('2d'),moon=i===2;
   // The wardrobe is a self-contained loop, never a simulated combat input.
+  if(id===abyss&&G.Q994Abyss)return G.Q994Abyss.reel(canvas,t,still,paint);
   if(id===sun&&G.Q993Sun)return G.Q993Sun.reel(canvas,t,still,paint);
   if(id===fury&&G.Q982Fury)return G.Q982Fury.reel(canvas,t,still,paint);
   const r=still?(moon?3.74:id==='xuan-ve'?3.84:2.21):t%5.7;

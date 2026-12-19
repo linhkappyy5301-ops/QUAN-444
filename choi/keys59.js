@@ -34,10 +34,10 @@
    b.textContent=(touch?['Phố','Đi','Đánh','Việc']:['Menu','Đi','Đánh','Việc'])[j];
    b.setAttribute('aria-pressed',String(j===n));b.setAttribute('aria-label',items[j][0]);
   });
-  const destiny=n===2&&wearsDestiny993(mode==='play'||mode==='pause'?active:chosen);
+  const form=n===2&&duyForm994(mode==='play'||mode==='pause'?active:chosen);
   help.querySelector('section').innerHTML=items[n].slice(1).map(([key,label])=>{
-   if(destiny&&key==='Q')label='Hóa thân';
-   if(destiny&&key==='Quá tải')key='Hóa thân';
+   if(form&&key==='Q')label=form.name;
+   if(form&&key==='Quá tải')key=form.name;
    return '<p><kbd>'+key+'</kbd><span>'+label+'</span></p>';
   }).join('')+
    (n===2?'<small>Tránh đánh trúng dân. Khi có người bị cắn, đánh xác sống để cứu họ.</small>':n===3?'<small>Săn sao băng trong 30 giây để nhận thêm xu. Hết giờ vẫn có thể về cổng.</small>':'');
