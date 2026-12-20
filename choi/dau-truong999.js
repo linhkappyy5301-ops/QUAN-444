@@ -48,8 +48,12 @@ function pickSkin(id){
  const all=(G.Q444Skins?.skinIds?.(id)||[]).filter(x=>x!=='original');
  return all.length&&Math.random()<SKIN_CHANCE?rnd(all):'original';
 }
-function previewPower(lead){let n=0;try{n=LD.upgrades?.[lead]||0}catch{}return {hp:chars[lead].hp+n*7,atk:(chars[lead].atk+n*2)/chars[lead].atk}}
-function livePower(){const c=party[active],b=chars[active];return {hp:c.maxhp,atk:Math.max(1,c.atk/b.atk)}}
+// hp = máu gốc × tỉ lệ công (đối thủ chịu số đòn như cũ), atk = tỉ lệ máu (đòn đối thủ ăn cùng phần máu như cũ).
+function previewPower(lead){
+ const b=chars[lead],hp=G.Q999?G.Q999.hpAt(lead):b.hp,atk=G.Q999?G.Q999.atkAt(lead):b.atk;
+ return {hp:b.hp*atk/b.atk,atk:hp/b.hp};
+}
+function livePower(){const c=party[active],b=chars[active];return {hp:b.hp*Math.max(1,c.atk/b.atk),atk:Math.max(1,c.maxhp/b.hp)}}
 const short=i=>String(chars[i]?.name||'').replace('QUÁI! ','');
 const face=i=>{try{return portraitURL72(i)}catch{return 'assets/duy-face.png'}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];

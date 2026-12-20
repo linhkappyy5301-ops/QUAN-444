@@ -501,7 +501,7 @@ ldComplete=function(win){const was=ldRewarded,c=ldContract;
  let r;try{r=_done.apply(this,arguments)}finally{if(hold){const k=LD.cards.indexOf('mom');if(k>=0)LD.cards.splice(k,1);try{ldSave()}catch(e){}}}
  try{if(c&&c.song!=null&&SONGS[c.song]&&win&&ldRewarded&&!was){const i=c.song,s=SONGS[i],prev=D.clear[s.id],first=!prev;let g='D';try{g=W.Q4J?W.Q4J.grade():'B'}catch(e){}
   const order='DCBAS',score=W.Q4J&&W.Q4J.state?W.Q4J.state.score|0:0;D.clear[s.id]={n:(prev?prev.n:0)+1,g:prev&&order.indexOf(prev.g)>order.indexOf(g)?prev.g:g,score:Math.max(prev?prev.score:0,score),at:Date.now()};save();
-  let bonus=0;if(first){bonus=60+i*15;LD.coins+=bonus;ldSave()}
+  let bonus=0;if(first){bonus=6000+i*1500;LD.coins+=bonus;ldSave()}
   const d=$('dialog'),h2=d&&d.querySelector('h2');
   if(h2&&h2.insertAdjacentHTML)h2.insertAdjacentHTML('afterend','<div class="b4done" style="--c:'+s.col+'"><small>ĐĨA 444 · BÀI '+String(i+1).padStart(2,'0')+'</small><b>♪ '+s.title+' — BÀI HÁT ĐÃ GIẢI PHÓNG</b>'+(bonus?'<span>Lần đầu hạ '+s.boss+': +'+bonus+' xu</span>':'<span>Hạ '+s.boss+' lần thứ '+D.clear[s.id].n+'</span>')+
    (first&&SONGS.every(x=>D.clear[x.id])?'<em>ĐĨA 444 TRỌN VẸN · 9 / 9</em>':'')+'</div>');

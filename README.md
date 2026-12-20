@@ -4,6 +4,20 @@
 
 Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
 
+## Sức mạnh, chiêu và tiền 9.9.9
+
+**Nâng chỉ số (5 mốc).** Đường cong thay cho +7 máu/+2 công mỗi cấp. Lê Duy: máu 135 → 175 → 235 → 325 → 445 → 600, công 26 → 42 → 73 → 135 → 244 → 400. Người khác theo cùng tỉ lệ với chỉ số gốc. Áp cho cả đội khi vào kèo. Giá: 6m · 40m · 180m · 600m · 2b, kèm 2–8 tinh thể.
+
+**Quái theo hạng kèo.** Máu quái nhân theo đường cong công, đòn quái nhân theo đường cong máu, ứng với mốc nâng nên có ở hạng đó (F 0 · E 1 · D 2 · C 3 · B 4 · A/S 5). Trùm S khoảng 10–20k máu (chưa tính Giáp ×80). Ở Giáp ×80, phần vỡ giáp nhân thêm theo độ chênh sức mạnh (0,4–1,5). Đấu trường, phòng tập không áp.
+
+**Chiêu (Trụ sở → Luyện chiêu → tab CHIÊU).** Mỗi nhân vật 2 ô, mô tả chi tiết từng chiêu. Mở ô 2 ngay tại đây. Mỗi ô 5 cấp: sát thương ×1 / 1,15 / 1,32 / 1,52 / 1,75, hồi chiêu −0 / 5 / 10 / 15 / 20%. Giá: 15m · 80m · 300m · 1b, kèm 2–10 tinh thể. Ô "Đổi dị thể / Đổi tinh thể" của Dũng và Linh tăng 4% sức mạnh và giảm 4% hồi chiêu cho chiêu 1 mỗi cấp. Cấp chiêu lưu ở `q444-chieu-v1`.
+
+**Lê Duy.** Nội tại Máu Sắt: hút sát thương gây ra thành máu, +5% mỗi mốc nâng chỉ số (mốc 5 = 25%). Chiêu 1 lao tới kẻ địch xa nhất (tầm 420, Quái 520). Chiêu 2 Giáng Trảo: nhảy xuống kẻ địch mạnh nhất, miễn sát thương lúc bay + 1 giây, giáng 200% công (Quái 260%), rồi Cuồng Huyết 2 giây (sát thương ×2 → ×3 theo cấp chiêu).
+
+**Khác.** Dũng chụp liên tục, không nạp phim. Đào đá 5 nhát. Skin Huyền thoại trở lên dễ mở hơn (kèo S 3 → 2, Bến Cảng 20 → 14 mốc, Trăng Non 10 → 8 mẫu, Xuân Về 5 → 3 kèo S, các bước Ánh Đèn / Đọa Quỷ / Én Siêu Thanh giảm số đòn; bước cuối Đọa Quỷ đổi từ 'thắng khi còn ≤50% máu' sang 'phản đòn 1 lần' vì Máu Sắt hồi máu). Tiến độ cũ vượt mốc mới được tính là đủ.
+
+**Tiền.** Mã vẫn đếm "xu", màn hình đọc 1 xu = 10.000 đồng theo tiếng lóng (10k, 1m, 1b) qua `choi/tien999.js`. Kèo F 1,5m → S 520m; giao cơm 150–400k; đăng nhập 2–15m; việc tuần 9–25m; trang bị 22–30m; mở chiêu 2 25m; dịch vụ trong phố 20–380k. Hệ số tài nguyên theo hạng nhà thám hiểm (F ×1 → S ×4) vẫn áp lên trên. Mọi con số là ĐỀ XUẤT chờ chủ dự án duyệt. Mã: `choi/suc999.js`, `choi/suc999.css`, `choi/tien999.js`.
+
 ## Đấu trường 9.9.9
 
 Hai đội nhà thám hiểm đánh nhau ngay trong bản đồ của chế độ chính, như một trận trùm.

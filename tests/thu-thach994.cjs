@@ -39,6 +39,7 @@ check(function boundaries994(){
  }
  function strikes(count,own=true){for(let i=0;i<count;i++){elapsed+=.3;hitBoss(10,own)}}
  function evolve(){charge=100;combatHits=10;overload();assert(Q75.trial.evolved)}
+ function dodgeHit(){player.inv=player.dash=dashCD=0;dash();hurt(1);player.inv=player.dash=0;elapsed+=.1;hitBoss(10,true)}
  for(const cfg of [['A'],['S',false],['S',true,2]]){
   start(...cfg);assert(!trial());evolve();strikes(18);win(0);
  }
@@ -48,7 +49,7 @@ check(function boundaries994(){
  assert(!trial().inForm&&trial().hits===0&&trial().casts===0);
  evolve();strikes(8,false);assert.equal(trial().hits,0);
  strikes(1);hitBoss(10,true);assert.equal(trial().hits,1,'One beat per area attack');
- elapsed+=3;strikes(14);assert(!trial().met);strikes(1);assert(trial().met);
+ elapsed+=3;strikes(10);assert(!trial().met);strikes(1);assert(trial().met); // 9.9.9: Đói khát cần 12
  ldComplete(false);assert.equal(outfit().have,0);
  start();assert.equal(trial().hits,0);evolve();strikes(16);win(1);
  start();evolve();assert(Q444Next.useSkill(1));assert(!Q444Next.useSkill(1));
@@ -60,8 +61,8 @@ check(function boundaries994(){
  for(let j=0;j<4;j++){
   party[0].energy=100;Q444Next.state.cool[1]=0;assert(Q444Next.useSkill(1));
  }
- const p=party[0];p.hp=p.maxhp/2;assert(trial().met&&trial().hpPct===50);
- p.hp+=.01;assert(!trial().met&&trial().hpPct===51);win(3);
+ // 9.9.9: Tận diệt cần phản đòn 1 lần thay cho điều kiện máu.
+ assert(!trial().met);dodgeHit();assert(trial().met);win(4);
  console.log('PASS S+ curse eligibility, ×1, allies, practice, cost, form, failure, duplicate and saved lamps');
 });
 
@@ -74,7 +75,7 @@ check(function hunt994(){
  Q98Save.local.setItem(Q78Phong.KEY,JSON.stringify({v:1,lv:[5],picks:[[1,0,1,1,1]]}));
  Q78Phong.reload();LD.missions82.second[0]=true;
  globalThis.Q69Film=null;mute=true;
- for(let attempt=0;attempt<5;attempt++){
+ for(let attempt=0;attempt<4;attempt++){
   testSeed992=812;
   assert(QRun99.start());assert.equal(mode,'play');assert.equal(ldContract.rank,'S');
   assert.equal(QHard991.multiplier,80);assert.equal(Q72Life.read().slot,attempt+1);
@@ -99,15 +100,15 @@ check(function hunt994(){
    assert(boss.dead&&party[0].hp>0);
    if(!room)assert(QRun99.continueClue());
   }
-  const a=Q82.curseRun994,earned=[1,2,3,3,4][attempt];
+  const a=Q82.curseRun994,earned=[1,2,3,4][attempt];
   assert(ldReady()&&a.evolved);
-  assert.equal(a.met,attempt!==3,'A victory above 50% HP cannot claim the final curse');
-  if(attempt>=3)assert(a.hits>=30&&a.casts>=4&&(a.hpPct<=50)===(attempt===4));
+  assert(a.met,'Each S victory meeting the step banks one curse');
+  if(attempt===3)assert(a.hits>=24&&a.casts>=3&&a.counters>=1);
   ldComplete(true);ldComplete(true);
   assert.equal(Q82.outfit(id).have,earned);
   const saved=JSON.parse(Q98Save.local.getItem('qt444-living-v1'));
   assert.equal(saved.missions82.tailor85[id],earned);
-  assert.equal(Q82.skin(id),attempt===4);
+  assert.equal(Q82.skin(id),attempt===3);
   console.log('PASS S ×80 hunt '+(attempt+1)+', transformed hits '+a.hits+', casts '+a.casts+
    ', counters '+a.counters+', HP '+a.hpPct+'%, curses '+earned+'/4');
   menu();

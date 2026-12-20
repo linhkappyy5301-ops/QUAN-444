@@ -72,9 +72,9 @@ function run(){
  // A spread or support volley must not manufacture extra combo beats.
  start();evolve();hit(4,false);assert.equal(trial().best,0);
  hit(1);hitBoss(10,true);assert.equal(trial().chain,1);
- hit(10);elapsed+=2.81;assert.equal(trial().chain,0);
+ hit(8);elapsed+=2.81;assert.equal(trial().chain,0);
  hit(1);wound();assert.equal(trial().chain,0);hit(4);
- assert.equal(trial().best,11);assert(!trial().met);finish(0);
+ assert.equal(trial().best,9);assert(!trial().met);finish(0); // 9.9.9: Tia lửa cần 10
  start();evolve();hit(20);counter();counter();assert(trial().met);finish(1);
  // Expired counters, damage by an ally, and losses cannot advance lamp 2.
  start();evolve();dodge();update(.016);elapsed+=2.1;hit(1);assert.equal(trial().counters,0);
@@ -91,10 +91,10 @@ function run(){
  assert(use(0));assert.equal(trial().casts,2);assert(!trial().met);
  Q444Next.state.cool[1]=0;party[0].energy=100;
  assert(use(1));assert.equal(trial().casts,3);assert(trial().met);finish(3);
- start();evolve();hit(19);assert(!trial().met);hit(1);assert(trial().met);finish(4);
+ start();evolve();hit(15);assert(!trial().met);hit(1);assert(trial().met);finish(4); // 9.9.9: Rực cháy cần 16
  start();evolve();wound();assert(!trial().met);finish(4);
  start();evolve();assert(trial().met);finish(5);
- start();evolve();hit(15);counter();assert(!trial().met);counter();assert(trial().met);
+ start();evolve();hit(10);counter();assert(!trial().met);counter();assert(trial().met); // 9.9.9: Bình minh cần 12 đòn, 1 phản đòn
  wound();assert(!trial().met);finish(5);
  start();evolve();hit(15);counter();counter();assert(trial().met);finish(6);
  assert(Q82.skin(id));assert(outfit().owned);assert(!objective());

@@ -31,9 +31,9 @@ const url=require('node:url').pathToFileURL(require('node:path').join(__dirname,
   await p.click('[data-act=go]');await p.waitForFunction(()=>mode==='play'&&boss?.ar,null,{timeout:8000});
   const start=await p.evaluate(()=>({active,sup:supports(),plan:Q4.plan.length,enemies:enemies.length+Q4.spawns.length,foe:boss.hero,crystals:crystals.length}));
   console.log('start',start);
-  const power=await p.evaluate(()=>{const b=boss,pw=QArena999.state.pw,base=b.max/(QHard991.enabled?80:1);return {base,want:Math.round(2*party[active].maxhp),force:q4Challenge().force*ldDifficulty(),pw}});
+  const power=await p.evaluate(()=>{const b=boss,pw=QArena999.state.pw,base=b.max/(QHard991.enabled?80:1),c=chars[active];return {base,want:Math.round(2*c.hp*party[active].atk/c.atk),force:q4Challenge().force*ldDifficulty(),pw,hpR:party[active].maxhp/c.hp}});
   console.log('power',power);
-  assert.ok(Math.abs(power.base-power.want)<=2);assert.ok(Math.abs(power.force-2*power.pw.atk)<1e-9);
+  assert.ok(Math.abs(power.base-power.want)<=2);assert.ok(Math.abs(power.force-2*power.hpR)<1e-9);
   assert.equal(start.active,3);assert.deepEqual(start.sup,[4,5]);assert.equal(start.plan,1);assert.equal(start.enemies,0);assert.equal(start.crystals,0);
   for(let k=1;k<=3;k++){
    // Giáp ×80 của chế độ Huyền Thoại có thể bọc đối thủ mới ở cú đánh đầu.

@@ -25,7 +25,7 @@ const gifts=[
  ['Mưa đá','Mỗi 4 đòn trúng quái thường, đóng băng 1 giây','#8fdaff'],
  ['Tụ điện','Mỗi lần lướt hoàn 6 EN','#a6f4bf']
 ];
-const milestones=[15,20,25,30,44];
+const milestones=[1500,2000,2500,3000,4400];
 const valid=n=>Number.isInteger(n)&&n>=0&&n<rows.length;
 const validGift=n=>Number.isInteger(n)&&n>=0&&n<gifts.length;
 const old=LD.hem78,done=new Set(Array.isArray(old?.done)?old.done.filter(valid):[]);

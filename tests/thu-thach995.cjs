@@ -50,24 +50,24 @@ check(function eligibility995(){
  delete Q4.spec.practice;assert.equal(trial().knives,0);end(0);
  start();assert(!Q82.lampRun993&&!Q82.curseRun994);
  throwKnife(false);assert.equal(trial().knives,0);
- for(let j=0;j<3;j++)throwKnife();
- assert.equal(trial().knives,3);assert(!trial().met);
+ for(let j=0;j<2;j++)throwKnife(); // 9.9.9: Dao khuất cần 3
+ assert.equal(trial().knives,2);assert(!trial().met);
  throwKnife();assert(trial().met);
  ldComplete(false);assert.equal(item().have,0);assert(!trial());
  start();assert.equal(trial().knives,0);
  for(let j=0;j<4;j++)throwKnife();end(1);
- start();for(let j=0;j<3;j++)Q82.strike993(true);
+ start();for(let j=0;j<2;j++)Q82.strike993(true); // 9.9.9: Lách sóng cần 3
  assert(!trial().met);Q82.strike993(true);assert(trial().met);end(2);
  start();for(let j=0;j<25;j++){elapsed+=.25;hitBoss(10,true)}
  assert.equal(trial().hits,0);
  charge=100;combatHits=10;overload();assert(trial().inForm);
  for(let j=0;j<25;j++){elapsed+=.25;hitBoss(10,false)}
  assert.equal(trial().hits,0,'Allied damage must not register as bird hits');
- for(let j=0;j<23;j++){elapsed+=.25;hitBoss(10,true);hitBoss(10,true)}
- assert.equal(trial().hits,23,'At most one beat per volley');
+ for(let j=0;j<17;j++){elapsed+=.25;hitBoss(10,true);hitBoss(10,true)} // 9.9.9: Phá âm cần 18
+ assert.equal(trial().hits,17,'At most one beat per volley');
  Q82.strike993(true);Q82.strike993(true);assert(!trial().met);
  elapsed+=.25;hitBoss(10,true);assert(trial().met);end(3);
- assert.equal(Q82.outfit(spring).have,3);
+ assert.equal(Q82.outfit(spring).have,2); // 9.9.9: skin Huyền thoại cần 2 kèo S
  console.log('PASS flight rank, captain, ×80, swaps, cloak, form, no assists, loss and duplicate settlement');
 });
 check(function hunt995(){

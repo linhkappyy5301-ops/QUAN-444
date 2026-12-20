@@ -112,7 +112,7 @@
  G.Q59FX.skill=function(index,perform,spec){
   if(!live()||!spec?.cost)return cast.apply(this,arguments);
   const i=active,p=party[i],context={i,p,index,actor:player,kills:0};
-  const oldRush=q.rush;
+  const oldRush=q.rush,oldLeap=G.Q999?.leapToken;
   if(i===4&&index===0)context.tags=new Set([...enemies,boss].filter(e=>e?.curse72>0));
   if(i===5){
    context.bind=index===1&&!spec.sample;
@@ -122,6 +122,8 @@
   if(!ok||i!==active||p!==party[i]||p.hp<=0)return ok;
   if(i===0){
    if(q.rush&&q.rush!==oldRush)rushes.set(q.rush,{...context,delayed:true});
+   const leap=G.Q999?.leapToken; // 9.9.9: Giáng Trảo chạm đất sau khi ra chiêu
+   if(leap&&leap!==oldLeap)rushes.set(leap,{...context,delayed:true});
    if(right(2))q.cool[index]*=.75;
    // Native transformation costs are debited by cast() before this heal.
    if(context.kills)heal(p,14*context.kills);

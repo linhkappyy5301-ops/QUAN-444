@@ -15,7 +15,8 @@ const H={
  // độ khó (nhân HP/sát thương/tốc độ quái). A=.88, S=1.28 như cũ.
  diff:[.58,.64,.70,.76,.82,.88,1.28],
  xp:[35,45,55,66,78,90,180],
- coins:[30,40,52,62,74,85,165],
+ // 9.9.9 · xu nội bộ, hiển thị ×10.000 đồng: F 1,5m · E 4m · D 10m · C 25m · B 70m · A 200m · S 520m
+ coins:[150,400,1000,2500,7000,20000,52000],
  bonus:[10,12,14,16,18,20,40],
  // tỉ lệ mục tiêu so với mẫu hạng A (F làm ít việc hơn nhiều)
  scale:[.4,.5,.6,.7,.85,1,1],
@@ -56,7 +57,7 @@ function make(rank,variant=0,source=null,others=[]){
  const mod=ri>=2?pickW(H.mods):pickW([['thuong',.75],['nhieutt',.25]]);
  if(mod==='nhieutt'&&c<6)c+=1;
  const evt=(LD.completed||0)===0?'rival':pickW(H.events);
- let coins=H.coins[ri]+Math.min(20,ldTrust(npc)*3);if(mod==='tinhnhue')coins=Math.round(coins*1.2);if(mod==='nhieutt')coins=Math.round(coins*1.1);
+ let coins=H.coins[ri]+Math.round(H.coins[ri]*Math.min(.15,ldTrust(npc)*.03));if(mod==='tinhnhue')coins=Math.round(coins*1.2);if(mod==='nhieutt')coins=Math.round(coins*1.1);
  const offer={id:rank+'-'+Date.now()+'-'+variant+'-'+Math.floor(Math.random()*1e5),rank,ri,zone,cat,npc,desc,c,s,k,boss:!!boss,title,theme:null,rare:false,
   condition:ldRand(['Mưa bụi','Mất điện cục bộ','Sóng nhiễu','Sương mù nhiễm từ','Mưa về đêm','Đèn chập chờn']),
   recommend:cat==='Tiêu bản'||cat==='Truy vết'?1:cat==='Thu hồi'?2:0,xp:H.xp[ri],coins,optS:s<4?s+1:0,optK:k<11?k+(ri<3?1:2):0,bonus:H.bonus[ri],evt,mod,v:'fs'};
@@ -126,7 +127,7 @@ const stakes68=[
 function quote68(c,tier,prior){
  const terms=stakes68[tier];
  return {...c,quick60:true,risk68:tier,loss68:terms.loss,injury68:terms.wound,
-  coins:Math.max(Math.round(c.coins*terms.pay),prior?prior.coins+15:0),
+  coins:Math.max(Math.round(c.coins*terms.pay),prior?Math.round(prior.coins*1.05):0),
   xp:Math.max(Math.round(c.xp*1.2*terms.xp),prior?prior.xp+10:0)};
 }
 // Choose without replacement. Prefer distinct clients and neighbourhoods,
@@ -240,7 +241,7 @@ function reveal71(opening,fresh){
 }
 function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
- const tip=tier?'Thua săn −'+rule.loss+' xu · −'+rule.wound+'% HP lượt sau':hand.some(t=>t.id==='mine')?'Đào trượt 3 nhát sẽ trắng tay':'Bốc lại không mất lượt';
+ const tip=tier?'Thua săn −'+rule.loss+' xu · −'+rule.wound+'% HP lượt sau':hand.some(t=>t.id==='mine')?'Đào trượt 5 nhát sẽ trắng tay':'Bốc lại không mất lượt';
  const label=['Kèo khó hơn','Tăng độ khó','Khó nhất'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
  return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Bốc lại</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+

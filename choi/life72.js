@@ -18,7 +18,7 @@
  const widths86=[4,4,5,5,6,6,7],wins86=[0,1,3,6,10,15,21];
  const cell85=(n,cols=4)=>Number.isInteger(n)&&n>=0&&n<3*cols;
  const validDig=d=>d&&(d.cols===undefined||widths86.includes(d.cols))&&cell85(d.stone,d.cols)&&Number.isInteger(d.hint)&&d.hint>=0&&d.hint<7&&
-  Array.isArray(d.dug)&&[1,2].includes(d.dug.length)&&d.dug.every(n=>cell85(n,d.cols)&&n!==d.stone)&&
+  Array.isArray(d.dug)&&[1,2,3,4].includes(d.dug.length)&&d.dug.every(n=>cell85(n,d.cols)&&n!==d.stone)&&
   new Set(d.dug).size===d.dug.length;
  function unpack(raw){
   try{
@@ -261,8 +261,8 @@
    const spec=G.Q79Work.rules(level),{rank,locks,flyers,people,stops,blocks}=spec,bonus=level*2;
    const gems=i===1?(field?1:3+Math.floor(level/2)):0;
    const research=i===0&&!field?2+Math.floor(level/3):0;
-   const payFloor=Number.isSafeInteger(huntPay)&&huntPay>0&&huntPay<=1000?Math.ceil(huntPay*1.1):0;
-   const coins=i>=2?Math.max(payFloor,[40,52,65,78,92,115,190][level])+(i===2?4:0):bonus;
+   const payFloor=0; // 9.9.9: việc vặt trả theo giá thực tế, không ăn theo giá kèo
+   const coins=i>=2?Math.max(payFloor,[15,18,22,26,30,35,40][level]):bonus;
    const t={...base,i,done,level,rank,next,bonus,gems,research,coins,who:rosters[base.kind][base.index],
     label:['Săn ảnh','Đào đá','Giao cơm','Phát tờ rơi'][i],pic:'assets/'+base.sprite+'.webp'};
    if(i===2){
@@ -270,7 +270,7 @@
     else if(level){t.ask='“Giao đủ '+stops+' chỗ trước khi cơm nguội nghen!”';t.result='Tới hộp cuối còn nóng hổi. Cô Tư kéo ghế. “Tới phiên con ăn rồi đó.”'}
    }
    t.rule=['Chụp 3 ảnh · '+(locks?locks+' lần khóa nét':'Tự canh nét'),
-    '3 nhát · '+widths86[level]*3+' ô',stops+' điểm giao · '+blocks+' rào chắn',flyers+' tờ · '+people+' khách'][i];
+    '5 nhát · '+widths86[level]*3+' ô',stops+' điểm giao · '+blocks+' rào chắn',flyers+' tờ · '+people+' khách'][i];
    t.benefit=research?'+'+research+' nghiên cứu':gems?'+'+gems+' tinh thể':i===0?'+1 sáng tạo':'+'+coins+' xu';
    t.reward=wages(t).reward;
    t.timing=(next==null?'Hạng S':(level>baseLevel?'Gốc '+('FEDCBAS'[baseLevel])+' · ':'')+done+'/'+next+' lên '+('FEDCBAS'[baseLevel+1]))+(i===1?'':' · 1 lượt');
@@ -279,7 +279,7 @@
  }
  function shift86(){
   if(!native||!G.Q79Work?.rules||s.run||live||side||G.Q59Tap?.active)return '';
-  if(s.dig85)return 'Đào dở · '+(3-s.dig85.dug.length)+' nhát';
+  if(s.dig85)return 'Đào dở · '+(5-s.dig85.dug.length)+' nhát';
   return s.slot===14?'Hết tuần':s.slot%2?'Tối · 1 lượt':'Sáng · 2 lượt';
  }
  function jobs86(tier=0,huntPay=0){
@@ -399,10 +399,10 @@
       (field?owner!==live||!inField():owner!==s||!shiftOK(id)))return;
    const hit=n===site.stone;
    site.dug.push(n);
-   if(!hit&&site.dug.length<3){
+   if(!hit&&site.dug.length<5){
     if(!field&&!owner.dig85)site.tier87=tier87(returning86?.tier);
     owner.dig85=site;
-    if(field)side.trigger.textContent='Đào tiếp · Còn '+(3-site.dug.length)+' nhát';
+    if(field)side.trigger.textContent='Đào tiếp · Còn '+(5-site.dug.length)+' nhát';
     else if(!save()){goto('home');return}
     return 'miss';
    }
@@ -415,7 +415,7 @@
    }else{
     pick={kind:t.kind,index:t.index};
     const ok=hit?help(t):spend({kind:'dry',title:'Đào hụt ở cống B3',
-     text:'Ba nhát cuốc chỉ gặp đá vụn. Cả đội về tay không.',reward:'Không có thưởng'});
+     text:'Năm nhát cuốc chỉ gặp đá vụn. Cả đội về tay không.',reward:'Không có thưởng'});
     if(!ok){goto('home');return}
    }
    return hit?'hit':'dry';
@@ -454,7 +454,7 @@
   dlg.innerHTML='<div class="viec79 keo794 side794" data-screen="board">'+
    '<div class="ve79">'+button('leave',icon('back'),'l72square','aria-label="Về ngã rẽ"')+
    '<h2 id="lifeTitle72">Việc giữa ải</h2><strong>Không mất lượt</strong></div>'+
-   '<p>Chọn một việc hoặc đi tiếp. Đào trượt 3 nhát sẽ mất cơ hội.</p><div class="choices79">'+work.join('')+music+'</div>'+
+   '<p>Chọn một việc hoặc đi tiếp. Đào trượt 5 nhát sẽ mất cơ hội.</p><div class="choices79">'+work.join('')+music+'</div>'+
    '<footer>'+button('leave','Bỏ qua · Chọn hướng đi')+'</footer></div>';
   const locked=dlg.querySelector('[data-life=locked]');if(locked)locked.disabled=true;
   (dlg.querySelector('[data-life="viec-'+first+'"]')||dlg.querySelector('.choices79 .focus794')||dlg.querySelector('.choices79 button'))?.focus({preventScroll:true});
@@ -483,7 +483,7 @@
    goal('show',show,'Sân khấu',s.encore?'+10%':stage?'Sẵn sàng':Math.min(s.rep,2)+'/2',
     s.encore?'Săn với +10% sát thương':stage?'Diễn để tăng 10% sát thương':s.rep>=2?'Thu một bài để diễn':'Thu nhạc lấy 2 tiếng tăm',Math.min(2,s.rep)+(stage||s.encore?1:0),3),
    goal('practice',craft.startsWith('viec-')?'mission':craft,'Nâng cấp',v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tinh thể',v,5,
-    v>=5?'Luyện chiêu tại Trụ sở':craft==='forge'?'Dùng '+price+' xu, '+gem+' tinh thể · +7 HP, +2 ATK':craft==='viec-1'?'Đào đá · Thiếu '+(gem-LD.crystals)+' tinh thể':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
+    v>=5?'Luyện chiêu tại Trụ sở':craft==='forge'?'Dùng '+price+' xu, '+gem+' tinh thể · tăng mạnh máu và công':craft==='viec-1'?'Đào đá · Thiếu '+(gem-LD.crystals)+' tinh thể':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
    goal('hunt',role===2?'date82':'hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol'][role],team||'6/6',
     role==null?'Chọn kèo đi săn':['','Quét quái sống rồi thắng','Hẹn đi chơi một tối','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng'][role],nums[0]||0,nums[1]||1),
    goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,

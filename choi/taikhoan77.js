@@ -124,7 +124,7 @@
 
  // ---------- Daily check-in + orders (per account, stored in DAILY) ----------
  // Numbers are proposals (Duy has not approved them): small, never pay-to-win.
- const LADDER=[{xu:40},{xu:60},{xp:40},{xu:90},{cr:1},{xu:140},{xu:220,cr:2}];
+ const LADDER=[{xu:200},{xu:300},{xp:40},{xu:500},{cr:1},{xu:800},{xu:1500,cr:2}];
  const ORDERS=[
   {id:'win',t:'Hoàn thành 1 hợp đồng',n:1,k:'win'},
   {id:'kill',t:'Hạ 25 dị thể',n:25,k:'kill'},
@@ -133,7 +133,7 @@
   {id:'kill2',t:'Hạ 45 dị thể',n:45,k:'kill'},
   {id:'win2',t:'Hoàn thành 2 hợp đồng',n:2,k:'win'}
  ];
- const ORDER_PAY={xu:50,xp:20},CHEST={xu:120,cr:1};
+ const ORDER_PAY={xu:250,xp:20},CHEST={xu:800,cr:1};
  const rewardText=r=>[r.xu&&'+'+r.xu+' xu',r.xp&&'+'+r.xp+' XP',r.cr&&'+'+r.cr+' tinh thể'].filter(Boolean).join(' · ');
  function pay(r){
   if(typeof LD!=='object')return;

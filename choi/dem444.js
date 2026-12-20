@@ -75,7 +75,7 @@ function contract(){
  return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'tin',title:'Nhiễu sóng',cat:'Truy vết',
   desc:'Duy, giọng ông đang lặp trên loa cả hẻm. Lần theo đường dây tới bến kênh, ngắt sóng trước khi chợ mở.',
   condition:'Đêm mưa · 04:44',c:3,s:3,k,optS:0,optK:0,boss:false,evt:'none',mod:'thuong',recommend:1,
-  coins:base.coins+65,xp:base.xp+80};
+  coins:Math.round(base.coins*1.25),xp:base.xp+80};
 }
 for(const [i,m] of maps.entries()){
  const theme='sg_'+m.id;

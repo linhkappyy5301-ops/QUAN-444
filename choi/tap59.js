@@ -12,7 +12,7 @@
  const combos={thien:'Phi dao → Xuyên ảnh',khang:'Thả bướm → Lên đèn',ghost:'Mất Sóng → Nanh Bạc → Siết Bóng'};
  const durations=[[1.5,1.5],[3.6,0],[1.5,0],[1.5,1.5],[1.5,3.6],[2.5,1.5]];
  const tips=[
-  'Đột kích áp sát, Thiết Trảo đánh choáng.',
+  'Đột kích lao tới địch xa nhất, Giáng Trảo nhảy xuống địch mạnh nhất.',
   'Mượn 4 mẫu quái. Đổi mẫu rồi gọi ra phụ một tay.',
   'Trắng tạo khiên · Tím nổ lan · Xanh đóng băng',
   'Phi dao đánh dấu, Xuyên ảnh đánh xa hơn. Ẩn mình rồi phóng dao cho đau!',
@@ -28,7 +28,7 @@
   const first=G.Q444Next.skillSpec(0),second=G.Q444Next.skillSpec(1);
   const form=duyForm994(active);
   if(form)return (U4.touch?'Chạm '+form.name:'Q · '+form.upper)+' · Dùng '+first.name+(form.sixArms?' để hiện sáu tay':'');
-  if(second.locked)return first.name+' · Mở chiêu 2 ở Nhiệm vụ → Chiêu';
+  if(second.locked)return first.name+' · Mở chiêu 2 ở Trụ sở → Luyện chiêu';
   if(first.sample||second.sample)return first.name+' · '+second.name;
   return combos[chars[active].key]||first.name+' · '+second.name;
  }
@@ -168,7 +168,7 @@
    reset(0);
    ldLocations=[];buildings=buildings.filter(b=>b.kind!=='sgnpc');
    crystals=[];specimens=[];Q4.spawns=[];Q4.waves=[];Q4.fade=0;
-   party.forEach((c,i)=>{
+   if(G.Q999)G.Q999.grow();else party.forEach((c,i)=>{
     const n=LD.upgrades[i]||0;c.maxhp+=n*7;c.hp=c.maxhp;c.atk+=n*2;
    });
    clearEffects();place();play();refresh();

@@ -2,13 +2,13 @@
 // quest receipts and the wallet travel together in the active save.
 (()=>{
  'use strict';
- const G=globalThis,acc=G.Q77Acc,PRICE=ldUpgradeCoins(180,0);
+ const G=globalThis,acc=G.Q77Acc,PRICE=2500; // 9.9.9: mở chiêu 2 = 25m
  const weekly=[
-  {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:110},
-  {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:70},
-  {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:90}
+  {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:1500},
+  {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:900},
+  {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:1200}
  ];
- const weekChest={xu:120};
+ const weekChest={xu:2500};
  const targets82={
   hoa:{name:'Hoa Huyết',rank:'S',art:'hoa',n:2,how:'Đánh dấu rồi hạ 2 con khi dấu còn sáng.',where:'Hẻm, chợ hoặc cống từ hạng E.'},
   mom:{name:'Mồm Cống',rank:'S',art:'boss',n:2,how:'Hạ trùm Mồm Cống 2 lần.',where:'Hợp đồng săn trùm hạng S.'},
@@ -61,7 +61,7 @@
  function moon(){
   const {total,plus,kinds}=samples();
   // Reserve five of ten slots for S+ and the final slot for diversity.
-  return Math.min(total,5+plus,kinds===2?10:9);
+  return Math.min(total,5+plus);
  }
  const legends={
   guard:'anh-hung',fury:'bao-luc-va-nghe-thuat',ice:'linh-hoang',
@@ -71,31 +71,32 @@
  // (which counts kills and would make a 20-chain impossible in most rooms).
  const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
  const lamps=[
-  ['Tia lửa','Nối 12 đòn trúng đích',a=>a.best>=12],
+  ['Tia lửa','Nối 10 đòn trúng đích',a=>a.best>=10],
   ['Gương sáng','Phản đòn thành công 2 lần',a=>a.counters>=2],
   ['Bừng lên','Dùng U hoặc I tốn EN 3 lần',a=>a.casts>=3],
-  ['Rực cháy','Nối 20 đòn trúng đích',a=>a.best>=20],
+  ['Rực cháy','Nối 16 đòn trúng đích',a=>a.best>=16],
   ['Bất khuất','Không trúng đòn',a=>!a.hit],
-  ['Bình minh','Không trúng đòn, nối 15 đòn và phản đòn 2 lần',a=>!a.hit&&a.best>=15&&a.counters>=2]
+  ['Bình minh','Không trúng đòn, nối 12 đòn và phản đòn 1 lần',a=>!a.hit&&a.best>=12&&a.counters>=1]
  ];
  const lamps993=Object.freeze(lamps.map(a=>a[1]));
  // A separate S+ path. Accumulate only actions in Duy's transformed body,
  // across every Q in this hunt. Check remaining HP at the actual exit.
  const curses=[
-  ['Đói khát','Đánh trúng 16 đòn',a=>a.hits>=16],
-  ['Hiến tế','Dùng U hoặc I tốn EN 4 lần',a=>a.casts>=4],
-  ['Báo oán','Đánh trúng 18 đòn và phản đòn 2 lần',a=>a.hits>=18&&a.counters>=2],
-  ['Tận diệt','Đánh trúng 30 đòn, dùng U/I 4 lần và thắng với ≤50% HP',
-   a=>a.hits>=30&&a.casts>=4&&a.hpPct>0&&a.hpPct<=50]
+  ['Đói khát','Đánh trúng 12 đòn',a=>a.hits>=12],
+  ['Hiến tế','Dùng U hoặc I tốn EN 3 lần',a=>a.casts>=3],
+  ['Báo oán','Đánh trúng 14 đòn và phản đòn 1 lần',a=>a.hits>=14&&a.counters>=1],
+  // 9.9.9: Máu Sắt hút máu tới 25%, nên bỏ điều kiện thắng khi còn ít máu; thay bằng 1 lần phản đòn.
+  ['Tận diệt','Đánh trúng 24 đòn, dùng U/I 3 lần và phản đòn 1 lần',
+   a=>a.hits>=24&&a.casts>=3&&a.counters>=1]
  ];
  const curses994=Object.freeze(curses.map(a=>a[1]));
  // Én Siêu Thanh. A hunt banks one sortie, independently of Thiên Điểu.
  const jet='en-sieu-thanh';
  const sorties=[
-  {name:'Dao khuất',knives:4,counters:0,hits:0},
-  {name:'Lách sóng',knives:0,counters:4,hits:0},
-  {name:'Phá âm',knives:0,counters:2,hits:24},
-  {name:'Tàng hình',knives:4,counters:3,hits:30,clean:true}
+  {name:'Dao khuất',knives:3,counters:0,hits:0},
+  {name:'Lách sóng',knives:0,counters:3,hits:0},
+  {name:'Phá âm',knives:0,counters:2,hits:18},
+  {name:'Tàng hình',knives:3,counters:2,hits:24,clean:true}
  ];
  const sorties995=Object.freeze(sorties.map(a=>[
   a.clean&&'không bị trúng đòn',a.knives&&'phi dao trúng từ Ẩn mình '+a.knives+' lần',
@@ -112,15 +113,15 @@
   ['dung-long',1,2,12,'quái','Dũng dẫn đội hạ 12 quái còn dấu quét.'],
   ['linh-loi',2,2,18,'lần','Linh ra chiêu tốn năng lượng 18 lần.'],
   [legends.guard,0,3,2,'kèo S','Duy dẫn đội, không trúng đòn.'],
-  [legends.fury,0,3,3,'kèo S','Duy dẫn đội, hóa quái và đạt Frenzy ×5.'],
-  [legends.ice,2,3,3,'kèo S','Linh dẫn đội, hạ 3 quái đang đóng băng.'],
-  [legends.bind,5,3,3,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
-  [legends.knife,3,3,3,'kèo S','Thiện dẫn đội, 2 lần phi dao trúng từ Ẩn mình.'],
+  [legends.fury,0,3,2,'kèo S','Duy dẫn đội, hóa quái và đạt Frenzy ×5.'],
+  [legends.ice,2,3,2,'kèo S','Linh dẫn đội, hạ 3 quái đang đóng băng.'],
+  [legends.bind,5,3,2,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
+  [legends.knife,3,3,2,'kèo S','Thiện dẫn đội, 2 lần phi dao trúng từ Ẩn mình.'],
   [jet,3,3,sorties.length,'phi vụ','Én Siêu Thanh · Cánh phản lực plasma'],
-  [legends.lantern,4,3,3,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
-  ['ben-cang',0,4,20,'mốc','Đủ 3 việc/tuần. Duy dẫn kèo S.',port],
-  ['trang-non',2,4,10,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
-  ['xuan-ve',0,4,5,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.'],
+  [legends.lantern,4,3,2,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
+  ['ben-cang',0,4,14,'mốc','Đủ 3 việc/tuần. Duy dẫn kèo S.',port],
+  ['trang-non',2,4,8,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
+  ['xuan-ve',0,4,3,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.'],
   [fate,0,5,lamps.length,'đèn','Ánh đèn hy vọng · Hóa thân sáu tay'],
   [doom,0,5,curses.length,'lời nguyền','Đọa quỷ · Giáp gai và đuôi lưỡi hái']
  ];
@@ -135,7 +136,8 @@
   if(id===fate||id===doom)marks[id]=count<=need?number(count,need):0;
   else if(tier!==3)marks[id]=number(count,need);
   else if(!hero(who)||!Number.isSafeInteger(count)||count<=0)marks[id]=0;
-  else if(prior.legend982===true)marks[id]=count<=need?count:0;
+  // 9.9.9: mốc skin S trở lên giảm. Tiến độ cũ vượt mốc mới được tính là đã đủ.
+  else if(prior.legend982===true)marks[id]=Math.min(count,need);
   else marks[id]=prior.ultimate98===true&&count===oldCaps[id]?need:0;
  }
  const wardrobeKeys=['names','dungNames','linNames','thienNames','khangNames','dacolNames'];
@@ -162,13 +164,13 @@
   }
   if(id===jet&&!owned){
    steps=have+'/'+need+' phi vụ · '+sorties[have].name;
-   goal='Thiện dẫn kèo S · Thử thách Huyền Thoại. '+(have===3?'Né hết, 4 dao ẩn, 3 phản đòn, 30 đòn dạng chim':sorties995[have])+'.';
+   goal='Thiện dẫn kèo S · Thử thách Huyền Thoại. '+(have===3?'Né hết, 3 dao ẩn, 2 phản đòn, 24 đòn dạng chim':sorties995[have])+'.';
   }
-  if(!owned&&id==='ben-cang')steps=Math.min(s.weeks,5)+'/5 tuần · Thắng '+marks.sea+'/5 kèo S';
-  if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/5 kèo S';
+  if(!owned&&id==='ben-cang')steps=have+'/'+need+' mốc · '+Math.min(s.weeks,5)+' tuần đủ việc · '+marks.sea+' kèo S';
+  if(!owned&&id==='xuan-ve')steps='Thắng '+have+'/'+need+' kèo S';
   if(!owned&&id==='trang-non'){
    const {total,plus,kinds}=samples();
-   steps=total+'/10 mẫu · '+plus+'/5 S+ · '+kinds+'/2 loài';
+   steps=Math.min(total,need)+'/'+need+' mẫu · '+plus+'/3 S+';
   }
   return {id,hero:who,name:names?.[id]?.[0]||id,rarity,tier,tone,goal,have,need,owned,unit,steps};
  }

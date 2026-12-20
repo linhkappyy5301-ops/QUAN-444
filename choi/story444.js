@@ -384,8 +384,8 @@ const _board=ldBoard;
 ldBoard=function(reroll=true,filter=null){if(T.tape)return;_board.call(this,reroll,filter);decorateBoard()};
 
 // ---------- Hợp đồng cốt truyện: đêm đầu tiên + băng cuối ----------
-function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy đã tháo pin mà đồng hồ vẫn kêu. Ra đầu hẻm hạ 3 dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:85,optS:2,optK:4,bonus:20,a5:'tut'}}
-function finale(){return {id:'A5-FIN-'+Date.now(),rank:'S',ri:6,zone:1,cat:'Săn boss',npc:'minh',desc:'Hạ Người Giữ Tên dưới cống B3. Nếu đã chọn giữ băng, nhớ quét thêm tiêu bản để gọi tên người trong hẻm về.',c:4,s:2,k:8,boss:true,title:'BĂNG CUỐI · 04:44',theme:null,rare:false,condition:'Sóng nhiễu',recommend:0,xp:300,coins:250,optS:3,optK:9,bonus:60,a5:'fin'}}
+function tutorial(){return {id:'A5-TUT-'+Date.now(),rank:'F',ri:0,evt:'rival',zone:0,cat:'Khảo sát',npc:'bay',desc:'Chú Bảy đã tháo pin mà đồng hồ vẫn kêu. Ra đầu hẻm hạ 3 dị thể, quét 1 tiêu bản, nhặt 2 tinh thể rồi về.',c:2,s:1,k:3,boss:false,title:'Đêm đầu tiên ở Hẻm 444',theme:null,rare:false,condition:'Mưa bụi',recommend:0,xp:90,coins:150,optS:2,optK:4,bonus:20,a5:'tut'}}
+function finale(){return {id:'A5-FIN-'+Date.now(),rank:'S',ri:6,zone:1,cat:'Săn boss',npc:'minh',desc:'Hạ Người Giữ Tên dưới cống B3. Nếu đã chọn giữ băng, nhớ quét thêm tiêu bản để gọi tên người trong hẻm về.',c:4,s:2,k:8,boss:true,title:'BĂNG CUỐI · 04:44',theme:null,rare:false,condition:'Sóng nhiễu',recommend:0,xp:300,coins:80000,optS:3,optK:9,bonus:60,a5:'fin'}}
 const _roll=ldRoll;
 ldRoll=function(filter=null){const offers=_roll.call(this,filter)||ldOffers;let sp=null;
  if((LD.completed||0)===0&&!flag('tut'))sp=tutorial();else if(flag('cuoi')&&!S.endings.includes('den'))sp=finale();

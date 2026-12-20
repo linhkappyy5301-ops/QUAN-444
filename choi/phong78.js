@@ -103,7 +103,7 @@ function paintTrain(){
   btn.style.setProperty('--lv982',lv*100/MAX+'%');
   btn.classList.toggle('max78',max);
  }
- paint('hqUpgrade',price.level,price.coins,price.crystals,'Nâng cấp',n=>'+'+n*7+' HP · +'+n*2+' ATK');
+ paint('hqUpgrade',price.level,price.coins,price.crystals,'Nâng cấp',n=>G.Q999?G.Q999.gainText(i):'+'+n*7+' HP · +'+n*2+' ATK');
  const tree=by('train78btn'),lv=level(i);
  tree.disabled=!open;
  tree.setAttribute('aria-haspopup','dialog');

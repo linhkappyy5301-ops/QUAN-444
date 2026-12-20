@@ -33,7 +33,7 @@
    const limit=t.id==='rice'?(t.receipt?2:spec.stops):t.id==='leaf'?spec.flyers:3;
    const advice={
     photo:spec.locks?'Chạm quái để giữ yên rồi bấm Chụp.':'Canh chấm xanh vào khung rồi bấm Chụp.',
-    mine:'Tìm 1 tinh thể. Trượt cả 3 nhát là về tay không.',
+    mine:'Tìm 1 tinh thể. Trượt cả 5 nhát là về tay không.',
     rice:spec.level<3?'Đi từng ô đến chỗ sáng đèn rồi giao cơm.':'Chọn đường ngắn. Hết bước thì đi lại chặng đó.',
     leaf:'Chạm đúng khách hoặc kéo tờ rơi đến chỗ họ.'
    };
@@ -156,7 +156,7 @@
    const b=tiles[i];b.disabled=true;b.className='miss85';b.innerHTML=crack;b.setAttribute('aria-label',label(i)+' trống');
   };
   const display=(n,result)=>{
-   meter.textContent=result==='hit'?'Trúng rồi!':result==='dry'?'Hết nhát':'Còn '+(3-n)+' nhát';
+   meter.textContent=result==='hit'?'Trúng rồi!':result==='dry'?'Hết nhát':'Còn '+(5-n)+' nhát';
    if(n){
     back.onclick=shaft.pause;
     back.querySelector('span').textContent='Tạm dừng';back.setAttribute('aria-label','Tạm dừng đào');
@@ -198,7 +198,7 @@
    const stone=shaft.reveal(),target=tiles[stone];
    target.className='gem79';target.innerHTML=gem;
    target.setAttribute('aria-label',label(stone)+(hit?' · Đã nhặt':' · Đá bỏ lỡ'));
-   say(hit?'Nhát thứ '+count+' · Linh lượm được tinh thể!':'Hụt cả 3 nhát. Đá nằm ở '+label(stone).toLowerCase()+'.');
+   say(hit?'Nhát thứ '+count+' · Linh lượm được tinh thể!':'Hụt cả 5 nhát. Đá nằm ở '+label(stone).toLowerCase()+'.');
    prize.firstElementChild.textContent=hit?t.reward:'Về tay không';
    prize.lastElementChild.textContent=inRun?'Đã dùng lượt phụ giữa ải':'Đã dùng 1 lượt trên đảo';
    controls.innerHTML=action('finish',inRun?'Về ngã rẽ':hit?'Xem kết quả':'Về đảo','class="l72primary"');

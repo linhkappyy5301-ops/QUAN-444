@@ -258,7 +258,7 @@ const _ldComplete=ldComplete;
 ldComplete=function(win){
  if(ldRewarded||mode==='end')return;
  const was=ldRewarded,c=ldContract,before=LD.completed;_ldComplete(win);
- const ok=win&&ldRewarded&&!was&&LD.completed>before;let g=win?grade():'D',bonus=ok?GRADE_BONUS[g]:0;
+ const ok=win&&ldRewarded&&!was&&LD.completed>before;let g=win?grade():'D',bonus=ok?Math.round((c?.coins||0)*({S:.25,A:.15,B:.08,C:.03,D:0}[g]||0)):0;
  if(ok&&bonus){LD.coins+=bonus;ldSave();try{const pf=$('dialog').querySelector('.ldProfile');if(pf&&typeof ldProfile==='function')pf.outerHTML=ldProfile()}catch(e){}}
  let best={};try{best=JSON.parse(Q98Save.local.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
  const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{Q98Save.local.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
@@ -581,7 +581,7 @@ const HINTS={
  evo:()=>touch()?'Đủ lực rồi! Chạm QUÁ TẢI.':'Đủ lực rồi! Bấm Q để hóa thân.',
  support:()=>touch()?'Chạm chân dung để gọi viện binh.':'Bấm 1 hoặc 2 để gọi đồng đội.',
  skill:()=>globalThis.Q82Combat?.locked(active,1)
-  ?(touch()?'Chiêu ở phía trên ĐÁNH.':'U ra chiêu.')+' Mở chiêu 2 ở Nhiệm vụ → Chiêu.'
+  ?(touch()?'Chiêu ở phía trên ĐÁNH.':'U ra chiêu.')+' Mở chiêu 2 ở Trụ sở → Luyện chiêu.'
   :touch()?'Hai chiêu nằm phía trên nút ĐÁNH.':'U / I ra chiêu · B mở hồ sơ',
  door:()=>'Chọn 1 trong 2 lối đi. Ít máu thì ưu tiên hồi phục.',
  exit:()=>'Đến cổng sáng để nhận thưởng và kết thúc hợp đồng.',

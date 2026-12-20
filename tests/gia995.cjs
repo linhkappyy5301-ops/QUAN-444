@@ -4,7 +4,7 @@
 const vm=require('node:vm'),world=require('./combat992.cjs');
 
 function exercise(){
- const price=[500,1020,1800,2790,3800],gem=[2,3,4,5,6];
+ const price=[600,4000,18000,60000,200000],gem=[2,3,4,6,8]; // 9.9.9
  const plan=id=>QPlan991.list().find(x=>x.id===id);
  const saved=()=>ldRead(JSON.parse(Q98Save.local.getItem('qt444-living-v1')));
  const wallet=()=>[LD.coins,LD.crystals,...LD.upgrades,...Q82.state.second];
@@ -13,19 +13,19 @@ function exercise(){
   assert.equal(fn(),false);
   assert.deepEqual(wallet(),before,'Rejected purchase must leave all balances intact');
  };
- assert.equal(Q82.price,1800);
+ assert.equal(Q82.price,2500);
  assert.equal(LD.coins,120);
  assert.equal(plan('forge-0').action,'mine992');
  const jobs=Q72Life.jobs86(),mine=jobs.find(j=>j.id==='mine'),rice=jobs.find(j=>j.id==='rice');
  assert(mine.gems>=gem[0]&&rice.coins>0);
- assert(Math.ceil((price[0]-LD.coins)/rice.coins)+1<=14,'Tier 1 can be funded via starter errands');
+ assert(Math.ceil((price[0]-LD.coins)/rice.coins)+1<=40,'Tier 1 can be funded via starter errands'); // 9.9.9: việc vặt trả giá thực tế, kèo mới là nguồn chính
  LD.crystals=gem[0];
  assert.equal(plan('forge-0').action,'rice992');
- assert.match(plan('forge-0').advice,/380 xu/);
- assert.match(plan('skill-0').advice,/1680 xu/);
+ assert.match(plan('forge-0').advice,/480 xu/);
+ assert.match(plan('skill-0').advice,/2380 xu/);
  mode='hq';LD.coins=price[0];
  assert.equal(plan('forge-0').action,'forge992');
- assert.match(plan('forge-0').advice,/500 xu/);
+ assert.match(plan('forge-0').advice,/600 xu/);
  denied(()=>ldForge(3)); // locked hero
  LD.roster75.joined=[0,1,2,3,4,5];
  const originalSave=ldSave;
@@ -59,8 +59,8 @@ function exercise(){
    assert.equal(saved().upgrades[i],level+1);
    assert.equal(saved().coins,0);
   }
-  assert.equal(spent,9910);
-  LD.coins=50000;LD.crystals=200;
+  assert.equal(spent,282600);
+  LD.coins=500000;LD.crystals=200;
   denied(()=>ldForge(i)); // cap survives the price change
   Q82.state.done=i+1;
   LD.coins=Q82.price-1;
@@ -90,6 +90,6 @@ function exercise(){
  assert.equal(Q78Phong.level(0),1);
  assert.equal(LD.crystals,0);
  assert.equal(LD.coins,0);
- console.log('PASS 6 heroes · 9910 xu + 20 crystals to 5/5 · slot I 1800 xu · wallet, saves, hints and free swaps');
+ console.log('PASS 6 heroes · 282600 xu + 23 crystals to 5/5 · slot I 2500 xu · wallet, saves, hints and free swaps');
 }
 vm.runInContext('('+exercise.toString()+')()',world,{filename:'gia995',timeout:15000});

@@ -4,7 +4,7 @@
  'use strict';
  const G=globalThis;
  const native=[
-  ['Đột kích Huyết Sắt','Thiết Trảo'],
+  ['Đột kích Huyết Sắt','Giáng Trảo'],
   ['Triệu hồi dị thể','Đổi dị thể'],
   ['Thạch Anh Trắng','Đổi tinh thể'],
   ['Ẩn mình','Xuyên ảnh'],

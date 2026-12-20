@@ -27,7 +27,7 @@ const PERKS=[
  {id:'moisang',ic:'☾',name:'ÁNH ĐÈN CÂU MỰC',desc:'Duy: đòn thứ 3 hút 4 máu mỗi dị thể trúng',mem:'Ánh đèn câu mực ngoài khơi Phan Thiết, ba nói là sao rơi.',who:'ông Mười ngư phủ',tier:'hiem',only:0,on:()=>{K.vamp=true}},
  {id:'phimam',ic:'▤',name:'PHIM CHƯA RỬA',desc:'Dũng: đạn ảnh nổ lan sang dị thể gần (40%)',mem:'Cuộn phim chưa rửa trong ngăn kéo. Ai đó cười trong đó.',who:'chú Hòa tiệm ảnh',tier:'hiem',only:1,on:()=>{K.splash=true}},
  {id:'trangkhuyet',ic:'☽',name:'TRĂNG KHUYẾT',desc:'Linh: tên tinh thể có 22% làm đông cứng',mem:'Trăng khuyết trên sân thượng chung cư, mẹ phơi đồ chưa kịp lấy.',who:'cô giáo Lan tầng 4',tier:'hiem',only:2,on:()=>{K.frost=true}},
- {id:'tienle',ic:'¤',name:'TIỀN LẺ TRONG ÁO',desc:'+30 xu khi hoàn thành hợp đồng',mem:'Tờ năm ngàn gấp tư trong túi áo đi lễ, tính để mua bánh mì.',who:'ông Hai giữ xe',tier:'thuong',on:()=>{K.coinAdd+=30}},
+ {id:'tienle',ic:'¤',name:'TIỀN LẺ TRONG ÁO',desc:'+10% xu khi hoàn thành hợp đồng',mem:'Tờ năm ngàn gấp tư trong túi áo đi lễ, tính để mua bánh mì.',who:'ông Hai giữ xe',tier:'thuong',on:()=>{K.coinMul+=.1}},
  {id:'no',ic:'✖',name:'KÝ ỨC ĐỎ · NỢ',desc:'+35% sát thương, nhưng −20 máu tối đa',mem:'Cuốn sổ nợ không ai dám đọc to.',who:'người cho vay góc chợ',tier:'do',on:()=>{const c=P();c.atk*=1.35;c.maxhp=Math.max(40,c.maxhp-20);c.hp=Math.min(c.hp,c.maxhp)}},
  {id:'quen',ic:'✖',name:'KÝ ỨC ĐỎ · QUÊN',desc:'+40% xu cuối hợp đồng, nhưng dị thể dai hơn 15%',mem:'Một cái tên viết trên tường, đã bị sơn đè.',who:'???',tier:'do',on:()=>{K.coinMul*=1.4;K.ehp*=1.15}}
 ];
@@ -80,7 +80,7 @@ const effects={
  denpin:'+50% đòn đầu lên mỗi quái',kimthu:'Hạ quái, nổ lan 14 sát thương',
  dacuoi:'Chặn 1 đòn mỗi ải',moisang:'Đòn thứ 3 hút 4 HP mỗi quái',
  phimam:'Đạn ảnh nổ lan 40% sát thương',trangkhuyet:'Mũi tên có 22% cơ hội đóng băng',
- tienle:'Thắng kèo, thêm 30 xu',
+ tienle:'Thắng kèo, thêm 10% xu',
  no:'+35% sát thương',quen:'+40% xu cuối kèo'
 };
 const risks={no:'−20 HP tối đa',quen:'Quái thêm 15% máu'};

@@ -107,9 +107,9 @@ function run(){
   const p=start(0,hard);p.hp=35;
   const e=mob(.01);use(0);assert(q.rush);update(.03);
   assert(e.dead&&p.hp===49,'U must heal on delayed contact');
-  const a=mob(.01),b=mob(.01);use(1);
-  assert(a.dead&&b.dead&&p.hp===77,'I must heal once per victim');
-  assert(!Q444Next.useSkill(1)&&p.hp===77,'failed skill must not heal');
+  const a=mob(.01),b=mob(.01);use(1);for(let i=0;i<30;i++){heals.length=0;update(.02)} // 9.9.9: Giáng Trảo chạm đất sau 0,42 giây
+  assert(a.dead&&b.dead&&p.hp>=77&&p.hp<91,'I must heal once per victim'); // có thể nhặt thêm bình máu rơi khi đáp xuống
+  {const hp=p.hp;assert(!Q444Next.useSkill(1)&&p.hp===hp,'failed skill must not heal');}
   const h=start(0,hard);h.hp=21;
   const assist=mob(.01);use(0);hitEnemy(assist,100,false);update(.02);
   assert.equal(h.hp,21,'support kill during U');
@@ -117,7 +117,7 @@ function run(){
   assert.equal(h.hp,21,'unrelated hit during U');
   mob(.01);q.cool[0]=0;use(0);active=1;party[1].hp=30;update(.02);
   assert(h.hp===21&&party[1].hp===30,'cannot transfer heal to another hero');
-  const training=start(0,hard);training.hp=12;mob(.01);Q4.spec.practice=true;use(1);
+  const training=start(0,hard);training.hp=12;mob(.01);Q4.spec.practice=true;use(1);for(let i=0;i<30;i++){heals.length=0;update(.02)}
   assert.equal(training.hp,12,'skip practice');
   start(0,hard);const target=mob(100,195);
   attack();assert.equal(Q444LivingWorld.state.pending?.stride,138);
@@ -126,8 +126,8 @@ function run(){
   assert.equal(target.max,100*QHard991.multiplier);
   choose(0,[0,1,1,1,1]);
   const guard=start(0,hard);guard.hp=40;mob(.01);use(1);
+  assert.equal(q.cool[1],3.75,'I cooldown');for(let i=0;i<30;i++){heals.length=0;update(.02)}
   assert.equal(guard.hp,40,'other side must suppress healing');
-  assert.equal(q.cool[1],3.75,'I cooldown');
   console.log('PASS Duy J, U and I at ×'+QHard991.multiplier);
  }
  for(let i=1;i<6;i++)for(const k of [0,1]){

@@ -70,7 +70,7 @@ const summonHeal=12;
 const CRYSTALS=[{name:'Thạch Anh Trắng',cost:22,cd:8,col:'#dfefe2',desc:'Khiên 5s và kết tinh kẻ địch quanh mình'},{name:'Tinh Thể Tím',cost:26,cd:7,col:'#c0a1dc',desc:'Bùng nổ diện rộng, sát thương và choáng'},{name:'Nguyệt Thạch Xanh',cost:24,cd:9,col:'#8dcad5',desc:'Hồi máu và đóng băng mục tiêu gần nhất'}];
 function skillSpec(index=0){
  const kit=globalThis.Q82Combat;
- if(kit?.locked(active,index))return {name:kit.base(active,index),locked:true,cost:0,cd:0,desc:'Mở tại Nhiệm vụ → Chiêu'};
+ if(kit?.locked(active,index))return {name:kit.base(active,index),locked:true,cost:0,cd:0,desc:'Mở tại Trụ sở → Luyện chiêu'};
  const sample=kit?.sample(active,index);
  if(sample)return sample;
  if(kit?.cycle(active,index)){
@@ -79,7 +79,7 @@ function skillSpec(index=0){
  }
  return nativeSkill(index);
 }
-function nativeSkill(index){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới địch nhìn thấy trong tầm xa; dạng Quái tầm 340'}:{name:'Thiết Trảo',cost:22,cd:5,desc:'Quét cận chiến và làm choáng'};
+function nativeSkill(index){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới kẻ địch xa nhất trong tầm 420; dạng Quái tầm 520'}:{name:'Giáng Trảo',cost:22,cd:5,desc:'Nhảy xuống kẻ địch mạnh nhất, miễn sát thương, rồi Cuồng Huyết 2 giây'};
  if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi dị thể trong 10 giây. Mỗi địch nó hạ hồi '+summonHeal+' HP cho Dũng.'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
  if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};
@@ -89,7 +89,7 @@ function damage(e,n,own=true){if(!e||e.dead)return false;return e===boss?hitBoss
 function q4Use(index){
  if(mode!=='play'||!player||!party[active]||![0,1].includes(index))return false;
  const s=skillSpec(index),fx=globalThis.Q59FX;
- if(s.locked){toast('Chiêu 2 đang khóa · Nhiệm vụ → Chiêu');return false}
+ if(s.locked){toast('Chiêu 2 đang khóa · Trụ sở → Luyện chiêu');return false}
  const perform=()=>trySkill(index,s);
  const ok=fx?fx.skill(index,perform,s):perform();
  if(!ok)return false;
@@ -111,7 +111,8 @@ function trySkill(index,s){const p=party[active];
   if(!globalThis.Q72Duo.cast(index,spend))return false;
   refreshDock();return true;
  }
- if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?340:240).find(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.62};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,marine('#e3aa80'),50,.35);q4Sfx('rush');toast(s.name);return true}
+ if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?520:420).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true)).pop();if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.95};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,marine('#e3aa80'),50,.35);q4Sfx('rush');toast(s.name);return true}
+ if(active===0&&globalThis.Q999)return globalThis.Q999.duyLeap(p,s,spend);
  if(active===0){const list=targets(player,over>0?132:102).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){if(damage(e,p.atk*(over>0?2.2:1.6))===false)continue;e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,marine('#d9806c'),130,.5);q4Sfx('heavy')}
  else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('QUÉT DỊ THỂ TRƯỚC KHI TRIỆU HỒI');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
  else{spend();const tint=globalThis.Q59FX?.cosmetic?.(2,Q.crystal)?.[0]||s.col;if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6}ring(player.x,player.y,tint,175,.75)}
@@ -237,7 +238,7 @@ function startDuel(terrain='Đô thị'){Q.match=R.makeMatch(LD.cards,Q.deck||LD
 ldBeginDuel=deckScreen;
 function q4DuelScreen(){const m=Q.match;if(!m)return ldCards();const standing='<div class="q4score"><div><small>ĐỘI 444</small><strong>'+m.p.points+'</strong><span>EN '+m.p.energy+'/9</span></div><div><small>LƯỢT</small><strong>'+Math.min(m.turn,m.max)+'/5</strong><span>'+ESC(m.terrain)+'</span></div><div><small>KÍNH GỈ</small><strong>'+m.e.points+'</strong><span>EN '+m.e.energy+'/9</span></div></div>';
  const log=m.log.length?'<div class="q4log">'+m.log.map(z=>'<p><b>L'+z.turn+' · '+ESC(R.byId[z.a]?.name||'Bỏ lượt')+' '+z.pa.value+' / '+ESC(R.byId[z.b]?.name||'Bỏ lượt')+' '+z.pb.value+'</b> → '+(z.winner==='p'?'THẮNG':z.winner==='e'?'THUA':'HÒA')+'<small>'+ESC(z.pa.notes.join(' · ')||'Không có hiệu ứng')+' | Địch: '+ESC(z.pb.notes.join(' · ')||'—')+'</small></p>').join('')+'</div>':'';
- if(m.finished){const won=m.p.points>m.e.points,tie=m.p.points===m.e.points;if(!m.rewarded){m.rewarded=true;LD.duels++;if(won)LD.coins+=20;ldSave()}ldModal(won?'THẮNG ĐẤU ĐIỂM':tie?'HÒA':'THUA ĐẤU ĐIỂM','KẾT QUẢ',standing+log+'<p>'+(won?'+20 xu.':'Không mất thẻ hay xu.')+'</p>',[['ĐẤU LẠI',deckScreen],['VỀ KHO',()=>{Q.match=null;ldCards();q4ChooseMusic(true)}]],'duelEnd5');return}
+ if(m.finished){const won=m.p.points>m.e.points,tie=m.p.points===m.e.points;if(!m.rewarded){m.rewarded=true;LD.duels++;if(won)LD.coins+=100;ldSave()}ldModal(won?'THẮNG ĐẤU ĐIỂM':tie?'HÒA':'THUA ĐẤU ĐIỂM','KẾT QUẢ',standing+log+'<p>'+(won?'+100 xu.':'Không mất thẻ hay xu.')+'</p>',[['ĐẤU LẠI',deckScreen],['VỀ KHO',()=>{Q.match=null;ldCards();q4ChooseMusic(true)}]],'duelEnd5');return}
  const plan=R.aiPlan(m),bc=R.byId[plan.id];let html=standing+'<div class="q4telegraph"><b>TÍN HIỆU ĐỊCH</b> '+(bc?ESC(bc.elements.join('/'))+' · '+ESC(bc.origin)+' · COST '+bc.cost:'Địch dự kiến bỏ lượt')+' <small>Thế đánh được giữ kín cho tới khi lật thẻ.</small></div>'+log+'<div class="q4cardGrid">'+m.p.hand.map((id,i)=>'<div class="q4duelCard">'+cardHTML(R.byId[id],m.loans.includes(id))+'<div class="q4duelActions"><button id="q4a'+i+'" '+(!R.legal(m.p,id,'attack')?'disabled':'')+'>ATK</button><button id="q4g'+i+'" '+(!R.legal(m.p,id,'guard')?'disabled':'')+'>DEF</button>'+(id==='hoa'?'<button id="q4h'+i+'" '+(!R.legal(m.p,id,'attack',true)?'disabled':'')+'>HIẾN TẾ +1 EN</button>':'')+'</div></div>').join('')+'</div>';
  ldModal('ĐẤU ĐIỂM','MỖI LƯỢT MỘT THẺ',html,[['BỎ LƯỢT · GIỮ EN',()=>duelMove(null,'pass')],['DỪNG ĐẤU',()=>{Q.match=null;ldCards();q4ChooseMusic(true)}]],'duel5');
  m.p.hand.forEach((id,i)=>{$('q4a'+i).onclick=()=>duelMove(id,'attack');$('q4g'+i).onclick=()=>duelMove(id,'guard');if(id==='hoa')$('q4h'+i).onclick=()=>duelMove(id,'attack',true)})

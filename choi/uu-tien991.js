@@ -60,7 +60,7 @@
   if(rep>0)return plan('studio992','Thu âm','Thiếu '+rep+' tiếng tăm để mở tầng '+(n+1)+'. Thu một mình +1, mời Dacol +2 với 12 xu.');
   if(gems>0)return plan('mine992','Đào đá','Thiếu '+gems+' tinh thể. Đào trúng đá để lấy tinh thể'+
    (G.Q82.skin('hip-hop')?' và một manh mối.':' và tiến tới bộ Hip Hop.'));
-  if(forge&&LD.coins<stats.coins)return plan('rice992','Giao cơm','Thiếu '+(stats.coins-LD.coins)+' xu để nâng chỉ số cho '+name+'. Chạy vài chuyến giao cơm kiếm thêm.');
+  if(forge&&LD.coins<stats.coins)return plan('rice992','Giao cơm','Thiếu '+(stats.coins-LD.coins)+' xu để nâng chỉ số cho '+name+'. Nhận kèo để kiếm nhanh, giao cơm chỉ đủ tiền lẻ.');
   if(forge)return plan('forge992','Nâng chỉ số','Dùng '+stats.coins+' xu và '+stats.crystals+' tinh thể để tăng 7 HP và 2 ATK.',true);
   return plan('tree992','Luyện chiêu','Đủ '+skill.COST[n]+' tinh thể. Chọn một trong hai nhánh ở tầng '+(n+1)+'. Đổi nhánh ở Trụ sở miễn phí.',true);
  }
@@ -82,7 +82,7 @@
    return sorted();
   }
   if(s.dig85){
-   add(160,'dig','Đào đá đang dở','Còn '+(3-s.dig85.dug.length)+' nhát','Xong lượt đào này mới nhận được kèo khác. Đào trúng để lấy một manh mối.','mission','Đào tiếp');
+   add(160,'dig','Đào đá đang dở','Còn '+(5-s.dig85.dug.length)+' nhát','Xong lượt đào này mới nhận được kèo khác. Đào trúng để lấy một manh mối.','mission','Đào tiếp');
    return sorted();
   }
   const night=!!(s.slot%2),trio=owned(1)&&owned(2);
@@ -214,7 +214,7 @@
    if(!short||task)add(blocked.has(i)?101:68,'skill-'+i,'Chiêu thứ hai · '+cast[i],
     short?'Thiếu 1 việc':'Thiếu '+missing+' xu',
     (short?'Hoàn thành một việc '+(task==='day'?'ngày':'tuần')+'. ':'')+(missing?'Cần thêm '+missing+' xu. ':'')+
-    'Đủ điều kiện thì vào Bộ chiêu của '+cast[i]+' để mở ô thứ hai.',short?task:'rice992',short?'Xem nhiệm vụ':'Giao cơm',i);
+    'Đủ điều kiện thì vào Trụ sở → Luyện chiêu của '+cast[i]+' để mở ô thứ hai.',short?task:'rice992',short?'Xem nhiệm vụ':'Giao cơm',i);
   }
   for(const [id,target] of Object.entries(P.hunts)){
    if(P.got(id)||cap<({hoa:1,meteor:2}[id]??6))continue;

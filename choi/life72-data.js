@@ -419,7 +419,7 @@
    gift:'Cuộn phim ba dị thể',result:'Dũng rọi ba tấm ảnh. Con nào cũng ngó thẳng vô ống kính. “Tui có kêu tụi nó cười đâu ta?”'},
   {id:'mine',title:'Đào tinh thể',kind:'hero',index:2,choice:'clue',sound:1,
    place:'Cống ngầm B3',bg:'ban71/z1b',sprite:'motion/linh-idle',
-   ask:'“Một viên thôi. Đào ba nhát mà hụt hết là về tay không nghen!”',
+   ask:'“Một viên thôi. Đào năm nhát mà hụt hết là về tay không nghen!”',
    gift:'Dấu đá B3',result:'Linh phủi đất trên viên tinh thể. “Coi nè, có ai khắc dấu ngay dưới viên đá.”'},
   {id:'rice',title:'Giao cơm',kind:'job',index:0,choice:'cash',sound:3,
    place:'Quán cơm tấm',bg:'tape/dawn',sprite:'saigon444/npc/co-tu',

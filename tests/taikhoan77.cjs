@@ -23,7 +23,7 @@ await p.evaluate(()=>{LD.coins=7;ldSave()});
 // back to A via quick button
 await p.evaluate(()=>Q77Acc.logout());await p.waitForTimeout(1800);
 await p.click('.tk77acc[data-id="a1@x.vn"]');await p.waitForTimeout(1800);
-s=await p.evaluate(()=>({c:LD.coins,n:LD.completed,acc:Q77Acc.account.name,streak:Q77Acc.daily.streak}));console.log('A back',s);assert.equal(s.n,5);assert.equal(s.c,1039);
+s=await p.evaluate(()=>({c:LD.coins,n:LD.completed,acc:Q77Acc.account.name,streak:Q77Acc.daily.streak}));console.log('A back',s);assert.equal(s.n,5);assert.equal(s.c,1199); // 9.9.9: mốc đăng nhập 1 = 200 xu (2m)
 // wrong name for existing email
 await p.evaluate(()=>Q77Acc.logout());await p.waitForTimeout(1800);
 await p.fill('.tk77form input[name=email]','B2@x.vn');await p.fill('.tk77form input[name=name]','Khác');await p.click('.tk77form .tk77go');await p.waitForTimeout(300);
@@ -70,6 +70,6 @@ await p.evaluate(()=>{
  for(let i=0;i<30;i++)Q82.defeat({dead:true,hp:0});
 });
 const o=await p.evaluate(()=>Q77Acc.daily.orders[0]);assert.ok(o.done&&o.have===25,'kill order '+JSON.stringify(o));
-assert.equal(await p.evaluate(()=>LD.coins),4494,'order reward');
+assert.equal(await p.evaluate(()=>LD.coins),4694,'order reward'); // 9.9.9: đơn ngày 250 xu (2,5m)
 assert.deepEqual(errs,[]);console.log('PASS accounts, adopt, switch, wrong name, restart+backup, transfer code, daily order');
 await b.close()})().catch(e=>{console.error(e);process.exit(1)});

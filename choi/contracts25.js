@@ -51,7 +51,7 @@ const S_CONTRACTS=[
 function ldMake(rank,variant=0){
  rank=rank==='S'?'S':'A';let ri=rank==='S'?6:5,src=ldRand(rank==='S'?S_CONTRACTS:A_CONTRACTS),[title,cat,zone,npc,desc,c,s,k,boss]=src;
  let rare=rank==='S'&&Math.random()<.015;let theme=rare?ldRand(LD_TRACKS):null;
- return {id:rank+'-'+Date.now()+'-'+variant+'-'+Math.floor(Math.random()*100000),rank,ri,zone,cat,npc,desc,c,s,k,boss:!!boss,title:rare?theme+' — '+title:title,theme,rare,condition:ldRand(['Mưa bụi','Mất điện cục bộ','Sóng nhiễu','Sương mù nhiễm từ']),recommend:cat==='Tiêu bản'||cat==='Truy vết'?1:cat==='Thu hồi'?2:0,xp:rank==='S'?180:90,coins:(rank==='S'?165:85)+Math.min(20,ldTrust(npc)*3),optS:s<4?s+1:0,optK:k<11?k+1:0,bonus:rank==='S'?40:20};
+ return {id:rank+'-'+Date.now()+'-'+variant+'-'+Math.floor(Math.random()*100000),rank,ri,zone,cat,npc,desc,c,s,k,boss:!!boss,title:rare?theme+' — '+title:title,theme,rare,condition:ldRand(['Mưa bụi','Mất điện cục bộ','Sóng nhiễu','Sương mù nhiễm từ']),recommend:cat==='Tiêu bản'||cat==='Truy vết'?1:cat==='Thu hồi'?2:0,xp:rank==='S'?180:90,coins:(rank==='S'?52000:20000)+Math.round((rank==='S'?52000:20000)*Math.min(.15,ldTrust(npc)*.03)),optS:s<4?s+1:0,optK:k<11?k+1:0,bonus:rank==='S'?40:20};
 }
 function ldRoll(filter=null){let ranks=filter?[filter,filter,filter]:['A','A','S'];let result=[];for(let i=0;i<ranks.length;i++){let m=ldMake(ranks[i],i);for(let t=0;t<18&&result.some(e=>e.title===m.title||e.npc===m.npc);t++)m=ldMake(ranks[i],i);result.push(m)}ldOffers=result;return result}
 function ldDifficulty(){return ldContract?.rank==='S'?1.28:0.88}
@@ -89,7 +89,7 @@ function ldPrepare(){
  for(const id in LD_GEARS)if(LD.equipment.includes(id))$('gear-'+id).onclick=()=>{ldGearChoice=id;ldPrepare()};
  $('ldAI').onclick=()=>globalThis.Q59Keys?.open();
 }
-function ldDeploy(){if(!ldContract||ldAccepted)return;let c=ldContract;ldGear=ldGearChoice;ldAccepted=true;ldRewarded=false;ldKitUsed=false;ldTemp={};ldUsed=new Set();ldResearch=0;ldSecret=0;ldEventBonus=0;ldRace=null;ldRival=null;ldAIAt=0;ldTalkAt=-99;ldRivalAt=0;reset(c.zone);ldAccepted=true;ldContract=c;let n=LD.upgrades[active];party[active].maxhp+=n*7;party[active].hp=party[active].maxhp;party[active].atk+=n*2;
+function ldDeploy(){if(!ldContract||ldAccepted)return;let c=ldContract;ldGear=ldGearChoice;ldAccepted=true;ldRewarded=false;ldKitUsed=false;ldTemp={};ldUsed=new Set();ldResearch=0;ldSecret=0;ldEventBonus=0;ldRace=null;ldRival=null;ldAIAt=0;ldTalkAt=-99;ldRivalAt=0;reset(c.zone);ldAccepted=true;ldContract=c;let n=LD.upgrades[active];if(globalThis.Q999)Q999.grow();else{party[active].maxhp+=n*7;party[active].hp=party[active].maxhp;party[active].atk+=n*2;}
  // Apply after upgrades, once per actual deployment. Never adjust max HP.
  if(LD.wound68&&!globalThis.Q59Tap?.active){
   const lead=party[active];
