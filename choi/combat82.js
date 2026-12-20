@@ -33,7 +33,8 @@
  const eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&
   !Q4.spec?.practice&&!G.Q59Tap?.active&&!G.Q76Beat?.training&&!G.Q80Training?.active&&!G.Q444StreetHub?.active;
  function record(i,s){
-  if(!eligible()||s.cost===0)return;
+  // 9.9.9d: Duy dạng quái trả bằng máu; mọi lần ra chiêu thật đều tính. Chỉ bỏ qua nút đổi (Linh/Dũng, cost 0).
+  if(!eligible()||s.cost===0&&active!==0)return;
   G.Q82?.event('skill',i);
   if(s.sample)G.Q82?.event('sample',s.sample);
  }

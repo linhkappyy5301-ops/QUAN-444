@@ -281,7 +281,10 @@
   }
   c.restore();return ok;
  }
- G.QGhost=Object.freeze({skinSet,equipSkin,reset,tick,fire,cast,evolve,hit,skills,actor,rig,hide,projectile,
+ // 9.9.9d: Tuyệt chiêu Lặng Thinh tích dấu Nanh Bạc khi đang ẩn.
+ function gain(n=1){if(n>0){marks=Math.min(3,marks+n);quiet=0}return marks}
+ function spend(n=1){if(marks<n)return false;marks-=n;return true}
+ G.QGhost=Object.freeze({skinSet,equipSkin,reset,tick,fire,cast,evolve,hit,skills,actor,rig,hide,projectile,gain,spend,
   get marks(){return marks},get quiet(){return quiet},get veil(){return veil}});
 })();
 // Share a direct route to the guest without changing the normal menu or save.

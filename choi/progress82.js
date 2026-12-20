@@ -74,9 +74,9 @@
   // 9.9.9b: không còn điều kiện "không trúng đòn"; các mốc nhẹ hơn.
   ['Tia lửa','Nối 8 đòn trúng đích',a=>a.best>=8],
   ['Gương sáng','Phản đòn thành công 1 lần',a=>a.counters>=1],
-  ['Bừng lên','Dùng U hoặc I tốn EN 2 lần',a=>a.casts>=2],
+  ['Bừng lên','Ra chiêu U hoặc I 2 lần (tốn máu hay EN đều tính)',a=>a.casts>=2],
   ['Rực cháy','Nối 14 đòn trúng đích',a=>a.best>=14],
-  ['Bất khuất','Phản đòn 2 lần và dùng U hoặc I 2 lần',a=>a.counters>=2&&a.casts>=2],
+  ['Bất khuất','Phản đòn 2 lần và ra chiêu U hoặc I 2 lần',a=>a.counters>=2&&a.casts>=2],
   ['Bình minh','Nối 12 đòn và phản đòn 2 lần',a=>a.best>=12&&a.counters>=2]
  ];
  const lamps993=Object.freeze(lamps.map(a=>a[1]));
@@ -84,10 +84,10 @@
  // across every Q in this hunt. Check remaining HP at the actual exit.
  const curses=[
   ['Đói khát','Đánh trúng 10 đòn',a=>a.hits>=10],
-  ['Hiến tế','Dùng U hoặc I tốn EN 2 lần',a=>a.casts>=2],
+  ['Hiến tế','Ra chiêu U hoặc I 2 lần trong dạng quái (tốn máu cũng tính)',a=>a.casts>=2],
   ['Báo oán','Đánh trúng 12 đòn và phản đòn 1 lần',a=>a.hits>=12&&a.counters>=1],
   // 9.9.9: Máu Sắt hút máu tới 25%, nên bỏ điều kiện thắng khi còn ít máu; thay bằng 1 lần phản đòn.
-  ['Tận diệt','Đánh trúng 20 đòn, dùng U/I 3 lần và phản đòn 1 lần',
+  ['Tận diệt','Đánh trúng 20 đòn, ra chiêu U/I 3 lần và phản đòn 1 lần',
    a=>a.hits>=20&&a.casts>=3&&a.counters>=1]
  ];
  const curses994=Object.freeze(curses.map(a=>a[1]));

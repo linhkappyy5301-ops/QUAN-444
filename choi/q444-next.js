@@ -79,7 +79,9 @@ function skillSpec(index=0){
  }
  return nativeSkill(index);
 }
-function nativeSkill(index){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:25,cd:6,desc:'Lao tới kẻ địch xa nhất trong tầm 420; dạng Quái tầm 520'}:{name:'Giáng Trảo',cost:22,cd:5,desc:'Nhảy xuống kẻ địch mạnh nhất, miễn sát thương, rồi Cuồng Huyết 2 giây'};
+// 9.9.9d: Duy dạng quái trả chiêu bằng máu (risks64), không tốn EN nữa.
+const duyBlood=()=>over>0&&!!globalThis.Q64Risks&&!globalThis.Q59Tap?.active;
+function nativeSkill(index){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:duyBlood()?0:25,cd:6,desc:'Lao tới kẻ địch xa nhất trong tầm 420; dạng Quái tầm 520'}:{name:'Giáng Trảo',cost:duyBlood()?0:22,cd:5,desc:'Nhảy xuống kẻ địch mạnh nhất, miễn sát thương, rồi Cuồng Huyết 2 giây'};
  if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi dị thể trong 10 giây. Mỗi địch nó hạ hồi '+summonHeal+' HP cho Dũng.'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
  if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};

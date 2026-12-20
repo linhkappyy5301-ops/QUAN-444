@@ -188,9 +188,10 @@
   const a=G.Q82?.curseRun994;
   if(!a)return '';
   const {index,hits,casts,counters,hpPct,inForm,met}=a;
-  const n=[16,0,18,30][index],hit=min(n,hits)+'/'+n,skills=min(casts,4)+'/4';
-  const task=['Trúng '+hit,'U/I '+skills,hit+' · Phản '+min(2,counters)+'/2',hit+' · U/I '+skills+' · HP '+hpPct+'%'][index];
-  const hp=index===3&&casts>=4&&hits>=30;
+  // 9.9.9d: khớp đúng mốc trong progress82 (10 đòn · 2 chiêu · 12 đòn + 1 phản · 20 đòn + 3 chiêu + 1 phản).
+  const n=[10,0,12,20][index],hit=min(n,hits)+'/'+n,need=[0,2,0,3][index],skills=min(casts,need)+'/'+need;
+  const task=['Trúng '+hit,'Chiêu U/I '+skills,hit+' · Phản '+min(1,counters)+'/1',hit+' · U/I '+skills+' · Phản '+min(1,counters)+'/1'][index];
+  const hp=false;
   return 'Nguyền '+(index+1)+'/4 · '+(met?'Thắng để nhận mốc':hp?'Còn '+hpPct+'% · Cần ≤50%':!inForm?'Cần hóa quái (Q)':task);
  }
  function result(old){

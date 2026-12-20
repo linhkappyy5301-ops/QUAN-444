@@ -4,78 +4,79 @@
  'use strict';
  const G=globalThis;
  const pair=(a,b,c,d)=>[{name:a,desc:b},{name:c,desc:d}];
+ // 9.9.9d: mỗi tầng là hai lối chơi khác hẳn nhau, không còn kiểu "+% sát thương" đối "−% hồi chiêu".
  const trees=[
   [ // Lê Duy
-   pair('Xé thịt','Đòn đánh thường của Duy gây thêm 16% sát thương.',
-        'Lao vồ','Khi đứng trên đất, đòn thường tự lao tới địch xa hơn 60 đơn vị.'),
-   pair('Bộc phá','Đòn thứ ba trong chuỗi đánh thường mạnh thêm 45%.',
-        'Da sắt','Đòn thứ ba đánh trúng giúp Duy miễn sát thương trong 0,4 giây.'),
-   pair('Dấu răng','Đòn trúng trực tiếp từ U hoặc I gây thêm 35% sát thương.',
-        'Chớp nhoáng','Giảm 25% thời gian hồi chiêu U và I.'),
-   pair('Hút máu','Hồi 14 HP với mỗi địch bị hạ trực tiếp bằng U hoặc I, kể cả cú lao tới.',
-        'Lì đòn','Khi máu dưới 50%, Duy nhận ít hơn 22% sát thương từ địch.'),
-   pair('Quái tính','Trong dạng Quái, Duy gây thêm 35% sát thương.',
-        'Kết liễu','Đánh địch còn tối đa 35% máu gây thêm 48% sát thương.')
+   pair('Xé Thịt','Đòn thường làm địch chảy máu 3 giây (35% công mỗi giây, đánh tiếp làm mới).',
+        'Lao Vồ','Khi đứng trên đất, đòn thường tự lao tới địch xa hơn 60 đơn vị.'),
+   pair('Gai Phản','Bị đánh trúng thì Duy trả ngay 150% công vào kẻ gần nhất (chờ 1,5 giây).',
+        'Đòn Hạ Gục','Đòn thứ ba mạnh thêm 50% và làm choáng địch thường 1 giây (trùm không bị choáng).'),
+   pair('Dấu Răng','U/I khắc Dấu răng 6 giây. Đòn thường vào địch có dấu mạnh thêm 60% và hồi 2% máu.',
+        'Chớp Nhoáng','Giảm 30% hồi chiêu U và I; mỗi lần ra chiêu hồi 20 EN.'),
+   pair('Hút Hồn','Hạ bất kỳ địch nào cũng hồi 5% máu tối đa.',
+        'Bất Khuất','Mỗi kèo 1 lần: khi gục ngã, Duy trụ lại với 1 HP và bất tử 2 giây.'),
+   pair('Quái Tính','Dạng Quái kéo dài thêm 5 giây; mọi đòn trong dạng Quái mạnh thêm 30%.',
+        'Hành Quyết','Đánh địch thường còn ≤15% máu là hạ gục ngay; trùm còn ≤30% máu chịu thêm 50%.')
   ],
   [ // Khứa Dũng
-   pair('Ống kính thép','Đòn chụp ảnh gây thêm 18% sát thương.',
-        'Tiết kiệm pin','Mỗi ảnh chụp trúng địch hồi 3 EN.'),
-   pair('Chớp nhanh','Giảm 35% thời gian chờ giữa hai lần quét bằng E.',
-        'Né sau máy','Quét trúng địch bằng E giúp Dũng miễn sát thương trong 0,4 giây.'),
-   pair('Phim dài','Dị thể Dũng triệu hồi ở lại thêm 3 giây.',
-        'Ảnh hộ thân','Dùng chiêu tốn EN tạo khiên đỡ 1 đòn trong 3 giây.'),
-   pair('Phơi sáng','Dũng gây thêm 28% sát thương lên địch đã bị đánh dấu.',
-        'Rửa ảnh','Dũng tự hạ một địch có dấu sẽ hồi 10 HP.'),
-   pair('Bầy săn','Khi có dị thể triệu hồi, đồng đội và dị thể hỗ trợ đánh mạnh hơn 75%.',
-        'Chụp đôi','Khi có dị thể triệu hồi, Dũng gây thêm 38% sát thương.')
+   pair('Ống Kính Thép','Cứ ảnh thứ 4 trúng địch nổ flash quanh mục tiêu: 60% công, choáng 0,5 giây.',
+        'Tiết Kiệm Pin','Mỗi ảnh chụp trúng địch hồi 4 EN.'),
+   pair('Chớp Nhanh','Giảm 35% thời gian chờ giữa hai lần quét bằng E.',
+        'Phản Quang','Bị đánh trúng thì chớp flash làm choáng mọi địch quanh 130 trong 1 giây (chờ 4 giây).'),
+   pair('Phim Dài','Dị thể ở lại thêm 4 giây; khi còn dị thể, Dũng hồi 1% máu mỗi giây.',
+        'Ảnh Hộ Thân','Dùng chiêu tốn EN tạo khiên đỡ 1 đòn trong 3 giây.'),
+   pair('Phơi Sáng','Dũng gây thêm 35% sát thương lên địch đã bị đánh dấu.',
+        'Rửa Ảnh','Hạ địch có dấu hồi 10 HP và dấu lan sang 2 địch gần.'),
+   pair('Bầy Săn','Khi có dị thể triệu hồi, đồng đội và dị thể hỗ trợ đánh mạnh hơn 75%.',
+        'Chụp Đôi','Mỗi ảnh trúng bắn thêm một ảnh phụ 45% công vào địch gần thứ hai.')
   ],
   [ // Phương Linh
-   pair('Dây cung mới','Mũi tên gây thêm 18% sát thương.',
-        'Liên xạ','Rút ngắn 18% thời gian hồi đòn bắn thường.'),
-   pair('Nhắm xa','Gây thêm 28% sát thương khi đánh địch cách Linh ít nhất 180 đơn vị.',
-        'Giáp pha lê','Linh nhận ít hơn 16% sát thương từ địch.'),
-   pair('Vỡ băng','Linh gây thêm 40% sát thương lên mục tiêu đang đóng băng.',
-        'Phản quang','Linh gây thêm 28% sát thương khi đang có khiên.'),
-   pair('Suối ngọc','Dùng chiêu tốn EN hồi 10 HP cho Linh.',
-        'Đổi pha','Giảm 24% thời gian hồi chiêu U và I.'),
-   pair('Sương giá','Cứ 3 mũi tên trúng cùng địch sẽ đóng băng 1,5 giây, với trùm là 0,6 giây.',
-        'Trăng khuyết','Mỗi mũi tên trúng địch rút ngắn 0,6 giây chờ U và I.')
+   pair('Mưa Tên','Cứ mũi tên thứ 3 trúng địch tách thêm 2 mũi phụ (50% công) bay vào 2 địch gần.',
+        'Liên Xạ','Rút ngắn 18% thời gian hồi đòn bắn thường.'),
+   pair('Nhắm Xa','Gây thêm 35% sát thương khi đánh địch cách Linh ít nhất 180 đơn vị.',
+        'Giáp Pha Lê','Nhận ít hơn 20% sát thương; bị đánh thì đóng băng kẻ gần nhất 1 giây (chờ 3 giây).'),
+   pair('Vỡ Băng','Thêm 45% lên địch đóng băng; địch đóng băng gục nổ băng, đóng băng địch quanh 80.',
+        'Khiên Phản Xạ','Khi khiên chặn một đòn, bắn trả 3 mũi pha lê (100% công) vào 3 địch gần.'),
+   pair('Suối Ngọc','Dùng chiêu tốn EN hồi 10% máu cho Linh.',
+        'Đổi Pha','Giảm 24% thời gian hồi chiêu U và I.'),
+   pair('Sương Giá','Cứ 3 mũi tên trúng cùng địch sẽ đóng băng 1,5 giây, với trùm là 0,6 giây.',
+        'Trăng Khuyết','Mỗi mũi tên trúng địch rút ngắn 0,6 giây chờ U và I.')
   ],
   [ // Thiện Tori
-   pair('Mài dao','Thiện gây thêm 14% sát thương.',
-        'Phi liên hoàn','Rút ngắn 18% thời gian hồi đòn phi dao.'),
-   pair('Điểm huyệt','Gây thêm 27% sát thương lên địch có dấu dao hoặc dấu quét.',
-        'Tĩnh tâm','Đánh trúng địch có dấu hồi 4 EN.'),
-   pair('Nhẹ tay','Hoàn 8 EN sau mỗi lần dùng chiêu tốn EN.',
-        'Vụt sáng','Giảm 23% thời gian hồi chiêu U và I.'),
-   pair('Truy kích','Gây thêm 36% sát thương lên địch còn tối đa 40% máu.',
-        'Thu dao','Thiện tự hạ địch có dấu sẽ hồi 12 HP.'),
-   pair('Chim điện','Trong 3 giây sau khi dùng U, Thiện gây thêm 42% sát thương.',
-        'Bóng chớp','Dùng I thành công giúp Thiện miễn sát thương trong 1,5 giây.')
+   pair('Dao Nảy','Phi dao trúng địch nảy sang 1 địch gần (tầm 160) với 60% công.',
+        'Phi Liên Hoàn','Rút ngắn 18% thời gian hồi đòn phi dao.'),
+   pair('Điểm Huyệt','Địch có dấu dao hoặc dấu quét chịu thêm 27% và khựng 0,3 giây mỗi lần trúng.',
+        'Tĩnh Tâm','Đánh trúng địch có dấu hồi 4 EN.'),
+   pair('Nhẹ Tay','Hoàn 12 EN sau mỗi lần dùng chiêu tốn EN.',
+        'Phản Dao','Bị đánh trúng thì phi trả 2 dao (120% công) vào kẻ gần nhất (chờ 2 giây).'),
+   pair('Truy Kích','Gây thêm 36% sát thương lên địch còn tối đa 40% máu.',
+        'Thu Dao','Thiện tự hạ địch có dấu sẽ hồi 12 HP.'),
+   pair('Chim Điện','Trong 3 giây sau khi dùng U, Thiện gây thêm 42% sát thương.',
+        'Bóng Chớp','Dùng I thành công giúp Thiện miễn sát thương trong 1,5 giây.')
   ],
   [ // Lâm Di Khang
-   pair('Cánh lửa','Khang gây thêm 15% sát thương.',
-        'Mưa bướm','Rút ngắn 18% thời gian hồi đòn phóng bướm.'),
-   pair('Bùa lửa','Khang gây thêm 30% sát thương lên địch đang dính bướm.',
-        'Bùa hộ thân','Khang nhận ít hơn 16% sát thương từ địch.'),
-   pair('Đèn dầu','U gây thêm 42% sát thương trực tiếp.',
-        'Đèn hồi hồn','Dùng U thành công hồi 12 HP cho Khang.'),
-   pair('Mượn xác','Đòn đánh của xác sống do Khang gọi mạnh hơn 90%.',
-        'Trả vía','Khi có xác sống hỗ trợ, Khang nhận ít hơn 32% sát thương từ địch.'),
-   pair('Lửa chuyền','Đánh trúng địch dính bướm rút ngắn 0,7 giây chờ U và I.',
-        'Hóa tro','Mỗi địch Khang tự hạ khi còn dính bướm hồi 12 HP.')
+   pair('Bướm Lửa','Bướm đánh trúng làm địch cháy 3 giây (35% công mỗi giây).',
+        'Mưa Bướm','Rút ngắn 18% thời gian hồi đòn phóng bướm.'),
+   pair('Bùa Lửa','Khang gây thêm 30% sát thương lên địch đang dính bướm.',
+        'Bùa Phản Phệ','Nhận ít hơn 16% sát thương; kẻ đánh Khang dính bướm và cháy 3 giây.'),
+   pair('Đèn Dầu','U gây thêm 42% sát thương trực tiếp.',
+        'Đèn Hồi Hồn','Dùng U thành công hồi 12 HP cho Khang.'),
+   pair('Mượn Xác','Đòn đánh của xác sống do Khang gọi mạnh hơn 90%.',
+        'Trả Vía','Khi có xác sống hỗ trợ, Khang nhận ít hơn 32% sát thương từ địch.'),
+   pair('Lửa Chuyền','Đánh trúng địch dính bướm rút ngắn 0,7 giây chờ U và I.',
+        'Hóa Tro','Hạ địch dính bướm hồi 12 HP và bướm lan sang 2 địch gần.')
   ],
   [ // Dacol
-   pair('Nanh bén','Dacol gây thêm 15% sát thương.',
-        'Nhịp đôi','Rút ngắn 18% thời gian hồi đòn Nanh Bạc.'),
-   pair('Cắn sâu','Mỗi dấu Nanh Bạc đang giữ tăng 9% sát thương, tối đa 27%.',
-        'Lặng sóng','Dacol nhận ít hơn 16% sát thương từ địch.'),
-   pair('Thu âm ngược','Hoàn 8 EN sau mỗi lần dùng chiêu tốn EN.',
-        'Đảo phách','Giảm 23% thời gian hồi chiêu U và I.'),
-   pair('Siết cổ','Siết Bóng đủ 3 dấu gây thêm 60% sát thương.',
-        'Nhả bóng','Mỗi dấu được dùng khi Siết Bóng hồi 6 HP.'),
-   pair('Ẩn sát','Đánh khi đang ẩn thân gây thêm 50% sát thương.',
-        'Dư âm','Dùng I thành công tạo khiên đỡ 1 đòn trong 4 giây.')
+   pair('Nanh Độc','Nanh Bạc làm địch trúng độc 3 giây (35% công mỗi giây).',
+        'Nhịp Đôi','Rút ngắn 18% thời gian hồi đòn Nanh Bạc.'),
+   pair('Cắn Sâu','Mỗi dấu Nanh Bạc đang giữ tăng 9% sát thương, tối đa 27%.',
+        'Lặng Sóng','Bị đánh khi đang giữ dấu Nanh Bạc: tiêu 1 dấu để chặn trọn đòn.'),
+   pair('Thu Âm Ngược','Hoàn 8 EN sau mỗi lần dùng chiêu tốn EN.',
+        'Đảo Phách','Giảm 23% thời gian hồi chiêu U và I.'),
+   pair('Siết Cổ','Siết Bóng đủ 3 dấu gây thêm 60% sát thương.',
+        'Nhả Bóng','Mỗi dấu được dùng khi Siết Bóng hồi 6 HP.'),
+   pair('Ẩn Sát','Đánh khi đang ẩn thân gây thêm 50% sát thương.',
+        'Dư Âm','Dùng I thành công tạo khiên đỡ 1 đòn trong 4 giây.')
   ]
  ];
  const choice=(i,k)=>G.Q78Phong?.choice?.(i,k)??-1;
@@ -83,14 +84,20 @@
  const live=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&player&&party[active]?.hp>0&&
   !Q4.spec?.practice&&!G.Q59Tap?.active&&!G.Q76Beat?.training&&!G.Q80Training?.active&&!G.Q444StreetHub?.active;
  const ready=i=>active===i&&live();
+ const live0=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&player&&!Q4.spec?.practice&&!G.Q59Tap?.active&&!G.Q76Beat?.training&&!G.Q80Training?.active;
  const q=G.Q444Next.state;
  let scope=null,thunderUntil=-1;
- const rushes=new WeakMap(),arrows=new WeakMap();
+ const rushes=new WeakMap(),arrows=new WeakMap(),tooth=new WeakMap();
+ let busy=0,shots=0,volley=0,toothHeal=-9,longFilm=null;
+ const strong=e=>e===boss||e?.dem!=null||!!e?.meteor64;
+ // Đòn phụ: own=false (không vỡ giáp, không tính chuỗi) trừ khi phản đòn trực tiếp.
+ function hitAs(e,n,own=false){if(!e||e.dead||!(n>0))return;busy++;try{if(e===boss)hitBoss(n,own);else hitEnemy(e,n,own)}finally{busy--}}
  Q4.onEnter.push(()=>{thunderUntil=-1});
- function heal(p,amount){
+ function heal(p,amount,quiet){
   if(p.hp<=0||p.hp>=p.maxhp||amount<=0)return;
   const n=Math.min(amount,p.maxhp-p.hp);
   p.hp+=n;hudAt=0;
+  if(quiet)return;
   G.Q4J?.num(player.x,player.y,88,'+'+Math.ceil(n)+' HP','#96f6bd');
   if(!G.Q4J?.state?.reduce)ring(player.x,player.y,'#96f6bd',35,.24);
  }
@@ -110,7 +117,7 @@
  }
  const cast=G.Q59FX.skill;
  G.Q59FX.skill=function(index,perform,spec){
-  if(!live()||!spec?.cost)return cast.apply(this,arguments);
+  if(!live()||!spec?.cost&&active!==0)return cast.apply(this,arguments); // 9.9.9d: Duy dạng quái trả bằng máu (cost 0)
   const i=active,p=party[i],context={i,p,index,actor:player,kills:0};
   const oldRush=q.rush,oldLeap=G.Q999?.leapToken;
   if(i===4&&index===0)context.tags=new Set([...enemies,boss].filter(e=>e?.curse72>0));
@@ -124,18 +131,16 @@
    if(q.rush&&q.rush!==oldRush)rushes.set(q.rush,{...context,delayed:true});
    const leap=G.Q999?.leapToken; // 9.9.9: Giáng Trảo chạm đất sau khi ra chiêu
    if(leap&&leap!==oldLeap)rushes.set(leap,{...context,delayed:true});
-   if(right(2))q.cool[index]*=.75;
-   // Native transformation costs are debited by cast() before this heal.
-   if(context.kills)heal(p,14*context.kills);
+   if(right(2)){q.cool[index]*=.70;restore(p,20)}
   }else if(i===1){
-   if(left(2)&&q.ally&&!spec.sample)q.ally.left+=3;
+   if(left(2)&&q.ally&&!spec.sample&&q.ally!==longFilm){q.ally.left+=4;longFilm=q.ally}
    if(right(2))shield=Math.max(shield,3);
   }else if(i===2){
-   if(left(3))heal(p,10);
+   if(left(3))heal(p,p.maxhp*.10);
    if(right(3))q.cool[index]*=.76;
   }else if(i===3||i===5){
-   if(left(2))restore(p,8);
-   if(right(2))q.cool[index]*=.77;
+   if(left(2))restore(p,i===3?12:8);
+   if(right(2)&&i===5)q.cool[index]*=.77; // Thiện tầng 3 phải giờ là Phản Dao
    if(i===3){
     if(left(4)&&index===0)thunderUntil=elapsed+3;
     if(right(4)&&index===1)player.inv=Math.max(player.inv,1.5);
@@ -162,74 +167,129 @@
   const fin=!ctx&&G.Q4J?.state?.fin,rate=e.hp/(e.max||e.maxhp||e.hp);
   let mult=1;
   if(i===0){
-   if(!ctx&&left(0))mult*=1.16;
-   if(fin&&left(1))mult*=1.45;
-   if(ctx&&left(2))mult*=1.35;
-   if(over>0&&left(4))mult*=1.35;
-   if(rate<=.35&&right(4))mult*=1.48;
+   if(fin&&right(1))mult*=1.5;
+   if(!ctx&&left(2)&&(tooth.get(e)||0)>elapsed)mult*=1.6;
+   if(over>0&&left(4))mult*=1.30;
+   if(right(4)){
+    if(!strong(e)&&rate<=.15){args[at]=Math.max(args[at],e.hp*3+50);G.Q4J?.num(e.x,e.y,(e.z||0)+70,'HÀNH QUYẾT','#ff5a6e',true)}
+    else if(strong(e)&&rate<=.30)mult*=1.5;
+   }
   }else if(i===1){
-   if(!ctx&&left(0))mult*=1.18;
-   if(mark&&left(3))mult*=1.28;
-   if(q.ally&&right(4))mult*=1.38;
+   if(mark&&left(3))mult*=1.35;
   }else if(i===2){
-   if(!ctx&&left(0))mult*=1.18;
-   if(left(1)&&dist(player,e)>=180)mult*=1.28;
-   if(left(2)&&e.frozen>0)mult*=1.40;
-   if(right(2)&&shield>0)mult*=1.28;
+   if(left(1)&&dist(player,e)>=180)mult*=1.35;
+   if(left(2)&&e.frozen>0)mult*=1.45;
   }else if(i===3){
-   if(left(0))mult*=1.14;
    if(left(1)&&mark)mult*=1.27;
    if(left(3)&&rate<=.40)mult*=1.36;
    if(left(4)&&elapsed<thunderUntil)mult*=1.42;
   }else if(i===4){
-   if(left(0))mult*=1.15;
    if(left(1)&&tag)mult*=1.30;
    if(left(2)&&ctx?.index===0)mult*=1.42;
   }else if(i===5){
-   if(left(0))mult*=1.15;
    if(left(1))mult*=1+.09*(ctx?.marks??G.QGhost.marks);
    if(left(3)&&ctx?.bind&&ctx.marks===3)mult*=1.60;
    if(left(4)&&G.QGhost.veil>0)mult*=1.50;
   }
   args[at]*=mult;
-  const before=e.hp,result=fn.apply(self,args);
+  const frozen0=e.frozen>0,before=e.hp,result=fn.apply(self,args);
   if(e.hp>=before||active!==i||party[i]!==p||p.hp<=0)return result;
-  if(i===0){
-   if(fin&&right(1))player.inv=Math.max(player.inv,.4);
-   if(ctx&&e.dead&&left(3)){
-    if(ctx.delayed)heal(p,14);
-    else ctx.kills++;
-   }
-  }else if(i===1){
-   if(!ctx&&right(0))restore(p,3);
-   if(e.dead&&mark&&right(3))heal(p,10);
-  }else if(i===2&&!ctx){
-   if(left(4)&&!e.dead){
-    const n=((arrows.get(e)||0)+1)%3;arrows.set(e,n);
-    if(n===0){
-     const freeze=(e===boss||e.meteor64) ? .6 : 1.5;
-     e.frozen=Math.max(e.frozen||0,freeze);e.stun=Math.max(e.stun||0,freeze);
-     if(!G.Q4J?.state?.reduce)ring(e.x,e.y,'#b3edff',44,.28);
+  const basic=!ctx&&!busy&&!G.QTuyet999?.busy,T=G.QTuyet999;
+  busy++;
+  try{
+   if(i===0){
+    if(basic&&left(0)&&!e.dead)T?.dot(e,{kind:'bleed',k:.35,dur:3});
+    if(fin&&right(1)&&!e.dead&&!strong(e))e.stun=Math.max(e.stun||0,1);
+    if(ctx&&left(2)&&!e.dead)tooth.set(e,elapsed+6);
+    if(basic&&left(2)&&(tooth.get(e)||0)>elapsed&&elapsed-toothHeal>.3){toothHeal=elapsed;heal(p,p.maxhp*.02)}
+    if(e.dead&&left(3))heal(p,p.maxhp*.05);
+   }else if(i===1){
+    if(basic&&right(0))restore(p,4);
+    if(basic&&left(0)&&++shots%4===0)T?.smash(e.x,e.y,70,.6,'#fff6c9',{stun:.5,bits:10});
+    if(basic&&right(4)){const o=targets(e,220).find(x=>x!==e);if(o){const n=(T?.unit(o,p.atk)||p.atk)*.45;hitAs(o,n);try{ring(o.x,o.y,'#fff6c9',22,.2)}catch{}}}
+    if(e.dead&&mark&&right(3)){heal(p,10);for(const o of targets(e,200).filter(x=>x!==e).slice(0,2))o.marked=Math.max(o.marked||0,4)}
+   }else if(i===2){
+    if(basic&&left(4)&&!e.dead){
+     const n=((arrows.get(e)||0)+1)%3;arrows.set(e,n);
+     if(n===0){
+      const freeze=strong(e) ? .6 : 1.5;
+      e.frozen=Math.max(e.frozen||0,freeze);e.stun=Math.max(e.stun||0,freeze);
+      if(!G.Q4J?.state?.reduce)ring(e.x,e.y,'#b3edff',44,.28);
+     }
     }
+    if(basic&&right(4))recover(.6);
+    if(basic&&left(0)&&++volley%3===0)for(const o of targets(e,260).filter(x=>x!==e).slice(0,2)){hitAs(o,(T?.unit(o,p.atk)||p.atk)*.5);try{ring(o.x,o.y,'#dff4ff',20,.2)}catch{}}
+    if(left(2)&&frozen0&&e.dead)T?.smash(e.x,e.y,80,.4,'#b3edff',{freeze:1,bits:14});
+   }else if(i===3){
+    if(basic&&left(0)){const o=targets(e,160).find(x=>x!==e);if(o){hitAs(o,(T?.unit(o,p.atk)||p.atk)*.6);try{ring(o.x,o.y,'#cfe6ff',18,.18)}catch{}}}
+    if(mark&&left(1)&&!e.dead)e.stun=Math.max(e.stun||0,.3);
+    if(mark&&right(1))restore(p,4);
+    if(mark&&right(3)&&e.dead)heal(p,12);
+   }else if(i===4){
+    if(basic&&left(0)&&!e.dead)T?.dot(e,{kind:'burn',k:.35,dur:3});
+    if(tag&&left(4))recover(.7);
+    if(tag&&right(4)&&e.dead){heal(p,12);for(const o of targets(e,200).filter(x=>x!==e).slice(0,2))o.curse72=Math.max(o.curse72||0,3)}
+   }else if(i===5){
+    if(basic&&left(0)&&!e.dead)T?.dot(e,{kind:'poison',k:.35,dur:3});
    }
-   if(right(4))recover(.6);
-  }else if(i===3&&mark){
-   if(right(1))restore(p,4);
-   if(right(3)&&e.dead)heal(p,12);
-  }else if(i===4&&tag){
-   if(left(4))recover(.7);
-   if(right(4)&&e.dead)heal(p,12);
-  }
+  }finally{busy--}
   return result;
  }
  const priorHurt=hurt;
+ const react={};
+ const ready2=(k,cd)=>{if((react[k]||-99)+cd>elapsed)return false;react[k]=elapsed;return true};
  hurt=function(n){
   if(n>0&&live()){
-   if(active===0&&right(3)&&party[0].hp<party[0].maxhp*.5)n*=.78;
-   if([2,4,5].includes(active)&&right(1))n*=.84;
+   if(active===2&&right(1))n*=.80;
+   if(active===4&&right(1))n*=.84;
    if(active===4&&right(3)&&G.Q72Duo.ally)n*=.68;
+   // Lặng Sóng: tiêu 1 dấu Nanh Bạc chặn trọn đòn.
+   if(active===5&&right(1)&&G.QGhost?.marks>0&&!(player.inv>0)&&!(player.dash>0)&&!(shield>0)&&player.z<=38){
+    G.QGhost.spend?.(1);player.inv=.6;
+    G.Q4J?.num(player.x,player.y,80,'LẶNG SÓNG','#7cf7c8',true);ring(player.x,player.y,'#7cf7c8',46,.3);
+    return;
+   }
   }
-  return priorHurt.call(this,n);
+  const c=party[active],hp0=c?.hp,sh0=shield,inv0=player?.inv||0,dash0=player?.dash||0;
+  const result=priorHurt.call(this,n);
+  if(!live()||!c||c!==party[active]||inv0>0||dash0>0)return result;
+  const took=c.hp<hp0,blocked=sh0>0&&!(shield>0);
+  if(took||blocked){
+   const near=targets(player,170)[0],T=G.QTuyet999;
+   busy++;
+   try{
+    if(active===0&&left(1)&&near&&ready2('gai',1.5)){hitAs(near,c.atk*1.5,true);G.Q4J?.num(near.x,near.y,70,'GAI PHẢN','#ff7a6e',true)}
+    if(active===1&&right(1)&&ready2('flash',4))T?.smash(player.x,player.y,130,.3,'#fff6c9',{stun:1,bits:16});
+    if(active===2&&right(1)&&near&&ready2('pl',3)){near.frozen=Math.max(near.frozen||0,strong(near)?.4:1);near.stun=Math.max(near.stun||0,strong(near)?.4:1);ring(near.x,near.y,'#b3edff',40,.3)}
+    if(active===2&&right(2)&&blocked)for(const o of targets(player,320).slice(0,3)){hitAs(o,c.atk,true);ring(o.x,o.y,'#dff4ff',26,.25)}
+    if(active===3&&right(2)&&near&&ready2('dao',2)){hitAs(near,c.atk*1.2,true);hitAs(near,c.atk*1.2,true);G.Q4J?.num(near.x,near.y,70,'PHẢN DAO','#cfe6ff',true)}
+    if(active===4&&right(1)&&near&&ready2('phe',1)){near.curse72=Math.max(near.curse72||0,3);T?.dot(near,{kind:'burn',k:.35,dur:3})}
+   }finally{busy--}
+  }
+  return result;
+ };
+ // Bất Khuất (Duy): mỗi kèo 1 lần trụ lại với 1 HP.
+ let lastStand=null;
+ const end=finish;
+ finish=function(win){
+  const c=party?.[active];
+  if(!win&&live0()&&active===0&&right(3)&&c&&c.hp<=0&&lastStand!==ldContract){
+   lastStand=ldContract;c.hp=1;player.inv=Math.max(player.inv||0,2);hudAt=0;
+   G.Q4J?.num(player.x,player.y,100,'BẤT KHUẤT','#ffcf6a',true);ring(player.x,player.y,'#ffcf6a',90,.5);toast('BẤT KHUẤT · Duy trụ lại!');
+   return;
+  }
+  return end.apply(this,arguments);
+ };
+ // Quái Tính: dạng Quái thêm 5 giây.
+ const evo=overload;
+ overload=function(){const was=over,r=evo.apply(this,arguments);if(was<=0&&over>0&&active===0&&left(4)&&live())over+=5;return r};
+ for(const id of ['transform','tult'])try{const b=document.getElementById(id);if(b&&b.onclick===evo)b.onclick=overload}catch{}
+ // Phim Dài: hồi máu khi còn dị thể.
+ const tick0=update;
+ update=function(dt){
+  const r=tick0.apply(this,arguments);
+  if(active===1&&left(2)&&q.ally&&live()&&dt>0&&dt<.2)heal(party[1],party[1].maxhp*.01*dt,true);
+  return r;
  };
  const period=basicPeriod95;
  basicPeriod95=function(c){

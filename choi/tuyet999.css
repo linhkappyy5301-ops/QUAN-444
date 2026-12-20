@@ -1,0 +1,34 @@
+/* 9.9.9d · Tuyệt chiêu (thẻ Luyện chiêu), đồng hồ Tốc chiến, bảng Ban phước. */
+#tree992 .k9moc{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+#tree992 .k9moc li{padding:7px 9px;border:1px dashed #5d5a49;border-radius:6px;background:#15130f;opacity:.72}
+#tree992 .k9moc li.on{opacity:1;border-style:solid;border-color:#d9a64a;background:linear-gradient(90deg,#2a1f0f,#15130f);box-shadow:inset 0 0 0 1px #3d2c12}
+#tree992 .k9moc li b{display:block;color:#f3c97a;font:700 12.5px/1.35 'Barlow Condensed',system-ui;letter-spacing:.02em}
+#tree992 .k9moc li:not(.on) b{color:#b9b29c}
+#tree992 .k9moc li span{display:block;color:#d4dbd0;font:500 12px/1.45 system-ui}
+
+#tc999{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);z-index:6;
+ pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1px;max-width:min(92vw,460px);
+ padding:4px 12px;border-radius:999px;background:#0e1311d9;border:1px solid #3b4d40;color:#e9f2dc;text-align:center;
+ font:700 12px/1.3 'Barlow Condensed',system-ui;letter-spacing:.03em;text-shadow:0 1px 0 #000}
+#tc999 b{white-space:nowrap}
+#tc999 small{font:600 11px/1.2 system-ui;color:#ffd98a;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#tc999[data-s=hot]{border-color:#ff7a4a;color:#ffd0b8;animation:tc999 .5s ease-in-out infinite alternate}
+#tc999[data-s=ok]{border-color:#9be36a;color:#d9ffc2}
+#tc999[data-s=fail]{border-color:#6a5f5a;color:#a9a39a}
+@keyframes tc999{to{box-shadow:0 0 12px #ff6a3a88}}
+#hud.hidden~#tc999{display:none}
+
+#phuoc999{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 126px);transform:translateX(-50%);z-index:30;
+ width:min(94vw,640px);padding:10px;border-radius:12px;background:#120f0cf2;border:1px solid #b8873c;
+ box-shadow:0 0 0 1px #3a2a12,0 10px 30px #000c;color:#f3ecd8}
+#phuoc999 header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}
+#phuoc999 header b{font:800 16px/1 'Oswald','Barlow Condensed',system-ui;letter-spacing:.06em;color:#ffcf6a}
+#phuoc999 header small{font:600 11.5px/1.2 system-ui;color:#c9bfa6}
+#phuoc999>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#phuoc999 button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:9px 10px;min-height:44px;
+ border-radius:9px;background:linear-gradient(180deg,#221b13,#16120d);border:1px solid color-mix(in srgb,var(--c) 70%,#000);
+ box-shadow:inset 0 0 0 1px #0008}
+#phuoc999 button:hover,#phuoc999 button:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+#phuoc999 button b{font:800 14px/1.15 'Barlow Condensed',system-ui;color:var(--c);letter-spacing:.03em;text-transform:uppercase}
+#phuoc999 button span{font:500 12px/1.4 system-ui;color:#e3dccb}
+@media (max-width:560px){#phuoc999>div{grid-template-columns:1fr}#phuoc999 button{flex-direction:row;align-items:baseline;gap:8px}#phuoc999 button b{flex:0 0 31%}}

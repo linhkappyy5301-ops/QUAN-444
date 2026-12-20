@@ -151,7 +151,8 @@ function stepLeap(dt){
  // Đi qua đường 'đòn đến trễ' của cây Luyện chiêu, để nhánh Hút máu/Dấu răng vẫn tính cho Giáng Trảo.
  if(G.QBranch992?.rush)G.QBranch992.rush(L,impact);else impact();
  player.inv=Math.max(player.inv||0,1);
- rage={until:elapsed+2,mul:2+.25*(lv-1)};
+ rage={until:elapsed+2+(G.QTuyet999?.rageBonus?.()||0),mul:2+.25*(lv-1)};
+ try{G.QTuyet999?.landed?.(tx,ty)}catch{} // 9.9.9d: Vòng Lửa / Địa Ngục Trảo
  try{ring(tx,ty,'#ff5a3a',125,.5);ring(tx,ty,'#ffd07a',80,.35);burst(tx,ty,'#ff7a4a',34);shake=Math.max(shake,.32);q4Sfx?.('heavy')}catch{}
  try{G.Q4J?.num(player.x,player.y,96,'CUỒNG HUYẾT ×'+String(rage.mul).replace('.',','),'#ff8a5a',true)}catch{}
 }
@@ -234,6 +235,11 @@ function upgrade(i,j){
  ldSave();
  return true;
 }
+// 9.9.9d: cấp 3 mở Biến chiêu, cấp 5 mở Tuyệt chiêu (tuyet999.js).
+function moc(i,j,l){
+ const m=G.QTuyet999?.moc?.(i,j);if(!m)return '';
+ return '<ul class="k9moc">'+[3,5].map((L,k)=>'<li class="'+(l>=L?'on':'')+'"><b>'+(l>=L?'✦ ':'🔒 ')+'Cấp '+L+' · '+(k?'Tuyệt chiêu':'Biến chiêu')+': '+esc(m[k].n)+'</b><span>'+esc(m[k].t)+'</span></li>').join('')+'</ul>';
+}
 function card(i,j){
  const d=DESC[i][j],l=level(i,j),open=j===0||!!G.Q82?.hasSecond(i);
  const pips=[1,2,3,4,5].map(k=>'<i class="'+(k<=l&&open?'on':'')+'"></i>').join('');
@@ -246,11 +252,12 @@ function card(i,j){
  }else if(!c){
   foot='<div class="k9need max">ĐÃ TỐI ĐA</div>';
  }else{
-  foot='<div class="k9need">Cấp '+(l+1)+': '+esc(effectLine(i,j,l+1))+'</div><div class="k9cost"><b>'+c.xu+' xu</b> · '+c.cr+' tinh thể</div>'+
+  const nm=G.QTuyet999?.moc?.(i,j),unlock=(l+1===3||l+1===5)&&nm?' · MỞ '+nm[l+1===3?0:1].n.toUpperCase():'';
+  foot='<div class="k9need">Cấp '+(l+1)+': '+esc(effectLine(i,j,l+1)+unlock)+'</div><div class="k9cost"><b>'+c.xu+' xu</b> · '+c.cr+' tinh thể</div>'+
    '<button type="button" class="k9go" data-k9="up'+j+'" '+(canSpend(c)&&mode==='hq'?'':'disabled')+'>NÂNG LÊN CẤP '+(l+1)+'</button>';
  }
  return '<article class="k9card'+(open?'':' locked')+'"><header><span class="k9key">'+(j?'I':'U')+'</span><div><small>'+esc(d.tag)+' · '+esc(d.meta)+'</small><h3>'+esc(d.name)+'</h3></div><div class="k9pips" aria-label="Cấp '+l+'/5">'+pips+'</div></header>'+
-  '<p>'+esc(d.text)+'</p>'+(open?'<p class="k9now">Cấp '+l+'/5: '+esc(effectLine(i,j,l))+'</p>':'<p class="k9now">Ô khóa</p>')+foot+'</article>';
+  '<p>'+esc(d.text)+'</p>'+(open?'<p class="k9now">Cấp '+l+'/5: '+esc(effectLine(i,j,l))+'</p>':'<p class="k9now">Ô khóa</p>')+moc(i,j,open?l:0)+foot+'</article>';
 }
 function panel(tree){
  const i=heroNow(tree),L=lvOf(i);
@@ -295,7 +302,7 @@ ldComplete=function(){
  if(c&&H&&Number.isInteger(c.ri)&&H.coins?.[c.ri]&&!(c.coins>=H.coins[c.ri]))c.coins=H.coins[c.ri];
  return done0.apply(this,arguments);
 };
-G.Q999=Object.freeze({tough,get leapToken(){return leap},grow,gainText,hpAt,atkAt,level,skillMul,breakScale,duyLeap,
+G.Q999=Object.freeze({reload(){S=read();return S},tough,get leapToken(){return leap},grow,gainText,hpAt,atkAt,level,skillMul,breakScale,duyLeap,
  get hpMul(){return scaled()?hpMul():1},get dmgMul(){return scaled()?dmgMul():1},
  steal:()=>STEAL[lvOf(0)],desc:DESC,curves:{hp:HPC,atk:ATC}});
 })();

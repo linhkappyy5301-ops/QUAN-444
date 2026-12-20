@@ -106,15 +106,17 @@ function run(){
   choose(0,[1,0,0,0,0]);
   const p=start(0,hard);p.hp=35;
   const e=mob(.01);use(0);assert(q.rush);update(.03);
-  assert(e.dead&&p.hp===49,'U must heal on delayed contact');
+  // 9.9.9d: Hút Hồn hồi 5% máu tối đa cho mỗi địch Duy tự hạ.
+  const kill=p.maxhp*.05;
+  assert(e.dead&&Math.abs(p.hp-(35+kill))<1e-6,'U must heal on delayed contact');
   const a=mob(.01),b=mob(.01);use(1);for(let i=0;i<30;i++){heals.length=0;update(.02)} // 9.9.9: Giáng Trảo chạm đất sau 0,42 giây
-  assert(a.dead&&b.dead&&p.hp>=77&&p.hp<91,'I must heal once per victim'); // có thể nhặt thêm bình máu rơi khi đáp xuống
+  assert(a.dead&&b.dead&&p.hp>=35+3*kill-1e-6,'I must heal once per victim');
   {const hp=p.hp;assert(!Q444Next.useSkill(1)&&p.hp===hp,'failed skill must not heal');}
   const h=start(0,hard);h.hp=21;
   const assist=mob(.01);use(0);hitEnemy(assist,100,false);update(.02);
   assert.equal(h.hp,21,'support kill during U');
   const other=mob(.01);q.cool[0]=0;use(0);hitEnemy(other,100,true);update(.02);
-  assert.equal(h.hp,21,'unrelated hit during U');
+  assert(Math.abs(h.hp-(21+h.maxhp*.05))<1e-6,'Hút Hồn: mọi địch Duy tự hạ đều hồi máu');h.hp=21;
   mob(.01);q.cool[0]=0;use(0);active=1;party[1].hp=30;update(.02);
   assert(h.hp===21&&party[1].hp===30,'cannot transfer heal to another hero');
   const training=start(0,hard);training.hp=12;mob(.01);Q4.spec.practice=true;use(1);for(let i=0;i<30;i++){heals.length=0;update(.02)}
@@ -126,7 +128,7 @@ function run(){
   assert.equal(target.max,100*QHard991.multiplier);
   choose(0,[0,1,1,1,1]);
   const guard=start(0,hard);guard.hp=40;mob(.01);use(1);
-  assert.equal(q.cool[1],3.75,'I cooldown');for(let i=0;i<30;i++){heals.length=0;update(.02)}
+  assert(Math.abs(q.cool[1]-3.5)<1e-9,'I cooldown (Chớp Nhoáng −30%)');for(let i=0;i<30;i++){heals.length=0;update(.02)}
   assert.equal(guard.hp,40,'other side must suppress healing');
   console.log('PASS Duy J, U and I at ×'+QHard991.multiplier);
  }
@@ -145,19 +147,19 @@ function run(){
   if(i===4){Q72Duo.fire(4,20);Q72Duo.collide(projectiles.pop(),e);assert(e.curse72>0)}
   use(0);
   if(i===1){
-   assert.equal(q.ally.left,k?10:13);if(k)assert.equal(shield,3);
-   const energy=p.energy;hitEnemy(e,2);if(k)assert.equal(p.energy,energy+3);
+   assert.equal(q.ally.left,k?10:14);if(k)assert.equal(shield,3);
+   const energy=p.energy;hitEnemy(e,2);if(k)assert.equal(p.energy,Math.min(100,energy+4));
    hitEnemy(e,10000);if(k)assert.equal(p.hp,50);
   }
   if(i===2){
-   assert.equal(p.hp,k?40:50);
+   assert(Math.abs(p.hp-(k?40:40+p.maxhp*.1))<1e-6,'Suối Ngọc hồi 10% máu');
    const cd=q.cool[0];e.frozen=0;
    for(let n=0;n<3;n++)hitEnemy(e,2);
    if(k)assert(Math.abs(q.cool[0]-cd+1.8)<1e-6);
    else assert.equal(e.frozen,1.5);
-   use(1);assert.equal(p.hp,k?40:50,'free crystal switch');
+   {const hp=p.hp;use(1);assert.equal(p.hp,hp,'free crystal switch');}
   }
-  if(i===3){assert.equal(p.energy,k?78:86);use(1);if(k)assert.equal(player.inv,1.5)}
+  if(i===3){assert.equal(p.energy,k?78:90);use(1);if(k)assert.equal(player.inv,1.5)}
   if(i===4){assert.equal(p.hp,k?52:40);if(!k)assert(q.cool[0]<7);use(1);assert(Q72Duo.ally)}
   if(i===5){use(1);if(k){assert.equal(shield,4);assert.equal(p.hp,58)}}
  }

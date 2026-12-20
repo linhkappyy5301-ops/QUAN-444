@@ -4,6 +4,14 @@
 
 Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
 
+## Tuyệt chiêu, nhánh mới, Tốc chiến & Ban phước 9.9.9d
+- **Thử thách skin của Duy (Thiên Mệnh, Đọa Quỷ):** dạng Quái trả chiêu bằng máu nên không còn tốn EN; mọi lần ra U/I đều được đếm (trước đây cần đủ EN nên hay bị chặn). Nhãn Đọa Quỷ trong trận khớp đúng mốc 9.9.9b.
+- **Tuyệt chiêu** (`choi/tuyet999.js` + `.css`): mỗi chiêu cấp 3 mở *Biến chiêu*, cấp 5 mở *Tuyệt chiêu*, mỗi cái một cơ chế riêng (vệt máu, Huyết Bộc chảy máu lan, vòng lửa, sóng chấn, flash liên hoàn, Liên Hoàn mỗi U thứ 3 của Linh, mưa pha lê, Song Tinh, dao bóng, Sát Thủ ×3, Liên Ảnh, đèn không tắt, Hỏa Ngục Bướm, xác nổ, Vua Xác, Sóng Dội, Lặng Thinh, Dây Bóng, Bóp Nghẹt). Thẻ Luyện chiêu hiện cả hai mốc.
+- Bộ máy chung: vùng đất (lửa/máu/pha lê/đèn), sát thương theo thời gian (chảy máu/cháy/độc/buốt). Ở Giáp ×80 tính theo % máu như vỡ giáp.
+- **Nhánh Luyện chiêu** (`nhanh992.js`): mỗi tầng là hai lối chơi khác nhau, ví dụ Duy: Xé Thịt (chảy máu) / Lao Vồ · Gai Phản (trả đòn) / Đòn Hạ Gục (choáng 1 s) · Dấu Răng / Chớp Nhoáng · Hút Hồn / Bất Khuất (trụ 1 HP) · Quái Tính / Hành Quyết. Lựa chọn cũ trong save giữ nguyên chỉ số tầng.
+- **Tốc chiến:** mỗi ải có đồng hồ (ải thường 26 s + 3 s/dị thể, tối đa 70 s; ải trùm 95 s). Dọn sạch kịp giờ → chọn 1 trong 3 **Ban phước** giữ tới hết kèo: Mạng Thứ Hai, Song Chiêu, Cuồng Phong, Huyết Khế, Thức Tỉnh, Vầng Trăng, Ngưng Đọng. Không áp cho Đấu trường, phòng tập, kèo luyện.
+- Mọi con số là đề xuất chờ Duy duyệt. Kiểm tra: `tests/tuyet999.cjs`.
+
 ## Tỉ lệ chiều cao 9.9.9c
 - Một bảng duy nhất `QTiLe999.RATIO` (`choi/ti-le999.js` + `.css`, nạp cuối): Lê Duy 1 · Khứa Dũng .933 (kể cả mũ) · Phương Linh .96 theo bản dãy phòng đã duyệt. Thiện Tori .977, Lâm Di Khang .988, Dacol 1 là **đề xuất chờ Duy duyệt**. Lê Duy không bao giờ thấp hơn ai.
 - Trong trận (và Đấu trường): `actor57` được bọc, phóng quanh bàn chân để mọi skin dạng người cao 75 px × tỉ lệ; dạng tiến hóa của skin giữ cỡ dạng tiến hóa gốc (trừ gai/đuôi cố ý của Không Ngày Trở Về).

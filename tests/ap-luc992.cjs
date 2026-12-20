@@ -119,7 +119,7 @@ function test(){
   keys.j=true;
   let low=hero.hp; // 9.9.9: Máu Sắt có thể hồi đầy, nên đo máu thấp nhất trong trận
   for(let t=0;t<30*60&&mode==='play'&&hero.hp>0&&b.hp>0;t++){update(1/60);low=Math.min(low,hero.hp)}
-  assert(b.hp<b.max&&low<hero.maxhp,'Both sides should engage');
+  assert(b.hp<b.max&&low<hero.maxhp,'Both sides should engage '+JSON.stringify([rank,b.hp,b.max,low,hero.maxhp,mode,hero.hp]));
   if(rank==='F')assert(b.dead&&hero.hp>0,'Basic attacks should work on F');
   else if(rank==='S')assert(!hero.hp&&b.hp>0,'Standing still should lose on '+rank); // 9.9.9: đủ 5/5 + Máu Sắt 25% có thể đứng đánh kèo C
  }
