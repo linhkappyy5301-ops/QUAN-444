@@ -1,6 +1,17 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
-## Cảnh đang xem xét
+## Mẫu 03 · Duyệt dáng quái nguyên bản trước
+
+**Giữ nguyên Duy mặc định.** Bắt đầu bằng [phiếu tạo hình](CHARACTER_BIBLE.md) và [D06–D09](DECISION_LOG.md). Duy đã cung cấp ảnh chibi và tệp thử 02. Nếu các nguồn khác nhau, lấy đầu từ mẫu 02, trang phục từ dáng đứng chibi và kích thước từ người mặc định. Tách riêng mốc quyết định, ảnh cần duyệt và ảnh đang chạy trên [danh mục](ASSET_REGISTRY.md).
+
+1. Khóa vùng đầu tới mép khăn. Hai mảng xanh là kính. Giữ sống chia đen, cần cong hướng trước quặp xuống, gai, răng tam giác. Không thêm chấm đỏ. Đầu đủ khoảng trống để quay và lật.
+2. Tạo vẻ sinh hóa qua ống uốn vào vai, vỏ kim loại mòn và chất lục ở cẳng tay. Thân mặc giáp cũ, quần túi hộp và bốt. Phân mảng sẫm, giữ vệt khăn cam. Giảm nét nhỏ nếu chúng chìm vào nhau ở 75 px.
+3. So cạnh nhau, chồng dáng, đổi nền, đứng cạnh Dũng và Linh, rồi xem ở sân trạm. Dùng cùng một ảnh. Không dùng vạch trang phục làm khớp. Sau duyệt, kiểm bằng HUD và cùng một cảnh trong bản thử riêng.
+4. Băng Đỏ 444 v04 áp dụng cho bảng duyệt. Kiểm lại nhãn dài, dấu, số đếm, độ đọc trên điện thoại. Ánh sáng sân trạm đang thử độc lập.
+
+**Ba hướng tham khảo.** The Last Night cho chiều sâu qua tiền cảnh, khoảng hở và nguồn sáng. Octopath Traveler cho cách đọc bước trên nền 2.5D. REPLACED cho đà nối giữa hai đòn. Giữ chiến đấu thời gian thực, dùng thiết kế riêng. Không đưa khung hình phim vào game.
+
+## Mốc cũ · đề xuất B3 còn mở
 
 **Bản ghi thất lạc, hạng F, hai ải.** Ở phiên khách ngày 21/12, hồ sơ dẫn tới Cống Ngầm B3. Đoạn mở có song sắt, ánh đèn hắt xuống nước, mảng tối xanh. Vừa điều khiển được thì nhân vật ở ngoài trời cạnh quán cà phê và Trạm Radio 444. Có thể hiểu nhầm vị trí nhân vật. Xem [bằng chứng trong mã](KNOWN_BUGS.md).
 

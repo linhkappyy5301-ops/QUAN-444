@@ -26,3 +26,9 @@
 | [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) | [nb3.js](../choi/nb3.js) đã ghi nguồn công thức tư thế, [rig73.js](../choi/rig73.js) gọi nb3Pose. Đây là tính tư thế lúc chạy. Không thể kết luận ảnh được tạo bằng mô hình nào từ tên tệp. Giữ ghi công, kiểm giấy phép theo từng phần nếu thêm tài sản. |
 
 Chưa cần cài phần mềm mới ở Windows để duyệt hình hoặc bắt đầu công việc này. Trước khi đưa thư viện mới vào dự án, kiểm trạng thái bảo trì, phiên bản, bên phát hành, chi phí, giấy phép, dữ liệu công cụ truy cập và cách gỡ. Chỉ làm khi có lợi ích kiểm chứng được.
+
+## 21/12/2026 · Có nên ép hai tệp ảnh về cùng khổ?
+
+Đối chiếu [Cocos · Sprite](https://docs.cocos.com/creator/3.8/manual/zh/ui-system/components/editor/sprite.html) về kích thước gốc và khổ sau cắt lề, [Spine · đóng gói](https://esotericsoftware.com/spine-texture-packer) về khoảng trống trong ảnh và nguyên tắc đọc dáng từ Riot ở trên. Chỉ áp dụng cách đo. Giữ Canvas, không cài thêm công cụ.
+
+Với ảnh có cần vươn ra, ép cùng chiều ngang làm đổi hình đầu. Lấy chiều cao phần nhìn thấy và đường đế làm chuẩn. Giữ tỉ lệ ngang dọc và neo riêng. [Kết quả ở bảng tĩnh](TECHNICAL_BIBLE.md) chưa chứng minh khớp khi chuyển động, cần thử bước chạy cả hai hướng sau duyệt.

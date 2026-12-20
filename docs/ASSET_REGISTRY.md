@@ -7,7 +7,7 @@ Cây mã b5a7100 có 346 tệp PNG, WebP và SVG trong các đường dẫn củ
 | ENV-001 | [Cửa cống](../choi/assets/film69/b3.webp) · [mã mở cảnh](../choi/film69.js) | Đang dùng. Kiểm vị trí cắt sang phố. |
 | ENV-002 | [Ảnh khu 1](../choi/assets/ban71/z1b.webp) · [dữ liệu địa điểm](../choi/life72-data.js) | Có trong kho. So với hồ sơ đúng kèo. |
 | CAM-001 | [Kế hoạch ải](../choi/stages444.js) · [phép chiếu](../choi/district25.js) | Cần ghi khung đầu điều khiển và lúc xuống cống. |
-| CHAR-001 | [Duy dạng người](../choi/assets/human-idle.png) · [bộ khớp](../choi/rig73.js) | Kiểm chân và kính ở cỡ vẽ thật. |
+| CHAR-001 | [Duy dạng người](../choi/assets/human-idle.png) · [bộ khớp](../choi/rig73.js) | KEEP · Duy chốt làm mốc. Giữ ảnh, tỉ lệ và chuyển động. |
 | CHAR-002 | [Khứa Dũng](../choi/assets/motion/dung-idle.webp) | Kiểm tỉ lệ và máy ảnh. |
 | CHAR-003 | [Phương Linh](../choi/assets/motion/linh-idle.webp) | Kiểm tỉ lệ và độ rõ tinh thể. |
 | ANIM-001 | [Dải trong game](../choi/assets/motion/duy-nguoi-attack.png) · [bản thử khác](../art-reference/motion-review/duy-nguoi-attack.png) | Hai blob khác nhau. Bản thử chưa được phép thay hình đang chạy. |
@@ -19,3 +19,11 @@ Cây mã b5a7100 có 346 tệp PNG, WebP và SVG trong các đường dẫn củ
 Giữ tách biệt ba câu hỏi. Tệp có đang dùng hay chỉ nằm trong kho? Duy duyệt phiên bản nào cho mục đích nào? Nguồn và quyền sử dụng thương mại đã được kiểm chưa? Chưa xác minh thì ghi **chờ kiểm**, kể cả khi tệp đã có trong game.
 
 Khi duyệt, chọn KEEP (giữ), REFINE (sửa), REBUILD (làm lại) hoặc ARCHIVE (lưu lịch sử). Ghi đường dẫn, mã phiên bản, tác giả/nguồn, quyền và bằng chứng, yêu cầu ghi công, tình trạng sử dụng AI nếu biết, ràng buộc rig, dung lượng, thiết bị đã thử, người duyệt, ngày và đường lui. Xác minh mọi nơi gọi tệp trước khi thay. Chưa có quyết định loại bỏ ở mốc này.
+
+## 21/12/2026 · Kiểm kê mốc duyệt 03
+
+- **CHAR-001.** PNG người 230 × 514, Git blob `f8aff4e324bee87a97e3c4289e1e47703a2fbb97`. Đã so byte với main.
+- **CHAR-003 · REFINE.** [Quái đang chạy](../choi/assets/duy-idle.png) vẫn là blob `526692d6a4a4863f822758a0f45105140728e2d7`. Có thể đối chiếu và quay lại. Giữ nguyên mọi mã skin.
+- **CHAR-003 / 03 · PENDING.** Đứng nhìn phải, quái nguyên bản. Nguồn riêng của Duy, có hỗ trợ tạo ảnh, dùng vùng đầu 02 ghép ở mép khăn. Bản đối chiếu riêng `Quan444-Quai-Le-Duy-03.html`, lấy dữ liệu PNG ở `img#new`, 839 × 1631 px sau bỏ lề dọc. SHA-256 của PNG giải mã là `c3c0bc40fdd5f96e305440ee564e001e4b47ced5020a4f3a8b3e5a032f368b53`. Điểm neo ngang khoảng 52,92%, cạnh dưới đặt đúng sàn. Duy chưa duyệt mẫu ghép, chưa kiểm quyền phát hành và ghi công. Không lấy ảnh tạo trung gian làm chuẩn.
+- **TYPE-001.** Băng Đỏ 444 v04 ở [nhánh thử](https://github.com/linhkappyy5301-ops/QUAN-444/blob/cf9fb0a0c7e8b0ee26a0cb681807c37703eb337b/choi/BangDo444-v04.woff2), blob `7744f1395a54848b22b8f367c00cf898ae6137ed`. Đã dùng để duyệt, còn kiểm hiển thị và quyền thương mại.
+- **ENV-003.** Sân Trạm Radio 444 chỉ là bản đối chiếu dùng lại vật liệu. Chưa duyệt cảnh, chưa đưa vào gameplay. Không đăng tư liệu, ảnh riêng hoặc tệp thử lên nhánh công khai.

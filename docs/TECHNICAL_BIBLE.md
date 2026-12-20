@@ -1,5 +1,12 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
+## Phép đo dáng 03 · Tách bảng duyệt khỏi bản chơi
+
+Ở mốc `b5a7100`, `ti-le999.js` dùng hai mốc đứng riêng cho Duy. Dòng `original:[75,84]` giữ dáng quái ở 84. `rig73.js` cũng có chiều cao mặc định riêng. Khi được duyệt, truy từ `district25.js` qua `Q73Rig.render`, kiểm thêm nhánh giảm chuyển động, `Duy24` và hàm bọc `actor57`. Đo lại trước khi sửa hệ số để tránh nhân tỉ lệ hai lần hoặc thu nhỏ cả skin khác. Không thay một PNG trực tiếp.
+
+Phép đo riêng đã chạy bằng Canvas. Bỏ lề dọc theo hàng có ít nhất hai pixel với alpha trên 60. Thu đều theo chiều cao, đặt đế chung, vẽ lại ở 514 và 75. Ở khung kiểm có 10 px đệm trên, cả hai cùng chiếm hàng 10–523 và 10–84 tương ứng. So từng điểm lớp đầu tới đường cắt mép khăn với nguồn 02 được 0 điểm sai khác. Chưa chạy `tests/ti-le999.cjs` trên game. Máy thử không có Chromium thực thi được, mã chạy vẫn nguyên.
+
+
 ## Đường chạy
 
 | Khu vực | Cần đối chiếu |

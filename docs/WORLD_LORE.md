@@ -1,6 +1,8 @@
 # Thế giới · phạm vi dùng trong game
 
-Giữ tiếng Việt có dấu, nhịp sống Quận 4, biển hiệu, quán ven đường, âm thanh khu phố và sự tương phản giữa sinh hoạt thường ngày với dị thể. Ví dụ có thể đối chiếu trong game là Cà Phê Vợt, Trạm Radio 444 và Cống Ngầm B3. Khi sửa một địa điểm, kiểm cả tên nhiệm vụ, thời điểm, cách nhân vật tới đó và cảnh ngay sau chuyển màn.
+**Quyết định cập nhật 21/12/2026.** [D09](DECISION_LOG.md) áp dụng cho mọi hình mới. Giữ cảm giác sinh hoạt và đối lập với dị thể, hư cấu địa danh, kiến trúc và dấu hiệu. Đoạn dưới ghi bối cảnh bản cũ để tra cứu. Không dùng chi tiết nhận diện ngoài đời trong tài sản mới. Không đổi truyện, âm thanh hoặc dữ liệu trong đợt duyệt nhân vật này.
+
+**Mốc cũ trước D09.** Giữ tiếng Việt có dấu, nhịp sống Quận 4, biển hiệu, quán ven đường, âm thanh khu phố và sự tương phản giữa sinh hoạt thường ngày với dị thể. Ví dụ có thể đối chiếu trong game là Cà Phê Vợt, Trạm Radio 444 và Cống Ngầm B3. Khi sửa một địa điểm, kiểm cả tên nhiệm vụ, thời điểm, cách nhân vật tới đó và cảnh ngay sau chuyển màn.
 
 | Nhãn | Cách dùng |
 |---|---|

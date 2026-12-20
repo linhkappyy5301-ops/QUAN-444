@@ -1,6 +1,6 @@
 # Quận 444 · kế hoạch sản xuất
 
-Đích đến là một game hành động 2.5D có thể bán được, giữ chất đời sống Quận 4 và dấu ấn âm nhạc riêng. Cải tiến từng cảnh trên bản hiện hữu. Máy tính là nơi kiểm tra chính. Khả năng đọc và điều khiển trên điện thoại được kiểm từ cảnh đầu.
+Đích đến là một game hành động 2.5D có thể bán được, giữ chất đời sống trong thành phố hư cấu và dấu ấn âm nhạc riêng. Cải tiến từng cảnh trên bản hiện hữu. Máy tính là nơi kiểm tra chính. Khả năng đọc và điều khiển trên điện thoại được kiểm từ cảnh đầu.
 
 | Cần biết | Mở tài liệu | Kết quả cần có |
 |---|---|---|
