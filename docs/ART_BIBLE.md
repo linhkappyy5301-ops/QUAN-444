@@ -1,6 +1,14 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
-## Đảo 06 · Một bố cục chờ duyệt
+## Đảo 07 · Mẫu đang chờ duyệt
+
+Theo [D15 và P07](DECISION_LOG.md), điểm nhìn cần cho thấy cả khoảng trống giữa các khối. Dùng nét thô, đỏ đất và xanh rêu của 06. Khi mở, thấy đường bờ, Mắt Xanh và Nhận kèo. Dùng [REF-003](../references/pending/README.md) đã có, không dùng đĩa bay hoặc họa tiết gợi người ngoài hành tinh.
+
+- Nhìn chéo từ cao. Đọc được dãy nhà, đoạn đường tới chợ, khoảng sân, đầu cầu và bến. Người, xe, tàu và quầy hàng cho biết tỉ lệ. Giữ lối đi sáng và nhìn được ở cỡ chơi.
+- Nét sinh hóa nằm ở xương bám buồng lò, mạch đỏ đi chung với ống đồng, bánh răng ăn vào vỏ sắt cũ. Khối mái nhà, cầu, cần cẩu và ống khói được phủ dây, ánh đèn, khói, xích, các nét mực và hạt in. Thử cả khi tắt HUD và soi gần để tìm chi tiết bị dán nổi, chân trụ hụt hoặc đường đi bị cắt.
+- Mẫu mới dùng lại giao diện 06 và thêm kính lúp. So diện tích cư trú với góc cũ bằng C. Đây là một góc nhìn thử, chưa duyệt sản xuất hoặc tích hợp.
+
+## Đảo 06 · Đối chiếu cũ, đã nhận phản hồi
 
 Đọc [D13, D14 và P06](DECISION_LOG.md). Giữ trọn dáng đảo khi mở, kể cả trên điện thoại. Mắt Xanh và Nhận kèo phải tìm được ngay, không che nhau. Bấm H để kiểm tranh khi tắt giao diện. So với đảo đang dùng bằng C.
 

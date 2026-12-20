@@ -1,8 +1,8 @@
 # Lộ trình theo điều kiện nghiệm thu
 
-**Đang chờ duyệt toàn cảnh đảo 06.** Theo [D13–D14](DECISION_LOG.md), ưu tiên xem toàn cảnh trước. Bản chơi, thiết kế nhân vật 04 và các điều kiện mở vẫn giữ nguyên.
+**Đang chờ duyệt toàn cảnh đảo 07.** Theo [D13–D15](DECISION_LOG.md), ưu tiên xem toàn cảnh trước. Bản chơi, thiết kế nhân vật 04 và các điều kiện mở vẫn giữ nguyên.
 
-1. **Đảo và thao tác đầu.** So ảnh gốc với mẫu 06, bật và tắt giao diện, thử Nhận kèo, Trụ sở và kho cũ. Sau khi Duy duyệt bố cục, kiểm các nút thật trên một nhánh thử riêng, bao gồm mọi lối vào còn lại của đảo đang chạy. Không biến mẫu tối giản thành thay đổi cơ chế.
+1. **Đảo và thao tác đầu.** So góc ngang 06 với góc cao 07. Kiểm khu ở, đường qua cầu, độ rõ của Mắt Xanh, kính lúp và mép đảo. Bật và tắt giao diện, thử Nhận kèo, Trụ sở và kho cũ. Sau khi Duy duyệt bố cục, kiểm các nút thật trên một nhánh thử riêng, bao gồm mọi lối vào còn lại của đảo đang chạy. Không biến mẫu tối giản thành thay đổi cơ chế.
 2. **Kiểm trong cảnh.** Dùng sân thử 05 để kiểm độ dịch chuyển xa gần. Giữ Duy 1m72 và quái 1m75. Đòn đánh tạm chấp nhận. Khi quay lại, làm rõ tỉ lệ, kiểm hai hướng, tiếp xúc với mục tiêu, vật cản và HUD trong bản chơi thử. Duyệt chuyển động riêng.
 3. **Đội và trang phục.** Dũng rồi Linh sau phần tổng thể, từng người một. Chưa duyệt vẽ lại các skin. Kiểm trên PC và điện thoại, giữ mã và điều kiện mở.
 4. **Thử độ đa dạng kèo S.** Một kèo mẫu có thao tác khác nhau giữa các ải và hệ quả nhìn thấy ở trận cuối. So mức lặp và mong muốn chơi lại. Giữ máu, thưởng và số lượt để so. Chưa đổi hàng loạt.

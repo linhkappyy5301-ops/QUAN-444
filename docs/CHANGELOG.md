@@ -1,5 +1,10 @@
 # Nhật ký phát triển
 
+## 21/12/2026 · Đảo 07 · Gửi duyệt góc nhìn cao
+
+- Duy muốn một thành phố có đủ chỗ cho sinh hoạt, có lớp khối và nét vẽ đan xen, bỏ hướng ngoài hành tinh của [mẫu 06](https://github.com/linhkappyy5301-ops/QUAN-444/commit/590e04f1df5c2afc8e970f279bc66ff1853b2e70). Ghi [D15 và P07](DECISION_LOG.md).
+- Dựng một tranh mới và giao diện xem gần, so trực tiếp với 06. Đã kiểm [bố cục và thao tác mô phỏng](TECHNICAL_BIBLE.md). Chỉ cập nhật tài liệu trên nhánh bàn giao. Giữ nguyên bản chơi, save và tệp 06.
+
 ## 21/12/2026 · Gửi duyệt mẫu Đảo 06
 
 - Sau [mốc thiết kế 04](https://github.com/linhkappyy5301-ops/QUAN-444/commit/c3c1254ea01dad377b49f3785195dbb70034d86c), ưu tiên đảo và giao diện. Thử một bố cục có thể so với ảnh gốc, vào sân Trạm Radio 05, xem hai dạng Duy và bốn cặp skin có sẵn. Ghi [quyết định và phạm vi](DECISION_LOG.md) và [chi tiết kiểm](TECHNICAL_BIBLE.md).

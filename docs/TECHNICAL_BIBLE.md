@@ -1,5 +1,12 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
+## Màn đảo 07 · Bản thử độc lập
+
+- Khung thiết kế 1600 × 900, xuất tranh 3200 × 1800. Dùng trục không gian cho các mặt nhà, hệ tọa độ riêng của mái và tường, chuyển sang Canvas để tô, kẻ, che lớp và hắt sáng. Góc cố định. Kính lúp phóng to và kéo tranh, không xoay mô hình. Vùng Mắt Xanh ở (826, 356) theo khung thiết kế. Bản so từ 06 vẫn dùng góc cũ.
+- Đã dời các dãy nhà chắn đầu cầu trong lúc dựng. Dùng Node và Canvas kiểm 15 khổ từ 320 × 480 đến 2560 × 1080, gồm 390 × 844 và 844 × 390. Kiểm mép đảo, tâm Mắt Xanh và sáu vùng thao tác, tối thiểu 44 × 44, không chồng nhau. Xem cả khung dọc, ngang và toàn cảnh.
+- Mô phỏng nút, phím, kéo, chụm hai điểm, lăn chuột, đặt lại, đổi khổ, so ảnh, về đảo, kho và mở lại sân 05. Đối chiếu các tệp nhúng. Chưa thử trình duyệt và cảm ứng thật, hiệu năng, bộ nhớ, vùng khuyết màn hình, di chuyển trong đảo hay đường đi của NPC. Kiểm lại trên PC và điện thoại trước khi cân nhắc tích hợp.
+- Xem README trong [gói nguồn riêng](ASSET_REGISTRY.md) để dựng lại. Dùng bản sao. Bản kiểm ở đây chỉ áp dụng cho giao diện xem tranh.
+
 ## Màn đảo 06 · Bản thử độc lập
 
 - Dựng khối nhà bằng phép chiếu trực giao. Vẽ tiếp bằng Canvas 2D. Đảo là một góc nhìn cố định, có lớp sáng nhẹ tự tắt khi chọn giảm chuyển động. Không có camera 3D tự do. Bản sân trạm 05 mở riêng trong trang và có điều khiển thị sai chín lớp. Đóng bảng để bỏ trạng thái thử.

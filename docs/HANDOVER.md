@@ -1,14 +1,14 @@
-# Quận 444 · Bàn giao 21/12/2026 · Đảo 06
+# Quận 444 · Bàn giao 21/12/2026 · Đảo 07
 
-**Chờ Duy duyệt mẫu đảo 06.** Ưu tiên đảo, biểu tượng, trụ sở và skin. Tạm giữ đòn đánh. Dời Dũng và Linh lại sau phần tổng thể. Mẫu 04 đã duyệt tạo hình. Chưa chốt tỉ lệ cảnh hoặc tích hợp.
+**Chờ Duy duyệt góc cao và chất Máu và Sắt của mẫu 07.** Duy thích chất tranh 06, thấy đảo chật và muốn bỏ cảm giác ngoài hành tinh. Giữ đường bờ thoáng, nhiều lớp 2D và khối 3D. Xem [D15 và P07](DECISION_LOG.md). Chưa chốt số khu, đường đi hoặc công trình. Duyệt tạo hình Duy 04 vẫn giữ nguyên. Tạm giữ đòn đánh, để Dũng và Linh sau phần tổng thể.
 
-Mở tệp riêng `Quan444-Dao-06.html` trong trình duyệt. Xem toàn đảo, Mắt Xanh và Nhận kèo. H để ẩn giao diện, C để so hình cũ. Trụ sở so hai dáng, Skin xem kho cũ. Nhận kèo chỉ mở thẳng sân thử 05 có nút đổi độ sâu. Đóng để trở về. Không có chiến đấu, thưởng hoặc lưu trong mẫu này. Xem [gói nguồn](ASSET_REGISTRY.md) và [kiểm mô phỏng](TECHNICAL_BIBLE.md). Chưa thử trình duyệt thật.
+Mở tệp riêng `Quan444-Dao-07.html`. C hoặc Mắt Xanh để so 06 và 07, Z hoặc kính lúp để soi và kéo, 0 thu về, Esc đóng bảng, H ẩn giao diện. Thử Trụ sở, Skin và Nhận kèo. Nhận kèo dẫn thẳng tới sân cũ 05. Không có trận đánh, thưởng hoặc lưu trong mẫu. Xem [gói nguồn](ASSET_REGISTRY.md) và [kiểm mô phỏng](TECHNICAL_BIBLE.md). Chưa kiểm trình duyệt thật.
 
-Sau khi duyệt, thử bố cục với các lối vào và trạng thái thật trên nhánh riêng bằng dữ liệu giả. Nếu chưa duyệt, chỉ sửa mẫu. Không tự sinh hình bằng ImageGen, không đăng tệp riêng, không chuyển duyệt nhân vật thành duyệt cảnh.
+Nếu chưa duyệt, chỉ sửa mẫu theo phản hồi. Khi đã duyệt, so giao diện với đủ lối vào và các trạng thái của đảo thật trên nhánh tách biệt, dùng dữ liệu giả. Tránh tự thêm tình tiết truyện hoặc coi hình này là bản đồ di chuyển. Giữ tài liệu hình ảnh riêng ngoài kho. Không dùng ImageGen.
 
 ## Mở lại đúng chỗ
 
-1. Đọc [AGENTS.md](../AGENTS.md), [quyết định D06–D14](DECISION_LOG.md), [mỹ thuật](ART_BIBLE.md) và [lộ trình](ROADMAP.md) trên [nhánh bàn giao, PR #20](https://github.com/linhkappyy5301-ops/QUAN-444/pull/20) nếu main chưa có. Kiểm đầu các nhánh và PR mới trước khi sửa.
+1. Đọc [AGENTS.md](../AGENTS.md), [quyết định D06–D15](DECISION_LOG.md), [mỹ thuật](ART_BIBLE.md) và [lộ trình](ROADMAP.md) trên [nhánh bàn giao, PR #20](https://github.com/linhkappyy5301-ops/QUAN-444/pull/20) nếu main chưa có. Kiểm đầu các nhánh và PR mới trước khi sửa.
 2. [main b5a7100](https://github.com/linhkappyy5301-ops/QUAN-444/tree/b5a71000f45422a1cb263731cb547904ebf2e55d) mang mốc mã 9.9.9d. Trang vào vẫn ghi 9.9.8. [Ngày thứ 29 cf9fb0a](https://github.com/linhkappyy5301-ops/QUAN-444/tree/cf9fb0a0c7e8b0ee26a0cb681807c37703eb337b) chứa bộ chữ Băng Đỏ 444 v04 và các thử nghiệm riêng. Nhận định “chờ ảnh” ở [phiếu cũ](https://github.com/linhkappyy5301-ops/QUAN-444/blob/cf9fb0a0c7e8b0ee26a0cb681807c37703eb337b/docs/THU-LE-DUY.md) đã được thay bằng mốc này. Chưa gộp hoặc phát hành.
 3. Xem `Quan444-So-Dang-04.png` rồi `Quan444-Tram-Radio-04.mp4` trong tệp riêng của Duy. Mở `Quan444-Tram-Radio-04.html` ngoại tuyến. Dừng ở pha chạy hoặc đòn bồi, chọn Duy và Quái để đổi hình tại cùng tư thế. Ảnh `img#new` trong HTML phải khớp [PNG gốc 04](ASSET_REGISTRY.md). Không dùng ảnh tạo trung gian. Không đăng tệp riêng lên kho công khai.
 
