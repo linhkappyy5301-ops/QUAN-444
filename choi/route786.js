@@ -117,7 +117,7 @@
    '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':G.Q72Life?.guidedHunt?.()?'Chọn 1 trong 2 lối đi':'Đi đâu tiếp?')+'</h2>'+
    '<p>Giữ nâng cấp đến hết hợp đồng.</p>'+
    '<section>'+pair.items.map(card).join('')+'</section>'+
-   '<footer><span>Xu lộ trình khi thắng　<b>'+signed(delta)+'</b></span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải này</button></footer>';
+   '<footer><span>Tiền lộ trình khi thắng　<b>'+signed(delta)+' xu</b></span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải này</button></footer>';
   box.showModal();
   if(G.Q72Life?.sideAvailable()){
    const work=document.createElement('button');work.type='button';work.id='extra794';

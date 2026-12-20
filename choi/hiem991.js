@@ -75,7 +75,7 @@
   if(counter)power=strong?.19:.85;
   else if(count>=3)power=strong?(exposed?.076:.042):(exposed?.51:.30);
   const before=e.hp;
-  if(power)args[i]=n+e.max*power*(G.QPressure992?.breakScale()??1);
+  if(power)args[i]=n+e.max*power*(G.QPressure992?.breakScale()??1)*(counter?1:(G.Q999?.tough?.(e)??1));
   const result=resolve(fn,obj,e,args,i);
   if(e.hp<before){
    a.time=elapsed;

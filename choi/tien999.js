@@ -17,14 +17,16 @@ function money(xu){
 }
 // "<số> xu" · số có thể có dấu chấm/phẩy ngăn nghìn. Không đụng chữ kiểu "xuất", "xuống".
 const RX=/([+\-−]?)(\d{1,3}(?:[.,]\d{3})+|\d+)(\s*)(xu|XU|Xu)(?![\p{L}\d])/gu;
+// Chữ "xu" đứng một mình (nhãn, câu nhắc) đổi thành "tiền". Chừa "xu hướng", "xu thế", "xu nịnh".
+const BARE=/(^|[^\p{L}\d])(xu|Xu|XU)(?![\p{L}\d])(?!\s+(?:hướng|thế|nịnh|HƯỚNG|THẾ))/gu;
 function convert(text){
  if(typeof text!=='string'||!/xu/i.test(text))return text;
  return text.replace(RX,(m,sg,num,sp,word)=>{
   const n=Number(num.replace(/[.,]/g,''));
   if(!Number.isFinite(n))return m;
   const out=money(n);
-  return (sg==='+'?'+':sg?'−':'')+(word==='XU'?out.toUpperCase():out);
- });
+  return (sg==='+'?'+':sg?'−':'')+out;
+ }).replace(BARE,(m,pre,w)=>pre+(w==='XU'?'TIỀN':w==='Xu'?'Tiền':'tiền'));
 }
 // Canvas: nhãn nổi, thông báo vẽ trên màn chơi.
 for(const name of ['fillText','strokeText']){

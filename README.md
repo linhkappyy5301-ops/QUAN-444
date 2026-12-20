@@ -8,6 +8,8 @@ Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. C
 
 **Nâng chỉ số (5 mốc).** Đường cong thay cho +7 máu/+2 công mỗi cấp. Lê Duy: máu 135 → 175 → 235 → 325 → 445 → 600, công 26 → 42 → 73 → 135 → 244 → 400. Người khác theo cùng tỉ lệ với chỉ số gốc. Áp cho cả đội khi vào kèo. Giá: 6m · 40m · 180m · 600m · 2b, kèm 2–8 tinh thể.
 
+**Trùm kèo S trâu hơn.** Máu ×1,6 so với cùng mốc. Ở Giáp ×80, combo thường của Lê Duy vỡ giáp trùm S chậm hơn 30% (vì Duy có Máu Sắt); phản đòn giữ nguyên.
+
 **Quái theo hạng kèo.** Máu quái nhân theo đường cong công, đòn quái nhân theo đường cong máu, ứng với mốc nâng nên có ở hạng đó (F 0 · E 1 · D 2 · C 3 · B 4 · A/S 5). Trùm S khoảng 10–20k máu (chưa tính Giáp ×80). Ở Giáp ×80, phần vỡ giáp nhân thêm theo độ chênh sức mạnh (0,4–1,5). Đấu trường, phòng tập không áp.
 
 **Chiêu (Trụ sở → Luyện chiêu → tab CHIÊU).** Mỗi nhân vật 2 ô, mô tả chi tiết từng chiêu. Mở ô 2 ngay tại đây. Mỗi ô 5 cấp: sát thương ×1 / 1,15 / 1,32 / 1,52 / 1,75, hồi chiêu −0 / 5 / 10 / 15 / 20%. Giá: 15m · 80m · 300m · 1b, kèm 2–10 tinh thể. Ô "Đổi dị thể / Đổi tinh thể" của Dũng và Linh tăng 4% sức mạnh và giảm 4% hồi chiêu cho chiêu 1 mỗi cấp. Cấp chiêu lưu ở `q444-chieu-v1`.
@@ -16,7 +18,7 @@ Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. C
 
 **Khác.** Dũng chụp liên tục, không nạp phim. Đào đá 5 nhát. Skin Huyền thoại trở lên dễ mở hơn (kèo S 3 → 2, Bến Cảng 20 → 14 mốc, Trăng Non 10 → 8 mẫu, Xuân Về 5 → 3 kèo S, các bước Ánh Đèn / Đọa Quỷ / Én Siêu Thanh giảm số đòn; bước cuối Đọa Quỷ đổi từ 'thắng khi còn ≤50% máu' sang 'phản đòn 1 lần' vì Máu Sắt hồi máu). Tiến độ cũ vượt mốc mới được tính là đủ.
 
-**Tiền.** Mã vẫn đếm "xu", màn hình đọc 1 xu = 10.000 đồng theo tiếng lóng (10k, 1m, 1b) qua `choi/tien999.js`. Kèo F 1,5m → S 520m; giao cơm 150–400k; đăng nhập 2–15m; việc tuần 9–25m; trang bị 22–30m; mở chiêu 2 25m; dịch vụ trong phố 20–380k. Hệ số tài nguyên theo hạng nhà thám hiểm (F ×1 → S ×4) vẫn áp lên trên. Mọi con số là ĐỀ XUẤT chờ chủ dự án duyệt. Mã: `choi/suc999.js`, `choi/suc999.css`, `choi/tien999.js`.
+**Tiền.** Mã vẫn đếm "xu", màn hình đọc 1 xu = 10.000 đồng theo tiếng lóng (10k, 1m, 1b) qua `choi/tien999.js`; chữ "xu" không còn hiện ở đâu (chữ đứng một mình đổi thành "tiền"). Kèo thắng luôn trả ít nhất mức gốc của hạng (S ≥ 520m) dù kèo đến từ nguồn nào. Kèo F 1,5m → S 520m; giao cơm 150–400k; đăng nhập 2–15m; việc tuần 9–25m; trang bị 22–30m; mở chiêu 2 25m; dịch vụ trong phố 20–380k. Hệ số tài nguyên theo hạng nhà thám hiểm (F ×1 → S ×4) vẫn áp lên trên. Mọi con số là ĐỀ XUẤT chờ chủ dự án duyệt. Mã: `choi/suc999.js`, `choi/suc999.css`, `choi/tien999.js`.
 
 ## Đấu trường 9.9.9
 

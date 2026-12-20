@@ -52,9 +52,15 @@ function scaleFoes(){
  for(const e of list){
   if(!e||seen.has(e)||e.dead)continue;
   seen.add(e);
-  e.hp*=m;if(e.max>0)e.max*=m;if(e.maxhp>0)e.maxhp*=m;
+  // Trùm kèo S trâu thêm ×1,6 so với cùng mốc (đánh khi đã max cấp vẫn phải mất công).
+  const k=e===boss&&ri()===6?m*BOSS_S:m;
+  e.hp*=k;if(e.max>0)e.max*=k;if(e.maxhp>0)e.maxhp*=k;
  }
 }
+const BOSS_S=1.6;
+// Ở Giáp ×80 máu tính theo phần trăm, nên trùm S nhận phần vỡ giáp ít hơn tương ứng.
+// Giáp ×80: combo thường của Duy (có Máu Sắt hút máu) vỡ giáp trùm S chậm hơn 30%; phản đòn giữ nguyên.
+function tough(e){return scaled()&&e&&e===boss&&ri()===6&&active===0?1/1.3:1}
 const hurt0=hurt;
 hurt=function(n){
  if(n>0&&scaled())arguments[0]=n*dmgMul();
@@ -282,7 +288,14 @@ function mount(){
 }
 mount();
 
-G.Q999=Object.freeze({get leapToken(){return leap},grow,gainText,hpAt,atkAt,level,skillMul,breakScale,duyLeap,
+// Kèo thắng luôn trả ít nhất mức tiền gốc của hạng (S ≥ 520m), dù kèo đến từ nguồn nào.
+const done0=ldComplete;
+ldComplete=function(){
+ const c=ldContract,H=G.Q4H?.H;
+ if(c&&H&&Number.isInteger(c.ri)&&H.coins?.[c.ri]&&!(c.coins>=H.coins[c.ri]))c.coins=H.coins[c.ri];
+ return done0.apply(this,arguments);
+};
+G.Q999=Object.freeze({tough,get leapToken(){return leap},grow,gainText,hpAt,atkAt,level,skillMul,breakScale,duyLeap,
  get hpMul(){return scaled()?hpMul():1},get dmgMul(){return scaled()?dmgMul():1},
  steal:()=>STEAL[lvOf(0)],desc:DESC,curves:{hp:HPC,atk:ATC}});
 })();

@@ -12,7 +12,7 @@ const G=globalThis,D=document;
 if(typeof ldSave!=='function'||typeof ldRank!=='function'||G.QHang999)return;
 const RANKS=typeof LD_RANKS!=='undefined'?LD_RANKS:['F','E','D','C','B','A','S'];
 const MUL=[1,1.5,2,2.5,3,3.5,4];
-const KEYS=['coins','crystals','research'],NAMES={coins:'xu',crystals:'tinh thể',research:'nghiên cứu'};
+const KEYS=['coins','crystals','research'],NAMES={coins:'tiền',crystals:'tinh thể',research:'nghiên cứu'};
 const SEEN='q444-hang-v1';
 const store=()=>G.Q98Save?.local||localStorage;
 const fmt=m=>'×'+String(m).replace('.',',');
@@ -49,7 +49,7 @@ D.body.append(chip);
 let chipTimer=0,pend={};
 function note(b){
  for(const [k,v] of Object.entries(b.extra))pend[k]=(pend[k]||0)+v;
- chip.innerHTML='<b>THƯỞNG HẠNG '+RANKS[b.r]+' '+fmt(b.m)+'</b><span>'+Object.entries(pend).map(([k,v])=>'+'+v+' '+NAMES[k]).join(' · ')+'</span>';
+ chip.innerHTML='<b>THƯỞNG HẠNG '+RANKS[b.r]+' '+fmt(b.m)+'</b><span>'+Object.entries(pend).map(([k,v])=>k==='coins'?'+'+(G.QTien999?G.QTien999.money(v):v+' xu'):'+'+v+' '+NAMES[k]).join(' · ')+'</span>';
  chip.classList.add('on');
  try{if(chip.showPopover&&!chip.matches(':popover-open'))chip.showPopover()}catch{}
  clearTimeout(chipTimer);
@@ -61,7 +61,7 @@ function note(b){
 function perks(r){
  const cap=G.Q4H?.cap?.(r);
  const out=[
-  ['Tài nguyên '+fmt(MUL[r]),'Xu, tinh thể và nghiên cứu từ mọi nhiệm vụ nhân '+fmt(MUL[r])+(r?' (hạng F '+fmt(1)+').':'.')],
+  ['Tài nguyên '+fmt(MUL[r]),'Tiền, tinh thể và nghiên cứu từ mọi nhiệm vụ nhân '+fmt(MUL[r])+(r?' (hạng F '+fmt(1)+').':'.')],
  ];
  if(cap!=null)out.push(['Kèo tới hạng '+RANKS[cap],'Bảng kèo có thể ra hợp đồng tới hạng '+RANKS[cap]+'.']);
  if(r===2)out.push(['ĐĨA 444','Nhiệm vụ đặc biệt ĐĨA 444 bắt đầu xuất hiện trên bảng kèo.']);
