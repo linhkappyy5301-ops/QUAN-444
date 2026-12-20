@@ -1,5 +1,10 @@
 # Nhật ký phát triển
 
+## 21/12/2026 · Gửi duyệt mẫu Đảo 06
+
+- Sau [mốc thiết kế 04](https://github.com/linhkappyy5301-ops/QUAN-444/commit/c3c1254ea01dad377b49f3785195dbb70034d86c), ưu tiên đảo và giao diện. Thử một bố cục có thể so với ảnh gốc, vào sân Trạm Radio 05, xem hai dạng Duy và bốn cặp skin có sẵn. Ghi [quyết định và phạm vi](DECISION_LOG.md) và [chi tiết kiểm](TECHNICAL_BIBLE.md).
+- Bản thử và mã dựng lưu riêng. Chỉ cập nhật tài liệu trên nhánh bàn giao. Không tích hợp, gộp, phát hành hoặc sửa save.
+
 ## 21/12/2026 · Duy duyệt thiết kế Quái! Lê Duy 04
 
 - Ghi [D12](DECISION_LOG.md) trên nhánh tài liệu sau [bản thử 04](https://github.com/linhkappyy5301-ops/QUAN-444/commit/e2e75d6e33bc101999f937a7aed8c57bad5620c8). Còn ý kiến về tỉ lệ trong demo. Chưa đổi hình hay mã, chưa chốt map và chưa phát hành.

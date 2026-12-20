@@ -1,5 +1,11 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
+## Màn đảo 06 · Bản thử độc lập
+
+- Dựng khối nhà bằng phép chiếu trực giao. Vẽ tiếp bằng Canvas 2D. Đảo là một góc nhìn cố định, có lớp sáng nhẹ tự tắt khi chọn giảm chuyển động. Không có camera 3D tự do. Bản sân trạm 05 mở riêng trong trang và có điều khiển thị sai chín lớp. Đóng bảng để bỏ trạng thái thử.
+- Tệp riêng chứa mã dựng và README. Node 24, @napi-rs/canvas 0.1.100. Chạy `plate.cjs`, `proof.cjs`, `pack.cjs`, `verify.cjs` trong bản sao. Sửa nhãn sát mép dưới ở khung ngang. Kiểm lại vùng bấm tối thiểu 44 × 44, không chồng và không ra ngoài ở 11 khung từ 320 × 480 đến 2560 × 1080. So ảnh tĩnh trên Canvas.
+- Mô phỏng mở, thoát và mở lại sân, chuyển kho, so đảo, ẩn giao diện, thay khổ. Đối chiếu dữ liệu nhúng với ảnh, font và HTML sân 05. Kiểm riêng chín lớp, kéo máy, đi và đổi dạng bằng mô phỏng. Giải nén lại gói nguồn, kết xuất được hai PNG và HTML khớp từng byte trong môi trường này. Chưa xác nhận phông, iframe, bàn phím, tay chạm, hiệu năng hoặc vùng khuyết màn hình trên trình duyệt thật. Cần thử PC và điện thoại dọc ngang. Không thử bằng hồ sơ thật.
+
 ## Thử chuyển động 04 · Riêng tư, chờ duyệt
 
 - Chỉ trong trang HTML độc lập, nạp lại đúng ảnh Duy và `nb3.js`, điều chỉnh bản sao `rig73.js` theo [mốc khớp 04](CHARACTER_BIBLE.md). Đặt `height` ở `Q73Rig.draw` theo đúng tỉ lệ 75 × 175 / 172 khi mặc giáp. Lúc nghỉ, điểm neo ngang của quái trên khung 400 là 109. Giữ tỉ lệ ảnh và cùng đường đế. PNG 04 khác 03 ở 71.430 điểm trong vùng vai, không đổi điểm nào ngoài vùng đó.

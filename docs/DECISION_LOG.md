@@ -27,3 +27,6 @@ Mẫu bổ sung gồm mã, ngày, người chốt, phạm vi, quyết định, �
 | D11 | Duy yêu cầu | Làm luôn đoạn chuyển động riêng của mẫu 04. Giữ nguyên bản chơi, không tự tích hợp hình mới hay mở rộng sang skin. |
 | P04 | Đã duyệt thiết kế | Xem D12 về giới hạn duyệt. |
 | D12 | Duy duyệt tạo hình 04 | Giữ mẫu quái mặc giáp vai sắt, cao 1m75 trên mốc người 1m72. Còn phản hồi về tỉ lệ trong hình demo cần làm rõ. Cảnh, góc máy, chuyển động trong trận và việc tích hợp cần được kiểm riêng. |
+| D13 | Duy đổi thứ tự | Giữ mẫu 04. Tạm chấp nhận chuyển động đòn đánh để tập trung tổng thể. Ưu tiên đảo, biểu tượng, trụ sở và skin trước Dũng và Linh. Mở ra thấy cả đảo, Mắt Xanh và Nhận kèo. |
+| D14 | Duy chọn hướng mỹ thuật | Dừng tạo ảnh qua ImageGen. Thử đô thị công nghiệp giả tưởng, đỏ đất và xanh rêu, nét vẽ 2D kết hợp khối gợi PS1, hơi chibi và trừu tượng. Giữ D08 và D09. Không chép ảnh tham chiếu hoặc tự dùng dịch vụ tốn phí. |
+| P06 | Chờ duyệt | Một bản đảo mới, so được với đảo cũ. Các khối công nghiệp, cửa xả, vật thể bay và cách đặt nút đều là đề xuất. Chưa đưa vào game, chưa duyệt cảnh trạm hoặc sản xuất các mẫu khác. |

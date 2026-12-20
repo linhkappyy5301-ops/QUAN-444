@@ -1,5 +1,13 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
+## Đảo 06 · Một bố cục chờ duyệt
+
+Đọc [D13, D14 và P06](DECISION_LOG.md). Giữ trọn dáng đảo khi mở, kể cả trên điện thoại. Mắt Xanh và Nhận kèo phải tìm được ngay, không che nhau. Bấm H để kiểm tranh khi tắt giao diện. So với đảo đang dùng bằng C.
+
+- [REF-003](../references/pending/README.md) hướng tới tranh đỏ gạch và xanh rêu, khối thành phố hơi chibi, chất in cũ. Tạo chiều sâu bằng mặt nhà xiên, mảng khuất sáng, khói và khoảng nước. Trong bản thử này, điểm sáng nhất nằm trong cửa xả. Mỏm cầu, cáp võng và thuyền nhỏ cho cảm giác về tỉ lệ. Không dùng lại tháp đồng hồ. Giữ quy ước D09 về biển và cờ.
+- Đề xuất vòng kim loại xỉn, gai xương, bốn đèn tuần, ký hiệu tự vẽ và chữ Băng Đỏ 444 v04. Thử nút trên nền sẫm và xem ở cỡ chơi. Kho cũ giữ nguyên nội dung, không suy ra duyệt lại trang phục.
+- Nếu Duy chọn hướng này, kiểm cùng bố cục với các thao tác của đảo thật. Lúc đó mới đề xuất tách lớp cảnh để chuyển động. Chưa coi màu hoặc tỉ lệ trong sân trạm 05 là chuẩn của đảo.
+
 ## Mẫu 04 · Dáng và chuyển động của quái mặc giáp
 
 **Duy đã duyệt thiết kế quái 04. Giữ nguyên Duy mặc định.** Bắt đầu bằng [phiếu tạo hình](CHARACTER_BIBLE.md) và [D06–D12](DECISION_LOG.md). Duy đã cung cấp ảnh chibi và tệp thử 02. Nếu các nguồn khác nhau, lấy đầu từ mẫu 02, trang phục từ dáng đứng chibi và cập nhật vai, chiều cao theo D10. Tách riêng mốc quyết định, ảnh cần duyệt và ảnh đang chạy trên [danh mục](ASSET_REGISTRY.md).

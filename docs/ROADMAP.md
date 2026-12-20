@@ -1,10 +1,10 @@
 # Lộ trình theo điều kiện nghiệm thu
 
-**Đã duyệt thiết kế quái 04.** Giữ hướng chữ và nhân vật gốc. Còn ý kiến về tỉ lệ trong demo. Cần làm rõ trước khi đổi tỉ lệ hoặc ghép vào game.
+**Đang chờ duyệt toàn cảnh đảo 06.** Theo [D13–D14](DECISION_LOG.md), ưu tiên xem toàn cảnh trước. Bản chơi, thiết kế nhân vật 04 và các điều kiện mở vẫn giữ nguyên.
 
-1. **Đã duyệt dáng 04.** Giữ Duy 1m72 và quái 1m75 cùng mặt sàn. Giữ kính lục và giáp vai sắt thường. Giữ chữ ở Nhận kèo, Trụ sở và chỉ số chiến đấu trong danh sách cần kiểm.
-2. **Duyệt đoạn thử 20 giây.** Xem hai pha biến hình, né, nhảy, ba đòn, hướng trái và phải, vật che. Sau duyệt, thử lại trong bản chơi riêng với HUD và các cỡ ở [kiểm kỹ thuật](TECHNICAL_BIBLE.md). Kiểm ánh sáng độc lập.
-3. **Chuẩn hóa đội và giao diện.** Dũng rồi Linh, từng người một. Sau đó thống nhất biểu tượng đảo, thẻ kèo, trụ sở và bảng skin. Duyệt riêng từng nhóm. Giữ mã và điều kiện mở.
+1. **Đảo và thao tác đầu.** So ảnh gốc với mẫu 06, bật và tắt giao diện, thử Nhận kèo, Trụ sở và kho cũ. Sau khi Duy duyệt bố cục, kiểm các nút thật trên một nhánh thử riêng, bao gồm mọi lối vào còn lại của đảo đang chạy. Không biến mẫu tối giản thành thay đổi cơ chế.
+2. **Kiểm trong cảnh.** Dùng sân thử 05 để kiểm độ dịch chuyển xa gần. Giữ Duy 1m72 và quái 1m75. Đòn đánh tạm chấp nhận. Khi quay lại, làm rõ tỉ lệ, kiểm hai hướng, tiếp xúc với mục tiêu, vật cản và HUD trong bản chơi thử. Duyệt chuyển động riêng.
+3. **Đội và trang phục.** Dũng rồi Linh sau phần tổng thể, từng người một. Chưa duyệt vẽ lại các skin. Kiểm trên PC và điện thoại, giữ mã và điều kiện mở.
 4. **Thử độ đa dạng kèo S.** Một kèo mẫu có thao tác khác nhau giữa các ải và hệ quả nhìn thấy ở trận cuối. So mức lặp và mong muốn chơi lại. Giữ máu, thưởng và số lượt để so. Chưa đổi hàng loạt.
 5. **Kiểm phát hành.** Thử song song đường ngoại tuyến #19 bằng dữ liệu giả. Trước gói Windows và điện thoại cần kiểm lưu, hiệu năng và nguồn quyền. Mọi mốc phát hành đều cần quyết định riêng.
 
