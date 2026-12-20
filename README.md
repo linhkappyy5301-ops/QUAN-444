@@ -4,6 +4,12 @@
 
 Nút **Chia sẻ** trên màn hình chính chỉ gửi liên kết công khai. Có thể vào bằng **Chơi khách**.
 
+## Tỉ lệ chiều cao 9.9.9c
+- Một bảng duy nhất `QTiLe999.RATIO` (`choi/ti-le999.js` + `.css`, nạp cuối): Lê Duy 1 · Khứa Dũng .933 (kể cả mũ) · Phương Linh .96 theo bản dãy phòng đã duyệt. Thiện Tori .977, Lâm Di Khang .988, Dacol 1 là **đề xuất chờ Duy duyệt**. Lê Duy không bao giờ thấp hơn ai.
+- Trong trận (và Đấu trường): `actor57` được bọc, phóng quanh bàn chân để mọi skin dạng người cao 75 px × tỉ lệ; dạng tiến hóa của skin giữ cỡ dạng tiến hóa gốc (trừ gai/đuôi cố ý của Không Ngày Trở Về).
+- Giao diện: ảnh đứng của skin (dãy phòng, ảnh lớn ở Chọn đội, Đội hình) được cắt sát hình như ảnh gốc, nên skin Ultimate không còn bị nhỏ. Dãy phòng dùng cùng một khung × tỉ lệ cho cả 6 người.
+- Kiểm tra: `tests/ti-le999.cjs` đo điểm ảnh cả trong trận lẫn dãy phòng.
+
 ## Sức mạnh, chiêu và tiền 9.9.9
 
 **Nâng chỉ số (5 mốc).** Đường cong thay cho +7 máu/+2 công mỗi cấp. Lê Duy: máu 135 → 175 → 235 → 325 → 445 → 600, công 26 → 42 → 73 → 135 → 244 → 400. Người khác theo cùng tỉ lệ với chỉ số gốc. Áp cho cả đội khi vào kèo. Giá: 6m · 40m · 180m · 600m · 2b, kèm 2–8 tinh thể.
