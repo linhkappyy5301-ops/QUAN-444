@@ -31,4 +31,4 @@ Chưa cần cài phần mềm mới ở Windows để duyệt hình hoặc bắt
 
 Đối chiếu [Cocos · Sprite](https://docs.cocos.com/creator/3.8/manual/zh/ui-system/components/editor/sprite.html) về kích thước gốc và khổ sau cắt lề, [Spine · đóng gói](https://esotericsoftware.com/spine-texture-packer) về khoảng trống trong ảnh và nguyên tắc đọc dáng từ Riot ở trên. Chỉ áp dụng cách đo. Giữ Canvas, không cài thêm công cụ.
 
-Với ảnh có cần vươn ra, ép cùng chiều ngang làm đổi hình đầu. Lấy chiều cao phần nhìn thấy và đường đế làm chuẩn. Giữ tỉ lệ ngang dọc và neo riêng. [Kết quả ở bảng tĩnh](TECHNICAL_BIBLE.md) chưa chứng minh khớp khi chuyển động, cần thử bước chạy cả hai hướng sau duyệt.
+Với ảnh có cần vươn ra, ép cùng chiều ngang làm đổi hình đầu. Lấy chiều cao phần nhìn thấy và đường đế làm chuẩn. Giữ tỉ lệ ngang dọc và neo riêng. [Kết quả ở bảng tĩnh](TECHNICAL_BIBLE.md) chưa chứng minh khớp khi chuyển động, đã bổ sung [đoạn thử riêng 04](TECHNICAL_BIBLE.md) cho bước chạy cả hai hướng. Dùng đường đế và chiều cao hiển thị theo D10 để so. Giữ phép kiểm tầm đòn thật cho bước thử trong game.

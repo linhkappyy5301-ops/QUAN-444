@@ -1,6 +1,13 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
-## Phép đo dáng 03 · Tách bảng duyệt khỏi bản chơi
+## Thử chuyển động 04 · Riêng tư, chờ duyệt
+
+- Chỉ trong trang HTML độc lập, nạp lại đúng ảnh Duy và `nb3.js`, điều chỉnh bản sao `rig73.js` theo [mốc khớp 04](CHARACTER_BIBLE.md). Đặt `height` ở `Q73Rig.draw` theo đúng tỉ lệ 75 × 175 / 172 khi mặc giáp. Lúc nghỉ, điểm neo ngang của quái trên khung 400 là 109. Giữ tỉ lệ ảnh và cùng đường đế. PNG 04 khác 03 ở 71.430 điểm trong vùng vai, không đổi điểm nào ngoài vùng đó.
+- Dùng cùng quãng đường để tính pha. Tốc độ chạy đối chiếu 204 đơn vị/giây, sải trọn 79,56. Chuyển dạng lúc pha 0,5 và 0,25. Hai giới hạn đoạn tay 64 và 61 trước khi cộng tầm với. Né 0,2 giây. Nhảy theo `248t − 290t²` trước chiếu. Chuỗi ba đòn 10, 10 và 11 nhịp ở 30 Hz, chạm sau 2, 2 và 3 nhịp tính từ đầu mỗi đòn. Bao tập và phản hồi va chạm dựng theo thời gian. Không suy ra sát thương hay tầm trúng thật từ phim.
+- Lớp cảnh thử lấy lại từ sân trạm, dựng bằng Canvas. Phim 1280 × 720, 60 fps, 1.200 khung, không âm thanh. Giây 0–11 là diễn tiến thường, 11–20 phát cận cảnh nửa tốc độ từ mốc 2,8 tới 7,3 giây của lượt gốc. Trong HTML dùng Dừng, Duy, Quái, Toàn sân, Cận và nút ±1 để so tại cùng thời điểm.
+- Đã kiểm hàm tạo tư thế, tính liên tục tại hai lần đổi dạng, ba mốc chạm, nút đổi dạng, tua, chọn góc, phát lại bằng Node, Canvas và mô phỏng sự kiện. So ảnh từ phim đã giải mã. Chưa kiểm trình duyệt, điện thoại, va chạm, hồ sơ, HUD hay hiệu năng bản chơi. Bản thử so cùng tốc độ ở hai dạng, tránh suy ra thay đổi tốc độ game. Nếu duyệt, kiểm cả nhánh tỉ lệ gốc bên dưới trên một bản tách riêng.
+
+## Phép đo dáng 03 · Lưu lịch sử, chiều cao đã đổi theo D10
 
 Ở mốc `b5a7100`, `ti-le999.js` dùng hai mốc đứng riêng cho Duy. Dòng `original:[75,84]` giữ dáng quái ở 84. `rig73.js` cũng có chiều cao mặc định riêng. Khi được duyệt, truy từ `district25.js` qua `Q73Rig.render`, kiểm thêm nhánh giảm chuyển động, `Duy24` và hàm bọc `actor57`. Đo lại trước khi sửa hệ số để tránh nhân tỉ lệ hai lần hoặc thu nhỏ cả skin khác. Không thay một PNG trực tiếp.
 

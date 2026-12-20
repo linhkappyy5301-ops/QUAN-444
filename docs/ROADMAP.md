@@ -1,9 +1,9 @@
 # Lộ trình theo điều kiện nghiệm thu
 
-**Đang ở mốc 1.** Duy chốt hướng chữ và nhân vật gốc. Bản Quái 03 đã gửi duyệt. Các bước tiếp theo theo thứ tự ưu tiên.
+**Đang duyệt mốc 1 và 2 cùng nhau theo D11.** Ảnh và phim riêng đã làm tới mẫu 04. Duy chốt hướng chữ và nhân vật gốc. Chờ đánh giá mẫu quái trước khi mở rộng.
 
-1. **Duyệt dáng 03.** Xem đầu, thân ở 75 px, đế và vai cạnh Duy thường. Kiểm chữ có dấu ở Nhận kèo, Trụ sở và chỉ số chiến đấu. Nếu lệch, sửa riêng một mẫu.
-2. **Sau khi duyệt, thử một đoạn 15–30 giây.** Dùng cùng góc tại Trạm Radio, chưa thay nền thật. Đứng, chạy, đổi dạng đúng pha chân, né, đánh, lùi sau vật chắn. So hai hướng và các cỡ ở [kiểm kỹ thuật](TECHNICAL_BIBLE.md). Chờ duyệt chuyển động và ánh sáng riêng trước khi mở rộng.
+1. **Duyệt dáng 04.** So Duy 1m72 với quái 1m75, đế giày, mặt kính và giáp vai thường. Giữ chữ ở Nhận kèo, Trụ sở và chỉ số chiến đấu trong danh sách cần kiểm.
+2. **Duyệt đoạn thử 20 giây.** Xem hai pha biến hình, né, nhảy, ba đòn, hướng trái và phải, vật che. Sau duyệt, thử lại trong bản chơi riêng với HUD và các cỡ ở [kiểm kỹ thuật](TECHNICAL_BIBLE.md). Kiểm ánh sáng độc lập.
 3. **Chuẩn hóa đội và giao diện.** Dũng rồi Linh, từng người một. Sau đó thống nhất biểu tượng đảo, thẻ kèo, trụ sở và bảng skin. Duyệt riêng từng nhóm. Giữ mã và điều kiện mở.
 4. **Thử độ đa dạng kèo S.** Một kèo mẫu có thao tác khác nhau giữa các ải và hệ quả nhìn thấy ở trận cuối. So mức lặp và mong muốn chơi lại. Giữ máu, thưởng và số lượt để so. Chưa đổi hàng loạt.
 5. **Kiểm phát hành.** Thử song song đường ngoại tuyến #19 bằng dữ liệu giả. Trước gói Windows và điện thoại cần kiểm lưu, hiệu năng và nguồn quyền. Mọi mốc phát hành đều cần quyết định riêng.

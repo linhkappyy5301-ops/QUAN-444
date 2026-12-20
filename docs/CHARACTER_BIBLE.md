@@ -17,15 +17,15 @@ Dải trên là một tệp trong bản game. Kiểm tra đúng hàm vẽ và tr
 
 **Phiếu duyệt một tạo hình** cần ghi nhân vật, dạng, skin, hướng, động tác, mã ảnh chính thức, điểm nhận diện phải giữ, phần cho phép sửa, khung chạm đất và khung ra đòn. So dáng gốc với skin ở cùng khoảng cách camera. Kiểm riêng khi quay sang trái và phải.
 
-## CHAR-003 · Duy quái · bản 03 · nguyên bản · đứng nhìn phải
+## CHAR-001-Q · Duy quái · mẫu 04
 
-Duyệt hình tĩnh. Mã nguồn của mốc đo là [b5a7100](https://github.com/linhkappyy5301-ops/QUAN-444/tree/b5a71000f45422a1cb263731cb547904ebf2e55d). Duy gốc lấy từ `choi/assets/human-idle.png`. Mẫu quái lấy đầu 02 và thân vẽ theo tư thế đứng chibi. So lên cùng mặt sàn, giữ tỉ lệ cả hai trục. Đây là chuẩn cho bản duyệt, chưa thay rig.
+Mốc mã [b5a7100](https://github.com/linhkappyy5301-ops/QUAN-444/tree/b5a71000f45422a1cb263731cb547904ebf2e55d). Ảnh gốc là `choi/assets/human-idle.png`. Mẫu 04 giữ đầu 02 và trang phục chibi 03, thay vai bằng giáp sắt thường. Độ chênh 3 cm đến từ yêu cầu của Duy. Mốc vẽ là chiều cao từ đỉnh tới đế ở thế đứng. Giữ tỉ lệ hai trục.
 
-| Mốc | Dạng người gốc | Quái cũ | Mục tiêu 03 |
-|---|---:|---:|---|
-| Chiều cao hiển thị trước zoom | 75 | 84 | 75 từ đỉnh gai tới đế |
-| Cổ ở hệ cao 400 | 120 | 169 | Dùng bộ khớp người làm gốc |
-| Vai / khuỷu / cổ tay | 166 / 218 / 264 | 197 / 238 / 281 | Đăng ký lại tay áo, giáp và găng |
-| Đai / gối / đế | 249 / 331 / 400 | 251 / 324 / 400 | Kiểm khớp bên dưới đai và ốp gối |
+| Mốc | Dạng người gốc | Quái trong game | Quái thử 04 |
+|---|---:|---:|---:|
+| Chiều cao trước camera | 75 | 84 | 75 × 175 / 172 |
+| Cổ trên khung cao 400 | 120 | 169 | 122 |
+| Vai / khuỷu / cổ tay | 166 / 218 / 264 | 197 / 238 / 281 | 161 / 211 / 250 |
+| Đai / gối / đế | 249 / 331 / 400 | 251 / 324 / 400 | 242 / 312–313 / 400 |
 
-Đầu, chiều cao và chân trụ là ba phép kiểm riêng. Đai và ốp gối mẫu 03 nhìn cao hơn mốc người. Chưa có bằng chứng hai bộ khớp trùng khi chạy. Chờ duyệt trước khi cắt lớp. Tới lượt thử chuyển động, giữ pha bước, tầm đánh, khung trúng và va chạm. Kiểm cả hướng lật, ảnh đứng khi giảm chuyển động, đường vẽ dự phòng và skin cũ.
+Đường cắt và tâm khớp của 04 nằm trong đoạn thử riêng. Pha bước và độ dài sải theo chuyển động Duy. Kiểm hướng lật, độ hở giáp khi đánh, độ trượt chân, ảnh đứng khi giảm chuyển động, đường vẽ dự phòng và skin cũ trước khi ghép. Giữ tầm đánh, khung trúng và va chạm. [Mã cũ bị trùng với Phương Linh](ASSET_REGISTRY.md) chỉ dùng để tra lịch sử.

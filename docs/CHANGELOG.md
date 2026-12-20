@@ -1,6 +1,12 @@
 # Nhật ký phát triển
 
-## 21/12/2026 · Quái! Lê Duy 03 · Chờ duyệt
+## 21/12/2026 · Quái! Lê Duy 04 · Chờ duyệt hình và chuyển động
+
+- Từ [mốc 03](https://github.com/linhkappyy5301-ops/QUAN-444/commit/4e8d05a4bc3df5314faf08b225d4fc21c5120f44), Duy yêu cầu giáp vai sắt thường, bỏ ống và bầu nén. Duy 1m72, quái 1m75. Giữ đầu 02, các phần còn lại của 03 và ảnh người gốc. [D10–D11](DECISION_LOG.md).
+- Đã làm bảng so dáng và đoạn kiểm chuyển động 20 giây, có trình xem độc lập và phim 60 fps. [Kết quả kỹ thuật](TECHNICAL_BIBLE.md) và [bàn giao](HANDOVER.md). Tách mã quái trong tài liệu khỏi mã Phương Linh bị trùng.
+- PR #20 chỉ đổi Markdown. Giữ nguyên ảnh trên kho, game, save, các nhánh thử và mã trang phục. Có thể đóng trang thử để trở lại game. Giữ bản 03 riêng nếu cần so. Chưa kiểm trên thiết bị thật, chưa duyệt hay phát hành mẫu mới.
+
+## 21/12/2026 · Quái! Lê Duy 03 · Đã chuyển sang 04
 
 - [PR #20](https://github.com/linhkappyy5301-ops/QUAN-444/pull/20), nhánh tài liệu `codex/q444-continuity`, mốc trước `bdbd68d`. Mã chính `b5a7100`. Đã đối chiếu bản thử chữ `cf9fb0a`. Thay trạng thái chờ ảnh bằng chờ duyệt [CHAR-003 / 03](ASSET_REGISTRY.md). Giữ nguyên Duy thường và giữ đúng phần đầu 02. Dùng thân giáp chibi theo [D07](DECISION_LOG.md).
 - Trong bảng thử riêng, hai dáng đứng cùng cỡ 75, thay chênh lệch 75 và 84 ở mã đang chạy. Đã kiểm PNG nguyên bản, mép ghép, chiều cao và đế trên Canvas bằng Node 24 trên Linux. Đếm 239.001 điểm có alpha lớn hơn 0 ở lớp đầu được giữ nguyên. Kiểm các lựa chọn dạng, lớp, trạng thái đèn và đưa góc máy về giữa. Chưa kiểm nút cảm ứng, trình duyệt thật, khớp động và HUD thực tế.

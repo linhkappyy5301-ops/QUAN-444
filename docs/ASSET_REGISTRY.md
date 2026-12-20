@@ -20,10 +20,13 @@ Giữ tách biệt ba câu hỏi. Tệp có đang dùng hay chỉ nằm trong kh
 
 Khi duyệt, chọn KEEP (giữ), REFINE (sửa), REBUILD (làm lại) hoặc ARCHIVE (lưu lịch sử). Ghi đường dẫn, mã phiên bản, tác giả/nguồn, quyền và bằng chứng, yêu cầu ghi công, tình trạng sử dụng AI nếu biết, ràng buộc rig, dung lượng, thiết bị đã thử, người duyệt, ngày và đường lui. Xác minh mọi nơi gọi tệp trước khi thay. Chưa có quyết định loại bỏ ở mốc này.
 
-## 21/12/2026 · Kiểm kê mốc duyệt 03
+## 21/12/2026 · Kiểm kê mốc duyệt 04
+
+Mã CHAR-003 đã dùng cho Phương Linh ở bảng trên. Trong các bản ghi cũ, «CHAR-003 / 03» chỉ Quái! Lê Duy. Từ bản này, tra quái theo CHAR-001-Q để tránh lẫn. Chỉ phân biệt trong tài liệu, giữ mọi mã trong game.
 
 - **CHAR-001.** PNG người 230 × 514, Git blob `f8aff4e324bee87a97e3c4289e1e47703a2fbb97`. Đã so byte với main.
-- **CHAR-003 · REFINE.** [Quái đang chạy](../choi/assets/duy-idle.png) vẫn là blob `526692d6a4a4863f822758a0f45105140728e2d7`. Có thể đối chiếu và quay lại. Giữ nguyên mọi mã skin.
-- **CHAR-003 / 03 · PENDING.** Đứng nhìn phải, quái nguyên bản. Nguồn riêng của Duy, có hỗ trợ tạo ảnh, dùng vùng đầu 02 ghép ở mép khăn. Bản đối chiếu riêng `Quan444-Quai-Le-Duy-03.html`, lấy dữ liệu PNG ở `img#new`, 839 × 1631 px sau bỏ lề dọc. SHA-256 của PNG giải mã là `c3c0bc40fdd5f96e305440ee564e001e4b47ced5020a4f3a8b3e5a032f368b53`. Điểm neo ngang khoảng 52,92%, cạnh dưới đặt đúng sàn. Duy chưa duyệt mẫu ghép, chưa kiểm quyền phát hành và ghi công. Không lấy ảnh tạo trung gian làm chuẩn.
+- **CHAR-001-Q · REFINE.** [Quái đang chạy](../choi/assets/duy-idle.png) vẫn là blob `526692d6a4a4863f822758a0f45105140728e2d7`. Có thể đối chiếu và quay lại. Giữ nguyên mọi mã skin.
+- **CHAR-001-Q / 03 · Lịch sử.** Đứng nhìn phải, quái nguyên bản. Nguồn riêng của Duy, có hỗ trợ tạo ảnh, dùng vùng đầu 02 ghép ở mép khăn. Bản đối chiếu riêng `Quan444-Quai-Le-Duy-03.html`, lấy dữ liệu PNG ở `img#new`, 839 × 1631 px sau bỏ lề dọc. SHA-256 của PNG giải mã là `c3c0bc40fdd5f96e305440ee564e001e4b47ced5020a4f3a8b3e5a032f368b53`. Điểm neo ngang khoảng 52,92%, cạnh dưới đặt đúng sàn. Đã có yêu cầu sửa vai và chiều cao.
+- **CHAR-001-Q / 04 · PENDING.** Ảnh riêng `Quan444-Quai-Le-Duy-04.png` trong `img#new` của `Quan444-Tram-Radio-04.html`, 839 × 1631. SHA-256 `3eeea054ef8c2901d80858205bf89f925cfc133917dc66b28a1406f3755d691e`. Tạo giáp vai có hỗ trợ công cụ tạo ảnh, chỉ lấy phần vai ghép vào 03. Xem `Quan444-So-Dang-04.png` và phim `Quan444-Tram-Radio-04.mp4`. Tỉ lệ 175/172, neo chân, giáp sắt thường. Chưa duyệt tích hợp, quyền thương mại và ghi công. Không lấy ảnh tạo trung gian làm chuẩn.
 - **TYPE-001.** Băng Đỏ 444 v04 ở [nhánh thử](https://github.com/linhkappyy5301-ops/QUAN-444/blob/cf9fb0a0c7e8b0ee26a0cb681807c37703eb337b/choi/BangDo444-v04.woff2), blob `7744f1395a54848b22b8f367c00cf898ae6137ed`. Đã dùng để duyệt, còn kiểm hiển thị và quyền thương mại.
 - **ENV-003.** Sân Trạm Radio 444 chỉ là bản đối chiếu dùng lại vật liệu. Chưa duyệt cảnh, chưa đưa vào gameplay. Không đăng tư liệu, ảnh riêng hoặc tệp thử lên nhánh công khai.

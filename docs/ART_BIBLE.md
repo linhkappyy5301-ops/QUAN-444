@@ -1,12 +1,12 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
-## Mẫu 03 · Duyệt dáng quái nguyên bản trước
+## Mẫu 04 · Dáng và chuyển động của quái mặc giáp
 
-**Giữ nguyên Duy mặc định.** Bắt đầu bằng [phiếu tạo hình](CHARACTER_BIBLE.md) và [D06–D09](DECISION_LOG.md). Duy đã cung cấp ảnh chibi và tệp thử 02. Nếu các nguồn khác nhau, lấy đầu từ mẫu 02, trang phục từ dáng đứng chibi và kích thước từ người mặc định. Tách riêng mốc quyết định, ảnh cần duyệt và ảnh đang chạy trên [danh mục](ASSET_REGISTRY.md).
+**Giữ nguyên Duy mặc định.** Bắt đầu bằng [phiếu tạo hình](CHARACTER_BIBLE.md) và [D06–D11](DECISION_LOG.md). Duy đã cung cấp ảnh chibi và tệp thử 02. Nếu các nguồn khác nhau, lấy đầu từ mẫu 02, trang phục từ dáng đứng chibi và cập nhật vai, chiều cao theo D10. Tách riêng mốc quyết định, ảnh cần duyệt và ảnh đang chạy trên [danh mục](ASSET_REGISTRY.md).
 
 1. Khóa vùng đầu tới mép khăn. Hai mảng xanh là kính. Giữ sống chia đen, cần cong hướng trước quặp xuống, gai, răng tam giác. Không thêm chấm đỏ. Đầu đủ khoảng trống để quay và lật.
-2. Tạo vẻ sinh hóa qua ống uốn vào vai, vỏ kim loại mòn và chất lục ở cẳng tay. Thân mặc giáp cũ, quần túi hộp và bốt. Phân mảng sẫm, giữ vệt khăn cam. Giảm nét nhỏ nếu chúng chìm vào nhau ở 75 px.
-3. So cạnh nhau, chồng dáng, đổi nền, đứng cạnh Dũng và Linh, rồi xem ở sân trạm. Dùng cùng một ảnh. Không dùng vạch trang phục làm khớp. Sau duyệt, kiểm bằng HUD và cùng một cảnh trong bản thử riêng.
+2. Vai có một tấm giáp sắt mòn, ôm tay áo, mép vát. Bỏ ống và bầu nén. Chất sinh hóa nằm ở hai mảng kính và khoang lục trên cẳng tay. Thân mặc giáp cũ, quần túi hộp và bốt. Phân mảng sẫm, giữ vệt khăn cam. Giảm nét nhỏ nếu chúng chìm vào nhau ở 75 px.
+3. Mẫu người 1m72, quái mặc giáp 1m75. Giữ tỉ lệ ảnh, cùng vạch đế. So ở 75 và 76,31 đơn vị. Xem cả hai hướng khi đổi dạng. Giáp vai phải liền tay áo lúc co tay, găng phải đọc được khi đánh. Đừng dùng vạch trang phục làm khớp. Kiểm với HUD trong bản thử tách biệt sau duyệt.
 4. Băng Đỏ 444 v04 áp dụng cho bảng duyệt. Kiểm lại nhãn dài, dấu, số đếm, độ đọc trên điện thoại. Ánh sáng sân trạm đang thử độc lập.
 
 **Ba hướng tham khảo.** The Last Night cho chiều sâu qua tiền cảnh, khoảng hở và nguồn sáng. Octopath Traveler cho cách đọc bước trên nền 2.5D. REPLACED cho đà nối giữa hai đòn. Giữ chiến đấu thời gian thực, dùng thiết kế riêng. Không đưa khung hình phim vào game.
