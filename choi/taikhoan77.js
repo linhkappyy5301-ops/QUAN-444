@@ -30,7 +30,12 @@
  const okName=n=>/^[\p{L}\p{N} _.\-]{2,18}$/u.test(n.trim());
  const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return today(d)};
- const acct=()=>store.cur&&store.accounts[store.cur];
+ const guestLabel='Vãng lai';
+ const acct=()=>{
+  const a=store.cur&&store.accounts[store.cur];
+  // Only relabel the old default guest name. Leave stored profiles and keys intact.
+  return store.cur==='khach'&&a&&a.name==='Khách'?{...a,name:guestLabel}:a;
+ };
 
  function login(id,name){
   const now=Date.now();
@@ -94,7 +99,7 @@
    '<div class="tk77mark" aria-hidden="true"><b>QUẬN</b><i>444</i></div>'+
    '<header>BẾN TÔN ĐẢN · 04:44　/　SỔ HỘ KHẨU</header>'+
    '<h2 id="tk77gateTitle">Ghi tên vào sổ</h2>'+
-   '<p class="tk77lead">'+(returning?'Mùa mới · Giữ tên, chơi lại từ đầu.':'Chơi khách ngay hoặc nhập thông tin để dùng hồ sơ riêng.')+'</p>'+
+   '<p class="tk77lead">'+(returning?'Mùa mới · Giữ tên, chơi lại từ đầu.':'Chọn Vãng lai để chơi ngay hoặc dùng hồ sơ riêng.')+'</p>'+
    (list.length?'<div class="tk77who" role="group" aria-label="Tài khoản trên máy này">'+list.map(([id,a])=>
     '<button type="button" class="tk77acc" data-id="'+esc(id)+'">'+IC.user+'<span><b>'+esc(a.name)+'</b><small>'+esc(a.email||id)+'</small></span></button>').join('')+'</div><div class="tk77or">hoặc tài khoản khác</div>':'')+
    '<form class="tk77form" novalidate>'+
@@ -102,7 +107,7 @@
     '<label><span>Tên tài khoản</span><input name="name" autocomplete="nickname" enterkeyhint="go" placeholder="Tên trong game (2–18 ký tự)" required maxlength="18"></label>'+
     '<p class="tk77err" role="alert"></p>'+
     (hasLocal?'<p class="tk77note">Tiến trình đang có trên máy này sẽ được gắn vào tài khoản đầu tiên bạn tạo.</p>':'')+
-    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest"'+(guestFirst?' autofocus':'')+'>'+IC.user+'Chơi khách</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
+    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77guest"'+(guestFirst?' autofocus':'')+'>'+IC.user+guestLabel+'</button><button class="tk77go" type="submit">VÀO QUẬN '+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div>'+
    '</form>'+
    '<p class="tk77fine">Hồ sơ chỉ lưu trên trình duyệt này. Đổi máy? Vào <b>Cài đặt</b> lấy <b>Mã chuyển máy</b>.</p>','tk77gateBox');
   d.setAttribute('aria-labelledby','tk77gateTitle');
@@ -110,7 +115,7 @@
   const f=d.querySelector('form'),err=d.querySelector('.tk77err');
   const enter=(id,name)=>{const r=login(id,name);if(r===null)return;if(r)return reload();d.close();welcome()};
   d.querySelectorAll('.tk77acc').forEach(b=>b.onclick=()=>enter(b.dataset.id,store.accounts[b.dataset.id].name));
-  d.querySelector('#tk77guest').onclick=()=>enter('khach','Khách');
+  d.querySelector('#tk77guest').onclick=()=>enter('khach',guestLabel);
   f.onsubmit=e=>{
    e.preventDefault();
    const email=f.email.value.trim(),name=f.name.value.trim(),id=idOf(email);
@@ -219,7 +224,7 @@
   tick();if(!D)D=daily();
   const a=acct(),nr=nextRecruit();
   const d=dialog('tk77panel',
-   '<header>QUẬN 444　/　'+esc(a.email||'CHƠI KHÁCH')+'</header><h2>'+esc(a.name)+'</h2>'+
+   '<header>QUẬN 444　/　'+esc(a.email||guestLabel.toUpperCase())+'</header><h2>'+esc(a.name)+'</h2>'+
    '<div class="tk77stats"><span>'+IC.fire+'<b>'+(D.streak||0)+'</b> đêm liền</span><span><b>'+(D.best||0)+'</b> kỷ lục chuỗi</span><span><b>'+(LD.completed|0)+'</b> hợp đồng</span></div>'+
    '<h3>Nhật lệnh hôm nay</h3><ul class="tk77orders">'+D.orders.map(o=>{const def=ORDERS.find(x=>x.id===o.id);
     return '<li class="'+(o.done?'done':'')+'"><span>'+(o.done?IC.check:'')+esc(def.t)+'</span><i style="--p:'+(o.have/def.n)+'"></i><b>'+o.have+'/'+def.n+'</b></li>'}).join('')+'</ul>'+
@@ -272,7 +277,7 @@
     err.textContent='Bản lưu thiếu dữ liệu. Tiến độ hiện tại vẫn được giữ.';return
    }
    lock();
-   err.textContent='Nhập '+String(p.name||'Khách').slice(0,30)+' · '+profile.completed+' kèo · '+profile.coins+' xu'+(Number.isFinite(p.at)?' · '+new Date(p.at).toLocaleString('vi-VN'):'')+'. Sẽ thay hồ sơ hiện tại ('+LD.completed+' kèo). Giữ 2 giây để xác nhận.';
+   err.textContent='Nhập '+String(p.name||guestLabel).slice(0,30)+' · '+profile.completed+' kèo · '+profile.coins+' xu'+(Number.isFinite(p.at)?' · '+new Date(p.at).toLocaleString('vi-VN'):'')+'. Sẽ thay hồ sơ hiện tại ('+LD.completed+' kèo). Giữ 2 giây để xác nhận.';
    hold(paste,'Giữ 2 giây để nhập',()=>{
     const old=snapshot();
     if(!write(BAK+store.cur,{at:Date.now(),data:old})){err.textContent='Máy thiếu chỗ sao lưu. Chưa thay tiến độ.';return}
@@ -327,8 +332,8 @@
  const params=new URLSearchParams(location.search);
  function boot(){
   doc.getElementById('prefs57')?.addEventListener('click',settings,true);
-  if(params.has('khach')&&!store.cur){if(login('khach','Khách'))return reload()}
-  else if(params.has('khach')&&store.cur!=='khach'&&SS.getItem(SESSION)!==store.cur){if(login('khach','Khách'))return reload()}
+  if(params.has('khach')&&!store.cur){if(login('khach',guestLabel))return reload()}
+  else if(params.has('khach')&&store.cur!=='khach'&&SS.getItem(SESSION)!==store.cur){if(login('khach',guestLabel))return reload()}
   if(store.cur&&store.accounts[store.cur]&&(SS.getItem(SESSION)===store.cur||params.has('khach'))){
    SS.setItem(SESSION,store.cur);D=daily();saveD();chip();if(!params.has('khach'))welcome();
   }else gate();
