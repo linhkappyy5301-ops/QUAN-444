@@ -1,5 +1,11 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
+## Màn đảo 08 · Mẫu chuyển động riêng
+
+- `prep.cjs` và `split.cjs` đọc mã dựng 07, giữ tọa độ và tách nền, mắt, bánh răng, tàu và bản đồ che khuất. Dùng lớp Canvas trong suốt để xóa phần thiết bị ở sau dây và mái nhà. Hai mức xem dùng cùng đồng hồ. Mục tiêu 30 hình/giây. Khi đổi thẻ hoặc mở bảng khác, dừng đồng hồ để tránh chạy bù. Với thiết lập giảm chuyển động, bắt đầu ở khung đứng.
+- Bản thử dùng 32 bánh răng và 60 người trên 18 tuyến. Bật Z để kiểm người qua cầu, đèn và bóng nước. P dừng hoặc tiếp tục ngay trong kính lúp. Lỗi đã sửa trong mẫu gồm hình tàu bị cắt khi nhân đôi tỉ lệ và nút dừng lấn tên đảo ở chiều ngang 320 px. Kiểm lại hai tàu trong ảnh ghép và khoảng cách tiêu đề khi quay dọc.
+- `proof.cjs --all` kiểm bố cục 15 cỡ bằng Node Canvas, vùng bấm tối thiểu 44 px. `verify.cjs` mô phỏng giờ, dừng và mở lại, đổi thẻ, giảm chuyển động, xem gần, phím, kéo, chụm, kho, sân 05 và đối chiếu ảnh. Phim dùng cùng mã vẽ, 480 khung ở 24 hình/giây. Chưa đo hiệu năng, giải mã hình hoặc xác nhận cử chỉ trên trình duyệt và điện thoại thật. Cần kiểm trước khi tích hợp.
+
 ## Màn đảo 07 · Bản thử độc lập
 
 - Khung thiết kế 1600 × 900, xuất tranh 3200 × 1800. Dùng trục không gian cho các mặt nhà, hệ tọa độ riêng của mái và tường, chuyển sang Canvas để tô, kẻ, che lớp và hắt sáng. Góc cố định. Kính lúp phóng to và kéo tranh, không xoay mô hình. Vùng Mắt Xanh ở (826, 356) theo khung thiết kế. Bản so từ 06 vẫn dùng góc cũ.

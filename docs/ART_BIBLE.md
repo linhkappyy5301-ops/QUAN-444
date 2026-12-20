@@ -1,5 +1,9 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
+## Đảo 08 · Chuyển động chờ duyệt
+
+Giữ góc cao 07 và màu Máu và Sắt. Mắt đổi hướng, mi khép làm vệt xanh trên đường dịu đi. Bánh răng quay khác chiều sau dây cáp. Người bước qua cầu, dừng ở chợ. Đèn khu dân cư thay đổi lệch nhau. Tàu, hơi nước và sóng tạo chuyển động ở phía xa và sát bờ. Giữ ổn định khung máy, chữ và nút Nhận kèo. Khi xem toàn cảnh cần đọc được đường bờ, khi soi gần cần phân biệt người và kết cấu cầu. Xem [D16 và P08](DECISION_LOG.md).
+
 ## Đảo 07 · Mẫu đang chờ duyệt
 
 Theo [D15 và P07](DECISION_LOG.md), điểm nhìn cần cho thấy cả khoảng trống giữa các khối. Dùng nét thô, đỏ đất và xanh rêu của 06. Khi mở, thấy đường bờ, Mắt Xanh và Nhận kèo. Dùng [REF-003](../references/pending/README.md) đã có, không dùng đĩa bay hoặc họa tiết gợi người ngoài hành tinh.

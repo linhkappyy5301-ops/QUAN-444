@@ -32,3 +32,5 @@ Mẫu bổ sung gồm mã, ngày, người chốt, phạm vi, quyết định, �
 | P06 | Chờ duyệt | Một bản đảo mới, so được với đảo cũ. Các khối công nghiệp, cửa xả, vật thể bay và cách đặt nút đều là đề xuất. Chưa đưa vào game, chưa duyệt cảnh trạm hoặc sản xuất các mẫu khác. |
 | D15 | Duy sửa P06 | Giữ chất tranh, bỏ cảm giác ngoài hành tinh. Mẫu cũ quá chật để tin có người ở. Ưu tiên không gian cư trú rộng, góc nhìn thoáng hơn, nhiều lớp hoa văn 2D chồng khối 3D. Tập trung vào máu, sắt, sinh hóa, cơ khí hơi nước và vẻ dữ của quái. D08, D09, D13 và D14 vẫn áp dụng. |
 | P07 | Chờ duyệt | Đảo 07 thay P06 trong lượt so. Đề xuất nhìn chéo từ cao, ba khu ven kênh, bảy cầu, bến chợ và lò hơi mọc sườn xương quanh Mắt Xanh. Bố cục này chưa là bản đồ chơi hay quyết định chính thức về thế giới. |
+| D16 | Duy muốn thử | Khi vào giao diện, cả đảo hoạt động. Mắt Xanh chớp, bộ truyền quay, người đi lại, các khu có đèn bật tắt. Giữ góc toàn cảnh với nút Nhận kèo dễ thấy. |
+| P08 | Chờ duyệt | Dùng góc cao P07, các lớp riêng theo thời gian, thêm tàu điện, tàu kéo và hơi nước. Chuyển động tiếp tục khi soi gần. Chưa duyệt bố cục, số người, hành trình hoặc nhịp hiệu ứng để đưa vào game. |

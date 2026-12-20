@@ -1,5 +1,10 @@
 # Nhật ký phát triển
 
+## 21/12/2026 · Đảo 08 · Thử chuyển động
+
+- Dựng chuyển động từ [góc cao 07](https://github.com/linhkappyy5301-ops/QUAN-444/commit/344ca0e1f97d2c4f2a7c89721feae69b768dc6b6) theo [D16](DECISION_LOG.md). Mắt, máy, đèn, cư dân, tàu và khói có nhịp riêng. P dừng hoặc tiếp tục cả trong kính lúp.
+- Sửa khoảng cách nút tạm dừng và tiêu đề trên màn hình hẹp trong mẫu. Kiểm bố cục, thao tác mô phỏng và [clip 20 giây](ASSET_REGISTRY.md). Giữ riêng thử nghiệm. Chưa đổi bản chơi.
+
 ## 21/12/2026 · Đảo 07 · Gửi duyệt góc nhìn cao
 
 - Duy muốn một thành phố có đủ chỗ cho sinh hoạt, có lớp khối và nét vẽ đan xen, bỏ hướng ngoài hành tinh của [mẫu 06](https://github.com/linhkappyy5301-ops/QUAN-444/commit/590e04f1df5c2afc8e970f279bc66ff1853b2e70). Ghi [D15 và P07](DECISION_LOG.md).
