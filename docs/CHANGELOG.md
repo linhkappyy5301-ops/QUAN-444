@@ -1,5 +1,10 @@
 # Nhật ký phát triển
 
+## 21/12/2026 · Visual 09 · Duyệt tổng thể lần đầu
+
+- Đảo 08 đã được Duy duyệt cùng mẫu Duy/Quái 04. [D17](DECISION_LOG.md). Dựng bốn cảnh thử, mẫu sinh hoạt, quái, boss và màu skin theo cùng palette. Gửi bản chơi nhỏ độc lập và phim. Không dùng ImageGen hoặc dịch vụ tốn phí.
+- Kiểm kê theo cây mã chính gồm 340 hình trong choi/assets. Kiểm mô phỏng API vẽ và mã riêng, giữ bản thật. Chưa thay toàn bộ hình hoặc kiểm game đầy đủ. Không phát hành.
+
 ## 21/12/2026 · Đảo 08 · Thử chuyển động
 
 - Dựng chuyển động từ [góc cao 07](https://github.com/linhkappyy5301-ops/QUAN-444/commit/344ca0e1f97d2c4f2a7c89721feae69b768dc6b6) theo [D16](DECISION_LOG.md). Mắt, máy, đèn, cư dân, tàu và khói có nhịp riêng. P dừng hoặc tiếp tục cả trong kính lúp.

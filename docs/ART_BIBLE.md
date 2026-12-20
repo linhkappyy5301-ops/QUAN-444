@@ -1,5 +1,9 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
+## Visual 09 · chuẩn chung đã duyệt, mẫu mới chờ duyệt
+
+Đảo 08, Duy và Quái 04 là hai chuẩn. Đánh giá chung nhiều hạng mục trong một clip. Giữ diện tích đặt chân, chất mực, đèn và sinh hóa của Đảo 08, chiều cao, khớp và đường đế của Duy 04. Mẫu bố cục phố, cống, chợ, bến máy, dân, dị thể và skin ở P09 còn thử. Không thay hàng loạt hình trong bản thật khi chưa kiểm cùng cảnh, vùng va chạm và trạng thái kỹ năng. [D17 và P09](DECISION_LOG.md).
+
 ## Đảo 08 · Chuyển động chờ duyệt
 
 Giữ góc cao 07 và màu Máu và Sắt. Mắt đổi hướng, mi khép làm vệt xanh trên đường dịu đi. Bánh răng quay khác chiều sau dây cáp. Người bước qua cầu, dừng ở chợ. Đèn khu dân cư thay đổi lệch nhau. Tàu, hơi nước và sóng tạo chuyển động ở phía xa và sát bờ. Giữ ổn định khung máy, chữ và nút Nhận kèo. Khi xem toàn cảnh cần đọc được đường bờ, khi soi gần cần phân biệt người và kết cấu cầu. Xem [D16 và P08](DECISION_LOG.md).

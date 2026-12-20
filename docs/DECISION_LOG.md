@@ -34,3 +34,5 @@ Mẫu bổ sung gồm mã, ngày, người chốt, phạm vi, quyết định, �
 | P07 | Chờ duyệt | Đảo 07 thay P06 trong lượt so. Đề xuất nhìn chéo từ cao, ba khu ven kênh, bảy cầu, bến chợ và lò hơi mọc sườn xương quanh Mắt Xanh. Bố cục này chưa là bản đồ chơi hay quyết định chính thức về thế giới. |
 | D16 | Duy muốn thử | Khi vào giao diện, cả đảo hoạt động. Mắt Xanh chớp, bộ truyền quay, người đi lại, các khu có đèn bật tắt. Giữ góc toàn cảnh với nút Nhận kèo dễ thấy. |
 | P08 | Chờ duyệt | Dùng góc cao P07, các lớp riêng theo thời gian, thêm tàu điện, tàu kéo và hơi nước. Chuyển động tiếp tục khi soi gần. Chưa duyệt bố cục, số người, hành trình hoặc nhịp hiệu ứng để đưa vào game. |
+| D17 | Duy chốt hướng | Đảo 08 và model Duy/Quái 04 làm chuẩn mỹ thuật toàn game. Đề nghị xem nâng cấp đồng bộ một lượt, gồm map, NPC, quái, boss, skin, UI, chuyển động, ánh sáng và môi trường. Bảo vệ main/save, duyệt bản thử trước phát hành. |
+| P09 | Chờ duyệt mẫu | Bốn cảnh với chất liệu dựng từ 07, chuyển động Duy 04, cư dân và dị thể thử, bốn cặp skin xử lý màu. Mẫu chơi nhỏ độc lập. Chưa coi mẫu là thay toàn bộ tài sản game. |

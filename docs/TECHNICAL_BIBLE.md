@@ -1,5 +1,11 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
+## Visual 09 · phạm vi kỹ thuật đã kiểm
+
+- Bốn khung phối cảnh dựng bằng mã từ 07, sân thử riêng gồm chuyển động phím, đòn trúng, chuyển dạng, cư dân, dị thể thử và so màu skin. Đảo giữ 08. Clip 36 giây 1440 × 810, 864 khung ở 24 fps. Không âm thanh.
+- Mã riêng `visual09-bridge.js` thử hợp đồng Q73Rig.render và Q67Art.paint, có fallback skin và loại quái chưa hỗ trợ, có phương án gỡ. `verify-bridge.cjs` kiểm bằng Node Canvas và API giả. Không tự nạp vào game. `film.cjs` kiểm dựng hình, đòn và chuyển động đơn giản của sân mẫu, không thay bài kiểm game thật.
+- Bản main b5a7100 không đổi. Bản sao game29 chưa đầy đủ script/assets, không phải clone Git. Chưa xác nhận trình duyệt/điện thoại, save, va chạm hoặc hiệu năng game thật. Cần bản clone thật và chạy bộ kiểm tương ứng ở phần dưới trước tích hợp.
+
 ## Màn đảo 08 · Mẫu chuyển động riêng
 
 - `prep.cjs` và `split.cjs` đọc mã dựng 07, giữ tọa độ và tách nền, mắt, bánh răng, tàu và bản đồ che khuất. Dùng lớp Canvas trong suốt để xóa phần thiết bị ở sau dây và mái nhà. Hai mức xem dùng cùng đồng hồ. Mục tiêu 30 hình/giây. Khi đổi thẻ hoặc mở bảng khác, dừng đồng hồ để tránh chạy bù. Với thiết lập giảm chuyển động, bắt đầu ở khung đứng.
