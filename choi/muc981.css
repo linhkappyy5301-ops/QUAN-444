@@ -1,23 +1,20 @@
-/* Máu Khô for the hand-cut signage. Bụi Sắt retains both cases and separate
-   Vietnamese tones for dialogue, labels and small control copy. */
-@font-face{font-family:MauKho;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:BuiSat;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 550;font-display:swap}
-@font-face{font-family:BuiSat;src:url(assets/fonts/BuiSatDam981.woff2) format('woff2');font-weight:551 900;font-display:swap}
-/* Legacy canvas signs and HUDs look up these names directly. They share
-   the same three WOFF2 resources as the DOM. */
-@font-face{font-family:QUI;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 550;font-display:swap}
-@font-face{font-family:QUI;src:url(assets/fonts/BuiSatDam981.woff2) format('woff2');font-weight:551 900;font-display:swap}
-@font-face{font-family:QPunk;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:QBody;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:QGothic;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:QGaiSat;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Hem444Panel;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Hem444;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:"Q444 Ben Tau Punk";src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:"Q444 Ben Tau";src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:800;font-display:swap}
+/* Băng Đỏ 444 v0.4. The HUD still requests several old family names
+   directly via Canvas. Every alias points at the same local file. */
+@font-face{font-family:BangDo444;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:BuiSat;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:MauKho;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QUI;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QPunk;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QBody;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QGothic;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QGaiSat;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444Panel;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau Punk";src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau";src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html:root,html body{
- --paint981:MauKho,BuiSat,sans-serif;
- --copy981:BuiSat,'Arial Narrow',sans-serif;
+ --paint981:BangDo444,sans-serif;
+ --copy981:var(--paint981);
  --ben95:var(--paint981)!important;--bang91:var(--paint981)!important;
  --chu91:var(--copy981)!important;--viet91:var(--copy981)!important;
  --tem91:var(--copy981)!important;--u4ui:var(--copy981)!important;
@@ -25,6 +22,30 @@ html:root,html body{
  --press444:var(--paint981)!important;--face:var(--copy981)!important;
  --mono:var(--copy981)!important;
  font-family:var(--copy981)
+}
+/* A low-specificity layer with !important beats legacy unlayered font
+   shorthands. Keep each scene's colour, text scale and accessibility options.
+   An explicit reset prevents children of a coloured heading inheriting ink. */
+@layer q444Lettering{
+ :where(body,body *),body ::before,body ::after,body ::placeholder{
+  font-family:BangDo444,sans-serif!important;
+  font-synthesis:none!important;
+  font-variant-ligatures:contextual!important;
+  font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+  -webkit-text-stroke-width:0!important
+ }
+ /* Only large display lettering on known light surfaces uses COLR layers.
+    The CSS colour stays legible if the browser only draws monochrome. */
+ @media(forced-colors:none){
+  body:not(.ui57-contrast) :is([data-ink29="red"],#tk77gateTitle){
+   color:#9c311e!important;font-feature-settings:"calt" 1,"ss01" 1!important;
+   text-shadow:none!important
+  }
+  body:not(.ui57-contrast) [data-ink29="green"]{
+   color:#124435!important;font-feature-settings:"calt" 1,"ss02" 1!important;
+   text-shadow:none!important
+  }
+ }
 }
 html body :is(input,textarea,select){font-family:var(--copy981)!important}
 html body :is(input,textarea){letter-spacing:.01em}
@@ -57,5 +78,88 @@ html body #tk77gate .tk77who .tk77acc span{min-width:0}
 @media(min-width:601px){
  html body:not(.ui57-contrast) #app #overlay #titleScreen .ldTitleFooter{
   padding-inline:max(4vw,calc(clamp(63px,min(11.6vw,18dvh),169px) + 10px - var(--g)))!important
+ }
+}
+
+/* The existing registry keeps the original harbour, frame, logo and IDs.
+   Give the red title a light register page, including the guest save row. */
+@layer q444Lettering{
+ @media(forced-colors:none){
+  body:not(.ui57-contrast) #tk77gate.tk77gateBox[open]{
+   --cap29:var(--turn98,90px);
+   --end29:calc(var(--in98,18px) + var(--cap29) + 3px);
+   --paper29:#f1e3be;
+   --ink29:#17130f;
+   --red29:#9c311e;
+   color:var(--ink29)!important;
+   background:linear-gradient(#0f201e var(--end29),var(--paper29) var(--end29))!important;
+   scrollbar-color:#866440 var(--paper29)!important;
+   overflow:auto!important;box-sizing:border-box!important
+  }
+  body:not(.ui57-contrast) #tk77gate.tk77gateBox:has(.tk77who)[open]{--cap29:min(10dvh,88px)}
+  body:not(.ui57-contrast) #tk77gate :is(header,.tk77lead,.tk77or,.tk77fine,.tk77note,.tk77fine b,.tk77acc,.tk77acc *){
+   color:var(--ink29)!important;text-shadow:none!important
+  }
+  body:not(.ui57-contrast) #tk77gate header{
+   white-space:normal!important;line-height:1.42!important;letter-spacing:.02em!important;
+   border-left-color:var(--red29)!important;max-width:none!important;
+   padding-block:4px!important;border-bottom:1px solid #957f5d!important
+  }
+  body:not(.ui57-contrast) #tk77gate #tk77gateTitle{
+   font-size:clamp(26px,min(11vw,5.5dvh),54px)!important;
+   line-height:1.45!important;text-transform:uppercase!important;
+   letter-spacing:-.017em!important;text-align:center!important;
+   margin:4px 0 2px!important
+  }
+  body:not(.ui57-contrast) #tk77gate .tk77lead{text-align:center!important;line-height:1.45!important}
+  body:not(.ui57-contrast) #tk77gate :is(label>span,.tk77err){
+   color:var(--red29)!important;text-shadow:none!important;line-height:1.48!important
+  }
+  body:not(.ui57-contrast) #tk77gate :is(input,button){
+   color:var(--ink29)!important;background:#faefd2!important;
+   border:1px solid #4c402b!important;text-shadow:none!important;box-shadow:none!important;
+   line-height:1.42!important
+  }
+  body:not(.ui57-contrast) #tk77gate input{
+   font-size:16px!important;caret-color:var(--red29);letter-spacing:.01em
+  }
+  body:not(.ui57-contrast) #tk77gate input::placeholder{color:#594830!important;opacity:1}
+  body:not(.ui57-contrast) #tk77gate .tk77who .tk77acc{border-left:4px solid var(--red29)!important}
+  body:not(.ui57-contrast) #tk77gate .tk77who .tk77acc :is(b,small){line-height:1.51!important;letter-spacing:0}
+  body:not(.ui57-contrast) #tk77gate .tk77who .tk77acc small{font-size:14px!important}
+  body:not(.ui57-contrast) #tk77gate :is(input:focus,button:focus-visible){
+   outline:2px solid var(--red29)!important;outline-offset:2px!important
+  }
+  body:not(.ui57-contrast) #tk77gate button:hover{filter:none!important;border-color:var(--red29)!important}
+  body:not(.ui57-contrast) #tk77gate .tk77form .tk77row button{
+   font-size:clamp(16px,min(5.7vw,3.5dvh),25px)!important;
+   padding:6px 4px!important;gap:.22em!important;letter-spacing:0!important;
+   min-height:44px!important;text-transform:uppercase!important;
+   box-shadow:2px 3px var(--ink29),inset 0 0 0 2px #faefd2,inset 0 0 0 3px currentColor!important
+  }
+  body:not(.ui57-contrast) #tk77gate .tk77form .tk77row button svg{
+   width:.85em!important;height:.85em!important;color:var(--ink29)!important
+  }
+  body:not(.ui57-contrast) #tk77gate .tk77form .tk77row .tk77go{background:#dee1b7!important}
+  body:not(.ui57-contrast) #tk77gate .tk77fine{
+   background:none!important;border-top-color:#94754a!important;margin-inline:0;
+   line-height:1.48!important
+  }
+  body:not(.ui57-contrast) #tk77gate .tk77or:before,
+  body:not(.ui57-contrast) #tk77gate .tk77or:after{background:#826e53!important}
+ }
+ @media(forced-colors:none) and (min-width:390px) and (min-height:690px){
+  body:not(.ui57-contrast) #tk77gate .tk77form .tk77row button{
+   font-size:clamp(24px,min(5.7vw,3.5dvh),25px)!important
+  }
+  body:not(.ui57-contrast) #tk77gate .tk77form .tk77row button.tk77go{
+   color:#124435!important;font-feature-settings:"calt" 1,"ss02" 1!important
+  }
+ }
+ @media(forced-colors:none) and (max-height:510px) and (min-width:550px){
+  /* In short landscape the logo is absolutely positioned beside the title. */
+  body:not(.ui57-contrast) #tk77gate.tk77gateBox[open]{background:var(--paper29)!important}
+  body:not(.ui57-contrast) #tk77gate :is(header,#tk77gateTitle){max-width:71%!important;margin-left:0!important}
+  body:not(.ui57-contrast) #tk77gate #tk77gateTitle{font-size:25px!important;text-align:left!important}
  }
 }

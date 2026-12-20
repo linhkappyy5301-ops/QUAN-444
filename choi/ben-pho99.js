@@ -1160,7 +1160,7 @@ function marker(s){
   oval(p.x,p.y,31*p.k,8*p.k,'#121d23aa');
   oval(p.x,p.y,31*p.k,8*p.k,color,1.25);
   if(s.name){
-   c.save();c.font='bold '+Math.round(14*k)+'px Arial,"DejaVu Sans",sans-serif';c.textAlign='center';
+   c.save();c.font='400 '+Math.round(14*k)+'px BangDo444,sans-serif';c.textAlign='center';
    const w=Math.min(166*k,c.measureText(s.name).width+18*k),lx=clamp(x,w/2+5,W-w/2-5);
    c.fillStyle='#071827ed';c.fillRect(lx-w/2,y+21*k,w,23*k);
    c.fillStyle=color;c.fillText(s.name,lx,y+37*k,w-12*k);c.restore();

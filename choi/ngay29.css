@@ -1,0 +1,17 @@
+#n29-scene,#n29-scene *{box-sizing:border-box;font:400 1em/1.48 BangDo444,sans-serif;font-synthesis:none;letter-spacing:.012em;text-shadow:none;text-transform:none;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#n29-scene{width:min(94vw,36rem);max-width:96vw;max-height:92vh;max-height:92dvh;margin:auto;inset:0;position:fixed;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;color:#1d1b16;background:#f3e4bc;box-shadow:0 0 0 1px #d0af79,0 .8rem 3rem #0009;padding:0;border:4px solid #201e17;font-size:clamp(16px,2.5vmin,20px);z-index:2147483646}
+#n29-scene:not([open]){display:none}
+#n29-scene::backdrop{background:#080e0fd9}
+#n29-scene article{padding:clamp(14px,4vw,29px);background:repeating-linear-gradient(1deg,#51422c06 0 1px,transparent 1px 4px)}
+#n29-scene header{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding-bottom:.38em;border-bottom:2px solid #352b20;font-size:.88em;color:#292319}
+#n29-scene h2{color:#892b1c;margin:.35em 0 .2em;font-size:clamp(27px,6.8vmin,42px);line-height:1.34}
+#n29-scene section{margin:.8em 0;min-height:8.9em;display:grid;align-content:center;border-top:1px dashed #91714c;border-bottom:1px dashed #91714c;padding:.75em 0}
+#n29-scene b{color:#134639;display:block;letter-spacing:.035em;font-size:.94em}
+#n29-scene p{margin:.33em 0;font-size:1.16em;line-height:1.53;color:#171711}
+#n29-scene nav{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;padding:0}
+#n29-scene button{border:2px solid #1d211a;color:#171b16;background:transparent;min-height:46px;width:auto;height:auto;min-width:0;display:block;flex:auto;padding:.4em .65em;cursor:pointer;text-align:center;touch-action:manipulation;border-radius:0;box-shadow:none}
+#n29-scene button[data-primary]{background:#183a2d;color:#fff0d2}
+#n29-scene button[data-danger]{background:#782a1d;color:#fff0d2}
+#n29-scene button:focus-visible,#n29-scene button:hover{outline:2px solid #161616;outline-offset:2px}
+#n29-scene :disabled{opacity:.6;pointer-events:none}
+@media(max-height:500px){#n29-scene article{padding:10px 16px}#n29-scene h2{margin:3px 0;font-size:25px}#n29-scene section{min-height:0;margin:5px 0;padding:6px 0}#n29-scene p{font-size:1em;margin:0}}

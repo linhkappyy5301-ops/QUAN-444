@@ -164,7 +164,7 @@ function nameboard(c,x,y,w,h,title,day,color){
  c.fillStyle='#090f1cc4';c.fillRect(x-1,y+1,w+2,h+2);
  c.fillStyle=color;c.fillRect(x,y,w,h);
  c.strokeStyle=day?'#fff4bc':'#f6c188';c.lineWidth=.9;c.strokeRect(x+2,y+2,w-4,h-4);
- c.textAlign='center';c.textBaseline='middle';c.font='bold '+(h*.57)+'px "DejaVu Sans", Arial, sans-serif';
+ c.textAlign='center';c.textBaseline='middle';c.font='400 '+(h*.57)+'px BangDo444,sans-serif';
  c.fillStyle=day?'#fff2bd':'#ffda92';c.fillText(title,x+w/2,y+h*.55,w-10);
  c.fillStyle='#2f1c2060';
  for(let j=0;j<92;j++)c.fillRect(x+(j*37.17)%w,y+(j*17.43)%h,1+(j%3),.7);

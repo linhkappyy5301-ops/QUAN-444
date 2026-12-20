@@ -225,9 +225,9 @@
   }
   if(s.clues<4){
    const goal=s.clues<2?2:4,left=14-s.slot;
-   const chapters=G.Q72Days.chapters,title=chapters[(s.week-1)%chapters.length].title;
+   const title=G.Q72Days.chapters[G.Q29.index(s.week)].title;
    add(goal-s.clues===left?109:69,'case',title,s.clues+'/4 manh mối',
-    'Thêm '+(goal-s.clues)+' manh mối để đổi kết truyện Chủ nhật. Thắng kèo hoặc đào trúng đá. Còn '+left+' lượt trong tuần.','mission','Tìm manh mối');
+    'Thêm '+(goal-s.clues)+' manh mối để nghe thêm chứng cứ tối Chủ nhật. Thắng kèo hoặc đào trúng đá. Còn '+left+' lượt trong tuần.','mission','Tìm manh mối');
   }
   if(stage>=0&&stage<6)add(stage===5?93:stage?68:50,'ferry','Chuyến đò 0 giờ',stage+'/7 chặng',
    next[stage]+(stage===5?' Hạ Cá Nuốt Chuông để lấy tấm vé rồi bám theo dấu vảy tới gốc đa.':' Đi phố không tốn lượt.'),

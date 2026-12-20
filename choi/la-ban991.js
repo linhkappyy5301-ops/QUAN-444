@@ -59,14 +59,14 @@
   current=root;
   const state=life.read(),jobs=list(),task=jobs.find(o=>o.id===(select||pinned))||jobs[0],hard=G.QHard991.enabled;
   const btn=(id,text,cls='')=>'<button type="button" data-focus="'+id+'" class="'+cls+'">'+safe(text)+'</button>';
-  const chapter=G.Q72Days.chapters[(state.week-1)%G.Q72Days.chapters.length],cl=Math.min(4,state.clues);
+  const chapter=G.Q72Days.chapters[G.Q29.index(state.week)],cl=Math.min(4,state.clues);
   const banner='<header><div><small>'+(state.slot%2?'Buổi tối · Còn 1 lượt':'Buổi sáng · Còn 2 lượt')+'</small><h2 id="missionTitle991">'+(page==='list'?'Chọn mục tiêu':page==='stats'?'Vụ án tuần '+state.week:'Nhiệm vụ hiện tại')+'</h2></div>'+btn('back','×','quit991')+'</header>';
   let html='';
   if(page==='list'){
    html='<section class="tasks991">'+jobs.map((o,i)=>'<button data-focus="pick'+i+'"><b>'+safe(o.title)+'</b><span>'+safe(o.progress)+' ›</span></button>').join('')+'</section>'+btn('return','Trở lại');
   }else if(page==='stats'){
    html='<h3>'+safe(chapter.title)+'</h3><p><b>'+cl+'/4 manh mối</b> · '+safe(chapter.proof[cl>=4?2:cl>=2?1:0])+'</p>'+
-    '<p>Mốc 2 và 4 thay đổi kết cục tối Chủ nhật. Thắng kèo săn, đào đá hoặc giữ hẹn để tìm manh mối.</p>'+
+    '<p>Mốc 2 và 4 mở thêm chi tiết trong bản tin tối Chủ nhật. Thắng kèo săn, đào đá hoặc giữ hẹn để tìm manh mối.</p>'+
     '<h3>'+state.rep+' tiếng tăm</h3><p>Mở bài thu và các tầng Luyện chiêu ở mốc 2, 4, 7, 10. Học chiêu giữ nguyên tiếng tăm. Thu một mình được 1 điểm, mời Dacol được 2. Có bản thu và 2 điểm thì vào Trong hẻm → Diễn live.</p>'+
     '<p>Diễn xong được 2 tiếng tăm và tăng 10% sát thương cho kèo tới. Tiếng tăm giữ qua tuần.</p>'+btn('return','Về nhiệm vụ','go991');
   }else{
@@ -125,7 +125,7 @@
   clearTimeout(timer);
   const begin=()=>{
    if(!isle.open||!root.isConnected||phase==='done')return;
-   if(root.classList.contains('landing93')){timer=setTimeout(begin,170);return}
+   if(root.classList.contains('landing93')||D.querySelector('dialog[open]:not(#life72)')){timer=setTimeout(begin,170);return}
    if(phase==='practice'&&LD.training80==='skipped'){skip();return}
    mode991=phase==='after'||phase==='practice'&&LD.training80==='done'?'after':'intro';
    checkpoint(mode991);

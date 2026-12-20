@@ -323,7 +323,7 @@ function box3(x,y,z,w,d,h,a,b,c){side(x,y,z,d,h,b,'#0a1118');front(x,y+d,z,w,h,a
 function hash(a,b){return ((Math.imul(a+41,1103515245)^Math.imul(b+17,2654435761))>>>0)%997/997}
 function inView(x,y,pad=100){let a=pr(x,y);return a[0]>-pad&&a[0]<VW+pad&&a[1]>-pad&&a[1]<VH+pad}
 function light(x,y,r,col){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
-function label(x,y,z,s,col='#d9c6a2',n=12){if(globalThis.Q97Boss?.actor)return;let a=pr(x,y,z);ctx.font='bold '+n+'px QPunk, sans-serif';ctx.textAlign='center';ctx.strokeStyle='#101018';ctx.lineWidth=3;ctx.strokeText(s,a[0],a[1]);ctx.fillStyle=col;ctx.fillText(s,a[0],a[1])}
+function label(x,y,z,s,col='#d9c6a2',n=12){if(globalThis.Q97Boss?.actor)return;let a=pr(x,y,z);ctx.save();ctx.font='400 '+n+'px BangDo444,sans-serif';ctx.textAlign='center';ctx.shadowColor='#101018';ctx.shadowBlur=3;ctx.fillStyle=col;ctx.fillText(s,a[0],a[1]);ctx.restore()}
 function drawGround(t){
  ctx.fillStyle=stage?'#081715':'#0b101a';ctx.fillRect(0,0,VW,VH);let bg=stage?'sewer':'city';if(loaded(bg)){let im=assets[bg];ctx.globalAlpha=.32;ctx.drawImage(im,0,0,VW,VH);ctx.globalAlpha=1}
  ground(0,0,IW,IH,stage?'#1c3434':'#272b35','#59615a');

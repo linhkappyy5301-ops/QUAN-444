@@ -37,7 +37,7 @@
   g.beginPath();g.arc(x,y,r,start,end);g.strokeStyle=c;g.lineWidth=n;g.stroke();
  }
  function stamp(g,s,x,y,max,size,c){
-  g.font='900 '+size+'px "Arial Black",Arial,sans-serif';
+  g.font='400 '+size+'px BangDo444,sans-serif';
   g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y,max);
  }
  function border(g,x,y,w,h,c,n){g.strokeStyle=c;g.lineWidth=n;g.strokeRect(x,y,w,h)}

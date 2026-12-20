@@ -21,38 +21,19 @@
  const valid=()=>run&&run.contract===ldContract&&ldAccepted&&!G.Q59Tap?.active&&!ldRewarded;
  const live=()=>valid()&&canTalk()&&!U4.expanded&&!document.hidden;
  const trace=record=>record&&book[record[0]]?.[record[1]]?.actions?.[record[2]];
- function chapter(c){
-  const s=story.state;
-  if(c.a5==='fin')return 7;
-  const d=story.due();if(d>0)return d;
-  if(!s.seen.length&&!story.nights())return 0;
-  if(s.endings.length)return 10;
-  return story.flag('dem')?9:8;
- }
- // The coin decision changes what turns up two chapters later, across ranks.
- function witness(id,v){
-  const b=book[id][v];
-  if(id!==5||!story.flag('hoi')&&!story.flag('giau'))return b;
-  const lines=story.flag('hoi')?[
-   'Các cậu hỏi tiền công. Ban ghi tên vào sổ đen.',
-   'Hỏi tiền công, Ban gửi ảnh cả ba đứa. Ai chụp?',
-   'Bây hỏi lương, tui tra sổ. Sổ kẹp càng tui!'
-  ]:[
-   'Sổ đen của Ban ghi cả số xu các cậu giấu.',
-   'Xu giấu bữa đó dính sau ảnh cả ba đứa. Ai chụp?',
-   'Moi đồng xu bây giấu, tui bị sổ đen kẹp càng!'
-  ];
-  return {...b,line:lines[v]};
- }
  function start(c){
   hide();run=null;
   if(!c||c.dem||G.Q59Tap?.active||!ldAccepted)return;
-  const s=story.state,last=s.trail[s.trail.length-1],id=chapter(c);
-  // Each encounter type has a route through the same central clues.
-  // Avoid the previous witness type and the last variant used in this chapter.
-  const recent=s.trail.slice().reverse().find(a=>a[0]===id);
-  const pool=[0,1,2].filter(i=>i!==last?.[1]&&i!==recent?.[1]);
-  const v=id===0&&!last?0:pool[Math.floor(Math.random()*pool.length)],beat=witness(id,v);
+  const id=G.Q29.index(),pool=book[id];
+  const trail=story.state.trail||[],last=trail[trail.length-1];
+  // Complete a rotation through the week's three encounters before repeating.
+  // At the week boundary prefer a different speaker type from the last one.
+  const recent=trail.filter(a=>a[0]===id).slice(-2);
+  const fresh=pool.map((_,i)=>i).filter(i=>!recent.some(a=>a[1]===i));
+  const choices=fresh.filter(i=>i!==last?.[1]);
+  const v=id===0&&!last?0:(choices[Math.floor(Math.random()*choices.length)]??fresh[0]);
+  const {afterIncident,...beat}=pool[v];
+  if(afterIncident&&G.Q29.state()?.incident)beat.line=afterIncident;
   run={contract:c,id,v,beat,prev:trace(last),phase:'waiting',reply:'',reveal:0,picked:null};
  }
  const deploy=ldDeploy;
@@ -90,11 +71,9 @@
   if(!valid()||!safeRoom()||mode!=='encounter5'||run.phase!=='ask'||(i!==0&&i!==1))return false;
   const r=run,a=r.beat.actions[i];
   r.picked=i;r.phase='answer';r.reply=a.reply;
-  if(r.id<8&&(r.id!==7||r.contract.a5!=='fin'))story.resolveField(r.id,i);
-  if(r.id===7&&r.contract.a5!=='fin')r.reply=ending();
   story.remember(r.id,r.v,i);reward(a.effect);
   ring(player.x,player.y,['#7ef2d7','#ffb254','#f6a8db'][r.v],60,.44);
-  if(r.id===8&&r.v===1&&i===1)G.Q59Sound?.play('bell',active,{});
+  if(r.id===1&&r.v===0&&i===1)G.Q59Sound?.play('bell',active,{});
   else sound(520,.09,'sine',.025);
   hud.reply(r.beat,r.reply,()=>{
    if(r!==run||r.phase!=='answer')return;
@@ -102,7 +81,6 @@
   });
   return true;
  }
- function ending(){return story.isGood()?'04:45 · Cả xóm đồng thanh “Có!”':'04:44 · Ba đứa không còn nhận ra nhau.'}
  // The invitation is optional. Leaving the room carries an unanswered
  // thread to the next cleared room. A reply is committed once, never by timer.
  function offer(){
@@ -134,12 +112,7 @@
  };
  const finish0=ldComplete;
  ldComplete=function(){
-  const r=run,n=LD.completed||0;
   const result=finish0.apply(this,arguments);hide();
-  if(r&&r.contract.a5==='fin'&&r.picked!==null&&LD.completed>n&&story.resolveField(7,r.picked)){
-   const h=$('dialog')?.querySelector('h2');
-   if(h)h.textContent=ending();
-  }
   return result;
  };
  const ui0=ui;

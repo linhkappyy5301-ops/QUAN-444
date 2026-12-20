@@ -3,20 +3,26 @@
  'use strict';
  const G=globalThis;
  const cases=[
-  ['ban71/z2b','Cô Tư','Duy, giấy khai tử này ghi cô chết tháng trước. Sáng nay ông ký giấy còn ghé ăn cơm. Ăn xong, ổng ký nợ.',
-   'Lê Duy','Ban giải tỏa ghi cả hẻm chết hết, trừ con. Chủ nhật họ ủi nhà, chỉ đền bù cho con. Cô giữ sổ nợ nghen!',
-   'Duy, tìm người làm chứng. Gom đủ 4 manh mối, tối Chủ nhật tôi cho cả hẻm lên đài để chặn xe ủi.'],
-  ['ghost/thuthiem','Dacol','Đò chở đi mười bốn người. Lúc về còn mười bốn đôi dép. Mày nghe tiếng gì dưới ghế không?',
-   'Lê Duy','Tiếng gõ. Tao tắt nhạc rồi mà dưới đó vẫn gõ theo. Dacol, có người bị nhốt dưới sàn đò!',
-   'Tìm đủ 4 manh mối trước giờ phát Chủ nhật. Tôi nối đài vô loa đò, hai ông tìm cách cứu cả mười bốn người.'],
-  ['ban71/z0a','Phương Linh','Anh được giải Giọng ca nhân dân rồi đó. Anh hát thêm lần nữa coi chung cư còn ai nói được không.',
-   'Lê Duy','Anh vừa hát chữ “nhà”, căn 401 mất tiếng. Giờ giọng cô ở căn đó nằm trong bài của anh.',
-   'Gom đủ 4 manh mối trước giờ phát Chủ nhật. Mình phải tìm cách trả giọng cho cả chung cư.']
+  ['ban71/z2b','Khứa Dũng','Tao vừa kê máy trên cái yên xe trước tiệm rửa hình. Con mắt xanh chớp một cái, giờ tụi mình đứng trên đò.',
+   'Lê Duy','Tao thử nhảy ba lần rồi. Cứ cái chữ NHẢY sáng lên là chân tao bật khỏi sàn. Dũng, tụi mình vô game rồi.',
+   'Ba đứa coi kỹ vé Vãng lai đi. Hạn hai mươi tám ngày. Kiếm giùm tui 4 manh mối, tới Chủ nhật tui dò thử Mắt Xanh đang phát từ đâu.'],
+  ['ghost/thuthiem','Phương Linh','Anh đếm giùm em. Mười bốn đôi dép treo trên rào. Khách đi đò bỏ dép lại hết rồi đi đâu?',
+   'Lê Duy','Linh, nghe nhạc đám cưới dưới lòng kênh hông? Cứ tới khúc người ta lấy hơi, anh nghe có tiếng đập cửa xe.',
+   'Có sáu chiếc xe bồn. Chỉ một xe chở người. Gom 4 manh mối, tui dò chiếc nào với đường tắt tới phòng máy.'],
+  ['ban71/z0a','Phương Linh','Anh nghe đứa nhỏ dưới cầu thang gọi má hông? Sao giọng nó giống anh quá vậy?',
+   'Lê Duy','Từ lầu trệt lên đây, phòng nào cũng nghe tiếng anh. Em tắt giùm anh cái loa. Để anh nghe thử ngoài hành lang.',
+   'Tui còn cuộn băng trực đêm. Mặt B bị dán kín rồi. Kiếm 4 manh mối, mình tách tiếng gốc rồi giữ thêm một bản.'],
+  ['ban71/z2b','Khứa Dũng','Thử chuyền cái máy cho người trong Quận coi. Họ tự quay được thì tụi mình rút dây ra, hình bên này vẫn còn.',
+   'Lê Duy','Rồi lỡ người ta cầm được một bữa, bữa sau người ta muốn nghỉ thì sao?',
+   'Thì chuyền cho người kế. Mấy ông đi hỏi coi ai chịu thử. Đủ 4 manh mối, tui mở được đoạn quay đầu tiên cho coi.']
  ];
+ const afterYard=['ban71/z0a','Phương Linh','Dũng còn giữ đoạn sau khi con cuối cùng ngã xuống. Anh có muốn nghe không?',
+   'Lê Duy','Anh sợ tới khúc đó lắm. Em cứ để máy chạy đi. Anh ngồi đây.',cases[2][5]];
  const paths=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','ghost/npc0.webp','ghost/idle.webp'];
  function play(dlg,week,done,auto=false){
   if(!dlg?.open||!G.Q72Days?.chapters?.length){done();return}
-  const idx=(week-1)%cases.length,script=cases[idx],partner=[3,4,2][idx];
+  const idx=G.Q29.index(week),partner=[1,2,2,1][idx];
+  const script=idx===2&&G.Q29.state()?.incident?afterYard:cases[idx];
   const root=document.createElement('section');
   root.className='scene794';root.dataset.screen='cinema';
   root.innerHTML='<div class="set794" aria-hidden="true"></div>'+
