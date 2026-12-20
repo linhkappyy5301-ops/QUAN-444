@@ -50,22 +50,22 @@ check(function eligibility995(){
  delete Q4.spec.practice;assert.equal(trial().knives,0);end(0);
  start();assert(!Q82.lampRun993&&!Q82.curseRun994);
  throwKnife(false);assert.equal(trial().knives,0);
- for(let j=0;j<2;j++)throwKnife(); // 9.9.9: Dao khuất cần 3
- assert.equal(trial().knives,2);assert(!trial().met);
+ for(let j=0;j<1;j++)throwKnife(); // 9.9.9b: Dao khuất cần 2
+ assert.equal(trial().knives,1);assert(!trial().met);
  throwKnife();assert(trial().met);
  ldComplete(false);assert.equal(item().have,0);assert(!trial());
  start();assert.equal(trial().knives,0);
  for(let j=0;j<4;j++)throwKnife();end(1);
- start();for(let j=0;j<2;j++)Q82.strike993(true); // 9.9.9: Lách sóng cần 3
+ start();for(let j=0;j<1;j++)Q82.strike993(true); // 9.9.9b: Lách sóng cần 2
  assert(!trial().met);Q82.strike993(true);assert(trial().met);end(2);
  start();for(let j=0;j<25;j++){elapsed+=.25;hitBoss(10,true)}
  assert.equal(trial().hits,0);
  charge=100;combatHits=10;overload();assert(trial().inForm);
  for(let j=0;j<25;j++){elapsed+=.25;hitBoss(10,false)}
  assert.equal(trial().hits,0,'Allied damage must not register as bird hits');
- for(let j=0;j<17;j++){elapsed+=.25;hitBoss(10,true);hitBoss(10,true)} // 9.9.9: Phá âm cần 18
- assert.equal(trial().hits,17,'At most one beat per volley');
- Q82.strike993(true);Q82.strike993(true);assert(!trial().met);
+ for(let j=0;j<13;j++){elapsed+=.25;hitBoss(10,true);hitBoss(10,true)} // 9.9.9b: Phá âm cần 14 đòn + 1 phản đòn
+ assert.equal(trial().hits,13,'At most one beat per volley');
+ Q82.strike993(true);assert(!trial().met);
  elapsed+=.25;hitBoss(10,true);assert(trial().met);end(3);
  assert.equal(Q82.outfit(spring).have,2); // 9.9.9: skin Huyền thoại cần 2 kèo S
  console.log('PASS flight rank, captain, ×80, swaps, cloak, form, no assists, loss and duplicate settlement');
@@ -79,8 +79,8 @@ check(function hunt995(){
  globalThis.Q69Film=null;mute=true;
  // A different encounter seed in each slot. On the fourth hunt, take one
  // hit and meet every offensive condition. Only a clean fifth win counts.
- for(let attempt=0;attempt<5;attempt++){
-  testSeed992=[812,911,1012,444,812][attempt];
+ for(let attempt=0;attempt<4;attempt++){ // 9.9.9b: không còn phi vụ phải sạch đòn
+  testSeed992=[812,911,1012,444][attempt];
   assert(QRun99.start());assert.equal(mode,'play');assert.equal(ldContract.rank,'S');
   assert.equal(QHard991.multiplier,80);assert.equal(Q72Life.read().slot,attempt+1);
   assert.equal(active,3);
@@ -102,18 +102,15 @@ check(function hunt995(){
    assert(boss.dead&&party[3].hp>0);
    if(!room)assert(QRun99.continueClue());
   }
-  const a=Q82.flightRun995,earned=[1,2,3,3,4][attempt];
+  const a=Q82.flightRun995,earned=[1,2,3,4][attempt];
   assert(ldReady()&&a.evolved);
-  if(attempt>=3){
-   assert(a.knives>=4&&a.counters>=3&&a.hits>=30);
-   assert.equal(a.hit,attempt===3);
-  }
-  assert.equal(a.met,attempt!==3);
+  if(attempt===3)assert(a.knives>=2&&a.counters>=2&&a.hits>=18);
+  assert(a.met);
   ldComplete(true);ldComplete(true);
   assert.equal(Q82.outfit(id).have,earned);
   const saved=JSON.parse(Q98Save.local.getItem('qt444-living-v1'));
   assert.equal(saved.missions82.tailor85[id],earned);
-  assert.equal(Q82.skin(id),attempt===4);
+  assert.equal(Q82.skin(id),attempt===3);
   console.log('PASS S ×80 hunt '+(attempt+1)+', bird hits '+a.hits+', knives '+a.knives+
    ', counters '+a.counters+', no-hit '+!a.hit+', sorties '+earned+'/4');
   menu();

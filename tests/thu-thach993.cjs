@@ -72,31 +72,30 @@ function run(){
  // A spread or support volley must not manufacture extra combo beats.
  start();evolve();hit(4,false);assert.equal(trial().best,0);
  hit(1);hitBoss(10,true);assert.equal(trial().chain,1);
- hit(8);elapsed+=2.81;assert.equal(trial().chain,0);
+ hit(6);elapsed+=2.81;assert.equal(trial().chain,0);
  hit(1);wound();assert.equal(trial().chain,0);hit(4);
- assert.equal(trial().best,9);assert(!trial().met);finish(0); // 9.9.9: Tia lửa cần 10
+ assert.equal(trial().best,7);assert(!trial().met);finish(0); // 9.9.9b: Tia lửa cần 8
  start();evolve();hit(20);counter();counter();assert(trial().met);finish(1);
- // Expired counters, damage by an ally, and losses cannot advance lamp 2.
+ // Expired counters and damage by an ally cannot advance lamp 2 (1 phản đòn).
  start();evolve();dodge();update(.016);elapsed+=2.1;hit(1);assert.equal(trial().counters,0);
- dodge();hit(1,false);assert.equal(trial().counters,0);
- hit(1);hit(1);assert.equal(trial().counters,1);finish(1);
- start();evolve();counter();counter();assert(trial().met);finish(1,false);
+ dodge();hit(1,false);assert.equal(trial().counters,0);assert(!trial().met);finish(1);
+ start();evolve();counter();assert(trial().met);finish(1,false);
  start();assert.equal(trial().counters,0);evolve();
  dodge();elapsed+=.3;hitBoss(1e9,true);
  assert(QRun99.continueClue());assert.equal(trial().counters,1);
- counter();assert(trial().met);finish(2);
- // Only valid energy spends count. Failed repeats are ignored.
+ assert(trial().met);finish(2);
+ // Only valid energy spends count. Failed repeats are ignored. (U/I 2 lần)
  start();evolve();const use=Q444Next.useSkill;
- assert(use(1));assert(!use(1));assert.equal(trial().casts,1);
- assert(use(0));assert.equal(trial().casts,2);assert(!trial().met);
- Q444Next.state.cool[1]=0;party[0].energy=100;
- assert(use(1));assert.equal(trial().casts,3);assert(trial().met);finish(3);
- start();evolve();hit(15);assert(!trial().met);hit(1);assert(trial().met);finish(4); // 9.9.9: Rực cháy cần 16
- start();evolve();wound();assert(!trial().met);finish(4);
- start();evolve();assert(trial().met);finish(5);
- start();evolve();hit(10);counter();assert(!trial().met);counter();assert(trial().met); // 9.9.9: Bình minh cần 12 đòn, 1 phản đòn
- wound();assert(!trial().met);finish(5);
- start();evolve();hit(15);counter();counter();assert(trial().met);finish(6);
+ assert(use(1));assert(!use(1));assert.equal(trial().casts,1);assert(!trial().met);
+ assert(use(0));assert.equal(trial().casts,2);assert(trial().met);finish(3);
+ start();evolve();hit(13);assert(!trial().met);hit(1);assert(trial().met);finish(4); // Rực cháy cần 14
+ // Bất khuất: phản đòn 2 lần và dùng U/I 2 lần. Trúng đòn không còn làm hỏng đèn.
+ start();evolve();counter();counter();assert(!trial().met);
+ Q444Next.state.cool[0]=Q444Next.state.cool[1]=0;party[0].energy=100;
+ assert(use(1));assert(!trial().met);assert(use(0));wound();assert(trial().met);finish(5);
+ // Bình minh: nối 12 đòn và phản đòn 2 lần.
+ start();evolve();hit(10);counter();assert(!trial().met);counter();assert(trial().met);
+ wound();assert(trial().met);finish(6);
  assert(Q82.skin(id));assert(outfit().owned);assert(!objective());
  assert.equal(outfit().goal,'Ánh đèn hy vọng · Hóa thân sáu tay');
  start();assert.equal(trial(),null);finish(6);
@@ -142,7 +141,7 @@ function play(){
  if(trial.met)break;
  ldComplete(false);keys.j=false;joy.x=joy.y=0;
  }
- assert(ldReady()&&trial.met&&trial.evolved&&!trial.hit&&trial.counters>=1&&trial.best>=12);
+ assert(ldReady()&&trial.met&&trial.evolved&&trial.counters>=2&&trial.best>=12);
  ldComplete(true);assert(Q82.skin(id));
  console.log('PASS S ×80 B3, six lamps, no-hit, chain '+trial.best+', counters '+trial.counters);
 }

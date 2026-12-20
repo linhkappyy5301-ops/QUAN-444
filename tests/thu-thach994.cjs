@@ -49,7 +49,7 @@ check(function boundaries994(){
  assert(!trial().inForm&&trial().hits===0&&trial().casts===0);
  evolve();strikes(8,false);assert.equal(trial().hits,0);
  strikes(1);hitBoss(10,true);assert.equal(trial().hits,1,'One beat per area attack');
- elapsed+=3;strikes(10);assert(!trial().met);strikes(1);assert(trial().met); // 9.9.9: Đói khát cần 12
+ elapsed+=3;strikes(8);assert(!trial().met);strikes(1);assert(trial().met); // 9.9.9b: Đói khát cần 10
  ldComplete(false);assert.equal(outfit().have,0);
  start();assert.equal(trial().hits,0);evolve();strikes(16);win(1);
  start();evolve();assert(Q444Next.useSkill(1));assert(!Q444Next.useSkill(1));

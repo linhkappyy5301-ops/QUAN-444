@@ -188,10 +188,10 @@
     if(id===jet){
      advice+=have===0||have===3?' Dùng U rồi đánh thường khi còn ẩn.':' Né chuẩn rồi đánh trúng trong 2 giây.';
     }else if(id===doom){
-     advice+=have===3?' HP tính lúc ra cổng.':
+     advice+=have===3?' Dùng U/I, phản đòn rồi thắng.':
       have===2?' Né chuẩn rồi đánh trúng trong 2 giây.':' Các lần hóa quái trong kèo được cộng dồn. Thắng để ghi mốc.';
     }else advice+=(have===1||have===5?' Lách nhịp rồi đánh trúng trong 2 giây.':
-     have===0||have===3?' Đừng trúng đòn hoặc ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
+     have===0||have===3?' Đừng ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
     if(!armour)action='armour993';
     cta=armour?'Chọn kèo S':'Bật Huyền Thoại · Kèo S';
     if(swap){action='skills';cta='Chỉnh chiêu';advice='Gỡ mẫu ở ô U để dùng Ẩn mình. '+advice}

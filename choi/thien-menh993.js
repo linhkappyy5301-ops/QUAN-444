@@ -255,7 +255,7 @@
   if(flight){
    const label='Én '+(flight.index+1)+'/4 · '+flight.label;
    badge.hidden=false;
-   badge.className=flight.met?'met':flight.index===3&&flight.hit?'lost':'jet995';
+   badge.className=flight.met?'met':'jet995';
    if(badge.textContent!==label)badge.textContent=label;
    return;
   }
@@ -265,9 +265,9 @@
    return;
   }
   const {index,chain,best,counters,casts,hit,evolved,met}=a;
-  const n=[12,0,0,20,0,15][index],combo=(best>=n?n:chain)+'/'+n;
-  const info=['Nối '+combo,'Phản đòn '+min(2,counters)+'/2','U hoặc I · '+min(3,casts)+'/3','Nối '+combo,'Giữ sạch đòn','Nối '+combo+' · Phản '+min(2,counters)+'/2'][index];
-  const lost=index>=4&&hit;
+  const n=[8,0,0,14,0,12][index],combo=(best>=n?n:chain)+'/'+n;
+  const info=['Nối '+combo,'Phản đòn '+min(1,counters)+'/1','U hoặc I · '+min(2,casts)+'/2','Nối '+combo,'Phản '+min(2,counters)+'/2 · U/I '+min(2,casts)+'/2','Nối '+combo+' · Phản '+min(2,counters)+'/2'][index];
+  const lost=false; // 9.9.9b: không còn đèn yêu cầu không trúng đòn
   const label='Đèn '+(index+1)+'/6 · '+(lost?'Đã trúng đòn':met?'Thắng để thắp đèn':info+(evolved?'':' · Cần Q'))+(curse?'\n'+curse:'');
   badge.hidden=false;
   if(badge.textContent!==label){
