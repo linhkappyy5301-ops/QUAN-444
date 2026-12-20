@@ -2,7 +2,7 @@
 
 ## Mẫu 04 · Dáng và chuyển động của quái mặc giáp
 
-**Giữ nguyên Duy mặc định.** Bắt đầu bằng [phiếu tạo hình](CHARACTER_BIBLE.md) và [D06–D11](DECISION_LOG.md). Duy đã cung cấp ảnh chibi và tệp thử 02. Nếu các nguồn khác nhau, lấy đầu từ mẫu 02, trang phục từ dáng đứng chibi và cập nhật vai, chiều cao theo D10. Tách riêng mốc quyết định, ảnh cần duyệt và ảnh đang chạy trên [danh mục](ASSET_REGISTRY.md).
+**Duy đã duyệt thiết kế quái 04. Giữ nguyên Duy mặc định.** Bắt đầu bằng [phiếu tạo hình](CHARACTER_BIBLE.md) và [D06–D12](DECISION_LOG.md). Duy đã cung cấp ảnh chibi và tệp thử 02. Nếu các nguồn khác nhau, lấy đầu từ mẫu 02, trang phục từ dáng đứng chibi và cập nhật vai, chiều cao theo D10. Tách riêng mốc quyết định, ảnh cần duyệt và ảnh đang chạy trên [danh mục](ASSET_REGISTRY.md).
 
 1. Khóa vùng đầu tới mép khăn. Hai mảng xanh là kính. Giữ sống chia đen, cần cong hướng trước quặp xuống, gai, răng tam giác. Không thêm chấm đỏ. Đầu đủ khoảng trống để quay và lật.
 2. Vai có một tấm giáp sắt mòn, ôm tay áo, mép vát. Bỏ ống và bầu nén. Chất sinh hóa nằm ở hai mảng kính và khoang lục trên cẳng tay. Thân mặc giáp cũ, quần túi hộp và bốt. Phân mảng sẫm, giữ vệt khăn cam. Giảm nét nhỏ nếu chúng chìm vào nhau ở 75 px.

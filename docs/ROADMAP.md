@@ -1,8 +1,8 @@
 # Lộ trình theo điều kiện nghiệm thu
 
-**Đang duyệt mốc 1 và 2 cùng nhau theo D11.** Ảnh và phim riêng đã làm tới mẫu 04. Duy chốt hướng chữ và nhân vật gốc. Chờ đánh giá mẫu quái trước khi mở rộng.
+**Đã duyệt thiết kế quái 04.** Giữ hướng chữ và nhân vật gốc. Còn ý kiến về tỉ lệ trong demo. Cần làm rõ trước khi đổi tỉ lệ hoặc ghép vào game.
 
-1. **Duyệt dáng 04.** So Duy 1m72 với quái 1m75, đế giày, mặt kính và giáp vai thường. Giữ chữ ở Nhận kèo, Trụ sở và chỉ số chiến đấu trong danh sách cần kiểm.
+1. **Đã duyệt dáng 04.** Giữ Duy 1m72 và quái 1m75 cùng mặt sàn. Giữ kính lục và giáp vai sắt thường. Giữ chữ ở Nhận kèo, Trụ sở và chỉ số chiến đấu trong danh sách cần kiểm.
 2. **Duyệt đoạn thử 20 giây.** Xem hai pha biến hình, né, nhảy, ba đòn, hướng trái và phải, vật che. Sau duyệt, thử lại trong bản chơi riêng với HUD và các cỡ ở [kiểm kỹ thuật](TECHNICAL_BIBLE.md). Kiểm ánh sáng độc lập.
 3. **Chuẩn hóa đội và giao diện.** Dũng rồi Linh, từng người một. Sau đó thống nhất biểu tượng đảo, thẻ kèo, trụ sở và bảng skin. Duyệt riêng từng nhóm. Giữ mã và điều kiện mở.
 4. **Thử độ đa dạng kèo S.** Một kèo mẫu có thao tác khác nhau giữa các ải và hệ quả nhìn thấy ở trận cuối. So mức lặp và mong muốn chơi lại. Giữ máu, thưởng và số lượt để so. Chưa đổi hàng loạt.

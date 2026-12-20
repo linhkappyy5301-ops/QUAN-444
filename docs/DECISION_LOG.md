@@ -25,4 +25,5 @@ Mẫu bổ sung gồm mã, ngày, người chốt, phạm vi, quyết định, �
 | P03 | Đã có phản hồi | Duy sửa chiều cao, vai và yêu cầu làm luôn mục tiếp theo. Thay phiếu duyệt 03 bằng P04. P01 về B3 vẫn xếp sau. |
 | D10 | Duy chốt hướng | Thay quy ước hai dạng cao bằng nhau ở D06 và chi tiết ống vai ở D07. Quái mặc giáp cao 1m75, người 1m72. Chỉ tăng theo tỉ số 175/172, neo đế. Vai là một tấm giáp sắt thường. Bỏ ống dẫn và bầu nén. Giữ đầu 02, khăn và phần còn lại của 03. |
 | D11 | Duy yêu cầu | Làm luôn đoạn chuyển động riêng của mẫu 04. Giữ nguyên bản chơi, không tự tích hợp hình mới hay mở rộng sang skin. |
-| P04 | Chờ duyệt | So giáp vai và chiều cao trên ảnh 04, kiểm sải chân, chuyển dạng, né và combo trong đoạn 20 giây tại Trạm Radio. Chưa duyệt ánh sáng, thay HUD hay phát hành. |
+| P04 | Đã duyệt thiết kế | Xem D12 về giới hạn duyệt. |
+| D12 | Duy duyệt tạo hình 04 | Giữ mẫu quái mặc giáp vai sắt, cao 1m75 trên mốc người 1m72. Còn phản hồi về tỉ lệ trong hình demo cần làm rõ. Cảnh, góc máy, chuyển động trong trận và việc tích hợp cần được kiểm riêng. |

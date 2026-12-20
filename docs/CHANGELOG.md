@@ -1,6 +1,10 @@
 # Nhật ký phát triển
 
-## 21/12/2026 · Quái! Lê Duy 04 · Chờ duyệt hình và chuyển động
+## 21/12/2026 · Duy duyệt thiết kế Quái! Lê Duy 04
+
+- Ghi [D12](DECISION_LOG.md) trên nhánh tài liệu sau [bản thử 04](https://github.com/linhkappyy5301-ops/QUAN-444/commit/e2e75d6e33bc101999f937a7aed8c57bad5620c8). Còn ý kiến về tỉ lệ trong demo. Chưa đổi hình hay mã, chưa chốt map và chưa phát hành.
+
+## 21/12/2026 · Quái! Lê Duy 04 · Gửi duyệt hình và chuyển động
 
 - Từ [mốc 03](https://github.com/linhkappyy5301-ops/QUAN-444/commit/4e8d05a4bc3df5314faf08b225d4fc21c5120f44), Duy yêu cầu giáp vai sắt thường, bỏ ống và bầu nén. Duy 1m72, quái 1m75. Giữ đầu 02, các phần còn lại của 03 và ảnh người gốc. [D10–D11](DECISION_LOG.md).
 - Đã làm bảng so dáng và đoạn kiểm chuyển động 20 giây, có trình xem độc lập và phim 60 fps. [Kết quả kỹ thuật](TECHNICAL_BIBLE.md) và [bàn giao](HANDOVER.md). Tách mã quái trong tài liệu khỏi mã Phương Linh bị trùng.
