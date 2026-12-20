@@ -1,0 +1,25 @@
+# Mỹ thuật · duyệt một khung trước khi làm cả cảnh
+
+## Cảnh đang xem xét
+
+**Bản ghi thất lạc, hạng F, hai ải.** Ở phiên khách ngày 21/12, hồ sơ dẫn tới Cống Ngầm B3. Đoạn mở có song sắt, ánh đèn hắt xuống nước, mảng tối xanh. Vừa điều khiển được thì nhân vật ở ngoài trời cạnh quán cà phê và Trạm Radio 444. Có thể hiểu nhầm vị trí nhân vật. Xem [bằng chứng trong mã](KNOWN_BUGS.md).
+
+| Hình hồ sơ có trong kho | Nền phim mở có trong kho |
+|---|---|
+| ![Ảnh hồ sơ khu cống](../choi/assets/ban71/z1b.webp) | ![Cửa cống, ống nước và đèn](../choi/assets/film69/b3.webp) |
+
+Hai hình gốc để đối chiếu. Khung lúc bắt đầu điều khiển cần được ghi riêng từ đúng lần chơi, gồm HUD và nhân vật. Đường phố có thể thay đổi giữa các lần bốc kèo.
+
+## Duyệt theo từng bước
+
+1. Xin một ảnh gốc hoặc clip liền đoạn chuyển cảnh, một mẫu đích và chi tiết Duy muốn giữ. Với chuyển động, cần clip thấy chân, trọng tâm và thời điểm va chạm. Xác nhận dùng mẫu để học màu, ánh sáng, hình khối hay nhịp. Ghi [mã tham chiếu](../references/pending/README.md).
+2. Ghi những yếu tố giữ nguyên và một thay đổi cần thử. Ví dụ nếu ưu tiên B3, giữ góc máy và gameplay trên phố, thử ánh đèn hắt từ lối xuống cống và dấu hiệu nhìn thấy từ xa. Một phương án khác là dời đoạn phim tới đúng lúc xuống hầm. Cả hai đang chờ ý kiến.
+3. Sau khi có tham chiếu, làm **một hình thử** đặt cạnh ảnh gốc, cùng góc, cùng cỡ nhân vật và HUD. Gửi Duy xem ở kích thước chơi. Nếu cần sửa, ghi lý do và duyệt lại một mẫu. Không tự mở rộng sự duyệt từ một nhân vật sang các skin khác.
+4. Chỉ sau khi Duy chốt mẫu, làm bản chuyển động ngắn trên nhánh riêng. Chạy qua cảnh, đánh một đòn và đi sau vật chắn. Kiểm hướng sáng, điểm chạm chân, tỉ lệ, thứ tự che khuất, độ rõ chiêu và chi phí vẽ. Duyệt riêng phần ghép trước phát hành.
+
+## Tiêu chí hình ảnh đề xuất
+
+- Giữ cảm giác mực, mảng đen, nét tay và hạt in của truyện tranh. Nền có vùng nghỉ để nhân vật tách ra. Chỉ dùng màu nhấn dẫn mắt tới nguồn sáng, đòn nguy hiểm hay vật cần nhặt.
+- Trong cùng một góc, so độ sắc nét của mặt, quần áo, biển hiệu, sàn và bóng. Bóng tiếp xúc nằm đúng dưới chân. Khi nhân vật đi qua đèn, hướng sáng trên người và nền phải tương thích.
+- Khi xem ở cỡ chơi, ưu tiên dáng, hướng mặt, vũ khí và vùng nguy hiểm. Kiểm ba khung đứng, chuẩn bị đánh và chồng hiệu ứng. Thử nhanh với 5 người nếu có, mục tiêu đề xuất là 4 người nhận ra nhân vật chính và hướng né trong 2 giây.
+- Sàng lọc lỗi dễ tạo cảm giác chắp vá như mắt và phụ kiện thay đổi giữa khung, bàn chân trôi, chữ sai, vật liệu bóng đều, nhiễu chi tiết, vật trang trí che đòn. Xét cả hình vẽ tay và hình tạo bằng công cụ theo cùng tiêu chí. Nguồn gốc cần có hồ sơ riêng.

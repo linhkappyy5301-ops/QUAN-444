@@ -1,0 +1,35 @@
+# Hướng dẫn kỹ thuật · bản 9.9.9d
+
+## Đường chạy
+
+| Khu vực | Cần đối chiếu |
+|---|---|
+| Mở game | [Trang gốc](../index.html) dùng cơ sở ./choi/. [Trang 98](../98/index.html) dùng ../choi/. [Trang choi](../choi/index.html) chuyển về 98. [release98.cjs](../tools/release98.cjs) ghi lại bản sao của trang gốc. Chỉ chạy khi có thay đổi trang vào và xem diff trước khi lưu. |
+| Mô phỏng và hình | [game.js](../choi/game.js) có bước 1/60 giây. [district25.js](../choi/district25.js) chiếu X/Y/Z lên Canvas. [khoi444.js](../choi/khoi444.js) dựng khối phố. [rig73.js](../choi/rig73.js), [nb3.js](../choi/nb3.js) và [ti-le999.js](../choi/ti-le999.js) tham gia tư thế và tỉ lệ. Đọc theo thứ tự nạp vì hàm có thể được bọc lại. |
+| Lưu | [mua98.js](../choi/mua98.js) dùng tiền tố q98/ cho bộ nhớ cục bộ và phiên. [taikhoan77.js](../choi/taikhoan77.js) xử lý hồ sơ. Không thay tiền tố, xóa kho hoặc thử nhập lên hồ sơ thật. |
+| Ngoại tuyến | [Trang cài](../tai/index.html), [danh sách](../tai/files.json), [trình tải](../tai/install.js), [worker](../sw444.js). Kiểm cả tải mới và chuyển phiên bản. Thư mục dist và tests/smoke.cjs thuộc luồng cũ. |
+
+## Windows · chỉ khi muốn kiểm thử tại máy
+
+1. Cứ chơi ở đường dẫn quen thuộc trong Cốc Cốc. Khi cần sao lưu, vào **Cài đặt → Mã chuyển máy**, xuất tệp hoặc chép mã, cất riêng. Tránh nhập ngược vào hồ sơ thật vì có thể thay tiến độ. Không gửi mã lưu lên GitHub.
+2. Người kiểm thử dùng một bản sao riêng của kho và hồ sơ trình duyệt thử. Kiểm tên nhánh trong GitHub Desktop hoặc PowerShell. Không dùng thư mục đang chơi. Nếu dùng bản ZIP, giải nén trước, đối chiếu tên nhánh trên trang tải. Lệnh Git cần bản clone.
+3. Mở PowerShell ở thư mục chứa index.html. Nếu máy đã có Python 3 với trình chạy py, dùng lệnh dưới rồi giữ cửa sổ mở.
+
+```powershell
+py -3 -m http.server 8044 --bind 127.0.0.1
+```
+
+4. Mở [bản khách cục bộ](http://127.0.0.1:8044/98/?khach=1) hoặc [trang cài cục bộ](http://127.0.0.1:8044/tai/). Đóng bằng Ctrl+C trong PowerShell. Địa chỉ cục bộ không tự mang tiến trình từ GitHub Pages. Khi so hai nhánh, dùng hai cổng hoặc hồ sơ riêng để tránh lẫn bộ đệm. Riêng phép thử nâng cấp phải dùng cùng địa chỉ, cổng và hồ sơ giả.
+5. Nếu không muốn chạy lệnh, chỉ cần gửi ảnh/clip từ bản chơi hiện tại. Việc chuẩn bị công cụ phát triển thuộc người kiểm thử.
+
+## Kiểm thử theo phần thay đổi
+
+| Phạm vi | Bài kiểm tra |
+|---|---|
+| Ngoại tuyến | Trên nhánh [#19](https://github.com/linhkappyy5301-ops/QUAN-444/pull/19), tại bản clone đủ tệp chạy `node tests/offline444.cjs` với Git và Node 24. Phép thử dùng mạng giả. Thử thêm mất mạng thật, mở lại khi ngoại tuyến, tải tiếp, không gian ổ đĩa và âm thanh. |
+| Tỉ lệ, skin | `node tests/ti-le999.cjs`, đối chiếu chân, khoảng trống, tỉ lệ khi đánh và đứng. |
+| Chiêu và đấu trường | `node tests/tuyet999.cjs`, `node tests/arena999.cjs`. |
+| Lưu | `node tests/reset98.cjs` trên hồ sơ giả. Thử xuất và nhập trên hai hồ sơ thử riêng, kiểm tiền, đội, skin, ngày và nhánh luyện. |
+| Hình ảnh | Quay cùng kèo ở 1366×768, 390×844 và 844×390. Ghi trình duyệt, hệ điều hành, tỉ lệ hiển thị, thời gian tới lúc điều khiển, thời gian khung hình và lỗi. Xoay ngang → dọc → ngang ba lần. Kiểm vùng chạm sau khi xoay trên điện thoại thật. |
+
+Các bài trình duyệt kể trên cần Playwright và Chromium tương thích. Chưa có bộ phiên bản phụ thuộc được khóa ở gốc kho. Tách phụ thuộc thử nghiệm khỏi mã game. Trước khi gộp, so danh sách tệp, kiểm lại bản gốc, ghi bằng chứng và phương án quay lui. Nếu thử thất bại, bỏ nhánh thử hoặc hoàn tác commit trong nhánh, giữ nguyên tiến trình.
