@@ -36,3 +36,11 @@ Mẫu bổ sung gồm mã, ngày, người chốt, phạm vi, quyết định, �
 | P08 | Chờ duyệt | Dùng góc cao P07, các lớp riêng theo thời gian, thêm tàu điện, tàu kéo và hơi nước. Chuyển động tiếp tục khi soi gần. Chưa duyệt bố cục, số người, hành trình hoặc nhịp hiệu ứng để đưa vào game. |
 | D17 | Duy chốt hướng | Đảo 08 và model Duy/Quái 04 làm chuẩn mỹ thuật toàn game. Đề nghị xem nâng cấp đồng bộ một lượt, gồm map, NPC, quái, boss, skin, UI, chuyển động, ánh sáng và môi trường. Bảo vệ main/save, duyệt bản thử trước phát hành. |
 | P09 | Chờ duyệt mẫu | Bốn cảnh với chất liệu dựng từ 07, chuyển động Duy 04, cư dân và dị thể thử, bốn cặp skin xử lý màu. Mẫu chơi nhỏ độc lập. Chưa coi mẫu là thay toàn bộ tài sản game. |
+| D18 | Duy duyệt hướng | P08, Duy/Quái 04 và hướng P09 làm chuẩn cho bản thử chung. Dùng lại hình và vật liệu phù hợp. Giữ nhịp combo, vùng trúng, chỉ số, bản đồ logic, sở hữu, lưu và các lối vào. Không ImageGen, không trả phí. |
+| D19 | Duy yêu cầu | So dáng chạy với Duy cũ, cân người với cảnh, chỉnh bìa và ngắt tên skin. Bình minh cam vàng, hoàng hôn đỏ đậm, đêm tối. Giữ băng lạnh, hạn chế bánh răng. Dùng cảnh 09 làm phố sinh hoạt và đổi NPC. |
+| D20 | Duy hủy ý tưởng | Bỏ đề xuất lấy từng vùng phóng to trên đảo làm menu. Giữ nguyên các yêu cầu D18 và D19. |
+| P10 | Chờ duyệt | Duyệt chung gói chơi riêng và phim. Quyết định này chưa cho phép công bố bộ hình, gộp nhánh hay phát hành. |
+| D21 | Duy điều chỉnh D19 | Tạm dừng thay NPC. Bắt đầu từ Khứa Dũng và Phương Linh theo Duy dạng người. Loại mẫu sai tay chân. Không dựng hình bằng Canva, Canvas hoặc ImageGen. |
+| D22 | Duy duyệt mẫu đứng | Giữ bộ ba chỉnh trên tài sản gốc bằng GIMP. Kiểm tiếp khi di chuyển và đánh trước khi phát hành. |
+| D23 | Duy yêu cầu | Áp dụng công cụ phù hợp cho toàn game, đưa truyện vào và gửi clip ngắn. Chọn theo game đang chạy, không cài toàn bộ 19 dự án. |
+| P10.3 | Chờ duyệt chung | Mở màn 11 đoạn, bộ ba, kho, phố, đảo, dáng chạy và trận thử. Không cấp quyền phát hành, tải công khai nội dung riêng hay đổi gameplay. |

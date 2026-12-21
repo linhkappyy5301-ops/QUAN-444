@@ -168,7 +168,12 @@
   link(c,p['upper'+j],hx,hy,kx,ky,x,y,u,v);
   link(c,p['lower'+j],kx,ky,ax,ay,u,v,X,Y);
   if(p.knee)paint(c,p.knee,230,311,Math.atan2(X-u,Y-v)*-.28,u+5,v,1,1);
-  paint(c,p['sole'+j],ax,ay,tilt,X,Y);
+  if(m.striding&&j===0&&m.i===0){
+   // A planted idle pose turns the near shoe outwards. Use the matching
+   // forward-facing boot on both steps when the character moves in profile.
+   const far=r.legs[1];
+   paint(c,p.sole1,far[4],far[5],tilt,X,Y,.94,1);
+  }else paint(c,p['sole'+j],ax,ay,tilt,X,Y);
  }
  // Measured heel extents, toe extents and tread depths at the ankle pivot.
  // The oblique ground is evaluated at the active support point as the boot rolls.
@@ -182,6 +187,11 @@
   const [,hy,,ky,,ay]=r.legs[j],side=j?1:-1;
   const x=axis+side*19,y=hy+sink;
   const [heel,tip,thick]=treads[2*i+(+evo)][j];
+  if(m.striding){
+   const tread=i===0?treads[+evo][1]:[heel,tip,thick];
+   return G.V10Motion.stepFoot(m,j,hy,...tread);
+  }
+  if(m.planted)return G.V10Motion.brace(m,j,hy,thick);
   let X=side*(32+stance*(i?45:33)),Y=400-thick;
   if(i===0)X+=side*(23*m.act+29*m.heavy)+14*m.rush;
   let toe=0,bend=0;
@@ -231,7 +241,7 @@
   const hand=m.move==='ult'?0:step===1&&m.move==='attack'?0:1;
   const swing=Math.cos(T*phase)*side,reach=(j===hand?1:0);
   const jab=reach*snap,fight=act*.85;
-  const x=r.belt[0]+side*48+(j?4:63)*jab,y=sy+side*3;
+  let x=r.belt[0]+side*48+(j?4:63)*jab,y=sy+side*3;
   let a=x+side*13+(limb?.upper||0)*6*run;
   let b=y+46+3*Math.sin(t*3+side)-run*(14+10*Math.abs(swing));
   let A=a+side*2+(limb?.lower||0)*6.5*run;
@@ -259,6 +269,7 @@
   a=x+(a-x)*first;b=y+(b-y)*first;
   const last=Math.min(1,((evo?54:61)+reach*heavy*20)/Math.max(1,Math.hypot(A-a,B-b)));
   A=a+(A-a)*last;B=b+(B-b)*last;
+  if(m.striding||m.planted)[x,y,a,b,A,B]=G.V10Motion.armPose(m,j,r.belt[0],sy);
   line(c,x,y,a,b,36,r.fabric);line(c,a,b,A,B,32,r.ink);
   line(c,a,b,A,B,22,r.fabric);
   link(c,p.upper,sx,sy,ex,ey,x,y,a,b);
@@ -448,7 +459,13 @@
   if(o.i>=3)return !!G.Q72Art?.rig?.(c,o);
   const {i,evo=false,move='idle',time:t=0,cycle=0,step=0,face=1,alpha=1,skin='original'}=o;
   if(!G.nb3Pose||typeof assets==='undefined'||!data[2*i+(+!!evo)]||skin!=='original')return false;
-  const r=data[2*i+(+!!evo)],im=assets[r.key];
+  const r=data[2*i+(+!!evo)];
+  // Reuse the same lowered-camera / lowered-bow cel as the street and roster.
+  // Never cut this cel at the combat pose's joints.
+  const rest=G.V10Private && !evo && (i===1||i===2) && move==='idle' &&
+    !o.run && typeof atlases57!=='undefined' && atlases57[i]?.rest;
+  const relaxed=rest?.complete && rest.naturalWidth && rest.naturalHeight;
+  const im=relaxed?rest:assets[r.key];
   if(!im?.naturalWidth||im.complete===false||!im.naturalHeight||typeof document==='undefined')return false;
   const h=o.height||(evo?(i===2?82:84):[75,70,72][i]);
   // At rest the intact source has finer detail than the joint atlas.
@@ -457,7 +474,8 @@
    const w=h*im.naturalWidth/im.naturalHeight;
    const lift=i===2&&evo?(19+7*Math.sin(t*5.4))*h/400:0;
    c.save();c.globalAlpha*=alpha;c.imageSmoothingEnabled=true;
-   c.scale(face,1);c.drawImage(im,-r.belt[0]*h/400,-h-lift,w,h);
+   const origin=relaxed?w*(i===2?.48:.54):r.belt[0]*h/400;
+   c.scale(face,1);c.drawImage(im,-origin,-h-lift,w,h);
    c.restore();return true;
   }
   const p=prepare(r,im);
@@ -480,6 +498,7 @@
   const m={i,evo,t,k,s,rise,rush,rake,heavy,phase,run,travel,land,air,dash,launch,fall,hit,sink,axis,stance,step,charge,tilt,wind,snap,settle,move,act};
   c.save();c.globalAlpha*=alpha;c.imageSmoothingEnabled=true;
   c.scale(h/400*face,h/400);c.translate(0,-400-lift);
+  G.V10Motion?.pose(m);
   leg(c,r,p,1,feet(r,m,1),m);leg(c,r,p,0,feet(r,m,0),m);
   torso(c,r,p,m);c.restore();return true;
  }

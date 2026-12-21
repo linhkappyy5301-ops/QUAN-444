@@ -1,0 +1,74 @@
+/* Keep the original menu layout, rain, logo, focus ring and touch targets. */
+html.preview10 #app #overlay #titleScreen .scene58 {
+ inset:0!important;width:100%!important;height:100%!important;transform:none!important;
+ background:linear-gradient(0deg,#130d0ae8,transparent 40%),linear-gradient(90deg,#05090a 2%,#080e0cf5 19%,#0b110c33 62%),
+ radial-gradient(ellipse at 80% 25%,#d776353b,transparent 55%),var(--v10-street,url(assets/hem/district-0.webp)) center / cover no-repeat!important;
+}
+html.preview10 #app #titleScreen .scene58 > * {display:none!important}
+html.preview10 #app #titleScreen .scene58:before{
+ content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 35%,#eb712e51,transparent 47%),
+ radial-gradient(ellipse at 54% 78%,#84a94d49,transparent 28%);mix-blend-mode:screen;
+}
+html.preview10 #app #titleScreen .scene58:after{
+ content:'';position:absolute;inset:0;transform:scaleX(-1);
+ background:var(--v10-mask,url(assets/duy-idle.png)) no-repeat 9% 0 / auto min(166dvh,94vw);
+ filter:drop-shadow(-.16em .1em .02em #ffa15399) drop-shadow(.27em .4em .32em #0e0806);
+}
+html.preview10 #app #titleScreen .night58:after{
+ background:linear-gradient(90deg,#0f130d66,#060a0700 48%),linear-gradient(0deg,#070b08ed,transparent 28% 90%,#080b096e),url(assets/hem/grit.webp);
+ background-size:cover,cover,320px;
+ opacity:.76;
+}
+html.preview10[data-masters] #app #titleScreen .scene58{
+ --v10-street:url(v10-private/pho.webp);--v10-mask:url(v10-private/quai04.png);
+}
+@media(orientation:portrait){
+ html.preview10 #app #titleScreen .scene58:after{background-size:auto min(116vw,76dvh);background-position:0 7%}
+ html.preview10 #app #titleScreen .night58:after{background:linear-gradient(0deg,#070b08fa 15%,#040804cd 40%,transparent 70%,#090d0abc)}
+}
+html.preview10 #app #overlay,html.preview10 #app #overlay:has(#dialog.ldBoard:not(.hidden,.aux60)),
+html.preview10 #app #overlay #dialog.ldBoard #skip71 {
+ background:linear-gradient(112deg,#100c0aeb,#10150fb8),var(--review10-bg,url(assets/hem/district-0.webp)) center/cover!important;
+}
+html.preview10[data-masters]{--review10-bg:url(v10-private/pho.webp)}
+
+/* The original heading keeps its menu footprint and accessible name.
+   Disable both generations of baked-in lettering, including the late brush load. */
+html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 {
+  background:none!important;transform:rotate(-5deg) skewX(-7deg)!important;
+  filter:drop-shadow(0 .04em .05em #070403)!important;
+  container-type:inline-size;position:relative;isolation:isolate;
+}
+html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 :is(span,strong) {
+  font:800 28cqw/.97 BangDo444!important;display:grid!important;place-items:center;
+  color:#bc3924!important;-webkit-text-fill-color:#bc3924!important;
+  text-shadow:.018em .025em #341309,.035em .036em #0c0906!important;
+  letter-spacing:.012em!important;opacity:1!important;background:none!important;
+  white-space:nowrap;overflow:visible!important;
+  -webkit-text-stroke:.026em #0d0805;paint-order:stroke fill;
+}
+html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 strong{
+  font-size:34cqw!important;letter-spacing:.04em!important;transform:translate(.11em,-.04em) rotate(-2deg);
+}
+html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57:before{content:none!important}
+@media (orientation:portrait),(max-height:540px) {
+ html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 :is(span,strong){font-size:16cqw!important}
+ html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 strong{font-size:20cqw!important}
+}
+@media (forced-colors:active) {
+ html.preview10 body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 :is(span,strong){-webkit-text-fill-color:CanvasText!important;text-shadow:none!important;-webkit-text-stroke:0}
+}
+/* Street dialogue uses the same foundry as HQ. */
+html.preview10 #do99 :is(button,header,aside,article,footer,#doSay,#doBubble,#doTalk,#do99Next){
+ font-family:BangDo444!important;
+}
+html.preview10 body #do99{--g:#d5af64;--s:BangDo444;--f:BangDo444}
+html.preview10 body #do99 #doHUD :is(button,#doTip),html.preview10 body #do99 #doLines,
+html.preview10 body #do99 #do99Quest{
+ background:linear-gradient(106deg,#12160cfa,#25180ff0),url(assets/hem/grit.webp)!important;
+ border:1px solid #977c45!important;
+ box-shadow:inset 0 0 0 2px #140e08,inset 0 0 0 3px #94712c55,0 3px 6px #07050270;
+ color:#ffedbd;
+}
+html.preview10 body #do99 #doHUD #doAct{background:linear-gradient(#8a3921,#4e1511)!important;color:#fff0ca}
+html.preview10 body #do99 #doHUD #do99Quest{padding-right:16px;clip-path:none!important}

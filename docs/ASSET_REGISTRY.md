@@ -1,5 +1,11 @@
 # Danh mục hình · lượt kiểm đầu tiên
 
+## Gói duyệt riêng 10.3
+
+- Tách tệp riêng khỏi Git. Cảnh Đảo 08, Duy/Quái 04, bốn nền 09, bộ ba chỉnh từ mẫu người, âm thanh và dữ liệu truyện nằm trong gói duyệt. Giữ nguyên nguồn hình công khai trong kho.
+- Sáu tệp đổi màu ở bản riêng là assets/dung-new.png và assets/motion/{dung-idle,linh-idle,dung-run57,linh-run57,linh-action}.webp. Nguồn GIMP và phép so Godot đi kèm ZIP. Giữ phụ kiện, tư thế, biên alpha và điểm đặt chân gốc. Không đưa mẫu dân cũ bị từ chối vào bộ mẫu duyệt.
+- Băng Đỏ 444 v04 dùng lại từ blob 7744f139. Âm màn trập được dựng bằng [ZzFX](../tools/sound103/LICENSE). Không tích hợp dịch vụ tạo ảnh, giọng hay nhạc trả phí.
+
 Cây mã b5a7100 có 346 tệp PNG, WebP và SVG trong các đường dẫn của gói game dự kiến (choi, tai và 98/index.html). Con số này gồm cả biểu tượng và ảnh ghép nhiều tư thế. Chưa đánh giá thẩm mỹ từng hình. Các mục dưới đây ưu tiên chuỗi B3 và tư thế Duy.
 
 | Mã | Nguồn cần đối chiếu | Tình trạng và bước kế |

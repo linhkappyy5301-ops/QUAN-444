@@ -1,0 +1,405 @@
+/* Băng Đỏ 444 v0.4. The HUD still requests several old family names
+   directly via Canvas. Every alias points at the same local file. */
+@font-face{font-family:BangDo444;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:BuiSat;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:MauKho;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QUI;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QPunk;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QBody;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QGothic;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QGaiSat;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444Panel;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444;src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau Punk";src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau";src:url(BangDo444-v04.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Preview only. Use the same aliases as the lettering proof. Hand-drawn
+   outlines are glyph alternates and belong only on broad paper labels. */
+html:root,html body{--paint981:BangDo444,sans-serif;--copy981:var(--paint981)}
+@layer v10-lettering {
+ :where(body,body *),body ::before,body ::after,body ::placeholder {
+   font-family:BangDo444,sans-serif!important;
+   font-synthesis:none!important;
+   font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+   -webkit-text-stroke-width:0!important
+ }
+ @media(forced-colors:none) and (min-width:701px) and (min-height:661px){
+  body:not(.ui57-contrast) #dialog.ldBoard:not(.aux60) .mission60 .name60{
+   color:#852b19!important;font-feature-settings:"calt" 1,"ss01" 1!important;text-shadow:none!important
+  }
+  body:not(.ui57-contrast) #dialog.ldBoard:not(.aux60) .mission60[data-kind87=mine] .name60{
+   color:#143d32!important;font-feature-settings:"calt" 1,"ss02" 1!important
+  }
+ }
+}
+
+/* Pigment, metal and rivets. Reuse the game's grain tile, hoses, images and
+   measured panel sizes. Leave high-contrast mode and live meters alone. */
+@media(forced-colors:none){
+ html body:not(.ui57-contrast){
+  --v10-gilt:#ecce97;
+  --v10-paper:#f3dfb3;
+  --v10-moss:#b8cf80;
+  --v10-iron:#101510;
+  --v10-seam:#7a694b;
+  --v10-flange:linear-gradient(0deg,#140e0a,#62452d 19%,#ad8954 38%,#201c16 46%,#3c3526 76%,#dec18b 86%,#180f0a);
+  --v10-bolt:radial-gradient(circle at 42% 37%,#ffe2ae 3%,#bda072 13%,#56442e 27%,#231810 37%,#0a0907 49%,#a78559 53%,transparent 64%);
+  --v10-gouge:repeating-linear-gradient(122deg,transparent 0 11px,#1009061b 12px,#ffdfa809 13px,transparent 14px 19px);
+  --v10-ferrule:repeating-linear-gradient(111deg,#1a1710 0 5px,#91653c 5px,#e1ba74 6px,#a06f43 8px,#241a14 9px);
+  --v10-bronze:var(--grain444),var(--v10-gouge),linear-gradient(177deg,#56432c,#2b281d 28%,#1b1b13 72%,#37281c);
+  --v10-scarlet:var(--grain444),var(--v10-gouge),linear-gradient(164deg,#b35330,#862e1e 39%,#601c13 68%,#953c23);
+  --v10-niche:var(--grain444),radial-gradient(ellipse at 19% 0%,#ad69332b,transparent 79%),linear-gradient(115deg,#191c14,#0a100d);
+  --v10-plate:var(--grain444),var(--v10-gouge),radial-gradient(ellipse at 4% 0%,#76452d8f,transparent 48%),
+    radial-gradient(ellipse at 93% 95%,#4d562973,transparent 52%),linear-gradient(134deg,#211e15,#0d110d 49%,#191913);
+  --v10-depth:inset 0 1px #f7d39a67,inset 0 -2px #090806b0,inset 0 0 0 2px #1a120caa,0 2px 2px #0805039e;
+  --v10-notch:inset 0 0 0 2px #090b07,inset 0 0 0 3px #b0905948,inset 0 0 15px #000a;
+  --bone96:var(--v10-paper);--reagent96:var(--v10-moss);--phial96:#91d39d;
+  --rust96:#c57d48;--wash:var(--v10-plate)!important;--plate58:var(--v10-bronze);
+  --red58:var(--v10-scarlet);--mould96:var(--v10-depth);--rail96:var(--v10-ferrule);
+  --rule:var(--v10-seam)!important;--dim:#c6b894!important
+ }
+ html body:not(.ui57-contrast) :is(#app #overlay #dialog,#skin444,#doi75){
+  --lab-bone:var(--v10-paper);--lab-edge:var(--v10-seam);--lab-rust:#a05d38;
+  --lab-plate:var(--v10-bronze);--lab-depth:var(--v10-depth);--lab-rim:var(--v10-notch);
+  --lab-well:var(--v10-niche);--lab-red:var(--v10-scarlet);--lab-hatch:var(--v10-ferrule);
+  --lab-etch:var(--v10-flange);--lab-fluid:#9ad9a6;--lab-acid:var(--v10-moss);
+  --lab-live:var(--grain444),linear-gradient(167deg,#eed8a6,#baad71 47%,#deb779);
+  --lab-led:inset 0 0 0 2px #221811,inset 0 -3px #996335,0 0 4px #c7914a44;
+  --hp-copper:var(--v10-gilt);--hp-glass:var(--v10-niche);--hp-lit:var(--lab-fluid)
+ }
+
+ /* Cabinet. Both figures remain at the original locations, on their own
+    backgrounds. A single selection change updates the painted stencils. */
+ html body:not(.ui57-contrast) #skin444.regions75[open]{
+  --lab-acid:var(--v10-gilt);
+  --lamp:var(--v10-key,#cc9b67);--bounce:var(--v10-reflection,#b8cf80);
+  --lamp-ink:color-mix(in srgb,var(--lamp) 53%,#fff3d7);
+  --bounce-ink:color-mix(in srgb,var(--bounce) 58%,#fff3d7);
+  --lab-fluid:var(--lamp-ink);
+  --wash:var(--v10-bolt) left 7px top 7px/10px 10px no-repeat,
+   var(--v10-bolt) right 7px top 7px/10px 10px no-repeat,
+   var(--v10-bolt) left 7px bottom 7px/10px 10px no-repeat,
+   var(--v10-bolt) right 7px bottom 7px/10px 10px no-repeat,
+   var(--v10-plate)!important;
+  --case96:0 0 0 2px #090805,0 0 0 3px #67533b,0 15px 42px #000c,var(--v10-notch)
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] header #skinStation75{color:var(--lamp-ink)}
+ html body:not(.ui57-contrast) #skin444.regions75[open] .stations75 [data-station]{
+  background:var(--grain444),linear-gradient(180deg,#37231311 10%,#1917134a 38%,#0e0f0bf7),var(--photo) center/cover!important;
+  border-color:var(--v10-seam)!important
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .stations75 [aria-pressed=true]{
+  border-color:var(--lamp-ink)!important;color:var(--lamp-ink)!important;
+  box-shadow:inset 0 -3px var(--lamp),inset 0 0 0 2px #18150f,inset 0 0 15px #c09b6044!important
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .stations75 [aria-pressed=true] small{
+  color:#17120c;background:var(--lamp-ink)
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444{
+  --rack:var(--bounce-ink);border-color:#88714f;
+  box-shadow:var(--v10-notch),0 0 0 2px #080805,0 1px 0 2px #877052
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open]:not([data-ultimate]:not([data-ultimate=""])) .skinScene444{
+  background:var(--grain444),linear-gradient(180deg,#0b0b09bc,#10140c74 46%,#0e0d09da),
+   linear-gradient(104deg,#3724117a,#1d1d1133),var(--scenery) center 48%/cover
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444>div{
+  --glint:var(--lamp);
+  background:radial-gradient(ellipse 42% 5% at 50% 88%,color-mix(in srgb,var(--glint) 40%,transparent),transparent),
+   radial-gradient(ellipse 64% 54% at 50% 52%,color-mix(in srgb,var(--glint) 19%,transparent),transparent),
+   linear-gradient(170deg,#efd8ad12,transparent 36%,#09090760);
+  box-shadow:inset -1px 0 #c9ac7545,inset 1px 0 #0f0b07
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444>div:last-child{--glint:var(--bounce)}
+ html body:not(.ui57-contrast) #skin444.regions75[open]:not(.playing83) .skinScene444::before{
+  content:"";position:absolute;inset:6% 0 0;z-index:-1;pointer-events:none;opacity:.43;
+  background:var(--v10-stamp,none) left 3% center/47% auto no-repeat,
+             var(--v10-stamp,none) right 3% center/47% auto no-repeat
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444::after{
+  --ruler:repeating-linear-gradient(180deg,var(--rack) 0 1px,transparent 1px 9px);
+  background:var(--v10-bolt) left 3px top 3px/10px 10px no-repeat,
+   var(--v10-bolt) right 3px top 3px/10px 10px no-repeat,
+   var(--v10-bolt) left 3px bottom 3px/10px 10px no-repeat,
+   var(--v10-bolt) right 3px bottom 3px/10px 10px no-repeat,
+   var(--ruler) left 6px center/4px 68% no-repeat,var(--ruler) right 6px center/4px 68% no-repeat,
+   var(--v10-ferrule) center top/18% 5px no-repeat,var(--v10-ferrule) center bottom/18% 5px no-repeat,
+   var(--v10-flange) top/100% 5px no-repeat,var(--v10-flange) bottom/100% 5px no-repeat;
+  box-shadow:inset 0 0 0 2px #120c07b8,inset 0 0 16px #080604bf
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444 b{
+  color:var(--v10-paper);background:#14100bdb;border-color:#c09c62
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444 #skinEvo444{color:var(--bounce-ink);border-color:var(--bounce)}
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinScene444>span{
+  color:var(--bounce-ink);background:var(--v10-niche);border-color:var(--v10-gilt);
+  box-shadow:0 0 0 2px #0c0a07,0 0 0 3px #947146,0 2px 6px #000a
+ }
+ /* Keep the hand-illustrated S+ keys, costume swatches, locked flags and rarity bands. */
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinChoices444 button[data-skin][aria-pressed=true]{
+  border-color:var(--lamp-ink)!important;box-shadow:inset 0 -1px var(--tone),inset 0 0 0 2px #110e09,0 0 4px #0008!important;
+  color:var(--lamp-ink)!important
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] footer{
+  border-color:var(--v10-seam)!important;background:var(--v10-niche)!important
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] footer #skinDetail444{color:#dfceac}
+ html body:not(.ui57-contrast) #skin444.regions75[open] footer #skinName444{color:var(--lamp-ink)}
+ html body:not(.ui57-contrast) #skin444.regions75[open] footer #skinApply444:disabled{
+  background:var(--v10-gouge),#23251c;color:#cdc4a9;border-color:#5b5746
+ }
+}
+
+/* Carry the cabinet finish onto the crew deck, the dispatch counter and
+   combat controls. Each station retains its photograph and personal light. */
+@media(forced-colors:none){
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .paint78{
+  background:var(--grain444),linear-gradient(0deg,#0b0d09d9,transparent 31%),
+   linear-gradient(103deg,#9f341d44,transparent 27% 69%,#7b963b39),
+   url(assets/xuan-ve.webp) center 43%/cover
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .wing78::after{
+  background:var(--v10-bolt) left 2px top 1px/9px 9px no-repeat,
+   var(--v10-bolt) right 2px top 1px/9px 9px no-repeat,
+   var(--lab-hatch) 6% top/16% 5px no-repeat,var(--lab-hatch) 94% top/16% 5px no-repeat,
+   var(--lab-etch) top/100% 6px no-repeat,linear-gradient(180deg,#eab97029,transparent 36%);
+  box-shadow:inset 0 -5px 6px #140e0b60
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78:not(.shut78){
+  box-shadow:inset 1px 0 #c7946b52,inset 0 0 16px #000a,inset 0 2px var(--tone)
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78{
+  background:var(--v10-niche);border-top-color:var(--v10-seam)
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .door78{
+  background:var(--lab-hatch) center top/60% 4px no-repeat,var(--lab-etch) top/100% 4px no-repeat,
+   repeating-linear-gradient(0deg,#0006 0 2px,#f0c18c22 2px 3px,transparent 3px 12px),
+   var(--lab-plate)
+ }
+ html body:not(.ui57-contrast) #doi75 .desk75{background:var(--v10-plate)}
+ html body:not(.ui57-contrast) #doi75 .spot75::before{
+  background:radial-gradient(ellipse 40% 6% at 50% 96%,#ebac5b87,transparent),
+   radial-gradient(ellipse 49% 65% at 50% 50%,#d6bc732b,transparent 87%)
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal:is(.ldBoard,:has(>.scene60)){
+  --surface96:var(--grain444),var(--grid96),radial-gradient(ellipse at 94% -10%,#94704551,transparent 59%),
+    linear-gradient(112deg,#282116eb,#10140ff2 56%,#20271aef),url(assets/ban71/bay.webp) center/cover;
+  --hazard96:var(--v10-ferrule);--chart96:#e7ca88;--aqua96:#abda99;
+  --cast96:var(--v10-bronze);--press95:var(--v10-scarlet);--port96:var(--v10-depth)
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid button.mission60{
+  --stock71:var(--grain444),linear-gradient(106deg,transparent 76%,#95522217 80%,#fff9e727 81%,transparent 86%),
+   radial-gradient(ellipse at 18% 110%,#a94a1624,transparent 50%),
+   repeating-linear-gradient(0deg,transparent 0 16px,#57321a0e 16px 17px),
+   radial-gradient(ellipse 86% 106% at 47% 60%,#f0e2bc,#e2c795 69%,#b68e55);
+  border-color:#b19361!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .tab71{
+  background:var(--grain444),linear-gradient(104deg,var(--stamp87) 0 6px,#493721 6px,#1c1e15 76%,#59452b);
+  color:#f5e5bf
+ }
+ html body.u4:not(.ui57-contrast) #app #viewport,
+ html body.u4:not(.ui57-contrast) :is(#supportDock,#wire790.air790,#q444SongName.inBattle){
+  --h90-pearl:var(--v10-paper);--h90-gold:var(--v10-gilt);--h90-jade:#a9d795;
+  --foil95:linear-gradient(132deg,#f5e6c1,#95643b 11%,#452d1f 18%,#935332 25%,#ebc688 33%,#6f775c 44%,#354337 66%,#b7af7f 74%,#5e5340 84%,#241f18 95%,#8b4221);
+  --ink95:var(--grain444),linear-gradient(117deg,#342818f5,#161911fa 36%,#0a100cfa 68%,#2f281af7);
+  --h90-glass:var(--ink95);--bio-screw:var(--v10-bolt);--bio-hatch:var(--v10-ferrule);
+  --bio-burn:radial-gradient(ellipse at 8% 103%,#9c3a1c7e,transparent 28%),radial-gradient(ellipse at 95% -20%,#d897465e,transparent 36%)
+ }
+ html body.u4:not(.ui57-contrast,.u4touch) #app #viewport #u4 #u4cluster button.u4b:is(#u4attack,#u4dash,#u4jump){
+  background:var(--bio-burn),var(--v10-bronze)!important
+ }
+ html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick:not(.sprint){
+  --rotor90:var(--v10-gilt);--inner90:#695734
+ }
+ html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4attack:not(.reloading64){
+  --disc95:var(--grain444),radial-gradient(circle at 46% 24%,#ce6739,#922819 43%,#561709 68%,#231009 80%)
+ }
+}
+@media(forced-colors:none) and (prefers-reduced-motion:no-preference) and (min-width:850px) and (min-height:500px){
+ html body:not(.ui57-contrast,.ui57-still) #skin444.regions75[open]:not(.playing83) .skinScene444::before{
+  animation:v10-warm 5.6s ease-in-out infinite alternate
+ }
+}
+@keyframes v10-warm{from{opacity:.30}to{opacity:.49}}
+
+/* On short screens the original fitter measures only on dialog open. Reserve
+   enough space for a two-line unlock hint before moving between previews.
+   The tray, footer and every hit target stay in their assigned grid cells. */
+@media (orientation:portrait) and (max-height:710px){
+ #skin444.regions75[open] .skinChoices444[data-member=duy] + footer{min-height:96px}
+}
+@media (orientation:landscape) and (min-width:551px) and (max-height:410px){
+ #skin444.regions75[open] .skinChoices444[data-member=duy] + footer{min-height:78px}
+}
+
+/* Vietnamese labels retain their native spaces and the game's S+ medal.
+   Limit the longest compound against the actual cell, including the lock. */
+html body #skin444.regions75[open] .skinChoices444 button[data-skin]{
+ container-type:inline-size
+}
+html body #skin444.regions75[open] .skinChoices444 button[data-skin]>span:not(.keyHint59){
+ text-align:center;line-height:1.14!important;letter-spacing:0;
+ font-size:clamp(11px,calc(22cqi - 3px),15px)!important
+}
+html body #skin444.regions75[open] .skinChoices444 button[data-skin] bdi,
+html body #skin444.regions75[open] footer #skinName444 bdi{
+ display:inline-block;white-space:nowrap;line-height:inherit;word-spacing:normal
+}
+html body #skin444.regions75[open] .skinChoices444[data-member=duy] button:is([data-skin=bao-luc-va-nghe-thuat],[data-skin=ben-cang],[data-skin=anh-hung]){
+ gap:1px;padding-inline:2px!important
+}
+html body #skin444.regions75[open] .skinChoices444[data-member=duy] button:is([data-skin=ben-cang],[data-skin=anh-hung])>span:not(.keyHint59){
+ font-size:clamp(10.5px,calc(20cqi - 4px),14px)!important
+}
+html body #skin444.regions75[open] .skinChoices444[data-member=duy] button[data-skin=bao-luc-va-nghe-thuat]>span:not(.keyHint59){
+ font-size:clamp(10px,calc(17cqi - 2.15px),14px)!important;letter-spacing:-.015em
+}
+html body #skin444.regions75[open] .skinChoices444 button[data-skin]>span:has(>em){
+ position:relative;box-sizing:border-box;padding-left:1.85em
+}
+html body #skin444.regions75[open] .skinChoices444 button[data-skin]>span>em{
+ position:absolute;left:0;top:50%;transform:translateY(-50%);
+ padding:.16em .18em;border:1px solid currentColor;line-height:1.15
+}
+@media(forced-colors:none){
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinChoices444[data-member] button[data-skin]{
+  --metal:color-mix(in srgb,var(--tone) 28%,#292317);
+  --edge:color-mix(in srgb,var(--alloy,var(--tone)) 40%,#362f22);
+  color:#ffedce!important;border-color:var(--edge)!important;
+  background:var(--grain444),var(--v10-gouge),
+   radial-gradient(ellipse at 94% 97%,#1819101a,#120d09c9 45%,#140e086b 70%),
+   var(--engraving,none) right -16px bottom -18px / 65px 65px no-repeat,
+   linear-gradient(125deg,var(--metal),#211d15 56%,var(--edge))!important;
+  box-shadow:var(--v10-depth)!important;text-shadow:0 1px 2px #080502
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinChoices444[data-member] button[data-skin][aria-pressed=true]{
+  --metal:color-mix(in srgb,var(--tone) 46%,#332617);
+  border-color:var(--lamp-ink)!important;color:var(--lamp-ink)!important;
+  box-shadow:inset 0 -3px var(--tone),inset 0 0 0 2px #100e09,0 0 5px #000a!important
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] .skinChoices444 button[data-skin]>span>em{
+  background:#16110b;box-shadow:0 0 0 2px #17120c,inset 0 0 6px #e7b46933
+ }
+ html body:not(.ui57-contrast) #skin444.regions75[open] footer #skinApply444:disabled{
+  background:var(--v10-niche)!important;border-color:#86704c!important;color:#ebd3a8!important;
+  box-shadow:var(--v10-notch)!important
+ }
+}
+html body #skin444.regions75[open] .skinChoices444[data-member=thien] button[data-skin]>span:not(.keyHint59){
+ font-size:clamp(11px,calc(18cqi - 4px),15px)!important
+}
+@container (max-width:68px){
+ html body #skin444.regions75[open] .skinChoices444[data-member=duy] button[data-skin] svg{
+  flex:0 0 9px;width:9px
+ }
+ html body #skin444.regions75[open] .skinChoices444[data-member=duy] button[data-skin=bao-luc-va-nghe-thuat]>span:not(.keyHint59){
+  letter-spacing:-.028em
+ }
+}
+
+/* Crew deck. Work lights pick out the three original rooms beneath the
+   shutters. Keep the camera, scene transitions and unlock signs intact. */
+@media(forced-colors:none){
+ html body:not(.ui57-contrast) #app #overlay #dialog:has(>#room57){
+  --hp-trace:linear-gradient(90deg,#180c06a8,transparent 6% 94%,#1b180dab);
+  --wash:var(--grain444),linear-gradient(110deg,#1d130bea 30%,#161b14ba 66%,#1a110dd1),
+   url(assets/xuan-ve.webp) 50% 19% / cover!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78{
+  --vault:url(assets/ban71/z2a.webp);
+  background:var(--grain444),linear-gradient(#2113058c,#130b07bd),var(--vault) center/cover;
+  box-shadow:inset 0 0 0 2px #130c05,inset 0 0 20px #080504
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78.t4{--vault:url(assets/film69/b3.webp)}
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78.t5{--vault:url(assets/ghost/thuthiem.webp)}
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .door78{
+  border-color:#9e7949;
+  background:var(--v10-bolt) left 3px top 3px/9px 9px no-repeat,
+   var(--v10-bolt) right 3px top 3px/9px 9px no-repeat,
+   var(--v10-ferrule) center top/52% 4px no-repeat,var(--v10-flange) top/100% 4px no-repeat,
+   var(--grain444),repeating-linear-gradient(0deg,#120d084f 0 2px,#f1b4640a 3px,transparent 4px 10px),
+   radial-gradient(ellipse at 50% 32%,#883c29a6,transparent 34%),
+   linear-gradient(180deg,#291707ed,#1a1912eb 49%,#100d08),var(--vault) center/cover
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .door78 small{
+  color:var(--v10-paper);letter-spacing:.015em;text-wrap:balance
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 #hall78 .wing78 button.mate57[aria-pressed=true] b{
+  background:var(--lab-live)!important;color:#271808!important;
+  border-color:#f9d18f!important;box-shadow:var(--lab-led)!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 :is(#captain997,#hallPrev78,#hallNext78){
+  background:var(--v10-bolt) left 5px center/9px 9px no-repeat,
+   var(--v10-bolt) right 5px center/9px 9px no-repeat,var(--v10-bronze)!important;
+  border-color:var(--v10-seam)!important;box-shadow:var(--v10-depth)!important;
+  color:var(--v10-paper)!important;letter-spacing:.03em!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78 .mod982:is(#hqUpgrade,#train78btn){
+  --light982:#ffc080;--base982:#662f1b;--accent:#aa6439;
+  border-color:var(--accent)!important;
+  background:var(--grain444),var(--v10-gouge),
+   linear-gradient(102deg,var(--base982),#221b11 65%,#130f0d 85%,#372719)!important;
+  box-shadow:var(--v10-depth),inset 3px 0 var(--accent)!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78 #train78btn.mod982{
+  --light982:#d4ee95;--base982:#455329;--accent:#91ac5c
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78 .mod982:is(#hqUpgrade,#train78btn):disabled{
+  --light982:#d5c39f;--base982:#322819;--accent:#645235
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .comm57{
+  background:var(--grain444),radial-gradient(ellipse at top left,#873b224a,transparent 46%),linear-gradient(102deg,#21170e,#12140e)!important;
+  border-top-color:var(--v10-seam)!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog #room57 .comm57 strong{color:var(--v10-moss)!important}
+ html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 #streetHubBtn{
+  background:var(--v10-ferrule) right 4px bottom 4px/17% 4px no-repeat,var(--grain444),
+   linear-gradient(100deg,#221909d1,#101609b4),url(assets/ban71/z0a.webp) center 76%/cover!important
+ }
+}
+
+/* Tools etched into the back of the existing inventory plates. These are
+   background inks only; the game still supplies ownership, price and rarity. */
+@media(forced-colors:none){
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip{
+  --brass:#c9a56a
+ }
+ .ldEquip :is(#buy-medkit,#gear-medkit){
+  --brass:#d36f47;
+  --tool:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23dc8151' stroke-width='2'%3E%3Cg transform='rotate(-14 40 40)'%3E%3Cpath d='M10 25H70V65H10ZM6 29H74V38H6ZM27 25V15H53V25M31 24V19H49V24M15 40V62H65V40M15 32H23M57 32H65'/%3E%3Cpath fill='%23dc8151' d='M36 34H44V43H53V51H44V60H36V51H27V43H36Z'/%3E%3C/g%3E%3C/svg%3E")
+ }
+ .ldEquip :is(#buy-armor,#gear-armor){
+  --brass:#c8b183;
+  --tool:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23e4bc84' stroke-width='2'%3E%3Cpath d='M40 71L18 63V44L9 32L14 13L28 8Q40 23 52 8L66 13L71 32L62 44V63ZM22 12L17 30L25 39L40 45L55 39L63 30L58 12M18 46L40 54L62 46M18 54L40 62L62 54M40 44V20L28 14M40 20L52 14M9 27L18 23M71 27L62 23M18 31L34 27M62 31L46 27'/%3E%3C/svg%3E")
+ }
+ .ldEquip :is(#buy-lens,#gear-lens){
+  --brass:#91ba75;
+  --tool:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23afd88b' stroke-width='2'%3E%3Ccircle cx='39' cy='40' r='33' stroke-dasharray='7 2'/%3E%3Ccircle cx='39' cy='40' r='29'/%3E%3Ccircle cx='39' cy='40' r='9' stroke-width='4'/%3E%3Cpath d='M13 40Q39 6 65 40Q39 74 13 40ZM39 15V24M39 56V65M19 40H24M54 40H59M24 20L29 27M49 27L54 20M24 60L29 53M49 53L54 60'/%3E%3C/svg%3E")
+ }
+ .ldEquip :is(#buy-boots,#gear-boots){
+  --brass:#dda76e;
+  --tool:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23f1b67a' stroke-width='2'%3E%3Cpath d='M22 11H50L47 37L37 47L50 63L69 61L70 51L62 45L42 52M47 37L62 45M37 47L29 52L12 49L14 38L21 36ZM12 49V58L29 61L33 57L46 70L70 67V61M17 50V55M24 51V56M46 63V67M53 64V68M61 64V67M24 18H50M31 25H48M31 31H48M31 37H47M4 27H15M7 32H12M2 22H18'/%3E%3C/svg%3E")
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip button.gear[id]:not(.selected){
+  border-color:color-mix(in srgb,var(--brass) 60%,#2c2718)!important;
+  box-shadow:var(--v10-depth),inset 3px 0 var(--brass)!important;
+  background:var(--grain444),var(--v10-gouge),linear-gradient(100deg,#211b12fb 40%,#10100ded 68%,#10100d94),
+   var(--tool,none) right 4px center / min(32%,92px) auto no-repeat,
+   linear-gradient(160deg,#512b1a,#383626 60%,#1d150f)!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip button.gear[id] b{
+  color:var(--v10-paper)!important;text-shadow:0 1px 2px #000
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip button.gear[id] small{
+  color:#e8d8b8!important;text-shadow:0 1px 2px #080502
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip button.gear[id]:enabled:not(.selected) span{
+  color:#cce795!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip button.gear[id]:disabled{
+  opacity:.88!important
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog.ldModal .ldEquip button.gear[id]:disabled span{
+  color:#e2b878!important
+ }
+}

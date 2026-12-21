@@ -1,5 +1,11 @@
 # Mỹ thuật · duyệt một khung trước khi làm cả cảnh
 
+## 10.3 · Đội thám hiểm cùng cảnh
+
+Duy dạng người là chuẩn. So ba người ở cùng đường đế, cùng tầm máy và cỡ hiển thị trong game. Giữ ngón tay ôm máy của Dũng, cổ tay cầm cung của Linh, kính và khối áo của Duy. Vàng nâu caro và xanh phấn vẫn đọc được dưới bóng rêu và đèn đỏ đất. Giữ kính xanh trơn của Quái 04, bỏ chấm đỏ và ống vai. Băng Đỏ 444 v04 cho bìa và tiêu đề cảnh. Dùng kiểu chữ đọc rõ cho thoại dài.
+
+Dùng lớp gốc GIMP để sửa sắc độ, đối chiếu với mẫu đứng đã duyệt. Không dùng Canva, ImageGen hay vẽ nhân vật mới bằng Canvas. Giữ trình vẽ game hiện có để phát hoạt ảnh. Giữ bóng lạnh ở vùng băng. Bình minh vàng cam, chiều đỏ đậm, đêm tối. Giữ vật liệu từng skin. Duyệt cảnh tổng hợp trước khi thay tài sản của bản chính.
+
 ## Visual 09 · chuẩn chung đã duyệt, mẫu mới chờ duyệt
 
 Đảo 08, Duy và Quái 04 là hai chuẩn. Đánh giá chung nhiều hạng mục trong một clip. Giữ diện tích đặt chân, chất mực, đèn và sinh hóa của Đảo 08, chiều cao, khớp và đường đế của Duy 04. Mẫu bố cục phố, cống, chợ, bến máy, dân, dị thể và skin ở P09 còn thử. Không thay hàng loạt hình trong bản thật khi chưa kiểm cùng cảnh, vùng va chạm và trạng thái kỹ năng. [D17 và P09](DECISION_LOG.md).

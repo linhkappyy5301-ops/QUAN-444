@@ -315,10 +315,16 @@
   const jumpTuck=jump?Math.sin(Math.PI*p):0;
   const summon=!teacher&&move==='ult'?power:0;
   const raise=!teacher&&move==='skill'?power:0;
-  const down=(summon*5.2-raise*1.8+land*3.9+hit*1.95+wind*1.15-bob+power*.6)*unit;
+  let down=(summon*5.2-raise*1.8+land*3.9+hit*1.95+wind*1.15-bob+power*.6)*unit;
   const shift=unit*(power*2.7-wind*1.9-2.4*hit+wave*.55);
-  const lean=.18*summon-.155*raise+(opt.lean??face*stride*(sprint?.123:.055))*face+.031*wave-.14*hit-.094*wind+.075*power+.147*land+
+  let lean=.18*summon-.155*raise+(opt.lean??face*stride*(sprint?.123:.055))*face+.031*wave-.14*hit-.094*wind+.075*power+.147*land+
    (jump?.16*(.5-p):0)+(dash?.21:0);
+  const gait=stride&&G.V10Motion&&!G.Q4J?.state?.reduce?
+   {phase:cycle%1,run:stride,travel:416*(opt.span||stride59[i].span)/h,move:sprint?'run':'walk'}:null;
+  if(gait){
+   G.V10Motion.pose(gait);
+   down=gait.sink*scale/400;lean=gait.tilt;
+  }
   place(c,id,0,0,h,face,alpha,0);
   const parts=teacher?suit:boots,legScale=teacher?1:.78;
   const travel=(opt.span||stride59[i].span)*scale*1.04/h;
@@ -335,7 +341,13 @@
    const ankle=[px+rest*(1-stride)+spread+brace*k+land*k*15,
     py-height-(jump?(j?46:27)*jumpTuck:0)-(dash&&!j?23:0)];
    let bend=0,roll=0;
-   if(stride){
+   if(gait){
+    const rate=scale/400,hy=400-(py-belt)/rate;
+    const f=G.V10Motion.stepFoot(gait,j,hy,27,46,height/rate);
+    ankle[0]=px+f[4]*rate;ankle[1]=py+(f[5]-400)*rate;
+    roll=f[6]/stride;
+    bend=Math.hypot(f[2]-(f[0]+f[4])/2,f[3]-(f[1]+f[5])/2)*rate;
+   }else if(stride){
     // Reuse the forward-facing shoe on both steps. Hold the heel or toe
     // steady during stance, then lift and bend on the return stroke.
     const s=j?nb?.l:nb?.r,phase=(cycle+(j?.5:0)+1)%1;

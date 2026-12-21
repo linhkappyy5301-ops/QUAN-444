@@ -1,6 +1,18 @@
 # Lộ trình theo điều kiện nghiệm thu
 
-**Đảo 08 đã duyệt. Chờ phản hồi bản tổng thể 09.** Theo [D17](DECISION_LOG.md), đánh giá chung các nhóm hình. Cần chuyển mẫu vào bản thử thực đầy đủ sau khi đối chiếu từng nhóm và giữ toàn bộ điều kiện vận hành. Bản chơi, thiết kế nhân vật 04 và các điều kiện mở vẫn giữ nguyên.
+## Ưu tiên sau 10.3
+
+1. Duy xem gói riêng và đánh giá chung độ đồng bộ, động tác, cách mở truyện, vùng lạnh, kho và khả năng đọc ở cỡ thật. Hoãn thay dàn dân. Không thêm điều hướng bằng phóng to đảo.
+2. Đo thời gian vào trận, bộ nhớ, độ trễ cảm ứng và âm thanh trên máy thật. Kiểm tra save qua bản sao ẩn danh, so thắng, thua, đổi tuyến, đổi skin, trở lại từ đấu trường. Giữ nguyên quyền sở hữu.
+3. Đối chiếu bản thảo tiếp theo và chọn điểm kể trong luồng hiện hữu. Nội dung riêng vẫn ở gói duyệt. Chỉ đưa bản chọn lọc sang nhánh phát hành khi Duy duyệt riêng.
+
+## Mốc trước
+
+**Đã duyệt hướng 04, 08 và 09. Chờ duyệt bản thử 10.** Đối chiếu [gói thử và phim](HANDOVER.md) trên Windows và iPhone thật. Tập trung vào tình trạng giật khi vào game, chạy đổi chiều, chữ trong kho, dân trong phố, giờ trời và độ rõ của đòn trong từng khu. Giữ khác biệt giữa vật liệu và vùng khí hậu.
+
+Sau phản hồi, chốt phạm vi hình được phép công bố, kiểm lại các bài trình duyệt gốc và so song song với bản đang chạy bằng hồ sơ thử. Giữ main và các nhánh đang mở nguyên trạng đến khi có quyết định phát hành.
+
+## Kế hoạch các mốc trước
 
 1. **Đảo và thao tác đầu.** So góc ngang 06 với góc cao 07, rồi xem chuyển động 08. Kiểm nhịp chớp, lớp che trên đường tàu, dân qua cầu, ánh đèn và tốc độ trên máy thật. Thử P, chế độ giảm chuyển động và đổi thẻ trình duyệt. Kiểm khu ở, đường qua cầu, độ rõ của Mắt Xanh, kính lúp và mép đảo. Bật và tắt giao diện, thử Nhận kèo, Trụ sở và kho cũ. Đã duyệt 08, cần kiểm các nút thật trên một nhánh thử riêng, bao gồm mọi lối vào còn lại của đảo đang chạy. Không biến mẫu tối giản thành thay đổi cơ chế.
 2. **Kiểm trong cảnh.** Dùng sân thử 05 để kiểm độ dịch chuyển xa gần. Giữ Duy 1m72 và quái 1m75. Đòn đánh tạm chấp nhận. Khi quay lại, làm rõ tỉ lệ, kiểm hai hướng, tiếp xúc với mục tiêu, vật cản và HUD trong bản chơi thử. Duyệt chuyển động riêng.

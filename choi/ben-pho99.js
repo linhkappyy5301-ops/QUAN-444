@@ -157,6 +157,7 @@ ready.catch(()=>{});
     // Use one CPU-backed texture, avoiding readback from GPU for every scanline.
     if (cv.style !== undefined) {
       g.putImageData(img,0,0);
+      window.V10Pho?.paving(g,area,day);
       return {atlas:cv};
     }
     // DOM-less software contexts can copy the entire source per draw.
@@ -892,7 +893,7 @@ function camera(dt){
  }
  const cut=lastArea!==zone||g.cut||lastHero!==hero.id;
  if(cut){cycle=0}
- else if(hero.running)cycle=(cycle+Math.min(44,Math.hypot(hero.x-hx,hero.z-hz))/146)%1;
+ else if(hero.running)cycle=(cycle+Math.min(44,Math.hypot(hero.x-hx,hero.z-hz))/(window.V10Pho?.stride||146))%1;
  hx=hero.x;hz=hero.z;lastHero=hero.id;
  camX=cut?x:mix(camX,x,u);zoom=cut?z:mix(zoom,z,u);anchor=cut?y:mix(anchor,y,u);
  if(Math.abs(camX-x)<.3)camX=x;if(Math.abs(zoom-z)<.001)zoom=z;if(Math.abs(anchor-y)<.3)anchor=y;
@@ -962,6 +963,7 @@ function lamp(o,p,h){
 function prop(o){
  const [id,x,z,height]=o,p=project(x,z),h=p.k*height,fore=z>=300;
  if(p.x<-h||p.x>W+h)return;
+ if(window.V10Pho?.scenery(c,id,p,h,fore))return;
  const im=fore?blurProps[id]:props[id];
  if(!im.width||!im.height)return;
  const w=h*im.width/im.height;
@@ -986,7 +988,7 @@ function ground(){
  s.addColorStop(0,'rgba(0,5,17,.4)');s.addColorStop(.28,'rgba(13,37,53,.06)');s.addColorStop(1,'rgba(2,11,19,.60)');
  }
  c.fillStyle=s;c.fillRect(0,plane,W,H-plane);
- if(area!==0)pier();
+ if(area!==0&&!window.V10Private)pier();
  if(day){
   for(let i=-4;i<5;i++){
    const p=project(i*412+126,-270);
@@ -1054,6 +1056,7 @@ function jacket(sheet){
 }
 function citizen(c,kind,x,y,h,dir,t,action,index){
  const i=kind==='an'?11:kind==='mi'?12:kind==='bay'?0:index;
+ if(window.V10Residents?.draw(c,x,y,h,i,reduce?0:t,!reduce&&action==='run',dir))return;
  const img=citizens[i];if(!img?.naturalWidth)return;
  const tick=reduce?0:t,phase=i*2.21;
  c.save();c.translate(x,y);
@@ -1072,6 +1075,7 @@ function citizen(c,kind,x,y,h,dir,t,action,index){
  c.restore()
 }
 function actor(kind,p,h,dir,action='idle',u=0,lev=0,index=0){
+ if(window.V10Pho && kind!=='fish' && kind!=='king')h*=window.V10Pho.figure;
  const {x,y}=p,en=kind==='fish'||kind==='king',fn=kind==='lead'?drawLeader:en?drawEnemy:citizen;
  if(x<-h*1.4||x>W+h*1.4)return;
  let sw=h*(en?.67:.41),dy=y-lev;
@@ -1101,9 +1105,14 @@ function drawLeader(c,kind,x,y,h,dir,tick,action){
  const skin=([skins?.current,skins?.currentDung,skins?.currentLinh][i]||'original');
  const moving=action==='run'&&!reduce, move=moving?'run':'idle', alpha=c.globalAlpha;
  const opt={i,height:h,face:dir,time:tick,move,cycle,run:+moving,sprint:+moving,span:h*1.09,alpha};
+ if(moving&&window.V10Pho){
+  opt.span=window.V10Pho.stride*h/(window.V10Pho.figure*[136,127,131,136,139,136][i]*1.04);
+  // Running is distinct from a resident's walking pace.
+ }
  c.save();
  try{
   c.translate(x,y);c.globalAlpha=1;
+  if(moving&&i<3&&skin!=='original'&&window.V10Motion?.draw(c,{...opt,skin}))return;
   if(!moving&&i<3&&!reduce)c.scale(1,1+.008*sin(tick*3));
   if(skin!=='original'){
    if(i===0){
@@ -1160,10 +1169,10 @@ function marker(s){
   oval(p.x,p.y,31*p.k,8*p.k,'#121d23aa');
   oval(p.x,p.y,31*p.k,8*p.k,color,1.25);
   if(s.name){
-   c.save();c.font='bold '+Math.round(14*k)+'px Arial,"DejaVu Sans",sans-serif';c.textAlign='center';
+   c.save();c.font='bold '+Math.round(14*k)+(window.V10Pho?'px BangDo444,':'px ')+ 'Arial,"DejaVu Sans",sans-serif';c.textAlign='center';
    const w=Math.min(166*k,c.measureText(s.name).width+18*k),lx=clamp(x,w/2+5,W-w/2-5);
    c.fillStyle='#071827ed';c.fillRect(lx-w/2,y+21*k,w,23*k);
-   c.fillStyle=color;c.fillText(s.name,lx,y+37*k,w-12*k);c.restore();
+   c.fillStyle=color;c.fillText(window.V10Pho?.name(s.name)??s.name,lx,y+37*k,w-12*k);c.restore();
   }
  }
  c.save();c.translate(x,y);c.scale(k,k);c.lineJoin='round';c.lineCap='round';
@@ -1285,9 +1294,10 @@ function crossing(q){
 }
 
 function scenery(){
- const key=[area,zone,day,camX,anchor,zoom].join('/');
+ const sky=window.V10Pho?.light(day,t,zone,reduce);
+ const key=[area,zone,day,camX,anchor,zoom,sky].join('/');
  const reusable=!hero.running&&view!=='intro';
- const paint=()=>{backdrop();ground();for(let o of objects)if(o[2]<300)prop(o)};
+ const paint=()=>{backdrop();ground();window.V10Pho?.bounce(c,{area,day,zone,W,H,plane,camX,project});for(let o of objects)if(o[2]<300)prop(o)};
  if(!reusable){paint();return}
  if(key!==cacheKey){
   if(!cache){cache=document.createElement('canvas');cache.width=canvas.width;cache.height=canvas.height}
@@ -1317,7 +1327,7 @@ function frame(state,dt){
  if(view==='intro'&&g.intro<0){
   crossing(clamp(1+g.intro/5.6,0,1));c.restore();return
  }
- scenery();incense();if(!reduce&&!day)splashes();
+ scenery();window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low});incense();if(!reduce&&!day)splashes();
  if(g.dest&&view==='walk'){
   const p=project(g.dest.x,g.dest.z);oval(p.x,p.y,24+sin(t*7)*4,8,'#ffe2a6a8',2)
  }

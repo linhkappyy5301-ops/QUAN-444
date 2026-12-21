@@ -68,7 +68,9 @@
   draw(c,i,'back',o);
   const t=o.time,p=o.p,wind=o.move==='attack',swing=Math.min(1,p*1.62),e=o.evo;
   let ok=false;
-  if(i===0&&G.Duy24){
+  if((o.move==='run'||wind)&&!o.still&&G.V10Motion?.draw(c,{...o,i,step,progress:swing,height:100,skin:id})){
+   ok=true;
+  }else if(i===0&&G.Duy24){
    ok=G.Duy24.paint(c,{time:t,move:o.action==='evolve'&&(e||id!==abyss)?'evolve':o.move,progress:wind?swing:p,evo:e,cycle:o.cycle,
     step,face:1,skin:id,height:100});
   }else if(i===2&&wind&&G.linhCast24){

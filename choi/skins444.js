@@ -460,6 +460,13 @@ function animate(ms){
   let action=attack&&p>=1?'idle':bound?'jump':move;
   const y=230-(still?0:jump?Math.sin(Math.PI*(t%1))*22:flight*8+(bound?10:0));
   g.clearRect(0,0,c.width,c.height);g.save();
+  // V10 · Use the same contact pose in the wardrobe as in combat.
+  if((run||attack)&&!still&&globalThis.V10Motion&&(hero===5||hero<3&&preview!=='original')){
+   g.save();g.translate(130,230);
+   const posed=globalThis.V10Motion.draw(g,{i:hero,skin:preview,evo,move,cycle,step,progress:p,time:t,
+    height:hero===5?(evo?193:172):hero?(evo?184:168):(evo?200:182)});
+   g.restore();if(posed){g.restore();continue}
+  }
   if(hero===3||hero===4){
    const bird=hero===3&&evo;
    // Flight uses a raised pivot above the soles, as in the street.
@@ -483,11 +490,11 @@ function animate(ms){
   }
   // Show the same gait in the wardrobe and the street. Scale the travel
   // with the preview so the feet keep their full stride on both canvases.
-  if(run&&!still&&preview==='original'&&globalThis.Q73Rig){
+  if((run||attack&&globalThis.V10Motion&&p<1)&&!still&&preview==='original'&&globalThis.Q73Rig){
    const height=hero===2?(evo?157:162):hero===1?(evo?175:162):(evo?196:180);
    const actual=evo?(hero===2?82:84):[75,70,72][hero];
    g.translate(hero===1?116:126,230);
-   const drawn=Q73Rig.draw(g,{i:hero,evo,move:'run',cycle,time:t,height,span:stride59[hero].span*height/actual});
+   const drawn=Q73Rig.draw(g,{i:hero,evo,move:run?'run':'attack',cycle,step,progress:p,time:t,height,span:stride59[hero].span*height/actual});
    g.restore();if(drawn)continue;g.save();
   }
   if(!ranged&&!still&&globalThis.Duy24){

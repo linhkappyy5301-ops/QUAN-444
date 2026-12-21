@@ -353,10 +353,34 @@ function enter(){
 }
 function rect(g,x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
 function sprite(g,im,x,y,h,flip=1){if(!im?.naturalWidth)return;const w=h*im.naturalWidth/im.naturalHeight;g.save();g.translate(x,y);g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()}
-function npcSprite(n,t){if(globalThis.QGhostResidents?.drawHub(c,n,t))return;const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
+// The same resident painter as Chuyến đò. Follow the classic atlas keys,
+// heights and facing rules even when QGhostResidents reseats the cast.
+const folk10 = {
+ 'chu-bay':[0,64], 'co-tu':[1,64], 'ong-sau':[2,64], hoa:[3,64],
+ bac:[4,64], 'ba-ve-chai':[5,64], 'be-ti':[6,48], 'anh-dai':[7,64],
+ 'g444-0':[1,62], 'g444-1':[0,65], 'g444-2':[8,66],
+ 'g444-3':[12,51], 'g444-4':[9,61], 'g444-5':[10,63]
+};
+function npcSprite(n,t){
+ const paint=globalThis.V10Residents?.draw,entry=folk10[n.art];
+ if(paint && entry){
+  const [index,height]=entry;
+  const nearHero=n.art.startsWith('g444-')&&Math.hypot(n.x-px,n.y-py)<130;
+  const facing=nearHero?(px<n.x?-1:1):n.face;
+  if(paint(c,n.x,n.y,height,index,t*.001,n.moving,facing))return;
+ }
+ if(globalThis.QGhostResidents?.drawHub(c,n,t))return;const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
 function heroSprite(t){
  const i=chosen||0,h=[75,70,72,75,78,75][i],tick=t*.001,cycle=phase%1;
  const costume=['current','currentDung','currentLinh'][i];
+ if(globalThis.V10Motion&&costume&&stride&&!globalThis.Q4J?.state?.reduce){
+  const skin=globalThis.Q444Skins?.[costume],sprint=vel>streetPace95.sprintAt;
+  if(skin&&skin!=='original'){
+   c.save();c.translate(px,py);
+   const painted=V10Motion.draw(c,{i,skin,height:h,face:dir,time:tick,move:sprint?'run':'walk',cycle,run:ease59(stride),span:sprint?92:68});
+   c.restore();if(painted)return;
+  }
+ }
  if(globalThis.Q73Rig&&!globalThis.Q4J?.state?.reduce&&(!costume||(globalThis.Q444Skins?.[costume]||'original')==='original')){
   c.save();c.translate(px,py);
   const sprint=vel>streetPace95.sprintAt,run=ease59(stride);
@@ -648,7 +672,7 @@ function skyline(){
  if(skylinePlate?.art!==roofs){
   const sky=document.createElement('canvas');sky.width=648;sky.height=192;
   const g=sky.getContext('2d');g.drawImage(roofs,0,0,648,192);
-  rect(g,0,0,648,192,'#09202e40');
+  rect(g,0,0,648,192,globalThis.V10Residents?'#78361855':'#09202e40');
   const v=g.createLinearGradient(0,0,0,192);
   v.addColorStop(.50,'#071820');v.addColorStop(.78,'#071820c0');v.addColorStop(1,'#07182000');
   g.globalCompositeOperation='destination-in';g.fillStyle=v;g.fillRect(0,0,648,192);
@@ -689,7 +713,8 @@ function canal(t){
  const y=area.y+ZH;
  if(y>cy+vh)return;
  const v=c.createLinearGradient(0,y,0,y+95);
- v.addColorStop(0,'#10282f');v.addColorStop(1,'#041017');
+ v.addColorStop(0,globalThis.V10Residents?'#282c19':'#10282f');
+ v.addColorStop(1,globalThis.V10Residents?'#0a100c':'#041017');
  c.fillStyle=v;c.fillRect(cx,y,vw,cy+vh-y);
  for(let i=0;i<92;i++){
   const a=area.x+hash(i+6)*ZW,b=y+hash(555+i)*112;
@@ -703,10 +728,10 @@ function waterEye(t){
  const q=t*.001,awake=proximity*(t?clamp(1.3-Math.abs((q%8.8)-2)*.76,0,1):.75);
  if(!awake)return;
  c.save();c.translate(x,y);c.globalAlpha=awake;
- lampGlow(c,0,1,57,'#27ffd2');
+ lampGlow(c,0,1,57,globalThis.V10Residents?'#aff642':'#27ffd2');
  c.fillStyle='#041f28';c.beginPath();c.ellipse(0,0,12,7,0,0,7);c.fill();
  c.save();c.scale(1,awake);c.beginPath();c.moveTo(-11,0);c.quadraticCurveTo(0,-10,11,0);c.quadraticCurveTo(0,10,-11,0);
- c.fillStyle='#6ff7cc';c.fill();
+ c.fillStyle=globalThis.V10Residents?'#cbfb55':'#6ff7cc';c.fill();
  const a=clamp((px-x)*.055,-4,4);
  c.fillStyle='#03323b';c.beginPath();c.ellipse(a,0,1.8,5,0,0,7);c.fill();
  rect(c,a-1,-2,2,1.5,'#fffad2');c.restore();
@@ -789,7 +814,7 @@ function streetFigure(x,y,n,t){
  }
  c.translate(-x,-y);
  // A hard, one-pixel cool rim on the unlit side preserves the figure in rain.
- c.shadowColor=n?'#92e4e16b':'#9aeae78f';
+ c.shadowColor=n?(globalThis.V10Residents?'#0000':'#92e4e16b'):'#9aeae78f';
  c.shadowOffsetX=lean<0?-1:1;
  if(n)npcSprite(n,t);else heroSprite(t);
  c.restore()
@@ -814,6 +839,13 @@ function drawWorld(t){c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#15181d';
  if(!arrivedAt)arrivedAt=t;
  const clock=globalThis.Q4J?.state?.reduce?0:t-arrivedAt;
  c.drawImage(scene,area.x,area.y);skyline();canal(clock);
+ // Match alley, market, workshop and quay independently. The wash only
+ // touches scenery, before the route, actors, lamps, labels and HUD.
+ if(globalThis.V10Residents && globalThis.V10World?.hub){
+  c.save();c.translate(cx,cy);
+  globalThis.V10World.hub(c,{W:vw,plane:vh,zone:[0,3,4,1][area.i],day:false});
+  c.restore();
+ }
  const grit=image('hem/grit');
  if(grit?.naturalWidth){
   if(!scene._textured){

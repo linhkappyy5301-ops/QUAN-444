@@ -1,5 +1,17 @@
 # Nhật ký phát triển
 
+## 21/12/2026 · Visual Remaster 10.1–10.3 · Thử riêng
+
+- 10.1 đồng bộ chu kỳ chân và cánh tay theo Duy gốc, thêm kiểm tra chân trụ, đòn tầm xa và mẫu trang phục.
+- 10.2 đưa màu mẫu Dũng, Linh đã duyệt vào hình đứng và hành động, đối chiếu trên Godot. Giữ lớp nguồn GIMP đi kèm bản riêng. Tạm ngừng thay kiểu cư dân.
+- 10.3 thêm cảnh mở màn có thể bỏ qua, tiếng màn trập ZzFX, kiểm tra bản đồ 5 khu và 34 trạng thái. Sửa nền đảo lặp, điểm đặt chân trong hẻm và xung đột phím Esc. Nội dung truyện và tệp hình riêng chỉ đi cùng gói thử.
+
+## 21/12/2026 · Visual Remaster 10 · Nhánh thử
+
+- Thử trên bản chơi 9.9.9d với trang riêng và dữ liệu trong bộ nhớ. Đảo 08, mẫu 04, phố 09, dân, quái và boss dùng lớp hiển thị theo vật liệu. Điều chỉnh dáng bước theo Duy cũ, giữ đòn gốc.
+- Bìa dùng Băng Đỏ 444 v04. Kho chia tên theo cụm và giữ bảng màu của từng bộ. Chỉnh bầu trời, ánh đèn, mặt đường, sương, tỉ lệ người và chi tiết máy theo từng khu.
+- Kiểm trên WebKitGTK và chín bộ kiểm logic. Xem [bàn giao](HANDOVER.md) về tư liệu riêng và giới hạn kiểm thử. Chờ duyệt chung.
+
 ## 21/12/2026 · Visual 09 · Duyệt tổng thể lần đầu
 
 - Đảo 08 đã được Duy duyệt cùng mẫu Duy/Quái 04. [D17](DECISION_LOG.md). Dựng bốn cảnh thử, mẫu sinh hoạt, quái, boss và màu skin theo cùng palette. Gửi bản chơi nhỏ độc lập và phim. Không dùng ImageGen hoặc dịch vụ tốn phí.

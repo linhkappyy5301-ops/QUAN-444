@@ -9,7 +9,7 @@
 | Người chơi làm gì | [Thiết kế game](GAME_DESIGN.md) · [Thế giới](WORLD_LORE.md) | Tách logic màn chơi khỏi truyện |
 | Hình nào được dùng | [Mỹ thuật](ART_BIBLE.md) · [Nhân vật](CHARACTER_BIBLE.md) · [Danh mục hình](ASSET_REGISTRY.md) | Một mẫu có duyệt và so sánh cùng góc |
 | Chạy thử và quay lại | [Kỹ thuật](TECHNICAL_BIBLE.md) · [Vấn đề](KNOWN_BUGS.md) | Bằng chứng trước và sau, không mất tiến trình |
-| Có cần cài công cụ mới | [Nghiên cứu](RESEARCH.md) | Chi phí, tác dụng, phép thử và điều kiện bỏ |
+| Có cần cài công cụ mới | [Công cụ 10.3](CONG-CU-103.md) · [Nghiên cứu](RESEARCH.md) | Chi phí, tác dụng, phép thử và điều kiện bỏ |
 
 ## Định nghĩa một cảnh đạt
 

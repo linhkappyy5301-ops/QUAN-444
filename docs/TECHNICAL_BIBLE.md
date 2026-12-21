@@ -1,5 +1,12 @@
 # Hướng dẫn kỹ thuật · bản 9.9.9d
 
+## 10.3 · Chạy trên bản sao 9.9.9d
+
+- Tách dữ liệu trước khi nạp script đầu bằng v10-preview.js. Mở chế độ khách. Nếu không tách được kho lưu thì dừng tải. Không thay khóa hoặc định dạng save. Giữ thứ tự 172 script và 103 CSS gốc cùng 57 ID. Tệp Duy-10.html của gói riêng đặt dữ liệu mở đầu và v10-reader.js sau thẻ đóng main, trước mua98.js để nhận phím trước keys59.js. Luôn thử cả nút Bỏ qua và Enter cuối. Nếu thiếu dữ liệu hay hộp thoại gốc của trình duyệt thì giữ luồng cũ.
+- node tests/remaster10.cjs qua chín bộ kiểm tách biệt, gồm lịch, giá, phục hồi lưu, 60 định nghĩa kỹ năng, hạng, boss, thử thách. node tests/stride101.cjs qua 5.984 mẫu chuyển động, 126 tư thế chân trụ và 4 chuỗi trang phục tầm xa. node tests/map103.cjs đối chiếu 5 khu ở 34 trạng thái, 13 biến thể lối ra, 28 vùng tương tác và 16 vị trí dân. Xem [lệnh tái tạo](CONG-CU-103.md).
+- WebKitGTK với hồ sơ giả 390×844 và 844×390. Xem hết 11 đoạn, thử bỏ qua, tới hướng dẫn, trụ sở, trang phục, phố, đối thoại rồi quay về. Ba phiên lần lượt 30, 20 và 13 thao tác. Không có lỗi tải, tràn chữ hoặc đổi dấu kiểm dữ liệu bên ngoài. Phím X11 ở 844×390 và sự kiện DOM ở 390×844, 1024×576. Kiểm CRC 816 tệp của gói riêng và mở lại 328 tài nguyên qua HTTP cục bộ.
+- Chưa đo FPS, bộ nhớ hay âm thanh trên iPhone và Windows thật. Chưa chơi liên tục mọi nhánh nhiệm vụ và mọi tổ hợp trang phục. Đừng suy kết quả thiết bị từ trình duyệt giả lập.
+
 ## Visual 09 · phạm vi kỹ thuật đã kiểm
 
 - Bốn khung phối cảnh dựng bằng mã từ 07, sân thử riêng gồm chuyển động phím, đòn trúng, chuyển dạng, cư dân, dị thể thử và so màu skin. Đảo giữ 08. Clip 36 giây 1440 × 810, 864 khung ở 24 fps. Không âm thanh.

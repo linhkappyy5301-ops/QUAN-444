@@ -1,5 +1,9 @@
 # Nhân vật · mốc đối chiếu trong game
 
+## Bộ ba · mẫu đã duyệt 10.2
+
+Trong bản so đứng 10.3, lấy Lê Duy người làm 100%, Khứa Dũng 93,3%, Phương Linh 96%. Đây là tỉ lệ trình bày. Đế giày chung một đường. Không nhân các hệ số này lần nữa vào ti-le999.js. Giữ Duy 1,72 m và dạng Quái 04 khoảng 1,75 m kể cả giáp. Tạm dừng thay tạo hình cư dân theo [D21–D22](DECISION_LOG.md).
+
 Thứ tự và tỉ lệ dưới đây theo [ti-le999.js](../choi/ti-le999.js). Đây là hệ số vẽ so với Duy dạng người. Không suy ra chiều cao thật từ số điểm ảnh.
 
 | Vị trí trong bảng | Nhân vật | Tỉ lệ | Dấu hiệu kiểm trên màn hình |
