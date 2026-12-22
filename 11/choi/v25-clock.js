@@ -65,7 +65,7 @@
   state.finished=true;state.reason='finished';write();return true;
  }
  function button(){
-  return '<button type="button" id="clock25" data-life="clock25" aria-haspopup="dialog"><span>Truyện</span><b></b></button>';
+  return '<button type="button" id="clock25" data-life="clock25" aria-haspopup="dialog"><span>Cốt truyện</span><b></b></button>';
  }
  function paint(){
   const b=D?.getElementById('clock25');
@@ -75,6 +75,7 @@
    'Lịch truyện · Tuần '+week+'/4 · '+shift+' ngày '+day+'/28 · Còn '+left+' lượt';
   b.title=full;b.setAttribute('aria-label',full);
   b.dataset.due=String(!finished&&left<=4);
+  const next=G.Q25Campaign?.plan?.();b.dataset.san=String(!!next&&!next.left&&!!next.go&&next.go!=='prizes');
   b.querySelector('b').textContent=finished?'Tự do':due?'Ra cổng':String(day).padStart(2,'0')+'/28';
  }
  // Run after the native first-week/new-week boat, the guided tour and any

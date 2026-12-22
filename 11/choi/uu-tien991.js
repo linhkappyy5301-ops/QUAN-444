@@ -9,6 +9,7 @@
  // Every destination opens a preview. Even on the loss screen the player
  // still decides whether to spend a turn, pay crystals, or change a branch.
  function follow(task){
+  if(task.action?.startsWith('story:'))return !!G.Q25Campaign?.go(task.action.slice(6));
   const life=G.Q72Life,role=task.hero??G.Q75.main;
   // Use the normal calendar reservation and board filter. The player
   // still chooses a hunt and confirms the captain before spending a turn.
@@ -55,6 +56,31 @@
   if(forge)return plan('forge992','Nâng chỉ số','Dùng '+stats.coins+' xu và '+stats.crystals+' tiêu bản. '+G.Q999.gainText(i)+'.',true);
   return plan('tree992','Luyện chiêu','Đủ '+skill.COST[n]+' tiêu bản. Chọn một trong hai nhánh ở tầng '+(n+1)+'. Đổi nhánh ở Xưởng Sắt miễn phí.',true);
  }
+ // Story first. While a chapter is still days away the same card trains the crew
+ // for its boss, so every shift moves toward the ending. Outfits come after.
+ function story(rows){
+  const p=G.Q25Campaign?.plan?.();if(!p||p.id==='set')return p;
+  const tag='Cốt truyện · Chương '+p.chapter+'/'+p.total,put=(weight,o)=>rows.push({weight,item:{tag,...o}});
+  const weak=[0,2,1].filter(i=>G.Q75.unlocked(i)&&p.forged[i]<4).sort((a,b)=>p.forged[a]-p.forged[b])[0];
+  const drill=weak==null||p.over?null:preparedness(weak,true);
+  if(p.id==='home'){put(1000,{id:'story',title:p.name,progress:'Sẵn sàng',advice:p.todo,action:'story:home',cta:p.cta});return p}
+  if(!p.left&&p.go){
+   const boss=p.id==='gate',tired=p.retry&&!p.drilled,short=!boss&&p.armor<72&&drill;
+   put(1000,{id:'story',title:p.name,progress:'Sẵn sàng',advice:p.todo+(boss?'':' Đang có +'+p.armor+'/72 máu chuẩn bị.'),action:'story:'+p.go,cta:p.cta});
+   if(boss)put(tired?1010:990,{id:'story-drill',title:'Đấu tập với Bảy Móc',progress:'Không tốn buổi',advice:'Trận này không tính chỉ số, chỉ cần quen đòn. Đấu tập thua cũng không lùi ngày.',action:'story:drill',cta:'Đấu tập'});
+   else{
+    if(short)put(p.retry||drill.ready?1010:995,{...drill,id:'story-forge',title:'Luyện để đấu Mắt Xanh',progress:'+'+p.armor+'/72 máu',advice:'Nâng chỉ số cho '+cast[drill.hero]+' để có thêm máu khi đấu. '+drill.advice});
+    put(990,{id:'story-drill',title:'Đấu tập với Mắt Xanh',progress:'Không tốn buổi',advice:'Tập né và đọc đòn trước. Thua ở đây không lùi ngày.',action:'story:eyetry',cta:'Đấu tập'});
+   }
+   return p;
+  }
+  // Waiting for the next chapter: any paid shift counts, so pick a useful one.
+  const progress=p.left?'Còn '+p.left+' buổi':'Đi săn',tail=p.id==='star'&&!p.left?'':' Mỗi kèo thắng hoặc việc lẻ là một buổi.';
+  const hunt={id:'story',title:p.name,progress,advice:p.todo+tail,action:'mission',cta:'Nhận kèo'};
+  if(!drill||p.id==='star'&&!p.left||!drill.ready&&p.round%2===0)put(1000,hunt);
+  else put(1000,{...hunt,hero:drill.hero,advice:p.todo+' '+(drill.ready?'Trước khi đi, nâng chỉ số cho '+cast[drill.hero]+'. ':'Buổi này nên kiếm đồ để nâng '+cast[drill.hero]+'. ')+drill.advice,action:drill.action,cta:drill.cta});
+  return p;
+ }
  function list(defeat=false){
   const P=G.Q82,T=G.Q75,L=G.Q72Life;
   if(!P||!T||!L)return [];
@@ -75,6 +101,7 @@
    add(160,'dig','Đào B3 đang dở','Còn '+(5-s.dig85.dug.length)+' nhát','Xong lượt đào này mới nhận được kèo khác. Đào trúng để lấy một dấu tuần.','mission','Đào tiếp');
    return sorted();
   }
+  const chapter=story(rows);
   const trio=owned(1)&&owned(2);
   const rank=ldRank(),cap=G.Q4H.cap(rank),canS=cap>=6;
   const roster=LD.roster75,items=P.outfits(),skins=new Map(items.map(o=>[o.id,o]));
@@ -195,6 +222,8 @@
     advice=o.steps+'. Săn mẫu S+ và ít nhất hai loài. Có thể tính mẫu lặp.';action='hunt';cta='Xem tiêu bản';
    }
    const label=cast[i]+' · '+o.name;
+   // The original set is the road to the last chapter once the four weeks are over.
+   if(chapter?.id==='set'&&G.Q25Awards.collection().missing.includes(id))points+=300;
    add(points,'skin-'+id,label.length<=26?label:o.name,have+'/'+need+' '+o.unit,advice,action,cta,i,id);
   }
   const lacking=cast.map((_,i)=>i).filter(i=>has(i)&&!P.buyable(i));

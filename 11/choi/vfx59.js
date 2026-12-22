@@ -396,11 +396,12 @@
 
  function status(t){
   if(!t||t.dead||!inView(t.x,t.y,120))return;
-  const tag=links.find(b=>b.marked.includes(t)),iceTime=t.frozen||0;
+  const tag=links.find(b=>b.marked.includes(t)),el=G.Q30He?.of(t),iceTime=t.frozen||el&&t.he30.left||0;
   if(!tag&&!iceTime)return;
   const [x,y]=pos(t,t.type==='fly'?27:0);
   spin(x,y,0);
-  if(iceTime>0){
+  if(iceTime>0&&el)G.Q30He.hold(ctx,el,t===boss?132:G.Q59Size?.height(t)||46,tick,cap(iceTime*3)*.95,J.reduce);
+  else if(iceTime>0){
    ctx.globalAlpha=cap(iceTime*3)*.85;
    for(let j=-1;j<=1;j++)facet(j*14,4,j?7:5,j?27:16,j*.47,ice);
   }
@@ -549,7 +550,7 @@
   }
   for(const t of enemies)status(t);status(boss);
   if(shield>0){
-   const [x,y]=pos(player,34),shade=(active===2&&cosmetic(2))||ice;
+   const [x,y]=pos(player,34),shade=(active===2&&(cosmetic(2)||G.Q30He?.worn()?.pal))||ice;
    spin(x,y,0);
    ctx.globalAlpha=.72*cap(shield*3);
    for(let j=0;j<8;j++){

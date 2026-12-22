@@ -42,7 +42,7 @@ function smash(x,y,r,mult,col,opt={}){
   if(opt.skip?.has?.(e))continue;
   if(deal(e,(p?.atk||20)*mult,true))n++;
   if(opt.stun&&alive(e))e.stun=Math.max(e.stun||0,strong(e)?opt.stun*.4:opt.stun);
-  if(opt.freeze&&alive(e)){const f=strong(e)?opt.freeze*.4:opt.freeze;e.frozen=Math.max(e.frozen||0,f);e.stun=Math.max(e.stun||0,f)}
+  if(opt.freeze&&alive(e)){const f=strong(e)?opt.freeze*.4:opt.freeze;e.frozen=Math.max(e.frozen||0,f);e.stun=Math.max(e.stun||0,f);if(active===2)G.Q30He.tag(e)}
   if(opt.mark&&alive(e))e.marked=Math.max(e.marked||0,opt.mark);
   if(opt.knock&&alive(e)&&!strong(e)){const d=dist(e,{x,y})||1;try{moveO(e,(e.x-x)/d*opt.knock,(e.y-y)/d*opt.knock,14)}catch{}}
   if(opt.dot&&alive(e))dot(e,opt.dot);
@@ -191,7 +191,7 @@ function linhBurst(k,power=1){
  const p=party[2]||party[active],x=player.x,y=player.y;
  if(k===0){shield=Math.max(shield,3);smash(x,y,180,.5*power,CRYS[0],{freeze:2});}
  else if(k===1)smash(x,y,160,1.45*power,CRYS[1],{stun:.65,bits:24});
- else{heal(p,p.maxhp*.08*power);const e=targets(player,240)[0];if(e){deal(e,(p.atk||20)*.8*power,true);e.frozen=Math.max(e.frozen||0,strong(e)?1.2:3);e.stun=Math.max(e.stun||0,strong(e)?1.2:3);try{ring(e.x,e.y,CRYS[2],60,.4)}catch{}}}
+ else{heal(p,p.maxhp*.08*power);const e=targets(player,240)[0];if(e){deal(e,(p.atk||20)*.8*power,true);e.frozen=Math.max(e.frozen||0,strong(e)?1.2:3);e.stun=Math.max(e.stun||0,strong(e)?1.2:3);G.Q30He.tag(e);try{ring(e.x,e.y,CRYS[2],60,.4)}catch{}}}
 }
 
 // Trước và sau mỗi lần ra chiêu thành công.

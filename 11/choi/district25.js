@@ -126,7 +126,7 @@ function support(i){
  if(i>=6)return globalThis.Q27Fight?.support(i);
  if(i>=3)return globalThis.Q72Duo.support(i);
  if(i===1){if(buffs.length<3)buffs.push(6);else buffs[buffs.indexOf(Math.min(...buffs))]=6;if(combatHits)gainCharge(11);for(let e of targets(p,175))e.marked=Math.max(e.marked,3);ring(p.x,p.y,'#8bf8d8',120,.5);flash=.14;toast('FLASH ×'+buffs.length+' · SỨC MẠNH / TỐC ĐÁNH');sound(780,.12,'square',.035)}
- else if(i===2){const tint=globalThis.Q59FX?.cosmetic?.(i);shield=5;for(let e of targets(p,190)){e.stun=e.frozen=e===boss?1.8:3.4;burst(e.x,e.y,tint?.[2]||'#d7f6ff',12)}ring(p.x,p.y,tint?.[0]||'#d8f3ff',170,.75);toast('THẠCH ANH TRẮNG · KHIÊN + KẾT TINH');sound(880,.27,'sine',.06)}
+ else if(i===2){const tint=globalThis.Q59FX?.cosmetic?.(i);shield=5;for(let e of targets(p,190)){e.stun=e.frozen=e===boss?1.8:3.4;Q30He.tag(e);burst(e.x,e.y,tint?.[2]||Q30He.color('#d7f6ff'),12)}ring(p.x,p.y,tint?.[0]||Q30He.color('#d8f3ff'),170,.75);toast('THẠCH ANH TRẮNG · KHIÊN + '+Q30He.words());sound(880,.27,'sine',.06)}
  else{for(let e of targets(p,145))e===boss?hitBoss(48,false):hitEnemy(e,39,false);ring(p.x,p.y,globalThis.Q59FX?.cosmetic?.(0)?.[0]||'#bdff64',135,.4);toast('QUÁI! lêDUY · ĐỘT KÍCH');sound(210,.17,'sawtooth',.05)}
 }
 function hurt(n){if(globalThis.Q18Duy?.guard(n))return;if(player.dash>0&&n>0)globalThis.Q76Beat?.contact();if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1));globalThis.Q75?.enemyDamage(n);p.hp=Math.max(0,p.hp-n);player.inv=.8;shake=.17;burst(player.x,player.y,'#ff647d',12);sound(90,.15,'sawtooth',.06);if(ldGear==='medkit'&&!ldKitUsed&&p.hp&&p.hp<p.maxhp*.4){p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;toast('TÚI CỨU THƯƠNG · +35 HP')}else toast('−'+n+' HP');if(!p.hp)finish(false)}
@@ -253,10 +253,10 @@ const sweepShots76=(()=>{
     }else if(q.duo)globalThis.Q72Duo.collide(q,victim);
     else if(victim===boss){
      hitBoss(q.dmg);
-     if(q.evo&&q.type==='arrow')victim.stun=victim.frozen=1.2;
+     if(q.evo&&q.type==='arrow'){victim.stun=victim.frozen=1.2;Q30He.tag(victim)}
     }else{
      hitEnemy(victim,q.dmg,true,q);
-     if(q.evo&&q.type==='arrow')victim.stun=victim.frozen=2.1;
+     if(q.evo&&q.type==='arrow'){victim.stun=victim.frozen=2.1;Q30He.tag(victim)}
      if(q.type==='scan')victim.marked=3;
     }
    }
@@ -894,7 +894,7 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  ctx.restore();
 }
 
-function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);const infant=i===6;shadow3(o.x,o.y,infant?11:isPlayer?19:16);if(isPlayer){globalThis.Q802Quay?.key(q,i);if(shield)light(q[0],q[1]-(infant?16:30),infant?26:45,'#afe9ff65');const tint=globalThis.Q59FX?.cosmetic?.(i)?.[0]||chars[i].color;if(over)light(q[0],q[1]-30,54,tint+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=tint;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],infant?15:21,infant?7:10,0,0,7);ctx.stroke()}
+function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);const infant=i===6;shadow3(o.x,o.y,infant?11:isPlayer?19:16);if(isPlayer){globalThis.Q802Quay?.key(q,i);if(shield)light(q[0],q[1]-(infant?16:30),infant?26:45,i===2?Q30He.color('#afe9ff')+'65':'#afe9ff65');const tint=globalThis.Q59FX?.cosmetic?.(i)?.[0]||(i===2?Q30He.color(chars[2].color):chars[i].color);if(over)light(q[0],q[1]-30,54,tint+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=tint;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],infant?15:21,infant?7:10,0,0,7);ctx.stroke()}
  let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);actor57(i,o,t,q,pose,h,moving,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1,isPlayer);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
 // Keep parked bikes visible as cover, but ease them back under a nearby fighter.
 function streetCover60(b,t){

@@ -214,13 +214,13 @@
      const n=((arrows.get(e)||0)+1)%3;arrows.set(e,n);
      if(n===0){
       const freeze=strong(e) ? .6 : 1.5;
-      e.frozen=Math.max(e.frozen||0,freeze);e.stun=Math.max(e.stun||0,freeze);
-      if(!G.Q4J?.state?.reduce)ring(e.x,e.y,'#b3edff',44,.28);
+      e.frozen=Math.max(e.frozen||0,freeze);e.stun=Math.max(e.stun||0,freeze);G.Q30He.tag(e);
+      if(!G.Q4J?.state?.reduce)ring(e.x,e.y,G.Q30He.color('#b3edff'),44,.28);
      }
     }
     if(basic&&right(4))recover(.6);
     if(basic&&left(0)&&++volley%3===0)for(const o of targets(e,260).filter(x=>x!==e).slice(0,2)){hitAs(o,(T?.unit(o,p.atk)||p.atk)*.5);try{ring(o.x,o.y,'#dff4ff',20,.2)}catch{}}
-    if(left(2)&&frozen0&&e.dead)T?.smash(e.x,e.y,80,.4,'#b3edff',{freeze:1,bits:14});
+    if(left(2)&&frozen0&&e.dead)T?.smash(e.x,e.y,80,.4,G.Q30He.color('#b3edff'),{freeze:1,bits:14});
    }else if(i===3){
     if(basic&&left(0)){const o=targets(e,160).find(x=>x!==e);if(o){hitAs(o,(T?.unit(o,p.atk)||p.atk)*.6);try{ring(o.x,o.y,'#cfe6ff',18,.18)}catch{}}}
     if(mark&&left(1)&&!e.dead)e.stun=Math.max(e.stun||0,.3);
@@ -261,7 +261,7 @@
    try{
     if(active===0&&left(1)&&near&&ready2('gai',1.5)){hitAs(near,c.atk*1.5,true);G.Q4J?.num(near.x,near.y,70,'GAI PHẢN','#ff7a6e',true)}
     if(active===1&&right(1)&&ready2('flash',4))T?.smash(player.x,player.y,130,.3,'#fff6c9',{stun:1,bits:16});
-    if(active===2&&right(1)&&near&&ready2('pl',3)){near.frozen=Math.max(near.frozen||0,strong(near)?.4:1);near.stun=Math.max(near.stun||0,strong(near)?.4:1);ring(near.x,near.y,'#b3edff',40,.3)}
+    if(active===2&&right(1)&&near&&ready2('pl',3)){near.frozen=Math.max(near.frozen||0,strong(near)?.4:1);near.stun=Math.max(near.stun||0,strong(near)?.4:1);G.Q30He.tag(near);ring(near.x,near.y,G.Q30He.color('#b3edff'),40,.3)}
     if(active===2&&right(2)&&blocked)for(const o of targets(player,320).slice(0,3)){hitAs(o,c.atk,true);ring(o.x,o.y,'#dff4ff',26,.25)}
     if(active===3&&right(2)&&near&&ready2('dao',2)){hitAs(near,c.atk*1.2,true);hitAs(near,c.atk*1.2,true);G.Q4J?.num(near.x,near.y,70,'PHẢN DAO','#cfe6ff',true)}
     if(active===4&&right(1)&&near&&ready2('phe',1)){near.curse72=Math.max(near.curse72||0,3);T?.dot(near,{kind:'burn',k:.35,dur:3})}

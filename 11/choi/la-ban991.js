@@ -30,7 +30,7 @@
   card.tabIndex=0;card.setAttribute('role','button');card.title='Xem nhiệm vụ, dấu tuần và phần thưởng';
   card.setAttribute('aria-label','Nhiệm vụ hiện tại · '+task.title+' · '+task.progress);
   card.classList.add('now991');
-  card.innerHTML='<div class="task991"><small>Nhiệm vụ hiện tại'+(pinned?' · Đã ghim':'')+'</small><b>'+safe(task.title)+'</b></div>'+
+  card.innerHTML='<div class="task991"><small>'+safe(task.tag||'Nhiệm vụ hiện tại')+(pinned?' · Đã ghim':'')+'</small><b>'+safe(task.title)+'</b></div>'+
    '<div class="count86"><strong>'+Math.min(4,state.clues)+'/4 dấu tuần</strong><div aria-hidden="true">'+[1,2,3,4].map(i=>'<i class="'+(i<=state.clues?'lit':'')+'"></i>').join('')+'</div></div>'+
    '<p><span>'+safe(task.progress)+'</span>　'+safe(task.cta)+'  ›</p>';
   card.onclick=()=>{if(!$('tour788'))showTasks(root)};
@@ -101,6 +101,8 @@
    action:'Vào sân tập',run:()=>startPractice(root)}];
   const state=life.read(),night=state.slot%2,task=chosenTask(),cl=Math.min(4,state.clues);
   return [
+   {target:at('#clock25'),tag:'Đích đến',title:'Đi theo cốt truyện',
+    body:'Mỗi buổi đi qua, truyện tiến thêm một chút cho tới khi gặp <b>Mắt Xanh</b>. Thua kèo thì lùi một ngày, đồ vẫn giữ. Bấm <b>Cốt truyện</b> để xem đang ở chương nào.'},
    {target:at('.shift72'),tag:'Lịch mỗi ngày',title:night?'Còn một lượt tối':'Hai lượt mỗi ngày',
     body:'Mỗi buổi làm được <b>một việc</b>. Mở <b>Nhận kèo</b> để săn quái hoặc <b>Việc lẻ</b> để kiếm xu và tiêu bản.'+(G.Q75.unlocked(2)?'':' Thắng 2 kèo Săn quái, Linh tự vào đội.')},
    {target:at('[data-life=street99]'),tag:'Dạo phố miễn lượt',title:'Tìm dấu ! trên phố',

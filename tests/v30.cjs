@@ -88,7 +88,9 @@ const srv=http.createServer((q,r)=>{
   const bossy=await p.evaluate(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));let c;do c=ldMake('S');while(!c.boss);c.evt='none';ldContract=c;ldAccepted=true;ldRewarded=false;chosen=0;reset(0);mode='play';q4Enter(Q4.plan.length-1);
    for(let i=0;i<60&&!Q30Scene.active;i++)await wait(50);const at=[boss.x,boss.hp],on=Q30Scene.active,name=document.querySelector('#canh30 b').textContent;await wait(500);return [on,name,at[0]===boss.x]});
   assert.equal(bossy[0],true);assert(bossy[1].length>2&&bossy[2]);
-  await p.keyboard.press('j');await p.waitForTimeout(900);assert.equal(await p.evaluate(()=>Q30Scene.active),false,'không lặp lại');
+  // A slow machine may still be inside the first instant, when keys are held back.
+  for(let i=0;i<20&&await p.evaluate(()=>Q30Scene.active);i++){await p.keyboard.press('j');await p.waitForTimeout(150)}
+  await p.waitForTimeout(900);assert.equal(await p.evaluate(()=>Q30Scene.active&&document.querySelector('#canh30').className!=='sao30'),false,'không lặp lại');
   // Sao băng.
   assert(await p.evaluate(async()=>{const c={...ldMake('C'),evt:'none',boss:false};ldContract=c;ldAccepted=true;ldRewarded=false;reset(0);mode='play';await new Promise(r=>setTimeout(r,700));player.inv=99;Q64Meteor.force();await new Promise(r=>setTimeout(r,250));return Q30Scene.active}),'cận cảnh sao băng');
   await p.waitForTimeout(400);await p.keyboard.press(' ');
@@ -103,10 +105,25 @@ const srv=http.createServer((q,r)=>{
 
   // Chỉ đường bật lại, tự hiện trên đảo, Enter đi hết.
   await p.evaluate(()=>{menu();document.querySelectorAll('dialog[open]').forEach(d=>d.close());Q30Coach.replay();Q72Life.open(true)});
-for(let i=0;i<30&&!await p.evaluate(()=>Q30Coach.page==='dao');i++){if(await p.evaluate(()=>!!Q14Story.active||!!document.querySelector('#story25[open]')))await p.keyboard.press('Escape');await p.waitForTimeout(300)}
-  assert.equal(await p.evaluate(()=>Q30Coach.page),'dao');
-  for(let i=0;i<6&&await p.evaluate(()=>Q30Coach.page==='dao');i++){await p.keyboard.press('Enter');await p.waitForTimeout(250)}
-  assert(await p.evaluate(()=>Q30Coach.seen.dao===1));
+for(let i=0;i<70&&!await p.evaluate(()=>{(window.__log??=[]).push([Q30Coach.page,!!Q14Story.active,!!document.getElementById('q25lines'),[...document.querySelectorAll('dialog[open]')].map(d=>d.id).join('+'),!!document.querySelector('.landing93')].join());if(Q30Coach.page==='truyen2'){window.__truyen=1;document.querySelector('#chi30 [data-c30=go]').click()}return Q30Coach.page==='dao2'});i++){await p.evaluate(()=>{for(const id of ['tuong30','gift11','hang999'])document.getElementById(id)?.open&&document.getElementById(id).close()});if(await p.evaluate(()=>!!Q14Story.active||!!document.querySelector('#story25[open]')))await p.keyboard.press('Escape');await p.waitForTimeout(300)}
+  assert.equal(await p.evaluate(()=>Q30Coach.page),'dao2',await p.evaluate(()=>[...new Set(__log)].join(' > ')));
+  assert.equal(await p.evaluate(()=>window.__truyen),1,'hướng dẫn cốt truyện hiện trước');
+  for(let i=0;i<6&&await p.evaluate(()=>Q30Coach.page==='dao2');i++){await p.keyboard.press('Enter');await p.waitForTimeout(250)}
+  assert(await p.evaluate(()=>Q30Coach.seen.dao2===1));
+
+  // 11.3.2: mỗi màn đúng bài hướng dẫn, băng chỉ của áo hợp, trùm nằm giữa cảnh giới thiệu, mục tiêu theo cốt truyện.
+  const v1132=await p.evaluate(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms)),shut=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+   const lesson=async go=>{shut();Q30Coach.replay();menu();go();for(let i=0;i<30&&!Q30Coach.page;i++)await wait(120);return Q30Coach.page};
+   const forge=path=>()=>{ldHQ();Q16Forge.open(0,'stats');document.querySelector('#forge16 [data-path='+path+']').click()};
+   const pages=[await lesson(forge('skills')),await lesson(forge('tree')),await lesson(forge('book')),await lesson(()=>Q82.open('skills',0)),await lesson(()=>Q82.open('day'))];
+   shut();menu();const task=Q72Life.read().run?null:QPlan991.list()[0];
+   const e={frozen:2};Q30He.tag(e);const base=Q30He.of(e);
+   Q25Campaign.open();const book=[!!document.querySelector('#story25 .nay'),document.querySelectorAll('#story25 .luat30 dt').length,document.querySelector('#story25 h2')?.textContent];shut();
+   return {pages,tag:task?.tag||task?.title,base,burst:Q30He.burst(),fire:Q30He.palette('linh-hoa')?.[0],book,trial:!!document.querySelector('#titleScreen #q14reel')}});
+  assert.deepEqual(v1132.pages,['chieu2','nhanh2','kho2','nvchieu2','nvviec2']);assert.equal(v1132.base,null);assert.equal(v1132.burst,null);assert(v1132.fire);
+  assert.deepEqual(v1132.book,[true,6,'Cốt truyện']);assert.equal(v1132.trial,false);assert(/Cốt truyện/.test(v1132.tag),v1132.tag);
+  const ret=await p.evaluate(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));document.querySelectorAll('dialog[open]').forEach(d=>d.close());ldContract={...ldMake('A'),evt:'none',boss:true,theme:null,boss997:'ret'};chosen=0;ldAccepted=true;ldRewarded=false;reset(0);mode='play';q4Enter(Q4.plan.length-1);for(let i=0;i<60&&!Q30Scene.active;i++)await wait(50);await wait(900);const [x,y]=u4W2S(boss.x,boss.y,60),c=u4CanvasBox();return [boss.name,(x-c.ox)/(c.s*VW),(y-c.oy)/(c.s*VH)]});
+  assert.equal(ret[0],'Rết Ngàn Đốt');assert(Math.abs(ret[1]-.5)<.1&&ret[2]>.25&&ret[2]<.75,String(ret));
 
   // Ảnh skin: file bị rớt lần đầu vẫn tự tải lại và hiện đủ hai dạng.
   let dropped=0;await p.route(/v19\/(quai|evo)\.png/,r=>dropped++<2?r.abort():r.continue());

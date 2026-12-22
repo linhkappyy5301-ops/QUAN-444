@@ -6,6 +6,8 @@
   original:[[111,139,194,231,153,68,157,218],[135,138,226,272,176,77,184,203]],
  };
  const colour=['#c5f6ff','#d28bff','#44daff'],edge=['#2394ce','#7527c2','#1761c7'];
+ // Fire, thunder, gold and moon outfits tint their own arrowheads and orbiting gems.
+ let dress=null;
  const s=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)};
  function mask(c,source,points){
   c.save();c.beginPath();c.moveTo(points[0],points[1]);
@@ -16,11 +18,12 @@
   c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=t;c.lineWidth=w;c.stroke();
  }
  function jewel(c,x,y,r,idx,angle){
+  const own=dress;
   c.save();c.translate(x,y);c.rotate(angle);
   c.beginPath();c.moveTo(-r,0);c.lineTo(0,-r*1.65);c.lineTo(r,0);c.lineTo(0,r*1.65);c.closePath();
-  c.fillStyle=edge[idx];c.fill();c.lineWidth=1.6;c.strokeStyle=colour[idx];c.stroke();
+  c.fillStyle=own?own[1]:edge[idx];c.fill();c.lineWidth=1.6;c.strokeStyle=own?own[0]:colour[idx];c.stroke();
   c.beginPath();c.moveTo(-r*.9,0);c.lineTo(0,-r*1.61);c.lineTo(.42*r,0);c.lineTo(0,.68*r);c.closePath();
-  c.fillStyle='#f5ffff';c.fill();c.restore();
+  c.fillStyle=own?own[2]:'#f5ffff';c.fill();c.restore();
  }
  function pivot(c,x,y,a){c.translate(x,y);c.rotate(a);c.translate(-x,-y)}
  function release(c,k,rig,src,id){
@@ -69,7 +72,7 @@
    if(!cell||!api?.linInk)return false;
    const draw=s(k/.30)-s((k-.31)/.14),snap=s((k-.32)/.10)-s((k-.44)/.47);
    const rise=Math.sin(k*Math.PI);
-   c.save();
+   c.save();dress=G.Q30He?.palette(skin)||null;
    try{
     c.globalAlpha=alpha;c.scale(face*h,h);
     c.translate(-5*draw-8*snap,-(evo?11+8*rise:0));
@@ -88,7 +91,7 @@
      jewel(c,tip,-122,5+4*draw,id,Math.PI/2);
     }
     return true;
-   }finally{c.restore()}
+   }finally{dress=null;c.restore()}
   }
   const rig=rigs[skin]?.[form];
   if(!rig)return false;

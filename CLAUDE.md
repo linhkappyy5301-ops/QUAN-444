@@ -95,3 +95,6 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Never reduce combat effects, damage numbers or shake: the owner likes them as they are. Tidy text only.
 - 11.3: `BRINGHEAVENTOYOU` is written `HEAVEN` in narrow slots. Hero poses run on the display clock (`live` in v20-clock.js); do not put them back on 24 fps. Boss camera zooms back in (`can-chien99.js`).
 - 11.3.1: the owner rejected the 11.1 spatial audio (murmur, growls, hum, fanfare, new rain). `v30-am.js` is gone; keep the 11.0 sounds and do not add ambience like it again. Xác Thiên Thần plays intro + beat only, never the rap sections. Trốn Khỏi… keeps its 11.1 order.
+- 11.3.2: story comes first. `QPlan991.list()` puts the next chapter (`Q25Campaign.plan()`) on top until the first Mắt Xanh ending, with training tasks when the crew is weak; outfits come after. The story book is called "Cốt truyện". No "Thử cảnh" buttons.
+- 11.3.2: ice visuals belong to Linh's original, Băng and Diều Cá outfits only. Any new Linh freeze must call `Q30He.tag(e)`; `frozen` stays as the mechanic.
+- 11.3.2: each screen owns its lesson in `v30-chi.js`. New screens need their own page, never a shared vague selector.

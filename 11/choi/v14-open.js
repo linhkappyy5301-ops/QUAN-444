@@ -256,7 +256,7 @@
  }
  G.Q14Open={start,tip,get active(){return !!active}};
  const launch=D.createElement('button');launch.type='button';launch.id='q14reel';launch.textContent='Thử cảnh';
- launch.setAttribute('aria-haspopup','dialog');el('titleScreen').append(launch);
+ launch.setAttribute('aria-haspopup','dialog'); // 11.3.2: kept off the title screen; the lab only hosts shared parts.
  const lab=D.createElement('dialog');lab.id='q14rush';lab.setAttribute('aria-label','Thử cảnh');
  lab.innerHTML='<h2>Thử cảnh</h2><nav><button data-preview="open">01 ・ Mắt Xanh</button><button data-preview="train">02 ・ Chú Sáu</button><button data-preview="fall">03 ・ Sao Băng</button><button data-preview="gate">04 ・ Kẻ Gác Cổng</button></nav><p>Xem trước có tiết lộ tình tiết. Thử riêng từng cảnh không tốn lượt và không đổi tiến độ.</p><button data-close>Trở về</button>';
  D.body.append(lab);launch.onclick=()=>{if(!lab.open&&!G.Q14Story.active)lab.showModal()};

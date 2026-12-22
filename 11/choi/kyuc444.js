@@ -138,7 +138,7 @@ hitEnemy=function(e,n,own=true){
  const fin=!!(globalThis.Q4J&&Q4J.state.fin);
  _hit(e,n,own);
  if(own&&K.vamp&&fin&&active===0){const c=P();c.hp=Math.min(c.maxhp,c.hp+4)}
- if(own&&K.frost&&active===2&&!e.dead&&Math.random()<.22){e.frozen=Math.max(e.frozen||0,1.4);e.stun=Math.max(e.stun||0,1.4)}
+ if(own&&K.frost&&active===2&&!e.dead&&Math.random()<.22){e.frozen=Math.max(e.frozen||0,1.4);e.stun=Math.max(e.stun||0,1.4);Q30He.tag(e)}
  if(own&&K.splash&&active===1&&!K.inSplash){K.inSplash=true;try{for(const o of enemies)if(o!==e&&!o.dead&&dist(o,e)<58)hitEnemy(o,n*.4,false)}finally{K.inSplash=false}}
  if(e.dead&&own&&K.boom&&!K.inBoom){K.inBoom=true;try{ring(e.x,e.y,'#ffb86a',70,.3);for(const o of enemies)if(!o.dead&&dist(o,e)<75)hitEnemy(o,14*K.boom,false)}finally{K.inBoom=false}}
 };

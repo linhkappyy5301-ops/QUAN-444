@@ -127,9 +127,9 @@ function trySkill(index,s){const p=party[active];
  if(active===0&&globalThis.Q999)return globalThis.Q999.duyLeap(p,s,spend);
  if(active===0){const list=targets(player,over>0?132:102).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){if(damage(e,p.atk*(over>0?2.2:1.6))===false)continue;e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,marine('#d9806c'),130,.5);q4Sfx('heavy')}
  else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('QUÉT DỊ THỂ TRƯỚC KHI TRIỆU HỒI');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
- else{spend();const tint=globalThis.Q59FX?.cosmetic?.(2,Q.crystal)?.[0]||s.col;if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6}ring(player.x,player.y,tint,175,.75)}
+ else{spend();const tint=globalThis.Q59FX?.cosmetic?.(2,Q.crystal)?.[0]||s.col;if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6;Q30He.tag(e)}ring(player.x,player.y,tint,175,.75)}
  else if(Q.crystal===1){for(const e of targets(player,160)){damage(e,p.atk*(over>0?1.9:1.45));e.stun=Math.max(e.stun||0,.65)}ring(player.x,player.y,tint,160,.6);burst(player.x,player.y,tint,26)}
- else{p.hp=Math.min(p.maxhp,p.hp+22);const e=targets(player,240)[0];if(e){damage(e,p.atk*.8);e.stun=e.frozen=e===boss?1.2:3}ring(player.x,player.y,tint,105,.65)}q4Sfx('crystal')}
+ else{p.hp=Math.min(p.maxhp,p.hp+22);const e=targets(player,240)[0];if(e){damage(e,p.atk*.8);e.stun=e.frozen=e===boss?1.2:3;Q30He.tag(e)}ring(player.x,player.y,tint,105,.65)}q4Sfx('crystal')}
  toast(s.name.toUpperCase());refreshDock();return true;
 }
 function updateRush(dt){const r=Q.rush;if(!r)return;const p=player,e=r.target;r.left-=dt;if(!e||e.dead||r.left<=0){Q.rush=null;return}const d=dist(p,e),reach=e===boss?80:41;

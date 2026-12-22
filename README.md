@@ -2,6 +2,16 @@
 
 [Chơi bản 11.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
 
+## 11.3.2 (23/12/2026)
+
+- **Cốt truyện** (tên cũ: Truyện): 9 chương thẳng hàng, việc cần làm, luật thế giới, cái giá khi thua. Đọc lại chương cũ ngay trong đó.
+- Mục tiêu trên đảo luôn chỉ bước tiếp theo của truyện. Đội yếu thì giao bài luyện trước. Xong bốn tuần mới tới mở trang phục.
+- Bỏ các nút Thử cảnh ở màn hình chính.
+- Hướng dẫn: mỗi màn một bài riêng, gồm Nâng chiêu, Nhánh luyện, Kho chiêu, Trang phục và từng mục trong Nhiệm vụ.
+- Linh: Hỏa cháy, Lôi giật điện, Hoàng ghim vàng, Trăng Non trói trăng. Băng chỉ còn ở áo gốc, Băng và Diều Cá Ngược Gió. Thời gian khống chế giữ nguyên.
+- Camera giới thiệu chạy tới đúng con trùm. Trùm lặn xuống đất thì camera bám nhân vật.
+- Tủ đồ trên điện thoại dọc: áo và khu lướt ngang, tên áo và nút Trang bị luôn trong màn.
+
 ## 11.3.1 (23/12/2026)
 - Âm thanh trả về bản 11.0, mưa giữ tiếng cũ nhưng nhỏ hơn. Xác Thiên Thần chỉ còn đoạn mở đầu và beat, bỏ rap.
 

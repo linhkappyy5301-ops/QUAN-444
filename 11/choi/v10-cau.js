@@ -148,7 +148,7 @@
      const out=hud.apply(this,arguments);
      if(boss&&!boss.dead){
        D.querySelector('#bossbar div').textContent=title;
-       D.getElementById('bossphase').textContent=boss.frozen>0?'KẾT TINH':m.state==='rest'?'SƠ HỞ · PHẢN CÔNG':
+       D.getElementById('bossphase').textContent=boss.frozen>0?(globalThis.Q30He?.of(boss)?.word||'KẾT TINH'):m.state==='rest'?'SƠ HỞ · PHẢN CÔNG':
          m.pose==='wind'?(m.lunge?'LAO TỚI':'MÓC THÉP'):boss.phase===2?'PHA 2 · CHÉM ĐÔI':tip;
      }
      return out;

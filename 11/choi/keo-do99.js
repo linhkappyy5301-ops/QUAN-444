@@ -321,7 +321,7 @@
    if(name&&boss?.song==null)name.innerHTML='<span class="eye">◈</span> '+(b?b.intro99.name:'MỒM CỐNG');
    named=b;
   }
-  if(b)$('bossphase').textContent=b.frozen>0?'KẾT TINH':b.ferry.cast?b.ferry.move:b.phase===2?'PHA 2':'PHA 1';
+  if(b)$('bossphase').textContent=b.frozen>0?(globalThis.Q30He?.of(b)?.word||'KẾT TINH'):b.ferry.cast?b.ferry.move:b.phase===2?'PHA 2':'PHA 1';
   return result;
  };
  const hit=hitBoss;

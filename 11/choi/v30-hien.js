@@ -47,12 +47,20 @@
   }
   return r;
  };
- const paint=draw;
+ const paint=G.Q30He.melt(draw);
+ const glide=()=>{const u=shot.t,k=Math.min(1,u/.42),out=Math.min(1,Math.max(0,(shot.len-u)/.34));return (1-(1-k)**3)*(out*out*(3-2*out))};
+ // The combat camera reads this and moves there. The crop below only serves
+ // screens that camera does not own.
+ function focus(){
+  if(!shot||shot.star)return null;
+  shot.led=true;return {x:shot.e.x,y:shot.e.y,z:shot.h+(shot.e.z||0),h:shot.h/.52,zoom:calm()?1.2:shot.z+.09*shot.t,k:calm()?1:glide()};
+ }
  draw=function(){
+  if(shot)shot.led=false;
   const r=paint.apply(this,arguments);
-  if(!shot||shot.z<=1)return r;
+  if(!shot||shot.z<=1||shot.led)return r;
   const box=u4CanvasBox();if(!box)return r;
-  const u=shot.t,k=Math.min(1,u/.42),out=Math.min(1,Math.max(0,(shot.len-u)/.34)),ease=(1-(1-k)**3)*(out*out*(3-2*out));
+  const u=shot.t,ease=glide();
   const z=1+(shot.z-1+.09*u)*ease,cv=ctx.canvas;
   const [px,py]=u4W2S(shot.e.x,shot.e.y,shot.h);
   const cx=(px-box.ox)/box.s/VW*cv.width,cy=(py-box.oy)/box.s/VH*cv.height;
@@ -127,5 +135,5 @@
   }
   return false;
  }
- G.Q30Scene=Object.freeze({key,welcome,confetti,get active(){return !!shot},open});
+ G.Q30Scene=Object.freeze({key,welcome,confetti,get active(){return !!shot},get focus(){return focus()},open});
 })();

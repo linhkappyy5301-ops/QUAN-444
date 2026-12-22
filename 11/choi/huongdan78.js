@@ -110,6 +110,7 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
+ ['Cốt truyện','Bấm <b>Cốt truyện</b> trên đảo để xem chương hiện tại và việc cần làm.','Có 28 ngày để tới gặp <b>Mắt Xanh</b>. Thắng thì đi tới, thua kèo thì lùi một ngày.','Thua trùm truyện thì lùi hai ngày rồi đánh lại. Tiền và đồ vẫn giữ.'],
  ['Chọn','Chạm <b>Nhận kèo</b> để xem 3 hồ sơ.','Chọn <b>Bốc lại</b> để đổi kèo.','Chạm <b>Việc lẻ</b> để chọn thẳng một trong 4 việc.'],
  ['Lượt','<b>1 lượt sáng</b> và <b>1 lượt tối</b>.','Mỗi kèo tốn 1 lượt.','Xem hồ sơ miễn phí.'],
  ['Tuần','Thắng một kèo săn hoặc một việc lẻ được <b>1 dấu</b>.','Đủ <b>4 dấu</b>, về đảo nhận thưởng.','Chọn tiền hoặc tiêu bản. Kèo săn tới thêm 10% sát thương.']

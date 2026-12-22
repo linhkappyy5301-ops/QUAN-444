@@ -142,7 +142,7 @@
   if(!valid(e))return;
   const span=e===boss||e.ar||e.dem!=null||e.meteor64?Math.min(.37,t):t;
   e.stun=Math.max(e.stun||0,span);
-  if(frost)e.frozen=Math.max(e.frozen||0,span);
+  if(frost){e.frozen=Math.max(e.frozen||0,span);e.he30=null}
  };
  const heal=n=>{const a=party[active];a.hp=Math.min(a.maxhp,a.hp+n)};
  const energy=n=>{const a=party[active];a.energy=Math.min(100,a.energy+n)};

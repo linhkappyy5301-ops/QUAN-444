@@ -233,7 +233,7 @@
  actor57=function(i,o,t,q,pose,h,moving,alpha,isPlayer){
   // The two ultimate costumes already paint a custom silhouette in this pass.
   if(isPlayer&&mode==='play'&&over>0&&!juice.reduce&&motifs[i]&&!(G.Q83&&fx.cosmetic?.(i))){
-   const e=fx.evolution(i);
+   const e=fx.evolution(i),own=i===2&&G.Q30He?.burst();
    if(e){
     const age=Math.floor(e.age*24+1e-6)/24;
     const opacity=fall(age,.58,.99);
@@ -242,9 +242,9 @@
      ctx.save();
      try{
       ctx.imageSmoothingEnabled=true;ctx.globalAlpha*=opacity;
-      halo(ctx,x,y+1,82,23,colors[i],.64);
+      halo(ctx,x,y+1,82,23,own?G.Q30He.color(colors[i]):colors[i],.64);
       ctx.translate(q[0],q[1]);ctx.scale(e.dir||1,1);
-      motifs[i](ctx,age);
+      (own||motifs[i])(ctx,age);
      }finally{ctx.restore()}
     }
    }

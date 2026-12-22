@@ -471,7 +471,7 @@ function introCard(b){const s=S_(b);try{sound(70,.6,'sawtooth',.07)}catch(e){}sh
 function bossBar(){try{const on=!!(boss&&boss.awake&&!boss.dead&&mode==='play');if(on!==B.bossOn){B.bossOn=on;try{document.body.classList.toggle('b4boss',on)}catch(e){}}const bb=$('bossbar');if(!bb||!bb.querySelector)return;const nm=bb.querySelector('div'),ph=$('bossphase'),fill=$('bossfill'),b=boss;if(!nm)return;
  const song=b&&b.song!=null?S_(b):null,key=song?b.name+'|'+(b.phase||1)+'|'+(b.frozen>0?1:0):'';
  if(!song){if(B.barKey){B.barKey='';nm.innerHTML='<span class="eye">◈</span> MỒM CỐNG';if(fill&&fill.style)fill.style.background=''}return}
- if(ph)ph.textContent=b.frozen>0?'KẾT TINH':(b.phase>1?'PHA 2 · ':'')+'♪ '+song.title;
+ if(ph)ph.textContent=b.frozen>0?(globalThis.Q30He?.of(b)?.word||'KẾT TINH'):(b.phase>1?'PHA 2 · ':'')+'♪ '+song.title;
  if(key===B.barKey)return;B.barKey=key;nm.innerHTML='<span class="eye">◈</span> '+b.name;if(fill&&fill.style)fill.style.background='linear-gradient(90deg,'+song.col2+','+song.col+')'}catch(e){oops(e)}}
 const _hud=updateHUD;updateHUD=function(){const r=_hud.apply(this,arguments);bossBar();return r};
 

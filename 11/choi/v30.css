@@ -131,3 +131,31 @@ html body #skin444#skin444.regions75[open] .skinScene444>span{z-index:2}
  html body #skin444#skin444.regions75[open] .skinScene444{height:var(--khung30)}
 }
 @media(max-height:560px) and (orientation:landscape){html body #skin444#skin444.regions75[open]{--khung30:clamp(120px,43dvh,215px)}}
+
+/* 11.3.2 · Cốt truyện: one column, current step first to the eye. */
+#story25.so30[open]{overflow:auto;overscroll-behavior:contain;width:min(760px,94vw)}
+#story25.so30 section{min-height:0;height:auto;box-sizing:border-box}
+#story25.so30 h2{margin:.12em 0 .22em}
+#story25 .chuong30{list-style:none;margin:.5em 0;padding:0;display:grid;gap:5px}
+#story25 .chuong30 li{display:grid;grid-template-columns:1.9em minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:5px 9px;border-left:3px solid #6d5640;background:#1a120db8;min-height:34px;box-sizing:border-box}
+#story25 .chuong30 i{font-style:normal;text-align:center;color:#c9a56f}
+#story25 .chuong30 b{font-weight:400;min-width:0}
+#story25 .chuong30 em{font-style:normal;font-size:.82em;color:#d1f774;white-space:nowrap}
+#story25 .chuong30 span{grid-column:2/-1;grid-row:2;font-size:.9em;line-height:1.28;color:#f7e6c5}
+#story25 .chuong30 em{grid-column:3;grid-row:1}
+#story25 .chuong30 .xong{border-color:#8aa84a}#story25 .chuong30 .xong i{color:#b7e06a}
+#story25 .chuong30 .xong button{min-height:30px!important;padding:.1em .6em!important;font-size:.8em!important}
+#story25 .chuong30 .nay{border-color:#ffb072;background:#5b2718e6;padding:9px 11px}
+#story25 .chuong30 .nay b{font-size:1.14em;color:#ffe2ae}
+#story25 .chuong30 .sau{opacity:.55;min-height:28px;padding-block:2px}
+#story25 .suc30{font-size:.88em;margin:.4em 0}
+#story25 .luat30{margin:.4em 0;border:1px solid #6d5640;background:#1a120d9c}
+#story25 .luat30 summary{cursor:pointer;padding:.45em .7em;min-height:40px;box-sizing:border-box;color:#edc286}
+#story25 .luat30 dl{margin:0;padding:0 .7em .6em;display:grid;gap:.42em}
+#story25 .luat30 dl div{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:.6em}
+#story25 .luat30 dt{color:#d1f774;font-size:.9em}#story25 .luat30 dd{margin:0;font-size:.9em;line-height:1.28}
+#story25 .luat30 .pages25{max-height:none;padding:0 .7em .5em}
+#life72 #clock25[data-san=true]{outline:2px solid #ffb072;outline-offset:1px;animation:nhip30 1s ease-in-out infinite alternate}
+@media(max-width:600px){#story25.so30 section{padding:14px 12px}#story25.so30[open]{font-size:16px}#story25 .luat30 dl div{grid-template-columns:5.6em minmax(0,1fr)}
+ #life72 .home86 .skyline72 #clock25{width:74px!important}#life72 #clock25>span:first-child{letter-spacing:0!important}}
+@media(prefers-reduced-motion:reduce){#life72 #clock25[data-san=true]{animation:none}}

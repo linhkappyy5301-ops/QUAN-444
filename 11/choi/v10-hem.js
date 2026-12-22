@@ -175,7 +175,7 @@
    // The original clip is still accessible by request in Thử cảnh alone.
    previewWon=true;
    music(prior);
-   panel('won','Thử cảnh   /   Hẻm Trên Cao','Đã hạ Bảy Móc','Đây là trận thử. Tiến độ cốt truyện vẫn giữ nguyên.',
+   panel('won','Đấu tập   /   Hẻm Trên Cao','Đã hạ Bảy Móc','Đây là trận thử. Tiến độ cốt truyện vẫn giữ nguyên.',
      [['close','Trở lại'],['movie','Xem phim gốc'],['start','Đánh lại']])
  }
  function movie(){

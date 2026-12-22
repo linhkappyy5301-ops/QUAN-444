@@ -69,5 +69,14 @@
   b.onclick=()=>{on=!on;try{Q98Save.local.setItem(KEY,on?'1':'0')}catch{}paint();name()};
   const near=by('xemlai30');near?near.before(b):sheet.append(b);
  }
+ // ---------- Wardrobe strips: bring the chosen district and outfit into view ----------
+ const rack=by('skin444');
+ if(rack){
+  let t=0;const centre=()=>{t=0;if(!rack.open)return;for(const row of rack.querySelectorAll('.skinChoices444,.stations75')){
+   const pick=row.querySelector('[aria-pressed=true]');if(!pick||row.scrollWidth<=row.clientWidth+2)continue;
+   const a=row.getBoundingClientRect(),b=pick.getBoundingClientRect();if(b.left<a.left+4||b.right>a.right-4)row.scrollLeft+=b.left-a.left-(a.width-b.width)/2;
+  }};
+  new MutationObserver(()=>{if(!t)t=requestAnimationFrame(centre)}).observe(rack,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed','open']});
+ }
  G.Q30Gon=Object.freeze({reveal,get on(){return on}});
 })();

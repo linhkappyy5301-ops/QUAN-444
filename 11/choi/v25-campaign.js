@@ -12,7 +12,7 @@ const has=id=>s.seen.includes(id),ever=id=>s.picks.includes(id),first=()=>s.pick
 const add=id=>{if(!has(id))s.seen.push(id)}
 let volatile=G.Q25Volatile,notice='',staging=false,inFrame=null,activeLine='',oldFocus=null
 const save=()=>{try{LS.setItem(K,JSON.stringify(s))}catch{volatile=true}}
-const b=D.createElement('dialog');b.id='story25';b.setAttribute('aria-label','Sổ đường về');D.body.append(b)
+const b=D.createElement('dialog');b.id='story25';b.setAttribute('aria-label','Cốt truyện');D.body.append(b)
 const busy=()=>!!(b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active)
 const host=()=>D.fullscreenElement||D.body
 const clear=()=>{if(b.open)b.close();if(inFrame){inFrame.remove();inFrame=null}b.replaceChildren();G.clearKeys?.()}
@@ -157,7 +157,7 @@ function island(){
  if(s.visit===s.round||!s.started)return
  s.visit=s.round;save()
  if(s.ghost&&s.won&&s.free===0){
-    G.Q14Open?.tip?.('Chú Sáu · Mắt Xanh kiếm tụi bây. Vô sổ đường về nhận kèo S+.')
+    G.Q14Open?.tip?.('Chú Sáu · Mắt Xanh kiếm tụi bây. Vô Cốt truyện nhận kèo S+.')
     return
  }
  if(notice){G.Q14Open?.tip?.(notice);notice='';return}
@@ -199,7 +199,7 @@ function ending(){
 function welcome(){
  if(s.greeted)return
  s.greeted=true;save()
- message('Đội hình  ·  Đã mở','Mắt Xanh','Mắt Xanh có ô riêng trong Sổ đường về. Có thể chọn dẫn kèo hoặc giữ nguyên đội.','Xem hồ sơ',open,'Giữ đội cũ')
+ message('Đội hình  ·  Đã mở','Mắt Xanh','Mắt Xanh có ô riêng trong Cốt truyện. Có thể chọn dẫn kèo hoặc giữ nguyên đội.','Xem hồ sơ',open,'Giữ đội cũ')
 }
 function reward(branch){
  const r=award.grant(branch)
@@ -292,29 +292,85 @@ function tune(error=''){
    tune()
  }})
 }
+// ---------- Cốt truyện: one straight line from the first night to home ----------
+const READY42=42
+function line25(){
+ const m=clock.read(),a=award.collection(),n=s.round,wait=v=>Math.max(0,Math.ceil(v)),soon=Math.max(1,s.next-n)
+ const rows=[
+  {id:'weeks',name:'Bốn tuần',ok:has('weeks'),read:'weeks',left:soon,todo:'Mắt Xanh vừa để mắt tới ba đứa. Cứ nhận kèo hoặc làm việc lẻ.'},
+  {id:'heart',name:'Trái tim nhỏ',ok:has('heart'),read:'heart',left:soon,todo:'Hòn đảo có gì đó đang đập dưới lòng đất. Làm thêm vài buổi để biết.'},
+  {id:'star',name:'Sao băng',ok:s.fell,left:wait(s.star-n),todo:s.star>n?'Trời sắp có chuyện. Đi săn cho quen tay.':'Nhận kèo săn. Sao băng sẽ rơi giữa trận.'},
+  {id:'argue',name:'Trước Hẻm Trên Cao',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Giữ cái hộp vừa nhặt. Ba đứa sắp phải nói thẳng với nhau.'},
+  {id:'gate',name:'Kẻ Gác Cổng',ok:s.gate,read:'regret',left:0,go:'gate',cta:'Đấu Bảy Móc',todo:'Hạ Bảy Móc ở Hẻm Trên Cao để mở cổng. Thua thì lùi hai ngày rồi đánh lại.'},
+  {id:'chosen',name:'Người được chọn',ok:has('chosen'),read:'chosen',left:Math.max(1,s.anchor+3-n,s.next-n),todo:'Cổng đã mở. Làm thêm vài buổi, câu trả lời sẽ tự tìm tới.'},
+  {id:'first',name:'Đối mặt Mắt Xanh',ok:first(),read:s.branch,left:s.retry||m.due?0:wait(READY42-m.turn),go:'eye',cta:'Gặp Mắt Xanh',todo:s.retry||m.due||m.turn>=READY42?'Trùm cuối đang đợi ngoài cổng. Hạ nó là xong bốn tuần.':'Mắt Xanh lộ mặt ở tuần thứ tư. Tranh thủ luyện đội từ bây giờ.'},
+  {id:'set',name:'Đủ bộ gốc',ok:a.full||s.won,left:0,go:'prizes',cta:'Xem trang phục',todo:'Mở đủ bộ trang phục gốc ('+a.count+'/'+a.total+') để quay lại khoảnh khắc ở cổng.'},
+  {id:'home',name:'Về nhà',ok:s.won,read:'home',left:0,go:'home',cta:'Đưa cả đội về',todo:'Đã đủ bộ gốc. Đấu lại Mắt Xanh một lần nữa để đưa cả đội về nhà.'}]
+ let at=0;rows.forEach((r,k)=>{if(r.ok)at=k+1})
+ rows.forEach((r,k)=>{r.done=k<at})
+ return {rows,at,now:rows[at]||null,clock:m,set:a}
+}
+// The two story bosses. Bảy Móc fights on equal terms, so practice is the only
+// preparation; Mắt Xanh gets harder to survive without the three forged.
+const forged=()=>[0,1,2].map(i=>Math.min(4,(LD.upgrades||[])[i]||0))
+let drilled=false
+function plan(){
+ const x=line25(),r=x.now;if(!r)return null
+ return {id:r.id,name:r.name,chapter:x.at+1,total:x.rows.length,left:r.left,todo:r.todo,go:r.go||'',cta:r.cta||'',retry:!!s.retry,round:s.round,
+  armor:armor(),forged:forged(),drilled,over:first()}
+}
+function go(kind){
+ if(busy())return false
+ if(kind==='gate')gate()
+ else if(kind==='drill'){drilled=true;return !!G.Q14Gate?.preview(()=>{})}
+ else if(kind==='eye')clock.read().due&&!first()?deadline():choose()
+ else if(kind==='eyetry')fight('practice')
+ else if(kind==='home')rematch()
+ else open()
+ return true
+}
+const rules=[
+ ['Bốn tuần','Có 28 ngày, mỗi ngày hai buổi. Mỗi kèo săn hay việc lẻ tốn một buổi.'],
+ ['Thắng','Thắng kèo hoặc xong việc lẻ thì truyện đi tới một buổi.'],
+ ['Thua kèo','Lùi một ngày. Tiền, đồ, hạng và người trong đội vẫn giữ nguyên.'],
+ ['Thua trùm truyện','Thua Bảy Móc hoặc Mắt Xanh thì lùi hai ngày, rồi được đánh lại.'],
+ ['Ngày 28','Hết ngày cuối, Mắt Xanh gọi cả đội ra cổng dù đã sẵn sàng hay chưa.'],
+ ['Chuẩn bị','Nâng chỉ số QUÁI! lêDUY, Dũng, Linh lên cấp 4 để có thêm 72 máu khi đấu Mắt Xanh.']]
 function open(){
  if(busy())return
  if(s.final>0)return ending()
  if(s.pending==='reward')return reward(s.branch)
- const m=clock.read(),a=award.collection(),mainReady=s.gate&&(m.turn>=42||s.retry||first())
- const state=s.won?'Cả đội đã về nhà':first()?'Chưa hết chuyện':s.gate?'Sau lan can':gateReady()?'Hẻm Trên Cao':s.fell?'Lời hẹn ngày mai':'Đường về'
- const guidance=s.won?'Bản ghi giữ cả những cú đánh hụt. Thử đứng về phía bên kia.':first()?(a.full?'Đã đủ bộ gốc. Tái đấu để đưa cả đội về.':'Sưu tầm đủ bộ gốc để mở trận tái đấu. Có thể thử nhánh còn lại ngay.'):
-   mainReady?'Chọn lúc đối mặt với Mắt Xanh. Đến ngày cuối, cổng sẽ gọi cả đội.':
-   s.gate?'Ở tuần thứ tư, ra cổng tìm câu trả lời.':gateReady()?'Bà Tư đang giữ lối cho cả xóm. Hợp đồng truy nã đã mở.':s.fell?'Giữ cái hộp. Đi thêm vài kèo và nghe chuyện của Linh.':'Đi săn hoặc làm việc lẻ. Mắt Xanh đang học cách ba đứa sống.'
- let events={rift:()=>G.Q11.open(),bazaar:()=>G.Q27Skins.open(open),back:()=>{},tune:()=>tune(),gate,choose,rematch,try:()=>fight('practice'),again:()=>fight('replay'),hunt:()=>fight('hunt'),
+ const {rows,at,now,clock:m}=line25(),mainReady=s.gate&&(m.turn>=READY42||s.retry||first())
+ let events={rift:()=>G.Q11.open(),bazaar:()=>G.Q27Skins.open(open),back:()=>{},tune:()=>tune(),gate,choose,rematch,try:()=>fight('practice'),drill:()=>go('drill'),again:()=>fight('replay'),hunt:()=>fight('hunt'),
    lead:()=>{G.Q25Hero.enable(!G.Q25Hero.enabled());open()}}
- let cta=(gateReady()?button('gate','Truy nã Bảy Móc',true):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
-   (first()&&a.full?button('rematch',s.won?'Tái đấu':'Về nhà',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
+ const cta=(gateReady()?button('gate','Đấu Bảy Móc',true)+button('drill','Đấu tập trước'):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
+   (first()&&award.collection().full?button('rematch',s.won?'Tái đấu':'Đưa cả đội về',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
    (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
- const titles={weeks:'Bốn tuần',heart:'Trái tim nhỏ',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',argue:'Cãi nhau',regret:'Cú rơi',chosen:'Được chọn',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',home:'Mở cổng',morning:'Bữa sáng'}
- let list=s.seen.filter(k=>titles[k])
- for(const k of list)events[k]=()=>scene(k,open,false)
- display('<section><small>'+(!m.finished?'Tuần '+m.week+'/4   ·   Ngày '+m.day+'/28   ·   Còn '+m.left+' buổi':'Tự do   ·   Bộ gốc '+a.count+'/'+a.total)+'</small><h2>'+state+'</h2><div class="track25"><i style="width:'+(m.finished?100:m.turn/56*100)+'%"></i></div><p>'+guidance+'</p>'+(!s.won&&(prediction()||armor())?'<small>'+[armor()?'Xưởng Sắt  +'+armor()+' máu khi đấu Mắt Xanh':'',prediction()?'Mắt Xanh nhớ cú lướt bên '+(prediction()>0?'phải':'trái'):''].filter(Boolean).join('  ·  ')+'</small>':'')+
-  (cta?'<div class="act25">'+cta+'</div>':'')+'<small>'+(volatile?'Chỉ lưu trong phiên này':m.finished?'Đã qua hạn hấp thụ':'Thua kèo lùi 1 ngày · Thua ở cổng lùi 2 ngày')+'</small>'+
-   (list.length?'<div class="pages25" aria-label="Đọc lại">'+list.map(k=>button(k,titles[k])).join('')+'</div>':'')+
-   '<footer>'+button('bazaar','Chợ Tắt Đèn')+button('try','Thử Mắt Xanh')+button('back','Về đảo')+'</footer></section>',events)
+ const extra={dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
+ const side=s.seen.filter(k=>extra[k])
+ for(const k of side)events[k]=()=>scene(k,open,false)
+ const list=rows.map((r,k)=>{
+   if(r.done){
+     const again=r.read&&has(r.read);if(again)events['ch'+k]=()=>scene(r.read,open,false)
+     return '<li class="xong"><i>✓</i><b>'+r.name+'</b>'+(again?button('ch'+k,'Xem lại'):'')+'</li>'
+   }
+   if(k===at)return '<li class="nay" aria-current="step"><i>'+(k+1)+'</i><b>'+r.name+'</b><span>'+r.todo+'</span>'+'<em>'+(r.left?'Còn '+r.left+' buổi':r.id==='set'?award.collection().count+'/'+award.collection().total+' bộ':'Sẵn sàng')+'</em>'+'</li>'
+   return k===at+1?'<li class="sau"><i>…</i><b>Còn '+(rows.length-k)+' chương chưa mở</b></li>':''
+ }).join('')
+ const hp=armor()
+ display('<section><small>'+(now?'Chương '+(at+1)+'/'+rows.length:'Đã xong '+rows.length+' chương')+(!m.finished?'  ·  Ngày '+m.day+'/28  ·  Còn '+m.left+' buổi':'')+'</small><h2>Cốt truyện</h2>'+
+  '<div class="track25"><i style="width:'+at/rows.length*100+'%"></i></div>'+
+  (cta?'<div class="act25">'+cta+'</div>':'')+
+  '<ol class="chuong30">'+list+'</ol>'+
+  (!first()?'<p class="suc30">Sức chuẩn bị cho Mắt Xanh: <b>+'+hp+'/72 máu</b>'+(prediction()?'. Nó đang nhớ cú lướt bên '+(prediction()>0?'phải':'trái')+' của mày':'')+'.</p>':'')+
+  '<details class="luat30" open><summary>Luật thế giới</summary><dl>'+rules.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></details>'+
+  (side.length?'<details class="luat30"><summary>Chuyện bên lề · '+side.length+'</summary><div class="pages25">'+side.map(k=>button(k,extra[k])).join('')+'</div></details>':'')+
+  (volatile?'<small>Chỉ lưu trong phiên này</small>':'')+
+  '<footer>'+button('bazaar','Chợ Tắt Đèn')+(s.fell?button('try','Đấu tập Mắt Xanh'):'')+button('back','Về đảo')+'</footer></section>',events)
+ b.classList.add('so30')
+ b.querySelector('.nay')?.scrollIntoView({block:'nearest'});b.scrollTop=0
 }
-G.Q25Campaign=Object.freeze({get active(){return busy()},start,started:()=>s.started,step,island,open,prepare,witness,meteor,rescue,gateReady,gateDone:()=>s.gate,
+G.Q25Campaign=Object.freeze({plan,go,line:line25,get active(){return busy()},start,started:()=>s.started,step,island,open,prepare,witness,meteor,rescue,gateReady,gateDone:()=>s.gate,
  gateWin,gateLoss,owned:()=>s.won,watched:()=>!!s.watched})
 if(first()&&!clock.read().finished)clock.finish()
 })()

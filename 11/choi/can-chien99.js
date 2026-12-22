@@ -19,7 +19,7 @@
   const s=Q4.spec;
   if(!s||!player||!ldAccepted||ldRewarded||G.Q444StreetHub?.active||
      !['play','dying','pause','perk','clue99'].includes(mode))return null;
-  if(s.boss||s.arena999||s.gate22||foe())return 'wide';
+  if(s.boss||s.arena999||s.gate22||foe()||G.Q30Scene?.focus)return 'wide';
   if(s.practice||G.Q59Tap?.active)return null;
   return /^(?:ong|nap|bai_randen_[01]|bai_thanchet_[0134])$/.test(s.theme)?'pipe':null;
  }
@@ -34,7 +34,8 @@
   const dt=previous?clamp(t-previous.t,0,.1):0;
   const cx=(R.x0+R.x1)/2,cy=(R.y0+R.y1)/2;
   const row=along(cx,cy),lane=depth(cx,cy),u=along(player.x,player.y),v=depth(player.x,player.y);
-  const wide=kind==='wide',enemy=wide?foe():null;
+  // A burrowed boss is nowhere to be seen: stay with the hero until it surfaces.
+ const wide=kind==='wide',target=wide?foe():null,enemy=target?.hide&&!target.ar?null:target;
   if(enemy&&enemy===boss&&enemy.awake&&enemy.dem==null&&!heard.has(enemy)){
    heard.add(enemy);G.Q59Sound?.play('boss',active,{stage:Q4.idx});
   }
@@ -46,15 +47,15 @@
   const fitY=VH*(port?.5:U4.touch?.645:.71)/(abs(dv)*tilt*IZOOM+(dv<0?bossHeight:92)+12);
   // 11.3: stay close enough to read the hero. Pull back quickly when the
   // boss runs off, then drift in again once both are near each other.
-  const nominal=port?1.04:U4.touch?1.2:1.15,minimum=port?.76:U4.touch?.86:.86;
+  const nominal=port?1.04:U4.touch?1.2:1.15,minimum=port?.68:U4.touch?.86:.86;
   let zoom=wide?clamp(min(nominal,fitX,fitY),minimum,nominal):reduced?min(close,port?1.17:1.34):close;
   if(wide&&reduced)zoom=port?.88:U4.touch?.94:.94;
   if(wide&&previous&&!reduced){
-   const gap=zoom-previous.zoom;
-   if(gap<0)zoom=previous.zoom+gap*(1-exp(-dt*9)),rest=0;
+   const gap=zoom-previous.base.zoom;
+   if(gap<0)zoom=previous.base.zoom+gap*(1-exp(-dt*9)),rest=0;
    else{
     rest=gap>.035||rest>.7?rest+dt:0;
-    zoom=previous.zoom+(rest>.7?gap*(1-exp(-dt*1.7)):0);
+    zoom=previous.base.zoom+(rest>.7?gap*(1-exp(-dt*1.7)):0);
    }
   }
   const ay=wide?(port?.455:U4.touch?.555:.59):port?.49:U4.touch?.63:.685;
@@ -65,8 +66,8 @@
   let y=lane+(v+.5*dv-lane)*(port?.49:wide?.62:.73);
   if(previous&&!reduced){
    const ease=1-exp(-dt*8);
-   x=previous.row+(x-previous.row)*ease;
-   y=previous.lane+(y-previous.lane)*ease;
+   x=previous.base.row+(x-previous.base.row)*ease;
+   y=previous.base.lane+(y-previous.base.lane)*ease;
   }
   if(wide){
    const a=half*.39,b=half*.5-min(113,half*.16);
@@ -82,7 +83,15 @@
    x=clamp(x,u-half*.355,u+half*.355);
    y=clamp(y,v-high*.116,v+high*.141);
   }
-  return {kind,tree:false,arena:false,room:R,hero:player,w:VW,h:VH,t,zoom,tilt,ay,row:x,lane:y,scroll:x-row,
+  // Arrival close-up: travel to the target itself. Enlarging the finished frame
+ // showed bare street whenever it stood outside the hero's view.
+ const base={row:x,lane:y,zoom},shot=G.Q30Scene?.focus;
+ if(shot){
+  const near=min(shot.zoom,VH*.5/max(60,shot.h)),z=zoom+(near-zoom)*shot.k,q=z*IZOOM;
+  x+=(along(shot.x,shot.y)-x)*shot.k;
+  y+=(depth(shot.x,shot.y)-((.46-ay)*VH/q+shot.z*IZ)/tilt-y)*shot.k;zoom=z;
+ }
+ return {kind,base,tree:false,arena:false,room:R,hero:player,w:VW,h:VH,t,zoom,tilt,ay,row:x,lane:y,scroll:x-row,
    x:(IX*x-IY*y)/det,y:(IY*x+IX*y)/det,reduced};
  }
  // Use the exact last displayed camera for touch input between physics ticks.
