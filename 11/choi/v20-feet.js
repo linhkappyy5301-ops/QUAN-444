@@ -63,13 +63,13 @@ const soles=[
 function setup(q,p){
  const {h,b}=q;
  for(const f of p.feet){
-  const {im,l,j}=f,x=marks[q.tag][q.idx][j],w=im.width;
+  const {im,l,j}=f,x=f.ankleX??marks[q.tag][q.idx][j],w=im.width;
   const chunky=q.tag==='quai'&&(q.idx===6||q.idx===7),front=j===1;
-  const ah=b-round(h*(chunky?.071:.061)), ky=min(ah-.047*h,max(p.top+.021*h,b-.157*h));
+  const ah=f.ankleY??(b-round(h*(chunky?.071:.061))), ky=f.kneeY??min(ah-.047*h,max(p.top+.021*h,b-.157*h));
   const cut=max(p.top+4,round(ah-.045*h));
   const sole=document.createElement('canvas');sole.width=w;sole.height=b-cut;sole.v10Inked=true;
   const ctx=sole.getContext('2d');ctx.drawImage(im,0,p.top-cut);
-  const heel=soles[q.ref][j],base=q.tag==='evo'&&q.idx===2&&j? .085 :chunky?.156:.125;
+  const heel=f.soleProfile??soles[q.ref][j],base=q.tag==='evo'&&q.idx===2&&j? .085 :chunky?.156:.125;
   const L=max(0,round(x-l-h*base)),R=min(w,round(x-l+h*(front?.204:chunky?.153:.118)));
   ctx.clearRect(0,0,L,b-cut);ctx.clearRect(R,0,w-R,b-cut);
   // Read the actual shoe silhouette, including serrated toes, into a small
@@ -138,6 +138,9 @@ function leg(c,q,p,m,dx,dy,f,mass,walk){
  const dart=m.dash*(.54+.46*sin(m.k*PI));
  const brace=m.land*.75+m.hit*.25+m.wind*.52+m.after*.23;
  const tr=walk?.22:.34,a=stride(u,walk,m.stride||tr,mass);
+ // Short, weighted recovery under the skirt. The contact phase and
+ // horizontal travel stay locked to the same footprint as the sound.
+ if(m.i===2){a.lift*=.81;a.turn*=.83}
  const roll=a.turn*speed+(j?-.12:.53)*tuck+(j?.12:.65)*dart,def=support[max(0,min(147,round(roll*100)+35))];
  const spread=walk?.034:.027;
  const X=lerp(x,root+h*(a.x+s*spread),speed)+h*(s*(.068*tuck+.021*brace)-(j?.045:.143)*dart);
@@ -160,7 +163,7 @@ function leg(c,q,p,m,dx,dy,f,mass,walk){
  c.lineCap=c.lineJoin='round';
  c.beginPath();c.moveTo(A,B);c.lineTo(K,N);c.lineTo(X,Y);
  c.strokeStyle='#160f13';c.lineWidth=thick;c.stroke();
- const tone=q.tag==='quai'?(q.idx===6?'#251a23':q.idx===7?'#352021':'#393035'):tones[q.n];
+ const tone=q.tag==='quai'?(q.idx===6?'#251a23':q.idx===7?'#352021':'#393035'):(q.lining||tones[q.n]);
  c.strokeStyle=tone;c.lineWidth=thick*.83;c.stroke();
  // Leave a dark rear fold visible when the knee comes out from the coat.
  const near=((q.tag==='quai'&&q.idx===6)||(q.tag==='quai'&&q.idx===7));

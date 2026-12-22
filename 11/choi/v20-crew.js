@@ -212,7 +212,7 @@ const cuffs = [[
 function trim(g,q){
  const seam=cuffs[+q.e][q.idx]; if(!seam)return;
  const path=poly([q.x,seam[1],...seam,q.r,seam[seam.length-1],q.r,q.b,q.x,q.b]);
- g.save();g.globalCompositeOperation='destination-out'; g.fill(path);
+ g.save();g.save();g.clip(path);g.clearRect(q.x,q.y,q.w,q.h);g.restore();
  g.globalCompositeOperation='source-atop';g.lineJoin='round';g.lineWidth=6;g.strokeStyle='#150f15';g.stroke(path);g.restore();
 }
 function canvas(w,h) {
@@ -255,7 +255,8 @@ function prepare(q,p) {
   const im=canvas(min(x+w,max(...xx))-l+1,min(y+h,max(...yy))-t+1);
   const hctx=im.getContext('2d'); hctx.translate(-l,-t); hctx.clip(mask); hctx.drawImage(paper,x,y);
   layers[name]={im,l,t,u:row[0],v:row[1]};
-  g.save(); g.globalCompositeOperation='destination-out'; g.fill(mask); g.lineWidth=1.2;g.stroke(mask);g.restore();
+  g.save();g.clip(mask);g.clearRect(x,y,w,h);g.restore();
+  g.save();g.globalCompositeOperation='destination-out';g.lineWidth=1.2;g.stroke(mask);g.restore();
  }
  // Hide seams behind collar, sleeve and breastplate. The backing never
  // becomes part of a moving cut and does not flatten the original hatching.
@@ -334,14 +335,21 @@ function draw(c,q,p,m) {
  }else if(q.idx<=7) {
   // Drawing-side elbow drives, the bow side is braced against the torso.
   // Keep the grip, fingers, string and tips registered throughout the step.
-  piece(c,z.hair,rate*(q.idx===4?.08+.06*sin(t-1.47):.22+.12*sin(t-1.47))+.065*lag,0,-2*lag);
-  piece(c,z.hem,rate*.13+.095*sin(t-1.83)*rate+.056*lag);
+  const loose=sin(t-1.47)*rate;
+  const bowX=2*rate-2.4*drive,bowY=-5*rate-2.3*brace;
+  piece(c,z.hair,(q.idx===4?.074:.14)*rate+.068*loose+.036*lag,0,-1.7*lag);
+  piece(c,z.hem,rate*.094+.072*sin(t-1.83)*rate+.034*lag);
+  // Keep a small overlap on the wrist even on a very narrow sleeve.
+  const {u,v}=z.bow;
+  c.save();c.lineCap='round';c.beginPath();c.moveTo(u-14,v+1);c.lineTo(u+bowX,v+bowY);
+  c.lineWidth=14;c.strokeStyle='#21181b';c.stroke();
+  c.lineWidth=9;c.strokeStyle=(q.e?evo:art)[q.idx].lining;c.stroke();c.restore();
   piece(c,z.body);
-  piece(c,z.bow,-.13*rate+.084*drive+.035*lag,-4*drive,-12*rate-4*brace);
-  piece(c,z.head,head,1.8*drive,-2.4*brace);
-  c.save();mount(c,z.arm,-.62*drive+.12*rate,-2*drive,-2*brace);
+  piece(c,z.bow,-.084*rate+.043*drive+.017*lag,bowX,bowY);
+  piece(c,z.head,.78*head,1.2*drive,-1.6*brace);
+  c.save();mount(c,z.arm,-.35*drive+.065*rate,-1.4*drive,-1.5*brace);
   piece(c,z.arm);
-  piece(c,z.fore,-.25*rate-.20*rate*sin(t-.57*PI),rate,-rate);
+  piece(c,z.fore,-.16*rate-.128*rate*sin(t-.57*PI),rate,-rate);
   c.restore();
  }else if(q.idx<=9) {
   piece(c,z.far,-.18*rate+.46*drive,0,-3*brace);

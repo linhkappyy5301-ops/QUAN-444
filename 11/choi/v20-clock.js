@@ -28,6 +28,7 @@
    const reach=fast?.34+.07*ease((v-1.25)/2.33):.175+.095*ease((v-.21)/.59);
    const span=h*reach/(fast?.325:.56);
    const ref=channel(actor);
+   ref.fast=fast;
    ref.stride=reach*clamp(Math.abs(lateral),.44,1);
    return {span,fast}
  }
@@ -79,5 +80,12 @@
    ref.prev={t:raw,cycle,progress,run,stride,id};
    return {...o,...pose,[stamp]:pose}
  }
- G.Q20Clock=Object.freeze({rate,seconds,frame,sample,distance,height});
+ // Only a travelling archer has a measured step. A firing pose displayed
+ // in a card, cutscene or still preview must keep its drawn stance.
+ function bowGait(o){
+   if(o.i!==2||o.move!=='attack'||!o.actor20||o.still||o.poseOnly||!(o.run>0))return null;
+   const fast=actors.get(o.actor20)?.fast;
+   return fast===undefined?null:fast?'run':'walk'
+ }
+ G.Q20Clock=Object.freeze({rate,seconds,frame,sample,distance,height,bowGait});
 })();

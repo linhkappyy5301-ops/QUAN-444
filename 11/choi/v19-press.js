@@ -119,14 +119,14 @@ function rig(c,q,m,freeze){
  const wave=freeze?0:m.breath;
  const ph=TAU*m.phase;
  const light=m.i===2||m.i===3,heavy=m.i===5||(q.tag==='quai'&&[2,5,6,7].includes(q.idx));
- const weight=heavy?1.16:light?.82:1;
+ const weight=heavy?1.16:m.i===2?.66:light?.82:1;
  const dx=h*(m.axis/490+.006*s*sin(ph-.33));
  // Compression follows contact. The upper arc occurs during flight, not
  // on impact. A walking stride remains on the ground through both passes.
  const ground=(walking?.010:.008)+weight*(walking?.029:.030)*cos(2*(ph-(walking?.48:.79)));
  const rise=bird||ghost?-(ghost?.054:0)-.018*wave+s*(bird?.029*sin(ph-.58):.042*cos(ph-.72)):s*ground;
  const dy=h*(-.003*wave*(1-s)+m.sink/490+.045*m.land+.014*m.hit-.024*m.air+rise);
- const lean=(heavy?.138:light?.113:.121)+.02*sin(2*ph+.34);
+ const lean=(heavy?.138:m.i===2?.086:light?.113:.121)+(m.i===2?.017:.02)*sin(2*ph+.34);
  const alpha=m.tilt*.4+s*(bird?.025:ghost?.094:lean)-.17*m.hit-.053*m.wind+.009*wave*(1-s);
  const step=!!(m.striding||m.air||m.land||m.dash||m.hit||m.wind||m.after||m.action==='evolve');
  const y0=p.top||y+h*.54;
@@ -136,9 +136,10 @@ function rig(c,q,m,freeze){
    upper.back(c,q,p,m);c.restore()
  }
  if(!ghost&&!bird){
-   if(step)G.Q20Feet.draw(c,q,p,m,dx,dy);
+   if(step)G.Q20Feet.draw(c,q,p,m.travel?{...m,wind:0,after:0}:m,dx,dy);
    else for(const f of p.feet)c.drawImage(f.im,f.l,p.top);
  }
+ if(m.travel&&m.snap>.34&&runningShot(c,q,m,dx,dy))return;
  c.save();
  c.translate(root+dx,y0+dy);c.rotate(alpha);c.translate(-root,-y0);
  if((m.striding||bird||ghost)&&!freeze&&upper){
@@ -154,6 +155,40 @@ function rig(c,q,m,freeze){
  }
  c.drawImage(p.core,x,y);
  c.restore()
+}
+// Crops follow the five coat hems, keeping the full nock, arrow and bow
+// from the firing cel. Coordinates are percentages of the aim/rise cel.
+// Both feet continue on their normal distance clock under the coat.
+const shotHems=[
+ [
+  [0,67,13,67,19,66,38,76,44,65,53,75,60,67,54,61,60,58,67,71,65,82,100,82],
+  [0,66,18,66,30,73,40,63,51,61,65,65,68,72,71,80,100,80],
+  [0,90,14,78,26,80,34,77,36,88,55,88,54,77,67,82,75,85,100,85],
+  [0,65,15,65,21,71,37,62,47,61,60,65,67,79,100,79],
+  [0,91,22,83,32,78,47,92,59,82,68,79,100,85]
+ ],[
+  [0,96,11,90,18,82,36,75,42,81,49,89,54,80,61,79,64,73,69,81,100,81],
+  [0,99,17,88,31,78,39,82,44,75,50,89,57,79,68,82,75,84,100,84],
+  [0,94,15,87,25,78,38,80,46,91,50,87,51,80,62,82,67,74,73,84,100,84],
+  [0,98,14,84,27,79,38,75,44,79,50,91,56,82,62,79,68,74,72,84,100,84],
+  [0,99,17,83,29,79,38,82,46,88,54,80,63,78,100,83]
+ ]
+];
+function runningShot(c,q,m,dx,dy){
+ const key=actions[q.tag],im=source[key];
+ if(!im?.naturalWidth)return false;
+ const [x,y,w,h,waist,size]=sheets[key][q.idx];
+ if(!q.release){
+   const cut=shotHems[+q.e][q.idx-3].map((v,j)=>v*(j%2?h:w)/100);
+   const cv=canvas(w,h),p=cv.getContext('2d');
+   p.clip(path([0,0,...cut,w,0]));p.drawImage(im,x,y,w,h,0,0,w,h);
+   q.release=cv;
+ }
+ const scale=q.h/h*(.68+.32*size);
+ const anchor=q.b-.34*q.h+dy;
+ c.save();c.translate(q.root+dx,anchor);c.rotate(.021*m.run-.025*m.pulse);
+ c.scale(scale,scale);c.drawImage(q.release,-waist,-h*.617);c.restore();
+ return true
 }
 // A separate drawing at impact. The swing inherits the same time and
 // active hero as the equipped skill, even when wearing another suit.
@@ -183,6 +218,14 @@ function draw(c,o){
   dash:+(move==='dash'||move==='cloak'),air:+(move==='jump'),hit:move==='hit'?pulse(k,-.15,.19,1):0,
   land:move==='land'?pulse(k,-.12,.22,1):0,axis:0,sink:0,tilt:0,snap:0,wind:0,after:0,pulse:0};
  G.Q15Team.choreograph(m,o,move);
+ // Use one articulated silhouette through a stop. Static costume
+ // portraits continue to use the uncut drawing.
+ if(o.i===2&&!freeze&&move==='idle'){m.striding=true;m.run=0}
+ const gait=!freeze&&G.Q20Clock.bowGait(o);
+ if(gait){
+   m.striding=true;m.action=gait;m.travel=true;
+   m.sink*=.22;m.axis*=.4;m.tilt*=.42;
+ }
  let size=o.height||(q.e?[75*175/172,84,82,51,84,86]:[75,70,72,75,78,75])[o.i];
  if(o.i===0&&q.e&&(size===84||size===99))size=75*175/172;
  const z=size/(q.h-4);
@@ -194,7 +237,7 @@ function draw(c,o){
   // A held poster is a true source cel, including the quiet mode.
   if(freeze&&move==='idle'){plate(c,q);return true}
   const attack=m.planted&&m.snap>.34||move==='evolve'&&k>.28&&k<.7;
-  if(attack&&strike(c,q,m,move,freeze))return true;
+  if(attack&&!m.travel&&strike(c,q,m,move,freeze))return true;
   rig(c,q,m,freeze);
   return true
  }finally{c.restore()}

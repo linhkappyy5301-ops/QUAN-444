@@ -51,8 +51,8 @@ const forms=[
    [237,877,[57,633,271,630,310,667,273,760,270,818,323,824,252,919,244,990,208,1038,59,1042]],
    [230,1051,[60,1036,231,1040,262,1080,226,1110,168,1093,174,1156,57,1155]]]],
  [[652,6,554,603],944,600,463,[956,146,314],
-  [[821,429,951,423,946,489,943,605,806,605,824,560,826,501],[945,435,1013,448,1031,531,1095,601,934,601]],
-  [[1039,300,[1024,301,1064,284,1044,130,1055,62,1200,61,1201,546,1051,573,1028,556,1046,442,1039,361,1022,336]],
+  [[846,448,951,423,948,477,944,489,941,505,940,604,805,604,816,535,831,484,844,470],[940,435,1024,445,1038,485,1037,505,1027,525,1028,552,1054,560,1072,571,1074,602,940,602]],
+  [[1039,300,[1024,301,1064,284,1044,130,1055,62,1200,61,1201,546,1053,555,1029,554,1030,528,1038,502,1039,483,1044,442,1039,361,1022,336]],
    [857,271,[654,66,755,60,889,187,898,244,847,291,868,332,787,412,758,527,653,558]],
    [903,258,[861,277,876,248,909,241,947,272,969,290,1024,301,1022,336,995,344,951,334,904,352,866,333]]]],
  [[646,610,564,642],926,1237,1060,[939,826,390],
@@ -68,15 +68,25 @@ function outfit(i){
  const [rect,root,base,hip,face,legs,parts]=forms[i], [x,y,w,h]=rect;
  const body=cv(w,h),c=body.getContext('2d');c.translate(-x,-y);c.drawImage(atlas,...rect,...rect);
  const full=cv(w,h);full.getContext('2d').drawImage(body,0,0);
- function take(points){
+ function take(points,legIndex){
    let a=[],b=[];for(let i=0;i<points.length;i+=2){a.push(points[i]);b.push(points[i+1])}
    const l=min(...a),t=min(...b),k=cv(max(...a)-l+1,max(...b)-t+1),g=k.getContext('2d'),path=polygon(points);
    g.translate(-l,-t);g.clip(path);g.drawImage(full,x,y);
-   c.save();c.globalCompositeOperation='destination-out';c.fill(path);c.restore();
+   c.save();c.clip(path);c.clearRect(x,y,w,h);c.restore();
+   if(i===2&&Number.isInteger(legIndex)){
+    // Sole profiles are ankle-relative points on the real painted boots.
+    // The lower bow tip belongs to the hand even where it meets the boot.
+    const boot=cv(k.width,base+2-423);
+    boot.getContext('2d').drawImage(k,0,t-423);
+    kite.feet.push({im:boot,l,j:legIndex,ankleX:legIndex?992:878,ankleY:549,kneeY:505,
+     soleProfile:legIndex?[-38,47,-37,48,-35,49,13,50,54,50,73,49,75,47]:
+     [-46,48,-45,49,-41,50,-23,51,17,51,45,50,47,49,48,47]});
+   }
    return (pen,px,py,ang=0,dx=0,dy=0)=>{pen.save();pen.translate(px+dx,py+dy);pen.rotate(ang);pen.drawImage(k,l-px,t-py);pen.restore()}
  }
+ const kite=i===2?{top:423,feet:[],rig:{b:base+1,h:base+1-y,root,hip:(hip-y)/(base-y),lining:'#463832'}}:null;
  const cut=legs.map(take),limb=parts.map(([a,b,p])=>[a,b,take(p)]);
- const entry={x,y,w,h,root,base,hip,face,full,body,cut,limb};
+ const entry={x,y,w,h,root,base,hip,face,full,body,cut,limb,kite};
  cache.set(key,entry);return entry
 }
 function draw(c,o){
@@ -86,23 +96,29 @@ function draw(c,o){
  o=G.Q20Clock.sample(o);
  const still=o.still||quiet(),move=still&&!o.poseOnly?'idle':o.move;
  const t=still?0:o.time||0,k=still?.39:o.progress||0,u=sin(PI*cap(k/.79));
- const run=(move==='run'||move==='walk')?(o.run??1):0;
+ const gait=i===2&&!still?(G.Q20Clock.bowGait(o)||move):move;
+ const run=(gait==='run'||gait==='walk')?(o.run??1):0;
  const phase=(o.cycle??t*1.62)*T,step=sin(phase),flight=run*abs(step);
  const dancing=move==='dance',sway=dancing?sin(2*T*k):0;
  const urge=['attack','skill','ult','support','heavy','wind','evolve','dance'].includes(move)?u:0;
  const dash=move==='dash'?1:0,hurt=move==='hit'?u:0,idle=still?0:sin(t*3.23);
  const {x,y,w,h,root,base,hip,face,full,body,cut,limb}=a;
- const z=(o.height||[75,70,72,85][i])/(base-y);
+ const z=(o.height||(i===2?G.Q20Clock.height(i,!!o.evo):[75,70,72,85][i]))/(base-y);
  c.save();
  try{
    c.scale((o.face||o.dx||1)<0?-z:z,z);c.translate(-root,-base);
    c.globalAlpha*=o.alpha??1;c.imageSmoothingQuality='medium';c.imageSmoothingEnabled=true;
-   const rise=-15*flight+idle*3-8*dash+5*hurt+abs(sway)*-19;
+   const walking=gait==='walk';
+   const rise=i===2&&run?run*(walking?4+6*cos(2*phase-.91):5+13*cos(2*phase-1.58))+idle*3*(1-run):
+     -15*flight+idle*3-8*dash+5*hurt+abs(sway)*-19;
    const reach=urge*(i===0?30:i===1?6:15);
    const lean=run*.083+dash*.21+urge*(i===1?-.045:.06)-hurt*.12+sway*.18;
-   if((still||!run&&abs(idle)<.0001)&&move==='idle'){c.drawImage(full,x,y);return true}
+   if((still||i!==2&&!run&&abs(idle)<.0001)&&move==='idle'){c.drawImage(full,x,y);return true}
    const sign=(o.step||0)%2===0?1:-1;
-   for(let j=1;j>=0;j--){
+   if(a.kite&&!still&&(run||move==='idle'||move==='attack')){
+     G.Q20Feet.draw(c,a.kite.rig,a.kite,{i:2,action:gait,striding:run>0,run,phase:phase/T,stride:o.stride,
+       k:0,air:0,dash:0,land:0,hit:0,wind:0,after:0},reach,rise);
+   }else for(let j=1;j>=0;j--){
      const swing=(j?1:-1)*step*run;
      const ax=root+(j?62:-62),lift=run*max(0,(j?-1:1)*cos(phase))*41;
      const angle=-swing*(move==='walk'?.14:.32);
@@ -130,7 +146,7 @@ function draw(c,o){
      c.restore()
    }
    // The centre patch overlaps the cropped thighs and sleeves under movement.
-   const seams=[[184,174,305,333],[221,796,235,327],[852,231,194,270],[791,795,253,310]][i];
+   const seams=[[184,174,305,333],[221,796,235,327],[850,231,180,229],[791,795,253,310]][i];
    c.save();c.beginPath();c.rect(...seams);c.clip();c.drawImage(full,x,y);c.restore();
    c.drawImage(body,x,y);
    if(i===0){

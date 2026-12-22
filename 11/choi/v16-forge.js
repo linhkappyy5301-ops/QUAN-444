@@ -112,11 +112,12 @@
  }
  function strike(){
   const lv=ldForgePrice(who).level;
-  if(stamp.disabled||room.selected!==who||mode!=='hq')return;
+  if(stamp.disabled||mode!=='hq')return;
+  if(room.selected!==who)room.select(who);
   if(confirmLevel!==lv){confirmLevel=lv;display();focus(stamp);return}
   confirmLevel=null;
-  by('hqUpgrade').click();
-  if(ldForgePrice(who).level!==lv+1){display('Chưa lưu được. Kiểm tra lại trước khi rèn.');return}
+  // The HQ button behind showModal() is inert. Commit the quoted level directly.
+  if(!room.upgrade(who,lv)){display('Chưa rèn được. Xu và tiêu bản vẫn được giữ.');return}
   display(lv===0?'Cả đội vừa được thêm 3% máu.':names[who]+' đã lên cấp '+(lv+1)+'.');
   shell.classList.remove('hit16');void shell.offsetWidth;shell.classList.add('hit16');
   if(stamp.disabled)focus(q('[data-path=skills]'));
@@ -129,7 +130,7 @@
   shell.showModal();choose(i);focus(at||buttons[i]);
  }
  function leave(){
-  watch?.disconnect();shell.close();
+  confirmLevel=null;watch?.disconnect();shell.close();
  }
  // The native tree intentionally disallows stacked dialogs. Restore the
  // selected hunter only if the player did not leave for the recording studio.
@@ -170,9 +171,17 @@
   else if(b.dataset.i!==undefined)choose(+b.dataset.i);
   else if(b.dataset.path==='book')G.Q18Book.open(who);
   else if(b.dataset.path)train(b.dataset.path);
-  else if(b===stamp&&e.detail<2)strike();
+  // A fast second click is a valid confirmation. Further clicks from
+  // that same sequence must not arm another purchase.
+  else if(b===stamp&&(e.detail<2||confirmLevel!==null))strike();
  });
- stamp.addEventListener('blur',()=>{if(confirmLevel!==null){confirmLevel=null;display()}});
+ // Touch browsers may blur the button before dispatching the next tap.
+ // Cancel on an actual change of control, not a transient loss of focus.
+ function cancelQuote(e){
+  if(confirmLevel!==null&&!stamp.contains(e.target)){confirmLevel=null;display()}
+ }
+ shell.addEventListener('focusin',cancelQuote);
+ shell.addEventListener('pointerdown',cancelQuote);
  function key(e){
   if(!shell.open)return false;
   e.stopImmediatePropagation();

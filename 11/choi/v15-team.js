@@ -427,13 +427,13 @@
     const place=mix(sleeve,.99,l/5),u=mix(1036,X,place),v=mix(212,Y,place);
     line(c,u-1,v+6,u+4,v-2,1,'#7b502d');
    }
-   const a=-.09*wave+angle-.15*m.pulse+.1*sweep-.19*pace,C=cos(a),S=sin(a);
+   const a=-.062*wave+angle-.15*m.pulse+.1*sweep-.14*pace,C=cos(a),S=sin(a);
    part(c,p.bow,1080,311,a,1080+dx,311+dy);
    const topX=X+12*C+124*S,topY=Y+12*S-124*C;
    const tipX=X-25*C-91*S,tipY=Y-25*S+91*C;
-   const tx=1013-d-19*m.pulse-64*sway-19*pace,
-    ty=326-103*focus+wave*4-.23*m.aim-42*pace+27*sway;
-   const e=938-25*focus-9*m.pulse-40*sway-9*pace,
+   const tx=1013-d-19*m.pulse-43*sway-16*pace,
+    ty=326-103*focus+wave*4-.23*m.aim-34*pace+19*sway;
+   const e=938-25*focus-9*m.pulse-29*sway-8*pace,
     b=287-37*focus-9*m.pulse-19*sway*sway;
    // Release the string independently. The drawing hand stays at the cheek.
    const tension=focus*(1-release);
@@ -501,7 +501,7 @@
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
    const s=height/(518-r.y);
    c.scale(s*face,s);c.translate(-r.bx,-518);
-   if(still&&!portrait||move==='idle'){
+   if(still&&!portrait||move==='idle'&&o.i!==2){
     const rest={t:still?0:t,i:o.i,evo:n===1,run:0,phase:0,snap:0,wind:0,dash:0,hit:0,k:0,act:0};
     choreograph(rest,o,'idle');
     if(!still){
@@ -529,9 +529,26 @@
     if(isRun)Object.assign(m,{striding:true,run:1,axis:3,sink:-6,tilt:.15});
     if(attack)Object.assign(m,{planted:true,snap:1,act:1,axis:m.i?-5:20,sink:6,tilt:m.i?.015:.202});
    }else G.V10Motion.pose(m);
+   // Start the first stride on the same body and bow as the last idle frame.
+   if(o.i===2&&!still&&(move==='idle'||isRun)){
+    m.striding=true;
+    m.sink-=2.4*sin(t*2.52+1.4)*(1-m.run);
+   }
    choreograph(m,o,move);
    if(charge)c.translate(0,-43*charge*r.unit);
-   leg(c,r,m,1);leg(c,r,m,0);torso(c,r,m);
+   const gait=G.Q20Clock?.bowGait(o);
+   let lower=m;
+   if(gait&&!still){
+    // Legs follow the resolved path. Keep the draw hand on the nock and
+    // let the shoulder absorb part of the step while the arrow is aimed.
+    lower={...m,move:gait,run:cap(o.run),planted:false,wind:0,snap:0,settle:0,stance:0};
+    G.V10Motion.pose(lower);
+    m.sink=lower.sink+.24*m.sink;
+    m.axis=lower.axis+.48*m.axis;
+    m.tilt+=.32*lower.tilt;
+    lower.sink=m.sink;lower.axis=m.axis;
+   }
+   leg(c,r,lower,1);leg(c,r,lower,0);torso(c,r,m);
    return true;
   }finally{c.restore()}
  }

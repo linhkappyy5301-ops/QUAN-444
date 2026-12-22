@@ -118,11 +118,12 @@ function paintTrain(){
  tree.setAttribute('aria-label','Luyện chiêu · '+tree.title);
  tree.style.setProperty('--lv982',lv*100/MAX+'%');
 }
-function upgrade(){
- if(!ldForge(sel))return;
- const n=LD.upgrades[sel];
- speak(sel,'Cấp '+n+'/'+MAX+' · Máu '+G.Q999.hpAt(sel)+' · Công '+G.Q999.atkAt(sel)+'.');
- celebrate(sel)
+function upgrade(i,expectedLevel){
+ if(mode!=='hq'||i!==sel||ldForgePrice(i).level!==expectedLevel||!ldForge(i))return false;
+ const n=LD.upgrades[i];
+ speak(i,'Cấp '+n+'/'+MAX+' · Máu '+G.Q999.hpAt(i)+' · Công '+G.Q999.atkAt(i)+'.');
+ celebrate(i);
+ return true
 }
 function celebrate(i){
  const room=by('talk57-'+i);
@@ -228,7 +229,7 @@ function decorate(){
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
- by('hqUpgrade').onclick=upgrade;by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
+ by('hqUpgrade').onclick=()=>upgrade(sel,ldForgePrice(sel).level);by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
  dock(opts);
  const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.slice(-1)):0;
  pick(G.Q75?.main??sel,false);
@@ -239,5 +240,5 @@ decorate();
 
 G.Q78Phong=Object.freeze({KEY,MAX,STEP,COST,REP,level,bonus,choice,learn,reputation,
  get state(){return {v:S.v,lv:S.lv.slice(),picks:S.picks.map(p=>p.slice())}},reload(){S=read();paintTrain()},
- select:i=>{if(Number.isInteger(i)&&i>=0&&i<N)pick(i,false)},train,art,get selected(){return sel}});
+ select:i=>{if(Number.isInteger(i)&&i>=0&&i<N)pick(i,false)},upgrade,train,art,get selected(){return sel}});
 })();
