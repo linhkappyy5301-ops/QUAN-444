@@ -1,0 +1,123 @@
+/* Quận 444 · Máu và Sắt. Keep the painted Phường Rỉ Sét street, wet lights,
+   paper ticket and engraved plates from the original title. */
+#bindings92,html body #app #overlay #titleScreen .t57tools{display:none!important}
+html body #app #overlay #titleScreen.ticket74 #nav57{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(3,auto)!important;
+ gap:clamp(3px,.8dvh,10px);width:96%;margin-inline:auto;margin-top:max(2.2dvh,calc(var(--m)*.061))
+}
+html body #app #overlay #titleScreen.ticket74 #nav57 :is(#start,#life72Open,#prefs57){
+ grid-column:1!important;grid-row:auto!important;justify-content:center;align-items:center;flex-direction:row;
+ font:400 clamp(17px,6.15cqw,31px)/1.17 var(--press444)!important;
+ gap:.45em;letter-spacing:.034em;padding:0 6%!important;
+ height:clamp(44px,min(8.2dvh,19cqw),82px);min-height:0;white-space:nowrap
+}
+html body #app #overlay #titleScreen.ticket74 #nav57 #start .quickPlay60{
+ position:relative;display:block;left:auto;top:auto;width:1.1em;height:.88em
+}
+html body #app #overlay #titleScreen.ticket74 #nav57 #start small{
+ margin:0;padding:0 0 0 .75em;border-left:1px solid #eab3788e;
+ font:600 clamp(12px,4.2cqw,18px)/1.18 var(--face);color:#ffdfaa;letter-spacing:.01em
+}
+html body #app #overlay #titleScreen.ticket74 #nav57 :is(#life72Open,#prefs57) svg{display:block!important}
+@media (orientation:landscape) and (max-height:530px){
+ html body #app #overlay #titleScreen.ticket74 #nav57 :is(#start,#life72Open,#prefs57){
+  height:clamp(32px,11.6dvh,54px);font-size:clamp(14px,6.6cqw,23px)!important
+ }
+}
+@container (max-width:270px){
+ html body #app #overlay #titleScreen.ticket74 #nav57 #start small{display:none}
+}
+/* Island landing. Three shortcuts use the same controls as the map. */
+#life72 .l72isle.home86{
+ grid-template-areas:'bar' 'island' 'dock' 'log';grid-template-rows:auto minmax(0,1fr) auto auto
+}
+#life72 .home86 .dock92{
+ grid-area:dock;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(4px,.65vw,10px);align-self:center;justify-self:center;width:min(100%,29em)
+}
+#life72 .home86 .dock92 button{
+ --lamp:#8ef7d9;min-width:0;min-height:44px;gap:.45em;padding:.52em .28em;position:relative;
+ background:var(--plate58);border:1px solid #a67a50;border-radius:2px;
+ box-shadow:inset 0 0 0 2px #0a1010,inset 0 0 0 3px #efc29038,0 3px 0 #0b0e0e,0 4px 10px #0008;
+ color:#ffeed1;text-shadow:0 2px #150d0b
+}
+#life72 .home86 .dock92 [data-life=hq]{background:var(--red58);--lamp:#ffda94;border-color:#d69767}
+#life72 .home86 .dock92 [data-life=guide92]{--lamp:#caff74}
+#life72 .home86 .dock92 b{font:400 clamp(15px,1.55vw,23px)/1.1 var(--press444);display:block;white-space:nowrap}
+#life72 .home86 .dock92 small{font:600 clamp(12px,1.2vw,16px)/1.1 var(--face);display:block;color:var(--lamp);margin-top:3px;white-space:nowrap}
+#life72 .home86 .dock92 svg{width:1.4em;height:1.4em;color:var(--lamp);flex:none}
+#life72 .home86 .dock92 button:is(:hover,:focus-visible){border-color:var(--lamp);filter:brightness(1.22)}
+#life72 .home86 .dock92 button:active{transform:translateY(2px)}
+body.ready82 #life72 .home86 .goals72 small{color:var(--acid86)}
+body.ready82 #life72 .home86 .goals72 small:after{content:' ◆'}
+#life72 .home86 .goals72 small{font-size:clamp(12px,.8em,17px);color:#c3eead}
+@media(max-width:625px),(max-height:520px){
+ #life72 .home86 .dock92 svg{display:none}
+ #life72 .home86 .dock92 button{padding:7px 1px}
+}
+@media(orientation:landscape) and (min-width:700px),(orientation:landscape) and (max-height:520px){
+ #life72 .l72isle.home86{grid-template-areas:'bar bar' 'island island' 'log dock';
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto minmax(0,1fr) auto}
+ #life72 .home86 .log87{flex-direction:column;align-items:start;align-self:center;gap:4px}
+ #life72 .home86 .log87 :is(.case86,.pin86){width:100%;max-width:100%}
+ #life72 .home86 .log87 .pin86{min-height:34px;padding:3px}
+ #life72 .home86 .dock92{justify-self:end}
+}
+@media(max-height:390px),(max-width:660px) and (orientation:landscape){
+ #life72 .home86 .log87 .case86 p{display:none}
+ #life72 .home86 .dock92 b{font-size:clamp(12px,2.25vw,15px)}
+ #life72 .home86 .dock92 small{font-size:clamp(10px,1.7vw,12px)}
+}
+@media(max-height:540px) and (orientation:portrait){
+ #life72 .home86 .log87 .case86 p{display:none}
+ #life72 .home86 .log87 .case86{padding:5px 8px}
+}
+#settings57 form{max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+#settings57 form :is(#tk77chip,#observe62Open){
+ display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:auto;
+ max-width:none;min-height:36px;margin:4px 0;padding:5px;color:#f6d2a3;
+ font:600 16px/1.2 var(--face);background:var(--plate58);border:1px solid #935f42
+}
+#settings57 form #tk77chip .tk77n{color:#9bf7db;max-width:35%;white-space:nowrap}
+
+#settings57 form>:is(#tk77chip,button:last-child){grid-column:1/-1}
+#settings57 form #tk77chip{justify-content:space-around}
+#settings57 form #tk77chip .tk77n{min-width:0}
+#hd78guide footer button{flex:1 0 auto}
+@media(max-width:460px){
+ #hd78guide footer{gap:4px}
+ #hd78guide footer button{font-size:clamp(12px,3.55vw,16px);padding:6px 3px}
+}
+/* Keep the clock tower, central streets and canal mouth unobstructed. */
+#life72 .home86 .map87 button.pier72{
+ --left87:15%;--right87:85%;--top87:16%;--low87:68%;
+ font-size:clamp(13px,min(3.8cqw,4.5cqh),17px);min-width:44px;min-height:44px
+}
+#life72 .home86 .map87 .pier72 .disc72{width:2.12em;height:2.12em}
+#life72 .home86 .map87 .pier72 .disc72 svg{width:1.13em;height:1.13em}
+#life72 .home86 .map87 .pier72 strong{min-width:0;padding:.27em .55em;font-size:1em}
+#life72 .home86 .map87 .pier72 strong small{display:none}
+#life72 .home86 .map87 button.mission72{--py:61%}
+#life72 .home86 .map87 .mission72 .disc72{width:2.57em;height:2.57em}
+#life72 .home86 .map87 .mission72 strong{font-size:1.13em;padding:.33em .7em}
+body.ready82 #life72 .home86 .map87 .goals72 .disc72{box-shadow:0 0 0 2px #c8ff72,0 0 12px #9dff60}
+@container (max-height:360px){
+ #life72 .home86 .map87 button.pier72{--top87:19%;--low87:77%;--left87:17%;--right87:83%}
+ #life72 .home86 .map87 button.mission72{--py:62%}
+}
+@container (min-aspect-ratio: 3/2){
+ #life72 .home86 .map87 button.pier72{--left87:22%;--right87:78%}
+}
+#life72 .home86 .map87 button.pier72:after{display:none}
+#life72 .home86.landing93 .map87{grid-area:auto;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#life72 .home86.landing93 .terrain72{height:100%;width:max(100%,150cqh);top:50%;transform-origin:50% 91%}
+#life72 .landing93 :is(.skyline72,.pier72,.dock92,.log87){visibility:hidden}
+#life72 .home86 button.week93{position:absolute;inset:0;z-index:9;width:100%;height:100%;border:0;align-items:start;padding-top:11dvh;
+ color:#ffebc2;font:400 clamp(34px,7vmin,74px)/1.25 var(--punk)!important;text-shadow:2px 3px #7f2214,0 3px 14px #000;
+ background:linear-gradient(#031115e8,transparent 36%,transparent 92%,#031115)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #life72 .landing93 .terrain72{animation:port93 3.3s ease-out both}
+}
+@keyframes port93{from{transform:translate(-50%,-50%) scale(1.45)}to{transform:translate(-50%,-50%) scale(1)}}
+#life72 .home86.landing93{padding:0;isolation:isolate}
+#life72 .home86.landing93 .map87{grid-area:1/1/-1/-1;position:relative;z-index:0}

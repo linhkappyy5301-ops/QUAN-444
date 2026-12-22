@@ -1,0 +1,128 @@
+// Districts own locations. Save data only uses permanent hero IDs, never a district index.
+const regions72=[
+ {name:'Quận 444',zones:[
+  {id:0,title:'Trụ sở Xuân Về',image:'ban71/z0a.webp',heroes:[0,1,2]},
+  {id:1,title:'Chợ Mù',image:'ban71/z2a.webp',heroes:[3]},
+  {id:4,title:'Chợ Mới',image:'ban71/z2a.webp',heroes:[6]}
+ ]},
+ {name:'Ngoài Quận 444',zones:[
+  {id:2,title:'Cống ngầm',sub:'Vùng hoang vắng',image:'film69/b3.webp',heroes:[4]},
+  {id:3,title:'Bờ Lặng',sub:'Phường Tro',image:'ghost/thuthiem.webp',heroes:[5]},
+  {id:5,title:'Phỉ Thúy',image:'ban71/z0a.webp',heroes:[7]}
+ ]}
+];
+function showRoster72(d){
+ const api=globalThis.Q75;
+ const ready=i=>!api||api.unlocked(i);
+ const zones=regions72.flatMap(r=>r.zones);
+ const form=duyForm994(0);
+ const cost=(form?.name||'Hóa quái')+(form?' tốn 12 HP.':' tốn máu.');
+ const bio=[
+  ['Lê Duy','Cận chiến',form?.sixArms?cost+' Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. '+cost],
+  ['Dũng','Nhiếp ảnh','Dị thể triệu hồi hạ địch giúp Dũng hồi 12 HP.'],
+  ['Linh','Cung thủ','Giữ cự ly. Đổi tinh thể để cứu đội.'],
+  ['Thiện Tori','Thầy giáo','Phi dao đánh dấu. Ẩn mình rồi Xuyên ảnh.'],
+  ['Lâm Di Khang','Pháp sư B3','Thả thiêu thân. Lên đèn, gọi xác.'],
+  ['Dacol','Ghost Star · Phường Tro','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.'],
+  ['Bé Hồng','Pháp sư · Chợ Mới','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
+  ['Khôi','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.']
+ ];
+ const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
+ const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const pin=svg('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
+ const flare=svg('M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z');
+ function card(i){
+  return '<button class="heroCard unit72'+(ready(i)?'':' seal75')+'" type="button" id="pick'+i+'" aria-label="'+chars[i].name+(ready(i)?'':' · Chưa mở · '+api.condition(i))+'" style="--hero:'+chars[i].color+'"><img alt="" src="'+portraitURL72(i)+'"><strong>'+bio[i][0]+'</strong>'+svg('M4 12l5 5L20 6')+'</button>';
+ }
+ function zone(z){
+  return '<div class="zone72 '+(z.heroes.length===1?'solo72':'trio72')+'" id="zone72-'+z.id+'"><button type="button" class="area72" id="area72-'+z.id+'">'+pin+'<span>'+z.title+(z.sub?'<small>'+z.sub+'</small>':'')+'</span></button>'+z.heroes.map(card).join('')+'</div>';
+ }
+ d.innerHTML='<div class="roster72"><div class="map72"><h2>Chọn đội</h2>'+
+   regions72.map(r=>'<section class="region72" aria-label="'+r.name+'"><div class="line72">'+r.name+'</div>'+r.zones.map(zone).join('')+'</section>').join('')+
+  '</div><section class="stage72" id="stage72" aria-label="Người dẫn đội">'+
+   '<div id="set72"></div><div id="actor72"></div>'+
+   '<div class="read72" aria-live="polite" aria-atomic="true" id="read72"></div>'+
+   '<button type="button" id="dacolSkin72" hidden aria-label="Chọn trang phục Dacol">'+svg('M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3c-1 4-7 4-8 0Z')+'<span>Trang phục</span></button>'+
+   '<button type="button" id="form72">'+flare+'<span id="formLabel72"></span></button>'+
+  '</section><div class="selectActions"><button class="secondary" id="backSelect">Trụ sở</button><button class="primary" id="enterHero">Chọn hợp đồng'+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div></div>';
+ const remembered=new Map();
+ let evolved=false,shown=chosen;
+ function preview(){
+  const c=chars[shown];
+  $('dacolSkin72').hidden=shown<3||shown<6&&!ready(shown);
+  $('dacolSkin72').querySelector('span').textContent=shown>=6?'Đấu thử':'Trang phục';
+  $('dacolSkin72').setAttribute('aria-label',(shown>=6?'Đấu thử ':'Chọn trang phục ')+c.name);
+  const img=shown>=6?'v27/'+c.key+'/'+(evolved?'evolve':'stand')+'.webp':evolved&&shown===0?'v10-private/team15/quai.png':shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
+  $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
+  const guest=globalThis.Q16Skins&&(evolved||shown>=3)?Q16Skins.current(shown):globalThis.Q444Skins?.currentGuest?.(shown);
+  if(guest&&guest!=='original'){
+   const canvas=document.createElement('canvas');canvas.width=340;canvas.height=320;
+   canvas.id='figure72';canvas.dataset.lead=evolved?'evo':shown;
+   $('actor72').replaceChildren(canvas);
+   globalThis.Q444Skins.rewardPreview(canvas,guest,evolved);
+  }
+  if(!globalThis.Q16Skins&&evolved&&(shown===0||shown===2)){
+   const api=globalThis.Q444Skins,skin=shown===0?api?.current:api?.currentLinh;
+   if((shown===0&&skin&&skin!=='original')||skin==='trang-non'){
+    const canvas=document.createElement('canvas');canvas.width=300;canvas.height=320;
+    canvas.id='figure72';canvas.dataset.lead='evo';
+    api.rewardPreview(canvas,skin,true);$('actor72').replaceChildren(canvas);
+   }
+  }
+  $('stage72').classList.toggle('evolution72',evolved);
+  $('formLabel72').textContent=evolved?'Về dạng thường':'Xem '+(duyForm994(shown)?.name.toLowerCase()||'tiến hóa');
+  $('form72').setAttribute('aria-pressed',String(evolved));
+  $('job72').textContent=evolved?c.evolution:bio[shown][1];
+  if(!evolved&&shown<3)globalThis.Q444Skins?.refresh?.();
+  // Use the intact, native-resolution pose. The combat rig is segmented
+  // for small, moving sprites and can split the hands at portrait size.
+  $('figure72').draggable=false;
+  $('actor72').style.setProperty('--stand16',globalThis.QTiLe999?.RATIO[shown]??1);
+ }
+ function choose(i){
+  shown=i;evolved=false;
+  const canPlay=ready(i);
+  if(canPlay)chosen=i;
+  $('stage72').classList.toggle('preview75',!canPlay);
+  $('enterHero').disabled=!canPlay;
+  const practice=$('tap59start');if(practice)practice.disabled=!canPlay;
+  const c=chars[i],z=zones.find(a=>a.heroes.includes(i)),lv=LD.upgrades[i]||0;
+  remembered.set(z.id,i);
+  for(const a of zones){
+   $('zone72-'+a.id).classList.toggle('here72',z===a);
+   $('area72-'+a.id).setAttribute('aria-pressed',String(z===a));
+   for(const j of a.heroes){
+    $('pick'+j).classList.toggle('chosen',i===j);
+    $('pick'+j).setAttribute('aria-pressed',String(i===j));
+   }
+  }
+  $('stage72').style.setProperty('--glow72',c.color);
+  $('set72').dataset.scene788=i;
+  $('read72').innerHTML='<div id="job72"></div><div class="name72">'+c.name+'</div>'+
+   '<div class="stats72">'+(i===7?c.height+'　':'')+(globalThis.Q999?.hpAt(i)??(c.hp+7*lv))+' HP　'+(globalThis.Q999?.atkAt(i)??(c.atk+2*lv))+' ATK　'+c.speed+' SPD</div>'+
+   '<div class="move72">'+(canPlay?bio[i][2]:api.condition(i))+'</div>'+
+   (canPlay?'<div class="mates72"><button id="bench75" type="button" aria-label="Xếp đội và hỗ trợ">Xếp đội ›</button>'+
+    crew72(i).map(j=>'<img src="'+portraitURL72(j)+'" alt="'+chars[j].name+'" title="'+chars[j].name+' · '+chars[j].support+'">').join('')+
+    '<i aria-hidden="true"></i>'.repeat(Math.max(0,2-crew72(i).length))+'</div>':
+    '<div class="mates72"><strong class="target75">'+api.progress(i)+'</strong></div>');
+  if(canPlay&&api)$('bench75').onclick=()=>api.openTeam();
+  preview();
+ }
+ for(const z of zones){
+  $('area72-'+z.id).onclick=()=>choose(remembered.get(z.id)??z.heroes[0]);
+  for(const i of z.heroes)$('pick'+i).onclick=()=>choose(i);
+ }
+ $('dacolSkin72').onclick=()=>shown>=6?globalThis.Q27Team.trial(shown,$('dacolSkin72')):globalThis.Q444Skins.open(shown);
+ $('dacolSkin72').refreshPreview=()=>{
+  if(mode!=='select'||!$('actor72'))return;
+  preview();
+  const crew=crew72(shown);
+  $('read72').querySelectorAll('.mates72 img').forEach((pic,n)=>{
+   if(crew[n]!=null)pic.src=portraitURL72(crew[n])
+  });
+ };
+ $('form72').onclick=()=>{evolved=!evolved;preview();if(evolved)globalThis.Q59Sound?.play('evolve',shown)};
+ $('backSelect').onclick=ldHQ;
+ $('enterHero').onclick=()=>{if(ready(shown))ldBoard(true)};
+ choose(ready(chosen)?chosen:0);
+}

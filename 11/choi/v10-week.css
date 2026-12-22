@@ -1,0 +1,44 @@
+html[data-masters] #life72 .home86.landing93>:is(.quick997,.map87) {visibility:hidden}
+html[data-masters] #life72 .home86.landing93>button.week93.week104 {
+ position:absolute;inset:0;width:100%;height:100%;z-index:90;isolation:isolate;
+ display:block;padding:0;overflow:hidden;border:0;border-radius:0;cursor:pointer;
+ transform:none;filter:none;box-shadow:none;text-align:center;
+ background:#100b08 url(v10-private/island/plate-mobile.webp) 51% 55%/cover no-repeat;
+}
+#life72 .home86 .week104 canvas{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ z-index:-2;pointer-events:none;
+}
+#life72 .home86 .week104::before {
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(to bottom,#14080665,transparent 15%,transparent 68%,#0a0703b8),
+ radial-gradient(ellipse 72% 84%,transparent 48%,#11090294);
+}
+#life72 .home86 .week104 .week104-name {
+ position:absolute;top:83%;left:50%;transform:translate(-50%,-50%);
+ display:flex;gap:.32em;align-items:center;
+ color:#ffedc5;text-transform:uppercase;width:max-content;white-space:nowrap;text-align:center;
+ font:400 clamp(26px,min(10.5vw,10.5vh),102px)/1.14 BangDo444,sans-serif;
+ text-shadow:0 .045em #742510,0 .07em .04em #180804,0 .04em .22em #100a05;
+ animation:inkWeek105 .31s 1s ease-out both;
+}
+#life72 .home86 .week104 .week104-name::before,
+#life72 .home86 .week104 .week104-name::after{
+ content:"";width:min(10vw,1.65em);height:3px;
+ background:linear-gradient(90deg,transparent,#ffbf62);
+ clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+#life72 .home86 .week104 .week104-name::after{transform:rotate(180deg)}
+#life72 .home86 .week104.still105 .week104-name{animation:none}
+@keyframes inkWeek105 {0%{opacity:0;translate:0 .1em}100%{opacity:1;translate:0 0}}
+#life72 .home86 .week104 .week104-skip {
+ position:absolute;right:max(2.6vw,env(safe-area-inset-right));bottom:max(3.4vh,env(safe-area-inset-bottom));
+ color:#ffe9c1;background:#150e0bc9;border:1px solid #a77d4e;border-radius:3px;
+ padding:8px 16px;text-transform:uppercase;font:400 clamp(16px,2.8vh,24px)/1.2 BangDo444,sans-serif;
+}
+@media(max-aspect-ratio:6/5) {
+ #life72 .home86 .week104 .week104-name{top:80%}
+ #life72 .home86 .week104 .week104-skip{bottom:max(2vh,env(safe-area-inset-bottom))}
+}
+#life72 .home86 .week104:focus-visible .week104-skip {border-color:#ffdfa3}
+#life72 .home86 .week104 .keyHint59,#life72 .home86 .week104::after {display:none!important}

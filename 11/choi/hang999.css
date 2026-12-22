@@ -1,0 +1,50 @@
+/* A printed certificate and a group photo on the pier. */
+#hang999{--seal:#902f1d;--type:BangDo444,sans-serif;--title:ButDe444,BangDo444,sans-serif;position:fixed;inset:0;margin:auto;padding:5px;width:min(94vw,141vh,928px);max-width:none;max-height:96dvh;overflow:auto;background:var(--q12-iron);border:1px solid var(--q12-seam);box-shadow:0 14px 52px #000c;box-sizing:border-box;color:#271911}
+#hang999::backdrop{background:#070504cf}
+#hang999 .award23{display:grid;grid-template-columns:45fr 55fr;isolation:isolate;font:clamp(16px,2.8vmin,22px)/1.14 var(--type)}
+#hang999 .harbor23{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:7% 0 4%;background:linear-gradient(#110804ce 0%,#21120933 28%,#120d060d 60%,#080607ea 94%),var(--q12-island) 50% 43%/auto 116%;color:var(--q12-paper);border:1px solid #805631}
+#hang999 .harbor23>span{font-size:.82em;letter-spacing:.14em}
+#hang999 .harbor23>div{position:absolute;inset:30% 0 3%;filter:drop-shadow(3px 5px 0 #0f0c09a8)}
+#hang999 .harbor23 img{position:absolute;bottom:8%;height:83%;width:44%;object-fit:contain;object-position:50% 100%;image-rendering:pixelated}
+#hang999 .harbor23 img:nth-child(1){left:-4%;transform:rotate(-3deg)}
+#hang999 .harbor23 img:nth-child(2){left:23%;height:101%;width:54%;bottom:1%;z-index:2}
+#hang999 .harbor23 img:nth-child(3){right:-4%;transform:rotate(2deg)}
+#hang999 .harbor23>b{position:relative;z-index:3;background:var(--q12-paint);font:normal 1.56em var(--title);transform:rotate(-4deg);clip-path:var(--q12-brush);padding:.09em .7em .17em;color:#fff2ce}
+#hang999 section{background:var(--q12-card);clip-path:polygon(1.5% 0,100% 0,100% 100%,0 100%,1% 83%,0 78%,1.6% 58%,.5% 43%,1% 27%,0 21%);padding:6% 7% 5% 8%;display:grid;gap:.65em}
+#hang999 header{display:flex;justify-content:space-between;font-size:.79em;letter-spacing:.085em;border-bottom:2px solid #442d21;padding-bottom:.44em}
+#hang999 header i{color:#6a3d28}
+html body #hang999 #hang999Title{font:normal clamp(33px,6.9vmin,62px)/1.13 var(--title)!important;color:var(--seal)!important;letter-spacing:.012em;margin:0;text-shadow:none!important;text-align:left;text-transform:uppercase}
+#hang999 .promotion23{display:flex;align-items:center;gap:6%}
+#hang999 .promotion23 div{display:grid;gap:.23em}
+#hang999 .die23{width:43%;color:var(--seal);rotate:-11deg;mix-blend-mode:multiply}
+#hang999 .promotion23 b{font:normal 2em/1.05 var(--title)}
+#hang999 strong{font-weight:normal}
+#hang999 .promotion23 span{color:#593825;font-size:.91em}
+#hang999 .receipt23{display:flex;justify-content:space-between;align-items:center;gap:.35em;border-block:1px dashed #693b22;padding:.61em 0}
+#hang999 .receipt23 b{color:#752310;font:normal 1.07em/1.17 var(--title)}
+#hang999 .h9ok{background:var(--q12-paint);border:0;padding:.35em .75em;min-height:44px;font:normal 1.15em/1.18 var(--title);color:#fff5db;clip-path:var(--q12-brush);cursor:pointer}
+#hang999 .h9ok:focus-visible{box-shadow:inset 0 0 0 4px #3e1f10}
+#hang999 .h9ok:hover{filter:brightness(1.21)}
+#hang999 .h9ok:active{translate:0 2px}
+@media (max-aspect-ratio: 1/1){
+ #hang999{width:min(93vw,65vh,480px)}
+ #hang999 .award23{grid-template-columns:1fr;font-size:clamp(15px,4.5vw,21px)}
+ #hang999 .harbor23{height:min(38vw,22vh);padding:0;background-size:cover}
+ #hang999 .harbor23>div{inset:4% 22% -12%}
+ #hang999 .harbor23>span{display:none}
+ #hang999 .harbor23>b{position:absolute;bottom:7%;left:2%;font-size:1em}
+ #hang999 section{gap:.5em;padding:5% 7%;clip-path:none}
+ #hang999 .die23{width:39%}
+ html body #hang999 #hang999Title{font-size:clamp(29px,9.5vw,46px)!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #hang999{width:min(96vw,166vh)}
+ #hang999 .award23{grid-template-columns:41fr 59fr;font-size:clamp(14px,4.2vh,19px)}
+ #hang999 section{gap:.37em;padding:4% 6%}
+ #hang999 .die23{width:min(36%,30vh)}
+ #hang999 .receipt23{padding:.38em 0}
+}
+@keyframes h9sign23{0%{opacity:0;transform:scale(1.75) rotate(16deg)}65%{opacity:1;transform:scale(.93)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+ #hang999[open]:not(.still23) .die23{animation:h9sign23 .28s .19s cubic-bezier(.35,.02,.32,1) backwards}
+}

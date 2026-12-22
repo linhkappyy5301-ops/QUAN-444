@@ -1,0 +1,271 @@
+/* QUẬN 444 · Mực in trên bảng điều khiển. Only the viewfinder and its
+   in-game messages. Keep the hit targets, meter fills and safe areas live. */
+html body #app #viewport,html body #wire790.air790,html body #q444SongName.inBattle {
+ --chit91:var(--tem91,QUI),monospace;
+ --type91:var(--chu91,QUI),sans-serif;
+ --label91:var(--bang91,QUI),sans-serif;
+ --blot91:#08130f;
+ --pan91:#10201eee;
+ --edge91:#95b3a056;
+ --mint91:#95d3b9;
+ --h90-pearl:#ffedc4;
+ --h90-jade:#a5e5c6;
+ --h90-gold:#efb38b;
+ --h90-seam:var(--edge91);
+ --h90-glass:var(--pan91);
+ --h90-tape:none;
+ --h90-edge:0 2px var(--blot91);
+ --h90-fire:#ec5940;
+ --h90-water:#70caa6;
+ --h90-notch:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#09171499 calc(20% - 1px) 20%);
+}
+html body.ui57-contrast #app #viewport,html body.ui57-contrast #wire790.air790 {
+ --blot91:#000;--pan91:#010403;--edge91:#fff;--h90-pearl:#fff;--h90-jade:#c4ffef;
+ --h90-gold:#ffdfb9;--h90-fire:#ff7055;--h90-water:#91ffdf
+}
+html body #app #viewport :is(#u4stat,#u4more,#u4info,#u4quest .u4pill,#hud .member,#gamebar #overload,#gamebar .inventory>*,#gamebar .quick button,#ldEffects,#prompt,#q4Pill,#beat792,#u4top button){
+ background:var(--pan91)!important;border-radius:0!important;text-shadow:none!important
+}
+html body #app #viewport #u4 #u4top #u4run{background:#421b18f5!important;border-color:#cd7657!important}
+html body #app #viewport #u4 #u4top #u4run b{font-family:var(--label91)!important}
+html body #app #viewport #u4 #u4quest .u4pill,
+html body #app #viewport #u4 #u4quest #u4goal{
+ font-family:var(--label91)!important;letter-spacing:.005em!important;text-shadow:none!important
+}
+html body #app #viewport #u4 #u4quest #u4dist{
+ font-family:var(--chit91)!important;font-size:12px;opacity:1
+}
+html body #app #viewport #u4 #u4quest .u4gem{font:700 13px/1 var(--chit91)}
+html body #app #viewport #u4 #u4quest .u4gem::before{
+ transform:translate(-50%,-50%);border:0;box-shadow:none;background:currentColor;opacity:.13
+}
+html body #app #viewport #u4 #u4quest .route67{inset-inline:0;gap:3px}
+html body #app #viewport #u4 #u4quest .route67 .here{background:var(--h90-pearl)}
+html body #app #viewport #u4 #u4quest .route67 .past{background:var(--mint91)}
+html body #app #viewport #u4 #u4quest #guideGo60 {
+ background:var(--mint91)!important;color:#112420!important;border:1px solid #94bca7!important;
+ border-radius:0;box-shadow:0 2px #376858;font-family:var(--label91)!important;
+ text-shadow:none!important;filter:none;outline:none!important
+}
+html body #app #viewport #u4 #u4quest #guideGo60:not(.cue60){
+ color:var(--h90-jade)!important;background:var(--pan91)!important;
+ border-color:var(--edge91)!important;box-shadow:var(--h90-edge)
+}
+html body #app #viewport :is(#u4cluster,#gamebar,#q4skills) button.cue60{
+ filter:none;outline-color:var(--h90-jade)!important
+}
+html body #app #viewport #u4 #u4quest #guideGo60:active{background:#ffedc4!important;color:#112420!important;box-shadow:none}
+html body #app #viewport #u4 #u4quest #guideGo60:focus-visible{outline:2px solid white!important}
+html body #app #viewport #u4 #u4edge{
+ border:1px solid var(--blot91);box-shadow:none;background:var(--mint91);color:#0a201b
+}
+html body #app #viewport #u4 #u4edge::after{content:none}
+html body #app #viewport #u4 #u4more,html body #app #viewport #u4 #u4info{
+ background:#0d1e1cfa!important;font-family:var(--type91);box-shadow:var(--h90-edge)!important
+}
+html body #app #viewport #u4 #u4more :is(.u4row,.u4hint){font-family:var(--label91);text-shadow:none}
+html body #app #viewport #u4 #u4more .u4sec{font:600 11px/1.35 var(--chit91);letter-spacing:.045em}
+html body #app #viewport #u4 #u4more .u4row button{
+ box-shadow:none;border-radius:0;background:#253f37;color:#ffedc4
+}
+html body #app #viewport #u4 #u4more .u4row.pinned button{background:#95d3b9;color:#112420}
+html body #app #viewport #u4 #u4more #u4mapSlot canvas{border-color:var(--edge91);box-shadow:none}
+
+/* Native track divisions and charge ring. */
+html body #app #viewport #u4 #u4stat .u4face {
+ background:conic-gradient(var(--mint91) var(--chg,0%),#45574d 0)!important;
+ box-shadow:none;padding:2px
+}
+html body #app #viewport #u4 #u4stat .u4face img,
+html body #app #viewport #hud .member .portrait {
+ background:#42352a;box-shadow:none;border-color:var(--edge91)
+}
+html body #app #viewport :is(#u4stat .u4lcd,#hud #party .bar,#hud #bossbar .bar,#gamebar #overload .bar){
+ background:#0009;box-shadow:none;border-color:var(--blot91)
+}
+html body #app #viewport :is(#u4stat .u4lcd,#hud #party .bar,#hud #bossbar .bar)::after,
+html body #app #viewport :is(#u4stat #u4hp,#u4stat #u4en,#hud #hp,#hud #en,#hud #bossfill){box-shadow:none}
+html body #app #viewport #gamebar #overload #charge{background:#edab65!important}
+html body.ui57-compact.u4touch #app #viewport #u4 #u4stat:not(.ready) #u4hpTxt{
+ font:700 13px/1 var(--chit91)!important;text-shadow:none!important
+}
+html body.ui57-compact.u4touch #app #viewport #u4 #u4stat:not(.ready) #u4hpTxt::after{
+ font-size:9px;letter-spacing:.06em;color:var(--mint91);margin-top:1px
+}
+html body #app #viewport #u4 #u4stat .u4name,html body #app #viewport #hud #party .member .nameRow{
+ font-family:var(--label91)!important;letter-spacing:.035em;text-shadow:none!important
+}
+html body #app #viewport #hud #party .member #heroStatus{
+ font-family:var(--chit91)!important;font-size:11px;color:var(--mint91)!important
+}
+
+/* Distress signal. The line under the bulletin is its actual lifetime. */
+html body #app #viewport #hud #bossbar{
+ border:0!important;border-left:3px solid var(--h90-fire)!important;
+ background:#251413f5!important;border-radius:0!important;text-shadow:none!important
+}
+html body #app #viewport #hud #bossbar::before,html body #app #viewport #hud #bossbar::after{content:none}
+html body #app #viewport #hud #bossbar>div:first-child{font-family:var(--label91)!important;letter-spacing:.04em}
+html body #app #viewport #hud #bossbar #bossphase{font-family:var(--label91)!important;color:#ffcbab;letter-spacing:.012em}
+html body #app #viewport #hud #bossbar .bar{margin-inline:0}
+html body #wire790.air790{
+ background:var(--pan91);color:var(--h90-pearl);font-family:var(--label91);
+ box-shadow:var(--h90-edge);border:0;border-radius:0
+}
+html body #wire790.air790>div{background:var(--bg790);clip-path:none}
+html body #wire790.air790>div :is(img,canvas){filter:none}
+html body #wire790.air790>section{padding:.4em .5em .48em .65em}
+html body #wire790.air790>section>*{text-shadow:none}
+html body #wire790.air790>section small{
+ font:600 max(10px,.68em)/1.35 var(--chit91);letter-spacing:.03em
+}
+html body #wire790.air790>section strong{font-family:var(--label91);font-size:1.16em;margin:.12em 0}
+html body #wire790.air790>section span{font:500 .84em/1.25 var(--type91)}
+html body #wire790.air790>section small::before,html body #wire790.air790::before{content:none}
+html body #q444SongName.inBattle{
+ background:var(--pan91);border:0;box-shadow:none;border-radius:0;
+ color:var(--h90-pearl);font-family:var(--label91)
+}
+html body #q444SongName.inBattle i{background:var(--mint91)}
+html body #app #viewport :is(#notice,#ldRadio,#a5hint,#prompt,#ldEffects,#beat792) {
+ font-family:var(--label91)!important;text-shadow:none!important;
+ background:var(--pan91)!important;border-radius:0!important;border:0!important;
+ box-shadow:none!important
+}
+
+/* Flat key faces. ::before holds the live radial cooldown. */
+html body.u4touch #app #viewport #u4 #u4cluster button.u4b{
+ --pad91:#122a27e8;--lip91:#050f0dd9;--rule91:#95d3b97a;
+ border-color:var(--rule91)!important;background:var(--pad91)!important;
+ box-shadow:0 3px var(--lip91)!important;text-shadow:none!important
+}
+html body.u4touch #app #viewport #u4 #u4cluster button.u4b::after{content:none}
+html body.u4touch #app #viewport #u4 #u4cluster button#u4attack{
+ --pad91:#bc3b29;--lip91:#5b201c;--rule91:#f5805a;
+ box-shadow:0 4px var(--lip91)!important
+}
+html body.u4touch #app #viewport #u4 #u4cluster button#u4attack.reloading64{
+ --pad91:#874b25;--lip91:#452312;--rule91:#ffd084
+}
+html body.u4touch #app #viewport #u4 #u4cluster button#u4act{
+ --pad91:#165347eb;--lip91:#08221e;--rule91:#86caaa
+}
+html body.u4touch #app #viewport #u4.ctx #u4cluster button#u4act,
+html body.u4touch #app #viewport #u4 #u4cluster #u4over:is(.active,.ready){
+ --pad91:#146049;--rule91:#baf7de;
+ box-shadow:0 0 0 2px var(--rule91),0 4px #163b34!important
+}
+html body.u4touch #app #viewport #u4 #u4cluster button.u4sup{--rule91:var(--hero,#bfeacb)}
+html body.u4touch #app #viewport #u4 #u4cluster button.u4b:is(.pressed,:active){
+ border-color:#ffedc4!important;box-shadow:inset 0 2px var(--lip91)!important
+}
+html body.u4touch #app #viewport #u4 #u4cluster button.u4b .pad67{filter:none}
+html body.u4touch #app #viewport #u4 #u4cluster button.u4b :is(small,#u4actTxt){
+ font-family:var(--label91)!important;text-shadow:none!important
+}
+html body.u4touch #app #viewport #u4 #u4stick{--rotor90:#ffedc4}
+html body.u4touch #app #viewport #u4 #u4stick.sprint{--rotor90:#95ffcf}
+html body.u4touch #app #viewport #u4 #u4stick .u4ring{
+ background:#0719117a;box-shadow:none;border-color:var(--rotor90)
+}
+html body.u4touch #app #viewport #u4 #u4stick .u4ring::before{content:none}
+html body.u4touch #app #viewport #u4 #u4stick .u4knob{
+ background:#19372ff5;border:2px solid var(--rotor90);box-shadow:0 3px var(--blot91)
+}
+html body.u4touch #app #viewport #u4 #u4stick .u4knob::before{
+ inset:50% auto auto 50%;width:3px;height:3px;transform:translate(-50%,-50%);
+ border:0;background:var(--rotor90);color:var(--rotor90);
+ box-shadow:-6px -6px,0 -6px,6px -6px,-6px 0,6px 0,-6px 6px,0 6px,6px 6px
+}
+html body.ui57-contrast.u4touch #app #viewport #u4 #u4cluster button.u4b{
+ --rule91:#fff!important;opacity:1
+}
+
+/* Keep every skill's original ink, sample, key, counter and recharge bars. */
+html body #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1,#q4dossierBtn),
+html body #app #viewport #u4 #q4skills button#tap59reset {
+ background:var(--pan91)!important;border:1px solid var(--edge91)!important;
+ border-radius:0!important;box-shadow:var(--h90-edge)!important;
+ color:var(--h90-pearl)!important;text-shadow:none!important
+}
+html body #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1):not(:disabled){
+ border-color:color-mix(in srgb,var(--v59-ink) 56%,#15271f)!important
+}
+html body #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1):is(.pressed,:active):not(:disabled){
+ box-shadow:inset 0 2px var(--v59-ink)!important
+}
+html body #app #viewport #u4 #q4skills button.v59 .v59-icon svg{filter:none}
+html body #app #viewport #u4 #q4skills button.v59:not([data-sample]:not([data-sample=""])) .v59-icon{
+ background:none;box-shadow:none;border:0
+}
+html body #app #viewport #u4 #q4skills button.v59 :is(span,small){
+ font-family:var(--label91)!important;text-shadow:none!important
+}
+html body:not(.u4touch) #app #viewport #gamebar #overload .over-btn{
+ background:none!important;border:0;text-shadow:none!important;letter-spacing:.035em;
+ font-family:var(--label91)!important
+}
+html body:not(.u4touch) #app #viewport #gamebar #overload .over-btn:enabled{
+ background:#175742!important
+}
+html body:not(.u4touch) #app #viewport #gamebar .inventory>div{font-family:var(--chit91)!important;font-size:12px}
+html body:not(.u4touch) #app #viewport #u4 #q4skills button.v59 b,
+html body:not(.u4touch) #app #viewport :is(#u4menu,#mute,#scan,#archive)::after,
+html body:not(.u4touch) #app #viewport #u4quest .u4pill::before{
+ background:#ffedc4!important;color:#112420!important;font-family:var(--chit91)!important;
+ border:0!important;box-shadow:none!important;border-radius:0!important;text-shadow:none!important
+}
+
+/* The radio, track label and optional conversation can arrive on the
+   same frame. Give the conversation its own tappable space. */
+html body #app #viewport #signal61{
+ background:var(--pan91);border:0;border-left:3px solid var(--mint91);
+ color:var(--h90-pearl);font-family:var(--label91);text-shadow:none;
+ box-shadow:var(--h90-edge)
+}
+html body #app #viewport #signal61 svg{stroke:var(--mint91)}
+@media(orientation:portrait){
+ html body.u4portrait:not(.b4boss):has(#wire790) #app #viewport #signal61{
+  left:max(8px,env(safe-area-inset-left));top:calc(var(--hh-top) + 99px)!important;
+  width:calc(53% - 8px);transform:none;padding:2px 4px;gap:5px;font-size:14px
+ }
+ html body.u4portrait:not(.b4boss):has(#wire790) #q444SongName.inBattle{
+  top:calc(max(6px,env(safe-area-inset-top)) + 100px)!important
+ }
+ html body.u4portrait:not(.b4boss):has(#signal61:not([hidden])) #wire790.air790{
+  top:calc(max(6px,env(safe-area-inset-top)) + 148px)
+ }
+}
+@media(max-height:600px) and (orientation:portrait){
+ html body.u4portrait:not(.b4boss):not(:has(#q444Film)) #wire790.air790{
+  left:8px;translate:none;top:calc(max(6px,env(safe-area-inset-top)) + 99px)!important;
+  --w790:calc(62vw - 8px);grid-template-columns:44px minmax(0,1fr);
+  font-size:12px
+ }
+ html body.u4portrait #wire790.air790>section{padding:2px 4px 4px}
+ html body.u4portrait #wire790.air790>section small{letter-spacing:0}
+ html body.u4portrait #wire790.air790>section strong{margin:0}
+ html body.u4portrait:not(.b4boss):has(#wire790) #app #viewport #signal61{
+  left:auto;right:8px;width:calc(38vw - 12px);font-size:13px
+ }
+ html body.u4portrait:not(.b4boss):has(#wire790) #q444SongName.inBattle{
+  max-width:calc(38vw - 12px);padding:4px 5px;font-size:11px
+ }
+ html body.u4portrait:not(.b4boss):has(#wire790):has(#signal61:not([hidden])) #q444SongName.inBattle{
+  top:calc(max(6px,env(safe-area-inset-top)) + 148px)!important
+ }
+ html body.u4portrait:not(.b4boss):has(#wire790) #app #viewport #ldEffects{
+  top:calc(var(--hh-top) + 150px)!important
+ }
+}
+@media(max-width:775px) and (orientation:landscape){
+ html body.u4land.b4boss #wire790.air790{top:calc(max(6px,env(safe-area-inset-top)) + 77px)}
+ html body.u4land #wire790.air790{
+  --w790:min(220px,33vw);grid-template-columns:49px minmax(0,1fr)
+ }
+ html body.u4land #wire790.air790>section{padding-inline:5px}
+ html body.u4land #wire790.air790>section small{letter-spacing:0}
+ html body.u4land:has(#wire790) #app #viewport #signal61{
+  max-width:29vw;font-size:13px;gap:6px;padding-inline:4px
+ }
+}

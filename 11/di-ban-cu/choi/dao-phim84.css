@@ -1,0 +1,25 @@
+/* Radio 444 · a short, silent insert inside the existing island artwork. */
+#life72 .island84{
+ position:absolute;left:50%;translate:-50% 0;pointer-events:none;isolation:isolate;
+ z-index:1;animation:daoPhim84 5.85s both;filter:drop-shadow(0 5px 10px #01101399)
+}
+#life72 .island84:empty{display:none}
+#life72 .onAir84>:is(.l72cassette,#l72actor){opacity:0;animation:daoArt84 5.85s both}
+#life72 [data-screen=story] .onAir84>.l72sky{filter:brightness(.52) saturate(.8)}
+#life72 .l72isle:has(#tour788) .island84{visibility:hidden}
+@keyframes daoPhim84{
+ 0%,100%{opacity:0}
+ 5%,89%{opacity:1}
+}
+@keyframes daoArt84{
+ 0%,89%{opacity:0}
+ 100%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ #life72 .island84{animation:none}
+ #life72 .onAir84>:is(.l72cassette,#l72actor){animation:none}
+}
+/* Leave at least one 190px frame alongside the radio caption on tall phones. */
+@media (orientation:portrait) and (min-width:368px) and (min-height:760px){
+ #life72 [data-screen=radio] .l72scene{grid-template-columns:minmax(0,1fr) max(47.62%,204px)}
+}

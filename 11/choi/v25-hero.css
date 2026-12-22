@@ -1,0 +1,42 @@
+#app #viewport #u4 #q4skills :is(#q25song,#q26hook)[hidden]{display:none!important}
+#app #viewport #u4 #q4skills :is(#q25song,#q26hook):not([hidden]){
+  position:absolute!important;top:0!important;right:calc(100% + 8px)!important;left:auto!important;
+  min-width:0!important;width:64px!important;max-width:64px!important;height:100%!important;padding:2px!important;
+  display:flex!important;align-items:center;justify-content:center;gap:3px;
+  border:1px solid #aa794a!important;box-shadow:inset 0 0 0 2px #1a130c,inset 0 0 0 3px #94704480!important;
+  background:var(--grain444,none),linear-gradient(155deg,#42381d,#171309)!important;
+  color:#d2f785;pointer-events:auto;touch-action:none;cursor:pointer;
+}
+#app #viewport #u4 #q4skills #q26hook:not([hidden]){right:calc(100% + 80px)!important}
+#app #viewport #u4 #q4skills :is(#q25song,#q26hook) svg{width:25px;height:29px;flex-shrink:0;pointer-events:none}
+#app #viewport #u4 #q4skills :is(#q25song,#q26hook) span{font:clamp(13px,1.6vw,19px)/1 'DeMoc16',sans-serif!important;color:#ffdc93;pointer-events:none}
+#app #viewport #u4 #q4skills :is(#q25song,#q26hook):disabled{filter:grayscale(.55)}
+body.u4touch #app #viewport #u4 #q4skills :is(#q25song,#q26hook):not([hidden]){
+  right:152px!important;top:auto!important;bottom:128px!important;
+  height:56px!important;width:50px!important;flex-direction:column;gap:0;
+}
+body.u4touch #app #viewport #u4 #q4skills #q26hook:not([hidden]){bottom:65px!important}
+#app #viewport #u4 #q4skills #q26copy,
+#app #viewport #u4 #q4skills.q26copies #q4skill1 .v59-icon svg{display:none!important}
+#app #viewport #u4 #q4skills.q26copies #q4skill1 #q26copy{
+ display:flex!important;align-items:center;justify-content:center;
+ position:absolute;top:10%;left:5%;width:49%;height:78%;pointer-events:none;
+}
+#q26copy svg{width:100%;height:100%}
+#q26copy em:not(:empty){position:absolute;bottom:-1px;right:-8px;font:13px/1 DeMoc16,sans-serif;font-style:normal;color:#e4ff9b;background:#121207;padding:1px 3px}
+body.u4touch #app #viewport #u4 #q4skills.q26copies #q4skill1 #q26copy{left:23%;top:6%;height:54%;width:54%}
+#app #viewport #u4 #q4skills.q26copies #q4skill1{touch-action:none!important;pointer-events:auto!important}
+/* The desktop countdown occupies the baseline. Reserve a second small
+   cell there so neither the number of allies nor the timer covers the eye. */
+body:not(.u4touch) #app #viewport #u4 #q4skills.q26copies #q4skill1 #q26copy{
+ top:2px;bottom:6px;height:auto;display:block!important;
+}
+body:not(.u4touch) #q26copy svg{height:calc(100% - 11px);display:block}
+body:not(.u4touch) #q26copy em:not(:empty){
+ bottom:0;left:0;right:auto;padding:0 1px;font-size:12px;line-height:13px;
+}
+html body.u4.ui57-compact:not(.u4touch) #app #viewport #u4 #q4skills.q26copies #q4skill1.v59:is([data-verb=cool],[data-verb=low]) small{
+ inset:auto 3px 6px auto!important;text-align:right!important;
+}
+html body.u4.u4touch #app #viewport #u4 #q4skills.q26copies #q4skill1.v59:is([data-verb=cool],[data-verb=low]) span[data-short]{display:none!important}
+html body.u4.u4touch #app #viewport #u4 #q4skills.q26copies #q4skill1.v59:is([data-verb=cool],[data-verb=low]) small{display:block!important;font-size:12px!important}

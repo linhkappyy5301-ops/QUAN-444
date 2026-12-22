@@ -1,0 +1,117 @@
+#hem111{
+ --paper:#f5deb4;--oxide:#c44529;--gold:#bb9066;--black:#100d09;--cut:polygon(1% 5%,25% 1%,37% 5%,49% 0,78% 4%,97% 0,100% 12%,98% 27%,100% 52%,97% 60%,100% 95%,78% 100%,32% 94%,14% 100%,0 95%,2% 72%,0 32%);
+ --edge:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right));--unit:min(1vw,1.78dvh);
+ --type:clamp(16px,2.05 * var(--unit),35px);--top:max(3dvh,env(safe-area-inset-top));--bot:max(3dvh,env(safe-area-inset-bottom));
+ position:fixed;inset:0!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;
+ width:100vw;height:100vh;height:100dvh;max-width:none!important;max-height:none!important;overflow:hidden;
+ background:var(--grain444),#0e0906;color:var(--paper);font:400 var(--type)/1.14 BangDo444,sans-serif;
+ text-align:left;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:0;isolation:isolate;outline:none
+}
+#hem111::backdrop{background:#090706}
+#hem111 .keyHint59,#hem111:not([data-view=intro]) :is(.band111,.talk111),#hem111:is([data-view=intro],[data-view=fight],[data-view=film]) .panel111{display:none!important}
+#hem111 .art111,#hem111 .art111 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;padding:0}
+#hem111 .art111{z-index:-1}
+#hem111 .art111 canvas{pointer-events:none;image-rendering:auto;filter:none}
+#hem111 :is(b,button:not(:where(#fall1011 button))){
+ font:400 1em/1.09 ButDe444,BangDo444,sans-serif!important;letter-spacing:.01em;
+ text-transform:uppercase;color:#fff!important;text-shadow:none!important;-webkit-text-stroke:0!important;
+}
+#hem111 button:not(:where(#fall1011 button)){
+ width:auto;min-width:0;height:auto;min-height:38px;position:relative;border:1px solid #bc8a58;border-radius:0;
+ padding:.48em .75em;background:var(--grain444),#130e0adb;box-shadow:inset 0 0 0 2px #190e0a;white-space:nowrap;
+ touch-action:none;display:inline-flex;align-items:center;justify-content:center;gap:.4em
+}
+#hem111 button:not(:where(#fall1011 button)):focus-visible{outline:2px dashed var(--gold);outline-offset:2px}
+#hem111 button:not(:where(#fall1011 button)):is(:hover,.on111){filter:brightness(1.34);background-color:#482218}
+#hem111 button.red111{
+ background:var(--grain444),repeating-linear-gradient(118deg,#ffd69312 0 1px,transparent 1px 5px),linear-gradient(110deg,#902211,#c44529,#81200c);
+ clip-path:var(--cut);padding-inline:1.03em;border:0;box-shadow:none
+}
+#hem111 .band111,#hem111 .talk111{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+#hem111 .band111{top:var(--top);text-align:center}
+#hem111 .band111 div{position:absolute;left:50%;transform:translateX(-50%);top:0}
+#hem111 small{display:block;font:400 .8em/1.1 BangDo444,sans-serif;letter-spacing:.06em;color:#ebc28c}
+#hem111 .band111 b{display:block;margin-top:.15em;font-size:1.44em!important}
+#hem111 .talk111{
+ bottom:var(--bot);gap:1em;min-height:18vh;padding:.46em 1em .46em .52em;
+ background:var(--grain444),linear-gradient(100deg,#28190dfc,#100c08fa 50%,#190e07f8);
+ border:1px solid var(--gold);box-shadow:0 0 0 3px #0a0706,0 0 0 4px #866245,0 0 64px #000d;
+ cursor:pointer;--portrait444:clamp(54px,8.2 * var(--unit),176px)
+}
+#hem111 .face111{flex-shrink:0;width:var(--portrait444);height:var(--portrait444)}
+#hem111 .face111[data-villain]{border:1px solid var(--oxide);background:#34281e url(v10-private/moc17/portrait.webp) center/cover no-repeat}
+#hem111 .text111{flex:1;min-width:0}
+#hem111 .text111>div{display:flex;gap:.7em;align-items:center}
+#hem111 .text111 small{font-size:.68em}
+#hem111 .text111 p{padding:0;margin:.23em 0 0;font:400 1em/1.16 BangDo444,sans-serif;color:#f8e3bf}
+#hem111 .panel111{position:absolute;inset:0;display:flex;flex-flow:column;justify-content:center;align-items:center;text-align:center;gap:.8em;padding:var(--top) 6vw var(--bot);background:var(--grain444),linear-gradient(135deg,#100805ad,#080907e0,#181308d6)}
+#hem111 .panel111 small{color:#f9ce93;text-transform:uppercase;letter-spacing:.07em}
+#hem111 .panel111 b{font-size:2.8em!important;transform:rotate(-3deg)}
+#hem111 .panel111 p{width:min(26em,100%);margin:0;line-height:1.28;color:var(--paper)}
+#hem111 .panel111 div{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em}
+@media(max-height:480px) and (min-aspect-ratio:6/5){
+ #hem111{--bot:max(2dvh,env(safe-area-inset-bottom));--top:max(2dvh,env(safe-area-inset-top));--type:clamp(14px,2.12vw,20px)}
+ #hem111 .band111 b{font-size:1.15em!important}
+ #hem111 .talk111{gap:.6em;min-height:21vh;--portrait444:clamp(48px,15dvh,80px);padding:.36em .68em .36em .4em}
+ #hem111 button:not(:where(#fall1011 button)){min-height:34px;padding:.42em .67em}
+}
+@media(max-aspect-ratio:6/5){
+ #hem111{--type:clamp(16px,3.62vw,25px)}
+ #hem111 .art111{height:min(100%,100vw);top:46%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 9%,#000 93%,transparent)}
+ #hem111 .band111{font-size:.94em}
+ #hem111 .band111 div{top:0}
+ #hem111 .band111 b{font-size:1.1em!important;white-space:nowrap}
+ #hem111 .talk111{gap:.55em;min-height:0;padding:.65em;--portrait444:min(15.6vw,82px)}
+}
+@media(max-aspect-ratio:4/5){
+ #hem111{--type:clamp(17px,4.65vw,29px);--bot:max(5dvh,env(safe-area-inset-bottom));--top:max(4dvh,env(safe-area-inset-top))}
+ #hem111 .band111 div{top:9vh}
+ #hem111 .band111 b{font-size:1.52em!important}
+ #hem111 .talk111{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;row-gap:.6em}
+ #hem111 .text111 p{line-height:1.22}
+ #hem111 .talk111 button{grid-column:2;justify-self:end;font-size:1.02em!important}
+}
+@media(max-width:360px){
+ #hem111 .talk111{padding:.46em;font-size:.94em}
+}
+/* Keep controls separate from the radio, even on touch layouts. */
+body:has(#hem111[open]) #q444SongName{display:none!important}
+#hem111 button.red111:not(:where(#fall1011 button)){
+ background:var(--grain444),repeating-linear-gradient(118deg,#ffd69312 0 1px,transparent 1px 5px),linear-gradient(110deg,#902211,#c44529,#81200c)!important;
+ box-shadow:none!important;border:0!important
+}
+#hem111 .band111 b{font-size:1.28em!important}
+@media(max-aspect-ratio:4/5) and (min-height:680px){
+ #hem111 .band111 div{top:8vh}
+ #hem111 .talk111{bottom:8dvh}
+}
+@media(max-height:390px) and (min-aspect-ratio:6/5){
+ #hem111 .talk111{font-size:min(4.15dvh,2.12vw)}
+ #hem111 .band111 b{font-size:1.06em!important}
+}
+
+/* Kẻ Gác Cổng. Use the same resident portrait as the street encounter. */
+#hem111 .face111[data-tu]{background:#0a0a08 url(assets/npc-tam.webp) center/cover no-repeat;box-shadow:0 0 0 1px var(--gold)}
+#hem111[data-view=won] .panel111 p{max-width:26em;line-height:1.35;text-wrap:balance}
+#hem111 .talk111 .text111 p{text-wrap:pretty}
+@media(max-height:419px) and (orientation:landscape){
+ #hem111 .talk111{min-height:0;bottom:2dvh}
+ #hem111 .panel111{font-size:clamp(14px,4dvh,18px)}
+}
+
+#hem111:is([data-view=won],[data-view=loss]) .panel111 b{color:#d94d30!important;font-family:ButDeDau444,ButDe444,sans-serif!important}
+#hem111 .band111 b{font-family:ButDe444,BangDo444,sans-serif!important}
+#hem111 .talk111{background:var(--q12-iron);border-color:var(--q12-seam);box-shadow:0 0 0 3px #0e0a07,0 12px 34px #000b}
+#hem111 .talk111 .face111{outline:1px solid var(--q12-seam);outline-offset:1px}
+#hem111 .face111[data-villain]{border:0}
+#hem111 .text111 b{letter-spacing:.015em}
+#hem111 .talk111 .text111 p{font-size:1.03em;line-height:1.2}
+#hem111 button.red111:focus-visible{box-shadow:inset 0 0 0 3px #ffe4ab!important}
+@media(max-height:440px) and (orientation:landscape){
+ #hem111 .talk111 .text111 p{font-size:1em}
+}
+
+#hem111 > iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--q12-coal);visibility:hidden}
+#hem111[data-view=fight] > iframe{visibility:visible}
+/* The gate has no client or contract payout. */
+body.gate22 #wire790[data-news=contract]{display:none!important}

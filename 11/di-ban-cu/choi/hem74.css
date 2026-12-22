@@ -1,0 +1,80 @@
+/* Tôn Đản · passage of the folded ticket */
+#titleScreen .flight74 {
+ position:absolute;inset:0 auto auto 0;z-index:3;pointer-events:none;
+ filter:drop-shadow(0 2px 1px #160e0a) drop-shadow(0 1px 6px #ffb141bc);
+}
+#app #overlay #titleScreen .flight74 svg{width:100%!important;height:auto!important;display:block;overflow:visible}
+#titleScreen .flight74 :is(.wing74,.fold74){transform-origin:35% 50%}
+@keyframes fold74{0%,100%{transform:scaleY(.38) skewY(4deg)}46%{transform:scaleY(1.15) skewY(-7deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #titleScreen .flight74 .wing74{animation:fold74 .43s .55s 9 ease-in-out}
+ body:not(.ui57-still) #titleScreen .flight74 .fold74{animation:fold74 .43s .4s 9 ease-in-out}
+ body:not(.ui57-still) #titleScreen.ticket74.flying74 .quickPlay60{opacity:.2}
+}
+@media(prefers-reduced-motion:reduce){#titleScreen .flight74{display:none}}
+#app #overlay #titleScreen.ticket74 #nav57 #start .quickPlay60{
+ width:1.14em; height:.85em;clip-path:none;background:none;line-height:0;
+ transform:scaleX(-1);transition:opacity .2s;
+}
+#app #overlay #titleScreen.ticket74 #nav57 #start .quickPlay60 svg{
+ width:100%!important;height:100%!important;filter:drop-shadow(0 1px 2px #280e0a)
+}
+#app #overlay #titleScreen.ticket74 #nav57 #life72Open::before{display:none}
+#app #overlay #titleScreen.ticket74 #nav57 #life72Open svg{
+ width:1.2em!important;height:1em!important;flex:none;color:inherit
+}
+#app #overlay #titleScreen.ticket74 #nav57 #start{
+ padding-inline:9%;font-size:clamp(14px,6.3cqw,30px);gap:.32em;
+}
+#app #overlay #titleScreen.ticket74 #nav57 #start small{
+ font-size:clamp(12px,4.3cqw,18px);font-variant-numeric:tabular-nums;
+ padding-left:4%;border-left:1px solid #eabb886e
+}
+#app #overlay #titleScreen.ticket74 #nav57 button:not(#start){
+ font-size:clamp(12px,5.03cqw,22px);letter-spacing:.024em;gap:.31em;
+}
+#app #overlay #titleScreen.ticket74 #nav57 button.hot57{
+ filter:drop-shadow(0 2px 7px #ea401f59) brightness(1.09);
+}
+#app #overlay #titleScreen.ticket74 #nav57 button:active{filter:brightness(1.29)}
+#app #overlay #titleScreen.ticket74 #nav57 button:focus-visible{
+ outline:2px solid #acffea!important;outline-offset:-3px!important
+}
+#app #overlay #titleScreen.ticket74 #nav57 button:focus-visible svg{color:#acffea}
+@container(max-width:284px){
+ #app #overlay #titleScreen.ticket74 #nav57 #start{
+  flex-direction:column;justify-content:center;gap:0;line-height:1.1;
+  padding-inline:5%;font-size:clamp(13px,6.45cqw,17px)
+ }
+ #app #overlay #titleScreen.ticket74 #nav57 #start small{margin:0;padding:0;border:0;line-height:1.15}
+ #app #overlay #titleScreen.ticket74 #nav57 #start .quickPlay60{
+  position:absolute;display:block;left:11%;top:calc(50% - .425em)
+ }
+ #app #overlay #titleScreen.ticket74 #nav57 button:not(#start) svg{display:none!important}
+ #app #overlay #titleScreen.ticket74 #nav57 button:not(#start){font-size:clamp(11px,6cqw,16px)}
+}
+@media(min-aspect-ratio:4/5) and (max-height:430px){
+ #app #overlay #titleScreen.ticket74 #nav57 #start{font-size:clamp(13px,3.95dvh,17px)}
+ #app #overlay #titleScreen.ticket74 #nav57 #start small{font-size:clamp(10px,2.8dvh,12px)}
+}
+/* Keep all three pairs consistent on a portrait display. In the smallest
+   panel the last two rows need that space for the complete button label. */
+@container(min-width:285px){
+ #app #overlay #titleScreen.ticket74 #nav57 button[data-ink]:not(#start) svg{
+  display:block!important;flex:none;width:1.05em!important;height:1.05em!important
+ }
+}
+/* On a keyboard the shortcut stays outside the label, even on a narrow desk.
+   A phone with an external keyboard can still use every shortcut. */
+body.keyboard59 #app #overlay #dialog.ldBoard .navBoard60 .keyHint59{
+ top:calc(100% - 5px)!important;right:5px!important
+}
+body.keyboard59.u4touch #app #overlay #dialog.ldBoard .navBoard60 .keyHint59{
+ display:none!important
+}
+body.keyboard59 #app #overlay #dialog.ldBoard .navBoard60:has(.keyHint59){
+ overflow:visible!important
+}
+/* Keep the click target over its own contract as the files fan out. */
+#app #overlay #dialog.ldBoard .deal71>.mission60:first-child{--dx71:3%}
+#app #overlay #dialog.ldBoard .deal71>.mission60:nth-child(3){--dx71:-3%}

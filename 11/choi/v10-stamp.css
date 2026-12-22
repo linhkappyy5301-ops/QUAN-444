@@ -1,0 +1,68 @@
+/* Quận 444 · 10.10 · Hồ sơ đóng dấu.
+   A separate strip reserves the right end for the rank. The name itself
+   stays a text-only element so letters96 can fit it and dao98 can match it. */
+@layer v10-lettering {
+ #app #overlay #dialog.ldBoard .mission60 .info60 .docket110 {
+   --stampH:clamp(29px,min(3.3vw,4.9dvh),42px);
+   --stampInk:var(--oxide-paper444);
+   display:block;position:relative;box-sizing:border-box;align-self:stretch;
+   min-width:0;width:100%;padding-right:calc(1.3 * var(--stampH) + 15px);
+   line-height:1;white-space:normal;overflow:visible;
+ }
+ #app #overlay #dialog.ldBoard .mission60 .docket110>.name60 {
+   display:block;box-sizing:border-box;width:100%;min-width:0;
+   overflow:visible;overflow-wrap:anywhere;white-space:normal;
+ }
+ #app #overlay #dialog.ldModal:has(>.scene60)>h2:has(>.order110) {
+   --stampH:clamp(24px,min(6.5vw,5dvh),41px);
+   --stampInk:#fff;
+   flex-flow:row nowrap;display:flex!important;align-items:center;justify-content:flex-start;
+   min-width:0;gap:.65em;overflow:visible;
+ }
+ #app #overlay #dialog.ldModal:has(>.scene60)>h2>.order110 {
+   display:block;min-width:0;overflow-wrap:anywhere;white-space:normal;
+   line-height:inherit!important;font-size:inherit!important;
+   font-family:ButDe444,BangDo444,sans-serif!important;
+   font-feature-settings:"calt" 1,"ss01" 1,"ss02" 0!important;
+   color:inherit!important;-webkit-text-fill-color:currentColor!important;
+   -webkit-text-stroke:0!important;text-shadow:none!important;
+ }
+ #app #overlay #dialog.ldModal:is(.ldBoard,:has(>.scene60)) :is(.docket110,h2:has(>.order110))>.badge60 {
+   display:grid!important;place-items:center;position:relative;
+   box-sizing:border-box!important;padding:0 0 calc(.2 * var(--stampH))!important;margin:0!important;
+   width:calc(1.27 * var(--stampH))!important;height:var(--stampH)!important;
+   flex:none;isolation:isolate;overflow:visible!important;
+   font:400 calc(.84 * var(--stampH))/.9 ButDe444,BangDo444,sans-serif!important;
+   font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+   text-align:center!important;text-transform:uppercase;letter-spacing:0!important;
+   white-space:nowrap;user-select:none;
+   background:none!important;clip-path:none!important;border:0!important;box-shadow:none!important;
+   color:var(--stampInk)!important;-webkit-text-fill-color:currentColor!important;
+   -webkit-text-stroke:0!important;text-shadow:none!important;
+   filter:none!important;transform:none!important;rotate:-11deg!important;
+   opacity:.96;
+ }
+ #app #overlay #dialog.ldBoard .ldContractGrid .mission60 .docket110>.badge60 {
+   position:absolute!important;top:50%!important;right:4px!important;bottom:auto!important;left:auto!important;
+   translate:0 -50%;mix-blend-mode:multiply;
+ }
+ #app #overlay #dialog.ldBoard .ldContractGrid .mission60:nth-child(2) .docket110>.badge60{rotate:7deg!important}
+ #app #overlay #dialog.ldBoard .ldContractGrid .mission60:nth-child(3) .docket110>.badge60{rotate:-7deg!important}
+ #app #overlay #dialog.ldModal :is(.docket110,h2:has(>.order110))>.badge60::before {
+   /* Missed flecks on the rim, thin inner rules and two stars. */
+   content:"";position:absolute;inset:0;pointer-events:none;
+   background-color:currentColor;
+   --rim:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Cg stroke='black' fill='none' stroke-linejoin='round'%3E%3Cpath stroke-width='3.4' d='M15 3 57 2 62 6 62 35M62 37 62 43 57 48 43 48M40 48 7 48 2 44 2 15M2 12 2 7 7 3 12 3'/%3E%3Cpath stroke-width='1.7' d='M6 18 6 10 10 7 29 7M30 7 54 6 58 10 58 18M58 32 58 40 54 43 22 44M19 44 10 44 6 41 6 33'/%3E%3C/g%3E%3Cpath d='M11 17 13 23 19 25 13 27 11 33 9 27 4 25 9 23ZM53 17 55 23 60 25 55 27 53 33 51 27 45 25 51 23Z'/%3E%3C/svg%3E");
+   -webkit-mask:var(--rim) center / 100% 100% no-repeat;mask:var(--rim) center / 100% 100% no-repeat;
+ }
+ @media(max-width:700px) and (orientation:portrait),(max-width:559px){
+   #app #overlay #dialog.ldBoard .mission60 .info60 .docket110 {--stampH:clamp(21px,7vw,34px)}
+   #app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid button.mission60 .tab71 {top:4px!important}
+ }
+ @media(max-height:500px) and (orientation:landscape){
+   #app #overlay #dialog.ldBoard .mission60 .info60 .docket110 {--stampH:clamp(20px,6.4dvh,28px)}
+ }
+ @media(forced-colors:active){
+   #app #overlay #dialog.ldModal :is(.docket110,h2:has(>.order110))>.badge60 {--stampInk:CanvasText;mix-blend-mode:normal}
+ }
+}

@@ -1,0 +1,38 @@
+/* The two actions always share the board's existing difficulty strip. */
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.mode997:has(#story111){
+  container:dispatch111 / inline-size;
+}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.mode997 #story111 {
+  flex:none;position:relative;margin-left:auto;min-height:40px;max-width:51%;
+  display:inline-flex;align-items:center;justify-content:center;gap:0;
+  white-space:nowrap;padding-inline:1em max(1.3em,25px);
+}
+#dialog .mode997>#story111 svg{flex:none;height:1.08em;width:1.08em;color:#ffdcac;margin-right:.36em}
+#dialog .mode997>#story111 span{margin-right:.25em}
+#dialog .mode997>#story111[data-cleared] svg{display:none!important}
+#story111[data-cleared]::before{content:'';flex:none;width:.67em;height:.39em;margin:-.2em .45em 0 0;border:solid #c8fbc7;border-width:0 0 .16em .16em;transform:rotate(-45deg)}
+#story111>.keyHint59{top:2px;right:5px}
+@layer v10-lettering {
+ #app #overlay #dialog.ldBoard:not(.aux60) .mode997>#story111 {
+  background:var(--scar107)!important;border:0!important;box-shadow:none!important;
+  clip-path:polygon(0 8%,36% 2%,56% 5%,98% 0,100% 29%,98% 46%,100% 55%,98% 96%,78% 93%,31% 100%,18% 95%,0 99%,2% 69%,0 61%,2% 39%)!important;
+ }
+ #app #overlay #dialog.ldBoard:not(.aux60) .mode997>#story111:is(:hover,:focus-visible){
+  filter:brightness(1.3)!important;box-shadow:inset 0 0 0 3px #ffd3a7!important;
+ }
+ #app #overlay #dialog.ldBoard:not(.aux60) .mode997>#story111>span {
+  font:inherit!important;color:inherit!important;
+ }
+}
+@container dispatch111 (max-width: 540px){
+  .mode997:has(#story111) small{display:none}
+  html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.mode997 #story111{flex:1;padding-inline:6px}
+  html[data-masters] body.keyboard59 #app #overlay #dialog.ldBoard:not(.aux60)>.mode997 #story111{padding-inline:6px 23px}
+}
+@container dispatch111 (min-width: 311px) and (max-width: 380px){
+  #app #overlay #dialog .mode997>#story111 svg{display:none!important}
+  #app #overlay #dialog .mode997>#story111[data-cleared]>span{display:none}
+}
+@container dispatch111 (max-width: 310px){
+  #story111>span{display:none}
+}

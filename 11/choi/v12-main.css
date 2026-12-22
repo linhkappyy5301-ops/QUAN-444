@@ -1,0 +1,98 @@
+/* The same die cuts the front page, island notices and pre-deployment tabs. */
+@layer q12-main {
+ #titleScreen .scene58>:not(#cover104),#titleScreen .mark57::before,#nav57>button>:is(i.quickPlay60,svg:not(.brand12)),#nav57>button::before,#nav57>button::after{display:none!important}
+ #titleScreen.ticket74 .ldMenuHero h1.mark57,#titleScreen h1.mark57 :is(strong,span){background:none!important;opacity:1!important;overflow:visible!important}
+ #titleScreen h1.mark57{position:relative!important;isolation:isolate}
+ #titleScreen .mark57::after{clip-path:var(--q12-brush)!important;background:var(--q12-paint)!important;height:5%!important;rotate:1deg!important}
+ #nav57>button:is(#start,#prefs57,#life72Open,#arena999Open) {
+  display:flex!important;position:relative!important;align-items:center!important;justify-content:flex-start!important;
+  text-align:left!important;white-space:nowrap!important;letter-spacing:.007em!important;
+  padding:0 9% 0 19%!important;gap:0!important;
+  width:100%!important;height:100%!important;
+  background:var(--q12-iron)!important;
+  border:none!important;border-left:3px solid var(--q12-seam)!important;box-shadow:none!important;
+  border-radius:0!important;clip-path:var(--q12-brush)!important;
+  text-shadow:none!important;filter:none!important;
+  font-size:9.45cqw!important;transition:translate .16s ease!important
+ }
+ #nav57>button#start{font-size:10.4cqw!important}
+ #nav57>button#life72Open{font-size:8.25cqw!important}
+ #titleScreen #nav57 button .keyHint59{inset:50% 4.8% auto auto!important;transform:translateY(-50%)!important;min-width:1.3em!important;line-height:1.1!important;box-shadow:none!important}
+ #nav57>button .brand12,#eye104 #slots104 .brand12{
+  width:12%!important;height:auto!important;max-height:75%!important;display:block!important;flex:none!important;
+  color:var(--q12-paper)!important;pointer-events:none;transform:rotate(-6deg)!important;
+ }
+ #nav57>button .brand12{position:absolute!important;inset:auto auto auto 3.7%!important}
+ #titleScreen #nav57>button:first-of-type:not(:disabled),
+ #titleScreen #nav57>button:is(:focus-visible,:hover):not(:disabled){
+  background:var(--q12-paint)!important;border-left-color:#edb469!important
+ }
+ #titleScreen #nav57>button:is(:focus-visible,:hover):not(:disabled){translate:3% 0;box-shadow:inset 5px 0 #ffefba!important}
+ #titleScreen #nav57:has(button:not(:first-child):is(:focus-visible,:hover))>button#start{background:var(--q12-iron)!important}
+ #titleScreen #share98,#titleScreen #full57,#eye104 #leave104{
+  background:var(--q12-dark)!important;border:0!important;border-bottom:1px solid var(--q12-seam)!important;
+  border-radius:0!important;clip-path:var(--q12-edge);box-shadow:none!important;text-shadow:none!important;color:#f3dfb2!important
+ }
+ #titleScreen #share98 svg{color:var(--q12-paper)!important;filter:none!important}
+ #titleScreen .ldTitleFooter>div{color:#e6c898!important;background:#130e0ac7;padding:.2em .5em}
+ #titleScreen .ldTitleFooter>div span{color:var(--q12-paper)!important}
+ /* The map is the interface. Keep callouts at the anchor points assigned by the camera. */
+ #life72 .home86.isle10{
+  --inkRed107:var(--q12-clay);--cream107:var(--q12-paper);--stock107:var(--q12-iron);
+  --tear107:var(--q12-brush);--edge98:#b13c24;--wash:none;
+  border:0!important;box-shadow:none!important
+ }
+ #life72:has(.home86.isle10){background:#110e0a!important;box-shadow:none!important;border:0!important}
+ #life72 .home86.isle10 .skyline72{
+  background:var(--grain444),linear-gradient(95deg,#15100cf2,#17130fe6 68%,#180f0ad9)!important;
+  border:0!important;border-bottom:1px solid var(--q12-rule)!important;box-shadow:none!important
+ }
+ #life72 .home86 .skyline72 .week72 .now{background:var(--q12-paint)!important;border:0!important;clip-path:var(--q12-brush)!important}
+ #life72 .home86 .skyline72 .exitIsland72{background:var(--q12-iron)!important;border:0!important;box-shadow:none!important;clip-path:var(--q12-edge)!important}
+ #life72 .home86 .map87 button.mission72 strong::before{background:var(--q12-paint)!important}
+ #life72 .home86 .dock92 button.ink107::before{background:var(--q12-iron)!important}
+ #life72 .home86 .dock92 button.ink107:is(:hover,:focus-visible)::before{background:var(--q12-paint)!important}
+ #life72 .home86 .quick997 button{
+  clip-path:var(--q12-edge);border:0!important;box-shadow:none!important;
+  border-bottom:1px solid var(--q12-rule)!important;background:var(--q12-iron)!important;
+ }
+ #life72 .home86 .case86.now991{
+  border:0!important;border-left:4px solid var(--q12-red)!important;clip-path:var(--q12-edge)!important;
+  box-shadow:none!important;background:var(--q12-dark)!important
+ }
+ #life72 .home86 .case86 .count86 strong{color:var(--q12-paper)!important}
+ #life72 .home86 .quick997 button:is(:hover,:focus-visible),#eye104 #leave104:is(:hover,:focus-visible){background:var(--q12-paint)!important}
+ /* Dispatch prep */
+ #eye104 #prep104 {
+  background:var(--grain444),linear-gradient(106deg,#25190ff2,#110e09f2 62%,#17150ff2)!important;
+  border:0!important;border-top:2px solid #a33a20!important;clip-path:var(--q12-edge);
+  box-shadow:none!important;border-radius:0!important
+ }
+ #eye104 #prep104 h2{--heading106:#fff!important}
+ #eye104 #prep104 header small{color:#eac68d!important;text-shadow:none!important}
+ #eye104 #slots104 button{
+  background:var(--q12-iron)!important;border:0!important;border-left:3px solid var(--q12-clay)!important;
+  border-radius:0!important;clip-path:var(--q12-edge);box-shadow:none!important;text-shadow:none!important
+ }
+ #eye104 #slots104 .brand12{width:clamp(22px,min(3vw,5.3dvh),45px)!important;position:static!important}
+ #eye104 #slots104 button:is(:hover,:focus-visible){background:var(--q12-paint)!important;border-left-color:#f6dfad!important}
+ #eye104 #slots104 button i,#eye104 #slots104 button small{color:var(--q12-paper)!important}
+ #eye104 #go104>span{background:var(--q12-paint)!important;clip-path:var(--q12-brush);box-shadow:none!important;border:0!important;padding-inline:1.1em!important}
+ #eye104 #go104>span::before{content:none!important}
+ #eye104 #go104:focus-visible>span{box-shadow:inset 0 0 0 3px #fff1b8!important}
+ @media(prefers-reduced-motion:reduce){#titleScreen #nav57 button{transition:none!important;translate:none!important}}
+ @media(max-width:370px){#nav57>button#life72Open{font-size:8cqw!important}}
+ @media(forced-colors:active){#nav57>button,#eye104 #go104 span{clip-path:none!important;border:1px solid ButtonText!important}}
+}
+@layer q12-main {
+ #eye104 #sau106 :is(.next106,.skip106){border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:var(--q12-brush)!important}
+ #eye104 #sau106 .next106{background:var(--q12-paint)!important}
+ #eye104 #sau106 .skip106{background:var(--q12-iron)!important}
+ #eye104 #sau106 :is(.next106,.skip106):is(:focus-visible,:hover){box-shadow:inset 4px 0 #ffd792!important;filter:brightness(1.24)!important}
+}
+@layer q12-main {
+ body.keyboard59 #life72 .home86 .quick997 button .keyHint59{inset:3px 10px auto auto!important}
+ body.keyboard59 #life72 .home86 .log87 .case86.now991 .keyHint59{inset:4px 10px auto auto!important}
+ body.keyboard59 #life72 .home86 .log87 .case86.now991 .count86{margin-right:18px}
+ @media (max-width:930px){body.keyboard59 #life72 .home86 .quick997 button .keyHint59{display:none!important}}
+}

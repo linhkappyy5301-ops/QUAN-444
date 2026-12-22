@@ -1,0 +1,341 @@
+/* Phố Khối · 5.7. Scoped to the menu and DOM panels. Never rescale the game canvas. */
+body{--ink57:#090f0f!important;--paper:#f7e5bc!important;--saffron:#efbc71!important;--dim:#dbccaf!important;--rule:#bc905875!important;--mat:#132121!important;--face:QUI,"Arial Narrow",sans-serif!important;--size:1!important;--edge:clamp(20px,5vw,108px)!important}
+body.ui57-large{--size:1.18!important}
+body.ui57-contrast{--rule:#dce6e0ad!important;--dim:white!important;--paper:white!important;--mat:#05070a!important}
+body.ui57-still #app *,body.ui57-still #app :before,body.ui57-still #app :after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#app #overlay{background:linear-gradient(#060913c9,#050b11ef),url(assets/hem/ton-dan.webp) center/cover no-repeat!important;overscroll-behavior:contain!important;max-width:none!important;max-height:none!important;inset:0!important;padding:0!important}
+#app #overlay.hidden,#app #overlay .hidden{display:none!important}
+#app #overlay :is(button,summary):focus-visible,#settings57 :focus-visible{outline:3px solid #ffdf84!important;outline-offset:3px!important}
+#app #overlay button,#settings57 button{touch-action:manipulation!important;cursor:pointer!important}
+#app #overlay button:disabled{cursor:default!important}
+#app #overlay svg{width:1.1em!important;height:1.1em!important;flex:none!important;display:block!important;pointer-events:none!important}
+body{--brass:linear-gradient(#f8d993,#ddab64 48%,#c18c4e)!important;--wash:linear-gradient(110deg,#1c2b2bfa,#101918fa),#0e1515!important;--rivet:radial-gradient(circle at 8px 50%,#ffd794 1px,#8e5f34 2px,transparent 3px),radial-gradient(circle at calc(100% - 8px) 50%,#ffd794 1px,#8e5f34 2px,transparent 3px)!important;--u4lcdTxt:#f5d99b!important;--u4metal:linear-gradient(#2d3934,#14211e)!important;--u4lcd:#101c1b!important;--q4-lcd:#eddfc1!important;--q4-gold:#eac38b!important}
+#settings57{background:var(--wash)!important;width:min(94vw,500px)!important;padding:clamp(16px,4vw,32px)!important;border:1px solid #cda46d!important;border-top:4px solid #c58e52!important;box-shadow:0 24px 70px #000f!important;color:var(--paper)!important;font:500 calc(18px * var(--size))/1.25 var(--face)!important;max-height:94dvh!important;overflow:auto!important;box-sizing:border-box!important}
+#settings57::backdrop{background:#030505d9!important}
+#settings57 header{font-size:.85em!important;letter-spacing:.16em!important;color:var(--saffron)!important}
+#settings57 h2{margin:6px 0 15px!important;font:700 1.6em/1.3 var(--display)!important;color:var(--paper)!important}
+#settings57 label{padding:12px 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;border-top:1px solid var(--rule)!important;cursor:pointer!important;text-align:left!important}
+#settings57 small{color:var(--dim)!important;font-size:.9em!important;display:block!important}
+#settings57 input{appearance:none!important;width:46px!important;height:26px!important;flex:none!important;padding:3px!important;box-sizing:border-box!important;background:#03080a!important;border:1px solid #b69b70!important;border-radius:2px!important;cursor:pointer!important}
+#settings57 input:after{display:block!important;content:""!important;background:#c4b392!important;width:18px!important;height:18px!important}
+#settings57 input:checked{background:#e8bb78!important}
+#settings57 input:checked:after{background:#121c1d!important;transform:translateX(20px)!important}
+#settings57 button{width:100%!important;margin-top:12px!important;padding:12px!important;background:var(--brass)!important;border:1px solid #ffda93!important;color:var(--ink57)!important;font:700 1em/1.2 var(--display)!important}
+/* Shared plates */
+#app #overlay #dialog:not(.hidden){position:relative!important;inset:auto!important;margin:0!important;max-width:96vw!important;max-height:95%!important;width:min(850px,96vw)!important;padding:clamp(17px,2.2vw,34px)!important;overflow:auto!important;border:1px solid #b18c55!important;border-top:3px solid #cb995a!important;border-image:none!important;background:linear-gradient(150deg,#26333177,transparent 35%),repeating-linear-gradient(45deg,#faf7da03 0 1px,transparent 1px 4px),var(--mat)!important;color:var(--paper)!important;border-radius:1px!important;box-shadow:0 0 0 3px #0c1413,0 0 0 4px #9e764c70,0 18px 60px #000b!important;text-align:left!important;font:500 calc(17px * var(--size))/1.32 var(--face)!important;scrollbar-color:#b08a55 #101818!important;scrollbar-width:thin!important;overscroll-behavior:contain!important;box-sizing:border-box!important}
+#app #overlay #dialog h2#panelTitle57{font:700 calc(clamp(24px,min(3.4vw,4.3vh),46px) * var(--size))/1.24 var(--display)!important;text-transform:uppercase!important;color:var(--paper)!important;background:none!important;letter-spacing:.045em!important;margin:4px 0 16px!important;padding:0!important;text-align:left!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important;outline:none!important}
+#app #overlay #dialog h2:after,#app #overlay #dialog .dialogtag:before,#app #overlay #dialog button:is(.secondary,.primary,.heroCard,.ldContract,.gear):before,#app #overlay #dialog button:is(.secondary,.primary,.heroCard,.ldContract,.gear):after{display:none!important}
+#app #overlay #dialog .dialogtag{display:block!important;background:none!important;color:var(--saffron)!important;font:700 calc(14px * var(--size))/1.25 var(--face)!important;text-align:left!important;margin:0!important;padding:0!important;letter-spacing:.17em!important;text-shadow:none!important;border:none!important}
+#app #overlay #dialog p,#app #overlay #dialog li,#app #overlay #dialog .ldClient span,#app #overlay #dialog .ldObjectives{font:500 calc(17px * var(--size))/1.32 var(--face)!important;color:var(--paper)!important;text-shadow:none!important}
+#app #overlay #dialog>p{margin:8px 0!important}
+#app #overlay #dialog :is(button.primary,button.secondary,.ldHQOptions button,button.gear,.contractFilters button){background:var(--wash)!important;border:1px solid #93734b!important;border-radius:1px!important;border-image:none!important;color:var(--paper)!important;font:700 calc(17px * var(--size))/1.2 var(--face)!important;letter-spacing:.055em!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #101919!important;transform:none!important;padding:10px 16px!important;min-height:44px!important;filter:none!important}
+#app #overlay #dialog button:is(.primary,.secondary){margin-top:8px!important}
+#app #overlay #dialog>button:is(.primary,.secondary){width:100%!important;max-width:none!important;display:block!important;margin:8px auto 0!important}
+#app #overlay #dialog button:is(.primary,.gear.selected),#app #overlay #dialog .contractFilters button.selected{background:var(--brass)!important;color:#1b150d!important;box-shadow:inset 0 0 0 2px #593920!important;border-color:#f5c281!important}
+#app #overlay #dialog :is(button.secondary,button.primary,.ldHQOptions button,button.gear,.contractFilters button):enabled:hover{border-color:#ffdfa1!important;box-shadow:inset 0 0 0 2px #e5b57180!important;filter:brightness(1.2)!important}
+#app #overlay #dialog .gear :is(b,small,span){color:inherit!important;font:600 calc(16px * var(--size))/1.23 var(--face)!important}
+#app #overlay #dialog .gear:disabled{opacity:.7!important}
+#app #overlay #dialog .ldProfile{margin:8px 0!important;padding:10px 14px!important;border:1px solid var(--rule)!important;background:#070f10ac!important;box-shadow:none!important;gap:14px!important;align-items:center!important}
+#app #overlay #dialog .ldProfile :is(b,span){color:var(--paper)!important;font:600 calc(15px * var(--size))/1.2 var(--face)!important;letter-spacing:.04em!important}
+#app #overlay #dialog .ldProfile .ldWallet b,#app #overlay #dialog .ldRewards span{color:var(--saffron)!important}
+#app #overlay #dialog .ldXP i{background:linear-gradient(90deg,#935635,#ffd68d)!important}
+#app #overlay #dialog .ldProfile .ldRank,#app #overlay #dialog .contractHead .ldRank{width:42px!important;height:42px!important;line-height:38px!important;border:1px solid #c4985c!important;background:var(--ink57)!important;color:#f3cd8f!important;border-radius:50%!important;box-shadow:inset 0 0 0 3px #362d24!important;font-family:var(--display)!important;text-shadow:none!important}
+#app #overlay #dialog .ldClient,#app #overlay #dialog .briefHero,#app #overlay #dialog .ldObjectives,#app #overlay #dialog .ldObjective{border-color:var(--rule)!important;background:#0c1515!important;color:var(--paper)!important}
+#app #overlay #dialog :is(.ldClient,.briefHero,.ldObjectives,.ldObjective) :is(b,small){font:600 calc(16px * var(--size))/1.2 var(--face)!important;color:var(--saffron)!important}
+#app #overlay #dialog .ldActions{flex-wrap:wrap!important;gap:8px!important;margin:12px 0 0!important}
+#app #overlay #dialog .ldActions button{flex:1 1 140px!important;margin:0!important}
+#app #overlay #dialog .demRoute>div{border-color:var(--rule)!important;padding:10px!important}
+/* Xuân Về. Keep station nodes and their original save-aware callbacks. */
+#app #overlay #dialog:has(#room57):not(.hidden),#app #overlay #dialog.selection:not(.hidden),#app #overlay #dialog.ldBoard:not(.hidden){width:min(1160px,96vw)!important;padding:clamp(16px,2vw,28px)!important}
+#app #overlay #dialog:has(#room57) .ldProfile{position:absolute!important;top:14px!important;right:2vw!important;width:min(48%,450px)!important;margin:0!important;padding:5px 12px!important}
+#app #overlay #dialog #room57{border:1px solid #b78b53!important;background:#0a1212!important;margin:0!important;box-shadow:0 5px 15px #0004!important}
+#app #overlay #dialog .stage57{position:relative!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;height:clamp(258px,min(38vw,46vh),540px)!important;background:linear-gradient(0deg,#090d0dda,transparent 27%),url(assets/xuan-ve.webp) center 43%/cover!important}
+#app #overlay #dialog #room57 button.mate57{isolation:isolate!important;position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;width:28%!important;height:83%!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;padding:0 0 12px!important;margin:0!important;min-width:0!important;transform:none!important;transition:filter .2s!important}
+#app #overlay #dialog .mate57 img{object-fit:contain!important;object-position:center bottom!important;max-width:100%!important;width:auto!important;max-height:none!important;height:calc((100% - 40px) * .93)!important;filter:drop-shadow(1px 4px 2px #0009)!important;transform-origin:50% 100%!important;animation:breathe 3.7s ease-in-out infinite!important}
+#app #overlay #dialog #talk57-0 img{height:calc(100% - 40px)!important;animation-delay:-1s!important}
+#app #overlay #dialog #talk57-2 img{height:calc((100% - 40px) * .96)!important;animation-delay:-2.2s!important;scale:-1 1!important}
+#app #overlay #dialog #room57 button.mate57 b{color:var(--paper)!important;background:#0d1313ed!important;border:1px solid #b69460!important;min-width:70%!important;font:700 calc(17px * var(--size))/1.1 var(--face)!important;letter-spacing:.04em!important;padding:6px 8px!important;display:block!important;text-transform:uppercase!important}
+#app #overlay #dialog #room57 button.mate57:is(:hover,[aria-pressed=true]) b{background:var(--brass)!important;color:var(--ink57)!important}
+#app #overlay #dialog .mate57:before{content:""!important;position:absolute!important;width:58%!important;background:#050907ac!important;bottom:40px!important;height:7%!important;border-radius:50%!important;filter:blur(3px)!important;z-index:-1!important;display:block!important}
+#app #overlay #dialog .mate57[aria-pressed=true] img{filter:drop-shadow(0 0 5px #d5a255b5) drop-shadow(0 4px 2px black)!important}
+#app #overlay #dialog .comm57{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:74px!important;padding:10px 16px!important;border-left:4px solid #be573d!important;border-top:1px solid var(--rule)!important;gap:14px!important}
+#app #overlay #dialog .comm57 strong{font:700 calc(15px * var(--size))/1.2 var(--face)!important;text-transform:uppercase!important;letter-spacing:.14em!important;color:var(--saffron)!important}
+#app #overlay #dialog .comm57 p{margin:3px 0 0!important;font-size:calc(18px * var(--size))!important}
+#app #overlay #dialog #more57{width:44px!important;height:44px!important;flex:none!important;color:var(--saffron)!important;background:#1d2a28!important;padding:0!important;display:grid!important;place-items:center!important;box-shadow:none!important;border:1px solid var(--rule)!important}
+#app #overlay #dialog .ldHQOptions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(124px,1fr))!important;margin:12px 0 0!important;gap:7px!important}
+#app #overlay #dialog .ldHQOptions button{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;justify-content:center!important;gap:4px!important;padding:11px 3px!important;margin:0!important;width:auto!important;min-width:0!important;min-height:86px!important}
+#app #overlay #dialog .ldHQOptions button b{color:var(--paper)!important;font:700 calc(17px * var(--size))/1.15 var(--face)!important;letter-spacing:.025em!important;text-transform:uppercase!important}
+#app #overlay #dialog .ldHQOptions button span{color:var(--dim)!important;font:500 calc(15px * var(--size))/1.1 var(--face)!important}
+#app #overlay #dialog .ldHQOptions button svg{width:23px!important;height:23px!important;color:var(--saffron)!important}
+#app #overlay #dialog .ldHQOptions #hqMissions{background:var(--brass)!important}
+#app #overlay #dialog .ldHQOptions #hqMissions :is(svg,b,span){color:var(--ink57)!important}
+/* Character dossier */
+#app #overlay #dialog.selection .heroGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(9px,1.5vw,25px)!important;margin:0!important;width:100%!important;padding:0!important;overflow:visible!important}
+#app #overlay #dialog.selection .heroCard{--tone:#ff9772!important;--pos:left!important;--ratio:1!important;position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;isolation:isolate!important;gap:0!important;border:1px solid #937652!important;border-radius:0!important;padding:0!important;margin:0!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;background:#090f0f!important;box-shadow:none!important;text-align:left!important;overflow:hidden!important;transform:none!important;text-shadow:none!important;filter:none!important;transition:border-color .18s ease-out!important}
+#app #overlay #dialog.selection #pick1{--pos:center!important;--ratio:.93!important;--tone:#efc37d!important}
+#app #overlay #dialog.selection #pick2{--pos:right!important;--ratio:.96!important;--tone:#a6deff!important}
+#app #overlay #dialog.selection button.heroCard.chosen{box-shadow:0 0 0 2px #f7cd7d,0 8px 24px #030705a0!important;border-color:#583316!important;background:#151f1e!important}
+#app #overlay #dialog.selection .heroCard:hover{border-color:#ffdd99!important}
+#app #overlay #dialog.selection .heroArt{display:flex!important;position:relative!important;align-items:flex-end!important;justify-content:center!important;width:100%!important;height:clamp(190px,min(41vh,35vw),430px)!important;padding:10px 6px 6%!important;background:linear-gradient(0deg,#090f0f 0%,transparent 42%),url(assets/to-doi.webp) var(--pos) center/300% 100%!important;border:none!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;flex:none!important}
+#app #overlay #dialog.selection .heroArt:before,#app #overlay #dialog.selection .heroArt:after{display:none!important}
+#app #overlay #dialog.selection .heroArt img{position:static!important;width:auto!important;height:calc(90% * var(--ratio))!important;max-width:99%!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 5px 4px #030505be)!important;transform:none!important;margin:0!important;animation:none!important;transition:filter .2s!important}
+#app #overlay #dialog.selection .chosen .heroArt img{filter:drop-shadow(0 0 6px var(--tone)) drop-shadow(0 4px 2px #000a)!important;animation:breathe 3.2s ease-in-out infinite!important;transform-origin:center bottom!important}
+#app #overlay #dialog.selection .num57,#app #overlay #dialog.selection .check57{display:grid!important;place-items:center!important;position:absolute!important;top:9px!important;left:9px!important;z-index:2!important;width:32px!important;height:32px!important;font:700 16px var(--display)!important;color:var(--paper)!important;background:#0b1112e6!important;border:1px solid #a98251!important}
+#app #overlay #dialog.selection .check57{left:auto!important;right:9px!important;background:var(--brass)!important;color:var(--ink57)!important;visibility:hidden!important}
+#app #overlay #dialog.selection .chosen .check57{visibility:visible!important}
+#app #overlay #dialog.selection .heroInfo{display:flex!important;flex:1!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;padding:0 clamp(12px,1.4vw,24px) 16px!important;gap:6px!important;position:static!important;background:none!important;border:0!important}
+#app #overlay #dialog.selection .heroInfo .height,#app #overlay #dialog.selection .heroInfo .heroHP{display:block!important;font:700 calc(15px * var(--size))/1.25 var(--face)!important;margin:0!important;letter-spacing:.04em!important;color:var(--tone)!important;text-transform:uppercase!important;background:none!important;padding:0!important;border:0!important}
+#app #overlay #dialog.selection .heroInfo .heroHP{margin-top:auto!important;padding-top:10px!important;border-top:1px solid var(--rule)!important}
+#app #overlay #dialog.selection .heroInfo strong{font:700 calc(clamp(20px,2vw,30px) * var(--size))/1.24 var(--display)!important;color:var(--paper)!important;margin:0!important;letter-spacing:.025em!important;white-space:normal!important;text-shadow:none!important}
+#app #overlay #dialog.selection .heroInfo p{display:block!important;font-size:calc(17px * var(--size))!important;min-height:0!important;margin:0 0 8px!important;color:var(--dim)!important;line-height:1.24!important}
+#app #overlay #dialog.selection .selectActions{display:flex!important;gap:12px!important;justify-content:space-between!important;margin:14px 0 0!important}
+#app #overlay #dialog.selection .selectActions button{width:auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:1em!important;justify-content:center!important;margin:0!important;flex:none!important;padding:14px 24px!important}
+/* Contract register */
+#app #overlay #dialog.ldBoard .ldSquad{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:8px 0!important;gap:6px!important;flex-wrap:wrap!important}
+#app #overlay #dialog.ldBoard .ldSquad :is(b,span),#app #overlay #dialog.ldBoard .hdNote{font:600 calc(16px * var(--size))/1.25 var(--face)!important;letter-spacing:.025em!important;color:var(--dim)!important;text-shadow:none!important}
+#app #overlay #dialog.ldBoard .music57{color:var(--saffron)!important;font-weight:700!important;letter-spacing:.06em!important}
+#app #overlay #dialog.ldBoard .music57 summary{cursor:pointer!important;padding:8px 0!important;font-size:calc(15px * var(--size))!important}
+#app #overlay #dialog.ldBoard #demOrder.secondary{display:flex!important;align-items:center!important;gap:12px!important;justify-content:flex-start!important;color:#ffe8b9!important;min-height:64px!important;width:100%!important;background:linear-gradient(90deg,#361b11 4%,#22120bd0 42%,#37180565 80%,#24170f99),url(assets/hem/district-0.webp) center 32%/cover!important;border:1px solid #d49557!important;padding:12px 20px!important;margin:5px 0 12px!important;font:700 calc(18px * var(--size))/1.2 var(--face)!important}
+#app #overlay #dialog.ldBoard #demOrder strong{font:700 calc(20px * var(--size))/1.2 var(--display)!important;letter-spacing:.05em!important}
+#app #overlay #dialog.ldBoard #demOrder span{padding-left:12px!important;border-left:1px solid #f4dcbb69!important}
+#app #overlay #dialog.ldBoard #demOrder svg:last-child{margin-left:auto!important}
+#app #overlay #dialog.ldBoard .hdNote{padding:2px 0!important;background:none!important;border:0!important;margin:4px 0!important}
+#app #overlay #dialog.ldBoard .hdFilters{display:flex!important;gap:6px!important;flex-wrap:wrap!important;align-items:center!important;margin:10px 0!important;padding:0!important;border:0!important}
+#app #overlay #dialog.ldBoard .hdFilters button{min-width:43px!important;min-height:40px!important;margin:0!important;padding:7px 13px!important}
+#app #overlay #dialog.ldBoard .hdFilters button:disabled{opacity:.5!important}
+#app #overlay #dialog.ldBoard .ldContractGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;padding:0!important;gap:12px!important;margin:0!important}
+#app #overlay #dialog.ldBoard .ldContract{display:flex!important;flex-direction:column!important;position:relative!important;height:auto!important;width:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;border:1px solid #9f7e50!important;border-radius:0!important;background:#0a1212!important;box-shadow:0 5px 10px #0004!important;transform:none!important;text-align:left!important;color:var(--paper)!important;text-shadow:none!important}
+#app #overlay #dialog.ldBoard .ldContract:hover{border-color:#ffd88b!important;box-shadow:inset 0 0 0 1px #ffd88b!important}
+#app #overlay #dialog.ldBoard .contractHead{display:flex!important;align-items:end!important;width:100%!important;gap:10px!important;min-height:104px!important;padding:12px!important;background:linear-gradient(0deg,#07100ffc,transparent),var(--photo) center 47%/cover!important;border-bottom:1px solid var(--rule)!important;box-sizing:border-box!important}
+#app #overlay #dialog.ldBoard .contractHead .seal{display:none!important}
+#app #overlay #dialog.ldBoard .contractHead .contractClass,#app #overlay #dialog.ldBoard .contractHead .contractType{color:var(--paper)!important;font:700 calc(15px * var(--size))/1.18 var(--face)!important;letter-spacing:.04em!important}
+#app #overlay #dialog.ldBoard .contractHead .contractType{color:var(--saffron)!important}
+#app #overlay #dialog.ldBoard .ldContractBody{width:100%!important;box-sizing:border-box!important;display:flex!important;flex:1!important;flex-direction:column!important;gap:8px!important;margin:0!important;padding:12px 15px!important;background:none!important}
+#app #overlay #dialog.ldBoard .ldContractBody strong{font:700 calc(20px * var(--size))/1.25 var(--display)!important;color:var(--paper)!important;margin:0!important;min-height:0!important;text-shadow:none!important;letter-spacing:.02em!important}
+#app #overlay #dialog.ldBoard .ldClientSmall{margin:0!important;gap:8px!important;min-height:0!important}
+#app #overlay #dialog.ldBoard .ldClientSmall :is(span,small),#app #overlay #dialog.ldBoard .ldContractMeta,#app #overlay #dialog.ldBoard .ldRewards span,#app #overlay #dialog.ldBoard .ldContractBody p,#app #overlay #dialog.ldBoard .hdChips span{display:block!important;color:var(--dim)!important;font:500 calc(16px * var(--size))/1.21 var(--face)!important;letter-spacing:0!important;min-height:0!important;margin:0!important;text-shadow:none!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+#app #overlay #dialog.ldBoard .ldContractBody p{font-size:calc(17px * var(--size))!important;color:var(--paper)!important}
+#app #overlay #dialog.ldBoard .hdChips span{font-size:calc(14px * var(--size))!important}
+#app #overlay #dialog.ldBoard .ldRewards{display:flex!important;gap:6px!important;flex-wrap:wrap!important;margin-top:auto!important;border-top:1px solid var(--rule)!important;padding-top:10px!important}
+#app #overlay #dialog.ldBoard .ldRewards span{color:var(--saffron)!important;font-weight:700!important}
+#app #overlay #dialog.ldBoard .ldContract .a5ribbon{position:absolute!important;inset:0 0 auto 0!important;transform:none!important;background:#842d1a!important;color:var(--paper)!important;font:700 14px/1.25 var(--face)!important;padding:5px 10px!important;letter-spacing:.08em!important;text-align:center!important}
+/* World and reward UI */
+#app #viewport :is(.u4pill,#u4more,#q4Pill),#app #q4skills button,#app #u4top button,#app #gamebar,#app #supportDock button{background:linear-gradient(#1d2b29f7,#0c1414f5)!important;border:1px solid #b28b54!important;color:var(--paper)!important;border-radius:2px!important;box-shadow:0 2px 4px #0006,inset 0 0 0 2px #0d1415!important;text-shadow:none!important}
+#app :is(#u4goal,#u4arrow,#u4dist){color:var(--paper)!important;font-family:var(--face)!important}
+#app #u4arrow,#app #u4dist,#app #q4skills button b{color:var(--saffron)!important}
+#app #u4goal{font-size:calc(14px * var(--size))!important}
+body:not(.u4touch) #app #viewport .u4pill{height:34px!important}
+body:not(.u4touch) #app #viewport #u4goal{font-size:calc(16px * var(--size))!important}
+#app #hud :is(.member,#bossbar){background:#0c1515ed!important;color:var(--paper)!important;border:1px solid #926b41!important;border-image:none!important;box-shadow:inset 0 0 0 2px #201c13!important;border-radius:1px!important;padding:7px!important}
+#app #hud .member.active{border-color:#f4c57f!important}
+#app #hud .member :is(b,strong,.name){color:var(--paper)!important;text-shadow:none!important}
+#app #keyboard{color:var(--saffron)!important;font-family:var(--face)!important}
+#app #keyboard b{color:var(--paper)!important}
+body.ui57-compact #app #keyboard,body.ui57-compact #app #party:not(:hover) .member:not(.active){display:none!important}
+body.ui57-contrast #app :is(.u4pill,#q4Pill,#party .member,#q4skills button,.ldContract,.ldProfile){background:#030706!important;border-color:white!important}
+#app #a5perk .a5perkBox{background:var(--wash)!important;padding:clamp(12px,2.2vw,32px)!important;border:1px solid #9a7445!important;box-shadow:0 8px 24px #000c!important}
+#app #a5perk h2{font-family:var(--display)!important;color:var(--paper)!important;text-shadow:none!important;letter-spacing:.06em!important;-webkit-text-stroke:0!important}
+#app #a5perk .a5perkTag{color:var(--saffron)!important}
+#app #a5perk .a5card{border-radius:1px!important;background:linear-gradient(#25332e,#0a100f)!important;font-family:var(--face)!important}
+#app #a5perk .a5card:hover{box-shadow:0 0 0 2px var(--saffron)!important}
+#app #a5perk .a5card b{font-family:var(--display)!important;color:var(--paper)!important}
+#app #a5perk .a5card:is(:hover,:focus-visible){outline:2px solid var(--saffron)!important}
+body.ui57-large #app #a5perk .a5card :is(p,small),body.ui57-large #app #q4skills button span{font-size:16px!important}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+@media(max-width:790px){
+#app #overlay #dialog:has(#room57) .ldProfile{position:static!important;width:auto!important;margin:0 0 10px!important}
+#app #overlay #dialog .ldHQOptions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#app #overlay #dialog .ldHQOptions button{min-height:74px!important;padding:7px 3px!important}
+#app #overlay #dialog .ldHQOptions button b{font-size:calc(15px * var(--size))!important}
+#app #overlay #dialog .ldProfile{gap:8px!important;padding:8px!important}
+#app #overlay #dialog .ldProfile :is(b,span){font-size:calc(13px * var(--size))!important;letter-spacing:0!important}
+#app #overlay #dialog .ldProfile .ldRank{width:32px!important;height:32px!important;line-height:28px!important;font-size:18px!important;flex:none!important}
+#app #overlay #dialog .ldProfile .ldWallet{min-width:68px!important}
+#app #overlay #dialog .ldActions button{flex-basis:42%!important;padding:8px 4px!important;font-size:calc(15px * var(--size))!important}
+#app #overlay #dialog .stage57{height:clamp(200px,52vw,320px)!important}
+#app #overlay #dialog #room57 button.mate57{width:32%!important}
+#app #overlay #dialog #room57 button.mate57 b{width:auto!important;font-size:calc(14px * var(--size))!important;padding:5px!important}
+#app #overlay #dialog .comm57{min-height:88px!important;padding:9px!important}
+#app #overlay #dialog .comm57 p{font-size:calc(16px * var(--size))!important}
+#app #overlay #dialog.ldBoard .ldContractGrid{grid-template-columns:1fr!important}
+#app #overlay #dialog.ldBoard #demOrder.secondary{gap:8px!important;padding:8px!important}
+#app #overlay #dialog.ldBoard #demOrder strong{font-size:calc(16px * var(--size))!important}
+#app #overlay #dialog.ldBoard #demOrder span{font-size:15px!important}
+#app #overlay #dialog.ldBoard .hdFilters button{min-width:32px!important;flex:1!important;padding:6px!important}
+#app #overlay #dialog.ldBoard .hdFilters button:first-child{min-width:60px!important}
+#app #overlay #dialog.ldBoard .hdFilters{gap:4px!important}
+#app #overlay #dialog .ldEquip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-aspect-ratio:4/5){
+body{--edge:4vw!important}
+}
+@media(max-width:650px) and (orientation:portrait){
+#app #overlay #dialog:not(.hidden){padding:14px 12px!important;width:96vw!important;max-height:95dvh!important}
+#app #overlay #dialog h2#panelTitle57{font-size:calc(22px * var(--size))!important;margin-bottom:10px!important}
+#app #overlay #dialog.selection .heroGrid{grid-template-columns:1fr!important;gap:10px!important}
+#app #overlay #dialog.selection button.heroCard{display:grid!important;grid-template-columns:36% 1fr!important;min-height:145px!important}
+#app #overlay #dialog.selection .heroArt{height:100%!important;min-height:140px!important;padding:8px 0!important;align-items:center!important}
+#app #overlay #dialog.selection .heroArt img{position:absolute!important;width:95%!important;height:calc(83% * var(--ratio))!important}
+#app #overlay #dialog.selection .heroInfo{padding:10px 9px!important;gap:4px!important;justify-content:center!important}
+#app #overlay #dialog.selection .heroInfo strong{font-size:calc(18px * var(--size))!important}
+#app #overlay #dialog.selection .heroInfo :is(.height,.heroHP){font-size:calc(13px * var(--size))!important;letter-spacing:0!important}
+#app #overlay #dialog.selection .heroInfo .heroHP{padding-top:5px!important;margin-top:0!important}
+#app #overlay #dialog.selection .heroInfo p{font-size:calc(15px * var(--size))!important;margin-bottom:3px!important}
+#app #overlay #dialog.selection .num57{display:none!important}
+#app #overlay #dialog.selection .check57{width:23px!important;height:23px!important;top:5px!important;left:5px!important;right:auto!important}
+#app #overlay #dialog.selection .selectActions button{padding:10px!important;gap:2px!important;font-size:calc(15px * var(--size))!important}
+#app #overlay #dialog.selection .selectActions{position:sticky!important;bottom:-12px!important;padding:10px 0!important;background:var(--mat)!important;z-index:3!important;margin-top:4px!important}
+}
+@media(max-height:610px) and (orientation:landscape){
+body{--edge:4vw!important}
+#app #overlay #dialog:not(.hidden){padding:12px 16px!important;max-height:96dvh!important}
+#app #overlay #dialog h2#panelTitle57{font-size:21px!important;margin:3px 0 10px!important}
+#app #overlay #dialog.selection .dialogtag,#app #overlay #dialog.selection .num57,#app #overlay #dialog.selection .heroInfo .height{display:none!important}
+#app #overlay #dialog.selection .heroArt{height:35vh!important;padding:0 5px 4px!important}
+#app #overlay #dialog.selection .heroInfo{padding:4px 8px 7px!important;gap:3px!important}
+#app #overlay #dialog.selection .heroInfo strong{font-size:17px!important}
+#app #overlay #dialog.selection .heroInfo p,#app #overlay #dialog.selection .heroInfo .heroHP{font-size:14px!important;margin-bottom:0!important;padding:2px 0!important}
+#app #overlay #dialog.selection .selectActions{margin-top:9px!important}
+#app #overlay #dialog.selection .selectActions button{min-height:37px!important;padding:7px 12px!important}
+#app #overlay #dialog .stage57{height:48vh!important}
+#app #overlay #dialog .comm57{min-height:50px!important}
+#app #overlay #dialog .comm57 p{font-size:16px!important}
+}
+/* Preserve usable space near the action. */
+#app #overlay #dialog .dialogtag{box-shadow:none!important}
+#app #overlay #dialog .ldContract .hdChips span{letter-spacing:.015em!important}
+#app #overlay #dialog .ldContract .ldClientSmall img{object-fit:cover!important}
+#app #overlay #dialog .q4intro{color:var(--dim)!important;font:500 calc(17px * var(--size))/1.3 var(--face)!important;border-color:var(--rule)!important}
+#app #overlay #dialog:has(.q4cardGrid):not(.hidden){width:min(1100px,96vw)!important}
+#app #overlay #dialog .q4cardGrid{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important;gap:14px!important}
+#app #overlay #dialog .q4card{border-radius:5px!important;border-width:2px!important}
+#app #overlay #dialog .q4cardBody{color:#281d12!important;flex:1!important;padding:10px!important}
+#app #overlay #dialog .q4cardBody b{font:700 calc(17px * var(--size))/1.2 var(--display)!important;color:#28190e!important}
+#app #overlay #dialog .q4cardBody p,#app #overlay #dialog .q4cardBody small{font:600 calc(15px * var(--size))/1.21 var(--face)!important;color:#352318!important}
+#app #overlay #dialog .q4cardStats,#app #overlay #dialog .q4cardTop{font:700 calc(13px * var(--size))/1.13 var(--face)!important}
+#app #overlay #dialog .q4cardStats strong{font-size:calc(16px * var(--size))!important}
+#app #overlay #dialog .q4cardTop{background:#181714!important;color:var(--paper)!important}
+#app #overlay #dialog :is(.q4telegraph,.q4intro,.q4faded,.q4deckCount,.q4help){font-size:calc(16px * var(--size))!important}
+#app #a5perk .hint57{display:block!important;color:#f3d39b!important;font:600 calc(14px * var(--size))/1.2 var(--face)!important;padding:6px 0 2px!important;border-top:1px solid var(--rule)!important;margin-top:6px!important}
+#app #a5perk .t-do{background:linear-gradient(#44271d,#1b0e09)!important;--t:#ff997e!important}
+#app #a5perk .t-hiem{background:linear-gradient(#1c3840,#0d171d)!important}
+#app #a5perk .a5card .a5desc{font-size:calc(16px * var(--size))!important}
+#app #a5perk .a5who,#app #a5perk .a5perkHint{color:var(--dim)!important;font-size:13px!important}
+#app #a5perk .a5perkBox{max-height:95%!important;overflow:auto!important}
+@media(max-width:700px),(max-height:440px){
+#app #a5perk .a5card{grid-template-areas:'ic name' 'ic desc' 'ic hint' 'ic mem' 'ic who'!important}
+#app #a5perk .hint57{grid-area:hint!important;padding:1px 0!important;margin:0!important;border:0!important;font-size:13px!important}
+}
+body:not(.u4touch) #app #gamebar{border:none!important;background:none!important;box-shadow:none!important;bottom:24px!important}
+body:not(.u4touch) #app #gamebar :is(.inventory>div,.quick button,#archive,#overload){background:#0a1414f5!important;color:var(--paper)!important;border:1px solid #a47f4e!important;border-image:none!important;box-shadow:inset 0 0 0 2px #161e1b!important;border-radius:1px!important}
+body:not(.u4touch) #app #gamebar #overload{padding:5px!important;position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;width:230px!important}
+body:not(.u4touch) #app #gamebar #transform{font:700 14px/1.2 var(--face)!important;color:var(--paper)!important;letter-spacing:.05em!important;min-height:30px!important}
+body:not(.u4touch) #app #gamebar #transform.ready{background:var(--brass)!important;color:#1f160a!important}
+body:not(.u4touch) #app #q4skills{bottom:84px!important}
+body:not(.u4touch) #app #q4skills button{width:100%!important}
+body:not(.u4touch) #app #q4skills button span{font:600 calc(15px * var(--size))/1.15 var(--face)!important}
+body:not(.u4touch) #app #q4skills button small,#app #supportDock small,#app #hud .heroStatus,#app #formName{font:600 13px/1.1 var(--face)!important;color:#ead8ad!important}
+body:not(.u4touch) #app #hud .nameRow,#app #supportDock b{font:700 15px/1.1 var(--face)!important}
+body:not(.u4touch) #app #hud .nameRow{color:var(--paper)!important}
+body:not(.u4touch) #app #keyboard{font:600 13px/1.1 var(--face)!important}
+body:not(.u4touch) #app #supportDock{bottom:106px!important}
+body.ui57-compact:not(.u4touch) #app #supportDock button>div,body.ui57-compact:not(.u4touch) #app #q4skills button small{display:none!important}
+body.ui57-compact:not(.u4touch) #app #supportDock button{width:70px!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+body.ui57-compact:not(.u4touch) #app #q4skills{width:154px!important}
+body.ui57-compact:not(.u4touch) #app #q4skills button{min-height:34px!important}
+@media(min-width:900px){
+#app #overlay #dialog.ldBoard .ldProfile{position:absolute!important;right:2vw!important;top:16px!important;width:40%!important;margin:0!important;padding:5px 12px!important}
+#app #overlay #dialog.ldBoard .ldSquad{padding:5px 0!important;border-block:1px solid var(--rule)!important}
+#app #overlay #dialog.ldBoard .hdNote{float:right!important;margin:10px 0 0 18px!important;font-size:calc(15px * var(--size))!important}
+#app #overlay #dialog.ldBoard .hdFilters{margin-top:0!important}
+#app #overlay #dialog.ldBoard .ldContractGrid{clear:both!important}
+#app #overlay #dialog.ldBoard #demOrder.secondary{margin:0 0 9px!important;min-height:52px!important}
+#app #overlay #dialog.ldBoard .ldContractBody{gap:6px!important;padding:10px 14px!important}
+#app #overlay #dialog.ldBoard .ldClientSmall .portrait,#app #overlay #dialog.ldBoard .ldClientSmall img{max-width:48px!important;max-height:48px!important}
+#app #overlay #dialog.ldBoard .contractHead{min-height:94px!important}
+}
+@media(min-width:790px) and (max-height:790px){
+#app #overlay #dialog:has(#room57):not(.hidden),#app #overlay #dialog.selection:not(.hidden),#app #overlay #dialog.ldBoard:not(.hidden){padding:14px 18px!important}
+#app #overlay #dialog .ldHQOptions button{min-height:76px!important;padding-block:6px!important}
+#app #overlay #dialog .ldHQOptions{grid-template-columns:repeat(auto-fit,minmax(114px,1fr))!important}
+#app #overlay #dialog .dialogtag{font-size:13px!important}
+#app #overlay #dialog h2#panelTitle57{margin-bottom:12px!important}
+#app #overlay #dialog.ldBoard .ldProfile,#app #overlay #dialog:has(#room57) .ldProfile{top:9px!important}
+#app #overlay #dialog.ldBoard .ldSquad{margin:3px 0!important}
+#app #overlay #dialog.ldBoard .contractHead{min-height:87px!important}
+#app #overlay #dialog.ldBoard .ldContractBody{gap:5px!important;padding:10px!important}
+#app #overlay #dialog.ldBoard .ldContractBody p{font-size:calc(16px * var(--size))!important}
+}
+@media(max-width:360px) and (orientation:portrait){
+#app #overlay #dialog .ldHQOptions button b{font-size:14px!important}
+#app #overlay #dialog .ldHQOptions button span{font-size:13px!important}
+#app #overlay #dialog .ldProfile .ldRank{display:none!important}
+}
+body.ui57-still #app .rain57{display:none!important}
+#app #overlay #dialog .q4art.crew57{background-image:url(assets/the/xuan-ve.webp)!important;background-size:300% auto!important;background-repeat:no-repeat!important;background-position:center 43%!important;background-color:#17150e!important}
+#app #overlay #dialog .q4art.art57-duy{background-position:left 53%!important}
+#app #overlay #dialog .q4art.art57-linh{background-position:right 43%!important}
+#app #overlay #dialog .q4card .q4art.crew57{aspect-ratio:1.16!important}
+#app #overlay #dialog .q4cardGrid .q4card{height:100%!important}
+#app #overlay #dialog .q4cardGrid:has(>.q4card:only-child){grid-template-columns:minmax(0,280px)!important}
+#app #overlay #dialog .q4cardGrid:has(>.q4card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,280px))!important}
+#app #overlay #dialog .ldRewardBanner{padding:12px 16px!important;border:1px solid var(--rule)!important;background:#302412!important;color:#ffdb9d!important;font:700 calc(18px * var(--size))/1.3 var(--face)!important}
+#app #overlay #dialog .results div{background:var(--ink57)!important;border-color:var(--rule)!important;color:var(--paper)!important}
+#app #overlay #dialog .results div strong{color:var(--saffron)!important;font-family:var(--display)!important}
+#app #overlay #dialog .ldActions button:focus-visible,#app #u4 button:focus-visible{outline:2px solid var(--saffron)!important;outline-offset:2px!important}
+@media(max-width:540px){
+#app #overlay #dialog .q4cardGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+#app #overlay #dialog .q4cardBody{padding:5px!important}
+#app #overlay #dialog .q4cardStats span{padding:4px 0!important}
+#app #overlay #dialog .q4cardStats,#app #overlay #dialog .q4cardTop{font-size:12px!important}
+#app #overlay #dialog .q4cardStats strong{font-size:14px!important}
+#app #overlay #dialog .q4cardBody p,#app #overlay #dialog .q4cardBody small{font-size:calc(14px * var(--size))!important}
+body.ui57-large #app #overlay #dialog .q4cardGrid{grid-template-columns:1fr!important}
+}
+@media(max-width:980px) and (min-width:791px){
+#app #overlay #dialog:has(#room57) .ldProfile{width:45%!important}
+#app #overlay #dialog .ldProfile :is(b,span){font-size:13px!important}
+#app #overlay #dialog .ldHQOptions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+body.ui57-contrast #app #overlay #dialog{background:#050707!important;border-color:white!important}
+body.ui57-contrast #app #overlay #dialog button:not(.primary):not(.chosen):not(.selected){border-color:#f6ddaf!important}
+/* Keep buttons on the first screen of compact landscape phones. */
+@media(min-width:720px) and (max-height:480px) and (orientation:landscape){
+#app #overlay #dialog:has(#room57):not(.hidden){padding:8px 12px!important}
+#app #overlay #dialog:has(#room57) .dialogtag{display:none!important}
+#app #overlay #dialog:has(#room57) h2#panelTitle57{font-size:19px!important;line-height:28px!important;margin:0 0 6px!important}
+#app #overlay #dialog:has(#room57) .ldProfile{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;position:absolute!important;right:14px!important;top:8px!important;margin:0!important;width:59%!important;padding:0!important;background:none!important;border:none!important}
+#app #overlay #dialog:has(#room57) .ldProfile :is(.ldRank,.ldStats span,.ldXP){display:none!important}
+#app #overlay #dialog:has(#room57) .ldProfile :is(.ldStats,.ldWallet){display:flex!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;margin:0!important}
+#app #overlay #dialog .stage57{height:clamp(140px,48vh,208px)!important}
+#app #overlay #dialog #room57 .mate57 b{font-size:14px!important;padding:4px!important}
+#app #overlay #dialog #room57 .mate57{padding-bottom:5px!important;height:92%!important}
+#app #overlay #dialog .comm57{padding:3px 10px!important;min-height:48px!important}
+#app #overlay #dialog .comm57 p{display:inline!important;margin-left:9px!important;font-size:calc(15px * var(--size))!important}
+#app #overlay #dialog .ldHQOptions{grid-template-columns:repeat(auto-fit,minmax(101px,1fr))!important;gap:5px!important;margin-top:6px!important}
+#app #overlay #dialog .ldHQOptions button{min-height:53px!important;padding:4px 2px!important;gap:3px!important}
+#app #overlay #dialog .ldHQOptions button svg{height:17px!important;width:17px!important}
+#app #overlay #dialog .ldHQOptions button b{font-size:calc(14px * var(--size))!important}
+#app #overlay #dialog .ldHQOptions button span{display:none!important}
+}
+
+
+body.ui57-still #app #overlay #dialog .stage57 .mate57 img,body.ui57-still #app #overlay #dialog.selection .chosen .heroArt img{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+}
+body.u4touch #app #u4stat{border:1px solid #af874f!important;border-radius:2px!important;background:#081211ef!important;box-shadow:inset 0 0 0 2px #1e2722!important}
+body.u4touch #app #u4stat .u4face{background:conic-gradient(#f4c783 var(--chg,0%),#493521 0)!important}
+body.u4touch #app #u4cluster .u4b{background:radial-gradient(ellipse at top,#415048,#1a2824 64%,#0c100f)!important;border-color:#be9355!important;color:var(--paper)!important;box-shadow:0 0 0 2px #100f0c,inset 0 0 0 3px #312f24,0 2px 4px #0009!important}
+body.u4touch #app #u4cluster .u4b.pressed{color:#fff1c7!important;border-color:#ffde8a!important;box-shadow:0 0 10px #ebae58!important}
+body.u4touch #app #u4cluster .u4b.ready{box-shadow:0 0 12px #8ff7b7!important;border-color:#aff3c4!important}
+body.u4touch #app #u4cluster .u4b small{color:#fff2cd!important;font-family:var(--face)!important}
+body.u4touch #app #u4stat .u4name{color:var(--paper)!important;font-weight:700!important}
+body.u4touch.ui57-compact #app #u4stat:not(.ready) .u4name{display:none!important}
+body.u4touch.ui57-compact #app #u4cluster .u4b:not(:active) small{display:none!important}
+body.ui57-contrast #app #u4stat,body.ui57-contrast #app #u4cluster .u4b{border-color:white!important}
+body.ui57-still #app #u4stat.ready .u4face{animation:none!important}
+
+#settings57 input#scoreVolume63{appearance:auto!important;padding:0!important;width:min(42%,178px)!important;min-height:30px!important;accent-color:#ecc080!important;border:0!important;background:transparent!important;cursor:pointer!important;touch-action:pan-y}
+#settings57 input#scoreVolume63:after{display:none!important}
+#settings57 #scoreValue63{font-size:.88em;font-variant-numeric:tabular-nums;color:var(--saffron)}
+@media(max-height:690px){#settings57 label{padding:7px 0!important}#settings57 h2{margin-bottom:6px!important}#settings57 small{line-height:1.25!important}}

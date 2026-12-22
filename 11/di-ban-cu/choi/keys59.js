@@ -1,0 +1,299 @@
+// Shared keyboard navigation. No game loop polling. All activations use the original buttons.
+(()=>{
+ 'use strict';
+ if(typeof MutationObserver==='undefined'||!document.body||!document.querySelectorAll)return;
+ const G=globalThis,doc=document,by=id=>doc.getElementById(id);
+ const help=doc.createElement('dialog');help.id='guide59';help.setAttribute('aria-label','Điều khiển');
+ const columns=[
+  ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
+  ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
+  ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
+  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · mở chuyện, chọn lời đáp'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+ ];
+ const phone=[
+  ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
+  ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
+  ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
+  ['Nhiệm vụ',['◆','Nhặt tinh thể'],['Quét','Lấy tiêu bản'],['Chạm điểm ghim','Đổi mục tiêu'],['Sau trận','Chạm Trò chuyện để nghe kể'],['Cổng mở','Đi vào để nhận thưởng']]
+ ];
+ let tab=0;
+ help.innerHTML='<div class="h60cover"><img alt="" src="assets/human-idle.png"><h2>Điều khiển</h2></div><nav aria-label="Nhóm điều khiển"></nav><section></section><button type="button" class="close60">Xong</button>';
+ doc.body.appendChild(help);help.querySelector('.close60').onclick=()=>help.close();
+ function page(n){
+  tab=n;
+  const touch=U4.touch,items=touch?phone:columns;
+  help.querySelector('img').src=['assets/human-idle.png','assets/human-run.png','assets/duy-attack.png','assets/motion/linh-idle.webp'][n];
+  help.querySelector('h2').textContent=items[n][0];
+  const nav=help.querySelector('nav');
+  if(!nav.children.length){
+   for(let j=0;j<4;j++){
+    const b=doc.createElement('button');b.type='button';b.onclick=()=>page(j);nav.appendChild(b);
+   }
+  }
+  Array.from(nav.children).forEach((b,j)=>{
+   b.textContent=(touch?['Phố','Đi','Đánh','Việc']:['Menu','Đi','Đánh','Việc'])[j];
+   b.setAttribute('aria-pressed',String(j===n));b.setAttribute('aria-label',items[j][0]);
+  });
+  const form=n===2&&duyForm994(mode==='play'||mode==='pause'?active:chosen);
+  help.querySelector('section').innerHTML=items[n].slice(1).map(([key,label])=>{
+   if(form&&key==='Q')label=form.name;
+   if(form&&key==='Quá tải')key=form.name;
+   return '<p><kbd>'+key+'</kbd><span>'+label+'</span></p>';
+  }).join('')+
+   (n===2?'<small>Tránh đánh trúng dân. Khi có người bị cắn, đánh xác sống để cứu họ.</small>':n===3?'<small>Săn sao băng trong 30 giây để nhận thêm xu. Hết giờ vẫn có thể về cổng.</small>':'');
+ }
+ function open(){
+  if(help.open){help.close();return}
+  const ingame=mode==='play'||mode==='pause';
+  if(mode==='play')pause();
+  page(ingame?2:0);clearKeys();help.showModal();
+ }
+ how=open;
+ const exact={
+  start:'1',life72Open:'2',prefs57:'3',
+  pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',pick5:'6',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
+  harder68:'k',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
+  hqMissions:'1',hqBag:'2',hqUpgrade:'3',train78btn:'6',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
+  'talk57-0':'d','talk57-1':'k','talk57-2':'l',a5tapes:'b',
+  skinExit444:'Escape',skinApply444:'e',ldAI:'?',pauseAI:'?',pauseGrid:'g',a5retry:'r'
+ };
+ const show=b=>!b.disabled&&b.getAttribute('aria-disabled')!=='true'&&b.getClientRects().length>0&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('[inert],[hidden],.hidden');
+ const uiSel='button,summary,a[href],select,input:not([type=hidden]),[role=button],[tabindex="0"]';
+ function current(){
+  if(mode==='entry69'||mode==='case77'||mode==='route786'||by('tour788'))return null;
+  const native=help.open?help:by('mission991')?.open?by('mission991'):doc.querySelector('dialog[open]');
+  if(native)return native;
+  if(mode==='perk')return by('a5perk');
+  if(mode==='tape')return doc.querySelector('.a5choices.on');
+  if(mode==='play')return U4.expanded?by('u4list'):null;
+  return mode==='menu'&&!by('titleScreen').classList.contains('hidden')?by('titleScreen'):by('dialog');
+ }
+ function read(root){
+  const controls=[...root.querySelectorAll(uiSel)].filter(show);
+  const map=new Map(),get=id=>controls.find(b=>b.id===id);
+  const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
+  for(const b of controls)put(b.classList.contains('full791')?'f':exact[b.id],b);
+  let back=map.get('Escape');
+  if(mode==='encounter5'&&root.querySelector('.benefit61')){
+   put('z',get('db0'));put('c',get('db1'));
+  }
+  const db=controls.filter(b=>/^db\d+$/.test(b.id));
+  if(!back){
+   if(mode==='pause'&&!root.open)back=get('db0');
+   else if(mode==='end')back=get('db0');
+   else if(root.open)back=controls.find(b=>/^(XONG|ĐÓNG|TRỞ LẠI)/i.test(b.textContent.trim()));
+   else back=db.slice().reverse().find(b=>/^(QUAY|TRỞ|VỀ|ĐỂ SAU|ĐI TIẾP|ĐÓNG|TIẾP TỤC|THÔI|HỦY|DỪNG ĐẤU|RỜI KHỎI|KHÔNG MUA)/i.test(b.textContent.trim()));
+   put('Escape',back);
+  }
+  const def=get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
+  const used=new Set(map.values());
+  let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
+  if(root.querySelector('#train78'))pool=pool.replace(/[36]/g,'');
+  for(const b of controls){
+   if(used.has(b)||b.id.startsWith('area72-'))continue;
+   const key=[...pool].find(k=>!map.has(k));
+   if(!key)break;
+   put(key,b);
+  }
+  return {controls,map,def,back};
+ }
+ function clean(){
+  for(const b of doc.querySelectorAll('.keyHint59'))b.remove();
+ }
+ const display=k=>k==='Escape'?'Esc':k==='Enter'?'↵':k.toUpperCase();
+ let last=null,job=0;
+ function mark(){
+  job=0;
+  const root=current();
+  if(!root||root===help||root.id==='tree992'||!doc.body.classList.contains('keyboard59')){
+   clean();last=null;return;
+  }
+  const {map}=read(root);
+  if(last!==root){clean();last=root}
+  const members=new Set(map.values());
+  for(const h of root.querySelectorAll('.keyHint59'))if(!members.has(h.parentElement))h.remove();
+  for(const [k,b] of map){
+   b.setAttribute('aria-keyshortcuts',k);
+   if(b.matches('.a5opt,.a5card,select,input,a'))continue;
+   const label=display(k);
+   let h=b.querySelector(':scope > .keyHint59');
+   if(!h){
+    h=doc.createElement('kbd');h.className='keyHint59';h.setAttribute('aria-hidden','true');
+    if(getComputedStyle(b).position==='static')b.classList.add('keyAnchor59');
+    b.append(h);
+   }
+   if(h.dataset.k!==label)h.dataset.k=label;
+  }
+ }
+ function schedule(){if(!job)job=requestAnimationFrame(mark)}
+ function intent(){doc.body.classList.add('keyboard59');schedule()}
+ function focus(b){
+  if(!b)return;
+  b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest'});
+ }
+ function use(b){
+  if(!b||!show(b))return;
+  if(b.tagName==='SELECT'){focus(b);return}
+  focus(b);b.click();schedule();
+ }
+ function walk(root,row,key,shift){
+  const {controls,def}=row;
+  if(!controls.length)return;
+  const active=doc.activeElement;
+  const step=key==='ArrowUp'||key==='ArrowLeft'||key==='Tab'&&shift?-1:1;
+  let list=controls,from=active;
+  if(root.id==='titleScreen'&&key!=='Tab'&&!active.matches('#full57')){
+   list=controls.filter(b=>b.closest('#nav57'));from=list.includes(active)?active:root.querySelector('.hot57');
+  }else if(root.classList.contains('selection')&&key!=='Tab'){
+   const hs=controls.filter(b=>b.classList.contains('heroCard'));
+   if(hs.length&&(!controls.includes(active)||hs.includes(active))){
+    const next=hs[(Math.max(0,hs.findIndex(b=>b.classList.contains('chosen')))+step+hs.length)%hs.length];use(next);return;
+   }
+  }
+  const index=list.indexOf(from);
+  focus(index<0?(list.includes(def)?def:list[0]):list[(index+step+list.length)%list.length]);
+ }
+ function enter(row){
+  const b=doc.activeElement;
+  if(row.controls.includes(b)){
+   if(b.matches('.heroCard.chosen'))return use(by('enterHero'));
+   return use(b);
+  }
+  use(row.def);
+ }
+ function route(){
+  const n=u4NavTarget();
+  if(n?.t&&u4Go(n.t)){u4Expand(false);toast('TỰ ĐI TỚI · '+n.label.toUpperCase())}
+  else toast('CHƯA CÓ ĐƯỜNG TỚI MỤC TIÊU');
+ }
+ const swallow=e=>{e.preventDefault();e.stopImmediatePropagation()};
+ function inGame(k,e){
+  if(G.Q76Beat?.training&&['j','r','i','u','q','l',' ','e','t','h','n','1','2','3','4','5','6','7','8'].includes(k)){swallow(e);return true}
+  const p=G.Q59Tap?.active;
+  if(U4.expanded&&(k==='Escape'||k==='t')){swallow(e);if(!e.repeat)u4Expand(false);return true}
+  if(U4.expanded&&(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab','Enter'].includes(k)||/^[3-9]$/.test(k)))return false;
+  if(k==='Escape'||k==='x'||k==='h'||k==='n'||k==='Enter'||k==='e'||k==='t'||p&&/^[3-8]$/.test(k)){
+   swallow(e);if(e.repeat)return true;
+   if(k==='Escape')pause();
+   else if(k==='x')p?G.Q59Tap.exit():u4AskRetreat();
+   else if(k==='t'&&!p)u4Expand(true);
+   else if(k==='h'&&!p)u4UseKit();
+   else if(k==='n'&&!p)route();
+   else if(k==='e'||k==='Enter')p?scan():u4Act();
+   else if(p&&/^[3-8]$/.test(k))G.Q59Tap.swap(Number(k)-3);
+   schedule();return true;
+  }
+  if(k==='k'&&!e.repeat)u4Cancel();
+  return true;
+ }
+
+ window.addEventListener('keydown',e=>{
+  if(by('tree992')?.open&&G.QTree992?.key(e))return;
+  if(G.Q97Boss?.key(e))return;
+  // 7.7: text fields (account gate, transfer code) keep every key for typing.
+  if(e.target?.matches?.('input[type=email],input[type=text],input:not([type]),textarea'))return;
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey){
+   // Browser accelerators must never leak into the game's letter shortcuts.
+   e.stopImmediatePropagation();return;
+  }
+  // The job grids own both axes. Route arrows before the title screen
+  // and the generic dialog handler turn up/down into previous/next.
+  if(e.key.startsWith('Arrow')){
+   const grid=e.target?.closest?.('#life72[open] .earth79,#life72[open] .road79');
+   if(grid?.onkeydown){intent();swallow(e);grid.onkeydown(e);return}
+  }
+  if(mode==='case77'||mode==='route786'||by('tour788'))return;
+  if(G.Q80Training?.active&&G.Q80Training.key(e))return;
+  if(G.Q69Entry?.key(e))return;
+  const skip=mode==='board'&&by('skip71');
+  if(skip?.isConnected&&!e.repeat){
+   skip.click();
+   if(['Enter',' ','Escape'].includes(e.key)){swallow(e);return}
+  }
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(e.target?.id==='scoreVolume63'&&/^Arrow|^Home$|^End$|^Page/.test(k)){e.stopImmediatePropagation();return}
+  if(G.Q444StreetHub?.active)return;
+
+  if(help.open){
+   if(k==='Escape'||k==='?'||k==='/'){swallow(e);if(!e.repeat)help.close()}
+   else if(['ArrowRight','ArrowLeft'].includes(k)){swallow(e);page((tab+(k==='ArrowRight'?1:3))%4)}
+   else e.stopImmediatePropagation();
+   return;
+  }
+  if(k==='?'||k==='/'||k==='F1'){swallow(e);if(!e.repeat)open();return}
+  if(mode==='play'){
+   // After clearKeys(), an old physical key can still auto-repeat. Wait
+   // for a fresh down event before re-arming held movement or attacks.
+   if(e.repeat&&!U4.expanded&&k!=='Tab'&&!keys[k]){swallow(e);return}
+   if(k==='t'||k==='Tab'||U4.expanded)intent();
+   if(inGame(k,e))return;
+   U4.expandAt=Date.now();
+  }
+  const root=current();
+  if(!root)return;
+  if(mode==='tape'&&k==='Escape')return;
+  if(mode==='dying')return;
+  if(k==='Shift'||k==='CapsLock')return;
+  intent();
+  const row=read(root);
+  if(k==='Escape'){
+   swallow(e);if(e.repeat)return;
+   if(root.open){root.close();schedule();return}
+   const exp=root.querySelector('details[open]');
+   if(exp&&exp.contains(doc.activeElement)){exp.open=false;focus(exp.querySelector('summary'));schedule();return}
+   if(row.back)use(row.back);
+   else if(mode==='perk'&&G.Q4K?.pending){
+    // Returning to the street defers a gate selection. The next gate interaction reoffers it.
+    const a=G.Q4K;
+    if(a.after){
+     a.pending=false;a.offer=null;a.after=null;root.classList.add('hidden');clearKeys();
+     const dx=player.x-EXIT.x,dy=player.y-EXIT.y,d=Math.hypot(dx,dy);
+     const safe=freeNear(EXIT.x+(d?dx/d:-1)*74,EXIT.y+(d?dy/d:0)*74);
+     Object.assign(player,safe);mode='play';toast('QUAY LẠI CỔNG ĐỂ CHỌN KÝ ỨC');
+    }else{a.pending=false;a.offer=null;a.contract=null;root.classList.add('hidden');ldAccepted=false;clearKeys();ldPrepare()}
+   }else if(mode==='duelEnd5'&&row.controls.length)use(row.controls[row.controls.length-1]);
+   else if(mode==='menu')focus(by('start'));
+   return;
+  }
+  const arrows=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'];
+  if(k==='Enter'||k===' '){
+   swallow(e);
+   if(!e.repeat)enter(row);
+  }else if(arrows.includes(k)){
+   swallow(e);
+   const b=doc.activeElement;
+   if(b.tagName==='SELECT'&&(k==='ArrowLeft'||k==='ArrowRight')){
+    b.selectedIndex=(b.selectedIndex+(k==='ArrowRight'?1:-1)+b.options.length)%b.options.length;
+    b.dispatchEvent(new Event('change',{bubbles:true}));return;
+   }
+   walk(root,row,k,e.shiftKey);
+  }else if(row.map.has(k)){
+   swallow(e);if(e.repeat)return;
+   const action=row.map.get(k);
+   // Room shortcuts point to a purchase. Only Enter or an explicit tap pays.
+   if(action.closest('#train78'))focus(action);else use(action);
+  }else if(k.length===1)e.stopImmediatePropagation();
+ },true);
+ // Key hints follow only panels being replaced, never per-frame HUD text.
+ const mo=new MutationObserver(rows=>{
+  if(!doc.body.classList.contains('keyboard59'))return;
+  if(rows.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains('keyHint59'))))schedule();
+ });
+ for(const el of [by('dialog'),by('titleScreen'),by('settings57'),by('skin444'),by('u4list'),by('a5perk')]){
+  if(el)mo.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
+ }
+ doc.addEventListener('pointerdown',()=>{doc.body.classList.remove('keyboard59');clean()},true);
+ doc.addEventListener('focusin',()=>{if(doc.body.classList.contains('keyboard59'))schedule()});
+ const tracker=doc.querySelector('.u4pill');
+ tracker?.setAttribute('aria-keyshortcuts','t n');
+ help.addEventListener('close',schedule);
+ for(const el of doc.querySelectorAll('dialog'))el.addEventListener('close',schedule);
+ const offer=G.Q4K;
+ if(offer&&typeof Q4!=='undefined')Q4.onEnter.push(()=>{if(offer.el)schedule()});
+ const keyNames={u4attack:'j',u4dash:'k',u4jump:'Space',u4over:'q',u4bag:'h',u4act:'e Enter',u4menu:'Escape',
+  u4sup0:'1',u4sup1:'2',u4run:'x',tap59hero0:'3',tap59hero1:'4',tap59hero2:'5',tap59hero3:'6',tap59hero4:'7',tap59hero5:'8',tap59exit:'x',
+  pause:'Escape',mute:'m',archive:'b',scan:'e Enter',transform:'q',q4skill0:'r',q4skill1:'v',q4dossierBtn:'b'};
+ for(const [id,k] of Object.entries(keyNames))by(id)?.setAttribute('aria-keyshortcuts',k);
+ if(!U4.touch)intent();
+ G.Q59Keys={open};
+})();

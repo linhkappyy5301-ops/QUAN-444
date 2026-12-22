@@ -1,0 +1,110 @@
+/* Cùng đường dây với bảng kèo. Chỉ tác động lên mối do chú Sáu đưa. */
+@layer q12-pages {
+ #life72 .viec79 .talk79>.host79.sauHost112 img {
+   border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+   mix-blend-mode:screen;filter:contrast(1.24) brightness(1.08);
+   mask-image:linear-gradient(#000 0% 68%,#000c 81%,transparent 100%);
+ }
+ @media (prefers-reduced-motion:no-preference) {
+   body:not(.ui57-still) #life72 .viec79 .talk79>.sauHost112:not([data-quiet]) img {
+     animation:signal108 6s linear infinite;
+   }
+ }
+ #life72 .viec79 .talk79>.sauHost112 b {
+   font-family:ButDe444,BangDo444,sans-serif!important;font-weight:400!important;
+   color:white!important;text-shadow:none!important;-webkit-text-stroke:0!important;
+ }
+ #life72 .viec79 .talk79>.sauHost112 small {color:var(--q12-paper)}
+ #life72 .viec79 .talk79>.sauTask112 {font-family:BangDo444,sans-serif!important}
+}
+
+/* Lấy đúng địa điểm in trên phiếu. Ánh sáng ở đích và vùng bắt nét
+   phục vụ thao tác. Không dịch ô, khung ngắm hay vị trí nút. */
+@layer q12-pages {
+ @media (forced-colors:none) {
+  #life72 .viec79[data-screen=photo] {--cut112:86% 39% / 380% auto;--shade112:#180f0870}
+  #life72 .viec79[data-screen=mine]  {--cut112:40% 29% / 410% auto;--shade112:#170e08a1}
+  #life72 .viec79[data-screen=rice]  {--cut112:30% 60% / 400% auto;--shade112:#110d09c8}
+  #life72 .viec79[data-screen=leaf]  {--cut112:66% 57% / 490% auto;--shade112:#180c077e}
+  #life72 .viec79:not(.keo794)>.field79 {
+    background:linear-gradient(175deg,#16100937,var(--shade112) 34%,var(--shade112) 67%,#0e0806bf),
+      var(--q12-island) var(--cut112) no-repeat #20140b!important;
+  }
+  #life72 .viec79:not(.keo794) .ve79 strong {
+    color:var(--q12-paper)!important;background:var(--q12-iron)!important;border:0!important;
+    border-radius:0!important;box-shadow:none!important;border-left:2px solid var(--q12-clay)!important;
+  }
+  #life72 .viec79 .ve79 .rank86 {
+    order:1;transform:rotate(-7deg);background:var(--q12-card)!important;
+    color:var(--q12-red)!important;-webkit-text-fill-color:currentColor!important;
+    font-family:ButDe444,BangDo444,sans-serif!important;font-weight:400!important;
+    border:1px solid #cea870!important;box-shadow:inset 0 0 0 1px var(--q12-red)!important;
+    text-shadow:none!important;border-radius:1px!important;
+  }
+  #life72 .viec79 .flyer79 :is(b,small){color:var(--q12-red)!important;-webkit-text-fill-color:currentColor!important}
+ }
+}
+/* Chỉ đỏ khi đã tới điểm giao. */
+@layer q12-board {
+ @media (forced-colors:none) {
+  #life72 .viec79 .controls79 button.l72primary:disabled {
+    background:var(--q12-iron)!important;border:1px dashed #866745!important;
+    clip-path:var(--q12-edge)!important;opacity:1!important;color:#b9a58a!important;
+  }
+ }
+}
+@media (forced-colors:none) {
+  #life72 .viec79 .lens79 i {box-shadow:0 0 0 100vmax #10090560}
+  #life72 .viec79 .lens79 .shots86 {
+    background:var(--q12-dark);color:var(--q12-paper);border-color:var(--q12-radio);
+    clip-path:var(--q12-brush);
+  }
+  #life72 .viec79 .roll79 {background:var(--q12-iron);border-top:1px solid var(--q12-rule)}
+  #life72 .viec79 .roll79 div {background:var(--q12-dark)}
+  #life72 .viec79 .roll79 img {
+    background:linear-gradient(#170f09aa,#160d0866),var(--q12-island) var(--cut112) no-repeat;
+    border-color:var(--q12-paper)
+  }
+  #life72 .viec79 .earth79 button:not(.miss85,.gem79) {
+    border:1px solid #91623e;background:var(--q12-fibre),
+      radial-gradient(circle at 12% 13%,#b18555 1px,#20150d 2px,transparent 3px),
+      radial-gradient(circle at 88% 87%,#b18555 1px,#20150d 2px,transparent 3px),
+      repeating-linear-gradient(112deg,transparent 0 7px,#160c0819 7px 9px),
+      linear-gradient(152deg,#755336,#503521 67%,#281e12);
+    box-shadow:inset 0 -5px #27170d9c,inset 0 2px #d4a06d66;border-radius:0;
+  }
+  #life72 .viec79 .earth79 button:enabled:is(:focus-visible,:hover) {border-color:#ffe1a4}
+  #life72 .viec79 .road79 button {border-radius:0;border-color:#ffecc638}
+  #life72 .viec79 .road79 button:enabled:not(.to79){
+    color:#fff7da;background:#853618af;border-color:#ef9158
+  }
+  #life72 .viec79 .road79 button:enabled:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #ffe2a3}
+  #life72 .viec79 .road79 button.to79{background:#6c421be0;border-color:#ffdb78}
+  #life72 .viec79 .road79 button:disabled:not(.to79,.at79) img{opacity:.92}
+  #life72 .viec79 .walk79 button b{
+    background:var(--q12-iron);color:white;border:1px solid var(--q12-rule);border-radius:0;
+    font-family:ButDe444,BangDo444,sans-serif;font-weight:400;text-shadow:none;
+  }
+  #life72 .viec79 .walk79 button:enabled:is(:hover,:focus-visible,.over79){
+    background:#7f2c1c66;border-color:#efba7f
+  }
+  #life72 .viec79 .walk79 button:enabled:is(:hover,:focus-visible,.over79) b{background:var(--q12-paint)}
+  #life72 .viec79 .flyer79{
+    background:var(--q12-card);border:0;box-shadow:none;clip-path:var(--q12-edge);
+    padding-inline-end:22%;
+  }
+  #life72 .viec79 .flyer79::after{
+    content:"444";position:absolute;top:50%;right:4%;padding:.1em .4em;pointer-events:none;
+    font:400 1.16em/1.18 ButDe444,BangDo444,sans-serif;transform:translateY(-50%) rotate(-8deg);
+    color:var(--q12-red);border:2px solid currentColor;opacity:.76
+  }
+  @media(max-height:360px) and (orientation:landscape) {
+   #life72 .viec79 .talk79>.sauTask112{padding-left:2.7em;position:relative}
+   #life72 .viec79 .talk79>.sauTask112::before {
+     content:"";position:absolute;top:0;left:0;width:2.45em;height:2.45em;
+     background:url(v10-private/sau-loi-goi.png) center/cover no-repeat;
+     mix-blend-mode:screen;filter:contrast(1.24);
+     mask-image:linear-gradient(#000 0% 72%,transparent);
+   }
+  }
+ }

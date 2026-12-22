@@ -1,0 +1,24 @@
+{
+  "name": "QUẬN 444: MÁU VÀ SẮT",
+  "short_name": "QUẬN 444: MÁU VÀ SẮT",
+  "id": "../",
+  "start_url": "../",
+  "scope": "../",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0b0e0f",
+  "theme_color": "#0b0e0f",
+  "icons": [
+    {
+      "src": "assets/duy-face.png",
+      "sizes": "320x320",
+      "type": "image/png"
+    }
+  ],
+  "description": "Cùng Lê Duy, Dũng và Linh nhận kèo, săn quái và tìm đường ra khỏi đảo.",
+  "lang": "vi"
+}

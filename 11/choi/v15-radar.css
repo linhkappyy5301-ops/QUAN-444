@@ -1,0 +1,74 @@
+/* Buồng áp suất. Keep the two glass instruments outside the fight. */
+#radar15[open]{
+ --brass:#b17b46;--signal:#ffbd61;--pad:clamp(7px,1.5vmin,19px);
+ display:grid!important;position:fixed!important;inset:0!important;margin:0!important;
+ width:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ grid-template-columns:minmax(0,1fr) minmax(185px,24%);grid-template-rows:auto minmax(0,1fr) auto;
+ gap:var(--pad);padding:max(var(--pad),env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) max(var(--pad),env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left));
+ border:0;background:var(--q12-iron);color:#f6e2be;box-sizing:border-box;overflow:hidden;
+ user-select:none;touch-action:none;font:normal clamp(18px,3vmin,27px)/1.16 BangDo444,sans-serif
+}
+#radar15[data-sonar="1"]{--signal:#65dec4}
+#radar15::backdrop{background:#0d0a07}
+#radar15 *{box-sizing:border-box}
+#radar15 [hidden]{display:none!important}
+#radar15 header,#radar15 footer{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--pad);
+ padding:var(--pad);border:1px solid var(--brass);background:var(--q12-dark)
+}
+#radar15 header b,#radar15 button,#radar15 aside b{
+ font:normal 1em/1.12 ButDe444,BangDo444,sans-serif!important;color:#fff2da!important;
+ -webkit-text-fill-color:currentColor!important;text-transform:uppercase;text-shadow:none!important;letter-spacing:.025em
+}
+#radar15 header b{font-size:clamp(22px,4.7vmin,46px)!important}
+#radar15 header span{margin-left:auto;text-align:right;color:var(--signal)}
+#radar15 button{
+ min-height:44px;min-width:64px;touch-action:none;border:1px solid var(--brass);
+ border-radius:0;box-shadow:none;cursor:pointer;background:var(--q12-iron);padding:.38em .8em;
+}
+#radar15 button:focus-visible{outline:2px solid #ffe1a8;outline-offset:2px}
+#radar15 button:active{background:#662d15}
+#radar15 canvas{display:block;width:100%;height:100%}
+#radar15 .tank,#radar15 .gauge{
+ position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--brass);
+ background:#0d0b09;box-shadow:0 0 0 2px #080605
+}
+#radar15 .tank{cursor:pointer}
+#radar15 .tank i{position:absolute;bottom:0;height:5px;background:var(--signal);left:0;transform-origin:left;width:100%}
+#radar15 .tank em{
+ position:absolute;left:48%;bottom:5%;transform:translateX(-50%);font:normal 1.06em/1.1 BangDo444,sans-serif;
+ color:#ffdf9b;background:#100d09e6;white-space:nowrap;padding:.23em .56em;border-bottom:1px solid var(--signal)
+}
+#radar15 aside{display:grid;grid-template-rows:1.4fr 1fr;min-width:0;min-height:0;gap:var(--pad)}
+#radar15 .gauge{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#radar15 aside b{display:block;padding:.26em .48em;background:var(--q12-iron);border-bottom:1px solid #92683f}
+#radar15 .panel{position:relative;min-height:0;overflow:hidden}
+#radar15 .port{
+ position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;min-height:44px;
+ height:clamp(44px,6.3vmin,67px);aspect-ratio:1;padding:0;background:#10201d;
+ border:2px solid #5bbca0;color:#8af2d4!important
+}
+#radar15 .port[data-hot]{background:#efb05d;color:#19100a!important;border:3px double #ffdfa3;box-shadow:0 0 0 4px #b7532c78}
+#radar15 footer button{background:var(--q12-paint);flex:none}
+#radar15 footer span{color:#ebcd99}
+@media(max-aspect-ratio:1/1){
+ #radar15[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(135px,28%) auto}
+ #radar15 aside{grid-template-columns:1.15fr 1fr;grid-template-rows:minmax(0,1fr)}
+ #radar15 header{flex-wrap:wrap;gap:4px 9px}
+ #radar15 header b{font-size:clamp(19px,5.2vw,27px)!important}
+ #radar15 header span{font-size:16px}
+ #radar15 header button{padding:4px 6px;min-width:52px;font-size:17px!important}
+ #radar15 footer{font-size:17px}
+ #radar15 footer button{max-width:34%}
+ #radar15 .tank em{font-size:16px;bottom:6%;left:50%}
+ #radar15 aside b{font-size:16px!important}
+}
+@media(max-height:470px) and (min-aspect-ratio:1/1){
+ #radar15[open]{grid-template-columns:minmax(0,1fr) max(145px,23%);--pad:5px}
+ #radar15 :is(header,footer){padding:3px 7px}
+ #radar15 aside{grid-template-rows:1.55fr 1fr}
+ #radar15 aside b{font-size:14px!important;padding:2px 4px}
+ #radar15 .tank em{font-size:16px}
+ #radar15 button:not(.port){font-size:16px!important;min-height:40px}
+ #radar15 footer{font-size:16px}
+}

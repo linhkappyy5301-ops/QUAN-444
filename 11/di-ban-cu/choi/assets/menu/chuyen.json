@@ -1,0 +1,4 @@
+{
+  "_ghi_chu": "Slide CHUYỆN KỲ DỊ ở menu (Alpha 5.5). Ảnh ChatGPT vẽ: bỏ vào dist/assets/menu/chuyen/ rồi điền 'anh' theo id (đường dẫn tính từ assets/menu/). 1600x900 WebP, không chữ, không vẽ bộ ba nhân vật chính. Có thể sửa 'tieude'/'chuyen'; đặt \"duyet\": true khi Duy duyệt nội dung để bỏ chữ BẢN NHÁP. Id có sẵn: 4g44, mom-cong, hem-khoi, cho-dem, ben-7, bai-xe, radio, ao-mua. Chuyện mới: thêm id mới kèm tieude + chuyen + anh.",
+  "chuyen": []
+}

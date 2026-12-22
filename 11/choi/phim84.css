@@ -1,0 +1,52 @@
+/* Two sheets of engraved metal enclose the image. Only the legends have solid backs. */
+:is(body,#missions82,#life72,#q444Film) .bio84{
+ position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;
+ width:100%;height:100%;margin:0;padding:0;border:0;box-sizing:border-box;container-type:inline-size;
+ background:radial-gradient(ellipse at center,#09121036,#0b1015e0),url(assets/city.webp) center 52%/cover #131e1c;
+ clip-path:polygon(5% 0,95% 0,100% 14%,100% 87%,95% 100%,5% 100%,0 87%,0 12%)
+}
+:is(body,#missions82,#life72,#q444Film) .bio84 canvas{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-width:0!important;max-width:none!important;margin:0!important;border:0!important;padding:0!important;
+ background:transparent!important;transform:none!important;image-rendering:auto!important;object-fit:cover;
+ filter:none!important;opacity:0!important;pointer-events:none!important;z-index:0!important
+}
+:is(body,#missions82,#life72,#q444Film) .bio84.rolling84 canvas{opacity:1!important}
+:is(body,#missions82,#life72,#q444Film) .bio84::before,
+:is(body,#missions82,#life72,#q444Film) .bio84::after{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+ box-shadow:inset 0 0 3cqw 1.6cqw #030303cf;
+ background:linear-gradient(#06070880,transparent 23%,transparent 70%,#0406087a),repeating-linear-gradient(transparent 0 3px,#0603080f 3px 4px)
+}
+:is(body,#missions82,#life72,#q444Film) .bio84::after{
+ z-index:2;background:url(assets/phim84/vo84.svg) center/100% 100% no-repeat;box-shadow:none
+}
+:is(body,#missions82,#life72,#q444Film) .bio84 :is(.line84,.slug84){
+ display:flex;position:absolute;z-index:3;box-sizing:border-box;align-items:center;gap:1.5cqw;
+ inset:auto 4% 3% auto;max-width:92%;margin:0;padding:1cqw 4cqw .82cqw 5.5cqw;
+ font:750 clamp(11px,var(--words84),32px)/1.24 Hem444,QUI,sans-serif;
+ text-transform:uppercase;letter-spacing:.045em;white-space:nowrap;
+ color:#fff9e8;background:linear-gradient(115deg,#712a1c 0 4%,#b35137 4% 5.5%,#221719 6%,#0b1011 36%,#0e1514 100%);
+ text-shadow:1px 1px #762819,0 2px 3px #000;
+ border:0;border-top:1px solid #b36248;border-bottom:1px solid #583b2a;
+ clip-path:polygon(3.6cqw 0,100% 0,calc(100% - 3.6cqw) 100%,0 100%)
+}
+:is(body,#missions82,#life72,#q444Film) .bio84 .line84::after{
+ content:'';width:2.1cqw;height:.68em;transform:skewX(-18deg);background:repeating-linear-gradient(90deg,#bcff44 0 .7cqw,transparent .7cqw 1.25cqw)
+}
+:is(body,#missions82,#life72,#q444Film) .bio84 .slug84{
+ inset:3% auto auto 4%;font:750 clamp(10px,var(--slug84),21px)/1.19 QUI,sans-serif;letter-spacing:.08em;
+ background:linear-gradient(115deg,#171314,#0d1010 91%,#822f1c 91%);color:#f28262;
+ border-top-color:#714031;border-bottom-color:#8d442d;text-shadow:0 1px 2px #000;
+ padding:.72cqw 5.5cqw .72cqw 3.6cqw
+}
+:is(body,#missions82,#life72,#q444Film) .bio84 .slug84::before{
+ content:'';width:1.7cqw;height:1.7cqw;transform:rotate(45deg);background:#c4ff45;box-shadow:0 0 1.4cqw #a6f965a1
+}
+:is(body,#missions82,#life72,#q444Film) .bio84 .line84.long84{
+ font-family:QUI,sans-serif;color:#caff68;letter-spacing:.026em;text-shadow:0 2px 3px #000
+}
+@container (max-width:247px){
+ :is(body,#missions82,#life72,#q444Film) .bio84 .line84{font-family:QUI,sans-serif;letter-spacing:.025em;font-size:clamp(9px,var(--words84),14px)}
+ :is(body,#missions82,#life72,#q444Film) .bio84 .slug84{font-size:clamp(8px,var(--slug84),11px);letter-spacing:.05em}
+}

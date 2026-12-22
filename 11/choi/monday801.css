@@ -1,0 +1,85 @@
+/* Lời nhắc đi cùng điểm đến, vẫn cho phép chọn bất kỳ hoạt động nào. */
+#life72 .l72isle .step801 .disc72,
+#life72 .step801 strong,#life72 .keo794 button.step801,
+#life72 button[data-life=record].step801 {
+ outline:2px solid #acffe3!important;outline-offset:2px;box-shadow:0 0 18px #37ffc773!important
+}
+#life72 .l72isle button.step801 strong{color:#062c27;background:#98ffdb;border-color:#0b2e27}
+#life72 .l72isle button.prompt801{border-color:#86e2cc;background:linear-gradient(110deg,#0a3831f7,#0a191dfc)}
+#life72 .l72isle button.prompt801 small{color:#96ffe0}
+#life72 .track80.goals794 footer{justify-content:space-between;gap:6px}
+#life72 .track80.goals794 footer button{flex:none;min-height:38px}
+#life72 .track80.goals794 footer span{flex:1;text-wrap:balance}
+#life72 .day801{
+ width:100%;height:100%;display:grid;gap:clamp(6px,1.4vmin,14px);
+ grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,.95fr) auto auto minmax(0,1fr) auto;
+ padding:clamp(12px,2.6vmin,24px);text-align:left;
+ font:600 clamp(16px,2.25vmin,19px)/1.21 var(--face);
+ background:linear-gradient(115deg,#081a1af0,#121b1def 65%,#221c17ee),url(assets/dao444.webp) center/cover
+}
+#life72 .day801 header small,#life72 .day801 article small{
+ color:#8de9cb;letter-spacing:.08em;font-weight:700;text-transform:uppercase
+}
+#life72 .day801 h2{
+ font:500 clamp(27px,5.2vmin,43px)/1.16 Hem444Panel,var(--face);color:#ffdfa6;margin:.09em 0
+}
+#life72 .day801 p{font:inherit;color:#fff2db;text-wrap:pretty}
+#life72 .day801 .shifts801,#life72 .day801 .sets801{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1.2vmin,14px)
+}
+#life72 .day801 article,#life72 .day801 section{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:center;min-height:0;padding:clamp(9px,1.6vmin,18px);gap:.22em;
+ border:1px solid #997448;border-radius:6px;background:#102525
+}
+#life72 .day801 article{
+ background:linear-gradient(90deg,#081618fc 5%,#13272bd9 60%,#0f151991),var(--bg801) center/cover
+}
+#life72 .day801 article b{font-size:1.22em;color:#ffda92}
+#life72 .day801 article p{text-shadow:0 1px 2px #020907}
+#life72 .day801 .plan801{padding-left:.72em;border-left:3px solid #82dbc2;color:#acf4dc}
+#life72 .day801 h3{font:700 1.07em/1.17 var(--face);margin:0;color:#f7cd8c}
+#life72 .day801 .sets801{grid-template-columns:repeat(3,minmax(0,1fr))}
+#life72 .day801 section{
+ justify-content:flex-end;border-color:#658879;
+ background:linear-gradient(180deg,transparent 0%,#051415aa 47%,#061416f7 85%),linear-gradient(100deg,#172c2bf5 8%,#1325284d 72%),var(--hero801) 88% 15% / auto 106% no-repeat,#224047
+}
+#life72 .day801 section strong{font:700 1.45em/1.12 var(--face);color:#9ef8d9;margin-bottom:auto}
+#life72 .day801 section em{font:600 .71em/1 var(--face);color:#d2ece4}
+#life72 .day801 section b{font-size:1.12em;color:#fff3da}
+#life72 .day801 section small{color:#e1e4d9;font-size:.92em;line-height:1.18}
+#life72 .day801 section :is(b,small,strong){text-shadow:0 1px 3px #041010,0 0 5px #081515}
+#life72 .day801 footer{display:grid;grid-template-columns:1fr 1.32fr;gap:10px}
+#life72 .day801 footer button{margin:0;text-align:center;padding:6px 9px}
+#life72 .day801 footer button.l72primary{background:#9af1cf;color:#0b2925;border-color:#a0ffdf}
+@media(orientation:portrait){
+ #life72 .day801{grid-template-rows:auto minmax(0,1.45fr) auto auto minmax(0,1fr) auto}
+ #life72 .day801 .shifts801{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+ #life72 .day801 article{gap:2px}
+ #life72 .day801 section{padding:8px;background-size:auto,auto,auto 72%}
+}
+@media(max-height:430px) and (orientation:landscape){
+ #life72 .day801{
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:'head head' 'tasks cards' 'tasks tip' 'tasks foot';
+  gap:6px;padding:7px;font-size:14px
+ }
+ #life72 .day801 header{grid-area:head;display:flex;align-items:center;gap:12px}
+ #life72 .day801 h2{font-size:23px;flex:none}
+ #life72 .day801 header small{display:none}
+ #life72 .day801 .shifts801{grid-area:tasks;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+ #life72 .day801 .plan801{grid-area:tip;font-size:13.5px}
+ #life72 .day801 h3{grid-area:cards;align-self:start;font-size:15px}
+ #life72 .day801 .sets801{grid-area:cards;margin-top:24px}
+ #life72 .day801 section{padding:5px;gap:2px}
+ #life72 .day801 article{padding:8px}
+ #life72 .day801 footer{grid-area:foot;gap:6px}
+ #life72 .day801 footer button{min-height:38px;padding:4px;font-size:14px}
+}
+@media(max-width:365px),(max-height:640px) and (orientation:portrait){
+ #life72 .day801{padding:8px;font-size:14px;gap:6px}
+ #life72 .day801 section{padding:6px}
+ #life72 .day801 article{padding:6px}
+ #life72 .day801 footer button{font-size:15px}
+ #life72 .track80.goals794 footer button{padding:4px 6px}
+}

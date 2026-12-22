@@ -1,0 +1,124 @@
+/* XƯỞNG IN RỈ SÉT · 9.6
+   Condensed display ink. Reading copy stays mixed case. Touch targets retain
+   their original dimensions, independent of the lettering inside. */
+body{
+ --tape96:repeating-linear-gradient(116deg,transparent 0 3px,#ffd78e 3px 5px,transparent 5px 7px);
+ --slash96:linear-gradient(113deg,transparent 8%,#ff885d 9% 19%,transparent 20% 28%,#e54c2a 29% 49%,transparent 50% 57%,#ffb468 58% 65%,transparent 66%);
+}
+html body #app #overlay #titleScreen.ticket74 #nav57 :is(#start,#life72Open,#prefs57){
+ font-size:clamp(16px,5.85cqw,28px)!important;letter-spacing:.055em!important
+}
+html body #app #overlay #titleScreen .t57brand,
+html body #app #overlay #titleScreen .ldTitleFooter div,
+html body #app #overlay #dialog .dialogtag,
+html body #tk77gate header,
+html body #tk77day header,
+html body #tk77toast b,
+html body #app #overlay #dialog .ldProfile .ldRank,
+html body #life72 .date72 small,
+html body #skin444.regions75 :is(.skinChoices444 button>span,.stations75 button>span,.skinMoves444 button,#grade85),
+html body #app #viewport :is(#heroName,.nameRow,#bossbar,.u4gem),
+html body #q444SongName b{
+ font-family:var(--ben95)!important;font-weight:800!important;font-style:normal!important;letter-spacing:.035em
+}
+#tk77gate header{font-size:clamp(12px,1.7dvh,15px);letter-spacing:.09em}
+html body #tk77gate h2,html body #tk77day h2{color:#ffe8ba;letter-spacing:.035em}
+#tk77gate .tk77row button,#tk77day .tk77go{font-size:1em;letter-spacing:.045em}
+html body #tk77day .tk77week b{font-size:clamp(12px,3.55vw,16px);white-space:nowrap;letter-spacing:.01em}
+#tk77day .tk77week{gap:clamp(2px,1vw,5px)}
+#tk77day .tk77week li{padding-inline:0}
+#tk77toast b{font-size:14px;white-space:nowrap}
+#life72 .home86 .skyline72 h2#lifeTitle72{font-size:calc(clamp(18px,3.9dvh,29px)*var(--size,1))}
+#life72 .home86 .log87 .case86 b{font-size:calc(clamp(18px,3.1dvh,27px)*var(--size,1));letter-spacing:.03em}
+#life72 .home86 .map87 .pier72 strong{letter-spacing:.047em}
+#life72 .home86 .map87 .mission72 strong{color:#ffefc3;letter-spacing:.065em;padding-inline:1em}
+#life72 .home86 .dock92 b{letter-spacing:.05em}
+html body #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{
+ font-size:calc(clamp(16px,1.72vw,23px)*var(--size,1));letter-spacing:.014em!important;
+ align-self:stretch;min-width:0;overflow-wrap:normal;line-height:1.21!important
+}
+html body #app #overlay #dialog.ldBoard .mission60 .type87{
+ font-family:var(--ben95)!important;font-weight:800!important;letter-spacing:.06em;font-size:clamp(13px,1.16vw,17px)
+}
+html body #app #overlay #dialog.ldModal:not(.ldBoard)>h2#panelTitle57{
+ font-family:var(--ben95)!important;font-weight:800!important;letter-spacing:.028em!important
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60,>.pack60)>h2#panelTitle57{
+ font-size:calc(clamp(20px,3.6dvh,31px)*var(--size,1))!important
+}
+#doi75 .desk75 h2#doi75Title{font-size:calc(clamp(22px,min(4.4dvh,6.4vw),36px)*var(--size,1))}
+html body #app #overlay #dialog .ldEquip.pack60 button.gear b{
+ font-size:calc(16px * var(--size,1))!important;line-height:1.19!important;letter-spacing:.028em
+}
+html body #app #overlay #dialog .ldEquip.pack60 button.gear small{
+ font-size:calc(14px * var(--size,1))!important;line-height:1.22!important
+}
+html body #skin444.regions75 .stations75 button>span{
+ font-size:clamp(13px,1.45vw,19px);letter-spacing:.016em;line-height:1.2;min-width:0
+}
+html body #skin444.regions75 .skinChoices444 button[data-skin]>span{
+ flex:1 1 auto;min-width:0;line-height:1.2;letter-spacing:.014em
+}
+html body #skin444.regions75 footer #skinApply444{font-size:15px;line-height:1.18!important}
+html body #skin444.regions75 .skinChoices444 button[data-skin] svg{flex:none}
+html body #skin444.regions75 .skinChoices444 button[data-skin]{
+ padding-inline:6px;gap:4px;font-size:15px
+}
+html body #skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true]{
+ background:var(--grain444),linear-gradient(112deg,#0d211f,#1c302c 60%,#15171b)!important
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:559px){
+ html body #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{
+  font-size:calc(clamp(14px,4.31vw,20px)*var(--size,1))
+ }
+ html body #app #overlay #dialog.ldModal:has(>.scene60,>.pack60)>h2#panelTitle57{
+  font-size:calc(clamp(18px,5.32vw,24px)*var(--size,1))!important
+ }
+ #life72 .home86 .log87 .case86 b{font-size:calc(clamp(17px,5.2vw,25px)*var(--size,1))}
+ #life72 .home86 .skyline72 h2#lifeTitle72{font-size:calc(clamp(18px,5vw,23px)*var(--size,1))}
+}
+@media(max-width:525px) and (min-height:475px){
+ html body #app #overlay #dialog.ldModal:has(>.pack60) .ldEquip.pack60{
+  grid-template-columns:minmax(0,1fr)!important;gap:5px!important;margin-block:7px!important
+ }
+ html body #app #overlay #dialog.ldModal .ldEquip.pack60 button.gear{
+  padding:6px 11px 6px 43px!important;position:relative;min-height:clamp(51px,7.5dvh,67px)!important;
+  justify-content:center!important;gap:2px!important
+ }
+ html body #app #overlay #dialog.ldModal .ldEquip.pack60 button.gear b:before{
+  content:'';display:block;position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:23px;height:23px;background:var(--copper95);-webkit-mask:var(--cut91) center/contain no-repeat;mask:var(--cut91) center/contain no-repeat
+ }
+ html body #app #overlay #dialog.ldModal .ldEquip.pack60 button.gear.selected b:before{background:#91ffcf}
+ html body #app #overlay #dialog .ldEquip.pack60 button.gear small{font-size:calc(13.5px*var(--size,1))!important}
+}
+@media(max-width:680px),(max-height:560px) and (orientation:landscape){
+ html body #skin444.regions75 .skinChoices444 button[data-skin]{font-size:14px;padding-inline:4px;gap:3px}
+ html body #skin444.regions75 footer #skinApply444{max-width:106px;min-width:88px;padding-inline:4px;font-size:13px}
+ html body #skin444.regions75 .stations75 button>span{font-size:clamp(12px,3.55vw,15px)}
+ html body #skin444.regions75 .skinChoices444 button[data-skin] svg{width:11px;height:11px}
+ html body #skin444.regions75 .skinMoves444 button{font-size:13px}
+}
+@media(max-width:360px),(orientation:landscape) and (max-width:670px){
+ html body #skin444.regions75 .skinChoices444 button[data-skin]{padding-inline:3px;gap:2px;font-size:13px}
+ html body #skin444.regions75 footer #skinApply444{max-width:87px;min-width:80px;font-size:12px}
+ html body #skin444.regions75 .stations75 button>span{font-size:11.5px}
+ html body #skin444.regions75 .skinChoices444 button[data-skin] svg{width:10px;height:10px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ html body #app #overlay #titleScreen.ticket74 #nav57 :is(#start,#life72Open,#prefs57){font-size:clamp(13px,6.1cqw,21px)!important}
+ html body #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{font-size:calc(clamp(13px,1.85vw,17px)*var(--size,1))}
+ html body #app #overlay #dialog .ldEquip.pack60 button.gear b{font-size:calc(14px*var(--size,1))!important}
+ html body #app #overlay #dialog .ldEquip.pack60 button.gear small{font-size:calc(13px*var(--size,1))!important}
+}
+/* No clipping the last italic stroke. Give the long district a wider key. */
+html body #skin444.regions75 .stations75{grid-template-columns:1fr .97fr 1.27fr .94fr}
+html body #skin444.regions75 .stations75 button{min-width:0;padding-inline:4px}
+#skin444.regions75 header #skinStation75{display:block;min-width:0;font:800 clamp(12px,1.04vw,14px)/1.25 var(--ben95);letter-spacing:.015em}
+html body #app #overlay #dialog .ldStats b{font-family:var(--ben95)!important;font-weight:800!important;letter-spacing:.02em!important}
+#tk77gate .tk77fine b{white-space:nowrap}
+@media(max-width:350px){
+ html body #skin444.regions75 .skinChoices444 button[data-skin]{padding-inline:2px;gap:2px;font-size:12px}
+ html body #skin444.regions75 .skinChoices444 button[data-skin] svg{width:9px}
+ html body #app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid .mission60{grid-template-columns:28% minmax(0,1fr)}
+}

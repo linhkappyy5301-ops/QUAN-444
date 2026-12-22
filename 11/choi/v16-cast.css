@@ -1,0 +1,51 @@
+/* Keep the roster and the fitting room on the same paper ground. */
+#doi75 .zones75 [data-hero][aria-pressed="true"].locked75 img {
+  filter:sepia(.18)!important;
+  opacity:.95!important;
+}
+#doi75 .zones75 [data-hero] img {
+  object-position:50% 38%;
+  transition:filter .16s, opacity .16s;
+}
+@media (prefers-reduced-motion:reduce) {
+  #doi75 .zones75 [data-hero] img {transition:none}
+}
+/* The legacy dossier has a paper block over the right side of the actor.
+   Reserve the right half for the silhouette, including the full wingspan. */
+#app #overlay #dialog.selection .roster72 #stage72 #actor72 {
+  z-index:1;
+  background:none!important;
+  pointer-events:none;
+}
+#app #overlay #dialog.selection .roster72 #stage72 :is(#form72,#dacolSkin72) {z-index:2}
+#app #overlay #dialog.selection .roster72 #stage72 #read72 {
+  background:none!important;
+  box-shadow:none!important;
+  border:none!important;
+}
+#app #overlay #dialog.selection .roster72 #stage72 #figure72 {
+  object-position:center!important;
+  filter:drop-shadow(-3px 4px 0 #150e0b99)!important;
+}
+
+/* One baseline for every explorer. The widest neutral costume carries a
+   lantern and a moth, so reserve their space even on a narrow phone. */
+#doi75 .spot75{container-type:size;min-width:0;min-height:0}
+#doi75 #doi75Figure{
+ inset:auto 1% 2%;width:98%;height:96%;height:calc(min(96cqh,123cqw) * var(--stand16,1));
+ object-position:center bottom
+}
+#doi75 .spot75::after{bottom:0}
+@media(orientation:portrait),(max-width:535px){
+ #doi75 .view75{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+ #doi75 .read75{min-width:0;padding-left:.27em}
+ #doi75 .move75{font-size:1em}
+}
+#app #overlay #dialog.selection .roster72 #stage72 #actor72{container-type:size}
+#app #overlay #dialog.selection .roster72 #stage72:not(.evolution72) #actor72 #figure72{
+ position:absolute;left:0;bottom:0;object-position:center bottom!important;
+ height:calc(min(100cqh,128cqw) * var(--stand16,1))!important
+}
+@media(orientation:landscape) and (min-width:536px){
+ #doi75 .move75{min-height:2.54em}
+}

@@ -1,0 +1,51 @@
+/* Keep one line of figures per card and a single shared penalty above them. */
+#dialog.ldBoard .mini70 {
+ display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:auto;
+}
+#dialog.ldBoard .mini70 .by60 {
+ flex-shrink:0;padding-right:12px;border-right:1px solid #c6865766;
+}
+#dialog.ldBoard .mini70 .tasks60 {margin:0;min-width:0}
+#app #overlay #dialog.ldBoard .risk68:not([data-tier="0"]) #stake68 {color:#ffb197!important}
+#app #overlay #dialog.ldBoard .ldContractGrid .mission60 .ldRewards {line-height:1!important}
+#dialog.ldBoard .mission60 .open60 {line-height:1;color:var(--hp-lit)}
+#app #overlay #dialog.ldModal .radio60 {text-align:left;align-items:center;line-height:1.2}
+#dialog.ldModal .radio60 .mod70 {color:#ffb191}
+#app #overlay #dialog.ldModal .briefHero.scene60 small {line-height:1.2!important}
+#app #overlay #dialog.ldModal .file60 summary {min-height:44px;line-height:1.25}
+#app #overlay #dialog.ldModal .file60 summary:focus-visible {outline:2px solid var(--hp-lit)}
+#app #overlay #dialog .ldEquip.pack60 button.gear {
+ min-height:72px!important;gap:6px;justify-content:center;align-items:stretch;
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear b {
+ display:flex;align-items:center;gap:7px;justify-content:space-between;text-align:left;
+ line-height:1.16!important;font-size:calc(17px * var(--size))!important;
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear small {
+ font-size:calc(15px * var(--size))!important;line-height:1.24!important;letter-spacing:0!important;text-align:left;
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear svg.mark70 {
+ width:17px!important;height:17px!important;flex:none;color:var(--hp-lit);
+}
+#app #overlay #dialog .ldEquip.pack60 button.gear:disabled svg.mark70 {color:#d3ad8a}
+@media(max-width:540px), (max-height:545px) {
+ #dialog.ldBoard .mini70 {gap:4px 8px}
+ #dialog.ldBoard .mini70 .by60 {padding-right:8px}
+ #app #overlay #dialog .ldEquip.pack60 button.gear {padding:8px!important;min-height:64px!important;gap:4px}
+ #app #overlay #dialog .ldEquip.pack60 button.gear b {font-size:calc(15px * var(--size))!important}
+ #app #overlay #dialog .ldEquip.pack60 button.gear small {font-size:calc(14px * var(--size))!important}
+}
+@media(min-width:560px) and (max-height:545px) {
+ #app #overlay #dialog.ldModal:has(>#db0)>.briefHero.scene60 {grid-column:1;margin:4px 0!important}
+ #app #overlay #dialog.ldModal:has(>#db0)>.goals60 {grid-column:2;margin:4px 0;padding:8px}
+ #dialog.ldModal .goals60 .tasks60 {gap:6px 10px}
+ #dialog.ldModal .goals60 :is(.task60,.payout60) {font-size:calc(15px * var(--size))}
+ #dialog.ldModal .goals60 .payout60 {margin-top:6px;padding-top:5px}
+ #dialog.ldModal .radio60 {font-size:calc(15px * var(--size))}
+}
+/* Keep the risk, objective and launch button together on compact phones. */
+@media (orientation:portrait) and (max-height:620px) and (max-width:365px) {
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .tasks60 {row-gap:4px!important}
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .payout60 {margin-top:4px;padding-top:4px}
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .terms68 {padding-block:3px;margin-top:4px}
+}

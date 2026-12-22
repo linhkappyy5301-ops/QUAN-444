@@ -1,0 +1,23 @@
+/* 9.9.9c · Tỉ lệ chiều cao trong dãy phòng: cùng một khung, nhân theo bảng QTiLe999.RATIO
+   (Duy 1 · Dũng .933 · Linh .96 · Thiện .977 · Khang .988 · Dacol 1). Ảnh skin được ti-le999.js cắt sát hình. */
+html body #app #overlay #dialog #room57 button.mate57[id] img{height:calc((100% - 40px) * var(--tl999,1))!important;max-width:none!important}
+/* Give both wings one baseline and the same available body height. */
+html body #app #overlay #dialog #room57 :is(.paint78,.cell78:not(.shut78)) button.mate57[id]{height:83%!important}
+html body #app #overlay #dialog #room57 .cell78 button.mate57[id] img{height:calc((100% - 40px) * var(--tl999,1))!important}
+html body #app #overlay #dialog #room57 button#talk57-1.mate57 img{--tl999:.933}
+html body #app #overlay #dialog #room57 button#talk57-2.mate57 img{--tl999:.96}
+html body #app #overlay #dialog #room57 button#talk57-3.mate57 img{--tl999:.977}
+html body #app #overlay #dialog #room57 button#talk57-4.mate57 img{--tl999:.988}
+/* Keep recognisable coats and hands above the name strip on a short stage. */
+@media(orientation:landscape) and (max-height:540px){
+ /* A hanging plaque would sit across the eyes in the shallow hall.
+    Keep locked-door signs and the character names along the floor. */
+ html body #app #overlay #dialog #room57 .cell78:not(.shut78) .sign78{display:none!important}
+ html body #app #overlay #dialog #room57 :is(.paint78,.cell78:not(.shut78)) button.mate57[id]{height:98%!important;gap:1px!important;padding:0!important}
+ html body #app #overlay #dialog #room57 :is(.paint78,.cell78:not(.shut78)) button.mate57[id] img{height:calc((100% - 27px)*var(--tl999,1))!important;flex-shrink:0!important}
+ html body #app #overlay #dialog #room57 :is(.paint78,.cell78:not(.shut78)) button.mate57[id] b{font-size:clamp(12px,1.92vw,16px)!important;padding:4px 2px!important}
+}
+@media(orientation:landscape) and (max-height:540px){
+ html body #app #overlay #dialog #room57 .paint78 button#talk57-2.mate57 img{position:relative;right:9px}
+ html body #app #overlay #dialog #room57 .paint78 button#talk57-1.mate57 img{position:relative;left:6px}
+}

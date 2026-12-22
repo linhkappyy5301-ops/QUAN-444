@@ -1,0 +1,175 @@
+/* Quận 444 • Phòng điều phối bến tàu.
+   The same rank badge follows a job from the desk to its field order. */
+#dialog.ldModal:is(.ldBoard:not(.aux60),:has(>.scene60)){
+ --case95:var(--ben95,Hem444Panel);
+ --press95:linear-gradient(110deg,#ffd38f33 0 1%,transparent 1% 1.6%,#ffdf9833 1.6% 2%,transparent 2% 98%,#ffdf9833 98% 98.4%,transparent 98.4% 99%,#ffd38f33 99%),
+  var(--grain444),linear-gradient(0deg,#390b0e4d,transparent 68%,#ffd58d26),linear-gradient(105deg,#822211,#c34722 32%,#b6341a 74%,#822211);
+ --barcode95:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 6px,currentColor 6px 7px,transparent 7px 9px,currentColor 9px 13px,transparent 13px 15px);
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .say71 b,
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60,
+#app #overlay #dialog.ldBoard:not(.aux60) .risk68 button:is(#harder68,#draw87),
+html body #app #overlay #dialog.ldModal:has(>.scene60)>h2#panelTitle57,
+html body #app #overlay #dialog.ldModal:has(>.scene60)>button:is(#db0,#db1),
+html body #app #overlay #dialog.ldModal:has(>.scene60)>button#ready792 b{
+ font-family:var(--case95)!important;font-weight:800!important;line-height:1.18!important;
+ font-style:normal!important;letter-spacing:.018em!important;text-transform:uppercase
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .risk68 button#harder68 span{font:inherit!important;letter-spacing:inherit!important}
+#app #overlay #dialog.ldBoard .risk68 button#harder68:enabled,
+html body #app #overlay #dialog.ldModal:has(>.scene60)>button#ready792{
+ background:var(--press95)!important;border-color:#edaa70!important;
+ box-shadow:inset 0 0 0 2px #581714,inset 0 0 0 3px #fba35870,0 3px #40160e,0 7px 11px #01080988!important;
+ color:#fff3d4!important;text-shadow:0 2px #6b200f!important
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60)>button[id]:focus-visible,
+html body #app #overlay #dialog.ldBoard:not(.aux60) button:focus-visible{
+ outline:2px solid #aeffde!important;outline-offset:2px!important
+}
+html body #app #overlay #dialog.ldModal:is(.ldBoard:not(.aux60),:has(>.scene60)) :is(.mission60,.scene60) .badge60{
+ font-family:var(--case95)!important;font-weight:800!important;
+ color:#101d20!important;text-shadow:0 1px #fff8da77!important;
+ background:linear-gradient(115deg,#fff9da70 15%,transparent 50%,#1c181630 51%),
+  linear-gradient(0deg,#120f1466,transparent 35% 82%,#ffffff55),var(--grade60,#a5dbcc);
+ clip-path:polygon(13% 0,87% 0,100% 12%,100% 77%,50% 100%,0 77%,0 12%);
+ box-shadow:inset 0 0 0 1px #fff4c07a,inset 0 0 0 3px #050e1d3a
+}
+
+/* Receipt stock, colour-coded tabs and stamped negatives. */
+#app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){
+ background:var(--grain444),linear-gradient(115deg,#171311ec,#101b1beb 60%,#061a1bea),url(assets/ban71/bay.webp) center/cover!important;
+ border-color:#d1985c!important
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .say71 b{color:#ffce8c;letter-spacing:.055em!important}
+#app #overlay #dialog.ldBoard:not(.aux60) .say71 i{
+ background:linear-gradient(90deg,#c68b48 0 42%,transparent 42% 58%,#c68b48 58%)
+}
+#dialog.ldBoard .say71 b i::before{
+ content:"";display:block;width:5px;height:5px;margin:-2px auto 0;rotate:45deg;background:#f4b75f
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid button.mission60{
+ --stock71:var(--grain444),linear-gradient(111deg,transparent 78%,#8f501316 81%,#fff9e744 82%,transparent 85%),
+  repeating-linear-gradient(0deg,transparent 0 17px,#8056280c 17px 18px),
+  radial-gradient(ellipse 90% 125% at 46% 55%,#fff1cc,#f0d4a4 69%,#c69960);
+ --tilt71:-.45deg;
+ box-shadow:inset 0 0 0 1px #fff7dcaa,inset 0 -2px #78402455,0 2px #965d32,0 4px #42261c,0 9px 15px #080605aa!important
+}
+#dialog.ldBoard:not(.aux60) .ldContractGrid button.mission60:nth-child(3){--tilt71:.65deg!important}
+#dialog.ldBoard:not(.aux60) .mission60 .tab71{
+ display:flex;align-items:center;gap:10px;text-shadow:0 1px #fff2d96a;
+ background:var(--grain444),linear-gradient(90deg,var(--stamp87) 0 6px,#d4a76b 6px,#f0d5a6)
+}
+#dialog.ldBoard .mission60 .tab71::after{content:"";width:31px;height:8px;opacity:.69;background:var(--barcode95)}
+#dialog.ldBoard .mission60 .clip71{border-color:#d8b376;z-index:3}
+#dialog.ldBoard .mission60 .clip71::before{border-color:#b98a52}
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .shot60{
+ border-color:#fff6d8!important;
+ box-shadow:inset 0 0 0 2px #17120e9c,inset 0 -16px 18px #05090880,0 1px 3px #43251aaa;
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .type87{
+ color:#fff5de;background:var(--grain444),linear-gradient(112deg,transparent 0 92%,#f4ddba5c 92% 94%,transparent 94%),var(--stamp87);
+ clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);padding-inline:.47em .97em
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{
+ color:#2e1c17;text-shadow:0 1px #fff9eb;text-wrap:pretty
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60 .ldRewards{flex-wrap:nowrap!important}
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60 .ldRewards>span{color:var(--stamp87)!important;min-width:0}
+#app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60 .ldRewards .open60{
+ margin-left:auto;padding-inline:3px 0!important;flex:none
+}
+#dialog.ldBoard .mission60 .open60 i{
+ display:inline-block;width:.73em;height:.73em;font-size:1em;color:transparent;
+ background:var(--stamp87);clip-path:polygon(0 0,43% 0,100% 50%,43% 100%,0 100%,53% 50%)
+}
+#app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid button.first788{
+ outline-color:#87ffce;outline-offset:2px
+}
+#app #overlay #dialog.ldBoard .first788 .shot60:after{
+ background:#a0ffdb;color:#06382d;box-shadow:0 0 0 2px #064237,0 0 11px #78ffd787
+}
+@media(min-width:701px) and (min-height:661px){
+ #app #overlay #dialog.ldBoard:not(.aux60) .say71 b{font-size:calc(clamp(18px,1.52vw,23px)*var(--size))}
+ #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{font-size:calc(clamp(19px,1.87vw,26px)*var(--size))}
+ #app #overlay #dialog.ldBoard:not(.aux60) .risk68 button#draw87{padding-inline:1.55em!important}
+}
+@media(min-width:701px) and (max-width:790px) and (orientation:portrait){
+ html body #app #overlay #dialog.ldBoard.ldModal:has(>#ldSwap):not(.aux60){width:95vw!important;padding:5px!important}
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:559px){
+ #dialog.ldBoard:not(.aux60) .mission60 .tab71{display:none}
+ html body #app #overlay #dialog.ldBoard.ldModal:has(>#ldSwap):not(.aux60){padding:5px 5px 7px!important}
+ #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{font-size:calc(clamp(15px,4.85vw,22px)*var(--size))}
+ #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60 .ldRewards{gap:3px!important}
+ #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60{gap:clamp(3px,.59dvh,6px)}
+}
+@media(max-width:359px),(max-width:559px) and (max-height:705px){
+ #app #overlay #dialog.ldBoard:not(.aux60) .say71 b{font-size:12px;letter-spacing:.025em!important}
+ #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60{gap:2px}
+ #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .name60{font-size:calc(clamp(14px,4.5vw,17px)*var(--size))}
+}
+@media(min-width:560px) and (max-height:359px){
+ #dialog.ldBoard:not(.aux60) .mission60 .tab71{display:none}
+}
+
+/* Open case. A winged brass seal and cyan task counters frame the scene. */
+html body #app #overlay #dialog.ldModal:has(>.scene60)>h2#panelTitle57{
+ color:#fff1c9!important;text-shadow:1px 2px #76311f,0 3px 7px #01070d!important;
+ text-wrap:balance
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60)>.dialogtag{
+ display:flex;gap:10px;align-items:center;font-size:14px!important;letter-spacing:.055em!important;
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60)>.dialogtag::after{
+ content:"";height:1px;flex:1;background:linear-gradient(90deg,#bc8751,transparent)
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60)>.briefHero.scene60{
+ box-shadow:0 2px 6px #03080aae,0 0 0 2px #050a0c!important;
+}
+/* Atlas photos keep their own row / tile crop. */
+#dialog.ldModal .briefHero.scene60[style*="--facade88"]::before{
+ width:100%;background-image:linear-gradient(90deg,#06121399,transparent 69%),var(--photo)
+}
+html body #app #overlay #dialog.ldModal .briefHero.scene60::after{
+ background:url(assets/mark-444.svg) right 12px top 10px / clamp(52px,6.9vw,82px) auto no-repeat,
+  linear-gradient(0deg,#050d11f4,transparent 61%),
+  linear-gradient(110deg,#0b161bc4,transparent 53%,#0a0d0880);
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60) .goals60{
+ background:var(--grain444),linear-gradient(108deg,#153735,#10282b 65%,#102125);
+ border-block-color:#8c99726b
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60) .goals60 .tasks60{margin-top:0}
+html body #app #overlay #dialog.ldModal:has(>.scene60) .goals60 .task60 b{
+ font-variant-numeric:tabular-nums;min-width:1.45em;text-align:center;
+ color:#9effdd;background:#071817a8;border:1px solid #6389777a;line-height:1.13
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60) .style792{
+ background:linear-gradient(106deg,#194039,#0d2524 68%,#112020);
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60)>button#ready792 b{flex:none}
+@media(min-height:661px){
+ html body #app #overlay #dialog.ldModal:has(>.scene60)>h2#panelTitle57{
+  font-size:calc(clamp(23px,3.1vw,34px)*var(--size))!important
+ }
+ html body #app #overlay #dialog.ldModal:has(>.scene60)>button#ready792 b{font-size:clamp(22px,2.3vw,28px)}
+}
+@media(min-width:820px) and (min-height:700px){
+ html body #app #overlay #dialog.ldModal:has(>.scene60)>.briefHero.scene60{min-height:clamp(154px,23dvh,237px)}
+ html body #app #overlay #dialog.ldModal:has(>.scene60) .goals60 .tasks60{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+ html body #app #overlay #dialog.ldModal:has(>.scene60) .goals60 .task60+.task60{border-left:1px solid #e4c89352;padding-left:18px}
+ html body #app #overlay #dialog.ldModal:has(>.scene60)>button:is(#db0,#db1){font-size:20px!important}
+}
+@media(orientation:landscape) and (max-height:530px){
+ html body #app #overlay #dialog.ldModal:has(>#ready792):has(>.file60[open])>.goals60{display:none!important}
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .tasks60{
+  grid-template-columns:1fr;row-gap:5px
+ }
+ html body #app #overlay #dialog.ldModal:has(>#ready792) .goals60 .task60 b{line-height:1}
+}
+@media(hover:hover){
+ html body #app #overlay #dialog.ldModal:has(>.scene60)>button[id]:enabled:hover{filter:brightness(1.15)}
+ #app #overlay #dialog.ldBoard:not(.aux60) .ldContractGrid button.mission60:hover{
+  filter:none;outline:2px solid #ffe6aa;outline-offset:2px
+ }
+}

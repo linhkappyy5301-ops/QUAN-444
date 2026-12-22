@@ -1,0 +1,73 @@
+// Đảo 08 • same print and exact survey anchors as the overview.
+(()=>{
+ 'use strict';
+ const D=document,G=window,life=D.getElementById('life72'),isle=G.V10Island;
+ if(!life||!isle)return;
+ const dlg=D.createElement('dialog');
+ dlg.id='zoom16';dlg.setAttribute('aria-labelledby','dest16');
+ dlg.innerHTML='<div class="glass16"><canvas width="1600" height="900" aria-hidden="true"></canvas></div><section><button class="out16">‹ Về đảo</button><div class="note16"><strong id="dest16"></strong><small></small></div><button class="enter16">Đi vào →</button></section>';
+ D.body.append(dlg);
+ const q=s=>dlg.querySelector(s),print=q('canvas'),pen=print.getContext('2d'),enter=q('.enter16');
+ const labels={
+  goals:['Mục tiêu','Xem việc cần làm'],book:['Sổ tay','Lật xem những gì đã ghi lại'],
+  crew:['Việc lẻ','Săn ảnh, đào B3 hoặc kiếm tiền công'],
+  forge:['Xưởng Sắt','Nâng chỉ số và luyện chiêu']
+ };
+ let target,at,anim,stop21;
+ const still=()=>G.Q4J?.state?.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||D.body.classList.contains('ui57-still');
+ function fit(move){
+  if(!dlg.open||!at)return;
+  const w=dlg.clientWidth,h=dlg.clientHeight,[x,y]=at;
+  const scale=Math.max(w/1600,h/900,Math.min(w,h*1.62)/555,h/545);
+  const left=Math.min(0,Math.max(w-1600*scale,w*.5-x*scale)),top=Math.min(0,Math.max(h-900*scale,h*.445-y*scale));
+  const to='translate('+left+'px,'+top+'px) scale('+scale+')';
+  anim?.cancel();print.style.transform=to;
+  const source=isle.surface?.getBoundingClientRect();
+  if(move&&source?.width&&!still()&&print.animate){
+   const from='translate('+source.left+'px,'+source.top+'px) scale('+source.width/1600+')';
+   anim=print.animate([{transform:from},{transform:to}],{duration:510,easing:'cubic-bezier(.23,.7,.2,1)'});
+  }
+  dlg.style.setProperty('--dx',(left+x*scale)+'px');dlg.style.setProperty('--dy',(top+y*scale)+'px');
+ }
+ function select(b){
+  if(!b?.matches?.('#life72[open] .map87 .pier72')||dlg.open||b.disabled||b.closest('.landing93'))return false;
+  const id=b.dataset.life,pair=labels[id];if(!pair)return false;
+  target=b;at=isle.anchor(id);
+  const pic=life.querySelector('.harbour10 img'),map=isle.surface;
+  // drawImage copies raw pixels without the island's evening colour grade.
+  print.style.filter=pic?getComputedStyle(pic).filter:'none';
+  pen.clearRect(0,0,1600,900);
+  if(pic?.naturalWidth)pen.drawImage(pic,0,0,1600,900);
+  if(map?.width)pen.drawImage(map,0,0,1600,900);
+  q('strong').textContent=pair[0];q('small').textContent=pair[1];
+  enter.setAttribute('aria-label','Vào '+pair[0]);
+  dlg.dataset.dest=id;dlg.showModal();fit(true);
+  stop21=G.Q21Isle?.inspect(dlg,print);
+  enter.focus({preventScroll:true});if(typeof sound==='function')sound(204,.085,'sine',.021);
+  return true;
+ }
+ function end(next){
+  if(!dlg.open)return;
+  const b=target;target=null;anim?.cancel();stop21?.();stop21=null;dlg.close();
+  if(!b?.isConnected||!life.open)return;
+  if(next)b.click();else b.focus({preventScroll:true})
+ }
+ dlg.onclick=e=>end(!e.target.closest('.out16'));
+ dlg.oncancel=e=>{e.preventDefault();end(false)};
+ life.addEventListener('close',()=>end(false));
+ life.addEventListener('click',e=>{
+   if(e.isTrusted&&select(e.target.closest('button'))){e.stopImmediatePropagation();e.preventDefault()}
+ },true);
+ addEventListener('resize',()=>fit(false));
+ function key(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return true;
+  e.stopImmediatePropagation();
+  if(e.key==='Tab')return true;
+  e.preventDefault();if(e.repeat)return true;
+  if(e.key==='Escape')end(false);
+  else if(e.key==='Enter'||e.key===' ')end(D.activeElement!==q('.out16'));
+  else if(e.key.startsWith('Arrow'))(D.activeElement===enter?q('.out16'):enter).focus();
+  return true
+ }
+ G.Q16Zoom=Object.freeze({select,key});
+})();

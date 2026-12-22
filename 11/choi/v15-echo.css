@@ -1,0 +1,132 @@
+/* The dial is part of the existing loss panel. Keep the results scrollable
+   when extra notices arrive, and all of its actions pinned to the frame. */
+@layer q12-combat{
+ html body #app #overlay #dialog.ldModal:not(.hidden):has(>.e15receiver){
+  width:min(1130px,96vw)!important;max-width:98vw!important;
+  height:min(540px,94dvh)!important;max-height:96dvh!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  gap:8px clamp(10px,1.52vw,24px)!important;
+  &>.dialogtag,&>h2#panelTitle57{grid-area:1/2!important}
+  &>.dialogtag{justify-self:end!important}
+  &>h2#panelTitle57{font-size:clamp(22px,3vw,41px)!important;color:white!important}
+  &>.summary75{grid-area:2/2!important;display:flex!important;flex-direction:column!important;min-height:0!important;overflow:auto!important}
+  &>.summary75>*{flex:none!important}
+  &>.actions75{grid-area:3/1/4/3!important}
+  &>.e15receiver{grid-area:1/1/3/2!important}
+ }
+ @media (max-width:649px) and (orientation:portrait){
+  html body #app #overlay #dialog.ldModal:not(.hidden):has(>.e15receiver){
+   height:min(800px,96dvh)!important;
+   grid-template-columns:1fr!important;
+   grid-template-rows:auto minmax(0,0.91fr) minmax(0,1fr) auto!important;
+   padding:9px 10px!important;gap:5px!important;
+   &>.dialogtag,&>h2#panelTitle57{grid-area:1/1!important}
+   &>.e15receiver{grid-area:2/1!important}
+   &>.summary75{grid-area:3/1!important}
+   &>.actions75{grid-area:4/1!important}
+  }
+ }
+ @media (orientation:landscape) and (max-height:540px){
+  html body #app #overlay #dialog.ldModal:not(.hidden):has(>.e15receiver){
+   padding:8px!important;gap:3px 9px!important;
+   &>.summary75{gap:4px!important}
+   &>.summary75 .a5grade{padding:4px!important}
+   &>.summary75 .a5gradeL{width:36px!important;height:36px!important;font-size:21px!important}
+   &>.summary75 .a5gradeR span{white-space:normal!important}
+   &>.summary75 .results{grid-template-columns:repeat(2,1fr)!important}
+  }
+ }
+ #echo15[open]{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;
+  padding:clamp(8px,2vmin,20px);margin:auto;position:fixed;inset:0;
+  height:min(92dvh,740px,calc(62vw + 210px));width:min(94vw,108dvh,860px);
+  max-width:none;max-height:none;background:var(--q12-iron);
+  border:1px solid var(--q12-seam);border-top:3px solid var(--q12-clay);box-shadow:0 10px 40px #060509bb;
+  &::backdrop{background:linear-gradient(#0e070690,#0a0605bb),var(--q12-island) center/cover}
+  & .e15head, & footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  & .e15head{flex-direction:row-reverse;font:clamp(14px,2vmin,22px) BangDo444,sans-serif;color:#efc791}
+  & h2#e15title,& footer button{
+   margin:0!important;text-transform:uppercase;font:400 clamp(17px,3.2vmin,24px)/1.15 ButDe444,BangDo444,sans-serif!important;color:white!important;
+   text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:0!important;
+  }
+  & h2#e15title{font-size:clamp(25px,5.5vmin,48px)!important}
+  & footer button{
+   flex:1;min-height:44px;padding:7px 13px;border:1px solid var(--q12-seam)!important;border-radius:0!important;
+   box-shadow:none!important;background:var(--q12-dark)!important
+  }
+  & footer button:last-child{background:var(--q12-paint)!important;clip-path:var(--q12-brush)}
+  & footer button:is(:focus-visible,:hover){box-shadow:inset 0 0 0 2px #ffdfab!important}
+ }
+ @media (max-width:450px){#echo15[open] .e15head{flex-direction:column;gap:3px}}
+ :is(#echo15,#app #overlay #dialog.ldModal)>.e15receiver{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;
+  min-height:0;min-width:0;overflow:hidden;
+  padding:5px 5px 0;border:1px solid #775339;background:var(--q12-dark);
+  & .e15glass{
+   position:relative;overflow:hidden;isolation:isolate;background:#0d0913;
+   border-radius:5% / 7%;box-shadow:0 0 0 2px #08070a
+  }
+  & canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+  & .e15glass::after{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(0deg,#09051c55 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at center,transparent 45%,#08041175 96%,#07040f)}
+  & .e15glass i{position:absolute;inset:0;background:linear-gradient(transparent 40%,#ccb8ff1c,transparent 65%);transform:translateY(-102%)}
+  & button.e15dial{
+   display:flex!important;gap:7px!important;align-items:center!important;justify-content:start!important;
+   width:100%!important;margin:0!important;min-height:46px!important;padding:5px 10px 5px 4px!important;
+   text-transform:none!important;letter-spacing:0!important;text-shadow:none!important;
+   font:400 clamp(15px,1.65vw,21px)/1.05 BangDo444,sans-serif!important;
+   color:#eee4c9!important;background:none!important;border:none!important;box-shadow:none!important;
+   clip-path:none!important;white-space:normal!important;
+   &::before,&::after{content:none!important}
+   &:is(:focus-visible,:hover){background:#2a2617!important;box-shadow:inset 0 0 0 1px #9fda86!important}
+   & output{margin-left:auto;color:#a2ef9c!important;font:inherit;letter-spacing:.025em}
+   & .e15knob{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    background:linear-gradient(#ccff93,#89dc71) center top/3px 42% no-repeat,radial-gradient(circle,#152719 43%,#478555 46% 53%,#0d1412 56% 62%,transparent 64%),repeating-conic-gradient(#97dd80 0deg 6deg,transparent 7deg 19deg);
+    transform:rotate(var(--tune));transition:transform .25s
+   }
+  }
+ }
+ @media(prefers-reduced-motion:no-preference){
+  body:not(.ui57-still) .e15glass i{animation:sweep15 5s linear infinite}
+ }
+ @keyframes sweep15{to{transform:translateY(110%)}}
+}
+@layer q12-combat{
+ html body #app #overlay #dialog.ldModal:not(.hidden):has(>.e15receiver){
+  &>.summary75{align-items:stretch!important}
+  &>.summary75 .a5gradeR>b{color:white!important;font-size:clamp(16px,1.6vw,22px)!important}
+  &>.summary75 .a5gradeL{font-family:BangDo444,sans-serif!important}
+  &>.summary75 .results>div{font-size:clamp(14px,1.45vw,18px)!important}
+  &>.summary75>.report80{line-height:1.18!important}
+  &>.actions75>button[id]{font-size:clamp(14px,1.55vw,21px)!important}
+  &>.summary75>.turn791{margin-top:auto!important}
+ }
+ :is(#echo15,#app #overlay #dialog.ldModal)>.e15receiver{
+  & .e15glass{background:repeating-linear-gradient(96deg,#271734 0 1px,transparent 1px 8px) center/100% 5px no-repeat,#0d0913}
+  & .e15dial output{padding-inline-end:.35em}
+ }
+ @media(max-width:649px) and (orientation:portrait){
+  html body #app #overlay #dialog.ldModal:not(.hidden):has(>.e15receiver){
+   height:min(745px,96dvh)!important
+  }
+ }
+ @media(max-width:359px),(orientation:landscape) and (max-width:740px){
+  :is(#echo15,#app #overlay #dialog.ldModal)>.e15receiver button.e15dial{
+   font-size:14px!important;gap:4px!important;padding-inline:2px!important;white-space:nowrap!important;
+   & .e15knob{width:27px;height:27px}
+   & output{letter-spacing:0!important;white-space:normal}
+  }
+  html body #app #overlay #dialog.ldModal:not(.hidden):has(>.e15receiver){
+   &>.summary75 .a5grade{padding:4px!important}
+   &>.summary75 .a5gradeL{width:32px!important;height:32px!important;font-size:18px!important}
+   &>.summary75 .a5gradeR>b{font-size:15px!important}
+   &>.summary75 .a5gradeR span{font-size:14px!important}
+   &>.summary75 .report80{font-size:15px!important}
+  }
+ }
+}
+@media(prefers-reduced-motion:reduce){body .e15receiver .e15knob{transition:none!important}}
+body.ui57-still .e15receiver .e15knob{transition:none!important}

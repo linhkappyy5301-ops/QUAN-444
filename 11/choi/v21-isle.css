@@ -1,0 +1,16 @@
+/* Keep the first camera frame at the exact survey position before advancing. */
+body #eye104[data-phase=focus] #detail104{
+ background:#0d0906 url(v10-private/island/bleed.webp) 50% 50% / cover;
+}
+body #eye104 #go104:is(:focus-visible,:hover):enabled{
+ box-shadow:none!important
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #eye104:not(.still104)[data-phase=focus] .edge104{
+  animation:depth21 1.04s ease-out both
+ }
+ @keyframes depth21{
+  0%{opacity:.39}
+  100%{opacity:1}
+ }
+}

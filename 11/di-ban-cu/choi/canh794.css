@@ -1,0 +1,75 @@
+/* Full-bleed theatre on the island's own dialog. */
+#life72 .scene794{
+ --pad794:clamp(14px,4vw,46px);--accent794:var(--gold);
+ position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ width:100%;height:100%;overflow:hidden;isolation:isolate;cursor:pointer;
+ background:#081419;touch-action:manipulation;
+ padding:max(12px,env(safe-area-inset-top)) max(var(--pad794),env(safe-area-inset-right))
+         max(18px,env(safe-area-inset-bottom)) max(var(--pad794),env(safe-area-inset-left))
+}
+#life72 .set794,#life72 .scene794:before{
+ position:absolute;inset:0;pointer-events:none;z-index:-2;background:center / cover
+}
+#life72 .scene794:before{
+ content:"";z-index:-1;background:linear-gradient(#030c10f5,transparent 30%,transparent 50%,#071315da 80%,#081418),
+ radial-gradient(ellipse at 50% 46%,transparent 15%,#04131b83 85%)
+}
+#life72 .scene794 header,#life72 .scene794 footer{
+ display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1120px;width:100%;margin:auto
+}
+#life72 .scene794 header small,#life72 .line794 b{
+ display:block;color:var(--accent794);font:700 clamp(14px,1.75vw,19px)/1.1 var(--face);
+ letter-spacing:.09em;text-transform:uppercase;text-shadow:0 2px 4px #000
+}
+#life72 .scene794 h2{
+ font:500 clamp(22px,5.6vw,44px)/1.15 Hem444Panel,var(--face);
+ margin-top:5px;text-transform:uppercase;text-shadow:0 3px 6px #000
+}
+#life72 .scene794 button{
+ flex:none;min-height:44px;min-width:72px;border:1px solid #e1cfae82;
+ background:#061617cc;font-size:clamp(15px,2vw,22px)
+}
+#life72 .stage794{position:relative;min-height:0;margin:0 calc(-1 * var(--pad794))}
+#life72 .stage794 canvas{
+ display:block;position:absolute;inset:0;pointer-events:none;width:100%;height:100%;object-fit:contain
+}
+#life72 .scene794 footer{padding-top:14px;border-top:1px solid #ecbf7a8f}
+#life72 .line794{max-width:46em;padding-left:14px;border-left:3px solid var(--accent794)}
+#life72 .scene794[data-cut="2"]{--accent794:var(--sea)}
+#life72 .scene794[data-cut="2"] .line794{
+ padding-left:calc(var(--portrait794) + 14px);--portrait794:clamp(46px,13vw,72px);
+ background:url(assets/npc-tin.webp) top left/var(--portrait794) auto no-repeat;min-height:var(--portrait794)
+}
+#life72 .line794 p{
+ font:600 clamp(18px,min(3.9vw,3.4dvh),27px)/1.25 var(--face);
+ color:#fff3dd;text-shadow:0 2px 4px #000;margin-top:5px;text-wrap:pretty
+}
+#life72 .scene794 .next794{
+ color:#10201d;background:var(--accent794);border-color:transparent;min-width:118px;
+ min-height:48px;justify-content:space-between;padding-inline:1em
+}
+#life72 .scene794 .next794:after{
+ content:"";display:block;width:.48em;height:.48em;
+ border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg)
+}
+#life72 .scene794 .next794:focus-visible{outline:2px solid #072221;outline-offset:-5px}
+#life72 .scene794 button:hover{filter:brightness(1.1)}
+@media (orientation:portrait){
+ #life72 .scene794 footer{flex-direction:column;align-items:stretch;gap:clamp(10px,2dvh,20px)}
+ #life72 .line794{min-height:7.5em}
+}
+@media (max-height:450px){
+ #life72 .scene794{--pad794:14px;padding-block:max(6px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-bottom))}
+ #life72 .scene794 h2{font-size:21px;margin-top:2px}
+ #life72 .scene794 footer{padding-top:7px;gap:8px}
+ #life72 .line794{padding-left:8px;min-height:0}
+ #life72 .line794 p{font-size:16px;line-height:1.16;margin-top:3px}
+ #life72 .scene794[data-cut="2"] .line794{--portrait794:42px;padding-left:49px}
+ #life72 .scene794 .next794{min-width:90px;padding-inline:10px;min-height:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+ #life72 .scene794:not(.still794) .set794{animation:establish794 .65s ease-out both}
+ #life72 .scene794:not(.still794)[data-cut="1"] .set794{animation:reverse794 .46s ease-out both}
+}
+@keyframes establish794{from{transform:scale(1.06);opacity:.62}to{transform:scale(1)}}
+@keyframes reverse794{from{transform:scale(1.04)}to{transform:scale(1.24) translateX(-4%)}}

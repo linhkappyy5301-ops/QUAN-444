@@ -1,0 +1,121 @@
+/* Quận 444 • Chữ bảng hiệu, chữ ghi sổ, số vé.
+   Families shipped unmodified under OFL, alongside their licenses. */
+@font-face{font-family:Bang91;src:url(assets/fonts/sairacondensed700.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:So91;src:url(assets/fonts/sairasemicondensed500.ttf) format('truetype');font-weight:100 500;font-display:swap}
+@font-face{font-family:So91;src:url(assets/fonts/sairasemicondensed700.ttf) format('truetype');font-weight:501 900;font-display:swap}
+@font-face{font-family:Tem91;src:url(assets/fonts/spacemono700.ttf) format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Viet91;src:url(assets/fonts/bevietnampro500.ttf) format('truetype');font-weight:100 500;font-display:swap}
+@font-face{font-family:Viet91;src:url(assets/fonts/bevietnampro700.ttf) format('truetype');font-weight:501 900;font-display:swap}
+:root{
+ --bang91:Bang91,QUI,sans-serif;
+ --chu91:So91,QUI,sans-serif;
+ --viet91:Viet91,So91,sans-serif;
+ --tem91:Tem91,monospace;
+ --giay91:#f4deb0;--son91:#ea4c2b;--muc91:#0c1e1d;--ngoc91:#a0d5bb
+}
+html body{
+ --face:var(--chu91)!important;--punk:var(--bang91)!important;--press444:var(--bang91)!important;
+ --display:var(--bang91)!important;
+ --press58:inset 0 -2px #050e0f9c;--frame58:none;
+ --wash:var(--grain444),#102222!important;
+ --red58:var(--grain444),#ad3827;
+ --plate58:var(--grain444),#1d302e;
+ --saffron:#f3bb7c!important;
+}
+/* Sổ bến. Use the same two inks as the mission slips. */
+html body dialog.tk77{
+ border:1px solid #626a55;border-image:none;
+ background:var(--grain444),#102724;
+ box-shadow:0 12px 32px #02090ac7;font-family:var(--chu91);color:#f6e5c8
+}
+html body dialog.tk77 h2,html body dialog.tk77 h3{font-family:var(--bang91);letter-spacing:.015em;text-shadow:none}
+html body dialog#tk77gate{
+ color:#21322d;background:var(--grain444),#efdeb8;
+ border:0;border-top:5px solid #b13c23;box-shadow:inset 0 -2px #ba986d,0 8px 31px #071111d9;
+ width:min(90vw,424px);padding:clamp(17px,3dvh,26px) clamp(18px,5vw,30px);
+ font:500 14px/1.5 var(--viet91);overflow:auto
+}
+html body #tk77gate .tk77mark{
+ font:700 23px/1 var(--bang91);color:#ae3924;position:absolute;right:6%;top:19px;
+ gap:.15em;margin:0;padding:4px 5px 2px;transform:rotate(5deg);border:2px solid currentColor
+}
+html body #tk77gate .tk77mark :is(b,i){font:inherit;text-shadow:none;transform:none;color:inherit}
+html body #tk77gate header{color:#813024;max-width:65%;font:700 11px/1.35 var(--tem91);letter-spacing:0;margin-bottom:16px}
+html body #tk77gate h2{color:#142d28;font:700 30px/1.18 var(--bang91);margin:0 0 6px}
+html body #tk77gate p.tk77lead{color:#263a32;font:inherit;margin:0 0 14px}
+html body #tk77gate label{margin-block:10px}
+html body #tk77gate label>span{color:#3c4537;font:700 15px/1.3 var(--chu91);letter-spacing:0}
+html body #tk77gate .tk77form input{
+ background-color:#fff8e47a;color:#0c2722;font:500 16px/1.2 var(--viet91);padding:9px 10px;min-height:42px;
+ border:1px solid #65563763;border-bottom:2px solid #847448;box-shadow:none;border-radius:0
+}
+html body #tk77gate .tk77form input::placeholder{color:#5d604f}
+html body #tk77gate .tk77form input:focus{outline:2px solid #9b3925}
+html body #tk77gate .tk77err:empty{display:none}
+html body #tk77gate :is(.tk77note,.tk77err){color:#872416}
+html body #tk77gate .tk77row{margin-top:19px;gap:9px}
+html body #tk77gate .tk77row button{
+ background:#1a3d35;color:#fff0cb;border:0;box-shadow:0 2px #0a2923;
+ min-width:0;flex:1 0 43%;font:700 18px/1 var(--bang91);letter-spacing:.015em;
+ padding:10px 5px;min-height:43px
+}
+html body #tk77gate .tk77row .tk77go,html body #tk77day button#tk77claim{
+ background:var(--grain444),#ac3524;border:0;color:#fff0d7;box-shadow:0 2px #602618;text-shadow:none
+}
+html body #tk77gate .tk77or{color:#4b4c3b}
+html body #tk77gate .tk77fine{
+ color:#475044;font:500 12px/1.5 var(--viet91);padding:12px 0 0;border-top:1px dashed #837953;margin:16px 0 0
+}
+html body #tk77gate .tk77fine b{color:#683427}
+html body dialog#tk77day{background:var(--grain444),#122824;border:1px solid #647367;border-top:4px solid #df522b;box-shadow:0 6px 21px #080f11a8}
+html body dialog#tk77day .tk77week li{background:#0b1a1b;border:0;border-bottom:2px solid #39534b}
+@media(orientation:landscape) and (max-height:570px) and (min-width:550px){
+ html body dialog#tk77gate{width:min(94vw,750px);padding:11px 20px;font-size:12px;display:grid;grid-template-columns:36% 1fr;column-gap:20px}
+ html body dialog#tk77gate:not([open]){display:none}
+ html body dialog#tk77gate .tk77mark{position:static;width:max-content;grid-column:1;font-size:19px;transform:rotate(-3deg)}
+ html body #tk77gate :is(header,h2,.tk77lead){grid-column:1}
+ html body #tk77gate header{max-width:100%;margin-block:8px;font-size:10px}
+ html body #tk77gate .tk77form{grid-column:2;grid-row:1/5;align-self:center}
+ html body #tk77gate :is(.tk77fine,.tk77who,.tk77or){grid-column:1/-1}
+ html body #tk77gate .tk77fine{margin-top:9px;padding-top:6px;font-size:11px}
+ html body #tk77gate label{margin-block:3px}
+ html body #tk77gate .tk77row{margin-top:9px}
+}
+html body #tk77gate .tk77fine{display:block}
+html body #tk77gate header{white-space:normal;text-wrap:balance}
+html body #tk77day .tk77week li.now{background:#223e2c;border:1px solid #bbe88c;box-shadow:none}
+html body #tk77day .tk77week li.now b{color:#d6ffa5}
+/* The print on the map pins and the squad form matches the mission desk. */
+body #life72 .home86{
+ --steel90:var(--grain444),#0c2523;--rim90:0 2px 0 #050e11;
+ --acid86:#bfe48a
+}
+body #life72 .home86 .map87 button.pier72 :is(.disc72,strong){
+ background:var(--grain444),#102c28;
+ border:1px solid #d6ca9b;box-shadow:0 2px 0 #071416,0 3px 8px #04131388;
+ text-shadow:none;letter-spacing:0
+}
+body #life72 .home86 .map87 button.pier72 .disc72{background:#102624;border-color:var(--tint)}
+body #life72 .home86 .map87 :is(.disc72,.mission72 strong):before,
+body #life72 .home86 .map87 :is(.disc72,.mission72 strong):after{display:none}
+body #life72 .home86 .map87 button.mission72 :is(.disc72,strong){
+ background:var(--grain444),#a03721;border:1px solid #f8cd8a;color:#fff0c6
+}
+body #life72 .home86 .map87 button.pier72:hover strong,
+body #life72 .home86 .map87 button.pier72:focus-visible strong{outline:2px solid #ffe998;outline-offset:2px}
+body #life72 .home86 .plate72{filter:saturate(.83) contrast(1.04)}
+body #life72 .home86 .case86{
+ border:1px solid #68796a;border-left:4px solid #db522d;background:var(--grain444),#102923;
+ box-shadow:none;text-shadow:none
+}
+body #life72 .home86 .case86 p{color:#f7e7c5;border-top:1px dashed #c0ae7970}
+body #life72 .home86 .case86 .count86 i{transform:none}
+body #life72 .home86 .skyline72 button{box-shadow:none;border:1px solid #829280}
+body #doi75{border:1px solid #988e71;box-shadow:0 8px 40px #071512d9;background:var(--grain444),#122623}
+body #doi75 .wrap75,body #doi75 .form75{background-color:#122623}
+body #doi75 [data-hero],body #doi75 [data-seat],body #doi75 button{border-radius:1px;box-shadow:none}
+body #doi75 [data-seat][aria-pressed=true]{background:#254c40;border-color:#88c89f;box-shadow:none}
+body #doi75 [data-hero][aria-pressed=true]{outline:1px solid var(--hue)}
+body #doi75 footer button{background:#223b34;box-shadow:none}
+body #doi75 #doi75Confirm{background:var(--grain444),#ac3825;border-color:#b44b31;box-shadow:inset 0 -3px #792d1a}
+body #doi75 #doi75Confirm span{text-shadow:none}

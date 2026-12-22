@@ -1,0 +1,152 @@
+/* Đảo 08 · kem giấy, muội đèn, son đỏ. Keep text live for scaling, shortcuts
+   and the mission counter. The worn edges are decorative layers only. */
+#life72 .home86.isle10{
+ --coal107:#100e0d;--cream107:#f4d5a6;--inkRed107:#ee3624;
+ --tear107:polygon(0 8%,8% 3%,12% 6%,24% 3%,26% 6%,49% 1%,72% 5%,83% 1%,85% 5%,99% 2%,98% 23%,100% 32%,98% 45%,100% 53%,98% 62%,99% 93%,96% 96%,89% 92%,70% 98%,67% 96%,34% 100%,33% 97%,12% 99%,8% 94%,1% 98%,2% 74%,0 70%,2% 60%,0 51%,2% 46%,1% 37%,2% 30%);
+ --shade107:repeating-linear-gradient(113deg,#dfc39611 0 1px,transparent 1px 4px);
+ --fibres107:var(--grain444,none),repeating-linear-gradient(162deg,transparent 0 12px,#0001 13px,#fff1 14px,transparent 15px 27px);
+ --stock107:var(--fibres107),linear-gradient(107deg,#2d2119,#100f0d 26%,#1f1814 78%,#0b0908)
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107{
+ --pin98:#f8d3a6;--edge98:#d23724;--cant107:-2deg;
+ filter:drop-shadow(1px 2px #090402) drop-shadow(0 2px 3px #000b)
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107:is(.book87,.date86,.crew87){--cant107:1.9deg}
+#life72 .home86.isle10 .map87 button.pier72.ink107.mission72{--pin98:#ff6040;--cant107:-1.5deg}
+#life72 .home86.isle10 .map87 .leads105 g{opacity:1}
+#life72 .home86.isle10 .map87 .leads105 g path:first-child{stroke:#180e09;stroke-width:3.5}
+#life72 .home86.isle10 .map87 .leads105 g path:nth-child(2){stroke:#efd2a4;stroke-width:1.22}
+#life72 .home86.isle10 .map87 .leads105 [data-aim=mission] path:nth-child(2){stroke:#ff583c;stroke-width:1.8}
+#life72 .home86.isle10 .map87 .leads105 g circle:nth-of-type(2){fill:#cf271d;stroke:#ffebc0;stroke-width:1.25}
+#life72 .home86.isle10 .map87 .leads105 g circle:nth-of-type(3){fill:#fff1cc}
+#life72 .home86.isle10 .map87 button.pier72.ink107 :is(.disc72,strong){
+ background:none!important;border-color:transparent!important;box-shadow:none!important;overflow:visible!important;border-radius:0
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107 .disc72{
+ border:0;outline:none;isolation:isolate;pointer-events:none
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107 .disc72::before,
+#life72 .home86.isle10 .map87 button.pier72.ink107 .disc72::after{content:none!important}
+#life72 .home86.isle10 .map87 button.pier72.ink107 .disc72 svg.cut107{
+ display:block;position:absolute;inset:-12% auto auto -12%;width:124%;height:124%;
+ filter:none;stroke:none;overflow:visible;pointer-events:none;rotate:var(--cant107)
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107.mission72 .disc72 svg.cut107{
+ filter:drop-shadow(0 0 3px #c42713)
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107 strong{
+ position:relative;isolation:isolate;rotate:var(--cant107);z-index:2;
+ padding:.26em .67em .25em;letter-spacing:.024em
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107.mission72 strong{padding-inline:.78em}
+#life72 .home86.isle10 .map87 button.pier72.ink107 strong::before,
+#life72 .home86.isle10 .map87 button.pier72.ink107 strong::after,
+#life72 .home86.isle10 .dock92 button.ink107::before,
+#life72 .home86.isle10 .dock92 button.ink107::after{
+ content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--tear107);pointer-events:none;
+ rotate:0deg;transform:none;height:auto;width:auto;border:0;mask:none;box-shadow:none;opacity:1
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107 strong::before,
+#life72 .home86.isle10 .dock92 button.ink107::before{
+ inset:-1px;background:linear-gradient(101deg,#f9ddae 4%,#89623e 6%,#f8d799 15%,#a87a52 73%,#ffe8bb 90%)
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107 strong::after{
+ --stud107:radial-gradient(circle,#fee7b8 0 .06em,#130d09 .075em .13em,transparent .14em);
+ background:var(--stud107) left .03em center / .56em .56em no-repeat,
+   var(--stud107) right .03em center / .56em .56em no-repeat,var(--label107,var(--stock107));
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107.mission72,
+#life72 .home86.isle10 .map87 button.pier72.ink107:is([data-lit98],:focus-visible),
+body.ready82 #life72 .home86.isle10 .map87 button.pier72.ink107.goals72{
+ --label107:var(--shade107),var(--fibres107),linear-gradient(108deg,#9e2116,#dd2e1e 20%,#ad2115 80%,#651008)
+}
+#life72 .home86.isle10 .map87 button.pier72.ink107:focus-visible strong{outline:2px solid #fff1cc;outline-offset:2px}
+#life72 .home86.isle10 .map87.short105 button.pier72.ink107.mission72 strong{z-index:0}
+
+/* Ticket stubs use the same punches and pictograms as the map. */
+html body #life72 .l72isle.home86.isle10 .dock92 button.ink107{
+ display:flex;align-items:center;justify-content:center;isolation:isolate;
+ background:none!important;box-shadow:none!important;padding-inline:4% 5%!important;border:none!important;
+ gap:clamp(2px,.52vw,10px);filter:drop-shadow(0 2px 1px #000b);overflow:visible
+}
+html body #life72 .l72isle.home86.isle10 .dock92 button.ink107 svg.cut107{
+ display:block!important;flex:0 0 auto;width:25%;height:auto;max-width:44px;max-height:90%;
+ pointer-events:none;filter:drop-shadow(1px 1px #000);stroke:none;rotate:-3deg;transform:scale(1.1)
+}
+#life72 .home86.isle10 .dock92 button.ink107::before{inset:1px}
+#life72 .home86.isle10 .dock92 button.ink107::after{
+ inset:2px;
+ background:repeating-linear-gradient(122deg,#e94831 0 3px,#571611 3px 5px) left center / 5% 100% no-repeat,
+ var(--shade107) left center/37% 100% no-repeat,
+ var(--stock107)
+}
+#life72 .home86.isle10 .dock92 button.ink107 span{min-width:0;text-align:left}
+#life72 .home86.isle10 .dock92 button.ink107 b{font-size:clamp(14px,1.62vw,24px);letter-spacing:.025em}
+#life72 .home86.isle10 .dock92 button.ink107 small{color:#f2ce98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#life72 .home86.isle10 .quick997 button{
+ color:white!important;border:1px solid #977059!important;border-radius:1px!important;
+ background:linear-gradient(132deg,#e04c2e 0 4px,transparent 5px) left top/9px 9px no-repeat,var(--stock107)!important;box-shadow:inset 0 -2px #050302!important;text-align:center;justify-content:center;
+}
+#life72 .home86.isle10 .log87 .case86.now991{
+ background:linear-gradient(88deg,#170f09eb,#0b0909e8),var(--shade107)!important;
+ border-color:#92674b!important;border-left:4px solid #ce2c1f!important;
+ box-shadow:inset 0 0 0 1px #160d0a,0 2px #070505!important;
+}
+#life72 .home86.isle10 .skyline72 button.ink107{
+ background:var(--stock107)!important;box-shadow:0 2px #090403!important;border-color:#dbb080!important
+}
+#life72 .home86.isle10 .skyline72 button.ink107 .cut107{
+ display:block;pointer-events:none;stroke:none;width:83%;height:83%;margin:auto
+}
+#life72 .home86.isle10 .skyline72 button.exitIsland72.ink107 .cut107{width:68%;height:68%}
+#life72 .home86.isle10 .skyline72 .week72 .now{background:#bd281b;color:#fff}
+#life72 .home86.isle10 .skyline72 .shift72{color:#f4d4a9}
+html body #life72 .home86.isle10 :is(.dock92,.quick997,.skyline72) button:is(:focus-visible,:hover){
+ outline:2px solid #f8dbaa!important;outline-offset:-1px;filter:brightness(1.25)
+}
+@layer v10-lettering{
+ @media(forced-colors:none){
+  html body #life72 .l72isle.home86.isle10 :is(.pier72.ink107 strong,.dock92 button.ink107 b,.quick997 button,.task991 b,.task991 small,.date72 h2,.date72 small,.week72 .now){
+    color:#fff!important;-webkit-text-fill-color:currentColor!important;font-family:ButDe444,BangDo444,sans-serif!important;
+   font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+   -webkit-text-stroke:0!important;text-shadow:none!important;
+  }
+ }
+}
+/* Follow the cut edge for keyboard focus instead of drawing a second square
+   around the air between a stamp and the label. */
+@media (forced-colors:none) {
+ html body #life72 .home86.isle10:has(#lifeTitle72) .map87 button.pier72.ink107:focus-visible{
+  outline:none!important;filter:drop-shadow(1px 1px 0 #090404) drop-shadow(0 0 4px #ffa34fb8)
+ }
+ html body #life72 .home86.isle10 .map87 button.pier72.ink107:focus-visible strong{outline:none}
+ html body #life72 .home86.isle10 .map87 button.pier72.ink107:focus-visible strong::before{
+  inset:-2px;background:#ffe8bc
+ }
+}
+
+#life72 .home86.isle10 .map87 button.pier72.ink107:not(.mission72) strong{font-size:max(14px,1.07em);letter-spacing:.009em}
+
+@media(max-width:359px){
+ #life72 .home86.isle10 .map87 button.pier72.ink107:not(.mission72) strong{font-size:1.05em}
+ #life72 .home86.isle10 .dock92 button.ink107 b{font-size:13px;letter-spacing:0}
+}
+@media(max-width:620px) and (max-height:425px){
+ #life72 .home86.isle10 .quick997 button{font-size:11px;line-height:1.05}
+ #life72 .home86.isle10 .dock92 button.ink107 b{font-size:12px;letter-spacing:0}
+ #life72 .home86.isle10 .dock92 button.ink107 small{font-size:10px}
+}
+@media(max-width:1080px){
+ body.keyboard59 #life72 .home86.isle10 .quick997 button .keyHint59{top:-8px!important;right:-2px!important}
+ body.keyboard59 #life72 .home86.isle10 :is(.dock92 button,.case86.now991) .keyHint59{top:-5px!important;right:0!important}
+}
+
+body.keyboard59 #life72 .home86.isle10 .skyline72 button.ink107 .keyHint59{
+ top:-3px!important;right:-4px!important
+}
+body.keyboard59 #life72 .home86.isle10 .map87.short105 .mission72 .keyHint59{
+ left:-7px!important;right:auto!important;top:0!important
+}
+body.keyboard59 #life72 .home86.isle10 button:focus .keyHint59{
+ color:#fff!important;border-color:#ffdcb8!important;background:#a9291b!important
+}

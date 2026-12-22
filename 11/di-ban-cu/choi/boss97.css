@@ -1,0 +1,85 @@
+/* Kẹp hàm. The camera moves the scene only. The plate and skip target are
+   attached to the playfield so neither is magnified with the creature. */
+#app #viewport.bossZoom97 > :not(#game,#bossIntro97),
+body:has(#viewport.bossZoom97) :is(#keyboard,#touch,#supportDock,#q444SongName,#wire790,#q444Film,#u4,#u4info,#a5perk,#ldRadio,.b4card){
+ visibility:hidden!important;pointer-events:none!important
+}
+#app #viewport #bossIntro97[hidden]{display:none!important}
+#app #viewport #bossIntro97{
+ --boss-ink:#ff5c3a;--boss-glow:#ffcc76;--zoom97:1;--age97:0;
+ position:absolute;z-index:97;inset:0;pointer-events:auto;isolation:isolate;
+ display:block;overflow:hidden;container-type:size;
+ background:linear-gradient(#020404a1,transparent 20% 46%,#04050470 70%,#020403d6),
+ radial-gradient(ellipse at 50% 39%,transparent 24%,#04030232 49%,#060504d0 94%);
+ opacity:clamp(0,calc(var(--zoom97)*2.2),1);
+ font-family:var(--ben95);font-weight:800;color:#fff2ca;
+ user-select:none;touch-action:none
+}
+#bossIntro97:before,#bossIntro97:after{
+ content:'';position:absolute;inset:0 0 auto;height:6%;
+ background:linear-gradient(#020202 0 90%,#171412 90% 94%,#020201 94% 97%,transparent),
+ linear-gradient(90deg,transparent,var(--boss-ink) 28%,#fff7c7 50%,var(--boss-ink) 72%,transparent);
+ transform:scaleY(var(--zoom97));transform-origin:top;pointer-events:none
+}
+#bossIntro97:after{inset:auto 0 0;transform:scaleY(calc(0 - var(--zoom97)));transform-origin:center}
+#bossIntro97 .plate97{
+ --width97:min(87cqw,100cqh,874px);
+ width:var(--width97);height:calc(var(--width97)*.337);
+ position:absolute;left:50%;top:73%;margin:0;
+ transform:translate(-50%,calc(-46% + (1 - var(--zoom97))*17%));
+ background:url(assets/ham97.webp) center/100% 100% no-repeat;
+ filter:drop-shadow(0 4px 7px #000b);color:inherit;container-type:inline-size
+}
+#bossIntro97 .plate97:before{
+ content:'';position:absolute;width:10%;height:28%;left:9.4%;top:25%;mix-blend-mode:screen;
+ background:radial-gradient(ellipse,#fff1bc 0 3%,#ff301bae 6%,#ff070734 27%,transparent 70%)
+}
+#bossIntro97 .plate97:after{
+ content:'';position:absolute;left:26%;width:55%;height:1.2%;top:68.4%;
+ transform:scaleX(calc(1 - var(--age97)));transform-origin:left;
+ box-shadow:0 0 8px var(--boss-ink);
+ background:linear-gradient(90deg,#ff3217, var(--boss-ink) 89%,#ffd89b 99%,white)
+}
+#bossIntro97 .plate97 :is(.name97,.class97,.tag97){
+ position:absolute;left:21.5%;right:11.7%;display:block;white-space:nowrap;
+ margin:0;padding:0;text-align:center;line-height:1.1;
+ text-shadow:1px 2px #080504;transform:translateY(-50%)
+}
+#bossIntro97 .plate97 .class97{
+ top:32%;font:800 clamp(12px,2.15cqw,18px)/1.12 var(--ben95);color:#cfff65;letter-spacing:.14em
+}
+#bossIntro97 .plate97 .class97:before,#bossIntro97 .plate97 .class97:after{
+ content:'';display:inline-block;vertical-align:middle;width:6.7%;height:.38em;
+ margin-inline:.85em;transform:skewX(-24deg);background:repeating-linear-gradient(90deg,var(--boss-ink) 0 3px,transparent 3px 5px)
+}
+#bossIntro97 .plate97 .name97{
+ top:45.6%;font:800 6.05cqw/1 var(--ben95);color:#fff4cf;
+ text-shadow:.018em .042em #7d1b0c,.04em .08em #16070c,0 0 .36em #ff512042;letter-spacing:.038em
+}
+#bossIntro97[data-title-size=long] .name97{font-size:5.58cqw}
+#bossIntro97[data-title-size=epic] .name97{font-size:4.66cqw;letter-spacing:.018em}
+#bossIntro97 .plate97 .tag97{
+ top:59.5%;font:600 clamp(12px,2.37cqw,19px)/1.12 var(--face);color:#ffe3c3;letter-spacing:.035em
+}
+#bossIntro97 button.skip97{
+ position:absolute;z-index:2;right:max(4%,env(safe-area-inset-right));top:max(7.5%,env(safe-area-inset-top));
+ min-height:40px;min-width:79px;cursor:pointer;padding:4px 14px;border:1px solid #907259;
+ background:var(--plate58,#131918);box-shadow:var(--mould96);color:#fff4d3;
+ font:800 clamp(13px,1.13vw,17px)/1.25 var(--ben95);letter-spacing:.06em;touch-action:manipulation
+}
+#bossIntro97 button.skip97:is(:focus-visible,:hover,:active){color:#deff92;border-color:#d8ff84}
+@container(max-aspect-ratio:5/4){
+ #bossIntro97 .plate97{--width97:min(99cqw,750px);height:calc(var(--width97)*.43);top:70%}
+ #bossIntro97 .plate97 .class97{font-size:max(11px,2.82cqw);letter-spacing:.06em}
+ #bossIntro97 .plate97 .name97{font-size:7.6cqw}
+ #bossIntro97[data-title-size=long] .plate97 .name97{font-size:6.4cqw}
+ #bossIntro97[data-title-size=epic] .plate97 .name97{font-size:5.3cqw}
+ #bossIntro97 .plate97 .tag97{font-size:max(11px,3.15cqw);letter-spacing:0}
+}
+@container(max-height:530px) and (min-aspect-ratio:5/4){
+ #bossIntro97 .plate97{--width97:min(89cqw,116cqh);height:calc(var(--width97)*.403);top:73%}
+ #bossIntro97 .plate97 .class97{font-size:clamp(10px,2.74cqw,14px);letter-spacing:.06em}
+ #bossIntro97 .plate97 .tag97{font-size:clamp(11px,3.12cqw,16px)}
+}
+body.ui57-contrast #bossIntro97 .plate97 :is(.class97,.name97,.tag97){color:#fff}
+#bossIntro97[data-still=true] .plate97:after{transform:none}

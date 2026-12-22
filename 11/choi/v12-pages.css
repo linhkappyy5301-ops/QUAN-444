@@ -1,0 +1,243 @@
+/* Đảo 08  •  Con dấu, sổ tay, phiếu hẹn.
+   Retain all responsive, native dialog and keyboard behaviour of the islands.
+   The field layer of job minigames owns its hit grid and colour feedback. */
+@layer q12-pages {
+@media (forced-colors:none) {
+ :is(#life72:not(.atlas72),#mission991,#tour788,#prologue444,#guide59,#settings57,#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80) {
+  --p12-edge:polygon(0 0,calc(100% - 8px) 0,100% 7px,100% 100%,5px 100%,0 calc(100% - 4px));
+  --p12-hatch:repeating-linear-gradient(177deg,transparent 0 3px,#bd8b550a 3px 4px);
+  --p12-label:var(--p12-hatch),var(--q12-iron);
+  --p12-shade:linear-gradient(0deg,#110c09 0%,#0f0c09d9 22%,#120c0777 50%,#110e0bd9 99%);
+  --gold:#efba72!important;--pearl:var(--q12-paper)!important;--fade:#eacb9d!important;
+  --sea:#ebc18d!important;--edge:#95613899!important;--leaf:#f4d599!important;
+  color:var(--q12-paper)!important;text-shadow:none!important;
+ }
+ :is(#settings57,#guide59,#mission991,#life72:not(.atlas72),#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80,.note788) {
+  background:var(--p12-label)!important;border:1px solid var(--q12-seam)!important;
+  border-radius:0!important;border-image:none!important;box-shadow:0 10px 44px #080503ba!important;
+  clip-path:var(--p12-edge);
+ }
+ :is(#settings57,#guide59,#mission991,#life72:not(.atlas72),#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80)::backdrop {background:rgba(11,8,5,.76)!important}
+ :is(#settings57,#guide59,#mission991,#life72:not(.atlas72),#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80)::before,
+ :is(#settings57,#guide59,#mission991,#life72:not(.atlas72),#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80)::after{content:none!important}
+ :is(#settings57,#mission991,#guide59,#tour788,#prologue444,#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80,#life72:not(.atlas72)) button:not(.field79 *,[data-goal80],.alley86>div>button,.l72pad,.choices79 button) {
+  background:var(--q12-dark)!important;box-shadow:none!important;
+  border:1px solid #b17b46a1!important;border-radius:0!important;
+  clip-path:var(--p12-edge)!important;color:#fff3d4!important;text-shadow:none!important;
+ }
+ :is(#settings57,#mission991,#guide59,#tour788,#prologue444,#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80,#life72:not(.atlas72)) button:is([aria-selected=true],[aria-pressed=true],.go78,.go991,.l72primary,.primary788,.henYes82,.tk77go,#proNext,#settings57 form>button:last-child):not(.field79 *,[data-goal80]) {
+  background:var(--q12-paint)!important;clip-path:var(--q12-brush)!important;color:white!important;
+  border:1px solid #b24b2c!important;
+ }
+ :is(#settings57,#mission991,#guide59,#tour788,#prologue444,#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80,#life72:not(.atlas72)) button:enabled:not(.field79 *):is(:focus-visible,:hover) {
+  outline:2px solid #ffdda2!important;outline-offset:-3px!important;
+  border-color:var(--q12-seam)!important;
+ }
+ :is(#settings57,#mission991,#guide59,#tour788,#prologue444,#observe62,#hd78quick,#hd78guide,dialog[id^=tk77],#file80,#life72:not(.atlas72)) :is(h2,h3,header,p,small,b,strong,span,dt,dd) {
+  text-shadow:none!important;
+ }
+ #life72:not(.atlas72) :is(.l72wrap>header,.l72wrap>footer,.goals794>header,.goals794>footer,.alley86>header,.day801>header,.day801>footer,.ve79,.host79:not(.sauHost112)),#hd78guide>:is(header,footer),#mission991 header {
+  background:var(--q12-dark)!important;box-shadow:none!important;border-color:var(--q12-rule)!important;border-radius:0!important
+ }
+ #life72:not(.atlas72) :is(.l72wrap>header,.l72wrap>footer,.goals794>header,.goals794>footer,.alley86>header,.ve79)::after,
+ #life72:not(.atlas72) :is(.l72wrap>header,.l72wrap>footer,.goals794>header,.goals794>footer,.alley86>header,.ve79)::before {content:none!important}
+ #life72:not(.atlas72) :is(.l72wrap>header,.alley86>header,.goals794>header,.ve79) {
+  border-bottom:1px solid var(--q12-seam)!important;padding-inline:clamp(5px,1.1vw,16px)!important
+ }
+ #life72:not(.atlas72) :is(.l72wrap>header strong,.l72wrap>header small,.l72wrap>footer span,.l72note,.l72head small,.goals794>footer span,.alley86 header strong,.ve79 strong,.henPrize82,.l72crew button small,.l72row>small,.l72panel #l72status) {color:#eec48c!important}
+ #life72:not(.atlas72) :is(.l72crew button small,.l72pad small,.alley86>div button small,.l72talk p,.henVoice82 p,.l72caption p,.talk79>p){color:var(--q12-paper)!important}
+ #life72:not(.atlas72) :is(.l72wrap,.alley86,.track80,.day801,.viec79,.hen82){background:var(--q12-dark)!important}
+ #life72:not(.atlas72) :is(.l72panel,.henCard82,.day801 .shifts801 article,.sets801 section,.scene794 header,.scene794 footer,.host79:not(.sauHost112)) {
+  background:var(--p12-label)!important;border-color:var(--q12-rule)!important;border-radius:0!important;box-shadow:none!important
+ }
+ #life72:not(.atlas72) :is(.l72head h2,.henCard82 h2,.end86 h2,.goals794 h2,.alley86 h2,.ve79 h2),#guide59 h2,#mission991 h2,#hd78guide h2,#settings57 h2 {
+  font-family:ButDe444,BangDo444,sans-serif!important;letter-spacing:0!important;
+  text-transform:uppercase!important;line-height:1.16!important;
+ }
+ #life72:not(.atlas72) :is(.l72head,.henVoice82){border-color:var(--q12-rule)!important}
+ #life72:not(.atlas72) .l72head {border-bottom:1px solid var(--q12-rule);padding-bottom:.24em}
+ /* Black transfer on a piece of ruled manila. Date and status remain visible. */
+ #mission991 article,#life72:not(.atlas72) :is(.l72entries,.l72receipt) {
+  background:repeating-linear-gradient(178deg,transparent 0 24px,#68362014 24px 25px),var(--q12-card)!important;
+  padding:clamp(9px,1.5vmin,15px)!important;clip-path:var(--q12-edge);
+  color:#2d1d13!important;--heading106:var(--q12-red)!important;
+  border:0!important;border-left:5px solid var(--q12-red)!important;box-shadow:none!important
+ }
+ #mission991 article :is(small,p),#life72:not(.atlas72) :is(.l72entries,.l72receipt) :is(p,span,small){
+  color:#3e2719!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important
+ }
+ #mission991 article h3,#life72:not(.atlas72) :is(.l72entries,.l72receipt,.l72cassette) b {
+  color:var(--q12-red)!important;--heading106:var(--q12-red)!important;-webkit-text-fill-color:currentColor!important
+ }
+ #life72:not(.atlas72) .l72entries>div {background:none!important;border-color:#6a3b274d!important;border-left:0!important;box-shadow:none!important}
+ #mission991 header {background:none!important}
+ #mission991 footer {color:var(--q12-paper)!important}
+ #mission991 .pair991 button,#life72:not(.atlas72) :is(.henActions82 button,.l72primary),#settings57 form>button:last-child {
+  font-family:ButDe444,BangDo444,sans-serif!important;line-height:1.25!important
+ }
+ #life72:not(.atlas72) :is(.henMeta82,.l72caption>small),#prologue444 header small,#mission991 header small {
+  display:inline-flex!important;align-items:center;width:fit-content;padding:.19em .66em;
+  background:var(--q12-paint)!important;color:white!important;clip-path:var(--q12-brush);letter-spacing:.05em!important
+ }
+ #life72:not(.atlas72) :is(.henBar82>small,.l72sign,.scene794 header small){
+  background:var(--q12-dark)!important;border:1px solid var(--q12-seam)!important;clip-path:var(--p12-edge);
+  border-radius:0!important;padding:.36em .6em!important;box-shadow:none!important
+ }
+ #life72 .l72sign i{background:var(--q12-clay)!important;box-shadow:none!important}
+ #life72 .l72sky,#life72 .henSky82 {
+  opacity:1!important;filter:none!important;transform:none!important;
+  background:linear-gradient(0deg,#150e09ed,#130d0633 54%,#1e0f072a),var(--q12-island) center 41%/cover!important
+ }
+ #life72 .henSky82 {background:linear-gradient(0deg,#100904ef,#2b12051a 65%),url(v10-private/market.webp) 54% center/cover!important}
+ #life72 .henDone82 .henSky82 {background:linear-gradient(0deg,#100904ef,#2b12051a 65%),var(--q12-island) 25% center/cover!important}
+ #life72 [data-screen=radio] .l72sky,#life72 [data-screen=studio] .l72sky {
+  background:linear-gradient(0deg,#100d09f2,#2a1f0c5c),url(v10-private/forge.webp) center/cover!important;
+ }
+ #life72 [data-screen=story] .l72sky,#life72 [data-screen=result] .l72sky,#prologue444 .ground103{
+  background:linear-gradient(0deg,#100d09dc,#2a1f0c2f 72%,#100c0a99),url(v10-private/pho.webp) 48% center/cover!important;
+ }
+ #life72 .l72scene,#life72 .henStage82 {background:var(--q12-dark)!important}
+ #life72 .l72scene .l72glow {display:none!important}
+ #life72 .l72scene .l72caption {
+  background:linear-gradient(transparent,#0f0b08db 18%,#100d09f5)!important;
+  color:var(--q12-paper)!important
+ }
+ #life72 .l72caption p {font-size:clamp(16px,min(2.55vh,2.2vw),24px)!important;line-height:1.26!important}
+ #life72 .henGround82 img {filter:drop-shadow(0 5px 2px #120a07b0)!important}
+ #life72 .l72scene:has(#l72actor)::before,#life72 .henStage82::before{
+  content:"";position:absolute;z-index:-1;bottom:0;left:0;right:0;height:29%;
+  background:linear-gradient(174deg,#94644326,#150e0929 24%,#0d0a08),repeating-linear-gradient(102deg,#2b2016 0 2px,#51412e 3px 6px,#3a2f20 8px 41px);
+  border-top:3px solid #95623e;box-shadow:0 -5px #130d08,0 -7px #603e27;pointer-events:none
+ }
+ #life72 .henStage82::before{height:14%}#life72 .henDone82 .henStage82::before{height:23%}
+ #life72:not(.atlas72) :is(.l72talk,.l72pad,.l72song,.status79,#l72station,.line794,.prize79,.station79,.samples788 article,.samples788>button,.index80) {
+  background:var(--q12-dark)!important;box-shadow:none!important;border:1px solid var(--q12-rule)!important;
+  border-left:3px solid var(--q12-clay)!important;border-radius:0!important;color:var(--q12-paper)!important
+ }
+ #life72 .l72pad {clip-path:var(--p12-edge)}
+ #life72 #l72station :is(b,small,span){color:var(--q12-paper)!important}
+ #life72 .l72cassette {border-radius:2px!important;box-shadow:3px 6px #0c0705b0!important}
+ #life72 .l72cassette>div {background:linear-gradient(178deg,transparent 0 53%,#8d2315 53% 61%,#ae4b23 61% 68%,#ad7b37 68% 74%,transparent 74%),var(--q12-card)!important;border-radius:1px!important}
+ #life72 .l72cassette>div small {color:#5b381c!important}
+ #life72 .l72crew button :is(.l72face,.voice444)::before,#life72 .l72crew .l72face,#life72 .host79:not(.sauHost112) img{
+  border:1px solid var(--q12-seam)!important;box-shadow:none!important;border-radius:0!important;clip-path:var(--p12-edge)
+ }
+ #life72 .l72crew button .voice444 {--portrait444:clamp(42px,7.5dvh,70px)}
+ #life72 .l72crew button .voice444::before{box-sizing:border-box}
+ #life72 .l72crew button:has(.l72face) img {filter:sepia(.43) saturate(.85) contrast(1.08)}
+ #life72 .viec79 .talk79 .host79{background:none!important}
+ #life72 .viec79 .talk79 .sauTask112 b{font-family:ButDe444,BangDo444,sans-serif!important;color:white!important}
+ #life72 .viec79 .talk79 .sauTask112{color:var(--q12-paper)!important;line-height:1.24!important;text-wrap:pretty}
+ #life72 .viec79 .prize79 :is(b,small){color:var(--q12-paper)!important}
+ #life72 .viec79 .field79 {border-color:var(--q12-rule)!important;box-shadow:none!important;border-radius:0!important}
+ #life72 .end86 {background:linear-gradient(0deg,#120e0bf5,#160f0966),var(--q12-island) center/cover!important}
+ #life72 .end86>div{background:var(--q12-iron)!important;border-left-color:var(--q12-clay)!important}
+ /* Eight letters of commission and the six activities use the same printing blocks. */
+ #life72 :is(.track80,.alley86)>div>button {
+  --p12-crop:26%;--p12-art:url(v10-private/pho.webp);--p12-tone:#3d291960;
+  color:var(--q12-paper)!important;box-shadow:none!important;border-radius:0!important;
+  clip-path:var(--p12-edge);border:1px solid #a46b3fd1!important;
+  background:var(--q12-dark)!important;isolation:isolate;position:relative;overflow:hidden
+ }
+ #life72 :is(.track80,.alley86)>div>button:nth-child(2n){--p12-art:url(v10-private/forge.webp);--p12-tone:#69341c40;--p12-crop:72%}
+ #life72 :is(.track80,.alley86)>div>button:nth-child(3n){--p12-art:url(v10-private/market.webp);--p12-tone:#361c1854;--p12-crop:15%}
+ #life72 :is(.track80,.alley86)>div>button:nth-child(4n){--p12-art:var(--q12-island);--p12-crop:82%}
+ #life72 :is(.track80,.alley86)>div>button::before {
+  content:""!important;position:absolute;inset:0;z-index:-3;pointer-events:none;
+  border:0!important;opacity:1!important;filter:none!important;
+  background:var(--p12-shade),var(--q12-score),var(--p12-art) var(--p12-crop) 43%/cover no-repeat!important
+ }
+ #life72 :is(.track80,.alley86)>div>button::after{
+  content:""!important;position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--p12-hatch),repeating-linear-gradient(112deg,#a53c22 0 4px,transparent 4px 7px) top left/33px 4px no-repeat!important;
+  box-shadow:none!important;border:none!important;opacity:1!important;
+ }
+ #life72 :is(.track80,.alley86)>div>button:is([aria-pressed=true],:focus-visible,:enabled:hover){
+  border-color:#f4bc75!important;box-shadow:inset 0 -4px var(--q12-clay)!important
+ }
+ #life72 :is(.track80,.alley86)>div>button:is([aria-pressed=true],:focus-visible,:enabled:hover)::after{
+  background:repeating-linear-gradient(112deg,#c6482a 0 4px,transparent 4px 7px) top left/100% 4px no-repeat!important
+ }
+ #life72 :is(.track80,.alley86)>div>button .plateP12 {
+  display:block;fill:none!important;stroke:none!important;width:auto!important;flex:none!important;
+  height:clamp(43px,12.8dvh,128px)!important;max-width:66%;filter:none!important;pointer-events:none;transform:rotate(-6deg)
+ }
+ #life72 :is(.track80,.alley86)>div>button:nth-child(2n) .plateP12 {transform:rotate(6deg)}
+ #life72 .track80>div>button .plateP12 {position:absolute;left:50%;top:43%;height:44%!important;translate:-50% -50%;z-index:-2}
+ #life72 .track80>div>button :is(small,strong,b){text-shadow:none!important;color:white!important}
+ #life72 .track80>div>button strong{line-height:1.18!important;background:var(--q12-paint)!important;color:#fff9e4!important;padding:.13em .48em;clip-path:var(--q12-brush);white-space:nowrap}
+ #life72 .track80>div>button small {text-wrap:pretty!important;color:var(--q12-paper)!important;white-space:normal!important}
+ #life72 .track80>div>button i {background:linear-gradient(to right,var(--q12-clay) var(--pct),#705139 var(--pct))!important;border-radius:0!important}
+ #life72 .alley86>div>button:disabled {opacity:.74!important;filter:saturate(.4)!important}
+ /* Prologue, guidance, and printed tabs. */
+ #prologue444 .ferry103 {background:var(--q12-island) center 37%/cover no-repeat!important}
+ #prologue444 section,.note788 {background:var(--q12-iron)!important;box-shadow:none!important;border:1px solid var(--q12-seam)!important;border-inline-start:5px solid var(--q12-clay)!important;clip-path:var(--p12-edge);color:var(--q12-paper)!important}
+ #prologue444 #proWords,#tour788 #text788 {color:var(--q12-paper)!important}
+ #tour788 .row788 svg,#tour788 #text788 b {color:#f9c077!important}
+ #tour788 .bar788 i {background:#5a4531!important}#tour788 .bar788 .filled788 {background:#d05334!important}
+ #tour788 .aim788{border-radius:0!important;border-color:#ffca89!important}
+ #guide59 .h60cover {background:linear-gradient(#0d0b08da,#120b05a1),var(--q12-island) center/cover!important}
+ #guide59 kbd,#hd78guide kbd,#hd78quick kbd{background:var(--q12-dark)!important;box-shadow:none!important;border-color:var(--q12-seam)!important;border-radius:0!important;color:var(--q12-paper)!important}
+ #hd78guide :is(.body78,.body78>div,.body78 li,.body78 dl>div,.body78 p,.tabs78),#hd78quick :is(article,li),#file80 :is(article,section,nav,.notes80),#guide59 :is(nav,section,li){
+  background:var(--q12-dark)!important;box-shadow:none!important;border-color:var(--q12-rule)!important;border-radius:0!important;color:var(--q12-paper)!important
+ }
+ #hd78guide :is(dd,p,b,dt,.body78 strong),#hd78quick :is(dd,p,b,dt),#guide59 dt,#file80 dd,#file80 dt {color:var(--q12-paper)!important}
+ #hd78guide :is(dt,.body78 strong),#hd78quick dt,#guide59 dt {color:#edb47e!important}
+ /* The switches are two positions of a metal lever, never a glowing capsule. */
+ #settings57[open] {width:min(93vw,610px)!important;padding:clamp(13px,2.55dvh,26px)!important}
+ #settings57 #settingsHeader{color:white!important;--heading106:white;display:flex!important;align-items:center;justify-content:space-between;gap:1em;font-size:clamp(25px,4.5dvh,39px)!important;margin:0 0 .22em!important}
+ #settings57 #settingsHeader::after {content:"444"!important;font-family:ButDe444,BangDo444,sans-serif!important;font-size:.86em!important;letter-spacing:.02em;color:#fff!important;-webkit-text-fill-color:white!important;display:block!important;background:var(--q12-paint)!important;padding:.06em .7em .1em;clip-path:var(--q12-brush);width:auto!important;height:auto!important;position:static!important;transform:rotate(-3deg)!important}
+ #settings57 form label {border-color:var(--q12-rule)!important;cursor:pointer}
+ #settings57 form label b {font-size:clamp(15px,2.8dvh,20px)!important}
+ #settings57 form label small {color:#ebcc9f!important;line-height:1.22!important}
+ #settings57 input[role=switch] {width:51px!important;height:28px!important;margin-inline:2px!important;border:1px solid #bb8c5a!important;border-radius:0!important;background:#100e09!important;box-shadow:none!important;appearance:none!important;padding:3px!important}
+ #settings57 input[role=switch]::after{width:18px!important;height:20px!important;background:var(--q12-card)!important;clip-path:var(--p12-edge);box-shadow:none!important;border-radius:0!important;transform:translateX(0)!important}
+ #settings57 input[role=switch]:checked {background:var(--q12-paint)!important}
+ #settings57 input[role=switch]:checked::after{background:#fff3ca!important;transform:translateX(24px)!important}
+ #settings57 input:focus-visible{outline:2px solid #ffdea4!important;outline-offset:2px!important}
+ #settings57 :is(#scoreVolume63,#scoreValue63) {accent-color:#d75133!important;color:var(--q12-paper)!important}
+ #settings57 #tk77set {border-top:1px solid var(--q12-rule)!important;background:none!important}
+ #settings57 form #tk77chip :is(.tk77n,.tk77o) {color:#f0cc8c!important;border:0!important;background:none!important}
+ #settings57 form #tk77chip {grid-column:auto!important;gap:4px!important;padding-inline:.24em!important}
+ #settings57 form #observe62Open {grid-column:auto!important}
+ #settings57 form #tk77set .tk77btns button.tk77red {color:#fff!important;border-color:var(--q12-clay)!important}
+ dialog[id^=tk77] :is(label,li,.tk77lead,.tk77acc,.tk77box,.tk77mark),#observe62 :is(li,article,section,p,small,form,label,input,textarea) {color:var(--q12-paper)!important;border-color:var(--q12-rule)!important;border-radius:0!important;background:var(--q12-dark)!important;box-shadow:none!important}
+ #q444SongName {background:var(--q12-dark)!important;color:var(--q12-paper)!important;border:1px solid var(--q12-rule)!important;border-left:4px solid var(--q12-clay)!important;box-shadow:none!important;border-radius:0!important}
+ #q444SongName i {background:#e9c994!important}
+ #life72 .l72scene:after{background:linear-gradient(#110c09a3,transparent 20%,transparent 70%,#120d09a3)!important}
+ #life72 .alley86>div>button[data-life=meet] .plateP12{height:clamp(22px,5dvh,47px)!important}
+ #hd78guide .body78 h3{background:#3e291a!important;border-left:3px solid var(--q12-clay)!important;box-shadow:none!important}
+ #settings57 form>button:last-child{grid-column:1/-1!important}
+ @media(orientation:portrait){
+  #life72 .l72scene:has(#l72actor) .l72caption{background:radial-gradient(ellipse 69% 100% at bottom left,#110c09f7 0 56%,#100c09c9 75%,transparent 100%)!important}
+ }
+ @media(orientation:landscape){
+  #life72 :is([data-screen=book],[data-screen=crew]) #l72actor{left:69%!important;image-rendering:pixelated}
+  #life72 :is([data-screen=book],[data-screen=crew]) .l72sky{background-position:64% center!important}
+ }
+ @media(orientation:landscape) and (max-height:550px){
+  #life72 .l72scene:has(#l72actor)::before{height:33%}
+  #settings57[open]{width:min(95vw,830px)!important;padding:8px 13px!important}
+  #settings57 #settingsHeader{font-size:21px!important;margin-bottom:2px!important}
+  #settings57 form label{padding-block:3px!important}
+ }
+ @media(max-width:480px){
+  #settings57[open]{padding:8px 12px!important}
+  #settings57 form{gap:3px 8px!important}
+  #settings57 form label{padding-block:4px!important}
+  #settings57 form :is(#tk77chip,#observe62Open){grid-column:1/-1!important;min-height:34px!important}
+  #settings57 form #tk77chip .tk77n{max-width:46%!important}
+ }
+ @media(orientation:portrait) and (max-height:700px){
+  #life72 .l72scene:has(#l72actor) .l72caption{background:linear-gradient(90deg,#110c09f7 0 44%,#100c09c9 56%,transparent 65%)!important;height:100%!important}
+  #life72 .l72scene:has(#l72actor) .l72sign {inset:5px 5px auto auto!important;max-width:40%!important;font-size:11px!important}
+  #life72 .l72caption p{font-size:14px!important;line-height:1.15!important}
+  #settings57[open] form>label small{font-size:12px!important;line-height:1.12!important}
+  #settings57[open] form>label{padding-block:2px!important}
+ }
+ @media(max-width:364px),(max-height:352px){
+  #life72 .track80>div>button .plateP12{height:30%!important;top:37%}
+  #life72 .track80>div>button small{font-size:12px!important}
+ }
+}
+}

@@ -1,0 +1,308 @@
+/* QUẬN 444 • Mặt đồng hồ bến đêm
+   The live HUD owns all geometry, key bindings and progress values. No effect
+   layers above the playfield, no additional assets, timers or draw calls. */
+body.u4:not(.ui57-contrast) #app #viewport,
+body.u4:not(.ui57-contrast) #wire790.air790,
+body.u4:not(.ui57-contrast) #q444SongName.inBattle {
+ --h90-pearl:#fff4da; --h90-gold:#ffcf86; --h90-jade:#a8ffcc;
+ --h90-seam:#c1945f;
+ --foil95:linear-gradient(125deg,#fff0ad,#b07640 17%,#ffdd95 32%,#92603b 59%,#53301d 84%,#ffd483);
+ --score95:repeating-linear-gradient(-52deg,#ffe1a817 0 1px,transparent 1px 4px);
+ --ink95:linear-gradient(111deg,#28353aef,#071116f7 41%,#0b161aea 78%,#1c2528cf);
+ --h90-glass:var(--ink95);
+ --h90-edge:inset 0 1px #ffe2a933,inset 0 -2px #0009,0 0 0 1px #070708bc,0 2px 4px #030408a6;
+ --h90-tape:linear-gradient(99deg,#ffdf9a 10px,transparent 10px calc(100% - 10px),#efb87a 0) center top/100% 1px no-repeat;
+ --cut95:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+ --rim95:linear-gradient(45deg,transparent 6px,#fcd393 6.5px 7.5px,transparent 8px) left bottom/10px 10px no-repeat,
+   linear-gradient(225deg,transparent 6px,#fcd393 6.5px 7.5px,transparent 8px) right top/10px 10px no-repeat;
+ --h90-fire:linear-gradient(#ffdd918a,transparent 35%,transparent 67%,#931b114a),linear-gradient(95deg,#b82b2b,#ff5233 39%,#ffa254);
+ --h90-water:linear-gradient(94deg,#147577,#35d2ab 42%,#b8ffca);
+ --h90-notch:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),#240d1170 calc(20% - 2px) calc(20% - 1px),#fff3cb45 calc(20% - 1px) 20%);
+}
+
+/* Fluted enamel gauges. Leave HP text and the radial charge outside the clip. */
+html body.u4:not(.ui57-contrast) #app #viewport :is(#hud #party .member,#u4 #u4stat) {
+ border-color:#f6c67d #997445 #986335 #edc081!important;border-radius:0!important;
+ background:var(--rim95),var(--score95) left/22% 100% no-repeat,
+  linear-gradient(116deg,#ba773f85 0 24%,#dba456 24% 24.5%,#0006 25% 27%,transparent 27%),
+  radial-gradient(ellipse at 28% 0,#273a43,transparent 58%),var(--ink95)!important;
+ clip-path:var(--cut95);background-origin:border-box!important;
+ box-shadow:inset 0 0 0 2px #030708ad,inset 0 0 0 3px #fdcd8c27!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #party .member {
+ padding:6px 10px 7px 7px;gap:9px
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #party .member .portrait {
+ width:48px;height:48px;flex:0 0 48px;
+ border:2px solid transparent;border-radius:50%;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 80%,#a37848,#142025 75%) padding-box,var(--foil95) border-box;
+ box-shadow:inset 0 0 0 1px #0a1015,0 0 0 2px #150e0b,0 0 0 3px #c99b5766
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stat .u4face{
+ background:conic-gradient(#a1ffba var(--chg,0%),#e7b96e 0,#9c643d,#fbe399,#946440,#ffe597)!important;
+ box-shadow:0 0 0 1px #110e0c,0 0 0 2px #f6c98269
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #party .member .nameRow{
+ font-weight:700;letter-spacing:.055em;text-shadow:0 2px 1px #050608
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #party .member #heroStatus {
+ font-weight:700;letter-spacing:.045em;color:#ffd28a!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #party .member .bar:not(.energy){height:10px}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#hud #party .bar,#u4 #u4stat .u4lcd) {
+ border-color:#0009;background:#050709;
+ box-shadow:0 1px #fff7c63d,0 -1px #05070a
+}
+html body.u4touch.ui57-compact:not(.ui57-contrast) #app #viewport #u4 #u4stat:not(.ready) #u4hpTxt{
+ font-size:15px!important;color:#fff7e2;text-shadow:0 1px 1px #000!important
+}
+html body.u4touch.ui57-compact:not(.ui57-contrast) #app #viewport #u4 #u4stat:not(.ready) #u4hpTxt::after{
+ color:#ffad70;letter-spacing:.14em
+}
+
+/* Rank seal and route • reserve both pseudo slots for hotkey + guide. */
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4pill {
+ background:var(--rim95),var(--score95) right/20% 100% no-repeat,
+  linear-gradient(110deg,transparent 76%,#38786846 76%,#23473963),var(--ink95)!important;
+ background-origin:border-box!important;clip-path:var(--cut95);
+ border-color:#e5b87b #89704e #715338 #bd9c60!important;border-radius:0!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4gem {
+ isolation:isolate;font-size:15px;text-shadow:0 1px 2px #000
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4gem::before{
+ z-index:-1;opacity:1;background:linear-gradient(135deg,#eac99140,#010916a6);
+ border:1px solid #efd394;box-shadow:0 0 0 2px #090b0f,0 0 0 3px #cf9f5347,inset 0 0 0 2px #14191f
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .route67{
+ inset-inline:9px;bottom:2px;gap:3px;transform:skew(-30deg)
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .route67 .here{
+ background:linear-gradient(90deg,#c17739,#ffd674 80%,#fff1ae);box-shadow:0 -1px 5px #ee9b3059
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .route67 .past{background:#83db94}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest #u4dist{color:#c7ff9c!important;font-weight:700}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest #u4arrow{color:#b5ff95!important}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4edge {
+ color:#bfff9d;background:radial-gradient(circle at 50% 25%,#1e5549,#07181af2 72%);
+ border:1px solid #b7efa0;box-shadow:0 0 0 2px #05100e,0 0 0 3px #d4ae76a6,0 1px 8px #07150d
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4edge::after{background:#c6ff89}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest #guideGo60{
+ background:linear-gradient(#26645b,#0c3831)!important;border-color:#adf8ab;
+ color:#d5ffc0;box-shadow:inset 0 0 0 2px #0c2a26,0 2px #041411;
+ border-radius:2px 8px;font-weight:700
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest #guideGo60:is(:active,.cue60){
+ color:#0d3026;background:linear-gradient(#c7ff9c,#7ce2ad)!important
+}
+
+/* Callsign and radio. The bulletin's native lifetime stripe stays visible. */
+html body.u4:not(.ui57-contrast) #wire790.air790{
+ background:var(--rim95),var(--score95) right/12% 100% no-repeat,
+  linear-gradient(105deg,var(--bg790),#16262bf7 35%,#080e14f2 71%,#122022d9);
+ background-origin:border-box;clip-path:var(--cut95);border-radius:0;
+ border-color:var(--ink790,#f5c987) #936640 #735638 #ffe3a3
+}
+html body.u4:not(.ui57-contrast) #wire790.air790>div{
+ clip-path:polygon(0 0,100% 0,85% 100%,0 100%);
+ background:linear-gradient(110deg,var(--bg790),#102027)
+}
+html body.u4:not(.ui57-contrast) #wire790.air790>section small{letter-spacing:.085em}
+html body.u4:not(.ui57-contrast) #wire790.air790>section strong{color:#fff2d2}
+html body.u4:not(.ui57-contrast) #wire790.air790>section span{color:#c9d9d7}
+html body.u4:not(.ui57-contrast) #q444SongName.inBattle{
+ background:linear-gradient(100deg,#0a1a20ee,#050b10ab);border:0;border-left:2px solid #82efb4;
+ border-radius:0;color:#fff2d9;box-shadow:0 2px 3px #0005
+}
+html body.u4:not(.ui57-contrast) #app #viewport #ldEffects {
+ color:#cbffac!important;border-radius:2px!important;border-color:#81a77888!important;
+ background:linear-gradient(108deg,#182d25f0,#041715dc)!important
+}
+
+/* Spell tiles. Keep the blood counter, sampled art and live cooldowns. */
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1),
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #u4 #q4skills button.v59#q4dossierBtn {
+ --tone95:var(--v59-ink,#e1bb7a);
+ --chamfer95:color-mix(in srgb,var(--tone95) 73%,#fbd395);
+ --light95:color-mix(in srgb,var(--tone95) 35%,transparent);
+ border-radius:2px 15px!important;
+ border:1px solid var(--chamfer95)!important;
+ background:linear-gradient(135deg,var(--chamfer95) 0 4px,transparent 4px calc(100% - 4px),var(--chamfer95) 0),
+   radial-gradient(ellipse at 50% 6%,var(--light95),transparent 65%),
+   var(--score95) right/12px 100% no-repeat,var(--ink95)!important;
+ box-shadow:inset 0 0 0 2px #03090d, inset 0 0 0 3px var(--light95),0 0 0 1px #110c0dd1,0 3px 6px #05090c83!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59[data-verb=locked] {
+ --tone95:#87775f;--light95:#b9a99924;
+ background:var(--score95),linear-gradient(110deg,#272d2fd9,#0a1118e0)!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:not([data-sample]:not([data-sample=""])) .v59-icon{
+ background:transparent;border:0;box-shadow:none
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:not(:disabled) .v59-icon svg {
+ width:95%;height:95%;filter:drop-shadow(0 2px 0 #08080f) drop-shadow(0 -1px 4px var(--light95,#ffe3a25e))
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1):is(:active,.pressed):not(:disabled){
+ box-shadow:inset 0 0 0 2px #ffe3af,inset 0 0 17px var(--tone95),0 0 9px var(--tone95)!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:is([data-verb=ready],[data-verb=low],[data-verb=cool])::after{
+ left:11px;right:8px;bottom:4px;transform:skew(-23deg);
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#181517b3 calc(25% - 1px) 25%),linear-gradient(to right,var(--v59-meter) var(--v59-fill),#303b44 var(--v59-fill));
+ box-shadow:0 1px #01080e,0 0 4px var(--light95)
+}
+
+/* A compass rose on the thumb rest. The live stick may be moved, left
+   floating or held in sprint. All decoration sits inside the native bounds. */
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick {
+ --rotor90:#ffda8a;--inner90:#644830
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick.sprint {
+ --rotor90:#a4ffcc;--inner90:#185647
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick.idle {opacity:.76}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4ring{
+ background:radial-gradient(closest-side,#06111be6 46%,#97825f94 47% 48%,#02080bb0 49%,#04121b40 75%,#020a12b0 76%,#615446be 77%,#291d17a6 79%,#100f0db0 87%,#d7ad6669 88% 89%,#111315de 91%);
+ box-shadow:inset 0 0 0 2px #11101185,0 0 0 2px #10121587,0 0 0 3px #e2b26b63,0 4px 12px #02101473
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4ring::before{
+ inset:3%;
+ background:repeating-conic-gradient(from -1deg,var(--rotor90) 0 1.7deg,transparent 1.7deg 7.5deg);
+ mask:radial-gradient(closest-side,transparent 82%,#000 83% 88%,transparent 90%)
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4ring::after{
+ clip-path:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg id='n' stroke='%23131311' stroke-width='.7' fill='%23ffedb7'%3E%3Cpath d='M50,1l8,15 -8,-4 -8,4z'/%3E%3Cpath d='M50,1l8,15 -8,-4z' fill='%23bc8640' stroke='none'/%3E%3Cpath d='M50,15l3,3 -3,3 -3,-3z'/%3E%3Cpath d='M85,15l-4,8 -4,-4z'/%3E%3C/g%3E%3Cuse href='%23n' transform='rotate(90,50,50)'/%3E%3Cuse href='%23n' transform='rotate(180,50,50)'/%3E%3Cuse href='%23n' transform='rotate(270,50,50)'/%3E%3C/svg%3E") center/contain no-repeat
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4knob {
+ opacity:1;background:radial-gradient(circle at 42% 28%,var(--inner90),#101d22 60%,#080a10);
+ box-shadow:inset 0 0 0 2px #080c0fa8,inset 0 0 0 3px #fff3c669,0 3px 5px #020715bd
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4knob::before{
+ inset:19%;border:0;transform:none;
+ background:radial-gradient(circle,#101319 14%,var(--rotor90) 16% 24%,transparent 27%),
+  conic-gradient(from 0deg,#fff6db 45deg,#bf7c37 45deg 90deg,#fff6db 90deg 135deg,#bf7c37 135deg 180deg,#fff6db 180deg 225deg,#bf7c37 225deg 270deg,#fff6db 270deg 315deg,#bf7c37 315deg);
+ clip-path:polygon(50% 0,60% 32%,83% 17%,68% 40%,100% 50%,68% 60%,83% 83%,60% 68%,50% 100%,40% 68%,17% 83%,32% 60%,0 50%,32% 40%,17% 17%,40% 32%)
+}
+
+/* Brass bezels over lacquer. The ::before radial cooldown is untouched. */
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button.u4b,
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #q4skills button:is(#tap59reset,#q4dossierBtn){
+ --disc95:radial-gradient(circle at 50% 15%,#fff8bb29,transparent 34%),radial-gradient(circle at 50% 35%,var(--gem90,#664d33),var(--foot90,#10161ada) 71%);
+ border:2px solid transparent!important;
+ background:var(--disc95),var(--foil95)!important;
+ background-origin:padding-box,padding-box,border-box!important;
+ background-clip:padding-box,padding-box,border-box!important;
+ box-shadow:0 0 0 1px #150c0cc9,0 3px 6px #0a0711b0,inset 0 0 0 2px #140c0ce8,inset 0 0 0 3px #efd9903b!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button.u4b::after{
+ inset:3px;background:repeating-conic-gradient(from -32deg,var(--ring90) 0 64deg,transparent 64deg 90deg)
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4attack:not(.reloading64) {
+ --ring90:#ffd57b;
+ --disc95:radial-gradient(ellipse at 50% 6%,#fff29c80,transparent 33%),
+  radial-gradient(circle at 50% 40%,#f55626,#a42514 44%,#5c1212 68%,#181016 74%);
+ box-shadow:0 0 0 2px #211011,0 0 0 3px #e69e4b,0 0 0 4px #2a1010b3,0 2px 13px #e13b1469,inset 0 0 0 2px #491112!important
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4attack .pad67{
+ width:30px;height:30px;filter:drop-shadow(0 2px 0 #5f110f)
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4act{
+ --gem90:#267f6c;--foot90:#06221d
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4dash .pad67{
+ color:#b8ffe1;width:28px;height:28px
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4.ctx #u4cluster button#u4act,
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4over:is(.ready,.active){
+ box-shadow:0 0 0 2px #0d352c,0 0 0 3px #b0ff96,0 0 12px #a5ff8e77!important
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button.u4b:is(#u4attack,#u4act,#u4dash,#u4jump,#u4over,.u4sup):is(.pressed,:active){
+ box-shadow:inset 0 0 14px #ffe890cc,0 0 0 2px #fff1bf,0 0 12px #ffc26688!important
+}
+
+/* A recessed PC instrument rail, with three faceted pickups. */
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory{
+ gap:0;padding-inline:3px;background:var(--rim95),var(--ink95)!important;
+ border:1px solid #b89761;background-origin:border-box!important;clip-path:var(--cut95)
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory>:is(div,#archive){
+ border:0!important;background:transparent!important;
+ box-shadow:inset -1px 0 #e7bd7733,inset -2px 0 #01050c80!important;
+ font-variant-numeric:tabular-nums
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory #archive{
+ box-shadow:none!important;background:#f2ba5d12!important
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory .gem{
+ --stone95:#f43756;
+ position:relative;display:inline-block;width:16px;height:20px;
+ color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 4px color-mix(in srgb,var(--stone95) 58%,transparent))
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory .gem::before{
+ content:"";position:absolute;inset:0;background:
+  conic-gradient(from 0deg at 50% 44%,#fff7d64d 56deg,#0a163342 56deg 110deg,#0a0b2c78 110deg 180deg,transparent 180deg 250deg,#fff7e58a 250deg 301deg,#fffdec2b 301deg),var(--stone95);
+ clip-path:polygon(50% 0,100% 60%,87% 82%,50% 100%,13% 82%,0 60%)
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory .gem.green{--stone95:#9ae347}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory .gem.green::before{
+ clip-path:polygon(50% 0,100% 20%,100% 80%,50% 100%,0 80%,0 20%)
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory .gem.purple{--stone95:#da94ff}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar .inventory .gem.purple::before{
+ clip-path:polygon(50% 0,69% 32%,100% 45%,69% 62%,50% 100%,31% 62%,0 45%,31% 32%)
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar #overload{
+ padding:4px 14px 3px!important;
+ clip-path:polygon(0 0,100% 0,100% 56%,calc(100% - 19px) 100%,19px 100%,0 56%);
+ background:linear-gradient(51deg,transparent 14px,#c18c4f 14px 16px,transparent 16px),
+  linear-gradient(-51deg,transparent 14px,#c18c4f 14px 16px,transparent 16px),
+  radial-gradient(ellipse at 50% 100%,#135b5357,transparent 69%),var(--ink95)!important;
+ border-radius:0!important
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar #overload .bar{
+ margin-top:1px;border-color:#b49c6269;height:7px;transform:skew(-28deg)
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar #overload .bar::after{
+ content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ebc27a4d calc(25% - 1px) 25%);pointer-events:none
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar #overload button#transform{
+ --flange95:repeating-linear-gradient(117deg,#0000 0 3px,#deb176 3px 6px) left 8px center/18px 9px no-repeat,
+  repeating-linear-gradient(-117deg,#0000 0 3px,#deb176 3px 6px) right 8px center/18px 9px no-repeat;
+ color:#fff1ce!important;letter-spacing:.035em!important;border:0;
+ background:var(--flange95)!important;text-shadow:0 1px 2px #000
+}
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #gamebar #overload button#transform:enabled{
+ background:var(--flange95),linear-gradient(90deg,transparent,#24715a 30%,#24715a 70%,transparent)!important;
+ color:#dbff98!important
+}
+
+/* Keyboard labels only when the input manager already provides them. */
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #u4 #q4skills button.v59 b,
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport :is(#u4menu,#mute,#scan,#archive)::after,
+html body.u4:not(.u4touch,.ui57-contrast) #app #viewport #u4quest .u4pill::before{
+ border:1px solid #fce5b6!important;border-bottom-color:#ba8750!important;
+ color:#171414!important;border-radius:2px!important;
+ background:linear-gradient(145deg,#fff0c2,#d9b075)!important;
+ box-shadow:0 1px #8d6234,0 2px 1px #010405,inset 0 -1px #d3a466!important;
+ text-shadow:0 1px #fff8be70!important;font-weight:700!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4 #u4top #u4menu,#gamebar #scan){
+ background:linear-gradient(155deg,#445056,#172527 38%,#071016 85%) padding-box,var(--foil95) border-box!important;
+ border:1px solid transparent!important;border-radius:3px 10px!important;
+ color:#ffe2ad!important;box-shadow:var(--h90-edge),inset 0 0 0 2px #111012, inset 0 0 0 3px #dbb27162!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4 #u4top #u4menu,#gamebar #scan,#gamebar #archive):is(:active,.pressed,:focus-visible) {
+ box-shadow:inset 0 0 14px #dfac6387,0 0 0 1px #fee5a8!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #bossbar{
+ background:var(--score95) left/12% 100% no-repeat,var(--score95) right/12% 100% no-repeat,
+  radial-gradient(ellipse at 50% 0,#8e281eaf,transparent 77%),linear-gradient(90deg,#120d14f0,#260e10f2,#120d14f0)!important;
+ border-color:#ecb177 #a8573e #8a4435!important;border-radius:1px 9px!important
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #bossbar :is(#bossphase,.bar){letter-spacing:.025em}
+
+/* Short landscape notices should hug the text and clear the radio title. */
+html body.u4land.u4touch #app #viewport #notice{
+ width:max-content;max-width:min(51vw,430px)
+}

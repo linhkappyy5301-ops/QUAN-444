@@ -1,0 +1,79 @@
+/* Chân dung thoại · preserve the full hat, lure and quiver in each cell. */
+[data-face444="duy"] {--cell444:0% 0%;--edge444:#d87437}
+[data-face444="quai"]{--cell444:100% 0%;--edge444:#b3ca42}
+[data-face444="dung"]{--cell444:0% 100%;--edge444:#ce9542}
+[data-face444="linh"]{--cell444:100% 100%;--edge444:#8bc6df}
+[data-face444]::before{
+  content:"";display:block;pointer-events:none;
+  width:var(--portrait444,64px);height:var(--portrait444,64px);
+  box-sizing:border-box;flex:none;align-self:center;
+  background:#050504 url("v10-private/thoai-444.png") var(--cell444)/200% 200% no-repeat;
+  border:1px solid var(--edge444);box-shadow:0 0 0 2px #110d09;
+  image-rendering:auto;
+}
+.voice444{display:block;flex:none;align-self:center;line-height:0}
+
+#prologue444 section[data-face444]{
+  --portrait444:clamp(58px,min(8.5vw,11.6dvh),112px);
+  grid-template-columns:var(--portrait444) minmax(0,1fr) auto;
+  column-gap:clamp(12px,1.72vw,24px);
+}
+#prologue444 section[data-face444]::before{grid-area:1/1/3/2}
+#prologue444 section[data-face444]>div{grid-area:1/2/2/3;align-self:end}
+#prologue444 section[data-face444] #proWords{grid-area:2/2/3/3;align-self:start}
+#prologue444 section[data-face444] #proNext{grid-column:3;grid-row:1/3}
+@media(max-aspect-ratio:4/5),(max-width:545px){
+ #prologue444 section[data-face444]{
+   --portrait444:clamp(53px,16.5vw,87px);
+   grid-template-columns:var(--portrait444) minmax(0,1fr);
+   align-items:start;column-gap:12px;row-gap:4px
+ }
+ #prologue444 section[data-face444]::before{align-self:start}
+ #prologue444 section[data-face444]>div{gap:7px;flex-wrap:wrap;justify-content:space-between}
+ #prologue444 section[data-face444] #proNext{grid-column:1/-1;grid-row:3;justify-self:end}
+ #prologue444 section[data-face444] #proWords{margin-top:0}
+}
+#app #overlay #dialog #room57 .comm57[data-face444]{
+  --portrait444:clamp(46px,min(6.6vw,7.85dvh),82px);
+  column-gap:clamp(9px,1.35vw,21px)!important;
+  border-left-color:var(--edge444)!important;
+}
+#app #overlay #dialog #room57 .comm57[data-face444]>div{
+  min-width:0;flex:1 1 auto;
+}
+#life72 .l72talk .voice444,#life72 .henVoice82 .voice444,.witness61 .voice444{
+  --portrait444:clamp(57px,min(16dvw,10dvh),97px);
+}
+#life72 .line794[data-face444]{
+  --portrait444:clamp(54px,min(14vw,10.3dvh),91px);
+  display:grid;grid-template-columns:var(--portrait444) minmax(0,1fr);column-gap:14px;
+  align-content:center;
+}
+#life72 .line794[data-face444]::before{grid-area:1/1/3/2}
+#life72 .line794[data-face444] b{grid-area:1/2/2/3}
+#life72 .line794[data-face444] p{grid-area:2/2/3/3}
+#a5tape .a5face[data-face444]{border-color:var(--edge444);box-shadow:0 0 0 2px #110d09;background:#050504}
+#a5tape .a5face[data-face444]::before{width:100%;height:100%;border:0;box-shadow:none}
+#ldRadio[data-face444]:not(.hidden){
+  --portrait444:clamp(39px,min(7dvh,9vw),58px);
+  display:flex;align-items:center;gap:10px;text-align:left;max-height:none!important;
+  border-left-color:var(--edge444);padding:6px 12px 6px 7px;
+}
+@media(max-height:520px){
+ #app #overlay #dialog #room57 .comm57[data-face444]{--portrait444:39px}
+ #life72 .l72talk .voice444,#life72 .henVoice82 .voice444,.witness61 .voice444{--portrait444:45px}
+ #life72 .line794[data-face444]{--portrait444:44px;column-gap:9px}
+ #ldRadio[data-face444]:not(.hidden){--portrait444:34px}
+}
+/* The regular portrait HUD normally prioritises combat tips in the
+   caption slot. Lift party speech by the actual height of that tip. */
+body.u4portrait:not(.tap59) #app #viewport:has(#notice[style*="opacity: 1"]) #ldRadio[data-face444]:not(.hidden){
+  visibility:visible; margin-bottom:calc(var(--notice-h444,38px) + 6px);
+  max-height:none!important;
+}
+
+/* The party at the gate has just heard the chain drop. Keep the friendly
+   expressions on the island and reserve this set for Bảy Móc's dialogue. */
+#hem111 .face111[data-face444="duy"]::before{background-image:url("v10-private/duy-nghiem.webp");background-size:cover}
+#hem111 .face111[data-face444="dung"]::before{background-image:url("v10-private/giat-dung.webp");background-size:cover}
+#hem111 .face111[data-face444="linh"]::before{background-image:url("v10-private/giat-linh.webp");background-size:cover}

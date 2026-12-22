@@ -1,0 +1,319 @@
+/* Hẻm 444 — phần mặt máy trong lúc đi ải. Keep every hit target in the native HUD. */
+#app {
+ --hh-ivory:#ffedcf;
+ --hh-brass:#edb079;
+ --hh-ice:#82f2df;
+ --hh-edge:#b77a53;
+ --hh-lamp:0 0 7px #24dbb94a;
+ --hh-bevel:inset 0 0 0 1px #09090afb,inset 0 2px #ffce964d,inset 0 -3px #070807b3,0 0 0 1px #160f0b,0 4px 10px #0008;
+ --hh-brush:repeating-linear-gradient(172deg,#eeb37308 0 1px,transparent 1px 4px, #00000013 4px 5px,transparent 5px 9px);
+ --hh-plate:var(--hh-brush),linear-gradient(115deg, #4d372e77,transparent 23%,transparent 73%,#543b2960),
+  linear-gradient(#2b2927 0%,#181719f7 25%,#131819fa 78%,#1e1918fa);
+ --hh-pin:radial-gradient(circle at 5px 5px,#ffe4ba 0 .6px,#a16340 1px 1.6px,#170f0c 2px 2.5px,transparent 3px),
+  radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#ffe4ba 0 .6px,#9a603e 1px 1.6px,#170f0c 2px 2.5px,transparent 3px);
+ --hh-crt:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px),linear-gradient(180deg,#071314,#102326 48%,#0a1717);
+ --hh-teeth:repeating-linear-gradient(90deg,transparent 0 6px,#0a0a0cc9 6px 7px);
+}
+#app #viewport :is(#hud,#u4,#u4 button,#q4Pill,#gamebar,#gamebar button,#prompt,#notice,#ldRadio,#ldEffects,#a5hint,#b4card),
+#app #supportDock button {font-family:var(--face)!important}
+#app #viewport :is(#hud .member,#bossbar,#u4stat,#u4menu,#u4run,#u4more,#u4info,#q4skills button),
+#app #viewport #gamebar :is(#overload,#archive,.quick button),
+#app #supportDock button.support {
+ background:var(--hh-pin),var(--hh-plate)!important;
+ box-shadow:var(--hh-bevel)!important;
+ color:var(--hh-ivory)!important;
+ border:1px solid var(--hh-edge)!important;
+ border-color:#da9b67 #804c35 #905b40 #c38458!important;
+ border-image:none!important;border-radius:4px!important;
+}
+#app #viewport #hud {background:linear-gradient(180deg,#090909ac,transparent)}
+#app #viewport #hud .member {padding:8px!important;gap:9px;max-width:238px}
+#app #hud .member .portrait,#app #supportDock .support img {
+ border:1px solid #996343;box-shadow:0 0 0 2px #070708,0 0 0 3px #9e75565e;
+ background:#201e1c;border-radius:3px;
+}
+#app #hud #formName,#app #hud #heroStatus,#app #supportDock button.support small,
+#app #viewport #q4skills button small {color:var(--hh-ice)!important;text-shadow:var(--hh-lamp)!important;font-variant-numeric:tabular-nums}
+#app #hud #heroStatus {color:#ffd0bd!important;letter-spacing:.02em}
+#app #viewport :is(#hud .bar,#gamebar .bar,#u4stat .u4lcd) {
+ border:1px solid #060607;background:#040809;box-shadow:0 1px #8e765961,0 -1px #080808;border-radius:1px
+}
+#app #viewport #hud #party .bar {height:8px}
+#app #viewport #hud #party .energy {height:6px}
+#app #viewport :is(#hp,#u4hp,#bossfill) {
+ background:var(--hh-teeth),linear-gradient(#ff8c74,#d93232 39%,#951720 86%);
+}
+#app #viewport :is(#en,#u4en) {background:var(--hh-teeth),linear-gradient(#b2ffeb,#2bd3bf 60%,#117c7a)}
+#app #viewport #charge {background:var(--hh-teeth),linear-gradient(90deg,#9c361d,#f77931,#ffd59a)}
+#app #hud #bossbar {padding:5px 9px 8px!important;border-top:2px solid #d44630!important}
+#app #hud #bossbar>div:first-child {font:400 20px/1.38 var(--punk);letter-spacing:.025em}
+#app #hud #bossbar .eye {color:#ff684c}
+#app #hud #bossphase {font:600 13px/1.2 var(--face);color:var(--hh-brass);margin:1px auto 4px}
+#app #hud #bossbar .bar {height:9px}
+/* Boss warning and stage progress share the narrow display below the objective. */
+body.b4boss #app #viewport #q4Pill {opacity:0!important}
+body:not(.u4touch) #app #hud #bossbar {position:absolute;left:50%;transform:translateX(-50%);top:50px;width:min(354px,36vw)}
+body:not(.u4touch) #app #viewport #ldEffects {left:auto;right:70px;top:14px;transform:none;max-width:calc(50% - 234px);font-size:13px}
+body:not(.u4touch) #app #viewport #ldRadio {bottom:166px;max-width:min(540px,48vw);font-weight:500}
+body:not(.u4touch) #app #viewport #prompt {bottom:calc(168px + 9vh);font-size:15px}
+#app #viewport #u4quest .u4pill,#app #viewport #q4Pill,#app #viewport #ldEffects,#app #viewport #prompt {
+ background:var(--hh-crt)!important;border:1px solid #906348!important;border-radius:3px!important;
+ color:var(--hh-ivory)!important;box-shadow:var(--hh-bevel)!important;
+}
+#app #viewport #u4quest .u4gem,#app #viewport #u4quest .u4chev {color:var(--hh-brass)}
+#app #viewport #u4quest :is(#u4dist,#u4arrow),#app #viewport #ldEffects,#app #viewport #prompt {
+ color:var(--hh-ice)!important;text-shadow:var(--hh-lamp)!important;font-weight:700
+}
+#app #viewport #u4dist {opacity:1;font-size:13px}
+#app #viewport #q4Pill {letter-spacing:.04em;gap:7px;padding:5px 11px;font-size:13px}
+#app #viewport :is(#q4Pill,#q4Banner) span.now {background:var(--hh-ice);border-color:#c5fff1;box-shadow:0 0 6px #38d0b5}
+#app #viewport :is(#q4Pill,#q4Banner) span.done {background:#2b776d;border-color:#7edaca}
+#app #viewport #u4more {padding:12px;grid-template-columns:minmax(0,1fr) auto}
+#app #viewport #u4more .u4sec {color:var(--hh-brass)!important;font-size:12px;font-weight:700;letter-spacing:.08em}
+#app #viewport #u4more .u4row {font-size:14px;line-height:1.3;font-weight:600}
+#app #viewport #u4more .u4row span {color:var(--hh-ivory)!important;font-family:var(--face)!important}
+#app #viewport #u4more .u4row b,#app #viewport #u4info .u4infoHead span {color:var(--hh-ice)!important}
+#app #viewport #u4more .u4row.wait b {color:#ff987b!important}
+#app #viewport #u4more .u4hint {color:#e8d6c1!important;font:500 13px/1.2 var(--face)!important}
+#app #viewport #u4more .u4row button {color:var(--hh-ice);background:var(--hh-crt);border:1px solid #835238}
+#app #viewport #u4more .pinned button {color:#051613;background:var(--hh-ice)}
+#app #viewport #u4mapSlot canvas {box-shadow:0 0 0 1px #946645,0 0 0 3px #100d0b}
+#app #viewport #u4info {padding:11px 13px}
+#app #viewport #u4info .u4infoHead {border-bottom-color:#c2865170}
+#app #viewport #u4info .u4infoHead b {font:700 17px/1.22 var(--face);color:var(--hh-ivory)!important;text-shadow:none}
+#app #viewport #u4info p {color:#efddc4!important;font:500 14px/1.3 var(--face)!important;text-shadow:none!important}
+
+/* Painted location and track names never use the small instrument face. */
+#app #viewport #q4Banner {width:94%;top:29%;padding:7px 0 9px;
+ background:linear-gradient(90deg,transparent,#0d0a0ad6 40%,#0d0a0ad6 60%,transparent)}
+#app #viewport #q4Banner small,#app #viewport #b4card small {color:var(--hh-ice);font:700 clamp(12px,1.35vw,17px)/1.2 var(--face);letter-spacing:.17em}
+#app #viewport #q4Banner b,#app #viewport #b4card b {font:400 clamp(23px,4.4vw,48px)/1.38 var(--punk);
+ margin:.08em 0 .14em;letter-spacing:.015em;color:var(--hh-ivory);text-shadow:2px 2px #9f251e,-1px -1px #035954,0 3px 5px #030303}
+#app #viewport #b4card {padding-inline:14px}
+#app #viewport #b4card.boss {top:25%}
+#app #viewport #b4card.boss b {color:#ffb4a1}
+#app #viewport #ldRadio,#app #viewport #a5hint {
+ background:var(--hh-plate);color:var(--hh-ivory);border:1px solid #916247;border-left:3px solid var(--hh-ice);
+ box-shadow:0 3px 8px #0008;letter-spacing:.01em;line-height:1.22
+}
+#app #viewport #a5hint {border-left-color:var(--hh-brass)}
+#app #viewport #a5hint b {color:#150e0b;background:var(--hh-brass);font:700 12px/1.36 var(--face)}
+#app #viewport #notice {font:700 clamp(14px,1.4vw,18px)/1.25 var(--face);text-shadow:0 2px 2px #000,0 0 5px #000;color:var(--hh-ivory)!important}
+body:not(.u4touch) #app #viewport #a5hint {top:102px;left:16px;transform:none;max-width:min(240px,24%);line-height:1.27}
+/* Compact skill controls and mechanical keycaps. */
+#app #viewport #gamebar .inventory {background:none!important;box-shadow:none!important}
+body:not(.u4touch) #app #viewport #gamebar .inventory>div {
+ background:var(--hh-crt)!important;color:var(--hh-ivory)!important;border-color:#a76e4d!important;
+ box-shadow:var(--hh-bevel)!important;font:700 15px/1 var(--face)
+}
+#app #viewport #overload .over-label {color:var(--hh-brass);font:700 12px/1.2 var(--face);letter-spacing:.08em}
+#app #viewport #overload #chargeText {color:var(--hh-ice)}
+#app #viewport #overload #transform {background:var(--hh-crt);border-color:#6c4833}
+#app #viewport #overload #transform:disabled {opacity:.87}
+body:not(.u4touch) #app #viewport #gamebar #transform.ready {
+ color:#101616!important;background:linear-gradient(#acffef,#56deca 50%,#4ab7ad)!important;
+ border-color:#94ffef;box-shadow:0 0 9px #00caba6b
+}
+#app #supportDock button.support b {color:var(--hh-ivory)}
+#app #supportDock .supportKey,#app #viewport #q4skills button b {
+ display:grid;place-items:center;min-width:18px;min-height:21px;
+ color:var(--hh-brass)!important;font:700 14px/1.2 var(--face);background:#0a0c0e;border:1px solid #915f42;
+ border-radius:3px;box-shadow:inset 0 -2px #57341e,0 1px 0 #000
+}
+#app #supportDock button.cooling .supportKey {padding-inline:3px;color:#ff9d88!important}
+body:not(.u4touch) #app #viewport #q4skills {left:auto;right:16px;transform:none;flex-direction:column;align-items:stretch;width:min(196px,22vw)}
+body:not(.u4touch) #app #viewport #q4skills button {min-width:0;grid-template-columns:23px minmax(0,1fr);column-gap:8px}
+body:not(.u4touch) #app #viewport #q4skills button b {min-height:26px;font-size:15px}
+body:not(.u4touch) #app #viewport #q4skills button span {line-height:1.24!important}
+#app #viewport #q4skills button:disabled {opacity:.72;filter:grayscale(.55)}
+#app #keyboard {background:linear-gradient(90deg,transparent,#090a0bf5 8%,#090a0bf5 92%,transparent);max-width:100%;white-space:normal;text-align:center}
+#app #keyboard b {color:var(--hh-ivory)!important}
+@media (hover:hover) {
+ #app #viewport :is(#q4skills button,#u4menu,#archive,.quick button,.u4pill):hover:not(:disabled),
+ #app #supportDock button.support:hover {
+  border-color:#f5c38d!important;box-shadow:var(--hh-bevel),inset 0 0 11px #d8935e45!important
+ }
+}
+
+/* The touch stick, digitizer and cooldown masks keep their native geometry. */
+body.u4touch #app #viewport #u4stat .u4face {background:conic-gradient(#69f2de var(--chg,0%),#654532 0)!important}
+body.u4touch #app #viewport #u4stat {padding:3px 9px 3px 4px;opacity:.98}
+body.u4touch #app #viewport #u4stat .u4name {font:700 11px/1.36 var(--face);letter-spacing:.03em}
+body.u4touch #app #viewport #u4hpTxt {color:white!important;text-shadow:0 1px 2px #000,0 0 3px #000!important;font:700 11px/1 var(--face);top:-2px}
+body.u4touch #app #viewport #u4stat .u4lcd:not(.en) {height:10px}
+body.u4touch #app #viewport #u4cluster .u4b {
+ --well:#25302f;
+ background:radial-gradient(ellipse at 48% 8%,#fbcd9b47,transparent 49%),
+   radial-gradient(circle,var(--well) 0 47%,#0e1010 65%,#b9825c 68%,#422b21 70%)!important;
+ box-shadow:0 0 0 2px #110d0c,inset 0 1px #ffcf9050,0 3px 8px #000a!important;
+ border-color:#c89168!important;color:var(--hh-ivory)!important;opacity:.9;
+}
+body.u4touch #app #viewport #u4cluster #u4act {--well:#095048}
+body.u4touch #app #viewport #u4cluster #u4attack {--well:#851f1d;border-color:#ff9474!important}
+body.u4touch #app #viewport #u4cluster #u4over.ready,
+body.u4touch #app #viewport #u4cluster #u4over.active {--well:#08645f;box-shadow:0 0 12px #4ee8d2!important;border-color:#affff3!important}
+body.u4touch #app #viewport #u4cluster .u4b.pressed {opacity:1;box-shadow:0 0 10px #ff995f!important;border-color:#ffe7c5!important}
+body.u4touch #app #viewport #u4cluster .u4b small {color:var(--hh-ivory)!important;letter-spacing:0;line-height:1.18;font-weight:700;white-space:nowrap}
+body.u4touch #app #viewport #u4cluster .u4sup small {background:#0d1616;border-color:#754e37;color:var(--hh-ice)!important;border-radius:2px}
+body.u4touch #app #viewport #u4stick .u4knob {background:radial-gradient(circle at 41% 30%,#d6ac83,#986546 38%,#36261f 67%,#110e0d 72%)}
+body.u4touch #app #viewport #u4edge {background:radial-gradient(circle,#b6ffe8,#42d6c3);box-shadow:0 0 0 2px #0c0c0c,0 0 10px #51e1cf}
+body.u4touch #app #viewport #q4skills button b {font-size:12px;min-width:14px;min-height:17px}
+body.u4touch #app #viewport #q4skills button {padding:2px 6px;letter-spacing:0;grid-template-columns:15px minmax(0,1fr);column-gap:4px;min-height:35px;height:auto}
+body.u4touch #app #viewport #q4skills button span {font:600 12px/1.34 var(--face)!important;white-space:normal;overflow:visible}
+body.u4touch #app #viewport #q4skills button small {font:600 10px/1.26 var(--face)!important}
+body.u4touch #app #viewport #hud #bossbar {padding:2px 7px 5px!important}
+body.u4touch #app #viewport #hud #bossbar>div:first-child {font-size:clamp(14px,2.7vw,17px)}
+body.u4touch #app #viewport #hud #bossphase {font-size:11px;margin:1px auto}
+body.u4touch #app #viewport #hud #bossbar .bar {height:6px;margin-top:1px}
+body.u4touch #app #viewport #u4quest.open {width:min(470px,calc(100vw - 20px));z-index:7}
+body.u4touch #app #viewport #q4Pill {width:max-content;max-width:96vw;white-space:normal;text-align:center;letter-spacing:.015em}
+body.u4touch #app #viewport #u4stat .u4name {color:var(--hh-ivory)!important}
+body.u4land #app #viewport #u4stat {max-width:calc(31vw - 12px)}
+body.u4portrait #app #viewport #q4Banner {top:33%}
+body.u4portrait #app #viewport #ldRadio {bottom:calc(var(--u4k,1) * 156px + 175px + env(safe-area-inset-bottom))!important}
+body.u4portrait #app #viewport #q4skills button {width:clamp(112px,34vw,150px)}
+body.u4land #app #viewport #q4skills {max-width:48vw;left:44%}
+body.u4land #app #viewport #q4skills button {padding-inline:4px;min-width:74px}
+body.u4land #app #viewport #q4skills button small {font-size:9px!important}
+body.u4portrait #app #viewport #u4more {padding:8px;gap:6px}
+body.u4portrait #app #viewport #u4mapSlot canvas {width:clamp(96px,33vw,150px)!important;height:auto!important}
+body.u4portrait #app #viewport #u4res {font-size:11px;gap:4px}
+body.u4portrait #app #viewport #u4more .u4row {font-size:13px}
+body.u4portrait #app #viewport #u4more .u4sec {letter-spacing:.02em}
+body.u4portrait #app #viewport #ldEffects {font-size:11px!important;top:calc(max(6px,env(safe-area-inset-top)) + 118px)!important}
+body.u4portrait.b4boss #app #viewport #ldEffects {top:calc(max(6px,env(safe-area-inset-top)) + 142px)!important}
+body.u4land #app #viewport #u4info {bottom:auto;top:50%;left:45%;transform:translate(-50%,-50%)}
+body.u4land #app #viewport #u4more {padding:7px 9px;gap:6px}
+body.u4land #app #viewport #u4more .u4row {padding-block:1px}
+body.u4land #app #viewport #u4more .u4sec {margin-block:0}
+body.u4land #app #viewport #q4Banner {top:32%}
+@media(max-width:620px) {
+ body.u4land #app #viewport #q4skills button {width:calc(15vw + 1px);min-width:78px;padding:3px 5px;grid-template-columns:1fr}
+ body.u4land #app #viewport #q4skills button b {display:none}
+ body.u4land #app #viewport #u4stat {max-width:29vw}
+ body.u4land #app #viewport #u4quest .u4pill {gap:4px;padding-inline:6px}
+}
+@media(max-height:600px) and (orientation:landscape) {
+ body:not(.u4touch) #app #viewport #q4Banner {top:28%}
+ body:not(.u4touch) #app #viewport #q4Banner b {font-size:34px}
+}
+@media(max-width:970px) {
+ body:not(.u4touch) #app #viewport #hud .member {width:calc(50vw - 168px);max-width:232px}
+ body:not(.u4touch) #app #viewport #hud .nameRow {font-size:13px!important}
+ body:not(.u4touch) #app #viewport #hud #formName {font-size:11px!important}
+ body:not(.u4touch) #app #viewport #q4skills {right:10px;width:clamp(144px,21vw,188px)}
+ body:not(.u4touch) #app #supportDock button.support {width:clamp(153px,20vw,185px)}
+}
+body.ui57-compact:not(.u4touch) #app #viewport #q4skills {width:154px}
+body.ui57-compact:not(.u4touch) #app #supportDock button.support {width:78px!important;padding-inline:6px}
+body.ui57-compact:not(.u4touch) #app #supportDock button.support img {width:28px;height:28px}
+body.u4land #app #viewport #u4quest:not(.open) #u4goal {font-size:clamp(12px,1.9vw,15px)!important;letter-spacing:0}
+body.ui57-contrast #app #viewport :is(#hud .member,#bossbar,#u4stat,#u4menu,#u4run,#u4more,#u4info,#q4skills button,#overload,#archive,#gamebar .quick button,#u4quest .u4pill,#q4Pill,#ldEffects,#prompt,#u4cluster .u4b),
+body.ui57-contrast #app #supportDock button.support {background:#030706!important;border-color:white!important;color:#fff!important}
+
+/* Dọc · fixed reach zones for thumb control. Physical insets are also consumed
+   by u4Fit() so world-space hit testing and the resting stick stay aligned. */
+body {
+ --hh-safe-top:env(safe-area-inset-top,0px);
+ --hh-safe-bottom:env(safe-area-inset-bottom,0px);
+ --hh-safe-left:env(safe-area-inset-left,0px);
+ --hh-safe-right:env(safe-area-inset-right,0px);
+}
+body.u4portrait #app {
+ --hh-top:max(6px,var(--hh-safe-top));
+ --hh-bottom:calc(6px + var(--hh-safe-bottom));
+ --hh-rail:calc(var(--hh-bottom) + 56px);
+ --hh-caption:calc(var(--hh-rail) + 176px);
+}
+body.u4portrait #app #viewport #u4stat,
+body.u4portrait #app #viewport #u4top {top:var(--hh-top)}
+body.u4portrait #app #viewport #u4stat {
+ left:max(8px,var(--hh-safe-left));width:min(248px,calc(100% - 120px - var(--hh-safe-left) - var(--hh-safe-right)));
+ height:44px
+}
+body.u4portrait #app #viewport #u4stat .u4face {width:34px;height:34px}
+body.u4portrait #app #viewport #u4top {right:max(8px,var(--hh-safe-right));gap:7px}
+body.u4portrait #app #viewport #u4top button {width:44px;height:44px}
+body.u4portrait #app #viewport #u4run b {font-size:12px}
+body.u4portrait #app #viewport #u4quest {top:calc(var(--hh-top) + 50px);width:min(470px,calc(100% - 16px - var(--hh-safe-left) - var(--hh-safe-right)))}
+body.u4portrait #app #viewport #u4quest .u4pill {height:44px;gap:7px;padding:0 12px}
+body.u4portrait #app #viewport #u4quest #u4goal {font-size:calc(15px * var(--size))!important;line-height:1.35;letter-spacing:0;white-space:normal}
+body.u4portrait #app #viewport #u4quest #u4dist {font-size:14px}
+body.u4portrait #app #viewport #u4quest .u4row button {width:44px;height:44px;flex:none}
+body.u4portrait #app #viewport #u4quest .u4row span {min-width:0;overflow-wrap:anywhere}
+body.u4portrait #app #viewport #u4quest.open #u4more {
+ max-height:calc(100dvh - var(--hh-top) - var(--hh-bottom) - 112px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y
+}
+body.u4portrait #app #viewport #q4Pill,body.u4portrait #app #viewport #hud #bossbar {top:calc(var(--hh-top) + 100px)!important}
+body.u4portrait #app #viewport #q4Pill {font-size:12px;padding:4px 8px;max-width:calc(100% - 16px)}
+body.u4portrait #app #viewport #ldEffects {top:calc(var(--hh-top) + 128px)!important;max-width:90%!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;padding:2px 8px;line-height:1.2;width:max-content}
+body.u4portrait.b4boss #app #viewport #ldEffects {top:calc(var(--hh-top) + 151px)!important}
+body.u4portrait #app #viewport #q4skills {
+ bottom:var(--hh-bottom);left:max(6px,var(--hh-safe-left));right:max(6px,var(--hh-safe-right));width:auto;
+ display:grid;grid-template-columns:1.35fr 1fr .95fr;gap:5px;
+}
+body.u4portrait #app #viewport #q4skills.hidden {display:none!important}
+body.u4portrait #app #viewport #q4skills button {
+ width:100%;max-width:none;min-width:0;min-height:48px;height:48px;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;
+ text-align:center;align-items:center;padding:2px 5px 3px;opacity:.94;touch-action:manipulation
+}
+body.u4portrait #app #viewport #q4skills button b {display:none}
+body.u4portrait #app #viewport #q4skills button span {font:700 clamp(11px,3.2vw,13px)/1.16 var(--face)!important;text-wrap:balance}
+body.u4portrait #app #viewport #q4skills button small {font:600 10px/1.13 var(--face)!important}
+body.u4portrait #app #viewport #q4skills button:disabled {opacity:.72}
+body.u4portrait #app #viewport #u4cluster {
+ right:max(7px,var(--hh-safe-right));bottom:var(--hh-rail);width:166px;height:174px;
+ --u4k:1
+}
+body.u4portrait #app #viewport #u4cluster .u4b {padding:0}
+body.u4portrait #app #viewport #u4cluster .u4b small {font-size:9px;line-height:1.23}
+body.u4portrait #app #viewport #u4cluster .u4main {--s:62px;--x:4px;--y:4px}
+body.u4portrait #app #viewport #u4cluster .u4main small {font-size:10px}
+body.u4portrait #app #viewport #u4cluster #u4dash {--s:48px;--x:77px;--y:5px}
+body.u4portrait #app #viewport #u4cluster #u4jump {--s:46px;--x:5px;--y:76px}
+body.u4portrait #app #viewport #u4cluster #u4over {--s:48px;--x:61px;--y:64px}
+body.u4portrait #app #viewport #u4cluster #u4bag {--s:44px;--x:118px;--y:64px}
+body.u4portrait #app #viewport #u4cluster #u4sup0 {--s:44px;--x:63px;--y:123px}
+body.u4portrait #app #viewport #u4cluster #u4sup1 {--s:44px;--x:6px;--y:128px}
+body.u4portrait #app #viewport #u4cluster .u4sup small {bottom:-4px;padding-inline:4px}
+body.u4portrait #app #viewport #u4.combat #u4cluster #u4act {
+ display:flex;--s:44px;--x:118px;--y:122px;width:44px;height:44px
+}
+body.u4portrait #app #viewport #u4.combat #u4act span {font-size:17px}
+body.u4portrait #app #viewport #u4.combat #u4act small {font-size:8px}
+body.u4portrait #app #viewport #u4info {top:var(--hh-top);bottom:auto;right:8px;max-width:calc(100% - 16px);z-index:8}
+body.u4portrait #app #viewport #u4edge {z-index:2}
+/* A single caption channel below the actor, above both thumbs. */
+body.u4portrait #app #viewport :is(#a5hint,#ldRadio,#notice) {
+ left:50%!important;top:auto!important;bottom:var(--hh-caption)!important;max-width:min(94vw,460px)!important;
+ width:max-content;line-height:1.22!important;font-size:13px!important;text-align:center;white-space:normal;padding:5px 9px
+}
+body.u4portrait #app #viewport:has(#ldRadio:not(.hidden)) #a5hint,
+body.u4portrait #app #viewport:has(#notice[style*="opacity: 1"]) :is(#a5hint,#ldRadio) {visibility:hidden}
+body.u4portrait #app #viewport #q4Banner {top:31%;padding-block:2px}
+body.u4portrait #app #viewport #q4Banner b {font-size:clamp(21px,6.1vw,28px)}
+body.u4portrait #app #viewport #b4card {top:calc(var(--hh-top) + 158px)}
+body.u4portrait #app #viewport #u4quest.open ~ #u4info {display:none}
+body.u4portrait #app #viewport #u4stick {z-index:1}
+@media(max-height:680px){
+ body.u4portrait #app #viewport #q4Banner {top:32%;padding:0}
+ body.u4portrait #app #viewport #q4Banner i {display:none}
+ body.u4portrait #app #viewport #b4card {padding:5px 6px}
+ body.u4portrait #app #viewport #b4card b {font-size:20px}
+ body.u4portrait #app #viewport #b4card i {font-size:12px}
+ body.u4portrait #app #viewport :is(#a5hint,#ldRadio,#notice) {font-size:12px!important;padding:3px 6px}
+}
+body.u4:not(.u4touch) #app #touch {display:none!important}
+body.u4:not(.u4touch) #app #viewport #game {cursor:crosshair}
+body.u4 #app #viewport .u4pill:focus-visible {outline:2px solid var(--hh-ice);outline-offset:3px}
+/* Attack and scan stay put when a creature enters or leaves attack range. */
+body.u4portrait #app #viewport #u4 #u4cluster #u4attack{display:flex;width:62px;height:62px}
+body.u4portrait #app #viewport #u4 #u4cluster #u4act{
+ display:flex;--s:46px;--x:118px;--y:122px;width:46px;height:46px
+}
+body.u4portrait #app #viewport #u4 #u4cluster #u4act span{font-size:17px}
+body.u4portrait #app #viewport #u4 #u4cluster #u4act small{font-size:9px}
+body.u4portrait #app #viewport #u4 #u4cluster :is(#u4jump,#u4bag,#u4sup0,#u4sup1,#u4over,#u4dash){
+ width:var(--s);height:var(--s)
+}

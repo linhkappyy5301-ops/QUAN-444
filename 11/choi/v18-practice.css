@@ -1,0 +1,48 @@
+html body #practice18[open]{
+ position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+ padding:0;border:0;overflow:hidden;display:grid;place-items:center;
+ background:linear-gradient(#110d09a8,#120c0ac9),var(--q12-island) center/cover,#16120e;
+ color:var(--q12-paper);
+}
+#practice18 > iframe{border:none;position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+#practice18[data-ready] > iframe{visibility:visible}
+#practice18[data-ready] > section{display:none}
+#practice18 > section{padding:24px 28px;text-align:center;background:var(--q12-iron);border:1px solid var(--q12-seam);clip-path:var(--q12-edge);max-width:90vw}
+#practice18 section h2{font:24px/1.25 DeMoc16,sans-serif;margin:5px 0}
+#practice18 section :is(small,p,button){font:17px/1.3 VietMoc16,sans-serif}
+#practice18 section small{color:#d8b17b}
+#practice18 section button{color:var(--q12-paper);background:var(--q12-paint);border:1px solid var(--q12-seam);min-height:44px;padding:6px 25px;cursor:pointer}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar:not(.drill76){
+ grid-template-columns:96px minmax(0,1fr) 84px 72px!important;
+ padding:3px;align-items:center;gap:4px;
+}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar button[id^=tap59hero]{display:none!important}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar #beat76{
+ position:relative!important;inset:auto!important;display:flex!important;pointer-events:none;width:auto!important
+}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar #tap59exit{
+ background:var(--q12-paint)!important;color:var(--q12-paper)!important;font:15px/1.1 VietMoc16,sans-serif!important
+}
+body.practice18 #tap59bar strong{font:clamp(14px,1.8vw,18px)/1.12 DeMoc16,sans-serif;color:var(--q12-paper);text-align:center}
+#practice18 > section div{max-width:31ch;font:19px/1.32 VietMoc16,sans-serif;margin:10px auto 14px}
+#practice18 > section small{display:block;max-width:44ch;margin:auto}
+@media(max-height:355px){
+ #practice18 > section{padding:10px 20px}
+ #practice18 > section div{margin:4px auto 7px;max-width:50ch}
+ #practice18 > section p{margin:4px auto}
+}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar:not(.drill76):has(#coat18){
+ grid-template-columns:96px minmax(0,1fr) 68px 84px 72px!important;
+}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar :is(#bookOpen18,#coat18){
+ font:15px/1.1 VietMoc16,sans-serif!important;color:var(--q12-paper)!important;
+ background:var(--q12-iron)!important;border-color:var(--q12-seam)!important
+}
+html body.practice18.tap59 #app #viewport #u4 #tap59bar #bookOpen18::before,
+html body.practice18.tap59 #app #viewport #u4 #tap59bar #coat18::before{display:none!important}
+@media (max-width:760px){
+ html body.practice18.tap59 #app #viewport #u4 #tap59bar:not(.drill76):has(#coat18){
+  grid-template-columns:minmax(84px,1.45fr) minmax(48px,1fr) minmax(68px,1.28fr) minmax(56px,1fr)!important;
+ }
+ html body.practice18.tap59 #app #viewport #u4 #tap59bar:not(.drill76):has(#coat18) strong{display:none}
+}

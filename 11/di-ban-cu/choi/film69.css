@@ -1,0 +1,21 @@
+/* A self-contained projection outside the letterboxed playfield and HUD. */
+#film69 {
+ position:fixed;inset:0;z-index:2147483645;background:#05090d;
+ isolation:isolate;contain:strict;touch-action:none;overscroll-behavior:contain;
+ user-select:none;-webkit-user-select:none;overflow:hidden;
+}
+#film69>canvas {position:absolute;inset:0;display:block;width:100%;height:100%;
+ max-width:none;max-height:none;image-rendering:auto;pointer-events:none;filter:none}
+#film69>button {
+ position:absolute;right:max(2.8vw,env(safe-area-inset-right));top:max(1.9vh,env(safe-area-inset-top));
+ width:auto;min-width:90px;height:44px;display:flex;align-items:center;justify-content:center;
+ gap:9px;margin:0;padding:0 15px;touch-action:manipulation;border:1px solid #f2d8ab73;
+ border-radius:2px;background:#060b10da;color:#ffeacb;font:600 15px/1.1 QUI,sans-serif;
+ text-transform:none;letter-spacing:.035em;cursor:pointer;box-shadow:0 2px 12px #0004;
+ transition:background .1s;outline-offset:3px;
+}
+#film69>button::after {content:'';height:12px;width:13px;background:currentColor;
+ clip-path:polygon(0 0,46% 40%,46% 0,100% 50%,46% 100%,46% 60%,0 100%)}
+#film69>button:focus-visible {outline:2px solid #fed89a}
+#film69>button:hover,#film69>button:active {background:#653819}
+@media (prefers-reduced-motion:reduce){#film69>button{transition:none}}

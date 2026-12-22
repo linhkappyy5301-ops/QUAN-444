@@ -1,0 +1,67 @@
+/* Lock pin remains visible independently of the hue and hero portrait. */
+#app #viewport #tap59bar button.seal75 img,#app #overlay #dialog.selection .map72 button.seal75 img{filter:grayscale(.9) brightness(.65)}
+#app #overlay #dialog.selection .roster72 .unit72.seal75 svg{display:none!important}
+#app #overlay #dialog.selection .map72 button.unit72.seal75:after,#app #viewport #tap59bar .seal75:after{
+ content:""!important;display:block!important;z-index:5;position:absolute;right:4px;top:4px;width:18px;height:19px;pointer-events:none;
+ background:#182322 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd197' stroke-width='2'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3M12 14v4'/%3E%3C/svg%3E") center/15px no-repeat;border-radius:4px
+}
+#app #overlay #dialog.selection #stage72 #bench75{
+ min-height:34px!important;min-width:0!important;display:inline-flex!important;width:auto!important;
+ padding:5px 9px!important;line-height:1.1!important;font:700 1em var(--face)!important;
+ color:#a3ffeb!important;background:#0d2426ee!important;border:1px solid #51967f!important;box-shadow:none!important;
+}
+#app #overlay #dialog.selection #stage72 #bench75:is(:focus-visible,:hover){border-color:#b2ffde!important}
+#stage72 .mates72 i{width:1.8em;height:1.8em;border-radius:50%;border:1px dashed #e9b47eaa;background:#0811117a;display:grid;place-items:center}
+#stage72 .mates72 i:before{content:"";width:12px;height:14px;background:#ffd89b;clip-path:polygon(0 40%,15% 40%,15% 23%,30% 3%,70% 3%,85% 23%,85% 40%,68% 40%,68% 24%,56% 16%,44% 16%,32% 24%,32% 40%,100% 40%,100% 95%,0 95%)}
+#stage72 .target75{color:#ffe6b4;border-left:3px solid #df8a4e;padding:6px 9px;background:#111819cb;line-height:1.2;font-size:1em}
+#stage72.preview75 .move72{color:#fff1cd;max-width:53%;font-size:.99em;text-wrap:pretty}
+#app #overlay #dialog.selection:has(.preview75) .selectActions :disabled{opacity:.45!important;filter:grayscale(.7);cursor:default}
+#life72 .l72crew button.lockedLead75{opacity:.85;border-style:dashed}
+#life72 .lockedLead75 .l72face{filter:grayscale(1) brightness(.69)}
+#life72 .l72crew button.lockedLead75 small{color:#f5c68a}
+#dialog .join75,#dialog .trail75{
+ display:flex;align-items:center;justify-content:center;gap:6px 14px;padding:7px 9px;flex-wrap:wrap;
+ color:#bffff1;font:700 calc(16px * var(--size,1))/1.2 var(--face);background:linear-gradient(100deg,#0a1d22,#0e3732,#102624);
+ border-block:1px solid #50847b;grid-column:1/-1
+}
+#dialog .join75 strong{color:#f7bf75;font-size:.86em;letter-spacing:.085em}
+#dialog .join75 span{display:inline-flex;align-items:center;gap:7px}
+#dialog .join75 img{height:35px;width:35px;object-fit:cover;background:#151e20;border-radius:50%;border:1px solid #b9fae5}
+@media(max-width:600px){#stage72 .mates72{gap:4px}#dialog .trail75{font-size:14px}}
+/* Reward recap. Scroll only the report, never the actions. */
+#app #overlay #dialog.ldModal:not(.hidden):has(>.summary75){
+ display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;
+ grid-template-rows:auto minmax(0,1fr) auto!important;gap:9px 14px!important;align-content:start!important;
+ overflow:hidden!important;max-height:calc(100dvh - 24px)!important;
+}
+#app #overlay #dialog:has(>.summary75)>:is(.dialogtag,h2){align-self:center;margin:0!important;text-align:left!important}
+#app #overlay #dialog:has(>.summary75)>h2{font-size:clamp(18px,3.5vmin,31px)!important}
+#app #overlay #dialog>.summary75{
+ grid-column:1/-1;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;
+ scrollbar-color:#8fbcac #121417;touch-action:pan-y;display:flex;flex-direction:column;gap:7px;
+}
+#app #overlay #dialog>.summary75>*{flex:none;margin:0!important}
+#app #overlay #dialog>.summary75 .a5grade{padding:7px 10px!important}
+#app #overlay #dialog>.actions75{display:flex;flex-wrap:wrap;grid-column:1/-1;gap:6px;align-items:stretch}
+#app #overlay #dialog>.actions75>button{
+ flex:1 0 40%!important;width:auto!important;min-width:0!important;margin:0!important;min-height:42px!important;
+ font-size:clamp(14px,2vmin,17px)!important;line-height:1.16!important;padding:6px 5px!important;
+}
+#app #overlay #dialog>.actions75>button:first-child:nth-last-child(odd){flex-basis:100%!important}
+@media(min-width:650px){
+ #app #overlay #dialog>.actions75>button:nth-child(n){flex:1 1 0!important}
+ #app #overlay #dialog>.actions75{flex-wrap:nowrap}
+ #app #overlay #dialog>.actions75>#db0{flex:1.32 1 0!important}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #app #overlay #dialog.ldModal:not(.hidden):has(>.summary75){padding:10px 14px!important;gap:5px 12px!important}
+ #app #overlay #dialog>.summary75{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;align-items:center;align-content:start}
+ #app #overlay #dialog>.summary75 :is(.join75,.trail75,.results){grid-column:1/-1}
+ #app #overlay #dialog>.summary75 :is(.join75,.trail75){padding:4px 6px}
+ #app #overlay #dialog>.summary75>.a5grade{grid-row:span 2;padding:5px 8px!important}
+ #app #overlay #dialog>.summary75 .a5gradeR{gap:1px!important}
+ #app #overlay #dialog>.summary75 .a5gradeR>*{font-size:14px!important;line-height:1.13!important}
+ #app #overlay #dialog>.summary75 :is(.ldRewardBanner,p){font-size:14px!important;line-height:1.2!important;padding:3px 6px!important}
+ #app #overlay #dialog>.summary75 .results{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
+ #app #overlay #dialog>.summary75 .results>div{font-size:13px!important;padding:4px!important}
+}

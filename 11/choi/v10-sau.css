@@ -1,0 +1,134 @@
+/* Mắt Xanh · Đường dây của Sáu. The picture, dialogue and controls share
+   one modal focus scope with the preceding equipment screen. */
+#eye104[data-phase=dispatch] :is(#prep104,#leave104,#go104,.edge104){
+ opacity:0;pointer-events:none;animation:none;transition:opacity .22s linear
+}
+#eye104[data-phase=dispatch] #go104:disabled span{display:block}
+#eye104 #sau106{
+ position:absolute;inset:0;isolation:isolate;overflow:hidden;
+ --edge:max(3.55vw,env(safe-area-inset-left),env(safe-area-inset-right),15px);
+ --top:max(4vh,env(safe-area-inset-top),10px);
+ --bottom:max(5.3vh,env(safe-area-inset-bottom),12px);
+ touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ -webkit-tap-highlight-color:transparent;cursor:pointer;outline:none
+}
+#sau106 :is(.street106,.tube106,.glass106),#sau106 canvas{
+ position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;transform:none!important;filter:none!important;pointer-events:none!important
+}
+#sau106 .street106{
+ background:linear-gradient(104deg,#0e0c0792,#07140774 32%,#120e09d1 56%,#140a06ef),
+ linear-gradient(0deg,#09070598,transparent 44%,#150e073d),
+ #100d07 var(--q12-island) 0% 40% / 175% auto no-repeat
+}
+#sau106 .glass106{
+ background:linear-gradient(180deg,#0f090585,transparent 15%,transparent 82%,#0c0907b8),
+ radial-gradient(ellipse 75% 77% at 48% 51%,transparent 47%,#050302ac),
+ repeating-linear-gradient(transparent 0 3px,#05090422 3px 4px)
+}
+#sau106 .glass106:before{
+ content:"";position:absolute;inset:0;opacity:.14;mix-blend-mode:soft-light;
+ background:url(assets/hem/grit.webp) center / 275px
+}
+#sau106 .tube106,#sau106 .street106,#sau106 .glass106{opacity:0}
+#sau106 .feed106{
+ position:absolute;left:var(--edge);top:var(--top);height:43px;display:flex;gap:11px;
+ align-items:center;font-size:clamp(17px,3.15vh,28px);letter-spacing:.09em
+}
+#sau106 .feed106 svg{width:2.25em;height:1.35em;fill:none;stroke:#e45432;stroke-width:2}
+#sau106 .copy106{
+ position:absolute;left:54%;right:max(6%,var(--edge));top:50%;
+ transform:translateY(-49%);pointer-events:none;
+}
+#sau106 .voice106{position:relative;display:block;margin:0;padding:0;transform:rotate(-5deg);transform-origin:0 50%;width:100%}
+#sau106 .role106{display:block;font:400 clamp(19px,min(2.4vw,4.2vh),42px)/1.1 BangDo444,sans-serif;letter-spacing:.075em}
+#sau106 .who106{
+ display:block;margin:.046em 0 .1em -.015em;
+ font:400 clamp(46px,min(8.35vw,15vh),174px)/1.12 BangDo444,sans-serif;
+ letter-spacing:-.012em;text-transform:uppercase
+}
+#sau106 .wire106{
+ display:block;position:relative;height:clamp(9px,2.8vh,27px);width:98%;margin:0 0 max(2vh,7px);
+ background:linear-gradient(90deg,#e45f35 0 8%,#8b7146 8% 62%,#96764000 93%) no-repeat left center/100% 2px
+}
+#sau106 .wire106 i{position:absolute;top:50%;transform:translateY(-50%);width:1%;height:3px;background:#b6df75;box-shadow:1px 2px #0009}
+#sau106 .words106{padding:0;margin:0;max-width:17em;min-height:3.42em;font:400 clamp(23px,min(3.57vw,6.31vh),77px)/1.14 BangDo444,sans-serif;text-wrap:pretty;letter-spacing:.005em;color:#fff5dc;text-shadow:0 3px 8px #0009}
+#eye104 #sau106 button{
+ pointer-events:auto!important;
+ position:absolute;right:var(--edge);width:auto;min-height:44px;max-width:none;
+ min-width:88px;outline-offset:3px;border-radius:1px;transform:none;
+ padding:5px 17px 7px;line-height:1.05;font-weight:400;
+}
+#eye104 #sau106 button:focus-visible{outline:2px solid #fee59e}
+#eye104 #sau106 .skip106{top:var(--top);font-size:clamp(20px,3.22vh,32px);background:#140f0bda;border:1px solid #a0784d}
+#eye104 #sau106 .next106{
+ bottom:var(--bottom);font-size:clamp(23px,4.15vh,45px);padding-inline:24px;min-width:112px;
+ border:1px solid #d97c52;box-shadow:inset 0 0 0 3px #290f0cd6,2px 3px 0 #060502b0;
+ background:linear-gradient(105deg,#a22d1cf5,#6c130ae0),url(assets/hem/grit.webp) center/150px
+}
+#eye104 #sau106 button:is(:hover,:active){background-color:#6e2f19;border-color:#ffe8b2}
+#sau106 .meter106{position:absolute;bottom:calc(var(--bottom) + max(19px,2.7vh));left:var(--edge);width:min(25vw,370px);height:5px;display:flex;gap:5px}
+#sau106 .meter106 i{flex:1;position:relative;background:#97845960;box-shadow:0 1px 2px #06050077}
+#sau106 .meter106 i:before{content:"";position:absolute;inset:0;background:#f06d44;transform-origin:left;transform:scaleX(var(--p,0))}
+@layer v10-lettering{
+ #eye104 #sau106 :is(.who106,.role106,.feed106,button){
+  color:white!important;-webkit-text-fill-color:currentColor!important;
+  font-family:ButDe444,BangDo444,sans-serif!important;
+   font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+   -webkit-text-stroke:0!important;text-shadow:none!important;
+ }
+ #eye104 #sau106 .who106{color:var(--oxide444)!important;font-feature-settings:"calt" 1,"ss01" 1,"ss02" 0!important;}
+ #eye104 #sau106[data-speaker=bay] .who106{color:#fff!important}
+ #eye104 #sau106[data-speaker=bay] .role106{color:var(--oxide444)!important}
+}
+@media(max-aspect-ratio:11/10){
+ #sau106 .street106{background-position:17% 47%;background-size:cover,cover,auto 123%;background-image:linear-gradient(0deg,#0e0905fc 4%,#130d09e6 39%,#09120a59 74%,#0e0905ba),var(--q12-score),var(--q12-island)}
+ #sau106 .copy106{left:max(7vw,var(--edge));right:max(5vw,var(--edge));top:58.5%;transform:none}
+ #sau106 .role106{font-size:clamp(15px,min(5.5vw,2.7vh),31px)}
+ #sau106 .who106{font-size:clamp(31px,min(14.1vw,7.9vh),94px);margin-bottom:0}
+ #sau106 .wire106{height:1.85vh;margin-bottom:.64vh;width:97%}
+ #sau106 .words106{font-size:clamp(19px,min(7.45vw,4.05vh),51px);max-width:100%;min-height:0}
+ #eye104 #sau106{--top:max(1.5vh,env(safe-area-inset-top),7px);--bottom:max(2.8vh,env(safe-area-inset-bottom),8px);--edge:max(5vw,env(safe-area-inset-left),14px)}
+ #sau106 .feed106{font-size:clamp(17px,4.75vw,27px);gap:7px}
+ #sau106 .meter106{width:35vw}
+ #eye104 #sau106 .skip106{font-size:clamp(18px,2.9vh,28px);min-width:73px;padding-inline:12px}
+ #eye104 #sau106 .next106{font-size:clamp(23px,3.6vh,39px);min-width:97px;padding-inline:17px}
+}
+@media(max-height:510px) and (min-aspect-ratio:11/10) {
+ #eye104 #sau106{--top:max(2vh,env(safe-area-inset-top),5px);--bottom:max(2.3vh,env(safe-area-inset-bottom),5px)}
+ #sau106 .copy106{left:51.75%;right:var(--edge);top:51%}
+ #sau106 .role106{font-size:clamp(15px,4.72vh,22px)}
+ #sau106 .who106{font-size:clamp(36px,14vh,68px)}
+ #sau106 .words106{font-size:clamp(17px,min(3.56vw,6.7vh),31px)}
+ #sau106 .wire106{margin-bottom:1.5vh}
+ #eye104 #sau106 button{min-height:40px;padding-block:4px}
+ #sau106 .feed106{font-size:16px;gap:7px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:680px){
+ #sau106 .copy106{top:57.5%}
+ #sau106 .who106{font-size:min(14vw,7vh)}
+ #sau106 .words106{font-size:min(7.3vw,3.82vh)}
+ #eye104 #sau106 .next106{min-height:39px}
+}
+@media(min-aspect-ratio:1101/1000){
+ #sau106 .meter106{left:54%;width:min(20vw,calc(46vw - var(--edge) - 169px))}
+}
+@layer v10-lettering{
+ #eye104 #go104>span{
+  color:#fff!important;-webkit-text-fill-color:currentColor!important;
+  font-family:ButDe444,BangDo444,sans-serif!important;
+   font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+   -webkit-text-stroke:0!important;text-shadow:none!important;
+ }
+}
+#sau106 .digits106{position:absolute;right:0;top:50%;transform:translateY(-51%);font-size:clamp(18px,min(2.65vw,4.45vh),52px);line-height:1;letter-spacing:.05em;color:#adf876;text-shadow:1px 2px #050701,0 0 .43em #518930}
+@media(max-aspect-ratio:11/10){#sau106 .digits106{font-size:clamp(16px,2.8vh,29px)}}
+/* Composite the projection onto the street, including the dark edges of the
+   film. Fade the whole scene back to the ink under the mission board. */
+#eye104 #sau106[data-pose] canvas{mix-blend-mode:screen}
+#eye104 #sau106::after{content:"";position:absolute;inset:0;background:#0a0603;opacity:var(--out,0);pointer-events:none}
+#eye104 #sau106 .keyHint59{display:none!important}
+@media(max-aspect-ratio:11/10) and (max-height:680px){
+ #sau106 .feed106{gap:3px;letter-spacing:.02em;font-size:15px}
+ #sau106 .feed106 svg{width:22px}
+}

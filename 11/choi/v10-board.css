@@ -1,0 +1,113 @@
+/* Private mission board. Keep wallet, rank and mode in natural flow so longer
+   labels and the injury badge never occupy the navigation targets. */
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.hidden,.aux60):has(>.mode997) {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+  grid-auto-rows:max-content;
+  align-content:start;
+  gap:0!important;
+}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60):has(>.mode997)>* {
+  grid-column:1/-1;
+  min-width:0;
+}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.mode997 {
+  grid-area:1/1/2/2;
+  display:flex;
+  align-items:center;
+  gap:clamp(7px,1vw,14px);
+  margin:0;
+  padding:6px 8px 6px var(--edge71);
+  color:var(--v10-paper,#f6deb1);
+  background:none;
+  border:0;
+}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.mode997 button {
+  min-width:0;
+  max-width:47%;
+  min-height:40px;
+  padding:5px 9px;
+  border:1px solid var(--v10-seam,#967348);
+  border-radius:2px;
+  background:var(--v10-bronze,#352315);
+  color:#ffda91;
+  font-size:clamp(15px,1.5vw,19px);
+  line-height:1.08;
+  letter-spacing:.015em;
+  white-space:normal;
+  text-wrap:balance;
+}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.mode997 small {
+  text-align:left;
+  font-size:clamp(14px,1.25vw,17px);
+  line-height:1.15;
+  letter-spacing:0;
+  text-wrap:pretty;
+}
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>.cap60,
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>#ldSwap.islandReturn72,
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>#boardMore60 {
+  position:relative!important;
+  inset:auto!important;
+  translate:none;
+  width:auto!important;
+  max-width:none;
+  min-width:0!important;
+  min-height:40px;
+  margin:5px 0 5px 6px!important;
+  padding:5px 10px;
+  font-size:clamp(15px,1.5vw,18px);
+  line-height:1.1;
+  align-self:center;
+  white-space:nowrap;
+}
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>.cap60 {
+  grid-area:1/2/2/3;
+  margin-inline:0!important;
+  padding-inline:4px;
+  min-height:0;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  max-width:10em;
+}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.cap60 .hurt86 {display:block}
+html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60)>.cap60 .hurt86::before {content:none}
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>#ldSwap.islandReturn72 {grid-area:1/3/2/4}
+html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>#boardMore60 {
+  grid-area:1/4/2/5;
+  margin-right:var(--edge71)!important;
+}
+@media (max-width:700px) and (orientation:portrait),(max-width:559px){
+  html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>.cap60 {
+    grid-column:1/3;
+    max-width:none;
+    padding-left:var(--edge71);
+    text-align:left;
+  }
+  html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60)>.mode997 {
+    grid-area:2/1/3/-1;
+    padding:5px var(--edge71) 7px;
+    border-top:1px solid #81643e80;
+    background:linear-gradient(90deg,#442c183d,#28190e70);
+  }
+  /* The old header left 44 px empty behind two absolutely positioned buttons. */
+  html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>.bay71 {
+    min-height:max(64px,calc(var(--h71) - 44px));
+    background-position:0 0,0 0,calc(50% + 22vw) center;
+    background-size:100% 100%,100% 100%,auto 100%;
+  }
+  html[data-masters] #app #overlay #dialog.ldBoard:not(.aux60):has(>.mode997) .say71 {margin-top:0}
+}
+@media (max-height:460px) and (min-width:560px){
+  html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60)>.mode997 {
+    padding-block:3px;
+    padding-right:2px;
+    gap:6px;
+  }
+  html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60)>.mode997 small {font-size:13px}
+  html[data-masters] #app #overlay #dialog.ldBoard.ldModal:not(.aux60):has(>.mode997)>:is(#ldSwap.islandReturn72,#boardMore60) {
+    padding-inline:7px;
+    margin-block:3px!important;
+  }
+}

@@ -1,0 +1,44 @@
+/* Slashed panel on the skyline. The original HUD, danger marks and controls stay live. */
+#q444Film,#q444Film *{pointer-events:none!important;user-select:none}
+#q444Film{
+ position:fixed;left:50%;top:calc(env(safe-area-inset-top) + max(75px,10vh));
+ z-index:1990;width:min(40vw,49vh,452px);aspect-ratio:var(--ratio);
+ margin:0;padding:0;isolation:isolate;
+ filter:drop-shadow(0 5px 4px #06080bd6);
+ animation:q444slash var(--duration) cubic-bezier(.21,.76,.3,1) both
+}
+#q444Film[data-cut=meteor]{width:min(41vw,48vh,484px);animation-name:q444sky}
+#q444Film.lens82{animation-name:q444sky}
+@keyframes q444slash{
+ 0%{transform:translateX(-57%) scale(.95,.08);opacity:0}
+ 10%,80%{transform:translateX(-50%);opacity:1}
+ 92%{transform:translateX(-49%) scale(1,.91);opacity:.95}
+ 100%{transform:translateX(-45%) scale(1,.03);opacity:0}
+}
+@keyframes q444sky{
+ 0%{transform:translate(-50%,8px) scale(.96);opacity:0}
+ 12%,82%{transform:translate(-50%,0);opacity:1}
+ 100%{transform:translate(-50%,-6px);opacity:0}
+}
+@media(orientation:portrait){
+ #q444Film,#q444Film[data-cut=meteor]{top:calc(env(safe-area-inset-top) + max(143px,18vh));width:min(76vw,31vh,410px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #q444Film,#q444Film[data-cut=meteor]{top:calc(env(safe-area-inset-top) + 53px);width:min(34vw,45vh)}
+}
+/* Keep the boss meter and the centre knockout stamp clear. */
+@media(orientation:landscape){
+ #q444Film.guardian{left:18%;width:min(27vw,41vh,396px);top:calc(env(safe-area-inset-top) + max(104px,15vh))}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #q444Film.guardian{top:calc(env(safe-area-inset-top) + 58px);width:min(28vw,41vh)}
+}
+@media(orientation:portrait){
+ #q444Film.guardian{top:calc(env(safe-area-inset-top) + max(174px,21vh));width:min(70vw,28vh)}
+ #q444Film[data-cut=victory]{top:58%;width:min(62vw,26vh)}
+ body:has(#q444Film) #wire790{top:calc(14vh + 10px);height:24px;display:block;width:auto;max-width:90vw;white-space:nowrap}
+ body:has(#q444Film) #wire790 :is(div,small,strong){display:none}
+ body:has(#q444Film) #wire790 section{padding:2px 7px}
+ body:has(#q444Film) #wire790 span{font:600 12px/17px QUI,sans-serif}
+}
+@media(prefers-reduced-motion:reduce){#q444Film{display:none}}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 100">
+ <defs><path id="bon" fill-rule="evenodd" d="M9 1H37L24 56H42V22L70 12V56H80L77 72H70V95H42V72H1V57Z"/></defs>
+ <g transform="translate(5) skewX(-3)">
+  <g fill="#752721" transform="translate(1 4)"><use href="#bon"/><use href="#bon" x="87"/><use href="#bon" x="174"/></g>
+  <g fill="#f35130"><use href="#bon"/><use href="#bon" x="87"/><use href="#bon" x="174"/></g>
+  <g fill="#ffba6e"><path d="M9 1H37V3H9ZM96 1H124V3H96ZM183 1H211V3H183ZM42 22L70 12V14L42 24ZM129 22L157 12V14L129 24ZM216 22L244 12V14L216 24Z"/></g>
+ </g>
+</svg>

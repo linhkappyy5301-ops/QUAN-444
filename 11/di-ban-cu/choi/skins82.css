@@ -1,0 +1,64 @@
+/* The stage and the wardrobe share the current skin. */
+#life72 .stage794 .cast794 canvas{position:static}
+#life72 .cast794 span canvas{height:100%;width:auto;display:block}
+#life72 .cast794>canvas{width:25%;height:71%;object-fit:contain;object-position:center bottom;transform:scaleX(-1)}
+/* Keep the native copper switches. The tab orders progress from low to high rarity. */
+#skin444.regions75 .skinChoices444:is([data-member=duy],[data-member=linh]){
+ grid-template-columns:repeat(3,minmax(0,1fr))
+}
+#skin444.regions75 .skinChoices444 button[data-skin]{
+ flex-direction:row;position:relative;gap:6px;min-height:43px;padding:5px 7px;
+ justify-content:flex-start;text-align:left;line-height:1.13;letter-spacing:0
+}
+#skin444.regions75 .skinChoices444 button[data-skin] svg{width:14px;height:14px;margin-left:auto;color:var(--grade85)}
+#skin444.regions75 .skinChoices444 button[data-skin] i{
+ width:5px;height:1.43em;background:repeating-linear-gradient(154deg,transparent 0 6px,#14161366 6px 8px),var(--grade85)
+}
+#skin444.regions75 .skinChoices444 button[data-skin]:is([data-skin=ben-cang],[data-skin=trang-non]) i{
+ background:linear-gradient(135deg,#f8d799 20%,var(--tone) 22% 65%,#8a70b8 66%)
+}
+#skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true]{
+ border-color:var(--grade85)!important;color:var(--grade85)!important;
+ box-shadow:inset 0 0 10px #020908,inset 0 -2px var(--grade85)!important
+}
+#skin444.regions75 footer>div{min-width:0;flex:1}
+#skin444.regions75 .meta85{display:flex;align-items:center;gap:7px;flex-wrap:wrap;row-gap:2px}
+#skin444.regions75 footer .meta85 #skinName444{color:#fff4dd}
+#skin444.regions75 #grade85:not([hidden]){
+ display:inline-flex;color:var(--grade85);border:1px solid color-mix(in srgb,var(--grade85) 65%,transparent);
+ background:linear-gradient(115deg,#1d211f,#0e1110);padding:2px 6px;white-space:nowrap;
+ font:700 13px/1.13 QUI,sans-serif;letter-spacing:.045em;text-transform:uppercase
+}
+#skin444.regions75 #meter85:not([hidden]){display:flex;gap:9px;align-items:center;margin-top:4px;color:var(--grade85)}
+#skin444 #meter85>span{
+ flex:1;height:7px;border:1px solid #88756278;background:repeating-linear-gradient(110deg,transparent 0 8px,#080b0c91 8px 10px),
+ linear-gradient(90deg,var(--grade85) var(--pct),#1e2d2a var(--pct));box-shadow:inset 0 1px 2px #1118
+}
+#skin444 #meter85 b{font:700 14px/1.12 QUI,sans-serif;letter-spacing:.02em;color:var(--grade85)}
+#skin444.regions75 footer #skinApply444{flex:none}
+@media (max-width:680px) and (orientation:portrait),(max-width:550px),(max-height:560px) and (orientation:landscape){
+ #skin444.regions75 .skinChoices444[data-member=dung]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #skin444.regions75 .skinChoices444[data-member=dung] button[data-skin]{grid-column:auto}
+ #skin444.regions75 .skinChoices444 button[data-skin]{min-height:38px;gap:4px;padding:3px 5px;font-size:14px}
+ #skin444.regions75 .skinChoices444 button[data-skin] i{width:4px;height:1.3em}
+ #skin444.regions75 .skinChoices444 button[data-skin] svg{width:12px;height:12px}
+ #skin444.regions75 #grade85:not([hidden]){font-size:11px;padding:1px 4px}
+ #skin444.regions75 #meter85:not([hidden]){margin-top:3px}
+ #skin444 #meter85 b{font-size:12px}
+ #skin444.regions75 footer #skinApply444{max-width:92px;white-space:normal}
+}
+@media (max-width:365px),(orientation:landscape) and (max-width:710px){
+ #skin444.regions75 .skinChoices444 button[data-skin]{font-size:13px;padding-inline:4px;gap:3px;min-height:34px}
+ #skin444.regions75 .skinChoices444 button[data-skin] i{width:3px}
+ #skin444.regions75 .meta85{gap:4px}
+ #skin444.regions75 footer .meta85 #skinName444{font-size:14px}
+ #skin444.regions75 #grade85:not([hidden]){font-size:10px}
+ #skin444.regions75 footer #skinDetail444{font-size:13px}
+ #skin444.regions75 footer #skinApply444{min-width:70px;max-width:76px}
+}
+@media(orientation:landscape) and (max-height:380px){
+ #skin444.regions75 footer #skinDetail444{font-size:12px;line-height:1.08}
+ #skin444.regions75 footer #skinApply444{min-width:65px;max-width:72px;font-size:12px}
+ #skin444.regions75 .skinChoices444 button[data-skin]{min-height:31px}
+ #skin444.regions75 #meter85:not([hidden]){margin-top:1px}
+}

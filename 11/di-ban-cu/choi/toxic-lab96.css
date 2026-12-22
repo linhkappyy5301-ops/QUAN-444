@@ -1,0 +1,203 @@
+/* Xưởng Sắt • nội thất. Doors, sample trays and the team console share a
+   brushed casing. The dialog shells, responsive grids and hit areas stay put. */
+body:not(.ui57-contrast) :is(#skin444,#doi75,#dialog:has(>#room57)){
+ --lab-bone:#f5efcc;--lab-acid:#c9ff56;--lab-fluid:#64efc0;
+ --lab-edge:#677063;--lab-rust:#955535;
+ --lab-hatch:repeating-linear-gradient(122deg,#050c09 0 4px,#b9da57 4px 7px,#83913b 7px 8px,#151a14 8px 10px);
+ --lab-track:repeating-linear-gradient(90deg,#101d19 0 3px,#08100b 3px 5px,#607353 5px 6px);
+ --lab-bolt:radial-gradient(circle,#0a0c0d 0 1px,#aa8760 1.4px,#281e12 2.1px,transparent 2.8px);
+ --lab-plate:var(--grain444),linear-gradient(173deg,#e6ffc10b 0 43%,#00000013 44%,transparent 46%),
+  linear-gradient(108deg,#343d33,#17251f 31%,#121c19 77%,#242d26);
+ --lab-depth:inset 0 1px #dedaba5e,inset 0 -2px #0008,inset 0 0 0 2px #040807aa,0 2px 2px #0008;
+ --lab-rim:inset 0 0 0 2px #020806,inset 0 0 0 3px #95ae753b,inset 0 0 16px #000a;
+ --lab-well:var(--grain444),radial-gradient(ellipse at 15% 0,#1b372d,transparent 66%),linear-gradient(115deg,#111d19,#080e0e);
+ --lab-etch:linear-gradient(0deg,#060b0b,#8d9770 19%,#354334 25%,#171f1a 60%,#444c3e 81%,#080e0b 81%);
+ --lab-live:var(--grain444),linear-gradient(121deg,#cbf677 0,#8ba53d 21%,#c7f86a 49%,#b4dd58 75%,#8eaa46);
+ --lab-red:var(--grain444),linear-gradient(115deg,#e35633,#a3261d 35%,#7d1615 71%,#ae3926);
+ --lab-led:inset 0 0 0 2px #101b13,inset 0 -3px #739936,0 0 7px #acfe411c;
+}
+body:not(.ui57-contrast) #doi75 :is([data-seat] b,[data-hero] span,.zone75 h3),
+body:not(.ui57-contrast) #skin444.regions75 :is(.skinScene444 b,.skinWho444 button span,#teamFrom75),
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 :is(.comm57 strong,button.mate57 b,.sign78,.tlabel78 b,#train78btn){
+ font-family:var(--ben95)!important;font-weight:800!important;letter-spacing:.014em!important
+}
+/* Contact sheet • old chemistry under glass. Keep every costume's own
+   rarity colour and the unique background during a legendary skill. */
+body:not(.ui57-contrast) #skin444.regions75 header #skinStation75{color:var(--water83,var(--lab-fluid))}
+body:not(.ui57-contrast) #skin444.regions75 header h2,
+body:not(.ui57-contrast) #doi75 .view75 .read75 h3{color:var(--lab-bone);text-shadow:-1px 2px #712219,0 2px #080d06}
+body:not(.ui57-contrast) #skin444.regions75 :is(header button,.skinMoves444 button,.skinWho444 button,.skinChoices444 button[data-skin]),
+body:not(.ui57-contrast) #doi75 :is(#doi75Cancel,header button),
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 button[id],
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 :is(button.mate57 b,#more57){
+ background:var(--lab-plate)!important;border-color:var(--lab-edge)!important;
+ color:var(--lab-bone)!important;box-shadow:var(--lab-depth)!important
+}
+body:not(.ui57-contrast) #skin444.regions75 header #teamFrom75{color:var(--lab-fluid)!important;border-color:#51816a!important}
+body:not(.ui57-contrast) #skin444.regions75 .stations75 [data-station]{
+ background:linear-gradient(0deg,#040c0aec,#0814117d 43%,#0c211126 85%),var(--photo) center/cover!important;
+ color:var(--lab-bone)!important;border-color:#566256!important;box-shadow:var(--lab-rim)!important
+}
+body:not(.ui57-contrast) #skin444.regions75 .stations75 [data-station][aria-pressed=true]{
+ color:var(--lab-acid)!important;border-color:var(--lab-acid)!important;
+ box-shadow:inset 0 -3px #b9e64f,inset 0 0 12px #8dbf4244!important
+}
+body:not(.ui57-contrast) #skin444.regions75 .stations75 small{color:#ffe7b6;border-radius:0;box-shadow:0 0 0 1px #352d1f}
+body:not(.ui57-contrast) #skin444.regions75 .stations75 [aria-pressed=true] small{background:#c9ff56;color:#161c12}
+body:not(.ui57-contrast) #skin444.regions75 .skinWho444 button>img{border-radius:0;border-color:#526655}
+body:not(.ui57-contrast) #skin444.regions75 :is(.skinMoves444,.skinWho444) button[aria-pressed=true],
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .stage57 button.mate57:is(:hover,[aria-pressed=true]) b{
+ color:#121c0f!important;background:var(--lab-live)!important;border-color:#dcff8a!important;box-shadow:var(--lab-led)!important;
+ text-shadow:none!important
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinWho444 button[aria-pressed=true] svg{color:#223516}
+body:not(.ui57-contrast) #skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true]{
+ background:var(--lab-well)!important;color:var(--grade85)!important;border-color:var(--grade85)!important;
+ box-shadow:inset 0 -2px var(--grade85),inset 0 0 0 2px #030f09!important
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinChoices444 button[data-skin] i{
+ box-shadow:inset 1px 0 #ffffe975,inset -1px 0 #211c1c99,0 -2px #765c49,0 2px #685245,0 0 6px #060909;
+ border-radius:2px
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444{
+ --rack:var(--water83,#7cd994);border-color:#788266;
+ box-shadow:var(--lab-rim),0 0 0 2px #050807,0 1px 0 2px #797455
+}
+body:not(.ui57-contrast) #skin444.regions75:not([data-ultimate]:not([data-ultimate=""])) .skinScene444{
+ background:linear-gradient(0deg,#060b0adc,transparent 28%,#030b0a83),linear-gradient(106deg,#0c201c63,#12120988),var(--scenery) center 48%/cover
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444::after{
+ content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:var(--lab-hatch) center top/16% 4px no-repeat,var(--lab-hatch) center bottom/16% 4px no-repeat,
+  repeating-linear-gradient(180deg,var(--rack) 0 1px,transparent 1px 8px) left 6px center/4px 69% no-repeat,
+  repeating-linear-gradient(180deg,var(--rack) 0 1px,transparent 1px 8px) right 6px center/4px 69% no-repeat,
+  var(--lab-etch) top/100% 4px no-repeat,var(--lab-etch) bottom/100% 4px no-repeat;
+ box-shadow:inset 0 0 0 2px #050b07ba,inset 0 0 16px #0008
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444>div{
+ background:radial-gradient(ellipse 37% 6% at 50% 89%,#b5ff843f,transparent),
+ linear-gradient(90deg,#13272414,transparent 94%,#09150e8c),linear-gradient(180deg,#92f5652e,transparent 57%);
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444>div:last-child{
+ background:radial-gradient(ellipse 37% 6% at 50% 89%,#64efc046,transparent),
+ linear-gradient(90deg,#09150e8c,transparent 6%),linear-gradient(180deg,#40d9a52e,transparent 57%);
+}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444 b{color:#edffb0;background:#091610e8;border-color:#9dc556}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444 #skinEvo444{color:var(--water83,var(--lab-fluid));border-color:currentColor}
+body:not(.ui57-contrast) #skin444.regions75 .skinScene444>span{color:#ccfc68;background:#0d190d;border-color:#728e45;box-shadow:0 0 11px #000a}
+body:not(.ui57-contrast) #skin444.regions75 footer,
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>#room57) .ldProfile{
+ background:var(--lab-well)!important;border-color:#607a5f!important;box-shadow:var(--lab-rim)!important
+}
+body:not(.ui57-contrast) #skin444.regions75 footer #skinApply444:enabled,
+body:not(.ui57-contrast) #doi75 footer #doi75Confirm,
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 #hqMissions,
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78btn:enabled{
+ background:var(--lab-hatch) right 3px bottom 3px/18px 4px no-repeat,
+  var(--lab-bolt) left 1px top 1px/10px 10px no-repeat,var(--lab-red)!important;
+ color:#fff0d0!important;border-color:#f59b66!important;box-shadow:var(--lab-depth)!important;text-shadow:0 2px #540d0b!important
+}
+/* Ready room • dossier photographs, scratched glass and side-lit cells. */
+body:not(.ui57-contrast) #doi75 .desk75{
+ --milk75:var(--lab-bone);--jade75:var(--lab-fluid);--warm75:#dfb17e;
+ background:var(--grain444),radial-gradient(ellipse at 20% 0,#26352a,transparent 65%),linear-gradient(135deg,#151d18,#091210);
+ box-shadow:inset 2px 0 #64736055
+}
+body:not(.ui57-contrast) #doi75 .desk75 header{
+ background:var(--lab-hatch) left bottom/15% 3px no-repeat,var(--lab-track) bottom/100% 3px no-repeat
+}
+body:not(.ui57-contrast) #doi75 .desk75 header b{color:var(--lab-acid)}
+body:not(.ui57-contrast) #doi75 .view75::after{
+ background:linear-gradient(180deg,#05090707,#0a171216 44%,#0e1a12b3 71%,#06120c 90%),
+  linear-gradient(90deg,#03150998,transparent 25% 75%,#0b180b73)
+}
+body:not(.ui57-contrast) #doi75 .spot75::before{
+ opacity:.85;background:radial-gradient(ellipse 40% 6% at 50% 96%,#c2f36184,transparent),
+ radial-gradient(ellipse 49% 65% at 50% 50%,#a2eb752d,transparent 87%)
+}
+body:not(.ui57-contrast) #doi75 .view75 .spot75 img{
+ filter:drop-shadow(1px 0 #c8ff5861) drop-shadow(-1px 1px #5fe9c063) drop-shadow(0 4px 7px #030804)
+}
+body:not(.ui57-contrast) #doi75 .view75 .read75{background:linear-gradient(0deg,#07110de6,transparent);color:var(--lab-bone)}
+body:not(.ui57-contrast) #doi75 .place75{color:var(--lab-acid)}
+body:not(.ui57-contrast) #doi75 .desk75 button{border-radius:1px}
+body:not(.ui57-contrast) #doi75 .seats75 [data-seat]{border-color:#68715b;background:var(--lab-plate);box-shadow:var(--lab-depth)}
+body:not(.ui57-contrast) #doi75 .seats75 [data-seat].empty75{
+ background:repeating-linear-gradient(123deg,transparent 0 5px,#c8eaad07 5px 8px),#0a100f;
+ border-color:#645e48;box-shadow:inset 0 0 12px #0008
+}
+body:not(.ui57-contrast) #doi75 .seats75 [data-seat][aria-pressed=true]{
+ border-color:var(--lab-fluid);box-shadow:inset 0 -3px #3dc39e,0 0 10px #40bf8135;
+ background:var(--grain444),linear-gradient(120deg,#205744,#0c2119);
+}
+body:not(.ui57-contrast) #doi75 .zone75 h3{color:#c6da91}
+body:not(.ui57-contrast) #doi75 .zone75 h3:after{background:#71846466}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero]{
+ border-color:#667254;box-shadow:var(--lab-rim);color:var(--lab-bone)
+}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero].locked75{
+ background:repeating-linear-gradient(124deg,#121e19 0 8px,#18221c 8px 10px)
+}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero].locked75 img{filter:grayscale(.77) sepia(.18) hue-rotate(24deg);opacity:.69}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero].locked75 i{color:#f8a777;background:#321411;border-color:#814532}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero][aria-pressed=true]{
+ border-color:var(--lab-acid);box-shadow:inset 0 -3px #b4e059,inset 0 0 11px #aff53d44,0 0 6px #bcef562b
+}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero][aria-pressed=true] span{color:var(--lab-acid)}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero].picked75:not(.locked75) i{color:#12190a;background:var(--lab-acid);border-radius:0}
+body:not(.ui57-contrast) #doi75 .zone75 [data-hero]:hover{border-color:var(--lab-acid)}
+/* Headquarters • a metal bulkhead at each station, tanks between the rooms. */
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>#room57) .ldProfile .ldRank{
+ color:var(--lab-acid)!important;border-color:#96a862!important;
+ background:radial-gradient(circle,#151f11 55%,transparent 58% 69%,#0b1512 70%),
+  repeating-conic-gradient(#b3d570 0deg 3deg,#252e1f 3deg 12deg)!important;
+ text-shadow:0 0 5px #abf45270!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>#room57) .ldProfile .ldXP i{
+ background:repeating-linear-gradient(90deg,transparent 0 5px,#0c2014 5px 7px),linear-gradient(#e6ffa9,#94ce38)!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57{
+ border-color:#737d56!important;box-shadow:0 0 0 2px #020605,0 3px 0 #515038,0 6px 9px #01030277!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .stage57.rooms78{
+ box-shadow:var(--lab-rim)!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .wing78{
+ box-shadow:inset 0 0 24px #030804b8,inset 0 2px #9fa98469
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .wing78::after{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:var(--lab-hatch) 4% top/16% 5px no-repeat,var(--lab-hatch) 96% top/16% 5px no-repeat,
+ var(--lab-etch) top/100% 6px no-repeat,linear-gradient(180deg,#aaff4921,transparent 34%)
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .wing78 button.mate57[aria-pressed=true] img{
+ filter:drop-shadow(0 2px 2px #040c08) drop-shadow(0 0 5px #c9ff5655)!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78 .sign78{color:#c79777;background:#140f0f;border-color:#965133}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .door78{
+ background:var(--lab-hatch) center top/60% 4px no-repeat,var(--lab-etch) top/100% 4px no-repeat,
+ repeating-linear-gradient(90deg,#0002 0 1px,transparent 1px 13px),var(--lab-plate);
+ border-color:#616756;box-shadow:var(--lab-rim)
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .lock78{
+ background:#ce593b;box-shadow:inset 0 -3px #79301c,0 0 11px #ce493370
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .lock78:before{border-color:#de8252}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .comm57{
+ background:var(--lab-well)!important;border-top-color:#667962!important;border-left-color:#b73821!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .comm57 strong{color:var(--lab-fluid)!important}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78{
+ background:var(--grain444),linear-gradient(105deg,#1b2d1f,#0f1915);border-top-color:#44543c
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78 .tlabel78 b{color:var(--lab-acid)}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 #train78btn:disabled{
+ background:#111916!important;color:#b8bca4!important;border-color:#4c5b49!important;filter:none
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 #streetHubBtn{
+ border-color:#83a959!important;background:var(--lab-hatch) right 3px bottom 3px/15% 3px no-repeat,var(--lab-plate)!important
+}
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 :is(button[id] svg,#streetHubBtn b){color:var(--lab-acid)!important}
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 button[id] b{color:var(--lab-bone)!important}
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 :is(#hqSkin,#hqHome) svg{color:var(--lab-fluid)!important}
+html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 #hqMissions :is(svg,b,span){color:#fff2cf!important}

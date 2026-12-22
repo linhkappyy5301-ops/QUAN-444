@@ -1,0 +1,301 @@
+/* Press run 13. Reuse named layers to style the original targets in place.
+   Never paint over alerts, shortcut letters, labels or the native cooldown. */
+@layer q12-board{
+ @media (forced-colors:none) {
+  #dialog.ldModal:is(.ldBoard,:has(>.scene60)){
+   --u13-flange:clamp(32px,5.5vw,82px);
+   --u13-rail:linear-gradient(#b08254,#3a291a 38%,#1d140f 68%,#815333);
+   background:
+    var(--u13-corner,none) left top/var(--u13-flange) auto no-repeat,
+    var(--u13-corner-r,none) right top/var(--u13-flange) auto no-repeat,
+    var(--u13-rail) left top/100% 5px no-repeat,
+    var(--u13-rail) left bottom/100% 5px no-repeat,
+    var(--q12-fibre),linear-gradient(102deg,#271c15,#100d0a 35%,#1d1612 73%,#170e09)!important;
+   box-shadow:inset 1px 0 #6f462d,inset -1px 0 #6f462d,0 14px 50px #080503ed!important;
+  }
+  /* Loose fibres, fold and perforation are part of the paper, not the lettering. */
+  #dialog.ldBoard .ldContractGrid .mission60[data-print]{
+   --stock71:linear-gradient(90deg,#56250840,transparent 3%,transparent 91%,#ffdc9229 93%,#612d1254),
+     linear-gradient(172deg,transparent 66%,#5825040e 66.3%,#fff7c512 66.7%,transparent 69%),
+     var(--q12-card)!important;
+   box-shadow:inset 0 1px #5e3c23,inset 0 -2px #8d502949!important;
+  }
+  #dialog.ldBoard .mission60 .shot60{
+   box-shadow:inset 0 0 0 1px #b2865455,inset 0 -2px #140b0580!important
+  }
+  /* Return the neighbourhood's screen-printed illustration to its own window.
+     Keep the long names and the cutout on separate planes. */
+  #dialog.ldBoard .mission60[data-kind87] .shot60 .plate107 svg,
+  #dialog .scene60[data-print]>.plate107 svg{
+   display:block!important;position:absolute!important;
+   max-width:none!important;max-height:none!important;
+   inset:-1% 0 auto auto!important;width:72%!important;height:90%!important;
+   mask-image:linear-gradient(90deg,transparent,#000 23% 79%,transparent)!important;
+   opacity:.91;filter:sepia(.23) saturate(.91) contrast(1.08);
+   transform-origin:57% 67%;
+  }
+  #dialog .scene60[data-print]>.plate107 svg{inset:0 2% auto auto!important;width:46%!important;height:100%!important}
+  #dialog .mission60 .plate107::after{
+   background:linear-gradient(0deg,#120803dc,transparent 42%),radial-gradient(ellipse,#1f0d0400 40%,#11070469 100%),radial-gradient(#18080162 .8px,transparent 1.1px) 1px 1px/3px 3px!important
+  }
+  #dialog .mission60 .tab71{background:var(--q12-dark)!important;border-left-color:#b03e24!important}
+  #dialog .mission60 .ldRewards{
+   border-top:0!important;
+   background:radial-gradient(ellipse closest-side,#68350eab 0 62%,#fff7ce85 70% 82%,transparent 88%) left top/7px 3px repeat-x!important
+  }
+  #dialog.ldBoard .ldContractGrid .mission60:is(:focus-visible,:hover){
+   box-shadow:inset 0 0 0 3px #9c2e15!important;
+  }
+  #dialog.ldBoard .ldContractGrid .mission60:is(:focus-visible,:hover) .tab71{
+   background:var(--q12-paint)!important;border-left-color:var(--q12-paper)!important;
+  }
+  #dialog.ldBoard .ldContractGrid .mission60:is(:focus-visible,:hover) .shot60{
+   box-shadow:inset 0 0 0 3px #e9ab63!important
+  }
+  #dialog.ldBoard .ldContractGrid .mission60:focus-visible .place60{
+   background:var(--q12-paint)!important
+  }
+  #dialog.ldBoard #stake68{position:relative;--needle-angle:-61deg}
+  #dialog.ldBoard .risk68[data-tier="1"] #stake68{--needle-angle:0deg}
+  #dialog.ldBoard .risk68[data-tier="2"] #stake68{--needle-angle:61deg}
+  #dialog.ldBoard #stake68 b{color:#ffecbf!important;letter-spacing:.02em!important}
+  #dialog.ldBoard #stake68 b::before{content:none!important}
+  #dialog.ldBoard .risk68[data-tier="2"] #stake68 b{color:#ffaf78!important}
+  /* At smaller widths, the native text carries all three pressure levels. */
+  @media (min-width:760px) and (min-height:420px),
+    (min-width:375px) and (max-width:700px) and (orientation:portrait) and (min-height:750px) {
+   #dialog.ldBoard .risk68 #stake68{
+    --diameter:clamp(32px,6.7dvh,54px);
+    padding-left:calc(var(--diameter) + 10px)!important;
+    box-sizing:border-box!important;
+   }
+   #dialog.ldBoard .risk68 #stake68::before,
+   #dialog.ldBoard .risk68 #stake68::after{
+    content:'';position:absolute;left:0;top:50%;width:var(--diameter);aspect-ratio:1;
+    translate:0 -50%;background:var(--u13-gauge,none) center/contain no-repeat;pointer-events:none
+   }
+   #dialog.ldBoard .risk68 #stake68::after{
+    background-image:var(--u13-needle,none);rotate:var(--needle-angle)
+   }
+  }
+  @media (min-width:375px) and (max-width:700px) and (orientation:portrait) and (min-height:750px){
+   #dialog.ldBoard .risk68 #stake68{
+    --diameter:26px;min-height:28px!important;padding-left:32px!important;
+   }
+  }
+  #dialog.ldBoard:not(.aux60) #harder68:enabled{
+   box-shadow:inset 0 3px #f7c7983b,inset 0 -4px #2c110b82!important;
+  }
+  #dialog.ldBoard:not(.aux60) #draw87{
+   background:linear-gradient(100deg,#461e1300,#4f361c75),var(--q12-iron)!important;
+   box-shadow:inset 0 -3px #6842279c,inset 0 2px #bd864550!important;
+  }
+  #dialog.ldBoard .mode997:has(#story111){justify-content:space-between}
+  @container dispatch111 (min-width:576px) and (max-width:755px){
+   #dialog.ldBoard .mode997 #story111{margin-left:0!important}
+   #dialog.ldBoard .mode997::after{
+    content:'';order:0;flex:1;height:4px;
+    background:repeating-linear-gradient(115deg,#a9774759 0 2px,transparent 2px 5px);
+   }
+   #dialog.ldBoard .mode997 #story111{order:1}
+  }
+  /* Do not leave the redundant mode hint in a column three words wide. */
+  @container dispatch111 (max-width:755px){
+   #dialog.ldBoard .mode997>small{display:none!important}
+  }
+  @media(max-width:960px){
+   /* The location mark already appears on the press plate in this narrow layout. */
+   #dialog .scene60[data-print] :is(.tag98,.seal107){display:none!important}
+  }
+  @media(max-width:700px) and (orientation:portrait),(max-width:559px){
+   #dialog.ldBoard .mission60[data-kind87] .shot60 .plate107 svg{
+    inset:13% auto auto -12%!important;width:124%!important;height:60%!important;opacity:.96;
+   }
+   #dialog.ldBoard .mission60 .shot60{
+    box-shadow:inset 0 0 0 1px #673c1d88,inset -3px 0 #0b0805bf!important;
+   }
+   #dialog .scene60[data-print]>.plate107 svg{width:56%!important;right:-7%!important;opacity:.6}
+  }
+ }
+ @media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  @keyframes turn13{0%{rotate:calc(var(--needle-angle) - 40deg)}70%{rotate:calc(var(--needle-angle) + 7deg)}}
+  @keyframes slide13{from{translate:0 5px;opacity:.42}to{translate:0;opacity:1}}
+  body:not(.ui57-still) #dialog.ldBoard .risk68 #stake68::after{animation:turn13 .34s ease-out}
+  body:not(.ui57-still) #dialog.ldBoard .mission60 .plate107 svg{
+   transition:scale .24s cubic-bezier(.3,.75,.32,1),opacity .17s
+  }
+  body:not(.ui57-still) #dialog.ldBoard .mission60:is(:focus-visible,:hover) .plate107 svg{scale:1.085;opacity:1}
+  body:not(.ui57-still) #dialog.ldBoard .mission60 .open60{transition:translate .16s ease-out}
+  body:not(.ui57-still) #dialog.ldBoard .mission60:is(:focus-visible,:hover) .open60{translate:3px}
+  body:not(.ui57-still) #dialog.ldBoard #draw87 svg{transition:rotate .28s ease-out}
+  body:not(.ui57-still) #dialog.ldBoard #draw87:is(:focus-visible,:hover) svg{rotate:-55deg}
+  body:not(.ui57-still) #dialog .scene60[data-print]>.plate107 svg{animation:slide13 .25s ease-out}
+ }
+}
+@layer q12-combat{
+ .contacts13{display:none;pointer-events:none}
+ @media(forced-colors:none){
+  body.u4:not(.ui57-contrast){
+   --u13-steel:linear-gradient(115deg,#a9906e26,transparent 30%),linear-gradient(180deg,#f4c78930 0 2px,transparent 2px calc(100% - 3px),#0007 calc(100% - 3px)),var(--co-steel);
+  }
+  body.u4:not(.ui57-contrast) :is(#viewport,#supportDock){
+   --h90-fire:linear-gradient(#f88e60 0 12%,#e44b2b 20%,#ca3019 72%,#7c2111 90%),#be371e!important;
+   --h90-water:linear-gradient(#d5e588 0 25%,#a6c365 32% 72%,#7d8737 88%),#c7d17a!important
+  }
+  body.u4:not(.ui57-contrast) :is(#hud #party .member,#u4stat){
+   background:var(--u13-corner-r,none) top right/42px auto no-repeat,linear-gradient(112deg,#ae3e24d9 14%,#41170fd9 14.5% 16%,#c29066 16% 16.6%,transparent 17%),var(--u13-steel)!important;
+   clip-path:var(--co-tag)!important;
+  }
+  body.u4:not(.ui57-contrast) :is(#hud .portrait,#u4stat .u4face){
+   box-shadow:0 0 0 1px #100d0b,0 0 0 2px #744b31!important;
+  }
+  body.u4:not(.ui57-contrast) :is(#u4stat,#hud #party .member):has(.critical98){
+   border-color:#ff855e!important;
+   box-shadow:inset 0 -3px #8c2e1d!important
+  }
+  body.u4:not(.ui57-contrast) :is(#u4stat,#hud #party .member):has(.critical98) :is(#heroStatus,#u4hpTxt){color:#ffbc9e!important}
+  body.u4:not(.ui57-contrast) .contacts13{
+   position:absolute;display:flex;gap:3px;z-index:3;
+   height:10px;bottom:11px;left:12px;transform:skew(-12deg)
+  }
+  .contacts13>i{
+   box-sizing:border-box;width:6px;height:100%;background:#0c0906;
+   border:1px solid #956338;box-shadow:0 1px #0a0605
+  }
+  .contacts13>i.lit13{
+   border-color:#f0a263;background:linear-gradient(#ffcf82,#d6441d 70%);
+  }
+  .contacts13:is([data-state="5"],[data-state="6"])>i.lit13{
+   border-color:#d9ffac;background:#a9de68
+  }
+  body.u4touch:not(.ui57-contrast) #u4stat .contacts13{
+   bottom:3px;left:52px;height:4px;gap:2px
+  }
+  body.u4touch #u4stat .contacts13 i{width:9px}
+  /* The native compact HUD restores the hero name when the form is ready.
+     Use the right end of its baseline then, never the energy bar. */
+  body.u4touch:not(.ui57-contrast) #u4stat.ready .contacts13{
+   inset:8px 15px auto auto;gap:2px;height:5px
+  }
+  body.u4touch:not(.ui57-contrast) #u4stat.ready .contacts13 i{width:6px}
+  body.u4touch:not(.ui57-contrast) #u4stat.ready .u4name{
+   max-width:calc(100% - 47px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  body.u4touch:not(.ui57-compact) #u4stat:not(.ready) .contacts13{display:none}
+  body.u4:not(.u4touch,.ui57-contrast) #gamebar #overload:has(.contacts13){
+   background:var(--u13-pin,none) right 11px bottom 9px/13px no-repeat,var(--u13-steel)!important;
+   clip-path:var(--co-tag)!important;
+  }
+  body.u4:not(.ui57-contrast) #gamebar #overload:has(.ready){border-color:#bdd575!important}
+  body.u4:not(.ui57-contrast) #gamebar #overload #transform.ready:not(:focus-visible){
+   outline:0!important;box-shadow:none!important;
+   background:linear-gradient(90deg,transparent,#49612950,transparent)!important
+  }
+  body.u4:not(.ui57-contrast) #gamebar #overload #transform:focus-visible{
+   outline:1px dashed var(--q12-paper)!important;outline-offset:-2px!important;
+  }
+  body.u4:not(.ui57-contrast) #gamebar #overload .contacts13:is([data-state="5"],[data-state="6"]){
+   gap:2px;left:11px
+  }
+  body.u4:not(.ui57-contrast) #gamebar #overload .contacts13:is([data-state="5"],[data-state="6"]) i{width:4px}
+  body.u4touch:not(.ui57-contrast) #u4cluster #u4over:is(.active,.ready),
+  body.u4touch:not(.ui57-contrast) #u4.ctx #u4cluster #u4act{
+   border-color:#ddf2a2!important;box-shadow:0 0 0 2px #12250d,0 0 0 3px #aed57f!important;
+   animation:none!important;
+  }
+  body.u4touch:not(.ui57-contrast) #u4cluster #u4over:is(.active,.ready) small{
+   translate:0 -4px!important;color:#fff5cf!important;text-shadow:none!important
+  }
+  body.u4touch:not(.ui57-contrast) #u4cluster #u4over:is(.active,.ready) .pad67{width:17px!important;height:17px!important}
+
+  body.u4:not(.ui57-contrast) :is(#u4quest .u4pill,#u4more,#gamebar .inventory,#u4top button:not(#u4run),#q4skills button.v59:not([data-verb=locked]),#gamebar .quick button):not(:hover,:active,.pressed,.keyed98,:focus-visible,.active,.ready),
+  body.u4:not(.ui57-contrast,.u4touch) #u4cluster button.u4b:not(:hover,:active,.pressed,.keyed98,:focus-visible){
+   background:var(--u13-steel)!important
+  }
+  body.u4touch:not(.ui57-contrast) :is(#u4cluster button.u4b,#q4skills button#q4dossierBtn){
+   background:var(--u13-wheel,none) center/100% no-repeat,var(--co-face)!important;
+   border-color:#4d331f!important;
+   box-shadow:0 1px 0 2px #120d09cc!important;
+   &::after{content:none!important}
+   &:is(.pressed,:active){border-color:#ffe28d!important;box-shadow:0 0 0 2px #150e09!important}
+  }
+  body.u4touch:not(.ui57-contrast) #u4cluster :is(#u4attack,#u4act) small{
+    translate:0 -4px!important;
+    color:#fff6d9!important;letter-spacing:0!important;
+    text-shadow:none!important;font-family:BangDo444,sans-serif!important;
+  }
+  body.u4touch:not(.ui57-contrast) #u4cluster #u4act .pad67{height:17px!important;width:17px!important}
+  body.u4touch:not(.ui57-contrast) #u4cluster #u4attack:not(.reloading64){
+    --co-face:radial-gradient(closest-side,#bc4026,#852918 73%,#391207 85%);
+  }
+  body.u4touch:not(.ui57-contrast) #u4cluster #u4dash.alarm98{
+   border-color:#ffb572!important;box-shadow:0 0 0 2px #180b06,0 0 0 4px #fa6e3c!important
+  }
+  body.u4touch:not(.ui57-contrast) #u4stick .u4knob{
+   background:var(--u13-wheel,none) center/100% no-repeat,var(--co-steel)!important;
+  }
+  body.u4:not(.ui57-contrast) #u4 :is(#u4menu,.u4pill,#guideGo60,#q4skills button,#u4cluster button):focus-visible{
+   outline:2px dashed var(--q12-paper)!important;outline-offset:-4px!important;
+  }
+  @media(prefers-reduced-motion:no-preference){
+   @keyframes click13{0%{scale:1 .65}56%{scale:1 1.24}100%{scale:1}}
+   body:not(.ui57-still) .contacts13 i.lit13{animation:click13 .17s ease-out;transform-origin:bottom}
+   body:not(.ui57-still) #u4cluster .u4b .pad67{transition:translate .11s ease-out}
+   body:not(.ui57-still) #u4cluster .u4b:is(:active,.pressed,.keyed98) .pad67{translate:0 2px;transition-duration:.035s}
+  }
+ }
+}
+/* The speedrun's original flex layout could override its own hidden attribute,
+   leaving a dark notch in the exact centre of radio messages. */
+#tc999[hidden]{display:none!important}
+@media(forced-colors:none){
+ body.u4:not(.ui57-contrast) #tc999:not([hidden]){
+  color:var(--q12-paper);font:400 15px/1.2 BangDo444,sans-serif;
+  background:var(--q12-iron);clip-path:var(--co-tag);border-radius:0;
+  text-shadow:none;letter-spacing:0;border-color:var(--q12-seam);
+ }
+ body.u4:not(.ui57-contrast) #tc999:not([hidden]) small{font:400 13px/1.2 BangDo444,sans-serif}
+ body.u4:not(.ui57-contrast) #tc999[data-s=hot]:not([hidden]){background:var(--q12-paint);color:white}
+ body.u4:not(.ui57-contrast) #tc999[data-s=ok]:not([hidden]){border-color:var(--q12-radio);color:var(--q12-radio)}
+ body.u4touch.u4portrait #tc999:not([hidden]){top:calc(max(6px,env(safe-area-inset-top)) + 126px)}
+ body.u4touch.u4land #tc999:not([hidden]){top:calc(max(6px,env(safe-area-inset-top)) + 66px)}
+}
+@media(prefers-reduced-motion:reduce){#tc999:not([hidden]){animation:none!important}}
+body.ui57-still #tc999:not([hidden]){animation:none!important}
+
+/* A reward belongs beneath the objectives, clear of a rushing fighter. */
+@media(min-width:961px) and (min-height:500px){
+ body.u4:not(.u4touch) #app #viewport #notice.receipt13{
+  top:clamp(100px,17%,162px)!important;bottom:auto!important;
+  padding:4px 12px!important;background:#170f0bcf!important;
+  border-bottom:1px solid #b48350;color:#ffe2ab;line-height:1.2
+ }
+}
+
+/* Fold the timer directly underneath the objective on wide screens. */
+@media(min-width:960px) and (min-height:560px){
+ body.u4:not(.u4touch) #tc999:not([hidden]){top:calc(max(6px,env(safe-area-inset-top)) + 38px);padding:2px 9px}
+}
+
+/* The illustration and the actual address share the same copperplate. */
+@layer q12-board {
+ @media (forced-colors:none) {
+ #dialog.ldBoard .mission60[data-kind87=hunt]:is([data-print=hem],[data-print=cong],[data-print=cho],[data-print=lo81],[data-print=cho81]) .shot60 .plate107 svg,
+ #dialog .scene60:is([data-print=hem],[data-print=cong],[data-print=cho],[data-print=lo81],[data-print=cho81])>.plate107 svg {
+  display:none!important;
+ }
+ #dialog.ldBoard .mission60[data-print=rap88] .shot60 .plate107 svg,
+ #dialog .scene60[data-print=rap88]>.plate107 svg{display:none!important}
+ #dialog [data-print=rap88] .plate107::before{
+  content:"";position:absolute;right:2%;bottom:-9%;width:64%;height:121%;
+  background:url('assets/hem77/b0.webp') center bottom / contain no-repeat;
+  filter:drop-shadow(-4px 1px 3px #120805bb);
+ }
+ #dialog .scene60[data-print=rap88]>.plate107::before{right:0;width:48%}
+ #dialog .plate107 {background-size:max(115%,var(--portZoom)) auto!important}
+ @media (max-width:700px) and (orientation:portrait),(max-width:559px){
+  #dialog .mission60[data-print] .plate107 {background-size:auto 113%!important}
+  #dialog .mission60[data-print=rap88] .plate107::before{inset:3% 0 auto;width:100%;height:92%}
+ }
+ }
+}

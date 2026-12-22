@@ -1,0 +1,14 @@
+/* Only selected words go through the second press. Body and headings
+   share the original irregular cut, alternates and Vietnamese marks. */
+@font-face{font-family:ButDeDau444;src:url(ButDe444.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@layer type16{
+ #titleScreen h1.mark57 strong,#dialog .mast107 strong em,
+ #show16 .rub16,#h77 .rub16,#forge16 .rub16{
+  color:#d3442b!important;-webkit-text-fill-color:currentColor!important;
+  font-family:ButDeDau444,ButDe444,sans-serif!important;
+  font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+  font-synthesis:none!important;-webkit-text-stroke:0!important;text-shadow:none!important
+ }
+ #titleScreen h1.mark57 strong{color:#d43624!important}
+ #dialog .mast107 strong em{color:#db4429!important}
+}

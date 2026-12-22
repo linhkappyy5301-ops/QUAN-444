@@ -1,0 +1,107 @@
+:root{--oxide444:#c44529;--oxide-paper444:#a03620}
+/* Bút Đè · 10.10. The brush takes the CSS text color. The ink above it
+   follows each stroke, including glyph alternates and Vietnamese letters.
+   Body text and small statistics keep the unmarked hand. */
+@layer v10-lettering {
+ @media (forced-colors:none) {
+  body :is(
+   h1,h2,h3,h4,h5,h6,[role="heading"],[role="tab"],legend,summary,
+   /* Menu, records, preferences and the opening comic */
+   #titleScreen .mark57 :is(span,strong),#nav57>button,#share98>span,
+   .t57brand,.ldMenuHero>p,#settings57 form>header,#settings57 label b,
+   #settings57 form>button,#tk77set .tk77btns button,#guide59 nav>button,#q444SongName>b,
+   .tk77mark>b,.tk77mark>i,.tk77acc b,.tk77orders li b,
+   :is(#tk77msg,#tk77gate,#tk77day,#tk77set)>header,
+   #prologue444 header small,#proWho,#proNext,#proSkip,.week104-name,.week104-skip,
+   /* Arena, opponents and stage names */
+   .a9head small,.a9pick button b,.a9slot>small,.a9result>small,.a9map>b,.a9go,
+   .a9side li b,.a9side .a9skin,.a9me>div>small,.h9text>small,
+   /* Island shortcuts, journal, district scenes and guided tour */
+   .map87 .pier72>strong,.dock92 button b,.quick997>button,.date72 small,
+   .case86>div:first-child>b,.case86>div:first-child>small,.pin86>strong,
+   .goals794 button b,.goals794 .questLink82,.goals794 footer button,
+   .alley86 button b,.day801 header>small,.day801 footer button,
+   .shifts801 article>:is(small,b),.sets801 section>b,.stage794>:is(strong,small),
+   .l72wrap>header>b,.l72wrap>footer button,.htop>span,
+   .l72row [data-life^="tab-"],[data-life="track"] span :is(b,small),.l72pad :is(b,small),
+   .l72cassette b,.l72song>b,.l72entries b,.l72crew b,.l72talk b,.l72sign,.l72caption>small,
+   .scene794>header small,.line794>b,.choices79 button b,.host79 :is(small,b),
+   .viec79:has(.road79) .status79,
+   .flyer79>:is(small,b),.end86>header>small,.l72crew [data-life^="lead-"]:enabled small,
+   .henBar82>small,.henMeta82,.henVoice82 b,.grid77>button>span,
+   .receipt78 strong,.cast77 figcaption,.label78:not([role=status]),
+   #tour788 .row788>div>span,#tour788 button,#mission991 .tasks991 button b,#file80 header>b,
+   :is(#hd78quick,#hd78guide) header>span,.road78 li b,.tips78 li b,.tabs78>button,
+   /* Loadout, wardrobe and skills */
+   #prep104 header small,#slots104 b,#gear104 button b,#leave104,#back104,
+   #skinStation75,.stations75 [data-station]>span,.skinMoves444>button,
+   .rack981 button>span,.skinWho444 button>span,
+   .skinScene444 b,.skinChoices444 [data-skin]>span:not(.keyHint59),
+   .skinChoices444 [data-skin] bdi,#skinName444,#skinName444 bdi,
+   #doi75 .zone75 h3 span,.place75>span,#doi75 [data-hero]>span,.seats75 b,
+   #doi75Cancel,#doi75Confirm>span,#missions82 nav [data-pane],
+   .label82>b,.order82 strong,.chapters84 button strong,.caption82>small,
+   .freq84,.bio84 .slug84,.bio84 .line84,
+   .coat85>b,.profile85 b,.owners85 button>span,.wear82 .who82,
+   #missions82[data-page=hunt] .chest82>div>b,#missions82[data-page=hunt] .chest82>.go82,.k9moc li b,.k9passive>b,
+   #treeRoot992 b,.bud992>b,.roster72 .line72,.unit72>strong,.area72>span,
+   /* Dispatch desk, location printed on the brief, and alternate routes */
+   #app #overlay #dialog .mission60 .name60,.say71>b,.mast107>strong,.mast107 .shift107,.where71,.mission60 .tab71,
+   .mission60 .place60,.mission60 .type87,#harder68>span,#draw87,#stake68>b,
+   .mode997>button,#boardMore60,#ldSwap,#ready792>b,
+   .briefHero>div>:is(b,small),.demRoute b,.witness61 small,.style792>b,
+   .ldSquad>b,.ldClient b,.ldEquip button b,.ldDialogue b,.ldCastTitle,
+   #dialog>.dialogtag,#dialog>.dialogtag>a,#dialog>button[id^="db"],
+   #route786>header>span,[data-route]>strong,.a5card>b,.line70>b,
+   /* HQ, map signs, shops, street conversations and ferry */
+   .comm57 strong,.ldHQOptions button b,.mate57 b,.door78 b,.mod982 b,
+   .sign78,.tlabel78>b,#captain997,.ldStats>b,.trust790 strong,
+   #shZone,.shTabs>button,#shTalk strong,#shDrawer button>span,
+   .shBottom button>span,#streetHub:has(#shAct:enabled) #shRoute,
+   #doTitle,#doMap,#doPlace,#doWho,#doPlaceIntro,#doOpening>i,#doHour,
+   #doPaper>small,#doPaper button[data-do],#do99Evidence header>span,
+   /* Character, boss, skill and mission labels in combat */
+   .name72,.name97,.class97,.nameRow,#formName,#bossbar>div:first-child,
+   #q4Banner>b,.u4infoHead>b,#zone,#u4name,#q4skills>button>span,
+   #u4cluster .u4b>small,#u4run>b,.air790>section>:is(small,strong),
+   #wire790[data-news=contract]>section>span,
+   /* Collection, duels, songs, tapes and scene intertitles */
+   .samples788 :is(b,article small),.printLine789>:is(strong,small),
+   .notes80>small,.notes80 dt,.notes80 dd:first-of-type,.specimen>b,.ldTCG>b,
+   .q4cardTop>span:first-child,.q4cardBody>b,.q4dossier small,.q4telegraph>b,
+   .q4score>div>small:first-child,.q4pick,label[for=q4terrain],
+   .k9head>b,.b4head>b,.b4trk>b,.b4ribbon,.b4done>:is(small,b),.b4brief>:is(small,b),
+   .b4brief li:first-child,.b4card>:is(b,small),.b4card:not(.boss)>i,
+   .a5title b,.a5label,.a5who,.a5plate,.a5under,.a5waveTag,.a5big,.a5credits b,
+   .a5list button b,.a5endcard>b,.a5msg>b,.a5pop>small
+  ):not(#sau106,#sau106 *) {
+   color:var(--heading106,#fff)!important;
+   -webkit-text-fill-color:currentColor!important;
+   font-family:ButDe444,BangDo444,sans-serif!important;
+   font-feature-settings:"calt" 1,"ss01" 0,"ss02" 0!important;
+   -webkit-text-stroke:0!important;text-shadow:none!important;
+  }
+  body :is(
+   #titleScreen .mark57 strong,#settingsHeader,#proTitle,#ready104,#title82,
+   #panelTitle57,#skinHeading444,#doi75Title,#a999title,.mission60 .name60,
+   #title786,#memoryTitle70,#gearHeader104,#legend992,#tk77gateTitle,
+   #title993,#title994,#title995,#tk77set .tk77red,#hang999Title,.tk77mark>i,.a5big
+  ) {
+   --heading106:var(--oxide444);
+  }
+  #app #overlay #titleScreen .ldMenuHero .mark57 :is(span,strong){filter:none!important}
+  body :is(#app #overlay #titleScreen .mark57 :is(strong,span),.week104-name,
+    #settingsHeader,#proTitle,#ready104,#title82,#panelTitle57,#doi75Title,
+    #title786,#memoryTitle70,#gearHeader104,#legend992,#skinHeading444,
+    #app #overlay #dialog .bay71.live107 .mast107>strong,#a999title,.a5big,.a5title b,#title993,#title994,#title995,
+    #tk77gateTitle,.tk77mark>i,#hang999Title,#doPlaceIntro,#doTitle,#doMap) {
+    font-feature-settings:"calt" 1,"ss01" 1,"ss02" 0!important;
+  }
+  #app #overlay #dialog .mission60 .name60{
+    --heading106:var(--oxide-paper444);letter-spacing:.01em!important
+  }
+  @media(min-width:980px) and (min-height:660px) {
+   #app #overlay #dialog .mission60 .name60{font-feature-settings:"calt" 1,"ss01" 1,"ss02" 0!important;}
+  }
+ }
+}

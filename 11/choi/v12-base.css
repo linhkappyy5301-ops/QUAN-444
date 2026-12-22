@@ -1,0 +1,66 @@
+/* Xưởng in của đảo • vật liệu dùng chung, cùng một chiều sáng. */
+:root {
+ --grain444:url(assets/hem/grit.webp);
+ --q12-island:url("../Art-direction/Dao-08.png");
+ --q12-ink:#110e0b;--q12-coal:#16120e;--q12-paper:#f3dfb2;--q12-red:#a03620;--q12-clay:#c44529;
+ --q12-seam:#b17b46;--q12-radio:#b8df77;--q12-rule:#98693996;
+ --q12-score:repeating-linear-gradient(117deg,transparent 0 5px,#ffd7800b 5px 6px,transparent 6px 10px);
+ --q12-fibre:var(--grain444,none),var(--q12-score);
+ --q12-iron:var(--q12-fibre),linear-gradient(101deg,#281e16,#171510 57%,#201b12);
+ --q12-dark:var(--q12-fibre),#15110d;
+ --q12-card:var(--grain444,none),repeating-linear-gradient(156deg,#5d290809 0 1px,transparent 1px 5px),linear-gradient(99deg,#e0be88,#f5dca7 16%,#eacb94 78%,#dcb783);
+ --q12-paint:var(--grain444,none),repeating-linear-gradient(115deg,transparent 0 4px,#2f080929 4px 5px,transparent 5px 8px),linear-gradient(101deg,#812415,#b43b23 33%,#a3311b 73%,#772010);
+ --q12-edge:polygon(0 1%,calc(100% - 11px) 0,100% 10px,100% 99%,8px 100%,0 calc(100% - 8px));
+ --q12-brush:polygon(0 8%,13% 5%,12% 1%,38% 5%,56% 1%,74% 4%,93% 1%,91% 6%,100% 4%,98% 23%,99.5% 28%,98.4% 58%,100% 52%,98.6% 80%,99.5% 98%,86% 95%,64% 100%,61% 96%,37% 99%,12% 95%,1% 100%,2% 85%,0 88%,1% 58%,0 51%,1.5% 26%);
+}
+@media (forced-colors:none) {
+ html[data-masters] body:not(.ui57-contrast) {
+  --v10-seam:var(--q12-rule);--v10-gilt:var(--q12-paper);--v10-iron:#15150f;
+  --v10-plate:var(--q12-iron);--v10-bronze:var(--q12-iron);--v10-niche:var(--q12-dark);--v10-scarlet:var(--q12-paint);
+  --v10-depth:none;--v10-notch:none;--v10-bolt:linear-gradient(transparent,transparent);
+  --v10-flange:linear-gradient(90deg,#99633999,#c28751,#674831);--v10-ferrule:repeating-linear-gradient(115deg,#190f0b 0 3px,#a03620 3px 6px);
+  --paper:var(--q12-paper);--dim:#d3b995!important;--saffron:#e6b16b;--ink57:#17140f;
+  --rail96:var(--v10-ferrule);--wash:var(--q12-dark)!important;--press444:ButDe444,BangDo444,sans-serif;
+  --plate58:var(--q12-iron);--red58:var(--q12-paint);--mould96:none;--clot96:#ac321d;--bone96:var(--q12-paper);--phial96:#a1c977;--reagent96:#b3d774;--rust96:#b07a50;
+ }
+}
+@layer q12-shell {
+ @media (forced-colors:none) {
+  #app #overlay {
+   background:linear-gradient(107deg,#0c0704c9,#16100bb8),var(--q12-island) center/cover no-repeat #130e09!important;
+  }
+  body:not(.ui57-contrast) #app #overlay #dialog.ldModal {
+   border:1px solid #865e3d!important;box-shadow:0 10px 42px #080503d9!important;border-radius:0!important;
+   background:var(--q12-iron)!important;color:var(--q12-paper);
+  }
+  body:not(.ui57-contrast) #app #overlay #dialog.ldModal :is(.actions,.btns,.buttons,.dialogButtons) button{
+   background:var(--q12-dark)!important;box-shadow:none!important;border:1px solid var(--q12-rule)!important;border-radius:0!important;
+  }
+  :is(button,a):focus-visible{outline:2px solid #ffe2a0;outline-offset:1px}
+  body .keyHint59,body .ldTitleFooter kbd {
+   background:#120e0b!important;color:#f6e2b7!important;-webkit-text-fill-color:currentColor!important;
+   box-shadow:none!important;text-shadow:none!important;border:1px solid #856040!important;border-radius:0!important
+  }
+  #app #overlay #dialog .dialogtag{color:#edc68e!important;text-shadow:none!important}
+  #app #overlay #dialog .dialogtag::before{background:#b04125!important;box-shadow:none!important;border:0!important;border-radius:0!important;transform:rotate(-12deg)!important}
+  #app #overlay #dialog #panelTitle57{text-wrap:balance}
+  body:not(.ui57-contrast) #do99 :is(#doHUD button,#doTip,#doLines,#do99Quest){
+   background:var(--q12-iron)!important;border:1px solid var(--q12-rule)!important;box-shadow:none!important;color:var(--q12-paper)
+  }
+  body #do99 #doHUD #doAct{background:var(--q12-paint)!important}
+ }
+}
+@layer q12-shell {
+ body:has(dialog[open]:not(#hem111),#dialog:not(.hidden),#titleScreen:not(.hidden)) #q444SongName:not(.inBattle){
+  visibility:hidden!important;pointer-events:none!important
+ }
+ /* On dark paper the hand-drawn counter lines read best on ivory-white
+    lettering. Reserve the small red titles for light paper. */
+ @media(forced-colors:none) {
+  body :is(#panelTitle57,#doi75Title,#settingsHeader,#title82,#skinHeading444,#a999title,#title786,#memoryTitle70,#gearHeader104,#legend992){
+   --heading106:#fff!important
+  }
+  #hem111 button.red111,#hem111 button[data-hold=attack]{background:var(--q12-paint)!important;clip-path:var(--q12-brush)!important}
+  #hem111 .talk111,#hem111 .panel111{border-radius:0!important;background:var(--q12-dark)!important;border-color:var(--q12-rule)!important}
+ }
+}

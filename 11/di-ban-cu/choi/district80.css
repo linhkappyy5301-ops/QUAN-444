@@ -1,0 +1,75 @@
+/* Chỉ một tin nổi, giữ thanh mục tiêu và vùng đánh luôn trống. */
+body:has(#wire790,#print789,[data-step]#training80) #tk77toast,
+body:has(#wire790,#print789) #app #viewport #notice{visibility:hidden}
+body.u4touch:has(#u4quest:not([hidden])) #tk77toast{top:23dvh;max-width:65vw}
+body.u4touch.u4land:has(#u4quest:not([hidden])) #tk77toast{top:24dvh;max-width:42vw}
+body.u4touch #app #viewport #notice{
+ background:linear-gradient(90deg,transparent,#0a1215ed 12% 88%,transparent);
+ white-space:normal;line-height:1.17;text-wrap:balance;
+ padding:4px 14px;max-width:min(91vw,430px);pointer-events:none
+}
+/* Eight destinations, one optional pin. All progress is derived at render. */
+#life72 .track80.goals794{
+ --g:clamp(7px,1.4vmin,14px);padding:clamp(10px,2.8vmin,23px);
+ background:linear-gradient(145deg,#172829ea,#070e12ed),url(assets/dao444.webp) center/cover;
+ grid-template-rows:auto auto minmax(0,1fr) auto
+}
+#life72 .track80.goals794>div{grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr))}
+#life72 .track80.goals794>div button{
+ display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr) 4px;
+ align-items:center;align-content:stretch;gap:6px;isolation:isolate;overflow:hidden;min-height:0;padding:clamp(9px,1.9vmin,18px);
+ background:linear-gradient(145deg,#263a3ad9,#101c20f2);border:1px solid #ba9a6b69;
+ border-top-color:#bba171ac;border-radius:6px;box-shadow:0 3px 4px #0002
+}
+#life72 .track80.goals794>div button:is([aria-pressed=true],:hover,:focus-visible){
+ background:linear-gradient(135deg,#1d524a,#123237);border-color:#8ee5c1
+}
+#life72 .track80 button[data-goal80] b{font-size:1.25em}
+#life72 .track80 button[data-goal80] strong{font-size:.95em;color:#a0f4d8;text-align:end;font-variant-numeric:tabular-nums}
+#life72 .track80 button[data-goal80] small{grid-area:2/1/3/-1;align-self:end;font-size:1em;color:#fff5df;line-height:1.23;text-wrap:balance}
+#life72 .track80 button[data-goal80] i{
+ grid-column:1/-1;height:100%;border-radius:4px;
+ background:linear-gradient(to right,#82eccb var(--pct),#4f6564 var(--pct))
+}
+#life72 .track80.goals794 footer{display:flex;align-items:center;gap:12px;justify-content:center;min-height:44px}
+#life72 .track80.goals794 footer button{color:#ffdfa8;border-color:#ad875c91}
+#life72 .l72isle .pinned80 small{color:#9dfacf}
+@media (orientation:portrait),(max-width:540px){
+ #life72 .track80.goals794>div{grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr))}
+}
+@media(max-width:920px),(max-height:510px){
+ #life72 .track80.goals794{font-size:clamp(15px,2.6vmin,17px)}
+ #life72 .track80.goals794>div button{gap:4px;padding:8px}
+ #life72 .track80 button[data-goal80] b{font-size:1.13em}
+}
+@media(max-height:410px),(max-width:365px){
+ #life72 .track80.goals794{font-size:14px;--g:5px;padding:6px}
+ #life72 .track80.goals794>div button{gap:2px 3px;padding:5px 6px;grid-template-rows:auto minmax(0,1fr) 3px}
+ #life72 .track80.goals794 footer,#life72 .track80.goals794 footer button{min-height:33px}
+ #life72 .track80.goals794 footer button{padding:2px 8px}
+ #life72 .track80 button[data-goal80] small{font-size:13.5px}
+ #life72 .track80 button[data-goal80] b{font-size:15px}
+ #life72 .track80.goals794 header{gap:5px}
+}
+#life72 .track80 button[data-goal80] :is(b,strong){line-height:1.36}
+#life72 .track80 button[data-goal80] small{line-height:1.23}
+body.u4touch.u4land #app #viewport:has(#beat792:not([hidden])):has(#signal61:not([hidden])) #notice{
+ top:calc(max(6px,var(--hh-safe-top)) + 116px)!important
+}
+
+#life72 .track80 button[data-goal80]::before{
+ content:"";position:absolute;inset:0;z-index:-2;background:var(--face80) no-repeat 89% 27% / auto 110%;
+ filter:saturate(.86);opacity:.83;pointer-events:none
+}
+#life72 .track80 button[data-goal80=case]::before{background-size:auto 165%;background-position:80% 12%}
+#life72 .track80 button[data-goal80]::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,#0c161ae8,transparent 42%,#0b1518e6 80%),linear-gradient(90deg,#17272d9c,transparent)
+}
+#life72 .track80 button[data-goal80] :is(b,strong,small){text-shadow:0 1px 2px #050b0c,0 0 5px #061215}
+#life72 .track80 button[data-goal80] :is(b,strong){align-self:start}
+#life72 .track80 button[data-goal80][aria-pressed=true]{box-shadow:inset 0 0 0 2px #75f6c8}
+#life72 .track80 button[data-goal80]:focus-visible{outline:2px dashed #ffd492;outline-offset:-4px}
+@media(max-height:422px),(max-width:362px){
+ #life72 .track80 button[data-goal80]::before{opacity:.65}
+}

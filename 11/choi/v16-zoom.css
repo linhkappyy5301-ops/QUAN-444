@@ -1,0 +1,16 @@
+#zoom16[open]{inset:0;position:fixed;margin:0;border:0;border-radius:0;box-sizing:border-box;padding:0;width:100vw;height:100dvh;max-height:none;max-width:none;overflow:hidden;background:#100c09;color:#fff6de;box-shadow:none;cursor:pointer;touch-action:manipulation;--gap:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right),16px)}
+#zoom16::backdrop{background:#0a0604}
+#zoom16 .glass16,#zoom16 section{position:absolute;inset:0;overflow:hidden}
+#zoom16 .glass16{background:url('../Art-direction/Dao-08.png') center/cover}
+#zoom16 .glass16 canvas{width:1600px;height:900px;max-width:none;max-height:none;position:absolute;top:0;left:0;transform-origin:0 0}
+#zoom16 section{background:radial-gradient(ellipse at var(--dx) var(--dy),transparent 23%,#10060251 68%,#090705e6),linear-gradient(0deg,#100804 0%,#140903d4 9%,transparent 37%)}
+#zoom16 button,#zoom16 .note16 strong{font:normal clamp(19px,4vmin,34px)/1.2 ButDe444,sans-serif;text-transform:uppercase;color:white;letter-spacing:0;text-shadow:none}
+#zoom16 button{position:absolute;min-height:45px;padding:.42em .92em;background:var(--q12-iron);border:1px solid #c89654;cursor:pointer;border-radius:0;touch-action:manipulation}
+#zoom16 button:is(:focus-visible,:hover){outline:2px solid #ffe8ae;outline-offset:3px;filter:brightness(1.25)}
+#zoom16 .out16{top:max(4dvh,env(safe-area-inset-top),12px);left:var(--gap);font-size:clamp(16px,2.9vmin,24px);background:#0e0805e0}
+#zoom16 .enter16,#zoom16 .note16{bottom:max(6dvh,env(safe-area-inset-bottom),14px)}
+#zoom16 .enter16{right:var(--gap);background:var(--q12-paint);min-width:5em}
+#zoom16 .note16{position:absolute;left:var(--gap);text-align:left;transform:rotate(-1deg)}
+#zoom16 .note16 strong{display:block;font-size:clamp(33px,8.1vmin,77px);line-height:1.1}
+#zoom16 .note16 small{display:block;font:clamp(17px,3.45vmin,28px)/1.26 BangDo444,sans-serif;color:#ffd795}
+@media(max-aspect-ratio:4/5),(max-width:500px){#zoom16 .enter16{left:var(--gap);width:calc(100% - 2 * var(--gap));min-height:54px}#zoom16 .note16{bottom:calc(75px + max(6dvh,env(safe-area-inset-bottom)));width:calc(100% - 2 * var(--gap))}}

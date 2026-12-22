@@ -1,0 +1,29 @@
+#fall1011 {
+ position:absolute;inset:0;z-index:2147483646;
+ display:grid;place-items:center;isolation:isolate;overflow:hidden;
+ background:#000;outline:0;touch-action:manipulation;pointer-events:auto
+}
+#fall1011 video{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:contain;object-position:center;pointer-events:none;
+ image-rendering:auto;max-width:none;max-height:none
+}
+#fall1011 button,#fall1011 span{
+ position:absolute;z-index:1;box-sizing:border-box;margin:0;
+ height:auto;width:auto;min-width:0;min-height:42px;
+ font:400 clamp(15px,min(2.8vh,4.5vw),22px)/1.15 BangDo444,sans-serif;
+ text-transform:uppercase;letter-spacing:.03em;color:white;
+ -webkit-text-stroke:0;text-shadow:none;box-shadow:none;
+ border:1px solid #aa7f52;border-radius:1px;background:#100a06b8;
+ padding:8px 15px;cursor:pointer;touch-action:manipulation
+}
+#fall1011 button[hidden],#fall1011 span:empty,#fall1011 .keyHint59{display:none!important}
+#fall1011 button.sound1011,#fall1011 button.skip1011{
+ bottom:max(2.5%,env(safe-area-inset-bottom));opacity:.82
+}
+#fall1011 button.sound1011{left:max(2.5%,env(safe-area-inset-left))}
+#fall1011 button.skip1011{right:max(2.5%,env(safe-area-inset-right))}
+#fall1011 button.run1011,#fall1011 button:hover,#fall1011 button:focus-visible{
+ background:#852512;border-color:#ffb096;opacity:1
+}
+#fall1011 button:focus-visible{outline:2px solid white;outline-offset:2px}

@@ -1,0 +1,225 @@
+/* QUẬN 444 • Tôn Đản. Layered practical lights, from the shop to the visor. */
+#titleScreen .scene58> b{
+ position:absolute;display:block;pointer-events:none;
+}
+#titleScreen .stall67{
+ left:29%;top:45%;width:20%;height:40%;
+ background:radial-gradient(ellipse closest-side,#ffc25b45,#f66f2229 45%,transparent);
+ mix-blend-mode:screen;
+}
+#titleScreen .lamp67{
+ left:54.5%;top:32%;width:18.4%;height:47%;
+ background:radial-gradient(ellipse closest-side at 50% 33%,#ffebb061,#ff893b3d 23%,transparent),
+ conic-gradient(from 158deg at 50% 33%,transparent,#ffac500d 9deg,#ffeebf22 22deg,#ffc9860d 36deg,transparent 44deg);
+ mask-image:linear-gradient(black 42%,transparent 98%);
+ mix-blend-mode:screen;
+}
+#titleScreen .lantern67{
+ left:44.15%;top:57.9%;width:1.42%;height:6.2%;
+ transform-origin:50% 0;
+ background:linear-gradient(#170d08,#290d06) top center/8% 100% no-repeat;
+}
+#titleScreen .lantern67.rear67{left:52.9%;top:53.2%;width:.95%;height:4.3%}
+#titleScreen .lantern67:before{
+ content:'';position:absolute;inset:33% 0 13%;border-radius:43%;
+ background:linear-gradient(#60210a 7%,#ffb63d 10%,transparent 23% 81%,#e98634 89%,#541c09 94%),
+ repeating-linear-gradient(90deg,#5b1a102b 0 1px,transparent 1px 24%),
+ radial-gradient(ellipse,#fff5ae 7%,#ff9127 51%,#b32607 81%);
+ box-shadow:0 0 .75vw #ff7514e8,0 0 2vw #ff8c1c82,inset 0 0 0 .07vw #3e140cb0;
+}
+#titleScreen .lantern67:after{
+ content:'';position:absolute;inset:86% 42% 1%;background:#dd581f;
+}
+#titleScreen .ripple67{
+ left:42%;top:89%;width:7%;height:1.8%;opacity:0;
+ border:1px solid #ffe395;border-bottom-color:#ffa043;border-radius:50%;
+ box-shadow:0 1px #fdf0a43b,0 -1px #150e07be;
+}
+#titleScreen .ripple67.far67{
+ left:55.8%;top:77%;width:3.7%;height:1.15%;border-color:#affff1;
+}
+#titleScreen .visor67{
+ left:68.3%;top:18%;width:12.6%;height:25.8%;
+ clip-path:polygon(0 69%,17% 42%,55% 14%,85% 0,97% 6%,100% 30%,90% 48%,47% 82%,4% 100%);
+ mix-blend-mode:screen;
+}
+#titleScreen .visor67:after{
+ content:'';position:absolute;inset:0;opacity:0;
+ background:linear-gradient(112deg,transparent 29%,#befde179 42%,#fffce5a3 44%,transparent 48%,#ffefc253 53%,transparent 67%);
+}
+#titleScreen .scene58:before{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 20% 52% at 57% 29%,#66e8e027,transparent),
+ linear-gradient(110deg,#0411126e 0%,transparent 42%,transparent 87%,#0e111b52);
+}
+
+/* Follow the power up Tôn Đản, from the noodle cart to the far tower.
+   Each reflection is broken into short horizontal bands on the wet road.
+   Coordinates belong to the painting, including its narrower portrait crop. */
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #titleScreen.wake72 .wet72{
+  inset:var(--top) auto auto var(--left);width:var(--w);height:var(--h);
+  color:var(--light);opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(ellipse closest-side,currentColor,transparent 99%);
+  animation:relay72 1.58s var(--delay) ease-out;
+ }
+ #titleScreen .wet72:after{
+  content:'';position:absolute;inset:var(--road) auto auto var(--offset);
+  width:74%;height:175%;
+  background:radial-gradient(ellipse closest-side,currentColor,transparent);
+  mask-image:repeating-linear-gradient(0deg,#000a 0 1px,#0002 1px 3px,#000 3px 5px,#0003 5px 9px);
+ }
+ #titleScreen .shop72{
+  --top:51.6%;--left:31%;--w:14%;--h:18.5%;--light:#ff9331;
+  --road:132%;--offset:14%;--delay:.18s;
+ }
+ #titleScreen .sign72{
+  --top:39%;--left:48.3%;--w:8%;--h:25%;--light:#ff3222;
+  --road:76%;--offset:9%;--delay:.62s;
+ }
+ #titleScreen .tower72{
+  --top:18%;--left:54.4%;--w:18%;--h:27%;--light:#57ffe57a;
+  --road:136%;--offset:-16%;--delay:1.04s;
+ }
+ #titleScreen .tower72:before{
+  content:'';position:absolute;inset:44% 44% 45% 39%;
+  background:repeating-linear-gradient(90deg,#fff0b5 0 7%,transparent 7% 26%);
+  mask-image:repeating-linear-gradient(0deg,#000 0 13%,transparent 13% 35%);
+  transform:skewY(11deg);
+ }
+ body:not(.ui57-still) #app #overlay #titleScreen.wake72 .mark57:before{
+  content:'';position:absolute;pointer-events:none;z-index:-1;
+  inset:34% -6% -12%;opacity:0;
+  background:radial-gradient(ellipse closest-side,#ff2b0c85,#e7451642 62%,transparent);
+  animation:relay72 1.64s 2.52s ease-out;
+ }
+}
+@keyframes relay72{
+ 0%,100%{opacity:0}
+ 24%{opacity:.94}
+ 62%{opacity:.34}
+}
+
+/* Preserve the original copper button cutouts and keep their hit areas fixed. */
+#app #overlay #titleScreen .t57brand{max-width:none;white-space:nowrap;text-shadow:0 1px 3px #120905,0 1px 7px #000}
+#app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) b{display:block}
+#app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) div span{border-right:1px solid #cd815d91}
+body.keyboard59 #app #overlay #titleScreen #observe62Open{padding-right:25px}
+body.keyboard59 #app #overlay #titleScreen #observe62Open .keyHint59{top:calc(50% - 7px)!important}
+#app #overlay #titleScreen #nav57{margin-top:calc(var(--m) * .045)}
+#app #overlay #titleScreen #nav57 #start{padding-inline:11%;gap:.42em}
+#app #overlay #titleScreen #nav57 #start small{
+ font-size:clamp(12px,4.3cqw,17px);
+ color:#ffeecc;font-weight:700;line-height:1.25;text-shadow:0 1px 2px #110807,0 0 4px #31160c;
+ font-variant-numeric:tabular-nums;
+}
+#app #overlay #titleScreen #nav57 button.hot57{transform:none!important;filter:drop-shadow(0 2px 7px #ea401f50)}
+#app #overlay #titleScreen #nav57 button.hot57 svg{color:#fff1c5}
+#app #overlay #titleScreen #nav57 button:focus-visible{
+ outline:2px solid #afffe7!important;outline-offset:-2px!important;
+}
+#app #overlay #titleScreen #nav57 button:active{filter:brightness(1.22)}
+#app #overlay #titleScreen .mark57 strong{
+ color:#fb452a;text-shadow:0 .026em #671509,0 .01em .21em #ff371823;
+}
+@media(max-aspect-ratio:4/5){
+ /* Smaller crop looks down the alley, with the awning out of frame. */
+ #titleScreen .lantern67{left:54.5%;top:46%;width:1.2%;height:5.8%}
+ #titleScreen .lantern67.rear67{left:59.2%;top:49%;width:.8%;height:4.2%}
+ #app #overlay #titleScreen #nav57{margin-top:1.55dvh}
+ #app #overlay #titleScreen .ldMenuHero{bottom:max(9.6dvh,calc(41px + max(20px,var(--hh-safe-bottom))))}
+}
+@media(max-height:610px) and (orientation:landscape){
+ #app #overlay #titleScreen:not(.hidden){--g:max(5vw,27px,var(--hh-safe-left))}
+ #app #overlay #titleScreen #nav57{margin-top:2dvh}
+ #app #overlay #titleScreen #nav57 button{min-height:clamp(32px,10dvh,43px)}
+ #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open){
+  left:auto;right:max(4vw,22px,var(--hh-safe-right));gap:14px;white-space:nowrap;
+  text-shadow:0 1px 3px #000,0 0 4px #000,0 0 7px #000;
+ }
+ #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) div{
+  display:flex;gap:8px;
+  background:radial-gradient(ellipse,#100d0bd9,transparent 74%);
+ }
+ #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) div span{padding-right:8px}
+}
+@media(max-height:430px) and (min-aspect-ratio:4/5){
+ #app #overlay #titleScreen .ldMenuHero{inset:54% auto auto var(--g);transform:translateY(-50%)}
+ #app #overlay #titleScreen .mark57{font-size:calc(.66 * var(--m));height:calc(.54 * var(--m))}
+ #app #overlay #titleScreen .t57head{top:max(12px,var(--hh-safe-top))}
+ #app #overlay #titleScreen #nav57 button{height:10dvh;min-height:32px}
+ #app #overlay #titleScreen #nav57 #story60{font-size:clamp(12px,6.35cqw,17px)}
+}
+@media(max-width:510px) and (min-aspect-ratio:4/5){
+ #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open){left:auto;flex-direction:column;align-items:flex-end;gap:4px}
+ #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) div{display:flex;gap:6px;font-size:10px}
+ #app #overlay #titleScreen .ldTitleFooter:has(#observe62Open) div span{padding-right:6px}
+}
+@container (max-width:183px){
+ #app #overlay #titleScreen #nav57 #start{gap:0;line-height:1.1}
+ #app #overlay #titleScreen #nav57 #start small{font-size:10px}
+}
+#app #viewport .pad67{display:block;pointer-events:none;width:1em;height:1em}
+#app #viewport #gamebar #scan .pad67{color:#ccfff2;width:20px;height:20px}
+#app #viewport #u4edge .pad67{width:21px;height:21px}
+#app #viewport #u4cluster .pad67{filter:drop-shadow(0 1px 1px #120d09);color:#ffe6bf}
+#app #viewport #u4cluster .ready .pad67{color:#c9fff5}
+#app #viewport #u4cluster #u4attack .pad67{color:#fff2de}
+#app #viewport #u4cluster #u4act .action67,
+#app #viewport #u4[data-act67] #u4actIcon{display:none}
+#app #viewport #u4:is([data-act67="scan"],[data-act67="sample"]) #u4act [data-mark67="scan"],
+#app #viewport #u4[data-act67="talk"] #u4act [data-mark67="talk"],
+#app #viewport #u4[data-act67="gate"] #u4act [data-mark67="gate"]{display:block}
+#app #viewport #u4cluster #u4act .pad67{color:#ccfff2;width:20px;height:20px}
+#app #viewport #u4cluster .u4b.pressed .pad67{color:white}
+#app #viewport #u4quest .u4pill{position:relative}
+body.u4land #app #viewport #u4quest .u4pill{min-height:36px}
+#app #viewport #u4quest .u4pill:focus-visible,#app #viewport #u4more button:focus-visible{
+ outline:2px solid #ffe8a9!important;outline-offset:2px!important;
+}
+#app #viewport #u4quest #u4more .u4row b{font-variant-numeric:tabular-nums}
+#app #viewport #u4quest #u4more .u4row.pinned{color:var(--hh-ice);box-shadow:inset 2px 0 currentColor;padding-left:6px}
+#app #viewport #u4quest #u4more .u4row.pinned span{color:var(--hh-ice)!important}
+body.ui57-large.u4touch #app #viewport #u4quest #u4more .u4row{font-size:15px}
+body.ui57-large.u4portrait #app #viewport #u4quest #u4goal{line-height:1.1}
+/* Only one prompt here. Leave the whole width clear for a witness invitation. */
+body.u4land #app #viewport:has(#notice[style*="opacity: 1"]) #a5hint,
+#app #viewport:has(#signal61:not([hidden])) #a5hint{display:none!important}
+body.u4land #app #viewport:has(#signal61:not([hidden])) #notice{top:calc(max(6px,var(--hh-safe-top)) + 103px)!important}
+#app #viewport #u4quest .route67{
+ position:absolute;bottom:0;inset-inline:5px;display:flex;gap:3px;height:2px;pointer-events:none;
+}
+#app #viewport #u4quest .route67[hidden]{display:none}
+#app #viewport #u4quest .route67 i{flex:1;background:#446562}
+#app #viewport #u4quest .route67 .past{background:#68d5b5}
+#app #viewport #u4quest .route67 .here{background:#ffb366;box-shadow:0 -1px 5px #ff9e4b50}
+body.ui57-contrast #app #viewport #u4quest .route67 .here{background:#fff5bc;height:4px;align-self:flex-end}
+#app #viewport #u4quest :is(#u4goal,#u4dist){font-variant-numeric:tabular-nums;letter-spacing:0}
+#app #viewport #u4quest #guideGo60:focus-visible,#app #viewport #signal61:focus-visible,
+#app #viewport #q4skills button:focus-visible,#app #supportDock button:focus-visible{
+ outline:2px solid #ffe8a9!important;outline-offset:2px!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #titleScreen .lantern67{animation:swing67 4.8s ease-in-out infinite}
+ body:not(.ui57-still) #titleScreen .lantern67.rear67{animation-duration:5.7s;animation-delay:-1.8s}
+ body:not(.ui57-still) #titleScreen .stall67{animation:wick67 6.9s ease-in-out infinite}
+ body:not(.ui57-still) #titleScreen .lamp67{animation:wick67 8.2s -3.2s ease-in-out infinite alternate}
+ body:not(.ui57-still) #titleScreen .ripple67{animation:puddle67 3.2s ease-out infinite}
+ body:not(.ui57-still) #titleScreen .ripple67.far67{animation-duration:4.7s;animation-delay:-1.4s}
+ body:not(.ui57-still) #titleScreen .visor67:after{animation:catch67 13s 1.94s ease-in-out infinite}
+ body:not(.ui57-still) #titleScreen .scene58{animation:arrive67 2.8s cubic-bezier(.22,.74,.25,1)}
+ body:not(.ui57-still) #app #overlay #titleScreen .mark57:after{animation:ink67 .42s .08s both;transform-origin:left}
+ body:not(.ui57-still) #app #viewport #u4cluster .u4b{transition:transform .105s ease-out}
+ body:not(.ui57-still) #app #viewport #u4cluster .u4b.pressed{transition-duration:.03s}
+ body:not(.ui57-still) #app #viewport #u4quest .route67 .here{animation:arriveRail67 .32s ease-out;transform-origin:left}
+ body:not(.ui57-still) #app #viewport #u4quest.open .u4more,
+ body:not(.ui57-still) #app #overlay #dialog:not(.hidden)>.witness61{animation:invite67 .15s ease-out}
+}
+@keyframes arrive67{from{opacity:.68;transform:scale(1.045)}to{opacity:1;transform:none}}
+@keyframes swing67{0%,100%{transform:rotate(-7deg)}52%{transform:rotate(5deg)}}
+@keyframes wick67{0%,100%{opacity:.64}34%{opacity:.93}53%{opacity:.76}72%{opacity:1}}
+@keyframes puddle67{0%{opacity:0;transform:scale(.1)}4%{opacity:.92}34%,100%{opacity:0;transform:scale(1)}}
+@keyframes catch67{0%{opacity:0;transform:translateX(-85%)}3%{opacity:.62}10%,100%{opacity:0;transform:translateX(90%)}}
+@keyframes ink67{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+@keyframes arriveRail67{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes invite67{from{opacity:.55;transform:translateY(-4px)}to{opacity:1;transform:none}}

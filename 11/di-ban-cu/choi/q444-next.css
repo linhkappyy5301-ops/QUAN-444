@@ -1,0 +1,71 @@
+/* QUẬN 444 · Biomechanic field kit. Original treatment, retaining current fonts. */
+:root{
+ --q4-ink:#eee0c6;--q4-muted:#c4ac8b;--q4-gold:#d4a86b;--q4-copper:#905b42;
+ --q4-bone:#d9c7a5;--q4-dark:#140e0f;--q4-panel:#271a17;--q4-lcd:#b0daa2;--q4-danger:#f39481;
+ --ink:var(--q4-ink);--muted:var(--q4-muted);--gold:var(--q4-gold);--green:var(--q4-lcd);
+ --red:var(--q4-danger);--border:#927463;--bg:#100d0e;--panel:#201512f4;
+ --u4metal:linear-gradient(160deg,#8e7660 0%,#5c493f 19%,#302621 58%,#191615 100%);
+ --u4lcd:#0c1913;--u4lcdTxt:var(--q4-lcd);--u4copper:var(--q4-copper);--u4bone:var(--q4-bone);--u4blood:#863a35;--u4patina:#528365;
+}
+body{color:var(--q4-ink)}
+.u4chrome,#dialog h2,#dialog.ldModal h2,.ldCastTitle{
+ background:none!important;color:var(--q4-ink)!important;-webkit-text-fill-color:var(--q4-ink)!important;
+ -webkit-text-stroke:.4px #39251c!important;filter:none!important;text-shadow:0 2px #100d0c,0 0 11px #9c62444a!important;
+}
+#dialog .dialogtag,.ldTitleTop,.ldTitleFooter,.ldCastBottom,.ldContractMeta,.ldBriefMeta span,.ldClient small{color:var(--q4-muted)!important}
+#dialog p,#dialog li,#dialog .ldClient span,#dialog .ldContractBody p,.ldHQOptions span,.ldEquip small{color:var(--q4-ink)!important}
+#dialog h3,#dialog .ldHQOptions b,#dialog .ldClient b,#dialog .ldContractBody strong,#dialog .ldEquipment b,.ldMenuHero p,.ldCastSprites b{color:var(--q4-ink)!important}
+#dialog button,.ldMenuButtons button,.ldTitleFooter button{color:var(--q4-ink)!important}
+#dialog .primary,.ldMenuButtons .primary{background:linear-gradient(155deg,#6b352a 0%,#3b211c 52%,#241717);border-color:#b68b67;box-shadow:inset 0 0 0 2px #2f1e18,inset 0 2px #c28d6355,0 4px 10px #0008}
+#dialog .secondary,.ldMenuButtons .secondary,.ldHQOptions button,.ldEquip button{background:linear-gradient(155deg,#3f3027,#211817);border-color:#8b6c50}
+#dialog .ldRewardBanner,.ldRewards,.ldRankTabs .selected{color:var(--q4-lcd)!important}
+#dialog .ldDialogue b,#dialog .heroInfo strong{color:var(--q4-ink)!important}
+#dialog .ldBoard,.ldContractBody,.ldHQOptions button{background-image:repeating-linear-gradient(130deg,#b88e6310 0 1px,transparent 1px 6px),linear-gradient(150deg,#2c211b,#191312)}
+#u4,.u4b,#u4top button,#u4name,#u4run b,#u4info b,.u4row,.u4row span,.u4res{color:var(--q4-bone)!important}
+.u4pill,#u4dist,#u4arrow,.u4row b,.u4lcd span,#u4info p,#u4lcdbar{color:var(--q4-lcd)!important;text-shadow:0 0 5px #77bd6655!important}
+.u4sec,.u4hint,.u4row.opt span,#keyboard{color:var(--q4-muted)!important}
+#notice{color:var(--q4-bone)!important}
+#u4attack{box-shadow:inset 0 2px 0 #c99a7180,inset 0 0 0 3px #2a1510,0 0 0 3px #bd9c75,0 0 0 5px #1a1310,0 6px 12px #000a!important}
+#q4skills{pointer-events:auto;position:absolute;display:flex;gap:6px;left:50%;transform:translateX(-50%);bottom:62px;z-index:6}
+#q4skills button{position:relative;display:grid;grid-template-columns:24px 1fr;grid-template-rows:auto auto;align-items:center;min-width:126px;max-width:200px;min-height:48px;padding:6px 9px;border:1px solid #af9671;border-radius:7px;background:linear-gradient(150deg,#4d392a,#201717);box-shadow:inset 0 0 0 2px #17100d,inset 0 1px #d9b68b70,0 3px 10px #000a;text-align:left;color:var(--q4-bone)}
+#q4skills button b{grid-row:1/3;font-size:16px;color:var(--q4-gold)}
+#q4skills button span{font-size:13px;line-height:1.15;max-width:175px;overflow-wrap:anywhere}
+#q4skills button small{font:10px/1.2 QPunk,Arial;color:var(--q4-lcd)}
+#q4skills button:disabled{opacity:.65}
+/* v3 toàn màn hình: R / V / B thành thẻ nhỏ trong suốt — ngang: một hàng giữa joystick và cụm nút; dọc: một cột ngay trên joystick */
+body.u4touch #q4skills{gap:5px;max-width:none}
+body.u4touch #q4skills button{min-width:0;width:calc(var(--u4k,1)*118px);max-width:none;min-height:0;height:calc(var(--u4k,1)*34px);padding:2px 7px;grid-template-columns:16px 1fr;column-gap:5px;opacity:.84;border-radius:6px}
+body.u4touch #q4skills button b{font-size:13px}body.u4touch #q4skills button span{font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}body.u4touch #q4skills button small{font-size:9px;line-height:1.1;white-space:nowrap}
+body.u4land #q4skills{bottom:max(8px,env(safe-area-inset-bottom));left:46%;transform:translateX(-50%);flex-direction:row}
+body.u4portrait #q4skills{left:max(8px,env(safe-area-inset-left));transform:none;bottom:calc(var(--u4k,1)*156px + 14px + env(safe-area-inset-bottom));flex-direction:column;width:auto}
+body.u4portrait #q4skills button{width:calc(var(--u4k,1)*120px)}
+.q4intro,.q4telegraph{padding:10px 12px;border:1px solid #8e7150;background:#18120f;color:var(--q4-bone);font:14px/1.4 QBody,Arial;margin:10px 0}
+.q4telegraph b{color:var(--q4-lcd);display:block;letter-spacing:.06em}.q4telegraph small{display:block;color:var(--q4-muted);margin-top:4px}
+#dialog:has(.q4cardGrid){width:min(1000px,calc(100% - 44px))}
+.q4cardGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:12px 0;align-items:start}
+.q4card{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:3px solid #74614b;border-radius:8px;box-shadow:inset 0 0 3px #21140e,0 3px 9px #0008;background:#dbccb0;color:#251a13}
+.q4card.rankA{border-color:#907f6d}.q4card.rankS{border-color:#c2a060;box-shadow:inset 0 0 0 1px #31220f,0 0 12px #c7a36477}
+.q4cardTop{display:flex;justify-content:space-between;padding:5px 7px;background:#191311;color:#e4cb9c;gap:5px;font:10px/1.15 QPunk,monospace;letter-spacing:.06em}
+.q4art{position:relative;overflow:hidden;width:100%;aspect-ratio:5/4;background-color:#201b19;background-repeat:no-repeat;border-bottom:2px solid #705341}
+.q4art-m037{background-image:url('assets/q444/dossier-m037.webp');background-size:143% 198%;background-position:2% 12%}
+.q4art-m112,.q4art-m127,.q4art-m136,.q4art-m150{background-image:url('assets/q444/monster-cards.webp');background-size:217% 350%}
+.q4art-m112{background-position:1% 2%}.q4art-m127{background-position:99% 2%}.q4art-m136{background-position:1% 72%}.q4art-m150{background-position:99% 72%}
+.q4spriteart{background:radial-gradient(ellipse at 50% 65%,#523d32,#141517 70%)}.q4spriteart img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.q4cardBody{padding:7px;background:repeating-linear-gradient(0deg,#795d3512 0 1px,transparent 1px 5px),linear-gradient(130deg,#e4d7ba,#c8b79b)}
+.q4cardBody b{display:block;font:600 16px/1.15 QGothic,Georgia,serif;color:#2a1811;border-bottom:1px solid #963d2e;padding-bottom:4px;margin-bottom:5px}
+.q4cardStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:5px 0;font:10px/1.1 QPunk,monospace;color:#553824}
+.q4cardStats span{padding:4px 3px;border:1px solid #94795f;text-align:center}.q4cardStats strong{display:block;color:#24160f;font-size:13px}
+.q4cardBody small{display:block;color:#583824;font:11px/1.2 QBody,Arial}
+#dialog .q4cardBody p{margin:6px 0 0!important;color:#251a13!important;font:12px/1.28 QBody,Arial!important;overflow-wrap:anywhere}
+.q4duelCard{display:flex;flex-direction:column;gap:6px}.q4duelActions{display:flex;flex-wrap:wrap;gap:4px}
+.q4duelActions button{flex:1;min-height:40px;padding:5px;font:600 12px/1 QPunk,Arial;background:#402820;border:1px solid #a38358;border-radius:3px}
+.q4duelActions button:nth-child(2){background:#263b2e;border-color:#769479}.q4duelActions button:disabled{opacity:.38}
+.q4score{display:grid;grid-template-columns:1fr .8fr 1fr;gap:6px;text-align:center;margin:10px 0}.q4score>div{background:linear-gradient(180deg,#30221a,#1b1512);border:1px solid #806345;padding:9px 4px}.q4score small,.q4score span{display:block;color:var(--q4-muted);font:12px QPunk,Arial}.q4score strong{display:block;font:700 28px QGothic,Georgia;color:var(--q4-ink)}
+.q4log{max-height:145px;overflow:auto;padding:5px 9px;background:#18110e;border-left:2px solid #9b7353}.q4log p{font:13px/1.2 QBody,Arial!important;margin:6px 0!important}.q4log small{display:block;color:var(--q4-muted);font-size:11px;line-height:1.3}
+.q4deckList{display:grid;gap:6px}.q4pick{display:flex;justify-content:space-between;align-items:center;min-height:42px;padding:6px 10px;background:#251a15;border:1px solid #80664c;text-align:left}.q4pick.chosen{border-color:var(--q4-lcd);background:#2e3c2b}.q4pick span{font-size:11px;color:var(--q4-muted)}#q4terrain{width:100%;min-height:40px;background:#211713;color:var(--q4-ink);border:1px solid #80664c;padding:6px}
+.q4dossier{display:grid;grid-template-columns:minmax(120px,43%) 1fr;gap:11px;padding:10px;margin:9px 0;border:1px solid #9c7b59;background:linear-gradient(150deg,#33271d,#1c1613);box-shadow:inset 0 0 0 2px #1b110b}
+.q4dossier .q4art{align-self:start;border:1px solid #8e7050}.q4dossier small{color:var(--q4-muted)}.q4dossier h3{margin:4px 0}.q4dossier p{font-size:13px!important;margin:5px 0!important;line-height:1.3!important}.q4dossier strong{font:11px QPunk,Arial;color:var(--q4-lcd)}.q4dStats{font:13px QPunk,monospace;color:var(--q4-gold)}.q4sample{padding:7px;border-bottom:1px solid #745c45}
+@media(max-width:600px){#dialog:has(.q4cardGrid){width:calc(100% - 24px);border-width:14px!important;padding:9px!important}.q4cardGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.q4cardBody{padding:5px}.q4cardBody b{font-size:14px}.q4cardBody small,#dialog .q4cardBody p{font-size:11px!important}.q4cardStats{font-size:9px}.q4cardStats strong{font-size:11px}.q4cardTop{font-size:9px}.q4dossier{grid-template-columns:1fr}.q4dossier .q4art{max-width:230px}.q4intro{font-size:13px}}
+@media(max-height:440px) and (orientation:landscape){body.u4land #q4skills{left:42%;max-width:40vw;bottom:8px}#q4skills button{min-height:40px;min-width:90px;padding:4px;grid-template-columns:15px 1fr}#q4skills button span{font-size:11px}#q4skills button small{font-size:9px}}
+
+#q4skills #q4dossierBtn{min-width:82px}body.u4land #q4skills button{min-width:82px;max-width:135px}body.u4portrait #q4skills #q4dossierBtn{min-height:43px}

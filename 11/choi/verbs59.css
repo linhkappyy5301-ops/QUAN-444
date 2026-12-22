@@ -1,0 +1,98 @@
+/* 5.9 • Reuse the native skill buttons, safe areas, brass face and keycap ink. */
+#app #viewport :is(#u4faceImg,#heroFace)[src*="/duo72/"]{image-rendering:auto}
+#app #viewport #q4skills button.v59 {
+ --v59-ink:#89d6ce;
+ --v59-meter:var(--v59-ink);
+ --v59-size:32px;
+ display:grid;
+ grid-template-rows:1fr auto;
+ justify-items:start;
+ text-align:left;
+ letter-spacing:0;
+ opacity:1;
+}
+#app #viewport #q4skills .v59-icon {
+ display:grid;place-items:center;
+ grid-row:1/3;grid-column:1;
+ width:var(--v59-size);height:var(--v59-size);
+ color:var(--v59-ink);
+ border-radius:3px;
+ background:radial-gradient(circle,#fff1d520,transparent 70%),#090e11;
+ box-shadow:0 0 0 1px #030405,inset 0 0 0 1px #976c4f,inset 0 1px 0 1px #413228;
+ pointer-events:none
+}
+#app #viewport #q4skills .v59-icon svg {
+ display:block;width:88%;height:88%;overflow:visible;
+ filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 38%,transparent));
+}
+#app #viewport #q4skills button.v59 :is(b,span,small) {pointer-events:none}
+#app #viewport #q4skills button.v59 span {
+ grid-column:2;grid-row:1;align-self:end;
+ min-width:0;max-width:100%;text-wrap:balance;overflow-wrap:normal
+}
+#app #viewport #q4skills button.v59 small {
+ grid-column:2;grid-row:2;align-self:start;
+ white-space:nowrap;line-height:1.18!important;
+}
+#app #viewport #q4skills button.v59 b {grid-column:3;grid-row:1/3;justify-self:stretch}
+#app #viewport #q4skills button.v59:is([data-verb="ready"],[data-verb="cool"],[data-verb="low"])::after {
+ content:"";pointer-events:none;position:absolute;bottom:2px;left:6px;right:6px;height:2px;
+ background:repeating-linear-gradient(90deg,transparent 0 8px,#0c11147a 8px 9px),
+  linear-gradient(to right,var(--v59-meter) var(--v59-fill),#383f3e var(--v59-fill));
+ box-shadow:0 -1px #0008;
+}
+#app #viewport #q4skills button.v59:disabled {opacity:.94;filter:none}
+#app #viewport #q4skills button.v59:disabled span {color:#d3c5ae}
+#app #viewport #q4skills button.v59:is(:disabled,[data-verb="empty"]) .v59-icon svg {opacity:.65;filter:grayscale(.55)}
+#app #viewport #q4skills button.v59[data-verb="cool"] {--v59-meter:var(--hh-ice)}
+#app #viewport #q4skills button.v59[data-verb="low"] {--v59-meter:#ff9274}
+#app #viewport #q4skills button.v59[data-verb="low"] small {color:#ffad90!important;text-shadow:none!important}
+#app #viewport #q4skills button.v59[data-verb="empty"] small {color:var(--hh-brass)!important}
+#app #viewport #q4skills button.v59:active:not(:disabled) .v59-icon {box-shadow:0 0 6px currentColor,inset 0 0 0 1px currentColor}
+body.ui57-contrast #app #viewport #q4skills button.v59 {opacity:1}
+body.ui57-contrast #app #viewport #q4skills button.v59 span {color:#fff}
+@media(prefers-reduced-motion:no-preference) {
+ body:not(.ui57-still) #app #viewport #q4skills button.v59[data-verb="ready"] .v59-icon svg {animation:verb59-return .32s ease-out}
+}
+@keyframes verb59-return {
+ 0%{transform:scale(.82)}
+ 38%{transform:scale(1.1)}
+ 100%{transform:scale(1)}
+}
+body:not(.u4touch) #app #viewport #q4skills button.v59 {
+ grid-template-columns:var(--v59-size) minmax(0,1fr) 21px;
+ column-gap:7px;padding:5px 8px 6px;
+}
+body:not(.u4touch) #app #viewport #q4skills button.v59 span {line-height:1.16!important}
+body:not(.u4touch) #app #viewport #q4skills button.v59 small {font-size:12px!important}
+body.ui57-compact:not(.u4touch) #app #viewport #q4skills button.v59 {
+ --v59-size:24px;column-gap:5px;padding:4px 6px 6px;
+}
+body.ui57-compact:not(.u4touch) #app #viewport #q4skills button.v59 span {
+ align-self:center;grid-row:1/3;font-size:13px!important;
+}
+body.ui57-compact:not(.u4touch) #app #viewport #q4skills button.v59:is(:disabled,[data-verb="empty"]) span {grid-row:1}
+body.ui57-compact:not(.u4touch) #app #viewport #q4skills button.v59:is(:disabled,[data-verb="empty"]) small {display:block!important}
+@media(max-width:880px) {
+ body:not(.u4touch) #app #viewport #q4skills button.v59 {
+  --v59-size:25px;column-gap:5px;padding-inline:6px;
+ }
+}
+body.u4touch #app #viewport #q4skills button.v59 {
+ --v59-size:clamp(21px,6.4vw,31px);
+ grid-template-columns:var(--v59-size) minmax(0,1fr);
+ grid-template-rows:1fr auto;column-gap:5px;
+ padding:3px 5px 6px 6px;
+}
+body.u4touch #app #viewport #q4skills button.v59 b {display:none}
+body.u4touch #app #viewport #q4skills button.v59 span {align-self:center;text-align:left;line-height:1.13!important}
+body.u4touch #app #viewport #q4skills button.v59 small {font-weight:600!important}
+body.u4portrait #app #viewport #q4skills button.v59 {opacity:.97}
+body.u4land #app #viewport #q4skills button.v59 {--v59-size:21px;padding-inline:5px;column-gap:4px}
+@media(max-width:355px) {
+ body.u4portrait #app #viewport #q4skills button.v59 {--v59-size:19px;padding-inline:4px;column-gap:4px}
+}
+@media(max-width:740px) {
+ body.u4land #app #viewport #q4skills button.v59 {--v59-size:18px;padding-inline:4px;column-gap:3px}
+ body.u4land #app #viewport #q4skills button.v59 span {font-size:11px!important}
+}

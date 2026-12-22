@@ -1,0 +1,42 @@
+body.tap59 #app #viewport #u4 #tap59bar #beat76{
+ display:flex!important;color:var(--hh-ice)!important;align-items:center;cursor:pointer;
+ background:linear-gradient(135deg,#182e2e,#081c22)!important;border-color:#72d9bf!important;
+}
+#beat76:hover,#beat76:focus-visible{outline:2px solid #ffc56e;outline-offset:2px}
+#beat76 #tap59stats{text-shadow:none;white-space:nowrap}
+#rhythm76[hidden]{display:none!important}
+body.tap59 #app #viewport #u4 #tap59bar.drill76{display:block!important}
+body.tap59 #app #viewport #u4 #tap59bar.drill76>button{display:none!important}
+#rhythm76{
+ display:flex;align-items:center;gap:10px;font-family:var(--face);width:100%;min-height:48px;box-sizing:border-box;
+ padding:3px 4px 3px 10px;border:1px solid #bd915b;background:linear-gradient(110deg,#172d2e,#121a1df7);border-radius:5px;
+ box-shadow:inset 0 0 0 2px #0a1214,0 5px 8px #0005;
+}
+#rhythm76 .ticks76{display:flex;gap:4px}
+#rhythm76 .ticks76 i{display:grid;place-items:center;width:18px;height:22px;color:white;font:bold 15px/1 system-ui;border:1px solid #778582;border-radius:2px}
+#rhythm76 i.current{border-color:#ffd195;background:#745638}
+#rhythm76 i.now,#rhythm76 i.got{color:#09241c;background:#82ffe1;border-color:#b6ffef}
+#rhythm76 i.miss{background:#812f21;border-color:#fb967a}
+#rhythm76 .words76{flex:auto;line-height:1.15;text-align:left}
+#rhythm76 b,#rhythm76 small{display:block;color:#ffdfa6;font:700 17px/1.12 var(--face)}
+#rhythm76 small{color:#cbede6;font-size:13px}
+body.tap59 #app #viewport #u4 #tap59bar #rhythm76 button{font:700 14px var(--face)!important;padding:0 9px!important}
+body.training76 #app #viewport #u4 :is(#u4act,#u4jump,#u4attack,#u4over,#q4skills,.u4sup){visibility:hidden!important}
+body.training76 #app #viewport #u4 #u4dash{outline:2px solid #87e7d7;outline-offset:3px}
+@media(max-width:730px) and (orientation:landscape){
+ body.tap59.u4land #app #viewport #u4 #tap59bar:not(.drill76){
+  left:max(8px,var(--hh-safe-left));right:max(8px,var(--hh-safe-right));top:calc(max(6px,var(--hh-safe-top)) + 47px);
+  grid-template-columns:minmax(76px,112px) repeat(6,minmax(34px,40px)) 56px;
+ }
+ body.tap59.u4land #app #viewport #notice{top:calc(max(6px,var(--hh-safe-top)) + 94px)!important}
+}
+@media(max-width:380px),(max-height:355px){
+ #rhythm76{gap:7px;padding-left:6px}#rhythm76 .ticks76 i{width:14px}
+ #rhythm76 small{font-size:12px}#rhythm76 b{font-size:15px}
+}
+body.tap59 #app #viewport #u4 #tap59bar.drill76>#beat76{display:none!important}
+@media(max-width:435px) and (orientation:portrait){
+ body.tap59.u4portrait #app #viewport #u4 #tap59bar #beat76{
+  position:absolute!important;top:-50px!important;right:52px!important;left:auto!important;width:108px!important
+ }
+}

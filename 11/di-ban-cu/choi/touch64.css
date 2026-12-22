@@ -1,0 +1,26 @@
+/* Two thumbs may move independently. Keep ordinary menu zoom and list scrolling. */
+html.q64-play,html.q64-play body,html.q64-play #app,html.q64-play #viewport {
+ overscroll-behavior:none;overflow:clip!important;touch-action:pan-x pan-y!important;
+}
+html.q64-play body.u4touch #app{height:var(--q64-height,100dvh)!important}
+html.q64-refit body{
+ transform-origin:0 0;
+ transform:translate3d(var(--q64-x),var(--q64-y),0) scale(var(--q64-fit));
+}
+html.q64-play #app #game,
+html.q64-play #app #u4pad,
+html.q64-play #app #u4cluster,
+html.q64-play #app #u4top,
+html.q64-play #app #u4quest .u4pill,
+html.q64-play #app #q4skill0,
+html.q64-play #app #q4skill1,
+html.q64-play #streetHub canvas{touch-action:none!important}
+html.q64-play #app #u4more,
+html.q64-play #streetHub #shDrawer{touch-action:pan-y!important}
+@media (pointer:coarse){
+ button,[role=button]{touch-action:manipulation}
+}
+/* Avoid Safari's focus zoom without taking pinch-to-zoom away from forms. */
+@media (any-pointer:coarse){
+ .tk77 .tk77form input,.tk77 textarea#tk77text{font-size:max(16px,1.05em)}
+}

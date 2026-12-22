@@ -1,0 +1,123 @@
+/* Private review. Keep the hero lettering and all four actual menu targets
+   over the open sky to the left of the foundry. */
+html.preview10[data-masters] #app #overlay #titleScreen {
+  --cover-x:max(2.65vw,calc(env(safe-area-inset-left) + 10px));
+  --cover-y:max(3.6dvh,calc(env(safe-area-inset-top) + 9px));
+  --cover-w:clamp(161px,min(17.8vw,32dvh),390px);
+  --cover-row:clamp(34px,5.55dvh,73px);
+  --cover-gap:clamp(4px,1.06dvh,14px);
+  --cover-shadow:radial-gradient(ellipse calc(var(--cover-w) * 1.85) 82% at 0 0,#080706db 0%,#0c0807a8 41%,#180c0842 73%,transparent);
+}
+html.preview10[data-masters] #app #overlay #titleScreen :is(.night58,.scene58) {
+  position:absolute!important;inset:0!important;margin:0!important;
+  width:100%!important;height:100%!important;max-width:none;max-height:none;
+  animation:none!important;transform:none!important;opacity:1!important;filter:none!important;
+  background:#190d09!important;overflow:hidden;pointer-events:none;
+}
+html.preview10[data-masters] #app #overlay #titleScreen .scene58 > #cover104 {display:block!important}
+html.preview10[data-masters] #app #overlay #titleScreen .scene58::before,
+html.preview10[data-masters] #app #overlay #titleScreen .scene58::after,
+html.preview10[data-masters] #app #overlay #titleScreen :is(.rim58,.flight74,.t57brand,#rain58,#quan91,.ldMenuHero>p,#nav57 #start small),
+html.preview10[data-masters] #app #overlay #titleScreen #nav57::before {display:none!important;content:none!important}
+html.preview10[data-masters] #app #overlay #titleScreen .night58::after {
+  content:"";position:absolute;inset:0;z-index:1;opacity:1;
+  background:var(--cover-shadow),linear-gradient(0deg,#0907049e,transparent 12%)!important;
+  box-shadow:none;pointer-events:none;mix-blend-mode:normal;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen .ldMenuHero {
+  position:absolute;inset:var(--cover-y) auto auto var(--cover-x)!important;
+  width:var(--cover-w)!important;height:auto;min-height:0;max-height:none;
+  margin:0;padding:0;gap:calc(var(--cover-gap) + var(--cover-w) * .053);
+  container-type:inline-size;display:flex;flex-direction:column;align-items:stretch;
+  transform:none!important;animation:none!important;
+}
+/* Main title and the smaller engraved line share a sloping baseline. */
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 {
+  display:flex!important;flex-flow:row wrap;align-items:baseline;justify-content:center;
+  width:100%;height:auto!important;gap:2.8cqw 4.5%;padding:0;margin:0;
+  transform:rotate(-4deg) skewX(-6deg)!important;
+  filter:none!important;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 :is(span,strong) {
+  position:static!important;display:block!important;flex:none;width:auto;height:auto;aspect-ratio:auto;
+  font:700 20.7cqw/1.04 BangDo444,sans-serif!important;letter-spacing:-.025em!important;
+  color:#ffefd0!important;-webkit-text-fill-color:#ffefd0!important;
+  text-shadow:none!important;
+  padding:0!important;margin:0!important;transform:none!important;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 strong {
+  font-size:25.4cqw!important;letter-spacing:-.045em!important;transform:rotate(2deg)!important;margin-right:4cqw!important;
+  color:var(--oxide444)!important;-webkit-text-fill-color:var(--oxide444)!important;
+  text-shadow:none!important;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57::after {
+  content:none!important;
+}
+#titleScreen h1.mark57 .blood17{
+  display:flex;flex:0 0 98%;align-items:center;justify-content:center;gap:4cqw;
+  position:relative;white-space:nowrap;color:#ffe3b1;letter-spacing:.069em;
+  font:normal 12.5cqw/1.2 ButDe444,BangDo444,sans-serif;
+  text-shadow:none;-webkit-text-fill-color:currentColor;transform:rotate(2deg);
+}
+#titleScreen h1.mark57 .blood17 i{
+  position:absolute;right:0;bottom:133%;color:#d84c34;font:normal 14cqw/1 ButDe444,sans-serif;
+}
+#titleScreen h1.mark57 .blood17::before,#titleScreen h1.mark57 .blood17::after{
+  content:"";height:1.7cqw;background:var(--q12-paint);clip-path:var(--q12-brush);flex:auto
+}
+#titleScreen h1.mark57 .blood17::before{rotate:180deg}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 #nav57 {
+  display:grid;grid-template-columns:100%!important;grid-template-rows:none!important;
+  grid-auto-rows:var(--cover-row);gap:var(--cover-gap);margin:0!important;padding:0;width:100%;
+  container-type:inline-size;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 #nav57 button:is(#start,#life72Open,#arena999Open,#prefs57) {
+  font:500 8.65cqw/1.12 BangDo444,sans-serif!important;letter-spacing:.025em!important;
+  min-width:0;min-height:0;width:100%;height:100%;gap:0;margin:0;
+  padding-inline:19% 8%!important;justify-content:center;align-items:center;
+  transform:none;touch-action:manipulation;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 #nav57 #start.hot57 {font-size:9.45cqw!important}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 #nav57 #arena999Open {--n96:66%;--label96:#ffe1bf}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 #nav57 #prefs57 {--n96:100%;--label96:#b5efdb}
+html.preview10[data-masters] #app #overlay #titleScreen #nav57 button:focus-visible {outline:2px solid #ecf6a1!important;outline-offset:1px!important}
+html.preview10[data-masters] body #app #overlay #titleScreen .t57head {
+  position:absolute;inset:var(--cover-y) max(3vw,calc(env(safe-area-inset-right) + 8px)) auto auto!important;
+  margin:0;padding:0!important;width:auto;height:auto;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .t57head .t57tools {
+  position:relative;inset:auto;transform:none;gap:0;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen .ldTitleFooter {
+  inset:auto var(--cover-x) max(2.5dvh,calc(env(safe-area-inset-bottom) + 6px))!important;
+  padding:0!important;text-shadow:0 1px 2px #000;
+}
+html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .t57tools a#share98 {min-width:44px;min-height:44px}
+@media (max-aspect-ratio:5/4) {
+  html.preview10[data-masters] #app #overlay #titleScreen {
+    --cover-w:clamp(155px,min(24vw,32dvh),300px);
+    --cover-x:max(4vw,calc(env(safe-area-inset-left) + 10px));
+    --cover-y:max(3.4dvh,calc(env(safe-area-inset-top) + 9px));
+  }
+}
+@media (orientation:portrait) {
+  html.preview10[data-masters] #app #overlay #titleScreen {
+    --cover-w:clamp(149px,min(42.5vw,26dvh),260px);
+    --cover-row:clamp(38px,4.9dvh,60px);--cover-gap:clamp(5px,.88dvh,11px);
+    --cover-shadow:radial-gradient(ellipse 104% 57% at top left,#0a0605e6,#160c0aad 42%,#170d0947 70%,transparent);
+  }
+}
+@media (max-height:500px) {
+  html.preview10[data-masters] #app #overlay #titleScreen {
+    --cover-w:clamp(140px,18.25vw,188px);--cover-row:clamp(31px,8.72dvh,40px);--cover-gap:clamp(4px,1.16dvh,6px);
+    --cover-y:max(3.3dvh,calc(env(safe-area-inset-top) + 6px));
+  }
+}
+@media (max-height:330px) {
+  html.preview10[data-masters] #app #overlay #titleScreen {--cover-w:139px;--cover-row:min(10.6dvh,33px)}
+}
+@media (forced-colors:active) {
+  html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .ldMenuHero h1.mark57 :is(span,strong) {
+    color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;text-shadow:none!important
+  }
+}
