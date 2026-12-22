@@ -81,7 +81,7 @@
   if(i===3)return state.clean+'/'+NEED.clean+' kèo liền';
   if(i===4)return state.rites+'/'+NEED.rites+' kèo';
   const used=state.voices[0];
-  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][used]:' đội trưởng');
+  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'][used]:' đội trưởng');
  }
  let run=null;
  function begin(room,i){
@@ -145,7 +145,7 @@
   if(!won)return r.clean&&!unlocked(3)?'<div class="trail75">Thiện Tori · Chuỗi né đòn đã ngắt.</div>':'';
   const goals=order.filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
-  const labels=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
+  const labels=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'];
   const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét trúng quái hoặc vật chứng rồi thắng)':
    goals.map(i=>labels[i]+' '+progress(i)).join('　');
   return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';

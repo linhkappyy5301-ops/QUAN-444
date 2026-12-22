@@ -517,7 +517,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
    b.setAttribute('aria-label',chars[i].name+' · '+chars[i].support);
   }
   b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));
-  b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':(i===0?chars[0].name:chars[i].name.split(' ').pop());b.dataset.sup=i
+  b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':(i===0?chars[0].name:i===7?'HEAVEN':chars[i].name.split(' ').pop());b.dataset.sup=i
  }
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);

@@ -359,7 +359,7 @@ function show(i){
    nav.innerHTML='<div class="role75" data-who="'+keys[i]+'"><img src="'+portraitURL72(i)+'" alt="">'+
     '<span>'+chars[i].role+'</span><strong>Hỗ trợ · '+chars[i].support+'</strong></div>';
   }else nav.innerHTML=zone.heroes.map(h=>'<button type="button" data-who="'+keys[h]+'" aria-label="'+chars[h].name+(unlocked(h)?'':', chưa mở')+'">'+
-   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][h]+'</span>'+
+   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN'][h]+'</span>'+
    (unlocked(h)?'':padlock)+'</button>').join('');
   nav.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>show(zone.heroes[k]));
  }

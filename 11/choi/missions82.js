@@ -81,7 +81,7 @@
    banner(cast[owner]+' · '+rarity,name,preview(shown.id,true),goal,
     '<div class="progress85">'+icon(owned?'check':'lock')+progress+meter(have,need)+'</div>'+
     action('p-preview',owned&&hero(owner)?'Mở tủ đồ':'Xem thử'),'dossier85');
-  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][k]+'<small>'+tally(of(j))+'</small></span>',
+  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'][k]+'<small>'+tally(of(j))+'</small></span>',
    '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
   const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
     '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',

@@ -153,16 +153,18 @@ function inSwing(b,v){
 function attackPose(o){
  if(!swing||o!==swing.p||swing.i!==active||o.attack<=0)return null;
  const s=swing,pre=s===L.pending;
- const f=Math.floor(s.age*24+1e-5);
+ const f=s.age*24; // continuous since 11.3; contact still lands on s.start
  const progress=pre?.31*f/s.start:.35+.65*clamp01((f-s.start)/(s.end-s.start));
  return {progress,step:s.step,face:s.face,duration:s.end/(24*swingRate95),
   startup:s.start/(24*swingRate95),windup:pre?clamp01(s.age*24/s.start):null};
 }
 attack=function(held=false){
- if(mode!=='play'||!player||L.scene||L.pending||busy()||!(party[active]?.energy>=5))return;
+ if(mode!=='play'||!player||L.scene||!(party[active]?.energy>=5))return;
+ // An early tap is remembered, so a quick combo never drops a press.
+ if(L.pending||busy()){if(!held)buffer={p:player,i:active,left:.3};return}
  if(atkCD>0){
   // A short deliberate tap just before recovery ends should count once.
-  if(!held&&atkCD<=.13)buffer={p:player,i:active,left:.15};
+  if(!held&&atkCD<=.27)buffer={p:player,i:active,left:.3};
   return;
  }
  const v=aim(active),face=IX*v.x+IY*v.y<0?-1:1;
@@ -198,8 +200,8 @@ function approach(s,dt){
 function tickAttack(dt){
  if(buffer){
   buffer.left-=dt;
-  if(buffer.p!==player||buffer.i!==active||buffer.left<0||busy())buffer=null;
-  else if(atkCD<=0){buffer=null;attack(true)}
+  if(buffer.p!==player||buffer.i!==active||buffer.left<0)buffer=null;
+  else if(atkCD<=0&&!L.pending&&!busy()){buffer=null;attack(true)}
  }
  const s=swing;if(!s)return;
  if(s.p!==player||s.i!==active||busy()){cancelAttack();return}

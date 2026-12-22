@@ -94,3 +94,4 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Wardrobe frames always show both forms through `Q30Khung` (measured fit, shared floor line). Do not draw at fixed offsets.
 - Rank colours come only from `.rankX/.hangX` in `v30-gon.css`. The `gon30` CSS layer is first on purpose so its `!important` rules win.
 - Never reduce combat effects, damage numbers or shake: the owner likes them as they are. Tidy text only.
+- 11.3: `BRINGHEAVENTOYOU` is written `HEAVEN` in narrow slots. Hero poses run on the display clock (`live` in v20-clock.js); do not put them back on 24 fps. Boss camera zooms back in (`can-chien99.js`).

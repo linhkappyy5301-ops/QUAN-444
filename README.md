@@ -1,3 +1,12 @@
+# QUẬN 444 · 11.3
+
+[Chơi bản 11.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 11.3 (23/12/2026)
+- **Đánh mượt**: dáng nhân vật đổi theo từng khung hình màn hình (trước là 24-30 nấc/giây), khựng khi trúng đòn ngắn lại, bấm sớm vẫn được nhớ. Hiệu ứng giữ nguyên.
+- **Camera boss** (`can-chien99.js`): đứng gần hơn, tự tiến lại khi hai bên sát nhau, mũi tên đỏ khi boss ra khỏi khung.
+- **Tên ngắn**: chỗ chật ghi HEAVEN thay cho BRINGHEAVENTOYOU.
+
 # QUẬN 444 · 11.2
 
 [Chơi bản 11.2](https://linhkappyy5301-ops.github.io/QUAN-444/11/)

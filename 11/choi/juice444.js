@@ -39,7 +39,7 @@ function impact(target,dealt,own,crit){
  const dead=target.dead,big=target===boss,fin=J.fin||globalThis.Q444Next?.state.rush?.target===target;
  const heavy=fin||crit||dealt>=Math.max(40,(party[active]?.atk||26)*1.5);
  const power=big&&dead?1:!own?.33:dead?.84:heavy?.78:big?.53:.39;
- const pause=big&&dead?.082:!own?.021:dead?.069:heavy?.060:big?.032:.021;
+ const pause=big&&dead?.082:!own?.021:dead?.055:heavy?.046:big?.026:.018;
  const dx=IX*(target.x-player.x)+IY*(target.y-player.y);
  impulse(power,pause,Math.abs(dx)<3?player.face||1:Math.sign(dx));
 }

@@ -7,7 +7,7 @@
  const baseDraw=draw, toScreen=u4W2S, fromScreen=u4S2W;
  const {min,max,abs,exp,sin,floor}=Math, det=IX*IX+IY*IY;
  const along=(x,y)=>IX*x+IY*y;
- let last=null, painting=null, shade=null;
+ let last=null, painting=null, shade=null, rest=0;
  const heard=new WeakSet();
  function foe(){
   if(boss&&!boss.dead)return boss;
@@ -44,13 +44,18 @@
   const bossHeight=enemy?.ar?96:enemy?.meteor64?112:148;
   const fitX=VW*.85/(abs(du)*IZOOM+168);
   const fitY=VH*(port?.5:U4.touch?.645:.71)/(abs(dv)*tilt*IZOOM+(dv<0?bossHeight:92)+12);
-  // Start wide. A long dash can reveal more ground, but moving back into
-  // melee must never trigger a zoom-in or a new camera at a phase change.
-  const nominal=port?.82:U4.touch?.84:.89,minimum=port?.55:U4.touch?.70:.74;
+  // 11.3: stay close enough to read the hero. Pull back quickly when the
+  // boss runs off, then drift in again once both are near each other.
+  const nominal=port?1.04:U4.touch?1.2:1.15,minimum=port?.76:U4.touch?.86:.86;
   let zoom=wide?clamp(min(nominal,fitX,fitY),minimum,nominal):reduced?min(close,port?1.17:1.34):close;
-  if(wide&&reduced)zoom=port?.71:U4.touch?.77:.81;
+  if(wide&&reduced)zoom=port?.88:U4.touch?.94:.94;
   if(wide&&previous&&!reduced){
-   zoom=previous.zoom+min(0,zoom-previous.zoom)*(1-exp(-dt*12));
+   const gap=zoom-previous.zoom;
+   if(gap<0)zoom=previous.zoom+gap*(1-exp(-dt*9)),rest=0;
+   else{
+    rest=gap>.035||rest>.7?rest+dt:0;
+    zoom=previous.zoom+(rest>.7?gap*(1-exp(-dt*1.7)):0);
+   }
   }
   const ay=wide?(port?.455:U4.touch?.555:.59):port?.49:U4.touch?.63:.685;
   const scale=IZOOM*zoom,half=VW/scale,high=VH/(scale*tilt);
@@ -103,6 +108,17 @@
   const a=((x-b.ox)/b.s-f.w*.5)/k,d=((y-b.oy)/b.s-f.h*f.ay)/(k*f.tilt);
   return {x:f.x+(IX*a-IY*d)/det,y:f.y+(IY*a+IX*d)/det};
  };
+ // A boss outside the frame leaves an arrow on the nearest edge.
+ function pointer(f,t){
+  const e=f.kind==='wide'&&mode==='play'&&foe();
+  if(!e||e.hide||G.Q30Scene?.active)return;
+  const k=f.zoom*IZOOM,x=f.w*.5+(along(e.x,e.y)-f.row)*k,y=f.h*f.ay+(depth(e.x,e.y)-f.lane)*f.tilt*k-52*f.zoom;
+  if(x>-24&&x<f.w+24&&y>-24&&y<f.h+24)return;
+  const cx=clamp(x,30,f.w-30),cy=clamp(y,f.h*.2,f.h*.62),a=Math.atan2(y-cy,x-cx),b=f.reduced?0:3*sin(t*7);
+  ctx.save();ctx.translate(cx+Math.cos(a)*b,cy+sin(a)*b);ctx.rotate(a);
+  ctx.beginPath();ctx.moveTo(17,0);ctx.lineTo(-10,-14);ctx.lineTo(-4,0);ctx.lineTo(-10,14);ctx.closePath();
+  ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#180806';ctx.stroke();ctx.fillStyle='#ff5a3c';ctx.fill();ctx.restore();
+ }
  draw=function(t){
   const kind=scene();
   if(!kind){last=null;return baseDraw.apply(this,arguments)}
@@ -120,6 +136,7 @@
   }finally{
    ctx.restore();
    VW=f.w;VH=f.h;ixCam=cx;iyCam=cy;ID=tilt;U4V.ay=ay;painting=null;
+   try{pointer(f,t)}catch{}
   }
  };
 

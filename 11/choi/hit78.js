@@ -55,8 +55,8 @@
    e.h78f=calm()?.07:.15;e.h78hero=hero;e.h78dir=sdir;e.h78k=heavy?1:.7;flashing.add(e);
   }
   if(!own)return;
-  // 2. Slightly longer hit-stop: normal contact must hold for at least ~2 frames.
-  J.stop=Math.max(J.stop||0,big&&dead?0:dead?.085:heavy?.07:big?.045:.042);
+  // 2. Slightly longer hit-stop: normal contact holds about a frame and a half; longer pauses made combos stutter.
+  J.stop=Math.max(J.stop||0,big&&dead?0:dead?.06:heavy?.048:big?.028:.024);
   // 3. Short slide away from the hero (collision-safe, never the boss or a guarding tank).
   if(!big&&!dead&&!e.c80?.hold&&!(e.frozen>0)&&!(e.qAI==='tank'&&e.qState==='guard')){
    const k=(heavy?150:95)*(e.type==='fly'?1.2:1);

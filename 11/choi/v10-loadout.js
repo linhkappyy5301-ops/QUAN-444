@@ -6,7 +6,7 @@
  const G=globalThis,D=G.document;
  if(!G.V10Private||!D?.body||G.V10Loadout)return;
  const by=id=>D.getElementById(id);
- const cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
+ const cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'];
  const equippedGear=()=>LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit';
  const routes={team:'doi75',gear:'gear104',skills:'missions82',skins:'skin444'};
  let visiting=false;

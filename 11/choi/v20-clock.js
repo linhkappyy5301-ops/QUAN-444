@@ -2,7 +2,7 @@
 // on a 24 Hz dope sheet. A stopped game clock also stops cloth and hands.
 (()=>{
  'use strict';
- const G=globalThis,rate=24,stamp=Symbol('exposure20');
+ const G=globalThis,rate=24,live=120,stamp=Symbol('exposure20');
  const actors=new WeakMap(),preview=new Map();
  const frame=t=>Math.floor(t*rate+1e-7);
  const seconds=t=>frame(t)/rate;
@@ -39,7 +39,8 @@
      // again. Preserve its other options but restore this exposure.
      return o.progress===o[stamp].progress?o:{...o,progress:o[stamp].progress};
    }
-   const raw=Number.isFinite(o.time)?o.time:0, tick=frame(raw), time=tick/rate;
+   const raw=Number.isFinite(o.time)?o.time:0, // 11.3: bodies move on every display frame. Cloth reels and film keep 24.
+   tick=Math.floor(raw*live+1e-7), time=tick/live;
    const move=o.move, gait=move==='walk'||move==='run', key=o.actor20;
    const id=[o.i,o.skin??'original',+!!o.evo,move,o.step||0].join('/');
    let ref;

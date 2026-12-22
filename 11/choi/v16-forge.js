@@ -37,7 +37,7 @@
     <p role="status"></p>
    </section>
   </div>
-  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+(i+1)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVEN<wbr>TOYOU'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
+  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+(i+1)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
  D.body.append(shell);
  const q=s=>shell.querySelector(s),buttons=[...shell.querySelectorAll('[data-i]')];
  const stamp=q('#strike16'),figure=q('.fire16 img'),note=q('[role=status]');

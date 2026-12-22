@@ -73,7 +73,7 @@ function cell(i){
  return '<div class="cell78 t'+i+(open?'':' shut78')+'" style="--tone:'+c+'"><i class="sign78" aria-hidden="true">'+SIGN[i]+'</i><i class="prop78" aria-hidden="true"></i>'+
   '<button class="mate57 room78'+(open?'':' locked78')+'" id="talk57-'+i+'" type="button" aria-pressed="false" aria-label="'+(open?'Phòng của '+NAMES[i]:'Phòng khóa · '+NAMES[i]+' · '+esc(goal(i)))+'">'+
   (open?'<img alt="" src="'+art(i)+'">':'<span class="door78"><i class="lock78" aria-hidden="true"></i><small>'+esc(G.Q75?.condition?.(i)||'Chưa vào đội')+'</small></span>')+
-  '<b>'+NAMES[i].replace('HEAVENTO','HEAVEN<wbr>TO')+'</b></button></div>';
+  '<b>'+(i===7?'HEAVEN':NAMES[i])+'</b></button></div>';
 }
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+

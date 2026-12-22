@@ -78,7 +78,7 @@
  function build(){
   dlg=D.createElement('dialog');dlg.id='book18';dlg.setAttribute('aria-labelledby','titleBook18');
   dlg.innerHTML='<header><h2 id="titleBook18">Kho chiêu</h2><button data-back>Trở về</button></header>'+
-   '<nav aria-label="Nhà thám hiểm">'+names.map((s,i)=>'<button data-person="'+i+'">'+s+'</button>').join('')+'</nav>'+
+   '<nav aria-label="Nhà thám hiểm">'+names.map((s,i)=>'<button data-person="'+i+'">'+(i===7?'HEAVEN':s)+'</button>').join('')+'</nav>'+
    '<div class="slots18" role="group" aria-label="Đổi chiêu">'+['Trọn bộ','U · Kỹ năng','I · Tuyệt kỹ'].map((s,n)=>'<button data-slot="'+n+'">'+s+'<small></small></button>').join('')+'</div>'+
    '<main><div class="choices18" role="group" aria-label="Nguồn chiêu"></div>'+
    '<section><div class="art18"><canvas width="280" height="268" aria-hidden="true"></canvas></div><div class="facts18"><h3></h3><div></div><p></p></div></section></main>'+

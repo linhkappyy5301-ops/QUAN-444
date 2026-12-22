@@ -1,8 +1,8 @@
-// QUÁI! LÊ DUY · animation on ones, 24 poses per game second.
+// QUÁI! lêDUY · poses follow the display (11.3), 24 before.
 // The world, actor origin, hit detection, and inputs keep the game's own clock.
 (()=>{
  'use strict';
- const G=globalThis, TAU=Math.PI*2, hz=24, frames=new WeakMap();
+ const G=globalThis, TAU=Math.PI*2, hz=120, frames=new WeakMap();
  const cap=n=>Math.max(0,Math.min(1,n)), tick=t=>Math.floor(t*hz+1e-7);
  function smooth(k){k=cap(k);return k*k*(3-2*k)}
  function beat(k,a,b,c){return smooth((k-a)/(b-a))*(1-smooth((k-b)/(c-b)))}
