@@ -238,7 +238,7 @@ function settle(kind,win,trace){
    if(!win)return message('Tái đấu','Mở mắt rồi hãy đánh','Để nó đoán nhầm chỗ đáp. Đổi hướng, gọi Linh và Dũng khi mắt lộ. Vẫn giữ đủ bộ gốc.','Thử lại',()=>fight('return'))
    if(!first()||!award.collection().full)return
    // Ownership is committed before the film. Replay never grants anything.
-   s.won=true;s.final=1;save()
+   s.won=true;s.final=1;save();G.Q11Gifts?.check()
    try{if(trace?.version===1)LS.setItem(T,JSON.stringify(trace))}catch{notice='Bộ nhớ đầy. Không lưu được bản ghi trận vừa qua.'}
    ending()
  }

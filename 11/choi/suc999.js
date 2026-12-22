@@ -268,7 +268,7 @@ function card(i,j){
 function panel(tree){
  const i=heroNow(tree),L=lvOf(i);
  const duy=i===0?'<p class="k9passive"><b>Nội tại · Máu Sắt</b> Mọi đòn của Duy hút '+pct(STEAL[L])+' sát thương gây ra thành máu (mốc nâng '+L+'/5; mỗi mốc +5%, tối đa 25%).</p>':'';
- return '<div class="k9head"><b>'+esc(NAMES[i])+'</b><span>Chỉ số mốc '+L+'/5 · Máu '+hpAt(i)+' · Công '+atkAt(i)+' · Đang có '+(LD.coins|0)+' xu</span></div>'+duy+
+ return '<div class="k9head"><b>'+esc(NAMES[i])+'</b><span>Chỉ số mốc '+L+'/5 · Máu '+hpAt(i)+' · Công '+atkAt(i)+' · Còn '+G.QTien999.balance(LD.coins)+' · '+LD.crystals+' tiêu bản</span></div>'+duy+
   '<div class="k9grid">'+card(i,0)+card(i,1)+'</div><p class="k9note" role="status"></p>';
 }
 function mount(){
@@ -290,9 +290,16 @@ function mount(){
  box.addEventListener('click',e=>{
   const b=e.target.closest('button[data-k9]');if(!b||b.disabled)return;
   const i=heroNow(tree),note=()=>box.querySelector('.k9note');
+  const coins=LD.coins,gems=LD.crystals;
   let ok=false,msg='';
-  if(b.dataset.k9==='unlock'){ok=!!G.Q82?.unlock?.(i);msg=ok?'Đã mở ô chiêu 2.':'Chưa mở được ô chiêu 2.'}
-  else{const j=+b.dataset.k9.slice(2);ok=upgrade(i,j);msg=ok?'Đã nâng '+DESC[i][j].name+' lên cấp '+level(i,j)+'.':'Chưa đủ xu hoặc tiêu bản.'}
+  if(b.dataset.k9==='unlock'){ok=!!G.Q82?.unlock?.(i);msg=ok?'Đã mở ô chiêu 2':'Chưa mở được ô chiêu 2.'}
+  else{
+   const j=+b.dataset.k9.slice(2),cost=COST[level(i,j)];
+   ok=upgrade(i,j);
+   msg=ok?DESC[i][j].name+' lên cấp '+level(i,j):cost&&!canSpend(cost)?'Chưa đủ tiền hoặc tiêu bản.':'Chưa lưu được. Số dư vẫn giữ nguyên.';
+  }
+  if(ok)msg+=' · −'+G.QTien999.balance(coins-LD.coins)+(gems>LD.crystals?' · −'+(gems-LD.crystals)+' tiêu bản':'');
+  G.QTree992.refresh();
   paint();const n=note();if(n)n.textContent=msg;
  });
  new MutationObserver(()=>{if(tree.open){if(!tree.dataset.k9open){tree.dataset.k9open='1';tab='skills'}paint()}else delete tree.dataset.k9open})

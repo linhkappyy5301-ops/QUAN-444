@@ -45,7 +45,7 @@
  }
  function update(){
   const lv=P.level(hero),at=next();
-  q('#fame992 span').textContent=G.QTien999.money(LD.coins);
+  q('#fame992 span').textContent=G.QTien999.balance(LD.coins);
   q('.purse992 span').textContent=LD.crystals+' tiêu bản';
   q('#treeRoot992 small').textContent='Cấp '+lv+'/5  ·  +'+5*lv+'% sát thương';
   for(let k=0;k<5;k++){
@@ -174,5 +174,5 @@
   else if(b.matches('.bud992'))preview(+b.dataset.tier,+b.dataset.side);
  };
  tree.addEventListener('close',()=>{if(mode==='hq'&&!tree.open)focus(by('train78btn'))});
- G.QTree992=Object.freeze({open,key});
+ G.QTree992=Object.freeze({open,key,refresh(){if(tree.open){update();detail()}}});
 })();

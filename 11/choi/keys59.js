@@ -107,7 +107,7 @@
  function mark(){
   job=0;
   const root=current();
-  if(!root||root===help||root.id==='tree992'||root.id==='forge16'||root.id==='show16'||root.id==='zoom16'||lab15.includes(root.id)||!doc.body.classList.contains('keyboard59')){
+  if(!root||root===help||by('gift11')?.open||by('book18')?.open||root.id==='tree992'||root.id==='forge16'||root.id==='show16'||root.id==='zoom16'||lab15.includes(root.id)||!doc.body.classList.contains('keyboard59')){
    clean();last=null;return;
   }
   const {map}=read(root);
@@ -190,6 +190,7 @@
  }
 
  window.addEventListener('keydown',e=>{
+  if(by('gift11')?.open||by('book18')?.open)return;
   if(G.Q15Radar?.active||G.Q15Beasts?.active||G.Q15Radio?.active)return;
   if(by('film15')?.open)return
   if(lab15.some(id=>by(id)?.open))return;

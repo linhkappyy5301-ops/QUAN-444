@@ -52,7 +52,7 @@ function placeResident(spec){Q.people=Q.people.filter(n=>n.done&&false);if(!ldAc
 if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(spec=>{placeResident(spec);if(boss&&!boss.qKind)boss.qKind='mom'});
 loadLevel=function(i,carry=true){oldLoad(i,carry);decorate()};
 const oldScan=scan;
-scan=function(){const can=mode==='play'&&scanCD<=0;const marked=can?targets(player,160).slice():[];oldScan();if(can&&mode==='play'&&scanCD>0){if(marked.some(e=>!e.dead&&e.hp>0))globalThis.Q75?.scanned();const fresh=marked.map(e=>e.qKind||(e===boss?'mom':null)).filter(Boolean).filter(record);if(fresh.length){toast('HỒ SƠ MỚI · '+[...new Set(fresh)].map(id=>R.byId[id].name).join(' / '));q4Sfx('scan')}refreshDock()}};
+scan=function(){const can=mode==='play'&&scanCD<=0;const marked=can?targets(player,160).slice():[];oldScan();if(can&&mode==='play'&&scanCD>0){if(marked.some(e=>!e.dead&&e.hp>0&&e.marked>0&&!e.meteor64))globalThis.Q75?.scanned();const fresh=marked.map(e=>e.qKind||(e===boss?'mom':null)).filter(Boolean).filter(record);if(fresh.length){toast('HỒ SƠ MỚI · '+[...new Set(fresh)].map(id=>R.byId[id].name).join(' / '));q4Sfx('scan')}refreshDock()}};
 const oldNearby=ldNearby;
 function nearPerson(){
  if(!globalThis.Q61?.canTalk())return null;

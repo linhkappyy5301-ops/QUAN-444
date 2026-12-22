@@ -78,7 +78,7 @@
   let link=q('.link23');
   if(!link){link=D.createElement('small');link.className='link23';q('[role=status]').after(link)}
   link.textContent='Cả đội +'+(3*skill.links())+'% máu'+(skill.links()<chars.length?' · Rèn người mới +3%':' · Đủ tám người');
-  q('.cash16 b').textContent=G.QTien999.money(LD.coins);
+  q('.cash16 b').textContent=G.QTien999.balance(LD.coins);
   q('.cash16 span').textContent=LD.crystals+' tiêu bản';
   shell.classList.toggle('locked16',locked);
   q('.tag16 h3').textContent=names[i];
@@ -117,8 +117,9 @@
   if(confirmLevel!==lv){confirmLevel=lv;display();focus(stamp);return}
   confirmLevel=null;
   // The HQ button behind showModal() is inert. Commit the quoted level directly.
+  const coins=LD.coins,gems=LD.crystals;
   if(!room.upgrade(who,lv)){display('Chưa rèn được. Xu và tiêu bản vẫn được giữ.');return}
-  display(lv===0?'Cả đội vừa được thêm 3% máu.':names[who]+' đã lên cấp '+(lv+1)+'.');
+  display('Cấp '+(lv+1)+(lv===0?' · Cả đội +3% máu':'')+' · −'+G.QTien999.balance(coins-LD.coins)+(gems>LD.crystals?' · −'+(gems-LD.crystals)+' tiêu bản':''));
   shell.classList.remove('hit16');void shell.offsetWidth;shell.classList.add('hit16');
   if(stamp.disabled)focus(q('[data-path=skills]'));
  }

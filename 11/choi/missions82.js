@@ -35,7 +35,7 @@
  const label=(a,b)=>'<div class="label82"><b>'+a+'</b><span>'+b+'</span></div>';
  const action=(id,title,disabled=false)=>btn(id,title+(disabled?'':icon('next')),'go82',disabled);
  const hint={win:'Ra cổng cuối để nhận thưởng.',gem:'Nhặt tiêu bản sáng dọc đường.',kill:'Tính quái hạ được trong hợp đồng.',scan:'Quét vật chứng hoặc lọ xanh.'};
- const next=()=>[7,2,1,3,6,4,5].find(i=>!hero(i));
+ const next=()=>G.Q75.order.find(i=>!hero(i));
  let pane='day',lead=0,specimen='hoa',prize='',owner=0,returnTo=null;
  book.id='missions82';book.setAttribute('aria-labelledby','title82');
  book.innerHTML='<header><h2 id="title82">Nhiệm vụ</h2><span id="purse82"></span>'+btn('close',icon('close'),'close82',false,'aria-label="Đóng"')+'</header>'+

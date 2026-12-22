@@ -38,7 +38,12 @@
  }
  const joined27=state.joined.length;
  // 11.0: preserve already recruited characters; fresh Khôi requires five A/S hunts.
- if(recruitLinh()||joined27!==state.joined.length)ldSave();
+ recruitLinh();
+ // scans counts won contracts. Repair a missing roster entry without replaying rewards.
+ const restoredDung=unlocked(2)&&!unlocked(1)&&state.scans>=NEED.scans;
+ if(restoredDung)join(1);
+ const order=Object.freeze([2,1,7,3,6,4,5]);
+ if(joined27!==state.joined.length)ldSave();
  state.voices=state.voices.filter(unlocked);
  state.main=unlocked(state.main)?state.main:0;
  chosen=state.main;
@@ -55,7 +60,7 @@
  const trio=()=>unlocked(1)&&unlocked(2);
  const conditions=[
   'Người đầu tiên của Xuân Về.',
-  'Sau khi có Linh, thắng 2 kèo mà trong kèo có quét một dị thể sống.',
+  'Sau khi có Linh, thắng 2 kèo săn. Mỗi kèo quét ít nhất một quái còn sống.',
   'Thắng 2 kèo săn để Linh gia nhập đội.',
   'Đủ Xuân Về, thắng 3 kèo liền không trúng đòn.',
   'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
@@ -86,7 +91,17 @@
  Q4.onEnter.push(begin);
  const playing=()=>run&&run.contract===ldContract&&ldAccepted&&!ldRewarded&&!G.Q59Tap?.active;
  function enemyDamage(n){if(playing()&&n>0)run.hit=true}
- function scanned(){if(playing())run.scan=true}
+ function scanned(){
+  if(!playing()||mode!=='play'||run.scan||!unlocked(2)||unlocked(1))return;
+  if(ldContract.arena999||ldContract.gate22||ldContract.practice||Q4.spec?.practice||
+     G.Q80Training?.active||G.Q76Beat?.training||G.Q444StreetHub?.active)return;
+  const hunt=run;
+  hunt.scan=true;
+  // The album and the scan both post feedback. Wait until both have finished.
+  queueMicrotask(()=>{
+   if(run===hunt&&playing()&&mode==='play')toast('Dũng · Đã quét quái sống. Thắng kèo này để tính '+(state.scans+1)+'/'+NEED.scans+'.');
+  });
+ }
  function action(kind,i){
   if(!playing()||i!==run.lead)return;
   if(kind==='evolve')run.evolved=true;
@@ -124,7 +139,7 @@
   if(recruits.length)return '<div class="join75" role="status"><strong>GIA NHẬP ĐỘI</strong>'+
    recruits.map(i=>'<span><img src="'+portraitURL72(i)+'" alt="">'+chars[i].name+'</span>').join('')+'</div>';
   if(!won)return r.clean&&!unlocked(3)?'<div class="trail75">Thiện Tori · Chuỗi né đòn đã ngắt.</div>':'';
-  const goals=[2,1,3,4,5,6,7].filter(i=>!unlocked(i)&& (i<3||trio()));
+  const goals=order.filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
   const labels=['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'];
   const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét dị thể sống rồi thắng)':
@@ -180,7 +195,7 @@
   }
   if(!openTeam(go,true))return go(chosen);
  };
- G.Q75=Object.freeze({regions,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
+ G.Q75=Object.freeze({regions,order,restoredDung,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
   region:i=>regions.find(a=>a.heroes.includes(i))?.name||'',enemyDamage,scanned,action,settle,
   get trial(){return run&&run.contract===ldContract?{lead:run.lead,hit:run.hit,evolved:run.evolved}:null},
   get main(){return state.main},get count(){return state.joined.length}});

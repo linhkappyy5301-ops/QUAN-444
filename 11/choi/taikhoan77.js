@@ -203,7 +203,7 @@
  function nextRecruit(){
   const Q=G.Q75;if(!Q)return '';
   const names=['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
-  for(const i of [7,2,1,3,6,4,5])if(!Q.unlocked(i))return {name:names[i],how:Q.condition(i),at:Q.progress(i)};
+  for(const i of Q.order)if(!Q.unlocked(i))return {name:names[i],how:Q.condition(i),at:Q.progress(i)};
   return null;
  }
  function chip(){

@@ -86,7 +86,21 @@
  }
  function prepare(r,im){
   if(r.im===im)return r.inked;
-  const p={};for(const k in r.cuts)p[k]=cut(im,r.cuts[k]);
+  const p={};for(const k in r.cuts){
+   if(k==='hat'&&(r===data[4]||r===data[5])){
+    // Both archer forms share the neck pivot with the torso. Read the
+    // face from the source cel, even if temporary limb canvases are lost.
+    const points=r.cuts.hat,mask=p.faceMask=new Path2D();
+    for(let i=0;i<points.length;i+=2)mask.lineTo(points[i],points[i+1]);
+    mask.closePath();
+    // Downsample only the face region during the ink pass. Sending the
+    // entire illustration through it would soften the eyes on phones.
+    const xs=points.filter((_,i)=>!(i&1)),ys=points.filter((_,i)=>i&1);
+    const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+    const scale=im.naturalHeight/400;
+    p.faceRect=[x*scale,y*scale,w*scale,h*scale,x,y,w,h];
+   }else p[k]=cut(im,r.cuts[k]);
+  }
   for(let j=0;j<2;j++){
    const [,,x,y,u,v,l,h]=r.legs[j];
    
@@ -480,8 +494,13 @@
   oval(c,x,y-35,52,49,r.fabric);
   paint(c,p.body);
   c.save();c.translate(a,b);c.rotate(-.6*tilt+.023*Math.sin(t*2.8-.56)+.08*hit-.07*charge);
-  c.translate(-a,-b-2*Math.sin(t*3)+4*land);
-  paint(c,p.hat);
+  if(p.faceMask){
+   c.translate(-a,-b);c.clip(p.faceMask);
+   c.drawImage(r.im,...p.faceRect);
+  }else{
+   c.translate(-a,-b-2*Math.sin(t*3)+4*land);
+   paint(c,p.hat);
+  }
   if(p.knee){
    const cx=236,pulse=Math.max(snap,charge);
    opticGlow74(c,cx,99,28+9*pulse,.32+.36*pulse);

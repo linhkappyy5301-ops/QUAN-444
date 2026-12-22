@@ -1,0 +1,76 @@
+/* The same ink, paper grain and display faces as the island and the forge. */
+#gift11{position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,850px);max-width:none;max-height:94vh;max-height:94dvh;
+ box-sizing:border-box;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;color:#ffe7b7;background:var(--q12-iron);
+ border:1px solid var(--q12-seam);box-shadow:0 18px 70px #000d,inset 0 0 0 4px #0b090680;
+ text-align:left;font:clamp(17px,min(2.25vw,2.9dvh),23px)/1.16 BangDo444,sans-serif}
+#gift11::backdrop{background:rgba(8,6,4,.86)}
+#gift11 *{box-sizing:border-box;min-width:0}
+#gift11 [hidden]{display:none!important}
+#gift11 header,#gift11 footer,#gift11 footer div{display:flex;align-items:center;gap:.62em}
+#gift11 header{border-bottom:1px solid var(--q12-rule);padding:.46em .85em;color:#ffdaa0;background:var(--q12-dark)}
+#gift11 header span,#gift11 h2{font:normal 1.34em/1.16 ButDe444,BangDo444,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+#gift11 header b{padding:.16em .62em;background:var(--tint);clip-path:var(--q12-brush);color:var(--q12-ink);font-weight:400}
+#gift11 header small{margin-left:auto;color:#e7c79c}
+#gift11 .reveal11{display:grid;grid-template-columns:39% 1fr}
+#gift11 figure{margin:0;position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-items:center;
+ background:radial-gradient(ellipse at 48% 45%,#bc75345e,transparent 62%),var(--q12-fibre),#110d09;border-right:1px solid var(--q12-rule)}
+#gift11 .rays11{position:absolute;left:-17%;top:42%;width:134%;aspect-ratio:1;transform:translateY(-50%);opacity:.76;
+ background:repeating-conic-gradient(from -11deg,var(--tint) 0deg 3deg,transparent 4deg 16deg,var(--tint) 17deg 18deg,transparent 19deg 27deg);
+ mask-image:radial-gradient(closest-side,#000 20%,#0004 46%,transparent 100%);z-index:-1}
+#gift11 canvas{position:absolute;top:1%;left:0;width:100%;height:84%;object-fit:contain;filter:drop-shadow(0 5px 4px #0008);pointer-events:none}
+#gift11 button{min-height:43px;cursor:pointer;touch-action:manipulation;border:1px solid var(--q12-seam);padding:.38em .75em;
+ background:var(--q12-dark);color:#ffe8c1;font:1em/1.14 BangDo444,sans-serif}
+#gift11 [data-form]{position:absolute;bottom:.6em;font-size:.85em;min-height:36px}
+#gift11 button:is(:hover,:focus-visible){outline:2px solid #ffcf89;outline-offset:-3px}
+#gift11 [data-book]{background:var(--q12-paint);border-color:#ed8147;color:#fff9e7}
+#gift11 section{padding:.8em 1em .95em}
+#gift11 .wearer11{font-size:.88em;letter-spacing:.08em;color:#ffc67c;text-transform:uppercase}
+#gift11 h2{font-size:1.7em;color:var(--tint);margin:.08em 0 .22em;text-wrap:balance}
+#gift11 p{margin:0;color:#f5e6cf;font:500 clamp(14px,.71em,17px)/1.38 system-ui,sans-serif}
+#gift11 .move11{display:grid;grid-template-columns:1.52em 1fr;align-items:start;gap:.6em;margin-top:.59em;padding-top:.53em;border-top:1px solid var(--q12-rule)}
+#gift11 .move11 b{color:#1d1009;background:var(--q12-card);clip-path:var(--q12-edge);font:normal 1em/1.48 ButDe444,sans-serif;text-align:center}
+#gift11 .move11 strong{font-weight:400;font-size:1.1em;color:var(--tint)}
+#gift11 .move11 p{margin-top:.18em}
+#gift11 footer{border-top:1px solid var(--q12-rule);background:var(--q12-dark);padding:.62em .85em;justify-content:space-between}
+#gift11 footer p{color:#e5cca2}
+#gift11 footer div{flex-shrink:0}
+@media(max-width:630px) and (orientation:portrait){
+ #gift11{font-size:18px}
+ #gift11 header{font-size:.9em;padding:.52em .7em}
+ #gift11 header small{font-size:.84em}
+ #gift11 .reveal11{grid-template-columns:1fr}
+ #gift11 figure{height:clamp(105px,24dvh,210px);border:0;border-bottom:1px solid var(--q12-rule)}
+ #gift11 canvas{width:72%;height:100%;left:14%}
+ #gift11 .rays11{top:50%;left:0;width:100%}
+ #gift11 [data-form]{right:.43em;bottom:.43em;width:24%;padding:.22em}
+ #gift11 section{padding:.65em .85em}
+ #gift11 .wearer11{font-size:.8em}
+ #gift11 h2{font-size:1.48em}
+ #gift11 footer{display:grid;padding:.62em .8em}
+ #gift11 footer div{display:grid;grid-template-columns:1fr 1.2fr}
+ #gift11 footer button{padding:.28em}
+}
+@media(max-height:515px) and (orientation:landscape){
+ #gift11{font-size:17px;width:min(96vw,840px);max-height:96dvh}
+ #gift11 header{padding:.25em .68em}
+ #gift11 header span{font-size:1.09em}
+ #gift11 .reveal11{grid-template-columns:29% 1fr}
+ #gift11 section{padding:.4em .75em .48em}
+ #gift11 .wearer11{display:inline-block;margin-right:.6em}
+ #gift11 h2{display:inline;font-size:1.4em}
+ #gift11 #gift11intro{margin-top:.22em}
+ #gift11 p{font-size:15px;line-height:1.25}
+ #gift11 .move11{padding-top:.3em;margin-top:.3em}
+ #gift11 .move11 p{margin-top:1px}
+ #gift11 canvas{height:79%}
+ #gift11 [data-form]{bottom:.28em}
+ #gift11 footer{padding:.36em .6em}
+ #gift11 footer button{padding:.3em .55em}
+}
+@media(prefers-reduced-motion:no-preference){
+ #gift11[open]:not(.still11) canvas{animation:giftIn11 .47s cubic-bezier(.14,.87,.29,1.21)}
+ #gift11[open]:not(.still11) .rays11{animation:burst11 .76s ease-out}
+ @keyframes giftIn11{from{opacity:0;transform:translateY(9%) scale(.79)}to{opacity:1;transform:none}}
+ @keyframes burst11{from{transform:translateY(-50%) rotate(-30deg) scale(.4);opacity:1}to{transform:translateY(-50%);opacity:.76}}
+}
+#gift11 figure:has(button[hidden]) canvas{width:100%;left:0;height:97%}

@@ -246,8 +246,11 @@ function prepare(q,p) {
  g.translate(-x,-y);
  g.drawImage(q.img,x,y,w,h,x,y,w,h);
  const layers={};
+ // Keep Linh's head, neck and coat on one cel through every stride.
+ // Hair, bow and sleeves still follow their own pivots.
+ const archer=q.idx>=3&&q.idx<=7;
  for(const name in a){
-  if(name==='lining'||name==='fill')continue;
+  if(name==='lining'||name==='fill'||(archer&&name==='head'))continue;
   const row=a[name],mask=poly(row,2);
   const xx=[],yy=[];
   for(let j=2;j<row.length;j+=2){xx.push(row[j]);yy.push(row[j+1])}
@@ -273,9 +276,16 @@ function prepare(q,p) {
  layers.body={im:paper,l:x,t:y,u:x,v:y};
  const fix=margins[+q.e][q.idx];
  if(fix)for(const name in fix){
-  const {im,l,t}=layers[name],ctx=im.getContext('2d'),rect=fix[name];
-  ctx.save();ctx.resetTransform();
-  for(let j=0;j<rect.length;j+=4)ctx.clearRect(rect[j]-l,rect[j+1]-t,rect[j+2],rect[j+3]);
+  const {im,l,t}=layers[archer&&name==='head'?'body':name],ctx=im.getContext('2d'),rect=fix[name];
+  ctx.save();ctx.resetTransform();ctx.translate(-l,-t);
+  if(archer&&(name==='body'||name==='head')){
+   // A clearance beside the bow overlaps the cheek on the sun outfit.
+   // Preserve the original separation for cleanup only.
+   const mask=poly(a.head,2);
+   if(name==='body')mask.rect(x,y,w,h);
+   ctx.clip(mask,'evenodd');
+  }
+  for(let j=0;j<rect.length;j+=4)ctx.clearRect(rect[j],rect[j+1],rect[j+2],rect[j+3]);
   ctx.restore()
  }
  return layers;
@@ -346,7 +356,6 @@ function draw(c,q,p,m) {
   c.lineWidth=9;c.strokeStyle=(q.e?evo:art)[q.idx].lining;c.stroke();c.restore();
   piece(c,z.body);
   piece(c,z.bow,-.084*rate+.043*drive+.017*lag,bowX,bowY);
-  piece(c,z.head,.78*head,1.2*drive,-1.6*brace);
   c.save();mount(c,z.arm,-.35*drive+.065*rate,-1.4*drive,-1.5*brace);
   piece(c,z.arm);
   piece(c,z.fore,-.16*rate-.128*rate*sin(t-.57*PI),rate,-rate);

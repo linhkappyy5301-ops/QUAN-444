@@ -131,7 +131,7 @@
   }
   function inspectSeat(s){
    if(s>=team.length){
-    const next=[7,2,1,3,6,4,5].filter(i=>!api.unlocked(i));
+    const next=api.order.filter(i=>!api.unlocked(i));
     show(next[s-team.length]??next[0]);return;
    }
    seat=s;show(team[s]);

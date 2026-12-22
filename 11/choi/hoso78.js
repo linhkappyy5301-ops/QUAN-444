@@ -121,13 +121,19 @@
   const all=sweep(),take=drops.filter(d=>all||close(d));
   if(!take.length)return;
   const fresh=take.find(d=>!book[d.id]),main=fresh||take[0];
-  scanCD=.65;
+  // A bottle must not consume a scan aimed at a live enemy. Use the real
+  // scan for its mark, cooldown and contract credit, never credit the bottle.
+  const live=targets(player,160).some(e=>!e.dead&&e.hp>0&&!e.meteor64);
+  if(live){
+   normalScan(arguments);
+   if(mode!=='play'||scanCD<=0)return;
+  }else scanCD=.65;
   for(const d of take){
    book[d.id]=Math.min(Number.MAX_SAFE_INTEGER,(book[d.id]||0)+1);
    drops.splice(drops.indexOf(d),1);
    burst(d.x,d.y,'#9bddff',10);
   }
-  ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle');
+  if(!live){ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle')}
   const previous=species,count=species=Object.keys(book).length;
   let foot='Sổ tay · '+count+'/'+types.size+' loài';
   if(previous<wideAt&&count>=wideAt)foot='Mở khóa · Quét lọ xanh xa hơn';

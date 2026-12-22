@@ -49,5 +49,11 @@ const obs=new MutationObserver(list=>{
 });
 function start(){walk(document.body);obs.observe(document.body,{subtree:true,childList:true,characterData:true})}
 if(document.body)start();else addEventListener('DOMContentLoaded',start,{once:true});
-G.QTien999=Object.freeze({money,convert,rate:RATE});
+// Preserve every unit of the stored balance in the purchase screens.
+function balance(xu){
+ const n=Math.round(+xu||0);
+ if(Math.abs(n)<100)return money(n);
+ return Math.abs(n)<100000?trim(n/100,2)+'m':trim(n/100000,5)+'b'
+}
+G.QTien999=Object.freeze({money,balance,convert,rate:RATE});
 })();

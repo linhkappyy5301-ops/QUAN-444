@@ -141,7 +141,11 @@
    if(!high||flight(e))interrupt(e,high?1.6:.8);
    e.marked=Math.max(e.marked||0,6);count++;
   }
-  if(count)reward(r,'ĐÁNH DẤU ×'+count,radius);
+  if(count){
+   if(!targets(player,160).length)toast('QUÉT XA · ĐÁNH DẤU ×'+count);
+   G.Q75?.scanned();
+   reward(r,'ĐÁNH DẤU ×'+count,radius);
+  }
   return out;
  };
  // A competing cast always wins. Once a warning is downgraded to a safe

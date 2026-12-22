@@ -43,9 +43,9 @@
   thigh:[[645,325,716,327,709,384,686,442,639,443,629,389],[716,327,787,326,778,402,767,420,741,429,716,422,701,401]],
   shins:[[640,395,700,390,712,407,687,472,644,471,630,425],[715,409,744,392,765,403,774,420,763,470,712,471,707,424]],
   shoe:[[642,443,689,443,695,475,706,490,709,519,622,519,623,478,639,467],[710,444,759,441,767,465,810,485,811,519,707,520]]},
- {name:'linh',x:875,y:26,bx:990,by:323,neck:[999,146],trouser:'#30332c',lining:'#253433',
+ {name:'linh',x:875,y:26,bx:990,by:323,neck:[999,162],trouser:'#30332c',lining:'#253433',
   legs:[[969,336,951,417,947,464,903,985],[1010,335,1016,418,1011,465,985,1078]],
-  head:[877,0,1093,0,1091,156,1079,162,1071,204,1050,204,1048,159,1015,154,982,143,973,151,968,164,940,160,906,119,866,113],
+  head:[877,0,1093,0,1091,156,1079,162,1071,204,1050,204,1048,165,1038,173,1019,173,1015,186,986,176,979,158,968,164,940,160,906,119,866,113],
   collar:[934,152,970,149,995,142,1026,177,1045,198,1060,226,1045,264,1052,329,984,333,938,308,930,239],
   pack:[862,111,897,113,911,132,953,174,955,216,939,273,919,271,868,200],
   bow:[1047,199,1084,152,1139,184,1138,422,1040,422,1049,357,1063,316,1049,308,1048,275,1058,257],
@@ -65,7 +65,13 @@
  }
  function prepare(r){
   const p={};for(const key of ['head','collar','flap','upper','lower','fist','pack','lens','sleeve','bow','forearm']){
-   if(r[key])p[key]=cut(r,r[key]);
+   if(key==='head'&&r.name==='linh'){
+    // Keep the chin and neck on the original image. A discarded cutout
+    // canvas must never leave the archer's collar with an empty head.
+    const mask=p.faceMask=new Path2D();
+    for(let i=0;i<r.head.length;i+=2)mask.lineTo(r.head[i]-r.x,r.head[i+1]-r.y);
+    mask.closePath();
+   }else if(r[key])p[key]=cut(r,r[key]);
   }
   for(const key of ['thigh','shins','shoe'])p[key]=r[key].map(q=>cut(r,q));
   // Under the source hands, draw only the occluded strip of garment. Otherwise
@@ -478,8 +484,11 @@
   }
   part(c,p.collar);
   r.trim?.belt?.(c,m);
-  c.save();c.translate(nx,ny-4*load);c.rotate(-.59*m.tilt+.031*load+.023*m.breath+m.hit*.11+.0018*m.aim);c.translate(-nx,-ny);
-  part(c,p.head);r.trim?.hat(c,m);if(m.evo)shimmer(c,1,m.t,1);c.restore();
+  c.save();c.translate(nx,p.faceMask?ny:ny-4*load);c.rotate(-.59*m.tilt+.031*load+.023*m.breath+m.hit*.11+.0018*m.aim);c.translate(-nx,-ny);
+  if(p.faceMask){
+   c.save();c.translate(r.x,r.y);c.clip(p.faceMask);c.drawImage(r.im,0,0);c.restore();
+  }else part(c,p.head);
+  r.trim?.hat(c,m);if(m.evo)shimmer(c,1,m.t,1);c.restore();
   if(!m.i)arm(c,r,m,0);else ranged(c,r,m);
   c.restore();
  }

@@ -37,7 +37,11 @@ function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;
  d.crystals+=d.research||0;d.research=0;
  return d}
 try{LD=ldRead(JSON.parse(Q98Save.local.getItem('qt444-living-v1')||'null'))}catch{}
-function ldSave(){try{Q98Save.local.setItem('qt444-living-v1',JSON.stringify(LD));return true}catch{return false}}
+function ldSave(){
+ try{Q98Save.local.setItem('qt444-living-v1',JSON.stringify(LD))}catch{return false}
+ globalThis.Q11Gifts?.check();
+ return true
+}
 let ldContract=null,ldOffers=[],ldAccepted=false,ldRewarded=false,ldGear='medkit',ldKitUsed=false,ldLocations=[],ldUsed=new Set(),ldTemp={},ldEvent=null,ldRival=null,ldEventBonus=0,ldResearch=0,ldSecret=0,ldRace=null,ldAIAt=0,ldTalkAt=-99,ldRivalAt=0,ldGearChoice='medkit',ldAudioUnlocked=false,ldDuel=null;
 const LD_GEARS={medkit:{name:'Túi cứu thương',desc:'Tự hồi 35 HP một lần khi HP dưới 40%.'},armor:{name:'Áo giáp phế liệu',desc:'Giảm sát thương 30% trong 70 giây đầu.'},lens:{name:'Ống kính phân tích',desc:'Tăng tầm quét và thu tiêu bản trong nhiệm vụ.'},boots:{name:'Boot cơ động',desc:'Tốc độ +16% và hồi năng lượng nhanh trong 80 giây đầu.'}};
 const LD_EFFECTS={armor:'GIÁP',speed:'CƠ ĐỘNG',haste:'HỒI CHIÊU',photo:'PHÂN TÍCH',energy:'THỂ LỰC',extract:'TIÊU BẢN',summon:'HỖ TRỢ',hazard:'KHÁNG NHIỄU',lens:'ỐNG KÍNH'};

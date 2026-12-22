@@ -90,7 +90,7 @@
    const t=b.dataset;
    if('back'in t)dlg.close();
    else if('person'in t)choose(+t.person,slot);
-   else if('slot'in t)choose(who,[undefined,0,1][+t.slot]);
+   else if('slot'in t)choose(who,[undefined,0,1][+t.slot],pick);
    else if('look'in t){pick=t.look;detail()}
    else if('apply'in t){
     if(!set(who,pick,slot)){q('[role=status]').textContent='Chưa lưu được. Kiểm tra lại điều kiện.';return}
@@ -180,11 +180,11 @@
   if(!room&&/^[1-8]$/.test(e.key)){choose(+e.key-1,slot);focus(q('[data-person="'+who+'"]'));return}
   if(/^[uij]$/i.test(e.key)){
    const n='jui'.indexOf(e.key.toLowerCase());
-   choose(who,[undefined,0,1][n]);focus(q('[data-slot="'+n+'"]'));return
+   choose(who,[undefined,0,1][n],pick);focus(q('[data-slot="'+n+'"]'));return
   }
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
    const n=(field(slot)+(e.key==='ArrowLeft'?2:1))%3;
-   choose(who,[undefined,0,1][n]);focus(q('[data-slot="'+n+'"]'));return
+   choose(who,[undefined,0,1][n],pick);focus(q('[data-slot="'+n+'"]'));return
   }
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){
    const list=[...dlg.querySelectorAll('[data-look]')];

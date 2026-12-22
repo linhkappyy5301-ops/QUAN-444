@@ -106,6 +106,7 @@
    }catch{offline=true}
   }
   post();
+  G.Q11Gifts?.check();
   return true;
  }
  function reconcile(){
@@ -386,7 +387,7 @@
  }
  // Read progress directly from the systems that grant each unlock. Following
  // a card never completes a task or reserves a turn.
- const nextRecruit=()=>[7,2,1,3,6,4,5].find(i=>!G.Q75?.unlocked(i));
+ const nextRecruit=()=>G.Q75?.order.find(i=>!G.Q75.unlocked(i));
  function milestones(){
   const n=Math.min(4,s.clues);
   const lead=G.Q75?.main??s.hero,{level:v,crystals:gem,coins:price}=ldForgePrice(lead);
@@ -409,7 +410,7 @@
    goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Nâng cấp',v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='viec-1'?'Đào B3 · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
    goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'][role],team||'8/8',
-    role==null?'Chọn kèo đi săn':['','Quét quái sống rồi thắng','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Có Thiện rồi thắng một kèo sạch','Thắng kèo săn đầu tiên'][role],nums[0]||0,nums[1]||1),
+    role==null?'Chọn kèo đi săn':['','Thắng 2 kèo, mỗi kèo quét 1 quái sống','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S'][role],nums[0]||0,nums[1]||1),
    goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
     book.count<3?'Quét lọ xanh · Đủ 3 loài quét xa hơn':book.count<6?'Đủ 6 loài · Đánh dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Săn loài còn thiếu · Quét lọ xanh'),
    goal('rank','hunt',need?'Lên hạng '+LD_RANKS[r+1]:'Hạng S',LD_RANKS[r],need?'Thắng kèo · Còn '+(need-LD.xp)+' XP':'Đã đạt hạng cao nhất',need?LD.xp-LD_THRESH[r]:1,need?need-LD_THRESH[r]:1)
