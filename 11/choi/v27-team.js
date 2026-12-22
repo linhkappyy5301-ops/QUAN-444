@@ -1,4 +1,4 @@
-// 10.27 · Bé Hồng & Khôi • actual party slots, drawing, training and branch effects.
+// 10.27 · Bé Hồng & BRINGHEAVENTOYOU • actual party slots, drawing, training and branch effects.
 // Team choices, discoveries, levels & Q82 receipts are still owned by the native save.
 (()=>{
  'use strict';
@@ -61,10 +61,10 @@
  ];
  tree[7]=[
   pair('Loa trầm','Mục tiêu gần hơn 130 nhận thêm 25% sát thương.','Lấy hơi','Mỗi lần đánh trúng trả 2 EN.'),
-  pair('Nhịp lơi','Dùng một trong hai chiêu U hoặc I trả 8 EN.','Lọc tiếng','Khôi nhận ít hơn 17% sát thương.'),
+  pair('Nhịp lơi','Dùng một trong hai chiêu U hoặc I trả 8 EN.','Lọc tiếng','BRINGHEAVENTOYOU nhận ít hơn 17% sát thương.'),
   pair('Hợp âm','Đặt bè hồi ngay 7% máu.','Chân đế','Gọi đàn tạo khiên đỡ một đòn trong 3 giây.'),
   pair('Qua cầu','Trong lúc bay, gây thêm 32% sát thương.','Điệp khúc','Tự hạ một dị thể giúp rút 1,2 giây chờ U và I.'),
-  pair('Hòa giọng','Trong lúc đeo mặt nạ, mỗi đòn trúng hồi 2% máu.','Hạ màn','Trong lúc đeo mặt nạ, Khôi gây thêm 35% sát thương.')
+  pair('Hòa giọng','Trong lúc đeo mặt nạ, mỗi đòn trúng hồi 2% máu.','Hạ màn','Trong lúc đeo mặt nạ, BRINGHEAVENTOYOU gây thêm 35% sát thương.')
  ];
  const live=()=>id(active)&&mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&player&&party[active]?.hp>0&&
    !Q4.spec?.practice&&!G.Q59Tap?.active&&!G.Q76Beat?.training&&!G.Q80Training?.active&&!G.Q444StreetHub?.active;

@@ -1,7 +1,7 @@
 // The island and the street read the same plan. No rolls, claims or edits to a save.
 (()=>{
  'use strict';
- const G=globalThis,cast=['Duy','Dũng','Linh','Thiện','Khang','Dacol'];
+ const G=globalThis,cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol'];
  const next={2:'Đi tới bến.',3:'Gõ chuông ở miếu ven sông.',4:'Lên đò qua sông.',5:'Nhận kèo xuống cống B3.'};
  const words={win:'kèo thắng',kill:'dị thể',gem:'tiêu bản',scan:'dấu vết',mark:'quái còn dấu',skill:'chiêu tốn EN'};
  const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
@@ -108,7 +108,7 @@
   if(pendingScan){
    const n=2-roster.scans;
    add(104+14*roster.scans,'hero-1','Rủ Khứa Dũng',progress(1),
-    'Còn '+n+' kèo. Mỗi kèo quét trúng một quái hoặc vật chứng rồi thắng.'+(activeSkin?' Cho Duy dẫn để mở luôn Hắc Hóa.':' Chọn kèo dễ để về nhanh.'),
+    'Còn '+n+' kèo. Mỗi kèo quét trúng một quái hoặc vật chứng rồi thắng.'+(activeSkin?' Cho QUÁI! lêDUY dẫn để mở luôn Hắc Hóa.':' Chọn kèo dễ để về nhanh.'),
     'mission','Nhận kèo',activeSkin?0:lead);
   }
   if(trio){
@@ -161,7 +161,7 @@
    let points=score,advice=o.goal,action='mission',cta='Nhận kèo';
    if(id==='hac-hoa'){
     points=have?117:101;
-    advice='Cho Duy dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo quét một quái hoặc vật chứng để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
+    advice='Cho QUÁI! lêDUY dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo quét một quái hoặc vật chứng để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
     const rice=owned(1)&&!P.skin('dung-hao');

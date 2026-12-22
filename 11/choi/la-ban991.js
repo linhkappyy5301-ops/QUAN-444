@@ -9,7 +9,7 @@
  const data=G.Q98Save.local,key='qt444-la-ban991',pinKey='qt444-uu-tien991';
  const get=k=>{try{return data.getItem(k)||''}catch{return ''}};
  const put=(k,v)=>{try{data.setItem(k,v)}catch{}};
- const people=['Duy','Dũng','Linh','Thiện','Khang','Dacol'];
+ const people=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol'];
  const icon='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="12"/><path d="M16 1v5m0 20v5M1 16h5m20 0h5"/><path fill="#ffb072" d="m22 9-4 9-8 5 4-9z"/><circle cx="16" cy="16" r="1.6" fill="#172022"/></svg>';
  const popup=D.createElement('dialog');
  popup.id='mission991';popup.setAttribute('aria-labelledby','missionTitle991');D.body.appendChild(popup);
@@ -96,7 +96,7 @@
  }
  function steps(root){
   const at=selector=>root.querySelector(selector);
-  if(mode991==='intro')return [{target:at('.mission72'),tag:'Bản đồ Đảo 444',title:'Tập một trận với Duy',
+  if(mode991==='intro')return [{target:at('.mission72'),tag:'Bản đồ Đảo 444',title:'Tập một trận với QUÁI! lêDUY',
    body:'Đây là nơi nhận kèo. Thử <b>di chuyển, đánh và tung chiêu</b> ngay trong sân tập. Không tốn lượt.'+(LD.training80==='done'?'':' Lần đầu tập xong được <b>2 tiêu bản</b>.'),
    action:'Vào sân tập',run:()=>startPractice(root)}];
   const state=life.read(),night=state.slot%2,task=chosenTask(),cl=Math.min(4,state.clues);

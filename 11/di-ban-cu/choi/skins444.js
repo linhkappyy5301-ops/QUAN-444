@@ -277,9 +277,9 @@ const keys=['duy','dung','linh','thien','khang','dacol'];
 const areas=['ban71/z0a.webp','ban71/z2a.webp','film69/b3.webp','ghost/thuthiem.webp'];
 const fallback=[
  {name:'Xuân Về · Quận 444',heroes:[0,1,2]},
- {name:'Chợ Mới',heroes:[3]},
- {name:'Ngoài Quận 444',heroes:[4]},
- {name:'Quận 2',heroes:[5]}
+ {name:'Chợ Mù',heroes:[3]},
+ {name:'Cống Ngầm',heroes:[4]},
+ {name:'Quận 222',heroes:[5]}
 ];
 const locations=()=>globalThis.Q75?.regions||fallback;
 const unlocked=i=>globalThis.Q75?.unlocked?.(i)??true;
@@ -319,12 +319,12 @@ function show(i){
    nav.innerHTML='<div class="role75" data-who="'+keys[i]+'"><img src="'+portraitURL72(i)+'" alt="">'+
     '<span>'+chars[i].role+'</span><strong>Hỗ trợ · '+chars[i].support+'</strong></div>';
   }else nav.innerHTML=zone.heroes.map(h=>'<button type="button" data-who="'+keys[h]+'" aria-label="'+chars[h].name+(unlocked(h)?'':', chưa mở')+'">'+
-   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'][h]+'</span>'+
+   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'][h]+'</span>'+
    (unlocked(h)?'':padlock)+'</button>').join('');
   nav.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>show(zone.heroes[k]));
  }
  sheet.classList.toggle('solo75',zone.heroes.length===1);
- $s('skinStation75').textContent='Trụ sở '+zone.name;
+ $s('skinStation75').textContent=zone.name;
  $s('skinHeading444').textContent=chars[i].name;
  $s('skinEvo444').textContent=chars[i].evolution.toUpperCase();
  cvs[1].setAttribute('aria-label','Xem trước '+chars[i].evolution);
@@ -386,7 +386,7 @@ function update(){
  skill.hidden=!prize;
  $s('reel83').hidden=!reel;
  $s('reel83').setAttribute('aria-label','Xem hiệu ứng '+choices()[preview][0]);
- $s('skinStation75').textContent=preview===jet?'Huyền thoại  /  Chợ Mới':special?'S+  /  '+formName:preview===fury?'Huyền thoại  /  Hạng S':prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
+ $s('skinStation75').textContent=preview===jet?'Huyền thoại  /  Chợ Mù':special?'S+  /  '+formName:preview===fury?'Huyền thoại  /  Hạng S':prize?(spring(preview)?'Huyền thoại':'Ultimate')+'  /  '+choices()[preview][0]:'Trụ sở '+locations()[station(i)].name;
  sheet.style.setProperty('--hero',prize?choices()[preview][2]:chars[i].color);
  sheet.classList.toggle('locked75',locked||pending);
  const info=rule(preview),name=$s('skinName444'),detail=$s('skinDetail444'),grade=$s('grade85'),meter=$s('meter85');

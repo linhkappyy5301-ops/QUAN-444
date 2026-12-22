@@ -21,7 +21,7 @@ const PERKS=[
  {id:'denpin',ic:'☼',name:'ĐÈN PIN CÚP ĐIỆN',desc:'Đòn đầu tiên vào mỗi dị thể +50%',tier:'hiem',on:()=>{K.first=true}},
  {id:'kimthu',ic:'✳',name:'KIM MAY CỦA BÀ',desc:'Hạ dị thể làm nổ lan 14 sát thương',tier:'hiem',on:()=>{K.boom+=1}},
  {id:'dacuoi',ic:'◇',name:'VIÊN ĐÁ CUỘI',desc:'Vào mỗi ải có khiên chặn 1 đòn',tier:'hiem',on:()=>{K.shield=true;shield=Math.max(shield,4)}},
- {id:'moisang',ic:'☾',name:'ÁNH ĐÈN CÂU MỰC',desc:'Duy: đòn thứ 3 hút 4 máu mỗi dị thể trúng',tier:'hiem',only:0,on:()=>{K.vamp=true}},
+ {id:'moisang',ic:'☾',name:'ÁNH ĐÈN CÂU MỰC',desc:'QUÁI! lêDUY: đòn thứ 3 hút 4 máu mỗi dị thể trúng',tier:'hiem',only:0,on:()=>{K.vamp=true}},
  {id:'phimam',ic:'▤',name:'PHIM CHƯA RỬA',desc:'Dũng: đạn ảnh nổ lan sang dị thể gần (40%)',tier:'hiem',only:1,on:()=>{K.splash=true}},
  {id:'trangkhuyet',ic:'☽',name:'TRĂNG KHUYẾT',desc:'Linh: tên tinh thể có 22% làm đông cứng',tier:'hiem',only:2,on:()=>{K.frost=true}},
  {id:'tienle',ic:'¤',name:'TIỀN LẺ TRONG ÁO',desc:'+10% xu khi hoàn thành hợp đồng',tier:'thuong',on:()=>{K.coinMul+=.1}},

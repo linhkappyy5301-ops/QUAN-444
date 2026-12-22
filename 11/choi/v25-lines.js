@@ -49,7 +49,7 @@ const scenes = {
   'a Rồi. Linh dùng cung với tinh thể giữ chân quái, Duy áp sát. Để anh quay với quét. Kiếm tiêu bản về nâng sức cho cả đội.'
  ]],
  dance:['Hai ông tướng','market',[
-  '- Duy với anh Dũng đứng giữa chợ, người lắc vai, người lắc đầu gối. Không ai trúng nhịp.',
+  '- QUÁI! lêDUY với anh Dũng đứng giữa chợ, người lắc vai, người lắc đầu gối. Không ai trúng nhịp.',
   'd Ê Linh!',
   'l Gì nữa đây ông tướng?',
   'd Quay giùm anh clip này coi.',
@@ -63,7 +63,7 @@ const scenes = {
  ]],
  fearLinh:['Một chỗ để dựa','market',[
   'l Em ổn mà. Đi lẹ đi.',
-  '- Linh chờ Duy đi khuất mới ngồi xuống.',
+  '- Linh chờ QUÁI! lêDUY đi khuất mới ngồi xuống.',
   'l! Cứ vừa xoay xở cho yên được chút là lại có chuyện. Tới lúc em cũng hoảng, em dựa vô ai?',
   'x Người ngươi muốn dựa vào nhất đang đứng ngay giữa chỗ nguy hiểm.'
  ]],
@@ -87,19 +87,19 @@ const scenes = {
   '- Máy quay báo có kèo truy nã Bảy Móc. Chuyện của ba đứa vẫn còn dang dở.'
  ]],
  regret:['Chưa kịp chạm đất','bridge',[
-  '- Duy lấy đà, vật Bảy Móc qua lan can rồi lao xuống cùng hắn.',
-  '- Vừa hụt chân khỏi mép sàn, Duy đã hối hận.',
+  '- QUÁI! lêDUY lấy đà, vật Bảy Móc qua lan can rồi lao xuống cùng hắn.',
+  '- Vừa hụt chân khỏi mép sàn, QUÁI! lêDUY đã hối hận.',
   'd! Chết rồi… còn cả đống chuyện ba đứa tính làm chung.',
   'd! Giá mà chân mình còn chạm đất.',
-  '- Giữa màn sương xanh, Mắt Xanh giữ Duy lại. Nó để Bảy Móc rơi tiếp.',
+  '- Giữa màn sương xanh, Mắt Xanh giữ QUÁI! lêDUY lại. Nó để Bảy Móc rơi tiếp.',
   '- Bảy Móc chết. Mắt Xanh hấp thụ hắn ngay lập tức.',
   'a! Linh, giữ giùm tao cái hộp. Duy rửa sạch rồi nè… Nó còn quấn lại cọng thun hai vòng, y như bà Tư.'
  ]],
  chosen:['Người được chọn','bridge',[
   'd Hai đứa cùng rớt. Sao nó chỉ cứu mình?',
-  '- Duy thích một câu trả lời. Biết đâu từ đầu người được chọn đã là anh.',
+  '- QUÁI! lêDUY thích một câu trả lời. Biết đâu từ đầu người được chọn đã là anh.',
   'd Anh tính hết rồi.',
-  '- Linh quay lưng bỏ đi. Duy chạy theo.',
+  '- Linh quay lưng bỏ đi. QUÁI! lêDUY chạy theo.',
   'l Lần nào anh cũng lao vô trước rồi mới nói. Em mệt cái cảnh đứng ngoài chờ coi anh còn sống không lắm rồi.',
   'l Lần sau tính gì thì nói cả đội một tiếng. Em không chạy theo dọn hoài đâu.',
   'a Anh cứ tưởng đi đâu cũng vui, miễn mấy đứa đi với nhau. Nãy nhìn xuống mới biết có chuyến về sẽ thiếu người.',
@@ -111,36 +111,36 @@ const scenes = {
   'x Ngươi còn có thể mạnh hơn.',
   'd Rồi mắc gì mày phải cứu tao?',
   'x Mỗi lần ngươi mạnh lên, ta cũng mạnh lên.',
-  '- Từng trận Duy tập để thắng Mắt Xanh cũng là từng trận anh dạy nó cách đánh mình.',
-  '- Duy cười trừ, liếc sang Linh rồi anh Dũng. Cả hai vừa nghe anh khoe đã tính hết.',
-  '- Máu nóng dồn lên. Duy hạ vai, lấy đúng cái đà đã đẩy Bảy Móc qua lan can. Chân anh vẫn còn chạm đất.'
+  '- Từng trận QUÁI! lêDUY tập để thắng Mắt Xanh cũng là từng trận anh dạy nó cách đánh mình.',
+  '- QUÁI! lêDUY cười trừ, liếc sang Linh rồi anh Dũng. Cả hai vừa nghe anh khoe đã tính hết.',
+  '- Máu nóng dồn lên. QUÁI! lêDUY hạ vai, lấy đúng cái đà đã đẩy Bảy Móc qua lan can. Chân anh vẫn còn chạm đất.'
  ]],
  rush:['Không Ngày Trở Về','bridge',[
   'q Cứu tao là sai lầm lớn nhất của mày.',
-  '- Duy lao thẳng vào Mắt Xanh. Lớp máy vỡ tung. Bàn tay anh chạm tới Trái tim nhỏ.',
-  '- Duy thắng. Rồi một nhịp tim đập sau lồng sườn anh.',
+  '- QUÁI! lêDUY lao thẳng vào Mắt Xanh. Lớp máy vỡ tung. Bàn tay anh chạm tới Trái tim nhỏ.',
+  '- QUÁI! lêDUY thắng. Rồi một nhịp tim đập sau lồng sườn anh.',
   '- Ánh xanh lọt qua khe giáp. Ý thức của Mắt Xanh vẫn hoạt động trong cơ thể nó hiểu rõ nhất.',
-  '- Duy nhìn ai cũng biết ngay chỗ nào làm họ đau nhất. Giờ anh sẵn lòng dùng nó. Ai còn giúp anh mạnh hơn, anh giữ lại.',
-  '- Người trong xóm ùa qua cổng. Đuôi móc của Duy quấn lấy sợi xích.',
+  '- QUÁI! lêDUY nhìn ai cũng biết ngay chỗ nào làm họ đau nhất. Giờ anh sẵn lòng dùng nó. Ai còn giúp anh mạnh hơn, anh giữ lại.',
+  '- Người trong xóm ùa qua cổng. Đuôi móc của QUÁI! lêDUY quấn lấy sợi xích.',
   'a! Duy! Còn người ở dưới kìa!',
-  '- Duy nhìn xuống.',
+  '- QUÁI! lêDUY nhìn xuống.',
   'q Tao thấy.',
   '- Anh kéo xích.'
  ]],
  hold:['Thiên Mệnh Anh Hùng','bridge',[
   'd! Khoan… để tao tính lại.',
   'd! Tao làm một chuyện ngu thiệt. Cứ để mày quyết định lúc nào tao nổi điên, tao đánh ai… tao mạnh cỡ nào cũng chỉ là công cụ của mày.',
-  '- Duy hạ vai. Toàn bộ lớp giáp của Mắt Xanh dồn ra trước đỡ cú lao quen thuộc.',
-  '- Duy ghìm chân.',
+  '- QUÁI! lêDUY hạ vai. Toàn bộ lớp giáp của Mắt Xanh dồn ra trước đỡ cú lao quen thuộc.',
+  '- QUÁI! lêDUY ghìm chân.',
   '- Máu vẫn cuộn trong người anh. Bốn cánh tay bung ra sau vai, đánh vòng vào hai bên sườn vừa hở.',
   '- Mắt Xanh đổ xuống. Cổng sập theo. Bốn cánh tay mới ghì chặt cánh cổng.',
   '- Hai bàn tay cũ buông nắm đấm, chìa xuống kéo từng người qua.',
   '- Đó là chỗ Bà Tư từng đứng.'
  ]],
  return:['Về nhà','island',[
-  '- Ngay trước lúc cả ba bị hấp thụ, máy quay của anh Dũng hiện hai hình Duy. Một người kéo xích. Một người giữ cổng.',
-  '- Cả hai đều tự quyết định số phận những người bên dưới. Anh Dũng nghiêng máy. Duy thật đang quay lại nhìn hai người.',
-  '- Linh nhìn xuống. Tay Duy vẫn còn run.',
+  '- Ngay trước lúc cả ba bị hấp thụ, máy quay của anh Dũng hiện hai hình QUÁI! lêDUY. Một người kéo xích. Một người giữ cổng.',
+  '- Cả hai đều tự quyết định số phận những người bên dưới. Anh Dũng nghiêng máy. QUÁI! lêDUY thật đang quay lại nhìn hai người.',
+  '- Linh nhìn xuống. Tay QUÁI! lêDUY vẫn còn run.',
   'l Lần này anh tính hết rồi hả?',
   'd Đâu. Anh mới tính được khúc đầu à.',
   'd Bữa đó mày cứu tao tại tao còn mạnh lên được, đúng hông? Giờ mày nuốt tao luôn, tao còn mạnh lên kiểu gì?',
@@ -156,10 +156,10 @@ const scenes = {
  ]],
  rescue:['Lần thứ hai ở lan can','bridge',[
   '- Mắt Xanh trượt khỏi mép sàn. Lại tiếng đế giày rít lên. Lại màn sương xanh dưới vực.',
-  '- Lần này chân Duy dừng bên trong lan can.',
+  '- Lần này chân QUÁI! lêDUY dừng bên trong lan can.',
   'd! Linh, giữ chân anh! Anh Dũng, phụ em một tay!',
-  '- Linh dùng tinh thể giữ chân Duy. Anh Dũng buông máy quay, chụp lấy đai lưng anh.',
-  '- Duy chồm ra nắm lấy cánh tay bằng Sắt. Cả ba kéo Mắt Xanh lên.',
+  '- Linh dùng tinh thể giữ chân QUÁI! lêDUY. Anh Dũng buông máy quay, chụp lấy đai lưng anh.',
+  '- QUÁI! lêDUY chồm ra nắm lấy cánh tay bằng Sắt. Cả ba kéo Mắt Xanh lên.',
   'm Ta cứu ngươi vì ngươi còn có ích cho ta. Ngươi biết rồi mà.',
   'd Biết.',
   'm Vậy sao ngươi còn cứu ta?',
@@ -168,7 +168,7 @@ const scenes = {
   'd Ừ. Vì đó là cách sống ở Quận 444 mà.'
  ]],
  baTu:['Chuyện của Bà Tư','bridge',[
-  '- Mắt Xanh ngồi dậy. Duy ngồi bệt bên mép vực, nhìn Linh gỡ từng mảnh tinh thể còn bám trên giày anh.',
+  '- Mắt Xanh ngồi dậy. QUÁI! lêDUY ngồi bệt bên mép vực, nhìn Linh gỡ từng mảnh tinh thể còn bám trên giày anh.',
   'd Ê, tao nói thiệt. Tao không có hận mày đâu, ba.',
   'd Nghĩ cũng mắc cười. Con mèo nó vồ con chuột, nó có thù gì con chuột đâu. Mày cũng vậy. Mày cứ phải giỏi hơn.',
   'd Mày đâu có khoái chí gì lúc thấy tụi tao khổ. Tao biết.',
@@ -183,28 +183,28 @@ const scenes = {
   'd Bả cũng cứu tao một mạng đó.',
   '- Anh Dũng cúi xuống nhặt máy quay. Mặt kính bám đầy bụi.',
   'd! Cái ơn mày cứu tao, tao trả được. Còn chuyện của bả… tao lấy quyền gì bỏ qua giùm bả?',
-  '- Linh đi về phía những người còn kẹt. Anh Dũng và Duy đi theo. Cả ba quay lưng với Mắt Xanh khi cổng vẫn đóng.'
+  '- Linh đi về phía những người còn kẹt. Anh Dũng và QUÁI! lêDUY đi theo. Cả ba quay lưng với Mắt Xanh khi cổng vẫn đóng.'
  ]],
  home:['Về nhà','bridge',[
   '- Mắt Xanh vừa dùng tất cả những gì học được. Nó vẫn thua.',
   '- Hấp thụ họ, nó sẽ biết cách họ vừa thắng. Rồi hết. Sau này nó chỉ còn những đối thủ do chính nó dựng lại.',
   '- Để họ về, nó giữ được những gì đã học. Biết đâu còn học được những điều ngay lúc này cả ba cũng chưa biết làm.',
   '- Họ có thể chẳng bao giờ trở lại. Lần này Mắt Xanh chấp nhận rủi ro đó.',
-  '- Sợi xích căng lên. Duy nhìn hai bàn tay đang buông thõng của mình.',
+  '- Sợi xích căng lên. QUÁI! lêDUY nhìn hai bàn tay đang buông thõng của mình.',
   '- Chính Mắt Xanh kéo cổng lên.',
   '- Chú Sáu đi qua trước. Người trong xóm theo sau. Ai còn giữ được ý thức riêng đều có thể trở về nhà.',
-  '- Anh Dũng, Linh rồi Duy lần lượt bước qua. Họ đã giữ lời hứa hồi mới tới bến. Cả bốn người.',
+  '- Anh Dũng, Linh rồi QUÁI! lêDUY lần lượt bước qua. Họ đã giữ lời hứa hồi mới tới bến. Cả bốn người.',
   '- Bảy Móc không có trong dòng người ấy. Bà Tư cũng vậy.',
   'm Duy. Về nhà rồi, ngươi còn muốn chơi với ta nữa không?',
-  '- Duy ngoái đầu lại.'
+  '- QUÁI! lêDUY ngoái đầu lại.'
  ]],
  morning:['Sáng hôm sau','market',[
-  '- Quận 444 ngoài đời. Ba đứa ngồi ăn sáng. Bữa nay Duy gói xôi.',
+  '- Quận 444 ngoài đời. Ba đứa ngồi ăn sáng. Bữa nay QUÁI! lêDUY gói xôi.',
   '- Anh Dũng tháo cọng thun trên hộp. Một vòng. Hai vòng.',
   'a Ủa, đậu đâu Duy?',
   'd Ăn xuống dưới đi anh.',
   '- Anh Dũng xúc sâu một muỗng. Lớp đậu nằm dưới đáy.',
-  '- Anh lấy chân kéo cái ghế trống sát lại cho Duy ngồi.'
+  '- Anh lấy chân kéo cái ghế trống sát lại cho QUÁI! lêDUY ngồi.'
  ]],
  credits:['Quận 444','bridge',[]],
  ferry:['Bến tàu','island',['u Chú có thấy cái ghe cột dây đỏ hông?','a Chiếc đó neo bên kia kìa.','u Mừng ghê. Nãy giờ tui buông dây mà cái bóng nó cứ neo vô chân tui.']],
@@ -212,7 +212,7 @@ const scenes = {
  lantern:['Hẻm đèn dầu','pho',['k Chị ơi, đi chậm thôi.','l Em sợ tối hả?','k Dạ hông. Cái bóng chị còn mắc ở góc hẻm kìa.']],
  radio:['Máy thu cũ','forge',['n Chú vặn đài giùm tui thử coi.','a Đài này rè dữ vậy bà?','n Ừ. Cái tiếng rè đó là mưa trên mái tôn nhà tui đó. Để vậy nghe vui.']]
 };
-const names = {a:'Anh Dũng',d:'Lê Duy',l:'Phương Linh',q:'Quái Lê Duy',x:'Mắt Xanh',s:'Chú Sáu',m:'Mắt Xanh',b:'Bà Tư',r:'Mắt Xanh · Phát lại',u:'Chú lái ghe',v:'Cô hàng chợ',k:'Đứa nhỏ',n:'Bà cụ'};
+const names = {a:'Anh Dũng',d:'QUÁI! lêDUY',l:'Phương Linh',q:'QUÁI! lêDUY',x:'Mắt Xanh',s:'Chú Sáu',m:'Mắt Xanh',b:'Bà Tư',r:'Mắt Xanh · Phát lại',u:'Chú lái ghe',v:'Cô hàng chợ',k:'Đứa nhỏ',n:'Bà cụ'};
 const resident = {v:27,k:28,u:20,n:5};
 let active=null;
 let port=null;
@@ -255,7 +255,7 @@ function play(id,done){
  if(window.Q4J?.state?.reduce || document.body.classList.contains("ui57-still"))box.dataset.still="";
  box.setAttribute('aria-label',title);
  box.innerHTML=`<div class="q25view"><div class="q25land"><button type="button" data-q25="eye"><span>Chạm vào Mắt Xanh</span></button></div>
- <div class="q25credit"><strong>QUẬN 444</strong><b>MÁU VÀ SẮT</b><p>Thái Lê Duy　·　Phương Linh　·　Khứa Dũng</p><p>Chú Sáu　·　Bà Tư　·　Bảy Móc　·　Mắt Xanh</p></div>
+ <div class="q25credit"><strong>QUẬN 444</strong><b>MÁU VÀ SẮT</b><p>QUÁI! lêDUY　·　Phương Linh　·　Khứa Dũng</p><p>Chú Sáu　·　Bà Tư　·　Bảy Móc　·　Mắt Xanh</p></div>
  <section class="q25strip">
  <div class="q25head"></div>
  <div class="q25dialog" aria-live="polite" aria-atomic="true">

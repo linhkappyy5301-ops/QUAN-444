@@ -6,7 +6,7 @@
  const G=globalThis,D=G.document;
  if(!G.V10Private||!D?.body||G.V10Loadout)return;
  const by=id=>D.getElementById(id);
- const cast=['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'];
+ const cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
  const equippedGear=()=>LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit';
  const routes={team:'doi75',gear:'gear104',skills:'missions82',skins:'skin444'};
  let visiting=false;
@@ -39,7 +39,7 @@
  function items(){
   const i=G.Q75.main,team=[i,...G.Q75.supports(i)];
   return [
-   {key:'team',label:'Đội hình',detail:team.length===1?'Lê Duy · 1/3':team.map(h=>cast[h]).join(' · ')},
+   {key:'team',label:'Đội hình',detail:team.length===1?'QUÁI! lêDUY · 1/3':team.map(h=>cast[h]).join(' · ')},
    {key:'gear',label:'Trang bị',detail:LD_GEARS[equippedGear()].name},
    {key:'skills',label:'Bộ chiêu',detail:moves(i)},
    {key:'skins',label:'Trang phục',detail:look(i)}

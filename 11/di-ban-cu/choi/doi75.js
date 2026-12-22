@@ -5,7 +5,7 @@
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
  const art=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp',
   'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
- const names=['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+ const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
  const lock=svg('M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3');

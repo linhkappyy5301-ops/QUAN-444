@@ -3,7 +3,7 @@
 'use strict';
 const C=(id,name,elements,origin,kind,atk,def,cost,rarity,art,effect,desc,code)=>({id,name,elements,origin,kind,atk,def,cost,rarity,art,effect,desc,code:code||'Q444-'+id.toUpperCase(),power:Math.round(atk/500)});
 const cards=[
- C('duy','Quái! Lê Duy',['Máu','Sắt'],'Đội 444','Thám hiểm',2350,1450,4,'A','duy-face','duy','Đột kích: +350 ATK nếu lá trước cùng đội.'),
+ C('duy','QUÁI! lêDUY',['Máu','Sắt'],'Đội 444','Thám hiểm',2350,1450,4,'A','duy-face','duy','Đột kích: +350 ATK nếu lá trước cùng đội.'),
  C('dung','Khứa Dũng',['Điện','Ảnh'],'Đội 444','Thám hiểm',1350,1750,2,'B','dung-face','dung','Ghi hình: +300 sức nếu đối thủ có hệ Bóng.'),
  C('linh','Phương Linh',['Tinh thể'],'Đội 444','Thám hiểm',1700,2150,3,'B','linh-face','linh','Thạch Anh: khi phòng thủ, +350 DEF.'),
  C('gac','Kẻ Gác Cầu',['Sắt','Bóng'],'Cầu Cong Xương','Quái thể',2550,1250,5,'A','m037','gac','Vật chứng: có thẻ Máu hoặc Sắt trong 2 lượt trước, +500 ATK; giảm 300 phạt Dấu Máu.','Q444-M037'),

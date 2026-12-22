@@ -34,7 +34,7 @@ html body #app #overlay #dialog #room57 .t4 .prop78{left:66%;top:0;width:3px;hei
  box-shadow:-14px 34px 0 -1px #f4bf6a99,10px 52px 0 -1px #f4bf6a77,-22px 60px 0 -1px #f4bf6a66}
 html body #app #overlay #dialog #room57 .t4 .prop78::after{content:"";position:absolute;left:-11px;bottom:-14px;width:25px;height:18px;border-radius:40% 40% 50% 50%;
  background:radial-gradient(circle at 50% 60%,#ffe2a1,#e48a2e 55%,#6b3a13);box-shadow:0 0 22px 8px #f0a64a55,0 0 60px 20px #f0a64a22}
-/* Dacol: cửa sổ nhìn về phía Bờ Lặng, đèn cao ốc xanh lạnh. */
+/* Dacol: cửa sổ nhìn về phía Quận 222, đèn cao ốc xanh lạnh. */
 html body #app #overlay #dialog #room57 .t5 .prop78{right:8%;top:24%;width:40%;height:30%;border:3px solid #4b3a2c;
  background:repeating-linear-gradient(90deg,transparent 0 6px,#9fd2ff40 6px 8px) 0 100%/100% 55% no-repeat,linear-gradient(0deg,#1a2a44,#0b1424 70%)}
 html body #app #overlay #dialog #room57 .t5 .prop78::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#4b3a2c 48% 52%,transparent 52%)}

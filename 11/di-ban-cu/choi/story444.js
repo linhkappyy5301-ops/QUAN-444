@@ -38,7 +38,7 @@ const isGood=()=>S.path==='nho'&&(!!S.flags.finalgood||S.endings.includes('den')
 
 // ---------- Người nói ----------
 const WHO={
- duy:{n:'LÊ DUY',c:'#b7f764',img:'assets/human-face.png',alt:'assets/duy-face.png'},
+ duy:{n:'QUÁI! lêDUY',c:'#b7f764',img:'assets/human-face.png',alt:'assets/duy-face.png'},
  dung:{n:'KHỨA DŨNG',c:'#66dfd0',img:'assets/dung-face.png',alt:portraitURL72(1,true)},
  linh:{n:'PHƯƠNG LINH',c:'#a7d8ff',img:'assets/linh-face.png',alt:'assets/linh-evo-face.png'},
  tin:{n:'TÍN RADIO',c:'#f2c14e',img:'assets/npc-tin.webp'},
@@ -204,7 +204,7 @@ const TAPES=[
 ];
 
 // ---------- Chữ: biến số + nhiễu ----------
-function vars(s){return s.replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='pop'?fmt(pop()):k==='lost'?fmt(S.lost):k==='returned'?fmt(S.returned):k==='good'?String(goodNeed()):k==='night'?pad(nights()+1):k==='main'?((typeof chars!=='undefined'&&chars[chosen]?.name)||'LÊ DUY').toUpperCase():'')}
+function vars(s){return s.replace(/\{\{(\w+)\}\}/g,(_,k)=>k==='pop'?fmt(pop()):k==='lost'?fmt(S.lost):k==='returned'?fmt(S.returned):k==='good'?String(goodNeed()):k==='night'?pad(nights()+1):k==='main'?((typeof chars!=='undefined'&&chars[chosen]?.name)||'QUÁI! lêDUY'):'')}
 function parse(src){const str=vars(src);const re=/\{([^{}|]*)\|([^{}]*)\}|\[\[([^\]]+)\]\]|\*([^*]+)\*/g;let plain='',html='',last=0,m;
  while((m=re.exec(str))){const pre=str.slice(last,m.index);plain+=pre;html+=ESC(pre);
   if(m[1]!=null){plain+=m[1];html+='<span class="a5g" data-b="'+ESC(m[2])+'"><span>'+ESC(m[1])+'</span></span>'}
@@ -258,7 +258,7 @@ const FX={
  wave:{make(el){el.innerHTML='<canvas class="a5wave" width="640" height="150"></canvas><div class="a5waveTag">▶ ×0.25 · GHI ÂM CỐNG B3</div>';const cv=el.querySelector('canvas');T.wave={cv,g:cv.getContext('2d'),k:1}},
   set(el,arg){if(T.wave)T.wave.k=arg||1}},
  ledger:{make(el){const rows=[];const n=Math.max(4,Math.min(8,S.lost||6));for(let i=0;i<n;i++)rows.push('<li><span>'+ESC(NAMES[(i*5+3)%NAMES.length])+'</span><small>TINH THỂ #'+String(i*7+11).padStart(4,'0')+' · ĐÊM '+pad(1+Math.floor(i/2))+'</small><b class="st">ĐÃ GIẢI TỎA</b></li>');
-  el.innerHTML='<div class="a5ledger"><h4>SỔ TIẾP NHẬN TINH THỂ · QUẬN 444</h4><ul>'+rows.join('')+'</ul><ul class="last"><li><span>LÊ DUY</span><small>CHƯA ĐÓNG DẤU</small><b class="wait">□</b></li><li><span>LÂM CHÍ DŨNG</span><small>CHƯA ĐÓNG DẤU</small><b class="wait">□</b></li><li><span>PHƯƠNG LINH</span><small>CHƯA ĐÓNG DẤU</small><b class="wait">□</b></li></ul></div>'},
+  el.innerHTML='<div class="a5ledger"><h4>SỔ TIẾP NHẬN TINH THỂ · QUẬN 444</h4><ul>'+rows.join('')+'</ul><ul class="last"><li><span>QUÁI! lêDUY</span><small>CHƯA ĐÓNG DẤU</small><b class="wait">□</b></li><li><span>LÂM CHÍ DŨNG</span><small>CHƯA ĐÓNG DẤU</small><b class="wait">□</b></li><li><span>PHƯƠNG LINH</span><small>CHƯA ĐÓNG DẤU</small><b class="wait">□</b></li></ul></div>'},
   set(el,arg){el.querySelector('.a5ledger')?.classList.toggle('end',arg===2);if(arg===2)blip(140,.25,'square',.03)}},
  photo4:{make(el){el.innerHTML='<div class="a5pol big on"><div class="a5crew"><img src="assets/dung-new.png" alt="" class="m1"><img src="assets/linh-new.png" alt="" class="m2"><img src="assets/human-run.png" alt="" class="m3"><i class="a5ghost"></i></div><i>QUẬN 444 · 04:44 · ĐỦ MẶT</i></div>'},
   set(el,arg){el.classList.toggle('reveal',arg===2);if(arg===2)blip(70,.5,'sawtooth',.03)}},
@@ -269,7 +269,7 @@ const FX={
   set(el,arg){if(arg!==2)return;const b=el.querySelector('.a5clock b');later(()=>{if(b){b.textContent='04:45';b.parentNode.classList.add('tick');T.clockH='04:45';T.clock=0;blip(1320,.5,'sine',.04)}},900)}},
  names:{make(el){const all=[...NAMES,...MEMS.map(m=>m[0])];let cols='';for(let c=0;c<4;c++){let s='';for(let i=0;i<30;i++)s+='<span>'+ESC(all[(i*7+c*11)%all.length])+'</span>';cols+='<div class="col" style="--d:'+(c*-6)+'s">'+s+s+'</div>'}el.innerHTML='<div class="a5names">'+cols+'</div>'}},
  static:{make(){T.E.root.classList.add('a5static');later(()=>T.E.root.classList.remove('a5static'),650);blip(80,.35,'sawtooth',.03)}},
- credits:{make(el){el.innerHTML='<div class="a5credits"><div class="in"><b>QUẬN 444 · ÂM BẢN</b><span>Thế giới &amp; nhân vật</span><em>QUÁI! lêDUY</em><span>Đội thám hiểm</span><em>Lê Duy · Khứa Dũng · Phương Linh</em><span>Nhạc</span><em>QUÁI! Lê Duy (catalog chính thức)</em><span>Cốt truyện (bản nháp) &amp; lập trình</span><em>Bản Alpha 5.0 · hoàn thiện cùng Claude, tiếp nối bản ChatGPT</em><b class="last">Cảm ơn bạn đã nhớ.</b></div></div>'}}
+ credits:{make(el){el.innerHTML='<div class="a5credits"><div class="in"><b>QUẬN 444 · ÂM BẢN</b><span>Thế giới &amp; nhân vật</span><em>QUÁI! lêDUY</em><span>Đội thám hiểm</span><em>QUÁI! lêDUY · Khứa Dũng · Phương Linh</em><span>Nhạc</span><em>QUÁI! lêDUY (catalog chính thức)</em><span>Cốt truyện (bản nháp) &amp; lập trình</span><em>Bản Alpha 5.0 · hoàn thiện cùng Claude, tiếp nối bản ChatGPT</em><b class="last">Cảm ơn bạn đã nhớ.</b></div></div>'}}
 };
 function drawPhotos(now){for(const p of T.photos){const g=p.g,W=p.cv.width,H=p.cv.height;
  if(now>p.next){p.show=p.show?0:1;p.next=now+(p.show?110+Math.random()*260:500+Math.random()*1300)}

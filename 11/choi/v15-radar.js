@@ -330,9 +330,9 @@ function open(index=0,onClose){
  root.innerHTML=`<header><b>Đỉa Lò · ${sonar?'Dò mạch':'Né tia'}</b><span></span><button class="exit">Thoát</button></header>
  <div class="tank"><canvas aria-label="Sân tập né tia"></canvas><em role="status"></em><i></i></div>
  <aside>
- <div class="gauge"><b>${sonar?'Ổ cảm biến':'Mạch sống'}</b><div class="panel"><canvas aria-label="Bốn ổ cảm biến trên người Duy"></canvas>
+ <div class="gauge"><b>${sonar?'Ổ cảm biến':'Mạch sống'}</b><div class="panel"><canvas aria-label="Bốn ổ cảm biến trên người QUÁI! lêDUY"></canvas>
  ${sonar?sockets.map(([x,y],j)=>'<button class="port" aria-label="Ổ '+(j+1)+'" style="left:'+100*x+'%;top:'+100*y+'%">'+(j+1)+'</button>').join(''):''}</div></div>
- <div class="gauge"><b>${sonar?'Sóng dội':'Vùng ngắm'}</b><div class="panel"><canvas aria-label="Duy màu trắng, Đỉa Lò màu đỏ"></canvas></div></div>
+ <div class="gauge"><b>${sonar?'Sóng dội':'Vùng ngắm'}</b><div class="panel"><canvas aria-label="QUÁI! lêDUY màu trắng, Đỉa Lò màu đỏ"></canvas></div></div>
  </aside>
  <footer><span>${sonar?'Chạm ổ sáng hoặc bấm số tương ứng để ngắt tia.':'Khi tia liền nét, lướt khỏi vòng ngắm.'}</span><button class="action">${sonar?'Đổi bài':'Lướt · K'}</button></footer>`;
  const find=q=>root.querySelector(q),sight=find('.tank em'),meter=find('.tank i'),score=find('header span');

@@ -5,7 +5,7 @@
  const G=globalThis,D=document,by=id=>D.getElementById(id);
  if(G.Q16Forge||!G.Q78Phong||!G.Q999||!G.QTree992)return;
  const room=G.Q78Phong,skill=G.Q999,team=G.Q75;
- const names=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
  const icon=d=>'<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
  const lock=icon('M6 13H9V8A7 7 0 0 1 23 8V13H26V28L6 29ZM12 13H20V8A4 4 0 0 0 12 8ZM14 18V24H18V18Z');
  const shell=D.createElement('dialog');
@@ -37,7 +37,7 @@
     <p role="status"></p>
    </section>
   </div>
-  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+(i+1)+'"><img alt="" draggable="false"><b>'+['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
+  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+(i+1)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVEN<wbr>TOYOU'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
  D.body.append(shell);
  const q=s=>shell.querySelector(s),buttons=[...shell.querySelectorAll('[data-i]')];
  const stamp=q('#strike16'),figure=q('.fire16 img'),note=q('[role=status]');
@@ -103,7 +103,7 @@
   stamp.querySelector('small').textContent=max?'':cost(price.coins,price.crystals);
   q('[data-path=skills] small').textContent='Ô 1 · '+skill.level(i,0)+'/5'+(G.Q82.hasSecond(i)?'   Ô 2 · '+skill.level(i,1)+'/5':'   Ô 2 khóa');
   q('[data-path=tree] small').textContent=room.level(i)+'/5 tầng';
-  note.textContent=message||(!max&&missing?'Thiếu '+missing:confirmLevel!==null?'Rèn '+names[i]+' từ cấp '+lv+' lên '+(lv+1)+'?':'Rèn và luyện chiêu không tốn lượt.');
+  note.textContent=message||(!max&&missing?'Thiếu '+missing:confirmLevel!==null?'Rèn '+names[i]+' từ cấp '+lv+' lên '+(lv+1)+'?':G.Q30Gon?.on?'':'Rèn và luyện chiêu không tốn lượt.');
   if(result==='saved'&&!max&&missing)stamp.querySelector('small').textContent='Thiếu '+missing;
  }
  function choose(i){

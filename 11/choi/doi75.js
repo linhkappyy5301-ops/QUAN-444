@@ -5,7 +5,7 @@
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
  const art=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png',
   'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
- const names=['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
+ const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
  const lock=svg('M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3');
@@ -30,9 +30,9 @@
   }
   function heroButton(i){
    return '<button type="button" data-hero="'+i+'" style="--hue:'+chars[i].color+'">'+
-    '<img alt="" src="'+portraitURL72(i)+'"><span>'+names[i]+'</span><i></i></button>';
+    '<img alt="" src="'+portraitURL72(i)+'"><span>'+names[i].replace('HEAVENTO','HEAVEN<wbr>TO')+'</span><i></i></button>';
   }
-  const zones=api.regions.map(z=>'<section class="zone75'+(z.heroes.length>1?' wide75':'')+'">'+
+  const zones=api.regions.map(z=>'<section class="zone75'+(z.heroes.length>2?' wide75':z.heroes.length===2?' pair75':'')+'">'+
    '<h3>'+pin+'<span></span></h3>'+z.heroes.map(heroButton).join('')+'</section>').join('');
   sheet.innerHTML='<div class="wrap75">'+
    '<section class="view75" aria-live="polite" aria-atomic="true">'+
@@ -46,7 +46,7 @@
     '<footer><button type="button" id="doi75Cancel">Trở lại</button><button type="button" id="doi75Confirm"><span></span>'+arrow+'</button></footer>'+
    '</div></div>';
   const seats=[...sheet.querySelectorAll('[data-seat]')],cards=[...sheet.querySelectorAll('[data-hero]')];
-  sheet.querySelectorAll('.zone75 h3 span').forEach((el,i)=>{el.textContent=api.regions[i].name});
+  sheet.querySelectorAll('.zone75 h3 span').forEach((el,i)=>{el.textContent=i?api.regions[i].name:api.region(0)});
   one('#doi75Confirm span').textContent=confirmLabel;
   const toggle=one('#doi75Aid');
   function drawToggle(){

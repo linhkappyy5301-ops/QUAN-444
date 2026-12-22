@@ -1,4 +1,4 @@
-// QUẬN 444  •  Ghost Star / Bờ Lặng, Phường Tro
+// QUẬN 444  •  Ghost Star / Quận 222
 // Permanent hero 5. Combat state lives on the room clock, never in the save file.
 (()=>{
  'use strict';

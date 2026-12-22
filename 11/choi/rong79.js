@@ -138,7 +138,7 @@
   frame=0;
   const life=island.querySelector('.l72panel');
   if(island.open&&life)fit(life);
-  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82,#tree992,#forge16,#show16,#zoom16,#mission991,#do99,#do99Evidence,#q14rush,#tuong30),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
+  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82,#tree992,#forge16,#show16,#zoom16,#mission991,#do99,#do99Evidence,#q14rush,#tuong30,#book18),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
   for(const el of roots)fit(el);
   if(panel.clientWidth){
    fit(panel.querySelector('.summary75'));fit(panel);

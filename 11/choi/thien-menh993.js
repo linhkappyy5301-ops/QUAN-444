@@ -221,10 +221,10 @@
   if(!sheet){
    sheet=D.createElement('dialog');sheet.id='lamps993';
    sheet.setAttribute('aria-labelledby','title993');
-   sheet.innerHTML='<figure><img alt="Quái! Lê Duy trong bộ giáp Thiên Mệnh Anh Hùng" src="assets/skins/thien-menh-anh-hung-card.webp">'+
+   sheet.innerHTML='<figure><img alt="QUÁI! lêDUY trong bộ giáp Thiên Mệnh Anh Hùng" src="assets/skins/thien-menh-anh-hung-card.webp">'+
     '<figcaption>“Tui tính trước sáu nước rồi. Cả hẻm cứ theo ánh đèn của tui.”</figcaption></figure>'+
-    '<section><small>S+ &nbsp; / &nbsp; QUÁI! LÊ DUY</small><h2 id="title993">Thiên Mệnh Anh Hùng</h2>'+
-    '<p>Cho Duy dẫn đội thắng kèo S ở chế độ Thử thách Huyền Thoại. Mỗi kèo phải hóa quái và hoàn thành một mục bên dưới theo thứ tự.</p>'+
+    '<section><small>S+ &nbsp; / &nbsp; QUÁI! lêDUY</small><h2 id="title993">Thiên Mệnh Anh Hùng</h2>'+
+    '<p>Cho QUÁI! lêDUY dẫn đội thắng kèo S ở chế độ Thử thách Huyền Thoại. Mỗi kèo phải hóa quái và hoàn thành một mục bên dưới theo thứ tự.</p>'+
     '<h3>Sáu ngọn đèn <span></span></h3><ol></ol>'+
     '<p class="note993">Nối đòn cách nhau dưới 2,8 giây. Trúng đòn sẽ đứt chuỗi, tự hao HP thì vẫn tính. Né chuẩn rồi đánh trúng trong 2 giây để phản đòn. Thua vẫn giữ đèn.</p>'+
     '<button type="button" id="closeLamps993">Về tủ đồ</button></section>';

@@ -8,7 +8,7 @@
  dlg.id='show16';dlg.setAttribute('aria-label','Thử trang phục và chiêu thức');
  b.type='button';b.id='test16';b.textContent='Thử trang phục & chiêu';
  lab.querySelector('nav').append(b);
- const names=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const labels={idle:'Đứng',run:'Chạy',jump:'Nhảy',dash:'Lướt',hit:'Trúng đòn',attack:'Đánh ×3',skill:'Kỹ năng',support:'Hỗ trợ',ult:'Tuyệt kỹ',evolve:'Biến hình'};
  const keys={idle:'z',run:'x',jump:'c',dash:'k',hit:'h',attack:'j',skill:'u',support:'l',ult:'i',evolve:'q'};
  const chain=['idle','run','jump','dash','attack','hit','skill','support','ult','evolve'];

@@ -96,7 +96,7 @@
       beat('event', 'Âm bản', 'Ảnh trắng trơn. Trên âm bản còn nguyên con hẻm.',
         act('Soi ngược sáng', 'Cửa nhà số 444 hé ra. Có người ngó lại.', 'Cánh cửa trong phim vẫn hé.', 'scan'),
         act('Bọc phim vô áo', 'Mưa trên mái tôn nghe rào rào trong ngực.', 'Mùi mưa còn trong áo bọc phim.', 'guard')),
-      beat('beast', 'Người Giữ Tên', 'Lê Duy… Khứa Dũng… Phương Linh… Nghe tao hông?',
+      beat('beast', 'Người Giữ Tên', 'QUÁI! lêDUY… Khứa Dũng… Phương Linh… Nghe tao hông?',
         act('Dạ, đủ ba đứa', 'Ừ. Tao đọc tới sáng, tụi bây cứ dạ nghen.', 'Ba tiếng dạ nối đuôi nhau.', 'charge'),
         act('Ai giữ tên mày?', 'Tụi bây còn kêu tao Mồm Cống là được rồi.', 'Mồm Cống cũng có tên để gọi.', 'heal'))
     ],

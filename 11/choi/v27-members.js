@@ -9,8 +9,8 @@
  const body=75*180/172;
  G.Q27Scale=Object.freeze({hong:33,body,cm:180,ratio:180/172,normal:body*626/616,mask:body*626/541});
  const next=[
-  {name:'Bé Hồng',key:'hong',role:'Pháp sư · Chợ Mới',height:'',evolution:'Há miệng',support:'Cắn bóng',normal:'hong.idle',evo:'hong.evolve',hp:103,energy:100,color:'#ff98b2',atk:23,cd:.30,speed:157},
-  {name:'Khôi',key:'khoi',role:'Producer · Phỉ Thúy',height:'1m80',evolution:'Bring Heaven to You',support:'Bè cho anh',normal:'khoi.idle',evo:'khoi.evolve',hp:144,energy:100,color:'#9fe9ce',atk:26,cd:.30,speed:155}
+  {name:'Bé Hồng',key:'hong',role:'Pháp sư · Chợ Mù',height:'',evolution:'Há miệng',support:'Cắn bóng',normal:'hong.idle',evo:'hong.evolve',hp:103,energy:100,color:'#ff98b2',atk:23,cd:.30,speed:157},
+  {name:'BRINGHEAVENTOYOU',key:'khoi',role:'Producer · Phỉ Thúy',height:'1m80',evolution:'Bring Heaven to You',support:'Bè cho anh',normal:'khoi.idle',evo:'khoi.evolve',hp:144,energy:100,color:'#9fe9ce',atk:26,cd:.30,speed:155}
  ];
  chars.push(...next);
  assists75.push(

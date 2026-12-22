@@ -32,7 +32,7 @@
     if(!Q59Tap.active||mode!=='play'||active!==i||Q444Next.skillSpec(1).locked)throw Error('Chưa vào sân');
     const exit=D.getElementById('tap59exit'),bar=D.getElementById('tap59bar');
     exit.textContent='Trở về';exit.onclick=leave;G.Q59Tap.exit=leave;
-    const sign=D.createElement('strong');sign.textContent=i===7?'Khôi · L bay':look.name;
+    const sign=D.createElement('strong');sign.textContent=i===7?'BRINGHEAVENTOYOU · L bay':look.name;
     bar.insertBefore(sign,exit);
     // Keep the built-in damage counter. Replace the evasion drill and
     // party switches with the loan name. The practice room has one actor.

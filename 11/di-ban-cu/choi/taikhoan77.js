@@ -202,7 +202,7 @@
  // ---------- Menu chip + account panel ----------
  function nextRecruit(){
   const Q=G.Q75;if(!Q)return '';
-  const names=['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+  const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'];
   for(const i of [2,1,3,4,5])if(!Q.unlocked(i))return {name:names[i],how:Q.condition(i),at:Q.progress(i)};
   return null;
  }

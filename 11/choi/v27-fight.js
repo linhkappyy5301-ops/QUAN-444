@@ -95,7 +95,7 @@ function chime(hz){tone(hz,hz*.986,.37,.082,'sine');tone(hz*2.63,hz*2.6,.08,.026
 function snap(){tone(216,30,.19,.034,'sawtooth');tone(110,36,.38,.124,'sine')}
 function audio(){const c=G.Q4Music?._M?.ctx;return c?.state==='running'?c:typeof ac!=='undefined'&&ac?.state==='running'?ac:null}
 function sung(k,yes=false){if(!mute)notes?.fx(k,over>0,yes)}
-// Crossfade the backing score while Khôi plays. Never persist a volume change.
+// Crossfade the backing score while BRINGHEAVENTOYOU plays. Never persist a volume change.
 const score=G.Q444Score,baseLevel=score?.level;
 if(baseLevel)score.level=function(){
  const v=baseLevel.apply(this,arguments);return notes?.playing&&live()&&active===7&&!D.hidden?v*.078:v;

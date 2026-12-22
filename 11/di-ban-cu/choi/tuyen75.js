@@ -5,9 +5,9 @@
  const G=globalThis;
  const regions=[
   {name:'Xuân Về · Quận 444',heroes:[0,1,2]},
-  {name:'Chợ Mới',heroes:[3]},
-  {name:'Ngoài Quận 444',heroes:[4]},
-  {name:'Quận 2',heroes:[5]}
+  {name:'Chợ Mù',heroes:[3]},
+  {name:'Cống Ngầm',heroes:[4]},
+  {name:'Quận 222',heroes:[5]}
  ];
  const valid=i=>Number.isInteger(i)&&i>=0&&i<chars.length;
  const ids=list=>Array.isArray(list)?[...new Set(list.filter(valid))]:[];

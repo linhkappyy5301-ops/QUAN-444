@@ -17,9 +17,9 @@
   'Trắng tạo khiên · Tím nổ lan · Xanh đóng băng',
   'Phi dao đánh dấu, Xuyên ảnh đánh xa hơn. Ẩn mình rồi phóng dao cho đau!',
   'Thả bướm gieo bùa rồi Lên đèn cho nổ. Gọi xác ra phụ một tay.',
-  'Ngưng bắn 1,5 giây để nhân đôi sát thương Nanh Bạc. Tích ba dấu, dùng Mất Sóng áp sát rồi Siết Bóng. Khi tiến hóa, Dacol gọi bạn thân Lê Duy song kích Rắn Đen Freestyle.',
+  'Ngưng bắn 1,5 giây để đòn sau đau gấp đôi. Đủ ba dấu thì Siết Bóng.',
   'Đặt ghế bằng U. Về ghế khi đèn thứ tư sáng để dùng lại Cắn bóng.',
-  'Đặt bè bằng U rồi đánh theo bốn phách. Flow State cho Khôi bay xuyên đám đông trong bốn phách.'
+  'Đặt bè bằng U rồi đánh theo bốn phách để mở mặt nạ và bay.'
  ];
  function cooldowns(i=active){
   const kit=G.Q82Combat;

@@ -9,7 +9,7 @@ const pool=names.map((name,i)=>({name,img:'atlas',box:boxes[i],rank:'F',dmg:19+i
 for(const [img,name,rank,dmg,flip,color] of [
  ['tre','Cá Trê Điện','C',31,true,'#b4ff68'],['mieu','Ông Miếu','B',37,true,'#ffd186'],['ret','Rết Ngàn Đốt','A',44,true,'#ff8556'],
  ['guong','Kẻ Phản Chiếu','S',56,true,'#f695ff'],['nhan','Thiên Nhãn','S',62,true,'#f695ff'],
- ['quai','Quái Lê Duy','Xuân Về',54,false,'#ffac68'],['linh','Phương Linh','Xuân Về',40,false,'#94d6ff'],['dung','Khứa Dũng','Xuân Về',42,false,'#ffe899']
+ ['quai','QUÁI! lêDUY','Xuân Về',54,false,'#ffac68'],['linh','Phương Linh','Xuân Về',40,false,'#94d6ff'],['dung','Khứa Dũng','Xuân Về',42,false,'#ffe899']
 ])pool.push({name,rank,img,dmg,flip,color,delay:img==='quai'?820:1000});
 const sizes=[59,49,72,68,67,65,57,68,58,82,130,154,150,178,148,75*175/172,72,70];
 const reg={quai:[151,507,240],linh:[115,492,254],dung:[131,497,244]};

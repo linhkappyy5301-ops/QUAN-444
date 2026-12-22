@@ -193,7 +193,7 @@ function labels(c,d,reduced=false){
  const placed=[]
  for(let i=0;i<list.length;i++){
    if(!reduced&&d.t<.27*i)continue
-   const a=list[i],name=['Phương Linh','Khứa Dũng','Quái Lê Duy'][i]
+   const a=list[i],name=['Phương Linh','Khứa Dũng','QUÁI! lêDUY'][i]
    const w=c.measureText(name).width+14
    const x=clip(a.x,w*.5+6,994-w*.5),base=a.y-a.h-21
    let y=base

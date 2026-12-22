@@ -2,11 +2,11 @@
 const regions72=[
  {name:'Quận 444',zones:[
   {id:0,title:'Trụ sở Xuân Về',image:'ban71/z0a.webp',heroes:[0,1,2]},
-  {id:1,title:'Chợ Mới',image:'ban71/z2a.webp',heroes:[3]}
+  {id:1,title:'Chợ Mù',image:'ban71/z2a.webp',heroes:[3]},
+  {id:2,title:'Cống Ngầm',image:'film69/b3.webp',heroes:[4]}
  ]},
  {name:'Ngoài Quận 444',zones:[
-  {id:2,title:'Cống ngầm',sub:'Vùng hoang vắng',image:'film69/b3.webp',heroes:[4]},
-  {id:3,title:'Thủ Thiêm',sub:'Quận 2',image:'ghost/thuthiem.webp',heroes:[5]}
+  {id:3,title:'Quận 222',image:'ghost/thuthiem.webp',heroes:[5]}
  ]}
 ];
 function showRoster72(d){
@@ -16,12 +16,12 @@ function showRoster72(d){
  const form=duyForm994(0);
  const cost=(form?.name||'Hóa quái')+(form?' tốn 12 HP.':' tốn máu.');
  const bio=[
-  ['Lê Duy','Cận chiến',form?.sixArms?cost+' Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. '+cost],
+  ['QUÁI! lêDUY','Cận chiến',form?.sixArms?cost+' Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. '+cost],
   ['Dũng','Nhiếp ảnh','Dị thể triệu hồi hạ địch giúp Dũng hồi 12 HP.'],
   ['Linh','Cung thủ','Giữ cự ly. Đổi tinh thể để cứu đội.'],
   ['Thiện Tori','Thầy giáo','Phi dao đánh dấu. Ẩn mình rồi Xuyên ảnh.'],
   ['Lâm Di Khang','Pháp sư B3','Thả thiêu thân. Lên đèn, gọi xác.'],
-  ['Dacol','Ghost Star · Quận 2','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.']
+  ['Dacol','Ghost Star · Quận 222','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.']
  ];
  const base=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';

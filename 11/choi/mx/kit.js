@@ -9,9 +9,9 @@ const book=[
  ['Mượn tay','Chiêu I','Chưa có đòn thì bấm U đón cú đánh. Khi mắt đã nhớ, áp sát, bấm U trả đúng một lần. Vuốt, lao hoặc nện đất.','U'],
  ['Giật xích','Chiêu II','Kéo địch về tầm cắn và ghì chân. Nếu nó đang lấy đà, đuôi móc kéo mày tới chỗ nó.','O'],
  ['Vì ta có thể','Tuyệt kỹ','Trái tim nhỏ bung bốn tay. Bóng tự đánh lại ba đòn trúng gần nhất, rồi cả sáu tay khép lại. Trong lúc đó mày vẫn đánh được.','Q'],
- ['Đón đầu','Hỗ trợ','Khi Duy dẫn đội, gọi Mắt Xanh ngay lúc đối thủ lấy đà. Nó chặn cú lao ở điểm đáp và để lộ sơ hở.','1'],
+ ['Đón đầu','Hỗ trợ','Khi QUÁI! lêDUY dẫn đội, gọi Mắt Xanh ngay lúc đối thủ lấy đà. Nó chặn cú lao ở điểm đáp và để lộ sơ hở.','1'],
  ['Hòa một giai điệu','Vũ điệu','Mắt Xanh nhảy bốn nhịp. Cả bầy lao vào nhau, nổ trong giây đầu. Sau hai giây, những con còn sống tỉnh lại.','L'],
- ['Generative AI','Triệu hồi','Giữ I để gọi đồng minh trong 10 giây. Có thể ra quái hạng S hoặc Quái Lê Duy. Cấp 5 giữ được tới 5 bản thể.','I']
+ ['Generative AI','Triệu hồi','Giữ I để gọi đồng minh trong 10 giây. Có thể ra quái hạng S hoặc QUÁI! lêDUY. Cấp 5 giữ được tới 5 bản thể.','I']
 ]
 const skillName={claw:'Vuốt',rush:'Lao',quake:'Nện đất',hook:'Giật xích',bite:'Cắn',hit:'Gõ cửa'}
 const cd={k:1.18,u:2.6,i:4.4,o:4.4,1:6,2:7,l:10}

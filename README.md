@@ -1,3 +1,13 @@
+# QUẬN 444 · 11.2
+
+[Chơi bản 11.2](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 11.2 (23/12/2026)
+- **Khu và người**: Quận 444 gồm Xuân Về (QUÁI! lêDUY, Lâm Chí Dũng, Linh), Chợ Mù (Bé Hồng, Thiện Tori), Phỉ Thúy (BRINGHEAVENTOYOU), Cống Ngầm (Lâm Di Khang). Ngoài Quận 444 là Quận 222 (Dacol).
+- **Khung skin chuẩn** (`v30-khung.js`): đo hình thật rồi canh vừa khung, luôn đủ hai dạng, chân cùng một vạch.
+- **Màu hạng** (`v30-gon.css`): F xám, E đồng, D xanh trời, C xanh lá, B tím, A vàng, S bạch kim. Bốc trúng A/S có màn riêng.
+- **Màn hình gọn** (`v30-gon.js`): bớt chữ ở bảng kèo và trong trận, chỉnh trong Cài đặt. Hiệu ứng đánh nhau và số sát thương giữ nguyên.
+
 # QUẬN 444 · 11.1
 
 [Chơi bản 11.1](https://linhkappyy5301-ops.github.io/QUAN-444/11/)

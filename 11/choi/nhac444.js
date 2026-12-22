@@ -35,7 +35,7 @@ function parseList(txt){const out=[];links=[];txt.split(/\r?\n/).forEach((line,i
 // Chỗ có bài của Duy: CHỈ phát bài của Duy. Bản đồ bài hát chưa có file: im lặng (chờ audio). Chỗ khác chưa có bài: giữ nhạc nền cũ.
 function rebuild(){
  for(const k of Object.keys(QM.TRACKS))if(QM.TRACKS[k].mine)delete QM.TRACKS[k];
- const by={};for(const s of folder){if(missing.has(s.url))continue;QM.TRACKS[s.id]={name:s.name,genre:'QUÁI! Lê Duy',file:s.url,mine:true,official:true};for(const p of s.places)(by[p]=by[p]||[]).push(s.id)}
+ const by={};for(const s of folder){if(missing.has(s.url))continue;QM.TRACKS[s.id]={name:s.name,genre:'QUÁI! lêDUY',file:s.url,mine:true,official:true};for(const p of s.places)(by[p]=by[p]||[]).push(s.id)}
  for(const k in BASE){const song=PLACES.some(x=>x[0]===k&&x[2]==='bai');
   if(by[k])QM.PLAYLIST[k]=[...by[k]];
   else if(song&&!DEV){const id='cho:'+k;QM.TRACKS[id]={name:'Chờ audio của chủ dự án',genre:'im lặng',silent:true};QM.PLAYLIST[k]=[id]}
@@ -45,7 +45,7 @@ function rebuild(){
 function waiting(key){const l=QM.PLAYLIST[key]||[];return !l.some(id=>QM.TRACKS[id]&&QM.TRACKS[id].official)}
 // File ghi trong danh sách nhưng không tải được (chưa chép lên / sai tên) -> coi như chờ audio, không kẹt lặp lại.
 try{const m=document.getElementById('music');if(m&&m.addEventListener)m.addEventListener('error',()=>{const src=m.getAttribute('src')||'';if(/(^|\/)nhac\//.test(src)&&!missing.has(src)){missing.add(src);rebuild();try{QM.refresh(true)}catch(e){}}})}catch(e){}
-function open(){try{toast('♪ Nhạc game là nhạc của QUÁI! Lê Duy · không đổi bài tự do')}catch(e){}}
+function open(){try{toast('♪ Nhạc game là nhạc của QUÁI! lêDUY · không đổi bài tự do')}catch(e){}}
 W.Q4Nhac={open,rebuild,parseList,parsePlaces,addPlace,guess,waiting,places:()=>PLACES.map(x=>x.slice()),links:()=>links.slice(),state:()=>({folder,missing:[...missing],links,dev:DEV})};
 
 // ---------- Khởi động: đọc catalog dist/nhac/danh-sach.txt ----------

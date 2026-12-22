@@ -20,7 +20,7 @@
    days:[
      "Cô Tư đặt hai chữ ký cạnh nhau. Một bên là giấy khai tử của cô. Một bên là sổ nợ tiền cơm.",
      "Cô Tư ra phường sửa giấy. “Chị đem theo người làm chứng là chị còn sống.”",
-     "Ban giải tỏa niêm yết tiền đền bù. Cả hẻm có một người được nhận. Lê Duy.",
+     "Ban giải tỏa niêm yết tiền đền bù. Cả hẻm có một người được nhận. QUÁI! lêDUY.",
      "Dũng chụp được cảnh ông ký giấy khai tử ngồi ăn ở quán cô Tư.",
      "Linh đưa Duy tờ biên nhận. “Anh đọc kỹ dòng cuối rồi hãy ký.”",
      "Tài xế xe ủi đặt cơm. “Mai con tới dỡ quán cô. Cô làm sớm giùm con.”",
@@ -154,7 +154,7 @@
     ]}
  ];
  const heroes=[
-  {name:'QUÁI! Lê Duy',place:'Phòng thu Xuân Về',task:'Thu âm',face:'assets/human-face.png',
+  {name:'QUÁI! lêDUY',place:'Phòng thu Xuân Về',task:'Thu âm',face:'assets/human-face.png',
    lines:['Chờ tao tắt cái quạt. Nó bè lớn hơn tao nữa.','Vô đây nghe thử. Tao mới sửa đúng một chữ.','Tao chừa nguyên khúc mày cười ở cuối bài đó.'],
    scenes:[
     {text:'Duy khoe vừa bán độc quyền giọng hát. Trong tai nghe, giọng bè hỏi “Ủa, mày bán luôn tao hả?”',
@@ -196,7 +196,7 @@
       {label:'Núp mưa dưới mái hiên',result:'Linh gõ hai viên thạch anh theo giọt nước, Duy thu lại làm nhạc dạo.',gift:'Nhạc dạo thạch anh',kind:'art',sound:0}
      ]}
    ]},
-  {name:'Thiện Tori',place:'Lớp học Chợ Mới',task:'Phụ đứng lớp',face:'assets/duo72/thien.face.webp',
+  {name:'Thiện Tori',place:'Lớp học Chợ Mù',task:'Phụ đứng lớp',face:'assets/duo72/thien.face.webp',
    lines:['Bữa nay lớp đủ ghế rồi, vô ngồi đi.','Tụi nhỏ hỏi chừng nào anh ghé nữa đó.','Tui còn giữ bài văn đầu tiên của từng đứa.'],
    scenes:[
     {text:'Thầy Thiện nhờ vẽ đường về nhà. Ba mươi đứa ở ba mươi nhà, đứa nào cũng vẽ cùng một cánh cửa.',
@@ -215,7 +215,7 @@
    scenes:[
     {text:'Khang soi một giọt nước cống. Dưới kính, cả chợ đang dọn hàng. “Đừng lau. Mấy bữa trước tôi lỡ tay rồi.”',
      choices:[
-      {label:'Đổi độ phóng đại',result:'Khang vặn kính. Cô bán cá ngước lên, lấy rổ che nắng. Tấm bảng sau lưng cô ghi CHỢ MỚI.',gift:'Lam kính Chợ Mới',kind:'clue',sound:3},
+      {label:'Đổi độ phóng đại',result:'Khang vặn kính. Cô bán cá ngước lên, lấy rổ che nắng. Tấm bảng sau lưng cô ghi CHỢ MÙ.',gift:'Lam kính Chợ Mù',kind:'clue',sound:3},
       {label:'Chụp ảnh qua thị kính',result:'Lúc bấm máy, cả chợ đứng yên nhìn lên. Khang rửa ảnh. Ai cũng tạo dáng, trừ người đang chỉ tay vào anh.',gift:'Ảnh vi thể B3',kind:'art',sound:4}
      ]},
     {text:'Con thiêu thân vừa đổi màu trên hộp cơm nguội. Khang ngó đồng hồ. “Trạm bơm cần nó. Tôi cần ăn.”',

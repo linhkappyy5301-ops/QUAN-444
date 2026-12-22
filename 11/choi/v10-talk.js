@@ -4,7 +4,7 @@
   'use strict';
   const keys = ['duy','dung','linh'];
   const labels = new Map([
-    ['Duy','duy'],['Lê Duy','duy'],['Dũng','dung'],['Khứa Dũng','dung'],
+    ['Duy','duy'],['QUÁI! lêDUY','duy'],['Dũng','dung'],['Khứa Dũng','dung'],
     ['Linh','linh'],['Phương Linh','linh']
   ]);
   function set(el, key) {

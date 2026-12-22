@@ -48,7 +48,7 @@
    sound('leaf');
    dlg.innerHTML='<div class="viec79" data-screen="'+t.id+'" style="--scene:url(assets/'+t.bg+'.webp)">'+
     '<div class="ve79">'+action('back',back+'<span>Đổi kèo</span>','aria-label="Đổi kèo"')+
-    '<h2 id="lifeTitle72"><span class="rank86" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+t.title+'</h2><strong aria-live="polite"></strong></div>'+
+    '<h2 id="lifeTitle72"><span class="rank86 hang'+spec.rank+'" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+t.title+'</h2><strong aria-live="polite"></strong></div>'+
     '<div class="field79"></div><section class="talk79">'+
     host+'</b><small>'+t.place+'</small></div></div>'+
     note+'<div class="status79" role="status" aria-atomic="true"></div>'+

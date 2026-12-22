@@ -37,8 +37,8 @@ if(typeof hitBoss==='function'){const big=hitBoss;hitBoss=function(n,own=true,..
 if(typeof ldDeploy==='function'){const go=ldDeploy;ldDeploy=function(){S=read();return go.apply(this,arguments)}}
 
 // ---------- Người trong dãy phòng ----------
-const NAMES=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
-const SIGN=[null,null,null,'CHỢ MỚI','CỐNG B3','THỦ THIÊM'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+const SIGN=[null,null,null,'CHỢ MÙ','CỐNG NGẦM','QUẬN 222'];
 const LINES=[
  null,null,null,
  ['Tôi điểm danh cả lúc tan trường. Dạo này sợ đếm thiếu.','Phi dao thì dễ. Khó là giữ cho tụi nhỏ đừng bắt chước.','Hôm qua lớp đủ mặt. Sáng nay trên bảng dư một cái tên.'],

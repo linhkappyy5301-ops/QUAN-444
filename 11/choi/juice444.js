@@ -252,7 +252,7 @@ if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
 });
 function grade(total=J.rooms){const rooms=Math.max(1,total),per=J.score/rooms+(found*120+archive.length*200)/rooms-J.hits*90/rooms;
  return per>=2400?'S':per>=1650?'A':per>=1000?'B':per>=550?'C':'D'}
-const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#ffd36a',A:'#b7f764',B:'#8fd3ff',C:'#d9c6a2',D:'#9a8f8a'};
+const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#e6f4ff',A:'#ffc93c',B:'#b485f7',C:'#62cf62',D:'#57b6ee'};
 function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 const _ldComplete=ldComplete;
 ldComplete=function(win){

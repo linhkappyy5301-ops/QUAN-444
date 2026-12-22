@@ -147,7 +147,7 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
  if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
  if(id==='over'){
   const form=duyForm994(active);
-  const bonus=ch.key==='ghost'?'Lê Duy đánh cùng. Nanh Bạc lan sang một mục tiêu lân cận.':ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
+  const bonus=ch.key==='ghost'?'QUÁI! lêDUY đánh cùng. Nanh Bạc lan sang một mục tiêu lân cận.':ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
    ch.key==='khang'?'Bướm tách 3 luồng, mỗi luồng gây 68% sát thương.':'';
   return {name:form?.title||'Quá tải · '+ch.evolution,he,rows:[
    evo?'Đang '+(form?.name.toLowerCase()||'tiến hóa')+' · còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4',
@@ -517,7 +517,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
    b.setAttribute('aria-label',chars[i].name+' · '+chars[i].support);
   }
   b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));
-  b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':chars[i].name.split(' ').pop();b.dataset.sup=i
+  b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':(i===0?chars[0].name:chars[i].name.split(' ').pop());b.dataset.sup=i
  }
  let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);

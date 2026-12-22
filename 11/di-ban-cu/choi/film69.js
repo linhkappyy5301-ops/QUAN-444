@@ -2,9 +2,9 @@
 (()=>{
  'use strict';
  const G=globalThis,D=document;
- const cast=['QUÁI! LÊ DUY','KHỨA DŨNG','PHƯƠNG LINH','THIỆN TORI','LÂM DI KHANG'];
+ const cast=['QUÁI! lêDUY','KHỨA DŨNG','PHƯƠNG LINH','THIỆN TORI','LÂM DI KHANG'];
  const ink=['#b5ff68','#ffb455','#85eaff','#ffe66c','#edafff'];
- const locations={3:['CHỢ MỚI','QUẬN 444'],4:['CỐNG NGẦM','VÙNG HOANG VẮNG  /  NGOÀI QUẬN 444']};
+ const locations={3:['CHỢ MÙ','QUẬN 444'],4:['CỐNG NGẦM','QUẬN 444']};
  const arrival={3:'thien.vanish',4:'khang.idle'},closeup={3:'thien.throw',4:'khang.ritual'};
  const clamp=x=>Math.max(0,Math.min(1,x));
  const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -263,7 +263,7 @@
   const c=screen.getContext('2d',{alpha:false});if(!c)return null;
   root.id='film69';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
   root.setAttribute('aria-label',cast[hero]+(guest?
-   hero===3?' đáp xuống Chợ Mới và phóng dao.':' giơ đèn gọi đàn thiêu thân trong cống ngầm.':
+   hero===3?' đáp xuống Chợ Mù và phóng dao.':' giơ đèn gọi đàn thiêu thân trong cống ngầm.':
    ' tiến vào cống ngầm B3.'));
   screen.setAttribute('aria-hidden','true');
   skip.type='button';skip.textContent='Bỏ qua';skip.setAttribute('aria-label','Bỏ qua cảnh mở màn');

@@ -103,7 +103,7 @@ function ruler(c,pen,img){
  MXGen.draw(c,MXGen.pool[index],x,y,unit,1,3,0,true)
  MXGen.draw(c,MXGen.pool[15],845,y,unit,-1,3,0,true)
  c.textAlign='center';c.font='22px de';c.fillStyle='#ffedc4'
- for(let [x,name] of [[155,'Mắt Xanh'],[500,MXGen.pool[index].name],[845,'Quái Lê Duy']])c.fillText(name,x,462)
+ for(let [x,name] of [[155,'Mắt Xanh'],[500,MXGen.pool[index].name],[845,'QUÁI! lêDUY']])c.fillText(name,x,462)
  c.restore()
 }
 function draw(dt,c,pen,img,reduce,cue){

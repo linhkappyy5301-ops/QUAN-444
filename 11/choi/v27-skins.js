@@ -4,7 +4,7 @@
 const G=globalThis,D=document,{max,min,sin,cos,abs,PI,hypot}=Math,T=2*PI;
 const A='lan-go-cua',B='rap-deo-vai',C='dieu-ca-nguoc-gio',E='tong-dai-nua-dem',ids=[A,B,C,E];
 const looks=['Lân Gõ Cửa','Rạp Đeo Vai','Diều Cá Ngược Gió','Tổng Đài Nửa Đêm'];
-const entries=['Lê Duy','Khứa Dũng','Phương Linh','Mắt Xanh'];
+const entries=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Mắt Xanh'];
 const kits={};
 function add(id,i,label,color,cd,cost,passive,attack,skill,ult,dash,evolve,support){
  kits[id]=Object.freeze({id,i,label,max:3,color,cd,cost,passive,attack,skill,ult,dash,evolve,support});

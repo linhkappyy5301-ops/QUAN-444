@@ -170,7 +170,7 @@
    sheet.setAttribute('aria-labelledby','title994');
    sheet.innerHTML='<figure><img alt="Duy trong giáp gai đỏ đen bên bờ sông Sài Gòn" src="assets/skins/khong-ngay-tro-ve-card.webp">'+
     '<figcaption>“Tui nghe họ kêu cứu bên kia cầu. Tui vẫn châm lửa.”</figcaption></figure>'+
-    '<section><small>S+ &nbsp; / &nbsp; QUÁI! LÊ DUY</small><h2 id="title994">Không Ngày Trở Về</h2>'+
+    '<section><small>S+ &nbsp; / &nbsp; QUÁI! lêDUY</small><h2 id="title994">Không Ngày Trở Về</h2>'+
     '<p>Cho Duy dẫn đội thắng bốn kèo S · Thử thách Huyền Thoại. Mỗi kèo làm một mục theo thứ tự. Chỉ tính đòn và chiêu khi Duy ở dạng quái.</p>'+
     '<h3>Bốn lời nguyền <span></span></h3><ol></ol>'+
     '<p class="note993">Cộng dồn qua các lần hóa quái trong một kèo. Né chuẩn rồi đánh trúng trong 2 giây để phản đòn. Tính máu lúc ra cổng. Thua vẫn giữ mốc.</p>'+

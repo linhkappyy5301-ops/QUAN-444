@@ -37,9 +37,9 @@ if(typeof hitBoss==='function'){const big=hitBoss;hitBoss=function(n,own=true,..
 if(typeof ldDeploy==='function'){const go=ldDeploy;ldDeploy=function(){S=read();return go.apply(this,arguments)}}
 
 // ---------- Người trong dãy phòng ----------
-const NAMES=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
-const SIGN=[null,null,null,'CHỢ MÙ','CỐNG B3','BỜ LẶNG','CHỢ MỚI','PHỈ THÚY'];
-const guests=[3,4,5,6,7];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
+const SIGN=[null,null,null,'CHỢ MÙ','CỐNG NGẦM','QUẬN 222','CHỢ MÙ','PHỈ THÚY'];
+const guests=[6,3,7,4,5];
 const LINES=[
  null,null,null,
  ['Tôi điểm danh cả lúc tan trường. Dạo này sợ đếm thiếu.','Phi dao thì dễ. Khó là giữ cho tụi nhỏ đừng bắt chước.','Hôm qua lớp đủ mặt. Sáng nay trên bảng dư một cái tên.'],
@@ -73,7 +73,7 @@ function cell(i){
  return '<div class="cell78 t'+i+(open?'':' shut78')+'" style="--tone:'+c+'"><i class="sign78" aria-hidden="true">'+SIGN[i]+'</i><i class="prop78" aria-hidden="true"></i>'+
   '<button class="mate57 room78'+(open?'':' locked78')+'" id="talk57-'+i+'" type="button" aria-pressed="false" aria-label="'+(open?'Phòng của '+NAMES[i]:'Phòng khóa · '+NAMES[i]+' · '+esc(goal(i)))+'">'+
   (open?'<img alt="" src="'+art(i)+'">':'<span class="door78"><i class="lock78" aria-hidden="true"></i><small>'+esc(G.Q75?.condition?.(i)||'Chưa vào đội')+'</small></span>')+
-  '<b>'+NAMES[i]+'</b></button></div>';
+  '<b>'+NAMES[i].replace('HEAVENTO','HEAVEN<wbr>TO')+'</b></button></div>';
 }
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+

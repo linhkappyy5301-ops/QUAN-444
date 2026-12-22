@@ -4,7 +4,7 @@
  'use strict';
  const G=globalThis,D=document,by=id=>D.getElementById(id),P=G.Q78Phong,B=G.QBranch992;
  if(!P||!B)return;
- const cast=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
+ const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
  const faces=['duy-face.png','dung-face.png','linh-face.png','duo72/thien.face.webp','duo72/khang.face.webp','ghost/face.webp'];
  const tones=['#ff935e','#ffcd66','#88e3ff','#e2e7ff','#edacff','#8affe4','#ff98b2','#9fe9ce'];
  const roman=['I','II','III','IV','V'];
@@ -73,10 +73,10 @@
    kind=info?'Xưởng Sắt':'Cây kỹ năng';
    title=info?'Túi của đội':last?'Đủ năm tầng':old?'Chọn nhánh đã học':'Mỗi tầng chọn một nhánh';
    desc=info?'Dùng tiền và tiêu bản để nâng chỉ số hoặc chiêu. Nhánh luyện chỉ cần tiêu bản.':
-    last?'Chạm một chiêu khác trên cùng tầng để đổi hướng. Đổi miễn phí tại Xưởng Sắt.':
+    last?'Chạm chiêu khác cùng tầng để đổi, miễn phí.':
     old?'Các cấp cũ vẫn giữ sát thương. Chọn thêm một chiêu cho mỗi cấp đã mua, miễn phí.':
-    'Mỗi cấp tăng 5% sát thương khi dẫn đội. Chạm tên chiêu để xem hiệu ứng trước khi học.';
-   hint=info?'Đổi nhánh đã học miễn phí.':last?'Nên nâng cả chỉ số lên 5/5 để đánh hạng S.':at>=3?'Có thể thử kèo S. Nên đủ 5 nhánh và chỉ số 5/5.':'Đổi miễn phí. Chọn 3 nhánh để thử hạng S.';
+    'Mỗi cấp +5% sát thương. Chạm chiêu để xem trước.';
+   hint=info?'Đổi nhánh đã học miễn phí.':last?'Nâng chỉ số 5/5 để đánh S.':at>=3?'Đã vào được kèo S.':'Đủ 3 nhánh mở kèo S.';
    need=info?'':last?'':meter(old?'Đã trả đủ tiêu bản':P.COST[at]+' tiêu bản',old||LD.crystals>=P.COST[at]);
    cta=last||info?'Xem các nhánh':'Xem tầng '+roman[at];
   }else{

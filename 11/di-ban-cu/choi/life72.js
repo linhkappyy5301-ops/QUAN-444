@@ -544,7 +544,7 @@
   s.performed=false;
   s.mix={track,a,b,vocal,guest:!!guest,witness:witness||''};s.art++;s.rep+=(guest?2:1);
   const gift='Bản thu · '+tracks[track].title;keep(gift);
-  return spend({kind:'mix',choice:'mix',a,b,guest:!!guest,title:'Thu cùng Lê Duy',text:(guest?'Dacol gõ thêm nhịp. ':'')+
+  return spend({kind:'mix',choice:'mix',a,b,guest:!!guest,title:'Thu cùng QUÁI! lêDUY',text:(guest?'Dacol gõ thêm nhịp. ':'')+
    (s.mix.vocal?'Duy thu xong phần hát. ':'Duy giữ bản không lời. ')+
    (witness?'Tín ghi tên '+witness+' lên băng. Tuần sau có sẵn 1 manh mối.':'Tín nhắn “Chủ nhật tôi phát bản này cho cả hẻm nghe!”'),
    gift,sound:a,reward:(guest?'−12 xu · ':'')+'+1 sáng tạo · +'+(guest?2:1)+' tiếng tăm'},guest?-12:0);
@@ -1064,7 +1064,7 @@
     '<div class="l72talk"><p>'+esc(m.broadcast||weekStory(m.week).end[m.ending])+'</p></div>'+
     (m.broadcast?'<small class="l72note">'+esc(byline(m))+'</small>':'')+
     '<div class="l72song"><b>'+esc(t.title)+'</b><span>'+esc(sounds[m.a])+' × '+esc(sounds[m.b])+'</span><small id="l72status" role="status">'+
-    (m.live?m.vocal?'Vocal · Lê Duy':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
+    (m.live?m.vocal?'Vocal · QUÁI! lêDUY':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
     more(playButton()+(s.tapes.length>1?button('tape','Đổi băng '+icon('next')):''))+
     (done?button('week','Sang tuần '+(s.week+1)+(s.tapes[0]?.witness?' · +1 manh mối':'')+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }

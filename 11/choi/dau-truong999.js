@@ -54,7 +54,7 @@ function previewPower(lead){
  return {hp:b.hp*atk/b.atk,atk:hp/b.hp};
 }
 function livePower(){const c=party[active],b=chars[active];return {hp:b.hp*Math.max(1,c.atk/b.atk),atk:Math.max(1,c.maxhp/b.hp)}}
-const short=i=>String(chars[i]?.name||'').replace('QUÁI! ','');
+const short=i=>String(chars[i]?.name||'');
 const face=(i,skin)=>{try{return portraitURL72(i,false,skin)}catch{return 'assets/duy-face.png'}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};

@@ -233,8 +233,9 @@ api.rewardPreview=(canvas,id,evo=false)=>{
  if(!canvas||!data)return false;
  const token={};previewRequests.set(canvas,token);
  if(globalThis.Q16Skins&&id!=='original'){
-  if(!Q16Skins.preview(canvas,id,evo))Q16Skins.ready.then(()=>{
-   if(previewRequests.get(canvas)===token)Q16Skins.preview(canvas,id,evo);
+  const show=()=>evo==='duo'?Q16Skins.duo(canvas,id):Q16Skins.preview(canvas,id,evo);
+  if(!show())Q16Skins.ready.then(()=>{
+   if(previewRequests.get(canvas)===token)show();
   });
   return true;
  }
@@ -313,10 +314,11 @@ const keys=['duy','dung','linh','thien','khang','dacol','hong','khoi'];
 const scenery=zone=>({3:'ban71/z2a.webp',4:'film69/b3.webp',5:'ghost/thuthiem.webp',
  6:'ban71/z2a.webp',7:'ban71/z0a.webp'})[zone.heroes[0]]||'ban71/z0a.webp';
 const fallback=[
- {name:'Xuân Về · Quận 444',heroes:[0,1,2]},
- {name:'Chợ Mù',heroes:[3]},
- {name:'Ngoài Quận 444',heroes:[4]},
- {name:'Phường Tro',heroes:[5]}
+ {name:'Xuân Về',district:'Quận 444',heroes:[0,1,2]},
+ {name:'Chợ Mù',district:'Quận 444',heroes:[6,3]},
+ {name:'Phỉ Thúy',district:'Quận 444',heroes:[7]},
+ {name:'Cống Ngầm',district:'Quận 444',heroes:[4]},
+ {name:'Quận 222',district:'Quận 222',heroes:[5]}
 ];
 const locations=()=>globalThis.Q75?.regions||fallback;
 const unlocked=i=>globalThis.Q75?.unlocked?.(i)??true;
@@ -357,12 +359,12 @@ function show(i){
    nav.innerHTML='<div class="role75" data-who="'+keys[i]+'"><img src="'+portraitURL72(i)+'" alt="">'+
     '<span>'+chars[i].role+'</span><strong>Hỗ trợ · '+chars[i].support+'</strong></div>';
   }else nav.innerHTML=zone.heroes.map(h=>'<button type="button" data-who="'+keys[h]+'" aria-label="'+chars[h].name+(unlocked(h)?'':', chưa mở')+'">'+
-   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['Lê Duy','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol'][h]+'</span>'+
+   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][h]+'</span>'+
    (unlocked(h)?'':padlock)+'</button>').join('');
   nav.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>show(zone.heroes[k]));
  }
  sheet.classList.toggle('solo75',zone.heroes.length===1);
- $s('skinStation75').textContent='Trụ sở '+zone.name;
+ $s('skinStation75').textContent=zone.name===zone.district?zone.name:zone.district+' · '+(zone.heroes[0]===0?'Trụ sở ':'')+zone.name;
  $s('skinHeading444').textContent=chars[i].name;
  $s('skinEvo444').textContent=chars[i].evolution.toUpperCase();
  cvs[1].setAttribute('aria-label','Xem trước '+chars[i].evolution);
@@ -383,7 +385,7 @@ function show(i){
  if(list.children.length===1){
   const info=document.createElement('small');info.textContent=choices().original[1];list.firstElementChild.append(info);
  }
- list.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{preview=b.dataset.skin;move=hasReel(preview)?'skill':move==='skill'?'idle':move;started=performance.now();update()});
+ list.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{preview=b.dataset.skin;if(move==='skill')move='idle';started=performance.now();update()});
  update();
 }
 const base={
@@ -485,6 +487,7 @@ function guestReel(canvas,i,id,t,still){
    progress:p,face:1,height:bird?106:146});
  }finally{c.restore()}
 }
+const swing30=document.createElement('canvas');
 function animate(ms){
  if(!sheet.open)return;
  if(document.getElementById('show16')?.open||document.getElementById('practice18')?.open){raf=requestAnimationFrame(animate);return}
@@ -501,35 +504,27 @@ function animate(ms){
  const ranged=who!=='duy',hero=index(),step=Math.floor(t)%3;
  const p=clamp((t%1)/.62,0,1);
  const run=move==='run',attack=move==='attack',jump=move==='jump';
- if(hero===6||hero===7){
-  const rose=hero===6,flash=attack?Math.sin(Math.PI*p):0;
-  const y=223-(jump&&!still?25*Math.sin(Math.PI*(t%1)):0);
+ const khung=globalThis.Q30Khung,lift=jump&&!still?.12*Math.sin(Math.PI*(t%1)):0;
+ if(khung&&(hero===6||hero===7)&&globalThis.Q27Art){
+  const rose=hero===6,flash=attack?Math.sin(Math.PI*p):0,unit=rose?33:78;
   for(const [j,cv] of cvs.entries()){
-   const c=cv.getContext('2d');
-   c.clearRect(0,0,cv.width,cv.height);
-   // Use the actual combat puppets, scaled to leave room for the jaw and wings.
-   const scale=rose?(j||attack?2.65:4.45):j?2.1:2.32;
-   globalThis.Q27Art?.puppet(c,hero,rose&&(j||attack)?84:130,y,scale,1,run&&!still,jump,1,
-    {t,power:j,action:'j',flash,bite:flash,beat:t*1.6,wings:.45});
+   const pose=(c,k,live)=>Q27Art.puppet(c,hero,0,0,k/unit,1,live&&run&&!still,live&&jump,1,
+    {t:live?t:0,power:j,action:'j',flash:live?flash:0,bite:live?flash:0,beat:live?t*1.6:0,wings:.45});
+   khung.stage(cv,hero+'-'+j,(c,k)=>pose(c,k,true),(c,k)=>pose(c,k,false),{lift,body:rose&&!j?.52:.7,
+    swing:attack?(c,k)=>Q27Art.puppet(c,hero,0,0,k/unit,1,false,false,1,{t:0,power:j,action:'j',flash:1,bite:1,beat:0,wings:.45}):null});
   }
   raf=requestAnimationFrame(animate);return;
  }
- if(globalThis.Q16Skins&&globalThis.Q73Rig&&(preview!=='original'||move!=='skill')){
-  if(move==='skill'){
-   if(Q16Skins.reel($s('reel83'),hero,preview,t,still)){
-    raf=requestAnimationFrame(animate);return;
-   }
-  }else{
-   for(const [j,cv] of cvs.entries()){
-    const c=cv.getContext('2d'),bird=hero===3&&j;
-    const height=bird?98:j?[180*175/172,180,178,98,182,186][hero]:180*(globalThis.QTiLe999?.RATIO[hero]??1);
-    c.clearRect(0,0,cv.width,cv.height);c.save();
-    c.translate(hero===1?123:130,(bird?205:229)-(jump&&!still?22*Math.sin(Math.PI*(t%1)):0));
-    try{globalThis.Q73Rig.draw(c,{actor20:cv,i:hero,skin:preview,evo:!!j,move:attack&&p===1?'idle':move,cycle,progress:jump?t%1:p,time:t,step,height,still,poseOnly:true})}
-    finally{c.restore()}
-   }
-   raf=requestAnimationFrame(animate);return;
+ if(khung&&globalThis.Q73Rig){
+  const pose=attack&&p===1?'idle':move==='skill'?'idle':move;
+  for(const [j,cv] of cvs.entries()){
+   const o={i:hero,skin:preview,evo:!!j,step,poseOnly:true};
+   khung.stage(cv,hero+'-'+preview+'-'+j,
+    (c,k)=>Q73Rig.draw(c,{...o,actor20:cv,move:pose,cycle,progress:jump?t%1:p,time:t,height:k,still}),
+    (c,k)=>Q73Rig.draw(c,{...o,move:'idle',cycle:0,progress:0,time:0,height:k,still:true}),
+    {lift,swing:attack?(c,k)=>{let ok=false;for(let s=0;s<3;s++)for(const q of [.2,.4,.55,.75])ok=Q73Rig.draw(c,{...o,actor20:swing30,step:s,move:'attack',cycle:0,progress:q,time:s+q*.62,height:k,still:false})!==false||ok;return ok}:null});
   }
+  raf=requestAnimationFrame(animate);return;
  }
  if(preview===jet&&globalThis.Q995Jet){
   if(move==='skill')globalThis.Q995Jet.reel($s('reel83'),t,still);
@@ -804,7 +799,7 @@ api.open=(target)=>{
  delete sheet.querySelector('.skinWho444').dataset.station;
  const outfit=rule(target);
  stations();show(outfit?.hero??hero);
- if(outfit){preview=target;if(hasReel(target))move='skill';update()}
+ if(outfit){preview=target;update()}
  $s('teamFrom75').hidden=!(typeof mode!=='undefined'&&mode==='hq'&&globalThis.Q75?.openTeam);
  sheet.showModal();sheet.querySelector('.stations75 [aria-pressed=true]').focus({preventScroll:true});
  started=performance.now();raf=requestAnimationFrame(animate);
@@ -813,7 +808,7 @@ sheet.querySelectorAll('[data-cover981]').forEach(b=>b.onclick=()=>{
  const id=b.dataset.cover981,look=rule(id);
  if(!look)return;
  if(index()!==look.hero)show(look.hero);
- preview=id;move=hasReel(id)?'skill':'idle';started=performance.now();update();
+ preview=id;move='idle';started=performance.now();update();
 });
 sheet.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
  if(b.dataset.move==='skill'&&index()>=6){

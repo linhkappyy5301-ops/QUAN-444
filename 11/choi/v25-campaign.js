@@ -251,7 +251,7 @@ function fight(kind){
  if(kind==='hunt'&&(!s.won||!s.ghost))return
  const frame=D.createElement('iframe');frame.title='Mắt Xanh';inFrame=frame
  b.className='story25fight';b.innerHTML='<button data-escape="true" type="button">Trở lại</button>'
- b.prepend(frame);host().append(b);b.showModal();frame.src='mx/index.html'
+ b.prepend(frame);host().append(b);b.showModal();frame.src='mx/index.html?v=112'
  const abort=()=>{
    leave()
    if(kind==='replay')welcome()
@@ -306,7 +306,7 @@ function open(){
  let cta=(gateReady()?button('gate','Truy nã Bảy Móc',true):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
    (first()&&a.full?button('rematch',s.won?'Tái đấu':'Về nhà',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
    (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
- const titles={weeks:'Bốn tuần',heart:'Trái tim nhỏ',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'Lê Duy',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',argue:'Cãi nhau',regret:'Cú rơi',chosen:'Được chọn',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',home:'Mở cổng',morning:'Bữa sáng'}
+ const titles={weeks:'Bốn tuần',heart:'Trái tim nhỏ',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',argue:'Cãi nhau',regret:'Cú rơi',chosen:'Được chọn',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',home:'Mở cổng',morning:'Bữa sáng'}
  let list=s.seen.filter(k=>titles[k])
  for(const k of list)events[k]=()=>scene(k,open,false)
  display('<section><small>'+(!m.finished?'Tuần '+m.week+'/4   ·   Ngày '+m.day+'/28   ·   Còn '+m.left+' buổi':'Tự do   ·   Bộ gốc '+a.count+'/'+a.total)+'</small><h2>'+state+'</h2><div class="track25"><i style="width:'+(m.finished?100:m.turn/56*100)+'%"></i></div><p>'+guidance+'</p>'+(!s.won&&(prediction()||armor())?'<small>'+[armor()?'Xưởng Sắt  +'+armor()+' máu khi đấu Mắt Xanh':'',prediction()?'Mắt Xanh nhớ cú lướt bên '+(prediction()>0?'phải':'trái'):''].filter(Boolean).join('  ·  ')+'</small>':'')+

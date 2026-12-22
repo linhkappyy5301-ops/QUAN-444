@@ -146,37 +146,37 @@ function stepLater(){
 const MOC=[
  [ // Lê Duy
   [{n:'Vệt Máu',t:'Đường lao để lại vệt máu 3 giây: địch đứng trên vệt chảy máu (40% công mỗi giây).'},
-   {n:'Huyết Bộc',t:'Đến nơi, máu văng tung tóe: địch quanh 130 chịu 150% công và chảy máu 4 giây. Kẻ chết khi đang chảy máu văng máu sang tối đa 3 địch gần.'}],
+   {n:'Huyết Bộc',t:'Tới nơi nổ 150% công và chảy máu. Địch chết lây máu sang 3 con gần.'}],
   [{n:'Vòng Lửa',t:'Chạm đất thắp vòng lửa bán kính 120 cháy 4 giây (50% công mỗi giây, đốt cả trùm).'},
-   {n:'Địa Ngục Trảo',t:'0,6 giây sau cú giáng, mặt đất nứt thêm một sóng chấn (bán kính 170, 160% công, choáng). Cuồng Huyết kéo dài 4 giây thay vì 2.'}]
+   {n:'Địa Ngục Trảo',t:'Đất nứt thêm một sóng 160% công, choáng. Cuồng Huyết kéo dài 4 giây.'}]
  ],
  [ // Khứa Dũng
-  [{n:'Flash Tàn Cuộc',t:'Khi dị thể hết giờ, nó nổ một chớp flash: 120% công và choáng 1,5 giây mọi địch quanh 150.'},
-   {n:'Flash Liên Hoàn',t:'Khi dị thể còn đứng, cứ 2 giây Dũng chớp flash quanh nó: đánh dấu và choáng 0,6 giây mọi địch quanh 130.'}],
-  [{n:'Đổi Nóng',t:'Đổi dị thể khi đang có dị thể sẽ thay hình nó tại chỗ và cộng thêm 3 giây (1 lần cho mỗi lần gọi).'},
-   {n:'Chụp Tập Thể',t:'Mỗi lần đổi dị thể bấm một kiểu ảnh tập thể: 120% công và đánh dấu mọi địch quanh 200 (chờ 4 giây).'}]
+  [{n:'Flash Tàn Cuộc',t:'Dị thể hết giờ thì nổ flash: 120% công, choáng 1,5 giây.'},
+   {n:'Flash Liên Hoàn',t:'Cứ 2 giây chớp flash quanh dị thể: đánh dấu, choáng 0,6 giây.'}],
+  [{n:'Đổi Nóng',t:'Đổi ngay khi dị thể còn đứng: thay tại chỗ, thêm 3 giây (1 lần).'},
+   {n:'Chụp Tập Thể',t:'Đổi dị thể thì chụp cả đám: 120% công, đánh dấu (chờ 4 giây).'}]
  ],
  [ // Phương Linh
-  [{n:'Liên Hoàn',t:'Cứ lần dùng U thứ 3, tinh thể bùng thêm một lần nữa sau 0,35 giây, miễn phí, đủ hiệu lực.'},
-   {n:'Mưa Pha Lê',t:'Mỗi lần dùng U để lại vùng pha lê 4 giây (bán kính 140): địch trong vùng buốt lạnh, bị khựng; Linh đứng trong vùng hồi 4% máu mỗi giây.'}],
-  [{n:'Dư Quang',t:'Đổi tinh thể bắn một mảnh pha lê màu mới: 60% công, đóng băng 0,8 giây quanh 90 (chờ 3 giây).'},
-   {n:'Song Tinh',t:'Lần U kế tiếp trong 4 giây sau khi đổi kích hoạt CẢ tinh thể mới lẫn tinh thể trước đó.'}]
+  [{n:'Liên Hoàn',t:'Lần dùng U thứ 3 bùng thêm một lần miễn phí.'},
+   {n:'Mưa Pha Lê',t:'U để lại vùng pha lê 4 giây: địch bị khựng, Linh hồi 4% máu/giây.'}],
+  [{n:'Dư Quang',t:'Đổi tinh thể thì bắn một mảnh: 60% công, đóng băng 0,8 giây.'},
+   {n:'Song Tinh',t:'Đổi xong dùng U trong 4 giây: kích hoạt cả hai tinh thể.'}]
  ],
  [ // Thiện Tori
-  [{n:'Dao Bóng',t:'Vào Ẩn mình, Thiện tung 4 dao bóng vào 4 địch gần nhất trong 170: 70% công mỗi dao và gắn dấu dao.'},
-   {n:'Sát Thủ',t:'Đòn đầu tiên từ bóng tối gây ×3 sát thương. Nếu hạ được địch, Ẩn mình hồi ngay còn 1 giây.'}],
+  [{n:'Dao Bóng',t:'Vào Ẩn mình thì tung 4 dao, 70% công mỗi dao và gắn dấu.'},
+   {n:'Sát Thủ',t:'Đòn đầu từ bóng tối ×3. Hạ được địch thì hồi Ẩn mình ngay.'}],
   [{n:'Ảnh Phân Thân',t:'Để lại một phân thân ở điểm xuất phát; 1 giây sau nó nổ: 120% công quanh 110.'},
    {n:'Liên Ảnh',t:'Đến nơi, Thiện nảy tiếp sang 2 địch gần (tầm 230), mỗi cú 90% công và choáng.'}]
  ],
  [ // Lâm Di Khang
-  [{n:'Đèn Không Tắt',t:'Đèn lồng ở lại chỗ thắp 4 giây: địch quanh 130 cháy (45% công mỗi giây) và dính bướm.'},
-   {n:'Hỏa Ngục Bướm',t:'Mọi địch đang dính bướm trong tầm 500 nổ lửa: 120% công quanh 80 và cháy 3 giây, lan sang địch đứng cạnh.'}],
+  [{n:'Đèn Không Tắt',t:'Đèn ở lại 4 giây: đốt 45% công/giây và gắn bướm.'},
+   {n:'Hỏa Ngục Bướm',t:'Địch dính bướm nổ lửa 120% công, cháy lan sang con bên cạnh.'}],
   [{n:'Xác Nổ',t:'Khi xác sống tan, nó nổ: 200% công quanh 140 và cháy 3 giây.'},
-   {n:'Vua Xác',t:'Cứ 2 giây xác sống gầm, kéo địch quanh 200 lại gần và choáng 0,5 giây. Khang nhận ít hơn 25% sát thương khi xác còn đứng.'}]
+   {n:'Vua Xác',t:'Cứ 2 giây xác sống kéo và choáng địch. Khang giảm 25% sát thương nhận.'}]
  ],
  [ // Dacol
   [{n:'Sóng Dội',t:'Cuối cú lướt dội một sóng âm: 110% công quanh 120 và hất lùi.'},
-   {n:'Lặng Thinh',t:'Trong lúc ẩn thân, mỗi 0,6 giây Dacol tự tích 1 dấu Nanh Bạc (tối đa 3) và địch quanh 150 trúng độc.'}],
+   {n:'Lặng Thinh',t:'Lúc ẩn thân, mỗi 0,6 giây thêm 1 dấu Nanh Bạc và gây độc.'}],
   [{n:'Dây Bóng',t:'Siết Bóng kéo mọi địch bị trói lại sát Dacol, gom thành một cụm.'},
    {n:'Bóp Nghẹt',t:'Siết đủ 3 dấu hạ gục ngay địch thường còn ≤35% máu; trùm chịu thêm 300% công.'}]
  ]
@@ -350,7 +350,7 @@ hitBoss=function(n,own=true){
 // THỬ THÁCH TỐC CHIẾN & BAN PHƯỚC
 // =====================================================================
 const BLESS=[
- {id:'mang',n:'Mạng Thứ Hai',t:'Lần đầu gục ngã: đứng dậy với 60% máu, bất tử 2 giây, sóng xung kích hất văng địch.',c:'#ff9db0'},
+ {id:'mang',n:'Mạng Thứ Hai',t:'Gục lần đầu thì đứng dậy với 60% máu, bất tử 2 giây.',c:'#ff9db0'},
  {id:'song',n:'Song Chiêu',t:'Mỗi chiêu U/I dùng lại được ngay 1 lần nữa, miễn phí, trong 4 giây.',c:'#ffd36b'},
  {id:'cuong',n:'Cuồng Phong',t:'+45% sát thương mọi đòn, đánh thường nhanh hơn 30%.',c:'#ff7a4a'},
  {id:'huyet',n:'Huyết Khế',t:'Hồi đầy máu ngay. Mọi đòn của mình hút 8% sát thương thành máu.',c:'#ff5a6e'},

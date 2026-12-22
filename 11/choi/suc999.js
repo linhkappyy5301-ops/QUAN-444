@@ -1,12 +1,12 @@
 /* QUẬN 444 · 9.9.9 · SỨC MẠNH & CHIÊU
-   1. Nâng chỉ số 5 mốc theo đường cong (Lê Duy: 135→600 máu, 26→400 công). Người khác theo
+   1. Nâng chỉ số 5 mốc theo đường cong (QUÁI! lêDUY: 135→600 máu, 26→400 công). Người khác theo
       cùng tỉ lệ với chỉ số gốc của mình. Áp cho CẢ ĐỘI khi vào kèo (hỗ trợ cũng mạnh lên).
    2. Quái tăng theo hạng kèo: máu × đường cong công, đòn × đường cong máu, ứng với mốc nâng
       mà người chơi nên có ở hạng đó (F=0 … A/S=5). Trùm S ≈ 10–20k máu. Đấu trường, phòng tập
       và kèo luyện không áp.
    3. Chiêu: mỗi nhân vật 2 ô, mỗi ô 5 cấp. Mỗi cấp tăng sát thương của chiêu và giảm hồi chiêu.
       Mở ô 2 và nâng cấp chiêu nằm chung trong bảng Luyện chiêu.
-   4. Lê Duy: hút máu theo mốc nâng (5% → 25% sát thương gây ra), chiêu 1 lao tới địch XA NHẤT,
+   4. QUÁI! lêDUY: hút máu theo mốc nâng (5% → 25% sát thương gây ra), chiêu 1 lao tới địch XA NHẤT,
       chiêu 2 nhảy xuống địch MẠNH NHẤT (miễn sát thương, rồi Cuồng Huyết 2 giây).
    Cấp chiêu lưu ở q444-chieu-v1 (theo tài khoản). Mọi con số là ĐỀ XUẤT chờ chủ dự án duyệt. */
 (()=>{
@@ -199,22 +199,22 @@ update=function(dt){
 // ---------- Mô tả chiêu chi tiết ----------
 const pct=x=>Math.round(x*100)+'%';
 const DESC=[
- [{name:'Đột kích Huyết Sắt',tag:'U · Lao',text:'Lao thẳng tới kẻ địch XA NHẤT mà Duy nhìn thấy trong tầm 420 (dạng Quái 520). Trong lúc lao gần như không thể bị đánh. Cú đâm gây 170% công (Quái 260%) và làm choáng 1,25 giây (trùm 0,6 giây).',meta:'25 EN · hồi 6 giây'},
-  {name:'Giáng Trảo',tag:'I · Nhảy',text:'Nhảy vọt lên rồi giáng xuống kẻ địch MẠNH NHẤT trong tầm 420 (Quái 520), ưu tiên trùm. Miễn mọi sát thương trong lúc bay và thêm 1 giây sau khi chạm đất. Cú giáng gây 200% công (Quái 260%) cho mọi địch quanh điểm rơi và làm choáng. Sau đó 2 giây CUỒNG HUYẾT: mọi đòn của Duy nhân sát thương.',meta:'22 EN · hồi 5 giây',extra:l=>'Cuồng Huyết ×'+String(2+.25*(l-1)).replace('.',',')}],
- [{name:'Triệu hồi dị thể',tag:'U · Gọi',text:'Gọi dị thể đã quét chiến đấu cùng đội trong 10 giây. Nó tự tìm địch gần nhất. Mỗi địch nó hạ hồi 12 HP cho Dũng. Cấp chiêu tăng sát thương của dị thể.',meta:'32 EN · hồi 12 giây'},
-  {name:'Đổi dị thể',tag:'I · Đổi',text:'Chọn hồ sơ dị thể sẽ được gọi ở lần Triệu hồi kế tiếp. Không tốn EN. Mỗi cấp tăng thêm 4% sức mạnh và giảm 4% hồi chiêu cho Triệu hồi.',meta:'Miễn phí'}],
- [{name:'Thạch Anh Trắng',tag:'U · Tinh thể',text:'Dùng tinh thể đang chọn. Trắng: khiên 5 giây và kết tinh (đóng băng) mọi địch trong tầm 180. Tím: nổ 145% công quanh Linh, làm choáng. Xanh: hồi 22 HP, đóng băng và bắn 80% công vào địch gần nhất trong tầm 240.',meta:'22 EN · hồi 8 giây'},
-  {name:'Đổi tinh thể',tag:'I · Đổi',text:'Xoay vòng Trắng → Tím → Xanh. Không tốn EN. Mỗi cấp tăng thêm 4% sức mạnh và giảm 4% hồi chiêu cho Thạch Anh.',meta:'Miễn phí'}],
- [{name:'Ẩn mình',tag:'U · Tàng hình',text:'Biến vào bóng tối, né mọi đòn trong 2 giây. Phi dao và Xuyên ảnh tung ra từ bóng tối mạnh hơn; cấp chiêu nhân thêm sát thương mọi đòn trong 2 giây đó.',meta:'22 EN · hồi 6 giây'},
-  {name:'Xuyên ảnh',tag:'I · Lao chém',text:'Lao tới quái trong tầm 280 và chém choáng. Nếu mục tiêu đang dính dấu dao, tầm lao tăng lên 400.',meta:'26 EN · hồi 5 giây'}],
- [{name:'Lên đèn',tag:'U · Lửa',text:'Thắp đèn lồng thiêu quái xung quanh. Quái dính bướm Thiêu thân chịu thêm sát thương, kể cả ở xa tới tầm 500.',meta:'28 EN · hồi 7 giây'},
-  {name:'Gọi xác',tag:'I · Gọi',text:'Dựng một xác sống đánh cùng đội trong 10 giây. Nó ưu tiên lao vào quái dính bướm. Cấp chiêu tăng sát thương của xác.',meta:'32 EN · hồi 12 giây'}],
- [{name:'Mất Sóng',tag:'U · Lướt',text:'Lướt theo hướng đang đi rồi ẩn thân 2 giây. Cấp chiêu nhân thêm sát thương mọi đòn trong lúc ẩn.',meta:'22 EN · hồi 6 giây'},
-  {name:'Siết Bóng',tag:'I · Trói',text:'Cần 1–3 dấu Nanh Bạc trên địch. Trói dị thể trong tầm 220; càng nhiều dấu, siết càng lâu và càng đau.',meta:'26 EN · hồi 5 giây'}],
- [{name:'Chừa chỗ',tag:'U · Ghế',text:'Đặt ghế, bấm U lần nữa để quay về và kéo dị thể. Về giữa giây thứ ba và thứ tư để hồi ngay Cắn bóng.',meta:'14 EN · hồi 2,9 giây sau khi về'},
-  {name:'Cắn bóng',tag:'I · Cắn',text:'Hàm áo mưa cắn dọc đường đến ghế. Trong 1,45 giây sau khi về, cắn thành vòng quanh ghế.',meta:'20 EN · hồi 2,35 giây'}],
- [{name:'Bè cho anh',tag:'U · Nhịp',text:'Thả bàn phím vọng âm bốn phách. Đứng cạnh bàn phím để hồi máu. Đánh theo phách để mở mặt nạ.',meta:'16 EN · hồi 4,375 giây'},
-  {name:'Đàn rơi',tag:'I · Nện',text:'Đại phong cầm rơi xuống sau một phách. Khi đeo mặt nạ, gọi thêm một cây đàn trên bàn phím đặt cách xa.',meta:'22 EN · hồi 3,75 giây'}]
+ [{name:'Đột kích Huyết Sắt',tag:'U · Lao',text:'Lao tới địch xa nhất, gây 170% công (Quái 260%) và choáng. Gần như bất tử khi lao.',meta:'25 EN · hồi 6 giây'},
+  {name:'Giáng Trảo',tag:'I · Nhảy',text:'Giáng xuống địch mạnh nhất, 200% công (Quái 260%) và choáng. Miễn thương khi bay, sau đó tăng công 2 giây.',meta:'22 EN · hồi 5 giây',extra:l=>'Cuồng Huyết ×'+String(2+.25*(l-1)).replace('.',',')}],
+ [{name:'Triệu hồi dị thể',tag:'U · Gọi',text:'Gọi dị thể đã quét đánh cùng 10 giây. Mỗi địch nó hạ hồi 12 HP.',meta:'32 EN · hồi 12 giây'},
+  {name:'Đổi dị thể',tag:'I · Đổi',text:'Chọn dị thể cho lần gọi tới. Mỗi cấp: Triệu hồi +4% sức mạnh, −4% hồi chiêu.',meta:'Miễn phí'}],
+ [{name:'Thạch Anh Trắng',tag:'U · Tinh thể',text:'Trắng: khiên, đóng băng. Tím: nổ 145% công. Xanh: hồi 22 HP, bắn 80% công.',meta:'22 EN · hồi 8 giây'},
+  {name:'Đổi tinh thể',tag:'I · Đổi',text:'Đổi Trắng → Tím → Xanh. Mỗi cấp: Thạch Anh +4% sức mạnh, −4% hồi chiêu.',meta:'Miễn phí'}],
+ [{name:'Ẩn mình',tag:'U · Tàng hình',text:'Ẩn mình, né mọi đòn 2 giây. Đánh từ bóng tối mạnh hơn.',meta:'22 EN · hồi 6 giây'},
+  {name:'Xuyên ảnh',tag:'I · Lao chém',text:'Lao tới chém choáng. Mục tiêu dính dấu dao thì lao xa hơn.',meta:'26 EN · hồi 5 giây'}],
+ [{name:'Lên đèn',tag:'U · Lửa',text:'Thắp đèn đốt quái quanh mình. Quái dính bướm đau hơn, ở xa vẫn trúng.',meta:'28 EN · hồi 7 giây'},
+  {name:'Gọi xác',tag:'I · Gọi',text:'Gọi xác sống đánh cùng 10 giây, ưu tiên quái dính bướm.',meta:'32 EN · hồi 12 giây'}],
+ [{name:'Mất Sóng',tag:'U · Lướt',text:'Lướt rồi ẩn thân 2 giây. Đánh lúc ẩn mạnh hơn.',meta:'22 EN · hồi 6 giây'},
+  {name:'Siết Bóng',tag:'I · Trói',text:'Trói địch có dấu Nanh Bạc. Càng nhiều dấu (tối đa 3) càng đau.',meta:'26 EN · hồi 5 giây'}],
+ [{name:'Chừa chỗ',tag:'U · Ghế',text:'Đặt ghế, bấm U lần nữa để về và kéo quái. Về đúng nhịp thứ tư: hồi Cắn bóng.',meta:'14 EN · hồi 2,9 giây sau khi về'},
+  {name:'Cắn bóng',tag:'I · Cắn',text:'Hàm cắn dọc đường tới ghế. Vừa về ghế thì cắn một vòng.',meta:'20 EN · hồi 2,35 giây'}],
+ [{name:'Bè cho anh',tag:'U · Nhịp',text:'Đứng cạnh bàn phím để hồi máu. Đánh đúng phách để mở mặt nạ.',meta:'16 EN · hồi 4,375 giây'},
+  {name:'Đàn rơi',tag:'I · Nện',text:'Đàn rơi xuống sau một phách. Đeo mặt nạ thì gọi thêm một cây.',meta:'22 EN · hồi 3,75 giây'}]
 ];
 function effectLine(i,j,l){
  if(swapper(i,j))return '+'+(4*(l-1))+'% sức mạnh · −'+(4*(l-1))+'% hồi chiêu cho chiêu 1';
@@ -223,7 +223,7 @@ function effectLine(i,j,l){
 }
 
 // ---------- Bảng Luyện chiêu: tab CHIÊU ----------
-const NAMES=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function heroNow(tree){
  const n=tree.querySelector('#treeRoot992 b')?.textContent?.trim()||'';
@@ -267,8 +267,8 @@ function card(i,j){
 }
 function panel(tree){
  const i=heroNow(tree),L=lvOf(i);
- const duy=i===0?'<p class="k9passive"><b>Nội tại · Máu Sắt</b> Mọi đòn của Duy hút '+pct(STEAL[L])+' sát thương gây ra thành máu (mốc nâng '+L+'/5; mỗi mốc +5%, tối đa 25%).</p>':'';
- return '<div class="k9head"><b>'+esc(NAMES[i])+'</b><span>Chỉ số mốc '+L+'/5 · Máu '+hpAt(i)+' · Công '+atkAt(i)+' · Còn '+G.QTien999.balance(LD.coins)+' · '+LD.crystals+' tiêu bản</span></div>'+duy+
+ const duy=i===0?'<p class="k9passive"><b>Nội tại · Máu Sắt</b> Mỗi đòn hút '+pct(STEAL[L])+' sát thương thành máu (tối đa 25%).</p>':'';
+ return '<div class="k9head"><b>'+esc(NAMES[i])+'</b><span>Máu '+hpAt(i)+' · Công '+atkAt(i)+'</span></div>'+duy+
   '<div class="k9grid">'+card(i,0)+card(i,1)+'</div><p class="k9note" role="status"></p>';
 }
 function mount(){

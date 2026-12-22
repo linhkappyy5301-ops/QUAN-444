@@ -6,7 +6,7 @@
  const weekly=[
   {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:1500},
   {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:900},
-  {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:1200}
+  {k:'mark',n:6,t:'Quét rồi hạ 6 quái',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:1200}
  ];
  const weekChest={xu:2500};
  const targets82={
@@ -110,28 +110,28 @@
   a.counters&&'phản đòn '+a.counters+' lần',a.hits&&'đánh trúng '+a.hits+' đòn ở dạng chim'
  ].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())));
  const catalog=[
-  ['lan-go-cua',0,2,1,'người','Mở Lê Duy để nhận áo Chợ Tắt Đèn.',()=>+hero(0)],
+  ['lan-go-cua',0,2,1,'người','Mở QUÁI! lêDUY để nhận áo Chợ Tắt Đèn.',()=>+hero(0)],
   ['rap-deo-vai',1,2,1,'người','Mở Khứa Dũng để nhận áo Chợ Tắt Đèn.',()=>+hero(1)],
   ['dieu-ca-nguoc-gio',2,2,1,'người','Mở Phương Linh để nhận áo Chợ Tắt Đèn.',()=>+hero(2)],
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào B3 hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,3,'mẫu','Quét 3 tiêu bản trong hợp đồng.'],
   ['linh-bang',2,0,6,'lọ','Nhặt 6 tiêu bản trong hợp đồng.'],
-  ['hac-hoa',0,1,2,'kèo','Duy dẫn đội thắng 2 hợp đồng.'],
+  ['hac-hoa',0,1,2,'kèo','QUÁI! lêDUY dẫn đội thắng 2 hợp đồng.'],
   ['dung-hao',1,1,4,'chuyến','Giao cơm thành công 4 chuyến.',()=>G.Q72Life?.deliveries?.()],
   ['linh-hoa',2,1,14,'quái','Linh dẫn đội hạ 14 dị thể.'],
-  ['qua-tai',0,2,12,'quái','Hạ 12 dị thể khi Duy đang hóa quái.'],
+  ['qua-tai',0,2,12,'quái','Hạ 12 dị thể khi QUÁI! lêDUY đang hóa quái.'],
   ['dung-long',1,2,9,'quái','Dũng dẫn đội hạ 9 quái còn dấu quét.'],
   ['linh-loi',2,2,14,'lần','Linh ra chiêu tốn năng lượng 14 lần.'],
   [legends.guard,0,3,2,'dị bản','Hoàn thành tuyến Rách Dị Bản. Quyền sở hữu cũ được giữ nguyên.'],
-  [legends.fury,0,3,2,'kèo S','Duy dẫn đội, hóa quái và đạt Frenzy ×4.'],
+  [legends.fury,0,3,2,'kèo S','QUÁI! lêDUY dẫn đội, hóa quái và đạt Frenzy ×4.'],
   [legends.ice,2,3,2,'kèo S','Linh dẫn đội, hạ 2 quái đang đóng băng.'],
   [legends.bind,5,3,2,'kèo S','Dacol dẫn đội, tiến hóa và Siết Bóng đủ 3 dấu.'],
   [legends.knife,3,3,2,'kèo S','Thiện dẫn đội, 1 lần phi dao trúng từ Ẩn mình.'],
   [jet,3,3,sorties.length,'phi vụ','Én Siêu Thanh · Cánh phản lực plasma'],
   [legends.lantern,4,3,2,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
-  ['ben-cang',0,4,12,'mốc','Nhận công 4 dấu hoặc xong 3 việc tuần. Lấy bên cao hơn, mỗi tuần 3 mốc. Duy thắng kèo S thêm 1 mốc.',port],
+  ['ben-cang',0,4,12,'mốc','Công tuần hoặc việc tuần: tối đa 3 mốc mỗi tuần. Thắng kèo S: thêm 1.',port],
   ['trang-non',2,4,6,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
-  ['xuan-ve',0,4,2,'kèo S','Duy dẫn đội và hóa quái mỗi kèo.'],
+  ['xuan-ve',0,4,2,'kèo S','QUÁI! lêDUY dẫn đội và hóa quái mỗi kèo.'],
   [fate,0,5,lamps.length,'đèn','Ánh đèn hy vọng · Hóa thân sáu tay'],
   [doom,0,5,curses.length,'lời nguyền','Đọa quỷ · Giáp gai và đuôi lưỡi hái']
  ];
@@ -173,12 +173,12 @@
   let steps=!owned&&tier===3?'Thắng '+have+'/'+need+' kèo S':'';
   if(id===fate&&!owned){
    steps=have+'/'+need+' đèn · '+lamps[have][0];
-   goal='Duy dẫn kèo S · Thử thách Huyền Thoại, hóa quái. '+lamps993[have]+'.';
+   goal='QUÁI! lêDUY dẫn kèo S · Thử thách Huyền Thoại, hóa quái. '+lamps993[have]+'.';
   }
   if(id===doom&&!owned){
    steps=have+'/'+need+' lời nguyền · '+curses[have][0];
    const task=curses994[have];
-   goal='Duy dẫn kèo S · Thử thách Huyền Thoại. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
+   goal='QUÁI! lêDUY dẫn kèo S · Thử thách Huyền Thoại. Khi hóa quái, '+task[0].toLowerCase()+task.slice(1)+'.';
   }
   if(id===jet&&!owned){
    steps=have+'/'+need+' phi vụ · '+sorties[have].name;

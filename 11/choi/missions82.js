@@ -5,7 +5,7 @@
  const by=id=>D.getElementById(id),book=D.createElement('dialog');
  const tabs={day:'Hôm nay',week:'Tuần',prizes:'Phần thưởng',skills:'Chiêu',hunt:'Tiêu bản'};
  const ids=Object.keys(P.hunts),count=()=>ids.filter(P.got).length;
- const cast=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
+ const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
  const full=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
  const weeklyOutfit='ben-cang';
  const cuts=['ban71/z2a','ghost/thuthiem','xuan-ve','ban71/z0a','film69/b3'];
@@ -30,7 +30,7 @@
  const actor=(i,cls='')=>'<img data-actor82="'+i+'" class="actor82 '+cls+'" alt="" src="'+(G.Q444Skins?.standing?.(i)||'assets/'+full[i])+'">';
  const art=id=>id==='mom'?'<img alt="" src="assets/boss.png">':'<canvas width="320" height="320" data-frame788="'+P.hunts[id].art+'" aria-hidden="true"></canvas>';
  const beast='bao-luc-va-nghe-thuat';
- const preview=id=>'<canvas data-look82="'+id+'" width="'+(id===beast?420:250)+'" height="370" aria-hidden="true"></canvas>';
+ const preview=(id,big=false)=>'<canvas data-look82="'+id+'" width="'+(big?560:250)+'" height="370" aria-hidden="true"></canvas>';
  const meter=(n,m)=>'<i class="track82" aria-hidden="true"><i style="width:'+Math.min(100,100*n/m)+'%"></i></i>';
  const label=(a,b)=>'<div class="label82"><b>'+a+'</b><span>'+b+'</span></div>';
  const action=(id,title,disabled=false)=>btn(id,title+(disabled?'':icon('next')),'go82',disabled);
@@ -55,10 +55,10 @@
   const full=done===3,chest=w?P.weekChest:acc.CHEST;
   const nextStep=!full?action('play','Đánh nhanh'):P.buyable(lead)?action('skills','Mở chiêu I'):
    !w&&P.weekRows().some(o=>!o.done)?action('week','Việc tuần'):action('prizes','Trang phục');
-  const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit),port.owned?'Đã có trong tủ đồ của Duy.':port.goal+'<br>'+port.steps,action('look0','Xem trang phục')):
+  const cover=w?banner('Trang phục · '+port.rarity,port.name,preview(weeklyOutfit,true),port.owned?'Đã có trong tủ đồ của QUÁI! lêDUY.':(G.Q30Gon?.on?port.steps:port.goal+'<br>'+port.steps),action('look0','Xem trang phục')):
    !hero(2)?banner('Đồng đội · '+G.Q75.progress(2),'Phương Linh',actor(0,'duy82')+actor(2,'linh82'),G.Q75.condition(2),action('play','Nhận kèo'),'meet82'):
    banner('Đội Xuân Về',cast[lead],actor(lead),P.hasSecond(lead)?'Cả hai ô chiêu đã mở.':P.buyable(lead)?'Đã đủ điều kiện mở chiêu thứ hai.':credits()&&LD.coins<P.price?'Còn thiếu '+(P.price-LD.coins)+' xu để mở chiêu I.':'Làm nhiệm vụ để mở chiêu thứ hai.',action('skills','Xếp chiêu'));
-  return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'0h thứ Hai · giờ máy':'0h mỗi ngày · giờ máy')+
+  return cover+page(label(w?'Tuần này':'Việc hôm nay',w?'Mới mỗi thứ Hai':'Mới mỗi ngày')+
    '<div class="list82">'+list.map(o=>'<article class="order82 '+(o.done?'done82':'')+'"><i>'+icon(o.done?'check':o.k)+'</i>'+
     '<div><strong>'+o.t+'</strong><p>'+(o.hint||hint[o.k])+'</p>'+meter(o.have,o.n)+'</div>'+
     '<div class="amount82"><b>'+(o.done?'Đã nhận':o.have+'/'+o.n)+'</b><small>'+payout(w?o:acc.ORDER_PAY)+'</small></div></article>').join('')+'</div>'+
@@ -78,10 +78,10 @@
   const progress=shown.storyAward?'Đã nhận ở cổng · '+have+'/'+need+' '+unit:owned?(hero(owner)?'Đã mở vĩnh viễn':'Đã nhận · Cần mở '+cast[owner]):shown.steps||have+'/'+need+' '+unit;
   const cover=team?banner('Đồng đội · '+(h==null?'8/8':G.Q75.progress(i)),h==null?'Đủ 8 thành viên':cast[i],actor(i),
    h==null?'Cả đội đã sẵn sàng.':G.Q75.condition(i),h===2?action('play','Nhận kèo'):action('team','Xem đội'),'dossier85'):
-   banner(cast[owner]+' · '+rarity,name,preview(shown.id),goal,
+   banner(cast[owner]+' · '+rarity,name,preview(shown.id,true),goal,
     '<div class="progress85">'+icon(owned?'check':'lock')+progress+meter(have,need)+'</div>'+
     action('p-preview',owned&&hero(owner)?'Mở tủ đồ':'Xem thử'),'dossier85');
-  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'][k]+'<small>'+tally(of(j))+'</small></span>',
+  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][k]+'<small>'+tally(of(j))+'</small></span>',
    '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
   const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
     '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',
@@ -147,9 +147,9 @@
   for(const b of book.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===pane));
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
-  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.dataset.look82===beast||cv.dataset.look82==='thien-menh-anh-hung'||cv.dataset.look82==='khong-ngay-tro-ve'||cv.dataset.look82==='en-sieu-thanh');
+  for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.width>300&&'duo');
   G.Q78Album?.illustrate(desk);
-  note.textContent=P.storageError?'Máy hết chỗ lưu. Chưa ghi được thay đổi.':message||foot();
+  note.textContent=P.storageError?'Máy hết chỗ lưu. Chưa ghi được thay đổi.':message||(G.Q30Gon?.on?'':foot());
   note.classList.toggle('good82',!!message);
   const target=[...book.querySelectorAll('button:enabled')].find(b=>b.dataset.do===focus);
   (target||book.querySelector('[data-pane="'+pane+'"]')).focus({preventScroll:true});

@@ -713,13 +713,28 @@ function preview(canvas,id,evo=false){
  const box=G.Q19Press&&stillBounds(i,id,evo);
  if(box){
   const height=Math.min(h*(bird?.67:.87),w*.94/box.w,h*.91/box.h);
-  c.save();c.translate(w*.5-box.x*height,h*.5-box.y*height);
+  // Feet share one line in every still. Birds keep to the middle.
+  c.save();c.translate(w*.5-box.x*height,(bird?h*.5:h*.96-box.h*height*.5)-box.y*height);
   try{return draw(c,{i,skin:id,height,evo,move:'idle',still:true,poseOnly:true})}
   finally{c.restore()}
  }
  const height=Math.min(w*(bird?.69:i===4&&evo?.88:1.08),h*(bird?.67:.87));
  c.save();c.translate(w*(bird?.5:.53),(h+height)*.5+(bird?(id===J?.5:.16)*height:0));
  try{return draw(c,{i,skin:id,height,evo,still:true})}finally{c.restore()}
+}
+// Both forms in one frame, using the wardrobe's standard for size and floor.
+function duo(canvas,id){
+ const i=[0,1,2,3,4,5].find(j=>G.Q444Skins.skinIds(j).includes(id)),K=G.Q30Khung;
+ if(i==null||id==='original'||loadingPress||!K)return preview(canvas,id,false);
+ const c=canvas.getContext('2d'),w=canvas.width/2,h=canvas.height;let ok=true;
+ c.clearRect(0,0,w*2,h);
+ for(const j of [0,1]){
+  const rest=(p,k)=>draw(p,{i,skin:id,evo:!!j,move:'idle',height:k,still:true,poseOnly:true});
+  const at=K.place(K.bounds('duo-'+id+'-'+j,rest),w,h,{top:.05,body:.8});
+  c.save();c.translate(w*j+at.x,at.y);
+  try{ok=rest(c,at.k)!==false&&ok}finally{c.restore()}
+ }
+ return ok;
 }
 function reel(canvas,i,id,time,still){
  if(!G.Q16FX||!themes[id])return false;
@@ -738,5 +753,5 @@ function reel(canvas,i,id,time,still){
 let loadingPress=!!G.Q19Press?.ready;
 const prints=Promise.resolve(G.Q19Press?.ready).catch(()=>false).finally(()=>{loadingPress=false;setTimeout(()=>{outlines.clear();portraits.clear();G.Q444Skins?.refresh?.();document.dispatchEvent(new Event('q30skins'))},0)});
 const ready=Promise.all([G.Q15Team?.ready,G.Q16Cast?.ready,G.Q18Tailor?.ready,G.Q18Other?.ready,prints,G.Q27Skins?.ready]);
-G.Q16Skins=Object.freeze({draw,current,preview,portrait,reel,ready,drummer});
+G.Q16Skins=Object.freeze({draw,current,preview,duo,portrait,reel,ready,drummer});
 })();

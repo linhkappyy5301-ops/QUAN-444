@@ -51,7 +51,7 @@
  const $=x=>film.querySelector(x),view=$('.scope15 canvas'),rear=$('.stamp15 canvas'),paper=$('.paper15 canvas'),
        note=$('.paper15 p'),small=matchMedia('(prefers-reduced-motion: reduce)');
  const captions=['Duy đứng kế… Duy?','Ủa, ai cầm máy?','Linh đi với ai vậy?','Ủa, tới bốn người lận?'];
- const faces=['Lê Duy','Quái Lê Duy','Khứa Dũng','Phương Linh'].map((s,n)=>{
+ const faces=['QUÁI! lêDUY','QUÁI! lêDUY · Dạng quái','Khứa Dũng','Phương Linh'].map((s,n)=>{
    const b=button('',()=>select(n));b.title=s;b.setAttribute('aria-label',s);
    b.style.setProperty('--crop',(n%2*100)+'% '+((n>>1)*100)+'%');$('nav').append(b);return b
  });

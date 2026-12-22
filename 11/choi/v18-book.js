@@ -3,7 +3,7 @@
 (()=>{
  'use strict';
  const G=window,D=document,key='q444-bo-chieu-v1',original='original',auto='auto';
- const names=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','Khôi'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
  const hero=i=>Number.isInteger(i)&&i>=0&&i<names.length;
  const valid=j=>j===undefined||j===0||j===1;
  const field=j=>j===undefined?0:j+1;

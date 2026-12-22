@@ -5,7 +5,7 @@
  const by=id=>D.getElementById(id),book=D.createElement('dialog');
  const tabs={day:'Hôm nay',week:'Tuần',prizes:'Phần thưởng',skills:'Chiêu',hunt:'Tiêu bản',film:'Phim'};
  const ids=Object.keys(P.hunts),count=()=>ids.filter(P.got).length;
- const cast=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+ const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const full=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp'];
  const weeklyOutfit='ben-cang';
  const cuts=['ban71/z2a','ghost/thuthiem','xuan-ve','ban71/z0a','film69/b3'];

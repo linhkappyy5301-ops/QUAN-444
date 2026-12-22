@@ -4,13 +4,13 @@
  const G=globalThis;
  const cases=[
   ['ban71/z2b','Cô Tư','Duy, giấy khai tử này ghi cô chết tháng trước. Sáng nay ông ký giấy còn ghé ăn cơm. Ăn xong, ổng ký nợ.',
-   'Lê Duy','Ban giải tỏa ghi cả hẻm chết hết, trừ con. Chủ nhật họ ủi nhà, chỉ đền bù cho con. Cô giữ sổ nợ nghen!',
+   'QUÁI! lêDUY','Ban giải tỏa ghi cả hẻm chết hết, trừ con. Chủ nhật họ ủi nhà, chỉ đền bù cho con. Cô giữ sổ nợ nghen!',
    'Duy, tìm người làm chứng. Gom đủ 4 manh mối, tối Chủ nhật tôi cho cả hẻm lên đài để chặn xe ủi.'],
   ['ghost/thuthiem','Dacol','Đò chở đi mười bốn người. Lúc về còn mười bốn đôi dép. Mày nghe tiếng gì dưới ghế không?',
-   'Lê Duy','Tiếng gõ. Tao tắt nhạc rồi mà dưới đó vẫn gõ theo. Dacol, có người bị nhốt dưới sàn đò!',
+   'QUÁI! lêDUY','Tiếng gõ. Tao tắt nhạc rồi mà dưới đó vẫn gõ theo. Dacol, có người bị nhốt dưới sàn đò!',
    'Tìm đủ 4 manh mối trước giờ phát Chủ nhật. Tôi nối đài vô loa đò, hai ông tìm cách cứu cả mười bốn người.'],
   ['ban71/z0a','Phương Linh','Anh được giải Giọng ca nhân dân rồi đó. Anh hát thêm lần nữa coi chung cư còn ai nói được không.',
-   'Lê Duy','Anh vừa hát chữ “nhà”, căn 401 mất tiếng. Giờ giọng cô ở căn đó nằm trong bài của anh.',
+   'QUÁI! lêDUY','Anh vừa hát chữ “nhà”, căn 401 mất tiếng. Giờ giọng cô ở căn đó nằm trong bài của anh.',
    'Gom đủ 4 manh mối trước giờ phát Chủ nhật. Mình phải tìm cách trả giọng cho cả chung cư.']
  ];
  const paths=['human-idle.png','motion/dung-idle.webp','motion/linh-idle.webp','ghost/npc0.webp','ghost/idle.webp'];

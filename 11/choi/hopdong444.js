@@ -93,7 +93,7 @@ const lab=c=>c.risk68===2?'LIỀU MẠNG':c.risk68===1?'MẠO HIỂM':c.ri>=0&&c
 // the rank for players who cannot distinguish the colours.
 const plate107=(c,id)=>W.V10Ink.choose(c,id);
 const zone60=c=>W.Q81Atlas?.featured(c)?.short.toUpperCase()||LEVELS[c.zone]?.name||'QUẬN 444';
-const badge60=c=>'<span class="badge60" aria-label="Hạng '+c.rank+' · '+lab(c)+'" title="'+lab(c)+'">'+c.rank+'</span>';
+const badge60=c=>'<span class="badge60 hang'+c.rank+'" aria-label="Hạng '+c.rank+' · '+lab(c)+'" title="'+lab(c)+'">'+c.rank+'</span>';
 // Match by label rather than index, since contracts can omit any objective.
 const marks60={
  'Thu tiêu bản':['#72e5ac','M7 3H17V6H7ZM9 6V9L6 12V20L8 22H16L18 20V12L15 9V6M6 13H18M10 17Q12 14 14 17Q14 19 12 19'],
@@ -183,6 +183,7 @@ function reveal71(fresh){
    });
  }
  W.Q59Sound?.play('fan');
+ W.Q30Gon?.reveal(grid);
 }
 function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
@@ -244,7 +245,7 @@ function dossier87({c,t,id},i){
  return '<button type="button" class="ldContract mission60 rank'+rank+'" id="ldOffer'+i+'" data-kind87="'+id+'"'+tag+' data-print="'+print+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
   '<span class="shot60">'+W.V10Ink.art(print)+'<span class="place60">'+site+'</span></span>'+
-  '<span class="info60"><span class="type87">'+label+(t?.hot?' · KHÁCH SỘP':c?.vi30?' · '+c.vi30.toUpperCase():'')+'</span>'+
+  '<span class="info60"><span class="type87">'+label+(t?.hot?' · KHÁCH SỘP':c?.vi30&&!W.Q30Gon?.on?' · '+c.vi30.toUpperCase():'')+'</span>'+
   '<span class="docket110"><strong class="name60">'+title+'</strong>'+badge60(t?{rank,ri:t.level}:c)+'</span>'+
   '<span class="mini70">'+rule+'</span>'+
   '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
@@ -340,7 +341,7 @@ ldBrief=function(c){
  const a=W.Q4J?.assignment?.(c);
  const ready=a&&W.Q75?.launchReady&&W.Q75.unlocked(chosen);
  const side=a?'<div class="style792"><b>'+a.hint+'</b><span>+'+W.Q4J.stylePoints+' điểm nhịp</span></div>':'';
- const label=['Lê Duy','Khứa Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'][chosen];
+ const label=['QUÁI! lêDUY','Khứa Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][chosen];
  const gear=LD_GEARS[LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit'];
  const fast=ready?'<button id="ready792" type="button"><b>Vào trận</b><span>'+label+' · '+gear.name+'</span></button>':'';
  ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra+fast,[[ready?'ĐỔI ĐỒ & ĐỘI':'CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');

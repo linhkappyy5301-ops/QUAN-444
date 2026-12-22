@@ -4,7 +4,7 @@
 // World coordinates are shared by the pocket map and pathfinder only. Each
 // neighbourhood has its own stage, gate openings and collision footprints.
 const ZW=880,ZH=600,W=ZW*2,H=ZH*2,G=20;
-const ranks=['F','E','D','C','B','A','S'],colors=['#aab4b5','#83c99a','#78c7ef','#c4a1ef','#f1ca69','#ff965e','#ff596c'];
+const ranks=['F','E','D','C','B','A','S'],colors=['#a7adb0','#cd8a56','#57b6ee','#62cf62','#b485f7','#ffc93c','#e6f4ff'];
 const zones=[
  {name:'PHƯỜNG RỈ SÉT',sub:'Trụ sở · khu dân cư',ink:'#e9b678',stone:'#56453e',road:'#353335',light:'#ff9346',tile:40},
  {name:'CHỢ ĐÊM',sub:'Hàng ăn · tiệm trang phục',ink:'#ffa58b',stone:'#573a42',road:'#3b3038',light:'#ff4968',tile:32},

@@ -472,7 +472,7 @@
   path('#15141a',90,0,106,0,86,H,70,H);
   ctx.restore();
   ctx.textAlign='left';ctx.fillStyle=p[0];ctx.font='bold 11px QUI, sans-serif';
-  globalThis.V10Ink.title(ctx,i===5?'BỜ LẶNG  /  PHƯỜNG TRO':i===3?'CHỢ MÙ':i===4?'NGOÀI QUẬN 444':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
+  globalThis.V10Ink.title(ctx,i===5?'QUẬN 222':i===3||i===6?'CHỢ MÙ':i===4?'CỐNG NGẦM':i===7?'PHỈ THÚY':'XUÂN VỀ    /    0'+(i+1),102,16,w-112);
   ctx.font=globalThis.V10Ink.titleFont(24);
   globalThis.V10Ink.title(ctx,chars[i].evolution.toUpperCase(),96,44,w-107,true);
   ctx.restore();

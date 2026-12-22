@@ -397,7 +397,7 @@ ldBrief=function(c){
  const a=W.Q4J?.assignment?.(c);
  const ready=a&&W.Q75?.launchReady&&W.Q75.unlocked(chosen);
  const side=a?'<div class="style792"><b>'+a.hint+'</b><span>+'+W.Q4J.stylePoints+' điểm nhịp</span></div>':'';
- const label=['Lê Duy','Khứa Dũng','Linh','Thiện','Khang','Dacol'][chosen];
+ const label=['QUÁI! lêDUY','Khứa Dũng','Linh','Thiện','Khang','Dacol'][chosen];
  const gear=LD_GEARS[LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit'];
  const fast=ready?'<button id="ready792" type="button"><b>Vào trận</b><span>'+label+' · '+gear.name+'</span></button>':'';
  ldModal(c.title,c.cat+' · '+n.name,hero+goals+side+report+extra+fast,[[ready?'ĐỔI ĐỒ & ĐỘI':'CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');

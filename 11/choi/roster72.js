@@ -2,13 +2,12 @@
 const regions72=[
  {name:'Quận 444',zones:[
   {id:0,title:'Trụ sở Xuân Về',image:'ban71/z0a.webp',heroes:[0,1,2]},
-  {id:1,title:'Chợ Mù',image:'ban71/z2a.webp',heroes:[3]},
-  {id:4,title:'Chợ Mới',image:'ban71/z2a.webp',heroes:[6]}
+  {id:1,title:'Chợ Mù',image:'ban71/z2a.webp',heroes:[6,3]},
+  {id:5,title:'Phỉ Thúy',image:'ban71/z0a.webp',heroes:[7]},
+  {id:2,title:'Cống Ngầm',image:'film69/b3.webp',heroes:[4]}
  ]},
  {name:'Ngoài Quận 444',zones:[
-  {id:2,title:'Cống ngầm',sub:'Vùng hoang vắng',image:'film69/b3.webp',heroes:[4]},
-  {id:3,title:'Bờ Lặng',sub:'Phường Tro',image:'ghost/thuthiem.webp',heroes:[5]},
-  {id:5,title:'Phỉ Thúy',image:'ban71/z0a.webp',heroes:[7]}
+  {id:3,title:'Quận 222',image:'ghost/thuthiem.webp',heroes:[5]}
  ]}
 ];
 function showRoster72(d){
@@ -18,14 +17,14 @@ function showRoster72(d){
  const form=duyForm994(0);
  const cost=(form?.name||'Hóa quái')+(form?' tốn 12 HP.':' tốn máu.');
  const bio=[
-  ['Lê Duy','Cận chiến',form?.sixArms?cost+' Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. '+cost],
+  ['QUÁI! lêDUY','Cận chiến',form?.sixArms?cost+' Ra chiêu để hiện sáu tay.':'Đánh thường tự áp sát. '+cost],
   ['Dũng','Nhiếp ảnh','Dị thể triệu hồi hạ địch giúp Dũng hồi 12 HP.'],
   ['Linh','Cung thủ','Giữ cự ly. Đổi tinh thể để cứu đội.'],
   ['Thiện Tori','Thầy giáo','Phi dao đánh dấu. Ẩn mình rồi Xuyên ảnh.'],
-  ['Lâm Di Khang','Pháp sư B3','Thả thiêu thân. Lên đèn, gọi xác.'],
-  ['Dacol','Ghost Star · Phường Tro','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.'],
-  ['Bé Hồng','Pháp sư · Chợ Mới','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
-  ['Khôi','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.']
+  ['Lâm Di Khang','Pháp sư · Cống Ngầm','Thả thiêu thân. Lên đèn, gọi xác.'],
+  ['Dacol','Ghost Star · Quận 222','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.'],
+  ['Bé Hồng','Pháp sư · Chợ Mù','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
+  ['BRINGHEAVENTOYOU','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.']
  ];
  const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
@@ -35,7 +34,7 @@ function showRoster72(d){
   return '<button class="heroCard unit72'+(ready(i)?'':' seal75')+'" type="button" id="pick'+i+'" aria-label="'+chars[i].name+(ready(i)?'':' · Chưa mở · '+api.condition(i))+'" style="--hero:'+chars[i].color+'"><img alt="" src="'+portraitURL72(i)+'"><strong>'+bio[i][0]+'</strong>'+svg('M4 12l5 5L20 6')+'</button>';
  }
  function zone(z){
-  return '<div class="zone72 '+(z.heroes.length===1?'solo72':'trio72')+'" id="zone72-'+z.id+'"><button type="button" class="area72" id="area72-'+z.id+'">'+pin+'<span>'+z.title+(z.sub?'<small>'+z.sub+'</small>':'')+'</span></button>'+z.heroes.map(card).join('')+'</div>';
+  return '<div class="zone72 '+(z.heroes.length===1?'solo72':z.heroes.length===2?'trio72 pair72':'trio72')+'" id="zone72-'+z.id+'"><button type="button" class="area72" id="area72-'+z.id+'">'+pin+'<span>'+z.title+(z.sub?'<small>'+z.sub+'</small>':'')+'</span></button>'+z.heroes.map(card).join('')+'</div>';
  }
  d.innerHTML='<div class="roster72"><div class="map72"><h2>Chọn đội</h2>'+
    regions72.map(r=>'<section class="region72" aria-label="'+r.name+'"><div class="line72">'+r.name+'</div>'+r.zones.map(zone).join('')+'</section>').join('')+

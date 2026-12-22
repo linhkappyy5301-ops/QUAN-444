@@ -23,7 +23,7 @@
   const n=G.Q999.links(),price=ldForgePrice(0);
   const ready=price.coins<=LD.coins&&price.crystals<=LD.crystals;
   const skills=[
-   [!n&&ready,'forge','Đủ đồ rồi! Ghé Xưởng Sắt rèn cho Duy.'],
+   [!n&&ready,'forge','Đủ đồ rồi! Ghé Xưởng Sắt rèn cho QUÁI! lêDUY.'],
    [n&&n<chars.length,'link','Rèn thêm người mới, cả đội thêm 3% máu!'],
    [LD.crystals<price.crystals,'dig','Thiếu tiêu bản? Đào B3, nghe tiếng dội nghen.'],
    [!ready&&!n,'cash','Kẹt tiền thì giao cơm. Nhớ coi chừng ổ gà!'],

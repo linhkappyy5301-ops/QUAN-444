@@ -11,7 +11,7 @@ const LD_NPCS=[
 ];
 const LD_TRACKS=['VNDNA','tại vì sao?','SAO BĂNG XÉ TRỜI!','RẮN ĐEN FREESTYLE!','SAVE MY SOUL!','CÚI XUỐNG! (tận thế rồi)','XÁC THIÊN THẦN!','THẦN CHẾT KHÔNG CÓ MIỆNG!','TẾT ĐẾN RỒI!'];
 const LD_CARDS=[
- {id:'duy',name:'Quái! Lê Duy',kind:'Máu',power:5,art:'duy-face',rarity:'B'},
+ {id:'duy',name:'QUÁI! lêDUY',kind:'Máu',power:5,art:'duy-face',rarity:'B'},
  {id:'dung',name:'Khứa Dũng',kind:'Điện',power:4,art:'dung-face',rarity:'B'},
  {id:'linh',name:'Phương Linh',kind:'Sắt',power:5,art:'linh-face',rarity:'B'},
  {id:'hoa',name:'Hoa Huyết',kind:'Máu',power:6,art:'human-face',rarity:'A'},
@@ -167,7 +167,7 @@ const LD_LOCATIONS=[
 ];
 function ldPlaceLocations(){let xs=stage===0?[175,335,730,915,1335,1815,2780]:[175,340,680,850,1160,1650,1920];ldLocations=LD_LOCATIONS.map((l,i)=>({...l,x:xs[i],y:floorAt(xs[i])?.y||294}));}
 function ldCost(l){let cost=l.cost;if(ldTrust(l.npc)>=3)cost=Math.round(cost*.85);if(active===0&&l.id==='repair')cost=Math.round(cost*.85);return cost}
-function ldLocInfo(l){return l.desc+(l.id==='repair'&&active===0?' Lê Duy được giảm giá.':l.id==='photo'&&active===1?' Dũng nhận thêm 1 nghiên cứu.':l.id==='juice'&&active===2?' Linh thu thêm tinh thể trong 35 giây.':'')}
+function ldLocInfo(l){return l.desc+(l.id==='repair'&&active===0?' QUÁI! lêDUY được giảm giá.':l.id==='photo'&&active===1?' Dũng nhận thêm 1 nghiên cứu.':l.id==='juice'&&active===2?' Linh thu thêm tinh thể trong 35 giây.':'')}
 function ldShop(l){let n=ldNPC(l.npc),price=ldCost(l),used=ldUsed.has(l.id),unowned=LD_CARDS.filter(c=>!LD.cards.includes(c.id));let body='<div class="ldClient">'+ldPortrait(n)+'<div><b>'+n.name+'</b><small>'+n.job+'</small><span>“'+l.line+'”</span></div></div><p>'+ldLocInfo(l)+'</p><p class="ldGold">◈ '+LD.coins+' xu · ✦ '+LD.crystals+' tinh thể</p>'+ (used?'<p>Đã sử dụng dịch vụ này trong chuyến đi.</p>':'<button id="ldBuy" class="primary" '+(LD.coins<price||(l.id==='pawn'&&!unowned.length)?'disabled':'')+'>'+(l.id==='radio'?'NGHE RADIO':l.id==='pawn'?'MUA THẺ':'SỬ DỤNG')+(price?' · '+price+' XU':' · MIỄN PHÍ')+'</button>'+(l.id==='pawn'?'<button class="secondary" id="ldSell" '+(LD.crystals<1?'disabled':'')+'>ĐỔI 1 TINH THỂ · +15 XU</button>':''));
  ldModal(l.name,'KHU PHỐ · DỊCH VỤ',body,[['TIẾP TỤC NHIỆM VỤ',play]],'shop');if(!used){$('ldBuy').onclick=()=>ldBuyLocation(l);if(l.id==='pawn')$('ldSell').onclick=()=>{if(ldUsed.has(l.id)||LD.crystals<1)return;LD.crystals--;LD.coins+=15;ldUsed.add(l.id);ldSave();ldShop(l)}}}
 function ldBuyLocation(l){let price=ldCost(l);if(ldUsed.has(l.id)||LD.coins<price)return false;let p=party[active];let notice=l.name;

@@ -98,7 +98,7 @@
    panel.querySelector('.dialogtag').textContent='QUẬN 444　/　ĐỘI THÁM HIỂM';
    const room=document.createElement('section');room.id='room57';
    room.setAttribute('aria-label','Trò chuyện cùng đội Xuân Về');
-   const labels=['Lê Duy','Khứa Dũng','Phương Linh'];
+   const labels=['QUÁI! lêDUY','Khứa Dũng','Phương Linh'];
    room.innerHTML='<div class="stage57">'+[1,0,2].map(i=>
      '<button class="mate57" id="talk57-'+i+'" aria-pressed="false" aria-label="Trò chuyện cùng '+labels[i]+'">'+
      '<img alt="" src="'+restArt[i]+'"><b>'+labels[i]+'</b></button>').join('')+

@@ -1,12 +1,12 @@
 /* QUẬN 444 · 9.9.9 · SỨC MẠNH & CHIÊU
-   1. Nâng chỉ số 5 mốc theo đường cong (Lê Duy: 135→600 máu, 26→400 công). Người khác theo
+   1. Nâng chỉ số 5 mốc theo đường cong (QUÁI! lêDUY: 135→600 máu, 26→400 công). Người khác theo
       cùng tỉ lệ với chỉ số gốc của mình. Áp cho CẢ ĐỘI khi vào kèo (hỗ trợ cũng mạnh lên).
    2. Quái tăng theo hạng kèo: máu × đường cong công, đòn × đường cong máu, ứng với mốc nâng
       mà người chơi nên có ở hạng đó (F=0 … A/S=5). Trùm S ≈ 10–20k máu. Đấu trường, phòng tập
       và kèo luyện không áp.
    3. Chiêu: mỗi nhân vật 2 ô, mỗi ô 5 cấp. Mỗi cấp tăng sát thương của chiêu và giảm hồi chiêu.
       Mở ô 2 và nâng cấp chiêu nằm chung trong bảng Luyện chiêu.
-   4. Lê Duy: hút máu theo mốc nâng (5% → 25% sát thương gây ra), chiêu 1 lao tới địch XA NHẤT,
+   4. QUÁI! lêDUY: hút máu theo mốc nâng (5% → 25% sát thương gây ra), chiêu 1 lao tới địch XA NHẤT,
       chiêu 2 nhảy xuống địch MẠNH NHẤT (miễn sát thương, rồi Cuồng Huyết 2 giây).
    Cấp chiêu lưu ở q444-chieu-v1 (theo tài khoản). Mọi con số là ĐỀ XUẤT chờ chủ dự án duyệt. */
 (()=>{
@@ -217,7 +217,7 @@ function effectLine(i,j,l){
 }
 
 // ---------- Bảng Luyện chiêu: tab CHIÊU ----------
-const NAMES=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function heroNow(tree){
  const n=tree.querySelector('#treeRoot992 b')?.textContent?.trim()||'';

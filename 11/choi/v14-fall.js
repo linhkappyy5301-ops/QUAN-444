@@ -8,12 +8,12 @@ const ink='#120e0e',red='#bc4123',brass='#c0884b',gold='#ffd481';
 let showing=null;
 const say=[
  ['Bà Tư','Cúi xuống, con! Nắm tay bà. Bà kéo vô!'],
- ['Lê Duy','Bà… tay bà trầy hết rồi kìa.'],
+ ['QUÁI! lêDUY','Bà… tay bà trầy hết rồi kìa.'],
  ['Bà Tư','Xước chút xíu. Con ngồi đây, dựa vô lưng bà cho đỡ run.'],
  ['Bà Tư','Ăn miếng xôi nghen. Bà ém đậu ở dưới, tới đáy hộp mới ngon.'],
- ['Lê Duy','Con để bóp ngoài kia rồi, bà ơi.'],
+ ['QUÁI! lêDUY','Con để bóp ngoài kia rồi, bà ơi.'],
  ['Bà Tư','Bà cho. Cái hộp thì nhớ đem lại nghen. Nắp hơi lỏng, bà quấn cọng thun hai vòng rồi đó.'],
- ['Lê Duy','Dạ. Mai con ghé trả hộp. Bà chừa cho con một phần nữa nghen.'],
+ ['QUÁI! lêDUY','Dạ. Mai con ghé trả hộp. Bà chừa cho con một phần nữa nghen.'],
  ['Bà Tư','Ừ. Bà chừa.']
 ];
 const css=`
@@ -60,7 +60,7 @@ function start(done,{standalone=false}={}){
  if(showing)return false;
  const root=D.createElement('dialog');
  root.id='sb14';root.setAttribute('aria-label','Sao Băng Xé Trời');
- root.innerHTML=`<style>${css}</style><canvas aria-label="Bà Tư kéo Duy vào sau cửa sắt."></canvas>
+ root.innerHTML=`<style>${css}</style><canvas aria-label="Bà Tư kéo QUÁI! lêDUY vào sau cửa sắt."></canvas>
  <header><div><b>Sao Băng Xé Trời</b><span id="sbBeat">Bà Tư bán xôi</span></div><button id="sbSkip">Bỏ qua thoại</button></header>
  <article hidden><div class="face"></div><div aria-live="polite"><b></b><p></p></div><button id="sbNext">Tiếp</button></article>`;
  const find=q=>root.querySelector(q),canvas=find('canvas'),c=canvas.getContext('2d',{alpha:false});
@@ -70,7 +70,7 @@ function start(done,{standalone=false}={}){
  const arrival=[
    ['Anh Dũng','Duy! Trên đầu mày kìa! Sao Băng Xé Trời!'],
    ['Phương Linh','Anh Duy, né vô! Nó đập nát hết đường rồi!'],
-   ['Lê Duy','Anh bị kẹt ngoài này rồi. Hai người né trước đi!']
+   ['QUÁI! lêDUY','Anh bị kẹt ngoài này rồi. Hai người né trước đi!']
  ]; 
  const active=()=>showing===root,ctrl=new AbortController();
  const on=(el,n,f,o={})=>el.addEventListener(n,f,{...o,signal:ctrl.signal});

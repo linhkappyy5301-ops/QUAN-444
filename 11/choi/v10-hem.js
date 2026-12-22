@@ -5,17 +5,17 @@
  const G=globalThis,D=document;
  const lines=[
   ['tu','Bà Tư','Duy, bồng thằng nhỏ qua trước! Bà giữ cổng cho.'],
-  ['duy','Lê Duy','Bảy! Khoan kéo xích! Bà Tư còn đứng dưới cổng!'],
+  ['duy','QUÁI! lêDUY','Bảy! Khoan kéo xích! Bà Tư còn đứng dưới cổng!'],
   ['boss','Bảy Móc','Tao thấy.'],
   ['dung','Anh Dũng','Nó kéo sập cổng rồi! Linh, phụ tao nâng lên!'],
   ['linh','Phương Linh','Anh Duy… em bắt mạch rồi. Bà Tư mất rồi.'],
   ['dung','Anh Dũng','Vậy là Mắt Xanh nuốt bà rồi… Tụi mình hết đưa bà về được rồi, Duy.'],
-  ['duy','Lê Duy','Tao hẹn mai ghé trả cái hộp… Bà còn nói sẽ chừa xôi cho tao mà.'],
-  ['duy','Lê Duy','Buông anh ra, Linh. Anh phải đuổi theo nó.'],
+  ['duy','QUÁI! lêDUY','Tao hẹn mai ghé trả cái hộp… Bà còn nói sẽ chừa xôi cho tao mà.'],
+  ['duy','QUÁI! lêDUY','Buông anh ra, Linh. Anh phải đuổi theo nó.'],
   ['linh','Phương Linh','Rồi lỡ anh cũng chết ở đây, em biết đi đâu kiếm anh?'],
   ['dung','Anh Dũng','Duy! Nghe tao nói hết đã. Để tụi tao đi với mày!'],
-  ['duy','Lê Duy','Tao biết chết ở đây là sao. Kệ tao!'],
-  ['quai','Quái Lê Duy','Bà giữ cổng cho cả xóm về nhà. Mày thấy bà. Mày vẫn kéo.']
+  ['duy','QUÁI! lêDUY','Tao biết chết ở đây là sao. Kệ tao!'],
+  ['quai','QUÁI! lêDUY','Bà giữ cổng cho cả xóm về nhà. Mày thấy bà. Mày vẫn kéo.']
  ];
  const content=`
   <div class="art111"><canvas aria-label="Sợi xích và cánh cổng bên lan can Hẻm Trên Cao"></canvas></div>

@@ -13,7 +13,7 @@
    panel.setAttribute('role','dialog');
    panel.setAttribute('aria-label','Đoạn phim sau trận đấu');
    panel.innerHTML=`<video playsinline webkit-playsinline disablepictureinpicture preload="auto"
-      aria-label="Quái Lê Duy vật đối thủ qua lan can. Cả hai rơi xuống màn sương xanh."></video>
+      aria-label="QUÁI! lêDUY vật đối thủ qua lan can. Cả hai rơi xuống màn sương xanh."></video>
      <button type="button" class="run1011" hidden>Xem đoạn phim</button>
      <span role="status"></span>
      <button type="button" class="sound1011"></button>

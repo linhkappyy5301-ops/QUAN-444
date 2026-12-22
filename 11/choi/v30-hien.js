@@ -66,7 +66,7 @@
  card.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(shot?.t>.3)close()});
 
  // ---------- New teammate ----------
- const lines=['','Chụp được khoảnh khắc nào là giữ khoảnh khắc đó. Đi thôi mấy đứa!','Đi thì đi, nhưng nhớ tính đường về trước nha.','Thầy vô lớp rồi đó. Đứng thẳng lưng lên!','Đèn lồng còn cháy thì tui còn đi được.','Phường Tro gọi, tao bắt máy.','Bé đem theo cái ghế nha. Ai mỏi thì ngồi.','Tìm cho anh cái nhịp, còn lại để anh lo.'];
+ const lines=['','Chụp được khoảnh khắc nào là giữ khoảnh khắc đó. Đi thôi mấy đứa!','Đi thì đi, nhưng nhớ tính đường về trước nha.','Thầy vô lớp rồi đó. Đứng thẳng lưng lên!','Đèn lồng còn cháy thì tui còn đi được.','Quận 222 gọi, tao bắt máy.','Bé đem theo cái ghế nha. Ai mỏi thì ngồi.','Tìm cho anh cái nhịp, còn lại để anh lo.'];
  const style=['','Đánh xa bằng máy ảnh. Quét quái rồi gọi chính nó ra đánh giùm.','Bắn cung giữ khoảng cách. Đóng băng quái, che chắn cả đội.','Ẩn mình rồi phi dao. Nhanh, đau, máu ít.','Đốt cả đám bằng lửa đèn. Gọi xác ra đỡ đòn.','Lướt liên tục, dồn dấu rồi siết. Hợp đánh trùm.','Đặt ghế, chạy ra, giật về. Kéo quái vào một chỗ.','Vừa đánh vừa hồi máu. Đứng gần bàn phím, đánh theo phách.'];
  const sheet=D.createElement('dialog');sheet.id='tuong30';sheet.setAttribute('aria-labelledby','tuongTen30');D.body.append(sheet);
  const queue=[];let timer=0;

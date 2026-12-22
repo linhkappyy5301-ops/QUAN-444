@@ -87,3 +87,10 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - `.png` art under `11/` holds WebP bytes under the old names (except `duy-face.png`). Do not "fix" the extension without updating references.
 - Murmur in `v30-am.js` is wordless synthesis; the no-voice-acting rule still stands.
 - Tests: `tests/v30.cjs`, `tests/dung11.cjs`.
+
+## 11.2 decisions (23 Dec 2026, owner)
+- Name spelling is exact: `QUÁI! lêDUY` (never upper-cased by CSS or code) and `BRINGHEAVENTOYOU` (the old name "Khôi" is gone; internal key `khoi` stays for saves). Spoken lines may still call him "Duy".
+- Areas: Quận 444 = Xuân Về [0,1,2], Chợ Mù [6,3], Phỉ Thúy [7], Cống Ngầm [4]; outside it, Quận 222 = Dacol [5].
+- Wardrobe frames always show both forms through `Q30Khung` (measured fit, shared floor line). Do not draw at fixed offsets.
+- Rank colours come only from `.rankX/.hangX` in `v30-gon.css`. The `gon30` CSS layer is first on purpose so its `!important` rules win.
+- Never reduce combat effects, damage numbers or shake: the owner likes them as they are. Tidy text only.

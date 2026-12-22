@@ -421,11 +421,11 @@
     n===4?s.paid23?'Đã nhận công tuần':'Chọn tiền hoặc tiêu bản':'Thắng kèo hoặc làm xong việc lẻ',n,4),
    goal('jobs86','jobs23','Hạng nghề',s.work86.filter(n=>n>=21).length+'/4 S',
     'Mỗi việc lên hạng riêng từ F đến S',s.work86.reduce((a,b)=>a+Math.min(21,b),0),84),
-   goal('skin',wear?'skin':'jobs23','Bộ Hip Hop',wear?'Đã mở':s.favors+'/3',wear?'Mặc thử bộ của Duy':'Xong 3 kèo ảnh, đá hoặc làm thêm',s.favors,3,wear?'Mặc thử ngay':'Chụp, đào trúng, giao cơm hoặc phát tờ rơi'),
+   goal('skin',wear?'skin':'jobs23','Bộ Hip Hop',wear?'Đã mở':s.favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Xong 3 kèo ảnh, đá hoặc làm thêm',s.favors,3,wear?'Mặc thử ngay':'Chụp, đào trúng, giao cơm hoặc phát tờ rơi'),
    goal('crew23','forge','Rèn cả đội',trained+'/8','Rèn mỗi người lần đầu · Cả đội thêm 3% máu',trained,8),
-   goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
+   goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='viec-1'?'Đào B3 · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
-   goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'][role],team||'8/8',
+   goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'][role],team||'8/8',
     role==null?'Chọn kèo đi săn':['','Thắng 2 kèo, mỗi kèo quét trúng 1 lần','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S'][role],nums[0]||0,nums[1]||1),
    goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
     book.count<3?'Quét lọ xanh · Đủ 3 loài quét xa hơn':book.count<6?'Đủ 6 loài · Đánh dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Săn loài còn thiếu · Quét lọ xanh'),
@@ -898,7 +898,7 @@
   const paid=s.paid23,available=owed23(),done=s.slot===14;
   const hint=need.level>=5?'Đã rèn tối đa':delta<=0&&missing<=0?'Đủ đồ rèn đội trưởng':'Còn thiếu '+[delta>0&&fmt(delta),missing>0&&missing+' tiêu bản'].filter(Boolean).join(' · ');
   const rows=errandList().map(t=>button('viec-'+t.i,
-   '<span class="plate23">'+G.V10Ink.art(t.id).replace('0 0 480 216','110 0 260 216').replace('xMidYMid slice','xMidYMid meet')+'<i>'+t.rank+'</i></span><b>'+t.label+'</b><small>'+t.rule+'</small><strong>'+t.benefit+'</strong>',
+   '<span class="plate23">'+G.V10Ink.art(t.id).replace('0 0 480 216','110 0 260 216').replace('xMidYMid slice','xMidYMid meet')+'<i class="hang'+t.rank+'">'+t.rank+'</i></span><b>'+t.label+'</b><small>'+t.rule+'</small><strong>'+t.benefit+'</strong>',
    'slip23','style="background:var(--q12-card)!important" '+(done?'disabled':''))).join('');
   const meter=[1,2,3,4].map(i=>'<i class="'+(s.clues>=i?'ok23':'')+'">'+i+'</i>').join('');
   const line=available?'Chọn một khoản · Kèo săn tới +10% sát thương':paid?'Đã nhận '+(paid.xu?fmt(paid.xu):paid.gem+' tiêu bản')+(s.encore?' · Kèo tới +10% sát thương':''):'Thắng kèo, xong việc lẻ đều được 1 dấu.';
@@ -976,7 +976,7 @@
     '<div class="l72talk"><p>'+esc(m.broadcast||byline(m))+'</p></div>'+
     (m.broadcast?'<small class="l72note">'+esc(byline(m))+'</small>':'')+
     '<div class="l72song"><b>'+esc(t.title)+'</b><span>'+esc(sounds[m.a])+' × '+esc(sounds[m.b])+'</span><small id="l72status" role="status">'+
-    (m.live?m.vocal?'Vocal · Lê Duy':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
+    (m.live?m.vocal?'Vocal · QUÁI! lêDUY':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
     more(playButton()+(s.tapes.length>1?button('tape','Đổi băng '+icon('next')):''))+
     (done?button('week','Sang tuần '+(s.week+1)+(s.tapes[0]?.witness?' · +1 dấu tuần':'')+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }

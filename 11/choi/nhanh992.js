@@ -9,12 +9,12 @@
   [ // Lê Duy
    pair('Xé Thịt','Đòn thường làm địch chảy máu 3 giây (35% công mỗi giây, đánh tiếp làm mới).',
         'Lao Vồ','Khi đứng trên đất, đòn thường tự lao tới địch xa hơn 60 đơn vị.'),
-   pair('Gai Phản','Bị đánh trúng thì Duy trả ngay 150% công vào kẻ gần nhất (chờ 1,5 giây).',
+   pair('Gai Phản','Bị đánh trúng thì QUÁI! lêDUY trả ngay 150% công vào kẻ gần nhất (chờ 1,5 giây).',
         'Đòn Hạ Gục','Đòn thứ ba mạnh thêm 50% và làm choáng địch thường 1 giây (trùm không bị choáng).'),
    pair('Dấu Răng','U/I khắc Dấu răng 6 giây. Đòn thường vào địch có dấu mạnh thêm 60% và hồi 2% máu.',
         'Chớp Nhoáng','Giảm 30% hồi chiêu U và I; mỗi lần ra chiêu hồi 20 EN.'),
    pair('Hút Hồn','Hạ bất kỳ địch nào cũng hồi 5% máu tối đa.',
-        'Bất Khuất','Mỗi kèo 1 lần: khi gục ngã, Duy trụ lại với 1 HP và bất tử 2 giây.'),
+        'Bất Khuất','Mỗi kèo 1 lần: khi gục ngã, QUÁI! lêDUY trụ lại với 1 HP và bất tử 2 giây.'),
    pair('Quái Tính','Dạng Quái kéo dài thêm 5 giây; mọi đòn trong dạng Quái mạnh thêm 30%.',
         'Hành Quyết','Đánh địch thường còn ≤15% máu là hạ gục ngay; trùm còn ≤30% máu chịu thêm 50%.')
   ],
@@ -22,7 +22,7 @@
    pair('Ống Kính Thép','Cứ ảnh thứ 4 trúng địch nổ flash quanh mục tiêu: 60% công, choáng 0,5 giây.',
         'Tiết Kiệm Pin','Mỗi ảnh chụp trúng địch hồi 4 EN.'),
    pair('Chớp Nhanh','Giảm 35% thời gian chờ giữa hai lần quét bằng E.',
-        'Phản Quang','Bị đánh trúng thì chớp flash làm choáng mọi địch quanh 130 trong 1 giây (chờ 4 giây).'),
+        'Phản Quang','Bị đánh trúng thì chớp flash, choáng địch quanh mình 1 giây (chờ 4 giây).'),
    pair('Phim Dài','Dị thể ở lại thêm 4 giây; khi còn dị thể, Dũng hồi 1% máu mỗi giây.',
         'Ảnh Hộ Thân','Dùng chiêu tốn EN tạo khiên đỡ 1 đòn trong 3 giây.'),
    pair('Phơi Sáng','Dũng gây thêm 35% sát thương lên địch đã bị đánh dấu.',
@@ -276,7 +276,7 @@
   const c=party?.[active];
   if(!win&&live0()&&active===0&&right(3)&&c&&c.hp<=0&&lastStand!==ldContract){
    lastStand=ldContract;c.hp=1;player.inv=Math.max(player.inv||0,2);hudAt=0;
-   G.Q4J?.num(player.x,player.y,100,'BẤT KHUẤT','#ffcf6a',true);ring(player.x,player.y,'#ffcf6a',90,.5);toast('BẤT KHUẤT · Duy trụ lại!');
+   G.Q4J?.num(player.x,player.y,100,'BẤT KHUẤT','#ffcf6a',true);ring(player.x,player.y,'#ffcf6a',90,.5);toast('BẤT KHUẤT · QUÁI! lêDUY trụ lại!');
    return;
   }
   return end.apply(this,arguments);

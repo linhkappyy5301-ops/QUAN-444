@@ -1,4 +1,4 @@
-// TWO GUESTS / Chợ Mới and Phỉ Thúy • sprite rig for the 24 fps exposure clock.
+// TWO GUESTS / Chợ Mù and Phỉ Thúy • sprite rig for the 24 fps exposure clock.
 // Measurements are in each pose's native atlas coordinates. All y anchors are soles.
 (()=>{
 'use strict';

@@ -104,3 +104,38 @@ body.u4touch #mach30 .tranh30{width:84px!important;height:52px!important}
 
 .lw-cinematic :is(#tc999,#lampRun993){visibility:hidden!important}
 .chon30{font:700 .9em/1.2 BangDo444,sans-serif;background:#fff1cc;color:#23150e;padding:.05em .4em;border-bottom:2px solid #a9834f}
+
+/* Tên ghi đúng y như chủ dự án viết: QUÁI! lêDUY không bị ép in hoa. */
+html body #app #overlay #dialog #room57 button.mate57[id=talk57-0] b,
+html body #app #overlay #dialog #room57 .comm57 strong,
+#missions82 .caption82 h3{text-transform:none!important}
+/* BRINGHEAVENTOYOU: một chữ dài, cỡ nhỏ hơn và được xuống dòng ở ô hẹp. */
+html body #app #overlay #dialog #room57 #hall78 .cell78 button.mate57[id=talk57-7] b{font-size:clamp(10px,.95vw,15px)!important;letter-spacing:0!important}
+html body #forge16 nav button:is([data-i="0"],[data-i="7"]) b{position:absolute;left:0;right:0;bottom:0;padding:.75em 1px .22em;text-align:center;white-space:nowrap;line-height:1.1;font-size:clamp(11px,.78em,15px)!important;background:linear-gradient(transparent,#130d09e6 55%)}
+html body #forge16 nav button[data-i="7"] b{font-size:clamp(9px,.62em,12px)!important}
+html body #forge16 nav button:is([data-i="0"],[data-i="7"]) img{width:100%;mask-image:none;object-position:50% 22%}
+#doi75 [data-hero="7"] span{font-size:.72em;line-height:1.1;white-space:normal}
+/* Xếp đội: Chợ Mù hai người chiếm hai cột, bên cạnh là Phỉ Thúy. */
+#doi75 .pair75{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap75)}
+#doi75 .zones75{grid-template-rows:repeat(3,minmax(0,1fr))}
+.roster72 .pair72{margin-top:calc(var(--g72)*.45)}
+.roster72 #zone72-3{margin-top:0}
+@media(max-height:500px) and (orientation:landscape){
+ html body #doi75 [data-hero="7"] span{position:absolute;left:0;right:0;bottom:0;width:auto;padding:.5em 1px .2em;font-size:10px;white-space:nowrap;text-align:center}
+}
+@media(max-width:700px) and (orientation:portrait){
+ html body #forge16 nav button:is([data-i="0"],[data-i="7"]) b{white-space:normal;font-size:9px!important;letter-spacing:0;overflow-wrap:anywhere;line-height:1.05}
+ html body #forge16 nav button[data-i="7"] b{font-size:7.5px!important}
+}
+
+/* Khung skin chuẩn: hai ô bằng nhau, cao cố định, hình tự canh vừa (v30-khung.js). */
+html body #skin444#skin444.regions75[open] .skinScene444{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr);min-height:var(--khung30,250px);padding:0!important;gap:0!important}
+html body #skin444#skin444.regions75[open] .skinScene444>div{position:relative;height:100%;min-height:0;display:block;text-align:center;overflow:hidden}
+html body #skin444#skin444.regions75[open] .skinScene444>div>b{position:relative;z-index:2;display:inline-block}
+html body #skin444#skin444#skin444.regions75[open] .skinScene444 :is(#skinHuman444,#skinQuai444){position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+html body #skin444#skin444.regions75[open] .skinScene444>span{z-index:2}
+@media(max-width:680px) and (orientation:portrait),(max-width:550px){
+ html body #skin444#skin444.regions75[open]{--khung30:clamp(178px,28dvh,250px);overflow-y:auto}
+ html body #skin444#skin444.regions75[open] .skinScene444{height:var(--khung30)}
+}
+@media(max-height:560px) and (orientation:landscape){html body #skin444#skin444.regions75[open]{--khung30:clamp(120px,43dvh,215px)}}

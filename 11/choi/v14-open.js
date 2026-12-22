@@ -3,7 +3,7 @@
  'use strict';
  const G=globalThis,D=document,el=id=>D.getElementById(id),{sin,cos,min,max,PI}=Math;
  const portraits=['duy','dung','linh'];
- const names=['Lê Duy','Khứa Dũng','Phương Linh','Chú Sáu','Mắt Xanh'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Chú Sáu','Mắt Xanh'];
  const text=[
   [0,'Ủa… hình như anh em mình ở trong game hả?'],
   [1,'Con AI trong điện thoại bị gì vậy? Vừa báo quá tải là nó hút cả ba đứa vô đây luôn!'],

@@ -55,7 +55,7 @@ function previewPower(lead){
  return {hp:b.hp*atk/b.atk,atk:hp/b.hp};
 }
 function livePower(){const c=party[active],b=chars[active];return {hp:b.hp*Math.max(1,c.atk/b.atk),atk:Math.max(1,c.maxhp/b.hp)}}
-const short=i=>String(chars[i]?.name||'').replace('QUÁI! ','');
+const short=i=>String(chars[i]?.name||'');
 const face=i=>{try{return portraitURL72(i)}catch{return 'assets/duy-face.png'}};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -165,7 +165,7 @@ function makeFoe(id,slot){
  for(let j=0;j<24;j++){const c=freeNear(R.x0+80+Math.random()*(R.x1-R.x0-160),R.y0+70+Math.random()*(R.y1-R.y0-140));const d=Math.hypot(c.x-p.x,c.y-p.y);if(!best||d>best.d)best={...c,d};if(d>330)break}
  const pw=A.pw||previewPower(A.team[0]),hp=Math.round(POWER*pw.hp);
  return {x:best.x,y:best.y,z:slot?150:0,vx:0,vy:0,hp,max:hp,timer:99,action:'arena',flash:0,marked:0,stun:0,frozen:0,dead:false,awake:true,phase:1,face:-1,hero:id,
-  name:q11()==='moc'?'Bảy Móc':q11()==='duy'?'Quái Lê Duy Dị Bản':short(id),
+  name:q11()==='moc'?'Bảy Móc':q11()==='duy'?'QUÁI! lêDUY Dị Bản':short(id),
   skin:A.skins[slot]||'original',
   intro99:{serial:900+slot,name:chars[id].name,tag:'Đội '+A.foeTeam+' · Hạng '+RANKS[A.foeRank]+' · Ra sân '+(slot+1)+'/3',ink:chars[id].color||k.col,glow:'#ff5a4a',h:118},
   ar:{state:'ready',wait:0,next:1.6+Math.random(),basic:1.2,last:'',side:Math.random()<.5?1:-1,sideT:2,pace:.75,shield:0,fade:0,atk:9,dodge:1,dash:null,trail:[],vz:0,hurt:9,chain:false,slot},

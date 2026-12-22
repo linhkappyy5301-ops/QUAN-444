@@ -4,7 +4,7 @@
  const G=window,D=document,P=G.Q82;
  if(G.top!==G||!P||!G.Q18Book||G.Q11Gifts)return;
  const eye='tong-dai-nua-dem',key='q444-cho-xem-ao-v1',store=G.Q98Save.local;
- const names=['Lê Duy','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol'];
  const ids=[...P.outfits().map(o=>o.id),eye];
  const owned=id=>id===eye?!!G.Q25Campaign?.owned():P.skin(id);
  // Existing collections are quiet. Only persist the unread queue, never a second ownership flag.
@@ -60,9 +60,10 @@
  function draw(){
   if(!shown||!dlg.open)return;
   const id=shown.id;
-  if(id!==eye)G.Q16Skins.preview(cv,id,evo);
+  if(id!==eye){if(cv.width!==620)cv.width=620;G.Q16Skins.duo(cv,id)}
   else{
    const c=cv.getContext('2d');
+   if(cv.width!==390)cv.width=390;
    c.clearRect(0,0,390,404);c.save();c.translate(188,380);
    try{G.Q27Skins.draw(c,{i:3,skin:id,height:355,move:'idle',still:true})}finally{c.restore()}
   }
@@ -82,7 +83,7 @@
   if(!owned(id)){pending.shift();persist();schedule();return}
   shown=mx?{id,name:'Tổng Đài Nửa Đêm',tone:'#9deb90',rarity:'Chợ Tắt Đèn'}:P.outfit(id);
   const i=shown.hero;
-  evo=false;form.hidden=mx||id==='dieu-ca-nguoc-gio'||id==='rap-deo-vai';moves[1].hidden=mx;
+  evo=false;form.hidden=true;moves[1].hidden=mx;
   dlg.style.setProperty('--tint',shown.tone);
   dlg.classList.toggle('still11',!!G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still'));
   q('header b').textContent=shown.rarity;

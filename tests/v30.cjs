@@ -113,6 +113,19 @@ for(let i=0;i<30&&!await p.evaluate(()=>Q30Coach.page==='dao');i++){if(await p.e
   await open();await p.evaluate(()=>Q16Skins.ready);
   const blank=await p.evaluate(()=>{const bad=[];for(const o of Q82.outfits())for(const evo of [false,true]){const cv=document.createElement('canvas');cv.width=390;cv.height=404;const ok=Q16Skins.preview(cv,o.id,evo),d=cv.getContext('2d').getImageData(0,0,390,404).data;let n=0;for(let i=3;i<d.length;i+=16)if(d[i]>40)n++;if(!ok||n<1500)bad.push(o.id+evo)}return bad});
   assert.deepEqual(blank,[]);assert(dropped>=2);
+  // 11.2: tên, khu, hai dạng trong tủ đồ, Kho chiêu không được trống.
+  const v112=await p.evaluate(async()=>{
+   const wait=ms=>new Promise(r=>setTimeout(r,ms));document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+   const zones=Q75.regions.map(z=>z.district+'/'+z.name+':'+z.heroes.join());
+   Q444Skins.open('ben-cang');await wait(900);
+   const full=['skinHuman444','skinQuai444'].map(id=>{const c=document.getElementById(id),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let n=0,edge=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){n++;if(!x||!y||x===w-1||y===h-1)edge++}return n>400&&!edge});
+   document.getElementById('skin444').close();
+   Q18Book.open(0,undefined,'original',()=>{});await wait(700);
+   const book=document.getElementById('book18'),shown=[...book.querySelectorAll('[data-look],nav button')].filter(b=>b.getClientRects().length).length;book.close();
+   return {names:[chars[0].name,chars[7].name],zones,full,shown}});
+  assert.deepEqual(v112.names,['QUÁI! lêDUY','BRINGHEAVENTOYOU']);
+  assert.deepEqual(v112.zones,['Quận 444/Xuân Về:0,1,2','Quận 444/Chợ Mù:6,3','Quận 444/Phỉ Thúy:7','Quận 444/Cống Ngầm:4','Quận 222/Quận 222:5']);
+  assert.deepEqual(v112.full,[true,true]);assert(v112.shown>8,'Kho chiêu trống');
   assert.deepEqual(errors,[]);
   console.log('v30: OK');
  }finally{await b.close();srv.close()}

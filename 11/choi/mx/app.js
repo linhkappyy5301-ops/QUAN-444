@@ -236,7 +236,7 @@ function start(mode){
  $('front').hidden=true;$('battle').hidden=false;$('frame').classList.add('play');$('stop').hidden=false
  duel=mode==='replay'?MXReplay.duel(trace,level26):MXKit.duel(mode,level26)
  const {d}=duel
- label($('me').firstElementChild,d.hero?'Mắt Xanh':'Quái Lê Duy')
+ label($('me').firstElementChild,d.hero?'Mắt Xanh':'QUÁI! lêDUY')
  label($('enemy').firstElementChild,d.boss?'Mắt Xanh  ·  S+':'Bản ghi Bảy Móc')
  d.toast={dur:2.82,col:'#ffeac5',str:d.hero?'Giữ I gọi đồng minh   ·   L nhảy':d.boss?'Dụ trùm đánh hụt để mở mắt':'Gọi Mắt Xanh khi thấy vệt đỏ'}
  setKeys(d);cue('chain');hud(d)
