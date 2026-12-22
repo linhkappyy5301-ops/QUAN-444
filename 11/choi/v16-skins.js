@@ -629,6 +629,14 @@ function draw(c,o){
 }
 const portraits=new Map();
 function portrait(i,id,evo=false){
+ if(id==='original'&&i===1&&evo){
+  const key='team15/dung!';
+  if(portraits.has(key))return portraits.get(key);
+  const cv=document.createElement('canvas');cv.width=cv.height=128;
+  const c=cv.getContext('2d');c.translate(61,275);
+  if(!G.Q15Team?.draw(c,{i,skin:id,move:'idle',still:true,evo:true,height:270}))return null;
+  portraits.set(key,cv);return cv
+ }
  if(!themes[id])return null;
  if(G.Q27Skins?.has(id))return G.Q27Skins.portrait(id,evo);
  const print=G.Q19Press?.portrait?.(i,id,evo);

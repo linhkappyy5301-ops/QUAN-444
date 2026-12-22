@@ -36,11 +36,24 @@ function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;
  // Migrate unspent lab points once. The old key stays readable for old receipts.
  d.crystals+=d.research||0;d.research=0;
  return d}
-try{LD=ldRead(JSON.parse(Q98Save.local.getItem('qt444-living-v1')||'null'))}catch{}
+const ldKey11='qt444-living-v1';
+let ldLast11=null,ldConflict11=false;
+try{ldLast11=Q98Save.local.getItem(ldKey11);LD=ldRead(JSON.parse(ldLast11||'null'))}catch{}
+// Every tab owns an in-memory party. Never write its older wallet over a newer save.
 function ldSave(){
- try{Q98Save.local.setItem('qt444-living-v1',JSON.stringify(LD))}catch{return false}
+ try{
+  const store=Q98Save.local,now=store.getItem(ldKey11),next=JSON.stringify(LD);
+  ldConflict11=now!==ldLast11&&now!==next;
+  if(ldConflict11)return false;
+  if(now!==next)store.setItem(ldKey11,next);
+  if(store.getItem(ldKey11)!==next){ldConflict11=true;return false}
+  ldLast11=next;
+ }catch{return false}
  globalThis.Q11Gifts?.check();
  return true
+}
+function ldSaveNotice11(){
+ return ldConflict11?'Tab khác đã lưu tiến trình mới. Tải lại trang để dùng bản đó.':'Chưa lưu được. Kiểm tra dung lượng trình duyệt. Tiền và tiêu bản vẫn còn.'
 }
 let ldContract=null,ldOffers=[],ldAccepted=false,ldRewarded=false,ldGear='medkit',ldKitUsed=false,ldLocations=[],ldUsed=new Set(),ldTemp={},ldEvent=null,ldRival=null,ldEventBonus=0,ldResearch=0,ldSecret=0,ldRace=null,ldAIAt=0,ldTalkAt=-99,ldRivalAt=0,ldGearChoice='medkit',ldAudioUnlocked=false,ldDuel=null;
 const LD_GEARS={medkit:{name:'Túi cứu thương',desc:'Tự hồi 35 HP một lần khi HP dưới 40%.'},armor:{name:'Áo giáp phế liệu',desc:'Giảm sát thương 30% trong 70 giây đầu.'},lens:{name:'Ống kính phân tích',desc:'Tăng tầm quét và thu tiêu bản trong nhiệm vụ.'},boots:{name:'Boot cơ động',desc:'Tốc độ +16% và hồi năng lượng nhanh trong 80 giây đầu.'}};
@@ -50,7 +63,7 @@ function ldTrust(id){return LD.trust[id]||0}
 function ldBump(id,n){LD.trust[id]=Math.max(0,Math.min(10,ldTrust(id)+n));ldSave()}
 function ldRand(a){return a[Math.floor(Math.random()*a.length)]}
 function ldShuffle(a){return [...a].map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}
-function ldProfile(){let r=ldRank(),next=LD_THRESH[r+1],pct=next?100*(LD.xp-LD_THRESH[r])/(next-LD_THRESH[r]):100;return '<div class="ldProfile"><div class="ldRank rank'+LD_RANKS[r]+'">'+LD_RANKS[r]+'</div><div class="ldStats"><b>NHÀ THÁM HIỂM · HẠNG '+LD_RANKS[r]+' · CẤP '+(Math.floor(LD.xp/100)+1)+'</b><div class="ldXP"><i style="width:'+pct+'%"></i></div><span>'+LD.xp+' XP'+(next?' / '+next+' · Hạng '+LD_RANKS[r+1]:' · Hạng tối đa')+' · '+LD.completed+' hợp đồng</span></div><div class="ldWallet"><b>◈ '+LD.coins+' XU</b><span>✦ '+LD.crystals+' TIÊU BẢN</span></div></div>'}
+function ldProfile(){let r=ldRank(),next=LD_THRESH[r+1],pct=next?100*(LD.xp-LD_THRESH[r])/(next-LD_THRESH[r]):100;return '<div class="ldProfile"><div class="ldRank rank'+LD_RANKS[r]+'">'+LD_RANKS[r]+'</div><div class="ldStats"><b>NHÀ THÁM HIỂM · HẠNG '+LD_RANKS[r]+' · CẤP HỒ SƠ '+(Math.floor(LD.xp/100)+1)+'</b><div class="ldXP"><i style="width:'+pct+'%"></i></div><span>'+LD.xp+' XP'+(next?' / '+next+' · Hạng '+LD_RANKS[r+1]:' · Hạng tối đa')+' · '+LD.completed+' hợp đồng</span></div><div class="ldWallet"><b>◈ '+(globalThis.QTien999?.balance(LD.coins)??(LD.coins+' XU'))+'</b><span>✦ '+LD.crystals+' TIÊU BẢN</span></div></div>'}
 function ldNPC(id){return LD_NPCS.find(n=>n.id===id)||LD_NPCS[0]}
 function ldPortrait(n){return '<img src="assets/npc-'+n.id+'.webp" alt="'+n.name+'" class="ldPortrait">'}
 function ldMake(rank,variant=0){
@@ -122,13 +135,13 @@ function ldForgeQuote(level){
  return {level,coins:LD_FORGE_COINS[Math.min(level,5)],crystals:LD_FORGE_GEMS[Math.min(level,5)]}
 }
 function ldForgePrice(i){return ldForgeQuote(LD.upgrades[i]??0)}
-function ldForge(i){
+function ldForge(i,expected=ldForgePrice(i).level){
  if(!Number.isInteger(i)||!chars[i]||(globalThis.Q75&&!Q75.unlocked(i)))return false;
- const p=ldForgePrice(i);
- if(p.level>=5||LD.coins<p.coins||LD.crystals<p.crystals)return false;
- LD.coins-=p.coins;LD.crystals-=p.crystals;LD.upgrades[i]=p.level+1;
+ const p=ldForgePrice(i),money=LD.coins,jars=LD.crystals;
+ if(p.level!==expected||p.level>=5||money<p.coins||jars<p.crystals)return false;
+ LD.coins=money-p.coins;LD.crystals=jars-p.crystals;LD.upgrades[i]=p.level+1;
  if(ldSave())return true;
- LD.coins+=p.coins;LD.crystals+=p.crystals;LD.upgrades[i]=p.level;
+ LD.coins=money;LD.crystals=jars;LD.upgrades[i]=p.level;
  return false
 }
 // The island and the street workshop share one destination. Opening a quote spends nothing.

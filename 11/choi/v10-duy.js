@@ -15,11 +15,11 @@
   const scale=175/172;
   // The ordinary human is already the exact approved sprite in the main game.
   rig.render=function(c,o,q,a){
-   if(a.i===0 && a.evo && original() && ref.render(c,o,q,a))return true;
+   if(a.i===0 && a.evo && original() && !G.Q15Team && ref.render(c,o,q,a))return true;
    return render.apply(this,arguments);
   };
   rig.draw=function(c,o){
-   if(o.i===0 && o.evo && (o.skin??G.Q444Skins?.current??'original')==='original'){
+   if(o.i===0 && o.evo && !G.Q15Team && (o.skin??G.Q444Skins?.current??'original')==='original'){
     const height=c.canvas.closest?.('#skin444')?180*scale:o.height;
     if(ref.draw(c,{...o,height}))return true;
    }

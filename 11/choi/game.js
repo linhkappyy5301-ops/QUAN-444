@@ -61,7 +61,7 @@ function portraitURL72(i,evo=false,preview){
  const art=globalThis.Q16Skins;
  if(art){
   const id=preview??art.current(i);
-  if(id!=='original'){
+  if(id!=='original'||i===1&&evo){
    const cv=art.portrait(i,id,evo);
    if(cv){
     if(!portraitInk17.has(cv))portraitInk17.set(cv,cv.toDataURL());
@@ -72,7 +72,7 @@ function portraitURL72(i,evo=false,preview){
   // inherit the player's selected atlas, even while the rig decodes.
   if(i===5)return 'assets/ghost/'+(evo?'evo':'face')+'.webp';
   const base=portraitOf(i,evo);
-  if(base==='dung-evo-face')return hunterArt74[base];
+  if(base==='dung-evo-face')return 'assets/dung-face.png';
   return i<3?'assets/'+base+'.png':'assets/duo72/'+base+'.webp';
  }
  const form=duyForm994(i);

@@ -56,7 +56,7 @@
    poly(c,i%3?'#ff7f32':'#ffdd91',x-1,y+h,x+.5,y,x+2,y-h,x+1,y+h*.3);
   }
  }
- function exposure(c,t,side,key){
+ function exposure(c,t,side,evo){
   if(t<0)return;
   const u=out(t/.31),dim=fall(t,.29,.78),bright=fall(t,0,.13);
   if(dim<=0)return;
@@ -68,10 +68,10 @@
   c.fillStyle=page;c.fillRect(-20,-26,40,52);
   c.fillStyle='#262031';c.fillRect(-17,-23,34,40);
   c.save();c.beginPath();c.rect(-17,-23,34,40);c.clip();
-  if(loaded(key)){
-   const im=assets[key],w=46*im.naturalWidth/im.naturalHeight;
-   c.drawImage(im,-w*.5,-23,w,46);
-  }
+  // Use the two forms of the worn camera outfit, regardless of the skill preset.
+  c.save();c.translate(0,22);
+  try{G.Q73Rig?.draw(c,{i:1,skin:G.Q16Skins?.current(1),evo,move:'idle',poseOnly:true,still:true,height:45,face:1})}
+  finally{c.restore()}
   c.fillStyle='#ffb95b40';c.fillRect(-17,-23,34,40);
   c.globalAlpha*=bright;c.fillStyle='#fffcd6';c.fillRect(-17,-23,34,40);
   c.restore();
@@ -92,7 +92,7 @@
    c.beginPath();c.arc(0,0,r+6,.04,.72);c.strokeStyle='#ffc358';c.lineWidth=1.2;c.stroke();
   }
   c.restore();
-  exposure(c,t,-1,'dung-new');exposure(c,t-.214,1,'dung-evo');
+  exposure(c,t,-1,false);exposure(c,t-.214,1,true);
   if(hit>0){halo(c,28,-49,56,26,'#ffdf87',hit);ray(c,28,-49,51*hit,'#fff8db')}
  }
  function shard(c,t,x,y,h,w,angle){

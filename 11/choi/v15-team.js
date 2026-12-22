@@ -402,6 +402,29 @@
    }c.restore()
   }
  }
+ // The upgrade rides on the existing lens and leather strap. The camera,
+ // sleeve and viewfinder share the very same recoil in the field and the lab.
+ function optics(c,t,flash){
+  c.save();c.translate(800,267);
+  const circle=(x,y,w,h,col)=>{
+   c.beginPath();c.ellipse(x,y,w,h,0,0,TAU);c.fillStyle=col;c.fill()
+  };
+  const dark='#160f0d',copper='#ac6a38',edge='#f3be6e',glass='#79ded2';
+  backing(c,-15,-25,-15,-55,12,copper);
+  c.fillStyle=dark;c.fillRect(-35,-79,62,37);
+  c.fillStyle=copper;c.fillRect(-31,-75,54,29);
+  c.fillStyle='#1b342f';c.fillRect(-27,-72,46,23);
+  for(let x=-22;x<16;x+=9)line(c,x,-68,x,-55,4,glass);
+  for(let j=0;j<4;j++){
+   const x=2+10*j;
+   circle(x,0,25,31,dark);circle(x+1,0,21,27,j===1?'#49352d':copper);
+   line(c,x-3,-23,x+1,-24,3,edge)
+  }
+  circle(35,0,22,28,dark);circle(36,0,17,23,glass);circle(36,0,13,19,'#163533');
+  circle(38,0,9,14,'#10151a');circle(40,-7,4,6,'#fff3c3');
+  glint(c,40,-6,.28+.12*sin(t*3)+1.6*flash,'#ebffff');
+  c.restore()
+ }
  function ranged(c,r,m){
   const p=r.p,{wind,snap,run,phase,act,t}=m;
   const focus=cap(wind*.84+snap+m.settle*.46),fired=act*beat(m.k,.29,.36,.55);
@@ -417,7 +440,10 @@
    backing(c,666,224,X,Y,40,r.trim?.cloth||'#915c34');
    link(c,p.sleeve,669,220,661,269,666,220,X,Y);
    c.save();c.translate(661+dx,271+dy);c.rotate(.042*wave+angle-.045*pace-.11*kick-.07*wind);c.translate(-661,-271);
-   part(c,p.lens);shimmer(c,2,t,.8);glint(c,801,265,fired*2,'#e4f7e2');c.restore()
+   part(c,p.lens);
+   if(m.camera)optics(c,t,fired);
+   else{shimmer(c,2,t,.8);glint(c,801,265,fired*2,'#e4f7e2')}
+   c.restore()
   }else{
    const release=m.planted?smooth((m.k-.352)/.067):0;
    // Tilt the bow forward for shin clearance. The free arm travels
@@ -492,7 +518,7 @@
   if(!m.i)arm(c,r,m,0);else ranged(c,r,m);
   c.restore();
  }
- const valid=o=>o&&[0,1,2].includes(o.i)&&(!o.i||!o.evo)&&(o.skin??'original')==='original';
+ const valid=o=>o&&[0,1,2].includes(o.i)&&(o.i!==2||!o.evo)&&(o.skin??'original')==='original';
  const formIndex=o=>o.i?o.i+1:+!!o.evo;
  function draw(c,o,variant){
   if(!variant&&!valid(o))return !!(o?.skin&&o.skin!=='original'&&G.Q16Skins?.draw(c,o));
@@ -500,7 +526,8 @@
   o=G.Q20Clock?.sample(o)||o;
   const n=formIndex(o),r=variant||forms[n],im=r.im;
   if(!r.p||!G.V10Motion)return false;
-  const height=o.height||[75,75*175/172,70,72][n],face=o.face||1;
+  const camera=n===2&&o.evo&&!variant;
+  const height=o.height||(camera?84:[75,75*175/172,70,72][n]),face=o.face||1;
   const still=o.still||G.Q4J?.state?.reduce||reduce?.matches;
   const move=o.move||'idle',portrait=still&&o.poseOnly&&move!=='idle';
   const t=portrait?1.4:o.time||0,k=portrait?.36:cap(o.progress||0),step=portrait?0:o.step||0;
@@ -522,14 +549,14 @@
     if(!still&&r.p.rest)part(c,r.p.rest);else c.drawImage(im,r.x,r.y);
     r.trim?.belt?.(c,rest);
     r.trim?.hat(c,rest);
-    if(!still)shimmer(c,n,t,1);
+    if(camera)optics(c,rest.t,0);else if(!still)shimmer(c,n,t,1);
     return true;
    }
    const attack=['attack','skill','ult','support'].includes(move),phase=portrait?.27:((o.cycle||0)%1+1)%1;
    const dash=+(move==='dash'),air=+(move==='jump'),hit=move==='hit'?beat(k,-.09,.19,1):0;
    const land=move==='land'?beat(k,-.07,.23,.96):0,charge=move==='evolve'?beat(k,0,.4,1):0;
    const isRun=move==='run'||move==='walk';
-   const m={step,i:o.i,evo:n===1,stride:o.stride,move:attack?'attack':move,run:isRun?cap(o.run??1):0,phase,t,k,
+   const m={step,camera,i:o.i,evo:n===1,stride:o.stride,move:attack?'attack':move,run:isRun?cap(o.run??1):0,phase,t,k,
     wind:0,snap:0,settle:0,act:0,hit,land,air,dash,travel:(o.span||height*.94)*416/height,
     axis:21*dash-18*hit,sink:21*dash+28*land+13*hit+6*air,tilt:.34*dash+.16*land-.21*hit-.12*charge+.04*air};
    // In the fitting room and viewfinder the user can request a different

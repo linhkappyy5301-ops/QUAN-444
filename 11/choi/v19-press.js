@@ -42,7 +42,13 @@ function register(skin,e){
  const n=ids.indexOf(skin);if(n<0)return;
  const tag=n<9?(e?'quai':'human'):(e?'evo':'ally'),idx=n<9?n:n-9,ref=n*2+Number(e);
  if(cache.has(ref))return cache.get(ref);
- const img=source[tag];if(!img?.naturalWidth)return;
+ const img=source[tag];
+ if(!img?.naturalWidth){
+  // Never substitute an archived sheet when only one form has decoded.
+  // The temporary pose stays under its actual key so the next frame can upgrade.
+  const mate=source[n<9?(e?'human':'quai'):(e?'ally':'evo')];
+  return mate?.naturalWidth?register(skin,!e):null
+ }
  const [x,y,r,b]=sheets[tag][idx],w=r-x,h=b-y;
  const [root,face,hip,lo,hi]=marks[tag][idx],bird=e&&(n===17||n===18),ghost=e&&n===19;
  const rec={n,e,tag,idx,img,x,y,w,h,b,r,root,face,hip,lo,hi,bird,ghost,ref};
@@ -210,6 +216,7 @@ function strike(c,q,m,move,freeze){
 function draw(c,o){
  o=G.Q20Clock.sample(o);
  const q=register(o.skin,!!o.evo);if(!q)return false;
+ if(q.e!==!!o.evo)o={...o,evo:q.e};
  const freeze=!!(o.still||G.Q4J?.state?.reduce||media?.matches);
  const move=freeze&&!o.poseOnly?'idle':o.move||'idle';
  const k=freeze&&o.poseOnly?.39:limit(o.progress||0),t=freeze?0:(o.time??G.Q4J?.state?.clock??performance.now()*.001);

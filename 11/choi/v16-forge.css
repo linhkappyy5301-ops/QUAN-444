@@ -164,3 +164,11 @@
  font:1em/1.15 var(--font16);padding:.29em .55em;background:var(--q12-iron);border:1px solid #c38c52;box-shadow:0 3px 1px #120905
 }
 #forge16 #ask17:is(:hover,:focus-visible) span{background:var(--q12-paint);color:#fff4d3;border-color:#ffdc83}
+
+#forge16 #strike16[data-confirm=true]{background:var(--q12-fibre),#315734;border-color:#273f24;color:#fff2cb}
+#forge16 #strike16[data-confirm=true] small{color:#e3f2b9}
+#forge16 #strike16>*{pointer-events:none}
+#forge16 #strike16:disabled{pointer-events:auto}
+#forge16[data-result=saved] .tag16 strong{color:#fff4d5;background:#315734;padding:.08em .32em}
+#forge16[data-result=saved] .slip16 p{color:#25471d}
+#forge16[data-result=error] .slip16 p{color:#831f10}

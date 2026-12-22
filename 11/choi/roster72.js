@@ -52,9 +52,19 @@ function showRoster72(d){
   $('dacolSkin72').hidden=shown<3||shown<6&&!ready(shown);
   $('dacolSkin72').querySelector('span').textContent=shown>=6?'Đấu thử':'Trang phục';
   $('dacolSkin72').setAttribute('aria-label',(shown>=6?'Đấu thử ':'Chọn trang phục ')+c.name);
-  const img=shown>=6?'v27/'+c.key+'/'+(evolved?'evolve':'stand')+'.webp':evolved&&shown===0?'v10-private/team15/quai.png':shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
+  const img=shown===1&&globalThis.Q15Team?'v10-private/team15/dung.png':shown>=6?'v27/'+c.key+'/'+(evolved?'evolve':'stand')+'.webp':evolved&&shown===0?'v10-private/team15/quai.png':shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
   $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
   const guest=globalThis.Q16Skins&&(evolved||shown>=3)?Q16Skins.current(shown):globalThis.Q444Skins?.currentGuest?.(shown);
+  if(evolved&&shown===1&&guest==='original'&&globalThis.Q15Team){
+   const figure=$('figure72');
+   const paint=()=>{
+    if(!figure.isConnected||!evolved||shown!==1||Q16Skins.current(1)!=='original')return;
+    const cv=document.createElement('canvas');cv.width=340;cv.height=320;
+    const c=cv.getContext('2d');c.translate(158,308);
+    if(Q15Team.draw(c,{i:1,evo:true,skin:'original',height:296,still:true,move:'idle'}))figure.src=cv.toDataURL();
+   };
+   Q15Team.ready.then(paint);
+  }
   if(guest&&guest!=='original'){
    const canvas=document.createElement('canvas');canvas.width=340;canvas.height=320;
    canvas.id='figure72';canvas.dataset.lead=evolved?'evo':shown;

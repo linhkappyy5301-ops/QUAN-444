@@ -31,7 +31,9 @@
   if(window.V10Private)document.documentElement.setAttribute("data-masters","");
   document.documentElement.classList.add('preview10');
   // The preview is always a new guest. Never bring a public playtest token here.
-  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+'?khach=1'+(fresh?'&fresh=1':'')+(new URLSearchParams(location.search).get('touch')==='1'?'&touch=1':''));
+  // Keep the build on reload so an older cached guest page cannot reload old scripts.
+  const build=new URL(document.currentScript.src).searchParams.get('v');
+  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+'?khach=1'+(build?'&v='+encodeURIComponent(build):'')+(fresh?'&fresh=1':'')+(new URLSearchParams(location.search).get('touch')==='1'?'&touch=1':''));
  } catch(error){
   window.stop();
   document.open();document.write('<meta charset="utf-8"><p>Không thể tách dữ liệu thử. Hãy dùng trình duyệt khác.</p>');document.close();

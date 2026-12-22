@@ -191,9 +191,13 @@
  // The ground pass runs before the actors. Consume only the last completed
  // pose, retaining its actual foot pivot, facing and leg separation. Never
  // reuse a mask after a switch, effect-only pass, room change or long frame.
- let owner,hero,room,powered,stamp;
+ const eye=()=>active===0&&G.Q25Hero?.active;
+ const look=()=>eye()?(G.Q27Skins?.eyeWorn?.()?'tong-dai-nua-dem':'mat-xanh'):
+  (G.Q16Skins?.current(active)||'original');
+ const form=()=>eye()?!!G.Q25Hero.echo:over>0;
+ let owner,hero,room,powered,outfit,stamp;
  function cast(c,x,y,angle,depth,fade){
-  const valid=owner===player&&hero===active&&room===Q4.R&&powered===(over>0)
+  const valid=owner===player&&hero===active&&room===Q4.R&&powered===form()&&outfit===look()
    &&Math.abs(G.Q4J.state.clock-stamp)<.075;
   owner=null;
   if(!valid)return false;
@@ -203,6 +207,36 @@
   c.transform(1,0,-angle*depth,-.34*depth,x,y);
   c.drawImage(rim.canvas,-px/sx,-py/sy,rim.canvas.width/sx,rim.canvas.height/sy);
   c.restore();return true;
+ }
+ // Skills, low-motion play and guest actors can bypass the light pass.
+ // Keep just one standing silhouette in local coordinates. Neither the
+ // scene nor the pose needs a pixel readback when the player turns.
+ let stand,model,costume,evolved;
+ function fallback(c,x,y,angle,depth,fade){
+  const i=active,skin=look(),evo=form();
+  // The extra arms in the echo have no matching still. Keep the contact oval.
+  if(skin==='mat-xanh'&&evo)return false;
+  if(!stand){
+   stand=make();if(!stand)return false;
+   Promise.allSettled([G.Q16Skins?.ready,G.Q27Art?.ready,G.Q25Hero?.loaded27]).then(()=>{model=null});
+  }
+  if(model!==i||costume!==skin||evolved!==evo){
+   model=null;
+   stand.clearRect(0,0,w,h);stand.save();stand.translate(cx,cy);
+   try{
+    const opt={i,skin,evo,move:'idle',face:1,still:true,poseOnly:true,
+     height:eye()?85:i<6?G.Q20Clock?.height(i,evo):75};
+    const ok=skin==='mat-xanh'?G.Q25Hero.shadow(stand):
+     skin==='tong-dai-nua-dem'?G.Q27Skins.draw(stand,opt):G.Q73Rig?.draw(stand,opt);
+    if(!ok)return false;
+   }finally{stand.restore()}
+   stand.save();stand.globalCompositeOperation='source-in';stand.fillStyle='#080817';
+   stand.fillRect(0,0,w,h);stand.restore();
+   model=i;costume=skin;evolved=evo;
+  }
+  c.save();c.globalAlpha=fade;
+  c.transform(player.face<0?-1:1,0,-angle*depth,-.34*depth,x,y);
+  c.drawImage(stand.canvas,-cx,-cy);c.restore();return true;
  }
  // Reflect the boots most strongly. Successively fainter, displaced bands
  // break up the torso in the ripples without a blur pass or extra texture.
@@ -252,8 +286,8 @@
   c.save();c.globalAlpha*=.71;
   c.drawImage(rim.canvas,Math.max(1,Math.round(sx)),Math.max(1,Math.round(sy)));
   c.restore();c.drawImage(pose.canvas,0,0);c.restore();
-  owner=player;hero=active;room=Q4.R;powered=over>0;stamp=G.Q4J.state.clock;
+  owner=player;hero=active;room=Q4.R;powered=!!opt.evo;outfit=opt.skin??look();stamp=G.Q4J.state.clock;
   return true;
  };
- G.Q76Light.cast=cast;
+ Object.assign(G.Q76Light,{cast,fallback,look,form});
 })();

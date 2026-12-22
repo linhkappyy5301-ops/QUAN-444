@@ -514,7 +514,7 @@ function animate(ms){
   }
   raf=requestAnimationFrame(animate);return;
  }
- if(globalThis.Q16Skins&&(preview!=='original'||move==='run')){
+ if(globalThis.Q16Skins&&globalThis.Q73Rig&&(preview!=='original'||move!=='skill')){
   if(move==='skill'){
    if(Q16Skins.reel($s('reel83'),hero,preview,t,still)){
     raf=requestAnimationFrame(animate);return;

@@ -511,7 +511,7 @@
   c.restore();
  }
  function draw(c,o){
-  // Evolved base Dũng and Linh use this older rig directly.
+  // The archer keeps her dedicated winged form. The photographer stays on the team drawing.
   // Their visual move follows the equipped skill even in their base look.
   o=G.Q16FX?.poseInput?.(o)||o;
   o=G.Q20Clock?.sample(o)||o;
@@ -519,6 +519,7 @@
   if(o.i>=3&&G.Q16Cast?.draw(c,o))return true;
   if(G.Q15Team?.draw(c,o))return true;
   if(o.i>=3)return !!G.Q72Art?.rig?.(c,o);
+  if(o.i===1&&G.Q15Team)return false;
   const quiet=!!(o.still||G.Q4J?.state?.reduce||quietMode?.matches);
   if(quiet)o={...o,time:0,run:0,move:o.poseOnly?o.move:'idle',progress:.38,cycle:.22};
   const {i,evo=false,move='idle',time:t=0,cycle=0,step=0,face=1,alpha=1,skin='original'}=o;
@@ -598,7 +599,7 @@
    else if(o.attack>0&&timing.duration>timing.startup)k=.35+.65*lim(1-o.attack/(timing.duration-timing.startup));
   }
   c.save();c.translate(q[0],q[1]);
-  const opt76={actor20:o,i,evo,move,time,cycle:(g.cycle+.75)%1,progress:k,step,run,face,span:g.span,alpha:assist?alpha*lim((o.max-o.t)/.22):alpha};
+  const opt76={actor20:o,i,evo,skin,move,time,cycle:(g.cycle+.75)%1,progress:k,step,run,face,span:g.span,alpha:assist?alpha*lim((o.max-o.t)/.22):alpha};
   const ok=G.Q76Light?G.Q76Light(c,draw,opt76,isPlayer):draw(c,opt76);
   c.restore();return ok;
  }

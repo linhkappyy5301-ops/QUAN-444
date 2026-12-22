@@ -47,7 +47,7 @@ function seal(letter){
 function show(from,to){
  if(!GRANTS[from]||!GRANTS[to]||from>=to||dlg.open)return;
  const [cash,samples]=reward(from,to),r=LD_RANKS[to],info=perks(to);
- const members=['dung','duy','linh'].map(k=>'<img alt="" src="v10-private/team15/'+k+'.png">').join('');
+ const members=['dung','duy','linh'].map((k,n)=>'<img alt="" src="'+(G.Q444Skins?.standing([1,0,2][n])||'v10-private/team15/'+k+'.png')+'">').join('');
  dlg.innerHTML='<div class="award23"><div class="harbor23" aria-hidden="true"><span>HIỆP HỘI THÁM HIỂM</span><div>'+members+'</div><b>QUẬN 444</b></div>'+
   '<section><header><span>GIẤY BÁO TIN VUI</span><i>444 / 0'+to+'</i></header>'+
   '<h2 id="hang999Title" style="--heading106:#902f1d!important;color:#902f1d!important;-webkit-text-fill-color:#902f1d!important">Thăng hạng!</h2><div class="promotion23">'+seal(r)+'<div><b>'+LD_RANKS[from]+' → '+r+'</b><strong>'+info[0][1]+'</strong><span>'+(to===2?'Mở săn ĐĨA 444':info[1][1])+'</span></div></div>'+

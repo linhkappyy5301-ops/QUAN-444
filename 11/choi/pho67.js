@@ -227,8 +227,7 @@
   const jump=p.z||0,x=u+jump*.29*angle,y=v+1+jump*.12;
   const fade=.44+.12*key.power-.27*clamp01(jump/52);
   if(!G.Q76Light?.cast?.(ctx,x,y,angle,depth,fade)){
-   const id=charPose(active,Math.hypot(p.vx,p.vy)>9,p.ground,p.attack>0,over>0);
-   shadow(assets[id],x,y,q444SpriteH(id)*depth,p.face,angle,fade);
+   G.Q76Light?.fallback?.(ctx,x,y,angle,depth,fade);
   }
   for(const e of enemies){
    if(e.dead||e.meteor64||e.type==='fly'||e.type==='bat')continue;

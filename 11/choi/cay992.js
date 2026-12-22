@@ -45,6 +45,7 @@
  }
  function update(){
   const lv=P.level(hero),at=next();
+  G.Q78Phong?.refresh?.();
   q('#fame992 span').textContent=G.QTien999.balance(LD.coins);
   q('.purse992 span').textContent=LD.crystals+' tiêu bản';
   q('#treeRoot992 small').textContent='Cấp '+lv+'/5  ·  +'+5*lv+'% sát thương';

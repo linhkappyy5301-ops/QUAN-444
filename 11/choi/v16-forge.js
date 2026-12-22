@@ -1,4 +1,4 @@
-// Quận 444 · Xưởng Sắt. One workbench for all six hunters, using the existing
+// Quận 444 · Xưởng Sắt. One workbench for the party, using the existing
 // room selection, save transaction, costs and skill trees. No new save keys.
 (()=>{
  'use strict';
@@ -28,7 +28,7 @@
    <section class="slip16" aria-live="polite" aria-atomic="true">
     <div class="tag16"><h3></h3><strong></strong></div>
     <div class="billet16"></div>
-    <button type="button" id="strike16"></button>
+    <button type="button" id="strike16"><span></span><small></small></button>
     <div class="ways16">
      <button type="button" data-path="skills" aria-haspopup="dialog">Nâng chiêu<small></small></button>
      <button type="button" data-path="tree" aria-haspopup="dialog">Nhánh luyện<small></small></button>
@@ -50,7 +50,7 @@
  ];
  let nextTip=0;
  const focus=b=>b?.focus({preventScroll:true});
- const cost=(money,gems)=>[money>0&&G.QTien999.money(money),gems>0&&gems+' tiêu bản'].filter(Boolean).join(' · ');
+ const cost=(money,gems)=>[money>0&&G.QTien999.balance(money),gems>0&&gems+' tiêu bản'].filter(Boolean).join(' · ');
  let who=0,watch,confirmLevel=null;
  // Reuse the outfit already resolved by the room, including late-loading atlases.
  function stand(){
@@ -72,7 +72,7 @@
   sync();
   if(im){watch=new MutationObserver(sync);watch.observe(im,{attributes:true,attributeFilter:['src']})}
  }
- function display(message=''){
+ function display(message='',result=''){
   const i=who,locked=!team.unlocked(i),price=ldForgePrice(i),lv=price.level,max=lv>=room.MAX;
   const missing=cost(price.coins-LD.coins,price.crystals-LD.crystals);
   let link=q('.link23');
@@ -82,7 +82,8 @@
   q('.cash16 span').textContent=LD.crystals+' tiêu bản';
   shell.classList.toggle('locked16',locked);
   q('.tag16 h3').textContent=names[i];
-  q('.tag16 strong').textContent=locked?'Chưa mở':'Cấp '+lv+'/'+room.MAX;
+  shell.dataset.result=result;
+  q('.tag16 strong').textContent=locked?'Chưa mở':(result==='saved'?'Đã lên cấp ':'Cấp rèn ')+lv+'/'+room.MAX;
   const bill=q('.billet16');
   stamp.disabled=locked||max||!!missing;
   q('.ways16').hidden=stamp.hidden=locked;
@@ -93,11 +94,17 @@
   }
   const row=(label,f)=>'<div><span>'+label+'</span><b>'+f(i,lv)+'</b>'+(max?'':'<i>→</i><strong>'+f(i,lv+1)+'</strong>')+'</div>';
   bill.innerHTML=row('Máu',skill.hpAt)+row('Công',skill.atkAt);
-  const name=confirmLevel===lv?'Xác nhận':'Nâng chỉ số';
-  stamp.innerHTML=max?'Đã rèn tối đa':name+'<small>'+cost(price.coins,price.crystals)+'</small>';
+  if(stamp.disabled)confirmLevel=null;
+  // Keep the actual hit target stable through both taps, including taps on the price.
+  stamp.dataset.confirm=String(confirmLevel===lv);
+  const label=max?'Đã rèn tối đa':confirmLevel===lv?'Xác nhận '+lv+' → '+(lv+1):
+   result==='error'?'Thử lại':lv?'Nâng tiếp lên '+(lv+1):'Nâng chỉ số';
+  stamp.querySelector('span').textContent=label;
+  stamp.querySelector('small').textContent=max?'':cost(price.coins,price.crystals);
   q('[data-path=skills] small').textContent='Ô 1 · '+skill.level(i,0)+'/5'+(G.Q82.hasSecond(i)?'   Ô 2 · '+skill.level(i,1)+'/5':'   Ô 2 khóa');
   q('[data-path=tree] small').textContent=room.level(i)+'/5 tầng';
-  note.textContent=message||(!max&&missing?'Thiếu '+missing:confirmLevel!==null?'Rèn lên cấp '+(lv+1)+'?':'Rèn và luyện chiêu không tốn lượt.');
+  note.textContent=message||(!max&&missing?'Thiếu '+missing:confirmLevel!==null?'Rèn '+names[i]+' từ cấp '+lv+' lên '+(lv+1)+'?':'Rèn và luyện chiêu không tốn lượt.');
+  if(result==='saved'&&!max&&missing)stamp.querySelector('small').textContent='Thiếu '+missing;
  }
  function choose(i){
   advice.textContent='';
@@ -117,9 +124,10 @@
   if(confirmLevel!==lv){confirmLevel=lv;display();focus(stamp);return}
   confirmLevel=null;
   // The HQ button behind showModal() is inert. Commit the quoted level directly.
-  const coins=LD.coins,gems=LD.crystals;
-  if(!room.upgrade(who,lv)){display('Chưa rèn được. Xu và tiêu bản vẫn được giữ.');return}
-  display('Cấp '+(lv+1)+(lv===0?' · Cả đội +3% máu':'')+' · −'+G.QTien999.balance(coins-LD.coins)+(gems>LD.crystals?' · −'+(gems-LD.crystals)+' tiêu bản':''));
+  const price=ldForgePrice(who);
+  if(LD.coins<price.coins||LD.crystals<price.crystals){display();return}
+  if(!room.upgrade(who,lv)){display('Chưa rèn được. '+ldSaveNotice11(),'error');return}
+  display('Đã rèn '+lv+' → '+LD.upgrades[who]+'/5 · −'+G.QTien999.balance(price.coins)+' · −'+price.crystals+' tiêu bản'+(G.Q25Volatile?' · Lưu tạm':''),'saved');
   shell.classList.remove('hit16');void shell.offsetWidth;shell.classList.add('hit16');
   if(stamp.disabled)focus(q('[data-path=skills]'));
  }
@@ -146,10 +154,10 @@
    if(tree.open&&btn){btn.click();focus(btn)}
   });
  }
- function open(i=team.main,page=''){
+ function open(i=mode==='hq'?room.selected:team.main,page=''){
   if(shell.open||by('tree992')?.open)return false;
   if(by('life72')?.open)by('life72').querySelector('[data-life=hq]')?.click();
-  else ldHQ();
+  else if(mode!=='hq'||!by('train78btn'))ldHQ();
   // Wait for the HQ observer to bind the actual purchase and training handlers.
   queueMicrotask(()=>{
    if(!by('train78btn'))return;
@@ -176,13 +184,12 @@
   // that same sequence must not arm another purchase.
   else if(b===stamp&&(e.detail<2||confirmLevel!==null))strike();
  });
- // Touch browsers may blur the button before dispatching the next tap.
- // Cancel on an actual change of control, not a transient loss of focus.
- function cancelQuote(e){
-  if(confirmLevel!==null&&!stamp.contains(e.target)){confirmLevel=null;display()}
- }
- shell.addEventListener('focusin',cancelQuote);
- shell.addEventListener('pointerdown',cancelQuote);
+ // Only actions cancel a quote. A blur or a scroll between taps cannot re-arm it.
+ shell.addEventListener('click',e=>{
+  if(confirmLevel!==null&&e.target.closest('button')&&!stamp.contains(e.target)){
+   confirmLevel=null;display()
+  }
+ },true);
  function key(e){
   if(!shell.open)return false;
   e.stopImmediatePropagation();

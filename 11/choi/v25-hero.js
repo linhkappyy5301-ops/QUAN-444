@@ -590,5 +590,12 @@
        e.stopImmediatePropagation();if(!e.detail)N.useSkill(i);
     },true);
  }
- G.Q25Hero=Object.freeze({loaded27,enable,enabled,owned,dance,hook,get copies(){return valid()?state.army?.allies.map(a=>({name:a.template.name,ms:Math.max(0,Math.round(a.end-state.army.time)),slot:a.slot,id:a.id}))||[]:[]},get active(){return valid()},get memory(){return state?.memory},get dancing(){return !!state?.dance}});
+ // Native resting cel and the same foot pivot as MXPaint.
+ function shadow(c){
+   if(!pen)return false;
+   const z=85/876;
+   c.drawImage(picture,0,0,620,956,-304*z,-933*z,620*z,956*z);
+   return true;
+ }
+ G.Q25Hero=Object.freeze({loaded27,enable,enabled,owned,dance,hook,shadow,get echo(){return !!state?.echo},get copies(){return valid()?state.army?.allies.map(a=>({name:a.template.name,ms:Math.max(0,Math.round(a.end-state.army.time)),slot:a.slot,id:a.id}))||[]:[]},get active(){return valid()},get memory(){return state?.memory},get dancing(){return !!state?.dance}});
 })();

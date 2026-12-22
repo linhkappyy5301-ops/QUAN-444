@@ -184,15 +184,16 @@ function drain(){
 // Contact comes from the confirmed FX event. 'frame' borrows only the last
 // fully posed cel. On a print, copy it before the light buffer is reused.
 let room,layout,hero,film,plate,mask,cutAt=-1,lastHit=-1,streak=0;
-let blow,slip,light,owner,heroForm,saved,negative;
+let blow,slip,light,owner,heroForm,heroLook,saved,negative;
 function reset(){
  room=layout=hero=film=blow=slip=light=owner=saved=null;
  cutAt=lastHit=-1;streak=0
 }
 function sync(){
  if(!play()||stats.faults)return false;
- if(room!==Q4.R||owner!==player||hero!==active||heroForm!==(over>0)){
-  reset();room=Q4.R;owner=player;hero=active;heroForm=over>0
+ const form=G.Q76Light?.form?.()??(over>0),look=G.Q76Light?.look?.();
+ if(room!==Q4.R||owner!==player||hero!==active||heroForm!==form||heroLook!==look){
+  reset();room=Q4.R;owner=player;hero=active;heroForm=form;heroLook=look
  }
  return true
 }

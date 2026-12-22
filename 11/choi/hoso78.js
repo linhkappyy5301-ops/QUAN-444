@@ -90,7 +90,7 @@
   if(count>0){
    const sample=archive[n];
    const art=sample.name==='HOA HUYẾT'?types.get('hoa'):sample.name==='BÀO TỬ CỐNG'?types.get('bao'):null;
-   celebrate({...art,name:sample.name,src:art?null:'assets/dung-face.png'},'Đã quét vật chứng',
+   celebrate({...art,name:sample.name,src:art?null:portraitURL72(1)},'Đã quét vật chứng',
     fresh.length?'Hồ sơ mới · '+fresh[0].name:'Nhiệm vụ · '+archive.length+' vật chứng',count+fresh.length,!!fresh.length);
   }else if(fresh.length)celebrate(fresh[0],'Hồ sơ mới','Đã ghi nhận dị thể',fresh.length,true);
   return result;

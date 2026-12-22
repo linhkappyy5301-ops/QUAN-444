@@ -84,22 +84,24 @@ function trainHTML(){
 function wallet(){
  const w=document.querySelector('#dialog .ldWallet');
  if(!w)return;
- w.querySelector('b').textContent='◈ '+LD.coins+' XU';
+ w.querySelector('b').textContent='◈ '+G.QTien999.balance(LD.coins);
  w.querySelector('span').textContent='✦ '+crystals()+' TIÊU BẢN';
 }
 function paintTrain(){
  const box=by('train78');if(!box)return;
  const i=sel,open=has(i),price=ldForgePrice(i);
+ wallet();
  box.setAttribute('aria-label',NAMES[i]+' · Nâng cấp và luyện chiêu');
  function paint(id,lv,coins,gem,name,gain){
   const btn=by(id),max=lv>=MAX;
-  const cost=(coins?coins+' xu · ':'')+gem+' tiêu bản';
+  const cost=(coins?G.QTien999.balance(coins)+' · ':'')+gem+' tiêu bản';
   const label=!open?'Chưa vào đội':max?'Tối đa':cost;
   const shortCoins=Math.max(0,coins-LD.coins),shortGem=Math.max(0,gem-crystals());
-  const need=[shortCoins&&shortCoins+' xu',shortGem&&shortGem+' tiêu bản'].filter(Boolean).join(' và ');
+  const need=[shortCoins&&G.QTien999.balance(shortCoins),shortGem&&shortGem+' tiêu bản'].filter(Boolean).join(' · ');
   btn.disabled=!open||max||!!need;
   btn.querySelector('b i').textContent=lv+'/'+MAX;
-  btn.querySelector('.price982').textContent=label;
+  btn.querySelector('.price982').textContent=open&&!max&&need?'Thiếu '+need:label;
+  btn.dataset.hero=String(i);btn.dataset.level=String(lv);
   btn.querySelector('.effect982').textContent=max?gain(lv):gain(1);
   btn.title=NAMES[i]+' · '+name+' '+lv+'/'+MAX+' · '+label+
     (open&&!max&&need?' · Thiếu '+need:'')+(open?' · '+(max?'Tổng ':'Mỗi cấp ')+gain(max?MAX:1):'');
@@ -119,9 +121,15 @@ function paintTrain(){
  tree.style.setProperty('--lv982',lv*100/MAX+'%');
 }
 function upgrade(i,expectedLevel){
- if(mode!=='hq'||i!==sel||ldForgePrice(i).level!==expectedLevel||!ldForge(i))return false;
- const n=LD.upgrades[i];
- speak(i,'Cấp '+n+'/'+MAX+' · Máu '+G.Q999.hpAt(i)+' · Công '+G.Q999.atkAt(i)+'.');
+ if(mode!=='hq'||i!==sel||!has(i))return false;
+ const price=ldForgePrice(i);
+ if(price.level!==expectedLevel||price.level>=MAX||LD.coins<price.coins||LD.crystals<price.crystals){
+  wallet();paintTrain();speak(i,'Kiểm tra lại cấp rèn và giá đang hiện.');return false
+ }
+ if(!ldForge(i,expectedLevel)){
+  wallet();paintTrain();speak(i,ldSaveNotice11());return false
+ }
+ speak(i,'Đã rèn '+expectedLevel+' → '+LD.upgrades[i]+'/'+MAX+' · Máu '+G.Q999.hpAt(i)+' · Công '+G.Q999.atkAt(i)+' · −'+G.QTien999.balance(price.coins)+' · −'+price.crystals+' tiêu bản');
  celebrate(i);
  return true
 }
@@ -229,7 +237,13 @@ function decorate(){
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
- by('hqUpgrade').onclick=()=>upgrade(sel,ldForgePrice(sel).level);by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
+ const upgradeButton=by('hqUpgrade');
+ upgradeButton.onclick=e=>{
+  if(e.detail>1||upgradeButton.disabled)return;
+  const {hero,level}=upgradeButton.dataset;
+  upgrade(Number(hero),Number(level));
+ };
+ by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
  dock(opts);
  const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.slice(-1)):0;
  pick(G.Q75?.main??sel,false);
@@ -240,5 +254,5 @@ decorate();
 
 G.Q78Phong=Object.freeze({KEY,MAX,STEP,COST,REP,level,bonus,choice,learn,reputation,
  get state(){return {v:S.v,lv:S.lv.slice(),picks:S.picks.map(p=>p.slice())}},reload(){S=read();paintTrain()},
- select:i=>{if(Number.isInteger(i)&&i>=0&&i<N)pick(i,false)},upgrade,train,art,get selected(){return sel}});
+ refresh:paintTrain,select:i=>{if(Number.isInteger(i)&&i>=0&&i<N)pick(i,false)},upgrade,train,art,get selected(){return sel}});
 })();

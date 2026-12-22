@@ -274,7 +274,7 @@
   return {kind:'party',key:'joint-'+i,mat:metal[id]||['iron','film','brine','brass','moss','film'][i]};
  }
  function onModel(o){
-  return G.V10Private && (o?.i===1||o?.i===2) && !o.evo && (o.skin??skin(o.i))==='original';
+  return G.V10Private && (o?.i===1||o?.i===2&&!o.evo) && (o.skin??skin(o.i))==='original';
  }
  let frozen=false,flash=false,subject=null;
  function install(){

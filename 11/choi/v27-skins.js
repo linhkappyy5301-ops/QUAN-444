@@ -619,5 +619,5 @@ function open(back,selection=0){
  dlg.querySelector('[data-look27="pick'+i+'"]').focus({preventScroll:true});return true
 }
 G.Q27Skins=Object.freeze({open,ready,has,kit,draw,portrait,paintFX,duration,advance,action,guard,support,cast,aim:()=>state?.target,reset,hud,
-  eyeTrial,eyeFace,phone,phoneKey,ringPhone,updatePhone,drawEye});
+  eyeTrial,eyeWorn:()=>eyeTrial()||pref.look,eyeFace,phone,phoneKey,ringPhone,updatePhone,drawEye});
 })();

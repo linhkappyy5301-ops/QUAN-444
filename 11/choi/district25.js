@@ -772,9 +772,12 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  if(!still&&isPlayer&&t-g.prints[g.next].time<.245){
   ctx.save();shoeSpray57(g,t,alpha);ctx.restore();
  }
- if(still&&globalThis.Q15Team&&([Q444Skins.current,Q444Skins.currentDung,Q444Skins.currentLinh][i]||'original')==='original'){
-  ctx.save();ctx.translate(q[0],q[1]);const painted=globalThis.Q15Team.draw(ctx,{i,evo,face,alpha,still:true});ctx.restore();
-  if(painted)return;
+ if(still&&globalThis.Q73Rig){
+  ctx.save();ctx.translate(q[0],q[1]);
+  try{
+   const skin=globalThis.Q16Skins?.current(i)??'original';
+   if(Q73Rig.draw(ctx,{i,skin,evo,face,alpha:assist?alpha*clamp((o.max-o.t)/.22,0,1):alpha,still:true,move:'idle',poseOnly:true}))return;
+  }finally{ctx.restore()}
  }
  if(!still&&globalThis.Q73Rig?.render(ctx,o,q,{i,evo,g,t,face,alpha,attack:acting,step,stroke,dash,fx,called,isPlayer,assist,timing}))return;
  if(!still&&attack&&timing&&i>0&&globalThis.Q60Pose){
