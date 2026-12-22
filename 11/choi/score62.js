@@ -43,13 +43,14 @@
  const song=id=>(id||'').split('-')[0];
  const section=id=>(id||'').split('-')[1];
  const useVoice=id=>/-(a|b|hook)$/.test(id);
- const mixGain=id=>useVoice(id)?.50:.60;
+ const mixGain=id=>id==='xac-bed'?.84:useVoice(id)?.50:.60;
  const title=id=>songs[song(id)]?.[0]||'';
  const featured=scene=>scene==='story'?'xac':scene==='duel'?'vndna':
   scene.startsWith('bai_')?chapters[scene.slice(4)]:null;
  const parts803=new Set(["save-alt","save-hook","save-a","tron-alt","tron-hook","tron-a","ran-alt","ran-hook","ran-a","sao-alt","sao-hook","vndna-alt","vndna-hook","vndna-a","xac-alt","xac-hook","xac-a","xac-b","than-alt","than-hook","than-a","than-b","cui-alt","cui-hook","cui-a","cui-b","tet-bed","tet-alt","tet-hook","tet-a","tet-b"]);
  // Radio edit: opening beat, first verse, first hook, then the next song.
- const path=id=>song(id)==='tron'?('nhac/803/tron-'+(id==='tron-hook'?'hook':useVoice(id)?'a':'alt')+'.mp3'):
+ // Xác Thiên Thần: the soft opening, then the beat. No verse, no hook.
+ const path=id=>id==='xac-bed'?'nhac/803/xac-intro.mp3':song(id)==='tron'?('nhac/803/tron-'+(id==='tron-hook'?'hook':useVoice(id)?'a':'alt')+'.mp3'):
   'nhac/'+(parts803.has(id)?'803/':'783/')+id+'.mp3';
  let last='',radio=false,relay=false,tune='',pick='',pickFor='',previousSkip='',featureSeen='';
  const activeRadio=()=>({active:radio,title:radio?title(last||tune):'',tuning:!!(radio&&tune&&tune!==last)});
@@ -83,6 +84,7 @@
  const ok=id=>!(missed.get(id)>Date.now());
  const lead=k=>{
   if(k==='tron')return 'tron-alt';
+  if(k==='xac')return ok('xac-bed')?'xac-bed':'xac-alt';
   const alt=beats[k]==='bed';
   const id=k+(alt?'-alt':'-bed');
   return ok(id)?id:k+(alt?'-bed':'-alt');
@@ -181,6 +183,7 @@
  const hold=()=>!radio&&modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
  const urgent=a=>['boss','critical','meteor'].includes(a);
  function vocal(k,env){
+  if(k==='xac')return '';
   if(k==='tron')return ok('tron-a')?'tron-a':'';
   const ab=verses[k]==='a'?['b','a']:['a','b'];
   const all=urgent(env.action)||env.action==='clear'?['hook',...ab]:[ab[0],'hook',ab[1]];
@@ -205,9 +208,10 @@
   // next four-bar boundary, then finish the phrase before changing tracks.
   const voice=useVoice(current);
   const dataSaver=G.navigator?.connection?.saveData&&!radio;
-  const length=voice?16:dataSaver?32:urgent(env.action)?4:env.action==='combat'||radio?8:env.action==='clear'?12:16;
+  const length=voice||k==='xac'?16:dataSaver?32:urgent(env.action)?4:env.action==='combat'||radio?8:env.action==='clear'?12:16;
   if(bars<(k==='tron'&&!voice?8:length)-1.6)return current;
   if(current==='tron-a'&&ok('tron-hook'))return 'tron-hook';
+  if(current==='xac-bed'&&ok('xac-alt'))return 'xac-alt';
   if(!voice){
    const phrase=vocal(k,env);
    if(phrase)return phrase;

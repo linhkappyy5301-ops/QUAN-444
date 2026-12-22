@@ -23,7 +23,7 @@
   if(top<5||still())return;
   const cls=top===6?'boc30S':'boc30A',dlg=grid.closest('#dialog');
   grid.classList.add(cls);
-  const t0=setTimeout(()=>{try{top===6?G.Q30Sound?.fanfare?.():G.Q59Sound?.play('bell')}catch{}},430);
+  const t0=setTimeout(()=>{try{G.Q59Sound?.play('bell')}catch{}},430);
   const t1=setTimeout(()=>show?.(),top===6?2100:1300);
   show=()=>{clearTimeout(t0);clearTimeout(t1);grid.classList.remove(cls);show=null};
   dlg?.addEventListener('pointerdown',()=>show?.(),{once:true,passive:true});

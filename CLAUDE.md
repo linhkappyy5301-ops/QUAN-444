@@ -81,11 +81,10 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - keys59.js ignores keydown from text inputs. Touch HUD labels floored at 11–12 px. Tests: 14 suites incl. tests/taikhoan77.cjs.
 
 ## 11.1 decisions (22 Dec 2026, live build is /11/)
-- New modules in `11/choi`: `v30-nhe.js` loads first (no-op DOM writes, adaptive canvas scale, `Q30Img` retry loader); `v30-am`, `v30-tiep`, `v30-hien`, `v30-chi` load last, in that order. Styles in `v30.css`.
+- New modules in `11/choi`: `v30-nhe.js` loads first (no-op DOM writes, adaptive canvas scale, `Q30Img` retry loader); `v30-tiep`, `v30-hien`, `v30-chi` load last, in that order. Styles in `v30.css`.
 - Side-job pay is capped at 90% of the rank A hunt coins in `Q4H.H.coins`. Keep that cap when changing either table.
 - Duy and Linh talk like friends in front of Dũng: no pet names or love lines in dialogue.
 - `.png` art under `11/` holds WebP bytes under the old names (except `duy-face.png`). Do not "fix" the extension without updating references.
-- Murmur in `v30-am.js` is wordless synthesis; the no-voice-acting rule still stands.
 - Tests: `tests/v30.cjs`, `tests/dung11.cjs`.
 
 ## 11.2 decisions (23 Dec 2026, owner)
@@ -95,3 +94,4 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Rank colours come only from `.rankX/.hangX` in `v30-gon.css`. The `gon30` CSS layer is first on purpose so its `!important` rules win.
 - Never reduce combat effects, damage numbers or shake: the owner likes them as they are. Tidy text only.
 - 11.3: `BRINGHEAVENTOYOU` is written `HEAVEN` in narrow slots. Hero poses run on the display clock (`live` in v20-clock.js); do not put them back on 24 fps. Boss camera zooms back in (`can-chien99.js`).
+- 11.3.1: the owner rejected the 11.1 spatial audio (murmur, growls, hum, fanfare, new rain). `v30-am.js` is gone; keep the 11.0 sounds and do not add ambience like it again. Xác Thiên Thần plays intro + beat only, never the rap sections. Trốn Khỏi… keeps its 11.1 order.

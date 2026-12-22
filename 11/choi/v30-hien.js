@@ -24,7 +24,7 @@
   shot={e,star,t:0,h:f.h,len:calm()?1.7:star?3.2:2.5,z:calm()?1:star?1.7:2.05,room:Q4.R};
   card.innerHTML='<i></i><i></i><div style="--ink30:'+f.ink+'"><small>'+(star?'Sự kiện hiếm':'Trùm · Hạng '+esc(ldContract?.rank||'?'))+'</small><b>'+esc(f.name)+'</b><p>'+esc(f.tag)+'</p></div><em>'+(U4.touch?'Chạm để vào trận':'Phím bất kỳ để vào trận')+'</em>';
   card.className=star?'sao30':'';card.hidden=false;D.body.classList.add('lw-cinematic');
-  clearKeys();G.Q30Sound?.whoosh(!star,star?.09:.15);G.Q59Sound?.play(star?'entry':'boss',active,{stage:Q4.idx});
+  clearKeys();G.Q59Sound?.play(star?'entry':'boss',active,{stage:Q4.idx});
  }
  function close(){
   if(!shot)return;shot=null;card.hidden=true;D.body.classList.remove('lw-cinematic');clearKeys();
@@ -105,7 +105,7 @@
   sheet.onclick=e=>{const b=e.target.closest('[data-t30]');if(!b)return;finish();if(b.dataset.t30==='team')G.Q75.openTeam(()=>{})};
   (D.fullscreenElement||D.body).append(sheet);clearKeys();sheet.showModal();
   sheet.querySelector('.chinh30').focus({preventScroll:true});
-  confetti(sheet);G.Q30Sound?.fanfare();
+  confetti(sheet);G.Q59Sound?.play('bell');
  }
  function finish(){if(sheet.open)sheet.close();if(queue.length)timer=setTimeout(show,350)}
  sheet.addEventListener('cancel',e=>{e.preventDefault();finish()});
@@ -118,7 +118,7 @@
  if(G.Q75?.restoredDung)welcome([1]);
  // The outfit reward already explains its moves. Give it the same party.
  const gift=D.getElementById('gift11');
- if(gift)new MutationObserver(()=>{if(gift.open&&!gift.querySelector('.giay30')){confetti(gift);G.Q30Sound?.fanfare()}}).observe(gift,{attributes:true,attributeFilter:['open']});
+ if(gift)new MutationObserver(()=>{if(gift.open&&!gift.querySelector('.giay30'))confetti(gift)}).observe(gift,{attributes:true,attributeFilter:['open']});
  function key(e){
   if(shot){
    e.preventDefault();e.stopImmediatePropagation();

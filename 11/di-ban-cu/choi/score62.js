@@ -178,6 +178,7 @@
  const hold=()=>!radio&&modal.has(modeNow())&&(typeof ldAccepted==='undefined'||ldAccepted||modeNow()==='pause');
  const urgent=a=>['boss','critical','meteor'].includes(a);
  function vocal(k,env){
+  if(k==='xac')return '';
   const ab=verses[k]==='a'?['b','a']:['a','b'];
   const all=urgent(env.action)||env.action==='clear'?['hook',...ab]:[ab[0],'hook',ab[1]];
   const ready=all.filter(t=>ok(k+'-'+t));

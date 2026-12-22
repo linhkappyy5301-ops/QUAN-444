@@ -161,7 +161,7 @@
   if(gift&&!s.items.includes(gift)){s.items.unshift(gift);s.items.length=Math.min(s.items.length,80)}
  }
  function byline(m){
-  return m.live?(m.vocal?'Có giọng hát':'Không lời')+(m.guest?' · Dacol':''):'Bản phối tự động';
+  return m.live?(m.vocal&&tracks[m.track].vocal?'Có giọng hát':'Không lời')+(m.guest?' · Dacol':''):'Bản phối tự động';
  }
  function air(){
   if(s.slot!==14||s.run||s.tapes[0]?.week===s.week)return;
@@ -976,7 +976,7 @@
     '<div class="l72talk"><p>'+esc(m.broadcast||byline(m))+'</p></div>'+
     (m.broadcast?'<small class="l72note">'+esc(byline(m))+'</small>':'')+
     '<div class="l72song"><b>'+esc(t.title)+'</b><span>'+esc(sounds[m.a])+' × '+esc(sounds[m.b])+'</span><small id="l72status" role="status">'+
-    (m.live?m.vocal?'Vocal · QUÁI! lêDUY':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
+    (m.live?m.vocal&&t.vocal?'Vocal · QUÁI! lêDUY':'Bản thu · Xuân Về':'Tín Radio phối')+(m.guest?' · Dacol':'')+(m.cover?' · Ảnh Dũng':'')+'</small></div>'+
     more(playButton()+(s.tapes.length>1?button('tape','Đổi băng '+icon('next')):''))+
     (done?button('week','Sang tuần '+(s.week+1)+(s.tapes[0]?.witness?' · +1 dấu tuần':'')+' '+icon('next'),'l72primary'):button('home','Về đảo','l72primary'));
  }
