@@ -112,7 +112,7 @@ function witness(ms){
  }else if(dir&&!s.heard.includes('feet')){
    key='feet';text='Anh Dũng  ·  Ba kèo liền lướt qua '+(dir===1?'phải':'trái')+'. Nó thuộc bài mày rồi đó.'
  }else if(s.gate&&has('chosen')&&!s.heard.includes('rail')){
-   key='rail';text='Linh  ·  Chầm, lướt rồi bấm lần nữa. Chân còn chạm đất là mình dừng được.'
+   key='rail';text='Linh  ·  Ê Duy, lướt rồi bấm lần nữa. Chân còn chạm đất là mình dừng được.'
  }else if(s.gate&&!s.heard.includes('lid')){
    key='lid';text='Anh Dũng  ·  Cái nắp lại sút rồi, Linh. Đưa anh cột cho.'
  }else if(has('dance')&&!s.heard.includes('song')&&s.round>s.last){

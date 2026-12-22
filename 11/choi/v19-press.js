@@ -28,13 +28,17 @@ const marks={
  [534,530,1,0,0],[901,909,1,0,0],[1267,1263,.673,1193,1353]]
 };
 const actions={human:'strike',quai:'howl',ally:'aim',evo:'rise'};
-const load=key=>new Promise(resolve=>{
+// Standing sheets first: they are what the wardrobe and the first step need.
+const load=key=>{
  const img=source[key]=new Image();
  img.decoding='async';img.v10Inked=true;
- img.onload=()=>resolve(true);img.onerror=()=>resolve(false);
- img.src='v19/'+key+'.png'
+ img.fetchPriority=['human','quai','ally','evo'].includes(key)?'high':'auto';
+ return G.Q30Img(img,'v19/'+key+'.png')
+};
+const ready=Promise.all(Object.keys(sheets).map(load)).then(list=>{
+ if(list.every(Boolean))G.Q30Spare.skip();else G.Q30Spare.need();
+ return list
 });
-const ready=Promise.all(Object.keys(sheets).map(load));
 function canvas(w,h){
  const b=D.createElement('canvas');b.width=w;b.height=h;b.v10Inked=true;return b
 }

@@ -8,7 +8,7 @@
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
   ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
-  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · chọn tiếp tế'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · chọn tiếp tế'],['N · C','Xong kèo · Kèo tiếp / Đổi kèo'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  const phone=[
   ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
@@ -50,7 +50,7 @@
  }
  how=open;
  const exact={
-  perk77_0:'7',perk77_1:'8',perk77_2:'9',
+  next30:'n',swap30:'c',perk77_0:'7',perk77_1:'8',perk77_2:'9',
   start:'1',life72Open:'2',prefs57:'3',skip27:'b',
   pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',pick5:'6',pick6:'7',pick7:'8',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   harder68:'k',story111:'t',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
@@ -86,7 +86,7 @@
    else back=db.slice().reverse().find(b=>/^(QUAY|TRỞ|VỀ|ĐỂ SAU|ĐI TIẾP|ĐÓNG|TIẾP TỤC|THÔI|HỦY|DỪNG ĐẤU|RỜI KHỎI|KHÔNG MUA)/i.test(b.textContent.trim()));
    put('Escape',back);
   }
-  const def=get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
+  const def=get('next30')||get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
   const used=new Set(map.values());
   let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   if(root.querySelector('#train78'))pool=pool.replace(/[36]/g,'');
@@ -190,6 +190,7 @@
  }
 
  window.addEventListener('keydown',e=>{
+  if(G.Q30Coach?.key(e)||G.Q30Scene?.key(e))return;
   if(by('gift11')?.open||by('book18')?.open)return;
   if(G.Q15Radar?.active||G.Q15Beasts?.active||G.Q15Radio?.active)return;
   if(by('film15')?.open)return

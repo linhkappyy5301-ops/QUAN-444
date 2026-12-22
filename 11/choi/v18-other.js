@@ -11,9 +11,7 @@ const quiet=G.matchMedia?.('(prefers-reduced-motion: reduce)');
 for(const id of ids.slice(0,7)){
  const im=new Image();im.v10Inked=true;im.decoding='async';
  sheets.set(id,im);
- jobs.push(new Promise(done=>{
-  im.onload=()=>done(true);im.onerror=()=>done(false);im.src='assets/skins/'+id+'.webp'
- }))
+ jobs.push(G.Q30Spare.asked.then(go=>go&&G.Q30Img(im,'assets/skins/'+id+'.webp')))
 }
 jobs.push(G.Q995Jet?.loaded);
 const ready=Promise.all(jobs);

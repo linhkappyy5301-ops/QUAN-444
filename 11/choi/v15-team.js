@@ -590,8 +590,8 @@
  }
  const jobs=forms.map(r=>new Promise(resolve=>{
   const im=r.im=new Image();r.unit=(518-r.y)/400;
-  im.onload=()=>{prepare(r);resolve(true)};im.onerror=()=>resolve(false);
-  im.src='v10-private/team15/'+r.name+'.png';
+  im.fetchPriority='high';
+  G.Q30Img(im,'v10-private/team15/'+r.name+'.png').then(ok=>{if(ok)prepare(r);resolve(ok)});
  }));
  // A costume changes cloth and regalia, never the authored joint positions.
  function tailor(n,trim){

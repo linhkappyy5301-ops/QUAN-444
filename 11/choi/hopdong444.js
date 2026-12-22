@@ -186,7 +186,7 @@ function reveal71(fresh){
 }
 function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
- const tip=tier?'Thua săn −'+rule.loss+' xu · −'+rule.wound+'% HP lượt sau':hand.some(t=>t.id==='mine')?'Đào trượt 5 nhát sẽ trắng tay':'Bốc lại không mất lượt';
+ const tip=tier?'Thua săn −'+rule.loss+' xu · −'+rule.wound+'% HP lượt sau':hand.some(t=>t.id==='mine')?'Đào hụt hết nhát sẽ trắng tay':'Bốc lại không mất lượt';
  const label=['Kèo khó hơn','Tăng độ khó','Khó nhất'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
  return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Bốc lại</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
@@ -244,7 +244,7 @@ function dossier87({c,t,id},i){
  return '<button type="button" class="ldContract mission60 rank'+rank+'" id="ldOffer'+i+'" data-kind87="'+id+'"'+tag+' data-print="'+print+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
   '<span class="shot60">'+W.V10Ink.art(print)+'<span class="place60">'+site+'</span></span>'+
-  '<span class="info60"><span class="type87">'+label+'</span>'+
+  '<span class="info60"><span class="type87">'+label+(t?.hot?' · KHÁCH SỘP':c?.vi30?' · '+c.vi30.toUpperCase():'')+'</span>'+
   '<span class="docket110"><strong class="name60">'+title+'</strong>'+badge60(t?{rank,ri:t.level}:c)+'</span>'+
   '<span class="mini70">'+rule+'</span>'+
   '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';

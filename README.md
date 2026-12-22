@@ -1,3 +1,18 @@
+# QUẬN 444 · 11.1
+
+[Chơi bản 11.1](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 11.1 (22/12/2026)
+Mã nằm trong `11/choi/`, phần mới có tên `v30-*.js` và `v30.css`.
+- **Kèo tiếp** (`v30-tiep.js`): xong kèo bấm N để vào thẳng kèo sau, C để đổi kèo. Vẫn tốn đúng một buổi. Bảng kèo đọc 3 trận gần nhất và món đang thiếu để chia kèo, có ghi lý do.
+- **Việc lẻ** (`viec79.js`, `life72.js`): có đồng hồ, chấm hạng S/A/B/C, hạng nghề F–S khó dần, hạ hạng được. Công cao nhất 180m, luôn dưới kèo săn hạng A (200m).
+- **Vào cảnh, ăn mừng** (`v30-hien.js`): cận cảnh trùm và sao băng, bảng chào người mới, pháo giấy khi mở trang phục.
+- **Chỉ đường** (`v30-chi.js`): hướng dẫn có hình, hiện đúng lúc lần đầu gặp. Xem lại trong Cài đặt. Kèm phím tắt cho mọi nút.
+- **Âm thanh** (`v30-am.js`, `sound65.js`): tiếng theo vị trí, vang theo khu, tiếng xì xào tổng hợp không lời, mưa nhỏ và mềm hơn.
+- **Nhẹ** (`v30-nhe.js`): bỏ ghi HUD trùng, tự hạ độ nét khi máy yếu, tự tải lại ảnh bị rớt. Tranh `.png` trong `11/` đã nén bằng WebP nhưng giữ nguyên tên file, trình duyệt tự nhận ra. Mở bằng phần mềm cũ thì đổi đuôi thành `.webp`.
+- **Trốn Khỏi…**: dạo đầu, verse, hết hook 1 rồi sang bài khác.
+- Mọi con số thưởng là đề xuất chờ duyệt. Kiểm tra: `node tests/v30.cjs`, `node tests/dung11.cjs`.
+
 # QUẬN 444 · 9.8.2
 
 [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/98/)

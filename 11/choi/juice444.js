@@ -597,6 +597,7 @@ const HINTS={
 // The guided morning already shows these controls on the live objective.
 const morningTips=new Set(['move','attack','dash','scan','door','exit','nav']);
 function hint(id){
+ if(globalThis.Q30Coach?.enabled()&&!['combo','low','perk','story','warn'].includes(id))return;
  if(seen[id]||J.hintQ.includes(id)||morningTips.has(id)&&globalThis.Q60Quick?.guided)return;
  J.hintQ.push(id);
 }

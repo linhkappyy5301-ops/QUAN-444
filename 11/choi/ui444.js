@@ -628,7 +628,7 @@ function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120
  // without scaling input coordinates or allocating the letterbox gutters.
  const bounds=!U4.touch&&c.getBoundingClientRect?.();
  const fit=bounds?.width&&bounds.height?Math.min(bounds.width/w,bounds.height/h):0;
- const scale=Math.max(1,Math.min(2560/1120,fit*(globalThis.devicePixelRatio||1)));
+ const scale=Math.max(1,Math.min(2560/1120,fit*(globalThis.devicePixelRatio||1)))*(globalThis.Q30Light?.scale||1);
  const bw=Math.round(w*scale),bh=Math.round(h*scale);
  VW=w;VH=h;
  if(c.width!==bw)c.width=bw;

@@ -43,7 +43,7 @@
  ].map(row);
  const errands=[
   {"id":"photo","title":"Chụp quái vật","kind":"hero","index":1,"choice":"art","sound":4,"place":"Hẻm Rỉ Sét","bg":"ban71/z0b","sprite":"motion/dung-idle","ask":"Khóa nét rồi chụp đủ 3 ảnh.","gift":"Cuộn phim ba dị thể","result":"Đã chụp đủ 3 ảnh."},
-  {"id":"mine","title":"Đào tiêu bản","kind":"hero","index":2,"choice":"clue","sound":1,"place":"Cống ngầm B3","bg":"ban71/z1b","sprite":"motion/linh-idle","ask":"Tìm tiêu bản trong 5 nhát cuốc.","gift":"Dấu đá B3","result":"Đã tìm thấy tiêu bản."},
+  {"id":"mine","title":"Đào tiêu bản","kind":"hero","index":2,"choice":"clue","sound":1,"place":"Cống ngầm B3","bg":"ban71/z1b","sprite":"motion/linh-idle","ask":"Tìm tiêu bản trước khi hết nhát cuốc.","gift":"Dấu đá B3","result":"Đã tìm thấy tiêu bản."},
   {"id":"rice","title":"Giao cơm","kind":"job","index":0,"choice":"cash","sound":3,"place":"Quán cơm tấm","bg":"tape/dawn","sprite":"saigon444/npc/co-tu","ask":"Giao cơm đến đủ các điểm.","gift":"Phiếu cơm thêm trứng","result":"Đã giao đủ các phần cơm."},
   {"id":"leaf","title":"Phát tờ rơi","kind":"job","index":3,"choice":"bond","sound":3,"place":"Chợ Đêm","bg":"ban71/z2a","sprite":"npc-sen","ask":"Đưa đúng tờ rơi cho từng khách.","gift":"Tờ rơi Chợ Đêm","result":"Đã phát hết tờ rơi."}
  ];

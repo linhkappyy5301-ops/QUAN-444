@@ -35,7 +35,7 @@ const has=id=>ids.includes(id),duration=(id,k)=>has(id)&&({skill:.8,ult:1.25,sup
 const cap=x=>min(1,max(0,x)),ease=x=>(x=cap(x),x*x*(3-2*x));
 const quiet=()=>G.Q4J?.state?.reduce||D.body?.classList.contains('ui57-still')||G.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
 const cv=(w,h)=>{let v=D.createElement('canvas');v.width=w;v.height=h;v.v10Inked=true;return v};
-const load=src=>new Promise(done=>{let i=new Image();i.v10Inked=true;i.onload=()=>done(i);i.onerror=()=>done(null);i.src=src});
+const load=src=>new Promise(done=>{let i=new Image();i.v10Inked=true;G.Q30Img(i,src).then(ok=>done(ok?i:null))});
 let atlas;
 const ready=Promise.all([load('v27/skins/cho.png'),G.Q15Team?.ready]).then(([a])=>{atlas=a;return !!a});
 const cache=new Map(),portraits=new Map();

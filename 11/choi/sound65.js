@@ -11,7 +11,7 @@
  const playMode=()=>mode==='play';
  // Only the two continuous rain bands feed bed. Keep passing cars,
  // neighbours, character cues and the score at their original levels.
- const rainGain=.25; // −12 dB
+ const rainGain=.15; // Softer again in 11.1: a bed under the street, never a wall of hiss.
  let world=null, scoreBus=null, tNext=0;
  let rng=44465;
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
@@ -26,16 +26,38 @@
   pending.set(id,p);return p;
  }
  const makeNoise=(c,seconds)=>{const b=c.createBuffer(1,Math.round(seconds*c.sampleRate),c.sampleRate),a=b.getChannelData(0);for(let j=0;j<a.length;j++)a[j]=rand()*2-1;return b};
+ // Nine seconds of brown/pink rain in stereo. The tail is folded over the head,
+ // so the loop has no click, and a gentle knee keeps single drops from cracking.
+ function softRain(c){
+  const rate=c.sampleRate,n=Math.round(9*rate),over=Math.round(1.2*rate),b=c.createBuffer(2,n,rate);
+  for(let ch=0;ch<2;ch++){
+   const raw=new Float32Array(n+over);let p0=0,p1=0,p2=0,low=0;
+   for(let j=0;j<raw.length;j++){
+    const w=rand()*2-1;
+    p0=.99765*p0+w*.099046;p1=.963*p1+w*.2965164;p2=.57*p2+w*1.0526913;
+    low+=.16*((p0+p1+p2+w*.1848)*.11-low);raw[j]=low;
+   }
+   for(let k=0;k<150;k++){
+    let at=Math.floor(rand()*(raw.length-2400)),f=420+rand()*760,v=.006+rand()*.012;
+    for(let j=0;j<2200;j++)raw[at+j]+=v*Math.min(1,j/90)*Math.exp(-j/420)*Math.sin(j*f*6.2832/rate*(1+j*.00006));
+   }
+   const out=b.getChannelData(ch);
+   for(let j=0;j<n;j++)out[j]=raw[j];
+   for(let j=0;j<over;j++){const u=j/over;out[j]=raw[j]*Math.sqrt(u)+raw[n+j]*Math.sqrt(1-u)}
+   for(let j=0;j<n;j++)out[j]=Math.tanh(out[j]*1.7);
+  }
+  return b;
+ }
  const param=(p,n,t,k=.18)=>{p.cancelAndHoldAtTime?.(t);p.setTargetAtTime(n,t,k)};
  function makeWorld(c){
   const master=c.createGain(),bed=c.createGain(),events=c.createGain(),cap=c.createDynamicsCompressor(),at=c.currentTime;
   master.gain.value=0;bed.gain.value=0;events.gain.value=.72;
   cap.threshold.value=-14;cap.ratio.value=4;cap.attack.value=.009;cap.release.value=.22;
   bed.connect(master);events.connect(master);master.connect(cap).connect(c.destination);
-  const noise=makeNoise(c,3.5);
+  const noise=makeNoise(c,3.5),shower=softRain(c);
   const hum=c.createBufferSource(),lp=c.createBiquadFilter(),air=c.createBiquadFilter(),airGain=c.createGain();
-  hum.buffer=noise;hum.loop=true;lp.type='lowpass';lp.frequency.value=245;
-  air.type='bandpass';air.frequency.value=1440;air.Q.value=.61;airGain.gain.value=.15;
+  hum.buffer=shower;hum.loop=true;lp.type='lowpass';lp.frequency.value=245;
+  air.type='bandpass';air.frequency.value=980;air.Q.value=.42;airGain.gain.value=.15;
   hum.connect(lp).connect(bed);hum.connect(air).connect(airGain).connect(bed);hum.start(at);
   return {c,master,bed,events,noise,lp,airGain,hum,air,cap,place:'',motion:new Set()};
  }

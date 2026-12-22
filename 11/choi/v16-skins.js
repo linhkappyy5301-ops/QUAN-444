@@ -697,8 +697,18 @@ function preview(canvas,id,evo=false){
  const i=[0,1,2,3,4,5].find(j=>G.Q444Skins.skinIds(j).includes(id));
  // Static stands are cached by id. Wait for the new art before committing
  // a still so that a late decode cannot lock in a legacy costume.
- if(i==null||id==='original'||loadingPress)return false;
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,bird=i===3&&evo;
+ if(i==null||id==='original'||loadingPress){
+  // Never leave an empty frame. Show the wearer until the cloth arrives.
+  if(i!=null&&id!=='original'){
+   c.clearRect(0,0,w,h);c.save();c.globalAlpha=.42;c.translate(w*.5,h*.93);
+   try{if(i<3)G.Q15Team?.draw(c,{i,evo,skin:'original',height:h*.78,still:true,move:'idle'})||G.Q15Team?.draw(c,{i,evo:false,skin:'original',height:h*.78,still:true,move:'idle'})
+    else G.Q16Cast?.draw(c,{i,evo,skin:'original',height:h*.78,still:true,move:'idle'})}catch{}
+   c.restore();c.save();c.fillStyle='#ffd481';c.font=Math.max(14,Math.round(h*.052))+'px BangDo444,sans-serif';c.textAlign='center';
+   c.fillText('Đang tải hình…',w/2,h*.1);c.restore();
+  }
+  return false;
+ }
  c.clearRect(0,0,w,h);
  const box=G.Q19Press&&stillBounds(i,id,evo);
  if(box){
@@ -726,7 +736,7 @@ function reel(canvas,i,id,time,still){
  return ok;
 }
 let loadingPress=!!G.Q19Press?.ready;
-const prints=Promise.resolve(G.Q19Press?.ready).catch(()=>false).finally(()=>{loadingPress=false});
+const prints=Promise.resolve(G.Q19Press?.ready).catch(()=>false).finally(()=>{loadingPress=false;setTimeout(()=>{outlines.clear();portraits.clear();G.Q444Skins?.refresh?.();document.dispatchEvent(new Event('q30skins'))},0)});
 const ready=Promise.all([G.Q15Team?.ready,G.Q16Cast?.ready,G.Q18Tailor?.ready,G.Q18Other?.ready,prints,G.Q27Skins?.ready]);
 G.Q16Skins=Object.freeze({draw,current,preview,portrait,reel,ready,drummer});
 })();

@@ -48,8 +48,8 @@
  const featured=scene=>scene==='story'?'xac':scene==='duel'?'vndna':
   scene.startsWith('bai_')?chapters[scene.slice(4)]:null;
  const parts803=new Set(["save-alt","save-hook","save-a","tron-alt","tron-hook","tron-a","ran-alt","ran-hook","ran-a","sao-alt","sao-hook","vndna-alt","vndna-hook","vndna-a","xac-alt","xac-hook","xac-a","xac-b","than-alt","than-hook","than-a","than-b","cui-alt","cui-hook","cui-a","cui-b","tet-bed","tet-alt","tet-hook","tet-a","tet-b"]);
- // Keep the verse on its own backing loop for this radio edit.
- const path=id=>song(id)==='tron'?('nhac/803/tron-'+(useVoice(id)?'a':'alt')+'.mp3'):
+ // Radio edit: opening beat, first verse, first hook, then the next song.
+ const path=id=>song(id)==='tron'?('nhac/803/tron-'+(id==='tron-hook'?'hook':useVoice(id)?'a':'alt')+'.mp3'):
   'nhac/'+(parts803.has(id)?'803/':'783/')+id+'.mp3';
  let last='',radio=false,relay=false,tune='',pick='',pickFor='',previousSkip='',featureSeen='';
  const activeRadio=()=>({active:radio,title:radio?title(last||tune):'',tuning:!!(radio&&tune&&tune!==last)});
@@ -206,7 +206,8 @@
   const voice=useVoice(current);
   const dataSaver=G.navigator?.connection?.saveData&&!radio;
   const length=voice?16:dataSaver?32:urgent(env.action)?4:env.action==='combat'||radio?8:env.action==='clear'?12:16;
-  if(bars<length-1.6)return current;
+  if(bars<(k==='tron'&&!voice?8:length)-1.6)return current;
+  if(current==='tron-a'&&ok('tron-hook'))return 'tron-hook';
   if(!voice){
    const phrase=vocal(k,env);
    if(phrase)return phrase;

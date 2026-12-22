@@ -79,3 +79,11 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Daily: 7-night check-in ladder + 3 daily orders + chest, per account in `qt444-nhatlenh-v1`. Orders count deltas of `kills`, `archive`, `totalCrystals`, `LD.completed`. All reward numbers are PROPOSALS awaiting Duy.
 - Recruit goals harder (`NEED` in tuyen75.js): Linh 3 contracts, Dũng 2 scan wins, Thiện 3 clean wins, Khang 3 rites, Dacol 3 evolved leaders. Already-joined heroes stay.
 - keys59.js ignores keydown from text inputs. Touch HUD labels floored at 11–12 px. Tests: 14 suites incl. tests/taikhoan77.cjs.
+
+## 11.1 decisions (22 Dec 2026, live build is /11/)
+- New modules in `11/choi`: `v30-nhe.js` loads first (no-op DOM writes, adaptive canvas scale, `Q30Img` retry loader); `v30-am`, `v30-tiep`, `v30-hien`, `v30-chi` load last, in that order. Styles in `v30.css`.
+- Side-job pay is capped at 90% of the rank A hunt coins in `Q4H.H.coins`. Keep that cap when changing either table.
+- Duy and Linh talk like friends in front of Dũng: no pet names or love lines in dialogue.
+- `.png` art under `11/` holds WebP bytes under the old names (except `duy-face.png`). Do not "fix" the extension without updating references.
+- Murmur in `v30-am.js` is wordless synthesis; the no-voice-acting rule still stands.
+- Tests: `tests/v30.cjs`, `tests/dung11.cjs`.

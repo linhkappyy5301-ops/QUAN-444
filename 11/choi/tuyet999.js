@@ -427,7 +427,7 @@ function openOffer(){
   const view=D.getElementById('viewport');if(!view)return;
   offer=D.createElement('div');offer.id='phuoc999';offer.setAttribute('role','dialog');offer.setAttribute('aria-label','Chọn ban phước');
   offer.innerHTML='<header><b>BAN PHƯỚC TỐC CHIẾN</b><small>Chọn 1 · giữ tới hết kèo</small></header><div>'+
-   list.map(b=>'<button type="button" data-b="'+b.id+'" style="--c:'+b.c+'"><b>'+b.n+'</b><span>'+b.t+'</span></button>').join('')+'</div>';
+   list.map((b,i)=>'<button type="button" data-b="'+b.id+'" aria-keyshortcuts="'+(i+3)+'" style="--c:'+b.c+'"><b>'+(U4.touch?'':'<kbd class="chon30">'+(i+3)+'</kbd> ')+b.n+'</b><span>'+b.t+'</span></button>').join('')+'</div>';
   offer.addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(b)choose(b.dataset.b)});
   view.appendChild(offer);
   toast('TỐC CHIẾN ĐẠT · Chọn ban phước');

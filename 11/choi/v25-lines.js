@@ -50,9 +50,9 @@ const scenes = {
  ]],
  dance:['Hai ông tướng','market',[
   '- Duy với anh Dũng đứng giữa chợ, người lắc vai, người lắc đầu gối. Không ai trúng nhịp.',
-  'd Linh yêu ơi…',
-  'l Gì nữa đây, chầm?',
-  'd Em quay giùm anh bài này đi.',
+  'd Ê Linh!',
+  'l Gì nữa đây ông tướng?',
+  'd Quay giùm anh clip này coi.',
   'a Khoan. Hồi nãy mày nói tới nhịp bốn là quẹo trái mà?',
   'l Hai anh đang quay mặt vô nhau mà quẹo cùng bên sao được!'
  ]],
@@ -62,7 +62,7 @@ const scenes = {
   'x Chỉ cần một cơ hội để chứng minh mình đặc biệt. Ngươi sẽ liều tới mức nào?'
  ]],
  fearLinh:['Một chỗ để dựa','market',[
-  'l Em ổn mà, chầm.',
+  'l Em ổn mà. Đi lẹ đi.',
   '- Linh chờ Duy đi khuất mới ngồi xuống.',
   'l! Cứ vừa xoay xở cho yên được chút là lại có chuyện. Tới lúc em cũng hoảng, em dựa vô ai?',
   'x Người ngươi muốn dựa vào nhất đang đứng ngay giữa chỗ nguy hiểm.'
@@ -89,7 +89,7 @@ const scenes = {
  regret:['Chưa kịp chạm đất','bridge',[
   '- Duy lấy đà, vật Bảy Móc qua lan can rồi lao xuống cùng hắn.',
   '- Vừa hụt chân khỏi mép sàn, Duy đã hối hận.',
-  'd! Linh… Còn bao nhiêu chuyện tụi mình tính làm với nhau.',
+  'd! Chết rồi… còn cả đống chuyện ba đứa tính làm chung.',
   'd! Giá mà chân mình còn chạm đất.',
   '- Giữa màn sương xanh, Mắt Xanh giữ Duy lại. Nó để Bảy Móc rơi tiếp.',
   '- Bảy Móc chết. Mắt Xanh hấp thụ hắn ngay lập tức.',
@@ -99,9 +99,9 @@ const scenes = {
   'd Hai đứa cùng rớt. Sao nó chỉ cứu mình?',
   '- Duy thích một câu trả lời. Biết đâu từ đầu người được chọn đã là anh.',
   'd Anh tính hết rồi.',
-  '- Linh vừa nới tay ra, Duy vô thức siết lại.',
-  'l Em thương anh. Nhưng em đâu thể cứ đứng trên bờ, chờ coi lần này mình còn người yêu hay không.',
-  'l Em cũng phải biết giữ lấy cuộc sống của em chứ.',
+  '- Linh quay lưng bỏ đi. Duy chạy theo.',
+  'l Lần nào anh cũng lao vô trước rồi mới nói. Em mệt cái cảnh đứng ngoài chờ coi anh còn sống không lắm rồi.',
+  'l Lần sau tính gì thì nói cả đội một tiếng. Em không chạy theo dọn hoài đâu.',
   'a Anh cứ tưởng đi đâu cũng vui, miễn mấy đứa đi với nhau. Nãy nhìn xuống mới biết có chuyến về sẽ thiếu người.',
   'a Mai anh còn muốn đủ mặt mấy đứa để cà rỡn tiếp.'
  ]],
@@ -152,7 +152,7 @@ const scenes = {
   '- Một khung Sắt hình người đáp xuống. Đầu nhẵn trơn. Con mắt giữa ngực mở ra. Trái tim nhỏ đập ngay trong con ngươi.',
   '- Bốn cánh tay Thiên Mệnh Anh Hùng ghì cổng. Đuôi móc Không Ngày Trở Về kéo ngược người đang chạy.',
   'a Nó học được hết các dạng của tụi mình. Coi cái bóng báo đòn kìa. Chưa tới nơi nó đã biết em đặt chân ở đâu!',
-  'l Lấy đà rồi dừng, chầm. Đợi nó đánh hụt, em ghìm nó lại. Nhắm vào con mắt giữa ngực!'
+  'l Lấy đà rồi dừng nghe chưa! Đợi nó đánh hụt, em ghìm nó lại. Nhắm vào con mắt giữa ngực!'
  ]],
  rescue:['Lần thứ hai ở lan can','bridge',[
   '- Mắt Xanh trượt khỏi mép sàn. Lại tiếng đế giày rít lên. Lại màn sương xanh dưới vực.',

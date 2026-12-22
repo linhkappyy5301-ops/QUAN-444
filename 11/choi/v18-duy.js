@@ -41,10 +41,7 @@ for(let n=0;n<ids.length;n++)for(let e=0;e<=1;e++){
  im.decoding='async';im.v10Inked=true;
  if(ids[n]!==G.Q444Skins?.current)im.fetchPriority='low';
  sheets.set(tag,im);
- jobs.push(new Promise(done=>{
-  im.onload=()=>done(true);im.onerror=()=>done(false);
-  im.src='assets/skins/'+tag+'.webp';
- }));
+ jobs.push(G.Q30Spare.asked.then(go=>go&&G.Q30Img(im,'assets/skins/'+tag+'.webp')));
 }
 const ready=Promise.all(jobs);
 const stock=(n,e)=>sheets.get(key(n,e));

@@ -52,7 +52,7 @@
    const x=k/512-1;
    curve[k]=Math.abs(x)<=.32?x:Math.sign(x)*.32*(1+Math.tanh((Math.abs(x)-.32)/.32));
   }
-  out.curve=curve;out.connect(c.destination);return out;
+  out.curve=curve;out.connect(c.destination);G.Q30Sound?.tap(out,c);return out;
  }
  function context(){
   // Mobile Safari sometimes keeps only the music context running.
