@@ -44,7 +44,7 @@ function ldSave(){
  try{
   const store=Q98Save.local,now=store.getItem(ldKey11),next=JSON.stringify(LD);
   ldConflict11=now!==ldLast11&&now!==next;
-  if(ldConflict11)return false;
+  if(ldConflict11){ldKeepRoster11(store,now);return false}
   if(now!==next)store.setItem(ldKey11,next);
   if(store.getItem(ldKey11)!==next){ldConflict11=true;return false}
   ldLast11=next;
@@ -52,6 +52,31 @@ function ldSave(){
  globalThis.Q11Gifts?.check();
  return true
 }
+// Another tab owns the newer wallet. Never overwrite it, but membership and
+// recruit progress only ever grow, so merge those instead of dropping them.
+let ldWarned11=false;
+function ldKeepRoster11(store,now){
+ try{
+  const disk=JSON.parse(now),mine=LD.roster75;
+  if(disk&&mine){
+   const r=disk.roster75&&typeof disk.roster75==='object'?disk.roster75:(disk.roster75={v:1});
+   const join=k=>r[k]=[...new Set([...(Array.isArray(r[k])?r[k]:[]),...(mine[k]||[])])];
+   join('joined');join('voices');
+   for(const k of ['scans','rites','hong11','khoi11'])r[k]=Math.max(+r[k]||0,+mine[k]||0);
+   const merged=JSON.stringify(disk);
+   if(merged!==now)store.setItem(ldKey11,merged);
+  }
+ }catch{}
+ if(!ldWarned11&&typeof toast==='function'){ldWarned11=true;try{toast(ldSaveNotice11())}catch{}}
+}
+// Returning to an idle menu tab picks up the newer save before play resumes.
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('visibilitychange',()=>{
+ try{
+  if(document.hidden||window.top!==window||mode!=='menu'||document.querySelector('dialog[open]'))return;
+  const now=Q98Save.local.getItem(ldKey11);
+  if(now&&now!==ldLast11)location.reload();
+ }catch{}
+});
 function ldSaveNotice11(){
  return ldConflict11?'Tab khác đã lưu tiến trình mới. Tải lại trang để dùng bản đó.':'Chưa lưu được. Kiểm tra dung lượng trình duyệt. Tiền và tiêu bản vẫn còn.'
 }

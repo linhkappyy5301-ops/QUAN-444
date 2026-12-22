@@ -40,7 +40,11 @@
  // 11.0: preserve already recruited characters; fresh Khôi requires five A/S hunts.
  recruitLinh();
  // scans counts won contracts. Repair a missing roster entry without replaying rewards.
- const restoredDung=unlocked(2)&&!unlocked(1)&&state.scans>=NEED.scans;
+ // Older builds dropped valid scans (evidence, blocked line of sight, a second tab).
+ // Four wins plus any recorded scan prove the old requirement was already met.
+ const scanned11=()=>(Array.isArray(LD.discovered)?LD.discovered.length:0)+(G.Q444Next?.scans?.().length||0);
+ const restoredDung=unlocked(2)&&!unlocked(1)&&
+  (state.scans>=NEED.scans||number(LD.completed,99)>=NEED.linh+NEED.scans&&scanned11()>0);
  if(restoredDung)join(1);
  const order=Object.freeze([2,1,7,3,6,4,5]);
  if(joined27!==state.joined.length)ldSave();
@@ -60,7 +64,7 @@
  const trio=()=>unlocked(1)&&unlocked(2);
  const conditions=[
   'Người đầu tiên của Xuân Về.',
-  'Sau khi có Linh, thắng 2 kèo săn. Mỗi kèo quét ít nhất một quái còn sống.',
+  'Sau khi có Linh, thắng 2 kèo săn. Mỗi kèo quét trúng ít nhất một quái hoặc vật chứng.',
   'Thắng 2 kèo săn để Linh gia nhập đội.',
   'Đủ Xuân Về, thắng 3 kèo liền không trúng đòn.',
   'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
@@ -98,9 +102,10 @@
   const hunt=run;
   hunt.scan=true;
   // The album and the scan both post feedback. Wait until both have finished.
-  queueMicrotask(()=>{
-   if(run===hunt&&playing()&&mode==='play')toast('Dũng · Đã quét quái sống. Thắng kèo này để tính '+(state.scans+1)+'/'+NEED.scans+'.');
-  });
+  // Support calls reuse the same notice, so repeat it once if it was covered.
+  const say=()=>{if(run===hunt&&playing()&&mode==='play')toast('Dũng · Đã quét. Thắng kèo này để tính '+(state.scans+1)+'/'+NEED.scans+'.')};
+  queueMicrotask(say);
+  G.setTimeout?.(()=>{if(!/^Dũng · Đã quét/.test($('notice')?.textContent||''))say()},2400);
  }
  function action(kind,i){
   if(!playing()||i!==run.lead)return;
@@ -142,7 +147,7 @@
   const goals=order.filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
   const labels=['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','Khôi'];
-  const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét dị thể sống rồi thắng)':
+  const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét trúng quái hoặc vật chứng rồi thắng)':
    goals.map(i=>labels[i]+' '+progress(i)).join('　');
   return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';
  }

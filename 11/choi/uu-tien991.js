@@ -104,11 +104,11 @@
   const progress=i=>T.progress(i).split(' · ')[0];
   const remaining=key=>{const o=skins.get(key);return o.need-o.have};
   const easy='Chọn kèo vừa sức. ';
-  if(!owned(2))add(170,'hero-2','Chiêu mộ Linh',progress(2),T.condition(2)+' Sau đó quét dị thể sống để rủ Dũng.','mission','Nhận kèo',0);
+  if(!owned(2))add(170,'hero-2','Chiêu mộ Linh',progress(2),T.condition(2)+' Sau đó quét quái hoặc vật chứng để rủ Dũng.','mission','Nhận kèo',0);
   if(pendingScan){
    const n=2-roster.scans;
    add(104+14*roster.scans,'hero-1','Rủ Khứa Dũng',progress(1),
-    'Còn '+n+' kèo. Mỗi kèo quét một dị thể sống rồi thắng.'+(activeSkin?' Cho Duy dẫn để mở luôn Hắc Hóa.':' Chọn kèo dễ để về nhanh.'),
+    'Còn '+n+' kèo. Mỗi kèo quét trúng một quái hoặc vật chứng rồi thắng.'+(activeSkin?' Cho Duy dẫn để mở luôn Hắc Hóa.':' Chọn kèo dễ để về nhanh.'),
     'mission','Nhận kèo',activeSkin?0:lead);
   }
   if(trio){
@@ -161,7 +161,7 @@
    let points=score,advice=o.goal,action='mission',cta='Nhận kèo';
    if(id==='hac-hoa'){
     points=have?117:101;
-    advice='Cho Duy dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo quét một quái sống để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
+    advice='Cho Duy dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo quét một quái hoặc vật chứng để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
     const rice=owned(1)&&!P.skin('dung-hao');

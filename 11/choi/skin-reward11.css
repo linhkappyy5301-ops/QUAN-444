@@ -74,3 +74,6 @@
  @keyframes burst11{from{transform:translateY(-50%) rotate(-30deg) scale(.4);opacity:1}to{transform:translateY(-50%);opacity:.76}}
 }
 #gift11 figure:has(button[hidden]) canvas{width:100%;left:0;height:97%}
+
+/* Rank line in the HQ header stays on one row. */
+#room57 .ldProfile .ldStats>b,.ldProfile .ldStats>b{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:min(1em,14px);letter-spacing:-.02em}
