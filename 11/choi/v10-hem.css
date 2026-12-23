@@ -133,3 +133,16 @@ body.gate22 #wire790[data-news=contract]{display:none!important}
 #hem111[data-noi=boss] .text111 b{color:#ff9a6d!important}#hem111[data-noi=boss] .talk111 .text111 p{color:#ffe3cd!important}
 #hem111[data-view=intro] .talk111 button.red111{position:absolute!important;right:max(14px,env(safe-area-inset-right));bottom:max(2dvh,env(safe-area-inset-bottom));min-height:44px!important}
 @layer gon30{#hem111[data-view=intro] .talk111{background:none!important;border:0!important;box-shadow:none!important}}
+
+/* 11.6 · Cảnh quay ở cổng (v34-canh-cong.js): khung rộng hơn, tên cảnh chỉ hiện lúc mở màn, lời dẫn nằm dưới như phụ đề. */
+#hem111[data-phim=dien] .band111 div{opacity:0;transition:opacity .8s}
+#hem111:is([data-noi=im],[data-noi=ke]) .text111 b,#hem111[data-phim] .text111>div small{display:none!important}
+#hem111[data-view=intro][data-noi=im] .talk111 :is(.text111,button.red111){visibility:hidden!important}
+#hem111[data-view=intro][data-noi=im]{cursor:default}
+#hem111[data-view=intro][data-noi=ke] .text111{background:#0d0906e0!important;border:0!important;border-radius:4px;box-shadow:none!important;text-align:center;padding:.5em 1em}
+#hem111[data-view=intro][data-noi=ke] .text111::before,#hem111[data-view=intro][data-noi=ke] .text111::after{display:none!important}
+#hem111[data-view=intro][data-noi=ke] .talk111 .text111 p{color:#f8e3bf!important}
+#hem111[data-noi=quai] .text111{background:#3a0f0a!important;border-color:#ff7a4d!important}
+#hem111[data-noi=quai] .text111::before{background:#ff7a4d!important}#hem111[data-noi=quai] .text111::after{background:#3a0f0a!important}
+#hem111[data-noi=quai] .text111 b{color:#ffb08a!important}#hem111[data-noi=quai] .talk111 .text111 p{color:#fff0dd!important}
+@media (max-aspect-ratio:93/100){#hem111[data-view=intro] .art111{height:min(100%,125vw);top:48%}}

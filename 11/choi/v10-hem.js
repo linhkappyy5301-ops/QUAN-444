@@ -3,20 +3,6 @@
  'use strict';
  if(!window.V10Private)return;
  const G=globalThis,D=document;
- const lines=[
-  ['tu','Bà Tư','Duy, bồng thằng nhỏ qua trước! Bà giữ cổng cho.'],
-  ['duy','QUÁI! lêDUY','Bảy! Khoan kéo xích! Bà Tư còn đứng dưới cổng!'],
-  ['boss','Bảy Móc','Tao thấy.'],
-  ['dung','Anh Dũng','Nó kéo sập cổng rồi! Linh, phụ tao nâng lên!'],
-  ['linh','Phương Linh','Anh Duy… em bắt mạch rồi. Bà Tư mất rồi.'],
-  ['dung','Anh Dũng','Vậy là Mắt Xanh nuốt bà rồi… Tụi mình hết đưa bà về được rồi, Duy.'],
-  ['duy','QUÁI! lêDUY','Tao hẹn mai ghé trả cái hộp… Bà còn nói sẽ chừa xôi cho tao mà.'],
-  ['duy','QUÁI! lêDUY','Buông anh ra, Linh. Anh phải đuổi theo nó.'],
-  ['linh','Phương Linh','Rồi lỡ anh cũng chết ở đây, em biết đi đâu kiếm anh?'],
-  ['dung','Anh Dũng','Duy! Nghe tao nói hết đã. Để tụi tao đi với mày!'],
-  ['duy','QUÁI! lêDUY','Tao biết chết ở đây là sao. Kệ tao!'],
-  ['quai','QUÁI! lêDUY','Bà giữ cổng cho cả xóm về nhà. Mày thấy bà. Mày vẫn kéo.']
- ];
  const content=`
   <div class="art111"><canvas aria-label="Sợi xích và cánh cổng bên lan can Hẻm Trên Cao"></canvas></div>
   <div class="story111 band111">
@@ -32,52 +18,15 @@
   <section class="panel111" role="group">
     <small></small><b></b><p></p><div></div>
   </section>`;
- let root,canvas,ctx,arena,s,H,step,page,prev,frame,quiet,prior,wait,room,loadTimer;
+ let root,canvas,ctx,arena,s,H,page,prev,frame,quiet,prior,wait,room,loadTimer;
  let story=false,oldMuted,fromBoard=false;
  let previewExit=null,previewWon=false,exitHandler=null;
  const q=sel=>root.querySelector(sel),isOpen=()=>root?.open;
  const eligible=()=>G.Q14Story?.rescued===true&&!G.Q14Story.won&&!G.Q14Story.previewing;
  const exitText=()=>previewExit?'Trở lại':fromBoard?'Về bảng':'Về đảo';
  const button=a=>[...root.querySelectorAll('[data-do="'+a+'"]')].find(b=>b.getClientRects().length);
- // 11.4: người trong cảnh đứng ngay dưới cổng. Bảy Móc giữ đầu xích bên trái, Bà Tư giữa hai trụ,
- // ba đứa bên phải. Toạ độ theo khung 960 của sân cầu, chân chạm vạch H*.72.
- const SPOT={
-  boss:i=>i<4?[118,1]:null,tu:i=>i<3?[480,1]:null,
-  linh:i=>i===4||i===5?[628,-1]:i>=7&&i<9?[668,-1]:[742,-1],
-  duy:i=>i<4?[654,-1]:i<6?[700,-1]:i===6?[640,-1]:i<11?[600,-1]:[560,-1],
-  dung:i=>i===3?[590,-1]:i>=9?[752,-1]:[844,-1]};
- let folk=null,heads={};
- function people(dt){
-  // Hết câu cuối thì cảnh còn đứng chờ cổng mở: giữ nguyên câu cuối.
-  const beat=Math.min(step,lines.length-1);
-  const port=innerWidth/innerHeight<.93,y=H*.72,size=Math.min(384,H*.49)*(port?.62:.47),t=quiet?1.4:s.clock,now=lines[beat][0]==='quai'?'duy':lines[beat][0];
-  folk||=Object.fromEntries(Object.keys(SPOT).map(k=>{const a=SPOT[k](0);return [k,{x:a[0],a:1,hop:9,f:a[1]}]}));
-  G.Q16Moc?.ready||G.Q16Moc?.load();
-  for(const k of ['boss','tu','dung','linh','duy']){
-   const p=folk[k],to=SPOT[k](beat),mid=port&&to?480+(to[0]-480)*.86:to?.[0];
-   if(p.said!==beat&&k===now)p.hop=0;p.said=beat;p.hop+=dt;
-   // Cổng sập xong mới mất bóng Bà Tư, để tiếng sập đi trước.
-   const live=!!to||k==='tu'&&beat===3&&s.clock-s.fallAt<.3;
-   p.a=quiet?+live:Math.max(0,Math.min(1,p.a+(live?4:k==='tu'?-9:-2)*dt));
-   if(!p.a)continue;
-   const d=to?mid-p.x:0,go=quiet?d:Math.sign(d)*Math.min(Math.abs(d),dt*150),moving=Math.abs(d)>2&&!quiet;
-   p.x+=go;p.f=moving?Math.sign(d):to?.[1]??p.f;
-   const evo=k==='duy'&&lines[beat][0]==='quai',h=size*({boss:1.55,tu:.86,dung:.95,linh:.965}[k]||(evo?1.1:1)),hop=!quiet&&p.hop<.34?Math.sin(p.hop/.34*Math.PI)*size*.045:0;
-   heads[k]=[p.x,y-h-hop];
-   ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle='#07050399';ctx.beginPath();ctx.ellipse(p.x,y+2,size*(k==='boss'?.5:.27),size*.05,0,0,7);ctx.fill();ctx.translate(p.x,y+3-hop);
-   if(k==='boss')G.Q16Moc?.draw(ctx,{height:h,face:p.f,move:beat===2||beat===3?'attack':'idle',time:t,progress:beat===3?.5:beat===2?.16:0,still:quiet});
-   else if(k==='tu')G.V10Residents?.draw(ctx,0,0,h,17,t,false,-p.f);
-   else G.Q15Team?.draw(ctx,{i:{duy:0,dung:1,linh:2}[k],evo,height:h,poseOnly:true,time:t+(k==='linh'),face:p.f,move:moving?'run':'idle',cycle:t*1.75,progress:0,step:1,run:1,skin:'original'});
-   ctx.restore();
-  }
-  const at=heads[now],box=q('.text111'),r=canvas.getBoundingClientRect();
-  if(at&&box){
-   const x=r.left+at[0]/960*r.width,by=r.top+at[1]/H*r.height,w=box.offsetWidth,bh=box.offsetHeight;
-   const left=Math.max(10,Math.min(innerWidth-w-10,x-w/2)),top=Math.max(innerHeight*.13,by-bh-18);
-   box.style.transform='translate('+left.toFixed(1)+'px,'+top.toFixed(1)+'px)';box.style.setProperty('--duoi',Math.max(26,Math.min(w-26,x-left)).toFixed(1)+'px');
-  }
- }
- const signal=(name)=>G.Q59Sound?.play(name,0);
+ let film=null,rach=false; // 11.6: cảnh quay nằm ở v34-canh-cong.js
+ const signal=(name,o)=>G.Q59Sound?.play(name,0,o);
  const music=name=>G.Q4Music?.force(name);
  function duck(on){
    const m=G.Q4Music?._M,a=D.getElementById('music');
@@ -98,26 +47,11 @@
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
    const k=Math.min(2,devicePixelRatio,1900/w);
    canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);
-   H=Math.max(411,Math.min(982,h/w*960));
+   H=Math.max(411,Math.min(1200,h/w*960));
    ctx.setTransform(canvas.width/960,0,0,canvas.height/H,0,0);
    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='low';
  }
  function focus(a){button(a)?.focus({preventScroll:true})}
- function line(){
-   const [face,title,text]=lines[step],pic=q('.face111');root.dataset.noi=face;
-   pic.toggleAttribute('data-villain',face==='boss');
-   pic.toggleAttribute('data-tu',face==='tu');
-   if(face==='boss'||face==='tu')delete pic.dataset.face444;
-   else pic.dataset.face444=face;
-   s.scene=step;s.lineAt=s.clock;
-   if(step===3){s.fallAt=s.clock;s.crash=!quiet;if(quiet)signal('hit')}
-   root.dataset.painted='no';
-   q('.text111 b').textContent=title;
-   q('.text111 small').textContent=String(step+1).padStart(2,'0')+' / '+lines.length;
-   q('.text111 p').textContent=text;
-   button('next').textContent=step===lines.length-1?'Đánh ›':'Tiếp ›';
-   focus('next')
- }
  function panel(v,id,title,desc,actions){
    view(v);const box=q('.panel111');
    box.querySelector('small').textContent=id;
@@ -131,8 +65,17 @@
    row.firstChild?.focus({preventScroll:true})
  }
  function briefing(){
-   s=arena.newRound();step=0;folk=null;heads={};
-   view('intro');music('story');line()
+   shoot('cong',start)
+ }
+ function shoot(id,then){
+   s=arena.newRound();view('intro');music('story');
+   film=G.Q34Canh.play({id,root,ctx,arena,s,size:()=>H,quiet,sound:signal,duck,music,done(){film=null;if(isOpen())then()}})
+ }
+ // Hạ xong Bảy Móc ở đây rồi thì đuổi theo hắn qua các dị bản. Chặng nào xong được ghi lại,
+ // nên lỡ thoát ra thì lần sau vào thẳng chặng còn dở.
+ function pursue(){
+   panel('joining','Kẻ Gác Cổng','Vết rách','Đuổi theo Bảy Móc…',[['close','Về đảo']]);
+   G.Q11.run(()=>close('win'),()=>close('exit'))
  }
  // Run the same game in an isolated, disposable guest. This script loads
  // before the game reads its roster, clothes and skill bindings.
@@ -158,7 +101,6 @@
    if(wasPlaying)duck(false)
  }
  function start(){
-   if(story&&!previewExit&&G.Q11&&!G.Q11.lowDone()){return G.Q11.low(start,false,()=>close("exit"))}
    unload();
    panel('joining','Kẻ Gác Cổng','Bảy Móc','Đang vào trận…',[['close','Về bảng']]);
    const child=room=D.createElement('iframe');
@@ -194,7 +136,7 @@
    // A result owns exactly one frame. Dismiss first so the next avatar
    // scene can open immediately and never sit behind the battle modal.
    if(story&&!previewExit){
-     if(ok&&G.Q11&&!G.Q11.chaseDone()){G.Q11.chase(()=>close('win'),false,()=>close('loss'));return;}
+     if(ok&&G.Q11){G.Q11.hem();return shoot('rach',pursue)}
      close(ok?'win':'loss');
      return;
    }
@@ -204,6 +146,7 @@
        [['start','Thử lại'],['close','Về bảng']]);
      return;
    }
+   if(rach){previewWon=true;return shoot('rach',()=>close())}
    if(!story){
      music(prior);
      panel('won','Đấu tập   /   Hẻm trên cao','Đã hạ Bảy Móc','Máu còn lại · '+Math.ceil(hp)+' / '+max,
@@ -236,6 +179,7 @@
    if(!isOpen())return;
    const report=story&&!previewExit&&reason!=='exit',back=previewExit,notify=exitHandler,wonPreview=previewWon;
    const island=report&&fromBoard;
+   {const f=film;film=null;rach=false;if(f){s.cut=null;duck(false)}}
    unload();cancelAnimationFrame(frame);if(page==='film'){G.Q444Fall?.stop();duck(false)}
    view('closed');root.close();root.remove();root=null;music(prior);
    if(typeof clearKeys==='function')clearKeys();
@@ -252,9 +196,10 @@
    if(!isOpen())return;
    if(a==='close')close();
    else if(a==='intro')briefing();
-   else if(a==='start'||a==='skip')start();
+   else if(a==='skip')film?.end();
+   else if(a==='start')start();
    else if(a==='movie')movie();
-   else if(a==='next'&&page==='intro'){if(++step<lines.length){signal('leaf');line()}else start()}
+   else if(a==='next'&&page==='intro')film?.next()
  }
  function tick(t){
    if(!isOpen())return;
@@ -262,17 +207,13 @@
    if(page==='load'){
      if(arena.ready()){
        if(!story)start();
+       else if(!previewExit&&G.Q11?.hemDone())pursue();
        else briefing();
      }else if(t>wait)panel('failed','Hẻm trên cao','Thiếu hình','Kiểm tra thư mục choi và giải nén đầy đủ gói chơi thử.',[['close','Về bảng']])
    }
    if(page!=='film'&&!room&&arena.ready()){
-     if(page==='intro'&&!quiet)s.clock+=dt;
-     if(page==='intro'&&s.crash&&(step>3||s.clock-s.fallAt>=.36)){
-       signal('hit');s.crash=false;
-     }
-     if((page==='intro'&&!quiet)||root.dataset.painted!=='yes'){
-       arena.paint(ctx,s,H,quiet);if(page==='intro')people(dt);root.dataset.painted='yes'
-     }
+     if(page==='intro'){const f=film;try{f?.frame(dt)}catch(e){console.warn('Cảnh quay',e);f.end()}} // hỏng hình thì qua cảnh, không được kẹt
+     else if(root.dataset.painted!=='yes'){arena.paint(ctx,s,H,quiet);root.dataset.painted='yes'}
    }
    frame=requestAnimationFrame(tick)
  }
@@ -322,11 +263,12 @@
  G.Q14Gate=Object.freeze({
    campaign(onExit){return eligible()&&open(onExit)},
    get active(){return !!isOpen()},
-   preview(onClose){
+   preview(onClose,full=false){
      if(isOpen()||room||typeof mode==='undefined'||mode!=='menu'||!G.Q444Bridge)return false;
      previewExit=typeof onClose==='function'?onClose:()=>{};
-     previewWon=false;
-     return open();
+     previewWon=false;rach=full;
+     if(open())return true;
+     rach=false;previewExit=null;return false;
    }
  });
  G.Q444Wanted={open:()=>typeof mode!=='undefined'&&mode==='board'&&open(),

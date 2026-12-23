@@ -3,5 +3,5 @@
 (()=>{
 'use strict';
 const G=globalThis,stage=G.frameElement?.q11stage;if(!stage)return;
-setTimeout(()=>{try{G.Q444StreetHub?.enter()}catch(e){console.warn(e)}G.parent.postMessage({channel:'q11',stage,ready:true},location.origin)},60);
+setTimeout(()=>{try{G.Q444StreetHub?.enter()}catch(e){console.warn(e)}G.frameElement.q11post?.({stage,ready:true})},60);
 })();

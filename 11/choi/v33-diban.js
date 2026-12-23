@@ -5,7 +5,7 @@
 'use strict';
 const G=globalThis,D=document,host=G.frameElement,stage=host?.q11stage;
 if(stage!=='duy'&&stage!=='moc')return;
-const post=m=>G.parent.postMessage({channel:'q11',stage,...m},location.origin);
+const post=m=>host.q11post?.({stage,...m});
 const OLD='../di-ban-cu/choi/assets/',NPC=OLD+'saigon444/npc/',HONG='v27/hong/stand.webp';
 const SCENES={
  duy:{

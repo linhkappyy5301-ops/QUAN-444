@@ -113,3 +113,9 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Boss numbers live in `v33-diban.js` (`MUL`, `EASE`, `gap`): upgrades must make the fight easier. Proposals awaiting approval.
 - Never open the pause panel over a story scene. A lost canvas context (low memory on phones) is not a reason to pause there.
 - `di-ban-cu/` itself is now only for free roaming.
+
+## 11.6 decisions (23 Dec 2026, owner)
+- Story order: Bà Tư at the gate, Bảy Móc fight in Hẻm Trên Cao (current engine), he tears space open and flees, Low Poly, old rift duel, final Bảy Móc fight, `regret`. `Q11.run()` walks the unfinished legs; `s.hem` in `qt444-rift11` is the checkpoint after the Hẻm fight.
+- Gate and tear cutscenes live in `v34-canh-cong.js` (`Q34Canh.play`): beats with camera, actors in units of Duy's height. Beat flags set on `this` must not reuse `w,t,cam,on,tick,slow,hold,cut`. The gate is driven by `s.cut` in `v10-cau.js`.
+- Bà Tư holds the gate, tells Duy to lean on her back, and pushes him out. Later scenes refer to this; keep it.
+- Rift frames talk to the parent with `frameElement.q11post(...)`, never `postMessage` + `e.source`: WebKit loses the source for messages sent from a WebGL draw loop.

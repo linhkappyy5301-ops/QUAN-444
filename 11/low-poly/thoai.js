@@ -4,17 +4,19 @@
 'use strict';
 const host=window.frameElement,stage=host?.q11stage;
 if(stage!=='low'&&stage!=='poly')return;
-const post=m=>parent.postMessage({channel:'q11',stage,...m},location.origin);
+const post=m=>host.q11post?.({stage,...m});
 if(stage==='poly'){ // Dạo tự do, không có cốt truyện: giữ nguyên bảng kết quả của bản này.
  addEventListener('load',()=>post({ready:true}));return;
 }
 const before=[
+ ['d','Nó đâu rồi? Mới thấy nó chui qua đây mà!'],
+ ['l','Khoan, nhìn tay em nè. Sao ai cũng vuông vuông hết vậy?'],
  ['x','Đây là bản thể cấp tiến. Dữ liệu cư dân chuẩn bị hấp thụ.'],
  ['l','Ở đây người ta còn biết sợ. Anh Duy, cứu họ trước!'],
  ['a','Cứu đủ ba người rồi tới gần từng người, bấm Bưng / F để huy động họ cắt sóng Mắt Xanh. Khi ngắt đủ ba tín hiệu, Bảy Móc mới xuất hiện.']];
 const after=[
  ['d','Bảy Móc! Đứng lại!'],
- ['a','Mặt đường nứt rồi! Nó kéo Duy qua lại thế giới màu HD!']];
+ ['a','Nó rạch thêm một khe nữa rồi! Nó kéo Duy qua luôn kìa!']];
 const by=id=>document.getElementById(id);
 let game,world,hold,T=null,sent=false;
 const turnTo=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z);
@@ -43,7 +45,10 @@ function over(o){
  const v=m4(c.projectionMatrix.elements,m4(c.matrixWorldInverse.elements,[o.x,(o.y||0)+(o===game.p?1.72:1.88),o.z,1]));
  return v[3]>0?{x:(v[0]/v[3]*.5+.5)*innerWidth,y:(.5-v[1]/v[3]*.5)*innerHeight}:null;
 }
-function frame(dt){
+// Lỗi ở phần thoại không được làm đứng vòng vẽ của trò chơi.
+function frame(dt){try{act(dt)}catch(e){console.warn(e);if(!broke){broke=true;Q31Bong.active&&document.querySelector('#bong31 .qua')?.click()}}}
+let broke=false;
+function act(dt){
  if(!T)return;
  T.t+=dt;const p=game.p,line=T.i,list=T.boss?after:before,sp=T.who[list[line]?.[0]]||null,k=1-Math.exp(-dt*9);
  for(const [id,[x,z]] of Object.entries(T.spot)){
@@ -64,8 +69,9 @@ window.Q31Low={
  seen(){
   if(sent)return;sent=true;
   if(host.q11retry)return post({ready:true});
-  begin(before,()=>{by('game').focus({preventScroll:true})},false);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>post({ready:true})));
+  try{begin(before,()=>{by('game').focus({preventScroll:true})},false)}
+  catch(e){console.warn(e);T=null;by('hud').hidden=false;hold(false);post({talk:false})}
+  setTimeout(()=>post({ready:true}),120);
  },
  end(won){if(!won){hold(true);return post({won:false})}setTimeout(()=>begin(after,()=>post({won:true}),true),650)}
 };

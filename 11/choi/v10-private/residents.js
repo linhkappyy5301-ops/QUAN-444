@@ -48,6 +48,9 @@
  ['apron','#5d6e54',tar,'leaf','herb','smile'],
  ['coat','#874438',ink,'bun','bell','red']
  ];
+ // 11.6 · Bà Tư ở Hẻm Trên Cao: vẫn là bà bán xôi (17), đội nón lá, tay không. Không nằm trong danh sách cư dân ngẫu nhiên.
+ const COUNT=profiles.length;
+ profiles[57]=['apron','#7d7545',tar,'leaf','','smile'];
  const actorIds={'chu-bay':0,'co-tu':1,'ong-sau':2,hoa:3,bac:4,'ba-ve-chai':5,'be-ti':6,'anh-dai':7,muc:13,ket:14,reu:15,'khong-so':16};
  const ghost=[1,0,8,12,9,10];
  ghost.forEach((i,n)=>actorIds['g444-'+n]=i);
@@ -102,7 +105,7 @@
   };
   const pin=(x,y)=>{e(x,y,3.1,3.1,wood,1.6);e(x+1,y-1,1.6,1.6,brass)};
   const joint=(x,y,r,fn)=>{c.save();c.translate(x,y);c.rotate(r);fn();c.restore()};
-  const walking=state==='walk',injured=state==='hurt',working=state==='attack',fall=state==='down';
+  const up=state==='hold'||state==='warm',walking=state==='walk',injured=state==='hurt',working=state==='attack',fall=state==='down';
   const swing=walking?sin(phase):0, idle=cos(phase), fuss=working?.5-.5*idle:0;
   const bob=walking?3.8*Math.abs(swing):.95*(1+idle);
   const bend=injured?-.25:working?.12*fuss:0;
@@ -152,7 +155,10 @@
     })
    }
    // Far sleeve. Its lag mirrors the near arm, never the leading foot.
-   joint(16,-110,-.44*swing-.12,()=>{
+   if(up){
+    p(dark,8,-112,20,-116,29,-140,25,-168,14,-167,16,-142);
+    p(skin,13,-165,26,-166,27,-176,12,-176);
+   }else joint(16,-110,-.44*swing-.12,()=>{
     p(dark,-5,0,7,-3,11,18,7,41,-6,40,-10,20);
     e(2,42,7,9,wood,2.7);l('#b28b55',1.5,-5,31,7,33)
    });
@@ -240,7 +246,7 @@
      const x=k?13:-2.5,y=k?-1:0,w=(k?5.5:7.7)*a;
      const lid=look==='wrap'||id===25||id===31||id===8,eyeLift=elder?.9:id===23?-1:0;
      const glance=id===23||id===27||id===21?-1.45:2;
-     if((blink||id===17||id===26)&&!injured)l(ink,2.2,x-w,y+1,x,y+2,x+w*.85,y);
+     if((blink||id===17||id===26||id===57&&state!=='hold')&&!injured)l(ink,2.2,x-w,y+1,x,y+2,x+w*.85,y);
      else {
       cut('#ffebbf',1.65,x-w,y,x-w*.64,y-(lid?1.3:3),x+1,y-(lid?2:4),x+w*.77,y-(lid?1.3:3),x+w,y,x+2,y+3.4,x-w*.68,y+2.7);
       e(x+glance+idle*.63,y-(lid?-.2:.58)+eyeLift,1.93,2.38,ink);
@@ -271,7 +277,7 @@
      p(dark,-14,5,5,8,19,5,18,15,9,23,-4,20,-13,15);
      hatch(-8,11,19,2,3,1.3,brass);
     }else if(injured)e(6,13,3,4,ink);
-    else if(look==='smile'){
+    else if(look==='smile'&&state!=='hold'){
      cut(ink,1.1,-3,10,6,12,13,10,9,15,6,16,1,15);
      l('#fff2d1',1.6,1,11.5,6,12.5,10,11.5)
     }else l(ink,1.75,2,14,5,12,11,13);
@@ -338,6 +344,12 @@
    const busy=prop==='rice'||prop==='tape'||prop==='key'||prop==='broom'||prop==='radio';
    const gripX=busy?12+idle*1.4:2+swing*19,gripY=(busy?-82:-66)-fuss*13+(injured?-19:0);
    const elbowX=-25+swing*5,elbowY=-81-7*fuss;
+   if(up){
+    p(color,-9,-107,-23,-104,-39,-141,-32,-168,-19,-166,-24,-142);
+    l('#f4ba72',1.5,-34,-140,-28,-164);hatch(-33,-150,7,-3,4,1.1,'#d79d678c',3);
+    p(skin,-33,-165,-18,-164,-17,-176,-33,-176);l('#a8321f',2,-30,-167,-25,-171);l('#a8321f',1.6,-23,-166,-21,-172);
+    return;
+   }
    p(color,-13,-112,-22,-115,-29,-106,elbowX-8,elbowY,elbowX+4,elbowY+7,-10,-104);
    f('#241910aa',-20,-113,-25,-101,elbowX-1,elbowY+4,elbowX-7,elbowY,-28,-106);
    l('#f4ba72',1.5,-25,-104,-21,-111,-17,-111);
@@ -413,6 +425,6 @@
  }
  G.V10Residents=Object.freeze({draw,indexFor,
   print(c,id,phase,state,blink=false){c.save();painter(c,id,phase,state,blink);c.restore()},
-  portraits:Object.freeze(portraitIds),alleys:Object.freeze(alleys),count:profiles.length
+  portraits:Object.freeze(portraitIds),alleys:Object.freeze(alleys),count:COUNT
  });
 })();

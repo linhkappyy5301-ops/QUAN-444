@@ -9,8 +9,8 @@
  function passage(c,s,y,h,quiet){
    if(!Number.isInteger(s.scene))return;
    const step=s.scene;
-   const f=step<3?0:step>3||quiet?1:clip((s.clock-s.fallAt)/.39,0,1);
-   const z=h/215;
+   const z=h/215,cut=s.cut; // 11.6: cảnh quay (v34-canh-cong.js) tự lái cánh cổng qua s.cut
+   const f=cut?clip(1-cut.lift/(y*.604),0,1):step<3?0:step>3||quiet?1:clip((s.clock-s.fallAt)/.39,0,1);
    c.save();c.translate(480,y-8);c.scale(z,z);
    const ink='#080b06',head=Math.ceil((y*.604-8)/z);
    function rim(x,y,r){
@@ -43,7 +43,7 @@
    for(let n=-3;n<=3;n++)rim(n*26,-head+5,3.5);
    const wheel=-head+22;
    // The offscreen pull on the cable tightens on “Tao thấy”.
-   const wind=step===2,load=wind?(quiet?1:clip((s.clock-s.lineAt)/.28,0,1)):0;
+   const wind=cut?cut.pull>0:step===2,load=cut?cut.pull:wind?(quiet?1:clip((s.clock-s.lineAt)/.28,0,1)):0;
    const ax=-512/z,ay=-head*.42;
    G.Q16Moc.chain(c,ax,ay,-84,wheel,wind?24+24*(1-load):46-f*18,load*2+f*f*7,.92);
    rim(-84,wheel,15);
@@ -51,31 +51,31 @@
    else rim(-84,wheel,11);
 
    c.save();c.beginPath();c.rect(-77,-head+9,154,head);c.clip();
-   const dy=(-head+9)*(1-f*f);
+   const dy=cut?clip(5-(cut.lift-8)/z,-head+9,0):(-head+9)*(1-f*f);
    for(let j=-3;j<=3;j++)bar(21*j-3,dy-head,6,head-8);
    for(const lift of [13,51,head-29]){
      bar(-79,dy-lift,158,8);
      for(let n=-3;n<=3;n++)rim(n*21,dy-lift+4,3)
    }
    c.restore();
-   if(f>.5){
+   if(cut?cut.hat!=null:f>.5){
     // The straw hat rolls to a stop. The red band survives the impact.
-    const land=quiet||step>3?1:clip((s.clock-s.fallAt-.21)/.7,0,1);
+    const land=quiet?1:cut?clip(cut.hat,0,1):step>3?1:clip((s.clock-s.fallAt-.21)/.7,0,1);
     const travel=1-(1-land)**2;
     c.save();c.translate(7+44*travel,8-16*abs(sin(land*Math.PI*2))*(1-land));c.rotate(-.18-.64*(1-travel));
     c.fillStyle='#d9a850';c.strokeStyle=ink;c.lineWidth=3;
     c.beginPath();c.moveTo(-23,0);c.lineTo(1,-17);c.lineTo(23,1);c.quadraticCurveTo(0,6,-23,0);c.fill();c.stroke();
     c.strokeStyle='#744220';c.lineWidth=1;
     for(let k=-18;k<=18;k+=8){c.beginPath();c.moveTo(0,-14);c.lineTo(k,0);c.stroke()}
-    c.restore();bar(101,-5,29,15);c.fillStyle='#dcd2a2';c.fillRect(101,-6,29,13);
+    c.restore();if(cut?.box!==false){bar(101,-5,29,15);c.fillStyle='#dcd2a2';c.fillRect(101,-6,29,13);
     c.fillStyle='#5c875c';c.fillRect(99,-8,33,4);c.fillStyle='#d8e6af';c.fillRect(100,-8,24,1);
-    c.fillStyle='#ae3925';c.fillRect(111,-6,2,13);c.fillRect(114,-6,2,13);
+    c.fillStyle='#ae3925';c.fillRect(111,-6,2,13);c.fillRect(114,-6,2,13)}
    }
    c.restore();
  }
  function vapour(c,s,y,h,t){
    c.save();
-   const impact=s.scene===3, pulse=impact?.32:.08;
+   const impact=s.scene===3, pulse=s.cut?.08+s.cut.dust*.5:impact?.32:.08;
    for(let i=0;i<6;i++){
      const px=18+i*188+sin(i+t*.61)*73,py=y-6+sin(t+i*3)*13;
      c.save();c.translate(px,py);c.scale(219,32+h*.075);
@@ -87,8 +87,8 @@
  }
  function paint(c,s,H,quiet){
    const t=s.clock;
-   const y=H*.72,h=min(384,H*.49);
-   const jolt=s.scene===3?clip(1-abs(t-s.fallAt-.39)*8,0,1):0;
+   const y=H*.72,h=s.cut?.h||min(384,H*.49);
+   const jolt=s.cut?s.cut.jolt:s.scene===3?clip(1-abs(t-s.fallAt-.39)*8,0,1):0;
    const amp=quiet?0:5*jolt;
    c.save();c.translate(sin(t*83)*amp,cos(t*94)*amp*.7);
    G.Q444Sky.draw(c,H,s,quiet);

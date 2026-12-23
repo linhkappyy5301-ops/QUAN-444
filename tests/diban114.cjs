@@ -34,8 +34,31 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   const read=async f=>{let n=0;for(;n<30;n++){if(f.isDetached()||!await f.evaluate(()=>Q31Bong.active).catch(()=>false))break;await p.waitForTimeout(160);await p.keyboard.press('Enter')}return n};
   const veil=()=>p.evaluate(()=>!!document.querySelector('#rift11 .rach31:not([data-mo])'));
 
+  // 11.6: cảnh Bà Tư đỡ cổng → đánh Bảy Móc tại Hẻm Trên Cao → hắn xé không gian → Low Poly → dị bản cũ → đánh dứt điểm.
+  let f;
+  const noi=()=>p.evaluate(()=>document.querySelector('#hem111')?.dataset.view==='intro'?document.querySelector('#hem111').dataset.noi:null);
+  const film=async()=>{const seen=[];for(let i=0;i<900;i++){const n=await noi();if(!n)break;if(n==='im'){seen.at(-1)==='im'||seen.push('im');await p.waitForTimeout(100);continue}
+   seen.push(n);await p.waitForTimeout(260);await p.keyboard.press('Enter');await p.waitForTimeout(40)}return seen};
   await p.evaluate(()=>Q25Campaign.go('gate'));
-  let f=await world('dau-di-ban');
+  await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.phim,null,{timeout:60000});
+  const cong=await film();
+  assert(cong.filter(n=>n==='tu').length>=8&&cong.includes('nho')&&cong.filter(n=>n==='im').length>=4,'cảnh Bà Tư diễn trọn: '+cong);
+  assert.equal(cong.at(-1),'quai');
+  await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.view==='fight',null,{timeout:90000});
+  assert.equal(await p.evaluate(()=>Q11.hemDone()),false);
+  await p.evaluate(()=>document.querySelector('#hem111 > iframe').gate22.result(true,50,100));
+  const rach=await film();assert(rach.includes('boss')&&rach.filter(n=>n==='im').length===3,'cảnh xé không gian: '+rach);
+  f=await world('low-poly');
+  // Thoát ra giữa chừng rồi quay lại: không phải đánh lại Hẻm Trên Cao.
+  await p.evaluate(()=>document.querySelector('#rift11 .riftExit').click());await p.waitForTimeout(500);
+  assert.deepEqual(await p.evaluate(()=>[Q14Gate.active,Q11.hemDone(),Q25Campaign.gateReady()]),[false,true,true]);
+  await p.evaluate(()=>Q25Campaign.go('gate'));
+  f=await world('low-poly');await talking(f);while(await veil())await p.waitForTimeout(60);
+  assert.equal(await read(f),5,'thoại Low Poly');
+  const z=await f.evaluate(()=>getComputedStyle(document.getElementById('hud')).display);assert.notEqual(z,'none');
+  await f.evaluate(()=>Q31Low.end(true));await talking(f);assert.equal(await read(f),2);
+  await p.waitForFunction(()=>Q11.lowDone(),null,{timeout:10000});
+  f=await world('dau-di-ban');
   // Trong lúc vết rách còn che thì có gì bên dưới cũng không thấy; mở ra là phải đang ở cảnh truyện.
   assert(await veil(),'vết rách che lúc tải');
   while(await veil())await p.waitForTimeout(60);
@@ -56,19 +79,6 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   assert(await f.evaluate(()=>!Q31Bong.active&&mode==='play'&&!!boss),'đánh lại vào thẳng trận');
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),3,'Bé Hồng');
   assert.equal(await p.evaluate(()=>JSON.stringify([LD,Q444Skins.current])),now,'trận không ghi gì vào hồ sơ thật');
-  // Về cổng Bảy Móc, rồi qua Low Poly.
-  await p.waitForFunction(()=>Q11.rescued()&&Q14Gate.active,null,{timeout:20000});
-  for(let i=0;i<40&&!p.frames().some(f=>f.url().includes('low-poly'));i++){await p.keyboard.press('Enter');await p.waitForTimeout(250)}
-  f=await world('low-poly');await talking(f);while(await veil())await p.waitForTimeout(60);
-  assert.equal(await read(f),3,'thoại Low Poly');
-  const z=await f.evaluate(()=>getComputedStyle(document.getElementById('hud')).display);assert.notEqual(z,'none');
-  await f.evaluate(()=>Q31Low.end(true));await talking(f);assert.equal(await read(f),2);
-  await p.waitForFunction(()=>Q11.lowDone(),null,{timeout:10000});
-  // Trận Bảy Móc thật ở Hẻm Trên Cao, thắng thì đuổi qua vết rách.
-  await p.waitForFunction(()=>document.querySelector('#hem111 > iframe')?.gate22,null,{timeout:20000});
-  await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.page==='fight'||document.querySelector('#hem111')?.dataset.view==='fight'||document.querySelector('#hem111 > iframe')?.contentWindow?.mode==='play',null,{timeout:60000}).catch(()=>{});
-  await p.waitForTimeout(6000);
-  await p.evaluate(()=>document.querySelector('#hem111 > iframe').gate22.result(true,50,100));
   f=await world('dau-di-ban');while(await veil())await p.waitForTimeout(60);
   assert.equal(await read(f),2,'đuổi Bảy Móc');await p.waitForTimeout(700);
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),1);

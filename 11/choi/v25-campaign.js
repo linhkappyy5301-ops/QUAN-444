@@ -66,7 +66,6 @@ function afterGate(){
 }
 function gate(){
  if(!gateReady())return
- if(G.Q11&&!G.Q11.rescued())return G.Q11.begin(gate);
  if(!G.Q14Gate?.campaign(reason=>{
     if(reason==='exit'&&clock.read().due&&gateReady())withdraw(gate)
  }))notice='Đang mở cổng. Trở lại đảo để thử lại.'

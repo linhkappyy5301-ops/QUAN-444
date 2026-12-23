@@ -1,6 +1,13 @@
-# QUẬN 444 · 11.4
+# QUẬN 444 · 11.6
 
-[Chơi bản 11.4](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 11.6](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 11.6 (23/12/2026)
+
+- **Sửa kẹt ở vết rách Low Poly trên iPhone.** WebKit làm mất nơi gửi của tin "đã sẵn sàng", nên cổng không mở. Hai thế giới giờ gọi thẳng nhau, và nút về luôn hiện khi cổng còn đóng.
+- **Cảnh Bà Tư đỡ cổng quay lại từ đầu**: bà lùa cả xóm qua, đỡ cánh cổng rớt, cho Duy dựa lưng, đếm đủ người, rồi hất Duy ra trước khi cổng sập.
+- **Thứ tự truyện mới**: đánh Bảy Móc ở Hẻm Trên Cao, hắn xé không gian bỏ chạy, đuổi qua Low Poly, qua dị bản cũ, rồi đánh dứt điểm. Thoát giữa chừng thì lần sau vào tiếp chặng còn dở.
+- Mã: `v34-canh-cong.js` (hai cảnh quay), `v10-hem.js`, `rift11.js` (`run`, `hem`).
 
 ## 11.5 (23/12/2026)
 
