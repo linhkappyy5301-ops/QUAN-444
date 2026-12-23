@@ -236,6 +236,7 @@
   c.restore()
  }
  function plaque(c,x,y,text,k=1,maxWidth=167){
+  if(c===ctx&&G.Q38Sang?.hoan(()=>plaque(c,x,y,text,k,maxWidth)))return;
   c.save();c.translate(x,y);c.scale(k,k);
   c.font='16px ButDe444, sans-serif';c.textBaseline='middle';c.textAlign='center';
   const w=min(maxWidth,c.measureText(text).width+30)*.5;

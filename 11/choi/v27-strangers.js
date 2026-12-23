@@ -226,6 +226,7 @@
   ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()
  }
  function plate(x,y,s,col){
+  if(G.Q38Sang?.hoan(()=>plate(x,y,s,col)))return;
   ctx.save();ctx.font='14px BangDo444, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   const w=ctx.measureText(s).width+13;
   x=clamp(x,w/2+4,VW-w/2-4);
