@@ -121,3 +121,7 @@ html.preview10[data-masters] body #app #overlay #titleScreen.ticket74 .t57tools 
     color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;text-shadow:none!important
   }
 }
+
+/* Tên chương dài hơn: MẮT XANH VÀ MẮT NÂU nằm gọn dưới QUẬN 444. */
+#titleScreen h1.mark57 .blood17{font-size:9.6cqw;letter-spacing:.015em;gap:2cqw;padding-top:.15em}
+#titleScreen h1.mark57 .blood17 i{display:none}

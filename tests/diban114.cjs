@@ -37,13 +37,12 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   // 11.6: cảnh Bà Tư đỡ cổng → đánh Bảy Móc tại Hẻm Trên Cao → hắn xé không gian → Low Poly → dị bản cũ → đánh dứt điểm.
   let f;
   const noi=()=>p.evaluate(()=>document.querySelector('#hem111')?.dataset.view==='intro'?document.querySelector('#hem111').dataset.noi:null);
-  const film=async()=>{const seen=[];for(let i=0;i<900;i++){const n=await noi();if(!n)break;if(n==='im'){seen.at(-1)==='im'||seen.push('im');await p.waitForTimeout(100);continue}
+  const film=async()=>{const seen=[];for(let i=0;i<900;i++){const n=await noi();if(!n)break;if(n==='giu'){if(seen.at(-1)!=='giu'){seen.push('giu');await p.keyboard.down('j')}await p.waitForTimeout(150);continue}if(seen.at(-1)==='giu')await p.keyboard.up('j');if(n==='im'){seen.at(-1)==='im'||seen.push('im');await p.waitForTimeout(100);continue}
    seen.push(n);await p.waitForTimeout(260);await p.keyboard.press('Enter');await p.waitForTimeout(40)}return seen};
   await p.evaluate(()=>Q25Campaign.go('gate'));
   await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.phim,null,{timeout:60000});
   const cong=await film();
-  assert(cong.filter(n=>n==='tu').length>=8&&cong.includes('nho')&&cong.filter(n=>n==='im').length>=4,'cảnh Bà Tư diễn trọn: '+cong);
-  assert.equal(cong.at(-1),'quai');
+  assert(cong.filter(n=>n==='tu').length>=5&&cong.includes('nho')&&cong.includes('giu')&&cong.filter(n=>n==='im').length>=8,'cảnh Bà Tư diễn trọn: '+cong);
   await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.view==='fight',null,{timeout:90000});
   assert.equal(await p.evaluate(()=>Q11.hemDone()),false);
   await p.evaluate(()=>document.querySelector('#hem111 > iframe').gate22.result(true,50,100));
