@@ -520,11 +520,19 @@
  }
  const valid=o=>o&&[0,1,2].includes(o.i)&&(o.i!==2||!o.evo)&&(o.skin??'original')==='original';
  const formIndex=o=>o.i?o.i+1:+!!o.evo;
+ // Mặt buồn cho cảnh truyện: cùng bản vẽ, chỉ đổi chân mày, mí mắt và miệng. Hỏng tranh thì dùng mặt cũ.
+ const sadForms={};
+ function sad(n){
+  if(n===1)return null;let r=sadForms[n];
+  if(!r&&forms[n].p){r=sadForms[n]={...forms[n],p:null};const im=r.im=new Image();G.Q30Img(im,'v10-private/team15/'+r.name+'-buon.png').then(ok=>{if(ok)prepare(r)})}
+  return r?.p?r:null;
+ }
  function draw(c,o,variant){
+  const mood=o?.mood;
   if(!variant&&!valid(o))return !!(o?.skin&&o.skin!=='original'&&G.Q16Skins?.draw(c,o));
   o=G.Q16FX?.poseInput?.(o)||o;
   o=G.Q20Clock?.sample(o)||o;
-  const n=formIndex(o),r=variant||forms[n],im=r.im;
+  const n=formIndex(o),r=variant||mood==='buon'&&sad(n)||forms[n],im=r.im;
   if(!r.p||!G.V10Motion)return false;
   const camera=n===2&&o.evo&&!variant;
   const height=o.height||(camera?84:[75,75*175/172,70,72][n]),face=o.face||1;

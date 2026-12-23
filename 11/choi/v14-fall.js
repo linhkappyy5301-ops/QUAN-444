@@ -58,6 +58,8 @@ const css=`
 `;
 function start(done,{standalone=false}={}){
  if(showing)return false;
+ // 12.0: sao băng diễn bằng người thật trong cảnh, hai cảnh liền nhau. Thiếu mô-đun thì về bản vẽ cũ dưới đây.
+ if(G.Q36Canh?.has('sao')&&!G.Q36Canh.active&&G.Q36Canh.play('sao',()=>G.Q36Canh.play('sao2',done)||done?.()))return true;
  const root=D.createElement('dialog');
  root.id='sb14';root.setAttribute('aria-label','Sao Băng Xé Trời');
  root.innerHTML=`<style>${css}</style><canvas aria-label="Bà Tư kéo QUÁI! lêDUY vào sau cửa sắt."></canvas>

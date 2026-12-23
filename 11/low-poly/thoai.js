@@ -17,6 +17,23 @@ const before=[
 const after=[
  ['d','Bảy Móc! Đứng lại!'],
  ['a','Nó rạch thêm một khe nữa rồi! Nó kéo Duy qua luôn kìa!']];
+// Người ở đây chỉ có mấy mặt phẳng, vậy mà Ghế Cắn chạy ngang là họ ôm trái dưa núp sau lưng nhau.
+let dan=null;
+function bayDan(cx,cz){
+ const nguoi=world.people.filter(o=>o.role==='npc').slice(0,2),dua=world.items.find(o=>o.kind==='melon'),ghe=world.enemies[0];
+ if(nguoi.length<2||!dua||!ghe)return;
+ const luu=[...nguoi,dua,ghe].map(o=>({o,x:o.x,y:o.y,z:o.z,turn:o.turn,motion:o.motion,sx:o.skin.scale.x,sy:o.skin.scale.y,sz:o.skin.scale.z}));
+ const [a,b]=nguoi;Object.assign(a,{x:cx+1.05,z:cz-3.4,turn:0});Object.assign(b,{x:cx-.75,z:cz-3.7,turn:.4});Object.assign(ghe,{x:cx-7,z:cz-5,turn:Math.PI/2,motion:0});Object.assign(dua,{y:.72});
+ dan={a,b,dua,ghe,luu,cx,cz,t:0};
+}
+function dienDan(dt,line){
+ const d=dan;if(!d)return;if(line>=2)d.t+=dt;const t=d.t,u=Math.min(1,Math.max(0,(t-.5)/.7)),so=t>.35;
+ if(t>0){d.ghe.x=Math.min(d.cx+7.5,d.cx-7+t*3.1);d.ghe.motion=1;d.ghe.y=Math.abs(Math.sin(t*9))*.18}
+ d.b.x=d.cx-.75+2.35*u;d.b.z=d.cz-3.7-.55*u;d.b.motion=u>0&&u<1?1:0;d.b.turn=u<1&&u>0?Math.PI/2:-.7;d.a.turn=so?-1.1:0;
+ for(const [o,n] of [[d.a,.93],[d.b,.8]]){const s=d.luu.find(l=>l.o===o),k=so?n+Math.sin(t*46)*.012:1;o.skin.scale.set(s.sx,s.sy*k,s.sz)}
+ const o=d.b;Object.assign(d.dua,{x:o.x+Math.sin(o.turn)*.34,z:o.z+Math.cos(o.turn)*.34,y:.62*(so?.82:1)});
+}
+function traDan(){if(!dan)return;for(const l of dan.luu){Object.assign(l.o,{x:l.x,y:l.y,z:l.z,turn:l.turn,motion:l.motion});l.o.skin.scale.set(l.sx,l.sy,l.sz)}dan=null}
 const by=id=>document.getElementById(id);
 let game,world,hold,T=null,sent=false;
 const turnTo=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z);
@@ -29,12 +46,13 @@ function begin(lines,done,chase){
  // Hai người kia bước vào từ hai bên, đứng chếch lên một chút để thấy đủ mặt cả ba.
  T={who:{d:p,l,a},spot:{l:[cx-s,cz-.55],a:[cx+s,cz-.55]},i:0,t:0,boss:chase?boss:null,yaw:world.yaw,yaw0:world.yaw,pitch0:world.pitch,zoom0:world.zoom,tall};
  Object.assign(l,{x:cx-s-2.6,z:cz-1.6});Object.assign(a,{x:cx+s+2.6,z:cz-1.6});
+ if(!chase)bayDan(cx,cz);
  if(chase)Object.assign(boss,{hidden:false,x:cx+.4,z:cz-6.5,y:0,wind:0,bank:0,turn:Math.PI});
  world.yaw=0;world.pitch=.07;world.zoom=tall?1.5:.98;
  Q31Bong.play({lines,at:([who])=>T?.who[who]?over(T.who[who]):null,
   onLine(i,who){if(!T)return;T.i=i;const o=T.who[who];if(o)o.hop=0;if(chase&&i===1)world.kick(.3)},
   done(){
-   T=null;post({talk:false});
+   T=null;traDan();post({talk:false});
    if(!chase){for(const [o,x,z,turn] of keep)if(o!==p)Object.assign(o,{x,z,turn,motion:0});world.yaw=0;world.pitch=.147;world.zoom=1}
    by('hud').hidden=false;p.y=0;if(!chase)hold(false);done();
   }});
@@ -50,6 +68,7 @@ function frame(dt){try{act(dt)}catch(e){console.warn(e);if(!broke){broke=true;Q3
 let broke=false;
 function act(dt){
  if(!T)return;
+ if(!T.boss)dienDan(dt,T.i);
  T.t+=dt;const p=game.p,line=T.i,list=T.boss?after:before,sp=T.who[list[line]?.[0]]||null,k=1-Math.exp(-dt*9);
  for(const [id,[x,z]] of Object.entries(T.spot)){
   const o=T.who[id],dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz),go=Math.min(d,dt*3.4);

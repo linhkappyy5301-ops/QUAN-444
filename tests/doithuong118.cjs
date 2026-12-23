@@ -46,6 +46,22 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   await p.waitForTimeout(300);assert.equal(await ten(),'Ngày 29');await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(200);
   assert.equal(await vi(),truoc);assert.equal(await p.evaluate(()=>Q25Campaign.active),false);
   await mo();await p.evaluate(()=>Q25Campaign.island());await p.waitForTimeout(400);assert.equal(await ten(),'','Ngày 29 chỉ chiếu một lần');
-  assert.deepEqual(errors,[]);console.log('đời thường 11.8 ✓');
+  // 12.0: giữ nguyên chọn nhánh → đánh → đủ bộ → đánh lại → kết thật. Kết thật nay là các cảnh mới, đúng thứ tự.
+  await mvs({won:true,final:1,picks:['rush','hold'],pending:''});await mo();
+  const ket=[];await p.evaluate(()=>Q25Campaign.island());
+  for(let n=0;n<4;n++){await p.waitForTimeout(400);ket.push(await ten());await p.click('.canh36 [data-do=skip]')}
+  assert.deepEqual(ket,['Khác màu thôi','Chuyện của Bà Tư','Về nhà','Sáng hôm sau']);await p.waitForTimeout(400);
+  assert.equal(await p.evaluate(()=>Q25Lines.active),'credits');
+  // Hai nút chọn vẫn còn, và mỗi nút trả đúng nhánh.
+  for(const nhanh of ['rush','hold']){await mo();await p.evaluate(()=>{window.__c='';Q25Lines.play('choice',r=>window.__c=r)});
+   for(let k=0;k<12&&!await p.evaluate(()=>{const b=document.querySelector('[data-q25=rush]');return b&&!b.hidden});k++){await p.click('[data-q25=next]');await p.waitForTimeout(60)}
+   await p.click('[data-q25='+nhanh+']');assert.equal(await p.evaluate(()=>window.__c),nhanh)}
+  // Sao băng: hai cảnh nối nhau rồi mới trả lại trận.
+  await mo();await p.evaluate(()=>{window.__s=0;Q14Fall.start(()=>window.__s++,{standalone:true})});await p.waitForTimeout(300);assert.equal(await ten(),'Sao Băng Xé Trời');await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(300);
+  assert.equal(await ten(),'Sau cửa sắt');assert.equal(await p.evaluate(()=>window.__s),0);await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>window.__s),1);
+  // Mở màn rồi mới tới bến ghe.
+  const q=await(await b.newContext({viewport:{width:1100,height:620}})).newPage();q.on('pageerror',e=>errors.push(e.message));await q.goto('http://localhost:'+srv.address().port+'/11/index.html?khach');await q.waitForFunction(()=>globalThis.Q36Canh&&globalThis.Q30Coach,null,{timeout:60000});await q.waitForTimeout(900);
+  await q.evaluate(()=>{Q14Story.begin(()=>{})});await q.waitForTimeout(300);assert.equal(await q.evaluate(()=>Q36Canh.active),true,'mở màn');await q.click('.canh36 [data-do=skip]');await q.waitForTimeout(300);assert.equal(await q.evaluate(()=>Q25Lines.active),'boat');await q.close();
+  assert.deepEqual(errors,[]);console.log('cốt truyện 12.0 ✓');
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

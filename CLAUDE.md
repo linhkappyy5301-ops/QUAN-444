@@ -132,5 +132,12 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Chapter 6: the boat home is visible behind the railing in `rach` (`v34-canh-cong.js`); Duy looks at it, then chases. Old Duy asks "Mày tới ngày hai mươi chín chưa?".
 - Chapter 7: `n12,n16,n20,n24,n27` in `v36-doi-thuong.js`, one per island visit after the gate, each from its own day. Residents fade into green outlines (`f.xanh`).
 - Chapter 8, Day 29: `n29a` → `v37-ngay29.js` (`Q37Ngay`, about 40 s, player controls Duy) → `n29b`. Plays once on the island after the first Mắt Xanh ending. Owner decided 23 Dec 2026: people do die that day, never shown on screen; the child from the gate lives and avoids Duy from then on. No score, reward, combo or health bar, one hit sound for everything, and nothing is written to the save except "seen".
-- Heroes only have one (smiling) face: `cui` hides it in shadow for tragic shots until sad faces are approved.
-- Next: chapter 9 (true ending) and the cold open (Day 29 from the child's side).
+- Day 29 look (owner, 23 Dec 2026): in Duy's eyes everyone is a monster: black shape, green outline, horns, claws, red eyes. They glow red, claw him, his health bar drops (never below 14%, he cannot die) and he hits back. They are residents grabbing his arm; the lure's light dissolves the monster into the child. Still no score or reward.
+- Sad faces: `team15/{duy,linh,dung}-buon.png`, same drawing with new brows, lids and mouth. Use `mood:'buon'` in `Q15Team.draw`, or `buon:[...]` on a `Q36Canh` scene. Shown to the owner 23 Dec 2026, approval pending.
+
+## 12.0 the full story (23 Dec 2026, same branch, not merged)
+- OWNER RULE: never remove the choice before Mắt Xanh (`rush`/`hold`), the fights, the two alternate endings and their outfits, the full-set condition, the rematch, the true ending, playable Mắt Xanh and S+. Only the scenes after the last win were restaged.
+- All in `v36-doi-thuong.js`: `mo` (cold open, before `boat`), `sao` + `sao2` (star rescue, started from `Q14Fall.start`; the old drawing stays as fallback), `rescue` ("Khác màu thôi"), `baTu`, `home`, `morning`. These ids override the old text in `v25-lines.js`; `credits`, `return`, `choice`, `rush`, `hold` still play there.
+- Mắt Xanh says `ta` until the true ending, then `tao`: it learned that from Duy.
+- Low Poly: two residents hide with a watermelon while a Ghế Cắn runs past (`bayDan` in `low-poly/thoai.js`), using only things already in that world.
+- Test: `tests/doithuong118.cjs` covers the whole order.

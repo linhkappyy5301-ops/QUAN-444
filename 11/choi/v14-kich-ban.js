@@ -41,7 +41,9 @@
        if(seq.length){G.Q25Lines.play(seq.shift(),next);return}
        leave();watch('train',arrive)
      }
-     next();return true
+     // 12.0: mở màn là Ngày 29 nhìn qua khe tôn. Bỏ qua cảnh này vẫn vào bến ghe như cũ.
+     if(!G.Q36Canh?.has('mo')||!G.Q36Canh.play('mo',()=>next()))next()
+     return true
    }
    watch('open',outcome=>{
      if(outcome==='skip')arrive(outcome);
