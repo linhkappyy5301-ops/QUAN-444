@@ -267,10 +267,27 @@ function play(id,done){
  const eye=id==='eye',credits=id==='credits',choice=id==='choice',opening=['boat','sau','eye'].includes(id);
  let i=0,ask=false;
  const gate=id==='home'?homeGate(land):null;
+ // 11.4: mọi cảnh có lời đều do người trong cảnh đứng diễn giữa phố. Khung chữ cũ thành bong bóng trên đầu người nói.
+ const cast=lines.length&&window.Q31Stage?window.Q31Stage.mount(land,{id,place,lines,hasGate:!!gate,still:'still' in box.dataset}):null;
+ if(cast)box.classList.add('q31');
+ const talk=find('.q25dialog');
+ function bubble(){
+  if(!cast||!lines.length)return;
+  const who=box.dataset.who,W=box.clientWidth,H=box.clientHeight,w=talk.offsetWidth,h=talk.offsetHeight;
+  const at=who!=='-'&&cast.has(who)?cast.at:null,far=!at;
+  box.toggleAttribute('data-xa',far);
+  const low=H*.055+find('.q25head').offsetHeight;
+  // Mắt Xanh nói từ trên đảo: chữ đứng cạnh con mắt, không che nó.
+  const eye=far&&who==='x'&&cast.eye,wide=eye&&!cast.port;
+  const x=at?at.x:wide?eye[0]+W*.09+w/2:W/2,y=at?at.y-18:wide?eye[1]+h*.3:low+h+(eye?0:H*.03);
+  const left=Math.max(10,Math.min(W-w-10,x-w/2)),top=Math.max(low+4,Math.min(H-h-70,y-h));
+  talk.style.transform='translate('+left.toFixed(1)+'px,'+top.toFixed(1)+'px)';
+  talk.style.setProperty('--duoi',Math.max(26,Math.min(w-26,x-left)).toFixed(1)+'px');
+ }
  const state=active={id,act,box,btn};
  function finish(r){
   if(active!==state) return;
-  active=null;
+  active=null;cast?.destroy();
   box.close();box.remove();
   window.clearKeys?.();
   if(typeof done==='function') r===undefined?done():done(r);
@@ -309,6 +326,7 @@ function play(id,done){
   find('.q25line b').textContent=names[who]||'';
   find('.q25line p').textContent=row.slice(sp+1);
   find('.q25line').scrollTop=0;
+  if(cast){cast.speak(i,actor,land.dataset.place);talk.classList.remove('moi31');void talk.offsetWidth;talk.classList.add('moi31');bubble()}
   if(ask) box.focus({preventScroll:true});
  }
  function act(k){
@@ -324,12 +342,13 @@ function play(id,done){
   e.stopPropagation();
   const button=e.target.closest('[data-q25]');
   if(button) act(button.dataset.q25);
-  else if(e.target.closest('.q25dialog')) act('next');
+  else if(e.target.closest('.q25dialog')||cast) act('next');
  });
  for(const k of ['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup','wheel'])box.addEventListener(k,e=>e.stopPropagation());
  window.clearKeys?.();
  (document.fullscreenElement||document.body).append(box);
  box.showModal();
+ cast?.start(bubble);
  btn(eye?'eye':credits?'continue':'next').focus({preventScroll:true});
  return true;
 }

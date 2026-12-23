@@ -98,3 +98,9 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - 11.3.2: story comes first. `QPlan991.list()` puts the next chapter (`Q25Campaign.plan()`) on top until the first Mắt Xanh ending, with training tasks when the crew is weak; outfits come after. The story book is called "Cốt truyện". No "Thử cảnh" buttons.
 - 11.3.2: ice visuals belong to Linh's original, Băng and Diều Cá outfits only. Any new Linh freeze must call `Q30He.tag(e)`; `frozen` stays as the mechanic.
 - 11.3.2: each screen owns its lesson in `v30-chi.js`. New screens need their own page, never a shared vague selector.
+
+## 11.4 decisions (23 Dec 2026, owner)
+- Crossing into a dị bản must land straight in its story scene: never its menu, tutorial, drill or hints. `rift11.js` keeps the tear closed until the child frame posts `{ready:true}`; the child also posts `talk`, `won`, `fail`.
+- Story dialogue is always people standing together in the city with speech bubbles, never a bare text box. Main story: `Q31Stage` (`v31-san-khau.js`) inside `Q25Lines`. Other worlds: `Q31Bong` (`v31-bong.js`) plus the world's own renderer (`di-ban-cu/choi/old11.js`, `low-poly/thoai.js`). Gate scene: `people()` in `v10-hem.js`.
+- Rift lines live in the world where they are spoken, not in `rift11.js`. Retry after a loss skips the talk.
+- Test: `tests/diban114.cjs` walks the whole chapter.

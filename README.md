@@ -1,6 +1,15 @@
-# QUẬN 444 · 11.3
+# QUẬN 444 · 11.4
 
-[Chơi bản 11.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 11.4](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 11.4 (23/12/2026)
+
+- **Qua dị bản là vào truyện liền.** Hết cảnh rơi vào menu cũ, bấm nút tìm trận hay bị chèn bài tập. Vết rách che màn hình tới khi cảnh truyện thật sự lên.
+- **Thoại diễn trong thành phố.** Nhân vật bước vào, đứng với nhau, quay mặt nói qua lại, chữ nằm trong bong bóng trên đầu người nói. Áp cho mọi cảnh cốt truyện, cảnh Bà Tư ở cổng, dị bản cũ và Low Poly.
+- **Gặp QUÁI! lêDUY Dị Bản ngay trên phố.** Nói xong đánh tại chỗ, có Linh và Dũng hỗ trợ. Thua thì đánh lại, không phải nghe lại từ đầu.
+- Dạo "Dị bản cũ" xuống thẳng phố.
+- Sửa lỗi bấm Enter nhanh trước cổng Bảy Móc bị văng về đảo.
+- Mã: `v31-bong.js`, `v31-san-khau.js`, `di-ban-cu/choi/old11.js`, `low-poly/thoai.js`. Kiểm tra: `node tests/diban114.cjs`.
 
 ## 11.3.2 (23/12/2026)
 

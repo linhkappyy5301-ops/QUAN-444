@@ -1,0 +1,75 @@
+// node tests/diban114.cjs · 11.4: đi trọn chương Kẻ Gác Cổng qua ba thế giới.
+// Kiểm: cổng nào cũng mở thẳng vào truyện (không menu, không tập), thoại có người đứng diễn, thua thì đánh lại không phải nghe lại, thắng thì về đúng chương kế.
+// Cần Playwright và Chromium (CHROMIUM_PATH nếu cần).
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..');
+const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
+const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{r.writeHead(e?404:200,{'content-type':type[path.extname(q.url.split('?')[0])]||'application/octet-stream'});r.end(e?'':d)}));
+(async()=>{
+ await new Promise(d=>srv.listen(0,d));
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+ try{
+  const c=await b.newContext({viewport:{width:1280,height:720}}),p=await c.newPage(),errors=[];
+  p.on('pageerror',e=>errors.push(e.message+' '+(e.stack||'').split('\n')[1]));
+  p.on('response',r=>{if(r.status()>=400&&!/favicon/.test(r.url()))errors.push(r.status()+' '+r.url())});
+  const url='http://localhost:'+srv.address().port+'/11/index.html?khach';
+  const open=async()=>{await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&globalThis.Q11Gifts,null,{timeout:60000});await p.waitForTimeout(1200)};
+  await open();
+  await p.evaluate(()=>{Q25Campaign.start();const L=Q98Save.local,s=JSON.parse(L.getItem('qt444-mvs25'));Object.assign(s,{started:true,seen:['weeks','heart','star','argue'],fell:true,round:20,visit:20,next:99});L.setItem('qt444-mvs25',JSON.stringify(s));L.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}))});
+  await open();
+  assert(await p.evaluate(()=>Q25Campaign.gateReady()),'tới chương Kẻ Gác Cổng');
+
+  // Mỗi cảnh có lời phải có sân khấu với người thật sự được vẽ.
+  for(const id of ['boat','sau','weeks','heart','argue','chosen','return','home','market']){
+   assert(await p.evaluate(id=>Q25Lines.play(id,()=>{}),id),id);await p.waitForTimeout(1500);
+   const n=await p.evaluate(()=>{const v=document.querySelector('#q25lines .q31cast');if(!v)return 0;const c=v.getContext('2d'),d=c.getImageData(0,0,v.width,v.height).data,s=new Set();for(let i=0;i<d.length;i+=4*997)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);return s.size});
+   assert(n>12,'sân khấu '+id+' '+n);
+   await p.evaluate(()=>document.querySelector('#q25lines').close());await p.waitForTimeout(80);
+  }
+  const world=async name=>{let f;for(let i=0;i<600&&!f;i++){f=p.frames().find(f=>f.url().includes(name));if(!f)await p.waitForTimeout(100)}assert(f,name);return f};
+  const talking=f=>f.waitForFunction(()=>globalThis.Q31Bong?.active,null,{timeout:60000});
+  const read=async f=>{let n=0;for(;n<30;n++){if(f.isDetached()||!await f.evaluate(()=>Q31Bong.active).catch(()=>false))break;await p.waitForTimeout(160);await p.keyboard.press('Enter')}return n};
+  const veil=()=>p.evaluate(()=>!!document.querySelector('#rift11 .rach31:not([data-mo])'));
+
+  await p.evaluate(()=>Q25Campaign.go('gate'));
+  let f=await world('di-ban-cu');
+  // Trong lúc vết rách còn che thì có gì bên dưới cũng không thấy; mở ra là phải đang ở cảnh truyện.
+  assert(await veil(),'vết rách che lúc tải');
+  while(await veil())await p.waitForTimeout(60);
+  assert(await f.evaluate(()=>Q31Bong.active&&mode==='play'),'mở ra là vào truyện');
+  assert.equal(await f.evaluate(()=>[...document.querySelectorAll('dialog[open]')].length),0);
+  assert.equal(await read(f),11,'đủ câu dị bản cũ');
+  await p.waitForTimeout(700);
+  assert.deepEqual(await f.evaluate(()=>[mode,!!boss,QArena999.active,QArena999.state.team.length]),['play',true,true,3]);
+  // Thua: đánh lại, không nghe lại thoại.
+  await f.evaluate(()=>finish(false));await p.waitForFunction(()=>/Đánh lại/.test(document.querySelector('#rift11 footer')?.textContent||''),null,{timeout:20000});
+  await p.click('#rift11 footer button');await p.waitForTimeout(400);f=await world('di-ban-cu');
+  while(await veil())await p.waitForTimeout(60);
+  assert(await f.evaluate(()=>!Q31Bong.active&&mode==='play'&&!!boss),'đánh lại vào thẳng trận');
+  await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),3,'Bé Hồng');
+  // Về cổng Bảy Móc, rồi qua Low Poly.
+  await p.waitForFunction(()=>Q11.rescued()&&Q14Gate.active,null,{timeout:20000});
+  for(let i=0;i<40&&!p.frames().some(f=>f.url().includes('low-poly'));i++){await p.keyboard.press('Enter');await p.waitForTimeout(250)}
+  f=await world('low-poly');await talking(f);while(await veil())await p.waitForTimeout(60);
+  assert.equal(await read(f),3,'thoại Low Poly');
+  const z=await f.evaluate(()=>getComputedStyle(document.getElementById('hud')).display);assert.notEqual(z,'none');
+  await f.evaluate(()=>Q31Low.end(true));await talking(f);assert.equal(await read(f),2);
+  await p.waitForFunction(()=>Q11.lowDone(),null,{timeout:10000});
+  // Trận Bảy Móc thật ở Hẻm Trên Cao, thắng thì đuổi qua vết rách.
+  await p.waitForFunction(()=>document.querySelector('#hem111 > iframe')?.gate22,null,{timeout:20000});
+  await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.page==='fight'||document.querySelector('#hem111')?.dataset.view==='fight'||document.querySelector('#hem111 > iframe')?.contentWindow?.mode==='play',null,{timeout:60000}).catch(()=>{});
+  await p.waitForTimeout(6000);
+  await p.evaluate(()=>document.querySelector('#hem111 > iframe').gate22.result(true,50,100));
+  f=await world('di-ban-cu');while(await veil())await p.waitForTimeout(60);
+  assert.equal(await read(f),2,'đuổi Bảy Móc');await p.waitForTimeout(700);
+  await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),1);
+  await p.waitForFunction(()=>Q25Campaign.gateDone()&&Q25Lines.active==='regret',null,{timeout:20000});
+  assert(await p.evaluate(()=>Q11.complete()),'xong tuyến Rách Dị Bản');
+  await p.keyboard.press('Escape');await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(()=>Q25Campaign.plan().id),'chosen','qua đúng chương kế');
+  assert.deepEqual(errors,[]);
+  console.log('dị bản 11.4 ✓');
+ }finally{await b.close();srv.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

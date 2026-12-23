@@ -502,7 +502,7 @@ function end(result){
  for(const f of G.Q4B.fx){f.done=true;f.life=0;f.dmg=0}
  projectiles=projectiles.filter(p=>!p.enemy);
  mode='end';try{clearKeys();ui(false)}catch{}
- if(q11()){G.parent.postMessage({channel:"q11",stage:q11(),won:result==="win"},location.origin);return;}
+ if(q11()){if(G.Q31Old)G.Q31Old.end(result==="win");else G.parent.postMessage({channel:"q11",stage:q11(),won:result==="win"},location.origin);return;}
  const r=A.record=readRecord();
  r.played++;if(result==='win'){r.wins++;r.streak++;r.best=Math.max(r.best,r.streak)}else{r.losses++;r.streak=0}
  saveRecord(r);
@@ -635,5 +635,5 @@ openBtn.addEventListener('click',()=>{
  if(G.Q444StreetHub?.active||G.Q59Tap?.active||mode!=='menu')return;
  A.record=readRecord();defaultTeam();screenPick();if(!dlg.open)dlg.showModal();
 });
-G.QArena999=Object.freeze({get state(){return A},kits:KITS,launch,rift(){if(!q11()||A.live)return;defaultTeam();const map=pickMap();Object.assign(A,{team:[0,...owned().filter(x=>x!==0).slice(0,2)],foes:[0],skins:['anh-hung'],foeTeam:q11()==='duy'?'Duy Dị Bản':'Bảy Móc',foeRank:6,zone:map.zone,theme:map.theme,mapName:map.name});launch();if(boss?.ar){boss.max=Math.round(boss.max*(q11()==='duy'?2.2:1.1));boss.hp=boss.max;boss.intro99.name=boss.name;boss.intro99.tag=q11()==='duy'?'S+ · Đã mất nhân tính':'Rách dị bản';} },get active(){return A.live}});
+G.QArena999=Object.freeze({get state(){return A},kits:KITS,launch,rift(){if(!q11()||A.live)return;defaultTeam();const at=q11()==='duy'?[0,'hem']:[0,'san'],map={zone:at[0],theme:at[1],name:Q4_THEMES[at[1]]?.name||''};Object.assign(A,{team:[0,...owned().filter(x=>x!==0).slice(0,2)],foes:[0],skins:['anh-hung'],foeTeam:q11()==='duy'?'Duy Dị Bản':'Bảy Móc',foeRank:6,zone:map.zone,theme:map.theme,mapName:map.name});launch();if(boss?.ar){boss.max=Math.round(boss.max*(q11()==='duy'?2.2:1.1));boss.hp=boss.max;boss.intro99.name=boss.name;boss.intro99.tag=q11()==='duy'?'S+ · Đã mất nhân tính':'Rách dị bản';} },get active(){return A.live}});
 })();

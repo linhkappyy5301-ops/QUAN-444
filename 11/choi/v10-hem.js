@@ -39,6 +39,44 @@
  const eligible=()=>G.Q14Story?.rescued===true&&!G.Q14Story.won&&!G.Q14Story.previewing;
  const exitText=()=>previewExit?'Trở lại':fromBoard?'Về bảng':'Về đảo';
  const button=a=>[...root.querySelectorAll('[data-do="'+a+'"]')].find(b=>b.getClientRects().length);
+ // 11.4: người trong cảnh đứng ngay dưới cổng. Bảy Móc giữ đầu xích bên trái, Bà Tư giữa hai trụ,
+ // ba đứa bên phải. Toạ độ theo khung 960 của sân cầu, chân chạm vạch H*.72.
+ const SPOT={
+  boss:i=>i<4?[118,1]:null,tu:i=>i<3?[480,1]:null,
+  linh:i=>i===4||i===5?[628,-1]:i>=7&&i<9?[668,-1]:[742,-1],
+  duy:i=>i<4?[654,-1]:i<6?[700,-1]:i===6?[640,-1]:i<11?[600,-1]:[560,-1],
+  dung:i=>i===3?[590,-1]:i>=9?[752,-1]:[844,-1]};
+ let folk=null,heads={};
+ function people(dt){
+  // Hết câu cuối thì cảnh còn đứng chờ cổng mở: giữ nguyên câu cuối.
+  const beat=Math.min(step,lines.length-1);
+  const port=innerWidth/innerHeight<.93,y=H*.72,size=Math.min(384,H*.49)*(port?.62:.47),t=quiet?1.4:s.clock,now=lines[beat][0]==='quai'?'duy':lines[beat][0];
+  folk||=Object.fromEntries(Object.keys(SPOT).map(k=>{const a=SPOT[k](0);return [k,{x:a[0],a:1,hop:9,f:a[1]}]}));
+  G.Q16Moc?.ready||G.Q16Moc?.load();
+  for(const k of ['boss','tu','dung','linh','duy']){
+   const p=folk[k],to=SPOT[k](beat),mid=port&&to?480+(to[0]-480)*.86:to?.[0];
+   if(p.said!==beat&&k===now)p.hop=0;p.said=beat;p.hop+=dt;
+   // Cổng sập xong mới mất bóng Bà Tư, để tiếng sập đi trước.
+   const live=!!to||k==='tu'&&beat===3&&s.clock-s.fallAt<.3;
+   p.a=quiet?+live:Math.max(0,Math.min(1,p.a+(live?4:k==='tu'?-9:-2)*dt));
+   if(!p.a)continue;
+   const d=to?mid-p.x:0,go=quiet?d:Math.sign(d)*Math.min(Math.abs(d),dt*150),moving=Math.abs(d)>2&&!quiet;
+   p.x+=go;p.f=moving?Math.sign(d):to?.[1]??p.f;
+   const evo=k==='duy'&&lines[beat][0]==='quai',h=size*({boss:1.55,tu:.86,dung:.95,linh:.965}[k]||(evo?1.1:1)),hop=!quiet&&p.hop<.34?Math.sin(p.hop/.34*Math.PI)*size*.045:0;
+   heads[k]=[p.x,y-h-hop];
+   ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle='#07050399';ctx.beginPath();ctx.ellipse(p.x,y+2,size*(k==='boss'?.5:.27),size*.05,0,0,7);ctx.fill();ctx.translate(p.x,y+3-hop);
+   if(k==='boss')G.Q16Moc?.draw(ctx,{height:h,face:p.f,move:beat===2||beat===3?'attack':'idle',time:t,progress:beat===3?.5:beat===2?.16:0,still:quiet});
+   else if(k==='tu')G.V10Residents?.draw(ctx,0,0,h,17,t,false,-p.f);
+   else G.Q15Team?.draw(ctx,{i:{duy:0,dung:1,linh:2}[k],evo,height:h,poseOnly:true,time:t+(k==='linh'),face:p.f,move:moving?'run':'idle',cycle:t*1.75,progress:0,step:1,run:1,skin:'original'});
+   ctx.restore();
+  }
+  const at=heads[now],box=q('.text111'),r=canvas.getBoundingClientRect();
+  if(at&&box){
+   const x=r.left+at[0]/960*r.width,by=r.top+at[1]/H*r.height,w=box.offsetWidth,bh=box.offsetHeight;
+   const left=Math.max(10,Math.min(innerWidth-w-10,x-w/2)),top=Math.max(innerHeight*.13,by-bh-18);
+   box.style.transform='translate('+left.toFixed(1)+'px,'+top.toFixed(1)+'px)';box.style.setProperty('--duoi',Math.max(26,Math.min(w-26,x-left)).toFixed(1)+'px');
+  }
+ }
  const signal=(name)=>G.Q59Sound?.play(name,0);
  const music=name=>G.Q4Music?.force(name);
  function duck(on){
@@ -66,7 +104,7 @@
  }
  function focus(a){button(a)?.focus({preventScroll:true})}
  function line(){
-   const [face,title,text]=lines[step],pic=q('.face111');
+   const [face,title,text]=lines[step],pic=q('.face111');root.dataset.noi=face;
    pic.toggleAttribute('data-villain',face==='boss');
    pic.toggleAttribute('data-tu',face==='tu');
    if(face==='boss'||face==='tu')delete pic.dataset.face444;
@@ -93,7 +131,7 @@
    row.firstChild?.focus({preventScroll:true})
  }
  function briefing(){
-   s=arena.newRound();step=0;
+   s=arena.newRound();step=0;folk=null;heads={};
    view('intro');music('story');line()
  }
  // Run the same game in an isolated, disposable guest. This script loads
@@ -233,7 +271,7 @@
        signal('hit');s.crash=false;
      }
      if((page==='intro'&&!quiet)||root.dataset.painted!=='yes'){
-       arena.paint(ctx,s,H,quiet);root.dataset.painted='yes'
+       arena.paint(ctx,s,H,quiet);if(page==='intro')people(dt);root.dataset.painted='yes'
      }
    }
    frame=requestAnimationFrame(tick)
@@ -247,7 +285,8 @@
    e.preventDefault();const k=e.key.toLowerCase();
    if(e.type==='keyup'||e.repeat)return;
    if(page==='fight'){room?.contentWindow?.focus();return}
-   if(k==='escape')close();
+   if(page==='load'||page==='joining'){if(k==='escape')close();return} // bấm Enter liền tay lúc đang tải không được văng ra đảo
+  if(k==='escape')close();
    else if(k==='enter'||k===' '||k==='arrowright'){
      const a=D.activeElement?.dataset.do;
      if(a&&D.activeElement.getClientRects().length)action(a);
