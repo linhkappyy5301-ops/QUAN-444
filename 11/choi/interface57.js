@@ -38,7 +38,7 @@
  try {const p=JSON.parse(localStorage.getItem(storageKey)); for(const [key] of options)if(typeof p?.[key]==='boolean')prefs[key]=p[key]} catch{}
  const sheet=document.createElement('dialog');
  sheet.id='settings57';sheet.setAttribute('aria-labelledby','settingsHeader');
- sheet.innerHTML='<form method="dialog"><header>QUẬN 444: MÁU VÀ SẮT</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+
+ sheet.innerHTML='<form method="dialog"><header>QUẬN 444: MẮT XANH VÀ MẮT NÂU</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+
    options.map(([key,name,description])=>'<label><span><b>'+name+'</b><small>'+description+'</small></span><input type="checkbox" role="switch" id="toggle-'+key+'"></label>').join('')+
    '<label for="scoreVolume63" class="musicLevel63"><span><b>Nhạc nền</b> <output for="scoreVolume63" id="scoreValue63">60%</output></span><input type="range" min="0" max="100" step="5" value="60" id="scoreVolume63"></label>'+
    '<button>XONG</button></form>';

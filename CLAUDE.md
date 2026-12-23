@@ -119,3 +119,11 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Gate and tear cutscenes live in `v34-canh-cong.js` (`Q34Canh.play`): beats with camera, actors in units of Duy's height. Beat flags set on `this` must not reuse `w,t,cam,on,tick,slow,hold,cut`. The gate is driven by `s.cut` in `v10-cau.js`.
 - Bà Tư holds the gate, tells Duy to lean on her back, and pushes him out. Later scenes refer to this; keep it.
 - Rift frames talk to the parent with `frameElement.q11post(...)`, never `postMessage` + `e.source`: WebKit loses the source for messages sent from a WebGL draw loop.
+
+## 11.7 direction (23 Dec 2026, owner; branch `dien-anh/ba-tu-chong-cong`, not merged)
+- Official chapter title: QUẬN 444: MẮT XANH VÀ MẮT NÂU. "MÁU VÀ SẮT" is reserved for another chapter. `di-ban-cu/` keeps its old name on purpose.
+- Mắt Nâu (Bà Tư) = Máu. Mắt Xanh = Sắt. The story is the two learning to coexist without losing themselves, never "human good, AI bad". (An earlier brief said "Máy và Máu"; the owner corrected it to "Máu và Sắt".)
+- Duy says `em` to Dũng and calls him `anh Dũng`. No mày/tao between the two, ever.
+- The rice box is replaced by a story object, working name Mầm Sống. Name, design and any link to the Heart are NOT approved: keep it wrapped in cloth and unnamed on screen.
+- Awaiting approval: `v35-chong-cong.js` (gate scene), `v35-tieng.js`, `nhac/ba-tu/` (made by `tools/tieng-ba-tu.py`), the hanging bridge, the hat-shaped amber light. Do not roll the style out to other chapters before the owner approves this one.
+- Approved-in-principle rule from the brief: phase 4 is one scene only. Never merge to `main` without the owner's yes.

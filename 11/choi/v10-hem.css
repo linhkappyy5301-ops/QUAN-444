@@ -146,3 +146,7 @@ body.gate22 #wire790[data-news=contract]{display:none!important}
 #hem111[data-noi=quai] .text111::before{background:#ff7a4d!important}#hem111[data-noi=quai] .text111::after{background:#3a0f0a!important}
 #hem111[data-noi=quai] .text111 b{color:#ffb08a!important}#hem111[data-noi=quai] .talk111 .text111 p{color:#fff0dd!important}
 @media (max-aspect-ratio:93/100){#hem111[data-view=intro] .art111{height:min(100%,125vw);top:48%}}
+/* Nhịp giữ cổng: nút lớn ở giữa, không bong bóng. */
+#hem111[data-view=intro][data-noi=giu] .text111{visibility:hidden!important}
+#hem111[data-view=intro][data-noi=giu] .talk111 button.red111{right:50%!important;transform:translateX(50%);bottom:max(5dvh,env(safe-area-inset-bottom))!important;min-width:9em;min-height:58px!important;font-size:1.3em!important}
+#hem111[data-view=intro][data-noi=giu] .talk111 button.red111:active{filter:brightness(1.5)}

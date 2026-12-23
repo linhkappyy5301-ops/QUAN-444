@@ -17,8 +17,8 @@
   function manual(){
    const dialog=document.createElement('dialog');
    dialog.id='shareCopy98';dialog.className='tk77';
-   dialog.setAttribute('aria-label','QUẬN 444: MÁU VÀ SẮT');
-   dialog.innerHTML='<h2>QUẬN 444: MÁU VÀ SẮT</h2><label>Chọn và sao chép liên kết này<textarea readonly rows="3" autofocus></textarea></label><form method="dialog" class="tk77row"><button class="tk77go">Đóng</button></form>';
+   dialog.setAttribute('aria-label','QUẬN 444: MẮT XANH VÀ MẮT NÂU');
+   dialog.innerHTML='<h2>QUẬN 444: MẮT XANH VÀ MẮT NÂU</h2><label>Chọn và sao chép liên kết này<textarea readonly rows="3" autofocus></textarea></label><form method="dialog" class="tk77row"><button class="tk77go">Đóng</button></form>';
    const field=dialog.querySelector('textarea');
    field.value=url;field.onclick=()=>field.select();
    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
@@ -30,7 +30,7 @@
    busy=true;clearTimeout(timer);status.textContent='';
    try{
     if(navigator.share){
-     try{await navigator.share({title:'QUẬN 444: MÁU VÀ SẮT · 11.0 Rách Dị Bản',url});return}
+     try{await navigator.share({title:'QUẬN 444: MẮT XANH VÀ MẮT NÂU · 11.0 Rách Dị Bản',url});return}
      catch(error){if(error.name==='AbortError')return}
     }
     try{

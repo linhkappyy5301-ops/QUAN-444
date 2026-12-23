@@ -68,7 +68,13 @@
    shoot('cong',start)
  }
  function shoot(id,then){
-   s=arena.newRound();view('intro');music('story');
+   s=arena.newRound();view('intro');
+   // Cảnh làm thử (nhánh dien-anh): Bà Tư chống cổng bản mới, tiếng riêng, nhạc game nghỉ.
+   if(id==='cong'&&G.Q35Cong){
+     duck(true);const m=G.Q4Music?._M,ac=m?.ctx||new (G.AudioContext||G.webkitAudioContext)();ac.resume?.().catch(()=>{});
+     film=G.Q35Cong.play({root,ctx,arena,s,size:()=>H,quiet,tieng:G.Q35Tieng.mo(ac),done(){film=null;duck(false);if(isOpen())then()}});return
+   }
+   music('story');
    film=G.Q34Canh.play({id,root,ctx,arena,s,size:()=>H,quiet,sound:signal,duck,music,done(){film=null;if(isOpen())then()}})
  }
  // Hạ xong Bảy Móc ở đây rồi thì đuổi theo hắn qua các dị bản. Chặng nào xong được ghi lại,
@@ -179,7 +185,7 @@
    if(!isOpen())return;
    const report=story&&!previewExit&&reason!=='exit',back=previewExit,notify=exitHandler,wonPreview=previewWon;
    const island=report&&fromBoard;
-   {const f=film;film=null;rach=false;if(f){s.cut=null;duck(false)}}
+   {const f=film;film=null;rach=false;if(f){f.stop?.();s.cut=null;duck(false)}}
    unload();cancelAnimationFrame(frame);if(page==='film'){G.Q444Fall?.stop();duck(false)}
    view('closed');root.close();root.remove();root=null;music(prior);
    if(typeof clearKeys==='function')clearKeys();
@@ -224,6 +230,7 @@
    e.stopImmediatePropagation();
    if(e.key==='Tab')return;
    e.preventDefault();const k=e.key.toLowerCase();
+   if(film?.canGiu&&[' ','enter','j'].includes(k)){film.giu(e.type==='keydown');return}
    if(e.type==='keyup'||e.repeat)return;
    if(page==='fight'){room?.contentWindow?.focus();return}
    if(page==='load'||page==='joining'){if(k==='escape')close();return} // bấm Enter liền tay lúc đang tải không được văng ra đảo
@@ -248,9 +255,13 @@
    root.addEventListener('cancel',e=>e.preventDefault());
    root.addEventListener('click',e=>{
     const btn=e.target.closest('button[data-do]');
+    if(film?.canGiu&&btn?.dataset.do==='next')return;
     if(btn)action(btn.dataset.do);
     else if(page==='intro'&&e.target.closest('.talk111'))action('next')
    });
+   // Nhịp GIỮ: chạm giữ ở đâu cũng được, thả ra là buông.
+   root.addEventListener('pointerdown',e=>{if(film?.canGiu&&!e.target.closest('[data-do=close],[data-do=skip]'))film.giu(true)});
+   for(const t of ['pointerup','pointercancel','pointerleave'])root.addEventListener(t,()=>film?.giu?.(false));
    root.oncontextmenu=e=>e.preventDefault();
    root.tabIndex=-1;(D.fullscreenElement||D.body).append(root);
    canvas=q('canvas');ctx=canvas.getContext('2d');

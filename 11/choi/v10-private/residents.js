@@ -105,7 +105,7 @@
   };
   const pin=(x,y)=>{e(x,y,3.1,3.1,wood,1.6);e(x+1,y-1,1.6,1.6,brass)};
   const joint=(x,y,r,fn)=>{c.save();c.translate(x,y);c.rotate(r);fn();c.restore()};
-  const up=state==='hold'||state==='warm',walking=state==='walk',injured=state==='hurt',working=state==='attack',fall=state==='down';
+  const up=state==='hold'||state==='warm'||state==='nhin',walking=state==='walk',injured=state==='hurt',working=state==='attack',fall=state==='down';
   const swing=walking?sin(phase):0, idle=cos(phase), fuss=working?.5-.5*idle:0;
   const bob=walking?3.8*Math.abs(swing):.95*(1+idle);
   const bend=injured?-.25:working?.12*fuss:0;
@@ -246,11 +246,15 @@
      const x=k?13:-2.5,y=k?-1:0,w=(k?5.5:7.7)*a;
      const lid=look==='wrap'||id===25||id===31||id===8,eyeLift=elder?.9:id===23?-1:0;
      const glance=id===23||id===27||id===21?-1.45:2;
-     if((blink||id===17||id===26||id===57&&state!=='hold')&&!injured)l(ink,2.2,x-w,y+1,x,y+2,x+w*.85,y);
+     if((blink||id===17||id===26||id===57&&!['hold','nhin','mo'].includes(state))&&!injured)l(ink,2.2,x-w,y+1,x,y+2,x+w*.85,y);
      else {
       cut('#ffebbf',1.65,x-w,y,x-w*.64,y-(lid?1.3:3),x+1,y-(lid?2:4),x+w*.77,y-(lid?1.3:3),x+w,y,x+2,y+3.4,x-w*.68,y+2.7);
-      e(x+glance+idle*.63,y-(lid?-.2:.58)+eyeLift,1.93,2.38,ink);
-      e(x+glance-.3,y-1.9+eyeLift,.65,.65,paper)
+      if(id===57){ // Mắt Nâu: tròng nâu ấm, đồng tử nhỏ
+       const nx=x+(state==='hold'?glance:.9),ny=y-.7;
+       c.fillStyle='#5a2d12';c.beginPath();c.ellipse(nx,ny,3.1,3.25,0,0,TAU);c.fill();c.fillStyle='#9c5a26';c.beginPath();c.ellipse(nx,ny+.3,2.35,2.5,0,0,TAU);c.fill();
+       c.fillStyle='#d08a42';c.beginPath();c.ellipse(nx+.3,ny+1.3,1.25,.8,0,0,TAU);c.fill();c.fillStyle=ink;c.beginPath();c.arc(nx,ny,1.15,0,TAU);c.fill();c.fillStyle=paper;c.beginPath();c.arc(nx-.8,ny-1.1,.72,0,TAU);c.fill();
+      }else e(x+glance+idle*.63,y-(lid?-.2:.58)+eyeLift,1.93,2.38,ink);
+      if(id!==57)e(x+glance-.3,y-1.9+eyeLift,.65,.65,paper)
      }
      const grim=look==='wrap'||look==='stern'||look==='red';
      l(ink,2.6,x-w+.5,y-(grim&&!k?9:4.9),x-1,y-(grim?7:6),x+w-1,y-(grim&&k?9:5));
@@ -277,7 +281,7 @@
      p(dark,-14,5,5,8,19,5,18,15,9,23,-4,20,-13,15);
      hatch(-8,11,19,2,3,1.3,brass);
     }else if(injured)e(6,13,3,4,ink);
-    else if(look==='smile'&&state!=='hold'){
+    else if(look==='smile'&&state!=='hold'&&state!=='buon'){
      cut(ink,1.1,-3,10,6,12,13,10,9,15,6,16,1,15);
      l('#fff2d1',1.6,1,11.5,6,12.5,10,11.5)
     }else l(ink,1.75,2,14,5,12,11,13);

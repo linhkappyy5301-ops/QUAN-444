@@ -44,7 +44,7 @@
    const wheel=-head+22;
    // The offscreen pull on the cable tightens on “Tao thấy”.
    const wind=cut?cut.pull>0:step===2,load=cut?cut.pull:wind?(quiet?1:clip((s.clock-s.lineAt)/.28,0,1)):0;
-   const ax=-512/z,ay=-head*.42;
+   const ax=cut?.ax!=null?cut.ax/z:-512/z,ay=cut?.ax!=null?cut.ay/z:-head*.42;
    G.Q16Moc.chain(c,ax,ay,-84,wheel,wind?24+24*(1-load):46-f*18,load*2+f*f*7,.92);
    rim(-84,wheel,15);
    if(G.Q16Gates?.wheel)G.Q16Gates.wheel(c,-84,wheel,1,load*.47+f*f*3.6);
@@ -105,7 +105,8 @@
      }c.stroke();
    }
    vapour(c,s,y,h,t);
-   passage(c,s,y,h,quiet);
+   s.cut?.behind?.();
+   if(!s.cut?.an)passage(c,s,y,h,quiet);
    c.restore()
  }
  // Installed once, only inside the private fight frame. Standard combat owns

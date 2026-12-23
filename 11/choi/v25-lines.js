@@ -255,7 +255,7 @@ function play(id,done){
  if(window.Q4J?.state?.reduce || document.body.classList.contains("ui57-still"))box.dataset.still="";
  box.setAttribute('aria-label',title);
  box.innerHTML=`<div class="q25view"><div class="q25land"><button type="button" data-q25="eye"><span>Chạm vào Mắt Xanh</span></button></div>
- <div class="q25credit"><strong>QUẬN 444</strong><b>MÁU VÀ SẮT</b><p>QUÁI! lêDUY　·　Phương Linh　·　Khứa Dũng</p><p>Chú Sáu　·　Bà Tư　·　Bảy Móc　·　Mắt Xanh</p></div>
+ <div class="q25credit"><strong>QUẬN 444</strong><b>MẮT XANH VÀ MẮT NÂU</b><p>QUÁI! lêDUY　·　Phương Linh　·　Khứa Dũng</p><p>Chú Sáu　·　Bà Tư　·　Bảy Móc　·　Mắt Xanh</p></div>
  <section class="q25strip">
  <div class="q25head"></div>
  <div class="q25dialog" aria-live="polite" aria-atomic="true">
