@@ -219,7 +219,7 @@
    }
    if(page!=='film'&&!room&&arena.ready()){
      if(page==='intro'){const f=film;try{f?.frame(dt);if(f&&film===f)G.Q38Sang?.phim(ctx.canvas,.27)}catch(e){console.warn('Cảnh quay',e);f.end()}} // hỏng hình thì qua cảnh, không được kẹt
-     else if(root.dataset.painted!=='yes'){arena.paint(ctx,s,H,quiet);root.dataset.painted='yes'}
+     else if(root.dataset.painted!=='yes'){G.Q38Sang?.roi(ctx.canvas);arena.paint(ctx,s,H,quiet);root.dataset.painted='yes'}
    }
    frame=requestAnimationFrame(tick)
  }

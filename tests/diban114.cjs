@@ -82,6 +82,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   assert(await f.evaluate(()=>!Q31Bong.active&&mode==='play'&&!!boss),'đánh lại vào thẳng trận');
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),3,'Bé Hồng');
   assert.equal(await p.evaluate(()=>JSON.stringify([LD,Q444Skins.current])),now,'trận không ghi gì vào hồ sơ thật');
+  for(let i=0;i<100&&!f.isDetached();i++)await p.waitForTimeout(100); // khung cũ phải gỡ xong, không thì bắt nhầm nó
   f=await world('dau-di-ban');while(await veil())await p.waitForTimeout(60);await talking(f);
   assert.equal(await read(f),2,'đuổi Bảy Móc');await p.waitForTimeout(700);
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),1);

@@ -64,7 +64,7 @@
  function watch(ms){
   requestAnimationFrame(watch);
   const dt=ms-last;last=ms;
-  if(D.hidden||typeof mode!=='string'||mode!=='play'||dt>400||dt<=0){frames=sum=0;return}
+  if(G.Q38Sang?.on&&G.Q38Sang.ban||D.hidden||typeof mode!=='string'||mode!=='play'||dt>400||dt<=0){frames=sum=0;return}
   frames++;sum+=dt;
   if(sum<1500)return;
   const mean=sum/frames;frames=sum=0;
