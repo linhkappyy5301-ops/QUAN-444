@@ -155,7 +155,7 @@ function mount(land,{id,place,lines,still,hasGate}){
   c.restore();
   const map=(x,y)=>({x:W/2+cam*(hasGate?0:1)+(x-W/2)*zoom,y:floor+(y-floor)*zoom});
   at=sp?map(sp.sx,sp.top):null;
-  onplace?.();
+  onplace?.();if(!hasGate)G.Q38Sang?.phim(view,1-(floor-size*.05)/H,t);
  }
  let at=null,onplace=null;
  function destroy(){gone=true;cancelAnimationFrame(raf);ro?.disconnect();view.remove()}

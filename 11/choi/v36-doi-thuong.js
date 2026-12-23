@@ -438,6 +438,7 @@ function choi(id,xong){
   if(canh.mua){c.fillStyle='rgba(14,30,40,.2)';c.fillRect(-2,-2,964,H+4)}
   if(f.kinh&&!b.w){c.strokeStyle='#f3e6c8b0';c.lineWidth=2.4;const m=doc?60:90;for(const [x,yy,u,w] of [[m,m,1,1],[960-m,m,-1,1],[m,H-m,1,-1],[960-m,H-m,-1,-1]]){c.beginPath();c.moveTo(x+u*46,yy);c.lineTo(x,yy);c.lineTo(x,yy+w*46);c.stroke()}if(T%1.2<.7){c.fillStyle='#d84326';c.beginPath();c.arc(m+22,m+24,7,0,7);c.fill()}}
   if(!doc){c.fillStyle='#050302';c.fillRect(-2,-2,964,H*.075);c.fillRect(-2,H*.925,964,H*.09)}
+  G.Q38Sang?.phim(cv,mat||canh.nen==='trong'?0:1-((y-cy)*z+H/2)/H-.01,t);
   if(!b.w){return}
   bong.style.visibility=T>.22?'visible':'hidden';
   const r=cv.getBoundingClientRect(),w=bong.offsetWidth,bh=bong.offsetHeight;

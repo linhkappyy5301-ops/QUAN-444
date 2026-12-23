@@ -135,7 +135,7 @@ function play(xong){
  }
  function khung(ms){
   if(het)return;const dt=truoc?min(.05,(ms-truoc)/1000):0;truoc=ms;
-  try{tinh(dt);if(!het)ve(dt)}catch(e){console.warn('Ngày 29',e);return dong()}
+  try{tinh(dt);if(!het){ve(dt);G.Q38Sang?.phim(cv,.27,t)}}catch(e){console.warn('Ngày 29',e);return dong()}
   if(!het)raf=requestAnimationFrame(khung);
  }
  const PHIM={arrowleft:'trai',a:'trai',arrowright:'phai',d:'phai',j:'danh',' ':'danh',enter:'danh'};

@@ -218,7 +218,7 @@
      }else if(t>wait)panel('failed','Hẻm trên cao','Thiếu hình','Kiểm tra thư mục choi và giải nén đầy đủ gói chơi thử.',[['close','Về bảng']])
    }
    if(page!=='film'&&!room&&arena.ready()){
-     if(page==='intro'){const f=film;try{f?.frame(dt)}catch(e){console.warn('Cảnh quay',e);f.end()}} // hỏng hình thì qua cảnh, không được kẹt
+     if(page==='intro'){const f=film;try{f?.frame(dt);if(f&&film===f)G.Q38Sang?.phim(ctx.canvas,.27)}catch(e){console.warn('Cảnh quay',e);f.end()}} // hỏng hình thì qua cảnh, không được kẹt
      else if(root.dataset.painted!=='yes'){arena.paint(ctx,s,H,quiet);root.dataset.painted='yes'}
    }
    frame=requestAnimationFrame(tick)

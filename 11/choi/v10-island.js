@@ -231,7 +231,7 @@
    p.setTransform(1,0,0,1,0,0);
    p.clearRect(0,0,c.width,c.height);
    p.setTransform(c.width/W,0,0,c.height/H,0,0);
-   v.assets.paint(p,seconds,v.assets);
+   v.assets.paint(p,seconds,v.assets);G.Q38Sang?.phim(c,0,seconds);
  }
  function fit() {
    const v = view;

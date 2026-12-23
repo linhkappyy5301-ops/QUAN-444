@@ -85,6 +85,7 @@
     p.globalCompositeOperation='source-over';
     if(detail&&approach)G.Q21Isle?.blend(p);
     if(!detail)G.Q13Tide?.cover(p,frame,time,still());
+    if(!detail)G.Q38Sang?.phim(screen,0,time);
   }
   // Freeze the distant scenery only. Render the animated pupil again at
   // camera resolution on every frame, even when it fills the whole screen.
