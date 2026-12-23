@@ -64,7 +64,7 @@ void main(){float m=texture(M,uv).r;vec3 w=toW*vec3(uv,1);if(R.x<-1e5)w.xy=vec2(
  if(vung>.1&&m<.55)for(int i=0;i<14;i++){if(i>=nA)break;vec4 g=aG[i];float d=g.y-uv.y;if(abs(uv.x-g.x)<g.z&&d>-.004&&d<g.w){dist=texture(M,vec2(uv.x,g.y+d)).g>.4?max(d,.001)/dmax:0.;break;}}
  float ao=(mem(uv+vec2(0,.007),2.)*.42+mem(uv+vec2(0,.014),3.)*.34+mem(uv+vec2(0,.02),4.)*.24)*(1.-m*.75);
  if(vung>.1&&m<.9)for(int i=0;i<14;i++){if(i>=nA)break;vec4 g=aG[i];vec2 e=(uv-g.xy-vec2(0,.002))/vec2(g.z,g.z*.62);float d=dot(e,e);ao=max(ao,(exp(-d*7.)*.85+exp(-d*1.5)*.48)*(1.-m));}
- float pud=smoothstep(.44,.58,fb(w.xy*vec2(.0092,.0125)+3.1)),uot=vung>.9?1.:vung>.1?mix(.30,1.,pud):0.;
+ float pud=smoothstep(.44,.58,fb(w.xy*vec2(.0092,.0125)+3.1)),uot=vung>.9?1.:vung>.1?mix(.40,1.,pud):0.;
  if(vung>.9){vec2 q=vec2(uv.x*.5,uv.y);vec3 a=vec3(0);float lo=1.,hi=0.;for(int i=0;i<9;i++){vec3 k=texture(S,q+vec2(float(i%3-1)*.0035,float(i/3-1)*.012)).rgb;a+=k/9.;float l=dot(k,vec3(.3,.59,.11));lo=min(lo,l);hi=max(hi,l);}uot=smoothstep(-.015,.035,a.b-a.r)*smoothstep(.34,.12,hi-lo)*smoothstep(.02,-.04,a.g-a.b-.02);}
  if(R.x<-1e5)uot*=smoothstep(san,san-.10,uv.y);o=vec4(dist,ao,uot,vung);}`,
 // Trích sáng, có nới dải: chỗ nào vẽ là đèn thì trả lại cường độ thật của đèn
@@ -73,7 +73,7 @@ sang:`uniform sampler2D F,M,L;out vec4 o;void main(){vec4 k=textureLod(L,uv,1.);
 xuong:`uniform sampler2D X;uniform vec2 px;out vec4 o;void main(){vec4 c=texture(X,uv)*4.;c+=texture(X,uv+px*vec2(-1,-1))+texture(X,uv+px*vec2(1,-1))+texture(X,uv+px*vec2(-1,1))+texture(X,uv+px*vec2(1,1));o=c*.125;}`,
 len:`uniform sampler2D X,Y;uniform vec2 px;uniform float k;out vec4 o;void main(){vec4 c=texture(X,uv+px*vec2(-2,0))+texture(X,uv+px*vec2(2,0))+texture(X,uv+px*vec2(0,-2))+texture(X,uv+px*vec2(0,2));c+=2.*(texture(X,uv+px*vec2(-1,1))+texture(X,uv+px*vec2(1,1))+texture(X,uv+px*vec2(-1,-1))+texture(X,uv+px*vec2(1,-1)));o=mix(texture(Y,uv),c/12.,k);}`,
 // Chiếu sáng
-chieu:`uniform sampler2D F,S,M,N,L1,L2,E;uniform vec3 sh[9];uniform mat3 toW;uniform vec4 R;uniform vec2 px;uniform float t,dmax,q,phim;uniform vec3 mu;out vec4 o;
+chieu:`uniform sampler2D F,S,M,N,L1,L2,E;uniform vec3 sh[9];uniform mat3 toW;uniform vec4 R;uniform vec2 px;uniform float t,dmax,q,phim;uniform vec3 mu;uniform vec4 nv;out vec4 o;
 vec3 SH(vec3 d){return max(sh[0]*.282095+sh[1]*.488603*d.y+sh[2]*.488603*d.z+sh[3]*.488603*d.x+sh[4]*1.092548*d.x*d.y+sh[5]*1.092548*d.y*d.z+sh[6]*.315392*(3.*d.z*d.z-1.)+sh[7]*1.092548*d.x*d.z+sh[8]*.546274*(d.x*d.x-d.y*d.y),0.);}
 vec3 env(vec3 d,float r){return textureLod(E,vec2(atan(d.z,d.x)*.15915494+.5,acos(clamp(d.y,-1.,1.))*.31830989),r*5.).rgb;}
 float H(vec2 p,float l){return lum(textureLod(F,p,l).rgb);}
@@ -92,18 +92,18 @@ void main(){
  float kim=.6*vat*smoothstep(.25,.6,bh)*step(c.b,c.g)*smoothstep(.03,.2,mx)*smoothstep(1.05,.5,mx);
  float nham=mix(mix(.74,.36,kim),mix(.62,.09,uot),mat);
  // ánh sáng tại chỗ: cường độ và hướng lấy từ trường sáng đã làm nhòe của chính các ngọn đèn trong khung
- vec3 gan=texture(L1,uv).rgb,xa=texture(L2,uv).rgb,E1=gan*.6+xa*.8;vec2 s=vec2(.018,.026);
+ vec3 gan=texture(L1,uv).rgb,xa=texture(L2,uv).rgb,E1=gan*.6+xa*.8;E1/=1.+lum(E1)*.55*(1.-vat);vec2 s=vec2(.018,.026);
  vec2 dl=vec2(lum(texture(L2,uv+vec2(s.x,0)).rgb)-lum(texture(L2,uv-vec2(s.x,0)).rgb),lum(texture(L2,uv+vec2(0,s.y)).rgb)-lum(texture(L2,uv-vec2(0,s.y)).rgb));
  vec3 ld=normalize(vec3(dl/(lum(xa)+.02)*2.2,.62));
  float ndl=max(dot(n,ld),0.),pha=.5+.5*dot(n,ld);
- vec3 alb=c/(lum(c)*.55+.28);vec3 lit=c*mix(mix(.74,.88,mat),mix(1.30,1.16,mat),pha)+alb*E1*pow(pha,1.6)*mix(.17,.085,mat);
+ vec3 alb=c/(lum(c)*.55+.28);vec3 lit=c*mix(mix(.68,.88,mat),mix(1.38,1.16,mat),pha)+alb*E1*pow(pha,1.6)*mix(.17,.085,mat);
  vec3 nw=normalize(mat>.5?vec3(n.x,.92,n.y+.25):vec3(n.x,n.y+.18,n.z));lit*=mix(vec3(1),.82+SH(nw)*mu*1.7,.55);
  // bóng tiếp xúc: chân vật ăn xuống nền, hắt nhẹ lên thân
  float ao=min(g.g,1.);lit*=1.-ao*.20*(1.-mat);
  lit=mix(lit,c+alb*E1*.03,phim*.10);
 
  // viền sáng: mép vật thể quay về phía đèn bắt sáng, tách người khỏi nền
- if(vat>.5){vec2 z=px*vec2(5.,5.);vec2 gm=vec2(texture(M,uv+vec2(z.x,0)).r-texture(M,uv-vec2(z.x,0)).r,texture(M,uv+vec2(0,z.y)).r-texture(M,uv-vec2(0,z.y)).r);float lg=length(gm);if(lg>.05){float v=max(dot(-gm/lg,normalize(dl+vec2(1e-5,2e-3))),0.);lit+=(E1*.55+mu*.01)*(.35+alb*.65)*v*v*min(lg,1.)*mix(1.6,2.1,phim);}}
+ if(vat>.5){vec2 z=px*vec2(5.,5.);vec2 gm=vec2(texture(M,uv+vec2(z.x,0)).r-texture(M,uv-vec2(z.x,0)).r,texture(M,uv+vec2(0,z.y)).r-texture(M,uv-vec2(0,z.y)).r);float lg=length(gm);if(lg>.05){float v=max(dot(-gm/lg,normalize(dl+vec2(1e-5,2e-3))),0.);lit+=(E1*.55+mu*.01)*(.35+alb*.65)*v*v*min(lg,1.)*mix(1.6,2.1,phim);vec2 k0=(uv-nv.xy)/max(nv.zw,vec2(1e-5));lit+=(alb*.5+.5)*vec3(.20,.33,.31)*min(lg,1.)*.30*smoothstep(1.5,.9,dot(k0,k0));}}
  // phản xạ
  vec3 v=vec3(0,0,1),h=normalize(ld+v);float a=max(nham*nham,.02),spec=ggx(max(dot(n,h),0.),max(a,.07))*ndl;vec3 F0=mix(vec3(.04),c*1.4+.05,kim);
  lit+=min(spec,6.)*F0*E1*mix(.55,.9,kim)*(1.-mat*.5);
@@ -114,10 +114,10 @@ void main(){
   float k=0.;vec3 rf=vec3(0);vec2 g3=vec2(ns(w.xy*.05+t*.35)-.5,ns(w.yx*.06-t*.3)-.5),lech=vec2(g3.x*.0045+gon.x*.001,g3.y*.012+gon.y*.002)*mix(.55,1.8,step(.9,vung));
   float cv=0.,ds=0.;if(q<2.)for(int i=-3;i<=3;i++){float z=texture(N,uv+vec2(float(i)*.0042,0)).r;float a=step(.0005,z);cv+=a;ds+=z*a;}
   if(cv>0.){float d=(g.r>.0005?g.r:ds/cv)*dmax;cv/=7.;vec2 p=uv+vec2(0,d*2.)+lech*(.12+d*20.);float cm=max(textureLod(M,p,1.).g,textureLod(M,p,3.).g);
-   float lod=clamp(1.8+d*18.*(1.4-uot),0.,3.8);vec2 z=vec2(0,.004+d*.05);rf=(lin(textureLod(F,p,lod).rgb)*2.+lin(textureLod(F,p+z,lod).rgb)+lin(textureLod(F,p-z,lod).rgb))*.25;k=smoothstep(.25,.85,cm)*smoothstep(.08,.95,cv)*smoothstep(.001,.013,d)*exp(-d*8.)*smoothstep(1.,.80,d/dmax)*smoothstep(1.,.93,p.y);}
+   float lod=clamp(1.8+d*18.*(1.4-uot),0.,3.8);vec2 z=vec2(0,.004+d*.05);rf=(lin(textureLod(F,p,lod).rgb)*2.+lin(textureLod(F,p+z,lod).rgb)+lin(textureLod(F,p-z,lod).rgb))*.25;rf*=1./(1.+max(lum(rf)-.22,0.)*1.6);k=smoothstep(.25,.85,cm)*smoothstep(.08,.95,cv)*smoothstep(.001,.013,d)*exp(-d*8.)*smoothstep(1.,.80,d/dmax)*smoothstep(1.,.93,p.y);}
   // vệt đèn kéo dài trên mặt ướt
   vec3 vet=vec3(0);float tw=0.;for(int i=1;i<=6;i++){float f=float(i);vec2 p=uv+vec2(0,.016*f*f*.55+.012)+lech*(1.+f*.5);float wt=exp(-f*.42);vet+=texture(L1,p).rgb*wt*smoothstep(1.,.95,p.y);tw+=wt;}vet/=tw;
-  float man=mix(.17,.80,smoothstep(.28,1.,uot));vec3 nen=lit;
+  float man=mix(.25,.80,smoothstep(.28,1.,uot));vec3 nen=lit;
   lit=mix(lit,rf*mix(vec3(.62,.66,.70),vec3(1),.35)+lit*.22,k*man*1.05*(1.-chu));
   lit+=vet*uot*mix(.34,.16,step(.9,vung))*(1.-k*.6);
  }
@@ -126,7 +126,7 @@ void main(){
  // không khí: càng sâu càng ngả màu trời và ánh đèn, có luồng sương trôi sát đất
  float sau=R.x<-1e5?smoothstep(.2,1.,uv.y)*.55:vung<.1?1.:clamp(1.-(w.y-R.y)/max(R.w-R.y,1.),0.,1.);if(R.x>-1e5)sau=mix(sau,clamp((uv.y-.25)*1.3,0.,1.),vat*.6+step(.9,vung)*.5);
  float khoi=fb(w.xy*.0055+vec2(t*.05,-t*.022)),day=(1.-exp(-sau*sau*1.15))*.36+khoi*khoi*.10*(.35+sau)*mix(1.,.3,vat);
- vec3 mau=SH(vec3(0,.25,-1.))*mu*.10+xa*vec3(.24,.23,.27);day*=mix(1.,.38,vat);lit=mix(lit,lit*.84+mau,day);lit+=(xa*(.030+.085*khoi*khoi)+gan*gan/(1.+gan)*.045*(.5+khoi))*mix(1.,.10,vat)*(1.-phim*.5);
+ vec3 mau=SH(vec3(0,.25,-1.))*mu*.10+xa*vec3(.24,.23,.27);day*=mix(1.,.38,vat);lit=mix(lit,lit*.84+mau,day);lit+=(xa*(.030+.085*khoi*khoi)+gan*gan/(1.+gan)*.012*(.5+khoi))*mix(1.,.10,vat)*(1.-phim*.5);
  o=vec4(max(lit,0.),1);}`,
 // Khử răng cưa theo thời gian: chiếu lại khung trước theo vận tốc, kẹp màu trong YCoCg, xuất ở độ nét màn hình
 taa:`uniform sampler2D X,Q,M;uniform vec2 px,jit;uniform mat3 lui;uniform float giu;out vec4 o;
@@ -141,16 +141,16 @@ void main(){vec2 p=uv+jit;vec3 c=nen(texture(X,p).rgb),m1=vec3(0),m2=vec3(0);for
 loc:`uniform sampler2D X;uniform float r;out vec4 o;void main(){float th=uv.y*3.14159265,ph=(uv.x-.5)*6.2831853;vec3 n=vec3(sin(th)*cos(ph),cos(th),sin(th)*sin(ph)),t=normalize(cross(abs(n.y)<.9?vec3(0,1,0):vec3(1,0,0),n)),b=cross(n,t),s=vec3(0);float a=r*r,w=0.;for(int i=0;i<96;i++){float u=(float(i)+.5)/96.,f=float(i)*2.39996323,c=sqrt((1.-u)/(1.+(a*a-1.)*u)),z=sqrt(1.-c*c);vec3 h=n*c+(t*cos(f)+b*sin(f))*z,l=2.*c*h-n;float k=dot(n,l);if(k>0.){s+=min(textureLod(X,vec2(atan(l.z,l.x)*.15915494+.5,acos(clamp(l.y,-1.,1.))*.31830989),r*2.5).rgb,vec3(24.))*k;w+=k;}}o=vec4(s/max(w,.001),1);}`,
 phoi:`uniform sampler2D X,Q;uniform float k;out vec4 o;void main(){float s=0.;for(int i=0;i<16;i++)s+=log(lum(textureLod(X,(vec2(i&3,i>>2)+.5)*.25,0.).rgb)+.004);s=exp(s/16.);float c=texture(Q,vec2(.5)).r;o=vec4(c<=0.||k>=1.?s:mix(c,s,k),0,0,1);}`,
 // Kết: nhòe theo vận tốc, quầng sáng, tự chỉnh phơi sáng, tone map điện ảnh, làm nét, hạt phim
-ket:`uniform sampler2D X,B1,B2,B3,M,L,PH;uniform vec2 jit;uniform vec2 px,pm;uniform float expo,nhoe,hat,quang,netk,phim;uniform int buoc;out vec4 o;
+ket:`uniform sampler2D X,B1,B2,B3,M,L,PH,F;uniform vec2 jit;uniform vec2 px,pm;uniform float expo,nhoe,hat,quang,netk,phim;uniform int buoc;out vec4 o;
 float vai(float x){return x<.5?x:.5+.5*(1.-exp(-(x-.5)*2.1));}float aces(float x){x*=.80;return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
 float cong(float x){return mix(vai(x),aces(x),mix(.24,.10,phim));}
-vec3 film(vec3 x){float Y0=lum(x);vec3 y=vec3(cong(x.r),cong(x.g),cong(x.b)),h=x*cong(Y0)/max(Y0,1e-4);h=mix(h,vec3(lum(h)),smoothstep(.85,1.7,max(h.r,max(h.g,h.b)))*.35);return mix(y,h,.62);}
+vec3 film(vec3 x){float Y0=lum(x);vec3 y=vec3(cong(x.r),cong(x.g),cong(x.b)),h=x*cong(Y0)/max(Y0,1e-4);h=mix(h,vec3(lum(h)),smoothstep(.85,1.7,max(h.r,max(h.g,h.b)))*.35*(1.-phim*.7));return mix(y,h,.62);}
 void main(){vec4 m=texture(M,uv);vec2 v=m.ba*nhoe*mix(1.,.3,m.r);float l=length(v/px);v*=min(1.,16./max(l,.001));vec3 c=texture(X,uv).rgb;
  if(l>1.2&&buoc>0){vec3 s=c;float w=1.,j=fract(52.9829189*fract(dot(gl_FragCoord.xy+hat*5.588,vec2(.06711056,.00583715))))-.5;for(int i=0;i<buoc;i++){float k=(float(i)+.5+j)/float(buoc)-.5;vec2 p=uv+v*k;vec4 z=texture(M,p);float g=(abs(z.r-m.r)<.5?1.:.04);s+=texture(X,p).rgb*g;w+=g;}c=s/w;}
  else{vec3 s=texture(X,uv+vec2(px.x,0)).rgb+texture(X,uv-vec2(px.x,0)).rgb+texture(X,uv+vec2(0,px.y)).rgb+texture(X,uv-vec2(0,px.y)).rgb;vec3 d=c-s*.25;c=max(c+clamp(d*1.5,-.34*c-.012,.42*c+.02)*netk,0.);}
  vec3 bl=texture(B1,uv).rgb*.42+texture(B2,uv).rgb*.33+texture(B3,uv).rgb*.25;c+=bl*quang;
  c=film(c*expo*clamp(pow(.030/max(texture(PH,vec2(.5)).r,.001),mix(.22,.32,phim)),.88,mix(1.10,1.32,phim)));float y=lum(c);c=mix(vec3(y),c,mix(1.12,1.04,phim));c*=mix(vec3(.93,.985,1.08),vec3(1.03,.995,.975),smoothstep(.02,.55,y));
- c+=vec3(.0016,.0018,.0022)*(1.-y)*(1.-phim);vec2 q=uv-.5;c*=1.-dot(q,q)*.24;c=srgb(c);vec4 k=texture(L,uv);c=c*(1.-k.a)+k.rgb+c*k.rgb*.35*(1.-k.a);c+=(hs(gl_FragCoord.xy+hat*61.)-.5)*(.006+.004*(1.-y));o=vec4(c,1);}`
+ c+=vec3(.0016,.0018,.0022)*(1.-y)*(1.-phim);vec2 q=uv-.5;c*=1.-dot(q,q)*.24;c=srgb(c);if(phim>.5&&(uv.y<.2||uv.y>.8)){float b=0.;for(int i=0;i<5;i++)b=max(b,lum(textureLod(F,vec2(.06+float(i)*.22,uv.y),0.).rgb));c*=smoothstep(.0,.012,b);}vec4 k=texture(L,uv);c=c*(1.-k.a)+k.rgb+c*k.rgb*.35*(1.-k.a);c+=(hs(gl_FragCoord.xy+hat*61.)-.5)*(.006+.004*(1.-y));o=vec4(c,1);}`
 };
 function shader(k,s){const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x}
 function chuongtrinh(n,fs){
@@ -197,7 +197,7 @@ if(chon==='auto'&&matchMedia('(pointer:coarse)').matches)nac=1; // điện tho�
 function mo(){
  if(gl||dead)return !!gl&&!mat_;
  cv=D.createElement('canvas');cv.id='sang38';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;pointer-events:none;display:none;margin:0;padding:0;border:0;max-width:none;max-height:none';
- gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',preserveDrawingBuffer:qs.has('gpu')});
+ gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:chon==='auto',preserveDrawingBuffer:qs.has('gpu')});
  if(!gl){dead=true;return false}
  try{
   HDR=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')?[gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT]:null;if(!HDR)throw Error('không có bộ đệm dải sáng cao');
@@ -267,7 +267,7 @@ const HAL=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=floor(i/b)}return r};
 const goc=draw;
 draw=function(t){
  const dung=chon!=='off'&&nac<3&&!dead&&(mode==='play'||mode==='dying'||mode==='pause')&&player&&mo();
- if(dung&&!on){on=true;reset=true}else if(!dung&&on)tat();if(nac===3&&thu_)do_(performance.now());
+ if(dung&&!on){on=true;reset=true}else if(!dung&&on)tat();if(nac===3&&thu_){phim_=0;do_(performance.now())}
  if(!on)return goc.apply(this,arguments);
  if(nguon!==game){nguon=game;reset=true}phim_=0;
  try{if(!kichthuoc()){tat();return goc.apply(this,arguments)}}catch(e){loi(e);return goc.apply(this,arguments)}
@@ -282,7 +282,7 @@ let hp=0,moiP=true,phim_=0,sanP=0,trong_=0;
 const duoc=c=>chon!=='off'&&nac<3&&!dead&&c?.isConnected&&c.width>=64&&mo();
 function phim(c,san=0,t=performance.now()/1000){
  const g=c?.getContext?.('2d');
- try{if(!duoc(c)){if(buocL&&g)tra(g);buocL=0;return}
+ try{if(!duoc(c)){if(nac===3&&thu_){phim_=1;do_(performance.now())}if(buocL&&g)tra(g);buocL=0;return}
   if(nguon!==c){nguon=c;reset=true}if(!kichthuoc()){if(buocL)tra(g);buocL=0;return}on=false;phim_=1;sanP=san;
   if(buocL===1){ghepVat(g);tachChu(g)}else{du(c);chep(cB,c);sc.fillStyle='#000';sc.fillRect(0,0,chup.width,chup.height);sc.drawImage(c,0,0,kM.width,kM.height);buocL=0}
   dung_(t,0,0,true);if(buocL)tra(g);buocL=0}catch(e){loi(e);try{if(buocL)tra(g)}catch{}buocL=0;tat()}
@@ -314,20 +314,21 @@ function dung_(t,jx,jy,quiet){
  ve('g2',T.N,{M:T.M,S:T.S,toW,R,san,aG,nA:n,dmax:dm,buoc:nac?12:22});
  ve('sang',T.D[0],{F:T.F,M:T.M,L:T.L});for(let i=1;i<6;i++)ve('xuong',T.D[i],{X:T.D[i-1],px:[1/T.D[i-1].w,1/T.D[i-1].h]});
  for(let i=4;i>=1;i--){const a=i===4?T.D[5]:T.U[i+1];ve('len',T.U[i],{X:a,Y:T.D[i],px:[.5/a.w,.5/a.h],k:.62})}
- ve('chieu',T.C,{phim:phim_,F:T.F,S:T.S,M:T.M,N:T.N,L1:T.U[2],L2:T.U[4],E,sh:E.sh,toW,R,px,t:tt,dmax:dm,q:nac,mu:[1,1,1]});
+ ve('chieu',T.C,{phim:phim_,F:T.F,S:T.S,M:T.M,N:T.N,L1:T.U[2],L2:T.U[4],E,sh:E.sh,toW,R,px,t:tt,dmax:dm,q:nac,mu:[1,1,1],nv:day&&aR[2]?aR.subarray(0,4):[-9,-9,.01,.01]});
  const a=T.Q[hist],b=T.Q[hist^=1];
- if(nac<2)ve('taa',b,{X:T.C,Q:a,M:T.M,px:[1/T.C.w,1/T.C.h],lui,jit:[jx/W,-jy/H],giu:reset||quiet||nac>1?0:.86});if(nac<2)reset=false;
+ if(nac<2&&!quiet)ve('taa',b,{X:T.C,Q:a,M:T.M,px:[1/T.C.w,1/T.C.h],lui,jit:[jx/W,-jy/H],giu:reset||quiet||nac>1?0:.86});if(nac<2&&!quiet)reset=false;
  const p1=T.P[hp],p2=T.P[hp^=1];ve('phoi',p2,{X:T.D[4],Q:p1,k:moiP?1:min(1,dt*1.6)});moiP=false;
- ve('ket',null,{X:nac<2?b:T.C,B1:T.U[1],B2:T.U[2],B3:T.U[4],M:T.M,L:T.L,px:[1/ow,1/oh],pm:px,expo:phim_?1.06:1.24,nhoe:quiet||nac?0:min(1.1,.55*.0167/max(dt,.008)),hat:quiet?0:frame%64,PH:p2,quang:phim_?.15:.11,netk:phim_?.40:.85,phim:phim_,buoc:nac?0:7});
+ ve('ket',null,{F:T.F,X:nac<2&&!quiet?b:T.C,B1:T.U[1],B2:T.U[2],B3:T.U[4],M:T.M,L:T.L,px:[1/ow,1/oh],pm:px,expo:phim_?1.0:1.18,nhoe:quiet||nac?0:min(1.1,.55*.0167/max(dt,.008)),hat:quiet?0:frame%64,PH:p2,quang:phim_?.15:.11,netk:phim_?.12:.85,phim:phim_,buoc:nac?0:7});
  if(cv.style.display!=='block')cv.style.display='block';
  if(!phim_&&game.className!==cv.className)cv.className=game.className;
  do_(now);
 }
 // ---------- Giữ nhịp: hạ hiệu ứng trước khi đụng tới độ nét của tranh ----------
 let truoc=0,thu_=0,dau_=0,khoa=0,lanK=0;
-function do_(now){
+let phC=0;function do_(now){
+ if(phC!==phim_){phC=phim_;thu_=dem=tong=cham=0;truoc=now;return} // cảnh truyện và lúc chơi nặng nhẹ khác nhau, không so chéo
  if(qs.has('gpu')||chon==='on')return;
- const d=now-truoc;truoc=now;if(d<=0||d>300||mode!=='play'&&!phim_||phim_&&d>60){dem=tong=0;return}
+ const d=now-truoc;truoc=now;if(d<=0||d>300||mode!=='play'&&!phim_){dem=tong=0;return}
  dem++;tong+=d;if(tong<1200)return;const tb=tong/dem;dem=tong=0;if(now-moc<2200)return;
  // đo xem hạ nấc có giúp không; không giúp thì thử tiếp tới tắt hẳn. Tắt rồi vẫn chậm y vậy là màn hình bị khóa nhịp, trả lại nấc cũ
  if(thu_){if(tb<thu_*.93){thu_=0;dau_=nac}else if(nac<3){nac++;moc=now;reset=true;return}else{thu_=0;khoa=now+60000*2**lanK++;nac=dau_;moc=now;reset=true;return}}
