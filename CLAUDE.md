@@ -142,3 +142,11 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Low Poly: two residents hide with a watermelon while a Ghế Cắn runs past (`bayDan` in `low-poly/thoai.js`), using only things already in that world.
 - Test: `tests/doithuong118.cjs` covers the whole order.
 - `xoi1` "Bốn gói" (owner's lines, 23 Dec 2026): they order three, Bà Tư makes four because the fourth is hers. `n12` ("Còn gói của cô đâu?") and `morning` ("Gói đó của bà.") call back to it; keep the three in step.
+
+## 13.1 GPU lighting (24 Dec 2026, branch `hinh-anh/gpu-131`, NOT merged: needs the owner's yes)
+- `11/choi/v38-anh-sang.js` (`Q38Sang`, loads last) relights the Canvas picture on a WebGL2 canvas `#sang38` laid over it. `11/low-poly/anh-sang.js` (`Q38Low`) does the same job for the 3D world. The 2D game below is always complete, so switching the layer off shows the old picture.
+- The frame is split in three real layers: ground (`Q18Duy.floor`), objects, text + hit effects. Text and hit effects are never relit or blurred. World labels are queued and written last (`Q38Sang.hoan`).
+- A new scene canvas calls `Q38Sang.tach(ctx)` after its background and `Q38Sang.phim(canvas, ground, t)` at the end of the frame. Only one canvas may do so at a time: anything underneath must stop drawing.
+- Tiers 0-3 (`nac`); 3 = off. Phones start at 1. CPU renderers keep the old picture. A 30 fps lock is not a slow device: if stepping all the way down does not help, the old tier returns. `v30-nhe.js` waits for this governor.
+- Setting: "Ánh sáng nâng cao" in Cài đặt, key `q444-gpu-v1` (device-wide, not per account). Dev: `Q38Sang.chon('on'|'off'|'auto')`.
+- Never sharpen or rim-light ink lines. Real fps on phones has not been measured. Test: `tests/anhsang131.cjs`.

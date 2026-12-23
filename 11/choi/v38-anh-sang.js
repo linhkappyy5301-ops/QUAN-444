@@ -270,7 +270,7 @@ const HAL=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=floor(i/b)}return r};
 const goc=draw;
 draw=function(t){
  const dung=chon!=='off'&&nac<3&&!dead&&(mode==='play'||mode==='dying'||mode==='pause')&&player&&mo();
- if(dung&&!on){on=true;reset=true}else if(!dung&&on)tat();if(nac===3&&thu_){phim_=0;do_(performance.now())}
+ if(dung&&!on){on=true;reset=true}else if(!dung&&on)tat();if(nac===3&&!thu_&&nguon!==game){nguon=game;nac=2;reset=true}if(nac===3&&thu_){phim_=0;do_(performance.now())}
  if(!on)return goc.apply(this,arguments);
  if(nguon!==game){nguon=game;reset=true}phim_=0;
  try{if(!kichthuoc()){tat();return goc.apply(this,arguments)}}catch(e){loi(e);return goc.apply(this,arguments)}
@@ -285,7 +285,7 @@ let hp=0,moiP=true,phim_=0,sanP=0,trong_=0;
 const duoc=c=>chon!=='off'&&nac<3&&!dead&&c?.isConnected&&c.width>=64&&mo();
 function phim(c,san=0,t=performance.now()/1000){
  const g=c?.getContext?.('2d');
- try{if(!duoc(c)){if(nac===3&&thu_){phim_=1;do_(performance.now())}if(buocL&&g)tra(g);buocL=0;if(cv&&cv.style.display!=='none')tat();return}
+ try{if(nac===3&&!thu_&&nguon!==c&&c?.isConnected){nguon=c;nac=2;reset=true}if(!duoc(c)){if(nac===3&&thu_){phim_=1;do_(performance.now())}if(buocL&&g)tra(g);buocL=0;if(cv&&cv.style.display!=='none')tat();return}
   if(nguon!==c){nguon=c;reset=true}if(!kichthuoc()){if(buocL)tra(g);buocL=0;return}on=false;phim_=1;sanP=san;
   if(buocL===1){ghepVat(g);tachChu(g)}else{du(c);chep(cB,c);sc.fillStyle='#000';sc.fillRect(0,0,chup.width,chup.height);sc.drawImage(c,0,0,kM.width,kM.height);buocL=0}
   dung_(t,0,0,true);if(buocL)tra(g);buocL=0}catch(e){loi(e);try{if(buocL)tra(g)}catch{}buocL=0;tat()}
@@ -330,13 +330,13 @@ function dung_(t,jx,jy,quiet){
 // ---------- Giữ nhịp: hạ hiệu ứng trước khi đụng tới độ nét của tranh ----------
 let truoc=0,thu_=0,dau_=0,khoa=0,lanK=0,lenN=0;
 let phC=0;function do_(now){
- if(phC!==phim_){phC=phim_;if(thu_)nac=dau_;thu_=dem=tong=cham=0;truoc=now;return} // cảnh truyện và lúc chơi nặng nhẹ khác nhau, không so chéo
+ if(phC!==nguon){phC=nguon;if(thu_)nac=dau_;thu_=dem=tong=cham=0;truoc=now;return} // cảnh truyện và lúc chơi nặng nhẹ khác nhau, không so chéo
  if(qs.has('gpu')||chon==='on')return;
  const d=now-truoc;truoc=now;if(d<=0||d>300||mode!=='play'&&!phim_){dem=tong=0;return}
  dem++;tong+=d;if(tong<1200)return;const tb=tong/dem;dem=tong=0;if(now-moc<2200)return;
  // đo xem hạ nấc có giúp không; không giúp thì thử tiếp tới tắt hẳn. Tắt rồi vẫn chậm y vậy là màn hình bị khóa nhịp, trả lại nấc cũ
- if(thu_){if(tb<thu_*.93){thu_=0;dau_=nac}else if(nac<3){nac++;moc=now;reset=true;return}else{thu_=0;khoa=now+60000*2**lanK++;nac=dau_;moc=now;reset=true;return}}
- if(tb>(phim_?70:21.5)&&now>khoa){nhanh=0;if(++cham>=2){cham=0;moc=now;thu_=tb;dau_=nac;nac++;reset=true}}
+ if(thu_){if(tb<thu_*.93){thu_=0;dau_=nac}else if(nac<3){nac++;moc=now;reset=true;return}else{thu_=0;khoa=now+600000;nac=dau_;moc=now;reset=true;return}}
+ if(tb>(phim_?140:21.5)&&now>khoa){nhanh=0;if(++cham>=2){cham=0;moc=now;thu_=tb;dau_=nac;nac++;reset=true}}
  else if(tb<17.6){cham=0;if(++nhanh>=16&&nac>0&&lenN<2){nhanh=0;moc=now;nac--;lenN++;reset=true}}else cham=nhanh=0;
 }
 G.Q38Sang={phim,tach,hoan,roi(c){if(nguon===c&&cv&&cv.style.display!=='none')tat()},get ban(){return !dead&&chon!=='off'&&nac<3&&performance.now()>khoa},ha:false,get on(){return on},get nac(){return nac},set nac(v){nac=v;reset=true},get hong(){return hong},get che(){return chon},

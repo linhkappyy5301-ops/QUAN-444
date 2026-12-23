@@ -258,7 +258,7 @@
    if (D.hidden || !v.map.isConnected || !dialog.open) return;
    if (v.previous===null) v.previous = ms;
    const delta = ms-v.previous;
-   if (delta >= v.interval-1) {
+   if (delta >= v.interval-1 && !D.querySelector('.canh36,.canh37,#q25lines[open]')) { // đang chiếu cảnh truyện thì đảo bên dưới nghỉ vẽ
      seconds += Math.min(delta,125)/1000;
      v.previous = ms;
      const t = G.performance.now();
