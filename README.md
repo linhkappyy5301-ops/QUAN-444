@@ -1,6 +1,13 @@
-# QUẬN 444 · 11.6
+# QUẬN 444 · 12.0
 
-[Chơi bản 11.6](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 12.0](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 12.0 (23/12/2026): Mắt Xanh và Mắt Nâu
+
+- Trọn cốt truyện chín chương, dựng thành cảnh có máy quay: mở màn sau tấm tôn, sao băng, hàng xôi Bà Tư, ngoài hiên, Bà Tư chống cổng, chuyến ghe, bốn tuần đợi ghe, Ngày 29, kết thật.
+- Ngày 29 người chơi tự cầm QUÁI! lêDUY lúc Quá Tải: nhìn ai cũng thành quái, bị cào mất máu và đánh trả. Không điểm, không thưởng.
+- Giữ nguyên lựa chọn Liều mạng / Ghìm lại, hai kết riêng, bộ trang phục gốc, trận cuối, True Ending, Mắt Xanh chơi được và kèo S+.
+- Ba nhân vật chính có thêm mặt buồn.
 
 ## 11.6 (23/12/2026)
 

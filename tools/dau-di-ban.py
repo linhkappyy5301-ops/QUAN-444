@@ -13,7 +13,7 @@ def build():
     t=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',t,count=1)
     t=re.sub(r'<link rel="manifest"[^>]*>','',t)
     a='</body></html>';assert a in t
-    return t.replace(a,'<script src="v33-diban.js?v=119"></script>'+a)
+    return t.replace(a,'<script src="v33-diban.js?v=1200"></script>'+a)
 if __name__=='__main__':
     out=root/'dau-di-ban.html';new=build()
     if '--kiem' in sys.argv:sys.exit(0 if out.read_text()==new else 'dau-di-ban.html cũ hơn index.html, chạy lại tools/dau-di-ban.py')

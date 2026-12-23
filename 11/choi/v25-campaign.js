@@ -269,7 +269,7 @@ function fight(kind){
  if(kind==='hunt'&&(!s.won||!s.ghost))return
  const frame=D.createElement('iframe');frame.title='Mắt Xanh';inFrame=frame
  b.className='story25fight';b.innerHTML='<button data-escape="true" type="button">Trở lại</button>'
- b.prepend(frame);host().append(b);b.showModal();frame.src='mx/index.html?v=112'
+ b.prepend(frame);host().append(b);b.showModal();frame.src='mx/index.html?v=1200'
  const abort=()=>{
    leave()
    if(kind==='replay')welcome()
