@@ -2,6 +2,13 @@
 
 [Chơi bản 11.4](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
 
+## 11.5 (23/12/2026)
+
+- **Lê Duy hôm nay đấu Lê Duy bản cũ**: vào dị bản bằng đúng cấp, đồ, chiêu và trang phục mới nhất. Phố và đối thủ giữ dáng bản cũ. Trận không ghi gì vào hồ sơ thật.
+- Nâng cấp càng cao thì trận càng dễ thở. Mới cấp 0-1 đối thủ cũng nương tay. Mọi con số là đề xuất chờ duyệt.
+- **Hết cảnh bảng Tạm dừng / Cài đặt nhảy ra đè cốt truyện** khi điện thoại thiếu bộ nhớ.
+- Mã: `11/dau-di-ban.html` (dựng bằng `python3 tools/dau-di-ban.py` từ `11/index.html`), `v33-lenh.js`, `v33-diban.js`, hình `di-ban-cu/duy-cu/`.
+
 ## 11.4.1 (23/12/2026)
 
 - **Hết mờ trên điện thoại**: cảnh vẽ theo mật độ điểm ảnh thật của màn hình. Chế độ tiết kiệm pin không còn làm game tự hạ nét rồi kẹt luôn ở đó.

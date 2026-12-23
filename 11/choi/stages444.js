@@ -604,7 +604,7 @@ const wetQuay444=(()=>{
   }
   g.save();path(0,0,W,H);g.clip();
   g.save();g.translate(ox,oy);g.transform(X,-Y*ID,Y,X*ID,0,0);
-  globalThis.Q14Paving.floor(g,W,H,Q4.spec.theme,drain,dawn);
+  globalThis.Q14Paving?.floor(g,W,H,Q4.spec.theme,drain,dawn);
   globalThis.Q90Block?.floor(g,W,H,Q4.spec?.theme);
   globalThis.Q88Street?.floor?.(g,W,H,Q4.spec?.theme);
   g.restore();

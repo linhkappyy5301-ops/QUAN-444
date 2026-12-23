@@ -101,8 +101,15 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 
 ## 11.4 decisions (23 Dec 2026, owner)
 - Crossing into a dị bản must land straight in its story scene: never its menu, tutorial, drill or hints. `rift11.js` keeps the tear closed until the child frame posts `{ready:true}`; the child also posts `talk`, `won`, `fail`.
-- Story dialogue is always people standing together in the city with speech bubbles, never a bare text box. Main story: `Q31Stage` (`v31-san-khau.js`) inside `Q25Lines`. Other worlds: `Q31Bong` (`v31-bong.js`) plus the world's own renderer (`di-ban-cu/choi/old11.js`, `low-poly/thoai.js`). Gate scene: `people()` in `v10-hem.js`.
+- Story dialogue is always people standing together in the city with speech bubbles, never a bare text box. Main story: `Q31Stage` (`v31-san-khau.js`) inside `Q25Lines`. Other worlds: `Q31Bong` (`v31-bong.js`) plus the world's own renderer (`v33-diban.js`, `low-poly/thoai.js`). Gate scene: `people()` in `v10-hem.js`.
 - Rift lines live in the world where they are spoken, not in `rift11.js`. Retry after a loss skips the talk.
 - Test: `tests/diban114.cjs` walks the whole chapter.
 - 11.4.1: touch canvas renders at device density (`u4Fit`, up to 1.5 MP) and never below 1:1. `v30-nhe.js` steps down only if it measurably helps and never persists it: iOS low-power mode caps at 30 fps, which is not a slow device.
 - 11.4.1: a hero in the original outfit must get the original skills unless the player binds another kit in Kho chiêu. Never preselect a kit there from a gift screen. Skill tiles crop to the drawn art (`verbs59.js`). In-fight notices go in the `ids` list of `v32-xep.js`.
+
+## 11.5 decisions (23 Dec 2026, owner)
+- The rift duel is today's player against the OLD Duy: current engine, HUD, level, gear, skills and outfit; old streets and old sprites (`di-ban-cu/duy-cu/*.webp`, baked from the old build). It runs in `11/dau-di-ban.html`, generated from `11/index.html` by `tools/dau-di-ban.py`. Rerun it after every edit to `index.html` (the test checks).
+- `rift11.js progress()` copies the save into that frame's throwaway storage. Nothing is written back except won/lost.
+- Boss numbers live in `v33-diban.js` (`MUL`, `EASE`, `gap`): upgrades must make the fight easier. Proposals awaiting approval.
+- Never open the pause panel over a story scene. A lost canvas context (low memory on phones) is not a reason to pause there.
+- `di-ban-cu/` itself is now only for free roaming.

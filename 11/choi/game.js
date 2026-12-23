@@ -267,7 +267,8 @@ function drawMinimap(){let width=150,height=42;mini.fillStyle='#0d111b';mini.fil
 let lost72=false;
 canvas.addEventListener('contextlost',e=>{
  e.preventDefault();lost72=true;last=0;clearKeys();
- if(mode==='play'&&ldAccepted)pause();
+ // Máy thiếu bộ nhớ thì trình duyệt mượn lại khung vẽ một lát. Trong cảnh truyện đừng bật bảng Tạm dừng đè lên.
+ if(mode==='play'&&ldAccepted&&!globalThis.frameElement?.q11stage)pause();
 });
 canvas.addEventListener('contextrestored',()=>{
  ctx.imageSmoothingEnabled=false;last=0;lost72=false;

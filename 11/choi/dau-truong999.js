@@ -39,6 +39,8 @@ const N=8,HEROES=[0,1,2,3,4,5,6,7];
 // Đội đối thủ luôn mạnh gấp đôi sức mạnh hiện tại của đội trưởng người chơi
 // (máu tối đa và công sau mọi nâng cấp của chế độ chính). Con số này KHÔNG hiện cho người chơi.
 const POWER=2;
+// Trận cốt truyện trong dị bản (v33-diban.js) có mức riêng và kẻ địch mang dáng bản cũ.
+const story=()=>G.Q33Diban||null,power=k=>story()?.power(k)??POWER;
 const RANKS=typeof LD_RANKS!=='undefined'?LD_RANKS:['F','E','D','C','B','A','S'];
 const myRank=()=>{try{return Math.max(0,Math.min(6,ldRank()))}catch{return 0}};
 const unlocked=i=>i===0||!!G.Q75?.unlocked?.(i);
@@ -162,7 +164,7 @@ function makeFoe(id,slot){
  const k=KITS[id],R=Q4.R,p=player||{x:R.x0+60,y:(R.y0+R.y1)/2};
  let best=null;
  for(let j=0;j<24;j++){const c=freeNear(R.x0+80+Math.random()*(R.x1-R.x0-160),R.y0+70+Math.random()*(R.y1-R.y0-140));const d=Math.hypot(c.x-p.x,c.y-p.y);if(!best||d>best.d)best={...c,d};if(d>330)break}
- const pw=A.pw||previewPower(A.team[0]),hp=Math.round(POWER*pw.hp);
+ const pw=A.pw||previewPower(A.team[0]),hp=Math.round(power('hp')*pw.hp);
  return {x:best.x,y:best.y,z:slot?150:0,vx:0,vy:0,hp,max:hp,timer:99,action:'arena',flash:0,marked:0,stun:0,frozen:0,dead:false,awake:true,phase:1,face:-1,hero:id,
   name:short(id),
   skin:A.skins[slot]||'original',
@@ -356,8 +358,8 @@ if(typeof q4Challenge==='function'){
   // Một đối tượng cố định cho mỗi mức sức mạnh, để các module cache theo đối tượng vẫn đúng.
   // Sát thương cuối = đòn gốc × 2 × công hiện tại của người chơi, không phụ thuộc hạng kèo.
   let diff=1;try{diff=ldDifficulty()||1}catch{}
-  const atk=A.pw?.atk||1,key=c.rank+'|'+c.tier+'|'+atk+'|'+diff;
-  if(!rows.has(key))rows.set(key,{...c,force:POWER*atk/diff,damage:0,cap:.45,hp:0,bossLife:1});
+  const atk=A.pw?.atk||1,force=power('atk')*atk/diff,key=c.rank+'|'+c.tier+'|'+force;
+  if(!rows.has(key))rows.set(key,{...c,force,damage:0,cap:.45,hp:0,bossLife:1});
   return rows.get(key);
  };
 }
@@ -440,15 +442,15 @@ drawBoss25=function(b,t){
   ar.trail=ar.trail.filter(p=>A.time-p.t<.22);
   ar.trail.forEach((p,i)=>{
    const pb=ghostBody.get(i)||{};ghostBody.set(i,pb);
-   paintHero({x:p.x,y:p.y,z:0,vx:b.vx,vy:b.vy,face:b.face},b.hero,t,.12+i*.05,P2(b),9,b.skin,pb);
+   story()?.paint({...b,x:p.x,y:p.y,z:0},t,.12+i*.05,P2(b),{atk:9})??paintHero({x:p.x,y:p.y,z:0,vx:b.vx,vy:b.vy,face:b.face},b.hero,t,.12+i*.05,P2(b),9,b.skin,pb);
   });
  }
  const hurt=ar.hurt<.12;
  const alpha=(b.flash||hurt?.62:1)*(ar.fade>0?.35:1);
- const h=paintHero(b,b.hero,t,alpha,P2(b),ar.atk,b.skin);
+ const h=story()?.paint(b,t,alpha,P2(b),ar)??paintHero(b,b.hero,t,alpha,P2(b),ar.atk,b.skin);
  const top=h/IZOOM+10+(b.z||0);
  if(ar.state==='recover')label(b.x,b.y,top+14,'SƠ HỞ','#a8ffc1',12);
- label(b.x,b.y,top,'HẠNG '+RANKS[A.foeRank]+' · '+short(b.hero),'#ff9a86',11);
+ label(b.x,b.y,top,story()?.tag||'HẠNG '+RANKS[A.foeRank]+' · '+short(b.hero),'#ff9a86',11);
  for(const g of A.ghosts){
   const fade=Math.min(1,g.t*5,(g.life-g.t)*3);
   ringUnder(g,'#ff5a4a99',20);
@@ -466,14 +468,14 @@ updateHUD=function(){
  if(A.live&&b?.ar&&!b.dead){
   const bar=by('bossbar'),nm=bar?.querySelector('div'),ph=by('bossphase');
   bar?.classList.remove('hidden');
-  if(nm)nm.textContent=short(b.hero)+' · HẠNG '+RANKS[A.foeRank]+' · '+(b.ar.slot+1)+'/3';
+  if(nm)nm.textContent=story()?.name||short(b.hero)+' · HẠNG '+RANKS[A.foeRank]+' · '+(b.ar.slot+1)+'/3';
   if(ph)ph.textContent=b.ar.shield>0?'KHIÊN THẠCH ANH · GIẢM SÁT THƯƠNG':b.ar.state==='recover'?'SƠ HỞ · PHẢN CÔNG':(P2(b)?'TIẾN HÓA · ':'')+KITS[b.hero].tip;
  }
  return out;
 };
 const obj0=ldObjective;
 ldObjective=function(c=ldContract){
- if(c?.arena999)return [{label:'Hạ đội đối thủ',have:arguments[1]?A.down.length:0,need:3}];
+ if(c?.arena999)return [{label:story()?'Hạ '+story().name:'Hạ đội đối thủ',have:arguments[1]?A.down.length:0,need:story()?1:3}];
  return obj0.apply(this,arguments);
 };
 if(typeof u4ObjTarget==='function'){const t0=u4ObjTarget;u4ObjTarget=function(){if(A.live&&ldContract?.arena999)return boss&&!boss.dead?boss:null;return t0.apply(this,arguments)}}
@@ -500,6 +502,7 @@ function end(result){
  for(const f of G.Q4B.fx){f.done=true;f.life=0;f.dmg=0}
  projectiles=projectiles.filter(p=>!p.enemy);
  mode='end';try{clearKeys();ui(false)}catch{}
+ if(story())return story().end(result==='win');
  const r=A.record=readRecord();
  r.played++;if(result==='win'){r.wins++;r.streak++;r.best=Math.max(r.best,r.streak)}else{r.losses++;r.streak=0}
  saveRecord(r);

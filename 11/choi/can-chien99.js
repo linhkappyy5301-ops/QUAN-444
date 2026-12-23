@@ -16,6 +16,7 @@
   return enemies.find(e=>e.dem!=null&&!e.dead&&!e.lwSpawn)||null;
  }
  function scene(){
+  if(G.Q33Diban?.talking)return null; // cảnh thoại tự cầm máy quay
   const s=Q4.spec;
   if(!s||!player||!ldAccepted||ldRewarded||G.Q444StreetHub?.active||
      !['play','dying','pause','perk','clue99'].includes(mode))return null;
