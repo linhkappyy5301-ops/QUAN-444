@@ -364,7 +364,7 @@ function open(){
  const cta=(gateReady()?button('gate','Đấu Bảy Móc',true)+button('drill','Đấu tập trước'):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
    (first()&&award.collection().full?button('rematch',s.won?'Tái đấu':'Đưa cả đội về',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
    (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
- const extra={xoi1:'Hàng xôi · Đếm lộn',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',n12:'Ngày 12 · Một gói',n16:'Ngày 16 · Hôm qua ăn gì',n20:'Ngày 20 · Nhịp bốn',n24:'Ngày 24 · Mượn máy',n27:'Ngày 27 · Ai?',n29b:'Ngày 29',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
+ const extra={xoi1:'Hàng xôi · Bốn gói',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',n12:'Ngày 12 · Một gói',n16:'Ngày 16 · Hôm qua ăn gì',n20:'Ngày 20 · Nhịp bốn',n24:'Ngày 24 · Mượn máy',n27:'Ngày 27 · Ai?',n29b:'Ngày 29',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
  const side=s.seen.filter(k=>extra[k])
  if(s.won&&!side.includes('n29b'))side.push('n29b')
  for(const k of side)events[k]=()=>k==='n29b'?ngay29(open,false):scene(k,open,false)

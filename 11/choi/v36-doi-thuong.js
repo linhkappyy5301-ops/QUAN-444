@@ -10,16 +10,18 @@ const CAO={duy:1,dung:.95,linh:.965,tu:.9,khoa:.95,nho:.6,mx:1.2,sau:.8};
 const ngay=()=>G.Q25Clock?.read?.().day||1;
 
 const CANH={
-xoi1:{ten:'Đếm lộn',noi:'HÀNG XÔI BÀ TƯ',nen:'cho',kich(f){const {a,dat,di,tieng}=f;return [
+xoi1:{ten:'Bốn gói',noi:'HÀNG XÔI BÀ TƯ',nen:'cho',kich(f){const {a,dat,di,tieng}=f;return [
  {w:'-',t:'Ngày '+ngay()+'. Trời chưa sáng, hàng xôi đã đỏ đèn.',cam:[0,.75,4.4],on(){dat('tu',-.45,1);dat('duy',.62,-1);dat('linh',1.2,-1);dat('dung',1.72,-1);tieng.nhac('ba-tu',.2)}},
- {w:'tu',t:'Của ba đứa nè. Ăn cho nóng.',cam:[.05,.72,2.7]},
- {w:'duy',t:'Ủa bà, bốn gói mà.',cam:[.35,.68,2.6]},
- {w:'tu',t:'Con đếm lộn rồi. Bà gói có ba à.',cam:[-.3,.72,2],on(){a.tu.mat=1}},
+ {w:'tu',t:'Xôi của mấy đứa nè. Ăn cho nóng.',cam:[.05,.72,2.7]},
  // Trên quầy có đúng bốn gói.
- {giay:2.1,cam:[.03,.38,1.15],cat:1},
- {giay:1.2,cam:[-.3,.74,1.7],cat:1,on(){a.tu.f=-1}},
- {w:'dung',t:'Thôi đừng cãi, Duy. Em đòi đếm xôi với người bán xôi.',cam:[1.15,.78,2.5],on(){a.dung.f=-1;a.duy.f=1}},
- {giay:1.5,cam:[-.1,.75,3.4],on(){a.duy.f=-1;a.tu.f=1;a.tu.mat=0}}]}},
+ {giay:1.9,cam:[.03,.38,1.15],cat:1},
+ {w:'duy',t:'Ủa bà, tụi con kêu có ba gói mà. Sao bà làm bốn?',cam:[.35,.7,2.6],cat:1},
+ {w:'tu',t:'Thì bà ăn nữa con.',cam:[-.3,.72,2],on(){a.tu.mat=1}},
+ {giay:1.1,cam:[.6,.76,1.8],on(){a.tu.mat=0}},
+ {w:'duy',t:'Bà do máy tạo ra mà cũng biết ăn xôi nữa hả?',cam:[.45,.72,2.3]},
+ {w:'linh',t:'Anh Duy! Vô duyên quá à.',cam:[.95,.78,2.2],on(){a.duy.f=1}},
+ {w:'tu',t:'Bán xôi mà không biết ăn xôi thì ai dám mua, con.',cam:[-.2,.74,2.3],on(){a.duy.f=-1;a.tu.mat=1}},
+ {giay:1.8,cam:[.3,.75,3.6]}]}},
 xoi2:{ten:'Mưa',noi:'HÀNG XÔI BÀ TƯ',nen:'cho',mua:1,kich(f){const {a,dat,di,tieng}=f;return [
  {giay:2.4,cam:[.1,.95,4.4],on(){dat('tu',-.45,1);dat('duy',.42,-1);dat('linh',.98,-1);dat('dung',1.5,-1);tieng.nen('mua',.5)}},
  {w:'linh',t:'Nãy giờ có ai che dù không?',cam:[.9,.8,2.4],on(){a.linh.f=1}},
@@ -65,7 +67,7 @@ n12:{buon:['duy'],ten:'Một gói',noi:'ĐỢI GHE',nen:'cho',kich(f){const {a,d
  {w:'ban',t:'Của con nè. Ăn cho nóng.',cam:[.05,.72,2.7]},
  {giay:2.2,cam:[.03,.38,1.15],cat:1},
  {giay:2,cam:[.35,.72,2.2],cat:1},
- {w:'duy',t:'Cô có gói dư không?',cam:[.4,.75,2.3]},
+ {w:'duy',t:'Còn gói của cô đâu?',cam:[.4,.75,2.3]},
  {w:'ban',t:'Của con nè. Ăn cho nóng.',cam:[-.3,.74,1.9]},
  {giay:3,cam:[.05,.6,2.6],on(){di('duy',2.9,.75)}},
  {giay:2.2,cam:[.03,.38,1.3]}]}},
@@ -217,7 +219,7 @@ morning:{ten:'Sáng hôm sau',noi:'QUẬN 444, NGOÀI ĐỜI',nen:'cho',ghe:1,ki
  {giay:2.6,cam:[.5,.8,4.6],on(){dat('dung',1.55,-1).ngoi=1;dat('linh',.95,-1).ngoi=1;dat('duy',.1,1).ngoi=1;f.toi=1;tieng.nhac('ba-tu',.3)},tick(t){f.toi=1-em(t/1.4)}},
  {w:'-',t:'Quận 444 ngoài đời. Năm giờ sáng.',cam:[.5,.78,4]},
  {w:'dung',t:'Duy, em mua dư một gói rồi.',cam:[1.2,.7,2.7]},
- {w:'duy',t:'Anh đếm lộn rồi. Em mua có ba à.',cam:[.2,.68,2.4]},
+ {w:'duy',t:'Gói đó của bà.',cam:[.2,.68,2.4]},
  {giay:2.6,cam:[.5,.5,2.4],on(){f.goi=.54;tieng.keu('rau',.5)}},
  {giay:4,cam:[.54,.28,1.3]},
  {giay:4,cam:[.5,.95,5],tick(t){f.toi=em((t-2.8)/1.1)}}]}}

@@ -141,3 +141,4 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Mắt Xanh says `ta` until the true ending, then `tao`: it learned that from Duy.
 - Low Poly: two residents hide with a watermelon while a Ghế Cắn runs past (`bayDan` in `low-poly/thoai.js`), using only things already in that world.
 - Test: `tests/doithuong118.cjs` covers the whole order.
+- `xoi1` "Bốn gói" (owner's lines, 23 Dec 2026): they order three, Bà Tư makes four because the fourth is hers. `n12` ("Còn gói của cô đâu?") and `morning` ("Gói đó của bà.") call back to it; keep the three in step.

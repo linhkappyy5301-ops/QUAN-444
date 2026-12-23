@@ -23,7 +23,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
    const id=await p.evaluate(()=>Q36Canh.active?document.querySelector('.canh36 .band111 b').textContent:'');
    if(id){seen.push(id);await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(150);assert.equal(await p.evaluate(()=>Q36Canh.active),false)}
   }
-  assert.deepEqual(seen,['Đếm lộn','Mưa','Tên']);
+  assert.deepEqual(seen,['Bốn gói','Mưa','Tên']);
   // 11.9: sau cổng là năm mẩu Đợi ghe, mỗi mẩu đúng ngày của nó.
   const mvs=o=>p.evaluate(o=>{const L=Q98Save.local,s=JSON.parse(L.getItem('qt444-mvs25'));s.seen=[...new Set([...s.seen,...(o.them||[])])];delete o.them;Object.assign(s,o);L.setItem('qt444-mvs25',JSON.stringify(s))},o);
   const ten=()=>p.evaluate(()=>Q36Canh.active?document.querySelector('.canh36 .band111 b').textContent:'');

@@ -206,7 +206,7 @@ const scenes = {
  morning:['Sáng hôm sau','market',[
   '- Quận 444 ngoài đời. Năm giờ sáng, chợ đông nghẹt.',
   'a Duy, em mua dư một gói rồi.',
-  'd Anh đếm lộn rồi. Em mua có ba à.',
+  'd Gói đó của bà.',
   '- QUÁI! lêDUY đặt gói thứ tư lên cái ghế trống.',
   '- Linh kéo cái ghế đó sát vô bàn. Không ai nói gì thêm. Ba đứa ăn sáng.'
  ]],
