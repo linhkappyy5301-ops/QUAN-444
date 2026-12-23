@@ -129,4 +129,8 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Any line where Duy finishes counting must read as counting ("Tới ba rồi… bà ơi."): a lone "Ba." reads as "father".
 - `v36-doi-thuong.js` (`Q36Canh`): everyday scenes before the gate: `xoi1..3` (played on the island between hunts) and `hien`, which always follows `argue`. Saves that already passed `argue` see `hien` right before the gate. Test: `tests/doithuong118.cjs`.
 - Bà Tư is resident 57 (hat, brown iris). States: `hold`, `warm`, `nhin`, `mo`, `ngoi`, `ngoimo`.
-- Next: chapter 6 lines, 7, 8 (Day 29, playable about 40 s, no score or reward, skippable), 9, cold open.
+- Chapter 6: the boat home is visible behind the railing in `rach` (`v34-canh-cong.js`); Duy looks at it, then chases. Old Duy asks "Mày tới ngày hai mươi chín chưa?".
+- Chapter 7: `n12,n16,n20,n24,n27` in `v36-doi-thuong.js`, one per island visit after the gate, each from its own day. Residents fade into green outlines (`f.xanh`).
+- Chapter 8, Day 29: `n29a` → `v37-ngay29.js` (`Q37Ngay`, about 40 s, player controls Duy) → `n29b`. Plays once on the island after the first Mắt Xanh ending. Owner decided 23 Dec 2026: people do die that day, never shown on screen; the child from the gate lives and avoids Duy from then on. No score, reward, combo or health bar, one hit sound for everything, and nothing is written to the save except "seen".
+- Heroes only have one (smiling) face: `cui` hides it in shadow for tragic shots until sad faces are approved.
+- Next: chapter 9 (true ending) and the cold open (Day 29 from the child's side).

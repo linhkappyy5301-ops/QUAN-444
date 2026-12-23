@@ -13,7 +13,7 @@ const add=id=>{if(!has(id))s.seen.push(id)}
 let volatile=G.Q25Volatile,notice='',staging=false,inFrame=null,activeLine='',oldFocus=null
 const save=()=>{try{LS.setItem(K,JSON.stringify(s))}catch{volatile=true}}
 const b=D.createElement('dialog');b.id='story25';b.setAttribute('aria-label','Cốt truyện');D.body.append(b)
-const busy=()=>!!(G.Q36Canh?.active||b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active)
+const busy=()=>!!(G.Q36Canh?.active||G.Q37Ngay?.active||b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active)
 const host=()=>D.fullscreenElement||D.body
 const clear=()=>{if(b.open)b.close();if(inFrame){inFrame.remove();inFrame=null}b.replaceChildren();G.clearKeys?.()}
 function display(html,bind,locked=false){
@@ -45,6 +45,15 @@ function rescue(){
 // Ba lần ghé hàng xôi, mỗi lần chừng 20 giây, xen giữa các kèo. Tối ngoài hiên nối ngay sau lúc Linh hỏi "Anh hỏi bà chưa?".
 const XOI=['xoi1','xoi2','xoi3']
 const gheXoi=()=>G.Q36Canh&&!s.gate&&!has('hien')?XOI.find(id=>!has(id)):''
+// Đợi ghe: năm mẩu ngắn theo ngày. Ngày 29: hai cảnh kẹp một đoạn tự cầm Duy, chỉ tới sau lần đầu gặp Mắt Xanh.
+const DOI=[['n12',12],['n16',16],['n20',20],['n24',24],['n27',27]]
+const doiGhe=()=>G.Q36Canh&&s.gate&&!first()&&!s.pending?DOI.find(([id,d])=>!has(id)&&clock.read().day>=d)?.[0]||'':''
+function ngay29(done=()=>{},record=true){
+ return scene('n29a',()=>{
+   const sau=()=>{activeLine='';scene('n29b',done,record)}
+   if(G.Q37Ngay?.play(sau))activeLine='n29';else sau()
+ },record)
+}
 function hoiBa(done=()=>{}){return scene('argue',()=>scene('hien',done))}
 function gateReady(){return s.fell&&has('argue')&&!s.gate}
 function meteor(){return !s.fell&&!first()&&s.round>=s.star&&s.round-s.last>=1}
@@ -159,6 +168,7 @@ function island(){
  if(s.final>0)return ending()
  if(s.pending==='reward')return reward(s.branch)
  if(clock.read().due&&!first())return deadline()
+ if(G.Q36Canh&&first()&&!s.won&&!has('n29b'))return ngay29()
  if(s.visit===s.round||!s.started)return
  s.visit=s.round;save()
  if(s.ghost&&s.won&&s.free===0){
@@ -171,6 +181,7 @@ function island(){
  if(id==='argue')return hoiBa()
  if(id)return scene(id)
  const xoi=gheXoi();if(xoi&&has('weeks')&&s.round>=1)return scene(xoi)
+ const doi=doiGhe();if(doi)return scene(doi)
  if(s.gate&&has('chosen')&&!first()&&clock.read().turn>=42&&!s.invited){
     s.invited=true;save()
     message('Tiếng xích ngoài bến','Nó đang đợi','Tao biết vì sao Mắt Xanh kéo mày lên rồi. Tụi bây ra đây nghe nó nói đi.','Ra cổng',choose,'Để sau')
@@ -353,9 +364,10 @@ function open(){
  const cta=(gateReady()?button('gate','Đấu Bảy Móc',true)+button('drill','Đấu tập trước'):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
    (first()&&award.collection().full?button('rematch',s.won?'Tái đấu':'Đưa cả đội về',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
    (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
- const extra={xoi1:'Hàng xôi · Đếm lộn',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
+ const extra={xoi1:'Hàng xôi · Đếm lộn',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',n12:'Ngày 12 · Một gói',n16:'Ngày 16 · Hôm qua ăn gì',n20:'Ngày 20 · Nhịp bốn',n24:'Ngày 24 · Mượn máy',n27:'Ngày 27 · Ai?',n29b:'Ngày 29',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
  const side=s.seen.filter(k=>extra[k])
- for(const k of side)events[k]=()=>scene(k,open,false)
+ if(s.won&&!side.includes('n29b'))side.push('n29b')
+ for(const k of side)events[k]=()=>k==='n29b'?ngay29(open,false):scene(k,open,false)
  const list=rows.map((r,k)=>{
    if(r.done){
      const again=r.read&&has(r.read);if(again)events['ch'+k]=()=>scene(r.read,open,false)

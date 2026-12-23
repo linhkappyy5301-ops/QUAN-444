@@ -125,12 +125,12 @@ const scenes = {
   '- QUÁI! lêDUY lao thẳng vào Mắt Xanh. Lớp máy vỡ tung. Bàn tay anh chạm tới Trái tim nhỏ.',
   '- QUÁI! lêDUY thắng. Rồi một nhịp tim đập sau lồng sườn anh.',
   '- Ánh xanh lọt qua khe giáp. Ý thức của Mắt Xanh vẫn hoạt động trong cơ thể nó hiểu rõ nhất.',
-  '- QUÁI! lêDUY nhìn ai cũng biết ngay chỗ nào làm họ đau nhất. Giờ anh sẵn lòng dùng nó. Ai còn giúp anh mạnh hơn, anh giữ lại.',
+  '- QUÁI! lêDUY nhìn ai cũng thấy ngay chỗ yếu của họ. Mặt mũi thì không thấy nữa.',
   '- Người trong xóm ùa qua cổng. Đuôi móc của QUÁI! lêDUY quấn lấy sợi xích.',
   'a! Duy! Còn người ở dưới kìa!',
-  '- QUÁI! lêDUY nhìn xuống.',
-  'q Tao thấy.',
-  '- Anh kéo xích.'
+  '- QUÁI! lêDUY quay lại. Có tiếng gì đó, mà anh không nghe ra tiếng người.',
+  'x Ta thấy.',
+  '- Sợi xích căng lên.'
  ]],
  hold:['Thiên Mệnh Anh Hùng','bridge',[
   'd! Khoan… để tao tính lại.',

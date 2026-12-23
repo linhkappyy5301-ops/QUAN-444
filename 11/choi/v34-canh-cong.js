@@ -84,10 +84,15 @@ rach(f){const {a,put,go,cut}=f;
    if(t>2.2&&!this.back){this.back=1;for(const n of ['duy','linh','dung'])a[n].tilt=0;a.boss.pose='idle'}}},
  {w:'linh',t:'Nó xé cái gì vậy? Cả khoảng trời rách luôn rồi!',cam:[-.6,1.05,4.8]},
  {hold:1.9,cam:[-1.7,1.05,3.8],on(){go('boss',-2.55,1.5);a.boss.into=true;f.sound('dash')}},
- {w:'dung',t:'Khe đang khép lại! Mà ghe chỉ đợi tới sáng thôi Duy.',cam:[-.3,1.05,5],on(){a.boss.a=0;f.close=true}},
+ {w:'dung',t:'Duy. Ghe tới rồi kìa.',cam:[2.1,.95,3.6],on(){a.boss.a=0;f.close=true;f.ghe=0;a.dung.f=1;a.linh.f=1}},
+ {hold:2.6,cam:[2.6,.95,2.2]},
+ {w:'dung',t:'Chú Sáu nói đợi tới sáng thôi. Khe thì đang khép.',cam:[1.4,.95,4.2],on(){a.dung.f=-1;a.linh.f=-1}},
+ {hold:2.4,cam:[.3,.85,2.1],tick(t){a.duy.f=t<1.1?1:-1}},
  {w:'duy',t:'Chuyến sau mình về, anh Dũng.',cam:[.1,.85,2.8]},
- {w:'linh',t:'Đi thì đi chung. Bỏ ảnh một mình em còn mệt hơn.',cam:[.9,.85,3]},
- {hold:2.3,cam:[-1.8,1,3.4],on(){for(const [n,sp] of [['duy',2.5],['linh',2.75],['dung',2.9]]){go(n,-2.55,sp);a[n].into=true}f.sound('dash')},tick(t){f.white=soft((t-1.45)/.8)}}
+ {w:'linh',t:'Đi thì đi chung. Bỏ ảnh một mình em còn mệt hơn.',cam:[.9,.85,3],nut:'Đuổi theo ›'},
+ {hold:2.1,cam:[-1.2,1,4.6],on(){for(const [n,sp] of [['duy',2.5],['linh',2.75],['dung',2.9]]){go(n,-2.55,sp);a[n].into=true}f.sound('dash')},},
+ // Máy không chạy theo. Nó ở lại với ngọn đèn dưới bến.
+ {hold:3.6,cam:[2.6,.95,2.6],on(){f.rift.k=.55;for(const n of ['duy','linh','dung'])a[n].a=0},tick(t){f.white=soft((t-3)/.5)}}
  ]}
 };
 
@@ -122,7 +127,7 @@ function play({id,root,ctx,arena,s,size,quiet,sound,duck,music,done}){
    text.querySelector('b').textContent=NAME[beat.w]||'';text.querySelector('small').textContent='';
    text.querySelector('p').textContent=beat.t;
    const o=a[beat.w==='quai'?'duy':beat.w];if(o)o.hop=0;
-   const b=[...root.querySelectorAll('[data-do=next]')][0];b.textContent=i===list.length-1&&id==='cong'?'Đánh ›':'Tiếp ›';b.focus({preventScroll:true});
+   const b=[...root.querySelectorAll('[data-do=next]')][0];b.textContent=beat.nut||(i===list.length-1&&id==='cong'?'Đánh ›':'Tiếp ›');b.focus({preventScroll:true});
    text.style.visibility='hidden';
   }
  }
@@ -135,6 +140,16 @@ function play({id,root,ctx,arena,s,size,quiet,sound,duck,music,done}){
  // Khe không gian: mép rách lởm chởm, nhìn qua thấy phố ghép bằng mặt phẳng của bản Low Poly.
  const JAG=[[.08,1],[.5,.86],[.3,.7],[.82,.55],[.62,.4],[1,.22],[.55,.1],[.2,0],[-.25,.02],[-.5,.16],[-.9,.3],[-.55,.46],[-.95,.62],[-.35,.76],[-.45,.9]];
  function riftPath(c,x,y,w,h){c.beginPath();for(const [u,v] of JAG)c.lineTo(x+u*w,y-v*h);c.closePath()}
+ // Chuyến ghe về nhà: chỉ là một ngọn đèn dưới bến, sau lan can.
+ function denGhe(c,y,t){
+  const x=480+2.75*U,b=y-.4*U+sin(t*1.1)*2.4,g=c.createRadialGradient(x,b-26,2,x,b-26,.95*U);g.addColorStop(0,'rgba(255,190,96,.62)');g.addColorStop(1,'rgba(255,160,60,0)');c.fillStyle=g;c.fillRect(x-U,b-U-26,U*2,U*2);
+  c.save();c.beginPath();c.rect(x-U*2,y-U*2,U*4,U*1.63);c.clip();c.lineJoin='round';const v=(col,...a)=>{c.beginPath();for(let n=0;n<a.length;n+=2)c.lineTo(x+a[n],b+a[n+1]);c.closePath();c.fillStyle=col;c.fill();c.strokeStyle='#120e0e';c.lineWidth=2.6;c.stroke()};
+  v('#4a2f1f',-62,-6,-44,8,40,8,64,-10,44,-3,-42,-1);v('#6d3322',-30,-3,-30,-22,18,-22,18,-3);c.strokeStyle='#120e0e';c.lineWidth=3;c.beginPath();c.moveTo(34,0);c.moveTo(x+34,b-4);c.lineTo(x+34,b-44);c.stroke();
+  c.fillStyle='#ffd98a';c.beginPath();c.ellipse(x+34,b-46,5.5,7.5,0,0,7);c.fill();c.stroke();
+  c.strokeStyle='#c8371f';c.lineWidth=2;c.beginPath();c.moveTo(x-56,b-4);c.quadraticCurveTo(x-74,b+4,x-86,b-8);c.stroke();c.restore();
+  // song lan can che trước ghe
+  for(let n=-6;n<=6;n++){const u=x+n*.1*U;c.strokeStyle='#0d1210';c.lineWidth=4.4;c.beginPath();c.moveTo(u,y-.37*U);c.lineTo(u,y-.72*U);c.stroke();c.strokeStyle='#5a5638';c.lineWidth=1.5;c.stroke()}
+ }
  function drawRift(c,y){
   const r=f.rift;if(!r||r.k<=.01)return;
   const x=480+r.x*U,h=2.25*U*(.55+.45*r.k),w=.72*U*r.k,t=quiet?0:s.clock,by=y+6;
@@ -193,6 +208,7 @@ function play({id,root,ctx,arena,s,size,quiet,sound,duck,music,done}){
   const c=ctx;
   c.save();c.translate(480,H/2);c.scale(z,z);c.translate(-cx,-cy);
   s.scene=0;arena.paint(c,s,H,quiet);
+  if(f.ghe!=null)denGhe(c,y,quiet?0:s.clock);
   drawRift(c,y);
   const walk=o=>{if(o.x>3.95||o.x<-3.95)return;c.fillStyle='#07050388';c.beginPath();c.ellipse(480+o.x*U,y+3,U*.22,U*.045,0,0,7);c.fill();G.V10Residents?.draw(c,480+o.x*U,y+4,U*(o.id===6?.62:.93),o.id,quiet?1:s.clock,o.moving,o.f)};
   extras.filter(o=>!o.front).forEach(walk);

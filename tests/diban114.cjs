@@ -50,7 +50,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.view==='fight',null,{timeout:90000});
   assert.equal(await p.evaluate(()=>Q11.hemDone()),false);
   await p.evaluate(()=>document.querySelector('#hem111 > iframe').gate22.result(true,50,100));
-  const rach=await film();assert(rach.includes('boss')&&rach.filter(n=>n==='im').length===3,'cảnh xé không gian: '+rach);
+  const rach=await film();assert(rach.includes('boss')&&rach.filter(n=>n==='im').length===5,'cảnh xé không gian: '+rach);
   f=await world('low-poly');
   // Thoát ra giữa chừng rồi quay lại: không phải đánh lại Hẻm Trên Cao.
   await p.evaluate(()=>document.querySelector('#rift11 .riftExit').click());await p.waitForTimeout(500);
@@ -72,7 +72,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   assert.deepEqual(await f.evaluate(()=>[LD.upgrades[0],Q444Skins.current,Q82.hasSecond(0)]),[4,'anh-hung',true],'cấp, áo, chiêu theo vào');
   await f.evaluate(()=>{const c=document.getElementById('game');c.dispatchEvent(new Event('contextlost',{cancelable:true}));c.dispatchEvent(new Event('contextrestored'))});await p.waitForTimeout(200);
   assert.deepEqual(await f.evaluate(()=>[mode,Q31Bong.active]),['play',true],'không hiện bảng Tạm dừng');
-  assert.equal(await read(f),11,'đủ câu dị bản cũ');
+  assert.equal(await read(f),14,'đủ câu dị bản cũ');
   await p.waitForTimeout(700);
   assert.deepEqual(await f.evaluate(()=>[mode,!!boss,QArena999.active,QArena999.state.team.length]),['play',true,true,3]);
   // Thua: đánh lại, không nghe lại thoại.
@@ -82,7 +82,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   assert(await f.evaluate(()=>!Q31Bong.active&&mode==='play'&&!!boss),'đánh lại vào thẳng trận');
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),3,'Bé Hồng');
   assert.equal(await p.evaluate(()=>JSON.stringify([LD,Q444Skins.current])),now,'trận không ghi gì vào hồ sơ thật');
-  f=await world('dau-di-ban');while(await veil())await p.waitForTimeout(60);
+  f=await world('dau-di-ban');while(await veil())await p.waitForTimeout(60);await talking(f);
   assert.equal(await read(f),2,'đuổi Bảy Móc');await p.waitForTimeout(700);
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),1);
   await p.waitForFunction(()=>Q25Campaign.gateDone()&&Q25Lines.active==='regret',null,{timeout:20000});

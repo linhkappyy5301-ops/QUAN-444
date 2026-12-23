@@ -18,12 +18,15 @@ const SCENES={
    ['c','Quận 444 luôn tốt lên.','c3'],
    ['l','Có ai ở đây biết mình đang sống không?'],
    ['c','Quận 444 luôn tốt lên.','c2'],
-   ['o','Mấy đứa còn tưởng mình cứu được cả quận hả? Tao từng tin y chang mày. Hồi đó tao cũng được gọi là Anh Hùng. Rồi nó bỏ cái thế giới này, bỏ luôn tụi tao.'],
-   ['o','Mày muốn học hả? Học cách nghe đồng đội nói. Đừng có tưởng mình tao gánh nổi hết. Còn đứa nhỏ núp sau đống áo mưa, đem nó đi giùm tao.'],
+   ['o','Mày tới ngày hai mươi chín chưa?'],
+   ['d','Chưa.'],
+   ['o','Vậy là còn kịp. Đừng có đếm.'],
+   ['d','Đếm gì?'],
+   ['o','Học cách nghe đồng đội nói đi. Tao hồi đó đâu có nghe. Còn đứa nhỏ núp sau đống áo mưa, đem nó đi giùm tao. Nó sợ tao.'],
    ['x','Bản thể lỗi. Nhân tính không còn cần thiết. Đồng bộ lại.'],
    ['l','Anh Duy! Mắt nó tắt rồi. Cẩn thận, nó đang thay hình liên tục!']],
   // Ai có mặt từ câu nào tới câu nào.
-  from:{o:7},until:{c1:6,c3:6,c2:6},glitch:9,
+  from:{o:7},until:{c1:6,c3:6,c2:6},glitch:12,
   after:{cast:{l:[-1.5],d:[-.55],h:[.3,0,HONG,36,1],a:[1.15]},lines:[
    ['h','Đừng bỏ bé lại nha…'],
    ['a','Đi với tụi anh. Mấy bữa nữa giúp tụi anh vài kèo, rồi vô đội nghen.'],

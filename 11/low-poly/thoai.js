@@ -12,7 +12,7 @@ const before=[
  ['d','Nó đâu rồi? Mới thấy nó chui qua đây mà!'],
  ['l','Khoan, nhìn tay em nè. Sao ai cũng vuông vuông hết vậy?'],
  ['x','Đây là bản thể cấp tiến. Dữ liệu cư dân chuẩn bị hấp thụ.'],
- ['l','Ở đây người ta còn biết sợ. Anh Duy, cứu họ trước!'],
+ ['l','Người ta vẽ có mấy nét mà cũng biết sợ kìa. Cứu họ trước đi, anh Duy!'],
  ['a','Cứu đủ ba người rồi tới gần từng người, bấm Bưng / F để huy động họ cắt sóng Mắt Xanh. Khi ngắt đủ ba tín hiệu, Bảy Móc mới xuất hiện.']];
 const after=[
  ['d','Bảy Móc! Đứng lại!'],
