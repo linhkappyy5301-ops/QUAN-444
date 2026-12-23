@@ -80,7 +80,7 @@ function kich(f){
  {giay:5.2,cam:[.35,.45,3],on(){di('linh',.42,-.04,.62)},tick(t){a.linh.nga=-.2*(em((t-2.4)/.8)-em((t-4)/.8));a.dung.nga=.09*em((t-3.6)/1)}},
  {w:'nho',t:'Bà nói đi lẹ cho kịp mà.',cam:[-.62,.2,1.7]},
  {giay:3.4,cam:[1.18,.05,1.05],on(){a.duy.goi=1;f.ngo=1}},
- {w:'duy',t:'…Ba.',cam:[1.25,.15,1.5],cham:.7,on(){tieng.keu('not3',.6)}},
+ {w:'duy',t:'Tới ba rồi… bà ơi.',cam:[1.25,.15,1.5],cham:.7,on(){tieng.keu('not3',.6)}},
  // Đứa nhỏ kéo áo, Duy không nghe. Mầm của Ngày 29 nằm ở đây.
  {giay:5.6,cam:[.45,.55,3.6],on(){f.ngo=0;di('nho',.74,-.17,.5);a.boss.f=-1;di('boss',-.9,1.32,.16)},tick(t){
    f.qt=.12+.88*em((t-1.6)/2.6);if(t>.7){a.duy.quy=1-em((t-.7)/1.1);a.duy.goi=0}
@@ -127,8 +127,10 @@ function play({root,ctx,arena,s,size,quiet,tieng,done}){
   const K=2,W=Math.ceil(h*1.3*K*Math.min(3,cam?cam[2]:1)),q2=W/(h*1.3);giay||=document.createElement('canvas');if(giay.width!==W){giay.width=W;giay.height=W}
   const g=giay.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,W);g.setTransform(q2,0,0,q2,W/2,W*.95);
   G.Q15Team?.draw(g,{i,evo:false,height:h,poseOnly:true,time:t,face:p.f,move:p.chuyen?'run':'idle',cycle:p.cy,progress:.35,step:1,run:1,skin:'original'});
-  g.globalCompositeOperation='source-atop';const m=g.createRadialGradient(p.f*h*.05,-h*.79,h*.015,p.f*h*.03,-h*.8,h*.125);m.addColorStop(0,'rgba(16,10,9,.86)');m.addColorStop(.62,'rgba(16,10,9,.66)');m.addColorStop(1,'rgba(16,10,9,0)');g.fillStyle=m;g.fillRect(-h*.3,-h,h*.6,h*.4);
-  const u=g.createRadialGradient(p.f*h*.062,-h*.752,0,p.f*h*.062,-h*.752,h*.062);u.addColorStop(0,'rgba(30,17,13,.97)');u.addColorStop(.55,'rgba(26,15,12,.85)');u.addColorStop(1,'rgba(20,12,10,0)');g.fillStyle=u;g.fillRect(-h*.2,-h*.84,h*.4,h*.16);
+  g.globalCompositeOperation='source-atop';
+  if(i){g.fillStyle='rgba(14,16,20,.3)';g.fillRect(-h,-h*1.3,h*2,h*1.5)}
+  else{const m=g.createRadialGradient(p.f*h*.05,-h*.79,h*.015,p.f*h*.03,-h*.8,h*.125);m.addColorStop(0,'rgba(16,10,9,.86)');m.addColorStop(.62,'rgba(16,10,9,.66)');m.addColorStop(1,'rgba(16,10,9,0)');g.fillStyle=m;g.fillRect(-h*.3,-h,h*.6,h*.4);
+  const u=g.createRadialGradient(p.f*h*.062,-h*.752,0,p.f*h*.062,-h*.752,h*.062);u.addColorStop(0,'rgba(30,17,13,.97)');u.addColorStop(.55,'rgba(26,15,12,.85)');u.addColorStop(1,'rgba(20,12,10,0)');g.fillStyle=u;g.fillRect(-h*.2,-h*.84,h*.4,h*.16);}
   c.drawImage(giay,-h*.65,-h*1.3*.95,h*1.3,h*1.3);
  }
  function quyGoi(c,p,h){ // chân gập: đùi đưa tới, cẳng chân và giày nằm ra sau
