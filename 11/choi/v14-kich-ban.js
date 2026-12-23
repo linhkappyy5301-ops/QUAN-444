@@ -78,7 +78,7 @@
      // Resume the exact street and party with a short safe window.
      if(mode==='play'&&saved===player){
        saved.inv=Math.max(2,saved.inv||0);
-       G.Q14Open?.tip('Còn nợ Bà Tư cái hộp xôi.');
+       G.Q14Open?.tip('Mai nhớ ghé phụ Bà Tư dọn hàng.');
      }
      refresh();
    });

@@ -53,7 +53,7 @@ const scenes = {
   'd Ê Linh!',
   'l Gì nữa đây ông tướng?',
   'd Quay giùm anh clip này coi.',
-  'a Khoan. Hồi nãy mày nói tới nhịp bốn là quẹo trái mà?',
+  'a Khoan. Hồi nãy em nói tới nhịp bốn là quẹo trái mà?',
   'l Hai anh đang quay mặt vô nhau mà quẹo cùng bên sao được!'
  ]],
  fearDuy:['Bản nhạc dở dang','pho',[
@@ -73,18 +73,22 @@ const scenes = {
   'x Nếu cần ở đây thêm một ngày để được tự do, ngươi sẽ chịu mất ai?',
   '- Mắt Xanh biết chính xác chuyện đó làm người ta đau tới đâu. Bản thân nó không thấy đau.'
  ]],
- promise:['Hai vòng thun','market',[
-  'b Ăn miếng xôi nghen. Bà ém đậu ở dưới, tới đáy hộp mới ngon.',
+ promise:['Mai con ghé','market',[
+  'b Ăn miếng xôi nghen. Bà ém đậu ở dưới, tới đáy mới ngon.',
   'd Con để bóp ngoài kia rồi, bà ơi.',
-  'b Bà cho. Cái hộp thì nhớ đem lại nghen. Nắp hơi lỏng, bà quấn cọng thun hai vòng rồi đó.',
-  'd Dạ. Mai con ghé trả hộp. Bà chừa cho con một phần nữa nghen.',
-  'b Ừ. Bà chừa.'
+  'b Ăn đi. Ai bắt con trả hồi nào.',
+  'd Dạ. Mai con ghé phụ bà dọn hàng nghen.',
+  'b Ừ. Bà chờ.'
  ]],
  argue:['Trước Hẻm Trên Cao','pho',[
-  'l Anh cứ thấy có cơ hội là lao vô. Tới hồi em biết anh tính làm gì thì anh làm xong rồi.',
-  'd! Nhưng hồi nãy mà anh không…',
-  'a Duy, nghe Linh nói cho hết đi. Anh cũng muốn mày dừng lại chút.',
-  '- Máy quay báo có kèo truy nã Bảy Móc. Chuyện của ba đứa vẫn còn dang dở.'
+  'a Hai đứa coi khúc này nè. Bữa anh quay hàng xôi. Nghe trong ngực bà Tư đi.',
+  'l Có nhịp tim… Mấy người khác ở đây đâu có.',
+  'd! Vậy bà về với mình được! Chú Sáu nói đêm mai có chuyến ghe. Mình đưa bà ra bến luôn.',
+  'l Anh hỏi bà chưa?',
+  'd Bà chịu mà.',
+  'l Em hỏi là anh hỏi bà chưa.',
+  'a Nghe Linh đi Duy. Đường ra bến phải qua Hẻm Trên Cao, mà Bảy Móc giữ cổng ở đó. Cứ từ từ tính.',
+  'd Để em đi hỏi bà.'
  ]],
  regret:['Chưa kịp chạm đất','bridge',[
   '- QUÁI! lêDUY lấy đà, vật Bảy Móc qua lan can rồi lao xuống cùng hắn.',
@@ -93,7 +97,8 @@ const scenes = {
   'd! Giá mà chân mình còn chạm đất.',
   '- Giữa màn sương xanh, Mắt Xanh giữ QUÁI! lêDUY lại. Nó để Bảy Móc rơi tiếp.',
   '- Bảy Móc chết. Mắt Xanh hấp thụ hắn ngay lập tức.',
-  'a! Linh, giữ giùm tao cái hộp. Duy rửa sạch rồi nè… Nó còn quấn lại cọng thun hai vòng, y như bà Tư.'
+  '- Dưới bến, chuyến ghe đã đi từ sáng. Không còn ai đứng đợi.',
+  'a! Linh. Tay Duy còn nắm cái bọc khăn của bà kìa. Nãy giờ nó đâu có buông.'
  ]],
  chosen:['Người được chọn','bridge',[
   'd Hai đứa cùng rớt. Sao nó chỉ cứu mình?',
@@ -176,7 +181,7 @@ const scenes = {
   'd Hông.',
   'd Mày là mày. Tao là tao. Tao đâu có muốn chung phe với mày.',
   'd Mày nhớ bà Tư hông?',
-  'r Ừ. Bà chừa.',
+  'r Ừ. Đếm đi con.',
   'd! Thôi. Mày nói giọng mày đi.',
   '- Lồng ngực bằng Sắt im bặt. Nó vừa phát lại chính xác giọng của bà. Bà Tư vẫn đã mất.',
   'd Bả hiền lắm. Bữa đó tay bả trầy hết trơn mà bả cứ sợ tao run. Bả kêu tao dựa vô lưng bả.',
@@ -199,12 +204,11 @@ const scenes = {
   '- QUÁI! lêDUY ngoái đầu lại.'
  ]],
  morning:['Sáng hôm sau','market',[
-  '- Quận 444 ngoài đời. Ba đứa ngồi ăn sáng. Bữa nay QUÁI! lêDUY gói xôi.',
-  '- Anh Dũng tháo cọng thun trên hộp. Một vòng. Hai vòng.',
-  'a Ủa, đậu đâu Duy?',
-  'd Ăn xuống dưới đi anh.',
-  '- Anh Dũng xúc sâu một muỗng. Lớp đậu nằm dưới đáy.',
-  '- Anh lấy chân kéo cái ghế trống sát lại cho QUÁI! lêDUY ngồi.'
+  '- Quận 444 ngoài đời. Năm giờ sáng, chợ đông nghẹt.',
+  'a Duy, em mua dư một gói rồi.',
+  'd Anh đếm lộn rồi. Em mua có ba à.',
+  '- QUÁI! lêDUY đặt gói thứ tư lên cái ghế trống.',
+  '- Linh kéo cái ghế đó sát vô bàn. Không ai nói gì thêm. Ba đứa ăn sáng.'
  ]],
  credits:['Quận 444','bridge',[]],
  ferry:['Bến tàu','island',['u Chú có thấy cái ghe cột dây đỏ hông?','a Chiếc đó neo bên kia kìa.','u Mừng ghê. Nãy giờ tui buông dây mà cái bóng nó cứ neo vô chân tui.']],

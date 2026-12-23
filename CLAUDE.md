@@ -125,5 +125,8 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Mắt Nâu (Bà Tư) = Máu. Mắt Xanh = Sắt. The story is the two learning to coexist without losing themselves, never "human good, AI bad". (An earlier brief said "Máy và Máu"; the owner corrected it to "Máu và Sắt".)
 - Duy says `em` to Dũng and calls him `anh Dũng`. No mày/tao between the two, ever.
 - The rice box is replaced by a story object, working name Mầm Sống. Name, design and any link to the Heart are NOT approved: keep it wrapped in cloth and unnamed on screen.
-- Awaiting approval: `v35-chong-cong.js` (gate scene), `v35-tieng.js`, `nhac/ba-tu/` (made by `tools/tieng-ba-tu.py`), the hanging bridge, the hat-shaped amber light. Do not roll the style out to other chapters before the owner approves this one.
-- Approved-in-principle rule from the brief: phase 4 is one scene only. Never merge to `main` without the owner's yes.
+- APPROVED 23 Dec 2026: the gate scene (`v35-chong-cong.js`, `v35-tieng.js`, `nhac/ba-tu/` from `tools/tieng-ba-tu.py`); a real boat home leaves that same night and Duy gives it up to chase Bảy Móc; the player controls Duy on Day 29. Never merge to `main` without the owner's yes.
+- Any line where Duy finishes counting must read as counting ("Tới ba rồi… bà ơi."): a lone "Ba." reads as "father".
+- `v36-doi-thuong.js` (`Q36Canh`): everyday scenes before the gate: `xoi1..3` (played on the island between hunts) and `hien`, which always follows `argue`. Saves that already passed `argue` see `hien` right before the gate. Test: `tests/doithuong118.cjs`.
+- Bà Tư is resident 57 (hat, brown iris). States: `hold`, `warm`, `nhin`, `mo`, `ngoi`, `ngoimo`.
+- Next: chapter 6 lines, 7, 8 (Day 29, playable about 40 s, no score or reward, skippable), 9, cold open.

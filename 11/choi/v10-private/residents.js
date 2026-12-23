@@ -105,7 +105,7 @@
   };
   const pin=(x,y)=>{e(x,y,3.1,3.1,wood,1.6);e(x+1,y-1,1.6,1.6,brass)};
   const joint=(x,y,r,fn)=>{c.save();c.translate(x,y);c.rotate(r);fn();c.restore()};
-  const up=state==='hold'||state==='warm'||state==='nhin',walking=state==='walk',injured=state==='hurt',working=state==='attack',fall=state==='down';
+  const up=state==='hold'||state==='warm'||state==='nhin',ngoi=state==='ngoi'||state==='ngoimo',walking=state==='walk',injured=state==='hurt',working=state==='attack',fall=state==='down';
   const swing=walking?sin(phase):0, idle=cos(phase), fuss=working?.5-.5*idle:0;
   const bob=walking?3.8*Math.abs(swing):.95*(1+idle);
   const bend=injured?-.25:working?.12*fuss:0;
@@ -126,7 +126,11 @@
     hatch(-3,-16,6,-1,3,1.2,'#ad8669',2.8)
    })
   }
-  leg(1);leg(-1);
+  // Ngồi ghế thấp: đùi đưa ra trước, cẳng chân thả xuống. Phần thân hạ theo.
+  if(ngoi){
+   p('#3b332b',2,-40,34,-38,40,-30,34,-14,31,-6,22,-6,24,-22,0,-22);p('#47332a',20,-9,32,-9,44,-4,45,0,19,0);
+   c.translate(0,27);
+  }else{leg(1);leg(-1)}
   joint(0,-64+bob,bend,()=>{
    c.translate(0,64);
    if(stoop||dress)c.scale(stoop?1.08:1.065,stoop?.974:1);
@@ -246,7 +250,7 @@
      const x=k?13:-2.5,y=k?-1:0,w=(k?5.5:7.7)*a;
      const lid=look==='wrap'||id===25||id===31||id===8,eyeLift=elder?.9:id===23?-1:0;
      const glance=id===23||id===27||id===21?-1.45:2;
-     if((blink||id===17||id===26||id===57&&!['hold','nhin','mo'].includes(state))&&!injured)l(ink,2.2,x-w,y+1,x,y+2,x+w*.85,y);
+     if((blink||id===17||id===26||id===57&&!['hold','nhin','mo','ngoimo'].includes(state))&&!injured)l(ink,2.2,x-w,y+1,x,y+2,x+w*.85,y);
      else {
       cut('#ffebbf',1.65,x-w,y,x-w*.64,y-(lid?1.3:3),x+1,y-(lid?2:4),x+w*.77,y-(lid?1.3:3),x+w,y,x+2,y+3.4,x-w*.68,y+2.7);
       if(id===57){ // Mắt Nâu: tròng nâu ấm, đồng tử nhỏ

@@ -173,9 +173,9 @@
      if(!isOpen())return;
      music(prior);
      const error=reason==='error';
-     panel('won',error?'Kẻ Gác Cổng':'Khứa Dũng   /   Sau làn khói',error?'Chưa mở được phim':'Cái hộp xôi',
+     panel('won',error?'Kẻ Gác Cổng':'Khứa Dũng   /   Sau làn khói',error?'Chưa mở được phim':'Cái bọc khăn',
        error?'Đã hạ Bảy Móc. Chọn Xem lại để phát phim lần nữa.':
-       '“Linh, giữ giùm tao cái hộp. Duy rửa sạch rồi nè… Nó còn quấn lại cọng thun hai vòng, y như bà Tư.”',
+       '“Linh. Tay Duy còn nắm cái bọc khăn của bà kìa. Nãy giờ nó đâu có buông.”',
        [['close','Về bảng'],['movie','Xem lại'],['start','Đánh lại']])
    };
    if(!G.Q444Fall){complete('error');return}

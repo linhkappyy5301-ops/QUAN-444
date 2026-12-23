@@ -75,3 +75,7 @@ Lm=11;n=int(Lm*R);s=.1*bp(rng.normal(size=n),500,2600)
 for _ in range(1500):
     j=rng.integers(0,n-1800);t=T(.04);f=rng.uniform(900,4200);s[j:j+len(t)]+=rng.uniform(.05,1)**3*np.sin(2*np.pi*f*t)*np.exp(-t*rng.uniform(110,260))
 k=int(.5*R);w=np.linspace(0,1,k);z=s[:-k].copy();z[:k]=z[:k]*w+s[-k:]*(1-w);ghi('mua',z,.5,'48k')
+# nhịp tim (thu qua máy quay) và cọng rau gãy
+t=T(1.1);h=lambda d,v:v*np.where(t>d,np.sin(2*np.pi*(52-14*np.clip(t-d,0,1))*(t-d))*np.exp(-np.clip(t-d,0,9)*19),0)
+ghi('tim',h(.02,1)+h(.3,.72)+.012*bp(rng.normal(size=len(t)),900,3000),.75)
+t=T(.16);ghi('rau',bp(rng.normal(size=len(t)),1400,7000)*np.exp(-t*85)+.5*bp(rng.normal(size=len(t)),500,2400)*np.exp(-np.clip(t-.022,0,1)*120)*(t>.022),.5)

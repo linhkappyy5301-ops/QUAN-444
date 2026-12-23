@@ -10,11 +10,11 @@ const say=[
  ['Bà Tư','Cúi xuống, con! Nắm tay bà. Bà kéo vô!'],
  ['QUÁI! lêDUY','Bà… tay bà trầy hết rồi kìa.'],
  ['Bà Tư','Xước chút xíu. Con ngồi đây, dựa vô lưng bà cho đỡ run.'],
- ['Bà Tư','Ăn miếng xôi nghen. Bà ém đậu ở dưới, tới đáy hộp mới ngon.'],
+ ['Bà Tư','Ăn miếng xôi nghen. Bà ém đậu ở dưới, tới đáy mới ngon.'],
  ['QUÁI! lêDUY','Con để bóp ngoài kia rồi, bà ơi.'],
- ['Bà Tư','Bà cho. Cái hộp thì nhớ đem lại nghen. Nắp hơi lỏng, bà quấn cọng thun hai vòng rồi đó.'],
- ['QUÁI! lêDUY','Dạ. Mai con ghé trả hộp. Bà chừa cho con một phần nữa nghen.'],
- ['Bà Tư','Ừ. Bà chừa.']
+ ['Bà Tư','Ăn đi. Ai bắt con trả hồi nào.'],
+ ['QUÁI! lêDUY','Dạ. Mai con ghé phụ bà dọn hàng nghen.'],
+ ['Bà Tư','Ừ. Bà chờ.']
 ];
 const css=`
 #sb14[open]{position:fixed!important;inset:0!important;display:block!important;margin:0!important;padding:0!important;max-width:none!important;max-height:none!important;width:100%!important;height:100dvh!important;background:#180f0b!important;border:0!important;color:#f4deb4;overflow:hidden!important;isolation:isolate;touch-action:none;user-select:none;font:normal clamp(17px,3.1vmin,26px)/1.15 BangDo444,sans-serif;box-sizing:border-box;--x:max(3vw,env(safe-area-inset-left),16px);--y:max(2.6dvh,env(safe-area-inset-top),12px);--b:max(3dvh,env(safe-area-inset-bottom),10px)}
@@ -68,7 +68,7 @@ function start(done,{standalone=false}={}){
  const outside=standalone||G.Q14Story?.previewing===true;
  const first=outside?-3:0;
  const arrival=[
-   ['Anh Dũng','Duy! Trên đầu mày kìa! Sao Băng Xé Trời!'],
+   ['Anh Dũng','Duy! Trên đầu em kìa! Sao Băng Xé Trời!'],
    ['Phương Linh','Anh Duy, né vô! Nó đập nát hết đường rồi!'],
    ['QUÁI! lêDUY','Anh bị kẹt ngoài này rồi. Hai người né trước đi!']
  ]; 
@@ -272,7 +272,7 @@ function start(done,{standalone=false}={}){
    p('#416655',-18,-3,18,-4,19,0,-19,2);l('#a3cd92',1.4,-16,-2,14,-3);
    p('#f0ddaf',-9,-3,-7,-7,-4,-7,0,-11,4,-9,10,-3);
    l('#e0b75f',2,-4,-5,5,-5);
-   if(speech>=5){l(ink,1.9,-5,-6,-5,12,1,12,0,-6);l("#df9760",1,-5,-6,-5,12,1,12,0,-6)}
+   if(speech>=99){l(ink,1.9,-5,-6,-5,12,1,12,0,-6);l("#df9760",1,-5,-6,-5,12,1,12,0,-6)}
    for(let j=0;j<2;j++)l('#f5dba495',1.1,-6+j*7,-12,-3+j*7+sin(t*2)*2,-17,-6+j*7,-25);
    c.restore()
   }

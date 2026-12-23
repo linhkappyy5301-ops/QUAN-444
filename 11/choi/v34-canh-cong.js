@@ -84,9 +84,9 @@ rach(f){const {a,put,go,cut}=f;
    if(t>2.2&&!this.back){this.back=1;for(const n of ['duy','linh','dung'])a[n].tilt=0;a.boss.pose='idle'}}},
  {w:'linh',t:'Nó xé cái gì vậy? Cả khoảng trời rách luôn rồi!',cam:[-.6,1.05,4.8]},
  {hold:1.9,cam:[-1.7,1.05,3.8],on(){go('boss',-2.55,1.5);a.boss.into=true;f.sound('dash')}},
- {w:'dung',t:'Nó chui qua bên kia rồi! Cái khe đang khép lại!',cam:[-.3,1.05,5],on(){a.boss.a=0;f.close=true}},
- {w:'duy',t:'Tao không để nó thoát đâu.',cam:[.1,.85,2.8]},
- {w:'linh',t:'Đi thì đi chung. Lần này không ai ở lại giữ cổng hết.',cam:[.9,.85,3]},
+ {w:'dung',t:'Khe đang khép lại! Mà ghe chỉ đợi tới sáng thôi Duy.',cam:[-.3,1.05,5],on(){a.boss.a=0;f.close=true}},
+ {w:'duy',t:'Chuyến sau mình về, anh Dũng.',cam:[.1,.85,2.8]},
+ {w:'linh',t:'Đi thì đi chung. Bỏ ảnh một mình em còn mệt hơn.',cam:[.9,.85,3]},
  {hold:2.3,cam:[-1.8,1,3.4],on(){for(const [n,sp] of [['duy',2.5],['linh',2.75],['dung',2.9]]){go(n,-2.55,sp);a[n].into=true}f.sound('dash')},tick(t){f.white=soft((t-1.45)/.8)}}
  ]}
 };

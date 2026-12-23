@@ -39,7 +39,11 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   const noi=()=>p.evaluate(()=>document.querySelector('#hem111')?.dataset.view==='intro'?document.querySelector('#hem111').dataset.noi:null);
   const film=async()=>{const seen=[];for(let i=0;i<900;i++){const n=await noi();if(!n)break;if(n==='giu'){if(seen.at(-1)!=='giu'){seen.push('giu');await p.keyboard.down('j')}await p.waitForTimeout(150);continue}if(seen.at(-1)==='giu')await p.keyboard.up('j');if(n==='im'){seen.at(-1)==='im'||seen.push('im');await p.waitForTimeout(100);continue}
    seen.push(n);await p.waitForTimeout(260);await p.keyboard.press('Enter');await p.waitForTimeout(40)}return seen};
+  // 11.8: bản lưu cũ chưa gặp Bà Tư ngoài hiên thì gặp trước, rồi mới ra cổng.
   await p.evaluate(()=>Q25Campaign.go('gate'));
+  await p.waitForFunction(()=>Q36Canh.active,null,{timeout:20000});
+  for(let i=0;i<400&&await p.evaluate(()=>Q36Canh.active);i++){await p.waitForTimeout(260);await p.keyboard.press('Enter')}
+  assert(await p.evaluate(()=>JSON.parse(Q98Save.local.getItem('qt444-mvs25')).seen.includes('hien')),'đã gặp bà ngoài hiên');
   await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.phim,null,{timeout:60000});
   const cong=await film();
   assert(cong.filter(n=>n==='tu').length>=5&&cong.includes('nho')&&cong.includes('giu')&&cong.filter(n=>n==='im').length>=8,'cảnh Bà Tư diễn trọn: '+cong);

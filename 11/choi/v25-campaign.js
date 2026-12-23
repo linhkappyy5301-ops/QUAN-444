@@ -13,7 +13,7 @@ const add=id=>{if(!has(id))s.seen.push(id)}
 let volatile=G.Q25Volatile,notice='',staging=false,inFrame=null,activeLine='',oldFocus=null
 const save=()=>{try{LS.setItem(K,JSON.stringify(s))}catch{volatile=true}}
 const b=D.createElement('dialog');b.id='story25';b.setAttribute('aria-label','Cốt truyện');D.body.append(b)
-const busy=()=>!!(b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active)
+const busy=()=>!!(G.Q36Canh?.active||b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active)
 const host=()=>D.fullscreenElement||D.body
 const clear=()=>{if(b.open)b.close();if(inFrame){inFrame.remove();inFrame=null}b.replaceChildren();G.clearKeys?.()}
 function display(html,bind,locked=false){
@@ -27,6 +27,7 @@ function message(top,head,text,yes,go,no='Về đảo',back=()=>{}){
 }
 const quiet=()=>{s.last=s.round;s.next=s.round+draw(3,5);save()}
 function scene(id,done=()=>{},record=true){
+ if(G.Q36Canh?.has(id)){if(!G.Q36Canh.play(id,()=>{activeLine='';if(record){add(id);save()}done()}))return false;activeLine=id;return true}
  if(!lines||lines.active)return false
  activeLine=id
  const ok=lines.play(id,out=>{
@@ -41,6 +42,10 @@ function start(){s.started=true;save()}
 function rescue(){
  s.fell=true;add('star');s.anchor=s.round;quiet()
 }
+// Ba lần ghé hàng xôi, mỗi lần chừng 20 giây, xen giữa các kèo. Tối ngoài hiên nối ngay sau lúc Linh hỏi "Anh hỏi bà chưa?".
+const XOI=['xoi1','xoi2','xoi3']
+const gheXoi=()=>G.Q36Canh&&!s.gate&&!has('hien')?XOI.find(id=>!has(id)):''
+function hoiBa(done=()=>{}){return scene('argue',()=>scene('hien',done))}
 function gateReady(){return s.fell&&has('argue')&&!s.gate}
 function meteor(){return !s.fell&&!first()&&s.round>=s.star&&s.round-s.last>=1}
 function rewind(title,id,retry){
@@ -66,6 +71,7 @@ function afterGate(){
 }
 function gate(){
  if(!gateReady())return
+ if(G.Q36Canh&&!has('hien'))return scene('hien',gate) // bản lưu cũ đã qua lời cãi nhau thì vẫn được gặp bà một tối
  if(!G.Q14Gate?.campaign(reason=>{
     if(reason==='exit'&&clock.read().due&&gateReady())withdraw(gate)
  }))notice='Đang mở cổng. Trở lại đảo để thử lại.'
@@ -107,13 +113,13 @@ function witness(ms){
  let key='',text=''
  if(s.fell&&!has('argue')&&!s.heard.includes('rice')&&h.hp/h.maxhp<.52){
    const val=Math.ceil(h.maxhp*.18)
-   h.hp=Math.min(h.maxhp,h.hp+val);key='rice';text='Bà Tư  ·  Ăn tới lớp đậu dưới đáy chưa con?   +'+val+' máu'
+   h.hp=Math.min(h.maxhp,h.hp+val);key='rice';text='Bà Tư  ·  Xôi bà để trong túi con đó, ăn đi con.   +'+val+' máu'
  }else if(dir&&!s.heard.includes('feet')){
-   key='feet';text='Anh Dũng  ·  Ba kèo liền lướt qua '+(dir===1?'phải':'trái')+'. Nó thuộc bài mày rồi đó.'
+   key='feet';text='Anh Dũng  ·  Ba kèo liền lướt qua '+(dir===1?'phải':'trái')+'. Nó thuộc bài em rồi đó.'
  }else if(s.gate&&has('chosen')&&!s.heard.includes('rail')){
    key='rail';text='Linh  ·  Ê Duy, lướt rồi bấm lần nữa. Chân còn chạm đất là mình dừng được.'
  }else if(s.gate&&!s.heard.includes('lid')){
-   key='lid';text='Anh Dũng  ·  Cái nắp lại sút rồi, Linh. Đưa anh cột cho.'
+   key='lid';text='Anh Dũng  ·  Cái bọc khăn hồi nãy có sáng lên không, Linh?'
  }else if(has('dance')&&!s.heard.includes('song')&&s.round>s.last){
    key='song';text='Linh  ·  Nhịp bốn quẹo trái… Ủa, sao cái loa nó hát lại giọng anh?'
  }
@@ -162,7 +168,9 @@ function island(){
  if(notice){G.Q14Open?.tip?.(notice);notice='';return}
  const id=pick()
  if(id==='star')return fall()
+ if(id==='argue')return hoiBa()
  if(id)return scene(id)
+ const xoi=gheXoi();if(xoi&&has('weeks')&&s.round>=1)return scene(xoi)
  if(s.gate&&has('chosen')&&!first()&&clock.read().turn>=42&&!s.invited){
     s.invited=true;save()
     message('Tiếng xích ngoài bến','Nó đang đợi','Tao biết vì sao Mắt Xanh kéo mày lên rồi. Tụi bây ra đây nghe nó nói đi.','Ra cổng',choose,'Để sau')
@@ -172,7 +180,7 @@ function deadline(){
  if(busy()||first())return
  // No rank, NPC affinity or collection gate on the first finale, including an all-jobs run.
  if(!s.fell)return fall(deadline)
- if(!has('argue'))return scene('argue',deadline)
+ if(!has('argue'))return hoiBa(deadline)
  if(!s.gate)return message('Ngày 28  ·  Mắt Xanh đang hút người','Cổng bị khóa','Bảy Móc đang giữ xích. Qua được hắn thì cả đội mới đối mặt với Mắt Xanh. Không cần đủ hạng.','Gặp Bảy Móc',gate,'')
  if(!has('chosen'))return scene('chosen',deadline)
  choose()
@@ -299,7 +307,7 @@ function line25(){
   {id:'weeks',name:'Bốn tuần',ok:has('weeks'),read:'weeks',left:soon,todo:'Mắt Xanh vừa để mắt tới ba đứa. Cứ nhận kèo hoặc làm việc lẻ.'},
   {id:'heart',name:'Trái tim nhỏ',ok:has('heart'),read:'heart',left:soon,todo:'Hòn đảo có gì đó đang đập dưới lòng đất. Làm thêm vài buổi để biết.'},
   {id:'star',name:'Sao băng',ok:s.fell,left:wait(s.star-n),todo:s.star>n?'Trời sắp có chuyện. Đi săn cho quen tay.':'Nhận kèo săn. Sao băng sẽ rơi giữa trận.'},
-  {id:'argue',name:'Trước Hẻm Trên Cao',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Giữ cái hộp vừa nhặt. Ba đứa sắp phải nói thẳng với nhau.'},
+  {id:'argue',name:'Trước Hẻm Trên Cao',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Ghé hàng xôi khi rảnh. Chú Sáu nói sắp có chuyến ghe về nhà.'},
   {id:'gate',name:'Kẻ Gác Cổng',ok:s.gate,read:'regret',left:0,go:'gate',cta:'Đấu Bảy Móc',todo:'Hạ Bảy Móc ở Hẻm Trên Cao để mở cổng. Thua thì lùi hai ngày rồi đánh lại.'},
   {id:'chosen',name:'Người được chọn',ok:has('chosen'),read:'chosen',left:Math.max(1,s.anchor+3-n,s.next-n),todo:'Cổng đã mở. Làm thêm vài buổi, câu trả lời sẽ tự tìm tới.'},
   {id:'first',name:'Đối mặt Mắt Xanh',ok:first(),read:s.branch,left:s.retry||m.due?0:wait(READY42-m.turn),go:'eye',cta:'Gặp Mắt Xanh',todo:s.retry||m.due||m.turn>=READY42?'Trùm cuối đang đợi ngoài cổng. Hạ nó là xong bốn tuần.':'Mắt Xanh lộ mặt ở tuần thứ tư. Tranh thủ luyện đội từ bây giờ.'},
@@ -345,7 +353,7 @@ function open(){
  const cta=(gateReady()?button('gate','Đấu Bảy Móc',true)+button('drill','Đấu tập trước'):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
    (first()&&award.collection().full?button('rematch',s.won?'Tái đấu':'Đưa cả đội về',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
    (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
- const extra={dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
+ const extra={xoi1:'Hàng xôi · Đếm lộn',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
  const side=s.seen.filter(k=>extra[k])
  for(const k of side)events[k]=()=>scene(k,open,false)
  const list=rows.map((r,k)=>{

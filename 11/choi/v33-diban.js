@@ -12,7 +12,7 @@ const SCENES={
   cast:{l:[-1.75],d:[-.85],a:[.1],c1:[1.05,0,NPC+'chu-bay.webp',74,-1],c2:[-2.75,.32,NPC+'ba-ve-chai.webp',68,-1],c3:[2.05,.34,OLD+'ghost/npc3.webp',62,1],o:[1.95]},
   lines:[
    ['l','Anh Duy, nhìn kìa. Tòa nhà thấp mà người đứng kế nó cao bằng cả cửa. Sao mỗi thứ lại một kiểu vậy?'],
-   ['a','Tụi nó như bị nhồi vô chung một chỗ, không ai chỉnh lại hết. Để tao hỏi thử người này.'],
+   ['a','Tụi nó như bị nhồi vô chung một chỗ, không ai chỉnh lại hết. Để anh hỏi thử người này.'],
    ['c','Quận 444 luôn tốt lên.','c1'],
    ['a','Bến tàu ở đâu, chú?'],
    ['c','Quận 444 luôn tốt lên.','c3'],
