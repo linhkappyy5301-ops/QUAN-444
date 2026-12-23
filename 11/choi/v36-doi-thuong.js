@@ -422,7 +422,7 @@ function choi(id,xong){
   if(!cam)cam=muon;else{const k=1-exp(-dt*2.5);cam=cam.map((v,n)=>v+(muon[n]-v)*k)}
   const z=cam[2],bien=canh.nen==='ben'?max(480,3.8*U):canh.nen==='trong'?max(480,3.6*U):489,cx=kep(cam[0],480-bien+480/z,480+bien-480/z),cy=kep(cam[1],H/2/z,H-H/2/z);
   c.save();c.translate(480,H/2);c.scale(z,z);c.translate(-cx,-cy);c.lineJoin='round';c.lineCap='round';
-  nen(t);const mat=b.cam==='mat';
+  nen(t);const mat=b.cam==='mat';if(!mat)G.Q38Sang?.tach(c);
   if(!mat){
    if(canh.nen==='hien'){hien(t);nguoi('tu',t);if(a.duy)nguoi('duy',t);roRau(t)}
    else{const k=U/132*1.02;if(canh.nen==='cho'&&!canh.trong){c.save();c.translate(480-.62*U,y);c.scale(k,k);xe(c,t);c.restore()}if(a.khoa)nguoi('khoa',t);for(const k of ['tu','ban'])if(a[k]&&(k==='tu'||abs(a[k].x+.45)<.2))nguoi(k,t);if(canh.nen==='cho'&&!canh.trong){c.save();c.translate(480-.42*U,y+5);c.scale(k*.86,k*.86);quay(c,id==='xoi1'?1:id==='n12'?2:id==='n29b'?3:0);c.restore()}if(canh.sau)doRoi(t);for(const k of ten)if(a[k].id!=null&&!(k==='ban'&&abs(a[k].x+.45)<.2))nguoi(k,t);for(const k of ['mx','sau'])if(a[k])nguoi(k,t);if(f.goi){const {p:pp}=ve(c),q=U/132;c.save();c.translate(480+f.goi*U,y);c.scale(q,q);if(canh.ghe){gheNho(c,0,2,1.12,'#9a2f22');goi(c,0,-31,1.1)}else{pp('#3a2517',-17,-34,17,-34,20,3,-20,3);pp('#7b522f',-20,-40,20,-40,20,-33,-20,-33);goi(c,0,-40,1.1)}c.restore()}for(const k of ['dung','linh','duy'])if(a[k])nguoi(k,t);canh.truoc?.(f,c,y,U,ve(c))}

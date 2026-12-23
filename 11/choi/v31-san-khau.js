@@ -150,7 +150,7 @@ function mount(land,{id,place,lines,still,hasGate}){
   cam+=(wantX-cam)*e;zoom+=(wantZ-zoom)*e;
   c.clearRect(0,0,W,H);c.save();
   c.translate(W/2+cam*(hasGate?0:1),floor);c.scale(zoom,zoom);c.translate(-W/2,-floor);
-  if(!hasGate)ground(t);
+  if(!hasGate){ground(t);G.Q38Sang?.tach(c)}
   for(const a of [...cast].sort((p,q)=>(p===sp)-(q===sp)))if(a.a>0)draw(a,t);
   c.restore();
   const map=(x,y)=>({x:W/2+cam*(hasGate?0:1)+(x-W/2)*zoom,y:floor+(y-floor)*zoom});
