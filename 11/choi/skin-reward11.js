@@ -116,7 +116,7 @@
   shown=null;pending.shift();persist();dlg.close();G.clearKeys?.();
   if(open){
    if(id===eye)G.Q27Skins.open(schedule,3);
-   else G.Q18Book.open(hero,undefined,id,schedule);
+   else G.Q18Book.open(hero,undefined,undefined,schedule); // không chọn sẵn, tránh lỡ tay thay cả bộ chiêu gốc
   }
   schedule()
  }

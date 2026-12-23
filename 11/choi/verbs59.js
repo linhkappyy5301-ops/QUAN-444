@@ -119,11 +119,21 @@
   if(id[0]==='@'&&G.Q16FX){
    const [who,key,j]=id.slice(1).split('|');
    const canvas=document.createElement('canvas');canvas.width=canvas.height=84;
-   const pen=canvas.getContext('2d'),tone=G.Q16FX.palette(+who)[0];
+   const pen=canvas.getContext('2d'),tone=G.Q27Skins?.kit(key,+who)?.color||G.Q16FX.palette(+who)[0];
    canvas.style.cssText='display:block;width:100%;height:100%;object-fit:contain';
    slot.b.style.setProperty('--v59-ink',tone);
-   G.Q16FX.draw(pen,{i:+who,id:key,kind:+j?'ult':'skill',height:46,x:26,y:65,
-     face:1,evo:true,step:2,progress:.40,still:true});
+   // Vẽ rộng rồi cắt sát hình: mỗi bộ chiêu có tâm khác nhau, vẽ thẳng vào ô thì bị cụt hoặc bé xíu.
+   const wide=document.createElement('canvas');wide.width=wide.height=420;
+   const w=wide.getContext('2d',{willReadFrequently:true});
+   G.Q16FX.draw(w,{i:+who,id:key,kind:+j?'ult':'skill',height:92,x:170,y:270,
+     face:1,evo:true,step:2,progress:.40,still:true,poseOnly:!!+j&&!!G.Q27Skins?.has(key)});
+   const d=w.getImageData(0,0,420,420).data;let x0=420,y0=420,x1=0,y1=0;
+   for(let y=0;y<420;y+=2)for(let x=0;x<420;x+=2)if(d[(y*420+x)*4+3]>70){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+   if(x1>x0&&y1>y0){const f=Math.min(74/(x1-x0+4),74/(y1-y0+4)),W=(x1-x0+4)*f,H=(y1-y0+4)*f;pen.imageSmoothingQuality='high';
+    const put=()=>pen.drawImage(wide,x0-2,y0-2,x1-x0+4,y1-y0+4,42-W/2,42-H/2,W,H);
+    // Cuộn phim gần như đen, viền sáng để không chìm vào ô.
+    if(key==='rap-deo-vai'&&+j){pen.shadowColor=tone;for(const [x,y] of [[2,0],[-2,0],[0,2],[0,-2]]){pen.shadowOffsetX=x;pen.shadowOffsetY=y;put()}pen.shadowColor='transparent'}
+    put()}
    slot.art.replaceChildren(canvas);return
   }
   const [color,face,shade,gleam]=signs[id];
@@ -135,7 +145,7 @@
  // The smallest touch key is 58 px. Keep full names in the accessible
  // label and title while fitting the engraved name on one line.
  const short18={
-  'Gọi long ảnh':'Long ảnh','Vương miện mưa tên':'Mưa tên','Song én báo xuân':'Song én',
+  'Mắc cạn trên trời':'Mắc cạn','Ba hồi phá cửa':'Phá cửa','Gọi long ảnh':'Long ảnh','Vương miện mưa tên':'Mưa tên','Song én báo xuân':'Song én',
   'Lục thủ thắp trời':'Lục thủ','Thiết giáp hộ thân':'Thiết giáp','Xé tầng âm':'Xé âm',
   'Trảo đào nở':'Trảo đào','Liềm vọng nguyệt':'Liềm trăng','Đèn dẫn hồn':'Dẫn hồn',
   'Cá nuốt triều':'Cá triều','Hàm lò vỡ':'Hàm lò','Bạc thay da':'Thay da',
@@ -179,6 +189,8 @@
    b.title=spec.name+' · '+spec.desc;
    slot.title=spec.name;slot.desc=spec.desc;
   }
+  // Tên dài thì thu chữ cho vừa ô, không để cụt.
+  const long=(slot.name.dataset.short||'').length;b.style.setProperty('--vua59',long>8?Math.max(.66,8.4/long).toFixed(2):'1');
   if(slot.last!==line){
    slot.label.textContent=line;
    slot.last=line;

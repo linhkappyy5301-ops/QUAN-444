@@ -75,7 +75,7 @@
  }
  function reloadLeft(){return film()?0:Math.max(0,readyAt-elapsed)}
  function caption(){
-  if(film())return 'CHỤP LIÊN TỤC';
+  if(film())return typeof U4!=='undefined'&&U4.touch?'CHỤP':'CHỤP LIÊN TỤC';
   return 'NẠP '+(Math.ceil(reloadLeft()*10)/10).toFixed(1).replace('.',',')+'s';
  }
 

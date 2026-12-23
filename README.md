@@ -2,6 +2,14 @@
 
 [Chơi bản 11.4](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
 
+## 11.4.1 (23/12/2026)
+
+- **Hết mờ trên điện thoại**: cảnh vẽ theo mật độ điểm ảnh thật của màn hình. Chế độ tiết kiệm pin không còn làm game tự hạ nét rồi kẹt luôn ở đó.
+- **Chiêu của Dũng**: áo gốc dùng lại chiêu gốc (Triệu hồi dị thể, Đổi dị thể). Màn tặng áo Rạp Đeo Vai không còn chọn sẵn việc thay cả bộ chiêu.
+- Ô chiêu: hình vừa ô, mỗi chiêu một hình, tên không bị cụt.
+- Bảng báo trong trận xếp thành cột, không đè lên nhau (`v32-xep.js`).
+- Kiểm tra: `node tests/net1141.cjs`.
+
 ## 11.4 (23/12/2026)
 
 - **Qua dị bản là vào truyện liền.** Hết cảnh rơi vào menu cũ, bấm nút tìm trận hay bị chèn bài tập. Vết rách che màn hình tới khi cảnh truyện thật sự lên.

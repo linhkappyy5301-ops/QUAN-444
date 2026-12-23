@@ -20,6 +20,18 @@
   const saved=room?null:JSON.parse(G.Q98Save.local.getItem(key));
   if(Array.isArray(saved))choices=saved.slice(0,names.length);
  }catch{}
+ // 11.4.1 · Màn tặng áo Chợ Tắt Đèn từng dẫn thẳng tới nút "Gắn cả bộ", nên nhiều người mất bộ chiêu gốc của
+ // Dũng mà không hay. Trả lại một lần cho ai không mặc áo Rạp Đeo Vai. Gắn lại trong Kho chiêu vẫn được giữ.
+ if(!room)try{
+  const store=G.Q98Save.local,once='q444-tra-chieu-dung';
+  if(!store.getItem(once)){
+   const row=choices[1];
+   if(Array.isArray(row)&&row.includes('rap-deo-vai')&&(store.getItem('q444-skin-dung-v1')||original)!=='rap-deo-vai'){
+    choices[1]=row.map(k=>k==='rap-deo-vai'?auto:k);store.setItem(key,JSON.stringify(choices))
+   }
+   store.setItem(once,'1')
+  }
+ }catch{}
  // Cache only immutable attribution. Progress may change during a session.
  const owners=new Map();
  function belongs(i,k){

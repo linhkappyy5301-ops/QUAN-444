@@ -51,12 +51,14 @@
  let spare;const asked=new Promise(go=>{spare=go});
  G.Q30Spare={need:()=>spare(true),skip:()=>spare(false),asked};
 
- const steps=[1,.82,.66],KEY='q444-net-v30';
- let level=0,slow=0,fast=0,last=0,since=0,frames=0,sum=0;
- try{level=Math.max(0,Math.min(2,parseInt(localStorage.getItem(KEY),10)||0))}catch{}
+ // 11.4.1 · Màn điện thoại vẽ theo mật độ điểm ảnh thật (trước đây chỉ 1 điểm cho 2-3 điểm màn hình nên nhìn mờ).
+ // Máy yếu thì hạ từng nấc, nhưng không bao giờ dưới nét gốc và không nhớ sang lần chơi sau.
+ // Chế độ tiết kiệm pin khóa 30 hình/giây: hạ nét không giúp gì, nên hạ thử một nấc mà không nhanh hơn thì trả lại.
+ const steps=[1,.84,.7];
+ let level=0,slow=0,fast=0,last=0,since=0,frames=0,sum=0,before=0,capped=false;
+ try{localStorage.removeItem('q444-net-v30')}catch{}
  function change(n){
   level=n;slow=fast=0;since=performance.now();
-  try{localStorage.setItem(KEY,String(n))}catch{}
   if(typeof u4Fit==='function')u4Fit();
  }
  function watch(ms){
@@ -66,9 +68,14 @@
   frames++;sum+=dt;
   if(sum<1500)return;
   const mean=sum/frames;frames=sum=0;
-  if(ms-since<3500)return;
-  if(mean>25){slow++;fast=0;if(slow>=2&&level<2)change(level+1)}
-  else if(mean<17.6){fast++;slow=0;if(fast>=20&&level>0)change(level-1)}
+  if(ms-since<2500)return;
+  if(before){
+   // Vừa hạ một nấc: có nhanh hơn thật không?
+   const helped=mean<before*.93;before=0;
+   if(!helped){capped=true;change(level-1);return}
+  }
+  if(mean>25&&!capped){slow++;fast=0;if(slow>=2&&level<2){before=mean;change(level+1)}}
+  else if(mean<18.5){fast++;slow=0;if(fast>=6&&level>0)change(level-1)}
   else slow=fast=0;
  }
  requestAnimationFrame(watch);

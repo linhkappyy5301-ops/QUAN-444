@@ -130,3 +130,9 @@ body.u4touch #app #viewport #u4 #u4cluster button.u4sup small {
 body.u4touch #app #viewport #u4 #u4cluster button#u4attack small {
  font-size:14px!important;letter-spacing:.02em!important
 }
+
+/* 11.4.1 · Ô chiêu trên điện thoại: hình và tên nằm giữa ô, tên dài tự thu nhỏ. */
+body.u4touch #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1){grid-template-columns:minmax(0,1fr)!important;justify-items:center!important}
+body.u4touch #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1) :is(.v59-icon,span,small){justify-self:center!important;margin-inline:auto!important}
+body.u4touch #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1) span[data-short]{width:100%;max-width:100%;overflow:visible!important}
+body.u4touch #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1) span[data-short]::after{font-size:calc(13px*var(--vua59,1))!important}

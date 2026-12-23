@@ -104,3 +104,5 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Story dialogue is always people standing together in the city with speech bubbles, never a bare text box. Main story: `Q31Stage` (`v31-san-khau.js`) inside `Q25Lines`. Other worlds: `Q31Bong` (`v31-bong.js`) plus the world's own renderer (`di-ban-cu/choi/old11.js`, `low-poly/thoai.js`). Gate scene: `people()` in `v10-hem.js`.
 - Rift lines live in the world where they are spoken, not in `rift11.js`. Retry after a loss skips the talk.
 - Test: `tests/diban114.cjs` walks the whole chapter.
+- 11.4.1: touch canvas renders at device density (`u4Fit`, up to 1.5 MP) and never below 1:1. `v30-nhe.js` steps down only if it measurably helps and never persists it: iOS low-power mode caps at 30 fps, which is not a slow device.
+- 11.4.1: a hero in the original outfit must get the original skills unless the player binds another kit in Kho chiêu. Never preselect a kit there from a gift screen. Skill tiles crop to the drawn art (`verbs59.js`). In-fight notices go in the `ids` list of `v32-xep.js`.
