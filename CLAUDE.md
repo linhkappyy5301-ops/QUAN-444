@@ -159,3 +159,12 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Tiers 0-3 (`nac`); 3 = off. Phones start at 1. CPU renderers keep the old picture. A 30 fps lock is not a slow device: if stepping all the way down does not help, the old tier returns. `v30-nhe.js` waits for this governor.
 - Setting: "Ánh sáng nâng cao" in Cài đặt, key `q444-gpu-v1` (device-wide, not per account). Dev: `Q38Sang.chon('on'|'off'|'auto')`.
 - Never sharpen or rim-light ink lines. Real fps on phones has not been measured. Test: `tests/anhsang131.cjs`.
+
+## 13.2 (24 Dec 2026, owner asked; branch `nang-cap/132`, contains 13.1, NOT merged)
+- `v39-tai.js` must stay the first script: it queues every image requested during boot (150+, 32 MB) and loads them after the title is up, sooner when code asks for them. Images for the title (`/island/`) go first. A new title-screen image needs `fetchPriority='high'`.
+- `zzfx.js` (ZzFX, MIT, licence kept in the file) + `v39-tieng.js`: jump replaces the old beep; hit, kill and landing get a short extra layer. Uses the game's audio context and mute. Nothing is added on Day 29. Switch in Cài đặt, key `q444-zzfx-v1` (device-wide).
+- `v39-ro.js`: names and health bars of enemies close together stack upwards. Drawing only.
+- The player never turns transparent: invulnerability blinks the ring under the feet. Faded buildings are drawn behind the player. Gate plaques fade while fighting next to them.
+- `v15-team.js`: the flat patch on Duy's trousers is filled with cloth from the owner's drawing (`weave`); Duy leans into the run. Same art, no redrawing.
+- Bà Tư and the cart keep their drawing: the owner does not want them redrawn by code.
+- Test: `tests/ro132.cjs`.

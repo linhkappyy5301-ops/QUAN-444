@@ -894,8 +894,8 @@ function actor57(i,o,t,q,pose,h,moving,alpha,isPlayer=false,ally=false){
  ctx.restore();
 }
 
-function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);const infant=i===6;shadow3(o.x,o.y,infant?11:isPlayer?19:16);if(isPlayer){globalThis.Q802Quay?.key(q,i);if(shield)light(q[0],q[1]-(infant?16:30),infant?26:45,i===2?Q30He.color('#afe9ff')+'65':'#afe9ff65');const tint=globalThis.Q59FX?.cosmetic?.(i)?.[0]||(i===2?Q30He.color(chars[2].color):chars[i].color);if(over)light(q[0],q[1]-30,54,tint+'55');let gp=pr(o.x,o.y);ctx.strokeStyle=tint;ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],infant?15:21,infant?7:10,0,0,7);ctx.stroke()}
- let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);actor57(i,o,t,q,pose,h,moving,isPlayer&&o.inv>0&&Math.floor(t*19)%2?.65:1,isPlayer);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
+function drawPerson(i,o,t,isPlayer=false){let q=pr(o.x,o.y,o.z||0);const infant=i===6;shadow3(o.x,o.y,infant?11:isPlayer?19:16);if(isPlayer){globalThis.Q802Quay?.key(q,i);if(shield)light(q[0],q[1]-(infant?16:30),infant?26:45,i===2?Q30He.color('#afe9ff')+'65':'#afe9ff65');const tint=globalThis.Q59FX?.cosmetic?.(i)?.[0]||(i===2?Q30He.color(chars[2].color):chars[i].color);if(over)light(q[0],q[1]-30,54,tint+'55');let gp=pr(o.x,o.y);const chop=o.inv>0&&Math.floor(t*19)%2;ctx.strokeStyle=chop?'#fff6d8':tint;ctx.lineWidth=chop?3:1.7;ctx.beginPath();ctx.ellipse(gp[0],gp[1],infant?15:21,infant?7:10,0,0,7);ctx.stroke()} // 13.2: lúc miễn đòn thì vòng chân chớp, người không mờ đi
+ let moving=isPlayer?Math.hypot(o.vx,o.vy)>8:true,pose=charPose(i,moving,isPlayer?o.ground:true,isPlayer&&o.attack>0,isPlayer&&over>0),h=q444SpriteH(pose);actor57(i,o,t,q,pose,h,moving,1,isPlayer);if(!isPlayer)label(o.x,o.y,h/IZOOM+8,chars[i].name,chars[i].color,9)}
 // Keep parked bikes visible as cover, but ease them back under a nearby fighter.
 function streetCover60(b,t){
  if(globalThis.Q90Block?.lot(b,t))return;
@@ -921,7 +921,7 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
   const d=depth(b.x,b.y+b.d);
   const behind=quay?.occludes(b);
   const veiled=!behind&&globalThis.Q90Lens?.cover(b);
-  if(behind&&d>=leader)leader=d+.01;
+  if((behind||veiled)&&d>=leader&&d<leader+260)leader=d+.01; // nhà đã làm mờ thì không phủ lên người chơi
   queue.push({d,fn:()=>{
    if(veiled){ctx.save();ctx.globalAlpha*=.28}
    try{streetCover60(b,t);if(!behind&&!veiled){quay?.frontage(b,t);globalThis.Q94Ward?.foundation(b)}}

@@ -164,15 +164,26 @@
   // Keep only the hem that ought to travel with each leg. Otherwise an
   // adjacent strip of cotton appears in the air at the top of the knee.
   const trouser=r.trouser;
+  function weave(j,shape,tiles,edge){
+   const part=p.thigh[j],c=part.cv.getContext('2d');c.save();c.setTransform(1,0,0,1,-part.x,-part.y);
+   clip(c,shape);c.clip();c.clearRect(part.x,part.y,part.cv.width,part.cv.height);clip(c,r.thigh[j]);c.clip();
+   c.fillStyle=trouser;c.fillRect(part.x,part.y,part.cv.width,part.cv.height);
+   for(const [a,b,w,h,x,y] of tiles)c.drawImage(r.im,a-r.x,b-r.y,w,h,x,y,w*1.05,h*1.05);
+   for(let i=0;i<edge.length-2;i+=2)line(c,edge[i],edge[i+1],edge[i+2],edge[i+3],9,'#17100c');
+   c.restore();
+  }
   if(r.name==='duy'){
-   mend(p.thigh[0],[64,335,144,335,125,370,89,377],trouser);
-   mend(p.thigh[1],[200,329,235,329,235,375,217,378,207,364],trouser);
+   // 13.2: chỗ bàn tay che ống quần được vá bằng chính vải trong tranh, nằm gọn trong ống, có viền mực. Trước là một mảng màu phẳng.
+   weave(0,[64,335,144,335,125,370,89,377],[[168,372,38,46,62,330],[168,372,38,46,98,330]],[96,343,86,371]);
+   weave(1,[200,329,235,329,235,375,217,378,207,364],[[168,376,30,40,198,340]],[214,331,219,378]);
+   // Sợi mực mảnh và mẩu da còn sót ở mép áo sau khi tách tay ra.
+   mend(p.collar,[30,213,57,213,60,290,93,299,92,304,111,337,116,350,30,350],null);
    mend(p.thigh[1],[142,370,155,364,161,410,159,444,140,444],null);
    mend(p.shoe[1],[145,469,158,469,158,522,145,522],null);
   }
   if(r.name==='quai'){
-   mend(p.thigh[0],[364,329,420,321,399,374,367,377],trouser);
-   mend(p.thigh[1],[501,308,530,308,526,377,494,375],trouser);
+   weave(0,[364,329,420,321,399,374,367,377],[[384,378,40,40,362,322],[384,378,40,40,398,322]],[398,346,366,381]);
+   weave(1,[501,308,530,308,526,377,494,375],[[466,372,36,44,494,318]],[511,316,506,377]);
    mend(p.shoe[1],[430,443,440,443,440,522,430,522],null);
    mend(p.shoe[0],[431,443,439,443,439,522,431,522],null);
   }
@@ -296,6 +307,7 @@
   }else if(m.striding){
    const power=m.run*(action==='walk'?.45:1);
    m.tilt+=(s.drive-19)*power*.009+(wild?.05:0)*power;
+   if(!i)m.tilt+=power*(action==='walk'?.05:.105); // 13.2: Duy chúi người theo đà chạy
    m.sink+=(rate-1)*power*12*cos(m.phase*2*TAU);
    m.axis+=power*3*swing;
   }else if(m.dash){

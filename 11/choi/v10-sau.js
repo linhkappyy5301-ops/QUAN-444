@@ -11,7 +11,7 @@
  const gain={suck:.34,dial:.36,answer:.24,leads:.27,tick:.13},sounds={},pcm={},playing=new Set();
  let ctx;
  for(const name of Object.keys(gain)){
-   const a=sounds[name]=new Audio();a.preload='auto';a.src='v10-private/sau/'+name+'.wav';
+   const a=sounds[name]=new Audio();a.preload='none';addEventListener('load',()=>setTimeout(()=>{a.preload='auto'},4000),{once:true});a.src='v10-private/sau/'+name+'.wav';
  }
  function prime(){
    if(ctx||location.protocol==='file:')return;

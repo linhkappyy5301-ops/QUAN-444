@@ -180,7 +180,7 @@
  }
  function image(file) {
    return new Promise((resolve,reject) => {
-     const img = new Image();
+     const img = new Image();img.fetchPriority='high'; // hình của bìa và đảo: màn đầu cần trước nhất
      img.alt = ''; img.draggable = false; img.decoding = 'async';
      img.onload = () => resolve(img);
      img.onerror = () => reject(new Error('Missing '+file));

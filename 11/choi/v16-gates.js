@@ -237,6 +237,12 @@
  }
  function plaque(c,x,y,text,k=1,maxWidth=167){
   if(c===ctx&&G.Q38Sang?.hoan(()=>plaque(c,x,y,text,k,maxWidth)))return;
+  // Đang đánh sát cổng thì biển tên cổng lui lại, nhường chỗ cho người và quái.
+  const vuong=c===ctx&&typeof mode==='string'&&mode==='play'&&enemies.some(e=>!e.dead&&dist(e,player)<220)&&(()=>{const p=pr(player.x,player.y,player.z||0);return Math.abs(p[0]-x)<120&&Math.abs(p[1]-60-y)<130})();
+  if(vuong){c.save();c.globalAlpha*=.3;try{return plaque0(c,x,y,text,k,maxWidth)}finally{c.restore()}}
+  return plaque0(c,x,y,text,k,maxWidth);
+ }
+ function plaque0(c,x,y,text,k=1,maxWidth=167){
   c.save();c.translate(x,y);c.scale(k,k);
   c.font='16px ButDe444, sans-serif';c.textBaseline='middle';c.textAlign='center';
   const w=min(maxWidth,c.measureText(text).width+30)*.5;
