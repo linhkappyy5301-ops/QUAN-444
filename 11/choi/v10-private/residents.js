@@ -61,15 +61,15 @@
  let tooth;
  function printGrain(c){
   if(tooth)return tooth;
-  const cv=document.createElement('canvas');cv.width=cv.height=43;
-  const b=cv.getContext('2d');
+  const cv=document.createElement('canvas');cv.width=cv.height=86;
+  const b=cv.getContext('2d');b.scale(2,2);
   let seed=444;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   for(let i=0;i<231;i++){
    const x=43*rnd(),y=43*rnd(),n=rnd()**9*8;
    b.beginPath();b.moveTo(x,y);b.lineTo(x+1+n,y-n*.81);
    b.lineWidth=.5+rnd()*.87;b.strokeStyle=i%3?'#11070661':'#f9c78258';b.stroke()
   }
-  return tooth=c.createPattern(cv,'repeat')
+  tooth=c.createPattern(cv,'repeat');tooth.setTransform?.(new DOMMatrix([.5,0,0,.5,0,0]));return tooth
  }
  function painter(c,id,phase,state,blink){
   const [shape,color,hair,hat,prop,look]=profiles[id];
@@ -409,7 +409,7 @@
   });
  }
  // Cache only poses that actually appear. No cache key depends on frame time.
- const cache=new Map(),MAX=90, W=150,H=180;
+ const to2=[],cache=new Map(),MAX=90, W=150,H=180;
  const mq=G.matchMedia?.('(prefers-reduced-motion:reduce)');
  const indexFor=key=>actorIds[key]??portraitIds[key]??-1;
  function draw(c,x,y,h,id,t,walk=false,face=1,pose){
@@ -419,17 +419,22 @@
   const state=quiet?'idle':pose||(walk?'walk':'idle');
   const steps=state==='idle'?12:8;
   const frame=quiet?0:Math.floor((t*(walk?9.5:state==='idle'?4:7)+id*3.57)%steps);
-  const key=id+state+frame;
+  // 13.6: cảnh truyện phóng người lên to thì khắc lại ở cỡ to, không kéo giãn tấm nhỏ cho rỗ nét.
+  const M=c.getTransform(),to=h/172*Math.hypot(M.c,M.d),K=to>2.6?4:to>1.25?2:1;
+  const key=id+state+frame+(K>1?'x'+K:'');
   let cv=cache.get(key);
   if(!cv){
-   if(cache.size>=MAX){const first=cache.keys().next().value;cv=cache.get(first);cache.delete(first)}
-   else {cv=document.createElement('canvas');cv.width=W;cv.height=H}
-   const g=cv.getContext('2d');g.clearRect(0,0,W,H);g.save();g.translate(W/2,H-1);
+   if(K===1&&cache.size>=MAX){const first=cache.keys().next().value;cv=cache.get(first);cache.delete(first)}
+   else if(K>1&&to2.length>=18){const cu=to2.shift();cv=cache.get(cu);cache.delete(cu)}
+   if(!cv){cv=document.createElement('canvas')}
+   if(cv.width!==W*K){cv.width=W*K;cv.height=H*K}
+   if(K>1)to2.push(key);
+   const g=cv.getContext('2d');g.setTransform(K,0,0,K,0,0);g.clearRect(0,0,W,H);g.save();g.translate(W/2,H-1);
    painter(g,id,frame*TAU/steps,state,state==='idle'&&frame===8);g.restore();
    cache.set(key,cv);
   }
   c.save();c.translate(x,y);c.scale((face<0?-1:1)*h/172,h/172);
-  c.imageSmoothingEnabled=true;c.drawImage(cv,-W/2,1-H);c.restore();return true
+  c.imageSmoothingEnabled=true;c.drawImage(cv,-W/2,1-H,W,H);c.restore();return true
  }
  G.V10Residents=Object.freeze({draw,indexFor,
   print(c,id,phase,state,blink=false){c.save();painter(c,id,phase,state,blink);c.restore()},

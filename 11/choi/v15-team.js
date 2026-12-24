@@ -364,7 +364,11 @@
   const a=r.legs[j], [hx,hy,kx,ky,ax,ay,lo,hi]=a, fac=r.unit;
   const base=(hy-r.y)/fac,thick=(518-ay)/fac;
   let b;
-  if(m.striding)b=G.V10Motion.stepFoot(m,j,base,(ax-lo)/fac,(hi-ax)/fac,thick);
+  if(m.sit){
+   // 13.6: ngồi và quỳ bằng đúng chân trong tranh, gập ở gối.
+   const x=m.axis+(j?15:-13),y=base+m.sink;
+   b=m.sit==='quy'?[x,y,x+(j?56:44),y-(j?26:16),x+(j?84:62),400-thick,0]:[x,y,x+(j?66:58),y+(j?3:9),x+(j?70:61),400-thick,0];
+  }else if(m.striding)b=G.V10Motion.stepFoot(m,j,base,(ax-lo)/fac,(hi-ax)/fac,thick);
   else if(m.planted){
    b=G.V10Motion.brace(m,j,base,thick);
    b[4]+=(j?1:-1)*m.stance;b[2]+=(j?1:-1)*m.stance*.57;
@@ -374,7 +378,7 @@
    const x=m.axis+side*18,y=base+m.sink,X=side*(31+(j?45:74)*bend+21*m.land)+(m.dash?-45:0),Y=400-thick-bend*(j?22:52);
    b=[x,y,(x+X)*.5+15+24*bend+16*m.land,(y+Y)*.5-(j?22:-8)*bend,X,Y,bend*(j?-.15:.85)];
   }
-  if(m.striding&&m.run<.58){
+  if(m.striding&&m.run<.58&&!m.sit){
    const rest=[(hx-r.bx)/fac,base,(kx-r.bx)/fac,(ky-r.y)/fac,(ax-r.bx)/fac,(ay-r.y)/fac];
    const amount=smooth(m.run/.58);
    for(let i=0;i<6;i++)b[i]=mix(rest[i],b[i],amount);
@@ -432,9 +436,13 @@
    u=x+(j?40:-57)*lift;v=y+53-22*lift;
    X=u+(j?52:-20);Y=v+(j?-39:42)-16*lift+m.aim*.36;
   }
+  if(m.sit&&m.i===0){ // tay gác lên đùi
+   u=x+(j?4:2)*f;v=y+56*f;X=r.bx+(j?64:26)*f;Y=r.y+(j?246:252)*f;
+  }
   [x,y,u,v,X,Y]=join(m,'tay'+j,[x,y,u,v,X,Y]);
   const tone=r.trim?.cloth||(m.evo?'#413330':'#53492f');
-  backing(c,x,y,r.bx+(j?19:-19),y+15,m.striding?38:51,tone);
+  // 13.6: lúc chạy và ngồi, miếng lót vai thò ra thành đốm xanh trên ngực áo; kéo vào dưới ống tay.
+  backing(c,x,y,r.bx+(j?19:m.striding?-52:-19),y+(m.striding&&!j?9:15),m.striding?38:51,tone);
   backing(c,x,y,u,v,45,tone);backing(c,u,v,X,Y,37,tone);
   link(c,p.upper,sx,sy,ex,ey,x,y,u,v);link(c,p.lower,ex,ey,wx,wy,u,v,X,Y);
   const a=Math.atan2(Y-v,X-u)-Math.atan2(wy-ey,wx-ex);
@@ -570,7 +578,7 @@
  const sadForms={};
  function sad(n){
   if(n===1)return null;let r=sadForms[n];
-  if(!r&&forms[n].p){r=sadForms[n]={...forms[n],p:null};const im=r.im=new Image();G.Q30Img(im,'v10-private/team15/'+r.name+'-buon.png?v=1330').then(ok=>{if(ok)prepare(r)})}
+  if(!r&&forms[n].p){r=sadForms[n]={...forms[n],p:null};const im=r.im=new Image();G.Q30Img(im,'v10-private/team15/'+r.name+'-buon.png?v=1360').then(ok=>{if(ok)prepare(r)})}
   return r?.p?r:null;
  }
  const net=new Map();
@@ -602,7 +610,7 @@
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
    const s=height/(518-r.y);
    c.scale(s*face,s);c.translate(-r.bx,-518);
-   if(still&&!portrait||move==='idle'&&o.i!==2&&!easing){
+   if((still&&!portrait||move==='idle'&&o.i!==2&&!easing)&&!o.sit){
     const rest={t:still?0:t,i:o.i,evo:n===1,run:0,phase:0,snap:0,wind:0,dash:0,hit:0,k:0,act:0};
     choreograph(rest,o,'idle');
     if(!still){
@@ -635,7 +643,9 @@
     m.striding=true;
     m.sink-=2.4*sin(t*2.52+1.4)*(1-m.run);
    }
+   if(o.sit)Object.assign(m,{striding:true,run:0});
    choreograph(m,o,move);
+   if(o.sit){m.sit=o.sit;m.sink=(o.sit==='quy'?88:66)*(n===1?1.04:1);m.axis=0;m.tilt=o.sit==='quy'?.1:.02}
    if(charge)c.translate(0,-43*charge*r.unit);
    const gait=G.Q20Clock?.bowGait(o);
    let lower=m;

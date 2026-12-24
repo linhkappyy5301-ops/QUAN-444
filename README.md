@@ -1,6 +1,12 @@
-# QUẬN 444 · 13.5
+# QUẬN 444 · 13.6
 
-[Chơi bản 13.5](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.6](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 13.6 (25/12/2026)
+
+- Mặt buồn, dáng ngồi và dáng quỳ dùng lại nét của tranh gốc.
+- Đồ vật trong cảnh truyện có bóng khối và thớ khắc, khói và sao băng vẽ lại, cư dân hết rỗ khi máy lại gần.
+- Hình truyện trên điện thoại cao hơn, bớt khoảng đen.
 
 ## 13.5 (24/12/2026)
 

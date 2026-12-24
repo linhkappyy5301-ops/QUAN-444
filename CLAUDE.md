@@ -191,3 +191,13 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Heroes: `Q15Team.join` keeps the difference between two moves and lets it decay (20 ms into attacks, 55 ms otherwise). Drawing only. Outfits with painted strike cels (e.g. Thiên Mệnh) still cut between cels.
 - Falls start from the monster's last live pose (`Q14Beasts.last`).
 - Test: `tests/muot135.cjs`.
+
+## 13.6 detail pass (25 Dec 2026, branch until the owner says yes)
+- Sad faces (`*-buon`) are rebuilt from the normal 3x faces: only brows, lids and mouth differ, with strokes as heavy as the original. Never hairline strokes.
+- `Q15Team.draw({sit:'ngoi'|'quy'})` bends the real drawn legs. Never draw flat polygon legs over a hero.
+- Story props go through `ve(g)` in `v36-doi-thuong.js`: shading, carved grain (`van`), uneven outline. Steam is `khoi`. New props use these helpers.
+- `v10-private/residents.js` re-carves a figure at 2x or 4x when a camera draws it large (at most 18 large tiles kept).
+- Close-ups soften the backdrop slightly (`mem`, at most .42). The owner dislikes blur: do not raise it.
+- Portrait phones: story picture is 150vw tall (`.canh36`, `.canh37`).
+- What code cannot fix is listed for ChatGPT in `docs/nho-chatgpt/README.md`.
+- Test: `tests/soi136.cjs`.

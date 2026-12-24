@@ -23,7 +23,7 @@ function play(xong){
  let H=540,U=132,cam=0,het=false,raf=0,truoc=0,t=0,gan=0,sau=1.2,dem=0,ket=0,im=false,rung=0,buoc=0;
  const giu={trai:0,phai:0,danh:0},d={x:0,f:-1,cy:0,chuyen:false,k:9,trung:false,nghi:0,mau:1,dau:0},bong=[],manh=[];
  const dat0=()=>.72*H;
- function co(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=min(2,G.devicePixelRatio||1,1900/w);cv.width=Math.round(w*k);cv.height=Math.round(h*k);H=max(411,min(1200,h/w*960));U=min(.3*H,300);c.setTransform(cv.width/960,0,0,cv.height/H,0,0)}
+ function co(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const k=min(2,G.devicePixelRatio||1,1900/w);cv.width=Math.round(w*k);cv.height=Math.round(h*k);H=max(411,min(1440,h/w*960));U=min(.3*H,300);c.setTransform(cv.width/960,0,0,cv.height/H,0,0)}
  function dong(){if(het)return;het=true;cancelAnimationFrame(raf);nay=null;tieng.het();G.removeEventListener('resize',co);G.removeEventListener('blur',buong);for(const k of ['keydown','keyup'])G.removeEventListener(k,phim,true);
   if(nhac)nhac.muted=cu;if(M){M.lastLevel=null;G.Q4Music.refresh?.(true)}root.close();root.remove();G.clearKeys?.();xong?.()}
  const buong=()=>{giu.trai=giu.phai=giu.danh=0};

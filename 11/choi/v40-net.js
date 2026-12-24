@@ -10,7 +10,7 @@
  G.Q40Net=path=>{
   if(it||!CO.has(path))return null;
   let k=kho.get(path);
-  if(!k){const im=new Image();k={im,ok:false};kho.set(path,k);im.v10Inked=true;im.decoding='async';im.src='net40/'+(tay&&!path.includes('team15')?'nho-':'')+path.replace(/^v10-private\/|\.\w+$/g,'').replace(/\//g,'-')+'.webp?v=1330';
+  if(!k){const im=new Image();k={im,ok:false};kho.set(path,k);im.v10Inked=true;im.decoding='async';im.src='net40/'+(tay&&!path.includes('team15')?'nho-':'')+path.replace(/^v10-private\/|\.\w+$/g,'').replace(/\//g,'-')+'.webp?v='+(path.includes('-buon')?1360:1330);
    im.decode().then(()=>{k.ok=true},()=>{})}
   k.luc=++nhip;
   if(k.ok&&!path.includes('team15')){const co=[...kho].filter(([p,v])=>v.ok&&!p.includes('team15'));if(co.length>2){co.sort((x,y)=>x[1].luc-y[1].luc);co[0][1].im.src='';kho.delete(co[0][0])}}
