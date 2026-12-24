@@ -9,7 +9,7 @@ const G=globalThis,D=document,{sin,min,max,abs,PI,exp,random}=Math;
 const kep=(v,a=0,b=1)=>max(a,min(b,v)),em=v=>{v=kep(v);return v*v*(3-2*v)};
 const RONG=5.2,TOI=33,NHO=3.55,NGUOI=[0,1,5,9,12,20,27];
 let nay=null;const anh={};
-function tranh(k){let i=anh[k];if(!i){i=anh[k]=new Image();i.src='v10-private/'+k+'.webp'}return i}
+function tranh(k){let i=anh[k];if(!i){i=anh[k]=new Image();i.src='v10-private/'+k+'.webp'}return globalThis.Q40Net?.('v10-private/'+k+'.webp')||i}
 function play(xong){
  if(nay||!G.V10Residents||!G.Q15Team)return false;
  const quiet=!!(G.V10Camera?.still?.()||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still')||matchMedia('(prefers-reduced-motion:reduce)').matches);

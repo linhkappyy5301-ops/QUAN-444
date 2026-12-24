@@ -59,9 +59,9 @@
  function cut(r,poly){
   const a=poly.filter((_,i)=>!(i&1)),b=poly.filter((_,i)=>i&1);
   const x=Math.min(...a),y=Math.min(...b),cv=document.createElement('canvas');
-  cv.width=Math.max(...a)-x;cv.height=Math.max(...b)-y;cv.v10Inked=true;
-  const g=cv.getContext('2d');g.translate(-x,-y);clip(g,poly);g.clip();g.drawImage(r.im,r.x,r.y);
-  return {cv,x,y};
+  const k=r.k||1,w=Math.max(...a)-x,h=Math.max(...b)-y;cv.width=w*k;cv.height=h*k;cv.v10Inked=true;
+  const g=cv.getContext('2d');g.scale(k,k);g.translate(-x,-y);clip(g,poly);g.clip();g.drawImage(r.im,r.x,r.y,r.im.naturalWidth/k,r.im.naturalHeight/k);
+  return {cv,x,y,w,h,k};
  }
  function prepare(r){
   const p={};for(const key of ['head','collar','flap','upper','lower','fist','pack','lens','sleeve','bow','forearm']){
@@ -77,10 +77,10 @@
   // Under the source hands, draw only the occluded strip of garment. Otherwise
   // the still shutter hand would appear a second time when the camera is raised.
   function mend(part,shape,color,texture){
-   const c=part.cv.getContext('2d');c.save();c.setTransform(1,0,0,1,-part.x,-part.y);
-   clip(c,shape);c.clip();c.clearRect(part.x,part.y,part.cv.width,part.cv.height);
+   const c=part.cv.getContext('2d');c.save();c.setTransform(part.k,0,0,part.k,-part.x*part.k,-part.y*part.k);
+   clip(c,shape);c.clip();c.clearRect(part.x,part.y,part.w,part.h);
    if(color){
-    c.fillStyle=color;c.fillRect(part.x,part.y,part.cv.width,part.cv.height);
+    c.fillStyle=color;c.fillRect(part.x,part.y,part.w,part.h);
     if(texture)texture(c);
    }
    c.restore();
@@ -88,7 +88,7 @@
   // The two trailing scarves turn behind the shoulder even at rest. Keep an
   // intact copy for still mode and remove the loose ends from the moving cel.
   if(p.flap){
-   const X=r.x+r.im.naturalWidth,Y=r.y+r.im.naturalHeight;
+   const X=r.x+r.im.naturalWidth/(r.k||1),Y=r.y+r.im.naturalHeight/(r.k||1);
    p.rest=cut(r,[r.x,r.y,X,r.y,X,Y,r.x,Y]);
    mend(p.rest,r.name==='duy'?[19,195,75,180,70,201,55,222,42,258,25,271]:
     [289,160,364,147,377,162,350,205,342,226,325,287,294,291],null);
@@ -165,10 +165,10 @@
   // adjacent strip of cotton appears in the air at the top of the knee.
   const trouser=r.trouser;
   function weave(j,shape,tiles,edge){
-   const part=p.thigh[j],c=part.cv.getContext('2d');c.save();c.setTransform(1,0,0,1,-part.x,-part.y);
-   clip(c,shape);c.clip();c.clearRect(part.x,part.y,part.cv.width,part.cv.height);clip(c,r.thigh[j]);c.clip();
-   c.fillStyle=trouser;c.fillRect(part.x,part.y,part.cv.width,part.cv.height);
-   for(const [a,b,w,h,x,y] of tiles)c.drawImage(r.im,a-r.x,b-r.y,w,h,x,y,w*1.05,h*1.05);
+   const part=p.thigh[j],c=part.cv.getContext('2d');c.save();c.setTransform(part.k,0,0,part.k,-part.x*part.k,-part.y*part.k);
+   clip(c,shape);c.clip();c.clearRect(part.x,part.y,part.w,part.h);clip(c,r.thigh[j]);c.clip();
+   c.fillStyle=trouser;c.fillRect(part.x,part.y,part.w,part.h);
+   for(const [a,b,w,h,x,y] of tiles){const q=r.k||1;c.drawImage(r.im,(a-r.x)*q,(b-r.y)*q,w*q,h*q,x,y,w*1.05,h*1.05)};
    for(let i=0;i<edge.length-2;i+=2)line(c,edge[i],edge[i+1],edge[i+2],edge[i+3],9,'#17100c');
    c.restore();
   }
@@ -208,11 +208,11 @@
  function link(c,p,x,y,u,v,X,Y,U,V){
   const dx=u-x,dy=v-y,dx2=U-X,dy2=V-Y,d=dx*dx+dy*dy,e=1/Math.sqrt(d*(dx2*dx2+dy2*dy2)||1);
   c.save();c.transform(dx2*dx/d+dy2*dy*e,dy2*dx/d-dx2*dy*e,dx2*dy/d-dy2*dx*e,dy2*dy/d+dx2*dx*e,X,Y);
-  c.drawImage(p.cv,p.x-x,p.y-y);c.restore();
+  c.drawImage(p.cv,p.x-x,p.y-y,p.w,p.h);c.restore();
  }
  function part(c,p,x=0,y=0,angle=0,X=x,Y=y){
-  if(!angle&&x===X&&y===Y){c.drawImage(p.cv,p.x,p.y);return}
-  c.save();c.translate(X,Y);c.rotate(angle);c.drawImage(p.cv,p.x-x,p.y-y);c.restore();
+  if(!angle&&x===X&&y===Y){c.drawImage(p.cv,p.x,p.y,p.w,p.h);return}
+  c.save();c.translate(X,Y);c.rotate(angle);c.drawImage(p.cv,p.x-x,p.y-y,p.w,p.h);c.restore();
  }
  function line(c,x,y,u,v,w,color){
   c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineCap='round';c.lineWidth=w;c.strokeStyle=color;c.stroke();
@@ -524,7 +524,7 @@
   r.trim?.belt?.(c,m);
   c.save();c.translate(nx,p.faceMask?ny:ny-4*load);c.rotate(-.59*m.tilt+.031*load+.023*m.breath+m.hit*.11+.0018*m.aim);c.translate(-nx,-ny);
   if(p.faceMask){
-   c.save();c.translate(r.x,r.y);c.clip(p.faceMask);c.drawImage(r.im,0,0);c.restore();
+   c.save();c.translate(r.x,r.y);c.clip(p.faceMask);c.drawImage(r.im,0,0,r.im.naturalWidth/(r.k||1),r.im.naturalHeight/(r.k||1));c.restore();
   }else part(c,p.head);
   r.trim?.hat(c,m);if(m.evo)shimmer(c,1,m.t,1);c.restore();
   if(!m.i)arm(c,r,m,0);else ranged(c,r,m);
@@ -536,15 +536,24 @@
  const sadForms={};
  function sad(n){
   if(n===1)return null;let r=sadForms[n];
-  if(!r&&forms[n].p){r=sadForms[n]={...forms[n],p:null};const im=r.im=new Image();G.Q30Img(im,'v10-private/team15/'+r.name+'-buon.png').then(ok=>{if(ok)prepare(r)})}
+  if(!r&&forms[n].p){r=sadForms[n]={...forms[n],p:null};const im=r.im=new Image();G.Q30Img(im,'v10-private/team15/'+r.name+'-buon.png?v=1330').then(ok=>{if(ok)prepare(r)})}
   return r?.p?r:null;
+ }
+ const net=new Map();
+ function sac(r,buon){
+  const co=net.get(r);if(co)return co;
+  const im=G.Q40Net('v10-private/team15/'+r.name+(buon?'-buon':'')+'.png');if(!im)return r;
+  const to={...r,im,p:null,k:im.naturalWidth/r.im.naturalWidth};prepare(to);net.set(r,to);return to;
  }
  function draw(c,o,variant){
   const mood=o?.mood;
   if(!variant&&!valid(o))return !!(o?.skin&&o.skin!=='original'&&G.Q16Skins?.draw(c,o));
   o=G.Q16FX?.poseInput?.(o)||o;
   o=G.Q20Clock?.sample(o)||o;
-  const n=formIndex(o),r=variant||mood==='buon'&&sad(n)||forms[n],im=r.im;
+  const n=formIndex(o);let r=variant||mood==='buon'&&sad(n)||forms[n];
+  // 13.3: người được phóng to trong cảnh truyện thì vẽ bằng bản nét gấp ba.
+  if(!variant&&r.p&&G.Q40Net){const q=c.getTransform();if((o.height||75)*Math.hypot(q.c,q.d)>560)r=sac(r,mood==='buon'&&r!==forms[n])}
+  const im=r.im;
   if(!r.p||!G.V10Motion)return false;
   const camera=n===2&&o.evo&&!variant;
   const height=o.height||(camera?84:[75,75*175/172,70,72][n]),face=o.face||1;
@@ -566,7 +575,7 @@
     r.trim?.back(c,rest);
     if(!still&&r.p.flap)part(c,r.p.flap,r.bx-75,r.neck[1]+26,.015+.083*sin(t*3.3*rest.rate+n));
     if(r.trim?.stick){r.trim.stick(c,101,331,0,rest,0);r.trim.stick(c,230,331,0,rest,1)}
-    if(!still&&r.p.rest)part(c,r.p.rest);else c.drawImage(im,r.x,r.y);
+    if(!still&&r.p.rest)part(c,r.p.rest);else c.drawImage(im,r.x,r.y,im.naturalWidth/(r.k||1),im.naturalHeight/(r.k||1));
     r.trim?.belt?.(c,rest);
     r.trim?.hat(c,rest);
     if(camera)optics(c,rest.t,0);else if(!still)shimmer(c,n,t,1);

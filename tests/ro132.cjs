@@ -13,9 +13,13 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   await p.waitForFunction(()=>Q39Tai.con===0,null,{timeout:90000});
   assert.equal(await p.evaluate(async()=>{await Q15Team.ready;return Q15Team.available({i:0})}),true,'hình đội đủ');
   assert.equal(await p.evaluate(()=>String(CanvasRenderingContext2D.prototype.drawImage).includes('native code')),true,'hết hàng chờ thì trả hàm gốc');
+  // Ải bốc ngẫu nhiên, có ải ít quái: bốc lại tối đa bốn lần cho tới khi có hai con cùng lúc.
+  for(let lan=0;lan<4;lan++){
   await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const c={...ldMake('A',0),evt:'none',boss:false,theme:0};Q75.main=chosen=0;ldContract=c;ldAccepted=ldRewarded=false;mode='brief';Q75.launchReady(c)});
   await p.waitForFunction(()=>mode==='play'&&Q4?.R&&player,null,{timeout:30000});
   await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<120&&enemies.filter(e=>!e.dead).length<2;i++){player.x=(Q4.R.x0+Q4.R.x1)/2;player.y=(Q4.R.y0+Q4.R.y1)/2;party[active].hp=party[active].maxhp;await w(150)}mode='pause'});
+  if(await p.evaluate(()=>enemies.filter(e=>!e.dead).length>1))break;
+  }
   const cho=await p.evaluate(()=>{const E=enemies.filter(e=>!e.dead);E.forEach((e,i)=>{e.x=player.x+40+i*8;e.y=player.y+i*5});const cu=E.map(e=>[e.x,e.y,e.hp]);draw(9);return {cho:Q39Ro.cho.map(q=>[...q]),n:E.length,giu:JSON.stringify(cu)===JSON.stringify(E.map(e=>[e.x,e.y,e.hp]))}});
   assert.ok(cho.n>=2,'có ít nhất hai quái');assert.ok(cho.giu,'chỉ dời chỗ vẽ');
   for(let i=0;i<cho.cho.length;i++)for(let j=0;j<i;j++){const [a,d]=[cho.cho[i],cho.cho[j]];assert.ok(Math.abs(a[0]-d[0])>=60||Math.abs(a[1]-d[1])>=20,'tên và thanh máu không đè nhau')}

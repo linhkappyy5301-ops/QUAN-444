@@ -225,7 +225,7 @@ morning:{ten:'Sáng hôm sau',noi:'QUẬN 444, NGOÀI ĐỜI',nen:'cho',ghe:1,ki
  {giay:4,cam:[.5,.95,5],tick(t){f.toi=em((t-2.8)/1.1)}}]}}
 };
 
-const anh={};function tranh(k){let i=anh[k];if(!i){i=anh[k]=new Image();i.v10Inked=true;i.src=k}return i}
+const G0=1000,anh={};function tranh(k){let i=anh[k];if(!i){i=anh[k]=new Image();i.v10Inked=true;i.src=k}return G.Q40Net?.(k)||i}
 let nay=null;
 function ve(g){
  const path=a=>{g.beginPath();g.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)g.lineTo(a[i],a[i+1])};
@@ -302,12 +302,12 @@ function choi(id,xong){
   const w=1400*k,h=756*k;c.drawImage(im,480-w/2,y-.8*h,w,h);
   const g=c.createLinearGradient(0,y-.8*h-2,0,y-.8*h+U*.5);g.addColorStop(0,'#0d0705');g.addColorStop(1,'rgba(13,7,5,0)');c.fillStyle=g;c.fillRect(480-4*U,y-.8*h-2,8*U,U*.5);
   if(!canh.cong)return;
-  const f1=tranh('mx/stage/floodgate.webp');if(!f1.naturalWidth)return;const q=U*2.35/327,X=480+canh.cong*U,Y=y-.3*U;
+  const f1=tranh('mx/stage/floodgate.webp');if(!f1.naturalWidth)return;const n1=f1.naturalWidth/G0,q=U*2.35/327,X=480+canh.cong*U,Y=y-.3*U;
   if(f.mo>0){const a=c.createRadialGradient(X,Y-U*.9,4,X,Y-U*.9,U*2.4);a.addColorStop(0,'rgba(255,190,110,'+.5*f.mo+')');a.addColorStop(1,'rgba(255,150,70,0)');c.fillStyle=a;c.fillRect(X-U*2.5,Y-U*3.4,U*5,U*5)}
-  c.drawImage(f1,22,8,343,327,X-171*q,Y-327*q,343*q,327*q);
+  c.drawImage(f1,22*n1,8*n1,343*n1,327*n1,X-171*q,Y-327*q,343*q,327*q);
   c.save();c.beginPath();c.moveTo(X-62*q,Y-40*q);c.lineTo(X-62*q,Y-160*q);c.quadraticCurveTo(X-55*q,Y-225*q,X,Y-250*q);c.quadraticCurveTo(X+55*q,Y-225*q,X+62*q,Y-160*q);c.lineTo(X+62*q,Y-40*q);c.closePath();c.clip();
   c.fillStyle='rgba(6,14,9,'+.72*(1-f.mo)+')';c.fillRect(X-70*q,Y-260*q,140*q,230*q);
-  for(let n=-2;n<3;n++)c.drawImage(f1,872,152,44,170,X+n*27*q-14*q,Y-262*q-f.mo*225*q,28*q,226*q);c.restore();
+  for(let n=-2;n<3;n++)c.drawImage(f1,872*n1,152*n1,44*n1,170*n1,X+n*27*q-14*q,Y-262*q-f.mo*225*q,28*q,226*q);c.restore();
  }
  // Trong tiệm, sau cửa sắt: lửa sao băng quét qua chỉ thấy bằng khe sáng.
  function trongCua(t){

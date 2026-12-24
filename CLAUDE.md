@@ -168,3 +168,12 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - `v15-team.js`: the flat patch on Duy's trousers is filled with cloth from the owner's drawing (`weave`); Duy leans into the run. Same art, no redrawing.
 - Bà Tư and the cart keep their drawing: the owner does not want them redrawn by code.
 - Test: `tests/ro132.cjs`.
+
+## 13.3 sharper story art (24 Dec 2026, owner asked; branch `hinh-anh/net-133`, contains 13.2, NOT merged)
+- `11/choi/net40/*.webp` are Real-ESRGAN x4plus (BSD-3) enlargements of the owner's own drawings: 6 story backdrops, the trio, Duy's evolved form and the three sad faces. Nothing is redrawn; originals stay and are the fallback.
+- `v40-net.js` (`Q40Net(path)`) loads one only when a scene asks, returns null until it is decoded, and keeps at most two backdrops. Never request these at boot.
+- `v15-team.js`: `r.k` is pixels per authored unit (1 for originals, 3 for sharp). All joints stay in authored units. The sharp set is used only when a hero is drawn taller than 560 px; costumes still use the original size.
+- Changing a source drawing means regenerating its `net40` file.
+- Sad faces: skin-coloured rectangles that covered the hair were removed; brows, lids and mouth are unchanged.
+- `assets/city.webp` (1.6x) and `assets/film69/b3.webp` (2x) were replaced in place.
+- Test: `tests/net133.cjs`.
