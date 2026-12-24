@@ -1,6 +1,12 @@
-# QUẬN 444 · 13.4
+# QUẬN 444 · 13.5
 
-[Chơi bản 13.4](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.5](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 13.5 (24/12/2026)
+
+- Quái cử động theo tốc độ màn hình, có lấy đà, nhún, bật đòn, chạm đất và ngã từ đúng dáng đang đứng.
+- Ba nhân vật đổi động tác liền mạch.
+- Quái vẽ nhẹ hơn.
 
 ## 13.4 (24/12/2026)
 

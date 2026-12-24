@@ -27,8 +27,8 @@ const K='#100d0c',B='#282322',R='#783823',S='#664834',O='#b97839',D='#ceb47e',P=
 const stats={built:0,drawn:0,peak:0,ids:{}},cache=new Map();
 // Codes 0–7 retain the catalogue plates. Additional codes are live bones,
 // keyed by stance and exposure only. All billboards still use (60,100).
+// 13.5: một dáng là bộ số {v,u,rot,load,punch,spent,gait,breathe,blink}. Mã cũ vẫn dùng được cho hình trong sổ.
 function engrave(id,n=0){
- const {form,palette,mark:m}=models.get(id),[body,hi,fire]=palettes[palette];
  const live=n>=8;
  const phase=n<32?0:n<48?1:n<62?2:n<70?3:4;
  const idx=n-[8,32,48,62,70][phase];
@@ -38,19 +38,30 @@ function engrave(id,n=0){
  const spent=phase===4?Math.cos(pi*f*.5):phase===3?Math.max(0,f*2-1):0;
  const gait=phase===1?1:0;
  const a=live?(phase<=1?2*pi*f:phase===2?f*pi*.5:phase===3?(f+1)*pi*.5:(f+2)*pi*.5):n*pi/4;
- const v=Math.sin(a),u=Math.cos(a),back=load*.7-punch;
- const breathe=phase===0?v:0;
- const size=great.has(id)?(live?170:208):live?102:124,cv=document.createElement('canvas');
+ return carve(id,{v:Math.sin(a),u:Math.cos(a),rot:a*.333,load,punch,spent,gait,breathe:phase===0?Math.sin(a):0,blink:+(phase===0&&idx===18)},live,null)
+}
+function carve(id,dang,live,pen){
+ const {form,palette,mark:m}=models.get(id),[body,hi,fire]=palettes[palette];
+ const {v,u,rot,load,punch,spent,gait,breathe,blink}=dang;
+ const size=great.has(id)?(live?170:208):live?102:124;let cv=null,c;
+ if(pen)c=pen.c;else{
+ cv=document.createElement('canvas');
  cv.width=Math.ceil(size*(live?1.82:1.5));cv.height=Math.ceil(size*(live?1.55:1.15));cv.v10Inked=true;
- const c=cv.getContext('2d');
- c.scale(size/100,size/100);c.translate(live?31:15,live?32:10);c.lineJoin='round';c.lineCap='round';
+ c=cv.getContext('2d');
+ c.scale(size/100,size/100);c.translate(live?31:15,live?32:10);c.lineJoin='round';c.lineCap='round'}
+ const leaf=(k,a,raw)=>pen?pen.leaf(k,a,raw):raw();
+ // Co giãn không đều (mí mắt, hàm) là một khớp riêng để phần bên trong cắt được một lần.
+ const flex=(k,fn)=>{if(!live)return fn();if(pen&&!pen.inside)return pen.node('f'+k.toFixed(4),()=>c.scale(1,k),fn);c.scale(1,k);fn()};
  function at(x,y,r,s,fn,f=1){
+  if(pen&&!pen.inside)return pen.node(x.toFixed(3)+','+y.toFixed(3)+','+r.toFixed(4)+','+s.toFixed(4)+','+f,()=>{c.translate(x,y);c.rotate(r);c.scale(f*s,s)},fn);
   c.save();c.translate(x,y);c.rotate(r);c.scale(f*s,s);fn();c.restore()
  }
  function line(d,col=K,w=1.8){
+  if(pen&&!pen.inside)return leaf('l',d+col+w,()=>line(d,col,w));
   c.strokeStyle=col;c.lineWidth=w;c.stroke(typeof d==='string'?new Path2D(d):d)
  }
  function cut(d,col=body,w=3){
+  if(pen&&!pen.inside)return leaf('c',d+col+w,()=>cut(d,col,w));
   const path=new Path2D(d);
   c.fillStyle=col;c.fill(path);
   if(w)line(path,K,w);
@@ -60,11 +71,13 @@ function engrave(id,n=0){
   }
  }
  function disk(x,y,r,col,k=1.7,ry=r){
+  if(pen&&!pen.inside)return leaf('d',x+','+y+','+r+col+k+','+ry,()=>disk(x,y,r,col,k,ry));
   c.beginPath();c.ellipse(x,y,r,ry,0,0,Math.PI*2);c.fillStyle=col;c.fill();
   if(k){c.strokeStyle=K;c.lineWidth=k;c.stroke()}
  }
  function bolt(x,y,r=3){disk(x,y,r,O);disk(x-.5*r,y-.45*r,.33*r,P,0)}
  function hose(d,w=4,col=body){
+  if(pen&&!pen.inside)return leaf('h',d+col+w,()=>hose(d,w,col));
   line(d,K,w+3);line(d,col,w);
   c.save();c.setLineDash([2,3,7,3]);c.translate(-.6,-.65);line(d,D,w*.32);c.restore()
  }
@@ -74,16 +87,17 @@ function engrave(id,n=0){
  function eye(x,y,r,tilt=0,f=fire){
   at(x,y,tilt,r/11,()=>{
    // The brass shutter looks down as the animal coils, opening at contact.
-   if(live)c.scale(1,1-.22*load+.16*punch-.43*spent-.53*(phase===0&&idx===18));
+   flex(1-.22*load+.16*punch-.43*spent-.53*blink,()=>{
    disk(0,0,12,O,2.4,11);disk(0,0,10,K,0);
    cut('M-10 0Q-3-13 10-3Q3 12-10 0',f,0);
    cut('M2-8Q-3-1 2 7Q7-1 2-8',K,0);
    disk(-3,-3,1.8,W,0);line('M-11-5L-4-10 2-10',P,1.4)
+   })
   })
  }
  function grin(x,y,r,scale,count=6,gap=20){
   at(x,y,r,scale,()=>{
-   if(live)c.scale(1,1+load*.52-.22*punch-.08*spent);
+   flex(1+load*.52-.22*punch-.08*spent,()=>{
    cut('M-28-12Q1 0 29-14L25 5Q5 22-17 11L-26 8Z',K,2.6);
    for(let i=0;i<count;i++){
     const d=52/count,X=-26+d*i,Y=-5-5*Math.pow((i-count*.5)/(count*.5),2);
@@ -91,6 +105,7 @@ function engrave(id,n=0){
     cut('M'+(X+2)+' '+(Y+gap*.84)+'l'+d*.65+' -1 -'+d*.25+' -'+(i%2?7:5)+'Z',D,0)
    }
    line('M-28-14Q0-4 28-16',hi,2);
+   });
   })
  }
  function ribs(x,y,r,s,k=4){
@@ -122,7 +137,7 @@ function engrave(id,n=0){
   },dir)
  }
  function wheel(x,y,s){
-  at(x,y,a*.333,s,()=>{
+  at(x,y,rot,s,()=>{
    disk(0,0,17,K,2.1);disk(0,0,14,S,2);disk(0,0,10,B,1.2);
    for(let i=0;i<3;i++)at(0,0,i*2.094,1,()=>{line('M0 0L3-11',D,2.5);line('M-5-13L2-14',P,1.3)});
    bolt(0,0,4)
@@ -427,7 +442,7 @@ function engrave(id,n=0){
   for(let i=0;i<14;i++){
    const ang=i/13*6.3,k=i/13;
    const x=60+Math.cos(ang*1.4+1.2+gait*v*.34)*(32+5*load-5*punch)+u*4
-       +k*(live?5*Math.sin(ang-a)-9*load+13*punch:0),
+       +k*(live?5*(Math.sin(ang)*u-Math.cos(ang)*v)-9*load+13*punch:0),
        y=88-i*(4.7-.82*load+.52*punch)+3*k*spent;
    at(x,y,Math.sin(ang)*.15,1,()=>{
     if(cent)for(const s of [-1,1])at(11*s,0,s*.5*(i%2?v:u),.7,()=>cut('M0 0L16-7 30 14 15 1 0 6Z',O,2),s);
@@ -447,7 +462,7 @@ function engrave(id,n=0){
  }
  function veil(){
   at(58-9*load+10*punch,38+2*u-8*load+7*punch,.07*v-.25*load+.29*punch,1,()=>{
-   if(m==='scythe')at(29,16,.12*breathe-1.15*load+.86*punch,1-.16*(punch+load),()=>{c.translate(-29,-16);hose('M29 50L38-26',4);cut('M-4-30L42-33 65-4Q34-25-4-19Z',D)});
+   if(m==='scythe')at(29,16,.12*breathe-1.15*load+.86*punch,1-.16*(punch+load),()=>at(-29,-16,0,1,()=>{hose('M29 50L38-26',4);cut('M-4-30L42-33 65-4Q34-25-4-19Z',D)}));
    cut('M-14-20L6-33 25-13 21 6 35 45 4 37-7 57-23 40-42 52-25 12Z',body,3.5);
    cut('M-9-15L12-21 22-9 14 12-10 10-17 1Z',K);eye(7,-7,10);grin(4,6,.08,.57);
    ribs(-11,23,.12,.86);hose('M13 20L34 9 53 18',5);
@@ -456,6 +471,7 @@ function engrave(id,n=0){
   })
  }
  ({dog:hound,bone:crab,kite:wing,float:jelly,slug:snail,petal:bloom,tower,cart,coil,veil})[form]();
+ if(pen)return;
  // Sparse, stable crosshatch on the painted silhouette only.
  c.globalCompositeOperation='source-atop';
  c.strokeStyle='#170c0975';c.lineWidth=.72;c.beginPath();
@@ -465,6 +481,133 @@ function engrave(id,n=0){
   const x=rand()*120,y=rand()*106;c.moveTo(x,y);c.lineTo(x+2,y-rand()*5)
  }
  c.stroke();return cv
+}
+// 13.5 · Khớp thật: mỗi loài được cắt một lần thành các mảnh cứng (thân, chân, hàm, mắt, răng), rồi mỗi khung hình
+// chỉ xoay và ghép lại. Mảnh nào đổi hình theo dáng (xúc tu, ống) thì vẽ thẳng. Nét và màu lấy đúng từ bản khắc cũ.
+const rigs=new Map(),slots=[],own=new WeakMap(),scrap=new Map();
+const perf={ms:0,frame:-1,sum:0,every:1,made:0,rigs:0};
+let desk=null;
+function samples(){
+ const out=[];let k=.37;const q=()=>(k=(k*7.13+.291)%1);
+ for(let i=0;i<5;i++)out.push({v:q()*2-1,u:q()*2-1,rot:q()*6,load:q(),punch:q(),spent:q(),gait:q(),breathe:q()*2-1,blink:q()});
+ return out;
+}
+function record(id,P){
+ const root={k:'',ch:[]};let cur=root;
+ carve(id,P,true,{inside:false,c:null,leaf(k,a){cur.ch.push({k:k+a,ch:[]})},node(k,tf,fn){const n={k,ch:[]},up=cur;up.ch.push(n);cur=n;fn();cur=up}});
+ return root;
+}
+function* build(id){
+ const rig={ready:false,cnt:[],end:[],spr:[]};rigs.set(id,rig);
+ const logs=samples().map(P=>record(id,P)),K=(great.has(id)?170:102)/100*1.5;
+ yield;
+ let n=-1;const jobs=[];
+ // Hai dáng khác nhau mà nút vẫn y nguyên thì là phần cứng.
+ const walk=list=>{
+  const a=list[0];
+  if(list.some(x=>x.ch.length!==a.ch.length))throw Error('dáng '+id+' đổi cấu trúc');
+  const me=++n;rig.cnt[me]=1;
+  const kids=a.ch.map((_,i)=>walk(list.map(x=>x.ch[i])));
+  rig.cnt[me]=n-me+1;
+  const still=list.every(x=>x.k===a.k)&&kids.every(k=>k.still);
+  return {me,still,kids,sig:a.k+'('+kids.map(k=>k.sig).join('|')+')'};
+ };
+ const top=walk(logs);rig.cnt.shift();
+ const group=node=>{
+  for(let i=0;i<node.kids.length;i++){
+   if(!node.kids[i].still){group(node.kids[i]);continue}
+   let j=i;while(j+1<node.kids.length&&node.kids[j+1].still)j++;
+   const a=node.kids[i].me-1,b=j+1<node.kids.length?node.kids[j+1].me-2:node.me-1+(node.me?rig.cnt[node.me-1]-1:n);
+   jobs.push({a,b,sig:palettes[models.get(id).palette][0]+K+node.kids.slice(i,j+1).map(k=>k.sig).join('/')});i=j;
+  }
+ };
+ group(top);
+ for(const {a,b,sig} of jobs){
+  if(!scrap.has(sig)){scrap.set(sig,raster(id,a,b,K,rig));yield}
+  rig.spr[a]=scrap.get(sig);rig.end[a]=b;
+ }
+ rig.ready=true;perf.rigs++;
+}
+function raster(id,a,b,K,rig){
+ const S=600;
+ if(!desk){desk=document.createElement('canvas');desk.width=desk.height=S}
+ const c=desk.getContext('2d',{willReadFrequently:true});c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,S,S);
+ c.lineJoin='round';c.lineCap='round';
+ const pen={inside:false,c,i:-1,
+  leaf(k,q,raw){const i=++pen.i;if(i<a||i>b)return;c.save();c.setTransform(K,0,0,K,S/2,S/2);pen.inside=true;raw();pen.inside=false;c.restore()},
+  node(k,tf,fn){const i=++pen.i;if(i<a)return fn();if(i<=b){c.save();c.setTransform(K,0,0,K,S/2,S/2);tf();pen.inside=true;fn();pen.inside=false;c.restore()}pen.i=i+rig.cnt[i]-1}};
+ carve(id,{v:0,u:1,rot:0,load:0,punch:0,spent:0,gait:0,breathe:0,blink:0},true,pen);
+ const px=new Uint32Array(c.getImageData(0,0,S,S).data.buffer);
+ let x0=S,y0=S,x1=-1,y1=-1;
+ for(let y=0,i=0;y<S;y++)for(let x=0;x<S;x++,i++)if(px[i]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;y1=y}
+ if(x1<0)return null;
+ x0--;y0--;x1+=2;y1+=2;const w=x1-x0,h=y1-y0;
+ // Gạch chéo bám theo từng mảnh, cùng mật độ với bản khắc cũ.
+ c.setTransform(K,0,0,K,x0,y0);c.globalCompositeOperation='source-atop';c.strokeStyle='#170c0975';c.lineWidth=.72;c.beginPath();
+ let seed=177+a*44;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=Math.ceil(w*h/K/K*.0146);i>0;i--){const x=rand()*w/K,y=rand()*h/K;c.moveTo(x,y);c.lineTo(x+2,y-rand()*5)}
+ c.stroke();
+ const im=document.createElement('canvas');im.width=w;im.height=h;im.getContext('2d').drawImage(desk,x0,y0,w,h,0,0,w,h);
+ return {im,x:(x0-S/2)/K,y:(y0-S/2)/K,w:w/K,h:h/K};
+}
+// Cắt dần trong lúc rảnh, mỗi lượt tối đa 4 ms, để vào trận không khựng.
+const queue=[];let ticking=0;
+function warm(id){
+ id=mapKey(id);if(!id||rigs.has(id))return;
+ rigs.set(id,{ready:false});queue.push([id,build(id)]);
+ if(!ticking)ticking=setTimeout(chop,0);
+}
+function chop(){
+ ticking=0;const t0=performance.now();
+ while(queue.length&&performance.now()-t0<4){
+  try{if(queue[0][1].next().done)queue.shift()}
+  catch(err){rigs.set(queue[0][0],{ready:false,bad:true});queue.shift();if(!perf.err){perf.err=String(err);console.warn('Q444 · Quái dùng dáng cũ',err)}}
+ }
+ if(queue.length)ticking=setTimeout(chop,12);
+}
+function play(id,rig,P,c){
+ const pen={inside:false,c},{cnt,end,spr}=rig;let i=-1,skip=-1;
+ const put=s=>s&&c.drawImage(s.im,s.x,s.y,s.w,s.h);
+ pen.leaf=(k,a,raw)=>{i++;if(i<=skip)return;if(end[i]!==undefined){put(spr[i]);skip=end[i];return}pen.inside=true;raw();pen.inside=false};
+ pen.node=(k,tf,fn)=>{
+  i++;
+  if(i<=skip){i+=cnt[i]-1;return}
+  if(end[i]!==undefined){put(spr[i]);skip=end[i];i+=cnt[i]-1;return}
+  c.save();tf();fn();c.restore();
+ };
+ carve(id,P,true,pen);
+}
+// Mỗi con quái giữ một tấm riêng, con chết thì trả lại cho con sau dùng.
+function slot(e,big,now){
+ let s=own.get(e);if(s&&s.e===e&&s.big===big)return s;
+ s=slots.find(q=>q.big===big&&(q.e.dead||now-q.used>900));
+ if(!s){
+  const size=big?170:102,cv=document.createElement('canvas');
+  cv.width=Math.ceil(size*1.82);cv.height=Math.ceil(size*1.55);cv.v10Inked=true;
+  s={cv,c:cv.getContext('2d'),big,size,no:slots.length};slots.push(s);
+ }
+ s.e=e;s.at=-1;own.set(e,s);return s;
+}
+function alive(id,P,e){
+ const rig=rigs.get(id);if(!rig){warm(id);return null}
+ if(!rig.ready)return null;
+ const t0=performance.now(),s=slot(e,great.has(id),t0);
+ s.used=t0;
+ if(P.tick!==perf.frame){
+  // Máy đuối thì nửa số quái ghép ở khung này, nửa kia khung sau.
+  perf.ms+=(perf.sum-perf.ms)*.05;perf.every=perf.ms>5?2:perf.ms<2.5?1:perf.every;perf.sum=0;perf.frame=P.tick;perf.no=(perf.no||0)+1;
+ }
+ if(s.at===P.tick||s.at>=0&&perf.every>1&&(perf.no+s.no)%2)return s.cv;
+ const c=s.c,k=s.size/100;
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,s.cv.width,s.cv.height);c.setTransform(k,0,0,k,31*k,32*k);c.lineJoin='round';c.lineCap='round';
+ play(id,rig,P,c);s.at=P.tick;perf.made++;perf.sum+=performance.now()-t0;
+ return s.cv;
+}
+// Bản sao dáng cuối cùng của một con vừa bị hạ, cho cú ngã.
+function last(e){
+ const s=own.get(e);if(!s||s.e!==e||s.at<0||performance.now()-s.used>250)return null;
+ const cv=document.createElement('canvas');cv.width=s.cv.width;cv.height=s.cv.height;cv.v10Inked=true;cv.getContext('2d').drawImage(s.cv,0,0);
+ return {cv,face:s.face};
 }
 const mapKey=k=>models.has(k)?k:models.has('foe-'+k)?'foe-'+k:k==='zombie64'?'z0':null;
 function frame(key,n=0){
@@ -488,13 +631,20 @@ function pose(desc,t,x,y,w,h,entity,sheet){
  const phase=entity?.phase||0;
  const n=t==null||reduce?.matches||G.Q4J?.state?.reduce?0:
    G.Q23Beasts?.exposure(entity,id)??(Math.floor(t*(great.has(id)?7:10)+phase*3)&7);
- const im=frame(id,n),mo=sheet&&G.Q4SG?.MON[id]?.motion;
+ const P=entity&&n>=8&&G.Q23Beasts?.motion?.(entity),fresh=P&&alive(id,P,entity);
+ const im=fresh||frame(id,n),mo=sheet&&G.Q4SG?.MON[id]?.motion;
  const height=mo?h*mo.contentHeight/mo.frameHeight:h;
  const cx=x+w*.5,foot=y+h*(mo?mo.anchorPx[1]/mo.frameHeight:1);
  const left=!!G.Q62Hem?.byId[id]||!!G.Q4SG?.MON[id]||id.startsWith('foe-')||['mieu','tre','ret','guong','nhan'].includes(id);
  const width=height*(n>=8?1.82:1.5);
  stats.drawn++;stats.ids[id]=(stats.ids[id]||0)+1;
+ if(fresh){
+  const s=own.get(entity);s.left=left;s.face=typeof ctx==='undefined'?1:(ctx.getTransform().a<0?-1:1)*(left?-1:1);
+  // Nén, giãn quanh bàn chân: lấy đà, bung đòn, chạm đất.
+  const sx=1+P.squash*.8,sy=1-P.squash;
+  return {im,x:cx-width*.5*sx,y:foot-height*1.32*sy-height*P.bob,w:width*sx,h:height*1.55*sy,left};
+ }
  return {im,x:cx-width*.5,y:foot-height*(n>=8?1.32:1.1),w:width,h:height*(n>=8?1.55:1.15),left}
 }
-G.Q14Beasts=Object.freeze({frame,pose,has:id=>!!mapKey(id),ids:[...models.keys()],get stats(){return {...stats}}});
+G.Q14Beasts=Object.freeze({frame,pose,warm,last,rig:id=>rigs.get(mapKey(id)),draw:(id,P,c)=>play(id,rigs.get(id),P,c),get perf(){return {...perf,slots:slots.length,scraps:scrap.size}},has:id=>!!mapKey(id),ids:[...models.keys()],get stats(){return {...stats}}});
 })();

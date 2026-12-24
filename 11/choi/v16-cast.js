@@ -133,6 +133,7 @@
    const rest=[(hx-r.x)/u,hy/u,(kx-r.x)/u,ky/u,(ax-r.x)/u,ay/u,0];
    for(let i=0;i<6;i++)b[i]=rest[i]+(b[i]-rest[i])*fade;
   }
+  b=G.Q15Team.join(m,'chan'+j,b);
   const [x,y,U,V,X,Y,a]=b.map((z,i)=>i===6?z:z*u+(i%2?0:r.x));
   const [up,down,boot]=p.legs[j];
   line(c,x,y,U,V,41*u,'#160f13');line(c,U,V,X,Y,38*u,'#160f13');

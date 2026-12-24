@@ -171,7 +171,7 @@
    else{
     const art=G.Q67Art?.art(t)||assets.crawler;
     if(art&&(art.naturalWidth||art.width)&&(art.naturalHeight||art.height)){
-     hit.fall={art,h,face:t.dir||1,fly};
+     hit.fall={art,h,face:t.dir||1,fly,live:G.Q14Beasts?.last?.(t)};
     }
    }
   }
@@ -491,19 +491,23 @@
  function fallen(e){
   // Seven original animation cells, sampled continuously on the game clock.
   // Pivot at the sole and account for the new footprint as the body rolls.
-  const {art,h,face,fly}=e.fall,k=cap(e.age/(7/24));
+  const {art,h,face,fly}=e.fall,live=e.fall.live,k=cap(e.age/((live?9:7)/24));
   if(k>=1)return;
   const mass=e.lightness,travel=cap(k/.71),land=cap((k-.71)/.29);
   const bounce=4*land*(1-land),arc=4*travel*(1-travel);
   const [x,y]=pos(e,fly?32*(1-travel*travel):0);
-  const w=h*(art.naturalWidth||art.width)/(art.naturalHeight||art.height)*(fly?.78:1);
+  const w=live?h*1.2:h*(art.naturalWidth||art.width)/(art.naturalHeight||art.height)*(fly?.78:1);
   const roll=(.92+.34*mass)*travel*(2-travel)-.09*bounce;
   const rise=(5+11*mass)*arc+(1+2*mass)*bounce+Math.min(h,w)*.27*Math.sin(roll);
   ctx.save();ctx.translate(x+e.dir*(9+22*mass)*ease(k),y-rise);
-  ctx.rotate(e.dir*roll);ctx.scale(face,1);
+  ctx.rotate(e.dir*roll);ctx.scale(live?live.face:face,1);
   const fade=cap((k-.38)/.62);
   ctx.globalAlpha*=.9*(1-fade*fade*(3-2*fade));
-  ctx.imageSmoothingEnabled=true;ctx.drawImage(art,-w*.5,-h,w,h);
+  ctx.imageSmoothingEnabled=true;if(live){
+   // 13.5: ngã từ đúng dáng cuối cùng, chân khuỵu trước rồi thân mới đổ.
+   const buckle=.2*Math.sin(Math.PI*Math.min(1,k*1.6));ctx.scale(1+buckle*.5,1-buckle);
+   ctx.drawImage(live.cv,-h*.91,-h*1.32,h*1.82,h*1.55);
+  }else ctx.drawImage(art,-w*.5,-h,w,h);
   ctx.restore();
  }
  // Draw on the street, before warning paths and depth-sorted bodies. One

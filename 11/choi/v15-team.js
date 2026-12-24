@@ -278,7 +278,39 @@
   signature(17,1,18,[4,-6,6,6],[9,21,11,11],[-6,-25,6,2],24),
   signature(17,1,20,[6,0,6,6],[11,12,12,12],[-6,-28,14,0],28)
  ];
+ // 13.5 · Nối dáng: đổi động tác thì giữ phần chênh với dáng đang có rồi cho tan nhanh (đòn đánh tan trong khoảng
+ // 50 ms), nên không nhảy hình mà nút bấm vẫn ăn ngay. Chỉ đụng hình vẽ, không đụng thời điểm trúng đòn.
+ const joints=new WeakMap(),SCALAR=['axis','sink','tilt','aim','wind','snap','settle','act','after','pulse','stance','run'];
+ const families={idle:'di',walk:'di',run:'di'};
+ function hold(m,o,action){
+  const key=o.actor20;m.join=null;
+  if(!key||typeof key!=='object'||o.still||o.poseOnly&&!o.time)return;
+  let s=joints.get(key);const t=m.t,id=(families[action]||action+':'+(m.step||0))+'/'+m.i+(m.evo?'+':'')+m.skinId;
+  if(!s||t<s.t||t-s.t>.125||s.who!==m.i+(m.evo?'+':'')){joints.set(key,s={t,id,k:m.k,who:m.i+(m.evo?'+':''),age:9,tau:.05,ch:new Map(),fresh:true});m.join=s;s.w=0;s.turn=false;return}
+  if(t>s.t){
+   s.age+=t-s.t;s.turn=s.id!==id||m.k<s.k-.35&&!families[action];
+   if(s.turn){s.age=0;s.tau=action==='attack'||action==='hit'?.02:m.dash?.018:families[action]?.055:.032}
+   s.t=t;s.id=id;s.k=m.k;s.w=s.age<s.tau*6?Math.exp(-s.age/s.tau):0;s.seen=new Set();
+  }
+  m.join=s;
+ }
+ // Một kênh là một dãy số (khớp chân, khớp tay, thân). Trả dãy đã nối.
+ function join(m,name,list){
+  const s=m.join;if(!s)return list;
+  let c=s.ch.get(name);if(!c)s.ch.set(name,c={prev:null,off:[]});
+  if(!s.seen||s.seen.has(name))return s.w&&c.prev?list.map((v,i)=>v+(c.off[i]||0)*s.w):(c.prev||(c.prev=list.slice()),list);
+  s.seen.add(name);
+  if(s.turn)c.off=c.prev?list.map((v,i)=>c.prev[i]-v):[];
+  const out=s.w?list.map((v,i)=>v+(c.off[i]||0)*s.w):list;
+  c.prev=out.slice();return out;
+ }
  function choreograph(m,o,action){
+  direct(m,o,action);hold(m,o,action);
+  if(!m.join)return;
+  const out=join(m,'than',SCALAR.map(q=>m[q]||0));
+  SCALAR.forEach((q,i)=>{if(out[i]||m[q]!==undefined)m[q]=out[i]});
+ }
+ function direct(m,o,action){
   m.skinId=o.skinId||o.skin||'original';m.action=action;
   const s=scores[m.skinId]||legends[m.i],{k,t,i}=m;
   const wild=!!o.evo,rate=s.pace*(wild?1.13:1),swing=s.follow/48;
@@ -347,6 +379,7 @@
    const amount=smooth(m.run/.58);
    for(let i=0;i<6;i++)b[i]=mix(rest[i],b[i],amount);
   }
+  b=join(m,'chan'+j,b);
   const [x,y,u,v,X,Y,toe]=b.map((value,idx)=>idx===6?value:value*fac+(idx%2?r.y:r.bx));
   const p=r.p;
   backing(c,x,y,u,v,47,r.trouser);backing(c,u,v,X,Y,42,r.trouser);
@@ -399,6 +432,7 @@
    u=x+(j?40:-57)*lift;v=y+53-22*lift;
    X=u+(j?52:-20);Y=v+(j?-39:42)-16*lift+m.aim*.36;
   }
+  [x,y,u,v,X,Y]=join(m,'tay'+j,[x,y,u,v,X,Y]);
   const tone=r.trim?.cloth||(m.evo?'#413330':'#53492f');
   backing(c,x,y,r.bx+(j?19:-19),y+15,m.striding?38:51,tone);
   backing(c,x,y,u,v,45,tone);backing(c,u,v,X,Y,37,tone);
@@ -558,6 +592,8 @@
   const camera=n===2&&o.evo&&!variant;
   const height=o.height||(camera?84:[75,75*175/172,70,72][n]),face=o.face||1;
   const still=o.still||G.Q4J?.state?.reduce||reduce?.matches;
+  // Vừa dứt một động tác: còn vẽ bằng khớp cho tới khi tan hết phần chênh rồi mới về hình đứng yên.
+  const tail=joints.get(o.actor20),easing=!still&&!o.poseOnly&&tail&&(tail.id.slice(0,2)!=='di'||tail.w>.02)&&o.time-tail.t<.125;
   const move=o.move||'idle',portrait=still&&o.poseOnly&&move!=='idle';
   const t=portrait?1.4:o.time||0,k=portrait?.36:cap(o.progress||0),step=portrait?0:o.step||0;
   c.save();
@@ -566,7 +602,7 @@
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
    const s=height/(518-r.y);
    c.scale(s*face,s);c.translate(-r.bx,-518);
-   if(still&&!portrait||move==='idle'&&o.i!==2){
+   if(still&&!portrait||move==='idle'&&o.i!==2&&!easing){
     const rest={t:still?0:t,i:o.i,evo:n===1,run:0,phase:0,snap:0,wind:0,dash:0,hit:0,k:0,act:0};
     choreograph(rest,o,'idle');
     if(!still){
@@ -595,7 +631,7 @@
     if(attack)Object.assign(m,{planted:true,snap:1,act:1,axis:m.i?-5:20,sink:6,tilt:m.i?.015:.202});
    }else G.V10Motion.pose(m);
    // Start the first stride on the same body and bow as the last idle frame.
-   if(o.i===2&&!still&&(move==='idle'||isRun)){
+   if((o.i===2||easing&&move==='idle')&&!still&&(move==='idle'||isRun)){
     m.striding=true;
     m.sink-=2.4*sin(t*2.52+1.4)*(1-m.run);
    }
@@ -632,5 +668,5 @@
   prepare(r);
   return (c,o)=>draw(c,o,r);
  }
- G.Q15Team=Object.freeze({draw,valid,tailor,choreograph,ready:Promise.all(jobs),available:o=>valid(o)&&!!forms[formIndex(o)]?.p});
+ G.Q15Team=Object.freeze({draw,valid,tailor,choreograph,join,ready:Promise.all(jobs),available:o=>valid(o)&&!!forms[formIndex(o)]?.p});
 })();

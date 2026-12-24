@@ -84,6 +84,51 @@
   if(!e&&id==='meteor')e=G.Q64Meteor?.state?.entity;
   const p=sample(e);if(p){stats.draws++;return p.code}
  }
+ // 13.5 · Dáng liên tục cho v14-beasts. Trạng thái và lúc ra đòn vẫn lấy từ sample(); ở đây chỉ nội suy hình.
+ const flows=new WeakMap(),KEYS=['v','u','rot','load','punch','spent','gait','breathe','blink'];
+ const clock=()=>G.Q4J?.state?.clock??elapsed;
+ function target(e,m,f,t,big){
+  const s=m.state==='frozen'?'idle':m.state,o=f.goal;
+  let k=f.k,a;
+  o.load=o.punch=o.spent=o.gait=o.breathe=o.blink=0;
+  if(s==='wind'){a=k*PI*.5;o.load=k*(2-k)}
+  else if(s==='strike'){a=(k+1)*PI*.5;o.load=max(0,1-k*4);o.punch=sin(PI*Math.pow(k,.58));o.spent=max(0,k*2-1)}
+  else if(s==='recover'){a=(k+2)*PI*.5;o.spent=cos(PI*k*.5)}
+  else if(s==='chase'){a=f.walk;o.gait=1}
+  else{a=TAU*(t/(big?1.5:1)+m.offset/24);o.breathe=sin(a);const b=unit(1-abs(((a/TAU)%1)-.75)/.045);o.blink=b*b*(3-2*b)}
+  o.v=sin(a);o.u=cos(a);o.rot=a*.333;return s;
+ }
+ function motion(e){
+  const m=poses.get(e);if(!m||quiet())return;
+  const t=clock(),big=e===boss||e.dem!=null||!!e.meteor64;
+  let f=flows.get(e);
+  if(!f){f={t,x:e.x,y:e.y,z:e.z||0,walk:m.offset,k:0,k0:0,state:null,goal:{},off:{},P:{squash:0,bob:0,tick:-1},tau:.07,land:9};flows.set(e,f)}
+  const P=f.P;if(P.tick>=0&&f.t===t)return P;
+  const dt=min(.1,max(0,t-f.t));f.t=t;
+  if(m.state==='frozen'&&f.state){P.tick=t;f.x=e.x;f.y=e.y;return P}
+  const ds=hypot(e.x-f.x,e.y-f.y);f.x=e.x;f.y=e.y;
+  if(ds<40)f.walk+=ds/(big?8:4.4)*TAU/16;
+  const changed=m.state!==f.state,prev=f.state;
+  if(changed){f.k=f.k0=0;f.state=m.state}
+  // Tiến độ của trò chơi nhảy 24 nấc mỗi giây; đi đều về nấc mới thay vì nhảy theo.
+  const want=m.state==='idle'||m.state==='chase'?0:m.progress;
+  f.k+=(want-f.k)*(1-Math.exp(-dt/(m.state==='strike'?.016:.034)));
+  const s=target(e,m,f,t,big),g=f.goal;
+  if(changed&&prev!==null){
+   // Đổi trạng thái: giữ phần chênh với dáng đang có rồi cho tan dần. Ra đòn thì tan rất nhanh.
+   for(const q of KEYS)f.off[q]=(P[q]||0)-g[q];
+   f.off.rot-=Math.round(f.off.rot/(TAU/3))*TAU/3;
+   f.age=0;f.tau=s==='strike'?.022:s==='wind'?.05:.085;
+  }else f.age=(f.age||0)+dt;
+  const w=Math.exp(-(f.age||0)/f.tau);
+  for(const q of KEYS)P[q]=g[q]+(f.off[q]||0)*w;
+  // Chạm đất sau cú vồ hay bổ nhào: lún một nhịp rồi bật lại.
+  const z=e.z||0;if(f.z>7&&z<=2)f.land=0;else f.land+=dt;f.z=z;
+  const drop=f.land<.34?Math.exp(-f.land/.075)*cos(f.land*19):0;
+  P.squash=.055*P.load-.06*P.punch+.03*P.spent+.17*drop+.012*P.breathe;
+  P.bob=.022*P.gait*abs(P.u);
+  P.tick=t;return P;
+ }
  function arc(c,x,y,w,h,a,b,col,line=2){
   c.strokeStyle=col;c.lineWidth=line;c.beginPath();c.ellipse(x,y,w,h,0,a,b);c.stroke()
  }
@@ -244,7 +289,9 @@
   p.gatePose=m.pose;p.angle=m.strike?.a??(m.dir===1?0:PI);p.kind=m.lunge?'ram':'sweep';
   fx(e,p,true,'moc',h)
  };
- G.Q23Beasts=Object.freeze({exposure,gate,visitor:e=>fx(e,sample(e),true,'meteor',96),get stats(){return {...stats}}});
+ G.Q23Beasts=Object.freeze({exposure,motion,gate,visitor:e=>fx(e,sample(e),true,'meteor',96),get stats(){return {...stats}}});
+ // 13.5: cắt khớp ngay lúc quái ra đời, để tới khi nó hiện hình là đã sẵn.
+ if(typeof q4Enemy==='function'){const birth=q4Enemy;q4Enemy=function(){const e=birth.apply(this,arguments);if(e)G.Q14Beasts?.warm(e.hem62||e.sg||G.Q67Art?.idFor(e));return e}}
  drawBoss25=wrap(drawBoss25,true);
  mob25=wrap(mob25,false);
 })();
