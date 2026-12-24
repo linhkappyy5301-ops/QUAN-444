@@ -1,4 +1,4 @@
-// node tests/ro132.cjs · 13.2: hình tải dần không sót tấm nào, tên quái không đè nhau, tiếng nhảy mới thay tiếng bíp, công tắc nhớ được.
+// node tests/ro132.cjs · 13.2: hình tải dần không sót tấm nào, tên quái không đè nhau, tiếng nhảy và tiếng đánh là tiếng cũ (13.4).
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio','--autoplay-policy=no-user-gesture-required']});
  try{
   const c=await b.newContext({viewport:{width:1000,height:600}}),p=await c.newPage(),loi=[],thieu=[];p.on('pageerror',e=>loi.push(e.message));p.on('response',r=>r.status()===404&&/\.(png|webp|svg)/.test(r.url())&&thieu.push(r.url()));
-  await p.goto(goc+'/11/index.html');await p.waitForFunction(()=>globalThis.Q39Tieng&&globalThis.Q30Coach,null,{timeout:60000});
+  await p.goto(goc+'/11/index.html');await p.waitForFunction(()=>globalThis.Q30Coach,null,{timeout:60000});
   assert.ok(await p.evaluate(()=>Q39Tai.n.hoan)>100,'hình khởi động được xếp hàng');
   await p.waitForFunction(()=>Q39Tai.con===0,null,{timeout:90000});
   assert.equal(await p.evaluate(async()=>{await Q15Team.ready;return Q15Team.available({i:0})}),true,'hình đội đủ');
@@ -25,11 +25,10 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   for(let i=0;i<cho.cho.length;i++)for(let j=0;j<i;j++){const [a,d]=[cho.cho[i],cho.cho[j]];assert.ok(Math.abs(a[0]-d[0])>=60||Math.abs(a[1]-d[1])>=20,'tên và thanh máu không đè nhau')}
   // Người chơi không mờ đi lúc miễn đòn.
   assert.equal(await p.evaluate(()=>{const f=actor57,ra=[];actor57=function(...a){if(a[8])ra.push(a[7]);return f.apply(this,a)};player.inv=9;for(let i=0;i<8;i++)draw(9+i*.05);actor57=f;player.inv=0;return ra.length>0&&ra.every(x=>x===1)}),true,'Duy luôn rõ');
-  // Nhảy: tiếng mới kêu thì không còn tiếng bíp 280 Hz.
+  // 13.4: chủ game bỏ tiếng ZzFX, nhảy lại là đúng một tiếng cũ.
   const am=await p.evaluate(async()=>{ac||=new AudioContext();await ac.resume();mute=false;mode='play';player.jumps=0;player.ground=true;player.vz=0;const O=ac.createOscillator.bind(ac),B=ac.createBufferSource.bind(ac);let o=0,s=0;ac.createOscillator=()=>{o++;return O()};ac.createBufferSource=()=>{s++;return B()};const m=Q4Music?._M?.ctx;if(m&&m!==ac){const M=m.createBufferSource.bind(m);m.createBufferSource=()=>{s++;return M()}}jump();mode='pause';delete ac.createOscillator;delete ac.createBufferSource;if(m)delete m.createBufferSource;return [o,s,player.jumps]});
-  assert.deepEqual(am,[0,1,1],'một tiếng nhảy mới, không có tiếng bíp');
-  await p.evaluate(()=>document.getElementById('toggle-zzfx').click());await p.reload();await p.waitForFunction(()=>globalThis.Q39Tieng,null,{timeout:60000});
-  assert.equal(await p.evaluate(()=>Q39Tieng.bat),false,'công tắc nhớ qua lần mở sau');
+  assert.deepEqual(am,[1,0,1],'nhảy kêu đúng một tiếng cũ');
+  assert.equal(await p.evaluate(()=>!!(globalThis.Q39Tieng||globalThis.zzfxG||document.getElementById('toggle-zzfx'))),false,'không còn tiếng ZzFX');
   assert.deepEqual(loi,[]);assert.deepEqual(thieu,[]);console.log('13.2 ✓');
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

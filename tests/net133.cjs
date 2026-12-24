@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio']});
  const mo=async chan=>{const p=await(await b.newContext({viewport:{width:1000,height:600}})).newPage(),loi=[],net=[];p.on('pageerror',e=>loi.push(e.message));p.on('request',r=>/net40\//.test(r.url())&&net.push(r.url()));
   if(chan)await p.route(/net40\//,r=>r.fulfill({status:404,body:''}));
-  await p.goto(goc+'/11/index.html');await p.waitForFunction(()=>globalThis.Q39Tieng&&globalThis.Q30Coach,null,{timeout:60000});await p.waitForFunction(()=>Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);return {p,loi,net}};
+  await p.goto(goc+'/11/index.html');await p.waitForFunction(()=>globalThis.Q30Coach,null,{timeout:60000});await p.waitForFunction(()=>Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);return {p,loi,net}};
  try{
   const {p,loi,net}=await mo(false);
   assert.deepEqual(net,[],'mở game không tải bản nét');

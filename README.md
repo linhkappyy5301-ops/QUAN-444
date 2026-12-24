@@ -1,11 +1,18 @@
-# QUẬN 444 · 13.3
+# QUẬN 444 · 13.4
 
-[Chơi bản 13.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.4](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 13.4 (24/12/2026)
+
+- Trả tiếng nhảy, tiếng đánh, hạ quái và chạm đất về như bản 12.0.
+- Sửa bản đồ đảo mất hình nền trên điện thoại.
+- Điện thoại mặc định tắt Ánh sáng nâng cao cho nhẹ máy, phông truyện dùng cỡ vừa, hình tải song song nhiều hơn.
+- Tủ đồ: dạng người và hóa thân cùng một tỉ lệ.
 
 ## 13.3 (24/12/2026): Ánh sáng mới và tranh nét hơn
 
 - Lớp ánh sáng mới cho phố, cảnh truyện và Low Poly, tắt được trong Cài đặt.
-- Mở game nhanh hơn. Tiếng nhảy, tiếng đánh mới (ZzFX), tắt được trong Cài đặt.
+- Mở game nhanh hơn.
 - Dáng chạy của Duy, tên quái không đè nhau, nhân vật không còn bị mờ khi đánh.
 - Phông cảnh truyện và ba nhân vật nét hơn (Real-ESRGAN, từ tranh gốc). Sửa mặt buồn bị mảng da che tóc.
 

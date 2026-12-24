@@ -27,7 +27,7 @@
  function dan(){
   hen=0;
   for(const im of cho.keys())if(im.isConnected)nha(im,'can');
-  while(dangTai<3&&cho.size){
+  while(dangTai<8&&cho.size){
    let im=null;for(const x of cho.keys()){const u=cho.get(x);if(u.includes('/island/')){im=x;break}if(x.fetchPriority==='high'&&im?.fetchPriority!=='high'||!im)im=x} // tấm được đánh dấu gấp đi trước
    dangTai++;
    const xong=()=>{im.removeEventListener('load',xong);im.removeEventListener('error',xong);dangTai--;if(!hen)hen=setTimeout(dan,30)};

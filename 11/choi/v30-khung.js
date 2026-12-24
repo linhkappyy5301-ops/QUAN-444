@@ -30,10 +30,10 @@
  // A swing reaches further than the stand. Shrink a little to keep it whole.
  const union=(a,b)=>!a?b:!b?a:{l:Math.min(a.l,b.l),r:Math.max(a.r,b.r),t:Math.min(a.t,b.t),b:Math.max(a.b,b.b)};
  // Where a figure stands in a w × h cell. body: share of the cell one body takes.
- function place(box,w,h,{body=BODY,top=TOP}={}){
+ function place(box,w,h,{body=BODY,top=TOP,muc=1}={}){
   const floor=h*FEET,room=h*(FEET-top);
-  if(!box)return {k:h*body,x:w/2,y:floor};
-  const k=Math.min(h*body,w*SIDE/(box.r-box.l),room/(box.b-box.t));
+  if(!box)return {k:h*body*muc,x:w/2,y:floor};
+  const k=Math.min(h*body*muc,w*SIDE/(box.r-box.l),room/(box.b-box.t));
   const pad=w*(1-SIDE)/2,x=Math.min(Math.max(w/2,pad-box.l*k),w-pad-box.r*k);
   // Tails and water may hang under the soles. Wings ride above them.
   return {k,x,y:floor-(box.b>0.02||box.b<-.08?box.b*k:0)};
@@ -43,13 +43,22 @@
   if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
  }
  // paint(c,height) draws the live pose at the soles. rest(c,height) is the still used to size it.
+ // 13.4: người và hóa thân đứng cạnh nhau phải cùng một tỉ lệ. Dạng nào vướng tay, vướng cánh thì cả hai cùng nhỏ lại.
+ // nhom: [{box,wide,w,h,body}] → mức thu chung, 1 là không thu.
+ function chung(nhom,o={}){
+  let m=1;
+  for(const g of nhom){const q={...o,body:g.body||o.body||BODY},goc=g.h*q.body;
+   let k=place(g.box,g.w,g.h,q).k;if(g.wide)k=Math.max(k*.7,Math.min(k,place(g.wide,g.w,g.h,q).k));m=Math.min(m,k/goc)}
+  return m;
+ }
+ const mucChung=(cap,o)=>chung(cap.map(({cv,key,rest,swing,body})=>{fitCanvas(cv);const box=bounds(key,rest);return {box,wide:swing&&box?union(box,bounds(key+'~',swing)):null,w:cv.width,h:cv.height,body}}),o);
  function stage(cv,key,paint,rest,o={}){
   fitCanvas(cv);
   const c=cv.getContext('2d'),w=cv.width,h=cv.height,box=bounds(key,rest);
   let at=place(box,w,h,o);
   if(o.swing&&box){
    const wide=union(box,bounds(key+'~',o.swing)),fit=place(wide,w,h,o);
-   if(fit.k<at.k*.7){fit.k=at.k*.7;fit.x=w/2;const pad=w*(1-SIDE)/2;fit.x=Math.max(pad-wide.l*fit.k,Math.min(w/2,w-pad-wide.r*fit.k))}
+   if(o.muc?fit.k!==at.k:fit.k<at.k*.7){fit.k=o.muc?at.k:at.k*.7;fit.x=w/2;const pad=w*(1-SIDE)/2;fit.x=Math.max(pad-wide.l*fit.k,Math.min(w/2,w-pad-wide.r*fit.k))}
    fit.y=h*FEET-(box.b>.02||box.b<-.08?box.b*fit.k:0);at=fit;
   }
   c.clearRect(0,0,w,h);c.save();c.translate(at.x,at.y-(o.lift||0)*at.k);
@@ -61,5 +70,5 @@
  }
  const reset=()=>seen.clear();
  D.addEventListener('q30skins',reset);
- G.Q30Khung=Object.freeze({stage,bounds,place,measure,reset});
+ G.Q30Khung=Object.freeze({stage,bounds,place,measure,reset,chung,mucChung});
 })();

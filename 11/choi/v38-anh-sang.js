@@ -8,7 +8,8 @@
 const G=globalThis,D=document,qs=new URLSearchParams(location.search),KEY='q444-gpu-v1';
 if(typeof ctx==='undefined'||typeof draw!=='function'||typeof pr!=='function')return;
 const {min,max,abs,PI,sin,cos,exp,floor,round}=Math;
-let chon='auto';try{chon=localStorage.getItem(KEY)||'auto'}catch{}
+// 13.4: máy cảm ứng mặc định tắt, 'auto' cũ cũng tính là tắt; người chơi tự bật thì lưu 'bat' và vẫn được giữ nhịp.
+const TAY=matchMedia('(pointer:coarse)').matches;let chon='auto';try{chon=localStorage.getItem(KEY)||'auto'}catch{}if(TAY&&chon==='auto')chon='off';
 if(qs.has('gpu'))chon=qs.get('gpu')==='0'?'off':qs.get('gpu')||'auto';
 const game=ctx.canvas,still=()=>!!(G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still'));
 let nguon=game,mat_=false;let gl=null,cv=null,P={},T={},W=0,H=0,ow=0,oh=0,hw=0,hh=0,dead=false,on=false,frame=0,hist=0,reset=true,last=0;
@@ -195,13 +196,13 @@ function troi(){const k=typeof Q4!=='undefined'&&Q4.zone?'cong':'pho';if(moi[k])
  for(let i=0;i<6;i++){gl.bindFramebuffer(gl.FRAMEBUFFER,b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,g,i);ve('loc',{b,w:h.w>>i,h:h.h>>i},{X:{t},r:max(.03,i/5)})}
  gl.deleteFramebuffer(b);gl.deleteTexture(t);return moi[k]={t:g,sh:h.sh};
 }
-if(chon==='auto'&&matchMedia('(pointer:coarse)').matches)nac=1; // điện thoại bắt đầu ở nấc nhẹ, chạy dư sức mới lên nấc đủ
+if(TAY&&chon!=='on')nac=1; // điện thoại bắt đầu ở nấc nhẹ, chạy dư sức mới lên nấc đủ
 function mo(){
  if(gl||dead)return !!gl&&!mat_;
  cv=D.createElement('canvas');cv.id='sang38';cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;pointer-events:none;display:none;margin:0;padding:0;border:0;max-width:none;max-height:none';
- gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:chon==='auto',preserveDrawingBuffer:qs.has('gpu')});
+ gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:chon!=='on',preserveDrawingBuffer:qs.has('gpu')});
  if(!gl){dead=true;return false}
- if(chon==='auto'){const x=gl.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER))){dead=true;gl=cv=null;return false}} // máy vẽ bằng CPU: giữ hình gốc
+ if(chon!=='on'){const x=gl.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(x?x.UNMASKED_RENDERER_WEBGL:gl.RENDERER))){dead=true;gl=cv=null;return false}} // máy vẽ bằng CPU: giữ hình gốc
  try{
   HDR=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')?[gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT]:null;if(!HDR)throw Error('không có bộ đệm dải sáng cao');
   for(const k in FS)P[k]=chuongtrinh(k,FS[k]);gl.bindVertexArray(gl.createVertexArray());gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
@@ -339,9 +340,9 @@ let phC=0;function do_(now){
  if(tb>(phim_?140:21.5)&&now>khoa){nhanh=0;if(++cham>=2){cham=0;moc=now;thu_=tb;dau_=nac;nac++;reset=true}}
  else if(tb<17.6){cham=0;if(++nhanh>=16&&nac>0&&lenN<2){nhanh=0;moc=now;nac--;lenN++;reset=true}}else cham=nhanh=0;
 }
-G.Q38Sang={phim,tach,hoan,roi(c){if(nguon===c&&cv&&cv.style.display!=='none')tat()},get ban(){return !dead&&chon!=='off'&&nac<3&&performance.now()>khoa},ha:false,get on(){return on},get nac(){return nac},set nac(v){nac=v;reset=true},get hong(){return hong},get che(){return chon},
- chon(v){chon=v;nac=v==='auto'&&matchMedia('(pointer:coarse)').matches?1:0;thu_=khoa=0;if(v==='on'&&!gl)dead=false;try{localStorage.setItem(KEY,v)}catch{}if(v==='off')tat()},get canvas(){return cv},
+G.Q38Sang={phim,tach,hoan,roi(c){if((!c||nguon===c)&&cv&&cv.style.display!=='none')tat()},get ban(){return !dead&&chon!=='off'&&nac<3&&performance.now()>khoa},ha:false,get on(){return on},get nac(){return nac},set nac(v){nac=v;reset=true},get hong(){return hong},get che(){return chon},
+ chon(v){chon=v;nac=TAY&&v!=='on'?1:0;thu_=khoa=0;if(v==='on'&&!gl)dead=false;try{localStorage.setItem(KEY,v)}catch{}if(v==='off')tat()},get canvas(){return cv},
  xem(n){return T[n]},thu:(n,x)=>{ve(n,null,x)}};
 // Công tắc trong Cài đặt
-{const f=D.querySelector('#settings57 .musicLevel63');if(f){const l=D.createElement('label');l.innerHTML='<span><b>Ánh sáng nâng cao</b><small>Phản chiếu, bóng đổ và quầng sáng. Tắt nếu máy nóng hoặc giật.</small></span><input type="checkbox" role="switch" id="toggle-anhsang">';f.before(l);const o=l.querySelector('input');o.checked=chon!=='off';o.onchange=()=>G.Q38Sang.chon(o.checked?'auto':'off')}}
+{const f=D.querySelector('#settings57 .musicLevel63');if(f){const l=D.createElement('label');l.innerHTML='<span><b>Ánh sáng nâng cao</b><small>Phản chiếu, bóng đổ và quầng sáng. Tắt nếu máy nóng hoặc giật.</small></span><input type="checkbox" role="switch" id="toggle-anhsang">';f.before(l);const o=l.querySelector('input');o.checked=chon!=='off';o.onchange=()=>G.Q38Sang.chon(o.checked?TAY?'bat':'auto':'off')}}
 })();

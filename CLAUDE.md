@@ -162,7 +162,7 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 
 ## 13.2 (24 Dec 2026, live)
 - `v39-tai.js` must stay the first script: it queues every image requested during boot (150+, 32 MB) and loads them after the title is up, sooner when code asks for them. Images for the title (`/island/`) go first. A new title-screen image needs `fetchPriority='high'`.
-- `zzfx.js` (ZzFX, MIT, licence kept in the file) + `v39-tieng.js`: jump replaces the old beep; hit, kill and landing get a short extra layer. Uses the game's audio context and mute. Nothing is added on Day 29. Switch in Cài đặt, key `q444-zzfx-v1` (device-wide).
+- 13.4: the owner rejected the ZzFX jump, hit, kill and landing sounds. They are gone; keep the 12.0 sounds and do not add combat sounds again unless asked.
 - `v39-ro.js`: names and health bars of enemies close together stack upwards. Drawing only.
 - The player never turns transparent: invulnerability blinks the ring under the feet. Faded buildings are drawn behind the player. Gate plaques fade while fighting next to them.
 - `v15-team.js`: the flat patch on Duy's trousers is filled with cloth from the owner's drawing (`weave`); Duy leans into the run. Same art, no redrawing.
@@ -177,3 +177,10 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Sad faces: skin-coloured rectangles that covered the hair were removed; brows, lids and mouth are unchanged.
 - `assets/city.webp` (1.6x) and `assets/film69/b3.webp` (2x) were replaced in place.
 - Test: `tests/net133.cjs`.
+
+## 13.4 (24 Dec 2026, live)
+- `Q38Sang.phim` needs an OPAQUE canvas. The island canvas is a transparent layer over an `<img>`: calling `phim` there hid the map on phones. It calls `roi()` (hide) instead.
+- Touch devices default to GPU lighting off (owner reported lag on iPhone). A stored `auto` counts as off there; the switch stores `bat`, which keeps the governor. Same rule in `low-poly/anh-sang.js`. CPU test machines never turn this layer on, so test screens with `Q38Sang.chon('on')`.
+- Touch devices load `net40/nho-*.webp` (2000 px) backdrops. `v39-tai.js` loads 8 images at a time.
+- Wardrobe: the human and evolved forms always share one body scale (`Q30Khung.mucChung` / `chung`). If arms or wings do not fit, both shrink.
+- Test: `tests/sua134.cjs`.

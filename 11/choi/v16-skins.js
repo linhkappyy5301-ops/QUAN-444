@@ -728,9 +728,10 @@ function duo(canvas,id){
  if(i==null||id==='original'||loadingPress||!K)return preview(canvas,id,false);
  const c=canvas.getContext('2d'),w=canvas.width/2,h=canvas.height;let ok=true;
  c.clearRect(0,0,w*2,h);
+ const rests=[0,1].map(j=>(p,k)=>draw(p,{i,skin:id,evo:!!j,move:'idle',height:k,still:true,poseOnly:true}));
+ const boxes=rests.map((rest,j)=>K.bounds('duo-'+id+'-'+j,rest)),muc=K.chung(boxes.map(box=>({box,w,h})),{top:.05,body:.8});
  for(const j of [0,1]){
-  const rest=(p,k)=>draw(p,{i,skin:id,evo:!!j,move:'idle',height:k,still:true,poseOnly:true});
-  const at=K.place(K.bounds('duo-'+id+'-'+j,rest),w,h,{top:.05,body:.8});
+  const rest=rests[j],at=K.place(boxes[j],w,h,{top:.05,body:.8,muc});
   c.save();c.translate(w*j+at.x,at.y);
   try{ok=rest(c,at.k)!==false&&ok}finally{c.restore()}
  }

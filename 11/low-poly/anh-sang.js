@@ -6,7 +6,7 @@
 const {min,max,abs,PI,sin,cos,exp,floor,round,sqrt,atan2}=Math,qs=new URLSearchParams(location.search);
 let che='auto';try{che=localStorage.getItem('q444-gpu-v1')||'auto'}catch{}
 const ep=qs.get('gpu')||(()=>{try{return new URLSearchParams(parent.location.search).get('gpu')}catch{return null}})();if(ep)che=ep==='0'?'off':ep;
-const IT=matchMedia('(prefers-reduced-motion:reduce)').matches,TAY=matchMedia('(pointer:coarse)').matches;let nac=TAY&&che==='auto'?1:0,dead=che==='off';
+const IT=matchMedia('(prefers-reduced-motion:reduce)').matches,TAY=matchMedia('(pointer:coarse)').matches;if(TAY&&che==='auto')che='off';let nac=TAY&&che!=='on'?1:0,dead=che==='off';
 const MAT=[-.153,.21,-.965],R0=8; // hướng mặt trời thấp cuối phố, khớp với bầu trời đã vẽ
 
 // ---------- HDRI hoàng hôn ----------
@@ -151,7 +151,7 @@ function bd(w,h,hdr=true){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2
 function ve(n,d,u){const p=PR[n];gl.useProgram(p.p);gl.bindFramebuffer(gl.FRAMEBUFFER,d?.b||null);gl.viewport(0,0,d?d.w:ow,d?d.h:oh);let k=0;for(const i in u){const x=p.u[i],v=u[i];if(!x)continue;
  if(x.t===gl.SAMPLER_2D){gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,v.t||v);gl.bindSampler?.(k,null);gl.uniform1i(x.l,k++)}else if(x.t===gl.FLOAT)gl.uniform1f(x.l,v);else if(x.t===gl.INT)gl.uniform1i(x.l,v);else if(x.t===gl.FLOAT_VEC2)gl.uniform2fv(x.l,v);else if(x.t===gl.FLOAT_VEC3)gl.uniform3fv(x.l,v);else if(x.t===gl.FLOAT_VEC4)gl.uniform4fv(x.l,v);else if(x.t===gl.FLOAT_MAT4)gl.uniformMatrix4fv(x.l,false,v)}gl.drawArrays(gl.TRIANGLES,0,3)}
 function dung(r,scene,sun,K){
- gl=r.getContext();HDR=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')?[gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT]:null;if(!HDR)throw Error('không có HDR');if(che==='auto'){const x=gl.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|software|basic render/i.test(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)))throw Error('máy dựng hình bằng CPU')}
+ gl=r.getContext();HDR=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')?[gl.RGBA16F,gl.RGBA,gl.HALF_FLOAT]:null;if(!HDR)throw Error('không có HDR');if(che!=='on'){const x=gl.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|software|basic render/i.test(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)))throw Error('máy dựng hình bằng CPU')}
  for(const k in FS)PR[k]=pro(k,FS[k]);const h=hdri(),E=new K.CT(h.c),V=new K.CT(vatlieu());for(const x of [E,V]){x.wrapS=1000;x.wrapT=x===V?1000:1001;x.generateMipmaps=true;x.minFilter=1008;x.flipY=false;x.colorSpace='';x.anisotropy=x===V?4:1}
  kho.hd=0;try{ // HDRI nửa dấu phẩy động, lọc trước theo GGX cho từng độ nhám
   r.initTexture(E);const px=new Float32Array(h.w*h.h*4);for(let i=0;i<h.w*h.h;i++){for(let k=0;k<3;k++)px[i*4+k]=h.a[i*3+k];px[i*4+3]=1}

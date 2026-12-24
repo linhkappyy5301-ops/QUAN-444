@@ -507,23 +507,25 @@ function animate(ms){
  const khung=globalThis.Q30Khung,lift=jump&&!still?.12*Math.sin(Math.PI*(t%1)):0;
  if(khung&&(hero===6||hero===7)&&globalThis.Q27Art){
   const rose=hero===6,flash=attack?Math.sin(Math.PI*p):0,unit=rose?33:78;
-  for(const [j,cv] of cvs.entries()){
+  const cap=cvs.map((cv,j)=>{
    const pose=(c,k,live)=>Q27Art.puppet(c,hero,0,0,k/unit,1,live&&run&&!still,live&&jump,1,
     {t:live?t:0,power:j,action:'j',flash:live?flash:0,bite:live?flash:0,beat:live?t*1.6:0,wings:.45});
-   khung.stage(cv,hero+'-'+j,(c,k)=>pose(c,k,true),(c,k)=>pose(c,k,false),{lift,body:rose&&!j?.52:.7,
-    swing:attack?(c,k)=>Q27Art.puppet(c,hero,0,0,k/unit,1,false,false,1,{t:0,power:j,action:'j',flash:1,bite:1,beat:0,wings:.45}):null});
-  }
+   return {cv,key:hero+'-'+j,live:(c,k)=>pose(c,k,true),rest:(c,k)=>pose(c,k,false),body:rose&&!j?.52:.7,
+    swing:attack?(c,k)=>Q27Art.puppet(c,hero,0,0,k/unit,1,false,false,1,{t:0,power:j,action:'j',flash:1,bite:1,beat:0,wings:.45}):null};
+  }),muc=khung.mucChung(cap);
+  for(const g of cap)khung.stage(g.cv,g.key,g.live,g.rest,{lift,muc,body:g.body,swing:g.swing});
   raf=requestAnimationFrame(animate);return;
  }
  if(khung&&globalThis.Q73Rig){
   const pose=attack&&p===1?'idle':move==='skill'?'idle':move;
-  for(const [j,cv] of cvs.entries()){
+  const cap=cvs.map((cv,j)=>{
    const o={i:hero,skin:preview,evo:!!j,step,poseOnly:true};
-   khung.stage(cv,hero+'-'+preview+'-'+j,
-    (c,k)=>Q73Rig.draw(c,{...o,actor20:cv,move:pose,cycle,progress:jump?t%1:p,time:t,height:k,still}),
-    (c,k)=>Q73Rig.draw(c,{...o,move:'idle',cycle:0,progress:0,time:0,height:k,still:true}),
-    {lift,swing:attack?(c,k)=>{let ok=false;for(let s=0;s<3;s++)for(const q of [.2,.4,.55,.75])ok=Q73Rig.draw(c,{...o,actor20:swing30,step:s,move:'attack',cycle:0,progress:q,time:s+q*.62,height:k,still:false})!==false||ok;return ok}:null});
-  }
+   return {cv,key:hero+'-'+preview+'-'+j,
+    live:(c,k)=>Q73Rig.draw(c,{...o,actor20:cv,move:pose,cycle,progress:jump?t%1:p,time:t,height:k,still}),
+    rest:(c,k)=>Q73Rig.draw(c,{...o,move:'idle',cycle:0,progress:0,time:0,height:k,still:true}),
+    swing:attack?(c,k)=>{let ok=false;for(let s=0;s<3;s++)for(const q of [.2,.4,.55,.75])ok=Q73Rig.draw(c,{...o,actor20:swing30,step:s,move:'attack',cycle:0,progress:q,time:s+q*.62,height:k,still:false})!==false||ok;return ok}:null};
+  }),muc=khung.mucChung(cap);
+  for(const g of cap)khung.stage(g.cv,g.key,g.live,g.rest,{lift,muc,swing:g.swing});
   raf=requestAnimationFrame(animate);return;
  }
  if(preview===jet&&globalThis.Q995Jet){
