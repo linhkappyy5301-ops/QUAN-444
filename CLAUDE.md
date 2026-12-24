@@ -1,5 +1,14 @@
 # QUẬN 444 — ALPHA 4.0: HẺM MÁY | Handoff for Claude Code and other coding agents
 
+## House rules (owner, 24 Dec 2026) — these come first
+- Tell Duy the plan before changing more than one file. Short, in Vietnamese, no jargon.
+- Change only what was asked.
+- Run `bash tests/chay.sh` before saying done. Show what failed.
+- Ask before deleting, publishing, sending or buying anything. `main` is the live game: merging or pushing to it needs Duy's yes each time.
+- If you are guessing, say you are guessing.
+- For file searches use the `Explore` agent (cheap model).
+- The live build is `11/`. `dist/` and `choi/` are old builds: read them for history, do not edit them. `98/` is the old start page that loads `choi/`. Newer sections below win over older ones.
+
 ## Priority
 Continue the EXISTING original game in this repository. Do not rebuild from scratch, substitute placeholder UI, change approved character designs or silently remove existing gameplay. Read this file, README.md, dist/index.html, dist/game.js, dist/living.js, dist/contracts25.js, dist/district25.js and relevant CSS/assets first. The historical Alpha 3.0 specification is in docs/ALPHA-3.0-historical-spec.md; **Alpha 4.0 decisions below supersede all conflicting older instructions.** Preserve unchanged requirements. User is Duy, artist QUÁI! lêDUY, owner of the fictional universe. Respond naturally in Vietnamese if asked.
 
