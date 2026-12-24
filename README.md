@@ -1,6 +1,13 @@
-# QUẬN 444 · 12.0
+# QUẬN 444 · 13.3
 
-[Chơi bản 12.0](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 13.3 (24/12/2026): Ánh sáng mới và tranh nét hơn
+
+- Lớp ánh sáng mới cho phố, cảnh truyện và Low Poly, tắt được trong Cài đặt.
+- Mở game nhanh hơn. Tiếng nhảy, tiếng đánh mới (ZzFX), tắt được trong Cài đặt.
+- Dáng chạy của Duy, tên quái không đè nhau, nhân vật không còn bị mờ khi đánh.
+- Phông cảnh truyện và ba nhân vật nét hơn (Real-ESRGAN, từ tranh gốc). Sửa mặt buồn bị mảng da che tóc.
 
 ## 12.0 (23/12/2026): Mắt Xanh và Mắt Nâu
 

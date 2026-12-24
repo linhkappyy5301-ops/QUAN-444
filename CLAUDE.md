@@ -152,7 +152,7 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Test: `tests/doithuong118.cjs` covers the whole order.
 - `xoi1` "Bốn gói" (owner's lines, 23 Dec 2026): they order three, Bà Tư makes four because the fourth is hers. `n12` ("Còn gói của cô đâu?") and `morning` ("Gói đó của bà.") call back to it; keep the three in step.
 
-## 13.1 GPU lighting (24 Dec 2026, branch `hinh-anh/gpu-131`, NOT merged: needs the owner's yes)
+## 13.1 GPU lighting (24 Dec 2026, live)
 - `11/choi/v38-anh-sang.js` (`Q38Sang`, loads last) relights the Canvas picture on a WebGL2 canvas `#sang38` laid over it. `11/low-poly/anh-sang.js` (`Q38Low`) does the same job for the 3D world. The 2D game below is always complete, so switching the layer off shows the old picture.
 - The frame is split in three real layers: ground (`Q18Duy.floor`), objects, text + hit effects. Text and hit effects are never relit or blurred. World labels are queued and written last (`Q38Sang.hoan`).
 - A new scene canvas calls `Q38Sang.tach(ctx)` after its background and `Q38Sang.phim(canvas, ground, t)` at the end of the frame. Only one canvas may do so at a time: anything underneath must stop drawing.
@@ -160,7 +160,7 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Setting: "Ánh sáng nâng cao" in Cài đặt, key `q444-gpu-v1` (device-wide, not per account). Dev: `Q38Sang.chon('on'|'off'|'auto')`.
 - Never sharpen or rim-light ink lines. Real fps on phones has not been measured. Test: `tests/anhsang131.cjs`.
 
-## 13.2 (24 Dec 2026, owner asked; branch `nang-cap/132`, contains 13.1, NOT merged)
+## 13.2 (24 Dec 2026, live)
 - `v39-tai.js` must stay the first script: it queues every image requested during boot (150+, 32 MB) and loads them after the title is up, sooner when code asks for them. Images for the title (`/island/`) go first. A new title-screen image needs `fetchPriority='high'`.
 - `zzfx.js` (ZzFX, MIT, licence kept in the file) + `v39-tieng.js`: jump replaces the old beep; hit, kill and landing get a short extra layer. Uses the game's audio context and mute. Nothing is added on Day 29. Switch in Cài đặt, key `q444-zzfx-v1` (device-wide).
 - `v39-ro.js`: names and health bars of enemies close together stack upwards. Drawing only.
@@ -169,7 +169,7 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Bà Tư and the cart keep their drawing: the owner does not want them redrawn by code.
 - Test: `tests/ro132.cjs`.
 
-## 13.3 sharper story art (24 Dec 2026, owner asked; branch `hinh-anh/net-133`, contains 13.2, NOT merged)
+## 13.3 sharper story art (24 Dec 2026, live)
 - `11/choi/net40/*.webp` are Real-ESRGAN x4plus (BSD-3) enlargements of the owner's own drawings: 6 story backdrops, the trio, Duy's evolved form and the three sad faces. Nothing is redrawn; originals stay and are the fallback.
 - `v40-net.js` (`Q40Net(path)`) loads one only when a scene asks, returns null until it is decoded, and keeps at most two backdrops. Never request these at boot.
 - `v15-team.js`: `r.k` is pixels per authored unit (1 for originals, 3 for sharp). All joints stay in authored units. The sharp set is used only when a hero is drawn taller than 560 px; costumes still use the original size.
