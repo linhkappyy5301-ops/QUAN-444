@@ -185,7 +185,7 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Wardrobe: the human and evolved forms always share one body scale (`Q30Khung.mucChung` / `chung`). If arms or wings do not fit, both shrink.
 - Test: `tests/sua134.cjs`.
 
-## 13.5 smooth animation (24 Dec 2026, owner asked; branch `chuyen-dong/135`, NOT merged: needs the owner's yes)
+## 13.5 smooth animation (24 Dec 2026, live)
 - Monsters: `v14-beasts.js` cuts each species once into rigid parts (`build`) and reassembles them every display frame (`play`). `carve(id, dang, live, pen)` is still the only drawing code: a pose is `{v,u,rot,load,punch,spent,gait,breathe,blink}`. Any new part must go through `at`/`cut`/`line`/`disk`/`hose`/`flex`; never touch `c` directly outside them, and keep the call order independent of the pose.
 - `Q23Beasts.motion(e)` gives the continuous pose. State, telegraph and strike timing still come from `sample()`; do not move them. The old engraved cels remain for the book, for reduced motion and until a rig is ready.
 - Heroes: `Q15Team.join` keeps the difference between two moves and lets it decay (20 ms into attacks, 55 ms otherwise). Drawing only. Outfits with painted strike cels (e.g. Thiên Mệnh) still cut between cels.
