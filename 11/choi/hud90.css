@@ -159,7 +159,7 @@ body #wire790.air790>section small:before{border-radius:0;transform:rotate(45deg
   max-width:calc(100% - 2 * var(--stick-edge) - 136px)!important;
   transform:translateX(-50%);text-align:center
  }
- body.u4land.b4boss #app #viewport:has(#notice[style*="opacity: 1"],#ldRadio:not(.hidden)) #a5hint{visibility:hidden}
+ body.u4land.b4boss #app #viewport:has(#notice.hien38,#ldRadio:not(.hidden)) #a5hint{visibility:hidden}
 }
 body #app #viewport:has(#u4quest.open) #hud #bossbar{visibility:hidden}
 

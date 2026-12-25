@@ -290,7 +290,7 @@ body.u4portrait #app #viewport :is(#a5hint,#ldRadio,#notice) {
  width:max-content;line-height:1.22!important;font-size:13px!important;text-align:center;white-space:normal;padding:5px 9px
 }
 body.u4portrait #app #viewport:has(#ldRadio:not(.hidden)) #a5hint,
-body.u4portrait #app #viewport:has(#notice[style*="opacity: 1"]) :is(#a5hint,#ldRadio) {visibility:hidden}
+body.u4portrait #app #viewport:has(#notice.hien38) :is(#a5hint,#ldRadio) {visibility:hidden}
 body.u4portrait #app #viewport #q4Banner {top:31%;padding-block:2px}
 body.u4portrait #app #viewport #q4Banner b {font-size:clamp(21px,6.1vw,28px)}
 body.u4portrait #app #viewport #b4card {top:calc(var(--hh-top) + 158px)}

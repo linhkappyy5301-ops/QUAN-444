@@ -363,7 +363,7 @@ h1,h2,h3,h4,h5,h6,[role="heading"],[role="tab"],legend,summary,
 .l72row [data-life^="tab-"],[data-life="track"] span :is(b,small),.l72pad :is(b,small),
 .l72cassette b,.l72song>b,.l72entries b,.l72crew b,.l72talk b,.l72sign,.l72caption>small,
 .scene794>header small,.line794>b,.choices79 button b,.host79 :is(small,b),
-.viec79:has(.road79) .status79,
+.viec79.co-road .status79,
 .flyer79>:is(small,b),.end86>header>small,.l72crew [data-life^="lead-"]:enabled small,
 .henBar82>small,.henMeta82,.henVoice82 b,.grid77>button>span,
 .receipt78 strong,.cast77 figcaption,.label78:not([role=status]),
@@ -391,7 +391,7 @@ h1,h2,h3,h4,h5,h6,[role="heading"],[role="tab"],legend,summary,
 .comm57 strong,.ldHQOptions button b,.mate57 b,.door78 b,.mod982 b,
 .sign78,.tlabel78>b,#captain997,.ldStats>b,.trust790 strong,
 #shZone,.shTabs>button,#shTalk strong,#shDrawer button>span,
-.shBottom button>span,#streetHub:has(#shAct:enabled) #shRoute,
+.shBottom button>span,#streetHub.co-act #shRoute,
 #doTitle,#doMap,#doPlace,#doWho,#doPlaceIntro,#doOpening>i,#doHour,
 #doPaper>small,#doPaper button[data-do],#do99Evidence header>span,
 .name72,.name97,.class97,.nameRow,#formName,#bossbar>div:first-child,
@@ -901,7 +901,7 @@ border-left-color:var(--edge444);padding:6px 12px 6px 7px;
 #life72 .line794[data-face444]{--portrait444:44px;column-gap:9px}
 #ldRadio[data-face444]:not(.hidden){--portrait444:34px}
 }
-body.u4portrait:not(.tap59) #app #viewport:has(#notice[style*="opacity: 1"]) #ldRadio[data-face444]:not(.hidden){
+body.u4portrait:not(.tap59) #app #viewport:has(#notice.hien38) #ldRadio[data-face444]:not(.hidden){
 visibility:visible; margin-bottom:calc(var(--notice-h444,38px) + 6px);
 max-height:none!important;
 }

@@ -289,6 +289,7 @@ function enter(){
   find('#shPace').setAttribute('aria-pressed',String(fast));
  };
  find('#shExit').onclick=close;find('#shFast').onclick=()=>transition(()=>ldBoard(false));
+ new MutationObserver(()=>find('#shAct').closest('#streetHub')?.classList.toggle('co-act',!find('#shAct').disabled)).observe(find('#shAct'),{attributes:true,attributeFilter:['disabled']});
  find('#shAct').onclick=act;find('#shTalk button').onclick=dismiss;
  find('#shPlaces').onclick=()=>showPlaces(0);find('#shHide').onclick=hidePlaces;
  find('#shStoreTab').onclick=()=>showPlaces(0);find('#shMissionTab').onclick=()=>showPlaces(1);

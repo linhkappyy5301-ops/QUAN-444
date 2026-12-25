@@ -756,7 +756,7 @@ outline:2px solid #ffe8a9!important;outline-offset:2px!important;
 #app #viewport #u4quest #u4more .u4row.pinned span{color:var(--hh-ice)!important}
 body.ui57-large.u4touch #app #viewport #u4quest #u4more .u4row{font-size:15px}
 body.ui57-large.u4portrait #app #viewport #u4quest #u4goal{line-height:1.1}
-body.u4land #app #viewport:has(#notice[style*="opacity: 1"]) #a5hint,
+body.u4land #app #viewport:has(#notice.hien38) #a5hint,
 #app #viewport:has(#signal61:not([hidden])) #a5hint{display:none!important}
 body.u4land #app #viewport:has(#signal61:not([hidden])) #notice{top:calc(max(6px,var(--hh-safe-top)) + 103px)!important}
 #app #viewport #u4quest .route67{
@@ -6090,7 +6090,7 @@ top:auto!important;bottom:calc(var(--hand-base) + 5px)!important;left:50%!import
 max-width:calc(100% - 2 * var(--stick-edge) - 136px)!important;
 transform:translateX(-50%);text-align:center
 }
-body.u4land.b4boss #app #viewport:has(#notice[style*="opacity: 1"],#ldRadio:not(.hidden)) #a5hint{visibility:hidden}
+body.u4land.b4boss #app #viewport:has(#notice.hien38,#ldRadio:not(.hidden)) #a5hint{visibility:hidden}
 }
 body #app #viewport:has(#u4quest.open) #hud #bossbar{visibility:hidden}
 body.u4touch #app #viewport #u4 #u4cluster button.u4b{

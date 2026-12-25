@@ -8,7 +8,23 @@
  const G=globalThis,D=document;
  const own=(o,k)=>Object.getOwnPropertyDescriptor(o,k);
  const text=own(Node.prototype,'textContent');
- Object.defineProperty(Node.prototype,'textContent',{...text,set(v){
+ // 13.8 · Nhiều lớp HUD cũ và mới cùng ghi một ô chữ trong một lượt (tên khu ghi "BÃI GIỮ XE" rồi "BÃI GIỮ XE · ẢI 1/3").
+ // Mỗi lần đổi qua đổi lại là máy tính lại cả giao diện. Trong một lượt HUD thì giữ lại, cuối lượt mới ghi chữ sau cùng.
+ let gom=null;
+ const xa=e=>{const v=gom.get(e);gom.delete(e);e.textContent=v};
+ G.Q38Hud=f=>function(){
+  if(gom)return f.apply(this,arguments);
+  gom=new Map();
+  try{return f.apply(this,arguments)}finally{const m=gom;gom=null;for(const [e,v] of m)e.textContent=v;nghi.xem()}
+ };
+ // Ai đụng tới ruột của ô đang giữ thì ghi ngay trước đã, để thứ tự không đổi.
+ for(const [P,k] of [[Element.prototype,'append'],[Element.prototype,'replaceChildren'],[Element.prototype,'querySelector'],[Element.prototype,'insertAdjacentHTML'],[Node.prototype,'appendChild'],[Node.prototype,'insertBefore']]){
+  const f=P[k];P[k]=function(){if(gom?.has(this))xa(this);return f.apply(this,arguments)};
+ }
+ {const d=own(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{...d,get(){if(gom?.has(this))xa(this);return d.get.call(this)},set(v){gom?.delete(this);d.set.call(this,v)}})}
+ D.addEventListener('DOMContentLoaded',()=>{if(typeof updateHUD==='function')updateHUD=G.Q38Hud(updateHUD)});
+ Object.defineProperty(Node.prototype,'textContent',{...text,get(){return gom?.has(this)?gom.get(this):text.get.call(this)},set(v){
+  if(gom&&this.nodeType===1&&!this.firstElementChild){gom.set(this,v==null?'':String(v));return}
   if(this.nodeType===1){
    const a=this.firstChild;
    if(a&&a===this.lastChild&&a.nodeType===3&&v!=null&&a.data===String(v))return;
@@ -40,6 +56,37 @@
  // 13.7 · Trả bộ nhớ của tấm vẽ phụ ngay khi bỏ. iPhone giữ tấm cũ rất lâu, đi vài khu là đầy rồi tự nạp lại trang.
  // Để 1x1 chứ không để 0: lỡ còn ai cầm thì cũng không báo lỗi.
  G.Q37Nha=(...tam)=>{for(const c of tam)if(c?.getContext&&!c.isConnected)c.width=c.height=1};
+
+ // 13.8 · Hơn 400 luật CSS kiểu :has() chỉ để trang trí bảng, menu, sổ. Lúc đang đi săn thì các bảng đó đóng, nhưng cứ
+ // một thanh máu nhúc nhích là máy dò lại cả trang vì chúng (8 ms trong 16 ms của một khung hình). Đang chơi thì cho
+ // các luật đó nghỉ; bất cứ bảng nào sắp mở thì bật lại ngay trước khi bảng hiện, nên hình không đổi.
+ const nghi=(()=>{
+  let ds=null,dang=false,tu=0;
+  const phan=t=>{const a=[];let d=0,k='',q='';for(const c of t){if(q){k+=c;if(c===q)q='';continue}if(c==='"'||c==="'")q=c;else if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;if(c===','&&!d){a.push(k.trim());k=''}else k+=c}a.push(k.trim());return a};
+  // Phần luật này chỉ khớp được khi có bảng đang mở?
+  // Chỉ xét phần nằm ngoài ngoặc: tên nằm trong :is(...) chỉ là một trong nhiều lựa chọn, còn trong :not(...) thì ngược nghĩa.
+  const ranh=x=>{
+   let d=0,ngoai='',tay='';const co=[],la=[];
+   for(let i=0;i<x.length;i++){const c=x[i];if(c==='('){if(!d){tay=/:(has|is|where)$/.test(ngoai)?'(':''}d++;if(d>1&&tay)tay+=c;continue}if(c===')'){d--;if(!d){if(tay)(ngoai.endsWith(':has')?co:la).push(tay.slice(1));tay=''}else if(tay)tay+=c;continue}if(d){if(tay)tay+=c}else ngoai+=c}
+   if(/#(overlay|dialog|titleScreen)(?![\w-])(?!\.hidden)/.test(ngoai)&&!/[~+]/.test(ngoai))return true;
+   if(co.some(a=>/^>? ?(#[\w-]+|dialog)\[open\]$/.test(a.trim())))return true;
+   if(la.some(a=>phan(a).every(y=>ranh(y)||/^#[\w-]+$/.test(y)&&!D.getElementById(y.slice(1)))))return true; // mọi lựa chọn đều nằm trong bảng, hoặc là bảng chưa dựng
+   for(const m of ngoai.matchAll(/#([\w-]+)/g)){const e=D.getElementById(m[1]);if(e&&e.closest('dialog'))return true}
+   return false};
+  const tim=()=>{ds=[];const di=l=>{for(const r of l){if(r.selectorText&&r.selectorText.includes(':has(')&&!r.parentRule?.selectorText){const goc=r.selectorText,p=phan(goc),giu=p.filter(x=>!(x.includes(':has(')&&ranh(x)));if(giu.length<p.length)ds.push([r,goc,giu.length?giu.join(','):'nghi-38'])}if(r.cssRules?.length)di(r.cssRules)}};for(const s of D.styleSheets)try{di(s.cssRules)}catch{}};
+  const dong=()=>D.getElementById('overlay')?.classList.contains('hidden')&&!D.querySelector('dialog[open]');
+  const mo=()=>{tu=performance.now();if(!dang)return;dang=false;for(const x of ds)x[0].selectorText=x[1]};
+  const xem=()=>{ // gọi mỗi lượt HUD khi đang chơi
+   if(dang||typeof mode!=='string'||mode!=='play'||performance.now()-tu<600)return;
+   if(!dong()){tu=performance.now();return}
+   if(!ds)tim();dang=true;for(const x of ds)x[0].selectorText=x[2]};
+  for(const k of ['show','showModal']){const P=globalThis.HTMLDialogElement?.prototype,f=P?.[k];if(f)P[k]=function(){mo();return f.apply(this,arguments)}}
+  const w=DOMTokenList.prototype;
+  for(const k of ['remove','toggle']){const f=w[k];w[k]=function(){if(dang&&this===D.getElementById('overlay')?.classList)mo();return f.apply(this,arguments)}}
+  return {mo,xem,get dang(){return dang},get so(){return ds?.length||0},get ds(){return ds}}})();
+ G.Q38Nghi=nghi;
+ // Bảng báo đang hiện hay không: đánh dấu bằng lớp thay vì để CSS đọc chữ trong thuộc tính style.
+ D.addEventListener('DOMContentLoaded',()=>{const b=D.getElementById('notice');if(!b)return;const f=()=>b.classList.toggle('hien38',b.style.opacity==='1');new MutationObserver(f).observe(b,{attributes:true,attributeFilter:['style']});f()});
 
  // Costume art must never stay blank because one request was dropped.
  // Three tries with a widening gap, then report failure once.

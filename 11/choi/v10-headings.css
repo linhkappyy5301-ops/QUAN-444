@@ -26,7 +26,7 @@
    .l72row [data-life^="tab-"],[data-life="track"] span :is(b,small),.l72pad :is(b,small),
    .l72cassette b,.l72song>b,.l72entries b,.l72crew b,.l72talk b,.l72sign,.l72caption>small,
    .scene794>header small,.line794>b,.choices79 button b,.host79 :is(small,b),
-   .viec79:has(.road79) .status79,
+   .viec79.co-road .status79,
    .flyer79>:is(small,b),.end86>header>small,.l72crew [data-life^="lead-"]:enabled small,
    .henBar82>small,.henMeta82,.henVoice82 b,.grid77>button>span,
    .receipt78 strong,.cast77 figcaption,.label78:not([role=status]),
@@ -57,7 +57,7 @@
    .comm57 strong,.ldHQOptions button b,.mate57 b,.door78 b,.mod982 b,
    .sign78,.tlabel78>b,#captain997,.ldStats>b,.trust790 strong,
    #shZone,.shTabs>button,#shTalk strong,#shDrawer button>span,
-   .shBottom button>span,#streetHub:has(#shAct:enabled) #shRoute,
+   .shBottom button>span,#streetHub.co-act #shRoute,
    #doTitle,#doMap,#doPlace,#doWho,#doPlaceIntro,#doOpening>i,#doHour,
    #doPaper>small,#doPaper button[data-do],#do99Evidence header>span,
    /* Character, boss, skill and mission labels in combat */

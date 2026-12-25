@@ -296,6 +296,7 @@
    const place=sg.PROP[places[j]];
    return action(j,place?img(place.asset):icon('next'),'aria-label="'+(place?.name||'Đi tới ô '+(j+1))+'"');
   }).join('')+'<div class="rider79">'+img('assets/human-run.png')+'</div></div>';
+  field.closest('.viec79')?.classList.add('co-road');
   const road=field.firstElementChild,tiles=road.querySelectorAll('button'),rider=road.lastChild;
   controls.innerHTML=action('deliver','Giao cơm','class="l72primary"');
   const give=controls.firstElementChild;

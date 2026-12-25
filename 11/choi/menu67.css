@@ -183,7 +183,7 @@ body.u4land #app #viewport #u4quest .u4pill{min-height:36px}
 body.ui57-large.u4touch #app #viewport #u4quest #u4more .u4row{font-size:15px}
 body.ui57-large.u4portrait #app #viewport #u4quest #u4goal{line-height:1.1}
 /* Only one prompt here. Leave the whole width clear for a witness invitation. */
-body.u4land #app #viewport:has(#notice[style*="opacity: 1"]) #a5hint,
+body.u4land #app #viewport:has(#notice.hien38) #a5hint,
 #app #viewport:has(#signal61:not([hidden])) #a5hint{display:none!important}
 body.u4land #app #viewport:has(#signal61:not([hidden])) #notice{top:calc(max(6px,var(--hh-safe-top)) + 103px)!important}
 #app #viewport #u4quest .route67{

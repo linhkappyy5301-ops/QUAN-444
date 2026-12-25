@@ -67,7 +67,7 @@
 }
 /* The regular portrait HUD normally prioritises combat tips in the
    caption slot. Lift party speech by the actual height of that tip. */
-body.u4portrait:not(.tap59) #app #viewport:has(#notice[style*="opacity: 1"]) #ldRadio[data-face444]:not(.hidden){
+body.u4portrait:not(.tap59) #app #viewport:has(#notice.hien38) #ldRadio[data-face444]:not(.hidden){
   visibility:visible; margin-bottom:calc(var(--notice-h444,38px) + 6px);
   max-height:none!important;
 }
