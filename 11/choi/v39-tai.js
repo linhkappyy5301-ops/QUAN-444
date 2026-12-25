@@ -27,10 +27,10 @@
  function dan(){
   hen=0;
   for(const im of cho.keys())if(im.isConnected)nha(im,'can');
-  while(dangTai<8&&cho.size){
+  while(dangTai<(typeof mode==='string'&&mode==='play'?1:8)&&cho.size){ // 13.8: đang đánh thì chỉ tải nền một tấm, nhường máy cho trận
    let im=null;for(const x of cho.keys()){const u=cho.get(x);if(u.includes('/island/')){im=x;break}if(x.fetchPriority==='high'&&im?.fetchPriority!=='high'||!im)im=x} // tấm được đánh dấu gấp đi trước
    dangTai++;
-   const xong=()=>{im.removeEventListener('load',xong);im.removeEventListener('error',xong);dangTai--;if(!hen)hen=setTimeout(dan,30)};
+   const xong=()=>{im.removeEventListener('load',xong);im.removeEventListener('error',xong);dangTai--;if(!hen)hen=setTimeout(dan,typeof mode==='string'&&mode==='play'?400:30)};
    im.addEventListener('load',xong);im.addEventListener('error',xong);nha(im,'dan');
   }
   if(!cho.size){C.drawImage=ve;C.createPattern=hoa} // hết hàng chờ thì trả hàm gốc, không tốn gì lúc chơi

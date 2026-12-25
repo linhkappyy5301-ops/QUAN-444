@@ -1,7 +1,0 @@
-.quick997{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(100%,39em);margin:2px auto}
-#life72 .quick997 button,.captain997,.mode997 button{border:1px solid #75867c;background:#182525;color:#e5f2e6;border-radius:5px;padding:6px 3px;font-weight:700;font-size:clamp(11px,2vw,15px);min-height:32px;line-height:1.15}
-#train78 .captain997{grid-column:1/-1;width:100%}
-.mode997{display:flex;gap:7px;align-items:center;margin:5px 0;padding:5px;background:#111d1c;border:1px solid #5a7068;border-radius:4px;color:#dceae2}
-.mode997 button{flex:0 0 auto;max-width:50%;white-space:normal;padding:6px 9px}
-.mode997 small{font-size:11px;line-height:1.2}
-@media(max-height:550px){#life72 .quick997 button{min-height:26px;padding:3px 2px}.quick997{margin:0 auto}}

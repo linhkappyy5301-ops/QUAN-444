@@ -7,53 +7,19 @@
 - Ask before deleting, publishing, sending or buying anything. `main` is the live game: merging or pushing to it needs Duy's yes each time.
 - If you are guessing, say you are guessing.
 - For file searches use the `Explore` agent (cheap model).
-- The live build is `11/`. `dist/` and `choi/` are old builds: read them for history, do not edit them. `98/` is the old start page that loads `choi/`. Newer sections below win over older ones.
+- The live build is `11/`. Newer sections below win over older ones.
 
 ## Priority
-Continue the EXISTING original game in this repository. Do not rebuild from scratch, substitute placeholder UI, change approved character designs or silently remove existing gameplay. Read this file, README.md, dist/index.html, dist/game.js, dist/living.js, dist/contracts25.js, dist/district25.js and relevant CSS/assets first. The historical Alpha 3.0 specification is in docs/ALPHA-3.0-historical-spec.md; **Alpha 4.0 decisions below supersede all conflicting older instructions.** Preserve unchanged requirements. User is Duy, artist QUÁI! lêDUY, owner of the fictional universe. Respond naturally in Vietnamese if asked.
+Continue the EXISTING game in `11/`. Do not rebuild from scratch, substitute placeholder UI, change approved character designs or silently remove gameplay. User is Duy, artist QUÁI! lêDUY, owner of the fictional universe. Answer in Vietnamese. The old builds (`dist/`, `choi/`, `98/ban-cu.html`, their tests) were removed on 25 Dec 2026 at the owner's request: they are in git history before 13.8. Mentions of `dist/` below are historical; the same file names live in `11/choi/`.
 
 ## Build and run
-This is a standalone static browser game in native HTML/CSS/JS and Canvas 2D, with genuine world-space x/y/z box geometry rendered by an oblique orthographic projection. No build dependencies, package manager, paid APIs, database, or external asset CDN are required. Serve dist/ via e.g. `python3 -m http.server 8000 --directory dist`, then open http://localhost:8000. From repository root run `node tests/smoke.cjs`; syntax-check the four JS files via `node --check <path>`. Test actual gameplay on desktop and mobile before shipping. Keep asset paths and script order. Treat this snapshot as the baseline; commit/version changes and make small, reversible improvements.
-
-## Current playable baseline
-- QUÁ TẢI: QUẬN 444 / QUÁ TẢI TẠI TÔN ĐẢN, ALPHA 4.0 HẺM MÁY. Published URL at export: https://qua-tai-quan-444.simplepike4.chatgpt.site
-- Original fictional Sài Gòn at night; maintain approved graffiti logo and old night-city art, dark earth red, charcoal, neon green, amber, wet concrete, narrow alleys, Vietnamese signage. User disliked copied textures and replacing the original menu art. Make new original details only.
-- 2.5D **free eight-direction movement** on x/y ground, z jump, buildings rendered as real projected geometric volumes, depth-sorted billboard pixel characters, fixed oblique camera that follows player, collisions, roof transparency for visibility. No side-scrolling platformer as main mode. Inspiration at conceptual level: Pokémon Black/White 3D environment with 2D sprites, Soul Knight responsive directional action/auto-targeting; don't copy proprietary assets, layouts or levels. Current two zones (Chung cư Khu A, Cống ngầm B3) have stylized geometry and interactive streets; no enterable interiors yet.
-- Main menu (instrumental beat with browser gesture), choose one MAIN from the trio, remaining two SUPPORT (temporary summon or AI assistance, not constantly walking together), randomized contract board, briefing, gear, deploy, explore and objectives, extraction, HQ rewards/upgrades/inventory/cards/relationships, pick next MAIN.
-- Contracts are **A (nghiêm trọng) and S (nguy cấp)**, immediately selectable, while explorer XP rank still progresses separately F→S. 25 original templates: 14 A + 11 S, 3 generated offers, filter/reroll/random. Song title references very rare (1.5% of S contract rolls; no ordinary contract naming dependency). Only verified artist release names for Easter eggs. No requirement to use the artist's released tracks as soundtrack.
-- Current NPCs: 18 individually illustrated recurring clients including Mai Kính Gỉ, 6 prior + 12 new portrait-based characters; names/traits/values provisional. 7 functional shops/services: cơm sườn, radio, sửa xe, cà phê, rửa ảnh, cầm đồ, nước mía. Avoid generic fantasy speech; contextual Vietnamese text only.
-- Dynamic rival encounter with choices to ally, compete, trade info or leave; other events: hidden cache, mutation, radio, hazard. Actual aid/rewards/buffs; persistence of coins, XP, discoveries, research, cards, gear, upgrades, trust, relationships and history via localStorage key qt444-living-v1; best score qt444-best. Preserve schema, tolerate old saves, never reset users silently.
-- Original atmospheric Sài Gòn hip-hop instrumental beats retained. **NO voice acting, narration or speech synthesis output** (captions/dialogue text only). Old legacy code is overridden at load by contracts25.js; do not restore voices.
-- Gothic/punk/steampunk menu system: locally embedded Cormorant Garamond, Oswald, Barlow Condensed fonts (Vietnamese glyph support; OFL licenses supplied), brass/copper trim and dark panels, clear typography, mobile joystick and separate controls, accessible control labels.
-- Desktop W/A/S/D or arrows, Space jump twice, J attack (hold), K lướt, E scan/interact, F force interact, 1/2 supports, Q evolve, Esc pause, M audio. Mobile eight-direction joystick, scan, evolve, dash, jump, attack and support buttons. Maintain playability and readability.
+Static browser game: native HTML/CSS/JS and Canvas 2D. Serve the repo root (`python3 -m http.server 8000`) and open `/11/`. After editing any script or stylesheet run `python3 tools/gom.py` (see 13.7).
 
 ## Character continuity (approved core direction)
 - Lê Duy (1.72m, tallest): human form glasses, dark hair, olive tactical jacket, dark hoodie, burnt orange scarf, cargo pants, boots. Monster: organic black-gray spiked wolf-like head with green visor plates NOT eyes; red actual eye glint, anglerfish-like forward-curved lure correctly attached to forehead, teeth, orange scarf, segmented gunmetal armor with red accents, left shoulder machine/tubes, cargo/boots. Starts HUMAN, becomes monster only after combat hits and full evolution charge. Keep lure anchored/directional and silhouette consistent. Blood/iron, close melee.
 - Lâm Chí Dũng (Khứa Dũng, ~1.67m): photographer, glasses, camera and gear. Evolved Thợ Săn Khung Hình: cybernetic salvaged tech, camera optics, exposed circuit boards, mechanical headset, cables and sensors; maintain human identity. Can repeatedly jump in, flash camera and stack short buff to attack power, speed and evolution; limited to 3 stacks. Ranged camera attacks as MAIN.
 - Phương Linh (1.65m): dark hair and glasses, archer. Evolved Tiên Nữ F: lunar/moonstone pastel BLUE/white crystals, airy fairy aesthetic, bow. Signature support **Thạch Anh Trắng**: crystalline white protective shield and immobilization. Ranged crystal arrows as MAIN.
 - Preserve friendship personalities: Duy ambitious/adventurous/discovery; Linh planner/stability/safety; Dũng humorous/friendly/documentary. All three play shared missions; no major canon shifts without approval. Stats, NPC names, new lore and card rules need user approval. Reference art is directional, not authority over established latest user decisions.
-
-## Architecture
-- `dist/index.html`: document structure, HUD, menu, joystick and scripts.
-- `dist/living.js`: v3 persistence, HQ, card duel, merchant/relationship/event systems; some functions deliberately overridden later.
-- `dist/game.js`: base game/char definitions, legacy side-view implementation still present but later runtime overrides it, HUD, sprites, sound, input and menu.
-- `dist/contracts25.js`: effective v4 A/S generation/UI, brief, deployment, captions, difficulty and new NPC data. Loads after living.js and game.js.
-- `dist/district25.js`: effective v4 world generation/rendering, movement, collision, combat, geometry, objectives, NPC/rival support and touch joystick. Loads last and starts main loop. Do not accidentally re-enable legacy functions or change script order.
-- `dist/music444.js`: (audio pass) context-aware multi-genre music: keeps the two original MP3 beats and adds original procedural Web Audio tracks for HQ, street, B3, combat, boss, card duel and win/lose stingers; key N cycles tracks. Loads after district25.js and only wraps audio/screen functions. See docs/AUDIO.md.
-- `dist/stages444.js`: (v4.2 "Qua ải") loads right after district25.js and before ui444.js. Splits each contract into 1–3 small closed stages (A 1–2, S 2–3, boss = 3), 0–2 non-repeating district buildings per stage, waves, stage gates, three extra enemy types (ranged Ốc Phun, flying Dơi Ăng-ten, pouncing Chó Sắt; provisional names). Overrides clearAt/loadLevel/drawGround/drawBuilding/mob25/drawMinimap/ldReady/collect. See docs/QUA-AI-v4.2.md.
-- `dist/nhac444.js`: "Nhạc của tôi": user music via in-game picker (IndexedDB `qt444-nhac`) or `dist/nhac/danh-sach.txt`; feeds music444 playlists. Loads last.
-- `dist/style.css`, `dist/living.css`, `dist/district25.css`: base → living district → v4 visual overrides.
-- `dist/assets`: all exact production images, music, original game sprites/portraits and fonts. No remote downloads necessary. `art-reference`: OPTIONAL visual references, not runtime dependencies. No user raw private reference video/photo included.
-- `tests/smoke.cjs`: lightweight VM smoke test of actual source, objective reachability, 400 contract generations, movement, attack/support, draw execution, reward and persistent save. Not a full browser/mobile simulation.
-- `docs/ALPHA-3.0-historical-spec.md`: historical comprehensive requirements (38–50 living district), outdated direction F–S contract selection, voice, and side-view explicitly superseded.
-
-## Next steps, recommended rather than authorized changes
-1. Establish version control, audit source and run smoke tests plus browser QA. Keep old public build working.
-2. Add visible depth and texture to Sài Gòn city: unique 3D building facades, alleys, rooftop/wall detail, layered neon/reflections/ambient street life, distinctive underground industrial B3; avoid generic repetitive geometry.
-3. Improve directional animation and silhouettes (2D sprite billboards, ideally 4/8 directional atlases with idle/walk/attack/dash/hurt/death/evolution), richer distinct enemies and boss tells. Add/verify separate sprite atlas from artist if supplied.
-4. Improve NPC variety, behavior, shops/interiors, environmental storytelling, weighted events and more rival teams. Preserve functional reward/persistence and no unsupported canon declarations.
-5. Refactor legacy override architecture carefully; modularize only under regression tests. Consider a real WebGL/Three.js or Godot migration only if user approves; don't force engine rewrite or invent a larger game.
-6. Expand save/export/import and mobile performance/test coverage, more distinct maps, enemy types, balanced progression/card mode. Existing playtest was limited; be transparent about what has/hasn't been tested.
 
 ## Alpha 5.x decisions (16 Dec 2026, supersede conflicting lines above)
 - `main` = official merged build: Alpha 4.0 + PR 1–6 + ChatGPT branches (alpha-4.1-field-kit incl. Alpha 4.2 Chợ Đêm/Bến Hàng, motion-chatgpt) + Alpha 5.0 "ÂM BẢN" + 5.1 "ĐĨA 444" + v3 full-screen mobile layout. Old main f4d2b21 and original e52a8a3 stay in history.
@@ -205,7 +171,7 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 ## 13.7 entry links, bundles, memory (25 Dec 2026, branch until the owner says yes)
 - **Edit `11/goc.html` and the separate files in `11/choi`, never `11/index.html`, `11/dau-di-ban.html` or `11/choi/gom-*`.** Those are built by `python3 tools/gom.py`. Rerun it after EVERY change to a script or stylesheet (the test checks). First time: `npm install --prefix tools`. `/11/goc.html` runs unbundled, for debugging.
 - `gom.py` only bundles the download. `Q37.g(...)` still runs each file as its own `<script>`, in the old place and order. Do not concatenate them for real: later files redeclare earlier functions and test names with `typeof`. Files that read `document.currentScript.src` stay separate (`RIENG`).
-- `/`, `/98/`, `/choi/`, `/tai/` are redirect pages to `/11/`, built by `tools/loi-vao.py`. The old game itself is `98/ban-cu.html`. `/11/` keeps its saves under the prefix `mvs-10.25/`, so old saves are NOT visible there: a device with an old save is asked which build to open. Never delete or silently move those saves.
+- `/`, `/98/`, `/choi/`, `/tai/` are redirect pages to `/11/`, built by `tools/loi-vao.py`. `/11/` keeps its saves under the prefix `mvs-10.25/`, so 9.9 saves are NOT visible there. They stay untouched on the player's device: never delete them.
 - `stages444.js` reuses one ground canvas for every area. `Q37Nha(canvas…)` (`v30-nhe.js`) frees an offscreen canvas that is being replaced; call it before dropping any large one.
 - Measured in a fight: light gradients cost almost nothing. The cost is about 27 MP of stacked full-screen art per frame. Removing visible layers needs the owner's yes.
 - Tests: `tests/gon137.cjs`.
@@ -214,3 +180,10 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - Wearing an outfit always gives that outfit's own kit. A kit bound by hand in Kho chiêu belongs to the outfit worn at that moment (4th cell of the row in `q444-bo-chieu-v1`); rows without it are leftovers and ignored.
 - Changing clothes calls `Q18Book.dress(i)`: it drops the hand-bound kit and unequips the specimen in U/I. Any new place that changes an outfit must call it. The restore at boot must not.
 - Test: `tests/chieu138.cjs`.
+
+## 13.8 performance (25 Dec 2026)
+- The real cost on phones was style recalculation, not drawing: about 460 `:has()` rules for menus made every HUD change re-check the page (8.7 ms per frame, now about 1). `Q38Nghi` (`v30-nhe.js`) puts rules that can only match an open panel to sleep while `mode==='play'` and wakes them before any `showModal`, `show` or `#overlay` opening. **Never write a new `:has()` rule for the HUD, `body` or `#viewport`; toggle a class instead.** Never read visibility through `[style*=...]`: use `#notice.hien38`.
+- `Q38Hud` wraps `updateHUD`: text written several times in one pass is applied once, at the end.
+- `v39-tai.js` loads one background image at a time during a fight.
+- `sw444.js` only removes the old 100 MB offline cache from players' devices. Keep the file.
+- Test: `tests/nhe138.cjs` compares every visible element with the rules asleep and awake.

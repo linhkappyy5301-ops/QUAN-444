@@ -5,6 +5,8 @@
 ## 13.8 (25/12/2026)
 
 - Mặc trang phục nào thì dùng bộ chiêu của trang phục đó. Chiêu đổi tay chỉ giữ tới lần thay áo kế tiếp.
+- Nhẹ hơn trên điện thoại: máy không còn phải tính lại cả giao diện mỗi khung hình.
+- Gỡ các bản cũ khỏi kho.
 
 ## 13.7 (25/12/2026)
 

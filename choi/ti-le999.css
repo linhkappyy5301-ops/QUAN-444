@@ -1,8 +1,0 @@
-/* 9.9.9c · Tỉ lệ chiều cao trong dãy phòng: cùng một khung, nhân theo bảng QTiLe999.RATIO
-   (Duy 1 · Dũng .933 · Linh .96 · Thiện .977 · Khang .988 · Dacol 1). Ảnh skin được ti-le999.js cắt sát hình. */
-html body #app #overlay #dialog #room57 button.mate57[id] img{height:calc((100% - 40px) * var(--tl999,1))!important;max-width:none!important}
-html body #app #overlay #dialog #room57 .cell78 button.mate57[id] img{height:calc((100% - 40px) * .95 * var(--tl999,1))!important}
-html body #app #overlay #dialog #room57 button#talk57-1.mate57 img{--tl999:.933}
-html body #app #overlay #dialog #room57 button#talk57-2.mate57 img{--tl999:.96}
-html body #app #overlay #dialog #room57 button#talk57-3.mate57 img{--tl999:.977}
-html body #app #overlay #dialog #room57 button#talk57-4.mate57 img{--tl999:.988}

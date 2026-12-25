@@ -1,4 +1,4 @@
-// node tests/gon137.cjs · 13.7: link cũ dẫn đúng, hồ sơ cũ còn nguyên, bản gom chạy như bản rời, tấm nền dùng lại.
+// node tests/gon137.cjs · 13.7: link cũ dẫn đúng, hồ sơ cũ không bị đụng, bản gom chạy như bản rời, tấm nền dùng lại.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
@@ -23,10 +23,8 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   for(const l of ['/','/98/','/choi/','/tai/?app=1']){
    const x=await b.newContext(),q=await x.newPage();await q.goto(goc+l);await q.waitForURL(/\/11\/(\?|$)/,{timeout:20000});
    await x.close();
-   const y=await b.newContext();await y.addInitScript(()=>{if(!localStorage.getItem('qt444-living-v1'))localStorage.setItem('qt444-living-v1','{"coins":444}')});
-   const r=await y.newPage();await r.goto(goc+l);await r.waitForTimeout(400);assert.ok(!/\/11\//.test(r.url()),'có hồ sơ cũ thì phải hỏi: '+l);
-   assert.equal(await r.locator('main a:visible').count(),2);assert.equal(await r.evaluate(()=>localStorage.getItem('qt444-living-v1')),'{"coins":444}');
-   for(const h of await r.locator('main a').evaluateAll(a=>a.map(x=>x.href)))assert.equal((await r.request.get(h)).status(),200,h);
+   const y=await b.newContext(),r=await y.newPage();await r.goto(goc+'/11/choi/assets/duy-face.png');await r.evaluate(()=>localStorage.setItem('qt444-living-v1','{"coins":444}'));
+   await r.goto(goc+l);await r.waitForURL(/\/11\/(\?|$)/,{timeout:20000});assert.equal(await r.evaluate(()=>{const f=document.createElement('iframe');f.src='/11/choi/assets/duy-face.png';document.body.append(f);return new Promise(d=>f.onload=()=>d(f.contentWindow.localStorage.getItem('qt444-living-v1')))}),'{"coins":444}','hồ sơ cũ không được bị đụng tới');
    await y.close();
   }
   assert.deepEqual(loi,[]);console.log('gon137: đạt, file code',soFile);
