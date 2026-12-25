@@ -7,9 +7,9 @@
   if(!full||title.querySelector('#share98'))return;
   const url='https://linhkappyy5301-ops.github.io/QUAN-444/11/';
   const link=document.createElement('a'),status=document.createElement('span');
-  link.id='share98';link.href=url;link.title='Chia sẻ Quận 444 11.0';
+  link.id='share98';link.href=url;link.title='Chia sẻ Quận 444';
   link.setAttribute('role','button');
-  link.setAttribute('aria-label','Chia sẻ Quận 444 11.0');
+  link.setAttribute('aria-label','Chia sẻ Quận 444');
   link.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 10.5 15.4 6.5M8.6 13.5 15.4 17.5"/></svg><span>Chia sẻ</span>';
   status.id='shareStatus98';status.setAttribute('role','status');
   full.before(link);title.append(status);
