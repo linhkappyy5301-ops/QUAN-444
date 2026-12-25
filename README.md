@@ -1,6 +1,10 @@
-# QUẬN 444 · 13.7
+# QUẬN 444 · 13.8
 
-[Chơi bản 13.7](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.8](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 13.8 (25/12/2026)
+
+- Mặc trang phục nào thì dùng bộ chiêu của trang phục đó. Chiêu đổi tay chỉ giữ tới lần thay áo kế tiếp.
 
 ## 13.7 (25/12/2026)
 

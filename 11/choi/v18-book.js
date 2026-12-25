@@ -20,18 +20,8 @@
   const saved=room?null:JSON.parse(G.Q98Save.local.getItem(key));
   if(Array.isArray(saved))choices=saved.slice(0,names.length);
  }catch{}
- // 11.4.1 · Màn tặng áo Chợ Tắt Đèn từng dẫn thẳng tới nút "Gắn cả bộ", nên nhiều người mất bộ chiêu gốc của
- // Dũng mà không hay. Trả lại một lần cho ai không mặc áo Rạp Đeo Vai. Gắn lại trong Kho chiêu vẫn được giữ.
- if(!room)try{
-  const store=G.Q98Save.local,once='q444-tra-chieu-dung';
-  if(!store.getItem(once)){
-   const row=choices[1];
-   if(Array.isArray(row)&&row.includes('rap-deo-vai')&&(store.getItem('q444-skin-dung-v1')||original)!=='rap-deo-vai'){
-    choices[1]=row.map(k=>k==='rap-deo-vai'?auto:k);store.setItem(key,JSON.stringify(choices))
-   }
-   store.setItem(once,'1')
-  }
- }catch{}
+ // 13.8 · Mặc áo nào thì dùng chiêu áo đó. Bộ gắn tay đi kèm đúng cái áo đang mặc lúc gắn (ô thứ tư của dòng).
+ // Dòng cũ không ghi áo thì bỏ qua: đó là chiêu còn sót từ áo trước.
  // Cache only immutable attribution. Progress may change during a session.
  const owners=new Map();
  function belongs(i,k){
@@ -45,7 +35,7 @@
  }
  const owned=(i,k)=>k===auto||k===original||belongs(i,k)&&(room?available(i):G.Q82.skin(k));
  function preference(i,j){
-  const row=choices[i],k=Array.isArray(row)?row[field(j)]:null;
+  const row=choices[i],k=Array.isArray(row)&&(room||row[3]===current(i))?row[field(j)]:null;
   return owned(i,k)?k:auto
  }
  function id(i,j){
@@ -61,7 +51,7 @@
   const P=G.Q82;
   if(!available(i)||!valid(j)||!canEdit(i)||j===1&&!second(i)||!owned(i,k))return false;
   const next=choices.slice();
-  next[i]=[undefined,0,1].map(slot=>j===undefined||j===slot?k:preference(i,slot));
+  next[i]=[undefined,0,1].map(slot=>j===undefined||j===slot?k:preference(i,slot));next[i].push(current(i));
   if(room){choices=next;return true}
   // Explicitly replacing a sampled slot removes only its binding, never the trophy.
   const sample=[0,1].find(slot=>(j===undefined||j===slot)&&P.equipped(i,slot));
@@ -73,6 +63,14 @@
    }
   }catch{return false}
   choices=next;return true
+ }
+ // Vừa thay áo trong tủ: bỏ chiêu gắn tay và tiêu bản đang chiếm ô, để áo mới có đủ bộ của nó. Tiêu bản vẫn còn trong bộ sưu tập.
+ function dress(i){
+  if(room||!hero(i))return;
+  for(const j of [0,1])if(G.Q82?.equipped(i,j))G.Q82.equip(i,j,null);
+  if(!choices[i])return;
+  const next=choices.slice();next[i]=null;choices=next;
+  try{G.Q98Save.local.setItem(key,JSON.stringify(next))}catch{}
  }
  const style=k=>G.Q18Duy?.info?.(k)||G.Q18Crew?.info?.(k);
  const moveName=(i,k,j)=>k===original?G.Q82Combat.base(i,j):G.Q16FX.name(k,i,j?'ult':'skill');
@@ -204,5 +202,5 @@
    next.click();next.focus();
   }
  },true);
- G.Q18Book=Object.freeze({open,id,set,name})
+ G.Q18Book=Object.freeze({open,id,set,name,dress})
 })();

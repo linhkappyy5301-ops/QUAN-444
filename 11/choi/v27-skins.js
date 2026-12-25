@@ -608,7 +608,7 @@ function open(back,selection=0){
    if(id==='wear'&&owned&&!mx){
      const sk=G.Q16Skins.current(i)===ids[i]?'original':ids[i];
      const ok=[G.Q444Skins.set,G.Q444Skins.setDung,G.Q444Skins.setLinh][i]?.(sk);
-     if(ok)G.Q444Skins.refresh?.()
+     if(ok){G.Q18Book?.dress(i);G.Q444Skins.refresh?.()}
    }
    if(mx&&owned&&(id==='look'||id==='wire')){
      pref[id]=!pref[id];try{G.Q98Save.local.setItem('q444-switchboard',JSON.stringify(pref))}catch{}

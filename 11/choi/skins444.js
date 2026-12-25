@@ -835,6 +835,7 @@ $s('skinApply444').onclick=()=>{
  else if(who==='linh')setLinh(preview);
  else if(who==='dung')setDung(preview);
  else if(who==='duy')set(preview);
+ if(preview===equipped())globalThis.Q18Book?.dress(index());
  update();refresh();
  if(index()<3)document.getElementById('dacolSkin72')?.refreshPreview?.();
  if(who==='dacol'||who==='thien'||who==='khang'){

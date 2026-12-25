@@ -209,3 +209,8 @@ Ask for user decisions when changing approved art, main characters, canon, depen
 - `stages444.js` reuses one ground canvas for every area. `Q37Nha(canvas…)` (`v30-nhe.js`) frees an offscreen canvas that is being replaced; call it before dropping any large one.
 - Measured in a fight: light gradients cost almost nothing. The cost is about 27 MP of stacked full-screen art per frame. Removing visible layers needs the owner's yes.
 - Tests: `tests/gon137.cjs`.
+
+## 13.8 kits follow the outfit (25 Dec 2026, owner)
+- Wearing an outfit always gives that outfit's own kit. A kit bound by hand in Kho chiêu belongs to the outfit worn at that moment (4th cell of the row in `q444-bo-chieu-v1`); rows without it are leftovers and ignored.
+- Changing clothes calls `Q18Book.dress(i)`: it drops the hand-bound kit and unequips the specimen in U/I. Any new place that changes an outfit must call it. The restore at boot must not.
+- Test: `tests/chieu138.cjs`.
