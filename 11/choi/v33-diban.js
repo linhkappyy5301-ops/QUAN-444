@@ -1,6 +1,6 @@
 /* 11.5 · Rách Dị Bản: QUÁI! lêDUY hôm nay gặp QUÁI! lêDUY bản cũ.
    Máy, bảng điều khiển, cấp, đồ và chiêu là của người chơi ở bản hiện tại. Phố và đối thủ giữ nguyên dáng bản cũ.
-   Thoại diễn ngay trên phố, xong là đánh tại chỗ. Trang này dựng từ index.html bằng tools/dau-di-ban.py. */
+   Thoại diễn ngay trên phố, xong là đánh tại chỗ. Trang này dựng từ index.html bằng tools/gom.py. */
 (()=>{
 'use strict';
 const G=globalThis,D=document,host=G.frameElement,stage=host?.q11stage;

@@ -294,6 +294,7 @@
  }
  function begin(c,s,r,project,props){
   if(!record||record.r!==r||record.id!==s.id||record.light!==s.light){
+   G.Q37Nha?.(record?.cv);
    record={r,id:s.id,light:s.light,...pave(s,r,props),origin:areaTime,last:0};impact=null
   }
   const t=s.reduce?0:max(0,areaTime-record.origin),phase=t%6.6;

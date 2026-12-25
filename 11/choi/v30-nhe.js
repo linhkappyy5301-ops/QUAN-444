@@ -37,6 +37,10 @@
   return toggle.apply(this,arguments);
  };
 
+ // 13.7 · Trả bộ nhớ của tấm vẽ phụ ngay khi bỏ. iPhone giữ tấm cũ rất lâu, đi vài khu là đầy rồi tự nạp lại trang.
+ // Để 1x1 chứ không để 0: lỡ còn ai cầm thì cũng không báo lỗi.
+ G.Q37Nha=(...tam)=>{for(const c of tam)if(c?.getContext&&!c.isConnected)c.width=c.height=1};
+
  // Costume art must never stay blank because one request was dropped.
  // Three tries with a widening gap, then report failure once.
  G.Q30Img=(im,src,tries=3)=>new Promise(done=>{

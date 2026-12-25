@@ -1,0 +1,4 @@
+{
+ "private": true,
+ "dependencies": { "terser": "5.44.0" }
+}

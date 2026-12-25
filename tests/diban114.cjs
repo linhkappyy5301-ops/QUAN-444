@@ -8,7 +8,7 @@ const root=path.join(__dirname,'..');
 const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
 const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{r.writeHead(e?404:200,{'content-type':type[path.extname(q.url.split('?')[0])]||'application/octet-stream'});r.end(e?'':d)}));
 (async()=>{
- assert.equal(require('node:child_process').spawnSync('python3',[path.join(root,'tools/dau-di-ban.py'),'--kiem']).status,0,'chạy lại tools/dau-di-ban.py');
+ assert.equal(require('node:child_process').spawnSync('python3',[path.join(root,'tools/gom.py'),'--kiem']).status,0,'chạy lại tools/gom.py');
  await new Promise(d=>srv.listen(0,d));
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
  try{

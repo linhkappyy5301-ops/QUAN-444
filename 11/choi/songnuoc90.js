@@ -114,7 +114,8 @@
   }
   // A single reduced-resolution pass for the receding plane. No per-frame blur.
   const soft=canvas(n.width*.67,n.height*.67);soft.getContext('2d').drawImage(n,0,0,soft.width,soft.height);
-  return {soft,w:n.width,h:n.height,origin,rs};
+  const nw=n.width,nh=n.height;G.Q37Nha?.(n);
+  return {soft,w:nw,h:nh,origin,rs};
  }
  function edgeColor(){return stage?'#467076':'#9e6c43'}
  function yard(R){
@@ -170,7 +171,7 @@
  function bank(t){
   if(!active())return;
   const R=Q4.R;if(still())t=0;
-  if(cached?.R!==R){cached=yard(R);back=null}
+  if(cached?.R!==R){G.Q37Nha?.(back?.soft,...(cached?.decks||[]).map(d=>d[2]));cached=yard(R);back=null}
   ctx.save();ctx.imageSmoothingEnabled=true;
   if(rear()&&!G.Q94Ward?.raised()){
    if(!back)back=alley(R);

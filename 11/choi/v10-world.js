@@ -227,6 +227,7 @@
  function surface(p,key,light,room,close){
   const m=master(p);
   if(plate?.room===room&&plate.key===key&&plate.m===m&&plate.light===light&&plate.close===close)return plate;
+  G.Q37Nha?.(plate?.wall,plate?.road);
   const wall=m&&!close&&p!==tones.eclipse&&p!==tones.orchard?tile(frontWidth,frontHeight+(interior(p)?0:headroom)):null;
   if(wall)masonry(wall.getContext('2d'),m,p,key,light);
   const road=tile(frontWidth,depth);

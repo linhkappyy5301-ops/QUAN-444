@@ -1,6 +1,12 @@
-# QUẬN 444 · 13.6
+# QUẬN 444 · 13.7
 
-[Chơi bản 13.6](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.7](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+
+## 13.7 (25/12/2026)
+
+- Link cũ tự dẫn sang bản đang chơi. Máy còn hồ sơ bản cũ thì được chọn mở bản nào.
+- Game gom từ hơn 420 file rời còn 9 file gom, mở lại nhanh hơn.
+- Dùng lại tấm nền phố và trả bộ nhớ ngay khi đổi khu.
 
 ## 13.6 (25/12/2026)
 
@@ -47,7 +53,7 @@
 - **Lê Duy hôm nay đấu Lê Duy bản cũ**: vào dị bản bằng đúng cấp, đồ, chiêu và trang phục mới nhất. Phố và đối thủ giữ dáng bản cũ. Trận không ghi gì vào hồ sơ thật.
 - Nâng cấp càng cao thì trận càng dễ thở. Mới cấp 0-1 đối thủ cũng nương tay. Mọi con số là đề xuất chờ duyệt.
 - **Hết cảnh bảng Tạm dừng / Cài đặt nhảy ra đè cốt truyện** khi điện thoại thiếu bộ nhớ.
-- Mã: `11/dau-di-ban.html` (dựng bằng `python3 tools/dau-di-ban.py` từ `11/index.html`), `v33-lenh.js`, `v33-diban.js`, hình `di-ban-cu/duy-cu/`.
+- Mã: `11/dau-di-ban.html` (dựng bằng `python3 tools/gom.py` từ `11/index.html`), `v33-lenh.js`, `v33-diban.js`, hình `di-ban-cu/duy-cu/`.
 
 ## 11.4.1 (23/12/2026)
 

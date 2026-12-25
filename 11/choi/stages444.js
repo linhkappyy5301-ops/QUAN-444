@@ -530,7 +530,7 @@ const wetQuay444=(()=>{
   const dawn=scene===2,drain=scene===1;
   const W=R.x1-R.x0,H=R.y1-R.y0, X=IX*IZOOM,Y=IY*IZOOM;
   const w=Math.ceil(X*W+Y*H),h=Math.ceil((X*H+Y*W)*ID)+136;
-  const ox=440,oy=Math.ceil(Y*W*ID)+136,c=document.createElement('canvas');
+  const ox=440,oy=Math.ceil(Y*W*ID)+136,c=plate||document.createElement('canvas'); // 13.7: dùng lại đúng một tấm nền cho mọi khu
   // Render the static floor once at the output density. Keep the buffer
   // bounded and all projection, light and collision units in world space.
   pw=w+ox*2;ph=h+440;

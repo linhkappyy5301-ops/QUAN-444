@@ -168,7 +168,7 @@
   if(!active())return;
   const R=Q4.R;
   if(raised()){
-   if(room!==R||!rear){rear=elevation(R);room=R}
+   if(room!==R||!rear){G.Q37Nha?.(rear?.n);rear=elevation(R);room=R}
    const [u,v]=pr(R.x0,R.y0),{n,left,top,w,h}=rear;
    if(v>-32){
     ctx.save();ctx.imageSmoothingEnabled=true;
@@ -333,14 +333,14 @@
    if(!stage&&j%3!==2)G.Q90Tree?.paint(g,p[0]-64,p[1]+130,126,j%2)
   }
   const blur=canvas(ww*.36,hh*.36);
-  blur.getContext('2d').drawImage(n,0,0,blur.width,blur.height);
+  blur.getContext('2d').drawImage(n,0,0,blur.width,blur.height);G.Q37Nha?.(n);
   return {blur,ww,hh,ox,oy}
  }
  function near(){
   if(!active()||['mai81','lo81'].includes(Q4.spec.theme))return;
   const R=Q4.R,[x,y]=pr(R.x0,R.y1,-24);
   if(y-(R.x1-R.x0)*B*ID>VH+48)return;
-  if(!close||closeRoom!==R){close=quay(R);closeRoom=R}
+  if(!close||closeRoom!==R){G.Q37Nha?.(close?.blur);close=quay(R);closeRoom=R}
   const {blur,ww,hh,ox,oy}=close;
   ctx.save();ctx.imageSmoothingEnabled=true;
   ctx.globalAlpha*=.82;ctx.drawImage(blur,round(x-ox),round(y-oy+32),ww,hh);ctx.restore();
