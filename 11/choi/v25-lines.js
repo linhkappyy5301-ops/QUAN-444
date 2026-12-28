@@ -262,6 +262,7 @@ function play(id,done){
  <div class="q25credit"><strong>QUẬN 444</strong><b>MẮT XANH VÀ MẮT NÂU</b><p>QUÁI! lêDUY　·　Phương Linh　·　Khứa Dũng</p><p>Chú Sáu　·　Bà Tư　·　Bảy Móc　·　Mắt Xanh</p></div>
  <section class="q25strip">
  <div class="q25head"></div>
+ ${id==='sau'?'<button type="button" data-q25="radio" aria-haspopup="dialog" class="q25radio142">Đài rỉ sét ›</button>':''}
  <div class="q25dialog" aria-live="polite" aria-atomic="true">
  <div class="q25face" aria-hidden="true"></div>
  <div class="q25line"><b></b><p></p></div></div>
@@ -356,6 +357,7 @@ function play(id,done){
  }
  function act(k){
   if(active!==state||!k||!btn(k)||btn(k).disabled||btn(k).hidden) return;
+  if(k==='radio'){window.Q15Radio?.open(0,undefined,{readOnly:true});return}
   if(k==='prev'){--i;update();btn('next').focus({preventScroll:true});return}
   if(k==='next'&&i<lines.length-1){++i;update();return}
   finish(['rush','hold','skip'].includes(k)?k:undefined);
@@ -380,6 +382,7 @@ function play(id,done){
 }
 const held=new Set();
 function keys(e){
+ if(window.Q15Radio?.active){if(e.type==='keyup')held.delete(e.code);return}
  const target=active;
  if(e.type==='keyup'){
   if(!held.delete(e.code)&&!target)return;

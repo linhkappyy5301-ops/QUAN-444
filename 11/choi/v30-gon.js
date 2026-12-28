@@ -65,7 +65,7 @@
  const sheet=by('settings57');
  if(sheet){
   const b=D.createElement('button');b.type='button';b.id='gon30nut';b.className='secondary';
-  const name=()=>{b.textContent='Màn hình: '+(on?'Gọn':'Đầy đủ');b.setAttribute('aria-pressed',String(on))};name();
+  const name=()=>{b.textContent='Thông báo: '+(on?'Gọn':'Đầy đủ');b.setAttribute('aria-pressed',String(on))};name();
   b.onclick=()=>{on=!on;try{Q98Save.local.setItem(KEY,on?'1':'0')}catch{}paint();name()};
   const near=by('xemlai30');near?near.before(b):sheet.append(b);
  }

@@ -235,3 +235,16 @@
   #app #overlay #dialog #room57 .comm57 p{margin-top:1px!important}
  }
 }
+
+@layer gon30{
+ #app #overlay #dialog#dialog:has(#room57) #room57 .book1392{--bar1392:44px}
+ #app #overlay #dialog#dialog:has(#room57) #room57 .turn1392{grid-template-columns:44px minmax(0,1fr) 44px}
+ #app #overlay #dialog#dialog:has(#room57) #room57 .turn1392>button{min-width:44px!important;min-height:44px!important}
+ #app #overlay #dialog#dialog:has(#room57) #room57:has(.stage57>#lensHQ15) .turn1392{padding-left:48px}
+ #app #overlay #dialog#dialog:has(#room57) #room57 #lensHQ15{width:44px!important;height:44px!important;min-height:44px!important;top:0!important;left:0!important}
+ #app #overlay #dialog#dialog:has(#room57) #room57 #train78 :is(#captain997,#practice140){min-height:44px!important}
+ @media(max-height:440px) and (orientation:landscape){
+  html body #app #overlay #dialog#dialog #hqDock78.tidy78 .more78 button[id],
+  html body #app #overlay #dialog#dialog #hqDock78.tidy78 button.main78{min-height:44px!important}
+ }
+}

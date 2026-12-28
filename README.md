@@ -1,6 +1,11 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.1.0** · Đánh bóng Quận 444 · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.2.0** · Đánh bóng Quận 444 · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+
+## 14.2.0 · Đài Rỉ Sét và giao diện
+- Đài Rỉ Sét hiện rõ ở bàn Nhận kèo và phần Chú Sáu giới thiệu. Bấm để xem nguyên máy đài, chọn Sổ mối/Mẹo vặt/Ống nhớ. Trong cảnh truyện chỉ đọc/thử máy, không bốc kèo hay mất lượt. Đóng đài để trở lại đúng câu đang xem.
+- Cài đặt chia Hình ảnh, Giao chiến, Âm/rung và Hồ sơ. Nút Xong luôn ở cuối nhóm; giữ mọi tùy chọn lưu trên máy, chuyển máy và khôi phục riêng ở Hồ sơ. Thông báo gọn và tên chiêu gọn là hai lựa chọn khác nhau.
+- Cân lại bảng ví, XP và điều khiển Trụ sở trong khổ ngang điện thoại, phóng vùng chạm và chữ của đài. Nguyên mẫu, trang phục, câu chuyện và tiến trình không thay.
 
 ## 14.1.0 · Nhịp sống và màn hình gọn
 
@@ -9,7 +14,7 @@
 - Đi phố giữ cache tối đa 120 ô cư dân nhỏ, giảm người qua đường nền ở hai khu có hoạt động riêng. Không tải thêm ảnh; chế độ giảm chuyển động giữ cảnh tĩnh.
 - Trong trận, băng máu, Tốc chiến, điều kiện và hiệu ứng xếp theo thứ tự; bật Màn hình Gọn để tên bài nhạc tự nhường chỗ khi có thông báo. Không đổi âm thanh, sát thương, nút điều khiển.
 - Giữ toàn bộ thay đổi 14.0.4: sáu khu, chân dung đồng đều, Unhi → An trong một ô, giữ vòng xem 9 giây ở 24 FPS. Không thêm nhân vật chơi được.
-- Cài đặt → Mã chuyển máy → Tải tệp lưu/Mở tệp lưu. Tệp chứa tiến độ chứ không phải tài khoản đăng nhập máy chủ. Giữ sao lưu trước khi xác nhận và dùng Khôi phục nếu nhập nhầm. Không tự đồng bộ giữa hai tên miền; người chơi cần tự xuất/nhập một lần.
+- Cài đặt → Hồ sơ → Mã chuyển máy → Tải tệp lưu/Mở tệp lưu. Tệp chứa tiến độ chứ không phải tài khoản đăng nhập máy chủ. Giữ sao lưu trước khi xác nhận và dùng Khôi phục nếu nhập nhầm. Không tự đồng bộ giữa hai tên miền; người chơi cần tự xuất/nhập một lần.
 
 ## Xếp đội
 
@@ -74,7 +79,8 @@ Khi có Playwright và Chromium, chạy thêm các bài kiểm tra trình duyệ
 ```sh
 node tests/dao1402.cjs
 node tests/doi1403.cjs
-node tests/polish141.cjs # chuyển 14.0.4 → 14.1.0; phố, đảo và HUD trên 3 khung hình
+node tests/polish141.cjs # chuyển 14.0.4 → 14.2.0; phố, đảo và HUD trên 3 khung hình
+node tests/ui142.cjs # Đài Rỉ Sét, cảnh Chú Sáu, cài đặt, ví và chuyển máy ở 5 khung hình
 bash tests/chay.sh
 bash tests/chay.sh epic139 nhip1393 lenh140
 python3 -m http.server 8000

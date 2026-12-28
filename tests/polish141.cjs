@@ -5,9 +5,9 @@ const {chromium}=require('playwright');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),base='3dadb3ca5d7dd0324da4dbd861949a93b68c9b02';
-const oldPaths=new Set(['11/index.html','11/dau-di-ban.html','11/goc.html','11/choi/ben-pho99.js',
- '11/choi/gom-2.js','11/choi/gom-3.js','11/choi/gom.json','11/choi/v10-island.js',
- '11/choi/v10-pho.js','11/choi/v10-private/island/district.js','11/choi/v32-xep.js']);
+// Read every changed path at the exact baseline, including uncommitted files
+// during local QA. This avoids accidentally serving candidate CSS to the old origin.
+const oldPaths=new Set(execFileSync('git',['diff','--name-only',base,'--','11'],{cwd:root,encoding:'utf8'}).trim().split('\n'));
 const cached=new Map(),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.svg':'image/svg+xml','.json':'application/json'};
 const serve=old=>http.createServer((req,res)=>{
  let name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'');
@@ -66,7 +66,7 @@ async function transfer(browser,old,newer){
  const b=await open(browser,newer,{width:1000,height:700});
  try{
   assert.match(await a.p.title(),/14\.0\.4/);
-  assert.match(await b.p.title(),/14\.1\.0/);
+  assert.match(await b.p.title(),/14\.2\.0/);
   const seed=await a.p.evaluate(()=>{
    LD.coins=44444;LD.crystals=37;LD.xp=2300;LD.completed=12;LD.training80='done';
    LD.roster75.joined=[0,1,2,3,4];LD.roster75.main=2;LD.roster75.bench=[0,3];
@@ -131,6 +131,7 @@ async function transfer(browser,old,newer){
   assert.deepEqual(await b.p.evaluate(safeProfile),after,'Tiến độ bền sau tải lại');
   // Restore original destination through the actual settings UI.
   await b.p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.getElementById('prefs57').click()});
+  await b.p.locator("#settings57 [data-pref142=profile]").click();
   await b.p.locator('#tk77set [data-a=undo]').click();
   await b.p.waitForSelector('#tk77undo[open]');
   const undo=b.p.waitForNavigation({waitUntil:'domcontentloaded',timeout:30000});
@@ -138,7 +139,7 @@ async function transfer(browser,old,newer){
   await b.p.waitForFunction(()=>window.Q77Acc?.account&&window.Q72Life);
   assert.deepEqual(await b.p.evaluate(safeProfile),before);
   assert.deepEqual(a.errors,[]);assert.deepEqual(b.errors,[]);
-  console.log('Chuyển máy 14.0.4 → 14.1.0 qua hai origin: ví, đội, nâng cấp, tuần, phố; mã xấu, mùa sai, giữ ngắn, tệp thật, reload, khôi phục, dữ liệu máy và hồ sơ khác ✓');
+  console.log('Chuyển máy 14.0.4 → 14.2.0 qua hai origin: ví, đội, nâng cấp, tuần, phố; mã xấu, mùa sai, giữ ngắn, tệp thật, reload, khôi phục, dữ liệu máy và hồ sơ khác ✓');
  }finally{await a.ctx.close();await b.ctx.close()}
 }
 function planHud(){
@@ -162,7 +163,7 @@ const intersects=(a,b)=>a[4]&&b[4]&&a[6]==='visible'&&b[6]==='visible'&&a[0]<b[2
 async function scenes(browser,url,w,h,touch){
  const {p,ctx,errors}=await open(browser,url,{width:w,height:h},{touch});
  try{
-  assert.match(await p.title(),/14\.1\.0/);
+  assert.match(await p.title(),/14\.2\.0/);
   await p.evaluate(()=>Q72Life.open(true));
   const coach=p.locator('[data-c30=off]').first();
   try{await coach.waitFor({state:'visible',timeout:4000});await coach.click()}catch{}

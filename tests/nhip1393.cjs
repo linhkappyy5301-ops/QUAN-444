@@ -117,11 +117,12 @@ async function main(){
   await p.goto(base);
   await p.locator('#prefs57').click();
   for(const key of ['individualHits','noForecast','softCombat']){
+   await p.locator('[data-pref142="'+(key==='softCombat'?'sound':'battle')+'"]').click();
    const option=p.locator('#toggle-'+key);
    assert.equal(await option.isChecked(),false);
    await option.check();
   }
-  await p.locator('#settings57 form > button:last-child').click();
+  await p.locator('#done57').click();
   await p.goto(base);
   assert.equal(await p.locator('#trial139,#epic139').count(),0);
   await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();ldHQ()});

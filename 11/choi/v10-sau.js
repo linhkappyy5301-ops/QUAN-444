@@ -194,18 +194,19 @@
      <span class="meter106" aria-hidden="true"></span>
      <button type="button" class="next106">Tiếp ›</button>
     </div>
-    <button type="button" class="skip106">Bỏ qua</button>`;
+    <button type="button" class="skip106">Bỏ qua</button>
+    <button type="button" class="radio106" aria-haspopup="dialog">Đài rỉ sét ›</button>`;
    eye.append(root);
    const get=s=>root.querySelector('.'+s+'106');
    const street=get('street'),glass=get('glass'),tube=get('tube'),copy=get('copy'),wire=get('wire'),meter=get('meter'),
-     next=get('next'),skip=get('skip'),words=get('words'),role=get('role'),who=get('who');
+     next=get('next'),skip=get('skip'),radio=get('radio'),words=get('words'),role=get('role'),who=get('who');
    const digits=get('digits');
    const ticks=beats.map(()=>meter.appendChild(D.createElement('i')));
    const bars=Array.from({length:24},(_,i)=>{
      const el=wire.appendChild(D.createElement('i'));el.style.left=(11+1.63*i)+'%';return el;
    });
    const screen=root.querySelector('canvas'),p=screen.getContext('2d');
-   let origin=performance.now(),seq=-1,released=false,raf=0,last=-1e6,hideAt=null,
+   let origin=performance.now(),seq=-1,released=false,raf=0,last=-1e6,hideAt=null,radioOpen=false,
      sent=false,closed=false,delivered=false,w,h,px,py;
    function resize(){
      w=root.clientWidth;h=root.clientHeight;
@@ -218,12 +219,17 @@
      if(D.hidden){
        if(hideAt==null)hideAt=performance.now();
        hush();cancelAnimationFrame(raf);
-     }else if(hideAt!=null){
+     }else if(hideAt!=null&&!radioOpen){
        origin+=performance.now()-hideAt;hideAt=null;last=-1e6;raf=requestAnimationFrame(frame);
      }
    }
+   function openRadio(){
+     if(closed||radioOpen||!G.Q15Radio)return;
+     radioOpen=true;if(hideAt==null)hideAt=performance.now();hush();cancelAnimationFrame(raf);
+     G.Q15Radio.open(0,()=>{radioOpen=false;if(closed)return;if(!D.hidden&&hideAt!=null){origin+=performance.now()-hideAt;hideAt=null;last=-1e6;raf=requestAnimationFrame(frame)}},{readOnly:true});
+   }
    function stop(){
-     closed=true;cancelAnimationFrame(raf);
+     closed=true;if(radioOpen)G.Q15Radio?.close();cancelAnimationFrame(raf);
      D.removeEventListener('visibilitychange',hide);G.removeEventListener('resize',resize);
      root.remove();hush();live=null;
    }
@@ -240,14 +246,16 @@
    }
    function key(e){
      e.preventDefault();if(e.repeat)return;
-     if(e.key==='Escape'||((e.key==='Enter'||e.key===' ')&&D.activeElement===skip))finish();
+     if((e.key==='Enter'||e.key===' ')&&D.activeElement===radio)openRadio();
+     else if(e.key==='Escape'||((e.key==='Enter'||e.key===' ')&&D.activeElement===skip))finish();
      else if(['Enter',' ','ArrowRight'].includes(e.key))advance();
    }
    live={stop,skip:finish,key};
    const armedAt=performance.now()+(still?0:250);
    root.onclick=e=>{
      e.stopPropagation();
-     if(skip.contains(e.target))finish();
+     if(radio.contains(e.target))openRadio();
+     else if(skip.contains(e.target))finish();
      else if(performance.now()>=armedAt)advance();
    };
    root.focus({preventScroll:true});next.disabled=!still;

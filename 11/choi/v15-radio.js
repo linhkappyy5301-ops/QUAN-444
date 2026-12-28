@@ -8,7 +8,7 @@
   const desk=D.querySelector('#dialog');
   if(!desk)return;
   function dial(){
-   const head=desk.querySelector('.live107 .say71>b');
+   const head=desk.querySelector('.live107 .say71');
    if(!head||head.querySelector('#tune15'))return;
    const b=D.createElement('button');
    b.id='tune15';b.type='button';b.innerHTML='<svg viewBox="0 0 36 32" aria-hidden="true"><path d="M8 10L30 1" stroke="#e8c38a" stroke-width="3"/><path d="M2 10L34 8L33 30L3 29Z" fill="#99603a" stroke="#160e0b" stroke-width="2"/><circle cx="12" cy="20" r="7" fill="#19170f" stroke="#edc473"/><path d="M24 14V25M28 14V25M12 20L15 16" stroke="#ffe4a0" stroke-width="2.3"/></svg><span>Đài rỉ sét</span>';
@@ -120,10 +120,10 @@
  function click(n=234){
   try{if(typeof sound==='function'){sound(n,.061,'triangle',.034);sound(87,.077,'sine',.023)}}catch{}
  }
- function open(index=0,onClose){
+ function open(index=0,onClose,options={}){
   if(unit){unit.go(index);return true}
   let page=0,hint=0,place=0,channel=-1;
-  const owner=onBoard()?.offsetWidth>0,prior=D.activeElement;
+  const owner=!options.readOnly&&onBoard()?.offsetWidth>0,prior=D.activeElement;
   const dlg=D.createElement('dialog');
   dlg.id='radio15';dlg.setAttribute('aria-label','Đài rỉ sét');
   dlg.innerHTML=`<canvas aria-hidden="true"></canvas>

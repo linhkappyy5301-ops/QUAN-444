@@ -47,7 +47,12 @@ async function check(p,touch){
  assert.match(c8,/3 kèo.*D.*quét.*chiêu/iu);
  assert.match(c9,/3 kèo.*D.*tiến hóa/iu);
  const open=async()=>{
-  assert.ok(await p.evaluate(()=>Q75.openTeam()));
+  assert.ok(await p.evaluate(()=>{
+   window.__firstTeamFace=null;window.__faceObserver?.disconnect();
+   const first=()=>{const c=document.querySelector('#doi75 [data-hero="8"] canvas[data-face]');if(c&&window.__firstTeamFace===null){window.__firstTeamFace=c.dataset.face;window.__faceObserver?.disconnect()}};
+   window.__faceObserver=new MutationObserver(first);window.__faceObserver.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-face']});
+   const r=Q75.openTeam();first();return r;
+  }));
   await p.waitForSelector('#doi75[open]');
   await p.evaluate(()=>document.fonts.ready.then(()=>true));
   await p.waitForFunction(()=>[...document.querySelectorAll('#doi75 [data-hero] img')].every(i=>i.naturalWidth>0));
@@ -134,7 +139,8 @@ async function check(p,touch){
  await open();
  const layout=await region(0);
  assert.deepEqual(await picker.locator('option').allTextContents(),regions.map(z=>z.name));
- await face('unhi');
+ await p.waitForFunction(()=>window.__firstTeamFace!==null);
+ assert.equal(await p.evaluate(()=>window.__firstTeamFace),'unhi','Mặt đầu tiên thực sự vẽ phải là Unhi, dù tải ảnh chậm');
  if(!touch){
   const started=await p.evaluate(()=>performance.now());
   await tap('#doi75 [data-hero="8"]');
@@ -266,7 +272,7 @@ async function check(p,touch){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--mute-audio','--no-sandbox']});
-  for(const [width,height,touch] of [[390,700,true],[844,390,true],[1280,720,false]]){
+  for(const [width,height,touch] of [[320,568,true],[390,700,true],[667,375,true],[844,390,true],[1280,720,false]]){
    const p=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'no-preference'});
    p.setDefaultTimeout(15000);
    await check(p,touch);

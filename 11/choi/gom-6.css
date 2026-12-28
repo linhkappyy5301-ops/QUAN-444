@@ -22,7 +22,7 @@ html body #life72#life72 .rank86[class*=hang]{width:1.5em!important;height:1.4em
 html body #app #overlay #dialog#dialog .ldProfile .ldRank[class*=rank]{background:var(--nen30)!important;color:var(--chu30)!important;border-color:#14100b!important;box-shadow:0 0 0 2px var(--hang)!important;text-shadow:none!important;-webkit-text-fill-color:currentColor!important}
 html body #app #overlay #dialog#dialog:has(#room57) .ldProfile :is(.ldStats b,.ldStats span,.ldWallet b,.ldWallet span){font-size:clamp(11px,calc(12.5px*var(--size,1)),14px)!important;white-space:nowrap!important;line-height:1.2!important;letter-spacing:0!important}
 html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldStats b{font-size:clamp(13px,calc(14.5px*var(--size,1)),17px)!important;overflow:visible!important;text-overflow:clip!important}
-html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldStats{flex:1 1 auto;min-width:max-content!important}
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldStats{flex:1 1 auto;min-width:0!important}
 html body #app #overlay #dialog#dialog.ldBoard .ldContractGrid button.mission60{position:relative!important;border:2px solid var(--hang)!important;overflow:hidden!important}
 html body #app #overlay #dialog#dialog.ldBoard .ldContractGrid button.mission60 .shot60{border-bottom:5px solid var(--hang)!important}
 html body #app #overlay #dialog#dialog.ldBoard .ldContractGrid button.mission60.rankA{box-shadow:0 0 14px #ffb52c66!important}
@@ -97,6 +97,38 @@ html body #skin444#skin444.regions75 .skinChoices444 button[data-skin]{grid-colu
 html body #skin444#skin444.regions75 .skinChoices444 button[data-skin] span{white-space:nowrap!important;font-size:15px!important;width:auto!important;max-width:none!important;flex:none!important;overflow:visible!important;min-width:max-content!important}
 html body #skin444#skin444.regions75 .skinChoices444 button[data-skin] i{display:none!important}
 html body #skin444#skin444.regions75 footer{position:static!important;padding:7px 9px!important}
+}
+}
+@layer gon30{
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile{min-width:0!important}
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldWallet{flex:0 0 auto!important;min-width:0!important;max-width:44%!important;text-align:right!important}
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldStats span{white-space:normal!important;overflow-wrap:anywhere!important}
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldWallet :is(b,span){white-space:normal!important;overflow-wrap:anywhere!important}
+@media(max-height:440px) and (orientation:landscape){
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldStats b{font-size:clamp(12px,2vw,15px)!important;white-space:normal!important}
+html body #app #overlay #dialog#dialog:has(#room57) .ldProfile .ldWallet :is(b,span){font-size:clamp(11px,1.65vw,14px)!important}
+}
+}
+@layer gon30{
+@media(max-width:900px) and (orientation:landscape){
+html body #skin444#skin444.regions75 .skinWho444 button{
+position:relative;display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;
+align-items:center!important;justify-content:start!important;gap:3px!important;min-width:0!important;
+min-height:44px!important;padding:2px 4px!important;overflow:hidden!important
+}
+html body #skin444#skin444.regions75 .skinWho444 button>img{
+display:block!important;width:20px!important;height:20px!important;object-fit:cover!important;max-width:100%!important
+}
+html body #skin444#skin444.regions75 .skinWho444 button>span{
+min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:normal!important;
+line-height:1.12!important;font-size:clamp(11px,1.72vw,14px)!important;text-align:left!important
+}
+html body #skin444#skin444.regions75 .skinWho444 button>svg{
+position:absolute!important;top:2px!important;right:2px!important;width:9px!important;height:9px!important
+}
+}
+@media(orientation:portrait) and (max-width:430px){
+html body #skin444#skin444.regions75 .skinMoves444 button{height:44px!important;min-height:44px!important}
 }
 }
 

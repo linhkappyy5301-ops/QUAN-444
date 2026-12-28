@@ -106,7 +106,7 @@
    if(enter('')){e.preventDefault();e.stopImmediatePropagation()}
  },true);
  G.addEventListener('keydown',e=>{
-   if(!eye.open)return;
+   if(!eye.open||G.Q15Radio?.active)return;
    e.stopImmediatePropagation();
    if(e.key==='Tab'||e.ctrlKey||e.altKey||e.metaKey)return;
    if(phase==='dispatch'){G.V10Sau?.key(e);return}

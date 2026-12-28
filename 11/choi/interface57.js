@@ -31,7 +31,7 @@
  const options=[
    ['large','Chữ lớn','Tăng cỡ chữ trong menu, hồ sơ và mục tiêu.'],
    ['contrast','Tương phản cao','Làm tối nền chữ và tăng độ rõ của đường viền.'],
-   ['compact','HUD gọn','Dùng biểu tượng khi đánh. Tắt để hiện đủ tên chiêu và phím.'],
+   ['compact','Gọn tên chiêu','Dùng biểu tượng khi đánh. Tắt để hiện đủ tên chiêu và phím.'],
    ['still','Giảm chuyển động','Giảm rung khi giao chiến và tắt chuyển động trang trí.']
  ];
  options.push(['individualHits','Tách số sát thương','Hiện từng con số thay vì cộng các đòn sát nhau.']);
@@ -55,8 +55,32 @@
  sheet.innerHTML='<form method="dialog"><header>QUẬN 444: MẮT XANH VÀ MẮT NÂU</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+
    options.map(([key,name,description])=>'<label><span><b>'+name+'</b><small>'+description+'</small></span><input type="checkbox" role="switch" id="toggle-'+key+'"></label>').join('')+
    '<label for="scoreVolume63" class="musicLevel63"><span><b>Nhạc nền</b> <output for="scoreVolume63" id="scoreValue63">60%</output></span><input type="range" min="0" max="100" step="5" value="60" id="scoreVolume63"></label>'+
-   '<button>XONG</button></form>';
+   '<button id="done57">XONG</button></form>';
  document.body.append(sheet);
+ // Small screens use four short, labelled pages. Keep every original input
+ // element and listener, including modules that attach after initialisation.
+ const prefForm=sheet.querySelector('form'),tabs=document.createElement('nav');
+ tabs.className='prefTabs142';tabs.setAttribute('aria-label','Nhóm cài đặt');
+ tabs.innerHTML=[['view','Hình ảnh'],['battle','Giao chiến'],['sound','Âm / rung'],['profile','Hồ sơ']].map(([k,t])=>'<button type="button" data-pref142="'+k+'">'+t+'</button>').join('');
+ sheet.querySelector('h2').after(tabs);
+ const groups={large:'view',contrast:'view',still:'view',anhsang:'view',compact:'battle',individualHits:'battle',noForecast:'battle',softCombat:'sound',responseBuzz:'sound',dangerBuzz:'sound'};
+ function classify(){
+  const done=by('done57');if(done?.nextElementSibling)prefForm.append(done);
+  for(const el of prefForm.children){
+   const option=el.querySelector('input[id^=toggle-]');
+   const key=option?.id.slice(7),id=el.id;
+   const category=key?groups[key]:el.querySelector('#scoreVolume63')?'sound':id==='gon30nut'?'battle':['tk77set','tk77chip','observe62Open','xemlai30'].includes(id)?'profile':null;
+   if(category)el.dataset.prefGroup142=category;
+  }
+ }
+ function prefPage(key){
+  sheet.dataset.pref142=key;
+  for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.dataset.pref142===key));
+  prefForm.scrollTop=0;
+ }
+ tabs.onclick=e=>{const b=e.target.closest('[data-pref142]');if(!b)return;e.preventDefault();prefPage(b.dataset.pref142)};
+ new MutationObserver(classify).observe(prefForm,{childList:true});classify();prefPage('view');
+
  function apply() {
    for(const [key] of options) document.body.classList.toggle('ui57-'+key,!!prefs[key]);
    if(window.Q4J) window.Q4J.state.reduce=prefs.still;

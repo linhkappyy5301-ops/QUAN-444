@@ -182,7 +182,8 @@
   cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;visibility:hidden';
   spot.append(cv);
   const a=live={sheet,cv,pic,dirty:true,id:0},actor20={};
-  let t=0,prev=null,last=-1,second;
+  let t=0,prev=null,last=-1,second,loaded=false,firstPaint=false;
+  ready.then(()=>{loaded=true;prev=null});
   function half(value){
    if(value!==second){second=value;onHalf?.(value)}
   }
@@ -195,6 +196,7 @@
    if(!sheet.open||!sheet.isConnected){stop(sheet);return}
    a.id=requestAnimationFrame(tick);
    if(D.hidden||G.Q18Practice?.active){prev=null;return}
+   if(!loaded){half(false);prev=null;return}
    if(calm.matches||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still')){
     if(last!==-1){cv.style.visibility='hidden';pic.style.visibility='';last=-1}
     half(false);prev=null;return;
@@ -213,6 +215,8 @@
    let ok=false;
    try{ok=draw(c,i,f,actor20)}catch{stop(sheet);return}
    // Keep the game's ordinary portrait until the real costume has painted.
+   if(ok)firstPaint=true;
+   else if(!firstPaint){t=0;prev=null;last=-1;half(false)}
    if(!!ok!==(cv.style.visibility==='visible')){
     cv.style.visibility=ok?'visible':'hidden';
     pic.style.visibility=ok?'hidden':'';

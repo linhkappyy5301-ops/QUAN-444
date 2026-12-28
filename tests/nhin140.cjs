@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const read=f=>fs.readFileSync(path.join(__dirname,'../11',f),'utf8');
 for(const file of ['goc.html','index.html']){
  const s=read(file);
- assert.match(s,/QUẬN 444 14\.(?:0|1)(?:\.|\b)/);
+ assert.match(s,/QUẬN 444 14\.(?:0|1|2)(?:\.|\b)/);
  assert.doesNotMatch(s,/epic\/trial\.js|id="trial139"/);
 }
 assert.doesNotMatch(read('choi/v10-preview.js'),/thu=epic/);

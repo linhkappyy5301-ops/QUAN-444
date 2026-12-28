@@ -133,3 +133,13 @@ body.keyboard59 #q25lines button:not([data-q25=eye]):focus-visible{outline:2px s
  #q25lines.q31 .q25line{line-height:1.24}
  #q25lines.q31 .q25head{top:max(6px,env(safe-area-inset-top))}
 }
+
+#q25lines[data-scene=sau] .q25radio142{
+ position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+ z-index:4;min-height:44px!important;min-width:112px!important;padding:5px 10px!important;
+ background:#3b2819!important;color:#ffe6a1!important;border:1px solid #dcab64!important;
+ box-shadow:inset 0 0 0 2px #1d130b,0 2px #080604!important;
+ font-family:ButDe444,BangDo444,sans-serif!important;font-size:clamp(15px,2.2vw,25px)!important;
+ line-height:1.21!important;white-space:nowrap
+}
+#q25lines[data-scene=sau] .q25head{max-width:calc(100% - 145px)}

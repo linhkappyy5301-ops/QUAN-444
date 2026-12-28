@@ -241,3 +241,31 @@
  }
 }
 }
+
+@layer q12-pages{
+ /* Settings categories separate everyday choices from profile migration/reset.
+    The entire row remains tappable, and the exit never trails the hidden page. */
+ #settings57 .prefTabs142{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;margin:0 0 5px;flex:none
+ }
+ #settings57 .prefTabs142 button{
+  min-height:44px!important;margin:0!important;padding:4px 3px!important;line-height:1.2!important;
+  font-size:clamp(13px,2.7vw,18px)!important;background:var(--q12-dark)!important;color:#f6dda8!important;
+  border:1px solid var(--q12-seam)!important
+ }
+ #settings57 .prefTabs142 button[aria-pressed=true]{background:var(--q12-paint)!important;color:white!important}
+ #settings57[data-pref142=view] [data-pref-group142]:not([data-pref-group142=view]),
+ #settings57[data-pref142=battle] [data-pref-group142]:not([data-pref-group142=battle]),
+ #settings57[data-pref142=sound] [data-pref-group142]:not([data-pref-group142=sound]),
+ #settings57[data-pref142=profile] [data-pref-group142]:not([data-pref-group142=profile]){display:none!important}
+ #settings57 #done57{order:999;grid-column:1/-1!important;min-height:44px!important;margin:5px 0 0!important;background:var(--q12-paint)!important;color:white!important}
+ #settings57[open] form>label[data-pref-group142]{min-height:44px!important;padding-block:4px!important}
+ #settings57 #tk77set,#settings57 #xemlai30,#settings57 #tk77chip,#settings57 #observe62Open{grid-column:1/-1!important}
+ #settings57 #tk77set button,#settings57 #xemlai30,#settings57 #gon30nut{min-height:44px!important}
+ @media(max-height:460px) and (orientation:landscape){
+  #settings57 .prefTabs142 button{font-size:16px!important}
+  #settings57[open] form>label[data-pref-group142]{padding-block:2px!important}
+  #settings57 form #tk77set .tk77btns{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ }
+}

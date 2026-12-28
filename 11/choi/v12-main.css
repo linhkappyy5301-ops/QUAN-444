@@ -96,3 +96,7 @@
  body.keyboard59 #life72 .home86 .log87 .case86.now991 .count86{margin-right:18px}
  @media (max-width:930px){body.keyboard59 #life72 .home86 .quick997 button .keyHint59{display:none!important}}
 }
+
+@media(orientation:portrait) and (max-width:430px){
+ #app #overlay #titleScreen #nav57>button{min-height:44px!important}
+}
