@@ -46,7 +46,7 @@
  function accent(){
   life=.39;originX=player.x;originY=player.y;
   if(!J.reduce&&!drill)J.stop=Math.max(.034,J.stop);
-  sound(880,.080,'sine',.038);
+  if(!G.Q140Mix?.cue('evade',active))sound(880,.080,'sine',.038);
  }
  function start(){
   if(!G.Q59Tap.active||mode!=='play'||drill)return;

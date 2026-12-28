@@ -6,16 +6,18 @@
  const style=D.createElement('style');
  style.textContent='.pending1393{outline:2px solid #ffd37a!important;outline-offset:-3px}';
  D.head.append(style);
- const tones={uni:'#ffcc70',an:'#8fe5fc',slime:'#84ffe3',spirit:'#e4b2ff'};
+ const tones={h0:'#ffae88',h1:'#91e7fa',h2:'#badfff',h3:'#ffe568',h4:'#dc99ff',h5:'#8ce9d5',h6:'#ffc07c',h7:'#9de5fe',uni:'#ffcc70',an:'#8fe5fc',slime:'#84ffe3',spirit:'#e4b2ff'};
  const has=k=>D.body.classList.contains('ui57-'+k), state=()=>G.QEpicFight?.state;
  let t=0,residue,owner;
  const bursts=[],marks=[];
- const compact=()=>!!state()&&!has('individualHits');
- function reset(){t=0;bursts.length=marks.length=0;residue=null;owner=state()}
+ const identity=()=>state()||(typeof active==='number'?active:-1);
+ const compact=()=>mode==='play'&&!!player&&!G.Q444StreetHub?.active&&!has('individualHits');
+ G.Q4?.onEnter?.push(reset);
+ function reset(){t=0;bursts.length=marks.length=0;residue=null;owner=identity()}
  function land(e,dealt){
    if(!compact())return;
-   if(owner!==state())reset();
-   const form=G.Q1393Origin||state().form;
+   if(owner!==identity())reset();
+   const form=G.Q1393Origin||state()?.form||'h'+active;
    let b=bursts.find(v=>t-v.start<.09&&v.form===form);
    if(!b){
     if(bursts.length===2)bursts.shift();
@@ -29,7 +31,7 @@
    const b=bursts.find(v=>t-v.start<.09&&v.form===form);
    if(b){b.k='j';b.ax=source.x;b.ay=source.y}
  }
- function mark(p){if(owner!==state())reset();marks.push({x:p.x,y:p.y,at:t})}
+ function mark(p){if(owner!==identity())reset();marks.push({x:p.x,y:p.y,at:t})}
  function melt(p,age){residue={x:p.x,y:p.y,at:t,life:Math.min(.68,.98-age)}}
  G.Q1393=Object.freeze({reset,land,trail,mark,melt,get compact(){return compact()},
    get groups(){return bursts.length},get targets(){return marks.length},get melting(){return !!residue}});
@@ -42,8 +44,8 @@
     if(residue&&t-residue.at>=residue.life)residue=null;
   }
   const res=baseUpdate.apply(this,arguments);
-  if(owner!==state())reset();
-  if(compact()&&G.Q4J){
+  if(owner!==identity())reset();
+  if((state()||bursts.length)&&compact()&&G.Q4J){
     const j=G.Q4J.state;j.kick=Math.min(j.kick,.16);shake=Math.min(shake,1.1);
   }
   return res;
@@ -61,11 +63,11 @@
   if(close)g.closePath();g.strokeStyle=ink;g.lineWidth=width+2.6;g.stroke();g.lineWidth=width;g.strokeStyle=col;g.stroke()
  }
  function tag(g,x,y,txt,col,size=15){
-  g.textAlign='center';g.font='bold '+size+'px sans-serif';g.strokeStyle=ink;g.lineWidth=4;g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)
+  g.textAlign='center';g.font='bold '+size+'px "Q444 Ben Tau Punk","Q444 Ben Tau",sans-serif';g.strokeStyle=ink;g.lineWidth=4;g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)
  }
  function drawC(g,still){
   for(const b of bursts){
-   const age=t-b.start,col=tones[b.form];
+   const age=t-b.start,col=tones[b.form]||'#ffe9bd';
    const [x,y]=project(b.x,b.y,b.z+52);
    const [u,v]=project(b.ax,b.ay,34);
    g.globalAlpha=Math.min(1,(.42-age)*8);
@@ -155,15 +157,13 @@
   const ret=baseDraw.apply(this,arguments);
   if(mode!=='play'||!player||G.Q444StreetHub?.active)return ret;
   const a=state(),forecast=!has('noForecast'),edge=forecast&&G.Q1393Danger?.nearest();
-  if(!a&&!edge)return ret;
+  if(!a&&!edge&&!bursts.length)return ret;
   ctx.save();
   try{
    ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=1;
-   if(a){
-    const still=G.QEpicFight.quiet();
-    if(forecast)drawD(ctx,a,still);
-    if(compact())drawC(ctx,still);
-   }
+   const still=has('still')||!!G.Q4J?.state?.reduce||!!G.QEpicFight?.quiet?.();
+   if(a&&forecast)drawD(ctx,a,still);
+   if(compact())drawC(ctx,still);
    if(edge)danger(ctx,edge)
   }finally{ctx.restore()}
   return ret;

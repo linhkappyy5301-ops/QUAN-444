@@ -27,11 +27,12 @@
  function showCard(root){
   const card=root.querySelector('.case86');if(!card)return;
   const task=chosenTask(),state=life.read();
+  const stamps=state.paid23?'Đã nhận công':state.clues>=4?'Đủ 4 dấu':state.clues+'/4 dấu tuần';
   card.tabIndex=0;card.setAttribute('role','button');card.title='Xem nhiệm vụ, dấu tuần và phần thưởng';
-  card.setAttribute('aria-label','Nhiệm vụ hiện tại · '+task.title+' · '+task.progress);
+  card.setAttribute('aria-label','Nhiệm vụ hiện tại · '+task.title+' · '+task.progress+' · '+stamps);
   card.classList.add('now991');
   card.innerHTML='<div class="task991"><small>'+safe(task.tag||'Nhiệm vụ hiện tại')+(pinned?' · Đã ghim':'')+'</small><b>'+safe(task.title)+'</b></div>'+
-   '<div class="count86"><strong>'+Math.min(4,state.clues)+'/4 dấu tuần</strong><div aria-hidden="true">'+[1,2,3,4].map(i=>'<i class="'+(i<=state.clues?'lit':'')+'"></i>').join('')+'</div></div>'+
+   '<div class="count86"><strong>'+stamps+'</strong><div aria-hidden="true">'+[1,2,3,4].map(i=>'<i class="'+(i<=state.clues?'lit':'')+'"></i>').join('')+'</div></div>'+
    '<p><span>'+safe(task.progress)+'</span>　'+safe(task.cta)+'  ›</p>';
   card.onclick=()=>{if(!$('tour788'))showTasks(root)};
   card.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();card.click()}};

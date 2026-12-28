@@ -237,7 +237,10 @@ function inputSkill(i,pointerId){
   b.classList.add('pressed');
   setTimeout(()=>b.classList.remove('pressed'),115);
  }
- if(!globalThis.Q13Feel?.latch(i,pointerId))q4Use(i);
+ if(!globalThis.Q13Feel?.latch(i,pointerId)){
+  const accepted=q4Use(i);
+  globalThis.Q140Lenh?.verdict(i,accepted);
+ }
 }
 function buildDock(){const root=document.getElementById('u4')||document.getElementById('viewport');if(!root||typeof root.appendChild!=='function')return;const el=document.createElement('div');el.id='q4skills';el.className='hidden';el.innerHTML='<button id="q4skill0" type="button" aria-label="Kỹ năng đặc biệt U hoặc R"><b>U</b><span></span><small></small></button><button id="q4skill1" type="button" aria-label="Kỹ năng phụ I hoặc V"><b>I</b><span></span><small></small></button><button id="q4dossierBtn" type="button" aria-label="Mở hồ sơ dị thể"><b>B</b><span>Hồ sơ</span><small>QUÁI ĐÃ QUÉT</small></button>';root.appendChild(el);Q.dock=el;for(let i=0;i<2;i++)bindSkill(document.getElementById('q4skill'+i),i);document.getElementById('q4dossierBtn').addEventListener('click',e=>{e.stopPropagation();if(mode==='play')showArchive(true)});refreshDock()}
 function refreshDock(){if(!Q.dock||!party[active])return;Q.dock.classList.toggle('hidden',mode!=='play');if(globalThis.Q59Verbs?.refresh())return;for(let i=0;i<2;i++){let b=$('q4skill'+i),s=skillSpec(i);b.querySelector('span').textContent=s.name;b.querySelector('small').textContent=Q.cool[i]>0?Q.cool[i].toFixed(1)+'s':s.cost?s.cost+' EN · '+s.cd+'s':'CHỌN';b.title=s.desc;b.disabled=!!s.locked||Q.cool[i]>.01||party[active].energy<s.cost}}

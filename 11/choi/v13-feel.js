@@ -4,62 +4,104 @@
  const G=globalThis, N=G.Q444Next, F=G.Q59FX, J=G.Q4J?.state;
  if(!G.V10Private||G.Q13Feel||!N||!F||!J)return;
 
- // A single, revocable tap, not a command chain. Existing dash, jump and
- // basic recovery buffers remain authoritative. Never queue automated play,
- // run a cast before cooldown expiry, or substitute a skill after a swap.
+ // Only the existing intent may fire. A cast remembered in the last part
+ // of recovery has the same price, slot and restrictions as a fresh tap.
  const live=()=>mode==='play'&&player&&party[active]?.hp>0&&!document.hidden&&
   !G.Q444StreetHub?.active&&!G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training;
+ const playable=()=>mode==='play'&&player&&party[active]?.hp>0&&!document.hidden&&
+  !G.Q444StreetHub?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training&&
+  !G.Q25Hero?.active&&!U4.expanded&&!document.querySelector('dialog[open]');
+ const arena=()=>!!(G.QArena999?.active||ldContract?.arena999);
  const grace=.100001;
  let next=null,contactId=null;
- function clear(){next=null;contactId=null}
- function mark(index,id){
-  next={index,id,actor:player,hero:active,room:Q4.R,beast:over>0,deadline:gameTime+grace};
- }
- const canLatch=left=>!!(left>0&&left<=grace&&live());
- function latch(index,id){
+ const key=i=>i<0?'j':i?'i':'u';
+ function drop(){
+  if(next)G.Q140Lenh?.release(key(next.index));
   next=null;
-  // Epic native skills share their own recovery lock with J, K and L.
-  if(G.QEpicFight?.native(index))return false;
-  if(!canLatch(N.state.cool[index]))return false;
-  const spec=N.skillSpec(index),hp=G.Q64Risks?.price(index)||0;
-  if(spec.locked||!spec.cd||party[active].energy<spec.cost||party[active].hp<=hp)return false;
-  mark(index,id);
+ }
+ function clear(){drop();contactId=null}
+ function mark(index,id,s){
+  drop();
+  next={index,id,actor:player,hero:active,room:Q4.R,member:party[active],contract:ldContract,
+    beast:over>0,deadline:gameTime+grace,wall:performance.now(),spec:s};
+  G.Q140Lenh?.signal(key(index),'queued');
   return true;
  }
+ const canLatch=left=>!!(left>0&&left<=grace&&playable()&&(!G.Q59Tap?.active||!arena()));
+ const affordable=(i,s)=>!s.locked&&s.cd>0&&party[active].energy>=s.cost&&
+    party[active].hp>(G.Q64Risks?.price(i)||0);
+ function latch(index,id){
+  drop();
+  // Epic owns its shared recovery lock, including native casts out of a dodge.
+  if(G.QEpicFight?.native(index))return false;
+  const cd=N.state.cool[index];
+  // Only Dacol's base U and the rhythm pair forbid casting out of a dodge.
+  // Do not delay any move whose original rules permit it now.
+  const blocked=player?.dash>0&&!arena()&&(active===6||active===7||
+     (active===5&&index===0&&!G.Q82Combat?.sample(active,index)&&
+      !N.skillSpec(index)?.style18));
+  if(!canLatch(Math.max(cd,blocked?player.dash:0)))return false;
+  const s=N.skillSpec(index);
+  if(!affordable(index,s))return false;
+  return mark(index,id,{name:s.name,sample:s.sample,style:s.style18,cost:s.cost});
+ }
+ function lateJab(held){
+  // Heroes with a timed chair or beat have their own J resolver. Replay a
+  // deliberate tap through it exactly once, never synthesize a held accent.
+  if(held)return !!next&&next.index<0;
+  drop();
+  if(arena()||!canLatch(Math.max(atkCD,player.dash))||party[active].energy<5)return false;
+  return mark(-1,contactId);
+ }
  u4ReleaseInputs.push(clear);
+ Q4.onEnter.push(clear);
+ G.addEventListener('blur',clear);
+ document.addEventListener('visibilitychange',clear);
+ G.addEventListener('keydown',e=>{
+  if(next&&!e.repeat&&['escape',' ','1','2','j','k','l','q','b','t','e','x','c','h','f','u','i','r','v'].includes(e.key?.toLowerCase()))drop();
+ },true);
+ G.addEventListener('pointerdown',e=>{
+  if(next&&e.target?.closest?.('button'))drop();
+ },true);
  const attackButton=document.getElementById('u4attack');
  attackButton?.addEventListener('pointerdown',e=>{if(e.button===0)contactId=e.pointerId},true);
- document.addEventListener('pointercancel',e=>{
-  if(next?.id===e.pointerId)next=null;
+ G.addEventListener('pointercancel',e=>{
+  if(next?.id===e.pointerId)drop();
   if(contactId===e.pointerId)contactId=null;
  },true);
  document.addEventListener('pointerup',e=>{if(contactId===e.pointerId)contactId=null},true);
  const swing=attack;
  attack=function(held=false){
-  // Holding J is still handled by the existing automatic targeting loop.
-  // A quick flick released just before the dash ends was previously lost.
+  // Retain the normal contact windup and held-attack loop for the first six.
   if(!held&&player&&canLatch(player.dash)&&atkCD<=player.dash&&party[active].energy>=5&&!N.state.rush){
    mark(-1,contactId);return;
   }
-  if(!held||next?.index===-1&&!player?.dash)next=null;
+  if(!held||next?.index===-1&&!player?.dash)drop();
   return swing.apply(this,arguments);
  };
  const advance=update;
  update=function(dt){
   const now=gameTime,result=advance.apply(this,arguments);
   if(!next)return result;
-  const {actor,index,hero,room,beast,deadline}=next;
-  if(!live()||actor!==player||hero!==active||Q4.R!==room||beast!==(over>0)||
-     gameTime<now||now>deadline||N.state.rush||G.Q72Duo?.rushing){next=null;return result}
+  const {actor,index,hero,room,beast,deadline,wall,spec,member,contract}=next;
+  if(!playable()||actor!==player||hero!==active||member!==party[active]||contract!==ldContract||
+     Q4.R!==room||beast!==(over>0)||gameTime<now||now>deadline||
+     performance.now()-wall>155||N.state.rush||G.Q72Duo?.rushing){drop();return result}
   if(index<0){
-   if(!player.dash){
-    next=null;
+   if(party[active].energy<5){drop();return result}
+   if(!player.dash&&atkCD<=0){
+    drop();
     if(!G.Q444LivingWorld?.state?.pending)attack();
    }
-  }else if(player.dash||N.state.cool[index]>grace)next=null;
-  else if(N.state.cool[index]<=0){
-   next=null;
-   N.useSkill(index);
+  }else{
+   const s=N.skillSpec(index);
+   if(!affordable(index,s)||spec.name!==s.name||spec.style!==s.style18||spec.sample!==s.sample||
+       spec.cost!==s.cost||N.state.cool[index]>grace||player.dash>grace){drop();return result}
+   if(!player.dash&&N.state.cool[index]<=0){
+    drop();
+    const accepted=N.useSkill(index);
+    G.Q140Lenh?.verdict(index,accepted);
+   }
   }
   return result;
  };
@@ -223,7 +265,7 @@
   }finally{ctx.restore()}
   return result;
  };
- G.Q13Feel=Object.freeze({canLatch,latch,contact,
+ G.Q13Feel=Object.freeze({canLatch,latch,lateJab,contact,get pending(){return next?key(next.index):''},
   get rushPrint(){return !!(imprint?.shade&&!imprint.quiet&&imprint.actor===player&&imprint.at===J.clock)}
  });
 })();

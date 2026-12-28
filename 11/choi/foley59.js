@@ -3,7 +3,7 @@
 (()=>{
  'use strict';
  const G=globalThis,voices=new Map(),idle=[],last=new Map(),MAX=28;
- const gap={paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.052,pickup:.09,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5,danger:.34};
+ const gap={scanAir:.18,scanMark:.18,scanFile:.18,evade:.13,pin:.11,unpin:.11,welcome:.5,paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.052,pickup:.09,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5,danger:.34};
  let audio=null,noise=null,mix=null,bed=null,duckUntil=0,seed=0x444076;
  const soft=()=>G.document?.body?.classList.contains('ui57-softCombat')===true;
  const field=()=>typeof mode!=='undefined'&&mode==='play';
@@ -149,7 +149,7 @@
   const dx=Number.isFinite(o.x)&&p?o.x-p.x:0,dy=Number.isFinite(o.y)&&p?o.y-p.y:0;
   const side=limit((dx*.96+dy*.28)/380,-.74,.74);
   const headroom=1/(1+.032*Math.max(0,voices.size-8));
-  const level=field()&&soft() ? (urgent ? .8 : .52) : 1;
+  const level=(field()&&soft() ? (urgent ? .8 : .52) : 1)*(G.Q140Mix?.weight(c,event,o.strong)??1);
   const power=urgent?level:level*headroom*(o.strong?1.18:1)/(1+Math.hypot(dx,dy)*.0013);
   // One detune for the entire event preserves the pitch relationships of
   // the bell, shutter and glass layers. Impacts vary by at most 48 cents.
@@ -208,6 +208,29 @@
   const crystal=limit((o.crystal??G.Q444Next?.state?.crystal??0)|0,0,2);
   const glass=[1036,697,854][crystal];
   switch(event){
+   case 'scanAir':
+    // Dry mechanical return. Never play the resolved notes on a miss.
+    air(0,1880,380,.078,.075);tone(.008,291,161,.089,.023);break;
+   case 'scanMark':
+    air(0,2200,980,.041,.071);tone(0,524,519,.103,.036);
+    tone(.048,657,657,.136,.025);break;
+   case 'scanFile':
+    air(0,2200,980,.041,.071);tone(0,524,519,.103,.036);
+    tone(.048,657,657,.136,.025);tone(.121,784,787,.28,.027);break;
+   case 'evade':
+    air(0,3100,640,.054,.07);tone(.008,884,655,.087,.042);break;
+   case 'pin':case 'unpin':{
+    const out=event==='unpin';
+    air(0,2480,770,.034,.086);tone(0,331,210,.063,.043);
+    tone(.042,out?440:660,out?330:661,.13,.027);break;
+   }
+   case 'welcome':
+    // Resolve the pin's 660 Hz partial with a quiet brass response.
+    for(const [i,f] of [440,660,784].entries()){
+     const at=[0,.095,.236][i];
+     tone(at,f,f*.998,.43,.035);tone(at+.003,2.31*f,2.3*f,.19,.008);
+    }
+    air(0,2150,540,.059,.069);break;
    // Palm on a stack of papers, followed by the clipped corners bouncing.
    case 'paper':
     thud(0,.14,192);tone(.008,247,109,.128,.049);
@@ -314,6 +337,16 @@
     break;
    }
    case 'hit':
+    // Bé Hồng's ceramic chime and BRINGHEAVENTOYOU's drum rim used to
+    // fall through to Linh's crystal sound, even on a normal contact.
+    if(hero===6){
+     air(0,1330,418,.053,.058);tone(.004,704,679,.115,.042);
+     tone(.014,1402,1378,.079,.014);break;
+    }
+    if(hero===7){
+     air(0,2100,750,.04,.082);thud(.002,.046,189);
+     tone(.005,474,380,.064,.023);break;
+    }
     if(hero===8||hero===9){
      // A delayed hit retains the form that cast it, even after Q has ended.
      const origin=o.form||G.Q1393Origin;
@@ -359,6 +392,12 @@
     for(let i=0;i<3;i++)air(.034*i,3780-i*380,365,.12,.082,.01);
     thud(.067,.072,237);tone(.075,638,587,.293,.026);break;
    case 'evolve':{
+    // HQ form preview uses the same cast as support, never a borrowed bow.
+    if(hero>=6&&hero<=9){
+     const f=[704,189,494,332][hero-6];
+     air(0,280,2750,.34,.085,.052);
+     tone(.023,f*.5,f,.293,.051);tone(.11,f*1.5,f*1.52,.33,.024);break;
+    }
     if(hero===5){
      // Two ringing bridge cables. A low answer travels under the deck.
      air(0,408,3270,.37,.086,.064);
@@ -399,6 +438,12 @@
     break;
    }
    case 'skill':case 'support':{
+    if(hero>=6&&hero<=9){
+     // Support from an off-field hero carries their own material.
+     const f=[704,189,494,332][hero-6];
+     air(0,1920,570,.086,.068);
+     tone(.009,f*.78,f,.17,.035);tone(.046,f*1.5,f*1.5,.211,.021);break;
+    }
     if(hero===5){
      layer('triangle',0,253,94,.29,.037,.017);
      air(.01,384,3190,.217,.079,.025,1.7);

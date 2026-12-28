@@ -154,7 +154,7 @@
   stampUntil=t+.65;return true;
  }
  const play=S.play,stop=S.stop;
- const ui=new Set(['leaf','paper','fan','bell']);
+ const ui=new Set(['leaf','paper','fan','bell','pin','unpin','welcome']);
  const foreground=new Set(['boss','evolve','skill','support','ult','entry','clear']);
  S.play=function(event){
   if(event==='negative98'){try{return negative()}catch{return false}}
@@ -166,6 +166,7 @@
    const c=audio();if(!ready(c))return value;
    const t=c.currentTime;
    if(event==='boss')warm('negative98',c);
+   if(event==='danger')veil(t,.4);
    if(ui.has(event))clickUntil=t+.096;
    else if(foreground.has(event))veil(t,event==='boss'?1.8:.76);
    else if(event==='hit'||event==='attack'||event==='dash')actionUntil=Math.max(actionUntil,t+.32);
@@ -205,7 +206,7 @@
    side=Math.max(-.76,Math.min(.76,(dx*.96+dy*.28)/345));
    attenuation=1/(1+Math.hypot(dx,dy)*.0015);
   }
-  if(emit(c,id,(playing ? .057 : .035)*attenuation,side,.935+.019*((turn*3)%8),q.events,id==='wire'?-side*.58:0)){
+  if(emit(c,id,(playing ? .057*(G.Q140Mix?.side(c,'detail')??1) : .035)*attenuation,side,.935+.019*((turn*3)%8),q.events,id==='wire'?-side*.58:0)){
    next=t+5.7+(turn*17%7)*.69;
    return true;
   }

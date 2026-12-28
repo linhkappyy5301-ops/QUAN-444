@@ -516,15 +516,18 @@
   const e=s.journal[s.slot-1];
   s.run=false;
   if(e?.kind==='mission'){
+   const route=G.Q140Route?.read(contract);
    if(result==='win'){
     const early=e.ferry99&&s.ferry99==='found';
     if(e.ferry99)s.ferry99='closed';
-    e.text='Hoàn thành kèo.';
+    e.text=route?route.last+(route.count>1?' · '+route.count+' lối':'')+
+     (route.delta?' · Lộ trình '+(route.delta>0?'+':'')+G.QTien999.money(route.delta):''):'Hoàn thành kèo.';
     e.reward=early?'Đã lấy dấu ở B3':'+1 dấu tuần';
+    if(index(e.sound,sounds)&&!s.sounds.includes(e.sound))e.reward+=' · Thu âm mới · '+sounds[e.sound];
     s.rep++;if(!early)s.clues++;
     e.gift='Hồ sơ · '+e.title;keep(e.gift);addSound(e.sound);
    }else{
-    e.text=result==='loss'?'Thất bại.':'Đã rút lui.';
+    e.text=result==='loss'?'Mất sóng'+(route?' · '+route.last:'.'):'Đã rút lui.';
     delete e.sound;e.lost=true;
    }
    if(e.clue99){
@@ -907,7 +910,9 @@
    '<span class="plate23">'+G.V10Ink.art(t.id).replace('0 0 480 216','110 0 260 216').replace('xMidYMid slice','xMidYMid meet')+'<i class="hang'+t.rank+'">'+t.rank+'</i></span><b>'+t.label+'</b><small>'+t.rule+'</small><strong>'+t.benefit+'</strong>',
    'slip23','style="background:var(--q12-card)!important" '+(done?'disabled':''))).join('');
   const meter=[1,2,3,4].map(i=>'<i class="'+(s.clues>=i?'ok23':'')+'">'+i+'</i>').join('');
-  const line=available?'Chọn một khoản · Kèo săn tới +10% sát thương':paid?'Đã nhận '+(paid.xu?fmt(paid.xu):paid.gem+' tiêu bản')+(s.encore?' · Kèo tới +10% sát thương':''):'Thắng kèo, xong việc lẻ đều được 1 dấu.';
+  const canForge=need.level<5&&(delta>0||missing>0);
+  const claim=canForge&&delta<=money&&missing<=0?'Chọn tiền đủ rèn':canForge&&delta<=0&&missing<=jars?'Chọn tiêu bản đủ rèn':'Chọn một khoản';
+  const line=available?claim+' · Kèo tới +10% sát thương':paid?'Đã nhận '+(paid.xu?fmt(paid.xu):paid.gem+' tiêu bản')+(s.encore?' · Kèo tới +10% sát thương':''):'Thắng kèo, xong việc lẻ đều được 1 dấu.';
   const actions=available?button('pay23-cash','+'+fmt(money),'pay23','style="background:var(--q12-paint)!important"')+button('pay23-jar','+'+jars+' tiêu bản','pay23','style="background:var(--q12-paint)!important"'):(done?'':button('forge','Xưởng Sắt →','pay23','style="background:var(--q12-paint)!important"'));
   dlg.innerHTML='<section class="shift23" data-screen="jobs23">'+
    '<header>'+button('home',icon('back'),'l72square','aria-label="Về đảo"')+

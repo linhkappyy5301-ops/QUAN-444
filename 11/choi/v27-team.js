@@ -47,7 +47,7 @@
  };
  function trial(i,opener){
   if((!id(i)&&i!==8&&i!==9)||!G.Q18Practice?.open||mode==='play')return false;
-  return G.Q18Practice.open('original',()=>{if(opener?.isConnected)opener.focus({preventScroll:true})},i)
+  G.Q18Practice.choose(i,opener);return true
  }
  // All five rows use the same owned-level ledger as the original six.
  const tree=G.QBranch992.trees;

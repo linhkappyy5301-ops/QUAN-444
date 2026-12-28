@@ -11,7 +11,7 @@
  if(typeof hitEnemy!=='function'||typeof mob25!=='function'||typeof draw!=='function'||!G.Q4J)return;
  const J=G.Q4J.state;
  const touch=(()=>{try{return matchMedia('(hover: none), (pointer: coarse)').matches||navigator.maxTouchPoints>0}catch(e){return false}})();
- const calm=()=>!!J.reduce;
+ const calm=()=>!!J.reduce||document.body.classList.contains('ui57-still');
  const cl=x=>x<0?0:x>1?1:x,out=x=>1-(1-cl(x))**3,TAU=Math.PI*2;
  // [core, ink, shade]. Duy: blood and iron. Dũng: camera flash. Linh: moon crystal.
  const INK=[
@@ -71,15 +71,17 @@
   const c=ink(hero),ux=dx/d,uy=dy/d;
   const st=stars[si];si=(si+1)%MAXS;
   st.x=cx;st.y=cy;st.ex=e.x;st.ey=e.y;st.z=z;st.life=st.max=dead?.2:heavy?.15:.12;st.hero=hero;st.kill=dead?1:0;st.dir=sdir;
-  st.ang=Math.atan2(uy*.5,ux)+(Math.random()-.5)*.5;st.r=(heavy?24:17)*(big?1.4:1)*(touch?1.1:1);
-  const n=(dead?11:heavy?8:6)-(touch?2:0);
+  // Dấu tiếp xúc đi theo góc chiếu thật. Không lấy ngẫu nhiên của trận để vẽ.
+  st.ang=Math.atan2((-IY*ux+IX*uy)*.55,IX*ux+IY*uy);
+  st.r=(heavy?21:13)*(big?1.35:1)*(touch?1.08:1);st.heavy=heavy;
+  const n=dead?7:heavy?5:3;
   for(let j=0;j<n;j++){
-   const a=(j/n-.5)*(dead?2.6:1.25)+(Math.random()-.5)*.35;
+   const side=j%2===1?1:-1,lane=Math.ceil(j/2),a=side*lane*(dead?.41:.32);
    const ca=Math.cos(a),sa=Math.sin(a);
-   const vx=(ux*ca-uy*sa),vy=(ux*sa+uy*ca),sp=(dead?260:200)*(.6+Math.random()*.6);
-   const kind=hero===2?2:hero===0&&j%3===2?3:hero===1&&j%2?1:0;
-   spark(cx,cy,z+(Math.random()-.5)*10,vx*sp,vy*sp,(kind===3?60:120)*(Math.random()+.2),
-    kind===2?5:6+Math.random()*6,kind===2?3.4:1.7,j%3===0?c[0]:kind===3?c[2]:c[1],kind,(dead?.32:.24)*(.7+Math.random()*.5));
+   const vx=ux*ca-uy*sa,vy=ux*sa+uy*ca,sp=(dead?268:204)*(1-.13*lane);
+   const kind=hero===2||hero===8?2:hero===0&&j%3===2?3:hero===1&&j%2?1:0;
+   spark(cx,cy,z+side*lane,vx*sp,vy*sp,(kind===3?52:86)+side*lane*16,
+    kind===2?5:11-lane*1.5,kind===2?3:1.55,j===0?c[0]:kind===3?c[2]:c[1],kind,(dead?.29:.21)-lane*.022);
   }
  }
  // Re-dress fresh damage numbers from juice444: keep its lifetime and slot
@@ -204,17 +206,26 @@
  function paintStar(s){
   const k=1-s.life/s.max,c=ink(s.hero),q=pr(s.x,s.y,s.z);
   ctx.globalAlpha=k<.5?1:1-(k-.5)*2;
+  if(s.heavy){
+   // Hai gợn sáng từ chân mục tiêu khi trúng đòn nặng.
+   const ground=pr(s.ex,s.ey,0),radius=s.r*(.5+out(k)*1.24);
+   ctx.globalAlpha=.65*(1-k);ctx.lineWidth=2.4-k;ctx.strokeStyle=c[1];
+   for(const a of [0,Math.PI]){
+    ctx.beginPath();ctx.ellipse(ground[0],ground[1],radius,radius*.37,0,a-.82,a+.86);ctx.stroke()
+   }
+   ctx.globalAlpha=k<.5?1:1-(k-.5)*2;
+  }
   if(s.hero===1&&k<.6){
    // Camera flash: a hard white disc with a cyan iris ring.
    const r=s.r*(.7+.9*out(k));
-   ctx.fillStyle='#ffffff';ctx.globalAlpha=.85*(1-k/.6);ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.8,0,0,TAU);ctx.fill();
+   ctx.fillStyle='#ffffff';ctx.globalAlpha=.6*(1-k/.6);ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.8,0,0,TAU);ctx.fill();
    ctx.globalAlpha=1-k/.6;ctx.lineWidth=2.5;ctx.strokeStyle=c[1];ctx.beginPath();ctx.ellipse(q[0],q[1],r*1.25,r,0,0,TAU);ctx.stroke();
    ctx.globalAlpha=k<.5?1:1-(k-.5)*2;
   }
-  if(s.kill&&k<.45){
+  if(s.kill&&s.hero!==1&&k<.45){
    // Kill pop: one hard white disc behind the star, gone in ~90 ms.
    const r=s.r*(.55+.75*out(k/.45)),b=pr(s.ex,s.ey,s.z);
-   ctx.globalAlpha=.85*(1-k/.45);ctx.fillStyle='#ffffff';
+   ctx.globalAlpha=.53*(1-k/.45);ctx.fillStyle=c[0];
    ctx.beginPath();ctx.ellipse(b[0],b[1],r,r*.85,0,0,TAU);ctx.fill();
    ctx.lineWidth=3;ctx.strokeStyle=c[1];ctx.stroke();
   }
@@ -274,8 +285,8 @@
   const r=draw0.apply(this,arguments);
   if(mode!=='play'||!player||(G.Q4&&Q4.fade>0))return r;
   ctx.save();
-  for(const s of stars)if(s.life>0)paintStar(s);
-  for(const p of parts)if(p.life>0)paintSpark(p);
+  if(!calm())for(const s of stars)if(s.life>0)paintStar(s);
+  if(!calm())for(const p of parts)if(p.life>0)paintSpark(p);
   ctx.globalAlpha=1;
   paintNumbers();
   ctx.restore();

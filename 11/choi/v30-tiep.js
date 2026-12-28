@@ -24,8 +24,8 @@
   if(w.scan&&c.s)return 'Quét để rủ Dũng';
   if(c.ri>r)return 'Thử thách';
   if(form()<0&&c.ri<r)return 'Lấy lại nhịp';
-  if(w.gem&&c.c+c.s>=3)return 'Đang thiếu tiêu bản';
-  if(w.cash&&c.ri===r)return 'Đang thiếu tiền';
+  if(w.gem&&c.c+c.s>=3)return 'Gom tiêu bản';
+  if(w.cash&&c.ri===r)return 'Gom tiền rèn';
   return c.ri===r?'Vừa sức':'Dễ thở';
  }
  const roll=ldRoll;
@@ -84,8 +84,8 @@
  const money=n=>G.QTien999?.money(n)||n+' xu';
  function paint(b,swap){
   const st=state(),c=hand[at];
-  if(st==='pay'||!c){b.innerHTML='<b>'+(st==='pay'?'Nhận công tuần':'Về đảo')+'</b><small>'+(st==='pay'?'Đủ 4 dấu rồi':'Chọn kèo ở đảo')+'</small>';swap.hidden=true;return}
-  b.innerHTML='<i class="hang30b rank'+c.rank+'">'+c.rank+'</i><b>'+(st==='week'?'Sang tuần · Kèo tiếp':'Kèo tiếp')+'</b><small></small>';
+  if(st==='pay'||st==='home'||!c){b.innerHTML='<b>'+(st==='pay'?'Nhận công tuần':'Về đảo')+'</b><small>'+(st==='pay'?'Đủ 4 dấu rồi':'Chọn kèo ở đảo')+'</small>';swap.hidden=true;return}
+  b.innerHTML='<i class="hang30b rank'+c.rank+'">'+c.rank+'</i><b>'+(st==='week'?'Tuần mới · 1 buổi':'Kèo tiếp · 1 buổi')+'</b><small></small>';
   b.lastChild.textContent=c.title+' · +'+money(c.coins)+' · '+c.vi30;
   swap.hidden=hand.length<2;
  }

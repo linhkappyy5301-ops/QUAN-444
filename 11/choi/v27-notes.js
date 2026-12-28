@@ -104,7 +104,9 @@ window.Q27Notes = (() => {
     live.clear(); jab=0; last=0; connectRoom();
     setTimeout(()=>{old.bus.disconnect();old.wet.disconnect()},40);
   }
+  let accentGain=1;
   function hit(id,t,gain,ratio=1,len=0,space=false){
+    gain*=accentGain;
     const n=ac.createBufferSource(),g=ac.createGain();
     n.buffer=bank[id];n.playbackRate.value=ratio;
     g.gain.setValueAtTime(gain,t);
@@ -153,6 +155,11 @@ window.Q27Notes = (() => {
     }
   }
   function fx(key,masked=false,perfect=false){
+    if(!ac)return;
+    accentGain=window.Q140Mix?.side(ac,'lead')??1;
+    try{return gestures(key,masked,perfect)}finally{accentGain=1}
+  }
+  function gestures(key,masked,perfect){
     if(!ac)return;
     const t=ac.currentTime+.002,b=last>>2,a=masked?1.1:1;
     switch(key){

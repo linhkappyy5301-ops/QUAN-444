@@ -305,36 +305,13 @@
   }
   c.restore();
  }
- // The hatching and patina are fixed to the plate. Bake once for each
- // source inside V10Cast's LRU; WeakMap lets it go with the original cel.
- const print=cv(84,84),p=print.getContext('2d');
- for(let x=-84;x<168;x+=7){
-  p.strokeStyle='#13090467';p.lineWidth=1.7;
-  p.beginPath();p.moveTo(x,0);p.lineTo(x-42,84);p.stroke();
- }
- for(let n=0;n<128;n++){
-  p.fillStyle=n%3?'#120e0961':'#ecac6643';
-  p.fillRect((n*17+n*n)%84,(n*23+round(n/6))%84,n%4+1,1);
- }
  function bake(src,desc){
   const boss=desc.kind==='boss',id=desc.key;
   const k=(boss?(phone?197:266):(phone?133:178))/max(src.width,src.height);
   const w=round(src.width*k),h=round(src.height*k);
   const plate=cv(w,h),c=plate.getContext('2d');
   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  // Double register the old silhouette in amber and dense carbon.
   c.drawImage(src,0,0,w,h);
-  // Drop near-transparent WebP background noise before expanding a silhouette.
-  c.globalCompositeOperation='destination-in';c.drawImage(src,0,0,w,h);
-  c.globalCompositeOperation='source-in';
-  c.fillStyle='#140e0a';c.fillRect(0,0,w,h);
-  c.globalCompositeOperation='source-over';
-  const off=boss?1.55:1.47;
-  c.drawImage(plate,0,off);c.drawImage(plate,-off,0);c.drawImage(plate,0,-off);
-  c.globalCompositeOperation='source-atop';
-  const edge=c.createLinearGradient(0,0,w*.4,h);
-  edge.addColorStop(0,'#ffdb8ae9');edge.addColorStop(.56,'#e89a457a');edge.addColorStop(1,'#db72320d');
-  c.fillStyle=edge;c.fillRect(0,0,w,h);c.drawImage(src,0,0,w,h);
   c.globalCompositeOperation='source-atop';
   const plateLight=c.createLinearGradient(0,0,w*.3,h);
   plateLight.addColorStop(0,'#e093333d');plateLight.addColorStop(.38,'#443d1823');
@@ -343,8 +320,6 @@
   c.globalCompositeOperation='source-over';
   c.save();c.scale(w/100,h/100);c.lineJoin='round';c.lineCap='round';
   const joint=sculpt(c,id);c.restore();
-  c.globalCompositeOperation='source-atop';c.globalAlpha=.59;
-  c.fillStyle=c.createPattern(print,'repeat');c.fillRect(0,0,w,h);
   const item={plate,joint};painted.set(src,item);stats.built++;return item;
  }
  function paint(c,raw,src,desc,time,x,y,w,h){
@@ -392,8 +367,6 @@
      const tone=d.createLinearGradient(0,0,0,height);
      tone.addColorStop(0,'#c08a3b42');tone.addColorStop(.5,'#6441193d');tone.addColorStop(1,'#10150b65');
      d.fillStyle=tone;d.fillRect(0,0,width,height);
-     d.globalAlpha=.7;d.fillStyle=art.grain||(art.grain=d.createPattern(print,'repeat'));
-     d.fillRect(0,0,width,height);
     }finally{d.restore()}
     art.frame=frame;art.pose=action;art.progress=u;
    }

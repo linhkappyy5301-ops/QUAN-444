@@ -250,8 +250,26 @@ if(typeof Q4!=='undefined')Q4.onEnter.push((s,i)=>{
  if(i===0||ldContract!==J.lastContract){resetRun();J.lastContract=ldContract;if(!s?.practice)startStyle(ldContract)}
  settleLens();releaseLabels();J.rooms++;J.stamp=null;J.roomHits=0;J.roomT=0;J.decals=[];J.focus=null;J.focusT=0;
 });
+const cutoffs444=[['S',2400],['A',1650],['B',1000],['C',550],['D',-Infinity]];
 function grade(total=J.rooms){const rooms=Math.max(1,total),per=J.score/rooms+(found*120+archive.length*200)/rooms-J.hits*90/rooms;
- return per>=2400?'S':per>=1650?'A':per>=1000?'B':per>=550?'C':'D'}
+ return cutoffs444.find(([,floor])=>per>=floor)?.[0]||'D'}
+function mark444(g,c){
+ const n=cutoffs444.findIndex(([letter])=>letter===g),fmt=x=>x.toLocaleString('vi-VN');
+ const score=J.score+found*120+archive.length*200-J.hits*90;
+ const goal=n>0?cutoffs444[n-1]:null;
+ const title=goal?'Thêm '+fmt(Math.max(1,Math.ceil(goal[1]*Math.max(1,J.rooms)-score)))+' điểm lên '+goal[0]:'Đạt hạng cao nhất';
+ // Lộ trình đã nằm trong tiền kèo, không cộng vào thưởng hạng lần nữa.
+ const path=globalThis.Q140Route?.read(c);
+ const extra=path?.delta?'<span>Tiền kèo đã tính '+(path.delta>0?'+':'')+globalThis.QTien999.money(path.delta)+' lộ trình.</span>':'';
+ return '<details class="mark444"><summary><b>'+title+'</b></summary>'+
+  '<span>Điểm hạng '+fmt(score)+' = nhịp '+fmt(J.score)+' + nhặt '+fmt(found*120)+' + quét '+fmt(archive.length*200)+' − trúng đòn '+fmt(J.hits*90)+'</span>'+extra+'</details>';
+}
+function lost444(){
+ const dash=globalThis.Q76Beat?.count;
+ const advice=charge>=100&&combatHits>=4&&over<=0?'Đủ năng lượng. Bật tiến hóa để thoát vây.':
+  J.hits>0&&!dash?'Lướt ngang lúc quái ra đòn.':!archive.length?'Quét gần quái để làm choáng.':'Giữ 18 EN cho một lần lướt.';
+ return '<b>MẤT SÓNG · ẢI '+Math.max(1,J.rooms)+'</b><span>'+advice+'</span>';
+}
 const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#e6f4ff',A:'#ffc93c',B:'#b485f7',C:'#62cf62',D:'#57b6ee'};
 function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 const _ldComplete=ldComplete;
@@ -263,7 +281,7 @@ ldComplete=function(win){
  let best={};try{best=JSON.parse(Q98Save.local.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
  const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{Q98Save.local.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
  try{const d=$('dialog');if(d&&d.insertAdjacentHTML){
-  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR"><b>'+(win?'HẠNG ĐÊM NAY':'MẤT SÓNG LÚC 04:44')+'</b><span>Điểm nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Dính '+J.hits+' đòn · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(J.style?.won?'<small>✓ '+J.style.title+' · +'+stylePoints+' điểm nhịp</small>':best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
+  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR">'+(win?mark444(g,c):lost444())+'<span>Nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Trúng '+J.hits+' · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(J.style?.won?'<small>✓ '+J.style.title+' · +'+stylePoints+' điểm nhịp</small>':best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
   const h2=d.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html);
   if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent=c.loss68?'THỬ LẠI · THUA −'+c.loss68+' XU':'LÀM LẠI KÈO NÀY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
  }}catch(e){}

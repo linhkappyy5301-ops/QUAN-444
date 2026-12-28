@@ -38,6 +38,7 @@
  options.push(['noForecast','Ẩn dấu chỉ chiêu','Ẩn lá bài, điểm quay về và tâm sao rơi.']);
  options.push(['softCombat','Âm giao chiến nhẹ','Giảm tiếng đánh và tiếng chiêu, giữ rõ âm báo nguy hiểm.']);
  if(typeof navigator.vibrate==='function'){
+   options.push(['responseBuzz','Rung khi lách nhịp và hạ địch','Một nhịp ngắn sau khi né sát đòn hoặc hạ địch. Giảm chuyển động sẽ rút ngắn rung.']);
    options.push(['dangerBuzz','Rung cảnh báo','Rung nhẹ khi đứng trong vùng sắp trúng đòn.']);
  }
  const prefs={compact:true,still:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
@@ -45,7 +46,7 @@
  // The disposable practice iframe has its own empty storage. Inherit only
  // these device preferences from the same-origin trial launcher.
  if(window.frameElement?.matches('#practice18 > iframe')){
-   for(const key of ['softCombat','dangerBuzz','individualHits','noForecast']){
+   for(const key of ['softCombat','dangerBuzz','responseBuzz','individualHits','noForecast']){
      prefs[key]=window.frameElement.ownerDocument.body.classList.contains('ui57-'+key);
    }
  }

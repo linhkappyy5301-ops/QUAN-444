@@ -540,10 +540,10 @@ function screenPick(){
   const at=A.team.indexOf(i);
   return '<button type="button" class="a9hero'+(at>=0?' in':'')+'" data-hero="'+i+'" style="--hero:'+chars[i].color+'">'+heroCard(i)+'<i>'+(at===0?'ĐT':at>0?'HT'+at:'＋')+'</i></button>';
  }).join('');
- dlg.innerHTML='<div class="a9wrap"><header class="a9head"><div><small>QUẬN 444 · PVP</small><h2 id="a999title">ĐẤU TRƯỜNG</h2><p>Ghép ngẫu nhiên với một đội nhà thám hiểm cùng hạng.</p></div><button type="button" class="a9x" data-act="close" aria-label="Đóng">×</button></header>'+
+ dlg.innerHTML='<div class="a9wrap"><header class="a9head"><div><small>QUẬN 444 · ĐẤU MÁY</small><h2 id="a999title">ĐẤU TRƯỜNG</h2><p>Hạ 3 đối thủ cùng hạng. Thành tích tính riêng.</p></div><button type="button" class="a9x" data-act="close" aria-label="Đóng">×</button></header>'+
   '<section class="a9me">'+badge(rk,'big')+'<div><small>NHÀ THÁM HIỂM</small><b>HẠNG '+RANKS[rk]+'</b><span class="a9rec">Thắng <b>'+r.wins+'</b> · Thua <b>'+r.losses+'</b> · Chuỗi thắng tốt nhất <b>'+r.best+'</b></span></div></section>'+
   '<section class="a9pick"><div><h3>ĐỘI CỦA BẠN</h3><div class="a9slots">'+slots+'</div></div><div><h3>NHÀ THÁM HIỂM ĐÃ TUYỂN</h3><div class="a9roster">'+roster+'</div></div></section>'+
-  '<footer class="a9foot"><span class="a9fine">Tuyển thêm người ở chế độ chính để mở thêm chỗ trong đội.</span><button type="button" class="a9go" data-act="find">TÌM TRẬN →</button></footer></div>';
+  '<footer class="a9foot"><span class="a9fine">Tuyển thêm người ở chế độ chính để mở thêm chỗ trong đội.</span><button type="button" class="a9go" data-act="find">XEM ĐỐI THỦ →</button></footer></div>';
 }
 function screenMatch(){
  clearTimeout(matchTimer);
@@ -557,11 +557,11 @@ function screenMatch(){
  m.foes.forEach((id,i)=>G.Q444Skins?.preload?.(id,m.skins[i]));
  const rk=myRank();
  const side=(list,foe)=>list.map((id,i)=>{const sk=foe?skinName(id,A.skins[i]):'';return '<li style="--hero:'+chars[id].color+'"><img src="'+esc(face(id,foe?A.skins[i]:undefined))+'" alt=""><span><b>'+esc(short(id))+'</b>'+(sk?'<small class="a9skin">'+esc(sk)+'</small>':'')+'</span></li>'}).join('');
- dlg.innerHTML='<div class="a9wrap a9match searching"><header class="a9head"><div><small>ĐẤU TRƯỜNG</small><h2 id="a999title">ĐANG TÌM TRẬN…</h2><p class="a9map">Bản đồ <b>'+esc(m.name)+'</b></p></div><button type="button" class="a9x" data-act="pick" aria-label="Quay lại">×</button></header>'+
+ dlg.innerHTML='<div class="a9wrap a9match searching"><header class="a9head"><div><small>ĐẤU TRƯỜNG</small><h2 id="a999title">ĐANG XẾP ĐỘI…</h2><p class="a9map">Bản đồ <b>'+esc(m.name)+'</b></p></div><button type="button" class="a9x" data-act="pick" aria-label="Quay lại">×</button></header>'+
   '<section class="a9vs"><div class="a9side blue"><h3>'+badge(rk)+'ĐỘI CỦA BẠN</h3><ul>'+side(A.team,false)+'</ul></div><div class="a9mid">VS</div><div class="a9side red"><h3>'+badge(A.foeRank)+'ĐỘI '+esc(A.foeTeam.toUpperCase())+'</h3><ul>'+side(A.foes,true)+'</ul></div></section>'+
-  '<p class="a9how">Hạ cả 3 nhà thám hiểm đối thủ để thắng.</p>'+
+  '<p class="a9how"><b>'+esc(short(A.foes[0]))+'</b> · '+esc(KITS[A.foes[0]].tip)+'</p>'+
   '<footer class="a9foot"><button type="button" class="a9ghost" data-act="pick">Đổi đội</button><button type="button" class="a9go" data-act="go" disabled>VÀO TRẬN →</button></footer></div>';
- matchTimer=setTimeout(()=>{const w=dlg.querySelector('.a9match');if(!w)return;w.classList.remove('searching');const h=by('a999title');if(h)h.textContent='ĐÃ TÌM THẤY TRẬN';const go=dlg.querySelector('[data-act=go]');if(go){go.disabled=false;go.focus()}},1400);
+ matchTimer=setTimeout(()=>{const w=dlg.querySelector('.a9match');if(!w)return;w.classList.remove('searching');const h=by('a999title');if(h)h.textContent='SẴN SÀNG';const go=dlg.querySelector('[data-act=go]');if(go){go.disabled=false;go.focus()}},1400);
 }
 function showResult(){
  const win=A.result==='win',r=A.record,sec=Math.round(A.time),rk=myRank();

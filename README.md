@@ -1,10 +1,14 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**13.9.3** · [Vào game](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1393) · [Đấu thử Sử thi](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1393&thu=epic)
+**14.0 · Nhánh duyệt** · Bản chính thức vẫn là [13.9.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1393).
 
-## Chơi thử
+## Thử chiêu ở Trụ sở
 
-Chọn An & Uni hoặc Giấc Mơ Có Thật. Bấm **J** đánh, **K** né, **U** và **I** dùng chiêu, **Q** đổi dạng, **L** tung tuyệt chiêu. Trên điện thoại, chạm nút tương ứng. Sân tập cho mượn nhân vật và không cộng tiến độ tuyển.
+Chọn thẻ bất kỳ trên bảy trang của đội rồi bấm **Thử chiêu**. **Tập tự do** nạp năng lượng và rút ngắn hồi chiêu. **Luyện như đi săn** giữ tiêu hao và hồi chiêu. Cả hai đều hồi máu trong sân. Mượn nhân vật chưa mở để tập không tốn buổi hay tính vào tiến độ tuyển. Bấm **J** đánh, **K** né, **U** và **I** dùng chiêu. Trên điện thoại, chạm nút tương ứng. Đường dẫn từng dùng cho đấu thử nay dừng ở menu.
+
+- **Toàn đội** nhận dấu chờ khi nối chiêu. Có thể tách từng số sát thương trong Cài đặt. Mặc định gom sát thương trong cùng nhịp và giữ cảnh báo nguy hiểm ở lớp trên. Âm quét phân biệt hụt, đánh dấu và ghi hồ sơ.
+- **Sau kèo** mở chi tiết hạng để xem còn thiếu bao nhiêu điểm. Lựa chọn đường đi và bản thu được ghi vào sổ. Đấu trường nêu đội máy và chiêu cần chú ý.
+- **Mỹ thuật** giữ nét của mẫu gốc. Vân gỗ theo mặt ván, tán đinh bám hai đầu. Mảng giáp có một đường bao, mí mắt và hướng phản sáng gắn vào khớp. Mặt đường bớt xước ở vùng chiến đấu.
 
 - **Uni và An** dùng chung một bộ bài. Ký hiệu dưới chân Uni cho biết lá kế tiếp. Khi An di chuyển và I sẵn sàng, khung phim chỉ vị trí có thể quay về. Hai dạng thay thế tồn tại tối đa 9 giây.
 - **Giấc Mơ Có Thật** gọi sao bằng U. Tâm rơi báo trước vị trí đáp. Bấm Q rồi J để thấy Tâm Linh bắn ngay khi lớp thạch còn đang tan.
@@ -15,7 +19,7 @@ Chọn An & Uni hoặc Giấc Mơ Có Thật. Bấm **J** đánh, **K** né, **U
 
 ## Mốc duyệt duy nhất
 
-Duy chọn [13.9.2](https://github.com/linhkappyy5301-ops/QUAN-444/commit/a8176af0de3036505f591ddba8364ca69c1f852e) làm chuẩn cho tạo hình, tỉ lệ, chuyển động, map, giao diện, âm thanh, cách chơi và cân bằng. Đối chiếu trực tiếp trong game. Làm tiếp trên bản 13.9.3 ở `11/`. Tên thư mục giữ nguyên để đường dẫn và dữ liệu người chơi tiếp tục hoạt động.
+Duy chọn [13.9.2](https://github.com/linhkappyy5301-ops/QUAN-444/commit/a8176af0de3036505f591ddba8364ca69c1f852e) làm chuẩn cho tạo hình, tỉ lệ, chuyển động, map, giao diện, âm thanh, cách chơi và cân bằng. Đối chiếu trực tiếp trong game. Nhánh 14.0 tiếp tục từ 13.9.3 ở `11/`. Tên thư mục giữ nguyên để đường dẫn và dữ liệu người chơi tiếp tục hoạt động.
 
 Tài nguyên trong `11/di-ban-cu/`, `11/low-poly/` và `11/dau-di-ban.html` chỉ dành cho Rách Dị Bản. Không lấy các cảnh này làm mẫu cho thế giới chính. Số trong tên các tệp nguồn giúp nhận diện thành phần đang chạy. Giữ các trang chuyển hướng, tệp dọn bộ nhớ đệm và định dạng hồ sơ.
 
@@ -30,6 +34,8 @@ python3 tools/gom.py --kiem
 node tests/dao1393.cjs .
 node tests/dao1393.cjs . --bundle
 node tests/ghim1393.cjs
+node tests/am140.cjs
+node tests/nhin140.cjs
 node tests/gia-mau1393.cjs
 node tests/story1393.cjs
 node tests/story-route1393.cjs
@@ -39,7 +45,7 @@ Khi có Playwright và Chromium, chạy thêm các bài kiểm tra trình duyệ
 
 ```sh
 bash tests/chay.sh
-bash tests/chay.sh epic139 nhip1393
+bash tests/chay.sh epic139 nhip1393 lenh140
 python3 -m http.server 8000
 ```
 

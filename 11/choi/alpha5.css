@@ -342,3 +342,10 @@ body.u4touch #a5mem{top:30%}
  .a5bg.kb,.a5scan:after,.a5title b,.a5big,.a5rollIn,.a5names .col,.a5g>span,.a5g:after,.ldContract.a5fin{animation:none!important}
  .a5credits .in{animation-duration:30s}
 }
+
+/* Sổ điểm mở theo ý người chơi. Vẽ dấu gấp để không bị thay thành emoji. */
+.a5gradeR .mark444 summary{cursor:pointer;list-style:none;padding:3px 0}
+.a5gradeR .mark444 summary::-webkit-details-marker{display:none}
+.a5gradeR .mark444 summary::before{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-.05em) rotate(45deg);margin:0 .52em 0 .1em}
+.a5gradeR .mark444[open] summary::before{transform:translateY(-.18em) rotate(135deg)}
+.a5gradeR .mark444 span{display:block;margin-bottom:.25em}

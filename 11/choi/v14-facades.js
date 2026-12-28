@@ -51,19 +51,26 @@
    poly([x,y,x+dx*.38-vx*.56,y+dy*.38-vy*.56,u,v,x+dx*.17+vx*.5,y+dy*.17+vy*.5],s,0);
   }
   function hatch(x,y,w,h,d=1,step=3,s=K){
-   for(let i=0;i<w;i+=step+r()*.6){
-    const a=x+i,b=y+j(2),t=h*(.55+r()*.7);
-    nib(a,b,a+d*t*.56+j(1),b+t,s,.7+r()*1.25)
+   if(w<=0||h<=0)return;
+   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+   const gap=Math.max(step*1.45,4);
+   for(let i=0,k=0;i<w;i+=gap,k++){
+    if(k%6>3)continue;
+    const a=x+i,t=h*(.91-.14*(k%6));
+    nib(a,y,a+d*t*.56,y+t,s,1.12)
    }
+   c.restore()
   }
   function board(x,y,w,h,col,slant=0){
-   const p=poly([x+j(),y,x+w*.48,y+slant*.5+j(1.6),x+w,y+slant,x+w+j(2),y+h+slant,x+w*.44,y+h+j(1.5)+slant*.44,x-1,y+h],col,2.3);
+   const p=poly([x,y,x+w,y+slant,x+w,y+h+slant,x,y+h],col,2.3);
    c.save();c.clip(p);
-   for(let i=0;i<h*.6+1;i++){
-    const u=r()*.8,v=y+r()*h+slant*u;
-    nib(x+u*w,v,x+u*w+w*(.2+r()*.7),v+slant*.5+j(2),i%3?'#100b0889':'#f5c8896b',.9+r()*1.7)
+   const vein=(a,b,f,k,t)=>nib(x+a*w,y+h*f+a*slant,x+b*w,y+h*f+b*slant,k,t);
+   vein(.02,.86,.14,'#ffdc918a',1.65);
+   if(h>6){
+    vein(.12,.48,.69,'#27140980',1.3);vein(.58,.94,.48,'#30180c60',.95);
+    if(w>25)for(const u of [.06,.94])disc(x+u*w,y+h*.54+u*slant,1.25,1.25,'#ba8452',.85);
    }
-   c.restore();nib(x+2,y+1.2,x+w*.85,y+slant*.83+1.1,'#ffdc91a1',2);
+   c.restore()
   }
   function cog(x,y,R,reel=false){
    local(x,y,0,()=>{
@@ -90,10 +97,9 @@
   }
   function patina(w,h,density=1){
    c.save();c.globalCompositeOperation='source-atop';
-   for(let i=0;i<w*h*density/54;i++){
-    const x=r()*w,y=r()*h;
-    c.fillStyle=i%3?'#100b0a60':'#ecd49b54';c.fillRect(x,y,r()*3+.25,r()*1.3+.35)
-   }
+   const pat=c.createLinearGradient(0,0,w*.24,h);
+   pat.addColorStop(0,'#ffcf7a19');pat.addColorStop(.46,'#1b180a00');pat.addColorStop(1,'#100c0c38');
+   c.fillStyle=pat;c.fillRect(0,0,w,h)
    c.restore()
   }
   return {r,j,art,poly,line,path,disc,local,glow,nib,hatch,board,cog,lamp,patina}

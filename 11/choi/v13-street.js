@@ -49,12 +49,11 @@
   line(g,x+1,y,x+w-1,y,1,'#f6cd87');
   for(let q=x+3;q<x+w-1;q+=13){dot(g,q,y+h*.5,1.65,ink);dot(g,q-.35,y+h*.47,1,rim)}
  }
- function texture(g,w,h,n){
+ function texture(g,w,h){
   g.save();g.globalCompositeOperation='source-atop';
-  for(let i=0;i<n;i++)rect(g,hash(i,11)*w,hash(28,i)*h,i%5===0?5:1.3,1,i%3?'#0808084f':'#fdd18254');
-  for(let j=-h;j<w;j+=4)line(g,j,h,j+h,0,1,'#160d0a3a');
-  for(let j=0;j<h;j+=4)rect(g,0,j,w,1,'#1b0d0950');
-  g.restore()
+  const wash=g.createLinearGradient(0,0,0,h);
+  wash.addColorStop(0,'#ffc3761d');wash.addColorStop(.42,'#30190c00');wash.addColorStop(1,'#170e0c38');
+  g.fillStyle=wash;g.fillRect(0,0,w,h);g.restore()
  }
  function tooth(){
   const cv=canvas(96,66),g=cv.getContext('2d');g.lineJoin='round';

@@ -99,6 +99,9 @@
     const p=pending;
     if(!eligible()||p.owner!==state||p.form!==forms()||party[active].energy<p.need||
        state.t-p.t>edge+min(dt,.034)||clock()-p.wall>155){clear();return}
+    // Match cast/jab/ultimate exactly. Dodge and lock can still have a
+    // fractional tick left even when the skill clock counts as ready.
+    if(p.k!=='k'&&(player.dash>0||state.lock>0))return;
     if(waitFor(p.k)>(p.k==='k'?0:.001))return;
     clear();replaying=true;
     try{act(p.k)}finally{replaying=false}

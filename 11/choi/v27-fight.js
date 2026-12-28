@@ -84,7 +84,8 @@ function pose(k,span=.25){
  G.Q27Team?.cast?.(k);
 }
 function tone(start,end,len=.13,vol=.03,type='triangle',wait=0){
- const a=audio();if(mute||!a)return;
+ const a=audio();if(mute||!a||D.hidden)return;
+ vol*=G.Q140Mix?.side(a,'lead')??1;
  const o=a.createOscillator(),m=a.createGain(),now=a.currentTime+wait;
  o.type=type;o.frequency.setValueAtTime(start,now);o.frequency.exponentialRampToValueAtTime(end,now+len);
  m.gain.setValueAtTime(.0001,now);m.gain.exponentialRampToValueAtTime(vol,now+.007);
@@ -369,7 +370,11 @@ function step(dt){
  s.shots=s.shots.filter(f=>advance(f,dt));
 }
 const oldUpdate=update,oldDash=dash,oldAttack=attack,oldJump=jump,oldOver=overload,oldPace=pace72;
-attack=function(held=false){return live()?jab(held):oldAttack.apply(this,arguments)};
+attack=function(held=false){
+ if(!live())return oldAttack.apply(this,arguments);
+ if(G.Q13Feel?.lateJab(held))return false;
+ return jab(held);
+};
 overload=function(){return live()?transform():oldOver.apply(this,arguments)};
 dash=function(){
  if(!live())return oldDash.apply(this,arguments);

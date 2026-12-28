@@ -107,7 +107,7 @@
    src.buffer=sample(c,id);src.playbackRate.value=pitch;
    // Keep the unscaled coefficient so subsequent slider changes are
    // absolute, never a second multiplication of the initial level.
-   env.gain.value=level*(group==='story'?musicLevel():1);src.connect(env);
+   env.gain.value=level*(group==='story'?musicLevel():(W.Q140Mix?.side(c,'detail')??1));src.connect(env);
    if(pan){
      pan.pan.setValueAtTime(side,at);
      if(glide)pan.pan.linearRampToValueAtTime(side+glide,at+src.buffer.duration/pitch);

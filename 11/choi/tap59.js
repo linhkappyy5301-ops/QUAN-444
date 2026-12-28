@@ -77,9 +77,10 @@
   if(!saved)return oldScan.apply(this,arguments);
   if(mode!=='play'||scanCD>0)return;
   scanCD=.65;
-  for(const e of targets(player,160)){e.marked=5;e.stun=Math.max(.8,e.stun||0)}
-  ring(player.x,player.y,'#82ebd3',160,.48);sound(625,.2,'triangle');
-  toast('QUÉT THỬ · ĐÁNH DẤU TRONG 5 GIÂY');
+  const marked=targets(player,160);
+  for(const e of marked){e.marked=5;e.stun=Math.max(.8,e.stun||0)}
+  ring(player.x,player.y,'#82ebd3',160,.48);if(!G.Q140Mix?.cue(marked.length?'scanMark':'scanAir',active))sound(625,.2,'triangle');
+  toast(marked.length?'QUÉT THỬ · ĐÁNH DẤU TRONG 5 GIÂY':'QUÉT THỬ · CHƯA TRÚNG MỤC TIÊU');
  };
  const oldHit=hitEnemy;
  hitEnemy=function(e){
@@ -166,7 +167,7 @@
   toast(prompt());
  }
  function start(){
-  fullCosts=!!G.Q18Practice?.liveCost&&chosen>=8;
+  fullCosts=!!G.Q18Practice?.liveCost;
   if(saved||mode!=='select'||$('stage72')?.classList.contains('preview75')||(G.Q75&&!G.Q75.unlocked(chosen)))return;
   // The selector is outside play. Keep its mission metadata and settings intact.
   saved={ldContract,ldAccepted,ldRewarded,ldGear,ldKitUsed,ldLocations,ldTemp,ldEvent,ldRival,ldRace,
@@ -210,7 +211,7 @@
   const allySlot=G.Q82Combat?.cycle(active,1)?1:0;
   if(!fullCosts&&q.ally)q.ally.left=Math.min(q.ally.left,cds[allySlot]);
   if(!fullCosts)for(let k=0;k<2;k++)q.cool[k]=q.ally&&k===allySlot?q.ally.left:Math.min(q.cool[k],cds[k]);
-  for(let i=0;i<supportCD.length;i++)supportCD[i]=Math.min(supportCD[i],2);
+  if(!fullCosts)for(let i=0;i<supportCD.length;i++)supportCD[i]=Math.min(supportCD[i],2);
   for(let i=0;i<homes.length;i++){
    const e=enemies[i];
    if(!e?.dead)continue;

@@ -93,21 +93,28 @@ async function main(){
  try{
   const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  const base='http://127.0.0.1:'+srv.address().port+'/index.html?thu=epic';
+  const base='http://127.0.0.1:'+srv.address().port+'/index.html?khach&thu=epic';
   async function trial(id,test){
-   await p.locator('[data-try="'+id+'"]').click();
+   await p.evaluate(i=>Q78Phong.select(i),id);
+   await p.locator('#practice140').click();
+   await p.locator(id===8?'[data-cost140]':'[data-free140]').click();
    const iframe=await p.waitForSelector('#practice18[data-ready] iframe'),f=await iframe.contentFrame();
    await f.waitForFunction(i=>window.QEpicFight?.state?.id===i,id);
    const count=await f.evaluate(test);
    await f.locator('#tap59exit').click();
-   await p.waitForSelector('#epic139[open]');
+   await p.waitForSelector('#practice140');
    assert.deepEqual(await p.evaluate(()=>[Q75.unlocked(8),Q75.unlocked(9)]),[false,false]);
    return count;
   }
   await p.goto(base);
-  await p.locator('#full1393').check();
+  assert.equal(await p.locator('#trial139,#epic139').count(),0);
+  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();ldHQ()});
+  await p.waitForSelector('#practice140');
+  if(await p.evaluate(()=>Q30Coach.enabled())){
+   await p.locator('#chi30 [data-c30=off]').click({timeout:4000});
+  }
   const groups=await trial(8,inputs);
-  await p.locator('#epic139 header button').click();
+  await p.goto(base);
   await p.locator('#prefs57').click();
   for(const key of ['individualHits','noForecast','softCombat']){
    const option=p.locator('#toggle-'+key);
@@ -116,7 +123,12 @@ async function main(){
   }
   await p.locator('#settings57 form > button:last-child').click();
   await p.goto(base);
-  assert.equal(await p.locator('#full1393').isChecked(),false);
+  assert.equal(await p.locator('#trial139,#epic139').count(),0);
+  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();ldHQ()});
+  await p.waitForSelector('#practice140');
+  if(await p.evaluate(()=>Q30Coach.enabled())){
+   await p.locator('#chi30 [data-c30=off]').click({timeout:4000});
+  }
   const hits=await trial(9,origins);
   assert.deepEqual(errors,[]);
   console.log('13.9.3 · Các lệnh nối chiêu và hủy lệnh đều đạt · '+groups+' nhóm · '+hits+' đòn trễ đúng dạng');

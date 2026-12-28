@@ -17,9 +17,17 @@ const srv=http.createServer((q,r)=>{
   const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   const base='http://127.0.0.1:'+srv.address().port+'/index.html';
-  await p.goto(base+'?thu=epic');
+  await p.goto(base+'?khach&thu=epic');
+  assert.equal(await p.locator('#trial139,#epic139').count(),0);
+  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();ldHQ()});
+  await p.waitForSelector('#practice140');
+  if(await p.evaluate(()=>Q30Coach.enabled())){
+   await p.locator('#chi30 [data-c30=off]').click({timeout:4000});
+  }
   for(const [i,form,alt] of [[8,'uni','an'],[9,'slime','spirit']]){
-   await p.locator('[data-try="'+i+'"]').click();
+   await p.evaluate(i=>Q78Phong.select(i),i);
+   await p.locator('#practice140').click();
+   await p.locator('[data-free140]').click();
    const iframe=await p.waitForSelector('#practice18[data-ready] iframe'),f=await iframe.contentFrame();
    await f.waitForFunction(key=>window.QEpicFight?.state?.form===key,form);
    assert.deepEqual(await f.evaluate(()=>[active,Q444Next.skillSpec(1).locked,Q25Volatile]),[i,false,true]);
@@ -30,7 +38,7 @@ const srv=http.createServer((q,r)=>{
    await f.waitForFunction(()=>!QEpicFight.state.lock);
    assert.ok(await f.evaluate(()=>Q444Next.useSkill(0)));
    await f.locator('#tap59exit').click();
-   await p.waitForSelector('#epic139[open]');
+   await p.waitForSelector('#practice140');
    assert.deepEqual(await p.evaluate(()=>[Q75.unlocked(8),Q75.unlocked(9)]),[false,false]);
   }
   await p.goto(base);

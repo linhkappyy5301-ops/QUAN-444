@@ -81,7 +81,7 @@ let showRoom;
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+
   '<b>'+label+' <i></i></b><span class="effect982">'+gain+'</span><span class="price982"></span></button>';
- return '<div id="train78" role="group" aria-label="Quản lý nhân vật"><button type="button" id="captain997" class="captain997">Đổi đội trưởng</button>'+
+ return '<div id="train78" role="group" aria-label="Quản lý nhân vật"><button type="button" id="captain997" class="captain997">Đổi đội trưởng</button><button type="button" id="practice140" class="captain997">Thử chiêu</button>'+
   action('hqUpgrade','NÂNG CẤP','+7 HP · +2 ATK')+action('train78btn','LUYỆN CHIÊU','Cây kỹ năng')+'</div>';
 }
 function wallet(){
@@ -93,10 +93,11 @@ function wallet(){
 function paintTrain(){
  const box=by('train78');if(!box)return;
  const i=sel,open=has(i),price=ldForgePrice(i);
+ by('practice140').setAttribute('aria-label','Thử chiêu · '+NAMES[i]);
  wallet();
  const button=by('captain997'),pinned=G.Q75?.pin?.()===i;
  box.setAttribute('aria-label',NAMES[i]+(open?' · Nâng cấp và luyện chiêu':' · Chiêu mộ'));
- button.textContent=open?'Đổi đội trưởng':pinned?'Đã ghim · Bỏ ghim':'Ghim mục tiêu chiêu mộ';
+ button.textContent=open?'Đổi đội trưởng':pinned?'Bỏ ghim':'Ghim chiêu mộ';
  button.setAttribute('aria-label',button.textContent+' · '+NAMES[i]);
  if(open)button.removeAttribute('aria-pressed');
  else button.setAttribute('aria-pressed',String(pinned));
@@ -241,6 +242,7 @@ function decorate(){
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
+ by('practice140').onclick=()=>G.Q18Practice?.choose(sel,by('practice140'));
  const upgradeButton=by('hqUpgrade');
  upgradeButton.onclick=e=>{
   if(e.detail>1||upgradeButton.disabled)return;

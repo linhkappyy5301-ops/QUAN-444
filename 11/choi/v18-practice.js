@@ -12,7 +12,13 @@
    if(!bridge)return;
    try{
     if(!G.V10Preview||!G.Q59Tap||!G.Q16Skins)throw Error('Thiếu sân tập');
-    if(bridge.hero<8)await Promise.all([Q16Skins.ready,G.Q18Tailor?.ready,bridge.eye27&&G.Q25Hero?.loaded27]);
+    // Áo gốc chỉ chờ nhóm nhân vật đang mượn. Kho trang phục tải riêng.
+    if(bridge.hero<8){
+     const cast=bridge.hero<3?G.Q15Team:bridge.hero<6?G.Q16Cast:G.Q27Art;
+     if(bridge.eye27)await G.Q25Hero?.loaded27;
+     else if(bridge.id==='original')await cast?.ready;
+     else await Q16Skins.ready
+    }
     if(!frame.isConnected)return;
     const {id,leave,hero:i}=bridge;
     G.Q18Practice=Object.freeze({id,hero:i,active:true,liveCost:!!bridge.liveCost});
@@ -32,7 +38,7 @@
     if(!Q59Tap.active||mode!=='play'||active!==i||Q444Next.skillSpec(1).locked)throw Error('Chưa vào sân');
     const exit=D.getElementById('tap59exit'),bar=D.getElementById('tap59bar');
     exit.textContent='Trở về';exit.onclick=leave;G.Q59Tap.exit=leave;
-    const sign=D.createElement('strong');sign.textContent=i===7?'HEAVEN · L bay':look.name;
+    const sign=D.createElement('strong');sign.textContent=i===7?'HEAVEN · L bay':id==='original'&&!bridge.eye27?chars[i].name:look.name;
     bar.insertBefore(sign,exit);
     // Keep the built-in damage counter. Replace the evasion drill and
     // party switches with the loan name. The practice room has one actor.
@@ -41,7 +47,7 @@
     meter.removeAttribute('aria-label');
     const stats=D.getElementById('tap59stats'),sub=D.getElementById('sub76');
     const sync=()=>{
-     if(!Q59Tap.chain.hits&&stats.textContent!=='0 đòn'){sub.textContent=bridge.liveCost?'TỰ NẠP':'ĐẤU THỬ';stats.textContent='0 đòn'}
+     if(!Q59Tap.chain.hits&&stats.textContent!=='0 đòn'){sub.textContent=bridge.liveCost?'ĐI SĂN':'TỰ DO';stats.textContent='0 đòn'}
      meter.title='Chuỗi đòn · tổng sát thương';
     };
     sync();new MutationObserver(sync).observe(stats,{childList:true});
@@ -85,7 +91,7 @@
     pause=()=>{
      if(mode!=='play')return;
      clearKeys();
-     ldModal('ĐẤU THỬ',sign.textContent,'<p>'+(profileOf(G.Q18Book?.id(i))?.passive||'Máu và năng lượng tự hồi. Không tính vào nhiệm vụ.')+'</p>',
+     ldModal('ĐẤU THỬ',sign.textContent,'<p>'+(bridge.liveCost?'Máu tự hồi. Tiêu hao và hồi chiêu như khi đi săn.':profileOf(G.Q18Book?.id(i))?.passive||'Máu và năng lượng tự hồi. Không tính vào nhiệm vụ.')+'</p>',
       [['TẬP TIẾP',play],['TẬP LẠI',retry],['TRỞ VỀ',leave]],'pause');
     };
     G.addEventListener('keydown',e=>{
@@ -108,8 +114,8 @@
   const dialog=D.createElement('dialog');
   dlg=dialog;dialog.id='practice18';dialog.setAttribute('aria-label','Đấu thử · '+look.name);
   dialog.innerHTML='<section><small>ĐẤU THỬ</small><h2></h2><div></div><p role="status">Đang vào sân…</p><button type="button">Trở về</button></section>';
-  dialog.querySelector('h2').textContent=look.name;
-  dialog.querySelector('section div').textContent=profileOf(id)?.passive||'Máu và năng lượng tự hồi.';
+  dialog.querySelector('h2').textContent=id==='original'&&!eye27?chars[look.hero].name:look.name;
+  dialog.querySelector('section div').textContent=liveCost?'Giữ nguyên năng lượng và thời gian hồi chiêu như trong trận.':profileOf(id)?.passive||'Máu và năng lượng tự hồi.';
   const keys=D.createElement('small');
   keys.textContent=U4.touch?'Chạm mũi tên vòng để tập lại.':'J đánh · K né · U / I ra chiêu · Q biến hình · B tập lại';
   dialog.querySelector('section div').after(keys);
@@ -152,5 +158,26 @@
   iframe.src=url.href;dialog.append(iframe);
   return true;
  }
- G.Q18Practice=Object.freeze({open,get active(){return !!dlg}});
+ function choose(i,from){
+  if(dlg||D.getElementById('drill140')||!chars[i])return;
+  const modal=D.createElement('dialog');
+  modal.id='drill140';modal.setAttribute('aria-labelledby','hero140');
+  modal.innerHTML=`<header>TRỤ SỞ XUÂN VỀ · SÂN TẬP</header>
+   <h2 id="hero140"></h2>
+   <button data-free140><svg viewBox="0 0 36 36"><path d="M30 16a12 12 0 1 0-5 12M30 6v10h-9M14 19l4-5 4 5-4 5z"/></svg><span>Tập tự do<small>Tự nạp năng lượng, rút ngắn hồi chiêu.</small></span></button>
+   <button data-cost140><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><path d="M18 2v9m0 14v9M2 18h9m14 0h9M16 18h4"/></svg><span>Luyện như đi săn<small>Tiêu hao và hồi chiêu như trong trận.</small></span></button>
+   <p>Mượn nhân vật và bộ chiêu trong sân. Kết quả tập không tính vào nhiệm vụ.</p>
+   <button data-back140>Trở về</button>`;
+  modal.querySelector('h2').textContent=chars[i].name;
+  const back=()=>from?.focus({preventScroll:true});
+  let run=false;
+  modal.onclose=()=>{modal.remove();if(!run)back()};
+  modal.onclick=e=>{
+   const btn=e.target.closest('button');if(!btn)return;
+   run=!btn.hasAttribute('data-back140');modal.close();
+   if(run)open('original',back,i,false,btn.hasAttribute('data-cost140'));
+  };
+  D.body.append(modal);modal.showModal();
+ }
+ G.Q18Practice=Object.freeze({open,choose,get active(){return !!dlg}});
 })();

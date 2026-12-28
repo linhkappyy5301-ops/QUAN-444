@@ -52,10 +52,12 @@
   const v=g.createLinearGradient(0,0,0,H);
   for(const [f,a] of [[0,'30'],[.26,'00'],[.42,'ac'],[.57,'ad'],[.75,'00'],[1,'47']])v.addColorStop(f,stone[3]+a);
   g.fillStyle=v;g.fillRect(0,0,W,H);
-  for(let i=0;i<175;i++){
-   const x=r()*W,y=r()*H;
-   const tint=r()>.61?lip+'46':'#100c0c6a';
-   for(let j=0;j<4;j++)line(x+j*3,y,x+j*3+3+r()*12,y-3-r()*7,.6+r()*.95,tint)
+  // Tập trung nét trượt xuống mép rãnh, chừa lòng đường cho vùng né.
+  for(const side of [-1,1])for(let x=16;x<W-24;x+=86){
+   for(let j=0;j<3;j++){
+    const y=H*(.5+side*.28);
+    line(x+4*j,y,x+4*j+6-j,y-side*(7-1.5*j),1,'#100c0c4f')
+   }
   }
   for(const dir of [-1,1]){
    const base=H*.5+dir*H*.297;
@@ -70,7 +72,7 @@
     circle(0,0,23,'#342f28',2.2,ink);circle(0,0,20,'#69583f',1.2,lip+'9a');circle(0,0,17,ink,1);
     for(let a=0;a<8;a++){
      g.rotate(TAU/8);circle(0,19,1.6,ink);circle(-.6,18.5,.6,lip);
-     const u=~~(r()*22);line(0,24,0,24+u,1,'#1a161299')
+     line(0,17,0,20,1,'#1a161299')
     }
     for(let j=-2;j<=2;j++){
      const n=16-j*j;line(j*6,-n,j*6+1,n,3.3,'#63543d');
@@ -139,18 +141,16 @@
      line(x+5,v-2,x+w-5,v-2,1.7,'#100d0b99');
      if(wood){
       for(const a of [x+8,x+w-9])for(const b of [y+8,v-7])lip(a,b,2.4);
-      for(let j=0;j<27;j++){
-       let a=x+14+rnd()*(w-65),b=y+6+rnd()*(span-10);
-       line(a,b,a+7+rnd()*39,b+1,.65+rnd()*.84,j%4?'#0c07085f':'#e7914547')
-      }
+      line(x+w*.10,y+span*.68,x+w*.45,y+span*.69,1,'#180f0b66');
+      line(x+w*.56,y+span*.29,x+w*.92,y+span*.28,1.2,'#e7914540');
       if((n+Math.floor(x/200))%3===0){
        const a=x+w*.39,b=y+13;
        c.beginPath();c.ellipse(a,b,18,4,0,0,TAU);c.strokeStyle=ink;c.lineWidth=1.2;c.stroke();
        line(a-8,b,a+42,b+1,1.4,'#0d0907c1')
       }
-     }else for(let j=0;j<9;j++){
-      const a=x+3+j*4;
-      line(a,v-3,a+4+rnd()*10,v-10-rnd()*11,.94+rnd()*.55,j%3?ink+'ae':brass+'58')
+     }else for(let j=0;j<3;j++){
+      const a=x+5+j*4;
+      line(a,v-3,a+7-j,v-11+j,1,ink+'72')
      }
      x+=w
     }
@@ -181,9 +181,8 @@
       line(a,t,a-8,t+8,1.55,ink);line(a-8,t+8,a-3,t+10,1.24,ink);
       line(a-3,t+10,a-14,t+18,1.19,ink);line(a-8,t+8,a-18,t+10,.78,ink)
      }
-     for(let j=0;j<13;j++){
-      const a=l+6+rnd()*(w-16),v=t+5+rnd()*(h-8);
-      line(a,v,a+2+rnd()*5,v-1-rnd()*3,.47+rnd()*.67,rnd()<.37?brass+'3d':'#100e0a78')
+     if(y<mid-spread*.7||y>mid+spread*.7){
+      for(let k=0;k<3;k++)line(r-7-k*4,b-4,r-4-k*4,b-9-k,1,'#100e0a70')
      }
      if(forge&&rnd()>.4){lip(l+6,t+6,1.8);lip(r-7,b-6,1.8)}
      if(port)line(l+3,b-3,l+12+rnd()*14,b-4,2,'#6e803680');
@@ -235,21 +234,16 @@
    const power=combat?.77:1;
    c.save();c.globalAlpha=power;
    wash(x,y,a*1.65,b*1.65,tint+(day?'6e':'7a'));
-   for(let i=-b;i<b;i+=1.2){
-    const v=i/b,u=1-v*v,dx=sin(i*.32+j)*5+sin(i*.13)*4+rnd()*4;
-    const w=(.48+.33*rnd())*u*a;
-    if(w<1.5)continue;
-    box(x+dx-w,y+i,w*2,1.6,port?'#0e2926ac':'#150f0b9b');
-    if(rnd()>.12)box(x+dx-w+.5,y+i,1+rnd()*4,1,brass+'6e');
-    if(rnd()>.17)box(x+dx-w*.67,y+i,w*1.32*rnd(),1.2,tint+'8a');
-    if(rnd()>.43)box(x+dx-w*.17,y+i,1+w*.4*rnd(),1.35,rnd()<.54?'#ffe391cd':tint+'f8')
+   for(let i=-8;i<=8;i++){
+    const v=i/9,u=1-v*v,dx=sin(i*.74+j)*a*.12;
+    const w=(.54+.09*sin(i*1.63))*u*a,Y=y+b*v;
+    box(x+dx-w,Y,w*2,3.1,port?'#0e292687':'#150f0b67');
+    box(x+dx-w*.66,Y,w*1.24,1.8,tint+'83');
+    if(Math.abs(i)<5)box(x+dx-w*.2,Y,w*.46,1.5,'#ffe391ad');
    }
    wash(x,y-b*.12,a*.72,b*1.1,tint+'45');c.restore()
   }
   if(!combat){
-   for(let i=0;i<4400;i++){
-    box(rnd()*W,rnd()*H,1+rnd()*5,.63+rnd(),i%3?'#08070461':'#ffd48942')
-   }
    // The low sun throws loose cables and lantern cages into long
    // broken shadows, skewed with the camera by the atlas projector.
    for(let i=0;i<6;i++){
@@ -266,10 +260,6 @@
      const a=x+16+j*36;
      wash(a,290+rnd()*24,55+rnd()*13,34+rnd()*16,'#0d080790')
     }
-   }
-   for(let j=0;j<149;j++){
-    const x=rnd()*W,y=rnd()*H;
-    for(let i=0;i<4;i++)line(x+2*i,y,x+2*i+3+rnd()*6,y-6+rnd()*3,.55+rnd()*.4,i===3?brass+'61':'#07070399')
    }
    // Rubbed-in silhouette of the raised curb, fixed to the stone.
    for(let x=0;x<W;x+=93){

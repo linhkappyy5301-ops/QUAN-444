@@ -132,7 +132,7 @@
   const src=audio.createBufferSource(),level=audio.createGain();
   const lane={level};
   src.buffer=cache.get(id);src.playbackRate.value=rate;
-  level.gain.value=gain;src.connect(level);
+  level.gain.value=gain*(G.Q140Mix?.side(audio,kind==='break'?'break':'foot')??1);src.connect(level);
   if(audio.createStereoPanner){
    const node=lane.pan=audio.createStereoPanner();node.pan.value=pan;level.connect(node);node.connect(audio.destination);
   }else level.connect(audio.destination);

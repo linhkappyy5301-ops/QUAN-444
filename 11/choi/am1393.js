@@ -43,7 +43,8 @@
   if(!rising||gameTime-heard<.38)return;
   heard=gameTime;
   G.Q59Sound?.play('danger',active);
-  if(D.body.classList.contains('ui57-dangerBuzz')&&
+  if(G.Q140Mix)G.Q140Mix.pulse('warning');
+  else if(D.body.classList.contains('ui57-dangerBuzz')&&
      typeof navigator.vibrate==='function'&&navigator.userActivation?.hasBeenActive!==false){
    try{navigator.vibrate(18)}catch{/* platform policy or unsupported frame */}
   }

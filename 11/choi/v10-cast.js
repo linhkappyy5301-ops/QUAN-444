@@ -89,62 +89,22 @@
   const cv=D.createElement('canvas');cv.width=w;cv.height=h;
   const c=cv.getContext('2d',{willReadFrequently:true});
   c.imageSmoothingEnabled=true;
-  const half=kind==='party'&&key.startsWith('joint-');
   c.drawImage(im,sx,sy,sw,sh,0,0,w,h);
   const frame=c.getImageData(0,0,w,h),a=frame.data;
-  const [dark,keylight,rim,sat,tooth]=stock[mat];
-  const enemy=kind==='boss'||kind==='foe';
-  const facet=/^(brine|silver|glass|volt|jade)$/.test(mat);
-  const scaleMail=/^(brass|scarlet|iron|film)$/.test(mat);
-  const ember=mat==='coal'||mat==='scarlet';
-  const step=Math.max(1,Math.round(h/110));
-  // An 8-bit relief map on the cel, not on the screen. Ink gathers in the
-  // cuts; a bevel on the opposite edge picks up the material's local hue.
-  const relief=new Uint8Array(w*h);
-  for(let i=0,p=0;i<a.length;i+=4,p++)relief[p]=(a[i]*2+a[i+1]*5+a[i+2])>>>3;
-  let seed=444,xp=0,yp=0,score=0,tint='#fff5c9';
-  // Preserve alpha byte for byte. Hatch and grain live in the plate, so a
-  // paused sprite and its mirror don't crawl, even when the camera moves.
+  const [dark,keylight,,sat]=stock[mat];
+  let xp=0,yp=0,score=0,tint='#fff5c9';
+  // Màu phụ thuộc vào sắc độ gốc, không phụ thuộc vị trí trong ô hình.
+  // Hai khớp kề nhau giữ cùng một màu cả khi lật hướng và đổi tư thế.
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
    const alpha=a[i+3];if(alpha<3)continue;
    const r=a[i],g=a[i+1],b=a[i+2],l=(r*68+g*162+b*26)/256;
    const chroma=Math.max(r,g,b)-Math.min(r,g,b);
-   const keep=(enemy?.74:sat)+Math.min(1,chroma/110)*(enemy?.13:.18);
    const led=Math.max(0,(Math.max(r,g,b)-156)/100)*Math.min(1,chroma/85);
-   const top=!half&&(y<step||x<step||a[i+3-4*w*step]<86||a[i+3-4*step]<86);
-   const side=!half&&(x>=w-step||a[i+3+4*step]<74);
-   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-   const p=i>>2;
-   const reliefX=x>=step?relief[p-step]:l,reliefY=y>=step?relief[p-step*w]:l;
-   const bevel=Math.max(-1,Math.min(1,(2*l-reliefX-reliefY)/184));
-   const u=x/w,v=y/h;
-   let grain=((seed>>>24)-127)*tooth/136;
-   // Patterns adhere to the art, including mirrored and offscreen cels.
-   const tx=Math.floor(x/step),ty=Math.floor(y/step);
-   const slash=(tx+2*ty)%9;
-   let sheen=0;
-   if(l>35&&l<210){
-    if(!facet&&!scaleMail){
-     if(slash===0||(l<95&&(2*tx-ty)%7===0))grain-=tooth*1.7;
-     if(mat==='denim'&&(tx+ty)%4===0)grain+=8;
-    }else if(facet){
-     const band=(tx+2*ty+((tx+ty)%17<9?0:7))%31;
-     if(band<4)sheen=.19*(band===0?1:.47);
-    }else if((tx+ty*3)%23===0)grain-=15;
-    if(ember&&r>g*1.44)grain+=15;
-   }
-   const low=Math.max(0,1-l/150),high=Math.max(0,(l-83)/172);
-   const shade=half?0:(.40-v)*.29+(.48-u)*.16;
-   const level=1.13+shade-(enemy?.058:0);
-   const quant=(Math.round(l/26)*26-l)*.64;
-   const white=l*(1-keep)*level+grain-17+led*13+quant+bevel*20;
-   const keymix=(top?.32:0)+.134*high+sheen+Math.max(0,bevel)*(scaleMail?.185:.116);
-   const edgemix=side?.31:(!half&&u>.5?(u-.5)*.24:0);
-   const inkmix=low*.57;
+   const low=.20*Math.max(0,1-l/85),lit=.12*Math.max(0,(l-164)/91);
+   const muted=(1-sat)*.34*(1-led);
    for(let j=0;j<3;j++){
-    const shift=16-j*8;
-    const lit=(a[i+j]*keep*level+white)*(1-keymix)+((keylight>>shift)&255)*keymix;
-    a[i+j]=lit*(1-edgemix)+((dark>>shift)&255)*inkmix+((rim>>shift)&255)*edgemix;
+    const shift=16-8*j,mid=a[i+j]*(1-muted)+l*muted;
+    a[i+j]=mid*(1-low-lit)+((dark>>shift)&255)*low+((keylight>>shift)&255)*lit
    }
    // Find one existing luminous fastener, never invent another eye.
    if(led>score&&y>h*.09&&y<h*.79&&alpha>218){

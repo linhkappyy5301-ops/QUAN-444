@@ -324,13 +324,11 @@ function build(id,p,night,close,low){
   ribs(end,-72,-1,5);ribs(end,-72,1,5);
   plaque(anchor+154,-100,title,[[anchor-67,anchor+68],[end-52,end+52],...((rain||dawn)?[[mid-14,mid+60]]:[])])
  }
- // Stipple and copperplate hatching follow the drawn silhouette only.
+ // Chừa khoảng thở quanh biển hiệu, đẩy hậu cảnh bằng bóng mái.
  g.globalCompositeOperation='source-atop';
- for(let i=0;i<1250;i++){
-  const x=rand()*width,y=-rand()*208;
-  rect(x,y,rand()*5+.4,.5+rand(),i%4?'#140f097a':'#f1df9c60')
- }
- for(let x=-220;x<width;x+=3.4)line(x,0,x+172,-215,.9,'#120d0a40');
+ const dusk=g.createLinearGradient(0,-height,0,0);
+ dusk.addColorStop(0,'#e3bc7015');dusk.addColorStop(.58,'#261e1000');dusk.addColorStop(1,'#100e0a49');
+ rect(0,-height,width,height,dusk);
  if(night)rect(0,-height,width,height,'#0618263d');
  g.globalCompositeOperation='destination-in';
  const edge=g.createLinearGradient(0,0,width,0);

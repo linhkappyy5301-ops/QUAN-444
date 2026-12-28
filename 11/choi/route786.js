@@ -88,6 +88,13 @@
   return Math.random()<.5?[first,second]:[second,first];
  }
  function pay(n){ldEventBonus+=n;delta+=n}
+ // Chỉ cộng tiền đã chốt. Tiền cứu người, truy sóng, săn dị biến còn phải đợi resolve.
+ G.Q140Route=Object.freeze({read(c){
+  if(!c||c!==ldContract||!Q4.plan)return null;
+  const legs=Q4.plan.slice(0,Q4.idx+1).filter(s=>s.route786);
+  if(!legs.length)return null;
+  return {last:legs.at(-1).route786.name,count:legs.length,delta};
+ }});
  // Preserve the original quota unless a shortcut actually removes required enemies.
  ldObjective=function(c,progress){
   const rows=objectives.apply(this,arguments);
@@ -103,7 +110,7 @@
   rest:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z'
  };
  function card(a,i){
-  const xu=a.bonus?'Thành công +'+a.bonus+' xu':a.pay?signed(a.pay)+' xu':a.id==='meteor'?'Thưởng săn hiếm':'Không tốn xu';
+  const xu=a.bonus?'Làm xong +'+a.bonus+' xu':a.pay?'Thắng kèo '+signed(a.pay)+' xu':a.id==='meteor'?'Thưởng săn hiếm':'Không tốn xu';
   return '<button type="button" data-route="'+i+'" data-action="'+a.id+'" class="'+a.type+'">'+G.Q98Turn.plate(a,hero())+
    '<span class="line786"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+icons[a.type]+'"/></svg>'+
    '<b>'+xu+'</b><kbd>'+(i+1)+'</kbd></span><strong>'+a.name+'</strong><small>'+a.sub+'</small><em>'+perks[a.perk]+'</em></button>';
@@ -117,7 +124,7 @@
    '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':G.Q72Life?.guidedHunt?.()?'Chọn 1 trong 2 lối đi':'Đi đâu tiếp?')+'</h2>'+
    '<p>Giữ nâng cấp đến hết hợp đồng.</p>'+
    '<section>'+pair.items.map(card).join('')+'</section>'+
-   '<footer><span>Tiền lộ trình khi thắng　<b>'+signed(delta)+' xu</b></span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải này</button></footer>';
+   '<footer><span>'+(delta?'Lộ trình khi thắng　<b>'+signed(delta)+' xu</b>':'Tiền tính khi thắng kèo')+'</span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải này</button></footer>';
   G.Q78Hem?.offer(box);
   box.showModal();
   if(G.Q72Life?.sideAvailable()){

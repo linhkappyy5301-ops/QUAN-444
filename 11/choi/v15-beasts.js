@@ -18,18 +18,7 @@ const buffer=(w,h)=>{const c=D.createElement('canvas');c.width=w;c.height=h;retu
 const random=seed=>()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const cache=new Map(),backdrops=[];
 const frameW=244,frameH=199;
-const dither=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-// Quantise only our own transparent cutouts when first built. Never sample a game frame.
-function print(c,w,h,grain,seed){
- const px=c.getImageData(0,0,w,h),a=px.data,r=random(seed);
- for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
-  if(a[i+3]<92){a[i+3]=0;continue}
-  const v=(dither[((y&3)<<2)+(x&3)]-7.5)*1.36+(r()-.5)*grain;
-  a[i+3]=255;
-  for(let k=0;k<3;k++)a[i+k]=round((a[i+k]+v)/13)*13;
- }
- c.putImageData(px,0,0)
-}
+// Giữ nguyên cạnh khử răng cưa của từng mảng mực.
 function tools(c,seed){
  const r=random(seed);
  c.lineJoin='round';c.lineCap='round';
@@ -257,7 +246,7 @@ function sprite(index,n=0,agitated=false,code=0){
     (code<62?.25+.75*(code-48)/13:code<70?1-.95*(code-62)/7:.06+.22*(code-70)/7):
     agitated?1:.15*(1+sin(t*2));
  if(index===1)prism(c,t,amount);else mouth(c,t,amount,index===2);
- print(c,frameW,frameH,index===1?41:52,7);
+
  if(index===1&&(n===2||n===8||agitated)){
   for(const [y,dy,x] of [[38,2,-4],[114,3,5],[119,1,-2],[136,1,4]]){
    c.drawImage(cv,0,y,frameW,dy,x,y,frameW,dy)
@@ -373,7 +362,7 @@ function backdrop(index){
    c.restore()
   }
  }
- print(c,W,H,31,988);
+
  c.globalAlpha=.48;c.fillStyle='#0d0911';c.fillRect(0,0,W,H);c.globalAlpha=1;
  backdrops[index]=plate;
  return plate

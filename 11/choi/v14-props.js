@@ -39,9 +39,10 @@ function cut(id,variant=0) {
  // Dry nib across curved steel or a plane of wood. Two densities, lifted tails.
  function hatch(p,x,y,w,h,step=5,col='#100c09ad',rev=false){
   g.save();g.clip(p);g.beginPath();
-  for(let a=x-h;a<x+w+h;a+=step*(.7+r()*.72)){
-   const x0=a+2*r(),y0=y+h*r()*.22;
-   g.moveTo(x0,y0);g.lineTo(a+(rev?1:-1)*h*(.48+r()*.13),y+h+3)
+  for(let a=x-h,j=0;a<x+w+h;a+=step*1.45,j++){
+   if(j%7>3)continue;
+   const t=.36+.17*(j%7),v=rev?1:-1;
+   g.moveTo(a,y+h);g.lineTo(a-v*h*t*.46,y+h*(1-t))
   }
   g.lineWidth=step*.32;g.strokeStyle=col;g.stroke();g.restore();
  }

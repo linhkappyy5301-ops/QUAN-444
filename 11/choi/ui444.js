@@ -498,7 +498,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  }
  u4$('u4name').textContent=c.name+(over>0?' · '+(form?.upper||'TIẾN HÓA'):'');u4$('u4hp').style.width=clamp(c.hp/c.maxhp*100,0,100)+'%';u4$('u4hpTxt').textContent=Math.ceil(c.hp);u4$('u4en').style.width=clamp(c.energy,0,100)+'%';
  let ready=charge>=100&&combatHits>=4&&over<=0;u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
- ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?(form?.upper||'QUÁ TẢI'):combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%';
+ ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?(form?.upper||'QUÁ TẢI'):globalThis.Q140Lenh?.meter()??(combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%');
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
  const crew=supports();

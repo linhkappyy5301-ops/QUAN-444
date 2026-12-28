@@ -64,22 +64,25 @@ function carve(id,dang,live,pen){
   if(pen&&!pen.inside)return leaf('c',d+col+w,()=>cut(d,col,w));
   const path=new Path2D(d);
   c.fillStyle=col;c.fill(path);
-  if(w)line(path,K,w);
-  if(w>=2.8){
-   c.save();c.setLineDash([9,6,3,3,1,3]);c.translate(-.8,-1.5);line(path,P,1.07);
-   c.translate(1.9,3.1);line(path,K,1.12);c.restore()
+  // Ánh đồng nằm trong mép trên. Mỗi tấm chỉ có một đường bao.
+  if(w>=2.8&&col!==K){
+   c.save();c.clip(path);
+   c.translate(.55,1.25);line(path,'#ffe3a270',w+.8);
+   c.translate(-1.1,-2.8);line(path,'#25141172',w+1.6);
+   c.restore()
   }
+  if(w)line(path,K,w)
  }
  function disk(x,y,r,col,k=1.7,ry=r){
   if(pen&&!pen.inside)return leaf('d',x+','+y+','+r+col+k+','+ry,()=>disk(x,y,r,col,k,ry));
   c.beginPath();c.ellipse(x,y,r,ry,0,0,Math.PI*2);c.fillStyle=col;c.fill();
   if(k){c.strokeStyle=K;c.lineWidth=k;c.stroke()}
  }
- function bolt(x,y,r=3){disk(x,y,r,O);disk(x-.5*r,y-.45*r,.33*r,P,0)}
+ function bolt(x,y,r=3){disk(x,y,r,O);disk(x-.28*r,y-.34*r,.28*r,P,0)}
  function hose(d,w=4,col=body){
   if(pen&&!pen.inside)return leaf('h',d+col+w,()=>hose(d,w,col));
   line(d,K,w+3);line(d,col,w);
-  c.save();c.setLineDash([2,3,7,3]);c.translate(-.6,-.65);line(d,D,w*.32);c.restore()
+  if(w>=3){c.save();c.translate(-.32,-.55);line(d,'#ffdda668',w*.24);c.restore()}
  }
  function etch(x,y,r=0,count=5,len=7){
   at(x,y,r,1,()=>{for(let i=0;i<count;i++)line('M'+(2.33*i)+' 0l-2 '+(len-i*.67),K,i%3===1?1.45:.98)})
@@ -91,7 +94,7 @@ function carve(id,dang,live,pen){
    disk(0,0,12,O,2.4,11);disk(0,0,10,K,0);
    cut('M-10 0Q-3-13 10-3Q3 12-10 0',f,0);
    cut('M2-8Q-3-1 2 7Q7-1 2-8',K,0);
-   disk(-3,-3,1.8,W,0);line('M-11-5L-4-10 2-10',P,1.4)
+   disk(-2.8,-2.5,1.45,W,0);line('M-10-4Q-6-10 1-10',P,1.35)
    })
   })
  }
@@ -472,15 +475,7 @@ function carve(id,dang,live,pen){
  }
  ({dog:hound,bone:crab,kite:wing,float:jelly,slug:snail,petal:bloom,tower,cart,coil,veil})[form]();
  if(pen)return;
- // Sparse, stable crosshatch on the painted silhouette only.
- c.globalCompositeOperation='source-atop';
- c.strokeStyle='#170c0975';c.lineWidth=.72;c.beginPath();
- let seed=177+palette*44;
- const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- for(let i=0;i<185;i++){
-  const x=rand()*120,y=rand()*106;c.moveTo(x,y);c.lineTo(x+2,y-rand()*5)
- }
- c.stroke();return cv
+ return cv
 }
 // 13.5 · Khớp thật: mỗi loài được cắt một lần thành các mảnh cứng (thân, chân, hàm, mắt, răng), rồi mỗi khung hình
 // chỉ xoay và ghép lại. Mảnh nào đổi hình theo dáng (xúc tu, ống) thì vẽ thẳng. Nét và màu lấy đúng từ bản khắc cũ.
@@ -542,11 +537,6 @@ function raster(id,a,b,K,rig){
  for(let y=0,i=0;y<S;y++)for(let x=0;x<S;x++,i++)if(px[i]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;y1=y}
  if(x1<0)return null;
  x0--;y0--;x1+=2;y1+=2;const w=x1-x0,h=y1-y0;
- // Gạch chéo bám theo từng mảnh, cùng mật độ với bản khắc cũ.
- c.setTransform(K,0,0,K,x0,y0);c.globalCompositeOperation='source-atop';c.strokeStyle='#170c0975';c.lineWidth=.72;c.beginPath();
- let seed=177+a*44;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- for(let i=Math.ceil(w*h/K/K*.0146);i>0;i--){const x=rand()*w/K,y=rand()*h/K;c.moveTo(x,y);c.lineTo(x+2,y-rand()*5)}
- c.stroke();
  const im=document.createElement('canvas');im.width=w;im.height=h;im.getContext('2d').drawImage(desk,x0,y0,w,h,0,0,w,h);
  return {im,x:(x0-S/2)/K,y:(y0-S/2)/K,w:w/K,h:h/K};
 }
