@@ -50,7 +50,7 @@ for(const [i,m] of maps.entries()){
  Q4_THEMES[theme]={name:m.name,z:i===1?1:0,zone:i===1?1:0,tiles:m.palette};
  city.DENS[theme]=[3,0,2][i];
 }
-const art=(m,monster=false)=>monster?'assets/tape/monsters/'+m.monster+'.webp':'assets/hem/district-'+maps.indexOf(m)+'.webp';
+const art=(m,monster=false)=>monster?'assets/tape/monsters/'+m.monster+'.webp':'assets/hem/district-'+maps.indexOf(m)+'.webp?v=1402';
 const board=ldBoard;
 ldBoard=function(){
  const answer=board.apply(this,arguments);

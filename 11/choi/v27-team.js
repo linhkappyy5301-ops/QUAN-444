@@ -124,13 +124,13 @@
  #doi75 .view75[data-epic=yes] .note75{color:#d4a6ff}
  #doi75 [data-hero="8"],#doi75 [data-hero="9"]{box-shadow:inset 0 -3px #ba80ed}
  #doi75 .street75[data-scene788="9"],#set72[data-scene788="9"]{background-image:url(mx/stage/quay.webp)}
- #doi75 .street75[data-scene788="8"],#set72[data-scene788="8"]{background-image:url(assets/ban71/z0a.webp)}
+ #doi75 .street75[data-scene788="8"],#set72[data-scene788="8"]{background-image:url(assets/xuan-ve.webp?v=1402)}
  #doi75 .try27{color:#fff1c3!important;padding:.12em .5em!important;background:#632716!important;border:1px solid #edb873!important;min-height:32px!important;margin-left:auto;font-size:1em!important;font-family:inherit!important}
  #forge16 nav,#book18 nav,#missions82 .spread82 .cast82{grid-template-columns:repeat(10,minmax(0,1fr))}
  #forge16 nav [data-i] img{max-width:52%}
  #doi75 [data-hero] span{font-size:min(1em,1.36vw)}
- #doi75 .street75[data-scene788="6"],#set72[data-scene788="6"]{background-image:url(assets/ban71/z2a.webp)}
- #doi75 .street75[data-scene788="7"],#set72[data-scene788="7"]{background-image:url(assets/ban71/z0a.webp)}
+ #doi75 .street75[data-scene788="6"],#set72[data-scene788="6"]{background-image:url(assets/ban71/z2a.webp?v=1402)}
+ #doi75 .street75[data-scene788="7"],#set72[data-scene788="7"]{background-image:url(assets/ban71/z0a.webp?v=1402)}
  body.tap59:not(.practice18) #tap59bar:not(.drill76){
   max-width:568px;grid-template-columns:minmax(66px,1fr) repeat(10,minmax(0,40px)) 62px;gap:4px;
  }

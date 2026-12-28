@@ -10,10 +10,10 @@
 #q25lines [hidden]{display:none!important}
 #q25lines .q25land{position:absolute;inset:0;background-size:cover;background-position:center;}
 #q25lines [data-place=island]{background-image:url("../Art-direction/Dao-08.png");inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.778dvh);aspect-ratio:16/9}
-#q25lines [data-place=forge]{background-image:url(v10-private/forge.webp)}
-#q25lines [data-place=market]{background-image:url(v10-private/market.webp)}
-#q25lines [data-place=drain]{background-image:url(v10-private/drain.webp)}
-#q25lines [data-place=pho]{background-image:url(v10-private/pho.webp)}
+#q25lines [data-place=forge]{background-image:url(v10-private/forge.webp?v=1402)}
+#q25lines [data-place=market]{background-image:url(v10-private/market.webp?v=1402)}
+#q25lines [data-place=drain]{background-image:url(v10-private/drain.webp?v=1402)}
+#q25lines [data-place=pho]{background-image:url(v10-private/pho.webp?v=1402)}
 #q25lines [data-place=bridge]{background-image:url(mx/stage/quay.webp)}
 #q25lines .q25land::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#06091b15,#12090905 38%,#0a0604e6)}
 #q25lines[data-scene=morning] .q25land{filter:sepia(.32) brightness(1.35)}

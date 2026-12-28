@@ -25,7 +25,7 @@
     for(const light of scene.querySelectorAll('.wet72'))light.remove();
    },4520);
   };
-  street.src='assets/hem/ton-dan.webp';
+  street.src='assets/hem/ton-dan.webp?v=1402';
  }
 
  // Use solid silhouettes inside the thumb pads. The icon changes with the

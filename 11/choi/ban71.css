@@ -1,7 +1,7 @@
 /* Ba hồ sơ · ca 04:44. Only the main deal uses the desk layout.
    Lựa chọn retains all the side missions and the profile panel. */
 #app #overlay:has(#dialog.ldBoard:not(.hidden,.aux60)) {
- background:linear-gradient(180deg,#080b0bc9,#15100bea),url(assets/hem/ton-dan.webp) center / cover!important;
+ background:linear-gradient(180deg,#080b0bc9,#15100bea),url(assets/hem/ton-dan.webp?v=1402) center / cover!important;
 }
 #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60) {
  --edge71:clamp(18px,2.4vw,34px);
@@ -24,7 +24,7 @@
  box-sizing:border-box;position:relative;display:flex;align-items:center;
  min-height:var(--h71);padding:18px var(--edge71);
  background:linear-gradient(95deg,#090e10ed,#07101495 29%,transparent 47%,transparent 67%,#081215a3),
- linear-gradient(0deg,#160f0b81,transparent 22%),url(v10-private/pho.webp) 44% center /cover no-repeat,#172420;
+ linear-gradient(0deg,#160f0b81,transparent 22%),url(v10-private/pho.webp?v=1402) 44% center /cover no-repeat,#172420;
  border-bottom:1px solid #edb96f88;box-shadow:0 5px 13px #0f08084a;
 }
 #dialog .say71 {display:grid;gap:9px;width:39%;text-align:left;text-shadow:0 2px 5px #000,0 1px 1px #000;}
@@ -147,7 +147,7 @@
   --h71:clamp(118px,24dvh,238px);--photo71:clamp(79px,12.8dvh,134px);
  }
  #dialog .bay71{padding:13px var(--edge71);align-items:flex-end;
-  background-position:0 0,0 0,45.5% center;background-image:linear-gradient(90deg,#100e0de0,#100d0da8 35%,transparent 65%),linear-gradient(0deg,#0d0909be,transparent 52%),url(v10-private/pho.webp)}
+  background-position:0 0,0 0,45.5% center;background-image:linear-gradient(90deg,#100e0de0,#100d0da8 35%,transparent 65%),linear-gradient(0deg,#0d0909be,transparent 52%),url(v10-private/pho.webp?v=1402)}
  #dialog .say71{width:56%;gap:5px;margin-top:28px}
  #dialog .say71 b{font-size:calc(14px * var(--size))}
  #dialog .say71 span{font-size:calc(clamp(16px,4.8vw,22px) * var(--size))}
@@ -231,16 +231,16 @@
 /* The full deal lasts 1.52 s. Dismissal removes just this layer. */
 #app #overlay #dialog.ldBoard #skip71{
  position:absolute;inset:0;z-index:12;display:block;width:100%;height:100%;
- color:#ffefd5;background:linear-gradient(#080b0c96,#080908,#0a0909ad),url(assets/hem/ton-dan.webp) center/cover!important;border:0!important;padding:0!important;margin:0!important;cursor:pointer;
+ color:#ffefd5;background:linear-gradient(#080b0c96,#080908,#0a0909ad),url(assets/hem/ton-dan.webp?v=1402) center/cover!important;border:0!important;padding:0!important;margin:0!important;cursor:pointer;
  text-shadow:1px 2px 5px #000;isolation:isolate;overflow:hidden;
  animation:delivery71 1.52s linear both;
 }
 #skip71 .eyes71,#skip71 .impact71{
- position:absolute;left:0;height:51%;width:100%;background:#151211 url(v10-private/market.webp) 53% 50%/cover no-repeat;
+ position:absolute;left:0;height:51%;width:100%;background:#151211 url(v10-private/market.webp?v=1402) 53% 50%/cover no-repeat;
 }
 #skip71 .eyes71{top:0;animation:glance71 1.45s ease-out both}
 #skip71 .impact71{
- bottom:0;background-image:url(v10-private/drain.webp);background-position:51% center;
+ bottom:0;background-image:url(v10-private/drain.webp?v=1402);background-position:51% center;
  clip-path:polygon(0 6%,100% 0,100% 100%,0 100%);animation:deskImpact71 .44s .5s cubic-bezier(.15,.72,.34,1) both
 }
 #skip71 .where71,#skip71 .skipLabel71{position:absolute;top:13px;left:var(--edge71);padding:6px 9px;color:#ffe3b2;font:700 16px var(--face);letter-spacing:.08em;background:#000b}

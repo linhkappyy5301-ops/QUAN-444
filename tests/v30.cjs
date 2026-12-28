@@ -141,7 +141,7 @@ for(let i=0;i<70&&!await p.evaluate(()=>{(window.__log??=[]).push([Q30Coach.page
    const book=document.getElementById('book18'),shown=[...book.querySelectorAll('[data-look],nav button')].filter(b=>b.getClientRects().length).length;book.close();
    return {names:[chars[0].name,chars[7].name],zones,full,shown}});
   assert.deepEqual(v112.names,['QUÁI! lêDUY','BRINGHEAVENTOYOU']);
-  assert.deepEqual(v112.zones,['Quận 444/Xuân Về:0,1,2','Quận 444/Chợ Mù:6,3','Quận 444/Phỉ Thúy:7','Quận 444/Cống Ngầm:4','Quận 222/Quận 222:5']);
+  assert.deepEqual(v112.zones,['Quận 444/Xuân Về:0,1,2,8','Quận 444/Bến tàu:9','Quận 444/Chợ Mù:6,3','Quận 444/Phỉ Thúy:7','Quận 444/Cống Ngầm:4','Quận 222/Quận 222:5']);
   assert.deepEqual(v112.full,[true,true]);assert(v112.shown>8,'Kho chiêu trống');
   assert.deepEqual(errors,[]);
   console.log('v30: OK');

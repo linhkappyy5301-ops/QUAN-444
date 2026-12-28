@@ -37,7 +37,7 @@ html body #app #overlay #dialog.ldModal:is(.ldBoard:not(.aux60),:has(>.scene60))
 
 /* Receipt stock, colour-coded tabs and stamped negatives. */
 #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){
- background:var(--grain444),linear-gradient(115deg,#171311ec,#101b1beb 60%,#061a1bea),url(v10-private/pho.webp) center/cover!important;
+ background:var(--grain444),linear-gradient(115deg,#171311ec,#101b1beb 60%,#061a1bea),url(v10-private/pho.webp?v=1402) center/cover!important;
  border-color:#d1985c!important
 }
 #app #overlay #dialog.ldBoard:not(.aux60) .say71 b{color:#ffce8c;letter-spacing:.055em!important}

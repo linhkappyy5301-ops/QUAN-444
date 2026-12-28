@@ -120,7 +120,7 @@
 
 #life72 .alley86,#life72 .end86{
  height:100%;display:flex;flex-direction:column;gap:var(--gap);padding:var(--pad);overflow:auto;
- background:linear-gradient(#071718dd,#031216f8),url(assets/ban71/z2a.webp) center/cover;
+ background:linear-gradient(#071718dd,#031216f8),url(assets/ban71/z2a.webp?v=1402) center/cover;
  font:600 clamp(16px,1.5vw,22px)/1.2 var(--face)
 }
 #life72 :is(.alley86,.end86) header{display:flex;align-items:center;gap:.7em}
@@ -154,12 +154,12 @@
 /* Keep the case file and pinned goal clear while music changes. */
 #life72[open] #q444SongName{visibility:hidden}
 #life72 .alley86>div button[data-life=meet]{grid-column:1/-1;flex-direction:row;padding:3px;gap:.5em}
-#life72 .alley86>div button:nth-child(1){--room86:url(assets/ban71/z3a.webp)}
-#life72 .alley86>div button:nth-child(2){--room86:url(assets/xuan-ve.webp)}
-#life72 .alley86>div button:nth-child(3){--room86:url(assets/ghost/thuthiem.webp)}
-#life72 .alley86>div button:nth-child(4){--room86:url(assets/ban71/z0b.webp)}
-#life72 .alley86>div button:nth-child(5){--room86:url(assets/tape/dawn.webp)}
-#life72 .alley86>div button:nth-child(6){--room86:url(assets/ban71/z2a.webp)}
+#life72 .alley86>div button:nth-child(1){--room86:url(assets/ban71/z3a.webp?v=1402)}
+#life72 .alley86>div button:nth-child(2){--room86:url(assets/xuan-ve.webp?v=1402)}
+#life72 .alley86>div button:nth-child(3){--room86:url(assets/ghost/thuthiem.webp?v=1402)}
+#life72 .alley86>div button:nth-child(4){--room86:url(assets/ban71/z0b.webp?v=1402)}
+#life72 .alley86>div button:nth-child(5){--room86:url(assets/tape/dawn.webp?v=1402)}
+#life72 .alley86>div button:nth-child(6){--room86:url(assets/ban71/z2a.webp?v=1402)}
 #life72 .alley86>div button{background:linear-gradient(#04161395,#0d1818f2 85%),var(--room86,none) center/cover;text-shadow:0 2px 4px #000}
 #life72 .alley86>div button:enabled:hover{background:linear-gradient(#0f392d80,#0a231de8),var(--room86,none) center/cover}
 #life72 .alley86>div button:is(:nth-child(1),:nth-child(2)) svg{width:clamp(32px,6.5dvh,58px);height:clamp(32px,6.5dvh,58px);filter:drop-shadow(0 1px 5px #071214)}

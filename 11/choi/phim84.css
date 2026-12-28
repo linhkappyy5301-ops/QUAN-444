@@ -2,7 +2,7 @@
 :is(body,#missions82,#life72,#q444Film) .bio84{
  position:absolute;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;
  width:100%;height:100%;margin:0;padding:0;border:0;box-sizing:border-box;container-type:inline-size;
- background:radial-gradient(ellipse at center,#09121036,#0b1015e0),url(assets/city.webp) center 52%/cover #131e1c;
+ background:radial-gradient(ellipse at center,#09121036,#0b1015e0),url(assets/city.webp?v=1402) center 52%/cover #131e1c;
  clip-path:polygon(5% 0,95% 0,100% 14%,100% 87%,95% 100%,5% 100%,0 87%,0 12%)
 }
 :is(body,#missions82,#life72,#q444Film) .bio84 canvas{

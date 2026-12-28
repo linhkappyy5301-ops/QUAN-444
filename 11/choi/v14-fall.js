@@ -66,7 +66,7 @@ function start(done,{standalone=false}={}){
  <header><div><b>Sao Băng Xé Trời</b><span id="sbBeat">Bà Tư bán xôi</span></div><button id="sbSkip">Bỏ qua thoại</button></header>
  <article hidden><div class="face"></div><div aria-live="polite"><b></b><p></p></div><button id="sbNext">Tiếp</button></article>`;
  const find=q=>root.querySelector(q),canvas=find('canvas'),c=canvas.getContext('2d',{alpha:false});
- const street=new Image();street.src='v10-private/pho.webp';
+ const street=new Image();street.src='v10-private/pho.webp?v=1402';
  const outside=standalone||G.Q14Story?.previewing===true;
  const first=outside?-3:0;
  const arrival=[

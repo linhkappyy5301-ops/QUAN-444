@@ -111,7 +111,7 @@
    skip.title='Bỏ qua hướng dẫn, nhận một kèo hạng F (1 buổi)';
   }
   const pit=find('.pit14'),c=pit.getContext('2d',{alpha:false}),face=find('.speaker14 canvas').getContext('2d');
-  const bg=image('v10-private/forge.webp'),sau=image('v10-private/sau-pixel.png'),idle=image('v10-private/team15/duy.png');
+  const bg=image('v10-private/forge.webp?v=1402'),sau=image('v10-private/sau-pixel.png'),idle=image('v10-private/team15/duy.png');
   const still=!!G.Q4J?.state?.reduce||G.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const touch=G.matchMedia('(pointer:coarse), (max-width:740px)').matches;
   let time=0,last=0,frame,step=0,hits=0,swing=0,swung=false,combo=0,cycle=0,dir=1,run=0,flash=0,dash=0,dx=1,dy=0,

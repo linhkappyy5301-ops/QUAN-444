@@ -35,7 +35,7 @@
  }
  function art(id){
    const [x,y,zoom,sheet]=masters[id]||masters.hem;
-   const stock=sheet?'url(v10-private/'+sheet+'.webp)':'var(--q12-island)';
+   const stock=sheet?'url(v10-private/'+sheet+'.webp?v=1402)':'var(--q12-island)';
    return '<span aria-hidden="true" class="plate107" style="--portX:'+x+'%;--portY:'+y+'%;--portZoom:'+zoom+'%;--stock107:'+stock+'">'+
      '<svg viewBox="0 0 480 216" preserveAspectRatio="xMidYMid slice" focusable="false" stroke="#100d09" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">'+
      (cuts[id]||cuts.hem)+'</svg></span>';

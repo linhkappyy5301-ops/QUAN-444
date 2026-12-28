@@ -336,7 +336,7 @@ function stations(){
  nav.innerHTML=locations().map((zone,j)=>{
   const label=zone.name.split(' · ')[0];
   const count=zone.heroes.filter(unlocked).length;
-  return '<button type="button" data-station="'+j+'" style="--photo:url(assets/'+scenery(zone)+')" aria-label="'+zone.name+', đã mở '+count+' trên '+zone.heroes.length+'">'+
+  return '<button type="button" data-station="'+j+'" style="--photo:url(assets/'+scenery(zone)+'?v=1402)" aria-label="'+zone.name+', đã mở '+count+' trên '+zone.heroes.length+'">'+
    '<small aria-hidden="true">'+(count?count+'/'+zone.heroes.length:padlock)+'</small><span>'+label+'</span></button>';
  }).join('');
  nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -348,7 +348,7 @@ function show(i){
  who=keys[i];preview=equipped();if(move==='skill')move='idle';started=performance.now();
  const j=station(i),zone=locations()[j];
  remembered.set(j,i);
- sheet.style.setProperty('--scenery','url(assets/'+scenery(zone)+')');
+ sheet.style.setProperty('--scenery','url(assets/'+scenery(zone)+'?v=1402)');
  sheet.style.setProperty('--hero',chars[i].color);
  sheet.querySelectorAll('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.station)===j)));
  const nav=sheet.querySelector('.skinWho444');

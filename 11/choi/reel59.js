@@ -3,11 +3,11 @@
  'use strict';
  const G=globalThis;
  const tracks=[
-  {tag:'Muỗng inox',hint:'Loa mất dây',color:'#ffbc70',art:'tape/scenes/ho-kim-giay',wave:[0,7,14]},
-  {tag:'Ống nước',hint:'Cuộn cáp B3',color:'#7eedea',art:'tape/scenes/tay-troi',wave:[0,10]},
-  {tag:'Chuông xe',hint:'Máy thu bên bến',color:'#ffd792',art:'hem/district-2',wave:[0,6]}
+  {tag:'Muỗng inox',hint:'Loa mất dây',color:'#ffbc70',art:'assets/tape/scenes/ho-kim-giay',wave:[0,7,14]},
+  {tag:'Ống nước',hint:'Cuộn cáp B3',color:'#7eedea',art:'assets/tape/scenes/tay-troi',wave:[0,10]},
+  {tag:'Chuông xe',hint:'Máy thu bên bến',color:'#ffd792',art:'ben-art99/river',wave:[0,6]}
  ];
- const tone=i=>`--ink59:${tracks[i].color};--art59:url(assets/${tracks[i].art}.webp)`;
+ const tone=i=>`--ink59:${tracks[i].color};--art59:url(${tracks[i].art}.webp?v=1402)`;
  const still=()=>G.Q4J?.state?.reduce||document.body?.classList.contains('ui57-still');
  const sfx=(name,i)=>G.Q59Sound?.play(name,active,{stage:i});
  const figures=[

@@ -105,7 +105,7 @@
  const chambers=[
   ['Lò Đúc Rỉ Sét','Nồi cơm bật nắp, cả xưởng né cùng một nhịp.','forge',7,'M-31 0H28L20 25H-21ZM-36 -3Q0 -26 34 -3M0 -14V-22M-15 -19Q-25 -28 -16 -32'],
   ['Chợ Đêm','Còn nghe lách cách là còn người gõ mì.','market',1,'M-36 -6Q-32 26 0 25T34 -6ZM-34 -8Q0 -20 34 -8M10 4L23 -30M16 5L31 -29'],
-  ['Bến Hàm Cá','Hồi nước ròng, mấy đứa nhỏ thả ghe giấy ở đây.','pho',6,'M-36 -1L-17 21H19L35 -1ZM-21 -2L1 -29L20 -2M-34 28Q-22 22 -11 28T12 28T35 28'],
+  ['Bến Hàm Cá','Hồi nước ròng, mấy đứa nhỏ thả ghe giấy ở đây.','river',6,'M-36 -1L-17 21H19L35 -1ZM-21 -2L1 -29L20 -2M-34 28Q-22 22 -11 28T12 28T35 28'],
   ['Cống Ngầm B3','Chìa rớt dưới song sắt, lấy nam châm câu lên.','drain',2,'M-4 -6A18 18 0 1 1 -12 6L14 32L28 20L19 12L11 16ZM-17 -14A5 5 0 1 0 -18 -14'],
   ['Phường Rỉ Sét','Đêm mưa cứ ngó đèn vàng mà tìm đường về.','pho',10,'M-20 -7A20 20 0 1 1 20 -7L8 12H-8ZM-7 19H7M-6 25H6M-38 -7H-30M30 -7H38'],
   ['Trạm Phát','Gió mạnh quá, cây ăng-ten bắt được cả tiếng chim.','market',15,'M-26 28L0 -22L26 28ZM-12 6H13M-14 -14Q-24 -24 -14 -34M14 -14Q24 -24 14 -34M25 -8Q41 -23 25 -40']
@@ -178,7 +178,7 @@
    G.V10Residents?.draw(t.firstChild.getContext('2d'),78,171,165,id,.43)
   }
   function map(){
-   section.innerHTML=`<div class="cut15">${chambers.map(([name,,art,id],i)=>`<button data-s="room" data-room="${i}" style="--room:url(v10-private/${art}.webp);--pos:${10+i*14}%"><canvas width="126" height="172" aria-hidden="true"></canvas><b>${name}</b></button>`).join('')}</div><div class="mind15" role="status"></div>`;
+   section.innerHTML=`<div class="cut15">${chambers.map(([name,,art,id],i)=>`<button data-s="room" data-room="${i}" style="--room:url(${art==='river'?'ben-art99/river.webp':'v10-private/'+art+'.webp?v=1402'});--pos:${10+i*14}%"><canvas width="126" height="172" aria-hidden="true"></canvas><b>${name}</b></button>`).join('')}</div><div class="mind15" role="status"></div>`;
    section.querySelectorAll('canvas').forEach((c,i)=>G.V10Residents?.draw(c.getContext('2d'),63,169,159,chambers[i][3],i*.19,false,i%2?-1:1));
    thought()
   }

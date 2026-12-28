@@ -24,8 +24,11 @@ const ready=Promise.all(streetImages.concat(names.map(name=>new Promise((resolve
  const img=art[name]=new Image();
  pics.push(img);
  img.onload=()=>resolve(img);
- img.onerror=()=>reject(new Error('Không tải được cảnh '+name));
- img.src='ben-art99/'+name+'.webp';
+ const wall=name==='tree'?'drain':name==='market'?'market':null;
+ const failed=()=>reject(new Error('Không tải được cảnh '+name));
+ // The alternate path holds the same print. Never substitute another district.
+ img.onerror=wall?()=>{img.onerror=failed;img.src='ben-art99/'+name+'.webp?v=1402'}:failed;
+ img.src=wall?'v10-private/'+wall+'.webp?v=1402':'ben-art99/'+name+'.webp';
 })))).then(()=>{loaded=true;return art});
 ready.catch(()=>{});
 
@@ -876,7 +879,10 @@ function size(){
  sw=w;sh=h;dpr=p;
  const a=w/h;portrait=a<=1;short=h<=560&&a>1;
  H=portrait?Math.max(900,460/a):720;W=H*a;
- ratio=Math.min(2.25,Math.max(1,p)*h/H,1760/W,1410/H,Math.sqrt((low?405000:1680000)/(W*H)));
+ // Keep the street print near CSS resolution on slow desktops. Restrict
+ // supersampling on phones before shrinking the entire scene.
+ const budget=low?Math.min(960000,Math.max(630000,w*h)):1680000;
+ ratio=Math.min(2.25,Math.max(1,p)*h/H,1760/W,1410/H,Math.sqrt(budget/(W*H)));
  cacheKey='';cache=null;
  canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
 }
@@ -1269,16 +1275,17 @@ const hull=bitmap(300,100,d=>{
 function crossing(q){
  const f=q*q*(3-2*q),a=clamp((q-.29)/.49,0,1),blend=a*a*(3-2*a);
  const horizon=H*(.572-.044*f),rows=low?38:78;
- const w=Math.max(W*1.22,H*1.43),near=Math.max(W*1.36,H*1.69);
+ const w=Math.min(Math.max(W*1.12,H*1.43),horizon*1600/(672-195));
+ const near=Math.min(Math.max(W*1.12,H*1.69),horizon*1600/(564-260));
  const skyX=clamp(W*(.53-f*.15)-w*.52,W-w+32,-32);
  const gateX=clamp(W*(.67-.25*f)-near*.64,W-near+32,-32);
  c.save();
  const bank=window.V10Pho?.bank;
  if(bank){
-  if(blend<1)bank(c,pics[1],skyX,w,horizon,Math.min(horizon*1.47,Math.max(horizon,w*.338)),H,672,t,rows);
+  if(blend<1)bank(c,pics[1],w<W+64?(W-w)/2:skyX,w,horizon,w*672/1600,H,672,t,rows,W);
   if(blend>0){
    c.globalAlpha=blend;
-   bank(c,pics[2],gateX,near,horizon,Math.max(horizon,near*.317),H,564,t,rows);
+   bank(c,pics[2],near<W+64?(W-near)/2:gateX,near,horizon,near*564/1600,H,564,t,rows,W);
    c.globalAlpha=1;
   }
  }else{
@@ -1338,7 +1345,8 @@ function scenery(){
   c=cache.getContext('2d',{alpha:false,willReadFrequently:true});
   c.setTransform(ratio,0,0,ratio,0,0);paint();c=screen;cacheKey=key;
  }
- c.drawImage(cache,0,0,W,H);
+ // Same backing size; do not resample again at a fractional device ratio.
+ c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(cache,0,0);c.restore();
  if(area!==0){
   c.save();c.fillStyle='#ffebae';
   for(let i=0;i<50;i++){

@@ -31,7 +31,7 @@ const css=D.createElement('style');css.textContent=`
 #bar27 [data-close]{font:inherit;padding:.4em 1.05em}
 #q14rush p{margin-top:.68em;font-size:.84em;color:#d3be9f}
 #guests27{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-bottom:.49em}
-#q14rush #guests27 button{position:relative;display:flex;align-items:center;justify-content:flex-end;text-align:left;min-height:clamp(100px,22vh,173px);overflow:hidden;background:linear-gradient(99deg,#441e1e5b,#180d09ea 61%),url(v10-private/market.webp) center/cover;border-bottom:2px solid #ca8362;padding:.34em .16em;isolation:isolate}
+#q14rush #guests27 button{position:relative;display:flex;align-items:center;justify-content:flex-end;text-align:left;min-height:clamp(100px,22vh,173px);overflow:hidden;background:linear-gradient(99deg,#441e1e5b,#180d09ea 61%),url(v10-private/market.webp?v=1402) center/cover;border-bottom:2px solid #ca8362;padding:.34em .16em;isolation:isolate}
 #q14rush #guests27 #try277{background:linear-gradient(99deg,#25492f44,#0a120ef5 66%),url(mx/stage/quay.webp) center/cover;border-color:#7fba9c}
 #q14rush #guests27 button:hover{filter:brightness(1.19)}
 #guests27 canvas{position:absolute;left:-3%;top:0;width:57%;height:100%;object-fit:contain;z-index:-1;pointer-events:none}

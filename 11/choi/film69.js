@@ -12,7 +12,7 @@
  const ok=im=>im.complete!==false&&im.naturalWidth>0;
  const load=(file,folder='film69')=>{
   const im=new Image();
-  im.decoding='async';im.fetchPriority='low';im.src='assets/'+folder+'/'+file+'.webp';
+  im.decoding='async';im.fetchPriority='low';im.src='assets/'+folder+'/'+file+'.webp?v=1402';
   return im;
  };
  const gate=load('b3');

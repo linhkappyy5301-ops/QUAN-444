@@ -148,7 +148,7 @@ function route(x,y,tx,ty){
  return path;
 }
 const assetsHub=new Map();
-function image(name){if(!assetsHub.has(name)){const i=new Image();i.src='assets/'+(name.startsWith('hem/')?'':'saigon444/')+name+'.webp';assetsHub.set(name,i)}return assetsHub.get(name)}
+function image(name){if(!assetsHub.has(name)){const i=new Image();i.src='assets/'+(name.startsWith('hem/')?'':'saigon444/')+name+'.webp'+(name.startsWith('hem/district-')?'?v=1402':'');assetsHub.set(name,i)}return assetsHub.get(name)}
 function hash(n){const v=Math.sin(n*91.731+5)*43758.5453;return v-Math.floor(v)}
 // This map has its own movement loop. Keep ordinary walking below the
 // sprint threshold so the longer step is still reserved for running.

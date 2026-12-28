@@ -6,8 +6,8 @@ const G=window,D=document,{sin,cos,min,max,abs,PI}=Math,TAU=PI*2;
 // Mốc mặt đất tính theo chiều cao tranh. [tranh, vạch chân, tâm khung khi màn dọc]
 const PLACES={
  island:['mx/stage/quay.webp',.845,.42],bridge:['mx/stage/quay.webp',.845,.42],
- forge:['v10-private/forge.webp',.86,.5],market:['v10-private/market.webp',.86,.43],
- drain:['v10-private/drain.webp',.86,.5],pho:['v10-private/pho.webp',.86,.52]};
+ forge:['v10-private/forge.webp?v=1402',.86,.5],market:['v10-private/market.webp?v=1402',.86,.43],
+ drain:['v10-private/drain.webp?v=1402',.86,.5],pho:['v10-private/pho.webp?v=1402',.86,.52]};
 const EYE='../Art-direction/Dao-08.png';
 const pics=new Map();
 function pic(src){let im=pics.get(src);if(!im){im=new Image();im.decoding='async';im.v10Inked=true;im.src=src;pics.set(src,im)}return G.Q40Net?.(src)||im}

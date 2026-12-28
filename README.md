@@ -1,6 +1,12 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.0.1** · [Chơi QUẬN 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1401)
+**14.0.2** · [Chơi QUẬN 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1402)
+
+## Trên đảo
+
+Bấm vào từng biển để mở mục ghi trên biển. **Nhận kèo** mở được từ cả biển đỏ lẫn Mắt Xanh ở giữa đảo. **Vào phố** đưa bạn tới năm khu có thể đi bộ qua lại.
+
+Ở **Vào phố**, cổng có răng sắt, biển vỏ ốc, sạp cá và lò rèn giúp nhận ra từng khu. Tại Bến Hàm Cá, bạn nhìn thấy đảo bên kia mặt nước. Các cảnh truyện dùng bản in lớn khi cần phóng gần.
 
 ## Thử chiêu ở Trụ sở
 
@@ -31,6 +37,7 @@ Dùng Node.js và Python 3. Chỉnh `11/goc.html` cùng các tệp rời trong `
 npm install --prefix tools
 python3 tools/gom.py
 python3 tools/gom.py --kiem
+node tests/pho1402.cjs
 node tests/dao1393.cjs .
 node tests/dao1393.cjs . --bundle
 node tests/ghim1393.cjs
@@ -44,12 +51,17 @@ node tests/story-route1393.cjs
 Khi có Playwright và Chromium, chạy thêm các bài kiểm tra trình duyệt. Dùng hồ sơ thử riêng.
 
 ```sh
+node tests/dao1402.cjs
 bash tests/chay.sh
 bash tests/chay.sh epic139 nhip1393 lenh140
 python3 -m http.server 8000
 ```
 
 Mở [bản tại máy](http://localhost:8000/11/). Kiểm tra đổi hướng màn hình, tắt mở màn hình giữa trận, tải lại sau khi đi săn, hai hướng kết truyện và đường về từ Dị Bản.
+
+### Dựng lại phông phố
+
+Chạy `node tools/pho1402/in.cjs /tmp/pho444` từ thư mục gốc với Inkscape và ImageMagick 7 để dựng lại bốn tranh và các bản cắt. Kết quả ghi vào thư mục ảnh đang chơi. Dùng `node tests/pho1402.cjs` để kiểm tra mép đường khi đổi tỉ lệ, giới hạn bộ nhớ và ảnh dự phòng. Bài `dao1402` kiểm tra cả sáu vùng bấm trên bản đồ.
 
 ## Trước khi phát hành trên cửa hàng
 

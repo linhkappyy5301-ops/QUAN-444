@@ -123,7 +123,7 @@
    if(film.open)return;
    done=cb;film.showModal();actors=[2,0,3];start=performance.now();time=frameTime=clicks=pose=drift=0;negative=-1;shot=-999;select(0);
    $('output').textContent='01';$('[data-pose]').textContent='Đổi dáng';
-   if(!market.src){market.src='v10-private/market.webp';alley.src='v10-private/pho.webp';audio=new Audio('v10-private/shutter.wav');audio.volume=.34}
+   if(!market.src){market.src='v10-private/market.webp?v=1402';alley.src='v10-private/pho.webp?v=1402';audio=new Audio('v10-private/shutter.wav');audio.volume=.34}
    note.textContent='Đang lên phim…';$('[data-snap]').disabled=true;
    Promise.all([G.Q15Team.ready,market.decode(),alley.decode()]).catch(()=>{}).then(()=>{
     if(!film.open)return;print(-1);$('[data-snap]').disabled=false;$('[data-snap]').focus();cancelAnimationFrame(id);loop(performance.now())

@@ -4,7 +4,7 @@
  'use strict';
  const G=globalThis;
  if(!G.Q4SG||typeof Q4==='undefined')return;
- const vista=i=>'assets/hem/district-'+i+'.webp';
+ const vista=i=>'assets/hem/district-'+i+'.webp?v=1402';
  const calm=()=>G.Q4J?.state?.reduce;
  const scene=()=>stage?1:['phao81','lo81'].includes(Q4.spec?.theme)?0:(Q4.spec?.theme==='mai81'||Q4.spec?.dem&&Q4.spec.chapter===2||Q4.spec?.theme==='kenh'||Q4.zone===3)?2:0;
  let floor=null,plan=null;

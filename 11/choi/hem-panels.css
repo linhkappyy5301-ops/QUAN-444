@@ -161,7 +161,7 @@
 #app #overlay #dialog.ldBoard button#demOrder.secondary {
   background:var(--grain444,none),
     linear-gradient(98deg,#6a1f18f5,#571613cb 34%,#30101233 65%,#130d0ed1),
-    url(assets/hem/district-0.webp) center 32% / cover!important;
+    url(assets/hem/district-0.webp?v=1402) center 32% / cover!important;
   border-color:#c46d50!important;color:#ffead3!important;
   box-shadow:var(--hp-press)!important;
 }
@@ -207,7 +207,7 @@
 }
 #app #overlay #dialog .briefHero {
   background:var(--grain444,none),linear-gradient(95deg,#130f0ffb 16%,#141516e6 51%,#280e105e),
-    url(assets/ban71/z0a.webp) center 45%/cover!important;
+    url(assets/ban71/z0a.webp?v=1402) center 45%/cover!important;
 }
 #app #overlay #dialog .briefHero .seal {
   color:#ffe1bc;border-color:#dc8160;background:#3a1514ad;
@@ -297,7 +297,7 @@
     radial-gradient(ellipse 27% 82% at 26% 51%,#502c20b0,transparent),
     radial-gradient(ellipse 29% 82% at 74% 51%,#153f3baf,transparent),
     linear-gradient(#0c090cb8,#080a0dcd 64%,#090a0ccc),
-    url(assets/xuan-ve.webp) center 60%/cover;
+    url(assets/xuan-ve.webp?v=1402) center 60%/cover;
   box-shadow:var(--hp-well),inset 0 0 24px #000b;
   border-color:#916447;
 }

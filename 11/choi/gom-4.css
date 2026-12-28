@@ -135,7 +135,7 @@ background:var(--v10-gouge),#23251c;color:#cdc4a9;border-color:#5b5746
 html body:not(.ui57-contrast) #app #overlay #dialog #room57 .paint78{
 background:var(--grain444),linear-gradient(0deg,#0b0d09d9,transparent 31%),
 linear-gradient(103deg,#9f341d44,transparent 27% 69%,#7b963b39),
-url(assets/xuan-ve.webp) center 43%/cover
+url(assets/xuan-ve.webp?v=1402) center 43%/cover
 }
 html body:not(.ui57-contrast) #app #overlay #dialog #room57 .wing78::after{
 background:var(--v10-bolt) left 2px top 1px/9px 9px no-repeat,
@@ -162,7 +162,7 @@ radial-gradient(ellipse 49% 65% at 50% 50%,#d6bc732b,transparent 87%)
 }
 html body:not(.ui57-contrast) #app #overlay #dialog.ldModal:is(.ldBoard,:has(>.scene60)){
 --surface96:var(--grain444),var(--grid96),radial-gradient(ellipse at 94% -10%,#94704551,transparent 59%),
-linear-gradient(112deg,#282116eb,#10140ff2 56%,#20271aef),url(v10-private/pho.webp) center/cover;
+linear-gradient(112deg,#282116eb,#10140ff2 56%,#20271aef),url(v10-private/pho.webp?v=1402) center/cover;
 --hazard96:var(--v10-ferrule);--chart96:#e7ca88;--aqua96:#abda99;
 --cast96:var(--v10-bronze);--press95:var(--v10-scarlet);--port96:var(--v10-depth)
 }
@@ -273,15 +273,15 @@ letter-spacing:-.028em
 html body:not(.ui57-contrast) #app #overlay #dialog:has(>#room57){
 --hp-trace:linear-gradient(90deg,#180c06a8,transparent 6% 94%,#1b180dab);
 --wash:var(--grain444),linear-gradient(110deg,#1d130bea 30%,#161b14ba 66%,#1a110dd1),
-url(assets/xuan-ve.webp) 50% 19% / cover!important
+url(assets/xuan-ve.webp?v=1402) 50% 19% / cover!important
 }
 html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78{
---vault:url(assets/ban71/z2a.webp);
+--vault:url(assets/ban71/z2a.webp?v=1402);
 background:var(--grain444),linear-gradient(#2113058c,#130b07bd),var(--vault) center/cover;
 box-shadow:inset 0 0 0 2px #130c05,inset 0 0 20px #080504
 }
-html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78.t4{--vault:url(assets/film69/b3.webp)}
-html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78.t5{--vault:url(assets/ghost/thuthiem.webp)}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78.t4{--vault:url(assets/film69/b3.webp?v=1402)}
+html body:not(.ui57-contrast) #app #overlay #dialog #room57 .cell78.shut78.t5{--vault:url(assets/ghost/thuthiem.webp?v=1402)}
 html body:not(.ui57-contrast) #app #overlay #dialog #room57 .door78{
 border-color:#9e7949;
 background:var(--v10-bolt) left 3px top 3px/9px 9px no-repeat,
@@ -324,7 +324,7 @@ border-top-color:var(--v10-seam)!important
 html body:not(.ui57-contrast) #app #overlay #dialog #room57 .comm57 strong{color:var(--v10-moss)!important}
 html body:not(.ui57-contrast) #app #overlay #dialog #hqDock78.tidy78 #streetHubBtn{
 background:var(--v10-ferrule) right 4px bottom 4px/17% 4px no-repeat,var(--grain444),
-linear-gradient(100deg,#221909d1,#101609b4),url(assets/ban71/z0a.webp) center 76%/cover!important
+linear-gradient(100deg,#221909d1,#101609b4),url(assets/ban71/z0a.webp?v=1402) center 76%/cover!important
 }
 }
 @media(forced-colors:none){

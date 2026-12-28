@@ -115,8 +115,8 @@
  // requests private artwork. The same master supplies asphalt and masonry.
  function master(p){
   const place=p===tones.drain?'drain':p===tones.foundry?'forge':p===tones.bazaar?'market':'pho';
-  const path=G.V10Private?'v10-private/'+place+'.webp':'assets/hem/district-'+
-   (interior(p)?1:p===tones.tide?2:0)+'.webp';
+  const path=G.V10Private?'v10-private/'+place+'.webp?v=1402':'assets/hem/district-'+
+   (interior(p)?1:p===tones.tide?2:0)+'.webp?v=1402';
   return G.Q4SG?.img?.(path)||null;
  }
  function masonry(c,m,p,key,light){

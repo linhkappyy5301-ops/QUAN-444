@@ -145,7 +145,7 @@
   book.dataset.page=pane;
   by('purse82').innerHTML=icon('coin')+LD.coins+' xu';
   for(const b of book.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===pane));
-  desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp)');
+  desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp?v=1402)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
   for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.width>300&&'duo');
   G.Q78Album?.illustrate(desk);

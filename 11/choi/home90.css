@@ -180,7 +180,7 @@ body:not(.ui57-contrast) dialog.tk77gateBox::backdrop{
  opacity:.12;pointer-events:none
 }
 #app #overlay #dialog.ldBoard.ldModal:not(.hidden):not(.aux60){
- background:var(--grain444),linear-gradient(115deg,#201a18d8,#171919e2 46%,#101c1de0),url(v10-private/pho.webp) center/cover!important;
+ background:var(--grain444),linear-gradient(115deg,#201a18d8,#171919e2 46%,#101c1de0),url(v10-private/pho.webp?v=1402) center/cover!important;
  box-shadow:0 18px 69px 13px #000a,inset 0 0 0 4px #090c0eab,inset 0 0 0 5px #ca975884,inset 0 0 31px #0009!important
 }
 #app #overlay #dialog.ldBoard:not(.aux60) :is(#boardMore60,#ldSwap.islandReturn72){

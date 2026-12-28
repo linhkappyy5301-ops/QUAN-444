@@ -251,7 +251,7 @@
   return s.slot===14?'Hết tuần':s.slot%2?'Tối · 1 lượt':'Sáng · 2 lượt';
  }
  function jobs86(tier=0,huntPay=0){
-  return errandList(s.dig85?.tier87??tier,false,huntPay).filter(t=>!s.dig85||t.i===1).map(t=>({...t,bg:'assets/'+t.bg+'.webp'}));
+  return errandList(s.dig85?.tier87??tier,false,huntPay).filter(t=>!s.dig85||t.i===1).map(t=>({...t,bg:'assets/'+t.bg+'.webp?v=1402'}));
  }
  let returning86=null;
  function take86(i,huntPay=0){
@@ -399,7 +399,7 @@
  function boardView(first){
   const card=(code,bg,pic,owner,label,benefit,tag='')=>button(code,
    '<img alt="" src="assets/'+pic+'"><span><small>'+esc(owner)+'</small><b>'+esc(label)+'</b><em>'+esc(benefit)+'</em></span>',
-   tag,'style="--scene:url(assets/'+bg+'.webp)"');
+   tag,'style="--scene:url(assets/'+bg+'.webp?v=1402)"');
   const work=errandList(0,true).slice(0,2).map(t=>card('viec-'+t.i,t.bg,t.sprite+'.webp','Hạng '+t.rank+' · '+t.rule,t.label,t.benefit));
   dlg.innerHTML='<div class="viec79 keo794 side794" data-screen="board">'+
    '<div class="ve79">'+button('leave',icon('back'),'l72square','aria-label="Về ngã rẽ"')+
@@ -449,11 +449,11 @@
  // The reference day never interrupts play.
  function dayView(){
   const c=collection();
-  const row=(period,name,desc,scene)=>'<article style="--bg801:url(assets/'+scene+')"><small>'+period+'</small><b>'+
+  const row=(period,name,desc,scene)=>'<article style="--bg801:url(assets/'+scene+'?v=1402)"><small>'+period+'</small><b>'+
    esc(name)+'</b><p>'+esc(desc)+'</p></article>';
   const progress=(title,value,total,text,face)=>'<section style="--hero801:url(assets/'+face+')"><strong>'+value+
    '<em> / '+total+'</em></strong><b>'+title+'</b><small>'+text+'</small></section>';
-  const example=row('Sáng','Việc lẻ → Săn ảnh','Chụp đủ 3 ảnh để nhận tiền và tiêu bản.','ban71/z3a.webp')+
+  const example=row('Sáng','Việc lẻ → Săn ảnh','Chụp đủ 3 ảnh để nhận tiền và tiêu bản.','ban71/z0a.webp')+
    row('Tối','Việc lẻ → Giao cơm','Giao đủ điểm rồi mang tiền và tiêu bản qua Xưởng Sắt. Rèn không tốn lượt.','ban71/z2a.webp');
   const plan='Thắng kèo hoặc làm xong việc lẻ lấy 1 dấu. Đủ 4 dấu, chọn tiền hoặc tiêu bản.';
   dlg.innerHTML='<div class="day801" data-screen="day801">'+
@@ -740,8 +740,8 @@
  const dayIndex=()=>Math.min(6,s.slot>>1);
  const person=()=>rosters[pick.kind][pick.index];
 
- const roomBg=['xuan-ve','ban71/z0a','ban71/z2a','ban71/z2b','film69/b3','ghost/thuthiem','ban71/z2a','ban71/z0a'];
- const jobBg=['ban71/z2b','ban71/z0b','ban71/z3b','ban71/z2a','ban71/z3a'];
+ const roomBg=['xuan-ve','ban71/z0a','ban71/z2a','ban71/z2b','film69/b3','ghost/thuthiem','ban71/z2a','ban71/z0a','xuan-ve','quay'];
+ const jobBg=['ban71/z2b','ban71/z0a','ban71/z1b','ban71/z2a','quay'];
  const weekdayBg=['tape/dawn','ban71/z3a','ban71/z0a','xuan-ve','ban71/z2b','ban71/z3a','tape/dawn'];
  const nightBg=['ban71/z0b','ghost/thuthiem','ban71/z2a','ban71/z1b','ban71/z0a','xuan-ve','ghost/thuthiem'];
  const albumPage=()=>view==='book'&&tab==='album';
@@ -799,7 +799,7 @@
    source=m?'BĂNG TUẦN '+number(w):'RADIO 444';
    quote=m?'Âm thanh tuần '+w:'Bài ít nghe sẽ được ưu tiên phát trước.';
   }
-  return '<section class="l72scene" style="--picture:url(assets/'+bg+'.webp)">'+
+  return '<section class="l72scene" style="--picture:url('+(bg==='quay'?'mx/stage/quay.webp':'assets/'+bg+'.webp?v=1402')+')">'+
    '<div class="l72sky"'+(scene!==null?' data-scene788="'+scene+'"':'')+'></div><i class="l72glow"></i>'+
    (view==='radio'?station()+'<div class="l72reel">'+cassette(w,m)+'</div>':
    '<div class="l72sign"><i></i>'+esc(sign)+'</div>'+

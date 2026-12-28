@@ -46,7 +46,7 @@
      '<div class="host79">'+img(t.who.face)+'<div><b>'+esc(t.who.name);
    const note=sau?'<p class="sauTask112"><b>Chú Sáu</b> · <span>'+esc(sau)+'</span></p>':'<p>'+esc(advice[t.id]||t.ask)+'</p>';
    sound('leaf');
-   dlg.innerHTML='<div class="viec79" data-screen="'+t.id+'" style="--scene:url(assets/'+t.bg+'.webp)">'+
+   dlg.innerHTML='<div class="viec79" data-screen="'+t.id+'" style="--scene:url(assets/'+t.bg+'.webp?v=1402)">'+
     '<div class="ve79">'+action('back',back+'<span>Đổi kèo</span>','aria-label="Đổi kèo"')+
     '<h2 id="lifeTitle72"><span class="rank86 hang'+spec.rank+'" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+t.title+'</h2><strong aria-live="polite"></strong></div>'+
     '<div class="field79"></div><section class="talk79">'+
@@ -350,11 +350,11 @@
  function leaf({field,controls,say,point,open,spec,limit,slip}){
   const stalls=shuffle([
    ['Sạp vải','Mua lụa','ban71/z2b','May áo dài'],
-   ['Sạp đá','Tìm thạch anh','ban71/z1b','Mua đá quý'],
+   ['Sạp đá','Tìm thạch anh','ban71/z2a','Mua đá quý'],
    ['Sạp băng','Mua băng nhạc','xuan-ve','Nghe nhạc'],
-   ['Tiệm sửa xe','Vá bánh xe','ban71/z0a','Xe thủng lốp'],
+   ['Tiệm sửa xe','Vá bánh xe','ban71/z1b','Xe thủng lốp'],
    ['Quán ốc','Ăn ốc hương','ban71/z2a','Thèm ốc xào'],
-   ['Xe bánh mì','Mua bánh mì','ban71/z3a','Ổ đặc biệt']
+   ['Xe bánh mì','Mua bánh mì','ban71/z0a','Ổ đặc biệt']
   ].slice(0,spec.people));
   const people=shuffle(['chu-bay','ong-sau','ba-ve-chai','anh-dai','hoa','ket','bac','reu','muc']);
   let n=0,swap=0;
@@ -368,7 +368,7 @@
     const text=spec.level>=3&&Math.random()<.65?s[3]:s[1];
     return action(j,img(p.asset)+'<b>'+text+'</b>','aria-label="'+p.name+' · '+text+'"');
    }).join('')+'</div>';
-   controls.innerHTML='<div class="flyer79" style="--ad:url(assets/'+want[2]+'.webp)"><small>Chợ Đêm</small><b>'+want[0]+'</b></div>';
+   controls.innerHTML='<div class="flyer79" style="--ad:url(assets/'+want[2]+'.webp?v=1402)"><small>Chợ Đêm</small><b>'+want[0]+'</b></div>';
    const paper=controls.firstChild,crowd=field.firstChild;
    say('Tìm khách cần đến '+want[0]+'.');
    if(spec.shuffle&&!still())swap=setInterval(()=>{

@@ -1,6 +1,6 @@
 /* Three rows, including the wide illustrated Legendary and a pink Ultimate. */
 #skin444.regions75[data-ultimate="bao-luc-va-nghe-thuat"]{
- --water83:#5af9e8;--dusk83:#401020a1;--stage83:url(assets/film69/b3.webp)
+ --water83:#5af9e8;--dusk83:#401020a1;--stage83:url(assets/film69/b3.webp?v=1402)
 }
 html body #skin444.regions75[data-ultimate="bao-luc-va-nghe-thuat"] .skinScene444{
  background:radial-gradient(ellipse 46% 10% at 38% 89%,#ff521842,transparent),radial-gradient(ellipse 43% 12% at 62% 89%,#0ad6ce38,transparent),linear-gradient(90deg,#39090ab3,#03000bc2 44%,#053537a1),var(--stage83) center 61%/cover;

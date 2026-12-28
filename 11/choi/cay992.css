@@ -6,7 +6,7 @@ body #tree992{
  max-width:100vw;max-height:100dvh;overflow:hidden;padding:var(--gutter992);
  border:1px solid #b09455;border-radius:8px;background:
   radial-gradient(ellipse at 35% 20%,#1428275c,transparent 55%),
-  linear-gradient(128deg,#0d1918f0,#081516e6 65%,#0d1a18f5),url(assets/xuan-ve.webp) 45% 57%/cover;
+  linear-gradient(128deg,#0d1918f0,#081516e6 65%,#0d1a18f5),url(assets/xuan-ve.webp?v=1402) 45% 57%/cover;
  box-shadow:inset 0 0 30px #04090c,0 15px 120px #000b;
  font:600 16px/1.2 var(--face);color:var(--paper992);text-align:left;letter-spacing:0;isolation:isolate
 }

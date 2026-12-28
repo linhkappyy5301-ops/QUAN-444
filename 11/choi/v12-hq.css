@@ -73,7 +73,7 @@
  #dialog:has(#room57) :is(.ldRank,#hqDock78 button,#train78 button,.mate57 b)::before{content:none!important}
  #dialog #room57{border:var(--hq-line)!important;background:#100e09!important;box-shadow:none!important}
  #room57 :is(.stage57,.rooms78,.paint78,.new78){border:0!important;box-shadow:none!important}
- #room57 .paint78{background:linear-gradient(0deg,#170c0899,transparent 30%),var(--grain444),url(assets/xuan-ve.webp) center 48%/cover!important}
+ #room57 .paint78{background:linear-gradient(0deg,#170c0899,transparent 30%),var(--grain444),url(assets/xuan-ve.webp?v=1402) center 48%/cover!important}
  #room57 .cell78.shut78{
    background:linear-gradient(0deg,#100c09c2,#100c0985),var(--q12-island) var(--hq-door,16%) 54%/auto 185%!important;
    box-shadow:none!important;border-left:2px solid #140e0b!important

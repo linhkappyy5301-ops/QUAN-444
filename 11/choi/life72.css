@@ -115,7 +115,7 @@
 #life72 .l72panel [role=alert]{color:#ffb984}
 #life72 .l72cassette{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-6deg);width:min(74%,380px);aspect-ratio:1.59;background:repeating-linear-gradient(90deg,#121b1c 0 3px,#192529 3px 5px);border:4px solid #1a2122;box-shadow:inset 0 0 0 2px #716049,1px 6px 0 #0b1013,0 15px 25px #030708ba;border-radius:9px;container-type:inline-size}
 #life72 .l72cassette>div{position:absolute;inset:6% 5% 24%;border-radius:5px;background:linear-gradient(#ecd8b0 0 56%,#ac4837 56% 67%,#da7d41 67% 78%,#ecb356 78% 87%,#ecd8b0 87%);padding:4% 6%;color:#1c2525}
-#life72 .l72cassette.photo72>div{background:linear-gradient(#f1dbb3dc 40%,#13191d24 66%),url(assets/ghost/thuthiem.webp) center/cover}
+#life72 .l72cassette.photo72>div{background:linear-gradient(#f1dbb3dc 40%,#13191d24 66%),url(assets/ghost/thuthiem.webp?v=1402) center/cover}
 #life72 .l72cassette small{display:block;color:#83412f;font:700 3cqw/1 var(--face)}
 #life72 .l72cassette b{display:block;font:650 6.25cqw/1.08 Hem444Panel,var(--face);margin:.14em 0;text-transform:uppercase}
 #life72 .l72cassette i{display:flex;align-items:center;justify-content:space-between;width:68%;height:45%;position:absolute;left:16%;bottom:7%;padding:2% 3%;border-radius:26px;background:#111b1b;border:2px solid #333b36}

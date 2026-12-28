@@ -13,12 +13,27 @@
 }
 #life72 .home86.isle10 .map87 button.pier72.ink107:is(.book87,.date86,.crew87){--cant107:1.9deg}
 #life72 .home86.isle10 .map87 button.pier72.ink107.mission72{--pin98:#ff6040;--cant107:-1.5deg}
-#life72 .home86.isle10 .map87 .leads105 g{opacity:1}
-#life72 .home86.isle10 .map87 .leads105 g path:first-child{stroke:#180e09;stroke-width:3.5}
-#life72 .home86.isle10 .map87 .leads105 g path:nth-child(2){stroke:#efd2a4;stroke-width:1.22}
-#life72 .home86.isle10 .map87 .leads105 [data-aim=mission] path:nth-child(2){stroke:#ff583c;stroke-width:1.8}
-#life72 .home86.isle10 .map87 .leads105 g circle:nth-of-type(2){fill:#cf271d;stroke:#ffebc0;stroke-width:1.25}
-#life72 .home86.isle10 .map87 .leads105 g circle:nth-of-type(3){fill:#fff1cc}
+#life72 .home86:not(.isle10) .caption1402{display:none}
+#life72 .home86.isle10 .map87 button.pier72.ink107 .caption1402{
+ display:block;font:400 clamp(12px,calc(var(--type105)*.9),16px)/1.2 BangDo444,sans-serif;
+ color:#ffdfa9;-webkit-text-fill-color:currentColor;text-transform:none;letter-spacing:0;
+ margin-top:.12em;white-space:nowrap;pointer-events:none
+}
+#life72 .home86.isle10 .map87 button.mission72.ink107 .caption1402{
+ color:#f6ffbf;text-shadow:0 1px 1px #601609
+}
+#life72 .home86.isle10 .map87 button.mission72 .gate1402::before{
+ content:"";position:absolute;inset:-8% -14%;rotate:-6deg;
+ background:radial-gradient(ellipse closest-side,transparent 17%,#c6ff8078 50%,transparent 100%);
+ opacity:0;pointer-events:none
+}
+#life72 .home86.isle10 .map87 button.mission72:enabled:is(:hover,:active,:focus-visible) .gate1402::before{opacity:.68}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.ui57-still) #life72 .home86.isle10 .map87 button.mission72:enabled:is(:hover,:active,:focus-visible) .gate1402:not([data-still])::before{
+  animation:iris1402 .57s ease-out both
+ }
+}
+@keyframes iris1402{0%{opacity:.42}32%{opacity:1}100%{opacity:0}}
 #life72 .home86.isle10 .map87 button.pier72.ink107 :is(.disc72,strong){
  background:none!important;border-color:transparent!important;box-shadow:none!important;overflow:visible!important;border-radius:0
 }

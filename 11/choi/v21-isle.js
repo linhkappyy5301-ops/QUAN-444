@@ -241,8 +241,6 @@
        if(D.hidden||n===last)return;
        last=n;ctx.clearRect(0,0,1600,900);
        a.paint(ctx,origin+n/24,a);
-       ctx.globalCompositeOperation='destination-over';ctx.drawImage(a.paper,0,0,1600,900);
-       ctx.globalCompositeOperation='source-over';
      }
      if(!done)frame=requestAnimationFrame(tick);
    }).catch(()=>{});

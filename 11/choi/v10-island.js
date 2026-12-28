@@ -1,11 +1,11 @@
-// Visual 10 · Đảo 08. Swap only the non-interactive scenery, after it decodes.
+// Visual 10 · Đảo 08. Install the scenery and its seals after the plate decodes.
 // No artwork, data, hotkeys, menu actions or persistence in this adapter.
 (() => {
  'use strict';
  const G = globalThis;
  const base = 'v10-private/island/';
  const W = 1600, H = 900;
- // Project the five sight lines from real landmarks in the 1600×900 plate.
+ // All landmarks use coordinates on the 1600×900 plate.
  // The crest is at y=86 and the lower dock at y=674. Keep the strip of
  // open water below the dock free for accepting a contract.
  function layout(w,h) {
@@ -19,60 +19,45 @@
  }
  const points={
    goals:[347,278,0,0], book:[1232,262,1,0], date82:[373,520,0,1],
-   crew:[373,520,0,1],forge:[1224,489,1,1], mission:[820,520,0,1]
+   crew:[373,520,0,1],forge:[1224,489,1,1], mission:[826,356,0,1]
  };
  function guides(v,w,h,b) {
-   const ns='http://www.w3.org/2000/svg';
-   const layer=v.lines, along=b.along;
-   const small=w<370||h<305;
-   const unit=Math.max(12,Math.min(18,w/24,h/22));
-   const row=along&&h<330;
-   v.map.style.setProperty('--type105',unit+'px');
-   v.map.classList.toggle('short105',row);
-   layer.setAttribute('viewBox','0 0 '+w+' '+h);
-   const nodes=[];
-   const positions=[];
+   const {along}=b, small=w<370||h<305;
+   v.map.style.setProperty('--type105',Math.max(12,Math.min(18,w/24,h/22))+'px');
+   v.map.classList.toggle('short105',h<410);
+   const bottom=h-(h>410?14:7);
+   const missionTop=bottom-v.pin.offsetHeight;
+   const missionLeft=(w-v.pin.offsetWidth)/2;
+   // Match the two columns to the wider label, even after the font loads.
+   const half=Math.max(...v.pins.filter(pin=>pin!==v.pin).map(pin=>pin.offsetWidth))/2;
+   const margin=Math.max(half+6,Math.min(w*.09,(w-b.w)*.5+.019*b.w));
+   const edge=along?margin:Math.max(half+8,w*(small?.155:.194));
    for(const pin of v.pins){
      const key=pin.dataset.life, point=points[key];
      if(!point)continue;
      const [u,z,right,low]=point;
-     const targetX=b.x+u*b.w/W, targetY=b.y+z*b.h/H;
      const lead=key==='mission',pw=pin.offsetWidth,ph=pin.offsetHeight;
-     const margin=Math.max(pw*.5+6,Math.min(w*.09,(w-b.w)*.5+.019*b.w));
-     const edge=along?margin:Math.max(pw*.5+8,w*(small?.155:.194));
-     const x=lead?w*.5:right?w-edge:edge;
+     // Pixel-align the translated seal to avoid soft type on low-DPI displays.
+     const x=Math.round((lead?w*.5:right?w-edge:edge)-pw/2)+pw/2;
      let y;
-     if(lead)y=h-ph*.5-(h>410?14:7);
+     if(lead)y=bottom-ph*.5;
      else if(along)y=h*(low?.692:.223);
      else if(low)y=b.y+.775*b.h+ph*.5+Math.max(6,(h-b.h)*.09);
      else y=b.y+.135*b.h-ph*.5-Math.max(8,(h-b.h)*.1);
-     const cy=Math.max(ph/2+6,Math.min(h-ph/2-7,y));
-     positions.push({pin,key,x,cy,targetX,targetY,lead,low,right});
-   }
-   for(const {pin,x,cy} of positions) {
+     // On a narrow phone, step both side seals up one row to keep the
+     // larger red contract ticket clear. Measure after font/viewport changes.
+     if(!lead&&low&&edge+half+9>missionLeft)y=Math.min(y,missionTop-ph/2-9);
+     const cy=Math.max(6,Math.min(h-ph-7,Math.round(y-ph/2)))+ph/2;
      pin.style.left=x+'px';pin.style.top=cy+'px';
+     if(lead){
+       // A second hit area inside the same native button keeps its keyboard
+       // focus, trusted click, locked state, tutorial and mission logic intact.
+       Object.assign(v.gate.style,{
+         left:(b.x+u*b.w/W-x+pw/2)+'px',top:(b.y+z*b.h/H-cy+ph/2)+'px',
+         width:Math.max(48,b.w*.116)+'px',height:Math.max(44,b.h*.15)+'px'
+       });
+     }
    }
-   const base=v.map.getBoundingClientRect();
-   for(const {pin,key,targetX:x,targetY:y,lead,low,right} of positions){
-     const r=pin.querySelector('.disc72').getBoundingClientRect();
-     let a=r.left+r.width/2-base.left, d=r.top+r.height/2-base.top;
-     if(lead&&row){ a=w/2;d=pin.getBoundingClientRect().top-base.top+11 }
-     // Two segments with a single elbow, anchored on the disc centre.
-     let elbow;
-     if(lead)elbow=[x,y+(d-y)*.52];
-     else if(along)elbow=[x+(a-x)*.48,d];
-     else elbow=[a,y+(d-y)*.44];
-     const path='M'+x.toFixed(1)+' '+y.toFixed(1)+' L'+elbow[0].toFixed(1)+' '+elbow[1].toFixed(1)+' L'+a.toFixed(1)+' '+d.toFixed(1);
-     const g=D.createElementNS(ns,'g');g.setAttribute('data-aim',key);
-     const radius=lead?(small?4:5.4):(small?3.25:4.2);
-     g.style.color=getComputedStyle(pin).getPropertyValue('--pin98');
-     g.innerHTML='<path stroke="#100a07" stroke-width="3.6" d="'+path+'"/><path stroke="currentColor" stroke-width="1.25" d="'+path+'"/>'+
-         '<circle cx="'+x+'" cy="'+y+'" r="'+(radius+1.9)+'" fill="#160f08" stroke="#110b09" stroke-width="1"/>'+
-         '<circle cx="'+x+'" cy="'+y+'" r="'+radius+'" stroke="currentColor" stroke-width="1.25"/>'+
-         '<circle cx="'+x+'" cy="'+y+'" r="'+(radius*.48)+'" fill="#fff4be"/>';
-     nodes.push(g);
-   }
-   layer.replaceChildren(...nodes);
  }
  let view = null, loading = null, seconds = 0, disabled = false, lastError = '';
  const api = G.V10Island = Object.freeze({
@@ -116,12 +101,15 @@
  }
  #life72 .home86.dark72.isle10 .harbour10 img {filter:brightness(.77) contrast(1.08) saturate(.88)}
  #life72 .home86.isle10 .map87 {width:100%}
- #life72 .home86.isle10 .map87 .leads105{
-   position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
-   fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;
+ #life72 .home86.isle10 .map87 button.mission72{
+   overflow:visible;transform:translate(-50%,-50%)
  }
- #life72 .home86.isle10 .map87 .leads105 g {opacity:.84}
- #life72 .home86.isle10 .map87 .leads105 [data-aim=mission] {opacity:1}
+ #life72 .home86.isle10 .map87 .gate1402{
+   position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:inherit;
+ }
+ #life72 .home86.isle10 .map87 button.mission72:is(:disabled,[aria-disabled=true]) .gate1402{
+   pointer-events:none
+ }
  #life72 .home86.isle10 .map87 button.pier72 {
    font-size:var(--type105,15px);z-index:1;align-items:center;justify-content:center;
    min-width:44px;min-height:44px;gap:0;
@@ -217,7 +205,7 @@
    stop(v);
    v.observer?.disconnect();v.stateObserver?.disconnect();
    v.root.classList.remove('isle10');
-   v.lines.remove();v.wrapper.replaceWith(v.terrain);
+   v.gate.remove();v.wrapper.replaceWith(v.terrain);
    v.canvas.width = v.canvas.height = 1;
    style.remove();
  }
@@ -273,6 +261,7 @@
    if (!v) return;
    const paused = v.root.classList.contains("landing93") || D.hidden || motion?.matches || D.body.classList.contains('ui57-still') ||
      G.Q4J?.state?.reduce || D.querySelector('dialog[open]:not(#life72)');
+   v.gate.toggleAttribute('data-still',!!paused);
    if (paused) stop(v);
    else if (!v.frame) v.frame = G.requestAnimationFrame(tick);
  }
@@ -284,14 +273,15 @@
    const canvas = makeCanvas(1,1),pen = canvas.getContext('2d');
    if (!pen) return;
    wrapper.append(assets.paper,canvas);
-   const lines=D.createElementNS('http://www.w3.org/2000/svg','svg');
-   lines.setAttribute('aria-hidden','true');lines.setAttribute('class','leads105');
+   const gate=D.createElement('span');
+   gate.setAttribute('aria-hidden','true');gate.className='gate1402';
+   pin.append(gate);
    const pins=Array.from(map.querySelectorAll('button.pier72'));
-   const v = view = {map,pin,root,wrapper,canvas,pen,terrain,assets,pins,lines,
+   const v = view = {map,pin,root,wrapper,canvas,pen,terrain,assets,pins,gate,
      ready:false,previous:null,frame:0,interval:1000/(compact?20:30)};
    // The legacy light pass watches direct children of #life72. Inserting
    // the scoped stylesheet there also lets it retire its old canvas.
-   terrain.replaceWith(wrapper,lines);
+   terrain.replaceWith(wrapper);
    root.classList.add('isle10');
    dialog.append(style);
    if (G.ResizeObserver) {

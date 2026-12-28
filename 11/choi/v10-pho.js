@@ -10,12 +10,18 @@
  const clamp=x=>max(0,min(1,x));
  function request(name){
   if(!G.V10Private)return;
+  const local=name==='drain'?G.QDoArt?.tree:name==='market'?G.QDoArt?.market:null;
+  if(local?.naturalWidth)return local;
   if(!plates.has(name)){
    if(plates.size>=2)plates.delete(plates.keys().next().value);
    const im=new Image(); im.decoding='async';
    im.onload=()=>version++;
-   im.onerror=()=>{errors++};
-   im.src='v10-private/'+name+'.webp'; plates.set(name,im);
+   im.onerror=()=>{
+    errors++;
+    im.onerror=()=>{errors++;version++};
+    im.src='net40/nho-'+name+'.webp?v=1402';
+   };
+   im.src='v10-private/'+name+'.webp?v=1402'; plates.set(name,im);
   }
   const im=plates.get(name);return im.complete&&im.naturalWidth?im:null;
  }
@@ -99,11 +105,17 @@
  const label=txt=>txt;
  // Both the pier and the trip reflect the actual opposite bank. Break the
  // reflected print into horizontal bands, compressing distant ripples.
- function bank(c,img,x,w,y,h,bottom,sourceY,t,rows){
+ function bank(c,img,x,w,y,h,bottom,sourceY,t,rows,viewport=w){
   c.save();
-  c.drawImage(img,0,0,img.width,sourceY,x,y-h,w,h+1);
+  // On wide screens continue only the quays. Keep the island and its eye
+  // at the original aspect ratio, even when the sky is shallow.
+  fill(c,0,0,viewport,y,'#130f0c');
+  c.save();
+  c.beginPath();c.rect(x-w*.39,0,w*1.78,y+1);c.clip();
+  band(c,img,0,sourceY,x,y-h,w,h+1,viewport,false);
+  c.restore();
   const water=bottom-y;
-  fill(c,0,y,w,water,'#111911');
+  fill(c,0,y,viewport,water,'#111911');
   c.save();c.translate(x,y);c.scale(1,-1);
   const opacity=c.globalAlpha;
   let top=0;
@@ -119,15 +131,59 @@
    top=end;
   }
   c.restore();
-  wash(c,y,water,w,['#2e37183b','#0b211d5a','#080c0cd1']);
+  wash(c,y,water,viewport,['#2e37183b','#0b211d5a','#080c0cd1']);
+  if(w<viewport){
+   // Fall off into pier shadow at either edge of very wide views.
+   const shade=c.createLinearGradient(x-w*.18,0,x+w*1.18,0);
+   shade.addColorStop(0,'#0b0c09');shade.addColorStop(.2,'#0b0c0900');
+   shade.addColorStop(.8,'#0b0c0900');shade.addColorStop(1,'#0b0c09');
+   fill(c,0,0,viewport,bottom,shade)
+  }
+  c.restore()
+ }
+ // Riveted derrick one pier behind the ropes. Keep its hook off the eye.
+ function crane(c,w,p,x){
+  const k=min(p/345,w/1040,1.22);
+  c.save();c.translate(w*.066-x*.031,p*.887);c.scale(k,k);
+  c.lineJoin='round';c.lineCap='round';
+  function bar(a,b,d,e,r){
+   c.beginPath();c.moveTo(a,b);c.lineTo(d,e);
+   c.lineWidth=r+4;c.strokeStyle='#0e0d09';c.stroke();
+   c.lineWidth=r;c.strokeStyle='#653621';c.stroke();
+   c.lineWidth=1.5;c.strokeStyle='#be8348';c.stroke()
+  }
+  fill(c,-186,-12,284,17,'#0d0c09');fill(c,-186,-11,283,2,'#a56834');
+  for(let i=-74;i<92;i+=18)fill(c,i,-7,3,3,'#90663b');
+  for(const i of [-36,0,36])fill(c,i-5,4,12,23,'#14100c');
+  bar(-40,-12,0,-183,14);bar(40,-12,0,-183,14);
+  bar(-28,-53,26,-95,5);bar(28,-53,-26,-95,5);
+  bar(-32,-106,4,-212,4);bar(4,-212,176,-188,2);
+  for(let j=0;j<6;j++){
+   const a=28*j,b=-112-j*13;
+   bar(a,b,a+28,b-33,4);bar(a+28,b-33,a+28,b-13,4)
+  }
+  bar(-38,-94,178,-177,9);bar(-14,-127,178,-197,8);
+  fill(c,-45,-147,83,48,'#140f09');fill(c,-41,-143,75,37,'#602d1d');
+  for(const i of [-33,-10,13]){
+   fill(c,i,-139,16,19,'#d48937');fill(c,i+1,-137,11,16,'#eeb358');
+   fill(c,i+6,-139,2,19,'#482a15');fill(c,i,-134,16,2,'#482a15');
+   fill(c,i,-115,3,3,'#b37943')
+  }
+  bar(-47,-148,40,-148,5);bar(-49,-103,43,-103,6);
+  bar(174,-191,174,-123,1);bar(181,-191,181,-123,1);
+  fill(c,169,-128,18,15,'#160e0d');fill(c,172,-126,11,6,'#bc7136');
+  c.beginPath();c.moveTo(178,-114);c.bezierCurveTo(178,-103,151,-94,181,-90);
+  c.lineTo(188,-98);c.lineWidth=6;c.strokeStyle='#100c09';c.stroke();
+  shine(c,3,-213,28,28,'#fb612aa4');fill(c,0,-216,6,6,'#ffaf67');
   c.restore()
  }
  function wharf(c,{W:w,plane:p,camX:x,day,project,pics,low}){
-  const width=max(w*1.17,p*2.12),range=(width-w)*.5-32;
+  const line=p*.745;
+  const width=min(max(w*1.12,line*2.83),line*1600/(677-178)),height=width*677/1600;
+  const range=max(0,(width-w)*.5-32);
   const left=(w-width)*.5-min(range,max(-range,x*min(.08,.17*w/1080)));
-  const line=p*.745,height=min(line*1.36,max(line,width*.327));
-  bank(c,pics[1],left,width,line,height,p+2,677,0,low?19:36);
-  wash(c,0,line,w,day?['#8f2c1744','#ee873514','#0000000d']:['#0a070a9a','#28040e45','#0f1a1809']);
+  bank(c,pics[1],left,width,line,height,p+2,677,0,low?19:36,w);
+  wash(c,0,line,w,day?['#3d29293d','#5f362111','#030f111e']:['#0a070a9a','#28040e45','#0f1a1809']);
   const mx=left+.523*width;
   shine(c,mx,line+25,46,56,'#87c42e36');
   for(let i=0;i<83;i++){
@@ -135,6 +191,7 @@
    const y=line+(p-line)*(.09+.86*sin(j)**2);
    fill(c,mx+k*33,y,4+17*cos(j)**2,1.18,i%6?'#aec1555a':'#fff7ac96')
   }
+  crane(c,w,p,x);
   // Mooring ropes sag with distance. Posts share the hero's projection.
   for(let i=-12;i<12;i++){
    const a=project(i*217,-325,54),b=project((i+1)*217,-325,54);
@@ -171,10 +228,11 @@
  // Alternate edges in world space. The turn must stay put while walking
  // through x=0, even if the leftmost visible tile has a negative index.
  function band(c,im,top,srcHeight,sx,y,span,height,w,pole){
+  const ratio=im.naturalWidth/1600,inset=pole?20*ratio:0;
   for(let i=floor(-sx/span);sx+i*span<w;i++){
    const u=sx+i*span,flip=i%2!==0;
    c.save();c.translate(u+(flip?span:0),y);if(flip)c.scale(-1,1);
-   c.drawImage(im,20,top,1560,srcHeight,-.5,0,span+1,height);c.restore();
+   c.drawImage(im,inset,top*ratio,im.naturalWidth-2*inset,srcHeight*ratio,-.5,0,span+1,height);c.restore();
   }
   if(!pole)return;
   for(let x=sx+Math.ceil((-200-sx)/span)*span;x<w+200;x+=span){
@@ -263,22 +321,25 @@
  }
  function mural(c,s,front){
   const {W:w,H:h,plane:p,camX:x,zone,day,zoom}=s;
-  const tw=max(w*1.04,1132,p*2.35)*(1+.24*(zoom-1));
-  const start=(w-tw)*.5-x*.32;
   const cut=[619,622,566,552,622][zone]||620;
+  // Anchor the curb to the floor. On wide displays cut sky only, preserving
+  // the painted landmarks between rows 260 and 550. Tile beyond that.
+  const target=max(w*1.04,h*1.36)*(1+.24*(zoom-1));
+  const height=max(cut-260,min(cut,(p+1)*1560/target));
+  const tw=(p+1)*1560/height,start=(w-tw)*.5-x*.32;
   fill(c,0,0,w,p+2,'#0d0c08');
-  band(c,front,0,cut,start,0,tw,p+1,w,true);
+  band(c,front,cut-height,height,start,0,tw,p+1,w,true);
   if(zone!==2){
    if(day){
-    c.globalCompositeOperation='screen';
     c.globalAlpha=1-dusk;
-    wash(c,0,p*.56,w,['#78280e88','#f79532ce','#ffab3010','#ffab3000']);
-    shine(c,w*.66-x*.08,p*.195,150,86,'#ffd4456a');
+    wash(c,0,p,w,['#49333230','#d9a5580b','#1d312719']);
+    shine(c,w*.66-x*.08,p*.195,150,86,'#ffd44528');
     c.globalAlpha=dusk;
-    wash(c,0,p*.50,w,['#5d050774','#d8110caf','#db130210','#de3d0000']);
-    c.globalAlpha=1;c.globalCompositeOperation='source-over';
+    wash(c,0,p,w,['#19243280','#832f2345','#31221d13','#1024234d']);
+    shine(c,w*.66-x*.08,p*.22,180,67,'#e98d423a');
+    c.globalAlpha=1;
    }else{
-    wash(c,0,p,w,['#030405f5','#070909b3','#10181133','#12231212','#12101000']);
+    wash(c,0,p,w,['#060914ac','#09111263','#10181133','#12231212','#12101000']);
    }
   }
  }
@@ -290,6 +351,12 @@
    c.beginPath();c.rect(0,0,w,p+1);c.clip();
    if(zone===1&&s.pics?.[1]?.naturalWidth){wharf(c,s);return true}
    if(front){mural(c,s,front);return true}
+   // Never show the market behind the foundry while its plate decodes.
+   // The load counter invalidates the still frame, including reduced motion.
+   if(G.V10Private){
+    wash(c,0,p+1,w,['#191512','#34281b','#141e17']);
+    return true;
+   }
    const done=old.apply(this,arguments);
    if(done){
     c.globalCompositeOperation='multiply';fill(c,0,0,w,p,day?'#ffbc73':'#c09972');

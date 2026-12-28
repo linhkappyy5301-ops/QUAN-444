@@ -88,13 +88,13 @@
   opacity:1!important;filter:none!important;transform:none!important;
   background:linear-gradient(0deg,#150e09ed,#130d0633 54%,#1e0f072a),var(--q12-island) center 41%/cover!important
  }
- #life72 .henSky82 {background:linear-gradient(0deg,#100904ef,#2b12051a 65%),url(v10-private/market.webp) 54% center/cover!important}
+ #life72 .henSky82 {background:linear-gradient(0deg,#100904ef,#2b12051a 65%),url(v10-private/market.webp?v=1402) 54% center/cover!important}
  #life72 .henDone82 .henSky82 {background:linear-gradient(0deg,#100904ef,#2b12051a 65%),var(--q12-island) 25% center/cover!important}
  #life72 [data-screen=radio] .l72sky,#life72 [data-screen=studio] .l72sky {
-  background:linear-gradient(0deg,#100d09f2,#2a1f0c5c),url(v10-private/forge.webp) center/cover!important;
+  background:linear-gradient(0deg,#100d09f2,#2a1f0c5c),url(v10-private/forge.webp?v=1402) center/cover!important;
  }
  #life72 [data-screen=story] .l72sky,#life72 [data-screen=result] .l72sky,#prologue444 .ground103{
-  background:linear-gradient(0deg,#100d09dc,#2a1f0c2f 72%,#100c0a99),url(v10-private/pho.webp) 48% center/cover!important;
+  background:linear-gradient(0deg,#100d09dc,#2a1f0c2f 72%,#100c0a99),url(v10-private/pho.webp?v=1402) 48% center/cover!important;
  }
  #life72 .l72scene,#life72 .henStage82 {background:var(--q12-dark)!important}
  #life72 .l72scene .l72glow {display:none!important}
@@ -134,13 +134,13 @@
  #life72 .end86>div{background:var(--q12-iron)!important;border-left-color:var(--q12-clay)!important}
  /* Eight letters of commission and the six activities use the same printing blocks. */
  #life72 :is(.track80,.alley86)>div>button {
-  --p12-crop:26%;--p12-art:url(v10-private/pho.webp);--p12-tone:#3d291960;
+  --p12-crop:26%;--p12-art:url(v10-private/pho.webp?v=1402);--p12-tone:#3d291960;
   color:var(--q12-paper)!important;box-shadow:none!important;border-radius:0!important;
   clip-path:var(--p12-edge);border:1px solid #a46b3fd1!important;
   background:var(--q12-dark)!important;isolation:isolate;position:relative;overflow:hidden
  }
- #life72 :is(.track80,.alley86)>div>button:nth-child(2n){--p12-art:url(v10-private/forge.webp);--p12-tone:#69341c40;--p12-crop:72%}
- #life72 :is(.track80,.alley86)>div>button:nth-child(3n){--p12-art:url(v10-private/market.webp);--p12-tone:#361c1854;--p12-crop:15%}
+ #life72 :is(.track80,.alley86)>div>button:nth-child(2n){--p12-art:url(v10-private/forge.webp?v=1402);--p12-tone:#69341c40;--p12-crop:72%}
+ #life72 :is(.track80,.alley86)>div>button:nth-child(3n){--p12-art:url(v10-private/market.webp?v=1402);--p12-tone:#361c1854;--p12-crop:15%}
  #life72 :is(.track80,.alley86)>div>button:nth-child(4n){--p12-art:var(--q12-island);--p12-crop:82%}
  #life72 :is(.track80,.alley86)>div>button::before {
   content:""!important;position:absolute;inset:0;z-index:-3;pointer-events:none;

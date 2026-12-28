@@ -30,7 +30,7 @@ const QRooms1392=(()=>{
    panel.classList.add('leaf1392');
    panel.setAttribute('aria-label',p.title);
    panel.style.setProperty('--party1392',p.heroes.length);
-   panel.style.setProperty('--sky1392','url("'+p.image+'")');
+   panel.style.setProperty('--sky1392','url("'+p.image+(p.image.startsWith('assets/')?'?v=1402':'')+'")');
   });
   root.classList.add('book1392');
   panels[0].before(bar);

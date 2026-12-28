@@ -16,7 +16,7 @@ body{
  --tint58:#83ecda;
  --frame58:url(assets/hem/radio.webp) 195 275 190 275 / 42px 60px / 0 stretch;
 }
-#app #overlay{background:linear-gradient(112deg,#0b0b0aec,#09080785),url(assets/hem/ton-dan.webp) center / cover no-repeat!important}
+#app #overlay{background:linear-gradient(112deg,#0b0b0aec,#09080785),url(assets/hem/ton-dan.webp?v=1402) center / cover no-repeat!important}
 #app #overlay #titleScreen:not(.hidden){
  --m:min(31.5vw,46.5vh);--g:max(5.15vw,40px);
  display:block;isolation:isolate;position:relative;inset:auto;width:100%;height:100%;
@@ -30,7 +30,7 @@ body{
 #titleScreen .scene58{
  width:max(100vw,177.68dvh);height:max(100dvh,56.28vw);
  margin:auto;left:calc(50% - max(50vw,88.84dvh));right:auto;top:calc(44% - max(44dvh,24.76vw));bottom:auto;
- background:url(assets/hem/ton-dan.webp) center/100% 100% no-repeat;
+ background:url(assets/hem/ton-dan.webp?v=1402) center/100% 100% no-repeat;
 }
 #titleScreen .night58:after{
  content:"";position:absolute;inset:0;

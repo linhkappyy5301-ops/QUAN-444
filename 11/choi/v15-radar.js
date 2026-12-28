@@ -338,7 +338,7 @@ function open(index=0,onClose){
  const find=q=>root.querySelector(q),sight=find('.tank em'),meter=find('.tank i'),score=find('header span');
  const ports=[...root.querySelectorAll('.port')],panels=[...root.querySelectorAll('canvas')];
  const [stage,bio,scope]=panels.map(n=>n.getContext('2d',{alpha:false}));
- const floor=new Image();floor.src=sonar?'v10-private/drain.webp':'v10-private/pho.webp';
+ const floor=new Image();floor.src=sonar?'v10-private/drain.webp?v=1402':'v10-private/pho.webp?v=1402';
  const ctrl=new AbortController(),on=(el,k,f,o={})=>el.addEventListener(k,f,{...o,signal:ctrl.signal});
  let raf=0,last=0,t=0,start=0,end=0,dashAt=-1,wrong=-1,focus=0,hits=0,tries=0,power=.76;
  const p={x:.25,y:.74};

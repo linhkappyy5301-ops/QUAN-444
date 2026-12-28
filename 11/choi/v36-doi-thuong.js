@@ -226,12 +226,6 @@ morning:{ten:'Sáng hôm sau',noi:'QUẬN 444, NGOÀI ĐỜI',nen:'cho',ghe:1,ki
 };
 
 const G0=1000,anh={};function tranh(k){let i=anh[k];if(!i){i=anh[k]=new Image();i.v10Inked=true;i.src=k}return G.Q40Net?.(k)||i}
-const mems=new Map();
-function mem(im){
- let e=mems.get(im.src);if(e)return e;e=D.createElement('canvas');e.width=400;e.height=225;const g=e.getContext('2d');g.imageSmoothingQuality='high';
- const n=D.createElement('canvas');n.width=800;n.height=450;const q=n.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(im,0,0,800,450);g.drawImage(n,0,0,400,225);
- g.globalAlpha=.34;for(const [x,y] of [[1.6,0],[-1.6,0],[0,1.6],[0,-1.6]])g.drawImage(e,x,y);mems.set(im.src,e);if(mems.size>6)mems.delete(mems.keys().next().value);return e;
-}
 let nay=null;
 // 13.6 · Mực khắc cho đồ vật: cùng thớ gạch, cùng nét to nhỏ không đều như nhân vật, không còn mảng màu trơn.
 let vanGo;const CO=88;
@@ -317,10 +311,8 @@ function choi(id,xong){
  function nen(t){
   if(canh.nen==='hien'){G.Q444Sky?.draw(c,H,s,quiet);return}
   if(canh.nen==='ben')return ben(t);if(canh.nen==='trong')return trongCua(t);
-  const im=tranh('v10-private/'+(canh.nen==='pho'?'pho':'market')+'.webp');c.fillStyle='#1a0f0b';c.fillRect(-20,-20,1000,H+40);if(!im.naturalWidth)return;
+  const im=tranh('v10-private/'+(canh.nen==='pho'?'pho':'market')+'.webp?v=1402');c.fillStyle='#1a0f0b';c.fillRect(-20,-20,1000,H+40);if(!im.naturalWidth)return;
   const k=max(960/1600,H/900)*1.02,w=1600*k,h=900*k,y=dat0()-(canh.nen==='pho'?.73:.665)*h;const X=480-w*.42,Y=min(0,max(H-h,y));c.drawImage(im,X,Y,w,h);
-  // 13.6: máy lại gần thì phông mềm đi một chút như ống kính thật, để nét người là nét rõ nhất trên hình.
-  const xa=kep(((cam?.[2]||1)-1.5)/2.2)*.42;if(xa>.02){const mo=mem(im);if(mo){const cu=c.globalAlpha;c.globalAlpha=xa;c.imageSmoothingQuality='high';c.drawImage(mo,X,Y,w,h);c.globalAlpha=cu}}
  }
 // Bến ra cổng: phông của trận Mắt Xanh. Tỉ lệ khoá theo U để chỗ lan can gãy luôn đúng chỗ.
  const kBen=()=>U*.00553;

@@ -13,7 +13,7 @@ html body #app #overlay #titleScreen.ticket74 h1.mark57.brush97:after{display:no
 }
 /* Keep the gift on a full-width row. */
 #skin444.regions75[data-ultimate="xuan-ve"]{
- --water83:#ffb2cc;--dusk83:#4d193555;--stage83:url(assets/ban71/z0a.webp)
+ --water83:#ffb2cc;--dusk83:#4d193555;--stage83:url(assets/ban71/z0a.webp?v=1402)
 }
 html body #skin444.regions75 .skinChoices444[data-member=duy]{
  grid-template-columns:repeat(3,minmax(0,1fr))

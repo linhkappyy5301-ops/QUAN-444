@@ -62,6 +62,10 @@
  };
  const svg=(kind,stamp)=>'<svg xmlns="http://www.w3.org/2000/svg" class="cut107" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false" fill="none" stroke="none" stroke-linejoin="round" stroke-linecap="round">'+
    (stamp?rim:'')+art[kind]+'</svg>';
+ // Captions stay visible even on touch screens. Keep the original longer
+ // descriptions, action names and available shortcuts on the native buttons.
+ const captions={mission:'Chạm Mắt Xanh',goals:'Xem nhiệm vụ',book:'Đọc nhật ký',
+   crew:'Kiếm tiền',forge:'Rèn cả đội'};
  // The letter dispatched by the eye carries the same seal as the map.
  globalThis.V10DispatchSeal=()=>svg('mission',true);
  function print(){
@@ -73,7 +77,14 @@
      // dao98 can renew the old picture when reopening a cached map.
      const slot=b.querySelector('.disc72'),mark=b.querySelector('svg.cut107');
      if(mark&&mark.getAttribute('viewBox')==='-2 -2 68 68')continue;
-     if(slot)slot.innerHTML=svg(key,true);
+     if(slot){
+       slot.innerHTML=svg(key,true);
+       if(captions[key]&&!b.querySelector('.caption1402')){
+         const caption=document.createElement('span');
+         caption.className='caption1402';caption.textContent=captions[key];
+         b.querySelector('strong')?.append(caption);
+       }
+     }
      else{
        const old=b.querySelector(':scope > svg');
        if(old)old.remove();

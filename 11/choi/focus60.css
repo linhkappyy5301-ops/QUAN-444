@@ -91,7 +91,7 @@ body.ui57-compact #app #overlay #dialog .ldHQOptions button{min-height:54px!impo
 #app #overlay #dialog .ldEquip.pack60 button.gear span{font:700 13px/1 var(--face)!important}
 #app #overlay #dialog .ldEquip.pack60 button.gear.selected{box-shadow:inset 0 0 0 2px #95ffdf!important}
 #guide59{width:min(94vw,440px);font:500 16px/1.4 var(--face);padding:20px}
-#guide59 .h60cover{display:flex;gap:16px;align-items:center;justify-content:center;background:linear-gradient(#06080c44,#0005),url(assets/city.webp) center 64% / cover;margin:0 0 10px;height:110px;box-shadow:inset 0 0 23px #050710}
+#guide59 .h60cover{display:flex;gap:16px;align-items:center;justify-content:center;background:linear-gradient(#06080c44,#0005),url(assets/city.webp?v=1402) center 64% / cover;margin:0 0 10px;height:110px;box-shadow:inset 0 0 23px #050710}
 #guide59 .h60cover img{height:88%;max-width:30%;object-fit:contain}
 #guide59 .h60cover h2{font-size:26px;text-shadow:0 2px 4px black}
 #guide59 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}

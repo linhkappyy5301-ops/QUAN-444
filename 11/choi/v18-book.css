@@ -23,7 +23,7 @@
 #book18 [data-look]{display:flex;align-items:center;justify-content:space-between;gap:.3em;text-align:left;flex-shrink:0}
 #book18 [data-look] small{flex-shrink:0}
 #book18 section{display:grid;grid-template-rows:1fr auto;min-height:0;background:#130b06;overflow:auto}
-#book18 .art18{position:relative;background:radial-gradient(ellipse,#18100939,#0d0604b9),url(v10-private/forge.webp) center 55%/cover;min-height:76px}
+#book18 .art18{position:relative;background:radial-gradient(ellipse,#18100939,#0d0604b9),url(v10-private/forge.webp?v=1402) center 55%/cover;min-height:76px}
 #book18 canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #book18 .facts18{padding:.56em .8em;color:#3a2013;background:var(--q12-card);clip-path:var(--q12-edge)}
 #book18 h3{--heading106:#83250f;font-size:1.12em;color:var(--heading106)}
