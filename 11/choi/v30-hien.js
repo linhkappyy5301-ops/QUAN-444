@@ -95,8 +95,14 @@
   })(last);
  }
  function portrait(i){
-  if(i>=6)return 'v27/'+chars[i].key+'/stand.webp';
-  return ['v10-private/team15/duy.png','v10-private/team15/dung.png','v10-private/team15/linh.png','assets/duo72/thien.idle.webp','assets/duo72/khang.idle.webp','assets/ghost/idle.webp'][i];
+  const figure=sheet.querySelector('figure'),art=G.QPortrait1421;
+  // One slot, two people. Reuse the same standing art as the roster.
+  if(i===8)figure.classList.add('duo30');
+  for(const alt of i===8?[false,true]:[false]){
+   const im=new Image();im.alt='';
+   im.onerror=()=>{im.onerror=()=>im.remove();im.src=art.icon(i,alt)};
+   im.src=art.stand(i,alt);figure.append(im);
+  }
  }
  function show(){
   timer=0;
@@ -105,11 +111,13 @@
   if(!ok){timer=setTimeout(show,500);return}
   const i=queue.shift(),c=chars[i],kit=G.Q999?.desc?.[i]||[];
   sheet.style.setProperty('--ink30',c.color);
-  sheet.innerHTML='<header><span>Gia nhập đội</span><b>'+G.Q75.count+' / '+chars.length+'</b></header><div class="than30"><figure><i aria-hidden="true"></i><img alt="" src="'+portrait(i)+'"></figure><section>'+
-   '<small>'+esc(c.role)+'</small><h2 id="tuongTen30">'+esc(c.name)+'</h2><q>'+esc(lines[i])+'</q><p>'+esc(style[i])+'</p>'+
+  sheet.innerHTML='<header><span>Gia nhập đội</span><b>'+G.Q75.count+' / '+chars.length+'</b></header><div class="than30"><figure><i aria-hidden="true"></i></figure><section>'+
+   '<small>'+esc(c.role)+'</small><h2 id="tuongTen30">'+esc(c.name)+'</h2>'+
+   (lines[i]?'<q>'+esc(lines[i])+'</q>':'')+(style[i]?'<p>'+esc(style[i])+'</p>':'')+
    '<ul>'+kit.map((k,j)=>'<li><kbd>'+(j?'I':'U')+'</kbd><div><b>'+esc(k.name)+'</b><span>'+esc(k.text.split('. ')[0].replace(/\.$/,''))+'.</span></div></li>').join('')+
    '<li><kbd>Q</kbd><div><b>'+esc(c.evolution)+'</b><span>Hóa thân khi đánh đầy thanh lực.</span></div></li><li><kbd>1</kbd><div><b>'+esc(c.support)+'</b><span>Chiêu khi đứng ở vị trí hỗ trợ.</span></div></li></ul></section></div>'+
    '<footer><button type="button" data-t30="team">Xếp vào đội</button><button type="button" data-t30="ok" class="chinh30">Quá đã, chơi tiếp</button></footer>';
+  portrait(i);
   sheet.onclick=e=>{const b=e.target.closest('[data-t30]');if(!b)return;finish();if(b.dataset.t30==='team')G.Q75.openTeam(()=>{})};
   (D.fullscreenElement||D.body).append(sheet);clearKeys();sheet.showModal();
   sheet.querySelector('.chinh30').focus({preventScroll:true});

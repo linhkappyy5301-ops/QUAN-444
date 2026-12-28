@@ -479,7 +479,10 @@
   return true;
  }
  function equip(i,j,id){
-  if(!resting()||!validSlot(i,j)||id!==null&&!got(id))return false;
+  // Applying a costume removes borrowed skills from that actor. Do not
+  // permit purchases or equipping a new sample in the mission draft.
+  const dressing=id===null&&mode==='brief'&&G.Q75Team?.active&&!G.Q59Tap?.active;
+  if((!resting()&&!dressing)||!validSlot(i,j)||id!==null&&!got(id))return false;
   const previous=s.gear[i];
   s.gear[i]=id===null?null:{slot:j,id};
   if(!save()){s.gear[i]=previous;return false}

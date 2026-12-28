@@ -128,8 +128,8 @@ const TIPS=[
  ['Hóa thân đúng lúc','Đánh trúng ít nhất 4 đòn và nạp đầy lực để hóa thân 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
  ['Thêm đồng đội','Linh tự vào đội sau 2 kèo Săn quái thắng lợi. Để có Dũng, thắng thêm 2 kèo và quét trúng ít nhất một quái hoặc vật chứng trong mỗi kèo.'],
  ['Xưởng Sắt',()=>'Nhặt lọ và quét dấu vết để lấy tiêu bản. Săn ảnh và đào ở B3 cũng có thưởng. Rèn lần đầu cho mỗi người tăng 3% máu cả đội. Sổ loài vẫn giữ mọi mẫu đã ghi.'],
- ['Tiêu bản trong kèo',()=>'Tiêu bản lượm trong kèo chỉ vô túi khi chốt thắng. Mang Túi cứu thương thì '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
- ['Ống kính phân tích','Quét 6 dấu vết khác nhau và thắng kèo để nhận ống kính miễn phí trong kho.'],
+ ['Tiêu bản trong kèo',()=>'Tiêu bản lượm trong kèo chỉ vô túi khi chốt thắng. Mỗi kèo có sẵn túi cứu thương. Muốn dùng sớm, '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
+ ['Đổi trang phục','Chọn kèo săn, chạm người dẫn đội hoặc hỗ trợ rồi chọn Đổi skin. Mặc bộ đã mở, đóng tủ và bấm Vào trận.'],
  ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
 ];
 

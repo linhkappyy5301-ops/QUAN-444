@@ -307,7 +307,7 @@ ldBoard=function(reroll=true,filter=null){
   dealTier87=tier;
   try{ldBoard(true,filter)}finally{dealTier87=0}
  };
- if(intro68&&!LD.completed)$('intro68').onclick=()=>ldBrief({...intro68,quick60:true});
+ if(intro68&&!LD.completed)$('intro68').onclick=()=>accept({c:{...intro68,quick60:true}});
  $('boardMore60').onclick=()=>{
   const a=$('dialog').classList.toggle('aux60');
   $('boardMore60').textContent=a?'‹ Hợp đồng':more;
@@ -317,6 +317,9 @@ ldBoard=function(reroll=true,filter=null){
   if(mode!=='board'||board!==ldOffers)return;
   if(offer.t){W.Q72Life.take86(offer.t.i,offer.huntPay);return}
   W.Q59Sound?.play('leaf');ldBrief(offer.c);
+  // Stage the dossier and calendar without spending a shift. A cancelled
+  // draft goes straight back to this hand, never through the equipment shop.
+  if(mode==='brief'&&ldContract===offer.c)ldDeploy({backToBoard:true});
  };
  hand.forEach((o,i)=>$('ldOffer'+i).onclick=()=>accept(o));
  $('allRanks').onclick=()=>ldBoard(true);R.forEach((x,i)=>{if(i<=cap)$('hdRank'+i).onclick=()=>ldBoard(true,x)});
@@ -354,15 +357,11 @@ ldBrief=function(c){
    (mission?.detail?'<p>'+mission.detail+'</p>':'')+
    '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+(mission&&tip?'<p>'+tip+'</p>':'')+
    (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+
-   '<p>Thưởng thêm · '+bonus+'</p><p>Chiến lợi phẩm · Tiêu bản và tiêu bản</p></details>';
+   '<p>Thưởng thêm · '+bonus+'</p></details>';
  const a=W.Q4J?.assignment?.(c);
- const ready=a&&W.Q75?.launchReady&&W.Q75.unlocked(chosen);
  const side=a?'<div class="style792"><b>'+a.hint+'</b><span>+'+W.Q4J.stylePoints+' điểm nhịp</span></div>':'';
- const label=['QUÁI! lêDUY','Khứa Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][chosen];
- const gear=LD_GEARS[LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit'];
- const fast=ready?'<button id="ready792" type="button"><b>Vào trận</b><span>'+label+' · '+gear.name+'</span></button>':'';
- ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra+fast,[[ready?'ĐỔI ĐỒ & ĐỘI':'CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
- if(ready)$('ready792').onclick=()=>W.Q75.launchReady(c);
+ ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra,
+  [['XẾP ĐỘI',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
 };
 const API={H,R,EVT,MOD,recruit1393,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
 })();

@@ -1,6 +1,12 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.2.2** · Bản thử tỉ lệ nhân vật · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.2.3** · Bản thử nhận kèo và xếp đội · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+
+## 14.2.3 · Chọn kèo, xếp đội, vào trận
+
+- Nhấn một hồ sơ săn quái để xếp đội. Chạm người dẫn hoặc hỗ trợ rồi chọn **Đổi skin** (phím D). Chọn bộ đã mở, bấm **Trang bị** và đóng tủ. Trang phục đã mặc được lưu ngay. Bấm **Vào trận** (S) để chốt đội, hoặc **Trở lại** để giữ ba hồ sơ và không tốn lượt. Nút hạng kèo mở mục tiêu và điều kiện.
+- Mỗi kèo có một túi cứu thương miễn phí. Dùng bằng phím H hoặc nút túi để hồi 35 HP. Túi tự dùng dưới 40% HP nếu còn. Kho giữ danh sách đồ đã mua ở bản cũ. Bỏ mua và chọn trang bị đi săn. Các việc lẻ và lối tắt vào nhanh giữ nguyên.
+- Đài Rỉ Sét nhỏ hơn, vẫn giữ vùng chạm. Màn gia nhập dùng đúng hình An và U Nhi cùng khung và hình Giấc Mơ Có Thật, có chân dung dự phòng khi ảnh không tải được.
 
 ## 14.2.2 · U Nhi, An và Giấc Mơ Có Thật
 

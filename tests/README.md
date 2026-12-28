@@ -6,11 +6,12 @@ Chỉ chạy khi mở việc. Mỗi lần chạy dùng Chromium với hồ sơ k
 
 | Khi cần | Lệnh từ thư mục gốc |
 | --- | --- |
+| Kiểm tra gia nhập, nút đài, xếp đội và đổi trang phục trước trận | `bash tests/chay.sh join1423 ui142 keo1423` |
 | Đo lại tỉ lệ, hình đứng và chân dung ở 5 cỡ màn hình | `bash tests/chay.sh tile444` |
 | Kiểm tra cả điều hướng, trang phục và giao diện trong trận | `bash tests/chay.sh doi1403 portrait1421 portrait1421-skins portrait1421-battle tile444` |
 | Trước khi giao bản chơi | `bash tests/chay.sh` |
 
-Lệnh đầy đủ kiểm tra cú pháp, so bản gom với mã nguồn và chạy 21 bài. Thiếu tệp, tệp trống, hết 300 giây cho một bài hoặc có lỗi đều trả mã thoát khác 0. Trình chạy tiếp tục thu kết quả các bài khác. Nếu chạy lại, ghi cả lỗi lần đầu và điều kiện đã thay đổi.
+Lệnh đầy đủ kiểm tra cú pháp, so bản gom với mã nguồn và chạy 23 bài. Thiếu tệp, tệp trống, hết 300 giây cho một bài hoặc có lỗi đều trả mã thoát khác 0. Trình chạy tiếp tục thu kết quả các bài khác. Nếu chạy lại, ghi cả lỗi lần đầu và điều kiện đã thay đổi.
 
 Cần Bash, GNU timeout, Python 3, Node.js, Playwright và Chromium. Dùng `npm install --prefix tools` theo hướng dẫn dự án. Cần đảm bảo `node -p "require.resolve('playwright')"` tìm được Playwright. Có thể dùng `CHROMIUM_PATH` để trỏ đến trình duyệt sẵn có. Khi thay mã game, chạy `python3 tools/gom.py` trước khi kiểm tra. Không tự chạy lại lệnh gom để che sai khác khi đang kiểm tra bản giao.
 

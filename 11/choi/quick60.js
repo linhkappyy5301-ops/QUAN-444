@@ -127,7 +127,6 @@
   if(mode!=='menu'||ldAccepted||G.Q444StreetHub?.active||G.Q59Tap?.active)return;
   ldStopVoice();clearKeys();u4Cancel();u4Expand(false);
   if(!Number.isInteger(chosen)||!chars[chosen]||(G.Q75&&!G.Q75.unlocked(chosen)))chosen=G.Q75?.main??0;
-  if(!LD.equipment.includes(ldGearChoice))ldGearChoice='medkit';
   main.blur();by('titleScreen').classList.add('hidden');
   ldBoard(resume!==true);
  }

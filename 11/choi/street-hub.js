@@ -21,7 +21,7 @@ const landmarks=[
  {id:'hq',x:218,y:200,name:'TRỤ SỞ 444',prop:'nha-pho',color:'#e3c28e',kind:'service',desc:'Hồ sơ và đội hình'},
  {id:'skin',x:1090,y:198,name:'TIỆM TRANG PHỤC',prop:'nha-pho',color:'#cf9bdf',kind:'service',desc:'Bộ sưu tập skin'},
  {id:'upgrade',x:212,y:799,name:'XƯỞNG SẮT',prop:'sua-xe',color:'#efa366',kind:'service',desc:'Nâng chỉ số và luyện chiêu'},
- {id:'gear',x:1110,y:804,name:'KHO TRANG BỊ',prop:'chot-bao-ve',color:'#82cbbd',kind:'service',desc:'Mua và quản lý trang bị'},
+ {id:'gear',x:1110,y:804,name:'KHO TRANG BỊ',prop:'chot-bao-ve',color:'#82cbbd',kind:'service',desc:'Xem túi cứu thương và đồ đã sở hữu'},
  {id:'rice',x:621,y:193,name:'CƠM TẤM CÔ TƯ',prop:'com-tam',color:'#e2b57a',kind:'talk',desc:'Quán cơm khuya',line:'Quán cơm khuya'},
  {id:'bread',x:1540,y:503,name:'BÁNH MÌ NÓNG',prop:'banh-mi',color:'#e2b57a',kind:'talk',desc:'Ghé xe bánh mì',line:'Ghé xe bánh mì'},
  {id:'radio',x:1500,y:792,name:'TRẠM RADIO',prop:'chot-bao-ve',color:'#8fc6ba',kind:'talk',desc:'Nghe tin khu phố',line:'Nghe tin khu phố'},

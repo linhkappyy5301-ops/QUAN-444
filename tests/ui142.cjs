@@ -15,13 +15,20 @@ async function start(p,url){
  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();Q98Save.local.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}))});
  await p.reload();await p.waitForFunction(()=>Q75Team&&Q72Life&&Q77Acc?.account&&Q30Coach,null,{timeout:70000});
  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu()});
- await p.waitForTimeout(350);assert.match(await p.title(),/14\.2\.[012]\b/);
+ await p.waitForTimeout(350);assert.match(await p.title(),/14\.2\.[0123]\b/);
 }
 async function shot(p,id){if(process.env.PREVIEW_DIR){fs.mkdirSync(process.env.PREVIEW_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.PREVIEW_DIR,p.viewportSize().width+'x'+p.viewportSize().height+'-'+id+'.png')})}}
 async function radio(p){
  await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu();chosen=0;ldBoard()});
  await p.waitForSelector('#tune15');await pause(300);
- await visible(p,'#tune15',40);assert.match(await p.locator('#tune15').innerText(),/Đài rỉ sét/i);await shot(p,'board');
+ const target=await visible(p,'#tune15',44);
+ const dial=await p.locator('#tune15').evaluate(el=>{
+  const r=el.getBoundingClientRect(),label=el.querySelector('span').getBoundingClientRect(),key=el.querySelector('kbd')?.getBoundingClientRect();
+  return {h:el.clientHeight,fit:el.scrollWidth<=el.clientWidth+1&&(!key?.width||key.left>=label.right),
+   hit:[r.top+3,r.bottom-3].every(y=>el.contains(document.elementFromPoint(r.left+r.width/2,y)))};
+ });
+ assert.ok(dial.hit&&dial.fit&&dial.h<=34&&target.w<=(p.viewportSize().width<900?110:150),'Đài gọn, chạm được cả mép '+JSON.stringify({target,dial}));
+ assert.match(await p.locator('#tune15').innerText(),/Đài rỉ sét/i);await shot(p,'board');
  const before=await p.evaluate(profile);
  await p.locator('#tune15').click();await p.waitForSelector('#radio15[open]');
  for(let j=0;j<3;j++){

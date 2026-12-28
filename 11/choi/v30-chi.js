@@ -129,10 +129,10 @@
    ['#ldOffer0','the','Ba hồ sơ','Chữ cái là độ khó, F dễ nhất, S khó nhất. Màu càng sáng thì càng khó và thưởng càng lớn.'],
    ['#harder68','trum','Kèo khó hơn','Thưởng cao hơn, nhưng thua thì mất tiền và vào lượt sau thiếu máu.'],
    ['#draw87','boc','Bốc lại','Không ưng thì bốc lại. Miễn phí.']]],
-  ['brief',()=>mode==='brief'&&by('ready792')&&!D.querySelector('dialog[open]')&&by('dialog'),[
+  ['brief',()=>mode==='brief'&&by('db0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['.goals60','tieu','Mục tiêu','Làm đủ mấy ô này rồi ra cổng là thắng.'],
-   ['#ready792','cong','Vào trận','Dùng đội và đồ hiện tại. Muốn đổi thì bấm nút bên cạnh.']]],
-  ['doi',()=>dlg('doi75'),[
+   ['#db0','cong','Xếp đội','Đổi người và trang phục trước khi vào trận.']]],
+  ['doi',()=>!dlg('skin444')&&!dlg('dossier75')&&dlg('doi75'),[
    ['.seats75','goi','Ba vị trí','Một người dẫn do bạn điều khiển. Hai người hỗ trợ, gọi ra khi cần.'],
    ['.zones75','goi','Chọn người','Bấm vị trí trước, rồi bấm người muốn đưa vào. Có ổ khóa thì bấm để xem cách mở.']]],
   ['ket',()=>mode==='end'&&by('next30')&&!D.querySelector('dialog[open]')&&by('dialog'),[
@@ -154,7 +154,7 @@
    ['#hqUpgrade','bup','Nâng cấp','Tăng máu và công cho người đang chọn. Tốn tiền và tiêu bản.'],
    ['#train78btn','chieu','Luyện chiêu','Nâng cấp chiêu U, I và chọn nhánh luyện cho người đang chọn.'],
    ['#hqSkin','hoa','Trang phục','Mỗi bộ có thử thách riêng. Mở ra là được chiêu mới để gắn vào ô U, I.'],
-   ['#hqBag','kho','Kho đồ','Mua giày, áo giáp, ống kính. Chọn một món trước khi vào trận.']]],
+   ['#hqBag','kho','Kho đồ','Mỗi kèo có sẵn một túi cứu thương miễn phí. Dưới 40% máu, túi tự hồi 35 HP.']]],
   ['ren2',()=>dlg('forge16'),[
    ['#strike16','bup','Nâng chỉ số','Bên trên là máu, công trước và sau khi rèn. Bấm hai lần để rèn, lần đầu chưa trừ tiền.'],
    ['[data-path=skills]','chieu','Nâng chiêu','Vào đây để tăng cấp chiêu U và I. Khác với nâng chỉ số.'],

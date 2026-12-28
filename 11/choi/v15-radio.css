@@ -1,15 +1,20 @@
 @layer q12-board{
 #app #dialog.ldBoard .say71>b{width:100%!important;gap:.34em}
+/* A 32px radio face inside a larger touch target, including on scaled boards. */
 #app #dialog.ldBoard #tune15{
- margin:0!important;position:relative!important;display:flex!important;align-items:center;gap:.28em;
- min-width:0!important;width:max-content!important;max-width:100%!important;min-height:44px!important;height:auto!important;
- padding:.25em .65em!important;border:1px solid #ca954f!important;background:var(--iron14,#281d12)!important;
- box-shadow:0 2px 0 #080705!important;border-radius:3px!important;color:#f4dfa1!important;
- font:400 clamp(15px,min(1.8vw,3.2dvh),25px)/1.1 BangDo444,sans-serif!important;
- white-space:nowrap!important;cursor:pointer;letter-spacing:.01em!important;touch-action:manipulation;
- & svg{width:1.4em!important;height:1.3em!important}
- &::after{content:'›';margin-left:.3em;font-size:1.25em;color:#ffe3a0}
- &:is(:focus-visible,:hover){outline:2px solid #fae7af!important;background:#85341b!important}
+ --air15:7px;
+ margin:0!important;position:relative!important;display:flex!important;align-items:center;align-self:flex-start!important;flex-shrink:0!important;gap:.26em!important;
+ min-width:0!important;width:max-content!important;max-width:100%!important;min-height:calc(32px + 2 * var(--air15))!important;height:auto!important;
+ padding:0 .52em!important;border:0 solid transparent!important;border-block-width:var(--air15)!important;
+ background:linear-gradient(130deg,#78502c,#362719 65%,#271810) padding-box!important;
+ box-shadow:inset 0 0 0 1px #e4b96c,inset 0 0 0 3px #2b1c10!important;border-radius:3px!important;color:#ffefc5!important;
+ font:400 clamp(14px,min(1.5vw,2.6dvh),19px)/1.18 ButDe444,BangDo444,sans-serif!important;
+ white-space:nowrap!important;cursor:pointer;letter-spacing:.01em!important;touch-action:manipulation;pointer-events:auto!important;
+ & svg{width:1.2em!important;height:1.1em!important}
+ & span:not(.keyHint59){display:inline!important;font:inherit!important;letter-spacing:0!important}
+ & .keyHint59{position:static!important}
+ &:not(:has(.keyHint59))::after{content:'›';font-size:1.18em;color:#ffe3a0}
+ &:is(:focus-visible,:hover){outline:2px solid #fae7af!important;background:#85341b padding-box!important}
 }
 #radio15{
  & .keyHint59{display:none!important}
@@ -146,8 +151,6 @@
 }
 }
 @layer q12-board{
- #app #dialog.ldBoard #tune15 span:not(.keyHint59){display:inline!important;font:inherit!important;letter-spacing:0!important}
- #app #dialog.ldBoard #tune15{pointer-events:auto!important}
  #radio15{
   & .slot15{
    border-color:#100c08!important;border-width:clamp(2px,.7cqh,5px) clamp(4px,1.1cqh,9px)!important;
@@ -189,12 +192,6 @@
 /* 14.2: the receiver is a labelled destination, not a tiny speaker badge.
    Keep the handcrafted radio cabinet; give controls real touch surfaces. */
 @layer q12-board{
- #app #dialog.ldBoard #tune15{
-  align-self:flex-start!important;flex-shrink:0!important;gap:.4em!important;color:#ffefc5!important;
-  background:linear-gradient(130deg,#78502c,#362719 65%,#271810)!important;
-  border:1px solid #e4b96c!important;box-shadow:inset 0 0 0 2px #2b1c10,0 2px #0c0907!important;
-  font-family:ButDe444,BangDo444,sans-serif!important;line-height:1.18!important;
- }
  #radio15{
   & header{top:7%;height:14.5%}
   & header>div{gap:2px}
@@ -228,7 +225,7 @@
   #radio15 footer{top:86.5%;height:10%}
  }
  @media(max-width:700px) and (orientation:portrait){
-  #app #dialog.ldBoard #tune15{font-size:15px!important;min-height:52px!important}
+  #app #dialog.ldBoard #tune15{--air15:10px}
   #app #dialog.ldBoard:not(.aux60) .live107{min-height:144px!important;padding-block:5px 8px!important}
   #app #dialog.ldBoard:not(.aux60) .ldContractGrid{margin-block:6px!important;gap:6px!important}
  }

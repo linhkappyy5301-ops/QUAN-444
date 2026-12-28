@@ -5,7 +5,7 @@ bai=("$@")
 if (( $# == 0 )); then
   bai=(doithuong118 diban114 v30 dung11 net1141 anhsang131 ro132 net133
        sua134 muot135 soi136 gon137 chieu138 nhe138 doi1403 polish141 ui142
-       portrait1421 portrait1421-skins portrait1421-battle tile444)
+       portrait1421 portrait1421-skins portrait1421-battle tile444 join1423 keo1423)
 fi
 
 log=$(mktemp) || exit 1

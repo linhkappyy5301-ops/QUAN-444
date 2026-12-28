@@ -62,6 +62,10 @@
  const uiSel='button,summary,a[href],select,input:not([type=hidden]),[role=button],[tabindex="0"]';
  function current(){
   if(mode==='entry69'||mode==='case77'||mode==='route786'||by('tour788'))return null;
+  // Opening the wardrobe from a draft creates a second modal. Route keys
+  // to the foreground layer even though the team is first in DOM order.
+  if(!help.open&&by('doi75')?.open&&by('skin444')?.open)
+   return doc.activeElement?.closest('dialog[open]:not(#doi75)')||by('skin444');
   const native=help.open?help:by('mission991')?.open?by('mission991'):doc.querySelector('dialog[open]');
   if(native)return native;
   if(mode==='perk')return by('a5perk');
@@ -82,7 +86,7 @@
    }
    put('p',controls.find(b=>b.classList.contains('try27')));
    put('[',get('doi75Prev'));put(']',get('doi75Next'));put('a',get('doi75All'));
-   put('t',get('doi75Aid'));put('s',get('doi75Confirm'));
+   put('d',get('doi75Dress'));put('t',get('doi75Aid'));put('s',get('doi75Confirm'));
   }
   let back=map.get('Escape');
   if(mode==='encounter5'&&root.querySelector('.benefit61')){
@@ -96,7 +100,7 @@
    else back=db.slice().reverse().find(b=>/^(QUAY|TRỞ|VỀ|ĐỂ SAU|ĐI TIẾP|ĐÓNG|TIẾP TỤC|THÔI|HỦY|DỪNG ĐẤU|RỜI KHỎI|KHÔNG MUA)/i.test(b.textContent.trim()));
    put('Escape',back);
   }
-  const def=get('next30')||get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
+  const def=get('next30')||get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('db0')||controls[0];
   const used=new Set(map.values());
   let pool=root.id==='doi75'?'abcdefghijklmnopqrstuvwxyz':mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   if(root.querySelector('#train78'))pool=pool.replace(/[36]/g,'');
@@ -156,7 +160,7 @@
   let list=controls,from=active;
   if(root.id==='doi75'&&(key==='ArrowUp'||key==='ArrowDown')){
    const cards=controls.filter(b=>b.dataset.hero!=null);
-   const rows=[controls.filter(b=>b.matches('.try27,#doi75Aid')),controls.filter(b=>b.dataset.seat!=null),
+   const rows=[controls.filter(b=>b.matches('.try27,#doi75Brief,#doi75Aid')),controls.filter(b=>b.dataset.seat!=null),
     controls.filter(b=>b.closest('.area75')),cards.slice(0,5),cards.slice(5),controls.filter(b=>b.closest('footer'))].filter(line=>line.length);
    const i=rows.findIndex(line=>line.includes(active));
    if(i>=0){

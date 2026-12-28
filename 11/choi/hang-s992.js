@@ -106,17 +106,10 @@
    note.textContent=summary(chosen)+(ok&&pressure(chosen)?' · '+pressure(chosen):'');
    details.querySelector('summary')?.after(note);
   }
-  const quick=D.getElementById('ready792'),gear=D.getElementById('db0');
-  if(quick){
-   const title=quick.querySelector('b'),label=quick.querySelector('span:not(.keyHint59)');
-   if(title)title.textContent=ok?'Thử hạng S':'Hạng S khóa';
-   if(label)label.textContent=summary(chosen);
-   if(!ok)quick.onclick=()=>show(c,chosen);
-   quick.title=summary(chosen);
-  }
-  if(gear&&!eligible().length){
-   gear.textContent='ĐIỀU KIỆN HẠNG S';gear.onclick=()=>show(c,chosen);
-  }else if(gear&&!quick)gear.textContent=ok?'XẾP ĐỘI S · NÊN ĐỦ 5 CẤP VÀ 5 NHÁNH':'XẾP ĐỘI HẠNG S';
+  const team=D.getElementById('db0');
+  if(team&&!eligible().length){
+   team.textContent='ĐIỀU KIỆN HẠNG S';team.onclick=()=>show(c,chosen);
+  }else if(team)team.textContent='XẾP ĐỘI HẠNG S';
   return out;
  };
 })();

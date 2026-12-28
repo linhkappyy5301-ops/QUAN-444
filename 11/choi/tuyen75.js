@@ -226,26 +226,24 @@
   state.bench=supports(i);ldSave();return true;
  }
  // The entry movie snapshots the leader. Select the full crew before
- // starting it, while the equipment / retry view can still be cancelled.
- function openTeam(done,deploying=false){
+ // starting it. Discard a draft without spending a shift or changing the roster.
+ function openTeam(done,deploying=false,onBack){
   if(!G.Q75Team||G.Q75Team.active||mode==='play'||mode==='entry69'||G.Q59Tap?.active)return false;
   const i=unlocked(chosen)?chosen:state.main;
   const focus=document.activeElement;
-  G.Q75Team.open({main:i,supports:supports(i),confirmLabel:deploying?'Vào trận':'Lưu đội',
+  return G.Q75Team.open({main:i,supports:supports(i),mission:deploying?ldContract:null,confirmLabel:deploying?'Vào trận':'Lưu đội',
    rankS:deploying&&G.QRank992?.required(ldContract),
    onConfirm:(lead,bench)=>{
     if(deploying&&G.QRank992&&!G.QRank992.show(ldContract,lead))return;
     if(!choose(lead,bench))return;
     if(typeof done==='function')done(lead);
     else if(mode==='select')$('pick'+lead)?.click();
-   },onCancel:()=>{if(focus?.isConnected)focus.focus()}});
-  return true;
+   },onCancel:()=>{if(onBack)onBack();else if(focus?.isConnected)focus.focus()}});
  }
  const deploy=ldDeploy;
  let ready=null;
  function launchReady(c){
   if(!c||c!==ldContract||mode!=='brief'||ldAccepted||!unlocked(chosen)||G.Q75Team?.active)return;
-  if(!LD.equipment.includes(ldGearChoice))ldGearChoice='medkit';
   ready=c;
   try{return ldDeploy()}finally{ready=null}
  }
@@ -266,7 +264,10 @@
    if(choose(chosen,supports(chosen)))return go(chosen);
    return;
   }
-  if(!openTeam(go,true))return go(chosen);
+  const back=args[0]?.backToBoard&&phase==='brief'?()=>{
+   if(mode===phase&&contract===ldContract&&!ldAccepted)ldBoard(false);
+  }:null;
+  openTeam(go,true,back);
  };
  G.Q75=Object.freeze({regions,order,pin,setPin,unpin,restoredDung,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
   region:i=>{const z=regions.find(a=>a.heroes.includes(i));return !z?'':z.name===z.district?z.name:z.district+' · '+z.name},enemyDamage,scanned,action,settle,

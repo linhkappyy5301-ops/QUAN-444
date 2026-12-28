@@ -302,3 +302,32 @@ body:not(.ui57-contrast) #doi75 .desk75 .zones75:not(.all75)::before{
  #doi75 .pick75{font-size:14px}
  #doi75 #doi75All{padding-inline:6px;margin-left:0}
 }
+
+/* A hunt uses the same roster, with the wardrobe within thumb reach. */
+#doi75.hunt75 footer{grid-template-columns:1fr 1.1fr 1.45fr}
+#doi75.hunt75 footer button{min-width:0;min-height:44px;padding-inline:3px;white-space:nowrap}
+#doi75.hunt75 #doi75Brief,#doi75.hunt75 #doi75Dress{
+ gap:.32em;background:var(--grain444),#253029;color:#ffdda0;border:1px solid #b18454
+}
+#doi75.hunt75 #doi75Brief{padding:3px .55em;min-height:40px;font-size:1em}
+#doi75.hunt75 #doi75Guide{color:#f1d6a5;overflow-wrap:anywhere}
+#doi75.hunt75 #doi75Dress:disabled{opacity:.58}
+#dossier75{
+ box-sizing:border-box;margin:auto;padding:clamp(14px,4vw,24px);width:min(92vw,460px);max-height:85dvh;overflow:auto;
+ color:#ffebc7;background:var(--grain444),#1a1612;border:2px solid #be8755;font:18px/1.3 var(--face);text-align:left
+}
+#dossier75::backdrop{background:#080603c9}
+#dossier75 h2{font:26px/1.12 Hem444Panel,var(--face);color:#ffb885;margin:0 0 12px}
+#dossier75 strong{color:#b9e595}
+#dossier75 p{font:inherit;margin:.6em 0;color:inherit;text-align:left}
+#dossier75 button{width:100%;min-height:44px;background:#a23b20;color:#ffedc4;border:1px solid #efaf72;font:inherit}
+@media(max-width:440px),(max-height:420px){
+ #doi75.hunt75 footer button{font-size:clamp(14px,4.4vw,18px);letter-spacing:0}
+ #doi75.hunt75 #doi75Confirm{gap:.2em}
+ #doi75.hunt75 #doi75Brief{min-height:36px}
+}
+@media(max-width:360px){
+ #doi75.hunt75 #doi75Confirm svg{display:none}
+ #doi75.hunt75 #doi75Aid{padding-inline:3px}
+ #doi75.hunt75 h2{font-size:23px}
+}

@@ -132,7 +132,7 @@
    const lead=globalThis.Q75?.main??lastTrip?.leader??0;
    say(lead<3?lead:0);
    const names={
-     hqMissions:['Chọn đội','Đội hình và tập luyện','map'],hqBag:['Kho đồ',LD.equipment.length+' trang bị','bag'],
+     hqMissions:['Chọn đội','Đội hình và tập luyện','map'],hqBag:['Kho đồ','Túi cứu thương miễn phí','bag'],
      hqCards:['Bàn bài',LD.cards.length+' lá bài','cards'],
      hqFriends:['Quan hệ','Cư dân','book'],hqHome:['Về đảo','Quận 444','home']
    };
