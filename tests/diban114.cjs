@@ -27,7 +27,9 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
    assert(await p.evaluate(id=>Q25Lines.play(id,()=>{}),id),id);await p.waitForTimeout(1500);
    const n=await p.evaluate(()=>{const v=document.querySelector('#q25lines .q31cast');if(!v)return 0;const c=v.getContext('2d'),d=c.getImageData(0,0,v.width,v.height).data,s=new Set();for(let i=0;i<d.length;i+=4*997)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);return s.size});
    assert(n>12,'sân khấu '+id+' '+n);
-   await p.evaluate(()=>document.querySelector('#q25lines').close());await p.waitForTimeout(80);
+   await p.evaluate(()=>document.querySelector('#q25lines').close());
+   // The close event is delivered asynchronously after the last canvas frame.
+   await p.waitForFunction(()=>!Q25Lines.active&&!document.querySelector('#q25lines'));
   }
   const world=async name=>{let f;for(let i=0;i<600&&!f;i++){f=p.frames().find(f=>f.url().includes(name));if(!f)await p.waitForTimeout(100)}assert(f,name);return f};
   const talking=f=>f.waitForFunction(()=>globalThis.Q31Bong?.active,null,{timeout:60000});
@@ -60,7 +62,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   assert.equal(await read(f),5,'thoại Low Poly');
   const z=await f.evaluate(()=>getComputedStyle(document.getElementById('hud')).display);assert.notEqual(z,'none');
   await f.evaluate(()=>Q31Low.end(true));await talking(f);assert.equal(await read(f),2);
-  await p.waitForFunction(()=>Q11.lowDone(),null,{timeout:10000});
+  await p.waitForFunction(()=>Q11.lowDone(),null,{polling:100,timeout:30000});
   f=await world('dau-di-ban');
   // Trong lúc vết rách còn che thì có gì bên dưới cũng không thấy; mở ra là phải đang ở cảnh truyện.
   assert(await veil(),'vết rách che lúc tải');

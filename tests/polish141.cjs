@@ -5,15 +5,25 @@ const {chromium}=require('playwright');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),base='3dadb3ca5d7dd0324da4dbd861949a93b68c9b02';
+// Source archives and shallow checkouts may supply the extracted 14.0.4
+// release. Verify the published manifest and bundles before serving them.
+const archive=process.env.Q444_1404_DIR && path.resolve(process.env.Q444_1404_DIR);
+if(archive){
+ const digest=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(archive,'11',file))).digest('hex');
+ assert.equal(digest('choi/gom.json'),'b41877aab0ca0554d910d4f82c12d76b34731b29d30534fa97b8ce5bd4e7e0e6','Cần đúng bản 14.0.4');
+ for(const [file,hash] of Object.entries(JSON.parse(fs.readFileSync(path.join(archive,'11/choi/gom.json'),'utf8')).ra))
+  assert.equal(digest(file).slice(0,10),hash,'14.0.4 sai bản gom '+file);
+}
 // Read every changed path at the exact baseline, including uncommitted files
 // during local QA. This avoids accidentally serving candidate CSS to the old origin.
-const oldPaths=new Set(execFileSync('git',['diff','--name-only',base,'--','11'],{cwd:root,encoding:'utf8'}).trim().split('\n'));
+const oldPaths=new Set(archive ? [] : execFileSync('git',['diff','--name-only',base,'--','11'],{cwd:root,encoding:'utf8'}).trim().split('\n'));
 const cached=new Map(),mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.svg':'image/svg+xml','.json':'application/json'};
 const serve=old=>http.createServer((req,res)=>{
  let name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'');
  if(!name||name.endsWith('/'))name+='index.html';
- const file=path.resolve(root,name);
- if(!file.startsWith(root+path.sep)){res.writeHead(404);return res.end()}
+ const dir=old&&archive?archive:root;
+ const file=path.resolve(dir,name);
+ if(!file.startsWith(dir+path.sep)){res.writeHead(404);return res.end()}
  if(old&&oldPaths.has(name)){
   try{
    if(!cached.has(name))cached.set(name,execFileSync('git',['show',base+':'+name],{cwd:root,maxBuffer:10*1024*1024}));

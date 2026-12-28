@@ -1,13 +1,64 @@
 #!/usr/bin/env bash
-# bash tests/chay.sh · chạy các bài kiểm tra của bản đang chơi (11/), khoảng 10 phút. Kèm tên để chạy riêng: bash tests/chay.sh v30 dung11
+# Chạy đủ: bash tests/chay.sh · Chạy riêng: bash tests/chay.sh v30 dung11
 cd "$(dirname "$0")/.." || exit 1
-bai=("$@"); [ ${#bai[@]} -eq 0 ] && bai=(doithuong118 diban114 v30 dung11 net1141 anhsang131 ro132 net133 sua134 muot135 soi136 gon137 chieu138 nhe138)
-hong=0; log=$(mktemp)
-loi=0; while IFS= read -r f; do node --check "$f" 2>"$log" || { loi=1; echo "✗ cú pháp $f"; head -4 "$log"; }; done < <(find 11/choi 11/low-poly -maxdepth 1 -name '*.js' ! -name 'gom-*')
-[ $loi = 0 ] && echo "✓ cú pháp" || hong=1
-if python3 tools/gom.py --kiem >"$log" 2>&1; then echo "✓ bản gom khớp file nguồn"; else hong=1; echo "✗ chạy lại: python3 tools/gom.py"; fi
-for t in "${bai[@]}"; do
-  [ -f "tests/$t.cjs" ] || { echo "– bỏ qua $t (nhánh này chưa có)"; continue; }
-  if timeout 300 node "tests/$t.cjs" >"$log" 2>&1; then echo "✓ $t"; else hong=1; echo "✗ $t"; grep -m5 -iE 'assert|error' "$log" | cut -c1-240; fi
+bai=("$@")
+if (( $# == 0 )); then
+  bai=(doithuong118 diban114 v30 dung11 net1141 anhsang131 ro132 net133
+       sua134 muot135 soi136 gon137 chieu138 nhe138 doi1403 polish141 ui142
+       portrait1421 portrait1421-skins portrait1421-battle tile444)
+fi
+
+log=$(mktemp) || exit 1
+trap 'rm -f "$log"' EXIT
+hong=0
+for f in 11/choi/*.js 11/low-poly/*.js; do
+  [[ ${f##*/} == gom-* ]] && continue
+  if ! node --check "$f" >"$log" 2>&1; then
+    hong=1
+    echo "✗ cú pháp $f"
+    head -n 6 "$log" | cut -c1-240
+  fi
 done
-rm -f "$log"; [ $hong = 0 ] && echo "TẤT CẢ QUA" || echo "CÓ BÀI HỎNG"; exit $hong
+if (( hong == 0 )); then echo "✓ cú pháp"; fi
+if python3 tools/gom.py --kiem >"$log" 2>&1; then
+  echo "✓ bản gom khớp file nguồn"
+else
+  hong=1
+  echo "✗ kiểm tra bản gom"
+  tail -n 6 "$log" | cut -c1-240
+fi
+
+tong=${#bai[@]}
+qua=0
+i=0
+for t in "${bai[@]}"; do
+  ((i+=1))
+  echo "[$i/$tong] $t"
+  if [[ -z $t || $t == */* || ! -f tests/$t.cjs || ! -s tests/$t.cjs ]]; then
+    echo "✗ thiếu bài kiểm tra hoặc tệp rỗng: tests/$t.cjs"
+    continue
+  fi
+  if timeout -k 10 300 node "tests/$t.cjs" >"$log" 2>&1; then
+    ((qua+=1))
+    echo "✓ $t"
+    grep -F 'Xem lại ' "$log" | cut -c1-180
+  else
+    ma=$?
+    if (( ma == 124 )); then
+      echo "✗ $t quá 300 giây"
+    else
+      echo "✗ $t (mã thoát $ma)"
+    fi
+    if (( $(wc -l <"$log") > 24 )); then
+      head -n 8 "$log" | cut -c1-240
+      echo '…'
+    fi
+    tail -n 24 "$log" | cut -c1-240
+  fi
+done
+echo "Qua $qua/$tong bài · Hỏng $((tong-qua)) bài"
+if (( hong || qua != tong )); then
+  echo "CÓ BÀI HỎNG"
+  exit 1
+fi
+echo "TẤT CẢ QUA"
