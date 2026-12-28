@@ -16,10 +16,12 @@
   toast('Cần ít nhất '+(cost+1)+' HP');
   return false;
  }
- function pay(c,cost){
+ function pay(c,cost,key){
   // This is a cast cost. Do not consume a shield, invoke hurt(), or break a
   // clean-room streak. The successful action owns the only debit.
-  c.hp=Math.max(1,c.hp-cost);
+  const before=c.hp;
+  c.hp=Math.max(1,before-cost);
+  G.Q1393HP?.record(c,before,key);
   G.Q4J?.num(player.x,player.y,81,'−'+cost+' HP','#ff9b86');
   hudAt=0;
  }
@@ -29,7 +31,7 @@
   const cost=mode==='play'&&c&&active===0&&!practice()&&over<=0&&charge>=100&&combatHits>=4?tuning.transform:0;
   if(cost&&!affordable(c,cost))return false;
   const result=evolve.apply(this,arguments);
-  if(cost&&over>0)pay(c,cost);
+  if(cost&&over>0)pay(c,cost,'Q');
   return result;
  };
  for(const id of ['transform','tult'])if($(id)?.onclick===evolve)$(id).onclick=overload;
@@ -38,8 +40,10 @@
  G.Q59FX.skill=function(i,perform){
   const c=party[active],cost=mode==='play'&&c?price(i):0;
   if(cost&&!affordable(c,cost))return false;
+  const moving=active===0&&typeof U4!=='undefined'&&!!U4.path;
   const ok=cast.apply(this,arguments);
-  if(ok&&cost)pay(c,cost);
+  if(ok&&cost)pay(c,cost,i===0?'U':'I');
+  if(ok&&moving&&!U4.path)G.Q60Quick?.interrupted?.();
   return ok;
  };
  // Apply the multiplier at damage time. This also covers delayed rush hits,

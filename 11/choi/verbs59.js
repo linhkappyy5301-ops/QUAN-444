@@ -157,6 +157,7 @@
  };
  const fmt=n=>String(Math.ceil(n*10)/10).replace('.',',')+' s';
  function skill(i,hero,practice,samples){
+  if(G.Q59Tap?.fullCosts)practice=false;
   const b=document.getElementById('q4skill'+i), slot=mount(b,i?'I V':'U R');
   const spec=N.skillSpec(i), remaining=Q.cool[i], cost=practice?0:spec.cost;
   const duration=practice?(G.Q59Tap.cooldowns?.(active)?.[i]??spec.cd):spec.cd;
@@ -169,7 +170,7 @@
   // The dial still shows actual seconds. Only allow a deliberate anticipatory
   // tap at the very end of recovery, under the same rules as the U / I keys.
   const disabled=state==='locked'||state==='low'||(state==='cool'&&
-   (missing>0||empty||!G.Q13Feel?.canLatch(remaining)));
+   (missing>0||empty||!(G.QEpicFight?.native(i)?remaining<=.100001:G.Q13Feel?.canLatch(remaining))));
   if(b.disabled!==disabled)b.disabled=disabled;
   if(slot.progress!==progress){
    b.style.setProperty('--v59-fill',progress+'%');

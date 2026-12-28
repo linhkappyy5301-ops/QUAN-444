@@ -48,6 +48,7 @@ const gheXoi=()=>G.Q36Canh&&!s.gate&&!has('hien')?XOI.find(id=>!has(id)):''
 // Đợi ghe: năm mẩu ngắn theo ngày. Ngày 29: hai cảnh kẹp một đoạn tự cầm Duy, chỉ tới sau lần đầu gặp Mắt Xanh.
 const DOI=[['n12',12],['n16',16],['n20',20],['n24',24],['n27',27]]
 const doiGhe=()=>G.Q36Canh&&s.gate&&!first()&&!s.pending?DOI.find(([id,d])=>!has(id)&&clock.read().day>=d)?.[0]||'':''
+const choNgay29=()=>G.Q36Canh&&first()&&!s.won&&!has('n29b')&&!s.deferred29
 function ngay29(done=()=>{},record=true){
  return scene('n29a',()=>{
    const sau=()=>{activeLine='';scene('n29b',done,record)}
@@ -168,7 +169,7 @@ function island(){
  if(s.final>0)return ending()
  if(s.pending==='reward')return reward(s.branch)
  if(clock.read().due&&!first())return deadline()
- if(G.Q36Canh&&first()&&!s.won&&!has('n29b'))return ngay29()
+ if(choNgay29())return ngay29()
  if(s.visit===s.round||!s.started)return
  s.visit=s.round;save()
  if(s.ghost&&s.won&&s.free===0){
@@ -210,14 +211,15 @@ function ending(){
  if(id)scene(id,()=>{
    if(id==='credits'){
       s.final=0;s.read=true;s.watched=true;save()
-      if(read(T))fight('replay');else welcome()
+      // Keep the last breakfast quiet. The saved fight stays available in the journal.
+      welcome()
    }else{s.final++;save();ending()}
  })
 }
 function welcome(){
  if(s.greeted)return
  s.greeted=true;save()
- message('Đội hình  ·  Đã mở','Mắt Xanh','Mắt Xanh có ô riêng trong Cốt truyện. Có thể chọn dẫn kèo hoặc giữ nguyên đội.','Xem hồ sơ',open,'Giữ đội cũ')
+ message('Đội hình  ·  Đã mở','Mắt Xanh','Mắt Xanh có ô riêng trong Cốt truyện. Có thể chọn dẫn kèo hoặc giữ nguyên đội.'+(read(T)?' Khi muốn đấu lại từ phía bên kia, chọn Đổi vai.':''),'Xem hồ sơ',open,'Giữ đội cũ')
 }
 function reward(branch){
  const r=award.grant(branch)
@@ -232,7 +234,12 @@ function reward(branch){
  })
 }
 function rematch(){
- if(first()&&award.collection().full)scene('return',()=>fight('return'))
+ if(busy()||!first()||!award.collection().full)return
+ const ve=()=>scene('return',()=>fight('return'))
+ // A full collection can take the reward shortcut without revisiting the island.
+ if(choNgay29())return message('Ngày 29','Chuyện ở chợ','Trước khi ra cổng, cùng Duy ghé chợ một chuyến. Nếu để sau, có thể xem lại ở Chuyện bên lề.',
+   'Ghé chợ',()=>ngay29(ve),'Xem sau',()=>{s.deferred29=true;save();ve()})
+ return ve()
 }
 function settle(kind,win,trace){
  if(kind==='replay'){welcome();return}
@@ -350,7 +357,7 @@ function go(kind){
 const rules=[
  ['Bốn tuần','Có 28 ngày, mỗi ngày hai buổi. Mỗi kèo săn hay việc lẻ tốn một buổi.'],
  ['Thắng','Thắng kèo hoặc xong việc lẻ thì truyện đi tới một buổi.'],
- ['Thua kèo','Lùi một ngày. Tiền, đồ, hạng và người trong đội vẫn giữ nguyên.'],
+ ['Thua kèo','Lùi một ngày. Vẫn giữ đồ, hạng và đội. Kèo thường giữ nguyên tiền. Kèo khó có báo mức phạt sẽ trừ xu và giảm máu lượt sau.'],
  ['Thua trùm truyện','Thua Bảy Móc hoặc Mắt Xanh thì lùi hai ngày, rồi được đánh lại.'],
  ['Ngày 28','Hết ngày cuối, Mắt Xanh gọi cả đội ra cổng dù đã sẵn sàng hay chưa.'],
  ['Chuẩn bị','Nâng chỉ số QUÁI! lêDUY, Dũng, Linh lên cấp 4 để có thêm 72 máu khi đấu Mắt Xanh.']]
@@ -366,7 +373,7 @@ function open(){
    (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
  const extra={xoi1:'Hàng xôi · Bốn gói',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',n12:'Ngày 12 · Một gói',n16:'Ngày 16 · Hôm qua ăn gì',n20:'Ngày 20 · Nhịp bốn',n24:'Ngày 24 · Mượn máy',n27:'Ngày 27 · Ai?',n29b:'Ngày 29',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
  const side=s.seen.filter(k=>extra[k])
- if(s.won&&!side.includes('n29b'))side.push('n29b')
+ if((s.won||s.deferred29)&&!side.includes('n29b'))side.push('n29b')
  for(const k of side)events[k]=()=>k==='n29b'?ngay29(open,false):scene(k,open,false)
  const list=rows.map((r,k)=>{
    if(r.done){

@@ -23,6 +23,10 @@
  function unpack(raw){
   try{
    const o=JSON.parse(raw);
+   // A missing mission sound serialized as null in the unlocked list.
+   // Preserve the mandatory first sound and validate all other IDs below.
+   if(o?.v===1&&Array.isArray(o.sounds)&&o.sounds[0]===0&&o.sounds.includes(null))
+    o.sounds=o.sounds.filter(n=>n!==null);
    if(!o||o.v!==1||!index(o.hero,heroes)||!Number.isInteger(o.week)||o.week<1||
     !Number.isInteger(o.slot)||o.slot<0||o.slot>14||!Array.isArray(o.journal)||o.journal.length!==o.slot||
     typeof o.run!=='boolean'||(o.run&&o.journal.at(-1)?.kind!=='mission')||
@@ -156,7 +160,7 @@
  const bond=(kind,i)=>s.bonds[kind+i]||0;
  const turnOK=id=>!s.dig85&&shiftOK(id);
  const shiftOK=id=>s.slot<14&&!s.run&&id===clock()&&mode==='menu'&&!G.Q444StreetHub?.active&&!G.Q59Tap?.active;
- function addSound(n){if(!s.sounds.includes(n))s.sounds.push(n)}
+ function addSound(n){if(index(n,sounds)&&!s.sounds.includes(n))s.sounds.push(n)}
  function keep(gift){
   if(gift&&!s.items.includes(gift)){s.items.unshift(gift);s.items.length=Math.min(s.items.length,80)}
  }
@@ -403,7 +407,7 @@
  }
  // Read progress directly from the systems that grant each unlock. Following
  // a card never completes a task or reserves a turn.
- const nextRecruit=()=>G.Q75?.order.find(i=>!G.Q75.unlocked(i));
+ const nextRecruit=()=>G.Q75?.pin?.()??G.Q75?.order.find(i=>!G.Q75.unlocked(i));
  function milestones(){
   const n=Math.min(4,s.clues);
   const lead=G.Q75?.main??s.hero,{level:v,crystals:gem,coins:price}=ldForgePrice(lead);
@@ -413,7 +417,9 @@
   const goal=(key,code,title,progress,tip,done,max,cta=tip)=>({
    key,code,title,progress,tip,cta,pct:Math.min(100,Math.floor(100*done/max))
   });
-  const team=role==null?'':G.Q75.progress(role).split(' ')[0],nums=team.split('/').map(Number);
+  const progress=role==null?'':G.Q75.progress(role);
+  const blocked=progress.startsWith('Cần ')||progress.includes(' · Cần ');
+  const team=blocked?'Chưa đủ điều kiện':progress.split(' ')[0],nums=team.split('/').map(Number);
   const craft=v>=5?'forge':LD.crystals<gem?'viec-1':LD.coins<price?'viec-2':'forge';
   const trained=G.Q999?.links()||0;
   return [
@@ -426,7 +432,7 @@
    goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='viec-1'?'Đào B3 · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
    goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][role],team||chars.length+'/'+chars.length,
-    role==null?'Chọn kèo đi săn':['','Thắng 2 kèo, mỗi kèo quét trúng 1 lần','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S','Quét và dùng chiêu trong 3 kèo thắng từ D','Tiến hóa trong 3 kèo thắng từ D'][role],nums[0]||0,nums[1]||1),
+    role==null?'Chọn kèo đi săn':blocked?progress:['','Thắng 2 kèo, mỗi kèo quét trúng 1 lần','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S','Quét và dùng chiêu trong 3 kèo thắng từ D','Tiến hóa trong 3 kèo thắng từ D'][role],nums[0]||0,nums[1]||1),
    goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
     book.count<3?'Quét lọ xanh · Đủ 3 loài quét xa hơn':book.count<6?'Đủ 6 loài · Đánh dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Săn loài còn thiếu · Quét lọ xanh'),
    goal('rank','hunt',need?'Lên hạng '+LD_RANKS[r+1]:'Hạng S',LD_RANKS[r],need?'Thắng kèo · Còn '+(need-LD.xp)+' XP':'Đã đạt hạng cao nhất',need?LD.xp-LD_THRESH[r]:1,need?need-LD_THRESH[r]:1)
@@ -571,7 +577,7 @@
   const run=pending;pending=null;
   if(s.run||run.id!==clock()||s.slot>=14)return;
   s.run=true;s.hero=run.hero;run.boost=s.encore;s.encore=false;
-  if(spend({kind:'mission',...(run.c.do99?{ferry99:true}:{}),boost:run.boost,title:String(run.c.title||'Hợp đồng'),sound:[1,5,2,4,3,0,0,5][run.hero],
+  if(spend({kind:'mission',...(run.c.do99?{ferry99:true}:{}),boost:run.boost,title:String(run.c.title||'Hợp đồng'),sound:[1,5,2,4,3,0,0,5,4,2][run.hero],
    text:'Đang thám hiểm'})){live=run;G.Q14Story?.contract(run.c)}
  });
  ldComplete=function(){
@@ -1089,7 +1095,7 @@
   if(cmd==='lineup'&&!side){goto('mission');return}
 
   if(cmd==='viec'&&G.Q79Work&&index(i,errands)&&(turnOK(id)||inField()&&i<2)){signal('paper');goto('viec',i);return}
-  if(cmd==='unpin'){delete LD.goal80;ldSave();goto('goals');return}
+  if(cmd==='unpin'){if(G.Q75?.pin?.()!=null)G.Q75.unpin();else{delete LD.goal80;ldSave()}goto('goals');return}
   if(cmd==='forge'){close();ldUpgrade();return}
   if(cmd==='album'){goto('book','tab-album');return}
   if(cmd==='goals'){goto('goals');return}
@@ -1123,7 +1129,10 @@
   const b=e.target.closest?.('button[data-life]');
   if(!b||!dlg.open||!dlg.contains(b)||b.disabled)return;
   if(e.isTrusted&&e.detail&&performance.now()-entered<220&&b.dataset.life.startsWith('pay23-'))return;
-  if(b.dataset.goal80){LD.goal80=b.dataset.goal80;ldSave()}
+  if(b.dataset.goal80){
+   if(b.dataset.goal80!=='hunt'&&G.Q75?.pin?.()!=null)G.Q75.unpin();
+   LD.goal80=b.dataset.goal80;ldSave();
+  }
   step(b.dataset.life,clock());
  });
  dlg.addEventListener('cancel',e=>{if(side){e.preventDefault();fieldClose()}});

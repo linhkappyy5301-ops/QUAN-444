@@ -42,7 +42,7 @@
   ['tieu','Tiêu bản',()=>'Đi ngang lọ phát sáng để nhặt. Dùng để rèn đồ và luyện chiêu.',()=>S.seen.danh&&!near(220)&&crystals.some(c=>!c.got),()=>totalCrystals>mark0.gem],
   ['chieu','Chiêu',()=>k('Bấm <kbd>U</kbd> để ra chiêu. Tốn năng lượng, có hồi chiêu.','Chạm ô chiêu trên nút Đánh. Tốn năng lượng, có hồi chiêu.'),()=>near(230)&&kills>=2&&G.Q444Next?.state?.cool[0]<=0,()=>G.Q444Next.state.cool[0]>0||active!==0&&G.Q444Next.state.cool[active]>0,'#q4skill0'],
   ['tui','Túi cứu thương',()=>k('Bấm <kbd>H</kbd>','Chạm nút túi')+' hồi 35 máu. Mỗi kèo dùng một lần.',()=>ldGear==='medkit'&&!ldKitUsed&&party[active].hp<party[active].maxhp*.5,()=>ldKitUsed,'#u4bag'],
-  ['hoa','Hóa thân',()=>'Đầy lực rồi! '+k('Bấm <kbd>Q</kbd>','Chạm nút hóa thân')+' để mạnh hơn hẳn trong 13 giây.',()=>charge>=100&&combatHits>=4&&over<=0,()=>over>0,'#u4over'],
+  ['hoa','Hóa thân',()=>'Đầy lực rồi! '+k('Bấm <kbd>Q</kbd>','Chạm nút hóa thân')+' để hóa thân trong '+(active===8||active===9?9:13)+' giây.',()=>charge>=100&&combatHits>=4&&over<=0,()=>over>0,'#u4over'],
   ['goi','Gọi đồng đội',()=>k('Bấm <kbd>1</kbd> hoặc <kbd>2</kbd>','Chạm chân dung')+' để đồng đội nhảy vào ra chiêu.',()=>near(230)&&supports().length>0&&S.seen.ne,()=>supportCD.some(n=>n>0),'#u4sup0'],
   ['cong','Qua cổng',()=>k('Bấm <kbd>N</kbd> để tự đi ra cổng sáng.','Giữ thanh mục tiêu để tự đi ra cổng sáng.')+' Thưởng tính khi bạn ra tới nơi.',()=>Q4.clear,()=>!Q4.clear,'.u4pill'],
   ['trum','Đánh trùm',()=>'Chờ trùm ra đòn hụt rồi mới lao vô. Để dành hóa thân cho lúc này.',()=>boss&&!boss.dead&&boss.awake,()=>false],
@@ -216,6 +216,7 @@
   else if(['ArrowLeft','ArrowUp'].includes(e.key)&&page.n){page.n--;drawPage()}
   return true;
  }
+ const timedOut=new Set();
  function endTip(ok){if(!now)return;if(ok){S.seen[now[0]]=1;save()}D.querySelectorAll('.tro30').forEach(e=>e.classList.remove('tro30'));now=null;tip.hidden=true;rest=performance.now()+(ok?900:400)}
  function tick(){
   const t=performance.now();
@@ -225,11 +226,14 @@
    const d=Math.hypot(player.x-px,player.y-py);if(d<80)walked+=d;px=player.x;py=player.y;
    if(now){
     let ok=false;try{ok=now[4]()}catch{}
-    if(ok)endTip(true);else if(t-shown>(['trum','sao'].includes(now[0])?5200:13000))endTip(true);
+    if(ok)endTip(true);else if(t-shown>(['trum','sao'].includes(now[0])?5200:13000)){
+     if(['trum','sao'].includes(now[0]))endTip(true);
+     else {timedOut.add(now[0]);endTip(false)}
+    }
     return;
    }
    if(t<rest)return;
-   const l=fight.find(a=>{if(S.seen[a[0]])return false;try{return a[3]()}catch{return false}});
+   const l=fight.find(a=>{if(S.seen[a[0]]||timedOut.has(a[0]))return false;try{return a[3]()}catch{return false}});
    if(!l)return;
    now=l;shown=t;mark0={kills,gem:totalCrystals};if(l[0]==='di')walked=0;
    tip.innerHTML='<div class="hinh30">'+art[l[0]]+'</div><div><b>'+l[1]+'</b><p>'+l[2]()+'</p></div>';tip.hidden=false;
@@ -248,7 +252,7 @@
  }
  setInterval(()=>{try{tick()}catch(e){console.warn('Q30Coach',e)}},180);
  addEventListener('resize',()=>{if(page)drawPage()});
- function replay(){closePage();S={off:0,seen:{}};save();rest=0}
+ function replay(){timedOut.clear();closePage();S={off:0,seen:{}};save();rest=0}
  const sheet=by('settings57');
  if(sheet){
   const b=D.createElement('button');b.type='button';b.id='xemlai30';b.className='secondary';

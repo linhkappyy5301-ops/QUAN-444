@@ -84,7 +84,7 @@ function ldPrepare(){
   return '<button id="gear-'+id+'" class="gear '+(active?'selected':'')+'" aria-pressed="'+active+'"'+(owned?'':' disabled')+'>'+
     '<b>'+g.name+flag+'</b><small>'+(effects[id]||g.desc)+'</small>'+(owned?'':'<span class="sr60">Chưa mua</span>')+'</button>';
  }).join('');
- const tag=chars[chosen].name+(ldContract?.loss68?' · THUA −'+ldContract.loss68+' XU':'');
+ const tag=chars[chosen].name+(ldContract?.loss68?' · THUA TỐI ĐA '+ldContract.loss68+' XU · LƯỢT SAU −'+ldContract.injury68+'% HP':'');
  ldModal('CHỌN MỘT MÓN',tag,'<div class="ldEquip pack60">'+gear+'</div><button id="ldAI" class="secondary">ĐIỀU KHIỂN</button>',[['XẾP ĐỘI',ldDeploy],['VỀ HỒ SƠ',()=>ldBrief(ldContract)]],'prepare');
  for(const id in LD_GEARS)if(LD.equipment.includes(id))$('gear-'+id).onclick=()=>{ldGearChoice=id;ldPrepare()};
  $('ldAI').onclick=()=>globalThis.Q59Keys?.open();
@@ -96,10 +96,11 @@ function ldDeploy(){if(!ldContract||ldAccepted)return;let c=ldContract;ldGear=ld
   lead.hp=Math.max(1,Math.round(lead.maxhp*(100-LD.wound68)/100));
   LD.wound68=0;ldSave();updateHUD();
  }
+ globalThis.Q1393HP?.begin(c);
  ldPlaceLocations();ldChooseEvent();if(ldGear==='armor')ldBuff('armor',70);if(ldGear==='lens')ldBuff('lens',3600);if(ldGear==='boots'){ldBuff('speed',80);ldBuff('energy',80)}play();toast('LỆNH '+c.rank+' · '+c.title);ldStopVoice()}
 function npcShort(id){return ldNPC(id).name}
 function ldSpeak(name,line,i=-1,force=false){if(mode==='play'&&!force&&areaTime-ldTalkAt<4)return;ldTalkAt=areaTime;let el=$('ldRadio');if(mode==='play'&&el){el.textContent=name+' — '+line;V10Talk.radio(el,name,i);el.classList.remove('hidden');ldCaptionUntil=areaTime+5.5}}
 function ldStopVoice(){try{window.speechSynthesis?.cancel()}catch{}let e=$('ldRadio');if(e)e.classList.add('hidden')}
 function ldBuildMenu(){ldMusicLabel();$('headquarters').onclick=ldHQ;$('menuProfile').textContent='NHÀ THÁM HIỂM '+LD_RANKS[ldRank()]+' · '+LD.completed+' HỢP ĐỒNG · ◈ '+LD.coins+' XU'}
-function pause(){if(mode!=='play')return;ldStopVoice();ldModal('TẠM DỪNG','HỢP ĐỒNG HẠNG '+ldContract.rank+(ldContract.loss68?' · BẬC '+(1+ldContract.risk68)+'/3 · THUA −'+ldContract.loss68+' XU':''),'<p>'+ldContract.title+'</p>'+ldObjectivesHTML(ldContract,true)+'<p>Phụ: '+ldOptional(ldContract,true)+'</p><button id="pauseAI" class="secondary">ĐIỀU KHIỂN</button>',[['TIẾP TỤC',play],['HỒ SƠ TIÊU BẢN',()=>showArchive(true)],['CÁCH CHƠI',()=>how(true)],['BỎ HỢP ĐỒNG / VỀ MENU',()=>{if(confirm('Rời hợp đồng chưa hoàn thành?'))menu()}]],'pause');$('pauseAI').onclick=()=>globalThis.Q59Keys?.open()}
+function pause(){if(mode!=='play')return;ldStopVoice();ldModal('TẠM DỪNG','HỢP ĐỒNG HẠNG '+ldContract.rank+(ldContract.loss68?' · BẬC '+(1+ldContract.risk68)+'/3 · THUA TỐI ĐA '+ldContract.loss68+' XU · LƯỢT SAU −'+ldContract.injury68+'% HP':''),'<p>'+ldContract.title+'</p>'+ldObjectivesHTML(ldContract,true)+'<p>Phụ: '+ldOptional(ldContract,true)+'</p><button id="pauseAI" class="secondary">ĐIỀU KHIỂN</button>',[['TIẾP TỤC',play],['HỒ SƠ TIÊU BẢN',()=>showArchive(true)],['CÁCH CHƠI',()=>how(true)],['BỎ HỢP ĐỒNG / VỀ MENU',()=>{if(confirm('Rời hợp đồng chưa hoàn thành?'))menu()}]],'pause');$('pauseAI').onclick=()=>globalThis.Q59Keys?.open()}
 function how(fromGame=false){dialog('CÁCH CHƠI','TÁC CHIẾN ĐÔ THỊ','<ul><li><b>W A S D / phím mũi tên:</b> đi tự do 8 hướng, né các khối nhà.</li><li><b>J:</b> tấn công (giữ để đánh liên tục), tự ngắm dị thể gần. <b>K:</b> lướt. <b>SPACE:</b> nhảy.</li><li><b>E:</b> quét tiêu bản, nói chuyện hoặc ghé địa điểm khi đứng gần. <b>F:</b> tương tác trực tiếp.</li><li><b>1 / 2:</b> gọi đồng đội ứng viện; <b>Q:</b> tiến hóa sau khi đủ năng lượng và trúng 4 đòn.</li><li><b>Điện thoại:</b> joystick trái, các nút chiến đấu phải. Di chuyển tới vùng thoát màu xanh sau khi hoàn thành mục tiêu.</li><li><b>A:</b> nghiêm trọng. <b>S:</b> nguy cấp, nhiều dị thể mạnh hoặc boss.</li></ul>',[['ĐÃ HIỂU',fromGame?play:menu]],'help')}

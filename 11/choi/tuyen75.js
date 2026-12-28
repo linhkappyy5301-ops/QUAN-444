@@ -24,7 +24,33 @@
   takes139:number(old?.takes139,3),stars139:number(old?.stars139,3)
  };
  const unlocked=i=>state.joined.includes(i);
- function join(i){if(valid(i)&&!unlocked(i))state.joined.push(i)}
+ // Pinning never chooses a leader or grants a recruitment mark. Keep it in
+ // the same v1 save and clear it atomically with the actual join below.
+ const pin=()=>LD.goal80==='hunt'&&valid(state.pin1393)&&!unlocked(state.pin1393)?state.pin1393:null;
+ if(LD.goal80==='hunt'&&valid(old?.pin1393)){
+  if(!unlocked(old.pin1393))state.pin1393=old.pin1393;
+  else delete LD.goal80;
+ }
+ function clearPin(){
+  delete state.pin1393;
+  if(LD.goal80==='hunt')delete LD.goal80;
+ }
+ function setPin(i){
+  if(i!==null&&(!valid(i)||unlocked(i)))return false;
+  const prev=state.pin1393,goal=LD.goal80;
+  if(i===null)clearPin();
+  else{state.pin1393=i;LD.goal80='hunt'}
+  if(ldSave()!==false)return true;
+  if(prev==null)delete state.pin1393;else state.pin1393=prev;
+  if(goal==null)delete LD.goal80;else LD.goal80=goal;
+  return false;
+ }
+ const unpin=()=>setPin(null);
+ function join(i){
+  if(!valid(i)||unlocked(i))return;
+  if(i===pin())clearPin();
+  state.joined.push(i);
+ }
  // Old upgrades and actual island contracts are valid roster evidence.
  // An outfit preference from a free wardrobe is not a recruitment receipt.
  if(!old){
@@ -89,10 +115,36 @@
   const used=state.voices[0];
   return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][used]:' đội trưởng');
  }
+ const names=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'];
+ const quota=[0,NEED.scans,NEED.linh,NEED.clean,NEED.rites,NEED.voices,3,5,3,3];
+ const tally=i=>[0,state.scans,wins(),state.clean,state.rites,state.voices.length,
+  state.hong11,state.khoi11,state.takes139,state.stars139][i];
+ function reportPin(r,won){
+  const i=r.pin;
+  if(i==null)return '';
+  const n=tally(i),value=n===r.count?n:r.count+' → '+n;
+  const label=names[i]+' · '+value+'/'+quota[i];
+  let why='';
+  if(!won)why=n<r.count?'Chuỗi đã ngắt':'Cần thắng kèo';
+  else if(n===r.count){
+   if(i===1)why=unlocked(2)?'Quét trúng rồi thắng':'Cần mở Linh';
+   else if(i===6)why=G.Q11?.rescued()?'Cần hạng C trở lên':'Cần cứu Bé Hồng';
+   else if(i>=8)why=!['D','C','B','A','S','S+'].includes(r.contract.rank)?'Cần hạng D trở lên':
+    i===9?'Cần tiến hóa':!r.scan&&!r.cast?'Cần quét trúng và dùng chiêu':!r.scan?'Cần quét trúng':'Cần dùng chiêu';
+   else if(!trio())why='Cần đủ Xuân Về';
+   else if(i===3)why='Cần né mọi đòn';
+   else if(i===4)why='Dũng dẫn đội và triệu hồi';
+   else if(i===5)why=state.voices.includes(r.lead)?'Đổi đội trưởng để tiến hóa':'Cần tiến hóa';
+   else if(i===7)why='Tiến hóa ở hạng A trở lên';
+  }else if(n<r.count)why='Chuỗi đã ngắt';
+  return '<div class="trail75" role="status">Đã ghim · '+label+(why?' · '+why:'')+'</div>';
+ }
  let run=null;
  function begin(room,i){
   if(i!==0||!ldAccepted||!ldContract||room?.practice||G.Q59Tap?.active)return;
-  run={contract:ldContract,lead:chosen,clean:state.clean,hit:false,scan:false,cast:false,summon:false,evolved:false};
+  const target=ldContract.practice||ldContract.arena999||ldContract.gate22||G.Q80Training?.active||
+   G.Q18Practice?.active||G.Q76Beat?.training||G.Q444StreetHub?.active?null:pin();
+  run={pin:target,count:target==null?0:tally(target),contract:ldContract,lead:chosen,clean:state.clean,hit:false,scan:false,cast:false,summon:false,evolved:false};
   // Reserve the prior streak in memory only. Retreat or closing the tab
   // breaks it. Browsing a board, cancelling or practising never does.
   if(!unlocked(3)&&state.clean){state.clean=0;ldSave()}
@@ -153,12 +205,16 @@
    }else if(unlocked(2)&&r.scan&&++state.scans>=NEED.scans)join(1);
   }
   const recruits=state.joined.slice(had);
+  const note=reportPin(r,won);
   if(recruits.length)return '<div class="join75" role="status"><strong>GIA NHẬP ĐỘI</strong>'+
-   recruits.map(i=>'<span><img src="'+portraitURL72(i)+'" alt="">'+chars[i].name+'</span>').join('')+'</div>';
+   recruits.map(i=>'<span><img src="'+portraitURL72(i)+'" alt="">'+chars[i].name+
+    (i===r.pin?' · '+r.count+' → '+tally(i)+'/'+quota[i]:'')+'</span>').join('')+'</div>'+
+    (recruits.includes(r.pin)?'':note);
+  if(note)return note;
   if(!won)return r.clean&&!unlocked(3)?'<div class="trail75">Thiện Tori · Chuỗi né đòn đã ngắt.</div>':'';
   const goals=order.filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
-  const labels=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'];
+  const labels=names;
   const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét trúng quái hoặc vật chứng rồi thắng)':
    goals.map(i=>labels[i]+' '+progress(i)).join('　');
   return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';
@@ -212,7 +268,7 @@
   }
   if(!openTeam(go,true))return go(chosen);
  };
- G.Q75=Object.freeze({regions,order,restoredDung,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
+ G.Q75=Object.freeze({regions,order,pin,setPin,unpin,restoredDung,launchReady,unlocked,recruitLinh,condition:i=>conditions[i]||'',progress,supports,openTeam,
   region:i=>{const z=regions.find(a=>a.heroes.includes(i));return !z?'':z.name===z.district?z.name:z.district+' · '+z.name},enemyDamage,scanned,action,settle,
   get trial(){return run&&run.contract===ldContract?{lead:run.lead,hit:run.hit,evolved:run.evolved}:null},
   get main(){return state.main},get count(){return state.joined.length}});

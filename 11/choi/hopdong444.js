@@ -187,7 +187,7 @@ function reveal71(fresh){
 }
 function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
- const tip=tier?'Thua săn −'+rule.loss+' xu · −'+rule.wound+'% HP lượt sau':hand.some(t=>t.id==='mine')?'Đào hụt hết nhát sẽ trắng tay':'Bốc lại không mất lượt';
+ const tip=tier?'Thua mất tối đa '+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':hand.some(t=>t.id==='mine')?'Đào hụt hết nhát sẽ trắng tay':'Bốc lại không mất lượt';
  const label=['Kèo khó hơn','Tăng độ khó','Khó nhất'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
  return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Bốc lại</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
@@ -233,9 +233,24 @@ function hand87(board,tier){
  hands87.set(board,{shift,cards});
  return cards;
 }
+// A pin changes the label, never the roll, requirements or payout.
+function recruit1393(c){
+ const r=W.Q75,i=r?.pin?.();
+ if(i==null||!c||c.practice||c.arena999||c.gate22||r.unlocked(i))return null;
+ const trio=r.unlocked(1)&&r.unlocked(2);
+ const rank=['F','E','D','C','B','A','S','S+'].indexOf(c.rank);
+ if(rank<0)return null;
+ const can=[false,r.unlocked(2),true,trio,trio&&chosen===1,
+  trio&&!LD.roster75?.voices?.includes(chosen),rank>=3&&W.Q11?.rescued(),
+  trio&&rank>=5,rank>=2,rank>=2];
+ if(!can[i])return null;
+ const name=['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][i];
+ return {name,task:['','Quét trúng','Thắng kèo','Không trúng đòn','Dũng triệu hồi','Tiến hóa','Thắng kèo','Tiến hóa','Quét trúng và dùng chiêu','Tiến hóa'][i]};
+}
 function dossier87({c,t,id},i){
  const rank=t?t.rank:c.rank;
- const label=categories87[id],title=t?t.title:c.title;
+ const recruit=t?null:recruit1393(c);
+ const label=recruit?'RỦ '+recruit.name.toUpperCase():categories87[id],title=t?t.title:c.title;
  const site=t?t.place.toUpperCase():zone60(c);
  const print=plate107(c,id);
  const rule=t?'<span class="rule87">'+t.rule+'</span>':'<span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true);
@@ -245,7 +260,7 @@ function dossier87({c,t,id},i){
  return '<button type="button" class="ldContract mission60 rank'+rank+'" id="ldOffer'+i+'" data-kind87="'+id+'"'+tag+' data-print="'+print+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
   '<span class="shot60">'+W.V10Ink.art(print)+'<span class="place60">'+site+'</span></span>'+
-  '<span class="info60"><span class="type87">'+label+(t?.hot?' · KHÁCH SỘP':c?.vi30&&!W.Q30Gon?.on?' · '+c.vi30.toUpperCase():'')+'</span>'+
+  '<span class="info60"><span class="type87">'+label+(t?.hot?' · KHÁCH SỘP':!recruit&&c?.vi30&&!W.Q30Gon?.on?' · '+c.vi30.toUpperCase():'')+'</span>'+
   '<span class="docket110"><strong class="name60">'+title+'</strong>'+badge60(t?{rank,ri:t.level}:c)+'</span>'+
   '<span class="mini70">'+rule+'</span>'+
   '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
@@ -325,8 +340,10 @@ ldBrief=function(c){
  const hero='<div class="briefHero scene60 rank'+c.rank+'" data-print="'+print+'">'+W.V10Ink.art(print)+
    '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+tag+'</b><small>'+zone60(c)+wound+'</small>'+sau+'</div></div>';
  const mission=W.Q80Director?.describe(c);
+ const recruit=recruit1393(c);
  const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn sạch rồi ra cổng')+' <b>+'+c.coins+' XU · '+c.xp+' XP'+(ldBossPay23(c)?' · Trùm +'+ldBossPay23(c)+' tiêu bản':'')+'</b></div>'+
-   (c.loss68?'<div class="terms68">Thua −'+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+'</div>';
+   (recruit?'<div class="pin1393" style="margin-top:5px;color:var(--hp-lit);line-height:1.3">Rủ '+recruit.name+' · '+recruit.task+(recruit.task==='Thắng kèo'?'':' rồi thắng kèo')+'</div>':'')+
+   (c.loss68?'<div class="terms68">Thua mất tối đa '+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+'</div>';
  const tip=c.dem?'Thu đủ 3 băng cư dân để nhận thêm XP.':tips70[c.evt]?.[c.zone];
  const radio=W.Q81Atlas?.featured(c)?.tip||mission?.hint||tip;
  const report=radio?'<div class="radio60"><span>'+radio+'</span></div>':'';
@@ -347,5 +364,5 @@ ldBrief=function(c){
  ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra+fast,[[ready?'ĐỔI ĐỒ & ĐỘI':'CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
  if(ready)$('ready792').onclick=()=>W.Q75.launchReady(c);
 };
-const API={H,R,EVT,MOD,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
+const API={H,R,EVT,MOD,recruit1393,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
 })();

@@ -130,6 +130,7 @@
   ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle='#180806';ctx.stroke();ctx.fillStyle='#ff5a3c';ctx.fill();ctx.restore();
  }
  draw=function(t){
+  G.Q1393Danger?.begin();
   const kind=scene();
   if(!kind){last=null;return baseDraw.apply(this,arguments)}
   const f=camera(kind,t),cx=ixCam,cy=iyCam,tilt=ID,ay=U4V.ay;

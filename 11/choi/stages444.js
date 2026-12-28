@@ -288,8 +288,17 @@ function q4WaveLine(s){
 }
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
 function q4Need(){let s=Q4.spec,alive=enemies.filter(e=>!e.dead).length+Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0);
- if(alive)return 'Hạ hết dị thể ('+alive+' còn lại)';if(s&&found<s.needC)return 'Thu tiêu bản '+found+'/'+s.needC;if(s&&archive.length<s.needS)return 'Quét dấu vết '+archive.length+'/'+s.needS;return ldGoal()}
-function q4Advance(){if(q4Final())return;let c=party[active],rest=q4Challenge()?.rest??20;c.hp=Math.min(c.maxhp,c.hp+rest);c.energy=100;sound(520,.25,'triangle',.05);q4Enter(Q4.idx+1);toast('ẢI '+(Q4.idx+1)+'/'+Q4.plan.length+' · '+Q4_THEMES[Q4.spec.theme].name+' · +'+rest+' HP');updateHUD()}
+ if(alive)return 'Hạ nốt '+alive+' dị thể trong ải';if(s&&found<s.needC)return 'Thu tiêu bản '+found+'/'+s.needC;if(s&&archive.length<s.needS)return 'Quét dấu vết '+archive.length+'/'+s.needS;return ldGoal()}
+function q4Advance(){
+ if(q4Final())return;
+ const c=party[active],before=c.hp;
+ c.hp=Math.min(c.maxhp,before+(q4Challenge()?.rest??20));
+ globalThis.Q1393HP?.record(c,before,'room');
+ const restored=Math.round(c.hp-before);
+ c.energy=100;sound(520,.25,'triangle',.05);q4Enter(Q4.idx+1);
+ toast('ẢI '+(Q4.idx+1)+'/'+Q4.plan.length+' · '+Q4_THEMES[Q4.spec.theme].name+(restored>0?' · +'+restored+' HP':''));
+ updateHUD();
+}
 function q4Banner(){try{let el=$('q4Banner');if(!el){el=document.createElement('div');el.id='q4Banner';el.setAttribute('role','status');$('viewport').appendChild(el)}let s=Q4.spec;
  el.innerHTML='<small>ẢI '+(s.i+1)+' / '+s.n+(s.boss?' · TRÙM':'')+'</small><b>'+Q4_THEMES[s.theme].name+'</b><i>'+Q4.plan.map((p,k)=>'<span class="'+(k<s.i?'done':k===s.i?'now':'')+'"></span>').join('')+'</i>';
  el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}catch(e){}}

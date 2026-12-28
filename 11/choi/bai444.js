@@ -112,21 +112,23 @@ function strike(o){const f=Object.assign({caster:caster76,shape:'circle',x:0,y:0
 function later(t,fn){return strike({shape:'none',t,go:fn,dmg:0})}
 function hitTest(f,p){const dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy);
  if(f.shape==='circle')return d<f.r+9;
- if(f.shape==='line'){const ux=Math.cos(f.a),uy=Math.sin(f.a),al=dx*ux+dy*uy,pe=Math.abs(-dx*uy+dy*ux);return al>-12&&al<f.L+10&&pe<f.w/2+9}
+ if(f.shape==='line'){const ux=Math.cos(f.a),uy=Math.sin(f.a),al=dx*ux+dy*uy,pe=Math.abs(-dx*uy+dy*ux);return al>-12&&al<f.L+10&&pe<(f.dmg?f.w/2+9:48)}
  if(f.shape==='fan'){if(d>f.r+9)return false;let da=Math.atan2(dy,dx)-f.a;da=Math.atan2(Math.sin(da),Math.cos(da));return Math.abs(da)<f.span/2}
  if(f.shape==='ring')return Math.abs(d-f.rr)<(f.w||16);
  if(f.shape==='wall')return Math.abs(p.x-f.wx)<(f.w||16);
  return false}
-function test(f){
- const p=player;
- if(!f.dmg||mode!=='play'||!p||!hitTest(f,p))return;
+// One containment test for the rendered warning and the actual strike.
+function threatens(f,p){
+ if(mode!=='play'||!p||!hitTest(f,p))return false;
  // Crossfire and chase lines have an artificial origin behind the player.
  // Trace from their actual caster. Physical waves and splashes start at impact.
  const origin=f.shape==='wall'?{x:Q4.R.x0+14,y:p.y}:
   f.src||(f.shape==='line'&&f.room67?f.source:null)||f;
- if(!Q76Danger.open(origin,p))return;
- if(f.room67&&f.source&&origin!==f.source&&!Q76Danger.open(f.source,p))return;
- hurt(f.dmg);
+ return Q76Danger.open(origin,p)&&
+  (!f.room67||!f.source||origin===f.source||Q76Danger.open(f.source,p));
+}
+function test(f){
+ if(f.dmg&&threatens(f,player))hurt(f.dmg);
 }
 function boom(f){if(f.shape==='none')return;if(f.dmg>0)test(f);
  if(f.shape==='circle'){burst(f.x,f.y,f.col,f.pop?6:12);if(f.r>60)ring(f.x,f.y,f.col,f.r*1.2,.35)}
@@ -334,13 +336,16 @@ function drawFx(t){
   const k=f.t0>0?Math.min(1,1-Math.max(0,f.t)/f.t0):1,col=f.col;
   if(f.shape==='ring'){
    const w=f.w||16;
-   if(!f.done)Q76Danger.disc(f.x,f.y,f.rr+w,col,k,Math.max(0,f.rr-w),f.hot);
+   if(!f.done)Q76Danger.disc(f.x,f.y,f.rr+w,col,k,Math.max(0,f.rr-w),f.hot,!!f.dmg&&threatens(f,player));
    continue;
   }
   if(!f.hot&&f.shape==='circle'){
-   Q76Danger.disc(f.x,f.y,f.r+9,col,k);continue;
+   Q76Danger.disc(f.x,f.y,f.r+9,col,k,0,false,!!f.dmg&&threatens(f,player));continue;
   }
   const pts=shapePts(f);if(!pts)continue;
+  if(!f.done&&(f.dmg||(f.shape==='line'&&f.go))&&threatens(f,player)){
+   W.Q98Grip?.polygon?.(f,k,pts);
+  }
   wpath(pts);
   if(!f.hot){
    ctx.fillStyle=rgba(col,.07+.18*k);ctx.fill();

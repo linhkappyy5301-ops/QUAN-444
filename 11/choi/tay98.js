@@ -42,19 +42,27 @@
  // Read only the shapes the renderer actually drew, including the gap in a
  // shockwave and the wall-clipped end of a tracer. No extra enemy queries.
  let threat=null,until=0;
- function alert(){threat=player;until=gameTime+.105}
+ function alert(shape){
+  if(!player||mode!=='play')return;
+  const ready=shape.k>=.48&&!player.inv&&!player.dash;
+  if(shape.k>=.48){threat=player;until=gameTime+.105}
+  G.Q1393Danger?.inside(shape,ready);
+ }
  G.Q98Grip=Object.freeze({
   disc(x,y,r,inner,k){
-   if(k<.48||!player)return;
+   if(!player)return;
    const d=(player.x-x)**2+(player.y-y)**2;
-   if(d>=inner*inner&&d<=r*r)alert();
+   if(d>=inner*inner&&d<=r*r)alert({shape:'disc',x,y,r,inner,k});
   },
   ray(x,y,vx,vy,limit,k){
-   if(k<.48||!player)return;
+   if(!player)return;
    const dx=player.x-x,dy=player.y-y,l=vx*vx+vy*vy;
    const dot=dx*vx+dy*vy;
-   if(dot>0&&dot<=limit*l&&(vx*dy-vy*dx)**2<18*18*l)alert();
-  }
+   if(dot>0&&dot<=limit*l&&(vx*dy-vy*dx)**2<18*18*l){
+    alert({shape:'ray',x,y,x2:x+vx*limit,y2:y+vy*limit,halfWidth:18,k});
+   }
+  },
+  polygon(f,k,pts){alert({shape:f.shape,x:f.x,y:f.y,k,pts})}
  });
  const anims=new WeakMap(),reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function pulse(el,frames,duration){

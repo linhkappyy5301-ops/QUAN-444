@@ -20,7 +20,9 @@
   ['#ffffff','#a9d6ff','#e4f3ff'],
   ['#fffbe0','#ffe568','#c7a43c'],
   ['#fff4ff','#dc99ff','#8a5bc4'],
-  ['#f2fffb','#8ce9d5','#4c9e8c']
+  ['#f2fffb','#8ce9d5','#4c9e8c'],
+  ['#fff7d8','#ffc07c','#c7583a'],['#f6ffff','#9de5fe','#428cbb'],
+  ['#fff8e3','#ffcd77','#b74551'],['#effefc','#84ffe3','#8872da']
  ];
  const OUTLINE='#120a10';
  const sea=['#ebffff','#46c9ff','#387bff'],moon=['#fff9e0','#c0afff','#91f9d6'];
@@ -86,7 +88,7 @@
  function dressNumbers(hero,sdir,crit){
   for(const n of J.nums){
    if(n.t!==0||n.txt===''||!DIG.test(n.txt))continue;
-   n.h78=n.txt;n.txt='';n.h78hero=hero;n.h78dir=sdir;n.h78crit=crit;n.h78big=n.big;
+   n.h78=n.txt;n.txt='';n.h78hero=hero;n.group1393=hero>=0&&!!G.Q1393?.compact;n.h78dir=sdir;n.h78crit=crit;n.h78big=n.big;
   }
  }
  function wrapHit(fn,isBoss){
@@ -99,6 +101,7 @@
    if(dealt>0){
     try{
      land(e,own,!!e.dead,dealt);
+     if(own)G.Q1393?.land(e,dealt);
      if(J.nums.length||len){
       const sx=IX*(e.x-player.x)+IY*(e.y-player.y);
       const crit=J.nums.some(n=>n.t===0&&n.big&&DIG.test(n.txt));
@@ -241,7 +244,7 @@
   const base=VW<VH?17:16;
   ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.lineJoin='round';
   for(const n of J.nums){
-   if(!n.h78||n.txt!=='')continue;
+   if(!n.h78||n.txt!==''||n.group1393)continue;
    const k=n.t/n.max,crit=n.h78crit&&n.h78big;
    const q=pr(n.x,n.y,n.z);
    const pop=calm()?1:k<.12?1.55-.55*out(k/.12):1;

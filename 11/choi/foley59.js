@@ -3,8 +3,10 @@
 (()=>{
  'use strict';
  const G=globalThis,voices=new Map(),idle=[],last=new Map(),MAX=28;
- const gap={paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.052,pickup:.09,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5};
- let audio=null,noise=null,mix=null,seed=0x444076;
+ const gap={paper:.2,fan:.18,leaf:.08,step:.105,land:.14,dash:.12,attack:.065,hit:.052,pickup:.09,skill:.14,ult:.1,support:.14,evolve:.4,entry:.6,tape:.12,bell:.3,boss:.4,clear:.5,danger:.34};
+ let audio=null,noise=null,mix=null,bed=null,duckUntil=0,seed=0x444076;
+ const soft=()=>G.document?.body?.classList.contains('ui57-softCombat')===true;
+ const field=()=>typeof mode!=='undefined'&&mode==='play';
  const limit=(v,a,b)=>Math.max(a,Math.min(b,v));
  // Keep pitch and sample offsets independent of combat rolls and saved maps.
  function vary(){
@@ -25,9 +27,11 @@
    try{src.stop()}catch{}
    retire(src);
   }
-  last.clear();
+  last.clear();duckUntil=0;
+  if(bed){bed.gain.cancelScheduledValues(0);bed.gain.value=1}
  }
- function connect(src,side,hiss=false){
+ function connect(src,side,hiss=false,priority=false){
+  const output=priority?mix:bed;
   const lane=idle.pop()||{g:audio.createGain()};
   const g=lane.g;
   g.gain.cancelScheduledValues?.(0);
@@ -38,8 +42,8 @@
   }else src.connect(g);
   if(audio.createStereoPanner&&Math.abs(side)>.04){
    const node=lane.pan??=audio.createStereoPanner();
-   node.pan.value=side;g.connect(node);node.connect(mix);
-  }else g.connect(mix);
+   node.pan.value=side;g.connect(node);node.connect(output);
+  }else g.connect(output);
   voices.set(src,lane);src.onended=()=>retire(src);
   return lane;
  }
@@ -107,7 +111,10 @@
   stop();
   idle.length=0;
   if(mix&&mix!==audio?.destination)mix.disconnect();
+  bed?.disconnect();
   mix=bus(c);
+  // Duck the existing tails as well as new contact sounds during a warning.
+  bed=c.createGain();bed.connect(mix);
   // One mono sound bank. The first 800 ms hold noise for the short
   // transients, the next two seconds hold the full transformation.
   const b=c.createBuffer(1,Math.ceil(c.sampleRate*2.81),c.sampleRate),d=b.getChannelData(0);
@@ -133,14 +140,17 @@
   if(t-last.get(key)<gap[event])return pickup;
   if(event==='step'&&(o.speed<16||t-last.get('land')<.135||t-last.get('dash')<.13))return false;
   // Reserve space for the transformation, even during rapid multi-target hits.
-  const capacity=event==='evolve'?MAX:impact||pickup?MAX-3:MAX-6;
+  const urgent=event==='danger';
+  // Leave two independent voices for a hazard even during transformation.
+  const capacity=urgent?MAX:event==='evolve'?MAX-2:impact||pickup?MAX-3:MAX-6;
   if(voices.size>=(event==='step'?12:event==='attack'?18:capacity))return pickup;
   const area=o.stage??G.Q4Street?.scene?.()??0;
   const p=typeof player!=='undefined'?player:null;
   const dx=Number.isFinite(o.x)&&p?o.x-p.x:0,dy=Number.isFinite(o.y)&&p?o.y-p.y:0;
   const side=limit((dx*.96+dy*.28)/380,-.74,.74);
   const headroom=1/(1+.032*Math.max(0,voices.size-8));
-  const power=headroom*(o.strong?1.18:1)/(1+Math.hypot(dx,dy)*.0013);
+  const level=field()&&soft() ? (urgent ? .8 : .52) : 1;
+  const power=urgent?level:level*headroom*(o.strong?1.18:1)/(1+Math.hypot(dx,dy)*.0013);
   // One detune for the entire event preserves the pitch relationships of
   // the bell, shutter and glass layers. Impacts vary by at most 48 cents.
   const cents=impact?48:event==='attack'?35:pickup?12:24;
@@ -151,12 +161,12 @@
    if(voices.size>=capacity)return;
    const at=t+delay,end=at+len,hiss=type==='bandpass'||type==='lowpass';
    const src=hiss?c.createBufferSource():c.createOscillator();
-   const lane=connect(src,side,hiss),g=lane.g,filter=hiss?lane.filter:src;
+   const lane=connect(src,side,hiss,urgent),g=lane.g,filter=hiss?lane.filter:src;
    if(hiss){src.buffer=noise;filter.Q.value=q}
    filter.type=type;filter.frequency.setValueAtTime(a*detune,at);
    if(a!==b)filter.frequency.exponentialRampToValueAtTime(b*detune,end);
    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol*power,at+rise);
-   g.gain.exponentialRampToValueAtTime(.00005,end);
+   g.gain.exponentialRampToValueAtTime(.00005*level,end);
    g.gain.linearRampToValueAtTime(0,end+.003);
    if(hiss)src.start(at,Math.min(.18,Math.max(0,.79-len))*vary());else src.start(at);
    src.stop(end+.004);
@@ -292,7 +302,31 @@
     }
     break;
    }
+   case 'danger':{
+    // Short rising doublet, dry and centered. Retain the shared soft limiter.
+    const gain=bed.gain;
+    gain.cancelScheduledValues(t);gain.setValueAtTime(1,t);
+    gain.linearRampToValueAtTime(.43,t+.007);
+    gain.setValueAtTime(.43,t+.138);gain.linearRampToValueAtTime(1,t+.245);
+    duckUntil=t+.19;
+    tone(0,835,814,.072,.059,.004);
+    tone(.076,1249,1260,.092,.054,.004);
+    break;
+   }
    case 'hit':
+    if(hero===8||hero===9){
+     // A delayed hit retains the form that cast it, even after Q has ended.
+     const origin=o.form||G.Q1393Origin;
+     const shifted=typeof over!=='undefined'&&over>0;
+     const alt=hero===8?(origin==='an'||(origin!=='uni'&&shifted)):
+       (origin==='spirit'||(origin!=='slime'&&shifted));
+     // Calibrated on the same 300 ms window, before spatial attenuation.
+     if(hero===8&&alt){air(0,2450,570,.056,.034);thud(.006,.0395,197)}
+     else if(hero===8){air(0,3600,820,.044,.081);tone(.006,772,492,.08,.057)}
+     else if(alt){tone(0,345,520,.096,.0525);tone(.016,691,1037,.08,.0185)}
+     else {thud(0,.0365,150);tone(.012,210,425,.073,.020)}
+     break;
+    }
     // The heavy strike has a short dry crack and a lower body, distinct
     // from the unconfirmed swing. Avoid adding layers to the weakest hits.
     thud(0,o.strong?.090:.055,(hero===0?213:175)*(o.strong?.79:1));
@@ -350,7 +384,7 @@
     }
     if(hero===0){
      const source=c.createBufferSource(),{g}=connect(source,side);
-     source.buffer=noise;g.gain.setValueAtTime(headroom,t);
+     source.buffer=noise;g.gain.setValueAtTime(headroom*level,t);
      source.start(t,.8);source.stop(t+2);
      thud(.035,.087,215);air(0,238,1790,.43,.089,.092);
     }else if(hero===1){
@@ -431,6 +465,11 @@
  if(typeof sound==='function'){
   const prior=sound;
   sound=function(f,d,type,volume=.06){
+   if(field()){
+    if(soft())volume*=.52;
+    if(typeof active!=='undefined'&&(active===8||active===9))volume*=.62;
+    if(duckUntil&&audio?.state==='running'&&audio.currentTime<duckUntil)volume*=.43;
+   }
    return prior(f,d,type,ready()&&G.Q59FX?.casting?.()?volume*.18:volume);
   };
  }

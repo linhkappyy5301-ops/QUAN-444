@@ -81,15 +81,20 @@
   previous=text;ticker.hidden=false;ticker.classList.remove('won');
   grade.textContent='Sáng';task.textContent=text;meter.style.transform='scaleX(0)';
  }
+ // A successful dash skill can cancel auto-walk. Offer the same route control again.
+ let interruptedRoom=null,until=0;
+ function interrupted(){interruptedRoom=Q4.spec;until=gameTime+4}
  function paint(){
   const show=!!run();
   if(go.hidden===show){go.hidden=!show;quest.classList.toggle('guided60',show)}
   if(!show||U4.expanded){paintStyle(false);focusCue(null);return}
   const moving=!!U4.path;
-  const label=moving?'Dừng':Q4.clear?'Ra cổng':'Tự đi';
+  if(moving)interruptedRoom=null;
+  const resume=interruptedRoom&&interruptedRoom===Q4.spec&&gameTime<until;
+  const label=moving?'Dừng':Q4.clear?(U4.touch?'Ra cổng':'N · Cổng'):resume?(U4.touch?'Đi tiếp':'N · Tiếp'):'Tự đi';
   if(go.textContent!==label){
    go.textContent=label;
-   go.title=moving?'Dừng tự đi':'Tự đi tới mục tiêu đang ghim';
+   go.title=moving?'Dừng tự đi':(U4.touch?'':'N · ')+(Q4.clear?'Tới cổng':resume?'Tiếp tục đi tới mục tiêu':'Tự đi tới mục tiêu đang ghim');
    go.setAttribute('aria-label',go.title);
   }
   const target=moving?null:u4NavTarget();
@@ -153,5 +158,5 @@
   else if(run())paint();
   return result;
  };
- G.Q60Quick={launch,get active(){return !!run()},get guided(){return !!run()&&guided()}};
+ G.Q60Quick={launch,interrupted,get active(){return !!run()},get guided(){return !!run()&&guided()}};
 })();

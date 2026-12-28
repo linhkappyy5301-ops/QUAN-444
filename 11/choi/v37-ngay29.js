@@ -16,6 +16,20 @@ function play(xong){
  const root=D.createElement('dialog');root.id='hem111';root.className='canh37';root.dataset.view='intro';root.dataset.phim='dien';root.dataset.noi='im';root.setAttribute('aria-label','Ngày 29, điều khiển QUÁI! lêDUY');
  root.innerHTML='<div class="art111"><canvas aria-label="Những bóng viền xanh trong chợ"></canvas></div><div class="story111 band111"><span></span><div></div><button type="button" data-do="skip">Bỏ qua ›</button></div><div class="cam37"><div><button type="button" data-k="trai" aria-label="Chạy trái">‹</button><button type="button" data-k="phai" aria-label="Chạy phải">›</button></div><button type="button" data-k="danh">ĐÁNH</button></div>';
  const q=s=>root.querySelector(s),cv=q('canvas'),c=cv.getContext('2d');
+ // Chỉ báo khi Duy tự hành động. Nút Bỏ qua luôn nằm ngoài phần khóa.
+ const phimAo=q('.cam37'),bao=D.createElement('span');
+ bao.setAttribute('role','status');bao.setAttribute('aria-atomic','true');
+ bao.style.cssText='position:absolute;z-index:4;left:50%;transform:translateX(-50%);color:#d8f5ce;background:#081709e8;padding:6px 12px;border:1px solid #74e69077;border-radius:4px;font:600 clamp(13px,2vw,18px)/1.25 sans-serif;white-space:nowrap;pointer-events:none';
+ bao.hidden=true;root.append(bao);
+ let tuDanh=0;
+ function dieuKhien(tuDi){
+  const khoa=ket>0||im&&gan>7;
+  if(phimAo.inert!==khoa){phimAo.inert=khoa;phimAo.style.visibility=khoa?'hidden':''}
+  const msg=ket?'':tuDi?'Quá tải · Duy tự bước tới':!im&&t<tuDanh?'Quá tải · Duy tự ra đòn':'';
+  if(msg===bao.textContent)return;
+  bao.style.bottom=khoa?'max(20px,env(safe-area-inset-bottom))':'calc(116px + env(safe-area-inset-bottom))';
+  bao.hidden=!msg;bao.textContent=msg;
+ }
  const M=G.Q4Music?._M,nhac=D.getElementById('music'),cu=nhac?.muted;let ac=M?.ctx;
  try{ac||=new (G.AudioContext||G.webkitAudioContext)();ac.resume?.().catch(()=>{})}catch{}
  if(nhac)nhac.muted=true;if(M?.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.2);
@@ -68,7 +82,9 @@ function play(xong){
   const nho=im?bong[0]:null;
   if(ket){huong=0;const cu=ket;ket+=dt;if(cu<1.55&&ket>=1.55){tieng.keu('nghien',.5);rung=quiet?0:1}if(ket>2.35)return dong()}
   // Quá Tải kéo hắn đi kể cả khi người chơi buông tay.
-  if(nho&&!ket&&(gan>7||!huong&&gan>4))huong=Math.sign(nho.x-d.x)*.55;
+  const tuDi=nho&&!ket&&(gan>7||!huong&&gan>4);
+  if(tuDi)huong=Math.sign(nho.x-d.x)*.55;
+  dieuKhien(tuDi);
   if(d.k<.3)huong*=.25;
   d.chuyen=abs(huong)>.1&&!ket;if(d.chuyen){d.x=kep(d.x+huong*2.15*dt,-RONG,RONG);d.f=Math.sign(huong);d.cy+=abs(huong)*dt*2.4;buoc+=dt*abs(huong);if(buoc>.32){buoc=0;tieng.keu('buoc',.18)}}
   if(giu.danh&&!nho)danh();
@@ -93,7 +109,7 @@ function play(xong){
    if(d.k>.13&&d.k<.27&&!b.chet&&!d.trung&&abs(b.x-d.x)<.98&&Math.sign(b.x-d.x)===d.f){d.trung=true;va(b)}
   }
   d.nghi=trongTam?d.nghi+dt:max(0,d.nghi-dt*.5);
-  if(d.nghi>3.2){const g=bong.reduce((m,b)=>!m||abs(b.x-d.x)<abs(m.x-d.x)?b:m,null);if(g)d.f=Math.sign(g.x-d.x)||d.f;danh()}
+  if(d.nghi>3.2){const g=bong.reduce((m,b)=>!m||abs(b.x-d.x)<abs(m.x-d.x)?b:m,null);if(g)d.f=Math.sign(g.x-d.x)||d.f;danh();tuDanh=t+1.1}
   for(let i=bong.length;i--;)if(bong[i].chet||vang&&abs(bong[i].x-d.x)>3.6)bong.splice(i,1);
   if(t>TOI+7)bong.length=0;
  }

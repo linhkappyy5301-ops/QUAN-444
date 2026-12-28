@@ -34,8 +34,21 @@
    ['compact','HUD gọn','Dùng biểu tượng khi đánh. Tắt để hiện đủ tên chiêu và phím.'],
    ['still','Giảm chuyển động','Giảm rung khi giao chiến và tắt chuyển động trang trí.']
  ];
+ options.push(['individualHits','Tách số sát thương','Hiện từng con số thay vì cộng các đòn sát nhau.']);
+ options.push(['noForecast','Ẩn dấu chỉ chiêu','Ẩn lá bài, điểm quay về và tâm sao rơi.']);
+ options.push(['softCombat','Âm giao chiến nhẹ','Giảm tiếng đánh và tiếng chiêu, giữ rõ âm báo nguy hiểm.']);
+ if(typeof navigator.vibrate==='function'){
+   options.push(['dangerBuzz','Rung cảnh báo','Rung nhẹ khi đứng trong vùng sắp trúng đòn.']);
+ }
  const prefs={compact:true,still:!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
  try {const p=JSON.parse(localStorage.getItem(storageKey)); for(const [key] of options)if(typeof p?.[key]==='boolean')prefs[key]=p[key]} catch{}
+ // The disposable practice iframe has its own empty storage. Inherit only
+ // these device preferences from the same-origin trial launcher.
+ if(window.frameElement?.matches('#practice18 > iframe')){
+   for(const key of ['softCombat','dangerBuzz','individualHits','noForecast']){
+     prefs[key]=window.frameElement.ownerDocument.body.classList.contains('ui57-'+key);
+   }
+ }
  const sheet=document.createElement('dialog');
  sheet.id='settings57';sheet.setAttribute('aria-labelledby','settingsHeader');
  sheet.innerHTML='<form method="dialog"><header>QUẬN 444: MẮT XANH VÀ MẮT NÂU</header><h2 id="settingsHeader">CÀI ĐẶT</h2>'+

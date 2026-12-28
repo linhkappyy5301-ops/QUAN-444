@@ -15,7 +15,7 @@
     if(bridge.hero<8)await Promise.all([Q16Skins.ready,G.Q18Tailor?.ready,bridge.eye27&&G.Q25Hero?.loaded27]);
     if(!frame.isConnected)return;
     const {id,leave,hero:i}=bridge;
-    G.Q18Practice=Object.freeze({id,hero:i,active:true});
+    G.Q18Practice=Object.freeze({id,hero:i,active:true,liveCost:!!bridge.liveCost});
     const look=bridge.eye27?{name:'Tổng Đài · O nối số',hero:0}:outfit(id,i);
     // Fresh in-memory guest. No grant or recruitment API runs for a trial.
     if(!G.Q75.unlocked(i))LD.roster75.joined.push(i);
@@ -41,7 +41,7 @@
     meter.removeAttribute('aria-label');
     const stats=D.getElementById('tap59stats'),sub=D.getElementById('sub76');
     const sync=()=>{
-     if(!Q59Tap.chain.hits&&stats.textContent!=='0 đòn'){sub.textContent='ĐẤU THỬ';stats.textContent='0 đòn'}
+     if(!Q59Tap.chain.hits&&stats.textContent!=='0 đòn'){sub.textContent=bridge.liveCost?'TỰ NẠP':'ĐẤU THỬ';stats.textContent='0 đòn'}
      meter.title='Chuỗi đòn · tổng sát thương';
     };
     sync();new MutationObserver(sync).observe(stats,{childList:true});
@@ -102,7 +102,7 @@
   return;
  }
  let dlg=null;
- function open(id,back,hero=0,eye27=false){
+ function open(id,back,hero=0,eye27=false,liveCost=false){
   const look=eye27?{name:'Tổng Đài Nửa Đêm',hero:0}:outfit(id,hero);
   if(dlg||!look||!G.V10Preview){back?.();return false}
   const dialog=D.createElement('dialog');
@@ -140,7 +140,7 @@
    if(running)audio.suspend().catch(()=>{});
    iframe.focus();iframe.contentWindow.focus();
   }
-  iframe.practice18={id,eye27,hero:look.hero,leave,fail,ready,muted:mute,reduced:!!G.Q4J?.state?.reduce,
+  iframe.practice18={id,eye27,liveCost,hero:look.hero,leave,fail,ready,muted:mute,reduced:!!G.Q4J?.state?.reduce,
    'ui57-still':D.body.classList.contains('ui57-still'),'ui57-contrast':D.body.classList.contains('ui57-contrast')};
   button.onclick=leave;
   dialog.oncancel=e=>{e.preventDefault();leave()};

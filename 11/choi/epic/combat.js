@@ -9,7 +9,7 @@
   const pos = o => ({x:o.x,y:o.y,z:o.z||0});
   const pair = i => i === 8, ours = i => pair(i) || i === 9;
   const live = () => ours(active) && mode === 'play' && player && party[active]?.hp > 0;
-  const training = () => !!(G.Q59Tap?.active || G.Q18Practice?.active);
+  const training = () => !G.Q59Tap?.fullCosts && !!(G.Q59Tap?.active || G.Q18Practice?.active);
   const calm=G.matchMedia?.('(prefers-reduced-motion: reduce)');
   const reduced=()=>!!(calm?.matches||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still'));
   const contract = () => live() && ldAccepted && !ldRewarded && ldContract && !Q4.spec?.practice &&
@@ -69,7 +69,55 @@
   let state=null, scene=null;
   const valid=()=>state && state.id===active && scene?.actor===player && scene?.room===Q4.R &&
     scene.contract===ldContract && state.member===party[active];
-  function reset(){state=scene=null}
+  // One late intent for the native Epic kit. It runs only through a legal native action.
+  const edge=.100001, ids={j:'u4attack',k:'u4dash',u:'q4skill0',i:'q4skill1',l:'epicUlt'};
+  let pending=null, pointer, replaying=false;
+  function clear(){
+    if(pending)D.getElementById(ids[pending.k])?.classList.remove('pending1393');
+    pending=null;
+  }
+  function reset(){clear();state=scene=null;G.Q1393?.reset()}
+  function eligible(){
+    return live()&&valid()&&!D.hidden&&!U4.expanded&&!G.Q444StreetHub?.active&&
+      !G.Q76Beat?.training&&!G.Q80Training?.active&&!D.querySelector('dialog[open]');
+  }
+  const clock=()=>performance.now();
+  const waitFor=k=>k==='k'?dashCD:max(player.dash||0,state.lock,
+   k==='j'?atkCD:k==='l'?state.ultCD:N.state.cool[k==='u'?0:1]);
+  function buffer(k,need){
+    if(replaying)return;
+    clear();
+    if(!eligible()||party[active].energy<need)return;
+    const wait=waitFor(k);
+    if(wait<=(k==='k'?0:.001)||wait>edge)return;
+    const btn=D.getElementById(ids[k]);
+    pending={k,need,id:pointer,owner:state,form:forms(),t:state.t,wall:clock()};
+    btn?.classList.add('pending1393');
+  }
+  function resume(dt){
+    if(!pending)return;
+    const p=pending;
+    if(!eligible()||p.owner!==state||p.form!==forms()||party[active].energy<p.need||
+       state.t-p.t>edge+min(dt,.034)||clock()-p.wall>155){clear();return}
+    if(waitFor(p.k)>(p.k==='k'?0:.001))return;
+    clear();replaying=true;
+    try{act(p.k)}finally{replaying=false}
+  }
+  G.addEventListener('blur',clear);
+  D.addEventListener('visibilitychange',clear);
+  u4ReleaseInputs.push(clear);
+  G.addEventListener('pointerdown',e=>{
+    if(!ours(active))return;
+    pointer=e.pointerId;
+    const b=e.target.closest?.('button');
+    if(b&&b.id!=='u4stick')clear();
+    queueMicrotask(()=>{pointer=undefined});
+  },true);
+  G.addEventListener('pointercancel',e=>{if(pending?.id===e.pointerId)clear()},true);
+  G.addEventListener('keydown',e=>{
+    if(!e.repeat&&pending&&['q','j','k','u','i','l','r','v',' ','escape','b','e','f','x','c','1','2'].includes(e.key?.toLowerCase()))clear();
+  },true);
+
   function ensure(){
     if (!scene || scene.actor!==player || scene.room!==Q4.R || scene.contract!==ldContract)
       scene={actor:player,room:Q4.R,contract:ldContract,fx:[],events:[],sparks:0};
@@ -81,11 +129,11 @@
     return state;
   }
   function after(seconds,run,owner=active){
-    scene.events.push({left:seconds,owner,run});
+    scene.events.push({left:seconds,owner,run,origin:G.Q1393Origin||forms()});
   }
   function effect(kind,o,life,tone,extra={}){
     // Excess contact sparks may yield to a cast, never lose the lead animation.
-    if(kind==='spark' && (scene.sparks>=9||scene.fx.length>=36))return;
+    if(kind==='spark' && (G.Q1393?.compact||scene.sparks>=9||scene.fx.length>=36))return;
     if(scene.fx.length>=48){
       const j=scene.fx.findIndex(v=>v.kind==='spark'||v.kind==='slash'||v.kind==='thread');
       if(j<0)return;
@@ -96,7 +144,11 @@
   }
   function pose(key,duration,lock=0){
     // Finish the release when interrupted. A short attack must never rewind it.
-    if(key!=='q')state.shell=null;
+    clear();
+    if(key!=='q'){
+      if(state.shell?.out&&state.t-state.shell.start<.80)G.Q1393?.melt(player,state.t-state.shell.start);
+      state.shell=null;
+    }
     state.action=key;state.start=state.t;state.span=duration;state.lock=lock;
     player.attack=duration;
   }
@@ -133,6 +185,7 @@
     if (e===boss) hitBoss(n,own);
     else hitEnemy(e,n,own,{vx:e.x-source.x,vy:e.y-source.y});
     if(e.hp>=before)return false;
+    if(own&&key==='j')G.Q1393?.trail(e,source,G.Q1393Origin||forms());
     if(key!=='l' && key!=='aid' && !(key==='j' && forms()==='uni')){
       effect('spark',e,.29,pair(active)?(forms()==='an'?blue:gold):(forms()==='slime'?mint:violet),{face:aim(source,e)});
     }
@@ -175,7 +228,11 @@
   }
   function jab(held=false){
     const s=ensure(), f=s.form, c=party[active];
-    if(atkCD>.001 || player.dash>0 || c.energy<5 || s.lock>0)return false;
+    if(held&&pending)return false;
+    if(atkCD>.001 || player.dash>0 || c.energy<5 || s.lock>0){
+      if(!held)buffer('j',5);
+      return false;
+    }
     const list=near(player,f==='an'?157:f==='slime'?178:500),target=list[0];
     if(!target && held)return false;
     c.energy-=5;
@@ -264,7 +321,7 @@
         const t=available(target)?target:o, a=pos(t), f=i?i%2?1:-1:0;
         a.x+=f*(22+6*i); a.y-=f*11;
         if(!clearAt(a.x,a.y,1)||!visible(t,a))Object.assign(a,pos(t));
-        effect('meteor',a,.97,gold,{r:radius,big:key==='l',tilt:.23+.14*(i%3)});
+        G.Q1393?.mark(a);effect('meteor',a,.97,gold,{r:radius,big:key==='l',tilt:.23+.14*(i%3)});
         after(.42,()=>{
           zone(a,radius,n,key,.33,gold);
           sfx(76,.18,'triangle',.078);
@@ -276,7 +333,10 @@
   function cast(i){
     const s=ensure(),f=s.form, a=spec(i), c=party[active], key=i?'i':'u';
     if(a.locked){toast('Mở chiêu thứ hai ở Xưởng Sắt');return false}
-    if(N.state.cool[i]>.001 || player.dash>0 || s.lock>0)return false;
+    if(N.state.cool[i]>.001 || player.dash>0 || s.lock>0){
+      if(!a.sample)buffer(key,a.cost);
+      return false;
+    }
     if(c.energy<a.cost){toast('Thiếu năng lượng');return false}
     const pay=()=>{
       c.energy-=a.cost;N.state.cool[i]=a.cd;
@@ -387,7 +447,7 @@
   };
   function ultimate(){
     const s=ensure(),c=party[active];
-    if(s.ultCD>.001||s.lock>0||player.dash>0)return false;
+    if(s.ultCD>.001||s.lock>0||player.dash>0){buffer('l',ULT_COST);return false}
     if(c.energy<ULT_COST){toast('Tuyệt chiêu cần 32 EN');return false}
     const target=near(player,530)[0];
     if(!target){toast('Chưa có địch trong tầm');return false}
@@ -480,7 +540,10 @@
       if(q!==scene||mode!=='play')break;
       if(ev.owner!==active||party[active]?.hp<=0)continue;
       ev.left-=dt;
-      if(ev.left<=1e-6)ev.run();
+      if(ev.left<=1e-6){
+        const was=G.Q1393Origin;G.Q1393Origin=ev.origin;
+        try{ev.run()}finally{G.Q1393Origin=was}
+      }
       else q.events.push(ev);
     }
   }
@@ -493,7 +556,7 @@
   dash=function(){
     if(!live())return dash0.apply(this,arguments);
     ensure();
-    if(dashCD>0 || party[active].energy<18)return false;
+    if(dashCD>0 || party[active].energy<18){buffer('k',18);return false}
     dash0.apply(this,arguments);
     if(dashCD<=0)return false;
     pose('k',.2);
@@ -509,16 +572,20 @@
     return hurt0.apply(this,arguments);
   };
   update=function(dt){
+    if(pending&&!eligible())clear();
     if(mode==='play'){
       step(dt);
       if(mode!=='play')return;
     }
     const result=run.apply(this,arguments);
+    if(pending)resume(dt);
     if(ours(active)||!button.hidden)hud();
     return result;
   };
   // Q444Next uses private closures that dispatch to Q27Fight for all guests.
-  G.QEpicFight=Object.freeze({spec,act,book,reset,support,paint,quiet:reduced,get state(){return valid()?state:null}});
+  G.QEpicFight=Object.freeze({spec,act,book,reset,support,paint,quiet:reduced,
+    get pending(){return pending?.k||''},
+    native:i=>live()&&!spec(i)?.sample,get state(){return valid()?state:null}});
   G.Q27Fight=Object.freeze({
     spec(i=0){return ours(active)?spec(i):previous.spec(i)},
     act(k){return ours(active)?act(k):previous.act(k)},
@@ -553,7 +620,17 @@
   button.id='epicUlt';button.type='button';button.hidden=true;
   button.setAttribute('aria-keyshortcuts','L');
   button.innerHTML='<svg viewBox="0 0 36 32" aria-hidden="true"><path fill="#68ede6" d="M20 1 22 11 35 9 25 19 29 29 17 23 6 31 9 19 1 13 13 11Z"/><path fill="#ffde73" d="M19 8 20 15 28 14 21 18 23 23 17 20 12 24 14 17 8 15 16 15Z"/></svg><div></div>';
-  button.onclick=e=>{e.stopPropagation();e.preventDefault();act('l')};
+  let pressed=false;
+  button.addEventListener('pointerdown',e=>{
+    if(e.button!==0||button.disabled||!live())return;
+    e.stopPropagation();e.preventDefault();pressed=true;act('l');
+  });
+  button.addEventListener('pointercancel',()=>{pressed=false});
+  button.onclick=e=>{
+    e.stopPropagation();e.preventDefault();
+    const duplicate=pressed&&e.detail!==0;pressed=false;
+    if(!duplicate)act('l')
+  };
   id('q4skills')?.appendChild(button);
   G.addEventListener('keydown',e=>{
     if(!live()||e.metaKey||e.altKey||e.ctrlKey||e.isComposing||e.key?.toLowerCase()!=='l')return;
@@ -572,7 +649,7 @@
     const s=valid()?state:null,cd=s?.ultCD||0, energy=party[active].energy;
     const title=special()+' · L · 32 EN · '+(training()?4:ULT_TIME)+' giây';
     if(button.title!==title){button.title=title;button.setAttribute('aria-label',title)}
-    const off=!!(cd>0||energy<ULT_COST||s?.lock>0||player.dash>0);
+    const off=energy<ULT_COST||max(cd,s?.lock||0,player.dash||0)>edge;
     if(button.disabled!==off)button.disabled=off;
     setText(button.lastChild,cd>0?Math.ceil(cd)+'s':energy<ULT_COST?'32 EN':U4.touch?'L':'L · Tuyệt');
     const b=id('u4over'),q=transformName(),p=id('transform');
@@ -589,7 +666,7 @@
     const f=forms(),he=pair(active)?'XUÂNVỀ':'Tâm Linh';
     if(key==='attack')return {he,name:basics[f],rows:[
       'Mỗi đòn 5 EN. Giữ J để đánh liên tục.',
-      {uni:'Đổi lượt giữa hồi máu, kết liễu mục tiêu yếu và trói chân.',an:'Kiếm cắt ngắt đòn. Né để làm chậm kẻ địch gần.',slime:'Cánh tay thạch giãn dài, đấm xuyên nhóm địch sát nhau.',spirit:'Tia tâm linh xuyên các mục tiêu trên đường bắn.'}[f],
+      {uni:'Thứ tự bài J · + hồi máu, ◆ tăng sát thương dưới 38% máu, Ⅱ làm choáng. Kiếm An cũng chuyển lá.',an:'Mỗi nhát kiếm của An chuyển một lá bài. Khung phim I chỉ điểm trở về.',slime:'Cánh tay thạch giãn dài, đấm xuyên nhóm địch sát nhau.',spirit:'Tia tâm linh xuyên các mục tiêu trên đường bắn.'}[f],
       'L · '+special()+' · 32 EN.'
     ]};
     if(key==='over')return {he,name:transformName(),rows:[

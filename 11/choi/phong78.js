@@ -94,7 +94,12 @@ function paintTrain(){
  const box=by('train78');if(!box)return;
  const i=sel,open=has(i),price=ldForgePrice(i);
  wallet();
- box.setAttribute('aria-label',NAMES[i]+' · Nâng cấp và luyện chiêu');
+ const button=by('captain997'),pinned=G.Q75?.pin?.()===i;
+ box.setAttribute('aria-label',NAMES[i]+(open?' · Nâng cấp và luyện chiêu':' · Chiêu mộ'));
+ button.textContent=open?'Đổi đội trưởng':pinned?'Đã ghim · Bỏ ghim':'Ghim mục tiêu chiêu mộ';
+ button.setAttribute('aria-label',button.textContent+' · '+NAMES[i]);
+ if(open)button.removeAttribute('aria-pressed');
+ else button.setAttribute('aria-pressed',String(pinned));
  function paint(id,lv,coins,gem,name,gain){
   const btn=by(id),max=lv>=MAX;
   const cost=(coins?G.QTien999.balance(coins)+' · ':'')+gem+' tiêu bản';
@@ -242,7 +247,13 @@ function decorate(){
   const {hero,level}=upgradeButton.dataset;
   upgrade(Number(hero),Number(level));
  };
- by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
+ by('captain997').onclick=()=>{
+  const r=G.Q75;
+  if(has(sel))return r?.openTeam(()=>{pick(r.main,false)});
+  if(!(r.pin()===sel?r.unpin():r.setPin(sel)))return speak(sel,ldSaveNotice11());
+  paintTrain();
+  speak(sel,goal(sel));
+ };
  dock(opts);
  const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.split('-')[1]):0;
  pick(G.Q75?.main??sel,false);

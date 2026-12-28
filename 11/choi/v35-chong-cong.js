@@ -11,7 +11,7 @@ const CAO={duy:1,dung:.95,linh:.965,tu:.9,nho:.6,boss:1.55};
 // Phối cảnh: càng sâu càng nhỏ và càng cao trên khung.
 const nho=d=>1/(1+1.08*d),len=d=>1.45*(1-nho(d));
 
-function kich(f){
+function kich(f,quiet){
  const {a,o,dat,di,cong}=f,tieng=f.tieng;
  const dan=[];
  const them=(id,x,d)=>{const p=dat('d'+dan.length,x,d,1);p.id=id;dan.push(p);return p};
@@ -35,7 +35,7 @@ function kich(f){
    if(t>.55&&!o.k){o.k=1;a.boss.the='attack';cong.keo=1;tieng.keu('dut',.9);di('tu',0,0,3.4)}
    const k=kep((t-.75)/.42);cong.cao=f.dinh+(TAY-f.dinh)*k*k;
    if(k===1&&!o.d){o.d=1;tieng.keu('sap',.5);f.rung=1;f.bui=1;Object.assign(a.tu,{x:0,d:0,tx:0,td:0,the:'hold',f:-1,goi:0});f.den=.22;f.loe=1;cong.keo=.3}
-   if(t>1.3)f.den=.13+.05*sin(t*19)*sin(t*7);
+   if(t>1.3)f.den=quiet?.13:.13+.05*sin(t*19)*sin(t*7);
    if(t>1.9)a.boss.the='idle'}},
  {w:'duy',t:'Bà! Buông ra, nó đè bà bây giờ!',cam:[.65,.85,2.9],on(){di('duy',.95,-.1,1.6)}},
  {w:'tu',t:'Trên cầu còn năm người kìa con.',cam:[0,1.15,3],on(){tieng.nen('nghien',.13)}},
@@ -57,7 +57,7 @@ function kich(f){
    f.hang.forEach((p,i)=>{if(!p.chay&&f.tiendo>.3+i*1.15){p.chay=1;di(p,i===4?-.98:i%2?-4.6:4.6,i===4?-.12:-.15,1.25);tieng.keu('buoc',.35)}
     if(p.chay)p.toc=(g||p.d<.04?1:.35)*(p.d<.04?1.35:.95)});
    return f.hang.every(p=>p.chay&&p.d<-.09)}},
- {w:'dung',t:'Qua hết rồi! Duy, ra đi em!',cam:[-.55,.95,3.4],on(){f.dangGiu=true;f.den=1;cong.cao=TAY;a.tu.quy=0;a.dung.f=1;tieng.nhac(null)}},
+ {w:'dung',t:'Đủ năm người rồi! Duy, ra đi em!',cam:[-.55,.95,3.4],on(){f.dangGiu=true;f.den=1;cong.cao=TAY;a.tu.quy=0;a.dung.f=1;tieng.nhac(null)}},
  {w:'duy',t:'Bảy! Dưới này còn người!',cam:[.1,1.25,3],on(){a.duy.f=-1}},
  {w:'boss',t:'Tao thấy.',cam:[0,1.32,1.35],cat:true,on(){f.an=true;a.boss.the='wind';cong.keo=0}},
  // Bà thử nhấc chân. Đèn khép, cổng tụt một nấc. Duy quay lưng nên không thấy.
@@ -84,7 +84,8 @@ function kich(f){
  // Đứa nhỏ kéo áo, Duy không nghe. Mầm của Ngày 29 nằm ở đây.
  {giay:5.6,cam:[.45,.55,3.6],on(){f.ngo=0;di('nho',.74,-.17,.5);a.boss.f=-1;di('boss',-.9,1.32,.16)},tick(t){
    f.qt=.12+.88*em((t-1.6)/2.6);if(t>.7){a.duy.quy=1-em((t-.7)/1.1);a.duy.goi=0}
-   a.nho.nga=(t>3?.09*sin((t-3)*7)*exp(-(t-3)*.8):0);
+   // Giảm chuyển động vẫn giữ động tác níu áo cho tới lúc Duy biến hình.
+   a.nho.nga=quiet?(t>3&&t<4.5?.06:0):(t>3?.09*sin((t-3)*7)*exp(-(t-3)*.8):0);
    if(t>4.5&&!o.e){o.e=1;a.duy.evo=true;f.loeDo=1;tieng.nhac('save',.62);tieng.keu('nghien',.3)}}}
  ];
 }
@@ -102,7 +103,7 @@ function play({root,ctx,arena,s,size,quiet,tieng,done}){
   mat:.36,an:false,get dinh(){return size()*.72*.604}};
  f.dat=(k,x,d,face)=>{const p=a[k]||=(cacNguoi.push(k),{k,cy:0,hop:9});return Object.assign(p,{x,d,tx:x,td:d,f:face,a:1,nga:0,quy:0,the:'',khoa:false,xong:null,toc:0})};
  f.di=(k,x,d,toc)=>{const p=typeof k==='string'?a[k]:k;Object.assign(p,{tx:x,td:d,toc});if(quiet)Object.assign(p,{x,d})};
- const ds=kich(f);cong.cao=f.dinh;
+ const ds=kich(f,quiet);cong.cao=f.dinh;
  let i=-1,b=null,T=0,het=false,cam=null,troi=0;
  function end(){if(het)return;het=true;tieng.het();s.cut=null;delete root.dataset.phim;root.dataset.noi='';bong.style.transform='';nut.textContent='Tiếp ›';done()}
  function next(tap){
@@ -153,7 +154,10 @@ function play({root,ctx,arena,s,size,quiet,tieng,done}){
   c.translate(x,y+4*n-hop+(quy?0:p.quy)*h*(k==='duy'&&p.toi?.2:.27));c.rotate((p.nga||0)+chui*p.f);
   if(k==='boss')G.Q16Moc?.draw(c,{height:h,face:p.f,move:p.chuyen?'run':p.the||'idle',time:t,progress:kep(T/.5)*.6,cycle:p.cy*.5,still:quiet});
   else if(k==='tu'){c.scale(p.f*h/172,h/172);const st=p.the==='hold'?(p.cuoi===2?'nhin':p.cuoi?'warm':'hold'):p.chuyen?'walk':'idle';G.V10Residents.print(c,57,(quiet?0:Math.floor(t*(p.chuyen?9.5:6)))/(p.chuyen?8:12)*2*PI,st,false)}
-  else if(dan||k==='nho')G.V10Residents.draw(c,0,0,h,dan?p.id:6,t+(p.id||0),p.chuyen,p.f,f.lanh&&!p.chuyen?'buon':undefined);
+  else if(k==='nho'&&quiet&&f.lanh){
+   // Print the held pose directly so a close-up never reuses a resized crowd tile.
+   c.scale(p.f*h/172,h/172);G.V10Residents.print(c,6,0,'buon')
+  }else if(dan||k==='nho')G.V10Residents.draw(c,0,0,h,dan?p.id:6,t+(p.id||0),p.chuyen,p.f,f.lanh&&!p.chuyen?'buon':undefined);
   else if(f.lanh&&!p.evo)cuiDau(c,p,h,t,{duy:0,dung:1,linh:2}[k]);
   else G.Q15Team?.draw(c,{i:{duy:0,dung:1,linh:2}[k],evo:!!p.evo,height:h,sit:quy?'quy':'',poseOnly:true,time:t+(k==='linh'),face:p.f,move:p.chuyen&&!p.khoa?'run':p.the||'idle',cycle:p.cy,progress:.35,step:1,run:1,skin:'original'});
   if(quy)c.translate(0,h*.2*p.quy);
@@ -202,7 +206,8 @@ function play({root,ctx,arena,s,size,quiet,tieng,done}){
   if(het)return;
   const H=size(),y=H*.72;T+=dt;const sd=quiet?0:dt*(b.cham||1);s.clock+=sd;
   const xong=b.tick?.(T,dt);if(het)return;
-  if(b.giu?xong===true:b.ngan?T>=b.ngan:!b.w&&T>=(quiet?min(1.6,b.giay):b.giay)){next();if(het)return}
+  // Quiet changes the pose and camera, never the time available for the last pose.
+  if(b.giu?xong===true:b.ngan?T>=b.ngan:!b.w&&T>=b.giay){next();if(het)return}
   for(const k of cacNguoi){a[k].hop+=dt;buoc(a[k],quiet?dt:sd)}
   f.rung=max(0,f.rung-dt*2.2);f.bui=max(0,f.bui-dt*.5);f.loe=max(0,f.loe-dt*2.5);f.loeDo=max(0,f.loeDo-dt*1.1);
   Object.assign(cong,{lift:cong.cao,pull:cong.keo,hat:cong.non,jolt:quiet?0:min(1,f.rung),dust:f.bui});

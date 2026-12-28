@@ -26,9 +26,9 @@
   arrow(p[0],p[1],Math.atan2(p[1]-q[1],p[0]-q[0]),r,col);
  }
  // The outer boundary stays still. A bright sector fills clockwise from 12.
- function disc(x,y,r,col,progress,inner=0,hot=false){
+ function disc(x,y,r,col,progress,inner=0,hot=false,threat=true){
   const q=pr(x,y,1),k=fraction(progress);
-  globalThis.Q98Grip?.disc(x,y,r,inner,k);
+  if(threat)globalThis.Q98Grip?.disc(x,y,r,inner,k);
   function arc(radius,end=tau){
    const a=radius*IZOOM;
    ctx.moveTo(q[0],q[1]-a*ID);ctx.ellipse(q[0],q[1],a,a*ID,0,top,top+end);

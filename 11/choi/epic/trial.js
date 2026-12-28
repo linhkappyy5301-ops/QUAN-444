@@ -54,7 +54,7 @@
   if(D.getElementById('epic139')||Q18Practice.active||mode==='play')return;
   const dlg=D.createElement('dialog');dlg.id='epic139';dlg.setAttribute('aria-labelledby','epicTitle139');
   dlg.innerHTML='<header><h2 id="epicTitle139">Đấu thử · Sử thi</h2><button type="button">Về menu</button></header><section></section>'+
-   '<p>J đánh · K né · U / I dùng chiêu · Q đổi dạng · L tuyệt chiêu<br>Sân tập không tính vào tiến độ mở khóa.</p>';
+   '<p>J đánh · K né · U / I dùng chiêu · Q đổi dạng · L tuyệt chiêu<br>Sân tập không tính vào tiến độ mở khóa.</p><label style="display:flex;align-items:center;justify-content:center;gap:7px;padding:6px;color:#ffe6bb;font:16px/1.2 sans-serif"><input type="checkbox" id="full1393" style="width:19px;height:19px">Luyện như đi săn · tự nạp lực, tốn EN, L hồi 12 giây</label>';
   const close=()=>{dlg.close();dlg.remove()};
   dlg.oncancel=e=>{e.preventDefault();close()};
   dlg.querySelector('button').onclick=close;
@@ -66,7 +66,7 @@
    card.querySelector('small').textContent=Q75.unlocked(i)?'Đã gia nhập đội':task+' · '+Q75.progress(i);
    const b=card.querySelector('button');
    b.setAttribute('aria-label','Đấu thử '+chars[i].name);
-   b.onclick=()=>{close();Q18Practice.open('original',open,i)};
+   b.onclick=()=>{close();Q18Practice.open('original',open,i,false,dlg.querySelector('#full1393').checked)};
    dlg.querySelector('section').append(card);
   });
   D.body.append(dlg);dlg.showModal();

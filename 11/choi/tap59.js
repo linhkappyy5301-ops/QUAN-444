@@ -7,6 +7,7 @@
  const q=Q444Next.state, j=Q4J.state, frontier=G.Q444Frontier?.state;
  const homes=[[552,452,'mai'],[363,528,'vo'],[637,397,'kim']];
  const chain={hits:0,damage:0,last:-9,best:0};
+ let fullCosts=false;
  let saved=null, bar=null, meter=null, stats=null, faces=[];
  const samples=Object.freeze(['vo','mai','kim','nhieu']);
  const combos={thien:'Phi dao → Xuyên ảnh',khang:'Thả bướm → Lên đèn',ghost:'Mất Sóng → Nanh Bạc → Siết Bóng'};
@@ -42,7 +43,7 @@
   if(!a.style18&&!b.style18&&!a.sample&&!b.sample&&!b.locked)return tips[active];
   return a.name+' · '+a.desc+'<br>'+b.name+' · '+b.desc;
  }
- G.Q59Tap={get active(){return !!saved},samples,cooldowns,start,exit,swap,regroup,
+ G.Q59Tap={get active(){return !!saved},get fullCosts(){return !!saved&&fullCosts},samples,cooldowns,start,exit,swap,regroup,
   get chain(){return {...chain}}};
 
  // Scope these wrappers to the practice room. Normal gameplay delegates unchanged.
@@ -112,7 +113,9 @@
   return e;
  }
  function fill(){
-  const c=party[active];c.hp=c.maxhp;c.energy=100;
+  const c=party[active];c.hp=c.maxhp;
+  if(fullCosts)return;
+  c.energy=100;
   if(over<=0){combatHits=4;charge=100}
  }
  function clearEffects(){
@@ -128,6 +131,7 @@
   G.Q59FX?.reset?.();
   clearKeys();ldStopVoice();
   player.attack=player.dash=0;player.inv=.45;
+  if(fullCosts){party[active].energy=100;charge=combatHits=0}
   fill();
  }
  function place(){
@@ -162,6 +166,7 @@
   toast(prompt());
  }
  function start(){
+  fullCosts=!!G.Q18Practice?.liveCost&&chosen>=8;
   if(saved||mode!=='select'||$('stage72')?.classList.contains('preview75')||(G.Q75&&!G.Q75.unlocked(chosen)))return;
   // The selector is outside play. Keep its mission metadata and settings intact.
   saved={ldContract,ldAccepted,ldRewarded,ldGear,ldKitUsed,ldLocations,ldTemp,ldEvent,ldRival,ldRace,
@@ -182,6 +187,7 @@
   }catch(error){closeRoom();throw error}
  }
  function closeRoom(){
+  fullCosts=false;
   if(!saved)return;
   clearEffects();ui(false);$('notice').style.opacity=0;
   document.body.classList.remove('tap59');
@@ -202,8 +208,8 @@
   fill();
   const cds=cooldowns();
   const allySlot=G.Q82Combat?.cycle(active,1)?1:0;
-  if(q.ally)q.ally.left=Math.min(q.ally.left,cds[allySlot]);
-  for(let k=0;k<2;k++)q.cool[k]=q.ally&&k===allySlot?q.ally.left:Math.min(q.cool[k],cds[k]);
+  if(!fullCosts&&q.ally)q.ally.left=Math.min(q.ally.left,cds[allySlot]);
+  if(!fullCosts)for(let k=0;k<2;k++)q.cool[k]=q.ally&&k===allySlot?q.ally.left:Math.min(q.cool[k],cds[k]);
   for(let i=0;i<supportCD.length;i++)supportCD[i]=Math.min(supportCD[i],2);
   for(let i=0;i<homes.length;i++){
    const e=enemies[i];

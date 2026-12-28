@@ -1,0 +1,171 @@
+// QUẬN 444 · dấu hiệu chiến đấu. All positions refer to the live world.
+// The only owner of damage, movement, cooldowns and cards remains the combat system.
+(()=>{
+ 'use strict';
+ const G=globalThis,D=document;
+ const style=D.createElement('style');
+ style.textContent='.pending1393{outline:2px solid #ffd37a!important;outline-offset:-3px}';
+ D.head.append(style);
+ const tones={uni:'#ffcc70',an:'#8fe5fc',slime:'#84ffe3',spirit:'#e4b2ff'};
+ const has=k=>D.body.classList.contains('ui57-'+k), state=()=>G.QEpicFight?.state;
+ let t=0,residue,owner;
+ const bursts=[],marks=[];
+ const compact=()=>!!state()&&!has('individualHits');
+ function reset(){t=0;bursts.length=marks.length=0;residue=null;owner=state()}
+ function land(e,dealt){
+   if(!compact())return;
+   if(owner!==state())reset();
+   const form=G.Q1393Origin||state().form;
+   let b=bursts.find(v=>t-v.start<.09&&v.form===form);
+   if(!b){
+    if(bursts.length===2)bursts.shift();
+    b={start:t,x:e.x,y:e.y,z:e.z||0,ax:player.x,ay:player.y,count:0,damage:0,form};
+    bursts.push(b)
+   }
+   ++b.count;b.damage+=dealt;
+   b.x+=(e.x-b.x)/b.count;b.y+=(e.y-b.y)/b.count;
+ }
+ function trail(e,source,form){
+   const b=bursts.find(v=>t-v.start<.09&&v.form===form);
+   if(b){b.k='j';b.ax=source.x;b.ay=source.y}
+ }
+ function mark(p){if(owner!==state())reset();marks.push({x:p.x,y:p.y,at:t})}
+ function melt(p,age){residue={x:p.x,y:p.y,at:t,life:Math.min(.68,.98-age)}}
+ G.Q1393=Object.freeze({reset,land,trail,mark,melt,get compact(){return compact()},
+   get groups(){return bursts.length},get targets(){return marks.length},get melting(){return !!residue}});
+ const baseUpdate=update,baseDraw=draw;
+ update=function(dt){
+  if(mode==='play'){
+    t+=dt;
+    while(marks.length&&t-marks[0].at>=.42)marks.shift();
+    while(bursts.length&&t-bursts[0].start>=.42)bursts.shift();
+    if(residue&&t-residue.at>=residue.life)residue=null;
+  }
+  const res=baseUpdate.apply(this,arguments);
+  if(owner!==state())reset();
+  if(compact()&&G.Q4J){
+    const j=G.Q4J.state;j.kick=Math.min(j.kick,.16);shake=Math.min(shake,1.1);
+  }
+  return res;
+ };
+ // The combat camera restores its world transform at the end of draw.
+ function project(x,y,z=0){
+   const b=u4CanvasBox();
+   if(!b)return pr(x,y,z);
+   const [u,v]=u4W2S(x,y,z);
+   return [(u-b.ox)/b.s,(v-b.oy)/b.s]
+ }
+ const ink='#160f13';
+ function path(g,pts,col,width,close=false){
+  g.beginPath();g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)g.lineTo(...pts[i]);
+  if(close)g.closePath();g.strokeStyle=ink;g.lineWidth=width+2.6;g.stroke();g.lineWidth=width;g.strokeStyle=col;g.stroke()
+ }
+ function tag(g,x,y,txt,col,size=15){
+  g.textAlign='center';g.font='bold '+size+'px sans-serif';g.strokeStyle=ink;g.lineWidth=4;g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y)
+ }
+ function drawC(g,still){
+  for(const b of bursts){
+   const age=t-b.start,col=tones[b.form];
+   const [x,y]=project(b.x,b.y,b.z+52);
+   const [u,v]=project(b.ax,b.ay,34);
+   g.globalAlpha=Math.min(1,(.42-age)*8);
+   if(age<.09&&!still){
+    if((b.form==='slime'||b.form==='spirit')&&b.k==='j')path(g,[[u,v],[x,y]],col,1.5);
+    const w=7+age*88;
+    for(const k of [-1,1])path(g,[[x+k*(w+5),y-7],[x+k*w,y],[x+k*(w+5),y+7]],col,2)
+   }
+   tag(g,x,y-32-(bursts.length>1&&b===bursts[0]?23:0)-(still?0:9*Math.min(1,age*5)),(b.count>1?'Σ ':'')+Math.round(b.damage),col,20)
+  }
+ }
+ function drawD(g,a,still){
+   if(!a)return;
+   const [x,y]=project(player.x,player.y,0),col=tones[a.form],activeForm=a.form==='an'||a.form==='spirit';
+   if(a.form==='uni'){
+    const j=a.draws%3;
+    for(let i=0;i<3;i++){
+     const at=x-19+19*i;g.save();g.translate(at,y+17);g.rotate(still?0:(i-1)*.12);
+     g.fillStyle=ink;g.fillRect(-9,-8,18,19);g.lineWidth=1.4;g.strokeStyle=i===j?'#ffce75':'#7c6963';g.strokeRect(-8,-7,16,17);
+     tag(g,0,6,['+','◆','Ⅱ'][i],i===j?'#ffe49e':'#ab9390',13);g.restore()
+    }
+   }
+   if(a.form==='an'&&a.history.length&&Q444Next.state.cool[1]<=0){
+    const b=a.history.find(p=>clearAt(p.x,p.y,16));
+    if(b){
+     const [u,v]=project(b.x,b.y);
+     if(Math.hypot(u-x,v-y)>36){
+      g.save();g.globalAlpha=.75;g.setLineDash([3,7]);path(g,[[x,y],[u,v]],col,1.3);g.restore();
+      path(g,[[u-15,v-4],[u-15,v-13],[u-6,v-13]],col,2);
+      path(g,[[u+15,v+4],[u+15,v+13],[u+6,v+13]],col,2);tag(g,u,v+4,'I',col);
+     }
+    }
+   }
+   if(activeForm){
+    const left=Math.min(1,Math.max(0,over/9));
+    path(g,[[x-28,y+13],[x+28,y+13]],'#695553',3);
+    path(g,[[x-28,y+13],[x-28+56*left,y+13]],left>.23?col:'#ffc66a',3)
+   }
+   for(const p of marks){
+    const [u,v]=project(p.x,p.y),k=still?1:(t-p.at)/.42;
+    g.globalAlpha=.88;
+    for(const d of [-1,1]){const w=9+27*(1-k);path(g,[[u+d*(w+6),v-5],[u+d*w,v],[u+d*(w+6),v+5]],'#fadb83',2)}
+   }
+   if(residue){
+    const [u,v]=project(residue.x,residue.y),k=(t-residue.at)/residue.life;
+    g.globalAlpha=Math.min(1,(1-k)*2)*.85;
+    for(let i=-2;i<=2;i++){
+     const z=(still?0:Math.sin(k*3+i)*4);
+     g.beginPath();g.ellipse(u+12*i,v+z,13+2*Math.cos(i),4,0,0,Math.PI*2);
+     g.fillStyle=i%2?'#a079cb':'#57dbc8';g.fill();g.strokeStyle=ink;g.lineWidth=1.4;g.stroke()
+    }
+   }
+ }
+
+ // A short, still double stroke on the nearest edge. No extra hazard area.
+ function danger(g,s){
+   if(!s?.inside)return;
+   const x=player.x,y=player.y,points=[];
+   if(s.shape==='disc'){
+    const dx=x-s.x,dy=y-s.y,r=s.inner>0&&Math.hypot(dx,dy)<(s.r+s.inner)/2?s.inner:s.r;
+    const at=Math.atan2(dy,dx),span=Math.min(.75,36/Math.max(r,1));
+    for(let i=-6;i<=6;i++){
+     const a=at+span*i/6;points.push(project(s.x+r*Math.cos(a),s.y+r*Math.sin(a)))
+    }
+   }else{
+    let pts=s.pts,dist=Infinity,a,b;
+    if(s.shape==='ray'){
+     const dx=s.x2-s.x,dy=s.y2-s.y;
+     const sign=(y-s.y)*dx-(x-s.x)*dy<0?-1:1;
+     const d=sign*s.halfWidth/(Math.hypot(dx,dy)||1);
+     pts=[[s.x-dy*d,s.y+dx*d],[s.x2-dy*d,s.y2+dx*d]]
+    }
+    if(!pts?.length)return;
+    for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+     const [u,v]=pts[j],dx=pts[i][0]-u,dy=pts[i][1]-v,len=dx*dx+dy*dy;
+     if(!len)continue;
+     const k=Math.min(1,Math.max(0,((x-u)*dx+(y-v)*dy)/len)),d=(x-u-dx*k)**2+(y-v-dy*k)**2;
+     if(d<dist){dist=d;const h=36/Math.sqrt(len),p=Math.max(0,k-h),q=Math.min(1,k+h);
+       a=project(u+dx*p,v+dy*p);b=project(u+dx*q,v+dy*q)}
+    }
+    if(!a)return;
+    points.push(a,b)
+   }
+   g.globalAlpha=.96;path(g,points,'#ffdc87',3)
+ }
+ draw=function(){
+  const ret=baseDraw.apply(this,arguments);
+  if(mode!=='play'||!player||G.Q444StreetHub?.active)return ret;
+  const a=state(),forecast=!has('noForecast'),edge=forecast&&G.Q1393Danger?.nearest();
+  if(!a&&!edge)return ret;
+  ctx.save();
+  try{
+   ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=1;
+   if(a){
+    const still=G.QEpicFight.quiet();
+    if(forecast)drawD(ctx,a,still);
+    if(compact())drawC(ctx,still);
+   }
+   if(edge)danger(ctx,edge)
+  }finally{ctx.restore()}
+  return ret;
+ };
+})();

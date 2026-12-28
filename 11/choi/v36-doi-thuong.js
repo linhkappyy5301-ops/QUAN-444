@@ -38,7 +38,7 @@ xoi3:{ten:'Tên',noi:'HÀNG XÔI BÀ TƯ',nen:'cho',kich(f){const {a,dat,di,tien
  {w:'dung',t:'Linh. Thằng nhỏ đó hôm qua mới tới. Chưa ai hỏi tên nó hết.',cam:[1.45,.8,2.3],on(){a.linh.f=1}},
  {w:'linh',t:'Anh có quay khúc nãy không?',cam:[1.4,.8,2.1]},
  {w:'dung',t:'Có. Mà lạ lắm. Em nghe thử đi.',cam:[1.5,.75,1.8]},
- {giay:3.7,cam:[-.45,.62,1.1],on(){a.tu.f=1;a.tu.mat=0;f.kinh=1},tick(t){for(const [i,m] of [[0,.3],[1,1.35],[2,2.4]])if(t>m&&!f.o[i]){f.o[i]=1;tieng.keu('tim',.8)}}}]}},
+ {giay:3.7,cam:[-.45,.62,1.1],on(){a.tu.f=1;a.tu.mat=0;f.kinh=1},tick(t){for(const [i,m] of [[0,.3],[1,1.35],[2,2.4]])if(t>m&&!f.o[i]){f.o[i]=1;f.nhip=i+1;tieng.keu('tim',.8)}}}]}},
 hien:{ten:'Ngoài hiên',noi:'ĐÊM TRƯỚC CHUYẾN GHE',nen:'hien',kich(f){const {a,dat,di,tieng}=f;return [
  {giay:3.2,cam:[0,1.25,5.2],on(){dat('tu',-.72,1).ngoi=1;dat('duy',1.9,-1);di('duy',.28,.62);tieng.nen('mua',.05)}},
  {w:'tu',t:'Chưa ngủ hả con?',cam:[-.2,.70,3.4]},
@@ -293,7 +293,7 @@ function choi(id,xong){
  try{ac||=new (G.AudioContext||G.webkitAudioContext)();ac.resume?.().catch(()=>{})}catch{}
  if(nhac)nhac.muted=true;if(M?.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.2);
  const cam0={keu(){},nen(){},nhac(){},im(){},het(){}},tieng=ac&&G.Q35Tieng?G.Q35Tieng.mo(ac):cam0;
- const a={},ten=[],f={a,o:{},tieng,vom:0,kinh:0,rau:0,cong:0,xanh:0,do:0,loe:0,mo:0,boc:0,goi:0,sao:-1,lua:0,khe:0,den:0,toi:0};
+ const a={},ten=[],f={a,o:{},tieng,vom:0,kinh:0,nhip:0,rau:0,cong:0,xanh:0,do:0,loe:0,mo:0,boc:0,goi:0,sao:-1,lua:0,khe:0,den:0,toi:0};
  let H=540,U=132,i=-1,b=null,T=0,het=false,cam=null,troi=0,raf=0,truoc=0,dem=0;const s={clock:0};
  const dat0=()=>.72*H;
  f.dat=(k,x,face)=>{const p=a[k]||=(ten.push(k),{k,hop:9,cy:0});return Object.assign(p,{x,tx:x,f:face,toc:0,mat:0,ngoi:0,ngua:0,quy:0,cui:0,evo:0,ten:0,buon:canh.buon?.includes(k)?1:0,lui:0,cao:0,roi:0,do:0,mo:1})};
@@ -310,6 +310,7 @@ function choi(id,xong){
   if(++i>=ds.length)return dong();
   b=ds[i];T=0;troi=0;dem=0;for(const k in f.o)delete f.o[k];if(b.cat||quiet)cam=null;
   root.dataset.phim=i?'dien':'mo';root.dataset.noi=b.cham?'giu':b.w==='-'?'ke':b.w||'im';b.on?.();
+  if(f.kinh&&!b.w)cv.setAttribute('aria-label',id==='xoi3'?'Máy quay ghi được ba nhịp tim của Bà Tư.':'Không có tiếng tim trong máy quay.');
   if(b.w){q('.text111 b').textContent=TEN[b.w]||'';q('.text111 p').textContent=b.t;bong.style.visibility='hidden';{const p=a[b.w==='lai'?'mx':b.w];if(p)p.hop=0}}
   nut.textContent=b.cham?b.nut:b.nut||'Tiếp ›';nut.focus({preventScroll:true});
  }
@@ -438,9 +439,21 @@ function choi(id,xong){
   try{quayPhim(dt)}catch(e){console.warn('Cảnh đời thường',e);return dong()}
   if(!het)raf=requestAnimationFrame(khung);
  }
+ // Máy của Dũng ghi từng nhịp một. Ngày 24 chỉ còn vạch ngang, kể cả khi tắt tiếng.
+ function tinHieu(m){
+  c.save();c.translate(m+40,m+24);
+  c.beginPath();c.moveTo(0,0);
+  for(let i=0;i<3;i++){
+   const x=i*29;
+   if(i<f.nhip){c.lineTo(x+6,0);c.lineTo(x+10,-4);c.lineTo(x+13,7);c.lineTo(x+17,-10);c.lineTo(x+21,0)}
+   c.lineTo(x+29,0);
+  }
+  c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#120c08b0';c.stroke();
+  c.lineWidth=2.7;c.strokeStyle='#f6d0a0';c.stroke();c.restore();
+ }
  function quayPhim(dt){
   T+=dt;if(!quiet)s.clock+=dt;const t=quiet?1.4:s.clock;b.tick?.(T);
-  if(!b.w&&!b.cham&&T>=(quiet?min(1.6,b.giay):b.giay)){tiep();if(het)return}
+  if(!b.w&&!b.cham&&T>=b.giay){tiep();if(het)return}
   for(const k of ten){const p=a[k];p.hop+=dt;const d=p.tx-p.x;p.chuyen=abs(d)>.012&&p.toc>0;if(p.chuyen){const v=Math.sign(d)*min(abs(d),p.toc*dt);p.x+=v;p.cy+=abs(v)*1.5;if(!p.lui)p.f=Math.sign(d)}if(p.qua){const xa=abs(p.x-(canh.cong||0));p.cao=max(p.cao,.3*em((.9-xa)/.8));if(xa<.12)p.mo=max(0,p.mo-dt*2.4)}}
   troi=min(1,troi+dt/10);const y=dat0(),[ax,ay,sp]=b.cam==='mat'?[0,(.72-.36)*H/U,1.5]:b.cam,span=sp*(1-(quiet?0:.05*troi)),z0=max(1,min(960/(span*U),H/(span*.62*U))),muon=[480+ax*U,y-ay*U,z0];
   if(!cam)cam=muon;else{const k=1-exp(-dt*2.5);cam=cam.map((v,n)=>v+(muon[n]-v)*k)}
@@ -458,9 +471,9 @@ function choi(id,xong){
   const doc=innerWidth/innerHeight<.93,v=c.createRadialGradient(480,H*.52,H*.34,480,H*.52,max(560,H*.72));v.addColorStop(0,'rgba(5,3,2,0)');v.addColorStop(1,'rgba(5,3,2,.55)');c.fillStyle=v;c.fillRect(-2,-2,964,H+4);
   if(canh.lanh){c.fillStyle='rgba(20,34,46,'+canh.lanh+')';c.fillRect(-2,-2,964,H+4)}
   if(f.xanh>.3){c.fillStyle='rgba(8,34,18,'+(f.xanh-.3)*.42+')';c.fillRect(-2,-2,964,H+4)}
-  if(f.loe>0){f.loe=max(0,f.loe-dt*1.4);c.fillStyle='rgba(168,31,16,'+.28*f.loe+')';c.fillRect(-2,-2,964,H+4)}
+  if(!quiet&&f.loe>0){f.loe=max(0,f.loe-dt*1.4);c.fillStyle='rgba(168,31,16,'+.28*f.loe+')';c.fillRect(-2,-2,964,H+4)}
   if(canh.mua){c.fillStyle='rgba(14,30,40,.2)';c.fillRect(-2,-2,964,H+4)}
-  if(f.kinh&&!b.w){c.strokeStyle='#f3e6c8b0';c.lineWidth=2.4;const m=doc?60:90;for(const [x,yy,u,w] of [[m,m,1,1],[960-m,m,-1,1],[m,H-m,1,-1],[960-m,H-m,-1,-1]]){c.beginPath();c.moveTo(x+u*46,yy);c.lineTo(x,yy);c.lineTo(x,yy+w*46);c.stroke()}if(T%1.2<.7){c.fillStyle='#d84326';c.beginPath();c.arc(m+22,m+24,7,0,7);c.fill()}}
+  if(f.kinh&&!b.w){c.strokeStyle='#f3e6c8b0';c.lineWidth=2.4;const m=doc?60:90;for(const [x,yy,u,w] of [[m,m,1,1],[960-m,m,-1,1],[m,H-m,1,-1],[960-m,H-m,-1,-1]]){c.beginPath();c.moveTo(x+u*46,yy);c.lineTo(x,yy);c.lineTo(x,yy+w*46);c.stroke()}if(quiet||T%1.2<.7){c.fillStyle='#d84326';c.beginPath();c.arc(m+22,m+24,7,0,7);c.fill()}tinHieu(m)}
   if(!doc){c.fillStyle='#050302';c.fillRect(-2,-2,964,H*.075);c.fillRect(-2,H*.925,964,H*.09)}
   G.Q38Sang?.phim(cv,mat||canh.nen==='trong'?0:1-((y-cy)*z+H/2)/H-.01,t);
   if(!b.w){return}

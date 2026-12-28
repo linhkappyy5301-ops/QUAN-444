@@ -176,7 +176,7 @@
     }
    }
   }
-  G.Q59Sound?.play('hit',i,{...at(t),strong});
+  G.Q59Sound?.play('hit',i,{...at(t),strong,form:own?G.Q1393Origin:undefined});
   if(!own||casting?.kind==='support')return;
   G.Q13Feel?.contact(hit,t,casting?.kind);
   G.Q21Street?.contact(hit);

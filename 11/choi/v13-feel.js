@@ -18,6 +18,8 @@
  const canLatch=left=>!!(left>0&&left<=grace&&live());
  function latch(index,id){
   next=null;
+  // Epic native skills share their own recovery lock with J, K and L.
+  if(G.QEpicFight?.native(index))return false;
   if(!canLatch(N.state.cool[index]))return false;
   const spec=N.skillSpec(index),hp=G.Q64Risks?.price(index)||0;
   if(spec.locked||!spec.cd||party[active].energy<spec.cost||party[active].hp<=hp)return false;
