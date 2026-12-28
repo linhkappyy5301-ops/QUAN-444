@@ -71,9 +71,9 @@
     bead(c,0,0,2.3+pulse+2*focus,2.3+pulse+2*focus,milk);
     c.restore();
   }
-  function aim(c,t,p,wide,focus){
-    // The electrical fingers meet on the shared beam origin, 42 px ahead at h=86.
-    const X=192+42*292/86,Y=331-43*292/86;
+  function aim(c,t,p,wide,focus,h){
+    // Keep the beam origin fixed as the painted body changes scale.
+    const X=192+42*292/h,Y=331-43*292/h;
     const k=smooth(0,.12,p)*(1-smooth(.77,1,p)),wave=wide?sin(p*tau*3):sin(p*PI);
     for(let j=0;j<3;j++){
       const a=[287,307,338][j],b=[266,284,267][j],side=j-1;
@@ -133,10 +133,10 @@
         droplet(c,112,157,.13,t,focus);
         droplet(c,235,168,.61,t,focus);
         droplet(c,38,276,.82,t,focus);
-        if(beam&&focus>0)aim(c,t,p,key==='u',focus);
+        if(beam&&focus>0)aim(c,t,p,key==='u',focus,h);
         if(hold||vortex)raise(c,t,lift,down,pull);
       }else if(beam&&focus>0){
-        bead(c,334.6,185,8,8,ice);
+        bead(c,192+42*292/h,331-43*292/h,8,8,ice);
       }
       return true;
     }finally{c.restore()}

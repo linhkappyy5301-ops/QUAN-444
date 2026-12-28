@@ -54,7 +54,9 @@
  function echo(c,form,frame,x,y,face,h,alpha){
   if(alpha<=0)return;
   c.save();c.globalAlpha*=sat(alpha);
-  G.QEpicDraw(c,form,frame,x,y,face,h);
+  // Keep the authored close-up/afterimage zoom relative to the current body.
+  const i=form==='uni'||form==='an'?8:9;
+  G.QEpicDraw(c,form,frame,x,y,face,h*G.QEpicHeight(i,form==='an'||form==='spirit')/75);
   c.restore();
  }
  // A quadratic bow with a different normal at every sprocket. Panel spacing

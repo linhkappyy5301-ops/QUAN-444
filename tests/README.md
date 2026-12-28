@@ -16,6 +16,12 @@ Cần Bash, GNU timeout, Python 3, Node.js, Playwright và Chromium. Dùng `npm 
 
 Bài `polish141` đối chiếu bản lưu với commit `3dadb3ca5d7dd0324da4dbd861949a93b68c9b02`. Nếu không có lịch sử Git, đặt `Q444_1404_DIR` trỏ tới thư mục gốc bản 14.0.4 đã giải nén, trong đó có `11/choi/gom.json`. Bài thử xác minh tệp này và các tệp đã gom trước khi mở.
 
+## Chiều cao từ 14.2.2
+
+U Nhi 164 cm, An 172 cm và cả hai dạng của Giấc Mơ Có Thật 200 cm, lấy Duy 172 cm làm mốc. Bài `tile444` đo thêm bốn tư thế đứng ở độ phóng đại 10 lần, so chân và chiều cao với mốc chiến đấu rồi ghi `tile444-combat.json` khi có `PREVIEW_DIR`. Giữ khoảng lơ lửng riêng của dạng Tâm Linh. Có thể chạy thêm `bash tests/chay.sh epic139` để kiểm tra hai phòng đấu thử và tiến trình.
+
+Riêng Xếp đội trên màn hình ngang thấp, bản 14.2.2 cố định hàng xem trước ở 65% chiều cao bảng để tên dài không làm thay đổi chiều cao nhân vật. Bài đo đối chiếu với kích thước màn hình ở trường hợp này.
+
 ## Đọc kết quả hình ảnh
 
 Đặt `PREVIEW_DIR` ở ngoài kho để lưu bằng chứng. Ví dụ trong Bash

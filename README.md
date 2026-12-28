@@ -1,6 +1,12 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.2.1** · Đánh bóng Quận 444 · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.2.2** · Bản thử tỉ lệ nhân vật · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+
+## 14.2.2 · U Nhi, An và Giấc Mơ Có Thật
+
+- U Nhi 164 cm, An 172 cm, Giấc Mơ Có Thật 200 cm ở cả hai dạng. Mốc đo là Lê Duy 172 cm, tương ứng 75 px trong góc nhìn chiến đấu. Giữ nguyên độ cao lơ lửng của dạng Tâm Linh.
+- Ô số 8 dùng hai tỉ lệ tương ứng hai nhân vật. Trong Chọn đội, Giấc Mơ Có Thật có vùng xem riêng và thông số chiều cao. Các khung hẹp thu vừa toàn hình để không mất tay, đuôi hoặc phụ kiện.
+- [Hướng dẫn kiểm tra](tests/README.md) gồm cách chạy riêng từng bài, đọc cảnh báo và xem số đo thực trên 5 khổ màn hình.
 
 ## 14.2.1 · Chân dung đúng vai trò
 - 20 ô chân dung trong suốt tách từ chính các sprite đã duyệt, không vẽ lại. Ô nhận diện của tất cả khu có cùng cỡ, kể cả khu chỉ một người. Hình toàn thân tách khỏi icon; U Nhi và An là hai hình riêng trong cùng ID.
@@ -84,7 +90,7 @@ Khi có Playwright và Chromium, chạy thêm các bài kiểm tra trình duyệ
 ```sh
 node tests/dao1402.cjs
 node tests/doi1403.cjs
-node tests/polish141.cjs # chuyển 14.0.4 → 14.2.0; phố, đảo và HUD trên 3 khung hình
+node tests/polish141.cjs # chuyển 14.0.4 → 14.2.2, phố, đảo và HUD trên 3 khung hình
 node tests/ui142.cjs # Đài Rỉ Sét, cảnh Chú Sáu, cài đặt, ví và chuyển máy ở 5 khung hình
 python3 tools/portrait1421.py --check # 20 cửa sổ sprite tái tạo đúng nguồn
 node tests/portrait1421.cjs # alpha/đế giày/kích thước thực qua luồng game ở 4 khung hình

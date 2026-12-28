@@ -4,6 +4,9 @@
  const G=window,ours=i=>i===8||i===9;
  const forms=['uni','an','slime','spirit'],sheets={};
  const formOf=(i,evo)=>forms[(i-8)*2+Number(!!evo)];
+ // The atlas and the stand-in plates have different transparent margins.
+ // Normalize all poses to frame zero, keeping a fixed anchor through attacks.
+ const cellHeight=[276,288,260],stillHeight=[268,280,266,292],sole=[296,298,285,331];
  function sheet(form){
   if(form==='spirit')return assets[chars[9].evo];
   if(!sheets[form]){
@@ -29,11 +32,11 @@
   try{
    c.translate(x,y);c.scale(face<0?-1:1,1);
    if(im?.naturalWidth&&n<3){
-    const size=height/[.86,.90,.81][n];
+    const size=height*320/cellHeight[n];
     c.drawImage(im,frame%3*320,Math.floor(frame/3)*320,320,320,-size/2,-size*300/320,size,size);
    }else if(fallback?.naturalWidth){
-    if(n===3)c.drawImage(fallback,-height*192/292,-height*331/292,height*384/292,height*384/292);
-    else c.drawImage(fallback,-height*.5,-height,height,height);
+    const k=height/stillHeight[n],w=fallback.naturalWidth*k;
+    c.drawImage(fallback,-w/2,-sole[n]*k,w,fallback.naturalHeight*k);
    }else return false;
    return true;
   }finally{c.restore()}
@@ -77,7 +80,8 @@
   const old=rig.draw;
   rig.draw=function(c,o){
    if(!ours(o?.i))return old.apply(this,arguments);
-   return puppet(c,formOf(o.i,o.evo),0,0,o.face,o.height||75,o.still?0:o.time||0,!o.still&&['walk','run','dash'].includes(o.move),o.alpha);
+   const h=(o.height||75)*G.QEpicHeight(o.i,o.evo)/75;
+   return puppet(c,formOf(o.i,o.evo),0,0,o.face,h,o.still?0:o.time||0,!o.still&&['walk','run','dash'].includes(o.move),o.alpha);
   }
  }
  const original=actor57;
@@ -87,6 +91,6 @@
   const leader=isPlayer&&o===player&&i===active;
   const s=leader?G.QEpicFight?.state:null;
   const form=s?.form||formOf(i,leader?over>0:pose===chars[i].evo);
-  return puppet(ctx,form,q[0],q[1],o.face,form==='spirit'?86:76,s?.t??t,moving,alpha,s);
+  return puppet(ctx,form,q[0],q[1],o.face,G.QEpicHeight(i,form==='an'||form==='spirit'),s?.t??t,moving,alpha,s);
  };
 })();

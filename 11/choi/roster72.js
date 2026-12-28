@@ -111,6 +111,14 @@ function showRoster72(d){
   // for small, moving sprites and can split the hands at portrait size.
   $('figure72').draggable=false;
   $('actor72').style.setProperty('--stand16',QPortrait1421.scale(shown,evolved));
+  if(shown===8||shown===9){
+   const cm=globalThis.QTiLe999.cm(shown,evolved);
+   if(shown===9){
+    const stats=$('read72').querySelector('.stats72');
+    stats.textContent=stats.textContent.replaceAll('　','\n');
+   }
+   $('job72').textContent=(shown===8?(evolved?'An':'U Nhi'):(evolved?'Tâm linh':'Slime'))+' · '+Math.floor(cm/100)+'m'+String(cm%100).padStart(2,'0');
+  }
  }
  function choose(i){
   shown=i;evolved=false;

@@ -41,10 +41,12 @@
  const epic=(file)=>{
   const im=new Image();im.decoding='async';im.v10Inked=true;im.src='epic/'+file+'.webp';return im;
  };
- for(const [i,c,base,alt,face,h] of [[8,duo,'uni-idle','an-idle','duo',73],[9,slime,'slime-idle','spirit','slime-idle',75]]){
+ // Duy is 172 cm at 75 px. One party slot alternates two people.
+ G.QEpicHeight=(i,evo=false)=>75*(i===9?200:i===8&&!evo?164:172)/172;
+ for(const [i,c,base,alt,face] of [[8,duo,'uni-idle','an-idle','duo'],[9,slime,'slime-idle','spirit','slime-idle']]){
   assets[c.normal]=epic(base);assets[c.evo]=epic(alt);
   assets[c.key+'.face']=epic(face);assets[c.key+'.evo']=assets[c.evo];
-  Q444_SPRITE[c.normal]=[h];Q444_SPRITE[c.evo]=[i===8?76:87];
+  Q444_SPRITE[c.normal]=[G.QEpicHeight(i)];Q444_SPRITE[c.evo]=[G.QEpicHeight(i,true)];
   stride59[i]={span:i===8?58:41,lift:2.6,pitch:.052,brake:.06,breath:2.5};
  }
  const prior=portraitURL72;

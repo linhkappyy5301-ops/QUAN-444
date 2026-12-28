@@ -373,7 +373,7 @@ function npcSprite(n,t){
  }
  if(globalThis.QGhostResidents?.drawHub(c,n,t))return;const a=image('npc/'+n.art+'-motion'),h=n.art==='be-ti'?48:64;if(a.naturalWidth===768){const row=n.moving?1:0,k=Math.floor((Math.floor(t*24/1000)/24)*(n.moving?6:3)+n.phase)%4,s=h/160;c.save();c.translate(n.x,n.y);c.scale(n.face,1);c.drawImage(a,k*192,row*192,192,192,-96*s,-188*s,192*s,192*s);c.restore()}else sprite(c,image('npc/'+n.art),n.x,n.y,h,n.face)}
 function heroSprite(t){
- const i=chosen||0,h=[75,70,72,75,78,75,75,75][i],tick=t*.001,cycle=phase%1;
+ const i=chosen||0,h=[75,70,72,75,78,75,75,75,75,75][i],tick=t*.001,cycle=phase%1;
  const costume=['current','currentDung','currentLinh'][i];
  if(globalThis.Q16Skins&&Q16Skins.current(i)!=='original'){
   const sprint=gait20.fast,run=ease59(stride);

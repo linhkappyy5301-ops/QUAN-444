@@ -21,8 +21,11 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   await p.setViewportSize({width:420,height:760});await p.waitForTimeout(400);await p.evaluate(()=>{draw(10);draw(11)});assert.deepEqual(await xem(),[true,true,0],'xoay màn');
   await p.evaluate(()=>{Q38Sang.chon('off');draw(12)});assert.equal((await xem())[1],false,'tắt trong Cài đặt');
   // Cảnh truyện: nấc 3 hoặc tắt giữa cảnh thì lớp phủ phải biến mất ngay, không đứng hình.
-  await p.evaluate(()=>{mode='menu';Q38Sang.chon('on');Q36Canh.play('rescue',()=>{})});await p.waitForTimeout(2500);assert.equal((await xem())[1],true,'cảnh truyện có ánh sáng');
-  await p.evaluate(()=>{Q38Sang.nac=3});await p.waitForTimeout(700);assert.equal((await xem())[1],false,'cảnh truyện nấc 3 không đứng hình');
+  await p.evaluate(()=>{mode='menu';Q38Sang.chon('on');Q36Canh.play('rescue',()=>{})});await p.waitForFunction(()=>Q36Canh.active&&Q38Sang.canvas?.style.display==='block',null,{timeout:10000});assert.equal((await xem())[1],true,'cảnh truyện có ánh sáng');
+  // Observe the next painted frame, even when a software GPU takes over 700 ms.
+  await p.evaluate(()=>{Q38Sang.nac=3;return new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))});
+  assert.ok(await p.evaluate(()=>Q36Canh.active&&Q38Sang.nac===3));
+  assert.equal((await xem())[1],false,'cảnh truyện nấc 3 không đứng hình');
   assert.deepEqual(loi,[]);
   // Low Poly: máy không dựng được thì trả đủ bóng chân và vật liệu cũ; bật thì không lỗi.
   for(const [g,chet] of [['auto',true],['on',false]]){

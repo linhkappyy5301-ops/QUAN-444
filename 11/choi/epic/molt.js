@@ -60,6 +60,12 @@
   }
   if(quiet)p=live?1:0;
   if(p<=0)return false;
+  // All shell coordinates, including its cutout, use the same 76-unit body.
+  const k=G.QEpicHeight(9)/76;
+  c.save();c.scale(k,k);
+  try{return shell(c,p,time,face,quiet,spirit)}finally{c.restore()}
+ };
+ function shell(c,p,time,face,quiet,spirit){
   pool(c,ease((p-.09)/.58),time,quiet);
   if(p>=1||!spirit?.naturalWidth)return false;
   const d=face<0?-1:1,b=9*d;
@@ -88,7 +94,7 @@
   }
   // The face is first aligned with the four lights inside the original slime.
   if(p>.14){
-   const h=25+61*cast,dy=-34+h*.82-47*cast-6*sin(PI*cast),dx=(b-d*1.3)*(1-cast);
+   const h=25+51*cast,dy=-34+h*.82-37*cast-6*sin(PI*cast),dx=(b-d*1.3)*(1-cast);
    c.save();
    c.globalAlpha*=ease((p-.14)/.13);
    G.QEpicDraw(c,'spirit',0,dx,dy,d,h);
@@ -118,5 +124,5 @@
    }
   }
   return true;
- };
+ }
 })();

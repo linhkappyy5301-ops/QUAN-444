@@ -24,8 +24,16 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
 
   // Mỗi cảnh có lời phải có sân khấu với người thật sự được vẽ.
   for(const id of ['boat','sau','weeks','heart','argue','chosen','return','home','market']){
-   assert(await p.evaluate(id=>Q25Lines.play(id,()=>{}),id),id);await p.waitForTimeout(1500);
-   const n=await p.evaluate(()=>{const v=document.querySelector('#q25lines .q31cast');if(!v)return 0;const c=v.getContext('2d'),d=c.getImageData(0,0,v.width,v.height).data,s=new Set();for(let i=0;i<d.length;i+=4*997)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);return s.size});
+   assert(await p.evaluate(id=>Q25Lines.play(id,()=>{}),id),id);
+   // Require an actual painted cast instead of guessing when it will arrive.
+   const colors=await p.waitForFunction(id=>{
+    const v=document.querySelector('#q25lines .q31cast');
+    if(Q25Lines.active!==id||!v?.width||!v.height)return false;
+    const d=v.getContext('2d').getImageData(0,0,v.width,v.height).data,s=new Set();
+    for(let i=0;i<d.length;i+=4*997)s.add(d[i]>>4<<8|d[i+1]>>4<<4|d[i+2]>>4);
+    return s.size>12&&s.size;
+   },id,{timeout:20000,polling:150});
+   const n=await colors.jsonValue();await colors.dispose();
    assert(n>12,'sân khấu '+id+' '+n);
    await p.evaluate(()=>document.querySelector('#q25lines').close());
    // The close event is delivered asynchronously after the last canvas frame.

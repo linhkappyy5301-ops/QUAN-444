@@ -7,7 +7,7 @@ const {createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'../11'),out=process.env.PREVIEW_DIR;
 const sizes=[[390,844],[320,568],[667,375],[844,390],[1280,720]];
 const rooms=[[0,1,2],[8],[6,3],[7],[9],[4],[5]];
-const scale=[1,167/172,165/172,.977,.988,1,.70,180/172,.98,1];
+const scale=[1,167/172,165/172,.977,.988,1,.70,180/172,164/172,200/172];
 const {normal,heights}=require('./tile444-1421.json');
 const manifest=require('../11/choi/portraits1421/manifest.json');
 function model(i,evo=false){
@@ -100,6 +100,34 @@ async function check(p){
  assert.deepEqual(await p.evaluate(()=>QRooms1392.pages.map(z=>z.heroes)),rooms);
  const {width,height}=p.viewportSize();
  const compact=width>height?height<=540:height<=690;
+ if(width===390){
+  const rows=await p.evaluate(async()=>{
+   await QTeamMotion1403.ready;
+   const cv=document.createElement('canvas');cv.width=cv.height=1160;
+   const ctx=cv.getContext('2d',{willReadFrequently:true});
+   const readings=[];
+   for(const [i,evo,cm] of [[8,false,164],[8,true,172],[9,false,200],[9,true,200]]){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1160,1160);
+    ctx.setTransform(10,0,0,10,580,1030);
+    Q73Rig.draw(ctx,{i,evo,still:true,face:-1,height:75});
+    const pixels=ctx.getImageData(0,0,1160,1160).data;
+    let top=1160,bottom=-1;
+    for(let y=0;y<1160;y++)for(let x=0;x<1160;x++)if(pixels[(y*1160+x)*4+3]>60){
+     top=Math.min(top,y);bottom=y;break;
+    }
+    readings.push({i,evo,cm,height:(bottom-top+1)/10,clock:Q20Clock.height(i,evo),
+     unit:QTiLe999.cm(i,evo),ratio:QPortrait1421.scale(i,evo),sole:(bottom+1)/10});
+   }
+   return readings;
+  });
+  for(const r of rows){
+   assert.equal(r.unit,r.cm);
+   assert.ok(Math.abs(75*r.cm/172-r.height)<.4,JSON.stringify(r));
+   assert.ok(Math.abs(r.clock-75*r.cm/172)<.001&&Math.abs(r.ratio-r.cm/172)<.001,JSON.stringify(r));
+   assert.ok(Math.abs(r.sole-(r.i===9&&r.evo?93:103))<.4,JSON.stringify(r));
+  }
+  if(out)fs.writeFileSync(path.join(out,'tile444-combat.json'),JSON.stringify(rows,null,2));
+ }
  async function face(sel,key){
   await p.locator(sel).evaluate(measure,{src:'portraits1421/'+key+'.webp',face:true});
  }
@@ -111,18 +139,37 @@ async function check(p){
   },sel);
   await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
   const m=await p.locator(sel).evaluate(measure,{src:source,rig:evo&&i===1});
-  const [w,h]=m.frame,ratio=evo&&i===0?175/172:scale[i];
+  const [w,h]=m.frame,ratio=evo&&i===0?175/172:evo&&i===8?1:scale[i];
   const unit=area==='hq' ? .94*(h-m.tag-(compact?2:8)) : area==='team' ? .84*h : Math.min(.94*h,1.25*w);
   // Wide silhouettes must fit intact. The actual figure, not just the
   // CSS rectangle, must reach the intended height or fill the available width.
-  const target=Math.min(unit*ratio,.98*w/m.aspect);
+  const availableWidth=area==='select'&&i===9?1.59*w:.98*w;
+  const cap=area==='hq'&&i===9?h-m.tag-1:Infinity;
+  const target=Math.min(unit*ratio,availableWidth/m.aspect,cap);
   assert.ok(Math.abs(m.height-target)<=Math.max(2.5,.03*target),
     label+' cao '+round(m.height)+' px, cần '+round(target)+' px, khung '+[w,h]);
   // The parent frame could itself have shrunk. Keep the measured
   // 14.2.1 floor independent of CSS and allow future increases.
   const previous=heights[width+'x'+height][evo?'evolved':area][i];
-  assert.ok(m.height>=previous-Math.max(3,.05*previous),
-    label+' bị thu nhỏ so với 14.2.1, '+round(m.height)+' / '+previous+' px');
+  // 14.2.2 fixes a variable landscape row. The old row varied with the
+  // number of lines of text. Use an independent viewport-based floor here.
+  const narrow=area==='team'&&width>height&&height<=540;
+  const floor=narrow?Math.min(.65*.95*.84*height*ratio,.34*width/m.aspect):previous;
+  assert.ok(m.height>=floor-Math.max(3,.05*floor),
+    label+' bị thu nhỏ, '+round(m.height)+' / '+round(floor)+' px');
+  if(area==='select'&&(i===8||i===9)){
+   const cm=i===9?200:evo?172:164;
+   const title=await p.locator('#job72').innerText();
+   assert.ok(title.toLowerCase().includes(Math.floor(cm/100)+'m'+String(cm%100).padStart(2,'0')),title);
+   if(i===9){
+    const layout=await p.evaluate(()=>{
+     const rect=s=>document.querySelector('#stage72 '+s).getBoundingClientRect();
+     return [rect('#figure72').top-document.querySelector('#stage72').getBoundingClientRect().top,
+       rect('.move72').top-rect('#figure72').bottom,rect('#form72').top-rect('.move72').bottom];
+    });
+    assert.ok(layout.every(v=>v>=-1),'Giấc Mơ chạm khung, chữ hoặc nút '+layout);
+   }
+  }
   results.push({area,key,height:round(m.height),width:round(m.width),foot:round(m.bottom),target:round(target)});
   return m;
  }

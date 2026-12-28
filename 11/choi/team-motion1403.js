@@ -98,7 +98,8 @@
   if(boxes.has(key))return boxes.get(key);
   // Reserve the full arc of the raised card and the dream's outstretched arms.
   if(i===8)return {l:-.42,r:.43,t:-1.07,b:0};
-  if(i===9)return {l:-.6,r:.58,t:-1.09,b:0};
+  // Outer ink of all six dream cels, relative to the idle height.
+  if(i===9)return {l:-.59,r:.57,t:-1.08,b:0};
   const samples=i<6?[0,...cues[i]]:[0,54,77,108];
   // Costume props can reach further on the follow-through than at contact.
   if(i<6&&skin!=='original'){
@@ -155,17 +156,25 @@
    return G.Q73Rig.draw(c,{i,skin,move:'idle',still:true,poseOnly:true,evo:false,face:1,height:height*k});
   }finally{c.restore()}
  }
+ const base=(w,h)=>Math.min(.79*w,.815*h);
  function draw(c,i,frame,actor20=c.canvas){
   const w=c.canvas.width,h=c.canvas.height,skin=outfit(i),box=bounds(i,skin);
   if(!box||!w||!h)return false;
-  // Equal display height even for Hồng. On a narrow stage every member
-  // shares the room needed by the widest pose, including the dream's roar.
-  const body=Math.min(.815,.79*w/h)*(G.QPortrait1421?.scale(i)??1);
-  const at=fit.place(box,w,h,{body,top:.035});
+  // U Nhi hands the same slot to An at frame 108. The atlas already
+  // normalizes the idle poses, so apply the height ratio only once.
+  const f=Math.floor(frame)%frames,an=i===8&&f>=frames/2;
+  const target=base(w,h)*(G.QPortrait1421?.scale(i,an)??1);
+  const at=fit.place(box,w,h,{body:target/h,top:.035});
+  if(i===9){
+   // Use the full margin for the wide reach. Center the entire arc once
+   // so the watch and hands stay inside without sliding between poses.
+   at.k=Math.min(target,.98*w/(box.r-box.l),.955*h/-box.t);
+   at.x=(w-at.k*(box.l+box.r))/2;
+  }
   c.clearRect(0,0,w,h);c.save();
   try{
-   c.translate(at.x,at.y+h*.015);
-   return paint(c,i,skin,Math.floor(frame)%frames,at.k,actor20);
+   c.translate(at.x,at.y+h*.045);
+   return paint(c,i,skin,f,at.k,actor20);
   }finally{c.restore()}
  }
  let live;
@@ -230,5 +239,5 @@
  }
  D.addEventListener('q30skins',()=>boxes.clear());
  G.Q27Art?.ready.then(()=>boxes.clear());
- G.QTeamMotion1403=Object.freeze({show,stop,draw,frames,icon,get ready(){return ready()}});
+ G.QTeamMotion1403=Object.freeze({show,stop,draw,base,frames,icon,get ready(){return ready()}});
 })();

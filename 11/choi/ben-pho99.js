@@ -1114,13 +1114,15 @@ function actor(kind,p,h,dir,action='idle',u=0,lev=0,index=0){
 }
 // Use Quận 444's selected character, costume and joint rigs. World-space
 // distance drives the same heel cycle in both the body and its reflection.
+// Q73Rig applies the individual Epic ratio to the 136-unit street camera.
+const streetHeight=i=>[136,127,131,136,139,136,136,136,136,136][i]??128;
 function drawLeader(c,kind,x,y,h,dir,tick,action){
  const i=hero.id??0, skins=window.Q444Skins;
  const skin=([skins?.current,skins?.currentDung,skins?.currentLinh][i]||'original');
  const moving=action==='run'&&!reduce, move=moving?'run':'idle', alpha=c.globalAlpha;
  const opt={i,height:h,face:dir,time:tick,move,cycle,run:+moving,sprint:+moving,span:h*1.09,alpha};
  if(moving&&window.V10Pho){
-  opt.span=window.V10Pho.stride*h/(window.V10Pho.figure*[136,127,131,136,139,136,136,136][i]*1.04);
+  opt.span=window.V10Pho.stride*h/(window.V10Pho.figure*streetHeight(i)*1.04);
   // Running is distinct from a resident's walking pace.
  }
  c.save();
@@ -1383,7 +1385,7 @@ function frame(state,dt){
   c.save();c.translate(p.x,p.y);c.transform(k,s.x<0?.13*k:-.13*k,0,k,0,0);
   window.Q16Gates.draw(c,kind,1,t);c.restore()
  }
- const list=[{...hero,kind:'lead',h:[136,127,131,136,139,136,136,136][hero.id]},...(g.npcs||[])];
+ const list=[{...hero,kind:'lead',h:streetHeight(hero.id)},...(g.npcs||[])];
  list.sort((a,b)=>a.z-b.z);
  for(const a of list){
   const p=project(a.x,a.z);
