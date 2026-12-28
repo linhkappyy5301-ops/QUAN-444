@@ -133,12 +133,16 @@
     const put=()=>pen.drawImage(wide,x0-2,y0-2,x1-x0+4,y1-y0+4,42-W/2,42-H/2,W,H);
     // Cuộn phim gần như đen, viền sáng để không chìm vào ô.
     if(key==='rap-deo-vai'&&+j){pen.shadowColor=tone;for(const [x,y] of [[2,0],[-2,0],[0,2],[0,-2]]){pen.shadowOffsetX=x;pen.shadowOffsetY=y;put()}pen.shadowColor='transparent'}
-    put()}
-   slot.art.replaceChildren(canvas);return
+    put();slot.art.replaceChildren(canvas);return}
+   // Some costume effects have no still frame. Retain the base silhouette.
+   id=icons[chars[+who].key][+j]||crystals[Q.crystal];
   }
+  slot.b.style.setProperty('--v59-ink',signs[id][0]);
+  slot.art.innerHTML=glyph(id);
+ }
+ function glyph(id){
   const [color,face,shade,gleam]=signs[id];
-  slot.b.style.setProperty('--v59-ink',color);
-  slot.art.innerHTML='<svg viewBox="0 0 32 32" focusable="false">'+
+  return '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+
     '<path fill="'+color+'" d="'+face+'"/><path fill="#100919" opacity=".46" d="'+shade+
     '"/><path fill="#fff7df" d="'+gleam+'"/></svg>';
  }
@@ -161,7 +165,7 @@
   const state=spec.locked?'locked':remaining>0?'cool':missing?'low':empty?'empty':cost||duration?'ready':'swap';
   const meter=state==='cool'?1-remaining/(duration||1):state==='low'?hero.energy/cost:1;
   const progress=Math.max(0,Math.min(100,Math.floor(meter*100)));
-  const sign=spec.locked?'locked':spec.style18?'@'+active+'|'+spec.style18+'|'+i:spec.sample||icons[hero.key][spec.cycle?0:i]||crystals[Q.crystal];
+  const sign=spec.locked?'locked':spec.style18?'@'+active+'|'+spec.style18+'|'+i:spec.sample||G.QGlyph1392?.skill(active,i,spec)||icons[hero.key][spec.cycle?0:i]||crystals[Q.crystal];
   // The dial still shows actual seconds. Only allow a deliberate anticipatory
   // tap at the very end of recovery, under the same rules as the U / I keys.
   const disabled=state==='locked'||state==='low'||(state==='cool'&&
@@ -204,6 +208,7 @@
  }
  function refresh(){
   if(mode!=='play'||!party[active])return true;
+  G.QGlyph1392?.sync(active,over>0);
   const practice=!!G.Q59Tap?.active, count=active===1?N.scans().length:0;
   skill(0,party[active],practice,count);
   skill(1,party[active],practice,count);
@@ -211,6 +216,6 @@
   if(third)icon(mount(third,'B'),practice?'reset':'file');
   return true;
  }
- G.Q59Verbs={refresh};
+ G.Q59Verbs={refresh,signs,icons,glyph,icon};
  refresh();
 })();

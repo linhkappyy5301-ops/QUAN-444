@@ -1,6 +1,13 @@
-# QUẬN 444 · 13.9.1
+# QUẬN 444 · 13.9.2
 
-[Chơi bản 13.9.1](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1391) · [Đấu thử cả hai nhân vật](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1391&thu=epic)
+[Chơi bản 13.9.2](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1392) · [Đấu thử cả hai nhân vật](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1392&thu=epic)
+
+## 13.9.2 (28/12/2026)
+
+- Trụ sở, Chọn đội và Xếp đội có cùng bảy trang. Xuân Về dành trang đầu cho Duy, Dũng và Linh, trang kế cho An & Uni. Sau đó là Chợ Mù, Phỉ Thúy, Bến tàu, Cống Ngầm và Quận 222.
+- Vuốt ngang, bấm mũi tên hoặc chạm tên khu vực để chuyển trang. Trong Xếp đội, chạm vào nhân vật để đưa vào vị trí đang chọn. Chuyển trang chỉ để xem.
+- Căn lại tỉ lệ hình và nhãn tên. Phòng chưa mở vẫn cho xem nhân vật và điều kiện tuyển. Giữ nguyên tiến độ và đội hình đã lưu.
+- Bổ sung biểu tượng chiêu cho các nhà thám hiểm. Chọn đội hiện chiêu U, I và chiêu L nếu có. Bấm **Xem An** hoặc **Xem Tâm Linh** để xem bộ chiêu khi đổi dạng.
 
 ## 13.9.1 (28/12/2026)
 

@@ -125,7 +125,9 @@
   for(const b of dlg.querySelectorAll('[data-slot]')){
    const n=+b.dataset.slot;
    b.setAttribute('aria-pressed',String(field(j)===n));
-   b.querySelector('small').textContent=!available(i)||n===2&&!second(i)?'Chưa mở':name(i,[undefined,0,1][n]);
+   const locked=!available(i)||n===2&&!second(i);
+   b.querySelector('small').textContent=locked?'Chưa mở':name(i,[undefined,0,1][n]);
+   if(n)G.QGlyph1392?.book(b,i,n-1,locked,!room&&G.Q82.equipped(i,n-1));
   }
   q('.choices18').innerHTML=suits.map(o=>'<button data-look="'+o.id+'">'+o.name+
     '<small>'+(!room&&!o.owned?'Khóa':o.id===preference(i,j)&&!(!room&&j!==undefined&&G.Q82.equipped(i,j))?'Đang dùng':'')+'</small></button>').join('');

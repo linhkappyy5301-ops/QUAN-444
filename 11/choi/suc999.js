@@ -266,7 +266,8 @@ function card(i,j){
   foot='<div class="k9need">Cấp '+(l+1)+': '+esc(effectLine(i,j,l+1)+unlock)+'</div><div class="k9cost"><b>'+c.xu+' xu</b> · '+c.cr+' tiêu bản</div>'+
    '<button type="button" class="k9go" data-k9="up'+j+'" '+(canSpend(c)&&mode==='hq'?'':'disabled')+'>NÂNG LÊN CẤP '+(l+1)+'</button>';
  }
- return '<article class="k9card'+(open?'':' locked')+'"><header><span class="k9key">'+(j?'I':'U')+'</span><div><small>'+esc(d.tag)+' · '+esc(d.meta)+'</small><h3>'+esc(d.name)+'</h3></div><div class="k9pips" aria-label="Cấp '+l+'/5">'+pips+'</div></header>'+
+ const stamp=G.QGlyph1392?.icon(i,j?'i':'u').replace('<svg ','<svg width="26" height="26" ');
+ return '<article class="k9card'+(open?'':' locked')+'"><header><span class="k9key">'+(stamp||(j?'I':'U'))+'</span><div><small>'+esc(d.tag)+' · '+esc(d.meta)+'</small><h3>'+esc(d.name)+'</h3></div><div class="k9pips" aria-label="Cấp '+l+'/5">'+pips+'</div></header>'+
   '<p>'+esc(d.text)+'</p>'+(open?'<p class="k9now">Cấp '+l+'/5: '+esc(effectLine(i,j,l))+'</p>':'<p class="k9now">Ô khóa</p>')+moc(i,j,open?l:0)+foot+'</article>';
 }
 function panel(tree){

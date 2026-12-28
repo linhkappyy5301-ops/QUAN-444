@@ -38,8 +38,7 @@ if(typeof ldDeploy==='function'){const go=ldDeploy;ldDeploy=function(){S=read();
 
 // ---------- Người trong dãy phòng ----------
 const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
-const SIGN=[null,null,null,'CHỢ MÙ','CỐNG NGẦM','QUẬN 222','CHỢ MÙ','PHỈ THÚY','XUÂNVỀ','BẾN TÀU'];
-const guests=[8,6,3,7,9,4,5];
+const guests=QRooms1392.pages.slice(1).flatMap(p=>p.heroes);
 const LINES=[
  null,null,null,
  ['Tôi điểm danh cả lúc tan trường. Dạo này sợ đếm thiếu.','Phi dao thì dễ. Khó là giữ cho tụi nhỏ đừng bắt chước.','Hôm qua lớp đủ mặt. Sáng nay trên bảng dư một cái tên.'],
@@ -64,7 +63,8 @@ function art(i){
  return 'assets/'+['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp'][i];
 }
 function goal(i){
- const c=G.Q75?.condition?.(i)||'',p=G.Q75?.progress?.(i)||'';
+ const c=G.Q75?.condition?.(i)||'',progress=G.Q75?.progress?.(i)||'';
+ const p=i===7?progress.split(' · ')[0]:progress;
  return c+(p&&p!=='Đã mở'?' · '+p:'');
 }
 function crystals(){return Math.max(0,Math.floor(LD.crystals||0))}
@@ -72,12 +72,12 @@ function crystals(){return Math.max(0,Math.floor(LD.crystals||0))}
 // ---------- Dựng dãy phòng trên khung #room57 của interface57 ----------
 let sel=0,at=Array(N).fill(0),rendered=null;
 function cell(i){
- const open=has(i),c=G.chars?.[i]?.color||(typeof chars!=='undefined'&&chars[i]?.color)||'#d8995b';
- return '<div class="cell78 t'+i+(open?'':' shut78')+'" style="--tone:'+c+'"><i class="sign78" aria-hidden="true">'+SIGN[i]+'</i><i class="prop78" aria-hidden="true"></i>'+
-  '<button class="mate57 room78'+(open?'':' locked78')+'" id="talk57-'+i+'" type="button" aria-pressed="false" aria-label="'+(open?'Phòng của '+NAMES[i]:'Phòng khóa · '+NAMES[i]+' · '+esc(goal(i)))+'">'+
-  (open?'<img alt="" src="'+art(i)+'">':'<span class="door78"><i class="lock78" aria-hidden="true"></i><small>'+esc(G.Q75?.condition?.(i)||'Chưa vào đội')+'</small></span>')+
-  '<b>'+(i===7?'HEAVEN':NAMES[i])+'</b></button></div>';
+ const open=has(i);
+ const lock='<svg viewBox="0 0 22 25" aria-hidden="true"><path d="M6 12V8a5 5 0 0 1 10 0v4M3 11h16v12H3zM11 15v5" stroke="currentColor" fill="none" stroke-width="2"/></svg>';
+ return '<button class="mate57 room78'+(open?'':' locked78')+'" id="talk57-'+i+'" type="button" aria-pressed="false" aria-label="'+(open?'Phòng của '+NAMES[i]:'Phòng khóa · '+NAMES[i]+' · '+esc(goal(i)))+'">'+
+  '<img alt="" src="'+art(i)+'"><b>'+(open?'':lock)+NAMES[i]+'</b></button>';
 }
+let showRoom;
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+
   '<b>'+label+' <i></i></b><span class="effect982">'+gain+'</span><span class="price982"></span></button>';
@@ -151,16 +151,13 @@ function speak(i,text){
 }
 function pick(i,again){
  const same=sel===i;sel=i;
- by('room57')?.classList.toggle('far78',i>=3);
+ showRoom?.(i);
  if(i<3&&by('talk57-'+i)?.getAttribute('aria-pressed')==='false')by('talk57-'+i).click();
  if(i>=3){
   if(same&&again!==false)at[i]=(at[i]+1)%LINES[i].length;
-  speak(i,has(i)?LINES[i][at[i]]:'Cửa còn khóa. '+goal(i));
+  speak(i,has(i)?LINES[i][at[i]]:goal(i));
  }
  paintTrain();
- // Chỉ cuộn ngang hành lang (màn hẹp), không kéo cả bảng trụ sở.
- const st=document.querySelector('#room57 .stage57'),wing=by('talk57-'+i)?.closest('.wing78');
- if(st&&wing&&st.scrollWidth>st.clientWidth+4){const x=wing.getBoundingClientRect().left-st.getBoundingClientRect().left+st.scrollLeft;if(Math.abs(x-st.scrollLeft)>4)st.scrollTo({left:x,behavior:'smooth'})}
 }
 function train(){return G.QTree992?.open(sel)??false}
 function learn(i,t,side){
@@ -200,22 +197,21 @@ function hall(room){
  const trio=[...stage.querySelectorAll('.mate57')];
  const paint=document.createElement('div');paint.className='wing78 paint78';paint.setAttribute('aria-label','Phòng Xuân Về');
  trio.forEach(b=>paint.append(b));
- const fresh=document.createElement('div');fresh.className='wing78 new78';fresh.setAttribute('aria-label','Phòng mới');
- fresh.innerHTML=guests.map(cell).join('');
- const h=document.createElement('div');h.id='hall78';h.className='hall78';h.append(paint,fresh);
- stage.append(h);stage.classList.add('rooms78');
+ const h=document.createElement('div');h.id='hall78';h.className='hall78';
+ const wings=[paint,...QRooms1392.pages.slice(1).map(page=>{
+  const wing=document.createElement('div');wing.className='wing78';
+  wing.innerHTML=page.heroes.map(cell).join('');
+  return wing;
+ })];
+ h.append(...wings);stage.append(h);stage.classList.add('rooms78');
+ showRoom=QRooms1392.mount(h,'hall',78,wings,i=>pick(i,false));
  for(const i of [3,4,5])G.Q444Skins?.refreshRoomGuest?.(i);
- room.insertAdjacentHTML('beforeend','<button type="button" class="go78 prev78" id="hallPrev78" aria-label="Về phòng Xuân Về" title="Phòng Xuân Về">‹</button><button type="button" class="go78 next78" id="hallNext78" aria-label="Sang dãy phòng kế bên" title="Dãy phòng kế bên">›</button>');
- const mid=()=>{for(const g of room.querySelectorAll('.go78'))g.style.top=Math.round(stage.offsetTop+stage.offsetHeight*.42-20)+'px'};
- // Đổi cánh bằng nút. Chỉ giữ nhóm đang xem trong thứ tự bàn phím.
- const setWing=far=>{
-  const target=far?guests:[0,1,2];
-  pick(target.find(has)??target[0],false);mid()
- };
- by('hallPrev78').onclick=()=>setWing(false);by('hallNext78').onclick=()=>setWing(true);
- mid();
+ for(const b of h.querySelectorAll('.mate57')){
+  const i=Number(b.id.split('-')[1]);
+  b.style.setProperty('--standing1392',QRooms1392.scale(i));
+ }
  guests.forEach(i=>by('talk57-'+i).onclick=()=>pick(i));
- trio.forEach(b=>{const i=Number(b.id.slice(-1));b.addEventListener('click',()=>{sel=i;room.classList.remove('far78');paintTrain()})});
+ trio.forEach(b=>{const i=Number(b.id.split('-')[1]);b.addEventListener('click',()=>{sel=i;showRoom(i);paintTrain()})});
  // Nút "câu tiếp" của interface57 chỉ biết bộ ba.
  const more=by('more57');if(more){const next=more.onclick;more.onclick=function(){if(sel>=3)return pick(sel);return next?.apply(this,arguments)}}
 }
@@ -248,7 +244,7 @@ function decorate(){
  };
  by('captain997').onclick=()=>G.Q75?.openTeam(()=>{pick(G.Q75.main,false)});
  dock(opts);
- const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.slice(-1)):0;
+ const on=room.querySelector('.mate57[aria-pressed=true]');sel=on?Number(on.id.split('-')[1]):0;
  pick(G.Q75?.main??sel,false);
 }
 const panel=by('dialog');

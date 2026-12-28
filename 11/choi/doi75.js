@@ -30,10 +30,9 @@
   }
   function heroButton(i){
    return '<button type="button" data-hero="'+i+'" style="--hue:'+chars[i].color+'">'+
-    '<img alt="" src="'+portraitURL72(i)+'"><span>'+names[i]+'</span><i></i></button>';
+    '<img alt="" src="'+portraitURL72(i)+'"><span>'+(i>=7?chars[i].name:names[i])+'</span><i></i></button>';
   }
-  const zones=api.regions.map(z=>'<section class="zone75'+(z.heroes.length>2?' wide75':z.heroes.length===2?' pair75':'')+'">'+
-   '<h3>'+pin+'<span></span></h3>'+z.heroes.map(heroButton).join('')+'</section>').join('');
+  const zones=QRooms1392.pages.map(z=>'<section class="zone75">'+z.heroes.map(heroButton).join('')+'</section>').join('');
   sheet.innerHTML='<div class="wrap75">'+
    '<section class="view75" aria-live="polite" aria-atomic="true">'+
     '<div class="street75" aria-hidden="true"></div><div class="spot75"><img id="doi75Figure" alt=""></div>'+
@@ -46,7 +45,8 @@
     '<footer><button type="button" id="doi75Cancel">Trở lại</button><button type="button" id="doi75Confirm"><span></span>'+arrow+'</button></footer>'+
    '</div></div>';
   const seats=[...sheet.querySelectorAll('[data-seat]')],cards=[...sheet.querySelectorAll('[data-hero]')];
-  sheet.querySelectorAll('.zone75 h3 span').forEach((el,i)=>{el.textContent=i?api.regions[i].name:api.region(0)});
+  // Browsing only previews a member. Changing a seat still requires a card tap.
+  const showZone=QRooms1392.mount(one('.zones75'),'team',75,[...sheet.querySelectorAll('.zone75')],show);
   one('#doi75Confirm span').textContent=confirmLabel;
   const toggle=one('#doi75Aid');
   function drawToggle(){
@@ -58,12 +58,13 @@
   let seat=0,preview=-1,finished=false,leadAssigned=false;
   const eye=!!G.Q25Hero?.enabled?.();
   function show(i){
+   showZone(i);
    const c=chars[i],unlocked=api.unlocked(i);
    if(preview!==i){
     preview=i;
     const pic=one('#doi75Figure');
     pic.dataset.lead=i;
-    pic.style.setProperty('--stand16',G.QTiLe999?.RATIO[i]??1);
+    pic.style.setProperty('--stand16',QRooms1392.scale(i));
     pic.src='assets/'+(i===5?G.Q444Skins?.dacolFile?.('idle')||art[i]:art[i]);
     const guest=i>=3&&G.Q16Skins?G.Q16Skins.current(i):G.Q444Skins?.currentGuest?.(i);
     if(guest&&guest!=='original'&&(G.Q16Skins||(guest==='en-sieu-thanh'?G.Q995Jet?.ready():G.Q444Spring?.ready(i)))){
@@ -89,8 +90,9 @@
     line.append(trial)
    }
    one('.view75').dataset.epic=i>=8?'yes':'no';
-   one('.view75 h3').textContent=i===7?'HEAVEN':c.name;
+   one('.view75 h3').textContent=c.name;
    if(i===7){
+    one('.view75 h3').innerHTML='BRING<wbr>HEAVEN<wbr>TOYOU';
     const cm=doc.createElement('small');cm.textContent='  '+c.height;cm.style.cssText='font:normal .62em/1 BangDo444,sans-serif;color:#9fe9ce';one('.view75 h3').append(cm)
    }
    one('.move75').textContent=unlocked?c.role:api.condition(i);

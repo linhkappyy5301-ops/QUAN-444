@@ -65,7 +65,9 @@
   }
  }
  const partyEl=by('party');
+ globalThis.Q67Pads={marks,icon};
  function leader(){
+  if(globalThis.QGlyph1392)return; // Form-aware pads now follow the skill HUD.
   const key=['claw','shutter','bow','knife','moth','fang'][active];
   icon(by('u4attack')?.querySelector('span'),key);
  }
