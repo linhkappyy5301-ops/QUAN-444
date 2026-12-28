@@ -37,7 +37,7 @@ if(typeof hitBoss==='function'){const big=hitBoss;hitBoss=function(n,own=true,..
 if(typeof ldDeploy==='function'){const go=ldDeploy;ldDeploy=function(){S=read();return go.apply(this,arguments)}}
 
 // ---------- Người trong dãy phòng ----------
-const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Unhi','Giấc Mơ Có Thật'];
 const guests=QRooms1392.pages.slice(1).flatMap(p=>p.heroes);
 const LINES=[
  null,null,null,
@@ -46,7 +46,7 @@ const LINES=[
  ['Duy, đừng rap hết câu. Chừa một nhịp cho tao.','Hai tiếng đầu là tao gõ. Tiếng thứ ba ở dưới cầu.','Cửa sổ khóa trong. Dấu giày ở ngoài. Mình ở tầng mấy?'],
  ['Thầy đi đâu cũng được. Thầy nói mấy giờ về đi.','Còn cái ghế. Để con chừa cho thầy nha.'],
  ['Anh vô trước đi. Em bè cho.','Em gõ nhỏ thôi. Anh nghe tiếng trong vách trả lời hông?'],
- ['Uni trải bài ở trụ sở. Bên Mỹ, An vừa hô máy chạy.','Rút trúng lá Tháp rồi. An ơi, cắt cảnh lẹ!'],
+ ['Unhi trải bài ở trụ sở. Bên Mỹ, An vừa hô máy chạy.','Rút trúng lá Tháp rồi. An ơi, cắt cảnh lẹ!'],
  ['Cái đồng hồ đứng im. Mấy ngôi sao bên trong vẫn trôi.','Dưới lớp thạch, bốn con mắt cùng chớp.']
 ];
 // Bộ ba: câu riêng khi đứng trước thanh luyện chiêu (không thay câu chuyện trong interface57).

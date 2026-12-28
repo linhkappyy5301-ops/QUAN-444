@@ -168,7 +168,7 @@
   const h=smooth(sat((a-.29)/.28)),back=smooth(sat((a-1.05)/.29));
   const W=x+dir*(d<100?29:42),H=y-45;
   if(fromAn)echo(c,'uni',a<.19?1:a<.32?2:a<1.1?4:5,x-dir*52,y+1,dir,78,sat(a*11)*sat((1.5-a)*4));
-  // Uni turns the Star into a doorway, then the strip unspools from the frame.
+  // Unhi turns the Star into a doorway, then the strip unspools from the frame.
   if(a<.79){
    const open=out(a/.23)*sat((.79-a)/.3);
    glow(c,W,H,82,red,.5*open);

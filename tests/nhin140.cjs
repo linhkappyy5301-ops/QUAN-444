@@ -27,3 +27,13 @@ g.QEpicFight=undefined;g.active=2;n.land(t,5);g.active=3;g.update(.01);
 assert.equal(n.groups,0);
 g.mode='pause';assert.equal(n.compact,false);
 console.log('14.0 · menu, 10 đội trưởng, chia nhịp, đổi người và tùy chọn tách số đều đạt');
+// The player-facing label differs from the stable form and save identifiers.
+const packages=[1,2,3].map(i=>read('choi/gom-'+i+'.js')).join('\n');
+// Only the migration's old input pattern may contain the previous name.
+assert.doesNotMatch(packages.replace(String.raw`/\\bAn & Uni\\b/g`,''),/\b(?:Uni|UNI)\b/);
+for(const label of ['An & Unhi','Gọi Unhi','Xem Unhi','Unhi đọc bài Tarot']){
+ assert.ok(packages.includes(label),'Thiếu tên trong bản gom · '+label);
+}
+assert.ok(read('choi/v27-members.js').includes("key:'anuni'"));
+assert.ok(read('choi/epic/actors.js').includes("'uni'"));
+console.log('14.0 · tên Unhi ở Trụ sở, đổi dạng và thông tin Tarot đều đạt');

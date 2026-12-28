@@ -5,7 +5,7 @@
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
  const art=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png',
   'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
- const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'];
+ const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
  const lock=svg('M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3');

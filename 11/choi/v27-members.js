@@ -30,11 +30,11 @@
   stride59[i]={span:i===6?26:63,lift:2.4,pitch:.054,brake:.065,breath:2.8};
  }
  // Append only. HEAVEN remains slot 7, including in old saves.
- const duo={name:'An & Uni',key:'anuni',role:'Tarot & đạo diễn · XUÂNVỀ',evolution:'An xuất chiến',support:'Lá Sao',normal:'anuni.idle',evo:'anuni.evolve',hp:122,energy:100,color:'#ed917d',atk:24,cd:.32,speed:161};
+ const duo={name:'An & Unhi',key:'anuni',role:'Tarot & đạo diễn · XUÂNVỀ',evolution:'An xuất chiến',support:'Lá Sao',normal:'anuni.idle',evo:'anuni.evolve',hp:122,energy:100,color:'#ed917d',atk:24,cd:.32,speed:161};
  const slime={name:'Giấc Mơ Có Thật',key:'slime',role:'Slime ngoài hành tinh',evolution:'Thoát xác',support:'Sao đôi',normal:'slime.idle',evo:'slime.evolve',hp:154,energy:100,color:'#7defda',atk:26,cd:.38,speed:149};
  chars.push(duo,slime);
  assists75.push(
-  {cd:8,r:215,info:'Uni đánh dấu, gây sát thương và hồi 5,5% máu cho đội trưởng.'},
+  {cd:8,r:215,info:'Unhi đánh dấu, gây sát thương và hồi 5,5% máu cho đội trưởng.'},
   {cd:8,r:225,info:'Gọi hai sao băng xuống vùng có địch.'}
  );
  supportCD.push(0,0);

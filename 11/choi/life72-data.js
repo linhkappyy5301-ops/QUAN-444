@@ -24,7 +24,7 @@
   ["Dacol","Chân cầu Quận 222","Freestyle","assets/ghost/face.webp",[[["clue",1],["art",2]],[["bond",3],["cash",4]]]]
   ,["Bé Hồng","Sạp cuối Chợ Mù","Chừa ghế","v27/hong/portrait.webp",[[["bond",0],["clue",3]],[["bond",3],["art",0]]]],
   ["BRINGHEAVENTOYOU","Sân khấu Phỉ Thúy","Ráp bè","v27/khoi/portrait.webp",[[["bond",5],["art",1]],[["bond",0],["clue",5]]]]
- ,["An & Uni","Trụ sở XUÂNVỀ","Dựng cảnh theo lá bài","epic/duo.webp",[[["art",4],["clue",5]],[["bond",2],["art",0]]]],
+ ,["An & Unhi","Trụ sở XUÂNVỀ","Dựng cảnh theo lá bài","epic/duo.webp",[[["art",4],["clue",5]],[["bond",2],["art",0]]]],
   ["Giấc Mơ Có Thật","Bến tàu","Canh sao rơi","epic/slime-idle.webp",[[["clue",2],["art",5]],[["bond",0],["clue",1]]]]
  ].map(row);
  const jobs=[

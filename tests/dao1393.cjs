@@ -68,6 +68,17 @@ function check(title,test){
   try{test();passed++}
   catch(err){failed++;console.error('FAIL',title,err.message.slice(0,450))}
 }
+if(!baseline)check('old pair name in the journal, before and after reload',()=>{
+  const row={kind:'mission',title:'An & Uni',text:'Đã gặp An & Uni.',reward:'An & Uni · +20',extra:{title:'An & Uni',reward:'Đội An & Uni'}};
+  const raw=start({hero:8,slot:1,rep:8,journal:[row]});
+  const game=launch(raw);
+  game.c.LD.coins=310;
+  const next=JSON.parse(raw.replaceAll('An & Uni','An & Unhi'));
+  assert.deepEqual(game.read(),{...next,cash:310});
+  assert.equal(game.writes(),0);
+  game.deploy(8);game.finish('loss');
+  assert.deepEqual(launch(game.raw()).read().journal[0],next.journal[0]);
+});
 for(const hero of expected.keys())for(const result of ['win','loss','left','interrupted']){
   check('hero '+hero+' '+result,()=>{
     const game=launch(start());game.deploy(hero);

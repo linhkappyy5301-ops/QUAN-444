@@ -1,6 +1,6 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.0 · Nhánh duyệt** · Bản chính thức vẫn là [13.9.3](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1393).
+**14.0** · [Chơi QUẬN 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1400)
 
 ## Thử chiêu ở Trụ sở
 
@@ -10,16 +10,16 @@ Chọn thẻ bất kỳ trên bảy trang của đội rồi bấm **Thử chiê
 - **Sau kèo** mở chi tiết hạng để xem còn thiếu bao nhiêu điểm. Lựa chọn đường đi và bản thu được ghi vào sổ. Đấu trường nêu đội máy và chiêu cần chú ý.
 - **Mỹ thuật** giữ nét của mẫu gốc. Vân gỗ theo mặt ván, tán đinh bám hai đầu. Mảng giáp có một đường bao, mí mắt và hướng phản sáng gắn vào khớp. Mặt đường bớt xước ở vùng chiến đấu.
 
-- **Uni và An** dùng chung một bộ bài. Ký hiệu dưới chân Uni cho biết lá kế tiếp. Khi An di chuyển và I sẵn sàng, khung phim chỉ vị trí có thể quay về. Hai dạng thay thế tồn tại tối đa 9 giây.
+- **Unhi và An** dùng chung một bộ bài. Ký hiệu dưới chân Unhi cho biết lá kế tiếp. Khi An di chuyển và I sẵn sàng, khung phim chỉ vị trí có thể quay về. Hai dạng thay thế tồn tại tối đa 9 giây.
 - **Giấc Mơ Có Thật** gọi sao bằng U. Tâm rơi báo trước vị trí đáp. Bấm Q rồi J để thấy Tâm Linh bắn ngay khi lớp thạch còn đang tan.
 - **Nối chiêu** giữ một lần bấm hợp lệ trong 100 ms cuối, kiểm tra lại lúc ra đòn. Nhấn né để thay lệnh. Thiếu EN, tạm dừng hoặc đổi trạng thái sẽ hủy lệnh. Bật **Luyện như đi săn** để tự nạp lực, tiêu EN và chờ L hồi 12 giây. Sân tập vẫn hồi máu.
 - **Cài đặt** cho phép tách số sát thương, ẩn dấu chỉ chiêu, giảm âm giao chiến và bật rung cảnh báo trên máy hỗ trợ. Cảnh báo gần chân được ưu tiên. Giảm chuyển động giữ đủ thời lượng các cảnh truyện đã chỉnh. Có thể bỏ qua riêng.
-- **Trụ sở** có bảy trang. Duy, Dũng và Linh ở trang đầu, An & Uni ở trang thứ hai. Chọn nhân vật còn khóa để ghim. Khi đủ điều kiện cơ bản, thắng ba kèo hạng D trở lên có quét trúng và dùng chiêu để tuyển An & Uni. Với Giấc Mơ, tiến hóa trong ba kèo thắng từ hạng D. Hai bộ đếm riêng có thể cùng tiến.
+- **Trụ sở** có bảy trang. Duy, Dũng và Linh ở trang đầu, An & Unhi ở trang thứ hai. Chọn nhân vật còn khóa để ghim. Khi đủ điều kiện cơ bản, thắng ba kèo hạng D trở lên có quét trúng và dùng chiêu để tuyển An & Unhi. Với Giấc Mơ, tiến hóa trong ba kèo thắng từ hạng D. Hai bộ đếm riêng có thể cùng tiến.
 - **Hợp đồng** cho biết rủi ro, điều kiện và tiến độ. Bảng cuối trận tách HP mất do địch, HP trả cho chiêu và phần hồi. Lịch trên đảo giữ được hồ sơ khi hai nhà thám hiểm mới đi săn. Dữ liệu đã bị ghi đè trước đó có thể không còn để khôi phục.
 
 ## Mốc duyệt duy nhất
 
-Duy chọn [13.9.2](https://github.com/linhkappyy5301-ops/QUAN-444/commit/a8176af0de3036505f591ddba8364ca69c1f852e) làm chuẩn cho tạo hình, tỉ lệ, chuyển động, map, giao diện, âm thanh, cách chơi và cân bằng. Đối chiếu trực tiếp trong game. Nhánh 14.0 tiếp tục từ 13.9.3 ở `11/`. Tên thư mục giữ nguyên để đường dẫn và dữ liệu người chơi tiếp tục hoạt động.
+Duy chọn [13.9.2](https://github.com/linhkappyy5301-ops/QUAN-444/commit/a8176af0de3036505f591ddba8364ca69c1f852e) làm chuẩn cho tạo hình, tỉ lệ, chuyển động, map, giao diện, âm thanh, cách chơi và cân bằng. Đối chiếu trực tiếp trong game. Bản 14.0 tiếp tục từ 13.9.3 ở `11/`. Tên thư mục giữ nguyên để đường dẫn và dữ liệu người chơi tiếp tục hoạt động.
 
 Tài nguyên trong `11/di-ban-cu/`, `11/low-poly/` và `11/dau-di-ban.html` chỉ dành cho Rách Dị Bản. Không lấy các cảnh này làm mẫu cho thế giới chính. Số trong tên các tệp nguồn giúp nhận diện thành phần đang chạy. Giữ các trang chuyển hướng, tệp dọn bộ nhớ đệm và định dạng hồ sơ.
 

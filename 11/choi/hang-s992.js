@@ -20,7 +20,7 @@
  }
  const ready=i=>progress(i).ok;
  const eligible=()=>chars.map((_,i)=>i).filter(ready);
- const name=i=>['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][i]||'Đội trưởng';
+ const name=i=>['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][i]||'Đội trưởng';
  function summary(i){
   const p=progress(i);
   if(!p.ok)return name(i)+' · Cần '+(min-p.count)+' nhánh nữa để vào S';

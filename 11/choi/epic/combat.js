@@ -1,4 +1,4 @@
-// QUẬN 444 • An & Uni, Giấc Mơ Có Thật
+// QUẬN 444 • An & Unhi, Giấc Mơ Có Thật
 // Battle clock, resource rules and attack events share the game's time step.
 (() => {
   'use strict';
@@ -643,7 +643,7 @@
   },true);
   const basics={uni:'Bài Tarot',an:'Kiếm cắt',slime:'Đấm phồng',spirit:'Tia tâm linh'};
   const special=()=>pair(active)?'Director’s Cut':over>0?'Đảo trọng lực':'Mưa sao băng';
-  const transformName=()=>over>0?(pair(active)?'Gọi Uni':'Nhập xác'):(pair(active)?'Gọi An':'Thoát xác');
+  const transformName=()=>over>0?(pair(active)?'Gọi Unhi':'Nhập xác'):(pair(active)?'Gọi An':'Thoát xác');
   function setText(el,value){if(el && el.textContent!==value)el.textContent=value}
   function hud(){
     const show=!!live();

@@ -4,7 +4,7 @@
  'use strict';
  const G=globalThis,D=document,by=id=>D.getElementById(id),P=G.Q78Phong,B=G.QBranch992;
  if(!P||!B)return;
- const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
+ const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Unhi','Giấc Mơ Có Thật'];
  const faces=['duy-face.png','dung-face.png','linh-face.png','duo72/thien.face.webp','duo72/khang.face.webp','ghost/face.webp'];
  const tones=['#ff935e','#ffcd66','#88e3ff','#e2e7ff','#edacff','#8affe4','#ff98b2','#9fe9ce'];
  const roman=['I','II','III','IV','V'];

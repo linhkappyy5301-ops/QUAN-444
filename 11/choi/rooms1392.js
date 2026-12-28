@@ -3,7 +3,7 @@ const QRooms1392=(()=>{
  'use strict';
  const pages=[
   {id:0,title:'Xuân Về · Bộ ba',heroes:[0,1,2],image:'assets/xuan-ve.webp'},
-  {id:7,title:'Xuân Về · An & Uni',heroes:[8],image:'assets/xuan-ve.webp'},
+  {id:7,title:'Xuân Về · An & Unhi',heroes:[8],image:'assets/xuan-ve.webp'},
   {id:1,title:'Chợ Mù',heroes:[6,3],image:'assets/ban71/z2a.webp'},
   {id:5,title:'Phỉ Thúy',heroes:[7],image:'assets/ban71/z0a.webp'},
   {id:6,title:'Bến tàu',heroes:[9],image:'mx/stage/quay.webp'},

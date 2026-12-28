@@ -14,7 +14,7 @@ function showRoster72(d){
   ['Dacol','Ghost Star · Quận 222','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.'],
   ['Bé Hồng','Pháp sư · Chợ Mù','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
   ['BRINGHEAVENTOYOU','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.'],
-  ['An & Uni','XUÂNVỀ · Tarot','Uni phóng bài, Q đổi sang An. Nhấn L để phối hợp Director’s Cut.'],
+  ['An & Unhi','XUÂNVỀ · Tarot','Unhi phóng bài, Q đổi sang An. Nhấn L để phối hợp Director’s Cut.'],
   ['Giấc Mơ Có Thật','Slime ngoài hành tinh','U gọi sao băng. Q thoát xác bắn tia, đổi L từ Mưa sao băng thành Đảo trọng lực.']
  ];
  const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
@@ -101,7 +101,7 @@ function showRoster72(d){
    }
   }
   $('stage72').classList.toggle('evolution72',evolved);
-  $('formLabel72').textContent=shown===8?(evolved?'Xem Uni':'Xem An'):shown===9&&!evolved?'Xem Tâm Linh':evolved?'Về dạng thường':'Xem '+(duyForm994(shown)?.name.toLowerCase()||'tiến hóa');
+  $('formLabel72').textContent=shown===8?(evolved?'Xem Unhi':'Xem An'):shown===9&&!evolved?'Xem Tâm Linh':evolved?'Về dạng thường':'Xem '+(duyForm994(shown)?.name.toLowerCase()||'tiến hóa');
   $('form72').setAttribute('aria-pressed',String(evolved));
   $('job72').textContent=evolved?c.evolution:bio[shown][1];
   if(!evolved&&shown<3)globalThis.Q444Skins?.refresh?.();

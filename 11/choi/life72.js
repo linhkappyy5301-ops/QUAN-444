@@ -43,6 +43,10 @@
    }
    for(const e of o.journal){
     for(const row of [e,e.extra]){
+     // Chỉ cập nhật tên cặp nhân vật trong lời ghi sẵn của nhật ký.
+     for(const k of ['title','text','reward']){
+      if(typeof row?.[k]==='string')row[k]=row[k].replace(/\bAn & Uni\b/g,heroes[8].name);
+     }
      if(typeof row?.reward==='string')row.reward=row.reward.replace(/([Bb]ộ )T[oô]n [ĐD][ảãàa]n/g,'$1Hip Hop');
     }
     if(e.extra&&e.kind==='mission')e.text=e.text.replace(/([Bb]ộ )T[oô]n [ĐD][ảãàa]n/g,'$1Hip Hop');
@@ -429,9 +433,9 @@
     'Mỗi việc lên hạng riêng từ F đến S',s.work86.reduce((a,b)=>a+Math.min(21,b),0),84),
    goal('skin',wear?'skin':'jobs23','Bộ Hip Hop',wear?'Đã mở':s.favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Xong 3 kèo ảnh, đá hoặc làm thêm',s.favors,3,wear?'Mặc thử ngay':'Chụp, đào trúng, giao cơm hoặc phát tờ rơi'),
    goal('crew23','forge','Rèn cả đội',trained+'/'+chars.length,'Rèn mỗi người lần đầu · Cả đội thêm 3% máu',trained,chars.length),
-   goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
+   goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='viec-1'?'Đào B3 · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
-   goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][role],team||chars.length+'/'+chars.length,
+   goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][role],team||chars.length+'/'+chars.length,
     role==null?'Chọn kèo đi săn':blocked?progress:['','Thắng 2 kèo, mỗi kèo quét trúng 1 lần','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S','Quét và dùng chiêu trong 3 kèo thắng từ D','Tiến hóa trong 3 kèo thắng từ D'][role],nums[0]||0,nums[1]||1),
    goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
     book.count<3?'Quét lọ xanh · Đủ 3 loài quét xa hơn':book.count<6?'Đủ 6 loài · Đánh dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Săn loài còn thiếu · Quét lọ xanh'),

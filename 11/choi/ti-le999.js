@@ -10,7 +10,7 @@
 const G=globalThis;
 const RATIO=[1,.933,.96,.977,.988,1,G.Q20Clock.height(6,false)/75,180/172,.98,1];
 const BASE=75; // px, Duy dạng người trong trận
-const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Unhi','Giấc Mơ Có Thật'];
 // Chiều cao đo được (đỉnh đầu → đế giày, px) của tư thế đứng trong trận, trước khi chỉnh.
 // [dạng người, dạng tiến hóa]. Đo bằng tests/ti-le999.cjs.
 const MEAS=[
