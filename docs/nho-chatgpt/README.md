@@ -1,12 +1,14 @@
 # Danh sách nhờ ChatGPT vẽ tiếp (QUẬN 444, 25/12/2026)
 
-Đây là những chỗ code không sửa được, vì phải có tranh vẽ mới. Làm theo thứ tự từ trên xuống, món 1 thấy khác nhất.
+Đây là những chỗ code không sửa được, vì phải có tranh vẽ mới. Làm món 0 (icon) trước, rồi tới bảy món mỹ thuật, món 1 thấy khác nhất.
 
 ## Cách dùng
 
 1. Mở một khung chat, gửi hình `1-mau-net-chuan.jpg` trước, dán **Luật nét** ở dưới.
 2. Mỗi lần nhờ **một món**: gửi kèm hình hiện tại của món đó và dán câu lệnh.
 3. Ưng tấm nào thì gửi file gốc lại cho Claude để gắn vô game. Đừng chụp màn hình, sẽ mất nét.
+
+**Khi xuất file:** PNG, đúng cỡ ghi trong từng món. Hình cần nền trong suốt thì phải trong suốt thật, không vẽ ô caro, không có viền trắng quanh nét. Mỗi hình một file, không ghép nhiều hình vô một tấm.
 
 ## Luật nét (dán vô đầu mỗi chat)
 
@@ -16,6 +18,20 @@
 > - Màu đất: nâu, rêu, đỏ gạch, vàng đèn dầu. Ánh sáng từ trên bên trái.
 > - Nét nào cũng phải thuộc về một vật cụ thể. Không có nét thừa, không có chi tiết chảy vào nhau, không chữ, không logo.
 > - Nhân vật cao khoảng 3,5 đầu, đứng xoay 3/4 qua phải, bàn tay đủ ngón, hai mắt cùng nhìn một hướng.
+
+## 0. Icon game
+
+**Lỗi:** Icon hiện tại chỉ là hình mặt Duy 320 px dùng tạm, cọng cần câu và vai bị sát mép nên cắt tròn là mất.
+
+**Gửi kèm:** `1-mau-net-chuan.jpg`, `8-icon-duy-hoa-than.jpg`, `9-icon-mat-xanh.jpg`.
+
+> Vẽ icon game QUẬN 444 theo nét chuẩn. Làm hai phương án riêng để chọn:
+> - A: đầu Duy lúc hóa thân, xoay 3/4 qua phải. Giữ đúng thiết kế trong hình mẫu: vây gai sau đầu, hai tấm kính xanh lá, hàm răng nhọn, cần câu cong từ trán ra trước, khăn cam cháy. Phía sau là quầng sáng xanh lá trên nền tối.
+> - B: con Mắt Xanh nhìn thẳng, con ngươi dọc, viền vảy xanh rêu, răng nhỏ quanh mí. Phía sau là bánh răng và ống đỏ.
+>
+> Vuông 1024 x 1024 px, nền kín đầy khung, không trong suốt, không bo góc, không viền khung, không chữ. Mọi thứ quan trọng, kể cả cần câu, nằm trong vòng tròn đường kính 800 px ở giữa. Ít chi tiết, mảng lớn, thu còn 48 px vẫn nhận ra.
+
+**Gửi lại cho Claude:** một file `icon-1024.png`. Các cỡ nhỏ hơn Claude tự làm.
 
 ## 1. Bà Tư (quan trọng nhất)
 
