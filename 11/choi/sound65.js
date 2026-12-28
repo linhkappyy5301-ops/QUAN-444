@@ -9,9 +9,13 @@
   typeof ac==='undefined'?null:ac;
  const on=()=>!mute&&!D.hidden;
  const playMode=()=>mode==='play';
- // Only the two continuous rain bands feed bed. Keep passing cars,
- // neighbours, character cues and the score at their original levels.
- const rainGain=.17; // The 11.0 rain, only quieter.
+ // Rain sits behind the street. Let the score and warning transients
+ // come forward by drawing the street back, never boosting the master.
+ const rainGain=.08;
+ const rainByPlace={drain:.15,market:.40,street:.36,title:.25,quiet:.12};
+ // [rain, cars and neighbours]. The short release follows a room clear.
+ const space={calm:[1,1],dialogue:[.52,.46],combat:[.64,.73],boss:[.40,.46],
+  critical:[.28,.36],meteor:[.28,.36],clear:[.72,.86]};
  let world=null, scoreBus=null, tNext=0;
  let rng=44465;
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
@@ -35,7 +39,7 @@
   const noise=makeNoise(c,3.5);
   const hum=c.createBufferSource(),lp=c.createBiquadFilter(),air=c.createBiquadFilter(),airGain=c.createGain();
   hum.buffer=noise;hum.loop=true;lp.type='lowpass';lp.frequency.value=245;
-  air.type='bandpass';air.frequency.value=1440;air.Q.value=.61;airGain.gain.value=.15;
+  air.type='bandpass';air.frequency.value=1180;air.Q.value=.61;airGain.gain.value=.09;
   hum.connect(lp).connect(bed);hum.connect(air).connect(airGain).connect(bed);hum.start(at);
   return {c,master,bed,events,noise,lp,airGain,hum,air,cap,place:'',motion:new Set()};
  }
@@ -54,18 +58,20 @@
   return world;
  }
  function duck(seconds=.7,level=.62){
-  if(!M.ctx||!M.master)return;
+  if(M.ctx?.state!=='running'||!M.master||!M.comp||G.Q444Score?.radioState?.().active)return;
   const c=M.ctx,t=c.currentTime;
   // Music-only bus; the game score keeps its position and crossfade schedule.
   if(!scoreBus||scoreBus.c!==c){
    const out=c.createGain();M.master.disconnect(M.comp);M.master.connect(out).connect(M.comp);
    scoreBus={c,out,end:0};
   }
+  // A weaker cue mustn't bring the music up during a transformation.
+  if(t<scoreBus.end&&level>=scoreBus.level)return;
   const a=scoreBus.out.gain,end=Math.max(scoreBus.end,t+seconds);
   if(a.cancelAndHoldAtTime)a.cancelAndHoldAtTime(t);else{a.cancelScheduledValues(t);a.setValueAtTime(a.value,t)}
   a.setTargetAtTime(level,t,.028);
   a.setTargetAtTime(1,end,.29);
-  scoreBus.end=end;
+  scoreBus.end=end;scoreBus.level=level;
  }
  function withPan(q,node,to,from,end,sec){
   if(!q.c.createStereoPanner){node.connect(to);return}
@@ -106,14 +112,23 @@
  }
  function tick(){
   const q=mixed();if(!q)return;
-  const t=q.c.currentTime,s=on()&&mode!=='pause'?scene():'silent';
+  // Scripted scenes carry their own rain, including intentional silence.
+  const t=q.c.currentTime,s=on()&&mode!=='pause'&&!G.Q35Tieng?.active?scene():'silent';
+  const action=s==='silent'?'silent':D.getElementById('q25lines')?.open?'dialogue':
+   playMode()?G.Q444MusicScene?.(M.context||'street')?.action||'calm':'calm';
+  if(s!==q.place||action!==q.action){
+   const [rain,street]=space[action]||space.calm;
+   const level=rainGain*(rainByPlace[s]||0)*rain;
+   param(q.bed.gain,level,t,level<q.bed.gain.value?.16:.67);
+   param(q.events.gain,.72*street,t,action==='calm'?.56:.14);
+   q.action=action;
+  }
   if(s!==q.place){
    if(s==='silent')quiet();
    q.place=s;
    param(q.master.gain,s==='silent'?0:1,t,.14);
-   param(q.bed.gain,rainGain*({drain:.15,market:.46,street:.36,title:.25,quiet:.12})[s]||0,t,.65);
-   param(q.lp.frequency,s==='drain'?118:s==='market'?365:245,t,.6);
-   param(q.airGain.gain,s==='drain'?.05:s==='market'?.26:.13,t,.6);
+   param(q.lp.frequency,s==='drain'?118:s==='market'?295:245,t,.6);
+   param(q.airGain.gain,s==='drain'?.04:s==='market'?.15:.09,t,.6);
    tNext=t+1.3+rand();
   }
   if(G.Q98Foley?.space(q,s,t))return;
@@ -142,7 +157,10 @@
   wake();
  },{capture:true,passive:true});
  // Leave the score running and make a little room for the transformation.
- G.Q444StreetAudio={evolve(hero){
+ const accents={danger:[.18,.76],boss:[.42,.62],ult:[.24,.75],clear:[.30,.70]};
+ G.Q444StreetAudio={accent(event){
+  if(on()&&playMode()&&!G.Q444StreetHub?.active&&accents[event])duck(...accents[event]);
+ },evolve(hero){
   if(on()&&playMode())duck(hero===0?1.36:.58,hero===0?.62:.77);
  }};
  const oldMute=toggleMute;

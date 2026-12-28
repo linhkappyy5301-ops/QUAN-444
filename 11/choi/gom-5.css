@@ -4624,7 +4624,8 @@ text-transform:none;letter-spacing:0;--safe: max(env(safe-area-inset-bottom,0px)
 #q25lines [data-actor=r]{filter:grayscale(.8)}
 #q25lines :is([data-actor=u],[data-actor=v],[data-actor=n],[data-actor=k]){background:#120f0c}
 #q25lines .q25face canvas{width:100%;height:100%;position:static;display:block;image-rendering:pixelated;}
-#q25lines .q25line{overflow:auto;max-height:48dvh;text-align:left;}
+#q25lines .q25line{min-width:0;overflow-wrap:anywhere;overflow:hidden auto;max-height:48dvh;text-align:left;touch-action:pan-y;scrollbar-width:none}
+#q25lines .q25line::-webkit-scrollbar{display:none;width:0;height:0}
 #q25lines .q25line b{display:block;color:#efad62;font:700 1.13em/1.3 ButDe444,sans-serif}
 #q25lines:is([data-who=x],[data-who=m],[data-who=r],[data-who=s]) .q25line b{color:#abe3cd}
 #q25lines .q25line p{margin:.2em 0 0;font:inherit;text-wrap:pretty;color:inherit}
@@ -4696,7 +4697,7 @@ body.keyboard59 #q25lines button:not([data-q25=eye]):focus-visible{outline:2px s
 #q25lines.q31 .q25dialog{position:absolute;left:0;top:0;width:max-content;max-width:min(27em,calc(100vw - 20px));gap:.7em;padding:.45em .95em .6em;background:#f6e6bf;color:#24170f;border:3px solid #1a110c;border-radius:14px;clip-path:none;box-shadow:0 5px 0 #0c0705aa;will-change:transform}
 #q25lines.q31 .q25dialog::after,#q25lines.q31 .q25dialog::before{content:"";position:absolute;left:var(--duoi,50%);width:28px;height:20px;margin-left:-14px;bottom:-19px;background:#1a110c;clip-path:polygon(0 0,100% 0,50% 100%)}
 #q25lines.q31 .q25dialog::after{width:20px;height:15px;margin-left:-10px;bottom:-12px;background:#f6e6bf}
-#q25lines.q31 .q25line{max-height:40dvh;padding:0}
+#q25lines.q31 .q25line{max-height:40dvh;padding:.09em 0 .12em;overscroll-behavior:contain}
 #q25lines.q31 .q25line b{color:#a63a1d;font-weight:400;font-size:1.06em}
 #q25lines.q31 .q25line p{margin:.05em 0 0}
 #q25lines.q31:not([data-xa]) .q25face{display:none}
@@ -4711,6 +4712,12 @@ body.keyboard59 #q25lines button:not([data-q25=eye]):focus-visible{outline:2px s
 #q25lines.q31 .q25controls{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(1.4dvh,env(safe-area-inset-bottom));margin:0}
 #q25lines.q31[data-scene=home] .q25port{object-position:50% 47%!important}
 @media (prefers-reduced-motion:no-preference){#q25lines.q31:not([data-still]) .q25dialog.moi31 .q25line{animation:moi31 .2s ease-out}@keyframes moi31{from{opacity:.2;translate:0 5px}}}
+#q25lines.q31[data-who=s] .q25line b::before{content:"";display:inline-block;width:1.26em;height:1em;margin-right:.3em;vertical-align:-.13em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cg fill='none' stroke='%232d6228' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4Q-2 13 6 22M30 4Q38 13 30 22M10 7Q5 13 10 19M26 7Q31 13 26 19M14 24L18 14 22 24Z'/%3E%3Cpath d='M12 12Q18 5 24 12Q18 19 12 12Z' fill='%23bed775'/%3E%3Ccircle cx='18' cy='12' r='1.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-height:480px) and (orientation:landscape){
+#q25lines.q31 .q25dialog{max-width:min(38em,calc(100vw - 20px));padding:.23em .77em .34em}
+#q25lines.q31 .q25line{line-height:1.24}
+#q25lines.q31 .q25head{top:max(6px,env(safe-area-inset-top))}
+}
 
 #story25[open]{position:fixed!important;inset:0;margin:auto;padding:0;max-height:98dvh;max-width:96vw;width:min(710px,91vw);color:#ffeac4;font:normal clamp(17px,min(2.3vw,3.6dvh),25px)/1.23 BangDo444,sans-serif;text-align:left;background:#211710;border:1px solid #b17b46;box-shadow:0 15px 60px #060402dd;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;text-transform:none;letter-spacing:normal}
 #story25::backdrop{background:#080603bc}
@@ -4831,7 +4838,7 @@ html body.u4.u4touch #app #viewport #u4 #q4skills.q26copies #q4skill1.v59:is([da
 #tuong30 button:focus-visible,#chi30 button:focus-visible{outline:3px solid #ffd481;outline-offset:2px}
 .giay30{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;pointer-events:none;z-index:9;margin:0!important;background:none!important}
 #chi30{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;z-index:9999;overflow:hidden;color:#f7ead0;font:500 17px/1.4 BangDo444,sans-serif}
-#chi30 .lo30{position:absolute;border:3px solid #ffd481;box-shadow:0 0 0 200vmax #0a0605c2;animation:nhip30 1.3s ease-in-out infinite alternate}
+#chi30 .lo30{position:absolute;border:3px solid #ffd481;box-shadow:0 0 0 200vmax #0a0605c2;animation:nhip30 .6s ease-in-out 4 alternate}
 @keyframes nhip30{to{border-color:#ef5a36}}
 #chi30 section{position:absolute;box-sizing:border-box;width:min(430px,calc(100vw - 20px));background:#231914;border:2px solid #c0884b;padding:12px;display:grid;grid-template-columns:112px 1fr;gap:4px 14px;align-items:center}
 #chi30 h3{margin:0;font:400 27px/1.1 ButDe444,BangDo444,sans-serif;color:#ffd481}
@@ -4839,24 +4846,52 @@ html body.u4.u4touch #app #viewport #u4 #q4skills.q26copies #q4skill1.v59:is([da
 #chi30 footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;margin-top:8px}
 #chi30 button{font:inherit;min-height:44px;padding:.3em .9em;color:#e9dcc2;background:none;border:1px solid #6d5640;cursor:pointer}
 #chi30 button.chinh30{background:#bc4123!important;border-color:#ef8a5f!important;color:#fff!important}
-.tranh30{display:block;width:112px;height:68px;background:#0f1a19}
+.tranh30{display:block;width:112px;height:68px;background:radial-gradient(ellipse at 50% 55%,#355242,#101f1c 72%);overflow:hidden}
 #chi30 .tranh30,#mach30 .tranh30{flex:none;width:112px!important;height:68px!important;margin:0!important;max-width:none!important;filter:none!important;animation:none}
 #mach30{position:absolute;z-index:24;left:50%;bottom:max(17%,96px);transform:translateX(-50%);width:min(470px,calc(100vw - 24px));box-sizing:border-box;display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;padding:8px 14px 8px 8px;background:#1b1310f0;border:2px solid #c0884b;color:#f7ead0;font:500 17px/1.35 BangDo444,sans-serif;pointer-events:none;animation:len30 .3s ease-out}
-@keyframes len30{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes len30{from{opacity:0;translate:0 6px}}
 #mach30 b{color:#ffd481;font-size:20px}#mach30 p{margin:0}
 body.u4touch #mach30{bottom:max(10px,env(safe-area-inset-bottom));left:46%;width:min(390px,46vw);font-size:15px;grid-template-columns:84px 1fr;gap:10px}
 body.u4touch.u4portrait #mach30{left:50%;bottom:39%;width:min(400px,calc(100vw - 24px))}
 body.u4touch #mach30 .tranh30{width:84px!important;height:52px!important}
 .lw-cinematic #mach30{visibility:hidden}
-.tro30{outline:4px solid #ffd481!important;outline-offset:4px;animation:tro30 .7s ease-in-out infinite alternate}
+.tro30{outline:4px solid #ffd481!important;outline-offset:4px;animation:tro30 .5s ease-in-out 4 alternate}
 @keyframes tro30{to{outline-color:#ef5a36;outline-offset:9px}}
-@keyframes a-di{to{transform:translateX(16px)}}@keyframes a-chay{from{opacity:.2;transform:translateX(-8px)}}@keyframes a-nhay{from{opacity:.15}}
-@keyframes a-luot{35%{transform:none}to{transform:translateX(54px)}}@keyframes a-vong{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
-@keyframes a-roi{from{transform:translateY(-18px);opacity:.2}}@keyframes a-dap{to{transform:translateY(12px)}}@keyframes a-quay{to{transform:rotate(1turn)}}
-.a-di{animation:a-di 1s ease-in-out infinite alternate}.a-chay{animation:a-chay .7s infinite alternate}.a-nhay{animation:a-nhay .55s infinite alternate}
-.a-luot{animation:a-luot 1.4s ease-in infinite}.a-vong{transform-box:fill-box;transform-origin:center;animation:a-vong 1.3s ease-out infinite}
-.a-roi{animation:a-roi .9s ease-out infinite alternate}.a-nhac{animation:a-roi .7s infinite alternate}.a-dap{animation:a-dap .45s ease-in infinite alternate}
-.a-quay{transform-origin:60px 37px;animation:a-quay 2.4s linear infinite}
+.tranh30 [class^="chi-"]{transform-box:view-box;transform-origin:center;animation-duration:1.05s;animation-timing-function:cubic-bezier(.25,.7,.25,1)}
+.tranh30 .chi-walk{animation-name:chiWalk}
+@keyframes chiWalk{0%{transform:translateX(-10px)}18%{transform:translate(-7px,-4px)}32%{transform:translateX(-4px)}49%{transform:translate(-2px,-3px)}64%{transform:none}}
+.tranh30 .chi-point{animation-name:chiPoint}
+@keyframes chiPoint{0%,45%{transform:translateX(-4px)}68%{transform:translateX(7px)}}
+.tranh30 .chi-dash{animation-name:chiDash}
+@keyframes chiDash{0%,25%{transform:translate(-54px,-4px)}37%{transform:translate(-57px,0)}57%{transform:translate(4px,-5px)}72%{transform:translateY(1px)}}
+.tranh30 .chi-trail{animation-name:chiTrail}
+@keyframes chiTrail{0%,37%{opacity:0;transform:translateX(-20px)}56%{opacity:1;transform:translateX(7px)}}
+.tranh30 .chi-recoil{animation-name:chiRecoil}
+@keyframes chiRecoil{0%,46%{transform:none}52%{transform:translate(4px,-5px)}}
+.tranh30 .chi-strike{animation-name:chiStrike}
+@keyframes chiStrike{26%{transform:translateX(-5px)}44%,52%{transform:translateX(12px)}}
+.tranh30 .chi-cut{animation-name:chiCut;transform-origin:48px 40px}
+@keyframes chiCut{0%,32%{opacity:0;transform:rotate(-65deg)}48%{opacity:1;transform:rotate(8deg)}}
+.tranh30 .chi-spark{animation-name:chiSpark}
+@keyframes chiSpark{0%,40%{opacity:0;transform:scale(.88)}50%{opacity:1;transform:scale(1.13)}}
+.tranh30 .chi-scan{animation-name:chiScan}
+@keyframes chiScan{from{transform:translateY(-29px)}65%{transform:translateY(11px)}}
+.tranh30 .chi-blink{animation-name:chiBlink;transform-origin:60px 40px}
+@keyframes chiBlink{0%,20%,55%{transform:none}32%{transform:scaleY(.08)}}
+.tranh30 .chi-rise{animation-name:chiRise}
+@keyframes chiRise{from{opacity:.2;transform:translateY(7px) scale(.8)}44%{transform:translateY(-2px) scale(1.06)}}
+.tranh30 .chi-lift{animation-name:chiLift}
+@keyframes chiLift{from{transform:translateY(5px) rotate(-8deg)}46%{transform:translateY(-4px) rotate(3deg)}}
+.tranh30 .chi-pulse{animation-name:chiPulse}
+@keyframes chiPulse{20%,45%{transform:scale(1.16)}32%,70%{transform:none}}
+.tranh30 .chi-fall{animation-name:chiFall}
+@keyframes chiFall{0%{transform:translate(11px,-13px)}47%{transform:translate(-3px,3px)}}
+.tranh30 .chi-forge{animation-name:chiForge;transform-origin:28px 37px}
+@keyframes chiForge{24%{transform:rotate(-14deg)}45%{transform:rotate(2deg)}55%{transform:rotate(-5deg)}}
+.tranh30 .chi-tick{animation-name:chiTick;animation-timing-function:steps(6);transform-origin:60px 39px}
+@keyframes chiTick{from{transform:rotate(-180deg)}}
+.tranh30 .chi-turn{animation-name:chiTurn}
+@keyframes chiTurn{from{transform:rotate(-180deg)}}
 .phimmo30 .neo30{position:relative}
 .phimmo30 .phim30::after{content:attr(data-k30);position:absolute;top:2px;right:3px;font:700 13px/1.3 BangDo444,sans-serif;text-transform:uppercase;min-width:1.3em;text-align:center;background:#fff1cc;color:#23150e;pointer-events:none}
 #xemlai30{display:block;margin:12px auto;min-height:44px;padding:.4em 1em}
@@ -4870,10 +4905,10 @@ body.u4touch #mach30 .tranh30{width:84px!important;height:52px!important}
 #tuong30 section{padding:6px 14px}#tuong30 section small{font-size:14px}#tuong30 h2{font-size:30px}#tuong30 q{display:none}#tuong30 p{margin:.2em 0}
 #tuong30 ul{grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:4px}#tuong30 li{grid-template-columns:28px 1fr;gap:7px}#tuong30 li span{font-size:14px;line-height:1.2;display:block}
 #tuong30 footer{padding:6px 12px}#tuong30 button{min-height:42px}
-#chi30 section{width:min(400px,60vw)}
+#chi30 section{width:min(400px,calc(100vw - 20px),max(300px,60vw))}
 }
 @media(prefers-reduced-motion:reduce){#canh30 *,#tuong30,#tuong30 *,#mach30,.tranh30 *,.tro30,#chi30 .lo30{animation:none!important}}
-.ui57-still :is(#canh30 *,#tuong30 *,.tranh30 *,.tro30,.lo30){animation:none!important}
+.ui57-still :is(#canh30 *,#tuong30 *,#mach30,.tranh30 *,.tro30,.lo30){animation:none!important}
 .lw-cinematic :is(#tc999,#lampRun993){visibility:hidden!important}
 .chon30{font:700 .9em/1.2 BangDo444,sans-serif;background:#fff1cc;color:#23150e;padding:.05em .4em;border-bottom:2px solid #a9834f}
 html body #app #overlay #dialog #room57 button.mate57[id=talk57-0] b,

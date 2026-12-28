@@ -79,7 +79,10 @@
   // A recruit earns one welcome motif instead of overlapping the old bell.
   if(event==='bell'&&D.querySelector('dialog[open] #tuongTen30'))return play.call(this,'welcome',hero,options);
   if(event==='hit'&&options?.finish&&hero===active)pulse('finish');
-  return play.apply(this,arguments)
+  const sounded=play.apply(this,arguments);
+  if(sounded&&(event==='danger'||event==='boss'||event==='ult'||event==='clear'))
+   G.Q444StreetAudio?.accent?.(event);
+  return sounded
  };
  G.addEventListener('blur',reset);
  D.addEventListener('visibilitychange',reset);

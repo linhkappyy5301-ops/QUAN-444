@@ -35,7 +35,8 @@
 #q25lines [data-actor=r]{filter:grayscale(.8)}
 #q25lines :is([data-actor=u],[data-actor=v],[data-actor=n],[data-actor=k]){background:#120f0c}
 #q25lines .q25face canvas{width:100%;height:100%;position:static;display:block;image-rendering:pixelated;}
-#q25lines .q25line{overflow:auto;max-height:48dvh;text-align:left;}
+#q25lines .q25line{min-width:0;overflow-wrap:anywhere;overflow:hidden auto;max-height:48dvh;text-align:left;touch-action:pan-y;scrollbar-width:none}
+#q25lines .q25line::-webkit-scrollbar{display:none;width:0;height:0}
 #q25lines .q25line b{display:block;color:#efad62;font:700 1.13em/1.3 ButDe444,sans-serif}
 #q25lines:is([data-who=x],[data-who=m],[data-who=r],[data-who=s]) .q25line b{color:#abe3cd}
 #q25lines .q25line p{margin:.2em 0 0;font:inherit;text-wrap:pretty;color:inherit}
@@ -110,7 +111,7 @@ body.keyboard59 #q25lines button:not([data-q25=eye]):focus-visible{outline:2px s
 #q25lines.q31 .q25dialog{position:absolute;left:0;top:0;width:max-content;max-width:min(27em,calc(100vw - 20px));gap:.7em;padding:.45em .95em .6em;background:#f6e6bf;color:#24170f;border:3px solid #1a110c;border-radius:14px;clip-path:none;box-shadow:0 5px 0 #0c0705aa;will-change:transform}
 #q25lines.q31 .q25dialog::after,#q25lines.q31 .q25dialog::before{content:"";position:absolute;left:var(--duoi,50%);width:28px;height:20px;margin-left:-14px;bottom:-19px;background:#1a110c;clip-path:polygon(0 0,100% 0,50% 100%)}
 #q25lines.q31 .q25dialog::after{width:20px;height:15px;margin-left:-10px;bottom:-12px;background:#f6e6bf}
-#q25lines.q31 .q25line{max-height:40dvh;padding:0}
+#q25lines.q31 .q25line{max-height:40dvh;padding:.09em 0 .12em;overscroll-behavior:contain}
 #q25lines.q31 .q25line b{color:#a63a1d;font-weight:400;font-size:1.06em}
 #q25lines.q31 .q25line p{margin:.05em 0 0}
 #q25lines.q31:not([data-xa]) .q25face{display:none}
@@ -125,3 +126,10 @@ body.keyboard59 #q25lines button:not([data-q25=eye]):focus-visible{outline:2px s
 #q25lines.q31 .q25controls{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(1.4dvh,env(safe-area-inset-bottom));margin:0}
 #q25lines.q31[data-scene=home] .q25port{object-position:50% 47%!important}
 @media (prefers-reduced-motion:no-preference){#q25lines.q31:not([data-still]) .q25dialog.moi31 .q25line{animation:moi31 .2s ease-out}@keyframes moi31{from{opacity:.2;translate:0 5px}}}
+/* Dấu máy phát chỉ đi theo lời Chú Sáu. */
+#q25lines.q31[data-who=s] .q25line b::before{content:"";display:inline-block;width:1.26em;height:1em;margin-right:.3em;vertical-align:-.13em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cg fill='none' stroke='%232d6228' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4Q-2 13 6 22M30 4Q38 13 30 22M10 7Q5 13 10 19M26 7Q31 13 26 19M14 24L18 14 22 24Z'/%3E%3Cpath d='M12 12Q18 5 24 12Q18 19 12 12Z' fill='%23bed775'/%3E%3Ccircle cx='18' cy='12' r='1.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-height:480px) and (orientation:landscape){
+ #q25lines.q31 .q25dialog{max-width:min(38em,calc(100vw - 20px));padding:.23em .77em .34em}
+ #q25lines.q31 .q25line{line-height:1.24}
+ #q25lines.q31 .q25head{top:max(6px,env(safe-area-inset-top))}
+}

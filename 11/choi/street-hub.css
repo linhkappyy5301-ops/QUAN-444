@@ -67,7 +67,8 @@
 #streetHub #shStores svg{display:block;width:30px;height:30px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 30%,transparent))}
 #streetHub #shMissions button{justify-content:flex-start;gap:12px;text-align:left;min-height:51px}
 #streetHub #shMissions i{font:800 25px var(--press444,system-ui);color:var(--accent);width:24px;text-align:center;flex:none}
-#streetHub #shTalk{overflow:auto}
+#streetHub #shTalk{overflow:auto;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y}
+#streetHub #shTalk::-webkit-scrollbar{display:none;width:0;height:0}
 #shTalk strong{font-size:21px;color:#f4bf8e}
 #shTalk p{margin:2px 0 10px;line-height:1.35;color:#fff2d9}
 @media(max-width:600px),(pointer:coarse){

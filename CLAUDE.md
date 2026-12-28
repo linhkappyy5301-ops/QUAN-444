@@ -11,7 +11,7 @@
 
 ## Single approved baseline
 
-Duy chose **13.9.2**, commit `a8176af0de3036505f591ddba8364ca69c1f852e`, as the art, animation, UI, gameplay and balance reference. The active release is 14.0. Work from the current files under `11/`. The URL is a location, not a build number. Compare changes against that exact baseline. Use only its in-game models, map, UI, timing and approved changes. Never import designs, screenshots or mechanics from deleted guides, older branches, history or variants.
+Duy chose **13.9.2**, commit `a8176af0de3036505f591ddba8364ca69c1f852e`, as the art, animation, UI, gameplay and balance reference. The active release is 14.0.1. Work from the current files under `11/`. The URL is a location, not a build number. Compare changes against that exact baseline. Use only its in-game models, map, UI, timing and approved changes. Never import designs, screenshots or mechanics from deleted guides, older branches, history or variants.
 
 `11/di-ban-cu/`, `11/low-poly/` and `11/dau-di-ban.html` serve Rách Dị Bản. Treat them solely as runtime dependencies. Keep their paths and progress bridges. File-name numbers in `11/choi/` identify modules. Never remove a dependency by its number. The aliases `/`, `/98/`, `/choi/` and `/tai/` lead to the active game. Keep `404.html` and the cache cleanup in `sw444.js`. Protect the `mvs-10.25/` namespace, previous saves and local accounts. Never clear player storage to repair a field.
 

@@ -11,25 +11,89 @@
  // Players who already know the street only meet what is new.
  if(!store.getItem(KEY)){if((LD.completed||0)>=3)for(const k of ['di','danh','ne','quet','tieu','cong','dao2','keo','brief','doi'])S.seen[k]=1;save()}
  const touch=()=>!!U4.touch,k=(pc,phone)=>touch()?phone:pc;
- const svg=(body,extra='')=>'<svg viewBox="0 0 120 72" aria-hidden="true" class="tranh30 '+extra+'">'+body+'</svg>';
- const man=(x,y=0,c='#f3dfb4')=>'<g transform="translate('+x+' '+y+')" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="18" r="6" fill="'+c+'"/><path d="M0 26v16M0 30l-9 7M0 30l9 7M0 42l-7 14M0 42l7 14"/></g>';
- const beast=(x,y=0)=>'<g transform="translate('+x+' '+y+')"><path d="M-13 56C-18 36-10 24 0 24s18 12 13 32l-6-5-7 5-7-5z" fill="#d9502f"/><path d="M-10 27l-4-9 9 5M10 27l4-9-9 5" fill="#d9502f"/><circle cx="-4" cy="35" r="2.6" fill="#ffe9a8"/><circle cx="5" cy="35" r="2.6" fill="#ffe9a8"/></g>';
+ // Mộc bản chỉ đường · 120 × 72. Paint in layers, from the skyline to
+ // the moving parts. No SVG ids (two plates can exist at the same time).
+ const ink='#1b1311',paper='#ffebba',brass='#dd9749',rust='#ce4428',jade='#9ceacc',lime='#c8f463',iron='#384a44',none='none';
+ const path=(d,f=none,s=ink,w=2)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+ const line=(d,s=paper,w=2)=>path(d,none,s,w);
+ const dot=(x,y,r,f,s=ink,w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+ const place=(x,y,k,b)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+b+'</g>';
+ const move=(name,b)=>'<g class="chi-'+name+'">'+b+'</g>';
+ const skyline=path('M1 57V32h8V19h5v17l12-7v15h12v9h49V34l12-5v9h6V17h6v13h8v29z','#293e35',none)+
+  line('M1 17Q14 34 33 19M94 14q13 14 25 7M7 18h9m87-2h10','#514b34',1.4)+
+  line('M7 42h3m3 0h3m-9 5h3m96-8h3m2 0h2m-7 5h3M1 60h118','#936336',1.6)+
+  path('M1 4h118v64H1z',none,'#7d603d',1)+line('M1 16V4h12m94 0h12v12M1 56v12h12m94 0h12V56',brass)+
+  line('M2 11l6-6m104 0 6 6M2 61l6 6m104 0 6-6M19 64h22m3 0h3m27 0h4m3 0h20','#986c41',1.2);
+ const svg=body=>'<svg viewBox="0 0 120 72" aria-hidden="true" class="tranh30" stroke-linecap="round" stroke-linejoin="round">'+skyline+body+'</svg>';
+ const glint=(x,y,k=1)=>place(x,y,k,path('M0-9 2-2 8 0 2 2 0 9-2 2-8 0-2-2Z',paper,none));
+ const arrow=path('M-18-3H0v-7L15 0 0 10V3h-18Z',lime)+line('M-15-1H2',paper,1.5);
+ const scarf=path('M-8 28Q-17 22-27 26l5 3-7 6 21-3Q2 39 11 31l-1-5Z',rust)+line('M-23 28l11 1m5 1 8 2 7-3','#ffaf59',1.5);
+ const duyFace=path('M-11 10H11l1 11-6 7H-5l-9-9Z','#f3bb7e')+
+  path('M-12 19l-5-6 5-1-4-6 8 1-1-5 7 3L4 0v4l11-1-4 6 5 3-9 2 1-5-12 7 2-5Z','#362825')+
+  line('M-10 9l6-1m-4 5 7-6M4 7l6-2','#d59158',1.5)+
+  path('M-9 17l8-1M-2 16l7-1v7h-7ZM5 17h3m0-2 6-1v7H8Z',paper,ink,2.4)+line('M2 17v3m10-4v3M3 25l4-1',ink,1.5);
+ const duy=path('M-7 39l-8 12 5 4 11-9 6 9h11l-1-4-6-1-3-13Z','#855632')+line('M-13 50l3 3M7 53h8',paper,1.3)+
+  path('M-7 28l-6 15 22 1-1-14Z','#727347')+line('M-8 40H9m-6-7-2 8',brass)+
+  path('M-9 30l-8 7 4 5 9-6m12-4 5 6 5-5','#737248')+dot(-14,42,3,paper)+dot(17,34,3,paper)+scarf+duyFace;
+ const mask=path('M-14 21-23 12l8-1-4-10 12 5-1-9 12 7Q23 6 21 21L15 31H-5Z',iron,ink,3)+
+  path('M-7 12 0 6q16 2 19 13L1 18Z','#6b8a39')+line('M-3 11 5 15l10-1',lime,3)+
+  path('M-5 20 20 21l-6 8H0Z',ink)+path('M-3 21l4 6 3-6 3 7 4-6 2 6 4-6Z',paper,none)+
+  dot(-10,16,4,brass)+dot(-10,16,1,ink,none)+line('M-14 7l4 2m-4 13 6 4',brass)+
+  line('M4 4Q19-17 29 8',ink,4)+line('M4 4Q19-17 29 8',brass)+path('M25 7l5 8 4-9Z',lime);
+ const beast=path('M8 1 2-9l13 4 6-10 2 12 9-3-4 10 7 7-12 2-4 9-8-7-8 3-4-9Z','#934832')+
+  path('M15 0 2-6l-14 4-9 10 22 1-12 5 16 2 12-7Z',iron)+
+  path('M-15 8l3 5 3-5 3 4 4-5Z',paper,none)+line('M-6 0l6 2 5-4','#ff6540',3)+
+  dot(16,4,7,brass)+dot(16,4,3,ink)+line('M-11-2l9-3m11 2 5-3',paper,1.5)+line('M9 10l-7 12 7 2m10-11 8 9h-7',brass,3);
+ const streak=move('trail',line('M9 36l31-3M16 44l34-3M28 50l23-3',jade));
+ const sparks=move('spark',glint(22,22)+glint(96,38,.85)+glint(32,47,.55));
+ const casework=path('M47 22V13h26v9',none,brass,5)+path('M30 20h60l4 38H26Z','#834124',ink,3)+
+  path('M28 21h64v17l-32 7-32-7Z','#ad5c31')+line('M32 25h56M37 23v34m46-34v34',brass,3)+
+  dot(37,40,3,paper)+dot(83,40,3,paper);
+ const card=path('M-15-21h30v42h-30Z','#d4a468')+path('M-11-17h22v34h-22Z',paper,'#825734',1)+
+  line('M-6-11H6M-6-6H4M-6-1H6M-6 5H0','#713a24')+dot(5,9,6,rust)+line('M2 9l2 2 4-5',paper);
+ const cards='<g transform="translate(35 37) rotate(-25)">'+card+'</g><g transform="translate(85 37) rotate(25)">'+card+'</g>'+move('lift',place(60,34,1.16,card));
+ const eye=path('M-31 0Q0-30 31 0 0 30-31 0Z',lime,ink,3)+dot(0,0,12,'#79a333')+
+  path('M0-11Q9 0 0 11-9 0 0-11',ink)+dot(-4,-5,3,paper,none);
+ const lock=path('M43 34V23a16 16 0 0 1 32 0',none,ink,10)+line('M43 34V23a16 16 0 0 1 32 0',brass,5)+
+  path('M35 28h49v29H35Z',brass,ink,3)+line('M40 33h39M40 52h39M42 39l-3 4m5 0-3 4m37-8-3 4m5 0-3 4',paper)+dot(59,40,6,ink)+line('M59 41v7',ink,5);
  const art={
-  di:svg('<g class="a-di">'+man(34)+'</g><path class="a-chay" d="M54 40h40m-10-9 10 9-10 9" fill="none" stroke="#b7f764" stroke-width="5" stroke-linecap="round"/>'),
-  danh:svg(man(32)+beast(86)+'<path class="a-nhay" d="M50 20q26 14 14 40" fill="none" stroke="#fff1cc" stroke-width="6" stroke-linecap="round"/>'),
-  ne:svg('<ellipse class="a-nhay" cx="38" cy="58" rx="26" ry="9" fill="#ff3b3066" stroke="#ff5a4a" stroke-width="3"/>'+man(38,0,'#f3dfb455')+'<g class="a-luot">'+man(38)+'</g>'),
-  quet:svg(man(30)+beast(88)+'<circle class="a-vong" cx="30" cy="38" r="18" fill="none" stroke="#79ebd0" stroke-width="4"/><path d="M75 16h-7v9M101 16h7v9M75 64h-7v-9M101 64h7v-9" fill="none" stroke="#79ebd0" stroke-width="3"/>'),
-  chieu:svg(man(30)+beast(90)+'<path class="a-nhay" d="M44 36l22-16-6 14 14-3-22 20 6-13z" fill="#ffd481"/>'),
-  hoa:svg('<path class="a-nhay" d="M60 6c18 18 26 28 22 44-3 12-12 18-22 18s-19-6-22-18C34 36 52 30 60 6z" fill="#d9502f"/>'+man(60,4)),
-  goi:svg(man(28)+'<g class="a-roi">'+man(66,0,'#addfff')+'</g>'+beast(98)),
-  tui:svg(man(38)+'<g class="a-nhay"><rect x="70" y="22" width="32" height="26" rx="4" fill="#fff1cc"/><path d="M86 27v16M78 35h16" stroke="#d9502f" stroke-width="6"/></g>'),
-  tieu:svg(man(30)+'<g class="a-roi"><path d="M80 18h14v6l5 7v22H75V31l5-7z" fill="#72e5ac"/></g>'),
-  cong:svg('<g class="a-di">'+man(34)+'</g><path d="M76 62V18q14-12 28 0v44z" fill="#b7f76433" stroke="#b7f764" stroke-width="4"/><path class="a-chay" d="M52 42h18m-7-7 7 7-7 7" fill="none" stroke="#b7f764" stroke-width="5"/>'),
-  trum:svg(man(22)+'<g transform="translate(82 -18) scale(1.45)">'+beast(0)+'</g><path class="a-nhay" d="M38 60h34" stroke="#ff5a4a" stroke-width="7"/>'),
-  sao:svg('<g class="a-roi"><path d="M92 8 62 40" stroke="#ffe49a" stroke-width="6"/><circle cx="58" cy="44" r="10" fill="#ffb449"/></g>'+man(26)),
-  the:svg('<g fill="#f3dfb4"><rect x="12" y="14" width="28" height="44" rx="3"/><rect class="a-nhac" x="46" y="10" width="28" height="48" rx="3" fill="#ffd481"/><rect x="80" y="14" width="28" height="44" rx="3"/></g><path d="M52 24h16M52 32h16M18 28h16M86 28h16" stroke="#7a3a22" stroke-width="3"/>'),
-  bup:svg('<path d="M30 62h60M38 52h40l8-14H34z" fill="#c0884b"/><g class="a-dap"><path d="M56 10h30v12H56z" fill="#f3dfb4"/><path d="M70 22v18" stroke="#f3dfb4" stroke-width="5"/></g>'),
-  gio:svg('<circle cx="60" cy="37" r="27" fill="none" stroke="#f3dfb4" stroke-width="5"/><path class="a-quay" d="M60 37V18" stroke="#ef5a36" stroke-width="5" stroke-linecap="round"/><path d="M60 37h12" stroke="#f3dfb4" stroke-width="5" stroke-linecap="round"/>')
+  di:svg(move('walk',place(41,8,1,duy))+move('point',place(89,38,1,arrow))),
+  danh:svg(move('recoil',place(87,37,.88,beast))+move('strike',place(35,9,.95,duy))+
+   move('cut',path('M48 18Q79 22 78 56L65 43Q64 27 48 18Z',paper,rust))+move('spark',glint(69,38,1.3))),
+  ne:svg(path('M5 55Q33 43 57 55 33 68 5 55Z','#942b1f','#ff6435')+line('M24 51l13 8m-12 0 12-8',paper)+streak+move('dash',place(85,8,.92,duy))),
+  quet:svg(place(54,32,1.1,beast)+line('M38 11H26v12m58-12h12v12M38 58H26V46m58 12h12V46',jade,3)+move('scan',line('M21 44h80',lime,2.4))),
+  chieu:svg(move('lift',path('M36 59 46 35 30 39 60 11l-2 12 28-14-14 23 17-2-35 32 3-17Z','#397a6d',jade,2.5)+
+   path('M38 41 67 8l-5 21h15L46 63l8-22Z',paper))+sparks),
+  hoa:svg(sparks+move('rise',place(53,23,1.13,place(0,1,1,scarf)+mask))),
+  goi:svg(place(27,25,.83,scarf+duyFace)+move('rise',place(77,18,1.15,
+   dot(-11,7,9,'#49342c')+path('M-13 30Q-24 8-7 2 16-4 16 24L8 32Z','#43302b')+
+   path('M-9 16Q3 11 5 7l8 8-2 10-10 4-9-6Z','#f5be8a')+dot(1,18,5,paper)+dot(11,17,4,paper)+line('M2 17v2m10-3v2M4 24h4',ink)+
+   path('M-4 29 6 27l8 8H-12Z',iron)+path('M17 9Q30 24 16 36L20 22Z','#58848c',jade)))+glint(53,21)),
+  tui:svg(casework+move('pulse',dot(60,39,17,rust)+path('M56 27h8v8h8v8h-8v8h-8v-8h-8v-8h8Z',paper,none))),
+  tieu:svg(move('lift',path('M49 13h22v13Q98 56 69 60H51Q22 56 49 26Z','#19544d',jade,3)+
+   path('M42 39Q53 34 64 39L78 36Q88 59 60 57 33 59 42 39Z','#87cd73',none)+
+   path('M46 10h28v10H46Z',brass)+line('M50 18l4-6m3 6 4-6m3 6 4-6','#8e5129',1.5)+line('M51 13h18m-17 15-6 7',paper)+dot(62,32,3,jade,none)+dot(53,47,4,paper,none)+dot(67,50,3,paper,none))+sparks),
+  cong:svg(path('M28 60V12h61v48H75V26H42v34Z','#765035',ink,3)+line('M33 56V17h51v39M29 32h12m35 0h12M29 50h12m35 0h12',brass)+
+   path('M41 59V25h35v34Z','#326458',jade)+dot(58,18,10,brass)+place(58,18,.35,eye)+move('point',place(60,42,1.12,arrow))),
+  trum:svg(path('M6 19 36 26 23 9 50 21 60 8 70 21 97 9 84 26 114 19 91 42H29Z','#96522c',brass)+
+   path('M14 48Q60-12 106 48L85 56 60 62 35 56Z',iron,ink,3)+line('M34 29l5-4m1 1 5-4m40 7-5-4m-1 1-5-4M46 54l8 3m12 0 8-3',brass)+
+   dot(18,45,10,brass)+dot(102,45,10,brass)+
+   dot(18,45,4,ink)+dot(102,45,4,ink)+move('blink',place(60,40,1.09,eye))),
+  sao:svg(move('fall',path('M99 7 82 28 93 26Q61 70 39 57 15 30 76 13l-7 11Z',rust,brass)+
+   path('M43 31 75 23 59 40l16-6-23 18Z',paper,none)+dot(44,44,16,'#69342c',ink,3)+path('M44 30 48 39 58 40 50 47 52 57 44 51 35 56 37 47 30 40 40 39Z',brass,none))+sparks),
+  the:svg(cards),
+  bup:svg(path('M32 42h62l-9 9H67l8 10H41l8-11H38Z',iron)+line('M35 44h53M46 59h24',brass)+
+   move('forge',line('M28 37 75 18',ink,11)+line('M28 37 75 18','#b56134',6)+
+   path('M58 15 81 6 93 32 69 41Z','#b8905e',ink,3)+line('M62 17l16-6M69 29l16-7M71 34l16-7',paper))+move('spark',glint(94,34)+glint(53,36,.7))),
+  gio:svg(dot(60,14,8,ink,brass,3)+dot(60,39,26,brass)+dot(60,39,21,paper)+
+   line('M60 21v4m18 14h-4M60 57v-4M42 39h4M60 39l10 5',ink,3)+move('tick',line('M60 39V22',rust,3))+dot(60,39,3,ink)),
+  mo:svg(move('rise',lock)+sparks),
+  kho:svg(casework+move('lift',dot(60,39,16,brass)+place(60,39,.52,eye))),
+  anh:svg(path('M25 22h19l7-9h18l7 9h19v35H25Z',iron,brass,3)+line('M25 32h70M32 19h7',brass,3)+
+   dot(60,38,22,brass)+dot(60,38,18,ink)+move('blink',place(60,38,.55,eye))+move('spark',glint(87,23,1.3))),
+  cay:svg(line('M60 51V29M32 21v14h56V21',brass,4)+dot(32,20,10,iron,brass)+dot(88,20,10,iron,brass)+
+   dot(60,52,11,ink,brass)+glint(60,52,.85)+glint(32,20,.65)+glint(88,20,.65)+move('rise',dot(60,19,13,rust,brass)+glint(60,19,1.12))),
+  boc:svg(move('turn',line('M30 17Q2 39 34 53m-1-10 3 11-14 3M90 55q28-22-4-36m1 10-3-11 14-3',jade,3))+place(60,36,1.2,card))
  };
  const near=r=>enemies.some(e=>!e.dead&&dist(e,player)<r);
  let walked=0,px=0,py=0,mark0=null;
@@ -64,13 +128,13 @@
   ['keo',()=>mode==='board'&&by('ldOffer0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['#ldOffer0','the','Ba hồ sơ','Chữ cái là độ khó, F dễ nhất, S khó nhất. Màu càng sáng thì càng khó và thưởng càng lớn.'],
    ['#harder68','trum','Kèo khó hơn','Thưởng cao hơn, nhưng thua thì mất tiền và vào lượt sau thiếu máu.'],
-   ['#draw87','quet','Bốc lại','Không ưng thì bốc lại. Miễn phí.']]],
+   ['#draw87','boc','Bốc lại','Không ưng thì bốc lại. Miễn phí.']]],
   ['brief',()=>mode==='brief'&&by('ready792')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['.goals60','tieu','Mục tiêu','Làm đủ mấy ô này rồi ra cổng là thắng.'],
    ['#ready792','cong','Vào trận','Dùng đội và đồ hiện tại. Muốn đổi thì bấm nút bên cạnh.']]],
   ['doi',()=>dlg('doi75'),[
    ['.seats75','goi','Ba vị trí','Một người dẫn do bạn điều khiển. Hai người hỗ trợ, gọi ra khi cần.'],
-   ['.zones75','the','Chọn người','Bấm vị trí trước, rồi bấm người muốn đưa vào. Có ổ khóa thì bấm để xem cách mở.']]],
+   ['.zones75','goi','Chọn người','Bấm vị trí trước, rồi bấm người muốn đưa vào. Có ổ khóa thì bấm để xem cách mở.']]],
   ['ket',()=>mode==='end'&&by('next30')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['.a5grade','trum','Hạng đêm nay','Nối đòn dài, ít dính đòn, xong nhanh thì hạng cao và được thưởng thêm.'],
    ['#next30','cong','Kèo tiếp','Vào thẳng kèo mới, khỏi về đảo. Không ưng thì bấm Đổi kèo khác.']]],
@@ -78,7 +142,7 @@
    ['.payslips23','gio','Bốn nghề','Mỗi nghề có hạng riêng. Khách sộp trả hơn 40%, đổi mỗi buổi.'],
    ['.docket23','the','Công tuần','Đủ 4 dấu là lãnh thêm một khoản lớn. Kèo săn hay việc lẻ đều được dấu.']]],
   ['photo',()=>dlg('life72')?.querySelector('[data-screen=photo]'),[
-   ['.lens79','quet','Săn ảnh','Quái chạy qua lại. Chụp đúng lúc nó vào khung nét đứt. Hụt mất 3 giây.'],
+   ['.lens79','anh','Săn ảnh','Quái chạy qua lại. Chụp đúng lúc nó vào khung nét đứt. Hụt mất 3 giây.'],
    ['.dong30','gio','Đồng hồ','Chạy từ lúc bạn bấm lần đầu. Xong sớm, không hụt thì được hạng S.']]],
   ['mine',()=>dlg('life72')?.querySelector('[data-screen=mine]'),[
    ['.earth79','bup','Đào B3','Một ô có tiêu bản. Sau mỗi nhát, game báo còn cách mấy bước. Chéo không tính.']]],
@@ -90,19 +154,19 @@
    ['#hqUpgrade','bup','Nâng cấp','Tăng máu và công cho người đang chọn. Tốn tiền và tiêu bản.'],
    ['#train78btn','chieu','Luyện chiêu','Nâng cấp chiêu U, I và chọn nhánh luyện cho người đang chọn.'],
    ['#hqSkin','hoa','Trang phục','Mỗi bộ có thử thách riêng. Mở ra là được chiêu mới để gắn vào ô U, I.'],
-   ['#hqBag','tui','Kho đồ','Mua giày, áo giáp, ống kính. Chọn một món trước khi vào trận.']]],
+   ['#hqBag','kho','Kho đồ','Mua giày, áo giáp, ống kính. Chọn một món trước khi vào trận.']]],
   ['ren2',()=>dlg('forge16'),[
    ['#strike16','bup','Nâng chỉ số','Bên trên là máu, công trước và sau khi rèn. Bấm hai lần để rèn, lần đầu chưa trừ tiền.'],
    ['[data-path=skills]','chieu','Nâng chiêu','Vào đây để tăng cấp chiêu U và I. Khác với nâng chỉ số.'],
-   ['[data-path=tree]','the','Nhánh luyện','Mỗi tầng chọn một trong hai nhánh để đổi lối đánh.'],
+   ['[data-path=tree]','cay','Nhánh luyện','Mỗi tầng chọn một trong hai nhánh để đổi lối đánh.'],
    ['[data-path=book]','hoa','Kho chiêu','Đổi chiêu lấy từ các bộ áo đã mở.']]],
   ['chieu2',()=>{const d=dlg('tree992');return d?.classList.contains('k9on')?d:null},[
    ['.k9card:not(.locked)','chieu','Thẻ chiêu','Tên chiêu, phím bấm, năng lượng và thời gian hồi. Cấp 3 đổi cách đánh, cấp 5 thành tuyệt chiêu.'],
    ['[data-k9^=up]','bup','Nâng cấp chiêu','Bấm để tăng cấp, tốn tiền và tiêu bản. Cấp càng cao, chiêu càng mạnh.'],
-   ['[data-k9=unlock]','sao','Mở ô chiêu 2','Làm xong một việc ngày hoặc tuần thì có lượt mở, trả thêm ít xu là dùng được chiêu I.']]],
+   ['[data-k9=unlock]','mo','Mở ô chiêu 2','Làm xong một việc ngày hoặc tuần thì có lượt mở, trả thêm ít xu là dùng được chiêu I.']]],
   ['nhanh2',()=>{const d=dlg('tree992');return d&&!d.classList.contains('k9on')&&d.dataset.k9open?d:null},[
-   ['.next992,.tier992','the','Nhánh luyện','Mỗi tầng chọn một trong hai nhánh. Bấm vào nhánh để đọc tác dụng trước.'],
-   ['#treeLearn992','bup','Học nhánh','Chọn nhánh xong thì bấm nút này để học, tốn tiêu bản. Sau này đổi nhánh miễn phí.']]],
+   ['.next992,.tier992','cay','Nhánh luyện','Mỗi tầng chọn một trong hai nhánh. Bấm vào nhánh để đọc tác dụng trước.'],
+   ['#treeLearn992','cay','Học nhánh','Chọn nhánh xong thì bấm nút này để học, tốn tiêu bản. Sau này đổi nhánh miễn phí.']]],
   ['kho2',()=>dlg('book18'),[
    ['.slots18','chieu','Chọn ô chiêu','Đổi cả bộ, hoặc đổi riêng chiêu U hay chiêu I.'],
    ['.choices18','hoa','Chọn nguồn chiêu','Mỗi bộ áo có chiêu riêng. Mở được áo nào thì dùng được chiêu của áo đó.'],
@@ -110,27 +174,27 @@
   ['ao2',()=>dlg('skin444'),[
    ['.skinWho444','goi','Chọn người','Chọn khu ở trên, rồi chọn người muốn thay áo.'],
    ['.skinChoices444','hoa','Chọn trang phục','Bấm để xem trước cả hai dạng. Áo còn khóa sẽ ghi cách mở.'],
-   ['#skinApply444','cong','Mặc áo','Bấm nút này thì áo mới được thay.']]],
+   ['#skinApply444','hoa','Mặc áo','Bấm nút này thì áo mới được thay.']]],
   ['tuido2',()=>mode==='inventory'&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.ldEquip','tui','Kho đồ','Bấm vào món để mua. Trước mỗi trận mới chọn mang món nào.']]],
+   ['.ldEquip','kho','Kho đồ','Bấm vào món để mua. Trước mỗi trận mới chọn mang món nào.']]],
   ['mang2',()=>mode==='prepare'&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.pack60,.ldEquip','tui','Chọn một món','Mỗi trận chỉ mang một món. Chưa chắc thì cứ lấy túi cứu thương.']]],
+   ['.pack60,.ldEquip','kho','Chọn một món','Mỗi trận chỉ mang một món. Chưa chắc thì cứ lấy túi cứu thương.']]],
   ['chon2',()=>mode==='select'&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.map72','the','Chọn người dẫn','Đây là người bạn điều khiển trong trận.'],
+   ['.map72','goi','Chọn người dẫn','Đây là người bạn điều khiển trong trận.'],
    ['#bench75','goi','Xếp đội','Chọn thêm hai người hỗ trợ để gọi ra khi cần.']]],
   ['muc2',()=>dlg('life72')?.querySelector('[data-screen=goals]'),[
    ['[data-goal80]','cong','Mục tiêu dài hơi','Bấm một ô để game dẫn tới đúng chỗ cần làm.'],
    ['[data-life=quests82]','the','Nhiệm vụ','Việc ngày, việc tuần và cách mở trang phục nằm ở đây.']]],
   ['nvviec2',()=>{const d=dlg('missions82');return ['day','today','week'].includes(d?.dataset.page)?d:null},[
    ['.list82','the','Việc ngày, việc tuần','Việc ngày đổi lúc 0 giờ. Việc tuần đổi thứ Hai.'],
-   ['.chest82','tieu','Rương thưởng','Làm xong hết danh sách thì mở được rương.']]],
+   ['.chest82','kho','Rương thưởng','Làm xong hết danh sách thì mở được rương.']]],
   ['nvthuong2',()=>{const d=dlg('missions82');return d?.dataset.page==='prizes'?d:null},[
    ['.owners85','goi','Chọn người','Mỗi người có danh sách trang phục riêng.'],
-   ['.coats85','hoa','Cách mở trang phục','Bấm một bộ để xem phải làm gì và đã làm tới đâu.']]],
+   ['.coats85','mo','Cách mở trang phục','Bấm một bộ để xem phải làm gì và đã làm tới đâu.']]],
   ['nvchieu2',()=>{const d=dlg('missions82');return d?.dataset.page==='skills'?d:null},[
    ['.cast82','goi','Chọn người','Mỗi người có bộ chiêu riêng.'],
    ['.slot82:not(.lock82)','chieu','Chiêu đang gắn','Bấm Thay để đổi chiêu cho ô này.'],
-   ['.lock82','sao','Ô chiêu 2','Làm xong một việc ngày hoặc tuần thì có lượt mở, trả thêm ít xu là xong.']]],
+   ['.lock82','mo','Ô chiêu 2','Làm xong một việc ngày hoặc tuần thì có lượt mở, trả thêm ít xu là xong.']]],
   ['nvtieu2',()=>{const d=dlg('missions82');return d?.dataset.page==='hunt'?d:null},[
    ['.types82','tieu','Tiêu bản đặc biệt','Năm loài hiếm, bắt được thì gắn làm chiêu. Bấm từng loài để xem.'],
    ['.effect82','chieu','Tác dụng','Chiêu nhận được khi gắn tiêu bản này.']]]

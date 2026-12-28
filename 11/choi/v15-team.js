@@ -45,15 +45,16 @@
   shoe:[[642,443,689,443,695,475,706,490,709,519,622,519,623,478,639,467],[710,444,759,441,767,465,810,485,811,519,707,520]]},
  {name:'linh',x:875,y:26,bx:990,by:323,neck:[999,162],trouser:'#30332c',lining:'#253433',
   legs:[[969,336,951,417,947,464,903,985],[1010,335,1016,418,1011,465,985,1078]],
-  head:[877,0,1093,0,1091,156,1079,162,1071,204,1050,204,1048,165,1038,173,1019,173,1015,186,986,176,979,158,968,164,940,160,906,119,866,113],
-  collar:[934,152,970,149,995,142,1026,177,1045,198,1060,226,1045,264,1052,329,984,333,938,308,930,239],
-  pack:[862,111,897,113,911,132,953,174,955,216,939,273,919,271,868,200],
-  bow:[1047,199,1084,152,1139,184,1138,422,1040,422,1049,357,1063,316,1049,308,1048,275,1058,257],
-  sleeve:[905,252,914,227,937,192,955,189,974,201,984,229,970,278,934,305,919,300],
-  forearm:[927,298,949,284,960,283,998,301,1017,307,1033,329,1012,347,990,332,940,314],
-  thigh:[[936,318,999,321,987,390,969,427,944,439,919,425,915,372],[998,319,1050,325,1049,377,1033,425,1000,437,980,414]],
-  shins:[[928,392,987,399,984,426,964,468,914,465,907,436],[992,410,1016,397,1033,408,1046,435,1028,469,990,468,984,422]],
-  shoe:[[915,445,970,448,972,479,989,488,985,519,905,519,902,480],[984,448,1031,441,1035,466,1079,487,1082,519,986,520]]}
+  head:[877,0,1093,0,1091,156,1079,162,1071,204,1059,204,1053,165,1038,173,1019,173,1015,186,986,176,979,158,968,164,940,157,928,151,911,126,901,121,888,130,866,113],
+  collar:[958,185,984,162,1019,167,1042,186,1055,200,1064,228,1054,244,1051,299,1047,340,1009,344,949,332,941,263],
+  pack:[869,129,898,130,902,121,918,130,940,151,979,159,976,184,955,206,937,226,925,266,904,226,871,176],
+  // Dây được vẽ riêng. Chỉ giữ thân cung và bàn tay, theo sát mép trong của hai cánh.
+  bow:[1077,165,1093,160,1137,192,1137,424,1040,424,1040,405,1056,399,1070,384,1078,367,1078,342,1067,329,1069,309,1073,296,1088,290,1091,262,1100,225,1095,209,1091,193,1077,187],
+  sleeve:[913,277,919,240,939,200,960,190,979,203,987,221,978,248,982,277,978,291,960,285,938,292,931,304,916,296],
+  forearm:[930,295,951,284,965,283,1001,304,1022,310,1030,324,1015,342,993,330,941,311],
+  thigh:[[950,325,1009,328,999,377,978,422,944,439,924,431,918,410,932,397,925,379,932,349],[1006,326,1042,328,1040,361,1031,410,1023,423,1008,430,985,411]],
+  shins:[[924,398,974,404,984,420,981,438,971,453,920,457,918,433],[1000,395,1027,401,1033,408,1043,437,1030,455,991,456,988,433]],
+  shoe:[[921,450,969,450,970,479,985,493,984,518,905,518,902,480],[991,450,1030,449,1035,466,1079,487,1082,518,988,518]]}
  ];
  const clip=(c,pts)=>{c.beginPath();c.moveTo(pts[0],pts[1]);for(let j=2;j<pts.length;j+=2)c.lineTo(pts[j],pts[j+1]);c.closePath()};
  function cut(r,poly){
@@ -133,32 +134,23 @@
    mend(p.pack,[623,230,665,221,669,314,652,323,629,301],'#43291e');
   }
   if(r.name==='linh'){
-   const {cloth,light,edge}=r.trim||{};
-   p.cuff=cut(r,[928,246,954,243,965,253,968,278,962,287,951,281,928,295,924,286]);
-   mend(p.collar,[904,199,936,177,954,189,987,211,980,276,1017,300,1050,309,1041,338,939,337,912,289],cloth||'#263537',c=>{
-    if(cloth){c.fillStyle='#19131886';c.fillRect(902,177,150,163)}
-    for(let l=0;l<7;l++){
-     line(c,938+l*18,188,956+l*18,332,2.5,light?light+'80':'#656456');
-     line(c,934,208+l*18,1028,200+l*18,2.5,edge||'#545452');
+   p.cuff=cut(r,[927,255,944,246,973,253,981,275,976,291,953,286,931,297,918,287]);
+   // Dùng đúng vải của từng trang phục để lấp phần áo bị cánh tay che trong tranh đứng.
+   mend(p.collar,[935,190,963,193,983,213,982,251,982,285,1007,303,1027,310,1031,331,1016,344,935,339],r.lining,c=>{
+    const k=r.k||1;
+    for(let x=939;x<1030;x+=19)for(let y=196;y<342;y+=17){
+     c.drawImage(r.im,(996-r.x)*k,(231-r.y)*k,19*k,17*k,x,y,19,17);
     }
-    backing(c,945,303,1050,227,19,'#68442e');
-    line(c,939,315,1044,310,14,'#28201a');line(c,939,310,1040,306,3,'#8d603d');
+    backing(c,947,308,1037,241,17,'#62412d');
+    line(c,948,304,1030,244,2,'#8f5b3c');
+    backing(c,941,298,1033,297,21,'#543626');
+    line(c,941,292,1031,292,2,'#976744');
+    for(let j=0;j<4;j++)line(c,953+j*13,298,955+j*13,298,3,'#20150f');
+    line(c,948,328,1021,339,6,'#171110');
+    line(c,944,268,951,329,7,'#171110');
    });
-   mend(p.thigh[0],[932,290,1013,303,1018,348,991,348,937,333],'#343a32');
-   mend(p.thigh[1],[981,301,1036,305,1029,345,992,352],'#353832');
-   mend(p.bow,[1046,177,1076,185,1053,287,1042,322,1027,319],null);
-   // The original string crosses the model. Remove it from the bow and
-   // reattach its ends at the rotating nocks before moving the draw hand.
-   mend(p.bow,[1071,162,1096,198,1066,287,1041,283],null);
-   mend(p.bow,[1037,325,1064,332,1055,390,1043,399],null);
-   mend(p.bow,[1043,283,1068,277,1061,312,1042,309],null);
-   mend(p.thigh[1],[1042,322,1066,334,1054,390,1036,414,1040,376],null);
-   mend(p.collar,[1048,234,1067,231,1069,314,1046,322,1041,305],null);
-   mend(p.collar,[948,314,1037,305,1042,317,1015,328,942,336],'#201816',c=>{
-    backing(c,947,315,1038,311,17,'#70472d');
-    line(c,976,318,1020,316,2,'#a4744d');
-   });
-   mend(p.pack,[909,221,954,206,954,285,921,287],'#493429');
+   mend(p.collar,[935,180,960,180,945,228,941,268,948,330,937,344],null);
+   mend(p.pack,[941,215,960,197,958,260,935,249],null);
   }
   // A pocket, belt and buckle overlap both trousers on the flat drawing.
   // Keep only the hem that ought to travel with each leg. Otherwise an
@@ -195,11 +187,8 @@
    mend(p.shoe[1],[705,452,712,452,712,519,705,519],null);
   }
   if(r.name==='linh'){
-   mend(p.thigh[1],[1028,321,1078,321,1078,426,1024,426,1034,357],null);
-   mend(p.thigh[1],[953,322,1001,321,1008,356,984,404,962,407],trouser);
-   mend(p.collar,[1023,300,1049,313,1051,339,1026,337],null);
-   mend(p.shoe[0],[981,440,995,440,995,519,981,519],null);
-   mend(p.shoe[1],[978,440,987,440,987,519,978,519],null);
+   weave(0,[965,315,1026,318,1016,345,970,337],[[965,363,36,21,970,323]],[948,322,981,325]);
+   weave(1,[986,314,1047,320,1045,363,1022,347,978,350],[[1009,350,20,26,999,323],[1016,352,21,36,1019,323]],[1040,361,1042,326]);
   }
   r.p=p;
  }
@@ -390,12 +379,12 @@
   link(c,p.thigh[j],hx,hy,kx,ky,x,y,u,v);
   link(c,p.shins[j],kx,ky,ax,ay,u,v,X,Y);
   part(c,p.shoe[j],ax,ay,toe,X,Y);
-  if(m.striding&&r.name!=='quai'){
-   // Reconnect the bent seam and hide the hard crop through the fold.
+  if(m.striding&&r.name!=='quai'&&r.name!=='linh'){
+   // Linh already has folds in the trouser cut. A second stroke projects past the knee.
    const fold=Math.abs(X-2*u+x)/fac;
    c.save();c.translate(u,v);c.rotate(-.3*Math.atan2(X-u,Y-v));
    line(c,7,10,28,4,3.2,'#201713');
-   line(c,11,7,23,3,1.5,r.name==='linh'?'#666444':'#85603d');
+   line(c,11,7,23,3,1.5,'#85603d');
    if(fold>16)line(c,17,5,27,-4,2.5,'#251917');
    c.restore();
   }
@@ -479,11 +468,15 @@
   glint(c,40,-6,.28+.12*sin(t*3)+1.6*flash,'#ebffff');
   c.restore()
  }
- function ranged(c,r,m){
-  const p=r.p,{wind,snap,run,phase,act,t}=m;
-  const focus=cap(wind*.84+snap+m.settle*.46),fired=act*beat(m.k,.29,.36,.55);
-  const pace=run*(m.move==='walk'?.49:1),sway=pace*cos(TAU*phase+.15);
-  const wave=pace*m.rate*sin(TAU*phase-.6)-1.4*m.air*sin(TAU*m.k)+m.land;
+ function rangedPose(m){
+  const focus=cap(m.wind*.84+m.snap+m.settle*.46),fired=m.act*beat(m.k,.29,.36,.55);
+  const pace=m.run*(m.move==='walk'?.49:1),sway=pace*cos(TAU*m.phase+.15);
+  const wave=pace*m.rate*sin(TAU*m.phase-.6)-1.4*m.air*sin(TAU*m.k)+m.land;
+  const X=1077+34*focus+10*m.pulse+20*pace+11*sway,Y=311+wave*8-84*focus+m.aim*.58-29*pace+7*sway;
+  return {focus,fired,pace,sway,wave,X,Y};
+ }
+ function ranged(c,r,m,pose){
+  const p=r.p,{wind,snap,t}=m,{focus,fired,pace,sway,wave}=pose;
   const angle=m.aim*.007-m.tilt*.6,sweep=m.swing*m.after;
   if(m.i===1){
    const kick=m.pulse*(m.awakened?1.35:1);
@@ -502,21 +495,11 @@
    const release=m.planted?smooth((m.k-.352)/.067):0;
    // Tilt the bow forward for shin clearance. The free arm travels
    // opposite her near knee, trailing at the point of heel strike.
-   const d=focus*36,dy=wave*8-84*focus+m.aim*.58-29*pace+7*sway,
-    dx=34*focus+10*m.pulse+20*pace+11*sway;
-   const X=1077+dx,Y=311+dy;
-   backing(c,1036,212,X,Y,31,'#b68a63');
-   const sleeve=focus*.15+.35;
-   const sx=mix(1036,X,sleeve),sy=mix(212,Y,sleeve);
-   link(c,p.cuff,948,247,949,281,1036,212,sx,sy);
-   for(let l=0;l<5;l++){
-    const place=mix(sleeve,.99,l/5),u=mix(1036,X,place),v=mix(212,Y,place);
-    line(c,u-1,v+6,u+4,v-2,1,'#7b502d');
-   }
+   const d=focus*36,{X,Y}=pose;
    const a=-.062*wave+angle-.15*m.pulse+.1*sweep-.14*pace,C=cos(a),S=sin(a);
-   part(c,p.bow,1080,311,a,1080+dx,311+dy);
-   const topX=X+12*C+124*S,topY=Y+12*S-124*C;
-   const tipX=X-25*C-91*S,tipY=Y-25*S+91*C;
+   part(c,p.bow,1077,311,a,X,Y);
+   const topX=X+13*C+121*S,topY=Y+13*S-121*C;
+   const tipX=X-25*C-94*S,tipY=Y-25*S+94*C;
    const tx=1013-d-19*m.pulse-43*sway-16*pace,
     ty=326-103*focus+wave*4-.23*m.aim-34*pace+19*sway;
    const e=938-25*focus-9*m.pulse-29*sway-8*pace,
@@ -555,12 +538,18 @@
   if(!m.i)arm(c,r,m,1);
   backing(c,x,y-84,x,y-15,80,r.lining);
   backing(c,x-20,y-14,x+20,y-12,54,r.trouser);
-  if(p.lens||p.bow)backing(c,x-28,217,x-32,301,49,r.lining);
-  if(m.striding&&r.name==='linh'){
-   // Chest facing stays behind the white sleeve when her hand swings.
-   backing(c,1022,255,1010,320,44,'#293434');
-   line(c,1025,292,1020,331,5,'#141412');
-   line(c,962,326,1020,330,7,'#141412');
+  if(p.lens)backing(c,x-28,217,x-32,301,49,r.lining);
+  const pose=m.i&&rangedPose(m);
+  // Tay cầm cung ở sau ngực, chỉ bàn tay và cung ở trước. Dùng chung điểm nắm với dây.
+  if(p.bow){
+   const {X,Y,focus}=pose,elbowX=mix(1036,X,.58)-7*(1-focus),elbowY=mix(216,Y,.58)+6;
+   backing(c,1036,216,elbowX,elbowY,36,'#d1b28d');
+   backing(c,elbowX,elbowY,X,Y,29,'#c59068');
+   link(c,p.cuff,949,251,949,285,1036,216,elbowX,elbowY);
+   for(let l=0;l<4;l++){
+    const place=.18+l*.09,u=mix(elbowX,X,place),v=mix(elbowY,Y,place);
+    line(c,u-2,v+4,u+2,v-3,1,'#7b502d');
+   }
   }
   part(c,p.collar);
   r.trim?.belt?.(c,m);
@@ -569,7 +558,7 @@
    c.save();c.translate(r.x,r.y);c.clip(p.faceMask);c.drawImage(r.im,0,0,r.im.naturalWidth/(r.k||1),r.im.naturalHeight/(r.k||1));c.restore();
   }else part(c,p.head);
   r.trim?.hat(c,m);if(m.evo)shimmer(c,1,m.t,1);c.restore();
-  if(!m.i)arm(c,r,m,0);else ranged(c,r,m);
+  if(!m.i)arm(c,r,m,0);else ranged(c,r,m,pose);
   c.restore();
  }
  const valid=o=>o&&[0,1,2].includes(o.i)&&(o.i!==2||!o.evo)&&(o.skin??'original')==='original';
@@ -610,7 +599,8 @@
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
    const s=height/(518-r.y);
    c.scale(s*face,s);c.translate(-r.bx,-518);
-   if((still&&!portrait||move==='idle'&&o.i!==2&&!easing)&&!o.sit){
+   // Khi thoại, giữ nguyên tranh Linh và nhịp thở. Trong trận, nối khớp liên tục từ đứng sang chạy và ngắm.
+   if((still&&!portrait||move==='idle'&&(o.i!==2||o.poseOnly)&&!easing)&&!o.sit){
     const rest={t:still?0:t,i:o.i,evo:n===1,run:0,phase:0,snap:0,wind:0,dash:0,hit:0,k:0,act:0};
     choreograph(rest,o,'idle');
     if(!still){

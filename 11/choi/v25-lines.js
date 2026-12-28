@@ -274,17 +274,38 @@ function play(id,done){
  // 11.4: mọi cảnh có lời đều do người trong cảnh đứng diễn giữa phố. Khung chữ cũ thành bong bóng trên đầu người nói.
  const cast=lines.length&&window.Q31Stage?window.Q31Stage.mount(land,{id,place,lines,hasGate:!!gate,still:'still' in box.dataset}):null;
  if(cast)box.classList.add('q31');
- const talk=find('.q25dialog');
+ const talk=find('.q25dialog'),text=find('.q25line'),head=find('.q25head');
+ let fit='';
+ // Đo lại khi đổi câu, xoay máy hoặc phông vừa tải. Giữ nguyên bề ngang
+ // khung giấy khi thu chữ. Trên máy rất nhỏ vẫn có thể vuốt đọc hết câu.
+ function measure(W,H,far){
+  const key=[i,W,H,far].join('/');
+  if(fit===key)return;
+  fit=key;
+  text.style.fontSize='';
+  const normal=parseFloat(getComputedStyle(text).fontSize);
+  const room=Math.max(84,H*(H<460?.43:.39)-head.offsetHeight-25);
+  let px=normal;
+  while(px>15&&(text.scrollHeight>text.clientHeight+1||talk.offsetHeight>room)){
+   px=Math.max(15,Math.floor(px-1));
+   text.style.fontSize=px+'px';
+  }
+  text.scrollTop=0;
+ }
  function bubble(){
-  if(!cast||!lines.length)return;
-  const who=box.dataset.who,W=box.clientWidth,H=box.clientHeight,w=talk.offsetWidth,h=talk.offsetHeight;
+  if(!cast||!lines.length||!box.open)return;
+  const who=box.dataset.who,W=box.clientWidth,H=box.clientHeight;
   const at=who!=='-'&&cast.has(who)?cast.at:null,far=!at;
   box.toggleAttribute('data-xa',far);
-  const low=H*.055+find('.q25head').offsetHeight;
+  measure(W,H,far);
+  const w=talk.offsetWidth,h=talk.offsetHeight;
+  const low=head.offsetTop+head.offsetHeight+6;
   // Mắt Xanh nói từ trên đảo: chữ đứng cạnh con mắt, không che nó.
   const eye=far&&who==='x'&&cast.eye,wide=eye&&!cast.port;
   const x=at?at.x:wide?eye[0]+W*.09+w/2:W/2,y=at?at.y-18:wide?eye[1]+h*.3:low+h+(eye?0:H*.03);
-  const left=Math.max(10,Math.min(W-w-10,x-w/2)),top=Math.max(low+4,Math.min(H-h-70,y-h));
+  const left=Math.max(10,Math.min(W-w-10,x-w/2));
+  const bottom=at?Math.min(y,cast.ceiling(left,w)):y;
+  const top=Math.max(low+4,Math.min(H-h-70,bottom-h));
   talk.style.transform='translate('+left.toFixed(1)+'px,'+top.toFixed(1)+'px)';
   talk.style.setProperty('--duoi',Math.max(26,Math.min(w-26,x-left)).toFixed(1)+'px');
  }
@@ -353,6 +374,7 @@ function play(id,done){
  (document.fullscreenElement||document.body).append(box);
  box.showModal();
  cast?.start(bubble);
+ if(cast)document.fonts?.ready.then(()=>{if(box.open){fit='';bubble()}});
  btn(eye?'eye':credits?'continue':'next').focus({preventScroll:true});
  return true;
 }
@@ -367,8 +389,13 @@ function keys(e){
  held.add(e.code);
  e.preventDefault();
  e.stopImmediatePropagation();
- if(e.repeat)return;
  const {btn,act,box}=target;
+ if(e.key==='PageDown'||e.key==='PageUp'||e.key==='ArrowUp'||e.key==='ArrowDown'){
+  const line=box.querySelector('.q25line');
+  line.scrollTop+=(e.key.endsWith('Up')?-1:1)*line.clientHeight*.8;
+  return;
+ }
+ if(e.repeat)return;
  if(e.key==='Escape')act('skip');
  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   const forward=e.key==='ArrowRight';

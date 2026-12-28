@@ -71,7 +71,6 @@
    ]
  ];
  let visits=0,live=null;
- const makeCanvas=()=>D.createElement('canvas');
  // Perspective trails in the pupil. A point's travel is uniform in z, not
  // in projected radius. Short streaks accelerate as they cross the lens.
  const trails=Array.from({length:156},(_,i)=>{
@@ -125,25 +124,7 @@
    const rest=kind===0?0:1;
    return ms<200?rest:ms<1080?1-rest:ms<1430?rest:ms<1870?1:0;
  }
- // Compose each film exposure separately so the black margin and the
- // scan mask do not leave a visible rectangular edge over the waterfront.
- const frames=new Map();
- function celImage(index){
-   if(frames.has(index))return frames.get(index);
-   if(!pose.complete||!pose.naturalWidth)return null;
-   const cw=pose.naturalWidth/4,ch=pose.naturalHeight/2;
-   const c=makeCanvas();c.width=Math.floor(cw)-2;c.height=Math.floor(ch)-2;
-   const ink=c.getContext('2d');
-   ink.drawImage(pose,Math.floor(index%4*cw)+1,Math.floor(Math.floor(index/4)*ch)+1,c.width,c.height,0,0,c.width,c.height);
-   const shade=ink.createLinearGradient(0,c.height*.79,0,c.height);
-   shade.addColorStop(0,'#0000');shade.addColorStop(.64,'#0006');shade.addColorStop(1,'#000');
-   ink.fillStyle=shade;ink.fillRect(0,0,c.width,c.height);
-   ink.fillStyle='#0004';
-   for(let y=0;y<c.height;y+=c.height/134)ink.fillRect(0,y,c.width,1);
-   frames.set(index,c);
-   return c;
- }
- pose.decode?.().then(()=>{for(let i=0;i<8;i++)celImage(i)}).catch(()=>{});
+ function celImage(index){return G.Q31Stage.radioCel(pose,index)}
  function projection(p,cel,clock,w,h,rise,still){
    const vertical=w/h<=1.1;
    const s=vertical?min(w*.98,h*.465):min(w*.477,h*.785);
