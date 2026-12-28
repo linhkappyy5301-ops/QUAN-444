@@ -1,6 +1,16 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.0.2** · [Chơi QUẬN 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1402)
+**14.0.3** · [Chơi QUẬN 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1&v=1403)
+
+## Xếp đội
+
+Chọn vị trí **Dẫn đội**, **Hỗ trợ 1** hoặc **Hỗ trợ 2**, sau đó chọn một trong mười chân dung trên cùng bảng. Chọn người có khóa để xem điều kiện tuyển. **Trở lại** hủy thay đổi. **Lưu đội** xác nhận đội hình. Trụ sở vẫn chia bảy trang theo khu.
+
+Khung xem nhân vật phát một vòng 9 giây ở 24 hình mỗi giây, dùng lại hình và tư thế trong game. Bật giảm chuyển động để xem ảnh tĩnh. Tốc độ ra đòn trong trận giữ nguyên.
+
+## Trong trận
+
+Giọt đỏ chỉ máu, tia điện xanh chỉ năng lượng. Vòng quanh chân dung báo mức tích lũy tiến hóa. Tốc chiến vẫn đếm giây và tính thưởng như trước.
 
 ## Trên đảo
 
@@ -52,6 +62,7 @@ Khi có Playwright và Chromium, chạy thêm các bài kiểm tra trình duyệ
 
 ```sh
 node tests/dao1402.cjs
+node tests/doi1403.cjs
 bash tests/chay.sh
 bash tests/chay.sh epic139 nhip1393 lenh140
 python3 -m http.server 8000

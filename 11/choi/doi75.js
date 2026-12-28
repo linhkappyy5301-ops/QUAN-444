@@ -5,10 +5,12 @@
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
  const art=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png',
   'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
- const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'];
+ // The tags use the same short names as loadout. The full stage name stays on the preview.
+ const names=['lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
  const lock=svg('M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3');
+ const crown=svg('M3 6l5 5 4-7 4 7 5-5-2 11H5z M6 20h12');
  const pin=svg('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
  const arrow=svg('M3 12h18 M14 5l7 7-7 7');
  let dialog=null;
@@ -29,10 +31,10 @@
     '<span><small>'+roles[s]+'</small><b></b></span></button>';
   }
   function heroButton(i){
-   return '<button type="button" data-hero="'+i+'" style="--hue:'+chars[i].color+'">'+
-    '<img alt="" src="'+portraitURL72(i)+'"><span>'+(i>=7?chars[i].name:names[i])+'</span><i></i></button>';
+   return '<button type="button" data-hero="'+i+'" style="--hue:'+chars[i].color+';--actor75:url(assets/'+art[i]+')">'+
+    '<picture class="print75"><img alt="" src="'+portraitURL72(i)+'"></picture><span>'+names[i]+'</span><i aria-hidden="true"></i></button>';
   }
-  const zones=QRooms1392.pages.map(z=>'<section class="zone75">'+z.heroes.map(heroButton).join('')+'</section>').join('');
+  const portraits=chars.map((_,i)=>heroButton(i)).join('');
   sheet.innerHTML='<div class="wrap75">'+
    '<section class="view75" aria-live="polite" aria-atomic="true">'+
     '<div class="street75" aria-hidden="true"></div><div class="spot75"><img id="doi75Figure" alt=""></div>'+
@@ -41,12 +43,10 @@
    '<div class="desk75">'+
     '<header><h2 id="doi75Title">Xếp đội</h2><span>Đã mở <b>'+available.length+' / '+chars.length+'</b></span>'+switcher+'</header>'+
     '<div class="seats75" role="group" aria-label="Chọn vị trí cần đổi">'+roles.map(seatButton).join('')+'</div>'+
-    '<p id="doi75Guide"></p><div class="zones75">'+zones+'</div>'+
+    '<p id="doi75Guide"></p><div class="zones75" role="group" aria-label="Tất cả đồng đội" aria-describedby="doi75Guide">'+portraits+'</div>'+
     '<footer><button type="button" id="doi75Cancel">Trở lại</button><button type="button" id="doi75Confirm"><span></span>'+arrow+'</button></footer>'+
    '</div></div>';
   const seats=[...sheet.querySelectorAll('[data-seat]')],cards=[...sheet.querySelectorAll('[data-hero]')];
-  // Browsing only previews a member. Changing a seat still requires a card tap.
-  const showZone=QRooms1392.mount(one('.zones75'),'team',75,[...sheet.querySelectorAll('.zone75')],show);
   one('#doi75Confirm span').textContent=confirmLabel;
   const toggle=one('#doi75Aid');
   function drawToggle(){
@@ -58,7 +58,6 @@
   let seat=0,preview=-1,finished=false,leadAssigned=false;
   const eye=!!G.Q25Hero?.enabled?.();
   function show(i){
-   showZone(i);
    const c=chars[i],unlocked=api.unlocked(i);
    if(preview!==i){
     preview=i;
@@ -78,6 +77,7 @@
     if(skin&&G.Q444Skins?.[skin]!=='original')G.Q444Skins?.refresh?.();
     one('.street75').dataset.scene788=i;
     one('.view75').style.setProperty('--tone',c.color);
+    G.QTeamMotion1403?.show(sheet,i);
    }
    one('.view75').classList.toggle('locked75',!unlocked);
    one('.place75 span').textContent=api.region(i);
@@ -115,7 +115,7 @@
     b.classList.toggle('picked75',s>=0);
     b.setAttribute('aria-pressed',String(j===i));
     b.setAttribute('aria-label',chars[j].name+', '+(available?s>=0?roles[s]:'Chọn vào vị trí '+roles[seat]:'Chưa mở, xem điều kiện'));
-    b.querySelector('i').innerHTML=available?(s<0?'':s===0?'Dẫn':String(s)):lock;
+    b.querySelector('i').innerHTML=available?(s<0?'':s===0?crown:String(s)):lock;
    }
    const first=confirmLabel==='Vào trận'&&unlocked&&i===0&&!LD.completed;
    const touch=G.U4?.touch||doc.body.classList.contains('u4touch');
@@ -151,6 +151,7 @@
   function finish(save){
    if(finished)return;
    finished=true;
+   G.QTeamMotion1403?.stop(sheet);
    if(sheet.open)sheet.close();
    sheet.remove();dialog=null;
    if(save){

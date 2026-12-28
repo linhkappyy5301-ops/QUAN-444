@@ -74,6 +74,15 @@
   const map=new Map(),get=id=>controls.find(b=>b.id===id);
   const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
   for(const b of controls)put(b.classList.contains('full791')?'f':exact[b.id],b);
+  // Keep the two portrait rows on 1–5 and 6–0 even when the trial or support switch appears.
+  if(root.id==='doi75'){
+   for(const b of controls){
+    if(b.dataset.hero!=null)put('1234567890'[b.dataset.hero],b);
+    if(b.dataset.seat!=null)put('qwe'[b.dataset.seat],b);
+   }
+   put('p',controls.find(b=>b.classList.contains('try27')));
+   put('t',get('doi75Aid'));put('s',get('doi75Confirm'));
+  }
   let back=map.get('Escape');
   if(mode==='encounter5'&&root.querySelector('.benefit61')){
    put('z',get('db0'));put('c',get('db1'));
@@ -144,6 +153,16 @@
   const active=doc.activeElement;
   const step=key==='ArrowUp'||key==='ArrowLeft'||key==='Tab'&&shift?-1:1;
   let list=controls,from=active;
+  if(root.id==='doi75'&&(key==='ArrowUp'||key==='ArrowDown')){
+   const cards=controls.filter(b=>b.dataset.hero!=null);
+   const rows=[controls.filter(b=>b.matches('.try27,#doi75Aid')),controls.filter(b=>b.dataset.seat!=null),
+    cards.slice(0,5),cards.slice(5),controls.filter(b=>b.closest('footer'))].filter(line=>line.length);
+   const i=rows.findIndex(line=>line.includes(active));
+   if(i>=0){
+    const next=rows[(i+step+rows.length)%rows.length];
+    focus(next[Math.floor((rows[i].indexOf(active)+.5)*next.length/rows[i].length)]);return;
+   }
+  }
   if(root.id==='titleScreen'&&key!=='Tab'&&!active.matches('#full57')){
    list=controls.filter(b=>b.closest('#nav57'));from=list.includes(active)?active:root.querySelector('.hot57');
   }else if(root.classList.contains('selection')&&key!=='Tab'){

@@ -410,7 +410,7 @@ function chip(){
   }
   const own=[...bless].map(id=>BY[id].n).join(' · ');
   const text=race.done?'Tốc chiến đạt · '+race.took.toFixed(1).replace('.',',')+' s':race.fail?'Tốc chiến · hụt':'Tốc chiến '+mm+':'+ss+' · dọn sạch ải';
-  const html='<b>⏱ '+text+'</b>'+(own?'<small>Phước: '+own+'</small>':'');
+  const html='<b>'+text+'</b>'+(own?'<small>Phước: '+own+'</small>':'');
   if(chipEl.dataset.s!==state)chipEl.dataset.s=state;
   if(chipEl.innerHTML!==html)chipEl.innerHTML=html;
  }catch{}

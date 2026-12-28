@@ -98,7 +98,7 @@
   'Đủ Xuân Về, thắng kèo có tiến hóa với 3 đội trưởng khác nhau.',
   'Cứu Bé Hồng trong Rách Dị Bản, rồi thắng 3 kèo C, B, A hoặc S.',
   'Có đủ Xuân Về, thắng 5 kèo hạng A/S có tiến hóa.',
-  'Sử thi · Thắng 3 kèo hạng D trở lên. Mỗi kèo quét trúng và dùng ít nhất một chiêu.',
+  'Thắng 3 kèo hạng D trở lên. Mỗi kèo quét trúng và dùng ít nhất một chiêu.',
   'Sử thi · Thắng 3 kèo hạng D trở lên. Mỗi kèo tiến hóa ít nhất một lần.'
  ];
  function progress(i){
