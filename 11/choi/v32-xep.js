@@ -1,7 +1,7 @@
 /* 11.4.1 · Bảng báo trong trận xếp thành cột, không đè lên nhau. Chỉ dời chỗ, không đổi nội dung. */
 (()=>{
 'use strict';
-const D=document,ids=['lampRun993','beat792','bossbar','ldEffects','wire790','tc999','ldRadio','q444SongName'],moved=new Map();
+const D=document,ids=['lampRun993','beat792','bossbar','ldEffects','wire790','tc999','hpLive1393','ldRadio','q444SongName'],moved=new Map();
 // Dời bằng lề để không đụng transform/translate mà các bảng đang dùng để canh giữa.
 function put(e,y){const below=getComputedStyle(e).top==='auto'||e.style.top==='auto';e.style.marginTop=y&&!below?y+'px':'';e.style.marginBottom=y&&below?-y+'px':'';y?moved.set(e,y):moved.delete(e)}
 function tidy(){

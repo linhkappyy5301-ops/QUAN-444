@@ -28,6 +28,17 @@ const srv=http.createServer((q,r)=>{const f=decodeURIComponent(q.url.split('?')[
   assert(art.every(a=>a.n>300&&!a.edge),'hình chiêu vừa ô '+JSON.stringify(art));assert.notEqual(art[0].h,art[1].h,'hai chiêu hai hình');
   const over=await p.evaluate(async()=>{const d=document.createElement('div');d.id='lampRun993';d.textContent='Đèn 5/6 · Phản 0/2';document.getElementById('u4quest').append(d);await new Promise(r=>setTimeout(r,500));Q32Xep.tidy();const a=d.getBoundingClientRect(),t=document.getElementById('tc999').getBoundingClientRect();return [a.bottom,t.top,t.height]});
   assert(!over[2]||over[1]>=over[0],'bảng báo không đè '+over);
+  // 14.0.3 · Reproduce the two-line speed bonus and HP receipt in the same frame.
+  const strips=await p.evaluate(()=>{
+   const tc=document.getElementById('tc999'),hp=document.getElementById('hpLive1393');
+   tc.innerHTML='<b>Tốc chiến đạt · 28,2 s</b><small>Phước: Mạng Thứ Hai · Huyết Khế</small>';
+   hp.textContent='Trúng đòn −21   Hồi +21';
+   tc.hidden=hp.hidden=false;
+   Q32Xep.tidy();Q32Xep.tidy();
+   const a=tc.getBoundingClientRect(),b=hp.getBoundingClientRect();
+   return [a.height,b.height,b.top-a.bottom];
+  });
+  assert(strips[0]>20&&strips[1]>0&&strips[2]>=4,'Tốc chiến che dòng máu '+strips);
   assert.deepEqual(errors,[]);console.log('nét + chiêu 11.4.1 ✓');
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
