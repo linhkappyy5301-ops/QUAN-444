@@ -8,6 +8,19 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio']});
  try{
   const p=await(await b.newContext({viewport:{width:900,height:600}})).newPage(),loi=[];p.on('pageerror',e=>loi.push(e.message));
+  // Install before v39-tai.js saves drawImage. Its deferred loader restores
+  // that original method as the last images drain, which would remove a late probe.
+  await p.addInitScript(()=>{
+   const P=CanvasRenderingContext2D.prototype,raw=P.drawImage;
+   const meter={running:false,plates:new Set(),hits:0};
+   Object.defineProperty(P,Symbol.for('q444.plates'),{value:meter});
+   P.drawImage=function(im){
+    if(meter.running&&this.canvas.id==='game'&&im instanceof HTMLCanvasElement&&im.width*im.height>1.8e6){
+     meter.plates.add(im);meter.hits++;
+    }
+    return raw.apply(this,arguments);
+   };
+  });
   const goc='http://localhost:'+srv.address().port;let soFile=0;p.on('request',q=>{if(['script','stylesheet'].includes(q.resourceType()))soFile++});await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);
   assert.ok(soFile<20,'số file code phải ít: '+soFile);
   const ten=()=>Object.getOwnPropertyNames(window).filter(k=>k!=='Q37'&&!/^\d+$/.test(k)).sort().join();
@@ -15,9 +28,23 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   await roi.goto(goc+'/11/goc.html?khach=1');await roi.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});
   assert.equal(gom,await roi.evaluate(ten),'bản gom và bản rời phải có cùng các biến chung');
   // tấm nền phố: đổi khu vẫn là một tấm
-  const tam=await p.evaluate(async()=>{const P=CanvasRenderingContext2D.prototype,f=P.drawImage,S=new Set();P.drawImage=function(im){if(im instanceof HTMLCanvasElement&&im.width*im.height>1.8e6&&this===ctx)S.add(im);return f.apply(this,arguments)};
-   for(const th of [0,1,4]){document.querySelectorAll('dialog[open]').forEach(d=>d.close());const c={...ldMake('A',0),evt:'none',boss:false,theme:th};Q75.main=chosen=0;ldContract=c;ldAccepted=ldRewarded=false;mode='brief';Q75.launchReady(c);for(let i=0;i<60&&mode!=='play';i++)await new Promise(r=>setTimeout(r,200));await new Promise(r=>setTimeout(r,1500))}
-   P.drawImage=f;return S.size});
+  await roi.close();await p.bringToFront();
+  const tam=await p.evaluate(async()=>{
+   const meter=ctx[Symbol.for('q444.plates')];meter.running=true;
+   try{
+    for(const th of [0,1,4]){
+     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+     const c={...ldMake('A',0),evt:'none',boss:false,theme:th};
+     Q75.main=chosen=0;ldContract=c;ldAccepted=ldRewarded=false;mode='brief';Q75.launchReady(c);
+     for(let i=0;i<60&&mode!=='play';i++)await new Promise(r=>setTimeout(r,200));
+     if(mode!=='play')throw Error('Chưa vào trận khu '+th);
+     const before=meter.hits;
+     for(let k=0;k<100&&before===meter.hits;k++)await new Promise(r=>setTimeout(r,100));
+     if(meter.hits===before)throw Error('Không thấy tấm nền khu '+th);
+    }
+    return meter.plates.size;
+   }finally{meter.running=false}
+  });
   assert.equal(tam,1,'chỉ một tấm nền lớn cho mọi khu, đang có '+tam);
   // lối vào cũ
   for(const l of ['/','/98/','/choi/','/tai/?app=1']){
