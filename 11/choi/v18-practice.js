@@ -12,11 +12,12 @@
    if(!bridge)return;
    try{
     if(!G.V10Preview||!G.Q59Tap||!G.Q16Skins)throw Error('Thiếu sân tập');
+    bridge.loaded?.();
     // Áo gốc chỉ chờ nhóm nhân vật đang mượn. Kho trang phục tải riêng.
     if(bridge.hero<8){
      const cast=bridge.hero<3?G.Q15Team:bridge.hero<6?G.Q16Cast:G.Q27Art;
      if(bridge.eye27)await G.Q25Hero?.loaded27;
-     else if(bridge.id==='original')await cast?.ready;
+     else if(bridge.id==='original')await (cast?.readyFor?.(bridge.hero)??cast?.ready);
      else await Q16Skins.ready
     }
     if(!frame.isConnected)return;
@@ -132,6 +133,12 @@
    if(running&&audio.state==='suspended')audio.resume().catch(()=>{});
    back?.();
   }
+  function loaded(){
+   if(dlg!==dialog||!iframe.isConnected)return;
+   clearTimeout(timer);
+   dialog.querySelector('p').textContent='Đang chuẩn bị nhân vật…';
+   timer=setTimeout(fail,30000);
+  }
   function fail(error){
    if(dlg!==dialog)return;
    clearTimeout(timer);iframe.remove();
@@ -146,13 +153,13 @@
    if(running)audio.suspend().catch(()=>{});
    iframe.focus();iframe.contentWindow.focus();
   }
-  iframe.practice18={id,eye27,liveCost,hero:look.hero,leave,fail,ready,muted:mute,reduced:!!G.Q4J?.state?.reduce,
+  iframe.practice18={id,eye27,liveCost,hero:look.hero,leave,fail,ready,loaded,muted:mute,reduced:!!G.Q4J?.state?.reduce,
    'ui57-still':D.body.classList.contains('ui57-still'),'ui57-contrast':D.body.classList.contains('ui57-contrast')};
   button.onclick=leave;
   dialog.oncancel=e=>{e.preventDefault();leave()};
   dialog.onclose=leave;
   D.body.append(dialog);dialog.showModal();
-  timer=setTimeout(fail,30000);
+  timer=setTimeout(fail,60000);
   // Load only on demand. Both entries run v10-preview before any save code.
   const url=new URL(location.href);url.hash='';
   iframe.src=url.href;dialog.append(iframe);

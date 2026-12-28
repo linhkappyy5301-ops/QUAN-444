@@ -7,7 +7,10 @@ const lowMotion=()=>calm.matches||G.Q4J?.state?.reduce||document.body.classList.
 const img=(k,f)=>{const a=new Image;a.src='v27/'+k+'/'+f+'.webp';a.decoding='async';a.v10Inked=true;return a};
 function sheet(k,extra){const names=['stand','evolve','portrait',...extra];return Object.fromEntries(names.map((f,n)=>[f,n<3?assets[k+['.idle','.evolve','.face'][n]]||img(k,f):img(k,f)]))}
 const H=sheet('hong',['run','ascend','jaw']),K=sheet('khoi',['ascend','punch']);
-const ready=Promise.all([...Object.values(H),...Object.values(K)].map(i=>i.decode().catch(()=>false)));
+const decode=im=>im.decode().catch(()=>false);
+const sets=[H,K].map(sheet=>Object.values(sheet).map(decode));
+const ready=Promise.all(sets.flat());
+const readyFor=i=>Promise.all(sets[i-6].slice(0,2)); // Chỉ cần dáng đứng và tiến hóa để vào sân.
 // A missing optional frame must not erase a fighter mid-jump or mid-attack.
 const loaded=im=>!!(im?.complete&&im.naturalWidth&&im.naturalHeight);
 function canAnimate(i,evo){
@@ -195,5 +198,5 @@ function draw(i,o,t,q,poseName,h,moving,alpha,isPlayer){
  puppet(ctx,i,q[0],q[1],1,o.face||1,walk,o.z>4,alpha,s);
  return true;
 }
-G.Q27Art=Object.freeze({draw,puppet,ready,canAnimate});
+G.Q27Art=Object.freeze({draw,puppet,ready,readyFor,canAnimate});
 })();
