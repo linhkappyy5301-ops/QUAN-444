@@ -48,7 +48,7 @@
  D.head.append(styles);
  const lines=[
   ['duo','Uni dùng Tarot để đánh dấu và trói địch. Q gọi An cầm kiếm. L tung Director’s Cut.','Quét trúng và dùng chiêu trong 3 kèo thắng từ hạng D.'],
-  ['slime-idle','Hú gọi sao băng, phình người đẩy địch. Q thoát xác bắn tia. L gọi Mưa sao băng.','Tiến hóa trong 3 kèo thắng từ hạng D.']
+  ['slime-idle','L gọi Mưa sao băng. Q thoát khỏi lớp thạch, bắn tia và đổi L thành Đảo trọng lực.','Tiến hóa trong 3 kèo thắng từ hạng D.']
  ];
  function open(){
   if(D.getElementById('epic139')||Q18Practice.active||mode==='play')return;

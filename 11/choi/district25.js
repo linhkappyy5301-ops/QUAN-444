@@ -944,6 +944,9 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
  queue.sort((a,b)=>a.d-b.d);for(let e of queue)e.fn();
  globalThis.Q94Ward?.near();
  globalThis.Q95Ben?.overhead();
+ // Some epic attacks cross the entire viewport with both endpoints offscreen.
+ // Draw their projected paths in world space, before lens, weather and HUD.
+ globalThis.QEpicFight?.paint?.();
  globalThis.Q90Lens?.finish(t);globalThis.Q18Duy?.hud(ctx);globalThis.Q27Skins?.hud(ctx);
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
  for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;

@@ -21,7 +21,7 @@
   'Đặt ghế bằng U. Về ghế khi đèn thứ tư sáng để dùng lại Cắn bóng.',
   'Đặt bè bằng U rồi đánh theo bốn phách để mở mặt nạ và bay.',
   'Q đổi vai · L phối hợp Director’s Cut.',
-  'U hú gọi sao · Q thoát xác · L mưa sao băng.'
+  'Q thoát xác · L mưa sao băng / đảo trọng lực.'
  ];
  function cooldowns(i=active){
   const kit=G.Q82Combat;

@@ -12,6 +12,16 @@
   }
   return sheets[form];
  }
+ // The partner can appear in the first attack. Decode both pose sheets on entry.
+ function warm(i){
+  if(!ours(i))return;
+  for(const im of [sheet(formOf(i,false)),sheet(formOf(i,true)),assets[chars[i].normal],assets[chars[i].evo]]){
+   if(!im)continue;
+   im.fetchPriority='high';
+   if(!im.naturalWidth)im.decode?.().catch(()=>{});
+  }
+ }
+ Q4.onEnter.push(()=>warm(active));
  function draw(c,form,frame,x,y,face,height){
   const im=sheet(form),n=forms.indexOf(form);
   const fallback=assets[chars[n<2?8:9][n%2?'evo':'normal']];
@@ -31,21 +41,28 @@
  G.QEpicDraw=draw;
  function pose(form,key,p){
   const seq=form==='slime'?(key==='l'||key==='u'?[1,2,3,4,4,3,2,5]:[1,2,2,5]):
-   form==='an'?(key==='i'?[0,1,1,2,5]:[2,3,4,4,5]):
+   form==='an'?(key==='i'?[0,1,1,2,5]:key==='l'?[0,0,1,2,2,5]:[2,3,4,4,5]):
    key==='l'?[1,2,3,4,4,4,5]:[1,2,3,4,5];
   return seq[Math.min(seq.length-1,Math.floor(seq.length*p))];
  }
  function puppet(c,form,x,y,face,h,t,moving,alpha,s){
   const key=s?.action,p=s?.progress||0,goo=form==='slime',float=form==='spirit';
-  if(key==='l'&&form==='an'&&p>.20&&p<.83)return true;
-  const motion=G.Q4J?.state?.reduce?0:1,phase=t*(moving?13:3.6);
+  // The cutaway is an echo. Retain a visible, controllable body at the real position.
+  if(key==='l'&&form==='an'&&p>.24&&p<.80)alpha=(alpha??1)*.74;
+  const motion=G.QEpicFight?.quiet?.()?0:1,phase=t*(moving?13:3.6);
   const wave=Math.sin(phase)*motion,step=moving?Math.abs(wave):0;
   const stretch=(goo?.041:.015)*wave+step*(goo?.08:.027);
   const frame=key?pose(form,key,p):goo&&moving&&wave<-.55?1:0;
   c.save();
   try{
    c.globalAlpha*=alpha??1;
-   c.translate(x,y-(float?7+wave*4:step*h*.065));
+   c.translate(x,y);
+   if(s?.id===9&&G.QMolt(c,s,face,!motion,sheet('spirit')))return true;
+   c.translate(0,-(float?10+wave*4:step*h*.065));
+   if(float&&sheet('spirit')?.naturalWidth){
+    G.QAlienRig(c,sheet('spirit'),s?.t??t,key||'',p,face,h,!motion);
+    return true;
+   }
    c.transform(1-stretch*.85,0,(face<0?1:-1)*motion*(moving?.082:.008*wave),1+stretch,0,0);
    if(float){
     c.strokeStyle='#72f7e9';c.lineWidth=1.3;
@@ -66,6 +83,7 @@
  const original=actor57;
  actor57=function(i,o,t,q,pose,h,moving,alpha,isPlayer){
   if(!ours(i))return original.apply(this,arguments);
+  if(i===8&&!sheets.an||i===9&&!sheets.slime)warm(i);
   const leader=isPlayer&&o===player&&i===active;
   const s=leader?G.QEpicFight?.state:null;
   const form=s?.form||formOf(i,leader?over>0:pose===chars[i].evo);

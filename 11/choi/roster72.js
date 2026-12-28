@@ -27,7 +27,7 @@ function showRoster72(d){
   ['Bé Hồng','Pháp sư · Chợ Mù','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
   ['BRINGHEAVENTOYOU','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.'],
   ['An & Uni','XUÂNVỀ · Tarot','Uni phóng bài, Q đổi sang An. Nhấn L để phối hợp Director’s Cut.'],
-  ['Giấc Mơ','Slime ngoài hành tinh','U gọi sao băng, Q thoát xác bắn tia. L gọi mưa sao băng.']
+  ['Giấc Mơ','Slime ngoài hành tinh','U gọi sao băng. Q thoát xác bắn tia, đổi L từ Mưa sao băng thành Đảo trọng lực.']
  ];
  const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';

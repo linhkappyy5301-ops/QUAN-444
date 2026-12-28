@@ -1,6 +1,12 @@
-# QUẬN 444 · 13.9
+# QUẬN 444 · 13.9.1
 
-[Chơi bản 13.9](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1390) · [Đấu thử cả hai nhân vật](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1390&thu=epic)
+[Chơi bản 13.9.1](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1391) · [Đấu thử cả hai nhân vật](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1391&thu=epic)
+
+## 13.9.1 (28/12/2026)
+
+- Bấm **Q** để sinh vật ngoài hành tinh trồi khỏi ngực Giấc Mơ Có Thật. Lớp thạch chảy xuống đất rồi bọc lại khi nhập xác. Trong phòng đấu thử, Q đã nạp sẵn.
+- Dạng Tâm Linh dùng **J** bắn tia tâm linh, **U** bắn xuyên ba nhịp, **I** hút quái rồi kích nổ và **L** đảo trọng lực. Quái thường bị nhấc lên rồi dập xuống. Boss chịu sát thương và vẫn đứng trên mặt đất. Dạng thạch giữ Mưa sao băng.
+- Lá bài của Uni hiện rõ khi đánh dấu và giáng tháp. Nhát kiếm của An kéo theo dải phim xanh. Slime có thêm bọt, sóng thạch và vệt sao băng. Điều kiện tuyển hai nhà thám hiểm giữ nguyên.
 
 ## 13.9 (28/12/2026)
 
