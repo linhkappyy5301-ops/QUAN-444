@@ -1,10 +1,12 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.0.3** · [Chơi QUẬN 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1&v=1403)
+**14.0.4** · Bản thử nghiệm · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
 
 ## Xếp đội
 
-Chọn vị trí **Dẫn đội**, **Hỗ trợ 1** hoặc **Hỗ trợ 2**, sau đó chọn một trong mười chân dung trên cùng bảng. Chọn người có khóa để xem điều kiện tuyển. **Trở lại** hủy thay đổi. **Lưu đội** xác nhận đội hình. Trụ sở vẫn chia bảy trang theo khu.
+Màn hình mở ở khu của người dẫn đội. Chọn vị trí **Dẫn đội**, **Hỗ trợ 1** hoặc **Hỗ trợ 2**. Dùng hai mũi tên hoặc bấm vào tên khu để xem người ở đó. Chuyển khu chỉ để xem. Bấm chân dung để thay người. **Tất cả** hiện cả mười ô trên cùng một bảng. Chọn người có khóa để xem điều kiện tuyển. **Trở lại** hủy thay đổi. **Lưu đội** xác nhận đội hình. Trụ sở vẫn chia bảy trang theo khu.
+
+Các khu dùng chung cỡ ô, kể cả khi chỉ có một người. Bé Hồng và Thiện Tori ở Chợ Mù. BRINGHEAVENTOYOU ở Phỉ Thúy, Lâm Di Khang ở Cống Ngầm, Dacol ở Quận 222 và Giấc Mơ Có Thật ở Bến tàu. Phông cảnh thay theo người đang xem, kể cả trong bảng Tất cả. Tại Xuân Về, Unhi hiện trước 4,5 giây rồi đến An 4,5 giây. Hai người dùng chung một ô và một vị trí trong đội.
 
 Khung xem nhân vật phát một vòng 9 giây ở 24 hình mỗi giây, dùng lại hình và tư thế trong game. Bật giảm chuyển động để xem ảnh tĩnh. Tốc độ ra đòn trong trận giữ nguyên.
 

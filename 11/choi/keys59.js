@@ -74,13 +74,14 @@
   const map=new Map(),get=id=>controls.find(b=>b.id===id);
   const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
   for(const b of controls)put(b.classList.contains('full791')?'f':exact[b.id],b);
-  // Keep the two portrait rows on 1–5 and 6–0 even when the trial or support switch appears.
+  // Keep shortcuts stable across regions and the full roster.
   if(root.id==='doi75'){
    for(const b of controls){
     if(b.dataset.hero!=null)put('1234567890'[b.dataset.hero],b);
     if(b.dataset.seat!=null)put('qwe'[b.dataset.seat],b);
    }
    put('p',controls.find(b=>b.classList.contains('try27')));
+   put('[',get('doi75Prev'));put(']',get('doi75Next'));put('a',get('doi75All'));
    put('t',get('doi75Aid'));put('s',get('doi75Confirm'));
   }
   let back=map.get('Escape');
@@ -97,7 +98,7 @@
   }
   const def=get('next30')||get('enterHero')||get('start')||get('ldOffer0')||get('demOrder')||get('hqMissions')||get('q4a0')||get('ready792')||get('db0')||controls[0];
   const used=new Set(map.values());
-  let pool=mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
+  let pool=root.id==='doi75'?'abcdefghijklmnopqrstuvwxyz':mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   if(root.querySelector('#train78'))pool=pool.replace(/[36]/g,'');
   for(const b of controls){
    if(used.has(b)||b.id.startsWith('area72-'))continue;
@@ -156,7 +157,7 @@
   if(root.id==='doi75'&&(key==='ArrowUp'||key==='ArrowDown')){
    const cards=controls.filter(b=>b.dataset.hero!=null);
    const rows=[controls.filter(b=>b.matches('.try27,#doi75Aid')),controls.filter(b=>b.dataset.seat!=null),
-    cards.slice(0,5),cards.slice(5),controls.filter(b=>b.closest('footer'))].filter(line=>line.length);
+    controls.filter(b=>b.closest('.area75')),cards.slice(0,5),cards.slice(5),controls.filter(b=>b.closest('footer'))].filter(line=>line.length);
    const i=rows.findIndex(line=>line.includes(active));
    if(i>=0){
     const next=rows[(i+step+rows.length)%rows.length];
@@ -240,6 +241,7 @@
    if(['Enter',' ','Escape'].includes(e.key)){swallow(e);return}
   }
   const k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(e.target?.id==='doi75Region'&&['Enter',' ','ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(k)){e.stopImmediatePropagation();return}
   if(e.target?.id==='scoreVolume63'&&/^Arrow|^Home$|^End$|^Page/.test(k)){e.stopImmediatePropagation();return}
   if(G.Q444StreetHub?.active)return;
 

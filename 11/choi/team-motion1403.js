@@ -1,4 +1,4 @@
-// 14.0.3 · Xếp đội. One nine-second reel for the inspected member only.
+// 14.0.4 · Xếp đội. One nine-second reel for the inspected member only.
 // All timing here is presentation time. Never run combat, advance a save or
 // reuse the player's joint buffers when showing a pose in the directory.
 (()=>{
@@ -40,14 +40,18 @@
   c.save();c.scale(h,h);
   try{
    if(i===8){
-    const clap=f>=48&&f<57||f>=147&&f<153;
-    const card=f>=63&&f<92?2:f>=52&&f<102?1:0;
-    const an=G.QEpicDraw(c,'an',+clap,-.255,0,1,1);
-    const unhi=G.QEpicDraw(c,'uni',card,.255,0,1,.965);
-    if(!an||!unhi)return false;
-    const x=[.484,.418,.49][card],y=[-.772,-.58,-.94][card];
-    gleam(c,x+.044*Math.sin(4*p),y+.03*Math.cos(4*p),.014+.008*Math.sin(7*p)+.033*pulse(f,63,70,83),'#fff2a2');
-    gleam(c,-.27,-.474,.009+.008*Math.sin(5*p)+.029*(pulse(f,47,50,56)+pulse(f,146,149,156)),'#bdf4ff');
+    // One party slot. Cut from Unhi to An at exposure 108, on the same
+    // marks as the portraits. Each actor keeps the entire frame.
+    if(f<frames/2){
+     const card=f>=45&&f<74?2:f>=34&&f<84?1:0;
+     if(!G.QEpicDraw(c,'uni',card,0,0,1,1))return false;
+     const x=[.24,.17,.244][card],y=[-.8,-.6,-.97][card];
+     gleam(c,x+.044*Math.sin(4*p),y+.03*Math.cos(4*p),.014+.008*Math.sin(7*p)+.033*pulse(f,45,52,65),'#fff2a2');
+    }else{
+     const clap=f>=147&&f<154;
+     if(!G.QEpicDraw(c,'an',+clap,0,0,1,1))return false;
+     gleam(c,-.015,-.474,.009+.008*Math.sin(5*p)+.029*pulse(f,146,149,156),'#bdf4ff');
+    }
     return true;
    }
    const pose=f<45?0:f<56?1:f<60?2:f<65?3:f<79?4:f<86?3:f<93?2:f<106?5:f<161?0:f<172?1:0;
@@ -92,9 +96,9 @@
  function bounds(i,skin){
   const key=i+'/'+skin;
   if(boxes.has(key))return boxes.get(key);
-  // Atlas cells can load after the stills. Reserve room for both partners.
-  if(i===8)return {l:-.65,r:.65,t:-1.04,b:0};
-  if(i===9)return {l:-.61,r:.61,t:-1.09,b:0};
+  // Reserve the full arc of the raised card and the dream's outstretched arms.
+  if(i===8)return {l:-.42,r:.43,t:-1.07,b:0};
+  if(i===9)return {l:-.6,r:.58,t:-1.09,b:0};
   const samples=i<6?[0,...cues[i]]:[0,54,77,108];
   // Costume props can reach further on the follow-through than at contact.
   if(i<6&&skin!=='original'){
@@ -106,10 +110,53 @@
   return box;
  }
  const outfit=i=>G.Q16Skins?.current(i)||'original';
+ // Team portraits use the original drawing at the intended output size.
+ // The first six windows are relative to the rig's belt axis and crown.
+ // The remaining windows refer to the decoded standing art in v27-members.
+ const heads=[
+  [503,-23,224],[497,-4,237],[492,-2,240],
+  [400,-8,202],[400,-9,220],[400,-8,199]
+ ];
+ const stills=[
+  [assets[chars[6].normal],206,5,356],
+  [assets[chars[7].normal],153,7,335],
+  [assets[chars[8].normal],153,29,96],
+  [assets[chars[9].normal],186,19,182],
+  [assets[chars[8].evo],161,18,112]
+ ];
+ const ready=Promise.allSettled([G.Q16Skins?.ready,...stills.map(([im])=>im.decode())]);
+ function icon(cv,i,second=false){
+  if(!cv?.width||!cv.height||i<0||i>9)return false;
+  const source=stills[i===8&&second?4:i-6];
+  if(i>=6&&!source?.[0].naturalWidth)return false;
+  const c=cv.getContext('2d');
+  if(!c)return false;
+  const w=Math.min(cv.width,cv.height);
+  c.save();
+  try{
+   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+   c.translate(cv.width/2,(cv.height-w)/2+w*.05);
+   c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+   if(i>=6){
+    const [im,x,top,span]=source;
+    c.scale(w/span,w/span);c.drawImage(im,-x,-top);
+    return true;
+   }
+   const skin=outfit(i);
+   // Costume sheets use a different face axis than the first two stamps.
+   const custom=skin!=='original'&&i<2;
+   const [height,x,span]=custom?(i===0?[503,1,222]:[497,10,226]):heads[i];
+   const k=w/span;
+   c.translate(-x*k,height*k);
+   return G.Q73Rig.draw(c,{i,skin,move:'idle',still:true,poseOnly:true,evo:false,face:1,height:height*k});
+  }finally{c.restore()}
+ }
  function draw(c,i,frame,actor20=c.canvas){
   const w=c.canvas.width,h=c.canvas.height,skin=outfit(i),box=bounds(i,skin);
   if(!box||!w||!h)return false;
-  const body=.84*QRooms1392.scale(i);
+  // Equal display height even for Hồng. On a narrow stage every member
+  // shares the room needed by the widest pose, including the dream's roar.
+  const body=Math.min(.815,.79*w/h);
   const at=fit.place(box,w,h,{body,top:.035});
   c.clearRect(0,0,w,h);c.save();
   try{
@@ -125,7 +172,7 @@
   a.cv.remove();G.Q37Nha?.(a.cv);
   a.pic.style.visibility='';
  }
- function show(sheet,i){
+ function show(sheet,i,onHalf){
   if(live)stop(live.sheet);
   const spot=sheet.querySelector('.spot75'),pic=sheet.querySelector('#doi75Figure');
   if(!spot||!pic||i<0||i>9)return;
@@ -135,7 +182,10 @@
   cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;visibility:hidden';
   spot.append(cv);
   const a=live={sheet,cv,pic,dirty:true,id:0},actor20={};
-  let t=0,prev=null,last=-1;
+  let t=0,prev=null,last=-1,second;
+  function half(value){
+   if(value!==second){second=value;onHalf?.(value)}
+  }
   if(G.ResizeObserver){
    a.resize=new ResizeObserver(()=>{a.dirty=true});
    a.resize.observe(spot);
@@ -147,13 +197,14 @@
    if(D.hidden||G.Q18Practice?.active){prev=null;return}
    if(calm.matches||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still')){
     if(last!==-1){cv.style.visibility='hidden';pic.style.visibility='';last=-1}
-    prev=null;return;
+    half(false);prev=null;return;
    }
    if(prev!==null)t+=(now-prev)*.001;
    prev=now;
    const f=clock.frame(t)%frames;
    if(f===last&&!a.dirty)return;
    last=f;
+   half(f>=frames/2);
    if(a.dirty){
     const d=Math.min(2,G.devicePixelRatio||1),w=Math.round(spot.clientWidth*d),h=Math.round(spot.clientHeight*d);
     if(!w||!h)return;
@@ -171,5 +222,5 @@
  }
  D.addEventListener('q30skins',()=>boxes.clear());
  G.Q27Art?.ready.then(()=>boxes.clear());
- G.QTeamMotion1403=Object.freeze({show,stop,draw,frames});
+ G.QTeamMotion1403=Object.freeze({show,stop,draw,frames,icon,ready});
 })();
