@@ -210,6 +210,12 @@
  }
 
  window.addEventListener('keydown',e=>{
+  // A visible, focused team sheet owns its region brackets immediately.
+  // Do not let background story/training/coach transitions steal them.
+  const teamSheet=by('doi75');
+  if(teamSheet?.open&&teamSheet.contains(doc.activeElement)&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='['||e.key===']')){
+   intent();swallow(e);if(!e.repeat)use(by(e.key==='['?'doi75Prev':'doi75Next'));return
+  }
   if(G.Q30Coach?.key(e)||G.Q30Scene?.key(e))return;
   if(by('gift11')?.open||by('book18')?.open)return;
   if(G.Q15Radar?.active||G.Q15Beasts?.active||G.Q15Radio?.active)return;

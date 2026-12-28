@@ -117,7 +117,7 @@ async function main(){
   await p.goto(base);
   await p.locator('#prefs57').click();
   for(const key of ['individualHits','noForecast','softCombat']){
-   await p.locator('[data-pref142="'+(key==='softCombat'?'sound':'battle')+'"]').click();
+   await p.locator('#settings57 .prefTabs142 [data-pref142="'+(key==='softCombat'?'sound':'battle')+'"]').click();
    const option=p.locator('#toggle-'+key);
    assert.equal(await option.isChecked(),false);
    await option.check();
