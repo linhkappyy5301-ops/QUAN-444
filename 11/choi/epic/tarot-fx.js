@@ -1,4 +1,4 @@
-// Unhi • Trăng giả / Tòa tháp. Engraved plates are shared across all cards and casts.
+// U Nhi • Trăng giả / Tòa tháp. Engraved plates are shared across all cards and casts.
 (() => {
   'use strict';
   const {PI,sin,cos,max,min,hypot}=Math, tau=PI*2;

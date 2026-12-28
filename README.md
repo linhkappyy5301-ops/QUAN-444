@@ -1,6 +1,11 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.2.0** · Đánh bóng Quận 444 · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.2.1** · Đánh bóng Quận 444 · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+
+## 14.2.1 · Chân dung đúng vai trò
+- 20 ô chân dung trong suốt tách từ chính các sprite đã duyệt, không vẽ lại. Ô nhận diện của tất cả khu có cùng cỡ, kể cả khu chỉ một người. Hình toàn thân tách khỏi icon; U Nhi và An là hai hình riêng trong cùng ID.
+- Chọn đội dùng cùng đường chân và tỉ lệ hình người/hóa thân, riêng hình có cánh hoặc thân rộng được giữ nguyên dáng và thu vừa khung, không bóp méo. Trang phục đã chọn dùng một kích thước vẽ chung cả hai dạng. Hình đầu ở HUD, đội, túi đồ, khu vực và màn hình biến hình dùng chung nguồn.
+- Kiểm tra ảnh thực và pixel sau luồng Chơi ngay → Trụ sở → Chọn đội ở bốn khổ màn hình, khách mới/mở đủ 10 ô/đăng nhập lại; kiểm tra cả 24 trang phục tự có và hai hướng chạy của Linh.
 
 ## 14.2.0 · Đài Rỉ Sét và giao diện
 - Đài Rỉ Sét hiện rõ ở bàn Nhận kèo và phần Chú Sáu giới thiệu. Bấm để xem nguyên máy đài, chọn Sổ mối/Mẹo vặt/Ống nhớ. Trong cảnh truyện chỉ đọc/thử máy, không bốc kèo hay mất lượt. Đóng đài để trở lại đúng câu đang xem.
@@ -13,14 +18,14 @@
 - Phường Rỉ Sét: quạt quay trong chính khung đã vẽ, hơi nước ở mặt bằng và người quen làm việc trên phố. Bến Hàm Cá: móc cẩu, dây và kiện hàng di chuyển; mặt nước phản chiếu, người khuân hàng có nhịp dừng/đi. Dùng nguyên tranh khắc mực và rig cư dân.
 - Đi phố giữ cache tối đa 120 ô cư dân nhỏ, giảm người qua đường nền ở hai khu có hoạt động riêng. Không tải thêm ảnh; chế độ giảm chuyển động giữ cảnh tĩnh.
 - Trong trận, băng máu, Tốc chiến, điều kiện và hiệu ứng xếp theo thứ tự; bật Màn hình Gọn để tên bài nhạc tự nhường chỗ khi có thông báo. Không đổi âm thanh, sát thương, nút điều khiển.
-- Giữ toàn bộ thay đổi 14.0.4: sáu khu, chân dung đồng đều, Unhi → An trong một ô, giữ vòng xem 9 giây ở 24 FPS. Không thêm nhân vật chơi được.
+- Giữ toàn bộ thay đổi 14.0.4: sáu khu, chân dung đồng đều, U Nhi → An trong một ô, giữ vòng xem 9 giây ở 24 FPS. Không thêm nhân vật chơi được.
 - Cài đặt → Hồ sơ → Mã chuyển máy → Tải tệp lưu/Mở tệp lưu. Tệp chứa tiến độ chứ không phải tài khoản đăng nhập máy chủ. Giữ sao lưu trước khi xác nhận và dùng Khôi phục nếu nhập nhầm. Không tự đồng bộ giữa hai tên miền; người chơi cần tự xuất/nhập một lần.
 
 ## Xếp đội
 
 Màn hình mở ở khu của người dẫn đội. Chọn vị trí **Dẫn đội**, **Hỗ trợ 1** hoặc **Hỗ trợ 2**. Dùng hai mũi tên hoặc bấm vào tên khu để xem người ở đó. Chuyển khu chỉ để xem. Bấm chân dung để thay người. **Tất cả** hiện cả mười ô trên cùng một bảng. Chọn người có khóa để xem điều kiện tuyển. **Trở lại** hủy thay đổi. **Lưu đội** xác nhận đội hình. Trụ sở vẫn chia bảy trang theo khu.
 
-Các khu dùng chung cỡ ô, kể cả khi chỉ có một người. Bé Hồng và Thiện Tori ở Chợ Mù. BRINGHEAVENTOYOU ở Phỉ Thúy, Lâm Di Khang ở Cống Ngầm, Dacol ở Quận 222 và Giấc Mơ Có Thật ở Bến tàu. Phông cảnh thay theo người đang xem, kể cả trong bảng Tất cả. Tại Xuân Về, Unhi hiện trước 4,5 giây rồi đến An 4,5 giây. Hai người dùng chung một ô và một vị trí trong đội.
+Các khu dùng chung cỡ ô, kể cả khi chỉ có một người. Bé Hồng và Thiện Tori ở Chợ Mù. BRINGHEAVENTOYOU ở Phỉ Thúy, Lâm Di Khang ở Cống Ngầm, Dacol ở Quận 222 và Giấc Mơ Có Thật ở Bến tàu. Phông cảnh thay theo người đang xem, kể cả trong bảng Tất cả. Tại Xuân Về, U Nhi hiện trước 4,5 giây rồi đến An 4,5 giây. Hai người dùng chung một ô và một vị trí trong đội.
 
 Khung xem nhân vật phát một vòng 9 giây ở 24 hình mỗi giây, dùng lại hình và tư thế trong game. Bật giảm chuyển động để xem ảnh tĩnh. Tốc độ ra đòn trong trận giữ nguyên.
 
@@ -42,11 +47,11 @@ Chọn thẻ bất kỳ trên bảy trang của đội rồi bấm **Thử chiê
 - **Sau kèo** mở chi tiết hạng để xem còn thiếu bao nhiêu điểm. Lựa chọn đường đi và bản thu được ghi vào sổ. Đấu trường nêu đội máy và chiêu cần chú ý.
 - **Mỹ thuật** giữ nét của mẫu gốc. Vân gỗ theo mặt ván, tán đinh bám hai đầu. Mảng giáp có một đường bao, mí mắt và hướng phản sáng gắn vào khớp. Mặt đường bớt xước ở vùng chiến đấu.
 
-- **Unhi và An** dùng chung một bộ bài. Ký hiệu dưới chân Unhi cho biết lá kế tiếp. Khi An di chuyển và I sẵn sàng, khung phim chỉ vị trí có thể quay về. Hai dạng thay thế tồn tại tối đa 9 giây.
+- **U Nhi và An** dùng chung một bộ bài. Ký hiệu dưới chân U Nhi cho biết lá kế tiếp. Khi An di chuyển và I sẵn sàng, khung phim chỉ vị trí có thể quay về. Hai dạng thay thế tồn tại tối đa 9 giây.
 - **Giấc Mơ Có Thật** gọi sao bằng U. Tâm rơi báo trước vị trí đáp. Bấm Q rồi J để thấy Tâm Linh bắn ngay khi lớp thạch còn đang tan.
 - **Nối chiêu** giữ một lần bấm hợp lệ trong 100 ms cuối, kiểm tra lại lúc ra đòn. Nhấn né để thay lệnh. Thiếu EN, tạm dừng hoặc đổi trạng thái sẽ hủy lệnh. Bật **Luyện như đi săn** để tự nạp lực, tiêu EN và chờ L hồi 12 giây. Sân tập vẫn hồi máu.
 - **Cài đặt** cho phép tách số sát thương, ẩn dấu chỉ chiêu, giảm âm giao chiến và bật rung cảnh báo trên máy hỗ trợ. Cảnh báo gần chân được ưu tiên. Giảm chuyển động giữ đủ thời lượng các cảnh truyện đã chỉnh. Có thể bỏ qua riêng.
-- **Trụ sở** có bảy trang. Duy, Dũng và Linh ở trang đầu, An & Unhi ở trang thứ hai. Chọn nhân vật còn khóa để ghim. Khi đủ điều kiện cơ bản, thắng ba kèo hạng D trở lên có quét trúng và dùng chiêu để tuyển An & Unhi. Với Giấc Mơ, tiến hóa trong ba kèo thắng từ hạng D. Hai bộ đếm riêng có thể cùng tiến.
+- **Trụ sở** có bảy trang. Duy, Dũng và Linh ở trang đầu, An & U Nhi ở trang thứ hai. Chọn nhân vật còn khóa để ghim. Khi đủ điều kiện cơ bản, thắng ba kèo hạng D trở lên có quét trúng và dùng chiêu để tuyển An & U Nhi. Với Giấc Mơ, tiến hóa trong ba kèo thắng từ hạng D. Hai bộ đếm riêng có thể cùng tiến.
 - **Hợp đồng** cho biết rủi ro, điều kiện và tiến độ. Bảng cuối trận tách HP mất do địch, HP trả cho chiêu và phần hồi. Lịch trên đảo giữ được hồ sơ khi hai nhà thám hiểm mới đi săn. Dữ liệu đã bị ghi đè trước đó có thể không còn để khôi phục.
 
 ## Mốc duyệt duy nhất
@@ -81,6 +86,10 @@ node tests/dao1402.cjs
 node tests/doi1403.cjs
 node tests/polish141.cjs # chuyển 14.0.4 → 14.2.0; phố, đảo và HUD trên 3 khung hình
 node tests/ui142.cjs # Đài Rỉ Sét, cảnh Chú Sáu, cài đặt, ví và chuyển máy ở 5 khung hình
+python3 tools/portrait1421.py --check # 20 cửa sổ sprite tái tạo đúng nguồn
+node tests/portrait1421.cjs # alpha/đế giày/kích thước thực qua luồng game ở 4 khung hình
+node tests/portrait1421-skins.cjs # 24 trang phục, 10 tủ đồ và Linh chạy hai hướng
+node tests/portrait1421-battle.cjs # 20 dạng HUD, hỗ trợ, biến hình; không thưởng/thu phí
 bash tests/chay.sh
 bash tests/chay.sh epic139 nhip1393 lenh140
 python3 -m http.server 8000

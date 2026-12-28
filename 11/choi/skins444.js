@@ -204,7 +204,7 @@ const api={duyHeight,thienNames:guestNames[0],khangNames:guestNames[1],currentGu
 const wardrobes=[names,dungNames,linNames,...guestNames,dacolNames,
  {original:['Áo mưa','Hàm răng hồng ẩn sau áo mưa.','#ff98b2']},
  {original:['Phỉ Thúy','Đeo mặt nạ và tung cánh theo nhịp.','#9fe9ce']},
- {original:['Bài định mệnh','Unhi đọc bài. An bước qua khung phim.','#ed917d']},
+ {original:['Bài định mệnh','U Nhi đọc bài. An bước qua khung phim.','#ed917d']},
  {original:['Vệt sao','Slime phình to, lớp vỏ tách ra khi tiến hóa.','#7defda']}
 ];
 const borrowNames=i=>wardrobes[i];
@@ -361,7 +361,7 @@ function show(i){
    nav.innerHTML='<div class="role75" data-who="'+keys[i]+'"><img src="'+portraitURL72(i)+'" alt="">'+
     '<span>'+chars[i].role+'</span><strong>Hỗ trợ · '+chars[i].support+'</strong></div>';
   }else nav.innerHTML=zone.heroes.map(h=>'<button type="button" data-who="'+keys[h]+'" aria-label="'+chars[h].name+(unlocked(h)?'':', chưa mở')+'">'+
-   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][h]+'</span>'+
+   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][h]+'</span>'+
    (unlocked(h)?'':padlock)+'</button>').join('');
   nav.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>show(zone.heroes[k]));
  }

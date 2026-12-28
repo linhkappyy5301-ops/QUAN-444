@@ -61,7 +61,7 @@ function portraitURL72(i,evo=false,preview){
  const art=globalThis.Q16Skins;
  if(art){
   const id=preview??art.current(i);
-  if(id!=='original'||i===1&&evo){
+  if(id!=='original'){
    const cv=art.portrait(i,id,evo);
    if(cv){
     if(!portraitInk17.has(cv))portraitInk17.set(cv,cv.toDataURL());
@@ -70,6 +70,7 @@ function portraitURL72(i,evo=false,preview){
   }
   // An explicit base look in the wardrobe or an opponent must never
   // inherit the player's selected atlas, even while the rig decodes.
+  if(globalThis.QPortrait1421&&i<6)return QPortrait1421.icon(i,evo);
   if(i===5)return 'assets/ghost/'+(evo?'evo':'face')+'.webp';
   const base=portraitOf(i,evo);
   if(base==='dung-evo-face')return 'assets/dung-face.png';
@@ -85,6 +86,7 @@ function portraitURL72(i,evo=false,preview){
    globalThis.Q995Jet?.portrait(evo):globalThis.Q444Spring?.portrait?.(i,evo);
   if(uri)return uri;
  }
+ if(globalThis.QPortrait1421&&i<6)return QPortrait1421.icon(i,evo);
  if(i===5&&evo&&globalThis.Q444Skins?.currentDacol==='original')return 'assets/ghost/evo.webp';
  if(i===5)return 'assets/'+(globalThis.Q444Skins?.dacolFile?.('face')??'ghost/face.webp');
  const id=portraitOf(i,evo);

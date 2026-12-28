@@ -3,10 +3,9 @@
  'use strict';
  const G=globalThis,doc=G.document;
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
- const art=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png',
-  'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/uni-idle.webp','../epic/slime-idle.webp'];
+
  // The tags use the same short names as loadout. The full stage name stays on the preview.
- const names=['lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'];
+ const names=['lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
  const lock=svg('M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3');
@@ -31,9 +30,9 @@
     '<span><small>'+roles[s]+'</small><b></b></span></button>';
   }
   // Equal-sized portrait windows use each actor's own art, including costumes.
-  // An and Unhi share one roster ID. Only the artwork alternates.
+  // An and U Nhi share one roster ID. Only the artwork alternates.
   const regions=api.regions,regionOf=i=>regions.findIndex(z=>z.heroes.includes(i));
-  const findFace=i=>i===8?'epic/uni-idle.webp':portraitURL72(i);
+  const findFace=i=>portraitURL72(i);
   const grid=svg('M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z');
   const left=svg('M15 4l-8 8 8 8'),right=svg('M9 4l8 8-8 8');
   const nav='<div class="area75" role="group" aria-label="Chọn khu vực">'+
@@ -44,7 +43,7 @@
    '<button type="button" id="doi75All">'+grid+'Tất cả</button></div>';
   function heroButton(i){
    return '<button type="button" data-hero="'+i+'" style="--hue:'+chars[i].color+'">'+
-    '<picture class="print75"><img alt="" src="'+findFace(i)+'"></picture><span>'+(i===8?'Unhi':names[i])+'</span><i aria-hidden="true"></i></button>';
+    '<picture class="print75"><img alt="" src="'+findFace(i)+'"></picture><span>'+(i===8?'U Nhi':names[i])+'</span><i aria-hidden="true"></i></button>';
   }
   const portraits=chars.map((_,i)=>heroButton(i)).join('');
   sheet.innerHTML='<div class="wrap75">'+
@@ -89,7 +88,7 @@
   function half(an){
    if(second===an||finished)return;
    second=an;
-   cards[8].querySelector('span').textContent=an?'An':'Unhi';
+   cards[8].querySelector('span').textContent=an?'An':'U Nhi';
    for(const cv of sheet.querySelectorAll('[data-hero="8"] canvas,[data-member="8"] canvas')){
     if(clip.icon(cv,8,an))cv.dataset.face=an?'an':'unhi';
    }
@@ -122,8 +121,8 @@
     preview=i;
     const pic=one('#doi75Figure');
     pic.dataset.lead=i;
-    pic.style.setProperty('--stand16',1);
-    pic.src='assets/'+(i===5?G.Q444Skins?.dacolFile?.('idle')||art[i]:art[i]);
+    pic.style.setProperty('--stand16',QPortrait1421.scale(i));
+    pic.src=QPortrait1421.stand(i);
     const guest=i>=3&&G.Q16Skins?G.Q16Skins.current(i):G.Q444Skins?.currentGuest?.(i);
     if(guest&&guest!=='original'&&(G.Q16Skins||(guest==='en-sieu-thanh'?G.Q995Jet?.ready():G.Q444Spring?.ready(i)))){
      const cv=doc.createElement('canvas');cv.width=320;cv.height=340;

@@ -710,6 +710,17 @@ function preview(canvas,id,evo=false){
   return false;
  }
  c.clearRect(0,0,w,h);
+ const K=G.Q30Khung;
+ if(K){
+  const rests=[false,true].map(form=>(p,k)=>draw(p,{i,skin:id,evo:form,move:'idle',height:k,still:true,poseOnly:true}));
+  const boxes=rests.map((rest,j)=>K.bounds('single-1421-'+id+'-'+j,rest));
+  if(boxes.every(Boolean)){
+   const muc=K.chung(boxes.map(box=>({box,w,h})),{top:.05,body:.8}),j=+evo;
+   const at=K.place(boxes[j],w,h,{top:.05,body:.8,muc});
+   c.save();c.translate(at.x,at.y);
+   try{return rests[j](c,at.k)}finally{c.restore()}
+  }
+ }
  const box=G.Q19Press&&stillBounds(i,id,evo);
  if(box){
   const height=Math.min(h*(bird?.67:.87),w*.94/box.w,h*.91/box.h);

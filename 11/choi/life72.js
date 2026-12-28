@@ -433,9 +433,9 @@
     'Mỗi việc lên hạng riêng từ F đến S',s.work86.reduce((a,b)=>a+Math.min(21,b),0),84),
    goal('skin',wear?'skin':'jobs23','Bộ Hip Hop',wear?'Đã mở':s.favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Xong 3 kèo ảnh, đá hoặc làm thêm',s.favors,3,wear?'Mặc thử ngay':'Chụp, đào trúng, giao cơm hoặc phát tờ rơi'),
    goal('crew23','forge','Rèn cả đội',trained+'/'+chars.length,'Rèn mỗi người lần đầu · Cả đội thêm 3% máu',trained,chars.length),
-   goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
+   goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='viec-1'?'Đào B3 · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
-   goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][role],team||chars.length+'/'+chars.length,
+   goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][role],team||chars.length+'/'+chars.length,
     role==null?'Chọn kèo đi săn':blocked?progress:['','Thắng 2 kèo, mỗi kèo quét trúng 1 lần','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S','Quét và dùng chiêu trong 3 kèo thắng từ D','Tiến hóa trong 3 kèo thắng từ D'][role],nums[0]||0,nums[1]||1),
    goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
     book.count<3?'Quét lọ xanh · Đủ 3 loài quét xa hơn':book.count<6?'Đủ 6 loài · Đánh dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Săn loài còn thiếu · Quét lọ xanh'),
@@ -461,8 +461,8 @@
    '<h2 id="lifeTitle72">Mỗi ngày hai lượt</h2><p>Xem kèo miễn phí. Mỗi buổi chọn một việc.</p></header>'+
    '<div class="shifts801">'+example+'</div><p class="plan801">'+esc(plan)+'</p>'+
    '<h3>Mục tiêu dài hạn · Sưu tầm trọn bộ</h3><div class="sets801">'+
-   progress('Nhạc lêDUY',c.songs,c.totalSongs,'Thắng kèo, làm việc lẻ','human-face.png')+
-   progress('Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Thắng 2 kèo mở Linh':'Xem điều kiện ở Đội','linh-face.png')+
+   progress('Nhạc lêDUY',c.songs,c.totalSongs,'Thắng kèo, làm việc lẻ','../portraits1421/duy.webp?v=1421')+
+   progress('Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Thắng 2 kèo mở Linh':'Xem điều kiện ở Đội','../portraits1421/linh.webp?v=1421')+
    progress('Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, quét lọ xanh','hem77/m0.webp')+
    '</div><footer>'+button('goals','Mục tiêu')+button('home','Về đảo '+icon('next'),'l72primary')+
    '</footer></div>';
@@ -473,7 +473,7 @@
   const art={
    case:heroes[s.hero].face,
    jobs86:locals[0].face,skin:heroes[0].face,crew23:heroes[5].face,
-   practice:jobs[2].face,hunt:heroes[next??s.hero].face,album:'assets/hem77/m0.webp',rank:'assets/duy-face.png'
+   practice:jobs[2].face,hunt:heroes[next??s.hero].face,album:'assets/hem77/m0.webp',rank:QPortrait1421.icon(0,true)
   };
   const list=milestones().map(g=>{
    const active=g.key===LD.goal80;

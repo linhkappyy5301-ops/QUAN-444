@@ -227,7 +227,7 @@ function effectLine(i,j,l){
 }
 
 // ---------- Bảng Luyện chiêu: tab CHIÊU ----------
-const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Unhi','Giấc Mơ Có Thật'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & U Nhi','Giấc Mơ Có Thật'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function heroNow(tree){
  const n=tree.querySelector('#treeRoot992 b')?.textContent?.trim()||'';

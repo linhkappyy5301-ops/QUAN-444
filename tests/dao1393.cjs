@@ -73,7 +73,7 @@ if(!baseline)check('old pair name in the journal, before and after reload',()=>{
   const raw=start({hero:8,slot:1,rep:8,journal:[row]});
   const game=launch(raw);
   game.c.LD.coins=310;
-  const next=JSON.parse(raw.replaceAll('An & Uni','An & Unhi'));
+  const next=JSON.parse(raw.replaceAll('An & Uni','An & U Nhi').replaceAll('An & Unhi','An & U Nhi'));
   assert.deepEqual(game.read(),{...next,cash:310});
   assert.equal(game.writes(),0);
   game.deploy(8);game.finish('loss');

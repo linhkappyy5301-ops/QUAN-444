@@ -244,7 +244,7 @@ function recruit1393(c){
   trio&&!LD.roster75?.voices?.includes(chosen),rank>=3&&W.Q11?.rescued(),
   trio&&rank>=5,rank>=2,rank>=2];
  if(!can[i])return null;
- const name=['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][i];
+ const name=['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i];
  return {name,task:['','Quét trúng','Thắng kèo','Không trúng đòn','Dũng triệu hồi','Tiến hóa','Thắng kèo','Tiến hóa','Quét trúng và dùng chiêu','Tiến hóa'][i]};
 }
 function dossier87({c,t,id},i){
@@ -358,7 +358,7 @@ ldBrief=function(c){
  const a=W.Q4J?.assignment?.(c);
  const ready=a&&W.Q75?.launchReady&&W.Q75.unlocked(chosen);
  const side=a?'<div class="style792"><b>'+a.hint+'</b><span>+'+W.Q4J.stylePoints+' điểm nhịp</span></div>':'';
- const label=['QUÁI! lêDUY','Khứa Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][chosen];
+ const label=['QUÁI! lêDUY','Khứa Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][chosen];
  const gear=LD_GEARS[LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit'];
  const fast=ready?'<button id="ready792" type="button"><b>Vào trận</b><span>'+label+' · '+gear.name+'</span></button>':'';
  ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra+fast,[[ready?'ĐỔI ĐỒ & ĐỘI':'CHỌN TRANG BỊ',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');

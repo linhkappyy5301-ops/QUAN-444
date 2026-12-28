@@ -1,0 +1,373 @@
+{
+  "size": 256,
+  "entries": [
+    {
+      "key": "duy",
+      "id": 0,
+      "evolved": false,
+      "source": "v10-private/team15/duy.png",
+      "source_sha256": "f65753e7cdefa4ac465838b5a11e68fd948b2c549a278716f6f41bb893b2276b",
+      "crop": [
+        116,
+        -14,
+        233
+      ],
+      "alpha_bounds": [
+        0,
+        15,
+        217,
+        256
+      ],
+      "sha256": "1d7c8ded9b2dcc6719687f4ae8284939e9b2dbc5c36dccb914bba54fa797f9cd"
+    },
+    {
+      "key": "dung",
+      "id": 1,
+      "evolved": false,
+      "source": "v10-private/team15/dung.png",
+      "source_sha256": "4ce9cbc9a599e6fee546ce37b437c52e1b8e7b252931aa608ec9b1e1c9e6579d",
+      "crop": [
+        129,
+        -15,
+        242
+      ],
+      "alpha_bounds": [
+        0,
+        16,
+        242,
+        256
+      ],
+      "sha256": "13f887c7225eb15070d518b19a545f59774a8ca47466573001d2a2e489779e3e"
+    },
+    {
+      "key": "linh",
+      "id": 2,
+      "evolved": false,
+      "source": "v10-private/team15/linh.png",
+      "source_sha256": "9d9de611a3394cff7a1ac246817126c6459f4fd1c6ea35810c408acab6f6a668",
+      "crop": [
+        132,
+        -14,
+        233
+      ],
+      "alpha_bounds": [
+        0,
+        15,
+        256,
+        256
+      ],
+      "sha256": "e3a4ab56052443aa41284975e8cc5e8ab2785dce6892919a086794666cf6ee24"
+    },
+    {
+      "key": "thien",
+      "id": 3,
+      "evolved": false,
+      "source": "assets/duo72/thien.idle.webp",
+      "source_sha256": "b50dc1da1908012dc59ab80a85365c89618fb108a402d7352bd5783cf856767e",
+      "crop": [
+        104,
+        -13,
+        214
+      ],
+      "alpha_bounds": [
+        15,
+        15,
+        213,
+        256
+      ],
+      "sha256": "cfb3545ff8d37c94e58271c3df41a5daf8e7205a21bc0c8a845fa7c769646904"
+    },
+    {
+      "key": "khang",
+      "id": 4,
+      "evolved": false,
+      "source": "assets/duo72/khang.idle.webp",
+      "source_sha256": "98d12ee8e837a0716ab293996ee646ef00cd397b02852a9f3525689e91234a10",
+      "crop": [
+        126,
+        -11,
+        224
+      ],
+      "alpha_bounds": [
+        0,
+        12,
+        256,
+        256
+      ],
+      "sha256": "37e9b2273772c6b8c7f2db43bae99d767b8607583b7bffe77bf978b9963e6c28"
+    },
+    {
+      "key": "dacol",
+      "id": 5,
+      "evolved": false,
+      "source": "assets/ghost/idle.webp",
+      "source_sha256": "4a117fc2fc5805998efc2efd9b826a161c879f9c3780c8153ddcc3ab976e64f5",
+      "crop": [
+        91,
+        -13,
+        208
+      ],
+      "alpha_bounds": [
+        16,
+        16,
+        207,
+        256
+      ],
+      "sha256": "83335b79d228621d6c730b6511ec7ae53a3cb7de7a7fe95bab8f82efb37e5542"
+    },
+    {
+      "key": "hong",
+      "id": 6,
+      "evolved": false,
+      "source": "v27/hong/stand.webp",
+      "source_sha256": "ce11605e93f1057c4601616dfefe9dc4871089451beb822e5e503840469ac2a1",
+      "crop": [
+        194,
+        -12,
+        307
+      ],
+      "alpha_bounds": [
+        0,
+        15,
+        256,
+        256
+      ],
+      "sha256": "a4f93f4328e6a1eabd10ff6bfef6f40261420ba63afaf48290db4ef1fb48e303"
+    },
+    {
+      "key": "heaven",
+      "id": 7,
+      "evolved": false,
+      "source": "v27/khoi/stand.webp",
+      "source_sha256": "eadbbd22c69f857fd68b2b3f4066e15327dcde05b24baf4f4215044444a0acc6",
+      "crop": [
+        155,
+        -12,
+        322
+      ],
+      "alpha_bounds": [
+        15,
+        16,
+        236,
+        256
+      ],
+      "sha256": "1991f6e10bbcae2fc7f1fd3c1649540ddea3f5037628383a07b4893b797800c4"
+    },
+    {
+      "key": "u-nhi",
+      "id": 8,
+      "evolved": false,
+      "source": "epic/uni-idle.webp",
+      "source_sha256": "b7dfd0503fda74114220df8f10f134b1f3515dd07e104988f0aa50089c5bb2fc",
+      "crop": [
+        153,
+        18,
+        120
+      ],
+      "alpha_bounds": [
+        8,
+        21,
+        256,
+        256
+      ],
+      "sha256": "e879be6093c11c42b41c79e7dfb6ef342cd5fcf5de1ac2cd8aa659172c77ea9e"
+    },
+    {
+      "key": "an",
+      "id": 8,
+      "evolved": true,
+      "source": "epic/an-idle.webp",
+      "source_sha256": "97771f94e27c68477e79d29fd72fa811025d9afc7eb816d55dd0b96f1e2c57a6",
+      "crop": [
+        161,
+        7,
+        122
+      ],
+      "alpha_bounds": [
+        0,
+        22,
+        256,
+        256
+      ],
+      "sha256": "9ccd9b01d098c872d8f57380c7aa371c5f13ad005ccc9cd9ecc3d641840cb7a2"
+    },
+    {
+      "key": "dream",
+      "id": 9,
+      "evolved": false,
+      "source": "epic/slime-idle.webp",
+      "source_sha256": "1724df42fbd928eaa1e7f0e8d3803a5d838fdd666df47d17bf3e265bb6419744",
+      "crop": [
+        173,
+        4,
+        248
+      ],
+      "alpha_bounds": [
+        0,
+        15,
+        256,
+        256
+      ],
+      "sha256": "428ce219c2d9eee568c282d2715226857b48703cf7adbd00af712c18874d5bfe"
+    },
+    {
+      "key": "duy-evo",
+      "id": 0,
+      "evolved": true,
+      "source": "v10-private/team15/quai.png",
+      "source_sha256": "4368246ac6211c84afde0f0b3b4c2660d2965e84a468ed9d7b919d1fd9966c28",
+      "crop": [
+        122,
+        -13,
+        266
+      ],
+      "alpha_bounds": [
+        10,
+        12,
+        241,
+        256
+      ],
+      "sha256": "4c9adfed5ed91b486caddf9143a0b339ee577c74488f9b2e48c6dd2dbeb2767e"
+    },
+    {
+      "key": "dung-evo",
+      "id": 1,
+      "evolved": true,
+      "source": "assets/dung74/dung-evo.webp",
+      "source_sha256": "12e509d8a1302d27190e24c2cede19c77794a611e9d56f2ded9ce0111c701aa8",
+      "crop": [
+        290,
+        -16,
+        330
+      ],
+      "alpha_bounds": [
+        0,
+        12,
+        256,
+        256
+      ],
+      "sha256": "c35e48b0f81c140d7a08e8e7fc9baaed9e48d53d1e10eacb2cbc89903ac70aed"
+    },
+    {
+      "key": "linh-evo",
+      "id": 2,
+      "evolved": true,
+      "source": "assets/linh-evo.png",
+      "source_sha256": "2d34a8679721044fb969261025b97c5b5a42bb78a6381457432faf34836091c3",
+      "crop": [
+        636,
+        68,
+        420
+      ],
+      "alpha_bounds": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sha256": "52ef5f33a2c952ea186d01f55e71572e0e5b3d34fa88e5c7e0c5bbe35d249e28"
+    },
+    {
+      "key": "thien-evo",
+      "id": 3,
+      "evolved": true,
+      "source": "assets/duo72/thien.swallow.webp",
+      "source_sha256": "766cd0d714dd42b3796677a18aa44a17e253dfc7cd3ed7215b37024ab9f7d699",
+      "crop": null,
+      "alpha_bounds": [
+        8,
+        21,
+        248,
+        234
+      ],
+      "sha256": "ad4deed042b592a5e2f390d43b142c8e91b0c54e919a62cd23a624098e2a6d1b"
+    },
+    {
+      "key": "khang-evo",
+      "id": 4,
+      "evolved": true,
+      "source": "assets/duo72/khang.ritual.webp",
+      "source_sha256": "19deb81b47bfe20526c975b9f93bab29f565b4d9c225d6f3e303670ad88e4d46",
+      "crop": [
+        190,
+        -3,
+        230
+      ],
+      "alpha_bounds": [
+        0,
+        9,
+        256,
+        256
+      ],
+      "sha256": "53de281dc85a7044d56c931cf0779256331f7d98b4ed7a0a5523444a8316e34e"
+    },
+    {
+      "key": "dacol-evo",
+      "id": 5,
+      "evolved": true,
+      "source": "assets/ghost/evolve.webp",
+      "source_sha256": "378229c89b4c816196c69063cd289bf11bdf22fbe10e50891ee1eb882dc53bce",
+      "crop": [
+        120,
+        -12,
+        238
+      ],
+      "alpha_bounds": [
+        0,
+        13,
+        256,
+        256
+      ],
+      "sha256": "cdbdfa11c3e9b5de8699fbc301935d34b5d8a4497804ca1fc10cfc2c28db25a6"
+    },
+    {
+      "key": "hong-evo",
+      "id": 6,
+      "evolved": true,
+      "source": "v27/hong/evolve.webp",
+      "source_sha256": "27648465b906485d6a130a1b7fcb0f62e8716aab59ae217f092d5e64d1b395d7",
+      "crop": null,
+      "alpha_bounds": [
+        18,
+        8,
+        238,
+        248
+      ],
+      "sha256": "2d3b9b98a8488719cc1cf2f7c2d8b7ee989ce9f95e3bbcbbb48f73f63d50307e"
+    },
+    {
+      "key": "heaven-evo",
+      "id": 7,
+      "evolved": true,
+      "source": "v27/khoi/evolve.webp",
+      "source_sha256": "80a8308b794fd730a8ac7d4ddcb677409d84e695108a9df2d8a51d67184b5656",
+      "crop": [
+        143,
+        -10,
+        340
+      ],
+      "alpha_bounds": [
+        28,
+        14,
+        211,
+        256
+      ],
+      "sha256": "bccba7b8d5e097d35afeb253960f914d14c274e82222b462de7ae19b15e2bd91"
+    },
+    {
+      "key": "dream-evo",
+      "id": 9,
+      "evolved": true,
+      "source": "epic/spirit.webp",
+      "source_sha256": "b2aaa56468313c88f4e2eb3c9e200d27ea7a3c8c7023e9b1ca3c2e749025e234",
+      "crop": null,
+      "alpha_bounds": [
+        8,
+        25,
+        248,
+        231
+      ],
+      "sha256": "53d4b224947edba5a6f4ea12d81d15fa39dddf7e99b0ada6f68e9081e5e147d4"
+    }
+  ]
+}

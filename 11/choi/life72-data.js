@@ -16,16 +16,16 @@
    }))};
  }
  const heroes=[
-  ["QUÁI! lêDUY","Phòng thu Xuân Về","Thu âm","assets/human-face.png",[[["clue",5],["art",0]],[["bond",3],["art",2]]]],
-  ["Khứa Dũng","Tiệm rửa phim","Chụp bìa","assets/dung-face.png",[[["clue",4],["art",0]],[["bond",4],["cash",3]]]],
-  ["Phương Linh","Sạp đá Chợ Đêm","Mài đá","assets/linh-face.png",[[["clue",5],["cash",1]],[["bond",2],["art",0]]]],
-  ["Thiện Tori","Lớp học Chợ Mù","Phụ đứng lớp","assets/duo72/thien.face.webp",[[["clue",3],["bond",3]],[["art",1],["cash",0]]]],
-  ["Lâm Di Khang","Phòng mẫu Cống Ngầm","Soi mẫu","assets/duo72/khang.face.webp",[[["clue",3],["art",4]],[["bond",1],["cash",2]]]],
-  ["Dacol","Chân cầu Quận 222","Freestyle","assets/ghost/face.webp",[[["clue",1],["art",2]],[["bond",3],["cash",4]]]]
-  ,["Bé Hồng","Sạp cuối Chợ Mù","Chừa ghế","v27/hong/portrait.webp",[[["bond",0],["clue",3]],[["bond",3],["art",0]]]],
-  ["BRINGHEAVENTOYOU","Sân khấu Phỉ Thúy","Ráp bè","v27/khoi/portrait.webp",[[["bond",5],["art",1]],[["bond",0],["clue",5]]]]
- ,["An & Unhi","Trụ sở XUÂNVỀ","Dựng cảnh theo lá bài","epic/duo.webp",[[["art",4],["clue",5]],[["bond",2],["art",0]]]],
-  ["Giấc Mơ Có Thật","Bến tàu","Canh sao rơi","epic/slime-idle.webp",[[["clue",2],["art",5]],[["bond",0],["clue",1]]]]
+  ["QUÁI! lêDUY","Phòng thu Xuân Về","Thu âm","portraits1421/duy.webp?v=1421",[[["clue",5],["art",0]],[["bond",3],["art",2]]]],
+  ["Khứa Dũng","Tiệm rửa phim","Chụp bìa","portraits1421/dung.webp?v=1421",[[["clue",4],["art",0]],[["bond",4],["cash",3]]]],
+  ["Phương Linh","Sạp đá Chợ Đêm","Mài đá","portraits1421/linh.webp?v=1421",[[["clue",5],["cash",1]],[["bond",2],["art",0]]]],
+  ["Thiện Tori","Lớp học Chợ Mù","Phụ đứng lớp","portraits1421/thien.webp?v=1421",[[["clue",3],["bond",3]],[["art",1],["cash",0]]]],
+  ["Lâm Di Khang","Phòng mẫu Cống Ngầm","Soi mẫu","portraits1421/khang.webp?v=1421",[[["clue",3],["art",4]],[["bond",1],["cash",2]]]],
+  ["Dacol","Chân cầu Quận 222","Freestyle","portraits1421/dacol.webp?v=1421",[[["clue",1],["art",2]],[["bond",3],["cash",4]]]]
+  ,["Bé Hồng","Sạp cuối Chợ Mù","Chừa ghế","portraits1421/hong.webp?v=1421",[[["bond",0],["clue",3]],[["bond",3],["art",0]]]],
+  ["BRINGHEAVENTOYOU","Sân khấu Phỉ Thúy","Ráp bè","portraits1421/heaven.webp?v=1421",[[["bond",5],["art",1]],[["bond",0],["clue",5]]]]
+ ,["An & U Nhi","Trụ sở XUÂNVỀ","Dựng cảnh theo lá bài","portraits1421/u-nhi.webp?v=1421",[[["art",4],["clue",5]],[["bond",2],["art",0]]]],
+  ["Giấc Mơ Có Thật","Bến tàu","Canh sao rơi","portraits1421/dream.webp?v=1421",[[["clue",2],["art",5]],[["bond",0],["clue",1]]]]
  ].map(row);
  const jobs=[
   ["Cô Tư","Cơm tấm Cô Tư","Phụ quán","assets/ghost/npc0.webp",[[["cash",3],["bond",1]],[["clue",5],["cash",0]]]],

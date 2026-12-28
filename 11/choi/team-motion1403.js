@@ -40,7 +40,7 @@
   c.save();c.scale(h,h);
   try{
    if(i===8){
-    // One party slot. Cut from Unhi to An at exposure 108, on the same
+    // One party slot. Cut from U Nhi to An at exposure 108, on the same
     // marks as the portraits. Each actor keeps the entire frame.
     if(f<frames/2){
      const card=f>=45&&f<74?2:f>=34&&f<84?1:0;
@@ -124,9 +124,13 @@
   [assets[chars[9].normal],186,19,182],
   [assets[chars[8].evo],161,18,112]
  ];
- const ready=Promise.allSettled([G.Q16Skins?.ready,...stills.map(([im])=>im.decode())]);
+ const baseReady=Promise.allSettled([G.Q16Skins?.ready,...stills.map(([im])=>im.decode())]);
+ const ready=()=>Promise.allSettled([baseReady,G.QPortrait1421?.prepare()]);
  function icon(cv,i,second=false){
   if(!cv?.width||!cv.height||i<0||i>9)return false;
+  if(G.QPortrait1421&&(i>=6||outfit(i)==='original'))return G.QPortrait1421.draw(cv,i,second);
+  const custom=G.Q16Skins?.portrait?.(i,outfit(i),false);
+  if(custom){const c=cv.getContext('2d'),n=Math.min(cv.width,cv.height);c.clearRect(0,0,cv.width,cv.height);c.drawImage(custom,(cv.width-n)/2,(cv.height-n)/2,n,n);return true}
   const source=stills[i===8&&second?4:i-6];
   if(i>=6&&!source?.[0].naturalWidth)return false;
   const c=cv.getContext('2d');
@@ -156,7 +160,7 @@
   if(!box||!w||!h)return false;
   // Equal display height even for Hồng. On a narrow stage every member
   // shares the room needed by the widest pose, including the dream's roar.
-  const body=Math.min(.815,.79*w/h);
+  const body=Math.min(.815,.79*w/h)*(G.QPortrait1421?.scale(i)??1);
   const at=fit.place(box,w,h,{body,top:.035});
   c.clearRect(0,0,w,h);c.save();
   try{
@@ -183,7 +187,7 @@
   spot.append(cv);
   const a=live={sheet,cv,pic,dirty:true,id:0},actor20={};
   let t=0,prev=null,last=-1,second,loaded=false,firstPaint=false;
-  ready.then(()=>{loaded=true;prev=null});
+  ready().then(()=>{loaded=true;prev=null});
   function half(value){
    if(value!==second){second=value;onHalf?.(value)}
   }
@@ -226,5 +230,5 @@
  }
  D.addEventListener('q30skins',()=>boxes.clear());
  G.Q27Art?.ready.then(()=>boxes.clear());
- G.QTeamMotion1403=Object.freeze({show,stop,draw,frames,icon,ready});
+ G.QTeamMotion1403=Object.freeze({show,stop,draw,frames,icon,get ready(){return ready()}});
 })();

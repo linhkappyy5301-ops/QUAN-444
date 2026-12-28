@@ -5,7 +5,7 @@
  const G=globalThis,D=document;
  if(G.Q27Team||chars[7]?.key!=='khoi')return;
  const id=i=>i===6?'hong':i===7?'khoi':null;
- const notes=i=>i===8?'Unhi đọc bài Tarot. An là đạo diễn đang du học ở Mỹ. Q đổi người trong 9 giây, L phối hợp Director’s Cut.':i===9?'U gọi ba sao băng. Q thoát xác trong 9 giây, mở Tia xuyên và Tâm chấn. L gọi Mưa sao băng hoặc Đảo trọng lực khi thoát xác.':i===6?'U đặt ghế. Về ghế vào giây thứ tư để hồi Cắn bóng. Đúng hẹn ba lần để mở hàm áo mưa.':'Q đeo mặt nạ 16 phách. L tung cánh bốn phách, đánh xuyên cả hàng quái.';
+ const notes=i=>i===8?'U Nhi đọc bài Tarot. An là đạo diễn đang du học ở Mỹ. Q đổi người trong 9 giây, L phối hợp Director’s Cut.':i===9?'U gọi ba sao băng. Q thoát xác trong 9 giây, mở Tia xuyên và Tâm chấn. L gọi Mưa sao băng hoặc Đảo trọng lực khi thoát xác.':i===6?'U đặt ghế. Về ghế vào giây thứ tư để hồi Cắn bóng. Đúng hẹn ba lần để mở hàm áo mưa.':'Q đeo mặt nạ 16 phách. L tung cánh bốn phách, đánh xuyên cả hàng quái.';
  // The animated guest poses decode separately from their standing cels.
  // Until ready, keep the correct fighter and form at the same foot anchor.
  const loaded=im=>!!(im?.complete&&im.naturalWidth&&im.naturalHeight);

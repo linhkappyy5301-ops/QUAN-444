@@ -113,9 +113,9 @@
   if(i===3)return state.clean+'/'+NEED.clean+' kèo liền';
   if(i===4)return state.rites+'/'+NEED.rites+' kèo';
   const used=state.voices[0];
-  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][used]:' đội trưởng');
+  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][used]:' đội trưởng');
  }
- const names=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'];
+ const names=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'];
  const quota=[0,NEED.scans,NEED.linh,NEED.clean,NEED.rites,NEED.voices,3,5,3,3];
  const tally=i=>[0,state.scans,wins(),state.clean,state.rites,state.voices.length,
   state.hong11,state.khoi11,state.takes139,state.stars139][i];

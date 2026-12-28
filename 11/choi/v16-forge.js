@@ -5,7 +5,7 @@
  const G=globalThis,D=document,by=id=>D.getElementById(id);
  if(G.Q16Forge||!G.Q78Phong||!G.Q999||!G.QTree992)return;
  const room=G.Q78Phong,skill=G.Q999,team=G.Q75;
- const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Unhi','Giấc Mơ Có Thật'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & U Nhi','Giấc Mơ Có Thật'];
  const icon=d=>'<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
  const lock=icon('M6 13H9V8A7 7 0 0 1 23 8V13H26V28L6 29ZM12 13H20V8A4 4 0 0 0 12 8ZM14 18V24H18V18Z');
  const shell=D.createElement('dialog');
@@ -37,7 +37,7 @@
     <p role="status"></p>
    </section>
   </div>
-  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+((i+1)%10)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
+  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+((i+1)%10)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
  D.body.append(shell);
  const q=s=>shell.querySelector(s),buttons=[...shell.querySelectorAll('[data-i]')];
  const stamp=q('#strike16'),figure=q('.fire16 img'),note=q('[role=status]');

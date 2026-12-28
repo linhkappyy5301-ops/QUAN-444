@@ -5,8 +5,8 @@
  const by=id=>D.getElementById(id),book=D.createElement('dialog');
  const tabs={day:'Hôm nay',week:'Tuần',prizes:'Phần thưởng',skills:'Chiêu',hunt:'Tiêu bản'};
  const ids=Object.keys(P.hunts),count=()=>ids.filter(P.got).length;
- const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Unhi','Giấc Mơ Có Thật'];
- const full=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
+ const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & U Nhi','Giấc Mơ Có Thật'];
+
  const weeklyOutfit='ben-cang';
  const cuts=['ban71/z2a','ghost/thuthiem','xuan-ve','ban71/z0a','film69/b3'];
  const glyph={
@@ -27,7 +27,7 @@
  G.Q82Glyph=icon;
  const btn=(id,label,cls='',off=false,attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+(off?'disabled ':'')+attrs+'>'+label+'</button>';
  const face=i=>'<img data-face82="'+i+'" src="'+portraitURL72(i)+'" alt="">';
- const actor=(i,cls='')=>'<img data-actor82="'+i+'" class="actor82 '+cls+'" alt="" src="'+(G.Q444Skins?.standing?.(i)||'assets/'+full[i])+'">';
+ const actor=(i,cls='')=>'<img data-actor82="'+i+'" class="actor82 '+cls+'" alt="" src="'+(G.Q444Skins?.standing?.(i)||QPortrait1421.stand(i))+'">';
  const art=id=>id==='mom'?'<img alt="" src="assets/boss.png">':'<canvas width="320" height="320" data-frame788="'+P.hunts[id].art+'" aria-hidden="true"></canvas>';
  const beast='bao-luc-va-nghe-thuat';
  const preview=(id,big=false)=>'<canvas data-look82="'+id+'" width="'+(big?560:250)+'" height="370" aria-hidden="true"></canvas>';
@@ -81,7 +81,7 @@
    banner(cast[owner]+' · '+rarity,name,preview(shown.id,true),goal,
     '<div class="progress85">'+icon(owned?'check':'lock')+progress+meter(have,need)+'</div>'+
     action('p-preview',owned&&hero(owner)?'Mở tủ đồ':'Xem thử'),'dossier85');
-  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Unhi','Giấc Mơ'][k]+'<small>'+tally(of(j))+'</small></span>',
+  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][k]+'<small>'+tally(of(j))+'</small></span>',
    '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
   const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
     '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',

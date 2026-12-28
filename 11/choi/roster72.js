@@ -14,14 +14,14 @@ function showRoster72(d){
   ['Dacol','Ghost Star · Quận 222','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.'],
   ['Bé Hồng','Pháp sư · Chợ Mù','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
   ['BRINGHEAVENTOYOU','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.'],
-  ['An & Unhi','XUÂNVỀ · Tarot','Unhi phóng bài, Q đổi sang An. Nhấn L để phối hợp Director’s Cut.'],
+  ['An & U Nhi','XUÂNVỀ · Tarot','U Nhi phóng bài, Q đổi sang An. Nhấn L để phối hợp Director’s Cut.'],
   ['Giấc Mơ Có Thật','Slime ngoài hành tinh','U gọi sao băng. Q thoát xác bắn tia, đổi L từ Mưa sao băng thành Đảo trọng lực.']
  ];
- const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
+
  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
  const flare=svg('M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z');
  function card(i){
-  return '<button class="heroCard unit72'+(ready(i)?'':' seal75')+'" type="button" id="pick'+i+'" aria-label="'+chars[i].name+(ready(i)?'':' · Chưa mở · '+api.condition(i))+'" style="--hero:'+chars[i].color+'"><img alt="" src="'+portraitURL72(i)+'"><strong>'+bio[i][0]+'</strong>'+svg('M4 12l5 5L20 6')+'</button>';
+  return '<button class="heroCard unit72'+(ready(i)?'':' seal75')+'" type="button" id="pick'+i+'" aria-label="'+chars[i].name+(ready(i)?'':' · Chưa mở · '+api.condition(i))+'" style="--hero:'+chars[i].color+'"><img alt="" src="'+portraitURL72(i)+'"><strong>'+(i===7?'HEAVEN':i===9?'Giấc Mơ':bio[i][0])+'</strong>'+svg('M4 12l5 5L20 6')+'</button>';
  }
  function zone(z){
   return '<section class="zone72" id="zone72-'+z.id+'">'+z.heroes.map(card).join('')+'</section>';
@@ -34,6 +34,7 @@ function showRoster72(d){
    '<button type="button" id="dacolSkin72" hidden aria-label="Chọn trang phục Dacol">'+svg('M8 3 2 6l2 6 3-1v10h10V11l3 1 2-6-6-3c-1 4-7 4-8 0Z')+'<span>Trang phục</span></button>'+
    '<button type="button" id="form72">'+flare+'<span id="formLabel72"></span></button>'+
   '</section><div class="selectActions"><button class="secondary" id="backSelect">Trụ sở</button><button class="primary" id="enterHero">Chọn hợp đồng'+svg('M4 12h16m-7-7 7 7-7 7')+'</button></div></div>';
+ QPortrait1421.fitPicker(d.querySelector('.map72'));
  const showZone=QRooms1392.mount(d.querySelector('.map72'),'map',72,[...d.querySelectorAll('.zone72')],choose);
  let evolved=false,shown=chosen;
  // Display the same two slots as the skill book. Show the second skill
@@ -73,9 +74,9 @@ function showRoster72(d){
   $('dacolSkin72').querySelector('svg').style.display=shown>=6?'none':'';
   $('dacolSkin72').querySelector('span').textContent=shown>=6?'Đấu thử':'Trang phục';
   $('dacolSkin72').setAttribute('aria-label',(shown>=6?'Đấu thử ':'Chọn trang phục ')+c.name);
-  const img=shown>=8?(evolved?(shown===8?'epic/an-idle.webp':'epic/spirit.webp'):portraitURL72(shown)):shown===1&&globalThis.Q15Team?'v10-private/team15/dung.png':shown>=6?'v27/'+c.key+'/'+(evolved?'evolve':'stand')+'.webp':evolved&&shown===0?'v10-private/team15/quai.png':shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
+  const img=QPortrait1421.stand(shown,evolved);
   $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
-  const guest=globalThis.Q16Skins&&(evolved||shown>=3)?Q16Skins.current(shown):globalThis.Q444Skins?.currentGuest?.(shown);
+  const guest=globalThis.Q16Skins?Q16Skins.current(shown):globalThis.Q444Skins?.currentGuest?.(shown);
   if(evolved&&shown===1&&guest==='original'&&globalThis.Q15Team){
    const figure=$('figure72');
    const paint=()=>{
@@ -101,14 +102,15 @@ function showRoster72(d){
    }
   }
   $('stage72').classList.toggle('evolution72',evolved);
-  $('formLabel72').textContent=shown===8?(evolved?'Xem Unhi':'Xem An'):shown===9&&!evolved?'Xem Tâm Linh':evolved?'Về dạng thường':'Xem '+(duyForm994(shown)?.name.toLowerCase()||'tiến hóa');
+  $('formLabel72').textContent=shown===8?(evolved?'Xem U Nhi':'Xem An'):shown===9&&!evolved?'Xem Tâm Linh':evolved?'Về dạng thường':'Xem '+(duyForm994(shown)?.name.toLowerCase()||'tiến hóa');
   $('form72').setAttribute('aria-pressed',String(evolved));
+  const tile=$('pick8');if(tile){const an=shown===8&&evolved;tile.querySelector('img').src=QPortrait1421.icon(8,an);tile.querySelector('strong').textContent=an?'An':'U Nhi'}
   $('job72').textContent=evolved?c.evolution:bio[shown][1];
   if(!evolved&&shown<3)globalThis.Q444Skins?.refresh?.();
   // Use the intact, native-resolution pose. The combat rig is segmented
   // for small, moving sprites and can split the hands at portrait size.
   $('figure72').draggable=false;
-  $('actor72').style.setProperty('--stand16',QRooms1392.scale(shown));
+  $('actor72').style.setProperty('--stand16',QPortrait1421.scale(shown,evolved));
  }
  function choose(i){
   shown=i;evolved=false;
