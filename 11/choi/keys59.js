@@ -210,11 +210,19 @@
  }
 
  window.addEventListener('keydown',e=>{
-  // A visible, focused team sheet owns its region brackets immediately.
-  // Do not let background story/training/coach transitions steal them.
+  // A visible, focused team sheet owns navigation immediately. Background
+  // story/training/coach transitions cannot steal keys from the top sheet.
   const teamSheet=by('doi75');
-  if(teamSheet?.open&&teamSheet.contains(doc.activeElement)&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==='['||e.key===']')){
-   intent();swallow(e);if(!e.repeat)use(by(e.key==='['?'doi75Prev':'doi75Next'));return
+  if(teamSheet?.open&&teamSheet.contains(doc.activeElement)&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   const k=e.key.length===1?e.key.toLowerCase():e.key,row=read(teamSheet);
+   const select=doc.activeElement?.id==='doi75Region';
+   if(select&&['Enter',' ','ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(k)){e.stopImmediatePropagation();return}
+   if(k==='Escape'){intent();swallow(e);if(!e.repeat)teamSheet.close();return}
+   if(k==='Enter'||k===' '){intent();swallow(e);if(!e.repeat)enter(row);return}
+   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(k)){
+    intent();swallow(e);walk(teamSheet,row,k,e.shiftKey);return
+   }
+   if(row.map.has(k)){intent();swallow(e);if(!e.repeat)use(row.map.get(k));return}
   }
   if(G.Q30Coach?.key(e)||G.Q30Scene?.key(e))return;
   if(by('gift11')?.open||by('book18')?.open)return;
