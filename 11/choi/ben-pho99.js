@@ -1369,7 +1369,7 @@ function frame(state,dt){
  if(view==='intro'&&g.intro<0){
   crossing(clamp(1+g.intro/5.6,0,1));c.restore();return
  }
- scenery();window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low});incense();if(!reduce&&!day)splashes();
+ scenery();window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low,project});incense();if(!reduce&&!day)splashes();
  if(g.dest&&view==='walk'){
   const p=project(g.dest.x,g.dest.z);oval(p.x,p.y,24+sin(t*7)*4,8,'#ffe2a6a8',2)
  }

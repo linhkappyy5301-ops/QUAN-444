@@ -182,7 +182,7 @@
      s.onload = () => resolve(G.V10District);
      s.onerror = () => reject(new Error('Missing district.js'));
      const district=src('district.js');
-     s.src = district===base+'district.js'?district+'?v=10272':district;
+     s.src = district===base+'district.js'?district+'?v=1410':district;
      D.head.append(s);
    });
  }

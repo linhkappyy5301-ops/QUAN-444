@@ -1,6 +1,15 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.0.4** · Bản thử nghiệm · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.1.0** · Đánh bóng Quận 444 · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+
+## 14.1.0 · Nhịp sống và màn hình gọn
+
+- Đảo 08: đò đi vào cùng luồng nước, dừng tại bến, cư dân vẫy tay/bốc dỡ rồi đò đi. Lịch đò và tín hiệu bến chỉ là chuyển động hình ảnh, không tiêu lượt, không thay nhiệm vụ, không ảnh hưởng nhịp truyện.
+- Phường Rỉ Sét: quạt quay trong chính khung đã vẽ, hơi nước ở mặt bằng và người quen làm việc trên phố. Bến Hàm Cá: móc cẩu, dây và kiện hàng di chuyển; mặt nước phản chiếu, người khuân hàng có nhịp dừng/đi. Dùng nguyên tranh khắc mực và rig cư dân.
+- Đi phố giữ cache tối đa 120 ô cư dân nhỏ, giảm người qua đường nền ở hai khu có hoạt động riêng. Không tải thêm ảnh; chế độ giảm chuyển động giữ cảnh tĩnh.
+- Trong trận, băng máu, Tốc chiến, điều kiện và hiệu ứng xếp theo thứ tự; bật Màn hình Gọn để tên bài nhạc tự nhường chỗ khi có thông báo. Không đổi âm thanh, sát thương, nút điều khiển.
+- Giữ toàn bộ thay đổi 14.0.4: sáu khu, chân dung đồng đều, Unhi → An trong một ô, giữ vòng xem 9 giây ở 24 FPS. Không thêm nhân vật chơi được.
+- Cài đặt → Mã chuyển máy → Tải tệp lưu/Mở tệp lưu. Tệp chứa tiến độ chứ không phải tài khoản đăng nhập máy chủ. Giữ sao lưu trước khi xác nhận và dùng Khôi phục nếu nhập nhầm. Không tự đồng bộ giữa hai tên miền; người chơi cần tự xuất/nhập một lần.
 
 ## Xếp đội
 
@@ -65,6 +74,7 @@ Khi có Playwright và Chromium, chạy thêm các bài kiểm tra trình duyệ
 ```sh
 node tests/dao1402.cjs
 node tests/doi1403.cjs
+node tests/polish141.cjs # chuyển 14.0.4 → 14.1.0; phố, đảo và HUD trên 3 khung hình
 bash tests/chay.sh
 bash tests/chay.sh epic139 nhip1393 lenh140
 python3 -m http.server 8000

@@ -134,6 +134,21 @@ const q444DrawAir08 = (() => {
 ;
 // Đảo 08 • Street traffic. All distances use the original oblique lots and bridge profiles.
 // The cycle clock is driven by the main view. Pausing, zooming and playback need no shared state.
+// 14.1 · A real little tide schedule: arrive, dwell while the quay works,
+// leave, then disappear behind the shipping lane. Shared only by the ink layers.
+const quay141=t=>{
+ const phase=((t+2)%38+38)%38;
+ const ease=u=>(u=Math.max(0,Math.min(1,u)),u*u*(3-2*u));
+ let u=0,facing=1;
+ const state=phase<7?'arriving':phase<19?'docked':phase<29?'leaving':'away';
+ if(state==='arriving')u=ease(phase/7);
+ else if(state==='docked'){u=1;if(phase>16)facing=1-2*ease((phase-16)/3)}
+ else if(state==='leaving'){u=1-ease((phase-19)/10);facing=-1}
+ const x=705+151*u-20*u*u-(state==='leaving'?105*ease((phase-25)/4):0);
+ const y=684-58*u-42*u*u+(state==='leaving'?30*ease((phase-25)/4):0);
+ return {phase,state,u,x,y,facing,size:1.25-.61*u,
+  alpha:state==='away'?0:state==='arriving'?ease(phase/1.3):state==='leaving'?ease((29-phase)/2):1};
+};
 var drawCrowd=(()=>{
  const {sin,cos,hypot,PI,abs,min,max}=Math,tau=PI*2,pitch=.478,roads=[],people=[]
  // Segments retain their terrain elevation so a step up an arch is still a forward step.
@@ -247,7 +262,7 @@ var drawCrowd=(()=>{
    g.translate(.17*dx*w,bob)
    const arm=(s,near)=>{
      const x0=s*(1.41-profile*.58),el=x0-s*.91*a*dx+dx*.18
-     const greet=near&&!light&&(p.id===12||p.id===13)?(1-w)*(.91+.09*sin(16*t)):0
+     const greet=near&&(pose.wave||!light&&(p.id===12||p.id===13))?(1-w)*(.91+.09*sin(16*t)):0
      const wrist=x0-s*1.57*a*dx+dx*.55+s*greet*1.54,level=-4.72-abs(a)*.45-s*.48*a*dy-4.89*greet
      limb(x0,-7.85,el,-6.25,wrist,level,1.75,ink)
      if(near)limb(x0,-7.85,el,-6.28,wrist,level,.78,coat)
@@ -284,7 +299,18 @@ var drawCrowd=(()=>{
    if(mask)g.restore()
  }
  return function drawCrowd(g,t){
-   const frame=people.map(p=>pose(p,t)).sort((a,b)=>a.y-b.y)
+   const frame=people.map(p=>pose(p,t));
+   // Three anonymous workers use the same resident silhouettes. A wave on
+   // arrival, two steps to collect a load while moored, then back to their posts.
+   const q=quay141(t),meet=q.state==='docked',wave=q.state==='arriving'||q.state==='leaving';
+   const task=meet?Math.sin(Math.PI*Math.min(1,(q.phase-7)/12)):0;
+   const at=[[668,555,0,12,2],[740,539,1,13,4],[1037,529,2,12,0]];
+   for(const [x,y,i,id,gear] of at){
+    const p={id,key:66+i,tone:[5,2,7][i],gear,k:1.08};
+    frame.push({p,x:x+(i%2?-1:1)*task*(i===1?14:8),y:y+task*2,k:p.k,dx:i===1?-1:1,dy:.18,
+      phase:q.phase*4+i,weight:meet&&task>.18?.72:0,wave})
+   }
+   frame.sort((a,b)=>a.y-b.y);
    for(const citizen of frame)paint(g,citizen,t)
  }
 })();
@@ -328,12 +354,12 @@ var drawTide=(()=>{
      g.fillRect(px,py,extent,.94+.37*wave)
    }
  }
- function vessel(g,ships,t,x,y,angle,k,skiff,p,sail,opacity=1){
+ function vessel(g,ships,t,x,y,angle,k,skiff,p,sail,opacity=1,facing=1){
    let lift=k*(.97*sin(t*1.81+p)+.58*sin(t*2.72-1.9*p))
    let pitch=angle+.022*cos(t*1.84+p)+.012*sin(t*2.81-.25*p)
    let lx=skiff?-26:-9
    // Distorted wake and broken reflections stay horizontal even as the hull pitches.
-   g.save();g.translate(x,y+lift);g.scale(k,k)
+   g.save();g.translate(x,y+lift);g.scale(k*(facing<0?-1:1)*Math.max(.6,Math.abs(facing)),k)
    glints(g,lx,9,20,skiff?22:38,t,p,'#ff9936',.86*opacity,skiff?11:18)
    if(!skiff)glints(g,20,9,14,21,t,p+1.76,'#f3bc53',.66*opacity,12)
    g.rotate(pitch)
@@ -372,6 +398,7 @@ var drawTide=(()=>{
    for(let j=0;j<anchored.length;j++){
      const [x,y,a,k,skiff,d,p]=anchored[j]
      if(arrival!=null && x>670 && x<1010)continue
+     if(arrival==null && x===854)continue // the scheduled launch now uses this berth
      const drift=sin(.34*t+p),slack=cos(.41*t+p)
      vessel(g,ships,t,x+d*drift,y+d*.23*slack,a+.035*slack,k,skiff,p,false)
    }
@@ -392,6 +419,18 @@ var drawTide=(()=>{
      g.restore()
      return
    }
+   const q=quay141(t);
+   if(q.alpha>0){
+    vessel(g,ships,t,q.x,q.y,-.08-.26*q.u,q.size,0,4,
+      q.state!=='docked',q.alpha,q.facing);
+    // A brass signal on the established quay; a calm green light means docked,
+    // amber means manoeuvring. Never alter the green eye or its click targets.
+    const light=q.state==='docked'?'#b5e850':'#f3ac48';
+    g.save();g.globalAlpha=.65+.21*sin(t*3);
+    g.fillStyle='#15120d';g.fillRect(742,526,4,12);
+    g.fillStyle=light;g.fillRect(742.7,525,2.6,4.2);
+    glints(g,744,539,12,14,t,2.4,light,.3,4);g.restore();
+   }
    // The low shipping lane passes the piers in front, fading only into the
    // near silhouettes of the dark corner winches. Keep hulls above the HUD.
    for(let j=0;j<traffic.length;j++){
@@ -408,7 +447,9 @@ var drawTide=(()=>{
        // Clip to the foreground at either bank and dim each departing lantern.
        g.beginPath();g.rect(111,600,1375,152);g.clip()
      }
-     vessel(g,ships,t,x,y,-.043*z+.026*cos(x*.011+j),k,skiff,37+8*j,true,near)
+     // Two traffic lanes never paint on top of a launch in the foreground.
+     const avoid=q.alpha?1-q.alpha*(1-sm((Math.hypot(x-q.x,(y-q.y)*2)-70)/44)):1;
+     if(avoid>.015)vessel(g,ships,t,x,y,-.043*z+.026*cos(x*.011+j),k,skiff,37+8*j,true,near*avoid)
      g.restore()
    }
    g.restore()
@@ -591,6 +632,7 @@ const life=(()=>{
   drawTide(g,t,ships,arrival);drawCrowd(g,t);drawAir(g,t)
   g.restore()
  }
+ life.quaySchedule=quay141
  life.watcher=watcher
  return life
 })();

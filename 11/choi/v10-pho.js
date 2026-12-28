@@ -170,10 +170,9 @@
    fill(c,i,-115,3,3,'#b37943')
   }
   bar(-47,-148,40,-148,5);bar(-49,-103,43,-103,6);
-  bar(174,-191,174,-123,1);bar(181,-191,181,-123,1);
-  fill(c,169,-128,18,15,'#160e0d');fill(c,172,-126,11,6,'#bc7136');
-  c.beginPath();c.moveTo(178,-114);c.bezierCurveTo(178,-103,151,-94,181,-90);
-  c.lineTo(188,-98);c.lineWidth=6;c.strokeStyle='#100c09';c.stroke();
+  // Hoist, cable and cargo are drawn once per live frame below, not baked
+  // into this backdrop which is cached whenever the player stands still.
+  fill(c,169,-195,18,6,'#160e0d');fill(c,172,-194,11,2,'#bc7136');
   shine(c,3,-213,28,28,'#fb612aa4');fill(c,0,-216,6,6,'#ffaf67');
   c.restore()
  }
@@ -280,36 +279,156 @@
  }
  // People going about their business behind the interactable residents.
  // Small cached poses keep the crowd inexpensive on mobile.
- const walkers=new Map();
- function pedestrian(c,x,y,h,i,t,dir,reduce){
-  const frame=reduce?12:floor((t*7/(PI*2)%1)*12),key=(i%10)*16+frame;
+ const walkers=new Map(),MAX_WALKERS=120;
+ let haze;
+ const ambientStats={zone:-1,draws:0,residents:0,machinery:0,steam:0};
+ const ease=u=>(u=clamp(u),u*u*(3-2*u));
+ function pedestrian(c,x,y,h,i,t,dir,reduce,walking=true,alpha=.68){
+  const frame=reduce?0:floor((t*7/(PI*2)%1)*12),key=[i,walking&&!reduce?1:0,frame].join('/');
   let cell=walkers.get(key);
   if(!cell){
-   cell=document.createElement('canvas');cell.width=80;cell.height=104;
+   // Recycle one small sprite surface, never keep a canvas per person per zone.
+   if(walkers.size>=MAX_WALKERS){
+    const old=walkers.keys().next().value;cell=walkers.get(old);walkers.delete(old);
+    cell.width=80;
+   }else{cell=document.createElement('canvas');cell.width=80;cell.height=104}
    const g=cell.getContext('2d');
-   G.V10Residents.draw(g,40,101,95,i%10,frame*PI/42,!reduce,1);
+   G.V10Residents.draw(g,40,101,95,i,frame*PI/42,walking&&!reduce,1);
    walkers.set(key,cell);
-  }
-  c.save();c.translate(x,y);c.scale(dir,1);c.globalAlpha=.68;
+  }else{walkers.delete(key);walkers.set(key,cell)}
+  c.save();c.translate(x,y);c.scale(dir,1);c.globalAlpha*=alpha;
   c.drawImage(cell,-.421*h,-1.06*h,.842*h,1.094*h);c.restore()
  }
- function people(c,{W:w,H:h,t,plane:p,camX:x,zoom,zone,reduce,low}){
+ // Shared small plume. Its colour follows the district, the texture remains
+ // the same worn print: no DOM overlay, no new image requests or gameplay RNG.
+ function plume(c,p,phase,color,small){
+  if(!haze){
+   haze=document.createElement('canvas');haze.width=haze.height=64;
+   const b=haze.getContext('2d'),g=b.createRadialGradient(31,35,3,32,32,30);
+   g.addColorStop(0,'#f0d9ab99');g.addColorStop(.42,'#d8c9b04c');g.addColorStop(1,'#a3b8a600');
+   b.fillStyle=g;b.fillRect(0,0,64,64);
+  }
+  for(let j=0;j<(small?3:5);j++){
+   const u=(phase+j*.19)%1,k=p.k*(14+u*40),a=(1-u)*ease(u/.14);
+   c.globalAlpha=.46*a;
+   c.drawImage(haze,p.x+sin(u*6.2+phase)*18*p.k-k,p.y-(u*92+12)*p.k-k,k*2,k*2);
+  }
+  c.globalAlpha=1;
+  const g=c.createLinearGradient(p.x,p.y-20*p.k,p.x,p.y+2*p.k);
+  g.addColorStop(0,color+'00');g.addColorStop(1,color+'70');
+  fill(c,p.x-3*p.k,p.y-20*p.k,6*p.k,22*p.k,g);
+ }
+ function hoist(c,s){
+  const {W:w,plane:p,camX:x,t,reduce}=s;
+  const k=min(p/345,w/1040,1.22);
+  // Match the exact crane anchor in wharf(). Pause while a crate is being
+  // handled, lift, travel up, lower and pause; do not move the factory itself.
+  const u=reduce?0:(t%16)/16,load=u>.08&&u<.83;
+  const motion=ease((u-.09)/.28)*(1-ease((u-.51)/.3));
+  const top=-192,hook=-104-motion*48,sway=reduce?0:sin(2*PI*u)*4;
+  c.save();c.translate(w*.066-x*.031,p*.887);c.scale(k,k);
+  c.strokeStyle='#100c09';c.lineWidth=3;
+  for(let q of [174,181]){
+   c.beginPath();c.moveTo(q,top);c.lineTo(q+sway,hook);c.stroke();
+   c.strokeStyle='#b07b45';c.lineWidth=1;c.stroke();c.lineWidth=3;c.strokeStyle='#100c09';
+  }
+  const a=178+sway;
+  fill(c,a-9,hook-5,18,13,'#160e0d');fill(c,a-6,hook-3,11,6,'#bc7136');
+  c.beginPath();c.moveTo(a,hook+8);c.bezierCurveTo(a,hook+19,a-22,hook+29,a+3,hook+26);
+  c.lineTo(a+8,hook+17);c.lineWidth=5;c.strokeStyle='#100c09';c.stroke();
+  if(load||reduce){
+   c.beginPath();c.moveTo(a,hook+22);c.lineTo(a-19,hook+35);c.lineTo(a+19,hook+35);c.closePath();
+   c.lineWidth=1.3;c.strokeStyle='#c09656';c.stroke();
+   fill(c,a-20,hook+35,40,23,'#18100b');fill(c,a-18,hook+36,36,20,'#66472d');
+   fill(c,a-18,hook+36,36,2,'#b18a55');
+   for(let j=-16;j<16;j+=6)fill(c,a+j,hook+39,1,15,'#382511');
+   for(let j of [-14,13]){fill(c,a+j,hook+35,3,23,'#2b2117');fill(c,a+j+1,hook+36,1,20,'#c19161')}
+  }
+  c.restore();ambientStats.machinery++;
+  // Softly broken reflections move independently of cached island print.
+  c.save();c.beginPath();c.rect(0,p*.745,w,p*.255);c.clip();
+  for(let i=0;i<(s.low?8:16);i++){
+   const y=p*.75+(i%4)*p*.053,xx=w*.5+(i*119-x*.15)%w;
+   c.globalAlpha=.16+.09*sin(t*2+i);
+   fill(c,xx+sin(t*.8+i)*10,y,16+(i%3)*9,1.1,'#c5c18a');
+  }
+  c.restore();
+ }
+ function spinningFan(c,s){
+  const b=muralBox(s);
+  // The fan is already printed at (1112,208) in market.webp. Repaint only
+  // within its own dark hub; respect the same flipped tile and crop.
+  const y=(208-b.top)*b.scale;
+  if(y<0||y>s.plane)return;
+  for(let i=floor(-b.start/b.span);b.start+i*b.span<s.W;i++){
+   const flip=i%2!==0,xx=b.start+i*b.span+(flip?1580-1112:1112-20)*b.scale;
+   const r=12*b.scale;if(xx+r<0||xx-r>s.W)continue;
+   c.save();c.translate(xx,y);c.scale(flip?-b.scale:b.scale,b.scale);
+   c.beginPath();c.arc(0,0,12,0,PI*2);c.clip();
+   c.fillStyle='#25231a';c.fillRect(-13,-13,26,26);
+   c.rotate(s.reduce?0:s.t*2.1);
+   for(let j=0;j<6;j++){
+    c.rotate(PI/3);c.fillStyle='#8f7750';
+    c.beginPath();c.moveTo(2,-2);c.lineTo(11,-5);c.lineTo(10,1);c.lineTo(4,4);c.closePath();c.fill();
+    c.fillStyle='#c09c65';c.fillRect(6,-3,5,1);
+   }
+   c.fillStyle='#2c2417';c.beginPath();c.arc(0,0,3.6,0,PI*2);c.fill();
+   c.restore();ambientStats.machinery++;
+  }
+ }
+ function localLife(c,s,small){
+  const {project,zone,W:w,t,reduce}=s;
+  if(!project||![1,3].includes(zone))return;
+  if(zone===1)hoist(c,s);
+  else if(request('market'))spinningFan(c,s);
+  const sites=zone===1?
+   [[-410,-274],[337,-280],[951,-280]]:
+   [[-867,-266],[458,-270],[711,-260]];
+  for(let i=0;i<sites.length;i++){
+   if(small&&i===2)continue;
+   const a=project(sites[i][0],sites[i][1],40);
+   if(a.x< -60||a.x>w+60)continue;
+   plume(c,a,(t*.19+i*.31)%1,zone===1?'#a5a98b':'#e1af66',small);ambientStats.steam++;
+  }
+  if(!G.V10Residents)return;
+  // Service NPC positions and triggers remain unchanged. Background shifts
+  // use the existing anonymous resident rigs, scaled by native projection.
+  const routes=zone===1?
+    [[-462,-247,142,9,0],[-82,-250,95,5,3],[658,-235,145,22,7]]:
+    [[-799,-246,115,10,0],[310,-246,78,1,5],[768,-236,108,20,9]];
+  for(let i=0;i<routes.length;i++){
+   const [home,z,span,id,offset]=routes[i],u=reduce?0:((t+offset)%18)/18;
+   const out=ease((u-.12)/.23)*(1-ease((u-.58)/.22)),dir=u<.58?1:-1;
+   const moving=!reduce&&(u>.12&&u<.35||u>.58&&u<.80);
+   const q=project(home+span*out,z+9*out),height=(i===1?91:106)*q.k;
+   if(q.x< -height||q.x>w+height)continue;
+   shine(c,q.x,q.y,16*q.k,5*q.k,'#070602bc');
+   pedestrian(c,q.x,q.y,height,id,t,dir,reduce,moving,.94);
+   ambientStats.residents++;
+  }
+ }
+ function people(c,s){
   if(!G.V10Private)return;
-  const small=low||w<660;
-  const k=min(1.5,max(.68,zoom*.94));
+  const {W:w,H:h,t,plane:p,camX:x,zoom,zone,reduce,low}=s;
+  const small=low||w<660,k=min(1.5,max(.68,zoom*.94));
+  ambientStats.zone=zone;ambientStats.draws++;ambientStats.residents=ambientStats.machinery=ambientStats.steam=0;
   c.save();
   try{
+   localLife(c,s,small);
    for(let i=0;i<12;i++){
     const pos=w*.5+(263*i-1390-x)*.79;
     if(pos< -100||pos>w+100)continue;
     shine(c,pos,p+11,96,23,'#ecc34438');
-    if(!small){
+    if(!small&&zone!==1&&zone!==3){
      const u=(t*.23+i*.271)%1;
      shine(c,pos+sin(u*6)*16,p-91*u,21+u*36,21+40*u,'#e2d8b116')
     }
    }
    if(!G.V10Residents)return;
-   for(let i=0;i<(small?8:16);i++){
+   // Let the working residents be readable. Avoid doubling the existing
+   // anonymous street traffic in these two districts.
+   const n=zone===1||zone===3?(small?6:10):(small?8:16);
+   for(let i=0;i<n;i++){
     const dir=i%2===0?1:-1;
     const pos=w*.5+((i*451+12000+t*dir*(i%3*7+24))%3000-1500-x)*.774*zoom;
     if(pos< -70||pos>w+70)continue;
@@ -319,16 +438,21 @@
    }
   }finally{c.restore()}
  }
- function mural(c,s,front){
-  const {W:w,H:h,plane:p,camX:x,zone,day,zoom}=s;
+ function muralBox(s){
+  const {W:w,H:h,plane:p,camX:x,zone,zoom}=s;
   const cut=[619,622,566,552,622][zone]||620;
-  // Anchor the curb to the floor. On wide displays cut sky only, preserving
-  // the painted landmarks between rows 260 and 550. Tile beyond that.
   const target=max(w*1.04,h*1.36)*(1+.24*(zoom-1));
   const height=max(cut-260,min(cut,(p+1)*1560/target));
   const tw=(p+1)*1560/height,start=(w-tw)*.5-x*.32;
+  return {top:cut-height,height,span:tw,start,scale:(p+1)/height};
+ }
+ function mural(c,s,front){
+  const {W:w,H:h,plane:p,camX:x,zone,day,zoom}=s;
+  // Anchor the curb to the floor, preserving landmarks between rows 260 and
+  // 550. The live fan uses the same crop and mirrored tile geometry.
+  const b=muralBox(s);
   fill(c,0,0,w,p+2,'#0d0c08');
-  band(c,front,cut-height,height,start,0,tw,p+1,w,true);
+  band(c,front,b.top,b.height,b.start,0,b.span,p+1,w,true);
   if(zone!==2){
    if(day){
     c.globalAlpha=1-dusk;
@@ -368,5 +492,5 @@
   finally{c.restore()}
  };
  if(G.V10Private)request('pho');
- G.V10Pho=Object.freeze({light,paving,bounce,bank,stride:295*.218*2,figure:.86,people,scenery,name:label,get stats(){return {version,dusk,errors}}});
+ G.V10Pho=Object.freeze({light,paving,bounce,bank,stride:295*.218*2,figure:.86,people,scenery,name:label,get stats(){return {version,dusk,errors}},get ambient(){return {...ambientStats,cachedWalkers:walkers.size}}});
 })();
