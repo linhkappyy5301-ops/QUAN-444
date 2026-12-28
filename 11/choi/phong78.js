@@ -37,16 +37,18 @@ if(typeof hitBoss==='function'){const big=hitBoss;hitBoss=function(n,own=true,..
 if(typeof ldDeploy==='function'){const go=ldDeploy;ldDeploy=function(){S=read();return go.apply(this,arguments)}}
 
 // ---------- Người trong dãy phòng ----------
-const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
-const SIGN=[null,null,null,'CHỢ MÙ','CỐNG NGẦM','QUẬN 222','CHỢ MÙ','PHỈ THÚY'];
-const guests=[6,3,7,4,5];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
+const SIGN=[null,null,null,'CHỢ MÙ','CỐNG NGẦM','QUẬN 222','CHỢ MÙ','PHỈ THÚY','XUÂNVỀ','BẾN TÀU'];
+const guests=[8,6,3,7,9,4,5];
 const LINES=[
  null,null,null,
  ['Tôi điểm danh cả lúc tan trường. Dạo này sợ đếm thiếu.','Phi dao thì dễ. Khó là giữ cho tụi nhỏ đừng bắt chước.','Hôm qua lớp đủ mặt. Sáng nay trên bảng dư một cái tên.'],
  ['Đừng thổi tắt đèn. Tôi đang đếm thiêu thân.','Chúng bay theo đèn. Từ dưới cống lên đây, tôi chưa đốt đèn lần nào.','Lạ thật. Tắt đèn rồi, cái bóng của tôi vẫn còn.'],
  ['Duy, đừng rap hết câu. Chừa một nhịp cho tao.','Hai tiếng đầu là tao gõ. Tiếng thứ ba ở dưới cầu.','Cửa sổ khóa trong. Dấu giày ở ngoài. Mình ở tầng mấy?'],
  ['Thầy đi đâu cũng được. Thầy nói mấy giờ về đi.','Còn cái ghế. Để con chừa cho thầy nha.'],
- ['Anh vô trước đi. Em bè cho.','Em gõ nhỏ thôi. Anh nghe tiếng trong vách trả lời hông?']
+ ['Anh vô trước đi. Em bè cho.','Em gõ nhỏ thôi. Anh nghe tiếng trong vách trả lời hông?'],
+ ['Uni trải bài ở trụ sở. Bên Mỹ, An vừa hô máy chạy.','Rút trúng lá Tháp rồi. An ơi, cắt cảnh lẹ!'],
+ ['Cái đồng hồ đứng im. Mấy ngôi sao bên trong vẫn trôi.','Dưới lớp thạch, bốn con mắt cùng chớp.']
 ];
 // Bộ ba: câu riêng khi đứng trước thanh luyện chiêu (không thay câu chuyện trong interface57).
 const TRAIN=[
@@ -55,6 +57,7 @@ const TRAIN=[
  ['Luyện thì được, nhưng chừa vài lọ tiêu bản cho Xưởng Sắt nha.','Em ghi lại từng cấp. Lỡ mai đánh hụt thì biết sai ở đâu.']
 ];
 function art(i){
+ if(i>=8)return portraitURL72(i);
  if(i>=6)return 'v27/'+chars[i].key+'/stand.webp';
  if(!G.Q16Skins&&i===3&&G.Q995Jet?.worn())return G.Q995Jet.standee()||'assets/duo72/thien.idle.webp';
  if(i===5)return G.Q16Skins?'assets/ghost/idle.webp':'assets/'+(G.Q444Skins?.dacolFile?.('idle')||'ghost/idle.webp');

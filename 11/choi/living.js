@@ -25,7 +25,7 @@ const LD_CARDS=[
  {id:'trang',name:'Thạch Anh Trắng',kind:'Sắt',power:7,art:'linh-evo-face',rarity:'S'},
  {id:'kinh',name:'Kính Gỉ',kind:'Điện',power:6,art:'npc-mai',rarity:'A'}
 ];
-const LD_DEFAULT=()=>({xp:0,coins:120,wound68:0,crystals:0,research:0,completed:0,trust:{},rival:0,discovered:[],cards:['duy','dung','linh'],equipment:['medkit'],upgrades:[0,0,0,0,0,0,0,0],history:[],duels:0,aid:true,voice:false});
+const LD_DEFAULT=()=>({xp:0,coins:120,wound68:0,crystals:0,research:0,completed:0,trust:{},rival:0,discovered:[],cards:['duy','dung','linh'],equipment:['medkit'],upgrades:Array(10).fill(0),history:[],duels:0,aid:true,voice:false});
 let LD=LD_DEFAULT();
 function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;for(let k of ['xp','coins','crystals','research','completed','duels','lastSignal25','genLevel26','met27'])if(Number.isFinite(raw[k]))d[k]=Math.max(0,Math.floor(raw[k]));d.wound68=[10,20].includes(raw.wound68)?raw.wound68:0;d.rival=Number.isFinite(raw.rival)?Math.max(-5,Math.min(5,Math.floor(raw.rival))):0;for(let n of LD_NPCS)d.trust[n.id]=Math.max(0,Math.min(10,Math.floor(+raw.trust?.[n.id]||0)));for(let k of ['discovered','history'])if(Array.isArray(raw[k]))d[k]=raw[k].filter(x=>typeof x==='string').slice(-100);if(Array.isArray(raw.cards))d.cards=[...new Set([...d.cards,...raw.cards.filter(id=>LD_CARDS.some(c=>c.id===id))])];if(Array.isArray(raw.equipment))d.equipment=[...new Set([...d.equipment,...raw.equipment.filter(id=>['medkit','armor','lens','boots'].includes(id))])];if(Array.isArray(raw.upgrades))d.upgrades=d.upgrades.map((_,i)=>Math.max(0,Math.min(5,Math.floor(+raw.upgrades[i]||0))));d.aid=raw.aid!==false;if(raw.roster75?.v===1)d.roster75=raw.roster75;if(raw.hem78?.v===1)d.hem78=raw.hem78;
  if(raw.missions82?.v===1)d.missions82=raw.missions82;
@@ -62,7 +62,7 @@ function ldKeepRoster11(store,now){
    const r=disk.roster75&&typeof disk.roster75==='object'?disk.roster75:(disk.roster75={v:1});
    const join=k=>r[k]=[...new Set([...(Array.isArray(r[k])?r[k]:[]),...(mine[k]||[])])];
    join('joined');join('voices');
-   for(const k of ['scans','rites','hong11','khoi11'])r[k]=Math.max(+r[k]||0,+mine[k]||0);
+   for(const k of ['scans','rites','hong11','khoi11','takes139','stars139'])r[k]=Math.max(+r[k]||0,+mine[k]||0);
    const merged=JSON.stringify(disk);
    if(merged!==now)store.setItem(ldKey11,merged);
   }

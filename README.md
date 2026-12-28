@@ -1,6 +1,13 @@
-# QUẬN 444 · 13.8
+# QUẬN 444 · 13.9
 
-[Chơi bản 13.8](https://linhkappyy5301-ops.github.io/QUAN-444/11/)
+[Chơi bản 13.9](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1390) · [Đấu thử cả hai nhân vật](https://linhkappyy5301-ops.github.io/QUAN-444/11/?v=1390&thu=epic)
+
+## 13.9 (28/12/2026)
+
+- **An & Uni** cùng chiếm một vị trí ở XUÂNVỀ. Uni dùng Trăng giả và Tòa tháp. Q gọi An dùng Jump Cut và Retake. L phối hợp Director’s Cut. Muốn tuyển, thắng 3 kèo săn từ hạng D, mỗi kèo quét trúng và ra chiêu thành công.
+- **Giấc Mơ Có Thật** ở Bến tàu. Slime dùng Hú sao băng và Sóng thạch. Q thoát xác để dùng Tia xuyên và Tâm chấn. L gọi Mưa sao băng. Muốn tuyển, thắng 3 kèo săn từ hạng D, mỗi kèo tiến hóa ít nhất một lần.
+- Hai nhiệm vụ Sử thi cộng dồn riêng, có thể cùng tiến trong một kèo. Đấu thử và Đấu trường không cộng tiến độ. BRINGHEAVENTOYOU giữ nguyên ở Phỉ Thúy.
+- J đánh, K né, U và I dùng chiêu. Trong kèo săn, mở I tại Xưởng Sắt. Q cần đủ lực và 4 lần đánh trúng, đổi dạng tối đa 9 giây. L tốn 32 EN, hồi 12 giây trong kèo săn và 4 giây khi tập. Điện thoại chạm nút ngôi sao để dùng L.
 
 ## 13.8 (25/12/2026)
 

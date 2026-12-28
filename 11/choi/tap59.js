@@ -10,7 +10,7 @@
  let saved=null, bar=null, meter=null, stats=null, faces=[];
  const samples=Object.freeze(['vo','mai','kim','nhieu']);
  const combos={thien:'Phi dao → Xuyên ảnh',khang:'Thả bướm → Lên đèn',ghost:'Mất Sóng → Nanh Bạc → Siết Bóng'};
- const durations=[[1.5,1.5],[3.6,0],[1.5,0],[1.5,1.5],[1.5,3.6],[2.5,1.5],[2.9,2.35],[4.375,3.75]];
+ const durations=[[1.5,1.5],[3.6,0],[1.5,0],[1.5,1.5],[1.5,3.6],[2.5,1.5],[2.9,2.35],[4.375,3.75],[2.4,3.2],[2.8,3.2]];
  const tips=[
   'Đột kích lao tới địch xa nhất, Giáng Trảo nhảy xuống địch mạnh nhất.',
   'Mượn 4 mẫu quái. Đổi mẫu rồi gọi ra phụ một tay.',
@@ -19,7 +19,9 @@
   'Thả bướm gieo bùa rồi Lên đèn cho nổ. Gọi xác ra phụ một tay.',
   'Ngưng bắn 1,5 giây để đòn sau đau gấp đôi. Đủ ba dấu thì Siết Bóng.',
   'Đặt ghế bằng U. Về ghế khi đèn thứ tư sáng để dùng lại Cắn bóng.',
-  'Đặt bè bằng U rồi đánh theo bốn phách để mở mặt nạ và bay.'
+  'Đặt bè bằng U rồi đánh theo bốn phách để mở mặt nạ và bay.',
+  'Q đổi vai · L phối hợp Director’s Cut.',
+  'U hú gọi sao · Q thoát xác · L mưa sao băng.'
  ];
  function cooldowns(i=active){
   const kit=G.Q82Combat;

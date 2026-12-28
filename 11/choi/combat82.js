@@ -9,7 +9,7 @@
   ['Thạch Anh Trắng','Đổi tinh thể'],
   ['Ẩn mình','Xuyên ảnh'],
   ['Lên đèn','Gọi xác'],
-  ['Mất Sóng','Siết Bóng'],['Chừa chỗ','Cắn bóng'],['Bè cho anh','Đàn rơi']
+  ['Mất Sóng','Siết Bóng'],['Chừa chỗ','Cắn bóng'],['Bè cho anh','Đàn rơi'],['Trăng giả','Tòa tháp'],['Hú sao băng','Sóng thạch']
  ];
  const base=(hero,index)=>native[hero]?.[index]||'';
  const samples=Object.freeze(Object.fromEntries([

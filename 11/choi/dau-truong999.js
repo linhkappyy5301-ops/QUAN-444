@@ -35,7 +35,8 @@ nav.insertBefore(openBtn,prefs);
  for(const sh of D.styleSheets){try{walk(sh.cssRules)}catch{}}
 })();
 
-const N=8,HEROES=[0,1,2,3,4,5,6,7];
+// Đội người chơi dùng danh sách đã đăng ký, đội máy chỉ lấy người có bộ chiêu AI.
+const HEROES=chars.map((_,i)=>i);
 // Đội đối thủ luôn mạnh gấp đôi sức mạnh hiện tại của đội trưởng người chơi
 // (máu tối đa và công sau mọi nâng cấp của chế độ chính). Con số này KHÔNG hiện cho người chơi.
 const POWER=2;
@@ -173,7 +174,7 @@ function makeFoe(id,slot){
   body:{x:best.x,y:best.y,z:0,vx:0,vy:0,face:-1,dx:-1,dy:0,ground:true,attack:0,inv:0,frame:0,trail:[],t:9,max:0,dash:0}};
 }
 
-// Đội của người chơi được mượn đủ sáu người trong đấu trường. Không đổi hồ sơ tuyển người.
+// Đổi vị trí trong đấu trường không đổi hồ sơ tuyển người.
 const crew0=crew72;
 crew72=function(i){if(A.live&&i===A.team[0])return A.team.slice(1);return crew0.apply(this,arguments)};
 const reset0=reset;
@@ -548,7 +549,7 @@ function screenMatch(){
  clearTimeout(matchTimer);
  // Đã bốc thì giữ nguyên đối thủ và bản đồ cho tới khi vào trận. Không đổi đối thủ.
  if(!A.drawn){
-  const m=pickMap(),foes=shuffle(HEROES.slice(0,6)).slice(0,3);
+  const m=pickMap(),foes=shuffle(KITS.map((_,i)=>i)).slice(0,3);
   A.drawn={zone:m.zone,theme:m.theme,name:m.name,foes,skins:foes.map(pickSkin),team:rnd(TEAMNAMES),rank:myRank()};
  }
  const m=A.drawn;

@@ -104,6 +104,9 @@ function q4Use(index){
  const perform=()=>trySkill(index,s);
  const ok=fx?fx.skill(index,perform,s):perform();
  if(!ok)return false;
+ // A successful U or I counts even when a sample or a secondary skill uses
+ // different artwork. Rejected inputs and locked slots never reach this line.
+ globalThis.Q75?.action('skill',active);
  if(s.cycle){
   if(active===2)Q.crystal=(Q.crystal+1)%CRYSTALS.length;
   else Q.selected=(Q.selected+1)%Math.max(1,scans().length);

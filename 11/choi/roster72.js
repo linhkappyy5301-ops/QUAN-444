@@ -1,7 +1,8 @@
 // Districts own locations. Save data only uses permanent hero IDs, never a district index.
 const regions72=[
  {name:'Quận 444',zones:[
-  {id:0,title:'Trụ sở Xuân Về',image:'ban71/z0a.webp',heroes:[0,1,2]},
+  {id:0,title:'Trụ sở Xuân Về',image:'ban71/z0a.webp',heroes:[0,1,2,8]},
+  {id:6,title:'Bến tàu',image:'ban71/z0a.webp',heroes:[9]},
   {id:1,title:'Chợ Mù',image:'ban71/z2a.webp',heroes:[6,3]},
   {id:5,title:'Phỉ Thúy',image:'ban71/z0a.webp',heroes:[7]},
   {id:2,title:'Cống Ngầm',image:'film69/b3.webp',heroes:[4]}
@@ -24,9 +25,11 @@ function showRoster72(d){
   ['Lâm Di Khang','Pháp sư · Cống Ngầm','Thả thiêu thân. Lên đèn, gọi xác.'],
   ['Dacol','Ghost Star · Quận 222','Ngưng bắn 1,5 giây để nhân đôi sát thương. Tích dấu rồi Siết Bóng.'],
   ['Bé Hồng','Pháp sư · Chợ Mù','Chừa chỗ rồi về ghế khi đèn thứ tư sáng để cắn thêm một lần.'],
-  ['BRINGHEAVENTOYOU','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.']
+  ['BRINGHEAVENTOYOU','Producer · Phỉ Thúy','Đánh đúng nhịp. Bấm L để tung cánh, bay bốn phách.'],
+  ['An & Uni','XUÂNVỀ · Tarot','Uni phóng bài, Q đổi sang An. Nhấn L để phối hợp Director’s Cut.'],
+  ['Giấc Mơ','Slime ngoài hành tinh','U gọi sao băng, Q thoát xác bắn tia. L gọi mưa sao băng.']
  ];
- const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
+ const base=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="'+path+'"/></svg>';
  const pin=svg('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0');
  const flare=svg('M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z');
@@ -51,7 +54,7 @@ function showRoster72(d){
   $('dacolSkin72').hidden=shown<3||shown<6&&!ready(shown);
   $('dacolSkin72').querySelector('span').textContent=shown>=6?'Đấu thử':'Trang phục';
   $('dacolSkin72').setAttribute('aria-label',(shown>=6?'Đấu thử ':'Chọn trang phục ')+c.name);
-  const img=shown===1&&globalThis.Q15Team?'v10-private/team15/dung.png':shown>=6?'v27/'+c.key+'/'+(evolved?'evolve':'stand')+'.webp':evolved&&shown===0?'v10-private/team15/quai.png':shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
+  const img=shown>=8?(evolved?(shown===8?'epic/an-idle.webp':'epic/spirit.webp'):portraitURL72(shown)):shown===1&&globalThis.Q15Team?'v10-private/team15/dung.png':shown>=6?'v27/'+c.key+'/'+(evolved?'evolve':'stand')+'.webp':evolved&&shown===0?'v10-private/team15/quai.png':shown===5?'assets/'+globalThis.Q444Skins.dacolFile(evolved?'evolve':'idle'):evolved?(hunterArt74[c.evo]||'assets/'+(shown<3?c.evo+'.png':'duo72/'+c.evo+'.webp')):'assets/'+base[shown];
   $('actor72').innerHTML='<img alt="" id="figure72" data-lead="'+(evolved?'evo':shown)+'" src="'+img+'">';
   const guest=globalThis.Q16Skins&&(evolved||shown>=3)?Q16Skins.current(shown):globalThis.Q444Skins?.currentGuest?.(shown);
   if(evolved&&shown===1&&guest==='original'&&globalThis.Q15Team){

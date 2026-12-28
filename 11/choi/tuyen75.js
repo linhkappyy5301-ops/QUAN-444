@@ -1,10 +1,11 @@
 // Recruitment belongs to the existing local profile. The engine still uses
-// the eight permanent character indices, independent of the map's sort order.
+// the permanent character indices, independent of the map's sort order.
 (()=>{
  'use strict';
  const G=globalThis;
  const regions=[
-  {name:'Xuân Về',district:'Quận 444',heroes:[0,1,2]},
+  {name:'Xuân Về',district:'Quận 444',heroes:[0,1,2,8]},
+  {name:'Bến tàu',district:'Quận 444',heroes:[9]},
   {name:'Chợ Mù',district:'Quận 444',heroes:[6,3]},
   {name:'Phỉ Thúy',district:'Quận 444',heroes:[7]},
   {name:'Cống Ngầm',district:'Quận 444',heroes:[4]},
@@ -19,7 +20,8 @@
  const state=LD.roster75={
   v:1,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,NEED.clean),
   rites:number(old?.rites,NEED.rites),scans:number(old?.scans,NEED.scans),voices:ids(old?.voices).slice(0,NEED.voices),
-  main:old?.main,bench:ids(old?.bench).slice(0,2),hong11:number(old?.hong11,3),khoi11:number(old?.khoi11,5)
+  main:old?.main,bench:ids(old?.bench).slice(0,2),hong11:number(old?.hong11,3),khoi11:number(old?.khoi11,5),
+  takes139:number(old?.takes139,3),stars139:number(old?.stars139,3)
  };
  const unlocked=i=>state.joined.includes(i);
  function join(i){if(valid(i)&&!unlocked(i))state.joined.push(i)}
@@ -45,7 +47,7 @@
  const restoredDung=unlocked(2)&&!unlocked(1)&&
   (state.scans>=NEED.scans||number(LD.completed,99)>=NEED.linh+NEED.scans&&scanned11()>0);
  if(restoredDung)join(1);
- const order=Object.freeze([2,1,7,3,6,4,5]);
+ const order=Object.freeze([2,1,8,9,7,3,6,4,5]);
  if(joined27!==state.joined.length)ldSave();
  state.voices=state.voices.filter(unlocked);
  state.main=unlocked(state.main)?state.main:0;
@@ -69,10 +71,14 @@
   'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
   'Đủ Xuân Về, thắng kèo có tiến hóa với 3 đội trưởng khác nhau.',
   'Cứu Bé Hồng trong Rách Dị Bản, rồi thắng 3 kèo C, B, A hoặc S.',
-  'Có đủ Xuân Về, thắng 5 kèo hạng A/S có tiến hóa.'
+  'Có đủ Xuân Về, thắng 5 kèo hạng A/S có tiến hóa.',
+  'Sử thi · Thắng 3 kèo hạng D trở lên. Mỗi kèo quét trúng và dùng ít nhất một chiêu.',
+  'Sử thi · Thắng 3 kèo hạng D trở lên. Mỗi kèo tiến hóa ít nhất một lần.'
  ];
  function progress(i){
   if(unlocked(i))return 'Đã mở';
+  if(i===8)return state.takes139+'/3 cảnh đã quay';
+  if(i===9)return state.stars139+'/3 lần thức tỉnh';
   if(i===6)return G.Q11?.rescued()?state.hong11+'/3 kèo C trở lên':'Cần cứu Bé Hồng ở dị bản';
   if(i===7)return state.khoi11+'/5 kèo A/S có tiến hóa'+(!trio()?' · Cần đủ Xuân Về':'');
   if(i===2)return wins()+'/'+NEED.linh+' kèo thắng';
@@ -81,12 +87,12 @@
   if(i===3)return state.clean+'/'+NEED.clean+' kèo liền';
   if(i===4)return state.rites+'/'+NEED.rites+' kèo';
   const used=state.voices[0];
-  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'][used]:' đội trưởng');
+  return state.voices.length+'/'+NEED.voices+(valid(used)?' · Đã có '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][used]:' đội trưởng');
  }
  let run=null;
  function begin(room,i){
   if(i!==0||!ldAccepted||!ldContract||room?.practice||G.Q59Tap?.active)return;
-  run={contract:ldContract,lead:chosen,clean:state.clean,hit:false,scan:false,summon:false,evolved:false};
+  run={contract:ldContract,lead:chosen,clean:state.clean,hit:false,scan:false,cast:false,summon:false,evolved:false};
   // Reserve the prior streak in memory only. Retreat or closing the tab
   // breaks it. Browsing a board, cancelling or practising never does.
   if(!unlocked(3)&&state.clean){state.clean=0;ldSave()}
@@ -95,11 +101,12 @@
  const playing=()=>run&&run.contract===ldContract&&ldAccepted&&!ldRewarded&&!G.Q59Tap?.active;
  function enemyDamage(n){if(playing()&&n>0)run.hit=true}
  function scanned(){
-  if(!playing()||mode!=='play'||run.scan||!unlocked(2)||unlocked(1))return;
+  if(!playing()||mode!=='play'||run.scan)return;
   if(ldContract.arena999||ldContract.gate22||ldContract.practice||Q4.spec?.practice||
      G.Q80Training?.active||G.Q76Beat?.training||G.Q444StreetHub?.active)return;
   const hunt=run;
   hunt.scan=true;
+  if(!unlocked(2)||unlocked(1))return;
   // The album and the scan both post feedback. Wait until both have finished.
   // Support calls reuse the same notice, so repeat it once if it was covered.
   const say=()=>{if(run===hunt&&playing()&&mode==='play')toast('Dũng · Đã quét. Thắng kèo này để tính '+(state.scans+1)+'/'+NEED.scans+'.')};
@@ -109,6 +116,7 @@
  function action(kind,i){
   if(!playing()||i!==run.lead)return;
   if(kind==='evolve')run.evolved=true;
+  if(kind==='skill')run.cast=true;
   if(kind==='skill'&&i===1&&G.Q444Next.state.ally)run.summon=true;
  }
  // Called only at the canonical settlement, after the win counter advances
@@ -120,6 +128,11 @@
   if(won){
    if(!ldContract.arena999&&!ldContract.gate22&&!ldContract.practice){
     const rank=ldContract.rank;
+    // Only a won hunt commits the two independent, non-consecutive challenges.
+    if(['D','C','B','A','S','S+'].includes(rank)&&!Q4.spec?.practice&&!G.Q18Practice?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training&&!G.Q444StreetHub?.active){
+     if(!unlocked(8)&&r.scan&&r.cast&&++state.takes139>=3)join(8);
+     if(!unlocked(9)&&r.evolved&&++state.stars139>=3)join(9);
+    }
     if(!unlocked(6)&&G.Q11?.rescued()&&['C','B','A','S','S+'].includes(rank)&&++state.hong11>=3)join(6);
     if(!unlocked(7)&&trio()&&r.evolved&&['A','S','S+'].includes(rank)&&++state.khoi11>=5)join(7);
    }
@@ -145,7 +158,7 @@
   if(!won)return r.clean&&!unlocked(3)?'<div class="trail75">Thiện Tori · Chuỗi né đòn đã ngắt.</div>':'';
   const goals=order.filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
-  const labels=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'];
+  const labels=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'];
   const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét trúng quái hoặc vật chứng rồi thắng)':
    goals.map(i=>labels[i]+' '+progress(i)).join('　');
   return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';

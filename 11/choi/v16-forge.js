@@ -5,7 +5,7 @@
  const G=globalThis,D=document,by=id=>D.getElementById(id);
  if(G.Q16Forge||!G.Q78Phong||!G.Q999||!G.QTree992)return;
  const room=G.Q78Phong,skill=G.Q999,team=G.Q75;
- const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
+ const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
  const icon=d=>'<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
  const lock=icon('M6 13H9V8A7 7 0 0 1 23 8V13H26V28L6 29ZM12 13H20V8A4 4 0 0 0 12 8ZM14 18V24H18V18Z');
  const shell=D.createElement('dialog');
@@ -37,7 +37,7 @@
     <p role="status"></p>
    </section>
   </div>
-  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+(i+1)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
+  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+((i+1)%10)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
  D.body.append(shell);
  const q=s=>shell.querySelector(s),buttons=[...shell.querySelectorAll('[data-i]')];
  const stamp=q('#strike16'),figure=q('.fire16 img'),note=q('[role=status]');
@@ -77,7 +77,7 @@
   const missing=cost(price.coins-LD.coins,price.crystals-LD.crystals);
   let link=q('.link23');
   if(!link){link=D.createElement('small');link.className='link23';q('[role=status]').after(link)}
-  link.textContent='Cả đội +'+(3*skill.links())+'% máu'+(skill.links()<chars.length?' · Rèn người mới +3%':' · Đủ tám người');
+  link.textContent='Cả đội +'+(3*skill.links())+'% máu'+(skill.links()<chars.length?' · Rèn người mới +3%':' · Đủ đội');
   q('.cash16 b').textContent=G.QTien999.balance(LD.coins);
   q('.cash16 span').textContent=LD.crystals+' tiêu bản';
   shell.classList.toggle('locked16',locked);
@@ -198,8 +198,8 @@
   e.preventDefault();
   if(k==='Escape'){if(!e.repeat){if(confirmLevel!==null){confirmLevel=null;display()}else exit()}}
   else if(k==='Enter'||k===' '){if(!e.repeat&&shell.contains(t)&&t.matches('button'))t.click()}
-  else if(/^[1-8]$/.test(k)||k==='ArrowLeft'||k==='ArrowRight'){
-   const i=+k?k-1:(who+(k==='ArrowLeft'?7:1))%8;
+  else if(/^[0-9]$/.test(k)||k==='ArrowLeft'||k==='ArrowRight'){
+   const i=/^\d$/.test(k)?(+k+9)%10:(who+(k==='ArrowLeft'?names.length-1:1))%names.length;
    choose(i);focus(buttons[i]);
   }else if(k==='ArrowUp'||k==='ArrowDown'){
    const list=[q('#back16'),ask,stamp,q('[data-path=skills]'),q('[data-path=tree]'),q('[data-path=book]'),buttons[who]].filter(b=>b.offsetWidth&&!b.disabled);

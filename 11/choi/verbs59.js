@@ -87,7 +87,7 @@
  };
  const crystals=['quartz','burst','moon'], names=['Trắng','Tím','Xanh'];
  const icons={
-  hong:['hongChair','hongMouth'], khoi:['khoiBeat','khoiPipe'], duy:['rush','claw'], dung:['summon','film'], linh:[null,'switch'],
+  anuni:['moon','film'],slime:['burst','quartz'],hong:['hongChair','hongMouth'], khoi:['khoiBeat','khoiPipe'], duy:['rush','claw'], dung:['summon','film'], linh:[null,'switch'],
   thien:['vanish','pierce'], khang:['lamp','revenant'], ghost:['silent','coil']
  };
  Object.assign(signs,{

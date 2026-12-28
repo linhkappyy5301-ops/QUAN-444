@@ -87,3 +87,21 @@
  #arena999 .a9go,#arena999 .a9ghost{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){#arena999 .a9match.searching .a9side.red li{animation:none}}
+
+/* Tên dài và hai chỗ tuyển mới vẫn vừa khung hẹp. */
+#arena999 .a9hero b,#arena999 .a9slot b,#arena999 .a9side b{overflow-wrap:anywhere}
+@media (max-width:700px) and (min-height:501px){
+ #arena999 .a9slots .a9slot:not(:only-child){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;padding:5px 2px}
+ #arena999 .a9slot:not(:only-child)>small{margin:0}
+}
+/* Màn ngang thấp đặt nút tìm trận ngay dưới đội, cạnh danh sách tướng. */
+@media (min-width:701px) and (max-height:740px), (min-width:520px) and (max-height:500px){
+ #arena999 .a9wrap:has(.a9pick){display:grid;grid-template-columns:minmax(155px,.81fr) minmax(0,1.3fr);grid-template-rows:auto auto minmax(min-content,1fr) auto}
+ #arena999 .a9wrap:has(.a9pick)>:is(.a9head,.a9me){grid-column:1/-1}
+ #arena999 .a9pick{display:contents}
+ #arena999 .a9pick h3{margin-bottom:2px}
+ #arena999 .a9pick :is(.a9roster,.a9slots){row-gap:4px}
+ #arena999 .a9pick>div:last-child{grid-area:3 / 2 / 5 / 3}
+ #arena999 .a9pick+.a9foot{grid-area:4 / 1;gap:4px}
+ #arena999 .a9pick+.a9foot .a9go{width:100%;min-width:0}
+}

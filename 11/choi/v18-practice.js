@@ -12,7 +12,7 @@
    if(!bridge)return;
    try{
     if(!G.V10Preview||!G.Q59Tap||!G.Q16Skins)throw Error('Thiếu sân tập');
-    await Promise.all([Q16Skins.ready,G.Q18Tailor?.ready,bridge.eye27&&G.Q25Hero?.loaded27]);
+    if(bridge.hero<8)await Promise.all([Q16Skins.ready,G.Q18Tailor?.ready,bridge.eye27&&G.Q25Hero?.loaded27]);
     if(!frame.isConnected)return;
     const {id,leave,hero:i}=bridge;
     G.Q18Practice=Object.freeze({id,hero:i,active:true});

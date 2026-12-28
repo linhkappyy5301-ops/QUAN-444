@@ -203,7 +203,9 @@ const api={duyHeight,thienNames:guestNames[0],khangNames:guestNames[1],currentGu
 // không cần sở hữu. Gọi lồng nhau hoặc khi đang vẽ người khác đều trả lại đúng lựa chọn cũ.
 const wardrobes=[names,dungNames,linNames,...guestNames,dacolNames,
  {original:['Áo mưa','Hàm răng hồng ẩn sau áo mưa.','#ff98b2']},
- {original:['Phỉ Thúy','Đeo mặt nạ và tung cánh theo nhịp.','#9fe9ce']}
+ {original:['Phỉ Thúy','Đeo mặt nạ và tung cánh theo nhịp.','#9fe9ce']},
+ {original:['Bài định mệnh','Uni đọc bài. An bước qua khung phim.','#ed917d']},
+ {original:['Vệt sao','Slime phình to, lớp vỏ tách ra khi tiến hóa.','#7defda']}
 ];
 const borrowNames=i=>wardrobes[i];
 api.skinIds=i=>Object.keys(borrowNames(i)||{});
@@ -309,7 +311,7 @@ card993.type='button';card993.id='card993';card993.hidden=true;card993.textConte
 card993.onclick=()=>(preview===jet?globalThis.Q995Jet:preview===abyss?globalThis.Q994Abyss:globalThis.Q993Sun)?.trial();
 $s('grade85').after(card993);
 const cvs=[$s('skinHuman444'),$s('skinQuai444')];
-const keys=['duy','dung','linh','thien','khang','dacol','hong','khoi'];
+const keys=['duy','dung','linh','thien','khang','dacol','hong','khoi','anuni','slime'];
 // Station order follows the active roster, not the permanent hero index.
 const scenery=zone=>({3:'ban71/z2a.webp',4:'film69/b3.webp',5:'ghost/thuthiem.webp',
  6:'ban71/z2a.webp',7:'ban71/z0a.webp'})[zone.heroes[0]]||'ban71/z0a.webp';
@@ -359,7 +361,7 @@ function show(i){
    nav.innerHTML='<div class="role75" data-who="'+keys[i]+'"><img src="'+portraitURL72(i)+'" alt="">'+
     '<span>'+chars[i].role+'</span><strong>Hỗ trợ · '+chars[i].support+'</strong></div>';
   }else nav.innerHTML=zone.heroes.map(h=>'<button type="button" data-who="'+keys[h]+'" aria-label="'+chars[h].name+(unlocked(h)?'':', chưa mở')+'">'+
-   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN'][h]+'</span>'+
+   '<img src="'+portraitURL72(h)+'" alt=""><span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][h]+'</span>'+
    (unlocked(h)?'':padlock)+'</button>').join('');
   nav.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>show(zone.heroes[k]));
  }
@@ -368,7 +370,7 @@ function show(i){
  $s('skinHeading444').textContent=chars[i].name;
  $s('skinEvo444').textContent=chars[i].evolution.toUpperCase();
  cvs[1].setAttribute('aria-label','Xem trước '+chars[i].evolution);
- sheet.querySelector('[data-move=attack]').textContent=['Đánh','Chụp','Bắn','Phi dao','Thả bướm','Đánh','Cắn','Đánh'][i];
+ sheet.querySelector('[data-move=attack]').textContent=['Đánh','Chụp','Bắn','Phi dao','Thả bướm','Đánh','Cắn','Đánh','Phóng bài','Đấm'][i];
  sheet.querySelector('.skinScene444 div b').textContent=i>=6?'DẠNG THƯỜNG':'DẠNG NGƯỜI';
  const list=sheet.querySelector('.skinChoices444');
  list.dataset.member=who;

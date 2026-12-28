@@ -71,7 +71,8 @@
    if(kind==='evolve')G.Q83?.trigger?.(player,i,'evolve');
    else if(kind==='attack'&&(!poses[i]||poses[i].kind==='attack'))G.Q83?.trigger?.(player,i,'hit');
   }
-  if(kind==='evolve'||kind==='skill')G.Q75?.action(kind,i);
+  // q4Use records real skill casts, including samples and secondary slots.
+  if(kind==='evolve')G.Q75?.action(kind,i);
   if(!poses[i]||poses[i].kind==='attack'||kind!=='attack')poses[i]={kind,i,age:0,duration:Math.min(duration,.49),dir:e.dir};
   const sounded=G.Q59Sound?.play(kind,i,{...at(player),strong:e.strong||over>0,crystal:e.index||0,step:e.step||0});
   if(kind==='evolve'){

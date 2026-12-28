@@ -214,7 +214,11 @@ const DESC=[
  [{name:'Chừa chỗ',tag:'U · Ghế',text:'Đặt ghế, bấm U lần nữa để về và kéo quái. Về đúng nhịp thứ tư: hồi Cắn bóng.',meta:'14 EN · hồi 2,9 giây sau khi về'},
   {name:'Cắn bóng',tag:'I · Cắn',text:'Hàm cắn dọc đường tới ghế. Vừa về ghế thì cắn một vòng.',meta:'20 EN · hồi 2,35 giây'}],
  [{name:'Bè cho anh',tag:'U · Nhịp',text:'Đứng cạnh bàn phím để hồi máu. Đánh đúng phách để mở mặt nạ.',meta:'16 EN · hồi 4,375 giây'},
-  {name:'Đàn rơi',tag:'I · Nện',text:'Đàn rơi xuống sau một phách. Đeo mặt nạ thì gọi thêm một cây.',meta:'22 EN · hồi 3,75 giây'}]
+  {name:'Đàn rơi',tag:'I · Nện',text:'Đàn rơi xuống sau một phách. Đeo mặt nạ thì gọi thêm một cây.',meta:'22 EN · hồi 3,75 giây'}],
+ [{name:'Trăng giả',tag:'U · Tarot',text:'Đánh dấu, gây nhiễu địch. Khi An xuất chiến, Jump Cut chém liên tiếp ba nhát.',meta:'15 EN · hồi 3,2 giây'},
+  {name:'Tòa tháp',tag:'I · Tarot',text:'Giáng tháp, treo địch. An dùng Retake trở lại vị trí và hồi máu đã mất trong ba giây.',meta:'24 EN · hồi 5 giây'}],
+ [{name:'Hú sao băng',tag:'U · Gọi',text:'Ba sao băng rơi liên tiếp. Thoát xác để bắn Tia xuyên.',meta:'18 EN · hồi 3,8 giây'},
+  {name:'Sóng thạch',tag:'I · Đẩy',text:'Đẩy địch và đỡ một đòn. Dạng Tâm Linh dùng Tâm chấn kéo địch rồi kích nổ.',meta:'21 EN · hồi 4,5 giây'}]
 ];
 function effectLine(i,j,l){
  if(swapper(i,j))return '+'+(4*(l-1))+'% sức mạnh · −'+(4*(l-1))+'% hồi chiêu cho chiêu 1';
@@ -223,7 +227,7 @@ function effectLine(i,j,l){
 }
 
 // ---------- Bảng Luyện chiêu: tab CHIÊU ----------
-const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
+const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function heroNow(tree){
  const n=tree.querySelector('#treeRoot992 b')?.textContent?.trim()||'';

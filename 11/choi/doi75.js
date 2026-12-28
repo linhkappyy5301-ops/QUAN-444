@@ -4,8 +4,8 @@
  const G=globalThis,doc=G.document;
  if(!doc?.defaultView||typeof G.HTMLDialogElement?.prototype?.showModal!=='function')return;
  const art=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png',
-  'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
- const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN'];
+  'duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
+ const names=['QUÁI! lêDUY','Dũng','Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'];
  const roles=['Dẫn đội','Hỗ trợ 1','Hỗ trợ 2'];
  const svg=path=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="'+path+'"/></svg>';
  const lock=svg('M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3');
@@ -88,6 +88,7 @@
     trial.onclick=e=>{e.stopPropagation();G.Q27Team.trial(i,trial)};
     line.append(trial)
    }
+   one('.view75').dataset.epic=i>=8?'yes':'no';
    one('.view75 h3').textContent=i===7?'HEAVEN':c.name;
    if(i===7){
     const cm=doc.createElement('small');cm.textContent='  '+c.height;cm.style.cssText='font:normal .62em/1 BangDo444,sans-serif;color:#9fe9ce';one('.view75 h3').append(cm)

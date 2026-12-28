@@ -5,8 +5,8 @@
  const by=id=>D.getElementById(id),book=D.createElement('dialog');
  const tabs={day:'Hôm nay',week:'Tuần',prizes:'Phần thưởng',skills:'Chiêu',hunt:'Tiêu bản'};
  const ids=Object.keys(P.hunts),count=()=>ids.filter(P.got).length;
- const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU'];
- const full=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp'];
+ const cast=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & Uni','Giấc Mơ Có Thật'];
+ const full=['../v10-private/team15/duy.png','../v10-private/team15/dung.png','../v10-private/team15/linh.png','duo72/thien.idle.webp','duo72/khang.idle.webp','ghost/idle.webp','../v27/hong/stand.webp','../v27/khoi/stand.webp','../epic/duo.webp','../epic/slime-idle.webp'];
  const weeklyOutfit='ben-cang';
  const cuts=['ban71/z2a','ghost/thuthiem','xuan-ve','ban71/z0a','film69/b3'];
  const glyph={
@@ -76,12 +76,12 @@
   if(!team)prize=shown.id;
   const {rarity,name,goal,have,need,owned,unit,tone}=shown;
   const progress=shown.storyAward?'Đã nhận ở cổng · '+have+'/'+need+' '+unit:owned?(hero(owner)?'Đã mở vĩnh viễn':'Đã nhận · Cần mở '+cast[owner]):shown.steps||have+'/'+need+' '+unit;
-  const cover=team?banner('Đồng đội · '+(h==null?'8/8':G.Q75.progress(i)),h==null?'Đủ 8 thành viên':cast[i],actor(i),
+  const cover=team?banner('Đồng đội · '+(h==null?cast.length+'/'+cast.length:G.Q75.progress(i)),h==null?'Đủ '+cast.length+' thành viên':cast[i],actor(i),
    h==null?'Cả đội đã sẵn sàng.':G.Q75.condition(i),h===2?action('play','Nhận kèo'):action('team','Xem đội'),'dossier85'):
    banner(cast[owner]+' · '+rarity,name,preview(shown.id,true),goal,
     '<div class="progress85">'+icon(owned?'check':'lock')+progress+meter(have,need)+'</div>'+
     action('p-preview',owned&&hero(owner)?'Mở tủ đồ':'Xem thử'),'dossier85');
-  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'][k]+'<small>'+tally(of(j))+'</small></span>',
+  const strip=captains.map((j,k)=>btn('p-hero-'+j,face(j)+'<span>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'][k]+'<small>'+tally(of(j))+'</small></span>',
    '',false,'aria-label="'+cast[j]+' · Đã mở '+tally(of(j))+'" aria-pressed="'+(j===owner)+'"')).join('');
   const cards=list.map(o=>btn('p-id-'+o.id,preview(o.id)+'<b>'+o.name+'</b><small>'+o.rarity+'</small>'+
     '<span>'+icon(o.owned?'check':'lock')+(o.owned?'Đã mở':o.have+'/'+o.need)+'</span>',
@@ -89,8 +89,8 @@
     'aria-label="'+o.name+' · '+o.rarity+' · '+(o.owned?'Đã mở':o.have+'/'+o.need)+'"')).join('');
   const profile=list.length<4?'<div class="profile85">'+actor(owner)+'<div><b>'+cast[owner]+'</b><p>'+
     (hero(owner)?chars[owner].role:G.Q75.condition(owner))+'</p></div></div>':'';
-  const links=btn('p-team',icon('gift')+'Đồng đội · '+G.Q75.count+'/8','',false,'aria-pressed="'+team+'"')+
-   btn('skills',icon('skill')+'Chiêu thứ hai · '+P.used+'/8');
+  const links=btn('p-team',icon('gift')+'Đồng đội · '+G.Q75.count+'/'+cast.length,'',false,'aria-pressed="'+team+'"')+
+   btn('skills',icon('skill')+'Chiêu thứ hai · '+P.used+'/'+cast.length);
   desk.style.setProperty('--glow85',team?'#f79767':tone);
   return cover+'<section class="rack85"><div class="owners85">'+strip+'</div>'+
    '<div class="coats85" data-count="'+list.length+'">'+cards+profile+'</div><div class="links85">'+links+'</div></section>';

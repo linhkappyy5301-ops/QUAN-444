@@ -5,7 +5,7 @@
  const G=globalThis,D=document;
  if(G.Q27Team||chars[7]?.key!=='khoi')return;
  const id=i=>i===6?'hong':i===7?'khoi':null;
- const notes=i=>i===6?'U đặt ghế. Về ghế vào giây thứ tư để hồi Cắn bóng. Đúng hẹn ba lần để mở hàm áo mưa.':'Q đeo mặt nạ 16 phách. L tung cánh bốn phách, đánh xuyên cả hàng quái.';
+ const notes=i=>i===8?'Uni đọc bài Tarot. An là đạo diễn đang du học ở Mỹ. Q đổi người trong 9 giây, L phối hợp Director’s Cut.':i===9?'U gọi ba sao băng. Q thoát xác trong 9 giây, mở Tia xuyên và Tâm chấn. L gọi mưa sao băng.':i===6?'U đặt ghế. Về ghế vào giây thứ tư để hồi Cắn bóng. Đúng hẹn ba lần để mở hàm áo mưa.':'Q đeo mặt nạ 16 phách. L tung cánh bốn phách, đánh xuyên cả hàng quái.';
  // The animated guest poses decode separately from their standing cels.
  // Until ready, keep the correct fighter and form at the same foot anchor.
  const loaded=im=>!!(im?.complete&&im.naturalWidth&&im.naturalHeight);
@@ -46,7 +46,7 @@
   return stillGuest(ctx,i,evo,1,o.face,alpha,q[0],q[1]);
  };
  function trial(i,opener){
-  if(!id(i)||!G.Q18Practice?.open||mode==='play')return false;
+  if((!id(i)&&i!==8&&i!==9)||!G.Q18Practice?.open||mode==='play')return false;
   return G.Q18Practice.open('original',()=>{if(opener?.isConnected)opener.focus({preventScroll:true})},i)
  }
  // All five rows use the same owned-level ledger as the original six.
@@ -121,18 +121,24 @@
  hitBoss=function(){return hit(big,this,boss,arguments,0)};
  G.Q27Team=Object.freeze({trial,notes,cast,get id(){return id(active)}});
  const css=D.createElement('style');css.textContent=`
- #doi75 .zones75{grid-template-columns:repeat(4,minmax(0,1fr))}
- #doi75 .zones75 .wide75{grid-column:span 3}
+ #doi75 .zones75{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #doi75 .zones75 .wide75{grid-column:span 4;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #doi75 .zones75 .pair75{grid-column:span 2;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #doi75 .view75[data-epic=yes] .note75{color:#d4a6ff}
+ #doi75 [data-hero="8"],#doi75 [data-hero="9"]{box-shadow:inset 0 -3px #ba80ed}
+ #doi75 .street75[data-scene788="9"],#set72[data-scene788="9"]{background-image:url(mx/stage/quay.webp)}
+ #doi75 .street75[data-scene788="8"],#set72[data-scene788="8"]{background-image:url(assets/ban71/z0a.webp)}
+ .roster72 #zone72-0.trio72{grid-template-columns:repeat(4,minmax(0,1fr))}
  #doi75 .zones75 .zone75{min-width:0}
  #doi75 .zones75 .zone75 h3{overflow:hidden}
  #doi75 .try27{color:#fff1c3!important;padding:.12em .5em!important;background:#632716!important;border:1px solid #edb873!important;min-height:32px!important;margin-left:auto;font-size:1em!important;font-family:inherit!important}
- #forge16 nav,#book18 nav,#missions82 .spread82 .cast82{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #forge16 nav,#book18 nav,#missions82 .spread82 .cast82{grid-template-columns:repeat(10,minmax(0,1fr))}
  #forge16 nav [data-i] img{max-width:52%}
  #doi75 [data-hero] span{font-size:min(1em,1.36vw)}
  #doi75 .street75[data-scene788="6"],#set72[data-scene788="6"]{background-image:url(assets/ban71/z2a.webp)}
  #doi75 .street75[data-scene788="7"],#set72[data-scene788="7"]{background-image:url(assets/ban71/z0a.webp)}
  body.tap59:not(.practice18) #tap59bar:not(.drill76){
-  max-width:568px;grid-template-columns:minmax(66px,1fr) repeat(8,minmax(0,40px)) 62px;gap:4px;
+  max-width:568px;grid-template-columns:minmax(66px,1fr) repeat(10,minmax(0,40px)) 62px;gap:4px;
  }
  @media(min-width:925px){
   body.tap59:not(.practice18):not(.u4touch) #tap59bar:not(.drill76){left:max(240px,calc(50% - 284px))}
@@ -142,18 +148,18 @@
  }
  @media(max-width:535px) and (orientation:portrait){
   body.tap59.u4portrait:not(.practice18) #tap59bar:not(.drill76){
-    grid-template-columns:repeat(8,minmax(0,1fr)) 48px;gap:2px
+    grid-template-columns:repeat(10,minmax(0,1fr)) 48px;gap:2px
   }
   body.tap59.u4portrait:not(.practice18) #tap59bar:not(.drill76) .tap59chain{
     position:absolute;top:-50px;right:52px;width:108px
   }
  }
  @media(max-width:730px) and (orientation:landscape){
-  body.tap59.u4land:not(.practice18) #tap59bar:not(.drill76){grid-template-columns:repeat(8,minmax(0,44px)) 56px;gap:3px}
+  body.tap59.u4land:not(.practice18) #tap59bar:not(.drill76){grid-template-columns:repeat(10,minmax(0,44px)) 56px;gap:3px}
   body.tap59.u4land:not(.practice18) #app #viewport #u4 #tap59bar:not(.drill76)>#beat76{display:none!important}
  }
  @media(orientation:portrait){
-  #book18 nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #book18 nav{grid-template-columns:repeat(5,minmax(0,1fr))}
   #doi75 [data-hero] span{font-size:min(1em,3.2vw)}
   #doi75 .zones75 .zone75 h3{font-size:min(.9em,3vw)}
   #doi75 .zones75 .zone75 h3 svg{display:none}

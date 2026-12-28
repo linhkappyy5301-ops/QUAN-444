@@ -6,7 +6,7 @@
  const G=globalThis,D=G.document;
  if(!G.V10Private||!D?.body||G.V10Loadout)return;
  const by=id=>D.getElementById(id);
- const cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN'];
+ const cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & Uni','Giấc Mơ'];
  const equippedGear=()=>LD.equipment.includes(ldGearChoice)?ldGearChoice:'medkit';
  const routes={team:'doi75',gear:'gear104',skills:'missions82',skins:'skin444'};
  let visiting=false;
@@ -23,6 +23,7 @@
   }
  },true);
  function look(i){
+  if(i>=8)return chars[i].role;
   if(i>=6)return i===6?'Áo mưa · Gốc':'Phỉ Thúy · Gốc';
   const s=G.Q444Skins;
   const names=[s.names,s.dungNames,s.linNames,s.thienNames,s.khangNames,s.dacolNames][i];
