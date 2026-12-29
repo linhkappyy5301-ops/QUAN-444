@@ -198,8 +198,8 @@
     const dress=one('#doi75Dress');
     dress.disabled=!unlocked;
     dress.setAttribute('aria-label',(unlocked?'Đổi skin · ':'Chưa mở · ')+c.name);
-    one('#doi75Guide').textContent='✚ Cứu thương ×1 · '+mission.title;
-    if(mission.loss68)one('#doi75Guide').textContent+=' · Thua mất tối đa '+mission.loss68+' xu';
+    one('#doi75Guide').textContent='Vào trận ngay · ✚ Cứu thương ×1';
+    if(mission.loss68)one('#doi75Guide').textContent+=' · Rủi ro '+mission.loss68+' xu';
    }
    if(eye&&!leadAssigned&&!rankS)one('#doi75Guide').textContent='Mắt Xanh đang dẫn kèo săn. Chọn người dẫn để đổi lại.';
    if(rankS&&G.QRank992){

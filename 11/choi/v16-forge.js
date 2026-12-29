@@ -32,7 +32,7 @@
     <div class="ways16">
      <button type="button" data-path="skills" aria-haspopup="dialog">Nâng chiêu<small></small></button>
      <button type="button" data-path="tree" aria-haspopup="dialog">Nhánh luyện<small></small></button>
-     <button type="button" data-path="book" aria-haspopup="dialog">Kho chiêu<small>Đổi bộ</small></button>
+     <button type="button" data-path="book" aria-haspopup="dialog">Kho chiêu<small>Đổi chiêu</small></button>
     </div>
     <p role="status"></p>
    </section>
@@ -98,12 +98,12 @@
   // Keep the actual hit target stable through both taps, including taps on the price.
   stamp.dataset.confirm=String(confirmLevel===lv);
   const label=max?'Đã rèn tối đa':confirmLevel===lv?'Xác nhận '+lv+' → '+(lv+1):
-   result==='error'?'Thử lại':lv?'Nâng tiếp lên '+(lv+1):'Nâng chỉ số';
+   result==='error'?'Thử lại':'Nâng chỉ số · '+(lv+1);
   stamp.querySelector('span').textContent=label;
   stamp.querySelector('small').textContent=max?'':cost(price.coins,price.crystals);
-  q('[data-path=skills] small').textContent='Ô 1 · '+skill.level(i,0)+'/5'+(G.Q82.hasSecond(i)?'   Ô 2 · '+skill.level(i,1)+'/5':'   Ô 2 khóa');
-  q('[data-path=tree] small').textContent=room.level(i)+'/5 tầng';
-  note.textContent=message||(!max&&missing?'Thiếu '+missing:confirmLevel!==null?'Rèn '+names[i]+' từ cấp '+lv+' lên '+(lv+1)+'?':G.Q30Gon?.on?'':'Rèn và luyện chiêu không tốn lượt.');
+  q('[data-path=skills] small').textContent='U '+skill.level(i,0)+'/5 · I '+(G.Q82.hasSecond(i)?skill.level(i,1)+'/5':'khóa');
+  q('[data-path=tree] small').textContent=room.level(i)+'/5 · Chọn nhánh';
+  note.textContent=message||(!max&&missing?'Thiếu '+missing:confirmLevel!==null?'Bấm Xác nhận để trả phí.':G.Q30Gon?.on?'':'Nâng cấp không tốn lượt.');
   if(result==='saved'&&!max&&missing)stamp.querySelector('small').textContent='Thiếu '+missing;
  }
  function choose(i){

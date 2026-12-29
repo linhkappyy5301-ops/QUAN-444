@@ -15,6 +15,7 @@
   const contract = () => live() && ldAccepted && !ldRewarded && ldContract && !Q4.spec?.practice &&
     !training() && !G.Q76Beat?.training && !G.Q80Training?.active && !G.Q444StreetHub?.active;
   const choice = j => contract() ? G.Q78Phong?.choice?.(active,j) : -1;
+  const cut=(t,s)=>G.QBranch992?.cut?.(active,t,s);
   const gold='#ffdc6c', red='#f57562', mint='#45ffd5', blue='#69ddff', violet='#cf99ff', pearl='#fff3bc', ink='#241424';
   const forms = () => pair(active) ? (over>0?'an':'uni') : (over>0?'spirit':'slime');
   const SHAPE_TIME=9, ULT_COST=32, ULT_TIME=12;
@@ -175,26 +176,27 @@
   const ready=()=>over<=0 && combatHits>=4 && charge>=100;
   function hit(e,n,key,stun=0,source=player){
     if (!available(e)||mode!=='play') return false;
-    const own=key!=='aid',before=e.hp;
+    const own=key!=='aid',before=e.hp,fired=[];
     if (own && contract()){
-      if(choice(0)===1 && (dist(player,e)<140)===pair(active))n*=1.24;
+      if(choice(0)===1 && (dist(player,e)<140)===pair(active)){n*=1.24;fired.push([0,1])}
       if(choice(3)===0){
-        if(pair(active) && e.marked>0)n*=1.30;
-        if(active===9 && before/(e.max||e.maxhp||before)<.4)n*=1.32;
+        if(pair(active) && e.marked>0){n*=1.30;fired.push([3,0])}
+        if(active===9 && before/(e.max||e.maxhp||before)<.4){n*=1.32;fired.push([3,0])}
       }
-      if(choice(4)===0 && over>0)n*=1.30;
-      if(choice(4)===1 && key==='l')n*=1.40;
+      if(choice(4)===0 && over>0){n*=1.30;fired.push([4,0])}
+      if(choice(4)===1 && key==='l'){n*=1.40;fired.push([4,1])}
     }
     if (e===boss) hitBoss(n,own);
     else hitEnemy(e,n,own,{vx:e.x-source.x,vy:e.y-source.y});
     if(e.hp>=before)return false;
+    for(const [t,s] of fired)cut(t,s);
     if(own&&key==='j')G.Q1393?.trail(e,source,G.Q1393Origin||forms());
     if(key!=='l' && key!=='aid' && !(key==='j' && forms()==='uni')){
       effect('spark',e,.29,pair(active)?(forms()==='an'?blue:gold):(forms()==='slime'?mint:violet),{face:aim(source,e)});
     }
     if(stun && !e.dead)e.stun=max(e.stun||0,stun*(heavy(e) ? 0.28 :1));
     if(own && (e.dead||e.hp<=0) && choice(3)===1){
-      for(let i=0;i<2;i++)N.state.cool[i]=decay(N.state.cool[i],1);
+      for(let i=0;i<2;i++)N.state.cool[i]=decay(N.state.cool[i],1);cut(3,1);
     }
     return true;
   }
@@ -253,7 +255,7 @@
         const death=draw===1 && target.hp/(target.max||target.maxhp||target.hp)<.38;
         if(hit(target,n*(death?1.72:1),'j',draw===2 ? 0.58 :0,a)){
           if(draw===0)restore(.018);
-          if(choice(0)===0)recharge(3);
+          if(choice(0)===0){recharge(3);cut(0,0)}
           effect('spark',target,.34,[gold,red,violet][draw],{face:aim(a,b)});
         }
       });
@@ -270,7 +272,7 @@
       }
       sfx(sword?312:117,.14);
     }
-    if(landed&&choice(0)===0)recharge(3);
+    if(landed&&choice(0)===0){recharge(3);cut(0,0)}
     return true;
   }
   function moon(target,n){
@@ -386,9 +388,9 @@
         after(.42,()=>{zone(o,182,n*2.55,'i',1.3,violet);sfx(224,.33)});
       }
     }
-    if(choice(1)===1)recharge(6);
-    if(!i && choice(2)===0)restore(.06);
-    if(i && choice(2)===1)shield=max(shield,3);
+    if(choice(1)===1){recharge(6);cut(1,1)}
+    if(!i && choice(2)===0){restore(.06);cut(2,0)}
+    if(i && choice(2)===1){shield=max(shield,3);cut(2,1)}
     G.Q82Combat?.record(i,a);
     G.Q75?.action?.('skill',active);G.Q59Verbs?.refresh();
     return true;
@@ -571,8 +573,9 @@
     return true;
   };
   hurt=function(n){
-    if(n>0&&ours(active)&&choice(1)===0)arguments[0]=n*.84;
-    return hurt0.apply(this,arguments);
+    const proc=n>0&&ours(active)&&choice(1)===0,i=active,p=party[i],hp=p?.hp;
+    if(proc)arguments[0]=n*.84;
+    const result=hurt0.apply(this,arguments);if(proc&&i===active&&party[i]===p&&p.hp<hp)cut(1,0);return result;
   };
   update=function(dt){
     if(pending&&!eligible())clear();

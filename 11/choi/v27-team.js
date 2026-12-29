@@ -69,6 +69,7 @@
  const live=()=>id(active)&&mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&player&&party[active]?.hp>0&&
    !Q4.spec?.practice&&!G.Q59Tap?.active&&!G.Q76Beat?.training&&!G.Q80Training?.active&&!G.Q444StreetHub?.active;
  const left=n=>G.Q78Phong.choice(active,n)===0,right=n=>G.Q78Phong.choice(active,n)===1;
+ const cut=(t,s)=>G.QBranch992?.cut?.(active,t,s);
  function heal(frac){
   const p=party[active],before=p.hp;
   p.hp=Math.min(p.maxhp,before+Math.round(frac*p.maxhp));
@@ -78,40 +79,42 @@
  function cast(k){
   if(!live())return;
   if(active===6){
-   if(k==='u'&&right(1))chargeEN(6);
-   if(k==='u'&&left(2))heal(.04);
-   if(k==='i'&&right(2))shield=Math.max(shield,2);
-   if(k==='q'&&right(4)){heal(.25);chargeEN(45)}
+   if(k==='u'&&right(1)){chargeEN(6);cut(1,1)}
+   if(k==='u'&&left(2)){heal(.04);cut(2,0)}
+   if(k==='i'&&right(2)){shield=Math.max(shield,2);cut(2,1)}
+   if(k==='q'&&right(4)){heal(.25);chargeEN(45);cut(4,1)}
   }else{
-   if((k==='i'||k==='u')&&left(1))chargeEN(8);
-   if(k==='u'&&left(2))heal(.07);
-   if(k==='i'&&right(2))shield=Math.max(shield,3)
+   if((k==='i'||k==='u')&&left(1)){chargeEN(8);cut(1,0)}
+   if(k==='u'&&left(2)){heal(.07);cut(2,0)}
+   if(k==='i'&&right(2)){shield=Math.max(shield,3);cut(2,1)}
   }
  }
  const prevHurt=hurt;
  hurt=function(n){
-  if(n>0&&live()&&(active===6?left(1):right(1)))arguments[0]*=active===6?.82:.83;
-  return prevHurt.apply(this,arguments)
+  const proc=n>0&&live()&&(active===6?left(1):right(1)),i=active,p=party[i],hp=p?.hp;
+  if(proc)arguments[0]*=i===6?.82:.83;
+  const result=prevHurt.apply(this,arguments);if(proc&&active===i&&party[i]===p&&p.hp<hp)cut(1,i===6?0:1);return result
  };
  function hit(fn,scope,e,args,pos){
   if(!e||e.dead||!(e.hp>0)||!(args[pos]>0)||args[pos+1]===false||!live())return fn.apply(scope,args);
-  const before=e.hp,p=party[active],rose=active===6;
+  const before=e.hp,p=party[active],rose=active===6,fired=[];
   if(rose){
-   if(right(0)&&dist(player,e)>160)args[pos]*=1.26;
-   if(left(3)&&before/(e.max||e.maxhp||before)<.4)args[pos]*=1.35;
-   if(left(4)&&over>0)args[pos]*=1.35
+   if(right(0)&&dist(player,e)>160){args[pos]*=1.26;fired.push([0,1])}
+   if(left(3)&&before/(e.max||e.maxhp||before)<.4){args[pos]*=1.35;fired.push([3,0])}
+   if(left(4)&&over>0){args[pos]*=1.35;fired.push([4,0])}
   }else{
-   if(left(0)&&dist(player,e)<130)args[pos]*=1.25;
-   if(left(3)&&player.z>38&&!player.ground)args[pos]*=1.32;
-   if(right(4)&&over>0)args[pos]*=1.35
+   if(left(0)&&dist(player,e)<130){args[pos]*=1.25;fired.push([0,0])}
+   if(left(3)&&player.z>38&&!player.ground){args[pos]*=1.32;fired.push([3,0])}
+   if(right(4)&&over>0){args[pos]*=1.35;fired.push([4,1])}
   }
   const r=fn.apply(scope,args);
   if(e.hp<before&&party[active]===p&&p.hp>0){
-   if(rose?left(0):right(0))chargeEN(2);
-   if(!rose&&left(4)&&over>0)heal(.02);
+   for(const [t,s] of fired)cut(t,s);
+   if(rose?left(0):right(0)){chargeEN(2);cut(0,rose?0:1)}
+   if(!rose&&left(4)&&over>0){heal(.02);cut(4,0)}
    if(right(3)&&(e.dead||e.hp<=0)){
     const cd=G.Q444Next.state.cool;
-    for(let j=0;j<2;j++)cd[j]=Math.max(0,cd[j]-(rose?1:1.2))
+    for(let j=0;j<2;j++)cd[j]=Math.max(0,cd[j]-(rose?1:1.2));cut(3,1)
    }
   }
   return r

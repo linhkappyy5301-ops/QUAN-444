@@ -160,3 +160,9 @@ body #tree992{
  #tree992 header{gap:6px}
  #tree992 .bud992 b{font-size:14px}
 }
+
+/* Next tier is gold, equipped choices mint, locked tiers muted. */
+#tree992 .next992 .bud992{outline:1px solid #ffd481;outline-offset:1px}
+#tree992 .locked992 .bud992:not(.peek992){filter:saturate(.55);opacity:.77}
+#tree992 .bud992[aria-pressed=true]{box-shadow:inset 0 0 0 2px #9deac7}
+#tree992 .tools992 button:not(:disabled):not(.pass992){background:var(--q12-paint)!important;border-color:#ffd481!important;color:#fff1cc!important}

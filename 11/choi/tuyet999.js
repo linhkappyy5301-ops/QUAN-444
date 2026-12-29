@@ -359,7 +359,7 @@ const BLESS=[
  {id:'hoi',n:'Ngưng Đọng',t:'Hồi chiêu U/I nhanh gấp đôi, năng lượng không tụt dưới 40.',c:'#9ff0d8'}
 ];
 const BY=Object.fromEntries(BLESS.map(b=>[b.id,b]));
-const bless=new Set();let blessFor=null,reviveUsed=false,offer=null;
+const bless=new Set();let blessFor=null,reviveUsed=false,offer=null,offerContract=null,offerStage=-1;
 const armed=[null,null];
 let race=null; // {stage,until,limit,done,fail}
 function eligibleRace(){return contract()&&!G.QArena999?.active&&!!Q4.plan}
@@ -385,7 +385,7 @@ function stepRace(){
  // reset() có thể đặt lại đồng hồ trận sau khi vào ải: neo lại mốc bắt đầu.
  if(elapsed<race.start-.01){race.start=elapsed;race.until=elapsed+race.limit}
  if(race.done||race.fail)return chip();
- if(aliveCount()===0&&elapsed>race.start+.5){race.done=true;race.took=elapsed-race.start;openOffer();chip();return}
+ if(aliveCount()===0&&elapsed>race.start+.5){race.done=true;race.took=elapsed-race.start;if(!q4Final())openOffer();chip();return}
  if(elapsed>race.until){race.fail=true;toast('TỐC CHIẾN · Hụt mốc '+race.limit+' giây');}
  chip();
 }
@@ -421,22 +421,38 @@ function pick3(){
  return pool.slice(0,3);
 }
 function openOffer(){
+ if(!eligibleRace()||q4Final()||mode!=='play'||ldRewarded)return;
  const list=pick3();if(!list.length)return;
  closeOffer();
  try{
   const view=D.getElementById('viewport');if(!view)return;
-  offer=D.createElement('div');offer.id='phuoc999';offer.setAttribute('role','dialog');offer.setAttribute('aria-label','Chọn ban phước');
-  offer.innerHTML='<header><b>BAN PHƯỚC TỐC CHIẾN</b><small>Chọn 1 · giữ tới hết kèo</small></header><div>'+
+  offer=D.createElement('dialog');offer.id='phuoc999';offer.setAttribute('aria-label','Chọn ban phước');offer.setAttribute('aria-modal','true');
+  offer.innerHTML='<header><b>CHỌN 1 BAN PHƯỚC</b><small>Trận đang tạm dừng</small></header><div>'+
    list.map((b,i)=>'<button type="button" data-b="'+b.id+'" aria-keyshortcuts="'+(i+3)+'" style="--c:'+b.c+'"><b>'+(U4.touch?'':'<kbd class="chon30">'+(i+3)+'</kbd> ')+b.n+'</b><span>'+b.t+'</span></button>').join('')+'</div>';
   offer.addEventListener('click',e=>{const b=e.target.closest('button[data-b]');if(b)choose(b.dataset.b)});
   view.appendChild(offer);
-  toast('TỐC CHIẾN ĐẠT · Chọn ban phước');
- }catch{}
+  offerContract=ldContract;offerStage=Q4.idx;
+  offer.addEventListener('cancel',e=>e.preventDefault());
+  const ownOffer=offer;ownOffer.addEventListener('close',()=>{
+   if(offer===ownOffer&&mode==='blessChoice'&&ldAccepted&&!ldRewarded&&offerContract===ldContract&&offerStage===Q4.idx&&!ownOffer.open){
+    try{ownOffer.showModal();ownOffer.querySelector('button')?.focus({preventScroll:true})}catch{}
+   }
+  });
+  offer.showModal();
+  mode='blessChoice';clearKeys();last=0;carry76=0;
+  if(U4.stick){U4.stick.id=null;U4.stick.mag=0}
+  offer.querySelector('button')?.focus({preventScroll:true});
+ }catch{closeOffer()}
 }
-function closeOffer(){try{offer?.remove()}catch{}offer=null}
+function closeOffer(){
+ const old=offer;offer=null;offerContract=null;offerStage=-1;
+ try{if(old?.open)old.close();old?.remove()}catch{}
+ const note=D.getElementById('notice');if(note&&/chọn ban phước/i.test(note.textContent)){note.textContent='';note.style.opacity=0}
+}
 function choose(id){
- if(!BY[id]||bless.has(id)||mode!=='play')return false;
- bless.add(id);closeOffer();
+ if(!offer||!offer.open||!BY[id]||bless.has(id)||mode!=='blessChoice'||!ldAccepted||ldRewarded||offerContract!==ldContract||offerStage!==Q4.idx||
+    ![...offer.querySelectorAll('button[data-b]')].some(b=>b.dataset.b===id))return false;
+ bless.add(id);closeOffer();mode='play';clearKeys();last=0;carry76=0;
  const p=party[active];
  if(id==='huyet'&&p){p.hp=p.maxhp;hudAt=0}
  if(id==='quai'){try{charge=100;combatHits=Math.max(combatHits,4)}catch{}}
@@ -516,8 +532,13 @@ finish=function(win){
   num(player.x,player.y,110,'MẠNG THỨ HAI','#ff9db0',true);toast('MẠNG THỨ HAI · Đứng dậy!');
   return;
  }
- return finish0.apply(this,arguments);
+ closeOffer();return finish0.apply(this,arguments);
 };
+// Ending a contract can bypass update() because the frame loop stops outside play.
+const completeChoice0=ldComplete;
+ldComplete=function(){const r=completeChoice0.apply(this,arguments);if(ldRewarded||mode==='end'||mode==='menu')closeOffer();return r};
+const menuChoice0=menu;
+menu=function(){closeOffer();return menuChoice0.apply(this,arguments)};
 
 // ---------- Vòng lặp ----------
 let dtLast=0;
@@ -528,10 +549,11 @@ update=function(dt){
  if(mode==='play'){
   sync();
   try{stepLater();stepZones();stepDots();watch();stepRace();stepBless()}catch(e){console.warn('tuyet999',e)}
- }else if(mode!=='pause'){closeOffer();if(chipEl)chipEl.hidden=true}
+ }else if(mode!=='pause'&&mode!=='blessChoice'){closeOffer();if(chipEl)chipEl.hidden=true}
  return out;
 };
 
+setInterval(()=>{if(offer&&(mode!=='blessChoice'||ldRewarded||!ldAccepted||offerContract!==ldContract||offerStage!==Q4.idx))closeOffer()},160);
 G.QTuyet999=Object.freeze({MOC,BLESS,zone,dot,hasDot,smash,landed,styleRush,rageBonus,choose,
  get race(){return race},get blessings(){return [...bless]},get offer(){return offer},
  get zones(){return zones.length},get busy(){return guard>0},unit,

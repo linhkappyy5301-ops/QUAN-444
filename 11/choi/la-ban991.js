@@ -123,7 +123,8 @@
   showCard(root);
   const v=life.read();
   if(!phase&&(LD.completed||v.slot||v.week>1||LD.training80==='done'||LD.training80==='skipped'))skip();
-  if(phase==='done')return;
+  // The compass is an explicit option. Resume only a lesson already in progress.
+  if(!phase||phase==='done')return;
   clearTimeout(timer);
   const begin=()=>{
    if(!isle.open||!root.isConnected||phase==='done')return;

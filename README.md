@@ -1,6 +1,13 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.2.3** · Bản thử nhận kèo và xếp đội · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.2.4** · Luồng chơi rõ ràng cho người mới · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+
+## 14.2.4 · Bước tiếp theo
+
+- Mỗi màn chính làm nổi một hành động: Nhận kèo, chọn hồ sơ, Vào trận, kèo tiếp. Người chơi cũ được dẫn về mục tiêu hiện tại.
+- Bớt lớp hướng dẫn che màn ở luồng chính; giữ La bàn và Xem lại hướng dẫn trong Cài đặt. Giữ nguyên truyện, khu vực, nhiệm vụ và tiến trình.
+- Xưởng Sắt và Nhánh luyện nêu rõ tầng kế, chi phí, hiệu ứng và tình trạng khóa; chi tiết mốc chiêu mở tùy chọn. Khi nhánh đã học thực sự kích hoạt, cut-in cạnh màn hình xuất hiện dưới 1 giây, không ngắt điều khiển, có giới hạn tần suất và tôn trọng giảm chuyển động.
+- Chọn ban phước Tốc chiến tạm dừng toàn bộ trận cho tới khi người chơi chọn. Không bật lựa chọn ở ải cuối và dọn khi kết thúc/rời kèo.
 
 ## 14.2.3 · Chọn kèo, xếp đội, vào trận
 

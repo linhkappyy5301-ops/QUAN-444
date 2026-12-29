@@ -132,24 +132,24 @@
    if(q.rush&&q.rush!==oldRush)rushes.set(q.rush,{...context,delayed:true});
    const leap=G.Q999?.leapToken; // 9.9.9: Giáng Trảo chạm đất sau khi ra chiêu
    if(leap&&leap!==oldLeap)rushes.set(leap,{...context,delayed:true});
-   if(right(2)){q.cool[index]*=.70;restore(p,20)}
+   if(right(2)){q.cool[index]*=.70;restore(p,20);cut(i,2,1)}
   }else if(i===1){
-   if(left(2)&&q.ally&&!spec.sample&&q.ally!==longFilm){q.ally.left+=4;longFilm=q.ally}
-   if(right(2))shield=Math.max(shield,3);
+   if(left(2)&&q.ally&&!spec.sample&&q.ally!==longFilm){q.ally.left+=4;longFilm=q.ally;cut(i,2,0)}
+   if(right(2)){shield=Math.max(shield,3);cut(i,2,1)}
   }else if(i===2){
-   if(left(3))heal(p,p.maxhp*.10);
-   if(right(3))q.cool[index]*=.76;
+   if(left(3)){heal(p,p.maxhp*.10);cut(i,3,0)}
+   if(right(3)){q.cool[index]*=.76;cut(i,3,1)}
   }else if(i===3||i===5){
-   if(left(2))restore(p,i===3?12:8);
-   if(right(2)&&i===5)q.cool[index]*=.77; // Thiện tầng 3 phải giờ là Phản Dao
+   if(left(2)){restore(p,i===3?12:8);cut(i,2,0)}
+   if(right(2)&&i===5){q.cool[index]*=.77;cut(i,2,1)} // Thiện tầng 3 phải giờ là Phản Dao
    if(i===3){
-    if(left(4)&&index===0)thunderUntil=elapsed+3;
-    if(right(4)&&index===1)player.inv=Math.max(player.inv,1.5);
+    if(left(4)&&index===0){thunderUntil=elapsed+3;cut(i,4,0)}
+    if(right(4)&&index===1){player.inv=Math.max(player.inv,1.5);cut(i,4,1)}
    }else{
-    if(right(3)&&context.bind)heal(p,6*context.marks);
-    if(right(4)&&index===1)shield=Math.max(shield,4);
+    if(right(3)&&context.bind){heal(p,6*context.marks);if(context.marks>0)cut(i,3,1)}
+    if(right(4)&&index===1){shield=Math.max(shield,4);cut(i,4,1)}
    }
-  }else if(i===4&&index===0&&right(2))heal(p,12);
+  }else if(i===4&&index===0&&right(2)){heal(p,12);cut(i,2,1)}
   hudAt=0;
   return ok;
  };
@@ -159,79 +159,82 @@
   if(!e||e.dead||!(e.hp>0)||!(args[at]>0)||!live())return fn.apply(self,args);
   const i=active,p=party[i],own=args[at+1]!==false;
   if(!own){
-   if(i===1&&left(4)&&q.ally)args[at]*=1.75;
-   if(i===4&&left(3)&&G.Q72Duo?.allyAttacking)args[at]*=1.90;
-   return fn.apply(self,args);
+   let proc=-1;const hp=e.hp;
+   if(i===1&&left(4)&&q.ally){args[at]*=1.75;proc=4}
+   if(i===4&&left(3)&&G.Q72Duo?.allyAttacking){args[at]*=1.90;proc=3}
+   const result=fn.apply(self,args);if(proc>=0&&e.hp<hp)cut(i,proc,0);return result;
   }
   const ctx=scope?.p===p&&scope?.actor===player?scope:null;
   const mark=e.marked>0,tag=e.curse72>0||ctx?.tags?.has(e);
   const fin=!ctx&&G.Q4J?.state?.fin,rate=e.hp/(e.max||e.maxhp||e.hp);
-  let mult=1;
+  let mult=1;const fired=[];const markCut=(t,s)=>fired.push([t,s]);
   if(i===0){
-   if(fin&&right(1))mult*=1.5;
-   if(!ctx&&left(2)&&(tooth.get(e)||0)>elapsed)mult*=1.6;
-   if(over>0&&left(4))mult*=1.30;
+   if(fin&&right(1)){mult*=1.5;markCut(1,1)}
+   if(!ctx&&left(2)&&(tooth.get(e)||0)>elapsed){mult*=1.6;markCut(2,0)}
+   if(over>0&&left(4)){mult*=1.30;markCut(4,0)}
    if(right(4)){
-    if(!strong(e)&&rate<=.15){args[at]=Math.max(args[at],e.hp*3+50);G.Q4J?.num(e.x,e.y,(e.z||0)+70,'HÀNH QUYẾT','#ff5a6e',true)}
-    else if(strong(e)&&rate<=.30)mult*=1.5;
+    if(!strong(e)&&rate<=.15){args[at]=Math.max(args[at],e.hp*3+50);G.Q4J?.num(e.x,e.y,(e.z||0)+70,'HÀNH QUYẾT','#ff5a6e',true);markCut(4,1)}
+    else if(strong(e)&&rate<=.30){mult*=1.5;markCut(4,1)}
    }
   }else if(i===1){
-   if(mark&&left(3))mult*=1.35;
+   if(mark&&left(3)){mult*=1.35;markCut(3,0)}
   }else if(i===2){
-   if(left(1)&&dist(player,e)>=180)mult*=1.35;
-   if(left(2)&&e.frozen>0)mult*=1.45;
+   if(left(1)&&dist(player,e)>=180){mult*=1.35;markCut(1,0)}
+   if(left(2)&&e.frozen>0){mult*=1.45;markCut(2,0)}
   }else if(i===3){
-   if(left(1)&&mark)mult*=1.27;
-   if(left(3)&&rate<=.40)mult*=1.36;
-   if(left(4)&&elapsed<thunderUntil)mult*=1.42;
+   if(left(1)&&mark){mult*=1.27;markCut(1,0)}
+   if(left(3)&&rate<=.40){mult*=1.36;markCut(3,0)}
+   if(left(4)&&elapsed<thunderUntil){mult*=1.42;markCut(4,0)}
   }else if(i===4){
-   if(left(1)&&tag)mult*=1.30;
-   if(left(2)&&ctx?.index===0)mult*=1.42;
+   if(left(1)&&tag){mult*=1.30;markCut(1,0)}
+   if(left(2)&&ctx?.index===0){mult*=1.42;markCut(2,0)}
   }else if(i===5){
-   if(left(1))mult*=1+.09*(ctx?.marks??G.QGhost.marks);
-   if(left(3)&&ctx?.bind&&ctx.marks===3)mult*=1.60;
-   if(left(4)&&G.QGhost.veil>0)mult*=1.50;
+   if(left(1)){const marks=ctx?.marks??G.QGhost.marks;mult*=1+.09*marks;if(marks>0)markCut(1,0)}
+   if(left(3)&&ctx?.bind&&ctx.marks===3){mult*=1.60;markCut(3,0)}
+   if(left(4)&&G.QGhost.veil>0){mult*=1.50;markCut(4,0)}
   }
   args[at]*=mult;
   const frozen0=e.frozen>0,before=e.hp,result=fn.apply(self,args);
   if(e.hp>=before||active!==i||party[i]!==p||p.hp<=0)return result;
+  for(const [t,s] of fired)cut(i,t,s);
   const basic=!ctx&&!busy&&!G.QTuyet999?.busy,T=G.QTuyet999;
+  if(basic&&i>=2&&i<=5&&right(0))cut(i,0,1);
   busy++;
   try{
    if(i===0){
-    if(basic&&left(0)&&!e.dead)T?.dot(e,{kind:'bleed',k:.35,dur:3});
+    if(basic&&left(0)&&!e.dead){T?.dot(e,{kind:'bleed',k:.35,dur:3});cut(i,0,0)}
     if(fin&&right(1)&&!e.dead&&!strong(e))e.stun=Math.max(e.stun||0,1);
-    if(ctx&&left(2)&&!e.dead)tooth.set(e,elapsed+6);
+    if(ctx&&left(2)&&!e.dead){tooth.set(e,elapsed+6);cut(i,2,0)}
     if(basic&&left(2)&&(tooth.get(e)||0)>elapsed&&elapsed-toothHeal>.3){toothHeal=elapsed;heal(p,p.maxhp*.02)}
-    if(e.dead&&left(3))heal(p,p.maxhp*.05);
+    if(e.dead&&left(3)){heal(p,p.maxhp*.05);cut(i,3,0)}
    }else if(i===1){
-    if(basic&&right(0))restore(p,4);
-    if(basic&&left(0)&&++shots%4===0)T?.smash(e.x,e.y,70,.6,'#fff6c9',{stun:.5,bits:10});
-    if(basic&&right(4)){const o=targets(e,220).find(x=>x!==e);if(o){const n=(T?.unit(o,p.atk)||p.atk)*.45;hitAs(o,n);try{ring(o.x,o.y,'#fff6c9',22,.2)}catch{}}}
-    if(e.dead&&mark&&right(3)){heal(p,10);for(const o of targets(e,200).filter(x=>x!==e).slice(0,2))o.marked=Math.max(o.marked||0,4)}
+    if(basic&&right(0)){restore(p,4);cut(i,0,1)}
+    if(basic&&left(0)&&++shots%4===0){T?.smash(e.x,e.y,70,.6,'#fff6c9',{stun:.5,bits:10});cut(i,0,0)}
+    if(basic&&right(4)){const o=targets(e,220).find(x=>x!==e);if(o){const n=(T?.unit(o,p.atk)||p.atk)*.45;hitAs(o,n);cut(i,4,1);try{ring(o.x,o.y,'#fff6c9',22,.2)}catch{}}}
+    if(e.dead&&mark&&right(3)){heal(p,10);cut(i,3,1);for(const o of targets(e,200).filter(x=>x!==e).slice(0,2))o.marked=Math.max(o.marked||0,4)}
    }else if(i===2){
     if(basic&&left(4)&&!e.dead){
      const n=((arrows.get(e)||0)+1)%3;arrows.set(e,n);
      if(n===0){
-      const freeze=strong(e) ? .6 : 1.5;
+      cut(i,4,0);const freeze=strong(e) ? .6 : 1.5;
       e.frozen=Math.max(e.frozen||0,freeze);e.stun=Math.max(e.stun||0,freeze);G.Q30He.tag(e);
       if(!G.Q4J?.state?.reduce)ring(e.x,e.y,G.Q30He.color('#b3edff'),44,.28);
      }
     }
-    if(basic&&right(4))recover(.6);
-    if(basic&&left(0)&&++volley%3===0)for(const o of targets(e,260).filter(x=>x!==e).slice(0,2)){hitAs(o,(T?.unit(o,p.atk)||p.atk)*.5);try{ring(o.x,o.y,'#dff4ff',20,.2)}catch{}}
+    if(basic&&right(4)){recover(.6);cut(i,4,1)}
+    if(basic&&left(0)&&++volley%3===0)for(const o of targets(e,260).filter(x=>x!==e).slice(0,2)){cut(i,0,0);hitAs(o,(T?.unit(o,p.atk)||p.atk)*.5);try{ring(o.x,o.y,'#dff4ff',20,.2)}catch{}}
     if(left(2)&&frozen0&&e.dead)T?.smash(e.x,e.y,80,.4,G.Q30He.color('#b3edff'),{freeze:1,bits:14});
    }else if(i===3){
-    if(basic&&left(0)){const o=targets(e,160).find(x=>x!==e);if(o){hitAs(o,(T?.unit(o,p.atk)||p.atk)*.6);try{ring(o.x,o.y,'#cfe6ff',18,.18)}catch{}}}
+    if(basic&&left(0)){const o=targets(e,160).find(x=>x!==e);if(o){cut(i,0,0);hitAs(o,(T?.unit(o,p.atk)||p.atk)*.6);try{ring(o.x,o.y,'#cfe6ff',18,.18)}catch{}}}
     if(mark&&left(1)&&!e.dead)e.stun=Math.max(e.stun||0,.3);
-    if(mark&&right(1))restore(p,4);
-    if(mark&&right(3)&&e.dead)heal(p,12);
+    if(mark&&right(1)){restore(p,4);cut(i,1,1)}
+    if(mark&&right(3)&&e.dead){heal(p,12);cut(i,3,1)}
    }else if(i===4){
-    if(basic&&left(0)&&!e.dead)T?.dot(e,{kind:'burn',k:.35,dur:3});
-    if(tag&&left(4))recover(.7);
-    if(tag&&right(4)&&e.dead){heal(p,12);for(const o of targets(e,200).filter(x=>x!==e).slice(0,2))o.curse72=Math.max(o.curse72||0,3)}
+    if(basic&&left(0)&&!e.dead){T?.dot(e,{kind:'burn',k:.35,dur:3});cut(i,0,0)}
+    if(tag&&left(4)){recover(.7);cut(i,4,0)}
+    if(tag&&right(4)&&e.dead){heal(p,12);cut(i,4,1);for(const o of targets(e,200).filter(x=>x!==e).slice(0,2))o.curse72=Math.max(o.curse72||0,3)}
    }else if(i===5){
-    if(basic&&left(0)&&!e.dead)T?.dot(e,{kind:'poison',k:.35,dur:3});
+    if(basic&&left(0)&&!e.dead){T?.dot(e,{kind:'poison',k:.35,dur:3});cut(i,0,0)}
    }
   }finally{busy--}
   return result;
@@ -247,7 +250,7 @@
    // Lặng Sóng: tiêu 1 dấu Nanh Bạc chặn trọn đòn.
    if(active===5&&right(1)&&G.QGhost?.marks>0&&!(player.inv>0)&&!(player.dash>0)&&!(shield>0)&&player.z<=38){
     G.QGhost.spend?.(1);player.inv=.6;
-    G.Q4J?.num(player.x,player.y,80,'LẶNG SÓNG','#7cf7c8',true);ring(player.x,player.y,'#7cf7c8',46,.3);
+    G.Q4J?.num(player.x,player.y,80,'LẶNG SÓNG','#7cf7c8',true);ring(player.x,player.y,'#7cf7c8',46,.3);cut(active,1,1);
     return;
    }
   }
@@ -255,15 +258,17 @@
   const result=priorHurt.call(this,n);
   if(!live()||!c||c!==party[active]||inv0>0||dash0>0)return result;
   const took=c.hp<hp0,blocked=sh0>0&&!(shield>0);
+  if(took&&((active===2||active===4)&&right(1)))cut(active,1,1);
+  if(took&&active===4&&right(3)&&G.Q72Duo.ally)cut(active,3,1);
   if(took||blocked){
    const near=targets(player,170)[0],T=G.QTuyet999;
    busy++;
    try{
-    if(active===0&&left(1)&&near&&ready2('gai',1.5)){hitAs(near,c.atk*1.5,true);G.Q4J?.num(near.x,near.y,70,'GAI PHẢN','#ff7a6e',true)}
-    if(active===1&&right(1)&&ready2('flash',4))T?.smash(player.x,player.y,130,.3,'#fff6c9',{stun:1,bits:16});
+    if(active===0&&left(1)&&near&&ready2('gai',1.5)){hitAs(near,c.atk*1.5,true);G.Q4J?.num(near.x,near.y,70,'GAI PHẢN','#ff7a6e',true);cut(active,1,0)}
+    if(active===1&&right(1)&&ready2('flash',4)){T?.smash(player.x,player.y,130,.3,'#fff6c9',{stun:1,bits:16});cut(active,1,1)}
     if(active===2&&right(1)&&near&&ready2('pl',3)){near.frozen=Math.max(near.frozen||0,strong(near)?.4:1);near.stun=Math.max(near.stun||0,strong(near)?.4:1);G.Q30He.tag(near);ring(near.x,near.y,G.Q30He.color('#b3edff'),40,.3)}
-    if(active===2&&right(2)&&blocked)for(const o of targets(player,320).slice(0,3)){hitAs(o,c.atk,true);ring(o.x,o.y,'#dff4ff',26,.25)}
-    if(active===3&&right(2)&&near&&ready2('dao',2)){hitAs(near,c.atk*1.2,true);hitAs(near,c.atk*1.2,true);G.Q4J?.num(near.x,near.y,70,'PHẢN DAO','#cfe6ff',true)}
+    if(active===2&&right(2)&&blocked)for(const o of targets(player,320).slice(0,3)){cut(active,2,1);hitAs(o,c.atk,true);ring(o.x,o.y,'#dff4ff',26,.25)}
+    if(active===3&&right(2)&&near&&ready2('dao',2)){hitAs(near,c.atk*1.2,true);hitAs(near,c.atk*1.2,true);G.Q4J?.num(near.x,near.y,70,'PHẢN DAO','#cfe6ff',true);cut(active,2,1)}
     if(active===4&&right(1)&&near&&ready2('phe',1)){near.curse72=Math.max(near.curse72||0,3);T?.dot(near,{kind:'burn',k:.35,dur:3})}
    }finally{busy--}
   }
@@ -276,14 +281,14 @@
   const c=party?.[active];
   if(!win&&live0()&&active===0&&right(3)&&c&&c.hp<=0&&lastStand!==ldContract){
    lastStand=ldContract;c.hp=1;player.inv=Math.max(player.inv||0,2);hudAt=0;
-   G.Q4J?.num(player.x,player.y,100,'BẤT KHUẤT','#ffcf6a',true);ring(player.x,player.y,'#ffcf6a',90,.5);toast('BẤT KHUẤT · QUÁI! lêDUY trụ lại!');
+   G.Q4J?.num(player.x,player.y,100,'BẤT KHUẤT','#ffcf6a',true);ring(player.x,player.y,'#ffcf6a',90,.5);toast('BẤT KHUẤT · QUÁI! lêDUY trụ lại!');cut(active,3,1);
    return;
   }
   return end.apply(this,arguments);
  };
  // Quái Tính: dạng Quái thêm 5 giây.
  const evo=overload;
- overload=function(){const was=over,r=evo.apply(this,arguments);if(was<=0&&over>0&&active===0&&left(4)&&live())over+=5;return r};
+ overload=function(){const was=over,r=evo.apply(this,arguments);if(was<=0&&over>0&&active===0&&left(4)&&live()){over+=5;cut(active,4,0)}return r};
  for(const id of ['transform','tult'])try{const b=document.getElementById(id);if(b&&b.onclick===evo)b.onclick=overload}catch{}
  // Phim Dài: hồi máu khi còn dị thể.
  const tick0=update;
@@ -302,7 +307,7 @@
   const start=ready(1)&&scanCD<=0;
   const result=check.apply(this,arguments);
   if(start&&ready(1)&&scanCD>0){
-   if(left(1))scanCD*=.65;
+   if(left(1)){scanCD*=.65;cut(active,1,0)}
    if(right(1)&&targets(player,160).some(e=>e.marked>0))player.inv=Math.max(player.inv,.4);
   }
   return result;
@@ -316,8 +321,28 @@
  };
  attack=function(){
   const result=press.apply(this,arguments),s=G.Q444LivingWorld?.state?.pending;
-  if(s?.mark&&s.i===0&&right(0)&&ready(0))s.stride=Math.max(s.stride,over>0?148:138);
+  if(s?.mark&&s.i===0&&right(0)&&ready(0)){s.stride=Math.max(s.stride,over>0?148:138);cut(active,0,1)}
   return result;
  };
- G.QBranch992=Object.freeze({trees,hit,rush});
+ // Presentation only. A short cut-in acknowledges a learned branch that actually activated.
+ let cutContract=null,cutAt=-Infinity,cutTimer=0,cutNode=null;
+ const cutSeen=new Map(),cutMotion=G.matchMedia?.('(prefers-reduced-motion: reduce)');
+ function cut(i,t,side){
+  try{
+   const D=document,skill=trees[i]?.[t]?.[side];
+   if(!skill||i!==active||choice(i,t)!==side||!live()||D.hidden||D.querySelector('dialog[open]')||G.Q18Practice?.active||cutMotion?.matches||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still'))return false;
+   if(cutContract!==ldContract){cutContract=ldContract;cutAt=-Infinity;cutSeen.clear()}
+   const now=performance.now(),key=i+':'+t+':'+side;
+   if(now-cutAt<1800||now-(cutSeen.get(key)??-Infinity)<5000)return false;
+   const host=D.getElementById('viewport');if(!host)return false;
+   cutAt=now;cutSeen.set(key,now);cutNode?.remove();
+   const el=D.createElement('aside');el.id='branchCut1424';el.setAttribute('aria-hidden','true');el.dataset.branch=key;
+   const src=G.QPortrait1421?.icon(i,over>0);
+   if(src){const im=D.createElement('img');im.alt='';im.src=src;im.onerror=()=>im.remove();el.append(im)}
+   const name=D.createElement('span');name.textContent=skill.name;el.append(name);host.append(el);cutNode=el;
+   clearTimeout(cutTimer);cutTimer=setTimeout(()=>{el.remove();if(cutNode===el)cutNode=null},760);
+   return true
+  }catch{return false}
+ }
+ G.QBranch992=Object.freeze({trees,hit,rush,cut});
 })();

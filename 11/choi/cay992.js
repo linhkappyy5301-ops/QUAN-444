@@ -11,7 +11,7 @@
  const icon=G.Q82Glyph;
  const tree=D.createElement('dialog');
  tree.id='tree992';tree.setAttribute('aria-labelledby','legend992');
- tree.innerHTML='<header><h2 id="legend992">Luyện chiêu</h2>'+
+ tree.innerHTML='<header><h2 id="legend992">Nâng cấp</h2>'+
   '<button id="fame992" title="Tiền và tiêu bản">'+icon('mark')+'<span></span></button>'+
   '<div class="purse992">'+icon('gem')+'<span></span></div>'+
   '<button id="treeExit992" aria-label="Đóng cây kỹ năng">'+icon('close')+'</button></header>'+
@@ -48,7 +48,7 @@
   G.Q78Phong?.refresh?.();
   q('#fame992 span').textContent=G.QTien999.balance(LD.coins);
   q('.purse992 span').textContent=LD.crystals+' tiêu bản';
-  q('#treeRoot992 small').textContent='Cấp '+lv+'/5  ·  +'+5*lv+'% sát thương';
+  q('#treeRoot992 small').textContent='Đã mở '+lv+'/5 · +'+5*lv+'% sát thương';
   for(let k=0;k<5;k++){
    const choice=P.choice(hero,k),blocked=k>lv;
    rows[k].classList.toggle('done992',choice>=0);
@@ -70,26 +70,26 @@
   let kind='',title='',desc='',hint='',cta='',need='';
   const meter=(label,ok)=>'<span class="'+(ok?'met992':'short992')+'">'+icon(ok?'check':'lock')+label+'</span>';
   if(t<0){
-   kind=info?'Xưởng Sắt':'Cây kỹ năng';
-   title=info?'Túi của đội':last?'Đủ năm tầng':old?'Chọn nhánh đã học':'Mỗi tầng chọn một nhánh';
-   desc=info?'Dùng tiền và tiêu bản để nâng chỉ số hoặc chiêu. Nhánh luyện chỉ cần tiêu bản.':
+   kind=info?'Xưởng Sắt':'Nhánh luyện';
+   title=info?'Túi của đội':last?'Đủ 5 tầng':old?'Chọn nhánh đã mở':'Chọn 1 nhánh mỗi tầng';
+   desc=info?'Nâng chỉ số/chiêu: xu + tiêu bản. Nhánh luyện: tiêu bản.':
     last?'Chạm chiêu khác cùng tầng để đổi, miễn phí.':
-    old?'Các cấp cũ vẫn giữ sát thương. Chọn thêm một chiêu cho mỗi cấp đã mua, miễn phí.':
-    'Mỗi cấp +5% sát thương. Chạm chiêu để xem trước.';
-   hint=info?'Đổi nhánh đã học miễn phí.':last?'Nâng chỉ số 5/5 để đánh S.':at>=3?'Đã vào được kèo S.':'Đủ 3 nhánh mở kèo S.';
+    old?'Chọn nhánh cho tầng đã mở, miễn phí.':
+    'Mỗi tầng +5% sát thương. Chạm 1 trong 2 nhánh.';
+   hint=info?'Đổi nhánh đã học miễn phí.':last?'Nâng chỉ số 5/5 để đánh S.':at>=3?'Đã mở kèo S.':'Đủ 3 nhánh mở kèo S.';
    need=info?'':last?'':meter(old?'Đã trả đủ tiêu bản':P.COST[at]+' tiêu bản',old||LD.crystals>=P.COST[at]);
    cta=last||info?'Xem các nhánh':'Xem tầng '+roman[at];
   }else{
    const skill=B.trees[hero][t][side],picked=P.choice(hero,t);
    buttons[2*t+side].classList.add('peek992');
-   kind='Tầng '+roman[t]+'  /  '+(on?'Đang dùng':paid?'Đã mở':locked?'Xem trước':'Chọn một nhánh');
+   kind='Tầng '+(t+1)+' · '+(on?'Đang dùng':paid?'Đã mở':locked?'Khóa':'Có thể học');
    title=skill.name;desc=skill.desc;
    if(!paid){
     need=meter(P.COST[t]+' tiêu bản',!needGem);
-    hint=needGem?'Thiếu '+needGem+' tiêu bản. Chụp ảnh hoặc đào ở B3 để kiếm thêm.':'Học một lần. Đổi nhánh miễn phí.';
-    cta=locked?'Học tầng '+roman[lv]+' trước':needGem?'Chưa đủ điều kiện':'Học chiêu · '+P.COST[t]+' tiêu bản';
+    hint=locked?'Học tầng '+(lv+1)+' trước.':needGem?'Thiếu '+needGem+' tiêu bản.':'Đổi nhánh miễn phí.';
+    cta=locked?'Chưa mở tầng '+(t+1):needGem?'Thiếu '+needGem+' tiêu bản':'Học nhánh · '+P.COST[t]+' tiêu bản';
    }else{
-    hint=on?'Đổi nhánh miễn phí tại Xưởng Sắt.':picked<0?'Cấp này đã trả đủ tiêu bản.':'Thay cho '+B.trees[hero][t][picked].name+'. Các tầng khác giữ nguyên.';
+    hint=on?'Đang trang bị. Đổi miễn phí.':picked<0?'Tầng này đã trả phí.':'Thay '+B.trees[hero][t][picked].name+' · Miễn phí.';
     cta=on?last?'Đã trang bị':'Xem tầng '+roman[at]:picked<0?'Chọn miễn phí':'Đổi miễn phí';
    }
   }
@@ -123,7 +123,7 @@
   if(!P.learn(hero,t,side)){
    P.reload();update();detail('Chưa lưu được. Kiểm tra lại hồ sơ và số tiêu bản.');return;
   }
-  update();detail('Đã chọn '+B.trees[hero][t][side].name+'. Có thể đổi miễn phí.');
+  update();detail('Đã chọn '+B.trees[hero][t][side].name+'.');
   const a=buttons[2*t+side];
   a.classList.remove('spark992');void a.offsetWidth;a.classList.add('spark992');focus(a);
  }

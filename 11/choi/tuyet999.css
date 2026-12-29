@@ -18,9 +18,13 @@
 @keyframes tc999{to{box-shadow:0 0 12px #ff6a3a88}}
 #hud.hidden~#tc999{display:none}
 
-#phuoc999{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 126px);transform:translateX(-50%);z-index:30;
- width:min(94vw,640px);padding:10px;border-radius:12px;background:#120f0cf2;border:1px solid #b8873c;
+#phuoc999{position:fixed;inset:0;margin:auto;transform:none;z-index:30;
+ width:min(94vw,640px);max-height:90dvh;max-width:94vw;overflow:auto;box-sizing:border-box;padding:14px;border-radius:5px;background:var(--q12-iron,#120f0c);border:2px solid #b8873c;
  box-shadow:0 0 0 1px #3a2a12,0 10px 30px #000c;color:#f3ecd8}
+#phuoc999::backdrop{background:#0d0805c7}
+#phuoc999:not([open]){display:none!important}
+#phuoc999 button{min-height:44px}
+@media(max-width:560px){#phuoc999 header{flex-wrap:wrap}#phuoc999 button{min-height:58px}}
 #phuoc999 header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}
 #phuoc999 header b{font:800 16px/1 'Oswald','Barlow Condensed',system-ui;letter-spacing:.06em;color:#ffcf6a}
 #phuoc999 header small{font:600 11.5px/1.2 system-ui;color:#c9bfa6}

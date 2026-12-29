@@ -171,7 +171,7 @@ function deal71(board){
 }
 function desk71(tier,filter,from){
  const cue=W.Q444Sau?.board(ldOffers,tier,filter,from);
- return W.V10Ink.header(W.Q72Life?.shift86?.()||'04:44',cue?.line||'Tụi bây kiếm tiền hay kiếm chuyện vậy?',tier,cue?.topic);
+ return W.V10Ink.header(W.Q72Life?.shift86?.()||'04:44',cue?.line||(!LD.completed?'Mới vô? Chọn kèo hạng F.':'Tụi bây kiếm tiền hay kiếm chuyện vậy?'),tier,cue?.topic);
 }
 function reveal71(fresh){
  const grid=$('dialog').querySelector('.ldContractGrid');
@@ -295,7 +295,7 @@ ldBoard=function(reroll=true,filter=null){
  const more=filter?'Săn '+filter+' ☰':'Lựa chọn ☰';
  const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">'+more+'</button>'+
   '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?'<span class="hurt86">'+(100-LD.wound68)+'% HP</span>':'')+'</div>';
- ldModal('NHẬN KÈO','BAN ĐIỀU PHỐI · QUẬN 444',note+desk71(tier,filter,from)+tabs+
+ ldModal('NHẬN KÈO',!LD.completed&&hand.some(o=>o.id==='hunt'&&o.c?.rank==='F')?'Chọn kèo F để bắt đầu':'Chọn một hồ sơ',note+desk71(tier,filter,from)+tabs+
   '<div class="ldContractGrid" role="group" aria-label="Chọn một trong ba hồ sơ">'+cards+'</div>'+
   riskBar68(tier,hand)+squad+actions+profile,[],'board');
  $('dialog').classList.add('ldBoard');

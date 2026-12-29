@@ -96,7 +96,7 @@ async function check(p){
   await Promise.all([Q15Team.ready,Q16Skins.ready,QPortrait1421.prepare(),document.fonts.ready]);
  });
  await p.waitForSelector('#hallPick78');
- if(await p.evaluate(()=>Q30Coach.enabled()))await p.locator('#chi30 [data-c30=off]').click();
+ if(await p.locator('#chi30 [data-c30=off]').isVisible())await p.locator('#chi30 [data-c30=off]').click();
  assert.deepEqual(await p.evaluate(()=>QRooms1392.pages.map(z=>z.heroes)),rooms);
  const {width,height}=p.viewportSize();
  const compact=width>height?height<=540:height<=690;

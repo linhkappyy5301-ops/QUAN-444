@@ -34,7 +34,7 @@ function roll(){const list=pool(),out=[];const cursed=(LD.completed||0)>=2&&Math
  while(out.length<(cursed?2:3)&&out.length<list.length){let tot=0;const cand=list.filter(p=>!out.includes(p)&&p.tier!=='do');for(const p of cand)tot+=w(p);let r=Math.random()*tot;let pick=cand[0];for(const p of cand){if((r-=w(p))<0){pick=p;break}}if(!pick)break;out.push(pick)}
  if(cursed){const red=list.filter(p=>p.tier==='do'&&!out.includes(p));if(red.length)out.splice(Math.floor(Math.random()*3),0,red[Math.floor(Math.random()*red.length)])}
  return out.slice(0,3)}
-function reset(){Object.assign(K,{picks:{},crit:0,dr:1,regen:0,energy:0,dash:false,magnet:1,evo:0,evoT:0,first:false,boom:0,shield:false,vamp:false,splash:false,frost:false,coinMul:1,coinAdd:0,ehp:1,pending:false,offer:null,after:null})}
+function reset(){K.el?.classList.add('hidden');Object.assign(K,{picks:{},crit:0,dr:1,regen:0,energy:0,dash:false,magnet:1,evo:0,evoT:0,first:false,boom:0,shield:false,vamp:false,splash:false,frost:false,coinMul:1,coinAdd:0,ehp:1,pending:false,offer:null,after:null})}
 // độ dai dị thể theo tiến trình (nhẹ) × thẻ đỏ QUÊN
 globalThis.q4Scale=function(){const done=LD?.completed||0;return (done===0?.8:1+Math.min(.42,done*.03))*K.ehp};
 
@@ -109,7 +109,7 @@ function offer(after){if(K.pending)return;const list=roll();if(!list.length){if(
  try{if(globalThis.Q4J&&!Q4J.seen().perk){Q4J.hint('perk')}}catch(e){}
  try{sound(520,.18,'sine',.04);setTimeout(()=>sound(780,.22,'sine',.03),120)}catch(e){}
 }
-function choose(i){if(!K.pending||!K.offer)return;const p=K.offer[i];if(!p)return;K.pending=false;K.offer=null;
+function choose(i){if(!K.pending||!K.offer||mode!=='perk'||ldRewarded||K.el?.classList.contains('hidden'))return;const p=K.offer[i];if(!p)return;K.pending=false;K.offer=null;
  try{p.on()}catch(e){}K.picks[p.id]=(K.picks[p.id]||0)+1;if(K.el)K.el.classList.add('hidden');mode='play';clearKeys();
  try{toast('THẺ · '+p.name);ring(player.x,player.y,p.tier==='do'?'#ff5a5a':'#e9ffb0',80,.5);burst(player.x,player.y,p.tier==='do'?'#ff5a6a':'#ffe9b0',20)}catch(e){}
  const a=K.after;K.after=null;if(a)a();}
@@ -143,7 +143,7 @@ hitEnemy=function(e,n,own=true){
  if(e.dead&&own&&K.boom&&!K.inBoom){K.inBoom=true;try{ring(e.x,e.y,'#ffb86a',70,.3);for(const o of enemies)if(!o.dead&&dist(o,e)<75)hitEnemy(o,14*K.boom,false)}finally{K.inBoom=false}}
 };
 const _upd=update;update=function(dt){_upd(dt);if(mode!=='play'||!player)return;const c=P();if(!c)return;if(K.regen&&c.hp>0)c.hp=Math.min(c.maxhp,c.hp+K.regen*dt);if(K.energy)c.energy=Math.min(100,c.energy+dt*18*K.energy)};
-const _done=ldComplete;ldComplete=function(win){const was=ldRewarded;_done(win);if(win&&ldRewarded&&!was&&(K.coinAdd||K.coinMul>1)){const extra=Math.round((ldContract?.coins||0)*(K.coinMul-1))+K.coinAdd;if(extra>0){LD.coins+=extra;ldSave();try{const pf=$('dialog').querySelector('.ldProfile');if(pf)pf.outerHTML=ldProfile()}catch(e){}try{const h=document.querySelector('#dialog .a5grade .a5gradeR');if(h)h.insertAdjacentHTML('beforeend','<span class="a5bonus">Thẻ mang về: +'+extra+' xu</span>')}catch(e){}}}};
+const _done=ldComplete;ldComplete=function(win){const was=ldRewarded;_done(win);if(ldRewarded){K.pending=false;K.offer=null;K.after=null;K.el?.classList.add('hidden')}if(win&&ldRewarded&&!was&&(K.coinAdd||K.coinMul>1)){const extra=Math.round((ldContract?.coins||0)*(K.coinMul-1))+K.coinAdd;if(extra>0){LD.coins+=extra;ldSave();try{const pf=$('dialog').querySelector('.ldProfile');if(pf)pf.outerHTML=ldProfile()}catch(e){}try{const h=document.querySelector('#dialog .a5grade .a5gradeR');if(h)h.insertAdjacentHTML('beforeend','<span class="a5bonus">Thẻ mang về: +'+extra+' xu</span>')}catch(e){}}}};
 // Danh sách thẻ trong bảng tạm dừng
 const _pause=pause;pause=function(){_pause.apply(this,arguments);try{if(mode!=='pause')return;const ids=Object.keys(K.picks);if(!ids.length)return;const d=$('dialog');const h=d&&d.querySelector('h2');if(h)h.insertAdjacentHTML('afterend','<div class="a5have">THẺ ĐANG MANG: '+ids.map(id=>{const p=PERKS.find(x=>x.id===id);return ESC(p.name)+(K.picks[id]>1?' ×'+K.picks[id]:'')}).join(' · ')+'</div>')}catch(e){}};
 globalThis.Q4K.api={PERKS,offer,choose,reset,roll};

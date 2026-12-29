@@ -37,3 +37,8 @@
  #tree992 .k9tabs{order:9;flex:1 1 100%;margin:6px 0 0}
  #tree992 .k9tabs button{flex:1;padding:6px 9px;font-size:12px}
 }
+
+/* Details remain accessible; price and next effect stay visible. */
+#tree992 .k9more1424{border-top:1px dashed #806044;padding-top:6px;color:#efc78e;font-size:.85em}
+#tree992 .k9more1424 summary{cursor:pointer;min-height:28px;display:list-item}
+#tree992 .k9more1424[open] p{margin:4px 0}

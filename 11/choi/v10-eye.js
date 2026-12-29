@@ -16,10 +16,10 @@
   <div class="edge104" aria-hidden="true"></div>
   <button type="button" id="leave104">‹ Về đảo</button>
   <section id="prep104" aria-labelledby="ready104" hidden>
-    <header><small>QUẬN 444</small><h2 id="ready104">Trước giờ săn</h2></header>
+    <header><small>KHÔNG BẮT BUỘC</small><h2 id="ready104">Tùy chọn</h2></header>
     <div id="slots104"></div>
   </section>
-  <button id="go104" type="button" disabled aria-label="Chạm Mắt Xanh để chọn nhiệm vụ"><span>Chạm mắt để chọn kèo</span></button>`;
+  <button id="go104" type="button" disabled aria-label="Nhận kèo"><span>Nhận kèo →</span></button>`;
  D.body.append(eye);
  const detail=id('detail104'),back=id('leave104'),panel=id('prep104'),go=id('go104'),list=id('slots104');
  let phase='',next=0,replay=false;
@@ -52,7 +52,7 @@
  function ready(key){
    if(!eye.open)return;
    phase=eye.dataset.phase='ready';panel.hidden=false;go.disabled=false;
-   (list.querySelector('[data-kit="'+key+'"]')||list.firstElementChild||go).focus({preventScroll:true});
+   (key?list.querySelector('[data-kit="'+key+'"]')||go:go).focus({preventScroll:true});
  }
  function enter(key){
    if(!pin()||eye.open||!G.V10Loadout||!G.V10Camera)return false;

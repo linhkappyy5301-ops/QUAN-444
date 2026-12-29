@@ -268,7 +268,7 @@ function card(i,j){
  }
  const stamp=G.QGlyph1392?.icon(i,j?'i':'u').replace('<svg ','<svg width="26" height="26" ');
  return '<article class="k9card'+(open?'':' locked')+'"><header><span class="k9key">'+(stamp||(j?'I':'U'))+'</span><div><small>'+esc(d.tag)+' · '+esc(d.meta)+'</small><h3>'+esc(d.name)+'</h3></div><div class="k9pips" aria-label="Cấp '+l+'/5">'+pips+'</div></header>'+
-  '<p>'+esc(d.text)+'</p>'+(open?'<p class="k9now">Cấp '+l+'/5: '+esc(effectLine(i,j,l))+'</p>':'<p class="k9now">Ô khóa</p>')+moc(i,j,open?l:0)+foot+'</article>';
+  (open?'<p class="k9now">Cấp '+l+'/5: '+esc(effectLine(i,j,l))+'</p>':'<p class="k9now">Ô khóa</p>')+foot+'<details class="k9more1424"><summary>Cách hoạt động · Mốc cấp 3/5</summary><p>'+esc(d.text)+'</p>'+moc(i,j,open?l:0)+'</details></article>';
 }
 function panel(tree){
  const i=heroNow(tree),L=lvOf(i);
@@ -281,7 +281,7 @@ function mount(){
  tree.dataset.k9='1';
  const head=tree.querySelector('header');
  const tabs=D.createElement('div');tabs.className='k9tabs';tabs.setAttribute('role','tablist');
- tabs.innerHTML='<button type="button" role="tab" data-tab="skills">CHIÊU</button><button type="button" role="tab" data-tab="tree">NHÁNH LUYỆN</button>';
+ tabs.innerHTML='<button type="button" role="tab" data-tab="skills">NÂNG CHIÊU</button><button type="button" role="tab" data-tab="tree">NHÁNH LUYỆN</button>';
  head.querySelector('h2').after(tabs);
  const box=D.createElement('section');box.className='k9box';box.setAttribute('aria-label','Chiêu và cấp chiêu');
  tree.querySelector('.desk992').before(box);

@@ -99,18 +99,18 @@
  let walked=0,px=0,py=0,mark0=null;
  // when → show, done → clear. Order is priority.
  const fight=[
-  ['di','Di chuyển',()=>k('Giữ <kbd>W A S D</kbd> để đi. Thêm <kbd>Shift</kbd> để chạy.','Kéo cần bên trái để đi. Kéo sát mép để chạy.'),()=>areaTime>.4,()=>walked>90,'#u4stick'],
-  ['danh','Đánh',()=>k('Lại gần rồi giữ <kbd>J</kbd>. Đội trưởng tự nhắm con gần nhất.','Lại gần rồi giữ <kbd>ĐÁNH</kbd>. Đội trưởng tự nhắm con gần nhất.'),()=>near(300)&&S.seen.di,()=>kills>mark0.kills,'#u4attack'],
-  ['ne','Né',()=>'Vệt đỏ là chỗ sắp trúng đòn. '+k('Bấm <kbd>K</kbd>','Chạm <kbd>LƯỚT</kbd>')+' để lướt ra.',()=>near(190)&&S.seen.danh,()=>player.dash>0,'#u4dash'],
-  ['quet','Quét',()=>k('Bấm <kbd>E</kbd>','Chạm <kbd>QUÉT</kbd>')+' gần quái hoặc vật chứng. Quái khựng lại, ăn thêm 25% sát thương.',()=>(near(150)||!!closestSample)&&S.seen.ne,()=>scanCD>0,'#u4act'],
-  ['tieu','Tiêu bản',()=>'Đi ngang lọ phát sáng để nhặt. Dùng để rèn đồ và luyện chiêu.',()=>S.seen.danh&&!near(220)&&crystals.some(c=>!c.got),()=>totalCrystals>mark0.gem],
-  ['chieu','Chiêu',()=>k('Bấm <kbd>U</kbd> để ra chiêu. Tốn năng lượng, có hồi chiêu.','Chạm ô chiêu trên nút Đánh. Tốn năng lượng, có hồi chiêu.'),()=>near(230)&&kills>=2&&G.Q444Next?.state?.cool[0]<=0,()=>G.Q444Next.state.cool[0]>0||active!==0&&G.Q444Next.state.cool[active]>0,'#q4skill0'],
-  ['tui','Túi cứu thương',()=>k('Bấm <kbd>H</kbd>','Chạm nút túi')+' hồi 35 máu. Mỗi kèo dùng một lần.',()=>ldGear==='medkit'&&!ldKitUsed&&party[active].hp<party[active].maxhp*.5,()=>ldKitUsed,'#u4bag'],
-  ['hoa','Hóa thân',()=>'Đầy lực rồi! '+k('Bấm <kbd>Q</kbd>','Chạm nút hóa thân')+' để hóa thân trong '+(active===8||active===9?9:13)+' giây.',()=>charge>=100&&combatHits>=4&&over<=0,()=>over>0,'#u4over'],
-  ['goi','Gọi đồng đội',()=>k('Bấm <kbd>1</kbd> hoặc <kbd>2</kbd>','Chạm chân dung')+' để đồng đội nhảy vào ra chiêu.',()=>near(230)&&supports().length>0&&S.seen.ne,()=>supportCD.some(n=>n>0),'#u4sup0'],
-  ['cong','Qua cổng',()=>k('Bấm <kbd>N</kbd> để tự đi ra cổng sáng.','Giữ thanh mục tiêu để tự đi ra cổng sáng.')+' Thưởng tính khi bạn ra tới nơi.',()=>Q4.clear,()=>!Q4.clear,'.u4pill'],
-  ['trum','Đánh trùm',()=>'Chờ trùm ra đòn hụt rồi mới lao vô. Để dành hóa thân cho lúc này.',()=>boss&&!boss.dead&&boss.awake,()=>false],
-  ['sao','Sao băng',()=>'Có 30 giây để hạ sao băng lấy tiền. Không hạ cũng không sao, cứ đi tiếp.',()=>G.Q64Meteor?.state?.active&&G.Q64Meteor.state.phase==='hunt',()=>!G.Q64Meteor?.state?.active]
+  ['di','Di chuyển',()=>k('<kbd>WASD</kbd> để đi · <kbd>Shift</kbd> để chạy.','Kéo cần bên trái để di chuyển.'),()=>areaTime>.4,()=>walked>90,'#u4stick'],
+  ['danh','Đánh',()=>k('Đến gần, giữ <kbd>J</kbd> để đánh.','Đến gần, giữ <kbd>ĐÁNH</kbd>.'),()=>near(300)&&S.seen.di,()=>kills>mark0.kills,'#u4attack'],
+  ['ne','Né',()=>'Thấy vệt đỏ? '+k('Bấm <kbd>K</kbd>','Chạm <kbd>LƯỚT</kbd>')+' để né.',()=>near(190)&&S.seen.danh,()=>player.dash>0,'#u4dash'],
+  ['quet','Quét',()=>k('Bấm <kbd>E</kbd>','Chạm <kbd>QUÉT</kbd>')+' gần quái để quét.',()=>(near(150)||!!closestSample)&&S.seen.ne,()=>scanCD>0,'#u4act'],
+  ['tieu','Tiêu bản',()=>'Đi tới lọ phát sáng để nhặt.',()=>S.seen.danh&&!near(220)&&crystals.some(c=>!c.got),()=>totalCrystals>mark0.gem],
+  ['chieu','Chiêu',()=>k('Bấm <kbd>U</kbd> để ra chiêu.','Chạm ô chiêu trên nút Đánh.'),()=>near(230)&&kills>=2&&G.Q444Next?.state?.cool[0]<=0,()=>G.Q444Next.state.cool[0]>0||active!==0&&G.Q444Next.state.cool[active]>0,'#q4skill0'],
+  ['tui','Túi cứu thương',()=>k('Bấm <kbd>H</kbd>','Chạm nút túi')+' hồi 35 máu (1 lần/kèo).',()=>ldGear==='medkit'&&!ldKitUsed&&party[active].hp<party[active].maxhp*.5,()=>ldKitUsed,'#u4bag'],
+  ['hoa','Hóa thân',()=>'Đầy lực! '+k('Bấm <kbd>Q</kbd>','Chạm nút hóa thân')+' để hóa thân '+(active===8||active===9?9:13)+' giây.',()=>charge>=100&&combatHits>=4&&over<=0,()=>over>0,'#u4over'],
+  ['goi','Gọi đồng đội',()=>k('Bấm <kbd>1</kbd> hoặc <kbd>2</kbd>','Chạm chân dung')+' để gọi hỗ trợ.',()=>near(230)&&supports().length>0&&S.seen.ne,()=>supportCD.some(n=>n>0),'#u4sup0'],
+  ['cong','Qua cổng',()=>k('Bấm <kbd>N</kbd> để tới cổng.','Giữ thanh mục tiêu để tới cổng.')+'',()=>Q4.clear,()=>!Q4.clear,'.u4pill'],
+  ['trum','Đánh trùm',()=>'Né đòn trùm, rồi phản công.',()=>boss&&!boss.dead&&boss.awake,()=>false],
+  ['sao','Sao băng',()=>'Săn sao băng trong 30 giây hoặc đi tiếp.',()=>G.Q64Meteor?.state?.active&&G.Q64Meteor.state.phase==='hunt',()=>!G.Q64Meteor?.state?.active]
  ];
  // [id, is it on screen, steps: selector · picture · title · text]
  const dlg=id=>by(id)?.open?by(id):null;
@@ -201,7 +201,8 @@
  ];
  const box=D.createElement('div');box.id='chi30';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
  const tip=D.createElement('div');tip.id='mach30';tip.hidden=true;tip.setAttribute('role','status');(by('viewport')||D.body).append(tip);
- let page=null,now=null,shown=0,rest=0;
+ let page=null,now=null,shown=0,rest=0,replayPages=false;
+ const simplePages=new Set(['truyen2','sotruyen2','dao2','keo','brief','doi','ket','tru','ren2','chieu2','nhanh2']);
  const enabled=()=>!S.off;
  const blocked=()=>G.Q14Story?.active||G.Q14Train?.active||G.Q14Fall?.active||G.Q59Tap?.active||G.Q80Training?.active||G.Q76Beat?.training||G.Q444StreetHub?.active||
   G.Q30Scene?.active||by('tour788')||by('gift11')?.open||by('tuong30')?.open||by('story25')?.open&&!by('story25').classList.contains('so30')||by('q25lines')||by('hang999')?.open||by('mission991')?.open||G.Q18Practice?.active;
@@ -267,10 +268,17 @@
  }
  setInterval(()=>{if(touch()||!D.body.classList.contains('keyboard59')&&!D.body.classList.contains('phimmo30'))return;const r=topOf();if(r&&deep.includes(r.id)){D.body.classList.add('phimmo30');mark(r)}},400);
  function key(e){
-  // The speed-run blessing appears mid-fight, so it answers to 3 · 4 · 5.
-  if(!page&&mode==='play'&&!e.repeat&&/^[345]$/.test(e.key)&&!D.querySelector('dialog[open]')){
-   const b=by('phuoc999')?.querySelector('[aria-keyshortcuts="'+e.key+'"]');
-   if(b){e.preventDefault();e.stopImmediatePropagation();b.click();return true}
+  // The paused choice owns its keys; generic Escape must not close it and strand the match.
+  if(mode==='blessChoice'){
+   const box=by('phuoc999');
+   if(!box?.open)return false;
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return true}
+   if(/^[345]$/.test(e.key)){
+    e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)box.querySelector('[aria-keyshortcuts="'+e.key+'"]')?.click();return true
+   }
+   // Retain native Tab/Enter/Space and the game's visible dialog navigation.
+   if(['Tab','Enter',' ','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return false;
+   e.preventDefault();e.stopImmediatePropagation();return true
   }
   if(!page)return deepKey(e);
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return true;
@@ -282,11 +290,40 @@
  }
  const timedOut=new Set();
  function endTip(ok){if(!now)return;if(ok){S.seen[now[0]]=1;save()}D.querySelectorAll('.tro30').forEach(e=>e.classList.remove('tro30'));now=null;tip.hidden=true;rest=performance.now()+(ok?900:400)}
+ // One clear next control, without a modal, moving focus, or blocking exploration.
+ let next1424=null;
+ function guideNext(){
+  // Native dialogs enter the top layer in opening order, not DOM order.
+  const open=[...D.querySelectorAll('dialog[open]')];
+  const focus=D.activeElement?.closest('dialog[open]');
+  const hit=D.elementFromPoint(innerWidth/2,innerHeight/2)?.closest('dialog[open]');
+  const top=focus||hit||open.at(-1);
+  let target=null;
+  if(!page&&!D.hidden&&!blocked()){
+   if(top?.id==='eye104'&&top.dataset.phase==='ready')target=by('go104');
+   else if(top?.id==='doi75')target=by('doi75Confirm');
+   else if(top?.id==='life72'){
+    const home=top.querySelector('.home86:not(.landing93)');
+    if(home){const s=G.Q72Life.read(),fresh=!LD.completed&&!s.slot&&s.week<=1;
+     target=home.querySelector(fresh?'[data-life=mission]':'.case86.now991')||home.querySelector('[data-life=mission]')}
+   }else if(!top&&mode==='board'&&!by('dialog')?.classList.contains('aux60')){
+    const offers=[...D.querySelectorAll('#dialog .mission60[data-kind87=hunt]')].filter(visible30);
+    target=offers.sort((a,b)=>['F','E','D','C','B','A','S','S+'].findIndex(r=>a.classList.contains('rank'+r))-['F','E','D','C','B','A','S','S+'].findIndex(r=>b.classList.contains('rank'+r)))[0];
+   }else if(!top&&mode==='brief')target=by('db0');
+   else if(!top&&mode==='end')target=by('next30')||by('db0');
+   else if(!top&&mode==='menu')target=by('start');
+  }
+  if(!target||!visible30(target)||target.closest('[inert]'))target=null;
+  if(next1424===target)return;
+  next1424?.classList.remove('next1424');next1424=target;target?.classList.add('next1424');
+ }
  function tick(){
+  guideNext();
   const t=performance.now();
   if(page){const over=[...D.querySelectorAll('dialog[open]')].at(-1);if(!box.isConnected||!page.on()||page.on()!==page.root||over&&!over.contains(page.root)&&over.compareDocumentPosition(page.root)&2)closePage();return}
   if(!enabled()||D.hidden||blocked()){if(now)endTip(false);return}
   if(mode==='play'&&player&&ldAccepted&&!ldRewarded&&!D.querySelector('dialog[open]')){
+   if(!replayPages&&G.Q60Quick?.guided){if(now)endTip(false);return}
    const d=Math.hypot(player.x-px,player.y-py);if(d<80)walked+=d;px=player.x;py=player.y;
    if(now){
     let ok=false;try{ok=now[4]()}catch{}
@@ -300,14 +337,14 @@
    const l=fight.find(a=>{if(S.seen[a[0]]||timedOut.has(a[0]))return false;try{return a[3]()}catch{return false}});
    if(!l)return;
    now=l;shown=t;mark0={kills,gem:totalCrystals};if(l[0]==='di')walked=0;
-   tip.innerHTML='<div class="hinh30">'+art[l[0]]+'</div><div><b>'+l[1]+'</b><p>'+l[2]()+'</p></div>';tip.hidden=false;
+   tip.classList.toggle('gon1424',!replayPages);tip.innerHTML='<div class="hinh30">'+art[l[0]]+'</div><div><b>'+l[1]+'</b><p>'+l[2]()+'</p></div>';tip.hidden=false;
    if(l[5]&&touch())D.querySelector(l[5])?.classList.add('tro30');
    return;
   }
   if(now)endTip(false);
   if(t<rest)return;
   for(const [id,on,steps] of pages){
-   if(S.seen[id])continue;let root;try{root=on()}catch{}
+   if(S.seen[id]||(!replayPages&&simplePages.has(id)))continue;let root;try{root=on()}catch{}
    if(!root)continue;
    const top=[...D.querySelectorAll('dialog[open]')].at(-1);
    if(top&&!top.contains(root))continue;
@@ -316,7 +353,7 @@
  }
  setInterval(()=>{try{tick()}catch(e){console.warn('Q30Coach',e)}},180);
  addEventListener('resize',()=>{if(page)drawPage()});
- function replay(){timedOut.clear();closePage();S={off:0,seen:{}};save();rest=0}
+ function replay(){replayPages=true;timedOut.clear();closePage();S={off:0,seen:{}};save();rest=0}
  const sheet=by('settings57');
  if(sheet){
   const b=D.createElement('button');b.type='button';b.id='xemlai30';b.className='secondary';
