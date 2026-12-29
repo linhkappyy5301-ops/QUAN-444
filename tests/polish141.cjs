@@ -76,7 +76,7 @@ async function transfer(browser,old,newer){
  const b=await open(browser,newer,{width:1000,height:700});
  try{
   assert.match(await a.p.title(),/14\.0\.4/);
-  assert.match(await b.p.title(),/14\.(?:2\.[0-5]|3\.[0-2])\b/);
+  assert.match(await b.p.title(),/14\.(?:2\.[0-5]|3\.[0-3])\b/);
   const seed=await a.p.evaluate(()=>{
    LD.coins=44444;LD.crystals=37;LD.xp=2300;LD.completed=12;LD.training80='done';
    LD.roster75.joined=[0,1,2,3,4];LD.roster75.main=2;LD.roster75.bench=[0,3];
@@ -173,7 +173,7 @@ const intersects=(a,b)=>a[4]&&b[4]&&a[6]==='visible'&&b[6]==='visible'&&a[0]<b[2
 async function scenes(browser,url,w,h,touch){
  const {p,ctx,errors}=await open(browser,url,{width:w,height:h},{touch});
  try{
-  assert.match(await p.title(),/14\.(?:2\.[0-5]|3\.[0-2])\b/);
+  assert.match(await p.title(),/14\.(?:2\.[0-5]|3\.[0-3])\b/);
   await p.evaluate(()=>Q72Life.open(true));
   const coach=p.locator('[data-c30=off]').first();
   try{await coach.waitFor({state:'visible',timeout:4000});await coach.click()}catch{}

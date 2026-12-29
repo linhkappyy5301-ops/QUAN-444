@@ -1,17 +1,23 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.3.0** · Kèo tiếp, Việc lẻ và Xây phố · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1&v=1430)
+**14.3.3** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1433)
 
-## 14.3.2 · Đảo 08 và chuyển động dị thể · Nhánh thử riêng
+## 14.3.3 · Đảo 08, khu phố và 70 mẫu dị thể
+
+Từ bản thử 14.3.2, giữ phần đảo, phố, giao diện và chuyển động. So 67 mẫu với 14.3.0 ở cùng tỉ lệ trong trận. Giữ 48 mẫu theo bản thử, ghép lại đường nét cũ của 16 mẫu và mở rộng sải chân cho 3 mẫu. Thêm ba mẫu dựng bằng nét trong game cho `xe-may-quy`, `hook` và `meteor`.
+
+- Khôi phục mặt lân, giáp và bộ hàm của `lion`, `crawler`, `foe-mai`, `gac`. Giữ chuông và xúc tu của `sos`. Trả vành răng và cụm ống cho `trieu-cuong`, `doom`, `than-bep-than`.
+- Giữ thân máy, quai, móc hoặc búa đặc trưng của `cot`, `tru-dien`, `neo81`, `sac81`, `cau81`, `xi81`, `ren81`, `lu-ga` cùng chuyển động khớp chân mới.
+- `bo`, `hut81` và `banh-mi-rang` giữ vỏ mới, chân sau dang rộng. Căn hình trong sổ theo tám tư thế riêng của từng mẫu.
 
 [Đảo 08](11/Art-direction/Dao-08.png) là mẫu bố cục. Đọc được đường bờ và khoảng biển trước đảo, thấy Mắt Xanh nằm trong bộ máy khổng lồ. Dùng khối thô và góc máy gợi PS1, chi tiết bằng nét 2D có mảng tối rõ. Tách tiền cảnh, đường đi và nhà xa bằng phối cảnh, màu và che khuất. Dùng xanh lá cho tín hiệu, tránh trang trí sáng ngang tín hiệu. Nhân vật và nhịp chiến đấu bám mốc 13.9.2.
 
 - Bìa dọc có cầu cảng, biển và một mặt trời. Quạt, đèn, khói, dây, mái bạt và cần cẩu chuyển động theo từng cảnh. Dừng chuyển động trang trí khi bật Giảm chuyển động.
 - Bớt khung phát sáng, dùng chữ Quận 444 và mặt giấy, kim loại cũ. Giữ vùng chạm và chế độ tương phản.
 - Ghép chân, cánh, miệng và bộ phận máy theo quãng đường, dấu báo đòn và nhịp tấn công. Mốc 250 ms của dáng ngã dùng thời gian trong trận. Không đổi sát thương hay lịch ra đòn.
-- Tài nguyên Dị Bản, dáng nhân vật đã duyệt và hồ sơ gốc được giữ riêng. Link trên đầu trang vẫn dẫn tới bản đang phát hành.
+- Tài nguyên Dị Bản, dáng nhân vật đã duyệt và hồ sơ gốc được giữ riêng.
 
-Mở bản thử bằng máy chủ cục bộ từ gốc kho với `python3 -m http.server 8444 --bind 127.0.0.1`, rồi vào [bản thử trên máy](http://127.0.0.1:8444/11/?khach=1&v=1432). Dùng hồ sơ trình duyệt trống. Sau khi sửa mã, chạy `python3 tools/gom.py` và `python3 tools/gom.py --kiem`.
+Mở game bằng máy chủ cục bộ từ gốc kho với `python3 -m http.server 8444 --bind 127.0.0.1`, rồi vào [bản thử trên máy](http://127.0.0.1:8444/11/?khach=1&v=1433). Dùng hồ sơ trình duyệt trống. Sau khi sửa mã, chạy `python3 tools/gom.py` và `python3 tools/gom.py --kiem`.
 
 Chạy `node tests/netmuc1432.cjs` để kiểm 70 mẫu qua 78 dáng, trạng thái đóng băng, giảm chuyển động và khả năng giữ dáng ngã. Chạy `node tests/art1431.cjs` với lịch sử có commit `ace34bc` để so trận hạng F với 14.3.0 trên bốn cỡ màn hình. Xem thêm `bash tests/chay.sh` và `bash tests/chay.sh ui143 duong143 hang143 pho143 viec143`. Kiểm tra điểm ảnh chỉ phát hiện lỗi hình trống, cắt viền và thiếu thay đổi giữa các dáng. Duyệt mỹ thuật cần xem lại cảnh đang chạy.
 

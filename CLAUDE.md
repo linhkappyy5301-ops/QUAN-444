@@ -11,9 +11,13 @@
 
 ## Single approved baseline
 
-Duy chose **13.9.2**, commit `a8176af0de3036505f591ddba8364ca69c1f852e`, as the art, animation, UI, gameplay and balance reference. This development build is 14.2.1. Work from the current files under `11/`. The URL is a location, not a build number. Compare changes against that exact baseline. Use only its in-game models, map, UI, timing and approved changes. Never import designs, screenshots or mechanics from deleted guides, older branches, history or variants.
+Duy chose **13.9.2**, commit `a8176af0de3036505f591ddba8364ca69c1f852e`, as the art, animation, UI, gameplay and balance reference. The 14.3.3 release includes the approved Đảo 08 composition and the selected monster designs. Work from the current files under `11/`. The URL is a location, not a build number. Compare changes against that exact baseline. Use only its in-game models, map, UI, timing and approved changes. Never import designs, screenshots or mechanics from deleted guides, older branches, history or variants.
 
 `11/di-ban-cu/`, `11/low-poly/` and `11/dau-di-ban.html` serve Rách Dị Bản. Treat them solely as runtime dependencies. Keep their paths and progress bridges. File-name numbers in `11/choi/` identify modules. Never remove a dependency by its number. The aliases `/`, `/98/`, `/choi/` and `/tai/` lead to the active game. Keep `404.html` and the cache cleanup in `sw444.js`. Protect the `mvs-10.25/` namespace, previous saves and local accounts. Never clear player storage to repair a field.
+
+## Monster art decisions (Duy, 30 Dec 2026)
+
+Compare each proposed monster with its current release at the same in-game scale and camera distance. Check the catalogue, idle, run, wind-up and strike. Prefer a more imposing silhouette with stronger, legible detail in the face, teeth, armor and moving parts. Keep the earlier design when the new one reads shorter, smaller, weaker or loses its identifying details. Preserve improved articulation where it fits. Keep hitboxes, damage, timing and player scale unchanged by art decisions.
 
 ## Continuity and constraints
 

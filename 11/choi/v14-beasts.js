@@ -26,6 +26,39 @@ species('engine',[['xe-may-quy',6]]);
 species('sky',[['hook',7],['meteor',0]]);
 const great=new Set(['hook','meteor','ret','nhan','tre','mieu','guong','boss','helix','snake','lion','reaper','angel','doom','sos','ho-kim-giay','may-doi-no','tay-troi']);
 const K='#100d0b',B='#24241c',R='#762d1d',S='#62422a',O='#ad6534',D='#d2ad72',P='#f4da93',W='#fff2ae';
+// Hệ số cố định cho cả tám dáng trong sổ. Đo theo biên mực của từng mẫu,
+// chừa hai đơn vị ở mép. Tọa độ trong trận và vùng trúng đòn giữ nguyên.
+const plateFit={
+ 'pounce':[1,10.165,0],
+ 'meo':[0.982,13.458,0.868],
+ 'foe-vo':[1,10.165,0],
+ 'ho-kim-giay':[0.987,13.034,0.644],
+ 'lion':[0.977,9.838,1.12],
+ 'crawler':[1,0,-1.804],
+ 'bo':[1,0,-1.804],
+ 'hut81':[1,0,-1.804],
+ 'ghe-mat-den':[1,1.345,-1.804],
+ 'cua-kim-sat':[1,1.345,-1.804],
+ 'rac81':[1,1.345,-1.804],
+ 'foe-mai':[1,0,-1.804],
+ 'gac':[1,0,-1.804],
+ 'banh-mi-rang':[1,0,-1.804],
+ 'bat':[0.966,2.067,12.473],
+ 'fly':[0.918,4.944,9.144],
+ 'dieu81':[0.839,9.663,9.789],
+ 'angel':[0.947,3.168,11.74],
+ 'guong':[0.84,9.626,9.497],
+ 'tay-troi':[1,0,-2.362],
+ 'foe-kim':[1,-6.385,0],
+ 'cot':[1,0,0.603],
+ 'tru-dien':[1,0,0.603],
+ 'sac81':[1,0,0.603],
+ 'cau81':[1,0,0.603],
+ 'may-doi-no':[0.912,5.273,4.842],
+ 'ret':[1,0,-4.615],
+ 'helix':[0.985,0.895,2.909],
+ 'xe-may-quy':[1,7.645,0]
+};
 const stats={built:0,drawn:0,peak:0,ids:{}},cache=new Map();
 // Codes 0–7 retain the catalogue plates. Additional codes are live bones,
 // keyed by stance and exposure only. All billboards still use (60,100).
@@ -52,11 +85,8 @@ function carve(id,dang,live,pen){
  c=cv.getContext('2d');
  c.scale(size/100,size/100);c.translate(live?31:15,live?32:10);c.lineJoin='round';c.lineCap='round';
  if(!live){
-  // Phiếu trong sổ hẹp hơn sân đấu. Chừa chỗ cho mũi kim, đuôi xe và xích đèn.
-  const scale=(form==='kite'||id==='xe-may-quy')?.78:
-   (form==='dog'||form==='tower'||id==='may-doi-no'||id==='doom'||id==='than-bep-than')?.81:
-   ['ret','sos','foe-kim','helix'].includes(id)?.90:1;
-  c.translate(60,48);c.scale(scale,scale);c.translate(-60,-48)
+  const [scale,dx,dy]=plateFit[id]||[1,0,0];
+  c.translate(dx,dy);c.scale(scale,scale)
  }
  }
  const leaf=(k,a,raw)=>pen?pen.leaf(k,a,raw):raw();
@@ -239,12 +269,21 @@ function carve(id,dang,live,pen){
   });
   shank(x-19,y+4,31,91,0,1,false);
   shank(x+22,y,78,91,Math.PI,-1,false);
+  if(lion)return at(85-14*load+14*punch,46+4*u+9*load-6*punch+6*spent,.08*v-.31*load+.25*punch,.96,()=>{
+   for(let j=0;j<10;j++)spike(Math.cos(j*.63)*23,Math.sin(j*.63)*22,j*.63+1.3,.75,hi);
+   cut('M-24-8L-30-33-6-19 12-33 16-7 31-5 23 20-12 24-26 8Z',body,3.9);
+   cut('M-22-6L-25-23-10-11 15-4 0 8-21 10Z',B,1);
+   eye(0,-4,11,.25);grin(4,15+2*v,-.06,.92,6);
+   bolt(-18,7);line('M-20-17L-9-9 8-7',P,1.9);
+    eye(-13,-10,11,.43);eye(12,-13,13,-.5);
+    spike(1,-21,-.32,.87);disk(2,1,6,R);ribs(-14,34,.08,.96,5)
+  });
   // Crâne basculant, cou en soufflet, gueule indépendante.
   at(77+lunge,43+dip+nod+2*u,turn*1.4+.035*u,1,()=>{
    cut('M-15-2L-15-24-3-18 4-14 22-16 32-3 18 14-6 16Z',split,3);
    if(cat){spike(-7,-15,-.38,1.17,hi);spike(17,-13,.45,1.12,body)}
    else {cut('M-14-7L-26-31-4-21 5-8Z',body);line('M-20-24L-8-13',P,2)}
-   if(lion||tiger)for(let j=0;j<4;j++)spike(-10,j*7-14,-1.75+.32*j,1.14,hi);
+   if(tiger)for(let j=0;j<4;j++)spike(-10,j*7-14,-1.75+.32*j,1.14,hi);
    cut('M-16-9L-3-22 19-17 33-4 40-3 32 5 1 10Z',body,3.4);
    cut('M-13-10L-2-20 17-16 25-8 10-12Z',hi,0);
    cut('M-6-3L2-12 26-7 19 4 1 5Z',K,1);
@@ -256,28 +295,35 @@ function carve(id,dang,live,pen){
   })
  }
  function crab(){
-  const armor=m==='armor',hook=m==='hook'||m==='bin',mouth=m==='mouth',low=id==='crawler'||id==='bo';
-  const x=58+lunge*.7,y=54+dip+nod+(low?5:0),fork=id==='cua-kim-sat';
+  const armor=m==='armor',hook=m==='hook'||m==='bin',mouth=m==='mouth',classic=armor||id==='crawler';
+  const x=58+lunge*.7,y=53+dip+nod,fork=id==='cua-kim-sat';
   for(let s of [-1,1]){
-   shank(x+s*18,y,57+s*41,81,s>0?0:Math.PI,s,true,true);
+   if(hook)shank(x+s*18,y,57+s*41,81,s>0?0:Math.PI,s,true,true);
+   else leg(59+s*21,64+v*s*4,-s*.16,1.02,s);
    shank(x+s*11,y+4,60+s*17,86,s>0?Math.PI:0,s,true,true)
   }
-  at(x,y,turn*.84,1,()=>{
+  if(classic)at(59-5*load+8*punch,53+2*v+9*load-9*punch+4*spent,.04*v-.16*load+.16*punch,1,()=>{
+   if(armor){valve(-22,-15,-.36,.92);valve(16,-20,.43,.76)}
+   else for(let i=-2;i<=2;i++)spike(13*i,-15+Math.abs(i)*5,i*.41,.88,hi);
+   cut('M-37 7Q-42-25-6-30L21-24 39-9 38 14 9 26-27 21Z',B,3.7);
+   cut('M-39-2Q-22-45 12-33L36-19 43-4 16-11-4-1-26-6Z',body,3.5);
+   line('M-34-6Q-19-29-6-29L5-26',hi,3.1);etch(7,-28,.24,8,10);
+    eye(-9,-7,10,.29);eye(14,-9,12,-.28);grin(4,13,.03,.99,7);
+   if(armor){cut('M-42-4L-19-29-3-38 26-34 40-10 14-15-11-11Z',hi);etch(-9,-29,0,11,10);bolt(19,-23)}
+   if(id==='gac'){
+    cut('M-36-28L-21-44 24-39 46-18 23-25 0-21Z',S);
+    line('M-21-9L-13 19M24-11L17 16M-3-9L1 17',O,4)
+   }
+  });
+  else at(x,y,turn*.84,1,()=>{
    cut('M-36-5L-24-22 1-29 34-14 39 2 27 22-9 23-31 9Z',shade,3.8);
    cut('M-36-6L-25-28-5-36 24-28 39-10 6-5-16 3Z',body,3.5);
    cut('M-34-8L-23-26-2-34 24-27-8-22-14-10Z',hi,0);
    cut('M-28-4L-10-24 15-21 31-14 1-15-8-4Z',split,1.55);
-   if(mouth||id==='crawler'){
+   if(mouth){
     for(let j=0;j<3;j++)spike(j*12-15,-24-Math.sin(j+1)*3,j*.45-.92,.56+j*.11,j===1?D:body);
    }
-   if(armor||m==='bin'){
-    valve(-21,-20,-.45,.79);valve(12,-22,.24,.69)
-   }
-   if(armor){
-    cut('M-40-2L-31-27-8-40 19-34 39-18 46-9 20-10-2-6-19 3Z',body,3.2);
-    line('M-35-7L-19-13 12-14 33-19M-19-13L-7-35 18-29',hi,3.5);etch(0,-26,.1,8);
-    if(id==='gac'){cut('M-42-9L-36-26-9-46 9-44 47-17 21-23 2-15-17-18Z',patina);bolt(-6,-27,5)}
-   }
+   if(m==='bin'){valve(-21,-20,-.45,.79);valve(12,-22,.24,.69)}
    if(id==='rac81')at(-26,-25,-.24-.61*load+.16*u,1,()=>{
     cut('M-12 0L-5-12 18-16 49-11 62-3 52 0Z',S,3);line('M-5-6L53-7',D,2);
     hose('M12-12L19-21 35-18 36-11',3)
@@ -288,11 +334,6 @@ function carve(id,dang,live,pen){
      disk(24,10,20,O,3);disk(24,10,16,K);at(24,10,rot+load*.4-punch*.6,1,()=>{
       for(let j=0;j<10;j++)at(0,0,j*.628,.42,()=>spike(2,34,0,1.1))
      });disk(24,10,5,fire,1);eye(-5,-6,12);
-    }else if(id==='crawler'){
-     cut('M-23-11L-2-21 32-17 43-8 27 5-11 9Z',body,3.2);
-     cut('M-17-10L-3-20 31-16 20-12-5-13Z',hi,0);
-     line('M-15-3L23-7',K,8);eye(13,-6,10,-.05);fangJaw(4,9,.08,.95);
-     ribs(-23,1,0,.7,3)
     }else{
      eye(-7,-5,10,.35);eye(16,-7,11,-.31);
      at(3,13,.08+.09*breathe,.87,()=>grin(1,0,0,1,7))
@@ -439,18 +480,7 @@ function carve(id,dang,live,pen){
   })
  }
  function deck(){
-  const tape=id==='may-doi-no';
   at(60+lunge*.7,52+nod+dip,turn*.7,1,()=>{
-   if(!tape){
-    for(const s of [-1,1])at(20*s,5,s*(.48+.27*v+.46*load-.33*punch),1,()=>{
-     hose('M0 3L17 13 21 29 12 35',5,body);spike(19,24,2.92,.68,D)
-    },s);
-    cut('M-20-26L-14-36 11-39 26-22Z',S);valve(0,-18,.09,.86);
-    cut('M-28-17L-20-32 18-33 27-16 25 26 13 34-20 32-27 12Z',patina,3.5);
-    cut('M-28-17L19-19 19 22-19 28Z',split,1);eye(-2,0,19);
-    for(let j=-1;j<2;j++)line('M'+(j*14-3)+' -19l3 44',S,2.9);
-    line('M-26 22L22 21M-27-17L22-21',D,2.6)
-   }else{
     for(const s of [-1,1])at(38*s,10,s*(.18+.25*v-.44*load),1,()=>{
      cut('M-6-7L8-4-1 11 5 19-10 35-4 19-8 11Z',D);line('M-4 6L3 0M-5 20L0 15',red,2.5)
     },s);
@@ -464,7 +494,6 @@ function carve(id,dang,live,pen){
     for(const j of [-1,1])wheel(-4+8*j,7,.47);
     eye(26,4,13,-.12);hinge(-32,0,6);
     for(const s of [-1,1])shank(15*s,20,23*s,40,s>0?0:Math.PI,s,false,true)
-   }
   })
  }
  function jelly(){
@@ -605,169 +634,48 @@ function carve(id,dang,live,pen){
  }
  function bloom(){
   if(id==='boss')return drain();
-  if(m!=='iris'&&id!=='hoa')return furnace();
-  const iris=m==='iris';
+  const iris=m==='iris',furnace=m==='furnace'||m==='drain'||m==='stove';
   for(let i=-2;i<=2;i++)hose('M60 62q'+(i*(25+5*load))+' 9 '+(i*(23-7*load)+7*u)+' 32',5);
   at(60,49+3*u-9*load+8*punch,.046*v-.24*load+.18*punch,1,()=>{
    for(let i=0;i<9;i++)at(0,0,i*.698+u*.11+load*1.9-.58*punch,1-.22*load+.2*punch,()=>{
-    {cut('M-5-18Q-24-35 1-47L14-33 7-16Z',body);line('M-4-24L2-42',hi,3);etch(-4,-36,0,4)}
+    if(furnace)valve(0,-19,.12,.91);
+    else {cut('M-5-18Q-24-35 1-47L14-33 7-16Z',body);line('M-4-24L2-42',hi,3);etch(-4,-36,0,4)}
    });
    disk(0,0,35,S,3);disk(0,0,31,K,1.5);
    for(let i=0;i<13;i++)at(0,0,i*.483-.06*v-.9*load+.65*punch,.88,()=>{
     if(!iris)cut('M-7-34L6-32 1-'+(13+3*v+i%3*4)+'Z',i%2?D:P,1);
     bolt(0,-37,2)
    });
+   if(furnace){
+    for(let i=-1;i<=1;i++)eye(i*16,-24+Math.abs(i)*3,i?8:11,i*.32);
+    for(let i=-1;i<=1;i+=2)at(i*27,18,i*-.42,.8,()=>ribs(-5,-3,0,.92),i);
+    hose('M-18 40Q-59 23-45-12T-16-27',3.3);
+    hose('M17 37Q67 22 40-24',3.2);
+   }
    eye(1,0,iris?26-9*load+6*punch:10+2*v+6*load,.07);
    if(iris)for(let i=-1;i<2;i++)eye(i*18,28-3*Math.abs(i),8);
-
-  })
- }
- // Cấu kiện khu công nghiệp. Nhìn từ xa phải nhận ra bằng dáng, trước khi thấy màu.
- function machine(){
-  const pole=m==='pole', fuse=m==='fuse',cell=m==='charge',hammer=m==='hammer',winch=m==='anchor',hot=m==='kiln';
-  const x=60+lunge*.62, y=(pole?54:hot?64:58)+dip+nod;
-  const far=cell?12:hot?28:18;
-  for(const s of [-1,1]){
-   shank(x+s*12,y+4,60+s*far,91,s<0?0:Math.PI,s,s<0,hot||fuse)
-  }
-  at(x,y,turn*.92+(pole?.07:0),1,()=>{
-   // Một mặt hẹp chìm vào bóng, đường màu rỉ dọc cạnh đón sáng.
-   if(pole){
-    const street=id==='tru-dien';
-    hose('M-13-19Q-41 16-50-30',3,split);
-    if(street)hose('M-17-24C-8-2 27 3 34-38',3.5,red);
-    cut('M-17-41L4-55 18-47 18 11 9 27-10 21Z',S,3.2);
-    cut('M-15-38L4-50 2 21-8 20Z',body,1.3);
-    line('M-11-36L-6 14M7-46L14-43',hi,2.4);
-    for(let j=0;j<(street?2:1);j++)at(0,-41+15*j,.12*j+.07*u-.18*load,j?.7:1,()=>{
-     cut('M-39-1L25-7 36-4 35 3-38 7Z',split,2.8);
-     line('M-35 0L32-4',D,2.2);
-     for(const s of [-1,1])at(s*29,-1-2*s,0,1,()=>{
-      line('M0 1L0-12',K,5);line('M-5-5L4-5M-5-10L4-10',O,3);bolt(0,2,2.8)
-     })
-    });
-    if(street){
-     for(const s of [-1,1])at(12*s,-15,s*(.14*v-.6*load+.4*punch),1,()=>{
-      hose('M0 2L24-4 28 13',5,body);hinge(24,-4,5);
-      at(28,12,-.24*u+.39*load,.82,()=>cut('M-6-4L5-3 14 21 7 16 4 30-3 18Z',O,2.6))
-     },s);
-     cut('M-17-8L7-15 19-9 18 11-10 18-18 4Z',shade,2.6);
-     line('M0-10L-8 3 3 0-3 12 11-4 1-1 7-11',fire,2.6)
-    }else{
-     cut('M-28-16L0-29 25-17 22 11 8 22-19 15Z',patina,3.3);
-     cut('M-27-15L3-27 23-17-3-14Z',hi,1.5);eye(-3,-1,14,-.15);
-     line('M-18 8L-9 14M-13 8L-4 14M0 9L6 13',D,1.6);
-     at(14,4,.25*u,1,()=>hose('M2-9Q36-3 26 20Q22 32 14 28',3.5,O))
-    }
-    return
-   }
-   if(hammer||winch){
-    if(winch){
-     at(-13,-18,-.52*load+.36*punch+.09*u,1,()=>{
-      cut('M-3 7L-15-5 28-41 39-35 18-4Z',body,3.4);
-      line('M-9-5L28-36 11-7 2-12 15-13',D,2);
-      at(32,-34,.19*v+.43*load-.65*punch,.95,()=>{
-       hose('M0 2L0 31',3.5,O);hinge(0,0,5);
-       cut('M-4 27L6 27 5 44 16 46 21 34 23 50 6 60-8 51Z',D,3.4)
-      })
-     })
-    }else{valve(-12,-17,-.39,1.13);valve(7,-12,.22,1.05)}
-    for(const s of [-1,1])at(20*s,-10,s*(.14*v-.86*load+.67*punch+.15*gait*u),1,()=>{
-     hose('M0 5L17-6 24 10',9,split);hinge(16,-5,6);
-     if(hammer)at(23,9,.17*u-.62*load+.43*punch,.92,()=>{
-      cut('M-9-5L6-10 17-4 18 17 6 24-7 21Z',S,3.1);
-      cut('M-9-4L6-9 18-4 6 0Z',D,1.3);cut('M6 1L17-3 18 17 6 23Z',shade,1.1);
-      line('M-7 9L6 12M-7 14L6 17',hi,2.7)
-     });
-     else{hinge(24,12,7);spike(22,15,2.9,.82,D)}
-    },s);
-    cut('M-29-17L-4-27 28-20 19 9 1 22-21 14Z',body,3.4);
-    cut('M-27-17L-4-25 27-20 8-14Z',hi,1);cut('M9-13L25-18 17 9 3 19Z',split,1);
-    if(winch){wheel(-6,-2,1);line('M-18 3L3 3M-19 8L4 8',D,1.8)}
-    else{cut('M-23-11L4-12 15-7 3 1-21-2Z',shade,2.4);line('M-18-6L6-7',fire,3.3);hinge(-5,6,5)}
-    return
-   }
-   if(cell||fuse){
-    // Hai điện cực và dây dẫn chùng xuống theo nhịp tải.
-    if(fuse)at(0,-28,.1*v+.19*punch,1,()=>{
-     hose('M-32 14Q-52-12-18-19C6-25 24-32 31-1L40 12',5,red);
-     valve(-30,8,.15,.96);valve(27,6,-.25,.83);
-     line('M-37-10L-22-17 4-22',D,1.3)
-    });
-    else for(const s of [-1,1]){valve(12*s,-28,.09*s,.83);hose('M'+s*20+' -22q'+(s*30)+' 16 0 31',4,red)}
-    cut(fuse?'M-36-14L-27-24 30-19 36-8 27 13-23 17-35 10Z':'M-22-34L-9-41 17-39 26-29 22 13 13 20-15 19-25 8Z',body,3.5);
-    if(fuse){
-     cut('M-29-13L22-11 20 7-25 9Z',K,2);line('M-22-1L-10-4 2 3 11-5 19-3',fire,2.7);
-     for(const j of [-1,1])at(29*j,-4,.13*j,1,()=>{line('M0-14L0 15',S,7);line('M-2-12L-2 9',D,2.25);hinge(0,4,4)});
-    }else{
-     cut('M-20-31L-9-39 15-36 22-29 0-23Z',D,1.6);
-     cut('M-18-24L11-21 9 11-17 7Z',shade,1.5);
-     for(let j=0;j<4;j++)line('M-14 '+(-17+j*6)+'l20 2',j%2?hi:O,2.8);
-     at(-4,-7,.24*u-.6*load+.42*punch,1,()=>cut('M0-12L-11 2-2 2-5 13 10-5 2-4 6-11Z',fire,1.65))
-    }
-    return
-   }
-   if(hot){
-    const forge=id==='xi81';
-    for(const s of [-1,1])at(29*s,-6,s*(.19*u-.86*load+.55*punch),1,()=>{
-     cut('M-12-14L6-25 23-6 16 13-2 23-13 2Z',body);
-     line('M-7-12L6-20 18-5M5-6L10 10',hi,2.4)
-    },s);
-    if(forge)for(let j=-1;j<=1;j++)valve(j*16,-28,.3*j,j?.87:1.25);
-    cut('M-38-6L-24-39 5-44 24-36 33-9 25 16 4 22-29 12Z',split,3);
-    cut('M-37-5L-24-39 5-44 22-35 1-27-21-26Z',body,2);line('M-22-35L3-41 18-36',hi,2.2);
-    if(!forge){cut('M-29-35L-26-44 23-46 31-38 7-33Z',O);disk(0,-40,19,shade,1.6,3.7)}
-    at(-4,-8,.05*v,1,()=>{
-     disk(0,0,20,O,2.5,17);disk(0,0,16,K,1,14);
-     for(let i=-1;i<2;i++)at(i*7,4,.07*i,.75+.14*v+.2*load,()=>cut('M-4 5L-3-5 0-14 4-3 4 5Z',i?hi:fire,1))
-    })
-   }
-  })
- }
- function furnace(){
-  const sewer=m==='drain';
-  at(60+lunge*.63,57+dip+nod,turn*.52,1,()=>{
-   if(sewer){
-    for(let s of [-1,1])at(0,0,0,1,()=>{
-     for(let j=0;j<3;j++)at(24+j*9,-3+j*3,.14*u+j*.1-.52*load,.97,()=>{
-      cut('M-7 23L-2-14 13-32 9-13 2 22Z',j%2?S:D,2.6);line('M2 6L5-15',P,1.3)
-     });
-     hose('M-9 15C2 49 47 44 55 9L53-11',5,patina);hinge(53,5,5)
-    },s);
-    cut('M-39 14L-47-9-26-24 13-30 42-16 47 8 12 27Z',body,3.3);
-    disk(0,-1,40,S,2,27);disk(0,0,34,K,2.9,21);
-    for(let j=0;j<3;j++)at(0,-10+j*11+u*1.2,.04*v,.97,()=>{line('M-25-3L26-6',O,5);line('M-23-4L22-7',D,1.5)});
-    at(2,-10,.16*v-.59*load,1,()=>{cut('M-32-8L-26-19 0-23 29-17 33-6Z',patina);eye(0,-5,10)});
-   }else{
-    const alarm=id==='doom';
-    for(let j=-1;j<=1;j++)valve(j*19,-26,j*(alarm?.44:.18),j?.99:1.38);
-    for(let s of [-1,1])at(25*s,3,s*(.11*v-.44*load+.56*punch),1,()=>{
-     hose('M0 18Q36 23 23-14L3-25',8,body);
-     for(let j=0;j<3;j++)line('M14 '+(3-j*5)+'l13 -2',D,2);
-     cut('M1 14L13 10 22 31 14 28 3 38Z',O);
-     if(alarm){cut('M1-17L4-25 22-38 30-15 17-16Z',red);disk(24,-26,6,K,2,12)}
-    },s);
-    cut('M-29-18L-16-36 22-31 34-12 23 23-9 33-29 18Z',body,3.5);
-    cut('M-27-19L-15-34 22-30 30-16-7-13Z',hi,1.6);
-    if(alarm){disk(0,4,21,K,2.6);for(let j=0;j<4;j++)at(0,4,rot*3+j*Math.PI/2,.83,()=>cut('M0 0L-8-14 3-23 11-17 6-4Z',O,2));hinge(0,4,6)}
-    else{eye(-3,-6,15);fangJaw(-18,16,-.14,.92)}
-   }
+   if(m==='stove')spike(0,-26,0,.99,hi)
   })
  }
  function tower(){
-  if(m!=='pot'&&m!=='shrine')return machine();
-  const big=m==='shrine';
+  const big=m==='shrine',pole=m==='pole';
   for(let s of [-1,1]){
    shank(60+s*12+lunge*.5,61+nod+dip,60+s*20,91,s<0?0:Math.PI,s,s<0);
-   // Hai bả vai của miếu và gánh hàng chịu tải độc lập.
+   // Shrine, forge and pole enemies ratchet their shoulders independently.
    at(60+s*(30+5*load),46+s*3*v-14*load+14*punch+6*spent,
        .11*u+s*(-1.32*load+.72*punch+.21*gait*v+.09*breathe),s===1?1:.92,()=>{
     hose('M-9-8L13-4 18 17',7);hinge(13,-4,6);
-    {cut('M4 12L23 8 27 31 10 38 0 30Z',S);ribs(8,18,-.1,.54)}
+    if(m==='anchor')cut('M9 20L25 5 24 30-6 38 9 26Z',D);
+    else if(m==='hammer'&&s>0)cut('M-6 1L25-5 28 24 0 33Z',hi);
+    else{cut('M4 12L23 8 27 31 10 38 0 30Z',S);ribs(8,18,-.1,.54)}
    },s)
   }
   at(60-6*load+6*punch,46+v*2-6*load+11*punch+3*spent,.05*u-.15*load+.23*punch,1,()=>{
-   {valve(-13,-11,-.46,1);valve(14,-14,.24,1)}
+   if(pole||m==='charge'||m==='fuse'){
+    hose('M-36-13L-35-32 33-35 34-9',6);
+    hose('M-35-29Q-26-7 4-38T29-14',3);
+    for(const i of [-1,1])valve(i*26,-20,-.21*i,.84)
+   }else{valve(-13,-11,-.46,1);valve(14,-14,.24,1)}
    cut('M-32-24L26-28 33 10 13 37-19 31-29 13Z',body,4);
    cut('M-29-21L-17-10-10 28-22 21Z',B,1.7);etch(-14,-19,-.21,11);
    if(big){
@@ -778,6 +686,8 @@ function carve(id,dang,live,pen){
    }
    else eye(3,-4,15);
    grin(1,18,.05,.91);bolt(-23,-7);bolt(24,2);
+   if(m==='charge')cut('M-19-9L-8-12-15-3-8-5-22 16-17 3-25 5Z',P,1.7);
+   if(m==='fuse')hose('M19-9Q44-19 37-38',4);
    if(m==='pot'){
     cut('M-40-23L46-30 31-10-28-11Z',hi);
     line('M-33-19L39-23',P,2.5);
@@ -785,7 +695,7 @@ function carve(id,dang,live,pen){
     else{hose('M-26-16L-42-28-35-44',3.7,D);disk(-34,-42,7,S)}
     for(let i=0;i<3;i++)hose('M'+(i*13-12)+' -24q-9 -5 1 -10t-2 -12',2.5,D)
    }
-
+   if(m==='kiln')for(let i=-1;i<=1;i++)spike(i*10,-18,i*.4,1.1,hi)
   })
  }
  function cart(){
@@ -856,7 +766,7 @@ function carve(id,dang,live,pen){
   })
  }
  if(id==='tay-troi')hand();
- else if(id==='sos'||id==='may-doi-no')deck();
+ else if(id==='may-doi-no')deck();
  else ({engine:scooter,sky:sentinel,dog:hound,bone:crab,kite:wing,float:jelly,slug:snail,petal:bloom,tower,cart,coil,veil})[form]();
  if(pen)return;
  return cv
