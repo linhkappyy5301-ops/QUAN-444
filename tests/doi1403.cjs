@@ -38,7 +38,7 @@ async function check(p,touch){
  await p.goto('http://127.0.0.1:'+server.address().port+'/'+entry+'?khach');
  await p.waitForFunction(()=>window.Q72Life&&window.Q30Coach&&window.Q75Team&&window.QTeamMotion1403);
  await p.evaluate(()=>{window.QCompass991?.skip();window.Q14Story?.skipIntro();Q72Life.open(true)});
- await p.locator('[data-c30=off]').first().click();
+ if(await p.locator('[data-c30=off]').first().isVisible())await p.locator('[data-c30=off]').first().click();
  const [pages,c8,c9]=await p.evaluate(()=>[(window.QRooms1392??QRooms1392).pages,Q75.condition(8),Q75.condition(9)]);
  assert.equal(pages.find(a=>a.id===0).title,'Xuân Về');
  assert.doesNotMatch(pages.find(a=>a.heroes.includes(8)).title,/Bộ ba|Sử thi/iu);

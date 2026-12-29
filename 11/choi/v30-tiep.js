@@ -85,11 +85,12 @@
  function paint(b,swap){
   const st=state(),c=hand[at];
   if(st==='pay'||st==='home'||!c){b.innerHTML='<b>'+(st==='pay'?'Nhận công tuần':'Về đảo')+'</b><small>'+(st==='pay'?'Đủ 4 dấu rồi':'Chọn kèo ở đảo')+'</small>';swap.hidden=true;return}
-  b.innerHTML='<i class="hang30b rank'+c.rank+'">'+c.rank+'</i><b>'+(st==='week'?'Tuần mới · 1 buổi':'Kèo tiếp · 1 buổi')+'</b><small></small>';
-  b.lastChild.textContent=c.title+' · +'+money(c.coins)+' · '+c.vi30;
+  b.innerHTML='<i class="hang30b rank'+c.rank+'">'+c.rank+'</i><b>'+(st==='week'?'Tuần mới →':'Kèo tiếp →')+'</b><small></small>';
+  b.lastChild.textContent='1 buổi · +'+money(c.coins)+' · '+c.xp+' XP';
+  b.title=c.title+' · 1 buổi';
   swap.hidden=hand.length<2;
  }
- function attach(){
+ function attach(receipt){
   const d=$('dialog');
   if(mode!=='end'||!ldContract||ldContract.arena999||ldContract.practice||ldContract.gate22||$('next30')||!G.Q75)return;
   const foot=d.querySelector('.actions75')||d;
@@ -105,17 +106,27 @@
   };
   s.onclick=()=>{at=(at+1)%hand.length;if(!at)deal();paint(b,s)};
   foot.prepend(b,s);foot.classList.add('co-tiep30');
-  if(!$('a5retry'))b.focus({preventScroll:true});
+  G.QUI143?.results(d,receipt,state(),hand[at]);
+  const primary=$('a5retry')||(b.hidden?$('db0'):b);
+  if(!D.querySelector('dialog[open]'))primary.focus({preventScroll:true});
  }
  const complete=ldComplete;
  ldComplete=function(){
   const c=ldContract,was=ldRewarded,n=LD.completed;
+  const before={cash:LD.coins,xp:LD.xp,jar:LD.crystals,rank:ldRank()};
   const r=complete.apply(this,arguments);
   if(!was&&ldRewarded&&c&&!c.arena999&&!c.practice&&!c.gate22){
    const g=D.querySelector('#dialog .a5gradeL')?.textContent?.trim()||'D';
    log.unshift({ri:c.ri??0,win:LD.completed>n,g});log.length=Math.min(6,log.length);
    try{Q98Save.local.setItem(KEY,JSON.stringify(log))}catch{}
-   hand=[];setTimeout(attach,30);
+   hand=[];
+   // Report the settled wallet, including bonuses and risk. A late timer must
+   // never alter a later match, a paused screen or an already closed panel.
+   const heading=D.querySelector('#dialog h2'),win=LD.completed>n;
+   setTimeout(()=>{
+    if(mode!=='end'||c!==ldContract||!heading?.isConnected)return;
+    attach({win,grade:g,before,cash:LD.coins-before.cash,xp:LD.xp-before.xp,jar:LD.crystals-before.jar});
+   },30);
   }
   return r;
  };

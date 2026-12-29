@@ -91,7 +91,7 @@ function step({won,meta,turn,prior}){
  const id=meta.npc
  if(won&&id){s.people[id]=Math.min(10,(+s.people[id]||0)+1)}
  s.lastActivity={hero:meta.hero,job:meta.job,npc:id,rank:meta.rank,kind:meta.kind}
- if(turn<prior){s.next=s.round+2;notice='Vừa lùi '+(prior-turn===1?'một buổi':'một ngày')+' trong truyện. Công đã nhận vẫn được giữ.'}
+ if(turn<prior){s.next=s.round+2;notice='Truyện lùi '+(prior-turn===1?'1 buổi':'1 ngày')+' · Giữ nguyên thưởng'}
  if(s.won){
     s.free++
     if(!s.ghost&&s.free>=5&&(Math.random()<.14||s.free>=13)){s.ghost=true;s.free=0}

@@ -99,16 +99,16 @@
  let walked=0,px=0,py=0,mark0=null;
  // when → show, done → clear. Order is priority.
  const fight=[
-  ['di','Di chuyển',()=>k('<kbd>WASD</kbd> để đi · <kbd>Shift</kbd> để chạy.','Kéo cần bên trái để di chuyển.'),()=>areaTime>.4,()=>walked>90,'#u4stick'],
+  ['cong','Qua cổng',()=>k('Bấm <kbd>N</kbd> tới cổng.','Chạm Ra cổng.'),()=>Q4.clear,()=>!Q4.clear,'#guideGo60'],
+  ['di','Di chuyển',()=>k('<kbd>WASD</kbd> để đi.','Kéo cần bên trái.'),()=>areaTime>.4,()=>walked>90,'#u4stick'],
   ['danh','Đánh',()=>k('Đến gần, giữ <kbd>J</kbd> để đánh.','Đến gần, giữ <kbd>ĐÁNH</kbd>.'),()=>near(300)&&S.seen.di,()=>kills>mark0.kills,'#u4attack'],
   ['ne','Né',()=>'Thấy vệt đỏ? '+k('Bấm <kbd>K</kbd>','Chạm <kbd>LƯỚT</kbd>')+' để né.',()=>near(190)&&S.seen.danh,()=>player.dash>0,'#u4dash'],
-  ['quet','Quét',()=>k('Bấm <kbd>E</kbd>','Chạm <kbd>QUÉT</kbd>')+' gần quái để quét.',()=>(near(150)||!!closestSample)&&S.seen.ne,()=>scanCD>0,'#u4act'],
+  ['quet','Quét',()=>k('Bấm <kbd>E</kbd>','Chạm <kbd>QUÉT</kbd>')+' gần quái để quét.',()=>near(150)&&S.seen.ne,()=>scanCD>0,'#u4act'],
   ['tieu','Tiêu bản',()=>'Đi tới lọ phát sáng để nhặt.',()=>S.seen.danh&&!near(220)&&crystals.some(c=>!c.got),()=>totalCrystals>mark0.gem],
   ['chieu','Chiêu',()=>k('Bấm <kbd>U</kbd> để ra chiêu.','Chạm ô chiêu trên nút Đánh.'),()=>near(230)&&kills>=2&&G.Q444Next?.state?.cool[0]<=0,()=>G.Q444Next.state.cool[0]>0||active!==0&&G.Q444Next.state.cool[active]>0,'#q4skill0'],
   ['tui','Túi cứu thương',()=>k('Bấm <kbd>H</kbd>','Chạm nút túi')+' hồi 35 máu (1 lần/kèo).',()=>ldGear==='medkit'&&!ldKitUsed&&party[active].hp<party[active].maxhp*.5,()=>ldKitUsed,'#u4bag'],
   ['hoa','Hóa thân',()=>'Đầy lực! '+k('Bấm <kbd>Q</kbd>','Chạm nút hóa thân')+' để hóa thân '+(active===8||active===9?9:13)+' giây.',()=>charge>=100&&combatHits>=4&&over<=0,()=>over>0,'#u4over'],
   ['goi','Gọi đồng đội',()=>k('Bấm <kbd>1</kbd> hoặc <kbd>2</kbd>','Chạm chân dung')+' để gọi hỗ trợ.',()=>near(230)&&supports().length>0&&S.seen.ne,()=>supportCD.some(n=>n>0),'#u4sup0'],
-  ['cong','Qua cổng',()=>k('Bấm <kbd>N</kbd> để tới cổng.','Giữ thanh mục tiêu để tới cổng.')+'',()=>Q4.clear,()=>!Q4.clear,'.u4pill'],
   ['trum','Đánh trùm',()=>'Né đòn trùm, rồi phản công.',()=>boss&&!boss.dead&&boss.awake,()=>false],
   ['sao','Sao băng',()=>'Săn sao băng trong 30 giây hoặc đi tiếp.',()=>G.Q64Meteor?.state?.active&&G.Q64Meteor.state.phase==='hunt',()=>!G.Q64Meteor?.state?.active]
  ];
@@ -136,7 +136,7 @@
    ['.seats75','goi','Ba vị trí','Một người dẫn do bạn điều khiển. Hai người hỗ trợ, gọi ra khi cần.'],
    ['.zones75','goi','Chọn người','Bấm vị trí trước, rồi bấm người muốn đưa vào. Có ổ khóa thì bấm để xem cách mở.']]],
   ['ket',()=>mode==='end'&&by('next30')&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.a5grade','trum','Hạng đêm nay','Nối đòn dài, ít dính đòn, xong nhanh thì hạng cao và được thưởng thêm.'],
+   ['.a5grade','trum','Điểm trận','Nối đòn dài, ít dính đòn, xong nhanh thì hạng cao và được thưởng thêm.'],
    ['#next30','cong','Kèo tiếp','Vào thẳng kèo mới, khỏi về đảo. Không ưng thì bấm Đổi kèo khác.']]],
   ['viec',()=>dlg('life72')?.querySelector('[data-screen=jobs23]'),[
    ['.payslips23','gio','Bốn nghề','Mỗi nghề có hạng riêng. Khách sộp trả hơn 40%, đổi mỗi buổi.'],
@@ -202,7 +202,7 @@
  const box=D.createElement('div');box.id='chi30';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
  const tip=D.createElement('div');tip.id='mach30';tip.hidden=true;tip.setAttribute('role','status');(by('viewport')||D.body).append(tip);
  let page=null,now=null,shown=0,rest=0,replayPages=false;
- const simplePages=new Set(['truyen2','sotruyen2','dao2','keo','brief','doi','ket','tru','ren2','chieu2','nhanh2']);
+ // Full-screen lessons are always available from Settings. Inline cues stay live.
  const enabled=()=>!S.off;
  const blocked=()=>G.Q14Story?.active||G.Q14Train?.active||G.Q14Fall?.active||G.Q59Tap?.active||G.Q80Training?.active||G.Q76Beat?.training||G.Q444StreetHub?.active||
   G.Q30Scene?.active||by('tour788')||by('gift11')?.open||by('tuong30')?.open||by('story25')?.open&&!by('story25').classList.contains('so30')||by('q25lines')||by('hang999')?.open||by('mission991')?.open||G.Q18Practice?.active;
@@ -305,12 +305,13 @@
    else if(top?.id==='life72'){
     const home=top.querySelector('.home86:not(.landing93)');
     if(home){const s=G.Q72Life.read(),fresh=!LD.completed&&!s.slot&&s.week<=1;
-     target=home.querySelector(fresh?'[data-life=mission]':'.case86.now991')||home.querySelector('[data-life=mission]')}
+     const card=home.querySelector('.guide143');
+     target=home.querySelector('[data-due143]')||(!fresh&&card?.dataset.step143!=='mission'&&card?.querySelector('.act143'))||home.querySelector('[data-life=mission]')}
    }else if(!top&&mode==='board'&&!by('dialog')?.classList.contains('aux60')){
     const offers=[...D.querySelectorAll('#dialog .mission60[data-kind87=hunt]')].filter(visible30);
     target=offers.sort((a,b)=>['F','E','D','C','B','A','S','S+'].findIndex(r=>a.classList.contains('rank'+r))-['F','E','D','C','B','A','S','S+'].findIndex(r=>b.classList.contains('rank'+r)))[0];
    }else if(!top&&mode==='brief')target=by('db0');
-   else if(!top&&mode==='end')target=by('next30')||by('db0');
+   else if(!top&&mode==='end')target=by('a5retry')||(!by('next30')?.hidden&&by('next30'))||by('db0');
    else if(!top&&mode==='menu')target=by('start');
   }
   if(!target||!visible30(target)||target.closest('[inert]'))target=null;
@@ -325,6 +326,7 @@
   if(mode==='play'&&player&&ldAccepted&&!ldRewarded&&!D.querySelector('dialog[open]')){
    if(!replayPages&&G.Q60Quick?.guided){if(now)endTip(false);return}
    const d=Math.hypot(player.x-px,player.y-py);if(d<80)walked+=d;px=player.x;py=player.y;
+   if(now&&now[0]!=='cong'&&Q4.clear)endTip(false);
    if(now){
     let ok=false;try{ok=now[4]()}catch{}
     if(ok)endTip(true);else if(t-shown>(['trum','sao'].includes(now[0])?5200:13000)){
@@ -342,10 +344,10 @@
    return;
   }
   if(now)endTip(false);
-  if(t<rest)return;
+  if(t<rest||!replayPages)return;
   for(const [id,on,steps] of pages){
-   if(S.seen[id]||(!replayPages&&simplePages.has(id)))continue;let root;try{root=on()}catch{}
-   if(!root)continue;
+   if(S.seen[id])continue;let root;try{root=on()}catch{}
+   if(!root||root.matches?.('.viec143')||root.querySelector?.('.viec143'))continue;
    const top=[...D.querySelectorAll('dialog[open]')].at(-1);
    if(top&&!top.contains(root))continue;
    openPage(id,on,steps);return;

@@ -641,6 +641,7 @@ function portrait(i,id,evo=false){
  if(G.Q27Skins?.has(id))return G.Q27Skins.portrait(id,evo);
  const print=G.Q19Press?.portrait?.(i,id,evo);
  if(print)return print;
+ if(loadingPress)return null;
  const key=i+'-'+id+(evo?'!':'');
  if(portraits.has(key))return portraits.get(key);
  if(i===0&&G.Q18Tailor?.has(id)||i>0&&G.Q18Other?.has(id)){

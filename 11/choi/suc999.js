@@ -20,16 +20,31 @@ const ATC=[1,1.6,2.8,5.2,9.4,15.4];       // Duy  26  42  73 135 244 400
 const lvOf=i=>{try{return Math.max(0,Math.min(5,LD.upgrades?.[i]|0))}catch{return 0}};
 // First forge for a new member reinforces the entire party, including future recruits.
 const links=(i=-1,L=0)=>chars.reduce((n,_,k)=>n+((i===k?L:lvOf(k))>0?1:0),0);
-const hpAt=(i,L=lvOf(i))=>Math.round(chars[i].hp*HPC[L]*(1+.03*links(i,L)));
-const atkAt=(i,L=lvOf(i))=>Math.round(chars[i].atk*ATC[L]);
+// Use the same numbers in the forge, roster and deployment. Compute from
+// base stats on every deployment, never from a previously buffed party.
+const factor=(stat,pve)=>pve?(G.QHang143?.multiplier(stat)??1):1;
+const health=(i,L,rate)=>Math.round(chars[i].hp*HPC[L]*(1+.03*links(i,L))*rate);
+const attack=(i,L,rate)=>Math.round(chars[i].atk*ATC[L]*rate);
+const hpAt=(i,L=lvOf(i),pve=true)=>health(i,L,factor('hp',pve));
+const atkAt=(i,L=lvOf(i),pve=true)=>attack(i,L,factor('atk',pve));
 function grow(){
  if(!Array.isArray(party))return;
- party.forEach((m,i)=>{if(!m||!chars[i])return;m.maxhp=hpAt(i);m.hp=m.maxhp;m.atk=atkAt(i)});
+ const pve=ldAccepted&&ldContract&&!ldContract.arena999&&!ldContract.practice&&!Q4.spec?.practice&&
+  !G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training&&!G.Q18Practice?.active;
+ const hpRate=factor('hp',pve),atkRate=factor('atk',pve);
+ party.forEach((m,i)=>{
+  if(!m||!chars[i])return;
+  const lv=lvOf(i);
+  m.maxhp=health(i,lv,hpRate);m.hp=m.maxhp;
+  m.atk=attack(i,lv,atkRate);m.breakRate143=atkRate;
+ });
  try{buildParty();updateHUD()}catch{}
 }
 function gainText(i){
  const L=lvOf(i);
  if(L>=5)return 'Máu '+hpAt(i,5)+' · Công '+atkAt(i,5);
+ if(G.innerWidth<=450||G.innerHeight<=500)
+  return '+'+(hpAt(i,L+1)-hpAt(i,L))+' Máu · +'+(atkAt(i,L+1)-atkAt(i,L))+' Công';
  return 'Máu '+hpAt(i,L)+'→'+hpAt(i,L+1)+' · Công '+atkAt(i,L)+'→'+atkAt(i,L+1);
 }
 

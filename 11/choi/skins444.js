@@ -394,12 +394,23 @@ const base={
  human:{idle:'human-idle',run:'human-run',attack:'human-attack',jump:'human-jump'},
  quai:{idle:'duy-idle',run:'duy-run',attack:'duy-attack',jump:'duy-jump'}
 };
+// Keep selection visible without moving the dialog or the page behind it.
+function revealLook(){
+ if(!sheet.open)return;
+ for(const list of sheet.querySelectorAll('.stations75,.skinChoices444')){
+  const item=list.querySelector('[aria-pressed=true]');
+  if(!item||list.scrollWidth<=list.clientWidth)continue;
+  const r=item.getBoundingClientRect(),left=list.getBoundingClientRect().left+list.clientLeft;
+  if(r.left<left||r.right>left+list.clientWidth)list.scrollLeft+=r.left-left+(r.width-list.clientWidth)/2;
+ }
+}
 function update(){
  const i=index(),locked=!unlocked(i),mode75=globalThis.Q75;
  sheet.querySelectorAll('button[data-who]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.who===who)));
  sheet.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===preview)));
  sheet.querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===move)));
  sheet.querySelectorAll('[data-cover981]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cover981===preview)));
+ revealLook();
  const prize=hasReel(preview),pending=owed(preview);
  const skillReady=i>=6?!!globalThis.Q27Team?.trial:!!globalThis.Q16Show?.openSkin||prize||!!globalThis.Q16FX&&preview!=='original';
  const reel=!!skillReady&&move==='skill';
@@ -415,9 +426,10 @@ function update(){
     if(img&&img.getAttribute('src')!==url)img.src=url;
    }
   };
+  apply();
   Q16Skins.ready.then(apply);
  }else if(i===3){
-  const img=sheet.querySelector('.role75 img'),art=globalThis.Q995Jet;
+  const img=sheet.querySelector('.skinWho444 [data-who="thien"] img'),art=globalThis.Q995Jet;
   const paint=()=>{
    if(!img||index()!==3)return;
    const uri=preview===jet?art?.portrait():spring(preview)?globalThis.Q444Spring?.portrait(3):null;
@@ -687,7 +699,7 @@ function refresh(){
  for(const [id,hero,data,original] of [[selected,'duy',DATA,'v10-private/team15/duy.png'],[selectedD,'dung',DUNG,'v10-private/team15/dung.png'],[selectedL,'linh',LIN,'v10-private/team15/linh.png']]){
   // Check the preview's live id when a Xuân Về atlas finishes
   // loading so an earlier costume can't replace Thiện or Khang after a tab change.
-  const i=['duy','dung','linh'].indexOf(hero),selector='#talk57-'+i+' img,#pick'+i+' .heroArt img,#figure72[data-lead="'+i+'"],#doi75Figure[data-lead="'+i+'"]';
+  const i=['duy','dung','linh'].indexOf(hero),selector='#talk57-'+i+' img,#pick'+i+' .heroArt img,img#figure72[data-lead="'+i+'"],img#doi75Figure[data-lead="'+i+'"]';
   const style=document.documentElement.style;
   if(i||hero==='duy')for(const suffix of ['','-evo'])style.removeProperty('--face-'+hero+suffix);
   if(id==='original'){document.querySelectorAll(selector).forEach(im=>{if(!im.src.endsWith(original))im.src=original});continue}
@@ -806,6 +818,7 @@ api.open=(target)=>{
  if(outfit){preview=target;update()}
  $s('teamFrom75').hidden=!(typeof mode!=='undefined'&&mode==='hq'&&globalThis.Q75?.openTeam);
  sheet.showModal();sheet.querySelector('.stations75 [aria-pressed=true]').focus({preventScroll:true});
+ revealLook();
  started=performance.now();raf=requestAnimationFrame(animate);
 };
 sheet.querySelectorAll('[data-cover981]').forEach(b=>b.onclick=()=>{
@@ -841,7 +854,9 @@ $s('skinApply444').onclick=()=>{
  update();refresh();
  if(index()<3)document.getElementById('dacolSkin72')?.refreshPreview?.();
  if(who==='dacol'||who==='thien'||who==='khang'){
-  sheet.querySelector('.role75 img').src=portraitURL72(index());
+  // Chợ Mù has several heroes and no single .role75 element.
+  const face=sheet.querySelector('.skinWho444 [data-who="'+who+'"] img');
+  if(face)face.src=portraitURL72(index());
   const pic=document.querySelector('#pick'+index()+' img');
   if(pic)pic.src=portraitURL72(index());
   if(index()===3){

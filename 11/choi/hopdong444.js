@@ -1,6 +1,6 @@
 // QUẬN 444 — Alpha 5.3 "SỔ LỆNH F–S": hợp đồng đủ 7 hạng F E D C B A S, bốc ngẫu nhiên đa hạng.
 // · HẠNG NHÀ THÁM HIỂM (ldRank(), theo XP, lưu trong qt444-living-v1) và HẠNG HỢP ĐỒNG (c.rank / c.ri, độ khó) là HAI biến riêng.
-// · Bảng 3 ô: mỗi ô bốc hạng theo bảng xác suất quanh hạng nhà thám hiểm; trần = hạng nhà thám hiểm + 1. Luôn có ≥2 hạng khác nhau
+// · Bảng 3 ô: mỗi ô bốc hạng theo bảng xác suất quanh hạng nhà thám hiểm; trần = hạng nhà thám hiểm. Luôn có ≥2 hạng khác nhau
 //   khi đã mở ≥2 hạng, và luôn có ít nhất 1 hợp đồng không cao hơn hạng của mình.
 // · Mỗi hợp đồng còn bốc: khu, khách (NPC), kiểu nhiệm vụ, mục tiêu, thời tiết/điều kiện, TIN BÁO sự kiện (đội tranh công, kho giấu,
 //   đột biến, radio, vùng nhiễu, yên ắng) và một BIẾN THỂ (tinh nhuệ / nhiều tiêu bản / thường). Tin báo là thật: sự kiện trong màn
@@ -23,7 +23,7 @@ const H={
  label:['CẢNH GIÁC','CĂNG THẲNG','NGUY HIỂM','KHÓ','GẮT','NGHIÊM TRỌNG','NGUY CẤP'],
  // xác suất theo độ lệch (hạng hợp đồng − hạng nhà thám hiểm); hạng ngoài [F, trần] bị bỏ rồi chia lại
  offset:{'-4':.04,'-3':.07,'-2':.13,'-1':.22,'0':.34,'1':.15},
- above:1, // trần: tối đa cao hơn hạng nhà thám hiểm 1 bậc
+ above:0, // Higher risk changes challenge and pay, never the player's clearance.
  rareS:.055, // S appears sparingly on mixed boards. The explicit S filter is unchanged.
  slots:3,
  // tin báo sự kiện (giống tỉ lệ cũ của district25)
@@ -67,7 +67,7 @@ function make(rank,variant=0,source=null,others=[]){
 // Bốc cả bảng: hạng khác nhau, khu khác nhau khi được, không trùng khách/tiêu đề.
 function roll(filter=null){
  const r=ldRank();let ks;
- if(filter){const fi=R.indexOf(filter);ks=[fi,fi,fi]}else ks=rollRanks(r);
+ if(filter&&R.includes(filter)){const fi=Math.min(capOf(r),R.indexOf(filter));ks=[fi,fi,fi]}else ks=rollRanks(r);
  const zones=ldShuffle([0,1,2,3]),offers=[];
  ks.forEach((ri,i)=>{
   const sources=ri===6?S_CONTRACTS:ri===4&&Math.random()<.3?S_CONTRACTS.filter(v=>!v[8]):A_CONTRACTS;
@@ -142,7 +142,7 @@ function standard68(tier=0){
  raw.forEach((item,i)=>{
   const same=output.some(c=>c.title===item.title);
   const fresh=item===intro68||same?redraw68(item.ri,new Set(),[...output,...raw.slice(i+1)],i):item;
-  const higher=tier?redraw68(Math.min(6,R.indexOf(fresh.rank)+tier),declined68,output,i):fresh;
+  const higher=tier?redraw68(Math.min(capOf(ldRank()),R.indexOf(fresh.rank)+tier),declined68,output,i):fresh;
   output.push(quote68(higher,tier));
  });
  ldOffers=ldShuffle(output);
@@ -155,7 +155,7 @@ function raise68(board){
  for(const c of board)declined68.add(c.title);
  const next=[];
  board.forEach((old,i)=>{
-  const rank=Math.min(R.length-1,R.indexOf(old.rank)+1);
+  const rank=Math.min(capOf(ldRank()),R.indexOf(old.rank)+1);
   next.push(quote68(redraw68(rank,declined68,next,i),tier,old));
  });
  ldOffers=next;
@@ -256,11 +256,11 @@ function dossier87({c,t,id},i){
  const rule=t?'<span class="rule87">'+t.rule+'</span>':'<span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true);
  const reward=t?t.benefit.toUpperCase():
   '+'+c.coins+' XU · +'+(c.c+c.s+ldBossPay23(c))+' TIÊU BẢN';
- const tag=t?' data-job86="'+t.i+'" title="'+t.rule+' · '+t.timing+'"':' aria-describedby="stake68"';
+ const tag=t?' data-job86="'+t.i+'" title="'+t.rule+' · '+t.timing+'"':' data-xp143="'+c.xp+'" aria-describedby="stake68"';
  return '<button type="button" class="ldContract mission60 rank'+rank+'" id="ldOffer'+i+'" data-kind87="'+id+'"'+tag+' data-print="'+print+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
   '<span class="shot60">'+W.V10Ink.art(print)+'<span class="place60">'+site+'</span></span>'+
-  '<span class="info60"><span class="type87">'+label+(t?.hot?' · KHÁCH SỘP':!recruit&&c?.vi30&&!W.Q30Gon?.on?' · '+c.vi30.toUpperCase():'')+'</span>'+
+  '<span class="info60"><span class="type87">'+label+(!t&&c.xp?' · '+c.xp+' XP':'')+(t?.hot?' · KHÁCH SỘP':!recruit&&c?.vi30&&!W.Q30Gon?.on?' · '+c.vi30.toUpperCase():'')+'</span>'+
   '<span class="docket110"><strong class="name60">'+title+'</strong>'+badge60(t?{rank,ri:t.level}:c)+'</span>'+
   '<span class="mini70">'+rule+'</span>'+
   '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
@@ -268,6 +268,8 @@ function dossier87({c,t,id},i){
 
 let lastFilter60=null,lastBoard60=null,dealTier87=0;
 ldBoard=function(reroll=true,filter=null){
+ if(filter&&(!R.includes(filter)||R.indexOf(filter)>capOf(ldRank())))filter=R[capOf(ldRank())];
+ if(!reroll&&ldOffers.some(c=>R.indexOf(c.rank)>capOf(ldRank())))reroll=true;
  const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
  ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();
  if(reroll||!ldOffers.length){
@@ -341,6 +343,9 @@ const tips70={
  hazard:['Coi chừng nhiễu điện!','Điện rò dưới cống!','Chợ bị nhiễu điện!','Bến bị nhiễu điện!']
 };
 ldBrief=function(c){
+ if(!c.practice&&!c.arena999&&!c.gate22&&R.indexOf(c.rank)>capOf(ldRank())){
+  ldBoard(true,R[capOf(ldRank())]);return;
+ }
  ldAccepted=false;ldContract=c;
  const n=ldNPC(c.npc),tr=ldTrust(c.npc),mod=MOD[c.mod];
  const tag=c.mod==='tinhnhue'?' · Quái +12%':'';

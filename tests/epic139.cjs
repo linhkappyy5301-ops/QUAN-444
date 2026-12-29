@@ -21,7 +21,7 @@ const srv=http.createServer((q,r)=>{
   assert.equal(await p.locator('#trial139,#epic139').count(),0);
   await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();ldHQ()});
   await p.waitForSelector('#practice140');
-  if(await p.evaluate(()=>Q30Coach.enabled())){
+  if(await p.locator('#chi30 [data-c30=off]').isVisible()){
    await p.locator('#chi30 [data-c30=off]').click({timeout:4000});
   }
   for(const [i,form,alt] of [[8,'uni','an'],[9,'slime','spirit']]){

@@ -47,12 +47,8 @@ function register(skin,e){
  const tag=n<9?(e?'quai':'human'):(e?'evo':'ally'),idx=n<9?n:n-9,ref=n*2+Number(e);
  if(cache.has(ref))return cache.get(ref);
  const img=source[tag];
- if(!img?.naturalWidth){
-  // Never substitute an archived sheet when only one form has decoded.
-  // The temporary pose stays under its actual key so the next frame can upgrade.
-  const mate=source[n<9?(e?'human':'quai'):(e?'ally':'evo')];
-  return mate?.naturalWidth?register(skin,!e):null
- }
+ // A slow sheet must never turn the wearer into the other form.
+ if(!img?.naturalWidth)return null;
  const [x,y,r,b]=sheets[tag][idx],w=r-x,h=b-y;
  const [root,face,hip,lo,hi]=marks[tag][idx],bird=e&&(n===17||n===18),ghost=e&&n===19;
  const rec={n,e,tag,idx,img,x,y,w,h,b,r,root,face,hip,lo,hi,bird,ghost,ref};

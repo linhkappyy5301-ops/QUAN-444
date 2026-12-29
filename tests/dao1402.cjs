@@ -36,7 +36,7 @@ function hits(){
    await p.goto('http://127.0.0.1:'+server.address().port+'/index.html?khach');
    await p.waitForFunction(()=>window.Q72Life&&window.Q31Stage&&window.Q30Coach);
    await p.evaluate(()=>{window.QCompass991?.skip();window.Q14Story?.skipIntro();Q72Life.open(true)});
-   await p.locator('[data-c30=off]').first().click();
+   if(await p.locator('[data-c30=off]').first().isVisible())await p.locator('[data-c30=off]').first().click();
    await p.evaluate(()=>document.fonts.ready.then(()=>true));
    for(const key of ['eye','mission','goals','book','crew','forge']){
     const at=await (await p.waitForFunction(hits)).jsonValue();

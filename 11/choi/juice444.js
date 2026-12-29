@@ -257,7 +257,7 @@ function mark444(g,c){
  const n=cutoffs444.findIndex(([letter])=>letter===g),fmt=x=>x.toLocaleString('vi-VN');
  const score=J.score+found*120+archive.length*200-J.hits*90;
  const goal=n>0?cutoffs444[n-1]:null;
- const title=goal?'Thêm '+fmt(Math.max(1,Math.ceil(goal[1]*Math.max(1,J.rooms)-score)))+' điểm lên '+goal[0]:'Đạt hạng cao nhất';
+ const title=goal?'Thêm '+fmt(Math.max(1,Math.ceil(goal[1]*Math.max(1,J.rooms)-score)))+' điểm lên '+goal[0]:'Điểm trận cao nhất';
  // Lộ trình đã nằm trong tiền kèo, không cộng vào thưởng hạng lần nữa.
  const path=globalThis.Q140Route?.read(c);
  const extra=path?.delta?'<span>Tiền kèo đã tính '+(path.delta>0?'+':'')+globalThis.QTien999.money(path.delta)+' lộ trình.</span>':'';
@@ -281,7 +281,7 @@ ldComplete=function(win){
  let best={};try{best=JSON.parse(Q98Save.local.getItem('qt444-grade-v1')||'{}')||{}}catch(e){}
  const order='DCBAS';if(ok&&(!best.g||order.indexOf(g)>order.indexOf(best.g))){best.g=g;best.at=Date.now()}if(ok&&J.score>(best.score||0))best.score=J.score;try{Q98Save.local.setItem('qt444-grade-v1',JSON.stringify(best))}catch(e){}
  try{const d=$('dialog');if(d&&d.insertAdjacentHTML){
-  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR">'+(win?mark444(g,c):lost444())+'<span>Nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Trúng '+J.hits+' · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng hạng '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(J.style?.won?'<small>✓ '+J.style.title+' · +'+stylePoints+' điểm nhịp</small>':best.g?'<small>Hạng cao nhất từng đạt: '+best.g+'</small>':'')+'</div></div>';
+  const html='<div class="a5grade'+(win?'':' fail')+'"><div class="a5gradeL" style="--g:'+GRADE_COL[g]+'">'+(win?g:'✕')+'</div><div class="a5gradeR">'+(win?mark444(g,c):lost444())+'<span>Nhịp '+J.score.toLocaleString('vi-VN')+' · Chuỗi ×'+J.maxCombo+' · Trúng '+J.hits+' · '+mmss(typeof elapsed==='number'?elapsed:gameTime)+'</span>'+(ok&&bonus?'<span class="a5bonus">Thưởng điểm trận '+g+': +'+bonus+' xu</span>':'')+((J.clean||globalThis.Q76Beat?.count)?'<span>'+[J.clean?'Ải không trúng đòn '+J.clean:'',globalThis.Q76Beat?.count?'Lách nhịp ×'+Q76Beat.count:''].filter(Boolean).join(' · ')+'</span>':'')+(J.style?.won?'<small>✓ '+J.style.title+' · +'+stylePoints+' điểm nhịp</small>':best.g?'<small>Điểm trận tốt nhất · '+best.g+'</small>':'')+'</div></div>';
   const h2=d.querySelector('h2');if(h2)h2.insertAdjacentHTML('afterend',html);
   if(!win&&c){const b=document.createElement('button');b.className='primary a5retry';b.id='a5retry';b.textContent=c.loss68?'THỬ LẠI · THUA −'+c.loss68+' XU':'LÀM LẠI KÈO NÀY (R)';b.onclick=()=>retry(c);const first=d.querySelector('button');if(first)first.before(b);else d.appendChild(b)}
  }}catch(e){}
@@ -293,7 +293,7 @@ const _finish=finish;
 finish=function(win){if(!win&&mode==='play'&&!J.dying){J.dying=true;J.dieT=0;J.dieFrame=null;mode='dying';clearKeys();sfx([[70,.6,'sawtooth',.06],[45,.9,'triangle',.06]]);return}if(J.dying&&mode==='dying'){J.dying=false;mode='play'}return _finish(win)};
 
 // ---------- Nam châm nhặt đồ ----------
-function magnet(dt){const R=70*(globalThis.Q4K?.magnet||1),p=player;for(const list of [crystals,heals])for(const o of list){if(o.got)continue;const d=dist(o,p);if(d<R&&d>4){const sp=Math.min(d,(220+(R-d)*4)*dt);o.x+=(p.x-o.x)/d*sp;o.y+=(p.y-o.y)/d*sp}}}
+function magnet(dt){const R=70*(globalThis.Q4K?.magnet||1),p=player;for(const list of [crystals,heals])for(const o of list){if(o.got)continue;const d=dist(o,p);if(d<R&&d>4&&pickupClear1425(o,d)){const sp=Math.min(d,(220+(R-d)*4)*dt);o.x+=(p.x-o.x)/d*sp;o.y+=(p.y-o.y)/d*sp}}}
 const _collect=collect;collect=function(){const f0=found;_collect();if(found>f0){J.pickPitch=J.pickT>0?Math.min(6,J.pickPitch+1):0;J.pickT=1.4;if(!globalThis.Q59Sound?.hasImpact?.())sfx([[660+J.pickPitch*90,.14,'sine',.04]]);J.score+=150}};
 
 // ---------- Khoảng cách trong đám đông ----------
@@ -598,7 +598,7 @@ const HINTS={
  attack:()=>touch()?'Giữ ĐÁNH để tự nhắm.':'Giữ J để tự nhắm và đánh.',
  dash:()=>touch()?'Chạm » để lướt né.':'Bấm K để lướt né.',
  warn:()=>'Thấy vệt đỏ? Né ngang liền!',
- scan:()=>touch()?'Đứng gần mẫu rồi chạm QUÉT.':'Tới gần mẫu rồi bấm E.',
+ scan:()=>'Chạy tới mẫu để tự nhặt.',
  evo:()=>touch()?'Đủ lực rồi! Chạm QUÁ TẢI.':'Đủ lực rồi! Bấm Q để hóa thân.',
  support:()=>touch()?'Chạm chân dung để gọi viện binh.':'Bấm 1 hoặc 2 để gọi đồng đội.',
  skill:()=>globalThis.Q82Combat?.locked(active,1)

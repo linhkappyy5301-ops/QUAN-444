@@ -23,8 +23,12 @@ async function test(p,url,mobile){
   LD.roster75.joined=[0,1,2];LD.completed=8;LD.equipment=['medkit','armor'];ldSave();
  });
  await p.reload();await ready();
- await p.evaluate(async()=>{
-  await Q16Skins.ready;for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();
+ // Keep the completion signal in the page. CDP can lose an unreferenced
+ // evaluation promise under memory pressure on a fourth full reload.
+ await p.evaluate(()=>{window.__wardrobeLoaded=false;Q16Skins.ready.then(()=>{window.__wardrobeLoaded=true})});
+ await p.waitForFunction(()=>window.__wardrobeLoaded===true,null,{timeout:60000});
+ await p.evaluate(()=>{
+  for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();
   Q72Life.open(true);
  });
  await tap('#life72 button.mission72');await p.waitForSelector('#eye104[open] #prep104:not([hidden])');

@@ -28,27 +28,29 @@
    shuffle:[0,0,0,5,4,3.2,2.5][k]
   };
  }
- const tasks={photo,mine,rice,leaf};
+ const tasks={photo:p=>G.QViec143.photo(p),mine,rice:p=>G.QViec143.rice(p),leaf};
  function mount(dlg,{list,icon,esc,done,first,shaft,field:inRun,back:goBack,fromDesk=false,setRank=null}){
   const back=icon('back');
   function start(i,tries=0){
-   const t=list[i],spec=rules(t.level);
+   const t=list[i],spec=rules(t.level),arcade=t.id==='photo'||t.id==='rice';
    const limit=t.id==='rice'?(t.receipt?2:spec.stops):t.id==='leaf'?spec.flyers:spec.shots;
    const advice={
-    photo:spec.locks?'Chạm quái để giữ yên rồi bấm Chụp.':'Canh chấm xanh vào khung rồi bấm Chụp.',
+    photo:'Khung sáng thì chụp.',
     mine:'Tìm 1 tiêu bản. Hụt hết nhát là về tay không.',
-    rice:spec.level<3?'Đi từng ô đến chỗ sáng đèn rồi giao cơm.':'Chọn đường ngắn. Hết bước thì đi lại chặng đó.',
+    rice:'Vuốt đường tới nhà sáng đèn.',
     leaf:'Chạm đúng khách hoặc kéo tờ rơi đến chỗ họ.'
    };
    const quiet=still()||document.body.classList.contains('ui57-still');
-   const sau=fromDesk&&G.Q444Sau?.task(t.id,spec,quiet);
+   const sau=fromDesk&&!arcade&&G.Q444Sau?.task(t.id,spec,quiet);
    const host=sau?'<div class="host79 sauHost112"'+(quiet?' data-quiet':'')+'>'+img('v10-private/sau-loi-goi.png')+'<div><b>Mối của '+esc(t.who.name):
      '<div class="host79">'+img(t.who.face)+'<div><b>'+esc(t.who.name);
    const note=sau?'<p class="sauTask112"><b>Chú Sáu</b> · <span>'+esc(sau)+'</span></p>':'<p>'+esc(advice[t.id]||t.ask)+'</p>';
+   const backLabel=inRun?'Ngã rẽ':fromDesk?'Đổi kèo':'Việc lẻ';
+   const home=arcade&&!inRun?'<button type="button" data-life="home" class="home143">Về đảo</button>':'';
    sound('leaf');
    dlg.innerHTML='<div class="viec79" data-screen="'+t.id+'" style="--scene:url(assets/'+t.bg+'.webp?v=1402)">'+
-    '<div class="ve79">'+action('back',back+'<span>Đổi kèo</span>','aria-label="Đổi kèo"')+
-    '<h2 id="lifeTitle72"><span class="rank86 hang'+spec.rank+'" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+t.title+'</h2><strong aria-live="polite"></strong></div>'+
+    '<div class="ve79">'+action('back',back+'<span>'+backLabel+'</span>','aria-label="'+backLabel+'"')+
+    '<h2 id="lifeTitle72"><span class="rank86 hang'+spec.rank+'" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+(arcade?t.label:t.title)+'</h2><strong aria-live="polite"></strong>'+home+'</div>'+
     '<div class="field79"></div><section class="talk79">'+
     host+'</b><small>'+t.place+'</small></div></div>'+
     note+'<div class="status79" role="status" aria-atomic="true"></div>'+
@@ -60,6 +62,14 @@
    const say=msg=>{root.querySelector('.status79').textContent=msg};
    const meter=n=>{root.querySelector('.ve79 strong').textContent=n+' / '+limit+' '+({photo:'ảnh',leaf:'tờ',rice:'điểm'}[t.id]||'')};
    const open=()=>dlg.open&&root.isConnected&&!field.inert;
+   const active=()=>open()&&!document.hidden&&!dlg.querySelector('#chi30')&&(!document.activeElement?.closest('dialog')||dlg.matches(':focus-within'));
+   if(arcade){
+    root.classList.add('viec143');
+    if(quiet)root.classList.add('still143');
+    const prize=root.querySelector('.prize79');
+    prize.firstElementChild.textContent=(tries||inRun?'':'Tối đa ')+(inRun?t.benefit:t.pays143[tries===2?'D':tries?'C':'S']);
+    prize.lastElementChild.textContent=inRun?'Giữa ải · Miễn lượt':t.jobTip143?t.jobTip143+' · 1 lượt':t.timing;
+   }
    let n=0,slips=0;
    // Active play time only: the clock waits in a hidden tab and before the first move.
    const total=(spec.clock[t.id]||0)*(inRun?1.35:1),bar=root.querySelector('.dong30');
@@ -67,11 +77,17 @@
    const paint=()=>{if(!bar)return;bar.firstChild.style.transform='scaleX('+Math.max(0,left/total)+')';bar.lastChild.textContent=Math.ceil(left)+' giây';bar.classList.toggle('gap30',left<total*.3)};
    const halt=()=>{clearInterval(ticker);ticker=0};
    const lose=seconds=>{left-=seconds;paint();if(left<=0)over()};
+   const begin=()=>{if(!running){before=performance.now();running=true}};
    const slip=(seconds=3)=>{slips++;running=true;if(total)lose(seconds)};
    function over(){
     if(!open())return;
     halt();field.inert=true;root.classList.add('done79','thua30');sound('land',2,{material:'metal'});
-    say('Hết giờ! Mới được '+n+' / '+limit+'. '+(tries<2?'Làm lại thì công còn '+(tries?50:75)+'%.':'Hết lượt làm lại.'));
+    say('Hết giờ · '+n+'/'+limit+(tries===2?' · Hết lần thử':inRun?'':' · Thử lại còn '+(tries?50:75)+'%'));
+    if(arcade){
+     const prize=root.querySelector('.prize79');
+     if(tries===2)prize.hidden=true;
+     else prize.firstElementChild.textContent=inRun?t.benefit:t.pays143[tries?'D':'C'];
+    }
     controls.innerHTML=(tries<2?action('again','Làm lại','class="l72primary"'):'')+action('quit',inRun?'Về ngã rẽ':'Đổi việc khác');
     controls.querySelector('[data-work=quit]').onclick=goBack;
     const again=controls.querySelector('[data-work=again]');
@@ -83,24 +99,31 @@
     ticker=setInterval(()=>{
      if(!root.isConnected||!dlg.open){halt();return}
      const now=performance.now(),dt=Math.min(.4,(now-before)/1000);before=now;
-     if(!running||document.hidden||field.inert)return;
+     if(!running||document.hidden||field.inert||arcade&&!active())return;
      left-=dt;paint();if(left<=0)over();
     },100);
-    for(const type of ['pointerdown','keydown'])root.addEventListener(type,e=>{if(!e.target.closest?.('.hang30,[data-work=back]')){running=true}},{capture:true});
+    // Programmatic button clicks also cover the shared keyboard shortcuts.
+    for(const type of ['pointerdown','click'])root.addEventListener(type,e=>{if(e.target.closest?.('.field79,.controls79'))begin()},{capture:true});
    }
    for(const [code,d] of [['rank-down',-1],['rank-up',1]]){const b=root.querySelector('[data-work='+code+']');if(b)b.onclick=()=>{halt();setRank(i,d)}}
    // Time in hand and clean work decide the grade. A retry pays C, then D.
    const grade=()=>tries?(tries>1?'D':'C'):left>total*.42&&!slips?'S':left>total*.2&&slips<2?'A':'B';
    root.querySelector('[data-work=back]').onclick=goBack;
    meter(n);
-   const point=msg=>{
+   const point=(msg,perfect=true)=>{
     if(!open())return;
     meter(++n);
     say(msg);
     if(n===limit){
      field.inert=true;root.classList.add('done79');halt();
      root.querySelector('.hang30')?.remove();
-     const g=grade();root.dataset.grade30=g;say(msg+' Hạng làm việc: '+g+'.');
+     const score=grade(),g=score==='S'&&!perfect?'A':score;
+     root.dataset.grade30=g;
+     if(arcade){
+      say(msg+' · '+g);
+      root.querySelector('.prize79 b').textContent=inRun?t.benefit:t.pays143[g];
+      root.querySelector('.prize79 small').textContent=inRun?'Giữa ải · Miễn lượt':t.jobTip143||(g==='S'?'Điểm việc ×2':'Thưởng '+g);
+     }else say(msg+' Hạng làm việc '+g+'.');
      controls.innerHTML=action('finish',inRun?'Nhận thưởng · Về ngã rẽ':'Nhận thưởng · 1 lượt','class="l72primary"');
      const submit=controls.firstElementChild;
      submit.onclick=()=>{
@@ -111,69 +134,10 @@
     }
     return n;
    };
-   tasks[t.id]({field,controls,icon,say,point,open,shaft,inRun,t,spec,limit,slip,receipt:t.receipt});
+   tasks[t.id]({field,controls,icon,say,point,open,shaft,inRun,t,spec,limit,slip,receipt:t.receipt,begin,active,quiet,action,focus,sound,img,shuffle});
    if(t.id!=='mine')focus(controls.querySelector('button:enabled')||field.querySelector('button:enabled'));
   }
   if(Number.isInteger(first)&&list[first])start(first);else goBack();
- }
-
- // Bấm trực tiếp lên dị thể để khóa nét hoặc canh khoảnh khắc nó vào khung giữa.
- function photo({field,controls,say,point,open,spec,limit,slip}){
-  const roll=shuffle(sg.USABLE).slice(0,limit);
-  let shot=0,locks=spec.locks;
-  field.innerHTML='<div class="lens79"><i></i><div class="still79"></div><small class="shots86"></small></div>'+
-   '<div class="roll79">'+roll.map(()=>'<div></div>').join('')+'</div>';
-  const lens=field.querySelector('.lens79'),frame=lens.firstChild,strip=field.querySelector('.roll79');
-  const mark=lens.querySelector('.shots86'),layer=lens.querySelector('.still79');
-  const noMotion=still()||document.body.classList.contains('ui57-still');
-  lens.classList.toggle('rest79',noMotion);
-  const advice=field.parentElement.querySelector('.talk79>p');
-  const speaker=advice.querySelector('span');
-  if(noMotion&&!speaker)advice.textContent='Khung đã đứng yên. Bấm Chụp để lấy đủ '+limit+' ảnh.';
-  lens.style.setProperty('--focus86',[40,36,32,28,25,22,19][spec.level]+'%');
-  lens.style.setProperty('--speed86',[2.3,2.1,1.9,1.7,1.5,1.32,1.15][spec.level]+'s');
-  controls.innerHTML=action('snap','Chụp','class="l72primary"');
-  const snap=controls.firstChild;
-  const label=()=>{mark.textContent=noMotion?'Khung tĩnh':locks?'Khóa nét × '+locks:'Canh thủ công'};
-  function target(){
-   const monster=roll[shot];
-   layer.innerHTML=action('aim',img(monster.asset)+'<em></em>','aria-label="'+(locks&&!noMotion?'Khóa nét ':'Chụp ')+monster.name+'"');
-   const b=layer.firstElementChild;
-   lens.classList.remove('lock79');
-   lens.classList.toggle('flip86',shot%2===1);
-   // Higher ranks change pace between monsters, so the rhythm must be read again.
-   if(spec.level>=2&&!noMotion)lens.style.setProperty('--speed86',([2.3,2.1,1.9,1.7,1.5,1.32,1.15][spec.level]*(.78+.5*Math.random())).toFixed(2)+'s');
-   label();
-   if(!locks&&!noMotion){
-    if(!speaker)advice.textContent='Canh chấm xanh vào khung rồi bấm Chụp.';
-    else if(spec.locks&&shot)speaker.textContent='Hết khóa rồi. Chấm xanh vô khung thì Chụp!';
-   }
-   say(monster.name+' · '+(noMotion?'Bấm Chụp!':locks?'Chạm quái để giữ yên.':'Chụp khi chấm vào khung.'));
-   b.onclick=()=>{
-    if(!open()||!b.isConnected)return;
-    if(lens.classList.contains('lock79'))return;
-    if(noMotion||!locks){snap.click();return}
-    locks--;label();lens.classList.add('lock79');
-    mark.textContent='Đã khóa · Còn '+locks;
-    say('Đã giữ nét. Bấm Chụp!');
-    sound('leaf');focus(snap);
-   };
-  }
-  snap.onclick=()=>{
-   if(!open())return;
-   const b=layer.firstElementChild,r=b.getBoundingClientRect(),f=frame.getBoundingClientRect();
-   const x=r.left+r.width/2;
-   sound('attack',1);
-   if(x<f.left||x>f.right){
-    say(locks?'Hụt rồi, mất 3 giây! Chạm quái để khóa nét.':'Hụt rồi, mất 3 giây! Chụp khi chấm vào khung.');
-    slip(3);return;
-   }
-   strip.children[shot].innerHTML=img(roll[shot].asset);
-   shot=point('Đủ '+limit+' ảnh rõ nét. Mang về cho Dũng!');
-   if(shot<limit)target();
-   else{lens.classList.add('lock79');mark.textContent='Đã chụp đủ'}
-  };
-  target();
  }
 
  // A clue describes an area, never the exact stone. The same vein remains
@@ -261,88 +225,6 @@
    if(hit)sound('pickup',2,{kind:'iron',count:1});
    focus(next);
   };
- }
-
- // Walk the same graph for controls, validation and the per-leg budget.
- // Sampling never accepts a stranded customer or an isolated passable cell.
- function rice({field,controls,icon,say,point,open,receipt,spec,limit,slip}){
-  const level=spec.level,cols=level<2?4:level<5?5:6,size=cols*3,home=cols*2;
-  const cells=Array.from({length:size},(_,i)=>i);
-  const sites={0:'sua-xe',[cols-1]:'bai-xe',[size-1]:'oc'};
-  if(limit===4)sites[cols+2]='chot-bao-ve';
-  const stops=shuffle(Object.keys(sites).map(Number)).slice(0,limit);
-  const neighbors=cells.map(i=>cells.filter(j=>
-   Math.abs(i%cols-j%cols)+Math.abs(Math.floor(i/cols)-Math.floor(j/cols))===1));
-  const room=cells.filter(i=>i!==home&&!sites[i]);
-  let blocked;
-  function distances(start){
-   const queue=[start],dist=[];dist[start]=0;
-   for(const i of queue)for(const j of neighbors[i]){
-    if(dist[j]!=null||blocked.has(j))continue;
-    queue.push(j);dist[j]=dist[i]+1;
-   }
-   return dist;
-  }
-  for(let tries=0;;tries++){
-   // A U-shaped clear path through the top row is always possible.
-   const pool=tries<30?shuffle(room):room.filter(i=>i>=cols&&i%cols!==0&&i%cols!==cols-1);
-   blocked=new Set(pool.slice(0,spec.blocks));
-   if(tries===30||distances(home).filter(Number.isInteger).length===size-blocked.size)break;
-  }
-  const places={...sites,[home]:'com-tam'};
-  for(const x of blocked)places[x]='rao';
-  let at=home,n=0,origin,budget,left;
-  field.innerHTML='<div class="road79" style="--cols86:'+cols+'">'+cells.map(j=>{
-   const place=sg.PROP[places[j]];
-   return action(j,place?img(place.asset):icon('next'),'aria-label="'+(place?.name||'Đi tới ô '+(j+1))+'"');
-  }).join('')+'<div class="rider79">'+img('assets/human-run.png')+'</div></div>';
-  field.closest('.viec79')?.classList.add('co-road');
-  const road=field.firstElementChild,tiles=road.querySelectorAll('button'),rider=road.lastChild;
-  controls.innerHTML=action('deliver','Giao cơm','class="l72primary"');
-  const give=controls.firstElementChild;
-  function move(to,again=false){
-   if(to%cols!==at%cols)rider.firstChild.style.transform=to%cols<at%cols?'scaleX(-1)':'none';
-   at=to;rider.style.left=100*(at%cols)/cols+'%';rider.style.top=100/3*Math.floor(at/cols)+'%';
-   const next=stops[n],place=sg.PROP[sites[next]];
-   tiles.forEach((b,j)=>{
-    b.disabled=at===next||!neighbors[at].includes(j)||blocked.has(j);
-    b.classList.toggle('to79',j===next);
-    b.classList.toggle('at79',j===at);
-    b.style.setProperty('--dir',(j===at+1?0:j===at-1?180:j>at?90:-90)+'deg');
-   });
-   give.disabled=next!==at;
-   const hint=again?'Hết bước, mất 4 giây! ':receipt&&n?'Đã ký 1/2 · ':'';
-   say(hint+place.name+' · '+(give.disabled?(budget?'Còn '+left+' bước.':'Đi tới ô sáng đèn.'):receipt?'Giao cơm để khách ký sổ.':'Bấm Giao cơm!'));
-   focus(give.disabled?road.querySelector('button:enabled'):give);
-  }
-  function leg(){
-   origin=at;
-   budget=level<3?0:distances(at)[stops[n]]+(level<5?2:0);
-   left=budget;move(at);
-  }
-  road.onkeydown=e=>{
-   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
-   if(!delta||!open())return;
-   e.preventDefault();
-   if(!e.repeat)tiles[at+delta]?.click();
-  };
-  road.onclick=e=>{
-   const b=e.target.closest('button');
-   if(!b||b.disabled||!open())return;
-   const pos=+b.dataset.work;
-   sound('step');
-   if(budget&&--left===0&&pos!==stops[n]){
-    slip(4);if(!open())return;left=budget;move(origin,true);return;
-   }
-   move(pos);
-  };
-  give.onclick=()=>{
-   if(!open()||at!==stops[n])return;
-   sound('bell');tiles[at].classList.add('sent79');
-   n=point(receipt?'Cả hai nhà đã ký sổ. Đem về cho cô Tư!':'Giao đủ '+limit+' hộp cơm rồi!');
-   if(n<limit)leg();
-  };
-  leg();
  }
 
  // A larger crowd, changing requests and more hand-offs at higher ranks.

@@ -53,7 +53,7 @@ function pickSkin(id){
 }
 // hp = máu gốc × tỉ lệ công (đối thủ chịu số đòn như cũ), atk = tỉ lệ máu (đòn đối thủ ăn cùng phần máu như cũ).
 function previewPower(lead){
- const b=chars[lead],hp=G.Q999?G.Q999.hpAt(lead):b.hp,atk=G.Q999?G.Q999.atkAt(lead):b.atk;
+ const b=chars[lead],hp=G.Q999?G.Q999.hpAt(lead,undefined,false):b.hp,atk=G.Q999?G.Q999.atkAt(lead,undefined,false):b.atk;
  return {hp:b.hp*atk/b.atk,atk:hp/b.hp};
 }
 function livePower(){const c=party[active],b=chars[active];return {hp:b.hp*Math.max(1,c.atk/b.atk),atk:Math.max(1,c.maxhp/b.hp)}}

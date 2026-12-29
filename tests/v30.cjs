@@ -39,15 +39,22 @@ const srv=http.createServer((q,r)=>{
     const rank=q('.rank86').textContent,before=LD.coins;
     for(let k=0;k<900&&!q('[data-work=finish]')&&q('.viec79:not(.thua30)');k++){
      if(job===0){
-      const a=q('[data-work=aim]'),f=q('.lens79 i');if(!a){await wait(16);continue}
-      const r=a.getBoundingClientRect(),g=f.getBoundingClientRect(),x=r.left+r.width/2;
-      if(Math.abs(x-(g.left+g.width/2))<g.width*.3)q('[data-work=snap]').click();await wait(12);
+      // Chạm đúng quái để khóa nét khi còn lượt, tự canh khung ở hạng cao.
+      q('.lens79 [data-work=aim]').click();
+      if(!q('.lens79[data-focus=sharp]'))throw Error('Không canh được tâm ảnh hạng '+rank);
+      q('[data-work=snap]').click();
+      if(document.querySelectorAll('#life72 .roll79 .print143 svg').length!==k+1)throw Error('Thiếu ảnh đúng tâm hạng '+rank);
+      await wait(12);
      }else if(job===2){
       const give=q('[data-work=deliver]');if(!give.disabled){give.click();await wait(10);continue}
-      const t=[...document.querySelectorAll('#life72 .road79 button')],cols=+getComputedStyle(q('.road79')).getPropertyValue('--cols86'),to=t.findIndex(b=>b.classList.contains('to79')),at=t.findIndex(b=>b.classList.contains('at79'));
-      const block=i=>/Rào/i.test(t[i].getAttribute('aria-label')),D=[];D[to]=0;const Q=[to];
-      for(const i of Q)for(const j of [i-cols,i+cols,i%cols?i-1:-1,i%cols<cols-1?i+1:-1])if(j>=0&&j<t.length&&D[j]==null&&!block(j)){D[j]=D[i]+1;Q.push(j)}
-      const n=[at-cols,at+cols,at%cols?at-1:-1,at%cols<cols-1?at+1:-1].filter(j=>D[j]!=null).sort((a,b)=>D[a]-D[b])[0];t[n].click();await wait(8);
+      // Tính đường độc lập, ghé ô lửa trước khi tới khách. Mũi tên phải chỉ một đường ngắn nhất.
+      const road=q('.road79'),t=[...road.querySelectorAll('button[data-work]')],cols=+getComputedStyle(road).getPropertyValue('--cols86');
+      const find=cls=>t.findIndex(b=>b.classList.contains(cls)),at=find('at79'),goal=find('to79'),fire=find('fuel143'),n=find('hint143');
+      const to=fire<0?goal:fire,blocked=i=>t[i].classList.contains('block143')||(fire>=0&&i===goal);
+      const D=[],Q=[to];D[to]=0;
+      for(const i of Q)for(const j of [i-cols,i+cols,i%cols?i-1:-1,i%cols<cols-1?i+1:-1])if(j>=0&&j<t.length&&D[j]==null&&!blocked(j)){D[j]=D[i]+1;Q.push(j)}
+      if(!t[n]||t[n].disabled||D[n]!==D[at]-1)throw Error('Sai đường giao cơm hạng '+rank+' từ '+at+' đến '+to);
+      t[n].click();await wait(8);
      }else{
       const want=q('.flyer79 b').textContent,M={'Sạp vải':/lụa|áo dài/i,'Sạp đá':/thạch anh|đá quý/i,'Sạp băng':/nhạc/i,'Tiệm sửa xe':/bánh xe|lốp/i,'Quán ốc':/ốc/i,'Xe bánh mì':/bánh mì|đặc biệt/i};
       [...document.querySelectorAll('#life72 .walk79 button')].find(b=>M[want].test(b.querySelector('b').textContent)).click();await wait(20);
@@ -105,6 +112,7 @@ const srv=http.createServer((q,r)=>{
 
   // Chỉ đường bật lại, tự hiện trên đảo, Enter đi hết.
   await p.evaluate(()=>{menu();document.querySelectorAll('dialog[open]').forEach(d=>d.close());Q30Coach.replay();Q72Life.open(true)});
+  assert.deepEqual(await p.evaluate(()=>[Q30Scene.active,document.getElementById('canh30').hidden]),[false,true],'Đã về đảo thì đóng cận cảnh, kể cả lúc máy chậm');
 for(let i=0;i<70&&!await p.evaluate(()=>{(window.__log??=[]).push([Q30Coach.page,!!Q14Story.active,!!document.getElementById('q25lines'),[...document.querySelectorAll('dialog[open]')].map(d=>d.id).join('+'),!!document.querySelector('.landing93')].join());if(Q30Coach.page==='truyen2'){window.__truyen=1;document.querySelector('#chi30 [data-c30=go]').click()}return Q30Coach.page==='dao2'});i++){await p.evaluate(()=>{for(const id of ['tuong30','gift11','hang999'])document.getElementById(id)?.open&&document.getElementById(id).close()});if(await p.evaluate(()=>!!Q14Story.active||!!document.querySelector('#story25[open]')))await p.keyboard.press('Escape');await p.waitForTimeout(300)}
   assert.equal(await p.evaluate(()=>Q30Coach.page),'dao2',await p.evaluate(()=>[...new Set(__log)].join(' > ')));
   assert.equal(await p.evaluate(()=>window.__truyen),1,'hướng dẫn cốt truyện hiện trước');

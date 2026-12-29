@@ -32,8 +32,8 @@ const STEPS=[
  {id:'first',t:'Thắng kèo Săn quái',
   tip:()=>'Trên đảo, mở Nhận kèo. Tìm hồ sơ Săn quái hạng F rồi bấm Vào trận. Thắng để lấy 1 dấu tuần.',
   ok:()=>num(LD.completed)>=1},
- {id:'scan',t:'Quét vật chứng nhiệm vụ',
-  tip:()=>'Theo mũi tên tới vật chứng rồi '+(touch()?'chạm QUÉT':'bấm E')+'. Lọ xanh thêm loài vào album. Đủ 3 loài sẽ quét lọ xa hơn.',
+ {id:'scan',t:'Thu vật chứng nhiệm vụ',
+  tip:()=>'Chạy tới vật chứng hoặc lọ xanh để tự nhặt. Đủ 3 loài sẽ quét lọ xa hơn.',
   ok:()=>!!S.done.scan||(Array.isArray(LD.discovered)&&LD.discovered.length>0)},
  {id:'evo',t:'Hóa thân lần đầu',
   tip:()=>'Đánh trúng liên tục cho đầy thanh lực rồi '+(touch()?'chạm QUÁ TẢI':'bấm Q')+'. Mạnh hơn hẳn trong 13 giây.',
@@ -110,16 +110,18 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Cốt truyện','Bấm <b>Cốt truyện</b> trên đảo để xem chương hiện tại và việc cần làm.','Có 28 ngày để tới gặp <b>Mắt Xanh</b>. Thắng thì đi tới, thua kèo thì lùi một ngày.','Thua trùm truyện thì lùi hai ngày rồi đánh lại. Tiền và đồ vẫn giữ.'],
- ['Chọn','Chạm <b>Nhận kèo</b> để xem 3 hồ sơ.','Chọn <b>Bốc lại</b> để đổi kèo.','Chạm <b>Việc lẻ</b> để chọn thẳng một trong 4 việc.'],
- ['Lượt','<b>1 lượt sáng</b> và <b>1 lượt tối</b>.','Mỗi kèo tốn 1 lượt.','Xem hồ sơ miễn phí.'],
- ['Tuần','Thắng một kèo săn hoặc một việc lẻ được <b>1 dấu</b>.','Đủ <b>4 dấu</b>, về đảo nhận thưởng.','Chọn tiền hoặc tiêu bản. Kèo săn tới thêm 10% sát thương.']
+ ['Mở Linh','Thắng <b>2 kèo săn</b>. Đi tới lọ sáng để nhặt. Cổng mở thì đi qua.'],
+ ['Sau trận','<b>Kèo tiếp</b> đi săn ngay. <b>Về đảo</b> để rèn hoặc đổi việc.'],
+ ['Xây phố','<b>Giao cơm</b> để xây quán miễn phí. <b>Săn ảnh</b> để giảm giá tiệm ảnh.'],
+ ['Nhận công','Thắng kèo hoặc làm việc lẻ được <b>1 dấu</b>. Đủ 4 dấu chọn tiền hoặc tiêu bản.'],
+ ['Cốt truyện','Mỗi ngày có hai lượt. Mở <b>Cốt truyện</b> để xem chương kế.']
 ];
 const TIPS=[
  ['Chọn kèo theo phần thưởng','Săn quái để lên cấp. Trong Việc lẻ, săn ảnh và đào B3 cho tiêu bản. Giao cơm và phát tờ rơi cho xu.'],
+ ['Hạng đội','Thắng kèo săn để lấy XP. Điểm trận quyết định tiền thưởng. Đủ hạng S, chọn 3 nhánh luyện cho người dẫn.'],
  ['Lên hạng từ F đến S','Săn ảnh, đào B3, giao cơm và phát tờ rơi có hạng riêng. Càng hoàn thành nhiều lần, kèo đó càng khó và thưởng càng cao.'],
  ['Đào B3','Đọc gợi ý. Sau mỗi nhát, để ý tiếng dội từ ô vừa đào. Trúng nhận tiêu bản và 1 dấu tuần. Trượt cả 5 là trắng tay. Hạng càng cao, càng nhiều ô.'],
- ['Radio 444','Mở Radio 444 trên đảo để nghe lại những bài đã mở.'],
+ ['Radio 444','Đảo → Thêm → Radio 444.'],
  ['Mở trang phục','Hoàn thành tổng cộng 3 việc trong Săn ảnh, Đào B3, Giao cơm hoặc Phát tờ rơi để mở Hip Hop. Mở Mục tiêu → Nhiệm vụ → Phần thưởng để xem từng bộ.'],
  ['Chọn hạng vừa sức','Tập Săn quái ở Đánh nhanh để giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
  ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' để đánh dấu quái trong 5 giây. Quái khựng lại và nhận thêm 25% sát thương.'],
@@ -137,7 +139,7 @@ const TIPS=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rows=list=>'<dl class="keys78">'+list.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
 function dayHTML(){
- return '<div class="day78"><h3>Chơi một tuần trên đảo</h3><dl>'+
+ return '<div class="day78"><h3>Bắt đầu ở Nhận kèo</h3><dl>'+
   LOOP.map(([name,...tips])=>'<div><dt>'+name+'</dt><dd>'+tips.map(line=>'<span>'+line+'</span>').join(' ')+'</dd></div>').join('')+
   '</dl><p>Hết tối Chủ nhật, <b>Tổng kết tuần</b> tự mở. Chọn <b>Sang tuần</b> để chơi tiếp.</p></div>';
 }
@@ -146,7 +148,7 @@ function collectionHTML(){
  const rows=[
   ['Bài nhạc',c.songs,c.totalSongs,'Săn ảnh hoặc phát tờ rơi để mở nhạc.'],
   ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Thắng 2 kèo Săn quái để Linh vào đội.':'Xem cách mở từng người ở Mục tiêu.'],
-  ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, quét lọ xanh để lưu tiêu bản.']
+  ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, chạy tới lọ xanh để lưu tiêu bản.']
  ];
  return '<div class="collect78"><h3>Sưu tầm trọn bộ Quận 444</h3><dl>'+
   rows.map(([label,n,total,tip])=>'<div><dt>'+label+' <strong>'+n+'/'+total+'</strong></dt><dd>'+(n===total?'Đã đủ bộ':tip)+'</dd></div>').join('')+
@@ -187,7 +189,7 @@ function openQuick(){
 // ---------- CÁCH CHƠI ----------
 const guide=doc.createElement('dialog');guide.id='hd78guide';guide.setAttribute('aria-labelledby','hd78gh');
 doc.body.appendChild(guide);
-const TABS=[['keys','Điều khiển'],['loop','Vòng chơi'],['tips','Mẹo'],['road','Lộ trình']];
+const TABS=[['keys','Điều khiển'],['loop','Bắt đầu'],['tips','Mẹo'],['road','Lộ trình']];
 let tab='loop';
 function roadHTML(){
  const st=status();
@@ -199,7 +201,7 @@ function roadHTML(){
 }
 function tabHTML(){
  if(tab==='keys')return rows(touch()?PHONE:PC)+'<button type="button" id="hd78full" class="ghost78 wide78">Bảng phím đầy đủ</button>';
- if(tab==='loop')return dayHTML()+collectionHTML();
+ if(tab==='loop')return dayHTML()+'<details class="collect143"><summary>Sưu tầm</summary>'+collectionHTML()+'</details>';
  if(tab==='tips')return '<button type="button" id="hd78cards" class="ghost78 wide78">Xem thẻ bắt đầu nhanh</button><ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
  return roadHTML();
 }

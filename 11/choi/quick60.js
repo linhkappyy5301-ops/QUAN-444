@@ -40,11 +40,8 @@
   if(U4.path){u4Cancel();paint();return}
   const n=u4NavTarget();if(!n?.t)return;
   // Follow the same route and collision rules as a tap on the world.
-  const target=n.t,contract=ldContract;
-  const arrive=specimens.includes(target)?()=>{
-   if(run()&&ldContract===contract&&!target.got&&dist(player,target)<82)scan();
-  }:null;
-  if(u4Go(target,arrive))paint();
+  // Walking, tapping the world and guided movement all collect on contact.
+  if(u4Go(n.t))paint();
  };
  let highlighted=null;
  function focusCue(id){
@@ -56,13 +53,13 @@
  }
  // On the first guided hunt the existing score strip teaches one action at a
  // time. It still yields to transmissions, specimen reveals and special events.
- const guided=()=>ldContract?.rank==='F'&&G.Q72Life?.guidedHunt?.()&&!q4StoryRoute(ldContract)&&
+ const guided=()=>ldContract?.rank==='F'&&(G.Q72Life?.guidedHunt?.()||(!LD.completed&&ldContract.quick60))&&!q4StoryRoute(ldContract)&&
    !G.Q64Meteor?.active&&!G.Q79News?.showing('route')&&(!G.Q80Director?.busy()||Q4.clear&&ldReady());
  function morning(target,low,nearby){
   const touch=U4.touch,move=touch?'Tự đi':'Bấm N';
   let text='',cue=null;
-  if(U4.ctxKind==='sample'&&scanCD<=0){
-   text=touch?'Chạm QUÉT để lấy mẫu':'Bấm E để lấy mẫu';cue='u4act';
+  if(U4.ctxKind==='sample'&&!Q4.clear){
+   text='Đến gần mẫu để tự nhặt';
   }else if(Q4.clear&&ldReady()){
    if(!U4.path){
     text=(touch?'Chạm Ra cổng':'Bấm N')+(q4Final()?' để nhận thưởng':' để chọn lối đi');cue=go.id;
@@ -70,16 +67,17 @@
   }else if(low){
    text=touch?'Chạm túi ✚ để hồi máu':'Bấm H để hồi máu';cue='u4bag';
   }else if(nearby){
-   text=touch?'Giữ ĐÁNH · Chạm » để né':'Giữ J đánh · K né vệt đỏ';cue='u4attack';
+   const scan=scanCD<=0&&archive.length<(ldContract.s||0);
+   text=scan?(touch?'Chạm QUÉT gần quái':'Bấm E gần quái'):(touch?'Giữ ĐÁNH · Chạm » để né':'Giữ J đánh · K né vệt đỏ');cue=scan?'u4act':'u4attack';
   }else if(target?.t&&!U4.path){
-   text=move+(crystals.includes(target.t)?' để nhặt tiêu bản':specimens.includes(target.t)?' tới chỗ quét mẫu':' để tới mục tiêu');
+   text=move+(crystals.includes(target.t)?' để nhặt tiêu bản':specimens.includes(target.t)?' để nhặt mẫu':' để tới mục tiêu');
    cue=go.id;
   }
   focusCue(touch||cue===go.id?cue:null);
   if(!text){paintStyle(false);return}
   if(previous===text)return;
   previous=text;ticker.hidden=false;ticker.classList.remove('won');
-  grade.textContent='Sáng';task.textContent=text;meter.style.transform='scaleX(0)';
+  grade.textContent='›';task.textContent=text;meter.style.transform='scaleX(0)';
  }
  // A successful dash skill can cancel auto-walk. Offer the same route control again.
  let interruptedRoom=null,until=0;
@@ -119,7 +117,7 @@
   const goal=G.Q4J?.state.style;
   const mark=goal?.key==='mark'&&!goal.won&&scanCD<=0&&enemies.some(e=>!e.dead&&!e.hide&&!e.marked&&dist(player,e)<160&&visible(player,e));
   if(goal?.key==='skill'&&goal.mask===1&&can(1))skill='q4skill1';
-  focusCue(low&&U4.touch?'u4bag':(U4.ctxKind==='sample'||(mark&&U4.ctxKind!=='talk'&&U4.ctxKind!=='gate'))&&U4.touch?'u4act':
+  focusCue(low&&U4.touch?'u4bag':(U4.ctxKind==='sample'&&Q4.clear||(mark&&U4.ctxKind!=='talk'&&U4.ctxKind!=='gate'))&&U4.touch?'u4act':
    charge>=100&&combatHits>=4&&over<=0&&(active!==0||party[0].hp>(G.Q64Risks?.tuning.transform||0))?(U4.touch?'u4over':'transform'):
    skill||(nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null));
  }

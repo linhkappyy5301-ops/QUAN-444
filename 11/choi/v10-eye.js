@@ -16,10 +16,10 @@
   <div class="edge104" aria-hidden="true"></div>
   <button type="button" id="leave104">‹ Về đảo</button>
   <section id="prep104" aria-labelledby="ready104" hidden>
-    <header><small>KHÔNG BẮT BUỘC</small><h2 id="ready104">Tùy chọn</h2></header>
+    <header><h2 id="ready104">Chuẩn bị</h2></header>
     <div id="slots104"></div>
   </section>
-  <button id="go104" type="button" disabled aria-label="Nhận kèo"><span>Nhận kèo →</span></button>`;
+  <button id="go104" type="button" disabled aria-label="Chọn kèo"><span>Chọn kèo →</span></button>`;
  D.body.append(eye);
  const detail=id('detail104'),back=id('leave104'),panel=id('prep104'),go=id('go104'),list=id('slots104');
  let phase='',next=0,replay=false;

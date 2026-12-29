@@ -181,7 +181,7 @@
  // Listen only to children of the report. interface57 groups its actions
  // after settlement, including the high-risk cost, alternate job and roster.
  new MutationObserver(()=>{
-  if(mode!=='end'||board.querySelector(':scope>.e15receiver')||!board.querySelector(':scope>.summary75 .a5grade.fail'))return;
+  if(mode!=='end'||board.querySelector('.e15receiver')||!board.querySelector(':scope>.summary75 .a5grade.fail'))return;
   serial=(serial+1+Date.now()%3)%4;
   board.append(receiver(serial))
  }).observe(board,{childList:true});

@@ -1,6 +1,16 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.2.4** · Luồng chơi rõ ràng cho người mới · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1)
+**14.3.0** · Kèo tiếp, Việc lẻ và Xây phố · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1&v=1430)
+
+## 14.3.0 · Sau trận đi đâu?
+
+- Trên đảo, bấm mục tiêu để đi thẳng đến việc cần làm. Bấm số dấu để xem công tuần hoặc ghim mục tiêu khác.
+- Sau trận, xem xu, Tiêu bản, XP và bước kế tiếp. Chọn **Kèo tiếp** hoặc **Về đảo**. Mở **Chi tiết trận** để xem thêm hoặc đổi kèo.
+- Chạy lại gần để nhặt Tiêu bản. Đã chỉnh hình khi đổi skin, kể cả khi bật Giảm chuyển động.
+- Vào **Việc lẻ** để giao cơm hoặc săn ảnh. Giao xong, vào **Xây phố** dựng Quán cơm miễn phí. Đặt các nhà cùng chỉ số cạnh nhau để nhận thêm thưởng.
+- Trong kèo săn, máu cơ bản giảm 6% và sức đánh giảm 8%. Khu phố có thể cộng lại tối đa 5% cho từng chỉ số đã điều chỉnh. Hạng đội tính theo XP. Muốn săn S, người dẫn còn cần luyện đủ ba nhánh. Giữ hạng của hồ sơ cũ.
+
+Chạy các bài kiểm tra riêng của bản này bằng `bash tests/chay.sh ui143 duong143 hang143 pho143 viec143 skin1425 nhat1425`. Dùng hồ sơ thử khi kiểm tra phần thưởng và chuyển hạng.
 
 ## 14.2.4 · Bước tiếp theo
 

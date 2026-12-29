@@ -422,9 +422,9 @@ function u4Tap(sx,sy){let best=null,bd=40*U4V.displayScale;const cand=(o,kind,z=
   for(const p of Q444Next.state.people)if(!p.done)cand(p,'talk',35);
   if(ldRival?.state==='pending')cand(ldRival,'talk',35);
  }
- for(let s of specimens)if(!s.got)cand(s,'scan',14);for(let c of crystals)if(!c.got)cand(c,'walk',14);cand(EXIT,'walk',10);
+ for(let s of specimens)if(!s.got)cand(s,'walk',14);for(let c of crystals)if(!c.got)cand(c,'walk',14);cand(EXIT,'walk',10);
  let target=best?best.o:u4S2W(sx,sy);if(!target)return;
- let cb=null;if(best&&best.kind==='talk')cb=()=>{if(dist(player,target)<80)globalThis.Q444LivingWorld.interactAt(target)};else if(best&&best.kind==='scan')cb=()=>scan();
+ let cb=null;if(best&&best.kind==='talk')cb=()=>{if(dist(player,target)<80)globalThis.Q444LivingWorld.interactAt(target)};
  if(u4Go(target,cb))u4Ping(sx,sy)}
 function u4Ping(x,y){let r=u4$('u4').getBoundingClientRect(),p=u4h('div',{class:'u4ping'});p.style.left=(x-r.left)/U4V.displayScale+'px';p.style.top=(y-r.top)/U4V.displayScale+'px';u4$('u4').appendChild(p);setTimeout(()=>p.remove(),600)}
 

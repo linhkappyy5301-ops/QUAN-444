@@ -87,7 +87,10 @@
     cv.dataset.face=i===8?(an?'an':'unhi'):String(i);
     box.classList.add('ink75');return true;
    };
-   if(!paint())clip.ready?.then(paint);
+   paint();
+   // An immediate portrait may only be a stand-in during a cold load.
+   // Check membership again when the costume and portrait sheets are ready.
+   clip.ready?.then(paint);
   }
   function half(an){
    if(second===an||finished)return;
@@ -126,17 +129,14 @@
     const pic=one('#doi75Figure');
     pic.dataset.lead=i;
     pic.style.setProperty('--stand16',QPortrait1421.scale(i));
-    pic.src=QPortrait1421.stand(i);
-    const guest=i>=3&&G.Q16Skins?G.Q16Skins.current(i):G.Q444Skins?.currentGuest?.(i);
-    if(guest&&guest!=='original'&&(G.Q16Skins||(guest==='en-sieu-thanh'?G.Q995Jet?.ready():G.Q444Spring?.ready(i)))){
-     const cv=doc.createElement('canvas');cv.width=320;cv.height=340;
-     if(G.Q16Skins){
-      const paint=()=>{if(preview===i&&G.Q16Skins.current(i)===guest&&G.Q16Skins.preview(cv,guest))pic.src=cv.toDataURL()};
-      G.Q16Skins.ready.then(paint);
-     }else if(G.Q444Skins.rewardPreview(cv,guest))pic.src=cv.toDataURL();
-    }
-    const skin=['current','currentDung','currentLinh'][i];
-    if(skin&&G.Q444Skins?.[skin]!=='original')G.Q444Skins?.refresh?.();
+    const look=G.Q16Skins?.current(i);
+    const stand=G.Q444Skins?.standing?.(i,look);
+    pic.src=stand||QPortrait1421.stand(i);
+    if(!stand&&look&&look!=='original')G.Q16Skins.ready.then(()=>{
+     if(finished||preview!==i||G.Q16Skins.current(i)!==look)return;
+     const src=G.Q444Skins.standing(i,look);
+     if(src&&pic.src!==src)pic.src=src;
+    });
     // The roster pages split Xuân Về in two. Look up the member, never the
     // page index, so a seat, a region and the full roster use the same room.
     const room=QRooms1392.pages.find(p=>p.heroes.includes(i));
@@ -175,8 +175,9 @@
     if(b.dataset.member!==String(member)){
      b.dataset.member=String(member);
      const box=b.querySelector('.seatPic75');box.classList.remove('ink75');
-     const old=box.querySelector('canvas');if(old)G.Q37Nha?.(old);
+     const old=box.querySelector('canvas');
      box.innerHTML=empty?lock:'<img src="'+findFace(member)+'" alt="">';
+     if(old)G.Q37Nha?.(old);
      if(!empty)portrait(box,member);
      b.querySelector('b').textContent=empty?'Trống':names[member];
     }
@@ -250,7 +251,9 @@
      const box=cards[i].querySelector('picture');
      box.querySelector('img').src=findFace(i);
      const cv=box.querySelector('canvas');
-     if(cv)clip?.icon(cv,i);
+     box.classList.remove('ink75');
+     if(cv){cv.remove();G.Q37Nha?.(cv)}
+     portrait(box,i);
      const b=seats.find(b=>b.dataset.member===String(i));
      if(b)delete b.dataset.member;
     }
@@ -278,9 +281,9 @@
    if(finished)return;
    finished=true;
    G.QTeamMotion1403?.stop(sheet);
-   for(const cv of sheet.querySelectorAll('.print75 canvas,.seatPic75 canvas'))G.Q37Nha?.(cv);
    if(sheet.open)sheet.close();
    sheet.remove();dialog=null;
+   for(const cv of sheet.querySelectorAll('.print75 canvas,.seatPic75 canvas'))G.Q37Nha?.(cv);
    if(save){
     if(eye&&leadAssigned)G.Q25Hero.enable(false);
     if(toggle)LD.aid=aid;

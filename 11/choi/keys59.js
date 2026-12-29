@@ -8,13 +8,13 @@
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
   ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
-  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Sau trận · chọn tiếp tế'],['N · C','Xong kèo · Kèo tiếp / Đổi kèo'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Qua ải · chọn tiếp tế'],['N · C','Xong kèo · Kèo tiếp / Đổi kèo'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  const phone=[
   ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
   ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
   ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
-  ['Nhiệm vụ',['◆','Nhặt tiêu bản'],['Quét','Quét dấu vết'],['Chạm điểm ghim','Đổi mục tiêu'],['Sau trận','Chạm Tiếp tế để chọn hỗ trợ'],['Cổng mở','Đi vào để nhận thưởng']]
+  ['Nhiệm vụ',['Tới gần','Tự nhặt tiêu bản'],['Quét','Quét dấu vết'],['Chạm điểm ghim','Đổi mục tiêu'],['Qua ải','Chọn tiếp tế'],['Cổng mở','Đi vào để nhận thưởng']]
  ];
  let tab=0;
  help.innerHTML='<div class="h60cover"><img alt="" src="v10-private/team15/duy.png"><h2>Điều khiển</h2></div><nav aria-label="Nhóm điều khiển"></nav><section></section><button type="button" class="close60">Xong</button>';
@@ -216,6 +216,7 @@
  window.addEventListener('keydown',e=>{
   // A visible, focused team sheet owns navigation immediately. Background
   // story/training/coach transitions cannot steal keys from the top sheet.
+  if(by('pho143')?.open&&G.QPho143?.key(e))return;
   const teamSheet=by('doi75');
   if(teamSheet?.open&&teamSheet.contains(doc.activeElement)&&!e.isComposing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
    const k=e.key.length===1?e.key.toLowerCase():e.key,row=read(teamSheet);
@@ -229,6 +230,7 @@
    if(row.map.has(k)){intent();swallow(e);if(!e.repeat)use(row.map.get(k));return}
   }
   if(G.Q30Coach?.key(e)||G.Q30Scene?.key(e))return;
+  if(G.QViec143?.key(e)){intent();swallow(e);return}
   if(by('gift11')?.open||by('book18')?.open)return;
   if(G.Q15Radar?.active||G.Q15Beasts?.active||G.Q15Radio?.active)return;
   if(by('film15')?.open)return
@@ -285,6 +287,22 @@
   if(k==='Shift'||k==='CapsLock')return;
   intent();
   const row=read(root);
+  // The short receipt collapses the swap button. Keep the C shortcut usable
+  // and show the new offer so keyboard players can see what changed.
+  if(k==='c'&&mode==='end'&&root.id==='dialog'){
+   const swap=root.querySelector('.report143 #swap30:not([hidden]):enabled');
+   if(swap){
+    swallow(e);
+    if(!e.repeat){swap.closest('details').open=true;use(swap)}
+    return;
+   }
+  }
+  // Let the island's cancel handler go back one screen before closing the map.
+  if(k==='Escape'&&root.id==='life72'&&root.open){
+   e.stopImmediatePropagation();
+   if(e.repeat)e.preventDefault();
+   return;
+  }
   if(k==='Escape'){
    swallow(e);if(e.repeat)return;
    if(root.open){root.close();schedule();return}

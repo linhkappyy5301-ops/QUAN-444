@@ -132,6 +132,7 @@
   if(G.QPortrait1421&&(i>=6||outfit(i)==='original'))return G.QPortrait1421.draw(cv,i,second);
   const custom=G.Q16Skins?.portrait?.(i,outfit(i),false);
   if(custom){const c=cv.getContext('2d'),n=Math.min(cv.width,cv.height);c.clearRect(0,0,cv.width,cv.height);c.drawImage(custom,(cv.width-n)/2,(cv.height-n)/2,n,n);return true}
+  if(i<6&&outfit(i)!=='original'&&G.QPortrait1421)return false;
   const source=stills[i===8&&second?4:i-6];
   if(i>=6&&!source?.[0].naturalWidth)return false;
   const c=cv.getContext('2d');
@@ -208,7 +209,7 @@
    if(live!==a)return;
    if(!sheet.open||!sheet.isConnected){stop(sheet);return}
    a.id=requestAnimationFrame(tick);
-   if(D.hidden||G.Q18Practice?.active){prev=null;return}
+   if(D.hidden||D.getElementById('skin444')?.open||G.Q18Practice?.active){prev=null;return}
    if(!loaded){half(false);prev=null;return}
    if(calm.matches||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still')){
     if(last!==-1){cv.style.visibility='hidden';pic.style.visibility='';last=-1}

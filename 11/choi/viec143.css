@@ -1,0 +1,223 @@
+/* Side jobs occupy the same modal as the island. Never shrink the clock into an icon cell. */
+#life72 .viec79.viec143{
+ --jade:#b8f5be;--hot:#ffc35f;--dark:#151210;
+ --g:clamp(8px,1.8vmin,16px);--h:clamp(22px,4.7vmin,34px);
+ grid-template-columns:minmax(0,1.85fr) minmax(276px,1fr)
+}
+#life72 .viec143 .ve79{gap:clamp(7px,1.5vw,16px)}
+#life72 .viec143 .ve79 h2{white-space:nowrap}
+#life72 .viec143 .ve79 .home143,#life72 .back143{white-space:nowrap;font:inherit}
+#life72 .viec143 .ve79 strong{font-size:1em}
+#life72 .viec143 .talk79{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-self:center;
+ padding:0 .5em;gap:clamp(8px,1.65vmin,15px);font:normal 1.08em/1.2 BangDo444,sans-serif
+}
+#life72 .viec143 .talk79>*{grid-column:1/-1}
+#life72 .viec143 .talk79 p{max-width:none}
+#life72 .viec143 .host79 img{width:2.7em;height:2.7em;object-fit:contain}
+#life72 .viec143 .talk79 .status79{min-height:2em;padding:.36em .55em;font-size:.95em}
+#life72 .viec143 .controls79{grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr))}
+#life72 .viec143 .controls79 button{min-height:48px;padding-inline:.25em;white-space:nowrap}
+#life72 .viec143 .dong30{height:25px}
+#life72 .viec143 .dong30 i{background:linear-gradient(90deg,#275046,#39745b)}
+#life72 .viec143 .dong30.gap30 i{background:#9f3e27}
+#life72 .viec143 .dong30 b{font:normal 16px/1 BangDo444,sans-serif}
+#life72 .viec143 .prize79{padding:.4em .6em}
+#life72 .viec143 .prize79 b{font:normal 1em/1.14 BangDo444,sans-serif}
+#life72 .viec143 .prize79 small{font-size:.84em}
+#life72 .viec143 .hang30{font-size:.92em}
+#life72 .viec143 .hang30 button{white-space:nowrap}
+#life72 .viec143.done79 .dong30,#life72 .viec143.done79 .talk79>p,#life72 .viec143.done79 .host79,#life72 .viec143.thua30 .hang30{display:none}
+#life72 .viec143.done79 .status79{font-size:1.12em}
+#life72 .viec143 [data-work=finish]{grid-column:1/-1}
+/* Contact sheet and through-the-lens focus. The moving plane follows taps, drags and arrows. */
+#life72 .viec143[data-screen=photo] .field79{grid-template-rows:minmax(0,1fr) 20%}
+#life72 .viec143 .lens79{
+ --focus:#ffe4b8;cursor:crosshair;isolation:isolate;overflow:hidden;touch-action:none;
+ background:radial-gradient(ellipse,#100c0800 25%,#0d0908aa),var(--shot) center/cover;
+}
+#life72 .viec143 .lens79:before{
+ content:'';position:absolute;inset:8%;opacity:.24;pointer-events:none;
+ background:linear-gradient(#fdf6d2 1px,transparent 1px) 0 -1px /100% 33.333%,linear-gradient(90deg,#fdf6d2 1px,transparent 1px) -1px 0/33.333% 100%;
+}
+#life72 .viec143 .lens79[data-focus=ready],#life72 .viec143 .lens79[data-focus=sharp]{--focus:var(--jade)}
+#life72 .viec143 .lens79 i{
+ transform:translateX(-50%);top:19%;height:62%;border:1px dashed #fff5d291;
+ color:var(--focus);box-shadow:0 0 0 100vmax #100b074a
+}
+#life72 .viec143 .lens79 i:before,#life72 .viec143 .lens79 i:after{
+ content:'';position:absolute;left:-2px;right:-2px;height:12%;border:3px solid currentColor
+}
+#life72 .viec143 .lens79 i:before{top:-2px;border-bottom:none}
+#life72 .viec143 .lens79 i:after{bottom:-2px;border-top:none}
+#life72 .viec143 .lens79 i span{
+ position:absolute;left:50%;top:50%;width:27px;height:27px;translate:-50% -50%;border:2px solid currentColor;
+ border-radius:50%;box-shadow:0 0 2px #111
+}
+#life72 .viec143 .lens79:not([data-focus=move]) i{border:2px solid var(--jade);background:#9dff9b14}
+#life72 .viec143 .lens79[data-focus=sharp] i span{background:#c3ffbf3f;box-shadow:0 0 0 3px #14201499,0 0 0 4px var(--jade)}
+#life72 .viec143 .lens79 .still79{
+ position:absolute;top:50%;transform:translate(-50%,-50%);width:min(46%,43vh,320px);
+ height:auto;max-height:80%;display:flex;align-items:center;justify-content:center;aspect-ratio:1;
+}
+#life72 .viec143 .lens79 [data-work=aim]{
+ cursor:crosshair;display:block;position:relative;inset:auto;width:100%;height:100%;touch-action:none;clip-path:none;
+ min-height:0;min-width:0;pointer-events:auto;filter:drop-shadow(0 6px 3px #120805a8)
+}
+#life72 .viec143 .lens79 button em{width:10px;height:10px;background:var(--focus)}
+#life72 .viec143 .stride143{
+ display:block;position:absolute;left:50%;top:50%;translate:-50% -50%;
+ width:auto;height:100%;aspect-ratio:1;background-size:400% 500%;
+ transform:scaleX(var(--turn,1));animation:steps143 .445s steps(4,end) infinite
+}
+@keyframes steps143{0%{background-position:0 25%}100%{background-position:133.333% 25%}}
+#life72 .viec143 .lens79 .shots86,#life72 .viec143 .lens79 .counter143,#life72 .viec143 .lens79 .read143{
+ position:absolute;display:flex;align-items:center;gap:.24em;pointer-events:none;z-index:2;
+ background:#130f0be6;color:#ffeccd;font:normal 1em/1.18 BangDo444,sans-serif;padding:.31em .65em
+}
+#life72 .viec143 .counter143{top:2%;right:2%}
+#life72 .viec143 .counter143 svg,#life72 .viec143 .print143 svg{color:var(--hot);width:1em;height:1em}
+#life72 .viec143 .lens79 .read143{
+ left:50%;transform:translateX(-50%);bottom:3%;color:var(--focus);white-space:nowrap;border:1px solid currentColor
+}
+#life72 .viec143 .lens79:not([data-focus=move]) .read143{background:#184132}
+#life72 .viec143 .roll79{
+ padding:1.7% 2%;gap:1.5%;min-height:0;overflow:hidden;isolation:isolate;align-items:stretch;
+ background:repeating-linear-gradient(90deg,#c4a67b 0 5px,transparent 5px 14px) center 1px/auto 3px repeat-x,
+ repeating-linear-gradient(90deg,#c4a67b 0 5px,transparent 5px 14px) center calc(100% - 1px)/auto 3px repeat-x,#161410
+}
+#life72 .viec143 .roll79 div{
+ min-width:0;position:relative;display:grid;place-items:center;font:normal 1em/1 BangDo444,sans-serif;
+ color:#a28a6e;border-color:#a4876388
+}
+#life72 .viec143 .roll79 .current143{color:var(--jade);border:1px solid currentColor}
+#life72 .viec143 .roll79 img{position:absolute;inset:0;background:var(--shot) center/cover;border-width:1px}
+#life72 .viec143 .roll79 .print143 svg{position:absolute;top:5%;right:3%;filter:drop-shadow(0 1px 1px #201007)}
+@layer gon30{
+ #life72 .viec143 .controls79 button.ready143:enabled{
+  background:linear-gradient(120deg,#37745b,#194031)!important;border-color:#b5f7ba!important;color:#f2ffec!important
+ }
+}
+/* Three lanes of one continuous street. Gold = destination, jade = first hint, flame = hot meal. */
+#life72 .viec143 .route143{
+ position:absolute;left:0;right:0;top:0;height:clamp(32px,10%,48px);padding:0 3%;display:flex;
+ align-items:center;justify-content:space-between;gap:.6em;font:normal 1em/1.1 BangDo444,sans-serif;background:#110f0de8;
+}
+#life72 .viec143 .route143 span{display:flex;align-items:center;gap:.2em;color:#f1dcbc}
+#life72 .viec143 .route143 b,#life72 .viec143 .route143 svg{color:var(--hot)}
+#life72 .viec143 .road79{
+ inset:max(12%,34px) 2% 2%;touch-action:none;background:#140e09c9;
+ border:1px solid #bd9764;isolation:isolate;
+}
+#life72 .viec143 .road79 button{touch-action:none;min-height:0;overflow:hidden;position:relative;isolation:isolate;clip-path:none;transform:none}
+#life72 .viec143 .road79 button:not(.to79){border:1px dashed #eacc9038;background:#2d271d8a}
+#life72 .viec143 .road79 button:not(.to79).block143{background:repeating-linear-gradient(130deg,#41180899 0 8px,#240c0899 8px 16px)}
+#life72 .viec143 .road79 button:not(.to79):enabled{background:#27403a86;border:1px solid #91d5b766;color:#dbebc7}
+#life72 .viec143 .road79 button:not(.to79):enabled.hint143{background:#2a5749e3;border:2px solid #b3f8bd}
+#life72 .viec143 .road79 button:not(.to79).at79{background:#45674877;border:2px solid #f5e4c1}
+#life72 .viec143 .road79 button.to79{border:3px solid #ffce6c;background:radial-gradient(#ae6833,#502817)}
+#life72 .viec143 .road79 button.to79 img{width:77%;height:77%;filter:drop-shadow(0 2px 4px #ffca657d)}
+#life72 .viec143 .road79 button .move143,#life72 .viec143 .road79 button .heat143,#life72 .viec143 .road79 button .marker143{display:none}
+#life72 .viec143 .road79 button.to79 .marker143{
+ position:absolute;left:3%;top:3%;background:var(--hot);color:#201006;
+ width:1.4em;height:1.55em;display:grid;place-items:center;padding-bottom:.2em;
+ font:normal 1em/1 ButDe444,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)
+}
+#life72 .viec143 .road79 button:not(.fuel143,.to79):enabled .move143{
+ position:relative;display:grid;place-items:center;background:#10201bd6;
+ width:1.9em;height:1.9em;border-radius:50%;color:var(--jade)
+}
+#life72 .viec143 .road79 button .move143 svg{rotate:var(--turn);width:1.35em;height:1.35em;stroke-width:2.5}
+#life72 .viec143 .road79 button.fuel143 .heat143{
+ display:grid;place-items:center;position:relative;width:2.35em;height:2.35em;border-radius:50%;background:#853613;
+ border:2px solid #ffbe71;color:#ffb24e;box-shadow:0 0 12px #e9783269;pointer-events:none
+}
+#life72 .viec143 .road79 button.fuel143 .heat143 svg{display:block;width:1.9em;height:1.9em;rotate:none}
+#life72 .viec143 .road79 button.trace143:not(.at79,.to79,.fuel143):before{
+ content:'';background:#baffbc70;width:.55em;height:.55em;border-radius:50%;position:absolute
+}
+#life72 .viec143 .road79 button.sent79:after{font-size:.76em;color:#152418;background:var(--jade)}
+#life72 .viec143 .road79 .rider79{align-items:center;transition-duration:.14s}
+#life72 .viec143 .road79 .rider79 img{width:89%;height:82%}
+#life72 .viec143.still143 .rider79{transition:none}
+#life72 .viec143 .road79 :is(.heat143,.move143,.marker143,img){pointer-events:none}
+#life72 .viec143 .road79 button.at79 img{opacity:.22}
+#life72 .viec143[data-screen=rice] .controls79:has(button:disabled){display:none}
+#life72 .viec143[data-screen=rice] .controls79:not(:has(button:disabled)){grid-template-columns:1fr}
+#life72 .shift23 .slip23 strong{font-size:.94em}
+#life72 .shift23 .back143{white-space:nowrap;flex:none}
+#life72 [data-screen=result] .l72panel:has(.earned143){gap:clamp(5px,1.1vmin,10px)}
+#life72 [data-screen=result] .earned143 b{font:normal 1.1em/1.2 ButDe444,sans-serif}
+#life72 [data-screen=result] .l72panel:has(.earned143) .tiep30{margin:0}
+#life72 [data-screen=result]:has(.earned143) .l72panel button{font-size:1em}
+@media (orientation:portrait),(max-aspect-ratio:10/11){
+ #life72 .viec79.viec143{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto}
+ #life72 .viec143 .talk79{padding:0;font-size:1.03em;gap:7px}
+ #life72 .viec143 .talk79 .host79{grid-column:1}
+ #life72 .viec143 .talk79 .host79 img{width:2.3em;height:2.3em}
+ #life72 .viec143 .talk79 .host79 div,#life72 .viec143 .ve79 [data-work=back] span{display:none}
+ #life72 .viec143 .talk79>p{grid-column:2}
+ #life72 .viec143 .prize79{display:flex;justify-content:space-between;align-items:center;gap:.4em}
+ #life72 .viec143 .prize79 small{text-align:right;margin-top:0;max-width:47%}
+ #life72 .viec143 .controls79{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+ #life72 .viec143 .controls79 button{min-height:48px}
+ #life72 .viec143 .roll79{padding-block:7px}
+ #life72 .viec143 .ve79{gap:8px}
+ #life72 .viec143 .ve79 h2{font-size:clamp(15px,4.9vw,26px)!important}
+ #life72 .viec143 .ve79 strong{white-space:nowrap;padding-inline:.4em}
+ #life72 .viec143 .ve79 button{padding-inline:7px}
+ #life72 .shift23 header{gap:6px}
+ #life72 .shift23 header div{max-width:40%}
+ #life72 .shift23 h2{white-space:nowrap;font-size:clamp(19px,6.5vw,33px)!important}
+ #life72 .shift23 .slip23 strong{font-size:.89em}
+}
+@media (max-height:650px),(max-width:355px){
+ #life72 .viec143 .talk79{gap:5px;padding:0}
+ #life72 .viec143 .status79{min-height:0;padding:.2em .42em}
+ #life72 .viec143 .talk79 .host79{display:none}
+ #life72 .viec143 .talk79>p{grid-column:1/-1}
+ #life72 .viec143 .ve79{gap:6px}
+ #life72 .viec143 .hang30 button{min-height:38px}
+ #life72 .viec143 .ve79 button{padding-inline:5px;min-width:0}
+ #life72 .viec143 .ve79 [data-work=back]{min-width:36px}
+ #life72 .viec143 .ve79 strong{font-size:.9em}
+ #life72 .viec143 .prize79{padding:.3em .4em}
+ #life72 .viec143 .dong30{height:21px}
+ #life72 .viec143 .dong30 b{font-size:14px}
+ #life72 .viec143 .controls79 button{min-height:41px}
+ #life72 .viec143 .lens79 .shots86,#life72 .viec143 .lens79 .counter143,#life72 .viec143 .lens79 .read143{font-size:.9em;padding:.22em .4em}
+ #life72 .shift23 .back143{padding:.31em .4em}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #life72 .viec79.viec143{--g:6px;grid-template-columns:minmax(0,1.9fr) minmax(220px,1fr);font-size:clamp(13px,4vh,16px)}
+ #life72 .viec143 .talk79{font-size:1em}
+ #life72 .viec143 .controls79{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+ #life72 .viec143 .hang30{gap:2px}
+ #life72 .viec143 .hang30 button{min-height:34px;padding-inline:3px}
+ #life72 .viec143 .roll79{padding-block:6px}
+ #life72 [data-screen=result]:has(.earned143) .l72panel{padding:6px}
+ #life72 [data-screen=result]:has(.earned143) .l72panel button{min-height:36px;padding-block:4px}
+ #life72 [data-screen=result]:has(.earned143) .l72head h2{font-size:22px}
+}
+/* One map per job. The bright trail records the player's own turns. */
+#life72 .viec143 .road79>.plan143{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-linecap:round}
+#life72 .viec143 .road79 .plan143 path{stroke:#8c7958;stroke-width:23}
+#life72 .viec143 .road79 .plan143 path:nth-child(2){stroke:#352414;stroke-dasharray:5 6;stroke-width:2}
+#life72 .viec143 .road79 .plan143 .path143{stroke:#9de0ae;stroke-width:6}
+#life72 .viec143 .road79 button:not(.to79).hint143:enabled .move143{color:#eee8ba}
+#life72 .viec143 .road79.expert143 button:not(.to79):enabled.hint143{background:#27403a86;border:1px solid #91d5b766}
+#life72 .viec143 .road79.expert143 button:focus{outline:0}
+#life72 .viec143 .road79.expert143 button:focus-visible{outline:2px dashed #ffcf89;outline-offset:-4px}
+#life72 .viec143 .road79 button.at79:not(.to79){border:2px solid #f5e4c1;background:#305338ca}
+#life72 .viec143 .rider79{z-index:2}
+#life72 .viec143 .prize79[hidden],#life72 .viec143 .field79 .keyHint59{display:none!important}
+#life72 .shift23 .slip23{justify-content:stretch;grid-template-columns:minmax(0,1fr)}
+#life72 .shift23 .slip23 small{text-wrap:balance}
+#life72 .shift23 .plate23{margin-inline:0;width:auto}
+#life72 .l72wrap[data-screen=result]:has(.earned143)>footer{display:none}
+#life72 .l72wrap[data-screen=result]:has(.earned143) .l72panel .tiep30 button{margin:0}
+#life72 .l72wrap[data-screen=result]:has(.earned143) .l72caption p{font-size:1em}
+@media(max-width:350px){
+ #life72 .viec143 .prize79 b,#life72 .viec143 .prize79 small{font-size:.87em}
+ #life72 .shift23 .slip23 strong{font-size:.83em}
+}

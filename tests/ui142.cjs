@@ -15,7 +15,7 @@ async function start(p,url){
  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();Q98Save.local.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}))});
  await p.reload();await p.waitForFunction(()=>Q75Team&&Q72Life&&Q77Acc?.account&&Q30Coach,null,{timeout:70000});
  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu()});
- await p.waitForTimeout(350);assert.match(await p.title(),/14\.2\.[0123]\b/);
+ await p.waitForTimeout(350);assert.match(await p.title(),/14\.(?:2\.[0-5]|3\.0)\b/);
 }
 async function shot(p,id){if(process.env.PREVIEW_DIR){fs.mkdirSync(process.env.PREVIEW_DIR,{recursive:true});await p.screenshot({path:path.join(process.env.PREVIEW_DIR,p.viewportSize().width+'x'+p.viewportSize().height+'-'+id+'.png')})}}
 async function radio(p){

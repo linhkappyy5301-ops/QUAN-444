@@ -52,6 +52,10 @@
    street99:path(P,'M5 50L7 21L23 14L23 4L39 7L40 22L57 12L59 47L44 48L34 34L28 34L17 51Z',K,3.4)+
      path(K,'M11 25L17 23L17 30L11 32ZM26 11L33 12L33 18L26 17ZM26 22L33 23L33 28L26 28ZM44 26L54 21L54 28L44 32ZM44 35L54 31L54 41L48 42Z')+
      path(R,'M31 29L45 46L38 46L42 60L20 60L26 46L18 46Z',K,2.4),
+   build143:path(R,'M5 43L54 42L57 55L6 57ZM6 30L32 29L33 42L5 43Z',K,3)+
+     cut(K,3,'M20 44L21 57M41 43L42 55')+cut(P,2,'M9 34L22 33M26 47L35 47')+
+     path(P,'M16 5Q33 2 42 12L45 15L50 10L61 20L48 33L37 24L24 39L15 31L31 16Z',K,3.2)+
+     path(S,'M19 30L31 18L35 21L23 35Z')+cut(K,2,'M45 15L38 22'),
    guide92:path(P,'M5 21L19 11L33 18L47 10L58 18L59 49L46 43L31 52L17 45L5 54Z',K,3.4)+
      path(K,'M10 23L18 17L17 39L10 44ZM36 21L46 15L45 38L35 44Z')+
      path(R,'M20 36C3 2 60 0 40 37L31 51Z',K,3)+dot(31,25,6.6,P)+dot(31,25,3.6,K),
@@ -64,8 +68,8 @@
    (stamp?rim:'')+art[kind]+'</svg>';
  // Captions stay visible even on touch screens. Keep the original longer
  // descriptions, action names and available shortcuts on the native buttons.
- const captions={mission:'Chạm Mắt Xanh',goals:'Xem nhiệm vụ',book:'Đọc nhật ký',
-   crew:'Kiếm tiền',forge:'Rèn cả đội'};
+ const captions={mission:'Săn quái',goals:'Xem thưởng',book:'Nhật ký',
+   crew:'Kiếm tiền',forge:'Tăng sức'};
  // The letter dispatched by the eye carries the same seal as the map.
  globalThis.V10DispatchSeal=()=>svg('mission',true);
  function print(){

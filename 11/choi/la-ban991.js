@@ -27,6 +27,7 @@
  function showCard(root){
   const card=root.querySelector('.case86');if(!card)return;
   const task=chosenTask(),state=life.read();
+  if(G.QUI143?.card(card,task,state,pinned,()=>showTasks(root),()=>{current=root;goTo(task)}))return;
   const stamps=state.paid23?'Đã nhận công':state.clues>=4?'Đủ 4 dấu':state.clues+'/4 dấu tuần';
   card.tabIndex=0;card.setAttribute('role','button');card.title='Xem nhiệm vụ, dấu tuần và phần thưởng';
   card.setAttribute('aria-label','Nhiệm vụ hiện tại · '+task.title+' · '+task.progress+' · '+stamps);
@@ -66,9 +67,9 @@
   if(page==='list'){
    html='<section class="tasks991">'+jobs.map((o,i)=>'<button data-focus="pick'+i+'"><b>'+safe(o.title)+'</b><span>'+safe(o.progress)+' ›</span></button>').join('')+'</section>'+btn('return','Trở lại');
   }else if(page==='stats'){
-   html='<h3>'+cl+'/4 dấu tuần</h3><p>Thắng một kèo Săn quái hoặc hoàn thành một việc lẻ được 1 dấu. Đủ 4 dấu, chọn Nhận công tuần. Lấy tiền hoặc tiêu bản và thêm 10% sát thương cho kèo săn tới.</p>'+
+   html='<h3>'+cl+'/4 dấu tuần</h3><p>Thắng kèo hoặc làm việc lẻ được 1 dấu. Đủ 4 dấu, chọn tiền hoặc tiêu bản. Kèo sau tăng 10% sát thương.</p>'+
     '<h3>Việc lẻ</h3><p>Giao cơm hoặc phát tờ rơi để kiếm xu. Săn ảnh hoặc đào B3 để lấy tiêu bản.</p>'+
-    '<p>Ghé Xưởng Sắt xem đội còn thiếu gì trước khi chọn thưởng.</p>'+btn('return','Về nhiệm vụ','go991');
+    ''+btn('return','Về nhiệm vụ','go991');
   }else{
    html='<article><small>'+safe(task.progress)+(task.hero!=null?'   /   '+safe(people[task.hero]):'')+'</small><h3>'+safe(task.title)+'</h3><p>'+safe(task.advice)+'</p></article>'+
      '<div class="pair991">'+btn('go',task.cta+'  ›','go991')+btn('pin',task.id===pinned?'Bỏ ghim':'Ghim mục tiêu')+'</div>'+

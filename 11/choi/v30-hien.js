@@ -30,6 +30,13 @@
   if(!shot)return;shot=null;card.hidden=true;D.body.classList.remove('lw-cinematic');clearKeys();
   if(player)player.inv=Math.max(player.inv||0,1);
  }
+ // Menus stop the simulation. Retire the shot before its room goes away,
+ // even if the player exits during the first few frames of a meteor.
+ const resetBattle=reset;
+ reset=function(){
+  close();
+  return resetBattle.apply(this,arguments);
+ };
  const step=update;
  update=function(dt){
   if(shot){
@@ -128,6 +135,7 @@
  function welcome(list){for(const i of list)if(i>0&&chars[i]&&!queue.includes(i))queue.push(i);if(queue.length&&!timer)timer=setTimeout(show,900)}
  const joined=()=>[...(LD.roster75?.joined||[])],done=ldComplete;
  ldComplete=function(){
+  close();
   const before=joined(),r=done.apply(this,arguments);
   welcome(joined().filter(i=>!before.includes(i)));return r;
  };

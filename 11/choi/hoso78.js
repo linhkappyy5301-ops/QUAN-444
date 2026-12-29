@@ -87,13 +87,14 @@
   for(const [i,m] of (G.Q4DEM?.maps||[]).entries())if(changed&(1<<i))fresh.push({name:m.boss,src:'assets/tape/monsters/'+m.monster+'.webp'});
   if(!before.has('mom')&&G.Q444Next.scans().includes('mom'))fresh.push({name:'Mồm Cống',src:'assets/boss.png'});
   const count=archive.length-n;
-  if(count>0){
-   const sample=archive[n];
-   const art=sample.name==='HOA HUYẾT'?types.get('hoa'):sample.name==='BÀO TỬ CỐNG'?types.get('bao'):null;
-   celebrate({...art,name:sample.name,src:art?null:portraitURL72(1)},'Đã quét vật chứng',
-    fresh.length?'Hồ sơ mới · '+fresh[0].name:'Nhiệm vụ · '+archive.length+' vật chứng',count+fresh.length,!!fresh.length);
-  }else if(fresh.length)celebrate(fresh[0],'Hồ sơ mới','Đã ghi nhận dị thể',fresh.length,true);
+  if(count>0)evidenceNotice(archive[n],count,fresh);
+  else if(fresh.length)celebrate(fresh[0],'Hồ sơ mới','Đã ghi nhận dị thể',fresh.length,true);
   return result;
+ }
+ function evidenceNotice(sample,count,fresh){
+  const art=sample.name==='HOA HUYẾT'?types.get('hoa'):sample.name==='BÀO TỬ CỐNG'?types.get('bao'):null;
+  celebrate({...art,name:sample.name,src:art?null:portraitURL72(1)},fresh?'Đã quét vật chứng':'Đã nhặt vật chứng',
+   fresh?.length?'Hồ sơ mới · '+fresh[0].name:'Nhiệm vụ · '+archive.length+' vật chứng',count+(fresh?.length||0),!!fresh?.length);
  }
  const hit=hitEnemy;
  hitEnemy=function(e){
@@ -120,7 +121,6 @@
   if(scanCD>0)return;
   const all=sweep(),take=drops.filter(d=>all||close(d));
   if(!take.length)return;
-  const fresh=take.find(d=>!book[d.id]),main=fresh||take[0];
   // A bottle must not consume a scan aimed at a live enemy. Use the real
   // scan for its mark, cooldown and contract credit, never credit the bottle.
   const live=targets(player,160).some(e=>!e.dead&&e.hp>0&&!e.meteor64);
@@ -128,20 +128,42 @@
    normalScan(arguments);
    if(mode!=='play'||scanCD<=0)return;
   }else scanCD=.65;
+  storeBottles(take,true);
+  if(!live){ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle')}
+ };
+ function storeBottles(take,scanned){
+  const fresh=take.find(d=>!book[d.id]),main=fresh||take[0];
   for(const d of take){
    book[d.id]=Math.min(Number.MAX_SAFE_INTEGER,(book[d.id]||0)+1);
    drops.splice(drops.indexOf(d),1);
    burst(d.x,d.y,'#9bddff',10);
   }
-  if(!live){ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle')}
   const previous=species,count=species=Object.keys(book).length;
   let foot='Sổ tay · '+count+'/'+types.size+' loài';
   if(previous<wideAt&&count>=wideAt)foot='Mở khóa · Quét lọ xanh xa hơn';
   if(previous<markAt&&count>=markAt)foot='Mở khóa · Đánh dấu để lấy mẫu mới';
   try{Q98Save.local.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
   globalThis.Q82?.event('scan',take.length);
-  const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã quét · ×'+book[main.id];
+  const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):(scanned?'Đã quét':'Đã nhặt')+' · ×'+book[main.id];
   celebrate(types.get(main.id),tag,foot,take.length,!!fresh);
+ }
+ // Resolve contact before the exit check. Do not call scan(): it can open a
+ // shop, consume the scan cooldown, stun a monster or sweep a cleared room.
+ const collectWorld=collect;
+ collect=function(){
+  if(mode!=='play')return;
+  if((drops.length||specimens.length)&&eligible()&&!ldContract.practice&&!ldContract.arena999&&
+     !ldContract.gate22&&!G.Q18Practice?.active&&player.z<65){
+   const start=archive.length;
+   for(const s of specimens)if(!s.got&&pickupReach1425(s))recordEvidence1425(s);
+   if(archive.length>start){
+    G.Q75?.scanned(); // Mission evidence counts as before. Album bottles never recruit.
+    evidenceNotice(archive[start],archive.length-start);
+    G.Q59Sound?.play('pickup',active,{kind:'iron',count:archive.length});
+   }
+   if(drops.some(pickupReach1425))storeBottles(drops.filter(pickupReach1425),false);
+  }
+  return collectWorld.apply(this,arguments);
  };
  function draw(queue,t){
   if(!pending())return;
@@ -204,7 +226,7 @@
   return '<div class="samples788">'+guide+(list.length?list.map(m=>
    '<article>'+photo(m)+'<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong>×'+m.count+'</strong>'+
    '<button type="button" data-file80="'+m.id+'" aria-label="Xem hồ sơ '+m.name+', '+m.count+' mẫu"></button></article>'
-  ).join(''):'<p>Hạ quái, đến gần lọ xanh rồi '+(U4.touch?'chạm Quét':'bấm E')+'. Dọn xong ải có thể quét mọi lọ từ xa.</p>')+'</div>';
+  ).join(''):'<p>Chạy tới lọ xanh để tự nhặt. Dọn xong ải có thể quét các lọ còn lại từ xa.</p>')+'</div>';
  }
  function openFile(id){
   const ids=[...types.keys()],missing=ids.filter(k=>!book[k]),scans=known();

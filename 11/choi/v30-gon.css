@@ -154,3 +154,24 @@ html body #chi30 [data-c30=off]{background:none!important;color:#e9dcc2!importan
   html body #skin444#skin444.regions75 .skinMoves444 button{height:44px!important;min-height:44px!important}
  }
 }
+
+/* Four Xuân Về portraits share a narrow phone row. Keep names below faces. */
+@layer gon30{
+ @media (orientation:portrait) and (max-width:590px), (orientation:landscape) and (max-width:900px){
+  html body #skin444#skin444.regions75 .skinWho444 button[data-who]{
+   position:relative!important;display:flex!important;flex-flow:column nowrap!important;
+   align-items:center!important;justify-content:center!important;gap:1px!important;
+   min-width:0!important;height:46px!important;min-height:46px!important;padding:1px!important
+  }
+  html body #skin444#skin444.regions75 .skinWho444 button[data-who]>img{
+   width:26px!important;height:26px!important;flex:none!important;object-fit:contain!important;margin:0!important
+  }
+  html body #skin444#skin444.regions75 .skinWho444 button[data-who]>span{
+   flex:none!important;text-align:center!important;font-size:clamp(11px,3.3vw,13px)!important;
+   line-height:1.1!important;letter-spacing:0!important;white-space:nowrap!important
+  }
+  html body #skin444#skin444.regions75 .skinWho444 button[data-who]>svg{
+   position:absolute!important;right:3px!important;top:3px!important;width:10px!important;height:10px!important
+  }
+ }
+}

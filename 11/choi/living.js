@@ -1,6 +1,6 @@
 'use strict';
 // Living District — data, mission generation, persistence and district interactions.
-const LD_RANKS=['F','E','D','C','B','A','S'],LD_THRESH=[0,75,230,690,1580,3100,5580];
+const LD_RANKS=['F','E','D','C','B','A','S'],LD_THRESH=[0,75,230,690,1580,3100,10400];
 const LD_NPCS=[
  {id:'bay',name:'Chú Bảy Xe Ôm',job:'Xe ôm đầu hẻm',likes:['Khảo sát','Thu hồi']},
  {id:'ba',name:'Cô Ba Sườn',job:'Chủ quán cơm sườn',likes:['Khảo sát','Tiêu bản']},
@@ -25,13 +25,17 @@ const LD_CARDS=[
  {id:'trang',name:'Thạch Anh Trắng',kind:'Sắt',power:7,art:'linh-evo-face',rarity:'S'},
  {id:'kinh',name:'Kính Gỉ',kind:'Điện',power:6,art:'npc-mai',rarity:'A'}
 ];
-const LD_DEFAULT=()=>({xp:0,coins:120,wound68:0,crystals:0,research:0,completed:0,trust:{},rival:0,discovered:[],cards:['duy','dung','linh'],equipment:['medkit'],upgrades:Array(10).fill(0),history:[],duels:0,aid:true,voice:false});
+const LD_DEFAULT=()=>({ladder143:1,xp:0,coins:120,wound68:0,crystals:0,research:0,completed:0,trust:{},rival:0,discovered:[],cards:['duy','dung','linh'],equipment:['medkit'],upgrades:Array(10).fill(0),history:[],duels:0,aid:true,voice:false});
 let LD=LD_DEFAULT();
 function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;for(let k of ['xp','coins','crystals','research','completed','duels','lastSignal25','genLevel26','met27'])if(Number.isFinite(raw[k]))d[k]=Math.max(0,Math.floor(raw[k]));d.wound68=[10,20].includes(raw.wound68)?raw.wound68:0;d.rival=Number.isFinite(raw.rival)?Math.max(-5,Math.min(5,Math.floor(raw.rival))):0;for(let n of LD_NPCS)d.trust[n.id]=Math.max(0,Math.min(10,Math.floor(+raw.trust?.[n.id]||0)));for(let k of ['discovered','history'])if(Array.isArray(raw[k]))d[k]=raw[k].filter(x=>typeof x==='string').slice(-100);if(Array.isArray(raw.cards))d.cards=[...new Set([...d.cards,...raw.cards.filter(id=>LD_CARDS.some(c=>c.id===id))])];if(Array.isArray(raw.equipment))d.equipment=[...new Set([...d.equipment,...raw.equipment.filter(id=>['medkit','armor','lens','boots'].includes(id))])];if(Array.isArray(raw.upgrades))d.upgrades=d.upgrades.map((_,i)=>Math.max(0,Math.min(5,Math.floor(+raw.upgrades[i]||0))));d.aid=raw.aid!==false;if(raw.roster75?.v===1)d.roster75=raw.roster75;if(raw.hem78?.v===1)d.hem78=raw.hem78;
  if(raw.missions82?.v===1)d.missions82=raw.missions82;
+ if(raw.pho143?.v===1)d.pho143=raw.pho143;
  if(['move','attack','skill','reward','skipped','done'].includes(raw.training80))d.training80=raw.training80;
  if(typeof raw.receipt80==='string'&&raw.receipt80.length<=60)d.receipt80=raw.receipt80;
  if(['case','jobs86','skin','crew23','practice','hunt','album','rank'].includes(raw.goal80))d.goal80=raw.goal80;
+ // Keep a previously earned S without changing XP or issuing a second promotion.
+ // A new save passing 5,580 XP must not be promoted by reloading the page.
+ if(d.xp>=5580&&(!raw.ladder143||raw.legacyS143===true))d.legacyS143=true;
  if(Number.isSafeInteger(raw.rankPaid23)&&raw.rankPaid23>=0&&raw.rankPaid23<=6)d.rankPaid23=raw.rankPaid23;
  // Migrate unspent lab points once. The old key stays readable for old receipts.
  d.crystals+=d.research||0;d.research=0;
@@ -83,7 +87,7 @@ function ldSaveNotice11(){
 let ldContract=null,ldOffers=[],ldAccepted=false,ldRewarded=false,ldGear='medkit',ldKitUsed=false,ldLocations=[],ldUsed=new Set(),ldTemp={},ldEvent=null,ldRival=null,ldEventBonus=0,ldResearch=0,ldSecret=0,ldRace=null,ldAIAt=0,ldTalkAt=-99,ldRivalAt=0,ldAudioUnlocked=false,ldDuel=null;
 const LD_GEARS={medkit:{name:'Túi cứu thương',desc:'Tự hồi 35 HP một lần khi HP dưới 40%.'},armor:{name:'Áo giáp phế liệu',desc:'Giảm sát thương 30% trong 70 giây đầu.'},lens:{name:'Ống kính phân tích',desc:'Tăng tầm quét và thu tiêu bản trong nhiệm vụ.'},boots:{name:'Boot cơ động',desc:'Tốc độ +16% và hồi năng lượng nhanh trong 80 giây đầu.'}};
 const LD_EFFECTS={armor:'GIÁP',speed:'CƠ ĐỘNG',haste:'HỒI CHIÊU',photo:'PHÂN TÍCH',energy:'THỂ LỰC',extract:'TIÊU BẢN',summon:'HỖ TRỢ',hazard:'KHÁNG NHIỄU',lens:'ỐNG KÍNH'};
-function ldRank(){let r=0;for(let i=0;i<LD_THRESH.length;i++)if(LD.xp>=LD_THRESH[i])r=i;return r}
+function ldRank(){if(LD.legacyS143&&LD.xp>=5580)return 6;let r=0;for(let i=0;i<LD_THRESH.length;i++)if(LD.xp>=LD_THRESH[i])r=i;return r}
 function ldTrust(id){return LD.trust[id]||0}
 function ldBump(id,n){LD.trust[id]=Math.max(0,Math.min(10,ldTrust(id)+n));ldSave()}
 function ldRand(a){return a[Math.floor(Math.random()*a.length)]}

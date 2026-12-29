@@ -89,6 +89,22 @@ function outfit(i){
  const entry={x,y,w,h,root,base,hip,face,full,body,cut,limb,kite};
  cache.set(key,entry);return entry
 }
+// Keep the existing evolution cue on the unsplit still frame too.
+function signal(c,i,evo,urge,idle,root,hip){
+ if(i!==0&&(evo||urge>.1)){
+   const [a,b]=[[0,0],[542,963],[1159,150],[961,917]][i];
+   c.save();c.globalAlpha*=evo?.82:.58*urge;
+   const co=['','#ffd582','#9eeaff','#aefa3b'][i],g=c.createRadialGradient(a,b,0,a,b,57);
+   g.addColorStop(0,co);g.addColorStop(1,co+'00');c.fillStyle=g;c.fillRect(a-58,b-58,116,116);
+   if(evo){c.strokeStyle=co;c.lineWidth=4;
+     for(let j=0;j<3;j++){
+       const a=(j+1)*.9+idle*.17;
+       c.beginPath();c.arc(root,hip-130,245+j*12,a,a+.66);c.stroke()
+     }
+   }
+   c.restore()
+ }
+}
 function draw(c,o){
  const i=ids.indexOf(o.skin);if(i<0)return false;
  if(i===0&&!o.evo)return !!G.Q16Skins?.drummer(c,o);
@@ -113,7 +129,9 @@ function draw(c,o){
      -15*flight+idle*3-8*dash+5*hurt+abs(sway)*-19;
    const reach=urge*(i===0?30:i===1?6:15);
    const lean=run*.083+dash*.21+urge*(i===1?-.045:.06)-hurt*.12+sway*.18;
-   if((still||i!==2&&!run&&abs(idle)<.0001)&&move==='idle'){c.drawImage(full,x,y);return true}
+   if((still||i!==2&&!run&&abs(idle)<.0001)&&move==='idle'){
+     c.drawImage(full,x,y);signal(c,i,o.evo,urge,idle,root,hip);return true
+   }
    const sign=(o.step||0)%2===0?1:-1;
    if(a.kite&&!still&&(run||move==='idle'||move==='attack')){
      G.Q20Feet.draw(c,a.kite.rig,a.kite,{i:2,action:gait,striding:run>0,run,phase:phase/T,stride:o.stride,
@@ -160,19 +178,7 @@ function draw(c,o){
      arm(0,-.23*swing+.026*idle-.19*urge+.32*sway,0,-36*urge);
      arm(1,.23*swing-.032*idle-.32*urge-.32*sway,14*urge,-24*urge)
    }
-   if(i!==0&&(o.evo||urge>.1)){
-     const [a,b]=[[0,0],[542,963],[1159,150],[961,917]][i];
-     c.save();c.globalAlpha*=o.evo?.82:.58*urge;
-     const co=['','#ffd582','#9eeaff','#aefa3b'][i],g=c.createRadialGradient(a,b,0,a,b,57);
-     g.addColorStop(0,co);g.addColorStop(1,co+'00');c.fillStyle=g;c.fillRect(a-58,b-58,116,116);
-     if(o.evo){c.strokeStyle=co;c.lineWidth=4;
-       for(let j=0;j<3;j++){
-         const a=(j+1)*.9+idle*.17;
-         c.beginPath();c.arc(root,hip-130,245+j*12,a,a+.66);c.stroke()
-       }
-     }
-     c.restore()
-   }
+   signal(c,i,o.evo,urge,idle,root,hip);
    return true
  }finally{c.restore()}
 }

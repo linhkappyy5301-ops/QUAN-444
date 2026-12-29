@@ -251,7 +251,7 @@
    next[stage]+(stage===5?' Hạ Cá Nuốt Chuông rồi đánh Long Đò.':' Vào phố không tốn lượt.'),
    'street99','Vào phố');
   if(!canS)add(47,'rank','Lên hạng '+LD_RANKS[rank+1],LD.xp+'/'+LD_THRESH[rank+1]+' XP',
-   'Thắng kèo và làm việc ngày để lấy XP. Từ hạng A, đội trưởng đã chọn ít nhất 3 nhánh có thể nhận kèo S.','mission','Nhận kèo');
+   'Thắng kèo để lên hạng. Kèo S cần đội hạng S và 3 nhánh cho đội trưởng.','mission','Nhận kèo');
   if(lost){
    const find=id=>rows.find(r=>r.item.id===id);
    const tree=find('tree-'+lead),forge=find('forge-'+lead);
