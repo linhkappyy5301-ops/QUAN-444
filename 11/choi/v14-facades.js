@@ -117,7 +117,7 @@
   const isMain=trade==='stage',cold=trade==='ice'||trade==='freeze',hot=trade==='grill',isMarket=trade==='stall'||trade==='hall';
   const machine=['pump','fuse','power','tower','freeze','ice','box','shed','garage'].includes(trade);
   const lampCol=cold?'#93dbca':hot?'#fb7028':gold;
-  const pad=36,extra=trade==='radio'?126:isMain?61:54;
+  const pad=36,extra=trade==='radio'?126:trade==='home'||trade==='shed'||trade==='garage'?94:72;
   const top=ceil(w*B*ID+(h+extra)*C)+10,sw=ceil(w*A+d*B)+pad*2,sh=top+ceil(d*A*ID)+18;
   const sheet=P.canvas(sw*scale,sh*scale),c=sheet.getContext('2d');
   c.scale(scale,scale);
@@ -125,7 +125,7 @@
   const lean=j(4)+([1,2].includes(code%4)?4:-4),rise=j(4);
   const u=pad+d*B,v=top+d*A*ID;
   const fx=localX=>u+A*localX,fy=localX=>v-localX*B*ID;
-  const glints=[];
+  const glints=[],motion=[];
   // Shadowed return wall leans into the gable. Feet remain on the original curb.
   poly([pad,top,pad+lean-1,top-h*C,u+lean,v-h*C,u,v],coal,3.6);
   for(let i=0;i<6;i++){
@@ -148,7 +148,7 @@
   poly([ridgeX-8,ridgeY,ridgeX+spread+7,ridgeY-sag,frontX+spread+9,frontY-sag,frontX-9,frontY],K,4);
   for(let i=0;i+1<corr.length;i++){
    const [[x,y],[a,b]]=corr[i],[[m,n],[o,p]]=corr[i+1];
-   const hue=cold?['#567477','#30434a','#3f5452']:isMain?['#6e3227','#391912','#844331']:['#5f523a','#393528','#433d2c','#65482f','#3d4130'];
+   const hue=cold?['#567477','#30434a','#3f5452']:isMain?['#6e3227','#391912','#844331']:isMarket?['#9d4325','#62321b','#aa653d','#73321a']:machine?['#475736','#39452f','#5c6945','#464c34']:['#5f523a','#39412e','#4d603f','#6a744d','#35422c'];
    poly([x,y,m,n,o,p,a,b],hue[floor(r()*hue.length)],1.2);
    nib(x+1,y,a+2,b,r()>.6?rim:'#bda66a',1.37);
    for(let h=0;h<5;h++){const t=r(),sx=x+(a-x)*t+j(3)+3,sy=y+t*len;nib(sx,sy,sx+1.9,sy+5+r()*9,K,1.1)}
@@ -162,6 +162,62 @@
     hatch(-5,-14,9,10,-1,2.2)
    },R)
   }
+  // The footprint stays on the original oblique basis. Give each trade a
+  // silhouette before drawing its sign. The tiny moving pieces have a real
+  // pivot on this sheet and are rendered later, under the same occlusion.
+  const machinery=machine&&trade!=='box'&&trade!=='shed'&&trade!=='garage';
+  const kitchen=hot||quay||trade==='meal'||trade==='brew'||trade==='snail';
+  const pos=(t,depth=.38)=>[ridgeX+t*spread+(frontX-ridgeX)*depth,ridgeY-t*sag+len*depth];
+  function flue(x,y,a,R){
+   chimney(x,y,a,R);
+   motion.push({kind:'smoke',x:x+R*(40*sin(a)-2*cos(a)),y:y-R*(40*cos(a)+2*sin(a)),r:R})
+  }
+  function vane(x,y,s){
+   local(x,y,0,()=>{
+    line(0,2,-1,-46,K,4.1);line(1,1,0,-44,rim,1.2);
+    board(-5,-5,12,6,bronze);disc(-1,-46,3,3,gold,1.5);
+    line(-7,-33,7,-33,K,3.2);disc(-1,-33,2,2,rim,1);
+    line(-10,-2,-1,-14,K,3.4);line(-1,-14,11,-2,K,3.4)
+   },s);
+   motion.push({kind:'pennant',x:x-s,y:y-43*s,r:s})
+  }
+  function blower(x,y,R){
+   local(x,y,0,()=>{
+    for(let s of [-1,1]){
+     line(s*17,2,s*23,-22,K,6);line(s*17,1,s*23,-22,bronze,3)
+    }
+    board(-24,-5,48,8,'#344331',1);
+    disc(0,-27,28,27,'#39351d',3);
+    disc(0,-27,25,24,'#78412b',1.8);
+    disc(0,-27,21,20,'#121813',1.7,rim);
+    for(let i=0;i<8;i++)local(0,-27,T*i/8,()=>{
+     disc(0,-23,1.75,1.75,rim,1);nib(2,-26,10,-24,bone,1.25)
+    })
+   },R/27);
+   motion.push({kind:'vent',x,y:y-R,r:R*.748})
+  }
+  function cistern(x,y,s){
+   local(x,y,0,()=>{
+    for(let i of [-1,1]){
+     line(i*22,2,i*17,-31,K,7);line(i*22,2,i*17,-31,rim,2);
+     line(i*22,1,-i*16,-21,bronze,3)
+    }
+    disc(0,-22,32,10,coal,2.7);
+    poly([-32,-24,-31,-53,-18,-70,6,-73,20,-69,31,-55,32,-24,18,-17,0,-14,-22,-17],'#293f2d',3);
+    poly([-31,-54,-18,-69,-5,-71,-17,-58,-17,-20,-29,-24],'#667249',1);
+    poly([3,-71,16,-62,18,-18,31,-25,30,-54,17,-69],K,0);
+    for(let j of [-53,-29]){
+     const d='M-33 '+j+'q31 18 66 0';
+     path(d,null,8,K);path(d,null,4,bronze);
+     for(let u=-2;u<=2;u++)disc(u*13,j+9-u*u*1.6,1.5,1.6,gold,.8)
+    }
+    board(-7,-79,15,7,bronze);
+    path('M-26 -25v-28q0-9 11-14',null,1.1,bone);
+    path('M7 -39h21q11 0 11 12v32',null,8,K);path('M7 -39h21q11 0 11 12v32',null,4,rust);
+    for(let u of [-12,-2])line(u,-51,u,-15,K,3.3);
+    for(let j=0;j<6;j++)line(-12,-48+j*6,-2,-48+j*6,rim,1.5)
+   },s)
+  }
   if(trade==='radio'){
    local(ridgeX+spread*.52,ridgeY-sag*.52+12,.13,()=>{
     poly([-19,4,1,-111,17,4],coal,2);
@@ -170,41 +226,114 @@
     }
     line(-28,-77,23,-81,K,5);line(-18,-84,16,-88,K,4);
     disc(1,-111,4,5,rust,1);glow(1,-111,19,19,rust,.33)
-   })
-  }else if(!isMain&&trade!=='box'&&trade!=='guard'){
-   const dx=.14+.68*r();chimney(ridgeX+dx*spread,ridgeY-dx*sag+10,j(.17),.8+r()*.32)
+   });
+   vane(...pos(.21),.89)
+  }else if(machinery||trade==='repair'){
+   const R=min(29,w*.206);
+   const [x,y]=pos(.26);
+   if(w>119){
+    const [m,n]=pos(.73);
+    const d='M'+x+' '+(y-19)+'L'+(m-12)+' '+(n-24)+'q16 0 16 12v16';
+    path(d,null,16,K);path(d,null,11,'#8c391e');c.save();c.translate(0,-2);path(d,null,2,rim);c.restore();
+    flue(...pos(.84),.09,.9)
+   }
+   blower(x,y,R)
+  }else if(trade==='home'||trade==='shed'||trade==='garage'){
+   cistern(...pos(.23),min(.9,w/189));
+   blower(...pos(.73),min(24,w/8));
+  }else if(kitchen){
+   flue(...pos(.74),.05,1.04);
+   flue(...pos(.60),-.12,.77);
+   vane(...pos(.15),.65)
+  }else if(isMarket||trade==='box'){
+   vane(...pos(.19),1);
+   if(isMarket)flue(...pos(.86),.08,.68)
+  }else if(!isMain){
+   blower(...pos(.72),min(21,w/5))
   }
   c.save();c.transform(A,-B*ID,-lean/h,C,u+lean,v-edge);
   poly([-1,0,w,0,w-1,h,w*.3,h+1,0,h],coal,3.2);
-  const doorway=Math.min(h-4,135),sill=h-doorway,head=sill+min(39,doorway*.32);
+  const doorway=h>135&&h<184?h-4:min(h-4,135),sill=h-doorway,head=sill+min(39,doorway*.32);
   // Doors are always on the same world plane. Balcony geometry narrows
   // toward the floors, while upper casements lean the opposite way.
-  function upper(y,ht){
-   const count=max(2,floor(w/50)),step=(w-10)/count;
+  // Offset lean-to rooms leave a solid return wall for the old hot-water
+  // stack. A broad olive ledge catches the light instead of a repeated grid.
+  function upper(y,ht,floorNo){
+   const left=11,right=w-11,bottom=y+ht-5,span=right-left;
+   const dark='#252f24',green='#485437',crown='#707951';
+   poly([left,y,right,y+2,right-1,bottom,left,bottom+2],floorNo%2?dark:'#35402d',2);
+   const wide=w>138;
+   const count=wide&&floorNo%2===0?3:2;
+   const step=(span-(wide?35:4))/count;
    for(let i=0;i<count;i++){
-    const x=5+i*step,l=step-6,roof=y+6,bottom=y+ht-7,tilt=j(4),light=r()>.39;
-    const shade=light?(r()>.36?'#b87935':'#71512c'):'#252d22';
-    poly([x+tilt,roof,x+l,roof+2,x+l-4,bottom,x+4,bottom-1],shade,3);
-    for(let j=0;j<3;j++){
-     const u=x+4+j*l*.3;if(light)nib(u,roof+2,u+j+5,bottom-2,'#f6b353',l*.22)
+    const a=left+(wide?29:0)+i*step+5,W=step-9;
+    const ht1=min(ht-18,47),u=a+W*.5,t=y+7,b=t+ht1;
+    if(W<8||ht1<9)continue;
+    if(wide&&i===0&&floorNo%2===1){
+     poly([a,t+3,a+W-2,t,a+W,b+5,a+2,b+2],green,2.6);
+     const X=u-2,Y=t+ht1*.54,R=min(16,ht1*.4);
+     disc(X,Y,R+2,R+1,bronze);disc(X,Y,R,R*.92,dark);
+     for(let j=-2;j<3;j++)line(X-R*.79,Y+j*4,X+R*.79,Y+j*4,j<0?rim:K,2.75);
+     path('M'+(X+R+2)+' '+Y+'h7q6 0 6 7v16',null,5,K);
+     path('M'+(X+R+2)+' '+Y+'h7q6 0 6 7v16',null,2,bronze);
+     continue
     }
-    if(light)glow(x+l*.45,roof+ht*.5,step*.83,ht*.7,'#ff9935',.23);
-    for(let k=0;k<4;k++){
-     const u=x+l*k/3;line(u+tilt*(1-k/3),roof+1,u+4-k*2,bottom,K,k%3?1.8:3.2)
+    const lit=(floorNo+i+(code%3))%3!==1;
+    const tall=i===0&&wide,lo=tall?bottom:b;
+    poly([a,t,a+W,t+1,a+W-1,lo,a,lo],K,2);
+    poly([a+4,t+5,a+W-4,t+4,a+W-5,lo-5,a+4,lo-3],lit?'#bc8138':'#1b291f',1);
+    if(lit){
+     poly([a+4,t+5,u+3,t+5,u-6,lo-4,a+5,lo-4],'#e4a855',0);
+     if((code+i+floorNo)%4===2){
+      const z=lo-t;disc(u+4,t+z*.47,4.5,5,K,0);
+      poly([u-4,lo-4,u-2,t+z*.63,u+4,t+z*.54,u+10,t+z*.61,u+15,lo-4],K,0)
+     }
     }
-    for(let s=0;s<3;s++){let v=roof+s*(bottom-roof)/3;line(x-1,v,x+l,v+1,K,2)}
-    if(r()<.35){
-     const z=x+l*.33;
-     disc(z,bottom-22,6,7,K,0);poly([z-10,bottom,z-6,bottom-16,z,bottom-21,z+8,bottom-15,z+10,bottom],K,0)
+    line(a+3,t+ht1*.42,a+W-3,t+ht1*.42,K,2.3);
+    line(u+2,t+1,u,lo-1,K,2.5);
+    if(W>34){
+     const L=7+(i%2)*5;
+     poly([a+3,t+1,a+L,t+3,a+L+3,lo-3,a+2,lo-1],green,2);
+     for(let k=t+6;k<lo-1;k+=6)nib(a+4,k,a+L+1,k-2,rim,1.7);
+     line(a+L+2,t+7,a+L+4,lo-4,K,2.3)
     }
-    hatch(x+4,roof+4,l*.68,8+r()*14,1,2.6)
+    hatch(a+4,t+3,W-8,9,1,3);nib(a,t,a+W,t+2,crown,2);
+    if(!tall){
+     poly([a-1,lo,a+W,lo,a+W+3,lo+5,a+1,lo+5],green,2);
+     nib(a,lo,a+W,lo,rim,2.2)
+    }
    }
-   board(0,y-3,w,9,TINT,rise);
-   board(-3,y+ht-9,w+6,8,bronze,-1);
-   for(let x=2;x<w;x+=11)line(x,y+ht-8,x+j(2),y+ht-28,K,2);
-   board(-3,y+ht-31,w+4,4,bronze,j(2))
+   // Balcony depth is foreshortened in the same direction as the roof.
+   const u=wide?left+26:left-2,L=right-u,down=wide?14:8;
+   poly([u,bottom-4,right,bottom-4,right+4,bottom+down,u+5,bottom+down],green,2.2);
+   for(let x=u+3;x<right;x+=10)nib(x,bottom-4,x+9,bottom+down,crown,2.4);
+   poly([u+5,bottom+down,right+4,bottom+down,right+4,bottom+down+7,u+6,bottom+down+7],dark,2.4);
+   nib(u+6,bottom+down,right+4,bottom+down,rim,2.8);
+   for(let k=0;k<3;k++){
+    const a=u+11+k*(L-18)/2;line(a,bottom+down+7,a-4,bottom+down+14,K,3)
+   }
+   if(wide&&floorNo%2===0){
+    const x=u+L*.6,yy=bottom-9;
+    line(x-23,yy-8,x-22,yy+12,K,2.4);
+    line(x+37,yy-9,x+38,yy+12,K,2.4);
+    path('M'+(x-22)+' '+(yy-5)+'q28 8 59 -1',null,1.7,K);
+    for(let i=0;i<3;i++){
+     const a=x-18+i*19,t=yy-(i-1)**2*2;
+     poly([a,t,a+14,t-1,a+16,t+14+i*2,a+1,t+13+i*3],[sage,'#9e3d2a','#bfac73'][i],1.2);
+     nib(a+4,t+1,a+6,t+10,K,1.4)
+    }
+   }
+   for(let x=u+6;x<right+4;x+=22)line(x,bottom+down-18,x+1,bottom+down+1,K,2);
+   line(u+4,bottom+down-16,right+4,bottom+down-16,K,3);
+   nib(u+4,bottom+down-18,right+3,bottom+down-18,bronze,1.3);
+   if(wide){
+    poly([left,y,left+25,y+4,left+25,bottom+9,left,bottom+14],dark,1);
+    line(left+7,y,left+7,bottom+12,K,10);line(left+7,y,left+7,bottom+11,'#76321e',6);
+    line(left+5,y,left+5,bottom+9,rim,1.3);
+    for(let z of [y+8,bottom-6])board(left,z,15,5,bronze)
+   }
   }
-  if(sill>20){const n=max(1,round(sill/75));for(let i=0;i<n;i++)upper(i*sill/n,sill/n)}
+  if(sill>20){const n=max(1,round(sill/86));for(let i=0;i<n;i++)upper(i*sill/n,(sill-8)/n,i)}
   board(-6,-4,w+12,8,TINT,1);
   for(let e of [0,w-10]){
    const side=e===0?1:-1;
@@ -224,7 +353,7 @@
     }
     c.textAlign='center';c.textBaseline='middle';
     c.font=G.V10Ink.titleFont(main?22:min(H*.73,18));
-    G.V10Ink.title(c,txt,0,1,W-22)
+    c.fillStyle=main?'#fac566':'#deb574';c.shadowColor='transparent';c.fillText(txt,0,1,W-22)
    })
   }
   function stage(){
@@ -472,8 +601,32 @@
      for(let s of [0,1]){const z=h-11-s*17;board(-4,z,w+10,9,wine,-2);for(let x=12;x<w-10;x+=27)board(x,z-4,7,13,bronze)}
     }
    }else if(trade==='home'){
-    for(let x=15;x<right;x+=10)line(x,y,x+j(5),h-3,bronze,2.3);
-    for(let z=y+10;z<h;z+=21)nib(13,z,right,z-3,rim,2.8)
+    const H=h-y,X=w*.5,rad=min(42,w*.27,H*.45);
+    poly([11,y,w-10,y-3,w-11,h,10,h],'#34412d',3);
+    for(let side of [-1,1])local(X,h,0,()=>{
+     const slope=H-rad;
+     path('M-1 0V-'+H+' Q'+rad+' -'+H+' '+rad+' -'+slope+'V0Z','#1c1813',2.6);
+     path('M0 -'+(H-4)+' Q'+(rad-4)+' -'+(H-4)+' '+(rad-4)+' -'+slope+'V0',null,4.3,'#77502c');
+     const L=rad-12;
+     if(L>1){
+      poly([0,-slope-13,L,-slope-12,L+2,-3,1,-3],'#4b291c',1.7);
+      for(let k=1;k<L;k+=7)nib(k,-slope-12,k+2,-4,'#89603a',2.7);
+      line(2,-5,L,-slope-9,K,4);nib(2,-6,L,-slope-10,bronze,2.7);
+      disc(6,-slope*.55,2.6,2.6,rim,1.3);
+     }
+     if(w>132){
+      const x=rad+10,W=w/2-rad-24;
+      board(x,-H+19,W,37,'#2a3022',1);
+      for(let j=0;j<5;j++)line(x+2,-H+23+j*7,x+W-1,-H+21+j*7,j===1?rim:K,2.6);
+      board(x-3,-H+59,W+4,6,bronze,-2);
+      hatch(x,-H+65,W,25,-1,4);
+     }
+    },side,1);
+    // The canopy's underside and cut metal ribs aim into the same arch.
+    poly([0,y-14,w-5,y-15,w+10,y+7,4,y+10],'#374834',3);
+    for(let x=8;x<w;x+=13)nib(x,y-13,x+7,y+9,'#879251',3);
+    board(4,y+7,w+5,6,bronze,-2);
+    disc(X,y+9,4,4,gold,1.5)
    }else{
     const cash=trade==='ticket'||trade==='guard',top=y+3;
     const counter=h-min(31,H*.3);
@@ -490,9 +643,9 @@
     }
     hatch(12,top,w-20,9,-1,3,'#0b0907af')
    }
-   const icon=min(21,w*.185),ox=w*.45;
-   if(sill>20){trophy(ox,sill-15,icon,trade)}
-   else{
+   const icon=min(19,w*.176),ox=w*.45;
+   if(trade!=='home'&&sill>20)trophy(ox,sill-15,icon,trade);
+   else if(trade!=='home'){
     line(ox,-6,ox+4,13,K,6);trophy(ox,-1,icon,trade)
    }
    const signH=min(26,doorway*.32),signW=min(w-6,max(77,label.length*11+33));
@@ -508,7 +661,58 @@
   c.restore();
   // Roving scuffs and shadows remain within the ink silhouette.
   patina(sw,sh,3.7);
-  return {sheet,sw,sh,top,pad,light:glints.map(([x,y])=>[fx(x)+lean-lean*y/h,fy(x)-edge+y*C]),lampCol,angle:ID}
+  return {sheet,sw,sh,top,pad,motion,phase:(code%123)*.1,light:glints.map(([x,y])=>[fx(x)+lean-lean*y/h,fy(x)-edge+y*C]),lampCol,angle:ID}
+ }
+ // One compact brass rotor for the whole district. The spindle and bearings
+ // remain still while the skewed blades turn behind the guard wire.
+ let rotor;
+ function blades(){
+  if(rotor)return rotor;
+  const n=P.canvas(96,96),g=n.getContext('2d');
+  g.translate(48,48);g.lineJoin='round';
+  const {path,nib,disc}=tools(g,444);
+  for(let i=0;i<5;i++){
+   g.rotate(T/5);
+   path('M-5 -5 Q-22 -21 -10 -42 L6 -45 L15 -42 Q23 -26 6 -6Z','#8e9959',3);
+   path('M-5 -12 Q-10 -20 1 -39 L12 -40 Q16 -27 3 -13Z','#434d33',1.4);
+   nib(-9,-41,8,-43,bone,5);nib(-11,-40,-11,-21,rim,4.7);
+   path('M-7 -38L-10 -30M-3 -38L-7 -29',null,1.5)
+  }
+  disc(0,0,12,12,bronze,3);disc(0,0,5,5,gold,2);
+  rotor=n;return n
+ }
+ function move(c,model,tx,ty,seconds){
+  const beat=seconds+model.phase;
+  for(const m of model.motion){
+   const x=tx+m.x,y=ty+m.y,r=m.r;
+   if(x< -83||x>VW+48||y< -55||y>VH+93)continue;
+   c.save();c.translate(x,y);
+   if(m.kind==='vent'){
+    c.scale(1,.948);c.rotate(beat*2.14+sin(beat*2.8)*.11);
+    c.drawImage(blades(),-r,-r,r*2,r*2)
+   }else if(m.kind==='pennant'){
+    c.scale(r,r);
+    const a=sin(beat*3.7),b=sin(beat*3.7-1.5),d=sin(beat*3.7-3.6);
+    const nodes=[[0,0],[12,2+1.7*a],[24,4+3*b],[35,5+5*d],[47,6+8*d]];
+    c.strokeStyle=K;c.lineWidth=1;
+    for(let j=0;j<4;j++){
+     const [x,y]=nodes[j],[u,v]=nodes[j+1];
+     c.fillStyle=j===1?'#963017':j===3?'#a34026':'#c55727';
+     c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineTo(u,v+13-j*2);c.lineTo(x,y+15-j*2);c.closePath();c.fill();c.stroke()
+    }
+    c.fillStyle=bone;c.fillRect(4,4+a,3,7);c.fillRect(9,5+a,2,5)
+   }else{
+    const alpha=c.globalAlpha;
+    for(let j=0;j<5;j++){
+     const a=(beat*.59+j*.2)%1,rise=a*r*47;
+     const u=rise*.39+sin(beat*2.31+j)*rise*.14,rad=(3+9*a)*r;
+     c.fillStyle=j%2?'#bea579':'#817960';
+     c.globalAlpha=alpha*(1-a)*min(a*7,1)*.37;
+     c.beginPath();c.ellipse(u,-rise,rad,rad*.86,-.38,0,T);c.fill()
+    }
+   }
+   c.restore()
+  }
  }
  // The bitmaps are held weakly by each physical lot and released on room exit.
  const quiet=G.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -519,6 +723,7 @@
   let model=models.get(b);
   if(!model||model.angle!==ID){
    try{
+    G.Q37Nha?.(model?.sheet);
     model=build(b,G.Q4KHOI?.visualHeight(b)||b.h,k);
     models.set(b,model);stats.bakes++
    }catch(e){
@@ -530,7 +735,11 @@
   const fade=G.Q802Quay?.occludes(b)?.13:q4Fade(b)?.38:1;
   ctx.save();ctx.imageSmoothingEnabled=true;ctx.globalAlpha*=fade;
   ctx.drawImage(sheet,u,v,sw,sh);
-  if(fade===1&&!G.Q4J?.state?.reduce&&!quiet?.matches){
+  const active=fade===1&&!G.Q4J?.state?.reduce&&!quiet?.matches&&!document.hidden&&!document.body?.classList.contains('ui57-still');
+  const seconds=active?floor((typeof areaTime==='number'?areaTime:t||0)*24)/24:0;
+  move(ctx,model,u,v,seconds);
+  if(active){
+   t=seconds;
    for(let i=0;i<light.length;i++){
     const [a,d]=light[i],n=light.length>4?max(0,sin(t*3.2-i*.78)):.51+.14*sin(t*2+i);
     if(n>.1)P.glow(ctx,u+a,v+d,21,17,lampCol,.38*n)

@@ -621,13 +621,71 @@ const life=(()=>{
   }
   g.restore()
  }
+ // Devices sit at surveyed roof corners. Their movement is driven by the
+ // island clock so the title, overview, cutaways and magnifier agree.
+ function workday(g,t){
+  const ink='#170f09',brass='#bd8341',edge='#ffd079';
+  function line(a,b,x,y,color,width){
+    g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.strokeStyle=color;g.lineWidth=width;g.stroke()
+  }
+  // Two hand-cranked jib lifts. Retract rope before the carriage rolls back.
+  function winch(x,y,dir,phase){
+    const q=(t/13+phase)%1,p=ease((q-.3)/.16)-ease((q-.76)/.19);
+    const height=16+26*(1-ease((q-.09)/.18)+ease((q-.55)/.12)-ease((q-.69)/.1));
+    g.save();g.translate(x+dir*43*p,y+16*p);g.scale(dir,1);
+    g.fillStyle=ink;g.fillRect(-6,-6,12,9);
+    g.fillStyle=brass;g.fillRect(-4,-4,8,3);
+    g.rotate(.042*sin(t*2.36+phase)+.06*sin(PI*p));
+    line(-2,1,-2,height,ink,2.2);line(2,1,2,height,ink,1.8);
+    line(-2,2,-2,height-1,brass,.76);
+    g.translate(0,height);
+    line(-11,9,0,0,ink,2);line(11,9,0,0,ink,2);
+    g.fillStyle=ink;g.fillRect(-14,8,28,17);
+    g.fillStyle='#80462a';g.fillRect(-12,10,24,13);
+    g.fillStyle='#4c2a16';g.fillRect(4,10,8,13);
+    line(-12,10,9,10,edge,1.5);
+    for(const v of [-10,3,10])line(v,11,v,23,ink,1.8);
+    line(-9,21,2,12,brass,2);
+    g.restore();
+  }
+  // A wind vane of cut, patched canvas. The free end lags the mast.
+  function banner(x,y,h,w,phase){
+    line(x,y+2,x,y-h,ink,3.7);line(x-1,y-7,x-1,y-h,brass,1);
+    g.save();g.translate(x,y-h+2);
+    const a=3.3*t+phase,u=sin(a),v=sin(a-.94),z=sin(a-2.4),end=-w*(.88+.06*u);
+    g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-12,-8*u,-24,4*v);
+    g.lineTo(end,6*z-3);g.lineTo(end+7,8+7*z);g.lineTo(end-1,18+6*z);
+    g.quadraticCurveTo(-28,12+8*v,0,17);g.closePath();
+    g.fillStyle='#932c16';g.strokeStyle=ink;g.lineWidth=2;g.fill();g.stroke();
+    line(-1,1,-16,1-4*u,'#dd753a',1.8);
+    line(-7,4-u,-12,8-u,edge,3);line(-12,8-u,-6,12-u,edge,3);
+    g.restore();
+  }
+  g.save();
+  banner(339,261,57,47,.1);banner(1317,271,62,52,2.8);
+  // Vent rotors on the two pressure tanks. Look through the cast iron grate.
+  for(const [x,y,k,dir] of [[528,271,19,1],[1026,250,15,-1]]){
+    g.save();g.translate(x,y);g.scale(k,k);
+    oval(g,0,0,1,.96,ink);oval(g,0,0,.93,.9,'#966637');oval(g,0,0,.83,.80,'#241812');
+    g.save();g.rotate(dir*(t*2.36+.18*sin(t*2)));
+    for(let j=0;j<4;j++){
+      g.beginPath();g.moveTo(.05,.01);g.lineTo(.26,-.63);g.lineTo(.69,-.31);g.lineTo(.21,.04);g.closePath();
+      g.fillStyle=j%2?'#956038':'#bf8b55';g.fill();g.rotate(PI/2);
+    }
+    g.restore();
+    line(-.86,0,.86,0,ink,.10);line(0,-.86,0,.86,ink,.09);oval(g,0,0,.21,.21,ink);oval(g,-.04,-.04,.11,.11,edge);
+    g.restore();
+  }
+  winch(257,497,1,.08);winch(1429,441,-1,.57);
+  g.restore();
+ }
  function life(g,t,{sheet,ships,occ},arrival,lock=0){
   g.save();g.beginPath();g.rect(0,0,1600,900);g.clip()
   rail(g,t);machine(g,t,sheet)
   g.globalCompositeOperation='destination-out';g.drawImage(occ,0,0,1600,900)
   g.globalCompositeOperation='source-over'
   const answer=globalThis.Q21Isle?.state(g,t)
-  lights(g,t);if(answer)globalThis.Q21Isle.pulse(g,t,answer,coordinates.windows)
+  workday(g,t);lights(g,t);if(answer)globalThis.Q21Isle.pulse(g,t,answer,coordinates.windows)
   if(lock!==null)watcher(g,t,sheet,lock,answer)
   drawTide(g,t,ships,arrival);drawCrowd(g,t);drawAir(g,t)
   g.restore()

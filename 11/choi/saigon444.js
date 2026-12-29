@@ -25,7 +25,11 @@ const FORCE=(()=>{try{const m=/[?&#]map=([a-z-]+)/.exec(String(location.search+l
 
 // ---------- ảnh ----------
 const IMG={};
-function img(src){if(!src)return null;let o=IMG[src];if(!o){o={ok:false,im:null};IMG[src]=o;try{const im=new Image();im.decoding='async';im.onload=()=>{o.ok=im.naturalWidth>0};im.src=src;o.im=im}catch(e){}}return o.ok?o.im:null}
+function img(src){if(!src)return null;let o=IMG[src];if(!o){o={ok:false,im:null};IMG[src]=o;try{const im=new Image();im.decoding='async';im.onload=()=>{o.ok=im.naturalWidth>0};im.src=src;o.im=im}catch(e){}}
+ // An existing image requested by a renderer is in use, not just a preload.
+ // Reading naturalWidth promotes it from Q39Tai's idle queue immediately.
+ else if(!o.ok&&o.im?.naturalWidth>0)o.ok=true;
+ return o.ok?o.im:null}
 function preload(map){try{for(const b of map.buildings)img(PROP[b.assetId]?.asset);for(const n of map.npcs){const a=ACT[n.assetId];if(a)img(a.motion?.asset||a.asset)}for(const m of USABLE)img(m.motion?.asset||m.asset)}catch(e){}}
 
 // ---------- chọn ải ----------

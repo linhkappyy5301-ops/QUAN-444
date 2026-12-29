@@ -1,0 +1,220 @@
+/* QUẬN 444 · Giấy lĩnh kèo, đồng xỉn, mực rêu.
+   Giữ lớp tranh, chữ có dấu, vùng chạm và thứ tự các lệnh của bản gốc.
+   Các hoạ tiết nằm trong nền, không thêm nút, tấm che hay lớp lọc lên cảnh. */
+@layer guide143 {
+ @media (forced-colors:none) {
+  body:not(.ui57-contrast) {
+   --nm-ink:#100e09;
+   --nm-bone:#fff0c7;
+   --nm-straw:#eec688;
+   --nm-lime:#cee58c;
+   --nm-copper:#ad7943;
+   --nm-paper:var(--grain444),#edce93;
+   --nm-steel:var(--q12-fibre),#1c2219;
+   --nm-deep:var(--grain444),#13140e;
+   --nm-red:var(--q12-fibre),#a3341b;
+   --nm-title:ButDe444,BangDo444,sans-serif;
+   --nm-copy:BangDo444,sans-serif;
+
+   /* Vạch đo dập trên thanh đồng. */
+   --nm-rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='5' viewBox='0 0 52 5'%3E%3Cpath fill='%23bb8448' d='M0 0H52V1H0zM3 0h1v3H3zM9 0h1v3H9zM15 0h1v3h-1zM21 0h1v3h-1zM29 0h1v3h-1zM35 0h1v3h-1zM41 0h1v3h-1zM47 0h1v3h-1z'/%3E%3Cpath fill='%23f0bd74' d='M0 0h1v5H0zM24 0h3v4h-3zM51 0h1v5h-1z'/%3E%3C/svg%3E");
+   /* Kẹp mép giấy, dáng con mắt trên đảo. Không kéo dài theo màn hình. */
+   --nm-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 25'%3E%3Cpath d='M0 11h76v2H0zM5 8h8v7H5zm55-1h7v10h-7zM25 3h28v18H25z' fill='%237d4321' stroke='%23150e09'/%3E%3Cpath fill='%23cc8a44' d='M0 10h75v1H0zM6 8h2v7H6zM62 7h2v10h-2zM32 1h13l2 3h4l4 5v6l-6 5h-5l-1 3h-9l-2-3h-4l-6-6V9l5-5h3z'/%3E%3Cpath fill='%23171109' d='M17 12Q39-9 59 12Q39 33 17 12'/%3E%3Cpath fill='%23e5b263' d='M21 12Q39-4 55 12Q38 27 21 12'/%3E%3Cpath fill='%2313110a' d='M24 12Q38 0 53 12Q38 24 24 12'/%3E%3Ccircle cx='38' cy='12' r='6' fill='%23bed373'/%3E%3Cpath fill='%2314110b' d='M38 6q4 4 0 12q-4-7 0-12'/%3E%3Cpath stroke='%23fff2c2' d='m34 10 2-2M7 9v3m56-4v3M1 10h3m12 0h4m41 0h4'/%3E%3C/svg%3E");
+   --nm-trim:inset 0 0 0 1px #100c08,inset 0 0 0 2px #855833;
+   /* Con dấu hai vành. Nét khuyết là phần khắc chìm. */
+   --nm-die:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 11 11 2 28 2 38 12 38 26 28 38 12 38 2 29 2 13Z' fill='none' stroke='%2319120d' stroke-width='1.6'/%3E%3Cpath d='M5 15V12L12 5H16M25 5H27L35 13V15M35 25V26L27 35H25M14 35H12L5 28V25' fill='none' stroke='%23261c10' stroke-width='1'/%3E%3Cpath fill='%2327180e' d='m5 17 3 3-3 3-3-3zm30-1 3 3-3 3-3-3z'/%3E%3C/svg%3E");
+   --nm-strip:repeating-linear-gradient(116deg,transparent 0 6px,#0e0d0936 6px 8px);
+   --nm-progress:var(--nm-strip),#b4cf6d;
+  }
+
+  /* Nhãn neo trên bản đồ, tránh quầng sáng làm mờ nét vẽ. */
+  body:not(.ui57-contrast) #titleScreen #nav57 {
+   --q12-iron:var(--nm-steel);
+   --q12-paint:var(--nm-red);
+  }
+  body:not(.ui57-contrast) #titleScreen #nav57 >button {
+   color:var(--nm-bone)!important;
+   text-shadow:1px 1px var(--nm-ink)!important;
+   letter-spacing:0!important;
+   border-left-color:#c18c50!important;
+  }
+  body:not(.ui57-contrast) #titleScreen #nav57 >button:is(#start,:focus-visible,:hover){color:#fff7e2!important}
+  body:not(.ui57-contrast) #titleScreen :is(#skip27,#share98){
+   color:var(--nm-bone)!important;background:var(--nm-deep)!important;box-shadow:inset 0 -1px #9b6838!important;
+  }
+
+  body:not(.ui57-contrast) #life72 .home86.isle10 {
+   --stock107:var(--nm-steel);
+   --q12-iron:var(--nm-steel);
+   --q12-paint:var(--nm-red);
+  }
+  body:not(.ui57-contrast) #life72 .home86.isle10 .skyline72 {
+   background:var(--grain444),#12150fe8!important;
+   border-color:var(--nm-copper)!important;
+  }
+  body:not(.ui57-contrast) #life72 .home86.isle10 .map87 button.pier72.ink107{
+   filter:drop-shadow(1px 2px var(--nm-ink))!important;
+  }
+  body:not(.ui57-contrast) #life72 .home86.isle10 .map87 .mission72 {
+   --label107:var(--nm-red)!important;
+  }
+  body:not(.ui57-contrast) #life72 .home86.isle10 .map87 button.pier72.ink107:not(:focus-visible) strong::before {
+   background:#bb8d53!important;
+  }
+  body:not(.ui57-contrast) #life72 .home86 .dock92 button.ink107::after {
+   background:repeating-linear-gradient(118deg,#b43721 0 4px,#5e2616 4px 6px) left center/4px 100% no-repeat,var(--nm-steel)!important;
+  }
+  body:not(.ui57-contrast) #life72 .home86 .guide143 {
+   background:var(--nm-deep)!important;
+   box-shadow:inset 0 1px #845934,inset 0 -1px #845934;
+  }
+  body:not(.ui57-contrast) #life72 .guide143 .act143:not(.next1424) span {color:var(--nm-straw)!important}
+  body:not(.ui57-contrast) #life72 .guide143 .act143 b {font-family:var(--nm-title)!important;color:var(--nm-bone)!important}
+  body:not(.ui57-contrast) #life72 .guide143 .lit {background:var(--nm-lime)!important}
+
+  /* Dấu mực nhận kèo, giữ màu phân hạng của từng thẻ. */
+  body:not(.ui57-contrast) #eye104 #prep104 {
+   background:var(--nm-rule) left top repeat-x,var(--nm-deep)!important;
+   border-color:#9f3a20!important;
+  }
+  body:not(.ui57-contrast) #eye104 #slots104 button:not(:is(:hover,:focus-visible)) {
+   background:var(--nm-steel)!important;border-color:var(--nm-copper)!important;
+  }
+  body:not(.ui57-contrast) #eye104 #slots104 button small{color:var(--nm-straw)!important}
+  body:not(.ui57-contrast) #eye104 #go104 span{background:var(--nm-red)!important}
+  body:not(.ui57-contrast) #dialog.ldBoard .ldContractGrid button.mission60 {
+   box-shadow:none!important;
+   border-color:color-mix(in srgb,var(--hang,#cea15c) 48%,#80522e)!important;
+  }
+  body:not(.ui57-contrast) #dialog.ldBoard .ldContractGrid .mission60 .shot60 {
+   border-bottom-color:var(--nm-ink)!important;
+  }
+  body:not(.ui57-contrast) #dialog .mission60 .anh30::before,
+  body:not(.ui57-contrast) #dialog .mission60 .anh30::after{content:none!important;animation:none!important}
+  body:not(.ui57-contrast) #dialog :is(.badge60,.ldRank[class*=rank]) {
+   background:var(--nm-die) center / 100% 100% no-repeat,var(--grain444),var(--hang,#e9c586)!important;
+   color:var(--nm-ink)!important;
+   border-radius:0!important;clip-path:polygon(0 31%,25% 0,73% 0,100% 26%,100% 69%,73% 100%,31% 100%,0 76%)!important;
+   border-color:var(--nm-ink)!important;box-shadow:none!important;
+   font-family:var(--nm-title)!important;text-shadow:none!important;rotate:-4deg!important;
+  }
+  body:not(.ui57-contrast) #dialog .mission60:nth-child(2) .badge60{rotate:4deg!important}
+  body:not(.ui57-contrast) #dialog.ldBoard .mission60 .info60 .name60 {color:#842914!important}
+  body:not(.ui57-contrast) #dialog.ldBoard .mission60 .ldRewards .open60 {
+   background:none!important;color:#842914!important;
+  }
+
+  /* Giữ nguyên khung khắc, cửa sổ chân dung và tranh từng phòng. */
+  body:not(.ui57-contrast) :is(#room57,#doi75,#skin444,#arena999,#tree992,#missions82) {
+   --hq-steel:var(--nm-steel);
+   --hq-bone:var(--nm-bone);
+   --hq-note:var(--nm-straw);
+   --q12-paint:var(--nm-red);
+  }
+  body:not(.ui57-contrast) #doi75 #doi75Title {
+   color:var(--nm-bone)!important;font-family:var(--nm-title)!important;
+  }
+  body:not(.ui57-contrast) #doi75 #doi75Guide {color:var(--nm-straw)!important}
+  body:not(.ui57-contrast) #doi75 #doi75Aid[aria-checked=true] i {background-color:var(--nm-lime)!important}
+  body:not(.ui57-contrast) #gift11 {
+   --q12-paint:var(--nm-red);
+   background:var(--nm-steel)!important;box-shadow:var(--nm-trim)!important;
+  }
+  body:not(.ui57-contrast) #gift11 :is(header span,h2) {font-family:var(--nm-title)!important;color:var(--nm-bone)!important}
+  body:not(.ui57-contrast) #gift11 .move11 strong{color:var(--nm-straw)!important}
+  body:not(.ui57-contrast) #gift11 .rays11 {
+   background:repeating-conic-gradient(from 9deg,transparent 0 8deg,#b17b46 8deg 9deg,transparent 9deg 15deg,#bd7b3a 15deg 19deg,transparent 19deg 22deg)!important;
+   opacity:.45!important;
+  }
+
+  /* Thanh máu và năng lượng tô từng mảng, giữ giá trị do trận đấu tính. */
+  body:not(.ui57-contrast) #viewport :is(#u4stat,#party .member) {
+   background:var(--nm-steel)!important;
+  }
+  body:not(.ui57-contrast) #viewport :is(#hp,#u4hp) {
+   background:linear-gradient(#ffaf70 0 1px,#d74929 1px calc(100% - 2px),#912c19 calc(100% - 2px))!important;
+  }
+  body:not(.ui57-contrast) #viewport :is(#en,#u4en) {
+   background:linear-gradient(#e0ec98 0 1px,#a4c05e 1px calc(100% - 1px),#577639 calc(100% - 1px))!important;
+  }
+  body:not(.ui57-contrast) #viewport :is(#u4name,#u4goal) {
+   color:var(--nm-bone)!important;text-shadow:1px 1px #0b0905!important;
+  }
+  body:not(.ui57-contrast) #viewport #a5hint{background:var(--nm-deep)!important;box-shadow:none!important;border-color:var(--nm-copper)!important}
+
+  /* Phiếu sau trận. Mã kết quả và thang hạng vẫn là hai thông tin độc lập. */
+  body:not(.ui57-contrast) #dialog:has(>.receipt143):not(.hidden) {
+   background:var(--nm-rule) left top repeat-x,var(--nm-steel)!important;
+   color:var(--nm-bone)!important;border-color:#b88149!important;border-top-color:#321d11!important;
+   box-shadow:var(--nm-trim),3px 4px 0 #0e0d08bf!important;
+  }
+  body:not(.ui57-contrast) #dialog .receipt143 header h3 {
+   color:var(--nm-bone)!important;font-family:var(--nm-title)!important;
+   letter-spacing:.01em!important;text-shadow:1px 2px #0d0a08!important;
+  }
+  body:not(.ui57-contrast) #dialog .receipt143 header span {color:var(--nm-straw)!important}
+  body:not(.ui57-contrast) #dialog .receipt143 header b {
+   background:var(--nm-paper)!important;color:#842914!important;
+   clip-path:var(--q12-brush);font-family:var(--nm-title)!important;
+  }
+  body:not(.ui57-contrast) #dialog .receipt143 .loot143 {
+   background:var(--nm-paper)!important;
+   box-shadow:inset 0 3px #bf9558,inset 0 -3px #bf9558;
+   clip-path:polygon(0 0,100% 0,100% 39%,calc(100% - 6px) 50%,100% 61%,100% 100%,0 100%,0 61%,6px 50%,0 39%)!important;
+  }
+  body:not(.ui57-contrast) #dialog .receipt143 .loot143 strong {
+   color:#622315!important;font-family:var(--nm-title)!important;
+  }
+  body:not(.ui57-contrast) #dialog .receipt143 .loot143 span {color:#341e10!important}
+  body:not(.ui57-contrast) #dialog .level143>i {background:#090a06!important;box-shadow:0 1px #826334}
+  body:not(.ui57-contrast) #dialog :is(.level143>i>i,.ldXP>i) {background:var(--nm-progress)!important}
+  body:not(.ui57-contrast) #dialog :is(.trail75,.join75,.goal143,.lesson143) {
+   background:var(--nm-deep)!important;border-color:#896440!important;
+   box-shadow:inset 3px 0 #bd592f!important;color:var(--nm-bone)!important;
+  }
+  body:not(.ui57-contrast) #dialog .report143>summary {
+   color:var(--nm-straw)!important;border-color:#a06e39!important;font-family:var(--nm-copy)!important;
+  }
+  body:not(.ui57-contrast) #dialog .report143>summary::after{color:var(--nm-bone)}
+  body:not(.ui57-contrast) #dialog .report143 :is(.a5grade,.trust790,.ldProfile,.results>div,.ldRewardBanner){
+   background:var(--nm-deep)!important;box-shadow:none!important;border-color:#816038!important;
+   text-shadow:none!important;color:var(--nm-bone)!important;
+  }
+  body:not(.ui57-contrast) #dialog .report143 .a5gradeL {
+   background:var(--nm-die) center / 100% 100% no-repeat,var(--nm-paper)!important;
+   border-color:transparent!important;border-radius:0!important;
+   text-shadow:none!important;box-shadow:inset 0 -3px var(--g,#99582b)!important;transform:rotate(-4deg)!important;
+   color:#802813!important;font-family:var(--nm-title)!important;
+  }
+  body:not(.ui57-contrast) #dialog .report143 :is(.a5gradeR small,.ldWallet span,.ldStats span,.results strong) {color:var(--nm-straw)!important}
+  body:not(.ui57-contrast) #dialog .report143 :is(.trust790 b,.alleyResult78,#hpSummary1393 .heal){color:var(--nm-lime)!important}
+  body:not(.ui57-contrast) #dialog .report143 .trust790 i::before {background:var(--nm-progress)!important}
+  body:not(.ui57-contrast) #dialog .report143 .extra143 button {
+   background:var(--nm-deep)!important;box-shadow:none!important;border-color:var(--nm-copper)!important;
+  }
+  body:not(.ui57-contrast) #dialog:has(>.receipt143)>.actions75>button {
+   background:var(--nm-deep)!important;box-shadow:var(--nm-trim)!important;
+   border-color:var(--nm-copper)!important;
+   font-family:var(--nm-title)!important;
+  }
+  body:not(.ui57-contrast) #dialog:has(>.receipt143)>.actions75>button.primary {
+   background:var(--nm-red)!important;border-color:#da8047!important;
+   box-shadow:inset 0 0 0 1px #6b2412,inset 0 0 0 2px #cb6134!important;
+  }
+  body:not(.ui57-contrast) #dialog .actions75 .primary b {font-family:var(--nm-title)!important}
+  body:not(.ui57-contrast) #dialog .actions75 .primary small {font-family:var(--nm-copy)!important;color:#ffe3ac!important}
+  /* Mắt chỉ dùng phần trống giữa tên và điểm. Thu lại khi tên dài. */
+  @media (min-width:380px) {
+   body:not(.ui57-contrast) #dialog .receipt143 header::before {
+    content:"";order:1;flex:1 1 0;min-width:0;height:19px;pointer-events:none;
+    background:var(--nm-eye) center / min(100%,58px) auto no-repeat;
+   }
+   body:not(.ui57-contrast) #dialog .receipt143 header span {order:2}
+  }
+  body:not(.ui57-contrast) :is(#titleScreen,#dialog,#eye104,#gift11,#life72,#doi75,#skin444,#pho143,#viec143,#missions82) :is(button,a,summary,select):not(.pier72):focus-visible {
+   outline:2px solid #ffe0a1!important;outline-offset:-3px!important;
+  }
+  body:not(.ui57-contrast) #gift11 button:focus-visible {box-shadow:none!important}
+  body:not(.ui57-contrast) :is(#dialog .actions75,#gift11 footer,#dialog .extra143) button:is(:hover,:active):enabled{border-color:#ffda83!important}
+ }
+}

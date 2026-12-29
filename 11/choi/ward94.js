@@ -343,7 +343,8 @@
   if(!close||closeRoom!==R){G.Q37Nha?.(close?.blur);close=quay(R);closeRoom=R}
   const {blur,ww,hh,ox,oy}=close;
   ctx.save();ctx.imageSmoothingEnabled=true;
-  ctx.globalAlpha*=.82;ctx.drawImage(blur,round(x-ox),round(y-oy+32),ww,hh);ctx.restore();
+  // On a tall screen the soft foreground occupies much more of the view.
+  ctx.globalAlpha*=VH>VW?.42:.82;ctx.drawImage(blur,round(x-ox),round(y-oy+32),ww,hh);ctx.restore();
  }
  // One tiny threshold pyramid. Raising the downsampled light to the fourth
  // power suppresses the asphalt; the sprite itself is never downsampled.

@@ -222,7 +222,7 @@
   const fade=min(1,max(0,(y-95)/118));
   if(fade<=0)return;
   const left=max(-200,min(122,pan*.43)),right=max(-190,min(127,pan*.56));
-  ctx.save();ctx.globalAlpha*=fade*.86;ctx.imageSmoothingEnabled=true;
+  ctx.save();ctx.globalAlpha*=fade*(phone?.50:.86);ctx.imageSmoothingEnabled=true;
   const top=phone?71:-30;
   ctx.drawImage(rig.left,round((-103-left)*span),round((top-dy)*span),462*span,213*span);
   ctx.translate(VW,0);ctx.scale(-1,1);

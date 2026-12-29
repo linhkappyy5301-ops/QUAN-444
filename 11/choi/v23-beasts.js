@@ -17,6 +17,15 @@
  // Adapt the original AI clocks, including jump, dive, hold & spool states.
  function native(e,big){
   const s=e.c80?.phase??e.qState,mode=e.st;
+  // Ba vụ Nhiễu Sóng và gánh hàng có đồng hồ riêng. Chỉ đọc động tác đang chạy.
+  if(e.dem!=null){
+   if(mode==='aim'||mode==='hold')return {state:'wind',kind:e.dem===1?'stomp':e.dem===2?'beam':'pounce',angle:e.angle,progress:1-e.t/(e.duration||1)};
+   if(mode==='leap'||mode==='rewind')return {state:'strike',kind:'pounce',angle:e.angle,progress:1-e.t/(mode==='rewind'?.42:.45)};
+  }
+  if(e.hem62){
+   if(mode==='warn')return {state:'wind',kind:'sweep',angle:e.angle,progress:1-e.t/(G.Q62Hem?.byId[e.hem62]?.wind||.85)};
+   if(mode==='fire'&&e.flash62>0)return {state:'strike',kind:'sweep',angle:e.angle,progress:1-e.flash62/.29};
+  }
   if(e.action==='warn')return {state:'wind',kind:'stomp',angle:e.aim76,progress:1-e.timer/.85};
   if(e.meteor64){
    const r=G.Q64Meteor?.state,w=r?.warn;
@@ -46,13 +55,15 @@
   if(m.n===number)return m;
   const span=number-m.n;
   const dx=e.x-m.x,dy=e.y-m.y,ds=hypot(dx,dy);
-  if(span>0&&span<16&&ds<180&&ds*24/span>11){
+  // Dáng bước theo quãng đường thật. Xe đẩy và cột máy đi chậm vẫn cần lăn, bước.
+  if(span>0&&span<16&&ds<180&&ds*24/span>2){
    m.move=number+2;
    m.walk+=ds/(b?8:4.4)
   }
   m.x=e.x;m.y=e.y;m.n=number;
   if(e.frozen>0){m.state='frozen';m.attack=-100;return m}
-  const action=G.Q23Tactics?.pose(e)||native(e,b);
+  const tactic=G.Q23Tactics?.pose(e);
+  const action=tactic?.state==='chase'?(native(e,b)||tactic):(tactic||native(e,b));
   const release=m.state==='wind'&&action?.state!=='wind'&&(e.stun||0)<=.18&&m.progress>.38;
   // Same tick as the real strike, never predict contact on cancelled swings.
   if((action?.state==='strike'&&m.state!=='strike')||release||(!b&&e.atk>m.cool+.25)){
@@ -107,7 +118,10 @@
   const dt=min(.1,max(0,t-f.t));f.t=t;
   if(m.state==='frozen'&&f.state){P.tick=t;f.x=e.x;f.y=e.y;return P}
   const ds=hypot(e.x-f.x,e.y-f.y);f.x=e.x;f.y=e.y;
-  if(ds<40)f.walk+=ds/(big?8:4.4)*TAU/16;
+  if(ds<72){
+   const size=big?123:(G.Q59Size?.height?.(e)||62);
+   f.walk+=ds*TAU/Math.max(33,Math.min(150,size*.95));
+  }
   const changed=m.state!==f.state,prev=f.state;
   if(changed){f.k=f.k0=0;f.state=m.state}
   // Tiến độ của trò chơi nhảy 24 nấc mỗi giây; đi đều về nấc mới thay vì nhảy theo.
@@ -183,8 +197,7 @@
    c.restore()
   }
  }
- // The two levitating bosses still carry their original portraits. Fit a
- // separate pair of sprung hooks or ablative ribs around the portrait.
+ // Kẹp cơ khí và hai mảng quặng phụ bám theo thân chính.
  function outriggers(c,m,id,color){
   const comet=id==='meteor',age=(m.n-m.attack)/24;
   const wind=m.state==='wind'?m.progress:0;

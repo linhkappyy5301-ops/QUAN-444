@@ -602,7 +602,9 @@ function u4Fit(){U4V.box=U4V.edge=null;let c=u4$('game');if(!c)return;let w=1120
   const vp=u4$('viewport'),sh=vp?.clientHeight||innerHeight||1;
   sw=vp?.clientWidth||innerWidth||1;
   k=Math.max(.86,Math.min(1.25,Math.min(sw,sh)/400));
-  if(sh>sw){port=true;w=Math.round(Math.max(460,Math.min(680,sw/.75)));h=Math.round(w*sh/sw);ay=.456}
+  // Art pass: portrait is a tighter composition of the same world, not
+  // a stretched sprite. Preserve the projection and input transforms.
+  if(sh>sw){port=true;w=Math.round(Math.max(380,Math.min(620,sw/.90)));h=Math.round(w*sh/sw);ay=.49}
   else{h=Math.round(Math.max(400,Math.min(560,sh/.88)));w=Math.round(h*sw/sh);if(w<880){w=880;h=Math.round(w*sh/sw)}
    // Expand world space, not the hit targets. Limit the extra backing pixels on tablets.
    const factor=Math.max(1,Math.min(1.14,Math.sqrt(720000/(w*h))));

@@ -93,7 +93,7 @@
  #life72 .home86.isle10 .map87::after{content:none}
  #life72 .home86.isle10 .harbour10 {
    pointer-events:none;user-select:none;position:absolute;z-index:-2;
-   mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(transparent,#000 10% 80%,transparent);
+   mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent),linear-gradient(transparent,#000 6% 81%,transparent);
    -webkit-mask-composite:source-in;mask-composite:intersect;
  }
  #life72 .home86.isle10 .harbour10 :is(img,canvas) {
@@ -169,7 +169,7 @@
  function image(file) {
    return new Promise((resolve,reject) => {
      const img = new Image();img.fetchPriority='high'; // hình của bìa và đảo: màn đầu cần trước nhất
-     img.alt = ''; img.draggable = false; img.decoding = 'async';
+     img.alt = ''; img.draggable = false; img.decoding = file.startsWith('plate') ? 'sync' : 'async';
      img.onload = () => resolve(img);
      img.onerror = () => reject(new Error('Missing '+file));
      img.src = src(file);
@@ -182,7 +182,7 @@
      s.onload = () => resolve(G.V10District);
      s.onerror = () => reject(new Error('Missing district.js'));
      const district=src('district.js');
-     s.src = district===base+'district.js'?district+'?v=1410':district;
+     s.src = district===base+'district.js'?district+'?v=1432':district;
      D.head.append(s);
    });
  }
@@ -191,6 +191,11 @@
      district(),image(compact?'plate-mobile.webp':'plate.webp'),image('motion.png'),
      image('occlusion.png'),image('ships.png')
    ]);
+   // Start the overview with the city itself. A large asynchronously-decoded
+   // print can otherwise leave only the lights and moving iris for a frame.
+   if (paper.decode) await paper.decode().catch(() => {
+     if (!paper.naturalWidth) throw new Error('Không đọc được bản đồ');
+   });
    return {paint:renderer(makeCanvas),paper,sheet,occ,ships};
  }
  function stop(v) {

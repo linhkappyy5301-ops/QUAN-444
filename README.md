@@ -2,6 +2,19 @@
 
 **14.3.0** · Kèo tiếp, Việc lẻ và Xây phố · [Chơi bản đang phát hành](https://linhkappyy5301-ops.github.io/QUAN-444/11/?khach=1&v=1430)
 
+## 14.3.2 · Đảo 08 và chuyển động dị thể · Nhánh thử riêng
+
+[Đảo 08](11/Art-direction/Dao-08.png) là mẫu bố cục. Đọc được đường bờ và khoảng biển trước đảo, thấy Mắt Xanh nằm trong bộ máy khổng lồ. Dùng khối thô và góc máy gợi PS1, chi tiết bằng nét 2D có mảng tối rõ. Tách tiền cảnh, đường đi và nhà xa bằng phối cảnh, màu và che khuất. Dùng xanh lá cho tín hiệu, tránh trang trí sáng ngang tín hiệu. Nhân vật và nhịp chiến đấu bám mốc 13.9.2.
+
+- Bìa dọc có cầu cảng, biển và một mặt trời. Quạt, đèn, khói, dây, mái bạt và cần cẩu chuyển động theo từng cảnh. Dừng chuyển động trang trí khi bật Giảm chuyển động.
+- Bớt khung phát sáng, dùng chữ Quận 444 và mặt giấy, kim loại cũ. Giữ vùng chạm và chế độ tương phản.
+- Ghép chân, cánh, miệng và bộ phận máy theo quãng đường, dấu báo đòn và nhịp tấn công. Mốc 250 ms của dáng ngã dùng thời gian trong trận. Không đổi sát thương hay lịch ra đòn.
+- Tài nguyên Dị Bản, dáng nhân vật đã duyệt và hồ sơ gốc được giữ riêng. Link trên đầu trang vẫn dẫn tới bản đang phát hành.
+
+Mở bản thử bằng máy chủ cục bộ từ gốc kho với `python3 -m http.server 8444 --bind 127.0.0.1`, rồi vào [bản thử trên máy](http://127.0.0.1:8444/11/?khach=1&v=1432). Dùng hồ sơ trình duyệt trống. Sau khi sửa mã, chạy `python3 tools/gom.py` và `python3 tools/gom.py --kiem`.
+
+Chạy `node tests/netmuc1432.cjs` để kiểm 70 mẫu qua 78 dáng, trạng thái đóng băng, giảm chuyển động và khả năng giữ dáng ngã. Chạy `node tests/art1431.cjs` với lịch sử có commit `ace34bc` để so trận hạng F với 14.3.0 trên bốn cỡ màn hình. Xem thêm `bash tests/chay.sh` và `bash tests/chay.sh ui143 duong143 hang143 pho143 viec143`. Kiểm tra điểm ảnh chỉ phát hiện lỗi hình trống, cắt viền và thiếu thay đổi giữa các dáng. Duyệt mỹ thuật cần xem lại cảnh đang chạy.
+
 ## 14.3.0 · Sau trận đi đâu?
 
 - Trên đảo, bấm mục tiêu để đi thẳng đến việc cần làm. Bấm số dấu để xem công tuần hoặc ghim mục tiêu khác.

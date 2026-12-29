@@ -298,7 +298,7 @@
    };
    const fade=near(player)||near(boss)||enemies.some(near)||heals.some(near)||crystals.some(near)||specimens.some(near)||projectiles.some(near)||Q4.spawns.some(near);
    q.push({d:depth(X,Y),fn:()=>{
-    ctx.save();ctx.globalAlpha*=fade?.05:.9;
+    ctx.save();ctx.globalAlpha*=fade?.05:VH>VW?.50:.9;
     // Mooring platform. Anchor the lamp or the planter at its centre.
     const {block}=mesh(ctx,[x-24*A-16*B,y-(16*A-24*B)*ID]);
     if(j%3===1)reflection(x,y+13,gold,t);

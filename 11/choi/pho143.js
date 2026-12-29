@@ -7,7 +7,7 @@
  const shops=[
   {id:'food',name:'Quán cơm',art:'com-tam',stat:'hp',cost:120,up:1600,job:'Giao cơm',discount:120},
   {id:'bread',name:'Xe bánh mì',art:'banh-mi',stat:'hp',cost:700,up:4200},
-  {id:'photo',name:'Tiệm ảnh',art:'bai-xe',stat:'atk',cost:180,up:2200,job:'Săn ảnh',discount:60},
+  {id:'photo',name:'Tiệm ảnh',stat:'atk',cost:180,up:2200,job:'Săn ảnh',discount:60},
   {id:'shop',name:'Sửa xe',art:'sua-xe',stat:'atk',cost:900,up:6400}
  ];
  const statName={hp:'Máu',atk:'Sát thương'};
@@ -62,16 +62,120 @@
   move:svg('M12 0 18 6H14V10H18V6L24 12 18 18V14H14V18H18L12 24 6 18H10V14H6V18L0 12 6 6V10H10V6H6Z'),
   plus:svg('M10 1 14 1 14 10 23 10 23 14 14 14 14 23 10 23 10 14 1 14 1 10 10 10Z')
  };
- // Keep the existing storefront art, fitting the darkroom's sign on its lintel.
- const darkroom='<svg viewBox="0 0 280 352" preserveAspectRatio="xMidYMax meet" aria-hidden="true" class="sign143"><g transform="rotate(-4 141 226)">'+
-  '<path fill="#160f09" stroke="#bf7439" stroke-width="4" d="M38 180H234L246 253H33Z"/>'+
-  '<path fill="#ecab56" d="M97 204H116L122 193H151L157 204H186V241H97Z"/>'+
-  '<circle cx="141" cy="222" r="23" fill="#1a1612"/><circle cx="141" cy="222" r="15" fill="#9eba79"/>'+
-  '<path d="M137 211 146 220 154 211 151 225 141 234 129 223Z" fill="#30523a"/>'+
-  '<path d="M47 195H81M198 195H227M45 238H82M199 238H230" stroke="#8b3f29" stroke-width="6"/></g></svg>';
- function art(i){
-  const s=shops[i];
-  return '<span class="house143 '+s.id+'143" aria-hidden="true"><img alt="" draggable="false" src="'+asset+s.art+'.webp">'+(i===2?darkroom:'')+'</span>';
+ // All coordinates are in each building's own source pixels. The eaves and
+ // masonry stay registered with the lot while the moving parts work inside.
+ const overlay=(size,content)=>`<svg aria-hidden="true" viewBox="0 0 ${size}" preserveAspectRatio="xMidYMax meet" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none">${content}</svg>`;
+ const darkroom=overlay('260 328',`
+  <g stroke="#160e09" stroke-width="6" stroke-linejoin="round">
+   <path fill="#130e0b" d="M9 308 38 289 239 276 259 300 53 327 20 320Z"/>
+   <path fill="#352619" d="M7 84 29 53 227 44 247 294 38 317 18 293Z"/>
+   <path fill="#6b472d" d="M28 84 224 67 246 293 40 316Z"/>
+   <path fill="#1e1610" d="M35 136 223 116 238 283 48 300Z"/>
+   <path fill="#954429" d="M50 183 111 177 121 287 59 295Z"/>
+   <path fill="#e0863d" data-actor="lamp" d="M59 193 102 188 107 241 64 245Z"/>
+   <path fill="#e1af6d" d="M136 179 213 170 220 230 141 238Z"/>
+   <path fill="#4d593a" d="M140 241 222 232 228 278 145 284Z"/>
+   <path stroke="#382218" fill="none" d="M139 210 213 201M175 176 181 234M61 219 105 215M80 192 85 242M148 258 222 250M149 272 224 264"/>
+   <path fill="#c28b47" d="M27 302 247 278 251 292 33 316ZM41 174 38 124 54 120 54 171Z"/>
+   <path fill="#955632" d="M41 165 49 298 33 300 24 163ZM210 143 223 284 240 282 225 142Z"/>
+   <path fill="#3b3425" d="M177 54 175 22 187 16 185 7 204 6 205 23 193 29 198 52Z"/>
+   <path fill="#686444" d="M6 42 215 24 247 95 25 113Z"/>
+   <path fill="#364338" d="M9 46 29 45 46 108 26 110ZM68 41 105 38 129 101 89 105ZM150 35 190 31 212 95 170 99Z"/>
+   <path stroke="#2b2117" stroke-width="3" fill="none" d="M30 43 49 107M43 41 60 104M56 43 76 105M90 38 105 103M130 35 153 99M178 30 197 92M203 29 228 95"/>
+   <path stroke="#b58f54" stroke-width="3" fill="none" d="M36 55 46 96M63 42 68 61M78 48 88 87M138 40 143 60M169 49 181 86M199 38 208 60"/>
+   <path fill="#97502b" d="M4 38 221 20 224 29 6 47ZM20 105 243 86 247 96 18 115Z"/>
+   <path fill="#315041" d="M17 111 239 91 231 144 15 162Z"/>
+   <path stroke="#b57b45" fill="none" stroke-width="3" d="M25 120 70 117M182 106 228 101M31 150 66 147M191 139 222 136M44 175 51 268M221 155 229 242M53 306 128 297"/>
+   <g transform="rotate(-5 126 108)">
+    <path fill="#17130f" d="M62 138V73H92L103 55H147L159 73H190V140Z"/>
+    <path stroke="#c98a4a" stroke-width="5" fill="none" d="M68 131V80H97L107 63H141L154 80H185V131Z"/>
+    <path fill="#d6b677" d="M75 86H98V99H75ZM159 89H179V105H159Z"/>
+    <circle cx="126" cy="112" r="42" fill="#bb733a"/>
+    <circle cx="126" cy="112" r="32" fill="#152520"/>
+    <g data-actor="iris"><path fill="#699779" stroke-width="3" d="M104 123 114 89 136 89 117 107ZM115 135 104 121 132 119 148 103 141 128ZM135 89 148 102 129 122 116 108Z"/></g>
+    <circle cx="126" cy="112" r="11" fill="#130f0d"/><path stroke="none" fill="#fcdea0" d="M112 103 117 95 126 99 119 106Z"/>
+   </g>
+   <path stroke-width="4" fill="none" d="M36 150Q122 188 226 140"/>
+   <g data-actor="prints" stroke-width="3">
+    <path fill="#ecc892" d="M73 162 108 166 102 204 66 198ZM119 167 151 164 156 202 121 205ZM160 164 194 155 204 193 170 201Z"/>
+    <path fill="#32251a" d="M77 167 100 171 97 191 73 187ZM126 173 145 171 149 191 128 192ZM168 169 189 162 195 181 175 187Z"/>
+    <path stroke="none" fill="#997147" d="M75 185 86 174 90 181 96 177 96 188ZM130 190 139 179 148 189ZM175 184 181 172 187 180 191 176 193 181Z"/>
+   </g>
+   <path fill="#b7945c" stroke-width="3" d="M85 154 91 157 89 169 84 168ZM133 159 139 158 141 171 135 171ZM174 152 180 150 183 165 178 165Z"/>
+   <path stroke-width="3" fill="none" stroke="#211810" d="M83 267 111 263M69 276 93 272M153 250 168 235M187 274 216 237M55 206 44 221M70 80 83 58M154 70 175 45M196 68 205 57"/>
+   <path fill="#231709" opacity=".5" stroke="none" d="M32 165 43 165 50 253ZM60 202 98 209 101 216 75 211 66 241ZM63 249 107 246 109 259 80 255 75 277 69 285ZM140 215 212 207 214 216 151 218 145 235ZM148 245 192 240 154 252 156 272 146 280ZM20 50 72 43 29 59 29 73ZM154 40 206 33 207 43 180 41Z"/>
+   <path fill="none" stroke-width="2.2" stroke="#24180f" opacity=".78" d="M31 80 40 66M37 102 51 77M56 92 69 69M56 98 65 84M127 49 137 37M173 60 186 45M188 77 201 51M210 66 218 48M215 82 223 65M40 192 53 174M32 210 43 194M44 233 55 214M49 288 68 263M59 289 85 252M71 285 92 254M91 285 108 262M101 284 115 267M140 262 153 241M157 263 169 246M162 270 183 244M166 271 192 241M183 266 201 246M195 269 209 250M210 268 222 251M217 214 233 195M230 260 236 247"/>
+   <path fill="none" stroke-width="2.3" stroke="#d6b678" stroke-dasharray="11 5 2 12 17 4 2 2" opacity=".8" d="M9 42 221 24M26 109 225 92M36 181 44 285M219 158 231 271M36 306 245 284M66 242 96 239M143 235 210 229M182 129 226 126M28 133 65 130M201 20 194 12M162 78 172 81M65 96 62 121M24 56 42 99"/>
+  </g>`);
+ const steam=(x,y)=>`<g transform="translate(${x} ${y})"><path data-actor="steam" fill="none" stroke-linecap="round" stroke="#ffdfa1" stroke-width="8" opacity=".5" d="M0 0Q-14 -12 0 -22T0 -44"/></g>`;
+ const lights=(x,y)=>`<path data-actor="lamp" d="M${x-7} ${y-10}l17 -1 -3 23 -12 2Z" fill="#fff7b4"/>`;
+ const effects=[
+  overlay('421 508',steam(210,402)+steam(306,397)+lights(80,348)+lights(372,324)),
+  overlay('400 444',steam(102,201)+lights(346,165)),
+  '',
+  overlay('425 469',`<g transform="translate(146 344)"><circle r="31" fill="#241710" stroke="#b17d44" stroke-width="5"/><path data-actor="flywheel" stroke="#cb8c47" stroke-width="8" d="M0 -30V30M-26 -15 26 15M-26 15 26 -15"/><circle r="9" fill="#26190e" stroke="#e8ad62" stroke-width="4"/></g>`+lights(68,325)+lights(373,299))
+ ];
+ function art(i,live=false){
+  const s=shops[i],face=i===2?darkroom:`<img alt="" draggable="false" src="${asset}${s.art}.webp">${live?effects[i]:''}`;
+  return '<span class="house143 '+s.id+'143" aria-hidden="true">'+face+'</span>';
+ }
+ // The courier leans into the handlebars. The saddle remains fixed on the frame.
+ const courier=`<svg aria-hidden="true" viewBox="0 -164 490 472" preserveAspectRatio="xMinYMax meet" style="position:absolute;bottom:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1">
+   <ellipse cx="241" cy="286" rx="194" ry="18" fill="#130c07" opacity=".66"/>
+   <image href="${asset}xe-may.webp" width="480" height="308"/>
+   <g fill="none" stroke="#bc8647" stroke-width="8" stroke-dasharray="45 30 12 66">
+    <circle data-actor="wheel" cx="132" cy="220" r="71"/><circle data-actor="wheel" cx="376" cy="226" r="41"/>
+   </g>
+   <g stroke="#130f0a" stroke-width="12" stroke-linejoin="round">
+    <path fill="#534033" d="M155 57 213 49 305 118 268 197 296 224 226 222 240 140 160 119 138 94Z"/>
+    <path fill="#13100c" d="M235 187 272 192 305 226 223 226Z"/>
+    <g data-actor="rider">
+     <path fill="#515739" d="M125 71 158 -22 194 -53 238 -12 200 73Z"/>
+     <path fill="#b88045" d="M184 -67 230 -99 270 -75 245 -28 201 -32Z"/>
+     <path fill="#a54b26" d="M160 -58Q145 -144 224 -145L263 -119 276 -81 222 -80 201 -47Z"/>
+     <path fill="#182a21" d="M221 -85 282 -88 263 -57 235 -55Z"/>
+     <path stroke="#e4b271" d="M176 -97 192 -119 211 -126M245 -79 237 -64"/>
+     <path data-actor="scarf" fill="#9d3520" d="M203 -39 65 -42 175 -7Z"/>
+     <path fill="#b18455" d="M215 -12 245 31 310 53 300 80 219 64 183 17Z"/>
+     <path fill="#515739" d="M177 9Q211 -35 227 0L248 31 202 45Z"/>
+    </g>
+    <path fill="#171410" d="M286 48 310 43 329 61 307 84 287 79Z"/>
+   </g>
+   ${lights(423,73)}
+  </svg>`;
+ const reduced=G.matchMedia('(prefers-reduced-motion: reduce)');
+ let actors=[],timer,elapsed=0,last=0;
+ function paintStreet(t){
+  for(const el of actors){
+   const v=el.dataset.actor;
+   let transform;
+   if(v==='wheel'){
+    const r=el.r.baseVal.value;
+    transform=`rotate(${t*36000/r} ${el.cx.baseVal.value} ${el.cy.baseVal.value})`;
+   }else if(v==='rider')transform=`rotate(${1.7*Math.sin(t*6)} 171 73)`;
+   else if(v==='scarf'){
+    const s=Math.sin(t*8)*17;
+    el.setAttribute('d',`M206 -42Q139 ${-21+s} 63 ${-49-s}L87 ${-20-s}Q121 ${3+s} 193 -10Z`);
+   }else if(v==='prints')transform=`skewX(${3*Math.sin(t*2)}) translate(${-8.5*Math.sin(t*2)} 0)`;
+   else if(v==='flywheel')transform=`rotate(${t*53})`;
+   else if(v==='iris')transform=`rotate(${-35*Math.pow(Math.max(0,Math.sin(t*1.8)),7)} 126 112)`;
+   else if(v==='steam'){
+    const f=(t*.58+el.parentNode.transform.baseVal.getItem(0).matrix.e*.025)%1;
+    transform=`translate(${Math.sin(f*6)*8} ${-42*f}) scale(${.65+f*.5})`;
+    el.setAttribute('opacity',.68*Math.sin(f*Math.PI));
+   }else if(v==='lamp')el.setAttribute('opacity',.71+.14*Math.sin(t*4)+.08*Math.sin(t*9));
+   if(transform)el.setAttribute('transform',transform);
+  }
+  q('.road143 svg').style.transform='translateX('+((t*10+29)%130-23)+'%)';
+ }
+ function animateStreet(){
+  clearTimeout(timer);
+  if(!shell.open||D.hidden||reduced.matches||G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still')){last=0;return}
+  const now=performance.now();
+  if(last)elapsed+=Math.min(125,now-last);
+  last=now;
+  paintStreet(elapsed/1000);
+  timer=setTimeout(animateStreet,80);
  }
  let shell,tiles,choices,which,where,move,receipt,committedAt=-Infinity;
  const q=selector=>shell.querySelector(selector);
@@ -88,7 +192,7 @@
     <div class="left143">
      <section class="alley143" aria-label="Chọn ô đất">
       <div class="quay143" aria-hidden="true"></div>
-      <div class="road143" aria-hidden="true"><img draggable="false" src="${asset}xe-may.webp" alt=""></div>
+      <div class="road143" aria-hidden="true">${courier}</div>
       <div class="lots143">${cellNames.map((_,i)=>'<button type="button" data-lot="'+i+'"></button>').join('')}</div>
 
      </section>
@@ -119,8 +223,11 @@
    render();tiles[where].focus({preventScroll:true});
   };
   q('#phoBuild143').onclick=build;
+  D.addEventListener('visibilitychange',animateStreet);
+  reduced.addEventListener?.('change',animateStreet);
   shell.addEventListener('close',()=>{
    if(shell.open)return;
+   clearTimeout(timer);last=0;
    if(mode==='menu'&&!D.querySelector('dialog[open]'))G.Q72Life.open(true);
    const label=D.querySelector('#life72 [data-life=build143] small');
    if(label)label.textContent=hint();
@@ -170,7 +277,7 @@
   const state=idx+'/'+lots[i]?.lv+'/'+!!ghost;
   if(b.dataset.render===state)return;
   b.dataset.render=state;
-  b.innerHTML=shop?art(idx)+'<span class="badge143">'+(ghost?'Xem trước':icons[shops[idx].stat]+' '+lots[i].lv)+'</span>':'<i>'+icons.plus+'</i>';
+  b.innerHTML=shop?art(idx,true)+'<span class="badge143">'+(ghost?'Xem trước':icons[shops[idx].stat]+' '+lots[i].lv)+'</span>':'<i>'+icons.plus+'</i>';
  }
  function render(msg=''){
   const p=plan(),{s,lots,next,own,level,before,after,discounted,ready,price}=p;
@@ -181,6 +288,7 @@
   q('.cash143 b').textContent=money(LD.coins);
   q('.stats143').innerHTML=['hp','atk'].map(k=>'<span>'+icons[k]+statName[k]+' <b>'+fmt(before[k])+'</b>'+(before[k]!==after[k]?'<strong class="'+(before[k]>after[k]?'loss143':'')+'">→ '+fmt(after[k])+'</strong>':'')+'</span>').join('');
   tiles.forEach((b,i)=>updateTile(b,i,p));
+  actors=shell.querySelectorAll('.lots143 [data-actor],.road143 [data-actor]');
   choices.forEach((b,i)=>{
    const lv=lots[slot(lots,i)]?.lv||0;
    b.setAttribute('aria-pressed',String(i===which));
@@ -232,7 +340,7 @@
   const unbuilt=[0,2,1,3].find(j=>slot(lots,j)<0);
   where=1;chooseShop(i>=0?i:unbuilt??0);
   shell.classList.toggle('still143',!!G.Q4J?.state?.reduce);
-  shell.showModal();tiles[where].focus({preventScroll:true});
+  shell.showModal();animateStreet();tiles[where].focus({preventScroll:true});
   return true;
  }
  function key(e){

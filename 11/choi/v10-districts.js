@@ -26,7 +26,7 @@ function build(id,p,night,close,low){
  const sheet=document.createElement('canvas'),k=low?1:1.45;
  sheet.width=round(width*k);sheet.height=round(height*k);
  const g=sheet.getContext('2d'),rand=rng(id),pulses=[];
- let rotor=null,kiln=null;
+ let rotor=null,kiln=null,hoist=null;
  g.scale(sheet.width/width,sheet.height/height);g.translate(0,height);
  g.lineCap='round';g.lineJoin='round';
  const area=p.name,ice=area==='ice',heat=area==='foundry',drain=area==='drain',
@@ -175,7 +175,7 @@ function build(id,p,night,close,low){
    rect(u,v,rand()*7,.5,'#ecba6b36')
   }
   for(const i of [-1,1]){bolt(i*(a-4),-10,.75);bolt(i*(a-4),10,.75)}
-  G.V10Ink.title(g,text,0,0,a*2-15,heat);
+  g.shadowColor='transparent';g.fillStyle=heat?'#ffaf56':'#efc989';g.fillText(text,0,0,a*2-15);
   g.restore()
  }
  function shadeTree(x,y,n,dir=1){
@@ -231,7 +231,7 @@ function build(id,p,night,close,low){
   }
   for(let i=0;i<2;i++)ribs(end,-57,i?1:-1,5);
   chamber(end,-73,28,'eye');
-  plaque(socket,-84,title,[[left-71,left+43],[end-53,end+53],[466,631]])
+  plaque(socket,-103,title,[[left-71,left+43],[end-53,end+53],[466,631]])
  }else if(market){
   for(let i=0;i<2;i++){
    const x=i?673:anchor-57,w=i?297:254;
@@ -259,9 +259,8 @@ function build(id,p,night,close,low){
   poly([x-53,-122,x+244,-199,x+242,-180,x-45,-104],coal,3);
   for(let i=0;i<12;i++){const u=x-47+i*24,v= -121-i*6;line(u,v,u+20,v+10,2.6,rim)}
   line(x+2,-210,x+244,-199,2);line(x-48,-120,x+2,-210,3);
-  for(const d of [-5,5])line(x+215+d,-179,x+215+d,-85,1.7);
-  const hook=new Path2D();hook.moveTo(x+215,-89);hook.bezierCurveTo(x+215,-65,x+196,-64,x+209,-51);hook.quadraticCurveTo(x+224,-44,x+228,-64);
-  duct(hook,5);chamber(x,-110,33,'eye');plaque(x+114,-85,title,[[x-36,x+36],[x+199,x+228]])
+  hoist={x:x+215,y:-177};
+  chamber(x,-110,33,'eye');plaque(x+114,-85,title,[[x-36,x+36],[x+182,x+246]])
  }else if(dying||roots){
   for(const side of [-1,1]){
    const x=side===1?anchor:end;
@@ -334,11 +333,28 @@ function build(id,p,night,close,low){
  const edge=g.createLinearGradient(0,0,width,0);
  for(const [t,color] of [[0,'#0000'],[.054,'#000'],[.946,'#000'],[1,'#0000']])edge.addColorStop(t,color);
  rect(0,-height,width,height,edge);
- stats.bakes++;return {sheet,pulses,rotor,kiln};
+ stats.bakes++;return {sheet,pulses,rotor,kiln,hoist};
 }
 // Use the baked blades and their engraved marks. Only the hub turns, and
 // every moving part stops with the room. No timers, frame requests or input.
-function animate(c,plate,t){
+// The trolley rolls on the angled boom. The two cables keep a fixed
+// spacing. Small pendulum lag follows acceleration, not camera movement.
+function cargo(c,m,t){
+ const along=sin(t*.81)*11;
+ c.save();c.translate(m.x+along,m.y-along*.26);
+ c.fillStyle=ink;c.fillRect(-9,-8,18,12);c.fillStyle=copper;c.fillRect(-7,-5,14,6);
+ c.rotate(.073*sin(t*.81-.5)+.027*sin(t*2.24));
+ const len=89+16*sin(t*1.27);
+ c.fillStyle=ink;c.fillRect(-5,0,2,len);c.fillRect(4,0,2,len);
+ c.translate(0,len);
+ c.beginPath();c.moveTo(0,-2);c.bezierCurveTo(0,17,-16,17,-9,30);c.quadraticCurveTo(2,42,12,22);
+ c.lineCap='round';c.lineWidth=9;c.strokeStyle=ink;c.stroke();c.lineWidth=5;c.strokeStyle=copper;c.stroke();
+ c.lineWidth=1.1;c.strokeStyle=gold;c.stroke();
+ c.fillStyle=ink;c.fillRect(-10,-8,20,14);
+ c.fillStyle=rust;c.fillRect(-8,-6,16,10);c.fillStyle=gold;c.fillRect(-5,-5,4,8);c.fillRect(2,-5,3,8);
+ c.restore()
+}
+function animate(c,plate,t,low){
  const {sheet,pulses,rotor,kiln}=plate;
  if(rotor){
   const {x,y,r}=rotor,scaleX=sheet.width/width,scaleY=sheet.height/height;
@@ -355,6 +371,7 @@ function animate(c,plate,t){
    c.fillRect(x+sin(j*8.37)*23+sin(t+j)*a*14,y-17-a*74,1.5,4*(1-a))
   }
  }
+ if(low)return;
  for(const [x,y,r,col,offset] of pulses){
   flare(c,x,y,min(-y,r*.83),col,.11+.1*sin(t*2.1+offset))
  }
@@ -366,6 +383,7 @@ function show(){
  if(max(a[1],b[1])<0||min(a[1],b[1])>VH+height)return;
  const close=!!G.QClose99?.active,night=state.light==='night';
  if(!last||last.room!==Q4.R||last.id!==state.id||last.zone!==state.zone||last.close!==close||last.night!==night){
+  G.Q37Nha?.(last?.sheet);
   last={room:Q4.R,id:state.id,zone:state.zone,close,night,...build(state.id,state.palette,night,close,state.low)};
  }
  const span=b[0]-a[0],scale=span/width;
@@ -375,7 +393,10 @@ function show(){
   ctx.imageSmoothingEnabled=true;
   ctx.globalAlpha*=close ? .78 : .96;
   ctx.drawImage(last.sheet,0,-height,width,height);
-  if(!state.reduce&&!state.low&&typeof areaTime==='number')animate(ctx,last,areaTime);
+  const moving=!state.reduce&&!document.hidden&&typeof areaTime==='number';
+  const t=moving?Math.floor(areaTime*24)/24:0;
+  if(last.hoist)cargo(ctx,last.hoist,t);
+  if(moving)animate(ctx,last,t,state.low);
   stats.painted++;
  }finally{ctx.restore()}
 }

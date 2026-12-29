@@ -197,12 +197,14 @@
  }
  // Opaque rear wall only. Lit windows share the placement of the existing bars.
  function rear(r,h){
-  if(!detail||!live()||!stone())return;
+  // The material is a cached tile, not a dynamic lighting effect. Keeping
+  // it in crowded rooms avoids the flat, untextured wall during combat.
+  if(!live()||!stone())return;
   const [u,v]=pr(r.x0,r.y0,h);
   if(v+h<0||pr(r.x1,r.y0,h)[1]>VH)return;
   ctx.save();ctx.imageSmoothingEnabled=true;
   ctx.transform(IX*IZOOM,-IY*ID*IZOOM,0,IZ*IZOOM,u,v);
-  ctx.globalAlpha=.69*detail;
+  ctx.globalAlpha=.69;
   for(let x=0;x<r.x1-r.x0;x+=220){
    const w=Math.min(r.x1-r.x0-x,220);
    ctx.drawImage(wallTile,0,0,160*w/220,164,x,0,w,h);
