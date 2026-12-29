@@ -2,6 +2,10 @@
 
 Chỉ chạy khi mở việc. Mỗi lần chạy dùng Chromium với hồ sơ khách riêng trên máy thử. Không cài lịch, nối dịch vụ ngoài hay tự đưa mã lên nhánh chính.
 
+## Bộ kiểm tra của QUÁI! Team
+
+Trên nhánh thử, lần đầu chạy `bash tools/quai/setup.sh`, sau đó chạy `bash tools/quai/check.sh`. Khi cần kiểm tra cả bộ cũ và các luồng 14.3, dùng `bash tools/quai/check.sh --full`. Xem [cách cài, chạy và đọc kết quả](../tools/quai/README.md). Lệnh kiểm tra cũ bên dưới vẫn dùng được độc lập.
+
 ## Chọn phạm vi
 
 | Khi cần | Lệnh từ thư mục gốc |
@@ -11,7 +15,7 @@ Chỉ chạy khi mở việc. Mỗi lần chạy dùng Chromium với hồ sơ k
 | Kiểm tra cả điều hướng, trang phục và giao diện trong trận | `bash tests/chay.sh doi1403 portrait1421 portrait1421-skins portrait1421-battle tile444` |
 | Trước khi giao bản chơi | `bash tests/chay.sh` |
 
-Lệnh đầy đủ kiểm tra cú pháp, so bản gom với mã nguồn và chạy 23 bài. Thiếu tệp, tệp trống, hết 300 giây cho một bài hoặc có lỗi đều trả mã thoát khác 0. Trình chạy tiếp tục thu kết quả các bài khác. Nếu chạy lại, ghi cả lỗi lần đầu và điều kiện đã thay đổi.
+Lệnh đầy đủ kiểm tra cú pháp, so bản gom với mã nguồn và chạy 25 bài. Thiếu tệp, tệp trống, hết 300 giây cho một bài hoặc có lỗi đều trả mã thoát khác 0. Trình chạy tiếp tục thu kết quả các bài khác. Nếu chạy lại, ghi cả lỗi lần đầu và điều kiện đã thay đổi.
 
 Cần Bash, GNU timeout, Python 3, Node.js, Playwright và Chromium. Dùng `npm install --prefix tools` theo hướng dẫn dự án. Cần đảm bảo `node -p "require.resolve('playwright')"` tìm được Playwright. Có thể dùng `CHROMIUM_PATH` để trỏ đến trình duyệt sẵn có. Khi thay mã game, chạy `python3 tools/gom.py` trước khi kiểm tra. Không tự chạy lại lệnh gom để che sai khác khi đang kiểm tra bản giao.
 

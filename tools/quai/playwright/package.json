@@ -1,0 +1,1 @@
+{"name":"quai-local-browser","private":true,"dependencies":{"playwright":"1.66.1","@playwright/mcp":"0.0.88","terser":"5.44.0"}}

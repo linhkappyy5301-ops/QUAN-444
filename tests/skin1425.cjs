@@ -36,6 +36,10 @@ async function check(browser,slow){
   if(slow)await p.route('**/v19/human.png*',async r=>{requested=true;await gate;await r.continue()});
   await p.goto('http://127.0.0.1:'+server.address().port+'/'+entry+'?khach=1',{waitUntil:'domcontentloaded'});
   await ready(p);
+  if(process.env.QUAI_BUILD){
+   const title=await p.title();
+   assert.equal(title.match(/QUẬN 444 (\d+\.\d+\.\d+)\b/)?.[1],process.env.QUAI_BUILD,title);
+  }
   await p.evaluate(()=>{
    QCompass991.skip();Q14Story.skipIntro();
    for(const d of document.querySelectorAll('dialog[open]'))d.close();
@@ -78,6 +82,8 @@ async function check(browser,slow){
     await tap('#skinExit444');
     await p.waitForFunction(painted,[i,id],{timeout:6000});
    }
+   // Optional evidence from the six verified choices in this disposable profile.
+   if(process.env.QUAI_SKIN_PROOF)await p.screenshot({path:process.env.QUAI_SKIN_PROOF});
    await p.reload({waitUntil:'domcontentloaded'});await ready(p);
    assert.deepEqual(await p.evaluate(()=>Array.from({length:6},(_,i)=>Q16Skins.current(i))),suits);
   }

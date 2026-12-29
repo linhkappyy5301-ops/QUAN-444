@@ -1,0 +1,32 @@
+# Bốn giá trị công khai trong 8 vị trí của bản 14.3.0.
+# Phải đúng cả đường dẫn và giá trị. Giữ các luật mặc định trên mọi tệp.
+[extend]
+useDefault = true
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Tên lưu sổ Nhiễu Sóng"
+condition = "AND"
+paths = ['^11/(di-ban-cu/)?choi/dem444\.js$']
+regexes = ['^qt444-nhieusong-v1$']
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Tên lưu hướng dẫn"
+condition = "AND"
+paths = ['^11/(di-ban-cu/)?choi/huongdan78\.js$']
+regexes = ['^qt444-huongdan-v1$']
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Tên lưu chỉ đường"
+condition = "AND"
+paths = ['^11/choi/v30-chi\.js$']
+regexes = ['^q444-chi-duong-v1$']
+
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Tham chiếu tới đối tượng đội hình, gồm cả tệp gom"
+condition = "AND"
+paths = ['^11/((di-ban-cu/)?choi/roster72|choi/gom-2)\.js$']
+regexes = ['^globalThis\.Q75$']
