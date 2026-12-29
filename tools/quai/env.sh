@@ -13,6 +13,10 @@ export GITLEAKS_BIN="$QUAI_HOME/bin/gitleaks"
 export QUAI_SPECIFY="$QUAI_HOME/venv/bin/specify"
 export NODE_PATH="$QUAI_HOME/npm/node_modules"
 export PLAYWRIGHT_BROWSERS_PATH="$QUAI_HOME/browsers"
+quai_cft="$PLAYWRIGHT_BROWSERS_PATH/cft-161.0.8219.4-linux64"
+if [[ -z "${CHROMIUM_PATH:-}" && -x "$quai_cft/chrome-headless-shell" ]]; then
+  export CHROMIUM_PATH="$quai_cft/chrome-headless-shell"
+fi
 export DO_NOT_TRACK=1 UV_NO_PROGRESS=1
 export PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1
 unset FILE_143 QUAI_SKIN_PROOF QUAI_BUILD PREVIEW_DIR

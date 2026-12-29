@@ -19,7 +19,10 @@ install_node() {
   npm ci --prefix "$dst" --ignore-scripts --no-audit --no-fund --prefer-offline
 }
 install_node "$qa/playwright" "$QUAI_HOME/npm"
-if [[ -z "${CHROMIUM_PATH:-}" ]]; then
+if [[ -z "${CHROMIUM_PATH:-}" && "$(uname -sm)" = "Linux x86_64" ]]; then
+  python3 "$qa/playwright/chrome.py" "$quai_cft"
+  "$quai_cft/chrome-headless-shell" --version
+elif [[ -z "${CHROMIUM_PATH:-}" ]]; then
   node "$NODE_PATH/playwright/cli.js" install chromium --no-shell
 else
   [[ -x "$CHROMIUM_PATH" && "$CHROMIUM_PATH" = /* ]] || { echo 'CHROMIUM_PATH cần đường dẫn tuyệt đối tới trình duyệt chạy được.' >&2; exit 2; }

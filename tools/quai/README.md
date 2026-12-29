@@ -11,7 +11,7 @@ bash tools/quai/setup.sh
 bash tools/quai/check.sh
 ```
 
-Lệnh đầu tải gói công khai qua npm, PyPI, GitHub và Playwright. Cài vào thư mục riêng bên ngoài kho, mặc định là `~/.cache/quan-444/qa-v1` hoặc theo XDG_CACHE_HOME. Có thể đặt `QUAI_HOME` thành đường dẫn tuyệt đối tới một thư mục trống riêng trước cả hai lệnh. Chạy lại trình cài sẽ cài lại gói Node trong thư mục riêng này. Không dùng thư mục chứa dữ liệu khác.
+Lệnh đầu tải gói công khai qua npm, PyPI và GitHub. Trên Linux x86-64, trình cài lấy Chrome for Testing Headless Shell 161.0.8219.4 từ Google và đối chiếu SHA-256 trước khi giải nén. Kiến trúc khác dùng trình cài của Playwright. Cài vào thư mục riêng bên ngoài kho, mặc định là `~/.cache/quan-444/qa-v1` hoặc theo XDG_CACHE_HOME. Có thể đặt `QUAI_HOME` thành đường dẫn tuyệt đối tới một thư mục trống riêng trước cả hai lệnh. Chạy lại trình cài sẽ cài lại gói Node trong thư mục riêng này. Không dùng thư mục chứa dữ liệu khác.
 
 Nếu đã có Chromium, đặt `export CHROMIUM_PATH=/duong/dan/toi/chromium` trước cả hai lệnh, thay bằng đường dẫn thật. Đặc biệt hữu ích nếu máy không tải được trình duyệt mặc định. Dùng bản tương thích với Playwright, ghi lại phiên bản thực tế khi đối chiếu kết quả.
 
@@ -33,6 +33,16 @@ bash tools/quai/check.sh --full
 ```
 
 Lệnh này chạy các bước trên rồi gọi nguyên bộ `bash tests/chay.sh` và thêm `ui143`, `hang143`, `pho143`, `viec143`. Bài chuyển tiến trình cần lịch sử Git đến bản 14.0.4 hoặc thư mục giải nén đúng bản qua Q444_1404_DIR. Xem [hướng dẫn kiểm tra](../../tests/README.md). Với nhánh phát triển mới hơn, đối chiếu thay đổi với mã mới nhất trước khi dùng. Không lấy thành công của một mốc làm kết luận cho mốc khác.
+
+## Khi một bài quá thời gian trên máy dựng hình bằng phần mềm
+
+Giữ kết quả gốc và nhật ký. Có thể chạy riêng một bài để chẩn đoán trong thư mục tạm cho phép thực thi. Ví dụ khi bài Dị bản không ghi đủ cảnh Bà Tư do máy chậm hoặc vì nguyên nhân chưa rõ, thử lệnh sau.
+
+```bash
+bash tools/quai/retest.sh diban114
+```
+
+Lệnh này tắt tăng tốc canvas 2D và ghép lớp bằng GPU cho trình duyệt thử, giữ nguyên nội dung bài và cho phép chạy tối đa 800 giây. Xem mã thoát và nhật ký riêng. Nếu lần sau đạt, báo cả hai kết quả cùng phiên bản trình duyệt. Giới hạn 300 giây của bộ gốc vẫn giữ nguyên. Không dùng cách chạy này để kết luận về tốc độ hoặc GPU trên thiết bị thật.
 
 ## Phạm vi rà khóa bí mật
 
