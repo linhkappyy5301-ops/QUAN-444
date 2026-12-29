@@ -1,5 +1,5 @@
 {
- "nguon": "ab6323456dca3788dbacc12b501b6a944ab32199153134674e87cf087880f1a0",
+ "nguon": "1ee343e50595e304790e28b38e77b0544e4aea9559d558a8c876a5ae732ddef8",
  "ra": {
   "choi/gom-1.css": "eddff3d48b",
   "choi/gom-2.css": "b1a3cd58b5",
@@ -7,10 +7,10 @@
   "choi/gom-4.css": "60628d866b",
   "choi/gom-5.css": "d5553a2a84",
   "choi/gom-6.css": "ee1b1eff2b",
-  "choi/gom-1.js": "72385862e7",
+  "choi/gom-1.js": "b40e82d8ba",
   "choi/gom-2.js": "921efd972e",
   "choi/gom-3.js": "c86854441b",
-  "index.html": "afdd16eb81",
-  "dau-di-ban.html": "73966eda0e"
+  "index.html": "3af52d38aa",
+  "dau-di-ban.html": "ecf2079c4e"
  }
 }

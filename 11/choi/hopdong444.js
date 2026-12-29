@@ -301,7 +301,14 @@ ldBoard=function(reroll=true,filter=null){
  $('dialog').classList.add('ldBoard');
  $('dialog').classList.remove('aux60');
  reveal71(redraw||from==='board'&&tier>0);
- $('harder68').onclick=()=>raise68(board);
+ // Secondary action: the recommended hunt card is the visual primary action.
+ const harder=$('harder68');
+ harder.style.setProperty('background','var(--q12-iron,#241b13)','important');
+ harder.style.setProperty('border-color','#986e45','important');
+ harder.style.setProperty('box-shadow','inset 0 0 0 1px #5d3c26','important');
+ harder.style.setProperty('color','#f3d4a7','important');
+ harder.style.setProperty('text-shadow','none','important');
+ harder.onclick=()=>raise68(board);
  $('draw87').onclick=()=>{
   if(mode!=='board'||board!==ldOffers)return;
   dealTier87=tier;
