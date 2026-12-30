@@ -129,7 +129,39 @@ def dung(kieu,S,T,N,G,ngang):
         q.line([a[:2],b[:2]],fill=(20,14,16),width=int(z*.034));q.line([a[:2],b[:2]],fill=(138,90,54),width=int(z*.017))
         for dx in (-.045,.045):
             x,y=b[0]+dx*z,b[1];R=z*.036;q.ellipse([x-R*1.35,y-R*1.35,x+R*1.35,y+R*1.35],fill=(20,14,16));q.ellipse([x-R,y-R,x+R,y+R],fill=(255,226,158));q.ellipse([x-R*.5,y-R*.5,x+R*.5,y+R*.5],fill=(255,250,226))
-    A.save(f'{RA}/san-{kieu}-{"ngang" if ngang else "doc"}.webp',quality=84)
+    A=ghepBuc(A,ngang);A.save(f'{RA}/san-{kieu}-{"ngang" if ngang else "doc"}.webp',quality=84)
+# bục riêng cho hai nhà thám hiểm, ở NGOÀI đấu trường: (tâm x, tâm y, bán kính ngang, cao vách, đầu cầu nối vào sân, màu cờ), tính theo điểm ảnh khung
+BUC={0:dict(n0=(136,2070,122,46,(330,1800),'#a8281c'),n1=(1004,446,120,130,None,'#4f8a2a')),1:dict(n0=(196,752,150,96,(420,700),'#a8281c'),n1=(2014,752,150,96,(1790,700),'#4f8a2a'))}
+def buc(ngang,ai):
+    M=May(ngang);x0,y0,rx,cao,cau,co=BUC[ngang][ai];ry=rx*np.sin(np.radians(M.ph));K=Khac(M.W,M.H,181,1.2);n=nhieu(M.H,M.W,40,1,4)[...,None]
+    q=np.hypot((K.x-x0)/rx,(K.y-y0)/ry);a=np.arctan2((K.y-y0)/ry,(K.x-x0)/rx);q2=np.hypot((K.x-x0)/rx,(K.y-y0-cao)/ry);h=rx*(.62 if ngang else .46)*np.cos(np.radians(M.ph))*1.25
+    if cau:                                                                                                  # cầu ván nối vào vành sân
+        A=np.array([x0,y0],float);B=np.array(cau,float);v=(B-A)/np.hypot(*(B-A));A=A+v*rx*.6;w=rx*(.20 if ngang else .27)
+        d,u=K.duong([tuple(A),tuple(B)],w+7);K.dap(d,12,'#6a4430',vat=6,nen=0,bong=.7);d,u=K.duong([tuple(A),tuple(B)],w);K.dap(d,8,mau('#a57a4c')*np.where((u%24<4)[...,None],.35,1)*(.8+n*.4),vat=5,nen=10)
+    vach=np.minimum(np.maximum(np.abs(K.x-x0)-rx,np.maximum(y0-K.y,K.y-y0-cao)),(q2-1)*ry);u=np.arcsin(np.clip((K.x-x0)/rx,-1,1))
+    K.dap(vach,8,mau('#4a4238')*(1.25-.5*np.clip((K.y-y0)/(cao+ry),0,1))[...,None]*(.8+n*.4),vat=5,nen=0,bong=.4)
+    for i in range(-3,4):
+        g=i*.45;x=x0+np.sin(g)*rx;y=y0+np.cos(g)*ry;K.dap(K.hop(x-5*np.cos(g)-2,y,x+5*np.cos(g)+2,y+cao+4,2),14,'#6a4430',vat=4,nen=8,bong=.7)
+    for i in range(-3,3):
+        g=(i+.5)*.45;x=x0+np.sin(g)*rx;y=y0+np.cos(g)*ry+cao*.56;r=min(cao*.2,15);K.dap(K.bauduc(x,y,r*1.5*np.cos(g)+2,r*1.5),12,'#8a5230',vat=6,nen=12,bong=.8);K.dap(K.bauduc(x,y,r*np.cos(g)+1,r),2,'#ffb347',vat=4,nen=12,em=.95)
+    K.dap((q-1)*ry,16,'#a86c3c',vat=8,nen=20,bong=.8)
+    for i in range(28):g=2*np.pi*i/28;K.dap(K.bauduc(x0+np.cos(g)*rx*.93,y0+np.sin(g)*ry*.93,5,5*ry/rx+1.4),6,'#f0c88c',vat=4,nen=36,tron=True,bong=.9)
+    K.dap((q-.86)*ry,6,mau('#a8a084')*(.9+n*.3),vat=5,nen=24,bong=.35)
+    for i in range(10):g=2*np.pi*i/10+.3;K.dap(np.maximum(np.abs(((a-g+np.pi)%(2*np.pi))-np.pi)*q*ry-2.2,np.maximum(q-.85,.5-q)*ry),-6,'#2a2420',vat=2,nen=26)
+    K.dap(np.abs(q-.5)*ry-6,6,co,vat=4,nen=30,bong=.6)
+    G=np.linspace(np.pi*1.04,np.pi*1.96,9);R=[(x0+np.cos(g)*rx*.95,y0+np.sin(g)*ry*.95) for g in G]            # lan can lưng bục
+    for t in (.52,1.):d,u=K.duong([(x,y-h*t) for x,y in R],4.5 if t<1 else 6.5);K.dap(d,9,'#b57a42',vat=5,nen=40,tron=True,bong=.9)
+    for x,y in R:K.dap(K.hop(x-4,y-h-4,x+4,y+3,2),12,'#7c4a2a',vat=4,nen=44,bong=.8);K.dinh(x,y-h-5,7,'#e0b070')
+    for x,y in (R[0],R[-1]):                                                                                  # cột cờ hai bên
+        t=h*2.15;K.dap(K.hop(x-5,y-t,x+5,y+4,2),14,'#7c4a2a',vat=5,nen=50,bong=.9);K.dinh(x,y-t-6,11,'#ffd27a');sg=1 if x>x0 else -1;w=rx*.30
+        X=(K.x-x)*sg;d=np.maximum(np.maximum(4-X,X-w),np.maximum(y-t+8-K.y,K.y-(y-t+8+h*.95-np.abs((X-w/2)/(w/2))*h*.25)));K.dap(d+np.sin(X*.16+K.y*.05)*1.5,7,mau(co)*(.86+.22*np.sin(X*.22))[...,None],vat=5,nen=46,bong=.2);K.dap(K.bauduc(x+sg*w*.52,y-t+8+h*.36,w*.27,h*.16),3,'#f0e2c2',vat=3,nen=54);K.dap(K.bauduc(x+sg*w*.52,y-t+8+h*.36,w*.07,h*.15),2,'#140b09',vat=2,nen=58)
+    return anh(K.roi(venm=.3,net=1.5,vach=.35,am=.4))
+def ghepBuc(A,ngang):
+    """đối thủ ở màn dọc đứng sau lưng khán đài; còn lại đứng trước"""
+    n1,n0=buc(ngang,'n1'),buc(ngang,'n0');B=Image.new('RGBA',A.size)
+    if ngang:B.alpha_composite(A);B.alpha_composite(n1)
+    else:B.alpha_composite(n1);B.alpha_composite(A)
+    B.alpha_composite(n0);return B
 def khan(ngang):
     """khán giả: dị thể 14.3.9 thu nhỏ, chìm trong bóng tối; tách hai lớp để nhún so le"""
     M=May(ngang);G=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../asset/the/');ds='pounce bat bao cot loa81 song meo banh-mi-rang foe-vo cua-kim-sat ren81 foe-nhieu loc guong tre rac81 ret nhan foe-kim hoa'.split();r=np.random.default_rng(4);A=[Image.new('RGBA',(M.W,M.H)) for _ in 'ab'];n=0
@@ -149,7 +181,7 @@ def in_cho():
     for n in (1,0):
         M=May(n);c=CHO[n];o={};f=lambda v,n=1:round(float(v),n)
         for b in ('b0','b1','s0','s1'):o[b]=[[f(x/M.W*100,1),f(y/M.H*100,1),f(k*c[b[0]+'w']/M.W*100,1)] for x,y,k in (M.chieu(X,0,Z) for X,Z in c[b])]
-        for b,g in (('n0',-1.62 if n else -2.56),('n1',1.62 if n else .84)):x,y,k=M.chieu(np.sin(g)*1.055,float(M.tuong(np.array(g))),np.cos(g)*1.055);o[b]=[f(x/M.W*100,1),f(y/M.H*100,1),f(k*(.40 if n else .37)/M.H*100,1)]
+        for b,cc in (('n0',.265 if n else .160),('n1',.235 if n else .098)):x,y,r=BUC[n][b][:3];o[b]=[f(x/M.W*100),f((y+r*.22)/M.H*100),f(cc*100)]
         o['den']=[[f(x/M.W*100),f(y/M.H*100)] for x,y,_ in (M.chieu(np.sin(g)*1.055,float(M.tuong(np.array(g)))+.30,np.cos(g)*1.055) for g in (-1.02,-.36,.36,1.02))]
         print('CHO_'+'DN'[n],o)
 if __name__=='__main__':

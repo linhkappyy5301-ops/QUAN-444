@@ -18,6 +18,7 @@ So với bản cổ điển ở nhánh `claude/tieu-ban-chien`.
 | Luật trận | Làm mới | `src/luat.js` |
 | Bot | Làm mới | `src/bot.js` |
 | Đấu trường nổi trên sông: sân tròn, tường, khán đài, vách ngoài, bốn mặt sân | Làm mới | `ve/san.py`, `asset/ban/san-*` |
+| Bục riêng cho hai nhà thám hiểm, có cầu nối vào sân | Làm mới | `ve/san.py` (hàm `buc`), nằm trong `asset/ban/san-*` |
 | Khán giả trên khán đài | Dùng lại hình dị thể 14.3.9, thu nhỏ và làm tối | `asset/ban/khan-*` |
 | Ống ủ, nắp, lòng ống, miệng ống | Làm mới | `ve/be.py`, `asset/khung/be-*` |
 | Huy hiệu năm vai | Làm mới | `asset/khung/vai-*` |
