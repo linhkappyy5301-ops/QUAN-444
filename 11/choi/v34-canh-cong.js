@@ -1,5 +1,5 @@
 /* 11.6 · Hai cảnh quay của chương Kẻ Gác Cổng, diễn ngay tại Hẻm Trên Cao:
-   'cong' Bà Tư đỡ cổng cho cả xóm về · 'rach' Bảy Móc thua trận, xé không gian bỏ chạy.
+   'cong' Bà Tư đỡ cổng cho cả xóm về, chốt hỏng · 'rach' cảnh lưu trong Dị Bản.
    v10-hem.js giữ khung, nút và phím. Tệp này giữ lời, máy quay và diễn xuất.
    Đơn vị U = chiều cao QUÁI! lêDUY. x tính từ tim cổng, y tính từ mặt sàn lên. */
 (()=>{
@@ -25,8 +25,8 @@ cong(f){const {a,put,go,cut}=f;
  {w:'tu',t:'Ừ. Bà có chừa xôi cho con đó.',cam:[-1.4,.75,2.5]},
  {hold:2.7,cam:[-2,1.1,4.2],on(){stream.forEach(p=>p.sp=2.2);put('boss',-5,1);go('boss',-2.95,1.1);f.sound('boss');go('duy',-1.75);go('linh',-1.5,1.8);go('dung',-2.05,1.6)},
   tick(t){for(const k of ['tu','nho','duy','linh','dung'])if(t>.7)a[k].f=-1}},
- {w:'boss',t:'Mắt Xanh chưa cho ai về hết.',cam:[-2.35,1.05,3.3],on(){cut.pull=.15}},
- // Hắn giật xích, cổng rớt, bà lao vô đỡ.
+ {w:'boss',t:'Có lệnh giữ cổng. Đừng bước qua nữa!',cam:[-2.35,1.05,3.3],on(){cut.pull=.15}},
+ // Bảy Móc siết chốt khóa lối. Chốt đã hỏng khiến cổng rớt, bà lao vô đỡ.
  {hold:2.9,cam:[-.3,1.05,4],on(){a.boss.pose='wind'},tick(t){
    if(t>.35&&!this.pull){this.pull=1;a.boss.pose='attack';cut.pull=1;f.sound('dash');go('tu',0,5.2)}
    const k=clamp((t-.45)/.42);cut.lift=f.top+(HANDS-f.top)*k*k;
@@ -46,11 +46,11 @@ cong(f){const {a,put,go,cut}=f;
  {w:'duy',t:'Vậy con đỡ với bà!',cam:[.35,.85,2.8],on(){go('duy',.29,3.1);a.duy.end=()=>{a.duy.f=1;a.duy.tilt=-.09;cut.jolt=.35;f.sound('hit')}}},
  {w:'tu',t:'Đừng run, Duy. Dựa vô lưng bà nè.',cam:[.14,.8,2],slow:.55,on(){a.tu.warm=true}},
  {w:'tu',t:'Một đứa. Hai đứa. Ba đứa… Đủ rồi.',cam:[.1,.9,3.5],slow:.7,on(){last.forEach((p,i)=>{p.to=4.6;p.sp=1.25-i*.12;p.front=true})}},
- {w:'duy',t:'Bảy! Khoan kéo xích! Bà Tư còn đứng dưới cổng!',cam:[-.75,.95,4.7],on(){a.duy.f=-1;a.duy.tilt=.05;a.boss.pose='wind';a.tu.warm=false;cut.pull=.55;f.sound('dash')}},
- {w:'boss',t:'Tao thấy.',cam:[-2.55,1.15,2.3],cut:true,slow:.5},
+ {w:'duy',t:'Bảy! Giữ chốt lại! Bà Tư còn đứng dưới cổng!',cam:[-.75,.95,4.7],on(){a.duy.f=-1;a.duy.tilt=.05;a.boss.pose='wind';a.tu.warm=false;cut.pull=.55;f.sound('dash')}},
+ {w:'boss',t:'Chốt kẹt rồi! Tao đang ghìm!',cam:[-2.55,1.15,2.3],cut:true,slow:.5},
  {w:'tu',t:'Cái hộp… mai nhớ đem trả bà nghen con.',cam:[.14,.82,1.75],cut:true,slow:.3,on(){a.duy.f=1;a.duy.tilt=-.09;a.tu.warm=true}},
  // Bà hất Duy ra. Cổng sập. Im bặt.
- {hold:4.3,cam:[.45,.9,2.9],slow:.32,on(){a.boss.pose='attack';cut.pull=1;f.sound('dash')},tick(t){
+ {hold:4.3,cam:[.45,.9,2.9],slow:.32,on(){a.boss.pose='wind';cut.pull=0;f.sound('dash')},tick(t){
    if(t>.25&&!this.push){this.push=1;a.tu.tilt=.16;a.duy.pose='hit';a.duy.tilt=.14;go('duy',1.62,2.6);a.duy.keep=true}
    const k=clamp((t-1.05)/.13);cut.lift=HANDS*(1-k*k);
    if(k===1&&!this.slam){this.slam=1;f.sound('hit',{strong:true});cut.jolt=1;cut.dust=1;f.flash=f.still?0:1;f.mute(true)}
@@ -58,17 +58,18 @@ cong(f){const {a,put,go,cut}=f;
    if(t>1.4&&a.tu.a){a.tu.a=0;cut.hat=0;cut.pull=0;f.grade=1;a.boss.pose='idle';Object.assign(a.duy,{pose:'',keep:false,tilt:0,f:-1,x:1.62,to:1.62});
     last.length=0;f.clearExtras();put('linh',2.05,-1);put('dung',2.55,-1);put('nho',3.05,-1);f.jump([.3,.45,1.9])}}},
  {hold:2.6,cam:[.32,.42,1.9],cut:true,slow:.6,tick(t){cut.hat=clamp(t/1.7)}},
- {w:'dung',t:'Nó kéo sập cổng rồi! Linh, phụ tao nâng lên!',cam:[1,.85,3.2],on(){go('dung',1.02,2.6);go('linh',.62,2.2);cut.hat=1}},
+ {w:'boss',t:'Không… Tao chỉ khóa lối thôi mà…',cam:[-2.55,1.15,2.3],cut:true},
+ {w:'dung',t:'Chốt gãy rồi! Linh, phụ anh nâng lên!',cam:[1,.85,3.2],on(){go('dung',1.02,2.6);go('linh',.62,2.2);cut.hat=1}},
  {w:'linh',t:'Anh Duy… em bắt mạch rồi. Bà Tư mất rồi.',cam:[1.05,.8,2.5],on(){f.mute(false)}},
  {w:'-',t:'Một đốm sáng rời chiếc nón lá, bay lên con mắt trên trời.',cam:[.35,1.55,4.4],slow:.6,on(){f.soul=0}},
- {w:'dung',t:'Vậy là Mắt Xanh nuốt bà rồi… Tụi mình hết đưa bà về được rồi, Duy.',cam:[1.15,.95,3.1],on(){a.dung.f=1;a.linh.f=1}},
+ {w:'dung',t:'Mắt Xanh giữ lại dấu vết của bà… Nhưng bà không trở về được nữa.',cam:[1.15,.95,3.1],on(){a.dung.f=1;a.linh.f=1}},
  {w:'nho',t:'Bà nói bà qua sau mà…',cam:[2.5,.65,2.2],on(){go('nho',2.45,.7)}},
  {w:'duy',t:'Tao hẹn mai ghé trả cái hộp… Bà còn nói sẽ chừa xôi cho tao mà.',cam:[1.4,.7,2.1],slow:.6},
  {w:'duy',t:'Buông anh ra, Linh. Anh phải đuổi theo nó.',cam:[.4,.95,4.6],on(){a.boss.f=-1;go('boss',-3.2,.35);go('duy',1.15,1);go('linh',1.55,1.6);go('dung',2.1,1.5)}},
  {w:'linh',t:'Rồi lỡ anh cũng chết ở đây, em biết đi đâu kiếm anh?',cam:[1.4,.82,2.6],on(){a.linh.f=-1;a.duy.f=1}},
  {w:'dung',t:'Duy! Nghe tao nói hết đã. Để tụi tao đi với mày!',cam:[1.65,.85,2.9],on(){a.dung.f=-1}},
  {w:'duy',t:'Tao biết chết ở đây là sao. Kệ tao!',cam:[1.15,.82,2.2],on(){a.duy.f=-1}},
- {w:'quai',t:'Bà giữ cổng cho cả xóm về nhà. Mày thấy bà. Mày vẫn kéo.',cam:[-1.1,1,5.4],on(){f.red=1;f.grade=.35;f.sound('evolve');a.duy.evo=true;go('duy',.55,1.4);a.boss.f=1;a.boss.to=a.boss.x;cut.jolt=.6}}
+ {w:'quai',t:'Bà giữ cổng cho cả xóm về nhà. Tại sao mày còn khóa đường?',cam:[-1.1,1,5.4],on(){f.red=1;f.grade=.35;f.sound('evolve');a.duy.evo=true;go('duy',.55,1.4);a.boss.f=1;a.boss.to=a.boss.x;cut.jolt=.6}}
  ]},
 rach(f){const {a,put,go,cut}=f;
  return [
