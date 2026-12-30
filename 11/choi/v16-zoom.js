@@ -10,7 +10,6 @@
  const q=s=>dlg.querySelector(s),print=q('canvas'),pen=print.getContext('2d'),enter=q('.enter16');
  const labels={
   goals:['Mục tiêu','Xem việc cần làm'],book:['Sổ tay','Lật xem những gì đã ghi lại'],
-  crew:['Việc lẻ','Săn ảnh, đào B3 hoặc kiếm tiền công'],
   forge:['Xưởng Sắt','Nâng chỉ số và luyện chiêu']
  };
  const glass=q('.glass16');

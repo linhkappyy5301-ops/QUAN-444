@@ -1,0 +1,174 @@
+
+#dan144[open]{
+--g:clamp(8px,2.5vw,16px);
+position:fixed;inset:0;display:flex;flex-direction:column;box-sizing:border-box;
+width:min(96vw,580px);max-width:none;max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+margin:auto;padding:0;overflow:hidden;border:1px solid #bd874f;border-radius:0;
+background:var(--grain444),linear-gradient(123deg,#171c15,#1a100b);
+color:#faebce;font:normal clamp(17px,4.7vw,22px)/1.25 BangDo444,sans-serif;
+box-shadow:inset 0 0 0 3px #150d09,inset 0 0 0 4px #734b2d,0 12px 56px #000b;text-align:left;letter-spacing:.01em
+}
+#dan144::backdrop{background:#070603ca}
+#dan144 *{box-sizing:border-box}
+#dan144 header{position:relative;flex:none;padding:var(--g) 3.5em var(--g) var(--g);border-bottom:1px solid #ad7b45;
+background:linear-gradient(90deg,#120d08 8%,#160f09c9 45%,#180f0622),url(v10-private/island/plate-mobile.webp) 120% 49%/65% auto no-repeat}
+#dan144 :is(h2,h3){margin:0;color:#fff4da;font:normal 1.25em/1.2 DeMoc16,BangDo444,sans-serif;letter-spacing:.01em}
+#dan144 h2{font-size:1.6em;text-transform:uppercase}
+#dan144 p{font:inherit;margin:0;text-wrap:pretty;color:inherit}
+#dan144 small{display:block;font:normal .9em/1.16 BangDo444,sans-serif;color:#ebc997}
+#dan144 b{font-weight:normal;color:#e2ef9c}
+#dan144 strong{font-weight:normal}
+#dan144 button{
+display:flex;align-items:center;justify-content:center;gap:.26em;min-width:0;min-height:44px;padding:6px;
+color:inherit;font:inherit;line-height:1.13;letter-spacing:inherit;white-space:normal;
+background:var(--grain444),#242720;border:1px solid #9c723e;border-radius:0;box-shadow:inset 0 0 0 1px #1a1009;
+touch-action:manipulation;cursor:pointer
+}
+#dan144 :is(button,summary):focus-visible{outline:2px solid #dbff94;outline-offset:-3px}
+#dan144 button:active{filter:brightness(1.22)}
+#dan144 :is(.hot144,[aria-pressed=true]){background:var(--grain444),linear-gradient(#b94d32,#902c1c);border-color:#e6ad70;color:#fff9eb}
+#dan144 header button{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);width:44px;font-family:sans-serif;font-size:23px;background:#19140fdb}
+#dan144 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:var(--g);flex:none}
+#dan144 nav button{padding:5px 1px;font-size:clamp(15px,4.3vw,21px)}
+#dan144 section{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 var(--g) var(--g);scrollbar-width:thin;scrollbar-color:#d39957 #1e180f}
+#dan144 section>*+*{margin-top:var(--g)}
+#dan144 .now144,#dan144 section>.card144{background:var(--grain444),linear-gradient(135deg,#252d22,#1b2018);border:1px solid #a47742;border-left:4px solid #c04a2f;padding:var(--g)}
+#dan144 .now144 small{margin-bottom:.45em;color:#edbc75}
+#dan144 .card144 p{margin:.28em 0 .55em}
+#dan144 :is(.row144,.trio144,.learn144){display:grid;gap:.35em;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#dan144 :is(.trio144,.learn144) button{flex-direction:column;gap:.1em;padding:.4em}
+#dan144 .learn144{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+#dan144 .learn144 svg{height:clamp(32px,6dvh,64px);width:auto;max-width:90%}
+#dan144 .trio144 img{width:clamp(42px,8dvh,76px);max-width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #966b41}
+#dan144 .links144 button{width:100%;justify-content:space-between;text-align:left;padding:.45em .6em;background:#150f0b70;border:0;border-bottom:1px solid #725537;box-shadow:none}
+#dan144 .links144 b{color:#fff0d6}
+#dan144 .links144 i{color:#e6b370;font:1.4em/1 sans-serif}
+#dan144 summary{cursor:pointer;color:#f1c284;padding:.48em .2em;min-height:42px}
+#dan144 details p{font-size:.94em}
+@media(max-height:480px){
+#dan144[open]{--g:7px}
+#dan144 header{padding-block:5px}
+#dan144 header small{line-height:1}
+#dan144 h2{font-size:1.16em}
+#dan144 nav button{min-height:38px}
+}
+#life72 .home86 .map87 .goal144{display:none}
+@container (min-height:320px) and (min-width:270px){
+#life72 .home86:not(.landing93) .map87 .goal144{
+display:block;position:absolute;left:50%;top:0;transform:translateX(-50%);
+width:max-content;max-width:94%;min-height:40px;padding:4px 1.4em;
+margin:0;border:0;border-radius:0;box-shadow:none;cursor:pointer;
+color:#ffdb94;text-shadow:0 2px 2px #160702;letter-spacing:.025em;
+background:linear-gradient(90deg,transparent,#170d07bd 16% 84%,transparent);
+font:normal clamp(15px,min(4.6cqw,5cqh),22px)/1.16 BangDo444,sans-serif
+}
+}
+#dan144 details p+p{margin-top:.36em}
+@media(max-width:430px){#dan144 .warn144{font-size:12px;line-height:1.24}#dan144 .card144 p{line-height:1.3}#dan144 .row144 button{min-height:42px} }
+
+
+
+html body #life72 .weekOnly444{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;grid-template-columns:minmax(0,1fr)!important}
+html body #life72 .weekOnly444 article{display:grid;justify-items:center;align-content:center;gap:14px;margin:auto;padding:20px;text-align:center}
+html body #life72 .weekOnly444 article h3{font:600 clamp(28px,6vmin,44px)/1.1 var(--press444);color:#ffdfa9}
+html body #life72 .weekOnly444 article p{font:600 clamp(15px,2.5vmin,20px)/1.3 var(--face)}
+html body #life72 .weekOnly444 article .docket23{display:flex;justify-content:center;gap:10px}
+
+
+
+/* Quiet planning canvas, not a second street. Preserve lot indices, art and
+   selected badges; suppress background photography and high-contrast grain. */
+#pho143{background:#211b16;color:#f7e3bd}
+#pho143::backdrop{background:#100b08ce}
+#pho143 .alley143{background:#2c251e;box-shadow:inset 0 0 0 1px #72563c}
+#pho143 .quay143{height:32%;background:#342b22;border-bottom:1px solid #806345;box-shadow:none}
+#pho143 .road143{background:#3d372d;border-block:1px solid #856d4e;box-shadow:none}
+#pho143 .road143:after{background:repeating-linear-gradient(90deg,#c4a7766b 0 5%,transparent 5% 10%);height:1px}
+#pho143 .road143:before{opacity:.34}
+#pho143 .road143 img{opacity:.7;filter:none}
+#pho143 .lots143 button:before{inset:14% 1% 0;transform:none;background:#201c18;border:1px dashed #977952;box-shadow:none}
+#pho143 .lots143 button.built143:before{background:#403226;border:1px solid #755538;box-shadow:none}
+#pho143 .lots143 button[aria-pressed=true]:before{background:#3b4227;border:2px solid #d0e49e;box-shadow:none}
+#pho143 .lots143 button.ghost143:before{border-style:dashed}
+#pho143 .lots143 button.pair143:before{box-shadow:0 2px #c5d99a}
+#pho143 .lots143 i{background:#30271e;border-color:#87704c}
+#pho143 nav button,#pho143 .menu144 button,#pho143 .plots144 button{background:#2d241c;box-shadow:none}
+#pho143 nav button[aria-pressed=true],#pho143 .services144 button[aria-pressed=true]{background:#3d432b;border-color:#cee3a4;box-shadow:inset 0 0 0 1px #a0b77a}
+#pho143 .local144{background:#30271f;border-color:#76593a}
+#pho143 .ticket143,#pho143 .slip144,#pho143 .note144{background:#e3cc9e;color:#302118}
+#pho143 .ticket143 .help143{color:#533522}
+#pho143 .stats143{background:#181611}
+
+
+/* 444 construction elevation: quiet vintage skyline, one common scale. */
+#pho143 .alley143{background:linear-gradient(180deg,#899595 0%,#b5b0a0 26%,#d7b782 48%,#806b52 49%,#655642 100%);box-shadow:inset 0 0 0 1px #72563c;}
+#pho143 .quay143{height:44%;background:linear-gradient(180deg,#889a9b00 0%,#e8c89366 72%,#756858 100%);border:0;box-shadow:none}
+#pho143 .quay143:before{content:'';position:absolute;inset:46% 0 0;background:#625e53;opacity:.40;clip-path:polygon(0 100%,0 75%,6% 75%,6% 44%,11% 44%,11% 66%,17% 66%,17% 31%,20% 31%,20% 51%,28% 51%,28% 80%,34% 80%,34% 42%,42% 42%,42% 70%,49% 70%,49% 19%,55% 19%,55% 56%,63% 56%,63% 80%,70% 80%,70% 41%,76% 41%,76% 65%,84% 65%,84% 32%,91% 32%,91% 63%,100% 63%,100% 100%);pointer-events:none}
+#pho143 .road143{background:#514b3f;border-block:1px solid #806d53}
+#pho143 .lots143 button:before{inset:35% 1% 0;background:#72604c61;border:1px dashed #e0c59e96}
+#pho143 .lots143 button.built143:before{background:linear-gradient(transparent 44%,#483a2f82);border:0}
+#pho143 .lots143 button[aria-pressed=true]:before{background:#a0ae6270;border:2px solid #d0e49e}
+#pho143 .lots143 button{min-width:0;overflow:visible}
+#pho143 .house143{aspect-ratio:auto;max-width:100%;min-height:0;align-self:end}
+#pho143 .lots143 .house143{height:calc(100% * var(--scale143,1));min-height:18px;width:100%;transform-origin:50% 100%}
+#pho143 .house143 img,#pho143 .house143 svg{object-fit:contain;object-position:50% 100%}
+#pho143 .house143 svg{width:100%;height:100%;max-height:100%}
+#pho143 nav .house143{height:max(22px,calc(96% * var(--scale143,1)));justify-self:center;align-self:end;width:92%}
+#pho143 .road143 canvas{height:50%;inset:32% auto auto}
+#pho143 .road143 canvas:nth-of-type(odd){height:43%;top:14%}
+#pho143 .local144{background:linear-gradient(180deg,#78898a 0%,#ab9e83 42%,#5f5140 100%)}
+
+
+/* 444 RC4 • RỈ SÉT / dusk planning diorama. No route or economy changes. */
+#pho143{
+ --copper444:#a36b37; --warm444:#e4c78b; --ink444:#171713; --moss444:#a8c989;
+ background:repeating-linear-gradient(115deg,#e2c78b04 0 1px,transparent 1px 5px),#24221b;
+ border-color:#966638;box-shadow:0 0 0 3px #100e0a,0 0 0 5px #614628,0 20px 60px #070806d9;
+}
+#pho143::backdrop{background:#100d0bd9}
+#pho143 #phoName143{background:#be9c60;color:#451d15;box-shadow:0 3px 0 #1b1510;text-shadow:0 1px #ebc68266}
+#pho143 .tabs144 button{background:linear-gradient(0deg,#25251c,#36352a);border-color:#705637;color:#ece0b9;box-shadow:inset 0 1px #bda26c38}
+#pho143 .tabs144 button[aria-pressed=true]{background:linear-gradient(135deg,#9b3426,#502519);border-color:#bb8750;color:#fff0c6;box-shadow:inset 0 1px 0 #d09b7961}
+#pho143 .left143{border-color:#936c43;box-shadow:inset 0 0 0 2px #30261d}
+#pho143 .alley143{background:#29271e url(assets/pho143-skyline.svg?v=surreal5c) center/100% 100% no-repeat;box-shadow:inset 0 0 18px #16120b75}
+#pho143 .quay143{background:none;border:0;box-shadow:none;pointer-events:none}
+#pho143 .quay143:before{display:none}
+#pho143 .road143{background:linear-gradient(0deg,#191b17c2,#38382da8),url(assets/saigon444/terrain/hem-khoi.webp) center/90px;border-block:2px solid #8c7047;box-shadow:0 -2px #1b1a13,0 2px #171812}
+#pho143 .road143:before{opacity:.30}
+#pho143 .road143:after{background:repeating-linear-gradient(90deg,#c4a4677a 0 4%,transparent 4% 9%)}
+#pho143 .lots143{inset:11% 3.4% 3%;row-gap:17%;column-gap:2.6%}
+#pho143 .lots143 button:before{inset:51% 3% 0;background:linear-gradient(180deg,#23251c20,#1318128a);border:1px dashed #b18d5d87;box-shadow:0 2px 0 #16140d;transform:skewX(-5deg)}
+#pho143 .lots143 button.built143:before{inset:auto 2% 0;height:12%;background:#141a14a8;border:1px solid #b38a4b40;box-shadow:0 2px #1b1710}
+#pho143 .lots143 button[aria-pressed=true]:before{inset:51% 2% 0;height:auto;background:#38452a5c;border:1px solid #c8dd8f;box-shadow:0 2px #1d2414}
+#pho143 .lots143 button.ghost143 .house143{opacity:.92}
+#pho143 .lots143 button.ghost143:before{border:1px dashed #dbef9c}
+#pho143 .lots143 button.pair143:before{box-shadow:0 2px #b1c77d}
+#pho143 .lots143 button i{background:#29271be3;border:1px solid #9f8055;color:#e0c68e}
+#pho143 .lots143 .house143{filter:drop-shadow(1px 3px 1px #10140eab)}
+#pho143 .lots143 .badge143{background:#1d1b12ed;color:#efd5a0;border:1px solid #af884f;bottom:-1%;font-size:clamp(10px,.75em,14px)}
+#pho143 .lots143 .ghost143 .badge143{background:#bbd68e;color:#263117;border-color:#778d50}
+#pho143 .stats143{background:linear-gradient(180deg,#342b21,#1b1b16);border-top:1px solid #8a633b}
+#pho143 nav button,#pho143 .menu144 button,#pho143 .plots144 button{
+ background:repeating-linear-gradient(115deg,#e7cd9507 0 1px,transparent 1px 4px),radial-gradient(ellipse at 32% 33%,#55432d,#28241b 70%);
+ border-color:#80603d;box-shadow:inset 0 1px #c89f6133;color:#f1dfb0;
+}
+#pho143 nav button[aria-pressed=true],#pho143 .services144 button[aria-pressed=true]{background:radial-gradient(ellipse at 36% 32%,#697449,#333e27 76%);border-color:#c7d997;box-shadow:inset 0 0 0 1px #829957}
+#pho143 nav .house143{height:100%;max-height:96%;width:92%;filter:drop-shadow(1px 2px 0 #16120c)}
+#pho143 .ticket143,#pho143 .slip144,#pho143 .note144{background:repeating-linear-gradient(115deg,#ecd4a008 0 1px,transparent 1px 4px),#4a3525;color:#f1d9a7;border:1px solid #a47745}
+#pho143 .ticket143 .help143,#pho143 .slip144 p{color:#ead3a2}
+#pho143 .name143 h3{--heading106:#eed29c;color:#eed29c!important;text-shadow:0 1px #130e08}
+#pho143 .name143 span{color:#d3b16c}
+#pho143 .actions143 button{border-color:#8b6037}
+#pho143 #phoBuild143,#pho143 #serviceBuy144{background:linear-gradient(145deg,#a63d2b,#6b261c);border-color:#c08c56;box-shadow:inset 0 1px #dba17b55}
+#pho143 #phoBuild143:disabled,#pho143 #serviceBuy144:disabled{background:#4b4032;color:#c6b28c;box-shadow:none}
+#pho143 .local144{background:linear-gradient(#25251bb8,#2d291ed4),url(assets/pho143-skyline.svg?v=surreal5c) center/cover;border-color:#91673e}
+@media(max-aspect-ratio:1/1),(max-width:530px){
+ #pho143 .lots143{inset:11% 3.4% 3%}
+ #pho143 nav .house143{height:100%;max-height:100%}
+ #pho143 nav button{padding:.11em}
+ #pho143 .ticket143{padding:.48em}
+}
+@media(max-height:660px) and (orientation:portrait){
+ #pho143 .lots143{inset:8% 3% 3%;row-gap:15%}
+ #pho143 .lots143 .badge143{font-size:10px}
+}

@@ -8539,6 +8539,10 @@ background:linear-gradient(90deg,#030b16e8 0%,#041325ad 67%,transparent);box-sha
 #do99 #doAct{position:absolute;right:var(--r);bottom:var(--b);min-height:50px;min-width:158px;
 padding:10px 20px;font:700 clamp(18px,1.6vw,24px) var(--s);
 background:linear-gradient(135deg,#80311afc,#3c1310ef);border:1px solid #f0be74;box-shadow:0 4px 14px #09070dc9,inset 0 0 0 2px #541511,inset 0 0 0 3px #f6b06a61}
+#do99 #doBuild{position:absolute;right:var(--r);bottom:calc(var(--b) + 60px);display:flex;align-items:center;justify-content:center;gap:8px;min-width:132px;padding:5px 12px;font-size:18px}
+#do99 #doBuild svg{width:31px;height:31px}
+#do99 #doBuild small{display:block;color:var(--g);font-size:13px}
+#do99 #doBuild.prize small{color:#b9ff99}
 #do99 #doTip{position:absolute;left:var(--l);bottom:var(--b);text-align:left;max-width:calc(92% - 185px);background:#071521c9;color:#faeccc;font-weight:500;border:0;box-shadow:none;font-size:14px}
 #do99 #doTip::after{content:'   ×';white-space:pre;color:var(--g)}
 #do99 #doStick{position:absolute;left:var(--l);bottom:var(--b);width:clamp(88px,15vmin,126px);aspect-ratio:1;
@@ -8604,7 +8608,7 @@ border:1px solid #f7c982b0;box-shadow:0 8px 40px #000a,inset 0 0 0 3px #081424,i
 #doLesson{font-size:11px;max-width:46%;bottom:8%}
 }
 #do99 .keyHint59{display:none!important}
-html body #do99 #q444SongName{bottom:calc(var(--b) + 60px)!important;right:var(--r)!important;pointer-events:none}
+html body #do99 #q444SongName{bottom:calc(var(--b) + 118px)!important;right:var(--r)!important;pointer-events:none}
 #do99:not([data-view=walk]) #q444SongName{visibility:hidden}
 @media(max-width:430px){
 html body:not(.ui57-contrast) #life72 .l72isle.home86 .dock92 button{padding-inline:14% 8%!important}

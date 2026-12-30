@@ -43,14 +43,14 @@
   const du=enemy?along(enemy.x,enemy.y)-u:0,dv=enemy?depth(enemy.x,enemy.y)-v:0;
   const tilt=wide?ID:port?.32:.29;
   const close=port?1.34:clamp(VH/399,1.18,1.83);
-  const bossHeight=enemy?.ar?96:enemy?.meteor64?112:148;
-  const fitX=VW*.85/(abs(du)*IZOOM+168);
+  const large=enemy?.longMach444==='long-mach',bossHeight=large?330:enemy?.ar?96:enemy?.meteor64?112:148;
+  const fitX=VW*.87/(abs(du)*IZOOM+(large?enemy.width444*.68+116:168));
   const fitY=VH*(port?.5:U4.touch?.645:.71)/(abs(dv)*tilt*IZOOM+(dv<0?bossHeight:92)+12);
   // 11.3: stay close enough to read the hero. Pull back quickly when the
   // boss runs off, then drift in again once both are near each other.
-  const nominal=port?1.04:U4.touch?1.2:1.15,minimum=port?.68:U4.touch?.86:.86;
+  const nominal=large?(port?.58:.95):port?1.04:U4.touch?1.2:1.15,minimum=large?(port?.29:.43):port?.68:U4.touch?.86:.86;
   let zoom=wide?clamp(min(nominal,fitX,fitY),minimum,nominal):reduced?min(close,port?1.17:1.34):close;
-  if(wide&&reduced)zoom=port?.88:U4.touch?.94:.94;
+  if(wide&&reduced&&!large)zoom=port?.88:U4.touch?.94:.94;
   if(wide&&previous&&!reduced){
    const gap=zoom-previous.base.zoom;
    if(gap<0)zoom=previous.base.zoom+gap*(1-exp(-dt*9)),rest=0;
@@ -71,7 +71,7 @@
    y=previous.base.lane+(y-previous.base.lane)*ease;
   }
   if(wide){
-   const a=half*.39,b=half*.5-min(113,half*.16);
+   const a=half*.39,b=large?max(10,half*.5-enemy.width444*.46):half*.5-min(113,half*.16);
    const floorHero=port?.64:U4.touch?.775:.84;
    const floorFoe=port?.71:U4.touch?.83:.91;
    const ceiling=port?.18:U4.touch?.14:.11;

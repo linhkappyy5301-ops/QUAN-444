@@ -6,7 +6,7 @@
  const base={hp:.94,atk:.92};
  function multiplier(stat){
   const bonus=G.QPho143?.bonus()?.[stat];
-  return base[stat]*(1+(Number.isFinite(bonus)?Math.max(0,Math.min(.05,bonus)):0));
+  return base[stat]*(1+(Number.isFinite(bonus)?Math.max(0,Math.min(.50,bonus)):0));
  }
  function progress(lead=G.Q75?.main??chosen){
   const r=ldRank(),rank=LD_RANKS[r],next=LD_RANKS[r+1]||null;

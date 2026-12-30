@@ -17,7 +17,8 @@ function localArt(src){
 // original street, then Tín, Ông Băng and Dì Hạnh. 11/12 are An and Mi.
 const citizens=[1,0,'ong-sau','hoa','bac','ba-ve-chai','be-ti','anh-dai',2,4,5,'reu',3].map(file=>
  localArt(typeof file==='number'?'ghost/npc'+file:'saigon444/npc/'+file+'-motion'));
-const streetProps=['oc','ban-ghe','bep-than','banh-mi','thung-dau','xe-may','rao','chot-bao-ve','sua-xe','bai-xe','nha-pho','com-tam'].map(file=>localArt('saigon444/props/'+file));
+const propNames=['oc','ban-ghe','bep-than','banh-mi','thung-dau','xe-may','rao','chot-bao-ve','sua-xe','bai-xe','nha-pho','com-tam'];
+const streetProps=propNames.map(file=>localArt('saigon444/props/'+file));
 const art=window.QDoArt={}, pics=[], names=['market','river','tree','props'];
 let loaded=false, stage=null, target=null;
 const ready=Promise.all(streetImages.concat(names.map(name=>new Promise((resolve,reject)=>{
@@ -867,6 +868,7 @@ const screen=c;
 let cacheKey='',cache=null,slow=0,total=0,low=false;
 let W=1280,H=720,ratio=1,t=0,camX=0,zoom=1,anchor=500;
 let area,zone,day,g,portrait,view,hero,short,plane,objects,spots=[],lastArea=-1;
+let wheel=0,turnBike=0;
 let sw=0,sh=0,dpr=0,reduce=false,cycle=0,hx=0,hz=0,lastHero=-1;
 const project=(x,z,e=0)=>{let f=1030/(1030-z),k=f*zoom;return {x:W/2+(x-camX)*k,y:anchor+(f-1)*depth*zoom-e*k,k}};
 function unproject(x,y){
@@ -891,7 +893,7 @@ function camera(dt){
  let x=hero.x+(reduce?0:hero.dir*Math.min(59,W*.077)),z=portrait?1.13:1.015,y=H*(portrait?.615:.662)-hero.z*.195;
  if(view==='intro'&&!reduce){
   const u=clamp(g.intro/2.5,0,1);x=hero.x+210*(1-u)**2;z=.89+.125*u;y=H*(.78-.118*u)
- }else if(view==='talk'){
+ }else if(g.longMount&&view==='walk'){z=Math.min(z,portrait?.91:.98);y=H*(portrait?.63:.66)-hero.z*.195;}else if(view==='talk'){
   const at=g.look||hero;
   x=mix(hero.x,at.x,.5);
   z=Math.min(reduce?1.05:portrait?1.2:1.48,W*.76/Math.max(1,Math.abs(hero.x-at.x)));
@@ -900,6 +902,11 @@ function camera(dt){
  const cut=lastArea!==zone||g.cut||lastHero!==hero.id;
  if(cut){cycle=0}
  else if(hero.running)cycle=(cycle+Math.min(44,Math.hypot(hero.x-hx,hero.z-hz))/(window.V10Pho?.stride||146))%1;
+ if(g.ride&&!cut&&hero.running){
+  const dx=hero.x-hx,dz=hero.z-hz,d=Math.hypot(dx,dz)
+  const geom=window.QBike99.geometry;wheel=(wheel+d*geom.referenceHeight/(geom.wheelRadius*streetHeight(hero.id)))%(Math.PI*2)
+  turnBike=Math.abs(dz)>.28*d?Math.sign(dz)*hero.dir:0
+ }else turnBike=0
  hx=hero.x;hz=hero.z;lastHero=hero.id;
  camX=cut?x:mix(camX,x,u);zoom=cut?z:mix(zoom,z,u);anchor=cut?y:mix(anchor,y,u);
  if(Math.abs(camX-x)<.3)camX=x;if(Math.abs(zoom-z)<.001)zoom=z;if(Math.abs(anchor-y)<.3)anchor=y;
@@ -1169,14 +1176,183 @@ function paperBoat(p){
  line([-24,-4,0,2,24,-4,12,12,-12,12],null,0,'#ffe2a4');line([-12,-1,0,-14,11,-1,0,2],null,0,'#fffcde');line([0,2,24,-4,12,12],null,0,'#ba7444');
  c.restore()
 }
+// Shop and courier graphics are shared with the building panel. Cache the
+// ink layers once. Draw WebP bases separately so SVG images need no network.
+const inkLayers=new Map();
+function inkLayer(id,html){
+ if(!inkLayers.has(id)){
+  const node=document.createElement('template');node.innerHTML=html();
+  const svg=node.content.querySelector('svg');
+  if(!svg){inkLayers.set(id,null);return null}
+  svg.querySelector('image')?.remove();
+  svg.removeAttribute('style');
+  const [,,w,h]=svg.getAttribute('viewBox').split(' ');
+  svg.setAttribute('width',w);svg.setAttribute('height',h);
+  const im=new Image();
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  inkLayers.set(id,im);
+ }
+ const im=inkLayers.get(id);
+ return im?.naturalWidth?im:null;
+}
+const streetFont=getComputedStyle(document.body).getPropertyValue('--press444').trim()||'QUI,sans-serif';
+// Brass emblems distinguish the services that reuse a common building shell.
+function emblem(id,w,h){
+ const dark='#1b100a',brass='#d8a260',cream='#ffe1a8';
+ c.save();c.translate(0,-h*.78);c.scale(w/115,w/115);
+ if(id==='cannon'){
+  c.translate(-15,-6);c.rotate(-.30);
+  line([-11,0,-4,-12,41,-8,43,-12,57,-12,57,12,43,12,40,8,-5,12],dark,3,'#4c5140');
+  line([-4,-8,52,-5],brass,2);line([47,10,47,-11],dark,3);
+  oval(0,1,12,12,dark);oval(0,1,8,8,brass);oval(0,1,5,5,'#6d4525');
+ }else if(id==='radio'){
+  line([-14,29,0,-43,14,29,-10,15,8,6,-6,-4,3,-20],dark,5);
+  line([-14,29,0,-43,14,29,-10,15,8,6,-6,-4,3,-20],brass,2);
+  oval(0,-43,5,5,'#f4532c');glow(0,-43,20,20,'255,92,36',.7);
+ }else if(id==='clinic'||id==='rescue'){
+  oval(0,0,17,17,dark);oval(0,0,14,14,'#af3721');
+  if(id==='clinic'){
+   line([-10,0,10,0],cream,6);line([0,-10,0,10],cream,6)
+  }else{
+   for(let i=0;i<4;i++){line([7,0,14,0],cream,5);c.rotate(pi/2)}
+   oval(0,0,6,6,dark)
+  }
+ }else if(id==='night'){
+  c.translate(0,10);oval(10,-1,7,6,dark,5);oval(10,-1,7,6,cream,2);
+  line([-14,-9,10,-9,7,8,-10,8],dark,2,cream);line([-11,-5,7,-5],brass,2);
+  line([-16,10,14,10],dark,5);line([-16,10,14,10],brass,2);
+  for(let i=-1;i<2;i++)line([i*5,-12,i*5+2,-16,i*5-1,-20],cream,1.5)
+ }
+ c.restore();
+}
+function frontage(b){
+ const {id,index,lv}=b,city=window.QPho143;
+ const service=b.area!=null,front=b.z>0,tall=!service&&['hq','shelter'].includes(id);
+ const p=project(b.x,tall?b.z-150:b.z),k=p.k;
+ const base=streetProps[propNames.indexOf(service?b.art:city.shops[index].art)];
+ const print=service?null:inkLayer(id,()=>city.art(index));
+ const image=base||print;
+ if(!image?.naturalWidth)return;
+ const aspect=image.naturalWidth/image.naturalHeight;
+ const m=city.elevation(id,lv); const h=service?Math.min((front?87:160)+lv*(front?7:12),(front?112:176)/aspect):m*136/1.72;
+ const w=h*aspect;
+ if(p.x< -w*.6*k-30||p.x>W+w*.6*k+30)return;
+ const current=g.showArea===b.area&&g.showLot===b.lot&&g.clock<g.showUntil;
+ const food=id==='food'||id==='cafe'||id==='night';
+ c.save();c.translate(p.x,p.y);c.scale(k,k);
+ if(front&&Math.abs(hero.x-b.x)<116&&hero.z>30)c.globalAlpha=.43;
+ oval(0,0,w*.58,10,'#0c0908b9');
+ c.save();c.scale(1,-.34);c.globalAlpha=day?.075:.15;c.drawImage(image,-w*.5,-h,w,h);c.restore();
+ glow(0,-h*.48,w,h*.9,'14,9,7',.75,'source-over');
+ // Rope, hanging pennants and enamel lanterns accumulate with improvements.
+ const post=w*.53,high=h*.81;
+ if(lv>=2)for(const sign of [-1,1]){
+  const x=sign*post;
+  line([x,0,x,-high], '#1d130c',5);line([x-1,-2,x-1,-high], '#ad7541',1.5);
+  if(lv>=4){
+   const flutter=sin(4*t+sign+b.lot)*3;
+   line([x,-high,x-sign*34,-high+flutter,x-sign*26,-high+10,x-sign*34,-high+22+flutter,x,-high+20], '#251308',2,'#a83820');
+   line([x-sign*5,-high+5,x-sign*18,-high+9,x-sign*5,-high+15],null,0,'#fdca81')
+  }
+ }
+ c.drawImage(image,-w*.5,-h,w,h);
+ if(print&&base)c.drawImage(print,-w*.5,-h,w,h);
+ if(lv>=2)for(const side of [-1,1]){
+  const x=side*post,y=-high+31+side*4;
+  oval(x,y,8,11,'#32140a');oval(x,y,6.5,9,'#b3351f');
+  line([x-5,y-4,x+5,y-4,x+5,y+4,x-5,y+4], '#fdd66b',1.5,'#d56624');
+  glow(x,y,35,36,'255,117,28',.51+.09*sin(t*3+b.lot));
+  line([x,y+10,x+sin(4*t+side)*2,y+20], '#db7c26',2);
+ }
+ if(lv>=3){
+  const y=-h*.82;
+  c.beginPath();c.moveTo(-post,y);c.quadraticCurveTo(0,y+27,post,y);c.strokeStyle='#22120d';c.lineWidth=2;c.stroke();
+  for(let n=-3;n<=3;n++){
+   const x=post*n/4,light=y+13.5*(1-n*n/16)+2;
+   oval(x,light,3,3.4,n%2?'#fee3a6':'#ff9423');
+   glow(x,light,11,12,'255,157,44',.66);
+  }
+ }
+ if(service){
+  emblem(id,w,h);
+  // Enamel board covers the printed name of the reused shopfront.
+  const y=-h*({'nha-pho':.34,'chot-bao-ve':.62,'oc':.51,'bep-than':.55,'com-tam':.55,'sua-xe':.58,'bai-xe':.48}[b.art]||.5);
+  const e=w*.41;
+  c.save();c.translate(0,y);c.rotate(-.08);
+  line([-e,-11,e,-11,e-2,10,2-e,10],'#190d08',2.6,id==='patrol'?'#224237':'#5b2417');
+  c.font='15px '+streetFont;c.textBaseline='middle';c.textAlign='center';c.fillStyle='#ffe0a0';
+  c.fillText(b.name,0,1,e*2-5);c.restore();
+ }
+ if(lv===(service?3:5)||current){
+  glow(0,-5,w*1.1,55,'255,161,51',.33);
+  for(let i=0;i<9;i++){
+   const a=stars[i+b.lot*11],f=(a[1]+t*.31)%1;
+   glow((a[0]-.5)*w*1.16,-h*f,5,8,'255,215,122',sin(f*pi));
+  }
+ }
+ if(food){
+  const guests=lv>2?2:1;
+  for(let i=0;i<guests;i++){
+   const x=i?66:22;
+   oval(x,8,18,4,'#110b08ad');
+   window.V10Residents?.draw(c,x,8,68,i+(id==='cafe'?8:12),t,false,i?-1:1);
+  }
+  if(streetProps[1].naturalWidth)c.drawImage(streetProps[1],12,-27,66,47);
+  for(let i=0;i<3;i++){
+   const plume=[];
+   for(let j=0;j<8;j++)plume.push(34+i*8+sin(t*2+j*.8+i)*j*.8,-22-5*j);
+   line(plume,'#fff0c56c',1.5)
+  }
+ }
+ if(view==='walk'){
+  const y=h>300?-Math.min(h*.58,210):-h-(front?11:18);
+  c.save();c.translate(0,y);
+  if(front)c.scale(.70,.70);
+  const caption=b.name;
+  c.font='21px '+streetFont;c.textAlign='center';c.textBaseline='middle';
+  const edge=clamp(c.measureText(caption).width*.5+29,56,84);
+  line([-edge+7,-15,edge-7,-15,edge,-7,edge,8,edge-7,14,-edge+6,14,-edge,6,-edge,-8], '#170e07',4,current?'#8d2d16':'#201c17');
+  line([1-edge,-10,7-edge,-14,edge-9,-14,edge-1,-8], '#e9b369',1.5);
+  line([7-edge,13,edge-8,13,edge-1,7], '#af7643',1.5);
+  c.fillStyle='#fff0c5';c.fillText(caption,-12,1,edge*2-44);
+  line([edge-33,-10,edge-6,-10,edge-8,10,edge-31,11],null,0,lv===(service?3:5)?'#ae391e':'#50321e');
+  c.fillStyle='#ffe190';c.fillText(['','I','II','III','IV','V'][lv],edge-19,1,21);c.restore();
+  spots.push({s:b,px:p.x,py:p.y+y*k,r:edge*k*(front?.70:1)});
+  for(const f of [.28,.68])spots.push({s:b,px:p.x,py:p.y-h*f*k,r:Math.min(Math.max(w*.5,49),90)*k});
+ }
+ c.restore();
+}
+function traffic(count){
+ const bike=streetProps[5],rider=inkLayer('ride',()=>window.QPho143.courier());
+ if(!rider||!bike.naturalWidth)return;
+ for(let i=0;i<count;i++){
+  const dir=i%2?-1:1;
+  const d=((460+i*3120/count+t*dir*(i%2?188:214))%3120+3120)%3120;
+  const q=project(d-1560,i%2?-140:-208);
+  if(q.x< -130||q.x>W+130)continue;
+  const k=q.k*.198;
+  c.save();c.translate(q.x,q.y);c.scale(k*dir,k);
+  oval(0,1,232,26,'#1a110bcc');
+  c.drawImage(bike,-240,-308,480,308);
+  c.drawImage(rider,-240,-472,490,472);
+  glow(216,-182,97,83,'255,195,87',day?.27:.83);
+  c.restore();
+ }
+}
 function marker(s){
+ if(s.marker==='lot'||s.road&&spots.some(q=>q.s===s&&q.roadSign))return;
  const p=project(s.x,s.z),ht=(s.h||105)*p.k;
+ if(s.id==='lab444'){
+  if(p.x<-90||p.x>W+90)return;
+  c.save();c.translate(p.x,p.y);c.scale(p.k,p.k);window.QPhongB.door(c,t);c.restore();
+  spots.push({s,px:p.x,py:p.y-85*p.k,r:82*p.k});return;
+ }
  if(s.extra){paperBoat(p);spots.push({s,px:p.x,py:p.y-20,r:42});return}
  const type=s.marker||([2,4,8].includes(s.id)?'passage':s.id===3?'shrine':'quest');
  const passage=type==='passage',shrine=type==='shrine',service=type==='service';
  const main=s.main??(!service&&!shrine||s.id===3);
  const k=portrait?1.07:short?1.32:1, edge=35*k;
- let x=clamp(p.x,edge,W-edge),y=clamp(p.y-(passage?143*p.k+25*k:ht)-(service?19:31)*k+sin(t*3)*(main?3:1),99,H*.764);
+ let x=clamp(p.x,edge,W-edge),y=clamp(p.y-(passage?(s.road?86:143)*p.k+25*k:ht)-(service?19:31)*k+sin(t*3)*(main?3:1),99,H*.764);
  const off=Math.abs(x-p.x)>1;
  if(off){
   if(!main||spots.some(q=>q.off&&q.px===x))return;
@@ -1184,7 +1360,7 @@ function marker(s){
   y=H*(portrait?.332:.442)
  }
  const color=main?'#ffe299':passage?'#c7f8f5':shrine?'#ffd2a0':'#f2f5e4';
- if(!off&&passage){
+ if(!off&&passage&&!s.road){
   if(s.name){
    const name=window.V10Pho?.name(s.name)??s.name;
    const edge=Math.min(W/2,85*k);
@@ -1218,7 +1394,7 @@ function marker(s){
  spots.push({s,off,px:x,py:y,r:(service?31:39)*k});
  if(!off){
   spots.push({s,px:x,py:p.y-ht*.5,r:Math.max(45,ht*.55)});
-  if(passage)spots.push({s,px:x,py:p.y-86*p.k,r:46*p.k})
+  if(passage&&!s.road)spots.push({s,px:x,py:p.y-86*p.k,r:46*p.k})
  }
 }
 function incense(){
@@ -1358,6 +1534,32 @@ function scenery(){
   c.restore();
  }
 }
+// Local scale follows the native street projection. No second scene or hero sheet.
+function drawRide(p,height,passenger){
+ const bike=streetProps[5],dir=hero.dir||1
+ if(!bike?.naturalWidth||!window.V10Residents)return false
+ if(window.QBikeArt444?.rider?.(c,{x:p.x,y:p.y,height,hero:hero.id,face:dir,speed:+hero.running,t,passenger,reduce,wheel,turnBike}))return true
+ const k=height/136,bob=reduce||!hero.running?0:Math.sin(t*18)*1.45
+ c.save();c.translate(p.x,p.y);c.scale(k*dir,k)
+ oval(0,0,91,10,'#100a06ac')
+ c.save();c.translate(0,bob)
+ // Seated pose shared with the low stools. The lead retains the selected skin.
+ if(passenger!=null)window.V10Residents.draw(c,-42,-35,112,passenger,t,false,1,'ngoi')
+ c.save();c.beginPath();c.rect(-75,-230,176,182);c.clip()
+ drawLeader(c,'lead',9,-13,136*(window.V10Pho?.figure||1),1,t,'idle')
+ c.restore()
+ c.drawImage(bike,-88,-108,171,110)
+ c.restore()
+ if(hero.running&&!reduce){
+  glow(78,-69,42,22,'255,187,85',.28)
+  for(let j=0;j<4;j++){
+   const u=(t*1.9+j*.25)%1
+   oval(-78-40*u,-31-8*u,2+4*u,2+3*u,'rgba(196,186,137,'+(.5*(1-u))+')')
+  }
+ }
+ c.restore()
+ return true
+}
 function frame(state,dt){
  if(!low&&dt>0&&total<24){
   total++;slow+=dt>.043?1:0;
@@ -1371,26 +1573,76 @@ function frame(state,dt){
  if(view==='intro'&&g.intro<0){
   crossing(clamp(1+g.intro/5.6,0,1));c.restore();return
  }
- scenery();window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low,project});incense();if(!reduce&&!day)splashes();
+ scenery();
+ const rearStalls=[...(g.stalls||[])].sort((a,b)=>Number(['hq','shelter'].includes(b.id))-Number(['hq','shelter'].includes(a.id))); if(zone===0)for(const b of rearStalls)frontage(b);
+ let local=0;
+ for(const b of g.outlets||[])if(b.area===zone){
+  if(b.z<0)frontage(b);
+  local+=b.lv;
+ }
+ const level=(g.town?.level||0)+2*local;
+ const vehicles=zone===2?0:Math.ceil(level/5);
+ window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low,project,level,vehicles});
+ if(vehicles)traffic(vehicles);
+ incense();if(!reduce&&!day)splashes();
  if(g.dest&&view==='walk'){
   const p=project(g.dest.x,g.dest.z);oval(p.x,p.y,24+sin(t*7)*4,8,'#ffe2a6a8',2)
  }
- // Gateways sit on the far side of the walkable strip. Retain the original
- // walk target and holographic sign hit areas above actors.
+ // The street exits are open roads: roadside direction signs, no portal
+ // arch or doorway. Explicit ferries receive their existing navigation marker.
  if(view==='walk'&&window.Q16Gates)for(const s of g.spots||[]){
-  if(s.marker!=='passage')continue;
-  const p=project(s.x,s.z),k=p.k*.93;
-  if(p.x<-100*k||p.x>W+100*k)continue;
-  const kind=['iron','port','port','rift','drain'][s.to]||(s.id===4?'port':'iron');
-  c.save();c.translate(p.x,p.y);c.transform(k,s.x<0?.13*k:-.13*k,0,k,0,0);
-  window.Q16Gates.draw(c,kind,1,t);c.restore()
+  if(s.marker!=='passage'||!s.road)continue;
+  // Physical sign stands along the far sidewalk, well above the 132-unit
+  // human silhouette. Navigation target remains on the existing road edge.
+  const sign=s.sign||Math.sign(s.x),base=project(s.x-sign*82,-224),k=base.k;
+  if(base.x<-95*k||base.x>W+95*k)continue;
+  const px=base.x,py=base.y-166*k;
+  c.save();c.translate(px,base.y);c.scale(k,k);
+  line([-4,0,-4,-166,4,-166,4,0], '#211914',3,'#775c44');
+  line([-11,0,11,0], '#312316',3);
+  line([-2,-12,-2,-155], '#c29a5b',1.2);
+  c.restore();
+  window.Q16Gates.plaque(c,px,py,(sign<0?'‹ ':'')+s.name+(sign>0?' ›':''),Math.max(.88,k),203);
+  if(px>=20&&px<=W-20&&py>=65&&py<=H-30)spots.push({s,px,py,r:Math.max(44,64*k),roadSign:true});
  }
+ if(g.traffic?.density>0&&!reduce){
+  const n=Math.min(low||portrait?2:4,Math.ceil(g.traffic.density*4))
+  for(let j=0;j<n;j++){
+   const side=j%2?1:-1,x=side*((t*(99+j*7)+j*579+g.traffic.seed*18)%2440-1220),p=project(x,-231+j%2*18)
+   if(p.x< -120||p.x>W+120||Math.abs(x-hero.x)<115||Math.abs(x-g.shipJam)<165&&g.shipJam!=null)continue
+   c.save();c.translate(p.x,p.y);c.scale(side*p.k,p.k)
+   if(!window.QBikeArt444?.civilian?.(c,{index:j%2,t,speed:1})){
+    window.V10Residents?.draw(c,-3,-20,87,21+j,t,false,1,'ngoi')
+    c.drawImage(streetProps[5],-56,-71,112,72)
+   }
+   c.restore()
+  }
+ }
+ if(g.shipJam!=null)for(let i=-1;i<=1;i++)prop([11,g.shipJam+18*sin(t+i)+42*i,i*80,83]);
  const list=[{...hero,kind:'lead',h:streetHeight(hero.id)},...(g.npcs||[])];
+ const pets=window.QPetFollow444,petID=pets?.selected();
+ if(view==='walk'&&!g.ride&&!g.longMount&&petID){
+  const gap=pets.gap(petID),z=Math.max(-176,Math.min(180,hero.z+12)),face=hero.dir||1;
+  const opts=[{x:hero.x-face*gap,y:z},{x:hero.x+face*gap,y:z}];
+  g.pet444=pets.trail(g.pet444,petID,{x:hero.x,y:hero.z,dir:face},opts,dt,q=>Math.abs(q.x)<(petID==='long-mach-con'?900:1040)&&Math.abs(q.y)<200,g.cut);
+  if(g.pet444){const n=g.pet444;list.push({kind:'pet444',petID,x:n.x,z:n.y,dir:n.dir,running:n.moving,h:streetHeight(hero.id)})}
+ }else g.pet444=null;
+
  list.sort((a,b)=>a.z-b.z);
  for(const a of list){
   const p=project(a.x,a.z);
-  actor(a.kind,p,(a.h||128)*p.k,a.dir||1,a.running?'run':'idle',0,a.kind==='fish'?28+7*sin(t*3):0,a.index)
+  if(a.kind==='lead'&&g.longMount&&window.Q444LongMachDraft?.drawMount(c,p,a.h*p.k,a.dir,a.running,t))continue;
+  if(a.kind==='lead'&&g.ride&&drawRide(p,a.h*p.k,g.ride.index))continue;
+  if(a.kind==='pet444'){pets.draw(c,a.petID,p.x,p.y,(a.h||128)*p.k,a.dir,a.running,t,reduce);continue}
+  actor(a.kind,p,(a.h||128)*p.k,a.dir||1,a.running?'run':'idle',0,a.kind==='fish'?28+7*sin(t*3):0,a.index);
+  if(a.guard){
+   c.save();c.translate(p.x+17*p.k,p.y-a.h*p.k*.5);c.scale(p.k,p.k);
+   line([-11,-9,0,-13,11,-9,10,1,0,12,-10,1],'#291309',2,'#eeac4c');
+   line([-8,-6,0,-10,8,-6,6,0,0,6,-6,0],null,0,'#234b3e');
+   oval(0,-3,2,4,'#fffada');c.restore()
+  }
  }
+ for(const b of g.outlets||[])if(b.area===zone&&b.z>0)frontage(b);
  for(const o of objects)if(o[2]>=300)prop(o);
  if(!reduce)particles();
  if(view==='walk')(g.spots||[]).forEach(marker);

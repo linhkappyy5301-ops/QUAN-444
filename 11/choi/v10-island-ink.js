@@ -64,13 +64,15 @@
      path(P,'M11 52L25 26L53 10L39 39Z',K,2.5)+path(R,'M25 26L53 10L39 39Z',K,2)+dot(32,32,3,K),
    exit:path(P,'M10 11L17 9L54 49L48 54ZM12 48L48 8L55 13L15 56Z')
  };
+ art.dan144=art.compass991;art.album=art.book;art.sau444=art.crew;
  const svg=(kind,stamp)=>'<svg xmlns="http://www.w3.org/2000/svg" class="cut107" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false" fill="none" stroke="none" stroke-linejoin="round" stroke-linecap="round">'+
    (stamp?rim:'')+art[kind]+'</svg>';
  // Captions stay visible even on touch screens. Keep the original longer
  // descriptions, action names and available shortcuts on the native buttons.
  const captions={mission:'Săn quái',goals:'Xem thưởng',book:'Nhật ký',
-   crew:'Kiếm tiền',forge:'Tăng sức'};
+   crew:'Kiếm tiền',album:'Hồ sơ quái',sau444:'Chú Sáu',forge:'Tăng sức'};
  // The letter dispatched by the eye carries the same seal as the map.
+ globalThis.V10BuildMark=()=>svg('build143',false);
  globalThis.V10DispatchSeal=()=>svg('mission',true);
  function print(){
    const root=island.open&&island.querySelector('.home86');

@@ -113,7 +113,7 @@
   ['lan-go-cua',0,2,1,'người','Mở QUÁI! lêDUY để nhận áo Chợ Tắt Đèn.',()=>+hero(0)],
   ['rap-deo-vai',1,2,1,'người','Mở Khứa Dũng để nhận áo Chợ Tắt Đèn.',()=>+hero(1)],
   ['dieu-ca-nguoc-gio',2,2,1,'người','Mở Phương Linh để nhận áo Chợ Tắt Đèn.',()=>+hero(2)],
-  ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào B3 hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
+  ['hip-hop',0,0,3,'kèo','Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm trong phố.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,3,'mẫu','Thu 3 vật chứng hoặc mẫu quái rơi trong hợp đồng.'],
   ['linh-bang',2,0,6,'lọ','Nhặt 6 tiêu bản trong hợp đồng.'],
   ['hac-hoa',0,1,2,'kèo','QUÁI! lêDUY dẫn đội thắng 2 hợp đồng.'],
@@ -129,7 +129,7 @@
   [legends.knife,3,3,2,'kèo S','Thiện dẫn đội, 1 lần phi dao trúng từ Ẩn mình.'],
   [jet,3,3,sorties.length,'phi vụ','Én Siêu Thanh · Cánh phản lực plasma'],
   [legends.lantern,4,3,2,'kèo S','Khang dẫn đội, Lên đèn trúng quái dính bướm khi còn xác.'],
-  ['ben-cang',0,4,12,'mốc','Công tuần hoặc việc tuần: tối đa 3 mốc mỗi tuần. Thắng kèo S: thêm 1.',port],
+  ['ben-cang',0,4,12,'mốc','Công tuần hoặc việc tuần. Hoặc giúp 4 người ở bến, câu 3 con mỗi loài và nuôi Cá bóng kính trưởng thành.',port],
   ['trang-non',2,4,6,'mốc','Thu đủ tiêu bản. Tính cả mẫu lặp.',moon],
   ['xuan-ve',0,4,2,'kèo S','QUÁI! lêDUY dẫn đội và hóa quái mỗi kèo.'],
   [fate,0,5,lamps.length,'đèn','Ánh đèn hy vọng · Hóa thân sáu tay'],
@@ -161,7 +161,9 @@
  const wardrobeKeys=['names','dungNames','linNames','thienNames','khangNames','dacolNames'];
  function progress(row){
   const [id,,,need,,,read]=row;
-  return number(read?read():marks[id],need);
+  const normal=number(read?read():marks[id],need);
+  const lived=id==='ben-cang'&&LD.ben444?.v===1&&Array.isArray(LD.ben444.log)&&LD.ben444.log.slice(0,4).every(n=>n>=3)&&LD.ben444.help===15&&LD.ben444.pet===3;
+  return lived?need:normal;
  }
  function outfit(id){
   const row=bySkin.get(id);if(!row)return null;

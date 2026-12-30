@@ -34,7 +34,7 @@ const EVT={rival:'Có đội khác tranh công',cache:'Có kho đồ giấu',mut
 const MOD={thuong:null,tinhnhue:{name:'DỊ THỂ TINH NHUỆ',desc:'Quái +12% · Tiền +20%'},nhieutt:{name:'NHIỀU TIÊU BẢN',desc:'Thu thêm 1 tiêu bản · Tiền +10%'}};
 const pickW=list=>{let s=list.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const [k,w] of list){if((r-=w)<0)return k}return list[list.length-1][0]};
 const capOf=r=>Math.min(6,r+H.above);
-function weights(r){const cap=capOf(r),out=[];for(let k=0;k<=cap;k++){const w=H.offset[String(k-r)]||0;if(w>0)out.push([k,k===6?w*H.rareS:w])}
+function weights(r){const cap=capOf(r),out=[];for(let k=0;k<=cap;k++){const w=H.offset[String(k-r)]||0;if(w>0)out.push([k,k===6?w*H.rareS*(W.QRank992?.eligible?.().some(i=>W.QRank992.progress(i).count===5)?1:.02):k===5?w*.7:w])}
  // người chơi hạng thấp: hạng F luôn có mặt trong bảng xác suất
  if(!out.length)out.push([0,1]);return out}
 function chance(r){const w=weights(r),s=w.reduce((a,b)=>a+b[1],0);const o={};for(const [k,v] of w)o[R[k]]=v/s;return o}
@@ -203,30 +203,6 @@ function hand87(board,tier){
  if(old&&old.shift===shift)return old.cards;
  const available=shift&&shift!=='Hết tuần';
  const cards=board.map(c=>({c,id:'hunt'}));
- if(available){
-  const special=board.filter(c=>c.a5==='fin'||c.song!=null||c.dem);
-  const regular=board.filter(c=>c.ri<=ldRank()+tier);
-  const pool=regular.length&&(!LD.completed||Math.random()<.78)?regular:board;
-  const keep=special.length?special:[ldRand(pool)];
-  // Keep story contracts. Four hands in five carry a second hunt.
-  if(keep.length===1&&board.length===3&&Math.random()<.8)
-   keep.push(ldRand(board.filter(c=>!keep.includes(c))));
-  // The cash contract pays more than the hunt displayed beside it.
-  // Carry the same reference into the game and its signed receipt.
-  const huntPay=Math.max(...keep.map(c=>c.coins));
-  const jobs=life.jobs86(tier,huntPay);
-  const slots=ldShuffle(board.map((c,i)=>keep.includes(c)?-1:i).filter(i=>i>=0));
-  // Two different professions, with delivery and leaflets sharing one draw.
-  const labour=jobs.filter(t=>t.i>=2),others=jobs.filter(t=>t.i<2);
-  if(labour.length)others.push(ldRand(labour));
-  let chosen=ldShuffle(others).slice(0,slots.length);
-  const key=list=>list.map(t=>t.id).sort().join('/');
-  if(chosen.length===2&&others.length>2&&key(chosen)===lastPair87){
-   chosen[1]=others.find(t=>!chosen.includes(t));
-  }
-  lastPair87=key(chosen);
-  chosen.forEach((t,n)=>{cards[slots[n]]={t,id:t.id,huntPay}});
- }
  // Only spend a destination on a hunt the player can actually pick. A
  // return from its brief uses the cached hand and keeps the same street.
  W.Q81Atlas?.locations(cards.filter(o=>o.id==='hunt').map(o=>o.c),W.Q80Director?.history);

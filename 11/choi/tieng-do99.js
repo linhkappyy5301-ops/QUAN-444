@@ -104,9 +104,10 @@
     limiter.threshold.value=-11; limiter.knee.value=7; limiter.ratio.value=7;
     limiter.attack.value=.003; limiter.release.value=.18;
     master.gain.value=0;
-    bus.connect(limiter); limiter.connect(master); master.connect(c.destination);
+    const soften=c.createBiquadFilter();soften.type='lowpass';soften.frequency.value=2550;soften.Q.value=.54;
+    bus.connect(soften).connect(limiter); limiter.connect(master); master.connect(c.destination);
     const room=c.createConvolver(), send=c.createGain(), wet=c.createGain();
-    room.normalize=false; room.buffer=ir; wet.gain.value=.54;
+    room.normalize=false; room.buffer=ir; wet.gain.value=.31;
     send.connect(room); room.connect(wet); wet.connect(bus);
     const pan=[];
     for(let i=0;i<7;i++) {
@@ -152,12 +153,12 @@
       playing=on;clearTimeout(sleep);
       const now=c.currentTime;
       const target=master.gain;target.cancelScheduledValues(now);
-      target.setTargetAtTime(on?.81:0,now,on?.045:.012);
+      target.setTargetAtTime(on?.24:0,now,on?.045:.012);
       if(on){
         if(c.state!=='running')c.resume().catch(()=>{});
         
       } else {
-        sleep=setTimeout(()=>{if(!playing&&c.state==='running')c.suspend().catch(()=>{})},92);
+        // Borrowed music context: never suspend it. Master gain alone mutes this bus.
       }
     }
     function fx(id) {
@@ -206,21 +207,22 @@
   window.QBell99={
     start(){
       try {
+        const shared=globalThis.Q4Music?._M?.ctx || (typeof ac==='undefined'?null:ac);
+        if(!shared)return;
+        if(engine&&context!==shared){engine.enable(false);engine=null}
         if(!engine){
-          const Audio=window.AudioContext||window.webkitAudioContext;
-          if(!Audio)return;
-          context=new Audio();
+          context=shared;
           if(context.state!=='running'&&!muted&&!paused)context.resume().catch(()=>{});
           engine=mix(context);
         }
         sync();
       } catch(_) {
-        if(context)try{context.close().catch(()=>{})}catch(_){}
+        // Never close the borrowed music context.
         engine=null;context=null;
       }
     },
     mute(on){muted=!!on;sync()},
     pause(on){paused=!!on;sync()},
-    fx(id){if(engine)engine.fx(id)}
+    fx(id){if(engine&&!document.hidden&&!(typeof mute!=='undefined'&&mute))engine.fx(id)}
   };
 })();

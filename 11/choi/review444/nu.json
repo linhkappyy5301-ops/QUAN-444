@@ -1,0 +1,148 @@
+{
+  "image": "nu.png",
+  "columns": 6,
+  "rows": 6,
+  "cell": [
+    384,
+    224
+  ],
+  "anchor": [
+    192,
+    200
+  ],
+  "scale": "heroHeightPx * 0.22 / 154",
+  "clips": {
+    "idle_R": {
+      "frames": [
+        0,
+        1
+      ],
+      "durationsMs": [
+        3100,
+        110
+      ]
+    },
+    "walk_R": {
+      "frames": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "durationsMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ]
+    },
+    "sit_R": {
+      "frames": [
+        8,
+        9
+      ],
+      "durationsMs": [
+        3100,
+        110
+      ]
+    },
+    "lie_R": {
+      "frames": [
+        10,
+        11
+      ],
+      "durationsMs": [
+        3100,
+        110
+      ]
+    },
+    "follow_R": {
+      "frames": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "durationsMs": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ]
+    },
+    "idle_L": {
+      "frames": [
+        18,
+        19
+      ],
+      "durationsMs": [
+        3100,
+        110
+      ]
+    },
+    "walk_L": {
+      "frames": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "durationsMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ]
+    },
+    "sit_L": {
+      "frames": [
+        26,
+        27
+      ],
+      "durationsMs": [
+        3100,
+        110
+      ]
+    },
+    "lie_L": {
+      "frames": [
+        28,
+        29
+      ],
+      "durationsMs": [
+        3100,
+        110
+      ]
+    },
+    "follow_L": {
+      "frames": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "durationsMs": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ]
+    }
+  }
+}

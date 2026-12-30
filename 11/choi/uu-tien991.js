@@ -50,8 +50,7 @@
   if(!forge&&level<paid)return plan('tree992','Chọn nhánh',
    'Còn '+(paid-level)+' tầng đã luyện. Chọn một nhánh cho mỗi tầng, miễn phí.',true);
   const gems=(forge?stats.crystals:skill.COST[n])-LD.crystals;
-  if(gems>0)return plan('mine992','Đào B3','Thiếu '+gems+' tiêu bản. Đào ở B3 để lấy tiêu bản'+
-   (G.Q82.skin('hip-hop')?' và một dấu tuần.':' và tiến tới bộ Hip Hop.'));
+  if(gems>0)return plan('mission','Nhận kèo săn','Thiếu '+gems+' tiêu bản. Săn quái và nhặt mẫu để luyện chiêu.');
   if(forge&&LD.coins<stats.coins)return plan('rice992','Giao cơm','Thiếu '+(stats.coins-LD.coins)+' xu để nâng chỉ số cho '+name+'. Nhận kèo để kiếm nhanh, giao cơm cũng có tiền.');
   if(forge)return plan('forge992','Nâng chỉ số','Dùng '+stats.coins+' xu và '+stats.crystals+' tiêu bản. '+G.Q999.gainText(i)+'.',true);
   return plan('tree992','Luyện chiêu','Đủ '+skill.COST[n]+' tiêu bản. Chọn một trong hai nhánh ở tầng '+(n+1)+'. Đổi nhánh ở Xưởng Sắt miễn phí.',true);
@@ -75,7 +74,7 @@
    return p;
   }
   // Waiting for the next chapter: any paid shift counts, so pick a useful one.
-  const progress=p.left?'Còn '+p.left+' buổi':'Đi săn',tail=p.id==='star'&&!p.left?'':' Mỗi kèo thắng hoặc việc lẻ là một buổi.';
+  const progress=p.left?'Còn '+p.left+' buổi':'Đi săn',tail=p.id==='star'&&!p.left?'':' Mỗi kèo thắng là một buổi.';
   const hunt={id:'story',title:p.name,progress,advice:p.todo+tail,action:'mission',cta:'Nhận kèo'};
   if(!drill||p.id==='star'&&!p.left||!drill.ready&&p.round%2===0)put(1000,hunt);
   else put(1000,{...hunt,hero:drill.hero,advice:p.todo+' '+(drill.ready?'Trước khi đi, nâng chỉ số cho '+cast[drill.hero]+'. ':'Buổi này nên kiếm đồ để nâng '+cast[drill.hero]+'. ')+drill.advice,action:drill.action,cta:drill.cta});
@@ -192,8 +191,8 @@
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
     const rice=owned(1)&&!P.skin('dung-hao');
-    action=rice?'rice992':'mine992';cta=rice?'Giao cơm':'Đào B3';
-    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(rice?' Giao cơm để tích cả Há Cảo.':' Săn ảnh, Đào B3 hoặc Làm thêm đều tính. Đào trúng còn cho tiêu bản luyện chiêu.');
+    action='rice992';cta='Giao cơm';
+    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(rice?' Giao cơm để tích cả Há Cảo.':' Hồ sơ săn ảnh và ca giao cơm trong phố đều tính.');
    }else if(id==='dung-hao'){
     action='rice992';cta='Giao cơm';
     advice='Giao cơm thành công thêm '+remaining(id)+' chuyến.'+(!P.skin('hip-hop')?' Mỗi chuyến cũng tính cho Hip Hop.':'');
@@ -245,7 +244,7 @@
   }
   if(s.clues<4){
    add(55,'case','Dấu tuần',s.clues+'/4 dấu',
-    'Thắng kèo săn hoặc xong việc lẻ để thêm một dấu. Còn '+(14-s.slot)+' lượt trong tuần.','mission','Xem kèo');
+    'Thắng kèo săn để thêm một dấu. Còn '+(14-s.slot)+' lượt trong tuần.','mission','Xem kèo');
   }
   if(next[stage])add(stage===5?93:68,'ferry','Săn thủy quái',(stage-2)+'/4 chặng',
    next[stage]+(stage===5?' Hạ Cá Nuốt Chuông rồi đánh Long Đò.':' Vào phố không tốn lượt.'),

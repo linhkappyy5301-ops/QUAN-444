@@ -129,7 +129,7 @@ function support(i){
  else if(i===2){const tint=globalThis.Q59FX?.cosmetic?.(i);shield=5;for(let e of targets(p,190)){e.stun=e.frozen=e===boss?1.8:3.4;Q30He.tag(e);burst(e.x,e.y,tint?.[2]||Q30He.color('#d7f6ff'),12)}ring(p.x,p.y,tint?.[0]||Q30He.color('#d8f3ff'),170,.75);toast('THẠCH ANH TRẮNG · KHIÊN + '+Q30He.words());sound(880,.27,'sine',.06)}
  else{for(let e of targets(p,145))e===boss?hitBoss(48,false):hitEnemy(e,39,false);ring(p.x,p.y,globalThis.Q59FX?.cosmetic?.(0)?.[0]||'#bdff64',135,.4);toast('QUÁI! lêDUY · ĐỘT KÍCH');sound(210,.17,'sawtooth',.05)}
 }
-function hurt(n){if(globalThis.Q18Duy?.guard(n))return;if(player.dash>0&&n>0)globalThis.Q76Beat?.contact();if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1));globalThis.Q75?.enemyDamage(n);
+function hurt(n){if(globalThis.Q18Duy?.guard(n))return;if(player.dash>0&&n>0)globalThis.Q76Beat?.contact();if(player.inv>0||player.dash>0||mode!=='play'||player.z>38)return;if(shield){shield=0;player.inv=.65;ring(player.x,player.y,'#e7f6ff',50,.4);toast('KHIÊN ĐÃ CHẶN ĐÒN');return}if(n>0&&globalThis.QCanh144?.block())return;let p=party[active];n=Math.round(n*ldDifficulty()*(ldHas('armor')?.7:1)*(globalThis.QCanh144?.taken()??1));globalThis.Q75?.enemyDamage(n);
  const before=p.hp;
  p.hp=Math.max(0,before-n);
  globalThis.Q1393HP?.record(p,before,'hit');
@@ -180,7 +180,7 @@ function collect(){let p=player;for(let c of crystals)if(!c.got&&pickupReach1425
   h.got=true;
   if(missing){
    const before=lead.hp;
-   lead.hp=Math.min(lead.maxhp,before+(h.heal||30));
+   lead.hp=Math.min(lead.maxhp,before+Math.round((h.heal||30)*(globalThis.QCanh144?.aid()||1)));
    globalThis.Q1393HP?.record(lead,before,'pickup');
    toast('HỒI PHỤC +'+Math.round(lead.hp-before)+' HP');
   }else globalThis.Q4J?.num(h.x,h.y,68,'ĐẦY MÁU','#88e5bb',false);
@@ -323,7 +323,7 @@ const sweepShots76=(()=>{
 // snare modifiers are applied to c.speed by the movement wrappers.
 function pace72(c){return c.speed*1.36*(over?1.16:1)*(ldHas('speed')?1.16:1)}
 function update(dt){elapsed+=dt;areaTime+=dt;gameTime+=dt;let p=player,c=party[active];ldTick(dt);if(mode!=='play')return;
- if(toastTimer>0&&(toastTimer-=dt)<=0)$('notice').style.opacity=0;for(let k of ['inv','dash','attack'])p[k]=Math.max(0,p[k]-dt);dashCD=Math.max(0,dashCD-dt);atkCD=Math.max(0,atkCD-dt);scanCD=Math.max(0,scanCD-dt);let prev=over;over=Math.max(0,over-dt);if(prev&&!over)toast('TRỞ VỀ DẠNG CƠ BẢN');buffs=buffs.map(t=>t-dt).filter(t=>t>0);shield=Math.max(0,shield-dt);flash=Math.max(0,flash-dt);supportCD=supportCD.map(t=>Math.max(0,t-dt));summons=summons.filter(s=>(s.t+=dt)<s.max);shake=Math.max(0,shake-dt);c.energy=Math.min(100,c.energy+dt*18*(ldHas('energy')?1.6:1));supports().forEach((i,k)=>{if(i===1&&(keys['support'+k]||keys[String(k+1)]))support(i)});
+ if(toastTimer>0&&(toastTimer-=dt)<=0)$('notice').style.opacity=0;for(let k of ['inv','dash','attack'])p[k]=Math.max(0,p[k]-dt);dashCD=Math.max(0,dashCD-dt);atkCD=Math.max(0,atkCD-dt);scanCD=Math.max(0,scanCD-dt);let prev=over;over=Math.max(0,over-dt);if(prev&&!over)toast('TRỞ VỀ DẠNG CƠ BẢN');buffs=buffs.map(t=>t-dt).filter(t=>t>0);shield=Math.max(0,shield-dt);flash=Math.max(0,flash-dt);supportCD=supportCD.map(t=>Math.max(0,t-dt));summons=summons.filter(s=>(s.t+=dt)<s.max);shake=Math.max(0,shake-dt);c.energy=Math.min(100,c.energy+dt*(18*(ldHas('energy')?1.6:1)+(globalThis.QCanh144?.regen()||0)));supports().forEach((i,k)=>{if(i===1&&(keys['support'+k]||keys[String(k+1)]))support(i)});
  let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let mag=Math.hypot(sx,sy);
  let dx=IX*sx-IY*sy,dy=IY*sx+IX*sy,dd=Math.hypot(dx,dy);if(dd>.08){dx/=Math.max(1,dd);dy/=Math.max(1,dd);if(!p.dash){p.dx=dx/(Math.hypot(dx,dy)||1);p.dy=dy/(Math.hypot(dx,dy)||1);if(Math.abs(sx)>.08)p.face=sx<0?-1:1}}else{dx=dy=0}// Only the held repeat needs a target. A fresh key/touch and a buffered tap
  // still go through the normal wind-up, even in an empty street.
@@ -983,13 +983,14 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
  for(let k=0;k<8;k++){let x=80+(k%4)*450,y=k<4?316:779;add(x,y,()=>streetProp(x,y,k));}
  for(let c of crystals)if(!c.got)add(c.x,c.y,()=>drawCrystal(c,t));for(let s of specimens)if(!s.got)add(s.x,s.y,()=>drawSample(s,t));
  globalThis.Q78Album?.draw(add,t);
+ globalThis.QCanh144?.draw(add,t);
  for(let h of heals)if(!h.got)add(h.x,h.y,()=>streetKit60.heal(h,t));
  if(globalThis.Q61?.canTalk())for(let l of ldLocations)add(l.x,l.y,()=>{let q=pr(l.x,l.y,5);shadow3(l.x,l.y,15);ctx.strokeStyle=ldUsed.has(l.id)?'#89847a':l.color;ctx.lineWidth=1.5;ctx.strokeRect(q[0]-9,q[1]-9,18,18);label(l.x,l.y,19,ldUsed.has(l.id)?'✓':'E',l.color,11);if(dist(l,player)<115)label(l.x,l.y,34,l.name,l.color,12)});
  if(ldAccepted)add(EXIT.x,EXIT.y,()=>drawGate25(t));
  for(let e of enemies)if(!e.dead)add(e.x,e.y,()=>mob25(e,t));
  if(boss&&!boss.dead)add(boss.x,boss.y,()=>drawBoss25(boss,t));
  if(ldRival&&ldRival.state!=='departed'&&(ldRival.state!=='pending'||globalThis.Q61?.canTalk())){let r=ldRival;add(r.x,r.y,()=>{let q=pr(r.x,r.y);shadow3(r.x,r.y);sprite('rival',q[0],q[1],68,r.face);label(r.x,r.y,81,r.state==='ally'?'ĐỒNG MINH':r.state==='race'?'ĐỐI THỦ':'KÍNH GỈ · E','#ffd090',11)})}
- globalThis.Q72Duo?.queueAlly?.(add);globalThis.h77queue?.(add);
+ globalThis.Q72Duo?.queueAlly?.(add);globalThis.h77queue?.(add);globalThis.QPetFollow444?.hunt(add,t);
  for(let a of summons)add(a.x,a.y,()=>drawPerson(a.i,a,t));queue.push({d:leader,fn:()=>drawPerson(active,player,t,true)});
  globalThis.Q90Canal?.border(queue,t);
  globalThis.Q21Street?.gantry(queue);

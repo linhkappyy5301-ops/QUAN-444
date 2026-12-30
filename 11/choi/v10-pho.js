@@ -427,10 +427,13 @@
    if(!G.V10Residents)return;
    // Let the working residents be readable. Avoid doubling the existing
    // anonymous street traffic in these two districts.
-   const n=zone===1||zone===3?(small?6:10):(small?8:16);
+   const base=zone===1||zone===3?(small?6:10):(small?8:16);
+   const n=base+Math.ceil((s.level||0)/(small?4:2.5));
+   ambientStats.walkers=n;ambientStats.vehicles=s.vehicles||0;
    for(let i=0;i<n;i++){
     const dir=i%2===0?1:-1;
-    const pos=w*.5+((i*451+12000+t*dir*(i%3*7+24))%3000-1500-x)*.774*zoom;
+    const distance=(i*451+t*dir*(i%3*7+24))%3000;
+    const pos=w*.5+((distance+3000)%3000-1500-x)*.774*zoom;
     if(pos< -70||pos>w+70)continue;
     const y=p+(i%3*7+8)*k,ht=(58+i%4*4)*k;
     shine(c,pos,y,20,5,'#070602cf');

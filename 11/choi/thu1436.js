@@ -16,9 +16,9 @@
  ]],
  ['Đảo 444',[
   ['keo','Chọn kèo','','Nhận kèo F','Bắt đầu bằng kèo hạng F.','Thắng 2 kèo săn để mở Phương Linh.'],
-  ['gio','Một ngày trên đảo','','Đi săn','Mỗi ngày có một buổi sáng và một buổi tối.','Hết buổi sáng. Tối nay làm việc lẻ nhé!'],
-  ['dau','Công tuần','','Đóng dấu','Thắng kèo hoặc làm việc lẻ để lấy dấu.','Đủ 4 dấu! Chọn xu hoặc tiêu bản.'],
-  ['truyen','Mắt Xanh','','Mở sổ','Xem chương hiện tại và việc cần làm.','Theo chỉ dẫn để tiến tới ngày 28.'],
+  ['gio','Một ngày trên đảo','','Đi săn','Mỗi ngày có một buổi sáng và một buổi tối.','Hết buổi sáng. Ghé phố hoặc săn tiếp.'],
+  ['dau','Công tuần','','Đóng dấu','Thắng kèo săn để lấy dấu.','Đủ 4 dấu! Chọn xu hoặc tiêu bản.'],
+  ['truyen','Mắt Xanh','','Mở sổ','Hạ Mắt Xanh trước khi nó nuốt cả đội.','Có 28 ngày. Xem bước tiếp ở Lối về.'],
   ['ket','Sau trận','','Kèo tiếp','Muốn săn tiếp hay về đảo để rèn?','Kèo mới đã sẵn sàng.'],
   ['muc','Nhiệm vụ','','Xem quà','Làm đủ 3 việc ngày hoặc 3 việc tuần.','Quà tự vào túi khi đủ việc.']
  ]],
@@ -38,15 +38,9 @@
   ['mau','Tiêu bản S+','','Gắn Sao rơi','Hạ Sao Băng Xé Trời khi có đồng hồ 30 giây.','Gắn mẫu để dùng chiêu Sao rơi!'],
   ['mo','Mở ô thứ hai','','Mở ô I','Xong nhiệm vụ ngày hoặc tuần để có lượt mở.','Dùng xu và lượt mở để có thêm một chiêu.']
  ]],
- ['Việc lẻ',[
-  ['photo','Săn ảnh','','Chụp','Chụp lúc con quái vào giữa khung.','Đúng nét! Săn ảnh giúp giảm giá tiệm ảnh.'],
-  ['mine','Đào B3','','Đào ô sáng','Cách 1 bước. Chỉ tính ngang và dọc.','Trúng mạch! Bạn tìm thấy tiêu bản.'],
-  ['rice','Giao cơm','','Giao cơm','Đến cờ vàng rồi chọn Giao cơm.','Giao xong! Mở cơ hội xây quán miễn phí.'],
-  ['leaf','Phát tờ rơi','','Đưa tờ rơi','Tờ rơi sạp vải. Ai muốn mua lụa?','Đúng khách! Phát tờ rơi để kiếm xu.']
- ]],
- ['Dạo phố',[
+ ['Vào phố',[
   ['pho','Người quen','','Bắt chuyện','Tìm dấu ! để nhận việc.','Đến gần rồi chạm biểu tượng hoặc bấm E.'],
-  ['xay','Xây phố','','Dựng quán','Giao cơm rồi vào Xây phố.','Quán đầu tiên đã mở cửa!'],
+  ['xay','Xây phố','','Dựng quán','Giao cơm rồi Vào phố → Xây phố.','Đã mở Cơm sườn! Dựng Chốt gác để thuê người.'],
   ['bai','Bàn bài','','Chọn thủ','Còn 2 EN. Chọn thẻ vừa sức để thủ.','Đỡ được đòn! Thắng lượt này lấy 1 điểm.'],
   ['radio','Radio 444','','Bật đài','Trên đảo, chọn Thêm → Radio 444.','Chọn Bài khác để chuyển bài.'],
   ['boss','Săn trùm','','Phản công','Né vòng báo đòn, đánh lúc trùm nghỉ.','Thử lại cùng kèo để vượt mốc cũ.']
@@ -61,7 +55,7 @@
   if(!pool.has(k)){const im=new Image();pool.set(k,im);im.src=G.ThuFiles?.[k]||'assets/'+k}
   return pool.get(k)
  };
- const backgrounds=['ban71/z3b.webp','ban71/z0a.webp','xuan-ve.webp','xuan-ve.webp','ban71/z2a.webp','ban71/z1b.webp'];
+ const backgrounds=['ban71/z3b.webp','ban71/z0a.webp','xuan-ve.webp','xuan-ve.webp','ban71/z1b.webp'];
  const bodies=['human-idle.png','dung-new.png','linh-new.png','duy-idle.png'];
  const timers=new WeakMap();
  function scene(cv,a,time,phase,done,still){
@@ -272,7 +266,7 @@
    }else{
     dude(0,108,215,126);rect(200,194-p*87,188,p*87,'#59311a',brass);
     for(let i=0;i<6;i++)rect(188+35*i,163-p*92,35,34,i%2?'#a6311c':'#e5be7f',ink);
-    if(done){say(292,143,'CƠM TẤM',sand,29);spark(316,81)}
+    if(done){say(292,143,'CƠM SƯỜN',sand,29);spark(316,81)}
    }
   }else if(id==='dau'){
    for(let i=0;i<4;i++){const x=87+i*100;oval(x,129,40,40,ink,brass,4);if(i<3||p)tick(x,129);else arrow(x,116+aY,sand)}

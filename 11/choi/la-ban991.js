@@ -67,8 +67,8 @@
   if(page==='list'){
    html='<section class="tasks991">'+jobs.map((o,i)=>'<button data-focus="pick'+i+'"><b>'+safe(o.title)+'</b><span>'+safe(o.progress)+' ›</span></button>').join('')+'</section>'+btn('return','Trở lại');
   }else if(page==='stats'){
-   html='<h3>'+cl+'/4 dấu tuần</h3><p>Thắng kèo hoặc làm việc lẻ được 1 dấu. Đủ 4 dấu, chọn tiền hoặc tiêu bản. Kèo sau tăng 10% sát thương.</p>'+
-    '<h3>Việc lẻ</h3><p>Giao cơm hoặc phát tờ rơi để kiếm xu. Săn ảnh hoặc đào B3 để lấy tiêu bản.</p>'+
+   html='<h3>'+cl+'/4 dấu tuần</h3><p>Thắng kèo săn được 1 dấu. Đủ 4 dấu, chọn tiền hoặc tiêu bản. Kèo sau tăng 10% sát thương.</p>'+
+    '<h3>Vào phố</h3><p>Ghé Cô Tư giao cơm, Bến Hàm Cá săn ảnh hoặc Hẻm cơ khí đào đá. Dạo phố không tốn lượt săn.</p>'+
     ''+btn('return','Về nhiệm vụ','go991');
   }else{
    html='<article><small>'+safe(task.progress)+(task.hero!=null?'   /   '+safe(people[task.hero]):'')+'</small><h3>'+safe(task.title)+'</h3><p>'+safe(task.advice)+'</p></article>'+
@@ -103,12 +103,12 @@
    action:'Vào sân tập',run:()=>startPractice(root)}];
   const state=life.read(),night=state.slot%2,task=chosenTask(),cl=Math.min(4,state.clues);
   return [
-   {target:at('#clock25'),tag:'Đích đến',title:'Cốt truyện',
-    body:'Mở <b>Cốt truyện</b> để xem cách gặp Mắt Xanh.'},
+   {target:at('#clock25'),tag:'Đích đến · 28 ngày',title:'Hạ Mắt Xanh',
+    body:'Qua từng chương để thoát trước khi nó nuốt cả đội. Mở <b>Lối về</b> để xem bước kế.'},
    {target:at('.shift72'),tag:'Lịch mỗi ngày',title:night?'Còn 1 lượt tối':'2 lượt mỗi ngày',
-    body:'Mỗi buổi săn quái hoặc làm một việc lẻ.'+(G.Q75.unlocked(2)?'':' Thắng 2 kèo Săn quái, Linh tự vào đội.')},
-   {target:at('[data-life=street99]'),tag:'Dạo phố miễn lượt',title:'Dấu ! trên phố',
-    body:'Ghé miếu lấy lộc, gõ chuông gọi đò. Mỗi lần <b>săn thủy quái</b> tốn một buổi.'},
+    body:'Mỗi buổi chọn kèo săn; ghé phố để khám phá.'+(G.Q75.unlocked(2)?'':' Thắng 2 kèo Săn quái, Linh tự vào đội.')},
+   {target:at('[data-life=street99]'),tag:'Vào phố miễn lượt',title:'Xây phố',
+    body:'Chọn <b>Xây phố</b>. Khu bảo hộ giúp dân đánh phụ. Dựng Chốt gác để thuê người.'},
    {target:at('.case86'),tag:'Theo dõi tiến độ',title:'Việc tiếp theo',
     body:'<b>'+safe(task.title)+'</b> · '+safe(task.progress)+'. Chạm để xem việc cần làm.',
     action:'Xem nhiệm vụ',run:()=>{skip();showTasks(root)}}
@@ -122,6 +122,7 @@
   button.onclick=()=>{mode991='intro';const how=root.querySelector('[data-life=guide92]');if(how&&G.QThu1436)how.click();else G.Q78Tour.start()};
   root.querySelector('.shift72')?.before(button);
   showCard(root);
+  G.QDan144?.hint(root);
   const v=life.read();
   if(!phase&&(LD.completed||v.slot||v.week>1||LD.training80==='done'||LD.training80==='skipped'))skip();
   // The compass is an explicit option. Resume only a lesson already in progress.

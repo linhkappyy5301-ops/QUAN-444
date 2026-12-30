@@ -1,0 +1,101 @@
+{
+  "image": "gate.png",
+  "name": "Hàm Sập",
+  "status": "concept",
+  "columns": 5,
+  "rows": 4,
+  "cell": [
+    384,
+    320
+  ],
+  "anchor": [
+    192,
+    298
+  ],
+  "heightRatio": 0.36,
+  "referenceHeight": 162,
+  "clips": {
+    "idle_R": {
+      "frames": [
+        0,
+        1
+      ],
+      "durationsMs": [
+        560,
+        490
+      ],
+      "loop": true
+    },
+    "move_R": {
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true
+    },
+    "action_R": {
+      "frames": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "durationsMs": [
+        120,
+        125,
+        410,
+        145
+      ],
+      "loop": false
+    },
+    "idle_L": {
+      "frames": [
+        10,
+        11
+      ],
+      "durationsMs": [
+        560,
+        490
+      ],
+      "loop": true
+    },
+    "move_L": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loop": true
+    },
+    "action_L": {
+      "frames": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "durationsMs": [
+        120,
+        125,
+        410,
+        145
+      ],
+      "loop": false
+    }
+  }
+}

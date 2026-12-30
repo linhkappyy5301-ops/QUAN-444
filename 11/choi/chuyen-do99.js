@@ -11,9 +11,9 @@
  // remain connected even before the water crossing opens.
  const roads=[[3,1],[4,0],[1],[4,0],[1,3]];
  const gigs={
-  2:{id:2,x:988,z:-52,h:68,title:'Ra bến',verb:'Ra bến',marker:'passage',main:true},
+  2:{id:2,x:988,z:-52,h:68,title:'Ra bến',verb:'Ra bến',marker:'passage',road:true,sign:1,to:1,name:places[1],main:true},
   3:{id:3,x:190,z:-240,h:154,title:'Gõ chuông gọi đò',verb:'Vào miếu',marker:'shrine',main:true},
-  4:{id:4,x:947,z:-65,h:130,title:'Qua sông',verb:'Lên đò',marker:'passage',main:true},
+  4:{id:4,x:947,z:-65,h:130,title:'Qua sông',name:'Bến Cửa Mang · đò',verb:'Lên đò',marker:'passage',main:true},
   5:{id:5,x:260,z:-68,h:132,title:'Săn hai thủy quái',verb:'Nhận kèo',marker:'quest',main:true}
  };
  const locals=[
@@ -23,7 +23,7 @@
   [[3,-570,-99,'Hỏa','hq'],[1,240,-122,'Cô Tư','rice'],[6,648,120,'Bé Tí','kid']],
   [[8,-615,-112,'Tín Vá Vỏ','upgrade'],[10,307,76,'Dì Hạnh','gear'],[2,712,-90,'Ông Ốc','mechanic']]
  ];
- const label={rice:'Quán cơm',skin:'Trang phục',radio:'Trạm radio',gear:'Kho đồ',hq:'Trụ sở',upgrade:'Xưởng Sắt',kid:'Hỏi đường',mechanic:'Hỏi chuyện',scrap:'Hỏi chuyện',an:'Trạm săn'};
+ const label={rice:'Quán cơm',skin:'Trang phục',radio:'Trạm radio',gear:'Kho đồ',hq:'Trụ sở',upgrade:'Xưởng Sắt',kid:'Hỏi đường',mechanic:'Xem xe máy',scrap:'Hỏi chuyện',an:'Trạm săn'};
  const streets=[0,3,4,1,2];
  const openZone=n=>streets.includes(n)&&(n!==2||s.stage>=5);
  function zone(n){
@@ -33,7 +33,7 @@
  function stamp(){return (g.zone===2?'0 giờ':g.day?'Buổi sáng':'Buổi tối')+'  ·  '+places[g.zone]}
  function travel(n,at=0){
   if(!openZone(n))return;
-  zone(n);h.x=at>0?-815:at<0?818:-874;h.z=32;h.dir=at<0?-1:1;g.cut=true;
+  g.longMount=false;zone(n);h.x=at>0?-815:at<0?818:-874;h.z=32;h.dir=at<0?-1:1;g.cut=true;
   walk();fx('chime')
  }
  const boats=[[-60,99],[-374,84],[-514,90]].map(([x,z],i)=>({x,z,extra:true,id:10+i}));
@@ -63,7 +63,7 @@
   if($('doKnob'))$('doKnob').style.transform='';
  }
  function set(view){
-  stop();g.view=view;root.dataset.view=view;
+  stop();if(view!=='walk')g.longMount=false;g.view=view;root.dataset.view=view;
   if(view!=='talk')g.look=null;
   $('doCard').hidden=view!=='menu';
   $('doHUD').hidden=view!=='walk';
@@ -71,21 +71,115 @@
   if(view!=='menu')$('doPaper').replaceChildren();
   if(view==='walk')$('doCanvas').focus({preventScroll:true});
  }
+ let addLocal;
+ // The two blocks share the same address order as the planner. The shrine
+ // between them and both exits retain their original walk and tap targets.
+ const sites=[-867,-682,-497,-312,34,278,524,772];
+ // Extra concessions face the market across the road. Elsewhere the
+ // rear sidewalk is clear, leaving the ferry, hunt and shrine unobstructed.
+ const outlets=[[-530,190,615],[-402,-99,590],[-435,-80,586],[-770,34,492],[-399,64,502]];
+ function town(){
+  const city=G.QPho143,lots=city?.read()||[],status=city?.status();
+  g.stalls=[];g.outlets=[];g.town=status||{level:0,guards:[]};
+  const build=$('doBuild');build.hidden=!status;
+  if(!status)return;
+  build.querySelector('small').textContent=g.zone?'Dịch vụ':status.ready?'Nhận quà':status.level?'Cấp '+status.level:'Mở hàng';
+  build.classList.toggle('prize',!g.zone&&!!status.ready);
+  for(const [area,row] of (status.services||[]).entries()){
+   if(!openZone(area))continue;
+   for(const [lot,b] of row.entries()){
+    if(!b)continue;
+    const item=city.services[area].find(v=>v.id===b.id);
+    if(!item)continue;
+    const site={marker:'lot',area,x:outlets[area][lot],z:area===0?288:-260,
+     lot,id:b.id,art:item.art,lv:b.lv,name:item.name,verb:'Dịch vụ '+(lot+1)};
+    if(area===g.zone)g.spots.push(site);
+    g.outlets.push(site);
+   }
+  }
+  for(const [lot,b] of lots.entries()){
+   if(!b)continue;
+   const index=city.shops.findIndex(v=>v.id===b.id);
+   if(index<0)continue;
+   const shop=city.shops[index];
+   const site={marker:'lot',x:sites[lot],z:-260,lot,index,id:b.id,lv:b.lv,name:shop.name,verb:'Xem '+shop.name};
+   g.stalls.push(site);
+   if(g.zone===0)g.spots.push(site);
+  }
+  if(g.zone!==0)return;
+  // Leave the front of A2 clear when Cô Tư's stall opens.
+  if(lots[1]){
+   for(const obj of [...g.spots,...g.npcs]){
+    if((obj.index===1&&obj.kind==='citizen')||obj.id==='rice')obj.x=-590;
+   }
+  }
+  const watch=g.stalls.find(b=>b.id==='watch');
+  if(!watch)return;
+  for(const guard of status.guards){
+   // Bạc already runs the wardrobe here. Keep that interaction intact.
+   const old=g.npcs.find(n=>n.index===guard.index);
+   if(old){old.guard=true;continue}
+   const x=watch.x+(guard.id==='oc'?-62:62);
+   const z=Math.abs(x-(lots[1]?-590:-683))<75?60:-153;
+   g.npcs.push({guard:true,kind:'citizen',index:guard.index,x,z,h:124});
+   g.spots.push({id:'guards',marker:'service',name:guard.name,x,z,h:124,verb:'Canh phố'});
+  }
+ }
+ function visitSite(lot,area){
+  if(area!=null&&!openZone(area))return;
+  zone(area??0);
+  h.x=(area==null?sites[lot]:outlets[area][lot])-(area===0?85:53);
+  h.z=18;h.dir=1;g.cut=true;walk();
+  g.showLot=lot;g.showArea=area;g.showUntil=g.clock+3;
+  if(!s.tipsOff&&storageOK){
+   $('doTip').hidden=false;$('doTip').textContent='Chạm biển hiệu để xem và nâng cấp.';
+  }
+ }
+ function openBuild(prefer,lot){
+  if(!active()||g.view!=='walk'||$('pho143')?.open||!G.QPho143)return false;
+  const city=G.QPho143,before=city.read(),generation=sceneGen;
+  stop();
+  city.open(prefer||(g.zone?'services':undefined),lot,g.zone);
+  const panel=$('pho143');
+  if(!panel?.open)return false;
+  panel.addEventListener('close',()=>{
+   if(!active()||generation!==sceneGen)return;
+   const lots=city.read(),after=city.status();
+   for(const [area,row] of (after.services||[]).entries()){
+    if(!openZone(area))continue;
+    const slot=row.findIndex((b,i)=>{
+     const prior=g.town.services?.[area]?.[i];return b&&(b.id!==prior?.id||b.lv!==prior?.lv);
+    });
+    if(slot>=0){visitSite(slot,area);return}
+   }
+   let target=lots.findIndex((b,i)=>b&&(b.id!==before[i]?.id||b.lv!==before[i]?.lv));
+   if(g.town.guards.length!==after.guards.length)target=lots.findIndex(b=>b?.id==='watch');
+   if(target>=0)visitSite(target);else walk();
+  },{once:true});
+  return true;
+ }
  function cast(){
   const here=g.zone,chapter=route(s.stage),onQuest=here===chapter&&s.stage!==7;
   g.npcs=[];g.spots=[];
+  if(here===1&&G.QBen444?.enterFishing)g.spots.push({id:'fish444',x:45,z:-213,h:85,marker:'service',name:'Bến Hàm Cá · Câu cá',verb:'Đi câu'});
+  if(here===1&&G.QBen444?.enterLab)g.spots.push({id:'lab444',x:-406,z:-213,h:154,marker:'service',name:'Vườn sinh hóa',verb:'Vào lab'});
+  if(here===1&&G.QReview444)g.spots.push({id:'photoReview444',x:495,z:-200,h:85,marker:'service',name:'Âm bản · Phòng ảnh',verb:'Săn ảnh'});
+  if(here===4&&G.QPumpReview444)g.spots.push({id:'pump444',x:-220,z:-200,h:85,marker:'service',name:'Xưởng Bơm 08',verb:'Vào xưởng'});
+  if((here===0||here===3)&&G.QReview444?.snapshot().nu>=1&&G.QReview444.snapshot().nu<4)g.spots.push({id:'nu444',x:here===0?-440:420,z:118,h:85,marker:'service',name:'Nu · con hẻm',verb:'Tìm Nu'});
   // Services and destinations are independent from the hunt.
   if(onQuest)g.spots.push(g.goal=gigs[s.stage]);
   function regular(kind,x,z,height,name,key,index){
    g.npcs.push({kind,x,z,h:height,index});
    if(!onQuest||x!==g.goal.x||z!==g.goal.z)g.spots.push({marker:'service',x,z,h:height,id:key,name,verb:label[key]});
   }
+  addLocal=regular;
   for(const [index,x,z,name,id] of locals[here])regular('citizen',x,z,index===6?96:132,name,id,index);
+  town();
   if(here===2&&s.stage===5)regular('an',260,-68,132,'Trạm săn','an');
   g.shrine=onQuest&&s.stage===3?g.goal:{marker:'shrine',x:shrines[here],z:-240,h:154,id:'shrine',name:'Miếu',verb:'Vào miếu'};
   if(g.shrine!==g.goal||!onQuest)g.spots.push(g.shrine);
   if(here<3&&!(s.found&(1<<here)))g.spots.push(boats[here]);
-  const gates=roads[here].map((to,i)=>({id:'gate',to,sign:i?1:-1,name:short[to],verb:'Qua '+short[to],x:i?988:-969,z:i?-52:33,h:65,marker:'passage',main:false}));
+  const gates=roads[here].map((to,i)=>({id:'gate',to,sign:i?1:-1,name:here===2?'Về '+places[to]:places[to],verb:here===2?'Lên đò':'Đi tới '+places[to],x:i?988:-969,z:i?-52:33,h:65,marker:'passage',road:here!==2,main:false}));
   if(here===1&&s.stage>=5)gates.push({id:'gate',to:2,sign:1,name:'Qua đò',verb:'Lên đò',x:905,z:142,h:65,marker:'passage',main:false});
   if(!onQuest){
    const direct=gates.find(p=>p.to===chapter)||gates.find(p=>roads[p.to].includes(chapter)||(chapter===2&&p.to===1))||gates[0];
@@ -97,18 +191,20 @@
    g.goal.main=false;g.goal={id:'directory',title:'Dạo phố tự do',verb:'Bản đồ'};
   }
  }
+ const ship=G.QShip99.attach({state:()=>g,walk,panel,go,save,travel,regular:(...args)=>addLocal(...args),places});
  function hints(){
   const tips={
-   2:touch()?'Kéo cần để đi. Chạm mũi tên để qua khu khác.':'WASD di chuyển · M xem đường · Enter ra bến',
+   2:touch()?'Kéo cần hoặc chạm đường. Đi theo biển tên phố.':'WASD đi theo đường · M xem bản đồ',
    3:touch()?'Chạm miếu rồi gõ chuông.':'Nhấn Enter tới miếu rồi gõ chuông.',
    4:touch()?'Chạm dấu mũi tên để lên đò.':'Nhấn Enter để lên đò.',
    5:touch()?'Chạm dấu ! để xem kèo săn.':'Nhấn Enter tới trạm săn.'
   };
-  const tip=$('doTip');tip.textContent=!storageOK?'Máy không lưu được tiến độ.':s.tipsOff?'':tips[s.stage]||'';
+  const tip=$('doTip');tip.textContent=!storageOK?'Máy không lưu được tiến độ.':s.tipsOff?'':!s.streetLearn?(touch()?'Chạm đường hoặc kéo cần để đi.':'WASD để đi · hoặc bấm vào đường.'):s.streetLearn===1?'Đi theo biển tên phố · Chạm dấu ! để tương tác.':tips[s.stage]||'';
   tip.hidden=!tip.textContent;
  }
  function walk(stage=s.stage){
-  s.stage=stage;cast();set('walk');hints();
+  s.stage=stage;cast();ship.cast();set('walk');hints();
+  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(h.id===0?'Lái xe bằng cần hoặc WASD · Chạm điểm đến':'Dáng lái tạm · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở bản đồ';}
   $('doPlace').textContent=stamp();$('doTitle').textContent=g.goal.title;
   $('doCount').textContent=count()+' / 3';
   $('do99Quest').setAttribute('aria-label',g.goal.title);
@@ -146,16 +242,51 @@
   card.scrollTop=0;card.querySelector('button')?.focus({preventScroll:true});
  }
  const back=['back','Trở lại',()=>walk()];
+ function petMenu(){
+  const r=G.QReview444,d=r.snapshot(),now=r.following(),list=r.registry.filter(p=>d.pets.includes(p.id)&&p.id!=='map-loc');
+  panel(stamp(),'Thú đồng hành',now?'Đang đi cùng: '+(r.registry.find(p=>p.id===now)?.name||'Thú nuôi'):'Chọn một thú đã sở hữu. Theo bạn tới phố và kèo săn phù hợp.',[
+   ...list.map(p=>['pet-'+p.id,(now===p.id?'◆ ':'')+p.name+' · '+(p.skillName||''),()=>{if(r.follow(p.id))walk();else petMenu()}]),
+   ...(now?[['petRest','Cho thú nghỉ',()=>{if(r.follow(null))walk();else petMenu()}]]:[]),['petBack','Về bản đồ',map]
+  ],map);
+ }
  function map(){
   const mark=n=>n===g.zone?'  ◆':n===(s.stage===2?1:route(s.stage))&&s.stage<7?'  !':'';
   const choices=streets.filter(openZone).map(n=>['area'+n,places[n]+mark(n),()=>{if(n===g.zone)walk();else travel(n)}]);
+  const built=g.stalls.length+g.outlets.length,mounted=!!g.longMount;
+  const pet=G.QReview444?.following();
   panel(stamp(),'Bản đồ khu phố','Dấu ! chỉ nơi có việc. Chọn địa điểm để đi thẳng tới đó.',[
-   ...choices,['shrine',G.Q72Life.prayed99()?'Miếu · Đã nhận lộc':'Miếu · Cầu bình an',()=>{walk();go(g.shrine)}],
+   ...(G.Q444LongMachDraft?.owned()?[['longMount',mounted?'Xuống Long Mạch Con':'Cưỡi Long Mạch Con',()=>{
+      walk();if(mounted)return;
+      if(!G.Q444LongMachDraft.canMount(h,g,!!ship.active())){const tip=$('doTip');tip.hidden=false;tip.textContent='Cần lêDUY mặc định · đường thoáng · không giao hàng';return}
+      g.longMount=true;g.cut=true;const tip=$('doTip');tip.hidden=false;tip.textContent='Long Mạch Con · đi đường rộng. Tới lối ra sẽ xuống thú.';
+     }]]:[]),
+   ['petFollow','Thú đồng hành'+(pet?' · '+(G.QPetFollow444?.name(pet)||'Đang đi cùng'):''),petMenu],
+   ['bikeShop',QBike99.owned()?'Xe máy · Đã mua':'Xem xe · Hẻm cơ khí',ship.bike.locate],
+   ...(ship.active()?[['shipBook',ship.active().ride!=null?'Chuyến đang chở':'Sổ giao hàng',ship.book]]:[['rideRank','Đón khách',ship.rank],['shipVisit','Quán cơm · Nhận đơn',()=>{if(g.zone!==0&&g.zone!==3)travel(0);else walk();go(g.spots.find(o=>o.id==='rice'))}]]),
+   ...choices,...(built?[['lots','Công trình · '+built,buildings]]:[]),['shrine',G.Q72Life.prayed99()?'Miếu · Đã nhận lộc':'Miếu · Cầu bình an',()=>{walk();go(g.shrine)}],
+   ...(G.QReview444?.snapshot().following==='nu'?[['nuSkill','Nu · Mắt mèo',()=>{const cal=G.Q72Life.read();const key=cal.week+':'+cal.slot+':'+g.zone;const found=g.spots.find(o=>o.extra);if(!found){say([['Nu','Chỗ này không còn thuyền giấy ẩn.']],()=>walk());return}if(!G.QReview444.skill('nu','exploration',key)){say([['Nu','Đã dùng Mắt mèo ở khu này trong buổi hiện tại.']],()=>walk());return}say([['Nu','Meo! Có thuyền giấy ở phía '+(found.x<h.x?'trái':'phải')+' của phố.']],()=>walk());}]]:[]),
+   ['fish444','Đi câu · Bến Hàm Cá',()=>{travel(1);go(g.spots.find(p=>p.id==='fish444'))}],
+   ['lab444','Vườn & nuôi dị thể · Bến Hàm Cá',()=>{travel(1);go(g.spots.find(p=>p.id==='lab444'))}],
+   ['photoReview444','Săn ảnh · Bến Hàm Cá',()=>{travel(1);go(g.spots.find(p=>p.id==='photoReview444'))}],
+   ['pump444','Xưởng Bơm 08 · Hẻm cơ khí',()=>{travel(4);go(g.spots.find(p=>p.id==='pump444'))}],
    ['shops','Người quen & dịch vụ',directory],...(s.stage===7?[['replay','Săn lại hai thủy quái',hunt]]:[]),
 
    ['guide','Cách chơi',guide],back
   ]);
   $('doPaper').classList.add('atlas991');
+ }
+ function buildings(){
+  panel('Quận 444','Phố của đội','Chọn một công trình để ghé thăm.',[
+   ...streets.filter(z=>g.outlets.some(b=>b.area===z)).map(z=>['locals'+z,'Dịch vụ · '+short[z],()=>localShops(z)]),
+   ...g.stalls.map(b=>['lot'+b.lot,b.name+' · Cấp '+b.lv,()=>visitSite(b.lot)]),
+   ['places','Bản đồ',map],back],map);
+  $('doPaper').classList.add('atlas991');
+ }
+ function localShops(area){
+  const row=g.outlets.filter(b=>b.area===area);
+  panel('Dịch vụ',places[area],'Chọn địa chỉ để đi thẳng tới quầy.',[
+   ...row.map(b=>['outlet'+area+'-'+b.lot,'Ô '+(b.lot+1)+' · '+b.name+' · Cấp '+b.lv,()=>visitSite(b.lot,area)]),
+   ['lots','Phố của đội',buildings],back],buildings);
  }
  function directory(){
   const shops=['rice','skin','radio','hq','upgrade','gear'];
@@ -168,10 +299,14 @@
  }
  function guide(){
   panel('Sổ tay   /   Dạo phố','Vào phố',
-   'Kéo cần, chạm đường hoặc dùng WASD. Dấu ! trên đầu người là việc mới. Mũi tên dẫn qua khu kế bên. Đến gần rồi nhấn E hoặc chạm biểu tượng.\n\nĐi phố và cầu bình an miễn lượt. Mỗi ngày nhận lộc một lần ở bất kỳ miếu nào. Muốn đi săn, xem mức máu quái trước khi vào trận.',
+   'Kéo cần, chạm đường hoặc dùng WASD. Dấu ! trên đầu người là việc mới. Mũi tên dẫn qua khu kế bên. Đến gần rồi nhấn E hoặc chạm biểu tượng.\n\nXây phố (B) để mở công trình. Mỗi khu có ba ô Dịch vụ. Chạm biển hiệu để nâng cấp.\n\nĐi phố và cầu bình an miễn lượt. Mỗi ngày nhận lộc một lần ở bất kỳ miếu nào. Muốn đi săn, xem mức máu quái trước khi vào trận.',
    [['tips',s.tipsOff?'Bật gợi ý':'Ẩn gợi ý',()=>{s.tipsOff=!s.tipsOff;walk()}],['hard',(G.QHard991.enabled?'Thử thách Huyền Thoại':'Tiêu chuẩn')+' · Đổi',()=>{G.QHard991.set(!G.QHard991.enabled);guide()}],['places','Bản đồ',map],back],map);
  }
  function localTalk(p){
+  if(p.id==='mechanic')return ship.bike.shop();
+  if(/^ride[0-5]$/.test(p.id))return ship.offer(+p.id.slice(-1));
+  if(/^ship[0-2]$/.test(p.id))return ship.hand(+p.id.slice(-1));
+  if(p.id==='rice'&&ship.active())return ship.book();
   const lines={
    rice:'Giao cơm có xu. Muốn luyện chiêu thì đi săn lấy tiêu bản, đem qua Xưởng Sắt nghen.',
    kid:'Mở Bản đồ để đi thẳng tới xưởng nâng cấp hoặc tới miếu.',
@@ -183,6 +318,9 @@
   if(service){
    panel(places[g.zone],p.name,({skin:'Lựa bộ hợp gu đi. Mỗi bộ có một thử thách riêng.',gear:'Đồ đạc đội mình ở đây. Coi thiếu gì thì sắm trước khi xuống cống.',hq:'Cả đội đợi trong trụ sở. Về thay đội hình luôn hông?',upgrade:'Mới thay cái mỏ hàn. Đem thiết bị Sắt qua tui coi thử.'})[p.id],
     [['openService',service[0],()=>{close(false);service[1]()}],back]);return;
+  }
+  if(p.id==='rice'&&G.QReview444){const n=G.QReview444.snapshot().nu;
+   panel('Quán cơm / '+places[g.zone],'Cô Tư',n===0?'Cô nghe tiếng mèo ở con hẻm. Con tìm Nu giúp cô, cô gửi gói thức ăn mèo.':n===4?'Nu đã về nhà. Mắt mèo: gợi ý thuyền giấy còn ẩn, mỗi buổi một lần ở mỗi khu. Có thể cho đi cùng hoặc nghỉ; không đổi bán.':'Nu đang đợi ở con hẻm. Không cần đánh nhau.',[['shipperReview','Giao hàng',ship.visit],...(n===0?[['nu','Nhận việc tìm Nu',()=>{G.QReview444.nu('hoi');walk()}]]:[]),...(n===4?[['follow','Cho Nu đi cùng',()=>{G.QReview444.follow('nu');walk()}],['rest','Cho Nu nghỉ',()=>{G.QReview444.follow(null);walk()}]]:[]),back]);return;
   }
   if(p.id==='radio')G.Q444Score?.radioOnce?.();
   say([[p.name,lines[p.id]||'Đi cẩn thận nghen!']],()=>walk(),p);
@@ -244,10 +382,40 @@
   panel('Bến Cửa Mang','Chưa thể nhận kèo','Quay về đảo để kiểm tra lịch và hoàn tất buổi đang dở.',[['island','Về đảo',()=>close()],back]);
  }
  function interact(target){
+  if((s.streetLearn||0)<2){s.streetLearn=2;save()}
   h.dir=target.x<h.x?-1:1;
+  if(target.id==='rideStop')return ship.arrive();
+  if(target.id==='photoReview444'){
+   save();set('lab');snd.pause(true);
+   const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
+   import(new URL('photo-review444.mjs',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
+  }
+  if(target.id==='pump444'){
+   save();set('lab');snd.pause(true);
+   const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
+   if(!G.QPumpReview444.enter(resume))resume();return;
+  }
+  if(target.id==='nu444'){
+   const d=G.QReview444.snapshot(),opts=[['nu',d.nu===1?'Gọi Nu':d.nu===2?'Cho Nu ăn':'Nhận nuôi Nu',()=>{const step=['','tim','cho-an','nhan-nu'][d.nu];if(G.QReview444.nu(step))walk();else say([['Nu','Chưa lưu được, thử lại nhé.']],()=>walk(),target)}],back];
+   panel('Góc phố / Nu','Nu',d.nu===1?'Nghe một tiếng meo. Tìm Nu qua dấu vết, không cần đánh nhau.':d.nu===2?'Dùng gói thức ăn mèo cô Tư gửi.':'Nu đã tin bạn. Nhận nuôi và cho đi cùng. Tạo hình Nu đã duyệt; đang thử đi cùng trong build.',opts);return;
+  }
+  if(target.id==='fish444'){
+   save();set('lab');snd.pause(true);
+   const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
+   if(!G.QBen444.enterFishing(h.id,resume))resume();return;
+  }
+  if(target.id==='lab444'){
+   save();set('lab');snd.pause(true);
+   const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
+   if(!G.QBen444.enterLab(h.id,resume))resume();
+   return;
+  }
   if(target.extra){
    s.found|=1<<g.zone;fx('chime');walk();return;
   }
+  if(target.marker==='lot'){openBuild(target.area==null?target.id:'services',target.lot);return}
+  if(target.id==='guards'){openBuild('guards');return}
+  if(target.road){crossRoad(target);return}
   if(target.id==='gate'){travel(target.to,target.sign);return}
   if(target.marker==='service'){localTalk(target);return}
   if(target.marker==='shrine'){atShrine();return}
@@ -257,11 +425,38 @@
    case 5:hunt();break;
   }
  }
+ // Connect each actual road to its reciprocal edge; walk() clears held input,
+ // so a boundary cannot chain into another transition. Ferry remains explicit.
+ function crossRoad(p){
+  if(g.view!=='walk'||!p.road||!openZone(p.to))return false;
+  const a=ship.active();
+  if(a?.ride!=null&&!a.leg&&a.zone===g.zone&&p.to===1&&(!a.via||a.stopped)){
+   ship.arrive();return true;
+  }
+  if(p.id===2&&s.stage===2){s.stage=3;intro(1);return true}
+  const back=roads[p.to].indexOf(g.zone);
+  const arrival=back<0?p.sign:back===0?1:-1;
+  travel(p.to,arrival);
+  return true;
+ }
+ function roadAtEdge(dx){
+  if(!dx||g.view!=='walk')return false;
+  const bounds=g.ride?QBike99.geometry.footprint:[-1030,1040,-245,235];
+  const sign=Math.sign(dx),edge=sign<0?bounds[0]:bounds[1];
+  if(Math.abs(h.x-edge)>22)return false;
+  const p=g.spots.find(o=>o.road&&o.sign===sign&&Math.abs(h.z-o.z)<=118);
+  return !!p&&crossRoad(p);
+ }
  function go(p){
   if(g.view!=='walk'||!p)return;
+  if(g.longMount){g.longMount=false;g.cut=true}
   if(p.id==='directory'){map();return}
+  if(p.road){
+   const bounds=g.ride?QBike99.geometry.footprint:[-1030,1040,-245,235];
+   g.dest={x:p.sign<0?bounds[0]:bounds[1],z:p.z,spot:p};return;
+  }
   const side=p.x<-850?1:p.x>830?-1:-(Math.sign(p.x-h.x)||1);
-  g.dest={x:clamp(p.x+side*(p.extra?26:p.marker==='shrine'?48:102),-1030,1040),z:clamp(p.z+(p.extra?0:46),-245,235),spot:p};
+  g.dest={x:clamp(p.x+side*(p.extra?26:p.marker==='shrine'||p.marker==='lot'?48:102),-1030,1040),z:clamp(p.z+(p.extra?0:46),-245,235),spot:p};
  }
  function proximity(){
   let p=null,best=Infinity;
@@ -276,16 +471,24 @@
   let x=key('d','arrowright')-key('a','arrowleft')+axis[0],z=key('s','arrowdown')-key('w','arrowup')+axis[1];
   if(x||z)g.dest=null;
   if(g.dest){
-   const d=g.dest;x=d.x-h.x;z=d.z-h.z;
-   if(Math.hypot(x,z)<Math.max(7,dt*320)){
+   const d=g.dest;if(g.ride){const b=QBike99.geometry.footprint;d.x=clamp(d.x,b[0],b[1]);d.z=clamp(d.z,b[2],b[3])}
+   x=d.x-h.x;z=d.z-h.z;
+   if(Math.hypot(x,z)<Math.max(7,dt*(g.ride?380:320))){
+    const ox=h.x,oz=h.z
     g.dest=null;h.x=d.x;h.z=d.z;h.running=false;
+    if(ship.active()){ship.step(ox,oz);if(g.view!=='walk')return}
     if(d.spot)interact(d.spot);else proximity();return;
    }
   }
-  const ox=h.x,oz=h.z,step=dt*295/Math.max(1,Math.hypot(x,z));
-  h.x=clamp(h.x+step*x,-1030,1040);h.z=clamp(h.z+step*z,-245,235);
+  const ox=h.x,oz=h.z,step=dt*(g.ride?378:g.longMount?350:295)/Math.max(1,Math.hypot(x,z));
+  const bounds=g.ride?QBike99.geometry.footprint:g.longMount?[-880,890,-150,145]:[-1030,1040,-245,235];
+  h.x=clamp(h.x+step*x,bounds[0],bounds[1]);h.z=clamp(h.z+step*z,bounds[2],bounds[3]);
+  if(ship.active()){ship.step(ox,oz);if(g.view!=='walk')return}
+  if(g.longMount&&(Math.abs(h.x)>=878||!G.Q444LongMachDraft?.owned()||g.ride||ship.active())){g.longMount=false;g.cut=true}
+  if(roadAtEdge(x))return;
   if(Math.abs(x)>.07)h.dir=x>=0?1:-1;
   h.running=Math.abs(h.x-ox)+Math.abs(h.z-oz)>.001;
+  if(h.running&&!s.streetLearn&&!ship.active()){s.streetLearn=1;hints();save()}
   if(h.running&&g.clock>nextStep){nextStep=g.clock+.218;fx('step')}
   proximity();
  }
@@ -294,7 +497,7 @@
   // Travel in world time when rendering is slow, without letting a
   // suspended tab walk by itself. Manual inputs stay tightly bounded.
   const dt=Math.min(g.dest?.spot ? 0.32 : 0.12,Math.max(0,(now-(last||now))/1000));last=now;
-  if(frameReady&&!D.hidden){
+  if(frameReady&&!D.hidden&&g.view!=='lab'&&!$('pho143')?.open){
    g.clock+=dt;
    if(g.view==='intro'){
     g.intro+=dt;
@@ -328,9 +531,10 @@
   deck.onpointerdown=e=>{
    if(g.view!=='walk'||e.button!==0)return;
    const p=art.aim(deck,e.clientX,e.clientY);if(!p)return;
-   if(p.spot)go(p.spot);else g.dest={x:clamp(p.x,-1030,1040),z:clamp(p.z,-245,235)};
+   if(p.spot)go(p.spot);else if(g.longMount)g.dest={x:clamp(p.x,-880,890),z:clamp(p.z,-150,145)};else g.dest={x:clamp(p.x,-1030,1040),z:clamp(p.z,-245,235)};
   };
   $('do99Quest').onclick=()=>go(g.goal);$('doAct').onclick=()=>go(near||g.goal);
+  $('doBuild').onclick=()=>openBuild(!g.zone&&g.town.ready?'milestones':undefined);
   $('doMem').onclick=memories;$('doMap').onclick=map;
   $('do99Next').onclick=advance;$('doTip').onclick=()=>{s.tipsOff=true;hints();save()};
   $('doExit').onclick=()=>close();
@@ -344,7 +548,7 @@
   close();
  }
  function keyboard(e){
-  if(!active()||e.altKey||e.metaKey||e.ctrlKey||e.key==='Tab')return;
+  if(!active()||g.view==='lab'||$('pho143')?.open||e.altKey||e.metaKey||e.ctrlKey||e.key==='Tab')return;
   const k=e.key.toLowerCase();
   if(g.view==='menu'&&k!=='escape'){
    if(e.type==='keydown'&&k.startsWith('arrow')){
@@ -361,12 +565,13 @@
   if(ok&&D.activeElement?.matches('#doHUD button')&&D.activeElement.matches(':focus-visible')&&k!=='e'){D.activeElement.click();return}
   if(g.view==='walk'){
    if(ok)go(k==='enter'&&s.stage<7?g.goal:near||g.goal);
+   else if(k==='b')openBuild();
    else if(k==='m')map();
    else if(k==='?')guide();
    else held.add(k);
   }else if(ok)advance();
  }
- function enter(island=false){
+ function enter(island=false,prefer){
   if(active())return true;
   if(mode==='hq'&&ldAccepted&&ldRewarded)ldResetMenu();
   if(ldAccepted||G.Q59Tap?.active||!art||!D.body||D.querySelector('dialog[open]'))return false;
@@ -385,6 +590,7 @@
     <button id="doMap" data-do="places" aria-label="Bản đồ khu phố">Bản đồ</button></header>
     <div id="doStick" aria-hidden="true"><i id="doKnob"></i></div>
     <button id="doTip" title="Ẩn gợi ý"></button>
+    <button id="doBuild" aria-keyshortcuts="B" title="Xây phố (B)">${G.V10BuildMark?.()||''}<span>Xây phố<small></small></span></button>
     <button id="doAct">Tới mục tiêu</button>
    </div>
    <button id="do99Next" hidden>
@@ -399,13 +605,18 @@
   art.ready.then(()=>{
    if(!active()||generation!==sceneGen)return;
    frameReady=true;
-   if(g.view==='loading'){if(!s.started){s.started=true;intro(0)}else walk()}
+   if(g.view==='loading'){
+    if(prefer){s.started=true;walk();if(String(prefer).startsWith('activity-')){const key=String(prefer).slice(9),d={photo:[1,'photoReview444'],lab:[1,'lab444'],pump:[4,'pump444'],ship:[0,'rice'],bike:[4,'mechanic']}[key];if(d){travel(d[0]);go(g.spots.find(p=>p.id===d[1]));}}else openBuild(prefer)}
+    else if(!s.started){s.started=true;intro(0)}
+    else walk();
+   }
   },()=>{if(active()&&generation===sceneGen)badArt()});
   raf=requestAnimationFrame(animate);return true;
  }
  function close(backToMap=true){
   if(!active())return;
   save();stop();clearKeys();cancelAnimationFrame(raf);sceneGen++;snd.pause(true);
+  if($('pho143')?.open)$('pho143').close();
   root.close();root.remove();root=null;
   if(backToMap&&fromMap&&mode==='menu')G.Q72Life.open(true);
  }
@@ -417,10 +628,10 @@
   const v=read();
   return v.stage===7?'Dạo phố':v.stage===5?'Săn thủy quái':v.started?'Qua sông':'Dạo phố';
  }
- G.QDo99=Object.freeze({enter,close,releaseInput:stop,onResult,invitation,
-  firstClue:()=>G.Q72Life.clue99(),get active(){return active()},
+ G.QDo99=Object.freeze({enter,close,openBuild,releaseInput:stop,onResult,invitation,
+  firstClue:()=>G.Q72Life.clue99(),get active(){return active()},get riding(){return active()&&!!g.ride},
   get position(){return {x:h.x,y:h.z,z:h.z,zone:[1,3,3,0,2][g.zone],walking:h.running,remaining:g.dest?1:0}},
-  get state(){return active()?{stage:s.stage,view:g.view,area:g.zone,found:s.found,hero:h.id}:read()},
+  get state(){return active()?{stage:s.stage,view:g.view,area:g.zone,found:s.found,hero:h.id,longMount:!!g.longMount}:read()},
   encounter:()=>G.QRun99?.encounter()||null
  });
  for(const k of ['keydown','keyup'])G.addEventListener(k,keyboard,true);

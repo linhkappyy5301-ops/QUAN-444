@@ -45,7 +45,7 @@
    const host=sau?'<div class="host79 sauHost112"'+(quiet?' data-quiet':'')+'>'+img('v10-private/sau-loi-goi.png')+'<div><b>Mối của '+esc(t.who.name):
      '<div class="host79">'+img(t.who.face)+'<div><b>'+esc(t.who.name);
    const note=sau?'<p class="sauTask112"><b>Chú Sáu</b> · <span>'+esc(sau)+'</span></p>':'<p>'+esc(advice[t.id]||t.ask)+'</p>';
-   const backLabel=inRun?'Ngã rẽ':fromDesk?'Đổi kèo':'Việc lẻ';
+   const backLabel=inRun?'Ngã rẽ':fromDesk?'Đổi kèo':'Lượt cũ';
    const home=arcade&&!inRun?'<button type="button" data-life="home" class="home143">Về đảo</button>':'';
    sound('leaf');
    dlg.innerHTML='<div class="viec79" data-screen="'+t.id+'" style="--scene:url(assets/'+t.bg+'.webp?v=1402)">'+

@@ -29,6 +29,10 @@ const LD_DEFAULT=()=>({ladder143:1,xp:0,coins:120,wound68:0,crystals:0,research:
 let LD=LD_DEFAULT();
 function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;for(let k of ['xp','coins','crystals','research','completed','duels','lastSignal25','genLevel26','met27'])if(Number.isFinite(raw[k]))d[k]=Math.max(0,Math.floor(raw[k]));d.wound68=[10,20].includes(raw.wound68)?raw.wound68:0;d.rival=Number.isFinite(raw.rival)?Math.max(-5,Math.min(5,Math.floor(raw.rival))):0;for(let n of LD_NPCS)d.trust[n.id]=Math.max(0,Math.min(10,Math.floor(+raw.trust?.[n.id]||0)));for(let k of ['discovered','history'])if(Array.isArray(raw[k]))d[k]=raw[k].filter(x=>typeof x==='string').slice(-100);if(Array.isArray(raw.cards))d.cards=[...new Set([...d.cards,...raw.cards.filter(id=>LD_CARDS.some(c=>c.id===id))])];if(Array.isArray(raw.equipment))d.equipment=[...new Set([...d.equipment,...raw.equipment.filter(id=>['medkit','armor','lens','boots'].includes(id))])];if(Array.isArray(raw.upgrades))d.upgrades=d.upgrades.map((_,i)=>Math.max(0,Math.min(5,Math.floor(+raw.upgrades[i]||0))));d.aid=raw.aid!==false;if(raw.roster75?.v===1)d.roster75=raw.roster75;if(raw.hem78?.v===1)d.hem78=raw.hem78;
  if(raw.missions82?.v===1)d.missions82=raw.missions82;
+ if(raw.ben444?.v===1)d.ben444=raw.ben444;
+ if(raw.review444?.v===1)d.review444=raw.review444;
+ if(globalThis.QBike99?.valid(raw.bike99))d.bike99=raw.bike99;
+ if(globalThis.QShip99?.valid(raw.ship99))d.ship99=raw.ship99;
  if(raw.pho143?.v===1)d.pho143=raw.pho143;
  if(['move','attack','skill','reward','skipped','done'].includes(raw.training80))d.training80=raw.training80;
  if(typeof raw.receipt80==='string'&&raw.receipt80.length<=60)d.receipt80=raw.receipt80;
@@ -133,7 +137,13 @@ function ldHomeLine(c){
 }
 // Boss commissions pay for the specimen intact, not for a repeatable last hit.
 function ldBossPay23(c){return c?.boss&&!c.gate22&&!c.arena999&&!c.practice?2+Math.floor((c.ri||0)/2):0}
-function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=ldContract,ok=win&&ldReady(),boost=0,coins=0,earned23=0,xp=0,newCard=null,oldRank=ldRank(),loss='',recruit='';if(ok&&ldAccepted){ldRewarded=true;let opts=(c.optS&&archive.length>=c.optS?1:0)+(c.optK&&kills>=c.optK?1:0);xp=c.xp+opts*c.bonus;coins=Math.max(1,Math.round(c.coins*(ldRival?.split ? .9 : 1)))+ldEventBonus;LD.xp+=xp;LD.coins+=coins;earned23=found+ldSecret+ldResearch+archive.length+ldBossPay23(c);
+function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=ldContract,ok=win&&ldReady(),boost=0,coins=0,earned23=0,xp=0,newCard=null,oldRank=ldRank(),loss='',recruit='';if(ok&&ldAccepted){
+ // Long Mạch draft hook: only the final native win branch may stage a grant.
+ // Adapter must be installed with an approved arena and art; inactive by default.
+ const grant444=globalThis.Q444LongMachDraft?.stageWin?.(LD.review444,{contract:c,boss,room:Q4.spec,hero:chosen,
+  mode,win:!!win,ready:!!ok,accepted:ldAccepted,rewarded:ldRewarded,final:Q4.idx===Q4.plan.length-1});
+ if(grant444)LD.review444=grant444;
+ ldRewarded=true;let opts=(c.optS&&archive.length>=c.optS?1:0)+(c.optK&&kills>=c.optK?1:0);xp=c.xp+opts*c.bonus;coins=Math.max(1,Math.round(c.coins*(ldRival?.split ? .9 : 1)))+ldEventBonus;LD.xp+=xp;LD.coins+=coins;earned23=found+ldSecret+ldResearch+archive.length+ldBossPay23(c);
  LD.crystals+=earned23;LD.completed++;globalThis.Q82?.event('win');recruit=globalThis.Q75?.settle(true)||'';LD.history.push(c.title);LD.history=LD.history.slice(-25);for(let a of archive)if(!LD.discovered.includes(a.name))LD.discovered.push(a.name);ldBump(c.npc,1);let possible=[...(archive.some(a=>a.name.includes('HOA'))?['hoa']:[]),...(archive.some(a=>a.name.includes('SẮT'))?['sat']:[]),...(archive.some(a=>a.name.includes('BÀO'))?['bao']:[]),...(boss?.dead?['mom']:[]),...(ldTrust(c.npc)>=4?['trang']:[]),...(LD.rival>=2?['kinh']:[])].filter(x=>!LD.cards.includes(x));if(possible.length){newCard=ldRand(possible);LD.cards.push(newCard)}ldSave()}else if(!ok){
   ldRewarded=true;recruit=globalThis.Q75?.settle(false)||'';
   // Settle once, on a real defeat only. No debt and no hero lockout.

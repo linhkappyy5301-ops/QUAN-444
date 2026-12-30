@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync(__dirname+'/../11/choi/new444.js','utf8');
+const old=Date.parse('2026-12-29T00:00:00Z'),fresh=Date.parse('2026-12-30T18:30:00Z');
+function boot({pre={},runtime=null,home=true,gate=false,blocked=false,landing=false}={}){
+ const live=new Map(Object.entries(runtime??pre)),raw=new Map(Object.entries(pre)),writes=[];let poll=null,dialog=null;
+ const button=()=>({addEventListener(type,fn){this[type]=fn},focus(){}});
+ const D={hidden:false,readyState:'complete',body:{classList:{contains:()=>false},append(x){dialog=x}},activeElement:{focus(){}},querySelector(s){if(s==='#tk77gate[open]')return gate?{}:null;if(s.includes('#life72[open]'))return home?{classList:{contains:()=>landing}}:null;if(s==='dialog[open]:not(#life72)')return blocked?{}:null;return null},createElement(){const buttons=[button(),button()];return {id:'',open:false,buttons,setAttribute(){},querySelectorAll(){return buttons},querySelector(){return buttons[1]},addEventListener(type,fn){this[type]=fn},showModal(){this.open=true},close(){this.open=false;this.closeEvent?.()},remove(){if(dialog===this)dialog=null},contains(){return true}}}};
+ const ctx={JSON,Date,Number,Array,Object,document:D,localStorage:{getItem:k=>raw.get(k.slice(4))??null},Q98Save:{local:{getItem:k=>live.get(k)??null,setItem:(k,v)=>{writes.push([k,v]);live.set(k,v)}}},Q77Acc:{account:{name:'Fixture'}},mode:'menu',HTMLDialogElement:class{},addEventListener(){},setInterval(fn){poll=fn;return 1},clearInterval(){},console};
+ vm.createContext(ctx);vm.runInContext(src,ctx);return {api:ctx.QNew444,writes,live,ctx,poll:()=>poll?.(),get dialog(){return dialog},dismiss:()=>dialog?.buttons[1].click()};
+}
+const store=(id,created)=>JSON.stringify({cur:id,accounts:{[id]:{created,name:'Fixture'}}});
+const registry='qt444-tk77-v1',profile='qt444-living-v1',timeline='qt444-life-v1',story='qt444-mvs25';
+const player={xp:410,coins:987,crystals:3,completed:2,upgrades:[1,0,0],history:['kèo'],review444:{v:1,nu:4}};
+let n=0;function test(name,fn){fn();console.log('PASS',++n,name)}
+test('returning profile: visible on safe island, exactly once after dismissal',()=>{const p={[registry]:store('khach',old),[profile]:JSON.stringify(player)};const b=boot({pre:p});assert(b.dialog?.open);const before=b.live.get(profile);b.dismiss();assert.equal(b.live.get(profile),before);assert.deepEqual(b.writes,[[b.api.key,'seen']]);assert(!b.dialog);b.poll();assert(!b.dialog);const next=boot({pre:Object.fromEntries(b.live)});assert(!next.dialog);assert.equal(next.writes.length,0)});
+test('fresh profile: no extra popup, mark fresh before future progress',()=>{const p={[registry]:store('khach',fresh),[profile]:JSON.stringify({xp:0,coins:120,completed:0,upgrades:[0]})};const b=boot({pre:{},runtime:p});assert(!b.dialog);assert.deepEqual(b.writes,[[b.api.key,'fresh']]);b.live.set(profile,JSON.stringify(player));const next=boot({pre:Object.fromEntries(b.live)});assert(!next.dialog);assert.equal(next.writes.length,0)});
+test('fresh account switched from another account then reload: no popup',()=>{const p={[registry]:store('other',fresh),[profile]:JSON.stringify({xp:0,coins:120})};const b=boot({pre:p});assert(!b.dialog);assert.equal(b.live.get(b.api.key),'fresh')});
+test('existing empty prior-version account: new guide once',()=>{const b=boot({pre:{[registry]:store('khach',old)}});assert(b.dialog?.open);b.dismiss();assert.deepEqual(b.writes,[[b.api.key,'seen']])});
+test('anonymous old progress adopted by first new guest account: qualifies',()=>{const p={[profile]:JSON.stringify(player)};const b=boot({pre:p,runtime:{...p,[registry]:store('khach',fresh)}});assert(b.dialog?.open)});
+test('login gate, welcome, cinematic/landing and other screens defer safely',()=>{const p={[registry]:store('khach',old),[profile]:JSON.stringify(player)};for(const opts of [{home:false},{blocked:true},{gate:true},{landing:true}]){const b=boot({pre:p,...opts});assert(!b.dialog);assert.equal(b.writes.length,0)}});
+test('old player save with timeline or started story only still qualifies',()=>{for(const p of [{[timeline]:JSON.stringify({week:2,slot:0,journal:[]})},{[story]:JSON.stringify({started:true})}]){const b=boot({pre:{[registry]:store('khach',fresh),...p}});assert(b.dialog?.open)}});
+test('malformed saves do not crash or mint state',()=>{const b=boot({pre:{[registry]:store('khach',fresh),[profile]:'{"upgrades":{"some":9}}',[timeline]:'{no'}});assert(!b.dialog);assert.deepEqual(b.writes,[[b.api.key,'fresh']])});
+test('account changes while guide open: do not mark wrong profile',()=>{const p={[registry]:store('khach',old),[profile]:JSON.stringify(player)};const b=boot({pre:p});assert(b.dialog?.open);b.live.set(registry,store('other',fresh));b.poll();assert(!b.dialog);assert.equal(b.writes.length,0)});
+console.log(`${n} actual release-guide VM checks passed. No game save writes, only marker.`);

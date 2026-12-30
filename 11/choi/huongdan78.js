@@ -112,17 +112,17 @@ const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Mở Linh','Thắng <b>2 kèo săn</b>. Đủ mục tiêu, đi qua cổng.'],
  ['Sau trận','<b>Kèo tiếp</b> đi săn ngay. <b>Về đảo</b> để rèn hoặc đổi việc.'],
- ['Xây phố','<b>Giao cơm</b> để xây quán miễn phí. <b>Săn ảnh</b> để giảm giá tiệm ảnh.'],
- ['Nhận công','Thắng kèo hoặc làm việc lẻ được <b>1 dấu</b>. Đủ 4 dấu chọn tiền hoặc tiêu bản.'],
- ['Cốt truyện','Mỗi ngày có hai lượt. Mở <b>Cốt truyện</b> để xem chương kế.']
+ ['Vào phố → Xây phố','<b>Giao cơm</b> để mở Cơm sườn miễn phí. Xây Khu bảo hộ cho dân đánh phụ, Chốt gác để thuê người.'],
+ ['Nhận công','Thắng kèo săn được <b>1 dấu</b>. Đủ 4 dấu chọn tiền hoặc tiêu bản.'],
+ ['Cốt truyện','Có <b>28 ngày</b> để hạ Mắt Xanh. Mỗi ngày hai buổi. Chạm <b>Lối về</b> trên đảo để xem bước kế.']
 ];
 const TIPS=[
- ['Chọn kèo theo phần thưởng','Săn quái để lên cấp. Trong Việc lẻ, săn ảnh và đào B3 cho tiêu bản. Giao cơm và phát tờ rơi cho xu.'],
+ ['Chọn kèo theo phần thưởng','Săn quái để lên cấp. Vào phố gặp cư dân, săn ảnh, đào đá, chăm vườn hoặc giao hàng.'],
  ['Hạng đội','Thắng kèo săn để lấy XP. Điểm trận quyết định tiền thưởng. Đủ hạng S, chọn 3 nhánh luyện cho người dẫn.'],
- ['Lên hạng từ F đến S','Mỗi nghề lên hạng riêng. Hạng cao hơn, việc khó hơn và thưởng lớn hơn.'],
- ['Đào B3','Đào trong 5 nhát. Dựa vào số bước để tìm tiêu bản và lấy 1 dấu.'],
+ ['Lên hạng từ F đến S','Hạng săn cao hơn, kèo khó hơn và thưởng lớn hơn.'],
+ ['Đào B3','Ghé Hẻm cơ khí, vào Xưởng Bơm 08 để đào mạch đá.'],
  ['Radio 444','Đảo → Thêm → Radio 444.'],
- ['Mở trang phục','Xong 3 việc lẻ để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
+ ['Mở trang phục','Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
  ['Chọn hạng vừa sức','Tập tại Trụ sở để giữ lượt. Chọn F kiếm mẫu, E tập đánh điểm yếu.'],
  ['Hồ sơ quái','Đánh trúng, hồ sơ tự lưu và dấu trên quái sáng trong 5 giây. Dũng gọi được dị thể có thẻ.'],
  ['Thấy vệt đỏ là né',()=>''+(touch()?'Chạm »':'Bấm K')+' để lướt ngang. Mỗi lần lướt tốn năng lượng.'],
@@ -155,7 +155,7 @@ function collectionHTML(){
   '</dl></div>';
 }
 const CARDS=[
- ()=>['BẮT ĐẦU TỪ ĐÂU?','<p class="lead78">Trên đảo, chạm <b>Nhận kèo</b> để phóng gần, chạm lần nữa để xem 3 hồ sơ. Thắng 2 kèo <b>Săn quái</b> để Linh vào đội.</p><p>Muốn đổi nhịp? Mở <b>Việc lẻ</b>. Săn ảnh hoặc đào B3 lấy tiêu bản. Giao cơm hoặc phát tờ rơi kiếm xu.</p>'],
+ ()=>['BẮT ĐẦU TỪ ĐÂU?','<p class="lead78">Trên đảo, chạm <b>Nhận kèo</b> để xem 3 hồ sơ. Thắng 2 kèo <b>Săn quái</b> để Linh vào đội.</p><p>Muốn đổi nhịp? Vào phố gặp Cô Tư, Dũng hoặc Xưởng Bơm 08.</p>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
  ()=>['BỐN DẤU MỖI TUẦN',dayHTML()],
  ()=>['SƯU TẦM',collectionHTML()+'<p>Ghé <b>Radio 444</b> trên đảo để nghe lại các bài đã mở.</p>']
@@ -190,14 +190,14 @@ function openQuick(){
 const guide=doc.createElement('dialog');guide.id='hd78guide';guide.setAttribute('aria-labelledby','hd78gh');
 doc.body.appendChild(guide);
 const TABS=[['loop','Thử ngay'],['keys','Điều khiển'],['tips','Sổ tay'],['road','Lộ trình']];
-let tab='loop';
+let tab='loop',fromIsland=false;
 function roadHTML(){
  const st=status();
  const items=STEPS.map((s,i)=>{
   const d=st.done[i],cur=i===st.next,ahead=!d&&!cur&&i>st.next+1;
   return '<li class="'+(d?'done78':cur?'next78':ahead?'far78':'soon78')+'"><i aria-hidden="true">'+(d?'✓':i+1)+'</i><div><b>'+(ahead?'Mở sau':s.t)+'</b>'+
    (cur?'<span>'+esc(s.tip())+'</span>':'')+'</div>'+(d?'<em class="sr78">xong</em>':'')+'</li>'}).join('');
- return '<p class="small78">'+(st.all?'Xong hết lộ trình. Giờ muốn chơi gì thì chơi.':'Xong '+st.count+'/'+STEPS.length+' · tự đánh dấu khi bạn làm được.')+'</p><ol class="road78">'+items+'</ol>';
+ return (fromIsland?'<button type="button" class="go78 wide78" id="hd78way">Lối về · Hạ Mắt Xanh ›</button>':'')+'<p class="small78">'+(st.all?'Xong hết lộ trình. Giờ muốn chơi gì thì chơi.':'Xong '+st.count+'/'+STEPS.length+' · tự đánh dấu khi bạn làm được.')+'</p><ol class="road78">'+items+'</ol>';
 }
 function tabHTML(){
  if(tab==='keys')return rows(touch()?PHONE:PC)+'<button type="button" id="hd78full" class="ghost78 wide78">Bảng phím đầy đủ</button>';
@@ -220,6 +220,7 @@ function paintGuide(){
   if(!G.Q80Training)return openQuick();
   guide.close();G.Q80Training.replay();
  };
+ if(by('hd78way'))by('hd78way').onclick=()=>guide.close('dan144');
  if(by('hd78cards'))by('hd78cards').onclick=openQuick;
  if(by('hd78tour'))by('hd78tour').onclick=()=>guide.close('tour92');
  if(by('hd78full'))by('hd78full').onclick=()=>{guide.close();how0(false)};
@@ -227,6 +228,7 @@ function paintGuide(){
 guide.addEventListener('close',()=>{if(!guide.open)G.QThu1436?.stop(guide.querySelector('.body78'))});
 function openGuide(which){
  if(quick.open)quick.close();
+ fromIsland=!!(G.QDan144&&by('life72')?.querySelector('[data-life=dan144]'));
  guide.returnValue='';tab=which||'loop';paintGuide();
  try{if(typeof clearKeys==='function')clearKeys()}catch(e){}
  if(!guide.open)guide.showModal();

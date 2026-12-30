@@ -1,6 +1,14 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.3.9** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1439)
+**14.4.1** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1441)
+
+## 14.4.1 · Đời Sống & Tiêu Bản Chiến
+
+- Đảo 08: vào phố, xây công trình, câu cá, ươm dị thể, rửa ảnh, khai khoáng, giao hàng, thú đồng hành và Long Mạch S. Menu giữ cấu trúc đã duyệt.
+- Vào **Thêm → Tiêu Bản Chiến**. Nuôi quái, phối hợp thẻ, xem đòn đánh và hỗ trợ đồng đội. Bài hướng dẫn bắt buộc cho trận đầu; tiền và bộ bài của chế độ này lưu riêng trong hồ sơ người chơi.
+- Người chơi quay lại thấy **Có gì mới?** một lần; giữ nguyên dữ liệu lưu của 14.3.9.
+- Khang đã duyệt concept nhưng chưa đưa mô hình mới vào trận vì cần rig riêng. Giữ model chiến đấu đang hoạt động.
+- Không hạ cấp ngầm xuống 14.3.9 sau khi người chơi đã lưu Đời Sống; sao lưu hồ sơ trước khi rollback vì reader cũ chưa nhận các trường mới.
 
 ## 14.3.9 · Kho chiêu, cánh pha lê của Linh và vật phẩm
 

@@ -292,7 +292,7 @@ function q4Need(){let s=Q4.spec,alive=enemies.filter(e=>!e.dead).length+Q4.spawn
 function q4Advance(){
  if(q4Final())return;
  const c=party[active],before=c.hp;
- c.hp=Math.min(c.maxhp,before+(q4Challenge()?.rest??20));
+ c.hp=Math.min(c.maxhp,before+(q4Challenge()?.rest??20)+(globalThis.QCanh144?.rescue(c)||0));
  globalThis.Q1393HP?.record(c,before,'room');
  const restored=Math.round(c.hp-before);
  c.energy=100;sound(520,.25,'triangle',.05);q4Enter(Q4.idx+1);

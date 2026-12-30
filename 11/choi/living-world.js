@@ -107,7 +107,8 @@ function tickNPC(dt){
  if(!L.npcs.length)return;
  const grid=indexThreats(),peace=G.Q61?.canTalk();
  for(const b of L.npcs){const n=b.lw;n.contact=Math.max(0,n.contact-dt);n.panic=Math.max(0,n.panic-dt);
-  if(n.gripped64){n.moving=false;continue}
+  n.defend=Math.max(0,(n.defend||0)-dt);
+  if(n.gripped64||n.defend){n.moving=false;continue}
   if(peace&&(U4.pathGoal===b||dist(b,player)<78)){
    n.moving=false;n.panic=0;n.face=(player.x-b.x)*IX+(player.y-b.y)*IY<0?-1:1;continue;
   }
@@ -227,7 +228,7 @@ const u0=update;
 update=function(dt){
  if(mode==='play'&&player){
   const delta=J.simDelta76?J.simDelta76(dt):dt;
-  tickAttack(delta);tickNPC(delta);
+  tickAttack(delta);tickNPC(delta);G.QCanh144?.tick(delta,L.npcs);
   for(const e of enemies)if(e.lwSpawn>0){e.lwSpawn=Math.max(0,e.lwSpawn-dt);e.stun=Math.max(e.stun,.12)}
  }
  u0(dt);
@@ -246,7 +247,7 @@ drawBuilding=function(b,t){if(!b.lw)return db.apply(this,arguments);
  const n=b.lw,a=n.actor,q=pr(b.x,b.y),h=Math.round(Math.min(66,(a.renderHeight||b.h||62)*.93)),mo=a.motion;
  if(q[0]<=-100||q[0]>=VW+100||q[1]<=-100||q[1]>=VH+100)return;
  shadow3(b.x,b.y,h*.21);
- const state=n.contact>.9?'hurt':n.moving?'walk':n.role==='vendor'&&Math.sin(t*1.9+n.phase)>.2?'attack':'idle';
+ const state=n.contact>.9?'hurt':n.defend?'attack':n.moving?'walk':n.role==='vendor'&&Math.sin(t*1.9+n.phase)>.2?'attack':'idle';
  const stamp=(t+(n.phase||0))*(n.panic?1.75:1);
  if(!G.V10Residents?.draw(ctx,Math.round(q[0]),Math.round(q[1]),h,a.id,stamp,!!n.moving,n.face,state)){
   // Keep the existing extensibility for future imported residents.
@@ -258,7 +259,7 @@ drawBuilding=function(b,t){if(!b.lw)return db.apply(this,arguments);
   ctx.restore();
  }
  if(!G.Q61?.canTalk()){
-  if(n.panic)label(b.x,b.y,(h+10)/(IZ*IZOOM),'!','#ffb578',13);
+  if(n.panic&&!n.defend)label(b.x,b.y,(h+10)/(IZ*IZOOM),'!','#ffb578',13);
   return;
  }
  if((b.kind==='sgnpc'?G.Q4DEM?.state.seen:L.seen).has(b)||dist(b,player)>=120)return;

@@ -123,7 +123,7 @@
    ['.luat30 summary','gio','Luật thế giới','Thắng tiến 1 buổi. Thua lùi 1 ngày, thua trùm truyện lùi 2 ngày. Giữ đồ và xu.']]],
   ['dao2',()=>dlg('life72')?.querySelector('.home86:not(.landing93)'),[
    ['[data-life=mission],[data-life=board]','the','Nhận kèo','Một kèo tốn 1 buổi. Mỗi tuần có 14 buổi.'],
-   ['[data-life=crew],[data-life=jobs23]','gio','Việc lẻ','Chụp ảnh, đào đá, giao cơm hoặc phát tờ rơi.'],
+   ['[data-life=street99]','gio','Vào phố','Gặp cư dân và khám phá công việc thật trong khu phố.'],
    ['[data-life=hq]','bup','Trụ sở','Xếp đội, rèn chỉ số, luyện chiêu, thay trang phục.']]],
   ['keo',()=>mode==='board'&&by('ldOffer0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['#ldOffer0','the','Ba hồ sơ','F dễ nhất. Hạng càng cao, thưởng càng lớn.'],
@@ -139,8 +139,8 @@
    ['.a5grade','trum','Điểm trận','Nối đòn, né khéo và thắng nhanh để tăng thưởng.'],
    ['#next30','cong','Kèo tiếp','Chơi tiếp ngay hoặc đổi kèo.']]],
   ['viec',()=>dlg('life72')?.querySelector('[data-screen=jobs23]'),[
-   ['.payslips23','gio','Bốn nghề','Khách sộp trả thêm 40%, đổi mỗi buổi.'],
-   ['.docket23','the','Công tuần','Săn hoặc làm việc lẻ. Đủ 4 dấu thì nhận công.']]],
+   
+   ['.docket23','the','Công tuần','Thắng kèo săn. Đủ 4 dấu thì nhận công.']]],
   ['photo',()=>dlg('life72')?.querySelector('[data-screen=photo]'),[
    ['.lens79','anh','Săn ảnh','Chụp khi quái vào khung. Hụt mất 3 giây.'],
    ['.dong30','gio','Đồng hồ','Lần chạm đầu bắt đầu tính giờ. Chụp nhanh và chuẩn để đạt S.']]],

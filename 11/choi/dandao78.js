@@ -15,9 +15,9 @@
 
   const {clues,slot,week}=G.Q72Life.read();
   const list=[
-   ['.case86','Hoạt động tuần','Đã có '+Math.min(clues,4)+'/4 dấu','Thắng một kèo săn hoặc một việc lẻ để lấy <b>1 dấu</b>. Đủ 4 dấu, về đảo chọn thêm xu hoặc tiêu bản.'],
+   ['.case86','Hoạt động tuần','Đã có '+Math.min(clues,4)+'/4 dấu','Thắng một kèo săn để lấy <b>1 dấu</b>. Đủ 4 dấu, về đảo chọn thêm xu hoặc tiêu bản.'],
    ['.shift72','Lượt chơi',slot%2?'Còn 1 lượt tối':'Còn 2 lượt hôm nay',
-    'Mỗi buổi chọn <b>Nhận kèo</b> hoặc <b>Việc lẻ</b>. Thiếu xu thì giao cơm. Cần tiêu bản thì đi săn ảnh.'],
+    'Chạm <b>Nhận kèo</b> để săn quái, hoặc <b>Vào phố</b> nhận ca giao hàng.'],
    ['.mission72','Nhận kèo','Chọn 1 trong 3 hồ sơ',
     'Mỗi lần mở bảng có <b>3 hồ sơ ngẫu nhiên</b>. Đọc nhãn và phần thưởng trên thẻ. Chưa thấy loại mình cần thì chọn <b>Bốc lại</b>.','Nhận kèo']
   ];

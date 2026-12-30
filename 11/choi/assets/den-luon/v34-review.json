@@ -1,0 +1,122 @@
+{
+  "asset": "den-luon-v3.5",
+  "status": "proposal",
+  "sprites": [
+    "empty.png",
+    "duy.png",
+    "quai.png"
+  ],
+  "cellPx": [
+    920,
+    660
+  ],
+  "anchorPx": [
+    460,
+    590
+  ],
+  "rows": [
+    "right",
+    "left"
+  ],
+  "columns": [
+    "stop",
+    "rideA",
+    "rideB",
+    "lean"
+  ],
+  "emptyColumn3": "threeQuarterDisplayOnly",
+  "units": "px, +x forward on right-facing frame, +y down from ground anchor",
+  "pxPerMeter": 289,
+  "referenceHeightM": 1.75,
+  "bikeLengthM": 2.56,
+  "wheelbaseM": 1.751,
+  "axlesPx": [
+    [
+      -253,
+      -99
+    ],
+    [
+      253,
+      -99
+    ]
+  ],
+  "rollingRadiusPx": 99,
+  "saddlePx": [
+    -90,
+    -184
+  ],
+  "gripNearPx": [
+    21,
+    -295
+  ],
+  "stepTopPx": [
+    24,
+    -60
+  ],
+  "proposedWorld": {
+    "footprintMeters": [
+      2.56,
+      0.78
+    ],
+    "collisionCapsuleM": {
+      "axisEnds": [
+        -0.875,
+        0.875
+      ],
+      "radius": 0.34
+    },
+    "followerBehindAnchorM": 2.05,
+    "followerSideOffsetM": 0.84,
+    "shadowRadiiPx": [
+      354,
+      19
+    ],
+    "shadowOpacity": 0.66,
+    "depthSort": "ground anchor",
+    "doorways": "check clearance before entering"
+  },
+  "mirrorsPx": [
+    [
+      60,
+      -352
+    ],
+    [
+      60,
+      -352
+    ]
+  ],
+  "exhaustPx": [
+    [
+      -352,
+      -123
+    ],
+    [
+      -323,
+      -81
+    ]
+  ],
+  "vehicleLure": false,
+  "palette": [
+    "#111116",
+    "#76182a",
+    "#aaff19"
+  ],
+  "previewOnly": true,
+  "mirrorDepthPx": [
+    130,
+    -130
+  ],
+  "mountsXYZ": [
+    [
+      28,
+      -295,
+      75
+    ],
+    [
+      28,
+      -295,
+      -75
+    ]
+  ],
+  "outerMirrorSpanM": 1.06
+}

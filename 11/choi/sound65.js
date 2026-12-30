@@ -11,7 +11,7 @@
  const playMode=()=>mode==='play';
  // Rain sits behind the street. Let the score and warning transients
  // come forward by drawing the street back, never boosting the master.
- const rainGain=.08;
+ const rainGain=.040;
  const rainByPlace={drain:.15,market:.40,street:.36,title:.25,quiet:.12};
  // [rain, cars and neighbours]. The short release follows a room clear.
  const space={calm:[1,1],dialogue:[.52,.46],combat:[.64,.73],boss:[.40,.46],
@@ -20,7 +20,7 @@
  let rng=44465;
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
  const socket=()=>G.Q444StreetHub?.active? 'street':playMode()?(['ong','bom','loc','xa'].includes(Q4.spec?.theme)||Q4.zone===1&&Q4.spec?.z?'drain':'street'):mode==='menu'?'title':'quiet';
- const scene=()=>{const s=socket();return (s==='street'&&(G.Q444StreetHub?.active?G.Q444StreetHub.position.zone===1:/cho|bat/.test(Q4.spec?.theme||'')))?'market':s};
+ const scene=()=>{const s=socket(),base=(s==='street'&&(G.Q444StreetHub?.active?G.Q444StreetHub.position.zone===1:/cho|bat/.test(Q4.spec?.theme||'')))?'market':s;return G.Q444SFX?.scene(base)||base};
  const buffers=new Map(), pending=new Map();
  function clip(c,id){
   if(buffers.has(id))return Promise.resolve(buffers.get(id));
@@ -33,15 +33,16 @@
  const param=(p,n,t,k=.18)=>{p.cancelAndHoldAtTime?.(t);p.setTargetAtTime(n,t,k)};
  function makeWorld(c){
   const master=c.createGain(),bed=c.createGain(),events=c.createGain(),cap=c.createDynamicsCompressor(),at=c.currentTime;
-  master.gain.value=0;bed.gain.value=0;events.gain.value=.72;
+  master.gain.value=0;bed.gain.value=0;events.gain.value=.58;
   cap.threshold.value=-14;cap.ratio.value=4;cap.attack.value=.009;cap.release.value=.22;
-  bed.connect(master);events.connect(master);master.connect(cap).connect(c.destination);
+  const soft=c.createBiquadFilter();soft.type='lowpass';soft.frequency.value=3100;soft.Q.value=.55;
+  bed.connect(master);events.connect(soft).connect(master);master.connect(cap).connect(c.destination);
   const noise=makeNoise(c,3.5);
   const hum=c.createBufferSource(),lp=c.createBiquadFilter(),air=c.createBiquadFilter(),airGain=c.createGain();
   hum.buffer=noise;hum.loop=true;lp.type='lowpass';lp.frequency.value=245;
-  air.type='bandpass';air.frequency.value=1180;air.Q.value=.61;airGain.gain.value=.09;
+  air.type='bandpass';air.frequency.value=1180;air.Q.value=.61;airGain.gain.value=.055;
   hum.connect(lp).connect(bed);hum.connect(air).connect(airGain).connect(bed);hum.start(at);
-  return {c,master,bed,events,noise,lp,airGain,hum,air,cap,place:'',motion:new Set()};
+  return {c,master,bed,events,soft,noise,lp,airGain,hum,air,cap,place:'',motion:new Set()};
  }
  function mixed(){
   const c=audio();if(!c||c.state!=='running')return null;
@@ -51,7 +52,7 @@
    if(world){
     quiet();
     try{world.hum.stop()}catch{}
-    for(const node of [world.hum,world.lp,world.air,world.airGain,world.bed,world.events,world.master,world.cap])node.disconnect();
+    for(const node of [world.hum,world.lp,world.air,world.airGain,world.bed,world.events,world.soft,world.master,world.cap])node.disconnect();
    }
    world=makeWorld(c);populate(world);
   }
@@ -120,7 +121,7 @@
    const [rain,street]=space[action]||space.calm;
    const level=rainGain*(rainByPlace[s]||0)*rain;
    param(q.bed.gain,level,t,level<q.bed.gain.value?.16:.67);
-   param(q.events.gain,.72*street,t,action==='calm'?.56:.14);
+   param(q.events.gain,.58*street,t,action==='calm'?.56:.14);
    q.action=action;
   }
   if(s!==q.place){
@@ -128,9 +129,10 @@
    q.place=s;
    param(q.master.gain,s==='silent'?0:1,t,.14);
    param(q.lp.frequency,s==='drain'?118:s==='market'?295:245,t,.6);
-   param(q.airGain.gain,s==='drain'?.04:s==='market'?.15:.09,t,.6);
+   param(q.airGain.gain,s==='drain'?.025:s==='market'?.075:.055,t,.6);
    tNext=t+1.3+rand();
   }
+  if(G.Q444SFX?.space(q,s,t))return;
   if(G.Q98Foley?.space(q,s,t))return;
   if(t<tNext||q.motion.size>5||!['street','market','title','drain'].includes(s))return;
   const pan=(rand()-.5)*1.45,r=rand();
@@ -158,7 +160,7 @@
  },{capture:true,passive:true});
  // Leave the score running and make a little room for the transformation.
  const accents={danger:[.18,.76],boss:[.42,.62],ult:[.24,.75],clear:[.30,.70]};
- G.Q444StreetAudio={accent(event){
+ G.Q444StreetAudio={bus(){return on()?mixed():null},crowd(q,id,vol,pan){return sample(q,id,q.events,vol,pan,pan*.6)},accent(event){
   if(on()&&playMode()&&!G.Q444StreetHub?.active&&accents[event])duck(...accents[event]);
  },evolve(hero){
   if(on()&&playMode())duck(hero===0?1.36:.58,hero===0?.62:.77);
@@ -166,16 +168,16 @@
  const oldMute=toggleMute;
  toggleMute=function(){
   const r=oldMute.apply(this,arguments);
-  if(mute)quiet();else wake();
+  G.QBell99?.mute(!!mute);if(mute)quiet();else wake();
   return r;
  };
  D.getElementById('mute').onclick=toggleMute;
  function quiet(){
-  G.Q98Foley?.hush();
+  G.Q444SFX?.hush();G.Q98Foley?.hush();
   if(!world)return;
   const t=world.c.currentTime;param(world.master.gain,0,t,.052);world.place='silent';
   for(const n of world.motion)try{n.stop(t+.10)}catch{}
  }
- D.addEventListener('visibilitychange',()=>D.hidden?quiet():tick());
+ D.addEventListener('visibilitychange',()=>{G.QBell99?.mute(!!mute||D.hidden);D.hidden?quiet():tick()});
  setInterval(tick,220);
 })();

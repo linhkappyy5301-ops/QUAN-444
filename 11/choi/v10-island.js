@@ -18,7 +18,7 @@
    return {x:(w-aw)/2,y,w:aw,h:ah,along};
  }
  const points={
-   goals:[347,278,0,0], book:[1232,262,1,0], date82:[373,520,0,1],
+   goals:[347,278,0,0], book:[1232,262,1,0],album:[1232,262,1,0], date82:[373,520,0,1],sau444:[373,520,0,1],
    crew:[373,520,0,1],forge:[1224,489,1,1], mission:[826,356,0,1]
  };
  function guides(v,w,h,b) {
@@ -29,7 +29,7 @@
    const missionTop=bottom-v.pin.offsetHeight;
    const missionLeft=(w-v.pin.offsetWidth)/2;
    // Match the two columns to the wider label, even after the font loads.
-   const half=Math.max(...v.pins.filter(pin=>pin!==v.pin).map(pin=>pin.offsetWidth))/2;
+   const half=Math.max(0,...v.pins.filter(pin=>pin!==v.pin).map(pin=>pin.offsetWidth))/2;
    const margin=Math.max(half+6,Math.min(w*.09,(w-b.w)*.5+.019*b.w));
    const edge=along?margin:Math.max(half+8,w*(small?.155:.194));
    for(const pin of v.pins){

@@ -98,11 +98,13 @@
    try{if(!G.V10Loadout.open(key,resume))resume()}
    catch(error){console.warn('Chuẩn bị',error);resume()}
  };
+ G.V10Eye=Object.freeze({open:()=>enter('')});
  go.onclick=board;back.onclick=cancel;
  eye.oncancel=e=>{e.preventDefault();cancel()};
  eye.onclose=()=>{if(!eye.open&&phase&&phase!=='submenu')stop()};
  G.addEventListener('click',e=>{
    if(replay||phase||!e.target.closest?.('button.mission72')||!pin()?.contains(e.target))return;
+   if(pin()?.closest('.home86')?.querySelector('[data-life=sau444]'))return;
    if(enter('')){e.preventDefault();e.stopImmediatePropagation()}
  },true);
  G.addEventListener('keydown',e=>{

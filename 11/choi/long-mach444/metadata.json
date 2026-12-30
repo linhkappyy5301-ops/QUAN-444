@@ -1,0 +1,103 @@
+{
+  "status": "art review only",
+  "boss": {
+    "name": "Long Mạch",
+    "rank": "S",
+    "lengthM": 11.45,
+    "pxPerMeter": 135,
+    "anchorPx": [
+      [
+        956,
+        685
+      ],
+      [
+        840,
+        797
+      ]
+    ],
+    "poses": [
+      "long-mach0.png",
+      "long-mach1.png"
+    ]
+  },
+  "mounts": {
+    "pxPerMeter": 260,
+    "personHeightM": 1.72,
+    "originPx": [
+      600,
+      564
+    ],
+    "variants": [
+      "unmounted",
+      "duy idle",
+      "quai move"
+    ],
+    "juvenile": {
+      "name": "Long Mạch Con",
+      "lengthM": 3.5,
+      "seatOffsetPx": [
+        -57,
+        -78
+      ]
+    },
+    "shark": {
+      "name": "Mập Lọc",
+      "lengthM": 3,
+      "seatOffsetPx": [
+        -168,
+        -63
+      ],
+      "waterOnly": true
+    }
+  },
+  "alphaBounds": {
+    "long-mach-con0.png": [
+      161,
+      298,
+      1059,
+      774
+    ],
+    "long-mach-con1.png": [
+      160,
+      218,
+      1060,
+      775
+    ],
+    "long-mach-con2.png": [
+      177,
+      221,
+      1059,
+      781
+    ],
+    "long-mach0.png": [
+      592,
+      147,
+      1168,
+      685
+    ],
+    "long-mach1.png": [
+      69,
+      263,
+      1463,
+      797
+    ],
+    "map-loc0.png": [
+      188,
+      305,
+      979,
+      767
+    ],
+    "map-loc1.png": [
+      191,
+      244,
+      979,
+      770
+    ],
+    "map-loc2.png": [
+      159,
+      245,
+      979,
+      766
+    ]
+  }
+}

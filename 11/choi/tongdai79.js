@@ -71,7 +71,7 @@
   let el;
   if(who){
    const milestone=s.clues===4&&!s.paid23;
-   el=card(stage,'bond790','gold790',who.face,milestone?'Nhận công tuần ở Việc lẻ':'Đã xong việc',e.title,e.reward,ms);
+   el=card(stage,'bond790','gold790',who.face,milestone?'Nhận công tuần':'Đã xong việc',e.title,e.reward,ms);
   }
   if(el)setTimeout(()=>el.remove(),ms);
  }

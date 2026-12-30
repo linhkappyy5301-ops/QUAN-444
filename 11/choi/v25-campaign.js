@@ -307,7 +307,7 @@ function tune(error=''){
  const enough=!max&&LD.coins>=price.coins&&LD.crystals>=price.crystals
  const text='<section><small>Xưởng Sắt　/　Mắt Xanh　·　Cấp '+lv+'/5</small><h2>Generative AI</h2><p>Giữ I để gọi đồng minh. Mỗi bản thể chiến đấu 10 giây, mỗi lần gọi tốn 16 EN. Giật xích dùng O.</p><div class="track25"><i style="width:'+lv*20+'%"></i></div><p>'+(max?'Đã rèn tối đa. Cứ 2 giây gọi thêm một bản thể, tối đa 5 cùng lúc.':'Hồi '+period[lv]+' giây → '+period[lv+1]+' giây. Có thể giữ '+(lv+1)+' bản thể cùng lúc.')+'</p><small>Đang có '+money(LD.coins)+' và '+LD.crystals+' tiêu bản</small>'+
  (!max?'<p>Giá rèn　'+money(price.coins)+' và '+price.crystals+' tiêu bản</p>':'')+
- (error?'<p role="alert">'+error+'</p>':!enough&&!max?'<p>Chưa đủ vật liệu. Ghé Việc lẻ hoặc nhận thêm kèo săn.</p>':'')+
+ (error?'<p role="alert">'+error+'</p>':!enough&&!max?'<p>Chưa đủ vật liệu. Nhận thêm kèo săn.</p>':'')+
  '<footer>'+button('back','Trở lại')+(enough?button('up','Rèn lên cấp '+(lv+1),true):'')+'</footer></section>'
  display(text,{back:open,up:()=>{
    if(!enough||getLevel()!==lv||!s.won||LD.coins<price.coins||LD.crystals<price.crystals)return tune()
@@ -322,7 +322,7 @@ const READY42=42
 function line25(){
  const m=clock.read(),a=award.collection(),n=s.round,wait=v=>Math.max(0,Math.ceil(v)),soon=Math.max(1,s.next-n)
  const rows=[
-  {id:'weeks',name:'Bốn tuần',ok:has('weeks'),read:'weeks',left:soon,todo:'Mắt Xanh vừa để mắt tới ba đứa. Cứ nhận kèo hoặc làm việc lẻ.'},
+  {id:'weeks',name:'Bốn tuần',ok:has('weeks'),read:'weeks',left:soon,todo:'Mắt Xanh vừa để mắt tới ba đứa. Cứ nhận kèo săn.'},
   {id:'heart',name:'Trái tim nhỏ',ok:has('heart'),read:'heart',left:soon,todo:'Hòn đảo có gì đó đang đập dưới lòng đất. Làm thêm vài buổi để biết.'},
   {id:'star',name:'Sao băng',ok:s.fell,left:wait(s.star-n),todo:s.star>n?'Trời sắp có chuyện. Đi săn cho quen tay.':'Nhận kèo săn. Sao băng sẽ rơi giữa trận.'},
   {id:'argue',name:'Trước Hẻm Trên Cao',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Ghé hàng xôi khi rảnh. Chú Sáu nói sắp có chuyến ghe về nhà.'},
@@ -355,8 +355,8 @@ function go(kind){
  return true
 }
 const rules=[
- ['Bốn tuần','Có 28 ngày, mỗi ngày hai buổi. Mỗi kèo săn hay việc lẻ tốn một buổi.'],
- ['Thắng','Thắng kèo hoặc xong việc lẻ thì truyện đi tới một buổi.'],
+ ['Bốn tuần','Có 28 ngày, mỗi ngày hai buổi. Mỗi kèo săn tốn một buổi; dạo phố không mất lượt săn.'],
+ ['Thắng','Thắng kèo thì truyện đi tới một buổi.'],
  ['Thua kèo','Lùi một ngày. Vẫn giữ đồ, hạng và đội. Kèo thường giữ nguyên tiền. Kèo khó có báo mức phạt sẽ trừ xu và giảm máu lượt sau.'],
  ['Thua trùm truyện','Thua Bảy Móc hoặc Mắt Xanh thì lùi hai ngày, rồi được đánh lại.'],
  ['Ngày 28','Hết ngày cuối, Mắt Xanh gọi cả đội ra cổng dù đã sẵn sàng hay chưa.'],

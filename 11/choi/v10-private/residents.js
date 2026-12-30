@@ -51,6 +51,14 @@
  // 11.6 · Bà Tư ở Hẻm Trên Cao: vẫn là bà bán xôi (17), đội nón lá, tay không. Không nằm trong danh sách cư dân ngẫu nhiên.
  const COUNT=profiles.length;
  profiles[57]=['apron','#7d7545',tar,'leaf','','smile'];
+ // Six named passengers share the street rig, ink, pose cache and reflections.
+ // Keep the ambient pool and the permanent quest actors at their original IDs.
+ profiles[58]=['apron','#426c65',old,'leaf','letter','specs'];
+ profiles[59]=['pack','#a15135',tar,'lens','key','moustache'];
+ profiles[60]=['coat','#69608a',ink,'phones','tape','smile'];
+ profiles[61]=['cape','#a07b32',old,'cap','bell','beard'];
+ profiles[62]=['pack','#5c7141',tar,'bun','herb','smile'];
+ profiles[63]=['coat','#81483b',ink,'diver','radio','wrap'];
  const actorIds={'chu-bay':0,'co-tu':1,'ong-sau':2,hoa:3,bac:4,'ba-ve-chai':5,'be-ti':6,'anh-dai':7,muc:13,ket:14,reu:15,'khong-so':16};
  const ghost=[1,0,8,12,9,10];
  ghost.forEach((i,n)=>actorIds['g444-'+n]=i);
