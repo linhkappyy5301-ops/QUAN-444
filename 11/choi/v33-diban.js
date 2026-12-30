@@ -4,10 +4,26 @@
 (()=>{
 'use strict';
 const G=globalThis,D=document,host=G.frameElement,stage=host?.q11stage;
-if(stage!=='duy'&&stage!=='moc')return;
+if(!['duy','moc','copy'].includes(stage))return;
 const post=m=>host.q11post?.({stage,...m});
 const OLD='../di-ban-cu/choi/assets/',NPC=OLD+'saigon444/npc/',HONG='v27/hong/stand.webp';
 const SCENES={
+ copy:{
+  cast:{l:[-1.75],d:[-.85],a:[.1],o:[1.95]},
+  lines:[
+   ['a','Duy. Coi cái chân nó kìa. Cùng một thế đứng với em.'],
+   ['l','Cái mắt ghi lại hết những kèo mình đánh.'],
+   ['x','Ta hoàn thành bản mẫu dự đoán. Tiến hành đối chứng.'],
+   ['o','Tổn thất có thể chấp nhận. Tiến lên.'],
+   ['d','Mày nói giống tao mà không giống tao chút nào hết.'],
+   ['l','Anh Duy, nghe em. Đừng lao theo nhịp nó.'],
+   ['d','Ừ. Ba đứa tính chung.']
+  ],from:{},until:{},
+  after:{cast:{l:[-1.5],d:[-.55],a:[1.15]},lines:[
+   ['a','Nó đoán trúng hết lúc em lao vô một mình. Lúc cả ba đổi nhịp thì hụt.'],
+   ['d','Nó mạnh hơn thiệt. Mà nó không biết dừng.'],
+   ['l','Mắt Xanh còn ở cổng. Mình gặp nó, nhưng không ai tự quyết nữa.']]}
+ },
  duy:{
   cast:{l:[-1.75],d:[-.85],a:[.1],c1:[1.05,0,NPC+'chu-bay.webp',74,-1],c2:[-2.75,.32,NPC+'ba-ve-chai.webp',68,-1],c3:[2.05,.34,OLD+'ghost/npc3.webp',62,1],o:[1.95]},
   lines:[
@@ -48,6 +64,15 @@ const SUITS=['anh-hung','original','hac-hoa','hip-hop','qua-tai','ben-cang','thi
 const cels={};
 function load(k){if(!cels[k]){const im=cels[k]=new Image();im.v10Inked=true;im.src='../di-ban-cu/duy-cu/'+k+'.webp'}return cels[k]}
 const good=im=>im.complete&&im.naturalWidth;
+function copyDuy(x,y,t,face,alpha,run,atk,evo){
+ ctx.save();ctx.translate(x,y);ctx.globalAlpha*=alpha;
+ // Cùng tạo hình đã duyệt; chỉ làm lạnh bảng màu bản sao, không thay nhận diện.
+ ctx.filter='saturate(.65) hue-rotate(24deg)';
+ const attacking=atk<.41;
+ const opt={i:0,evo:!!evo,height:evo?88:76,face,move:attacking?'attack':run?'run':'idle',time:t,cycle:t*1.75,progress:attacking?Math.max(0,Math.min(1,1-atk/.41)):0,step:1,run:1,skin:'original'};
+ if(!G.Q73Rig?.draw(ctx,opt))G.Q15Team?.draw(ctx,opt);
+ ctx.restore();
+}
 function oldDuy(x,y,k,t,face,alpha,run,atk,evo){
  let im=load(evo?'quai':k);if(!good(im))im=load('anh-hung');if(!good(im))return;
  const n=atk<.41?12+Math.min(5,Math.floor(atk/.068)):run?4+Math.floor(t*18)%8:Math.floor(t*1.8)%4;
@@ -67,7 +92,7 @@ function gap(k){
 }
 // Mới vào truyện (cấp 0-1) thì nương tay, để chưa nâng gì vẫn có cửa thắng.
 const EASE={hp:[.42,.72,1],atk:[.42,.72,1]},soft=k=>EASE[k][Math.min(2,Math.max(0,LD.upgrades?.[0]||0))];
-const MUL=stage==='duy'?{hp:.7,atk:1.2}:{hp:.62,atk:1.2};
+const MUL=stage==='duy'||stage==='copy'?{hp:.7,atk:1.2}:{hp:.62,atk:1.2};
 
 let T=null,phase=host.q11retry?'fight':'wait',ready=false,over31=false;
 const tell=()=>{if(!ready){ready=true;post({ready:true})}};
@@ -124,7 +149,7 @@ function actor(a,t){
    a.top=a.h;
   }else if(a.id==='m'){
    ctx.translate(q[0],q[1]);G.Q16Moc?.draw(ctx,{height:128,face:a.face,move:moving?'run':'idle',time:t});a.top=128;
-  }else if(a.id==='o'){oldDuy(q[0],q[1],suit,t,a.face,1,moving,9,false);a.top=76}
+  }else if(a.id==='o'){if(stage==='copy')copyDuy(q[0],q[1],t,a.face,1,moving,9,true);else oldDuy(q[0],q[1],suit,t,a.face,1,moving,9,false);a.top=stage==='copy'?88:76}
   else{
    // Linh và Dũng mặc đúng bộ người chơi đang chọn.
    const i=a.id==='a'?1:2,b=a.body;
@@ -170,7 +195,7 @@ function paint(ms){
  G.Q31Bong.place();
 }
 G.Q33Diban=Object.freeze({
- name:stage==='duy'?'QUÁI! lêDUY Dị Bản':'Bảy Móc',tag:stage==='duy'?'Bản cũ · Dị Bản':'Vết rách',
+ name:stage==='copy'?'QUÁI! lêDUY · BẢN SAO':stage==='duy'?'QUÁI! lêDUY Dị Bản':'Bảy Móc',tag:stage==='copy'?'Đối chứng · Mắt Xanh':stage==='duy'?'Bản cũ · Dị Bản':'Vết rách',
  get talking(){return !!T},power:k=>MUL[k]*gap(k)*soft(k),
  paint(b,t,alpha,evo,ar){
   const q=pr(b.x,b.y,b.z||0),run=Math.hypot(b.vx||0,b.vy||0)>18;
@@ -178,6 +203,7 @@ G.Q33Diban=Object.freeze({
    ctx.save();ctx.globalAlpha*=alpha;ctx.translate(q[0],q[1]);
    G.Q16Moc.draw(ctx,{height:140,face:b.face,move:ar.atk<.41?'attack':run?'run':'idle',time:t,progress:Math.min(1,ar.atk/.41),rage:evo});ctx.restore();return 140;
   }
+  if(stage==='copy'){copyDuy(q[0],q[1],t,b.face,alpha,run,ar.atk??9,true);return 88}
   oldDuy(q[0],q[1],suit,t,b.face,alpha,run,ar.atk??9,evo);return evo?88:76;
  },
  end(won){
@@ -215,15 +241,15 @@ async function go(){
  try{
   const wait=(p,n)=>Promise.race([p,new Promise(r=>setTimeout(r,n))]);
   await wait(Promise.all([stage==='moc'?G.Q16Moc?.load():0,G.Q15Team?.ready,G.Q16Skins?.ready,G.Q18Tailor?.ready,...Object.values(imgs).map(im=>im.decode().catch(()=>0)),
-   ...['anh-hung','quai'].map(k=>load(k).decode().catch(()=>0)),D.fonts?.ready]),9000);
-  SUITS.forEach(load);
+   ...(stage==='copy'?[]:['anh-hung','quai'].map(k=>load(k).decode().catch(()=>0))),D.fonts?.ready]),9000);
+  if(stage!=='copy')SUITS.forEach(load);
   G.QCompass991?.skip?.();story?.skipIntro?.();
   D.querySelectorAll('dialog[open]').forEach(d=>d.close());
   D.getElementById('titleScreen')?.classList.add('hidden');
-  const A=G.QArena999.state,theme=stage==='duy'?'hem':'san';
-  Object.assign(A,{team:[0,1,2],foes:[0],skins:['anh-hung'],foeTeam:'Dị Bản',foeRank:6,zone:0,theme,mapName:Q4_THEMES[theme]?.name||''});
+  const A=G.QArena999.state,theme=stage==='duy'||stage==='copy'?'hem':'san';
+  Object.assign(A,{team:[0,1,2],foes:[0],skins:['anh-hung'],foeTeam:stage==='copy'?'Bản sao Mắt Xanh':'Dị Bản',foeRank:6,zone:0,theme,mapName:Q4_THEMES[theme]?.name||''});
   G.QArena999.launch();armed=true;
-  if(!G.QArena999.active)throw Error('Chưa vào được trận dị bản');
+  if(!G.QArena999.active)throw Error('Chưa vào được trận đối chứng');
   if(boss)boss.name=G.Q33Diban.name;
  }catch(e){console.error(e);post({fail:true})}
 }
