@@ -10,10 +10,15 @@ const s=data?.v===1?data:{v:1,started:false,seen:[],round:0,last:-3,next:draw(1,
   picks:[],won:false,final:0,pending:'',anchor:0,people:{},retry:false,visit:0,ghost:false,queue:[],free:0,broadcast:0}
 const has=id=>s.seen.includes(id),ever=id=>s.picks.includes(id),first=()=>s.picks.length>0
 const add=id=>{if(!has(id))s.seen.push(id)}
+const both=()=>ever('rush')&&ever('hold');
+// Prior collection-complete saves keep the unlocked ending; new players need only see both choices.
+const rematchReady=()=>first()&&(both()||award.collection().full||s.won);
+// Old completed stories have already reached Mắt Xanh. Do not block or reset them.
+if(s.picks.length||s.won){s.copy=true;for(const id of ['weeks','heart','argue','chosen'])add(id);s.fell=true;s.gate=true;}
 let volatile=G.Q25Volatile,notice='',staging=false,inFrame=null,activeLine='',oldFocus=null
 const save=()=>{try{LS.setItem(K,JSON.stringify(s))}catch{volatile=true}}
 const b=D.createElement('dialog');b.id='story25';b.setAttribute('aria-label','Cốt truyện');D.body.append(b)
-const busy=()=>!!(G.Q36Canh?.active||G.Q37Ngay?.active||b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active)
+const busy=()=>!!(G.Q36Canh?.active||G.Q37Ngay?.active||b.open||inFrame||activeLine||lines?.active||G.Q14Gate?.active||D.getElementById?.('rift11')?.open)
 const host=()=>D.fullscreenElement||D.body
 const clear=()=>{if(b.open)b.close();if(inFrame){inFrame.remove();inFrame=null}b.replaceChildren();G.clearKeys?.()}
 function display(html,bind,locked=false){
@@ -43,12 +48,12 @@ function rescue(){
  s.fell=true;add('star');s.anchor=s.round;quiet()
 }
 // Ba lần ghé hàng xôi, mỗi lần chừng 20 giây, xen giữa các kèo. Tối ngoài hiên nối ngay sau lúc Linh hỏi "Anh hỏi bà chưa?".
-const XOI=['xoi1','xoi2','xoi3']
+const XOI=['xoi1','xoi2','xoi3'] // cùng ID lưu, nội dung cư dân đã được viết lại
 const gheXoi=()=>G.Q36Canh&&!s.gate&&!has('hien')?XOI.find(id=>!has(id)):''
 // Đợi ghe: năm mẩu ngắn theo ngày. Ngày 29: hai cảnh kẹp một đoạn tự cầm Duy, chỉ tới sau lần đầu gặp Mắt Xanh.
 const DOI=[['n12',12],['n16',16],['n20',20],['n24',24],['n27',27]]
 const doiGhe=()=>G.Q36Canh&&s.gate&&!first()&&!s.pending?DOI.find(([id,d])=>!has(id)&&clock.read().day>=d)?.[0]||'':''
-const choNgay29=()=>G.Q36Canh&&first()&&!s.won&&!has('n29b')&&!s.deferred29
+const choNgay29=()=>false // ngày 29 và tuyến đa vũ trụ chỉ còn trong kho dị bản
 function ngay29(done=()=>{},record=true){
  return scene('n29a',()=>{
    const sau=()=>{activeLine='';scene('n29b',done,record)}
@@ -70,7 +75,7 @@ function withdraw(retry){
 function gateLoss(){rewind('Bảy Móc vẫn giữ cổng','gate',gate)}
 function gateWin(){
  if(s.gate||!gateReady())return
- s.gate=true;s.retry=false;s.anchor=s.round;s.pending='regret';save();G.Q11?.finish();
+ s.gate=true;s.retry=false;s.anchor=s.round;s.pending='regret';save();
  afterGate()
 }
 function afterGate(){
@@ -123,7 +128,7 @@ function witness(ms){
  let key='',text=''
  if(s.fell&&!has('argue')&&!s.heard.includes('rice')&&h.hp/h.maxhp<.52){
    const val=Math.ceil(h.maxhp*.18)
-   h.hp=Math.min(h.maxhp,h.hp+val);key='rice';text='Bà Tư  ·  Xôi bà để trong túi con đó, ăn đi con.   +'+val+' máu'
+   h.hp=Math.min(h.maxhp,h.hp+val);key='rice';text='Bà Tư  ·  Thuốc bà để trong túi con, băng lại rồi đi.   +'+val+' máu'
  }else if(dir&&!s.heard.includes('feet')){
    key='feet';text='Anh Dũng  ·  Ba kèo liền lướt qua '+(dir===1?'phải':'trái')+'. Nó thuộc bài em rồi đó.'
  }else if(s.gate&&has('chosen')&&!s.heard.includes('rail')){
@@ -182,10 +187,10 @@ function island(){
  if(id==='argue')return hoiBa()
  if(id)return scene(id)
  const xoi=gheXoi();if(xoi&&has('weeks')&&s.round>=1)return scene(xoi)
- const doi=doiGhe();if(doi)return scene(doi)
+ // Vụ mất Bà Tư không dùng chuỗi đợi ghe của dị bản cũ.
  if(s.gate&&has('chosen')&&!first()&&clock.read().turn>=42&&!s.invited){
     s.invited=true;save()
-    message('Tiếng xích ngoài bến','Nó đang đợi','Tao biết vì sao Mắt Xanh kéo mày lên rồi. Tụi bây ra đây nghe nó nói đi.','Ra cổng',choose,'Để sau')
+    message('Tín hiệu từ Mắt Xanh',s.copy?'Mắt Xanh đang đợi':'Quái Lê Duy bản sao',s.copy?'Còn một cuộc thương lượng cuối cùng.':'Nó đã học cách Duy đánh. Cả đội phải đi cùng nhau.',s.copy?'Ra cổng':'Gặp bản sao',choose,'Để sau')
  }
 }
 function deadline(){
@@ -193,13 +198,25 @@ function deadline(){
  // No rank, NPC affinity or collection gate on the first finale, including an all-jobs run.
  if(!s.fell)return fall(deadline)
  if(!has('argue'))return hoiBa(deadline)
- if(!s.gate)return message('Ngày 28  ·  Mắt Xanh đang hút người','Cổng bị khóa','Bảy Móc đang giữ xích. Qua được hắn thì cả đội mới đối mặt với Mắt Xanh. Không cần đủ hạng.','Gặp Bảy Móc',gate,'')
+ if(!s.gate)return message('Ngày 28  ·  Mắt Xanh đang hút người','Cổng bị khóa','Bảy Móc đang giữ xích. Qua hắn trước, rồi tìm bản sao mà Mắt Xanh đã dựng từ dữ liệu của Duy. Không cần đủ hạng.','Gặp Bảy Móc',gate,'')
  if(!has('chosen'))return scene('chosen',deadline)
  choose()
+}
+function copyBattle(){
+ if(busy()||!s.gate||s.copy)return
+ if(!has('chosen'))return scene('chosen',copyBattle)
+ if(!G.Q11?.copy)return message('Bản sao','Chưa vào được trận','Tiến độ vẫn còn nguyên. Về đảo để tải lại.','Về đảo',()=>{},'')
+ G.Q11.copy(()=>{
+    if(s.copy)return
+    s.copy=true;s.retry=false;add('copy');add('copyAfter');save()
+    if(clock.read().due)return choose()
+    message('Bản sao · Đã hạ','Không phải người được chọn','Mắt Xanh đã học đủ về Duy. Giờ nó muốn đưa ra một cách sửa lỗi.','Nghe Mắt Xanh',choose,'Về đảo')
+ },()=>{if(clock.read().due&&!s.copy)withdraw(copyBattle)})
 }
 function choose(){
  if(!s.gate||busy())return
  if(!has('chosen'))return scene('chosen',choose)
+ if(!s.copy&&!first())return copyBattle()
  scene('choice',branch=>{
     if(!['rush','hold'].includes(branch))return
     s.branch=branch;save();fight('first')
@@ -228,13 +245,13 @@ function reward(branch){
  scene(branch,()=>{
    const a=award.collection()
    message('Kết thay thế  ·  '+(r.granted?'Đã mở trang phục':'Đã sở hữu'),r.name,
-     a.full?'Đủ bộ gốc. Quay lại khoảnh khắc ở cổng để xem chuyện thật sự xảy ra.':
-     'Đã có '+a.count+'/'+a.total+' bộ gốc. Đảo vẫn mở để đi săn. Muốn thử lựa chọn khác, chạm Tự do trên đảo.',
-     a.full?'Về nhà':'Về đảo',a.full?rematch:()=>{},a.full?'Để sau':'')
+     rematchReady()?'Đã hiểu hai lựa chọn. Quay lại cổng để tìm cách khác.':
+     'Còn một lựa chọn chưa được thử. Có thể trở lại cổng ngay, không cần săn đủ trang phục.',
+     rematchReady()?'Về nhà':'Thử nhánh còn lại',rematchReady()?rematch:choose,'Về đảo')
  })
 }
 function rematch(){
- if(busy()||!first()||!award.collection().full)return
+ if(busy()||!rematchReady())return
  const ve=()=>scene('return',()=>fight('return'))
  // A full collection can take the reward shortcut without revisiting the island.
  if(choNgay29())return message('Ngày 29','Chuyện ở chợ','Trước khi ra cổng, cùng Duy ghé chợ một chuyến. Nếu để sau, có thể xem lại ở Chuyện bên lề.',
@@ -260,8 +277,8 @@ function settle(kind,win,trace){
     s.retry=false;s.pending='reward';save();clock.finish();reward(s.branch);return
  }
  if(kind==='return'){
-   if(!win)return message('Tái đấu','Mở mắt rồi hãy đánh','Để nó đoán nhầm chỗ đáp. Đổi hướng, gọi Linh và Dũng khi mắt lộ. Vẫn giữ đủ bộ gốc.','Thử lại',()=>fight('return'))
-   if(!first()||!award.collection().full)return
+   if(!win)return message('Tái đấu','Mở mắt rồi hãy đánh','Để nó đoán nhầm chỗ đáp. Đổi hướng, gọi Linh và Dũng khi mắt lộ. Vẫn giữ mọi phần thưởng đã có.','Thử lại',()=>fight('return'))
+   if(!rematchReady())return
    // Ownership is committed before the film. Replay never grants anything.
    s.won=true;s.final=1;save();G.Q11Gifts?.check()
    try{if(trace?.version===1)LS.setItem(T,JSON.stringify(trace))}catch{notice='Bộ nhớ đầy. Không lưu được bản ghi trận vừa qua.'}
@@ -270,8 +287,8 @@ function settle(kind,win,trace){
 }
 function fight(kind){
  if(busy())return
- if(kind==='first'&&(!s.gate||!['rush','hold'].includes(s.branch)))return
- if(kind==='return'&&(!first()||!award.collection().full))return
+ if(kind==='first'&&(!s.gate||(!s.copy&&!first())||!['rush','hold'].includes(s.branch)))return
+ if(kind==='return'&&!rematchReady())return
  if(kind==='replay'&&!s.won)return
  if(kind==='hunt'&&(!s.won||!s.ghost))return
  const frame=D.createElement('iframe');frame.title='Mắt Xanh';inFrame=frame
@@ -325,13 +342,14 @@ function line25(){
   {id:'weeks',name:'Bốn tuần',ok:has('weeks'),read:'weeks',left:soon,todo:'Mắt Xanh vừa để mắt tới ba đứa. Cứ nhận kèo săn.'},
   {id:'heart',name:'Trái tim nhỏ',ok:has('heart'),read:'heart',left:soon,todo:'Hòn đảo có gì đó đang đập dưới lòng đất. Làm thêm vài buổi để biết.'},
   {id:'star',name:'Sao băng',ok:s.fell,left:wait(s.star-n),todo:s.star>n?'Trời sắp có chuyện. Đi săn cho quen tay.':'Nhận kèo săn. Sao băng sẽ rơi giữa trận.'},
-  {id:'argue',name:'Trước Hẻm Trên Cao',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Ghé hàng xôi khi rảnh. Chú Sáu nói sắp có chuyến ghe về nhà.'},
+  {id:'argue',name:'Những người mắt nâu',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Tìm Bà Tư và nghe cả đội trước khi tới Hẻm Trên Cao.'},
   {id:'gate',name:'Kẻ Gác Cổng',ok:s.gate,read:'regret',left:0,go:'gate',cta:'Đấu Bảy Móc',todo:'Hạ Bảy Móc ở Hẻm Trên Cao để mở cổng. Thua thì lùi hai ngày rồi đánh lại.'},
-  {id:'chosen',name:'Người được chọn',ok:has('chosen'),read:'chosen',left:Math.max(1,s.anchor+3-n,s.next-n),todo:'Cổng đã mở. Làm thêm vài buổi, câu trả lời sẽ tự tìm tới.'},
-  {id:'first',name:'Đối mặt Mắt Xanh',ok:first(),read:s.branch,left:s.retry||m.due?0:wait(READY42-m.turn),go:'eye',cta:'Gặp Mắt Xanh',todo:s.retry||m.due||m.turn>=READY42?'Trùm cuối đang đợi ngoài cổng. Hạ nó là xong bốn tuần.':'Mắt Xanh lộ mặt ở tuần thứ tư. Tranh thủ luyện đội từ bây giờ.'},
-  {id:'set',name:'Đủ bộ gốc',ok:a.full||s.won,left:0,go:'prizes',cta:'Xem trang phục',todo:'Mở đủ bộ trang phục gốc ('+a.count+'/'+a.total+') để quay lại khoảnh khắc ở cổng.'},
-  {id:'home',name:'Về nhà',ok:s.won,read:'home',left:0,go:'home',cta:'Đưa cả đội về',todo:'Đã đủ bộ gốc. Đấu lại Mắt Xanh một lần nữa để đưa cả đội về nhà.'}]
- let at=0;rows.forEach((r,k)=>{if(r.ok)at=k+1})
+  {id:'chosen',name:'Cái giá phải trả',ok:has('chosen'),read:'chosen',left:Math.max(1,s.anchor+3-n,s.next-n),todo:'Cả đội phải nói chuyện sau khi Bảy Móc ngã xuống.'},
+  {id:'copy',name:'Quái Lê Duy bản sao',ok:!!s.copy,read:'copyAfter',left:0,go:'copy',cta:'Đấu bản sao',todo:'Mắt Xanh đã tạo một Duy tối ưu. Hạ bản sao trước khi đối mặt Mắt Xanh.'},
+  {id:'first',name:'Đối mặt Mắt Xanh',ok:first(),read:s.branch,left:s.retry||m.due?0:wait(READY42-m.turn),go:'eye',cta:'Gặp Mắt Xanh',todo:s.retry||m.due||m.turn>=READY42?'Trùm cuối đang đợi ngoài cổng. Lựa chọn của cả đội quyết định kết cục.':'Mắt Xanh lộ mặt ở tuần thứ tư. Tranh thủ luyện đội từ bây giờ.'},
+  {id:'set',name:'Hai lựa chọn',ok:rematchReady(),left:0,go:'eye',cta:'Thử nhánh còn lại',todo:'Thử lựa chọn còn lại để tìm cách đưa cả đội về. Không cần sưu tập trang phục.'},
+  {id:'home',name:'Về nhà',ok:s.won,read:'home',left:0,go:'home',cta:'Đưa cả đội về',todo:'Đã hiểu hai lựa chọn. Đấu lại Mắt Xanh để đưa cả đội về nhà.'}]
+ let at=rows.findIndex(r=>!r.ok);if(at<0)at=rows.length
  rows.forEach((r,k)=>{r.done=k<at})
  return {rows,at,now:rows[at]||null,clock:m,set:a}
 }
@@ -348,6 +366,7 @@ function go(kind){
  if(busy())return false
  if(kind==='gate')gate()
  else if(kind==='drill'){drilled=true;return !!G.Q14Gate?.preview(()=>{})}
+ else if(kind==='copy')copyBattle()
  else if(kind==='eye')clock.read().due&&!first()?deadline():choose()
  else if(kind==='eyetry')fight('practice')
  else if(kind==='home')rematch()
@@ -358,7 +377,7 @@ const rules=[
  ['Bốn tuần','Có 28 ngày, mỗi ngày hai buổi. Mỗi kèo săn tốn một buổi; dạo phố không mất lượt săn.'],
  ['Thắng','Thắng kèo thì truyện đi tới một buổi.'],
  ['Thua kèo','Lùi một ngày. Vẫn giữ đồ, hạng và đội. Kèo thường giữ nguyên tiền. Kèo khó có báo mức phạt sẽ trừ xu và giảm máu lượt sau.'],
- ['Thua trùm truyện','Thua Bảy Móc hoặc Mắt Xanh thì lùi hai ngày, rồi được đánh lại.'],
+ ['Thua trùm truyện','Thua Bảy Móc hoặc Mắt Xanh thì lùi hai ngày để luyện thêm. Bản sao có thể đấu lại, không mất phần thưởng.'],
  ['Ngày 28','Hết ngày cuối, Mắt Xanh gọi cả đội ra cổng dù đã sẵn sàng hay chưa.'],
  ['Chuẩn bị','Nâng chỉ số QUÁI! lêDUY, Dũng, Linh lên cấp 4 để có thêm 72 máu khi đấu Mắt Xanh.']]
 function open(){
@@ -366,21 +385,21 @@ function open(){
  if(s.final>0)return ending()
  if(s.pending==='reward')return reward(s.branch)
  const {rows,at,now,clock:m}=line25(),mainReady=s.gate&&(m.turn>=READY42||s.retry||first())
- let events={rift:()=>G.Q11.open(),bazaar:()=>G.Q27Skins.open(open),back:()=>{},tune:()=>tune(),gate,choose,rematch,try:()=>fight('practice'),drill:()=>go('drill'),again:()=>fight('replay'),hunt:()=>fight('hunt'),
+ let events={rift:()=>G.Q11.open(),copy:copyBattle,bazaar:()=>G.Q27Skins.open(open),back:()=>{},tune:()=>tune(),gate,choose,rematch,try:()=>fight('practice'),drill:()=>go('drill'),again:()=>fight('replay'),hunt:()=>fight('hunt'),
    lead:()=>{G.Q25Hero.enable(!G.Q25Hero.enabled());open()}}
- const cta=(gateReady()?button('gate','Đấu Bảy Móc',true)+button('drill','Đấu tập trước'):'')+(mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
-   (first()&&award.collection().full?button('rematch',s.won?'Tái đấu':'Đưa cả đội về',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
-   (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Dị bản',true):'')
- const extra={xoi1:'Hàng xôi · Bốn gói',xoi2:'Hàng xôi · Mưa',xoi3:'Hàng xôi · Tên',hien:'Ngoài hiên',n12:'Ngày 12 · Một gói',n16:'Ngày 16 · Hôm qua ăn gì',n20:'Ngày 20 · Nhịp bốn',n24:'Ngày 24 · Mượn máy',n27:'Ngày 27 · Ai?',n29b:'Ngày 29',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
- const side=s.seen.filter(k=>extra[k])
- if((s.won||s.deferred29)&&!side.includes('n29b'))side.push('n29b')
+ const cta=(gateReady()?button('gate','Đấu Bảy Móc',true)+button('drill','Đấu tập trước'):'')+(s.gate&&!s.copy&&!first()?button('copy','Đấu bản sao',true):mainReady?button('choose',first()?'Thử nhánh khác':'Gặp Mắt Xanh',!first()):'')+
+   (rematchReady()?button('rematch',s.won?'Tái đấu':'Đưa cả đội về',true):'')+(s.won?button('lead',G.Q25Hero?.enabled()?'Trả đội cũ':'Chọn Mắt Xanh',true)+button('tune','Rèn Generative AI · '+getLevel()+'/5')+(read(T)?button('again','Đổi vai'):''):'')+
+   (s.ghost?button('hunt','Truy nã S+',true):'')+(s.watched?button('rift','Kho Dị Bản'):'' )
+ const extra={xoi1:'Cư dân · Bốn gói',xoi2:'Cư dân · Mưa',xoi3:'Cư dân · Tên',hien:'Ngoài hiên',n12:'Ngày 12 · Một gói',n16:'Ngày 16 · Hôm qua ăn gì',n20:'Ngày 20 · Nhịp bốn',n24:'Ngày 24 · Mượn máy',n27:'Ngày 27 · Ai?',n29b:'Ngày 29',dance:'Điệu nhảy',fearLinh:'Linh',fearDung:'Anh Dũng',fearDuy:'QUÁI! lêDUY',ferry:'Bến tàu',radio:'Máy thu',lantern:'Đèn dầu',market:'Chợ đêm',rush:'Liều mạng',hold:'Ghìm lại',baTu:'Bà Tư',morning:'Bữa sáng'}
+ const side=s.seen.filter(k=>extra[k]&&!['n12','n16','n20','n24','n27','n29b'].includes(k))
+ // Cảnh cũ Ngày 29 không còn vào mạch truyện chính.
  for(const k of side)events[k]=()=>k==='n29b'?ngay29(open,false):scene(k,open,false)
  const list=rows.map((r,k)=>{
    if(r.done){
      const again=r.read&&has(r.read);if(again)events['ch'+k]=()=>scene(r.read,open,false)
      return '<li class="xong"><i>✓</i><b>'+r.name+'</b>'+(again?button('ch'+k,'Xem lại'):'')+'</li>'
    }
-   if(k===at)return '<li class="nay" aria-current="step"><i>'+(k+1)+'</i><b>'+r.name+'</b><span>'+r.todo+'</span>'+'<em>'+(r.left?'Còn '+r.left+' buổi':r.id==='set'?award.collection().count+'/'+award.collection().total+' bộ':'Sẵn sàng')+'</em>'+'</li>'
+   if(k===at)return '<li class="nay" aria-current="step"><i>'+(k+1)+'</i><b>'+r.name+'</b><span>'+r.todo+'</span>'+'<em>'+(r.left?'Còn '+r.left+' buổi':r.id==='set'?'Thử nhánh còn lại':'Sẵn sàng')+'</em>'+'</li>'
    return k===at+1?'<li class="sau"><i>…</i><b>Còn '+(rows.length-k)+' chương chưa mở</b></li>':''
  }).join('')
  const hp=armor()
@@ -397,6 +416,6 @@ function open(){
  b.querySelector('.nay')?.scrollIntoView({block:'nearest'});b.scrollTop=0
 }
 G.Q25Campaign=Object.freeze({plan,go,line:line25,get active(){return busy()},start,started:()=>s.started,step,island,open,prepare,witness,meteor,rescue,gateReady,gateDone:()=>s.gate,
- gateWin,gateLoss,owned:()=>s.won,watched:()=>!!s.watched})
+ gateWin,gateLoss,copyDone:()=>!!s.copy,owned:()=>s.won,watched:()=>!!s.watched})
 if(first()&&!clock.read().finished)clock.finish()
 })()

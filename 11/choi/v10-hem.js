@@ -142,8 +142,7 @@
    // A result owns exactly one frame. Dismiss first so the next avatar
    // scene can open immediately and never sit behind the battle modal.
    if(story&&!previewExit){
-     if(ok&&G.Q11){G.Q11.hem();return shoot('rach',pursue)}
-     close(ok?'win':'loss');
+     close(ok?'win':'loss'); // Không mở đa vũ trụ trong tuyến chính.
      return;
    }
    if(!ok){
@@ -213,7 +212,6 @@
    if(page==='load'){
      if(arena.ready()){
        if(!story)start();
-       else if(!previewExit&&G.Q11?.hemDone())pursue();
        else briefing();
      }else if(t>wait)panel('failed','Hẻm trên cao','Thiếu hình','Kiểm tra thư mục choi và giải nén đầy đủ gói chơi thử.',[['close','Về bảng']])
    }

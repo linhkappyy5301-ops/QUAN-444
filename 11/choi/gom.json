@@ -1,5 +1,5 @@
 {
- "nguon": "0d7106d23819a309d186796e83a217124ec065a2e75b80b995d3ec10208d8666",
+ "nguon": "6fa32a8b1ef8e0363ededd80db03c2a774163863cbc104e67bec3be295b62b70",
  "ra": {
   "choi/gom-1.css": "eddff3d48b",
   "choi/gom-2.css": "b1a3cd58b5",
@@ -14,14 +14,12 @@
   "choi/gom-11.css": "bb71142159",
   "choi/gom-12.css": "5dd7572c97",
   "choi/gom-13.css": "bebe984609",
-  "choi/gom-1.js": "93c9fb6381",
-  "choi/gom-2.js": "ce0350220d",
-  "choi/gom-3.js": "a5f05d91e0",
-  "index.html": "8283245061",
-  "dau-di-ban.html": "2096df1602",
-  "choi/artpass444.css": "a6c0037686",
-  "choi/ink-ui444.css": "88ec67fd0a",
-  "choi/entry-life444.js": "31a0b805be",
-  "choi/title-life444.css": "1d8f27af70"
+  "choi/gom-14.css": "cffaca4d60",
+  "choi/gom-1.js": "a8e0d87316",
+  "choi/gom-2.js": "f3944ae2bc",
+  "choi/gom-3.js": "7e9f20af2f",
+  "index.html": "1e4b26b23a",
+  "dau-di-ban.html": "83d0d4111b",
+  "ban-sao.html": "ccbce29687"
  }
 }

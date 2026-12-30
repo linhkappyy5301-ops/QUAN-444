@@ -11,14 +11,14 @@ RIENG={'v10-preview.js','v31-bong.js','v35-tieng.js','v33-lenh.js','v33-diban.js
 PHAN=3 # số gói code: tải song song, gói đầu xong là chạy trước
 S=re.compile(r'<script src="([^"?]+)(?:\?[^"]*)?"></script>');L=re.compile(r'<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?">')
 ma=lambda s:hashlib.sha256(s.encode()).hexdigest()[:10]
-def diban(t):
-    for d in BO:
+def diban(t,archive=True):
+    for d in BO if archive else []:
         t,n=re.subn(r'<script src="%s\.js[^>]*></script>\n?'%re.escape(d),'',t);assert n==1,d
-    t,n=re.subn(r'(<script src="v10-preview\.js[^>]*></script>)',r'<script src="v31-bong.js?v=115"></script>\1<script src="v33-lenh.js?v=115"></script>',t);assert n==1
+    t,n=re.subn(r'(<script src="v10-preview\.js[^>]*></script>)',r'<script src="v31-bong.js?v=1444"></script>\1<script src="v33-lenh.js?v=115"></script>',t);assert n==1
     t=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',t,count=1)
     t=re.sub(r'<link rel="manifest"[^>]*>','',t)
     a='</body></html>';assert a in t
-    return t.replace(a,'<script src="v33-diban.js?v=1200"></script>'+a)
+    return t.replace(a,'<script src="v33-diban.js?v=1444"></script>'+a)
 def bop(code):
     """Bỏ ghi chú, khoảng trắng. Không nén logic, không đổi tên."""
     js="""const {minify}=require('terser');let s='';process.stdin.on('data',d=>s+=d).on('end',async()=>{const o=JSON.parse(s);for(const k in o)o[k]=(await minify({[k]:o[k]},{compress:false,mangle:false,format:{semicolons:true}})).code;process.stdout.write(JSON.stringify(o))})"""
@@ -72,7 +72,7 @@ def build():
         for a,b,ten in reversed(c):t=t[:a]+css[tuple(ten)]+t[b:]
         tai=''.join(f'<link rel="preload" as="script" href="{nguon[k]}">' for k in nguon)
         m=re.search(r'<base [^>]*>',t);return t[:m.end()]+tai+t[m.end():]
-    out['index.html']=trang(goc);out['dau-di-ban.html']=trang(diban(goc));return out
+    out['index.html']=trang(goc);out['dau-di-ban.html']=trang(diban(goc));out['ban-sao.html']=trang(diban(goc,archive=False));return out
 if __name__=='__main__':
     so=choi/'gom.json'
     if '--kiem' in sys.argv:

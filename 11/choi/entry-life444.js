@@ -5,6 +5,6 @@
  tuck();if(G.MutationObserver)new MutationObserver(tuck).observe(nav,{childList:true});
  const ready=()=>typeof mode!=='undefined'&&mode==='menu'&&!G.Q444StreetHub?.active&&!G.Q59Tap?.active&&!D.querySelector('dialog[open]');
  const resume=()=>G.Q72Life?.open?.(true);
- cards.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}location.assign(new URL('../tieu-ban-chien/index.html?v=1443'+(G.Q25Volatile?'&fresh=1':''),D.baseURI));});
+ cards.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}location.assign(new URL('../tieu-ban-chien/index.html?v=1444'+(G.Q25Volatile?'&fresh=1':''),D.baseURI));});
  garden.addEventListener('click',()=>{if(!ready())return;const state=G.Q72Life?.read?.();if(!state||state.run||state.slot>=14){resume();return;}if(!G.QDo99?.enter(true,'activity-lab'))resume();});
 })();

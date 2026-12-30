@@ -1,6 +1,13 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.4.1** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1441)
+**14.4.4** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1444)
+
+## 14.4.4 · Mắt Xanh và Mắt Nâu
+- Giữ thế giới hiện hành, bốn tuần/28 ngày, Bà Tư và các hệ Đời Sống 444. Tuyến trùm: Bảy Móc → Quái Lê Duy bản sao → Mắt Xanh. Bản sao chạy trong bản đồ và rig hiện hành, không dùng tạo hình Dị Bản cũ.
+- Bảy Móc gây tai nạn cho Bà Tư; Duy, Linh, Dũng phải đối diện hệ quả lựa chọn của mình. Mắt Xanh tối ưu dữ liệu, đề nghị khôi phục cư dân mắt nâu về trạng thái ban đầu; không phải ác nhân một chiều.
+- Giữ hai kết thay thế và phần thưởng trang phục. Khi đã trải qua cả hai, mở True Ending trực tiếp; không còn bắt sưu tập 21 bộ gốc. Hồ sơ cũ đã mở True Ending vẫn giữ quyền. Kho Dị Bản sau kết vẫn giữ nguyên các đường dẫn cũ.
+- Không dùng các cảnh Ngày 29 trong tuyến chính. Giữ tài nguyên thử cũ để đối chiếu. Không tạo lại phông Đấu bài bị bác; chỉ loại lớp vật treo hình mắt, không đổi cơ chế hay tọa độ bàn.
+- Kiểm thử tuyến mới: `CHROMIUM_PATH=/path/to/chromium node tests/story1444.cjs`. Các bài `doithuong118`, `diban114` và `story-route1393` ghi lịch sử hành vi bản cũ, không phải đặc tả canon 14.4.4.
 
 ## 14.4.1 · Đời Sống & Tiêu Bản Chiến
 

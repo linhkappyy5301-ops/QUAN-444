@@ -33,32 +33,32 @@ xoi2:{ten:'Mưa',noi:'HÀNG XÔI BÀ TƯ',nen:'cho',mua:1,kich(f){const {a,dat,d
 xoi3:{ten:'Tên',noi:'HÀNG XÔI BÀ TƯ',nen:'cho',kich(f){const {a,dat,di,tieng}=f;return [
  {giay:2.7,cam:[.35,.75,4.2],on(){dat('tu',-.45,1);dat('linh',1.25,-1);dat('dung',1.75,-1);dat('khoa',-2.6,1);di('khoa',-1.2,.62)}},
  {w:'tu',t:'Khoa hả con? Lại đây ăn sáng.',cam:[-.7,.72,2.5],on(){a.tu.f=-1}},
- {w:'khoa',t:'Dạ… sao bà biết tên con?',cam:[-.95,.74,2.2]},
- {w:'tu',t:'Thì con tên Khoa mà.',cam:[-.6,.74,1.9],on(){a.tu.mat=1}},
- {w:'dung',t:'Linh. Thằng nhỏ đó hôm qua mới tới. Chưa ai hỏi tên nó hết.',cam:[1.45,.8,2.3],on(){a.linh.f=1}},
+ {w:'khoa',t:'Dạ… sao bà nhớ tên con? Mắt Xanh mới đổi tên con hôm qua mà.',cam:[-.95,.74,2.2]},
+ {w:'tu',t:'Con nói với bà con tên Khoa. Bà nhớ tên đó.',cam:[-.6,.74,1.9],on(){a.tu.mat=1}},
+ {w:'dung',t:'Linh. Hệ thống ghi tên khác, mà bà vẫn gọi tên nó tự chọn.',cam:[1.45,.8,2.3],on(){a.linh.f=1}},
  {w:'linh',t:'Anh có quay khúc nãy không?',cam:[1.4,.8,2.1]},
- {w:'dung',t:'Có. Mà lạ lắm. Em nghe thử đi.',cam:[1.5,.75,1.8]},
+ {w:'dung',t:'Có. Bà không có trong cái lời thoại mặc định này. Em nghe thử.',cam:[1.5,.75,1.8]},
  {giay:3.7,cam:[-.45,.62,1.1],on(){a.tu.f=1;a.tu.mat=0;f.kinh=1},tick(t){for(const [i,m] of [[0,.3],[1,1.35],[2,2.4]])if(t>m&&!f.o[i]){f.o[i]=1;f.nhip=i+1;tieng.keu('tim',.8)}}}]}},
 hien:{ten:'Ngoài hiên',noi:'ĐÊM TRƯỚC CHUYẾN GHE',nen:'hien',kich(f){const {a,dat,di,tieng}=f;return [
  {giay:3.2,cam:[0,1.25,5.2],on(){dat('tu',-.72,1).ngoi=1;dat('duy',1.9,-1);di('duy',.28,.62);tieng.nen('mua',.05)}},
  {w:'tu',t:'Chưa ngủ hả con?',cam:[-.2,.70,3.4]},
  {giay:1.8,cam:[-.15,.65,3.2],on(){a.duy.ngoi=1},tick(t){if(t>.7&&!f.o.r){f.o.r=1;tieng.keu('rau',.5)}}},
- {w:'duy',t:'Bà có buồn không? Khi biết mình là do cái mắt đó tạo ra.',cam:[-.1,1.30,4.6],on(){a.duy.ngua=1}},
- {w:'tu',t:'Sao phải buồn hả con?',cam:[-.3,.60,2.6]},
- {w:'duy',t:'Thì bà đâu có giống tụi con.',cam:[0,.60,2.6],on(){a.duy.ngua=0}},
+ {w:'duy',t:'Bà biết mình là do cái mắt đó tạo ra rồi hả bà?',cam:[-.1,1.30,4.6],on(){a.duy.ngua=1}},
+ {w:'tu',t:'Biết. Bữa trước nó kêu bà dọn hàng qua chỗ khác. Bà không chịu.',cam:[-.3,.60,2.6]},
+ {w:'duy',t:'Bà không sợ nó sửa bà sao?',cam:[0,.60,2.6],on(){a.duy.ngua=0}},
  {giay:1.5,cam:[-.45,.52,2.2],on(){a.tu.f=1;f.rau=0}},
  {w:'tu',t:'Con nhìn vô mắt bà coi. Màu gì?',cam:[-.6,.68,1],cat:1,on(){a.tu.mat=1}},
  {w:'duy',t:'Màu nâu.',cam:[.2,.55,2]},
  {w:'tu',t:'Còn cái mắt trên trời?',cam:[-.35,.60,2.4]},
  {giay:1.6,cam:'mat',cat:1},
  {w:'duy',t:'Màu xanh.',cam:[0,.60,2.6],cat:1},
- {w:'tu',t:'Khác màu thôi mà con.',cam:[-.5,.52,1.7],on(){a.tu.mat=1}},
+ {w:'tu',t:'Khác màu thôi mà con. Chuyện bà chọn là chuyện của bà.',cam:[-.5,.52,1.7],on(){a.tu.mat=1}},
  {giay:2.4,cam:[-.2,1.00,3.8],on(){a.tu.mat=0;tieng.nhac('ba-tu',.42);f.rau=1}},
  // Người chơi lặt rau với bà. Không điểm, không thua.
  {cham:5,nut:'LẶT RAU',cam:[-.2,.3,2.3],cham1(){tieng.keu('rau',.75);f.cong++;a.duy.hop=0}},
  {w:'tu',t:'Con lặt vầy chắc ăn toàn cọng.',cam:[-.2,.55,2.4]},
  {w:'duy',t:'Mai có ghe về. Bà đi với tụi con nghen.',cam:[0,.58,2.4]},
- {w:'tu',t:'Ừ. Để bà lặt xong rổ rau cái đã.',cam:[-.35,.58,2.2]},
+ {w:'tu',t:'Bà muốn ra bến coi thử. Đi đâu thì bà tự tính.',cam:[-.35,.58,2.2]},
  {giay:3.4,cam:[0,1.35,5.2]}]}}
 ,
 // ---- Chương 7 · Đợi ghe. Từng mẩu một, mỗi lần người ta nhạt đi một chút trong mắt Duy. ----
@@ -126,14 +126,12 @@ n29b:{buon:['duy','linh','dung'],ten:'Ngày 29',noi:'HẾT HẠN',nen:'cho',lanh
  {giay:3,cam:[.7,.45,2.4],on(){a.duy.f=-1;a.duy.quy=1}},
  // Đèn hàng xôi còn cháy. Không có ai đứng bán.
  {giay:5,cam:[-1.25,.8,2.3],cat:1,on(){a.dung.x=a.dung.tx=.1;dat('linh',2.4,1);a.d3.x=a.d3.tx=-4;a.d4.x=a.d4.tx=-4.4}}]}},
-// ---- Mở màn: Ngày 29 nhìn qua khe tôn. Người chơi chưa biết con quái đó là ai. ----
-mo:{ten:'',noi:'',nen:'cho',lanh:.42,kich(f){const {a,dat,di,tieng}=f;return [
- {giay:3,cam:[.5,.7,3],on(){f.khe=1;const d=dat('duy',2.4,-1);d.evo=1;tieng.keu('buoc',.12)},tick(t){for(const m of [.4,1.2,2])if(t>m&&!f.o[m]){f.o[m]=1;tieng.keu('buoc',.2+m*.12)}}},
- {giay:4.4,cam:[.5,.7,3],on(){di('duy',.5,.45)},tick(t){const n=Math.floor(t/.66);if(!f.o['b'+n]&&t<4.1){f.o['b'+n]=1;tieng.keu('buoc',.5)}}},
- // Nó dừng lại. Nó nghe.
- {giay:4.2,cam:[.5,.86,1.7],tick(t){for(const m of [.3,1.2,2,2.7,3.3,3.8])if(t>m&&!f.o[m]){f.o[m]=1;tieng.keu('tim',.8)}if(t>1.6)a.duy.f=1}},
- {giay:3.4,cam:[.5,.7,3],on(){di('duy',-2.6,.85)},tick(t){const n=Math.floor(t/.4);if(!f.o['c'+n]){f.o['c'+n]=1;tieng.keu('buoc',max(.05,.5-t*.14))}f.toi=em((t-2)/1.2)}},
- {w:'-',t:'Hai mươi tám ngày trước.',cam:[.5,.7,3],on(){tieng.im();f.toi=1;f.khe=0}}]}},
+// ---- Mở màn: cả ba đến bến của Quận 444. Không nhảy qua ngày 29 trước khi nhập truyện. ----
+mo:{ten:'Ngày 1',noi:'QUẬN 444',nen:'ben',kich(f){const {a,dat,di,tieng}=f;return [
+ {giay:2.4,cam:[0,1.3,5],on(){dat('duy',-.35,1);dat('linh',-.9,1);dat('dung',-1.45,1);f.toi=1;tieng.nen('mua',.08)},tick(t){f.toi=1-em(t/1.4)}},
+ {giay:2.2,cam:[-.3,.85,3.2],on(){di('duy',.35,.6);a.linh.ngua=1;a.dung.ngua=1}},
+ {w:'-',t:'Ba người nhìn lên con mắt giữa đảo. Không ai biết đường trở về.',cam:[.1,1.16,4.8]}
+ ]}},
 // ---- Chương 3 · Sao băng. Duy nợ bà một mạng. ----
 sao:{ten:'Sao Băng Xé Trời',noi:'TRONG CHUYẾN ĐI SĂN',nen:'pho',kich(f){const {a,dat,di,tieng}=f;return [
  {giay:1.7,cam:[0,1.3,5],on(){dat('duy',.1,1);dat('dung',-1.5,1);dat('linh',-2.1,1);f.sao=0;tieng.keu('nghien',.5)},tick(t){f.sao=t/2.6}},
@@ -169,19 +167,19 @@ rescue:{ten:'Khác màu thôi',noi:'BẾN RA CỔNG',nen:'ben',kich(f){const {a,
  {w:'duy',t:'Linh, giữ chân anh! Anh Dũng, phụ em một tay!',cam:[-1.3,.85,2.7],on(){a.duy.quy=1;di('linh',-.55,2.4);di('dung',0,2.4)},tick(t){a.linh.cao=a.dung.cao=.3*em(t/.8)}},
  {giay:3,cam:[-1.4,.85,2.7],on(){tieng.keu('nghien',.7)},tick(t){a.mx.roi=.62*(1-em((t-.4)/2));if(t>2.2&&!f.o.x){f.o.x=1;tieng.keu('buoc',.8)}}},
  {giay:2,cam:[-.9,.8,3.8],on(){a.mx.roi=0;a.mx.quy=1;a.mx.lui=0;a.mx.f=1;di('mx',-2.1,.5);a.mx.lui=1;di('duy',-.72,.6);di('linh',.95,.8);di('dung',1.5,.8)},tick(t){a.mx.cao=.62-.3*em(t);a.duy.cao=.45-.25*em(t);if(t>1.2)a.duy.f=-1}},
- {w:'mx',t:'Mày muốn tiêu diệt tao?',cam:[-1.7,.95,2.6]},
- {w:'duy',t:'Hồi trước thì có.',cam:[-1.1,.9,2.6]},
- {w:'mx',t:'Sao giờ không?',cam:[-1.75,.95,2.4]},
+ {w:'mx',t:'Ngươi đã có thể kết thúc trận đấu.',cam:[-1.7,.95,2.6]},
+ {w:'duy',t:'Ừ. Anh em tao dừng rồi.',cam:[-1.1,.9,2.6]},
+ {w:'mx',t:'Việc cứu ta không tạo lợi ích. Tại sao?',cam:[-1.75,.95,2.4]},
  {giay:2.6,cam:[-.75,.75,1.7],on(){a.duy.buon=1;f.boc=1;tieng.nhac('ba-tu',.2)}},
- {w:'duy',t:'Bà là do mày làm ra mà.',cam:[-1,.88,2.3]},
- {w:'mx',t:'Tao không làm ra cái đó.',cam:[-1.7,.95,2.4]},
- {w:'duy',t:'Ừ. Cái đó bà tự làm.',cam:[-1,.88,2.3]},
+ {w:'duy',t:'Mày tạo ra bà Tư. Nhưng mày biết tại sao bà giữ cổng không?',cam:[-1,.88,2.3]},
+ {w:'mx',t:'Ta có bản ghi. Ta không dự đoán được lựa chọn đó.',cam:[-1.7,.95,2.4]},
+ {w:'duy',t:'Ừ. Bà tự chọn.',cam:[-1,.88,2.3]},
  {giay:1.8,cam:[-1.2,.85,3]},
- {w:'duy',t:'Còn tao là người thiệt, mà có bữa tao nhìn người ta không ra người.',cam:[-1,.9,2.3]},
- {w:'mx',t:'Vậy mày với tao khác gì?',cam:[-1.8,.95,2.2]},
+ {w:'duy',t:'Còn tao từng quyết giùm người khác, tưởng vậy là tốt cho họ.',cam:[-1,.9,2.3]},
+ {w:'mx',t:'Mô hình của ta không giải thích được việc đó.',cam:[-1.8,.95,2.2]},
  {giay:2.4,cam:[-2.03,.72,.8],cat:1},
  {giay:2,cam:[-.72,.93,.8],cat:1},
- {w:'duy',t:'Khác màu thôi.',cam:[-1.2,.9,2.7],cat:1,on(){a.duy.buon=0;tieng.nhac('hoa-hop',.4)}},
+ {w:'duy',t:'Không ai được quyền chọn giùm ai.',cam:[-1.2,.9,2.7],cat:1,on(){a.duy.buon=0;tieng.nhac('hoa-hop',.4)}},
  {giay:4.6,cam:[-.9,1.1,4.8],on(){a.duy.quy=0},tick(t){f.den=em((t-1)/2.4)}}]},den:-1.4},
 baTu:{ten:'Chuyện của Bà Tư',noi:'BẾN RA CỔNG',nen:'ben',buon:['duy','linh','dung'],kich(f){const {a,dat,di,tieng}=f;return [
  {giay:2,cam:[-.5,.9,4.2],on(){const m=dat('mx',-.95,1);m.quy=1;dat('duy',.35,-1);dat('linh',1.2,-1);dat('dung',1.75,-1)}},
@@ -189,17 +187,17 @@ baTu:{ten:'Chuyện của Bà Tư',noi:'BẾN RA CỔNG',nen:'ben',buon:['duy','
  {w:'lai',t:'Ừ. Đếm đi con.',cam:[-.8,.8,2.3],on(){tieng.keu('not1',.5)}},
  {giay:2.4,cam:[.35,.8,1.8]},
  {w:'duy',t:'Thôi. Mày nói giọng mày đi.',cam:[.2,.8,2.2]},
- {w:'mx',t:'Tao không biết giọng tao ra sao.',cam:[-.8,.8,2.3]},
- {w:'duy',t:'Thì tập.',cam:[.2,.8,2.3]},
+ {w:'mx',t:'Ta có thể tái tạo mọi âm thanh của bà.',cam:[-.8,.8,2.3]},
+ {w:'duy',t:'Bản ghi là của mày. Còn bà là bà.',cam:[.2,.8,2.3]},
  {giay:1.6,cam:[-.3,.85,3.2]},
- {w:'duy',t:'Cái ơn mày cứu tao, tao trả rồi.',cam:[.1,.8,2.5]},
- {w:'duy',t:'Còn chuyện của bà, với chuyện Ngày 29… tao lấy quyền gì bỏ qua giùm ai.',cam:[.2,.8,2.3]},
- {w:'mx',t:'Kể cả cho mày?',cam:[-.8,.8,2.3]},
- {w:'duy',t:'Kể cả cho tao.',cam:[.3,.8,2]},
+ {w:'duy',t:'Tụi tao cứu mày không phải để đổi lấy cái gì.',cam:[.1,.8,2.5]},
+ {w:'duy',t:'Còn chuyện của bà, tao lấy quyền gì tha thứ giùm bà.',cam:[.2,.8,2.3]},
+ {w:'mx',t:'Vậy ta phải làm gì để thành phố ổn định?',cam:[-.8,.8,2.3]},
+ {w:'duy',t:'Để họ tự quyết. Không reset ai hết.',cam:[.3,.8,2]},
  {giay:2.8,cam:[.3,.95,4.6]}]}},
 home:{ten:'Về nhà',noi:'BẾN RA CỔNG',nen:'ben',cong:2.15,den:2.15,kich(f){const {a,dat,di,tieng}=f;const qua=(k,v=.7)=>{di(k,2.15,v);a[k].qua=1};return [
  {giay:3,cam:[.9,1.15,5],on(){dat('mx',1.05,1);dat('duy',-.35,1);dat('linh',-.95,1);dat('dung',-1.5,1);dat('sau',-2.05,1);[[0,-2.55],[27,-2.95],[5,-3.35]].forEach(([id,x],i)=>dat('d'+i,x,1).id=id);dat('nho',-3.8,1).id=6;a.nho.buon=1;tieng.nhac('hoa-hop',.35)}},
- {w:'-',t:'Không ai bắt nó mở. Mắt Xanh tự bước tới cổng.',cam:[1.2,1.1,4.2]},
+ {w:'-',t:'Mắt Xanh tự đặt giới hạn lên quyền điều khiển. Không còn lệnh reset. Nó bước tới cổng.',cam:[1.2,1.1,4.2]},
  {giay:3.6,cam:[1.8,1.2,3.6],on(){a.mx.f=1;tieng.keu('nghien',.8)},tick(t){f.mo=em((t-.4)/2.8);if(t>2.9&&!f.o.x){f.o.x=1;tieng.keu('xich',.6)}}},
  {w:'sau',t:'Hổng biết bả còn chừa cơm cho tui không ta.',cam:[-.5,.85,3.6],on(){f.mo=1;di('mx',3.05,.9);di('sau',.2,1.3);di('d0',-1.7,.5)}},
  {giay:3.4,cam:[1.2,1,4.4],on(){qua('sau',1);qua('d0',1.3);qua('d1',1.3);qua('d2',1.25);a.mx.f=-1}},
@@ -212,7 +210,7 @@ home:{ten:'Về nhà',noi:'BẾN RA CỔNG',nen:'ben',cong:2.15,den:2.15,kich(f)
  {w:'duy',t:'Dạ đủ. Chú Sáu qua trước rồi.',cam:[-.4,.8,2.6],on(){a.duy.f=-1}},
  {giay:3,cam:[.7,1,4],on(){a.duy.f=1;qua('dung',1.15);qua('linh',1)}},
  {giay:2,cam:[1,.9,3.4],on(){f.goi=0;f.cam1=1;di('duy',1.55,.75)}},
- {w:'mx',t:'Duy. Về nhà rồi, mày còn muốn chơi với tao nữa không?',cam:[2.2,.9,3]},
+ {w:'mx',t:'Duy. Ta không bảo đảm ngươi sẽ quay lại. Ngươi có muốn quay lại không?',cam:[2.2,.9,3]},
  {giay:3.2,cam:[1.75,.85,2],on(){a.duy.f=1},tick(t){if(t>1)a.duy.f=a.mx.x>a.duy.x?1:-1}},
  {giay:4.6,cam:[2.1,1.3,4.6],on(){qua('duy',.45)},tick(t){f.den=em(t/2);f.toi=em((t-3.2)/1.2)}}]}},
 morning:{ten:'Sáng hôm sau',noi:'QUẬN 444, NGOÀI ĐỜI',nen:'cho',ghe:1,kich(f){const {a,dat,di,tieng}=f;return [
@@ -281,7 +279,7 @@ function choi(id,xong){
  const root=D.createElement('dialog');root.id='hem111';root.className='canh36';root.dataset.view='intro';root.setAttribute('aria-label',canh.ten);
  root.innerHTML='<div class="art111"><canvas></canvas></div><div class="story111 band111"><span></span><div><small></small><b></b></div><button type="button" data-do="skip">Bỏ qua ›</button></div><section class="talk111" aria-live="polite"><div class="face111"></div><div class="text111"><div><b></b><small></small></div><p></p></div><button type="button" data-do="next" class="red111">Tiếp ›</button></section>';
  const q=s=>root.querySelector(s),cv=q('canvas'),c=cv.getContext('2d'),bong=q('.text111'),nut=q('[data-do=next]');
- cv.setAttribute('aria-label',canh.nen==='hien'?'Hiên nhà Bà Tư, Mắt Xanh ở trên trời':'Hàng xôi Bà Tư ở chợ');
+ cv.setAttribute('aria-label',canh.nen==='hien'?'Hiên nhà Bà Tư, Mắt Xanh ở trên trời':canh.nen==='ben'?'Bến và cổng Quận 444':canh.nen==='pho'?'Phố Quận 444':'Hàng xôi Bà Tư ở chợ');
  q('.band111 small').textContent=canh.noi;q('.band111 b').textContent=canh.ten;
  const M=G.Q4Music?._M,nhac=D.getElementById('music'),cu=nhac?.muted;let ac=M?.ctx;
  try{ac||=new (G.AudioContext||G.webkitAudioContext)();ac.resume?.().catch(()=>{})}catch{}

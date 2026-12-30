@@ -5,7 +5,7 @@
 'use strict';
 const G=window,D=document,base=new URL('.',D.currentScript.src).href;
 if(G.Q31Bong)return;
-const names={a:'Anh Dũng',d:'QUÁI! lêDUY',l:'Phương Linh',x:'Mắt Xanh',o:'QUÁI! lêDUY Dị Bản',h:'Bé Hồng',c:'Cư dân'};
+const names={a:'Anh Dũng',d:'QUÁI! lêDUY',l:'Phương Linh',x:'Mắt Xanh',o:G.frameElement?.q11stage==='copy'?'QUÁI! lêDUY · Bản sao':'QUÁI! lêDUY Dị Bản',h:'Bé Hồng',c:'Cư dân'};
 const css=`
 @font-face{font-family:But31;src:url(${base}DeMoc16.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Bang31;src:url(${base}VietMoc16.woff2) format("woff2");font-display:swap}

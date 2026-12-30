@@ -887,8 +887,8 @@
  function playLead444(plan,clock,completed,night,linhUnlocked=false){
   const n=Math.max(0,Number(completed)||0);
   const activeStory=!!plan&&!plan.over&&!clock?.finished;
-  if(activeStory&&(clock?.due||plan.id==='gate'||plan.id==='home'||plan.id==='first'&&!plan.left))
-   return {action:'story',hint:clock?.due?'Mắt Xanh gọi ra cổng':plan.id==='gate'?'Bảy Móc chờ ngoài cổng':plan.id==='home'?'Đưa cả đội về nhà':'Mắt Xanh đã lộ mặt'};
+  if(activeStory&&(clock?.due||plan.id==='gate'||plan.id==='copy'||plan.id==='home'||plan.id==='first'&&!plan.left))
+   return {action:'story',hint:clock?.due?'Mắt Xanh gọi ra cổng':plan.id==='gate'?'Bảy Móc chờ ngoài cổng':plan.id==='copy'?'Bản sao Quái Lê Duy đang đợi':plan.id==='home'?'Đưa cả đội về nhà':'Mắt Xanh đã lộ mặt'};
   if(activeStory&&plan.id==='star'&&!plan.left)return {action:'hunt',hint:'Sao băng sắp rơi'};
   if(n===0)return {action:'hunt',hint:'Chọn kèo → Xếp đội → Vào trận'};
   if(n===1)return {action:'hunt',hint:linhUnlocked?'Thử một kèo khác':'Thắng thêm 1 kèo mở Linh'};
@@ -1134,7 +1134,7 @@
    close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
   }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1443'+(G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1444'+(G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

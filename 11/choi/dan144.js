@@ -13,10 +13,11 @@
  const card=(title,copy,buttons)=>'<div class="card144"><h3>'+title+'</h3><p>'+copy+'</p>'+buttons+'</div>';
  const next=(p,c)=>{
   if(!p)return ['Cả đội đã về nhà','Khám phá quận hoặc xem lại câu chuyện.',btn('clock25','Xem lại truyện',true)];
-  if(p.id==='set')return ['Tìm đủ bộ gốc','Xem bộ gốc còn thiếu và cách mở.',btn('prizes','Xem trang phục',true)];
+  if(p.id==='set')return ['Hai lựa chọn','Thử nhánh còn lại để mở đường về.',btn('story-eye','Thử nhánh còn lại',true)];
   if(p.id==='home')return [p.name,p.todo,btn('story-home',p.cta,true)];
-  if(c.due)return ['Giờ cuối đã điểm','Ra cổng, vượt Bảy Móc và gặp Mắt Xanh.',btn('story-eye','Ra cổng',true)];
+  if(c.due)return ['Giờ cuối đã điểm','Ra cổng: Bảy Móc, bản sao Quái Lê Duy, rồi Mắt Xanh.',btn('story-eye','Ra cổng',true)];
   if(p.id==='gate')return ['Hạ Bảy Móc','Tập đọc đòn miễn phí, rồi đấu thật.',actions(btn('story-drill','Đấu tập'),btn('story-gate','Đấu thật',true))];
+  if(p.id==='copy')return ['Đối chứng bản sao','Đi cùng Linh và anh Dũng, đổi nhịp tấn công.',btn('story-copy','Đấu bản sao',true)];
   if(p.id==='first'&&!p.left)return [p.retry?'Trở lại cổng':'Mắt Xanh đã lộ mặt','Đã rèn +'+p.armor+'/72 máu. Thua trận thật lùi 2 ngày.',actions(btn('story-eyetry','Đấu tập'),btn('story-eye','Gặp Mắt Xanh',true))];
   if(p.id==='star'&&!p.left)return ['Đón sao băng','Né vòng đỏ, đánh trả khi Sao Băng rơi.',btn('mission','Nhận kèo săn',true)];
   const linh=G.Q75.unlocked(2),time=p.left?' Còn '+p.left+' buổi.':'';
@@ -28,7 +29,7 @@
   const chapter=done?'SAU BỐN TUẦN':'CHƯƠNG '+p.chapter+' / '+(p.total||9);
   const first=!!p&&p.id==='weeks'&&LD.completed===0;
   const brief=first?'Chọn kèo → Xếp đội → Vào trận.':how;
-  const rhythm=p?.id==='gate'?'gate':p?.id==='first'&&!p.left||c.due?'eye':p?.id==='star'&&!p.left?'star':done?'after':'hunt';
+  const rhythm=p?.id==='gate'||p?.id==='copy'?'gate':p?.id==='first'&&!p.left||c.due?'eye':p?.id==='star'&&!p.left?'star':done?'after':'hunt';
   // Keep secondary actions (practice / city / replay) available, but pull
   // them out of the primary call so the next step feels like play, not admin.
   const secondary=go.match(/<button[^>]*>(?:(?!<\/button>)[\s\S])*?<\/button>/g)||[];

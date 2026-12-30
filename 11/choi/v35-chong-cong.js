@@ -1,4 +1,4 @@
-/* CẢNH LÀM THỬ · chưa duyệt · Bà Tư chống cổng.
+/* Bà Tư chống cổng · Kẻ Gác Cổng. Bảy Móc kéo chốt để khóa đường, không nhằm giết người.
    Máy quay đứng phía an toàn nhìn vào: người mắc kẹt ở SAU song cổng, trên cây cầu đang gãy; ai qua được thì bước về phía mình.
    U = chiều cao QUÁI! lêDUY. Toạ độ người: x ngang (U), d chiều sâu (0 ngay dưới cổng, 1 cuối cầu, âm là phía mình).
    Vật Bà Tư giữ luôn quấn khăn: tên và hình của nó còn chờ duyệt, nên cảnh này không vẽ và không gọi tên. */
@@ -30,7 +30,8 @@ function kich(f,quiet){
  {giay:3.4,cam:[0,1.55,3.6],on(){f.ngo=0;tieng.nhac(null);dat('boss',0,1.32,1).a=0;tieng.keu('xich',.5)},tick(t){
    a.boss.a=em((t-.5)/1.2);if(t>1.3&&!o.r){o.r=1;tieng.keu('nghien',.45);f.rung=.5;for(const p of dan)if(!p.roi)p.f=-1;a.nho.f=1}}},
  {w:'nho',t:'Bà ơi, cầu rung.',cam:[0,1.2,2.4],on(){a.tu.f=1}},
- // Hắn bứt quả cân. Cổng rớt giữa người trên cầu và lối về.
+ {w:'boss',t:'Có lệnh giữ cổng. Đừng bước qua nữa!',cam:[0,1.32,1.5],cat:true},
+ // Bảy Móc siết chốt khóa lối. Hắn không lường được sức chịu của cơ cấu đã hỏng.
  {giay:3.2,cam:[0,1.15,4],on(){a.boss.the='wind';cong.keo=.4;tieng.keu('xich',.8)},tick(t){
    if(t>.55&&!o.k){o.k=1;a.boss.the='attack';cong.keo=1;tieng.keu('dut',.9);di('tu',0,0,3.4)}
    const k=kep((t-.75)/.42);cong.cao=f.dinh+(TAY-f.dinh)*k*k;
@@ -59,9 +60,9 @@ function kich(f,quiet){
    return f.hang.every(p=>p.chay&&p.d<-.09)}},
  {w:'dung',t:'Đủ năm người rồi! Duy, ra đi em!',cam:[-.55,.95,3.4],on(){f.dangGiu=true;f.den=1;cong.cao=TAY;a.tu.quy=0;a.dung.f=1;tieng.nhac(null)}},
  {w:'duy',t:'Bảy! Dưới này còn người!',cam:[.1,1.25,3],on(){a.duy.f=-1}},
- {w:'boss',t:'Tao thấy.',cam:[0,1.32,1.35],cat:true,on(){f.an=true;a.boss.the='wind';cong.keo=0}},
- // Bà thử nhấc chân. Đèn khép, cổng tụt một nấc. Duy quay lưng nên không thấy.
- {giay:4.6,cam:[.06,.62,1.7],cat:true,on(){f.an=false;a.duy.f=1;a.duy.nga=-.07;a.boss.the='attack';cong.keo=1;f.rung=.7;tieng.keu('dut',.7)},tick(t){
+ {w:'boss',t:'Chốt kẹt rồi! Tao đang ghìm! Đừng buông!',cam:[0,1.32,1.35],cat:true,on(){f.an=true;a.boss.the='wind';cong.keo=0}},
+ // Cơ cấu gãy dù Bảy Móc đang ghìm; đây là hậu quả ngoài dự tính, không phải một cú hành quyết.
+ {giay:4.6,cam:[.06,.62,1.7],cat:true,on(){f.an=false;a.duy.f=1;a.duy.nga=-.07;a.boss.the='wind';cong.keo=0;f.rung=.7;tieng.keu('dut',.7)},tick(t){
    const k=em((t-1.1)/.5)-em((t-2.2)/.45);a.tu.x=-.13*k;a.tu.tx=a.tu.x;f.den=.86-.62*k;cong.cao=TAY-17*k;a.tu.quy=.11*k;
    if(t>1.5&&!o.n){o.n=1;tieng.keu('nghien',.7);f.rung=.35}}},
  {w:'duy',t:'Con đếm tới ba, bà với con chạy chung nghen.',cam:[.14,.86,1.9],on(){f.den=.86;cong.cao=TAY;a.tu.quy=0}},
@@ -74,10 +75,13 @@ function kich(f,quiet){
    if(k===1&&!o.s){o.s=1;tieng.keu('sap',1);tieng.im();f.rung=1.3;f.bui=1;a.tu.a=0;f.lanh=1;f.qt=.12;cong.keo=0;cong.non=0;a.boss.the='idle';
     dat('linh',1.95,-.06,-1);dat('dung',-1.75,-.1,1);dat('nho',-.98,-.12,1);dan.forEach((p,i)=>dat('d'+i,i%2?2.9+i*.2:-2.7-i*.2,.0,i%2?-1:1))}
    if(o.s)cong.non=kep((t-1)/1.9)}},
- {giay:4.6,cam:[.68,.22,2.2],cham:.7,on(){cong.non=1}},
+ {giay:3.2,cam:[.68,.22,2.2],cham:.7,on(){cong.non=1}},
+ {w:'boss',t:'Không… Tao chỉ khóa lối thôi mà…',cam:[0,1.28,1.9],cat:true,on(){a.boss.the='idle';tieng.nen('mua',.10)}},
  {w:'nho',t:'Bà ơi?',cam:[-.6,.2,2.4]},
  // Linh tới sát song cổng, đưa tay qua, rồi rút về. Anh Dũng hạ máy. Không ai nói gì.
  {giay:5.2,cam:[.35,.45,3],on(){di('linh',.42,-.04,.62)},tick(t){a.linh.nga=-.2*(em((t-2.4)/.8)-em((t-4)/.8));a.dung.nga=.09*em((t-3.6)/1)}},
+ {w:'linh',t:'Bà… không còn mạch nữa.',cam:[.42,.74,2],on(){a.linh.f=1}},
+ {w:'dung',t:'Duy, coi anh. Đừng lao vô nó một mình.',cam:[-.75,.78,3]},
  {w:'nho',t:'Bà nói đi lẹ cho kịp mà.',cam:[-.62,.2,1.7]},
  {giay:3.4,cam:[1.18,.05,1.05],on(){a.duy.goi=1;f.ngo=1}},
  {w:'duy',t:'Tới ba rồi… bà ơi.',cam:[1.25,.15,1.5],cham:.7,on(){tieng.keu('not3',.6)}},

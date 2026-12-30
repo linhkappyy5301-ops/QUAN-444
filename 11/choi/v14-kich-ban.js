@@ -42,7 +42,7 @@
        leave();watch('train',arrive)
      }
      // 12.0: mở màn là Ngày 29 nhìn qua khe tôn. Bỏ qua cảnh này vẫn vào bến ghe như cũ.
-     if(!G.Q36Canh?.has('mo')||!G.Q36Canh.play('mo',()=>next()))next()
+     next() // kể thẳng từ lúc bị hút vào Quận; bỏ flash-forward Ngày 29
      return true
    }
    watch('open',outcome=>{
@@ -80,7 +80,7 @@
      // Resume the exact street and party with a short safe window.
      if(mode==='play'&&saved===player){
        saved.inv=Math.max(2,saved.inv||0);
-       G.Q14Open?.tip('Mai nhớ ghé phụ Bà Tư dọn hàng.');
+       G.Q14Open?.tip('Nhớ quay lại gặp Bà Tư.');
      }
      refresh();
    });

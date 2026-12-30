@@ -20,11 +20,11 @@ const CUES={
  dance:{a:{0:'dance',2:'in'},d:{0:'dance',2:'in'}},
  fearLinh:{d:{1:'leave'}},
  chosen:{l:{3:'step'},d:{3:'step'}},
- regret:{d:{1:'fall',5:'off'}},
+ regret:{d:{1:'step',5:'in'}},
  rush:{},
  return:{m:{0:'off',11:'in'}},
  rescue:{m:{0:'off',5:'in'}},
- home:{l:{11:'leave'},a:{11:'leave'}}
+ home:{l:{7:'leave'},a:{7:'leave'}}
 };
 const ORDER='slduvknbam';
 function castOf(id,lines){
