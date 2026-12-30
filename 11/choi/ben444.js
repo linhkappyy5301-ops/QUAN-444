@@ -176,7 +176,7 @@
     link('bag','Mở giỏ','bag');wait();
    }else{
     d.dataset.view='river';
-    stop=G.QCau444.mount(d,{night,level,places,fish,bait,hook,shore,winch:built('shop'),count:bagSize(s),
+    stop=G.QCau444.mount(d,{lead:streetReturn?streetLead:G.Q75.main,night,level,places,fish,bait,hook,shore,winch:built('shop'),count:bagSize(s),
      wares:wares.map(([name,price,n,desc])=>[name,G.QReview444?.price(price)??price,n,desc]),gear:s.gear,balance:()=>LD.coins,
      transact:(rev,i,cast)=> (cast?useBait:issue)(rev,i)?read().gear:null,
      move:(x,b)=>{shore=x;hook=b},back:()=>streetReturn&&streetMode==='fish'?d.close():go('home'),bag:()=>go('bag'),

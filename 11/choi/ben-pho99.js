@@ -960,9 +960,9 @@ function pier(){
 function lampLight(x,z,h){
  let p=project(x,z),a=project(x+h*.17,z+85);
  glow(a.x,a.y,h*.78*a.k,h*.19*a.k,'255,123,23',.25);
- for(let i=0;i<43;i++){
+ for(let i=0;i<(low?9:17);i++){
   let [v,s,u,r]=stars[i],f=project(x+h*(.183+v*.12-.06)+s*72-36,z+u*460);
-  c.fillStyle='rgba(255,169,56,'+(.13+.18*r+.1*sin(i+t*3))+')';c.fillRect(f.x,f.y,2+r*18,(i%2+1)*f.k)
+  c.fillStyle='rgba(255,169,56,'+(.085+.10*r+.045*sin(i+t*3))+')';c.fillRect(f.x,f.y,2+r*18,(i%2+1)*f.k)
  }
 }
 function lamp(o,p,h){
@@ -1010,32 +1010,74 @@ function ground(){
   return;
  }
  for(let [i,x,z,h] of objects)if(i===0)lampLight(x,z,h);
- if(area===0){for(let x of [-1260,-775,-305,140,660,1190]){let p=project(x,-275);glow(p.x,p.y,147,74,'255,104,26',.29)}}
+ // Street pools already follow actual lamps via lampLight; no duplicate unanchored glow.
  if(area>0){let xx=W*.56;glow(xx,plane+105,178,195,'120,193,240',.18)}
  }
 function splashes(){
- for(let i=0;i<(low?31:64);i++){
+ for(let i=0;i<(low?12:27);i++){
   let [a,b,d,v]=stars[i+30],r=(t*(.9+v*.56)+a*8)%1,pt=project((b-.5)*2360+Math.round((camX-(b-.5)*2360)/2360)*2360,-300+d*710);
   if(pt.x<0||pt.x>W||pt.y>H)continue;
   oval(pt.x,pt.y,16*r*pt.k,4*r*pt.k,'rgba(170,222,249,'+(.33*(1-r))+')',1);
   if(r<.17){c.fillStyle='#c9f8ffab';c.fillRect(pt.x,pt.y-3,1.6,3)}
  }
 }
-function particles(){
+// World-anchored, district-specific atmosphere. Draw behind the cast so
+// actual approved silhouettes and navigation remain readable.
+function atmosphere(){
+ if(reduce||view==='intro')return;
  c.save();
- if(area!==2&&!day){
-  for(let i=0;i<(low?68:165);i++){
-   const [a,b,d,q]=stars[i],sy=(b*H+t*(525+d*620))%(H+60)-30;
-   let x=((a*(W+320)-sy*.139-camX*(.3+d*.84))%(W+320)+W+320)%(W+320)-100;
-   const len=5+d*21;line([x,sy,x-len*.14,sy+len],'rgba(162,221,255,'+(.056+q*q*.19)+')',.6+d*.76)
+ const dock=zone===1||zone===2,iron=zone===3||zone===4;
+ const count=low||portrait?5:10;
+ if(dock){
+  // Water mist hugs the far bank. Light traces are short horizontal
+  // fragments rather than orange sprites drifting in front of the hero.
+  for(let j=0;j<count;j++){
+   const [a,b,d,q]=stars[40+j],x=-1120+a*2240,z=-267+d*56;
+   const p=project(x+14*sin(t*.27+b*18),z);
+   if(p.x<-80||p.x>W+80||p.y<0||p.y>H)continue;
+   const k=p.k,phase=.5+.5*sin(t*.62+q*19);
+   c.globalAlpha=1;if(j%3===0)glow(p.x,p.y-8*k,(74+d*61)*k,18*k,zone===2?'112,147,133':'150,170,168',.065+.028*phase);
+   c.globalAlpha=.14+.14*phase;
+   c.strokeStyle=zone===2?'#9bc7b2':'#d5c6a1';c.lineWidth=Math.max(.6,k*.8);
+   c.beginPath();c.moveTo(p.x-17*k,p.y+2*k);c.lineTo(p.x+(8+q*16)*k,p.y+2*k);c.stroke();
+  }
+ }else if(iron){
+  // Local exhaust belongs to existing tall structures, never random
+  // foreground rectangles. Every plume drifts in scene coordinates.
+  let n=0;
+  for(const [kind,x,z,h] of objects){
+   if(z>=0||h<135||![6,8,9,13].includes(kind)||n>=(low?2:4))continue;
+   const p=project(x,z,h*.58);if(p.x<-95||p.x>W+95||p.y< -70||p.y>H)continue;
+   n++;
+   for(let j=0;j<(low?2:3);j++){
+    const f=(t*.26+j/3+n*.27)%1,xx=p.x+(10+27*f)*p.k,yy=p.y-f*44*p.k;
+    c.globalAlpha=1;glow(xx,yy,(18+27*f)*p.k,(10+16*f)*p.k,zone===3?'149,136,108':'130,151,144',.10*(1-f));
+    if(zone===4&&j===0){c.globalAlpha=.25*Math.sin(f*Math.PI);c.fillStyle='#c38856';c.fillRect(p.x+2*p.k,p.y-3*f*p.k,1.6*p.k,1.2*p.k)}
+   }
+  }
+ }else{
+  // A few scraps move across the wet market pavement in the world plane.
+  for(let j=0;j<count;j++){
+   const [a,b,d,q]=stars[90+j],x=-1090+a*2180+Math.sin(t*.45+j)*15,z=-135+b*290;
+   const p=project(x,z);if(p.x<0||p.x>W||p.y<0||p.y>H)continue;
+   c.globalAlpha=(day?.18:.23)*(.65+.35*Math.sin(t*.55+j));c.fillStyle=j%3?'#b3a383':'#927761';
+   c.save();c.translate(p.x,p.y);c.rotate(.18*Math.sin(t*.8+q*8));c.fillRect(0,0,(2+d*3)*p.k,1.1*p.k);c.restore();
   }
  }
- for(let i=0;i<(day?24:area===2?132:55);i++){
-  let [a,b,d,q]=stars[i+269];const px=(((W+50)*a+sin(t*.55+i)*18-camX*(.3+q*.9)+400*(W+50))%(W+50))-25,py=H*.94-((b*.9*H+t*(9+13*d))%(H*.92));
-  let m=.5+.5*sin(2*t+q*40);c.fillStyle='rgba(255,218,139,'+(.25+.62*m)+')';c.fillRect(px,py,1+q*3,1+q*3);
-  if(d>.32)glow(px,py,6+q*8,6+q*8,area===2&&q<.5?'43,255,185':'255,150,47',.32*m)
+ c.restore();
+}
+function particles(){
+ // A very small foreground rain layer gives parallax without hiding
+ // the environment or faces. Reduced motion skips this function entirely.
+ if(area===2||day)return;
+ c.save();
+ for(let i=0;i<(low||portrait?24:52);i++){
+  const [a,b,d,q]=stars[i],sy=(b*H+t*(450+d*510))%(H+60)-30;
+  const x=((a*(W+320)-sy*.139-camX*(.31+d*.75))%(W+320)+W+320)%(W+320)-100;
+  const len=4+d*17;
+  line([x,sy,x-len*.14,sy+len],'rgba(162,204,208,'+(.035+q*q*.11)+')',.55+d*.55);
  }
- c.restore()
+ c.restore();
 }
 
 // Runtime courier palette keeps the radio, bag and ponytail from
@@ -1525,14 +1567,7 @@ function scenery(){
  }
  // Same backing size; do not resample again at a fractional device ratio.
  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(cache,0,0);c.restore();
- if(area!==0){
-  c.save();c.fillStyle='#ffebae';
-  for(let i=0;i<50;i++){
-   let [a,b,d,q]=stars[i],sy=plane-H*(.025+.072*d);
-   c.globalAlpha=.42*(.5+.5*sin(t*(2.4+q)+b*40));c.fillRect(a*W+sin(t*1.6+40*q)*4,sy,2+q*10,1.4)
-  }
-  c.restore();
- }
+ // District-specific glints are painted in atmosphere() below the cast.
 }
 // Local scale follows the native street projection. No second scene or hero sheet.
 function drawRide(p,height,passenger){
@@ -1574,6 +1609,7 @@ function frame(state,dt){
   crossing(clamp(1+g.intro/5.6,0,1));c.restore();return
  }
  scenery();
+ atmosphere();
  const rearStalls=[...(g.stalls||[])].sort((a,b)=>Number(['hq','shelter'].includes(b.id))-Number(['hq','shelter'].includes(a.id))); if(zone===0)for(const b of rearStalls)frontage(b);
  let local=0;
  for(const b of g.outlets||[])if(b.area===zone){

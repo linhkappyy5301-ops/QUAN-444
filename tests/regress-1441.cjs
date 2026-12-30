@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm'), path=require('node:path');
+const src=process.argv[2]||path.join(__dirname,'../11/choi');
+const read=n=>fs.readFileSync(path.join(src,n),'utf8');
+function node(){return {dataset:{},open:false,isConnected:true,style:{},append(){},setAttribute(){},addEventListener(){},getContext(){return {}},focus(){},showModal(){this.open=true},remove(){},replaceChildren(){}}}
+let options;
+const doc={createElement:node,body:node(),getElementById:()=>({open:true})};
+const c=vm.createContext({console,document:doc,URL,performance:{getEntriesByType:()=>[]},location:{href:'https://game.example/11/'}, LD:{coins:123,crystals:2,trust:{}},QVuon444:{recover:()=>({})},Q72Life:{read:()=>({slot:0})},Q75:{main:0},QCau444:{mount(d,o){options=o;return()=>{}}}});
+vm.runInContext(read('ben444.js'),c);
+assert(c.QBen444.enterFishing(2,()=>{}),'street opens fishing');
+console.log('street-selected hero passed to fishing:',options.lead);
+let frame,seen;
+const els=new Map(),dialog={...node(),open:true,clientWidth:900,clientHeight:600,querySelector(k){if(!els.has(k))els.set(k,node());return els.get(k)}};
+const c2=vm.createContext({console,Math,document:{createElement:node,hidden:false},Q75:{main:0},QStreet99:{ready:Promise.resolve(),frame(canvas,scene){seen=scene.hero.id;return false}},addEventListener(){},removeEventListener(){},requestAnimationFrame(fn){frame=fn;return 1},cancelAnimationFrame(){},matchMedia:()=>({matches:false}),Image:class{},mute:true});
+vm.runInContext(read('cau444.js'),c2);
+(async()=>{const stop=c2.QCau444.mount(dialog,options);await Promise.resolve();await Promise.resolve();frame(16);stop();
+console.log('rendered fishing hero:',seen);
+const c3=vm.createContext({console,CanvasRenderingContext2D:class{},MutationObserver:class{constructor(f){this.cb=f}observe(){}},document:{body:{nodeType:1,tagName:'BODY'}},addEventListener(){}});
+vm.runInContext(read('tien999.js'),c3);
+const pin={innerText:'Sạp Hàng Mất Sóng · +165 XU',classList:{contains:()=>false,add(){}},dataset:{kind87:'hunt'},setAttribute(k,v){this[k]=v}};
+const b={querySelector:()=>null},root=node();
+Object.assign(c3,{document:{getElementById(id){return id==='life72'?root:id==='dialog'?b:id==='ldOffer0'?pin:null}},Q72Life:{},LD:{completed:0},mode:'board',ldOffers:[{rank:'F',k:1,s:0,c:1}],q4StoryRoute:()=>false,MutationObserver:class{constructor(fn){this.fn=fn}observe(el){if(el===b)this.fn()}}});
+vm.runInContext(read('dandao78.js'),c3);
+const visual=c3.QTien999.convert(pin.innerText);
+console.log('visible:',visual,'accessible:',pin['aria-label']);
+assert.equal(seen,2,'street hero ID must survive fishing transition, not switch to saved MAIN');
+assert.equal(pin['aria-label'],'Gợi ý cho người mới. '+visual,'screen reader reward must match screen');
+console.log('PASS both independent regressions');})().catch(e=>{console.error(e);process.exitCode=1});

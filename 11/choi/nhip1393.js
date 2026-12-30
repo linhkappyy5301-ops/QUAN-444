@@ -19,13 +19,20 @@
    if(owner!==identity())reset();
    const form=G.Q1393Origin||state()?.form||'h'+active;
    let b=bursts.find(v=>t-v.start<.09&&v.form===form);
+   const atk=typeof party==='undefined'?26:party[active]?.atk||26;
+   const strong=!!e.dead||dealt>=Math.max(40,atk*1.5);
    if(!b){
     if(bursts.length===2)bursts.shift();
-    b={start:t,x:e.x,y:e.y,z:e.z||0,ax:player.x,ay:player.y,count:0,damage:0,form};
+    b={start:t,last:t,x:e.x,y:e.y,z:e.z||0,ax:player.x,ay:player.y,count:0,damage:0,form,target:e,peak:dealt,strong,finish:!!e.dead};
     bursts.push(b)
    }
+   // The total stays compact, but its anchor is a real confirmed contact.
+   // Never interpolate a tag into the empty space between two enemies.
+   if(e===b.target||(!b.finish&&e.dead)||(!b.finish&&dealt>b.peak)){
+    b.target=e;b.x=e.x;b.y=e.y;b.z=e.z||0;b.peak=Math.max(b.peak,dealt);
+   }
+   b.last=t;b.strong||=strong;b.finish||=!!e.dead;
    ++b.count;b.damage+=dealt;
-   b.x+=(e.x-b.x)/b.count;b.y+=(e.y-b.y)/b.count;
  }
  function trail(e,source,form){
    const b=bursts.find(v=>t-v.start<.09&&v.form===form);
@@ -67,16 +74,21 @@
  }
  function drawC(g,still){
   for(const b of bursts){
-   const age=t-b.start,col=tones[b.form]||'#ffe9bd';
+   const age=t-b.start,col=tones[b.form]||'#ffe9bd',contact=t-b.last;
    const [x,y]=project(b.x,b.y,b.z+52);
-   const [u,v]=project(b.ax,b.ay,34);
-   g.globalAlpha=Math.min(1,(.42-age)*8);
-   if(age<.09&&!still){
-    if((b.form==='slime'||b.form==='spirit')&&b.k==='j')path(g,[[u,v],[x,y]],col,1.5);
-    const w=7+age*88;
-    for(const k of [-1,1])path(g,[[x+k*(w+5),y-7],[x+k*w,y],[x+k*(w+5),y+7]],col,2)
+   if(x< -44||x>VW+44||y< -55||y>VH+35)continue;
+   g.globalAlpha=Math.max(0,Math.min(1,(.42-age)*8));
+   const snap=still?0:Math.max(0,1-contact/.125);
+   if(!still&&b.strong&&contact<.125){
+    // Compact ink ticks reinforce heavy confirmed hits only; hit78 already
+    // paints the ordinary contact. No extra beam or screen shake.
+    const w=10+(1-snap)*10;
+    for(const k of [-1,1])path(g,[[x+k*(w+6),y-6],[x+k*w,y],[x+k*(w+6),y+6]],col,1.8)
    }
-   tag(g,x,y-32-(bursts.length>1&&b===bursts[0]?23:0)-(still?0:9*Math.min(1,age*5)),(b.count>1?'Σ ':'')+Math.round(b.damage),col,20)
+   const number=String(Math.round(b.damage)),size=(b.strong?22:19)+snap*(b.strong?3:1.5);
+   const py=y-32-(bursts.length>1&&b===bursts[0]?23:0)-(still?0:7*Math.min(1,age*5));
+   tag(g,x,py,(b.count>1?'Σ ':'')+number,b.finish?'#fff0ba':col,size);
+   if(b.count>1){const offset=g.measureText('Σ '+number).width*.5+13;tag(g,x+(x+offset>VW-15?-offset:offset),py-1,'×'+b.count,col,11)}
   }
  }
  function drawD(g,a,still){

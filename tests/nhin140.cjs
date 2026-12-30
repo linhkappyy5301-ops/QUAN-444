@@ -1,9 +1,11 @@
 // Run with node tests/nhin140.cjs. Does not change local storage or unlock heroes.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(path.join(__dirname,'../11',f),'utf8');
+const expectedVersion=process.env.Q444_VERSION||'14.4.2';
+assert.match(expectedVersion,/^14\.\d+\.\d+$/,'Expected release version must be explicit');
 for(const file of ['goc.html','index.html']){
  const s=read(file);
- assert.match(s,/QUẬN 444 14\.(?:0|1|2)(?:\.|\b)/);
+ assert.equal(s.match(/<title>QUẬN 444 (14\.\d+\.\d+) · MẮT XANH VÀ MẮT NÂU<\/title>/)?.[1],expectedVersion,file+' version');
  assert.doesNotMatch(s,/epic\/trial\.js|id="trial139"/);
 }
 assert.doesNotMatch(read('choi/v10-preview.js'),/thu=epic/);

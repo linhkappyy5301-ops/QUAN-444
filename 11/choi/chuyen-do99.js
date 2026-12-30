@@ -23,6 +23,113 @@
   [[3,-570,-99,'Hỏa','hq'],[1,240,-122,'Cô Tư','rice'],[6,648,120,'Bé Tí','kid']],
   [[8,-615,-112,'Tín Vá Vỏ','upgrade'],[10,307,76,'Dì Hạnh','gear'],[2,712,-90,'Ông Ốc','mechanic']]
  ];
+ // Street residents remember conversations locally. Only real calendar changes
+ // unlock the next short story; no rewards, timers, shifts or stat changes.
+ const NPC444=Object.freeze({
+  'Cô Tư':{key:'co-tu',beats:[
+   'Cô chừa một phần cơm cuối buổi. Đứa nào về trễ còn có cái nóng mà ăn.',
+   'Có bữa phần cơm đó vơi phân nửa, mà ghế vẫn trống. Cô không hỏi ai ăn.',
+   'Cô vẫn chừa cái ghế đó. Người hay quái cũng vậy, đói thì cứ vô ăn.'
+  ],day:'Vừa nướng mẻ sườn mới. Đi đâu thì nhớ ăn cho no nghen.',night:'Cô còn đúng mấy phần cơm. Tối nay đi đâu về nhớ ghé nghen.'},
+  'Bạc':{key:'bac',beats:[
+   'Tui có miếng vải tự đổi hoa văn lúc nửa đêm. Chẳng dám cắt may cho ai.',
+   'Hồi trước tui định bỏ miếng đó. Mây Băng nói cứ để nó kể xong chuyện của nó.',
+   'Tui may nó thành một miếng vá, không bán. Có thứ đẹp vì không chịu giống ai.'
+  ],day:'Mới lôi mấy bộ khỏi thùng. Lựa đồ hợp gu, đừng lựa theo người ta.',night:'Đèn vàng dễ làm màu vải lừa mắt. Tui để cái gương ra ngoài cho coi kỹ.'},
+  'Anh Đài':{key:'anh-dai',beats:[
+   'Tui nghe đài riết có khi quên cả giờ ăn. Giao cơm cứ gõ ba tiếng, tui nghe được.',
+   'Đêm qua đài bắt được tiếng mình, đọc một câu tui chưa nói. Tui rút điện luôn.',
+   'Tui mở lại đài. Nếu mai nghe được giọng mình nữa, tui sẽ thử hỏi nó một câu.'
+  ],day:'Sáng thử loa một chút. Tui mở Radio 444 cho bà con nghe.',night:'Bến tối rồi. Bật Radio 444 nhỏ thôi, còn nghe tiếng nước.'},
+  'Ông Băng':{key:'ong-bang',beats:[
+   'Ông xếp đồ theo thứ tự, chứ hồi cần tìm mà bới hết kho thì hối hận không kịp.',
+   'Mỗi hộp hư ông lau rồi dán dấu. Đồ nhỏ cũng có chỗ riêng, khỏi lạc.',
+   'Trước khi đi săn, coi lại túi một lần. Đi về ông coi thiếu gì thì tính tiếp.'
+  ],day:'Kho mới sắp xong. Coi lại đồ trước khi đi nghen.',night:'Ông gom đồ gần cửa rồi. Muốn coi kho thì qua đây.'},
+  'Bà ve chai':{key:'ba-ve-chai',beats:[
+   'Bà nhặt miếng sắt, cái lon. Người ta bỏ đi chớ chưa chắc hết xài được đâu.',
+   'Bà có nhặt một chiếc thuyền giấy ghi tên mình. Nét chữ y như hồi bà còn nhỏ.',
+   'Bà thả chiếc đó xuống nước lại. Có thứ lượm được không nhất thiết phải giữ.'
+  ],day:'Bà gom mấy chai bên mép bến. Con coi chừng dưới chân.',night:'Bà kéo giỏ tránh lối đò. Dưới bờ có thứ gì nhẹ nhẹ trôi qua.'},
+  'Hỏa':{key:'hoa',beats:[
+   'Tui trông ngõ trụ sở. Có đêm tui đếm thiếu một tiếng chân, cứ tưởng đội chưa về.',
+   'Bữa đó ngoài cửa có một cái bóng đứng chờ, mà không có người.',
+   'Tui để thêm cái đèn ở đó. Ai chưa tìm được đường về thì còn có ánh sáng.'
+  ],day:'Đội tụ ở trụ sở. Cần đổi đội hình thì vô nghen.',night:'Tui coi ngõ tối nay. Đi đâu cũng chừa đường về nghen.'},
+  'Bé Tí':{key:'be-ti',beats:[
+   'Em nhặt nắp chai xếp thành đường phố tí hon. Cái tròn bự là chỗ xe quay đầu!',
+   'Bữa nay em đổi hết mấy cái nắp đỏ qua một bên. Thành phố nhìn khác liền.',
+   'Em chừa chỗ trống kế ngã tư. Mai coi người ta xây gì rồi em xếp tiếp.'
+  ],day:'Em đang xếp nắp chai ở góc phố. Anh coi chừng dẫm lên nha!',night:'Xe đông, em dẹp nắp chai sát bờ rồi. Mai chơi tiếp.'},
+  'Tín Vá Vỏ':{key:'tin',beats:[
+   'Ốc nhìn y chang nhau mà cái ren lệch là hư cả máy. Đưa đây anh đối số trước.',
+   'Cái máy hư trong xưởng cứ gõ hai tiếng lúc vắng người. Anh thử đáp lại một tiếng.',
+   'Bữa nay máy im. Anh lại nhớ hai tiếng gõ đó. Chắc sửa xong cũng buồn chút.'
+  ],day:'Anh đang so mã phụ tùng. Có gì cần rèn, cứ đưa qua.',night:'Xưởng còn sáng. Đừng đặt đồ sát chỗ nóng, anh lấy liền.'},
+  'Dì Hạnh':{key:'di-hanh',beats:[
+   'Bé mới ngủ. Ai đưa cà phê qua cứ nhắn tin thôi con, đừng gọi lớn.',
+   'Bé ngủ mơ, cười hoài. Dì nhìn ra cửa sổ thấy trời có một màu khác hẳn.',
+   'Dì chưa tìm ra màu đó trong đời thật. Bữa nào bé thức, dì hỏi nó có nhớ hông.'
+  ],day:'Bé mới ngủ nghen. Muốn coi kho dì lấy nhẹ tay cho.',night:'Dì bớt đèn cho bé dễ ngủ. Cần đồ thì cứ nói nhỏ.'},
+  'Ông Ốc':{key:'ong-oc',beats:[
+   'Xe nào cũng có tiếng máy riêng. Nghe kỹ thì biết bữa nay nó chạy ổn hay không.',
+   'Hẻm đông thì nhả ga, đừng cố lách. Đến chậm chút vẫn còn nguyên xe.',
+   'Xe biết đường còn hơn người mới chạy. Đi mấy bữa thì con tự biết lúc nào nên dừng.'
+  ],day:'Ông vừa coi bánh với thắng. Muốn xem xe thì ghé sát vô.',night:'Ông để xe chỗ có đèn. Muốn coi xe cứ lại, đừng đứng ngoài đường.'}
+ });
+ const npcIds444=new Set(Object.values(NPC444).map(x=>x.key));
+ function cleanNpc444(value){
+  const clean={};
+  for(const k of npcIds444){
+   const v=value?.[k];if(!v||!Number.isInteger(v.seen)||v.seen<0||v.seen>3||typeof v.last!=='string'||!/^\d{1,8}:\d{1,4}$/.test(v.last))continue;
+   clean[k]={seen:v.seen,last:v.last};
+  }
+  return clean;
+ }
+ function npcTurn444(){
+  const cal=G.Q72Life.read();return String(Math.max(0,Math.floor(Number(cal.week)||0)))+':'+String(Math.max(0,Math.floor(Number(cal.slot)||0)));
+ }
+ function npcGreeting444(p){
+  const guild=NPC444[p.name];if(!guild)return 'Đi cẩn thận nghen!';
+  const nu=G.QReview444?.snapshot()?.nu||0;
+  const built=(g.town?.level||0)>0;
+  const remembered=!!s.found;
+  if(guild.key==='co-tu'&&nu===4)return 'Nu về nhà rồi. Cô mừng quá, bữa nay gặp con lại thấy yên tâm.';
+  if(guild.key==='hoa'&&s.stage===7)return 'Kèo dưới bến xong rồi hả? Về trụ sở nghỉ ngơi, tui coi ngõ cho.';
+  if(guild.key==='be-ti'&&built)return 'Em thấy phố có nhà mới xây! Để em xếp thêm một cái nhà nắp chai.';
+  if(guild.key==='ba-ve-chai'&&remembered)return 'Con nhặt được thuyền giấy rồi hả? Cất cho phẳng, đừng để gấp mũi.';
+  if(guild.key==='ong-oc'&&G.QBike99?.owned())return g.day?'Xe máy của con còn đó. Ông coi xe thì cứ tấp vào.':'Tối đường khó nhìn. Bữa nay chạy xe chậm thôi con.';
+  if(guild.key==='co-tu'&&typeof LD!=='undefined'&&(LD.ship99?.rice||0)>0)return 'Cảm ơn con nghen, có con giao cơm cô đỡ chạy qua lại một mình.';
+  return g.day?guild.day:guild.night;
+ }
+ function npcPlan444(p){
+  const guild=NPC444[p.name];if(!guild)return {text:'Đi cẩn thận nghen!',fresh:false};
+  const turn=npcTurn444(),v=s.npcStory444?.[guild.key]||{seen:0,last:''};
+  const fresh=v.seen<guild.beats.length&&v.last!==turn;
+  return {key:guild.key,turn,seen:v.seen,fresh,text:fresh?guild.beats[v.seen]:npcGreeting444(p)};
+ }
+ function npcChat444(p,after=()=>walk()){
+  const plan=npcPlan444(p);
+  say([[p.name,plan.text]],()=>{
+   if(plan.fresh&&active()&&npcTurn444()===plan.turn){
+    const prior=s.npcStory444?.[plan.key]||{seen:0,last:''};
+    if(prior.seen===plan.seen&&prior.last!==plan.turn){
+     s.npcStory444??={};s.npcStory444[plan.key]={seen:plan.seen+1,last:plan.turn};save();
+    }
+   }
+   after();
+  },p);
+ }
+ function npcOption444(p,after=()=>localTalk(p)){
+  return ['npcStory444','Trò chuyện',()=>npcChat444(p,after)];
+ }
+ // Two residents with no stationary shop move a short distance between
+ // day and evening. Their sprite AND talk target share this exact position.
+ function npcPosition444(name,x,z,day,slot=0){
+  if(name==='Bé Tí')return day?[x,z]:[x-104,z+18];
+  if(name==='Bà ve chai')return slot%2===0?[x+76,z+9]:[x,z];
+  return [x,z];
+ }
  const label={rice:'Quán cơm',skin:'Trang phục',radio:'Trạm radio',gear:'Kho đồ',hq:'Trụ sở',upgrade:'Xưởng Sắt',kid:'Hỏi đường',mechanic:'Xem xe máy',scrap:'Hỏi chuyện',an:'Trạm săn'};
  const streets=[0,3,4,1,2];
  const openZone=n=>streets.includes(n)&&(n!==2||s.stage>=5);
@@ -45,6 +152,7 @@
   if(!v||![2,3,4,5,7].includes(v.stage))v={stage:2};
   if(!Number.isInteger(v.area)||v.area<0||v.area>4||v.area===2&&v.stage<5)v.area=route(v.stage);
   v.found=(v.found|0)&7;
+  v.npcStory444=cleanNpc444(v.npcStory444);
   v.x=Number.isFinite(v.x)?clamp(v.x,-1030,1040):-874;
   v.z=Number.isFinite(v.z)?clamp(v.z,-245,235):24;v.dir=v.dir===-1?-1:1;
   return v;
@@ -63,7 +171,7 @@
   if($('doKnob'))$('doKnob').style.transform='';
  }
  function set(view){
-  stop();if(view!=='walk')g.longMount=false;g.view=view;root.dataset.view=view;
+  stop();if(view!=='walk'&&view!=='menu'){g.longMount=false;g.cut=true}g.view=view;root.dataset.view=view;
   if(view!=='talk')g.look=null;
   $('doCard').hidden=view!=='menu';
   $('doHUD').hidden=view!=='walk';
@@ -173,7 +281,7 @@
    if(!onQuest||x!==g.goal.x||z!==g.goal.z)g.spots.push({marker:'service',x,z,h:height,id:key,name,verb:label[key]});
   }
   addLocal=regular;
-  for(const [index,x,z,name,id] of locals[here])regular('citizen',x,z,index===6?96:132,name,id,index);
+  for(const [index,x,z,name,id] of locals[here]){const [nx,nz]=npcPosition444(name,x,z,g.day,G.Q72Life.read().slot);regular('citizen',nx,nz,index===6?96:132,name,id,index)}
   town();
   if(here===2&&s.stage===5)regular('an',260,-68,132,'Trạm săn','an');
   g.shrine=onQuest&&s.stage===3?g.goal:{marker:'shrine',x:shrines[here],z:-240,h:154,id:'shrine',name:'Miếu',verb:'Vào miếu'};
@@ -246,6 +354,7 @@
   const r=G.QReview444,d=r.snapshot(),now=r.following(),list=r.registry.filter(p=>d.pets.includes(p.id)&&p.id!=='map-loc');
   const locked=r.registry.filter(p=>['u-mua','muc-am-ban','ham-sap'].includes(p.id)&&!d.pets.includes(p.id));
   panel(stamp(),'Thú đồng hành',now?'Đang đi cùng: '+(r.registry.find(p=>p.id===now)?.name||'Thú nuôi'):'Chọn một thú đã sở hữu. Theo bạn tới phố và kèo săn phù hợp.',[
+   ...(d.nu<4?[['findNu444',d.nu===0?'Tìm Nu · Hỏi Cô Tư':'Tiếp tục tìm Nu',direct444(g.zone===3?3:0,d.nu===0?'rice':'nu444')]]:[]),
    ...list.map(p=>['pet-'+p.id,(now===p.id?'◆ ':'')+p.name+' · '+(p.skillName||''),()=>{if(r.follow(p.id))walk();else petMenu()}]),
    ...locked.map(p=>{const x=r.petProgress(p.id);return ['claim-'+p.id,x.ready?'Nhận '+p.name:p.name+' · Chưa mở',()=>{if(x.ready&&r.claimPet(p.id)){petMenu();return}panel(stamp(),p.name,x.text+' · '+p.skillEffect,[['petBack','Trở lại',petMenu]],petMenu)},x.ready?null:x.text]}),
    ...(now?[['petRest','Cho thú nghỉ',()=>{if(r.follow(null))walk();else petMenu()}]]:[]),['petBack','Về bản đồ',map]
@@ -290,7 +399,7 @@
    ['shrine','Miếu',()=>{walk();go(g.shrine)},G.Q72Life.prayed99()?'Hôm nay đã nhận lộc':'Cầu bình an'],
    ...(built?[['lots','Công trình đã xây',buildings,built+' công trình · ghé thăm']]:[]),
    ...(G.Q444LongMachDraft?.owned()?[['longMount',mounted?'Xuống Long Mạch Con':'Cưỡi Long Mạch Con',()=>{
-      walk();if(mounted)return;
+      walk();if(mounted){g.longMount=false;g.cut=true;return}
       if(!G.Q444LongMachDraft.canMount(h,g,!!ship.active())){const tip=$('doTip');tip.hidden=false;tip.textContent='Cần lêDUY mặc định · đường thoáng · không giao hàng';return}
       g.longMount=true;g.cut=true;const tip=$('doTip');tip.hidden=false;tip.textContent='Long Mạch Con · đi đường rộng. Tới lối ra sẽ xuống thú.';
      },'Thú cưỡi · đường rộng']]:[]),
@@ -334,11 +443,19 @@
  function directory(){
   const shops=['rice','skin','radio','hq','upgrade','gear'];
   panel('Đảo Quận 444','Người quen','Chọn một địa chỉ để đến gặp người ở đó.',[
+   ['nearResidents444','Cư dân quanh đây',nearResidents444],
    ...shops.map(key=>{
     const area=streets.find(n=>locals[n].some(v=>v[4]===key));
     return [key,label[key]+' · '+short[area],()=>{travel(area);go(g.spots.find(p=>p.id===key))}];
    }),['places','Bản đồ',map],back],map);
   $('doPaper').classList.add('atlas991');
+ }
+ function nearResidents444(){
+  panel(places[g.zone],'Cư dân quanh đây','Chọn người bạn muốn gặp.',[
+   ...locals[g.zone].map(([,x,z,name,id])=>['resident444-'+id,name+' · '+(label[id]||'Trò chuyện'),()=>{
+    walk();go(g.spots.find(p=>p.name===name&&p.id===id));
+   }]),
+   ['residentsBack444','Dịch vụ & người quen',directory],back],directory);
  }
  function guide(){
   panel('Sổ tay   /   Dạo phố','Vào phố',
@@ -346,27 +463,32 @@
    [['tips',s.tipsOff?'Bật gợi ý':'Ẩn gợi ý',()=>{s.tipsOff=!s.tipsOff;walk()}],['hard',(G.QHard991.enabled?'Thử thách Huyền Thoại':'Tiêu chuẩn')+' · Đổi',()=>{G.QHard991.set(!G.QHard991.enabled);guide()}],['places','Bản đồ',map],back],map);
  }
  function localTalk(p){
-  if(p.id==='mechanic')return ship.bike.shop();
+  // Shopping, errands and quest progression still use the original actions.
+  // The story button is optional and never delays the primary service action.
+  if(p.id==='mechanic'){
+   ship.bike.shop();
+   if(NPC444[p.name]){
+    const row=$('doPaper')?.querySelector('[data-do=back]')?.parentElement;
+    if(row){const b=D.createElement('button');b.type='button';b.dataset.do='npcStory444';b.textContent='Trò chuyện';b.onclick=()=>npcChat444(p,()=>localTalk(p));row.insertBefore(b,row.querySelector('[data-do=back]'))}
+   }
+   return;
+  }
   if(/^ride[0-5]$/.test(p.id))return ship.offer(+p.id.slice(-1));
   if(/^ship[0-2]$/.test(p.id))return ship.hand(+p.id.slice(-1));
   if(p.id==='rice'&&ship.active())return ship.book();
-  const lines={
-   rice:'Giao cơm có xu. Muốn luyện chiêu thì đi săn lấy tiêu bản, đem qua Xưởng Sắt nghen.',
-   kid:'Mở Bản đồ để đi thẳng tới xưởng nâng cấp hoặc tới miếu.',
-   radio:'Đã chuyển sang Radio 444. Vào Ngoài giờ để đổi bài.',
-   mechanic:'Né ngang vệt sáng rồi phản đòn khi quái hụt đà.',
-   scrap:'Mỗi khu ven sông có một thuyền giấy. Mở bộ sưu tập để xem vị trí.'
-  };
   const service={skin:['Xem trang phục',()=>{ldHQ();G.Q444Skins.open(h.id)}],gear:['Mở kho',ldInventory],hq:['Về trụ sở',ldHQ],upgrade:['Vào xưởng',ldUpgrade]}[p.id];
   if(service){
-   panel(places[g.zone],p.name,({skin:'Lựa bộ hợp gu đi. Mỗi bộ có một thử thách riêng.',gear:'Đồ đạc đội mình ở đây. Coi thiếu gì thì sắm trước khi xuống cống.',hq:'Cả đội đợi trong trụ sở. Về thay đội hình luôn hông?',upgrade:'Mới thay cái mỏ hàn. Đem thiết bị Sắt qua tui coi thử.'})[p.id],
-    [['openService',service[0],()=>{close(false);service[1]()}],back]);return;
+   panel(places[g.zone],p.name,npcGreeting444(p),[
+    ['openService',service[0],()=>{close(false);service[1]()}],...(NPC444[p.name]?[npcOption444(p)]:[]),back]);return;
   }
   if(p.id==='rice'&&G.QReview444){const n=G.QReview444.snapshot().nu;
-   panel('Quán cơm / '+places[g.zone],'Cô Tư',n===0?'Cô nghe tiếng mèo ở con hẻm. Con tìm Nu giúp cô, cô gửi gói thức ăn mèo.':n===4?'Nu đã về nhà. Mắt mèo: gợi ý thuyền giấy còn ẩn, mỗi buổi một lần ở mỗi khu. Có thể cho đi cùng hoặc nghỉ; không đổi bán.':'Nu đang đợi ở con hẻm. Không cần đánh nhau.',[['shipperReview','Giao hàng',ship.visit],...(n===0?[['nu','Nhận việc tìm Nu',()=>{G.QReview444.nu('hoi');walk()}]]:[]),...(n===4?[['follow','Cho Nu đi cùng',()=>{G.QReview444.follow('nu');walk()}],['rest','Cho Nu nghỉ',()=>{G.QReview444.follow(null);walk()}]]:[]),back]);return;
+   // Leave the Nu invitation and delivery entry visible on every relevant visit.
+   panel('Quán cơm / '+places[g.zone],'Cô Tư',n===0?'Cô nghe mèo kêu bên hẻm. Tìm Nu giúp cô, cô gửi gói thức ăn.':n===4?((typeof LD!=='undefined'&&(LD.ship99?.rice||0)>0)?'Cảm ơn con đã giao cơm nghen. Nu đang khỏe. Mắt mèo giúp tìm thuyền giấy.':'Nu về nhà rồi. Mắt mèo giúp tìm thuyền giấy còn ẩn.'): 'Nu đang đợi ở hẻm. Không cần đánh nhau.',
+    [['shipperReview','Giao hàng',ship.visit],...(n===0?[['nu','Nhận việc tìm Nu',()=>{G.QReview444.nu('hoi');walk()}]]:[]),...(n===4?[['follow','Cho Nu đi cùng',()=>{G.QReview444.follow('nu');walk()}],['rest','Cho Nu nghỉ',()=>{G.QReview444.follow(null);walk()}]]:[]),npcOption444(p),back]);return;
   }
   if(p.id==='radio')G.Q444Score?.radioOnce?.();
-  say([[p.name,lines[p.id]||'Đi cẩn thận nghen!']],()=>walk(),p);
+  if(NPC444[p.name])return npcChat444(p);
+  say([[p.name,p.id==='rice'?'Giao cơm có xu. Muốn luyện chiêu thì đi săn lấy tiêu bản nghen.':'Đi cẩn thận nghen!']],()=>walk(),p);
  }
  function atShrine(){
   const paid=G.Q72Life.prayed99();
@@ -492,8 +614,8 @@
  }
  function go(p){
   if(g.view!=='walk'||!p)return;
-  if(g.longMount){g.longMount=false;g.cut=true}
   if(p.id==='directory'){map();return}
+  if(g.longMount){g.longMount=false;g.cut=true}
   if(p.road){
    const bounds=g.ride?QBike99.geometry.footprint:[-1030,1040,-245,235];
    g.dest={x:p.sign<0?bounds[0]:bounds[1],z:p.z,spot:p};return;

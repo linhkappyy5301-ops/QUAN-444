@@ -19,7 +19,7 @@
   marker.dataset.ben='gear';marker.textContent='Ngư cụ';marker.hidden=true;
   shop.className='gear444';shop.hidden=true;d.append(marker,shop);
   let gear=o.gear,preview=gear.skin,selection=1;
-  const hero={id:G.Q75.main??0,x:o.shore,z:0,dir:1,running:false};
+  const hero={id:o.lead??G.Q75.main??0,x:o.shore,z:0,dir:1,running:false};
   const scene={area:1,zone:1,day:!night,view:'walk',clock:0,cut:true,hero,spots:[],npcs:[],reduce:matchMedia('(prefers-reduced-motion: reduce)').matches};
   const keys=new Set(),touch=new Map(),stumps=[-758,-383,-116,223,414,756].map((x,i)=>({x,z:[94,149,114,162,107,146][i]}));
   const schools=[

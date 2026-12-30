@@ -74,3 +74,52 @@ html body #life72 .weekOnly444 article{display:grid;justify-items:center;align-c
 html body #life72 .weekOnly444 article h3{font:600 clamp(28px,6vmin,44px)/1.1 var(--press444);color:#ffdfa9}
 html body #life72 .weekOnly444 article p{font:600 clamp(15px,2.5vmin,20px)/1.3 var(--face)}
 html body #life72 .weekOnly444 article .docket23{display:flex;justify-content:center;gap:10px}
+
+/* Play-first story: one playable beat takes the lead, preparation is optional.
+   The picture uses the already approved island plate, not new generated art. */
+#dan144 .playWay444{position:relative;overflow:hidden;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0;background:linear-gradient(150deg,#211911,#121915);border-color:#b98755;border-left:4px solid #c98249}
+#dan144 .playWayArt444{
+ min-height:82px;position:relative;overflow:hidden;border-bottom:1px solid #b58a5866;
+ background:linear-gradient(0deg,#1b1911 0%,transparent 70%),url(v10-private/island/plate-mobile.webp) center 48%/cover no-repeat
+}
+#dan144 .playWayArt444:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 9px,#f4d49a08 10px 11px)}
+#dan144 .playWay444[data-rhythm=eye] .playWayArt444{background-position:center 25%;filter:saturate(.8)}
+#dan144 .wayLead444{padding:10px 12px 12px;position:relative;min-width:0}
+#dan144 .playWay444 .wayLead444 .wayKicker442{font:850 10px/1.12 QUI,Arial,sans-serif;letter-spacing:.11em!important;color:#f3ba80}
+#dan144 .playWay444 h3{font:500 clamp(22px,6vw,32px)/1.1 Hem444,serif;color:#ffe6ae;margin:5px 0 5px}
+#dan144 .playWay444 p{font:650 14px/1.25 QUI,Arial,sans-serif;margin:0 0 9px;color:#f4e9ce}
+#dan144 .playWay444 .wayAction442{display:block}
+#dan144 .playWay444 .wayAction442 .hot144{width:100%;min-height:48px;justify-content:space-between;position:relative;font:850 15px/1.15 QUI,Arial,sans-serif;padding:8px 12px;text-align:left}
+#dan144 .playWay444 .wayAction442 .hot144:after{content:'›';font:900 25px/1 Arial,sans-serif;color:#ffdb9b;animation:playWayPulse444 2.8s ease-in-out infinite}
+#dan144 .wayOptional444{border:1px solid #705337;background:#1b2019;padding:0 8px}
+#dan144 .wayOptional444 summary{min-height:44px;font:750 13px/1.14 QUI,Arial,sans-serif;color:#d9c19a;display:flex;align-items:center;gap:8px}
+#dan144 .wayOptional444 summary:before{content:'+';font-size:16px;color:#d8a76b}
+#dan144 .wayOptional444[open] summary:before{content:'−'}
+#dan144 .wayOptional444>div{display:grid;gap:5px;padding:0 0 7px}
+#dan144 .wayOptional444 button{min-height:44px;font:750 13px/1.12 QUI,Arial,sans-serif}
+#dan144 .wayStory442{min-height:44px}
+@keyframes playWayPulse444{0%,75%,100%{transform:none}85%{transform:translateX(4px)}}
+@media(max-width:360px){#dan144 .playWayArt444{min-height:66px}#dan144 .wayLead444{padding:8px 9px 9px}}
+@media(max-height:480px) and (orientation:landscape){
+ #dan144 .playWay444{grid-template-columns:1fr 1.4fr;align-items:stretch}
+ #dan144 .playWayArt444{min-height:0;border-bottom:0;border-right:1px solid #b58a5866;background-size:cover;background-position:50% 50%}
+ #dan144 .wayLead444{padding:7px 9px}
+ #dan144 .playWay444 h3{font-size:23px;margin:3px 0}
+ #dan144 .playWay444 p{font-size:13px;margin-bottom:5px}
+ #dan144 .playWay444 .wayAction442 .hot144{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#dan144 .playWay444 .wayAction442 .hot144:after{animation:none}}
+body.ui57-still #dan144 .playWay444 .wayAction442 .hot144:after{animation:none}
+@layer readable444{
+ #dan144 .playWay444 .wayLead444 .wayKicker442{font:850 10px/1.12 QUI,Arial,sans-serif!important;letter-spacing:.11em!important}
+ #dan144 .playWay444 h3{font:500 clamp(22px,6vw,32px)/1.1 Hem444,serif!important}
+ #dan144 .playWay444 .wayLead444 p{font:650 14px/1.25 QUI,Arial,sans-serif!important;color:#f4e9ce!important}
+ #dan144 .playWay444 .wayAction442 .hot144{display:flex!important;justify-content:space-between!important;min-height:48px!important;font:850 15px/1.15 QUI,Arial,sans-serif!important;padding:8px 12px!important;clip-path:none!important}
+ #dan144 .wayOptional444 summary{min-height:44px!important;font:750 13px/1.14 QUI,Arial,sans-serif!important}
+ #dan144 .wayOptional444 button{min-height:44px!important;font:750 13px/1.12 QUI,Arial,sans-serif!important}
+ @media(max-height:480px) and (orientation:landscape){
+  #dan144 .playWay444 h3{font-size:23px!important}
+  #dan144 .playWay444 .wayLead444 p{font-size:13px!important}
+  #dan144 .playWay444 .wayAction442 .hot144{min-height:44px!important}
+ }
+}

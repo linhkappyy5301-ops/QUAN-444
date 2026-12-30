@@ -1,7 +1,7 @@
 // Street vehicle port. The game profile owns the vehicle and the only wallet.
 (()=>{
  'use strict'
- const G=globalThis,geometry=Object.freeze({anchor:Object.freeze([460,590]),axles:Object.freeze([Object.freeze([207,491]),Object.freeze([713,491])]),wheelRadius:99,referenceHeight:506,wheelbase:506,footprint:Object.freeze([-915,920,-209,210]),art:'V3.5-review-awaiting-approval'}),id='quai.motor.01',receipt='vehicle:buy:'+id,base=80
+ const G=globalThis,geometry=Object.freeze({anchor:Object.freeze([460,590]),axles:Object.freeze([Object.freeze([207,491]),Object.freeze([713,491])]),wheelRadius:99,referenceHeight:506,wheelbase:506,footprint:Object.freeze([-915,920,-209,210]),art:'V3.5-review-awaiting-approval'}),id='quai.motor.01',receipt='vehicle:buy:'+id,base=120000 // 1,2 tỷ tiền hiển thị (1 xu nội bộ = 10.000)
  const price=()=>G.QReview444?.price(base)??base
  const valid=b=>b?.v===1&&b.id===id&&b.receipt===receipt&&Number.isSafeInteger(b.paid)&&b.paid>=0
  const owned=()=>valid(LD.bike99)
@@ -58,10 +58,10 @@
      if(result==='ok'||result==='owned')return shop()
      panel('Hẻm cơ khí','Chưa mua xe',result==='short'?'Chưa đủ xu.':result==='changed'?'Giá vừa đổi. Xem lại trước khi mua.':'Không lưu được. Kiểm tra hồ sơ rồi thử lại.',[back])
     }],['bikeNo','Để sau',()=>walk()]])
-   panel('Hẻm cơ khí  /  Ông Ốc','Đèn Lươn V3.5 · hình chờ duyệt · '+quote+' xu','Ví có '+LD.coins+' xu. '+(short>0?'Còn thiếu '+short+' xu.':'Dáng lái · '+(form==='duy'?'lêDUY':'Quái')),[
-    ...(short>0?[]:[['bikeQuote','Xem lại giá',confirm],['bikePose','Đổi dáng lái',()=>shop(form==='quai'?'duy':'quai')]]),back])
+   panel('Hẻm cơ khí  /  Ông Ốc','Quái Xế · '+quote+' xu','Ví có '+LD.coins+' xu. '+(short>0?'Còn thiếu '+short+' xu.':'Dáng lái · '+(form==='duy'?'lêDUY':'Quái')),[
+    ...(short>0?[]:[['bikeQuote','Xem lại giá',confirm]]),['bikePose','Xem dáng lái',()=>shop(form==='quai'?'duy':'quai')],back])
    const image=document.createElement('img')
-   image.alt='Đèn Lươn V3.5 · dáng thử chưa duyệt'
+   image.alt='Quái Xế · dáng lái'
    G.QBikeArt444.preview(image,form)
    image.style.cssText='display:block;max-width:80%;height:min(19vh,118px);object-fit:contain;margin:auto'
    document.querySelector('#doPaper p')?.before(image)

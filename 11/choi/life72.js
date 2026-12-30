@@ -881,8 +881,26 @@
   }
   skip.onclick=finish;dlg.addEventListener('close',finish);
  }
+ // Suggest exactly one next *experience* without changing the calendar,
+ // consuming a shift, starting an encounter or hiding the other routes.
+ // Pure inputs from the current campaign + completed hunt count.
+ function playLead444(plan,clock,completed,night,linhUnlocked=false){
+  const n=Math.max(0,Number(completed)||0);
+  const activeStory=!!plan&&!plan.over&&!clock?.finished;
+  if(activeStory&&(clock?.due||plan.id==='gate'||plan.id==='home'||plan.id==='first'&&!plan.left))
+   return {action:'story',hint:clock?.due?'Mắt Xanh gọi ra cổng':plan.id==='gate'?'Bảy Móc chờ ngoài cổng':plan.id==='home'?'Đưa cả đội về nhà':'Mắt Xanh đã lộ mặt'};
+  if(activeStory&&plan.id==='star'&&!plan.left)return {action:'hunt',hint:'Sao băng sắp rơi'};
+  if(n===0)return {action:'hunt',hint:'Chọn kèo → Xếp đội → Vào trận'};
+  if(n===1)return {action:'hunt',hint:linhUnlocked?'Thử một kèo khác':'Thắng thêm 1 kèo mở Linh'};
+  // After the first two hunts, the evening is a meaningful opt-in rhythm:
+  // street life is encouraged, not forced (hunting still spends normal shifts).
+  if(night)return {action:'street',hint:'Dạo phố · Gặp cư dân'};
+  return {action:'hunt',hint:'Săn dị thể · Khám phá'};
+ }
  function island(alert){
   const d=dayIndex(),night=s.slot%2;
+  let story=null,storyClock=null;try{story=G.Q25Campaign?.plan?.();storyClock=G.Q25Clock?.read?.()}catch{}
+  const lead=playLead444(story,storyClock,LD.completed,night,!!G.Q75?.unlocked?.(2));
   const x=button('exit',icon('x'),'exitIsland72','aria-label="Đóng"');
   const terrain='<div class="terrain72"><div class="plate72"></div><i class="beacon72"></i><i class="wakeIsland72"></i><i class="haze72"></i></div>';
   const week=days.map((_,i)=>'<i class="'+(i<d?'past':i===d?'now':'')+'">'+(i===6?'CN':'T'+(i+2))+'</i>').join('');
@@ -899,19 +917,19 @@
   const spot=(cmd,cls,art,label,detail='')=>button(cmd,
    '<span class="disc72">'+art+'</span><strong>'+esc(label)+(detail?'<small>'+esc(detail)+'</small>':'')+'</strong>',
    'pier72 '+cls,detail?'aria-label="'+esc(label+' · '+detail)+'" title="'+esc(detail)+'"':'');
-  const pins=spot('mission','mission72',icon('swords'),LD.completed===0?'Nhận kèo đầu tiên':'Nhận kèo săn',LD.completed===0?'Hạng F · Chọn đội':'3 hồ sơ săn quái')+
-   spot('goals','goals72',icon('mark'),'Mục tiêu','Nhiệm vụ')+
-   spot('album','book87',icon('book'),'Tiêu bản','Hồ sơ quái')+
-   spot('sau444','crew87',icon('mark'),'Đài Rỉ Sét','Chú Sáu')+
-   spot('forge','extras86',icon('fort'),'Xưởng Sắt','Luyện chiêu');
+  const pins=spot('mission','mission72',icon('swords'),LD.completed===0?'Vào trận đầu tiên':'Săn quái',lead.action==='hunt'?lead.hint:'Chọn kèo săn')+
+   spot('goals','goals72',icon('mark'),'Mục tiêu')+
+   spot('album','book87',icon('book'),'Tiêu bản')+
+   spot('sau444','crew87',icon('mark'),'Đài Rỉ Sét')+
+   spot('forge','extras86',icon('fort'),'Xưởng Sắt');
   const pin=g&&g.key!=='case'?button(g.code,icon('mark')+'<strong>'+esc(g.title)+'</strong><span>'+esc(g.progress)+'</span>'+icon('next'),'pin86'):'';
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
    slip('hq','fort','Trụ sở','Xếp đội')+
-   slip('street99','map','Vào phố','Đi chợ · Xây phố')+
-   slip('dan144','mark','Lối về','Hạ Mắt Xanh')+'</nav>';
-  return '<div class="l72wrap l72isle home86 '+(night?'dark72':'')+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶︎</span> Cách chơi')+button('ben444','Bến Hàm Cá')+button('more143','Thêm ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
+   slip('street99','map','Vào phố',lead.action==='street'?'Dạo phố buổi tối':'Gặp cư dân')+
+   slip('dan144','mark','Lối về',lead.action==='story'?lead.hint:'Chưa biết làm gì?')+'</nav>';
+  return '<div class="l72wrap l72isle home86 playFirst444 '+(night?'dark72':'')+'" data-play444="'+lead.action+'" data-screen="home">'+bar+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶︎</span> Cách chơi')+button('ben444','Bến Hàm Cá')+button('more143','Khám phá ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
     '<nav id="menu143" hidden aria-label="Tiện ích">'+button('book','Sổ tay')+button('radio','Radio 444')+button('jobs23','Công tuần')+button('team997','Đổi đội trưởng')+button('tbc144','Tiêu Bản Chiến')+button('more143','Đóng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
@@ -1040,7 +1058,8 @@
     s.arrived93=s.week;
     if(save()){arrival93();return}
    }
-   const target=focusCode||'mission';
+   const lead=dlg.querySelector('[data-play444]')?.dataset.play444;
+   const target=focusCode||(lead==='story'?'dan144':lead==='street'?'street99':'mission');
    dlg.querySelector('[data-life="'+target+'"]')?.focus?.({preventScroll:true});
    return;
   }

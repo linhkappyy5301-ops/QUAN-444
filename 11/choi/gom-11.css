@@ -158,4 +158,70 @@ border-color:#80603d;box-shadow:inset 0 1px #c89f6133;color:#f1dfb0;
 #pho143 .lots143{inset:8% 3% 3%;row-gap:15%}
 #pho143 .lots143 .badge143{font-size:10px}
 }
+#dan144[open]{--g:clamp(9px,2.2vw,15px);--wayBody:system-ui,-apple-system,"Segoe UI",sans-serif;
+width:min(95vw,590px);color:#efe4cd;background:linear-gradient(135deg,#1b211b,#130f0e);
+border:1px solid #b78b56;box-shadow:inset 0 0 0 3px #1b100a,inset 0 0 0 5px #735643,0 18px 70px #000c}
+#dan144>header{padding:15px 58px 13px 17px;background:linear-gradient(90deg,#221611 6%,#221611cf 54%,#0b100d77),url(v10-private/island/plate-mobile.webp) 70% 38%/cover}
+#dan144>header small{font:750 11px/1.1 var(--wayBody);letter-spacing:.09em;color:#e4b37b;margin:0 0 4px}
+#dan144 h2{font-size:clamp(26px,7vw,38px);line-height:1;color:#fff3d5;text-shadow:2px 2px #24110e}
+#dan144 nav{gap:5px;padding:9px 12px}
+#dan144 nav button{font:750 clamp(12px,3.3vw,15px)/1.1 var(--wayBody);min-height:44px;position:relative;border-color:#8e6d44;background:#302820}
+#dan144 nav button[aria-pressed=true]{border:1px solid #e8a477;color:#fff5de;background:linear-gradient(130deg,#a64c2f,#652b21)}
+#dan144 section{font:500 clamp(13px,3.35vw,16px)/1.35 var(--wayBody);letter-spacing:0}
+#dan144 section small{font-family:var(--wayBody);font-weight:600}
+#dan144 section b{font-weight:800}
+#dan144 section>*+*{margin-top:9px}
+#dan144 .wayHero442{position:relative;isolation:isolate;padding:13px 13px 12px;overflow:hidden;
+background:linear-gradient(90deg,#25281de8,#24261ed8 58%,#191d17c0),url(v10-private/island/plate-mobile.webp) 95% 48%/cover;
+border:1px solid #be9364;border-left:5px solid #aa4e37;box-shadow:inset 0 0 0 2px #281910}
+#dan144 .wayHero442:after{content:'444';position:absolute;right:2px;top:0;z-index:-1;color:#a88a56;opacity:.12;line-height:.9;font:900 68px/1 DeMoc16,serif;pointer-events:none}
+#dan144 .wayKicker442{font:800 10px/1.2 var(--wayBody);letter-spacing:.1em;color:#e9bc73}
+#dan144 .wayHero442 h3{font-size:clamp(22px,5.8vw,30px);line-height:1.12;margin:6px 0 4px}
+#dan144 .wayHero442 p{font-size:14px;line-height:1.3;color:#e5d8be;margin:0 0 10px}
+#dan144 .waySteps442{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+#dan144 .waySteps442>div{min-width:0;position:relative;display:grid;justify-items:center;align-content:center;gap:2px;padding:5px 2px 6px;min-height:66px;background:linear-gradient(135deg,#362a1fe8,#1a1b15d5);border:1px solid #8e6a3d}
+#dan144 .waySteps442>div span{font:800 10px/1 var(--wayBody);color:#d3b079;justify-self:start;margin-left:4px}
+#dan144 .waySteps442 svg{max-width:27px;height:25px;color:#facb80}
+#dan144 .waySteps442 b{font:800 12px/1.15 var(--wayBody);color:#f4dfb8;text-align:center}
+#dan144 .wayAction442 .row144{margin:0;gap:7px}
+#dan144 .wayAction442>button,#dan144 .wayAction442 .row144>button{min-height:48px;width:100%;font:800 15px/1.15 var(--wayBody)}
+#dan144 .wayAction442 .hot144{border:1px solid #f3b171;background:linear-gradient(160deg,#bf6540,#8d3325);box-shadow:inset 0 2px #e0a06d80,0 3px 0 #371a13;color:#fff9e9}
+#dan144 .wayShortcuts442{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#dan144 .wayShortcuts442 button{min-height:56px;display:grid;gap:3px;justify-items:start;align-content:center;text-align:left;background:linear-gradient(135deg,#353027,#1c241b);border-color:#8f704b;padding:7px 6px;font:800 12px/1.1 var(--wayBody)}
+#dan144 .wayShortcuts442 small{font:550 11px/1.12 var(--wayBody);white-space:normal;color:#d4c49f}
+#dan144 .wayStory442{display:grid;justify-items:start;width:100%;min-height:52px;gap:3px;text-align:left;padding:8px 10px;line-height:1.2;background:linear-gradient(90deg,#303022,#181d17);border-color:#80653e;color:#f5d797;font-weight:750}
+#dan144 .wayStory442 small{font-weight:550;color:#ded1b6;font-size:12px}
+#dan144 details summary{font:700 12px/1.2 var(--wayBody);min-height:38px;color:#ddbd87}
+#dan144 details p{font-size:12px;color:#ddd1ba}
+#dan144 .card144 p,#dan144 .links144 small{font:550 13px/1.3 var(--wayBody)}
+#dan144 .links144 button{min-height:44px}
+#dan144 .links144 b,#dan144 .learn144 b,#dan144 .trio144 b{font:800 14px/1.15 var(--wayBody)}
+#dan144 .row144 button{font:750 14px/1.2 var(--wayBody)}
+#life72 .home86 .dock92 [data-life=dan144] small{display:block!important;font:700 clamp(9px,2.3vw,12px)/1.1 system-ui,sans-serif!important;color:#f9d18c;white-space:normal;text-align:center}
+@media(max-width:360px){#dan144 .wayHero442{padding:9px}#dan144 .wayShortcuts442 button{padding:6px 4px}#dan144 .wayShortcuts442 small{font-size:10px}#dan144 .wayHero442 h3{font-size:22px}}
+@media(max-height:480px) and (orientation:landscape){#dan144>header{padding:6px 50px 5px 12px}#dan144>header h2{font-size:23px}#dan144 nav{padding:5px 10px}#dan144 .wayHero442{padding:8px}#dan144 .waySteps442>div{min-height:43px;grid-template-columns:auto auto 1fr;align-items:center;gap:4px}#dan144 .waySteps442 svg{height:19px}#dan144 .wayHero442 p{margin:0 0 5px}#dan144 .wayShortcuts442 button{min-height:42px}}
+#dan144 header small,#dan144 nav button,#dan144 section p,#dan144 section small,#dan144 .wayKicker442,#dan144 section button,#dan144 section summary,#dan144 .waySteps442 span,#dan144 .waySteps442 b{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:normal!important;letter-spacing:normal!important;text-shadow:none!important}
+#dan144 .wayHero442 p{font-size:14px!important}
+#dan144 .waySteps442>div{min-height:76px;padding:5px 4px 7px}
+#dan144 .waySteps442 svg{width:min(84px,100%);height:auto;max-width:84px;max-height:46px}
+#dan144 .waySteps442 b{font-size:13px!important}
+#dan144 .wayAction442 .row144{display:flex;flex-direction:column}
+#dan144 .wayAction442 .row144>button:not(.hot144){min-height:44px;border-color:#7c6548;background:#24241b;font-size:13px!important;box-shadow:none}
+#dan144 .wayAction442 .hot144{min-height:50px;font-size:16px!important}
+#dan144 .wayStory442{font:750 14px/1.2 system-ui,sans-serif!important}
+#life72 .home86 .dock92 [data-life=dan144] span{display:grid!important;justify-items:center;gap:2px;align-content:center}
+#life72 .home86 .dock92 [data-life=dan144] small{visibility:visible!important;opacity:1!important}
+@media(max-height:480px) and (orientation:landscape){#dan144 .waySteps442>div{min-height:42px;display:flex}#dan144 .waySteps442 svg{max-width:34px;max-height:23px}#dan144 .wayAction442 .row144{display:grid;grid-template-columns:1.4fr 1fr}#dan144 .wayAction442 .hot144{min-height:44px}}
+#hd78guide .body78 :is(p,small,button,b,span),#hd78guide .tabs78 button,#hd78guide>footer button,
+#new444 :is(p,small,.route444 b,.route444 span,.new444skip){font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:normal!important;letter-spacing:0!important;text-shadow:none!important}
+#hd78guide .body78 .guidePrimary444 p{font:600 14px/1.28 system-ui,sans-serif!important;color:#eee1c8}
+#hd78guide .body78 #hd78native{font:800 15px/1.15 system-ui,sans-serif!important;min-height:48px}
+#hd78guide .body78 .guideOther444 button b{font:800 14px/1.15 system-ui,sans-serif!important}
+#hd78guide .body78 .guideOther444 button small{font:550 12px/1.15 system-ui,sans-serif!important}
+#hd78guide .tabs78 button{font:750 clamp(11px,2.7vw,14px)/1.12 system-ui,sans-serif!important}
+#hd78guide>footer #hd78again{clip-path:none!important;background:linear-gradient(135deg,#343125,#181b15)!important;border:1px solid #94714b!important;box-shadow:none!important;color:#f3e1bd!important}
+#hd78guide>footer button{font:700 12px/1.1 system-ui,sans-serif!important}
+#new444 .route444 b{font-weight:850!important}
+#new444 .route444 small{font-size:10px!important}
+@media(max-width:430px){#hd78guide .body78 .guideOther444 button b{font-size:13px!important}#hd78guide .body78 .guideOther444 button small{font-size:11px!important}#hd78guide .body78 .guidePrimary444 p{font-size:13px!important}}
 

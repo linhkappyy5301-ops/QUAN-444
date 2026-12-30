@@ -43,8 +43,10 @@ c=boot();assert.equal(c.Q75.pin(),null);assert(!c.Q75.setPin(2));
 assert(c.Q75.setPin(8));const merits={scan:true,cast:true,evolve:true};
 assert.match(c.hunt({...merits,won:false}),/Cần thắng/);
 assert.match(c.hunt({...merits,rank:'E'}),/Cần hạng D/);
-assert.match(c.hunt({cast:true}),/Cần quét trúng/);
+assert.match(c.hunt({cast:true}),/Đánh trúng quái hoặc nhặt vật chứng/);
+assert.equal(c.LD.roster75.takes139,0,'Dùng chiêu mà không ghi vật chứng không đủ điều kiện');
 assert.match(c.hunt({scan:true}),/Cần dùng chiêu/);
+assert.equal(c.LD.roster75.takes139,0,'Có vật chứng mà không dùng chiêu không đủ điều kiện');
 for(const extra of [{practice:true},{gate22:true},{arena999:true}]){
  assert(!c.hunt({...merits,extra}).includes('Đã ghim'));
 }

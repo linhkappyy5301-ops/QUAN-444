@@ -691,7 +691,11 @@
     if(!scene?.fx.length||scene.actor!==player||scene.room!==Q4.R||scene.contract!==ldContract)return;
     const quiet=reduced(),g=ctx;
     for(const f of scene.fx){
-      const [x,y]=pr(f.x,f.y,f.z||0),[u,v]=f.end?pr(f.end.x,f.end.y,f.end.z||0):[x,y];
+      // The slime arm belongs to the live body, not the original cast marker.
+      // Do not attach to another character after a form/party switch.
+      const attached=f.kind==='punch'&&active===9&&forms()==='slime';
+      const root=attached?pos(player):f;
+      const [x,y]=pr(root.x,root.y,root.z||0),[u,v]=f.end?pr(f.end.x,f.end.y,f.end.z||0):[x,y];
       if(max(x,u)<-255||min(x,u)>VW+255||max(y,v)<-200||min(y,v)>VH+440)continue;
       const p=cap(f.age/f.life);
       const render=f.kind==='gravity'?G.QGravityFX:tarot.has(f.kind)?G.QTarotFX:jelly.has(f.kind)?G.QGelFX:G.QFilmFX;

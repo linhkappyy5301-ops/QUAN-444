@@ -667,6 +667,7 @@ const outlines=new Map();
 let probe;
 function stillBounds(i,id,evo){
  const key=id+(evo?'!':'');
+ if(G.QKhangRig?.handles(i,id)&&!G.QKhangRig.readyFor(id,evo))return null;
  if(outlines.has(key))return outlines.get(key);
  const unit=192,x=unit*2,y=unit*2.25,w=unit*4,h=unit*2.5;
  if(!probe){

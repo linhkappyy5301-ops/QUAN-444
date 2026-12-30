@@ -95,6 +95,8 @@
  const boxes=new Map();
  function bounds(i,skin){
   const key=i+'/'+skin;
+  // Do not measure the old fallback sprite while the approved atlas decodes.
+  if(G.QKhangRig?.handles(i,skin)&&!G.QKhangRig.readyFor(skin,false))return null;
   if(boxes.has(key))return boxes.get(key);
   // Reserve the full arc of the raised card and the dream's outstretched arms.
   if(i===8)return {l:-.42,r:.43,t:-1.07,b:0};

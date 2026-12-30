@@ -185,7 +185,7 @@
   if(!candidate)return;
   const pin=doc.getElementById('ldOffer'+ldOffers.indexOf(candidate));
   if(!pin||pin.classList.contains('first788'))return;
-  pin.classList.add('first788');pin.setAttribute('aria-label','Gợi ý cho người mới. '+pin.innerText);
+  pin.classList.add('first788');pin.setAttribute('aria-label','Gợi ý cho người mới. '+(G.QTien999?.convert(pin.innerText)??pin.innerText));
  }
  new MutationObserver(suggest).observe(board,{childList:true});
 })();

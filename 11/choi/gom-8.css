@@ -107,15 +107,15 @@ html body #khu1436 button[data-khu1436]{min-height:clamp(61px,19dvh,83px)}
 }
 
 
-html body #hd78guide[open][data-tab=loop]{
+html body #hd78guide[open][data-tab=demo]{
 display:flex!important;flex-direction:column!important;width:min(95vw,720px,102dvh)!important;max-height:96dvh!important;
 padding:clamp(7px,1.6dvh,14px)!important;gap:clamp(5px,.92dvh,10px)!important;overflow:auto!important;
 background-color:#14140f;color:#f7ebce;box-sizing:border-box
 }
-html body #hd78guide[open][data-tab=loop] :is(header,h2){display:none!important}
-html body #hd78guide[open][data-tab=loop] .body78{display:block!important;min-height:0!important;overflow:visible!important;padding:0!important;flex:none!important}
-html body #hd78guide[open][data-tab=loop] .tabs78,html body #hd78guide[open][data-tab=loop] footer{display:flex!important;gap:4px!important;flex-wrap:nowrap!important;padding:0!important;margin:0!important;min-height:0}
-html body #hd78guide[open][data-tab=loop] :is(.tabs78,footer) button{
+html body #hd78guide[open][data-tab=demo] :is(header,h2){display:none!important}
+html body #hd78guide[open][data-tab=demo] .body78{display:block!important;min-height:0!important;overflow:visible!important;padding:0!important;flex:none!important}
+html body #hd78guide[open][data-tab=demo] .tabs78,html body #hd78guide[open][data-tab=demo] footer{display:flex!important;gap:4px!important;flex-wrap:nowrap!important;padding:0!important;margin:0!important;min-height:0}
+html body #hd78guide[open][data-tab=demo] :is(.tabs78,footer) button{
 width:auto!important;min-width:0!important;flex:1 1 auto!important;min-height:clamp(34px,5.7dvh,48px)!important;padding:.32em .16em!important;font:clamp(14px,4.1vw,21px)/1.13 var(--face,BangDo444)!important;white-space:nowrap!important
 }
 html body .hoc1436{--go:#be3921;--ink:#110e0a;--sand:#ffdda6;--deck:#1d2620;--line:#926b3c;display:grid!important;grid-template-columns:1fr;gap:clamp(6px,1dvh,12px)!important;min-width:0;color:#fff1d1;font:clamp(17px,4.3vw,24px)/1.12 var(--face,VietMoc16)}
@@ -170,8 +170,8 @@ html body #mach30.gon1424.ve1436 b{display:none}
 html body #mach30.gon1424.ve1436 p{font-size:clamp(14px,3.7vw,17px);line-height:1.14}
 .chonThu1436{color:#edb562;margin-right:.35em;font:15px sans-serif}
 @media(max-height:560px) and (orientation:landscape){
-html body #hd78guide[open][data-tab=loop],html body #chi30 section.thuong1436{width:min(96vw,148dvh,800px)!important;max-height:98dvh!important;gap:5px!important;padding:6px!important}
-html body #hd78guide[open][data-tab=loop] :is(.tabs78,footer) button{min-height:29px!important;font-size:15px!important}
+html body #hd78guide[open][data-tab=demo],html body #chi30 section.thuong1436{width:min(96vw,148dvh,800px)!important;max-height:98dvh!important;gap:5px!important;padding:6px!important}
+html body #hd78guide[open][data-tab=demo] :is(.tabs78,footer) button{min-height:29px!important;font-size:15px!important}
 html body .hoc1436{grid-template-columns:minmax(93px,1fr) 4.25fr;gap:6px!important}
 html body .hoc1436 .mon1436{grid-template-columns:1fr;grid-template-rows:repeat(6,minmax(0,1fr));gap:3px}
 html body .hoc1436 .baitap1436{grid-template-columns:1.58fr 1fr;grid-template-rows:auto 1fr auto;gap:5px!important;min-height:min(60dvh,290px)}
@@ -188,9 +188,9 @@ html body #mach30.gon1424.ve1436 .tranh30{width:47px!important;height:30px!impor
 #app #viewport #u4quest #beat792 b .tranh30{width:39px!important;height:23px!important;display:block}
 @media(prefers-reduced-motion:reduce){#beat792 .tranh30 *{animation:none!important}}
 body.ui57-still #beat792 .tranh30 *{animation:none!important}
-html body #hd78guide[open][data-tab=loop] .hoc1436 .lam1436 button.ra1436{
+html body #hd78guide[open][data-tab=demo] .hoc1436 .lam1436 button.ra1436{
 background:#9f3720!important;color:white!important;border-color:#e39552!important;clip-path:none!important
 }
-html body #hd78guide[open][data-tab=loop] .hoc1436[data-mode=go] .lam1436 button.ra1436{background:#b83c1f!important;box-shadow:inset 0 0 0 2px #ffcd75!important}
-html body #hd78guide[open][data-tab=loop] .hoc1436[data-mode=win] .lam1436 button.ra1436{background:#21503a!important;color:#c6ffdc!important;border-color:#7ac2a3!important}
+html body #hd78guide[open][data-tab=demo] .hoc1436[data-mode=go] .lam1436 button.ra1436{background:#b83c1f!important;box-shadow:inset 0 0 0 2px #ffcd75!important}
+html body #hd78guide[open][data-tab=demo] .hoc1436[data-mode=win] .lam1436 button.ra1436{background:#21503a!important;color:#c6ffdc!important;border-color:#7ac2a3!important}
 

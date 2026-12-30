@@ -17,6 +17,16 @@
  };
  const gate=load('b3');
  const exterior={3:load('z2a','ban71'),4:load('z1a','ban71')};
+ const dispatch={0:load('z0a','ban71'),1:gate,2:exterior[3],3:load('z3a','ban71')};
+ // The dossier uses the same featured-map resolver. A deployment must not
+ // reroll the room or turn the captain's home neighbourhood into the target.
+ function destination(contract){
+  const zone=Number.isInteger(contract?.zone)?contract.zone:null;
+  const featured=G.Q81Atlas?.featured?.(contract);
+  const name=contract?.longMach444?'SÂN LONG MẠCH':featured?.name||
+   (typeof LEVELS!=='undefined'?LEVELS[zone]?.name:null)||'QUẬN 444';
+  return {zone,name,plate:contract?.longMach444?null:dispatch[zone],b3:zone===1&&!contract?.longMach444};
+ }
  const steps=[.18,.44,.7,.96,1.22,1.48];
  const poses=t=>1-Math.pow(1-clamp(t/1.65),1.22);
  const key=(i,j)=>((i*97+23)*(j*23+19)%311)/311;
@@ -65,7 +75,7 @@
   }
   c.restore();
  }
- function approach(c,hero,t,W,H){
+ function approach(c,hero,t,W,H,site){
   const walk=1-ease((t-1.33)/.17),move=poses(t),push=ease((t-1.45)/.64);
   const h=Math.max(W/1.777*1.19,H*1.035)*(1+.042*push),w=h*1.777;
   const foot=.863*H;
@@ -73,7 +83,12 @@
   const x=cx-w*.5,y=Math.min(0,foot-.889*h);
   const size=Math.min(.457*H,W*.67)*(1+.042*push);
   const person=q=>W*.475-Math.min(W*.56,H*1.02)*(1-poses(q));
-  if(ok(gate))c.drawImage(gate,x,y,w,h);
+  if(site.b3&&ok(gate))c.drawImage(gate,x,y,w,h);
+  else if(site.plate&&ok(site.plate)){
+   const bh=Math.max(H,W*site.plate.naturalHeight/site.plate.naturalWidth)*(1+.04*push);
+   const bw=bh*site.plate.naturalWidth/site.plate.naturalHeight;
+   c.drawImage(site.plate,(W-bw)*.5,(H-bh)*.65,bw,bh);
+  }
   else {
    tint(c,cx,H*.6,W*.5,H*.78,'#b25824',.8);
    tint(c,W,H*.7,W*.5,H*.62,'#267679',.88);
@@ -92,13 +107,13 @@
   shower(c,t,cx-w*.067,y+.1*h,w*.15,h*.75,56);
   shower(c,t,x+w*.686,y+.18*h,w*.153,h*.67,24);
   // Coupled valves on the original B3 intake. They move as the runner arrives.
-  if(ok(gate)&&G.Q16Gates)for(const side of [-1,1]){
+  if(site.b3&&ok(gate)&&G.Q16Gates)for(const side of [-1,1]){
    const angle=side*(ease((t-.67)/.93)*1.24+push*.68);
    G.Q16Gates.wheel(c,x+w*(side===1?.72:.423),y+h*.41,w*.026/16,angle)
   }
   // Something behind the penultimate bars catches the light before the cut.
   const watch=ease((t-1.26)/.22)*(1-ease((t-1.83)/.1));
-  for(const i of [-1,1]){
+  if(site.b3)for(const i of [-1,1]){
    const px=x+w*(.738+i*.014),py=y+.54*h;
    tint(c,px,py,w*.024,h*.025,'#d2ff31',watch*.47);
    line(c,px-i*w*.004,py+h*.002,px+i*w*.005,py-h*.003,'rgba(234,255,109,'+watch+')',2);
@@ -219,7 +234,7 @@
   line(c,0,a+slope,W,a-slope,col+'ba',1.4);
   line(c,0,b+slope,W,b-slope,col+'77',1.1);
  }
- function captions(c,hero,t,W,H,contract,reduced){
+ function captions(c,hero,t,W,H,contract,reduced,site){
   const u=ease((t-(arrival[hero]?2.07:1.42))/.23),col=ink[hero];
   const pad=Math.max(16,W*.05),size=Math.min(Math.max(24,.082*H),W*.098,73);
   const sm=Math.max(12,Math.min(21,.031*H,W*.037));
@@ -234,11 +249,12 @@
   const y=Math.max(32,H*(W<H?.098:.08));
   c.fillStyle='#ff9552';c.beginPath();c.arc(pad,y,sm*.23,0,Math.PI*2);c.fill();
   const place=locations[hero];
-  c.fillStyle='#ffdfaa';globalThis.V10Ink.title(c,'ĐỘI TRƯỞNG    /    '+(place?.[0]||'CỐNG NGẦM B3'),pad+sm*.87,y,Math.min(W*.6,W-140));
+  c.fillStyle='#ffdfaa';globalThis.V10Ink.title(c,'ĐIỂM ĐẾN    /    '+site.name,pad+sm*.87,y,W-pad*2-sm);
   if(place){
+   // The two recruit cutaways show their origins, not the mission terrain.
    c.fillStyle='#ffe9d1';
    c.font='600 '+Math.max(11,sm*.75)+'px QUI, sans-serif';
-   globalThis.V10Ink.title(c,place[1],pad+sm*.87,y+sm*1.2,Math.min(W*.58,W-130));
+   globalThis.V10Ink.title(c,'GIỚI THIỆU ĐỘI TRƯỞNG · '+place[0],pad+sm*.87,y+sm*1.2,W-pad*2-sm);
   }
   if(u>0){
    const edge=pad+(1-u)*size*.66;
@@ -259,17 +275,16 @@
   }
  }
  function start({hero,contract,reduced}){
-  const guest=!!arrival[hero];
+  const guest=!!arrival[hero],site=destination(contract);
   if(!cast[hero])return null;
   if(guest){
    if(!G.Q72Art?.ready(arrival[hero])||!G.Q72Art.ready(closeup[hero]))return null;
-  }else if(!G.Q69Stride||!ok(gate))return null;
+  }else if(!G.Q69Stride||site.b3&&!ok(gate))return null;
   const root=D.createElement('section'),screen=D.createElement('canvas'),skip=D.createElement('button');
   const c=screen.getContext('2d',{alpha:false});if(!c)return null;
   root.id='film69';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');
-  root.setAttribute('aria-label',cast[hero]+(guest?
-   hero===3?' đáp xuống Chợ Mù và phóng dao.':' giơ đèn gọi đàn thiêu thân trong cống ngầm.':
-   ' tiến vào cống ngầm B3.'));
+  root.setAttribute('aria-label',cast[hero]+' · Điểm đến: '+site.name+
+   (guest?' · Giới thiệu đội trưởng tại '+locations[hero][0]:''));
   screen.setAttribute('aria-hidden','true');
   skip.type='button';skip.textContent='Bỏ qua';skip.setAttribute('aria-label','Bỏ qua cảnh mở màn');
   root.appendChild(screen);root.appendChild(skip);
@@ -290,8 +305,8 @@
    if(guest){
     neighbourhood(c,hero,t,W,H);
     reveal(c,hero,t,W,H);
-   }else approach(c,hero,t,W,H);
-   captions(c,hero,t,W,H,contract,reduced);
+   }else approach(c,hero,t,W,H,site);
+   captions(c,hero,t,W,H,contract,reduced,site);
    if(!reduced){
     const hit=at=>last<at&&time>=at&&time-at<.15;
     const cue=(name,options)=>G.Q59Sound?.play(name,hero,options);

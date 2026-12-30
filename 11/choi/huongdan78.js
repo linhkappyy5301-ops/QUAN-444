@@ -155,10 +155,9 @@ function collectionHTML(){
   '</dl></div>';
 }
 const CARDS=[
- ()=>['BẮT ĐẦU TỪ ĐÂU?','<p class="lead78">Trên đảo, chạm <b>Nhận kèo</b> để xem 3 hồ sơ. Thắng 2 kèo <b>Săn quái</b> để Linh vào đội.</p><p>Muốn đổi nhịp? Vào phố gặp Cô Tư, Dũng hoặc Xưởng Bơm 08.</p>'],
- ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)+'<p class="small78">Bảng đầy đủ nằm trong CÁCH CHƠI.</p>'],
- ()=>['BỐN DẤU MỖI TUẦN',dayHTML()],
- ()=>['SƯU TẦM',collectionHTML()+'<p>Ghé <b>Radio 444</b> trên đảo để nghe lại các bài đã mở.</p>']
+ ()=>['NHẬN KÈO ĐẦU TIÊN','<div class="guideNext444"><i>01</i><div><b>Nhận kèo → Hạng F</b><p>Xếp đội rồi bấm Vào trận.</p></div></div><div class="guideNext444"><i>02</i><div><b>Thắng 2 kèo</b><p>Mở Phương Linh hỗ trợ.</p></div></div>'],
+ ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)],
+ ()=>['SAU TRẬN CHIẾN','<div class="guideNext444"><i>03</i><div><b>Kèo tiếp</b><p>Săn thêm, lên hạng và nhận thưởng.</p></div></div><div class="guideNext444"><i>04</i><div><b>Về đảo</b><p>Rèn chiêu, vào phố hoặc theo Lối về.</p></div></div>']
 ];
 const quick=doc.createElement('dialog');quick.id='hd78quick';quick.setAttribute('aria-labelledby','hd78qh');
 doc.body.appendChild(quick);
@@ -189,7 +188,7 @@ function openQuick(){
 // ---------- CÁCH CHƠI ----------
 const guide=doc.createElement('dialog');guide.id='hd78guide';guide.setAttribute('aria-labelledby','hd78gh');
 doc.body.appendChild(guide);
-const TABS=[['loop','Thử ngay'],['keys','Điều khiển'],['tips','Sổ tay'],['road','Lộ trình']];
+const TABS=[['loop','Bắt đầu'],['demo','Thử thao tác'],['keys','Phím'],['tips','Sổ tay'],['road','Lộ trình']];
 let tab='loop',fromIsland=false;
 function roadHTML(){
  const st=status();
@@ -199,9 +198,46 @@ function roadHTML(){
    (cur?'<span>'+esc(s.tip())+'</span>':'')+'</div>'+(d?'<em class="sr78">xong</em>':'')+'</li>'}).join('');
  return (fromIsland?'<button type="button" class="go78 wide78" id="hd78way">Lối về · Hạ Mắt Xanh ›</button>':'')+'<p class="small78">'+(st.all?'Xong hết lộ trình. Giờ muốn chơi gì thì chơi.':'Xong '+st.count+'/'+STEPS.length+' · tự đánh dấu khi bạn làm được.')+'</p><ol class="road78">'+items+'</ol>';
 }
+// Native targets only; no fake completion, rewards or automatic training skip.
+const ROUTES444=Object.freeze([
+ ['street99','◈','Vào phố','Cư dân · xây phố'],
+ ['forge','✦','Xưởng Sắt','Nâng cấp · luyện chiêu'],
+ ['dan144','◎','Lối về','Tiếp cốt truyện'],
+ ['ben444','≈','Bến Hàm Cá','Câu cá · khám phá']
+]);
+const NAV444=new Set(['mission',...ROUTES444.map(r=>r[0])]);
+function nextHTML(){
+ const n=Math.max(0,num(LD?.completed)),first=n===0,second=n===1;
+ const step=first?'01 / KÈO ĐẦU':second?'02 / MỞ ĐỒNG ĐỘI':'03 / SĂN & KHÁM PHÁ';
+ const title=first?'Nhận kèo đầu tiên':second?'Thắng thêm 1 kèo':'Nhận kèo săn';
+ const desc=first?'Chọn kèo → Xếp đội → Vào trận.':second?'Thắng kèo thứ hai để Linh vào đội.':'Chọn hạng phù hợp và mở thêm sức mạnh.';
+ const label=!fromIsland?'VÀO ĐẢO 444':first?'NHẬN KÈO ĐẦU TIÊN':second?'NHẬN KÈO TIẾP':'NHẬN KÈO SĂN';
+ const primary='<div class="guidePrimary444"><span class="guideStep444">'+step+'</span><h3>'+title+'</h3><p>'+desc+'</p><button type="button" id="hd78native" class="go78 routeCall444" data-native="mission">'+label+' <span aria-hidden="true">›</span></button></div>';
+ return primary+'<div class="guideOther444"><small>KHÁM PHÁ THEO CÁCH CỦA BẠN</small><div>'+ROUTES444.map(([id,icon,name,desc])=>'<button type="button" data-native="'+id+'"><i aria-hidden="true">'+icon+'</i><span><b>'+name+'</b><small>'+desc+'</small></span><em aria-hidden="true">›</em></button>').join('')+'</div></div>';
+}
+function followNative444(id){
+ if(!NAV444.has(id)||mode!=='menu')return;
+ // life72.visit92 reopens the island in its own close listener.
+ const viaIsland=fromIsland,until=performance.now()+550;
+ guide.close('native444:'+id);
+ const go=()=>{
+  if(mode!=='menu'||guide.open)return;
+  const root=doc.querySelector('#life72[open] .home86[data-screen="home"]');
+  if(root&&!root.classList.contains('landing93')){
+   const b=root.querySelector('[data-life="'+id+'"]');
+   if(b&&!b.disabled&&!b.closest('[hidden]'))b.click();
+   return;
+  }
+  if(doc.querySelector('dialog[open]:not(#life72)'))return;
+  if(viaIsland&&performance.now()<until){requestAnimationFrame(go);return}
+  if(!doc.querySelector('dialog[open]'))by('start')?.click();
+ };
+ requestAnimationFrame(go);
+}
 function tabHTML(){
  if(tab==='keys')return rows(touch()?PHONE:PC)+'<button type="button" id="hd78full" class="ghost78 wide78">Bảng phím đầy đủ</button>';
- if(tab==='loop')return G.QThu1436?'':dayHTML();
+ if(tab==='loop')return nextHTML();
+ if(tab==='demo')return G.QThu1436?'':rows(touch()?PHONE_SHORT:PC_SHORT);
  if(tab==='tips')return '<details class="collect143"><summary>Một ngày trên đảo</summary>'+dayHTML()+'</details><details class="collect143"><summary>Sưu tầm</summary>'+collectionHTML()+'</details><button type="button" id="hd78cards" class="ghost78 wide78">Thẻ tra nhanh</button><ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
  return roadHTML();
 }
@@ -211,10 +247,11 @@ function paintGuide(){
   '<nav class="tabs78" role="tablist" aria-label="Mục hướng dẫn">'+TABS.map(([id,n])=>'<button type="button" role="tab" id="hd78tab-'+id+'" aria-selected="'+(id===tab)+'">'+n+'</button>').join('')+'</nav>'+
   '<section class="body78" role="tabpanel">'+tabHTML()+'</section>'+
   '<footer><button type="button" id="hd78again" class="go78">Tập chiến đấu</button>'+
-  (tab==='loop'?'<button type="button" id="hd78tour" class="ghost78">Dẫn đường</button>':'')+
+  (['loop','demo'].includes(tab)?'<button type="button" id="hd78tour" class="ghost78">Dẫn đường</button>':'')+
   '<button type="button" id="hd78done" class="ghost78">Xong</button></footer>';
- if(tab==='loop')G.QThu1436?.mount(guide.querySelector('.body78'));
- for(const [id] of TABS)by('hd78tab-'+id).onclick=()=>{tab=id;paintGuide();by('hd78tab-'+id)?.focus({preventScroll:true})};
+ if(tab==='demo')G.QThu1436?.mount(guide.querySelector('.body78'));
+ for(const b of guide.querySelectorAll('[data-native]'))b.onclick=()=>followNative444(b.dataset.native);
+ for(const [id] of TABS)by('hd78tab-'+id).onclick=()=>{G.QThu1436?.stop(guide.querySelector('.body78'));tab=id;paintGuide();by('hd78tab-'+id)?.focus({preventScroll:true})};
  by('hd78done').onclick=()=>guide.close();
  by('hd78again').onclick=()=>{
   if(!G.Q80Training)return openQuick();
@@ -232,7 +269,7 @@ function openGuide(which){
  guide.returnValue='';tab=which||'loop';paintGuide();
  try{if(typeof clearKeys==='function')clearKeys()}catch(e){}
  if(!guide.open)guide.showModal();
- by('hd78tab-'+tab)?.focus({preventScroll:true});
+ (tab==='loop'?by('hd78native'):by('hd78tab-'+tab))?.focus({preventScroll:true});
 }
 // Menu: bảng mới. Trong trận / tạm dừng: bảng phím cũ (keys59).
 const how0=how;

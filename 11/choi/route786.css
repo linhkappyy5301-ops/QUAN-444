@@ -40,3 +40,36 @@
  #route786 em{padding-top:4px}
  #route786 .line786 svg{height:17px}
 }
+
+/* Compact route cards: only one visible type, effect and real cash outcome. */
+html body #route786.routeCompact786 .mark98,
+html body #route786.routeCompact786 .predict98{display:none}
+html body #route786.routeCompact786 .recommend786{
+ position:absolute;z-index:3;top:8px;right:8px;max-width:calc(100% - 16px);
+ padding:4px 8px;color:#10200f;background:#c9ef8d;border:1px solid #e8ffb1;
+ font:800 14px/1.1 var(--face),sans-serif;text-transform:none;letter-spacing:0;
+ box-shadow:0 2px 6px #000b;pointer-events:none
+}
+html body #route786.routeCompact786 section button[data-recommended]{
+ border:1px solid #d3ea98!important;box-shadow:inset 0 -3px #bdde80!important
+}
+html body #route786.routeCompact786 section button{gap:4px}
+html body #route786.routeCompact786 .line786{font-size:13px;min-height:18px}
+html body #route786.routeCompact786 strong{margin:0}
+html body #route786.routeCompact786 small{margin:0;line-height:1.22}
+html body #route786.routeCompact786 em{font-size:14px;line-height:1.15;margin-top:3px;padding-top:4px}
+@media(max-width:600px) and (orientation:portrait){
+ html body #route786.routeCompact786 .shot98{height:clamp(52px,12dvh,100px)}
+}
+@media(max-height:460px) and (orientation:landscape){
+ html body #route786.routeCompact786 .shot98{height:clamp(32px,12dvh,58px)}
+ html body #route786.routeCompact786 .recommend786{top:3px;right:3px;font-size:12px;padding:3px 5px}
+ html body #route786.routeCompact786 .line786{min-height:16px;font-size:12px}
+}
+
+/* Optional perk choices are available but do not compete with the two routes. */
+html body #route786 .routeAid786{margin:8px 0 0;border:1px solid #8d7048;background:#22251a}
+html body #route786 .routeAid786 summary{min-height:40px;display:list-item;padding:10px 12px;cursor:pointer;color:#ecd5a6;font-weight:700;font-size:14px}
+html body #route786 .routeAid786:not(:open)>#perks77{display:none!important}
+html body #route786 .routeAid786[open]>#perks77{padding:3px 6px 6px}
+@media(max-width:600px) and (orientation:portrait){html body #route786.routeCompact786 .shot98{height:clamp(50px,9dvh,80px)}}

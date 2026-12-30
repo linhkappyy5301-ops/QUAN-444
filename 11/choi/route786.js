@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  const G=globalThis,box=document.createElement('dialog'),signal=document.createElement('div');
- box.id='route786';box.setAttribute('aria-labelledby','title786');
+ box.id='route786';box.className='routeCompact786';box.setAttribute('aria-labelledby','title786');
  signal.id='signal786';signal.hidden=true;signal.setAttribute('role','status');
  document.body.append(box,signal);
  const advance=q4Advance,step=update,paint=draw,objectives=ldObjective;
@@ -77,15 +77,35 @@
    let t=Math.random()*weights.reduce((x,y)=>x+y,0);
    return group.find((_,i)=>(t-=weights[i])<0)||group[0];
   }
-  const first=pick(low?list.filter(a=>a.type==='rest'):list);
-  // At least one live encounter on a normal fork, with a rest option at low HP.
   const encounter=a=>['rescue','radio','shadow','hunters','meteor','drain'].includes(a.id);
-  const other=list.filter(a=>a.type!==first.type&&a.perk!==first.perk);
-  const events=other.filter(encounter);
-  const second=pick(!fixed&&!encounter(first)&&events.length?events:other);
+  let first,second,contrast=false;
+  // Same route mechanics, two legible purposes. A normal hunt always offers
+  // preparation / a shorter room OR a voluntary challenge. Keep authored
+  // routes, bosses, special duties, story and arena on their original draw.
+  if(!fixed&&!ldContract.arena999&&!ldContract.gate22&&!ldContract.practice&&!ldContract.do99){
+   const relief=list.filter(a=>['repair','market','rice','bandage','plate','film'].includes(a.id));
+   const short=relief.filter(a=>a.count<0);
+   first=pick(low?relief.filter(a=>a.type==='rest'):short.length?short:relief);
+   const challenge=list.filter(a=>!relief.includes(a)&&a.perk!==first.perk);
+   if(challenge.length){
+    // Preserve the native event and environmental variants. Prefer a real
+    // encounter without making the same event mandatory every time.
+    second=pick(challenge.map(a=>({...a,weight:a.weight*(encounter(a)?1.65:1)})));
+    first={...first,approach:low?'HỒI SỨC':first.count<0?'LỐI NGẮN':'CHUẨN BỊ'};
+    second={...second,approach:'MẠO HIỂM'};
+    contrast=true;
+   }
+  }
+  if(!contrast){
+   first=pick(low?list.filter(a=>a.type==='rest'):list);
+   const other=list.filter(a=>a.type!==first.type&&a.perk!==first.perk);
+   const events=other.filter(encounter);
+   second=pick(!fixed&&!encounter(first)&&events.length?events:other);
+  }
   recent=[first.id,second.id,...recent].slice(0,4);
   try{Q98Save.local.setItem(key,JSON.stringify(recent))}catch{}
-  return Math.random()<.5?[first,second]:[second,first];
+  // Stable positions teach the choice without another tutorial.
+  return contrast?[first,second]:Math.random()<.5?[first,second]:[second,first];
  }
  function pay(n){ldEventBonus+=n;delta+=n}
  // Chỉ cộng tiền đã chốt. Tiền cứu người, truy sóng, săn dị biến còn phải đợi resolve.
@@ -104,28 +124,73 @@
   }
   return rows;
  };
- const icons={
-  rush:'M4 20L17 7M10 6L20 4L18 14M3 12L8 7M12 21L17 16',
-  guard:'M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6ZM8 12L11 15L16 9',
-  rest:'M9 3H15V9H21V15H15V21H9V15H3V9H9Z'
+ // Keep only the choice, one consequence and the actual settlement amount.
+ // The ledger still uses the full native name and all existing perk fields.
+ const shortNames={plate:'Gò giáp',rice:'Quán cơm sườn',repair:'Tiệm sửa xe',iron:'Rèn bằng máu',bandage:'Trạm y tế',film:'Soi âm bản',
+  phao81:'Bến phà',mai81:'Sân thượng',cho81:'Chợ mưa đèn',lo81:'Lò đúc Rỉ Sét',rap88:'Rạp Ma Mị',lan88:'Lò lân Xóm Vọng',da88:'Xưởng đá cây',bong88:'Sân rổ chân cầu',rush:'Ổ quái',market:'Chợ đêm',rescue:'Cứu cư dân',shadow:'Bám bóng đen',hunters:'Nhóm thợ săn',drain:'Đường cống',radio:'Dò sóng',meteor:'Sao băng'};
+ const kind={rush:'TẤN CÔNG',guard:'CHUẨN BỊ',rest:'HỒI SỨC'};
+ const shortEffect=a=>{
+  const less=a.count<0?'−'+(-a.count)+' quái':'';
+  switch(a.id){
+   case 'rice':return 'Hồi '+a.heal+' HP · Hồi dần';
+   case 'bandage':return '+25 HP tối đa · Hồi 25 HP';
+   case 'repair':return [less,'+12% tốc độ'].filter(Boolean).join(' · ');
+   case 'market':return [less,'+25 HP tối đa, hồi 25 HP'].filter(Boolean).join(' · ');
+   case 'iron':return '−'+a.cost+' HP · +18% sát thương';
+   case 'plate':return 'Giảm 15% sát thương nhận';
+   case 'film':return 'Đòn đầu +50% sát thương';
+   case 'rush':return '+'+a.count+' quái · +18% sát thương';
+   case 'rescue':return 'Cứu người trong 35 giây';
+   case 'shadow':return '60% gặp Mai Sắt dị biến';
+   case 'hunters':return 'Yểm trợ hoặc '+odds.hunters+'% phục kích';
+   case 'drain':return [less,odds.drain+'% phục kích'].filter(Boolean).join(' · ');
+   case 'radio':return 'Tìm 2 tín hiệu / 40 giây';
+   case 'meteor':return 'Săn sao / 30 giây · +1 tiêu bản nếu thắng';
+   case 'phao81':return 'Lướt cắt dòng triều';
+   case 'mai81':return 'Chạy xuôi gió · +12% tốc độ';
+   case 'cho81':return 'Dụ quái vào vũng điện';
+   case 'lo81':return 'Né lửa · Vỉ nguội hồi EN';
+   case 'rap88':return 'Đèn chiếu · Quái nhận +25% sát thương';
+   case 'lan88':return 'Gõ trống làm choáng quái';
+   case 'da88':return 'Dụ quái lên vỉ lạnh';
+   case 'bong88':return 'Qua vạch hồi lướt, +18 EN';
+   default:return perks[a.perk]||'';
+  }
  };
- function card(a,i){
-  const xu=a.bonus?'Làm xong +'+a.bonus+' xu':a.pay?'Thắng kèo '+signed(a.pay)+' xu':a.id==='meteor'?'Thưởng săn hiếm':'Không tốn xu';
-  return '<button type="button" data-route="'+i+'" data-action="'+a.id+'" class="'+a.type+'">'+G.Q98Turn.plate(a,hero())+
-   '<span class="line786"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="'+icons[a.type]+'"/></svg>'+
-   '<b>'+xu+'</b><kbd>'+(i+1)+'</kbd></span><strong>'+a.name+'</strong><small>'+a.sub+'</small><em>'+perks[a.perk]+'</em></button>';
+ function recommended(items){
+  const ratio=hero().hp/hero().maxhp,novice=(LD.completed||0)<3;
+  const recovery=items.findIndex(a=>a.heal>0||a.perk==='aomua');
+  if(ratio<.65&&recovery>=0)return recovery;
+  const safe=items.findIndex(a=>a.approach&&a.approach!=='MẠO HIỂM');
+  const gain=items.findIndex(a=>a.approach==='MẠO HIỂM'&&(a.bonus>0||a.pay>0||a.id==='meteor'));
+  if(!novice&&ratio>=.8&&gain>=0)return gain;
+  if(safe>=0)return safe;
+  const guard=items.findIndex(a=>a.type==='guard'||a.type==='rest');
+  return guard>=0?guard:0;
+ }
+ const escapeAttr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ function card(a,i,rec){
+  const xu=a.bonus?'Xong việc +'+a.bonus+' xu':a.pay?signed(a.pay)+' xu khi thắng':a.id==='meteor'?'Thưởng nếu bắt được':'Không đổi tiền kèo';
+  const type=a.approach||kind[a.type],desc=shortEffect(a),title=shortNames[a.id]||a.name;
+  return '<button type="button" data-route="'+i+'" data-action="'+a.id+'" class="'+a.type+'"'+(rec?' data-recommended="true"':'')+
+   ' title="'+escapeAttr(a.sub+' · '+perks[a.perk])+'">'+G.Q98Turn.plate(a,hero())+
+   (rec?'<span class="recommend786">Khuyên chọn</span>':'')+
+   '<span class="line786"><b>'+type+'</b><kbd>'+(i+1)+'</kbd></span><strong>'+title+'</strong><small>'+desc+'</small><em>'+xu+'</em></button>';
  }
  function show(){
   if(box.open||!eligible()||document.querySelector('dialog[open]')||G.Q64Meteor?.active)return;
   const next=Q4.plan[Q4.idx+1];
   if(!pair)pair={room:Q4.spec,next,items:choices(next)};
   shown=true;signal.hidden=true;clearKeys();u4Cancel();mode='route786';
-  box.innerHTML='<header><span>QUẬN 444　/　ẢI '+(Q4.idx+1)+' TRÊN '+Q4.plan.length+'</span><b>'+Math.ceil(hero().hp)+' / '+hero().maxhp+' HP</b></header>'+
+  const rec=recommended(pair.items);
+  box.innerHTML='<header><span>ẢI '+(Q4.idx+1)+' / '+Q4.plan.length+'</span><b>'+Math.ceil(hero().hp)+' / '+hero().maxhp+' HP</b></header>'+
    '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':G.Q72Life?.guidedHunt?.()?'Chọn 1 trong 2 lối đi':'Đi đâu tiếp?')+'</h2>'+
-   '<p>Giữ nâng cấp đến hết hợp đồng.</p>'+
-   '<section>'+pair.items.map(card).join('')+'</section>'+
-   '<footer><span>'+(delta?'Lộ trình khi thắng　<b>'+signed(delta)+' xu</b>':'Tiền tính khi thắng kèo')+'</span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải này</button></footer>';
+   '<p>Nâng cấp giữ hết kèo.</p>'+
+   '<section>'+pair.items.map((a,i)=>card(a,i,i===rec)).join('')+'</section>'+
+   '<footer><span>'+(delta?'Lộ trình khi thắng <b>'+signed(delta)+' xu</b>':'Chốt tiền khi thắng kèo')+'</span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải</button></footer>';
   G.Q78Hem?.offer(box);
+  const aid=box.querySelector('#perks77');
+  if(aid?.parentNode){const extra=document.createElement('details'),name=document.createElement('summary');extra.className='routeAid786';name.textContent='Trợ lực (tùy chọn)';extra.append(name);aid.before(extra);extra.append(aid)}
   box.showModal();
   if(G.Q72Life?.sideAvailable()){
    const work=document.createElement('button');work.type='button';work.id='extra794';
@@ -133,7 +198,7 @@
    work.onclick=()=>G.Q72Life.fieldStart(work);
    box.querySelector('p').replaceWith(work);
   }
-  box.querySelector('[data-route]').focus({preventScroll:true});
+  (box.querySelector('[data-recommended]')||box.querySelector('[data-route]')).focus({preventScroll:true});
  }
  function close(){box.close();clearKeys();mode='play';last=0}
  function choose(i){

@@ -91,13 +91,13 @@
   return phase(!Q4.spec.dem&&!(slot%2),Q4.idx>0);
  }
  const interior=p=>p===tones.drain||p===tones.foundry||p===tones.eclipse;
- function tonemap(c,w,h,p,light){
+ function tonemap(c,w,h,p,light,authored=false){
   c.save();
   const indoor=interior(p),night=light==='night',cold=p===tones.ice;
   c.globalCompositeOperation='multiply';
-  c.globalAlpha*=indoor||cold?.67:night?.55:.48;
+  c.globalAlpha*=(indoor||cold?.67:night?.55:.48)*(authored?.48:1);
   rect(c,0,0,w,h,p.ink);
-  c.globalCompositeOperation='source-over';c.globalAlpha=1;
+  c.globalCompositeOperation='source-over';c.globalAlpha=authored?.46:1;
   const a=c.createLinearGradient(0,0,0,h);
   a.addColorStop(0,indoor?p.sky+'8c':night?'#010505df':sky[light][0]+(cold?'20':'91'));
   a.addColorStop(.34,indoor||cold?p.sky+'27':sky[light][2]+'20');
@@ -436,7 +436,10 @@
   const id=['hem','cau','do99_king','cho','lo81'][zone]||'hem',p=palette(id);
   c.save();
   try{
-   c.beginPath();c.rect(0,0,w,h);c.clip();tonemap(c,w,h,p,phase(day));
+   c.beginPath();c.rect(0,0,w,h);c.clip();
+   // A real approved backdrop plate is already coloured. Keep it visible
+   // instead of applying the full generated-stage grade over the illustration.
+   const authored=!!s.pics?.[area]?.width;tonemap(c,w,h,p,phase(day),authored);
    stats.street++;
   }finally{c.restore()}
  }

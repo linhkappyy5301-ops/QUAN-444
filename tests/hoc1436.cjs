@@ -26,7 +26,7 @@ start(async p=>{
  const snap=()=>p.evaluate(()=>[LD.coins,LD.crystals,LD.completed,Q72Life.read().slot,JSON.stringify(LD.team),LD.rank,
   Q98Save.local.getItem('qt444-album-v1'),JSON.stringify(LD.discovered)]);
  const before=await snap();
- await p.evaluate(()=>Q78HuongDan.openGuide('loop'));
+ await p.evaluate(()=>Q78HuongDan.openGuide('demo'));
  const root=p.locator('#hd78guide .hoc1436'),a=root.locator('.ra1436');
  await root.waitFor({timeout:5000});
  await p.waitForFunction(()=>document.querySelector('.hoc1436').dataset.mode==='wait');
@@ -91,7 +91,7 @@ start(async p=>{
  }
  await p.locator('#hd78done').click();
  await p.evaluate(()=>{clearAll();Q72Life.open(true)});
- await p.locator('#compass991').click({timeout:5000});
+ await p.locator('#compass991').click({timeout:5000});await p.locator('#hd78tab-demo').click();
  await root.waitFor({timeout:5000});
  await p.locator('#hd78tour').tap();
  for(let n=1;n<=4;n++){

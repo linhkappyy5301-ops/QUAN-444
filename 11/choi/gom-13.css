@@ -1,0 +1,22 @@
+
+@layer readable444 {
+#hd78guide[open][data-tab=loop] .body78 :is(p,small,button,b,span),
+#hd78guide[open][data-tab=loop] :is(.tabs78,footer) button,
+#new444 :is(p,small,.route444 b,.route444 span,.new444skip) {
+font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+font-style:normal!important;letter-spacing:0!important;text-shadow:none!important;
+}
+#hd78guide[open][data-tab=loop] .body78 .guidePrimary444 p{font:600 14px/1.3 system-ui,sans-serif!important;color:#eee1c8!important}
+#hd78guide[open][data-tab=loop] .body78 #hd78native{font:800 15px/1.15 system-ui,sans-serif!important;min-height:48px!important}
+#hd78guide[open][data-tab=loop] .body78 .guideOther444 button b{font:800 14px/1.2 system-ui,sans-serif!important}
+#hd78guide[open][data-tab=loop] .body78 .guideOther444 button small{font:550 12px/1.2 system-ui,sans-serif!important}
+#hd78guide[open][data-tab=loop] .tabs78 button{font:750 clamp(11px,2.8vw,14px)/1.15 system-ui,sans-serif!important}
+#hd78guide[open][data-tab=loop]>footer #hd78again{clip-path:none!important;background:#302c21!important;border:1px solid #94714b!important;box-shadow:none!important;color:#f3e1bd!important}
+#hd78guide[open][data-tab=loop]>footer button{font:700 12px/1.15 system-ui,sans-serif!important}
+#new444 .route444 b{font-weight:850!important}
+}
+@layer readable444 {
+#life72 .home86.playFirst444 .dock92 button[data-life=dan144] span{display:grid!important;min-width:0!important;gap:2px!important;justify-items:start!important}
+#life72 .home86.playFirst444 .dock92 button[data-life=dan144] small{display:block!important;visibility:visible!important;opacity:1!important;white-space:normal!important;font:650 clamp(10px,2.4vw,12px)/1.1 system-ui,sans-serif!important;color:#efcb92!important;margin:0!important}
+}
+

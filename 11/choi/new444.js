@@ -32,11 +32,30 @@
  function remember(id,value){if(!id||account()!==id)return false;try{live().setItem(KEY,value);return safe(live(),KEY)===value}catch{return false}}
  function complete(){if(finished)return;finished=true;clearInterval(timer);timer=0;}
  function dismiss(){if(finished||!shownFor)return;remember(shownFor,'seen');complete();if(panel?.open)panel.close();panel?.remove();panel=null;previous?.focus?.({preventScroll:true})}
- // One short screen. Actual native map paths, no fictional unlocks or new rewards.
+ // Route through the actual island's visible controls.
+ const routes=[
+  ['street99','VÀO PHỐ','Xây phố · cư dân · giao cơm','◈'],
+  ['ben444','BẾN HÀM CÁ','Câu cá và khám phá','≈'],
+  ['tbc144','TIÊU BẢN CHIẾN','Nuôi và ghép quái','▤'],
+  ['dan144','LỐI VỀ','Tiếp cốt truyện','◎']
+ ];
+ function nativeRoute(code){
+  if(!routes.some(r=>r[0]===code)||finished||!shownFor||account()!==shownFor)return;
+  const island=D.querySelector('#life72[open] .home86[data-screen="home"]');
+  if(!island)return;
+  dismiss();
+  const nav=()=>island.querySelector?.('[data-life="'+code+'"]');
+  if(code==='tbc144'&&nav()?.closest?.('[hidden]'))island.querySelector?.('[data-life="more143"]')?.click();
+  const b=nav();if(b&&!b.disabled&&!b.closest?.('[hidden]'))b.click();
+ }
  function create(){
   const d=D.createElement('dialog');d.id='new444';d.setAttribute('aria-labelledby','new444-title');d.setAttribute('aria-describedby','new444-desc');
-  d.innerHTML='<header><span>QUẬN 444 · ĐỜI SỐNG MỚI</span><button type="button" data-dismiss aria-label="Đóng">×</button></header><h2 id="new444-title">CÓ GÌ MỚI?</h2><p id="new444-desc">Quận rộng hơn. Tiến trình cũ vẫn dùng được.</p><div class="new444rows"><section><b>01 · VÀO PHỐ</b><p>Xây công trình, làm quen cư dân. Đi qua lối phố để sang khu khác.</p></section><section><b>02 · ĐI LÀM & KHÁM PHÁ</b><p>Bản đồ: câu cá, ươm dị thể, săn ảnh, đào hang và giao hàng.</p></section><section><b>03 · THÚ ĐỒNG HÀNH</b><p>Vào phố → Bản đồ → Thú đồng hành. Thắng Long Mạch S để mở thú cưỡi.</p></section><section><b>04 · TIÊU BẢN CHIẾN</b><p>Trụ sở hoặc Đảo 08 → Thêm → Tiêu Bản Chiến. Nuôi, ghép thẻ và đấu quái.</p></section></div><footer><button type="button" class="new444go" data-dismiss autofocus>ĐÃ HIỂU · CHƠI TIẾP</button></footer>';
+  d.innerHTML='<header><span class="stamp444">QUẬN 444 · HỒ SƠ MỚI</span><button type="button" data-dismiss aria-label="Đóng">×</button></header>'+
+   '<div class="guideInk444"><small>ĐỜI SỐNG / 14.4</small><h2 id="new444-title">QUẬN ĐÃ THAY ĐỔI.</h2><p id="new444-desc">Tiến trình của bạn vẫn nguyên. Chọn một nơi để khám phá.</p></div>'+
+   '<div class="new444rows">'+routes.map(([code,title,desc,icon],i)=>'<button type="button" data-route="'+code+'" class="route444 '+(!i?'routePrimary444 new444go':'')+'" '+(!i?'autofocus':'')+'><span class="routeIcon444" aria-hidden="true">'+icon+'</span><span><small>0'+(i+1)+' / ĐIỂM ĐẾN</small><b>'+title+'</b><span>'+desc+'</span></span><i aria-hidden="true">›</i></button>').join('')+'</div>'+
+   '<footer><button type="button" class="new444skip" data-dismiss>Để sau · về đảo</button></footer>';
   for(const b of d.querySelectorAll('[data-dismiss]'))b.addEventListener('click',dismiss);
+  d.addEventListener('click',e=>{const b=e.target?.closest?.('[data-route]');if(b)nativeRoute(b.dataset.route)});
   d.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
   d.addEventListener('close',()=>{if(!finished)dismiss()});
   return d;

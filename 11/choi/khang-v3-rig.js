@@ -49,5 +49,6 @@
   return canvases.get(id)
  }
  G.QKhangRig=Object.freeze({draw,handles,portrait,form,ready:()=>[...images.values()].every(ready),
+  readyFor:(skin,evo)=>ready(atlas(form(skin,evo))),
   stand:(skin,evo)=>path+form(skin,evo)+'-stand.webp',icon:(skin,evo)=>path+form(skin,evo)+'-icon.webp'});
 })();

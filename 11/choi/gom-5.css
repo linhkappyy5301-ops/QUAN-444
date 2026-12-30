@@ -1,5 +1,30 @@
-#new444{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(92vw,520px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,22px);border:1px solid #9f8153;background:linear-gradient(145deg,#242320,#101c1b);color:#f5e8cd;box-shadow:0 12px 70px #030706df;font:500 16px/1.28 var(--face,Arial,sans-serif);text-align:left;z-index:9999;}
-#new444::backdrop{background:#060909cc}#new444 *{box-sizing:border-box}#new444 header{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 11px/1.2 var(--face,Arial,sans-serif);letter-spacing:.09em;color:#b6d4ba}#new444 header button{width:36px;min-width:36px;height:36px;padding:0;background:#2d322d;border:1px solid #88734e;color:#f8e9c9;font:700 24px/1 Arial,sans-serif;cursor:pointer;border-radius:2px}#new444 h2{font:800 clamp(24px,6vw,37px)/1.08 var(--ben95,var(--face,Arial,sans-serif));letter-spacing:.02em;margin:2px 0 4px;color:#eaba77}#new444 p{margin:0;font:inherit;color:#f2e7cc}#new444-desc{font-size:13px!important;line-height:1.2!important;color:#c3c4ac!important;margin-bottom:10px!important}#new444 .new444rows{display:grid;grid-template-columns:1fr;gap:7px}#new444 section{padding:8px 10px;border-left:3px solid #80b7a2;background:#111c1bd9;border-top:1px solid #595846}#new444 section b{display:block;color:#aad7c0;font:700 12px/1.1 var(--face,Arial,sans-serif);letter-spacing:.045em;margin-bottom:4px}#new444 section p{font-size:14px;line-height:1.25}#new444 footer{margin-top:12px}#new444 .new444go{width:100%;min-height:44px;padding:8px 10px;background:#e8bf7b;border:1px solid #bb8854;color:#1b2924;font:800 15px/1.2 var(--face,Arial,sans-serif);cursor:pointer;border-radius:2px;touch-action:manipulation}#new444 button:focus-visible{outline:2px solid #f4f7ca;outline-offset:2px}
-@media(max-height:500px) and (orientation:landscape){#new444{width:min(92vw,660px);padding:10px 14px}#new444 .new444rows{grid-template-columns:1fr 1fr;gap:6px}#new444 section{padding:6px 8px}#new444 section p{font-size:12px;line-height:1.13}#new444 h2{font-size:25px}#new444-desc{margin-bottom:6px!important}#new444 footer{margin-top:7px}#new444 .new444go{min-height:40px}}
-@media(max-width:360px){#new444{padding:10px}#new444 section{padding:6px 7px}#new444 section p{font-size:13px;line-height:1.18}#new444 .new444rows{gap:5px}#new444 footer{margin-top:8px}}
+
+#new444{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,480px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #c5925e;border-radius:2px;background:repeating-linear-gradient(103deg,#a46c3220 0 1px,transparent 1px 11px),linear-gradient(145deg,#33271d,#161714 48%,#101b19);color:#f4e5c9;box-shadow:inset 0 0 0 3px #100e0b,inset 0 0 0 4px #70583d,0 15px 55px #020706de;font:600 14px/1.23 QUI,Arial,sans-serif;text-align:left;z-index:9999}
+#new444::backdrop{background:#080908b5}#new444 *{box-sizing:border-box}
+#new444 header{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e7bb88;font:800 11px/1.15 QUI,Arial,sans-serif;letter-spacing:.09em}
+#new444 header button{width:44px;height:44px;padding:0;background:#22221b;border:1px solid #96815b;color:#ffeac9;font:800 24px/1 Arial,sans-serif;cursor:pointer;border-radius:2px}
+#new444 .guideInk444{position:relative;margin:6px 0 10px;padding:11px 12px;border-left:3px solid #df995e;background:linear-gradient(95deg,#59301fbb,#221b14);box-shadow:inset 0 0 0 1px #b182534d;overflow:hidden}
+#new444 .guideInk444:after{content:'444';position:absolute;right:4%;top:-14%;font:clamp(65px,20vw,110px)/1 Hem444,serif;color:#dfb18013;pointer-events:none}
+#new444 .guideInk444 small{color:#d4b77f;font-size:10px;font-weight:850;letter-spacing:.14em}
+#new444 h2{position:relative;font:clamp(24px,6.2vw,35px)/1.16 Hem444,serif;color:#ffe2a6;margin:4px 0 5px;letter-spacing:.02em}
+#new444 p{position:relative;margin:0;font:600 13px/1.25 QUI,Arial,sans-serif;color:#f4e2be}
+#new444 .new444rows{display:grid;grid-template-columns:1fr;gap:5px}
+#new444 .route444{box-sizing:border-box;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 14px;align-items:center;gap:8px;min-height:58px;width:100%;padding:5px 9px;background:#111c18e8;border:1px solid #6e6948;color:#e9ead0;text-align:left;cursor:pointer;border-radius:2px;font-family:QUI,Arial,sans-serif;touch-action:manipulation}
+#new444 .route444 .routeIcon444{display:grid;place-items:center;width:32px;height:32px;border:1px solid #789678;background:linear-gradient(145deg,#203629,#141d18);color:#cbe2a6;font:800 22px/1 Arial,sans-serif;clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%)}
+#new444 .route444>span:nth-child(2){min-width:0;display:grid;gap:1px}
+#new444 .route444 small{font-size:8px;color:#c0ae8a;letter-spacing:.08em}
+#new444 .route444 b{display:block;font:900 14px/1.1 QUI,Arial,sans-serif;color:#f8dfb2}
+#new444 .route444>span:nth-child(2)>span{font-size:12px;color:#e3d7bb;line-height:1.2}
+#new444 .route444 i{font:800 24px/1 Arial,sans-serif;color:#b8d6a7}
+#new444 .routePrimary444{background:linear-gradient(110deg,#693a24,#321f16);border-color:#e6ad76;box-shadow:inset 0 0 0 2px #9b613744,0 0 9px #e5a16a2a}
+#new444 .routePrimary444 .routeIcon444{color:#fce2ae;background:#422c1c;border-color:#dfae73}
+#new444 .routePrimary444 i{color:#ffce95;animation:route444Nudge 1.8s ease-in-out infinite}
+#new444 .route444:active{filter:brightness(1.16);transform:translateY(1px)}
+#new444 footer{margin-top:8px}
+#new444 .new444skip{display:block;width:100%;min-height:44px;color:#dac6a7;background:#141713;border:1px solid #6b5e48;font:750 13px/1.2 QUI,Arial,sans-serif;cursor:pointer}
+#new444 button:focus-visible{outline:2px solid #f4f7ca;outline-offset:2px}
+@keyframes route444Nudge{0%,75%,100%{transform:none}85%{transform:translateX(3px)}}
+@media(max-height:500px) and (orientation:landscape){#new444{width:min(92vw,690px);padding:8px 12px}#new444 .new444rows{grid-template-columns:1fr 1fr;gap:5px}#new444 .guideInk444{margin:1px 0 6px;padding:5px 10px}#new444 h2{font-size:22px;margin:1px 0 2px}#new444 header button{height:44px}#new444 .route444{min-height:50px}#new444 footer{margin-top:5px}}
+@media(max-width:360px){#new444{padding:8px}#new444 .guideInk444{padding:7px 8px;margin:2px 0 6px}#new444 h2{font-size:23px}#new444 .route444{padding:4px 6px;min-height:55px;gap:6px}}
+@media(prefers-reduced-motion:reduce){#new444 .routePrimary444 i{animation:none}}
 

@@ -142,12 +142,13 @@ function jaws(c,t,bite,powered,motion){
  c.restore()
 }
 function cape(c,im,x,y,h,sc,t,seam,lip,lim,clipH=im.naturalHeight){
- let a=im.naturalWidth*sc,turn=sin(t*lip)*lim;
+ let a=im.naturalWidth*sc;
  if(!a)return;
  c.save();c.translate(x-a*.5,y-h);c.scale(sc,sc);
- c.save();pivot(c,seam,im.naturalHeight*.45,turn);
- cut(c,im,0,0,seam+12,clipH);c.restore();
- cut(c,im,seam,0,im.naturalWidth-seam,clipH);
+ // Hood and shoulders are one contiguous rigid painting. Separate horizontal
+ // rotation split the rear half of the head. Body lean and articulated boots
+ // already provide motion; preserve the original cel as a single layer.
+ cut(c,im,0,0,im.naturalWidth,clipH);
  if(lim>0)for(let j=0;j<3;j++)sparkle(c,seam*(.21+.28*j),im.naturalHeight*(.46+.11*sin(4*j+t)),23*max(0,sin(t*5.6-j*2.2))**3,'#ff2487');
  c.restore()
 }
