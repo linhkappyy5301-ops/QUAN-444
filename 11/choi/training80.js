@@ -20,20 +20,21 @@
   const {step,box,paid}=lesson;
   const i=steps.indexOf(step),end=i<0;
   const lines=U4.touch
-   ?['Kéo cần trái tới vòng sáng','Chạm <strong>ĐÁNH</strong> để tấn công','Chạm <strong>Đột kích</strong> để lao tới']
-   :[lesson.steer?'Dùng <kbd>W A S D</kbd> tới vòng sáng':'Giữ <kbd>D</kbd> hoặc <kbd>→</kbd> tới vòng sáng','Bấm <kbd>J</kbd> để đánh trúng','Bấm <kbd>U</kbd> để Đột kích'];
-  const label=end?(paid?'✦ +2 TIÊU BẢN':'ĐÃ TẬP XONG · ĐÃ NHẬN QUÀ'):'SÂN TẬP　'+(i+1)+' / 3';
+   ?['Kéo cần tới vòng sáng','Chạm <strong>Đánh</strong>','Chạm <strong>Đột kích</strong>']
+   :[lesson.steer?'<kbd>W A S D</kbd> tới vòng sáng':'Giữ <kbd>D</kbd> tới vòng sáng','<kbd>J</kbd> Đánh','<kbd>U</kbd> Đột kích'];
+  const label=end?(paid?'✦ +2 TIÊU BẢN':'ĐÃ NHẬN QUÀ'):'SÂN TẬP　'+(i+1)+' / 3';
   box.dataset.step=doc.body.dataset.training80=step;
   box.querySelector('small').textContent=label;
   box.querySelector('p').innerHTML=end?
-   'Tập không mất lượt. Lên đảo, chọn <strong>Nhận kèo</strong> để đi săn hoặc làm việc.':lines[i];
+   'Tập miễn phí. Lên đảo chọn <strong>Nhận kèo</strong> để đi săn.':lines[i];
   const button=box.querySelector('button');
   button.textContent=end?'Lên đảo':'Bỏ qua';
   button.setAttribute('aria-label',end?'Lên đảo':'Bỏ qua bài tập, lên đảo');
  }
  function next(step){
   clearKeys();
-  lesson.step=step;
+  lesson.step=step;lesson.since=performance.now();
+  doc.body.removeAttribute('data-cue80');
   if(step==='reward'){
    lesson.paid=LD.training80!=='done';
    save('done');
@@ -55,10 +56,10 @@
   if(lesson||mode!=='menu'||room.active||G.Q444StreetHub?.active||doc.querySelector('dialog[open]'))return false;
   const box=doc.createElement('section');
   box.id='training80';
-  box.innerHTML='<div role="status" aria-live="polite" aria-atomic="true"><small></small><p></p></div><button type="button" id="skipTraining80"></button>';
+  box.innerHTML='<canvas aria-hidden="true"></canvas><div role="status" aria-live="polite" aria-atomic="true"><small></small><p></p></div><button type="button" id="skipTraining80"></button>';
   box.querySelector('button').onclick=leave;
   $('u4').appendChild(box);
-  lesson={box,chosen,grid:U4.grid,step:'move',enemy:null,paid:false};
+  lesson={box,chosen,grid:U4.grid,step:'move',enemy:null,paid:false,sample:G.Q14Train?.demo?.(box.querySelector('canvas'))};
   chosen=0;mode='select';U4.grid=false;
   doc.body.dataset.training80='move';
   room.start();
@@ -74,8 +75,9 @@
  }
  function cleanup(){
   chosen=lesson.chosen;U4.grid=lesson.grid;
-  lesson.box.remove();lesson=null;
+  lesson.box.remove();G.Q37Nha?.(lesson.box.querySelector('canvas'));lesson=null;
   delete doc.body.dataset.training80;
+  doc.body.removeAttribute('data-cue80');
   clearKeys();
  }
  function leave(){
@@ -152,7 +154,10 @@
  const scene=draw;
  draw=function(t){
   const result=scene.apply(this,arguments);
-  if(lesson?.step!=='move'||mode!=='play')return result;
+  if(!lesson||mode!=='play'||lesson.step==='reward')return result;
+  const cue=lesson.sample?.(lesson.step,(performance.now()-lesson.since)/1000);
+  doc.body.toggleAttribute('data-cue80',!!cue);
+  if(lesson.step!=='move')return result;
   const target=lesson.mark,[x,y]=pr(target.x,target.y),[a,b]=pr(player.x,player.y);
   const wave=G.Q4J?.state.reduce?0:Math.sin(t*4);
   ctx.save();

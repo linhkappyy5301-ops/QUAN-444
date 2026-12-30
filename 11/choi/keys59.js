@@ -7,14 +7,14 @@
  const columns=[
   ['Điều hướng',['↑ ↓ ← →','Chọn mục'],['Enter','Xác nhận'],['Esc','Trở lại / Tạm dừng'],['Tab','Mục tiếp theo'],['?','Bảng phím'],['P','Tập chiêu khi chọn người']],
   ['Trên phố',['W A S D','Di chuyển'],['Shift','Giữ để chạy nhanh'],['Space','Nhảy'],['K','Lướt'],['G','Đổi kiểu đi'],['M','Bật / tắt âm thanh']],
-  ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Tiến hóa'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
-  ['Nhiệm vụ',['Enter · E','Nói chuyện / Quét'],['Z · C','Qua ải · chọn tiếp tế'],['N · C','Xong kèo · Kèo tiếp / Đổi kèo'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
+  ['Giao chiến',['J','Giữ để đánh'],['U / R','Chiêu 1'],['I / V','Chiêu 2 sau khi mở'],['Q','Bấm khi nút hóa thân sáng'],['1 · 2','Gọi đồng đội'],['H','Túi trang bị'],['B','Hồ sơ dị thể']],
+  ['Nhiệm vụ',['Enter · E','Tương tác / Vào cổng'],['Z · C','Qua ải · chọn tiếp tế'],['N · C','Xong kèo · Kèo tiếp / Đổi kèo'],['T','Bảng mục tiêu'],['↑ ↓ · Enter','Ghim mục tiêu trong bảng'],['N','Tự đi tới mục tiêu'],['X','Mở xác nhận rút lui']]
  ];
  const phone=[
   ['Dạo phố',['Kéo bên trái','Đi bộ'],['Kéo sát mép','Chạy'],['Chạm mặt đất','Tới điểm'],['Địa điểm','Tìm cửa hàng'],['Nhiệm vụ','Chọn nơi nhận việc']],
   ['Di chuyển',['↑','Nhảy'],['»','Lướt né'],['☰','Tạm dừng'],['Chạm mục tiêu','Mở bản đồ'],['Tự đi','Đi theo dấu']],
-  ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu'],['Chân dung','Gọi hỗ trợ'],['Quá tải','Khi đủ lực'],['Lướt','Hủy cú đánh đang lấy đà']],
-  ['Nhiệm vụ',['Tới gần','Tự nhặt tiêu bản'],['Quét','Quét dấu vết'],['Chạm điểm ghim','Đổi mục tiêu'],['Qua ải','Chọn tiếp tế'],['Cổng mở','Đi vào để nhận thưởng']]
+  ['Giao chiến',['Giữ Đánh','Nối đòn'],['Biểu tượng chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu'],['Chân dung','Gọi hỗ trợ'],['Hóa thân','Chạm khi nút sáng'],['Lướt','Hủy cú đánh đang lấy đà']],
+  ['Nhiệm vụ',['Đến gần','Tự nhặt lọ và vật chứng'],['Đánh trúng','Tự ghi hồ sơ quái'],['Chạm điểm ghim','Đổi mục tiêu'],['Qua ải','Chọn tiếp tế'],['Cổng mở','Đi vào để nhận thưởng']]
  ];
  let tab=0;
  help.innerHTML='<div class="h60cover"><img alt="" src="v10-private/team15/duy.png"><h2>Điều khiển</h2></div><nav aria-label="Nhóm điều khiển"></nav><section></section><button type="button" class="close60">Xong</button>';
@@ -36,8 +36,8 @@
   });
   const form=n===2&&duyForm994(mode==='play'||mode==='pause'?active:chosen);
   help.querySelector('section').innerHTML=items[n].slice(1).map(([key,label])=>{
-   if(form&&key==='Q')label=form.name;
-   if(form&&key==='Quá tải')key=form.name;
+   if(form&&key==='Q')label=form.name+' khi nút sáng';
+   if(form&&key==='Hóa thân')key=form.name;
    return '<p><kbd>'+key+'</kbd><span>'+label+'</span></p>';
   }).join('')+
    (n===2?'<small>Tránh đánh trúng dân. Khi có người bị cắn, đánh xác sống để cứu họ.</small>':n===3?'<small>Săn sao băng trong 30 giây để nhận thêm xu. Hết giờ vẫn có thể về cổng.</small>':'');
@@ -78,14 +78,14 @@
   const map=new Map(),get=id=>controls.find(b=>b.id===id);
   const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
   for(const b of controls)put(b.classList.contains('full791')?'f':exact[b.id],b);
-  // Keep shortcuts stable across regions and the full roster.
+  // Each portrait keeps its number as the player changes regions.
   if(root.id==='doi75'){
    for(const b of controls){
     if(b.dataset.hero!=null)put('1234567890'[b.dataset.hero],b);
     if(b.dataset.seat!=null)put('qwe'[b.dataset.seat],b);
    }
    put('p',controls.find(b=>b.classList.contains('try27')));
-   put('[',get('doi75Prev'));put(']',get('doi75Next'));put('a',get('doi75All'));
+   put('[',get('doi75Prev'));put(']',get('doi75Next'));
    put('d',get('doi75Dress'));put('t',get('doi75Aid'));put('s',get('doi75Confirm'));
   }
   let back=map.get('Escape');
@@ -105,7 +105,9 @@
   let pool=root.id==='doi75'?'abcdefghijklmnopqrstuvwxyz':mode==='play'?'34567890':'1234567890abcdefghijklmnopqrstuvwxyz';
   if(root.querySelector('#train78'))pool=pool.replace(/[36]/g,'');
   for(const b of controls){
-   if(used.has(b)||b.id.startsWith('area72-'))continue;
+   // The manual owns its lesson keys. A positional shortcut here made E
+   // activate the exercise regardless of the button printed on screen.
+   if(used.has(b)||b.id.startsWith('area72-')||b.closest('.hoc1436'))continue;
    const key=[...pool].find(k=>!map.has(k));
    if(!key)break;
    put(key,b);
@@ -161,7 +163,7 @@
   if(root.id==='doi75'&&(key==='ArrowUp'||key==='ArrowDown')){
    const cards=controls.filter(b=>b.dataset.hero!=null);
    const rows=[controls.filter(b=>b.matches('.try27,#doi75Brief,#doi75Aid')),controls.filter(b=>b.dataset.seat!=null),
-    controls.filter(b=>b.closest('.area75')),cards.slice(0,5),cards.slice(5),controls.filter(b=>b.closest('footer'))].filter(line=>line.length);
+    controls.filter(b=>b.closest('.area75')),cards,controls.filter(b=>b.closest('footer'))].filter(line=>line.length);
    const i=rows.findIndex(line=>line.includes(active));
    if(i>=0){
     const next=rows[(i+step+rows.length)%rows.length];
@@ -205,7 +207,7 @@
    else if(k==='t'&&!p)u4Expand(true);
    else if(k==='h'&&!p)u4UseKit();
    else if(k==='n'&&!p)route();
-   else if(k==='e'||k==='Enter')p?scan():u4Act();
+   else if(!p&&(k==='e'||k==='Enter'))u4Act();
    else if(p&&/^[03-9]$/.test(k))G.Q59Tap.swap(k==='0'?7:Number(k)-3);
    schedule();return true;
   }

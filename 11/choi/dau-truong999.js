@@ -521,29 +521,54 @@ function leave(toMenu){
 // ---------- Giao diện ----------
 const dlg=D.createElement('dialog');dlg.id='arena999';dlg.setAttribute('aria-labelledby','a999title');
 D.body.append(dlg);
-let seat=0,matchTimer=0;
+let seat=0,area=0,matchTimer=0;
+const regions=G.Q75.regions;
 const owned=()=>HEROES.filter(unlocked);
 function defaultTeam(){
  const have=owned(),lead=have.includes(G.Q75?.main)?G.Q75.main:have[0]??0;
  const rest=[...(G.Q75?.supports?.(lead)||[]),...have].filter((v,i,a)=>v!==lead&&unlocked(v)&&a.indexOf(v)===i);
  A.team=[lead,...rest].slice(0,3);seat=0;
+ area=Math.max(0,regions.findIndex(z=>z.heroes.includes(lead)));
 }
 const SLOT=['ĐỘI TRƯỞNG','HỖ TRỢ 1','HỖ TRỢ 2'];
 const badge=(r,cls='')=>'<span class="a9rank r'+RANKS[r]+' '+cls+'" aria-label="Hạng '+RANKS[r]+'">'+RANKS[r]+'</span>';
 const skinName=(id,sk)=>{if(!sk||sk==='original')return '';const list=[G.Q444Skins?.names,G.Q444Skins?.dungNames,G.Q444Skins?.linNames,G.Q444Skins?.thienNames,G.Q444Skins?.khangNames,G.Q444Skins?.dacolNames][id];return list?.[sk]?.[0]||''};
-function heroCard(i){return '<img src="'+esc(face(i))+'" alt=""><span><b>'+esc(short(i))+'</b></span>'}
-function screenPick(){
- const r=A.record,rk=myRank();
- const slots=A.team.map((id,i)=>'<button type="button" class="a9slot'+(seat===i?' on':'')+'" data-seat="'+i+'" style="--hero:'+chars[id].color+'"><small>'+SLOT[i]+'</small>'+heroCard(id)+'</button>').join('');
- const roster=HEROES.map(i=>{
-  if(!unlocked(i))return '<button type="button" class="a9hero locked" disabled aria-label="'+esc(short(i))+' chưa tuyển"><img src="'+esc(face(i))+'" alt=""><span><b>'+esc(short(i))+'</b><small>Chưa tuyển</small></span><i>🔒</i></button>';
+function heroCard(i){
+ const label=i===7?'HEAVEN':i===9?'Giấc Mơ':short(i);
+ return '<img src="'+esc(face(i))+'" alt=""><span><b>'+esc(label)+'</b></span>';
+}
+// The area is a view into the draft. Switching places or inspecting another
+// district never rerolls the opposing team or modifies the campaign lineup.
+function browse(k){
+ area=(k+regions.length)%regions.length;
+ const zone=regions[area];
+ by('arenaRegion999').value=area;
+ dlg.querySelector('.a9area output').textContent=zone.name+'　'+(area+1)+'/'+regions.length;
+ const roster=dlg.querySelector('.a9roster');
+ const room=QRooms1392.pages.find(p=>p.heroes.includes(zone.heroes[0]));
+ roster.style.setProperty('--a9room',zone.heroes.length<=2&&room?'url("'+room.image+'")':'none');
+ roster.innerHTML=zone.heroes.map(i=>{
+  const name=esc(short(i));
+  if(!unlocked(i))return '<button type="button" class="a9hero locked" disabled aria-label="'+name+' chưa tuyển">'+heroCard(i)+'<i aria-hidden="true">🔒</i></button>';
   const at=A.team.indexOf(i);
-  return '<button type="button" class="a9hero'+(at>=0?' in':'')+'" data-hero="'+i+'" style="--hero:'+chars[i].color+'">'+heroCard(i)+'<i>'+(at===0?'ĐT':at>0?'HT'+at:'＋')+'</i></button>';
+  return '<button type="button" class="a9hero'+(at>=0?' in':'')+'" data-hero="'+i+'" aria-label="'+name+(at>=0?' · '+SLOT[at]:'')+'" style="--hero:'+chars[i].color+'">'+heroCard(i)+'<i aria-hidden="true">'+(at===0?'ĐT':at>0?'HT'+at:'＋')+'</i></button>';
  }).join('');
- dlg.innerHTML='<div class="a9wrap"><header class="a9head"><div><small>QUẬN 444 · ĐẤU MÁY</small><h2 id="a999title">ĐẤU TRƯỜNG</h2><p>Hạ 3 đối thủ cùng hạng. Thành tích tính riêng.</p></div><button type="button" class="a9x" data-act="close" aria-label="Đóng">×</button></header>'+
-  '<section class="a9me">'+badge(rk,'big')+'<div><small>NHÀ THÁM HIỂM</small><b>HẠNG '+RANKS[rk]+'</b><span class="a9rec">Thắng <b>'+r.wins+'</b> · Thua <b>'+r.losses+'</b> · Chuỗi thắng tốt nhất <b>'+r.best+'</b></span></div></section>'+
-  '<section class="a9pick"><div><h3>ĐỘI CỦA BẠN</h3><div class="a9slots">'+slots+'</div></div><div><h3>NHÀ THÁM HIỂM ĐÃ TUYỂN</h3><div class="a9roster">'+roster+'</div></div></section>'+
-  '<footer class="a9foot"><span class="a9fine">Tuyển thêm người ở chế độ chính để mở thêm chỗ trong đội.</span><button type="button" class="a9go" data-act="find">XEM ĐỐI THỦ →</button></footer></div>';
+}
+function screenPick(focus){
+ const r=A.record,rk=myRank();
+ const slots=A.team.map((id,i)=>'<button type="button" class="a9slot'+(seat===i?' on':'')+'" data-seat="'+i+'" aria-pressed="'+(seat===i)+'" aria-label="'+SLOT[i]+' · '+esc(short(id))+'" style="--hero:'+chars[id].color+'"><small>'+SLOT[i]+'</small>'+heroCard(id)+'</button>').join('');
+ const picker='<nav class="a9area" aria-label="Chọn khu vực">'+
+  '<button type="button" data-area="-1" aria-keyshortcuts="PageUp" aria-label="Khu trước">‹</button>'+
+  '<div><output aria-hidden="true"></output><select id="arenaRegion999" aria-label="Khu vực">'+
+  regions.map((z,i)=>'<option value="'+i+'">'+esc(z.name)+'</option>').join('')+'</select></div>'+
+  '<button type="button" data-area="1" aria-keyshortcuts="PageDown" aria-label="Khu sau">›</button></nav>';
+ const tip=A.team.length<3?'Săn quái để tuyển thêm người.':'Chọn vị trí, rồi chọn người.';
+ dlg.innerHTML='<div class="a9wrap a9draft"><header class="a9head"><div><h2 id="a999title">ĐẤU TRƯỜNG</h2><p>Hạ 3 đối thủ cùng hạng.</p></div><button type="button" class="a9x" data-act="close" aria-label="Đóng">×</button></header>'+
+  '<section class="a9me">'+badge(rk,'big')+'<div><b>ĐẤU MÁY</b><span class="a9rec">Thắng <b>'+r.wins+'</b> · Thua <b>'+r.losses+'</b> · Chuỗi tốt nhất <b>'+r.best+'</b></span></div></section>'+
+  '<section class="a9pick"><div><h3>ĐỘI CỦA BẠN</h3><div class="a9slots">'+slots+'</div></div><div class="a9district">'+picker+'<div class="a9roster" role="group" aria-label="Đổi '+SLOT[seat]+'"></div></div></section>'+
+  '<footer class="a9foot"><span class="a9fine">'+tip+'</span><button type="button" class="a9go" data-act="find">XEM ĐỐI THỦ →</button></footer></div>';
+ browse(area);
+ if(focus)dlg.querySelector(focus)?.focus({preventScroll:true});
 }
 function screenMatch(){
  clearTimeout(matchTimer);
@@ -621,17 +646,25 @@ function act(a){
 dlg.addEventListener('click',e=>{
  const b=e.target.closest?.('button');if(!b||b.disabled)return;
  if(b.dataset.act){act(b.dataset.act);return}
- if(b.dataset.seat!=null){seat=+b.dataset.seat;screenPick();return}
+ if(b.dataset.area!=null){browse(area+Number(b.dataset.area));return}
+ if(b.dataset.seat!=null){seat=+b.dataset.seat;screenPick('[data-seat="'+seat+'"]');return}
  if(b.dataset.hero!=null){
   const id=+b.dataset.hero;if(!HEROES.includes(id)||!unlocked(id))return;
   const old=A.team.indexOf(id);
   if(old>=0){[A.team[old],A.team[seat]]=[A.team[seat],A.team[old]]}else A.team[seat]=id;
-  seat=(seat+1)%A.team.length;screenPick();
+  seat=(seat+1)%A.team.length;screenPick('[data-hero="'+id+'"]');
  }
 });
+dlg.addEventListener('change',e=>{if(e.target.id==='arenaRegion999')browse(e.target.selectedIndex)});
 dlg.addEventListener('cancel',e=>{if(A.on&&!A.live){e.preventDefault();leave(true)}else clearTimeout(matchTimer)});
 // Phím trong hộp thoại không lọt xuống game.
-dlg.addEventListener('keydown',e=>{if(e.key!=='Escape'&&e.key!=='Tab')e.stopPropagation()});
+dlg.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'&&e.key!=='Tab')e.stopPropagation();
+ if((e.key==='PageUp'||e.key==='PageDown')&&dlg.querySelector('.a9pick')){
+  e.preventDefault();browse(area+(e.key==='PageDown'?1:-1));
+  if(!dlg.contains(D.activeElement))by('arenaRegion999').focus({preventScroll:true});
+ }
+});
 openBtn.addEventListener('click',()=>{
  if(G.Q444StreetHub?.active||G.Q59Tap?.active||mode!=='menu')return;
  A.record=readRecord();defaultTeam();screenPick();if(!dlg.open)dlg.showModal();

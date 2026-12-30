@@ -24,6 +24,12 @@ body[data-training80] #app #viewport #u4 #u4cluster::before {content:none}
 #training80 p {margin:3px 0 0;font:600 18px/1.33 var(--face),sans-serif;text-wrap:balance}
 #training80 kbd {color:#092320;background:#98f5d9;border-radius:4px;padding:1px 6px;font:700 18px/1.25 var(--face),sans-serif}
 #training80 strong {color:#a1ffe1}
+#app #viewport #u4 #training80 canvas {
+ position:static;flex:none;width:clamp(82px,24vw,128px)!important;height:auto!important;
+ aspect-ratio:2/1;background:#101916ba;border-block:1px solid #58846e
+}
+#app #viewport #u4 #training80 div {flex:1;min-width:0}
+#app #viewport #u4 #training80[data-step=reward] canvas {display:none!important}
 #app #viewport #u4 #training80 button {
  flex:none;pointer-events:auto;touch-action:manipulation;min-height:44px;
  background:#142529;border:1px solid #79948c;border-radius:4px;
@@ -43,6 +49,9 @@ body[data-training80=skill] #app #viewport #u4 #q4skills button#q4skill0,
  box-shadow:0 0 17px 3px #43edbb80!important
 }
 body[data-training80=move] #app #viewport #u4 #u4stick .u4ring {border-radius:50%}
+body[data-training80][data-cue80] #app #viewport #u4 :is(#u4stick .u4ring,#u4cluster button#u4attack,#q4skills button#q4skill0) {
+ outline-color:#fff6bc!important;box-shadow:0 0 15px 4px #ffe27b99!important
+}
 @media (max-width:500px),(max-height:420px) {
  #app #viewport #u4 #training80 {padding:6px 8px 6px 11px;gap:6px}
  #training80 p {font-size:16px}
@@ -51,3 +60,5 @@ body[data-training80=move] #app #viewport #u4 #u4stick .u4ring {border-radius:50
  #training80[data-step=reward] small {font-size:14px}
  #training80[data-step=reward] p {font-size:14px}
 }
+/* The iron HUD clips outlines outside a skill key. Keep the cue inside its rim. */
+body[data-training80=skill] #app #viewport #u4 #q4skills button#q4skill0 {outline-offset:-4px}

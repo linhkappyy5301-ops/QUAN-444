@@ -58,17 +58,14 @@
  function morning(target,low,nearby){
   const touch=U4.touch,move=touch?'Tự đi':'Bấm N';
   let text='',cue=null;
-  if(U4.ctxKind==='sample'&&!Q4.clear){
-   text='Đến gần mẫu để tự nhặt';
-  }else if(Q4.clear&&ldReady()){
+  if(Q4.clear&&ldReady()){
    if(!U4.path){
     text=(touch?'Chạm Ra cổng':'Bấm N')+(q4Final()?' để nhận thưởng':' để chọn lối đi');cue=go.id;
    }
   }else if(low){
    text=touch?'Chạm túi ✚ để hồi máu':'Bấm H để hồi máu';cue='u4bag';
   }else if(nearby){
-   const scan=scanCD<=0&&archive.length<(ldContract.s||0);
-   text=scan?(touch?'Chạm QUÉT gần quái':'Bấm E gần quái'):(touch?'Giữ ĐÁNH · Chạm » để né':'Giữ J đánh · K né vệt đỏ');cue=scan?'u4act':'u4attack';
+   text=touch?'Giữ ĐÁNH · Chạm » để né':'Giữ J đánh · K né vệt đỏ';cue='u4attack';
   }else if(target?.t&&!U4.path){
    text=move+(crystals.includes(target.t)?' để nhặt tiêu bản':specimens.includes(target.t)?' để nhặt mẫu':' để tới mục tiêu');
    cue=go.id;
@@ -77,7 +74,8 @@
   if(!text){paintStyle(false);return}
   if(previous===text)return;
   previous=text;ticker.hidden=false;ticker.classList.remove('won');
-  grade.textContent='›';task.textContent=text;meter.style.transform='scaleX(0)';
+  const pose=cue==='u4attack'?'danh':cue==='u4bag'?'tui':Q4.clear?'cong':cue?'di':'tieu';
+  grade.innerHTML=G.Q30Coach?.icon?.(pose)||'›';task.textContent=text;meter.style.transform='scaleX(0)';
  }
  // A successful dash skill can cancel auto-walk. Offer the same route control again.
  let interruptedRoom=null,until=0;
@@ -115,10 +113,8 @@
   if(active===4&&(!skill||!foes.some(e=>e.curse72>0||dist(player,e)<=170)))
    skill=can(1)?'q4skill1':null;
   const goal=G.Q4J?.state.style;
-  const mark=goal?.key==='mark'&&!goal.won&&scanCD<=0&&enemies.some(e=>!e.dead&&!e.hide&&!e.marked&&dist(player,e)<160&&visible(player,e));
   if(goal?.key==='skill'&&goal.mask===1&&can(1))skill='q4skill1';
-  focusCue(low&&U4.touch?'u4bag':(U4.ctxKind==='sample'&&Q4.clear||(mark&&U4.ctxKind!=='talk'&&U4.ctxKind!=='gate'))&&U4.touch?'u4act':
-   charge>=100&&combatHits>=4&&over<=0&&(active!==0||party[0].hp>(G.Q64Risks?.tuning.transform||0))?(U4.touch?'u4over':'transform'):
+  focusCue(low&&U4.touch?'u4bag':G.QHoa1437?.ready()?(U4.touch?'u4over':'transform'):
    skill||(nearby&&U4.touch?'u4attack':!moving&&!go.disabled&&!nearby?'guideGo60':null));
  }
  function launch(resume=false){

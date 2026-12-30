@@ -337,3 +337,60 @@
   height:calc(84% * var(--stand16,1))!important;bottom:1%!important
  }
 }
+
+/* Fit the three complete standees with one common sole line. Keep Linh's
+   mirror, but disable the legacy one-axis breathing stretch for portraits. */
+@layer gon30{
+ #room57 #hall78 .wing78.paint78.leaf1392:not([hidden]){
+  grid-template-columns:var(--trioTracks,repeat(3,minmax(0,1fr)))!important;
+  background:linear-gradient(0deg,#100a07e0,#130c0944 30%,#150b0957),var(--sky1392) center 53%/cover no-repeat #211911!important
+ }
+ #room57 #hall78 .paint78 button.mate57[id] img{
+  height:var(--trioHeight,calc((100% - var(--tag1392) - 5px)*.94*var(--standing1392,1)))!important;
+  pointer-events:none
+ }
+ #room57 #hall78 .paint78 button.mate57[id]:not(.up78) img{animation:none!important}
+ /* Costume portraits are the same approved head cutouts as the roster. */
+ #room57 .comm57[data-face444="duy"]{--trioFace:var(--face-duy,url("portraits1421/duy.webp?v=1421"))}
+ #room57 .comm57[data-face444="dung"]{--trioFace:var(--face-dung,url("portraits1421/dung.webp?v=1421"))}
+ #room57 .comm57[data-face444="linh"]{--trioFace:var(--face-linh,url("portraits1421/linh.webp?v=1421"))}
+ #room57 .comm57:is([data-face444="duy"],[data-face444="dung"],[data-face444="linh"])::before{
+  background:#1f1712 var(--trioFace) center bottom/contain no-repeat!important
+ }
+}
+/* Reserve a wide slot for Linh’s bow and wings and for the 340×320
+   costume canvases, including their transparent margins. */
+@layer gon30{
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #actor72{
+  left:31%!important;right:2%!important
+ }
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #read72 :is(.name72,#job72,.move72){
+  max-width:26%!important;white-space:normal!important;line-height:1.12!important
+ }
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #read72 .name72{
+  font-size:clamp(18px,min(3.5vh,5.7vw),32px)!important
+ }
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #read72 .move72{
+  margin-top:6px!important;min-height:0!important;font-size:clamp(12px,min(2.6vh,3.8vw),16px)!important
+ }
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #read72 .stats72{
+  max-width:26%!important;white-space:pre-line!important;line-height:1.12!important
+ }
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #form72{
+  right:2%!important;padding-inline:6px!important
+ }
+ /* Q16Skins.preview paints the body at 80%, with soles at 92.5%. */
+ html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #actor72 canvas#figure72{
+  --poseHeight:calc(min(117.5cqh,92cqw) * var(--stand16,1));
+  height:var(--poseHeight)!important;bottom:calc(-.075 * var(--poseHeight))!important
+ }
+}
+@layer gon30{
+ @media (orientation:landscape) and (max-height:360px){
+  html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #actor72{left:43%!important}
+  html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #read72 :is(.name72,#job72,.move72,.stats72){
+    max-width:38%!important
+  }
+  html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #bench75{white-space:nowrap!important;padding-inline:6px!important}
+ }
+}

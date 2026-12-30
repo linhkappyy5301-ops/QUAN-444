@@ -128,7 +128,7 @@
  const ORDERS=[
   {id:'win',t:'Hoàn thành 1 hợp đồng',n:1,k:'win'},
   {id:'kill',t:'Hạ 25 dị thể',n:25,k:'kill'},
-  {id:'scan',t:'Quét 3 tiêu bản',n:3,k:'scan'},
+  {id:'scan',t:'Thu 3 mẫu',n:3,k:'scan'},
   {id:'gem',t:'Nhặt 8 tiêu bản',n:8,k:'gem'},
   {id:'kill2',t:'Hạ 45 dị thể',n:45,k:'kill'},
   {id:'win2',t:'Hoàn thành 2 hợp đồng',n:2,k:'win'}

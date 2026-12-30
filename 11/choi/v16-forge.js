@@ -37,7 +37,7 @@
     <p role="status"></p>
    </section>
   </div>
-  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+((i+1)%10)+'"><img alt="" draggable="false"><b>'+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
+  <nav aria-label="Chọn người để rèn">${names.map((n,i)=>'<button type="button" data-i="'+i+'" aria-keyshortcuts="'+((i+1)%10)+'"><img alt="" draggable="false"><b>'+['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i]+'</b>'+lock+'</button>').join('')}</nav>`;
  D.body.append(shell);
  const q=s=>shell.querySelector(s),buttons=[...shell.querySelectorAll('[data-i]')];
  const stamp=q('#strike16'),figure=q('.fire16 img'),note=q('[role=status]');
@@ -115,6 +115,7 @@
    b.setAttribute('aria-label',names[k]+(owned?'':' · Chưa mở'));
    b.classList.toggle('shut16',!owned);
   });
+  G.QKhu1436?.show(q("nav"),buttons,i,choose);
   stand();display();
  }
  function strike(){

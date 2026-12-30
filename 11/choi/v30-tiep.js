@@ -21,7 +21,7 @@
  }
  function reason(c){
   const w=wants(),r=ldRank();
-  if(w.scan&&c.s)return 'Quét để rủ Dũng';
+  if(w.scan&&c.s)return 'Rủ Dũng';
   if(c.ri>r)return 'Thử thách';
   if(form()<0&&c.ri<r)return 'Lấy lại nhịp';
   if(w.gem&&c.c+c.s>=3)return 'Gom tiêu bản';

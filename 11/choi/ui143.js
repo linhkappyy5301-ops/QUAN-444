@@ -24,6 +24,11 @@
    '<button type="button" class="stamps143" aria-label="Xem mục tiêu và công tuần · '+extra+'">'+extra+'<i aria-hidden="true">'+
     [1,2,3,4].map(n=>'<i class="'+(n<=s.clues?'lit':'')+'"></i>').join('')+'</i></button>';
   const action=el.firstElementChild;
+  if(linh&&!due){
+   const face=D.createElement('img');
+   face.alt='';face.src='portraits1421/linh.webp';
+   face.className='linh1436';action.append(face);
+  }
   action.onclick=()=>{
    if(!el.isConnected||by('tour788'))return;
    if(due)G.Q72Life.showJobs143();
@@ -37,13 +42,33 @@
   if(mode!=='end')return;
   menu();G.Q72Life.open(true);
  }
+ // Session only. A retry reuses the accepted offer, not the next offer in results().
+ const bestLeft1435=new Map();
+ function remaining1435(c){
+  if(mode!=='end'||!ldAccepted||!ldRewarded||!(party[active]?.hp<=0)||!c.boss||!c.id||
+     c.arena999||c.practice||c.gate22||c.a5||c.dem||c.song!=null)return '';
+  const b=boss,s=Q4.spec,plan=Q4.plan;
+  if(!s?.boss||s.practice||s!==plan?.[plan.length-1]||plan.filter(x=>x.boss).length!==1||
+     !b||b.dead||b.ar||b.dem!=null||b.meteor64||b.song!=null||!q4Scaled68.has(b)||
+     !Number.isFinite(b.max)||!Number.isFinite(b.hp)||b.hp<=0||b.hp>=b.max)return '';
+  // These encounters change attacks but keep one HP pool throughout the fight.
+  const kind=c.boss997||'mom';
+  if(kind==='mom'?b.qKind!=='mom'||b.boss997||b.kind:
+     !G.QBoss997?.defs[kind]||b.boss997!==kind||b.kind!==kind)return '';
+  const key=JSON.stringify([c.id,kind,c.rank,c.ri,c.risk68,c.mod,b.max]);
+  const left=100*b.hp/b.max,best=Math.min(left,bestLeft1435.get(key)??left);
+  bestLeft1435.set(key,best);
+  const pct=n=>n<1?'&lt;1%':n>99?'&gt;99%':Math.round(n)+'%';
+  return '<div class="gan1435" style="--left:'+left+'%;--best:'+best+'%"><span>Trùm còn '+pct(left)+
+   ' máu</span><span>Tốt nhất phiên '+pct(best)+'</span><i aria-hidden="true"></i></div>';
+ }
  function results(panel,r,state,c){
   const summary=panel.querySelector('.summary75'),foot=panel.querySelector('.actions75');
   if(!summary||!foot||!by('db0')||!r||ldContract.do99||ldContract.special)return;
   const next=by('next30'),swap=by('swap30'),retry=by('a5retry'),back=by('db0');
   const s=G.Q72Life.read(),due=state==='pay',win=r.win;
   const lin=win&&!G.Q75.unlocked(2),dung=win&&!lin&&!G.Q75.unlocked(1);
-  const miss=summary.querySelector('.a5grade.fail .a5gradeR>span')?.textContent||'Lướt ngang khi quái ra đòn.';
+  const miss=summary.querySelector('.a5grade.fail .a5gradeR>span')?.textContent||'Né ngang khi quái đánh.';
   const joined=summary.querySelector('.join75'),trail=summary.querySelector('.trail75');
   const receipt=D.createElement('section');
   receipt.className='receipt143';receipt.setAttribute('aria-label',win?'Thưởng và tiến độ':'Thử lại');
@@ -56,9 +81,10 @@
    '<div class="lesson143"><b>'+text(miss)+'</b>'+(penalty?'<span>'+text(penalty)+'</span>':'')+'</div>';
   const label=win?(ldRank()>r.before.rank?'Lên hạng '+LD_RANKS[ldRank()]:'Xong kèo'):'Bể kèo';
   receipt.innerHTML='<header><h3 id="resultTitle143">'+label+'</h3><span>Kèo '+text(ldContract.rank)+'</span>'+
-   (win?'<span>Điểm trận <b>'+text(r.grade)+'</b></span>':'')+'</header>'+payout+rank();
-  let goal=lin?'Thắng thêm '+(2-LD.completed)+' kèo mở Linh':dung?'Quét rồi thắng 2 kèo để rủ Dũng':'';
-  if(dung&&LD.roster75?.scans)goal='Quét rồi thắng thêm 1 kèo mở Dũng';
+   (win?'<span>Điểm <b>'+text(r.grade)+'</b></span>':'')+'</header>'+payout+
+   (!win&&retry?remaining1435(ldContract):'')+rank();
+  let goal=lin?'Thắng thêm '+(2-LD.completed)+' kèo mở Linh':dung?'Mở Dũng · Thắng 2 kèo có đánh trúng quái hoặc nhặt vật chứng':'';
+  if(dung&&LD.roster75?.scans)goal='Mở Dũng · Thắng 1 kèo nữa có đánh trúng quái hoặc nhặt vật chứng';
   if(due)goal='Đủ 4 dấu · Chọn tiền hoặc tiêu bản';
   const achievement=joined||(!goal&&trail);
   if(achievement)receipt.append(achievement);
@@ -90,7 +116,7 @@
   back.className='secondary';back.onclick=home;
   if(retry){
    retry.textContent='Thử lại →';retry.className='primary a5retry';
-   retry.title=ldContract.loss68?'Thua mất tối đa '+money(ldContract.loss68):'Đánh lại kèo này';
+   retry.title=ldContract.loss68?'Thua mất tối đa '+money(ldContract.loss68):'Đánh lại';
   }
   if(due&&next)next.onclick=()=>{
    if(mode!=='end'||next.disabled)return;

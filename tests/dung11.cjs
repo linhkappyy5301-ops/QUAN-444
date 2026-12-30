@@ -1,4 +1,4 @@
-// node tests/dung11.cjs · 11.0: chiêu mộ Khứa Dũng (quét quái, quét vật chứng, save cũ, hai tab).
+// node tests/dung11.cjs · 11.0: chiêu mộ Khứa Dũng (đánh quái, nhặt vật chứng, save cũ, hai tab).
 // Cần Playwright và Chromium (CHROMIUM_PATH nếu cần).
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
@@ -17,7 +17,7 @@ const srv=http.createServer((q,r)=>{
   const c=await b.newContext({viewport:{width:1280,height:720}}),p=await c.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   const open=async t=>{await t.goto(url);await t.waitForFunction(()=>globalThis.Q75&&globalThis.Q11Gifts,null,{timeout:60000});await t.waitForTimeout(1500)};
-  const seed=(t,o)=>t.evaluate(o=>{Object.assign(LD,{completed:o.completed,discovered:o.found||[]});LD.roster75.joined=[0,2];LD.roster75.scans=0;
+  const seed=(t,o)=>t.evaluate(o=>{Object.assign(LD,{completed:o.completed,discovered:o.found||[]});LD.roster75.joined=[0,2];LD.roster75.scans=0;if(o.legacy)delete LD.roster75.auto1437;
    if(!ldSave())throw Error('save')},o);
   await open(p);await seed(p,{completed:2});
   const win=how=>p.evaluate(how=>{
@@ -28,19 +28,21 @@ const srv=http.createServer((q,r)=>{
    Object.assign(player,{x:460,y:400,z:0,inv:9});scanCD=0;
    if(how==='quai')enemies=[Object.assign(q4Enemy('crawler',500,400,0),{lwSpawn:0,hp:99,max:99})];
    if(how==='vat')specimens=[{x:480,y:400,name:'HOA HUYẾT',type:'x',desc:'',got:false}];
-   scan();
+   if(how==='quai')hitEnemy(enemies[0],1,true);else collect();
    const g=ldReady;ldReady=()=>true;try{ldComplete(true)}finally{ldReady=g}
    return [LD.roster75.scans,Q75.unlocked(1)];
   },how);
-  assert.deepEqual(await win('hut'),[0,false],'quét hụt không tính');
+  assert.deepEqual(await win('hut'),[0,false],'không làm gì không tính');
   assert.deepEqual(await win('vat'),[1,false],'vật chứng được tính');
   assert.deepEqual(await win('quai'),[2,true],'quái sống được tính, Dũng vào đội');
   await open(p);assert(await p.evaluate(()=>Q75.unlocked(1)),'còn sau khi tải lại');
 
-  // Save cũ: đã thắng nhiều kèo và có dấu quét nhưng bộ đếm bị sót.
   await seed(p,{completed:4,found:['HOA HUYẾT']});await open(p);
+  assert(!await p.evaluate(()=>Q75.unlocked(1)),'hồ sơ mới không mở Dũng chỉ vì tải lại');
+  // Older saves could lose their earned recruitment count.
+  await seed(p,{legacy:true,completed:4,found:['HOA HUYẾT']});await open(p);
   assert(await p.evaluate(()=>Q75.unlocked(1)&&Q75.supports(0).includes(1)),'save cũ được sửa');
-  await seed(p,{completed:3,found:['HOA HUYẾT']});await open(p);
+  await seed(p,{legacy:true,completed:3,found:['HOA HUYẾT']});await open(p);
   assert(!await p.evaluate(()=>Q75.unlocked(1)),'chưa đủ kèo thì vẫn khóa');
 
   // Tab thứ hai lưu trước: ví mới giữ nguyên, người vừa tuyển không mất.

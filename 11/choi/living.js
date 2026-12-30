@@ -85,7 +85,7 @@ function ldSaveNotice11(){
  return ldConflict11?'Tab khác đã lưu tiến trình mới. Tải lại trang để dùng bản đó.':'Chưa lưu được. Kiểm tra dung lượng trình duyệt. Tiền và tiêu bản vẫn còn.'
 }
 let ldContract=null,ldOffers=[],ldAccepted=false,ldRewarded=false,ldGear='medkit',ldKitUsed=false,ldLocations=[],ldUsed=new Set(),ldTemp={},ldEvent=null,ldRival=null,ldEventBonus=0,ldResearch=0,ldSecret=0,ldRace=null,ldAIAt=0,ldTalkAt=-99,ldRivalAt=0,ldAudioUnlocked=false,ldDuel=null;
-const LD_GEARS={medkit:{name:'Túi cứu thương',desc:'Tự hồi 35 HP một lần khi HP dưới 40%.'},armor:{name:'Áo giáp phế liệu',desc:'Giảm sát thương 30% trong 70 giây đầu.'},lens:{name:'Ống kính phân tích',desc:'Tăng tầm quét và thu tiêu bản trong nhiệm vụ.'},boots:{name:'Boot cơ động',desc:'Tốc độ +16% và hồi năng lượng nhanh trong 80 giây đầu.'}};
+const LD_GEARS={medkit:{name:'Túi cứu thương',desc:'Tự hồi 35 HP một lần khi HP dưới 40%.'},armor:{name:'Áo giáp phế liệu',desc:'Giảm sát thương 30% trong 70 giây đầu.'},lens:{name:'Ống kính phân tích',desc:'Hút vật chứng xa hơn trong nhiệm vụ.'},boots:{name:'Boot cơ động',desc:'Tốc độ +16% và hồi năng lượng nhanh trong 80 giây đầu.'}};
 const LD_EFFECTS={armor:'GIÁP',speed:'CƠ ĐỘNG',haste:'HỒI CHIÊU',photo:'PHÂN TÍCH',energy:'THỂ LỰC',extract:'TIÊU BẢN',summon:'HỖ TRỢ',hazard:'KHÁNG NHIỄU',lens:'ỐNG KÍNH'};
 function ldRank(){if(LD.legacyS143&&LD.xp>=5580)return 6;let r=0;for(let i=0;i<LD_THRESH.length;i++)if(LD.xp>=LD_THRESH[i])r=i;return r}
 function ldTrust(id){return LD.trust[id]||0}
@@ -110,11 +110,15 @@ function ldMake(rank,variant=0){
  return {id:rank+'-'+Date.now()+'-'+variant+'-'+Math.floor(Math.random()*100000),rank,ri,zone,cat,c,s,k,boss,title:theme+' — '+subtitle,theme,subtitle,npc:npc.id,recommend,condition,xp:45+ri*30,coins:45+ri*25+Math.min(20,ldTrust(npc.id)*3),optS:s<maxS?s+1:0,optK:k<maxK?Math.min(maxK,k+2):0,bonus:15+ri*3};
 }
 function ldRoll(filter=null){let r=ldRank(),ranks=filter?[filter,filter,filter]:[LD_RANKS[r],LD_RANKS[Math.max(0,r-1)],LD_RANKS[Math.floor(Math.random()*(r+1))]];let offered=[];for(let i=0;i<ranks.length;i++){let c=ldMake(ranks[i],i);for(let n=0;n<10&&offered.some(a=>a.npc===c.npc);n++)c=ldMake(ranks[i],i);offered.push(c)}ldOffers=ldShuffle(offered);return ldOffers}
-function ldObjective(c=ldContract,progress=false){if(!c)return [];return [{label:'Thu tiêu bản',have:progress?found:0,need:c.c},{label:'Quét dấu vết',have:progress?archive.length:0,need:c.s},{label:'Hạ dị thể',have:progress?kills:0,need:c.k},{label:'Hạ Mồm Cống',have:progress&&boss?.dead?1:0,need:c.boss?1:0}].filter(o=>o.need>0)}
+function ldObjective(c=ldContract,progress=false){if(!c)return [];return [{label:'Thu tiêu bản',have:progress?found:0,need:c.c},{label:'Thu dấu vết',have:progress?archive.length:0,need:c.s},{label:'Hạ dị thể',have:progress?kills:0,need:c.k},{label:'Hạ Mồm Cống',have:progress&&boss?.dead?1:0,need:c.boss?1:0}].filter(o=>o.need>0)}
 function ldReady(){return !!ldContract&&ldObjective(ldContract,true).every(o=>o.have>=o.need)}
 function ldGoal(){let o=ldObjective(ldContract,true).find(o=>o.have<o.need);return o?o.label+' '+Math.min(o.have,o.need)+'/'+o.need:'Tới cổng thoát'}
-function ldObjectivesHTML(c,progress=false){return '<ul class="ldObjectives">'+ldObjective(c,progress).map(o=>'<li class="'+(progress&&o.have>=o.need?'done':'')+'"><span>'+o.label+'</span><b>'+(progress?Math.min(o.have,o.need)+' / ':'')+o.need+'</b></li>').join('')+'<li><span>Rời khu an toàn</span><b>◈</b></li></ul>'}
-function ldOptional(c,progress=false){return [c.optS?('Quét '+c.optS+' tiêu bản'+(progress?' ('+archive.length+'/'+c.optS+')':'')):null,c.optK?('Hạ '+c.optK+' dị thể'+(progress?' ('+kills+'/'+c.optK+')':'')):null].filter(Boolean).join(' · ')||'Không có'}
+function ldObjectivesHTML(c,progress=false){return '<ul class="ldObjectives">'+ldObjective(c,progress).map(o=>'<li class="'+(progress&&o.have>=o.need?'done':'')+'"><span>'+o.label+'</span><b>'+(progress?Math.min(o.have,o.need)+' / ':'')+o.need+'</b></li>').join('')+'<li><span>Ra cổng thoát</span><b>◈</b></li></ul>'}
+function ldOptional(c,progress=false){
+ // Scans use the archive, not the pickup count. Print each quota just once.
+ const count=(need,have)=>progress?Math.min(need,have)+'/'+need:need;
+ return [c.optS?'Thu '+count(c.optS,progress?archive.length:0)+' dấu vết':'',c.optK?'Hạ '+count(c.optK,progress?kills:0)+' dị thể':''].filter(Boolean).join(' · ')||'Không có'
+}
 function ldModal(title,tag,body,buttons,kind='ld'){dialog(title,tag,body,buttons,kind);$('dialog').classList.add('ldModal')}
 function ldBoard(reroll=true,filter=null){ldAccepted=false;ldRewarded=false;ldContract=null;ldStopVoice();if(reroll||!ldOffers.length)ldRoll(filter);stage=0;audioStart();let cards=ldOffers.map((c,i)=>{let n=ldNPC(c.npc);return '<button class="ldContract rank'+c.rank+'" id="ldOffer'+i+'"><div class="ldContractBanner '+(c.zone?'sewer':'city')+'"><span class="ldRank">'+c.rank+'</span><b>'+c.cat+'</b></div><div class="ldContractBody"><strong>'+c.title+'</strong><div class="ldClientSmall">'+ldPortrait(n)+'<span>'+n.name+'<small>'+n.job+'</small></span></div><p>“'+n.line+'”</p><div class="ldContractMeta">'+LEVELS[c.zone].name+' · '+c.condition+'</div><div class="ldContractMeta">Mục tiêu: '+ldObjective(c).map(o=>o.label+' ×'+o.need).join(' · ')+'</div><div class="ldContractMeta">Phụ: '+ldOptional(c)+'</div><div class="ldContractMeta">Gợi ý MAIN: '+chars[c.recommend].name+' · Nguy hiểm '+(c.ri<2?'thấp':c.ri<4?'vừa':c.ri<6?'cao':'cực cao')+'</div><div class="ldRewards">+'+c.xp+' XP · ◈ '+c.coins+' XU <span>NHẬN HỒ SƠ</span></div></div></button>'}).join('');
  let tabs='<div class="ldRankTabs">'+LD_RANKS.map((r,i)=>'<button id="rankTab'+i+'" class="rank'+r+(filter===r?' selected':'')+'" '+(i>ldRank()?'disabled':'')+' title="'+(i>ldRank()?'Mở ở '+LD_THRESH[i]+' XP':'Lọc hạng '+r)+'">'+r+'<small>'+(i>ldRank()?LD_THRESH[i]+'XP':'MỞ')+'</small></button>').join('')+'</div>';
@@ -138,11 +142,11 @@ function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=
    LD.coins-=paid;
    LD.wound68=c.injury68;
    ldSave();
-   loss='Mất '+paid+' xu · Còn '+LD.coins+' xu. Lượt sau vào trận với '+(100-LD.wound68)+'% HP.';
+   loss='Mất '+paid+' xu · Còn '+LD.coins+' xu. Lượt sau còn '+(100-LD.wound68)+'% HP.';
   }
  }
  let score=Math.max(0,Math.round(totalCrystals*250+kills*110+archive.length*350+(ok?1500:0)+party[active].hp-elapsed));if(score>best){best=score;try{Q98Save.local.setItem('qt444-best',String(best))}catch{}}
- sound(ok?600:70,.36,ok?'sine':'sawtooth');const body=recruit+'<p class="report80">'+(ok?ldHomeLine(c):[loss,globalThis.Q80?.counter()].filter(Boolean).join(' ')||'Còn nguyên đồ. Lần sau thử đổi đội hoặc trang bị.')+'</p>'+ldProfile()+(ok?'<div class="ldRewardBanner">◈ +'+coins+' xu · +'+xp+' XP · +'+earned23+' tiêu bản</div><p>Tin cậy '+ldNPC(c.npc).name+': '+ldTrust(c.npc)+'/10'+(newCard?' · Thẻ mới: '+LD_CARDS.find(a=>a.id===newCard).name:'')+'</p>':'')+(ldRank()>oldRank?'<div class="ldRewardBanner">THĂNG HẠNG '+LD_RANKS[oldRank]+' → '+LD_RANKS[ldRank()]+'!</div>':'')+'<div class="results"><div>LỌ ĐÃ NHẶT<strong>'+found+'</strong></div><div>DẤU ĐÃ QUÉT<strong>'+archive.length+'</strong></div><div>DỊ THỂ<strong>'+kills+'</strong></div><div>ĐIỂM / KỶ LỤC<strong>'+score+' / '+best+'</strong></div></div>';
+ sound(ok?600:70,.36,ok?'sine':'sawtooth');const body=recruit+'<p class="report80">'+(ok?ldHomeLine(c):[loss,globalThis.Q80?.counter()].filter(Boolean).join(' ')||'Vẫn giữ đồ. Thử đổi đội hoặc trang bị.')+'</p>'+ldProfile()+(ok?'<div class="ldRewardBanner">◈ +'+coins+' xu · +'+xp+' XP · +'+earned23+' tiêu bản</div><p>Tin cậy '+ldNPC(c.npc).name+': '+ldTrust(c.npc)+'/10'+(newCard?' · Thẻ mới: '+LD_CARDS.find(a=>a.id===newCard).name:'')+'</p>':'')+(ldRank()>oldRank?'<div class="ldRewardBanner">THĂNG HẠNG '+LD_RANKS[oldRank]+' → '+LD_RANKS[ldRank()]+'!</div>':'')+'<div class="results"><div>LỌ ĐÃ NHẶT<strong>'+found+'</strong></div><div>DẤU ĐÃ THU<strong>'+archive.length+'</strong></div><div>DỊ THỂ<strong>'+kills+'</strong></div><div>ĐIỂM / KỶ LỤC<strong>'+score+' / '+best+'</strong></div></div>';
  ldModal(ok?'XONG KÈO!':'BỂ KÈO RỒI!',(c?'HẠNG '+c.rank:'QUẬN 444'),body,[['VỀ TRỤ SỞ',ldHQ],['HỢP ĐỒNG MỚI',()=>ldBoard(true)],['ĐỔI ĐỘI TRƯỞNG',selectHero]],'end')}
 function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 444','HỒ SƠ NHÀ THÁM HIỂM',ldProfile()+'<div class="ldHQOptions"><button id="hqMissions"><b>Hợp đồng mới</b><span>Chọn MAIN, chọn nhiệm vụ</span></button><button id="hqBag"><b>Kho đồ</b><span>Túi cứu thương · '+LD.crystals+' tiêu bản</span></button><button id="hqCards"><b>Thẻ bài / Card Duel</b><span>'+LD.cards.length+' thẻ đã thu</span></button><button id="hqFriends"><b>Quan hệ khu phố</b><span>'+LD_NPCS.length+' hồ sơ · đội Kính Gỉ</span></button><button id="hqHome"><b>Về menu</b><span>QUẬN 444</span></button></div>',[],'hq');$('hqMissions').onclick=selectHero;$('hqBag').onclick=ldInventory;$('hqCards').onclick=ldCards;$('hqFriends').onclick=ldRelationships;$('hqHome').onclick=menu}
 // Equipment bought in an earlier version remains on the profile. No shop or
@@ -208,7 +212,7 @@ const LD_LOCATIONS=[
  {id:'radio',name:'TRẠM RADIO',npc:'tin',color:'#a6fa9b',cost:0,desc:'Nghe phát sóng, +1 tiêu bản và kháng nhiễu 35 giây.',line:'Tần số 444 đang phát một thông điệp lạ.'},
  {id:'repair',name:'TIỆM SỬA XE',npc:'vy',color:'#fcb465',cost:15,desc:'Gia cố đồ nghề, hồi 25 HP và giảm sát thương 30% trong 60 giây.',line:'Để đây, tôi siết lại mấy cái ốc.'},
  {id:'cafe',name:'CÀ PHÊ CÓC',npc:'bay',color:'#cf9f7f',cost:3,desc:'Đầy năng lượng, giảm hồi chiêu đánh và lướt 30 giây.',line:'Cà phê đậm, đỡ buồn ngủ. Nghe nói có đội khác đang săn.'},
- {id:'photo',name:'TIỆM RỬA ẢNH',npc:'tin',color:'#8cf0e9',cost:8,desc:'Tăng tầm quét 45 giây và +1 tiêu bản.',line:'Đưa phim đây, coi thử có vết nhiễu gì không.'},
+ {id:'photo',name:'TIỆM RỬA ẢNH',npc:'tin',color:'#8cf0e9',cost:8,desc:'Hút mẫu xa hơn 45 giây và +1 tiêu bản.',line:'Đưa phim đây, coi thử có vết nhiễu gì không.'},
  {id:'pawn',name:'TIỆM CẦM ĐỒ',npc:'nam',color:'#ffc9a2',cost:38,desc:'Mua ngẫu nhiên một thẻ chưa sở hữu hoặc đổi 1 tiêu bản lấy 15 xu.',line:'Đồ lạ mới về. Đổi hay mua, nói ông nghe.'},
  {id:'juice',name:'XE NƯỚC MÍA',npc:'ba',color:'#bdfb8c',cost:2,desc:'Đầy năng lượng, tốc độ di chuyển +16% trong 35 giây.',line:'Nước mía thêm tắc nè, uống đi rồi chạy.'}
 ];
@@ -223,13 +227,13 @@ function ldBuyLocation(l){let price=ldCost(l);if(ldUsed.has(l.id)||LD.coins<pric
  if(l.id==='repair'){p.hp=Math.min(p.maxhp,p.hp+25);ldBuff('armor',60);notice='Đã gia cố · giáp 60s'}
  if(l.id==='radio'){ldResearch++;ldBuff('hazard',35);notice='“'+(ldContract.theme||ldContract.title)+'” — có tín hiệu tại '+level.name+'. Hãy tìm vật chứng phát sáng.'}
  if(l.id==='cafe'){p.energy=100;ldBuff('haste',30);notice='Cà phê · hồi chiêu nhanh 30s'}
- if(l.id==='photo'){ldBuff('photo',45);ldResearch+=active===1?2:1;notice='Ảnh đã phân tích · tầm quét 45s'}
+ if(l.id==='photo'){ldBuff('photo',45);ldResearch+=active===1?2:1;notice='Ảnh đã phân tích · hút xa 45s'}
  if(l.id==='juice'){p.energy=100;ldBuff('speed',35);ldBuff('energy',35);if(active===2)ldBuff('extract',35);notice='Nước mía · cơ động 35s'}
  LD.coins-=price;ldUsed.add(l.id);ldSave();play();toast(notice);
  ldSpeak(l.id==='radio'?'RADIO 444':chars[active].name,notice,active,true);return true}
 function ldNearby(){if(ldRival?.state==='pending'&&Math.abs(player.x-ldRival.x)<52&&Math.abs(player.y-ldRival.y)<75)return ldRival;return ldLocations.find(l=>Math.abs(player.x-l.x)<45&&Math.abs(player.y-l.y)<64)}
 function ldTryInteract(force=false){if(mode!=='play')return false;if(!force&&specimens.some(s=>!s.got&&Math.hypot(s.x-player.x,s.y-player.y+20)<90))return false;let near=ldNearby();if(!near)return false;if(near===ldRival)ldRivalDialog();else ldShop(near);return true}
-function ldPrompt(){let near=ldNearby();if(near&&!closestSample){$('prompt').textContent='E / TƯƠNG TÁC · '+(near===ldRival?'ĐỘI KÍNH GỈ':near.name);$('prompt').classList.remove('hidden')}let b=$('tscan');if(b)b.querySelector('small').textContent=near&&!closestSample?'TƯƠNG TÁC':'QUÉT'}
+function ldPrompt(){let near=ldNearby();if(near&&!closestSample){$('prompt').textContent='E / TƯƠNG TÁC · '+(near===ldRival?'ĐỘI KÍNH GỈ':near.name);$('prompt').classList.remove('hidden')}let b=$('tscan');if(b)b.querySelector('small').textContent=near?'NÓI':'VÀO CỔNG'}
 function ldChooseEvent(){let r=Math.random(),type=LD.completed===0?'rival':r<.32?'rival':r<.49?'cache':r<.63&&ldContract.ri>=2?'mutation':r<.72?'radio':r<.82?'hazard':'none';let x=stage===0?680:590;ldEvent={type,x,done:false};}
 function ldFireEvent(){let e=ldEvent;if(!e||e.done)return;e.done=true;
  if(e.type==='rival'){let x=e.x+100;ldRival={x,y:floorAt(x)?.y||294,state:'pending',face:-1,time:0,split:false};toast('ĐỘI KÍNH GỈ VỪA XUẤT HIỆN • E ĐỂ NÓI CHUYỆN');ldSpeak('MAI KÍNH GỈ','Ê, bên kia cũng nhận hợp đồng này hả?',-1,true)}

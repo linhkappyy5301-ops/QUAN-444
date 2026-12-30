@@ -33,16 +33,18 @@
  const baseRange=()=>ldHas('photo')||ldHas('lens')?130:82;
  const range=()=>baseRange()+(species>=wideAt?40:0);
  function status(){
-  const [threshold,next]=species<wideAt?[wideAt,'Quét lọ xanh xa hơn']:
+  const [threshold,next]=species<wideAt?[wideAt,'Hút vật chứng xa hơn']:
    species<markAt?[markAt,'Hạ quái đã đánh dấu để lấy mẫu mới']:[types.size,'Đủ bộ tiêu bản'];
   return {count:species,total:types.size,range:range(),threshold,next};
  }
  const odds=(id,marked)=>book[id]?0.08:marked&&species>=markAt?1:0.25;
  const collected=()=>Object.keys(book).reverse().map(id=>({...types.get(id),count:book[id]}));
  const progress=list=>'Tiêu bản · '+list.length+'/'+types.size+' loài';
- const eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&Q4.spec&&!Q4.spec.practice&&
+ const eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&Q4.spec&&!Q4.spec.practice&&!Q4.spec.gate22&&!Q4.spec.arena999&&
+  !ldContract.practice&&!ldContract.arena999&&!ldContract.gate22&&!G.Q18Practice?.active&&
   !G.Q59Tap?.active&&!G.Q80Training?.active&&!G.Q444StreetHub?.active&&!G.Q76Beat?.training;
- const pending=()=>!!drops.length&&!!eligible();
+ // Only decorative trails remain. There is never an outstanding reward.
+ const pending=()=>false,inReach=pending;
  let receipt=null,expire=0,revealUntil=0;
  function dismiss(){
   clearTimeout(expire);receipt?.remove();receipt=null;revealUntil=0;
@@ -70,109 +72,96 @@
  function known(){
   return new Set([...G.Q444Next.scans(),...G.Q62Hem.seen,...Object.keys(G.Q4SG.state.seen),...sightings]);
  }
- function normalScan(args){
-  if(!eligible()||scanCD>0)return normal.apply(null,args);
-  const n=archive.length,before=known(),bits=G.Q4DEM?.book.scans||0;
-  const result=normal.apply(null,args);
-  if(mode!=='play'||scanCD<=0)return result;
-  if(field&&sightings.size<field.list.length&&enemies.some(e=>field.byId[e.qKind])){
-   const prev=sightings.size;
-   for(const e of targets(player,160)){
-    if(e.marked>0&&e.hp>0&&field.byId[e.qKind])sightings.add(e.qKind);
-   }
-   if(sightings.size!==prev)try{Q98Save.local.setItem(fieldKey,JSON.stringify([...sightings]))}catch{}
+ // Record actual damage, including a lethal first hit. Each registry owns its
+ // own save format. Never grant the underlying AI template of a street variant.
+ const struck=new WeakSet();
+ const identity=e=>e.hem62||e.sg||(e.infected64?'zombie64':e.qKind||e.type);
+ function strike(e,own){
+  if(!own||!eligible()||!e||e.lwSpawn||e.meteor64||e.ar||e.dead)return;
+  const first=!struck.has(e);
+  if(first||scanCD<=0){
+   // A new target always gets its first mark. Sustained hits refresh the
+   // active one on camera cooldown without shortening a longer skill mark.
+   if(scanCD<=0)scanCD=G.QBranch992?.markDelay?.(!(e.marked>0))??.9;
+   e.marked=Math.max(e.marked||0,5);
   }
-  const fresh=[...known()].filter(k=>!before.has(k)).map(k=>types.get(k)).filter(Boolean);
-  const changed=(G.Q4DEM?.book.scans||0)&~bits;
-  for(const [i,m] of (G.Q4DEM?.maps||[]).entries())if(changed&(1<<i))fresh.push({name:m.boss,src:'assets/tape/monsters/'+m.monster+'.webp'});
-  if(!before.has('mom')&&G.Q444Next.scans().includes('mom'))fresh.push({name:'Mồm Cống',src:'assets/boss.png'});
-  const count=archive.length-n;
-  if(count>0)evidenceNotice(archive[n],count,fresh);
-  else if(fresh.length)celebrate(fresh[0],'Hồ sơ mới','Đã ghi nhận dị thể',fresh.length,true);
-  return result;
+  if(!first)return;
+  struck.add(e);
+  G.Q75?.scanned();
+  const id=identity(e);
+  let fresh=false,m=types.get(id);
+  if(e.dem!=null){
+   fresh=G.Q4DEM?.recordTarget(e.dem);
+   const map=G.Q4DEM?.maps[e.dem];
+   if(map)m={name:map.boss,src:'assets/tape/monsters/'+map.monster+'.webp'};
+  }else if(e.sg)fresh=G.Q4SG.recordStreet(e.sg);
+  else if(e.hem62)fresh=G.Q62Hem.record(e.hem62);
+  else if(field?.byId[id]){
+   if(!sightings.has(id)){
+    fresh=true;sightings.add(id);
+    try{Q98Save.local.setItem(fieldKey,JSON.stringify([...sightings]))}catch{}
+   }
+  }else if(!e.infected64&&e.qKind){
+   // The renderer also uses 'mom' as a placeholder on song and story bosses.
+   if(id==='mom'&&(e!==boss||e.song!=null||ldContract.song!=null||ldContract.a5||ldContract.dem))return;
+   fresh=G.Q444Next.recordHit(e.qKind);
+   if(id==='mom')m={id:'boss',name:'Mồm Cống',src:'assets/boss.png'};
+  }
+  if(fresh&&m)celebrate(m,'Hồ sơ mới','Đã ghi vào sổ',1,true);
  }
- function evidenceNotice(sample,count,fresh){
+ function evidenceNotice(sample,count){
   const art=sample.name==='HOA HUYẾT'?types.get('hoa'):sample.name==='BÀO TỬ CỐNG'?types.get('bao'):null;
-  celebrate({...art,name:sample.name,src:art?null:portraitURL72(1)},fresh?'Đã quét vật chứng':'Đã nhặt vật chứng',
-   fresh?.length?'Hồ sơ mới · '+fresh[0].name:'Nhiệm vụ · '+archive.length+' vật chứng',count+(fresh?.length||0),!!fresh?.length);
+  celebrate({...art,name:sample.name,src:art?null:portraitURL72(1)},'Đã nhặt vật chứng','Nhiệm vụ · '+archive.length+' vật chứng',count);
  }
+ // Commit the bottle at the instant of defeat, even across the map or on
+ // the final frame of a room. Contact, animations and dialogue cannot pay twice.
  const hit=hitEnemy;
  hitEnemy=function(e){
-  const living=e&&!e.dead&&e.hp>0&&e!==boss&&!e.meteor64&&e.dem==null;
-  const marked=e?.marked>0;
+  const living=e&&!e.dead&&e.hp>0&&e!==boss&&!e.meteor64&&!e.lwSpawn&&!e.ar&&e.dem==null;
   const r=hit.apply(this,arguments);
   if(!living||!e.dead||!eligible())return r;
-  const id=e.hem62||e.sg||(e.infected64?'zombie64':e.qKind||e.type);
-  if(!types.has(id)||Math.random()>=odds(id,marked))return r;
-  // Một lọ cho mỗi loài tại cùng một điểm. Không tạo thêm vật cản.
-  if(!drops.some(d=>d.id===id&&dist(d,e)<38)){
-   drops.push({id,x:e.x,y:e.y,type:'Dữ liệu'});
-   G.Q4J?.num(e.x,e.y,50,'TIÊU BẢN','#9bddff',true);
+  const id=identity(e);
+  if(!types.has(id)||Math.random()>=odds(id,e.marked>0))return r;
+  const fresh=!book[id];
+  book[id]=Math.min(Number.MAX_SAFE_INTEGER,(book[id]||0)+1);
+  if(fresh)species++;
+  let foot='Sổ tay · '+species+'/'+types.size+' loài';
+  if(fresh&&species===wideAt)foot='Mở khóa · Hút vật chứng xa hơn';
+  if(fresh&&species===markAt)foot='Hạ quái còn dấu để lấy mẫu mới';
+  try{Q98Save.local.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
+  G.Q82?.event('scan',1);
+  const tag=fresh?(species===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã nhặt · ×'+book[id];
+  celebrate(types.get(id),tag,foot,1,fresh);
+  G.Q4J?.num(e.x,e.y,50,'+1 MẪU','#9bddff',true);
+  if(!G.Q4J?.state?.reduce&&!document.body.classList.contains('ui57-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(drops.length>=6)drops.shift();
+   drops.push({id,x:e.x,y:e.y,type:'Dữ liệu',born:elapsed});
+   burst(e.x,e.y,'#9bddff',8);
   }
   return r;
  };
- const sweep=()=>Q4.clear&&q4StageClear();
- // Nới tầm cho lọ xanh riêng. Vật chứng ưu tiên trong đúng tầm của quét gốc.
- const close=d=>dist(player,d)<range()&&visible(player,d);
- const inReach=()=>pending()&&(sweep()||drops.some(close));
- const normal=scan;
- scan=function(){
-  if(!inReach()||specimens.some(d=>!d.got&&dist(player,d)<baseRange()&&visible(player,d))||U4.ctxKind==='talk')return normalScan(arguments);
-  if(scanCD>0)return;
-  const all=sweep(),take=drops.filter(d=>all||close(d));
-  if(!take.length)return;
-  // A bottle must not consume a scan aimed at a live enemy. Use the real
-  // scan for its mark, cooldown and contract credit, never credit the bottle.
-  const live=targets(player,160).some(e=>!e.dead&&e.hp>0&&!e.meteor64);
-  if(live){
-   normalScan(arguments);
-   if(mode!=='play'||scanCD<=0)return;
-  }else scanCD=.65;
-  storeBottles(take,true);
-  if(!live){ring(player.x,player.y,'#9bddff',range(),.45);sound(625,.2,'triangle')}
- };
- function storeBottles(take,scanned){
-  const fresh=take.find(d=>!book[d.id]),main=fresh||take[0];
-  for(const d of take){
-   book[d.id]=Math.min(Number.MAX_SAFE_INTEGER,(book[d.id]||0)+1);
-   drops.splice(drops.indexOf(d),1);
-   burst(d.x,d.y,'#9bddff',10);
-  }
-  const previous=species,count=species=Object.keys(book).length;
-  let foot='Sổ tay · '+count+'/'+types.size+' loài';
-  if(previous<wideAt&&count>=wideAt)foot='Mở khóa · Quét lọ xanh xa hơn';
-  if(previous<markAt&&count>=markAt)foot='Mở khóa · Đánh dấu để lấy mẫu mới';
-  try{Q98Save.local.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
-  globalThis.Q82?.event('scan',take.length);
-  const tag=fresh?(count===types.size?'Đủ bộ tiêu bản!':'Loài mới'):(scanned?'Đã quét':'Đã nhặt')+' · ×'+book[main.id];
-  celebrate(types.get(main.id),tag,foot,take.length,!!fresh);
- }
- // Resolve contact before the exit check. Do not call scan(): it can open a
- // shop, consume the scan cooldown, stun a monster or sweep a cleared room.
+ // Static objectives still require honest contact, before the exit check.
  const collectWorld=collect;
  collect=function(){
   if(mode!=='play')return;
-  if((drops.length||specimens.length)&&eligible()&&!ldContract.practice&&!ldContract.arena999&&
-     !ldContract.gate22&&!G.Q18Practice?.active&&player.z<65){
+  if(specimens.length&&eligible()&&player.z<65){
    const start=archive.length;
    for(const s of specimens)if(!s.got&&pickupReach1425(s))recordEvidence1425(s);
    if(archive.length>start){
-    G.Q75?.scanned(); // Mission evidence counts as before. Album bottles never recruit.
+    G.Q75?.scanned();
     evidenceNotice(archive[start],archive.length-start);
     G.Q59Sound?.play('pickup',active,{kind:'iron',count:archive.length});
    }
-   if(drops.some(pickupReach1425))storeBottles(drops.filter(pickupReach1425),false);
   }
   return collectWorld.apply(this,arguments);
  };
  function draw(queue,t){
-  if(!pending())return;
-  for(const d of drops)queue(d.x,d.y,()=>{
-   drawSample(d,t);
-   if(!Q4.clear){
-    ctx.save();label(d.x,d.y,dist(d,player)<47?98:45,'ALBUM','#9bddff',11);ctx.restore();
-   }
-  });
+  for(let i=drops.length-1;i>=0;i--){
+   const d=drops[i],f=clamp((elapsed-d.born)/.42,0,1);
+   if(f>=1){drops.splice(i,1);continue}
+   const a=f*f,marker={...d,x:d.x+(player.x-d.x)*a,y:d.y+(player.y-d.y)*a};
+   queue(marker.x,marker.y,()=>drawSample(marker,t));
+  }
  }
  // Hai bản đồ đảo dùng các đòn gốc của q444-frontier, không dùng biến thể chiến đấu mới.
  const localNotes={
@@ -214,19 +203,19 @@
   const sg=G.Q4SG.MON[id];
   let info=G.Q80Combat?.profile(id);
   if(sg||!info){
-   const [label,tell,weak]=localNotes[sg?.aiArchetype||id]||['Theo dõi','Để ý vệt báo trên mặt đất.','Quét ở gần để làm choáng.'];
+   const [label,tell,weak]=localNotes[sg?.aiArchetype||id]||['Theo dõi','Để ý vệt báo trên mặt đất.','Lướt ngang rồi đánh trả.'];
    info={label,tell,weak};
   }
   return {...m,...info,place:habitat(id),count:book[id]||0,chance:odds(id,false)};
  }
  function grid(list){
   const {count,threshold,next}=status();
-  const hint=count===types.size?'Đã đủ bộ · Quét lọ xanh tầm xa':count>=markAt?'Hạ loài còn thiếu khi có dấu quét để lấy mẫu.':count+'/'+threshold+' loài · '+next;
+  const hint=count===types.size?'Đã đủ bộ · Hút vật chứng xa hơn':count>=markAt?'Hạ quái còn dấu để lấy mẫu mới.':count+'/'+threshold+' loài · '+next;
   const guide='<button type="button" class="index80" data-file80="all"><span>'+hint+'</span><b>Tra cứu ›</b></button>';
   return '<div class="samples788">'+guide+(list.length?list.map(m=>
    '<article>'+photo(m)+'<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong>×'+m.count+'</strong>'+
    '<button type="button" data-file80="'+m.id+'" aria-label="Xem hồ sơ '+m.name+', '+m.count+' mẫu"></button></article>'
-  ).join(''):'<p>Chạy tới lọ xanh để tự nhặt. Dọn xong ải có thể quét các lọ còn lại từ xa.</p>')+'</div>';
+  ).join(''):'<p>Hạ quái. Mẫu rơi tự vào sổ.</p>')+'</div>';
  }
  function openFile(id){
   const ids=[...types.keys()],missing=ids.filter(k=>!book[k]),scans=known();
@@ -246,8 +235,8 @@
   function paint(){
    const key=list[index],m=profile(key),live=scans.has(key);
    jump.selectedIndex=index;
-   const mark=m.count?'Đã thu ×'+m.count:live?'Đã quét · thiếu mẫu':'Chưa thu mẫu';
-   const drop='Lọ xanh · '+(m.chance*100)+'%'+(!m.count&&species>=markAt?', có dấu quét 100%':' khi hạ');
+   const mark=m.count?'Đã thu ×'+m.count:live?'Đã gặp · thiếu mẫu':'Chưa thu mẫu';
+   const drop='Lọ xanh · '+(m.chance*100)+'%'+(!m.count&&species>=markAt?', còn dấu 100%':' khi hạ');
    filter.setAttribute('aria-pressed',String(list===missing));
    body.innerHTML='<div class="print80">'+photo(m)+'<small>'+mark+'</small></div>'+
     '<div class="notes80"><small>'+m.label+'</small><h2>'+m.name+'</h2>'+
@@ -293,5 +282,5 @@
   }
   return out;
  };
- G.Q78Album=Object.freeze({collected,profile,status,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
+ G.Q78Album=Object.freeze({strike,evidenceRange:()=>eligible()?range():0,collected,profile,status,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
 })();

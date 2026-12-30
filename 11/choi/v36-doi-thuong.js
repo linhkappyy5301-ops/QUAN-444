@@ -344,6 +344,20 @@ function choi(id,xong){
   if(f.sao<0)return;const y=dat0();for(let n=0;n<9;n++){const u=f.sao*1.5-n*.13;if(u<0||u>1.05)continue;const x=480+(-2.6+n*.68)*U+u*U*1.1,yy=y-U*4.2+u*U*(4+(n%3)*.35),g=c.createLinearGradient(x-U*.5,yy-U*1.5,x,yy);g.addColorStop(0,'rgba(255,120,40,0)');g.addColorStop(1,'rgba(255,214,130,.95)');const w=4+n%3*2.4,nx=.949*w,ny=-.316*w;c.fillStyle=g;c.beginPath();c.moveTo(x-U*.5,yy-U*1.5);c.lineTo(x+nx,yy+ny);c.quadraticCurveTo(x+w*.5,yy+w*1.5,x-nx,yy-ny);c.fill();
    c.beginPath();c.moveTo(x-U*.27,yy-U*.8);c.lineTo(x+nx*.4,yy+ny*.4);c.lineTo(x-nx*.4,yy-ny*.4);c.fillStyle='rgba(255,246,214,.9)';c.fill();
    const R=w*6,q=c.createRadialGradient(x,yy,0,x,yy,R);q.addColorStop(0,'rgba(255,226,150,.75)');q.addColorStop(.3,'rgba(255,150,60,.28)');q.addColorStop(1,'rgba(255,110,40,0)');c.fillStyle=q;c.fillRect(x-R,yy-R,R*2,R*2)}
+  // One eye leads the rain on the first wide shot only. The same drawing
+  // and pivot as the street hunt, behind the dialogue and above the cast.
+  if(i===0&&id==='sao'&&G.Q14Beasts&&cam){
+   const k=kep(f.sao*2.6/1.7),u=quiet?.56:k;
+   const z=cam[2],scale=min(U*1.14,H*.32/z,960*.34/z);
+   const x=480+(-.92+1.9*u)*U,cy=y-U*(2.28-.72*u);
+   const a=G.Q14Beasts.frame('meteor',quiet?0:8+Math.floor(t*24)%24);
+   const width=scale*(quiet?1.5:1.82),height=scale*(quiet?1.15:1.55);
+   if(a){
+    c.save();c.globalAlpha=quiet?1:Math.min(1,k*7,(1-k)*9);
+    c.drawImage(a,x-width*.5,cy-height*.5,width,height);
+    c.restore()
+   }
+  }
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(214,60,22,'+.62*kep(f.sao)+')');g.addColorStop(1,'rgba(255,140,60,'+.4*kep(f.sao)+')');c.globalCompositeOperation='soft-light';c.fillStyle=g;c.fillRect(-20,-20,1000,H+40);c.globalCompositeOperation='source-over';
  }
  // Khe tôn: đứa nhỏ nhìn ra ngoài.

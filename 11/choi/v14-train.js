@@ -29,8 +29,14 @@
    padding:0 .74em;gap:.45em;background:#120e0cee;border:1px solid #b38657;box-shadow:inset 0 0 0 3px #391f17}
  #train14 .skip14:hover{background:#752818}
  #train14 .skip14 i{font:inherit;color:#f4b572}
- #train14 .speaker14{position:absolute;top:max(env(safe-area-inset-top),2.2vh);left:var(--side);
-   width:min(73vw,103vh);display:flex;align-items:center;gap:1.5vw}
+ #train14 .brief14{position:absolute;top:max(env(safe-area-inset-top),2.2vh);left:var(--side);
+   right:calc(var(--side) + 6.4em);display:flex;align-items:center;gap:1.5vw}
+ #train14 .brief14.launch14{right:calc(var(--side) + 11.3em)}
+ #train14 .speaker14{display:flex;align-items:center;gap:1.5vw;min-width:0}
+ #train14 canvas.sample14{position:relative;inset:auto;width:clamp(108px,32vh,230px)!important;
+   height:auto!important;aspect-ratio:2/1;flex:none;background:radial-gradient(ellipse at bottom,#313b20e8,#12120fed 70%);
+   border-block:1px solid #c5a864;box-shadow:0 2px 7px #12090380}
+ #train14.finished14 canvas.sample14{display:none}
  #train14 .speaker14 canvas{position:relative;inset:auto;width:clamp(75px,21vh,228px)!important;
    height:auto!important;aspect-ratio:1;flex:none;mix-blend-mode:screen}
  #train14 .speaker14 article{flex:1;max-width:23em;padding:.36em .4em .52em .5em;
@@ -66,6 +72,8 @@
  #train14 .actions14 button i{font:400 1.2em/1 var(--title)!important;color:#fff5db}
  #train14 .actions14 button em{font:400 .87em/1 var(--body)!important;color:#ffe4b9}
  #train14 .actions14 button.lit14{background:var(--grain444,none),linear-gradient(118deg,#ac3723,#6f2116);border-color:#f4b667}
+ #train14 .pad14.cue14 span,#train14 .actions14 button.cue14{border-color:#eaffaa;box-shadow:0 0 .72em .15em #d6f96c99,inset 0 0 0 3px #614024}
+ #train14 .pad14.cue14 svg{filter:drop-shadow(0 0 5px #d6f96caf)}
  #train14 .actions14 button.down14{translate:0 3px;background:#b95027;box-shadow:inset 2px 3px 4px #1b0a07}
  #train14.finished14 header{width:90%;left:5%}
  #train14.finished14 .pad14,#train14.finished14 .actions14{display:none}
@@ -75,12 +83,19 @@
  }
  @media(max-aspect-ratio:9/10){
   #train14{--key:clamp(55px,16vw,84px);--edge:max(4vh,env(safe-area-inset-bottom));--side:5vw;font-size:clamp(16px,4.45vw,26px)}
-  #train14 .speaker14{width:90%;top:max(9.6vh,calc(env(safe-area-inset-top) + 51px));gap:1.5vw}
-  #train14 .speaker14 canvas{width:26vw!important}
+  #train14 .brief14,#train14 .brief14.launch14{right:var(--side);top:max(9.6vh,calc(2.4vh + 48px),calc(env(safe-area-inset-top) + 51px));flex-direction:column;gap:.8vh}
+  #train14 .speaker14{width:100%}
+  #train14 .speaker14 canvas{width:min(26vw,15vh)!important}
+  #train14 canvas.sample14{width:min(49vw,25vh)!important}
   #train14 .speaker14 article{max-width:none}
   #train14 header,#train14.finished14 header{left:2%;width:96%;bottom:calc(var(--edge) + var(--key)*1.65 + .65em)}
   #train14 .goal14{font-size:clamp(22px,6.5vw,38px)!important}
   #train14 .actions14{gap:.83em}
+ }
+ @media(min-aspect-ratio:2/3) and (max-aspect-ratio:4/3){
+  #train14 .brief14,#train14 .brief14.launch14{right:var(--side);top:max(9.6vh,calc(2.4vh + 48px),calc(env(safe-area-inset-top) + 51px));flex-direction:row}
+  #train14 .speaker14 canvas{width:16vw!important}
+  #train14 canvas.sample14{width:27vw!important}
  }
  @media(max-height:440px) and (min-aspect-ratio:9/10){
   #train14{font-size:15px;--edge:max(2vh,env(safe-area-inset-bottom))}
@@ -89,14 +104,79 @@
   #train14 .line14{font-size:1.04em!important}
  }`;
  const image=src=>{const im=new Image();im.src=src;return im};
+ const quiet=G.matchMedia('(prefers-reduced-motion:reduce)');
+ const reduced=()=>!!G.Q4J?.state?.reduce||quiet.matches||D.body.classList.contains('ui57-still');
+ // One isolated actor per lesson. Only the lesson's own draw loop drives the sample.
+ function demo(canvas){
+  const c=canvas.getContext('2d'),actor20={};
+  canvas.width=384;canvas.height=192;c.scale(2,2);
+  let last='',cue=false;
+  return (kind,age,still=reduced())=>{
+   const walk=kind==='move',dash=kind==='dash',rush=kind==='skill';
+   const duration=walk?24:dash?9:rush?16:13;
+   const f=still?({move:11,attack:5,skill:6,dash:4})[kind]:Math.floor(age*24)%(duration+12);
+   const key=kind+f+still;
+   if(last===key)return cue;
+   const p=clamp(f/duration,0,1),stride=walk?p:dash?Math.min(1,.12+p):rush?clamp((p-.12)*3.7,0,1):0;
+   const x=walk||dash?32+109*stride:rush?31+55*stride:77;
+   cue=f<duration;
+   c.clearRect(0,0,192,96);
+   c.save();c.translate(x,82);
+   const ready=G.Q73Rig?.draw(c,{i:0,skin:'original',evo:false,face:1,actor20,poseOnly:true,
+    move:cue?(walk?'run':kind):'idle',time:f/24,cycle:(f%12)/12,progress:p,step:0,height:75,span:68,still});
+   c.restore();
+   if(!ready)return cue;
+   last=key;
+   // Tint only the figure, keeping its original ink and proportions.
+   c.save();c.globalCompositeOperation='source-atop';c.fillStyle='#a3feca41';c.fillRect(0,0,192,96);
+   c.globalCompositeOperation='destination-over';
+   const ink=(d,fill,edge,w=2)=>{
+    const path=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(path)}
+    if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke(path)}
+   };
+   if(walk){
+    c.beginPath();c.ellipse(141,82,31,9,0,0,2*pi);c.strokeStyle='#c3ffa1';c.lineWidth=3;c.stroke();
+    if(f<14)ink('M119 35L137 35L137 28L155 42L137 56L137 48L119 48Z','#fbd785','#1b1712');
+   }else if(dash){
+    if(f>=4&&f<16)ink('M119 64L73 49L81 59L20 38L30 54L3 55L31 79L45 73L99 80L87 71Z','#ff681a','#ffc664');
+    if(f<18){
+     ink('M25 56L17 68L25 80M49 59L42 68L49 77M70 60L64 68L70 75',null,'#ffca85',3);
+     ink('M8 43L116 61L116 74L8 91Z','#bf2818de','#ff795a');
+    }
+   }else{
+    const hit=p>.23&&p<.67;
+    c.globalCompositeOperation='source-over';
+    c.save();c.translate(hit?154:147,51);c.rotate(hit?.18:0);
+    ink('M-8 32L-7 -10L8 -10L7 32Z','#845232','#21140d');
+    for(const r of [22,12,4]){
+     c.beginPath();c.arc(0,0,r,0,2*pi);c.fillStyle=r===12?'#ffd286':'#aa341d';c.fill();
+     c.strokeStyle='#301709';c.lineWidth=2;c.stroke();
+    }
+    c.restore();
+    if(hit){
+     ink('M83 17Q175 28 116 80Q150 35 83 17Z',rush?'#8fffdd':'#ffae5a','#fff5c4');
+     ink('M127 45L146 31L141 47L163 51L140 55L148 72L126 56L111 63L119 51L110 35Z','#fff7c4','#ff973c');
+    }
+   }
+   c.globalCompositeOperation='destination-over';
+   ink('M9 84L122 83M125 83L177 85',null,'#cbe39f82',1.5);
+   if((dash||rush)&&stride>0&&(stride<1||rush&&f<9)){
+    c.translate(x,0);
+    ink('M-18 39L-84 45L-10 45M1 55L-89 62L-6 61M-19 70L-64 75L-15 75','#affece');
+   }
+   c.restore();
+   return cue;
+  };
+ }
  function start(done){
   if(active)return false;
   const root=D.createElement('dialog'),prevent=new AbortController(),signal=prevent.signal;
   const prev=D.activeElement;
   root.id='train14';root.setAttribute('aria-label','Sân tập lò đúc');
   root.innerHTML=`<style>${css}</style><canvas class="pit14" aria-hidden="true"></canvas>
-    <div class="speaker14"><canvas width="248" height="248" aria-hidden="true"></canvas><article>
+    <div class="brief14"><div class="speaker14"><canvas width="248" height="248" aria-hidden="true"></canvas><article>
       <div class="voice14"><span>CHÚ SÁU</span><i></i></div><span class="line14"></span></article></div>
+      <canvas class="sample14" aria-hidden="true"></canvas></div>
     <button type="button" class="skip14" aria-keyshortcuts="Escape"><i>Esc</i><span>Bỏ qua</span></button>
     <header aria-live="polite" aria-atomic="true"><div class="steps14"><span>LÒ ĐÚC</span> <i></i><i></i><i></i></div><div class="goal14"></div></header>
     <button type="button" class="pad14" aria-label="Kéo để di chuyển hoặc dùng WASD">
@@ -107,12 +187,14 @@
   const find=s=>root.querySelector(s),pad=find('.pad14'),stick=find('.pad14 span'),
     btnJ=find('[data-key="j"]'),btnK=find('[data-key="k"]'),skip=find('.skip14');
   if(G.Q27Skip&&D.documentElement.dataset.scene14==='train'&&!G.Q14Story?.previewing){
+   find('.brief14').classList.add('launch14');
    skip.querySelector('span').textContent='Bỏ qua · Vào trận F';
    skip.title='Bỏ qua hướng dẫn, nhận một kèo hạng F (1 buổi)';
   }
   const pit=find('.pit14'),c=pit.getContext('2d',{alpha:false}),face=find('.speaker14 canvas').getContext('2d');
   const bg=image('v10-private/forge.webp?v=1402'),sau=image('v10-private/sau-pixel.png'),idle=image('v10-private/team15/duy.png');
-  const still=!!G.Q4J?.state?.reduce||G.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const sample=find('.sample14'),show=demo(sample);
+  let still=reduced(),since=0;
   const touch=G.matchMedia('(pointer:coarse), (max-width:740px)').matches;
   let time=0,last=0,frame,step=0,hits=0,swing=0,swung=false,combo=0,cycle=0,dir=1,run=0,flash=0,dash=0,dx=1,dy=0,
     cooldown=0,warn=0,redDelay=0,stun=0,over=0,freeze=0,go=0,landing=0,foil=0,tx=.68;
@@ -124,7 +206,7 @@
   const voice=s=>find('.line14').textContent=s;
   const goal=s=>find('.goal14').textContent=s;
   function progress(i){
-   step=i;
+   step=i;since=time;
    [...root.querySelectorAll('.steps14 i')].forEach((node,k)=>node.className=k===i?'lit14':k<i?'past14':'');
    btnJ.classList.toggle('lit14',i===1);btnK.classList.toggle('lit14',i===2);
    if(!i){voice('Duy, tới gõ cửa thằng nồi cơm kia coi!');goal(touch?'Kéo cần tới vòng phấn':'WASD · Tới vòng phấn')}
@@ -152,6 +234,7 @@
    active=null;cancelAnimationFrame(frame);prevent.abort();
    if(ownAudio&&audio)audio.close().catch(()=>{});
    if(root.open)root.close();root.remove();prev?.focus?.({preventScroll:true});
+   G.Q37Nha?.(sample);
    if(!silent&&typeof done==='function')done(skipped?'skip':undefined);
   }
   active=close;D.body.append(root);root.showModal();root.tabIndex=-1;root.focus({preventScroll:true});
@@ -240,7 +323,7 @@
     progress(1);blip(440,730,.1);dir=1;
    }
    if(step===1&&closeEnough!==!!foil){
-    foil=+closeEnough;
+    foil=+closeEnough;since=time;
     if(!foil){goal('Lại gần nồi hơn');voice('Xa vầy, con tính đánh bằng niềm tin hả?')}
     else if(hits||time>2){voice('Gõ mạnh vô! Nó bị lãng tai.');goal((touch?'Giữ Đánh':'Giữ J để đánh')+' · '+hits+'/3')}
    }
@@ -488,6 +571,13 @@
   }
   function paint(){
    const t=still?0:time;
+   if(step<3){
+    const action=step===2?'dash':step===1&&foil?'attack':'move';
+    const cue=show(action,step===2?(warn?2.05-warn:.78):time-since,still);
+    pad.classList.toggle('cue14',action==='move'&&cue);
+    btnJ.classList.toggle('cue14',action==='attack'&&cue);
+    btnK.classList.toggle('cue14',action==='dash'&&warn>0&&cue);
+   }
    c.save();c.lineJoin='round';c.lineCap='round';
    if(!still&&flash>.086)c.translate(Math.sin(t*122)*flash*12,0);
    backdrop(t);pot(t);player(t);
@@ -499,10 +589,10 @@
   function loop(ms){
    if(active!==close)return;
    const dt=last?clamp((ms-last)/1000,0,.05):.016;last=ms;
-   if(!D.hidden){tick(dt);if(active!==close)return;paint()}
+   if(!D.hidden){still=reduced();tick(dt);if(active!==close)return;paint()}
    frame=requestAnimationFrame(loop);
   }
   progress(0);frame=requestAnimationFrame(loop);return true;
  }
- G.Q14Train=Object.freeze({start,get active(){return !!active},stop(){active?.(true)}});
+ G.Q14Train=Object.freeze({start,demo,get active(){return !!active},stop(){active?.(true)}});
 })();

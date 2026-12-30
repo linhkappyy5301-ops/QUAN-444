@@ -33,10 +33,10 @@
   current={el,kind,room:Q4.spec};
   expiry=setTimeout(clear,ms);
  }
- function meteor(phase,reward,seconds){
+ function meteor(phase,reward,seconds,leftHP){
   if(phase==='fall')send('meteor','fire790','meteor','Đài 444  /  Khẩn','Sao Băng Xé Trời','Săn trong '+seconds+' giây · +'+reward+' xu',2050);
   if(phase==='won')send('meteor','gold790','meteor','Săn thành công','Bắt được sao!','Đã nhận +'+reward+' xu',2500);
-  if(phase==='fled')send('meteor','','meteor','Hết giờ săn','Sao đã vụt qua','Tiếp tục hợp đồng',2500);
+  if(phase==='fled')send('meteor','','meteor','Hết giờ săn',leftHP?'Còn '+leftHP+' máu':'Sao đã vụt qua','Tiếp tục hợp đồng',3000);
  }
  // Đợt phục kích được quyết định khi dựng phòng. Chờ dựng xong mới báo.
  function route(id,bonus){

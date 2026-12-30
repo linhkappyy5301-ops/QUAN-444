@@ -288,7 +288,7 @@ function q4WaveLine(s){
 }
 function q4StageClear(){let s=Q4.spec;if(!s)return true;return !Q4.spawns.length&&!Q4.waves.length&&enemies.every(e=>e.dead)&&found>=s.needC&&archive.length>=s.needS&&(!s.boss||!!boss?.dead)}
 function q4Need(){let s=Q4.spec,alive=enemies.filter(e=>!e.dead).length+Q4.spawns.length+Q4.waves.reduce((a,w)=>a+w.length,0);
- if(alive)return 'Hạ nốt '+alive+' dị thể trong ải';if(s&&found<s.needC)return 'Thu tiêu bản '+found+'/'+s.needC;if(s&&archive.length<s.needS)return 'Quét dấu vết '+archive.length+'/'+s.needS;return ldGoal()}
+ if(alive)return 'Hạ nốt '+alive+' dị thể trong ải';if(s&&found<s.needC)return 'Thu tiêu bản '+found+'/'+s.needC;if(s&&archive.length<s.needS)return 'Thu dấu vết '+archive.length+'/'+s.needS;return ldGoal()}
 function q4Advance(){
  if(q4Final())return;
  const c=party[active],before=c.hp;

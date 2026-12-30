@@ -28,13 +28,13 @@
  const btn=(id,label,cls='',off=false,attrs='')=>'<button type="button" data-do="'+id+'" class="'+cls+'" '+(off?'disabled ':'')+attrs+'>'+label+'</button>';
  const face=i=>'<img data-face82="'+i+'" src="'+portraitURL72(i)+'" alt="">';
  const actor=(i,cls='')=>'<img data-actor82="'+i+'" class="actor82 '+cls+'" alt="" src="'+(G.Q444Skins?.standing?.(i)||QPortrait1421.stand(i))+'">';
- const art=id=>id==='mom'?'<img alt="" src="assets/boss.png">':'<canvas width="320" height="320" data-frame788="'+P.hunts[id].art+'" aria-hidden="true"></canvas>';
+ const art=id=>'<canvas width="480" height="480" data-frame788="'+P.hunts[id].art+'" aria-hidden="true"></canvas>';
  const beast='bao-luc-va-nghe-thuat';
  const preview=(id,big=false)=>'<canvas data-look82="'+id+'" width="'+(big?560:250)+'" height="370" aria-hidden="true"></canvas>';
  const meter=(n,m)=>'<i class="track82" aria-hidden="true"><i style="width:'+Math.min(100,100*n/m)+'%"></i></i>';
  const label=(a,b)=>'<div class="label82"><b>'+a+'</b><span>'+b+'</span></div>';
  const action=(id,title,disabled=false)=>btn(id,title+(disabled?'':icon('next')),'go82',disabled);
- const hint={win:'Ra cổng cuối để nhận thưởng.',gem:'Nhặt tiêu bản sáng dọc đường.',kill:'Tính quái hạ được trong hợp đồng.',scan:'Quét vật chứng hoặc lọ xanh.'};
+ const hint={win:'Ra cổng cuối để nhận thưởng.',gem:'Lại gần lọ sáng để tự nhặt.',kill:'Tính quái hạ được trong hợp đồng.',scan:'Nhặt vật chứng hoặc lấy mẫu quái rơi.'};
  const next=()=>G.Q75.order.find(i=>!hero(i));
  let pane='day',lead=0,specimen='hoa',prize='',owner=0,returnTo=null;
  book.id='missions82';book.setAttribute('aria-labelledby','title82');
@@ -100,7 +100,7 @@
  }
  function skills(){
   const joined=hero(lead),both=P.hasSecond(lead),ready=P.buyable(lead),earned=P.state.done>P.used;
-  const advice=both?'Có thể dùng cả hai chiêu.':!earned?'Làm thêm 1 nhiệm vụ ngày hoặc tuần.':LD.coins<P.price?'Còn thiếu '+(P.price-LD.coins)+' xu.':'Đủ điều kiện mở chiêu thứ hai.';
+  const advice=both?'Đã mở cả hai ô.':!earned?'Xong 1 việc ngày hoặc tuần để lấy lượt mở.':LD.coins<P.price?'Còn thiếu '+(P.price-LD.coins)+' xu.':'Đủ điều kiện mở chiêu thứ hai.';
   const body=[0,1].map(j=>{
    const id=P.equipped(lead,j),item=C.samples[id],locked=!joined||j===1&&!both;
    const style=G.Q18Book?.id(lead,j),special=style&&style!=='original';
@@ -114,7 +114,7 @@
    page(label('Chọn nhân vật',joined?(both?'2/2 ô':'1/2 ô'):'Chưa gia nhập')+crew()+
     '<div class="list82">'+body+'</div><div class="chest82"><div>'+
     (!joined?'<b>Chưa mở nhân vật</b><p>'+G.Q75.progress(lead)+'</p>':both?'<b>Tiêu bản hiếm</b><p>Thay tối đa 1 chiêu.</p>':
-     '<b>Còn '+credits()+' lượt mở</b><p>1 việc ngày hoặc tuần = 1 lượt.</p>')+
+     '<b>Còn '+credits()+' lượt mở</b><p>Mỗi nhiệm vụ cho 1 lượt.</p>')+
      '</div>'+(!joined?action('team','Xem đội'):both?action('hunt','Chọn mẫu'):action('unlock','Mở · '+P.price+' xu',!ready))+'</div>');
  }
  function hunt(){
@@ -139,7 +139,7 @@
  }
  const foot=()=>pane==='prizes'?'Trang phục · '+tally(P.outfits())+' đã mở · Đủ điều kiện sẽ tự nhận.':
   pane==='day'||pane==='week'?'Làm hợp đồng · Tự nhận quà'+(P.used<cast.length?' · '+credits()+' lượt mở ô I':''):
-  ({skills:'Mở riêng cho từng người. Chiêu đã mở được giữ vĩnh viễn.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để dùng chiêu đã chọn.'})[pane];
+  ({skills:'Mở vĩnh viễn từng ô cho mỗi người.',hunt:'Mỗi người gắn 1 mẫu. Gỡ ra để dùng chiêu đã chọn.'})[pane];
  function render(message='',focus=''){
   if(!book.open)return;
   book.dataset.page=pane;
@@ -147,6 +147,8 @@
   for(const b of book.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===pane));
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp?v=1402)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
+  if(pane==='skills')G.QKhu1436?.show(desk.querySelector('.cast82'),[...desk.querySelectorAll('.cast82 [data-do]')],lead,n=>act('hero'+n));
+  if(pane==='prizes')G.QKhu1436?.show(desk.querySelector('.owners85'),[...desk.querySelectorAll('.owners85 [data-do]')],owner,n=>act('p-hero-'+n));
   for(const cv of desk.querySelectorAll('[data-look82]'))G.Q444Skins.rewardPreview?.(cv,cv.dataset.look82,cv.width>300&&'duo');
   G.Q78Album?.illustrate(desk);
   note.textContent=P.storageError?'Máy hết chỗ lưu. Chưa ghi được thay đổi.':message||(G.Q30Gon?.on?'':foot());
@@ -195,7 +197,7 @@
   if(code==='unlock'&&P.unlock(lead)){
    msg='Đã mở '+C.base(lead,1)+' cho '+cast[lead]+'.';G.Q59Sound?.play('bell');
   }
-  if(code==='clear'&&P.equip(lead,P.state.gear[lead]?.slot,null))msg='Đã gỡ tiêu bản. Dùng lại chiêu đã chọn.';
+  if(code==='clear'&&P.equip(lead,P.state.gear[lead]?.slot,null))msg='Đã gỡ mẫu, khôi phục chiêu.';
   if(code.startsWith('put')&&P.equip(lead,+code.at(-1),specimen)){
    msg='Đã gắn '+C.samples[specimen].name+' cho '+cast[lead]+'.';pane='skills';G.Q59Sound?.play('bell');
   }

@@ -47,7 +47,7 @@ A_CONTRACTS.push(
 );
 S_CONTRACTS.push(
  ['Chợ đêm đóng lối','Săn dị thể',2,'sen','Một bầy quái vồ và ký sinh gây nhiễu phủ kín những quầy hàng bỏ hoang.',4,3,8],
- ['Tín hiệu trên mái bạt','Tiêu bản',2,'an','Quét đủ bốn vật chứng và phá vòng vây dị thể trước khi rút.',4,4,7],
+ ['Tín hiệu trên mái bạt','Tiêu bản',2,'an','Thu đủ bốn vật chứng và phá vòng vây dị thể trước khi rút.',4,4,7],
  ['Sân hàng bị chiếm','Săn dị thể',3,'hai','Tổ xạ thủ và hộ giáp giữ các trục hàng. Tận dụng vật cản rồi giải tỏa.',4,2,9],
  ['Hồ sơ bến số 7','Truy vết',3,'minh','Bằng chứng dị thể còn trong kho bỏ hoang. Xác minh mẫu và thu hồi tiêu bản.',5,3,7]
 );

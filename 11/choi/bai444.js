@@ -29,7 +29,7 @@ const SONGS=[
   hazTxt:'Dây pháo: lại gần là pháo tự châm, nổ lần lượt dọc theo dây.',tip:'Pháo nổ theo hàng từ chỗ nó đứng. Vòng đỏ lớn là chỗ lân sắp vồ xuống: chạy khỏi vòng.',
   cond:'Đêm 30 không người',desc:'Chợ hoa nửa đêm 30 vẫn sáng đèn nhưng không còn ai mua. Pháo nổ dù chẳng ai châm. Con lân ngoài sân múa một mình, trống không ai đánh.',
   mus:{bpm:124,sw:.06,root:41,sc:[0,2,4,7,9],prog:[0,3,4,0],dr:'four',ld:'bell',fx:'cowbell',g:.5}},
- {id:'saobang',title:'SAO BĂNG XÉ TRỜI!',zone:3,maps:['BẾN TRỜI RÁCH','BÃI CONTAINER CHÁY','HỐ SAO RƠI'],boss:'SAO BĂNG',bn:'Sao Băng',epi:'mảnh trời rơi xuống mà vẫn còn cháy',ai:'meteor',hp:1.12,hgt:122,col:'#ffb14a',col2:'#ff6a2a',
+ {id:'saobang',title:'SAO BĂNG XÉ TRỜI!',zone:3,maps:['BẾN TRỜI RÁCH','BÃI CONTAINER CHÁY','HỐ SAO RƠI'],boss:'SAO BĂNG',bn:'Sao Băng Xé Trời',epi:'mảnh trời rơi xuống mà vẫn còn cháy',ai:'meteor',hp:1.12,hgt:122,col:'#ffb14a',col2:'#ff6a2a',
   tiles:['#2a2420','#2f2823','#26201c','#322a24'],w:[['bat',3],['fly',2],['kim',2],['crawler',2]],haz:'meteor',
   hazTxt:'Sao rơi: vòng cam là chỗ sắp có mảnh sao rơi xuống.',tip:'Mưa sao bám theo bạn tới phút chót rồi mới khóa chỗ. Vạch dài là nó sắp xé ngang, để lại vệt lửa.',
   cond:'Trời rách một đường',desc:'Trời trên bến hàng rách một đường dài. Mảnh sao rơi xuống bãi container vẫn còn cháy, và nó hút sạch tín hiệu radio quanh đó.',

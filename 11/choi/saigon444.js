@@ -94,12 +94,11 @@ sprite=function(name,x,y,h,face=1,alpha=1,stretch=1){const e=SK.e;if(e&&!SK.draw
  return _sprite.apply(this,arguments)};
 const _label=label;
 label=function(x,y,z,s,col,n){const e=SK.e;if(e&&e.sgName&&typeof s==='string'&&OLDNAMES.has(s.toUpperCase()))s=e.sgName;return _label.call(this,x,y,z,s,col,n)};
-// Quét: dị thể mới ghi vào hồ sơ riêng, không tặng thẻ của dị thể cũ cùng kiểu AI.
-const _scan=scan;
-scan=function(){const hid=[];let fresh=[];try{for(const e of enemies)if(e.sg&&!e.dead&&e.qKind){hid.push([e,e.qKind]);if(dist(e,player)<160&&!S.seen[e.sg])fresh.push(e.sg);e.qKind=null}}catch(err){}
- const r=(()=>{try{return _scan.apply(this,arguments)}finally{for(const [e,k] of hid)e.qKind=k}})();
- try{if(fresh.length&&mode==='play'){for(const id of fresh)S.seen[id]=(S.seen[id]||0)+1;save();toast('HỒ SƠ DỊ THỂ MỚI · '+[...new Set(fresh)].map(id=>MON[id].name).join(' / ')+' (bản nháp)')}}catch(err){}
- return r};
+// Street species have their own dossier and never award their base AI's card.
+function recordStreet(id){
+ if(!MON[id]||S.seen[id])return false;
+ S.seen[id]=1;save();return true
+}
 // Thẻ trên bảng HUD/khu: tên map hiện trên pill như ải thường (Q4_THEMES đã đăng ký).
-G.Q4SG={PK,MAPS,MON,ACT,PROP,USABLE,AI2TYPE,state:S,img,pool,CHANCE,FORCE};
+G.Q4SG={recordStreet,PK,MAPS,MON,ACT,PROP,USABLE,AI2TYPE,state:S,img,pool,CHANCE,FORCE};
 })();

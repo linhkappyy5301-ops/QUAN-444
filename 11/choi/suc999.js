@@ -216,7 +216,7 @@ const pct=x=>Math.round(x*100)+'%';
 const DESC=[
  [{name:'Đột kích Huyết Sắt',tag:'U · Lao',text:'Lao tới địch xa nhất, gây 170% công (Quái 260%) và choáng. Gần như bất tử khi lao.',meta:'25 EN · hồi 6 giây'},
   {name:'Giáng Trảo',tag:'I · Nhảy',text:'Giáng xuống địch mạnh nhất, 200% công (Quái 260%) và choáng. Miễn thương khi bay, sau đó tăng công 2 giây.',meta:'22 EN · hồi 5 giây',extra:l=>'Cuồng Huyết ×'+String(2+.25*(l-1)).replace('.',',')}],
- [{name:'Triệu hồi dị thể',tag:'U · Gọi',text:'Gọi dị thể đã quét đánh cùng 10 giây. Mỗi địch nó hạ hồi 12 HP.',meta:'32 EN · hồi 12 giây'},
+ [{name:'Triệu hồi dị thể',tag:'U · Gọi',text:'Gọi dị thể đã ghi đánh cùng 10 giây. Mỗi địch nó hạ hồi 12 HP.',meta:'32 EN · hồi 12 giây'},
   {name:'Đổi dị thể',tag:'I · Đổi',text:'Chọn dị thể cho lần gọi tới. Mỗi cấp: Triệu hồi +4% sức mạnh, −4% hồi chiêu.',meta:'Miễn phí'}],
  [{name:'Thạch Anh Trắng',tag:'U · Tinh thể',text:'Trắng: khiên, đóng băng. Tím: nổ 145% công. Xanh: hồi 22 HP, bắn 80% công.',meta:'22 EN · hồi 8 giây'},
   {name:'Đổi tinh thể',tag:'I · Đổi',text:'Đổi Trắng → Tím → Xanh. Mỗi cấp: Thạch Anh +4% sức mạnh, −4% hồi chiêu.',meta:'Miễn phí'}],

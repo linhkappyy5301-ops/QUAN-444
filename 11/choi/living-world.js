@@ -29,7 +29,7 @@ Q4.onEnter.push(enterResidents);
 const accounts={
  'chu-bay':['Lướt để tránh đòn khi thấy vệt đỏ.'],
  'co-tu':['Nhặt hộp máu khi cần hồi phục.'],
- 'be-ti':['Quét mẫu để mở thêm hồ sơ quái.'],
+ 'be-ti':['Đánh trúng quái là có hồ sơ mới.'],
  'ong-sau':['Đứng ngoài vùng đỏ trước khi phản công.'],
  'ba-ve-chai':['Thu tiêu bản để đủ chỉ tiêu trước khi về cổng.'],
  'anh-dai':['Giữ nút đánh để nối đòn.']

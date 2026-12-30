@@ -78,7 +78,9 @@
    burst(e.x,e.y,'#ffe99a',32);ring(e.x,e.y,'#88fff9',135,.52);
    for(const f of [523,784,1047])sound(f,.43,'sine',.035);
   }else sound(390,.5,'triangle',.04);
-  G.Q79News?.meteor(r.phase,r.reward);
+  const part=e.hp>0&&e.hp<e.max?100*e.hp/e.max:null;
+  r.leftHP=part===null?'':part<1?'<1%':part>99?'>99%':Math.round(part)+'%';
+  G.Q79News?.meteor(r.phase,r.reward,undefined,r.leftHP);
  }
  // Register only in combat queries. The objective list, minimap, kill quota,
  // drops, exit predicate and wave scheduler all retain their original roster.
@@ -115,6 +117,17 @@
   }
   return false;
  };
+ // A dash can clear a marked circle entirely before the impact tick.
+ // Contact() still owns the 120 ms limit, invulnerability and one award per dash.
+ function inside(w,e){
+  return !!(player&&e&&visible(e,player)&&w.points.some(p=>
+   dist(player,p)<=w.radius&&Q76Danger.open(p,player)));
+ }
+ function onDash(){
+  if(!r?.warn||r.story22||!available()||player.z>38)return;
+  r.warn.evader=null;
+  if(inside(r.warn,r.entity))r.warn.evader=player;
+ }
  function fight(dt){
   const e=r.entity;
   if(r.strike&&(r.strike.age+=dt)>.36)r.strike=null;
@@ -127,12 +140,14 @@
   if(r.warn){
    const w=r.warn;w.left-=dt;
    if(w.left>0)return;
-   r.warn=null;r.strike={...w,age:0};
+   r.warn=null;r.strike={points:w.points,radius:w.radius,nova:w.nova,age:0};
    const rest=1.52-.08*r.rank-(hot?.35:0);
    r.rest=Math.max(.6,rest/(q4Challenge()?.tempo||1));
    sound(92,.23,'sawtooth',.043);
    for(const p of w.points)burst(p.x,p.y,'#ffae67',9);
-   if(visible(e,player)&&w.points.some(p=>dist(player,p)<=w.radius&&Q76Danger.open(p,player))){
+   const caught=inside(w,e);
+   if(!caught&&w.evader===player&&!r.story22&&player.dash>0)G.Q76Beat?.contact();
+   if(caught){
     if(r.story22){if(!(player.inv>0||player.dash>0)){r.rescue22=true;player.inv=1}}
     else hurt(w.nova?27:22);
    }
@@ -204,8 +219,41 @@
   if(fill){ctx.fillStyle=fill;ctx.fill()}
   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
  }
+ // Black cut lines, ivory teeth. A falling blow closes inwards;
+ // a nova opens towards the rim. No expanding damage radius.
+ function teeth(x,y,radius,k,nova,late){
+  const reduce=G.Q4J?.state?.reduce;
+  const at=reduce ? .92 : nova ? .61+.39*k : 1.30-.30*k;
+  const n=nova?8:4;
+  ctx.lineCap='round';ctx.lineJoin='miter';
+  for(let i=0;i<n;i++){
+   const t=TAU*i/n,dx=Math.cos(t),dy=Math.sin(t);
+   const u=radius*at*dx,v=radius*at*dy*ID;
+   ctx.save();ctx.translate(x+u,y+v);
+   ctx.rotate(Math.atan2(dy*ID,dx)+(nova?0:Math.PI));
+   ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-8,-5);ctx.lineTo(-5,0);ctx.lineTo(-8,5);ctx.closePath();
+   ctx.strokeStyle='#1a0e0a';ctx.lineWidth=3.5;ctx.stroke();
+   ctx.fillStyle=late?white:nova?'#ffb841':'#ff6443';ctx.fill();
+   ctx.restore();
+  }
+  if(!nova){
+   // The tip stops above the ground target. Only project during the tell.
+   const lift=reduce?25:23+(1-k)*55;
+   ctx.save();ctx.translate(x+lift*.45,y-lift);ctx.rotate(.42);
+   ctx.beginPath();ctx.moveTo(0,12);ctx.lineTo(-6,0);ctx.lineTo(-2,-9);ctx.lineTo(0,-5);
+   ctx.lineTo(4,-17);ctx.lineTo(6,-1);ctx.closePath();
+   ctx.lineWidth=3.5;ctx.strokeStyle='#230e09';ctx.stroke();ctx.fillStyle=late?white:'#f97636';ctx.fill();
+   ctx.restore()
+  }
+ }
+ function beat(w){
+  // The cue must wait for a thaw or stun to wear off with the attack itself.
+  const e=r.entity,rate=e.frozen>0 ? .4 : e.stun>0 ? .65 : 1;
+  return w.left<=(G.Q76Beat?.rules.window??.12)*rate&&inside(w,e)&&
+    player.z<=38&&!(player.inv>0||player.dash>0||dashCD>0)&&party[active]?.energy>=18;
+ }
  function warning(w,fire){
-  const f=fire?w.age/.36:1-w.left/w.duration;
+  const f=fire?w.age/.36:1-w.left/w.duration,late=!fire&&beat(w);
   for(const p of w.points){
    const [x,y]=pr(p.x,p.y),radius=w.radius*IZOOM;
    ctx.save();
@@ -218,14 +266,9 @@
     }
     ellipse(x,y,radius,radius*ID,white,3,'#ff753462');
    }else{
-    Q76Danger.disc(p.x,p.y,w.radius,hot,f);
-    // Nova flows out from the visitor. Falling rocks converge on static marks.
-    for(let j=0;j<4;j++){
-     const a=Math.PI*j/2,L=w.nova?w.radius-11+(10*f):w.radius+16-12*f;
-     const q=pr(p.x+Math.cos(a)*L,p.y+Math.sin(a)*L,1);
-     box(q[0]-2,q[1]-2,4,4,white);
-    }
-    gleam(x,y,8,gold);
+    Q76Danger.disc(p.x,p.y,w.radius,w.nova?'#ff953c':'#ff4d34',f,0,false,
+      visible(r.entity,player)&&Q76Danger.open(p,player));
+    teeth(x,y,radius,f,w.nova,late);
    }
    ctx.restore();
   }
@@ -307,16 +350,18 @@
   const e=r.entity,t=r.age,portrait=VH>VW;
   const accent=r.phase==='fled'?ice:r.remaining<=6||r.warn?hot:gold;
   const cx=Math.round(VW/2),y=Math.round(VH*(portrait?.56:.74));
-  const intro=r.phase==='hunt'&&t<2.3&&!r.warn,fighting=r.phase==='hunt'&&!intro;
-  const title=r.phase==='fall'?'SAO BĂNG XÉ TRỜI':intro?headline:
-   r.phase==='won'?'LỤM SAO!  +'+r.reward+' XU':r.phase==='fled'?'HẾT GIỜ · SAO CHUỒN RỒI!':
-   r.warn?(r.warn.nova?'LÙI KHỎI VÒNG':'NÉ VỆT ĐỎ'):e.awake?'SAO BĂNG':'ĐÁNH ĐỂ SĂN';
+  const intro=r.phase==='hunt'&&t<2.3&&!r.warn&&!r.cycle,fighting=r.phase==='hunt'&&!intro;
+  const caption=r.phase==='fall'?'SAO BĂNG XÉ TRỜI':intro?headline:
+   r.phase==='won'?'LỤM SAO!  +'+r.reward+' XU':r.phase==='fled'?(r.leftHP?'HẾT GIỜ · CÒN '+r.leftHP+' MÁU':'SAO ĐÃ VỤT QUA'):
+   r.warn?(beat(r.warn)?'LƯỚT NGAY':r.warn.nova?'NỔ SAO · LÙI RA':'SAO RƠI · NÉ NGANG'):
+   r.strike?.nova?'NỔ SAO':r.strike?'SAO RƠI':r.cycle&&r.rest>0?'ĐÁNH NGAY':
+   e.awake?'SAO BĂNG':'ĐÁNH ĐỂ SĂN';
   const small=U4.touch&&!portrait&&VH<460;
   const size=portrait?18:small?14:16;
   ctx.save();
   ctx.font='bold '+size+'px QUI, Arial, sans-serif';
   ctx.textBaseline='middle';ctx.textAlign='center';
-  const limit=small?310:Math.min(390,VW-26),w=fighting?(portrait?260:227):Math.min(limit,Math.ceil(ctx.measureText(title).width)+(intro?92:46));
+  const limit=small?310:Math.min(390,VW-26),w=fighting?(portrait?260:227):Math.min(limit,Math.ceil(ctx.measureText(caption).width)+(intro?92:46));
   const x=Math.round(cx-w/2),h=size+17;
   ctx.globalAlpha=r.active?1:Math.min(1,(2.5-t)*3);
   box(x-2,y-h/2+2,w+4,h-4,ink);box(x,y-h/2,w,h,'#100f1bf7');
@@ -334,7 +379,7 @@
    ctx.strokeStyle=accent;ctx.beginPath();ctx.arc(ox,oy,10,-TAU/4,TAU*(clamp(r.remaining/LIMIT,0,1)-.25));ctx.stroke();
    gleam(ox,oy,5,accent);
   }
-  ctx.fillStyle=white;globalThis.V10Ink.title(ctx,title,cx+(r.active&&r.phase==='hunt'?-10:11),y-2,w-(r.phase==='hunt'?87:38));
+  ctx.fillStyle=white;globalThis.V10Ink.title(ctx,caption,cx+(r.active&&r.phase==='hunt'?-10:11),y-2,w-(r.phase==='hunt'?87:38));
   if(r.phase==='hunt'){
    ctx.textAlign='right';ctx.fillStyle=accent;
    ctx.fillText(Math.ceil(r.remaining)+'s',x+w-11,y-2);
@@ -358,7 +403,7 @@
   }
   return result;
  };
- G.Q64Meteor={get active(){return !!r?.active&&r.room===Q4.spec&&ordinary()},get state(){return r},force:()=>begin(false),
+ G.Q64Meteor={onDash,get active(){return !!r?.active&&r.room===Q4.spec&&ordinary()},get state(){return r},force:()=>begin(false),
   story22:()=>!Q4.clear&&begin(true),
   release22(){if(r?.story22)leave()}};
 })();

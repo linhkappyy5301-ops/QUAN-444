@@ -21,7 +21,7 @@
   [ // Khứa Dũng
    pair('Ống Kính Thép','Cứ ảnh thứ 4 trúng địch nổ flash quanh mục tiêu: 60% công, choáng 0,5 giây.',
         'Tiết Kiệm Pin','Mỗi ảnh chụp trúng địch hồi 4 EN.'),
-   pair('Chớp Nhanh','Giảm 35% thời gian chờ giữa hai lần quét bằng E.',
+   pair('Chớp Nhanh','Giảm 35% thời gian chờ làm mới dấu khi đánh liên tục.',
         'Phản Quang','Bị đánh trúng thì chớp flash, choáng địch quanh mình 1 giây (chờ 4 giây).'),
    pair('Phim Dài','Dị thể ở lại thêm 4 giây; khi còn dị thể, Dũng hồi 1% máu mỗi giây.',
         'Ảnh Hộ Thân','Dùng chiêu tốn EN tạo khiên đỡ 1 đòn trong 3 giây.'),
@@ -45,7 +45,7 @@
   [ // Thiện Tori
    pair('Dao Nảy','Phi dao trúng địch nảy sang 1 địch gần (tầm 160) với 60% công.',
         'Phi Liên Hoàn','Rút ngắn 18% thời gian hồi đòn phi dao.'),
-   pair('Điểm Huyệt','Địch có dấu dao hoặc dấu quét chịu thêm 27% và khựng 0,3 giây mỗi lần trúng.',
+   pair('Điểm Huyệt','Địch có dấu dao hoặc dấu ảnh chịu thêm 27% và khựng 0,3 giây mỗi lần trúng.',
         'Tĩnh Tâm','Đánh trúng địch có dấu hồi 4 EN.'),
    pair('Nhẹ Tay','Hoàn 12 EN sau mỗi lần dùng chiêu tốn EN.',
         'Phản Dao','Bị đánh trúng thì phi trả 2 dao (120% công) vào kẻ gần nhất (chờ 2 giây).'),
@@ -302,16 +302,11 @@
   const value=period(c);
   return active>=2&&c===party[active]&&right(0)&&live()?value*.82:value;
  };
- const check=scan;
- scan=function(){
-  const start=ready(1)&&scanCD<=0;
-  const result=check.apply(this,arguments);
-  if(start&&ready(1)&&scanCD>0){
-   if(left(1)){scanCD*=.65;cut(active,1,0)}
-   if(right(1)&&targets(player,160).some(e=>e.marked>0))player.inv=Math.max(player.inv,.4);
-  }
-  return result;
- };
+ // The passive mark has the same recovery for Dũng as the former camera action.
+ function markDelay(show){
+  if(ready(1)&&left(1)){if(show)cut(active,1,0);return .9*.65}
+  return .9
+ }
  // Extend the existing collision-stepped approach, not the melee hitbox.
  const find=basicTarget75,press=attack;
  basicTarget75=function(i){
@@ -344,5 +339,5 @@
    return true
   }catch{return false}
  }
- G.QBranch992=Object.freeze({trees,hit,rush,cut});
+ G.QBranch992=Object.freeze({trees,hit,rush,cut,markDelay});
 })();

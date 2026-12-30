@@ -65,7 +65,10 @@ async function check(browser,slow){
   }else{
    for(const [i,id] of suits.entries()){
     const hero='#doi75 [data-hero="'+i+'"]';
-    if(!await p.locator(hero).isVisible())await tap('#doi75All');
+    if(!await p.locator(hero).isVisible()){
+     const area=await p.evaluate(i=>Q75.regions.findIndex(z=>z.heroes.includes(i)),i);
+     await p.selectOption('#doi75Region',String(area));
+    }
     await tap(hero);await tap('#doi75Dress');
     await tap('#skin444 [data-skin="'+id+'"]');
     await p.waitForFunction(()=>['skinHuman444','skinQuai444'].every(k=>{

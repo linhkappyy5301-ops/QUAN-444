@@ -27,6 +27,8 @@
   // Respect longer invulnerability from a transformation or a recent wound.
   armed=player.inv>0&&!drill?null:player;
   at=gameTime;
+  // Record the threatened position before movement, never sample a drawn halo.
+  if(armed&&!drill)G.Q64Meteor?.onDash?.();
  }
  function contact(){
   if(mode!=='play'||armed!==player||player.dash<=0||player.z>38||

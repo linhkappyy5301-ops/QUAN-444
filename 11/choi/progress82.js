@@ -6,14 +6,14 @@
  const weekly=[
   {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:1500},
   {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:900},
-  {k:'mark',n:6,t:'Quét rồi hạ 6 quái',hint:'Quét gần quái rồi đánh khi dấu còn sáng.',xu:1200}
+  {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Đánh trúng là có dấu trong 5 giây.',xu:1200}
  ];
  const weekChest={xu:2500};
  const targets82={
-  hoa:{name:'Hoa Huyết',rank:'S',art:'hoa',n:2,how:'Đánh dấu rồi hạ 2 con khi dấu còn sáng.',where:'Hẻm, chợ hoặc cống từ hạng E.'},
+  hoa:{name:'Hoa Huyết',rank:'S',art:'hoa',n:2,how:'Đánh trúng rồi hạ 2 con khi dấu còn sáng.',where:'Hẻm, chợ hoặc cống từ hạng E.'},
   mom:{name:'Mồm Cống',rank:'S',art:'boss',n:2,how:'Hạ trùm Mồm Cống 2 lần.',where:'Hợp đồng săn trùm hạng S.'},
   randen:{name:'Rắn Đen',rank:'S',art:'snake',n:2,how:'Hạ Rắn Đen 2 lần ở hạng S.',where:'Đĩa 444 · Rắn Đen Freestyle!'},
-  meteor:{name:'Sao Băng',rank:'S+',art:'meteor',n:1,how:'Hạ Sao Băng trong 30 giây.',where:'Sao rơi trên phố từ hạng D.'},
+  meteor:{name:'Sao Băng Xé Trời',rank:'S+',art:'meteor',n:1,how:'Hạ trong 30 giây trên phố.',where:'Sao rơi trên phố từ hạng D.'},
   thanchet:{name:'Thần Chết Không Miệng',rank:'S+',art:'reaper',n:1,how:'Hạ trùm hạng S khi đang tiến hóa.',where:'Đĩa 444 · Thần Chết Không Có Miệng!'}
  };
  const ids=Object.keys(targets82);
@@ -114,13 +114,13 @@
   ['rap-deo-vai',1,2,1,'người','Mở Khứa Dũng để nhận áo Chợ Tắt Đèn.',()=>+hero(1)],
   ['dieu-ca-nguoc-gio',2,2,1,'người','Mở Phương Linh để nhận áo Chợ Tắt Đèn.',()=>+hero(2)],
   ['hip-hop',0,0,3,'kèo','Xong 3 kèo Săn ảnh, Đào B3 hoặc Làm thêm.',()=>G.Q72Life?.favors?.()],
-  ['dung-may',1,0,3,'mẫu','Quét 3 tiêu bản trong hợp đồng.'],
+  ['dung-may',1,0,3,'mẫu','Thu 3 vật chứng hoặc mẫu quái rơi trong hợp đồng.'],
   ['linh-bang',2,0,6,'lọ','Nhặt 6 tiêu bản trong hợp đồng.'],
   ['hac-hoa',0,1,2,'kèo','QUÁI! lêDUY dẫn đội thắng 2 hợp đồng.'],
   ['dung-hao',1,1,4,'chuyến','Giao cơm thành công 4 chuyến.',()=>G.Q72Life?.deliveries?.()],
   ['linh-hoa',2,1,14,'quái','Linh dẫn đội hạ 14 dị thể.'],
   ['qua-tai',0,2,12,'quái','Hạ 12 dị thể khi QUÁI! lêDUY đang hóa quái.'],
-  ['dung-long',1,2,9,'quái','Dũng dẫn đội hạ 9 quái còn dấu quét.'],
+  ['dung-long',1,2,9,'quái','Dũng dẫn đội hạ 9 quái còn dấu.'],
   ['linh-loi',2,2,14,'lần','Linh ra chiêu tốn năng lượng 14 lần.'],
   [legends.guard,0,3,2,'dị bản','Hoàn thành tuyến Rách Dị Bản. Quyền sở hữu cũ được giữ nguyên.'],
   [legends.fury,0,3,2,'kèo S','QUÁI! lêDUY dẫn đội, hóa quái và đạt Frenzy ×4.'],
@@ -351,7 +351,8 @@
   return a&&validSlot(i,a.slot)&&got(a.id)?{slot:a.slot,id:a.id}:null;
  });
  const equipped=(i,j)=>validSlot(i,j)&&s.gear[i]?.slot===j&&got(s.gear[i].id)?s.gear[i].id:null;
- const eligible=()=>ldAccepted&&ldContract&&Q4.spec&&!Q4.spec.practice&&!G.Q59Tap?.active&&
+ const eligible=()=>ldAccepted&&ldContract&&Q4.spec&&!Q4.spec.practice&&!Q4.spec.gate22&&!Q4.spec.arena999&&!G.Q59Tap?.active&&
+  !ldContract.practice&&!ldContract.arena999&&!ldContract.gate22&&!G.Q18Practice?.active&&
   !G.Q80Training?.active&&!G.Q76Beat?.training&&!G.Q444StreetHub?.active;
  const fighting=()=>mode==='play'&&!ldRewarded&&eligible();
  let init=true;

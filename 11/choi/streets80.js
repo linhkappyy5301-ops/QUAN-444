@@ -16,9 +16,9 @@
  };
  const actions={
   dash:['LƯỚT','Lướt qua mũi tên để hồi lượt lướt và 18 năng lượng.','#93f8c9',6],
-  echo:['QUÉT XA','Quét trên dấu sóng để lộ quái xa trong tầm nhìn.','#bdaaff',7],
+  echo:['SÓNG XA','Đứng trên dấu sóng để lộ quái ở xa.','#bdaaff',7],
   aid:['CỨU HỘ','Vào dấu cộng để lấy khiên và ngắt cú cắn gần sạp.','#a7f3a2',12],
-  lookout:['ĐÀI CAO','Quét ở đài để kéo quái bay xuống và đánh dấu bầy.','#9cdaff',7],
+  lookout:['ĐÀI CAO','Đứng trên đài để kéo quái bay xuống và đánh dấu bầy.','#9cdaff',7],
   vent:['CHẮN ĐẠN','Đứng trên cửa xả để chặn một viên đạn và hồi sức.','#76f2e9',3],
   frost:['HƠI LẠNH','Đạp van rồi dụ quái vào vòng hơi lạnh để đóng băng.','#94e8ff',9],
   arc:['CẦU DAO','Đạp cầu dao rồi rời vòng điện. Dụ quái vào để gây choáng.','#ffd175',9]
@@ -127,13 +127,8 @@
   e.stun=Math.max(e.stun||0,t);
   e.marked=Math.max(e.marked||0,3);
  }
- // Let normal scans, evidence, archive and album input resolve first.
- const baseScan=scan;
- scan=function(){
-  const r=current(),ready=r&&!r.wait&&(r.id==='echo'||r.id==='lookout')&&
-    scanCD<=0&&activeRoom()&&standing(r);
-  const out=baseScan.apply(this,arguments);
-  if(!ready||r!==current()||mode!=='play'||!(scanCD>0))return out;
+ // The plate emits a pulse on its own while occupied, on its existing cooldown.
+ function pulsePlate(r){
   const high=r.id==='lookout',radius=high?390:310;
   let count=0;
   for(const e of enemies){
@@ -142,12 +137,10 @@
    e.marked=Math.max(e.marked||0,6);count++;
   }
   if(count){
-   if(!targets(player,160).length)toast('QUÉT XA · ĐÁNH DẤU ×'+count);
-   G.Q75?.scanned();
+
    reward(r,'ĐÁNH DẤU ×'+count,radius);
   }
-  return out;
- };
+ }
  // A competing cast always wins. Once a warning is downgraded to a safe
  // pulse it cannot turn dangerous again, even if the encounter disappears.
  function competing(){
@@ -190,7 +183,8 @@
   r.wait=Math.max(0,r.wait-dt);
   if(!r.wait){
    const h=party[active];
-   if(r.id==='arc'||r.id==='frost')plate(r,dt,inside);
+   if(inside&&(r.id==='echo'||r.id==='lookout'))pulsePlate(r);
+   else if(r.id==='arc'||r.id==='frost')plate(r,dt,inside);
    else if(inside&&r.id==='dash'&&player.dash>0){
     dashCD=Math.min(dashCD,player.dash+.02);
     h.energy=Math.min(100,h.energy+18);

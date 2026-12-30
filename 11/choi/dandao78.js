@@ -72,6 +72,11 @@
    (last?'':'<button type="button" data-tour="next" class="primary788">Tiếp '+next+'</button>')+
    '</div></div>';
   layer.querySelector('h3').textContent=s.title;
+  if(G.QThu1436){
+   const im=doc.createElement('div');im.className='tour1436';
+   layer.querySelector('#topic788').before(im);
+   G.QThu1436.mini(im,steps.length===1?'danh':['truyen','gio','pho','muc'][i]);
+  }
   position();reflow();
   layer.querySelector('.primary788, [data-tour=go]')?.focus({preventScroll:true});
  }

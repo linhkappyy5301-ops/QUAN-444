@@ -23,8 +23,28 @@
  function glow(g,x,y,r,a){
    g.save();g.globalAlpha*=sat(a);g.globalCompositeOperation='screen';g.drawImage(lamp,x-r,y-r,2*r,2*r);g.restore()
  }
- let hull,tail,fin,first=null,lit=false;
+ let moon,hull,tail,fin,first=null,lit=false;
  function build(){
+  moon=tile(360,360,g=>{
+    g.translate(180,180);
+    const rand=rng(701),m=g.createRadialGradient(0,0,68,0,0,180);
+    m.addColorStop(0,'#65a3b59e');m.addColorStop(.35,'#39548f73');m.addColorStop(1,'#34365300');
+    box(g,-180,-180,360,360,m);
+    disk(g,0,0,76,'#cdd8ca');g.clip();
+    const grad=g.createLinearGradient(-19,-77,23,73);
+    grad.addColorStop(0,'#fff0bd');grad.addColorStop(.36,'#c4d0b7');grad.addColorStop(.69,'#7da1a5');grad.addColorStop(1,'#5c616d');
+    disk(g,0,0,74,grad);
+    for(let i=0;i<123;i++){
+      const x=rand()*150-75,y=rand()*140-70,r=rand()**3*19+1;
+      disk(g,x,y,r,i%3?'#133e4d1b':'#fbe3b525')
+    }
+    for(let j=-76;j<76;j++)for(let i=-76;i<76;i++){
+      const n=sin(j*.21+i*.15)+cos(j*.32-i*.13)+sin(j*.26+i*.04);
+      if((i+j)%2&&n+rand()*2>2)box(g,i,j,1,1,'#18344c3f');
+      else if(rand()>.78)box(g,i,j,1,1,'#fff1c847');
+    }
+    for(let i=0;i<28;i++)box(g,-95+rand()*110,rand()*100-37,rand()*104,1+rand()*2,'#2d2a4829')
+  });
   const edge='#100e13',iron='#302932',brass='#b68b5a';
   hull=tile(326,182,g=>{
     const rand=rng(444);g.translate(6,95);g.lineJoin='round';
@@ -116,17 +136,24 @@
    const u=still?3.1:max(0,t-first);
    if(!lit&&u>1.35){lit=true;msg('lights')}
    const left=max(s.edge||0,w*.15)+max(10,w*.014);
-   // The ochre sun painted in the district is the only disc in the sky.
-   // Keep the hull against the light, away from the chimney peaks and title.
-   const right=vert?w*.99:Math.min(w*.78,x-124*scale);
-   const room=max(48,right-left);
-   const X=left+room*.52,Y=vert?max(91,h*.221):h*.175;
-   const k=min(room/467,vert?min(w*.0011,h*.0009):min(h*.00101,w*.000575));
-   const r=k*145,drift=Math.max(0,room*.5-k*224);
-   const sx=left+room*.5+drift*(.70*sin(.31*u-.78)-.23*(1-ease(u/4.7)));
+   const right=vert?w*.98:min(w*.70,x-190*scale);
+   const room=max(65,right-left);
+   const r=min(room*.38,vert?min(w*.179,h*.123):min(h*.15,w*.11));
+   const X=vert?left+room*.51:max(w*.401,left+room*.45);
+   const Y=vert?max(h*.2,63+r):h*.187;
    g.save();g.setTransform(g.canvas.width/w,0,0,g.canvas.height/h,0,0);
-   glow(g,X,Y,r*2.4,.42);
-   swimmer(g,sx,Y+.08*r*cos(u*.79),k,u,.99);
+   const sky=g.createLinearGradient(0,0,0,h*(vert?.392:.49));
+   sky.addColorStop(0,'#08101fea');sky.addColorStop(.4,'#0c21378f');sky.addColorStop(.78,'#25213730');sky.addColorStop(1,'#171b3300');
+   box(g,0,0,w,h*.52,sky);
+   g.globalAlpha=.89;g.drawImage(moon,X-r*2.37,Y-r*2.37,r*4.74,r*4.74);
+   for(let j=0;j<14;j++){
+     const a=(j*79.83+u*3.3)%(4*r);
+     box(g,X-2*r+a,Y+r*(.64+.4*sin(j*18)),r*(.42+sin(j)*.31),1+(j%3),'#43283035');
+   }
+   const k=min(room/485,vert?min(w*.00108,h*.00092):min(h*.00113,w*.000685));
+   const sx=max(left+224*k,min(right-206*k,X+.1*r+r*(.34*sin(.31*u-.78)-.28*(1-ease(u/4.7)))));
+   swimmer(g,sx,Y+.076*r+.088*r*cos(u*.79),k,u,.99);
+   g.globalAlpha=1;
    for(let i=0;i<40;i++){
     const p=(u*.081+i*.736)%1, z=(i*53.8%97)/97;
     const x0=X+(z-.44)*r*3.5, y0=Y+(p-.41)*r*2.42;

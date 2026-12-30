@@ -1,6 +1,6 @@
 /* 9.9.9c · Tỉ lệ chiều cao nhân vật.
    Một bảng duy nhất cho cả trong trận lẫn giao diện. Đơn vị: chiều cao QUÁI! lêDUY dạng người = 1.
-   Bộ ba theo bản đã duyệt (ảnh dãy phòng gốc): Duy 1, Dũng .933 (kể cả mũ), Linh .96.
+   Bộ ba trong giao diện tính từ đế giày tới đỉnh đầu: Duy 172, Dũng 167, Linh 165.
    Thiện, Khang, Dacol cùng lấy đế giày làm mốc. Phụ kiện không làm co người.
    - Trong trận: bọc actor57, phóng nhỏ/lớn quanh bàn chân để skin cao đúng bằng bản gốc.
    - Giao diện: ảnh đứng của skin được cắt sát hình (bỏ khoảng trống trong suốt) như ảnh gốc,
@@ -8,7 +8,7 @@
 (()=>{
 'use strict';
 const G=globalThis;
-const RATIO=[1,.933,.96,.977,.988,1,G.Q20Clock.height(6,false)/75,180/172,G.QEpicHeight(8)/75,G.QEpicHeight(9)/75];
+const RATIO=[1,167/172,165/172,.977,.988,1,G.Q20Clock.height(6,false)/75,180/172,G.QEpicHeight(8)/75,G.QEpicHeight(9)/75];
 const BASE=75; // px, Duy dạng người trong trận
 const NAMES=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & U Nhi','Giấc Mơ Có Thật'];
 // Chiều cao đo được (đỉnh đầu → đế giày, px) của tư thế đứng trong trận, trước khi chỉnh.

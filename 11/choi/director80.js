@@ -6,46 +6,46 @@
  const G=globalThis, key='q444-director-80';
  const templates={
   F:[
-   ['sweep','Dọn hẻm','Hạ từng tốp, nhặt tiêu bản rồi ra cổng.',[]],
-   ['salvage','Thu hồi','Theo dấu xanh. Nhặt tiêu bản, dọn đường về.',[]],
-   ['specimen','Tìm mẫu','Đến lọ xanh, quét mẫu rồi dọn đường về.',[]]
+   ['sweep','Dọn hẻm','Hạ quái, nhặt tiêu bản rồi ra cổng.',[]],
+   ['salvage','Thu hồi','Theo dấu xanh, nhặt tiêu bản và dọn đường.',[]],
+   ['specimen','Tìm mẫu','Đến gần lọ xanh và dọn đường về.',[]]
   ],
   E:[
-   ['shell','Phá giáp','Vòng sau Mai Sắt. Trúng điểm yếu thêm 1 tiêu bản.',[], 'plate'],
-   ['dive','Đón cú bổ','Đánh Dơi lúc bổ xuống để kiếm thêm 1 tiêu bản.',[], 'wing'],
-   ['feint','Dụ phản đòn','Chờ Chó Sắt vồ hụt, đánh trả lấy 1 tiêu bản.',[], 'counter']
+   ['shell','Phá giáp','Đánh sau lưng Mai Sắt để lấy 1 tiêu bản.',[], 'plate'],
+   ['dive','Đón cú bổ','Đánh Dơi lúc bổ nhào để lấy 1 tiêu bản.',[], 'wing'],
+   ['feint','Dụ phản đòn','Chó Sắt vồ hụt, đánh trả lấy 1 tiêu bản.',[], 'counter']
   ],
   D:[
-   ['track','Truy vết','Lần theo hai dấu chân. Coi chừng dưới đất.', ['trace'],'tunnel'],
-   ['roof','Rà mái tôn','Đến máy thu. Coi chừng đòn từ trên cao.', ['listen'],'sky'],
-   ['breach','Mở đường','Giữ trạm tiếp sóng. Lách qua lưng giáp sắt.', ['guard'],'plate']
+   ['track','Truy vết','Theo hai dấu chân. Coi chừng dưới đất.', ['trace'],'tunnel'],
+   ['roof','Rà mái tôn','Đến máy thu, né đòn trên cao.', ['listen'],'sky'],
+   ['breach','Mở đường','Giữ trạm, lách sau giáp sắt.', ['guard'],'plate']
   ],
   C:[
-   ['relay','Giữ trạm','Đứng trong vòng. Hạ Sứa trước khi phá giáp.', ['guard'],'link'],
-   ['guide','Hộ tống','Đến đón cư dân, dẫn ra cổng. Né đạn tỉa.', ['guide'],'sight'],
-   ['search','Lần dấu','Theo dấu chân, cảnh giác cả trên lẫn dưới.', ['trace'],'sky']
+   ['relay','Giữ trạm','Giữ vòng, hạ Sứa trước khi phá giáp.', ['guard'],'link'],
+   ['guide','Hộ tống','Dẫn dân ra cổng, né đạn tỉa.', ['guide'],'sight'],
+   ['search','Lần dấu','Theo dấu chân, né đòn cả trên lẫn dưới.', ['trace'],'sky']
   ],
   B:[
-   ['aid','Giải cứu','Sau đợt đầu, đến bên cư dân trước khi bị lây.', ['aid'],'pursuit'],
-   ['evac','Sơ tán','Nghe tiếng kêu, đón người rồi dẫn ra cổng.', ['evac'],'counter'],
-   ['contain','Ngăn lây','Có xác sống. Giữ trạm phát cảnh báo sau đợt đầu.', ['alarm'],'tunnel']
+   ['aid','Giải cứu','Sau đợt đầu, cứu dân trước khi bị lây.', ['aid'],'pursuit'],
+   ['evac','Sơ tán','Theo tiếng kêu, dẫn dân ra cổng.', ['evac'],'counter'],
+   ['contain','Ngăn lây','Sau đợt đầu, giữ trạm báo động. Coi chừng xác sống.', ['alarm'],'tunnel']
   ],
   A:[
-   ['supply','Cấp điện','Nạp hai trạm. Né chuẩn để tiết kiệm EN.', ['power','guard']],
+   ['supply','Cấp điện','Nạp hai trạm. Né chuẩn để giữ EN.', ['power','guard']],
    ['extract','Mở lối thoát','Dẫn dân qua hẻm, giữ EN để nạp hai trạm.', ['guide','power']],
    ['patrol','Tuần tra','Tìm dấu chân, dành EN kích hoạt hai trạm.', ['trace','power']]
   ],
   S:[
-   ['pulse','Sóng ngược','Đổi vòng theo tín hiệu. Lệch nhịp bị hụt EN.', ['pulse','power']],
-   ['static','Mất liên lạc','Mở máy thu rồi giữ hai vòng khi nhiễu sóng.', ['listen','pulse']],
-   ['blackout','Đêm mất điện','Nạp trạm, chuyển vòng. Kịp nhịp được thêm tiêu bản.', ['power','pulse']]
+   ['pulse','Sóng ngược','Đổi vòng đúng nhịp để giữ EN.', ['pulse','power']],
+   ['static','Mất liên lạc','Mở máy thu, giữ hai vòng lúc nhiễu.', ['listen','pulse']],
+   ['blackout','Đêm mất điện','Nạp trạm, đổi vòng kịp lúc để thêm tiêu bản.', ['power','pulse']]
   ]
  };
  const ranks=Object.fromEntries(Object.entries(templates).map(([rank,rows])=>
   [rank,rows.map(([id,name,hint,tasks,first])=>({id,name,hint,tasks,first,
-   detail:rank==='S'?'Giữ mỗi vòng 3 giây để lấy 2 tiêu bản. Xong cả hai trong 18 giây được thêm 2 tiêu bản.':
-    rank==='A'?'Trạm tự rút 24 EN khi còn đủ 42 EN. Né chuẩn trước khi nạp để khỏi tốn EN. Hết lực vẫn nạp được nếu ở lại vòng.':
-    id==='aid'?'Đánh ngắt cú cắn để cứu người. Nếu không kịp, thu mẫu tại chỗ.':''}))]));
+   detail:rank==='S'?'Giữ mỗi vòng 3 giây. Xong cả hai được 2 tiêu bản, thêm 2 nếu kịp 18 giây.':
+    rank==='A'?'Còn ít nhất 42 EN, trạm tự rút 24 EN để nạp nhanh. Né chuẩn để nạp miễn phí. Hết EN vẫn nạp chậm.':
+    id==='aid'?'Đánh ngắt cú cắn. Trễ thì thu mẫu tại chỗ.':''}))]));
  const config={
   // Leading pairs, with ranks and district preferences. Remaining slots
   // use the district's own cart or melee roster, never a second healer.
@@ -344,8 +344,8 @@
    for(const e of enemies)if(!e.dead&&dist(e,p)<215&&visible(e,p)){
     e.marked=Math.max(e.marked,4);e.stun=Math.max(e.stun,1.25);
    }
-   ring(p.x,p.y,'#91ffd5',215,.56);notice('Trạm phát sóng · Choáng dị thể gần đó');
-  }else if(t.kind!=='aid')notice('Đã xong · '+taskTitles[t.kind],1.6);
+   ring(p.x,p.y,'#91ffd5',215,.56);notice('Trạm phát sóng · Quái gần bị choáng');
+  }else if(t.kind!=='aid')notice('Xong · '+taskTitles[t.kind],1.6);
  }
  const step=update,oldClear=q4StageClear,nextWave=q4NextWave,nav=u4NavTarget,need=q4Need;
  const waveLine=q4WaveLine;
@@ -367,7 +367,7 @@
   if(t?.wait){
    t.wait=false;
    if(t.kind!=='alarm')resident(t);
-   notice(t.kind==='alarm'?'Có nguồn lây · Giữ trạm phát!':'Có người kêu cứu!');
+   notice(t.kind==='alarm'?'Có lây nhiễm · Giữ trạm!':'Có người kêu cứu!');
   }
   return true;
  };

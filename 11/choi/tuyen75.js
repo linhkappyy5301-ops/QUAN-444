@@ -18,7 +18,7 @@
  const NEED={linh:2,scans:2,clean:3,rites:3,voices:3};
  const number=(a,max)=>Number.isInteger(a)&&a>=0?Math.min(max,a):0;
  const state=LD.roster75={
-  v:1,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,NEED.clean),
+  v:1,auto1437:true,joined:ids([0,...ids(old?.joined)]),clean:number(old?.clean,NEED.clean),
   rites:number(old?.rites,NEED.rites),scans:number(old?.scans,NEED.scans),voices:ids(old?.voices).slice(0,NEED.voices),
   main:old?.main,bench:ids(old?.bench).slice(0,2),hong11:number(old?.hong11,3),khoi11:number(old?.khoi11,5),
   takes139:number(old?.takes139,3),stars139:number(old?.stars139,3)
@@ -68,10 +68,10 @@
  recruitLinh();
  // scans counts won contracts. Repair a missing roster entry without replaying rewards.
  // Older builds dropped valid scans (evidence, blocked line of sight, a second tab).
- // Four wins plus any recorded scan prove the old requirement was already met.
+ // Only apply the legacy repair to saves made before automatic sightings.
  const scanned11=()=>(Array.isArray(LD.discovered)?LD.discovered.length:0)+(G.Q444Next?.scans?.().length||0);
  const restoredDung=unlocked(2)&&!unlocked(1)&&
-  (state.scans>=NEED.scans||number(LD.completed,99)>=NEED.linh+NEED.scans&&scanned11()>0);
+  (state.scans>=NEED.scans||!old?.auto1437&&number(LD.completed,99)>=NEED.linh+NEED.scans&&scanned11()>0);
  if(restoredDung)join(1);
  const order=Object.freeze([2,1,8,9,7,3,6,4,5]);
  if(joined27!==state.joined.length)ldSave();
@@ -91,24 +91,24 @@
  const trio=()=>unlocked(1)&&unlocked(2);
  const conditions=[
   'Người đầu tiên của Xuân Về.',
-  'Có Linh rồi thắng 2 kèo, kèo nào cũng quét trúng ít nhất 1 lần.',
-  'Thắng 2 kèo săn để Linh gia nhập đội.',
+  'Mở Linh rồi thắng 2 kèo có đánh trúng quái hoặc nhặt vật chứng.',
+  'Thắng 2 kèo săn.',
   'Đủ Xuân Về, thắng 3 kèo liền không trúng đòn.',
-  'Đủ Xuân Về, Dũng dẫn đội và dùng Triệu hồi trong 3 kèo thắng.',
-  'Đủ Xuân Về, thắng kèo có tiến hóa với 3 đội trưởng khác nhau.',
-  'Cứu Bé Hồng trong Rách Dị Bản, rồi thắng 3 kèo C, B, A hoặc S.',
-  'Có đủ Xuân Về, thắng 5 kèo hạng A/S có tiến hóa.',
-  'Thắng 3 kèo hạng D trở lên. Mỗi kèo quét trúng và dùng ít nhất một chiêu.',
-  'Sử thi · Thắng 3 kèo hạng D trở lên. Mỗi kèo tiến hóa ít nhất một lần.'
+  'Đủ Xuân Về. Dũng dẫn đội, Triệu hồi và thắng 3 kèo.',
+  'Đủ Xuân Về. Tiến hóa và thắng với 3 đội trưởng khác nhau.',
+  'Cứu Bé Hồng ở Rách Dị Bản, rồi thắng 3 kèo từ hạng C.',
+  'Đủ Xuân Về, thắng 5 kèo từ hạng A có tiến hóa.',
+  'Thắng 3 kèo từ hạng D có dùng chiêu. Mỗi kèo đánh trúng quái hoặc nhặt vật chứng.',
+  'Sử thi · Thắng 3 kèo từ hạng D, mỗi kèo đều tiến hóa.'
  ];
  function progress(i){
   if(unlocked(i))return 'Đã mở';
   if(i===8)return state.takes139+'/3 cảnh đã quay';
   if(i===9)return state.stars139+'/3 lần thức tỉnh';
   if(i===6)return G.Q11?.rescued()?state.hong11+'/3 kèo C trở lên':'Cần cứu Bé Hồng ở dị bản';
-  if(i===7)return state.khoi11+'/5 kèo A/S có tiến hóa'+(!trio()?' · Cần đủ Xuân Về':'');
+  if(i===7)return state.khoi11+'/5 kèo từ hạng A'+(!trio()?' · Cần đủ Xuân Về':'');
   if(i===2)return wins()+'/'+NEED.linh+' kèo thắng';
-  if(i===1)return unlocked(2)?state.scans+'/'+NEED.scans+' kèo quét':'Cần mở Linh';
+  if(i===1)return unlocked(2)?state.scans+'/'+NEED.scans+' kèo thắng':'Cần mở Linh';
   if(!trio())return 'Cần đủ Xuân Về';
   if(i===3)return state.clean+'/'+NEED.clean+' kèo liền';
   if(i===4)return state.rites+'/'+NEED.rites+' kèo';
@@ -127,10 +127,10 @@
   let why='';
   if(!won)why=n<r.count?'Chuỗi đã ngắt':'Cần thắng kèo';
   else if(n===r.count){
-   if(i===1)why=unlocked(2)?'Quét trúng rồi thắng':'Cần mở Linh';
+   if(i===1)why=unlocked(2)?'Đánh trúng quái hoặc nhặt vật chứng rồi thắng':'Cần mở Linh';
    else if(i===6)why=G.Q11?.rescued()?'Cần hạng C trở lên':'Cần cứu Bé Hồng';
    else if(i>=8)why=!['D','C','B','A','S','S+'].includes(r.contract.rank)?'Cần hạng D trở lên':
-    i===9?'Cần tiến hóa':!r.scan&&!r.cast?'Cần quét trúng và dùng chiêu':!r.scan?'Cần quét trúng':'Cần dùng chiêu';
+    i===9?'Cần tiến hóa':!r.scan&&!r.cast?'Dùng chiêu. Đánh trúng quái hoặc nhặt vật chứng.':!r.scan?'Đánh trúng quái hoặc nhặt vật chứng':'Cần dùng chiêu';
    else if(!trio())why='Cần đủ Xuân Về';
    else if(i===3)why='Cần né mọi đòn';
    else if(i===4)why='Dũng dẫn đội và triệu hồi';
@@ -159,11 +159,11 @@
   const hunt=run;
   hunt.scan=true;
   if(!unlocked(2)||unlocked(1))return;
-  // The album and the scan both post feedback. Wait until both have finished.
+  // A pickup and the album may overlap this toast.
   // Support calls reuse the same notice, so repeat it once if it was covered.
-  const say=()=>{if(run===hunt&&playing()&&mode==='play')toast('Dũng · Đã quét. Thắng kèo này để tính '+(state.scans+1)+'/'+NEED.scans+'.')};
+  const say=()=>{if(run===hunt&&playing()&&mode==='play')toast('Dũng · Đã ghi. Thắng kèo này để tính '+(state.scans+1)+'/'+NEED.scans+'.')};
   queueMicrotask(say);
-  G.setTimeout?.(()=>{if(!/^Dũng · Đã quét/.test($('notice')?.textContent||''))say()},2400);
+  G.setTimeout?.(()=>{if(!/^Dũng · Đã ghi/.test($('notice')?.textContent||''))say()},2400);
  }
  function action(kind,i){
   if(!playing()||i!==run.lead)return;
@@ -214,10 +214,16 @@
   if(!won)return r.clean&&!unlocked(3)?'<div class="trail75">Thiện Tori · Chuỗi né đòn đã ngắt.</div>':'';
   const goals=order.filter(i=>!unlocked(i)&& (i<3||trio()));
   if(!goals.length)return '';
-  const labels=names;
-  const goal=goals[0]===2?'Linh · '+progress(2):goals[0]===1?'Dũng · '+progress(1)+' (quét trúng quái hoặc vật chứng rồi thắng)':
-   goals.map(i=>labels[i]+' '+progress(i)).join('　');
-  return '<div class="trail75" role="status">Chiêu mộ　'+goal+'</div>';
+  // The receipt takes one progress line. Keep the full breakdown in the
+  // match report, grouped by the same regions as the team picker.
+  const nearest=goals[0]<3?goals[0]:goals.reduce((a,b)=>tally(b)*quota[a]>tally(a)*quota[b]?b:a);
+  const hint=nearest===1?' · Đánh trúng quái hoặc nhặt vật chứng rồi thắng':'';
+  const line='<div class="trail75" role="status">Chiêu mộ · '+names[nearest]+' · '+progress(nearest)+hint+'</div>';
+  if(nearest<3||goals.length===1)return line;
+  return line+'<section class="areaGoals75" aria-label="Chiêu mộ theo khu">'+regions.map(z=>{
+   const group=z.heroes.filter(i=>goals.includes(i));
+   return group.length?'<p><strong>'+z.name+'</strong><br>'+group.map(i=>names[i]+' · '+progress(i)).join('<br>')+'</p>':'';
+  }).join('')+'</section>';
  }
  function choose(i,bench){
   if(!unlocked(i))return false;

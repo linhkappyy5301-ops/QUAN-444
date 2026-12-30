@@ -2,7 +2,7 @@
 // QUẬN 444 · UI "Hẻm Máy" (mobile touch layer). Loads LAST, after district25.js.
 // Wraps update/draw/updateHUD/ui/pause without editing earlier files. Reversible: remove this script + ui444.css.
 const U4={T:44,G:22,grid:false,stick:{id:null,x:0,y:0,ox:0,oy:0,mag:0},step:null,stepT:0,path:null,pathGoal:null,pathCB:null,
- combat:false,combatT:0,pin:null,expanded:false,expandAt:0,navPath:[],navAt:0,cells:null,cellsFor:null,info:null,ctxKind:'scan',touch:false};
+ combat:false,combatT:0,pin:null,expanded:false,expandAt:0,navPath:[],navAt:0,cells:null,cellsFor:null,info:null,ctxKind:'idle',touch:false};
 try{U4.grid=JSON.parse(localStorage.getItem('qt444-ui')||'{}').grid===true}catch(e){}
 function u4Save(){try{localStorage.setItem('qt444-ui',JSON.stringify({grid:U4.grid}))}catch(e){}}
 const u4$=id=>document.getElementById(id);
@@ -101,7 +101,7 @@ function u4Cancel(){U4.path=null;U4.pathCB=null;U4.pathGoal=null}
 // ---------- navigation / quest ----------
 function u4Nearest(list){let best=null,bd=1e9;for(let o of list){let d=dist(o,player);if(d<bd){bd=d;best=o}}return best}
 function u4ObjTarget(label){if(!player)return null;
- if(label==='Thu tiêu bản')return u4Nearest(crystals.filter(c=>!c.got));if(label==='Quét dấu vết')return u4Nearest(specimens.filter(s=>!s.got));
+ if(label==='Thu tiêu bản')return u4Nearest(crystals.filter(c=>!c.got));if(label==='Thu dấu vết')return u4Nearest(specimens.filter(s=>!s.got));
  if(label==='Hạ dị thể')return u4Nearest(enemies.filter(e=>!e.dead));if(label.startsWith('Hạ '))return boss&&!boss.dead?boss:null;return null}
 function u4Objectives(){return typeof ldObjective==='function'&&ldContract?ldObjective(ldContract,true):[]}
 function u4NavTarget(){
@@ -123,7 +123,7 @@ function u4NavTarget(){
   if(room.boss&&boss&&!boss.dead)return {t:boss,label:'Hạ '+(boss.name||'Mồm Cống'),goal:'Hạ '+(boss.name||'Mồm Cống')};
   if(remain)return {t:null,label:'Đợt dị thể',goal:'Đợt tới · '+remain+' dị thể'};
   if(found<room.needC)return {t:u4ObjTarget('Thu tiêu bản'),label:'Thu tiêu bản',goal:'Thu tiêu bản '+found+'/'+room.needC};
-  if(archive.length<room.needS)return {t:u4ObjTarget('Quét dấu vết'),label:'Quét dấu vết',goal:'Quét dấu vết '+archive.length+'/'+room.needS};
+  if(archive.length<room.needS)return {t:u4ObjTarget('Thu dấu vết'),label:'Thu dấu vết',goal:'Thu dấu vết '+archive.length+'/'+room.needS};
   return {t:null,label:'Cửa ải',goal:'Cửa ải chưa mở'};
  }
  return {t:EXIT,label:'Cổng thoát',goal:'Tới cổng thoát'};
@@ -133,28 +133,28 @@ function u4NavTarget(){
 function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.length*.19,evo=over>0,fx=n=>Math.round(n*10)/10;
  let he=(ch.role.split('·')[1]||'').trim();
  if(id==='attack'){let dmg=Math.round(c.atk*buff*(evo?1.8:1)),cd=basicPeriod95(c);
-  if(ch.key==='ghost')return {name:'Nanh Bạc',he,rows:['Sát thương '+dmg+' · Tầm 500 · 5 EN','Lowkey · Ngưng bắn 1,5 giây để nhân đôi đòn kế.','Mỗi phát trúng tích một dấu cho Siết Bóng, tối đa 3.']};
+  if(ch.key==='ghost')return {name:'Nanh Bạc',he,rows:['Sát thương '+dmg+' · Tầm 500 · 5 EN','Lowkey · Ngưng 1,5 giây, đòn kế ×2.','Mỗi phát trúng thêm 1 dấu Siết Bóng, tối đa 3.']};
   if(ch.key==='thien'||ch.key==='khang'){
    const dao=ch.key==='thien',split=!dao&&evo;
    const name=dao?(evo?'Én chớp':'Phi dao'):'Thả bướm';
-   const eff=dao?'Đánh dấu 3 giây để Xuyên ảnh từ xa.':'Ưu tiên hướng đang đi. Gieo bùa 4 giây rồi Lên đèn để kích nổ.';
+   const eff=dao?'Dấu 3 giây · Xuyên ảnh từ xa.':'Bắn theo hướng đi. Bùa giữ 4 giây, dùng Lên đèn để nổ.';
    return {name,he,rows:[split?'Sát thương '+Math.round(c.atk*buff*1.8*.68)+' × 3 luồng':'Sát thương '+dmg,
-    'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm 500',eff+(dao&&evo?' Điện giật lan sang một mục tiêu.':'')]};
+    'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm 500',eff+(dao&&evo?' Điện lan thêm 1 mục tiêu.':'')]};
   }
-  let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh quét':'Tên tinh thể',eff=active===0?'Đánh mọi dị thể trong tầm '+(evo?110:86)+' quanh hướng nhắm.':active===1?'Đạn ảnh đánh dấu dị thể 3 s (+25% sát thương nhận vào).':'Tên tinh thể tầm xa.'+(evo?' Tiến hóa: 3 tên, kết tinh địch 2,1 s.':' Tiến hóa: 3 tên + kết tinh.');
+  let name=active===0?'Đòn cận chiến':active===1?'Đạn ảnh':'Tên tinh thể',eff=active===0?'Đánh mọi quái phía trước.':active===1?'Đánh dấu 5 giây. Quái nhận thêm 25% sát thương.':(evo?'Bắn 3 tên, kết tinh địch 2,1 giây.':'Tiến hóa bắn 3 tên, kết tinh địch.');
   return {name,he,rows:['Sát thương '+dmg+(buffs.length?' (Flash ×'+buffs.length+')':'')+(evo?' · TIẾN HÓA ×1.8':''),'Hồi '+fx(cd)+' s · Tốn 5 EN · Tầm '+(active===0?(evo?110:86):500),eff]}}
- if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['Tốn 18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Né đúng lúc đòn tới, hồi 8 EN · Miễn sát thương 0,26 s',ch.key==='khang'?'Lướt thả bướm gieo bùa lên quái gần bên.':'Lướt theo hướng đang đi']};
- if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Nhảy đôi (chạm lần 2 trên không)','Đạn và đòn cận chiến trượt khi ở cao','Không tốn năng lượng']};
+ if(id==='dash')return {name:'Lướt',he:'Cơ động',rows:['18 EN · Hồi '+fx(.8*(ldHas('haste')?.72:1))+' s','Miễn sát thương 0,26 giây · Né chuẩn +8 EN',ch.key==='khang'?'Thả bướm gieo bùa lên quái gần.':globalThis.QHard991?.enabled?'Né chuẩn, đánh trả trong 2 giây để phá giáp.':'Kèo săn · Né chuẩn, đánh trúng trong 2 giây để hồi 10 EN.']};
+ if(id==='jump')return {name:'Nhảy',he:'Cơ động',rows:['Bấm lần hai trên không để nhảy đôi.','Lên cao tránh đạn và đòn cận chiến.','0 EN']};
  if(id==='over'){
   const form=duyForm994(active);
-  const bonus=ch.key==='ghost'?'QUÁI! lêDUY đánh cùng. Nanh Bạc lan sang một mục tiêu lân cận.':ch.key==='thien'?'Hóa én. Điện giật lan sang một mục tiêu.':
-   ch.key==='khang'?'Bướm tách 3 luồng, mỗi luồng gây 68% sát thương.':'';
+  const bonus=ch.key==='ghost'?'QUÁI! lêDUY đánh cùng. Nanh Bạc lan thêm 1 mục tiêu.':ch.key==='thien'?'Hóa én. Điện lan thêm 1 mục tiêu.':
+   ch.key==='khang'?'3 luồng bướm, mỗi luồng gây 68% sát thương.':'';
   return {name:form?.title||'Quá tải · '+ch.evolution,he,rows:[
    evo?'Đang '+(form?.name.toLowerCase()||'tiến hóa')+' · còn '+Math.ceil(over)+' s':'Tích '+Math.floor(charge)+'% · Đòn trúng '+Math.min(combatHits,4)+'/4',
-   'Kéo dài '+EVOTIME+' s · Sát thương ×1,8 · Tốc độ ×1,16',
-   bonus||(form?'Cần đầy thanh lực và 4 đòn trúng.'+(form.sixArms?' Ra chiêu để hiện sáu tay.':''):'Cần 100% năng lượng tiến hóa và 4 đòn trúng')]};
+   EVOTIME+' giây · Sát thương ×1,8 · Tốc độ ×1,16',
+   bonus||(form?'Cần đầy thanh lực và 4 đòn trúng.'+(form.sixArms?' Ra chiêu để hiện sáu tay.':''):'Đầy lực và đánh trúng 4 lần.')]};
  }
- if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[ldGear==='medkit'?(ldKitUsed?'Đã dùng trong hợp đồng này':'Chạm để hồi 35 HP ngay (1 lần)'):'Trang bị bị động, đang có hiệu lực',g.desc]}}
+ if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:ldGear==='medkit'?[ldKitUsed?'Đã dùng':'Hồi 35 HP một lần. Bấm dùng ngay hoặc tự dùng dưới 40% HP.']:['Đang có hiệu lực',g.desc]}}
  if(id.startsWith('sup')){
   const i=Number(id.slice(3)),spec=assists75[i];
   if(!spec||!supports().includes(i))return null;
@@ -162,10 +162,10 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
   return {name:chars[i].name+' · '+chars[i].support,he:(chars[i].role.split('·')[1]||'').trim(),
    rows:['Tầm '+spec.r+' · Hồi '+cd+' s'+(supportCD[i]>0?' · còn '+fx(supportCD[i])+' s':' · SẴN SÀNG'),spec.info]};
  }
- if(id==='act'){let k=U4.ctxKind;return {name:'Nút hành động',he:'Bối cảnh',rows:[k==='talk'?'Chạm: nói chuyện / mở cửa hàng':k==='gate'?'Chạm: tự đi vào cổng thoát':'Chạm: quét dấu vết, đánh dấu dị thể quanh mình','Sau khi dọn sạch ải, tới gần người dân để trò chuyện']}}
- if(id==='run')return {name:'Rút lui',he:'Hợp đồng',rows:['Giữ 1 s để bỏ hợp đồng và về menu','Không nhận thưởng hợp đồng này']};
+ if(id==='act'){let k=U4.ctxKind;return {name:'Hành động',he:'Bối cảnh',rows:[k==='talk'?'Nói chuyện hoặc mở cửa hàng.':k==='gate'?'Tự đi tới cổng thoát.':'Đến gần để nhặt vật chứng.','Dọn xong ải, gặp dân để trò chuyện.']}}
+ if(id==='run')return {name:'Rút lui',he:'Hợp đồng',rows:['Giữ 1 giây để rút về menu.','Bỏ kèo sẽ mất thưởng.']};
  return null}
-function u4ShowInfo(id,anchor){let d=u4SkillInfo(id),el=u4$('u4info');if(!d||!el)return;el.innerHTML='<div class="u4infoHead"><b>'+d.name+'</b><span>hệ: '+(d.he||'—')+'</span></div>'+d.rows.map(r=>'<p>'+r+'</p>').join('');el.classList.add('show');U4.info=id}
+function u4ShowInfo(id,anchor){let d=u4SkillInfo(id),el=u4$('u4info');if(!d||!el)return;el.innerHTML='<div class="u4infoHead"><b>'+d.name+'</b><span>'+(d.he||'')+'</span></div>'+d.rows.map(r=>'<p>'+r+'</p>').join('');el.classList.add('show');U4.info=id}
 function u4HideInfo(){let el=u4$('u4info');if(el)el.classList.remove('show');U4.info=null}
 
 // ---------- buttons ----------
@@ -233,7 +233,7 @@ function u4Btn(el,opts){
 function u4UseKit(){if(mode!=='play')return;let p=party[active];if(ldGear!=='medkit'){toast((LD_GEARS[ldGear]||{name:'TRANG BỊ'}).name.toUpperCase()+' · ĐANG CÓ HIỆU LỰC');return}if(ldKitUsed){toast('TÚI CỨU THƯƠNG ĐÃ DÙNG');return}if(p.hp>=p.maxhp){toast('HP ĐANG ĐẦY');return}const before=p.hp;p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;
  globalThis.Q1393HP?.record(p,before,'kit');
  burst(player.x,player.y,'#88e5bb',16);toast('TÚI CỨU THƯƠNG · +'+Math.round(p.hp-before)+' HP')}
-function u4Act(){if(mode!=='play')return;let k=U4.ctxKind;if(k==='talk')ldTryInteract(true);else if(k==='gate')u4Go(EXIT);else scan()}
+function u4Act(){if(mode!=='play')return;let k=U4.ctxKind;if(k==='gate')u4Go(EXIT);else scan()}
 
 // ---------- build DOM ----------
 function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
@@ -249,7 +249,7 @@ function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
  '<div id="u4lcdbar"><span id="u4lcdText"></span><span id="u4lcdMode"></span></div>'+
  '<div id="u4cluster">'+
   '<button class="u4b u4main" id="u4attack" aria-label="Đánh"><span>✦</span><small>ĐÁNH</small></button>'+
-  '<button class="u4b u4main" id="u4act" aria-label="Hành động"><span id="u4actIcon">▣</span><small id="u4actTxt">QUÉT</small></button>'+
+  '<button class="u4b u4main" id="u4act" aria-label="Hành động"><span id="u4actIcon">▣</span><small id="u4actTxt"></small></button>'+
   '<button class="u4b" id="u4dash" aria-label="Lướt"><span>»</span><small>LƯỚT</small></button>'+
   '<button class="u4b" id="u4jump" aria-label="Nhảy"><span>↑</span><small>NHẢY</small></button>'+
   '<button class="u4b" id="u4over" aria-label="Quá tải"><span>◈</span><small>QUÁ TẢI</small></button>'+
@@ -259,7 +259,7 @@ function u4Build(){if(u4$('u4'))return;let vp=u4$('viewport');if(!vp)return;
  '</div>';
  vp.appendChild(L);
  // minimap lives inside the expanded tracker
- let more=u4$('u4more');more.innerHTML='<div class="u4list" id="u4list"></div><div class="u4side"><div id="u4mapSlot"></div><div class="u4res" id="u4res"></div></div><div class="u4hint"><span class="hintTouch59">Vuốt lên để thu gọn · giữ mục tiêu để tự đi</span><span class="hintPC59">↑ ↓ chọn · Enter ghim · N tự đi · Esc đóng</span></div>';
+ let more=u4$('u4more');more.innerHTML='<div class="u4list" id="u4list"></div><div class="u4side"><div id="u4mapSlot"></div><div class="u4res" id="u4res"></div></div><div class="u4hint"><span class="hintTouch59">Vuốt lên thu gọn · Giữ mục tiêu để tự đi</span><span class="hintPC59">↑ ↓ chọn · Enter ghim · N tự đi · Esc đóng</span></div>';
  let mm=u4$('minimap');if(mm)u4$('u4mapSlot').appendChild(mm);
  u4Bind()}
 function u4Bind(){
@@ -391,7 +391,7 @@ function u4Bind(){
  })
 }
 // in-game confirm (browser confirm() is blocked in sandboxed previews)
-function u4AskRetreat(){if(!['play','pause'].includes(mode))return;ldModal('RÚT LUI?',ldContract?'HỢP ĐỒNG HẠNG '+ldContract.rank:'QUẬN 444','<p>Rời hợp đồng chưa hoàn thành và về menu. Không nhận thưởng của hợp đồng này; tiến trình đã lưu vẫn giữ nguyên.</p>',[['TIẾP TỤC CHIẾN ĐẤU',play],['RÚT VỀ MENU',menu]],'pause')}
+function u4AskRetreat(){if(!['play','pause'].includes(mode))return;ldModal('RÚT LUI?',ldContract?'KÈO '+ldContract.rank:'QUẬN 444','<p>Bỏ kèo sẽ mất thưởng. Tiến độ đã lưu vẫn còn.</p>',[['ĐÁNH TIẾP',play],['RÚT VỀ MENU',menu]],'pause')}
 // Stick CSS uses unscaled local pixels. Taps and projection stay in client coordinates.
 function u4StickBox(el){
  const r=el.getBoundingClientRect(),k=U4V.displayScale;
@@ -469,7 +469,7 @@ function u4KeepActorVisible(){
 // Routes, combat status and pins belong to a room, not to the next spawn.
 if(typeof Q4!=='undefined'&&Array.isArray(Q4.onEnter))Q4.onEnter.push(()=>{
  u4Cancel();U4.step=null;U4.pin=null;U4.navAt=0;U4.navSubject98=null;U4.navPath=[];
- U4V.cx=null;U4.combat=false;U4.combatT=0;U4.ctxKind='scan'
+ U4V.cx=null;U4.combat=false;U4.combatT=0;U4.ctxKind='idle'
 });
 function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=player;
  if(U4.step){let d=dist(p,U4.step);if(d<=Math.max(1.5,sp*dt*1.05)){if(clearAt(U4.step.x,U4.step.y,16)){p.x=U4.step.x;p.y=U4.step.y}U4.step=null}else return u4Steer(U4.step.x-p.x,U4.step.y-p.y,1)}
@@ -484,10 +484,11 @@ function u4GridStep(rx,ry,rm,dt,sp){let T=U4.T,tc=v=>Math.floor(v/T)*T+T/2,p=pla
 // combat state, context button, HUD
 function u4Frame(dt){let p=player,fight=enemies.some(e=>!e.dead&&dist(e,p)<230&&visible(p,e))||!!(boss&&boss.awake&&!boss.dead&&dist(boss,p)<420);
  if(fight){U4.combat=true;U4.combatT=2}else if(U4.combatT>0&&(U4.combatT-=dt)<=0)U4.combat=false;
- let near=globalThis.Q61?.canTalk()&&(ldNearby()||globalThis.Q4DEM?.nearResident()||globalThis.Q444LivingWorld?.nearResident()||globalThis.Q444Next?.nearPerson()),k=near&&!closestSample?'talk':closestSample?'sample':(nearExit&&ldReady())||(ldReady()&&dist(p,EXIT)<260)?'gate':'scan';U4.ctxKind=(k==='gate'||k==='scan')&&globalThis.Q78Album?.inReach()?'sample':k;
+ const near=globalThis.Q61?.canTalk()&&(ldNearby()||globalThis.Q4DEM?.nearResident()||globalThis.Q444LivingWorld?.nearResident()||globalThis.Q444Next?.nearPerson());
+ U4.ctxKind=near||globalThis.QGhostResidents?.nearTraining?.()?'talk':ldReady()&&dist(p,EXIT)<260?'gate':'idle';
  if(U4.expanded&&Date.now()-U4.expandAt>6000)u4Expand(false)}
 function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[active],L=u4$('u4');
- L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='scan');
+ L.classList.toggle('combat',U4.combat);L.classList.toggle('ctx',U4.ctxKind!=='idle');
  const form=duyForm994(active),ov=u4$('u4over');
  const label=form?.title||'Tiến hóa · '+chars[active].evolution;
  if(ov.getAttribute('aria-label')!==label)ov.setAttribute('aria-label',label);
@@ -497,7 +498,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
   u4$('u4attack').setAttribute('aria-description',u4SkillInfo('attack').rows[2]);
  }
  u4$('u4name').textContent=c.name+(over>0?' · '+(form?.upper||'TIẾN HÓA'):'');u4$('u4hp').style.width=clamp(c.hp/c.maxhp*100,0,100)+'%';u4$('u4hpTxt').textContent=Math.ceil(c.hp);u4$('u4en').style.width=clamp(c.energy,0,100)+'%';
- let ready=charge>=100&&combatHits>=4&&over<=0;u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
+ let ready=globalThis.QHoa1437?.ready()??(charge>=100&&combatHits>=4&&over<=0);u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
  ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?(form?.upper||'QUÁ TẢI'):globalThis.Q140Lenh?.meter()??(combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%');
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
  let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
@@ -521,9 +522,22 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
   b.style.setProperty('--hero',chars[i].color);b.style.setProperty('--cd',clamp(supportCD[i]/supportDelay(i),0,1));
   b.classList.toggle('cooling',supportCD[i]>0);b.querySelector('small').textContent=supportCD[i]>0?supportCD[i].toFixed(1)+'s':(i===0?chars[0].name:i===7?'HEAVEN':i===8?'An & U Nhi':i===9?'Giấc Mơ':chars[i].name.split(' ').pop());b.dataset.sup=i
  }
- let ak=U4.ctxKind,ai={talk:['☏','NÓI'],sample:['▣','QUÉT'],gate:['⇲','VÀO CỔNG'],scan:['▣','QUÉT']}[ak];u4$('u4actIcon').textContent=ai[0];u4$('u4actTxt').textContent=ai[1];if(L.dataset.act67!==ak)L.dataset.act67=ak;
+ const ak=U4.ctxKind;
+ if(L.dataset.act67!==ak){
+  L.dataset.act67=ak;
+  const [glyph,caption]=ak==='talk'?['☏','NÓI']:ak==='gate'?['⇲','VÀO CỔNG']:['',''];
+  u4$('u4actIcon').textContent=glyph;u4$('u4actTxt').textContent=caption;
+  for(const id of ['u4act','scan','tscan']){
+   const b=u4$(id);if(!b)continue;
+   if(ak==='idle')b.style.setProperty('display','none','important');
+   else{
+    b.style.removeProperty('display');b.setAttribute('aria-label',caption);
+    if(id==='scan')globalThis.Q67Pads?.icon(b,ak);
+   }
+  }
+ }
  if(U4.info&&U4.info!=='act')u4ShowInfo(U4.info);
- u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'HỢP ĐỒNG '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
+ u4$('u4lcdText').textContent=boss&&boss.awake&&!boss.dead?(boss.name||'MỒM CỐNG')+' '+Math.round(boss.hp/boss.max*100)+'%':(level?.name||'')+' · '+(ldContract?'KÈO '+ldContract.rank:'');u4$('u4lcdMode').textContent=U4.grid?'ĐI: THEO Ô':'ĐI: TỰ DO';
  u4RenderQuest(false)}
 function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='function'&&ldContract?ldGoal():'Tới cổng thoát');const gem=u4$('u4quest').querySelector('.u4gem'),rank=ldContract?.rank||'◆';
  if(gem&&gem.textContent!==rank){gem.textContent=rank;gem.style.color=({F:'#a7adb0',E:'#cd8a56',D:'#57b6ee',C:'#62cf62',B:'#b485f7',A:'#ffc93c',S:'#e6f4ff'})[rank]||''}
@@ -531,9 +545,9 @@ function u4RenderQuest(full){let n=u4NavTarget(),g=n?.goal||(typeof ldGoal==='fu
  if(n&&n.t){let a=pr(player.x,player.y),b=pr(n.t.x,n.t.y),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);u4$('u4arrow').style.transform='rotate('+ang+'rad)';u4$('u4dist').textContent=Math.round(dist(player,n.t)/10)+'m'}else{u4$('u4arrow').style.transform='';u4$('u4dist').textContent='—'}
  if(!U4.expanded&&!full)return;let objs=u4Objectives();
  // Keep the actual pin button mounted across pointerdown/up and while it has focus.
- let list='<div class="u4sec">CHÍNH'+(ldContract?' · HỢP ĐỒNG '+ldContract.rank:'')+'</div>'+objs.map((o,i)=>'<div class="u4row'+(o.have>=o.need?' done':'')+(U4.pin===i?' pinned':'')+'"><span>'+(o.have>=o.need?'✓':U4.pin===i?'◉':'○')+' '+o.label+'</span><b>'+Math.min(o.have,o.need)+'/'+o.need+'</b>'+(o.have<o.need?'<button data-pin="'+i+'" aria-label="Ghim mục tiêu">⌖</button>':'')+'</div>').join('')+
-  '<div class="u4row'+(ldContract&&ldReady()?'':' wait')+'"><span>'+(ldContract&&ldReady()?'◉':'○')+' Về cổng thoát</span><b>'+(ldContract&&ldReady()?'MỞ':'KHÓA')+'</b></div>'+
-  (ldContract?'<div class="u4sec">PHỤ</div><div class="u4row opt"><span>'+ldOptional(ldContract,true)+'</span>'+
+ let list='<div class="u4sec">CHÍNH'+(ldContract?' · KÈO '+ldContract.rank:'')+'</div>'+objs.map((o,i)=>'<div class="u4row'+(o.have>=o.need?' done':'')+(U4.pin===i?' pinned':'')+'"><span>'+(o.have>=o.need?'✓':U4.pin===i?'◉':'○')+' '+o.label+'</span><b>'+Math.min(o.have,o.need)+'/'+o.need+'</b>'+(o.have<o.need?'<button data-pin="'+i+'" aria-label="Ghim mục tiêu">⌖</button>':'')+'</div>').join('')+
+  '<div class="u4row'+(ldContract&&ldReady()?'':' wait')+'"><span>'+(ldContract&&ldReady()?'◉':'○')+' Ra cổng thoát</span><b>'+(ldContract&&ldReady()?'MỞ':'KHÓA')+'</b></div>'+
+  (ldContract&&(ldContract.dem||ldContract.optK||ldContract.optS)?'<div class="u4sec">PHỤ</div><div class="u4row opt"><span>'+ldOptional(ldContract,true)+'</span>'+
     (Q4.spec?.dem&&globalThis.Q61?.canTalk()&&!(globalThis.Q4DEM.state.bits&(1<<Q4.spec.chapter))?'<button class="u4pin" data-pin="-1" aria-label="Dẫn tới người giữ băng">⌖</button>':'')+'</div>':'');
  if(U4.listMarkup!==list){u4$('u4list').innerHTML=list;U4.listMarkup=list}
  const resources='<span class="r">◆ '+blood+'</span><span class="g">◆ '+iron+'</span><span>▤ '+archive.length+'</span>';
@@ -589,8 +603,8 @@ draw=function(t){u4_oldDraw(t);if(mode!=='play'||!player||!ldAccepted)return;let
 const u4_oldHUD=updateHUD;updateHUD=function(){u4_oldHUD();try{u4RenderHUD()}catch(e){}};
 const u4_oldUi=ui;ui=function(v){u4_oldUi(v);U4V.box=U4V.edge=null;let L=u4$('u4');if(L)L.classList.toggle('hidden',!v);if(!v){u4Cancel();U4.step=null;u4HideInfo();u4Expand(false)}else{try{u4StickHome()}catch(e){}}};
 const u4_oldClear=clearKeys;clearKeys=function(){u4_oldClear();for(const release of u4ReleaseInputs)release();u4Cancel();U4.step=null;joy.x=joy.y=0;let s=U4.stick;s.id=null;s.x=s.y=s.mag=0;let st=u4$('u4stick');if(st){st.classList.remove('on','sprint');let k=st.querySelector&&st.querySelector('.u4knob');if(k)k.style.transform='translate(-50%,-50%)'}u4StickHome()};
-const u4_oldPause=pause;pause=function(){u4_oldPause();let ab=[...document.querySelectorAll('#dialog button')].find(b=>/BỎ HỢP ĐỒNG/.test(b.textContent));if(ab)ab.onclick=u4AskRetreat;let ai=u4$('pauseAI');if(!ai||u4$('pauseGrid'))return;let b=u4h('button',{id:'pauseGrid',class:'secondary'},'KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'));ai.after(b);b.onclick=()=>{U4.grid=!U4.grid;U4.step=null;u4Save();b.textContent='KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO')}};
-document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||'').toLowerCase();if(k==='g'&&!e.repeat){U4.grid=!U4.grid;U4.step=null;u4Save();toast('KIỂU ĐI: '+(U4.grid?'THEO Ô':'TỰ DO'))}if(k==='t'&&!e.repeat)u4Expand(!U4.expanded)});
+const u4_oldPause=pause;pause=function(){u4_oldPause();let ab=[...document.querySelectorAll('#dialog button')].find(b=>/BỎ HỢP ĐỒNG/.test(b.textContent));if(ab)ab.onclick=u4AskRetreat;let ai=u4$('pauseAI');if(!ai||u4$('pauseGrid'))return;let b=u4h('button',{id:'pauseGrid',class:'secondary'},'ĐI · '+(U4.grid?'THEO Ô':'TỰ DO'));ai.after(b);b.onclick=()=>{U4.grid=!U4.grid;U4.step=null;u4Save();b.textContent='ĐI · '+(U4.grid?'THEO Ô':'TỰ DO')}};
+document.addEventListener('keydown',e=>{if(mode!=='play')return;let k=(e.key||'').toLowerCase();if(k==='g'&&!e.repeat){U4.grid=!U4.grid;U4.step=null;u4Save();toast('ĐI · '+(U4.grid?'THEO Ô':'TỰ DO'))}if(k==='t'&&!e.repeat)u4Expand(!U4.expanded)});
 
 // mode classes
 function u4Mode(){let b=document.body;if(!b||!b.classList)return;let q=typeof location!=='undefined'&&/[?&]touch=1/.test(location.search||''),coarse=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches;U4.touch=q||coarse||(typeof innerWidth==="number"&&(innerWidth<=700||(innerWidth<=880&&innerHeight<=440)));b.classList.add('u4');b.classList.toggle('u4touch',U4.touch);b.classList.toggle('u4portrait',U4.touch&&innerHeight>innerWidth);b.classList.toggle('u4land',U4.touch&&innerHeight<=innerWidth);u4Fit()}

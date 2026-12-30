@@ -134,7 +134,7 @@ function imprint(e,txt,sub,large=false){
  return stamp;
 }
 const styles=[
- {key:'mark',title:'Quét rồi hạ quái',hint:'Quét rồi hạ 2 quái',need:2},
+ {key:'mark',title:'Hạ quái có dấu',hint:'Hạ 2 quái có dấu',need:2},
  {key:'chain',title:'Hạ nối tiếp',hint:'Chuỗi 3 · Tối đa 2,8 giây mỗi lần hạ',need:3},
  {key:'skill',title:'Dùng cả hai chiêu',hint:'Dùng cả hai chiêu',need:2},
  {key:'clean',title:'Hạ mà không mất máu',hint:'Hạ 3 quái không mất máu',need:3},
@@ -262,12 +262,12 @@ function mark444(g,c){
  const path=globalThis.Q140Route?.read(c);
  const extra=path?.delta?'<span>Tiền kèo đã tính '+(path.delta>0?'+':'')+globalThis.QTien999.money(path.delta)+' lộ trình.</span>':'';
  return '<details class="mark444"><summary><b>'+title+'</b></summary>'+
-  '<span>Điểm hạng '+fmt(score)+' = nhịp '+fmt(J.score)+' + nhặt '+fmt(found*120)+' + quét '+fmt(archive.length*200)+' − trúng đòn '+fmt(J.hits*90)+'</span>'+extra+'</details>';
+  '<span>Điểm hạng '+fmt(score)+' = nhịp '+fmt(J.score)+' + nhặt '+fmt(found*120)+' + vật chứng '+fmt(archive.length*200)+' − trúng đòn '+fmt(J.hits*90)+'</span>'+extra+'</details>';
 }
 function lost444(){
  const dash=globalThis.Q76Beat?.count;
  const advice=charge>=100&&combatHits>=4&&over<=0?'Đủ năng lượng. Bật tiến hóa để thoát vây.':
-  J.hits>0&&!dash?'Lướt ngang lúc quái ra đòn.':!archive.length?'Quét gần quái để làm choáng.':'Giữ 18 EN cho một lần lướt.';
+  J.hits>0&&!dash?'Lướt ngang lúc quái ra đòn.':!archive.length?'Đánh trúng để đánh dấu quái.':'Giữ 18 EN cho một lần lướt.';
  return '<b>MẤT SÓNG · ẢI '+Math.max(1,J.rooms)+'</b><span>'+advice+'</span>';
 }
 const GRADE_BONUS={S:35,A:20,B:10,C:4,D:0},GRADE_COL={S:'#e6f4ff',A:'#ffc93c',B:'#b485f7',C:'#62cf62',D:'#57b6ee'};
@@ -293,7 +293,21 @@ const _finish=finish;
 finish=function(win){if(!win&&mode==='play'&&!J.dying){J.dying=true;J.dieT=0;J.dieFrame=null;mode='dying';clearKeys();sfx([[70,.6,'sawtooth',.06],[45,.9,'triangle',.06]]);return}if(J.dying&&mode==='dying'){J.dying=false;mode='play'}return _finish(win)};
 
 // ---------- Nam châm nhặt đồ ----------
-function magnet(dt){const R=70*(globalThis.Q4K?.magnet||1),p=player;for(const list of [crystals,heals])for(const o of list){if(o.got)continue;const d=dist(o,p);if(d<R&&d>4&&pickupClear1425(o,d)){const sp=Math.min(d,(220+(R-d)*4)*dt);o.x+=(p.x-o.x)/d*sp;o.y+=(p.y-o.y)/d*sp}}}
+function magnet(dt){
+ const p=player;
+ for(const list of [crystals,heals,specimens]){
+  const R=list===specimens?(p.z<65&&list.length?globalThis.Q78Album?.evidenceRange()||0:0):70*(globalThis.Q4K?.magnet||1);
+  if(!R)continue;
+  for(const o of list){
+   if(o.got)continue;
+   const d=dist(o,p);
+   if(d<R&&d>4&&pickupClear1425(o,d)){
+    const sp=Math.min(d,(220+(R-d)*4)*dt);
+    o.x+=(p.x-o.x)/d*sp;o.y+=(p.y-o.y)/d*sp;
+   }
+  }
+ }
+}
 const _collect=collect;collect=function(){const f0=found;_collect();if(found>f0){J.pickPitch=J.pickT>0?Math.min(6,J.pickPitch+1):0;J.pickT=1.4;if(!globalThis.Q59Sound?.hasImpact?.())sfx([[660+J.pickPitch*90,.14,'sine',.04]]);J.score+=150}};
 
 // ---------- Khoảng cách trong đám đông ----------
@@ -626,7 +640,7 @@ function hintTick(dt){
  if(near&&gameTime>8)hint('dash');
  if(enemies.some(e=>!e.dead&&(e.qState&&e.qState!=='idle'||e.st==='aim'||e.st==='crouch'||e.st==='warn'))||boss&&boss.action==='warn')hint('warn');
  if(closestSample)hint('scan');
- if(charge>=100&&combatHits>=4&&over<=0)hint('evo');
+ if(globalThis.QHoa1437?.ready())hint('evo');
  if(kills>=2)hint('combo');if(kills>=3)hint('skill');if(gameTime>40&&near&&supports().length)hint('support');
  if(c.hp<c.maxhp*.35)hint('low');
  try{if(Q4.clear)hint(q4Final()?'exit':'door');else if(!near&&gameTime>8&&!U4.path)hint('nav')}catch(e){}

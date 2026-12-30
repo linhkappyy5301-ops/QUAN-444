@@ -13,11 +13,11 @@
  role('mai gac','Giáp trước','Vòng vàng chắn mặt trước.','Đánh sau lưng hoặc phá ba lớp giáp.');
  role('pounce','Phản đòn','Đánh tiếp khi nó thủ sẽ kích phản đòn.','Chờ vòng xanh hoặc lướt khỏi vòng đỏ.');
  role('spit','Độn thổ','Vòng đất báo điểm trồi lên.','Rời vòng rồi đánh khi nó trồi lên.');
- role('nhieu','Hộ vệ','Dây tím giảm sát thương cho đồng loại.','Hạ Sứa trước hoặc quét để cắt dây.');
- role('cot','Ký sinh','Dây cam kéo đồng loại chạy nhanh hơn.','Bắn Cột Mặt hoặc quét để cắt dây.');
+ role('nhieu','Hộ vệ','Dây tím giảm sát thương cho đồng loại.','Đánh trúng Sứa để cắt dây.');
+ role('cot','Ký sinh','Dây cam kéo đồng loại chạy nhanh hơn.','Đánh trúng Cột Mặt để cắt dây.');
  role('vo','Rình mồi','Rình sau lưng rồi chồm vào vệt sáng.','Đổi hướng khi nó co chân.');
  role('kim','Giữ địa bàn','Bắn nhanh khi đứng trong vòng vàng.','Dụ nó rời vòng rồi áp sát.');
- role('bo','Giả dạng','Thùng hàng chớp đỏ khi đến gần.','Quét hoặc bắn trước khi nó nhảy ra.');
+ role('bo','Giả dạng','Thùng hàng chớp đỏ khi đến gần.','Bắn trước khi nó nhảy ra.');
  role('hoa','Tái sinh','Hút sức từ tiêu bản gần bên.','Nhặt tiêu bản để ngắt hồi máu.');
  role('meo','Thính tai','Nghe tiếng đánh và chạy đến chỗ phát ra.','Ra đòn rồi đổi vị trí.');
  role('crawler','Săn bầy','Tách sang hai bên khi truy đuổi.','Lùi qua khe hẹp để tách bầy.');

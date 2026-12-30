@@ -12,9 +12,10 @@ const server=http.createServer((req,res)=>{
 
 // Check every target before the first tap. Locator auto-scrolling could conceal a clipped row.
 function grid(){
- const all=[...document.querySelectorAll('#doi75 [data-hero]')];
- if(all.length!==10||all.some(b=>b.hidden&&b.getClientRects().length))throw Error('Sai số chân dung hoặc chưa ẩn người ở khu khác');
- const cards=all.filter(b=>!b.hidden);
+ const cards=[...document.querySelectorAll('#doi75 [data-hero]')];
+ const z=Q75.regions[+document.getElementById('doi75Region').value];
+ if(cards.length!==z.heroes.length||cards.some((b,i)=>b.hidden||+b.dataset.hero!==z.heroes[i])||
+   cards.length>4||document.getElementById('doi75All'))throw Error('Chỉ hiển thị người trong khu đang xem');
  const boxes=cards.map(b=>b.getBoundingClientRect());
  const area=document.querySelector('#doi75 .zones75').getBoundingClientRect();
  const points=cards.map((b,i)=>{
@@ -44,7 +45,7 @@ async function check(p,touch){
  assert.doesNotMatch(pages.find(a=>a.heroes.includes(8)).title,/Bộ ba|Sử thi/iu);
  assert.doesNotMatch(c8,/Sử thi/iu);
  assert.match(c9,/Sử thi/iu);
- assert.match(c8,/3 kèo.*D.*quét.*chiêu/iu);
+ assert.match(c8,/3 kèo.*D.*chiêu.*đánh trúng.*vật chứng/iu);
  assert.match(c9,/3 kèo.*D.*tiến hóa/iu);
  const open=async()=>{
   assert.ok(await p.evaluate(()=>{
@@ -120,15 +121,6 @@ async function check(p,touch){
   }
   return layout;
  };
- const all=async()=>{
-  await tap('#doi75All');
-  await preview();
-  const {points}=await p.evaluate(grid);
-  assert.deepEqual(points.map(b=>b.id),[0,1,2,3,4,5,6,7,8,9]);
-  assert.equal(new Set(points.map(({x})=>Math.round(x))).size,5);
-  assert.equal(new Set(points.map(({y})=>Math.round(y))).size,2);
-  return points;
- };
  const close=async key=>{
   const old=await p.locator('#teamMotion1403').elementHandle();
   if(key==='Escape')await p.keyboard.press(key);else await tap('#doi75'+key);
@@ -163,19 +155,35 @@ async function check(p,touch){
  }
  await picker.selectOption('0');
  await region(0,layout);
- await all();
- await tap('#doi75All');await region(0,layout);
- const points=await all();
- assert.equal(await p.locator('#doi75 [data-hero].locked75').count(),9);
- for(const {id:i,x,y} of points){
-  if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);
-  await p.waitForFunction(id=>document.querySelector('#doi75Figure').dataset.lead===String(id),i);
-  await preview(i);
-  await p.waitForSelector('#doi75 #teamMotion1403:visible');
-  assert.equal(await p.locator('#teamMotion1403').count(),1);
-  if(i)assert.equal(await p.locator('#doi75 .move75').textContent(),await p.evaluate(n=>Q75.condition(n),i));
-  assert.deepEqual(await team(),[0]);
+ const seen=new Set();
+ let locked=0;
+ for(let k=0;k<regions.length;k++){
+  if(k){
+   const previous=await p.locator('#doi75 [data-hero] canvas').first().elementHandle();
+   await tap('#doi75Next');
+   assert.ok(await previous.evaluate(cv=>!cv.isConnected&&cv.width===1&&cv.height===1),'Khu trước còn giữ chân dung');
+   await previous.dispose();
+  }
+  await region(k,layout);
+  const {points}=await p.evaluate(grid);
+  assert.equal(new Set(points.map(({x})=>Math.round(x))).size,points.length);
+  assert.equal(new Set(points.map(({y})=>Math.round(y))).size,1);
+  locked+=await p.locator('#doi75 [data-hero].locked75').count();
+  for(const {id:i,x,y} of points){
+   if(touch)await p.touchscreen.tap(x,y);else await p.mouse.click(x,y);
+   await p.waitForFunction(id=>document.querySelector('#doi75Figure').dataset.lead===String(id),i);
+   await preview(i);
+   await p.waitForSelector('#doi75 #teamMotion1403:visible');
+   assert.equal(await p.locator('#teamMotion1403').count(),1);
+   if(i)assert.equal(await p.locator('#doi75 .move75').textContent(),await p.evaluate(n=>Q75.condition(n),i));
+   assert.deepEqual(await team(),[0]);
+   seen.add(i);
+  }
  }
+ assert.equal(locked,9);
+ assert.equal(seen.size,10);
+ await tap('#doi75Next');await region(0,layout);
+ await tap('#doi75Prev');await region(regions.length-1,layout);
  // A visible but blank or frozen canvas must not pass.
  const cv=await p.locator('#teamMotion1403').elementHandle();
  assert.ok(await cv.evaluate(painted));
@@ -212,13 +220,15 @@ async function check(p,touch){
  assert.deepEqual(await saved(),[0,1,2]);
  await p.emulateMedia({reducedMotion:'no-preference'});
  await open();
- await all();
+ await region(0);
  await tap('#doi75 [data-hero="1"]');
  await preview(1);
  await tap('#doi75 [data-seat="2"]');
  await preview(2);
+ await picker.selectOption(String(market));
  await tap('#doi75 [data-hero="3"]');
  await preview(3);
+ await picker.selectOption('0');
  await tap('#doi75 [data-hero="8"]');
  await preview(8);
  assert.deepEqual(await team(),[1,0,3]);
@@ -232,9 +242,9 @@ async function check(p,touch){
  assert.equal(await preview(),3);
  await tap('#doi75 [data-seat="0"]');
  await region(0);
- await all();
+ await picker.selectOption('1');
  await tap('#doi75 [data-seat="2"]');
- assert.equal((await p.evaluate(grid)).points.length,10);
+ await region(market);
  assert.equal(await preview(),3);
  assert.deepEqual(await team(),[1,0,3]);
  await close('Cancel');
@@ -248,12 +258,15 @@ async function check(p,touch){
   await region(1);
   await p.keyboard.press('[');
   await region(0);
-  await all();
   await p.locator('#doi75 [data-hero="2"]').focus();
-  for(const [key,id] of [['ArrowDown',7],['ArrowRight',8],['ArrowUp',3],['ArrowLeft',2]]){
-   await p.keyboard.press(key);
-   assert.equal(await p.evaluate(()=>document.activeElement.dataset.hero),String(id),key);
-  }
+  await p.keyboard.press('ArrowRight');
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.hero),'8');
+  await p.keyboard.press('ArrowUp');
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'doi75Next');
+  await p.keyboard.press('ArrowDown');
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.hero),'8');
+  await p.keyboard.press('ArrowLeft');
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.hero),'2');
   assert.deepEqual(await team(),[1,0,3]);
   await p.keyboard.press('Enter');
   await preview(2);

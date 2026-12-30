@@ -11,7 +11,56 @@ const QRooms1392=(()=>{
   {id:3,title:'Quận 222',heroes:[5],image:'assets/ghost/thuthiem.webp'}
  ];
  // UI only. Keep the child smaller but readable in the directory, even on a phone.
- const scale=i=>i===6 ? .70 : i===1 ? 167/172 : (globalThis.QTiLe999?.RATIO[i] ?? 1);
+ const scale=i=>i===6 ? .70 : (globalThis.QTiLe999?.RATIO[i] ?? 1);
+
+ // The standing plates include the brim, loose hair or a tall accessory.
+ // Estimate the crown on the actual human cels; the whole cel always scales
+ // uniformly. A 4% margin is typical of the approved original trio.
+ const crownInset={
+  'dung-hao':.057,'dung-long':.04,'dung-may':.04,'rap-deo-vai':.065,
+  'dieu-ca-nguoc-gio':.032,'linh-hoa':.056,'linh-loi':.064,
+  'ben-cang':.066,'lan-go-cua':.054,'xuan-ve':.046
+ };
+ // Fit the room as a group. Lend empty space from a narrower coat to the
+ // wings before reducing the common scale. The name strips stay clickable.
+ function fitTrio(wing){
+  const mates=Array.from(wing.querySelectorAll('button.mate57'),button=>{
+   const id=Number(button.id.split('-')[1]);
+   return {id,button,img:button.querySelector('img')};
+  });
+  if(mates.length!==3)return;
+  let room=null;
+  function place(){
+   if(!room?.width||!room.height||wing.hidden)return;
+   const tag=parseFloat(getComputedStyle(wing).getPropertyValue('--tag1392'))||32;
+   const compact=matchMedia('(orientation:portrait) and (max-height:690px), (orientation:landscape) and (max-height:540px)').matches;
+   const unit=.94*(room.height-tag-(compact?2:8));
+   if(unit<=0)return;
+   const ratios=mates.map(({id})=>{
+    const inset=crownInset[globalThis.Q16Skins?.current(id)]??.04;
+    return scale(id)*.96/(1-inset);
+   });
+   const spans=mates.map(({img},j)=>ratios[j]*(img.naturalWidth/ img.naturalHeight||.5)/.98);
+   const width=room.width-1;
+   const minWidth=Math.min(width/3,Math.max(68,width*.25));
+   const tracks=k=>spans.map(w=>Math.max(minWidth,w*k));
+   const fits=k=>tracks(k).reduce((sum,w)=>sum+w,0)<=width;
+   let k=unit;
+   if(!fits(k)){
+    let hi=k;k=0;
+    for(let j=0;j<12;j++){const mid=(k+hi)/2;if(fits(mid))k=mid;else hi=mid}
+   }
+   wing.style.setProperty('--trioTracks',tracks(k).map(n=>'minmax('+n.toFixed(2)+'px,1fr)').join(' '));
+   mates.forEach(({button},j)=>button.style.setProperty('--trioHeight',(ratios[j]*k).toFixed(2)+'px'));
+  }
+  const resize=new ResizeObserver(([e])=>{
+   if(!wing.isConnected){resize.disconnect();return}
+   room=e.contentRect;place();
+  });
+  resize.observe(wing);
+  // Both the source plate and its alpha-trimmed URL can arrive after entry.
+  wing.addEventListener('load',place,true);
+ }
  const pageOf=id=>pages.findIndex(p=>p.heroes.includes(id));
  function mount(root,prefix,suffix,panels,visit){
   const bar=document.createElement('nav');
@@ -33,6 +82,7 @@ const QRooms1392=(()=>{
    panel.style.setProperty('--sky1392','url("'+p.image+(p.image.startsWith('assets/')?'?v=1402':'')+'")');
   });
   root.classList.add('book1392');
+  if(prefix==='hall')fitTrio(panels[0]);
   panels[0].before(bar);
   function show(id){
    const n=pageOf(id);

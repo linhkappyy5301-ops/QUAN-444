@@ -428,7 +428,7 @@
  G.addEventListener('pagehide',()=>{if(active())save()});
  D.addEventListener('visibilitychange',()=>{if(active()){stop();syncAudio();save()}});
  // In combat the real HUD and boss tells keep priority over coaching.
- const lessons=[['attack','J','Giữ Đánh để đánh liên tục'],['dash','K','Lướt khỏi vùng đỏ trước khi nó sáng lên'],['tscan','E','Quét quái để ghi tiêu bản']];
+ const lessons=[['u4attack','J','Giữ Đánh để đánh liên tục'],['u4dash','K','Lướt khỏi vùng đỏ trước khi nó sáng lên'],['u4attack','J','Đánh trúng quái để tự ghi hồ sơ']];
  let tip,learned=0;
  function mark(id){
   if(!tip?.isConnected||id!==lessons[learned]?.[0])return;

@@ -203,14 +203,18 @@ async function check(p){
  await p.locator('#pick0').click();
  await p.locator('#bench75').click();
  await p.waitForSelector('#doi75[open]');
- await p.locator('#doi75All').click();
- await p.waitForFunction(()=>document.querySelectorAll('#doi75 [data-hero] canvas[data-face]').length===10);
- for(const i of normal.keys()){
-  const btn='#doi75 [data-hero="'+i+'"]';
-  await p.locator(btn).click();
-  assert.equal(await p.locator('#doi75Figure').getAttribute('data-lead'),String(i));
-  await face(btn+' canvas[data-face]',normal[i]);
-  await body('#doi75Figure','team',i);
+ const regions=await p.evaluate(()=>Q75.regions.map(z=>z.heroes));
+ assert.deepEqual(regions.flat().sort((a,b)=>a-b),[...normal.keys()]);
+ for(const [k,heroes] of regions.entries()){
+  await p.selectOption('#doi75Region',String(k));
+  await p.waitForFunction(n=>document.querySelectorAll('#doi75 [data-hero] canvas[data-face]').length===n,heroes.length);
+  for(const i of heroes){
+   const btn='#doi75 [data-hero="'+i+'"]';
+   await p.locator(btn).click();
+   assert.equal(await p.locator('#doi75Figure').getAttribute('data-lead'),String(i));
+   await face(btn+' canvas[data-face]',normal[i]);
+   await body('#doi75Figure','team',i);
+  }
  }
  assert.deepEqual(errors,[]);
  return results;

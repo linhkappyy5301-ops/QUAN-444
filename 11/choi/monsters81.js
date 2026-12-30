@@ -11,7 +11,7 @@
   dieu81:['Lao hai lượt','Nó lao thẳng rồi quay về theo đường cũ.','Né sang bên và chờ nó bay về.',162,.87,'NÉ HAI LƯỢT'],
   loa81:['Sóng âm','Loa chĩa miệng về phía sắp phát sóng.','Đánh ngắt tiếng hoặc chạy ra sau loa.',162,.96,'ĐÁNH NGẮT'],
   sac81:['Tích điện','Trúng đòn, bình nạp điện rồi phóng ra quanh nó.','Chạm một đòn, lùi khỏi vòng điện.',58,.81,'LÙI RA'],
-  cau81:['Dây điện','Đường dây đỏ sắp có điện.','Quét gần Cầu Chì hoặc rời đường dây.',148,1.1,'QUÉT ĐỂ NGẮT'],
+  cau81:['Dây điện','Đường dây đỏ sắp có điện.','Đánh trúng Cầu Chì hoặc tránh dây đỏ.',148,1.1,'ĐÁNH ĐỂ NGẮT'],
   xi81:['Vỏ nóng','Xỉ nóng đỡ đòn. Sau cú nện, nó nguội đi.','Dụ nó nện hụt rồi đánh lúc vỏ xanh.',89,.96,'CHỜ NGUỘI'],
   ren81:['Búa đôi','Búa nện hai điểm kế nhau.','Tránh cả hai vòng rồi đánh trả.',125,.89,'BÚA LẦN 1']
  };

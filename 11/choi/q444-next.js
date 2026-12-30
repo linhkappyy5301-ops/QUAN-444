@@ -38,8 +38,8 @@ function q4Art(c,cls='q4art'){
 }
 function cardHTML(c,loan=false){if(!c)return '';const T=globalThis.Q4THE||{},nv=(T.the||{})[c.id],kh=nv&&nv.khung&&(T.khung||{})[nv.khung];return '<article class="q4card rank'+ESC(c.rarity)+(nv?' q4v2':'')+(kh?' q4khung':'')+'"'+(kh?' style="--khung:url(assets/the/'+ESC(kh)+')"':'')+(nv&&nv.khung?' data-khung="'+ESC(nv.khung)+'"':'')+'><div class="q4cardTop"><span>Q444 · HỒ SƠ</span><span>'+ESC(c.code.replace('Q444-',''))+'</span></div>'+q4Art(c)+'<div class="q4cardBody"><b>'+ESC(c.name)+'</b><div class="q4cardStats"><span>ATK <strong>'+c.atk+'</strong></span><span>DEF <strong>'+c.def+'</strong></span><span>COST <strong>'+c.cost+'</strong></span></div><small>'+ESC(c.elements.join(' / '))+' · '+ESC(c.origin)+(loan?' · MƯỢN TẬP':'')+'</small><p>'+ESC(c.desc)+'</p></div></article>'}
 ldCardHTML=function(c){return cardHTML(R.byId[c?.id])};
-function dossierCard(id){const c=R.byId[id];return '<article class="q4dossier">'+q4Art(c)+'<div><small>HỒ SƠ THU THẬP · '+ESC(c.code)+'</small><h3>'+ESC(c.name)+'</h3><p>'+ESC(variants[id]?.special||c.kind)+' • '+ESC(c.origin)+'</p><div class="q4dStats">ATK '+c.atk+'　DEF '+c.def+'　COST '+c.cost+'</div><p>Hệ: '+ESC(c.elements.join(' / '))+'</p><p>'+ESC(c.desc)+'</p><strong>ĐÃ QUÉT · DŨNG CÓ THỂ TRIỆU HỒI</strong></div></article>'}
-showArchive=function(fromGame){const list=scans();let body='<div class="q4intro">Hồ sơ dị thể '+list.length+'/'+MON.length+' · Vật chứng nhiệm vụ '+archive.length+'</div>'+ (list.length?list.map(dossierCard).join(''):'<p>Chưa quét dị thể. Đến gần dị thể và bấm E/quét để lưu hình ảnh, hồ sơ và mở thẻ.</p>')+(archive.length?'<h3>VẬT CHỨNG ĐANG MANG VỀ</h3>'+archive.map(a=>'<div class="q4sample"><b>'+ESC(a.name)+'</b> · '+ESC(a.type)+'<p>'+ESC(a.desc)+'</p></div>').join(''):'');ldModal('HỒ SƠ THU THẬP','TRUNG TÂM DỮ LIỆU',body,[['QUAY LẠI',fromGame?play:ldHQ]],'archive5')};
+function dossierCard(id){const c=R.byId[id];return '<article class="q4dossier">'+q4Art(c)+'<div><small>HỒ SƠ THU THẬP · '+ESC(c.code)+'</small><h3>'+ESC(c.name)+'</h3><p>'+ESC(variants[id]?.special||c.kind)+' • '+ESC(c.origin)+'</p><div class="q4dStats">ATK '+c.atk+'　DEF '+c.def+'　COST '+c.cost+'</div><p>Hệ: '+ESC(c.elements.join(' / '))+'</p><p>'+ESC(c.desc)+'</p><strong>ĐÃ GHI · DŨNG CÓ THỂ TRIỆU HỒI</strong></div></article>'}
+showArchive=function(fromGame){const list=scans();let body='<div class="q4intro">Hồ sơ dị thể '+list.length+'/'+MON.length+' · Vật chứng nhiệm vụ '+archive.length+'</div>'+ (list.length?list.map(dossierCard).join(''):'<p>Đánh trúng dị thể có thẻ để tự lưu hồ sơ và mở thẻ.</p>')+(archive.length?'<h3>VẬT CHỨNG ĐANG MANG VỀ</h3>'+archive.map(a=>'<div class="q4sample"><b>'+ESC(a.name)+'</b> · '+ESC(a.type)+'<p>'+ESC(a.desc)+'</p></div>').join(''):'');ldModal('HỒ SƠ THU THẬP','TRUNG TÂM DỮ LIỆU',body,[['QUAY LẠI',fromGame?play:ldHQ]],'archive5')};
 const oldLoad=loadLevel;
 function decorate(){Q.cool=[0,0];Q.rush=null;Q.ally=null;Q.people=[];Q.lastTrackAt=-99;
  // Alpha 5: dị thể nhận tên/hồ sơ ngay lúc xuất hiện trong ải (stages444 · q4Enemy); ở đây chỉ còn trùm.
@@ -51,8 +51,10 @@ function placeResident(spec){Q.people=Q.people.filter(n=>n.done&&false);if(!ldAc
  const ids=['ngoc','an','han','sen','phuc','tam'],id=ids[Math.floor(Math.random()*ids.length)];if(!ldNPC(id))return;const p=q4Spot(150,[{x:EXIT.x,y:EXIT.y}]);Q.people.push({x:p.x,y:p.y,id,done:false,role:0})}
 if(typeof Q4!=='undefined'&&Q4.onEnter)Q4.onEnter.push(spec=>{placeResident(spec);if(boss&&!boss.qKind)boss.qKind='mom'});
 loadLevel=function(i,carry=true){oldLoad(i,carry);decorate()};
-const oldScan=scan;
-scan=function(){const can=mode==='play'&&scanCD<=0;const marked=can?targets(player,160).slice():[],proof=archive.length;oldScan();if(can&&mode==='play'&&scanCD>0){if(archive.length>proof||marked.some(e=>!e.dead&&e.hp>0&&e.marked>0))globalThis.Q75?.scanned();const fresh=marked.map(e=>e.qKind||(e===boss?'mom':null)).filter(Boolean).filter(record);if(fresh.length){toast('HỒ SƠ MỚI · '+[...new Set(fresh)].map(id=>R.byId[id].name).join(' / '));q4Sfx('scan')}refreshDock()}};
+function recordHit(id){
+ if(!record(id))return false;
+ refreshDock();return true
+}
 const oldNearby=ldNearby;
 function nearPerson(){
  if(!globalThis.Q61?.canTalk())return null;
@@ -62,8 +64,8 @@ function nearPerson(){
 const oldInteract=ldTryInteract;
 ldTryInteract=function(force=false){if(mode!=='play')return false;const sample=specimens.some(s=>!s.got&&dist(s,player)<(ldHas('photo')||ldHas('lens')?130:82));if(!force&&sample)return oldInteract(force);if(oldNearby())return oldInteract(force);
  const n=nearPerson();if(!n)return oldInteract(force);const npc=ldNPC(n.id);
- const choices=n.id==='an'?[['CHIA SẺ DỮ LIỆU',()=>{ldBuff('photo',45);resumePerson(n,'PHÂN TÍCH · TẦM QUÉT TĂNG') }]]:n.id==='han'?[['PHỐI HỢP TẠM THỜI',()=>{ldBuff('haste',25);resumePerson(n,'ĐỒNG MINH · HỒI CHIÊU NHANH')}]]:[['HỖ TRỢ CƯ DÂN',()=>{const p=party[active];p.hp=Math.min(p.maxhp,p.hp+20);resumePerson(n,'CƯ DÂN · HỒI 20 HP')}]];
- ldModal(npc.name,npc.job,'<div class="ldClient">'+ldPortrait(npc)+'<div><b>'+ESC(npc.name)+'</b><p>'+ESC(n.id==='an'?'Tăng tầm quét 45 giây.':n.id==='han'?'Hồi chiêu nhanh trong 25 giây.':'Hồi 20 HP.')+'</p></div></div>',[...choices,['ĐI TIẾP',()=>resumePerson(n,'')]],'encounter5');return true;
+ const choices=n.id==='an'?[['CHIA SẺ DỮ LIỆU',()=>{ldBuff('photo',45);resumePerson(n,'PHÂN TÍCH · HÚT MẪU XA HƠN') }]]:n.id==='han'?[['PHỐI HỢP TẠM THỜI',()=>{ldBuff('haste',25);resumePerson(n,'ĐỒNG MINH · HỒI CHIÊU NHANH')}]]:[['HỖ TRỢ CƯ DÂN',()=>{const p=party[active];p.hp=Math.min(p.maxhp,p.hp+20);resumePerson(n,'CƯ DÂN · HỒI 20 HP')}]];
+ ldModal(npc.name,npc.job,'<div class="ldClient">'+ldPortrait(npc)+'<div><b>'+ESC(npc.name)+'</b><p>'+ESC(n.id==='an'?'Hút mẫu xa hơn trong 45 giây.':n.id==='han'?'Hồi chiêu nhanh trong 25 giây.':'Hồi 20 HP.')+'</p></div></div>',[...choices,['ĐI TIẾP',()=>resumePerson(n,'')]],'encounter5');return true;
 };
 function resumePerson(n,msg){n.done=true;play();if(msg)toast(msg)}
 const summonHeal=12;
@@ -90,7 +92,7 @@ function skillSpec(index=0){
 // 9.9.9d: Duy dạng quái trả chiêu bằng máu (risks64), không tốn EN nữa.
 const duyBlood=()=>over>0&&!!globalThis.Q64Risks&&!globalThis.Q59Tap?.active;
 function nativeSkill(index){if(active===0)return index===0?{name:'Đột kích Huyết Sắt',cost:duyBlood()?0:25,cd:6,desc:'Lao tới kẻ địch xa nhất trong tầm 420; dạng Quái tầm 520'}:{name:'Giáng Trảo',cost:duyBlood()?0:22,cd:5,desc:'Nhảy xuống kẻ địch mạnh nhất, miễn sát thương, rồi Cuồng Huyết 2 giây'};
- if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi dị thể trong 10 giây. Mỗi địch nó hạ hồi '+summonHeal+' HP cho Dũng.'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã quét'};
+ if(active===1)return index===0?{name:'Triệu hồi '+(R.byId[scans()[Q.selected%Math.max(1,scans().length)]]?.name||'dị thể'),cost:32,cd:12,desc:'Gọi dị thể trong 10 giây. Mỗi địch nó hạ hồi '+summonHeal+' HP cho Dũng.'}:{name:'Đổi dị thể',cost:0,cd:0,desc:'Chọn hồ sơ đã ghi'};
  if(active>=3)return globalThis.Q72Duo.skillSpec(active,index);
  return index===0?CRYSTALS[Q.crystal]:{name:'Đổi tinh thể',cost:0,cd:0,desc:'Trắng / Tím / Xanh'};
 }
@@ -117,7 +119,7 @@ function q4Use(index){
 }
 const marine=base=>globalThis.Q59FX?.cosmetic?.(0)?.[0]||base;
 function trySkill(index,s){const p=party[active];
- if(!s.style18&&!s.sample&&!s.cycle&&index===1&&(active===1||active===2)){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('CHƯA CÓ HỒ SƠ DỊ THỂ · QUÉT TRƯỚC');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
+ if(!s.style18&&!s.sample&&!s.cycle&&index===1&&(active===1||active===2)){if(active===2){Q.crystal=(Q.crystal+1)%CRYSTALS.length;toast('TINH THỂ · '+CRYSTALS[Q.crystal].name)}else{const ids=scans();if(!ids.length){toast('ĐÁNH TRÚNG DỊ THỂ CÓ THẺ ĐỂ GHI HỒ SƠ');return false}Q.selected=(Q.selected+1)%ids.length;toast('CHỌN TRIỆU HỒI · '+R.byId[ids[Q.selected]].name)}refreshDock();return true}
  if(Q.cool[index]>0||p.energy<s.cost){toast(Q.cool[index]>0?'KỸ NĂNG ĐANG HỒI':'KHÔNG ĐỦ EN');return false}
  const spend=()=>{p.energy-=s.cost;Q.cool[index]=s.cd;player.attack=.32};
  if(s.sample)return globalThis.Q82Combat.cast(s,p,spend);
@@ -129,7 +131,7 @@ function trySkill(index,s){const p=party[active];
  if(active===0&&index===0){if(Q.rush)return false;const target=targets(player,over>0?520:420).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true)).pop();if(!target){toast('KHÔNG CÓ MỤC TIÊU TRONG TẦM LAO');return false}spend();Q.rush={target,left:.95};if(typeof u4Cancel==='function')u4Cancel();if(typeof U4!=='undefined')U4.step=null;player.inv=.65;ring(player.x,player.y,marine('#e3aa80'),50,.35);q4Sfx('rush');toast(s.name);return true}
  if(active===0&&globalThis.Q999)return globalThis.Q999.duyLeap(p,s,spend);
  if(active===0){const list=targets(player,over>0?132:102).filter(e=>!globalThis.Q80Combat||Q80Combat.reachable(e,true));if(!list.length){toast('THIẾT TRẢO · KHÔNG CÓ ĐỊCH');return false}spend();for(let e of list){if(damage(e,p.atk*(over>0?2.2:1.6))===false)continue;e.stun=Math.max(e.stun||0,e===boss?.5:1)}ring(player.x,player.y,marine('#d9806c'),130,.5);q4Sfx('heavy')}
- else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('QUÉT DỊ THỂ TRƯỚC KHI TRIỆU HỒI');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
+ else if(active===1){const ids=scans(),id=ids[Q.selected%Math.max(1,ids.length)];if(!id){toast('ĐÁNH TRÚNG DỊ THỂ CÓ THẺ TRƯỚC');return false}if(Q.ally){toast('ĐANG CÓ DỊ THỂ HỖ TRỢ');return false}spend();Q.ally={...freeNear(player.x-26,player.y+32),id,left:10,atk:0,face:player.face};ring(Q.ally.x,Q.ally.y,'#87d2b4',75,.6);q4Sfx('summon')}
  else{spend();const tint=globalThis.Q59FX?.cosmetic?.(2,Q.crystal)?.[0]||s.col;if(Q.crystal===0){shield=Math.max(shield,5);for(const e of targets(player,180)){e.stun=e.frozen=e===boss?1.5:2.6;Q30He.tag(e)}ring(player.x,player.y,tint,175,.75)}
  else if(Q.crystal===1){for(const e of targets(player,160)){damage(e,p.atk*(over>0?1.9:1.45));e.stun=Math.max(e.stun||0,.65)}ring(player.x,player.y,tint,160,.6);burst(player.x,player.y,tint,26)}
  else{p.hp=Math.min(p.maxhp,p.hp+22);const e=targets(player,240)[0];if(e){damage(e,p.atk*.8);e.stun=e.frozen=e===boss?1.2:3;Q30He.tag(e)}ring(player.x,player.y,tint,105,.65)}q4Sfx('crystal')}
@@ -242,7 +244,7 @@ function inputSkill(i,pointerId){
   globalThis.Q140Lenh?.verdict(i,accepted);
  }
 }
-function buildDock(){const root=document.getElementById('u4')||document.getElementById('viewport');if(!root||typeof root.appendChild!=='function')return;const el=document.createElement('div');el.id='q4skills';el.className='hidden';el.innerHTML='<button id="q4skill0" type="button" aria-label="Kỹ năng đặc biệt U hoặc R"><b>U</b><span></span><small></small></button><button id="q4skill1" type="button" aria-label="Kỹ năng phụ I hoặc V"><b>I</b><span></span><small></small></button><button id="q4dossierBtn" type="button" aria-label="Mở hồ sơ dị thể"><b>B</b><span>Hồ sơ</span><small>QUÁI ĐÃ QUÉT</small></button>';root.appendChild(el);Q.dock=el;for(let i=0;i<2;i++)bindSkill(document.getElementById('q4skill'+i),i);document.getElementById('q4dossierBtn').addEventListener('click',e=>{e.stopPropagation();if(mode==='play')showArchive(true)});refreshDock()}
+function buildDock(){const root=document.getElementById('u4')||document.getElementById('viewport');if(!root||typeof root.appendChild!=='function')return;const el=document.createElement('div');el.id='q4skills';el.className='hidden';el.innerHTML='<button id="q4skill0" type="button" aria-label="Kỹ năng đặc biệt U hoặc R"><b>U</b><span></span><small></small></button><button id="q4skill1" type="button" aria-label="Kỹ năng phụ I hoặc V"><b>I</b><span></span><small></small></button><button id="q4dossierBtn" type="button" aria-label="Mở hồ sơ dị thể"><b>B</b><span>Hồ sơ</span><small>QUÁI ĐÃ GHI</small></button>';root.appendChild(el);Q.dock=el;for(let i=0;i<2;i++)bindSkill(document.getElementById('q4skill'+i),i);document.getElementById('q4dossierBtn').addEventListener('click',e=>{e.stopPropagation();if(mode==='play')showArchive(true)});refreshDock()}
 function refreshDock(){if(!Q.dock||!party[active])return;Q.dock.classList.toggle('hidden',mode!=='play');if(globalThis.Q59Verbs?.refresh())return;for(let i=0;i<2;i++){let b=$('q4skill'+i),s=skillSpec(i);b.querySelector('span').textContent=s.name;b.querySelector('small').textContent=Q.cool[i]>0?Q.cool[i].toFixed(1)+'s':s.cost?s.cost+' EN · '+s.cd+'s':'CHỌN';b.title=s.desc;b.disabled=!!s.locked||Q.cool[i]>.01||party[active].energy<s.cost}}
 const oldUi=ui;ui=function(v){oldUi(v);if(Q.dock)Q.dock.classList.toggle('hidden',!v);refreshDock()};
 document.addEventListener('keydown',e=>{if(mode!=='play'||e.repeat)return;const k=(e.key||'').toLowerCase();if(k==='u'||k==='i'||k==='r'||k==='v'){e.preventDefault();inputSkill(k==='u'||k==='r'?0:1)}if(k==='b'){e.preventDefault();showArchive(true)}});
@@ -263,5 +265,5 @@ function q4DuelScreen(){const m=Q.match;if(!m)return ldCards();const standing='<
 }
 function duelMove(id,stance,extra=false){if(!R.resolve(Q.match,id,stance,extra))return false;q4Sfx('duel');q4DuelScreen();return true}
 buildDock();decorate();
-globalThis.Q444Next={state:Q,nearPerson,record,scans,skillSpec,useSkill:q4Use,startDuel,duelMove,variants,chooseMusic:q4ChooseMusic};
+globalThis.Q444Next={state:Q,nearPerson,record,recordHit,scans,skillSpec,useSkill:q4Use,startDuel,duelMove,variants,chooseMusic:q4ChooseMusic};
 })();

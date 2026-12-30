@@ -180,7 +180,7 @@
   if(state==='locked')line='Khóa';
   else if(state==='cool')line='Hồi '+fmt(remaining);
   else if(state==='low')line='Thiếu '+missing+' EN';
-  else if(state==='empty')line=i?'0 hồ sơ':'Quét trước';
+  else if(state==='empty')line=i?'0 hồ sơ':'Đánh quái';
   else if(state==='swap')line=active===1?(1+Q.selected%samples)+' / '+samples:'Sang '+names[(Q.crystal+1)%3];
   else line=practice?'Tập · '+fmt(duration):cost+' EN · '+fmt(duration);
   if(slot.id===sign&&slot.state===state&&slot.last===line&&slot.title===spec.name&&slot.desc===spec.desc)return;

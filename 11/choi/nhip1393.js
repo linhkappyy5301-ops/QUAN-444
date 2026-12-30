@@ -151,20 +151,52 @@
     if(!a)return;
     points.push(a,b)
    }
-   g.globalAlpha=.96;path(g,points,'#ffdc87',3)
+   g.globalAlpha=.96;path(g,points,'#ffdc87',3);
+   // Mark the nearest traversable exit, not a new hit area. Follow the real
+   // world radius, including an annulus where moving inward is the exit.
+   if(s.shape!=='disc'||s.k<.45||s.k>=1||player.inv>0||player.dash>0)return;
+   const dx=x-s.x,dy=y-s.y,d=Math.hypot(dx,dy);
+   if(d<1)return;
+   const inward=s.inner>0&&d<(s.r+s.inner)/2,sign=inward?-1:1;
+   const r=(inward?s.inner:s.r)+12*sign;
+   if(r<=0)return;
+   const a={x:s.x+dx*r/d,y:s.y+dy*r/d};
+   if(!clearAt(a.x,a.y,16)||!G.Q76Danger?.open(player,a))return;
+   const [ax,ay]=project(a.x,a.y),[px,py]=project(x,y);
+   g.save();g.translate(ax,ay);g.rotate(Math.atan2(ay-py,ax-px));
+   path(g,[[-6,-5],[0,0],[-6,5]],'#fff0ba',2.7);
+   g.restore();
+ }
+ // One cue at the feet, outside the silhouette. Its length follows the
+ // simulated combat clock including hit stop and pause. No CSS timers.
+ function answer(g,left,hasCards){
+  const [x,y]=project(player.x,player.y,0),a=G.QHard991,legend=a.enabled;
+  const text=legend?'PHẢN ĐÒN':'ĐÁNH TRẢ',col=legend?'#ffda86':'#98f4d7';
+  const scale=Math.max(.85,Math.min(1.15,VW/700)),w=94*scale,h=24*scale;
+  const px=Math.max(w/2+4,Math.min(VW-w/2-4,x)),py=y+(hasCards?55:32);
+  if(py+h>VH||x<0||x>VW||y<0)return;
+  g.save();g.translate(px,py);g.scale(scale,scale);g.globalAlpha=1;
+  g.beginPath();g.moveTo(-46,-12);g.lineTo(46,-12);g.lineTo(41,12);g.lineTo(-41,12);g.closePath();
+  g.fillStyle='#100f0ceb';g.fill();
+  g.fillStyle='#635038';g.fillRect(-39,7,78,3);
+  g.fillStyle=col;g.fillRect(-39,7,78*left/a.counterDuration,3);
+  g.textAlign='center';g.textBaseline='middle';g.font='bold 14px QUI, sans-serif';
+  g.fillText(text,0,-2,80);g.restore()
  }
  draw=function(){
   const ret=baseDraw.apply(this,arguments);
   if(mode!=='play'||!player||G.Q444StreetHub?.active)return ret;
   const a=state(),forecast=!has('noForecast'),edge=forecast&&G.Q1393Danger?.nearest();
-  if(!a&&!edge&&!bursts.length)return ret;
+  const left=forecast&&!U4.expanded&&G.QHard991?.counterLeft;
+  if(!a&&!edge&&!bursts.length&&!left)return ret;
   ctx.save();
   try{
    ctx.lineJoin='round';ctx.lineCap='round';ctx.globalAlpha=1;
    const still=has('still')||!!G.Q4J?.state?.reduce||!!G.QEpicFight?.quiet?.();
    if(a&&forecast)drawD(ctx,a,still);
    if(compact())drawC(ctx,still);
-   if(edge)danger(ctx,edge)
+   if(edge)danger(ctx,edge);
+   if(left)answer(ctx,left,a?.form==='uni')
   }finally{ctx.restore()}
   return ret;
  };

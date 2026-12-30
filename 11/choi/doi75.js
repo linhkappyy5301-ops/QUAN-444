@@ -37,19 +37,16 @@
   // An and U Nhi share one roster ID. Only the artwork alternates.
   const regions=api.regions,regionOf=i=>regions.findIndex(z=>z.heroes.includes(i));
   const findFace=i=>portraitURL72(i);
-  const grid=svg('M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z');
   const left=svg('M15 4l-8 8 8 8'),right=svg('M9 4l8 8-8 8');
   const nav='<div class="area75" role="group" aria-label="Chọn khu vực">'+
    '<button type="button" id="doi75Prev" aria-label="Khu trước">'+left+'</button>'+
-   '<label class="pick75"><span></span>'+svg('M6 9l6 6 6-6')+'<select id="doi75Region" aria-label="Khu vực">'+
+   '<label class="pick75"><span></span><small></small>'+svg('M6 9l6 6 6-6')+'<select id="doi75Region" aria-label="Khu vực">'+
     regions.map((z,k)=>'<option value="'+k+'">'+z.name+'</option>').join('')+'</select></label>'+
-   '<button type="button" id="doi75Next" aria-label="Khu sau">'+right+'</button>'+
-   '<button type="button" id="doi75All">'+grid+'Tất cả</button></div>';
+   '<button type="button" id="doi75Next" aria-label="Khu sau">'+right+'</button></div>';
   function heroButton(i){
    return '<button type="button" data-hero="'+i+'" style="--hue:'+chars[i].color+'">'+
     '<picture class="print75"><img alt="" src="'+findFace(i)+'"></picture><span>'+(i===8?'U Nhi':names[i])+'</span><i aria-hidden="true"></i></button>';
   }
-  const portraits=chars.map((_,i)=>heroButton(i)).join('');
   sheet.innerHTML='<div class="wrap75">'+
    '<section class="view75" aria-live="polite" aria-atomic="true">'+
     '<div class="street75" aria-hidden="true"></div><div class="spot75"><img id="doi75Figure" alt=""></div>'+
@@ -58,10 +55,10 @@
    '<div class="desk75">'+
     '<header><h2 id="doi75Title">Xếp đội</h2>'+badge+switcher+'</header>'+
     '<div class="seats75" role="group" aria-label="Chọn vị trí cần đổi">'+roles.map(seatButton).join('')+'</div>'+
-    '<p id="doi75Guide"></p><div class="browse75">'+nav+'<div class="zones75" role="group" aria-describedby="doi75Guide">'+portraits+'</div></div>'+
+    '<p id="doi75Guide"></p><div class="browse75">'+nav+'<div class="zones75" role="group" aria-describedby="doi75Guide"></div></div>'+
     '<footer><button type="button" id="doi75Cancel">Trở lại</button>'+dressButton+'<button type="button" id="doi75Confirm"><span></span>'+arrow+'</button></footer>'+
    '</div></div>';
-  const seats=[...sheet.querySelectorAll('[data-seat]')],cards=[...sheet.querySelectorAll('[data-hero]')];
+  const seats=[...sheet.querySelectorAll('[data-seat]')];
   one('#doi75Confirm span').textContent=confirmLabel;
   const toggle=one('#doi75Aid');
   function drawToggle(){
@@ -72,8 +69,8 @@
   drawToggle();
   let seat=0,preview=-1,finished=false,leadAssigned=false;
   const eye=!!G.Q25Hero?.enabled?.();
-  const zone=one('.zones75'),picker=one('#doi75Region'),all=one('#doi75All');
-  let area=-1,overview=false,second=false;
+  const zone=one('.zones75'),picker=one('#doi75Region');
+  let area=-1,second=false;
   const clip=G.QTeamMotion1403;
   function portrait(box,i){
    if(!clip?.icon||!box)return;
@@ -81,7 +78,7 @@
    cv.width=cv.height=box.classList.contains('seatPic75')?128:256;
    cv.setAttribute('aria-hidden','true');box.append(cv);
    const paint=()=>{
-    if(finished||!box.contains(cv))return true;
+    if(finished||!sheet.contains(cv))return true;
     const an=i===8&&second;
     if(!clip.icon(cv,i,an))return false;
     cv.dataset.face=i===8?(an?'an':'unhi'):String(i);
@@ -95,35 +92,37 @@
   function half(an){
    if(second===an||finished)return;
    second=an;
-   cards[8].querySelector('span').textContent=an?'An':'U Nhi';
+   const label=one('[data-hero="8"] span');
+   if(label)label.textContent=an?'An':'U Nhi';
    for(const cv of sheet.querySelectorAll('[data-hero="8"] canvas,[data-member="8"] canvas')){
     if(clip.icon(cv,8,an))cv.dataset.face=an?'an':'unhi';
    }
   }
   function layout(k){
+   if(area===k)return;
    area=k;picker.value=String(k);
-   const z=regions[k],ids=overview?cards.map((_,i)=>i):z.heroes;
-   one('.pick75 span').textContent=overview?'Chọn khu':z.name+'　'+(k+1)+'/'+regions.length;
-   all.setAttribute('aria-pressed',String(overview));
-   zone.setAttribute('aria-label',overview?'Tất cả đồng đội':z.name);
-   zone.classList.toggle('all75',overview);
-   for(const [i,b] of cards.entries())b.hidden=!ids.includes(i);
-   for(const id of ids)zone.append(cards[id]);
-   if(overview)picker.selectedIndex=-1;
+   const z=regions[k];
+   one('.pick75 span').textContent=z.name;
+   one('.pick75 small').textContent=(k+1)+'/'+regions.length;
+   zone.setAttribute('aria-label',z.name);
+   // Only the current district owns portrait canvases. Keep the draft in
+   // team[], so browsing elsewhere never replaces a selected member.
+   const old=zone.querySelectorAll('canvas');
+   zone.innerHTML=z.heroes.map(heroButton).join('');
+   for(const cv of old)G.Q37Nha?.(cv);
+   half(false);
+   for(const b of zone.children)portrait(b.querySelector('picture'),+b.dataset.hero);
   }
   function browse(k){
-   overview=false;
    k=(k+regions.length)%regions.length;
    const ids=regions[k].heroes;
-   layout(k);
    show(ids.includes(preview)?preview:ids.find(i=>api.unlocked(i))??ids[0]);
   }
   picker.onchange=()=>browse(+picker.value);
-  for(const [i,b] of cards.entries())portrait(b.querySelector('picture'),i);
 
   function show(i){
    const c=chars[i],unlocked=api.unlocked(i);
-   if(!overview&&area!==regionOf(i))layout(regionOf(i));
+   layout(regionOf(i));
    if(preview!==i){
     preview=i;
     const pic=one('#doi75Figure');
@@ -138,7 +137,7 @@
      if(src&&pic.src!==src)pic.src=src;
     });
     // The roster pages split Xuân Về in two. Look up the member, never the
-    // page index, so a seat, a region and the full roster use the same room.
+    // page index, so a seat and its region use the same room.
     const room=QRooms1392.pages.find(p=>p.heroes.includes(i));
     const street=one('.street75');
     street.dataset.scene788=i;
@@ -149,7 +148,7 @@
     half(false);clip?.show(sheet,i,half);
    }
    one('.view75').classList.toggle('locked75',!unlocked);
-   one('.place75 span').textContent=api.region(i);
+   one('.place75 span').textContent=regions[area].district;
    const line=one('.place75');
    line.querySelector('.try27')?.remove();
    if(i>=6){
@@ -165,8 +164,8 @@
     const cm=doc.createElement('small');cm.textContent='  '+c.height;cm.style.cssText='font:normal .62em/1 BangDo444,sans-serif;color:#9fe9ce';one('.view75 h3').append(cm)
    }
    one('.move75').textContent=unlocked?c.role:api.condition(i);
-   const roleNote=seat===0?'Tiến hóa  ·  '+c.evolution:'Hỗ trợ  ·  '+c.support;
-   one('.note75').textContent=unlocked?roleNote:'Chưa mở  ·  '+api.progress(i);
+   const roleNote=seat===0?'Tiến hóa · '+c.evolution:'Hỗ trợ · '+c.support;
+   one('.note75').textContent=unlocked?roleNote:api.progress(i);
    for(const [s,b] of seats.entries()){
     const member=team[s],empty=member==null;
     b.classList.toggle('empty75',empty);
@@ -182,7 +181,7 @@
      b.querySelector('b').textContent=empty?'Trống':names[member];
     }
    }
-   for(const b of cards){
+   for(const b of zone.children){
     const j=Number(b.dataset.hero),s=team.indexOf(j),available=api.unlocked(j);
     b.classList.toggle('locked75',!available);
     b.classList.toggle('picked75',s>=0);
@@ -190,22 +189,18 @@
     b.setAttribute('aria-label',chars[j].name+', '+(available?s>=0?roles[s]:'Chọn vào vị trí '+roles[seat]:'Chưa mở, xem điều kiện'));
     b.querySelector('i').innerHTML=available?(s<0?'':s===0?crown:String(s)):lock;
    }
-   const first=confirmLabel==='Vào trận'&&unlocked&&i===0&&!LD.completed;
-   const touch=G.U4?.touch||doc.body.classList.contains('u4touch');
-   const tip=touch?'Kéo bên trái để đi. Giữ ĐÁNH. Thấy vệt đỏ thì lướt né.':'WASD di chuyển. Giữ J để đánh. Bấm K né vệt đỏ.';
-   one('#doi75Guide').textContent=first?tip:available.length===1?'Chọn chân dung có khóa để xem cách mở.':
-    'Chọn vị trí, rồi chọn người thay vào.';
+   const guide=one('#doi75Guide');
+   guide.textContent=available.length===1?'Chọn ô khóa để xem cách mở.':'Chọn vị trí, rồi chọn người.';
    if(mission){
     const dress=one('#doi75Dress');
     dress.disabled=!unlocked;
     dress.setAttribute('aria-label',(unlocked?'Đổi skin · ':'Chưa mở · ')+c.name);
-    one('#doi75Guide').textContent='Vào trận ngay · ✚ Cứu thương ×1';
-    if(mission.loss68)one('#doi75Guide').textContent+=' · Rủi ro '+mission.loss68+' xu';
+    guide.textContent='✚ Cứu thương ×1'+(mission.loss68?' · Thua mất tối đa '+mission.loss68+' xu':'');
    }
-   if(eye&&!leadAssigned&&!rankS)one('#doi75Guide').textContent='Mắt Xanh đang dẫn kèo săn. Chọn người dẫn để đổi lại.';
+   if(eye&&!leadAssigned&&!rankS)guide.textContent='Mắt Xanh dẫn đội. Chọn người để đổi.';
    if(rankS&&G.QRank992){
     const ok=G.QRank992.ready(team[0]);
-    one('#doi75Guide').textContent='Hạng S · '+G.QRank992.summary(team[0]);
+    guide.textContent='Hạng S · '+G.QRank992.summary(team[0]);
     if(ok&&seat===0&&unlocked&&G.QRank992.pressure(team[0]))
      one('.note75').textContent=G.QRank992.pressure(team[0]);
     one('#doi75Confirm').disabled=!ok;
@@ -217,20 +212,23 @@
   function details(){
    const info=doc.createElement('dialog');
    info.id='dossier75';info.setAttribute('aria-labelledby','dossier75Title');
-   const add=(tag,copy)=>{
-    const elem=doc.createElement(tag);elem.textContent=copy;info.append(elem);return elem;
+   const add=(tag,copy,parent=info)=>{
+    const elem=doc.createElement(tag);elem.textContent=copy;parent.append(elem);return elem;
    };
    add('h2',mission.rank+' · '+mission.title).id='dossier75Title';
    add('strong',ldObjective(mission).map(t=>t.label+' × '+t.need).join(' · '));
-   add('p','✚ Túi cứu thương miễn phí · '+LD_GEARS.medkit.desc);
+   add('p','✚ Cứu thương ×1 · '+LD_GEARS.medkit.desc);
    if(mode==='brief'){
     const dossier=doc.getElementById('dialog');
+    const extra=doc.createElement('details');
+    add('summary','Chi tiết',extra);
     for(const n of dossier.querySelectorAll('.payout60,.pin1393,.terms68,.style792,.radio60,.file60 p')){
      const line=n.matches('.style792')?Array.from(n.children,t=>t.textContent).join(' · '):n.textContent;
-     if(line.trim())add('p',line.trim());
+     if(line.trim())add('p',line.trim(),n.matches('.payout60,.pin1393,.terms68')?info:extra);
     }
+    if(extra.childElementCount>1)info.append(extra);
    }
-   const back=add('button','Trở lại xếp đội');
+   const back=add('button','Trở lại');
    back.type='button';back.onclick=()=>info.close();
    info.addEventListener('close',()=>info.remove(),{once:true});
    doc.body.prepend(info);info.showModal();info.scrollTop=0;
@@ -248,12 +246,14 @@
     // draft, including seats whose saved role hasn't changed.
     for(const [i,old] of before.entries()){
      if(worn(i)===old)continue;
-     const box=cards[i].querySelector('picture');
-     box.querySelector('img').src=findFace(i);
-     const cv=box.querySelector('canvas');
-     box.classList.remove('ink75');
-     if(cv){cv.remove();G.Q37Nha?.(cv)}
-     portrait(box,i);
+     const box=one('[data-hero="'+i+'"] picture');
+     if(box){
+      box.querySelector('img').src=findFace(i);
+      const cv=box.querySelector('canvas');
+      box.classList.remove('ink75');
+      if(cv){cv.remove();G.Q37Nha?.(cv)}
+      portrait(box,i);
+     }
      const b=seats.find(b=>b.dataset.member===String(i));
      if(b)delete b.dataset.member;
     }
@@ -301,7 +301,6 @@
    if(b.id==='doi75Brief'){details();return}
    if(b.id==='doi75Prev'){browse(area-1);return}
    if(b.id==='doi75Next'){browse(area+1);return}
-   if(b===all){overview=!overview;layout(regionOf(preview));return}
    if(b.dataset.seat!=null)inspectSeat(Number(b.dataset.seat));
    else if(b.dataset.hero!=null)assign(Number(b.dataset.hero));
   });

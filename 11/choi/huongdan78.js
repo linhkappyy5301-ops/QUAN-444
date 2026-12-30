@@ -30,13 +30,13 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 const num=v=>Number(v)||0;
 const STEPS=[
  {id:'first',t:'Thắng kèo Săn quái',
-  tip:()=>'Trên đảo, mở Nhận kèo. Tìm hồ sơ Săn quái hạng F rồi bấm Vào trận. Thắng để lấy 1 dấu tuần.',
+  tip:()=>'Nhận kèo → hạng F → Xếp đội. Thắng để lấy 1 dấu.',
   ok:()=>num(LD.completed)>=1},
- {id:'scan',t:'Thu vật chứng nhiệm vụ',
-  tip:()=>'Chạy tới vật chứng hoặc lọ xanh để tự nhặt. Đủ 3 loài sẽ quét lọ xa hơn.',
+ {id:'scan',t:'Thu vật chứng',
+  tip:()=>'Đến gần để nhặt vật chứng. Mẫu rơi tự vào sổ.',
   ok:()=>!!S.done.scan||(Array.isArray(LD.discovered)&&LD.discovered.length>0)},
  {id:'evo',t:'Hóa thân lần đầu',
-  tip:()=>'Đánh trúng liên tục cho đầy thanh lực rồi '+(touch()?'chạm QUÁ TẢI':'bấm Q')+'. Mạnh hơn hẳn trong 13 giây.',
+  tip:()=>'Đánh trúng 4 lần và nạp đầy lực. Khi nút sáng, '+(touch()?'chạm để hóa thân':'bấm Q để hóa thân')+'.',
   ok:()=>!!S.done.evo},
  {id:'forge',t:'Nâng cấp nhân vật',
   tip:()=>{const p=ldForgeQuote(0);return 'Xưởng Sắt → chọn một người → Nâng chỉ số. Cấp đầu cần '+p.coins+' xu và '+p.crystals+' tiêu bản. Xem mức tăng trước khi rèn.'},
@@ -45,10 +45,10 @@ const STEPS=[
   tip:()=>G.Q75.unlocked(2)?'Khi bị vây, '+(touch()?'chạm chân dung':'bấm 1 hoặc 2')+' để gọi hỗ trợ.':'Thắng 2 kèo Săn quái để Linh vào đội. Trong trận sau, '+(touch()?'chạm chân dung Linh':'bấm phím hỗ trợ dưới chân dung Linh')+' để gọi cô ấy.',
   ok:()=>!!S.done.sup},
  {id:'train',t:'Luyện chiêu một lần',
-  tip:()=>'Xưởng Sắt → chọn một người → Nhánh luyện. Đọc tác dụng và giá của cả hai nhánh trước khi chọn. Mỗi tầng chỉ học một nhánh.',
+  tip:()=>'Xưởng Sắt → Nhánh luyện. Mỗi tầng chọn một nhánh.',
   ok:()=>{const P=G.Q78Phong;if(!P)return false;for(let i=0;i<6;i++)if(P.level(i)>0)return true;return false}},
  {id:'cards',t:'Thử một ván Bàn bài',
-  tip:()=>'Trụ sở → Bàn bài. Dùng thẻ đã có để đấu điểm. Thắng ván được thêm xu.',
+  tip:()=>'Trụ sở → Bàn bài. Đấu điểm để kiếm xu.',
   ok:()=>num(LD.duels)>0}
 ];
 function status(){
@@ -86,9 +86,9 @@ const PC=[
  ['W A S D · mũi tên','Đi 8 hướng · giữ Shift để chạy'],
  ['J (giữ)','Đánh, tự nhắm con gần nhất'],
  ['K','Lướt né, lúc lướt không dính đòn'],
- ['E','Quét dấu vết · nói chuyện'],
+ ['E · Enter','Nói chuyện, tương tác hoặc vào cổng'],
  ['Space','Nhảy'],
- ['Q','Hóa thân khi thanh lực đầy'],
+ ['Q','Bấm khi nút sáng để hóa thân'],
  ['1 · 2','Gọi đồng đội (khi có)'],
  ['U · I','U ra chiêu. Mở I ở Nhiệm vụ → Chiêu.'],
  ['H','Túi cứu thương'],
@@ -99,9 +99,9 @@ const PHONE=[
  ['Cần bên trái','Kéo để đi, kéo sát mép để chạy'],
  ['ĐÁNH (giữ)','Tự nhắm quái. Chiêu ở ngay trên.'],
  ['»','Lướt né, lúc lướt không dính đòn'],
- ['QUÉT','Quét dấu vết · nói chuyện'],
+ ['Tương tác','Chạm để nói chuyện hoặc vào cổng'],
  ['NHẢY','Nhảy'],
- ['QUÁ TẢI','Hiện ra khi đủ lực · hóa thân'],
+ ['Hóa thân','Chạm khi nút sáng'],
  ['Chân dung','Trên cần trái, chạm để gọi hỗ trợ'],
  ['Ô chiêu','Mở ô 2 ở Nhiệm vụ → Chiêu. Có thể gắn một tiêu bản đặc biệt.'],
  ['Thanh mục tiêu','Chạm để xem danh sách. Giữ nửa giây để tự đi.'],
@@ -110,7 +110,7 @@ const PHONE=[
 const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
- ['Mở Linh','Thắng <b>2 kèo săn</b>. Đi tới lọ sáng để nhặt. Cổng mở thì đi qua.'],
+ ['Mở Linh','Thắng <b>2 kèo săn</b>. Đủ mục tiêu, đi qua cổng.'],
  ['Sau trận','<b>Kèo tiếp</b> đi săn ngay. <b>Về đảo</b> để rèn hoặc đổi việc.'],
  ['Xây phố','<b>Giao cơm</b> để xây quán miễn phí. <b>Săn ảnh</b> để giảm giá tiệm ảnh.'],
  ['Nhận công','Thắng kèo hoặc làm việc lẻ được <b>1 dấu</b>. Đủ 4 dấu chọn tiền hoặc tiêu bản.'],
@@ -119,18 +119,18 @@ const LOOP=[
 const TIPS=[
  ['Chọn kèo theo phần thưởng','Săn quái để lên cấp. Trong Việc lẻ, săn ảnh và đào B3 cho tiêu bản. Giao cơm và phát tờ rơi cho xu.'],
  ['Hạng đội','Thắng kèo săn để lấy XP. Điểm trận quyết định tiền thưởng. Đủ hạng S, chọn 3 nhánh luyện cho người dẫn.'],
- ['Lên hạng từ F đến S','Săn ảnh, đào B3, giao cơm và phát tờ rơi có hạng riêng. Càng hoàn thành nhiều lần, kèo đó càng khó và thưởng càng cao.'],
- ['Đào B3','Đọc gợi ý. Sau mỗi nhát, để ý tiếng dội từ ô vừa đào. Trúng nhận tiêu bản và 1 dấu tuần. Trượt cả 5 là trắng tay. Hạng càng cao, càng nhiều ô.'],
+ ['Lên hạng từ F đến S','Mỗi nghề lên hạng riêng. Hạng cao hơn, việc khó hơn và thưởng lớn hơn.'],
+ ['Đào B3','Đào trong 5 nhát. Dựa vào số bước để tìm tiêu bản và lấy 1 dấu.'],
  ['Radio 444','Đảo → Thêm → Radio 444.'],
- ['Mở trang phục','Hoàn thành tổng cộng 3 việc trong Săn ảnh, Đào B3, Giao cơm hoặc Phát tờ rơi để mở Hip Hop. Mở Mục tiêu → Nhiệm vụ → Phần thưởng để xem từng bộ.'],
- ['Chọn hạng vừa sức','Tập Săn quái ở Đánh nhanh để giữ lượt trên đảo. Chọn F để kiếm mẫu. Lên E, thử đánh vào điểm yếu. Hạng S cần giữ vòng và nạp trạm giữa lúc giao tranh.'],
- ['Quét trước, đánh sau',()=>(touch()?'Chạm QUÉT':'Bấm E')+' để đánh dấu quái trong 5 giây. Quái khựng lại và nhận thêm 25% sát thương.'],
- ['Thấy vệt đỏ là né',()=>'Vệt đỏ dưới đất là đòn sắp tới. '+(touch()?'Chạm »':'Bấm K')+' lướt ngang qua. Lướt tốn năng lượng, đừng bấm bừa.'],
+ ['Mở trang phục','Xong 3 việc lẻ để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
+ ['Chọn hạng vừa sức','Tập tại Trụ sở để giữ lượt. Chọn F kiếm mẫu, E tập đánh điểm yếu.'],
+ ['Hồ sơ quái','Đánh trúng, hồ sơ tự lưu và dấu trên quái sáng trong 5 giây. Dũng gọi được dị thể có thẻ.'],
+ ['Thấy vệt đỏ là né',()=>''+(touch()?'Chạm »':'Bấm K')+' để lướt ngang. Mỗi lần lướt tốn năng lượng.'],
  ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Nếu đánh cận chiến, hãy nhảy đánh hoặc chờ quái đáp xuống.'],
- ['Hóa thân đúng lúc','Đánh trúng ít nhất 4 đòn và nạp đầy lực để hóa thân 13 giây. Để dành lúc đông quái hoặc gặp trùm.'],
- ['Thêm đồng đội','Linh tự vào đội sau 2 kèo Săn quái thắng lợi. Để có Dũng, thắng thêm 2 kèo và quét trúng ít nhất một quái hoặc vật chứng trong mỗi kèo.'],
- ['Xưởng Sắt',()=>'Nhặt lọ và quét dấu vết để lấy tiêu bản. Săn ảnh và đào ở B3 cũng có thưởng. Rèn lần đầu cho mỗi người tăng 3% máu cả đội. Sổ loài vẫn giữ mọi mẫu đã ghi.'],
- ['Tiêu bản trong kèo',()=>'Tiêu bản lượm trong kèo chỉ vô túi khi chốt thắng. Mỗi kèo có sẵn túi cứu thương. Muốn dùng sớm, '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
+ ['Hóa thân đúng lúc',()=>'Đánh trúng 4 lần và nạp đầy lực. Duy cần ít nhất 13 máu. Khi nút sáng, '+(touch()?'chạm để hóa thân':'bấm Q để hóa thân')+'.'],
+ ['Thêm đồng đội','Thắng 2 kèo săn mở Linh. Để mở Dũng, thắng thêm 2 kèo có đánh trúng quái hoặc nhặt vật chứng.'],
+ ['Xưởng Sắt',()=>'Rèn lần đầu cho mỗi người tăng 3% máu cả đội. Mẫu đã ghi vẫn còn trong Sổ loài.'],
+ ['Tiêu bản trong kèo',()=>'Thắng kèo mới giữ được mẫu. Nếu thiếu máu, '+(touch()?'chạm nút túi':'bấm H')+' hồi 35 HP, mỗi kèo một lần.'],
  ['Đổi trang phục','Chọn kèo săn, chạm người dẫn đội hoặc hỗ trợ rồi chọn Đổi skin. Mặc bộ đã mở, đóng tủ và bấm Vào trận.'],
  ['Điểm nhịp','Làm mục tiêu phụ để cộng 500 điểm một lần. Hạng nhịp càng cao, thắng càng nhiều xu. Lướt né sát đòn giúp giữ chuỗi.']
 ];
@@ -148,7 +148,7 @@ function collectionHTML(){
  const rows=[
   ['Bài nhạc',c.songs,c.totalSongs,'Săn ảnh hoặc phát tờ rơi để mở nhạc.'],
   ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Thắng 2 kèo Săn quái để Linh vào đội.':'Xem cách mở từng người ở Mục tiêu.'],
-  ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, chạy tới lọ xanh để lưu tiêu bản.']
+  ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, mẫu rơi tự lưu vào Sổ tay.']
  ];
  return '<div class="collect78"><h3>Sưu tầm trọn bộ Quận 444</h3><dl>'+
   rows.map(([label,n,total,tip])=>'<div><dt>'+label+' <strong>'+n+'/'+total+'</strong></dt><dd>'+(n===total?'Đã đủ bộ':tip)+'</dd></div>').join('')+
@@ -189,7 +189,7 @@ function openQuick(){
 // ---------- CÁCH CHƠI ----------
 const guide=doc.createElement('dialog');guide.id='hd78guide';guide.setAttribute('aria-labelledby','hd78gh');
 doc.body.appendChild(guide);
-const TABS=[['keys','Điều khiển'],['loop','Bắt đầu'],['tips','Mẹo'],['road','Lộ trình']];
+const TABS=[['loop','Thử ngay'],['keys','Điều khiển'],['tips','Sổ tay'],['road','Lộ trình']];
 let tab='loop';
 function roadHTML(){
  const st=status();
@@ -201,8 +201,8 @@ function roadHTML(){
 }
 function tabHTML(){
  if(tab==='keys')return rows(touch()?PHONE:PC)+'<button type="button" id="hd78full" class="ghost78 wide78">Bảng phím đầy đủ</button>';
- if(tab==='loop')return dayHTML()+'<details class="collect143"><summary>Sưu tầm</summary>'+collectionHTML()+'</details>';
- if(tab==='tips')return '<button type="button" id="hd78cards" class="ghost78 wide78">Xem thẻ bắt đầu nhanh</button><ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
+ if(tab==='loop')return G.QThu1436?'':dayHTML();
+ if(tab==='tips')return '<details class="collect143"><summary>Một ngày trên đảo</summary>'+dayHTML()+'</details><details class="collect143"><summary>Sưu tầm</summary>'+collectionHTML()+'</details><button type="button" id="hd78cards" class="ghost78 wide78">Thẻ tra nhanh</button><ol class="tips78">'+TIPS.map(([h,t])=>'<li><b>'+esc(h)+'</b><span>'+esc(typeof t==='function'?t():t)+'</span></li>').join('')+'</ol>';
  return roadHTML();
 }
 function paintGuide(){
@@ -213,6 +213,7 @@ function paintGuide(){
   '<footer><button type="button" id="hd78again" class="go78">Tập chiến đấu</button>'+
   (tab==='loop'?'<button type="button" id="hd78tour" class="ghost78">Dẫn đường</button>':'')+
   '<button type="button" id="hd78done" class="ghost78">Xong</button></footer>';
+ if(tab==='loop')G.QThu1436?.mount(guide.querySelector('.body78'));
  for(const [id] of TABS)by('hd78tab-'+id).onclick=()=>{tab=id;paintGuide();by('hd78tab-'+id)?.focus({preventScroll:true})};
  by('hd78done').onclick=()=>guide.close();
  by('hd78again').onclick=()=>{
@@ -223,6 +224,7 @@ function paintGuide(){
  if(by('hd78tour'))by('hd78tour').onclick=()=>guide.close('tour92');
  if(by('hd78full'))by('hd78full').onclick=()=>{guide.close();how0(false)};
 }
+guide.addEventListener('close',()=>{if(!guide.open)G.QThu1436?.stop(guide.querySelector('.body78'))});
 function openGuide(which){
  if(quick.open)quick.close();
  guide.returnValue='';tab=which||'loop';paintGuide();

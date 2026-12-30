@@ -10,7 +10,7 @@ const objects=['LOA MẤT DÂY','CUỘN CÁP B3','MÁY THU BÊN BẾN'];
 const evidence=objects.map((name,i)=>'Mẫu tín hiệu 0'+(i+1)+' · '+name);
 const memories=objects.map(name=>'“'+name+'”');
 const tips=['Hổ vồ rồi chạy ngược. Lách khỏi đường đỏ.','Né vòng đỏ hoặc nhảy khi Tay Trời giáng xuống.','Né chùm sóng âm. Nhặt lại xu vàng để hồi năng lượng.'];
-function supply(i){return (i!=null?tips[i]+' ':'')+'Chọn cơm để hồi máu hoặc pin để tăng tầm quét.'}
+function supply(i){return (i!=null?tips[i]+' ':'')+'Chọn cơm để hồi máu hoặc pin để hút mẫu xa hơn.'}
 function readBook(){
  let scans=0;
  try{scans=JSON.parse(Q98Save.local.getItem('qt444-dem-v1'))?.scans&7}catch{}
@@ -41,7 +41,7 @@ function contract(){
  const ri=clamp(ldRank(),0,LD_RANKS.length-1),rank=LD_RANKS[ri],base=ldMake(rank);
  const k=9+relays.slice(0,q4StageCount({rank,dem:true})-maps.length).reduce((sum,r)=>sum+r.wave.length,0);
  return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'tin',title:'Nhiễu sóng',cat:'Truy vết',
-  desc:'Thu tín hiệu, quét vật chứng và hạ ba dị thể.',
+  desc:'Thu tín hiệu, thu vật chứng và hạ ba dị thể.',
   condition:'Đêm mưa · 04:44',c:3,s:3,k,optS:0,optK:0,boss:false,evt:'none',mod:'thuong',recommend:1,
   coins:Math.round(base.coins*1.25),xp:base.xp+80};
 }
@@ -161,7 +161,7 @@ ldTryInteract=function(force=false){
   state.seen.add(b);if(record)state.bits|=1<<b.record;
   if(id==='heal'){const hero=party[active];hero.hp=Math.min(hero.maxhp,hero.hp+30);shield=Math.max(shield,1)}
   else{ldBuff('photo',55);ldBuff('energy',55)}
-  const resume=()=>{play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'TĂNG TẦM QUÉT + HỒI NĂNG LƯỢNG'))};
+  const resume=()=>{play();toast((record?'ĐÃ GIỮ BĂNG · ':'')+(id==='heal'?'HỒI MÁU + KHIÊN':'HÚT MẪU XA + HỒI NĂNG LƯỢNG'))};
   resume();
  };
  if(record&&!G.Q59Reel){
@@ -176,20 +176,14 @@ ldTryInteract=function(force=false){
  record&&G.Q59Reel ? G.Q59Reel.resident(b.record,n,supply(b.record),memories[b.record]) :
  '<div class="ldClient"><img class="demFace" src="'+n.asset+'" alt=""><p>'+(supply(b.record))+'</p></div>'+
  (record?'<p class="demTape">▣　'+memories[b.record]+'</p>':''),
- [['NHẬN CƠM · HỒI 30 HP + KHIÊN',()=>accept('heal')],['NHẬN PIN MÁY QUÉT',()=>accept('scan')],['ĐỂ SAU',()=>play()]],'demTalk');
+ [['NHẬN CƠM · HỒI 30 HP + KHIÊN',()=>accept('heal')],['NHẬN PIN MÁY ẢNH',()=>accept('scan')],['ĐỂ SAU',()=>play()]],'demTalk');
  if(record)G.Q59Reel?.listen(true);
  return true;
 };
-const oldScan=scan;
-scan=function(){
- const running=mode==='play'&&here()&&scanCD<=0;
- const e=running&&targets(player,160).find(e=>e.dem!=null);
- const result=oldScan.apply(this,arguments);
- if(running&&mode==='play'&&scanCD>0){
-  if(e&&!(book.scans&(1<<e.dem))){book.scans|=1<<e.dem;remember();toast('HỒ SƠ MỚI · '+map().boss+' · '+tips[e.dem])}
- }
- return result;
-};
+function recordTarget(id){
+ if(!here()||!maps[id]||book.scans&(1<<id))return false;
+ book.scans|=1<<id;remember();return true
+}
 const bits=n=>Number(!!(n&1))+Number(!!(n&2))+Number(!!(n&4));
 const oldFinish=finish;
 finish=function(win){
@@ -579,5 +573,5 @@ showArchive=function(){
  return r;
 };
 
-G.Q4DEM={contract,maps,state,book,detour,nearResident};
+G.Q4DEM={contract,maps,state,book,detour,nearResident,recordTarget};
 })();

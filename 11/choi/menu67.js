@@ -53,13 +53,13 @@
  };
  for(const key of ['dash','jump','bag','over'])icon(by('u4'+key)?.querySelector('span'),key);
  for(const key of ['u4arrow','u4edge'])icon(by(key),'bearing');
- icon(by('scan'),'scan');
+ icon(by('scan'),'talk');
  // u4RenderHUD updates the original label every frame. Leave it intact and
  // switch the stencils only on changes of action.
  const act=by('u4act');
  if(act?.ownerDocument){
   act.setAttribute('aria-labelledby','u4actTxt');
-  for(const key of ['scan','talk','gate']){
+  for(const key of ['talk','gate']){
    const mark=document.createElement('span');
    mark.className='action67';icon(mark,key);act.prepend(mark);
   }

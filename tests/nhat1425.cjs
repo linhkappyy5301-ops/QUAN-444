@@ -35,13 +35,14 @@ function hunt(touch){
  };
  // Only the test's drop roll is forced. No calls to the album's private state.
  drop(x+20,'crawler');drop(x+20,'fly');drop(x+190,'bat');
- check(Q78Album.pending(),'Chưa có lọ xanh');
+ check(!Q78Album.pending(),'Còn lọ chưa vào sổ');
  const count=()=>Q78Album.collected().reduce((n,o)=>n+o.count,0);
  const sample=evidence(x+20);
  specimens=[sample];
  crystals=[{x:x+20,y,type:'iron',got:false}];heals=[];
  const balance=LD.crystals;
- const untouched=()=>count()===0&&!sample.got&&archive.length===0;
+ check(count()===3,'Lọ chưa nhận tức thì');
+ const untouched=()=>count()===3&&!sample.got&&archive.length===0;
  mode='pause';collect();check(untouched()&&found===0,'Nhặt khi tạm dừng');
  mode='play';player.z=70;collect();check(untouched(),'Nhặt khi ở quá cao');player.z=0;
  buildings=[{x:x+15,y:y-15,w:2,d:30}];collect();
@@ -58,27 +59,28 @@ function hunt(touch){
  scanCD=.65;U4.ctxKind='talk';
  const start=charge;
  if(touch)Object.assign(U4.stick,{x:1,y:0,mag:1});else keys.d=true;
- for(let i=0;i<35&&!sample.got;i++)update(1/60);
+ for(let i=0;i<35&&(!sample.got||!crystals[0].got);i++)update(1/60);
  if(touch)Object.assign(U4.stick,{x:0,y:0,mag:0});else keys.d=false;
- check(player.x>x-20&&sample.got,'Đi tới vật chứng không nhặt được '+[player.x,player.y,mode]);
+ check(player.x>x-52&&sample.got,'Đi tới vật chứng không nhặt được '+[player.x,player.y,mode]);
  const remaining=scanCD;
  collect();collect();collect();
- check(count()===2&&Q78Album.pending(),'Lọ gần nhặt đúng một lần, lọ xa vẫn còn');
- check(archive.length===1&&sample.got&&found===1&&LD.crystals===balance,'Mẫu nhiệm vụ hoặc ví bị ghi trùng');
+ check(count()===3&&!Q78Album.pending(),'Nhặt trùng lọ');
+ check(archive.length===1&&sample.got&&found===1&&LD.crystals===balance,'Mẫu nhiệm vụ hoặc ví bị ghi trùng '+[archive.length,sample.got,found,LD.crystals,balance]);
  check(remaining>0&&remaining<.65&&scanCD===remaining&&!foe.marked&&!foe.stun&&mode==='play','Tự quét, tiêu hồi chiêu hoặc mở thoại');
  const after=charge;
  check(after>=start,'Mất lực khi nhặt');collect();check(charge===after,'Cộng lực nhiều lần');
  const distant=evidence(player.x+66);specimens.push(distant);
  collect();check(!distant.got,'Hút vật chứng quá xa');
- U4.ctxKind='sample';scanCD=0;scan();
- check(distant.got&&archive.length===2&&foe.marked>0&&scanCD>0,'Lệnh quét tay gặp lỗi');
+ U4.ctxKind='idle';scanCD=0;scan();
+ check(!distant.got&&archive.length===1&&!foe.marked&&!scanCD,'E còn quét');
+ player.x=distant.x;collect();check(distant.got&&archive.length===2,'Thiếu vật chứng thứ hai');
  // A new contact in a clear room must not silently sweep remote bottles.
  enemies=[];Q4.spec.needC=found;Q4.spec.needS=archive.length;Q4.spec.boss=false;Q4.clear=true;
  check(q4StageClear(),'Chưa dọn ải');
- collect();check(count()===2,'Tự nhặt cả bản đồ');
+ collect();check(count()===3,'Thừa hoặc thiếu mẫu');
  scanCD=0;scan();collect();
- check(count()===3&&!Q78Album.pending()&&archive.length===2,'Quét từ xa sau khi dọn ải');
- check(Q78Album.status().count===3&&Q78Album.status().range>=122,'Mất mốc mở tầm quét');
+ check(count()===3&&!Q78Album.pending()&&archive.length===2,'Trùng sau khi dọn ải');
+ check(Q78Album.status().count===3&&Q78Album.status().range>=122,'Mất mốc mở tầm hút');
  mode='pause';
  return count();
 }
@@ -98,7 +100,7 @@ function hunt(touch){
    assert.deepEqual(await p.evaluate(()=>Q78Album.collected().map(o=>o.count)),[1,1,1]);
    assert.deepEqual(err,[]);
    await p.close();
-   console.log(entry,touch?'Cảm ứng':'Bàn phím','· lọ, vật chứng, tường, tạm dừng, quét tay và tải lại ✓');
+   console.log(entry,touch?'Cảm ứng':'Bàn phím','· lọ, vật chứng, tường, tạm dừng, nhận từ xa và tải lại ✓');
   }
  }finally{await b?.close();srv.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

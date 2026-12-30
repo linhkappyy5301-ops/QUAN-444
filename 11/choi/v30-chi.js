@@ -103,11 +103,11 @@
   ['di','Di chuyển',()=>k('<kbd>WASD</kbd> để đi.','Kéo cần bên trái.'),()=>areaTime>.4,()=>walked>90,'#u4stick'],
   ['danh','Đánh',()=>k('Đến gần, giữ <kbd>J</kbd> để đánh.','Đến gần, giữ <kbd>ĐÁNH</kbd>.'),()=>near(300)&&S.seen.di,()=>kills>mark0.kills,'#u4attack'],
   ['ne','Né',()=>'Thấy vệt đỏ? '+k('Bấm <kbd>K</kbd>','Chạm <kbd>LƯỚT</kbd>')+' để né.',()=>near(190)&&S.seen.danh,()=>player.dash>0,'#u4dash'],
-  ['quet','Quét',()=>k('Bấm <kbd>E</kbd>','Chạm <kbd>QUÉT</kbd>')+' gần quái để quét.',()=>near(150)&&S.seen.ne,()=>scanCD>0,'#u4act'],
-  ['tieu','Tiêu bản',()=>'Đi tới lọ phát sáng để nhặt.',()=>S.seen.danh&&!near(220)&&crystals.some(c=>!c.got),()=>totalCrystals>mark0.gem],
+  ['quet','Hồ sơ quái',()=>'Đánh trúng quái là tự ghi hồ sơ.',()=>near(150)&&S.seen.ne,()=>enemies.some(e=>e.marked>0)||kills>mark0.kills,'#u4attack'],
+  ['tieu','Tiêu bản',()=>'Đến gần lọ để tự nhặt. Mẫu quái rơi tự về túi.',()=>S.seen.danh&&!near(220)&&crystals.some(c=>!c.got),()=>totalCrystals>mark0.gem],
   ['chieu','Chiêu',()=>k('Bấm <kbd>U</kbd> để ra chiêu.','Chạm ô chiêu trên nút Đánh.'),()=>near(230)&&kills>=2&&G.Q444Next?.state?.cool[0]<=0,()=>G.Q444Next.state.cool[0]>0||active!==0&&G.Q444Next.state.cool[active]>0,'#q4skill0'],
   ['tui','Túi cứu thương',()=>k('Bấm <kbd>H</kbd>','Chạm nút túi')+' hồi 35 máu (1 lần/kèo).',()=>ldGear==='medkit'&&!ldKitUsed&&party[active].hp<party[active].maxhp*.5,()=>ldKitUsed,'#u4bag'],
-  ['hoa','Hóa thân',()=>'Đầy lực! '+k('Bấm <kbd>Q</kbd>','Chạm nút hóa thân')+' để hóa thân '+(active===8||active===9?9:13)+' giây.',()=>charge>=100&&combatHits>=4&&over<=0,()=>over>0,'#u4over'],
+  ['hoa','Hóa thân',()=>k('Nút sáng rồi! Bấm <kbd>Q</kbd>','Chạm nút đang sáng')+' để hóa thân.',()=>G.QHoa1437?.ready?.()??(charge>=100&&combatHits>=4&&over<=0),()=>over>0,'#u4over'],
   ['goi','Gọi đồng đội',()=>k('Bấm <kbd>1</kbd> hoặc <kbd>2</kbd>','Chạm chân dung')+' để gọi hỗ trợ.',()=>near(230)&&supports().length>0&&S.seen.ne,()=>supportCD.some(n=>n>0),'#u4sup0'],
   ['trum','Đánh trùm',()=>'Né đòn trùm, rồi phản công.',()=>boss&&!boss.dead&&boss.awake,()=>false],
   ['sao','Sao băng',()=>'Săn sao băng trong 30 giây hoặc đi tiếp.',()=>G.Q64Meteor?.state?.active&&G.Q64Meteor.state.phase==='hunt',()=>!G.Q64Meteor?.state?.active]
@@ -116,69 +116,69 @@
  const dlg=id=>by(id)?.open?by(id):null;
  const pages=[
   ['truyen2',()=>dlg('life72')?.querySelector('.home86:not(.landing93)'),[
-   ['#clock25','cong','Cốt truyện','Đích đến là gặp Mắt Xanh trong 28 ngày. Bấm vào đây để xem chương hiện tại và luật thế giới.'],
-   ['.case86','the','Việc cần làm','Luôn chỉ bước tiếp theo của truyện. Đội còn yếu thì nó giao bài luyện trước.']]],
+   ['#clock25','cong','Cốt truyện','Gặp Mắt Xanh trong 28 ngày. Chạm để xem chương này.'],
+   ['.case86','the','Việc cần làm','Làm theo mục này để mở chương kế.']]],
   ['sotruyen2',()=>{const d=dlg('story25');return d?.classList.contains('so30')?d:null},[
-   ['.nay','cong','Chương đang mở','Làm đúng việc ghi ở đây là truyện đi tiếp. Chương sau tự mở khi đủ buổi.'],
-   ['.luat30 summary','gio','Luật thế giới','Thắng thì đi tới một buổi. Thua kèo lùi một ngày, thua trùm truyện lùi hai ngày. Tiền và đồ vẫn giữ.']]],
+   ['.nay','cong','Chương đang mở','Xong mục tiêu và đủ buổi sẽ mở chương kế.'],
+   ['.luat30 summary','gio','Luật thế giới','Thắng tiến 1 buổi. Thua lùi 1 ngày, thua trùm truyện lùi 2 ngày. Giữ đồ và xu.']]],
   ['dao2',()=>dlg('life72')?.querySelector('.home86:not(.landing93)'),[
-   ['[data-life=mission],[data-life=board]','the','Nhận kèo','Chỗ kiếm tiền chính. Mỗi kèo tốn một buổi. Một tuần có 14 buổi.'],
-   ['[data-life=crew],[data-life=jobs23]','gio','Việc lẻ','Chụp ảnh, đào đá, giao cơm, phát tờ rơi. Làm giỏi thì lên hạng F tới S.'],
+   ['[data-life=mission],[data-life=board]','the','Nhận kèo','Một kèo tốn 1 buổi. Mỗi tuần có 14 buổi.'],
+   ['[data-life=crew],[data-life=jobs23]','gio','Việc lẻ','Chụp ảnh, đào đá, giao cơm hoặc phát tờ rơi.'],
    ['[data-life=hq]','bup','Trụ sở','Xếp đội, rèn chỉ số, luyện chiêu, thay trang phục.']]],
   ['keo',()=>mode==='board'&&by('ldOffer0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['#ldOffer0','the','Ba hồ sơ','Chữ cái là độ khó, F dễ nhất, S khó nhất. Màu càng sáng thì càng khó và thưởng càng lớn.'],
-   ['#harder68','trum','Kèo khó hơn','Thưởng cao hơn, nhưng thua thì mất tiền và vào lượt sau thiếu máu.'],
-   ['#draw87','boc','Bốc lại','Không ưng thì bốc lại. Miễn phí.']]],
+   ['#ldOffer0','the','Ba hồ sơ','F dễ nhất. Hạng càng cao, thưởng càng lớn.'],
+   ['#harder68','trum','Kèo khó hơn','Thưởng cao hơn. Thua mất xu và thiếu máu ở lượt sau.'],
+   ['#draw87','boc','Bốc lại','Đổi kèo miễn phí.']]],
   ['brief',()=>mode==='brief'&&by('db0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['.goals60','tieu','Mục tiêu','Làm đủ mấy ô này rồi ra cổng là thắng.'],
    ['#db0','cong','Xếp đội','Đổi người và trang phục trước khi vào trận.']]],
   ['doi',()=>!dlg('skin444')&&!dlg('dossier75')&&dlg('doi75'),[
-   ['.seats75','goi','Ba vị trí','Một người dẫn do bạn điều khiển. Hai người hỗ trợ, gọi ra khi cần.'],
-   ['.zones75','goi','Chọn người','Bấm vị trí trước, rồi bấm người muốn đưa vào. Có ổ khóa thì bấm để xem cách mở.']]],
+   ['.seats75','goi','Ba vị trí','Bạn cầm người dẫn. Gọi thêm 2 hỗ trợ khi cần.'],
+   ['.zones75','goi','Chọn người','Chọn ô rồi chọn người theo khu. Chạm khóa để xem cách mở.']]],
   ['ket',()=>mode==='end'&&by('next30')&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.a5grade','trum','Điểm trận','Nối đòn dài, ít dính đòn, xong nhanh thì hạng cao và được thưởng thêm.'],
-   ['#next30','cong','Kèo tiếp','Vào thẳng kèo mới, khỏi về đảo. Không ưng thì bấm Đổi kèo khác.']]],
+   ['.a5grade','trum','Điểm trận','Nối đòn, né khéo và thắng nhanh để tăng thưởng.'],
+   ['#next30','cong','Kèo tiếp','Chơi tiếp ngay hoặc đổi kèo.']]],
   ['viec',()=>dlg('life72')?.querySelector('[data-screen=jobs23]'),[
-   ['.payslips23','gio','Bốn nghề','Mỗi nghề có hạng riêng. Khách sộp trả hơn 40%, đổi mỗi buổi.'],
-   ['.docket23','the','Công tuần','Đủ 4 dấu là lãnh thêm một khoản lớn. Kèo săn hay việc lẻ đều được dấu.']]],
+   ['.payslips23','gio','Bốn nghề','Khách sộp trả thêm 40%, đổi mỗi buổi.'],
+   ['.docket23','the','Công tuần','Săn hoặc làm việc lẻ. Đủ 4 dấu thì nhận công.']]],
   ['photo',()=>dlg('life72')?.querySelector('[data-screen=photo]'),[
-   ['.lens79','anh','Săn ảnh','Quái chạy qua lại. Chụp đúng lúc nó vào khung nét đứt. Hụt mất 3 giây.'],
-   ['.dong30','gio','Đồng hồ','Chạy từ lúc bạn bấm lần đầu. Xong sớm, không hụt thì được hạng S.']]],
+   ['.lens79','anh','Săn ảnh','Chụp khi quái vào khung. Hụt mất 3 giây.'],
+   ['.dong30','gio','Đồng hồ','Lần chạm đầu bắt đầu tính giờ. Chụp nhanh và chuẩn để đạt S.']]],
   ['mine',()=>dlg('life72')?.querySelector('[data-screen=mine]'),[
-   ['.earth79','bup','Đào B3','Một ô có tiêu bản. Sau mỗi nhát, game báo còn cách mấy bước. Chéo không tính.']]],
+   ['.earth79','bup','Đào B3','Số trên ô là bước tới tiêu bản. Chỉ tính ngang và dọc.']]],
   ['rice',()=>dlg('life72')?.querySelector('[data-screen=rice]'),[
-   ['.road79','di','Giao cơm',()=>k('Đi bằng phím mũi tên tới ô sáng, rồi Enter để giao.','Chạm từng ô để đi tới ô sáng, rồi bấm Giao cơm.')+' Hạng cao có giới hạn số bước.']]],
+   ['.road79','di','Giao cơm',()=>k('Dùng phím mũi tên tới ô sáng rồi nhấn Enter.','Đến ô sáng rồi bấm Giao cơm.')+' Hạng cao có giới hạn số bước.']]],
   ['leaf',()=>dlg('life72')?.querySelector('[data-screen=leaf]'),[
-   ['.walk79','goi','Phát tờ rơi','Đọc tờ rơi, tìm đúng khách cần nó. Hạng cao khách đổi chỗ liên tục.']]],
+   ['.walk79','goi','Phát tờ rơi','Đưa đúng khách. Hạng cao khách sẽ đổi chỗ.']]],
   ['tru',()=>mode==='hq'&&by('hqMissions')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['#hqUpgrade','bup','Nâng cấp','Tăng máu và công cho người đang chọn. Tốn tiền và tiêu bản.'],
-   ['#train78btn','chieu','Luyện chiêu','Nâng cấp chiêu U, I và chọn nhánh luyện cho người đang chọn.'],
-   ['#hqSkin','hoa','Trang phục','Mỗi bộ có thử thách riêng. Mở ra là được chiêu mới để gắn vào ô U, I.'],
-   ['#hqBag','kho','Kho đồ','Mỗi kèo có sẵn một túi cứu thương miễn phí. Dưới 40% máu, túi tự hồi 35 HP.']]],
+   ['#train78btn','chieu','Luyện chiêu','Nâng chiêu U, I và chọn nhánh luyện.'],
+   ['#hqSkin','hoa','Trang phục','Vượt thử thách để mở áo và chiêu mới.'],
+   ['#hqBag','kho','Kho đồ','Mỗi kèo có sẵn 1 túi. Dưới 40% máu, túi tự hồi 35 máu.']]],
   ['ren2',()=>dlg('forge16'),[
-   ['#strike16','bup','Nâng chỉ số','Bên trên là máu, công trước và sau khi rèn. Bấm hai lần để rèn, lần đầu chưa trừ tiền.'],
-   ['[data-path=skills]','chieu','Nâng chiêu','Vào đây để tăng cấp chiêu U và I. Khác với nâng chỉ số.'],
+   ['#strike16','bup','Nâng chỉ số','Bấm lần đầu xem giá. Bấm lần nữa để rèn.'],
+   ['[data-path=skills]','chieu','Nâng chiêu','Tăng cấp chiêu U và I.'],
    ['[data-path=tree]','cay','Nhánh luyện','Mỗi tầng chọn một trong hai nhánh để đổi lối đánh.'],
    ['[data-path=book]','hoa','Kho chiêu','Đổi chiêu lấy từ các bộ áo đã mở.']]],
   ['chieu2',()=>{const d=dlg('tree992');return d?.classList.contains('k9on')?d:null},[
-   ['.k9card:not(.locked)','chieu','Thẻ chiêu','Tên chiêu, phím bấm, năng lượng và thời gian hồi. Cấp 3 đổi cách đánh, cấp 5 thành tuyệt chiêu.'],
-   ['[data-k9^=up]','bup','Nâng cấp chiêu','Bấm để tăng cấp, tốn tiền và tiêu bản. Cấp càng cao, chiêu càng mạnh.'],
-   ['[data-k9=unlock]','mo','Mở ô chiêu 2','Làm xong một việc ngày hoặc tuần thì có lượt mở, trả thêm ít xu là dùng được chiêu I.']]],
+   ['.k9card:not(.locked)','chieu','Thẻ chiêu','Cấp 3 đổi cách đánh. Cấp 5 mở tuyệt chiêu.'],
+   ['[data-k9^=up]','bup','Nâng cấp chiêu','Dùng xu và tiêu bản để tăng sức chiêu.'],
+   ['[data-k9=unlock]','mo','Mở ô chiêu 2','Làm nhiệm vụ ngày hoặc tuần lấy lượt, rồi dùng xu để mở I.']]],
   ['nhanh2',()=>{const d=dlg('tree992');return d&&!d.classList.contains('k9on')&&d.dataset.k9open?d:null},[
-   ['.next992,.tier992','cay','Nhánh luyện','Mỗi tầng chọn một trong hai nhánh. Bấm vào nhánh để đọc tác dụng trước.'],
-   ['#treeLearn992','cay','Học nhánh','Chọn nhánh xong thì bấm nút này để học, tốn tiêu bản. Sau này đổi nhánh miễn phí.']]],
+   ['.next992,.tier992','cay','Nhánh luyện','Chạm xem tác dụng. Chọn 1 trong 2 nhánh.'],
+   ['#treeLearn992','cay','Học nhánh','Học bằng tiêu bản. Đổi nhánh miễn phí.']]],
   ['kho2',()=>dlg('book18'),[
    ['.slots18','chieu','Chọn ô chiêu','Đổi cả bộ, hoặc đổi riêng chiêu U hay chiêu I.'],
-   ['.choices18','hoa','Chọn nguồn chiêu','Mỗi bộ áo có chiêu riêng. Mở được áo nào thì dùng được chiêu của áo đó.'],
-   ['[data-apply]','bup','Gắn chiêu','Bấm để dùng bộ vừa chọn. Trang phục đang mặc vẫn giữ nguyên.']]],
+   ['.choices18','hoa','Chọn nguồn chiêu','Chọn chiêu từ bộ áo đã mở.'],
+   ['[data-apply]','bup','Gắn chiêu','Gắn chiêu và giữ nguyên áo.']]],
   ['ao2',()=>dlg('skin444'),[
    ['.skinWho444','goi','Chọn người','Chọn khu ở trên, rồi chọn người muốn thay áo.'],
    ['.skinChoices444','hoa','Chọn trang phục','Bấm để xem trước cả hai dạng. Áo còn khóa sẽ ghi cách mở.'],
    ['#skinApply444','hoa','Mặc áo','Bấm nút này thì áo mới được thay.']]],
   ['tuido2',()=>mode==='inventory'&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.ldEquip','kho','Kho đồ','Bấm vào món để mua. Trước mỗi trận mới chọn mang món nào.']]],
+   ['.ldEquip','kho','Kho đồ','Xem đồ đang có. Mỗi kèo đã kèm túi cứu thương.']]],
   ['mang2',()=>mode==='prepare'&&!D.querySelector('dialog[open]')&&by('dialog'),[
-   ['.pack60,.ldEquip','kho','Chọn một món','Mỗi trận chỉ mang một món. Chưa chắc thì cứ lấy túi cứu thương.']]],
+   ['.pack60,.ldEquip','kho','Cứu thương','Túi cứu thương đi kèm mỗi kèo.']]],
   ['chon2',()=>mode==='select'&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['.map72','goi','Chọn người dẫn','Đây là người bạn điều khiển trong trận.'],
    ['#bench75','goi','Xếp đội','Chọn thêm hai người hỗ trợ để gọi ra khi cần.']]],
@@ -187,16 +187,16 @@
    ['[data-life=quests82]','the','Nhiệm vụ','Việc ngày, việc tuần và cách mở trang phục nằm ở đây.']]],
   ['nvviec2',()=>{const d=dlg('missions82');return ['day','today','week'].includes(d?.dataset.page)?d:null},[
    ['.list82','the','Việc ngày, việc tuần','Việc ngày đổi lúc 0 giờ. Việc tuần đổi thứ Hai.'],
-   ['.chest82','kho','Rương thưởng','Làm xong hết danh sách thì mở được rương.']]],
+   ['.chest82','kho','Quà nhiệm vụ','Quà tự vào túi khi làm đủ 3 việc.']]],
   ['nvthuong2',()=>{const d=dlg('missions82');return d?.dataset.page==='prizes'?d:null},[
    ['.owners85','goi','Chọn người','Mỗi người có danh sách trang phục riêng.'],
    ['.coats85','mo','Cách mở trang phục','Bấm một bộ để xem phải làm gì và đã làm tới đâu.']]],
   ['nvchieu2',()=>{const d=dlg('missions82');return d?.dataset.page==='skills'?d:null},[
    ['.cast82','goi','Chọn người','Mỗi người có bộ chiêu riêng.'],
    ['.slot82:not(.lock82)','chieu','Chiêu đang gắn','Bấm Thay để đổi chiêu cho ô này.'],
-   ['.lock82','mo','Ô chiêu 2','Làm xong một việc ngày hoặc tuần thì có lượt mở, trả thêm ít xu là xong.']]],
+   ['.lock82','mo','Ô chiêu 2','Mở bằng xu và lượt từ nhiệm vụ ngày hoặc tuần.']]],
   ['nvtieu2',()=>{const d=dlg('missions82');return d?.dataset.page==='hunt'?d:null},[
-   ['.types82','tieu','Tiêu bản đặc biệt','Năm loài hiếm, bắt được thì gắn làm chiêu. Bấm từng loài để xem.'],
+   ['.types82','tieu','Tiêu bản đặc biệt','Chạm xem 5 loài hiếm. Thu mẫu để gắn chiêu.'],
    ['.effect82','chieu','Tác dụng','Chiêu nhận được khi gắn tiêu bản này.']]]
  ];
  const box=D.createElement('div');box.id='chi30';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
@@ -226,6 +226,21 @@
   const r=el.getBoundingClientRect(),pad=6,x=Math.max(4,r.left-pad),y=Math.max(4,r.top-pad),w=Math.min(innerWidth-4,r.right+pad)-x,h=Math.min(innerHeight-4,r.bottom+pad)-y;
   box.innerHTML='<div class="lo30" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"></div><section><div class="hinh30">'+art[pic]+'</div><div><h3>'+title+'</h3><p>'+(typeof text==='function'?text():text)+'</p></div>'+
    '<footer><button type="button" data-c30="off">Tắt hướng dẫn'+(touch()?'':' <kbd>T</kbd>')+'</button><button type="button" data-c30="go" class="chinh30">'+(last?'Hiểu rồi':'Tiếp')+(touch()?'':' <kbd>↵</kbd>')+'</button></footer></section>';
+  const lessons={truyen2:['truyen','muc'],sotruyen2:['truyen','gio'],dao2:['keo','photo','doi'],keo:['keo','boss','keo'],brief:['quet','doi'],doi:['goi','doi'],ket:['danh','ket'],viec:['rice','dau'],photo:['photo','photo'],mine:['mine'],rice:['rice'],leaf:['leaf'],tru:['ren','chieu','ao','tui'],ren2:['ren','ky','cay','kho'],chieu2:['chieu','ky','mo'],nhanh2:['cay','cay'],kho2:['kho','ao','kho'],ao2:['doi','ao','ao'],tuido2:['tui'],mang2:['tui'],chon2:['doi','goi'],muc2:['truyen','muc'],nvviec2:['dau','muc'],nvthuong2:['doi','ao'],nvchieu2:['doi','kho','mo'],nvtieu2:['mau','mau']};
+  const demo=lessons[p.id]?.[p.n];
+  if(demo&&G.QThu1436){
+   const h=box.querySelector('.hinh30');G.QThu1436.mini(h,demo);
+   const play=D.createElement('button');play.type='button';play.dataset.c30='try';play.textContent='Thử';
+   play.onclick=e=>{
+    e.stopPropagation();const section=box.querySelector('section');section.classList.add('thuong1436');
+    let mount=section.querySelector('.tai1436');
+    if(!mount){
+     mount=D.createElement('div');mount.className='tai1436';section.prepend(mount);G.QThu1436.stop(h);G.QThu1436.mount(mount,demo);
+     play.textContent='Quay lại'
+    }else{G.QThu1436.stop(mount);drawPage()}
+   };
+   box.querySelector('footer').insertBefore(play,box.querySelector('[data-c30=go]'));
+  }
   const s=box.querySelector('section'),b=s.getBoundingClientRect(),m=10;
   const spots=[[r.left+r.width/2-b.width/2,y+h+m],[r.left+r.width/2-b.width/2,y-b.height-m],[x+w+m,r.top+r.height/2-b.height/2],[x-b.width-m,r.top+r.height/2-b.height/2]];
   const fit=spots.find(([a,c])=>c>=m&&c+b.height<=innerHeight-m&&a+b.width<=innerWidth-m&&a>=-b.width*.5&&(a>=m||c>=y+h||c+b.height<=y))||[innerWidth-b.width-m,innerHeight-b.height-m];
@@ -281,6 +296,7 @@
    e.preventDefault();e.stopImmediatePropagation();return true
   }
   if(!page)return deepKey(e);
+  if(e.target.closest?.('.hoc1436')&&e.key!=='Escape')return false;
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return true;
   if(e.key==='Escape')closePage(true);
   else if(e.key.toLowerCase()==='t'){S.off=1;closePage(true)}
@@ -324,11 +340,16 @@
   if(page){const over=[...D.querySelectorAll('dialog[open]')].at(-1);if(!box.isConnected||!page.on()||page.on()!==page.root||over&&!over.contains(page.root)&&over.compareDocumentPosition(page.root)&2)closePage();return}
   if(!enabled()||D.hidden||blocked()){if(now)endTip(false);return}
   if(mode==='play'&&player&&ldAccepted&&!ldRewarded&&!D.querySelector('dialog[open]')){
+   // The timed hunt already owns the centre strip, including its result.
+   // Resume any unfinished lesson once the strip has cleared.
+   const meteor=G.Q64Meteor?.state;
+   if(meteor?.entity&&meteor.room===Q4.spec&&!meteor.story22){if(now)endTip(false);return}
    if(!replayPages&&G.Q60Quick?.guided){if(now)endTip(false);return}
    const d=Math.hypot(player.x-px,player.y-py);if(d<80)walked+=d;px=player.x;py=player.y;
    if(now&&now[0]!=='cong'&&Q4.clear)endTip(false);
    if(now){
     let ok=false;try{ok=now[4]()}catch{}
+    if(!ok&&now[0]==='hoa'&&!now[3]()){endTip(false);return}
     if(ok)endTip(true);else if(t-shown>(['trum','sao'].includes(now[0])?5200:13000)){
      if(['trum','sao'].includes(now[0]))endTip(true);
      else {timedOut.add(now[0]);endTip(false)}
@@ -340,6 +361,8 @@
    if(!l)return;
    now=l;shown=t;mark0={kills,gem:totalCrystals};if(l[0]==='di')walked=0;
    tip.classList.toggle('gon1424',!replayPages);tip.innerHTML='<div class="hinh30">'+art[l[0]]+'</div><div><b>'+l[1]+'</b><p>'+l[2]()+'</p></div>';tip.hidden=false;
+   if(!replayPages&&['di','danh','ne','quet','cong','hoa','tieu','goi','chieu'].includes(l[0]))tip.classList.add('ve1436');
+   else tip.classList.remove('ve1436');
    if(l[5]&&touch())D.querySelector(l[5])?.classList.add('tro30');
    return;
   }
@@ -347,20 +370,20 @@
   if(t<rest||!replayPages)return;
   for(const [id,on,steps] of pages){
    if(S.seen[id])continue;let root;try{root=on()}catch{}
-   if(!root||root.matches?.('.viec143')||root.querySelector?.('.viec143'))continue;
+   if(!root)continue;
    const top=[...D.querySelectorAll('dialog[open]')].at(-1);
    if(top&&!top.contains(root))continue;
    openPage(id,on,steps);return;
   }
  }
  setInterval(()=>{try{tick()}catch(e){console.warn('Q30Coach',e)}},180);
- addEventListener('resize',()=>{if(page)drawPage()});
+ addEventListener('resize',()=>{if(page&&!box.querySelector('.tai1436'))drawPage()});
  function replay(){replayPages=true;timedOut.clear();closePage();S={off:0,seen:{}};save();rest=0}
  const sheet=by('settings57');
  if(sheet){
   const b=D.createElement('button');b.type='button';b.id='xemlai30';b.className='secondary';
   const label=()=>{b.textContent=S.off?'Bật lại hướng dẫn':'Xem lại hướng dẫn từ đầu'};label();
-  b.onclick=()=>{replay();b.textContent='Đã bật. Hướng dẫn hiện khi bạn vào từng chỗ.'};
+  b.onclick=()=>{replay();b.textContent='Đã bật hướng dẫn từng màn.'};
   (sheet.querySelector('section,form,.set57body')||sheet).append(b);
   new MutationObserver(()=>{if(sheet.open)label()}).observe(sheet,{attributes:true,attributeFilter:['open']});
  }
@@ -376,7 +399,7 @@
   const list=buttons(r),used=new Set(list.map(b=>b.getAttribute('aria-keyshortcuts')).filter(Boolean).flatMap(s=>s.toLowerCase().split(' ')));
   let i=0;
   for(const b of list){
-   if(b.getAttribute('aria-keyshortcuts')||b.querySelector('kbd,.keyHint59'))continue;
+   if(b.closest('.hoc1436')||b.getAttribute('aria-keyshortcuts')||b.querySelector('kbd,.keyHint59'))continue;
    while(i<pool.length&&used.has(pool[i]))i++;
    if(i>=pool.length)break;
    b.dataset.k30=pool[i++];b.classList.add('phim30');if(getComputedStyle(b).position==='static')b.classList.add('neo30');
@@ -395,5 +418,5 @@
   if(b&&visible30(b)){e.preventDefault();b.click()}
  });
  addEventListener('pointerdown',()=>D.body.classList.remove('phimmo30'),true);
- G.Q30Coach=Object.freeze({key,enabled,replay,badge,topOf,pages:pages.map(p=>p[0]),fight:fight.map(f=>f[0]),get page(){return page?.id||''},get tip(){return now?.[0]||''},get seen(){return S.seen}});
+ G.Q30Coach=Object.freeze({icon:id=>art[id],key,enabled,replay,badge,topOf,pages:pages.map(p=>p[0]),fight:fight.map(f=>f[0]),get page(){return page?.id||''},get tip(){return now?.[0]||''},get seen(){return S.seen}});
 })();

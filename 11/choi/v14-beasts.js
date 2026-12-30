@@ -29,6 +29,10 @@ const K='#100d0b',B='#24241c',R='#762d1d',S='#62422a',O='#ad6534',D='#d2ad72',P=
 // Hệ số cố định cho cả tám dáng trong sổ. Đo theo biên mực của từng mẫu,
 // chừa hai đơn vị ở mép. Tọa độ trong trận và vùng trúng đòn giữ nguyên.
 const plateFit={
+ 'hoa':[.925,5,3],
+ 'boss':[.98,7,0],
+ 'meteor':[.862,9,5],
+
  'pounce':[1,10.165,0],
  'meo':[0.982,13.458,0.868],
  'foe-vo':[1,10.165,0],
@@ -63,6 +67,8 @@ const stats={built:0,drawn:0,peak:0,ids:{}},cache=new Map();
 // Codes 0–7 retain the catalogue plates. Additional codes are live bones,
 // keyed by stance and exposure only. All billboards still use (60,100).
 // 13.5: một dáng là bộ số {v,u,rot,load,punch,spent,gait,breathe,blink}. Mã cũ vẫn dùng được cho hình trong sổ.
+// Hoa Huyết dùng bản vẽ khổ lớn, giữ nhịp cũ khi không có dữ liệu chuyển động.
+const largePlate=id=>id==="hoa"||great.has(id);
 function engrave(id,n=0){
  const live=n>=8;
  const phase=n<32?0:n<48?1:n<62?2:n<70?3:4;
@@ -78,7 +84,7 @@ function engrave(id,n=0){
 function carve(id,dang,live,pen){
  const {form,palette,mark:m}=models.get(id),[body,hi,fire]=palettes[palette];
  const {v,u,rot,load,punch,spent,gait,breathe,blink}=dang;
- const size=great.has(id)?(live?170:208):live?102:124;let cv=null,c;
+ const size=largePlate(id)?(live?170:208):live?102:124;let cv=null,c;
  if(pen)c=pen.c;else{
  cv=document.createElement('canvas');
  cv.width=Math.ceil(size*(live?1.82:1.5));cv.height=Math.ceil(size*(live?1.55:1.15));cv.v10Inked=true;
@@ -240,6 +246,340 @@ function carve(id,dang,live,pen){
    for(let j=0;j<4;j++)at(4+7*j,-4+(j===1?1:-j*.6),-.12,.95,()=>cut(j===3&&long?'M0 0L6-2 2 17-1 12Z':'M-1 0L5-1 3 7Z',j%2?P:D,1.1));
   })
  }
+ function snake1434(){
+  const scale='#242323',slate='#48413a',burnish='#d79946';
+  const flow=.8*v+gait*1.6*u;
+  // Vòng đuôi phía sau và mũi đuôi bọc sắt.
+  at(17+u*1.9,76,.055*v-.16*load+.2*punch,1,()=>{
+   cut('M9 7C-26 7-28-18-11-27C-15-21-12-17-12-14C-10-5 6-10 14-8Z',scale,3.2);
+   cut('M-20-15L-16-25-6-34-8-21-14-11Z',body,2.5);
+   line('M-18-16L-13-23-8-29',P,1.5);
+   line('M-14-3L-9-12M-8 0L-4-9',O,2)
+  });
+  at(54+3*gait*u,79,0,1,()=>{
+   cut('M-50 3C-54-17-27-27 5-23C30-22 55-13 51 1C46 17-9 9-25 9Z',scale,3.6);
+   cut('M-44-3Q-32-19-3-17L19-15Q-1-12-13-7L-30-1Z',slate,0);
+   line('M-44-4Q-29-22 2-20M16-20L26-18',D,1.8);
+   line('M-38-10L-29-5-26 7M-24-17L-17-9-15 6M-8-20L-2-14',K,2.3);
+   cut('M-28-16L-20-20-10-9-8 3-16 5-19-6Z',body,2.1);bolt(-20,-13,2.3)
+  });
+  // Cổ xoắn chữ S, trụ vào vòng đuôi.
+  at(57+flow,61,-.03*v-.12*load+.17*punch,1,()=>{
+   cut('M-25-46Q-33-23-8-9C10 2 18 7-3 19L18 26C45 5 32-13 14-25L1-44Z',scale,3.7);
+   cut('M-14-39L2-40Q6-29 22-15Q35-4 28 9L19 18 7 14Q19 2 3-9Q-13-19-14-39Z',body,2.1);
+   cut('M-10-28L0-33 15-19 8-13-3-19ZM12-11L20-15 27-6 18-4ZM20 0L28-3 27 5 20 10Z',P,0);
+   line('M-7-13L8-13 16-22M7-4L18-4 27-10M12 5L22 3 31-3M9 13L21 12 28 8',K,2.1);
+   line('M-15-14L-3-5 6 5',slate,2.5)
+  });
+  // Mang bành mở cùng đốt cổ.
+  at(52+flow-7*load+16*punch,39+1.4*v+9*load-4*punch+5*spent,.034*u-.22*load+.27*punch+.09*spent,1,()=>{
+   at(-3,-5,.08*v-.12*load+.17*punch,1+.065*load-.075*punch,()=>{
+    cut('M10-19Q-13-37-35-31L-29-27Q-46-26-51-12L-45-13-51-3-48 13-43 10-41 21-31 27-30 22-19 28-6 22 9 24 5 15Z',scale,3.5);
+    cut('M6-16Q-11-31-29-28L-22-23-38-21-45-12-39-12-45-3-41 8-35 5-33 15-24 19-23 14-9 22 5 19Z',R,2);
+    for(let j=0;j<6;j++)at(1,-6,j*.327-.49,1-.045*j,()=>{
+     cut('M0-3Q-29-3-47 5L-35 7-29 4-9 3 0 6Z',j%2?O:body,1.9);
+     line('M-40 4Q-27 0-13 0',j%2?D:burnish,1.6)
+    });
+    cut('M13-19C-22-22-28 0-7 19L13 27-1 11C-9 1-4-11 13-11Z',body,2.4);
+    line('M5-17Q-24-12-11 9L-6 16',P,2);
+    hinge(-13,0,4.4)
+   });
+   cut('M-8-25L13-19 21-12Q1-3 20 12L23 16 14 22-6 9-15-4Z',scale,2.2);
+   cut('M1-17L18-12 13-5 14 4 22 13 14 19-1 8-6-4Z',D,1.8);
+   line('M-6-8L3-4 15-10M-4 0L4 4 15-2M1 9L12 12 17 6',K,2.2);
+   // Mở hàm và thè lưỡi theo đà vồ.
+   at(6,-18,.038*v-.095*load+.085*punch,1,()=>{
+    cut('M4-4L40-5 46 1 16 3 29 21 13 16Z',K,2.5);
+    at(11,1,.05*v+.32*load-.31*punch+.18*spent,1,()=>{
+     cut('M-4-5Q8 7 30 16L24 23 14 22 5 16Z',scale,2.8);
+     cut('M0 1L29 16 18 17 8 12Z',red,1.6);
+     line('M8 15L17 20 23 20',D,2);
+     cut('M23 15L29 7 28 16Z',W,1.35)
+    });
+    at(27,13,.087*u-.135*load+.062*punch,1-.25*load+.06*punch,()=>{
+     cut('M-4-2Q10-4 20 7Q25 13 30 11L44 6 37 13 31 15 43 23Q30 22 20 14Q10 3-4 3Z','#c03822',1.3);
+     line('M6 1Q15 3 19 9','#ff6435',1.4)
+    });
+    cut('M43-2L53 0Q52 11 46 18Q47 9 41 4Z',D,2);
+    cut('M30-2L41 0Q42 11 34 22Q36 9 29 4Z',W,2.1);
+    cut('M-18-25L-1-19-5-25 14-17 25-16 36-12 46-12 55-4 53 3 32 1 18 3 9 11 1 5-13 4-5-2-17-10-7-11Z',scale,3.2);
+    cut('M-15-22L1-16 22-12 30-7 8-10 2-6Z',body,1.7);
+    cut('M7-9L18-7 34-10 43-8 49-5 35-3 14 0Z',K,1.1);
+    at(25,-6,.23,1.13,()=>{
+     flex(1-.48*blink-.2*load+.13*punch,()=>{
+      cut('M-12-4Q-5 9 9 2L12-3 4-2Z','#ffbe30',1.2);
+      cut('M0-4L1.6 0 0 4-1.6 0Z',K,0);disk(-4,0,1,W,0)
+     })
+    });
+    cut('M-4-19L4-14 17-15 36-10 28-7 13-9Z',burnish,2);
+    line('M8-14L18-13 27-10',P,1.5);
+    line('M14 2L30-1 40 0 52 1',D,1.8);
+    line('M45-5L49-4',K,2.5);
+    cut('M-7-8L8-6 14-2 7 5 1 2Z',body,1.8);hinge(6,-2,3.6)
+   })
+  });
+  at(59+1.3*u*gait,86,.02*v,1,()=>{
+   cut('M-52-6C-42-20-24-10-6-6Q11-2 25-10Q41-20 44-29C58-20 62 0 42 9Q18 20-7 12Q-31 7-43 13Q-57 6-52-6Z',scale,3.6);
+   cut('M-49-3Q-42-11-25-7L-10-3Q8 4 27-4L37-10 29 1Q12 12-13 4Q-33-3-46 4Z',slate,0);
+   line('M-49-2Q-42-14-17-6M-3-4Q25 4 40-17L44-23',D,2.1);
+   line('M-42-9L-36-3-39 9M-28-8L-22-2-26 7M-14-4L-9 4-11 9M1-2L6 5 6 12M20-5L28 1 32 10M38-16L46-11 52-5',K,2);
+   cut('M9-3L17-4 22 4 21 13 12 14 14 6Z',body,2.1);
+   line('M13-1L17 5 16 11',burnish,1.5);bolt(17,6,2.4);
+   cut('M37-17L43-25 52-20 56-12 53-5 48-12Z',body,2);
+   line('M43-20L49-16 53-10',burnish,2)
+  })
+ }
+
+ function reaper1434(){
+  // Both hands ride the shaft. Brace on the back foot before the blade
+  // comes through. The trailing hem follows the last shoulder turn.
+  const night='#2a2431',violet='#655567',edge='#ae8891';
+  const rise=1.9*v-2.4*gait*Math.abs(v)-5*load+5*punch+3*spent;
+  const X=60+lunge-7*punch+gait*u*2,Y=49+rise;
+  const angle=.24+.035*u-.43*load+.7*punch+.18*spent;
+  const handX=X+35-3*load+2*punch,handY=Y+5-4*load-4*punch;
+  const px=handX+Math.sin(angle)*14,py=handY-Math.cos(angle)*14;
+  const qx=handX-Math.sin(angle)*5,qy=handY+Math.cos(angle)*5;
+  at(X,Y,.027*u-.11*load+.14*punch,1,()=>{
+   // Back skirt, torn pennants and the sweep of the long overcoat.
+   at(-11,5,.073*u+.11*gait+.15*punch,1,()=>{
+    cut('M9-13Q-20-21-48-10L-34-8L-55 5L-46 5L-53 16Q-38 7-9 13Z',body,3.3);
+    cut('M-49 1L-29-8L-34-10Q-16-16-4-11L-20-8Z',hi,0)
+   });
+   at(-14,8,.082*v+.15*gait-.08*load+.1*punch,1,()=>{
+    cut('M19-14Q-13-6-44 9L-31 8L-51 28L-41 24L-46 34L-22 23L-31 34L1 26Z',night,3.3);
+    cut('M-45 22L-13 2L-20 12L4 2L-27 20L-24 14Z',violet,0)
+   });
+   cut('M-18-9L9-16L23-8L18 9L26 34L19 30L23 49L4 42L-9 50L-5 34L-37 44L-26 30L-45 36L-26 11Z',night,3.8);
+   cut('M-4 4L15 3L18 41L10 33L9 39L3 37L7 17L-1 27Z',violet,0);
+   cut('M-1-4L-9 32L-24 38L-14 21L-34 30L-17-4Z',body,2.5);
+   cut('M-10 12L-27 25L-16 8Z',hi,0);
+   cut('M4 0L9 1L1 34L-5 42L-1 26Z',D,2);
+   line('M-15 25L-21 32M8 13L12 28',K,1.5);
+   // Hood folds forward over an unbroken black mask, with one green slit.
+   at(5,-11,.038*v-.13*load+.19*punch,1,()=>{
+    cut('M-19 10L-10-10L-19-15L8-22L20-17L28-8L22-8L18 7L8 14Z',violet,3.2);
+    cut('M-11-14L9-20L18-16L5-16L-7-7L-2-12Z',hi,0);
+    cut('M-6 6L1-9L13-15L22-9L17 8L10 14Z',K,2.7);
+    line('M-7 4L1-10L13-16L22-10',D,1.8);
+    at(12,-3,.24,.9,()=>flex(1-.45*blink-.16*load+.12*punch,()=>{
+     cut('M-10-3Q0-8 9-4Q3 8-10-3Z',fire,0);
+     cut('M2-5L5-2L2 3L0-2Z',K,0);disk(-3,-3,1.4,W,0)
+    }));
+    cut('M-18 1L-9-2L7 12L17 10L6 18L-18 7Z',body,2.1)
+   });
+   // Bone pauldron and brass fulcrum.
+   at(-16,-5,.041*u+.14*load-.1*punch,1,()=>{
+    for(let j=0;j<3;j++)at(-12+8*j,1-1.8*j,.1*j-.2,.94-.12*j,()=>{
+     cut('M-3-4L5-5Q0 5 1 18Q-6 10-3-4Z',D,2.2);
+     line('M-1 1L-1 9',P,1.7)
+    });
+    cut('M-27 5Q-8-16 10-8L19 1L13 7Q-1-6-27 5Z',D,3.1);
+    cut('M-20 1Q-6-10 7-7L10-4Q1-7-20 1Z',P,0);
+    hinge(10,2,5.5)
+   })
+  });
+  hose('M'+(X+11)+' '+(Y+2)+'L'+(X+21)+' '+(Y+7)+'L'+px+' '+py,5,D);
+  at(handX,handY,angle,1,()=>{
+   hose('M0-46V39',4.4,S);
+   cut('M-4 28L4 28L0 44Z',D,2.1);
+   // Counterhook and a broken cutting edge framing the head.
+   cut('M-94 3Q-76-36-42-46L-25-46L-27-50L-6-52L8-49L19-36L5-39L-2-34L-14-38L-35-35L-39-38L-42-33Q-69-25-94 3Z',D,3.4);
+   cut('M-85-7Q-56-38-9-42L-13-39L-35-36L-39-39L-43-34Q-66-28-85-7Z',W,0);
+   line('M-62-33L-57-31L-55-28M-31-42L-25-42',S,1.6);
+   etch(-22,-49,.14,3,6);
+   cut('M-10-51L0-56L10-47L5-35L0-26L-5-37Z',S,2.7);
+   hinge(0,-44,6);
+   cut('M-3-28L4-29L3-24L-4-23Z',D,1.8);
+   cut('M-6-17L0-20L5-16L4-10L-3-9L-7-13Z',D,2.2);
+   line('M-4-16H3M-5-13H3',K,1.4)
+  });
+  // Forward sleeve pivots at the gilded clasp. Keep its cuff on the shaft.
+  const dx=qx-(X-5),dy=qy-(Y-1);
+  at(X-5,Y-1,Math.atan2(dy,dx),Math.hypot(dx,dy)/40,()=>{
+   cut('M-1-5L13 0L24-5L30 7L18 26L17 17L6 23L8 13L-2 5Z',body,3);
+   cut('M4 1L12 3L21 0L12 8Z',hi,0);
+   cut('M14 4L31-8L40-4L40 2L22 6L15 10Z',D,2.7);
+   line('M24 2L34-3',S,1.65);
+   cut('M35-5L40-7L45-4L46 1L42 6L35 4Z',P,2.4);
+   line('M39-3L44-2M38 0L44 1M38 3L43 4',K,1.45);
+   hinge(0,0,5)
+  })
+ }
+
+ // Sao Băng · sao tám mũi vỡ vỏ. Vành sao xoay quanh một mắt cố định.
+ function meteor1434(){
+  const r=.09*v-.67*load+.49*punch-.1*spent;
+  const x=66+2*u+1.8*gait*v+lunge*.84,y=51+v*2+gait*3*u+5*load-5*punch;
+  const coal='#322021',ash='#73251b',hot='#e34720',flash='#ffb32f';
+  at(x,y,0,1,()=>{
+   // Ba dải mảnh vỡ cùng hướng bay, trễ pha so với tâm.
+   at(-20,-17,.07*v+.11*load-.1*punch,1,()=>{
+    cut('M12 8L-29-1-20-7-52-18-28-20-37-34-3-23Z',ash,2.6);
+    cut('M-6-6L-46-16-24-15-18-12-25-23 2-16Z',hot,0);
+    cut('M8-2L-18-14-11-13-27-25-14-20-24-43 5-24Z',K,2.2);
+    cut('M-12-21L-19-37-2-23 1-12Z',O,0);
+    line('M-12-19L-4-12M-33-15L-18-10',flash,1.6)
+   });
+   at(-38,-9,.09*u-.1*load,1+gait*.09,()=>{
+    cut('M-29-6L-17-7-3-1-10 1Z',red,2);cut('M-13-22L-24-28-12-28-5-20Z',O,1.9);
+    cut('M-21 12L-12 6 1 8-11 12Z',hot,1.8)
+   });
+   at(0,0,r,1,()=>{
+    // Vành giáp tán đinh. Không xoay nhãn cầu.
+    for(let j=0;j<8;j++)at(0,0,j*Math.PI/4+.19,1,()=>{
+     const long=j%2===0;
+     at(0,-18-2.8*load+1.5*punch,.06*u,1,()=>{
+      cut(long?'M-14-2L-8-16 0-37 5-21 6-15 14-4 3 3Z':'M-13-5L-7-13 1-31 12-6 7 0Z',j%3?coal:ash,3.1);
+      cut(long?'M-10-7L-1-29 1-14-3-17-1-8Z':'M-10-6L1-21-2-9Z',j%2?O:hot,0);
+      line(long?'M-8-12L0-31':'M-6-11L0-26',long?P:D,1.5);
+      line('M3-14L9-6',red,1.7)
+     })
+    });
+    disk(0,0,30,split,2.9);disk(0,0,26,K,1.6);
+    for(let j=0;j<6;j++)at(0,0,j*Math.PI/3,.93,()=>{
+     cut('M-17-22L-10-32 7-32 15-28 10-23-6-23Z',j%2?S:O,2.1);
+     line('M-12-28L-8-31 5-31',D,1.7);bolt(-6,-27,2.1)
+    });
+   });
+   at(.8,0,-.39+.055*u,1,()=>{
+    flex(1-.42*blink-.2*load+.05*punch,()=>{
+     cut('M-26 0Q-5-33 26-4Q14 14-4 15Q-21 13-26 0Z',hot,2.6);
+     cut('M-22-1Q-8-20 19-8Q4-7-2 11Q-14 11-22-1Z',flash,0);
+     cut('M-23-2Q-18-6-7-10L-13 0-18 3Z',P,0);
+     at(3+u*2,0,.22,1,()=>{
+      cut('M-1-16C-8-7-8 4 0 14Q10 0-1-16Z',K,1.5);
+      disk(-4,-7,2.5,W,0)
+     });
+     line('M-18 5L-9 7M14-5L20-5M12 6L17 3',ash,1.3);
+     line('M-24-3Q-6-25 24-8',K,3.6)
+    })
+   })
+  })
+ }
+
+ // Mồm Cống. Hai nửa hàm sập quanh trục van phía sau. Các ống
+ // hợp thành chân đế để cả khối giữ nguyên điểm chạm khi ngửa cổ.
+ function sewer1434(){
+  const sludge='#38432b',moss='#777844',wine='#571d19',flame='#e64923';
+  const x=42+.5*lunge+1.7*gait*u,y=56+nod+.7*dip;
+  for(const s of [-1,1]){
+   at(52+25*s,76,s*.12+.04*v,.92,()=>{
+    hose('M3-5C38-15 45-1 27 10Q18 17 38 17',6,sludge);
+    at(11,5,s*.16*u+.27*load-.09*punch,1,()=>{
+     cut('M-14 8L-4-4Q13-12 24 5L33 13 22 10 24 16 8 11-4 17-16 15Z',sludge,3.2);
+     line('M-10 7Q3-6 15 3',moss,2);etch(8,6,.13,3,6)
+    })
+   },s)
+  }
+  at(x,y,.04*v-.15*load+.095*punch,1,()=>{
+   // Song sắt cong và hai ống xả.
+   at(-6,-17,-.16-.15*load,1.04,()=>{
+    valve(-15,-7,-.37,.93);valve(12,-11,.08,1);
+    disk(0,0,28,S,3.7);disk(0,0,23,K,2.8);
+    for(let i=-2;i<=2;i++)line('M'+(i*8)+' '+(-21+1.62*i*i)+'v30',O,3.7);
+    line('M-22-11Q-1-38 21-11',D,1.8);
+    bolt(-24,-4,3);bolt(-7,-24,2.7)
+   });
+   hose('M-19 23C-55-18-17-17-33-39',6,sludge);
+   hose('M-13 26C-44-7-23-19-7-18',7,moss);
+   cut('M-26 15L-27-7-13-23Q21-40 60-20L38-11 23 3Q36 19 61 22L38 34 0 35Z',sludge,3.6);
+   cut('M-5-5Q13-35 54-21L48-14 24-4 27 9 58 25 19 32 2 20Z',wine,3.1);
+   cut('M8-2Q17-21 49-23L28-11 20 2 23 12 13 14Z',K,0);
+   // Lưỡi chẻ neo ở vòm họng.
+   at(12,7,.07*v-.08*load-.24*punch,1,()=>{
+    cut('M0 3Q17 5 31-4T62-1L50-3 57 4Q45-2 36 6L24 18 6 22Z','#a63325',2.6);
+    line('M9 9Q17 7 33-2',flame,2.6)
+   });
+   at(0,9,.046*u+.115*load-.22*punch,1,()=>{
+    cut('M-9-2Q12 12 36 11L74 4 66 19 41 30 9 27-11 12Z',sludge,3.2);
+    cut('M-1 2Q30 23 73 6L66 13 38 21 12 18Z',moss,0);
+    for(let i=0;i<7;i++)at(12+i*8.6,10+3*Math.sin(i*.71),.22-i*.066,i===6||i===2?1.14:.8,()=>{
+     cut('M-4 2L-1-9 5-14 3-4 5 3Z',D,1.9);
+     line('M-1-2L2-9',W,1.35)
+    });
+    line('M1 14Q35 34 65 17',moss,2.2);bolt(22,21,3);bolt(49,21,3)
+   });
+   at(-2,-5,-.11-.04*u-.14*load+.39*punch,1,()=>{
+    cut('M-20 13Q-10-25 25-34L44-34 39-30Q63-30 78-14L73-13 80-2 61-9Q33-16 8 10L-5 16Z',sludge,3.6);
+    cut('M-13 3Q4-31 36-31L25-25 48-26 63-17 36-21 13-14Z',moss,0);
+    cut('M4 1Q32-26 71-12L67-7 48-9 16 3Z',wine,2.4);
+    for(let j=0;j<7;j++)at(12+9.4*j,-2-9*Math.sin(j*.43),.13-j*.047,j===2||j===6?1.23:.85,()=>{
+     cut('M-5-3L4-2Q0 3 3 16Q-3 12-5-3Z',P,1.9);
+     cut('M-4-1L0 1 1 12-3 6Z',O,0)
+    });
+    hose('M-6 4Q29-28 75-10',4,sludge);
+    line('M20-11Q32-17 54-16',D,1.65);
+    for(let i=0;i<4;i++)at(36-12*i,-23+3.8*i+1*i*i,-.18,1-i*.109,()=>{
+     disk(0,0,7,red,2.4);disk(0,0,4.8,flame,1.45);
+     disk(1,-.6,2.4+1.05*load,'#ffcd54',0);disk(2,-1.75,1.2,W,0)
+    })
+   });
+   at(-13,10,.1*u+.28*load-.3*punch,1,()=>{
+    cut('M-2-17L12-10 19 5 8 20-8 21-16 9-12-9Z',S,3.3);
+    disk(0,2,12,K,2.8);disk(0,2,9,red,1.9);
+    line('M-8 2H8M0-6V10',D,2.8);hinge(0,2,4.6)
+   });
+   hose('M-23 14Q-44 6-34-9Q-26-18-21-8',4,sludge);
+   hose('M-17 21Q-8 34 14 29T34 36',4,sludge)
+  })
+ }
+
+ // Hoa Huyết. Chân rễ giữ đất, đài hoa rướn một nhịp trước khi cắn.
+ function flower1434(){
+  const stem='#464527',vein='#938044',blood='#a12b1c',rose='#dc4926',umber='#541d17';
+  const x=60+2*u+1.8*v*gait+lunge,y=45+1.6*v+dip+1.3*gait*u;
+  for(const s of [-1,1]){
+   at(59+s*12,64,.08*u*s+.16*load,.91,()=>{
+    cut('M-7 1L13-4 36-2 47 8 36 5 22 13 11 27 12 16-5 22Z',stem,3.3);
+    at(31,6,-.24+s*.21*v+.33*load-.36*punch+.24*gait*s*u,1,()=>{
+     cut('M-9-6L11-5 23 5 31 30 20 16 10 14 8 6-8 4Z',stem,3.1);
+     cut('M11 0Q29 10 29 28L18 14 14 12Z',D,2.3);
+     line('M-4-4L9-3 16 1',vein,2.1);hinge(4,1,4)
+    });
+    at(9,14,-.14+.27*gait*s*u-.12*s*v,1,()=>{
+     cut('M-3-6L14-2 20 11 15 25 11 13 4 12-7 7Z',B,3);
+     cut('M12 3L18 9 15 23 13 12 9 9Z',P,1.8);
+     line('M-3 0L7 1',O,2)
+    })
+   },s)
+  }
+  at(x,y,.045*v-.21*load+.14*punch,1,()=>{
+   // Hai tầng cánh không đều, xoắn ngược vào lõi.
+   for(let j=0;j<7;j++){
+    const a=j*.8976+.21;
+    at(0,0,a+.04*u,.94-.16*Math.cos(a+Math.PI/2),()=>{
+     at(0,-12,.13*u+.32*load-.16*punch,.99,()=>{
+      cut('M-13 1Q-27-16-10-29L-3-30 3-38 8-30Q22-25 16-6L9-7 2 4Z',umber,3.1);
+      cut('M-12-6Q-16-19 2-34L3-25 12-24 5-16-3-15Z',blood,0);
+      line('M-13-12Q-11-21-3-24',O,1.8)
+     })
+    })
+   }
+   for(let j=0;j<6;j++){
+    const a=j*1.0472-.16;
+    at(0,0,a+.027*v,1+.09*Math.sin(2*a)-.04*Math.cos(a*3),()=>{
+     at(0,-16,.06*u+.37*load-.22*punch,1-.09*load,()=>{
+      cut('M-14 1C-26-9-18-26-10-30L-11-23Q-3-37 14-35L22-28 13-28 18-17 10-6 0 4Z',blood,3.2);
+      cut('M-14-4Q-13-21 9-32L1-22 13-22 4-17 8-14Z',rose,0);
+      cut('M-14-1L-5-7 2-20 4-13 14-19 6-3Z',umber,0);
+      cut('M3-31Q17-39 27-27Q16-31 10-24Z',D,1.8);
+      line('M7-31Q16-35 21-30',P,1.5);line('M-12-9L-6-20-8-14',P,1.35);
+      etch(-14,-15,.18,3,6)
+     })
+    })
+   }
+   disk(0,1,26,umber,2.8);disk(0,1,23,K,1.3);
+   for(let j=0;j<12;j++)at(0,1,j*Math.PI/6+.06*u-.46*load+.51*punch,1,()=>{
+    at(0,-21,.15*u+.15*load-.3*punch,.95,()=>{
+     cut('M-5-3Q-1-6 3-4Q0 4 6 12Q-4 8-5-3Z',j%3?P:D,1.55);
+     line('M-4-3L-1 3',O,1.2)
+    })
+   });
+   eye(2,1,8+3*load-2*punch,-.37,'#ff7135')
+  })
+ }
+
  function hound(){
   const cat=m==='cat',lion=m==='lion',pipe=m==='pipe',tiger=m==='clock';
   const x=52+lunge,y=53+dip+nod;
@@ -431,18 +771,6 @@ function carve(id,dang,live,pen){
   })
  }
  function sentinel(){
-  if(id==='meteor'){
-   // Một mống mắt duy nhất giữa các mảnh vỏ sao gãy và đuôi khoáng chất.
-   at(59,49+nod*2+dip,.11*v+turn,.96,()=>{
-    for(let i=0;i<8;i++)at(0,0,Math.PI*.25*i+.06*u+(i%2?.33:-.25)*load,1-.14*load+.13*punch,()=>{
-     cut('M-13-19L-5-32 1-48 9-28 17-17Z',i%2?red:body,2.8);
-     cut('M-5-23L1-42 2-23Z',hi,0);line('M5-32L8-24',O,1.8)
-    });
-    at(-3,-2,rot*.45,1,()=>{disk(0,0,28,split,3);for(let j=0;j<10;j++)at(0,0,j*.628,1,()=>cut('M-10-19L0-29 9-23 7-18Z',j%2?hi:O,1.8))});
-    eye(0,0,22+.8*v+2*load,-.14);
-    for(let s of [-1,1])at(8*s,23,s*.16+.22*u,1,()=>{cut('M-5 0L8-3 1 24Z',S);spike(0,16,3,.45,hi)})
-   });return
-  }
   // Móc câu gập đuôi thành một ống sống. Quán tính của đầu trễ hơn cuống.
   for(let i=0;i<10;i++){
    const r=i/9,a=r*3.94+1.01;
@@ -587,53 +915,7 @@ function carve(id,dang,live,pen){
    }
   })
  }
- function drain(){
-  // The sewer's hinged manhole: a hatch opens in two stages before its
-  // lamp is revealed. The cast-iron legs keep the separate upper jaw heavy.
-  for(const s of [-1,1]){
-   at(60,50+5*load-5*punch,(.04*v-.26*load+.19*punch)*s,1,()=>{
-    leg(21,23,.05+.06*u*s,.96);leg(5,29,-.08,.96);
-    valve(22,-16,.47,1.03);valve(34,-4,.89,.89);
-    hose('M28 25Q68 17 44-12Q29-30 14-15',5);
-    spike(22,-17,.26,.96,body);
-    spike(30,-8,.65,1.1,D);
-   },s)
-  }
-  at(60+4*punch,53+2*v+4*punch+5*spent,.044*u-.11*load+.14*punch,1,()=>{
-   cut('M-42-16Q-27-45 16-35L41-18 37 15 19 33-9 36-34 23Z',S,4);
-   disk(1,1,35,R,2.5,32);
-   disk(2,1,29,K,1,27);
-   for(let i=0;i<14;i++)at(2,2,i*.449-u*.11+1.85*load-.32*punch,.87,()=>{
-    cut('M-5-27L5-28-2-14Z',i%3?O:P,1);
-    line('M-4-27L-2-18',D,.84)
-   });
-   eye(3,2,10+v+7*load,.22);
-   at(0,-7+3*v-16*load+9*punch,.04*v-.22*load+.13*punch,1,()=>{
-    cut('M-39-9Q-37-29-8-31L24-26 43-9 27-5 2-11-23-5Z',body,3.6);
-    cut('M-38-15Q-44-31-60-40L-40-37-18-26Z',D,2.6);
-    cut('M34-13L38-35 58-43 48-26Z',D,2.6);
-    etch(-45,-35,-.7,6,9);etch(43,-33,.44,5,8);
-    for(let i=-3;i<=3;i++)at(i*9,-8+Math.abs(i),Math.PI+.06*i,i%2?.72:.48,()=>{
-     cut('M-7 0L5 1 4-12-2-23Z',P,2);line('M-3-2L-1-15',O,1.3)
-    });
-    eye(-18,-17,10,.29);eye(18,-17,10,-.29);eye(0,-25,11,.1);
-    bolt(-31,-11);bolt(32,-12)
-   });
-   at(0,20-3*v+9*load-8*punch,-.023*u+.12*load-.12*punch,1,()=>{
-    for(let i=-3;i<=3;i++)spike(i*9,4-Math.abs(i)*2,-i*.09,i%2?.62:.83,i%2?D:P);
-    cut('M-34-5Q-4 7 33-6L19 14-8 17-27 8Z',body);
-    line('M-27 1Q-5 10 24 1',hi,1.9);
-    etch(-13,5,.03,10,8);bolt(15,7);bolt(-20,4)
-   });
-   for(const s of [-1,1])at(0,0,0,1,()=>{
-    ribs(29,-2,.17,.68,3);
-    hose('M23 25Q66 8 27-20',3,R);
-    bolt(33,10,4)
-   },s)
-  })
- }
  function bloom(){
-  if(id==='boss')return drain();
   const iris=m==='iris',furnace=m==='furnace'||m==='drain'||m==='stove';
   for(let i=-2;i<=2;i++)hose('M60 62q'+(i*(25+5*load))+' 9 '+(i*(23-7*load)+7*u)+' 32',5);
   at(60,49+3*u-9*load+8*punch,.046*v-.24*load+.18*punch,1,()=>{
@@ -765,7 +1047,12 @@ function carve(id,dang,live,pen){
    etch(-28,28,.13,6,15)
   })
  }
- if(id==='tay-troi')hand();
+ if(id==='snake')snake1434();
+ else if(id==='reaper')reaper1434();
+ else if(id==='meteor')meteor1434();
+ else if(id==='boss')sewer1434();
+ else if(id==='hoa')flower1434();
+ else if(id==='tay-troi')hand();
  else if(id==='may-doi-no')deck();
  else ({engine:scooter,sky:sentinel,dog:hound,bone:crab,kite:wing,float:jelly,slug:snail,petal:bloom,tower,cart,coil,veil})[form]();
  if(pen)return;
@@ -788,7 +1075,7 @@ function record(id,P){
 }
 function* build(id){
  const rig={ready:false,cnt:[],end:[],spr:[]};rigs.set(id,rig);
- const logs=samples().map(P=>record(id,P)),K=(great.has(id)?170:102)/100*1.5;
+ const logs=samples().map(P=>record(id,P)),K=(largePlate(id)?170:102)/100*1.5;
  yield;
  let n=-1;const jobs=[];
  // Hai dáng khác nhau mà nút vẫn y nguyên thì là phần cứng.
@@ -881,7 +1168,7 @@ function slot(e,big,now){
 function alive(id,P,e){
  const rig=rigs.get(id);if(!rig){warm(id);return null}
  if(!rig.ready)return null;
- const t0=performance.now(),s=slot(e,great.has(id),t0);
+ const t0=performance.now(),s=slot(e,largePlate(id),t0);
  s.used=t0;
  if(P.tick!==perf.frame){
   // Máy đuối thì nửa số quái ghép ở khung này, nửa kia khung sau.
@@ -899,7 +1186,7 @@ function last(e){
  const cv=document.createElement('canvas');cv.width=s.cv.width;cv.height=s.cv.height;cv.v10Inked=true;cv.getContext('2d').drawImage(s.cv,0,0);
  return {cv,face:s.face};
 }
-const mapKey=k=>models.has(k)?k:models.has('foe-'+k)?'foe-'+k:k==='zombie64'?'z0':null;
+const mapKey=k=>models.has(k)?k:models.has('foe-'+k)?'foe-'+k:k==='zombie64'?'z0':k==='mom'?'boss':null;
 function frame(key,n=0){
  const id=mapKey(key);if(!id)return null;
  const tag=id+'#'+n;

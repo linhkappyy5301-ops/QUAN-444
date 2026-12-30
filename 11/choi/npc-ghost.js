@@ -160,5 +160,5 @@
   }
   return oldTap.apply(this,arguments)
  };
- G.QGhostResidents={folk,drawHub,cast};
+ G.QGhostResidents={folk,drawHub,cast,nearTraining:()=>practice()&&training.some(b=>dist(player,b)<63&&visible(player,b))};
 })();

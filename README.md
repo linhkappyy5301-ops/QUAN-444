@@ -1,6 +1,16 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.3.3** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1433)
+**14.3.7** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1437)
+
+## 14.3.7 · Tự nhận mẫu và Hóa Quái
+
+- Đánh trúng dị thể để tự ghi hồ sơ. Nếu quái rơi mẫu, mẫu vào Sổ tay ngay cả khi bạn bắn từ xa. Chạy đến gần vật chứng và tinh thể trên bản đồ để nhặt. Phím **E** dùng để trò chuyện hoặc tới cổng.
+- Khi đủ điều kiện, mắt xanh của Duy mở ra trên nút **Hóa Quái**. Chạm nút hoặc bấm **Q**. Trong kèo thường, Duy cần ít nhất 13 HP để trả 12 HP.
+- Mở **Cách chơi → Thử ngay** trên đảo để thử 35 bài theo 6 chủ đề. Bài tập không tốn xu hay lượt.
+- Chọn nhân vật theo khu trong Xếp đội và Đấu trường. Bìa trở về cảnh Mắt Xanh, tàu cá và trăng. Đã chỉnh tỉ lệ bánh răng trên đảo và bộ ba ở Trụ sở.
+- Năm trùm có tạo hình mới. Khi săn Sao Băng Xé Trời, xem hướng mũi tên để phân biệt lúc rơi và lúc nổ. Né sát nhịp rồi đánh trả để hồi năng lượng ở mức ×1.
+
+Kiểm tra các thay đổi trong bản này bằng `bash tests/chay.sh auto1437 hoa1437 the1437 nhat1425 dung11 hoc1436 tap1436 khu1436 dautruong1436`.
 
 ## 14.3.3 · Đảo 08, khu phố và 70 mẫu dị thể
 
@@ -17,7 +27,7 @@ Từ bản thử 14.3.2, giữ phần đảo, phố, giao diện và chuyển đ
 - Ghép chân, cánh, miệng và bộ phận máy theo quãng đường, dấu báo đòn và nhịp tấn công. Mốc 250 ms của dáng ngã dùng thời gian trong trận. Không đổi sát thương hay lịch ra đòn.
 - Tài nguyên Dị Bản, dáng nhân vật đã duyệt và hồ sơ gốc được giữ riêng.
 
-Mở game bằng máy chủ cục bộ từ gốc kho với `python3 -m http.server 8444 --bind 127.0.0.1`, rồi vào [bản thử trên máy](http://127.0.0.1:8444/11/?khach=1&v=1433). Dùng hồ sơ trình duyệt trống. Sau khi sửa mã, chạy `python3 tools/gom.py` và `python3 tools/gom.py --kiem`.
+Mở game bằng máy chủ cục bộ từ gốc kho với `python3 -m http.server 8444 --bind 127.0.0.1`, rồi vào [bản thử trên máy](http://127.0.0.1:8444/11/?khach=1&v=1437). Dùng hồ sơ trình duyệt trống. Sau khi sửa mã, chạy `python3 tools/gom.py` và `python3 tools/gom.py --kiem`.
 
 Chạy `node tests/netmuc1432.cjs` để kiểm 70 mẫu qua 78 dáng, trạng thái đóng băng, giảm chuyển động và khả năng giữ dáng ngã. Chạy `node tests/art1431.cjs` với lịch sử có commit `ace34bc` để so trận hạng F với 14.3.0 trên bốn cỡ màn hình. Xem thêm `bash tests/chay.sh` và `bash tests/chay.sh ui143 duong143 hang143 pho143 viec143`. Kiểm tra điểm ảnh chỉ phát hiện lỗi hình trống, cắt viền và thiếu thay đổi giữa các dáng. Duyệt mỹ thuật cần xem lại cảnh đang chạy.
 
@@ -71,7 +81,7 @@ Chạy các bài kiểm tra riêng của bản này bằng `bash tests/chay.sh u
 
 ## Xếp đội
 
-Màn hình mở ở khu của người dẫn đội. Chọn vị trí **Dẫn đội**, **Hỗ trợ 1** hoặc **Hỗ trợ 2**. Dùng hai mũi tên hoặc bấm vào tên khu để xem người ở đó. Chuyển khu chỉ để xem. Bấm chân dung để thay người. **Tất cả** hiện cả mười ô trên cùng một bảng. Chọn người có khóa để xem điều kiện tuyển. **Trở lại** hủy thay đổi. **Lưu đội** xác nhận đội hình. Trụ sở vẫn chia bảy trang theo khu.
+Màn hình mở ở khu của người dẫn đội. Chọn vị trí **Dẫn đội**, **Hỗ trợ 1** hoặc **Hỗ trợ 2**. Dùng hai mũi tên hoặc bấm vào tên khu để xem người ở đó. Chuyển khu chỉ để xem. Bấm chân dung để thay người. Mỗi khu hiện tối đa bốn người. Chọn người có khóa để xem điều kiện tuyển. **Trở lại** hủy thay đổi. **Lưu đội** xác nhận đội hình. Trụ sở vẫn chia bảy trang theo khu.
 
 Các khu dùng chung cỡ ô, kể cả khi chỉ có một người. Bé Hồng và Thiện Tori ở Chợ Mù. BRINGHEAVENTOYOU ở Phỉ Thúy, Lâm Di Khang ở Cống Ngầm, Dacol ở Quận 222 và Giấc Mơ Có Thật ở Bến tàu. Phông cảnh thay theo người đang xem, kể cả trong bảng Tất cả. Tại Xuân Về, U Nhi hiện trước 4,5 giây rồi đến An 4,5 giây. Hai người dùng chung một ô và một vị trí trong đội.
 
@@ -91,7 +101,7 @@ Bấm vào từng biển để mở mục ghi trên biển. **Nhận kèo** mở
 
 Chọn thẻ bất kỳ trên bảy trang của đội rồi bấm **Thử chiêu**. **Tập tự do** nạp năng lượng và rút ngắn hồi chiêu. **Luyện như đi săn** giữ tiêu hao và hồi chiêu. Cả hai đều hồi máu trong sân. Mượn nhân vật chưa mở để tập không tốn buổi hay tính vào tiến độ tuyển. Bấm **J** đánh, **K** né, **U** và **I** dùng chiêu. Trên điện thoại, chạm nút tương ứng. Đường dẫn từng dùng cho đấu thử nay dừng ở menu.
 
-- **Toàn đội** nhận dấu chờ khi nối chiêu. Có thể tách từng số sát thương trong Cài đặt. Mặc định gom sát thương trong cùng nhịp và giữ cảnh báo nguy hiểm ở lớp trên. Âm quét phân biệt hụt, đánh dấu và ghi hồ sơ.
+- **Toàn đội** nhận dấu chờ khi nối chiêu. Có thể tách từng số sát thương trong Cài đặt. Mặc định gom sát thương trong cùng nhịp và giữ cảnh báo nguy hiểm ở lớp trên.
 - **Sau kèo** mở chi tiết hạng để xem còn thiếu bao nhiêu điểm. Lựa chọn đường đi và bản thu được ghi vào sổ. Đấu trường nêu đội máy và chiêu cần chú ý.
 - **Mỹ thuật** giữ nét của mẫu gốc. Vân gỗ theo mặt ván, tán đinh bám hai đầu. Mảng giáp có một đường bao, mí mắt và hướng phản sáng gắn vào khớp. Mặt đường bớt xước ở vùng chiến đấu.
 
@@ -99,7 +109,7 @@ Chọn thẻ bất kỳ trên bảy trang của đội rồi bấm **Thử chiê
 - **Giấc Mơ Có Thật** gọi sao bằng U. Tâm rơi báo trước vị trí đáp. Bấm Q rồi J để thấy Tâm Linh bắn ngay khi lớp thạch còn đang tan.
 - **Nối chiêu** giữ một lần bấm hợp lệ trong 100 ms cuối, kiểm tra lại lúc ra đòn. Nhấn né để thay lệnh. Thiếu EN, tạm dừng hoặc đổi trạng thái sẽ hủy lệnh. Bật **Luyện như đi săn** để tự nạp lực, tiêu EN và chờ L hồi 12 giây. Sân tập vẫn hồi máu.
 - **Cài đặt** cho phép tách số sát thương, ẩn dấu chỉ chiêu, giảm âm giao chiến và bật rung cảnh báo trên máy hỗ trợ. Cảnh báo gần chân được ưu tiên. Giảm chuyển động giữ đủ thời lượng các cảnh truyện đã chỉnh. Có thể bỏ qua riêng.
-- **Trụ sở** có bảy trang. Duy, Dũng và Linh ở trang đầu, An & U Nhi ở trang thứ hai. Chọn nhân vật còn khóa để ghim. Khi đủ điều kiện cơ bản, thắng ba kèo hạng D trở lên có quét trúng và dùng chiêu để tuyển An & U Nhi. Với Giấc Mơ, tiến hóa trong ba kèo thắng từ hạng D. Hai bộ đếm riêng có thể cùng tiến.
+- **Trụ sở** có bảy trang. Duy, Dũng và Linh ở trang đầu, An & U Nhi ở trang thứ hai. Chọn nhân vật còn khóa để ghim. Khi đủ điều kiện cơ bản, thắng ba kèo hạng D trở lên để tuyển An & U Nhi. Mỗi kèo cần dùng chiêu và đánh trúng quái hoặc nhặt vật chứng. Với Giấc Mơ, tiến hóa trong ba kèo thắng từ hạng D. Hai bộ đếm riêng có thể cùng tiến.
 - **Hợp đồng** cho biết rủi ro, điều kiện và tiến độ. Bảng cuối trận tách HP mất do địch, HP trả cho chiêu và phần hồi. Lịch trên đảo giữ được hồ sơ khi hai nhà thám hiểm mới đi săn. Dữ liệu đã bị ghi đè trước đó có thể không còn để khôi phục.
 
 ## Mốc duyệt duy nhất

@@ -102,7 +102,7 @@
  function campLines(){
    return [
     ['Đủ 4 đòn và đầy thanh nạp để biến hình.', 'Đánh liên tục để giữ chuỗi.'],
-    ['Quét dị thể sống trước khi hạ chúng.', 'Đã ghi nhận '+LD.discovered.length+' loài.'],
+    ['Đánh trúng dị thể để tự ghi hồ sơ.', 'Đã ghi '+(globalThis.Q444Next?.scans().length||0)+' loài có thẻ.'],
     ['Đánh tầm xa. Dùng tinh thể để đổi hiệu ứng.', 'Thạch anh tạo khiên và kết tinh kẻ địch.']
    ];
  }

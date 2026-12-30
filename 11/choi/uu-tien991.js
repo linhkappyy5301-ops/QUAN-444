@@ -3,7 +3,7 @@
  'use strict';
  const G=globalThis,cast=['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol'];
  const next={2:'Đi tới bến.',3:'Gõ chuông ở miếu ven sông.',4:'Lên đò qua sông.',5:'Nhận kèo xuống cống B3.'};
- const words={win:'kèo thắng',kill:'dị thể',gem:'tiêu bản',scan:'dấu vết',mark:'quái còn dấu',skill:'chiêu tốn EN'};
+ const words={win:'kèo thắng',kill:'dị thể',gem:'tiêu bản',scan:'mẫu',mark:'quái còn dấu',skill:'chiêu tốn EN'};
  const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
  const jet='en-sieu-thanh',duel=id=>id===fate||id===doom||id===jet;
  // Every destination opens a preview. Even on the loss screen the player
@@ -131,11 +131,11 @@
   const progress=i=>T.progress(i).split(' · ')[0];
   const remaining=key=>{const o=skins.get(key);return o.need-o.have};
   const easy='Chọn kèo vừa sức. ';
-  if(!owned(2))add(170,'hero-2','Chiêu mộ Linh',progress(2),T.condition(2)+' Sau đó quét quái hoặc vật chứng để rủ Dũng.','mission','Nhận kèo',0);
+  if(!owned(2))add(170,'hero-2','Chiêu mộ Linh',progress(2),T.condition(2)+' Rồi thắng 2 kèo có đánh trúng quái hoặc nhặt vật chứng để rủ Dũng.','mission','Nhận kèo',0);
   if(pendingScan){
    const n=2-roster.scans;
    add(104+14*roster.scans,'hero-1','Rủ Khứa Dũng',progress(1),
-    'Còn '+n+' kèo. Mỗi kèo quét trúng một quái hoặc vật chứng rồi thắng.'+(activeSkin?' Cho QUÁI! lêDUY dẫn để mở luôn Hắc Hóa.':' Chọn kèo dễ để về nhanh.'),
+    'Còn '+n+' kèo. Đánh trúng quái hoặc nhặt vật chứng rồi thắng.'+(activeSkin?' Cho QUÁI! lêDUY dẫn để mở luôn Hắc Hóa.':' Chọn kèo dễ để về nhanh.'),
     'mission','Nhận kèo',activeSkin?0:lead);
   }
   if(trio){
@@ -147,7 +147,7 @@
     const swap=summonBlocked;
     add(78+17*roster.rites,'hero-4','Mời Lâm Di Khang',progress(4),swap?
      'Chọn Triệu hồi ở ô U gốc trong Kho chiêu. Dũng dẫn đội, triệu hồi rồi thắng 3 kèo.':
-     'Cho Dũng dẫn đội, quét quái rồi dùng Triệu hồi trong từng kèo thắng.'+(!P.skin('dung-long')?' Hạ quái còn dấu để mở Trung Hoa.':''),
+     'Cho Dũng dẫn đội, đánh trúng quái rồi dùng Triệu hồi trong từng kèo thắng.'+(!P.skin('dung-long')?' Hạ quái còn dấu để mở Trung Hoa.':''),
      swap?'skills':'mission',swap?'Chỉnh chiêu':'Nhận kèo',1);
    }
    if(!owned(5)&&captain!=null)add(77+16*roster.voices.length,'hero-5','Rủ Dacol',progress(5),
@@ -188,7 +188,7 @@
    let points=score,advice=o.goal,action='mission',cta='Nhận kèo';
    if(id==='hac-hoa'){
     points=have?117:101;
-    advice='Cho QUÁI! lêDUY dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo quét một quái hoặc vật chứng để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
+    advice='Cho QUÁI! lêDUY dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo đánh trúng quái hoặc nhặt vật chứng để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
     const rice=owned(1)&&!P.skin('dung-hao');

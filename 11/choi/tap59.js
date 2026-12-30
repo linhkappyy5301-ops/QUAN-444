@@ -72,16 +72,6 @@
    '</p><p>Đầy máu, đầy năng lượng. Tập ở đây không tính vô hợp đồng.</p></details>',
    [['TẬP TIẾP',play],['RỜI SÂN',exit]],'pause');
  };
- const oldScan=scan;
- scan=function(){
-  if(!saved)return oldScan.apply(this,arguments);
-  if(mode!=='play'||scanCD>0)return;
-  scanCD=.65;
-  const marked=targets(player,160);
-  for(const e of marked){e.marked=5;e.stun=Math.max(.8,e.stun||0)}
-  ring(player.x,player.y,'#82ebd3',160,.48);if(!G.Q140Mix?.cue(marked.length?'scanMark':'scanAir',active))sound(625,.2,'triangle');
-  toast(marked.length?'QUÉT THỬ · ĐÁNH DẤU TRONG 5 GIÂY':'QUÉT THỬ · CHƯA TRÚNG MỤC TIÊU');
- };
  const oldHit=hitEnemy;
  hitEnemy=function(e){
   if(!saved||!e||e.dead)return oldHit.apply(this,arguments);
@@ -144,6 +134,7 @@
   U4.combat=true;U4.combatT=2;
  }
  function refresh(){
+  if(!G.Q18Practice?.active&&!G.Q80Training?.active)G.QKhu1436?.show(bar,faces,active);
   faces.forEach((b,i)=>{
    const locked=G.Q75&&!G.Q75.unlocked(i);
    b.setAttribute('aria-pressed',String(i===active));

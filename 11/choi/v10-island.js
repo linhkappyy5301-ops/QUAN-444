@@ -79,21 +79,49 @@
       || (G.navigator?.deviceMemory || 8) <= 4;
  const style = D.createElement('style');
  style.textContent = `
+ /* The bleed plate is 1440 × 855. Cover crops it uniformly. On narrow
+    screens put back just its left and right margins at the SAME scale.
+    Slide gears out of the way of the tickets instead of squeezing them. */
  #life72 .home86.isle10 {
-   background:radial-gradient(ellipse at 45% 0%,#60271b,#210f0c 39%,#080d09 78%,#060804);
+   --rim10:linear-gradient(180deg,#1c0c0580,transparent 30%,transparent 67%,#06070450),url("${src("bleed.webp")}");
+   --sea10:radial-gradient(ellipse at 45% 0%,#60271b,#210f0c 39%,#080d09 78%,#060804);
+   background-image:var(--rim10),var(--sea10);
+   background-position:center;background-size:cover;background-repeat:no-repeat;
  }
  #life72 .home86.isle10.dark72 {
-   background:radial-gradient(ellipse at 45% 0%,#3b1d18,#1a100e 39%,#070d0a 78%,#040603);
+   --sea10:radial-gradient(ellipse at 45% 0%,#3b1d18,#1a100e 39%,#070d0a 78%,#040603);
+   background-image:var(--rim10),var(--sea10);
+   background-position:center;background-size:cover;background-repeat:no-repeat;
  }
- #life72 .home86.isle10::before{
-   inset:0;opacity:1;filter:none;
-   background:linear-gradient(180deg,#1c0c0580,transparent 30%,transparent 67%,#06070450),url("${src("bleed.webp")}") center/100% 100%
+ #life72 .home86.isle10::before,#life72 .home86.isle10::after,
+ #life72 .home86.isle10 .map87::before,#life72 .home86.isle10 .map87::after{content:none}
+ @media (max-aspect-ratio:32/19) {
+   #life72 .home86.isle10::before,#life72 .home86.isle10::after {
+     --shift10:clamp(-3.2vh,7vw - 7.5vh,0px);--opaque10:28%;
+     content:"";position:absolute;inset:0 auto 0 0;width:min(12vw,14vh);
+     pointer-events:none;z-index:-3;opacity:1;filter:none;
+     background-image:var(--rim10);background-position:left var(--shift10) center;
+     background-size:auto 100%;background-repeat:no-repeat;
+     -webkit-mask-image:linear-gradient(to right,#000 var(--opaque10),transparent);
+     mask-image:linear-gradient(to right,#000 var(--opaque10),transparent);
+   }
+   #life72 .home86.isle10::after {
+     left:auto;right:0;background-position:right var(--shift10) center;
+     -webkit-mask-image:linear-gradient(to left,#000 var(--opaque10),transparent);
+     mask-image:linear-gradient(to left,#000 var(--opaque10),transparent);
+   }
+   /* As the crop approaches the native ratio, carry the entire lower
+      wheel cluster over the matching edge so its teeth never double. */
+   @media (min-aspect-ratio:11/10) {
+     #life72 .home86.isle10::before,#life72 .home86.isle10::after{width:min(45vw,48vh);--opaque10:73%}
+   }
+   @supports(height:1dvh) {
+     #life72 .home86.isle10::before,#life72 .home86.isle10::after{--shift10:clamp(-3.2dvh,7vw - 7.5dvh,0px)}
+   }
  }
- #life72 .home86.isle10::after,#life72 .home86.isle10 .map87::before,
- #life72 .home86.isle10 .map87::after{content:none}
  #life72 .home86.isle10 .harbour10 {
    pointer-events:none;user-select:none;position:absolute;z-index:-2;
-   mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent),linear-gradient(transparent,#000 6% 81%,transparent);
+   mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(transparent,#000 10% 80%,transparent);
    -webkit-mask-composite:source-in;mask-composite:intersect;
  }
  #life72 .home86.isle10 .harbour10 :is(img,canvas) {

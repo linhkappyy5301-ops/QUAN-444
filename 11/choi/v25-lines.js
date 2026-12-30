@@ -46,7 +46,7 @@ const scenes = {
   'l Ủa, anh đâu có mang lon Máu theo. Sao nãy anh hóa Quái được?',
   'q Anh Quá Tải lâu rồi. Lon đó để anh muốn hóa lúc nào thì hóa. Đủ hăng máu là tự lên thôi.',
   'd Nguội lại thì… đẹp trai như cũ.',
-  'a Rồi. Linh dùng cung với tinh thể giữ chân quái, Duy áp sát. Để anh quay với quét. Kiếm tiêu bản về nâng sức cho cả đội.'
+  'a Rồi. Linh dùng cung với tinh thể giữ chân quái, Duy áp sát. Để anh ghi hình. Kiếm tiêu bản về nâng sức cho cả đội.'
  ]],
  dance:['Hai ông tướng','market',[
   '- QUÁI! lêDUY với anh Dũng đứng giữa chợ, người lắc vai, người lắc đầu gối. Không ai trúng nhịp.',

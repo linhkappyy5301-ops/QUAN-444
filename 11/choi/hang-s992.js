@@ -23,9 +23,9 @@
  const name=i=>['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i]||'Đội trưởng';
  function summary(i){
   const p=progress(i);
-  if(!p.ok)return name(i)+' · Cần '+(min-p.count)+' nhánh nữa để vào S';
-  if(!p.max)return name(i)+' · Nên đủ 5 cấp và 5 nhánh';
-  return name(i)+' · Nâng cấp 5/5 · Nhánh 5/5';
+  if(!p.ok)return name(i)+' · Cần '+(min-p.count)+' nhánh nữa';
+  if(!p.max)return name(i)+' · Nên đủ cấp 5 và 5 nhánh';
+  return name(i)+' · Cấp 5 · Đủ 5 nhánh';
  }
  function pressure(i){
   const rate=G.QPressure992?.readiness?.(i);
@@ -41,8 +41,8 @@
   sheet.id='rank992';sheet.setAttribute('aria-labelledby','rankTitle992');
   const others=eligible(),p=progress(i);
   const tier=Math.max(0,Math.min(ldRank(),4)),rank=LD_RANKS[tier];
-  const reason=p.lv>p.count?'Có '+(p.lv-p.count)+' tầng đã trả phí. Vào Luyện chiêu chọn nhánh miễn phí.':
-   'Dùng tiêu bản để học thêm nhánh ở Xưởng Sắt.';
+  const reason=p.lv>p.count?'Vào Luyện chiêu chọn '+(p.lv-p.count)+' nhánh đã trả phí.':
+   'Dùng tiêu bản học nhánh ở Xưởng Sắt.';
   const names=others.map(name).join(', ');
   sheet.innerHTML='<style>'+
    '#rank992{box-sizing:border-box;margin:auto;padding:clamp(14px,3vw,24px);width:min(94vw,462px);max-height:92dvh;color:#f7edd2;border:1px solid #c8a064;background:linear-gradient(115deg,#1e3030,#0b151b);box-shadow:0 12px 60px #010409cc;text-align:left;font:500 17px/1.3 var(--face,sans-serif);overflow:auto}'+
@@ -52,13 +52,14 @@
    '#rank992 button{margin:0;padding:7px;min-width:0;width:100%;height:auto;min-height:42px;color:#f4e8c8;background:#102224;border:1px solid #867253;font:700 16px/1.1 var(--face,sans-serif);cursor:pointer}'+
    '#rank992 button:focus-visible{outline:2px solid #fff2b5;outline-offset:2px}'+
    '#rank992 button:first-child{background:#a7e9ce;color:#112320}#rank992 button:last-child{grid-column:1/-1}'+
-   '</style><h2 id="rankTitle992">Chưa đủ sức dẫn kèo S</h2>'+
-   '<p>Đội trưởng chọn 3 nhánh Luyện chiêu là có thể vào hạng S. Nên đủ 5 nhánh và Nâng cấp 5/5 để dễ sống sót.</p>'+
-   '<strong>'+summary(i)+'</strong><p>'+reason+'</p>'+
-   (names?'<p>Đủ điều kiện dẫn đội · '+names+'</p>':'')+
-   '<footer><button type="button" data-rank992="room">Đến Trụ sở</button>'+
-   '<button type="button" data-rank992="easier">Xem kèo hạng '+rank+'</button>'+
-   (others.length?'<button type="button" data-rank992="party">Xếp lại đội</button>':'')+
+   '</style><h2 id="rankTitle992">Kèo S cần 3 nhánh</h2>'+
+   '<strong>'+name(i)+' · Đã chọn '+p.count+'/3 nhánh</strong><p>'+reason+'</p>'+
+   '<p>Nên nâng đủ 5 cấp và 5 nhánh.</p>'+
+   (others.length>3?'<details><summary>'+others.length+' người có thể dẫn đội</summary><p>'+names+'</p></details>':
+    names?'<p>Có thể dẫn đội · '+names+'</p>':'')+
+   '<footer><button type="button" data-rank992="room">Trụ sở</button>'+
+   '<button type="button" data-rank992="easier">Xem kèo '+rank+'</button>'+
+   (others.length?'<button type="button" data-rank992="party">Xếp đội</button>':'')+
    '<button type="button" data-rank992="back">Trở lại</button></footer>';
   const drop=()=>sheet.remove();
   sheet.onclose=drop;

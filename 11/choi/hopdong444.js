@@ -31,7 +31,7 @@ const H={
  mods:[['thuong',.6],['tinhnhue',.22],['nhieutt',.18]]
 };
 const EVT={rival:'Có đội khác tranh công',cache:'Có kho đồ giấu',mutation:'Dị thể đột biến',radio:'Radio bắt được tín hiệu',hazard:'Vùng nhiễu nguy hiểm',none:'Tạm yên ắng'};
-const MOD={thuong:null,tinhnhue:{name:'DỊ THỂ TINH NHUỆ',desc:'Quái khỏe hơn 12%, thưởng xu +20%'},nhieutt:{name:'NHIỀU TIÊU BẢN',desc:'Thêm 1 tiêu bản phải thu, thưởng xu +10%'}};
+const MOD={thuong:null,tinhnhue:{name:'DỊ THỂ TINH NHUỆ',desc:'Quái +12% · Tiền +20%'},nhieutt:{name:'NHIỀU TIÊU BẢN',desc:'Thu thêm 1 tiêu bản · Tiền +10%'}};
 const pickW=list=>{let s=list.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const [k,w] of list){if((r-=w)<0)return k}return list[list.length-1][0]};
 const capOf=r=>Math.min(6,r+H.above);
 function weights(r){const cap=capOf(r),out=[];for(let k=0;k<=cap;k++){const w=H.offset[String(k-r)]||0;if(w>0)out.push([k,k===6?w*H.rareS:w])}
@@ -97,7 +97,7 @@ const badge60=c=>'<span class="badge60 hang'+c.rank+'" aria-label="Hạng '+c.ra
 // Match by label rather than index, since contracts can omit any objective.
 const marks60={
  'Thu tiêu bản':['#72e5ac','M7 3H17V6H7ZM9 6V9L6 12V20L8 22H16L18 20V12L15 9V6M6 13H18M10 17Q12 14 14 17Q14 19 12 19'],
- 'Quét dấu vết':['#d7b3ff','M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20M7 9l5-3 5 3m0 6-5 3-5-3'],
+ 'Thu dấu vết':['#d7b3ff','M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20M7 9l5-3 5 3m0 6-5 3-5-3'],
  'Hạ dị thể':['#ff9978','M3 3l6 3 3-1 3 1 6-3-2 8 1 5-8 6-8-6 1-5zM7 11l3 2m7-2-3 2M10 17h4'],
  boss:['#ffd475','M3 7 8 10 12 3l4 7 5-3-2 10H5zM5 21h14']
 };
@@ -187,7 +187,7 @@ function reveal71(fresh){
 }
 function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
- const tip=tier?'Thua mất tối đa '+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':hand.some(t=>t.id==='mine')?'Đào hụt hết nhát sẽ trắng tay':'Bốc lại không mất lượt';
+ const tip=tier?'Thua mất tối đa '+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':hand.some(t=>t.id==='mine')?'Đào hụt hết thì trắng tay':'Bốc lại không mất lượt';
  const label=['Kèo khó hơn','Tăng độ khó','Khó nhất'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
  return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Bốc lại</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
@@ -245,7 +245,7 @@ function recruit1393(c){
   trio&&rank>=5,rank>=2,rank>=2];
  if(!can[i])return null;
  const name=['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i];
- return {name,task:['','Quét trúng','Thắng kèo','Không trúng đòn','Dũng triệu hồi','Tiến hóa','Thắng kèo','Tiến hóa','Quét trúng và dùng chiêu','Tiến hóa'][i]};
+ return {name,task:['','Đánh trúng quái hoặc nhặt vật chứng','Thắng kèo','Không trúng đòn','Dũng triệu hồi','Tiến hóa','Thắng kèo','Tiến hóa','Dùng chiêu. Đánh trúng quái hoặc nhặt vật chứng','Tiến hóa'][i]};
 }
 function dossier87({c,t,id},i){
  const rank=t?t.rank:c.rank;
@@ -288,16 +288,16 @@ ldBoard=function(reroll=true,filter=null){
  const hand=hand87(board,tier);
  const r=ldRank(),cap=capOf(r),cards=hand.map(dossier87).join('');
  const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc hạng săn quái"><span class="huntFilter87">Hạng săn quái</span><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
-  R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở khi nhà thám hiểm đạt hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
+  R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở ở hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
  // Keep both attachment points for the Nhiễu Sóng and Đĩa 444 wrappers below
  // the ordinary missions. The squad and full player stats stay accessible.
- const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+(supportsForChosen().map(i=>chars[i].name).join(' + ')||'Chưa có đồng đội')+'</span></div>';
+ const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+(supportsForChosen().map(i=>chars[i].name).join(' + ')||'Chưa có')+'</span></div>';
  const profile='<details class="team60"><summary>Hồ sơ đội · Hạng '+R[r]+'</summary>'+ldProfile()+'</details>';
  const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về bậc 1':'Làm mới')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
  const more=filter?'Săn '+filter+' ☰':'Lựa chọn ☰';
  const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">'+more+'</button>'+
   '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?'<span class="hurt86">'+(100-LD.wound68)+'% HP</span>':'')+'</div>';
- ldModal('NHẬN KÈO',!LD.completed&&hand.some(o=>o.id==='hunt'&&o.c?.rank==='F')?'Chọn kèo F để bắt đầu':'Chọn một hồ sơ',note+desk71(tier,filter,from)+tabs+
+ ldModal('NHẬN KÈO',!LD.completed&&hand.some(o=>o.id==='hunt'&&o.c?.rank==='F')?'Bắt đầu với kèo F':'Chọn kèo',note+desk71(tier,filter,from)+tabs+
   '<div class="ldContractGrid" role="group" aria-label="Chọn một trong ba hồ sơ">'+cards+'</div>'+
   riskBar68(tier,hand)+squad+actions+profile,[],'board');
  $('dialog').classList.add('ldBoard');
@@ -356,20 +356,20 @@ ldBrief=function(c){
    '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+tag+'</b><small>'+zone60(c)+wound+'</small>'+sau+'</div></div>';
  const mission=W.Q80Director?.describe(c);
  const recruit=recruit1393(c);
- const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn sạch rồi ra cổng')+' <b>+'+c.coins+' XU · '+c.xp+' XP'+(ldBossPay23(c)?' · Trùm +'+ldBossPay23(c)+' tiêu bản':'')+'</b></div>'+
+ const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn quái, ra cổng')+' <b>+'+c.coins+' XU · '+c.xp+' XP'+(ldBossPay23(c)?' · Trùm +'+ldBossPay23(c)+' tiêu bản':'')+'</b></div>'+
    (recruit?'<div class="pin1393" style="margin-top:5px;color:var(--hp-lit);line-height:1.3">Rủ '+recruit.name+' · '+recruit.task+(recruit.task==='Thắng kèo'?'':' rồi thắng kèo')+'</div>':'')+
    (c.loss68?'<div class="terms68">Thua mất tối đa '+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+'</div>';
- const tip=c.dem?'Thu đủ 3 băng cư dân để nhận thêm XP.':tips70[c.evt]?.[c.zone];
+ const tip=c.dem?'Thu 3 băng cư dân để nhận thêm XP.':tips70[c.evt]?.[c.zone];
  const radio=W.Q81Atlas?.featured(c)?.tip||mission?.hint||tip;
  const report=radio?'<div class="radio60"><span>'+radio+'</span></div>':'';
  const client='<div class="ldClient sender60"><span class="seal107" aria-hidden="true">'+(W.V10DispatchSeal?.()||'')+'</span>'+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small></div></div>';
- const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục tiêu');
- const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Thông tin & thưởng thêm')+'</summary>'+client+'<p>'+c.desc+'</p>'+
+ const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục');
+ const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Chi tiết kèo')+'</summary>'+client+'<p>'+c.desc+'</p>'+
    (mission&&W.Q81Atlas?.featured(c)?'<p>'+mission.hint+'</p>':'')+
    (mission?.detail?'<p>'+mission.detail+'</p>':'')+
    '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+(mission&&tip?'<p>'+tip+'</p>':'')+
-   (mod?'<p>'+mod.name+' · '+mod.desc+'</p>':'')+
-   '<p>Thưởng thêm · '+bonus+'</p></details>';
+   (mod?'<p>'+mod.desc+'</p>':'')+
+   (c.dem||c.optS||c.optK?'<p>Thưởng phụ · '+bonus+'</p>':'')+'</details>';
  const a=W.Q4J?.assignment?.(c);
  const side=a?'<div class="style792"><b>'+a.hint+'</b><span>+'+W.Q4J.stylePoints+' điểm nhịp</span></div>':'';
  ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra,

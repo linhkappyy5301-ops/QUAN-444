@@ -27,51 +27,6 @@
    --nm-progress:var(--nm-strip),#b4cf6d;
   }
 
-  /* Nhãn neo trên bản đồ, tránh quầng sáng làm mờ nét vẽ. */
-  body:not(.ui57-contrast) #titleScreen #nav57 {
-   --q12-iron:var(--nm-steel);
-   --q12-paint:var(--nm-red);
-  }
-  body:not(.ui57-contrast) #titleScreen #nav57 >button {
-   color:var(--nm-bone)!important;
-   text-shadow:1px 1px var(--nm-ink)!important;
-   letter-spacing:0!important;
-   border-left-color:#c18c50!important;
-  }
-  body:not(.ui57-contrast) #titleScreen #nav57 >button:is(#start,:focus-visible,:hover){color:#fff7e2!important}
-  body:not(.ui57-contrast) #titleScreen :is(#skip27,#share98){
-   color:var(--nm-bone)!important;background:var(--nm-deep)!important;box-shadow:inset 0 -1px #9b6838!important;
-  }
-
-  body:not(.ui57-contrast) #life72 .home86.isle10 {
-   --stock107:var(--nm-steel);
-   --q12-iron:var(--nm-steel);
-   --q12-paint:var(--nm-red);
-  }
-  body:not(.ui57-contrast) #life72 .home86.isle10 .skyline72 {
-   background:var(--grain444),#12150fe8!important;
-   border-color:var(--nm-copper)!important;
-  }
-  body:not(.ui57-contrast) #life72 .home86.isle10 .map87 button.pier72.ink107{
-   filter:drop-shadow(1px 2px var(--nm-ink))!important;
-  }
-  body:not(.ui57-contrast) #life72 .home86.isle10 .map87 .mission72 {
-   --label107:var(--nm-red)!important;
-  }
-  body:not(.ui57-contrast) #life72 .home86.isle10 .map87 button.pier72.ink107:not(:focus-visible) strong::before {
-   background:#bb8d53!important;
-  }
-  body:not(.ui57-contrast) #life72 .home86 .dock92 button.ink107::after {
-   background:repeating-linear-gradient(118deg,#b43721 0 4px,#5e2616 4px 6px) left center/4px 100% no-repeat,var(--nm-steel)!important;
-  }
-  body:not(.ui57-contrast) #life72 .home86 .guide143 {
-   background:var(--nm-deep)!important;
-   box-shadow:inset 0 1px #845934,inset 0 -1px #845934;
-  }
-  body:not(.ui57-contrast) #life72 .guide143 .act143:not(.next1424) span {color:var(--nm-straw)!important}
-  body:not(.ui57-contrast) #life72 .guide143 .act143 b {font-family:var(--nm-title)!important;color:var(--nm-bone)!important}
-  body:not(.ui57-contrast) #life72 .guide143 .lit {background:var(--nm-lime)!important}
-
   /* Dấu mực nhận kèo, giữ màu phân hạng của từng thẻ. */
   body:not(.ui57-contrast) #eye104 #prep104 {
    background:var(--nm-rule) left top repeat-x,var(--nm-deep)!important;

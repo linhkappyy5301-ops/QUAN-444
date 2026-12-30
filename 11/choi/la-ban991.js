@@ -98,19 +98,19 @@
  }
  function steps(root){
   const at=selector=>root.querySelector(selector);
-  if(mode991==='intro')return [{target:at('.mission72'),tag:'Bản đồ Đảo 444',title:'Tập một trận với QUÁI! lêDUY',
-   body:'Đây là nơi nhận kèo. Thử <b>di chuyển, đánh và tung chiêu</b> ngay trong sân tập. Không tốn lượt.'+(LD.training80==='done'?'':' Lần đầu tập xong được <b>2 tiêu bản</b>.'),
+  if(mode991==='intro')return [{target:at('.mission72'),tag:'Bản đồ Đảo 444',title:'Tập cùng Duy',
+   body:'Tập đi, đánh và tung chiêu. Không tốn lượt.'+(LD.training80==='done'?'':' Lần đầu tập xong được <b>2 tiêu bản</b>.'),
    action:'Vào sân tập',run:()=>startPractice(root)}];
   const state=life.read(),night=state.slot%2,task=chosenTask(),cl=Math.min(4,state.clues);
   return [
-   {target:at('#clock25'),tag:'Đích đến',title:'Đi theo cốt truyện',
-    body:'Mỗi buổi đi qua, truyện tiến thêm một chút cho tới khi gặp <b>Mắt Xanh</b>. Thua kèo thì lùi một ngày, đồ vẫn giữ. Bấm <b>Cốt truyện</b> để xem đang ở chương nào.'},
-   {target:at('.shift72'),tag:'Lịch mỗi ngày',title:night?'Còn một lượt tối':'Hai lượt mỗi ngày',
-    body:'Mỗi buổi làm được <b>một việc</b>. Mở <b>Nhận kèo</b> để săn quái hoặc <b>Việc lẻ</b> để kiếm xu và tiêu bản.'+(G.Q75.unlocked(2)?'':' Thắng 2 kèo Săn quái, Linh tự vào đội.')},
-   {target:at('[data-life=street99]'),tag:'Dạo phố miễn lượt',title:'Tìm dấu ! trên phố',
+   {target:at('#clock25'),tag:'Đích đến',title:'Cốt truyện',
+    body:'Mở <b>Cốt truyện</b> để xem cách gặp Mắt Xanh.'},
+   {target:at('.shift72'),tag:'Lịch mỗi ngày',title:night?'Còn 1 lượt tối':'2 lượt mỗi ngày',
+    body:'Mỗi buổi săn quái hoặc làm một việc lẻ.'+(G.Q75.unlocked(2)?'':' Thắng 2 kèo Săn quái, Linh tự vào đội.')},
+   {target:at('[data-life=street99]'),tag:'Dạo phố miễn lượt',title:'Dấu ! trên phố',
     body:'Ghé miếu lấy lộc, gõ chuông gọi đò. Mỗi lần <b>săn thủy quái</b> tốn một buổi.'},
-   {target:at('.case86'),tag:'Theo dõi tiến độ',title:'Việc nên làm ngay',
-    body:'<b>'+safe(task.title)+'</b> · '+safe(task.progress)+'<br>'+safe(task.advice)+'<br>La bàn ở góc bản đồ cho phép tập lại.',
+   {target:at('.case86'),tag:'Theo dõi tiến độ',title:'Việc tiếp theo',
+    body:'<b>'+safe(task.title)+'</b> · '+safe(task.progress)+'. Chạm để xem việc cần làm.',
     action:'Xem nhiệm vụ',run:()=>{skip();showTasks(root)}}
   ];
  }
@@ -119,7 +119,7 @@
   const button=D.createElement('button');
   button.id='compass991';button.className='help788';button.type='button';button.innerHTML=icon;
   button.title='Tập lại và xem hướng dẫn';button.setAttribute('aria-label','La bàn · Tập lại và xem hướng dẫn');
-  button.onclick=()=>{mode991='intro';G.Q78Tour.start()};
+  button.onclick=()=>{mode991='intro';const how=root.querySelector('[data-life=guide92]');if(how&&G.QThu1436)how.click();else G.Q78Tour.start()};
   root.querySelector('.shift72')?.before(button);
   showCard(root);
   const v=life.read();
@@ -137,6 +137,8 @@
   };
   begin();
  }
- G.QCompass991=Object.freeze({mount,steps,skip});
+ // The island walkthrough is separate from the training button beside it.
+ function walk(){mode991='after';G.Q78Tour.start()}
+ G.QCompass991=Object.freeze({mount,steps,skip,walk});
  if(isle.open)mount(isle.querySelector('.home86'));
 })();

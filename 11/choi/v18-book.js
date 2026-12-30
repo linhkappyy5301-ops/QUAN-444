@@ -88,7 +88,7 @@
  function build(){
   dlg=D.createElement('dialog');dlg.id='book18';dlg.setAttribute('aria-labelledby','titleBook18');
   dlg.innerHTML='<header><h2 id="titleBook18">Kho chiêu</h2><button data-back>Trở về</button></header>'+
-   '<nav aria-label="Nhà thám hiểm">'+names.map((s,i)=>'<button data-person="'+i+'">'+(i===7?'HEAVEN':s)+'</button>').join('')+'</nav>'+
+   '<nav aria-label="Nhà thám hiểm">'+names.map((s,i)=>'<button data-person="'+i+'">'+(['Duy','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i]||s)+'</button>').join('')+'</nav>'+
    '<div class="slots18" role="group" aria-label="Đổi chiêu">'+['Trọn bộ','U · Kỹ năng','I · Tuyệt kỹ'].map((s,n)=>'<button data-slot="'+n+'">'+s+'<small></small></button>').join('')+'</div>'+
    '<main><div class="choices18" role="group" aria-label="Nguồn chiêu"></div>'+
    '<section><div class="art18"><canvas width="280" height="268" aria-hidden="true"></canvas></div><div class="facts18"><h3></h3><div></div><p></p></div></section></main>'+
@@ -106,7 +106,7 @@
     if(!set(who,pick,slot)){q('[role=status]').textContent='Chưa lưu được. Kiểm tra lại điều kiện.';return}
     choose(who,slot,pick);
     q('[role=status]').textContent=room?'Đã gắn cho trận thử. Áo giữ nguyên.':who===1&&slot!==1&&id(1,0)!==original&&!available(4)?
-     'Đã gắn. Muốn mời Khang, chọn lại ô U của bộ gốc.':'Đã đổi chiêu cho '+names[who]+'. Trang phục giữ nguyên.';
+     'Đã gắn. Muốn mời Khang, chọn lại ô U của bộ gốc.':'Đã đổi chiêu cho '+names[who]+'.';
     focus(q('[data-apply]'));G.Q59Sound?.play('bell');
    }
   };
@@ -118,6 +118,7 @@
  }
  function choose(i,j,start){
   who=i;slot=j;
+  if(!room)G.QKhu1436?.show(q('nav'),[...dlg.querySelectorAll('[data-person]')],i,n=>choose(n,slot));
   const list=G.Q82.outfits().filter(o=>o.hero===who).sort((a,b)=>Number(b.owned)-Number(a.owned));
   const suits=[{id:auto,name:room?'Theo bộ mượn':'Theo áo đang mặc',owned:true},{id:original,name:'Bộ gốc',owned:true},...list];
   pick=suits.some(o=>o.id===start)?start:preference(who,slot);
@@ -189,7 +190,7 @@
   if(e.key==='Enter'||e.key===' ')return;
   e.preventDefault();
   if(e.key==='Escape'){dlg.close();return}
-  if(!room&&/^[1-8]$/.test(e.key)){choose(+e.key-1,slot);focus(q('[data-person="'+who+'"]'));return}
+  if(!room&&/^[0-9]$/.test(e.key)){choose((+e.key+9)%10,slot);focus(q('[data-person="'+who+'"]'));return}
   if(/^[uij]$/i.test(e.key)){
    const n='jui'.indexOf(e.key.toLowerCase());
    choose(who,[undefined,0,1][n],pick);focus(q('[data-slot="'+n+'"]'));return

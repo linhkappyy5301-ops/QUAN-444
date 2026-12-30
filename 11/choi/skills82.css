@@ -180,3 +180,18 @@
 }
 
 #missions82 #q444SongName, body:has(#missions82[open]) #q444SongName{display:none!important}
+
+/* Tiêu bản · keep teeth and weapons legible in the small printed plates.
+   The portrait and thumbnail share the same full-size field drawing. */
+#missions82 .beast82 .shot82 canvas{width:99%;height:72%;margin:2% 0 0;object-fit:contain}
+#missions82 .types82 button canvas{width:100%;height:100%;object-fit:contain}
+#missions82 .types82 button{padding:0}
+#missions82 .types82 button[aria-pressed="true"]{background:radial-gradient(ellipse at center,#9a5426,#4b2112 80%)}
+@media(orientation:portrait),(max-width:680px) and (min-height:551px){
+ #missions82 .beast82 .shot82 canvas{width:53%;height:96%;margin:0 .4% 0 0}
+ #missions82 .beast82 .caption82{width:50%}
+ #missions82 .beast82::before{background:linear-gradient(90deg,#06110ffe 0%,#081411dc 36%,#08110d55 56%,transparent 74%),linear-gradient(0deg,#050b08ad,transparent 32%)}
+}
+@media(orientation:landscape) and (max-height:590px){
+ #missions82 .beast82 .shot82 canvas{height:65%;margin:0}
+}

@@ -363,23 +363,15 @@
  // have their own save key, so an alley sighting cannot mint a legacy card.
  const KEY='qt444-hem62-v1',seen=new Set();
  try{for(const id of JSON.parse(Q98Save.local.getItem(KEY)||'[]'))if(byId[id])seen.add(id)}catch{}
- const nativeScan=scan;
- scan=function(){
-  const near=mode==='play'&&scanCD<=0&&!G.Q59Tap?.active?targets(player,160).filter(e=>e.hem62):[];
-  const r=nativeScan.apply(this,arguments);
-  if(mode==='play'&&scanCD>0){
-   const fresh=near.filter(e=>e.marked>0&&!seen.has(e.hem62));
-   if(fresh.length){
-    for(const e of fresh)seen.add(e.hem62);
-    try{Q98Save.local.setItem(KEY,JSON.stringify([...seen]))}catch{}
-    toast('ĐÃ QUÉT · '+byId[fresh[0].hem62].name.toUpperCase()+' · '+seen.size+'/10');
-   }
-  }
-  return r;
- };
+ function record(id){
+  if(!byId[id]||seen.has(id))return false;
+  seen.add(id);
+  try{Q98Save.local.setItem(KEY,JSON.stringify([...seen]))}catch{}
+  return true
+ }
  function dossier(){
   const cards=list.filter(m=>seen.has(m.id)).map(m=>'<article><img loading="lazy" src="'+m.src+'" alt=""><div><b>'+m.name+'</b><small>'+m.call+'</small><p>'+m.tip+'</p></div></article>').join('');
-  return '<section class="demFile"><h3>DỊ THỂ TRONG HẺM · '+seen.size+'/10</h3>'+(cards||'<p>Đến gần xe hàng hoặc dị thể trong hẻm và bấm QUÉT để ghi cách né đòn.</p>')+'</section>';
+  return '<section class="demFile"><h3>DỊ THỂ TRONG HẺM · '+seen.size+'/10</h3>'+(cards||'<p>Đánh trúng dị thể trong hẻm để ghi cách né đòn.</p>')+'</section>';
  }
  const nativeBook=showArchive;
  showArchive=function(){
@@ -387,5 +379,5 @@
   if(!G.Q59Tap?.active)$('dialog').querySelector('.q4intro')?.insertAdjacentHTML('afterend',dossier());
   return r;
  };
- G.Q62Hem={list,byId,seen,dossier,eligible};
+ G.Q62Hem={list,byId,seen,dossier,eligible,record};
 })();

@@ -83,8 +83,8 @@ function ldTick(dt){for(let k of Object.keys(ldTemp)){ldTemp[k]-=dt;if(ldTemp[k]
 }
 function burst(x,y,color,count){for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,v=20+Math.random()*75;particles.push({x,y,z:18+Math.random()*35,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:15+Math.random()*70,color,life:.2+Math.random()*.55,max:.75,size:1+Math.random()*3})}if(particles.length>350)particles.splice(0,particles.length-350)}
 function ring(x,y,color,r=90,t=.5){slash.push({x,y,t,max:t,color,r})}
-function hitEnemy(e,n,own=true){if(e.dead)return;e.hp-=n*(e.marked>0?1.25:1);e.hit=.18;e.stun=Math.max(e.stun,.12);if(own)combatCharge(20);burst(e.x,e.y,'#ffae70',8);if(!globalThis.Q59Sound?.hasImpact?.())sound(135,.06,'square',.025);if(e.hp<=0){e.dead=true;kills++;globalThis.Q82?.defeat(e,own);if(own)gainCharge(6);burst(e.x,e.y,'#da5276',20);const pressure=typeof q4Challenge==='function'&&q4Challenge();if(Math.random()<(pressure?.drop??.40))heals.push({x:e.x,y:e.y,got:false,heal:pressure?.heal})}}
-function hitBoss(n,own=true){if(!boss||boss.dead)return;boss.awake=true;boss.hp=Math.max(0,boss.hp-n*(boss.marked>0?1.25:1));boss.flash=.18;if(own)combatCharge(18);burst(boss.x,boss.y,'#ff6f5e',14);if(!boss.hp){boss.dead=true;kills++;globalThis.Q82?.defeat(boss,own);shake=.3;burst(boss.x,boss.y,'#b7f096',52);toast('MỒM CỐNG ĐÃ GỤC · VỀ CỔNG THOÁT')}}
+function hitEnemy(e,n,own=true){if(e.dead)return;const before=e.hp;e.hp-=n*(e.marked>0?1.25:1);if(before>0&&e.hp<before)globalThis.Q78Album?.strike?.(e,own);e.hit=.18;e.stun=Math.max(e.stun,.12);if(own)combatCharge(20);burst(e.x,e.y,'#ffae70',8);if(!globalThis.Q59Sound?.hasImpact?.())sound(135,.06,'square',.025);if(e.hp<=0){e.dead=true;kills++;globalThis.Q82?.defeat(e,own);if(own)gainCharge(6);burst(e.x,e.y,'#da5276',20);const pressure=typeof q4Challenge==='function'&&q4Challenge();if(Math.random()<(pressure?.drop??.40))heals.push({x:e.x,y:e.y,got:false,dropped:true,heal:pressure?.heal})}}
+function hitBoss(n,own=true){if(!boss||boss.dead)return;boss.awake=true;const before=boss.hp;boss.hp=Math.max(0,boss.hp-n*(boss.marked>0?1.25:1));if(before>0&&boss.hp<before)globalThis.Q78Album?.strike?.(boss,own);boss.flash=.18;if(own)combatCharge(18);burst(boss.x,boss.y,'#ff6f5e',14);if(!boss.hp){boss.dead=true;kills++;globalThis.Q82?.defeat(boss,own);shake=.3;burst(boss.x,boss.y,'#b7f096',52);toast('MỒM CỐNG ĐÃ GỤC · VỀ CỔNG THOÁT')}}
 function targets(p,range){return [...enemies.filter(e=>!e.dead&&!e.c80?.buried),...(boss&&!boss.dead?[boss]:[])].filter(e=>dist(p,e)<range+(e===boss?40:0)&&visible(p,e)).sort((a,b)=>dist(a,p)-dist(b,p))}
 // Input may acquire a slightly more distant mark. Contact is still resolved
 // against the original melee radius, from Duy's actual position.
@@ -140,8 +140,7 @@ function hurt(n){if(globalThis.Q18Duy?.guard(n))return;if(player.dash>0&&n>0)glo
 function jump(){if(mode!=='play'||player.jumps>=2)return;player.vz=player.ground?248:210;player.ground=false;player.jumps++;sound(280,.1,'triangle')}
 function dash(){if(mode!=='play'||dashCD>0||party[active].energy<18)return;dashCD=.8*(ldHas('haste')?.72:1);party[active].energy-=18;globalThis.Q76Beat?.begin();globalThis.Q78Hem?.dash();player.dash=.20;player.inv=Math.max(player.inv,.26);ring(player.x,player.y,globalThis.Q59FX?.cosmetic?.(active)?.[0]||'#b4e8bc',35,.28);sound(170,.13,'sawtooth',.04)}
 function overload(){if(mode!=='play'||charge<100||combatHits<4||over>0)return;charge=0;combatHits=0;over=EVOTIME;player.inv=1.1;shake=.3;const tint=globalThis.Q59FX?.cosmetic?.(active)?.[0]||chars[active].color;ring(player.x,player.y,tint,145,.7);burst(player.x,player.y,tint,48);sound(100,.55,'sawtooth',.06);toast(duyForm994(active)?.title.toUpperCase()||'TIẾN HÓA · '+chars[active].evolution.toUpperCase());if(active===5)globalThis.QGhost.evolve()}
-// Contact and a ranged scan use the same evidence entry. Only an explicit
-// scan interacts with residents, marks enemies or starts a cooldown.
+// Only mission evidence belongs in the contract archive.
 function recordEvidence1425(s){
  if(s.got)return false;
  s.got=true;
@@ -165,18 +164,9 @@ function pickupReach1425(o){
  const d=dist(o,player);
  return player.z<65&&d<29&&pickupClear1425(o,d);
 }
-function scan(){
- if(mode!=='play'||ldTryInteract()||scanCD>0)return;
- scanCD=.9;
- const p=player,range=ldHas('photo')||ldHas('lens')?130:82;
- let picked=false;
- for(const s of specimens){
-  if(!s.got&&dist(s,p)<range&&visible(p,s)&&recordEvidence1425(s)){
-   picked=true;toast('ĐÃ GHI HỒ SƠ · '+s.name);
-  }
- }
- const near=targets(p,160);for(let e of near){e.marked=5;e.stun=.8}ring(p.x,p.y,'#79ebd0',range,.48);if(!globalThis.Q140Mix?.cue(picked?'scanFile':near.length?'scanMark':'scanAir',active))sound(625,.2,'triangle');if(!picked)toast(near.length?'QUÉT · ĐÁNH DẤU DỊ THỂ GẦN':'QUÉT · CHƯA TRÚNG MỤC TIÊU')}
-function collect(){let p=player;for(let c of crystals)if(!c.got&&pickupReach1425(c)){c.got=true;found++;totalCrystals++;globalThis.Q98Song?.wake(c);globalThis.Q82?.event('gem');ldOnCrystal();c.type==='blood'?blood++:iron++;gainCharge(8);burst(c.x,c.y,c.type==='blood'?'#ff6380':'#b5fc74',16);if(!globalThis.Q59Sound?.play('pickup',active,{x:c.x,y:c.y,kind:c.type,count:found}))sound(700,.2,'sine',.06);toast('TIÊU BẢN · '+found+'/'+level.required)}for(let h of heals){let c=party[active];if(!h.got&&dist(h,p)<28&&c.hp<c.maxhp){h.got=true;const amount=h.heal||30,before=c.hp;c.hp=Math.min(c.maxhp,c.hp+amount);
+// Legacy action binding. Evidence and combat never invoke an NPC interaction.
+function scan(){return mode==='play'&&ldTryInteract(true)}
+function collect(){let p=player;for(let c of crystals)if(!c.got&&pickupReach1425(c)){c.got=true;found++;totalCrystals++;globalThis.Q98Song?.wake(c);globalThis.Q82?.event('gem');ldOnCrystal();c.type==='blood'?blood++:iron++;gainCharge(8);burst(c.x,c.y,c.type==='blood'?'#ff6380':'#b5fc74',16);if(!globalThis.Q59Sound?.play('pickup',active,{x:c.x,y:c.y,kind:c.type,count:found}))sound(700,.2,'sine',.06);toast('TIÊU BẢN · '+found+'/'+level.required)}for(let h of heals){let c=party[active];if(!h.got&&(h.dropped||dist(h,p)<28)&&c.hp<c.maxhp){h.got=true;const amount=h.heal||30,before=c.hp;c.hp=Math.min(c.maxhp,c.hp+amount);
  globalThis.Q1393HP?.record(c,before,'pickup');
  toast('HỒI PHỤC +'+Math.round(c.hp-before)+' HP');burst(h.x,h.y,'#88e5bb',12);globalThis.Q59Sound?.play('pickup',active,{x:h.x,y:h.y,kind:'health'})}}
  closestSample=specimens.find(s=>!s.got&&dist(s,p)<(ldHas('lens')||ldHas('photo')?130:82)&&visible(p,s));nearExit=dist(p,EXIT)<83;let el=$('prompt');el.classList.toggle('hidden',!closestSample&&!nearExit);if(closestSample)el.textContent='ĐẾN GẦN ĐỂ NHẶT · '+closestSample.name;else if(nearExit)el.textContent=ldReady()?'ĐÃ ĐỦ MỤC TIÊU · TIẾN VÀO CỔNG':'CỔNG KHÓA · '+ldGoal();ldPrompt();if(dist(p,EXIT)<42&&ldReady())finish(true)
@@ -301,7 +291,7 @@ const sweepShots76=(()=>{
     }else{
      hitEnemy(victim,q.dmg,true,q);
      if(q.evo&&q.type==='arrow'){victim.stun=victim.frozen=2.1;Q30He.tag(victim)}
-     if(q.type==='scan')victim.marked=3;
+     if(q.type==='scan')victim.marked=Math.max(victim.marked||0,3);
     }
    }
    q.life=0;

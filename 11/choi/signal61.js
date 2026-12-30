@@ -8,7 +8,7 @@
   'Chú Bảy':'chu-bay','Ông Bảy':'chu-bay','Bé Tí':'be-ti'
  };
  const portraits={'Tín Radio':'tin','Mai Kính Gỉ':'mai','Minh Lưu Trữ':'minh'};
- const effects={heal:'Hồi máu hoặc nhận khiên',charge:'Nạp năng lượng',guard:'Nhận khiên',scan:'Tăng tầm quét'};
+ const effects={heal:'Hồi máu hoặc nhận khiên',charge:'Nạp năng lượng',guard:'Nhận khiên',scan:'Hút mẫu xa hơn'};
  function portrait(beat){
   const pack=G.Q4SG,name=beat.who;
   if(beat.asset)return beat.asset;

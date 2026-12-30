@@ -1,0 +1,57 @@
+/* Keep the same portrait size when a district only has one explorer. */
+html body :is(#book18,#forge16,#life72,#missions82,#tap59bar) .ds1436,
+html body.tap59:not(.practice18):not([data-training80]) #app #viewport #u4 #tap59bar.ds1436:not(.drill76){
+ display:flex!important;flex-flow:row nowrap!important;align-items:stretch;justify-content:center;gap:clamp(3px,.65vw,8px)!important;min-width:0
+}
+html body :is(#book18,#forge16,#life72,#missions82,#tap59bar) .ds1436>.nguoi1436,
+html body #tap59bar.ds1436>.nguoi1436{flex:0 1 clamp(48px,15%,124px);min-width:0!important;max-width:23%;margin:0}
+html body :is(#book18,#forge16,#life72,#missions82,#tap59bar) .ds1436>.nguoi1436[hidden],
+html body #app #viewport #u4 #tap59bar.ds1436>.nguoi1436[hidden]{display:none!important}
+html body .ds1436 .vung1436{
+ display:grid;flex:0 0 clamp(86px,27%,158px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;min-width:0;
+ background:#19231e;border:1px solid #a17947;align-self:stretch;min-height:0;gap:1px
+}
+html body .ds1436 .vung1436 select,html body :is(#book18,#forge16,#life72,#missions82,#tap59bar) .vung1436 button{
+ display:grid!important;place-items:center;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;padding:0!important;
+ font:normal clamp(15px,2.45vw,22px)/1 var(--face,BangDo444),sans-serif!important;color:#ffe4a2!important;cursor:pointer;
+ background:#17241e!important;border:0!important;border-radius:0;box-shadow:none!important;clip-path:none!important;touch-action:manipulation
+}
+html body .ds1436 .vung1436 select{grid-column:1/-1;text-align:center;text-align-last:center;color-scheme:dark}
+html body :is(#book18,#forge16,#life72,#missions82,#tap59bar) .vung1436 button{font:700 23px/.8 sans-serif!important;background:#51211a!important;border-top:1px solid #755633!important}
+html body .ds1436 .vung1436 button:is(:hover,:focus-visible),html body .ds1436 .vung1436 select:focus-visible{outline:2px solid #ffe19a!important;outline-offset:-2px}
+html body .ds1436 .vung1436 button::after{display:none!important}
+html body #book18 nav.ds1436{min-height:54px}
+html body #book18 nav.ds1436 .nguoi1436{font-size:clamp(14px,2.35vw,20px);overflow-wrap:normal}
+html body #forge16 nav.ds1436 button.nguoi1436{padding:0!important;display:flex!important;flex-direction:column;align-items:center;position:relative}
+html body #forge16 nav.ds1436 button.nguoi1436 img{object-fit:contain!important;mask-image:none!important;width:100%!important;max-width:100%!important;min-height:0;flex:1}
+html body #forge16 nav.ds1436 button.nguoi1436 b{position:static!important;display:block;line-height:1.12;padding:2px 0!important;white-space:nowrap!important;max-width:100%;font-size:clamp(12px,1.4vw,17px)!important}
+html body #missions82 .ds1436 .vung1436{display:flex;align-items:stretch;flex-basis:clamp(95px,34%,187px)}
+html body #missions82 .ds1436 .vung1436 select{font-size:clamp(14px,2vw,19px)!important;min-height:32px!important}
+html body #missions82 .ds1436 .vung1436 button{flex:0 0 28px}
+html body #missions82 .ds1436 .vung1436 button:first-of-type{order:-1}
+html body #missions82 .owners85.ds1436 .nguoi1436{flex-basis:21%}
+html body #missions82 .cast82.ds1436 .nguoi1436 img{object-fit:contain!important}
+html body #life72 .l72crew.ds1436{flex-wrap:wrap!important}
+html body #life72 .l72crew.ds1436 .nguoi1436{flex:1 0 42%;max-width:48%}
+html body #life72 .l72crew.ds1436 .vung1436{flex-basis:100%;min-height:60px}
+html body.tap59:not(.practice18):not([data-training80]) #app #viewport #u4 #tap59bar.ds1436:not(.drill76){pointer-events:auto}
+html body #tap59bar.ds1436 #tap59exit{order:9}
+html body #tap59bar.ds1436 #beat76{order:-2}
+html body #tap59bar.ds1436 .vung1436{flex:0 0 87px}
+html body #tap59bar.ds1436>.nguoi1436{flex:0 1 42px}
+html body #tap59bar.drill76 .vung1436,
+html body:is(.practice18,[data-training80]) #tap59bar .vung1436{display:none!important}
+@media(max-width:660px),(max-height:480px){
+ html body #missions82 .ds1436 .vung1436{flex-basis:clamp(91px,33%,139px)}
+ html body #missions82 .ds1436 .vung1436 button{display:none!important}
+ html body #missions82 .ds1436 .vung1436 select{min-height:0!important}
+ html body #book18 nav.ds1436{min-height:43px}
+ html body #book18 nav.ds1436 .nguoi1436{font-size:clamp(13px,3.6vw,16px)!important}
+ html body #tap59bar.ds1436 .vung1436{display:flex;flex-basis:82px}
+ html body #tap59bar.ds1436 .vung1436 button{display:none!important}
+ html body .ds1436 .vung1436 select{font-size:14px!important}
+}
+html body #forge16 nav.ds1436 button.nguoi1436[data-i="8"] b{white-space:normal!important;line-height:1!important;text-align:center}
+html body #forge16 nav.ds1436 button.nguoi1436:is([data-i="8"],[data-i="7"]){flex-basis:max(62px,16%)}
+html body #forge16 nav.ds1436 button.nguoi1436:not([hidden]){justify-content:center;gap:0}
+html body #forge16 nav.ds1436 button.nguoi1436 img{height:auto!important;flex:0 1 auto;aspect-ratio:1/1;max-height:calc(100% - 19px);width:auto!important}

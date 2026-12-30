@@ -1,0 +1,89 @@
+/* The brass rim moves independently of the hit target and label. */
+@layer q12-combat {
+ #u4over .rim1437{display:none}
+ @media(forced-colors:none){
+  body.u4touch #app #viewport #u4 #u4cluster button#u4over[data-hoa1437=ready]{
+   --co-ring:#ffe39a!important;
+   --co-face:radial-gradient(ellipse at 50% 30%,#983a1e,#43110e 72%)!important;
+   isolation:isolate;overflow:visible!important;opacity:1!important;
+   box-shadow:0 0 0 2px #190f0b,0 0 0 3px #ffb24f,0 0 11px 3px #fd673c94!important;
+   animation:none!important
+  }
+  body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready] .rim1437{
+   display:block;position:absolute;pointer-events:none;inset:-7px;
+   border-radius:50%;background:repeating-conic-gradient(from -11deg,#ffe796 0 18deg,#c55c23 19deg 29deg,#0000 30deg 47deg);
+   mask:radial-gradient(closest-side,transparent 88%,#000 90%);opacity:.96
+  }
+  body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready][data-eye1437] > span{
+   background:var(--eye1437) center/contain no-repeat!important;
+   position:absolute!important;inset:4px 5px auto!important;height:23px!important;width:auto!important;
+   display:block!important;translate:none!important;pointer-events:none
+  }
+  body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready][data-eye1437] .pad67{visibility:hidden}
+  body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready] small{
+   display:block!important;position:absolute!important;inset:auto -6px 6px!important;translate:none!important;text-align:center!important;
+   color:#fff5ce!important;text-shadow:0 1px 2px #100907!important;
+   white-space:nowrap;line-height:1.1!important;pointer-events:none
+  }
+  body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready]:not([data-eye1437]) > span{
+   position:absolute!important;top:5px!important
+  }
+  body.u4:not(.u4touch) #app #viewport #gamebar #overload #transform[data-hoa1437=ready]{
+   position:relative!important;isolation:isolate;
+   background:linear-gradient(104deg,#441912,#982f19 34%,#661b11 74%,#421a10)!important;
+   color:#fff5cb!important;box-shadow:inset 0 0 0 1px #ebb05b,inset 0 0 0 3px #36130d!important;
+   padding-inline:24px 32px!important;white-space:nowrap!important;text-shadow:0 1px 2px #150b08
+  }
+  body.u4:not(.u4touch) #app #viewport #gamebar #overload #transform[data-hoa1437=ready]::before{
+   content:"";position:absolute;pointer-events:none;top:0;right:5px;bottom:0;width:25px;
+   background:var(--eye1437) center/contain no-repeat
+  }
+  body.u4:not(.u4touch) #app #viewport #gamebar #overload #transform[data-hoa1437=ready]::after{
+   content:"";position:absolute;pointer-events:none;inset:2px;
+   background:linear-gradient(106deg,transparent 38%,#ffe29285 48%,#fff5ba61 51%,transparent 60%) 92% 50%/260% 100% no-repeat
+  }
+  body.u4:not(.u4touch) #app #viewport #gamebar #overload #transform:is([data-hoa1437=low],[data-hoa1437=wait]){
+   color:#f5b685!important;background:transparent!important
+  }
+  @media(prefers-reduced-motion:no-preference){
+   body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready]:not([data-still1437]) .rim1437{
+    animation:hoaWake1437 .54s steps(12,end),hoaTurn1437 9s .54s linear infinite,hoaGlow1437 1.8s .54s ease-in-out infinite
+   }
+   body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready]:not([data-still1437]) > span,
+   body.u4:not(.u4touch) #app #viewport #gamebar #overload #transform[data-hoa1437=ready]:not([data-still1437])::before{
+    animation:hoaOpen1437 .43s steps(10,end),hoaBlink1437 3.8s .43s ease-in-out infinite!important
+   }
+   body.u4:not(.u4touch) #app #viewport #gamebar #overload #transform[data-hoa1437=ready]:not([data-still1437])::after{
+    animation:hoaSweep1437 2.3s steps(48,end) infinite
+   }
+  }
+ }
+}
+/* Full charge can still be held by a form lock or an HP cost. The board
+   layer owns the outer ready ring, so dull it here as well as the face. */
+@layer q12-board{
+ body.u4touch #app #viewport #u4 #u4cluster #u4over:is([data-hoa1437=low],[data-hoa1437=wait]){
+  --co-face:#291c16!important;--co-ring:#b98456!important;
+  animation:none!important;box-shadow:0 0 0 2px #170f0b!important
+ }
+}
+@keyframes hoaWake1437{0%{opacity:.1;scale:.72;rotate:-52deg}58%{opacity:1;scale:1.12;rotate:-9deg}100%{scale:1;rotate:0deg}}
+@keyframes hoaTurn1437{to{rotate:360deg}}
+@keyframes hoaGlow1437{0%,100%{opacity:1;scale:1}50%{opacity:.56;scale:.94}}
+@keyframes hoaOpen1437{0%{scale:.86 .08}58%{scale:1.07 1.09}100%{scale:1}}
+@keyframes hoaBlink1437{0%,100%{scale:1}35%{scale:1.06}63%,72%{scale:1}67%{scale:1 .22}}
+@keyframes hoaSweep1437{0%{background-position:94% 50%}34%,100%{background-position:6% 50%}}
+@layer q12-combat {
+ #u4over .call1437{display:none}
+ body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready][data-eye1437] .call1437{
+  display:block!important;position:absolute;z-index:4;pointer-events:none;
+  bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;
+  color:#fff3cc;background:#9f301a;white-space:nowrap;line-height:1.1;
+  font-family:ButDe444,VietMoc16,sans-serif;font-size:clamp(13px,3.8vw,16px);
+  padding:3px 9px 6px;clip-path:polygon(0 5%,96% 0,100% 82%,60% 84%,50% 100%,40% 84%,3% 90%,5% 50%);
+  text-shadow:0 1px 2px #200e04
+ }
+ @media(orientation:landscape){
+  body.u4touch #app #viewport #u4 #u4cluster #u4over[data-hoa1437=ready][data-eye1437] .call1437{font-size:12px;padding:2px 6px 4px}
+ }
+}

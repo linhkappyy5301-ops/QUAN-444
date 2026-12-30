@@ -447,9 +447,9 @@
    goal('practice',craft.startsWith('viec-')?'jobs23':craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='viec-1'?'Đào B3 · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
    goal('hunt','hunt',role==null?'Đủ đội':'Mở '+['','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][role],team||chars.length+'/'+chars.length,
-    role==null?'Chọn kèo đi săn':blocked?progress:['','Thắng 2 kèo, mỗi kèo quét trúng 1 lần','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S','Quét và dùng chiêu trong 3 kèo thắng từ D','Tiến hóa trong 3 kèo thắng từ D'][role],nums[0]||0,nums[1]||1),
-   goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Quét lọ xa hơn':book.count<6?'6 loài · Đánh dấu lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
-    book.count<3?'Nhặt lọ xanh · Đủ 3 loài quét xa hơn':book.count<6?'Đủ 6 loài · Đánh dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Săn loài còn thiếu · Nhặt lọ xanh'),
+    role==null?'Chọn kèo đi săn':blocked?progress:['','Thắng 2 kèo có đánh trúng quái hoặc nhặt vật chứng','Thắng 2 kèo săn','Thắng liền, không trúng đòn','Thắng khi Dũng triệu hồi','Tiến hóa 3 đội trưởng','Cứu Bé Hồng rồi thắng 3 kèo từ C','Tiến hóa và thắng 5 kèo A/S','Thắng 3 kèo từ D có dùng chiêu. Mỗi kèo đánh trúng quái hoặc nhặt vật chứng','Tiến hóa trong 3 kèo thắng từ D'][role],nums[0]||0,nums[1]||1),
+   goal('album','album','Tiêu bản',book.count+'/'+book.total,book.count<3?'3 loài · Hút vật chứng xa hơn':book.count<6?'6 loài · Hạ quái có dấu để lấy mẫu':'Tra điểm yếu từng loài',book.count,book.threshold,
+    book.count<3?'Đủ 3 loài · Hút vật chứng xa hơn':book.count<6?'Đủ 6 loài · Hạ quái có dấu để lấy mẫu mới':book.count===book.total?'Đã đủ bộ · Săn dị thể':'Hạ loài còn thiếu để lấy mẫu'),
    goal('rank','hunt',need?'Lên hạng '+LD_RANKS[r+1]:'Hạng S',LD_RANKS[r],need?'Thắng kèo · Còn '+(need-LD.xp)+' XP':'Đã đạt hạng cao nhất',need?LD.xp-LD_THRESH[r]:1,need?need-LD_THRESH[r]:1)
   ];
  }
@@ -474,7 +474,7 @@
    '<h3>Mục tiêu dài hạn · Sưu tầm trọn bộ</h3><div class="sets801">'+
    progress('Nhạc lêDUY',c.songs,c.totalSongs,'Thắng kèo, làm việc lẻ','../portraits1421/duy.webp?v=1421')+
    progress('Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Thắng 2 kèo mở Linh':'Xem điều kiện ở Đội','../portraits1421/linh.webp?v=1421')+
-   progress('Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, nhặt lọ xanh','hem77/m0.webp')+
+   progress('Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, mẫu rơi tự vào sổ','hem77/m0.webp')+
    '</div><footer>'+button('goals','Mục tiêu')+button('home','Về đảo '+icon('next'),'l72primary')+
    '</footer></div>';
   dlg.querySelector('.l72primary').focus({preventScroll:true});
@@ -795,7 +795,7 @@
   const due=false,m=view==='radio'?s.tapes[tape]:null;
   const news='Mỗi buổi có thể chọn một hoạt động.';
   let source=days[day]+' · '+(night?'Tối':'Sáng'),quote=news;
-  if(albumPage()){source='Khứa Dũng · Lưu trữ';quote='Chạy tới lọ xanh để lưu vào album. Mẫu trùng vẫn được đếm.'}
+  if(albumPage()){source='Khứa Dũng · Lưu trữ';quote='Mẫu quái rơi tự vào sổ. Mẫu trùng vẫn được đếm.'}
   else if(view==='mission'){
    source=s.encore?'Đội trưởng · +10% sát thương':'Săn dị thể · 1 lượt khi vào trận';
    quote='Qua ải đầu, nhận kèo giữa ải trước khi chọn đường. Không tốn thêm lượt.';
@@ -904,7 +904,7 @@
    slip('street99','map','Dạo phố',G.QDo99?.invitation()||'Chuyến đò')+
    slip('build143','fort','Xây phố',G.QPho143?.hint()||'Tăng sức đội')+'</nav>';
   return '<div class="l72wrap l72isle home86 '+(night?'dark72':'')+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','Cách chơi')+button('more143','Thêm ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶︎</span> Cách chơi')+button('more143','Thêm ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
     '<nav id="menu143" hidden aria-label="Tiện ích">'+button('team997','Đổi đội trưởng')+button('radio','Radio 444')+button('more143','Đóng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
@@ -995,7 +995,7 @@
   const arr=tab==='journal'?s.journal.map((e,i)=>[days[i>>1]+' · '+(i%2?'Tối':'Sáng')+' / '+e.title,e.reward?e.text+' · '+e.reward:e.text]).reverse():
    tab==='items'?s.items.map((gift,i)=>[s.oldItems14?.includes(gift)&&!errands.some(t=>t.gift===gift)?'Vật phẩm đã lưu · '+(s.items.length-i):gift,'']):
    [['Tiền công · '+G.QTien999.money(LD.coins),'Săn quái, giao cơm hoặc phát tờ rơi.'],
-    ['Tiêu bản · '+LD.crystals,'Quét dấu vết, săn ảnh hoặc đào B3.'],
+    ['Tiêu bản · '+LD.crystals,'Đi săn quái, săn ảnh hoặc đào B3.'],
     ['Rèn đội trưởng',price.level>=5?'Đã tối đa':G.QTien999.money(price.coins)+' · '+price.crystals+' tiêu bản'],
     ['Máu cả đội · +'+G.Q999.links()*3+'%','Rèn lần đầu cho mỗi người tăng 3%.']];
   // Giữ nguyên số mục khi xoay máy để khỏi nhảy qua một đoạn nhật ký.
@@ -1059,6 +1059,8 @@
   dlg.innerHTML='<div class="l72wrap" data-screen="'+view+'">'+header+cover()+'<section class="l72panel">'+
    (alert?'<small role="alert">'+alert+'</small>':'')+panel+'</section>'+footer+'</div>';
   if(dlg.open){
+   const crewRow=dlg.querySelector('.l72crew');
+   if(crewRow)G.QKhu1436?.show(crewRow,[...crewRow.querySelectorAll('[data-life]')],s.hero);
    if(view==='radio')refreshStation();
    const target=(focusCode&&dlg.querySelector('[data-life="'+focusCode+'"]'))||dlg.querySelector('[data-life=station],.l72panel button:not(:disabled)');
    target?.focus?.({preventScroll:true});
@@ -1099,7 +1101,7 @@
   const back=()=>{
    if(mode!=='menu'||doc.querySelector('dialog[open]')||G.Q444StreetHub?.active)return;
    open(true);
-   if(id==='hd78guide'&&page?.returnValue==='tour92')G.Q78Tour.start();
+   if(id==='hd78guide'&&page?.returnValue==='tour92')(G.QCompass991?.walk||G.Q78Tour.start)();
    else if(id==='missions82'&&view==='home')goto('goals');
    else dlg.querySelector('[data-life=guide92]')?.focus({preventScroll:true});
   };
