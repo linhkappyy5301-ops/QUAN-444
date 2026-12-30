@@ -1,31 +1,20 @@
-/* Bot công bằng: không xem bài trên tay, bẫy hay lá sắp rút của ai. Nó thử nước đi trên một bản nháp
-   mà bẫy đối thủ bị tắt và lá rút lên là lá trắng, rồi chấm điểm bàn đấu. */
-(G=>{'use strict';const {THE,DANG,NGUOI,di,hopLe,sucCua,chep}=G.TBC;
-function cham(s,b){if(s.xong!=null)return s.xong===b?1e5:s.xong==='hoa'?0:-1e5;
- const M=s.ben[b],K=s.ben[1-b];let d=0;
- const mau=x=>x<=0?-200:x*1.15+Math.min(x,10)*.9;d+=mau(M.mau+M.giap*.8)-mau(K.mau+K.giap*.8);
- const quan=(u,o,ta,X,Y)=>{const t=THE[u.id],p=sucCua(s,u);let v=p*1.55+u.ben*1.15+1.2;if(u.kw.includes('canh'))v+=1.3;if(u.kw.includes('bay'))v+=p*.5;if(u.kw.includes('li'))v+=1.5;if(u.kw.includes('hut'))v+=p*.6;if(t.nghe)v+=2;if(t.doi)v+=1.5;if(t.bidanh)v+=1;if(t.chet&&!u.phu)v+=1.3;if(u.bang)v-=ta?p*.5:p*1.1;return v};
- M.o.forEach((u,o)=>u&&(d+=quan(u,o,true,M,K)));K.o.forEach((u,o)=>u&&(d-=quan(u,o,false,K,M)));
- // sát thương địch có thể dội vào lượt sau: ô đối diện trống
- let doi=0;K.o.forEach((u,o)=>{if(u&&!u.bang&&(!M.o[o]||u.kw.includes('bay')))doi+=sucCua(s,u)});if(K.hoa&&DANG[K.dang].danh)doi+=DANG[K.dang].danh;
- if(doi>=M.mau+M.giap)d-=60;else d-=doi*.35;
- d+=M.tay.length*2-K.tay.length*1.6+M.bay.length*3-K.bay.length*2.4;
- d+=(M.hoa?11:Math.min(M.moc,DANG[M.dang].moc)*1.1)-(K.hoa?11:Math.min(K.moc,DANG[K.dang].moc)*1.1);
- if(M.phim.length>1){const p=M.phim.slice(-2);if(p[0].he===p[1].he)d+=1.1;if(p[0].loai!==p[1].loai)d+=.5}
- if(s.hien)d+=(s.hien.b===b?1.4:-.6)+(s.hien.id==='dem-ri-mau'?(M.o.filter(Boolean).length-K.o.filter(Boolean).length)*.8:0);
- return d}
-function nhap(s){const n=chep(s);n.mo=true;const K=n.ben[1-s.den];K.tay=K.tay.map(q=>({u:q.u,id:null}));K.bay=K.bay.map(q=>({u:q.u,id:null}));return n}
-const chia=(a)=>a.k==='het';
-/* muc: 0 dễ, 1 thường, 2 khó. rong/sau: bề rộng và độ sâu tìm chuỗi nước đi trong lượt */
-function nghi(s,muc=1,rnd=Math.random){const b=s.den,rong=[3,6,9][muc],sau=[2,4,6][muc],on=[5,1.2,0][muc];
- let tia=[{s:nhap(s),dau:null,d:0}],tot={d:cham(tia[0].s,b)+(muc?0:0),dau:{k:'het'}};
- for(let v=0;v<sau;v++){const moi=[],thay=new Set();
-  for(const n of tia)for(const a of hopLe(n.s)){if(chia(a))continue;let r;try{r=di(n.s,a,{kiem:false}).s}catch{continue}
-   const kh=JSON.stringify([r.ben[0].mau,r.ben[1].mau,r.ben[b].dien,r.ben[0].o,r.ben[1].o,r.ben[b].tay.length,r.ben[b].moc,r.ben[b].bay.length].map(x=>x));if(thay.has(kh))continue;thay.add(kh);
-   let d=cham(r,b)+(rnd()-.5)*on;
-   if(a.k==='danh'&&s.ben[1-b].bay.length)d-=.4; // có bẫy úp: hơi dè chừng
-   moi.push({s:r,dau:n.dau||a,d})}
-  if(!moi.length)break;moi.sort((x,y)=>y.d-x.d);tia=moi.slice(0,rong);if(tia[0].d>tot.d+.05)tot={d:tia[0].d,dau:tia[0].dau};if(tot.d>9e4)break}
- return tot.dau}
-Object.assign(G.TBC,{nghi,cham});
+/* Bot ủ. Chỉ nhìn thứ người chơi cũng thấy: hai bể, dịch, ổn định, tay MÌNH. Không xem tay, tên bảo hộ úp hay nắp đậy của đối phương.
+   muc 0 dễ · 1 vừa · 2 khó */
+(G=>{'use strict';const {THE,LUAT,di,hopLe,dungSan,giaoChien,duKien,con,chep}=G.TBC;
+function mu(s,b){const q=chep(s),K=q.ben[1-b];q.hat=1;K.tay=K.tay.map(x=>({u:x.u,id:'ma-lon'}));K.bai=[];K.bao=null;K.giu=[];q.ben[b].bai=q.ben[b].bai.map(()=>'ma-lon');return q}
+// giá một lần mở: ổn định được/mất nếu xổng ngay với cách giữ này, cộng của để dành
+function gia(s,b,giu){const r=giaoChien(dungSan(s,b?[[],giu]:[giu,[]]),1-s.dau),n=r.thang==null?0:(s.vong+r.con[r.thang])*(r.thang===b?1:-1),cuoi=s.vong>=LUAT.vong;let v=n*1.6+(r.ben[b]-r.ben[1-b])*.12;
+ for(const o of giu){const u=s.ben[b].o[o],t=THE[u.id],c=duKien(s,b,o);v+=cuoi?-1:(t.phi*.62+Math.min(c,t.u+2)*.5)*(r.thang===1-b?.6:1)}
+ v+=(s.ben[b].on-s.ben[1-b].on)*.9+Math.min(s.ben[b].dich,cuoi?0:LUAT.giu)*.25+(cuoi?0:s.ben[b].tay.length*.22)+(s.ben[b].bao?(cuoi?.5:1.1):0);
+ return s.xong!=null?v+(s.xong===b?60:s.xong===1-b?-60:0):v}
+function giuTot(s,b){const O=con(s,b).map(x=>x.o);let best=-1e9,g=[];for(let m=0;m<1<<O.length;m++){const x=O.filter((_,i)=>m>>i&1);if(x.length>LUAT.giuOng||x.length&&O.length<2&&!s.ben[b].vao)continue;const v=gia(s,b,x);if(v>best+1e-9){best=v;g=x}}return {v:best,giu:g}}
+// thử một nước mà không để nước đó tự mở bể
+const thu=(q,a,b)=>{const z=chep(q);z.ben[1-b].chot=false;z.ben[b].lan=Math.min(z.ben[b].lan,LUAT.lan[z.buoc]-2);try{const r=di(z,a).s;r.den=b;return r}catch{return null}};
+const ketThoi=(s,b,muc,rnd)=>({k:'thoi',giu:s.buoc==='can'&&!(muc===0&&rnd()<.5)?giuTot(mu(s,b),b).giu:[]});
+function nghi(s,muc=1,rnd=Math.random){const b=s.den,q=mu(s,b),A=hopLe(s);if(A.length===1)return ketThoi(s,b,muc,rnd);let best=null;const nhieu=[2.6,.7,.12][muc],con_=LUAT.lan[s.buoc]-s.ben[b].lan;
+ for(const a of A){let v;if(a.k==='thoi')v=giuTot(q,b).v;else{const r=thu(q,a,b);if(!r)continue;v=giuTot(r,b).v;
+   if(muc>0&&con_>1&&r.xong==null){let m=v;for(const c of hopLe(r)){if(c.k==='thoi'||c.k==='u'&&!s.ben[b].tay.some(x=>x.u===c.u))continue;const z=thu(r,c,b);if(z)m=Math.max(m,giuTot(z,b).v)}v=v*.35+m*.65}}
+  v+=(rnd()-.5)*nhieu;if(!best||v>best.v)best={v,a}}
+ return best.a.k==='thoi'?ketThoi(s,b,muc,rnd):best.a}
+Object.assign(G.TBC,{nghi,giuTot});
 })(globalThis);

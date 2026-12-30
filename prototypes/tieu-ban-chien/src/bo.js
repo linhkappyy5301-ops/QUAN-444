@@ -2,17 +2,17 @@
 (G=>{'use strict';const {THE,DANG,NGUOI}=G.TBC;
 const x=(...a)=>a.flatMap(([id,n=2])=>Array(n).fill(id));
 const BO={
- duy:{id:'duy',nguoi:'duy',dang:'quai',ten:'Máu và Răng',y:'Đánh nhanh, tự trả Máu, hóa quái rồi dồn.',manh:'Dồn sát thương',yeu:'Hụt hơi khi kéo dài',
+ duy:{id:'duy',nguoi:'duy',dang:'quai',ten:'Máu và Răng',y:'Tự trả Ổn định để ép chín sớm, rồi Quái nhảy vào sân.',manh:'Liều mà nhanh',yeu:'Ổn định tụt lẹ',
   la:x(['banh-mi-rang'],['pounce'],['xe-thit'],['foe-vo'],['hut81'],['doi-mau'],['ret'],['rang-cong',1],['dem-ri-mau',1],['quet-ngang',1],['hoa',1],['boss',1],['xe-may-quy',1])},
- linh:{id:'linh',nguoi:'linh',dang:'tien-nu',ten:'Sương Thạch Anh',y:'Khóa bàn, đập vỡ thứ đã đóng băng.',manh:'Kiểm soát bàn',yeu:'Kết liễu chậm',
-  la:x(['foe-nhieu'],['dieu81'],['ten-lanh'],['vo-vun'],['loc'],['kinh-bang',1],['man-thach-anh',1],['cua-kim-sat',1],['tre'],['guong'],['con-gia',1],['mua-pha-le',1],['ma-ao-mua',1])},
- dung:{id:'dung',nguoi:'dung',dang:'tho-san',ten:'Hồ Sơ Dị Thể',y:'Đông quân, nhiều bài, mỗi loài là một tấm hình.',manh:'Lợi bài, lợi quân',yeu:'Từng con thì yếu',
-  la:x(['bao'],['bat'],['rac81',1],['cot'],['song',1],['loa81'],['phong-to'],['rua-anh',1],['den-chop',1],['phong-toi',1],['chay-sang',1],['meo',1],['chup-chong',1],['foe-mai',1],['nhan',1])}
+ linh:{id:'linh',nguoi:'linh',dang:'tien-nu',ten:'Sương Thạch Anh',y:'Làm lạnh bể địch cho chín chậm, rồi đập vỡ con đang lạnh.',manh:'Phá nhịp ủ',yeu:'Gặp Bảo hộ là hụt',
+  la:x(['foe-nhieu'],['dieu81'],['ten-lanh'],['vo-vun'],['loc'],['kinh-bang',1],['man-thach-anh',1],['tre'],['guong'],['con-gia',1],['mua-pha-le',1],['ma-ao-mua'])},
+ dung:{id:'dung',nguoi:'dung',dang:'tho-san',ten:'Hồ Sơ Dị Thể',y:'Xếp đúng thế đứng, con này đỡ con kia, càng nhiều loài càng mạnh.',manh:'Cộng sinh',yeu:'Bị đảo chỗ là rối',
+  la:x(['bao'],['bat'],['rac81',1],['cot'],['foe-kim',1],['loa81'],['phong-to',1],['va-ton',1],['rua-anh',1],['den-chop',1],['phong-toi',1],['cua-kim-sat',1],['meo',1],['chup-chong',1],['foe-mai',1],['nhan',1])}
 };
 const BAN=[
- {id:'ca-phe',ten:'Quán cà phê',doi:'Khách Bàn Số 4',bo:'dung',nen:'dao',nhac:'save',mat:'khach-z1',kho:0,y:'Chơi thong thả, hợp làm quen.',thuong:{xu:60,giay:2,hoa:1,tieu:{'com-suon-quy':1}}},
- {id:'tru-so',ten:'Trụ sở XUÂNVỀ',doi:'Khứa Dũng',bo:'duy',nen:'lo',nhac:'ran',mat:null,kho:1,y:'Bộ đánh nhanh. Cẩn thận cuối trận.',thuong:{xu:90,giay:2,hoa:2,tieu:{'ho-kim-giay':1}}},
- {id:'cho-mu',ten:'Chợ Mù',doi:'Người Giữ Sạp',bo:'linh',nen:'cho',nhac:'vndna',mat:'khach-z3',kho:2,y:'Khóa bàn rất chặt.',thuong:{xu:130,giay:3,hoa:2,tieu:{'tay-troi':1}}}
+ {id:'ca-phe',ten:'Quán cà phê',doi:'Khách Bàn Số 4',bo:'dung',nen:'dao',nhac:'save',mat:'khach-z1',kho:0,y:'Ủ thong thả, hợp làm quen.',thuong:{xu:60,giay:2,hoa:1,tieu:{'com-suon-quy':1}}},
+ {id:'tru-so',ten:'Trụ sở XUÂNVỀ',doi:'Khứa Dũng',bo:'duy',nen:'lo',nhac:'ran',mat:null,kho:1,y:'Ép chín rất sớm. Nhớ có con Chắn.',thuong:{xu:90,giay:2,hoa:2,tieu:{'ho-kim-giay':1}}},
+ {id:'cho-mu',ten:'Chợ Mù',doi:'Người Giữ Sạp',bo:'linh',nen:'cho',nhac:'vndna',mat:'khach-z3',kho:2,y:'Phá bể rất gắt. Thủ sẵn Bảo hộ.',thuong:{xu:130,giay:3,hoa:2,tieu:{'tay-troi':1}}}
 ];
 /* kho: {id: số lá đang có}. Bỏ trống thì chỉ kiểm luật, không kiểm sở hữu. */
 function kiemBo(bo,kho,dangCo){
