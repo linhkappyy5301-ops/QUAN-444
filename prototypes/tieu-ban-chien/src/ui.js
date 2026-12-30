@@ -68,7 +68,7 @@ const lop=(id,c)=>{const t=THE[id],b=T.bac(id,c);return b?'bac'+b:c/t.u<.5?'bac0
 const hinhCon=id=>id[0]==='*'?'nguoi/'+FORM[id.slice(1)]+'-idle.webp':CHO.includes(id)?'tranh/'+id+'.webp':id==='nv-duy'?'nguoi/quai-idle.webp':'the/'+THE[id].hinh+'.webp';
 /* chỗ đứng trên sân, theo % của khung cảnh: b1 = địch, b0 = mình; [x,y chân,% bề ngang] */
 const CHO_N={b0:[[42.0,47.2,6.9],[34.1,56.2,7.2],[25.4,66.6,7.7]],b1:[[58.0,47.2,6.9],[65.9,56.2,7.2],[74.6,66.6,7.7]],s0:[[43.6,48.5,8.6],[36.6,57.1,9.0],[28.4,67.1,9.6],[39.1,73.8,9.9]],s1:[[56.4,48.5,8.6],[63.4,57.1,9.0],[71.6,67.1,9.6],[60.9,73.8,9.9]],n0:[8.9,67.1,26.5],n1:[91.1,67.1,23.5],den:[[24.5,23.6],[40.0,15.7],[60.0,15.7],[75.5,23.6]]};
-const CHO_D={b0:[[18.8,61.7,19.3],[50.0,66.3,19.7],[81.2,61.7,19.3]],b1:[[21.4,43.0,17.7],[50.0,40.5,17.4],[78.6,43.0,17.7]],s0:[[21.1,60.0,22.7],[50.0,64.2,23.2],[78.9,60.0,22.7],[31.6,70.5,23.8]],s1:[[23.0,44.9,21.2],[50.0,42.3,20.9],[77.0,44.9,21.2],[71.4,37.6,20.5]],n0:[14.4,22.8,10.6],n1:[85.6,22.8,9.6],den:[[4.5,32.7],[31.9,24.8],[68.1,24.8],[95.5,32.7]]};
+const CHO_D={b0:[[33.0,40.8,17.0],[15.2,51.6,17.9],[33.0,66.3,19.1]],b1:[[67.0,40.8,17.0],[84.8,51.6,17.9],[67.0,66.3,19.1]],s0:[[35.2,42.7,20.5],[18.5,52.8,21.5],[37.2,66.7,22.9],[13.2,64.0,22.6]],s1:[[64.8,42.7,20.5],[81.5,52.8,21.5],[62.8,66.7,22.9],[86.8,64.0,22.6]],n0:[14.4,22.8,10.6],n1:[85.6,22.8,9.6],den:[[4.5,32.7],[31.9,24.8],[68.1,24.8],[95.5,32.7]]};
 const pip=(t,c,k)=>Array.from({length:t.u+2},(_,i)=>`<i class="${i<c?'d':i<k?'k':''}${i>=t.u?' b':''}"></i>`).join('');
 
 // ── Sạp Đồ Nghề: thử trước trên bàn, thích mới mua
@@ -163,7 +163,7 @@ function veChu(U_){$('.chu')?.remove();let h='',he='';const nut=(t,a,k='xanh',ta
   else if(chon.k==='ong'){const u=S.ben[0].o[chon.o],t=THE[u.id],k=T.duKien(S,0,chon.o),g=giu.includes(chon.o);he=t.he;h=`<div><b>${t.ten}</b>Chín ${u.chin}/${t.u}, lúc mở là ${k}: ${BAC[T.bac(u.id,k)]}. ${moTa(t)}</div>${S.buoc==='u'?(U_.length?nut('Nuôi<br>1 Dịch','data-nuoi'):''):g?nut('Bỏ giữ','data-giu','chinh'):nut('Giữ nắp','data-giu','',coGiu()?'':'disabled')}`}}
  else if(xem){const t=THE[xem.id||xem];if(t){he=t.he;h=`<div><b>${t.ten}${xem.u?` · ${BAC[T.bac(t.id,xem.k)]} khi mở`:''}</b>${moTa(t)}</div>`}else h=`<div>${xem}</div>`}
  else if(SAN&&H.length>1)h=`<div>${H.some(a=>a.k==='tc')?'Con nào sáng viền vàng thì chạm vào để tung tuyệt chiêu.':'Chạm nhà thám hiểm để ra tay một lần, tốn 1 Dịch.'} Không thì bấm <span class="goi">Đánh tiếp</span>.</div>`;
- if(h){const d=document.createElement('div');d.className='chu he-'+he+(chon?'':' nhac');if(!KC.n)d.style.top=SAN?'84%':U_[0]?.dich?.b===1?'58%':'30%';if(SAN)d.classList.add('duoi2');d.innerHTML=h;$('.dau').append(d)}}
+ if(h){const d=document.createElement('div');d.className='chu he-'+he+(chon?'':' nhac');if(!KC.n)d.style.top=SAN?'84%':'19%';if(SAN)d.classList.add('duoi2');d.innerHTML=h;$('.dau').append(d)}}
 
 async function lamDi(a){if(ban||!S)return;ban=true;chon=null;xem=null;const cu=luot_;let r;try{r=T.di(S,a,{chup:true})}catch(e){ban=false;console.warn(e);ve();return}
  if(a.k==='thoi')AM.keu('can');await chay(r.e);if(cu!==luot_)return;S=r.s;dongBo();ban=false;luuTran();tiep()}
