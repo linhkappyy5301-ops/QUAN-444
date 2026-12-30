@@ -3377,7 +3377,7 @@ function shoot(){
  show(0)
 }
 dlg.onclose=()=>{if(locked)menu()}
-$('#give').onclick=()=>{if(demo.deliver(shots[index])){real.Q444SFX?.emit('photo.accept');show(index,Object.keys(receipts).length===1?'Anh nhận rồi. Cầm ống 105 mm để chụp từ xa.':'Anh đã ghi vào sổ bến.')}}
+$('#give').onclick=()=>{const before=real.QReview444.snapshot().petSkillDays?.muc;if(demo.deliver(shots[index])){real.Q444SFX?.emit('photo.accept');const after=real.QReview444.snapshot().petSkillDays?.muc,bonus=after&&after!==before;if(bonus)real.QPetFollow444?.react('muc-am-ban');show(index,(Object.keys(receipts).length===1?'Anh nhận rồi. Cầm ống 105 mm để chụp từ xa.':'Anh đã ghi vào sổ bến.')+(bonus?' · Mực Âm Bản: +1 tiêu bản.':''))}}
 $('#album').onclick=()=>show(0)
 $('#close').onclick=()=>dlg.close()
 $('#prev').onclick=()=>show(index-1)

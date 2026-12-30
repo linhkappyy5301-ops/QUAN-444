@@ -673,7 +673,7 @@ api.refreshRoomGuest=i=>{
  if(im.dataset.look16===id)return;
  if(id==='original'){
   im.dataset.look16=id;
-  im.src='assets/'+['duo72/thien.idle','duo72/khang.idle','ghost/idle'][i-3]+'.webp';
+  im.src=i===4?(globalThis.QKhangRig?.stand('original',false)||'assets/khang-v3/original-stand.webp'):'assets/'+['duo72/thien.idle','duo72/khang.idle','ghost/idle'][i-3]+'.webp';
   return;
  }
  const paint=()=>{

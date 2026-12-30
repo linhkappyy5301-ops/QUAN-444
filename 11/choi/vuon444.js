@@ -9,7 +9,7 @@
  function recover(raw){
   const x=raw?.v===1?raw:{};
   return {v:1,rev:num(x.rev),growTurn:num(x.growTurn??x.rev),can:num(x.can,2),follow:x.follow===true,seen:x.seen===true,
-   packed:ids.map((_,i)=>num(x.packed?.[i],99)),matchSeq:num(x.matchSeq),active:x.active===1||x.active===2?x.active:0,
+   rainDay:typeof x.rainDay==='string'&&/^\d+:[0-6]$/.test(x.rainDay)?x.rainDay:null,packed:ids.map((_,i)=>num(x.packed?.[i],99)),matchSeq:num(x.matchSeq),active:x.active===1||x.active===2?x.active:0,
    stock:ids.map((_,i)=>num(x.stock?.[i],99)),seeds:seedStock.map((v,i)=>num(x.seeds?.[i]??v,3)),
    plots:[0,1].map(i=>{
     const b=x.plots?.[i];
@@ -17,6 +17,7 @@
    })};
  }
  const tx=g=>'ben444:garden:v1:'+String(g.rev+1);
+ const rainToday=g=>{const r=G.QReview444,day=r?.dayKey();return day&&r.following()==='u-mua'&&g.rainDay!==day?day:null};
  function snapshot(s){
   const g=s.garden;
   return {version:1,nextTransaction:tx(g),wallet:{coins:LD.coins,crystals:LD.crystals},album:{developed:s.story===3,mutated:g.seen},inventory:ids.flatMap((id,i)=>[
@@ -51,6 +52,10 @@
    case 'sow':
     if(![0,1].includes(i)||b||!g.seeds[seed]||g.stock[seed]>97)return false;
     g.seeds[seed]--;g.plots[i]={kind:seed,stage:0,due:0};break;
+   case 'rain':{
+    const day=rainToday(g);if(!day||!b||b.kind!==0||b.stage!==0)return false;
+    g.rainDay=day;b.stage=1;b.due=g.growTurn+1+(i===b.kind?1:2);break;
+   }
    case 'water':case 'help':{
     if(!b||b.stage!==0)return false;
     const helper=op==='help';
@@ -119,7 +124,7 @@
    }else if(!b.stage){
     line=crops[b.kind]+' · Cần nước '+water[b.kind+1].toLowerCase()+'.';label='Tưới';
     if(g.can===b.kind+1)main='water';else line+=' Ghé '+sites[b.kind?3:0][1]+'.';
-    if(g.follow&&state.pet===3&&!b.kind){alt='help';other='Nhờ cá'}
+    if(g.follow&&state.pet===3&&!b.kind){alt='help';other='Nhờ cá'}else if(!b.kind&&rainToday(g)){alt='rain';other='Ú Mưa · Tưới'}
    }else if(b.stage===1){
     line='Còn '+(b.due-g.growTurn)+' lượt · Bơm nước hoặc chăm luống bên.';label='Đang lớn';
    }else{
@@ -143,6 +148,7 @@
    if(!next){show('Chưa lưu được. Kiểm tra kho hoặc tải lại.');return}
    lock=performance.now()+320;state=next;g=state.garden;
    if(op==='help')show('Cá tưới nấm. Bình vẫn còn nguyên.');
+   if(op==='rain'){show('Ú Mưa hứng sương tưới Nấm. Bình vẫn nguyên.');G.QPetFollow444?.react('u-mua')}
    if(op==='mutate')show('Ống nước đập hai nhịp. Luống mọc thêm một đầu.');
    if(op==='pick')show('+'+(before.stage===3?2:1)+' '+crops[before.kind]+' · Giữ lại giống.');
    if(op==='feed')show(state.pet===3?'Cá đã lớn. Gọi nó đi cùng.':'Cá non mở mắt. Bữa sau ăn Lá gỉ.');

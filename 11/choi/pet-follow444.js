@@ -1,6 +1,13 @@
 // One non-colliding owned companion across native exploration and PvE.
 (()=>{'use strict';const G=globalThis,dragon=new Image();dragon.decoding='async';dragon.src='long-mach444/long-mach-con0.png';
- const allowed=new Set(['nu','ca-bong-kinh','long-mach-con']);
+ const allowed=new Set(['nu','ca-bong-kinh','long-mach-con','u-mua','muc-am-ban','ham-sap']);
+ const atlas=Object.fromEntries([['u-mua','rain',.17,206],['muc-am-ban','negative',.33,276],['ham-sap','gate',.36,162]].map(([id,file,ratio,ref])=>{const im=new Image();im.decoding='async';im.src='review444/'+file+'.png';return [id,{im,ratio,ref}]}));
+ let reaction=null;function react(id){if(selected()===id&&atlas[id])reaction={id,at:performance.now()}}
+ function sheetDraw(c,id,x,y,height,dir,moving,t,reduce){const a=atlas[id];if(!a?.im.complete||!a.im.naturalWidth)return false;
+  const base=dir<0?10:0,age=reaction?.id===id?performance.now()-reaction.at:Infinity,action=age>=0&&age<800;
+  let frame=base;if(action)frame+=reduce?8:age<120?6:age<245?7:age<655?8:9;else if(!reduce)frame+=moving?2+Math.floor(t*1000/120)%4:Math.floor(t*1000/530)%2;
+  const k=height*a.ratio/a.ref;c.save();c.translate(x,y);c.drawImage(a.im,(frame%5)*384,Math.floor(frame/5)*320,384,320,-192*k,-298*k,384*k,320*k);c.restore();return true;
+ }
  const name=id=>G.QReview444?.registry.find(p=>p.id===id)?.name||'';
  const selected=()=>{const id=G.QReview444?.following();return allowed.has(id)?id:null};
  const gap=id=>id==='long-mach-con'?178:id==='ca-bong-kinh'?83:70;
@@ -23,6 +30,7 @@
  function draw(c,id,x,y,height,dir=1,moving=false,t=0,reduce=false,compact=false){
   if(!allowed.has(id)||id!==selected())return false;
   if(id==='nu'){G.QReview444.drawNu(c,x,y,height,dir,moving,reduce?0:t*1000);return true}
+  if(atlas[id])return sheetDraw(c,id,x,y,height,dir,moving,t,reduce);
   c.save();c.translate(x,y);c.scale(dir,1);
   if(id==='long-mach-con'){
    if(!dragon.complete||!dragon.naturalWidth){c.restore();return false}
@@ -59,5 +67,15 @@
   // capped at one warning / 12 simulation seconds, never blocks/cancels a hit.
   if(id==='long-mach-con'&&areaTime-lastWarn>=12&&G.Q4B?.fx){const f=G.Q4B.fx.find(f=>f&&f.dmg>0&&!f.done&&f.t>.18&&!seen.has(f)&&threat(f,h));if(f){seen.add(f);lastWarn=areaTime;toast('LONG MẠCH CON · NÉ VÙNG SÁNG')}}
  }
- G.QPetFollow444=Object.freeze({selected,name,gap,trail,draw,hunt});
+ // Hàm Sập: single modest guard per real ordinary PvE contract. Native damage,
+ // invulnerability and result pipeline remain authoritative; skip special boss.
+ const guarded=new WeakSet(),baseHurt=hurt;
+ hurt=function(n,...rest){
+  if(selected()!=='ham-sap'||!ordinaryHunt()||ldContract.special||ldContract.longMach444||!Number.isFinite(n)||n<5||guarded.has(ldContract)||player.inv>0||player.dash>0||player.z>38||shield>0)return baseHurt.call(this,n,...rest);
+  const c=party[active],before=c?.hp;if(!(before>0))return baseHurt.call(this,n,...rest);
+  const contract=ldContract,inv=player.inv,result=baseHurt.call(this,n*.90,...rest);
+  if(c.hp<before||player.inv>inv){guarded.add(contract);react('ham-sap');toast('HÀM SẬP · KHIÊN SONG SẮT')}
+  return result;
+ };
+ G.QPetFollow444=Object.freeze({selected,name,gap,trail,draw,hunt,react});
 })();

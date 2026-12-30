@@ -66,7 +66,7 @@
    ].filter(x=>x[0]!==part).map(([id,t,d])=>link('build-'+id,t,d)).join('')+'</div>';
  }
  function explore(){
-  const labels=['Né, đánh trả, hóa thân','Kèo, công tuần, truyện','Xếp đội, đồ, đấu trường','Rèn, chiêu, tiêu bản','Ảnh, đào, cơm, tờ rơi','Xây, bàn bài, săn trùm'];
+  const labels=['Né, đánh trả, hóa thân','Kèo, công tuần, truyện','Xếp đội, đồ, đấu trường','Rèn, chiêu, tiêu bản','Ảnh, đào, cơm, tờ rơi','Xây, bài tập thẻ, săn trùm'];
   const icons=['danh','cong','goi','cay','tieu','the'];
   return '<p>Chọn một nhóm để tự chơi thử. <b>Không mất buổi hay vật phẩm.</b></p><div class="learn144">'+
    G.QThu1436.groups.map(({name,lessons},i)=>btn('lesson-'+lessons[0],(G.Q30Coach?.icon(icons[i])||'')+'<b>'+name+' · '+lessons.length+'</b><small>'+labels[i]+'</small>')).join('')+'</div>';

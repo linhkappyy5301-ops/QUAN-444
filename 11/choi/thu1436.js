@@ -41,7 +41,7 @@
  ['Vào phố',[
   ['pho','Người quen','','Bắt chuyện','Tìm dấu ! để nhận việc.','Đến gần rồi chạm biểu tượng hoặc bấm E.'],
   ['xay','Xây phố','','Dựng quán','Giao cơm rồi Vào phố → Xây phố.','Đã mở Cơm sườn! Dựng Chốt gác để thuê người.'],
-  ['bai','Bàn bài','','Chọn thủ','Còn 2 EN. Chọn thẻ vừa sức để thủ.','Đỡ được đòn! Thắng lượt này lấy 1 điểm.'],
+  ['bai','Bài tập thẻ','','Chọn thủ','Còn 2 EN. Chọn thẻ vừa sức để thủ.','Đỡ được đòn! Thắng lượt này lấy 1 điểm.'],
   ['radio','Radio 444','','Bật đài','Trên đảo, chọn Thêm → Radio 444.','Chọn Bài khác để chuyển bài.'],
   ['boss','Săn trùm','','Phản công','Né vòng báo đòn, đánh lúc trùm nghỉ.','Thử lại cùng kèo để vượt mốc cũ.']
  ]]];

@@ -133,7 +133,7 @@
    say(lead<3?lead:0);
    const names={
      hqMissions:['Chọn đội','Đội hình và tập luyện','map'],hqBag:['Kho đồ','Túi cứu thương miễn phí','bag'],
-     hqCards:['Bàn bài',LD.cards.length+' lá bài','cards'],
+     hqCards:['Tiêu Bản Chiến','Nuôi quái · Ghép thẻ','cards'],
      hqFriends:['Quan hệ','Cư dân','book'],hqHome:['Về đảo','Quận 444','home']
    };
    for(const b of stations.querySelectorAll('button')){

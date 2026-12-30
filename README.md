@@ -5,9 +5,11 @@
 ## 14.4.1 · Đời Sống & Tiêu Bản Chiến
 
 - Đảo 08: vào phố, xây công trình, câu cá, ươm dị thể, rửa ảnh, khai khoáng, giao hàng, thú đồng hành và Long Mạch S. Menu giữ cấu trúc đã duyệt.
-- Vào **Thêm → Tiêu Bản Chiến**. Nuôi quái, phối hợp thẻ, xem đòn đánh và hỗ trợ đồng đội. Bài hướng dẫn bắt buộc cho trận đầu; tiền và bộ bài của chế độ này lưu riêng trong hồ sơ người chơi.
+- Vào **Trụ sở → Tiêu Bản Chiến** hoặc **Đảo 08 → Thêm → Tiêu Bản Chiến**. Nuôi quái, phối hợp thẻ, xem đòn đánh và hỗ trợ đồng đội. Bài hướng dẫn bắt buộc cho trận đầu; tiền và bộ bài của chế độ này lưu riêng trong hồ sơ người chơi.
 - Người chơi quay lại thấy **Có gì mới?** một lần; giữ nguyên dữ liệu lưu của 14.3.9.
-- Khang đã duyệt concept nhưng chưa đưa mô hình mới vào trận vì cần rig riêng. Giữ model chiến đấu đang hoạt động.
+- Lâm Di Khang có rig 4 dạng từ mẫu đã duyệt: hai dạng mặc định và hai dạng Tiết Thanh Minh. Giữ chỉ số, tầm và thời điểm chiêu.
+- Vào phố → Hoạt động: 3 nhóm Hoạt động / Các phố / Dịch vụ, chỉ một lần chạm để tới địa điểm.
+- Ú Mưa, Mực Âm Bản, Hàm Sập có nhiệm vụ nhận thú và hỗ trợ riêng; Mập Lọc và Bụng Sắt chưa có cơ chế mở hoàn chỉnh.
 - Không hạ cấp ngầm xuống 14.3.9 sau khi người chơi đã lưu Đời Sống; sao lưu hồ sơ trước khi rollback vì reader cũ chưa nhận các trường mới.
 
 ## 14.3.9 · Kho chiêu, cánh pha lê của Linh và vật phẩm

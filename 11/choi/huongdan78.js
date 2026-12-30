@@ -47,9 +47,9 @@ const STEPS=[
  {id:'train',t:'Luyện chiêu một lần',
   tip:()=>'Xưởng Sắt → Nhánh luyện. Mỗi tầng chọn một nhánh.',
   ok:()=>{const P=G.Q78Phong;if(!P)return false;for(let i=0;i<6;i++)if(P.level(i)>0)return true;return false}},
- {id:'cards',t:'Thử một ván Bàn bài',
-  tip:()=>'Trụ sở → Bàn bài. Đấu điểm để kiếm xu.',
-  ok:()=>num(LD.duels)>0}
+ {id:'cards',t:'Thử một ván Tiêu Bản Chiến',
+  tip:()=>'Trụ sở → Tiêu Bản Chiến. Nuôi và ghép quái để đấu.',
+  ok:()=>{try{const c=JSON.parse(G.Q98Save.local.getItem('q444-card-prototype-v1')||'null');return num(LD.duels)>0||num(c?.thang)+num(c?.thua)>0}catch{return num(LD.duels)>0}}}
 ];
 function status(){
  S=read();

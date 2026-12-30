@@ -260,6 +260,7 @@
  function draw(c,o){
   const i=o?.i;if(!(i>=3&&i<=5))return false;
   const skin=o.skin??G.Q16Skins?.current(i)??(i===5?G.Q444Skins?.currentDacol:G.Q444Skins?.currentGuest?.(i))??'original';
+  if(G.QKhangRig?.handles(i,skin)&&!o.costume){const pose=G.Q16FX?.poseInput?.(o)||o,clock=G.Q20Clock?.sample(pose)||pose;if(G.QKhangRig.draw(c,{...clock,skin}))return true}
   if(skin!=='original')return !!G.Q16Skins?.draw(c,{...o,skin});
   o=G.Q16FX?.poseInput?.(o)||o;
   o=G.Q20Clock?.sample(o)||o;

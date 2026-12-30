@@ -6,8 +6,8 @@
  evolved=['duy-evo','dung-evo','linh-evo','thien-evo','khang-evo','dacol-evo','hong-evo','heaven-evo','an','dream-evo'];
  const bodies=['v10-private/team15/duy.png','v10-private/team15/dung.png','v10-private/team15/linh.png','assets/duo72/thien.idle.webp','assets/duo72/khang.idle.webp','assets/ghost/idle.webp','v27/hong/stand.webp','v27/khoi/stand.webp','epic/uni-idle.webp','epic/slime-idle.webp'];
  const forms=['v10-private/team15/quai.png','assets/dung74/dung-evo.webp','assets/linh-evo.png','assets/duo72/thien.swallow.webp','assets/duo72/khang.ritual.webp','assets/ghost/evolve.webp','v27/hong/evolve.webp','v27/khoi/evolve.webp','epic/an-idle.webp','epic/spirit.webp'];
- const icon=(i,evo=false)=>'portraits1421/'+(evo?evolved:normal)[i]+'.webp?v=1421';
- const stand=(i,evo=false)=>(evo?forms:bodies)[i];
+ const icon=(i,evo=false)=>i===4?(G.QKhangRig?.icon('original',evo)||'assets/khang-v3/'+(evo?'original-evo':'original')+'-icon.webp'):'portraits1421/'+(evo?evolved:normal)[i]+'.webp?v=1421';
+ const stand=(i,evo=false)=>i===4?(G.QKhangRig?.stand('original',evo)||'assets/khang-v3/'+(evo?'original-evo':'original')+'-stand.webp'):(evo?forms:bodies)[i];
  // Actual stand height is a separate canon value, not an icon crop. UI
  // keeps the little child legible at 70%. Quái human 172, transformed 175.
  const scale=(i,evo=false)=>{

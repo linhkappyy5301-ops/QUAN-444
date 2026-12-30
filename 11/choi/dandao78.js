@@ -174,7 +174,7 @@
    ['Phòng đội','Chọn người muốn rèn rồi mở Xưởng Sắt.'],
    ['Nâng cấp','Dùng xu và tiêu bản để nâng máu, sức đánh. Khi luyện chiêu, mỗi tầng chỉ chọn một nhánh.'],
    ['Trang phục','Xem thử ở Trang phục. Mỗi bộ có một thử thách theo độ hiếm.'],
-   ['Bàn bài','Dùng thẻ đã có để đấu điểm. Thắng ván được thêm xu.'],
+   ['Tiêu Bản Chiến','Nuôi quái, ghép thẻ, rồi thả quái ra sân. Bộ bài và xu riêng.'],
    ['Chọn đội','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
   ]);
   if(!novice()||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;

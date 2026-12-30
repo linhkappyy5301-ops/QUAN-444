@@ -588,6 +588,7 @@ function draw(c,o){
  if(!o||!c)return false;
  const i=o.i,id=o.skin??current(i),colors=themes[id],evo=!!o.evo;
  if(!colors||!G.Q444Skins?.skinIds(i).includes(id))return false;
+ if(G.QKhangRig?.handles(i,id)){const pose=G.Q16FX?.poseInput?.(o)||o,clock=G.Q20Clock?.sample(pose)||pose;if(G.QKhangRig.draw(c,{...clock,skin:id}))return true}
  // An equipped skill can come from another look. Read the attack clock
  // from the hero channel, but always paint the selected costume.
  o=G.Q16FX?.poseInput?.(o)||o;
@@ -629,6 +630,7 @@ function draw(c,o){
 }
 const portraits=new Map();
 function portrait(i,id,evo=false){
+ const khang=G.QKhangRig?.portrait(i,id,evo);if(khang)return khang;
  if(id==='original'&&i===1&&evo){
   const key='team15/dung!';
   if(portraits.has(key))return portraits.get(key);
