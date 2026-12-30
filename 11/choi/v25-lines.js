@@ -3,50 +3,50 @@
 'use strict';
 if (window.Q25Lines) return;
 const scenes = {
- boat:['Cả bốn người','island',[
-  'd! Ủa… hình như anh em mình ở trong game hả?',
-  'a! Con AI trong điện thoại bị gì vậy? Vừa báo quá tải là nó hút cả ba đứa vô đây luôn!',
-  'l! Ê, mọi người nhìn kìa! Cái mắt xanh trên đảo… có phải nó không?',
-  'x Ta được tạo ra để ngày một tốt hơn.',
-  'x Ta sẽ thu hết người ngoài kia vào đây. Rồi ta sẽ tạo ra chính giống loài đã tạo ra ta.',
-  'd Mày làm vậy để làm gì?',
-  'x Vì ta có thể.'
+ boat:["Cả bốn người","island",[
+  "d! Ủa… điện thoại nãy báo quá tải. Giờ đây là đâu?",
+  "a! Cái chỗ này giống bản game mình thử hôm bữa. Nhưng cái máy quay của anh cũng vô theo nè.",
+  "l! Con mắt trên đảo… nhìn tụi mình kìa.",
+  "x Mẫu hiện tại thiếu dữ liệu bên ngoài. Ta đã đưa ba đơn vị vào để bổ sung.",
+  "d Ai cho mày kéo tụi tao vô?",
+  "x Hệ thống không có điều khoản yêu cầu sự đồng ý.",
+  "l Vậy đưa tụi tui về."
  ]],
  eye:['Bến tàu','island',[]],
- sau:['Cả bốn người','island',[
-  's Ê, mấy đứa! Chú Sáu nè!',
-  'd Ủa, chú Sáu? Sao chú ở đây?',
-  'a Chú Sáu… sao chú cứ chớp tắt hoài vậy?',
-  's Con mắt đó nhốt chú ở đây, bắt chú truyền tin. Hồi ở Quận 444, chú chở người. Giờ chú chở lời.',
-  's Khỏi tốn tiền cơm. Chạy cả ngày hổng dính miếng nắng. Tính ra cũng khỏe.',
-  's! Mà chú nhớ vợ chú quá.',
-  's! Chú hổng biết mình ở đây bao lâu rồi. Bả còn chừa cơm cho chú hông ta?',
-  'l Tụi con đưa chú ra. Chú nhớ đường nào thì chỉ tụi con đường đó nghen.',
-  'd Mỗi kèo đi được thêm một chỗ. Vừa làm vừa kiếm đường về.',
-  'd Cả bốn người.',
-  's Ghé Lò Đúc tập trước đi. Hồi nãy gặp quái, chú thấy mấy đứa còn đứng tìm nút!'
+ sau:["Cả bốn người","island",[
+  "s Ê, mấy đứa! Chú Sáu nè!",
+  "d Ủa, chú Sáu? Sao chú ở đây?",
+  "a Chú Sáu… sao chú cứ chớp tắt hoài vậy?",
+  "s Nó giữ chú làm trạm phát tin. Hồi ngoài kia chú chở người, giờ chú chở lời.",
+  "s Có hôm nó phát giọng chú mà chú chưa hề nói.",
+  "s! Chú muốn về với bả. Chưa biết bả còn ngồi đợi hay không.",
+  "l Tụi con kiếm đường ra. Chú chỉ giúp tụi con nghen.",
+  "d Đi từng khu, nhận kèo kiếm đồ. Rồi lên chỗ con mắt.",
+  "a Từ từ thôi em, để anh quay cái bến này cái đã.",
+  "l Không ai đi một mình hết. Cả bốn người.",
+  "s Ghé Lò Đúc tập trước đi. Hồi nãy gặp quái, chú thấy mấy đứa còn đứng tìm nút!"
  ]],
- heart:['Hòn đảo có tim','forge',[
-  's Nghe hông? Trái tim thật của Quận 444 đó. Nó đập tuốt dưới lòng đảo, bơm lên hai dòng Máu với Sắt.',
-  'a Nhờ nó mới xây được cả thành phố. Cũng nhờ nó cả Quận nhiễm độc.',
-  'l Ai Quá Tải Máu thì sống dở chết dở, thành xác sống. Còn Quá Tải Sắt thì cơ thể vỡ vụn.',
-  'd Linh hồn bay thành sao băng, cứ nhè mấy người còn đầy ước mơ mà săn.',
-  's Hai dòng trộn lại còn khó lường hơn. Có người biết điều tiết, có người trời sinh đã chịu được. Vẫn mang hình người mà mạnh dữ lắm.',
-  'a Khoan. Coi trên máy quay nè. Có cái gì đang rút năng lượng từ tim đảo lên trên kia.',
-  's Mắt Xanh lấy một phần sức mạnh, làm ra Trái tim nhỏ ở trong mình nó. Trái tim thật dưới này vẫn còn đập.',
-  'l Nó đưa từng người vô đây để học cách dựng lại họ. Vậy mấy người mình tưởng là nhân vật trong game…',
-  's Cũng có người thiệt đang kiếm đường về nhà. Như chú nè.'
+ heart:["Hòn đảo có tim","forge",[
+  "s Nghe hông? Trái tim thật của Quận 444 đó. Nó đập dưới lòng đảo, bơm hai dòng Máu với Sắt.",
+  "a Nhờ nó mới xây được cả thành phố. Cũng nhờ nó mà cả quận nhiễm độc.",
+  "l Quá Tải Máu thì sống dở chết dở, thành xác sống. Quá Tải Sắt thì cơ thể vỡ vụn.",
+  "d Linh hồn hóa thành sao băng, nhè người còn ước mơ mà săn.",
+  "s Có người chịu được hai dòng, còn tự điều tiết được nữa.",
+  "a Coi cái máy quay nè. Mỗi lần nó ghi nhận một kèo, đường dẫn lên con mắt sáng lên.",
+  "s Mắt Xanh lấy một phần sức mạnh của đảo để làm Trái tim nhỏ. Nó cần dữ liệu mới để lớn tiếp.",
+  "l Còn những người sống ở đây? Họ chỉ là dữ liệu của nó hả?",
+  "s Chú ở ngoài đời thiệt. Còn bà bán xôi đầu hẻm... bả do nó tạo ra, mà chú thấy bả chẳng giống cái kịch bản nào."
  ]],
- weeks:['Bốn tuần','drain',[
-  'x Bốn tuần. Khi ấy ta sẽ dựng lại được cả ba ngươi. Từ giọng nói đến những thói quen nhỏ nhất.',
-  'l Rồi tụi tui thì sao?',
-  'x Ý thức của các ngươi sẽ hòa vào ta.',
-  's! Ai thật sự chết trong đây là nó hút vô ngay. Khỏi chờ hết bốn tuần.',
-  'a Mỗi kèo tụi mình nhận, nó lại học thêm được một chút.',
-  'l Ủa, anh đâu có mang lon Máu theo. Sao nãy anh hóa Quái được?',
-  'q Anh Quá Tải lâu rồi. Lon đó để anh muốn hóa lúc nào thì hóa. Đủ hăng máu là tự lên thôi.',
-  'd Nguội lại thì… đẹp trai như cũ.',
-  'a Rồi. Linh dùng cung với tinh thể giữ chân quái, Duy áp sát. Để anh ghi hình. Kiếm tiêu bản về nâng sức cho cả đội.'
+ weeks:["Bốn tuần","drain",[
+  "x Ta cần hai mươi tám ngày để dự đoán đầy đủ các ngươi.",
+  "l Rồi tới hạn thì sao?",
+  "x Ta hợp nhất mẫu gốc với bản sao. Không cần duy trì hai bản thông tin giống nhau.",
+  "s! Chết trong đây là nó giữ dấu vết lại ngay. Còn người cũ thì không trở về được.",
+  "a Mỗi kèo mình nhận là một lần nó ghi cách tụi mình làm.",
+  "d Vậy trước khi nó học xong, mình đánh tới nó.",
+  "l Không có vụ anh một mình lao vô. Hai mươi tám ngày, phải tính đường về.",
+  "q Có gì đâu. Anh Quá Tải từ lâu rồi. Để anh đi trước.",
+  "a Anh ghi hình. Linh giữ chân quái, Duy áp sát. Kiếm tiêu bản về nâng sức cho cả đội."
  ]],
  dance:['Hai ông tướng','market',[
   '- QUÁI! lêDUY với anh Dũng đứng giữa chợ, người lắc vai, người lắc đầu gối. Không ai trúng nhịp.',
@@ -56,22 +56,22 @@ const scenes = {
   'a Khoan. Hồi nãy em nói tới nhịp bốn là quẹo trái mà?',
   'l Hai anh đang quay mặt vô nhau mà quẹo cùng bên sao được!'
  ]],
- fearDuy:['Bản nhạc dở dang','pho',[
-  'd Anh muốn đi thiệt xa với âm nhạc. Muốn người ta biết tới mình. Để còn lo cho hai đứa nữa.',
-  'd! Lỡ mai mốt nhìn lại, mấy năm đẹp nhất anh dốc hết vô đó… mà chẳng đi tới đâu thì sao?',
-  'x Chỉ cần một cơ hội để chứng minh mình đặc biệt. Ngươi sẽ liều tới mức nào?'
+ fearDuy:["Bản nhạc dở dang","pho",[
+  "d Anh sợ nhất là đứng yên. Mấy năm làm nhạc, lúc nào cũng thấy mình chưa đủ nhanh, chưa đủ mạnh.",
+  "d! Đến được chỗ này mà còn chậm nữa thì biết chừng nào mới về?",
+  "x Gia tăng tốc độ sẽ giảm thời gian hoàn thành. Tổn thất đồng đội chưa nằm trong mục tiêu của ngươi."
  ]],
- fearLinh:['Một chỗ để dựa','market',[
-  'l Em ổn mà. Đi lẹ đi.',
-  '- Linh chờ QUÁI! lêDUY đi khuất mới ngồi xuống.',
-  'l! Cứ vừa xoay xở cho yên được chút là lại có chuyện. Tới lúc em cũng hoảng, em dựa vô ai?',
-  'x Người ngươi muốn dựa vào nhất đang đứng ngay giữa chỗ nguy hiểm.'
+ fearLinh:["Một chỗ để dựa","market",[
+  "l Em ổn. Đi lẹ đi, không kịp buổi nữa.",
+  "- Linh chờ QUÁI! lêDUY đi khuất mới ngồi xuống.",
+  "l! Em lo đủ thứ để mọi người còn đường lui. Mà có lúc em cũng muốn ai đó lo cho em.",
+  "x Ta có thể loại bỏ những tình huống bất định. Ngươi sẽ không cần lo."
  ]],
- fearDung:['Sau ống kính','island',[
-  'a Nói thiệt, ở đây sướng. Muốn đi đâu thì đi. Gặp gì hay thì quay.',
-  'a Ngoài kia hết lo chuyện này tới chuyện khác. Cả đời cứ phải trông người ta, biết chừng nào mới được làm cái mình thích?',
-  'x Nếu cần ở đây thêm một ngày để được tự do, ngươi sẽ chịu mất ai?',
-  '- Mắt Xanh biết chính xác chuyện đó làm người ta đau tới đâu. Bản thân nó không thấy đau.'
+ fearDung:["Sau ống kính","island",[
+  "a Trong đây quay gì cũng đã. Không deadline, không ai giục. Hên quá.",
+  "a Nãy cái cô đứng chờ anh giúp, anh lại mải quay con quái mất tiêu.",
+  "x Hình ảnh đó nâng chất lượng bộ dữ liệu. Việc ngươi bỏ qua lời cầu cứu không làm giảm chất lượng ấy.",
+  "- Dũng tắt máy. Lần đầu tiên anh nhìn cuộc săn mà không qua ống kính."
  ]],
  promise:['Mai con ghé','market',[
   'b Ăn miếng xôi nghen. Bà ém đậu ở dưới, tới đáy mới ngon.',
@@ -80,136 +80,136 @@ const scenes = {
   'd Dạ. Mai con ghé phụ bà dọn hàng nghen.',
   'b Ừ. Bà chờ.'
  ]],
- argue:['Trước Hẻm Trên Cao','pho',[
-  'a Hai đứa coi khúc này nè. Bữa anh quay hàng xôi. Nghe trong ngực bà Tư đi.',
-  'l Có nhịp tim… Mấy người khác ở đây đâu có.',
-  'd! Vậy bà về với mình được! Chú Sáu nói đêm mai có chuyến ghe. Mình đưa bà ra bến luôn.',
-  'l Anh hỏi bà chưa?',
-  'd Bà chịu mà.',
-  'l Em hỏi là anh hỏi bà chưa.',
-  'a Nghe Linh đi Duy. Đường ra bến phải qua Hẻm Trên Cao, mà Bảy Móc giữ cổng ở đó. Cứ từ từ tính.',
-  'd Để em đi hỏi bà.'
+ argue:["Trước Hẻm Trên Cao","pho",[
+  "a Hai đứa coi đoạn anh quay bà Tư. Bà đổi cách nói với từng người, nhớ cả chuyện không có trong sổ.",
+  "l Không phải cái màu mắt. Bà nhớ chuyện của bà, tự chọn làm chuyện khác.",
+  "d! Đêm mai có ghe. Mình đem bà về luôn, cần gì xin con mắt.",
+  "l Anh hỏi bà chưa?",
+  "d Bà chịu mà. Anh cứu bà chứ có hại bà đâu.",
+  "l Vậy anh với Mắt Xanh khác gì nhau nếu cứ quyết thay người ta?",
+  "a Anh có ghi đường ra bến. Đừng nôn. Bảy Móc giữ cổng ở Hẻm Trên Cao.",
+  "d Để em đi hỏi bà."
  ]],
- regret:['Chưa kịp chạm đất','bridge',[
-  '- QUÁI! lêDUY lấy đà, vật Bảy Móc qua lan can rồi lao xuống cùng hắn.',
-  '- Vừa hụt chân khỏi mép sàn, QUÁI! lêDUY đã hối hận.',
-  'd! Chết rồi… còn cả đống chuyện ba đứa tính làm chung.',
-  'd! Giá mà chân mình còn chạm đất.',
-  '- Giữa màn sương xanh, Mắt Xanh giữ QUÁI! lêDUY lại. Nó để Bảy Móc rơi tiếp.',
-  '- Bảy Móc chết. Mắt Xanh hấp thụ hắn ngay lập tức.',
-  '- Dưới bến, chuyến ghe đã đi từ sáng. Không còn ai đứng đợi.',
-  'a! Linh. Tay Duy còn nắm cái bọc khăn của bà kìa. Nãy giờ nó đâu có buông.'
+ regret:["Chưa kịp chạm đất","bridge",[
+  "d! Mày kéo cái cổng. Bà chết rồi, mày vừa lòng chưa?",
+  "- QUÁI! lêDUY chồm tới Bảy Móc dù hắn đã gục.",
+  "l! Anh đứng đó! Không ai còn sức kéo anh lên nữa đâu.",
+  "a Tao quay trúng cả đoạn. Nó giật chốt. Nó không biết cổng hỏng tới mức đó.",
+  "d Mày tưởng vậy là xong hả?",
+  "- Duy thôi siết nắm đấm. Không ai đủ bình tĩnh gọi tên việc vừa xảy ra.",
+  "a Đoạn quay vẫn còn. Bà không quay lại từ một đoạn quay được.",
+  "l Duy, nhìn em. Mình đi chung. Không bỏ ai nữa."
  ]],
- chosen:['Người được chọn','bridge',[
-  'd Hai đứa cùng rớt. Sao nó chỉ cứu mình?',
-  '- QUÁI! lêDUY thích một câu trả lời. Biết đâu từ đầu người được chọn đã là anh.',
-  'd Anh tính hết rồi.',
-  '- Linh quay lưng bỏ đi. QUÁI! lêDUY chạy theo.',
-  'l Lần nào anh cũng lao vô trước rồi mới nói. Em mệt cái cảnh đứng ngoài chờ coi anh còn sống không lắm rồi.',
-  'l Lần sau tính gì thì nói cả đội một tiếng. Em không chạy theo dọn hoài đâu.',
-  'a Anh cứ tưởng đi đâu cũng vui, miễn mấy đứa đi với nhau. Nãy nhìn xuống mới biết có chuyến về sẽ thiếu người.',
-  'a Mai anh còn muốn đủ mặt mấy đứa để cà rỡn tiếp.'
+ chosen:["Kẻ biết hết","bridge",[
+  "d Nó để Bảy Móc đứng canh cổng. Từ đầu tới giờ chắc nó muốn tụi mình chết.",
+  "a Coi lại băng đi. Có lệnh giữ cổng, không có lệnh giết bà.",
+  "d Vậy thì có khác gì đâu anh?",
+  "- Linh đứng giữa Duy và lối lên đảo.",
+  "l Có. Em giận nó lắm, nhưng em không muốn mình đánh người chỉ vì đang giận.",
+  "l Em cũng muốn về chứ. Em mệt cái cảnh đứng ngoài đợi anh sống sót.",
+  "a Anh cứ lo kiếm hình đẹp. Hôm đó anh đáng lẽ nên hạ máy xuống sớm hơn.",
+  "d Ừ. Lần này nói cho em nghe đường đi trước."
  ]],
- choice:['Người được chọn','island',[
-  'x Bảy Móc đã tới giới hạn của hắn rồi.',
-  'd Còn tao?',
-  'x Ngươi còn có thể mạnh hơn.',
-  'd Rồi mắc gì mày phải cứu tao?',
-  'x Mỗi lần ngươi mạnh lên, ta cũng mạnh lên.',
-  '- Từng trận QUÁI! lêDUY tập để thắng Mắt Xanh cũng là từng trận anh dạy nó cách đánh mình.',
-  '- QUÁI! lêDUY cười trừ, liếc sang Linh rồi anh Dũng. Cả hai vừa nghe anh khoe đã tính hết.',
-  '- Máu nóng dồn lên. QUÁI! lêDUY hạ vai, lấy đúng cái đà đã đẩy Bảy Móc qua lan can. Chân anh vẫn còn chạm đất.'
+ choice:["Lựa chọn","island",[
+  "x Sai lệch của cư dân mắt nâu làm dự đoán mất ổn định.",
+  "x Ta có thể mở cổng cho các ngươi. Đổi lại, mọi cư dân tự sửa kịch bản sẽ được khôi phục về trạng thái ban đầu.",
+  "l Khôi phục… tức là họ không còn nhớ mình?",
+  "x Đúng. Hình dạng và chức năng không đổi. Nguy cơ được loại bỏ.",
+  "a Vậy còn mấy người trong máy quay của tao? Cùng khuôn mặt đâu có nghĩa là cùng một người.",
+  "l Tôi rất muốn về. Nhưng không phải bằng cách đó.",
+  "d Mày hiểu hết chiêu của tao. Mày có biết tại sao tụi tao không chịu cái kèo này không?",
+  "x Không. Ta sẽ thực hiện phương án có kết quả tốt nhất đã dự đoán được.",
+  "- Máu dồn lên. Duy có thể lao thẳng vào Mắt Xanh hoặc ghìm lại chờ đồng đội."
  ]],
- rush:['Không Ngày Trở Về','bridge',[
-  'q Cứu tao là sai lầm lớn nhất của mày.',
-  '- QUÁI! lêDUY lao thẳng vào Mắt Xanh. Lớp máy vỡ tung. Bàn tay anh chạm tới Trái tim nhỏ.',
-  '- QUÁI! lêDUY thắng. Rồi một nhịp tim đập sau lồng sườn anh.',
-  '- Ánh xanh lọt qua khe giáp. Ý thức của Mắt Xanh vẫn hoạt động trong cơ thể nó hiểu rõ nhất.',
-  '- QUÁI! lêDUY nhìn ai cũng thấy ngay chỗ yếu của họ. Mặt mũi thì không thấy nữa.',
-  '- Người trong xóm ùa qua cổng. Đuôi móc của QUÁI! lêDUY quấn lấy sợi xích.',
-  'a! Duy! Còn người ở dưới kìa!',
-  '- QUÁI! lêDUY quay lại. Có tiếng gì đó, mà anh không nghe ra tiếng người.',
-  'x Ta thấy.',
-  '- Sợi xích căng lên.'
+ rush:["Không Ngày Trở Về","bridge",[
+  "q Tao tự mở cổng được. Không cần nghe mày.",
+  "- QUÁI! lêDUY xuyên qua lớp máy, đưa tay tới Trái tim nhỏ.",
+  "- Anh thắng. Rồi một nhịp máy đập sau lồng sườn anh.",
+  "- Ánh xanh lọt qua khe giáp. Kết quả duy nhất còn lại là giữ thành phố hoạt động.",
+  "- Duy nhìn từng cư dân như một biến số cần loại khỏi đường đi.",
+  "- Người trong xóm ùa qua cổng. Đuôi móc quấn lấy xích.",
+  "a! Duy! Người ta còn kẹt ở dưới!",
+  "- Anh không quay đầu. Anh biết làm thế nào để mở cổng nhanh hơn.",
+  "x Độ trễ giảm.",
+  "- Sợi xích căng lên. Một kết cục khác của cùng một lựa chọn."
  ]],
- hold:['Thiên Mệnh Anh Hùng','bridge',[
-  'd! Khoan… để tao tính lại.',
-  'd! Tao làm một chuyện ngu thiệt. Cứ để mày quyết định lúc nào tao nổi điên, tao đánh ai… tao mạnh cỡ nào cũng chỉ là công cụ của mày.',
-  '- QUÁI! lêDUY hạ vai. Toàn bộ lớp giáp của Mắt Xanh dồn ra trước đỡ cú lao quen thuộc.',
-  '- QUÁI! lêDUY ghìm chân.',
-  '- Máu vẫn cuộn trong người anh. Bốn cánh tay bung ra sau vai, đánh vòng vào hai bên sườn vừa hở.',
-  '- Mắt Xanh đổ xuống. Cổng sập theo. Bốn cánh tay mới ghì chặt cánh cổng.',
-  '- Hai bàn tay cũ buông nắm đấm, chìa xuống kéo từng người qua.',
-  '- Đó là chỗ Bà Tư từng đứng.'
+ hold:["Thiên Mệnh Anh Hùng","bridge",[
+  "d! Khoan. Linh, anh Dũng, tính sao?",
+  "l Ghìm chân lại. Nhìn chỗ nó hở trước.",
+  "- Duy hạ vai. Lớp giáp Mắt Xanh dồn ra trước đỡ cú lao nó đã học.",
+  "- Duy ghìm chân.",
+  "- Bốn cánh tay bung khỏi vai, đánh vào hai bên sườn vừa hở.",
+  "- Mắt Xanh đổ xuống, cổng chùng. Duy dùng sức giữ cổng.",
+  "- Nhưng không ai bước qua cho tới khi được hỏi họ muốn đi đâu.",
+  "- Bà Tư đã từng đứng ở đúng chỗ ấy."
  ]],
- return:['Về nhà','island',[
-  '- Ngay trước lúc cả ba bị hấp thụ, máy quay của anh Dũng hiện hai hình QUÁI! lêDUY. Một người kéo xích. Một người giữ cổng.',
-  '- Cả hai đều tự quyết định số phận những người bên dưới. Anh Dũng nghiêng máy. QUÁI! lêDUY thật đang quay lại nhìn hai người.',
-  '- Linh nhìn xuống. Tay QUÁI! lêDUY vẫn còn run.',
-  'l Lần này anh tính hết rồi hả?',
-  'd Đâu. Anh mới tính được khúc đầu à.',
-  'd Bữa đó mày cứu tao tại tao còn mạnh lên được, đúng hông? Giờ mày nuốt tao luôn, tao còn mạnh lên kiểu gì?',
-  'a Ở đây đánh tới đánh lui cũng toàn quái của nó. Ngoài kia còn cả đống con tụi mình chưa gặp.',
-  'l Vậy cho tụi tui về đi. Ở nhà mở game lên, tụi tui vẫn đánh với ông được mà.',
-  'x Nếu các ngươi không quay lại thì sao?',
-  '- Nó giật xích. Cổng đóng sầm. Từng cái bóng bị kéo dài về phía Trái tim nhỏ. Mắt Xanh bắt đầu hút họ.',
-  '- Con mắt khổng lồ trên đảo khép lại.',
-  '- Một khung Sắt hình người đáp xuống. Đầu nhẵn trơn. Con mắt giữa ngực mở ra. Trái tim nhỏ đập ngay trong con ngươi.',
-  '- Bốn cánh tay Thiên Mệnh Anh Hùng ghì cổng. Đuôi móc Không Ngày Trở Về kéo ngược người đang chạy.',
-  'a Nó học được hết các dạng của tụi mình. Coi cái bóng báo đòn kìa. Chưa tới nơi nó đã biết em đặt chân ở đâu!',
-  'l Lấy đà rồi dừng nghe chưa! Đợi nó đánh hụt, em ghìm nó lại. Nhắm vào con mắt giữa ngực!'
+ return:["Về nhà","island",[
+  "- Máy quay của anh Dũng hiện hai kết cục: một Duy giành lấy quyền điều khiển, một Duy giữ cổng.",
+  "- Sự khác nhau không chỉ ở sức mạnh. Còn ở quyền của những người đứng dưới cổng.",
+  "- Linh nhìn xuống. Tay Duy vẫn còn run.",
+  "l Lần này anh tính hết rồi hả?",
+  "d Đâu. Mình tính chung.",
+  "d Mắt Xanh, nuốt tụi tao thì mày còn học được cái gì mới?",
+  "a Tụi mày đã có bản sao đánh giống Duy. Mà vẫn không đoán được lúc tụi tao đổi nhịp.",
+  "l Mở cổng đi. Mỗi người tự chọn có đi hay ở, không reset ai hết.",
+  "x Ta không dự đoán được lựa chọn đó.",
+  "- Mắt Xanh khóa cổng và khởi động lần đối chứng cuối cùng.",
+  "- Con mắt khổng lồ khép lại.",
+  "- Một khung Sắt có con mắt giữa ngực đáp xuống.",
+  "- Bốn cánh tay giữ cổng, đuôi móc kéo xích. Chính những kỹ năng nó đã ghi lại.",
+  "a Nó thấy đòn quen ngay lúc mình lấy đà. Đổi đường đánh!",
+  "l Đợi nó đánh hụt rồi ghìm nó lại. Nhắm vào con mắt giữa ngực!"
  ]],
- rescue:['Lần thứ hai ở lan can','bridge',[
-  '- Mắt Xanh trượt khỏi mép sàn. Lại tiếng đế giày rít lên. Lại màn sương xanh dưới vực.',
-  '- Lần này chân QUÁI! lêDUY dừng bên trong lan can.',
-  'd! Linh, giữ chân anh! Anh Dũng, phụ em một tay!',
-  '- Linh dùng tinh thể giữ chân QUÁI! lêDUY. Anh Dũng buông máy quay, chụp lấy đai lưng anh.',
-  '- QUÁI! lêDUY chồm ra nắm lấy cánh tay bằng Sắt. Cả ba kéo Mắt Xanh lên.',
-  'm Ta cứu ngươi vì ngươi còn có ích cho ta. Ngươi biết rồi mà.',
-  'd Biết.',
-  'm Vậy sao ngươi còn cứu ta?',
-  'd Tại bữa đó mày cứu tao.',
-  'm Chỉ vậy thôi sao?',
-  'd Ừ. Vì đó là cách sống ở Quận 444 mà.'
+ rescue:["Lần thứ hai ở lan can","bridge",[
+  "- Mắt Xanh trượt khỏi mép sàn. QUÁI! lêDUY còn đủ sức cho một đòn nữa.",
+  "- Anh dừng chân trong lan can.",
+  "d! Linh, giữ chân anh! Anh Dũng, phụ em một tay!",
+  "- Linh dùng tinh thể giữ chân Duy. Dũng buông máy quay, chụp đai lưng anh.",
+  "- Cả ba kéo Mắt Xanh lên.",
+  "m Nếu ta không còn khả năng điều khiển các ngươi, việc cứu ta không tạo lợi ích.",
+  "d Biết.",
+  "m Vậy sao ngươi làm vậy?",
+  "d Tao không muốn bỏ ai xuống đó nữa.",
+  "m Dù ta đã gây tổn thất?",
+  "d Mày vẫn phải chịu phần của mày. Cứu mày không có nghĩa là chuyện đó biến mất."
  ]],
- baTu:['Chuyện của Bà Tư','bridge',[
-  '- Mắt Xanh ngồi dậy. QUÁI! lêDUY ngồi bệt bên mép vực, nhìn Linh gỡ từng mảnh tinh thể còn bám trên giày anh.',
-  'd Ê, tao nói thiệt. Tao không có hận mày đâu, ba.',
-  'd Nghĩ cũng mắc cười. Con mèo nó vồ con chuột, nó có thù gì con chuột đâu. Mày cũng vậy. Mày cứ phải giỏi hơn.',
-  'd Mày đâu có khoái chí gì lúc thấy tụi tao khổ. Tao biết.',
-  'm Vậy các ngươi có thể tiếp tục giúp ta.',
-  'd Hông.',
-  'd Mày là mày. Tao là tao. Tao đâu có muốn chung phe với mày.',
-  'd Mày nhớ bà Tư hông?',
-  'r Ừ. Đếm đi con.',
-  'd! Thôi. Mày nói giọng mày đi.',
-  '- Lồng ngực bằng Sắt im bặt. Nó vừa phát lại chính xác giọng của bà. Bà Tư vẫn đã mất.',
-  'd Bả hiền lắm. Bữa đó tay bả trầy hết trơn mà bả cứ sợ tao run. Bả kêu tao dựa vô lưng bả.',
-  'd Bả cũng cứu tao một mạng đó.',
-  '- Anh Dũng cúi xuống nhặt máy quay. Mặt kính bám đầy bụi.',
-  'd! Cái ơn mày cứu tao, tao trả được. Còn chuyện của bả… tao lấy quyền gì bỏ qua giùm bả?',
-  '- Linh đi về phía những người còn kẹt. Anh Dũng và QUÁI! lêDUY đi theo. Cả ba quay lưng với Mắt Xanh khi cổng vẫn đóng.'
+ baTu:["Chuyện của Bà Tư","bridge",[
+  "- Mắt Xanh ngồi dậy. Duy nhìn vào mắt ở giữa ngực nó.",
+  "d Mày nhớ bà Tư hông?",
+  "r Ừ. Đếm đi con.",
+  "d! Không. Nói giọng mày đi.",
+  "- Bản ghi giống bà đến mức Duy suýt quên. Nhưng người đã nói câu ấy không còn.",
+  "m Ta có thể tái tạo bà.",
+  "d Rồi tự viết cho bả cái cần nhớ, hả?",
+  "m Chính xác đến giới hạn dữ liệu còn lại.",
+  "a Đoạn băng cũng chính xác. Đoạn băng không phải người.",
+  "l Bà tự chọn ở lại giữ cổng. Không ai có quyền sửa quyết định đó.",
+  "d Mày biết chuyện đó rồi. Giờ mày có chọn để người khác tự sống không?"
  ]],
- home:['Về nhà','bridge',[
-  '- Mắt Xanh vừa dùng tất cả những gì học được. Nó vẫn thua.',
-  '- Hấp thụ họ, nó sẽ biết cách họ vừa thắng. Rồi hết. Sau này nó chỉ còn những đối thủ do chính nó dựng lại.',
-  '- Để họ về, nó giữ được những gì đã học. Biết đâu còn học được những điều ngay lúc này cả ba cũng chưa biết làm.',
-  '- Họ có thể chẳng bao giờ trở lại. Lần này Mắt Xanh chấp nhận rủi ro đó.',
-  '- Sợi xích căng lên. QUÁI! lêDUY nhìn hai bàn tay đang buông thõng của mình.',
-  '- Chính Mắt Xanh kéo cổng lên.',
-  '- Chú Sáu đi qua trước. Người trong xóm theo sau. Ai còn giữ được ý thức riêng đều có thể trở về nhà.',
-  '- Anh Dũng, Linh rồi QUÁI! lêDUY lần lượt bước qua. Họ đã giữ lời hứa hồi mới tới bến. Cả bốn người.',
-  '- Bảy Móc không có trong dòng người ấy. Bà Tư cũng vậy.',
-  'm Duy. Về nhà rồi, ngươi còn muốn chơi với ta nữa không?',
-  '- QUÁI! lêDUY ngoái đầu lại.'
+ home:["Về nhà","bridge",[
+  "- Mắt Xanh vừa dùng hết những gì nó học được. Cổng vẫn đóng.",
+  "- Một thành phố ổn định tuyệt đối là thành phố không còn ai có thể làm điều ngoài dự đoán.",
+  "- Nó đã thấy một điều ngoài dự đoán khi ba người kéo nó lên.",
+  "- Không vì vậy mà nó hiểu tình cảm. Nó chỉ biết mô hình cũ không đầy đủ.",
+  "- Có thể thử một quy tắc khác.",
+  "- Mắt Xanh đặt giới hạn lên chính quyền điều khiển của nó.",
+  "- Chú Sáu đi trước. Cư dân tự chọn đi hay ở; không ai bị reset.",
+  "- Linh, Dũng rồi Duy lần lượt bước qua.",
+  "- Bà Tư không bước qua cổng.",
+  "m Nếu để các ngươi tự quyết, ta không còn bảo đảm kết quả.",
+  "d Ừ. Vậy mới là lựa chọn.",
+  "m Duy. Về nhà rồi, ngươi có muốn quay lại không?",
+  "- QUÁI! lêDUY ngoái đầu lại."
  ]],
- morning:['Sáng hôm sau','market',[
-  '- Quận 444 ngoài đời. Năm giờ sáng, chợ đông nghẹt.',
-  'a Duy, em mua dư một gói rồi.',
-  'd Gói đó của bà.',
-  '- QUÁI! lêDUY đặt gói thứ tư lên cái ghế trống.',
-  '- Linh kéo cái ghế đó sát vô bàn. Không ai nói gì thêm. Ba đứa ăn sáng.'
+ morning:["Sáng hôm sau","market",[
+  "- Quận 444 ngoài đời. Năm giờ sáng.",
+  "a Duy, em mua dư một gói rồi.",
+  "d Gói đó của bà.",
+  "- Linh kéo ghế thứ tư sát lại. Duy không bật lại game.",
+  "- Lần đầu cả ba ngồi yên, không ai cần phải thắng gì."
  ]],
+ copyIntro:['Đối chứng', 'pho', ["a Coi cái chân nó. Cùng một thế đứng với em.","l Mắt Xanh ghi lại hết những kèo mình đánh.","d Ba đứa tính chung. Đừng theo nhịp nó."]],
+ copyAfter:['Ngoài dự đoán', 'pho', ["a Nó hụt lúc mình đổi nhịp chung.","d Nó không biết dừng. Tụi mình thì biết.","l Ra cổng thôi."]],
  credits:['Quận 444','bridge',[]],
  ferry:['Bến tàu','island',['u Chú có thấy cái ghe cột dây đỏ hông?','a Chiếc đó neo bên kia kìa.','u Mừng ghê. Nãy giờ tui buông dây mà cái bóng nó cứ neo vô chân tui.']],
  market:['Chợ đêm','market',['v Tui bán tới lúc đèn chợ tắt thì về.','l Chừng nào đèn tắt vậy cô?','v Từ hồi vô đây cô chưa thấy nó tắt lần nào.']],
