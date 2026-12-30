@@ -75,7 +75,7 @@
    desc=info?'Nâng chỉ số/chiêu: xu + tiêu bản. Nhánh luyện: tiêu bản.':
     last?'Chạm chiêu khác cùng tầng để đổi, miễn phí.':
     old?'Chọn nhánh cho tầng đã mở, miễn phí.':
-    'Mỗi tầng +5% sát thương. Chạm 1 trong 2 nhánh.';
+    'Mỗi tầng +5% sát thương. Chạm nhánh để xem thử.';
    hint=info?'Đổi nhánh đã học miễn phí.':last?'Nâng chỉ số 5/5 để đánh S.':at>=3?'Đã mở kèo S.':'Đủ 3 nhánh mở kèo S.';
    need=info?'':last?'':meter(old?'Đã trả đủ tiêu bản':P.COST[at]+' tiêu bản',old||LD.crystals>=P.COST[at]);
    cta=last||info?'Xem các nhánh':'Xem tầng '+roman[at];
@@ -103,6 +103,7 @@
   buy.classList.toggle('pass992',t<0||on);
   buy.setAttribute('aria-label',cta+(t>=0&&!on?' · '+title:''));
   tree.classList.toggle('info992',t<0);
+  G.QCat1438?.select(hero,t,side);
  }
  function preview(tier,j,keys=false){
   t=tier;side=j;detail();

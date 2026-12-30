@@ -1,6 +1,14 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.3.7** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1437)
+**14.3.8** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1438)
+
+## 14.3.8 · Xem trước nhánh luyện và chiêu của QUÁI! lêDUY
+
+- Vào **Trụ sở → Luyện chiêu → Nhánh luyện**. Chạm một nhánh để xem lúc chiêu kích hoạt, kể cả khi nhánh còn khóa. Xem thử không tốn tiêu bản. Nếu bật giảm chuyển động, dùng nút xem lại để đổi giữa hai khung hình.
+- Ở **Dấu Răng** tầng III, xem U khắc dấu rồi đánh thường để tăng 60% sát thương và hồi 2% máu. Bấm xem lại để thấy cách khắc dấu bằng I.
+- **U · Đột kích Huyết Sắt** nổ tại mục tiêu khi lao trúng. **I · Giáng Trảo** giáng ba vệt móng khi đáp xuống. Hai chiêu mặc định giữ nguyên sát thương, hồi chiêu và chi phí.
+
+Kiểm tra bằng `bash tests/chay.sh nhanh1438 no1438 hoa1437 auto1437 hoc1436 tap1436 gan1435`.
 
 ## 14.3.7 · Tự nhận mẫu và Hóa Quái
 
