@@ -31,7 +31,7 @@
  function street(zone,forShift=false){
   const city=G.QStreetCity444?.read?.(zone)||{}
   const lots=city.lots??G.QReview444?.cityLots?.()??LD.pho143?.lots
-  const buildings=Array.isArray(lots)?lots.filter(b=>b?.id&&[1,2].includes(b.lv)).length:0
+  const buildings=Array.isArray(lots)?lots.filter(b=>b?.id&&Number.isInteger(b.lv)&&b.lv>=1&&b.lv<=5).length:0
   const life=G.Q72Life.read()
   const day=city.day??(life.week-1)*7+1+Math.floor(life.slot/2)
   const evening=forShift|| (city.evening??(life.slot%2===1)) // Shift may be evening; free roam follows actual clock.

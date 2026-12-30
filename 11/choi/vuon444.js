@@ -4,7 +4,7 @@
  const G=globalThis,clamp=(v,l,h)=>Math.min(h,Math.max(l,v)),num=(v,n=1e8)=>Number.isSafeInteger(v)?clamp(v,0,n):0;
  const crops=['Nấm mang','Lá gỉ'],ids=['nam-mang','la-gi'],water=['Cạn','Ngọt','Lợ'];
  const sites=[[-450,'Bơm ngọt'],[-220,'Vòm râm'],[15,'Bãi sáng'],[250,'Bơm lợ'],[490,'Bể kính']];
- const prices=[16,21],effects=['Hồi 12% máu tối đa','Giảm 20% thời gian dị trạng'];
+ const prices=[16,21],effects=['Hồi 12% máu tối đa','Giảm 20% mức chậm do địa hình'];
  const seedStock=[3,3];
  function recover(raw){
   const x=raw?.v===1?raw:{};
@@ -22,15 +22,20 @@
   const g=s.garden;
   return {version:1,nextTransaction:tx(g),wallet:{coins:LD.coins,crystals:LD.crystals},album:{developed:s.story===3,mutated:g.seen},inventory:ids.flatMap((id,i)=>[
    {type:'produce',id,quantity:g.stock[i]},{type:'consumable',id,quantity:g.packed[i]},{type:'seed',id,quantity:g.seeds[i]}]),
-   match:{effectSpec:g.active===1?{kind:'healMax',fraction:.12,trigger:'onceOnStart'}:g.active===2?{kind:'statusDuration',multiplier:.80,until:'matchEnd'}:null,sequence:g.matchSeq,active:g.active?ids[g.active-1]:null,effect:g.active?effects[g.active-1]:null},
+   match:{effectSpec:g.active===1?{kind:'healMax',fraction:.12,trigger:'onceOnStart'}:g.active===2?{kind:'terrainSlow',penaltyMultiplier:.80,until:'matchEnd'}:null,sequence:g.matchSeq,active:g.active?ids[g.active-1]:null,effect:g.active?effects[g.active-1]:null},
    week:G.Q72Life.read().week,rep:G.Q72Life.read().rep,relationships:Object.entries(LD.trust||{}).map(([id,trust])=>({id,trust})),
    time:{unit:'garden-action',value:g.growTurn,tide:s.tide,slot:G.Q72Life.read().slot},pet:{stage:s.pet,following:g.follow,receipt:s.receipt}};
  }
- // Mock combat bridge. Only a newer match sequence can consume the next portion.
+ // Native consumption bridge. Only a newer match sequence can consume a portion.
  function match(s,id,op,food,token){
   const g=s.garden,k=ids.indexOf(food);
   if(id!==tx(g)||g.rev>=1e8||!Number.isSafeInteger(token)||token<1||token>1e8)return false;
-  if(op==='start'){
+  if(op==='use'){
+   // Live bag uses a single persisted transaction, no stale active lock on reload.
+   // Historical pilot start/end state is retained until a real new use.
+   if(token<=g.matchSeq||k<0||!g.packed[k])return false;
+   g.packed[k]--;g.active=0;g.matchSeq=token;
+  }else if(op==='start'){
    if(g.active||token<=g.matchSeq||k<0||!g.packed[k])return false;
    g.packed[k]--;g.active=k+1;g.matchSeq=token;
   }else if(op==='end'){
@@ -103,7 +108,7 @@
    if(site<0){line='Chạm thiết bị để đi tới · WASD hoặc chạm sàn.';label=''}
    else if(site===6){line='Cửa ra · '+(o.street?'Bến Hàm Cá':'Về bến');label='Ra ngoài';main='exit'}
    else if(site===5){
-    line=crops[seed]+' ×'+g.stock[seed]+' · '+effects[seed]+' / 1 trận thử · Đã gói '+g.packed[seed];
+    line=crops[seed]+' ×'+g.stock[seed]+' · '+effects[seed]+' · Đã gói '+g.packed[seed]+' · Túi đồ khi săn (1 món/kèo)';
     label='Bán 1 · '+G.QTien999.money(prices[seed]);other='Gói 1';
     if(g.stock[seed]){main='sell';if(g.packed[seed]<99)alt='pack'}
    }
@@ -153,7 +158,7 @@
    if(op==='pick')show('+'+(before.stage===3?2:1)+' '+crops[before.kind]+' · Giữ lại giống.');
    if(op==='feed')show(state.pet===3?'Cá đã lớn. Gọi nó đi cùng.':'Cá non mở mắt. Bữa sau ăn Lá gỉ.');
    if(op==='help')room.water();
-   if(op==='pack')show('Đã gói 1 '+crops[seed]+'. Dành cho một trận thử.');
+   if(op==='pack')show('Đã gói 1 '+crops[seed]+'. Mở Túi đồ khi săn.');
    if(op==='sell')show('Đã bán 1 '+crops[seed]+' · +'+G.QTien999.money(prices[seed]));
    if(G.Q444SFX)G.Q444SFX.emit('garden.'+op);else G.QBell99?.fx(['pump','help','water'].includes(op)?'splash':'chime');ui();
   }

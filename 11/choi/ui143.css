@@ -175,3 +175,5 @@ body.u4touch.u4portrait #app #viewport #notice.hien38 ~ #mach30.gon1424 {
   #life72 .guide143 .act143 .linh1436{display:none!important}
  }
 }
+
+#life72 .home86 #menu143{max-height:min(62dvh,420px)!important;overflow-y:auto!important;overscroll-behavior:contain}

@@ -154,7 +154,7 @@ function u4SkillInfo(id){let c=party[active],ch=chars[active],buff=1+buffs.lengt
    EVOTIME+' giây · Sát thương ×1,8 · Tốc độ ×1,16',
    bonus||(form?'Cần đầy thanh lực và 4 đòn trúng.'+(form.sixArms?' Ra chiêu để hiện sáu tay.':''):'Đầy lực và đánh trúng 4 lần.')]};
  }
- if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:ldGear==='medkit'?[ldKitUsed?'Đã dùng':'Hồi 35 HP một lần. Bấm dùng ngay hoặc tự dùng dưới 40% HP.']:['Đang có hiệu lực',g.desc]}}
+ if(id==='bag'){let g=LD_GEARS[ldGear]||{name:'Trang bị',desc:''};return {name:g.name,he:'Túi đồ',rows:[...(ldGear==='medkit'?[ldKitUsed?'Đã dùng':'Hồi 35 HP một lần. Bấm dùng hoặc tự dùng dưới 40% HP.']:['Đang có hiệu lực',g.desc]),...(globalThis.QFood444?.available()?[ 'Bấm mở túi · tự chọn nông sản hoặc cứu thương.']:[])]}}
  if(id.startsWith('sup')){
   const i=Number(id.slice(3)),spec=assists75[i];
   if(!spec||!supports().includes(i))return null;
@@ -230,7 +230,7 @@ function u4Btn(el,opts){
  for(let n of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,end);
  el.addEventListener('contextmenu',e=>e.preventDefault())
 }
-function u4UseKit(){if(mode!=='play')return;let p=party[active];if(ldGear!=='medkit'){toast((LD_GEARS[ldGear]||{name:'TRANG BỊ'}).name.toUpperCase()+' · ĐANG CÓ HIỆU LỰC');return}if(ldKitUsed){toast('TÚI CỨU THƯƠNG ĐÃ DÙNG');return}if(p.hp>=p.maxhp){toast('HP ĐANG ĐẦY');return}const before=p.hp;p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;
+function u4UseKit(skipFood=false){if(mode!=='play')return;if(!skipFood&&globalThis.QFood444?.openBag())return;let p=party[active];if(ldGear!=='medkit'){toast((LD_GEARS[ldGear]||{name:'TRANG BỊ'}).name.toUpperCase()+' · ĐANG CÓ HIỆU LỰC');return}if(ldKitUsed){toast('TÚI CỨU THƯƠNG ĐÃ DÙNG');return}if(p.hp>=p.maxhp){toast('HP ĐANG ĐẦY');return}const before=p.hp;p.hp=Math.min(p.maxhp,p.hp+35);ldKitUsed=true;
  globalThis.Q1393HP?.record(p,before,'kit');
  burst(player.x,player.y,'#88e5bb',16);toast('TÚI CỨU THƯƠNG · +'+Math.round(p.hp-before)+' HP')}
 function u4Act(){if(mode!=='play')return;let k=U4.ctxKind;if(k==='gate')u4Go(EXIT);else scan()}
@@ -501,7 +501,7 @@ function u4RenderHUD(){if(!player||!party.length||!u4$('u4'))return;let c=party[
  let ready=globalThis.QHoa1437?.ready()??(charge>=100&&combatHits>=4&&over<=0);u4$('u4stat').style.setProperty('--chg',(over>0?over/EVOTIME*100:charge)+'%');u4$('u4stat').classList.toggle('ready',ready);
  ov.classList.toggle('ready',ready);ov.classList.toggle('active',over>0);ov.style.setProperty('--cd',(over>0?1-over/EVOTIME:1-charge/100));ov.querySelector('small').textContent=over>0?Math.ceil(over)+' s':ready?(form?.upper||'QUÁ TẢI'):globalThis.Q140Lenh?.meter()??(combatHits<4?'ĐÁNH '+combatHits+'/4':Math.floor(charge)+'%');
  u4$('u4dash').style.setProperty('--cd',clamp(dashCD/.8,0,1));u4$('u4dash').classList.toggle('dim',c.energy<18);u4$('u4attack').classList.toggle('dim',c.energy<5);
- let bag=u4$('u4bag');bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed:false);bag.querySelector('small').textContent=ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
+ let bag=u4$('u4bag'),food=globalThis.QFood444?.available();bag.classList.toggle('dim',ldGear==='medkit'?ldKitUsed&&!food:false);bag.querySelector('small').textContent=food?'TÚI':ldGear==='medkit'?(ldKitUsed?'HẾT':'TÚI ×1'):'TÚI';
  const crew=supports();
  for(let k=0;k<2;k++){
   const b=u4$('u4sup'+k),i=crew[k];if(!b)continue;

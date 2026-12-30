@@ -49,7 +49,7 @@
    ['M951 365C951 378 966 405 943 416L920 427M910 432C887 442 862 452 861 471',157,4,1.56],
    ['M971 535C956 566 824 586 982 611Q993 612 1003 633',186,4,1.98]
  ].map(([d,len,w,delay])=>({path:new Path2D(d),len,w,delay}));
- const district={goals:[347,290],book:[1232,262],crew:[373,520],date82:[373,520],forge:[1224,489],mission:[820,467]};
+ const district={team997:[347,278],fishmap444:[1232,262],labmap444:[373,520],goals:[347,290],book:[1232,262],crew:[373,520],date82:[373,520],forge:[1224,489],mission:[820,467]};
  // Individual bolt heads on the green housing. Spacing follows the hand-drawn
  // vanishing angle, especially at the two ends, where the rods come forward.
  const rivets=[

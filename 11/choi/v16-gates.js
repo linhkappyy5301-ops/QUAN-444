@@ -6,6 +6,10 @@
  const {PI,cos,sin,abs,min,max}=Math,tau=PI*2;
  const cap=x=>max(0,min(1,x)),smooth=x=>(x=cap(x),x*x*(3-2*x));
  const cache=new Map();
+ // The shared approved gate atlas is already used by the Mắt Xanh stage
+ // and its cutscene. Preserve those authored pixels and the native ratio.
+ const gateArt=new Image();gateArt.decoding='async';gateArt.fetchPriority='high';gateArt.src='mx/stage/floodgate.webp';
+ const paperReady=()=>!!(gateArt.complete&&gateArt.naturalWidth);
  // Each stamp is etched once, never regenerated as noise on a live frame.
  function stamp(key,draw){
   if(cache.has(key))return cache.get(key);
@@ -193,7 +197,44 @@
   stroke(c,'M'+(x-5)+' '+(y-6)+'h10m-9 11h8',ink,1.6);
   glow(c,x,y,12+2*sin(t*3),'#ffe68588')
  }
+ function paperGate(c,kind,f,t,height=162){
+  if(!paperReady())return false;
+  const n=gateArt.naturalWidth/1000,q=height/327;
+  f=cap(f);const tint={iron:'68,42,27',drain:'31,56,44',port:'83,53,35',rift:'65,44,62',lab:'30,64,53'}[kind]||'68,42,27';
+  c.save();c.scale(q,q);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  try{
+   // Same transparent cell and foot origin as the authored cinematic;
+   // no stretching, no additional generated gate.
+   c.drawImage(gateArt,22*n,8*n,343*n,327*n,-171,-327,343,327);
+   // Identify each district on the existing painted crest, not a new
+   // oversized badge. Tint is clipped to metal and preserves its grain.
+   const emblem={iron:['SẮT','166,99,66'],drain:['CỐNG','66,124,91'],port:['BẾN','177,139,74'],rift:['RÁCH','114,87,128'],lab:['ƯƠM','71,133,112']}[kind]||['SẮT','166,99,66'];
+   c.save();c.beginPath();c.moveTo(-38,-279);c.lineTo(7,-306);c.lineTo(43,-278);c.lineTo(31,-251);c.lineTo(-28,-251);c.closePath();c.clip();
+   c.fillStyle='rgba('+emblem[1]+',.38)';c.fillRect(-40,-307,85,59);
+   c.font='bold 24px ButDe444, sans-serif';c.textAlign='center';c.textBaseline='middle';
+   c.lineWidth=3;c.strokeStyle='#1b160e';c.strokeText(emblem[0],5,-267,64);c.fillStyle='#e6d2a7';c.fillText(emblem[0],5,-267,64);c.restore();
+   c.save();c.beginPath();c.moveTo(-62,-40);c.lineTo(-62,-160);
+   c.quadraticCurveTo(-55,-225,0,-250);c.quadraticCurveTo(55,-225,62,-160);
+   c.lineTo(62,-40);c.closePath();c.clip();
+   // Color only the interior of the aperture, never the approved arch.
+   c.fillStyle='rgba('+tint+','+(.075+.64*(1-f))+')';c.fillRect(-64,-253,128,214);
+   if(f<1){
+    const bh=226,bw=17*bh/177;
+    for(let j=-2;j<=2;j++){
+     const down=kind==='drain'||kind==='lab',side=j<0?-1:1;
+     const x=j*27+(down?0:side*72*f);
+     const y=-262-(down?225*f:0);
+     // Single authored slat, same native aspect ratio on both axes.
+     c.drawImage(gateArt,876*n,148*n,17*n,177*n,x-bw/2,y,bw,bh);
+    }
+   }
+   c.restore();
+   return true
+  }finally{c.restore()}
+ }
  function draw(c,kind,f,t){
+  if(paperGate(c,kind,f,t))return;
+  // Safe legacy fallback only until the authorized shared atlas decodes.
   const path=apertures[kind],ready=f>.94;
   c.save();c.lineJoin='round';c.lineCap='round';
   oval(c,0,4,90,15,'#100d0ac4');
@@ -270,11 +311,11 @@
   if(u<-140||v<-60||u>VW+140||v>VH+195)return;
   ctx.save();ctx.translate(u+8,v);
   if(fade)ctx.globalAlpha*=.19;
-  ctx.save();ctx.transform(.91,.091,0,1,0,0);draw(ctx,kind,f,quiet?0:t);ctx.restore();
+  ctx.save();ctx.scale(.91,.91);draw(ctx,kind,f,quiet?0:t);ctx.restore();
   // Keep the full inscription in frame as a narrow phone approaches.
   const dx=u>=0&&u<=VW?max(86-u-8,min(VW-86-u-8,0)):0;
   plaque(ctx,dx,-162,(final?'CỔNG THOÁT':down?'XUỐNG CỐNG B3':'ẢI '+(Q4.idx+2))+(ready?' · MỞ':' · KHÓA'));
   ctx.restore()
  }
- G.Q16Gates={draw,battle,plaque,wheel};
+ G.Q16Gates={draw,battle,plaque,wheel,paper:paperGate,paperReady};
 })();

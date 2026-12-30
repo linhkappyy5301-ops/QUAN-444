@@ -1,0 +1,14 @@
+/* Preserve the approved foundry title and 4 actual visible cover rows. */
+@layer readable444{
+ #titleScreen #nav57>:is(#arena999Open,#life72Open){display:none!important;visibility:hidden!important}
+ html body #app #overlay #titleScreen #nav57>:is(#tbcTitle444,#gardenTitle444){
+  display:flex!important;position:relative!important;align-items:center!important;justify-content:flex-start!important;
+  text-align:left!important;white-space:nowrap!important;letter-spacing:.007em!important;padding:0 9% 0 19%!important;gap:0!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;
+  background:var(--q12-iron,linear-gradient(110deg,#3b2c1d,#151c15))!important;border:none!important;border-left:3px solid var(--q12-seam,#bd8855)!important;box-shadow:none!important;
+  border-radius:0!important;clip-path:var(--q12-brush,none)!important;text-shadow:none!important;filter:none!important;
+  font:750 8.65cqw/1.12 var(--ink444-copy,BangDo444),sans-serif!important;touch-action:manipulation;transition:translate .16s ease!important;color:#fce5b5!important
+ }
+ html body #titleScreen #nav57>:is(#tbcTitle444,#gardenTitle444) .brand12{position:absolute!important;inset:auto auto auto 3.7%!important;width:12%!important;height:auto!important;max-height:75%!important;display:block!important;flex:none!important;color:#f4ce93!important;pointer-events:none;transform:rotate(-6deg)!important}
+ html body #app #overlay #titleScreen #nav57>:is(#tbcTitle444,#gardenTitle444):is(:focus-visible,:hover){background:var(--q12-paint,#8b3221)!important;border-left-color:#edb469!important;outline:2px solid #f1cc92!important;outline-offset:-3px}
+}

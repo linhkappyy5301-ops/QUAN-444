@@ -1,0 +1,70 @@
+/* QUẬN 444: mechanical input surfaces. Rejected speculative scenery is excluded.
+   Art is decorative; exact stage sprite sources, routes, save, combat layout
+   and touch geometry stay untouched. All button motion has reduced fallback. */
+@layer readable444 {
+ #app>.man.homeCinema444{
+  --press-ink:#191611;--press-cream:#f5e5b9;--press-rust:#ae3928;--press-copper:#cc9a60;--press-glow:#c0e374;
+  background:linear-gradient(180deg,#1b110de0 0%,#1a1511f0 55%,#131510),url(../choi/assets/hem/grit.webp),#1a1511!important;
+ }
+ #app>.man.homeCinema444 .homePlay444{gap:7px}
+ /* Press ticket: the main action is a material object, with copper notches and a
+    green 'armed' indicator. No additional text. */
+ #app>.man.homeCinema444 .homeStart444{
+  overflow:hidden;isolation:isolate;min-height:52px;padding-left:19px;padding-right:17px;
+  background:url(../choi/assets/hem/grit.webp),repeating-linear-gradient(115deg,#250d0c00 0 7px,#3c100d22 7px 9px),linear-gradient(102deg,#8b2618,#c44927 54%,#7e2518)!important;
+  box-shadow:inset 0 0 0 2px #f2bd7b65,inset 0 -5px 0 #40170f,0 4px 0 #100b09!important;
+  clip-path:polygon(0 6%,4% 6%,4% 0,96% 0,96% 6%,100% 6%,100% 94%,96% 94%,96% 100%,4% 100%,4% 94%,0 94%)!important
+ }
+ #app>.man.homeCinema444 .homeStart444::before{
+  content:'';position:absolute;z-index:-1;inset:5px 5px;pointer-events:none;border:1px dashed #f5b7777d;box-shadow:inset 0 0 7px #e0a05822;
+ }
+ #app>.man.homeCinema444 .homeStart444 i{
+  display:grid;place-items:center;width:31px;height:31px;border:1px solid #e3e2a0;border-radius:50%;background:radial-gradient(ellipse at center,#d7e4a0,#8eae5c 56%,#39441e 66%,#231b0f 74%);font-size:22px!important;color:#1b2815!important;text-shadow:none;box-shadow:0 0 8px #bcf26d65
+ }
+ #app>.man.homeCinema444 .homeStart444:disabled i{filter:grayscale(.75);box-shadow:none}
+ #app>.man.homeCinema444 .homeTeamPick444 button{position:relative;isolation:isolate;min-height:44px;padding:4px 8px 4px;background:linear-gradient(180deg,#3a30221c,#281d13a8)!important;color:#e1cba2;clip-path:polygon(0 5%,94% 0,100% 95%,5% 100%)}
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]{
+  background:url(../choi/assets/hem/grit.webp),linear-gradient(130deg,#48532d,#29351b)!important;box-shadow:inset 0 -2px #c4dd8b,inset 0 0 0 1px #93ae58!important;color:#e7f2b7
+ }
+ #app>.man.homeCinema444 .homeArena444 select{background:url(../choi/assets/hem/grit.webp),linear-gradient(105deg,#493320,#2b2318)!important;border:1px solid #a78151!important;box-shadow:inset 0 -3px #17120d!important}
+ #app>.man.homeCinema444 .homeUtility444{gap:4px;align-items:stretch;border-top:0!important;padding-top:5px}
+ #app>.man.homeCinema444 .homeUtility444 button{
+  min-height:52px;position:relative;isolation:isolate;padding:4px 0 5px!important;color:#f0d8a4!important;
+  background:url(../choi/assets/hem/grit.webp),linear-gradient(140deg,#3e2c1c,#251d14 72%)!important;
+  border:0!important;box-shadow:inset 0 0 0 1px #ad814e,inset 0 -3px #120f0c!important;
+  clip-path:polygon(0 5%,8% 0,92% 0,100% 7%,98% 94%,92% 100%,5% 100%,0 94%);
+ }
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(2){color:#bfe4a5!important;background:url(../choi/assets/hem/grit.webp),linear-gradient(140deg,#31432c,#202b19 72%)!important}
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(3){color:#eac477!important}
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(4){color:#afd1cd!important}
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(5){color:#e6a48a!important}
+ #app>.man.homeCinema444 .homeUtility444 svg{stroke-width:1.85;filter:drop-shadow(1px 2px 0 #110d09);height:23px;width:23px}
+ #app>.man.homeCinema444 .homeUtility444 button::after{
+  content:'';position:absolute;left:5px;top:5px;width:3px;height:3px;background:currentColor;opacity:.64;border-radius:50%;box-shadow:0 32px 0 currentColor;pointer-events:none
+ }
+ #app>.man.homeCinema444 :is(.homeUtility444 button,.homeStart444,.homeTeamPick444 button):active:not(:disabled){translate:0 2px;filter:brightness(1.19)}
+ /* Other TBC screens use the same pressed-metal/scored edges. Don't alter
+    battle control size, absolute position, card geometry or targeting. */
+ #app>.man:not(.homeCinema444) :is(.nut,.nho,.loc button),#app:has(>.man,>.dau)>.hop .nut,#app>.dau :is(.menu,.tocUX,.chieu,.chu .nut){
+  background:url(../choi/assets/hem/grit.webp),linear-gradient(142deg,#483321,#251d14 65%,#17140e)!important;
+  box-shadow:inset 0 0 0 1px #af8254,inset 0 -3px #140f0b!important;color:#f3dbad!important;
+ }
+ #app>.man:not(.homeCinema444) :is(.nut.chinh,.nut.xanh,.loc .c),#app:has(>.man,>.dau)>.hop .nut.chinh,#app>.dau .chieu.d{
+  background:url(../choi/assets/hem/grit.webp),linear-gradient(113deg,#872817,#b83b24,#792419)!important;
+  box-shadow:inset 0 0 0 1px #dfad70,inset 0 -3px #42160d!important;color:#fff1ca!important;
+ }
+ #app>.dau .lessonV5 .lessonButton{
+  background:url(../choi/assets/hem/grit.webp),linear-gradient(108deg,#3e5427,#77934e 58%,#43562a)!important;
+  color:#f5ffd9!important;border-color:#c3e29a!important;box-shadow:inset 0 -3px #263719,inset 0 0 0 1px #93ac5f!important;
+ }
+ #app>.dau .het.xong_{filter:drop-shadow(0 0 5px #d4e78965)}
+ #app>.dau :is(.chieu,.het,.menu,.tocUX):active:not(:disabled),#app>.man:not(.homeCinema444) :is(.nut,.nho):active:not(:disabled){filter:brightness(1.22)}
+ @media(prefers-reduced-motion:no-preference){
+  #app>.man.homeCinema444 .homeStart444:not(:disabled) i{animation:exchangeLamp444 2.6s ease-in-out infinite alternate}
+  #app>.man.homeCinema444 :is(.homeUtility444 button,.homeStart444,.homeTeamPick444 button){transition:filter .12s,translate .12s}
+ }
+ @keyframes exchangeLamp444{from{box-shadow:0 0 4px #bcf26d30}to{box-shadow:0 0 12px #bcf26d80}}
+ @media(max-height:660px) and (max-aspect-ratio:1/1){#app>.man.homeCinema444 .homePlay444{gap:4px}#app>.man.homeCinema444 .homeUtility444 button{min-height:46px}}
+
+ @media(max-height:420px) and (min-aspect-ratio:1/1){#app>.man.homeCinema444 .homePlay444{gap:3px}#app>.man.homeCinema444 .homeUtility444 button{min-height:44px}#app>.man.homeCinema444 .homeStart444{min-height:44px}}
+}

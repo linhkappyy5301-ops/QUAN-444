@@ -16,9 +16,9 @@ ldRoll=function(){
  const offers=roll.apply(this,arguments)||ldOffers;
  if(LD.completed<2||!Array.isArray(offers))return offers;
  // At most one new encounter per board. Songs and scripted hunts retain their bosses.
- const candidates=offers.filter(c=>c&&!c.do99&&!c.special&&!c.dem&&!c.a5&&c.song==null&&Object.values(defs).some(d=>d.rank===c.rank));
+ const candidates=offers.filter(c=>c&&!c.do99&&!c.special&&!c.dem&&!c.a5&&c.song==null&&Object.values(defs).some(d=>d.rank===c.rank&&d.zone===c.zone));
  if(candidates.length&&Math.random()<.75){
-  const c=candidates[Math.floor(Math.random()*candidates.length)],pool=Object.keys(defs).filter(id=>defs[id].rank===c.rank),id=pool[Math.floor(Math.random()*pool.length)],d=defs[id];
+  const c=candidates[Math.floor(Math.random()*candidates.length)],pool=Object.keys(defs).filter(id=>defs[id].rank===c.rank&&defs[id].zone===c.zone),id=pool[Math.floor(Math.random()*pool.length)],d=defs[id];
   Object.assign(c,{boss997:id,boss:true,cat:'Săn boss',title:'Truy săn '+d.name,desc:d.tip,condition:'Dị thể đặc biệt · '+d.name});
  }
  return offers;

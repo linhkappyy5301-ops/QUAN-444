@@ -1,0 +1,259 @@
+/* QUẬN 444 • use the exact face files mapped by the approved v10/v12 main shell.
+   No new typeface or generated frame artwork. */
+@font-face{font-family:Ink444Brush;src:url(DeMoc16.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Ink444Copy;src:url(VietMoc16.woff2) format("woff2");font-weight:400 550;font-display:swap}
+@font-face{font-family:Ink444Copy;src:url(VietMoc16.woff2) format("woff2");font-weight:600 900;font-display:swap}
+:root{
+ --ink444-display:Ink444Brush,ButDeDau444,serif;
+ --ink444-copy:Ink444Copy,QUI,Arial,sans-serif;
+ --ink444-stock:linear-gradient(101deg,#281e16,#171510 57%,#201b12);
+ --ink444-lab:linear-gradient(101deg,#281e16,#171510 57%,#201b12);
+ --ink444-city:url(assets/hem/grit.webp);
+ --ink444-paper:url(assets/hem/grit.webp);
+}
+@layer readable444{
+ /* Do not move the arena seal; its native placement routine owns position. */
+ #life72 .home86 .map87 .tbcMap444 span{
+  font-family:var(--ink444-display)!important;font-weight:750!important;letter-spacing:.015em!important;
+  text-transform:uppercase!important;color:#ffe1a1!important;background:var(--ink444-stock) center/100% 100% no-repeat!important;
+  border-color:#bf945e!important;text-shadow:0 1px #2d190d!important
+ }
+ #life72 .home86 .map87 .tbcMap444 svg{filter:drop-shadow(0 1px #030a08) drop-shadow(0 0 4px #cfab6552)}
+ #life72 .home86 .map87 .tbcMap444:focus-visible{outline:2px solid #ecbf78!important;outline-offset:1px!important}
+ /* Headline brush only; instructional text and tap targets use Bụi Sắt. */
+ #hd78guide .guidePrimary444 h3,#new444 .guideInk444 h2,#hd78guide h2,#hd78quick h2,#dan144 .playWay444 h3,#dan144>header h2{
+  font-family:var(--ink444-display)!important;font-weight:750!important;letter-spacing:.012em!important;color:#ffe3ac!important
+ }
+ #hd78guide :is(.routeCall444,.guideOther444 button,.guideOther444 b,.guideOther444 small,.guidePrimary444 p,.guideStep444,.tabs78 button,footer button),
+ #new444 :is(.route444,.route444 b,.route444 small,.route444 span,.new444skip,p,.stamp444),
+ #hd78quick :is(.lead78,.body78,p,button,.keys78 dt,.keys78 dd,.guideNext444 b),
+ #dan144 :is(nav button,.wayLead444 p,.wayAction442 button,.wayStory442,.wayOptional444 summary,.wayOptional444 button){
+  font-family:var(--ink444-copy)!important;font-style:normal!important;letter-spacing:0!important
+ }
+ #hd78guide[open],#hd78quick[open],#new444[open],#dan144[open]{
+  color:#f9e5bd!important;border:1px solid #cfa169!important;border-radius:0!important;
+  background:linear-gradient(145deg,#18160f84,#11241c95),var(--ink444-city) center top/100% 150px repeat-x,var(--ink444-paper) repeat!important;
+  box-shadow:inset 0 0 0 3px #110d08,inset 0 0 0 4px #987347,0 14px 60px #070603d9!important
+ }
+ #hd78guide .guidePrimary444,#new444 .guideInk444,#dan144 .wayLead444{
+  background:linear-gradient(95deg,#24160cf0,#2b2117cd 58%,#14241bc4),var(--ink444-city) center/100% 100% no-repeat!important;
+  border-color:#b4824f!important
+ }
+ #hd78guide .guidePrimary444 .routeCall444,#new444 .routePrimary444,#dan144 .wayAction442 .hot144{
+  color:#fff0c6!important;background:linear-gradient(102deg,#6f2519a8,#a74125ab,#562216bd),var(--ink444-stock) center/100% 100% no-repeat!important;
+  border-color:#d49a60!important;box-shadow:inset 0 -2px #2c100c,0 0 0 1px #26160c!important;clip-path:none!important
+ }
+ #hd78guide .guideOther444 button,#hd78guide .tabs78 button,#hd78guide footer button,#new444 .route444:not(.routePrimary444),#new444 .new444skip,#dan144 nav button{
+  border-radius:0!important;background:var(--ink444-stock) center/100% 100% no-repeat!important;color:#f2e3bd!important;border-color:#a57a4a!important;box-shadow:inset 0 0 0 1px #241a10!important
+ }
+ #hd78guide .tabs78 button[aria-selected=true],#dan144 nav button[aria-pressed=true]{
+  background:linear-gradient(105deg,#873d25d9,#56271bc2),var(--ink444-stock) center/100% 100% no-repeat!important;color:#ffe4a3!important;border-color:#f2bd82!important
+ }
+ #hd78guide .guideOther444 button b,#new444 .route444 b{font-weight:850!important;color:#ffe0a7!important}
+ #hd78guide .guideOther444 button i,#new444 .routeIcon444{color:#b8d48c!important}
+ /* Supplemental menu + island labels. No target resize / no new controls. */
+ #life72 .home86 #menu143{
+  background:var(--ink444-city) center top/100% 125px no-repeat,linear-gradient(#2c2218,#111f17)!important;
+  border:1px solid #d0a16a!important;box-shadow:inset 0 0 0 3px #21190f,0 12px 35px #000c!important;border-radius:0!important
+ }
+ #life72 .home86 #menu143 button,#life72 .home86 .quick997 button{
+  font-family:var(--ink444-copy)!important;font-weight:800!important;color:#f7e1b3!important;letter-spacing:0!important;
+  background:var(--ink444-stock) center/100% 100% no-repeat!important;border-radius:0!important;border-color:#a78050!important
+ }
+ #life72 .home86 #menu143 [data-life=tbc144]{background:linear-gradient(96deg,#6d2a1cc4,#46271cc0),var(--ink444-stock) center/100% 100% no-repeat!important;color:#ffe1a7!important}
+ /* Lab HUD: pipes and brass at existing top/bottom margins only. Absolutely
+    positioned station hitboxes and canvas are excluded on purpose. */
+ #ben444[data-view=garden] .gh444{
+  background:linear-gradient(180deg,#142117e8,#17221ac7 72%,transparent),var(--ink444-lab) center top/100% 100% no-repeat!important;
+  color:#f8d49b!important;font-family:var(--ink444-copy)!important
+ }
+ #ben444[data-view=garden] .gh444 b,#ben444[data-view=garden] .gardentools output{
+  font-family:var(--ink444-copy)!important;font-weight:800!important;color:#ffe5ae!important;letter-spacing:0!important
+ }
+ #ben444[data-view=garden] :is(.gh444,.gardentools) button:not(.stationB){
+  font-family:var(--ink444-copy)!important;font-weight:800!important;letter-spacing:0!important;
+  background:var(--ink444-stock) center/100% 100% no-repeat!important;border-radius:0!important;border-color:#bb935d!important;color:#f9e5bc!important
+ }
+ #ben444[data-view=garden] .gardentools [data-ben=do]{
+  background:linear-gradient(104deg,#963b24cc,#50321cba),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#e8bc7b!important;color:#fff4d4!important
+ }
+ #ben444[data-view=garden] .gardentools output{
+  background:linear-gradient(90deg,#1a3021e9,#172319df),var(--ink444-lab) center/100% 100% no-repeat!important;border-color:#a1b478!important
+ }
+ /* Existing sheets (not the fishing canvas/gear targets). */
+ #ben444:not([data-view=garden]):not([data-view=river]) .benSheet{
+  background:linear-gradient(150deg,#231b12d9,#17291dce),var(--ink444-paper) repeat!important
+ }
+ #ben444:not([data-view=garden]):not([data-view=river]) .benSheet header{
+  background:var(--ink444-lab) center/100% 100% no-repeat!important;border-color:#bc8953!important
+ }
+ #ben444 .benSheet :is(h2,h3){font-family:var(--ink444-display)!important;letter-spacing:0!important;color:#ffe0a0!important}
+ #ben444 .benSheet :is(p,small,button){font-family:var(--ink444-copy)!important;letter-spacing:0!important}
+ #ben444:not([data-view=garden]):not([data-view=river]) .benSheet :is(section,footer) button{
+  background:var(--ink444-stock) center/100% 100% no-repeat!important;border-radius:0!important;border-color:#a78251!important;color:#fce4b5!important
+ }
+ #ben444:not([data-view=garden]):not([data-view=river]) .benSheet button.primary{
+  background:linear-gradient(100deg,#933b22ad,#52331dcc),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#e3aa68!important
+ }
+ /* City: keep all position and hit targets. Don't paint over the street canvas
+    or the building tiles, road scene, map, character art, or joystick. */
+ #streetHub #shZone,#pho143 #phoName143,#pho143 :is(.ticket143 h3,.ledger144 h3,.local144 h3){
+  font-family:var(--ink444-display)!important;font-weight:750!important;letter-spacing:.01em!important
+ }
+ #streetHub :is(button,.shStatus,#shTalk p,#shTalk strong),#pho143 :is(header button,.cash143,.tabs144 button,.help143,.actions143 button,.slip144 button,.slip144 p,.rows144 button,.note144,.menu144 button){
+  font-family:var(--ink444-copy)!important;font-weight:750!important;letter-spacing:0!important
+ }
+ #streetHub :is(.shHead,.shBottom){background:var(--ink444-lab) center/100% 100% no-repeat!important;border-color:#c1955c!important}
+ #streetHub :is(.shHead,.shBottom,.shTabs) button,#streetHub #shStores button,#streetHub #shMissions button,#streetHub #shTalk button{
+  background:var(--ink444-stock) center/100% 100% no-repeat!important;border-radius:0!important;border-color:#a87c4b!important;color:#fbe1b0!important
+ }
+ #streetHub #shAct:enabled,#streetHub .shTabs button[aria-pressed=true]{
+  background:linear-gradient(110deg,#90391ec4,#632916ca),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#ecbc7e!important
+ }
+ #streetHub :is(#shDrawer,#shTalk),#pho143{
+  background:var(--ink444-city) center top/100% 120px no-repeat,linear-gradient(155deg,#2a2417,#17251c)!important;border-color:#ca9b64!important;border-radius:0!important
+ }
+ #pho143 :is(.tabs144 button,.actions143 button,.slip144 button,.rows144 button,.menu144 button),#pho143 #phoBack143{
+  background:var(--ink444-stock) center/100% 100% no-repeat!important;border-radius:0!important;color:#fbe2b3!important;border-color:#b48e55!important
+ }
+ #pho143 :is(.tabs144 button[aria-pressed=true],#phoBuild143:not(:disabled),#serviceBuy144:not(:disabled)){
+  background:linear-gradient(110deg,#803b21c7,#44281abc),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#e5b278!important
+ }
+ #pho143 :is(.ticket143,.slip144,.ledger144){background:linear-gradient(95deg,#241e16cf,#172b20db),var(--ink444-city) center/100% 100% no-repeat!important;border-color:#b48b54!important;border-radius:0!important}
+ /* Existing approved battle receipt remains readable; apply the same locally
+    verified native body font and preserve its sizing, grade and actual loot. */
+ #dialog .receipt444V8 .outcome444 #resultTitle143{font-family:var(--ink444-display)!important}
+ #dialog .receipt444V8 :is(.eyebrow444,.mission444,.loot143 strong,.loot143>div>span:last-child,.scoreHint444,.goal143,.level143,.rewardUseCopy444 b,.rewardUseCopy444 span){font-family:var(--ink444-copy)!important}
+ #dialog:has(>.receipt444V8)>.actions75 button{font-family:var(--ink444-copy)!important}
+ #life72 .home86 .map87 .tbcMap444.tbcCompact444 span{font-size:11px!important}
+}
+/* Only focus/hover on existing controls; no animated covering layer. */
+@media(prefers-reduced-motion:no-preference){
+ #life72 .home86 .map87 .tbcMap444:hover svg{filter:drop-shadow(0 1px #030a08) drop-shadow(0 0 6px #d6bc7c9c)}
+}
+
+/* TIÊU BẢN CHIẾN shares the same type/metal vocabulary without changing
+   its arena plate, creature silhouettes, two explorers, card proportions,
+   hitboxes, lesson position, score position or frame-size calculations.
+   Link this stylesheet from tieu-ban-chien/index.html; URLs resolve here. */
+@layer readable444{
+ #app>.man .tieude,#app>.man .dau2 h2,#app>.man h3,#app:has(>.man,>.dau)>.hop h3{
+  font-family:var(--ink444-display)!important;font-weight:750!important;letter-spacing:.01em!important
+ }
+ #app>.man :is(.duoi,.motabo,.nut,.nho,.ban1 small,.batdauUX,.batdauUX span,.batdauUX p,.tui,.loc button,.tra summary,.loi,.tot),
+ #app:has(>.man,>.dau)>.hop :is(p,button,small,li,.giayhs),
+ #app>.dau :is(.hud,.hud strong,.hud small,.energyGauge b,.energyGauge small,.buoc,.het,.chieu,.lanc,.chu,.chu .d1,.chu .moc_,.fsSide strong,.fsSide span,.fsState,.fsBeat,.fsAction){
+  font-family:var(--ink444-copy)!important;letter-spacing:0!important;font-style:normal!important
+ }
+ /* Retain each arena portrait background (--n) and native card frames. */
+ #app>.man .ban1{box-shadow:inset 0 0 0 1px #a57c4877,0 3px #0e0906!important}
+ #app>.man .ban1 b{font-family:var(--ink444-display)!important;letter-spacing:0!important;color:#ffe5ab!important}
+ #app>.man .batdauUX{
+  background:linear-gradient(95deg,#293018ba,#1c251cda),var(--ink444-lab) center/100% 100% no-repeat!important;
+  border-color:#c39a61!important;box-shadow:inset 0 0 0 2px #302411,0 3px #130d08!important;border-radius:0!important
+ }
+ #app>.man .batdauUX .ba>div{background:var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#ad8450!important}
+ #app>.man .batdauUX .ba b{font-family:var(--ink444-copy)!important;color:#281c0e!important}
+ #app>.man .batdauUX .learnNow{
+  background:linear-gradient(110deg,#324d28b8,#3d4f25c8),var(--ink444-stock) center/100% 100% no-repeat!important;
+  color:#e6f0b0!important;box-shadow:inset 0 0 0 1px #adbf79!important
+ }
+ #app>.man .homeTeamLeft .motabo{border-left:3px solid #a67b47;padding-left:6px}
+ #app>.man .bon .nut,#app>.man .homeQuickActions .nut,#app:has(>.man,>.dau)>.hop .nut{
+  font-family:var(--ink444-copy)!important;color:#ffe6b5!important
+ }
+ /* Combat information lives in its reserved lanes only; absolutely-positioned
+    hero, specimen, card, projectile and canvas selectors are untouched. */
+ #app>.dau .hud::before{background:var(--ink444-lab) center/100% 100% no-repeat!important;box-shadow:0 0 0 1px #a57d48,0 2px 6px #0009!important}
+ #app>.dau .hud .energyGauge{background:linear-gradient(115deg,#233c21d9,#192b16e8),var(--ink444-stock) center/100% 100% no-repeat!important;color:#d9eda0!important;border-color:#aec878!important}
+ #app>.dau .hud.b1 .energyGauge{background:linear-gradient(115deg,#4b3321c9,#38281bc9),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#bf955f!important;color:#ffdfa8!important}
+ #app>.dau .lessonV5{
+  background:linear-gradient(145deg,#33291cea,#18271ff0),var(--ink444-lab) center/100% 100% no-repeat!important;
+  border-color:#d1a263!important;box-shadow:inset 0 0 0 1px #322117,0 3px 7px #090704ac!important;border-radius:0!important
+ }
+ #app>.dau .lessonV5 header,#app>.dau .lessonV5 p,#app>.dau .lessonV5 .lessonCopy>b,#app>.dau .lessonV5 .lessonButton{
+  font-family:var(--ink444-copy)!important;font-weight:750!important;letter-spacing:0!important
+ }
+ #app>.dau .lessonV5 .lessonCopy>b{color:#ffe1a2!important}
+ #app>.dau .lessonV5 .lessonProgress i.done{background:#c8e68b!important}
+ #app>.dau .lessonV5 .lessonButton{background:linear-gradient(100deg,#bbc980c9,#77914edb),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#dbe79e!important;color:#15210e!important;border-radius:0!important}
+ #app>.dau .growthForecast,#app>.dau .fightScore{
+  background:linear-gradient(130deg,#263120d9,#231c15e8),var(--ink444-lab) center/100% 100% no-repeat!important;border-color:#bb8f56!important;
+  box-shadow:0 0 0 1px #21170d,0 2px 6px #0705039f!important;border-radius:0!important
+ }
+ #app>.dau .growthForecast :is(header strong,.growStats b,.growStats small,small,.growCost){font-family:var(--ink444-copy)!important;letter-spacing:0!important}
+ #app>.dau .buoc i.d{background:linear-gradient(135deg,#803820c9,#4c2617d9),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#f0b878!important}
+}
+
+/* Exact specificity of the release shell's readable444.css. Change family
+   alone; keep established text sizes, line heights and compact map seal. */
+@layer readable444{
+ #hd78guide[open][data-tab=loop] .body78 :is(p,small,button,b,span),
+ #hd78guide[open][data-tab=loop] .body78 .guidePrimary444 p,
+ #hd78guide[open][data-tab=loop] .body78 #hd78native,
+ #hd78guide[open][data-tab=loop] .body78 .guideOther444 button b,
+ #hd78guide[open][data-tab=loop] .body78 .guideOther444 button small,
+ #hd78guide[open][data-tab=loop] .tabs78 button,
+ #hd78guide[open][data-tab=loop]>footer button,
+ #life72 .home86.playFirst444 .dock92 button[data-life=dan144] small{
+  font-family:var(--ink444-copy)!important
+ }
+}
+@layer readable444{
+ #app:has(>.man,>.dau){--tbc-copy:var(--ink444-copy)!important;--tbc-display:var(--ink444-display)!important}
+ #app>.man .batdauUX .ba b{color:#1c2311!important;background:#d6eca3!important}
+}
+
+/* FINAL native-print pass: exact canonical font family aliases and existing
+   island's ink/iron/red brush materials. Scope shared UI, never sprite/card art,
+   route, board geometry, or hitbox. No fabricated ornamental frames. */
+@layer readable444{
+ #app:has(>.man,>.dau){--tbc-copy:var(--ink444-copy)!important;--tbc-display:var(--ink444-display)!important;font-family:var(--ink444-copy)!important}
+ #app>.man :is(button,input,select,summary,label,p,small,li,td,th,.xu,.tui,.loi,.tot,.dem,.the .ten),
+ #app>.dau :is(button,small,p,label,.tag,.fsAction,.dichso,.hientai,.moc_,.liveFeedback,.liveCardMeta,.the .ten),
+ #app:has(>.man,>.dau)>.hop :is(button,input,select,summary,label,p,small,li,td,th,.the .ten){
+  font-family:var(--ink444-copy)!important;letter-spacing:0!important;font-synthesis:none!important
+ }
+ #app>.man :is(h1,h2,h3),#app:has(>.man,>.dau)>.hop :is(h1,h2,h3),#app>.dau :is(.bien,.hoaq b,.catc b){
+  font-family:var(--ink444-display)!important;font-synthesis:none!important
+ }
+ #app>.man:not(.homeCinema444){background:linear-gradient(180deg,#15110dcc,#15110d 38%),url(assets/ban71/z0a.webp) center top/auto 34vh no-repeat,#15110d!important}
+ #app>.man:not(.homeCinema444) :is(.nut,.nho,.loc button),#app:has(>.man,>.dau)>.hop .nut,#app>.dau :is(.menu,.tocUX,.chieu,.chu .nut){
+  background:url(assets/hem/grit.webp),linear-gradient(101deg,#281e16,#171510 57%,#201b12)!important;
+  border-image:none!important;border-style:solid!important;border-color:#986939!important;border-radius:0!important;box-shadow:none!important;
+  /* border width stays native, no target shrinking */
+ }
+ #app>.man:not(.homeCinema444) :is(.nut.chinh,.nut.xanh,.loc .c),#app:has(>.man,>.dau)>.hop .nut.chinh,#app>.dau .chieu.d{
+  background:url(assets/hem/grit.webp),linear-gradient(101deg,#812415,#b43b23 33%,#a3311b 73%,#772010)!important;
+  color:#fff0cf!important;border-color:#b17b46!important;clip-path:polygon(0 2%,97% 0,100% 8%,99% 96%,3% 100%,0 92%)!important;
+ }
+ #app>.man:not(.homeCinema444) .tam,#app:has(>.man,>.dau)>.hop>.tam,#app>.dau .chu{
+  background:url(assets/hem/grit.webp),linear-gradient(101deg,#281e16,#171510 57%,#201b12)!important;
+  border-image:none!important;border-color:#986939!important;border-radius:0!important;box-shadow:none!important
+ }
+ #app>.dau :is(.lessonV5,.growthForecast,.fightScore),#app>.dau .hud::before{box-shadow:none!important;background:url(assets/hem/grit.webp),linear-gradient(101deg,#281e16,#171510 57%,#201b12)!important;border-color:#986939!important;border-radius:0!important}
+ #app>.dau .lessonV5 .lessonButton{background:url(assets/hem/grit.webp),linear-gradient(101deg,#812415,#b43b23 33%,#a3311b 73%,#772010)!important;color:#fff0cf!important;border-color:#b17b46!important;box-shadow:none!important}
+ #app>.dau .fightScore{border-top:2px solid #a03620!important}
+ #app>.dau .hud .energyGauge{box-shadow:none!important}
+ /* All 444 panels edited in this pass use native print-face, including
+    content children that explicitly set a system-family before. */
+ #hd78guide[open] :is(p,small,button,b,span,li,summary),#hd78quick[open] :is(p,small,button,b,span,li,summary),
+ #new444[open] :is(p,small,button,b,span,li,summary),#dan144[open] :is(p,small,button,b,span,li,summary),
+ #ben444 .benSheet :is(p,small,button,b,span,li,summary),#streetHub :is(.shHead,.shBottom,#shDrawer,#shTalk) :is(p,small,button,b,span,li,summary),
+ #pho143 :is(p,small,button,b,span,li,summary),#life72 .home86 #menu143 :is(button,span,small,b){
+  font-family:var(--ink444-copy)!important;font-synthesis:none!important
+ }
+ #hd78guide[open] :is(h2,h3),#hd78quick[open] :is(h2,h3),#new444[open] :is(h2,h3),#dan144[open] :is(h2,h3),#ben444 .benSheet :is(h2,h3),#pho143 :is(h2,h3){font-family:var(--ink444-display)!important}
+ #hd78guide[open],#hd78quick[open],#new444[open],#dan144[open],#streetHub :is(#shDrawer,#shTalk),#pho143{
+  box-shadow:0 10px 42px #080503d9!important;border:1px solid #865e3d!important;
+  background:url(assets/hem/grit.webp),linear-gradient(101deg,#281e16,#171510 57%,#201b12)!important
+ }
+}
+@layer readable444{
+ /* Preserve full original box dimensions, but do not make the former image
+    border a 14px solid slab. Ink scoring is thin, actual button hit areas unchanged. */
+ #app>.man:not(.homeCinema444) :is(.nut,.nho,.loc button,.tam),#app:has(>.man,>.dau)>.hop :is(.nut,.tam),#app>.dau :is(.menu,.tocUX,.chieu,.chu,.chu .nut){
+  border-color:transparent!important;box-shadow:inset 0 0 0 1px #98693996!important
+ }
+ #app>.man:not(.homeCinema444) :is(.nut.chinh,.nut.xanh,.loc .c),#app:has(>.man,>.dau)>.hop .nut.chinh,#app>.dau .chieu.d{border-color:transparent!important;box-shadow:inset 0 0 0 1px #b17b46!important}
+}

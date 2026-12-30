@@ -26,9 +26,58 @@ const LD_CARDS=[
  {id:'kinh',name:'Kính Gỉ',kind:'Điện',power:6,art:'npc-mai',rarity:'A'}
 ];
 const LD_DEFAULT=()=>({ladder143:1,xp:0,coins:120,wound68:0,crystals:0,research:0,completed:0,trust:{},rival:0,discovered:[],cards:['duy','dung','linh'],equipment:['medkit'],upgrades:Array(10).fill(0),history:[],duels:0,aid:true,voice:false});
+// Actual A-rank completed hunts for Tiêu Bản Chiến. The main save owns
+// receipts; one participating captain per resolved hunt, no card wallet writes.
+const TBC_A_CAP144=20;
+const tbcLead144=i=>({0:'duy',1:'dung',2:'linh'})[i]||null;
+function tbcRead144(raw){
+ const matches={duy:[],dung:[],linh:[]},seen=new Set();
+ if(raw?.v===1)for(const k of Object.keys(matches)){
+  for(const id of Array.isArray(raw.matches?.[k])?raw.matches[k]:[]){
+   if(typeof id!=='string'||!/^tbcA144:[^:]{1,160}:\d+$/.test(id)||seen.has(id))continue;
+   if(matches[k].length>=TBC_A_CAP144)break;
+   seen.add(id);matches[k].push(id);
+  }
+ }
+ return {v:1,matches};
+}
+let tbcRun144=null;
+function tbcEligible144(c,room){
+ return !!(c?.rank==='A'&&ldAccepted&&!ldRewarded&&!c.practice&&!c.arena999&&!c.gate22&&!room?.practice&&
+  !globalThis.Q59Tap?.active&&!globalThis.Q80Training?.active&&!globalThis.Q18Practice?.active&&!globalThis.Q76Beat?.training&&!globalThis.Q444StreetHub?.active);
+}
+function tbcBegin144(i,room){
+ if(i!==0)return;
+ const c=ldContract,k=tbcLead144(chosen);
+ tbcRun144=tbcEligible144(c,room)&&k?{contract:c,lead:chosen,key:k,time:0,leadTime:0,activity:0,hits:0}:null;
+}
+function tbcImpact144(own){
+ const r=tbcRun144;
+ if(r&&r.contract===ldContract&&mode==='play'&&active===r.lead&&own&&tbcEligible144(ldContract,Q4.spec)){r.hits++;r.activity=3}
+}
+function tbcTick144(dt){
+ const r=tbcRun144;if(!r||r.contract!==ldContract||mode!=='play'||!tbcEligible144(ldContract,Q4.spec)||!(dt>0&&Number.isFinite(dt)))return;
+ dt=Math.min(.25,dt);r.time+=dt;r.activity=Math.max(0,r.activity-dt);
+ if(active!==r.lead){r.activity=0;return}
+ if(player&&(Math.hypot(player.vx||0,player.vy||0)>3||player.attack>0||player.dash>0||player.z>6))r.activity=3;
+ if(r.activity>0)r.leadTime+=dt;
+}
+function tbcResolve144(c,won,ready){
+ const r=tbcRun144;tbcRun144=null;
+ if(!r||r.contract!==c||r.lead!==chosen)return false;
+ // Native victory at the final gate or actual combat defeat. Abandon, retry
+ // before resolution, reload, preview and inactive/AFK runs earn no proof.
+ const resolved=won?ready&&Q4.plan&&Q4.idx===Q4.plan.length-1:party[active]?.hp<=0;
+ if(!resolved||!tbcEligible144(c,Q4.spec)||
+  r.time<=0||r.leadTime/r.time<.30||!r.hits||typeof c.id!=='string'||!c.id||c.id.length>160||c.id.includes(':'))return false;
+ const next=tbcRead144(LD.tbcA144),seq=1+Object.values(next.matches).reduce((n,a)=>n+a.length,0),id='tbcA144:'+c.id+':'+seq;
+ if(next.matches[r.key].length>=TBC_A_CAP144||Object.values(next.matches).some(a=>a.includes(id)))return false;
+ next.matches[r.key].push(id);LD.tbcA144=next;return true;
+}
 let LD=LD_DEFAULT();
 function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;for(let k of ['xp','coins','crystals','research','completed','duels','lastSignal25','genLevel26','met27'])if(Number.isFinite(raw[k]))d[k]=Math.max(0,Math.floor(raw[k]));d.wound68=[10,20].includes(raw.wound68)?raw.wound68:0;d.rival=Number.isFinite(raw.rival)?Math.max(-5,Math.min(5,Math.floor(raw.rival))):0;for(let n of LD_NPCS)d.trust[n.id]=Math.max(0,Math.min(10,Math.floor(+raw.trust?.[n.id]||0)));for(let k of ['discovered','history'])if(Array.isArray(raw[k]))d[k]=raw[k].filter(x=>typeof x==='string').slice(-100);if(Array.isArray(raw.cards))d.cards=[...new Set([...d.cards,...raw.cards.filter(id=>LD_CARDS.some(c=>c.id===id))])];if(Array.isArray(raw.equipment))d.equipment=[...new Set([...d.equipment,...raw.equipment.filter(id=>['medkit','armor','lens','boots'].includes(id))])];if(Array.isArray(raw.upgrades))d.upgrades=d.upgrades.map((_,i)=>Math.max(0,Math.min(5,Math.floor(+raw.upgrades[i]||0))));d.aid=raw.aid!==false;if(raw.roster75?.v===1)d.roster75=raw.roster75;if(raw.hem78?.v===1)d.hem78=raw.hem78;
  if(raw.missions82?.v===1)d.missions82=raw.missions82;
+ if(raw.tbcA144?.v===1)d.tbcA144=tbcRead144(raw.tbcA144);
  if(raw.ben444?.v===1)d.ben444=raw.ben444;
  if(raw.review444?.v===1)d.review444=raw.review444;
  if(globalThis.QBike99?.valid(raw.bike99))d.bike99=raw.bike99;
@@ -143,8 +192,10 @@ function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=
  const grant444=globalThis.Q444LongMachDraft?.stageWin?.(LD.review444,{contract:c,boss,room:Q4.spec,hero:chosen,
   mode,win:!!win,ready:!!ok,accepted:ldAccepted,rewarded:ldRewarded,final:Q4.idx===Q4.plan.length-1});
  if(grant444)LD.review444=grant444;
+ tbcResolve144(c,true,ok);
  ldRewarded=true;let opts=(c.optS&&archive.length>=c.optS?1:0)+(c.optK&&kills>=c.optK?1:0);xp=c.xp+opts*c.bonus;coins=Math.max(1,Math.round(c.coins*(ldRival?.split ? .9 : 1)))+ldEventBonus;LD.xp+=xp;LD.coins+=coins;earned23=found+ldSecret+ldResearch+archive.length+ldBossPay23(c);
  LD.crystals+=earned23;LD.completed++;globalThis.Q82?.event('win');recruit=globalThis.Q75?.settle(true)||'';LD.history.push(c.title);LD.history=LD.history.slice(-25);for(let a of archive)if(!LD.discovered.includes(a.name))LD.discovered.push(a.name);ldBump(c.npc,1);let possible=[...(archive.some(a=>a.name.includes('HOA'))?['hoa']:[]),...(archive.some(a=>a.name.includes('SẮT'))?['sat']:[]),...(archive.some(a=>a.name.includes('BÀO'))?['bao']:[]),...(boss?.dead?['mom']:[]),...(ldTrust(c.npc)>=4?['trang']:[]),...(LD.rival>=2?['kinh']:[])].filter(x=>!LD.cards.includes(x));if(possible.length){newCard=ldRand(possible);LD.cards.push(newCard)}ldSave()}else if(!ok){
+  const tbcPlayed=tbcResolve144(c,false,false);
   ldRewarded=true;recruit=globalThis.Q75?.settle(false)||'';
   // Settle once, on a real defeat only. No debt and no hero lockout.
   if(ldAccepted&&c?.loss68&&c.risk68>0){
@@ -153,12 +204,12 @@ function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=
    LD.wound68=c.injury68;
    ldSave();
    loss='Mất '+paid+' xu · Còn '+LD.coins+' xu. Lượt sau còn '+(100-LD.wound68)+'% HP.';
-  }
+  }else if(tbcPlayed)ldSave()
  }
  let score=Math.max(0,Math.round(totalCrystals*250+kills*110+archive.length*350+(ok?1500:0)+party[active].hp-elapsed));if(score>best){best=score;try{Q98Save.local.setItem('qt444-best',String(best))}catch{}}
  sound(ok?600:70,.36,ok?'sine':'sawtooth');const body=recruit+'<p class="report80">'+(ok?ldHomeLine(c):[loss,globalThis.Q80?.counter()].filter(Boolean).join(' ')||'Vẫn giữ đồ. Thử đổi đội hoặc trang bị.')+'</p>'+ldProfile()+(ok?'<div class="ldRewardBanner">◈ +'+coins+' xu · +'+xp+' XP · +'+earned23+' tiêu bản</div><p>Tin cậy '+ldNPC(c.npc).name+': '+ldTrust(c.npc)+'/10'+(newCard?' · Thẻ mới: '+LD_CARDS.find(a=>a.id===newCard).name:'')+'</p>':'')+(ldRank()>oldRank?'<div class="ldRewardBanner">THĂNG HẠNG '+LD_RANKS[oldRank]+' → '+LD_RANKS[ldRank()]+'!</div>':'')+'<div class="results"><div>LỌ ĐÃ NHẶT<strong>'+found+'</strong></div><div>DẤU ĐÃ THU<strong>'+archive.length+'</strong></div><div>DỊ THỂ<strong>'+kills+'</strong></div><div>ĐIỂM / KỶ LỤC<strong>'+score+' / '+best+'</strong></div></div>';
  ldModal(ok?'XONG KÈO!':'BỂ KÈO RỒI!',(c?'HẠNG '+c.rank:'QUẬN 444'),body,[['VỀ TRỤ SỞ',ldHQ],['HỢP ĐỒNG MỚI',()=>ldBoard(true)],['ĐỔI ĐỘI TRƯỞNG',selectHero]],'end')}
-function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 444','HỒ SƠ NHÀ THÁM HIỂM',ldProfile()+'<div class="ldHQOptions"><button id="hqMissions"><b>Hợp đồng mới</b><span>Chọn MAIN, chọn nhiệm vụ</span></button><button id="hqBag"><b>Kho đồ</b><span>Túi cứu thương · '+LD.crystals+' tiêu bản</span></button><button id="hqCards"><b>Tiêu Bản Chiến</b><span>Nuôi quái · Ghép thẻ</span></button><button id="hqFriends"><b>Quan hệ khu phố</b><span>'+LD_NPCS.length+' hồ sơ · đội Kính Gỉ</span></button><button id="hqHome"><b>Về menu</b><span>QUẬN 444</span></button></div>',[],'hq');$('hqMissions').onclick=selectHero;$('hqBag').onclick=ldInventory;$('hqCards').onclick=()=>location.assign(new URL('../tieu-ban-chien/index.html',document.baseURI).href);$('hqFriends').onclick=ldRelationships;$('hqHome').onclick=menu}
+function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 444','HỒ SƠ NHÀ THÁM HIỂM',ldProfile()+'<div class="ldHQOptions"><button id="hqMissions"><b>Hợp đồng mới</b><span>Chọn MAIN, chọn nhiệm vụ</span></button><button id="hqBag"><b>Kho đồ</b><span>Túi cứu thương · '+LD.crystals+' tiêu bản</span></button><button id="hqCards"><b>Tiêu Bản Chiến</b><span>Nuôi quái · Ghép thẻ</span></button><button id="hqFriends"><b>Quan hệ khu phố</b><span>'+LD_NPCS.length+' hồ sơ · đội Kính Gỉ</span></button><button id="hqHome"><b>Về menu</b><span>QUẬN 444</span></button></div>',[],'hq');$('hqMissions').onclick=selectHero;$('hqBag').onclick=ldInventory;$('hqCards').onclick=()=>location.assign(new URL('../tieu-ban-chien/index.html'+(globalThis.Q25Volatile?'?fresh=1':''),document.baseURI).href);$('hqFriends').onclick=ldRelationships;$('hqHome').onclick=menu}
 // Equipment bought in an earlier version remains on the profile. No shop or
 // spend is needed for the one kit issued at the start of every hunt.
 function ldInventory(){

@@ -131,4 +131,25 @@ font-weight:600!important;line-height:1.28!important;
 #dialog.ldModal:has(>.briefHero) .ldObjectives strong{color:#dcf4a7!important}
 #dialog.ldBoard .ldContractGrid .open60{font-family:ButDe444,BangDo444,sans-serif!important}
 }
+@layer readable444{
+#dialog .receipt444V8 .rewardUse444{
+display:grid!important;grid-template-columns:33px minmax(0,1fr) 12px!important;gap:7px!important;align-items:center!important;
+width:100%!important;min-height:48px!important;margin:0!important;padding:5px 8px!important;
+text-align:left!important;font:700 13px/1.1 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;
+background:linear-gradient(105deg,#313f27,#1b2420 73%,#1b241b)!important;color:#f8e7b9!important;
+border:1px solid #8ea468!important;border-left:3px solid #b8d77d!important;box-shadow:inset 0 0 0 1px #172114!important;clip-path:none!important;
+transition:filter .16s ease,transform .16s ease!important
+}
+#dialog .receipt444V8 .rewardUse444:active:not(:disabled){transform:translateY(1px)!important;filter:brightness(1.12)!important}
+#dialog .receipt444V8 .rewardUse444:focus-visible{outline:2px solid #e5efb4!important;outline-offset:1px!important}
+#dialog .receipt444V8 .rewardUse444:disabled{opacity:.65!important}
+#dialog .receipt444V8 .rewardUseIcon444{display:grid;place-items:center;width:31px;height:31px;border:1px solid #a9bb7d;background:#263824;color:#c5e69b;font:800 20px/1 system-ui,sans-serif!important}
+#dialog .receipt444V8 .rewardUseCopy444{min-width:0;display:grid;gap:2px;text-align:left}
+#dialog .receipt444V8 .rewardUseCopy444>b{color:#f7e7bb!important;font:850 14px/1.12 system-ui,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#dialog .receipt444V8 .rewardUseCopy444>span{color:#e6edbd!important;font:750 11px/1.15 system-ui,sans-serif!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#dialog .receipt444V8 .rewardUse444>em{font:900 23px/1 Arial,sans-serif!important;color:#dceca8!important}
+@media(max-width:360px){#dialog .receipt444V8 .rewardUse444{padding:5px 6px!important;min-height:48px!important;gap:5px!important;grid-template-columns:27px minmax(0,1fr) 9px!important}#dialog .receipt444V8 .rewardUseIcon444{width:25px;height:25px}}
+@media(max-height:500px) and (orientation:landscape){#dialog .receipt444V8 .rewardUse444{min-height:44px!important;grid-column:auto!important;gap:5px!important;padding:4px 6px!important}#dialog .receipt444V8 .rewardUseCopy444{gap:2px}#dialog .receipt444V8 .rewardUseCopy444>b{font-size:13px!important}#dialog .receipt444V8 .rewardUseCopy444>span{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){#dialog .receipt444V8 .rewardUse444{transition:none!important}}
+}
 

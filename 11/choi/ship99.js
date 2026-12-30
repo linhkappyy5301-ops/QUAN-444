@@ -68,7 +68,7 @@
    const prev=current(),id=turn(),zone=state().zone
    if(prev?.turn>=id)return show('Đã chốt ca','Ghé lại vào buổi kế tiếp nghen. Đơn cơm đã giao được tính cho Xây phố.',[back])
    const lots=Array.isArray(LD.pho143?.lots)?LD.pho143.lots:[]
-   const work=lots.some(x=>x?.id==='shop'&&[1,2].includes(x.lv))
+   const work=lots.some(x=>x?.id==='shop'&&Number.isInteger(x.lv)&&x.lv>=1&&x.lv<=5)
    const choices=work?[0,1,2]:[0,1],bag=new Map()
    const jam=QBike99.street(zone,true).jam
    function menu(){

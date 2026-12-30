@@ -1,5 +1,5 @@
-#life72 .home86 .quick997:has([data-life=ben444]){grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:35em}
-#life72 .quick997 [data-life=ben444]{color:#b7ff91!important}
+#life72 .home86 .quick997:has([data-life=more143]){grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:35em}
+#life72 .quick997 [data-life=sau444]{color:#b7ff91!important}
 #ben444{--lit:#bafa92;--rust:#ad422b;box-sizing:border-box;width:min(94vw,690px);max-width:none;max-height:95dvh;padding:0;color:#fff0cb;background:#101e1c;border:2px solid #ad8357;box-shadow:0 14px 60px #000c;font:600 clamp(14px,2vw,17px)/1.35 system-ui,sans-serif;text-align:left;overscroll-behavior:contain}
 #ben444::backdrop{background:#04100ec9}
 #ben444 :is(h2,h3,p){margin:0 0 7px;font:inherit}

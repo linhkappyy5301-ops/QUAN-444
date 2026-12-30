@@ -340,7 +340,7 @@ ldBrief=function(c){
  const report=radio?'<div class="radio60"><span>'+radio+'</span></div>':'';
  const client='<div class="ldClient sender60"><span class="seal107" aria-hidden="true">'+(W.V10DispatchSeal?.()||'')+'</span>'+'<div><b>'+n.name+'</b><small>'+n.job+' · Tin cậy '+tr+'/10</small></div></div>';
  const bonus=ldOptional(c)+(c.dem||!c.optS&&!c.optK?'':' · +'+c.bonus+' XP mỗi mục');
- const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Chi tiết kèo')+'</summary>'+client+'<p>'+c.desc+'</p>'+
+ const extra='<details class="file60"><summary>'+(c.dem?'Lộ trình & băng ghi âm':c.song!=null?'Bẫy & thưởng thêm':'Chi tiết kèo')+'</summary>'+client+(!mission||c.boss?'<p>'+c.desc+'</p>':'')+
    (mission&&W.Q81Atlas?.featured(c)?'<p>'+mission.hint+'</p>':'')+
    (mission?.detail?'<p>'+mission.detail+'</p>':'')+
    '<p>'+c.condition+' · Đề xuất '+chars[c.recommend||0].name+'</p>'+(mission&&tip?'<p>'+tip+'</p>':'')+

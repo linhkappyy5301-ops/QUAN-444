@@ -9,11 +9,11 @@
  D.body.append(dlg);
  const q=s=>dlg.querySelector(s),print=q('canvas'),pen=print.getContext('2d'),enter=q('.enter16');
  const labels={
-  goals:['Mục tiêu','Xem việc cần làm'],book:['Sổ tay','Lật xem những gì đã ghi lại'],
+  team997:['Xếp đội','Chọn nhân vật'],fishmap444:['Bến Hàm Cá','Đi câu cá'],labmap444:['Vườn 444','Ươm dị thể và trồng cây'],goals:['Mục tiêu','Xem việc cần làm'],book:['Sổ tay','Lật xem những gì đã ghi lại'],
   forge:['Xưởng Sắt','Nâng chỉ số và luyện chiêu']
  };
  const glass=q('.glass16');
- let target,at,anim,stop21,detail;
+ let target,at,anim,stop21,detail,timer;
  const still=()=>G.Q4J?.state?.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||D.body.classList.contains('ui57-still');
  function fit(move){
   if(!dlg.open||!at)return;
@@ -32,7 +32,7 @@
  function select(b){
   if(!b?.matches?.('#life72[open] .map87 .pier72')||dlg.open||b.disabled||b.closest('.landing93'))return false;
   const id=b.dataset.life,pair=labels[id];if(!pair)return false;
-  target=b;at=isle.anchor(id);
+  at=isle.anchor(id);if(!at)return false;target=b;
   const pic=life.querySelector('.harbour10 img'),map=isle.surface;
   // Keep the original print beneath the animated transparent layer. Do not
   // flatten the 3200px plate to the 1600px animation grid on every frame.
@@ -52,12 +52,14 @@
   enter.setAttribute('aria-label','Vào '+pair[0]);
   dlg.dataset.dest=id;dlg.showModal();fit(true);
   stop21=G.Q21Isle?.inspect(dlg,print);
-  enter.focus({preventScroll:true});if(typeof sound==='function')sound(204,.085,'sine',.021);
+  enter.focus({preventScroll:true});
+  if(['team997','fishmap444','labmap444','forge'].includes(id))timer=setTimeout(()=>end(true),still()?80:550);
+  if(typeof sound==='function')sound(204,.085,'sine',.021);
   return true;
  }
  function end(next){
   if(!dlg.open)return;
-  const b=target;target=null;anim?.cancel();stop21?.();stop21=null;dlg.close();
+  clearTimeout(timer);timer=null;const b=target;target=null;anim?.cancel();stop21?.();stop21=null;dlg.close();
   glass.style.backgroundImage='';detail?.removeAttribute('src');detail=null;
   if(!b?.isConnected||!life.open)return;
   if(next)b.click();else b.focus({preventScroll:true})

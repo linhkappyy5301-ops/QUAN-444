@@ -51,7 +51,7 @@
  how=open;
  const exact={
   next30:'n',swap30:'c',perk77_0:'7',perk77_1:'8',perk77_2:'9',
-  start:'1',life72Open:'2',prefs57:'3',skip27:'b',
+  start:'1',life72Open:'2',tbcTitle444:'2',gardenTitle444:'3',prefs57:'4',skip27:'b',
   pick0:'1',pick1:'2',pick2:'3',pick3:'4',pick4:'5',pick5:'6',pick6:'7',pick7:'8',form72:'q',tap59start:'p',enterHero:'Enter',backSelect:'Escape',
   harder68:'k',story111:'t',ldOffer0:'1',ldOffer1:'2',ldOffer2:'3',demOrder:'n',ldRandom:'r',ldReroll:'l',ldHQ:'h',ldSwap:'Escape',
   hqMissions:'1',hqBag:'2',hqUpgrade:'3',train78btn:'6',hqCards:'4',hqFriends:'5',hqSkin:'s',hqHome:'Escape',
@@ -77,7 +77,7 @@
   const controls=[...root.querySelectorAll(uiSel)].filter(show);
   const map=new Map(),get=id=>controls.find(b=>b.id===id);
   const put=(key,b)=>{if(key&&b&&!map.has(key))map.set(key,b)};
-  for(const b of controls)put(b.classList.contains('full791')?'f':exact[b.id],b);
+  for(const b of controls)put(b.classList.contains('full791')?'f':b.id==='prefs57'&&!by('gardenTitle444')?'3':exact[b.id],b);
   // Each portrait keeps its number as the player changes regions.
   if(root.id==='doi75'){
    for(const b of controls){

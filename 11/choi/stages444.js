@@ -94,7 +94,7 @@ function q4MakePlan(c){
  const regular=n-(c.boss?1:0),cuts=q4StoryRoute(c)?0:2*(regular-1);
  const quota=Math.max(c.k||0,c.optK||0)+cuts-(c.boss?2:0);
  for(let i=0;i<n;i++){
-  let last=i===n-1,z=c.zone===1&&(n===1||i>0)?1:0,isBoss=!!(c.boss&&last),theme=isBoss?'xa':z?b3[i-1]:street[i%street.length],roomZone=z?1:zoneId===1?0:zoneId;
+  let last=i===n-1,z=c.zone===1&&(n===1||i>0)?1:0,isBoss=!!(c.boss&&last),theme=isBoss&&(!c.boss997||z)?'xa':z?b3[i-1]:street[i%street.length],roomZone=z?1:zoneId===1?0:zoneId;
   let r=q4R(),count=isBoss?0:r<.2?0:r<.65?1:2,kinds=[],kiosk=null;
   let pool=(Q4_ZONEKINDS[roomZone]||[]).filter(k=>Q4_KINDS[k]&&!used.has(k));
   if(theme==='kenh')pool=pool.filter(k=>k!=='chungcu');
@@ -257,13 +257,14 @@ function q4Enter(i){
  projectiles=[];particles=[];slash=[];summons=[];closestSample=null;nearExit=false;
  if(ldRival&&ldRival.state!=='departed'){let p=freeNear(START.x+70,START.y+40);ldRival.x=p.x;ldRival.y=p.y}
  ldPlaceLocations();Q4.fade=0;
+ globalThis.tbcBegin144?.(i,s);
  for(const f of Q4.onEnter)try{f(s,i)}catch(e){}
  if(boss)q4Reinforce(boss,q4Challenge());
 }
 function q4Final(){return !Q4.plan||Q4.idx>=Q4.plan.length-1}
 // Short radio calls at existing beats only. Never draw from encounter RNG.
 function q4WaveLine(s){
- if(s.boss)return 'MỒM CỐNG GỌI ĐÀN';
+ if(s.boss)return (boss?.name||'Mồm Cống').toLocaleUpperCase('vi')+' GỌI ĐÀN';
  const byBlock={
   hem:'Hẻm cụt. Vậy tụi nó vô đường nào?',
   cho:'Chợ dẹp rồi. Ai còn rao vậy?',
@@ -338,6 +339,7 @@ collect=function(){if(!q4Final()&&mode==='play'&&q4StageClear()&&dist(player,EXI
 };
 const q4OldUpdate=update;
 update=function(dt){
+ globalThis.tbcTick144?.(dt);
  const challenge=q4Challenge();
  if(challenge&&mode==='play')q4Recovery(dt,challenge);
  q4OldUpdate(dt);if(mode!=='play'||!Q4.spec)return;

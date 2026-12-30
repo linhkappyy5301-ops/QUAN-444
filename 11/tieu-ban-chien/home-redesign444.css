@@ -1,0 +1,78 @@
+/* 444 print edition. Actual approved human + Long Mạch Con + Mập Lọc
+   rendered as a non-diegetic cover montage, not a gameplay claim.
+   No old standee, AI hall or fabricated background. Preserve all HOME actions. */
+@layer readable444{
+ #app>.man.homeCinema444{
+  --paper:#f6e5bf;--rust:#b94025;--acid:#cfed95;--dark:#1a1511;--rule:#a38556;
+  --print:url(../choi/assets/hem/grit.webp),linear-gradient(110deg,#2c211a,#171510 65%,#211a13);
+  position:relative;isolation:isolate;height:100%;width:100%;max-width:none;min-height:0;
+  overflow:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch;gap:0!important;
+  padding:max(4px,env(safe-area-inset-top)) max(13px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left))!important;
+  background:var(--print)!important;color:var(--paper);font-family:var(--ink444-copy)!important;
+ }
+ #app>.man.homeCinema444 .homeBar444{width:min(100%,1040px);margin:0 auto;display:flex;gap:10px;align-items:center;min-height:45px;flex:none;border-bottom:1px solid #8e633f85}
+ #app>.man.homeCinema444 .homeBar444 button{min-height:44px;min-width:44px;font-family:var(--ink444-copy)!important}
+ #app>.man.homeCinema444 .homeBack444{text-align:left;background:none;color:#f4d9ad;font-size:15px}
+ #app>.man.homeCinema444 .homeMoney444{margin-left:auto;color:#d8eca2;font-size:15px;white-space:nowrap}
+ #app>.man.homeCinema444 .homeBar444 .nho{border:0!important;border-image:none!important;background:none!important;color:#f4c483;font-size:23px}
+ #app>.man.homeCinema444 .homeBody444{display:flex;flex-direction:column;flex:1;min-height:0;width:min(100%,510px);margin:0 auto;justify-content:flex-start}
+ #app>.man.homeCinema444 .homeIntro444{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:0;flex:1;justify-content:flex-start}
+ #app>.man.homeCinema444 .homeBill444{position:relative;flex:none;padding:10px 0 2px;z-index:5}
+ #app>.man.homeCinema444 .homeKicker444{display:block;font:750 11px/1.1 var(--ink444-copy)!important;letter-spacing:.12em!important;color:#d7c18f}
+ #app>.man.homeCinema444 .homeTitle444{font:700 clamp(26px,7.4vw,43px)/1.06 var(--ink444-display)!important;letter-spacing:-.01em!important;margin:3px 0 4px;line-height:1.04;color:#fff0cb;white-space:normal}
+ #app>.man.homeCinema444 .homeTitle444 em{color:#e75b3d;font-style:normal;white-space:nowrap}
+ #app>.man.homeCinema444 .homeBill444 p{font:600 13px/1.15 var(--ink444-copy)!important;color:#d5c39e}
+ #app>.man.homeCinema444 .homeStage444{position:relative;isolation:isolate;min-height:clamp(150px,25dvh,250px);flex:1;overflow:hidden;pointer-events:none}
+ /* Paper silhouettes and the red number are print composition rather than a false room. */
+ .homeStage444::before{content:'';position:absolute;z-index:-1;inset:5% 0 3%;background:linear-gradient(135deg,#6d291ac9,#261711 58%,#384027 96%);clip-path:polygon(0 15%,96% 1%,100% 84%,4% 99%);opacity:.88}
+ .homeStage444::after{content:'';position:absolute;z-index:0;inset:0;background:linear-gradient(0deg,#1b1510 0%,transparent 19%,transparent 92%,#1b1510);pointer-events:none}
+ .homeStage444 .stageStamp444{position:absolute;right:5%;top:0;font:700 clamp(95px,27vw,168px)/.9 var(--ink444-display);letter-spacing:-.10em;color:#e36236;opacity:.24;transform:rotate(-10deg);z-index:0}
+ .homeStage444 img{position:absolute;object-fit:contain;pointer-events:none;filter:drop-shadow(3px 5px 2px #0c0907b0);z-index:2;transform-origin:50% 65%}
+ /* Real alpha canvas padding is retained (no crop/edit of source art).
+    3.5 m mount and 3 m shark deliberately longer than 1.72 m Duy. */
+ .homeStage444 .stageHuman444{height:64%;width:auto;max-width:28%;left:4%;bottom:8%;z-index:4;object-position:bottom}
+ .homeStage444 .stageLong444{width:80%;height:125%;left:21%;top:-33%;z-index:2}
+ .homeStage444 .stageMap444{width:68%;height:115%;left:38%;top:19%;z-index:3}
+ .homeStage444 .stageSig444{position:absolute;right:0;bottom:1%;z-index:4;font:700 9px/1 var(--ink444-copy);letter-spacing:.1em;color:#e0bd82}
+ #app>.man.homeCinema444 .homePlay444{display:flex;flex-direction:column;gap:5px;flex:none;padding:0 0 3px;background:none!important;border:0}
+ #app>.man.homeCinema444 .homeDeck444{display:grid;grid-template-columns:59px minmax(0,1fr);align-items:center;gap:11px;padding:4px 0 2px;border-block:1px solid #a9845080;min-width:0}
+ #app>.man.homeCinema444 .homePortrait444{width:59px;height:73px;overflow:hidden;background:none;border:0}
+ #app>.man.homeCinema444 .homePortrait444 img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+ #app>.man.homeCinema444 .homeDeckInfo444{display:grid;min-width:0;gap:1px}
+ #app>.man.homeCinema444 .homeDeckInfo444 small,#app>.man.homeCinema444 .homeArena444>small{font:750 10px/1.05 var(--ink444-copy)!important;color:#c1ca93;letter-spacing:.08em!important}
+ #app>.man.homeCinema444 .homeDeckInfo444 strong{font:750 18px/1.14 var(--ink444-display)!important;color:#fff0cb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #app>.man.homeCinema444 .homeDeckInfo444 p{font:650 12px/1.15 var(--ink444-copy)!important;color:#cdbb96}
+ #app>.man.homeCinema444 .homeTeamPick444{display:flex;gap:10px;align-items:center}
+ #app>.man.homeCinema444 .homeTeamPick444 button{min-height:44px;min-width:44px;padding:3px 4px 0;background:none;border-bottom:2px solid transparent;color:#c8bc9c;font:700 14px/1.15 var(--ink444-copy)!important}
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]{color:#d8f09f;border-bottom-color:#c6e190}
+ #app>.man.homeCinema444 .homeMatch444{display:grid;gap:6px}
+ #app>.man.homeCinema444 .homeArena444{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 7px;min-width:0}
+ #app>.man.homeCinema444 .homeArena444 small{grid-column:1/-1}
+ #app>.man.homeCinema444 .homeArena444 select{min-width:0;height:44px;width:100%;color:#ffe9bf;background:#261f17;border:0;border-bottom:1px solid #ac8951;border-radius:0;font:750 15px/1.1 var(--ink444-copy)!important;padding:2px 7px}
+ #app>.man.homeCinema444 .homeArena444 option{color:#ffe9bf;background:#261f17}
+ #app>.man.homeCinema444 #arenaNote444{font:650 11px/1.08 var(--ink444-copy)!important;text-align:right;max-width:115px;color:#cbd7a4}
+ /* One intentional primary action, not a generic tile with a bevel. Native red print, angled corner and double ink line. */
+ #app>.man.homeCinema444 .homeStart444{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 17px;width:100%;color:#fff0ce;background:url(../choi/assets/hem/grit.webp),linear-gradient(107deg,#862417,#bc4228 55%,#86271a)!important;border:0!important;border-block:1px solid #f0ab69!important;border-radius:0!important;clip-path:polygon(0 0,96% 0,100% 20%,100% 100%,4% 100%,0 80%)!important;font:750 19px/1.1 var(--ink444-display)!important;letter-spacing:.025em!important;text-shadow:1px 2px #471a0f}
+ #app>.man.homeCinema444 .homeStart444 i{font:800 27px/1 var(--ink444-copy)!important;color:#ffe3a1}
+ #app>.man.homeCinema444 .homeStart444:disabled{opacity:.5}
+ #app>.man.homeCinema444 .homeTraining444{font:650 11px/1.1 var(--ink444-copy)!important;color:#b9c997;margin:0 0 2px}
+ #app>.man.homeCinema444 .homeUtility444{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding-top:4px;border-top:1px solid #9b754480}
+ #app>.man.homeCinema444 .homeUtility444 button{min-width:0;min-height:47px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none!important;border:0!important;color:#e9cf9e;font:700 11px/1.06 var(--ink444-copy)!important;text-align:center;white-space:normal}
+ #app>.man.homeCinema444 .homeUtility444 svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ #app>.man.homeCinema444 .homeInfo444 summary,#app>.man.homeCinema444 .homeAlt444 summary{font:650 12px/1.15 var(--ink444-copy)!important;color:#c0cb97;cursor:pointer;min-height:28px;padding:5px 1px}
+ #app>.man.homeCinema444 .homeInfo444 p{font:650 12px/1.2 var(--ink444-copy)!important;color:#deccaa;margin:3px 0}
+ #app>.man.homeCinema444 .homeInvalid444{font:700 12px/1.2 var(--ink444-copy)!important;color:#ffb299}
+ #app>.man.homeCinema444 :is(button,select,summary):focus-visible{outline:2px solid #e4e8a3;outline-offset:1px}
+ #app>.man.homeCinema444 button:active:not(:disabled){filter:brightness(1.19)}
+ @media(min-aspect-ratio:1/1){
+  #app>.man.homeCinema444 .homeBody444{width:min(100%,1040px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.8fr);gap:clamp(16px,4.5vw,76px);align-items:center}
+  #app>.man.homeCinema444 .homeIntro444{height:100%;justify-content:center;max-height:580px}
+  #app>.man.homeCinema444 .homeTitle444{font-size:clamp(30px,4.2vw,60px)!important}
+  #app>.man.homeCinema444 .homeStage444{max-height:400px;min-height:150px}
+  #app>.man.homeCinema444 .homePlay444{gap:9px}
+ }
+ @media(max-height:660px) and (max-aspect-ratio:1/1){#app>.man.homeCinema444 .homeStage444{min-height:125px}#app>.man.homeCinema444 .homeBill444{padding-top:7px}#app>.man.homeCinema444 .homePlay444{gap:4px}}
+ @media(max-height:420px) and (min-aspect-ratio:1/1){#app>.man.homeCinema444 .homePlay444{gap:3px}#app>.man.homeCinema444 .homeStage444{min-height:126px}#app>.man.homeCinema444 .homeDeck444{grid-template-columns:44px minmax(0,1fr);gap:6px}#app>.man.homeCinema444 .homePortrait444{width:44px;height:55px}}
+ @media(prefers-reduced-motion:no-preference){.homeStage444 .stageLong444{animation:mountInk444 4.5s ease-in-out infinite alternate}.homeStage444 .stageMap444{animation:mountInk444 3.6s ease-in-out infinite alternate-reverse}}
+ @keyframes mountInk444{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+}

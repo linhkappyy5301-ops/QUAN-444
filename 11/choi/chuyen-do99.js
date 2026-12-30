@@ -553,7 +553,7 @@
   if(target.id==='photoReview444'){
    save();set('lab');snd.pause(true);
    const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
-   import(new URL('photo-review444.mjs?v=1441',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
+   import(new URL('photo-review444.mjs?v=1443',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
   }
   if(target.id==='pump444'){
    save();set('lab');snd.pause(true);
@@ -771,7 +771,7 @@
    if(!active()||generation!==sceneGen)return;
    frameReady=true;
    if(g.view==='loading'){
-    if(prefer){s.started=true;walk();if(String(prefer).startsWith('activity-')){const key=String(prefer).slice(9),d={photo:[1,'photoReview444'],lab:[1,'lab444'],pump:[4,'pump444'],ship:[0,'rice'],bike:[4,'mechanic']}[key];if(d){travel(d[0]);go(g.spots.find(p=>p.id===d[1]));}}else openBuild(prefer)}
+    if(prefer){s.started=true;walk();if(String(prefer).startsWith('activity-')){const key=String(prefer).slice(9),d={photo:[1,'photoReview444'],lab:[1,'lab444'],fish:[1,'fish444'],pump:[4,'pump444'],ship:[0,'rice'],bike:[4,'mechanic']}[key];if(d){travel(d[0]);go(g.spots.find(p=>p.id===d[1]));}}else openBuild(prefer)}
     else if(!s.started){s.started=true;intro(0)}
     else walk();
    }

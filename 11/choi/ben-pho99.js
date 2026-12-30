@@ -15,7 +15,7 @@ function localArt(src){
 }
 // Same cast and costume atlases as the main island. 0..7 follow the
 // original street, then Tín, Ông Băng and Dì Hạnh. 11/12 are An and Mi.
-const citizens=[1,0,'ong-sau','hoa','bac','ba-ve-chai','be-ti','anh-dai',2,4,5,'reu',3].map(file=>
+const citizens=['chu-bay','co-tu','ong-sau','hoa','bac','ba-ve-chai','be-ti','anh-dai',2,4,5,'reu',3].map(file=>
  localArt(typeof file==='number'?'ghost/npc'+file:'saigon444/npc/'+file+'-motion'));
 const propNames=['oc','ban-ghe','bep-than','banh-mi','thung-dau','xe-may','rao','chot-bao-ve','sua-xe','bai-xe','nha-pho','com-tam'];
 const streetProps=propNames.map(file=>localArt('saigon444/props/'+file));
@@ -1109,25 +1109,49 @@ function jacket(sheet){
  });
  return courier
 }
+// Street residents use their existing paper portraits and 4×5 motion atlases.
+// Fixed visible reference heights measured from alpha ≥32, not the transparent
+// canvas. Motion soles all end at row 188; x=93 is their measured boot centre.
+// Preserve one uniform scale for idle + walk + mirrored face. Do not fit width
+// and height independently, scale single frames separately or stretch limbs.
+// The original static ghost prints are right-facing, the motion sheets left.
+const RESIDENT444_GEOMETRY=Object.freeze([
+ [93,188,159,1],[93,188,156,1],[93,188,151,1],[93,188,158,1],
+ [93,188,155,1],[93,188,156,1],[93,188,162,1],[93,188,157,1],
+ [127,356,336,0],[127,356,326,0],[150,356,339,0],[93,188,158,1],[127,356,337,0]
+]);
+// Same scale for procedural fallback, measured from its 12 idle/8 walk poses.
+const RESIDENT444_RIG_HEIGHT=Object.freeze([171,168,163,170,166,168,174,169,170,165,172,170,171]);
+function paintResident444(c,img,i,x,y,h,dir,t,action,still){
+ const ref=RESIDENT444_GEOMETRY[i];
+ const iw=img?.naturalWidth??img?.width,ih=img?.naturalHeight??img?.height;
+ if(!ref||!(h>0)||!iw)return false;
+ const [footX,footY,bodyH,motion]=ref;
+ if(motion?(iw!==768||ih!==960):(iw!==242||ih!==360))return false;
+ const scale=h/bodyH,face=dir<0?-1:1,tick=still?0:Math.max(0,Number(t)||0);
+ c.save();
+ try{
+  c.translate(x,y);c.imageSmoothingEnabled=true;
+  c.scale((motion?-face:face)*scale,scale);
+  if(motion){
+   const moving=action==='run'&&!still,frame=still?0:Math.floor(tick*(moving?9:4)+i*2.21)%4;
+   c.drawImage(img,frame*192,moving?192:0,192,192,-footX,-footY,192,192);
+  }else{
+   // This resident only has a still cutout. Keep its own silhouette and
+   // sole exact instead of inventing a stretch or artificial walk pose.
+   c.drawImage(img,-footX,-footY);
+  }
+  return true;
+ }finally{c.restore()}
+}
 function citizen(c,kind,x,y,h,dir,t,action,index){
  const i=kind==='an'?11:kind==='mi'?12:kind==='bay'?0:index;
- if(window.V10Residents?.draw(c,x,y,h,i,reduce?0:t,!reduce&&action==='run',dir))return;
- const img=citizens[i];if(!img?.naturalWidth)return;
- const tick=reduce?0:t,phase=i*2.21;
- c.save();c.translate(x,y);
- c.imageSmoothingEnabled=true;
- // Street atlas cels look left, the island residents look right.
- if(img.naturalWidth===768){
-  const moving=action==='run',sheet=i===11?jacket(img):img;
-  const k=Math.floor(tick*(moving?6:3)+phase)%4;
-  c.scale(-dir*h/160,h/160);
-  c.drawImage(sheet,k*192,moving?192:0,192,192,-96,-188,192,192);
- }else{
-  const k=h/img.naturalHeight;
-  c.scale(dir*k,k*(1+(reduce?0:.009*sin(tick*2.9+phase))));
-  c.drawImage(img,-img.naturalWidth*.5,-img.naturalHeight);
- }
- c.restore()
+ const img=citizens[i],sheet=i===11&&img?.naturalWidth===768?jacket(img):img;
+ if(paintResident444(c,sheet,i,x,y,h,dir,t,action,reduce))return;
+ // No wrong face or distorted fallback on a missing file; retain the
+ // established procedural rig while art is loading or unprovided.
+ const rigH=h*172/(RESIDENT444_RIG_HEIGHT[i]||172);
+ window.V10Residents?.draw(c,x,y,rigH,i,reduce?0:t,!reduce&&action==='run',dir);
 }
 function actor(kind,p,h,dir,action='idle',u=0,lev=0,index=0){
  if(window.V10Pho && kind!=='fish' && kind!=='king')h*=window.V10Pho.figure;

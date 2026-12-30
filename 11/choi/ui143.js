@@ -62,6 +62,73 @@
   return '<div class="gan1435" style="--left:'+left+'%;--best:'+best+'%"><span>Trùm còn '+pct(left)+
    ' máu</span><span>Tốt nhất phiên '+pct(best)+'</span><i aria-hidden="true"></i></div>';
  }
+ // The hunt's settled wallet is the only source of truth. This suggestion
+ // never reserves a shift, consumes a specimen, grants a pet or forges gear.
+ // Prioritize a real new affordability threshold; then a worthwhile use.
+ function choosePayoff444({win,earned,state,petReward,before,wallet,forge,hatch}){
+  if(!win||!(earned>0)||state!=='go'||petReward||!before||!wallet)return null;
+  if(![before.cash,before.jar,wallet.cash,wallet.jar].every(Number.isFinite))return null;
+  const afford=!!forge&&Number.isInteger(forge.level)&&forge.level>=0&&forge.level<5&&
+   Number.isFinite(forge.coins)&&Number.isFinite(forge.crystals)&&forge.coins>0&&forge.crystals>0&&
+   wallet.cash>=forge.coins&&wallet.jar>=forge.crystals;
+  const newForge=afford&&(before.cash<forge.coins||before.jar<forge.crystals);
+  const canHatch=!!hatch&&wallet.jar>=1;
+  if(newForge)return {kind:'forge',fresh:true,...forge};
+  if(canHatch&&before.jar<1)return {kind:'hatch',fresh:true};
+  if(afford)return {kind:'forge',fresh:false,...forge};
+  if(canHatch)return {kind:'hatch',fresh:false};
+  return null;
+ }
+ function readPayoff444(r,state,petReward){
+  const hero=G.Q75?.main;
+  let forge=null,hatch=false;
+  try{
+   if(Number.isInteger(hero)&&G.Q75.unlocked(hero)&&G.Q16Forge?.open&&G.Q999?.hpAt&&G.Q999?.atkAt){
+    const p=ldForgePrice(hero);
+    if(p.level<5){
+     const hp=G.Q999.hpAt(hero,p.level+1)-G.Q999.hpAt(hero,p.level);
+     const atk=G.Q999.atkAt(hero,p.level+1)-G.Q999.atkAt(hero,p.level);
+     if(Number.isFinite(hp)&&Number.isFinite(atk)&&hp>0&&atk>0)forge={hero,name:chars[hero].name,level:p.level,coins:p.coins,crystals:p.crystals,hp,atk};
+    }
+   }
+  }catch{}
+  try{
+   if(G.QBen444?.open&&G.QBen444?.snapshot){
+    const b=G.QBen444.snapshot();
+    hatch=b.album?.developed===true&&b.pet?.stage===0&&!b.pet?.receipt;
+   }
+  }catch{}
+  return choosePayoff444({win:r.win,earned:r.jar,state,petReward,before:r.before,wallet:{cash:LD.coins,jar:LD.crystals},forge,hatch});
+ }
+ function rewardUse444(receipt,payout,r,state,petReward,contract){
+  const offer=readPayoff444(r,state,petReward);if(!offer||!payout)return;
+  const forge=offer.kind==='forge',b=D.createElement('button');
+  b.type='button';b.className='rewardUse444';b.dataset.rewardUse=offer.kind;b.dataset.fresh=String(offer.fresh);
+  const title=forge?'Xem rèn '+offer.name:'Xem ươm Cá bóng kính';
+  const details=forge?'+'+offer.hp+' Máu · +'+offer.atk+' Công':'Nuôi thú đồng hành · 1 Tiêu bản';
+  const fee=forge?money(offer.coins)+' · '+offer.crystals+' Tiêu bản':'Phòng Rửa Ảnh · Bến Hàm Cá';
+  const short=forge?'Máu +'+offer.hp+' · Công +'+offer.atk+' · '+money(offer.coins)+' / '+offer.crystals+' TB':'1 Tiêu bản · Phòng Rửa Ảnh';
+  b.innerHTML='<i class="rewardUseIcon444" aria-hidden="true">'+(forge?'✦':'◈')+'</i><span class="rewardUseCopy444"><b>'+text(title)+'</b><span>'+text(short)+'</span></span><em aria-hidden="true">›</em>';
+  b.setAttribute('aria-label',(offer.fresh?'Kèo này vừa đủ. ':'Dùng phần thưởng. ')+title+'. '+details+'. '+fee+'. Xem trước, chưa trả phí.');
+
+  b.onclick=()=>{
+   if(mode!=='end'||!ldRewarded||ldContract!==contract||!receipt.isConnected||b.disabled)return;
+   const now=readPayoff444(r,state,petReward);
+   // Recheck the same actual quote on click, no stale transfer/currency debit.
+   if(!now||now.kind!==offer.kind||forge&&(now.hero!==offer.hero||now.level!==offer.level||now.coins!==offer.coins||now.crystals!==offer.crystals)){
+    b.disabled=true;b.querySelector('b').textContent='Kho đã thay đổi';b.querySelector('.rewardUseCopy444>span').textContent='Về đảo để xem lại.';return;
+   }
+   b.disabled=true;home();
+   const island=by('life72');
+   if(mode!=='menu'||!island?.open||!island.querySelector('.home86:not(.landing93)')||D.querySelector('dialog[open]:not(#life72)'))return;
+   if(forge){G.Q16Forge.open(offer.hero,'stats');return}
+   G.QBen444?.open();
+   const lab=by('ben444');
+   if(lab?.open)lab.querySelector('[data-ben=photo]')?.click();
+   // Native forge / hatch confirmation still owns the fee and save.
+  };
+  payout.after(b);
+ }
  function results(panel,r,state,c){
   const summary=panel.querySelector('.summary75'),foot=panel.querySelector('.actions75');
   if(!summary||!foot||!by('db0')||!r||!ldContract||ldContract.do99||(ldContract.special&&!ldContract.longMach444)||panel.querySelector('.receipt143'))return;
@@ -88,6 +155,7 @@
   receipt.innerHTML='<header class="outcome444"><div><span class="eyebrow444">KÈO '+text(ldContract.rank)+' · '+(win?'HOÀN THÀNH':'CHƯA HOÀN THÀNH')+'</span><h3 id="resultTitle143">'+label+'</h3><span class="mission444">'+text(mission)+'</span></div>'+
    (win?'<div class="grade444" data-grade="'+text(r.grade)+'"><span>ĐIỂM TRẬN</span><b>'+text(r.grade)+'</b></div>':'')+'</header>'+pet+payout+
    (win&&scoreHint?'<p class="scoreHint444">'+text(scoreHint)+'</p>':'')+(!win&&retry?remaining1435(ldContract):'')+rank();
+  rewardUse444(receipt,receipt.querySelector('.loot143'),r,state,!!rewardPet||dragon,ldContract);
   if(rewardPet)rewardPet.remove();
   let goal=lin?'Mở Linh · '+Math.min(2,LD.completed)+'/2 kèo thắng':dung?'Mở Dũng · '+(LD.roster75?.scans?1:0)+'/2 kèo có vật chứng':'';
   if(due)goal='Đủ 4 dấu · Nhận công tuần';

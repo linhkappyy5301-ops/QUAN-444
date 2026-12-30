@@ -26,19 +26,29 @@ const DEO={ban:'thep',nen:'theo',lung:'mat',khung:'dong',phep:'dich'};
 const tenMon=id=>id[0]==='*'?DANG[id.slice(1)].ten:THE[id].ten;
 function moi(){const co={};for(const b of Object.values(BO))for(const id of b.la)co[id]=2;
  for(const id of ['ma-lon','foe-kim','cua-kim-sat','ren81','foe-mai','va-ton','pha-gi','mai-sap'])co[id]=2;
- return {v:1,rev:0,xu:200,giay:4,hoa:3,tieu:{},co,dang:['quai','tien-nu','tho-san'],skin:['duy:qua-tai'],tran:{duy:[],linh:[],dung:[]},gd:{},bo:JSON.parse(JSON.stringify(BO)),dangChoi:null,thang:0,thua:0,do:[],deo:{...DEO},quen:{},cai:{nhac:1,tieng:1}}}
-function hop(s){if(!(s&&s.v===1&&s.co&&s.tran&&s.gd))return null;s.do??=[];s.deo={...DEO,...s.deo};for(const k in s.deo)if(!DO[k]?.mon[s.deo[k]]){if(DEO[k])s.deo[k]=DEO[k];else delete s.deo[k]}s.quen??={};s.cai??={nhac:1,tieng:1};if(s.dangChoi&&(s.dangChoi.S?.v!==3||s.dangChoi.S.buoc==='xong'&&!s.dangChoi.S.tran))s.dangChoi=null;return s}
+ return {v:1,rev:0,xu:200,giay:4,hoa:3,tieu:{},co,dang:['quai','tien-nu','tho-san'],skin:['duy:qua-tai'],tran:{duy:[],linh:[],dung:[]},gd:{},bo:JSON.parse(JSON.stringify(BO)),dangChoi:null,thang:0,thua:0,hoaTran:0,do:[],deo:{...DEO},quen:{},cai:{nhac:1,tieng:1}}}
+function hop(s){if(!(s&&s.v===1&&s.co&&s.tran&&s.gd))return null;s.do??=[];s.deo={...DEO,...s.deo};for(const k in s.deo)if(!DO[k]?.mon[s.deo[k]]){if(DEO[k])s.deo[k]=DEO[k];else delete s.deo[k]}s.quen??={};s.cai??={nhac:1,tieng:1};s.hoaTran=Number.isSafeInteger(s.hoaTran)&&s.hoaTran>=0?s.hoaTran:0;if(s.dangChoi&&(s.dangChoi.S?.v!==3||s.dangChoi.S.xong==null&&s.dangChoi.S.buoc==='xong'&&!s.dangChoi.S.tran))s.dangChoi=null;return s}
 /* o: {getItem,setItem} — localStorage hoặc ổ giả khi kiểm */
-function moKho(o){
+function moKho(o,{realHunts=null}={}){
  const doc=()=>{try{return hop(JSON.parse(o.getItem(KHOA)))||moi()}catch{return moi()}};
  const ghi=s=>{s.rev++;o.setItem(KHOA,JSON.stringify(s))}; // ném lỗi thì người gọi biết là CHƯA ghi
  const giaoDich=(ma,lam,mon)=>{if(!ma||typeof ma!=='string')return {ok:false,ly:'Thiếu mã giao dịch.'};
   const s=doc();if(Object.hasOwn(s.gd,ma)){const c=s.gd[ma];return mon!=null&&c.mon!==mon?{ok:false,ly:'Mã này đã dùng cho món khác.'}:{...c,lap:true}}
   const r=lam(s);if(!r.ok)return r; // từ chối thì không ghi, lần sau đủ điều kiện vẫn dùng lại mã được
   s.gd[ma]=r;try{ghi(s)}catch{return {ok:false,ly:'Không ghi được sổ. Chưa trừ gì cả.'}}return r};
+ // The live card game counts only committed main-game receipts. Preserve
+ // the old prototype's stored history/cards without accepting its fake counters.
+ function soTran(ng,s=doc()){
+  if(!Object.hasOwn(NGUOI,ng))return 0;
+  if(typeof realHunts!=='function')return Array.isArray(s.tran?.[ng])?s.tran[ng].length:0;
+  try{
+   const raw=realHunts(),a=raw?.v===1?raw.matches?.[ng]:null;
+   return Math.min(CAN_A,new Set((Array.isArray(a)?a:[]).filter(id=>typeof id==='string'&&/^tbcA144:[^:]{1,160}:\d+$/.test(id))).size);
+  }catch{return 0}
+ }
  function kiem(id,s=doc()){const c=CONG[id];if(!c)return {ok:false,thieu:[{ten:'Không có công thức',co:0,can:1,du:false}]};const t=[];
   const them=(ten,co,can,loai)=>t.push({ten,co,can,du:co>=can,loai});
-  if(c.tran)them('Trận A cùng '+NGUOI[c.tran].ten,s.tran[c.tran].length,CAN_A,'tran');
+  if(c.tran)them('Trận A cùng '+NGUOI[c.tran].ten,soTran(c.tran,s),CAN_A,'tran');
   if(c.skin)them('Sở hữu dạng '+tenMon(id),s.skin.includes(c.skin)?1:0,1,'skin');
   for(const k in c.tieu)them('Tiêu bản '+THE[k].ten,s.tieu[k]||0,c.tieu[k],'tieu');
   them('Giấy ảnh',s.giay,c.giay,'giay');them('Hóa chất',s.hoa,c.hoa,'hoa');them('Xu',s.xu,c.xu,'xu');
@@ -48,7 +58,7 @@ function moKho(o){
   const c=CONG[id];s.xu-=c.xu;s.giay-=c.giay;s.hoa-=c.hoa;for(const q in c.tieu)s.tieu[q]-=c.tieu[q];
   if(id[0]==='*')s.dang.push(id.slice(1));else s.co[id]=(s.co[id]||0)+1;return {ok:true,loai:'che-tao',mon:id}},id)}
  /* Tính một trận hạng A cho nhân vật. Dữ liệu trận do GAME CHÍNH gửi tới sau này. */
- function ghiTran(t){if(!t||typeof t.id!=='string'||!t.id)return {ok:false,ly:'Trận không có mã.'};if(!NGUOI[t.nguoi])return {ok:false,ly:'Không rõ nhân vật.'};
+ function ghiTran(t){if(typeof realHunts==='function')return {ok:false,ly:'Chỉ tính trận từ game chính.'};if(!t||typeof t.id!=='string'||!t.id)return {ok:false,ly:'Trận không có mã.'};if(!NGUOI[t.nguoi])return {ok:false,ly:'Không rõ nhân vật.'};
   if(t.hang!=='A')return {ok:false,ly:'Chỉ tính trận hạng A.'};if(t.ket!=='xong')return {ok:false,ly:'Trận bỏ dở không tính.'};if(!(t.thamGia>=.3))return {ok:false,ly:'Nhân vật chưa tham gia đủ.'};
   const s0=doc();if(s0.tran[t.nguoi].length>=CAN_A&&!Object.hasOwn(s0.gd,'tran:'+t.id))return {ok:false,ly:'Đã đủ '+CAN_A+' trận.',du:true};
   return giaoDich('tran:'+t.id,s=>{s.tran[t.nguoi].push(t.id);return {ok:true,loai:'tran',nguoi:t.nguoi,n:s.tran[t.nguoi].length}})}
@@ -56,8 +66,21 @@ function moKho(o){
  const mua=(ma,l,id)=>giaoDich(ma,s=>{const m=DO[l]?.mon[id];if(!m)return {ok:false,ly:'Không có món này.'};if(coDo(l,id,s))return {ok:false,ly:'Món này có rồi.'};if(s.xu<m[1])return {ok:false,ly:'Còn thiếu '+(m[1]-s.xu)+' Xu.'};s.xu-=m[1];s.do.push(l+':'+id);s.deo[l]=id;return {ok:true,loai:'mua',mon:l+':'+id}},l+':'+id);
  const deo=(l,id)=>{if(!coDo(l,id))return false;sua(s=>s.deo[l]=id);return true};
  const thuong=(ma,ban,la=[])=>giaoDich('thuong:'+ma,s=>{const b=BAN.find(x=>x.id===ban);if(!b)return {ok:false,ly:'Không có bàn này.'};const w=b.thuong;s.xu+=w.xu;s.giay+=w.giay;s.hoa+=w.hoa;for(const k in w.tieu)s.tieu[k]=(s.tieu[k]||0)+w.tieu[k];s.thang++;for(const q of new Set(la))if(THE[q])s.quen[q]=(s.quen[q]||0)+1;return {ok:true,loai:'thuong',...w}});
+ // Share the original victory receipt namespace: old paid wins cannot
+ // pay again as another outcome. Draw/loss earns no resources.
+ function ketQua(ma,ban,result,la=[]){
+  if(typeof ma!=='string'||!ma||!BAN.some(b=>b.id===ban)||![0,1,'hoa'].includes(result))return {ok:false,ly:'Kết quả không hợp lệ.'};
+  const prior=doc().gd['thuong:'+ma];
+  if(prior&&(prior.loai==='thuong'?result!==0:prior.ket!==result))return {ok:false,ly:'Trận đã có kết quả khác.'};
+  if(result===0)return thuong(ma,ban,la);
+  return giaoDich('thuong:'+ma,s=>{
+   const k=result===1?'thua':'hoaTran';
+   s[k]=(Number.isSafeInteger(s[k])&&s[k]>=0?s[k]:0)+1;
+   return {ok:true,loai:'ket-qua',ket:result};
+  });
+ }
  const sua=f=>{const s=doc();f(s);ghi(s);return s};
- return {doc,kiem,cheTao,ghiTran,thuong,mua,deo,coDo,sua,xoa:()=>{o.setItem(KHOA,JSON.stringify(moi()))}}}
+ return {doc,soTran,kiem,cheTao,ghiTran,thuong,ketQua,mua,deo,coDo,sua,xoa:()=>{o.setItem(KHOA,JSON.stringify(moi()))}}}
 
 /* Đường dây giả tới "game chính": có thể rớt TRƯỚC khi lệnh tới, hoặc rớt SAU khi game đã làm xong.
    Phía gọi giữ nguyên mã và gửi lại, nên hai kiểu rớt đều không trừ hai lần. */

@@ -64,12 +64,15 @@
      path(P,'M11 52L25 26L53 10L39 39Z',K,2.5)+path(R,'M25 26L53 10L39 39Z',K,2)+dot(32,32,3,K),
    exit:path(P,'M10 11L17 9L54 49L48 54ZM12 48L48 8L55 13L15 56Z')
  };
+ art.team997=art.hq;
+ art.fishmap444=path(P,'M10 35Q27 13 47 28L58 19L56 44L46 37Q27 50 10 35Z',K,3)+dot(21,32,3,K)+cut(R,3,'M12 51Q19 47 27 51T43 51T57 51');
+ art.labmap444=path(P,'M23 9H40V16L36 20V31L50 48Q52 56 43 56H19Q10 56 13 48L27 30V20L23 16Z',K,3)+path(R,'M16 45Q24 39 32 44T47 45L48 52H16Z',K,1.5)+dot(30,37,2.6,P)+dot(37,48,2.6,P);
  art.dan144=art.compass991;art.album=art.book;art.sau444=art.crew;
  const svg=(kind,stamp)=>'<svg xmlns="http://www.w3.org/2000/svg" class="cut107" viewBox="-2 -2 68 68" aria-hidden="true" focusable="false" fill="none" stroke="none" stroke-linejoin="round" stroke-linecap="round">'+
    (stamp?rim:'')+art[kind]+'</svg>';
  // Captions stay visible even on touch screens. Keep the original longer
  // descriptions, action names and available shortcuts on the native buttons.
- const captions={mission:'Săn quái',goals:'Xem thưởng',book:'Nhật ký',
+ const captions={team997:'Chọn nhân vật',fishmap444:'Câu cá',labmap444:'Ươm · Trồng',mission:'Săn quái',goals:'Xem thưởng',book:'Nhật ký',
    crew:'Kiếm tiền',album:'Hồ sơ quái',sau444:'Chú Sáu',forge:'Tăng sức'};
  // The letter dispatched by the eye carries the same seal as the map.
  globalThis.V10BuildMark=()=>svg('build143',false);

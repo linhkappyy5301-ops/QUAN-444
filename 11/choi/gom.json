@@ -1,23 +1,27 @@
 {
- "nguon": "367a55e2a0fac9efb0524b74eb18197e65b3fe2a5abcfe7f7233d67e730b9e94",
+ "nguon": "0d7106d23819a309d186796e83a217124ec065a2e75b80b995d3ec10208d8666",
  "ra": {
   "choi/gom-1.css": "eddff3d48b",
   "choi/gom-2.css": "b1a3cd58b5",
   "choi/gom-3.css": "c345c693b4",
   "choi/gom-4.css": "60628d866b",
   "choi/gom-5.css": "f330498a24",
-  "choi/gom-6.css": "cee82606f8",
+  "choi/gom-6.css": "5b6ee8c0a4",
   "choi/gom-7.css": "adaa0b3b22",
   "choi/gom-8.css": "bb3bada85c",
   "choi/gom-9.css": "7c7f4aa365",
   "choi/gom-10.css": "b46eaee9cf",
   "choi/gom-11.css": "bb71142159",
-  "choi/gom-12.css": "37ed671ef6",
+  "choi/gom-12.css": "5dd7572c97",
   "choi/gom-13.css": "bebe984609",
-  "choi/gom-1.js": "f42824e18b",
-  "choi/gom-2.js": "9308fe3f5f",
-  "choi/gom-3.js": "b470ff8e1e",
-  "index.html": "82e1ce2b6b",
-  "dau-di-ban.html": "3978ba25a8"
+  "choi/gom-1.js": "93c9fb6381",
+  "choi/gom-2.js": "ce0350220d",
+  "choi/gom-3.js": "a5f05d91e0",
+  "index.html": "8283245061",
+  "dau-di-ban.html": "2096df1602",
+  "choi/artpass444.css": "a6c0037686",
+  "choi/ink-ui444.css": "88ec67fd0a",
+  "choi/entry-life444.js": "31a0b805be",
+  "choi/title-life444.css": "1d8f27af70"
  }
 }

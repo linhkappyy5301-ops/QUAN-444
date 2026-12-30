@@ -2819,7 +2819,7 @@ const demo=(()=>{
  const fresh=()=>({v:1,wallet:{xu:0,tieuBan:0},building:{lab:true},npc:'Dũng',inventory:['Máy ảnh'],shots:[],receipts:{}}),data=real.QReview444.snapshot().photo||fresh();let offline=false;
  function sync(n){data.shots.splice(0,data.shots.length,...n.shots);for(const k of Object.keys(data.receipts))delete data.receipts[k];Object.assign(data.receipts,n.receipts);data.inventory.splice(0,data.inventory.length,...n.inventory)}
  function write(id,fn){let next=null;const ok=real.QReview444.change(id,d=>{const n=d.photo||fresh();if(!fn(n))return false;d.photo=n;next=n;return true});offline=!ok;if(ok)sync(next);return ok;}
- return {data,get offline(){return offline},add(s){if(!s?.uid||typeof s.img!=='string'||s.img.length>850000){offline=true;return false}return write('photo:shot:'+s.uid,n=>{n.shots.unshift(s);n.shots.length=Math.min(3,n.shots.length);return true})},deliver(s){if(!s?.ok||!data.shots.includes(s))return false;const key='photo444/'+s.id+(s.rare?'/rare':'/base');if(data.receipts[key])return false;return write('photo:receipt:'+key,n=>{if(n.receipts[key]||!n.shots.some(p=>p.uid===s.uid))return false;n.receipts[key]={proof:s.uid,event:'photo.evidence',subject:s.id,rare:s.rare};if(!n.inventory.includes('Ống 105 mm'))n.inventory.push('Ống 105 mm');return true})}};
+ return {data,get offline(){return offline},add(s){if(!s?.uid||typeof s.img!=='string'||s.img.length>850000){offline=true;return false}const shot={...s,capturedDay:real.QReview444.dayKey()};return write('photo:shot:'+shot.uid,n=>{n.shots.unshift(shot);n.shots.length=Math.min(3,n.shots.length);return true})},deliver(s){if(!s?.ok||!data.shots.includes(s))return false;const key='photo444/'+s.id+(s.rare?'/rare':'/base');if(data.receipts[key])return real.QReview444.reprintPhoto(s.uid);return write('photo:receipt:'+key,n=>{if(n.receipts[key]||!n.shots.some(p=>p.uid===s.uid))return false;n.receipts[key]={proof:s.uid,event:'photo.evidence',subject:s.id,rare:s.rare};if(!n.inventory.includes('Ống 105 mm'))n.inventory.push('Ống 105 mm');return true})}};
 })();
 // Bến tàu • signed distances in metres. Backplates painted once at dawn.
 let salt=437
@@ -3341,8 +3341,9 @@ function show(n,msg=''){
  stop();$('#review nav').hidden=false;label('#close',locked?'Về điểm săn':'Quay lại');index=(n+shots.length)%Math.max(1,shots.length)
  const s=shots[index],done=s&&receipts['photo444/'+s.id+(s.rare?'/rare':'/base')]
  $('#prev').disabled=$('#next').disabled=shots.length<2
- $('#give').disabled=!s?.ok||!!done
- $('#give').textContent=done?'Đã giao':'Giao hồ sơ'
+ const reprint=!!done&&real.QReview444.canReprint(s.uid);
+ $('#give').disabled=!s?.ok||!!done&&!reprint
+ $('#give').textContent=reprint?'In bóng · +1 tiêu bản':done?'Đã giao':'Giao hồ sơ'
  $('section').innerHTML=s?'<img alt="Ảnh hiện trường"><h2></h2><p></p><p></p><p></p>':'<h2>Ba bóng trên bến</h2><p>Núp sau thùng, chờ dị thể bình tĩnh. Chụp trọn thân lúc nó làm đúng hành vi từ 3–10 m. Anh cho mượn ống 105 mm sau hồ sơ đầu.</p>'
  if(s){
  $('section img').src=s.img
@@ -3377,7 +3378,7 @@ function shoot(){
  show(0)
 }
 dlg.onclose=()=>{if(locked)menu()}
-$('#give').onclick=()=>{const before=real.QReview444.snapshot().petSkillDays?.muc;if(demo.deliver(shots[index])){real.Q444SFX?.emit('photo.accept');const after=real.QReview444.snapshot().petSkillDays?.muc,bonus=after&&after!==before;if(bonus)real.QPetFollow444?.react('muc-am-ban');show(index,(Object.keys(receipts).length===1?'Anh nhận rồi. Cầm ống 105 mm để chụp từ xa.':'Anh đã ghi vào sổ bến.')+(bonus?' · Mực Âm Bản: +1 tiêu bản.':''))}}
+$('#give').onclick=()=>{const before=real.QReview444.snapshot().petSkillDays?.muc,repeat=!!shots[index]&&!!receipts['photo444/'+shots[index].id+(shots[index].rare?'/rare':'/base')];if(demo.deliver(shots[index])){real.Q444SFX?.emit('photo.accept');const after=real.QReview444.snapshot().petSkillDays?.muc,bonus=after&&after!==before;if(bonus)real.QPetFollow444?.react('muc-am-ban');show(index,(repeat?'Ảnh mới đã in bóng. Không nhân đôi hồ sơ.':Object.keys(receipts).length===1?'Anh nhận rồi. Cầm ống 105 mm để chụp từ xa.':'Anh đã ghi vào sổ bến.')+(bonus?' · Mực Âm Bản: +1 tiêu bản.':''))}else show(index,'Không in được. Kiểm tra ảnh mới và lượt hôm nay.')} 
 $('#album').onclick=()=>show(0)
 $('#close').onclick=()=>dlg.close()
 $('#prev').onclick=()=>show(index-1)

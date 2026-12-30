@@ -18,9 +18,27 @@
    return {x:(w-aw)/2,y,w:aw,h:ah,along};
  }
  const points={
-   goals:[347,278,0,0], book:[1232,262,1,0],album:[1232,262,1,0], date82:[373,520,0,1],sau444:[373,520,0,1],
+   team997:[347,278,0,0],fishmap444:[1232,262,1,0],labmap444:[373,520,0,1], goals:[347,278,0,0], book:[1232,262,1,0],album:[1232,262,1,0], date82:[373,520,0,1],sau444:[373,520,0,1],
    crew:[373,520,0,1],forge:[1224,489,1,1], mission:[826,356,0,1]
  };
+ // Duy's approved direction: arena ticket is centred at the very top.
+ // Scan downward only in the top quarter on cramped layouts; never move
+ // it into a side slot or over the central eye. Khám phá is the fallback.
+ function cardSlot(w,h,obstacles,cw=76,ch=52){
+   const gap=6,x=w/2,first=gap+ch/2,limit=Math.min(h-gap-ch/2,Math.max(first,h*.27));
+   if(w<cw+2*gap||h<ch+2*gap)return null;
+   for(let y=first;y<=limit;y+=4){
+    const r={left:x-cw/2,right:x+cw/2,top:y-ch/2,bottom:y+ch/2};
+    if(obstacles.every(a=>r.right+gap<=a.left||r.left-gap>=a.right||r.bottom+gap<=a.top||r.top-gap>=a.bottom))return {x,y};
+   }return null;
+ }
+ function placeCard(v,w,h){
+   const btn=v.map.querySelector('.tbcMap444');if(!btn)return;
+   const frame=v.map.getBoundingClientRect(),obstacles=[...v.pins,v.gate,...v.map.querySelectorAll('.goal144:not([hidden])')].map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height).map(r=>({left:r.left-frame.left,right:r.right-frame.left,top:r.top-frame.top,bottom:r.bottom-frame.top}));
+   const tight=h<275||w<335;btn.classList.toggle("tbcCompact444",tight);
+   const fit=cardSlot(w,h,obstacles,tight?70:76,tight?44:52);btn.hidden=!fit;
+   if(fit){btn.style.left=fit.x+'px';btn.style.top=fit.y+'px'}
+ }
  function guides(v,w,h,b) {
    const {along}=b, small=w<370||h<305;
    v.map.style.setProperty('--type105',Math.max(12,Math.min(18,w/24,h/22))+'px');
@@ -58,12 +76,13 @@
        });
      }
    }
+   placeCard(v,w,h);
  }
  let view = null, loading = null, seconds = 0, disabled = false, lastError = '';
  const api = G.V10Island = Object.freeze({
    // The private menu and briefing reuse the same decoded 08 layers.
    reel() { return G.V10Private ? (loading ||= load()) : null; },
-   layout, anchor(key){return points[key]?.slice(0,2)}, get active() { return !!view; },
+   layout, cardSlot, anchor(key){return points[key]?.slice(0,2)}, get active() { return !!view; },
    get error() { return lastError; },
    get seconds() { return seconds; },
    get bounds() { return view?.box && {...view.box}; },

@@ -1,0 +1,52 @@
+/* 444 art pass: preserve all approved button routes, text and geometry.
+   Utility screens become printed municipal field tickets; no new controls. */
+:is(#hd78quick,#hd78guide,#new444)#hd78guide,#hd78quick,#new444 {
+ border:1px solid #c79968;border-radius:0;
+ background:linear-gradient(100deg,#1d1814f3,#121e1af5),url('assets/lab-paper444.webp') repeat;
+ box-shadow:inset 0 0 0 3px #171009,inset 0 0 0 4px #80603c,0 15px 65px #000d;
+}
+#hd78quick header,#hd78guide header,#new444 header{border-bottom:1px solid #9a713f77;padding-bottom:5px;letter-spacing:.1em}
+#hd78guide .guidePrimary444,#new444 .guideInk444 {
+ isolation:isolate;position:relative;background-color:#362116;
+ background-image:linear-gradient(95deg,#2d1c14 6%,#302014e9 42%,#1b241ba0 80%,#1b241b66),url('v10-private/island/plate-mobile.webp');
+ background-position:center,77% 52%;background-size:cover,cover;border:1px solid #d4a365;border-left:5px solid #ae462c;
+ box-shadow:inset 0 0 0 2px #20130d,0 4px 0 #080e0a80;
+}
+#hd78guide .guidePrimary444::after,#new444 .guideInk444::after{content:'';position:absolute;z-index:-1;inset:5px 5px 5px auto;width:33%;height:auto;pointer-events:none;border:1px solid #dab27355;border-left:0;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);background:linear-gradient(127deg,transparent 42%,#e5b66c22 43%,transparent 44%)}
+#hd78guide .guidePrimary444 .routeCall444{border-radius:0;border:1px solid #eec58e;box-shadow:inset 0 -3px #864c2633,0 3px 0 #28160f;background:linear-gradient(105deg,#e9b775,#f7d596 72%,#d6ad73)}
+#hd78guide .guideOther444 button,#new444 .route444{border-radius:0;border-left:3px solid #6e916a;background:linear-gradient(108deg,#24352b,#16231c 52%,#15221c),url(assets/lab-paper444.webp);box-shadow:inset 0 0 0 1px #1b2016;position:relative}
+#hd78guide .guideOther444 button:nth-child(2n){border-left-color:#be8b55}
+#hd78guide .guideOther444 button i{font-size:21px;color:#e4c486;text-shadow:1px 2px #101b17}
+#hd78guide .guideOther444 button em,#new444 .route444 i{color:#e6bf83}
+#hd78guide .guideOther444 button:focus-visible,#new444 .route444:focus-visible{outline:2px solid #e4edb4;outline-offset:-3px}
+#new444 .routePrimary444{background:linear-gradient(110deg,#6d3b23,#312019);border-left-color:#e3ad6d}
+#new444 .route444 .routeIcon444{background:linear-gradient(155deg,#635034,#1a2920);border:1px solid #a58350;color:#f2d395;clip-path:polygon(12% 0,88% 0,100% 15%,100% 85%,88% 100%,12% 100%,0 85%,0 15%)}
+#new444 .routePrimary444 .routeIcon444{background:linear-gradient(145deg,#ad552d,#512719)}
+/* The current home map itself and its four placements remain untouched. */
+#life72 .home86 #menu143{border:1px solid #dcaf75!important;box-shadow:inset 0 0 0 3px #20160d,0 13px 36px #000c!important;background:linear-gradient(155deg,#31251a,#15231b)!important}
+#life72 .home86 #menu143 button{position:relative!important;text-align:left!important;border:0!important;border-bottom:1px solid #9a75497a!important;border-left:3px solid #b67e4a!important;padding:7px 10px!important;background:linear-gradient(95deg,#2c372a,#1d251b)!important;color:#f9e3b7!important}
+#life72 .home86 #menu143 button:last-child{border-left-color:#718b67!important;background:#1a2018!important}
+/* Keep garden HUD on safe margins. Distinct stamped metal without blocking walking. */
+#ben444[data-view=garden] .gh444{background:linear-gradient(180deg,#100f0eeb,#17201bdd 70%,transparent)!important;padding-bottom:9px}
+#ben444[data-view=garden] .gh444 b{color:#f5d496;text-shadow:0 2px #16120b}
+#ben444[data-view=garden] :is(.gh444,.gardentools) button{background:linear-gradient(142deg,#46341f,#20291f);border:1px solid #b88b58;border-left:3px solid #b98956;border-radius:0;box-shadow:inset 0 0 0 1px #201a12,0 2px 0 #0a1410;min-height:44px}
+#ben444[data-view=garden] .gardentools [data-ben=do]{background:linear-gradient(135deg,#b14b31,#742c1e);color:#fff1d2;border-color:#e3b479}
+#ben444[data-view=garden] .gardentools button[hidden]{display:none}
+#ben444[data-view=garden] .gardentools output{border:1px solid #ae895d;border-left:4px solid #8bbc8d;background:#152521f5;color:#f3e0b5;box-shadow:0 3px 0 #0a1410}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet header{background:linear-gradient(104deg,#803421 0 34%,#493120 34% 37%,#202a20 37%);border-bottom:2px solid #d1a168}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet section:not(.pier){background:linear-gradient(145deg,#2c372ce8,#13231de8),url('assets/lab-paper444.webp') repeat}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet section:not(.pier) button{border-radius:0;border-left:3px solid #ad8558;background:linear-gradient(110deg,#29372c,#1a2119)}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet section:not(.pier) button.primary{background:linear-gradient(110deg,#a2452b,#6f2e20);border-color:#e6a56a}
+@media(max-height:500px) and (orientation:landscape){#ben444[data-view=garden] :is(.gh444,.gardentools) button{min-height:39px}#ben444[data-view=garden] .gh444{padding-bottom:3px}}
+@media(prefers-reduced-motion:no-preference){#hd78guide .guidePrimary444,#new444 .guideInk444{animation:inkReveal444 .32s ease-out both}@keyframes inkReveal444{from{filter:brightness(.8)}to{filter:brightness(1)}}}
+
+/* Optional arena marker: lighter than the four main signposts, 44+ px target. */
+#life72 .home86 .map87 .tbcMap444{position:absolute!important;z-index:4!important;transform:translate(-50%,-50%)!important;width:76px!important;height:52px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;display:grid!important;place-content:center!important;justify-items:center!important;gap:0!important;color:#f5dfae!important;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 2px 2px #080c09)}
+#life72 .home86 .map87 .tbcMap444[hidden]{display:none!important}
+#life72 .home86 .map87 .tbcMap444 svg{width:40px!important;height:33px!important;overflow:visible!important;fill:none!important;stroke:none!important}
+#life72 .home86 .map87 .tbcMap444 span{font:700 13px/1.06 BangDo444,QUI,sans-serif!important;background:linear-gradient(108deg,#471e14,#201f15 70%);border:1px solid #d2a464;box-shadow:inset 0 0 0 1px #22130a;padding:2px 6px;color:#ffe3af!important;white-space:nowrap;border-radius:0}
+#life72 .home86 .map87 .tbcMap444:focus-visible{outline:2px solid #ffe2a4!important;outline-offset:1px}
+
+#life72 .home86 .map87 .tbcMap444.tbcCompact444{width:70px!important;height:44px!important}
+#life72 .home86 .map87 .tbcMap444.tbcCompact444 svg{width:31px!important;height:27px!important}
+#life72 .home86 .map87 .tbcMap444.tbcCompact444 span{font-size:11px!important;padding:1px 5px!important}

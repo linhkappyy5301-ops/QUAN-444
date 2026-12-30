@@ -72,7 +72,7 @@
   if(!b)return;
   const {day,left,week,shift,finished,due}=snapshot();
   const full=finished?'Hồ sơ truyện · Đã qua bốn tuần':due?'Đến cổng Mắt Xanh':
-   'Lịch truyện · Tuần '+week+'/4 · '+shift+' ngày '+day+'/28 · Còn '+left+' lượt';
+   'Lịch truyện riêng · Tuần '+week+'/4 · '+shift+' ngày '+day+'/28 · Còn '+left+' lượt · Thua kèo tua 1 ngày, không hoàn lượt Đảo';
   b.title=full;b.setAttribute('aria-label',full);
   b.dataset.due=String(!finished&&left<=4);
   const next=G.Q25Campaign?.plan?.();b.dataset.san=String(!!next&&!next.left&&!!next.go&&next.go!=='prizes');

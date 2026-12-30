@@ -865,7 +865,7 @@
   const root=dlg.querySelector('.home86'),skip=doc.createElement('button');
   const still=G.matchMedia?.('(prefers-reduced-motion: reduce)').matches||G.Q4J?.state?.reduce;
   root.classList.add('landing93');
-  const controls=root.querySelectorAll('.skyline72,.pier72,.dock92,.log87');
+  const controls=root.querySelectorAll('.skyline72,.pier72,.tbcMap444,.dock92,.log87');
   controls.forEach(el=>el.inert=true);
   skip.type='button';skip.className='week93';skip.textContent='TUẦN '+number(s.week);
   skip.setAttribute('aria-label','Tuần '+s.week+' · Bỏ qua');
@@ -904,7 +904,7 @@
   const x=button('exit',icon('x'),'exitIsland72','aria-label="Đóng"');
   const terrain='<div class="terrain72"><div class="plate72"></div><i class="beacon72"></i><i class="wakeIsland72"></i><i class="haze72"></i></div>';
   const week=days.map((_,i)=>'<i class="'+(i<d?'past':i===d?'now':'')+'">'+(i===6?'CN':'T'+(i+2))+'</i>').join('');
-  const bar='<div class="skyline72">'+x+'<div class="date72"><small>Tuần '+number(s.week)+'</small>'+
+  const bar='<div class="skyline72">'+x+'<div class="date72" title="Lịch sinh hoạt riêng của Đảo 08"><small>Đảo · T'+number(s.week)+'</small>'+
    '<h2 id="lifeTitle72">'+days[d]+'</h2></div><div class="week72" aria-hidden="true">'+week+'</div>'+
    (G.Q25Clock?.button()||'')+
    '<div class="shift72">'+icon(night?'moon':'sun')+'<span>'+shift86()+'</span></div></div>';
@@ -918,10 +918,11 @@
    '<span class="disc72">'+art+'</span><strong>'+esc(label)+(detail?'<small>'+esc(detail)+'</small>':'')+'</strong>',
    'pier72 '+cls,detail?'aria-label="'+esc(label+' · '+detail)+'" title="'+esc(detail)+'"':'');
   const pins=spot('mission','mission72',icon('swords'),LD.completed===0?'Vào trận đầu tiên':'Săn quái',lead.action==='hunt'?lead.hint:'Chọn kèo săn')+
-   spot('goals','goals72',icon('mark'),'Mục tiêu')+
-   spot('album','book87',icon('book'),'Tiêu bản')+
-   spot('sau444','crew87',icon('mark'),'Đài Rỉ Sét')+
+   spot('team997','goals72',icon('crew'),'Xếp đội')+
+   spot('fishmap444','book87',icon('map'),'Bến Hàm Cá')+
+   spot('labmap444','crew87',icon('fort'),'Vườn 444')+
    spot('forge','extras86',icon('fort'),'Xưởng Sắt');
+  const cardGate=button('tbc144','<svg aria-hidden="true" viewBox="0 0 56 46"><defs><linearGradient id="tbcMapBrass444" x2="1" y2="1"><stop stop-color="#f1ca82"/><stop offset=".62" stop-color="#b17d47"/><stop offset="1" stop-color="#664127"/></linearGradient></defs><path d="M10 7L27 2L34 34L15 39L8 28Z" fill="#963c26" stroke="#1e130e" stroke-width="3"/><path d="M12 8L25 5L31 31L17 35Z" fill="none" stroke="#eab274" stroke-width="1.6"/><path d="M28 11L46 7L51 16L45 39L29 44L19 36L22 15Z" fill="url(#tbcMapBrass444)" stroke="#20140d" stroke-width="3"/><path d="M31 13L44 11L47 17L42 36L30 39L24 34L26 18Z" fill="#26392c" stroke="#ddaa63" stroke-width="1.5"/><path d="M36 16L41 23L35 32L30 25Z" fill="#a7d565" stroke="#111c16" stroke-width="1.6"/><path d="M35 19L35 29M32 25L39 23" stroke="#eee3ab" stroke-width="1"/><path d="M9 11L13 10M45 41L49 36M19 4L23 3M7 29L11 33" fill="none" stroke="#c99961" stroke-width="1.4"/><circle cx="27" cy="18" r="1.2" fill="#dbb479"/><circle cx="42" cy="33" r="1.2" fill="#dbb479"/></svg><span>Đấu bài</span>','tbcMap444','aria-label="Vào Tiêu Bản Chiến" title="Tiêu Bản Chiến" hidden');
   const pin=g&&g.key!=='case'?button(g.code,icon('mark')+'<strong>'+esc(g.title)+'</strong><span>'+esc(g.progress)+'</span>'+icon('next'),'pin86'):'';
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
@@ -929,8 +930,8 @@
    slip('street99','map','Vào phố',lead.action==='street'?'Dạo phố buổi tối':'Gặp cư dân')+
    slip('dan144','mark','Lối về',lead.action==='story'?lead.hint:'Chưa biết làm gì?')+'</nav>';
   return '<div class="l72wrap l72isle home86 playFirst444 '+(night?'dark72':'')+'" data-play444="'+lead.action+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶︎</span> Cách chơi')+button('ben444','Bến Hàm Cá')+button('more143','Khám phá ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
-    '<nav id="menu143" hidden aria-label="Tiện ích">'+button('book','Sổ tay')+button('radio','Radio 444')+button('jobs23','Công tuần')+button('team997','Đổi đội trưởng')+button('tbc144','Tiêu Bản Chiến')+button('more143','Đóng')+'</nav>'+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+cardGate+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶︎</span> Cách chơi')+button('sau444','Đài Rỉ Sét')+button('more143','Khám phá ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
+    '<nav id="menu143" hidden aria-label="Tiện ích">'+button('goals','Mục tiêu')+button('album','Hồ sơ tiêu bản')+button('book','Sổ tay')+button('radio','Radio 444')+button('jobs23','Công tuần')+button('tbc144','Tiêu Bản Chiến')+button('more143','Đóng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
  // Four successful shifts stamp a single weekly pay slip. A stamp is progress,
@@ -1129,8 +1130,11 @@
   if(cmd==='exit'){close();return}
   if(cmd==='sau444'&&view==='home'){if(!by('menu143')?.hidden)step('more143',id);G.V10Eye?.open();return}
   if(cmd==='ben444'&&view==='home'){G.QBen444?.open();return}
+  if(['fishmap444','labmap444'].includes(cmd)&&view==='home'&&!side&&!s.run){
+   close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
+  }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html',document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1443'+(G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

@@ -37,12 +37,19 @@ const CARD_COPY={
 };const cardCopy=t=>CARD_COPY[t.id]||plain(t.chu);
 const $=(q,g=document)=>g.querySelector(q),$$=(q,g=document)=>[...g.querySelectorAll(q)],app=$('#app'),ngu=ms=>new Promise(r=>setTimeout(r,ms));
 // Public game: keep card progression inside the active main-game profile namespace.
-let o;try{const raw=localStorage,prefix='mvs-10.25/q98/',account=()=>{try{return JSON.parse(raw.getItem(prefix+'qt444-tk77-v1')||'null')?.cur||null}catch{return null}},first=account();
-const guard=()=>{if(account()!==first)throw Error('Hồ sơ đã đổi. Hãy trở về Đảo 08.')};
-const key=k=>first?prefix+k:'q444-tbc-guest/'+k;
-o={getItem:k=>{guard();return raw.getItem(key(k))},setItem:(k,v)=>{guard();raw.setItem(key(k),v)}};
-o.getItem('x')}catch{const m={};o={getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=v}}}
-const kho=T.moKho(o),day=T.dayGia(kho),it=matchMedia('(prefers-reduced-motion:reduce)');
+// A fresh or embedded review must never read or write the durable account.
+let o,readReal=()=>null,volatile=new URLSearchParams(location.search).has('fresh')||window.top!==window;
+try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin&&ref.searchParams.has('fresh'))volatile=true}}catch{}
+try{
+ if(volatile)throw Error('Bản thử tạm');
+ const raw=localStorage,prefix='mvs-10.25/q98/',account=()=>{try{return JSON.parse(raw.getItem(prefix+'qt444-tk77-v1')||'null')?.cur||null}catch{return null}},first=account();
+ const guard=()=>{if(account()!==first)throw Error('Hồ sơ đã đổi. Hãy trở về Đảo 08.')};
+ const key=k=>first?prefix+k:'q444-tbc-guest/'+k;
+ o={getItem:k=>{guard();return raw.getItem(key(k))},setItem:(k,v)=>{guard();raw.setItem(key(k),v)}};
+ if(first)readReal=()=>{guard();return JSON.parse(raw.getItem(prefix+'qt444-living-v1')||'null')?.tbcA144||null};
+ o.getItem('x');
+}catch{const m={};volatile=true;readReal=()=>null;o={getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=v}}}
+const kho=T.moKho(o,{realHunts:readReal}),day=T.dayGia(kho),it=matchMedia('(prefers-reduced-motion:reduce)');
 const U=p=>(T.HINH||{})['asset/'+p]||'asset/'+p,IM=(p,k='')=>`<img src="${U(p)}" class="${k}" alt="">`;
 const MA={mau:'#e2452b',sat:'#e09a3e',tinh:'#7cc8ea',anh:'#a5e23f'},CHO=['nv-linh','nv-dung'];
 const FORM={quai:'quai','qua-tai':'duy-quatai'};          // chỉ những dạng ĐÃ có hình duyệt
@@ -63,16 +70,31 @@ const giuCho=f=>{const y=$('.man')?.scrollTop||0;f();if($('.man'))$('.man').scro
 function ve_(k,h){man_=k;app.innerHTML=h;AM.nhac('xac-intro')}
 const loaNut=s=>`<button class="nho" data-loa aria-label="Âm thanh" style="${s.cai.nhac||s.cai.tieng?'':'filter:brightness(.55)'}">♪</button>`;
 const dauMan=(t,x='')=>`<div class="dau2"><button class="nho" data-di="chu" aria-label="Quay lại">‹</button><h2>${t}</h2>${x}</div>`;
-function trangChu(){const s=kho.doc();Do=s.deo;if(!s.bo[boChon])boChon='duy';const b=s.bo[boChon],loi=T.kiemBo(b,s.co,s.dang);
- ve_('chu',`<main class="man homeTeam"><div class="dau2" style="margin:0"><button class="nut tbcBack" data-tbc-return>Về Đảo 08</button><span class="xu" style="flex:1">${s.xu} Xu</span>${loaNut(s)}</div><div class="homeTeamGrid"><section class="homeTeamLeft"><h1 class="tieude">TIÊU BẢN <em>CHIẾN</em></h1><p class="duoi">Nuôi quái. Ghép cặp. Chiến đấu! <small class="tbcSaveNote">Xu và bộ bài riêng của Tiêu Bản Chiến.</small></p>
- <section class="batdauUX ${s.hoc?'daHoc':''}"><span>CHƠI THẾ NÀO?</span><div class="ba"><div><b>1</b><span>Nuôi quái</span></div><div><b>2</b><span>Dùng thẻ</span></div><div><b>3</b><span>Đấu quái</span></div></div><p>Mỗi bên có 12 máu bể. Sau 3 vòng, bên còn nhiều máu bể hơn thắng.</p><button class="nut xanh learnNow" data-hoc>${s.hoc?'HỌC LẠI CÁCH CHƠI':'BẮT ĐẦU HỌC CHƠI'}</button></section>
- <div class="ba">${Object.values(s.bo).map(x=>`<button class="bochon${x.id===boChon?' c':''}" data-bo="${x.id}" aria-pressed="${x.id===boChon}"><div class="the he-${NGUOI[x.nguoi].he}">${IM('tranh/'+DAI[x.id]+'.webp','t')}${IM(khung(NGUOI[x.nguoi].he),'k')}<span class="ten${x.ten.length>11?' dai':''}">${x.ten}</span>${IM('khung/hiem-2.webp','h')}</div></button>`).join('')}</div>
- <div class="motabo"><b>CHỌN ĐỘI:</b> ${({duy:'Duy: quái lớn nhanh, nhưng tốn máu bể.',linh:'Linh: làm đông quái địch để đánh chậm lại.',dung:'Dũng: xếp quái cạnh nhau để cả đội mạnh hơn.'})[b.id]} <details><summary>Điểm yếu</summary>${plain(b.yeu)}</details>${loi.length?`<br><span class="loi">${loi[0]}</span>`:''}</div>
- </section><section class="homeTeamRight">
- ${s.dangChoi?'<button class="nut xanh" data-tiep style="width:100%;margin-bottom:10px">CHƠI TIẾP TRẬN DỞ</button>':''}
- 
- ${BAN.map(x=>`<button class="ban1" data-ban="${x.id}" style="--n:url(${U('ban/nen-'+x.nen+'-ngang.webp')})" ${loi.length?'disabled':''}><span><b>${x.ten}</b><small>${x.doi} · ${BO[x.bo].ten}</small><small>${({'ca-phe':'Dễ nhất để học chơi.','tru-so':'Địch nuôi quái rất nhanh.','cho-mu':'Địch hay phá quái bạn.'})[x.id]||plain(x.y)}</small></span><strong>${['Dễ','Vừa','Khó'][x.kho]}</strong></button>`).join('')}
- <div class="bon"><button class="nut" data-di="bo">Bộ bài</button><button class="nut" data-di="rua">Rửa ảnh</button><button class="nut" data-di="sap">Cửa hàng</button><button class="nut" data-di="luat">Cách chơi</button></div></section></div></main>`)}
+// HOME only: a selected dossier and one selected arena, instead of six
+// oversized cards. The existing click routes own the actual game/save logic.
+let banChon444='ca-phe';
+const homeEsc444=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function trangChu(){
+ const s=kho.doc();Do=s.deo;if(!s.bo[boChon])boChon='duy';
+ const b=s.bo[boChon],loi=T.kiemBo(b,s.co,s.dang),saved=!!s.dangChoi;
+ const fresh=!s.hoc&&!saved&&!(s.thang||s.thua||s.hoaTran||Object.keys(NGUOI).some(k=>kho.soTran(k,s)>0)||Object.values(s.quen||{}).some(Number));
+ const arena=BAN.find(x=>x.id===banChon444)||BAN[0];banChon444=arena.id;
+ const teamNames={duy:'Duy',linh:'Linh',dung:'Dũng'},identity={duy:'Nuôi nhanh · đổi máu bể',linh:'Làm lạnh · phá nhịp địch',dung:'Ghép cặp · cộng sinh'};
+ const note=x=>['Dễ','Vừa','Khó'][x.kho]+' · '+x.doi;
+ const arenaPick='<label class="homeArena444" for="arena444"><small>BÀN ĐẤU</small><select id="arena444" aria-label="Chọn bàn đấu">'+BAN.map(x=>'<option value="'+homeEsc444(x.id)+'" '+(x.id===arena.id?'selected':'')+'>'+homeEsc444(x.ten)+'</option>').join('')+'</select><span id="arenaNote444">'+homeEsc444(note(arena))+'</span></label>';
+ const start='<button type="button" class="homeStart444" id="arenaStart444" data-ban="'+homeEsc444(arena.id)+'" '+(loi.length?'disabled':'')+'><span>'+(fresh?'Vào trận tập':'Bắt đầu trận')+'</span><i aria-hidden="true">›</i></button>';
+ const resume=saved?'<button type="button" class="homeStart444" data-tiep><span>Tiếp tục trận dở</span><i aria-hidden="true">›</i></button><details class="homeAlt444"><summary>Chọn trận khác</summary>'+arenaPick+start+'</details>':arenaPick+start;
+ ve_('chu','<main class="man homeCinema444"><header class="homeBar444"><button type="button" class="homeBack444" data-tbc-return>‹ Đảo 08</button><span class="homeMoney444">'+homeEsc444(s.xu)+' Xu</span>'+loaNut(s)+'</header>'+
+ '<div class="homeBody444"><section class="homeIntro444" aria-label="Tiêu Bản Chiến"><div class="homeBill444"><span class="homeKicker444">QUẬN 444 · ĐẤU Ủ DỊ THỂ</span><h1 class="homeTitle444">TIÊU BẢN <em>CHIẾN</em></h1><p>Nuôi quái. Ghép cặp. Chiến đấu.</p></div><div class="homeStage444" aria-hidden="true"><div class="stageStamp444">444</div><img class="stageHuman444" src="../choi/v10-private/team15/duy.png" alt=""><img class="stageLong444" src="../choi/long-mach444/long-mach-con0.png" alt=""><img class="stageMap444" src="../choi/long-mach444/map-loc0.png" alt=""><small class="stageSig444">DỊ THỂ · QUẬN 444</small></div></section>'+
+ '<section class="homePlay444" aria-label="Chuẩn bị trận"><div class="homeDeck444"><div class="homePortrait444">'+'<img src="../choi/portraits1421/'+homeEsc444(b.nguoi)+'.webp" alt="">'+'</div><div class="homeDeckInfo444"><small>ĐỘI CỦA BẠN</small><strong>'+homeEsc444(b.ten)+'</strong><p>'+homeEsc444(identity[b.id]||plain(b.manh))+'</p><div class="homeTeamPick444" role="group" aria-label="Chọn đội">'+Object.values(s.bo).map(x=>'<button type="button" data-bo="'+homeEsc444(x.id)+'" aria-pressed="'+(x.id===boChon)+'">'+homeEsc444(teamNames[x.id]||x.ten)+'</button>').join('')+'</div></div></div>'+
+ (loi.length?'<p class="homeInvalid444" role="status">'+homeEsc444(loi[0])+'</p>':'')+
+ '<div class="homeMatch444">'+resume+'</div>'+
+ (fresh&&!saved?'<p class="homeTraining444">Trận đầu có Quái hướng dẫn từng bước.</p>':'')+
+ '<nav class="homeUtility444" aria-label="Tiện ích"><button type="button" data-di="bo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 5l16 1-1 19-16-2zM3 7l1 16 13 3M9 9l9 1-1 9-9-1zM11 14l3-3 3 4-3 3z"/></svg>Bộ bài</button><button type="button" data-di="rua"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h17l2 15H4zM8 9l1 9 10-1 1-8zM10 15l3-3 4 4M15 10h2"/></svg>Rửa ảnh</button><button type="button" data-di="sap"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h22l-2 7H5zM6 12v12h16V12M9 5v7M15 5v7M19 5v7M10 24v-7h8v7"/></svg>Cửa hàng</button><button type="button" data-di="luat"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4h14l3 4v16H6zM20 4v5h3M9 12h11M9 16h9M9 20h8"/></svg>Cách chơi</button><button type="button" data-hoc><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14a10 10 0 1 1 4 8M4 14V5l6 4M12 9l7 5-7 5z"/></svg>'+(s.hoc?'Tập lại':'Tập thử')+'</button></nav>'+
+ '<details class="homeInfo444"><summary>Luật &amp; điểm yếu</summary><p>Mỗi bên có 12 máu bể. Sau 3 vòng, bên còn nhiều máu hơn thắng.</p><p>'+homeEsc444(b.ten)+': '+homeEsc444(plain(b.yeu))+'</p><p>Xu và bộ bài riêng của Tiêu Bản Chiến.</p></details></section></div></main>');
+ const select=$('#arena444');
+ if(select)select.onchange=()=>{const x=BAN.find(q=>q.id===select.value);if(!x)return;banChon444=x.id;const start=$('#arenaStart444');if(start)start.dataset.ban=x.id;const n=$('#arenaNote444');if(n)n.textContent=note(x)};
+}
 let nhap=null,loc='het';
 function manBo(){const s=kho.doc();if(!nhap||nhap.id!==boChon)nhap=T.chep(s.bo[boChon]);const dem={};nhap.la.forEach(i=>dem[i]=(dem[i]||0)+1);const loi=T.kiemBo(nhap,s.co,s.dang);
  const xep=(a,b)=>THE[a].phi-THE[b].phi||THE[a].ten.localeCompare(THE[b].ten,'vi'),cung=Object.keys(s.co).filter(i=>s.co[i]>0&&(!THE[i].nguoi||THE[i].nguoi===nhap.nguoi)&&(loc==='het'||THE[i].he===loc||THE[i].loai===loc)).sort(xep);
@@ -82,23 +104,11 @@ function manBo(){const s=kho.doc();if(!nhap||nhap.id!==boChon)nhap=T.chep(s.bo[b
  ${loi.length?`<p class="loi">${loi[0]}</p>`:'<p class="tot">Bộ bài sẵn sàng.</p>'}<div class="doi"><button class="nut" data-boreset>Về bộ gốc</button><button class="nut chinh" data-luubo ${loi.length?'disabled':''}>Lưu bộ</button></div>
  <h3 style="margin:20px 0 0">Thẻ đang có</h3><div class="loc">${[['het','Tất cả'],...Object.entries(HE).map(([k,v])=>[k,v.ten]),...Object.entries(LOAI)].map(([k,v])=>`<button data-loc="${k}" class="${loc===k?'c':''}">${v}</button>`).join('')}</div>
  <div class="luoi">${cung.map(i=>{const con=s.co[i]-(dem[i]||0);return `<button data-them="${i}" class="${con>0?'':'mo1'}" aria-label="Thêm ${THE[i].ten}">${the(i)}<span class="dem">${con}</span></button>`}).join('')}</div><p class="duoi">Chạm thẻ để thêm/bớt. Giữ lâu để xem tác dụng.</p></main>`)}
-const tui=s=>`<div class="tam tui"><span>Xu <i>${s.xu}</i></span><span>Giấy ảnh <i>${s.giay}</i></span><span>Hóa chất <i>${s.hoa}</i></span>${['com-suon-quy','ho-kim-giay','tay-troi'].map(k=>`<span>${THE[k].ten} <i>${s.tieu[k]||0}</i></span>`).join('')}${Object.keys(NGUOI).map(k=>`<span>Trận A ${NGUOI[k].ten} <i>${s.tran[k].length}/${T.CAN_A}</i></span>`).join('')}</div>`;
+const tui=s=>`<div class="tam tui"><span>Xu <i>${s.xu}</i></span><span>Giấy ảnh <i>${s.giay}</i></span><span>Hóa chất <i>${s.hoa}</i></span>${['com-suon-quy','ho-kim-giay','tay-troi'].map(k=>`<span>${THE[k].ten} <i>${s.tieu[k]||0}</i></span>`).join('')}${Object.keys(NGUOI).map(k=>`<span>Trận A ${NGUOI[k].ten} <i>${kho.soTran(k,s)}/${T.CAN_A}</i></span>`).join('')}</div>`;
 const theMon=id=>{if(id[0]!=='*')return the(id);const d=DANG[id.slice(1)],f=FORM[d.id],he=NGUOI[d.nguoi].he;return `<div class="the he-${he}">${IM('tranh/'+(he==='mau'?'dem-ri-mau':he==='tinh'?'nv-linh':'nv-dung')+'.webp','t')}${f?`<img src="${U('nguoi/'+f+'-idle.webp')}" alt="" style="position:absolute;left:14%;top:10%;width:72%;height:65%;object-fit:contain">`:'<div class="chohinh">CHỜ HÌNH DUYỆT</div>'}${IM(khung(he),'k')}<span class="ten">${d.ten}</span>${IM('khung/hiem-2.webp','h')}</div>`};
-function manRua(){const s=kho.doc();ve_('rua',`<main class="man">${dauMan('Phòng Rửa Ảnh')}<p class="duoi">Anh Dũng rửa Tiêu bản thành thẻ. Thẻ nhà thám hiểm cần ${T.CAN_A} trận hạng A cùng chính người đó.</p>${tui(s)}
+function manRua(){const s=kho.doc();ve_('rua',`<main class="man">${dauMan('Phòng Rửa Ảnh')}<p class="duoi">Thẻ nhà thám hiểm: ${T.CAN_A} kèo A đã kết thúc (thắng hoặc thua). Dẫn đội, đánh trúng và tham chiến ít nhất 30% trận.</p>${tui(s)}
  <div class="luoi">${Object.keys(T.CONG).map(id=>{const k=kho.kiem(id,s);return `<button data-mon="${id}"><div class="${k.ok||k.day?'':'mo1'}">${theMon(id)}</div><span class="dem">${k.day?'Đã có':k.ok?'Rửa được':'Còn thiếu'}</span></button>`}).join('')}</div>
- <details class="thu tam" ${moThu?'open':''}><summary>Bàn thử cho người kiểm (dữ liệu giả)</summary><div class="doi"><button class="nut" data-t="vt">Thêm vật tư</button><button class="nut" data-t="skin">Có đủ 3 dạng</button>
- ${Object.keys(NGUOI).map(k=>`<button class="nut" data-t="a:${k}">+1 trận A · ${NGUOI[k].ten}</button><button class="nut" data-t="19:${k}">Đặt 19/20 · ${NGUOI[k].ten}</button>`).join('')}
- <button class="nut" data-t="saihang">Gửi trận hạng B</button><button class="nut" data-t="lap">Gửi lặp trận cuối</button><button class="nut" data-t="truoc">Rớt mạng trước khi gửi</button><button class="nut" data-t="sau">Rớt mạng sau khi trừ</button><button class="nut" data-t="xoa">Xóa sổ thử</button></div><p class="tot" id="baothu">${baoThu}</p></details></main>`)}
-let baoThu='',moThu=false,tranCuoi=null;
-function thu(k){moThu=true;let r;const A=(ng,x={})=>kho.ghiTran(tranCuoi={id:T.maMoi('tran'),nguoi:ng,hang:'A',ket:'xong',thamGia:1,...x});
- if(k==='vt'){kho.sua(s=>{s.xu+=1000;s.giay+=10;s.hoa+=12;for(const q of ['com-suon-quy','ho-kim-giay','tay-troi'])s.tieu[q]=(s.tieu[q]||0)+3});r='Đã thêm vật tư giả.'}
- else if(k==='skin'){kho.sua(s=>s.skin=['duy:qua-tai','linh:hoa','dung:long']);r='Đã đánh dấu sở hữu 3 dạng.'}
- else if(k==='saihang')r=A('duy',{hang:'B'}).ly;
- else if(k==='lap'){if(!tranCuoi)r='Chưa có trận nào để gửi lặp.';else{const q=kho.ghiTran(tranCuoi);r=q.lap?'Trận này đã tính rồi, không cộng thêm.':q.ly||'Đã tính.'}}
- else if(k==='truoc'||k==='sau'){day.rot=k;r='Lần rửa kế tiếp sẽ rớt mạng một lần.'}
- else if(k==='xoa'){kho.xoa();nhap=null;Do=kho.doc().deo;r='Đã xóa sổ thử.'}
- else{const [m,ng]=k.split(':');if(m==='19'){kho.sua(s=>{s.tran[ng]=Array.from({length:19},(_,i)=>ng+'-gia-'+i)});r='Đã đặt 19/20.'}else{const q=A(ng);r=q.ok?`${NGUOI[ng].ten}: ${q.n}/20.`:q.ly}}
- baoThu=r;manRua()}
+ </main>`)}
 let veSau=null;
 function hopMon(id){const s=kho.doc(),k=kho.kiem(id,s),ma=T.maMoi('rua'),d=id[0]==='*'?DANG[id.slice(1)]:THE[id];
  const h=hop(`<div class="to">${theMon(id)}</div><h3>${T.tenMon(id)}</h3><p>${id[0]==='*'?d.chu:moTa(d)}</p><ul class="dk">${k.thieu.map(x=>`<li><span>${x.ten}</span><b class="${x.du?'du':'thieu'}">${Math.min(x.co,9999)}/${x.can}</b></li>`).join('')}</ul><p class="loi" id="bao"></p><div class="doi"><button class="nut" data-dong>Để sau</button><button class="nut chinh" id="rua" ${k.ok?'':'disabled'}>${k.day?'Đã có đủ':'Rửa ảnh'}</button></div>`);
@@ -200,10 +210,10 @@ let TOC=1;const PREP_SPEED=.65;let NV=null,S=null,tr=null,chon=null,ban=false,H=
 const ms=n=>ngu(it.matches?Math.min(n,60):n*nhanh),dur=n=>it.matches?1:n*(.35+nhanh*.65),banNay=()=>BAN.find(x=>x.id===tr.ban);
 function vaoTran(idBan){const b=BAN.find(x=>x.id===idBan),s=kho.doc();if(!b||T.kiemBo(s.bo[boChon],s.co,s.dang).length)return;
  // Veteran saves, resumed games and finished practice never get blocked by a new onboarding flag.
- if(!s.hoc&&!s.dangChoi&&!(s.thang||s.thua||Object.values(s.tran||{}).some(a=>a?.length)||Object.values(s.quen||{}).some(Number)))return vaoHoc(idBan);
+ if(!s.hoc&&!s.dangChoi&&!(s.thang||s.thua||s.hoaTran||Object.keys(NGUOI).some(k=>kho.soTran(k,s)>0)||Object.values(s.quen||{}).some(Number)))return vaoHoc(idBan);
  S=T.taoTran(s.bo[boChon],BO[b.bo],(Math.random()*2**31)|0);tr={ma:T.maMoi('tran'),ban:b.id,la:[...new Set(s.bo[boChon].la)]};luuTran();moBan();const cu=luot_;moHoi().then(ok=>ok&&chay([{k:'vong',n:1,s:S},{k:'luot',b:S.den,s:S}]).then(()=>{if(!S||cu!==luot_)return;ban=false;tiep()}))}
-function chuyenTiep(){const s=kho.doc();if(!s.dangChoi)return trangChu();const {S:q,...t}=s.dangChoi;S=q;tr=t;moBan();tiep()}
-const luuTran=()=>{if(tr?.hoc!=null)return;try{kho.sua(s=>{s.dangChoi=S&&S.xong==null?{S,...tr}:null})}catch{}};
+function chuyenTiep(){const s=kho.doc();if(!s.dangChoi)return trangChu();const {S:q,...t}=s.dangChoi;S=q;tr=t;if(S.xong!=null){trangChu();ketThuc();return}moBan();tiep()}
+const luuTran=()=>{if(tr?.hoc!=null)return;try{kho.sua(s=>{s.dangChoi=S&&(S.xong==null||!tr.tra)?{S,...tr}:null})}catch{}};
 const cho=()=>ngang()?CHO_N:CHO_D;
 function moBan(){Do=kho.doc().deo;man_='dau';chon=null;ban=false;lan={};nhanh=PREP_SPEED;luot_++;giu=[];SAN=null;giuDich=null;NV=null;
  app.innerHTML=`<main class="dau"><div id="c"></div><canvas id="hat"></canvas><section class="hud b1"></section><section class="hud b0"></section><section class="duoi_"></section><button class="het" data-het></button><button class="menu" data-thoat aria-label="Rời bàn">≡</button><button class="tocUX" data-toc aria-label="Đổi tốc độ hoạt ảnh" title="Đổi tốc độ hoạt ảnh">${TOC===1?'×1':'×2'}</button><section class="tay" aria-label="Hồ sơ trên tay"></section></main>`;const field=$('.dau');field.addEventListener('scroll',()=>{if(field.scrollTop||field.scrollLeft){field.scrollTop=0;field.scrollLeft=0}},{passive:true});boTri();ve();AM.nhac(banNay().nhac+(S.buoc==='xong'?'-hook':'-alt'))}
@@ -454,9 +464,12 @@ const SAU={
  async luot(e){if(e.b!==0)return;await ms(60)}
 };
 async function chay(es){const cu=luot_;for(const e of es){if(cu!==luot_)return;if(TR[e.k]&&SAN){await TR[e.k](e);if(cu!==luot_)return;scoreFight();S=e.s||S;continue}if(TRUOC[e.k])await TRUOC[e.k](e);if(cu!==luot_)return;S=e.s||S;ban=true;ve();if(SAU[e.k])await SAU[e.k](e)}if(cu===luot_&&SAN)await thuVe()}
-function ketThuc(){const thang=S.xong===0,b=banNay();let q='';if(!tr.tra){tr.tra=true;if(thang){const r=kho.thuong(tr.ma,tr.ban,tr.la||[]);if(r.ok)q=`<p class="tot">+${r.xu} Xu, +${r.giay} Giấy ảnh, +${r.hoa} Hóa chất, ${Object.keys(r.tieu).map(k=>'Tiêu bản '+THE[k].ten).join(', ')}</p>`}luuTran()}
- AM.keu(thang?'thang':'thua');AM.nhac('xac-intro');const h=hop(`<h3 style="font-size:46px;color:${thang?'#d7ff7a':'#ff7a5c'}">${thang?'Thắng rồi':S.xong==='hoa'?'Hòa':'Thua ván này'}</h3><p>${b.doi} · Máu bể của bạn ${S.ben[0].on} · Địch ${S.ben[1].on}</p><ul class="visao">${S.lich.map(l=>`<li class="${l.thang===0?'ta':'dc'}">Vòng ${l.vong}: ${l.thang===0?'mình thắng':l.thang===1?'địch thắng':'hòa'}. ${plain(l.ly[0]?.chu||'')}</li>`).join('')}</ul>${q}<div class="doi"><button class="nut" id="ve">Về</button><button class="nut chinh" id="lai">Chơi lại</button></div>`);
- h.addEventListener('click',e=>{if(e.target===h)e.stopImmediatePropagation()},true);$('#ve',h).onclick=()=>{luot_++;S=null;trangChu()};$('#lai',h).onclick=()=>vaoTran(tr.ban)}
+function ketThuc(){if(tr.hoc!=null)return xongHoc();const thang=S.xong===0,b=banNay();let q='';
+ if(!tr.tra){const r=kho.ketQua(tr.ma,tr.ban,S.xong,tr.la||[]);if(r.ok){tr.tra=true;
+  if(thang)q=`<p class="tot">+${r.xu} Xu, +${r.giay} Giấy ảnh, +${r.hoa} Hóa chất, ${Object.keys(r.tieu).map(k=>'Tiêu bản '+THE[k].ten).join(', ')}</p>`;
+ }else q='<p class="loi">Chưa lưu kết quả. Bấm Lưu lại trước khi rời.</p>';luuTran()}
+ AM.keu(thang?'thang':'thua');AM.nhac('xac-intro');const h=hop(`<h3 style="font-size:46px;color:${thang?'#d7ff7a':'#ff7a5c'}">${thang?'Thắng rồi':S.xong==='hoa'?'Hòa':'Thua ván này'}</h3><p>${b.doi} · Máu bể của bạn ${S.ben[0].on} · Địch ${S.ben[1].on}</p><ul class="visao">${S.lich.map(l=>`<li class="${l.thang===0?'ta':'dc'}">Vòng ${l.vong}: ${l.thang===0?'mình thắng':l.thang===1?'địch thắng':'hòa'}. ${plain(l.ly[0]?.chu||'')}</li>`).join('')}</ul>${q}<div class="doi"><button class="nut" id="ve">Về</button><button class="nut chinh" id="lai">${tr.tra?'Chơi lại':'Lưu lại'}</button></div>`);
+ h.addEventListener('click',e=>{if(e.target===h)e.stopImmediatePropagation()},true);$('#ve',h).onclick=()=>{luot_++;S=null;trangChu()};$('#lai',h).onclick=()=>{if(!tr.tra){h.remove();ketThuc();return}vaoTran(tr.ban)}}
 
 // ── Nhập liệu trong trận: chạm, kéo thả, bàn phím dùng chung một đường
 function toiCon(u){if(ban||S.den!==0||!SAN?.[u])return;xem=null;const a=ung().find(a=>a.den===u);if(a)return lamDi(a);const x=SAN[u];AM.keu('tha');if(H.some(a=>a.k==='tc'&&a.u===u)&&!(chon?.k==='tc'&&chon.u===u))chon={k:'tc',u};else{chon=null;xem=x.id[0]==='*'?`${tenX(x)} đang tự đánh: ${x.suc} Sức, ${x.ben} Bền.`:x.id}ve()}
@@ -478,7 +491,7 @@ addEventListener('pointerup',e=>{clearTimeout(giuL);const k=keo;keo=null;boKeo()
  if(U_.length&&U_[0].k!=='u'&&!U_[0].dich&&cao)return dungNgay();if(d&&U_.length){const [,b,o]=d.split(':').map(Number),a=U_.find(a=>a.k==='u'?b===0&&a.o===o:a.dich&&a.dich.b===b&&a.dich.o===o);if(a)return lamDi(a)}
  if(!(cao&&!U_.length))chon=null;ve()});
 addEventListener('pointercancel',()=>{clearTimeout(giuL);keo=null;boKeo();if(chon&&$('.dau')){chon=null;ve()}});
-app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){location.assign(new URL('../index.html?khach=1&v=1441',location.href));return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
+app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){location.assign(new URL('../index.html?khach=1'+(volatile?'&fresh=1':''),location.href));return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
  if($('.dau')){if(t('guide')){
  if(ban||S?.den!==0||tr?.hoc==null||S.xong!=null)return;
  const z=buocHoc();if(!z)return;if(z.den()==='[data-nuoi]'){const a=ung().find(v=>v.k==='nuoi'&&v.o===1);if(a)lamDi(a);return}
@@ -500,7 +513,7 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){locat
  if(t('bo2')){boChon=g('bo2');nhap=null;return manBo()}if(t('dang')){nhap.dang=g('dang');return giuCho(manBo)}
  if(t('bot')){nhap.la.splice(nhap.la.indexOf(g('bot')),1);return giuCho(manBo)}if(t('them')){const i=g('them'),co=kho.doc().co[i],d=nhap.la.filter(x=>x===i).length;if(nhap.la.length<20&&d<Math.min(co,THE[i].don?1:2))nhap.la.push(i);return giuCho(manBo)}
  if(t('loc')){loc=g('loc');return giuCho(manBo)}if(t('boreset')){nhap=T.chep(BO[boChon]);return giuCho(manBo)}if(t('luubo')){kho.sua(s=>s.bo[boChon]=nhap);nhap=null;return trangChu()}
- if(t('mon'))return hopMon(g('mon'));if(t('t'))return giuCho(()=>thu(g('t')))});
+ if(t('mon'))return hopMon(g('mon'))});
 addEventListener('contextmenu',e=>{const l=e.target.closest('[data-id]');e.preventDefault();if(l&&!$('.hop')){clearTimeout(giuL);keo=null;xemThe(l.dataset.id)}});
 addEventListener('keydown',e=>{AM.mo();const h=$('.hop');if(h){if(e.key==='Escape')h.querySelector('[data-dong]')?.click();else if(e.key==='Enter')$('#vongtiep',h)?.click();return}if(!$('.dau')||!S)return;
  if(e.key==='Escape'){chon=null;xem=null;ve()}else if(e.key==='e'||e.key==='E'){if(!ban&&S.den===0&&S.xong==null)lamDi(SAN?{k:'danh'}:{k:'thoi',giu:[...giu]})}else if(/^[1-8]$/.test(e.key)){const q=S.ben[0].tay[e.key-1];if(q)toi('tay:'+q.u)}else if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('.la')){e.preventDefault();toi(e.target.closest('.la').dataset.cho)}else if(e.key==='Enter'&&chon)dungNgay()});
