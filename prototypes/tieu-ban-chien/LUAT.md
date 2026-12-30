@@ -1,172 +1,178 @@
-# ĐẤU Ủ DỊ THỂ · luật bản thử (luật v2)
+# ĐẤU Ủ DỊ THỂ · luật bản thử (luật v3)
 
-Mọi con số là số thử. Đọc xong trang này là chơi được bằng giấy: in lá ở `in-the.html`, thêm 12 khối đếm Ổn định, khối đếm Dịch và khối đếm Chín.
+Mọi con số là số thử. Đọc trang này là chơi được bằng giấy: in lá ở `in-the.html`, thêm khối đếm Ổn định, Dịch, Chín và Nộ.
+
+## Sáu ý là đủ chơi
+
+1. **Thả.** Trả Dịch, thả dị thể vào ống. Mỗi vòng có 5, 7, 9 Dịch.
+2. **Ủ.** Mở bể thì +1 chín, trùng màu dịch thì +1 nữa. Dư 2 độ là biến dị.
+3. **Kề bên.** Mỗi vai tặng con sát bên một món quà. Trùng màu thì gấp đôi.
+4. **Can thiệp.** Mỗi bên 2 việc: giúp mình hoặc phá địch. Giữ nắp được một con.
+5. **Xổng.** Hai đàn tự đánh. Con đủ 2 Nộ thì được Tung! Con kề bên cắn theo.
+6. **Thắng.** Đàn còn nhiều Bền hơn thắng vòng. Bên thua mất: số vòng + số con còn đứng.
 
 ## Chuẩn bị
 
-1. Mỗi người chọn một nhà thám hiểm, một dạng biến hình và một bộ đúng 20 hồ sơ. Mỗi hồ sơ tối đa 2 lá, lá nhân vật 1 lá, ít nhất 8 lá Dị thể.
-2. Mỗi người có 12 Ổn định và 3 ống ủ xếp thành hàng. Dịch trong bể ban đầu theo hệ của nhà thám hiểm.
-3. Xáo bộ, rút 5 lá. Nếu tay có dưới 2 Dị thể giá từ 3 Dịch trở xuống thì đổi lá khác trong bộ cho đủ 2.
-4. Tung đồng xu xem ai đi trước. Trận có 3 vòng.
+- Bộ đúng 20 lá, mỗi lá tối đa 2 bản, lá nhân vật 1 bản, ít nhất 8 dị thể. Chọn một nhà thám hiểm và một dạng biến hình.
+- 12 Ổn định, 3 ống xếp hàng. Dịch trong bể ban đầu cùng màu nhà thám hiểm.
+- Rút 5 lá. Tay có dưới 2 dị thể giá từ 3 trở xuống thì đổi cho đủ 2. Tung đồng xu xem ai đi trước. Chơi 3 vòng.
 
 ## Một vòng
 
-**Nhận Dịch.** Vòng 1 được 5, vòng 2 được 7, vòng 3 được 9. Dịch dư chỉ giữ lại tối đa 2.
-**Rút.** Đầu vòng 2 và 3 rút 3 lá, người vừa thua vòng rút thêm 1. Tay tối đa 8 lá. Hết bộ thì thôi rút.
+**Đầu vòng:** nhận 5, 7, 9 Dịch, giữ được tối đa 2 Dịch dư. Từ vòng 2 rút 3 lá, bên vừa thua rút 4. Tay tối đa 8 lá.
 
-### 1. Ủ
-Hai người thay phiên, mỗi lần một việc, mỗi người tối đa 3 việc:
+### 1. Ủ: thay phiên, mỗi bên tối đa 3 việc
 
-- Trả Dịch, đặt một Dị thể ngửa vào ống trống. Con mới có 0 điểm Chín.
-- Nuôi: trả 1 Dịch, một con +1 Chín. Mỗi con một lần mỗi vòng.
-- Đổi dịch: trả 1 Dịch, đổi hệ dịch của cả bể. Mỗi vòng một lần.
-- Xong: thôi làm tới hết bước này.
+- Thả một dị thể vào ống trống.
+- Nuôi: 1 Dịch, một con +1 chín. Mỗi con một lần mỗi vòng.
+- Đổi dịch: 1 Dịch, đổi màu cả bể. Mỗi vòng một lần.
 
-### 2. Can thiệp
-Người đi sau ở bước Ủ đi trước ở bước này. Thay phiên, mỗi người tối đa 2 việc:
+### 2. Can thiệp: người đi sau ở bước Ủ đi trước, mỗi bên tối đa 2 việc
 
-- Chơi một lá Vật chất hoặc Hiện tượng. Mỗi vòng cả bàn chỉ có một Hiện tượng.
-- Úp một lá Bảo hộ. Mỗi người chỉ giữ một lá úp. Lần kế tiếp địch chơi lá **phá rối** (hoặc chiêu Thạch Anh) thì lật ra: đòn đó mất tác dụng, rồi làm phần còn lại trên lá Bảo hộ.
+- Dùng Vật chất hoặc Hiện tượng. Mỗi vòng cả sân chỉ một Hiện tượng.
+- Úp một Bảo hộ (mỗi bên một lá). Lần kế tiếp địch nhắm phá con mình hoặc phá cả bể mình, đòn đó mất tác dụng rồi làm phần còn lại trên lá.
 - Dùng chiêu nhà thám hiểm, mỗi vòng một lần.
-- Biến hình khi thanh của nhân vật đầy, cả trận một lần.
+- Biến hình khi thanh nhân vật đầy, cả trận một lần.
 
-Xong thì chọn **giữ nắp** tối đa 1 ống. Con bị giữ không ra sân, ở lại ủ tiếp. Nếu chỉ có một con thì không được giữ, trừ khi nhà thám hiểm đã nhảy vào sân.
+Xong thì chọn giữ nắp tối đa một con. Nó không ra sân, ở lại ủ tiếp. Chỉ có một con thì không giữ được, trừ khi nhà thám hiểm đã nhảy vào sân.
 
 ### 3. Xổng
-**Cộng Chín** cho mọi con: +1, thêm +1 nếu dịch cùng hệ với nó, thêm +1 nếu có Phòng Tối, trừ 1 nếu bị lạnh.
 
-| Chín so với số cần | Bậc | Chỉ số |
+Cộng chín: +1, trùng màu dịch +1, có Phòng Tối +1, bị lạnh −1.
+
+| Độ chín | Bậc | Chỉ số |
 |---|---|---|
-| Chưa đủ | Non | Nửa Sức, nửa Bền (làm tròn lên), chưa có bản năng |
+| Chưa đủ | Non | Nửa Sức, nửa Bền, làm tròn lên. Chưa có bản năng, không tích Nộ |
 | Đủ | Chín | Đủ số trên lá, có bản năng |
-| Dư từ 2 | Biến dị | +2 Sức, +2 Bền, thêm một bản năng theo dịch: Máu là Hút, Sắt là Lì, Tinh thể là Lạnh, Ảnh là Bay |
+| Dư từ 2 | Biến dị | +2 Sức, +2 Bền, ra sân có sẵn 1 Nộ, thêm bản năng theo dịch: Máu là Hút, Sắt là Lì, Tinh thể là Lạnh, Ảnh là Bay |
 
-**Thế đứng** (chỉ tính những con cùng ra sân, đứng sát nhau):
+**Quà kề bên,** chỉ tính hai con sát ống nhau và cùng ra sân:
 
-- Cùng hệ: con này +1 Bền cho con kia.
-- Cạnh con Đỡ: +1 Sức. Cạnh con có Rèn: +2 Bền.
-- Con Xa hoặc Đỡ đứng cạnh Chắn: địch không nhắm được nó khi Chắn đó còn sống.
-- Hai con Vồ cạnh nhau: nhịp đầu mỗi con +1 sát thương.
+| Vai | Nhịp ra tay | Đánh ai | Tặng con kề bên | Tung! |
+|---|---|---|---|---|
+| Vồ | 4 | Nhanh nhất, cắn con yếu nhất. | đòn đầu +2 | Vồ Mồi: Cắn một con, gấp đôi Sức, bỏ qua Chắn. |
+| Xa | 3 | Bắn con mạnh nhất. | +1 Nộ | Xuyên Hàng: Đủ Sức lên một con, nửa Sức lên các con kia. |
+| Lũ | 3 | Cắn hai phát, mỗi phát nửa Sức. | +1 Sức | Tràn Bầy: Cả đàn địch chịu nửa Sức + 1. |
+| Đỡ | 2 | Vá con bị thương. | +1 Sức, +1 Bền | Cấp Cứu: Một con mình đầy Bền lại, +2 Sức. |
+| Chắn | 1 | Địch phải đánh nó trước. | +2 Bền | Dựng Khiên: Cả đàn chặn được một đòn. |
 
-**Lúc mở bể:** Bóng làm trước, Nuốt làm sau. Con biến dị có sẵn 1 Nộ.
+Hai con trùng màu thì mọi quà trong bảng gấp đôi. Quà Nộ chỉ có tác dụng với con đã chín.
 
-**Đánh theo nhịp**, tối đa 8 nhịp. Người đi sau ở bước Ủ được chọn trước và thắng khi hai con cùng tốc độ. Mỗi nhịp:
+**Đánh theo nhịp,** tối đa 8 nhịp. Người đi sau ở bước Ủ chọn trước và thắng khi hai con cùng tốc độ.
 
-1. Lần lượt từng người được làm bao nhiêu tùy ý trong hai việc: tung tuyệt chiêu của con đủ 2 Nộ, và cho nhà thám hiểm ra tay (1 Dịch, một lần mỗi vòng, không dùng được nếu nhà thám hiểm đang đứng trong sân). Rồi nói "đánh".
-2. Mọi con còn sống tự đánh, nhịp ra tay lớn đi trước (bảng Vai). Cùng tốc độ và cùng bên thì ống trái trước.
-3. Con lạnh lỡ nhịp đầu của nó rồi hết lạnh.
+1. Mỗi bên được Tung! bằng con đủ 2 Nộ, và cho nhà thám hiểm ra tay (1 Dịch, một lần mỗi vòng, không dùng được khi đang đứng trong sân).
+2. Mọi con còn sống tự đánh, nhịp lớn đi trước.
+3. Con lạnh lỡ một nhịp rồi hết lạnh.
 
-**Chọn ai để đánh:** có Chắn thì phải đánh Chắn gần nhất. Con có Bay bỏ qua Chắn. Không có Chắn thì Vồ nhắm con ít Bền nhất, Xa nhắm con nhiều Sức nhất, còn lại nhắm con đứng gần nhất. Bằng nhau thì ống trái.
+**Cắn theo:** sau khi một con Tung!, từng con kề bên còn sống và không lạnh cắn thêm một phát bằng Sức của nó (Lũ thì nửa Sức). Nhắm cùng con địch nếu nó còn sống.
 
-**Khắc hệ:** Sắt khắc Máu, Máu khắc Tinh thể, Tinh thể khắc Ảnh, Ảnh khắc Sắt. Đánh con bị khắc +1 sát thương.
+**Chọn mục tiêu:** có Chắn thì đánh Chắn gần nhất, trừ con có Bay. Không có Chắn thì Vồ nhắm con ít Bền nhất, Xa nhắm con nhiều Sức nhất, còn lại nhắm con gần nhất. Bằng nhau thì ống trái.
 
-**Nộ:** con đã chín +1 Nộ mỗi lần đánh hoặc vá trong nhịp, +1 mỗi lần trúng đòn mà còn sống. Tối đa 2. Mỗi con tung tuyệt chiêu một lần mỗi vòng. Con non không có Nộ.
+**Màu khắc nhau:** Sắt khắc Máu, Máu khắc Tinh thể, Tinh thể khắc Ảnh, Ảnh khắc Sắt. Đánh trúng màu mình khắc: +1 sát thương.
+
+**Nộ:** con đã chín +1 mỗi lần đánh, vá, hoặc trúng đòn mà còn sống. Tối đa 2. Mỗi con Tung! một lần mỗi vòng.
 
 ### 4. Tính vòng
-Hết một bên, hoặc hết 8 nhịp, thì dừng. Bên có **tổng Bền còn lại** cao hơn thắng vòng.
 
-- Bên thua mất Ổn định bằng **số thứ tự của vòng + số con thắng còn đứng**. Con đang giữ nắp của bên thua chậm Chín 1.
-- Hòa thì mỗi bên mất 1.
-- Mọi con đã ra sân bị bỏ. Con giữ nắp ở lại vòng sau.
-- Bên thắng đi trước vòng sau. Hòa thì đổi người đi trước.
+Hết một bên hoặc hết 8 nhịp thì dừng. Bên có tổng Bền còn lại cao hơn thắng. Bên thua mất Ổn định bằng số thứ tự của vòng + số con thắng còn đứng. Hòa thì mỗi bên mất 1. Con đã ra sân bị bỏ, con giữ nắp ở lại. Bên thắng đi trước vòng sau.
 
-Ai về 0 Ổn định là thua ngay. Hết vòng 3, ai còn nhiều Ổn định hơn thắng. Bằng nhau là hòa.
+Về 0 Ổn định là thua ngay. Hết vòng 3, ai còn nhiều hơn thắng.
+
+## Chiều sâu nằm ở đâu
+
+- **Xếp chỗ:** ống giữa nhận và cho hai lần quà. Để ai ở đó?
+- **Chọn hàng xóm:** con cắn theo mạnh thì mỗi cú Tung! thành hai, ba phát.
+- **Canh giờ:** Tung! sớm để hạ một con, hay chờ cho đủ đồng đội cắn theo?
+- **Để dành:** giữ nắp con lớn thì vòng này yếu, vòng sau mạnh.
+- **Rình nhau:** Bảo hộ úp, chờ địch phá rồi phản lại.
+
+`tests/chieu-sau.cjs` cho máy đấu máy cùng một bộ bài để đo từng quyết định đáng bao nhiêu.
 
 ## Bảng tra
 
 | Mã | Tên | Hệ | Vai | Dịch | Chín | Non | Chín | Biến dị | Bản năng |
 |---|---|---|---|---|---|---|---|---|---|
-| TBC-001 | Ma Lon | Sắt | Lũ | 1 | 1 | 1/3 | 1/6 | 3/8 | Lì |
-| TBC-002 | Chó Sắt | Sắt | Vồ | 2 | 1 | 2/4 | 3/7 | 5/9 | · |
-| TBC-003 | Cua Rác | Sắt | Chắn | 2 | 1 | 2/4 | 3/7 | 5/9 | Sinh |
-| TBC-004 | Kim Tuyến | Sắt | Xa | 3 | 2 | 1/4 | 2/8 | 4/10 | Gai |
-| TBC-005 | Cua Kìm Sắt | Sắt | Chắn | 3 | 2 | 2/5 | 3/10 | 5/12 | Gai |
-| TBC-006 | Búa Rèn | Sắt | Đỡ | 4 | 2 | 2/5 | 3/9 | 5/11 | Rèn |
-| TBC-007 | Mai Sắt | Sắt | Chắn | 4 | 3 | 2/7 | 4/13 | 6/15 | Lì |
-| TBC-008 | Xe Máy Quỷ | Sắt | Vồ | 5 | 3 | 3/5 | 6/10 | 8/12 | Lì |
-| TBC-012 | Bánh Mì Răng | Máu | Lũ | 1 | 1 | 2/4 | 3/7 | 5/9 | · |
-| TBC-013 | Đỉa Hút | Máu | Vồ | 3 | 2 | 1/4 | 2/8 | 4/10 | Hút |
-| TBC-014 | Vồ Mái Tôn | Máu | Vồ | 3 | 1 | 2/4 | 3/7 | 5/9 | · |
-| TBC-015 | Rết Ngàn Đốt | Máu | Lũ | 4 | 2 | 3/4 | 5/8 | 7/10 | Nổ |
-| TBC-016 | Hoa Huyết | Máu | Chắn | 5 | 3 | 2/5 | 3/9 | 5/11 | Ăn xác |
-| TBC-017 | Mồm Cống | Máu | Vồ | 7 | 4 | 3/6 | 6/11 | 8/13 | Nuốt |
-| TBC-023 | Diều Đứt | Tinh thể | Vồ | 2 | 1 | 1/4 | 2/7 | 4/9 | Bay |
-| TBC-024 | Sứa Nhiễu | Tinh thể | Chắn | 2 | 1 | 1/5 | 1/9 | 3/11 | Lạnh |
-| TBC-025 | Lộc Thủy | Tinh thể | Xa | 3 | 2 | 1/5 | 2/10 | 4/12 | Lạnh |
-| TBC-026 | Kẻ Phản Chiếu | Tinh thể | Vồ | 4 | 2 | 2/6 | 3/11 | 5/13 | Đập băng |
-| TBC-027 | Cá Trê Điện | Tinh thể | Xa | 4 | 2 | 2/5 | 4/10 | 6/12 | Đập băng |
-| TBC-028 | Ma Áo Mưa | Tinh thể | Đỡ | 5 | 3 | 3/7 | 6/14 | 8/16 | Lạnh |
-| TBC-035 | Bào Tử B3 | Ảnh | Đỡ | 1 | 1 | 1/4 | 2/7 | 4/9 | Sinh |
-| TBC-036 | Dơi Ăng-ten | Ảnh | Xa | 2 | 1 | 2/4 | 3/8 | 5/10 | Bay |
-| TBC-037 | Cột Mặt | Ảnh | Chắn | 3 | 2 | 2/5 | 4/9 | 6/11 | Sinh |
-| TBC-038 | Loa Phường | Ảnh | Đỡ | 3 | 2 | 2/5 | 4/10 | 6/12 | Loa |
-| TBC-039 | Nhiễu Tần Số | Ảnh | Đỡ | 3 | 1 | 2/4 | 3/8 | 5/10 | Lì |
-| TBC-040 | Bóng Rơi | Ảnh | Vồ | 4 | 2 | 2/5 | 3/10 | 5/12 | Bóng |
-| TBC-041 | Thiên Nhãn | Ảnh | Xa | 6 | 3 | 3/6 | 6/12 | 8/14 | Loa |
-| TBC-048 | Hổ Kim Giây | Sắt | Vồ | 5 | 3 | 2/5 | 4/10 | 6/12 | Bay |
-| TBC-049 | Cơm Sườn Quỷ | Máu | Đỡ | 4 | 2 | 2/5 | 3/10 | 5/12 | Hút |
-| TBC-050 | Tay Trời Lộn Ngược | Tinh thể | Xa | 6 | 3 | 3/5 | 5/10 | 7/12 | Bay, Lạnh |
-| TBC-051 | QUÁI! lêDUY | Máu | Vồ | 6 | 3 | 3/5 | 6/10 | 8/12 | Hút |
-| TBC-052 | Phương Linh | Tinh thể | Xa | 6 | 3 | 2/6 | 4/11 | 6/13 | Lạnh |
-| TBC-053 | Khứa Dũng | Ảnh | Đỡ | 6 | 3 | 2/5 | 4/10 | 6/12 | Loa |
+| TBC-001 | Ma Lon | Sắt | Lũ | 1 | 1 | 1/5 | 1/9 | 3/11 | Lì |
+| TBC-002 | Chó Sắt | Sắt | Vồ | 2 | 1 | 2/6 | 3/11 | 5/13 | · |
+| TBC-003 | Cua Rác | Sắt | Chắn | 2 | 1 | 2/6 | 3/11 | 5/13 | Sinh |
+| TBC-004 | Kim Tuyến | Sắt | Xa | 3 | 2 | 1/6 | 2/12 | 4/14 | Gai |
+| TBC-005 | Cua Kìm Sắt | Sắt | Chắn | 3 | 2 | 2/8 | 3/15 | 5/17 | Gai |
+| TBC-006 | Búa Rèn | Sắt | Đỡ | 4 | 2 | 2/7 | 3/14 | 5/16 | Rèn |
+| TBC-007 | Mai Sắt | Sắt | Chắn | 4 | 3 | 2/10 | 4/20 | 6/22 | Lì |
+| TBC-008 | Xe Máy Quỷ | Sắt | Vồ | 5 | 3 | 3/8 | 6/15 | 8/17 | Lì |
+| TBC-012 | Bánh Mì Răng | Máu | Lũ | 1 | 1 | 2/5 | 3/10 | 5/12 | · |
+| TBC-013 | Đỉa Hút | Máu | Vồ | 3 | 2 | 1/6 | 2/12 | 4/14 | Hút |
+| TBC-014 | Vồ Mái Tôn | Máu | Vồ | 3 | 1 | 2/5 | 3/10 | 5/12 | · |
+| TBC-015 | Rết Ngàn Đốt | Máu | Lũ | 4 | 2 | 3/6 | 5/11 | 7/13 | Nổ |
+| TBC-016 | Hoa Huyết | Máu | Chắn | 5 | 3 | 2/7 | 3/14 | 5/16 | Ăn xác |
+| TBC-017 | Mồm Cống | Máu | Vồ | 7 | 4 | 3/9 | 6/17 | 8/19 | Nuốt |
+| TBC-023 | Diều Đứt | Tinh thể | Vồ | 2 | 1 | 1/6 | 2/11 | 4/13 | Bay |
+| TBC-024 | Sứa Nhiễu | Tinh thể | Chắn | 2 | 1 | 1/7 | 1/14 | 3/16 | Lạnh |
+| TBC-025 | Lộc Thủy | Tinh thể | Xa | 3 | 2 | 1/8 | 2/15 | 4/17 | Lạnh |
+| TBC-026 | Kẻ Phản Chiếu | Tinh thể | Vồ | 4 | 2 | 2/9 | 3/17 | 5/19 | Đập băng |
+| TBC-027 | Cá Trê Điện | Tinh thể | Xa | 4 | 2 | 2/8 | 4/15 | 6/17 | Đập băng |
+| TBC-028 | Ma Áo Mưa | Tinh thể | Đỡ | 5 | 3 | 4/11 | 7/21 | 9/23 | Lạnh |
+| TBC-035 | Bào Tử B3 | Ảnh | Đỡ | 1 | 1 | 1/6 | 2/12 | 4/14 | Sinh |
+| TBC-036 | Dơi Ăng-ten | Ảnh | Xa | 2 | 1 | 2/7 | 3/13 | 5/15 | Bay |
+| TBC-037 | Cột Mặt | Ảnh | Chắn | 3 | 2 | 2/8 | 4/15 | 6/17 | Sinh |
+| TBC-038 | Loa Phường | Ảnh | Đỡ | 3 | 2 | 2/8 | 4/16 | 6/18 | Loa |
+| TBC-039 | Nhiễu Tần Số | Ảnh | Đỡ | 3 | 1 | 2/6 | 3/12 | 5/14 | Lì |
+| TBC-040 | Bóng Rơi | Ảnh | Vồ | 4 | 2 | 2/8 | 3/15 | 5/17 | Bóng |
+| TBC-041 | Thiên Nhãn | Ảnh | Xa | 6 | 3 | 3/10 | 6/19 | 8/21 | Loa |
+| TBC-048 | Hổ Kim Giây | Sắt | Vồ | 5 | 3 | 2/8 | 4/15 | 6/17 | Bay |
+| TBC-049 | Cơm Sườn Quỷ | Máu | Đỡ | 4 | 2 | 2/8 | 3/15 | 5/17 | Hút |
+| TBC-050 | Tay Trời Lộn Ngược | Tinh thể | Xa | 6 | 3 | 3/8 | 5/15 | 7/17 | Bay, Lạnh |
+| TBC-051 | QUÁI! lêDUY | Máu | Vồ | 6 | 3 | 3/8 | 6/15 | 8/17 | Hút |
+| TBC-052 | Phương Linh | Tinh thể | Xa | 6 | 3 | 2/9 | 4/17 | 6/19 | Lạnh |
+| TBC-053 | Khứa Dũng | Ảnh | Đỡ | 6 | 3 | 2/8 | 4/15 | 6/17 | Loa |
 
-| Mã | Tên | Loại | Hệ | Dịch | Chọn | Tác dụng |
-|---|---|---|---|---|---|---|
-| TBC-009 | Vá Tôn | Vật chất | Sắt | 1 | con mình | Một con mình +3 Bền. |
-| TBC-010 | Phá Gỉ | Vật chất | Sắt | 2 | · | Gỡ bảo hộ của địch, đổi dịch bể địch thành Sắt. |
-| TBC-011 | Mái Sập | Bảo hộ | Sắt | 2 | · | Chặn lần phá rối kế tiếp. Con chín nhất của kẻ phá chậm 1. |
-| TBC-018 | Xé | Vật chất | Máu | 1 | con mình | Mất 1 Ổn định. Một con mình chín thêm 2. |
-| TBC-019 | Đổi Máu | Vật chất | Máu | 1 | · | Mất 1 Ổn định, rút 2 hồ sơ. |
-| TBC-020 | Quét Ngang | Vật chất | Máu | 4 | · | Khuấy bể địch: mọi con chậm chín 1. |
-| TBC-021 | Răng Dưới Cống | Bảo hộ | Máu | 2 | · | Chặn lần phá rối kế tiếp. Kẻ phá mất 1 Ổn định. |
-| TBC-022 | Đêm Rỉ Máu | Hiện tượng | Máu | 2 | · | Vòng này: mọi con hai bên +2 Sức, −1 Bền. |
-| TBC-029 | Mũi Tên Lạnh | Vật chất | Tinh thể | 1 | con địch | Làm lạnh một con địch: chín chậm 1, xổng ra lỡ nhịp đầu. |
-| TBC-030 | Vỡ Vụn | Vật chất | Tinh thể | 2 | con địch | Một con địch −2 Bền. Đang lạnh thì −4. |
-| TBC-031 | Màn Thạch Anh | Vật chất | Tinh thể | 2 | con mình | Che một con mình: miễn phá rối, chặn đòn đầu. |
-| TBC-032 | Cơn Giá | Vật chất | Tinh thể | 4 | · | Làm lạnh mọi con địch. |
-| TBC-033 | Kính Băng | Bảo hộ | Tinh thể | 2 | · | Chặn lần phá rối kế tiếp. Con mạnh nhất của kẻ phá bị lạnh. |
-| TBC-034 | Mưa Pha Lê | Hiện tượng | Tinh thể | 2 | · | Vòng này: hai bể thành dịch Tinh thể, con đang lạnh −2 Bền. |
-| TBC-042 | Phóng To | Vật chất | Ảnh | 2 | con mình | Một con mình +2 Sức, +1 Bền. |
-| TBC-043 | Rửa Ảnh | Vật chất | Ảnh | 2 | · | Rút 2 hồ sơ. |
-| TBC-044 | Cháy Sáng | Vật chất | Ảnh | 2 | con địch | Đổi chỗ con địch này với ống bên phải nó, phá thế đứng. |
-| TBC-045 | Chụp Chồng | Vật chất | Ảnh | 3 | con mình | Thêm một bản sao còn non của một con mình vào ống trống. |
-| TBC-046 | Đèn Chớp | Bảo hộ | Ảnh | 2 | · | Chặn lần phá rối kế tiếp, mình rút 1. |
-| TBC-047 | Phòng Tối | Hiện tượng | Ảnh | 2 | · | Vòng này: mọi con hai bên chín thêm 1. |
+| Mã | Tên | Loại | Hệ | Dịch | Tác dụng |
+|---|---|---|---|---|---|
+| TBC-009 | Vá Tôn | Vật chất | Sắt | 1 | Một con mình +3 Bền. |
+| TBC-010 | Phá Gỉ | Vật chất | Sắt | 2 | Gỡ Bảo hộ địch. Bể địch thành dịch Sắt. |
+| TBC-011 | Mái Sập | Bảo hộ | Sắt | 2 | Chặn một lần phá. Con chín nhất của địch −1 chín. |
+| TBC-018 | Xé | Vật chất | Máu | 1 | Mất 1 Ổn định. Một con mình +2 chín. |
+| TBC-019 | Đổi Máu | Vật chất | Máu | 1 | Mất 1 Ổn định, rút 2 lá. |
+| TBC-020 | Quét Ngang | Vật chất | Máu | 4 | Cả bể địch −1 chín. |
+| TBC-021 | Răng Dưới Cống | Bảo hộ | Máu | 2 | Chặn một lần phá. Địch mất 1 Ổn định. |
+| TBC-022 | Đêm Rỉ Máu | Hiện tượng | Máu | 2 | Vòng này mọi con +2 Sức, −1 Bền. |
+| TBC-029 | Mũi Tên Lạnh | Vật chất | Tinh thể | 1 | Một con địch bị lạnh: −1 chín, lỡ nhịp đầu. |
+| TBC-030 | Vỡ Vụn | Vật chất | Tinh thể | 2 | Một con địch −2 Bền. Đang lạnh thì −4. |
+| TBC-031 | Màn Thạch Anh | Vật chất | Tinh thể | 2 | Che một con mình: không bị phá, chặn đòn đầu. |
+| TBC-032 | Cơn Giá | Vật chất | Tinh thể | 4 | Làm lạnh cả bể địch. |
+| TBC-033 | Kính Băng | Bảo hộ | Tinh thể | 2 | Chặn một lần phá. Con mạnh nhất của địch bị lạnh. |
+| TBC-034 | Mưa Pha Lê | Hiện tượng | Tinh thể | 2 | Hai bể thành Tinh thể. Con lạnh −2 Bền. |
+| TBC-042 | Phóng To | Vật chất | Ảnh | 2 | Một con mình +2 Sức, +1 Bền. |
+| TBC-043 | Rửa Ảnh | Vật chất | Ảnh | 2 | Rút 2 lá. |
+| TBC-044 | Cháy Sáng | Vật chất | Ảnh | 2 | Đẩy một con địch sang ống bên phải nó. |
+| TBC-045 | Chụp Chồng | Vật chất | Ảnh | 3 | Chép một con mình sang ống trống. |
+| TBC-046 | Đèn Chớp | Bảo hộ | Ảnh | 2 | Chặn một lần phá, rút 1 lá. |
+| TBC-047 | Phòng Tối | Hiện tượng | Ảnh | 2 | Vòng này mọi con +1 chín. |
 
 ### Ba bộ mẫu
 
-- **Máu và Răng** (QUÁI! lêDUY, dạng Hóa Quái): Bánh Mì Răng ×2, Chó Sắt ×2, Xé ×2, Vồ Mái Tôn ×2, Đỉa Hút ×2, Đổi Máu ×2, Rết Ngàn Đốt ×2, Răng Dưới Cống ×1, Đêm Rỉ Máu ×1, Quét Ngang ×1, Hoa Huyết ×1, Mồm Cống ×1, Xe Máy Quỷ ×1.
-- **Sương Thạch Anh** (Phương Linh, dạng Tiên Nữ F): Sứa Nhiễu ×2, Diều Đứt ×2, Mũi Tên Lạnh ×2, Vỡ Vụn ×2, Lộc Thủy ×2, Kính Băng ×1, Màn Thạch Anh ×1, Cá Trê Điện ×2, Kẻ Phản Chiếu ×2, Cơn Giá ×1, Mưa Pha Lê ×1, Ma Áo Mưa ×2.
-- **Hồ Sơ Dị Thể** (Khứa Dũng, dạng Thợ Săn Khung Hình): Bào Tử B3 ×2, Dơi Ăng-ten ×2, Cua Rác ×1, Cột Mặt ×2, Kim Tuyến ×1, Loa Phường ×2, Phóng To ×1, Vá Tôn ×1, Rửa Ảnh ×1, Đèn Chớp ×1, Phòng Tối ×1, Cua Kìm Sắt ×1, Bóng Rơi ×1, Chụp Chồng ×1, Mai Sắt ×1, Thiên Nhãn ×1.
+- **Máu và Răng** (QUÁI! lêDUY, Hóa Quái): Bánh Mì Răng ×2, Chó Sắt ×2, Xé ×2, Vồ Mái Tôn ×2, Đỉa Hút ×2, Đổi Máu ×2, Rết Ngàn Đốt ×2, Răng Dưới Cống ×1, Đêm Rỉ Máu ×1, Quét Ngang ×1, Hoa Huyết ×1, Mồm Cống ×1, Xe Máy Quỷ ×1.
+- **Sương Thạch Anh** (Phương Linh, Tiên Nữ F): Sứa Nhiễu ×2, Diều Đứt ×2, Mũi Tên Lạnh ×2, Vỡ Vụn ×2, Lộc Thủy ×2, Kính Băng ×1, Màn Thạch Anh ×1, Cá Trê Điện ×2, Kẻ Phản Chiếu ×2, Cơn Giá ×1, Mưa Pha Lê ×1, Ma Áo Mưa ×2.
+- **Hồ Sơ Dị Thể** (Khứa Dũng, Thợ Săn Khung Hình): Bào Tử B3 ×2, Dơi Ăng-ten ×2, Cua Rác ×1, Cột Mặt ×2, Kim Tuyến ×1, Loa Phường ×2, Phóng To ×1, Vá Tôn ×1, Rửa Ảnh ×1, Đèn Chớp ×1, Phòng Tối ×1, Cua Kìm Sắt ×1, Bóng Rơi ×1, Chụp Chồng ×1, Mai Sắt ×1, Thiên Nhãn ×1.
 
 ### Nhà thám hiểm
 
-- **QUÁI! lêDUY**, bể khởi đầu hệ Máu. Thanh Máu cần 5 (Mất Ổn định hay con mình chết: +1). Chiêu **Cắn Răng** (0 Dịch): Mất 1 Ổn định. Một con mình chín thêm 1, +1 Sức. Ra tay **Trảo Huyết**: Quái lao vào cào một con: 3 sát thương, bỏ qua Chắn. Dạng: **Hóa Quái** (Vòng này QUÁI! lêDUY tự nhảy vào sân: 4 Sức, 8 Bền.) **Quá Tải** (Mất 1 Ổn định. Vòng này Duy nhảy vào sân: 6 Sức, 6 Bền, chết thì Nổ.)
-- **Phương Linh**, bể khởi đầu hệ Tinh thể. Thanh Sương cần 3 (Mỗi lần làm lạnh một con: +1). Chiêu **Thạch Anh** (1 Dịch): Làm lạnh một con địch. Ra tay **Tên Thạch Anh**: Một con địch chịu 1 sát thương và lỡ nhịp này. Dạng: **Tiên Nữ F** (Làm lạnh mọi con địch. Che mọi con mình.) **Dạng Lửa** (Con địch đang lạnh −4 Bền. Con mình +1 Sức.)
-- **Khứa Dũng**, bể khởi đầu hệ Ảnh. Thanh Hồ sơ cần 5 (Mỗi loài mới xuất hiện trong hai bể: +1). Chiêu **Bấm Máy** (0 Dịch): Rút 1 hồ sơ. Một con mình +2 Bền. Ra tay **Bắt Khoảnh Khắc**: Một con đã chín của mình đầy Nộ và +1 Sức. Dạng: **Thợ Săn Khung Hình** (Mọi con mình chín thêm 1. Rút 2 hồ sơ.) **Dạng Rồng** (Mọi con mình +2 Sức, +1 Bền.)
+- **QUÁI! lêDUY**, bể khởi đầu hệ Máu. Thanh Máu cần 5 (Mất Ổn định hoặc con mình chết: +1). Cắn Răng (0 Dịch): Mất 1 Ổn định. Một con mình +1 chín, +1 Sức. Ra tay, Trảo Huyết: Quái cào một con: 3 sát thương. Biến hình: Hóa Quái (Vòng này Quái nhảy vào sân: 4 Sức, 12 Bền.) hoặc Quá Tải (Mất 1 Ổn định. Vào sân: 6 Sức, 9 Bền, chết thì Nổ.)
+- **Phương Linh**, bể khởi đầu hệ Tinh thể. Thanh Sương cần 3 (Làm lạnh một con: +1). Thạch Anh (1 Dịch): Làm lạnh một con địch. Ra tay, Tên Thạch Anh: Một con địch mất 1 Bền, lỡ nhịp này. Biến hình: Tiên Nữ F (Làm lạnh cả bể địch, che cả bể mình.) hoặc Dạng Lửa (Con địch lạnh −4 Bền. Cả bể mình +1 Sức.)
+- **Khứa Dũng**, bể khởi đầu hệ Ảnh. Thanh Hồ sơ cần 5 (Loài mới xuất hiện: +1). Bấm Máy (0 Dịch): Rút 1 lá. Một con mình +2 Bền. Ra tay, Bắt Khoảnh Khắc: Một con mình đầy Nộ, +1 Sức. Biến hình: Thợ Săn Khung Hình (Cả bể mình +1 chín. Rút 2 lá.) hoặc Dạng Rồng (Cả bể mình +2 Sức, +1 Bền.)
 
 ### Bản năng
 
-- **Lì**: Chặn đòn đầu tiên.
-- **Hút**: Đánh bao nhiêu hồi bấy nhiêu.
-- **Gai**: Ai lại gần đánh nó thì chịu 1.
-- **Lạnh**: Con bị nó đánh lỡ một nhịp.
-- **Nổ**: Lúc chết gây 2 sát thương lên con gần nhất.
-- **Sinh**: Lúc chết để lại một con 2/2.
-- **Rèn**: Con kề bên +2 Bền.
-- **Loa**: Cả đàn +1 Sức.
-- **Ăn xác**: Mỗi con khác chết: +1 Sức, +1 Bền.
-- **Nuốt**: Lúc xổng: nuốt con còn non yếu nhất bên địch.
-- **Bay**: Bỏ qua Chắn.
-- **Bóng**: Lúc xổng: Sức bằng con mạnh nhất trên sân.
-- **Đập băng**: Gấp đôi sát thương lên con đang lạnh.
-
-### Vai và tuyệt chiêu
-
-| Vai | Nhịp ra tay | Cách đánh | Tuyệt chiêu |
-|---|---|---|---|
-| Vồ | 4 | Ra tay sớm nhất, nhắm con ít Bền nhất. | **Vồ Mồi**: Lao vào một con, gấp đôi Sức, bỏ qua Chắn. |
-| Xa | 3 | Bắn con mạnh nhất, đứng cạnh Chắn thì được che. | **Xuyên Hàng**: Đủ Sức lên một con, nửa Sức lên các con còn lại. |
-| Lũ | 3 | Đánh hai phát, mỗi phát nửa Sức. | **Tràn Bầy**: Mọi con địch chịu nửa Sức cộng 1. |
-| Đỡ | 2 | Con kề bên +1 Sức. Trong trận thì vá con bị thương. | **Cấp Cứu**: Một con mình hồi đầy Bền, +2 Sức. |
-| Chắn | 1 | Đứng ra hứng đòn. Địch phải đánh nó trước. | **Dựng Khiên**: Cả đàn mình chặn được một đòn. |
+- **Lì**: chặn đòn đầu.
+- **Hút**: đánh là hồi máu.
+- **Gai**: ai cắn nó mất 1.
+- **Lạnh**: địch trúng đòn lỡ nhịp.
+- **Nổ**: chết gây 2 sát thương.
+- **Sinh**: chết đẻ con 2/2.
+- **Rèn**: con kề +2 Bền.
+- **Loa**: cả đàn +1 Sức.
+- **Ăn xác**: có con chết: +1/+1.
+- **Nuốt**: xổng ra nuốt một con non.
+- **Bay**: bỏ qua Chắn.
+- **Bóng**: Sức bằng con mạnh nhất.
+- **Đập băng**: gấp đôi lên con lạnh.

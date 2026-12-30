@@ -2,11 +2,11 @@
    di(s,a) → {s,e}: trạng thái MỚI và danh sách sự kiện để diễn. Hạt giống giống nhau thì trận giống nhau.
    Bước: 'u' (ủ) → 'can' (can thiệp) → 'xong' (xổng: đàn tự đánh theo nhịp, đầu mỗi nhịp hai bên được tung tuyệt chiêu / đòn hỗ trợ) → vòng sau. */
 (G=>{'use strict';const {THE,HE,KHAC,VAI,TUYET,NGUOI,DANG}=G.TBC;
-const LUAT={on:12,o:3,vong:3,dich:[5,7,9],giu:2,tay:5,rut:3,tayMax:8,lan:{u:3,can:2},nhip:8,giuOng:1,no:2,xuat:1};
+const LUAT={on:12,o:3,vong:3,dich:[5,7,9],giu:2,tay:5,rut:3,tayMax:8,lan:{u:3,can:2},nhip:8,giuOng:1,no:2,xuat:1,ke:1};
 const chep=x=>JSON.parse(JSON.stringify(x));
 function rnd(s){let t=s.hat=(s.hat+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
 const tron=(s,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd(s)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function taoTran(A,B,hat){const s={v:2,hat:hat|0,u:0,vong:1,buoc:'u',den:0,dau:0,hien:null,xong:null,lich:[],ben:[]};
+function taoTran(A,B,hat){const s={v:3,hat:hat|0,u:0,vong:1,buoc:'u',den:0,dau:0,hien:null,xong:null,lich:[],ben:[]};
  for(const bo of [A,B])s.ben.push({nguoi:bo.nguoi,dang:bo.dang,on:LUAT.on,dich:LUAT.dich[0],he:NGUOI[bo.nguoi].he,bai:tron(s,[...bo.la]),tay:[],o:[null,null,null],bao:null,vao:null,moc:0,hoSo:[],hoa:false,chieu:false,xuat:false,doi:false,lan:0,chot:false,giu:[]});
  s.dau=s.den=rnd(s)<.5?0:1;for(const b of [0,1])rut(s,b,LUAT.tay,[]);
  // tay đầu luôn có ít nhất hai dị thể rẻ để ủ được ngay
@@ -77,16 +77,18 @@ function di(s0,a,{chup=false}={}){const s=chep(s0),e=[];if(!hopLe(s).some(x=>gio
  else if(!s.ben[1-b].chot){s.den=1-b;e.push({k:'luot',b:s.den})}
  return {s,e}}
 
+/* luật kề bên: mỗi vai tặng hàng xóm đúng một món; trùng hệ (m=2) thì gấp đôi */
+const tangKe=(vai,x,m=1)=>{m*=LUAT.ke;if(vai==='chan')x.ben+=2*m;else if(vai==='vo')x.dau=(x.dau||0)+2*m;else if(vai==='xa')x.san=(x.san||0)+m;else if(vai==='lu')x.suc+=m;else{x.suc+=m;x.ben+=m}};
 /* ── Xổng: dựng sân từ hai bể rồi tự đánh. Tách riêng để bot thử được mà không cần diễn. */
 function dungSan(s,giu){const san=[];
  for(const b of [0,1]){const B=s.ben[b],R=con(s,b).filter(({o})=>!giu[b].includes(o)).map(({u,o})=>{const c=duKien(s,b,o);return {u:u.u,id:u.id,b,o,he:THE[u.id].he,vai:THE[u.id].vai,...so(s,b,u,c),chin:c,lanh:u.lanh,che:u.che,ly:[]}}),loa=R.filter(y=>y.nang.includes('loa'));
-  for(const x of R){for(const y of R)if(Math.abs(y.o-x.o)===1){if(y.he===x.he){x.ben++;x.ly.push('dong:'+y.u)}if(y.vai==='do_'){x.suc++;x.ly.push('do:'+y.u)}if(y.nang.includes('ren')){x.ben+=2;x.ly.push('ren:'+y.u)}if(y.vai==='chan'&&(x.vai==='xa'||x.vai==='do_')){(x.nup??=[]).push(y.u);x.ly.push('nup:'+y.u)}if(y.vai==='vo'&&x.vai==='vo'){x.cap=1;x.ly.push('cap:'+y.u)}}
+  for(const x of R){for(const y of R)if(Math.abs(y.o-x.o)===1){const m=y.he===x.he?2:1;tangKe(y.vai,x,m);x.ly.push(y.vai+(m>1?'2':'')+':'+y.u);if(y.nang.includes('ren')){x.ben+=2;x.ly.push('ren:'+y.u)}}
    x.suc+=loa.filter(y=>y!==x).length}
   if(B.vao)R.push({u:-1-b,id:B.vao.id,b,o:3,he:NGUOI[B.nguoi].he,vai:'vo',suc:B.vao.suc,ben:B.vao.ben,nang:[...B.vao.nang],bac:1,chin:0,ly:[]});san.push(...R)}
  for(const x of san){if(s.hien==='dem-ri-mau'){x.suc+=2;x.ben=Math.max(1,x.ben-1)}if(s.hien==='mua-pha-le'&&x.lanh)x.ben=Math.max(1,x.ben-2);x.max=x.ben;x.kho=(x.che?1:0)+(x.nang.includes('li')?1:0);x.nghi=x.lanh?1:0}
  return san}
 /* Q = trận đang đánh, là JSON: {san,nhip,dau,sinh,kq}. Mọi hàm dưới đây chỉ sửa Q và ghi sự kiện. */
-const taoQ=(san,dau)=>{for(const x of san){x.no=x.bac===2?1:0;x.dung=0}return {san,nhip:0,dau,sinh:-10,kq:{gay:{},do:{},giet:{}}}};
+const taoQ=(san,dau)=>{for(const x of san){x.no=x.bac?Math.min(LUAT.no,(x.bac===2?1:0)+(x.san||0)):0;x.dung=0}return {san,nhip:0,dau,sinh:-10,kq:{gay:{},do:{},giet:{}}}};
 const song=(Q,b)=>Q.san.filter(x=>x.b===b&&x.ben>0),tim=(Q,u)=>Q.san.find(x=>x.u===u),hetTran=Q=>!song(Q,0).length||!song(Q,1).length||Q.nhip>=LUAT.nhip;
 const gan=(x,L)=>L.slice().sort((p,q)=>Math.abs(p.o-x.o)-Math.abs(q.o-x.o)||p.o-q.o)[0];
 const themNo=(x,e)=>{if(x.bac>0&&!x.con&&!x.dung&&x.no<LUAT.no){x.no++;e.push({k:'nokhi',u:x.u,no:x.no})}};
@@ -94,7 +96,7 @@ function chet(Q,x,e){e.push({k:'chet',u:x.u,b:x.b,o:x.o,id:x.id});for(const y of
  if(x.nang.includes('no')){const y=gan(x,song(Q,1-x.b));if(y){e.push({k:'no',u:x.u,den:y.u});trung(Q,y,2,x,'no',e)}}
  if(x.nang.includes('sinh')){const y={u:Q.sinh--,id:x.id,b:x.b,o:x.o,he:x.he,vai:'lu',suc:2,ben:2,max:2,nang:[],bac:0,chin:0,kho:0,nghi:1,no:0,dung:0,ly:[],con:1};Q.san.push(y);e.push({k:'sinh',u:y.u,b:y.b,o:y.o,id:y.id})}}
 function trung(Q,y,n,x,ly,e){if(!y||y.ben<=0)return 0;if(y.kho>0){y.kho--;e.push({k:'do',u:y.u});return 0}const kq=Q.kq,that=Math.min(n,y.ben);y.ben-=n;kq.gay[x.u]=(kq.gay[x.u]||0)+that;kq.do[y.u]=(kq.do[y.u]||0)+that;e.push({k:'trung',u:y.u,n,tu:x.u,ly});if(y.ben<=0){kq.giet[x.u]=(kq.giet[x.u]||0)+1;chet(Q,y,e)}else themNo(y,e);return that}
-function chonDich(Q,x){let L=song(Q,1-x.b);if(!L.length)return null;if(!x.nang.includes('bay')){const C=L.filter(y=>y.vai==='chan');if(C.length)return gan(x,C);const T=L.filter(y=>!y.nup?.some(u=>tim(Q,u)?.ben>0));if(T.length)L=T}
+function chonDich(Q,x){let L=song(Q,1-x.b);if(!L.length)return null;if(!x.nang.includes('bay')){const C=L.filter(y=>y.vai==='chan');if(C.length)return gan(x,C);}
  return x.vai==='vo'?L.slice().sort((p,q)=>p.ben-q.ben||p.o-q.o)[0]:x.vai==='xa'?L.slice().sort((p,q)=>q.suc-p.suc||p.o-q.o)[0]:gan(x,L)}
 const khac=(x,y)=>KHAC[x.he]===y.he?1:0;
 // mở bể: Bóng soi trước, Nuốt sau
@@ -104,14 +106,17 @@ function motNhip(Q,e){Q.nhip++;e.push({k:'nhip',n:Q.nhip});
  const L=Q.san.filter(x=>x.ben>0).sort((p,q)=>VAI[q.vai][2]-VAI[p.vai][2]||(p.b===Q.dau?0:1)-(q.b===Q.dau?0:1)||p.o-q.o);
  for(const x of L){if(x.ben<=0||!song(Q,1-x.b).length)continue;if(x.nghi){x.nghi--;e.push({k:'lo',u:x.u,ly:x.con?'mới sinh':'lạnh'});continue}
   if(x.vai==='do_'){const y=song(Q,x.b).filter(y=>y!==x&&y.ben<y.max).sort((p,q)=>(p.ben-p.max)-(q.ben-q.max)||p.o-q.o)[0];if(y){const n=Math.min(Math.max(1,Math.ceil(x.suc/2)),y.max-y.ben);y.ben+=n;e.push({k:'va',u:x.u,den:y.u,n});themNo(x,e);continue}}
-  for(let p=0;p<(x.vai==='lu'?2:1);p++){const y=x.ben>0&&chonDich(Q,x);if(!y)break;let n=x.vai==='lu'?Math.ceil(x.suc/2):x.suc,ly='';if(khac(x,y)){n++;ly='khac'}if(x.cap&&Q.nhip===1)n++;if(x.nang.includes('dap')&&(y.lanh||y.nghi)){n*=2;ly='dap'}
+  for(let p=0;p<(x.vai==='lu'?2:1);p++){const y=x.ben>0&&chonDich(Q,x);if(!y)break;let n=x.vai==='lu'?Math.ceil(x.suc/2):x.suc,ly='';if(khac(x,y)){n++;ly='khac'}if(x.dau){n+=x.dau;x.dau=0}if(x.nang.includes('dap')&&(y.lanh||y.nghi)){n*=2;ly='dap'}
    e.push({k:'danh',u:x.u,den:y.u,n});const g=trung(Q,y,n,x,ly,e);if(p===0)themNo(x,e);if(g&&x.nang.includes('hut')&&x.ben>0){const h=Math.min(g,x.max-x.ben);if(h>0){x.ben+=h;e.push({k:'va',u:x.u,den:x.u,n:h})}}if(x.nang.includes('lanh')&&y.ben>0&&!y.rung){y.nghi=1;y.rung=1;y.lanh=1;e.push({k:'rung',u:y.u})}if(y.nang.includes('gai')&&x.ben>0&&x.vai!=='xa')trung(Q,x,1,y,'gai',e)}}}
 function tuyetChieu(Q,u,den,e){const x=tim(Q,u),y=den!=null?tim(Q,den):null;x.no=0;x.dung=1;e.push({k:'tc',u,den});
  if(x.vai==='chan')for(const z of song(Q,x.b)){z.kho++;e.push({k:'khien',u:z.u})}
  if(x.vai==='vo')trung(Q,y,x.suc*2+khac(x,y),x,'tc',e);
  if(x.vai==='xa'){const L=song(Q,1-x.b).filter(z=>z!==y);trung(Q,y,x.suc+khac(x,y),x,'tc',e);for(const z of L)trung(Q,z,Math.ceil(x.suc/2),x,'tc',e)}
  if(x.vai==='lu')for(const z of song(Q,1-x.b))trung(Q,z,Math.ceil(x.suc/2)+1,x,'tc',e);
- if(x.vai==='do_'){const n=y.max-y.ben;y.ben=y.max;y.suc+=2;if(n)e.push({k:'va',u,den,n});e.push({k:'lon',u:den,a:2,c:0})}}
+ if(x.vai==='do_'){const n=y.max-y.ben;y.ben=y.max;y.suc+=2;if(n)e.push({k:'va',u,den,n});e.push({k:'lon',u:den,a:2,c:0})}
+ if(LUAT.ke)danhTheo(Q,x,den!=null&&y.b!==x.b?y:null,e)}
+/* đồng đội kề bên cắn theo một phát, nhắm cùng con nếu nó còn sống */
+function danhTheo(Q,x,y,e){for(const z of song(Q,x.b).filter(z=>z!==x&&!z.con&&z.o<3&&Math.abs(z.o-x.o)===1)){if(z.nghi||z.ben<=0)continue;const d=y?.ben>0?y:chonDich(Q,z);if(!d)return;const n=(z.vai==='lu'?Math.ceil(z.suc/2):z.suc)+khac(z,d);e.push({k:'danh',u:z.u,den:d.u,n,theo:1});trung(Q,d,n,z,'theo',e)}}
 function xuatKich(Q,b,ng,den,e){const y=tim(Q,den),x={u:'nth'+b,b,o:1};if(ng.he==='mau')trung(Q,y,3,x,'xuat',e);else if(ng.he==='tinh'){trung(Q,y,1,x,'xuat',e);if(y.ben>0){y.nghi=1;y.lanh=1;e.push({k:'rung',u:y.u})}}else{y.suc++;e.push({k:'lon',u:y.u,a:1,c:0});y.no=LUAT.no;e.push({k:'nokhi',u:y.u,no:y.no})}}
 const diem=Q=>{const t=[0,1].map(b=>song(Q,b).reduce((a,x)=>a+x.ben,0));return {thang:t[0]===t[1]?null:t[0]>t[1]?0:1,con:[song(Q,0).length,song(Q,1).length],ben:t}};
 /* đánh hết trận không ai bấm: hai bên tự tung tuyệt chiêu ngay khi đủ. Dùng cho bot ước lượng và kiểm cân bằng. */
@@ -132,11 +137,11 @@ function chayTran(s,e){const Q=s.tran;for(;;){if(hetTran(Q))return ketVong(s,e);
  if(cho_!=null){s.den=cho_;e.push({k:'chon',b:cho_});return}motNhip(Q,e);for(const x of s.ben)x.chot=false}}
 function ketVong(s,e){const Q=s.tran,r={...diem(Q),...Q.kq,san:Q.san},ly=viSao(s,r,Q.goc);for(const x of r.san)if(x.ben<=0&&x.u>0&&s.ben[x.b].nguoi==='duy')moc(s,x.b,1,e);s.tran=null;for(const x of s.ben)x.chot=true;
  const n=r.thang==null?1:s.vong+r.con[r.thang];s.lich.push({vong:s.vong,thang:r.thang,n,con:r.con,ly});e.push({k:'ketvong',thang:r.thang,n,ly,con:r.con});
- if(r.thang==null){mat(s,0,1,e,'hòa vòng');mat(s,1,1,e,'hòa vòng')}else{const t=1-r.thang;mat(s,t,n,e,'thua vòng');for(const {u,o} of con(s,t))if(u.chin>0){u.chin--;e.push({k:'chin',d:{b:t,o},n:-1,ly:'bể rung'})}}
+ if(r.thang==null){mat(s,0,1,e,'hòa vòng');mat(s,1,1,e,'hòa vòng')}else mat(s,1-r.thang,n,e,'thua vòng')
  if(s.vong>=LUAT.vong||s.ben.some(x=>x.on<=0))return ket(s,e);
  s.vong++;s.buoc='u';s.hien=null;s.dau=r.thang==null?1-s.dau:r.thang;s.den=s.dau;
  for(const b of [0,1]){const B=s.ben[b];B.dich=Math.min(B.dich,LUAT.giu)+LUAT.dich[s.vong-1];Object.assign(B,{lan:0,chot:false,giu:[],chieu:false,xuat:false,doi:false,vao:null});for(const u of B.o)if(u)Object.assign(u,{nuoi:0,lanh:0})}
  e.push({k:'vong',n:s.vong});for(const b of [0,1])rut(s,b,LUAT.rut+(r.thang===1-b?1:0),e);e.push({k:'luot',b:s.den})}
 function ket(s,e){const [a,b]=s.ben.map(x=>x.on);s.xong=a===b?'hoa':a>b?0:1;e.push({k:'het',thang:s.xong})}
-Object.assign(G.TBC,{LUAT,taoTran,di,hopLe,duKien,bac,so,dungSan,giaoChien,danhHet,tuyetChieu,sanSang,chep,giong,con,heDich});
+Object.assign(G.TBC,{LUAT,tangKe,taoTran,di,hopLe,duKien,bac,so,dungSan,giaoChien,danhHet,tuyetChieu,sanSang,chep,giong,con,heDich});
 })(globalThis);

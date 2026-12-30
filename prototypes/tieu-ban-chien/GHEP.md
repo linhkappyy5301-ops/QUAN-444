@@ -1,5 +1,7 @@
 # Ghép vào game
 
+Hướng dẫn từng bước cho ChatGPT: `GHEP-CHATGPT.md`. Trang này là phần tra cứu.
+
 Bản thử chưa nối với game. Chưa đọc, chưa ghi save thật. QUÁI! Team làm phần nối.
 
 ## Cách nhúng gợi ý
@@ -30,7 +32,7 @@ Mẫu: `du-lieu-mau.json`. Hàm nhận: `TBC.moKho(...)` trong `src/kho.js`.
 
 ## Thẻ giấy
 
-Mỗi hồ sơ có `id` cố định và `ma` tạm `TBC-001`… cùng số luật `luat: 2`. Khi có mã thật thì thay `ma`, đừng đổi `id`. `in-the.html` xuất mặt trước 63 × 88 mm, chưa có lề cắt, chưa có mặt sau dàn trang. Đừng gửi in.
+Mỗi hồ sơ có `id` cố định và `ma` tạm `TBC-001`… cùng số luật `luat: 3`. Khi có mã thật thì thay `ma`, đừng đổi `id`. `in-the.html` xuất mặt trước 63 × 88 mm, chưa có lề cắt, chưa có mặt sau dàn trang. Đừng gửi in.
 
 ## Duy cần chốt
 

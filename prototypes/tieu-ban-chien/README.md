@@ -10,6 +10,7 @@ Mở `index.html`, không cần mạng hay máy chủ. Hoặc `python3 dung.py` 
 
 - `LUAT.md`: luật, đủ để chơi bằng giấy, và bảng số của 53 hồ sơ.
 - `KIEM-KE.md`: phần nào giữ, chuyển, làm mới, nguồn hình nhạc, hình còn thiếu.
+- `GHEP-CHATGPT.md`: hướng dẫn ghép từng bước, dán thẳng cho ChatGPT.
 - `GHEP.md`: cách nối vào game và việc Duy cần chốt.
 - `du-lieu-mau.json`: mẫu dữ liệu. `in-the.html`: tờ in thử.
 
@@ -23,6 +24,7 @@ Mở `index.html`, không cần mạng hay máy chủ. Hoặc `python3 dung.py` 
 node tests/luat.cjs
 node tests/kho.cjs
 node tests/can-bang.cjs
+node tests/chieu-sau.cjs
 PLAYWRIGHT=… CHROMIUM=… node tests/giao-dien.cjs
 PLAYWRIGHT=… CHROMIUM=… node tests/quay.cjs tran.webm ngang
 ```
@@ -30,5 +32,5 @@ PLAYWRIGHT=… CHROMIUM=… node tests/quay.cjs tran.webm ngang
 ## Biết là còn thiếu
 
 - Chưa thử trên iPhone thật, chưa đo khung hình trên máy yếu.
-- Máy đấu máy cho thấy ba bộ chưa đều: Máu và Răng nhỉnh hơn. Chưa có người thật chơi để chỉnh.
+- Máy đấu máy: ba bộ thắng nhau trong khoảng 45 tới 56%. Chưa có người thật chơi để chỉnh.
 - Hình thiếu ghi trong `KIEM-KE.md`.

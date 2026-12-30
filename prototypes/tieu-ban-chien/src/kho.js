@@ -27,7 +27,7 @@ const tenMon=id=>id[0]==='*'?DANG[id.slice(1)].ten:THE[id].ten;
 function moi(){const co={};for(const b of Object.values(BO))for(const id of b.la)co[id]=2;
  for(const id of ['ma-lon','foe-kim','cua-kim-sat','ren81','foe-mai','va-ton','pha-gi','mai-sap'])co[id]=2;
  return {v:1,rev:0,xu:200,giay:4,hoa:3,tieu:{},co,dang:['quai','tien-nu','tho-san'],skin:['duy:qua-tai'],tran:{duy:[],linh:[],dung:[]},gd:{},bo:JSON.parse(JSON.stringify(BO)),dangChoi:null,thang:0,thua:0,do:[],deo:{...DEO},quen:{},cai:{nhac:1,tieng:1}}}
-function hop(s){if(!(s&&s.v===1&&s.co&&s.tran&&s.gd))return null;s.do??=[];s.deo={...DEO,...s.deo};for(const k in s.deo)if(!DO[k]?.mon[s.deo[k]]){if(DEO[k])s.deo[k]=DEO[k];else delete s.deo[k]}s.quen??={};s.cai??={nhac:1,tieng:1};if(s.dangChoi&&(s.dangChoi.S?.v!==2||s.dangChoi.S.buoc==='xong'&&!s.dangChoi.S.tran))s.dangChoi=null;return s}
+function hop(s){if(!(s&&s.v===1&&s.co&&s.tran&&s.gd))return null;s.do??=[];s.deo={...DEO,...s.deo};for(const k in s.deo)if(!DO[k]?.mon[s.deo[k]]){if(DEO[k])s.deo[k]=DEO[k];else delete s.deo[k]}s.quen??={};s.cai??={nhac:1,tieng:1};if(s.dangChoi&&(s.dangChoi.S?.v!==3||s.dangChoi.S.buoc==='xong'&&!s.dangChoi.S.tran))s.dangChoi=null;return s}
 /* o: {getItem,setItem} — localStorage hoặc ổ giả khi kiểm */
 function moKho(o){
  const doc=()=>{try{return hop(JSON.parse(o.getItem(KHOA)))||moi()}catch{return moi()}};

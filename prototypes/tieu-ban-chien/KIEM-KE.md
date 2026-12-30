@@ -24,6 +24,7 @@ So với bản cổ điển ở nhánh `claude/tieu-ban-chien`.
 | Huy hiệu năm vai | Làm mới | `asset/khung/vai-*` |
 | Màn đấu, máy quay, cận cảnh | Làm mới | `src/ui.js`, `style.css` |
 | Tiếng ủ, tiếng nắp, giọng dị thể | Làm mới, tổng hợp bằng mã | `src/tieng.js` |
+| Luật chơi sáu cảnh tự diễn, trận tập có Quái chỉ | Làm mới | `src/ui.js` |
 | Tờ in 63 × 88 mm | Làm mới | `in-the.html` |
 | Bàn gỗ, ô bài vuông, đồng hồ chảy | Bỏ | |
 
