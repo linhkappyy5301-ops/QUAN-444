@@ -16,19 +16,18 @@ const CONG={
 };
 // Sạp Đồ Nghề: CHỈ đồ trang trí, không cộng sức mạnh, trả bằng Xu trong game. Giá là SỐ THỬ.
 const DO={
- ban:{ten:'Mặt bàn',mon:{thep:['Thép Cống',0],go:['Gỗ Sạp Đêm',240],da:['Da Xương',420],dia:['Máy Hát',600]}},
+ ban:{ten:'Mặt sân',mon:{thep:['Thép Cống',0],gach:['Gạch Hẻm',240],da:['Da Xương',420],dia:['Đĩa Than',600]}},
  nen:{ten:'Phông nền',mon:{theo:['Theo từng quán',0],dao:['Đảo Mắt Xanh',150],lo:['Lò Rèn',150],cho:['Chợ Đêm',150],cong:['Cống Ngầm',260],pho:['Phố Mái Tôn',260]}},
- be:{ten:'Kiểu bể',mon:{ong:['Ba Ống Đứng',0],lien:['Bể Liền',0]}},
  lung:{ten:'Lưng bài',mon:{mat:['Mắt Khép',0],rang:['Hàm Răng',120],dia:['Đĩa Than',180],'444':['Ba Số Bốn',300]}},
  khung:{ten:'Mạ khung',mon:{dong:['Màu gốc',0],bac:['Mạ Bạc',200],than:['Than Hồng',360]}},
  phep:{ten:'Màu mầm mới',mon:{dich:['Dịch Xanh',0],lua:['Tàn Lửa',160],muc:['Vẩy Mực',220]}}
 };
-const DEO={ban:'thep',nen:'theo',be:'ong',lung:'mat',khung:'dong',phep:'dich'};
+const DEO={ban:'thep',nen:'theo',lung:'mat',khung:'dong',phep:'dich'};
 const tenMon=id=>id[0]==='*'?DANG[id.slice(1)].ten:THE[id].ten;
 function moi(){const co={};for(const b of Object.values(BO))for(const id of b.la)co[id]=2;
  for(const id of ['ma-lon','foe-kim','cua-kim-sat','ren81','foe-mai','va-ton','pha-gi','mai-sap'])co[id]=2;
  return {v:1,rev:0,xu:200,giay:4,hoa:3,tieu:{},co,dang:['quai','tien-nu','tho-san'],skin:['duy:qua-tai'],tran:{duy:[],linh:[],dung:[]},gd:{},bo:JSON.parse(JSON.stringify(BO)),dangChoi:null,thang:0,thua:0,do:[],deo:{...DEO},quen:{},cai:{nhac:1,tieng:1}}}
-function hop(s){if(!(s&&s.v===1&&s.co&&s.tran&&s.gd))return null;s.do??=[];s.deo={...DEO,...s.deo};s.quen??={};s.cai??={nhac:1,tieng:1};if(s.dangChoi&&s.dangChoi.S?.v!==2)s.dangChoi=null;return s}
+function hop(s){if(!(s&&s.v===1&&s.co&&s.tran&&s.gd))return null;s.do??=[];s.deo={...DEO,...s.deo};for(const k in s.deo)if(!DO[k]?.mon[s.deo[k]]){if(DEO[k])s.deo[k]=DEO[k];else delete s.deo[k]}s.quen??={};s.cai??={nhac:1,tieng:1};if(s.dangChoi&&(s.dangChoi.S?.v!==2||s.dangChoi.S.buoc==='xong'&&!s.dangChoi.S.tran))s.dangChoi=null;return s}
 /* o: {getItem,setItem} — localStorage hoặc ổ giả khi kiểm */
 function moKho(o){
  const doc=()=>{try{return hop(JSON.parse(o.getItem(KHOA)))||moi()}catch{return moi()}};

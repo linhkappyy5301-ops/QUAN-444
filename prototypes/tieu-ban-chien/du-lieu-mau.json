@@ -1,0 +1,436 @@
+{
+ "ghi_chu": "Dữ liệu GIẢ để thử ghép. Không phải save của game.",
+ "kho": {
+  "v": 1,
+  "rev": 0,
+  "xu": 200,
+  "giay": 4,
+  "hoa": 3,
+  "tieu": {},
+  "co": {
+   "banh-mi-rang": 2,
+   "pounce": 2,
+   "xe-thit": 2,
+   "foe-vo": 2,
+   "hut81": 2,
+   "doi-mau": 2,
+   "ret": 2,
+   "rang-cong": 2,
+   "dem-ri-mau": 2,
+   "quet-ngang": 2,
+   "hoa": 2,
+   "boss": 2,
+   "xe-may-quy": 2,
+   "foe-nhieu": 2,
+   "dieu81": 2,
+   "ten-lanh": 2,
+   "vo-vun": 2,
+   "loc": 2,
+   "kinh-bang": 2,
+   "man-thach-anh": 2,
+   "tre": 2,
+   "guong": 2,
+   "con-gia": 2,
+   "mua-pha-le": 2,
+   "ma-ao-mua": 2,
+   "bao": 2,
+   "bat": 2,
+   "rac81": 2,
+   "cot": 2,
+   "foe-kim": 2,
+   "loa81": 2,
+   "phong-to": 2,
+   "va-ton": 2,
+   "rua-anh": 2,
+   "den-chop": 2,
+   "phong-toi": 2,
+   "cua-kim-sat": 2,
+   "meo": 2,
+   "chup-chong": 2,
+   "foe-mai": 2,
+   "nhan": 2,
+   "ma-lon": 2,
+   "ren81": 2,
+   "pha-gi": 2,
+   "mai-sap": 2
+  },
+  "dang": [
+   "quai",
+   "tien-nu",
+   "tho-san"
+  ],
+  "skin": [
+   "duy:qua-tai"
+  ],
+  "tran": {
+   "duy": [],
+   "linh": [],
+   "dung": []
+  },
+  "gd": {},
+  "bo": {
+   "duy": {
+    "id": "duy",
+    "nguoi": "duy",
+    "dang": "quai",
+    "ten": "Máu và Răng",
+    "y": "Tự trả Ổn định để ép chín sớm, rồi Quái nhảy vào sân.",
+    "manh": "Liều mà nhanh",
+    "yeu": "Ổn định tụt lẹ",
+    "la": [
+     "banh-mi-rang",
+     "banh-mi-rang",
+     "pounce",
+     "pounce",
+     "xe-thit",
+     "xe-thit",
+     "foe-vo",
+     "foe-vo",
+     "hut81",
+     "hut81",
+     "doi-mau",
+     "doi-mau",
+     "ret",
+     "ret",
+     "rang-cong",
+     "dem-ri-mau",
+     "quet-ngang",
+     "hoa",
+     "boss",
+     "xe-may-quy"
+    ]
+   },
+   "linh": {
+    "id": "linh",
+    "nguoi": "linh",
+    "dang": "tien-nu",
+    "ten": "Sương Thạch Anh",
+    "y": "Làm lạnh bể địch cho chín chậm, rồi đập vỡ con đang lạnh.",
+    "manh": "Phá nhịp ủ",
+    "yeu": "Gặp Bảo hộ là hụt",
+    "la": [
+     "foe-nhieu",
+     "foe-nhieu",
+     "dieu81",
+     "dieu81",
+     "ten-lanh",
+     "ten-lanh",
+     "vo-vun",
+     "vo-vun",
+     "loc",
+     "loc",
+     "kinh-bang",
+     "man-thach-anh",
+     "tre",
+     "tre",
+     "guong",
+     "guong",
+     "con-gia",
+     "mua-pha-le",
+     "ma-ao-mua",
+     "ma-ao-mua"
+    ]
+   },
+   "dung": {
+    "id": "dung",
+    "nguoi": "dung",
+    "dang": "tho-san",
+    "ten": "Hồ Sơ Dị Thể",
+    "y": "Xếp đúng thế đứng, con này đỡ con kia, càng nhiều loài càng mạnh.",
+    "manh": "Cộng sinh",
+    "yeu": "Bị đảo chỗ là rối",
+    "la": [
+     "bao",
+     "bao",
+     "bat",
+     "bat",
+     "rac81",
+     "cot",
+     "cot",
+     "foe-kim",
+     "loa81",
+     "loa81",
+     "phong-to",
+     "va-ton",
+     "rua-anh",
+     "den-chop",
+     "phong-toi",
+     "cua-kim-sat",
+     "meo",
+     "chup-chong",
+     "foe-mai",
+     "nhan"
+    ]
+   }
+  },
+  "dangChoi": null,
+  "thang": 0,
+  "thua": 0,
+  "do": [],
+  "deo": {
+   "ban": "thep",
+   "nen": "theo",
+   "lung": "mat",
+   "khung": "dong",
+   "phep": "dich"
+  },
+  "quen": {},
+  "cai": {
+   "nhac": 1,
+   "tieng": 1
+  }
+ },
+ "ho_so": [
+  {
+   "id": "boss",
+   "ten": "Mồm Cống",
+   "he": "mau",
+   "loai": "di",
+   "phi": 7,
+   "suc": 6,
+   "ben": 11,
+   "hinh": "boss",
+   "chu": "Nuốt: Lúc xổng: nuốt con còn non yếu nhất bên địch.",
+   "dich": "di-dich",
+   "vai": "vo",
+   "u": 4,
+   "nang": [
+    "nuot"
+   ],
+   "ma": "TBC-017",
+   "luat": 2,
+   "don": false
+  },
+  {
+   "id": "ten-lanh",
+   "ten": "Mũi Tên Lạnh",
+   "he": "tinh",
+   "loai": "ky",
+   "phi": 1,
+   "chu": "Làm lạnh một con địch: chín chậm 1, xổng ra lỡ nhịp đầu.",
+   "lam": [
+    [
+     "lanh"
+    ]
+   ],
+   "dich": "dich",
+   "hinh": "dieu81",
+   "pha": 1,
+   "ma": "TBC-029",
+   "luat": 2,
+   "don": false
+  },
+  {
+   "id": "kinh-bang",
+   "ten": "Kính Băng",
+   "he": "tinh",
+   "loai": "bay",
+   "phi": 2,
+   "chu": "Chặn lần phá rối kế tiếp. Con mạnh nhất của kẻ phá bị lạnh.",
+   "lam": [
+    [
+     "bao"
+    ],
+    [
+     ">lanh"
+    ]
+   ],
+   "hinh": "foe-nhieu",
+   "dich": null,
+   "pha": 0,
+   "ma": "TBC-033",
+   "luat": 2,
+   "don": false
+  }
+ ],
+ "tran_A": {
+  "id": "vi-du-0001",
+  "nguoi": "duy",
+  "hang": "A",
+  "ket": "xong",
+  "thamGia": 0.5
+ },
+ "mot_tran": {
+  "boA": "duy",
+  "boB": "linh",
+  "hat": 31,
+  "cacNuoc": [
+   {
+    "k": "u",
+    "u": 6,
+    "o": 2
+   },
+   {
+    "k": "u",
+    "u": 5,
+    "o": 1
+   },
+   {
+    "k": "u",
+    "u": 7,
+    "o": 1
+   },
+   {
+    "k": "u",
+    "u": 4,
+    "o": 0
+   },
+   {
+    "k": "nuoi",
+    "o": 2
+   },
+   {
+    "k": "nuoi",
+    "o": 1
+   },
+   {
+    "k": "chieu",
+    "dich": {
+     "b": 0,
+     "o": 0
+    }
+   },
+   {
+    "k": "thoi",
+    "giu": [
+     1
+    ]
+   },
+   {
+    "k": "thoi",
+    "giu": []
+   },
+   {
+    "k": "tc",
+    "u": 14
+   },
+   {
+    "k": "u",
+    "u": 1,
+    "o": 2
+   },
+   {
+    "k": "u",
+    "u": 9,
+    "o": 2
+   },
+   {
+    "k": "u",
+    "u": 16,
+    "o": 1
+   },
+   {
+    "k": "u",
+    "u": 20,
+    "o": 0
+   },
+   {
+    "k": "nuoi",
+    "o": 2
+   },
+   {
+    "k": "thoi",
+    "giu": []
+   },
+   {
+    "k": "thoi",
+    "giu": [
+     2
+    ]
+   },
+   {
+    "k": "thoi",
+    "giu": [
+     2
+    ]
+   },
+   {
+    "k": "danh"
+   },
+   {
+    "k": "tc",
+    "u": 13,
+    "den": 24
+   },
+   {
+    "k": "u",
+    "u": 10,
+    "o": 1
+   },
+   {
+    "k": "u",
+    "u": 17,
+    "o": 1
+   },
+   {
+    "k": "u",
+    "u": 19,
+    "o": 0
+   },
+   {
+    "k": "u",
+    "u": 27,
+    "o": 0
+   },
+   {
+    "k": "thoi",
+    "giu": []
+   },
+   {
+    "k": "nuoi",
+    "o": 0
+   },
+   {
+    "k": "hoa"
+   },
+   {
+    "k": "chieu",
+    "dich": {
+     "b": 0,
+     "o": 0
+    }
+   },
+   {
+    "k": "la",
+    "u": 15,
+    "dich": {
+     "b": 0,
+     "o": 1
+    }
+   },
+   {
+    "k": "thoi",
+    "giu": []
+   },
+   {
+    "k": "thoi",
+    "giu": []
+   },
+   {
+    "k": "xuat",
+    "den": 22
+   },
+   {
+    "k": "tc",
+    "u": 22
+   },
+   {
+    "k": "tc",
+    "u": 23,
+    "den": 22
+   },
+   {
+    "k": "tc",
+    "u": 35,
+    "den": 36
+   }
+  ],
+  "ketQua": {
+   "thang": 0,
+   "onDinh": [
+    6,
+    3
+   ]
+  }
+ }
+}
