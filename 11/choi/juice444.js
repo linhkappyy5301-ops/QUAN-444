@@ -294,8 +294,10 @@ finish=function(win){if(!win&&mode==='play'&&!J.dying){J.dying=true;J.dieT=0;J.d
 
 // ---------- Nam châm nhặt đồ ----------
 function magnet(dt){
- const p=player;
+ const p=player,lead=party[active];
  for(const list of [crystals,heals,specimens]){
+  if(list===heals&&(!lead||lead.hp<=0||lead.hp>=lead.maxhp))continue;
+  if(list===crystals&&p.z>=65)continue;
   const R=list===specimens?(p.z<65&&list.length?globalThis.Q78Album?.evidenceRange()||0:0):70*(globalThis.Q4K?.magnet||1);
   if(!R)continue;
   for(const o of list){

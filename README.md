@@ -1,6 +1,14 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.3.8** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1438)
+**14.3.9** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1439)
+
+## 14.3.9 · Kho chiêu, cánh pha lê của Linh và vật phẩm
+
+- Trong **Kho chiêu**, bấm **Đổi người** để chọn khu và nhân vật ngay trong game. Chọn **U**, **I** hoặc **Trọn bộ**, rồi bật **Đã mở** để lọc danh sách. Chạm một dòng để xem trước khi gắn.
+- Phương Linh dạng tiến hóa có cổ áo xếp lớp, khóa pha lê và tay cầm cung liền mạch khi kéo dây, xoay người và lướt. Giữ nguyên tầm bắn và sát thương.
+- Khi đầy máu, hộp hồi máu nằm yên. Chạm vào hộp sẽ thấy **Đầy máu** và hộp biến mất. Khi thiếu máu, hộp vẫn tự hút và hồi đến mức tối đa. Lọ tiêu bản chỉ bị hút khi nhân vật đủ gần mặt đất để nhặt.
+
+Kiểm tra bằng `bash tests/chay.sh bang1439 mau1439 kho1439 khu1436`.
 
 ## 14.3.8 · Xem trước nhánh luyện và chiêu của QUÁI! lêDUY
 

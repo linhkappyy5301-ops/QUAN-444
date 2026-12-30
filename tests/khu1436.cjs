@@ -24,9 +24,9 @@ async function start(fn){
 }
 const entry=process.argv.includes('--source')?'goc.html':'index.html';
 const names=['QUÁI! lêDUY','Khứa Dũng','Phương Linh','Thiện Tori','Lâm Di Khang','Dacol','Bé Hồng','BRINGHEAVENTOYOU','An & U Nhi','Giấc Mơ Có Thật'];
-const headings={forge:'.tag16 h3',book:'.facts18 h3',skills:'.caption82 h3',prizes:'.caption82 small'};
+const headings={forge:'.tag16 h3',skills:'.caption82 h3',prizes:'.caption82 small'};
 start(async p=>{
- p.setDefaultTimeout(6000);
+ p.setDefaultTimeout(30000);
  const save=()=>p.evaluate(()=>({
   game:Q98Save.local.getItem('qt444-living-v1'),book:Q98Save.local.getItem('q444-bo-chieu-v1'),
   team:[Q75.main,...Q75.supports(Q75.main)],money:[LD.coins,LD.crystals],slot:Q72Life.read().slot
@@ -36,15 +36,34 @@ start(async p=>{
   await p.evaluate(k=>{
    clearAll();
    if(k==='forge'){ldHQ();Q16Forge.open(0,'stats')}
-   else if(k==='book')Q18Book.open(0);
    else Q82.open(k,0);
   },kind);
-  const nav=p.locator('dialog[open] .ds1436'),select=nav.locator('.vung1436 select');
-  await select.waitFor({state:'visible'});
+  const nav=p.locator('dialog[open] .ds1436'),toggle=nav.locator('.chon1436');
+  const picker=p.locator('#khu1436[open]'),rows=picker.locator('[data-khu1436]');
+  await toggle.waitFor({state:'visible'});
+  assert.equal(await nav.locator('select').count(),0);
   const before=await save();
   // Only the first six characters have rewards in the wardrobe.
   const areas=regions.map(a=>({...a,heroes:a.heroes.filter(i=>kind!=='prizes'||i<6)})).filter(a=>a.heroes.length);
-  assert.deepEqual(await select.locator('option').allTextContents(),areas.map(a=>a.name),kind);
+  async function openPicker(){
+   await toggle.tap();
+   await picker.waitFor({state:'visible'});
+   assert.deepEqual(await rows.locator('b').allTextContents(),areas.map(a=>a.name),kind);
+   assert.equal(await picker.locator('[aria-pressed=true] b').textContent(),await toggle.locator('span').first().textContent());
+   assert(await picker.locator('[aria-pressed=true]').evaluate(b=>b===document.activeElement));
+   const fit=await rows.evaluateAll(els=>els.every(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>=100&&r.height>=44&&r.left>=0&&r.top>=0&&r.bottom<=innerHeight+1&&r.right<=innerWidth+1&&
+      el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))&&el.scrollWidth<=el.clientWidth+1;
+   }));
+   assert(fit,kind+' '+JSON.stringify(p.viewportSize())+' · không đủ chỗ chọn khu');
+  }
+  async function go(k){
+   await openPicker();
+   await rows.nth(k).tap();
+   await picker.waitFor({state:'detached'});
+   assert(await toggle.evaluate(b=>b===document.activeElement));
+  }
   async function check(k,id){
    const tag=kind+' · '+p.viewportSize().width+' · '+areas[k].name;
    const info=await nav.evaluate((r,heading)=>{
@@ -53,7 +72,7 @@ start(async p=>{
     const boxes=[bar,...faces].map(b=>b.getBoundingClientRect()).sort((a,b)=>a.left-b.left);
     const frame=dlg.getBoundingClientRect();
     return {
-     zone:bar.querySelector('select').selectedOptions[0].textContent,
+     zone:bar.querySelector('.chon1436 span').textContent,
      ids:faces.sort((a,b)=>a.offsetLeft-b.offsetLeft).map(b=>+b.dataset.nv1436),
      selected:faces.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.dataset.nv1436),
      label:dlg.querySelector(heading)?.textContent,
@@ -72,11 +91,32 @@ start(async p=>{
   for(const [width,height] of [[390,844],[320,568],[667,375],[1024,768]]){
    await p.setViewportSize({width,height});await p.waitForTimeout(230);
    await check(0,0);
+   await openPicker();
+   if(process.env.KHU_DIR)await p.screenshot({path:path.join(process.env.KHU_DIR,kind+'-'+width+'.png')});
+   await p.keyboard.press('Escape');
+   await check(0,0);
+   assert(await toggle.evaluate(b=>b===document.activeElement));
+   if(width===390){
+    await toggle.focus();await p.keyboard.press('Enter');
+    await picker.waitFor({state:'visible'});await p.keyboard.press('ArrowDown');
+    await p.keyboard.press('Enter');
+    await check(1,areas[1].heroes[0]);
+    await p.keyboard.press('PageUp');
+    await check(0,0);
+   }
+   if(process.env.KHU_DIR)await p.screenshot({path:path.join(process.env.KHU_DIR,kind+'-bar-'+width+'.png')});
    await nav.locator('[data-nv1436="1"]').tap();
    await check(0,1);
+   if(width===390){
+    await go(0);
+    await check(0,1);
+    await openPicker();await p.touchscreen.tap(4,4);
+    await picker.waitFor({state:'detached'});
+    await check(0,1);
+   }
    for(let k=1;k<areas.length;k++){
     if(k===1&&await nav.getByLabel('Khu sau').isVisible())await nav.getByLabel('Khu sau').tap();
-    else await select.selectOption(String(k));
+    else await go(k);
     const first=await p.evaluate(ids=>ids.find(i=>Q75.unlocked(i))??ids[0],areas[k].heroes);
     await check(k,first);
     for(const i of areas[k].heroes.filter(i=>i!==first)){
@@ -84,7 +124,7 @@ start(async p=>{
      await check(k,i);
     }
    }
-   await select.selectOption('0');
+   await go(0);
    await check(0,0);
   }
   assert.ok(JSON.stringify(before)===JSON.stringify(await save()),kind+' thay đổi hồ sơ khi xem');

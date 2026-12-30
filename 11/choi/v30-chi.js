@@ -167,9 +167,9 @@
   ['nhanh2',()=>{const d=dlg('tree992');return d&&!d.classList.contains('k9on')&&d.dataset.k9open?d:null},[
    ['.next992,.tier992','cay','Nhánh luyện','Chạm xem tác dụng. Chọn 1 trong 2 nhánh.'],
    ['#treeLearn992','cay','Học nhánh','Học bằng tiêu bản. Đổi nhánh miễn phí.']]],
-  ['kho2',()=>dlg('book18'),[
+  ['kho2',()=>dlg('book18')?.matches('.picking18')?null:dlg('book18'),[
    ['.slots18','chieu','Chọn ô chiêu','Đổi cả bộ, hoặc đổi riêng chiêu U hay chiêu I.'],
-   ['.choices18','hoa','Chọn nguồn chiêu','Chọn chiêu từ bộ áo đã mở.'],
+   ['.choices18','hoa','Tìm chiêu','Bật Đã mở để lọc danh sách. Chạm một dòng để xem chiêu.'],
    ['[data-apply]','bup','Gắn chiêu','Gắn chiêu và giữ nguyên áo.']]],
   ['ao2',()=>dlg('skin444'),[
    ['.skinWho444','goi','Chọn người','Chọn khu ở trên, rồi chọn người muốn thay áo.'],

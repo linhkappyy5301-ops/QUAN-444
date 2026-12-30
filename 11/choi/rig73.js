@@ -57,12 +57,12 @@
   {key:'linh-evo',belt:[254,235],neck:[258,151],arm:[285,179],ink:'#24253e',fabric:'#536698',
    legs:[[216,259,176,328,152,378,112,235],[271,259,309,328,328,378,244,378]],hem:261,
    cuts:{
-    hat:[171,41,298,41,305,106,287,149,266,149,247,141,204,143,166,141],
-    body:[183,157,226,144,272,149,292,178,288,221,324,273,272,281,253,306,187,299,136,318,169,269,209,225,212,191],
-    pack:[0,0,175,0,179,135,221,177,200,211,146,198,72,192,0,162],
-    cloth:[0,219,104,201,136,176,215,176,192,236,118,282,81,359,0,354],
-    hand:[157,157,205,146,265,144,267,162,245,173,194,187,160,180],
-    bow:[304,0,449,0,442,306,328,309,333,257,390,205,394,177,367,181,350,196,310,194,281,178,277,157,390,155,397,137,375,117,333,58,306,44]}}
+    hat:[179,47,266,45,296,87,306,107,299,131,288,150,264,150,255,146,239,142,211,141,200,149,184,146,177,137],
+    body:[191,157,218,137,242,126,262,140,279,158,291,175,284,206,292,229,323,267,313,279,289,271,265,275,247,299,214,294,188,310,176,298,149,286,136,302,131,313,139,280,187,261,191,238,209,221,233,216,240,201,208,184],
+    pack:[0,0,176,0,177,119,182,143,156,164,113,179,108,194,82,194,60,161,0,148],
+    cloth:[0,217,93,196,114,197,153,181,172,176,204,176,214,198,194,234,174,259,113,285,70,363,0,354],
+    hand:[163,153,179,142,199,147,207,154,226,154,244,146,258,148,265,153,258,170,237,170,220,174,208,173,190,181,164,180],
+    bow:[320,0,449,0,445,143,419,144,419,155,430,155,448,222,379,322,326,322,337,259,348,234,374,200,402,180,404,176,368,181,346,196,295,185,275,173,279,161,348,158,359,161,393,158,403,157,408,154,408,144,395,144,392,141,373,120,368,84,337,68,328,50,313,40]}}
  ];
  function polygon(c,path,col){
   c.beginPath();c.moveTo(path[0],path[1]);
@@ -83,6 +83,34 @@
   const c=cv.getContext('2d');c.translate(-x,-y);polygon(c,p);c.clip();
   c.drawImage(im,0,0,400*im.naturalWidth/im.naturalHeight,400);
   return {cv,x,y};
+ }
+ // Moonstone. Keep the scarf and silver gorget on the chest, under both
+ // the turning jaw and the moving string hand. Ink once, in cel coordinates.
+ function moonMantle(p){
+  const c=p.body.cv.getContext('2d');
+  c.save();c.resetTransform();c.translate(-p.body.x,-p.body.y);
+  const ink='#26253d',rim='#fff9e3';
+  const panel=(path,a,b,w=2)=>{
+   const d=new Path2D(path);
+   if(a){c.fillStyle=a;c.fill(d)}
+   if(b){c.strokeStyle=b;c.lineWidth=w;c.stroke(d)}
+  };
+  c.lineJoin='round';c.lineCap='round';
+  const satin=c.createLinearGradient(220,139,238,185);
+  for(const [k,hue] of [[0,'#495479'],[.22,'#cae5ff'],[.46,'#758cbb'],[.58,'#526399'],[.82,'#c6d4ec'],[1,'#6b79a3']])satin.addColorStop(k,hue);
+  // Stiff raised collar protects the joint even at the extreme of a dash.
+  panel('M215 148 L213 132 Q226 137 239 131 L262 139 Q258 151 276 156 L284 177 L263 193 L225 177 Z','#323a61',ink,3);
+  panel('M224 151 Q244 139 263 150 L277 161 L270 175 L228 164 Z','#485787');
+  panel('M205 140 C220 138 245 156 263 154 L278 159 Q268 172 251 176 L224 193 L208 171 Q213 154 205 140 Z',satin,ink,3);
+  panel('M208 143 Q228 151 249 154 L266 156 Q237 161 214 151 Z','#e8f6ff');
+  panel('M215 156 Q236 171 264 160 Q251 172 220 170 Z','#3a507f');
+  panel('M218 172 Q245 177 265 162 Q251 179 222 185 Z','#ecf5ff',ink,1.6);
+  panel('M266 162 L285 174 Q285 184 278 192 L261 180 L247 190 L237 187 L249 176 Z',satin,ink);
+  panel('M244 185 L261 174 L279 188 M227 185 L247 175',null,rim,2.2);
+  panel('M265 158 L276 169 L267 186 L255 171 Z','#c6d9e4',ink,2.5);
+  panel('M265 162 L272 170 L267 181 L259 171 Z','#3972b4','#fffcdf',1.8);
+  panel('M265 162 L269 170 L260 171 Z M269 170 L267 181 L272 170 Z','#cdfcff');
+  c.restore();
  }
  function prepare(r,im){
   if(r.im===im)return r.inked;
@@ -127,27 +155,31 @@
    line(g,131,124,179,146,8,'#9fc8ec');
    line(g,137,143,176,149,9,'#7091ca');
    line(g,146,139,183,156,25,'#486492');g.restore();
-   p.upper0=cut(im,[187,282,213,279,246,284,214,312,177,347,148,336]);
-   p.lower0=cut(im,[157,323,186,310,206,332,163,382,124,373]);
+   p.upper0=cut(im,[187,282,213,279,246,284,214,312,180,333,159,320]);
+   p.lower0=cut(im,[149,334,178,316,196,328,168,369,138,370]);
    p.sole0=cut(im,[126,359,163,354,179,377,182,401,116,401,112,373]);
-   p.upper1=cut(im,[256,269,287,263,324,306,324,332,305,341,272,295]);
+   p.upper1=cut(im,[258,270,291,263,321,306,326,332,300,340,276,298]);
+   p.lower1=cut(im,[292,333,328,321,360,362,344,378,310,381]);
+   // Keep the translucent tails behind the knees as the legs scissor.
+   p.train=cut(im,[229,288,253,279,285,297,281,331,252,341,210,353]);
+   p.sleeve=cut(im,[161,147,190,142,207,150,205,169,197,180,171,183,161,166]);
+   moonMantle(p);
   }
   if(r===data[1]&&assets['duy-attack']?.naturalWidth){
    p.claw=cut(assets['duy-attack'],[295,353,318,334,362,335,419,348,425,400,296,400]);
   }
-  if(p.hand){
+  if(p.hand&&r===data[4]){
    // The reference cel has its own drawing hand and arrow over the collar.
    // Fill only the occluded fabric on the cached chest before posing the
    // independent arm. Both archer forms share this shoulder landmark.
-   const c=p.body.cv.getContext('2d'),ice=r===data[5];
-   c.save();c.resetTransform();c.translate(-p.body.x+(ice?113:0),-p.body.y+(ice?-3:0));
+   const c=p.body.cv.getContext('2d');
+   c.save();c.resetTransform();c.translate(-p.body.x,-p.body.y);
    polygon(c,[77,154,118,138,154,139,184,157,190,178,175,190,154,201,119,182,100,183,89,177],r.ink);
-   polygon(c,[86,156,120,142,154,143,177,157,183,175,166,195,122,179,93,174],ice?'#8da4d7':'#514050');
-   polygon(c,[118,144,158,145,174,158,167,178,156,191,139,170],ice?'#e2efff':'#fff3e7');
-   polygon(c,[129,144,156,145,161,158,156,173,141,159],ice?'#7583b2':'#df9268');
-   line(c,115,149,124,183,4,ice?'#edf3ff':'#322637');
-   line(c,167,157,178,176,3,ice?'#cadcff':'#38273a');
-   if(ice)crystal(c,1,156,180,10,0);
+   polygon(c,[86,156,120,142,154,143,177,157,183,175,166,195,122,179,93,174],'#514050');
+   polygon(c,[118,144,158,145,174,158,167,178,156,191,139,170],'#fff3e7');
+   polygon(c,[129,144,156,145,161,158,156,173,141,159],'#df9268');
+   line(c,115,149,124,183,4,'#322637');
+   line(c,167,157,178,176,3,'#38273a');
    c.restore();
   }
   if(p.knee){
@@ -403,10 +435,10 @@
    if(evo){
     // The bow hand pivots independently of the wing plate. Retain the
     // upper sleeve that lies behind both so a sharp bank cannot detach it.
-    line(c,271,165,327,181,26,'#252638');line(c,271,165,327,181,20,'#9cacd2');
-    line(c,283,158,324,173,3,'#f7f4ed');
+    line(c,282,168,327,177,25,'#252638');line(c,282,168,327,177,20,'#a4b6d6');
+    line(c,282,160,323,169,3,'#f7f4ed');
    }
-   const [a,b,u,v,X,Y,H]=evo?[323,48,341,269,410,164,252]:[217,31,220,294,286,169,139];
+   const [a,b,u,v,X,Y,H]=evo?[325,47,341,269,410,169,252]:[217,31,220,294,286,169,139];
    const id=m.move==='support'?0:G.Q444Next?.state?.crystal||0,hue=gems[id];
    // Convert the drawing hand to bow space before pinning the nock.
    // Both string segments release against the same contact frame.
@@ -423,10 +455,24 @@
    if(evo){
     // A sliver of ink on the handle holds the lower limb to the fist
     // through the extreme end of the wing beat.
+    line(c,419,141,413,165,14,'#27314e');
+    line(c,419,140,412,165,8,'#bac5e2');
+    line(c,416,144,411,162,2,'#faffff');
     line(c,412,154,411,189,10,'#27314e');
     line(c,411,156,409,189,4,'#7385b8');
    }
    paint(c,p.bow);
+   if(evo){
+    // Silver ferrule and moonstone sit over the old baked-in arrow.
+    polygon(c,[403,141,432,140,425,148,412,155],r.ink);
+    polygon(c,[407,142,429,141,421,148,414,151],'#becdeb');
+    line(c,410,143,422,145,2,'#fffade');
+    if(discharge>.02){
+     c.save();c.globalAlpha*=discharge;
+     polygon(c,[419,110,423,130,439,134,422,137,419,149,416,137,397,133,416,130],hue);
+     oval(c,419,133,6,6,'#fff');c.restore();
+    }
+   }
    if(act&&!select&&k<.48){
     const dep=soft((k-.34)/.14)*95,tip=X+(evo?87:62)+dep;
     line(c,nock+dep,notch,tip,Y-15,8,'#1b2140');
@@ -456,6 +502,10 @@
    c.restore();
   }
   if(i===2){
+   if(evo){
+    // Anchor the sleeve as the elbow drops after release.
+    paint(c,p.sleeve,212,164,.2*snap,211-5*snap,165);
+   }
    const a=evo?252:139,b=evo?156:159;
    paint(c,p.hand,a-57,b+4,.83*(1-focus)-.14*wind-.23*snap+.15*dash+.06*run*Math.cos(T*phase),a-57-12*snap,b+4);
   }
@@ -491,11 +541,11 @@
   if(p.knee)filmPack74(c,p,m);
   else if(p.pack)paint(c,p.pack,x-67,y-74,i===2&&evo?-.1*(1-run)*Math.sin(t*7)+run*.25*Math.sin(T*phase+.3)+.32*charge:.045*Math.sin(t*3)-.105*run,x-67,y-74-5*run*Math.cos(T*phase));
   if(i===0)arm(c,m,p,r,1);
-  oval(c,x,y-35,52,49,r.fabric);
+  if(!p.train)oval(c,x,y-35,52,49,r.fabric);
   paint(c,p.body);
   c.save();c.translate(a,b);c.rotate(-.6*tilt+.023*Math.sin(t*2.8-.56)+.08*hit-.07*charge);
   if(p.faceMask){
-   c.translate(-a,-b);c.clip(p.faceMask);
+   c.translate(-a,-b-(p.train?4:0));c.clip(p.faceMask);
    c.drawImage(r.im,...p.faceRect);
   }else{
    c.translate(-a,-b-2*Math.sin(t*3)+4*land);
@@ -578,6 +628,7 @@
     m.tilt=m.tilt*m.run+drift*.012*Math.sin(t*2.18-.62);
    }
   }
+  if(p.train)paint(c,p.train,248,285,.07*Math.sin(t*4)+run*.34+dash*.48,m.axis-6,285+m.sink);
   leg(c,r,p,1,feet(r,m,1),m);leg(c,r,p,0,feet(r,m,0),m);
   torso(c,r,p,m);c.restore();return true;
  }

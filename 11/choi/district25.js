@@ -166,9 +166,27 @@ function pickupReach1425(o){
 }
 // Legacy action binding. Evidence and combat never invoke an NPC interaction.
 function scan(){return mode==='play'&&ldTryInteract(true)}
-function collect(){let p=player;for(let c of crystals)if(!c.got&&pickupReach1425(c)){c.got=true;found++;totalCrystals++;globalThis.Q98Song?.wake(c);globalThis.Q82?.event('gem');ldOnCrystal();c.type==='blood'?blood++:iron++;gainCharge(8);burst(c.x,c.y,c.type==='blood'?'#ff6380':'#b5fc74',16);if(!globalThis.Q59Sound?.play('pickup',active,{x:c.x,y:c.y,kind:c.type,count:found}))sound(700,.2,'sine',.06);toast('TIÊU BẢN · '+found+'/'+level.required)}for(let h of heals){let c=party[active];if(!h.got&&(h.dropped||dist(h,p)<28)&&c.hp<c.maxhp){h.got=true;const amount=h.heal||30,before=c.hp;c.hp=Math.min(c.maxhp,c.hp+amount);
- globalThis.Q1393HP?.record(c,before,'pickup');
- toast('HỒI PHỤC +'+Math.round(c.hp-before)+' HP');burst(h.x,h.y,'#88e5bb',12);globalThis.Q59Sound?.play('pickup',active,{x:h.x,y:h.y,kind:'health'})}}
+function collect(){let p=player;for(let c of crystals)if(!c.got&&pickupReach1425(c)){c.got=true;found++;totalCrystals++;globalThis.Q98Song?.wake(c);globalThis.Q82?.event('gem');ldOnCrystal();c.type==='blood'?blood++:iron++;gainCharge(8);burst(c.x,c.y,c.type==='blood'?'#ff6380':'#b5fc74',16);if(!globalThis.Q59Sound?.play('pickup',active,{x:c.x,y:c.y,kind:c.type,count:found}))sound(700,.2,'sine',.06);toast('TIÊU BẢN · '+found+'/'+level.required)}
+ const lead=party[active];
+ for(const h of heals){
+  if(h.got||!lead||lead.hp<=0)continue;
+  const missing=lead.hp<lead.maxhp;
+  // Enemy drops heal at range. On contact, take the kit even if a previous
+  // pickup topped us off in this same frame.
+  if(!h.dropped||!missing){
+   const d=dist(h,p);
+   if(d>=28||!pickupClear1425(h,d))continue;
+  }
+  h.got=true;
+  if(missing){
+   const before=lead.hp;
+   lead.hp=Math.min(lead.maxhp,before+(h.heal||30));
+   globalThis.Q1393HP?.record(lead,before,'pickup');
+   toast('HỒI PHỤC +'+Math.round(lead.hp-before)+' HP');
+  }else globalThis.Q4J?.num(h.x,h.y,68,'ĐẦY MÁU','#88e5bb',false);
+  burst(h.x,h.y,'#88e5bb',12);
+  globalThis.Q59Sound?.play('pickup',active,{x:h.x,y:h.y,kind:'health'});
+ }
  closestSample=specimens.find(s=>!s.got&&dist(s,p)<(ldHas('lens')||ldHas('photo')?130:82)&&visible(p,s));nearExit=dist(p,EXIT)<83;let el=$('prompt');el.classList.toggle('hidden',!closestSample&&!nearExit);if(closestSample)el.textContent='ĐẾN GẦN ĐỂ NHẶT · '+closestSample.name;else if(nearExit)el.textContent=ldReady()?'ĐÃ ĐỦ MỤC TIÊU · TIẾN VÀO CỔNG':'CỔNG KHÓA · '+ldGoal();ldPrompt();if(dist(p,EXIT)<42&&ldReady())finish(true)
 }
 // Continuous contact on the existing 2.5D ground plane. Times in [0,1]
