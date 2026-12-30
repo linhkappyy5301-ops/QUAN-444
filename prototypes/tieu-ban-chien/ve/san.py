@@ -131,7 +131,7 @@ def dung(kieu,S,T,N,G,ngang):
             x,y=b[0]+dx*z,b[1];R=z*.036;q.ellipse([x-R*1.35,y-R*1.35,x+R*1.35,y+R*1.35],fill=(20,14,16));q.ellipse([x-R,y-R,x+R,y+R],fill=(255,226,158));q.ellipse([x-R*.5,y-R*.5,x+R*.5,y+R*.5],fill=(255,250,226))
     A=ghepBuc(A,ngang);A.save(f'{RA}/san-{kieu}-{"ngang" if ngang else "doc"}.webp',quality=84)
 # bục riêng cho hai nhà thám hiểm, ở NGOÀI đấu trường: (tâm x, tâm y, bán kính ngang, cao vách, đầu cầu nối vào sân, màu cờ), tính theo điểm ảnh khung
-BUC={0:dict(n0=(136,2070,122,46,(330,1800),'#a8281c'),n1=(1004,446,120,130,None,'#4f8a2a')),1:dict(n0=(196,752,150,96,(420,700),'#a8281c'),n1=(2014,752,150,96,(1790,700),'#4f8a2a'))}
+BUC={0:dict(n0=(168,486,122,130,None,'#a8281c'),n1=(1002,486,122,130,None,'#4f8a2a')),1:dict(n0=(196,752,150,96,(420,700),'#a8281c'),n1=(2014,752,150,96,(1790,700),'#4f8a2a'))}
 def buc(ngang,ai):
     M=May(ngang);x0,y0,rx,cao,cau,co=BUC[ngang][ai];ry=rx*np.sin(np.radians(M.ph));K=Khac(M.W,M.H,181,1.2);n=nhieu(M.H,M.W,40,1,4)[...,None]
     q=np.hypot((K.x-x0)/rx,(K.y-y0)/ry);a=np.arctan2((K.y-y0)/ry,(K.x-x0)/rx);q2=np.hypot((K.x-x0)/rx,(K.y-y0-cao)/ry);h=rx*(.62 if ngang else .46)*np.cos(np.radians(M.ph))*1.25
@@ -157,11 +157,10 @@ def buc(ngang,ai):
         X=(K.x-x)*sg;d=np.maximum(np.maximum(4-X,X-w),np.maximum(y-t+8-K.y,K.y-(y-t+8+h*.95-np.abs((X-w/2)/(w/2))*h*.25)));K.dap(d+np.sin(X*.16+K.y*.05)*1.5,7,mau(co)*(.86+.22*np.sin(X*.22))[...,None],vat=5,nen=46,bong=.2);K.dap(K.bauduc(x+sg*w*.52,y-t+8+h*.36,w*.27,h*.16),3,'#f0e2c2',vat=3,nen=54);K.dap(K.bauduc(x+sg*w*.52,y-t+8+h*.36,w*.07,h*.15),2,'#140b09',vat=2,nen=58)
     return anh(K.roi(venm=.3,net=1.5,vach=.35,am=.4))
 def ghepBuc(A,ngang):
-    """đối thủ ở màn dọc đứng sau lưng khán đài; còn lại đứng trước"""
+    """màn dọc: hai bục đứng sau lưng khán đài, đối xứng; màn ngang: đứng trước, hai bên sân"""
     n1,n0=buc(ngang,'n1'),buc(ngang,'n0');B=Image.new('RGBA',A.size)
-    if ngang:B.alpha_composite(A);B.alpha_composite(n1)
-    else:B.alpha_composite(n1);B.alpha_composite(A)
-    B.alpha_composite(n0);return B
+    for L in ((A,n1,n0) if ngang else (n1,n0,A)):B.alpha_composite(L)
+    return B
 def khan(ngang):
     """khán giả: dị thể 14.3.9 thu nhỏ, chìm trong bóng tối; tách hai lớp để nhún so le"""
     M=May(ngang);G=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../asset/the/');ds='pounce bat bao cot loa81 song meo banh-mi-rang foe-vo cua-kim-sat ren81 foe-nhieu loc guong tre rac81 ret nhan foe-kim hoa'.split();r=np.random.default_rng(4);A=[Image.new('RGBA',(M.W,M.H)) for _ in 'ab'];n=0
@@ -175,13 +174,13 @@ def khan(ngang):
             g+=r.uniform(.105,.14)
     for t,a in zip('ab',A):a.save(f'{RA}/khan-{t}-{"ngang" if ngang else "doc"}.webp',quality=80)
 # chỗ đứng theo toạ độ sân (x, z); in ra để dán vào src/ui.js
-CHO={0:dict(b1=[(-.60,.50),(0,.64),(.60,.50)],b0=[(-.60,-.33),(0,-.52),(.60,-.33)],s1=[(-.56,.40),(0,.54),(.56,.40),(.46,.80)],s0=[(-.56,-.28),(0,-.46),(.56,-.28),(-.34,-.80)],bw=.37,sw=.44),
+CHO={0:dict(b1=[(-.60,.50),(0,.64),(.60,.50)],b0=[(-.60,-.42),(0,-.62),(.60,-.42)],s1=[(-.56,.40),(0,.54),(.56,.40),(.46,.80)],s0=[(-.56,-.34),(0,-.53),(.56,-.34),(-.34,-.80)],bw=.37,sw=.44),
  1:dict(b0=[(-.29,.56),(-.55,.16),(-.80,-.26)],b1=[(.29,.56),(.55,.16),(.80,-.26)],s0=[(-.23,.50),(-.46,.12),(-.70,-.28),(-.34,-.52)],s1=[(.23,.50),(.46,.12),(.70,-.28),(.34,-.52)],bw=.25,sw=.31)}
 def in_cho():
     for n in (1,0):
         M=May(n);c=CHO[n];o={};f=lambda v,n=1:round(float(v),n)
         for b in ('b0','b1','s0','s1'):o[b]=[[f(x/M.W*100,1),f(y/M.H*100,1),f(k*c[b[0]+'w']/M.W*100,1)] for x,y,k in (M.chieu(X,0,Z) for X,Z in c[b])]
-        for b,cc in (('n0',.265 if n else .160),('n1',.235 if n else .098)):x,y,r=BUC[n][b][:3];o[b]=[f(x/M.W*100),f((y+r*.22)/M.H*100),f(cc*100)]
+        for b,cc in (('n0',.265 if n else .106),('n1',.235 if n else .096)):x,y,r=BUC[n][b][:3];o[b]=[f(x/M.W*100),f((y+r*.22)/M.H*100),f(cc*100)]
         o['den']=[[f(x/M.W*100),f(y/M.H*100)] for x,y,_ in (M.chieu(np.sin(g)*1.055,float(M.tuong(np.array(g)))+.30,np.cos(g)*1.055) for g in (-1.02,-.36,.36,1.02))]
         print('CHO_'+'DN'[n],o)
 if __name__=='__main__':

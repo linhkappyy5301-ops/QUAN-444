@@ -112,6 +112,13 @@ canvas#hat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .con .hoat{font-size:calc(12.5px*var(--z,1))!important;padding:3px 7px 5px!important}
 @media(max-height:480px){.tag{font-size:9.5px!important}.con .tag img{display:none}}
 .tay{transition:translate .25s}.xong .tay{translate:0 60vh}
-/* bục riêng ngoài sân */
-@media(max-aspect-ratio:1/1){.nth0 .hoat{left:-4px!important;translate:none!important;top:-15%!important}.xong .b0{left:27%!important;bottom:18px!important}.xong .b0 .od i{width:.46em}.chu.duoi2{left:25%!important;translate:0 -50%;width:73vw;font-size:14.5px}}
+/* màn dọc: hai đấu thủ đứng đối xứng trên cao, thanh máu ngắn ngay trên đầu; đáy chỉ có bài và nút */
+@media(min-aspect-ratio:1/1){.hud{grid-template-columns:auto auto;justify-content:start;column-gap:9px}.hud strong,.hud .od{grid-column:1/3}.b1{justify-content:end}.b1 .hang3{order:3}.b1 .hang2:not(.hang3){order:4}}
+@media(max-aspect-ratio:1/1){
+.hud{font-size:calc(12.6px*var(--z,1));top:calc(12px + env(safe-area-inset-top))!important;bottom:auto!important;gap:calc(2px*var(--z,1));width:33.5vw;margin:0!important}.b0{left:15px!important}.b1{left:auto!important;right:15px;justify-items:end}.b0 strong{display:block}.b1 .od,.b1 .hang2{flex-direction:row-reverse}.hud strong{white-space:nowrap}
+.od{width:100%}.od b{font-size:1.6em}.od div{flex:1;gap:1px;padding:2px}.hud .od i{flex:1;width:auto!important;height:.7em}
+.menu{left:50%;right:auto;translate:-50%;width:40px;height:40px}
+.nth0 .hoat{top:auto!important;bottom:-23%}
+.duoi_{width:calc(71vw - 26px);flex-direction:row;justify-content:space-between}.duoi_ .lanc{order:2}
+.xong .het{right:50%!important;translate:50%;bottom:14px!important}.chu.duoi2{left:50%;translate:-50% -50%}}
 .xong .o:not(.giu) .tt,.xong .day_{display:none}
