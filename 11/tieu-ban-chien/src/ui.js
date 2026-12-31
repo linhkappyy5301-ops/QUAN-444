@@ -548,7 +548,7 @@ addEventListener('pointerup',e=>{clearTimeout(giuL);const k=keo;keo=null;boKeo()
  if(U_.length&&U_[0].k!=='u'&&!U_[0].dich&&cao)return dungNgay();if(d&&U_.length){const [,b,o]=d.split(':').map(Number),a=U_.find(a=>a.k==='u'?b===0&&a.o===o:a.dich&&a.dich.b===b&&a.dich.o===o);if(a)return lamDi(a)}
  if(!(cao&&!U_.length))chon=null;ve()});
 addEventListener('pointercancel',()=>{clearTimeout(giuL);keo=null;boKeo();if(chon&&$('.dau')){chon=null;ve()}});
-app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){location.assign(new URL('../index.html?khach=1&v=1471'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href));return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
+app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){location.assign(new URL('../index.html?khach=1&v=1472'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href));return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
  if($('.dau')){if(t('guide')){
  if(ban||S?.den!==0||tr?.hoc==null||S.xong!=null)return;
  const z=buocHoc();if(!z)return;if(z.den()==='[data-nuoi]'){const a=ung().find(v=>v.k==='nuoi'&&v.o===1);if(a)lamDi(a);return}

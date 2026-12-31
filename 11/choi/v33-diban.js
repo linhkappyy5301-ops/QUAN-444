@@ -95,16 +95,45 @@ const EASE={hp:[.42,.72,1],atk:[.42,.72,1]},soft=k=>EASE[k][Math.min(2,Math.max(
 const MUL=stage==='duy'||stage==='copy'?{hp:.7,atk:1.2}:{hp:.62,atk:1.2};
 
 let T=null,phase=host.q11retry?'fight':'wait',ready=false,over31=false;
+// Dialogue and the arena must never own input together. In particular a
+// delayed touch/menu event from the launch frame must not open Pause.
+const pauseBeforeTalk=pause;
+pause=function(){if(T||phase==='wait'||phase==='talk'||phase==='after')return;return pauseBeforeTalk.apply(this,arguments)};
+const app=D.getElementById('app'),overlay=D.getElementById('overlay');
+function lockDialogue(){
+ mode='diban-talk';clearKeys();
+ overlay?.classList.add('hidden');D.getElementById('titleScreen')?.classList.add('hidden');
+ ui(false);if(app)app.inert=true;
+ D.body.classList.add('lw-cinematic','diban-talking');
+}
+function releaseDialogue(was){
+ D.body.classList.remove('lw-cinematic','diban-talking');
+ if(app)app.inert=was.inert;
+ clearKeys();mode=was.mode;
+ overlay?.classList.add('hidden');ui(mode==='play');
+ last=0;
+}
 const tell=()=>{if(!ready){ready=true;post({ready:true})}};
 const screenX=(p,s,d)=>({x:p.x+s*IX-d*IY,y:p.y+s*IY+d*IX});
 const blocks=(b,p)=>b.y+b.d>p.y-12&&b.y<p.y+135&&b.x<p.x+190&&b.x+b.w>p.x-190;
+// Check the projected actor silhouette against the whole projected facade,
+// not just world-axis proximity. A tall tower can obscure a person several
+// meters away, especially when the portrait camera zooms in.
+function obscures(b,p){
+ if(!b.h||depth(b.x+b.w*.5,b.y+b.d)<=depth(p.x,p.y)+3)return false;
+ const h=G.Q4KHOI?.visualHeight(b)||b.h;
+ const corners=[];
+ for(const x of [b.x,b.x+b.w])for(const y of [b.y,b.y+b.d])for(const z of [0,h])corners.push(pr(x,y,z));
+ const xs=corners.map(c=>c[0]),ys=corners.map(c=>c[1]),[x,y]=pr(p.x,p.y);
+ return Math.min(...xs)-18<x+18&&Math.max(...xs)+18>x-18&&Math.min(...ys)-12<y-9&&Math.max(...ys)+12>y-78;
+}
 function clearRow(cast){
  const R=Q4.R,need=Object.values(cast);let best=null;
  const mx=(R.x0+R.x1)/2,my=R.y0+(R.y1-R.y0)*.2; // gần dãy nhà phía trên để thấy phố sau lưng
  for(let gx=.24;gx<=.77;gx+=.053)for(let gy=.16;gy<=.8;gy+=.054){
   const p={x:R.x0+(R.x1-R.x0)*gx,y:R.y0+(R.y1-R.y0)*gy};
   let bad=0;
-  for(const c of need){const q=screenX(p,c[0]*STEP,(c[1]||0)*STEP);if(!clearAt(q.x,q.y,20))bad+=3}
+  for(const c of need){const q=screenX(p,c[0]*STEP,(c[1]||0)*STEP);if(!clearAt(q.x,q.y,20))bad+=3;for(const b of buildings)if(obscures(b,q))bad+=8}
   for(const b of buildings)if(blocks(b,p))bad+=b.w<150?1.2:6; // đừng đứng sau lưng căn nhà che mất người
   const v=bad*1000+Math.hypot(p.x-mx,p.y-my);
   if(!best||v<best.v)best={...p,v};
@@ -114,21 +143,22 @@ function clearRow(cast){
 function begin(part,done){
  const C=clearRow(part.cast),cast=[],lots=buildings;
  // Thùng, bồn nước đứng chắn trước mặt thì cất tạm, vào trận trả lại.
- buildings=buildings.filter(b=>b.w>=150||!blocks(b,C));
+ const marks=Object.values(part.cast).map(c=>screenX(C,c[0]*STEP,(c[1]||0)*STEP));
+ buildings=buildings.filter(b=>!(b.w<150&&blocks(b,C))&&!marks.some(p=>obscures(b,p)));
  for(const [id,c] of Object.entries(part.cast)){
   const to=screenX(C,c[0]*STEP,(c[1]||0)*STEP);
   cast.push({id,...to,tx:to.x,ty:to.y,s:c[0],src:c[2],h:c[3]||0,art:c[4]||1,face:c[0]<.2?1:-1,vx:0,vy:0,hop:9,alpha:0,body:{}});
  }
- T={part,C,cast,i:0,who:'',t:0,last:null,boss,view:null};suit='anh-hung';
+ T={part,C,cast,i:0,who:'',t:0,last:null,boss,view:null,mode,inert:!!app?.inert};suit='anh-hung';
  boss=null;over=0;enemies=[];summons=[];projectiles=[];slash=[];
  try{G.Q4B.fx.splice(0)}catch{}
  post({talk:true});
  for(const a of cast){a.in=on(a,0);if(a.in)enter(a)}
- D.body.classList.add('lw-cinematic');
+ lockDialogue();
  G.Q31Bong.play({lines:part.lines,at:line=>T&&head(line),
   onLine(i,who){if(!T)return;T.i=i;T.who=part.lines[i][2]||who;const sp=T.cast.find(a=>a.id===T.who);if(sp)sp.hop=0;
    for(const a of T.cast){const was=a.in;a.in=on(a,i);if(a.in&&!was)enter(a)}},
-  done(){const was=T;T=null;buildings=lots;D.body.classList.remove('lw-cinematic');post({talk:false});boss=was.boss;done(was)}});
+  done(){const was=T;T=null;buildings=lots;releaseDialogue(was);post({talk:false});boss=was.boss;done(was)}});
 }
 const on=(a,i)=>{const p=T.part;return i>=(p.from?.[a.id]??0)&&i<=(p.until?.[a.id]??99)};
 function enter(a){const side=a.s<.2?-1:1,q=screenX({x:a.tx,y:a.ty},side*STEP*1.5,0);a.x=q.x;a.y=q.y;a.alpha=0}
@@ -225,7 +255,7 @@ G.Q14Story=Object.create(story,{tick:{value(ms){
    try{updateHUD()}catch{}
   });
  }
- if(T){if(!D.hidden&&!lost72)paint(ms);tell();return true}
+ if(T){if(mode!=='diban-talk'||!overlay?.classList.contains('hidden'))lockDialogue();if(!D.hidden&&!lost72)paint(ms);tell();return true}
  if(phase==='fight'&&mode==='play'){
   tell();
   // Mất nhân tính rồi thì nó đổi áo liên tục.
@@ -254,6 +284,6 @@ async function go(){
  }catch(e){console.error(e);post({fail:true})}
 }
 const css=D.createElement('style');
-css.textContent='#wire790,.lw-cinematic #q444SongName,#hang999chip{display:none!important}#bossbar div{text-transform:none!important}';D.head.append(css);
+css.textContent='#wire790,.lw-cinematic #q444SongName,#hang999chip,.diban-talking #overlay,.diban-talking #u4,.diban-talking #hud,.diban-talking #gamebar,.diban-talking #touch,.diban-talking #keyboard,.diban-talking #supportDock{display:none!important}#bossbar div{text-transform:none!important}';D.head.append(css);
 if(D.readyState==='complete')go();else G.addEventListener('load',go,{once:true});
 })();
