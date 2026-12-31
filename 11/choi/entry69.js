@@ -6,11 +6,47 @@
  const G=globalThis,D=document,app=D.getElementById('app');
  if(!app||typeof ldDeploy!=='function'||!G.addEventListener||!D.addEventListener)return;
  const deploy=ldDeploy,held=new Set();
- let current=null;
+ let current=null,firstBrief=null;
+ const firstKey='qt444-hunt-first-brief-v1';
+ // No shift is spent before this acknowledgment. Returning profiles and
+ // practice rooms never see it; first-time quick hunters cannot accidentally
+ // bypass the essential controls by skipping the story film.
+ function needsFirst(){
+  if(!ldContract?.quick60||ldContract.practice||ldContract.arena999||ldContract.do99||LD.completed>0)return false;
+  try{return G.Q98Save.local.getItem(firstKey)!=='seen'}catch{return true}
+ }
+ function showFirst(launch){
+  if(firstBrief)return;
+  const c=ldContract,hero=chosen,phase=mode;
+  if(G.Q27Skip?.direct(c))introductions.add((G.Q72Life?.read?.().week||1)+'/'+hero);
+  const d=D.createElement('dialog');firstBrief=d;d.id='firstHunt1458';d.setAttribute('aria-labelledby','fh1458Title');
+  const touch=G.matchMedia('(pointer:coarse), (max-width:740px)').matches;
+  const steps=touch?[['01','Di chuyển','Kéo cần / Tự đi'],['02','Tấn công','Giữ Đánh'],['03','Né nguy hiểm','Chạm » khi có vệt đỏ']]:[['01','Di chuyển','WASD / N tự đi'],['02','Tấn công','Giữ J'],['03','Né nguy hiểm','K khi có vệt đỏ']];
+  d.innerHTML=`<style>
+    #firstHunt1458{box-sizing:border-box;max-width:none;width:min(92vw,510px);max-height:92dvh;overflow:auto;margin:auto;padding:clamp(12px,3vw,22px);border:2px solid #a66b3b;color:#fff0d6;background:linear-gradient(#161b15e8,#1e130fef),url('assets/hem/grit.webp') center/210px;font:400 clamp(17px,2.5vw,21px)/1.25 BangDo444,sans-serif;box-shadow:inset 0 0 0 4px #422819,0 8px 30px #000a}
+    #firstHunt1458::backdrop{background:#070604c9}#firstHunt1458 *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}#firstHunt1458 header{display:grid;grid-template-columns:minmax(0,1fr) min(19vw,82px);gap:7px;align-items:center;text-align:left;background:linear-gradient(110deg,#0b1711c0,#18291844);padding:6px 8px;margin:0 0 9px;border-block:1px solid #705735}#firstHunt1458 .fh1458portrait{width:100%;aspect-ratio:1;background:#0b1a11 url('v10-private/sau-pixel.png') 33.333% 0/400% 200%;border:1px solid #805e35;box-shadow:inset 0 0 0 2px #171e12}
+    #firstHunt1458 small{color:#e4aa72;font:inherit;font-size:.8em}#firstHunt1458 h2{font:400 clamp(25px,5.9vw,38px)/1.24 ButDe444,BangDo444,sans-serif;margin:5px 0;color:#ffe2b0}#firstHunt1458 p{margin:5px 0 10px;color:#f8deb8;font:inherit}
+    #firstHunt1458 .fh1458steps{display:grid;gap:5px}#firstHunt1458 article{display:grid;grid-template-columns:2em minmax(0,1fr);gap:.5em;align-items:center;min-height:49px;padding:5px 9px;margin:0;background:linear-gradient(#171a16e6,#2a211be9),url('assets/hem/grit.webp') center/170px;border:1px solid #654a30}#firstHunt1458 article>i{font-style:normal;color:#c9ee8e}#firstHunt1458 article b{display:block;color:#ffeac0;font:400 1em/1.1 ButDe444,BangDo444,sans-serif}#firstHunt1458 article span{display:block;font:inherit;font-size:.9em;line-height:1.32;color:#d7c19f}
+    #firstHunt1458 footer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;margin-top:12px;padding:0;background:none;border:0}#firstHunt1458 button{min-height:44px!important;min-width:44px!important;font:400 1em/1.25 BangDo444,sans-serif;padding:7px 9px;border:1px solid #b7804d;background:#30271b;color:#ffe3b9;box-shadow:inset 0 0 0 2px #17130c;text-align:center}#firstHunt1458 .fh1458Go{background:linear-gradient(115deg,#a63d23eb,#732215e3),url('assets/hem/grit.webp') center/160px;color:#fff1c5}#firstHunt1458 button:focus-visible{outline:2px solid #f9de85;outline-offset:2px}
+    @media (max-height:440px) and (min-aspect-ratio:3/2){#firstHunt1458{width:min(88vw,680px);padding:12px}#firstHunt1458 .fh1458steps{grid-template-columns:repeat(3,1fr)}#firstHunt1458 footer{margin-top:7px}#firstHunt1458 header{margin:0}#firstHunt1458 p{margin:4px 0}}
+    </style><header><div><small>CHÚ SÁU · KÈO ĐẦU TIÊN</small><h2 id="fh1458Title">Kèo đầu tiên</h2><p>Chú nhắc từng bước. Thắng kèo rồi ra cổng nhận thưởng.</p></div><i class="fh1458portrait" aria-hidden="true"></i></header><section class="fh1458steps">${steps.map(([n,a,b])=>`<article><i>${n}</i><div><b>${a}</b><span>${b}</span></div></article>`).join('')}</section><footer><button type="button" data-back>Trở lại</button><button type="button" class="fh1458Go" autofocus>Vào trận</button></footer>`;
+  const close=()=>{firstBrief=null;d.close();d.remove();clearKeys()};
+  d.addEventListener('cancel',e=>{e.preventDefault();close()});
+  d.querySelector('[data-back]').onclick=close;
+  d.querySelector('.fh1458Go').onclick=()=>{
+   const valid=ldContract===c&&chosen===hero&&mode===phase&&!ldAccepted;
+   close();if(!valid)return;
+   try{G.Q98Save.local.setItem(firstKey,'seen')}catch{}
+   launch();
+  };
+  D.body.append(d);clearKeys();d.showModal();
+ }
+
 
  // Invoked by the existing window capture listener before it handles shortcuts.
  // A held skip/action key must be released before it can control the hero.
  function key(e){
+  if(firstBrief){e.stopImmediatePropagation();if(!['Tab','Enter',' ','Escape'].includes(e.key))e.preventDefault();return true}
   const code=e.code||e.key;
   if(!e.repeat)held.delete(code);
   if(!current&&!held.has(code))return false;
@@ -90,7 +126,11 @@
 
  const introductions=new Set();
  ldDeploy=function(...args){
-  if(current||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
+  if(current||firstBrief||G.Q59Tap?.active||G.Q444StreetHub?.active)return;
+  if(needsFirst()){showFirst(()=>startEntry.apply(this,args));return;}
+  return startEntry.apply(this,args);
+ };
+ function startEntry(...args){
   if(!ldContract||ldAccepted||!D.defaultView||!G.Q69Film?.start||!G.requestAnimationFrame)
    return deploy.apply(this,args);
   const arrival=(G.Q72Life?.read?.().week||1)+'/'+chosen;
@@ -116,5 +156,5 @@
    }
   }catch(error){console.warn('Q69Film.start',error)}
   return finish(r);
- };
+ }
 })();

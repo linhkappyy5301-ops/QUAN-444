@@ -53,26 +53,30 @@
  }
  // On the first guided hunt the existing score strip teaches one action at a
  // time. It still yields to transmissions, specimen reveals and special events.
- const guided=()=>ldContract?.rank==='F'&&(G.Q72Life?.guidedHunt?.()||(!LD.completed&&ldContract.quick60))&&!q4StoryRoute(ldContract)&&
+ const guided=()=>ldContract&&(G.Q72Life?.guidedHunt?.()||(!LD.completed&&ldContract.quick60&&!ldContract.arena999&&!ldContract.practice))&&!q4StoryRoute(ldContract)&&
    !G.Q64Meteor?.active&&!G.Q79News?.showing('route')&&(!G.Q80Director?.busy()||Q4.clear&&ldReady());
  function morning(target,low,nearby){
-  const touch=U4.touch,move=touch?'Tự đi':'Bấm N';
+  const touch=U4.touch,move=touch?'Chạm Tự đi':'Bấm N';
   let text='',cue=null;
   if(Q4.clear&&ldReady()){
-   if(!U4.path){
-    text=(touch?'Chạm Ra cổng':'Bấm N')+(q4Final()?' để nhận thưởng':' để chọn lối đi');cue=go.id;
+   if(U4.path)text='Đang tới cổng.';
+   else{
+    text=(touch?'Ra cổng':'N · Cổng')+(q4Final()?' · Nhận thưởng':' · Qua ải');cue=go.id;
    }
   }else if(low){
-   text=touch?'Chạm túi ✚ để hồi máu':'Bấm H để hồi máu';cue='u4bag';
+   text=touch?'Chạm túi ✚ · Hồi máu':'H · Hồi máu';cue='u4bag';
   }else if(nearby){
-   text=touch?'Giữ ĐÁNH · Chạm » để né':'Giữ J đánh · K né vệt đỏ';cue='u4attack';
-  }else if(target?.t&&!U4.path){
-   text=move+(crystals.includes(target.t)?' để nhặt tiêu bản':specimens.includes(target.t)?' để nhặt mẫu':' để tới mục tiêu');
+   text=touch?'Giữ Đánh · Né vệt đỏ bằng »':'Giữ J đánh · K né';cue='u4attack';
+  }else if(U4.path){
+   const t=U4.pathGoal;
+   text=crystals.includes(t)||specimens.includes(t)?'Đến gần · Tự nhặt mẫu':Q4.clear?'Đang tới cổng':'Đang đi · Để ý quái';
+  }else if(target?.t){
+   text=move+(crystals.includes(target.t)||specimens.includes(target.t)?' · Tự nhặt mẫu':' · Tới mục tiêu');
    cue=go.id;
   }
   focusCue(touch||cue===go.id?cue:null);
   if(!text){paintStyle(false);return}
-  if(previous===text)return;
+  if(previous===text&&!ticker.hidden)return;
   previous=text;ticker.hidden=false;ticker.classList.remove('won');
   const pose=cue==='u4attack'?'danh':cue==='u4bag'?'tui':Q4.clear?'cong':cue?'di':'tieu';
   grade.innerHTML=G.Q30Coach?.icon?.(pose)||'›';task.textContent=text;meter.style.transform='scaleX(0)';

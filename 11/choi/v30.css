@@ -228,3 +228,7 @@ body.u4touch.u4portrait #mach30.gon1424{bottom:40%;width:max-content}
 @keyframes branchCut1424{0%{opacity:0;transform:translateX(16px)}15%,68%{opacity:1;transform:none}100%{opacity:0;transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){#branchCut1424{display:none!important}}
 .ui57-still #branchCut1424{display:none!important}
+
+/* 1460 candidate: actual prospective contract name must remain visible,
+   including on narrow touch viewports; no information hidden in hover. */
+#dialog #next30 > b{min-width:0;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}

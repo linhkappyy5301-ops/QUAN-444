@@ -11,7 +11,7 @@
  function mount(d,o){
   const night=o.night,art=G.QStreet99;
   d.innerHTML='<canvas class="bank444"></canvas><canvas tabindex="0" aria-label="Câu cá trên bến" class="river444"></canvas>'+
-   '<nav class="north444"><button data-ben="back">‹ Bến</button><strong></strong><button data-ben="wait"></button><button data-ben="bag">Giỏ '+o.count+'/12</button></nav>'+
+   '<nav class="north444"><button data-ben="back">‹ '+(o.backLabel||'Bến')+'</button><strong></strong><button data-ben="wait"></button><button data-ben="bag">Giỏ '+o.count+'/12</button></nav>'+
    '<output aria-live="polite"></output><nav class="south444"><button data-ben="left" aria-label="Đi trái">❮</button><button data-ben="right" aria-label="Đi phải">❯</button><button data-ben="bait"></button><button data-ben="reset">Thu dây</button><button data-ben="reel">Ném</button></nav>';
   const top=d.querySelector('.bank444'),cv=d.querySelector('.river444');let c=cv.getContext('2d');
   const el=k=>d.querySelector('[data-ben="'+k+'"]'),note=d.querySelector('output'),name=d.querySelector('strong');
@@ -604,6 +604,9 @@
     phase==='drift'&&bait===2&&lure.z<140?'Mồi đèn cần nước sâu · Ném xa bờ hơn.':phase==='flight'?'Mồi đang bay…':'Chờ cá đớp. Giữ Rê để kéo mồi lại gần.';
    if(note.textContent!==hint)note.textContent=hint;
    note.classList.toggle('danger',!!snag||tension>.60);
+   // Read-only visual gauge for the original line tension. Quantize DOM writes.
+   const pressure=Math.round(tension*20)*5+'%';
+   if(d.style.getPropertyValue('--fish-tension')!==pressure)d.style.setProperty('--fish-tension',pressure);
    if(cv.dataset.phase!==phase)cv.dataset.phase=phase;if(+cv.dataset.zone!==zone)cv.dataset.zone=zone;
   }
   let priorScene=0;

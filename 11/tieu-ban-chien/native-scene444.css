@@ -1,0 +1,26 @@
+/* Retain 14.4.9 controls with the explicitly approved 14.4.8 map. */
+#app>.dau .hud::before{background:#1a2018e0!important;box-shadow:none!important;border:1px solid #80644970;border-top:2px solid #d04d2e}
+#app>.dau .energyGauge{background:#1c2418be!important;box-shadow:none!important;border:1px solid #86a65d!important}
+#app>.dau .buoc i{background:#1b2218d0!important;box-shadow:none!important;border:1px solid #887452!important}
+#app>.dau .buoc i.d{color:#eaffc5!important;border-color:#b7de78!important;background:#33432c!important}
+#app>.dau :is(.menu,.tocUX,.chieu,.het),#app>.dau .chu .nut{background:#24251ce8!important;border:1px solid #806449!important;border-image:none!important;border-radius:0!important;box-shadow:none!important;color:#eadfc2!important;text-shadow:none!important;-webkit-text-stroke:0!important;font-family:var(--ink444-copy)!important}
+#app>.dau .het{background:#9b3524!important;border-color:#d95632!important;border-top:3px solid #e2764e!important}
+#app>.dau .het.xong_{background:#384e28!important;border-color:#b7de78!important;filter:none!important}
+#app>.dau .het.cho{background:#2b2c22!important;border-color:#625c46!important;color:#c0b49b!important}
+#app>.dau .lessonV5,#app>.dau .chu:not(.hocUX){background:#151b16e8!important;border:1px solid #806449!important;border-top:2px solid #d04d2e!important;border-image:none!important;box-shadow:none!important;padding:6px 8px}
+#app>.dau .lessonV5 .lessonButton{background:#35482a!important;border:1px solid #b7de78!important;border-image:none!important;box-shadow:none!important;color:#eaffc5!important}
+#app>.dau .tag,#app>.dau .con .tag{background:#181d15eb!important;color:#eadfc2!important;box-shadow:none!important;border:1px solid #806449!important}
+#app>.dau .so,#app>.dau .tag{font-family:var(--ink444-copy)!important}
+#app>.man.homeCinema444 .homeIntro444{border-bottom:3px solid #d04d2e!important}
+#app>.man.homeCinema444 .homeTitle444{font-family:var(--ink444-display)!important;color:#eadfc2!important}
+#app>.man.homeCinema444 .homeTitle444 em{color:#ed714c!important}
+#app>.man.homeCinema444 .homeTeamPick444 button::before{background:#21251b!important;border:0!important;border-image:none!important;border-bottom:1px solid #806449!important}
+#app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]::before{background:#33462a!important;border:0!important;border-bottom:3px solid #b7de78!important}
+#app>.man.homeCinema444 .homeTeamPick444 button span{background:#1a2119dc!important;border-image:none!important;color:#eadfc2!important}
+#app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true] span{background:#3b4e2de8!important;color:#eaffc5!important}
+#app>.man.homeCinema444 .homeArena444 select{background:#25271ce8!important;border:1px solid #806449!important;border-image:none!important}
+#app>.man.homeCinema444 .homeStart444{background:#9b3524!important;border:1px solid #d95632!important;border-top:3px solid #e2764e!important;border-image:none!important;box-shadow:none!important;color:#eadfc2!important;max-width:none!important;min-height:48px}
+#app>.man.homeCinema444 .homeUtility444 button::before{display:none!important}
+#app>.man:not(.homeCinema444) :is(.nut,.nho,.loc button),#app:has(>.man,>.dau)>.hop .nut{border:1px solid #806449!important;border-image:none!important;background:#25271ce8!important;box-shadow:none!important;color:#eadfc2!important}
+#app>.man:not(.homeCinema444) :is(.nut.chinh,.loc .c),#app:has(>.man,>.dau)>.hop .nut.chinh{background:#9b3524!important;border-color:#d95632!important}
+#app>.man:not(.homeCinema444) .nut.xanh{background:#35482a!important;border-color:#b7de78!important}

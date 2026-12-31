@@ -10,6 +10,7 @@
  // Existing collections are quiet. Only persist the unread queue, never a second ownership flag.
  const seen=new Set(ids.filter(owned));
  let pending=[],timer=0,scheduled=false,shown=null,evo=false;
+ const alert=D.createElement('button');alert.id='gift11Alert';alert.type='button';alert.hidden=true;alert.setAttribute('aria-label','Xem trang phục mới');D.body.append(alert);
  try{
   const old=JSON.parse(store.getItem(key));
   if(Array.isArray(old))pending=[...new Set(old.filter(id=>seen.has(id)))];
@@ -33,18 +34,25 @@
  }
  function schedule(){
   if(!pending.length||shown||timer||D.hidden)return;
-  timer=G.setTimeout(present,560);
+  timer=G.setTimeout(refreshAlert,550);
  }
  const safe=()=>P.resting()&&!D.hidden&&!G.Q14Story?.active&&!G.Q14Story?.previewing&&
   !G.Q14Train?.active&&!G.Q80Training?.active&&!G.Q76Beat?.training&&!G.Q444StreetHub?.active&&
   !G.Q18Practice?.active&&!D.querySelector('dialog[open]:not(#life72),#tour788,#life72[open] .landing93,#life72[open] .week93');
+ function refreshAlert(){
+  timer=0;
+  const eligible=!shown&&pending.length>0&&safe()&&!D.querySelector('dialog[open]')&&typeof mode!=='undefined'&&mode==='menu';
+  alert.hidden=!eligible;alert.textContent='Đồ mới · '+pending.length;
+  if(pending.length)schedule();
+ }
+ alert.onclick=()=>{if(!alert.hidden){alert.hidden=true;present()}};
  const dlg=D.createElement('dialog');
  dlg.id='gift11';dlg.setAttribute('aria-labelledby','gift11title');dlg.setAttribute('aria-describedby','gift11intro');
  dlg.innerHTML=`
   <header><span>TRANG PHỤC MỚI</span><b></b><small></small></header>
   <div class="reveal11">
    <figure><div class="rays11" aria-hidden="true"></div>
-    <canvas width="390" height="404" aria-hidden="true"></canvas>
+    <canvas width="390" height="404" aria-hidden="true"></canvas><span class="gift11Loading" role="status">Đang mở hồ sơ…</span>
     <button type="button" data-form></button>
    </figure>
    <section>
@@ -67,7 +75,7 @@
    c.clearRect(0,0,390,404);c.save();c.translate(188,380);
    try{G.Q27Skins.draw(c,{i:3,skin:id,height:355,move:'idle',still:true})}finally{c.restore()}
   }
-  form.textContent=evo?'Xem dạng thường':'Xem tiến hóa';
+  q('.gift11Loading').hidden=true;form.textContent=evo?'Xem dạng thường':'Xem tiến hóa';
  }
  function move(n,button,title,body){
   const row=moves[n];
@@ -78,7 +86,7 @@
  function present(){
   timer=0;
   if(shown||!pending.length)return;
-  if(!safe())return schedule();
+  if(!safe()||D.querySelector('dialog[open]'))return schedule();
   const id=pending[0],mx=id===eye;
   if(!owned(id)){pending.shift();persist();schedule();return}
   shown=mx?{id,name:'Tổng Đài Nửa Đêm',tone:'#9deb90',rarity:'Chợ Tắt Đèn'}:P.outfit(id);
@@ -104,10 +112,10 @@
    q('footer p').textContent='Xưởng Sắt → Kho chiêu. Chọn ô U hoặc I rồi bấm Gắn. '+lock;
    go.textContent='Mở Kho chiêu';
   }
-  next.textContent=pending.length>1?'Bộ tiếp theo':'Tiếp tục';
+  next.textContent='Đóng';q('.gift11Loading').hidden=false;
   (D.fullscreenElement||D.body).append(dlg);
   G.clearKeys?.();dlg.showModal();next.focus({preventScroll:true});
-  G.Q16Skins.ready.then(()=>{if(shown?.id===id)draw()});
+  G.Q16Skins.ready.then(()=>{if(shown?.id===id)draw()}).catch(()=>{if(shown?.id===id)q('.gift11Loading').textContent='Xem tạo hình trong Kho chiêu.'});
   G.Q59Sound?.play('bell');
  }
  function finish(open){
@@ -130,6 +138,7 @@
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();(D.activeElement===next?go:next).focus()}
  },true);
  D.addEventListener('visibilitychange',schedule);
+ D.addEventListener('click',e=>{if(!shown&&e.target!==alert){alert.hidden=true;schedule()}},true);
  D.addEventListener('close',schedule,true);
  G.Q11Gifts=Object.freeze({check});
  schedule();

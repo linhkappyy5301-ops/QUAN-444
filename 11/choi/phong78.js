@@ -234,7 +234,7 @@ function decorate(){
  const d=by('dialog'),h=d?.querySelector('h2'),room=by('room57'),opts=d?.querySelector('.ldHQOptions');
  if(!h||!room||!opts||h===rendered)return;
  rendered=h;S=read();at=Array(N).fill(0);
- h.textContent='DÃY PHÒNG CỦA ĐỘI';
+ h.textContent='TRỤ SỞ XUÂN VỀ';
  const tag=d.querySelector('.dialogtag');if(tag)tag.textContent='TRỤ SỞ XUÂN VỀ　/　QUẬN 444';
  room.setAttribute('aria-label','Dãy phòng của đội');
  hall(room);

@@ -99,7 +99,7 @@
   if(guild.key==='be-ti'&&built)return 'Em thấy phố có nhà mới xây! Để em xếp thêm một cái nhà nắp chai.';
   if(guild.key==='ba-ve-chai'&&remembered)return 'Con nhặt được thuyền giấy rồi hả? Cất cho phẳng, đừng để gấp mũi.';
   if(guild.key==='ong-oc'&&G.QBike99?.owned())return g.day?'Xe máy của con còn đó. Ông coi xe thì cứ tấp vào.':'Tối đường khó nhìn. Bữa nay chạy xe chậm thôi con.';
-  if(guild.key==='co-tu'&&typeof LD!=='undefined'&&(LD.ship99?.rice||0)>0)return 'Cảm ơn con nghen, có con giao cơm cô đỡ chạy qua lại một mình.';
+  if(guild.key==='co-tu'&&typeof LD!=='undefined'&&(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))>0)return 'Cảm ơn con nghen, có con giao cơm cô đỡ chạy qua lại một mình.';
   return g.day?guild.day:guild.night;
  }
  function npcPlan444(p){
@@ -270,7 +270,7 @@
   const here=g.zone,chapter=route(s.stage),onQuest=here===chapter&&s.stage!==7;
   g.npcs=[];g.spots=[];
   if(here===1&&G.QBen444?.enterFishing)g.spots.push({id:'fish444',x:45,z:-213,h:85,marker:'service',name:'Bến Hàm Cá · Câu cá',verb:'Đi câu'});
-  if(here===1&&G.QBen444?.enterLab)g.spots.push({id:'lab444',x:-406,z:-213,h:154,marker:'service',name:'Vườn sinh hóa',verb:'Vào lab'});
+  if(here===1&&G.QBen444?.enterLab)g.spots.push({id:'lab444',x:-406,z:-213,h:154,marker:'service',name:'Khu ươm dị thể',verb:'Vào khu ươm'});
   if(here===1&&G.QReview444)g.spots.push({id:'photoReview444',x:495,z:-200,h:85,marker:'service',name:'Âm bản · Phòng ảnh',verb:'Săn ảnh'});
   if(here===4&&G.QPumpReview444)g.spots.push({id:'pump444',x:-220,z:-200,h:85,marker:'service',name:'Xưởng Bơm 08',verb:'Vào xưởng'});
   if((here===0||here===3)&&G.QReview444?.snapshot().nu>=1&&G.QReview444.snapshot().nu<4)g.spots.push({id:'nu444',x:here===0?-440:420,z:118,h:85,marker:'service',name:'Nu · con hẻm',verb:'Tìm Nu'});
@@ -312,7 +312,7 @@
  }
  function walk(stage=s.stage){
   s.stage=stage;cast();ship.cast();set('walk');hints();
-  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(h.id===0?'Lái xe bằng cần hoặc WASD · Chạm điểm đến':'Dáng lái tạm · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
+  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?'Quái Lê Duy · Lái xe bằng cần hoặc WASD · Chạm điểm đến':'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
   $('doPlace').textContent=stamp();$('doTitle').textContent=g.goal.title;
   $('doCount').textContent=count()+' / 3';
   $('do99Quest').setAttribute('aria-label',g.goal.title);
@@ -377,7 +377,7 @@
   // [native id, concise action, existing action, location / requirement]
   const rows=[
    ...(G.QBen444?.enterFishing?[['fish444','Câu cá',direct444(1,'fish444'),'Bến Hàm Cá']]:[]),
-   ...(G.QBen444?.enterLab?[['lab444','Vườn & ươm quái',direct444(1,'lab444'),'Bến Hàm Cá · lab']]:[]),
+   ...(G.QBen444?.enterLab?[['lab444','Khu ươm dị thể',direct444(1,'lab444'),'Bến Hàm Cá · khu ươm']]:[]),
    ...(G.QReview444?[['photoReview444','Săn ảnh',direct444(1,'photoReview444'),'Bến Hàm Cá']]:[]),
    ...(G.QPumpReview444?[['pump444','Khai khoáng',direct444(4,'pump444'),'Hẻm cơ khí · Bơm 08']]:[]),
    m?['shipBook',m.ride!=null?'Chuyến đang chở':'Ca giao hàng',ship.book,'Mở lại ca đang dở']:
@@ -483,7 +483,7 @@
   }
   if(p.id==='rice'&&G.QReview444){const n=G.QReview444.snapshot().nu;
    // Leave the Nu invitation and delivery entry visible on every relevant visit.
-   panel('Quán cơm / '+places[g.zone],'Cô Tư',n===0?'Cô nghe mèo kêu bên hẻm. Tìm Nu giúp cô, cô gửi gói thức ăn.':n===4?((typeof LD!=='undefined'&&(LD.ship99?.rice||0)>0)?'Cảm ơn con đã giao cơm nghen. Nu đang khỏe. Mắt mèo giúp tìm thuyền giấy.':'Nu về nhà rồi. Mắt mèo giúp tìm thuyền giấy còn ẩn.'): 'Nu đang đợi ở hẻm. Không cần đánh nhau.',
+   panel('Quán cơm / '+places[g.zone],'Cô Tư',n===0?'Cô nghe mèo kêu bên hẻm. Tìm Nu giúp cô, cô gửi gói thức ăn.':n===4?((typeof LD!=='undefined'&&(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))>0)?'Cảm ơn con đã giao cơm nghen. Nu đang khỏe. Mắt mèo giúp tìm thuyền giấy.':'Nu về nhà rồi. Mắt mèo giúp tìm thuyền giấy còn ẩn.'): 'Nu đang đợi ở hẻm. Không cần đánh nhau.',
     [['shipperReview','Giao hàng',ship.visit],...(n===0?[['nu','Nhận việc tìm Nu',()=>{G.QReview444.nu('hoi');walk()}]]:[]),...(n===4?[['follow','Cho Nu đi cùng',()=>{G.QReview444.follow('nu');walk()}],['rest','Cho Nu nghỉ',()=>{G.QReview444.follow(null);walk()}]]:[]),npcOption444(p),back]);return;
   }
   if(p.id==='radio')G.Q444Score?.radioOnce?.();
@@ -553,7 +553,7 @@
   if(target.id==='photoReview444'){
    save();set('lab');snd.pause(true);
    const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
-   import(new URL('photo-review444.mjs?v=1443',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
+   import(new URL('photo-review444.mjs?v=1465',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
   }
   if(target.id==='pump444'){
    save();set('lab');snd.pause(true);
@@ -743,7 +743,7 @@
   fromMap=island===true;
   clearKeys();s=read();const lead=mode==='board'&&G.Q75.unlocked(chosen)?chosen:G.Q75.main;
   h={x:s.x,z:s.z,dir:s.dir,running:false,id:lead};
-  g={clock:0,area:s.area,hero:h,spots:[],npcs:[],view:'loading',cut:true,reduce:!!G.Q4J?.state?.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches};
+  g={clock:0,area:s.area,freeHero:lead,hero:h,spots:[],npcs:[],view:'loading',cut:true,reduce:!!G.Q4J?.state?.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches};
   zone(s.area);last=nextStep=0;frameReady=failed=false;
   root=D.createElement('dialog');root.id='do99';root.setAttribute('aria-label','Vào phố');
   root.innerHTML=`

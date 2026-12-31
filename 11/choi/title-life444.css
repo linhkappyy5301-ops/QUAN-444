@@ -1,14 +1,77 @@
-/* Preserve the approved foundry title and 4 actual visible cover rows. */
+/* Native v12 die-cut title and contract dossier materials; layout only. */
+@layer readable444 {
+ html body #app #overlay #titleScreen.fieldMenu444 #nav57>:is(#arena999Open,#life72Open),html body #app #overlay #titleScreen.fieldMenu444 #skip27{display:none!important;visibility:hidden!important}
+ html.preview10[data-masters] body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57{width:min(164px,41vw)!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(4,44px)!important;grid-auto-rows:auto!important;gap:3px!important;overflow:visible!important;container-type:inline-size!important}
+ html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444{display:flex!important;position:relative!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;white-space:nowrap!important;letter-spacing:.007em!important;padding:0 4% 0 19%!important;gap:0!important;width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;background:var(--q12-iron)!important;border:none!important;border-left:3px solid var(--q12-seam)!important;box-shadow:none!important;border-radius:0!important;clip-path:var(--q12-brush)!important;text-shadow:none!important;filter:none!important;font:500 clamp(11px,3.5vw,14px)/1.12 BangDo444,sans-serif!important;color:var(--q12-paper)!important;touch-action:manipulation;translate:none!important;transform:none!important}
+ html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444::before,html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444::after{content:none!important;display:none!important}
+ html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 #start.fieldChoice444{background:var(--q12-paint)!important;border-left-color:#edb469!important}
+ html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .brand12{position:absolute!important;inset:auto auto auto 3.7%!important;width:12%!important;height:auto!important;max-height:75%!important;display:block!important;flex:none!important;color:var(--q12-paper)!important;pointer-events:none;transform:rotate(-6deg)!important}
+ .fieldSides444{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;min-width:0}
+ html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 .fieldSides444 button.fieldChoice444{padding:0 3px!important;justify-content:center!important;font-size:clamp(10px,3.15vw,12px)!important}
+ .fieldLabel444{font:inherit;line-height:1.1;max-width:100%;pointer-events:none}
+ html body:not(.keyboard59) #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:focus-visible{outline:none!important}
+ html body.keyboard59 #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:focus-visible{background:var(--q12-paint)!important;border-left-color:#edb469!important;box-shadow:inset 3px 0 #ffefba!important;outline:1px solid #ffe2a0!important;outline-offset:-3px!important}
+ @media(hover:hover){html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:hover{background:var(--q12-paint)!important;border-left-color:#edb469!important}}
+ html body #app #overlay #titleScreen.fieldMenu444 #prefs57{display:grid!important;place-items:center!important;position:relative!important;inset:auto!important;min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;padding:0!important;margin:0 2px!important;background:var(--q12-dark)!important;border:0!important;border-bottom:1px solid var(--q12-seam)!important;border-radius:0!important;clip-path:var(--q12-edge)!important;box-shadow:none!important;text-shadow:none!important;color:var(--q12-paper)!important}
+ #prefs57 .brand12{width:24px!important;height:24px!important;position:static!important;display:block!important;transform:none!important}#prefs57::before,#prefs57::after{content:none!important}
+ .fieldNotice444{position:absolute;top:100%;left:0;font:13px/1.2 BangDo444;color:var(--q12-paper);background:var(--q12-dark);padding:5px;z-index:3}.fieldNotice444:empty{display:none}
+ /* Use existing native .ldBoard/.mission60/.shot60/.info60 and .tab71, no second visual framework. */
+ #dialog.ldBoard:has(#jobsDesk444) {width:min(900px,95vw)!important;max-height:96dvh!important;overflow:auto!important}
+ #jobsDesk444 .jobsMast444{padding:12px var(--edge71)!important;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--q12-dark);border-bottom:1px solid var(--q12-rule);margin:0!important}
+ #jobsDesk444 .jobsMast444 h2{font:700 clamp(21px,4.5vw,34px)/1.1 BangDo444,sans-serif!important;letter-spacing:.02em;color:var(--q12-paper)!important;margin:0!important;text-shadow:none!important}
+ #jobsDesk444 .jobsMast444 .deskBack444{position:static!important;width:auto!important;min-height:44px!important;font:500 14px/1.1 BangDo444,sans-serif!important;white-space:nowrap;padding:0 12px!important;color:var(--q12-paper)!important}
+ #jobsDesk444 .ldContractGrid{margin:var(--gap71) var(--edge71)!important}
+ #jobsDesk444 .mission60[data-print]{min-height:44px!important;--hang:var(--q12-seam);border-color:var(--q12-seam)!important}
+ #jobsDesk444 .mission60 .jobPhoto444{background:var(--q12-iron)!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+ #jobsDesk444 .mission60 .jobPhoto444 img{width:87%!important;height:87%!important;object-fit:contain!important;position:absolute!important;inset:6.5%!important;filter:drop-shadow(0 3px 3px #0008)!important}
+ #jobsDesk444 .mission60 .jobPhoto444::after{background:linear-gradient(0deg,#1108058c,transparent 52%)!important}
+ #jobsDesk444 .mission60 .info60 .name60{font-size:clamp(14px,3.2vw,21px)!important;line-height:1.1!important;color:#25160d!important}
+ #jobsDesk444 .mission60 .ldRewards>span:first-child{font-size:clamp(12px,2.7vw,17px)!important;color:#642114!important}
+ @media(max-width:550px){#jobsDesk444 .ldContractGrid{grid-template-columns:1fr!important;gap:9px!important}#jobsDesk444 .mission60[data-print]{min-height:100px!important}#jobsDesk444 .mission60 .info60{display:flex!important;flex-direction:column!important;justify-content:center!important}#jobsDesk444 .mission60 .place60{font-size:11px!important}}
+}
 @layer readable444{
- #titleScreen #nav57>:is(#arena999Open,#life72Open){display:none!important;visibility:hidden!important}
- html body #app #overlay #titleScreen #nav57>:is(#tbcTitle444,#gardenTitle444){
-  display:flex!important;position:relative!important;align-items:center!important;justify-content:flex-start!important;
-  text-align:left!important;white-space:nowrap!important;letter-spacing:.007em!important;padding:0 9% 0 19%!important;gap:0!important;
-  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;
-  background:var(--q12-iron,linear-gradient(110deg,#3b2c1d,#151c15))!important;border:none!important;border-left:3px solid var(--q12-seam,#bd8855)!important;box-shadow:none!important;
-  border-radius:0!important;clip-path:var(--q12-brush,none)!important;text-shadow:none!important;filter:none!important;
-  font:750 8.65cqw/1.12 var(--ink444-copy,BangDo444),sans-serif!important;touch-action:manipulation;transition:translate .16s ease!important;color:#fce5b5!important
+ html body #life72 .home86 .skyline72 #compass991{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;margin-inline:2px}
+ html body #life72 .home86 .skyline72 #clock25{min-height:44px!important}
+ #dialog #panelTitle57 button#lensHQ15{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;margin-left:5px!important}
+ #dialog:has(#room57) :is(#hqBag,#hqCards,#hqFriends){min-height:44px!important}
+ @media(max-width:340px){html body #life72 .home86 .skyline72 #compass991{min-width:40px!important;width:40px!important;min-height:40px!important;height:40px!important}html body #life72 .home86 .skyline72 #clock25{min-height:40px!important}}
+ @media(max-height:390px) and (orientation:landscape){html body #life72 .home86 .skyline72 #compass991{min-width:40px!important;width:40px!important;min-height:40px!important;height:40px!important}html body #life72 .home86 .skyline72 #clock25{min-height:40px!important}}
+}
+@layer readable444{
+ #dialog:has(#room57) #hqHome{min-height:44px!important}
+ #life72 .home86 .skyline72>button:first-child{min-height:40px!important;min-width:40px!important}
+}
+
+/* 1458: keep all visible island controls inside the narrow phone viewport.
+   The title/shift lengths must never force the compass off the paper header. */
+@layer readable444{
+ html body #life72 .home86.playFirst444 .quick997 button{
+  font-family:BangDo444,sans-serif!important;font-weight:750!important;
+  color:var(--q12-paper)!important;letter-spacing:0!important
  }
- html body #titleScreen #nav57>:is(#tbcTitle444,#gardenTitle444) .brand12{position:absolute!important;inset:auto auto auto 3.7%!important;width:12%!important;height:auto!important;max-height:75%!important;display:block!important;flex:none!important;color:#f4ce93!important;pointer-events:none;transform:rotate(-6deg)!important}
- html body #app #overlay #titleScreen #nav57>:is(#tbcTitle444,#gardenTitle444):is(:focus-visible,:hover){background:var(--q12-paint,#8b3221)!important;border-left-color:#edb469!important;outline:2px solid #f1cc92!important;outline-offset:-3px}
+ html body #life72 .home86 .quick997 .chonThu1436{
+  display:inline-block!important;width:13px!important;height:13px!important;min-width:13px!important;
+  font-size:0!important;background:#e0b87c!important;clip-path:polygon(15% 0,100% 50%,15% 100%)!important
+ }
+ @media(max-width:420px){
+  html body #life72 .home86 .skyline72:has(#clock25){display:flex!important;gap:3px!important}
+  html body #life72 .home86 .skyline72:has(#clock25) .exitIsland72{flex:0 0 40px!important;width:40px!important}
+  html body #life72 .home86 .skyline72:has(#clock25) .date72{flex:0 1 auto!important;margin:0!important;min-width:49px!important}
+  html body #life72 .home86 .skyline72:has(#clock25) .date72 h2{font-size:clamp(15px,4.7vw,19px)!important;letter-spacing:0!important}
+  html body #life72 .home86 .skyline72:has(#clock25) #clock25{width:clamp(51px,17vw,66px)!important;min-width:51px!important;flex:none!important;margin:0!important;padding-inline:3px!important}
+  html body #life72 .home86 .skyline72:has(#clock25) #compass991{flex:none!important;margin-inline:0!important}
+  html body #life72 .home86 .skyline72:has(#clock25) .shift72{
+   flex:1 1 46px!important;min-width:0!important;margin:0!important;font:700 12px/1.12 BangDo444,sans-serif!important;
+   white-space:normal!important;overflow-wrap:normal!important;text-align:right!important;justify-content:flex-end!important
+  }
+  html body #life72 .home86 .skyline72:has(#clock25) .shift72 svg{display:none!important}
+  html body #life72 .home86 .skyline72:has(#clock25) .shift72 span{white-space:normal!important}
+ }
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 button#hqSkin{
+  min-width:0!important;box-sizing:border-box!important;min-height:44px!important
+ }
+ html body #app #overlay #dialog #hqDock78.tidy78 .more78 #hqSkin :is(b,small){max-width:100%!important}
+ @media(max-width:350px){
+  html body #app #overlay #dialog #hqDock78.tidy78 .more78 button#hqSkin{width:100%!important;padding:3px 7px!important}
+ }
 }

@@ -300,7 +300,12 @@
    '<p class="tk77note">Bản trước khi xóa được cất lại một lần. Có thể khôi phục trong Cài đặt cho tới lần xóa sau.</p>'+
    '<div class="tk77row"><button type="button" class="tk77ghost" id="tk77no">Thôi</button><button type="button" class="tk77go tk77red" id="tk77yes"></button></div>');
   d.querySelector('#tk77no').onclick=()=>d.close();
-  hold(d.querySelector('#tk77yes'),'Giữ 2 giây để xóa',()=>{write(BAK+store.cur,{at:Date.now(),data:snapshot()});clearLive();reload()});
+  hold(d.querySelector('#tk77yes'),'Giữ 2 giây để xóa',()=>{
+   // A reset is only reversible if its advertised backup was actually written.
+   // If storage is full/blocked, leave the current profile entirely unchanged.
+   if(!write(BAK+store.cur,{at:Date.now(),data:snapshot()})){d.close();alertBox('Máy thiếu chỗ sao lưu. Tiến trình hiện tại vẫn được giữ.');return}
+   clearLive();reload();
+  });
  }
  function undo(){
   const b=read(BAK+store.cur,null);if(!b)return;

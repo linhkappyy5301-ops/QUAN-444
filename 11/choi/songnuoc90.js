@@ -298,7 +298,10 @@
    };
    const fade=near(player)||near(boss)||enemies.some(near)||heals.some(near)||crystals.some(near)||specimens.some(near)||projectiles.some(near)||Q4.spawns.some(near);
    q.push({d:depth(X,Y),fn:()=>{
-    ctx.save();ctx.globalAlpha*=fade?.05:VH>VW?.50:.9;
+    ctx.save();ctx.globalAlpha*=fade?.045:VH>VW?.32:.9;
+    // Portrait's foreground should live on the canal side of the rail,
+    // never cover a walkable strip, collectible or active warning.
+    if(VH>VW){const a=pr(R.x0,R.y1),b=pr(R.x1,R.y1),m=(b[1]-a[1])/(b[0]-a[0]);ctx.beginPath();ctx.moveTo(-4,a[1]+m*(-4-a[0])+5);ctx.lineTo(VW+4,a[1]+m*(VW+4-a[0])+5);ctx.lineTo(VW+4,VH+4);ctx.lineTo(-4,VH+4);ctx.closePath();ctx.clip()}
     // Mooring platform. Anchor the lamp or the planter at its centre.
     const {block}=mesh(ctx,[x-24*A-16*B,y-(16*A-24*B)*ID]);
     if(j%3===1)reflection(x,y+13,gold,t);

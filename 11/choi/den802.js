@@ -91,26 +91,22 @@
    if(!col)continue;
    const [x,y]=at(b.x-r.x0+(lamp?20:b.w*.5),b.y+b.d-r.y0);
    if(lamp){
-    pool(x,y+12,177,94,col,.21,g);continue;
+    pool(x,y+7,67,32,col,.13,g);continue;
    }
    const n=day?.66:1;
-   pool(x+10,y+23,b.w*.95,74,col,.29*n,g);
-   pool(x+4,y+9,b.w*.52,26,gold,.28*n,g);
+   pool(x+7,y+13,b.w*.56,33,col,.14*n,g);
+   pool(x+4,y+6,b.w*.38,13,gold,.15*n,g);
    if(!day){
-    g.globalAlpha=.16;g.fillStyle=col;
-    for(let j=0;j<9;j++){
+    g.globalAlpha=.085;g.fillStyle=col;
+    for(let j=0;j<5;j++){
      const f=hash(j,b.x);
-     g.fillRect(x-29+f*44,y+7+j*5,f*19+3,1.5);
+     g.fillRect(x-16+f*25,y+4+j*3,f*8+2,.8);
     }
    }
   }
-  for(let x=120;x<W;x+=510){
-   const [u,y]=at(x,30),v=y-98*IZ*IZOOM;
-   const w=day?155:89,lift=day?218:100,col=day?light.key:light.fill;
-   beam(u,v,lift,375,w*2.2,col,day?.41:.24,g);
-   beam(u+39,v,lift,383,w*.55,col,day?.29:.14,g);
-   pool(u+lift*.65,v+240,w*1.26,48,col,day?.21:.13,g);
-  }
+  // No artificial floor-reaching shafts: they were unrelated to a
+  // painted emitter and read as attack telegraphs in portrait. Keep
+  // the actual rail and facade lights below.
   // Individual lamps along the rail. Extend the existing water glints
   // only below the concrete face, clear of hazards and character feet.
   if(Q4.spec.theme==='mai81'||Q4.spec.theme==='lo81'){g.restore();return}
@@ -182,11 +178,11 @@
   if(x<-180||x>VW+180||y>VH+105||y< -195)return;
   const k=detail*(scene===2?.72:1)*(G.Q67Street?.safe?1:.84);
   add();
-  pool(x,y+20,b.w*.79,104,col,.22*k*detail);
+  pool(x,y+9,b.w*.5,43,col,.14*k*detail);
   for(const side of [-1,1]){
    const u=x+side*b.w*.36,v=y-side*b.w*.065;
    const shade=side===1?col:scene===1?blue:gold;
-   beam(u,v,side*8,z+31,71,shade,.61*k);
+   beam(u,v,side*4,Math.min(42,z*.48),32,shade,.20*k);
    bulb(u,v,shade,k);
   }
   if(b.kind==='radio'){

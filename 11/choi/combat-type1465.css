@@ -1,0 +1,80 @@
+/* Combat typography polish only. Preserve 14.6.4 native material, art and
+   interaction geometry. Keep live amounts, form text, labels and readouts. */
+@layer readable444 {
+html body.u4 #app #viewport :is(#u4stat .u4name,#hud #party .nameRow){
+ letter-spacing:0!important;
+}
+/* Native 320 HUD reserved 73px for HP+contacts, truncating even QUÁI! lêDUY.
+   Put the four actual hit contacts into the existing free gap between the
+   two gauge tracks (no new height, no overlap of blood and EN). */
+html body.u4touch #app #viewport #u4 #u4stat .u4name{
+  font-size:12px!important;line-height:14px!important;max-width:calc(100% - 33px)!important;
+ }
+ html body.u4touch #app #viewport #u4 #u4stat .contacts13{
+  inset:29px 10px auto auto!important;height:4px!important;gap:2px!important;
+ }
+ html body.u4touch #app #viewport #u4 #u4stat .contacts13 i{
+  width:6px!important;
+ }
+@media(max-width:360px) and (orientation:portrait){
+ html body.u4touch #app #viewport #u4 #u4stat .u4name{font-size:11.5px!important;max-width:calc(100% - 26px)!important}
+}
+html body.u4 #app #viewport #u4 #u4quest .u4pill #u4goal{
+ letter-spacing:0!important;line-height:1.35!important;
+}
+html body.u4 #app #viewport #u4 #u4quest .u4pill :is(#u4dist,#guideGo60){
+ letter-spacing:0!important;font-variant-numeric:tabular-nums!important;
+}
+@media(max-width:360px) and (orientation:portrait){
+ html body.u4touch #app #viewport #u4 #u4quest .u4pill #u4goal{
+  font-size:clamp(12px,4.1vw,14px)!important;white-space:normal!important;
+  overflow-wrap:break-word!important;
+ }
+}
+/* A skill cartridge can contain at most its native two short lines.
+   No smaller tap area or new line-clamp on the actual action title. */
+html body.u4 #app #viewport #u4 #q4skills button.v59 :is(.v59-name,small){
+ min-width:0!important;letter-spacing:0!important;line-height:1.15!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .outcome444 :is(.mission444,.eyebrow444){
+ max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;letter-spacing:.015em!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .grade444 span{
+ font-size:clamp(9px,2.65vw,11px)!important;letter-spacing:0!important;white-space:normal!important;text-align:center!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .loot143>div>span:last-child{
+ letter-spacing:0!important;line-height:1.18!important;overflow-wrap:anywhere!important;text-align:center!important;color:#dfd0a7!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .loot143 strong{
+ color:#fff0cc!important;text-shadow:0 1px #16130c!important;
+ font-size:clamp(18px,4.65vw,28px)!important;letter-spacing:0!important;line-height:1.08!important;
+}
+/* Loot cells are native dark enamel inside the pale ticket. Keep numbers
+   and units high-contrast on those actual backgrounds. */
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .loot143 .lootIcon444{color:#f8cc85!important}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .loot143>div:nth-child(2) .lootIcon444{color:#a8db8f!important}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .loot143>div:nth-child(3) .lootIcon444{color:#b8c8e4!important}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .level143 :is(b,span),
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .scoreHint444{
+ letter-spacing:0!important;line-height:1.2!important;overflow-wrap:anywhere!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt444V8)>.actions75>button :is(b,small){
+ min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important;
+ letter-spacing:0!important;line-height:1.12!important;
+}
+@media(max-width:360px) and (orientation:portrait){
+ html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .outcome444 h3#resultTitle143{
+  font-size:clamp(24px,7.4vw,29px)!important;line-height:1.06!important;
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt444V8)>.actions75>button{
+  font-size:clamp(16px,5.1vw,18px)!important;
+ }
+ html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt444V8)>.actions75>button small{
+  font-size:11px!important;line-height:1.13!important;
+ }
+}
+@media(max-height:500px) and (orientation:landscape){
+ html body:not(.ui57-contrast) #app #overlay #dialog .receipt444V8 .loot143 strong{font-size:20px!important}
+ html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt444V8)>.actions75>button small{font-size:11px!important}
+}
+}

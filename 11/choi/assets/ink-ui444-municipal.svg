@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 154" preserveAspectRatio="none">
+ <defs><linearGradient id="a" x2="1" y2="0"><stop stop-color="#321f16"/><stop offset=".25" stop-color="#26271c"/><stop offset=".73" stop-color="#18251d"/><stop offset="1" stop-color="#3d2719"/></linearGradient></defs>
+ <path d="M0 0H800V154H0Z" fill="url(#a)"/>
+ <!-- Inked cadastral street traces, pipes and industrial bracket ends. No copied map or eye. -->
+ <g fill="none" stroke="#c99056" opacity=".22" stroke-linejoin="bevel">
+  <path stroke-width="2.3" d="M-18 127 45 86 90 99 129 35 203 53 240 7M5 139 46 112 102 128 133 69 189 83 219 35M-5 60 26 38 72 52 104 8M800 132 758 105 709 124 667 65 610 77 573 12M820 91 772 62 717 82 686 27 651 37 631 0"/>
+  <path d="M47 94 57 79 74 85 65 101ZM105 38 118 21 143 27 133 43ZM154 102l10-15 23 7-10 18ZM743 46l-20-8-10 18 21 7ZM685 117l-11-16-24 7 10 19Z"/>
+ </g>
+ <path d="M2 17 11 3H102m596 0h91l9 14M2 138l9 13h91m596 0h91l9-13" fill="none" stroke="#d2a368" stroke-width="1.6" opacity=".82"/>
+ <g stroke="#dbad70" stroke-width="1.2" fill="none" opacity=".62"><path d="M10 22h20m-20 5h15m-15 5h11m771-10h-20m20 5h-15m15 5h-11M15 127h22m-20 5h15m751-5h-22m20 5h-15"/></g>
+ <path d="M104 7 120 5 135 8m523 0 16-2 21 1M109 145l23 3 11-2m509 0 23 2 15-3" stroke="#a9814e" stroke-width="1" opacity=".5" fill="none"/>
+</svg>

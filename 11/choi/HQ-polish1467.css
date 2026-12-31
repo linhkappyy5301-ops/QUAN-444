@@ -1,0 +1,106 @@
+/* 14.6.7 HQ material detail only. Original Q444-inspired etched pictograms,
+   copper fasteners, paper fiber & fine scoring. No box metrics changed. */
+@layer qmenu1464 {
+@media(forced-colors:none){
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57){
+ --hqicon-crew:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2018v-3l4-3%204%203v3M13%2018v-3l4-3%204%203v3M8%2021v-5l4-3%204%203v5%22%20fill%3D%22%23704b30%22%2F%3E%3Cpath%20d%3D%22M1%2018h5M18%2018h5M7%2021h10M4%204l3-2%203%202v5H4zM14%204l3-2%203%202v5h-6zM8%207l4-3%204%203v5H8z%22%20fill%3D%22%23b48a53%22%2F%3E%3Cpath%20d%3D%22M10%209h4M5%206h4M15%206h4%22%20stroke%3D%22%23293c2e%22%2F%3E%3Cpath%20d%3D%22M12%2013v7M9%2017h6%22%20stroke%3D%22%23e8cf9a%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-street:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2021V8l5-4v17M7%2021V3h10v18M17%2021V7l5-2v16%22%20fill%3D%22%23725235%22%2F%3E%3Cpath%20d%3D%22M9%2021v-7l3-3%203%203v7M1%2021h22M9%206h2M14%206h1M9%209h2M14%209h1M3%2011h2M19%2011h2%22%20stroke%3D%22%23d8b477%22%2F%3E%3Cpath%20d%3D%22M4%204V1m15%206V2h3%22%20stroke%3D%22%23b48a53%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-bag:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%208h18v13H3z%22%20fill%3D%22%23694629%22%2F%3E%3Cpath%20d%3D%22M2%207h20v5H2zM9%204V2h6v2%22%20fill%3D%22%23a57945%22%2F%3E%3Cpath%20d%3D%22M6%2013v6M18%2013v6M10%2010h4v5h-4z%22%20fill%3D%22%23c49b61%22%2F%3E%3Cpath%20d%3D%22M11%2011h2m-8%206h2m10%200h2%22%20stroke%3D%22%2327392c%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-cards:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%205l11-3%205%2017-11%203z%22%20fill%3D%22%23725038%22%2F%3E%3Cpath%20d%3D%22M3%208l11-3%205%2016-11%202z%22%20fill%3D%22%23b1854c%22%2F%3E%3Cpath%20d%3D%22M8%2013l3-4%203%202%202%205-3%204-4-2z%22%20fill%3D%22%23354b35%22%2F%3E%3Cpath%20d%3D%22M9%2015l3-3%203%202-2%203z%22%20fill%3D%22%2391b06b%22%2F%3E%3Cpath%20d%3D%22M12%2013v4%22%20stroke%3D%22%23293627%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-bond:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h6l2%203v12H3zM21%204h-6l-2%203v12h8z%22%20fill%3D%22%23795436%22%2F%3E%3Cpath%20d%3D%22M5%208l2-2%202%202v3H5zM15%208l2-2%202%202v3h-4zM5%2015h4M15%2015h4M10%2010c3-3%204%201%204%203s-2%203-4%201%22%20stroke%3D%22%23e1bf82%22%2F%3E%3Cpath%20d%3D%22M11%207v14M13%207v14%22%20stroke%3D%22%23947247%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-skin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%203l4%202%204-2%206%205-3%204-3-2v11H8V10l-3%202-3-4z%22%20fill%3D%22%238e6941%22%2F%3E%3Cpath%20d%3D%22M10%204l2%206%202-6M12%2010v11m-4-8h3m2%200h3%22%20stroke%3D%22%23e4c489%22%2F%3E%3Cpath%20d%3D%22M10%2018h4%22%20stroke%3D%22%233a4930%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-home:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%2014l4-5%208-3%208%202-4%204-4%206-5%202-4-3z%22%20fill%3D%22%23725332%22%2F%3E%3Cpath%20d%3D%22M3%2015l5-2%205-1%206-3%202%201%22%20stroke%3D%22%23b58a52%22%2F%3E%3Cpath%20d%3D%22M7%2014l4-3%204%202-3%203-3%201z%22%20fill%3D%22%2390a864%22%2F%3E%3Cpath%20d%3D%22M11%2012v4m-5%204%202%202m8-5%202%202%22%20stroke%3D%22%23e6c88c%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-captain:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%204l7-2%207%202v11l-7%206-7-6z%22%20fill%3D%22%23835d37%22%2F%3E%3Cpath%20d%3D%22M8%206l4-2%204%202v7l-4%204-4-4z%22%20fill%3D%22%23b98d50%22%2F%3E%3Cpath%20d%3D%22M12%206v9m-4-5h8%22%20stroke%3D%22%23354633%22%2F%3E%3Cpath%20d%3D%22M9%2019h6%22%20stroke%3D%22%23e1bc7a%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-practice:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2020l5-5%201-6%204-4%206%204-1%206-5%202-5%205z%22%20fill%3D%22%238a623a%22%2F%3E%3Cpath%20d%3D%22M8%2015l4%204m-3-7%204%202m0-8%201-4m3%204%204-3m-2%206%204-1%22%20stroke%3D%22%23e0b77d%22%2F%3E%3Cpath%20d%3D%22M5%2019l3%203%22%20stroke%3D%22%23a6a568%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-upgrade:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%2015l8-8-1-4%204-1%203%203-4%204-3%201-6%209-3%201-1-3z%22%20fill%3D%22%239d7749%22%2F%3E%3Cpath%20d%3D%22M17%2013l3%201%201%203-2%203-3%201-3-2v-3z%22%20fill%3D%22%23725333%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.3%22%20fill%3D%22%23c3a361%22%2F%3E%3Cpath%20d%3D%22M5%2017l2-2%22%20stroke%3D%22%23354533%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-skill:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021v-8L5%209V5M12%2013l7-4V5M12%209V3%22%20stroke%3D%22%23be955a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%202h4v4H3zM10%201h4v4h-4zM17%202h4v4h-4zM9%2017h6v5H9z%22%20fill%3D%22%23859d62%22%2F%3E%3Cpath%20d%3D%22M4%203h2M11%202h2M18%203h2M10%2019h4%22%20stroke%3D%22%23e2c18a%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-lens:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h4l2-3h6l2%203h4v13H3z%22%20fill%3D%22%23805b35%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213.5%22%20r%3D%226%22%20fill%3D%22%23b38d50%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213.5%22%20r%3D%223.7%22%20fill%3D%22%23354e36%22%2F%3E%3Cpath%20d%3D%22M11%2011l2-1m2%203-1%202m-9-6h2m11%208h2%22%20stroke%3D%22%23d9c18b%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-next:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%203l7%203%207%206-7%206-7%203%205-9z%22%20fill%3D%22%23a27a48%22%2F%3E%3Cpath%20d%3D%22M9%207l7%205-7%205%203-5z%22%20fill%3D%22%23dcc18a%22%2F%3E%3C%2Fsvg%3E");
+ --hqicon-prev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M19%203l-7%203-7%206%207%206%207%203-5-9z%22%20fill%3D%22%23a27a48%22%2F%3E%3Cpath%20d%3D%22M15%207l-7%205%207%205-3-5z%22%20fill%3D%22%23dcc18a%22%2F%3E%3C%2Fsvg%3E");
+ --hqpolish-rivet:radial-gradient(circle at center,#f1d1a1 0 .55px,#8b603a .6px 1.45px,#2a2115 1.6px 2.3px,transparent 2.45px);
+ --hqpolish-score:linear-gradient(90deg,transparent,#bb8d5655 22%,#bb8d5620 74%,transparent);
+ --hqpolish-grain:repeating-linear-gradient(118deg,transparent 0 13px,#c0a4770a 13px 14px,transparent 14px 20px);
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqMissions > svg{background:var(--hqicon-crew) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqMissions > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #streetHubBtn > svg{background:var(--hqicon-street) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #streetHubBtn > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqBag > svg{background:var(--hqicon-bag) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqBag > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqCards > svg{background:var(--hqicon-cards) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqCards > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqFriends > svg{background:var(--hqicon-bond) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqFriends > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqHome > svg{background:var(--hqicon-home) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqHome > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #lensHQ15 > svg{background:var(--hqicon-lens) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #lensHQ15 > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #more57 > svg{background:var(--hqicon-next) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #more57 > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hallPrev78 > svg{background:var(--hqicon-prev) center/contain no-repeat!important;transform:none!important;rotate:none!important;scale:none!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hallPrev78 > svg > *{visibility:hidden!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hallNext78 > svg{background:var(--hqicon-next) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hallNext78 > svg > *{visibility:hidden!important;}
+
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id]:not(#hqMissions){
+ background:
+ var(--hqpolish-rivet) right 5px top 5px/5px 5px no-repeat,
+ var(--hqpolish-score) center bottom 3px/calc(100% - 14px) 1px no-repeat,
+ var(--hqpolish-grain),var(--hq1466-stock)!important;
+ box-shadow:inset 0 1px #cbac7b26,inset 0 -1px #0c1711!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 button{
+ position:relative!important;
+ background:
+ var(--hqpolish-rivet) right 5px top 5px/5px 5px no-repeat,
+ var(--hqpolish-score) center bottom 3px/calc(100% - 13px) 1px no-repeat,
+ var(--hqpolish-grain),var(--iron14,var(--hq1466-stock))!important;
+ box-shadow:inset 0 1px #c2a57825,inset 0 -1px #19150b!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982{
+ background:var(--hqpolish-rivet) right 5px bottom 5px/5px 5px no-repeat,var(--hqpolish-score) center bottom 3px/calc(100% - 13px) 1px no-repeat,var(--hqpolish-grain),var(--iron14,var(--hq1466-stock))!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#captain997,#practice140)::before{
+ content:""!important;display:block!important;position:absolute!important;
+ left:5px!important;top:50%!important;transform:translateY(-50%)!important;
+ width:17px!important;height:17px!important;pointer-events:none!important;
+ background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;
+ filter:drop-shadow(0 1px #151109)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 #captain997::before{background-image:var(--hqicon-captain)!important}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 #practice140::before{background-image:var(--hqicon-practice)!important}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#hqUpgrade,#train78btn)::before{
+ content:""!important;display:block!important;position:absolute!important;
+ right:12px!important;top:5px!important;width:17px!important;height:17px!important;
+ pointer-events:none!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+ filter:drop-shadow(0 1px #151109)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 #hqUpgrade::before{background-image:var(--hqicon-upgrade)!important}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 #train78btn::before{background-image:var(--hqicon-skill)!important}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin b::before{
+ content:""!important;display:inline-block!important;vertical-align:-3px!important;
+ width:14px!important;height:14px!important;margin-right:3px!important;
+ background:var(--hqicon-skin) center/contain no-repeat!important;
+ filter:drop-shadow(0 1px #151109)!important;pointer-events:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile{
+ background:var(--hqpolish-rivet) left 5px bottom 4px/5px 5px no-repeat,var(--hqpolish-grain),var(--hq1466-stock)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldXP{
+ background:repeating-linear-gradient(90deg,#10170e 0 7px,#9d774e55 7px 8px)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .turn1392{
+ background:var(--hqpolish-score) center bottom 2px/90% 1px no-repeat,var(--hq1466-stock)!important;
+}
+@media(max-width:350px){
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#captain997,#practice140)::before{width:14px!important;height:14px!important;left:3px!important}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#hqUpgrade,#train78btn)::before{width:14px!important;height:14px!important;right:7px!important;top:3px!important}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin b::before{width:12px!important;height:12px!important;margin-right:2px!important;vertical-align:-2px!important}
+}
+@media(min-width:1040px) and (min-height:600px){
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#captain997,#practice140)::before{width:20px!important;height:20px!important;left:12px!important}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#hqUpgrade,#train78btn)::before{width:20px!important;height:20px!important;right:32px!important}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin b::before{width:20px!important;height:20px!important;vertical-align:-4px!important;margin-right:6px!important}
+}
+}
+}

@@ -123,7 +123,10 @@ function updateHUD(){
  const ready=charge>=100&&combatHits>=4&&over<=0;$('chargeText').textContent=over>0?Math.ceil(over)+'s':Math.floor(charge)+'%';setHUDbar('charge',over>0?over/EVOTIME*100:charge);$('transform').disabled=!ready;$('transform').classList.toggle('ready',ready);$('transform').textContent=over>0?chars[active].evolution.toUpperCase():'Q · '+(ready?label:combatHits<4?'ĐÁNH '+combatHits+'/4':'TÍCH NĂNG LƯỢNG');$('tult').disabled=!ready;
  supports().forEach((i,k)=>{let b=$('support'+k),cd=supportCD[i];if(!b)return;b.classList.toggle('cooling',cd>0);b.querySelector('.supportKey').textContent=cd>0?cd.toFixed(1)+'s':String(k+1);b.querySelector('i').style.width=clamp(cd/supportDelay(i)*100,0,100)+'%'});
  $('bossbar').classList.toggle('hidden',!boss||!boss.awake||boss.dead);if(boss){setHUDbar('bossfill',boss.hp/boss.max*100);$('bossphase').textContent=boss.frozen>0?(globalThis.Q30He?.of(boss)?.word||'KẾT TINH'):boss.action==='warn'?(boss.count76?'Ra khỏi vòng · Né giữa các tia':'CẢNH BÁO: MỒM CỐNG LAO TỚI'):boss.hp<boss.max*.45?'GIAI ĐOẠN 2':'Dị thể cống ngầm B3'}
- drawMinimap()}
+ // Bản đồ đã chuyển vào ngăn nhiệm vụ mở rộng. Không vẽ ngăn đang ẩn
+ // mỗi lượt HUD; u4Expand(true) dựng lại ngay lập tức trước khi người chơi nhìn.
+ const mm=$('minimap');
+ if(typeof U4==='undefined'||U4.expanded||mm?.parentElement?.id!=='u4mapSlot')drawMinimap()}
 
 function toast(msg){$('notice').textContent=msg;$('notice').style.opacity=1;toastTimer=2.8}
 function dialog(title,tag,body,buttons,nextMode){mode=nextMode||'dialog';clearKeys();ui(false);$('notice').style.opacity=0;$('overlay').classList.remove('hidden');$('titleScreen').classList.add('hidden');$('dialog').classList.remove('hidden','selection','ldModal','ldBoard');$('dialog').innerHTML='<div class="dialogtag">'+tag+'</div><h2>'+title+'</h2>'+body+buttons.map((b,i)=>'<button id="db'+i+'" class="'+(i===0?'primary':'secondary')+'">'+b[0]+'</button>').join('');buttons.forEach((b,i)=>$('db'+i).onclick=b[1])}

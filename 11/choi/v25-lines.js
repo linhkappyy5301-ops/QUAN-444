@@ -256,7 +256,7 @@ function play(id,done){
  const box=document.createElement('dialog');
  box.id='q25lines';
  box.dataset.scene=id;
- if(window.Q4J?.state?.reduce || document.body.classList.contains("ui57-still"))box.dataset.still="";
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || window.Q4J?.state?.reduce || document.body.classList.contains("ui57-still"))box.dataset.still="";
  box.setAttribute('aria-label',title);
  box.innerHTML=`<div class="q25view"><div class="q25land"><button type="button" data-q25="eye"><span>Chạm vào Mắt Xanh</span></button></div>
  <div class="q25credit"><strong>QUẬN 444</strong><b>MẮT XANH VÀ MẮT NÂU</b><p>QUÁI! lêDUY　·　Phương Linh　·　Khứa Dũng</p><p>Chú Sáu　·　Bà Tư　·　Bảy Móc　·　Mắt Xanh</p></div>
@@ -295,6 +295,8 @@ function play(id,done){
  }
  function bubble(){
   if(!cast||!lines.length||!box.open)return;
+  // Chú Sáu is a dedicated static receiver layout, not a moving speech bubble.
+  if(id==='sau'){box.setAttribute('data-xa','');talk.style.transform='none';return;}
   const who=box.dataset.who,W=box.clientWidth,H=box.clientHeight;
   const at=who!=='-'&&cast.has(who)?cast.at:null,far=!at;
   box.toggleAttribute('data-xa',far);
@@ -340,7 +342,7 @@ function play(id,done){
   if(!lines.length) return;
   const row=lines[i], sp=row.indexOf(' '), actor=row.slice(0,sp), who=actor[0];
   box.dataset.who=who;
-  find('.q25head').textContent=title+'　⁄　'+(i+1)+' · '+lines.length;
+  find('.q25head').textContent=(id==='sau'?'KÊNH 444':title)+'　⁄　'+(i+1)+' · '+lines.length;
   face.dataset.actor=actor;
   face.replaceChildren();
   if(who in resident && window.V10Residents){

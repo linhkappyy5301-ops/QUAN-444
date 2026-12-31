@@ -1,0 +1,108 @@
+/* XK04 — QUẬN 444 native iron + reagent + paper; material only, no layout.
+   Load this sheet from choi/; declare qmenu1464 before existing layer list. */
+@layer qmenu1464 {
+@media (forced-colors:none) {
+:root{
+ --qm-iron:url("../tieu-ban-chien/asset/khung/a-het.webp");
+ --qm-red:url("../tieu-ban-chien/asset/khung/nut-do.webp");
+ --qm-green:url("../tieu-ban-chien/asset/khung/nut-xanh.webp");
+ --qm-frame:url("../tieu-ban-chien/asset/khung/tam.webp");
+ --qm-dial:url("../tieu-ban-chien/asset/khung/phi.webp");
+ --qm-paper:url("assets/lab-paper444.webp");
+ --qm-ink:#f9dca8;
+ --qm-stock:linear-gradient(106deg,#271d11e8,#1b2017ed 67%,#3c2818ed),var(--qm-paper) center/280px auto repeat;
+ --qm-plate:linear-gradient(115deg,#1b170fee,#15271deb 63%,#362015ed),var(--qm-paper) center/300px auto repeat;
+}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button.fieldChoice444,
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 :is(#prefs57,#share98),
+body:not(.ui57-contrast) #life72 .home86 :is(.quick997,#menu143) button,
+body:not(.ui57-contrast) #dialog:has(#room57) :is(#hqDock78 button,#hqBag,#hqCards,#hqFriends,#hqHome,#lensHQ15),
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .deskBack444,
+body:not(.ui57-contrast) :is(#doi75,.book1392) :is(.turn1392 button,.ready75,#ready792),
+body:not(.ui57-contrast) :is(#hd78guide,#hd78quick,#new444,#dan144) :is(button,.routeCall444) {
+ background:var(--qm-iron) center/100% 100% no-repeat!important;
+ color:var(--qm-ink)!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;
+ text-shadow:0 1px 1px #200a03,0 1px 2px #090603!important;clip-path:none!important;
+}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 #start,
+body:not(.ui57-contrast) #life72 .home86 .quick997 button:first-child,
+body:not(.ui57-contrast) #dialog:has(#room57) #hqMissions,
+body:not(.ui57-contrast) :is(#doi75,.book1392) :is(.ready75,#ready792),
+body:not(.ui57-contrast) :is(#hd78guide,#new444,#dan144) :is(.routeCall444,.routePrimary444,.hot144) {
+ background:var(--qm-green) center/100% 100% no-repeat!important;color:#fff0bd!important;
+}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 .fieldSides444 button,
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 :is(#hubTitle444,#jobsTitle444),
+body:not(.ui57-contrast) #life72 .home86 #menu143 button[data-life=tbc144]{
+ background:var(--qm-red) center/100% 100% no-repeat!important;
+}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button.fieldChoice444 .brand12 {
+ color:#ffeabe!important;inset:auto auto auto 5%!important;filter:drop-shadow(0 1px #201008)!important;
+}
+body:not(.ui57-contrast):not(.keyboard59) #titleScreen.fieldMenu444 #nav57 button:focus-visible{outline:none!important}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #share98{background:var(--qm-iron) center/100% 100% no-repeat!important;clip-path:none!important;color:#f9dfae!important}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #prefs57 {background:var(--qm-dial) center/100% 100% no-repeat!important;color:#f9dfae!important}
+body:not(.ui57-contrast) #life72 .home86 :is(#compass991,#clock25,.exitIsland72) {
+ background:var(--qm-iron) center/100% 100% no-repeat!important;color:#f9dfae!important;border-color:transparent!important;
+}
+body:not(.ui57-contrast) #life72 .home86 .dock92 button {
+ background:var(--qm-stock)!important;border-color:#97734d!important;
+ box-shadow:inset 0 0 0 1px #3a2b18,inset 0 -2px #4d402b!important;
+ clip-path:polygon(0 3%,96% 0,100% 10%,97% 96%,3% 100%,0 91%)!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #train78 button {
+ background:var(--qm-plate)!important;border:1px solid #97734d!important;
+ border-radius:0!important;box-shadow:inset 0 0 0 1px #2a2519,inset 0 -2px #483923!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #train78 #train78btn:enabled{
+ background:linear-gradient(100deg,#334720d9,#243729c9),var(--qm-paper) center/300px auto repeat!important;
+ border-color:#a2aa64!important;
+}
+body:not(.ui57-contrast) #life72 .home86 :is(#menu143,.skyline72){
+ background:var(--qm-plate)!important;
+ box-shadow:inset 0 1px #be9568,inset 0 -2px #392a1b,0 3px 7px #090a07a6!important;
+ border-color:#886341!important;border-radius:0!important;
+}
+body:not(.ui57-contrast) #life72 .home86 .skyline72{
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),98% 100%,1.2% 100%,0 calc(100% - 4px))!important;
+}
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .jobsMast444,
+body:not(.ui57-contrast) #dialog:has(#room57) :is(#panelTitle57,.dialogtag),
+body:not(.ui57-contrast) #dialog:has(.roster72) :is(#panelTitle57,.dialogtag),
+body:not(.ui57-contrast) :is(#doi75,.book1392) .turn1392{
+ background:var(--qm-plate)!important;color:#f9dca8!important;border-color:#a98453!important;
+ box-shadow:inset 0 1px #b18d58,inset 0 -2px #382b1b!important;
+}
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .mission60 .info60{
+ background:linear-gradient(100deg,#e4cb95e8,#c7a978e6),var(--qm-paper) center/280px auto repeat!important;color:#27180e!important;
+ clip-path:polygon(0 0,100% 0,100% 97%,96% 100%,92% 97%,85% 100%,0 100%)!important;
+}
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .mission60 .jobPhoto444{
+ border:2px solid #8c623b!important;box-shadow:inset 0 0 0 1px #1a140b,inset 0 0 11px #06160b!important;
+ background:var(--qm-plate)!important;
+}
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .mission60[data-print]{
+ border-color:#a07747!important;
+ box-shadow:0 2px 5px #0c0906c7,inset 0 0 0 1px #2f2518!important;
+}
+body:not(.ui57-contrast) :is(#hd78guide,#hd78quick,#new444,#dan144)[open],
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444){
+ background:var(--qm-stock)!important;
+ border-color:#ac8151!important;box-shadow:inset 0 0 0 2px #15150d,inset 0 0 0 3px #6f5637,0 7px 28px #030603dc!important;
+}
+body:not(.ui57-contrast).keyboard59 #titleScreen.fieldMenu444 #nav57 button:focus-visible,
+body:not(.ui57-contrast) #life72 .home86 :is(.quick997,#menu143) button:focus-visible,
+body:not(.ui57-contrast) #dialog:has(#room57) button:focus-visible,
+body:not(.ui57-contrast) #dialog:has(#jobsDesk444) button:focus-visible,
+body:not(.ui57-contrast) :is(#doi75,.book1392,#hd78guide,#hd78quick,#new444,#dan144) button:focus-visible{
+ outline:2px solid #f1d18f!important;outline-offset:-3px!important;
+}
+@media(hover:hover){
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button:enabled:hover,
+body:not(.ui57-contrast) #life72 .home86 :is(.quick997,#menu143) button:enabled:hover,
+body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 button:enabled:hover{
+ filter:brightness(1.14)!important;
+}
+}
+}
+}

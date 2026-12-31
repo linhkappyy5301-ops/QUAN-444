@@ -201,15 +201,16 @@ function v34(form,t,moving,phase=t*8,steer=0){
  window.QBikeV34.bike(ctx,atlas,{form,t:n/10,steer,roll:(n-1)*Math.PI/4,speed:+moving,still:!moving});v34Cache.set(key,cv);return cv;
 }
 window.QBikeArt444={
+ prepareQuai(){load();return atlas.quai.decode()},
  preview(img,form){
   load()
   img.src=v34('empty',0,false).toDataURL()
   atlas[form].decode().then(()=>{if(img.isConnected)img.src=v34(form,0,false).toDataURL()}).catch(()=>{})
  },
- rider(ctx,{x,y,height,hero,face,speed,t,passenger,reduce,wheel,turnBike}){
+ rider(ctx,{x,y,height,hero,face,speed,t,passenger,reduce,wheel,turnBike,delivery=false}){
   load()
   if(hero!==0)return false
-  const form=LD.bike99?.form==='duy'?'duy':'quai'
+  const form=delivery?'quai':(LD.bike99?.form==='duy'?'duy':'quai')
   if(!atlas[form].naturalWidth)return false
   const geo=window.QBike99.geometry,k=height/geo.referenceHeight
   ctx.save();ctx.translate(x,y);ctx.scale(face*k,k)

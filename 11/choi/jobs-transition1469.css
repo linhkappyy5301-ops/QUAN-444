@@ -1,0 +1,33 @@
+/* A real loading/return state, not a flash of the title menu. */
+#jobsDesk444 .jobsStatus1469{margin:6px var(--edge71,12px) 0;padding:8px 10px;border-left:3px solid #b58b53;background:#201d18;color:#f0dfbc;font:600 14px/1.35 BangDo444,sans-serif;overflow-wrap:anywhere}
+#jobsDesk444 .jobsStatus1469[hidden]{display:none}
+#jobsDesk444[data-launching="true"] .mission60:disabled{cursor:wait;opacity:.66}
+#jobsDesk444[data-launching="true"] .deskBack444{opacity:1;pointer-events:auto}
+/* Four jobs deserve an even grid, not a three-plus-one orphan. Keep the
+   approved ticket artwork, physical paper frames and all destination labels. */
+@layer qmenu1464{
+ html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .ldContractGrid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:clamp(8px,1.4vw,18px)!important
+ }
+ html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .mission60{
+  min-width:0!important;max-width:100%!important;align-self:stretch!important;
+ }
+ html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .mission60 :is(.name60,.place60){
+  min-width:0!important;max-width:100%!important;white-space:normal!important;
+  overflow-wrap:break-word!important;line-height:1.25!important;
+ }
+ @media(min-width:790px){
+  html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444){
+   width:min(1110px,95vw)!important
+  }
+  html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .ldContractGrid{
+   grid-template-columns:repeat(4,minmax(0,1fr))!important
+  }
+ }
+ @media(max-width:550px) and (orientation:portrait){
+  html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .ldContractGrid{
+   grid-template-columns:minmax(0,1fr)!important
+  }
+ }
+}

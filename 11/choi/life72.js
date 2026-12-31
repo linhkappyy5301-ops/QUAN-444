@@ -643,13 +643,13 @@
  }
  // Preserve old completed jobs; add only persistent, unique verified native
  // evidence / completed rice shifts. No extra currency or calendar stamp minted.
- function favorsNative(){return s.favors+Object.keys(G.QReview444?.snapshot()?.photo?.receipts||{}).length+(LD.ship99?.rice||0)}
+ function favorsNative(){return s.favors+Object.keys(G.QReview444?.snapshot()?.photo?.receipts||{}).length+(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))}
  G.Q72Life=Object.freeze({
   showJobs143(){if(!dlg.open||side||!['home','wrap86'].includes(view)||s.run)return false;goto('jobs23');return true},
   work992:i=>activity992('viec',i),read:()=>({...copy(s),cash:LD.coins}),nextWeek,contract,open,setLead,jobs86,shift86,take86,
   beginMonday,collection,pray99,prayed99,clue99,
   guidedHunt:()=>guided()&&(!s.slot&&!!pending||s.slot===1&&s.run&&live?.c===ldContract&&!ldRewarded),
-  goal:tracked,favors:favorsNative,deliveries:()=>s.rice85+(LD.ship99?.rice||0),fullStamps25:()=>s.fullStamps25,fieldStart,sideOpen,sideAvailable,
+  goal:tracked,favors:favorsNative,deliveries:()=>s.rice85+(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0)),fullStamps25:()=>s.fullStamps25,fieldStart,sideOpen,sideAvailable,
   boosted:()=>!!(live?.boost&&s.run&&ldAccepted&&!ldRewarded&&live.c===ldContract)});
 
 
@@ -1134,7 +1134,7 @@
    close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
   }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1444'+(G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1471'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

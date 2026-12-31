@@ -76,3 +76,10 @@
  @media(prefers-reduced-motion:no-preference){.homeStage444 .stageLong444{animation:mountInk444 4.5s ease-in-out infinite alternate}.homeStage444 .stageMap444{animation:mountInk444 3.6s ease-in-out infinite alternate-reverse}}
  @keyframes mountInk444{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 }
+
+/* Cover derivatives remove only transparent margins. No crop of creature pixels. */
+@layer readable444{
+ .homeStage444 .stageHuman444{height:58%;left:3%;bottom:9%;max-width:25%}
+ .homeStage444 .stageLong444{width:73%;height:47%;left:24%;top:14%}
+ .homeStage444 .stageMap444{width:59%;height:38%;left:39%;top:57%}
+}

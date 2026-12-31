@@ -63,21 +63,21 @@
  #life72 .home86 #menu143 [data-life=tbc144]{background:linear-gradient(96deg,#6d2a1cc4,#46271cc0),var(--ink444-stock) center/100% 100% no-repeat!important;color:#ffe1a7!important}
  /* Lab HUD: pipes and brass at existing top/bottom margins only. Absolutely
     positioned station hitboxes and canvas are excluded on purpose. */
- #ben444[data-view=garden] .gh444{
+ #ben444[data-view=garden]:not([data-farm-art=industrial]) .gh444{
   background:linear-gradient(180deg,#142117e8,#17221ac7 72%,transparent),var(--ink444-lab) center top/100% 100% no-repeat!important;
   color:#f8d49b!important;font-family:var(--ink444-copy)!important
  }
- #ben444[data-view=garden] .gh444 b,#ben444[data-view=garden] .gardentools output{
+ #ben444[data-view=garden]:not([data-farm-art=industrial]) .gh444 b,#ben444[data-view=garden]:not([data-farm-art=industrial]) .gardentools output{
   font-family:var(--ink444-copy)!important;font-weight:800!important;color:#ffe5ae!important;letter-spacing:0!important
  }
- #ben444[data-view=garden] :is(.gh444,.gardentools) button:not(.stationB){
+ #ben444[data-view=garden]:not([data-farm-art=industrial]) :is(.gh444,.gardentools) button:not(.stationB){
   font-family:var(--ink444-copy)!important;font-weight:800!important;letter-spacing:0!important;
   background:var(--ink444-stock) center/100% 100% no-repeat!important;border-radius:0!important;border-color:#bb935d!important;color:#f9e5bc!important
  }
- #ben444[data-view=garden] .gardentools [data-ben=do]{
+ #ben444[data-view=garden]:not([data-farm-art=industrial]) .gardentools [data-ben=do]{
   background:linear-gradient(104deg,#963b24cc,#50321cba),var(--ink444-stock) center/100% 100% no-repeat!important;border-color:#e8bc7b!important;color:#fff4d4!important
  }
- #ben444[data-view=garden] .gardentools output{
+ #ben444[data-view=garden]:not([data-farm-art=industrial]) .gardentools output{
   background:linear-gradient(90deg,#1a3021e9,#172319df),var(--ink444-lab) center/100% 100% no-repeat!important;border-color:#a1b478!important
  }
  /* Existing sheets (not the fishing canvas/gear targets). */

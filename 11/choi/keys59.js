@@ -216,6 +216,8 @@
  }
 
  window.addEventListener('keydown',e=>{
+  if(by('shipperReview444')?.open||by('photoReview444')?.open||by('pumpReview444')?.open)return; // destination owns its input
+
   // A visible, focused team sheet owns navigation immediately. Background
   // story/training/coach transitions cannot steal keys from the top sheet.
   if(by('pho143')?.open&&G.QPho143?.key(e))return;

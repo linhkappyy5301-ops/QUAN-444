@@ -1,4 +1,4 @@
-(()=>{'use strict';const real=globalThis;let current=null;function enter(done){if(current||typeof done!=='function')return false;const host=document.createElement('dialog');host.id='pumpReview444';host.setAttribute('aria-label','Xưởng Bơm 08 · bản duyệt');host.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#100e0b';const pane=document.createElement('div');host.append(pane);const root=pane.attachShadow({mode:'open'});root.innerHTML="<style>\n@font-face{font-family:ButDe444;src:url(pump444/ButDe444.woff2)}\n@font-face{font-family:moc;src:url(pump444/moc.woff2)}\n*{box-sizing:border-box;touch-action:none;user-select:none}\n:host{margin:0;background:#100e0b;color:#ffe6a5;font:18px moc,sans-serif;overflow:hidden}\ncanvas,#entry{position:fixed;inset:0;width:100%;height:100%;display:block}\n#entry{background:#100e0b url(pump444/dao.webp) center/contain no-repeat;display:grid;place-items:end center;padding:8vh 0}\n[hidden]{display:none!important}\nbutton,.plate{background:#1a1911f2;color:#ffdf9b;font:inherit;border:1px solid #b07737;box-shadow:0 0 0 3px #100d09, inset 0 0 18px #0006;padding:8px 14px}\nbutton{cursor:pointer;min-height:46px}\nbutton:active{color:#1b110b;background:#ffc461}\n#play{font-size:25px;padding:10px 28px}\n#hud,#hint,#act,#stick,#exit{position:fixed}\n#hud{top:16px;left:16px}#exit{right:16px;top:16px}\n#hint{bottom:22px;left:50%;transform:translateX(-50%);max-width:55%;text-align:center;width:max-content;pointer-events:none}\n#act{right:20px;bottom:25px;max-width:152px;color:#ffcf76;font-size:21px}\n#stick{left:24px;bottom:20px;width:102px;height:102px;border:2px solid #ffda8e88;border-radius:50%;background:#150f085c;box-shadow:0 0 0 4px #160e0860}\n#knob{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;border:2px solid #ddb678;background:#38271cd6;transform:translate(-50%,-50%)}\n#stick:after{content:'W A S D';position:absolute;bottom:-14px;left:18px;font:12px monospace;background:#100e0b}\ndialog{background:#16170f;color:#ffe3ac;border:1px solid #d39247;text-align:center;width:min(385px,92vw);box-shadow:0 0 0 5px #19120f}\ndialog::backdrop{background:#090a066e}\ndialog img{height:96px;display:block;margin:auto}p{font:16px system-ui}dialog button{margin:5px}\n@media(max-width:720px),(max-height:460px){:host{font-size:15px}#hint{bottom:128px;max-width:92%}#act{font-size:17px}#hud{max-width:70%}#entry{background-size:cover}}\n@media(max-height:460px){#hint{bottom:12px;max-width:48%}#stick{width:88px;height:88px}dialog img{height:63px}}\n\n:host{display:block!important;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;font-family:ButDe444,serif;isolation:isolate}button,#hint,#hud{font-family:ButDe444,serif}dialog{position:fixed;inset:auto;max-height:85vh;overflow:auto;margin:auto}#entry{padding:0;place-items:center}</style>\n<canvas></canvas>\n<div hidden id=\"ui\"><span id=\"hud\" class=\"plate\"></span><button id=\"exit\">V\u1ec1 ph\u1ed1</button><span id=\"hint\" class=\"plate\"></span><div id=\"stick\"><div id=\"knob\"></div></div><button id=\"act\">E \u00b7 D\u00f2</button></div>\n<div id=\"entry\"><button disabled id=\"play\">V\u00e0o x\u01b0\u1edfng</button></div>\n<dialog><img id=\"portrait\" hidden src=\"pump444/khang.webp\"><div id=\"title\"></div><p id=\"details\"></p><button id=\"back\">Quay l\u1ea1i</button><button id=\"ok\"></button></dialog>\n";document.body.append(host);host.showModal();const controller=new AbortController(),signal=controller.signal;const privateG={matchMedia:real.matchMedia.bind(real)};const globalThis=privateG,window=privateG;let closed=false;const finish=()=>{if(closed)return;closed=true;controller.abort();host.close();host.remove();current=null;done()};current={host,finish};host.addEventListener('cancel',e=>{e.preventDefault();if(typeof leave==='function')leave();else finish()});
+(()=>{'use strict';const real=globalThis;let current=null;function enter(done,source='city'){const returnText=source==='menu'?'Về việc làm':'Về phố';if(current||typeof done!=='function')return false;const host=document.createElement('dialog');host.id='pumpReview444';host.setAttribute('aria-label','Xưởng Bơm 08 · bản duyệt');host.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#100e0b';const pane=document.createElement('div');host.append(pane);const root=pane.attachShadow({mode:'open'});root.innerHTML="<style>\n@font-face{font-family:ButDe444;src:url(pump444/ButDe444.woff2)}\n@font-face{font-family:moc;src:url(pump444/moc.woff2)}\n*{box-sizing:border-box;touch-action:none;user-select:none}\n:host{margin:0;background:#100e0b;color:#ffe6a5;font:18px moc,sans-serif;overflow:hidden}\ncanvas,#entry{position:fixed;inset:0;width:100%;height:100%;display:block}\n#entry{background:#100e0b url(pump444/dao.webp) center/contain no-repeat;display:grid;place-items:end center;padding:8vh 0}\n[hidden]{display:none!important}\nbutton,.plate{background:#1a1911f2;color:#ffdf9b;font:inherit;border:1px solid #b07737;box-shadow:0 0 0 3px #100d09, inset 0 0 18px #0006;padding:8px 14px}\nbutton{cursor:pointer;min-height:46px}\nbutton:active{color:#1b110b;background:#ffc461}\n#play{font-size:25px;padding:10px 28px}\n#hud,#hint,#act,#stick,#exit{position:fixed}\n#hud{top:16px;left:16px}#exit{right:16px;top:16px}\n#hint{bottom:22px;left:50%;transform:translateX(-50%);max-width:55%;text-align:center;width:max-content;pointer-events:none}\n#act{right:20px;bottom:25px;max-width:152px;color:#ffcf76;font-size:21px}\n#stick{left:24px;bottom:20px;width:102px;height:102px;border:2px solid #ffda8e88;border-radius:50%;background:#150f085c;box-shadow:0 0 0 4px #160e0860}\n#knob{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;border:2px solid #ddb678;background:#38271cd6;transform:translate(-50%,-50%)}\n#stick:after{content:'W A S D';position:absolute;bottom:-14px;left:18px;font:12px monospace;background:#100e0b}\ndialog{background:#16170f;color:#ffe3ac;border:1px solid #d39247;text-align:center;width:min(385px,92vw);box-shadow:0 0 0 5px #19120f}\ndialog::backdrop{background:#090a066e}\ndialog img{height:96px;display:block;margin:auto}p{font:16px system-ui}dialog button{margin:5px}\n@media(max-width:720px),(max-height:460px){:host{font-size:15px}#hint{bottom:128px;max-width:92%}#act{font-size:17px}#hud{max-width:70%}#entry{background-size:cover}}\n@media(max-height:460px){#hint{bottom:12px;max-width:48%}#stick{width:88px;height:88px}dialog img{height:63px}}\n\n:host{display:block!important;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;font-family:ButDe444,serif;isolation:isolate}button,#hint,#hud{font-family:ButDe444,serif}dialog{position:fixed;inset:auto;max-height:85vh;overflow:auto;margin:auto}#entry{padding:0;place-items:center}</style>\n<canvas></canvas>\n<div hidden id=\"ui\"><span id=\"hud\" class=\"plate\"></span><button id=\"exit\">V\u1ec1 ph\u1ed1</button><span id=\"hint\" class=\"plate\"></span><div id=\"stick\"><div id=\"knob\"></div></div><button id=\"act\">E \u00b7 D\u00f2</button></div>\n<div id=\"entry\"><button disabled id=\"play\">V\u00e0o x\u01b0\u1edfng</button></div>\n<dialog><img id=\"portrait\" hidden src=\"pump444/khang.webp\"><div id=\"title\"></div><p id=\"details\"></p><button id=\"back\">Quay l\u1ea1i</button><button id=\"ok\"></button></dialog>\n";document.body.append(host);host.showModal();const controller=new AbortController(),signal=controller.signal;const privateG={matchMedia:real.matchMedia.bind(real)};const globalThis=privateG,window=privateG;let closed=false;const finish=()=>{if(closed)return;closed=true;controller.abort();host.close();host.remove();current=null;done()};current={host,finish};host.addEventListener('cancel',e=>{e.preventDefault();if(typeof leave==='function')leave();else finish()});
 // district25.js · 14.3.9
 const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,IZOOM=1.04;
 let ID=.555; // Depth scale. The low camera changes it only while painting a frame.
@@ -3692,10 +3692,333 @@ const Shaft=(()=>{
 })()
 const MinePort={read:()=>real.QReview444.snapshot().mine||Shaft.init(),commit:async a=>{const old=MinePort.read(),n=Shaft.apply(old,a);if(n===old)return old;const ok=real.QReview444.change('mine:'+a.id,d=>{if((d.mine?.rev||0)!==a.rev)return false;d.mine=n;return true});if(!ok)throw Error('Hồ sơ đã đổi hoặc chưa lưu được');return n}};
 'use strict'
-const $=id=>root.querySelector("#"+id),screen444=root.querySelector('canvas'),g=screen444.getContext('2d',{alpha:false})
+const $=id=>root.querySelector("#"+id);$('exit').textContent=returnText;const screen444=root.querySelector('canvas'),g=screen444.getContext('2d',{alpha:false})
 const {sin,cos,PI,hypot}=Math,clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),{z,seams,decks,bridge}=Shaft
+
+const miningFonts=[['MineCopy1459','VietMoc16.woff2'],['MineBrush1459','DeMoc16.woff2']].map(([name,file])=>new FontFace(name,'url('+new URL(file,document.baseURI).href+')',{weight:'400 900'}).load().then(font=>document.fonts.add(font)));
+const miningStyle=document.createElement('style');miningStyle.textContent=`
+@font-face{font-family:MineCopy1459;src:url(VietMoc16.woff2) format('woff2')}
+@font-face{font-family:MineBrush1459;src:url(DeMoc16.woff2) format('woff2')}
+:host{font-family:MineCopy1459,sans-serif;color:#e9d8ab}
+#hud,#hint,#act,#exit,dialog button{border:0;box-shadow:none;background:url(../tieu-ban-chien/asset/khung/nut.webp) center/100% 100% no-repeat;color:#eeddb4}
+#hud{top:8px;left:9px;right:110px;max-width:none;padding:10px 12px;font:700 clamp(16px,4.9vw,24px) MineBrush1459,serif;line-height:1.05;min-height:44px;background:#111b13e8;border-left:3px solid #c0d78a}
+#bag1459{position:fixed;top:57px;left:9px;max-width:calc(100vw - 18px);padding:6px 9px;background:#18251be8;border-left:3px solid #b8ac71;color:#d9e2aa;font:700 12px MineCopy1459,sans-serif;line-height:1.2;pointer-events:none}
+#exit{top:8px;right:9px;min-height:44px;padding:8px 12px;min-width:89px;font:700 14px MineCopy1459,sans-serif}
+#hint{bottom:101px;padding:7px 12px;max-width:calc(100vw - 18px);font:700 13px MineCopy1459,sans-serif;background:#141e14e8;border-left:3px solid #c6d58b;text-align:left;line-height:1.2}
+#act{right:11px;bottom:18px;min-width:112px;min-height:53px;padding:7px 10px;font:700 17px MineBrush1459,serif;background-image:url(../tieu-ban-chien/asset/khung/a-het.webp)}
+#stick{left:15px;bottom:18px;width:74px;height:74px;border:1px solid #bcaa6e;background:radial-gradient(#303c28,#171c13 70%);box-shadow:inset 0 0 0 4px #22281b}
+#stick:after{display:none}#knob{width:31px;height:31px;border:1px solid #ceb075;background:radial-gradient(ellipse at 30% 30%,#65764b,#293b24);box-shadow:0 0 0 3px #192117}
+dialog{font-family:MineCopy1459,sans-serif;text-align:left;background:#182018;color:#eedbb7;border:1px solid #b39762;box-shadow:0 0 0 100vmax #080a06b0}
+dialog #title{font:700 21px MineBrush1459,serif;color:#dfecaf}dialog p{font:700 15px MineCopy1459,sans-serif;line-height:1.4}
+dialog button{min-height:44px;font:700 15px MineCopy1459,sans-serif;padding:8px 13px}
+@media(orientation:landscape){#hud{right:auto;min-width:190px;font-size:20px}#bag1459{top:57px}#hint{bottom:15px;max-width:52%}#stick{width:65px;height:65px;left:13px;bottom:13px}#act{min-width:104px;min-height:47px;bottom:14px}}
+`;root.append(miningStyle);
+const actSkin1464=document.createElement('style');actSkin1464.textContent='/* 1464 : pump instrument panel, calibrated ore bag and existing interaction. */\n:host{--act-ticket:url(assets/ink-ui444-ticket.svg);--act-plate:url(assets/ink-ui444-labplate.svg);--act-paper:url(assets/lab-paper444.webp);--act-red:url(../tieu-ban-chien/asset/khung/nut-do.webp)}\n#hud{background:var(--act-plate) center/100% 100% no-repeat;color:#ffe1ab;border:1px solid #a67c46;border-left:3px solid #d4de9b;box-shadow:0 2px #120e0a}\n#bag1459,#hint{background:linear-gradient(95deg,#312315ea,#17271beb),var(--act-paper) center/220px repeat;color:#dcebb2;border:1px solid #a58452;border-left:3px solid #c7d987;box-shadow:0 1px #0d140c}\n#exit,dialog button{background:var(--act-ticket) center/100% 100% no-repeat;color:#f6dfb5;border:1px solid transparent;box-shadow:none}\n#act,#play,dialog #ok{background:var(--act-red) center/100% 100% no-repeat;color:#fff0c3;border:1px solid transparent}\n#stick{background:url(assets/ui/ring.svg) center/100% 100% no-repeat,radial-gradient(#49452c,#151c13 74%);border-color:#d1a56a}\n#knob{background:radial-gradient(ellipse at 33% 26%,#adc576,#40582d 45%,#252b1a);border-color:#e7c482}\ndialog{background:linear-gradient(145deg,#2d1d12ef,#15241af5),var(--act-paper) center/300px repeat;border:1px solid #bc8d56;box-shadow:inset 0 0 0 2px #15120b,inset 0 0 0 3px #bb8b52,0 0 0 100vmax #080a06b0}\ndialog #title{color:#f9dba3}\nbutton:focus-visible{outline:2px solid #d7f59e;outline-offset:-3px}\n';root.append(actSkin1464);
+const typography1465=document.createElement('style');typography1465.textContent='/* 1465 • natural leading for existing instrument and inventory labels. */\n#hud{font-size:clamp(19px,4.5vw,23px);line-height:1.35;white-space:normal}\n#bag1459,#hint{font-size:clamp(12px,3vw,14px);line-height:1.35}\n#exit{font-size:clamp(12px,3.5vw,15px);line-height:1.3;white-space:nowrap}\n#act{font-size:clamp(16px,4vw,19px);line-height:1.3}\ndialog #title{font-size:clamp(19px,5vw,23px);line-height:1.35}\ndialog p,dialog button{line-height:1.35}\n@media(max-width:350px){#hud{font-size:17px;padding-block:8px;line-height:1.32}#bag1459{font-size:12px}}\n@media(orientation:landscape){#hud{font-size:20px;line-height:1.28}}\n';root.append(typography1465);
+const bag1459=document.createElement('div');bag1459.id='bag1459';root.querySelector('#ui').append(bag1459);
+
 const art={mx_cast_quai:new Image(),dao:new Image()}
 art.mx_cast_quai.src='pump444/quai.webp';art.dao.src='pump444/dao.webp'
+// Native environment review: ALL terrain, rail, pool, supports, ore and actor
+// are drawn in one explicit affine 2.5D world coordinate system. No generated plate.
+const authW=1800,authH=940,authWorld=document.createElement('canvas');
+const authModules=['strata-amber','strata-jade','pump-native','ore-native','native-pigment','crystal-amber','crystal-jade','crystal-amethyst','crystal-blood'].map(n=>{const im=new Image();im.src='assets/mining1460/'+n+'.webp';return im});
+authWorld.width=authW;authWorld.height=authH;authWorld.dataset.mining1459='true';
+const ac=authWorld.getContext('2d',{alpha:false}),authActor={},authReduce=real.matchMedia('(prefers-reduced-motion: reduce)');
+let authLast=-10,authSize='',authStatic=null,authDeck=null,authEntered=-1;
+const authProject=(x,y,h=0)=>[146+(x-3000)*1.1+(y-396)*.16,431+(y-396)*.665-(x-3000)*.09-h];
+const authColors=['#ffc45b','#59efd5','#dca2ff','#b75040'];
+const NINK='#18191c', pal=['#26292b','#343638','#3c4240','#484a41','#595044','#4a3831','#32383b'];
+const cavePoly=[[3000,396],[4330,396],[4330,725],[4050,725],[4050,983],[3290,983],[3290,725],[3000,725]];
+const pools=[[[2825,748],[2994,736],[3280,745],[3280,980],[3170,1025],[2830,990]],[[4061,742],[4335,733],[4464,765],[4480,1002],[4147,1029],[4061,982]]];
+const waterPoly=pools[0];
+const outerRock=[[2830,375],[4480,375],[4490,1050],[2850,1050]];
+const P=(x,y,h=0)=>authProject(x,y,h);
+function pathAt(c,pts){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}
+function fillAt(c,pts,col,stroke=NINK,width=2){pathAt(c,pts);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.lineJoin='round';c.stroke()}}
+function polyW(c,pts,col,stroke=NINK,width=2){fillAt(c,pts.map(v=>P(...v)),col,stroke,width)}
+function lineAt(c,a,b,col,w=1){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineWidth=w;c.strokeStyle=col;c.lineCap='round';c.stroke()}
+function lineW(c,a,b,col,w=1){lineAt(c,P(...a),P(...b),col,w)}
+const prng=(a,b)=>(((Math.imul(a+393,1103515245)^Math.imul(b+891,2654435761))>>>0)%997)/997;
+function hatch(c,pts,seed,intensity=1){
+ c.save();pathAt(c,pts);c.clip();const xs=pts.map(x=>x[0]),ys=pts.map(x=>x[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
+ const n=Math.min(180,Math.floor(w*h/330*intensity));
+ for(let k=0;k<n;k++){const x=x0+w*prng(seed,k*3),y=y0+h*prng(seed+11,k*3+1),l=3+prng(seed+21,k*3+2)*11;lineAt(c,[x,y],[x+l,y-l*.63],k%5===0?'#c3a48548':'#14151a45',k%13===0?1.5:.8)}
+ c.restore()
+}
+function authOval(c,x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
+function authLight(c,x,y,rx,ry,col,alpha){
+ c.save();c.translate(x,y);c.scale(1,ry/rx);const z=c.createRadialGradient(0,0,1,0,0,rx);z.addColorStop(0,col+Math.round(alpha*255).toString(16).padStart(2,'0'));z.addColorStop(1,col+'00');c.fillStyle=z;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()
+}
+// Bright core + local bounce light; every emitter attached to a crystal
+// facet or a lamp. Keep outlines dark and never brighten empty screen areas.
+function crystalBloom(c,x,y,rx,ry,col,strength){
+ c.save();c.globalCompositeOperation='screen';
+ authLight(c,x,y,rx,ry,col,strength);c.restore()
+}
+function facetStar(c,x,y,r,col,a){
+ c.save();c.globalAlpha=a;c.translate(x,y);c.fillStyle=col;
+ c.beginPath();c.moveTo(0,-r);c.lineTo(r*.15,-r*.15);c.lineTo(r*.75,0);c.lineTo(r*.15,r*.15);c.lineTo(0,r);c.lineTo(-r*.15,r*.15);c.lineTo(-r*.75,0);c.lineTo(-r*.15,-r*.15);c.closePath();c.fill();c.restore()
+}
+const crystalFacetUV=[
+ [[.719,.12],[.597,.298],[.181,.393]],
+ [[.968,.03],[.811,.137],[.536,.247]],
+ [[.554,.03],[.452,.193],[.637,.288]],
+ [[0.841, 0.077], [0.629, 0.216], [0.213, 0.346]]
+];
+function gemSprite(c,kind,x,y,width,t,decor=false,cracked=false){
+ const i=5+kind,im=authModules[i],h=width*im.height/im.width,[u,v]=P(x,y),col=authColors[kind],
+ still=authReduce.matches||real.Q4J?.state?.reduce,phase=still?0:t,
+ pulse=.86+.14*Math.sin(phase*1.8+kind*1.9+x*.007),intensity=decor?.53:1;
+ // Painted silhouette remains native, bounce follows its foot on the deck.
+ crystalBloom(c,u,v-h*.52,width*.72,h*.79,col,.23*intensity*pulse);
+ crystalBloom(c,u,v+1,width*.92,Math.max(14,width*.25),col,.33*intensity*pulse);
+ c.save();if(decor)c.globalAlpha=.82;nativeSprite(c,i,x,y,width,1);c.restore();
+ // Tiny refractions across actual model tips; no full-frame stars.
+ for(const [k,[fx,fy]] of crystalFacetUV[kind].entries()){
+  const a=still?(k===0?.87:.30):.17+.83*Math.pow(Math.max(0,Math.sin(phase*.95+k*2.4+x*.008)),5);
+  const gx=u-width/2+width*fx,gy=v-h+h*fy;
+  crystalBloom(c,gx,gy,width*.062,width*.062,col,a*.27*intensity);
+  facetStar(c,gx,gy,(decor?3.4:5.3)*(width/155)*(.85+.22*a),'#fff0cf',a*intensity*(cracked?.65:1))
+ }
+ if(cracked){
+  // Cracks sit on the same crystalline face, base and sprite scale never shift.
+  const [fx,fy]=crystalFacetUV[kind][1],cx=u-width/2+width*fx,cy=v-h+h*fy;
+  const a=[cx-width*.12,cy+h*.06],b=[cx-width*.025,cy+h*.16],d=[cx+width*.07,cy+h*.10],e=[cx+width*.12,cy+h*.23];
+  for(const [j,k] of [[a,b],[b,d],[d,e],[b,[b[0]-width*.05,b[1]+h*.17]]]){
+   lineAt(c,j,k,'#171a22',Math.max(1.7,width*.017));lineAt(c,[j[0]+1,j[1]+1],[k[0]+1,k[1]+1],col,.9);
+  }
+ }
+}
+const caveGems=[
+ // Red earth is the geological blood motif, not an additional resource.
+ // All decorative crystal feet remain outside the walkable shaft polygon.
+ [3,2885,357,118],[0,3040,358,115],[3,3200,352,133],
+ [1,3405,368,162],[3,3570,338,143],[2,3770,365,155],
+ [3,3990,349,129],[1,4340,382,118],[3,4410,356,113],
+ [1,2960,1000,136],[2,4300,1005,154],[3,3140,1037,130],[3,4125,1040,138]
+];
+function nativeSprite(c,index,x,y,w,flip=1){
+ const im=authModules[index],[u,v]=P(x,y),h=w*im.height/im.width;
+ c.save();c.translate(u,v);c.scale(flip,1);c.imageSmoothingEnabled=true;c.drawImage(im,-w/2,-h,w,h);c.restore()
+}
+function stone(c,x,y,h,w,seed){
+ const [u,v]=P(x,y);const tip=u+(prng(seed,6)-.5)*w*.48,ledge=v-h*(.46+.27*prng(seed,4));
+ const outline=[[u-w*.55,v-h*.05],[u-w*.45,v-h*.57],[tip,v-h],[u+w*.39,v-h*.79],[u+w*.58,v-h*.23],[u+w*.39,v],[u-w*.11,v+9]];
+ fillAt(c,outline,pal[seed%pal.length],NINK,3.3);
+ const ridge=[[u-w*.45,v-h*.57],[tip,v-h],[u+w*.06,ledge],[u-w*.11,v+9],[u-w*.55,v-h*.05]];
+ fillAt(c,ridge,pal[(seed+2)%pal.length],NINK,1.5);
+ const facet=[[tip,v-h],[u+w*.39,v-h*.79],[u+w*.58,v-h*.23],[u+w*.06,ledge]];
+ fillAt(c,facet,'#626053',NINK,1.7);hatch(c,outline,seed,.85);
+ lineAt(c,[tip,v-h],[u+w*.06,ledge],'#a28f725b',2);
+}
+function inkBeam(c,a,b,w,col,seed=7){
+ const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l*w/2,ny=dx/l*w/2;
+ const pts=[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]];
+ fillAt(c,pts,col,NINK,2.8);const side=[[a[0]-nx,a[1]-ny],[b[0]-nx,b[1]-ny],[b[0]-nx*.5,b[1]-ny*.5],[a[0]-nx*.5,a[1]-ny*.5]];
+ fillAt(c,side,'#302b27',null);lineAt(c,pts[0],pts[1],'#c78b567f',1.6);hatch(c,pts,seed,1.5);
+}
+function pillar(c,x,y,h,w){ // support with a base sharing the floor plane
+ const a=P(x-w/2,y),b=P(x+w/2,y),d=P(x+w/2,y-18);
+ polyW(c,[[x-w/2,y,0],[x+w/2,y,0],[x+w/2,y,h],[x-w/2,y,h]],'#6b4534',NINK,3);
+ polyW(c,[[x+w/2,y,0],[x+w/2,y-18,0],[x+w/2,y-18,h],[x+w/2,y,h]],'#38322e',NINK,2);
+ for(let z=20;z<h;z+=34)lineW(c,[x-w/2,y,z],[x+w/2,y,z+2],'#ac795d',1.3);
+ polyW(c,[[x-w/2-9,y+8],[x+w/2+9,y+8],[x+w/2+9,y-21],[x-w/2-9,y-21]],'#403732',NINK,2);
+}
+const supports=[3150,3670,4190];
+function arch(c,x,y){
+ const h=210,w=190;pillar(c,x-w/2,y,h*.57,24);pillar(c,x+w/2,y,h*.57,24);
+ const A=[];for(let i=0;i<=9;i++){const a=Math.PI*i/9;A.push(P(x+Math.cos(a)*w/2,y,h*.57+Math.sin(a)*h*.44))}
+ for(let i=1;i<A.length;i++){inkBeam(c,A[i-1],A[i],17,'#654536',i+21);authOval(c,...A[i],3.6,3.6,'#251d19');authOval(c,A[i][0],A[i][1]-1,1.6,1.6,'#aa8454')}
+}
+function pipe(c,pts,col='#855139',w=23){
+ const p=pts.map(a=>P(...a));for(let i=1;i<p.length;i++){
+  inkBeam(c,p[i-1],p[i],w,col,i+440);
+  const a=p[i-1],b=p[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*w*.5,ny=dx/L*w*.5;
+  for(let j=28;j<L;j+=70){const qx=a[0]+dx*j/L,qy=a[1]+dy*j/L;lineAt(c,[qx+nx,qy+ny],[qx-nx,qy-ny],NINK,6);lineAt(c,[qx+nx+2,qy+ny],[qx-nx+2,qy-ny],'#9d7550',1.8)}
+ }
+}
+function lamp(c,x,y,h=145){const [u,v]=P(x,y,h);
+ lineW(c,[x,y,h+60],[x,y,h+12],NINK,4);fillAt(c,[[u-15,v-16],[u+15,v-16],[u+10,v+20],[u-10,v+20]],'#c9994a',NINK,3);fillAt(c,[[u-12,v-10],[u+11,v-10],[u+7,v+15],[u-7,v+15]],'#efc66c',NINK,1);lineAt(c,[u,v-12],[u,v+15],NINK,2);
+}
+function tile(c,x,y,w,d,seed){
+ const pts=[[x+2,y+2],[x+w-3,y+2],[x+w-3,y+d-3],[x+2,y+d-3]].map(a=>P(...a));
+ const tint=['#494137','#42423a','#403e38','#4b443b','#383932','#443e34'][seed%6];
+ fillAt(c,pts,tint,'#242622',1.8);lineAt(c,pts[0],pts[1],'#8e82705e',1.4);lineAt(c,pts[0],pts[3],'#8d7a6155',1);hatch(c,pts,seed,1.85);
+ if(seed%7===0){const u=(pts[0][0]+pts[2][0])/2,v=(pts[0][1]+pts[2][1])/2;lineAt(c,[u-11,v-2],[u+7,v+4],'#242623',1.6);lineAt(c,[u+7,v+4],[u+15,v],'#242623',1.5)}
+}
+function rail(c){
+ for(let x=3020;x<=4300;x+=42){
+  polyW(c,[[x-9,550,1],[x+9,550,1],[x+9,643,1],[x-9,643,1]],'#624634',NINK,1.8);
+  lineW(c,[x-7,556,2],[x-7,636,2],'#a178505e',1.5)
+ }
+ for(const y of [568,627]){
+  lineW(c,[3007,y,0],[4324,y,0],'#121616',12);
+  lineW(c,[3007,y,3],[4324,y,3],'#6c655a',7);
+  lineW(c,[3007,y,6],[4324,y,6],'#a49a7c',2);
+  for(let x=3020;x<=4300;x+=42)for(let k of [-5,5]){const [u,v]=P(x+k,y,5);authOval(c,u,v,1.7,1.2,'#201e1a')}
+ }
+}
+function buildNative(){
+ // Separate backs/water and deck/walls, in world coordinates.
+ const base=document.createElement('canvas');base.width=authW;base.height=authH;
+ const b=base.getContext('2d');b.fillStyle='#10181a';b.fillRect(0,0,authW,authH);polyW(b,outerRock.map(([x,y])=>[x,y,-11]),'#303430','#171e1e',2);
+ // The walkable rail bed is an inlaid paved shelf cut out of solid basalt,
+ // not a rectangular island floating on water. Connect surrounding terrain.
+ for(let j=0;j<24;j++){
+  let x=2835+(j*137)%1630,y=404+(j*89)%638;
+  const pts=[[x,y,-13],[x+100+prng(j,3)*120,y-15,-13],[x+143,y+65,-13],[x+31,y+91,-13]].map(q=>P(...q));
+  fillAt(b,pts,j%2?'#363934':'#2b302d','#1b2423',1.5);hatch(b,pts,60+j,1.2)
+ }
+
+ // Depth silhouette. Discrete matte geological strata, no photographic plate.
+ // Backmost strata uses the same granular native modules, darkened by depth.
+ // Deep cavern behind the nearer strata. Full matte inked silhouettes and
+ // high piles at the rear give distance, never a flat empty void.
+ for(const [idx,x,y,w,f] of [[0,2910,295,500,-1],[0,3240,310,675,1],[1,3570,300,740,-1],[0,3860,300,660,-1],[1,4220,300,770,1],[0,4480,295,530,1]]){b.save();b.globalAlpha=.48;nativeSprite(b,idx,x,y,w,f);b.restore()}
+ for(const [idx,x,y,w,f] of [[1,3050,332,650,-1],[0,3460,328,440,1],[1,3910,320,680,1],[0,4380,330,550,-1]]){b.save();b.globalAlpha=.82;nativeSprite(b,idx,x,y,w,f);b.restore()}
+ // Individually authored native-style rock props, real ground-foot anchors;
+ // they overlap the low rear rock silhouette to create a coherent cave depth.
+ for(const [idx,x,y,w,f] of [[0,3040,370,490,1],[1,3350,385,610,1],[0,3680,370,510,-1],[1,4060,385,660,-1],[0,4370,380,395,1]])nativeSprite(b,idx,x,y,w,f);
+
+ // Biomechanical mineral ribs embedded in rear strata; colored channels are local.
+ for(let k=0;k<5;k++){
+  const x=3030+k*310;for(let j=0;j<3;j++){const y=394;lineW(b,[x+j*14,y,66],[x+26+j*14,y,179+prng(k,j)*55],NINK,6);lineW(b,[x+j*14,y,66],[x+26+j*14,y,179+prng(k,j)*55],j===1?'#3b9184':'#425952',2)}
+ }
+ // Small ferric mineral channels embedded in actual rock (only at red ledges).
+ for(const [wx,wy] of [[3200,352],[3570,338],[3990,349]]){
+   const pts=[[wx-24,wy,33],[wx-35,wy,65],[wx+8,wy,84],[wx+3,wy,112]];
+   for(let j=1;j<pts.length;j++){lineW(b,pts[j-1],pts[j],'#1e191c',7);lineW(b,pts[j-1],pts[j],'#8f4939',3.4);lineW(b,pts[j-1],pts[j],'#c77354',1.2)}
+ }
+ // Water lies below the same physical floor. Render the exact projected pool.
+ for(const q of pools){
+  // Draw the sloped bank face from the rocky surface down to liquid, at
+  // every boundary vertex; terrain and water explicitly share x/y.
+  polyW(b,q.map(([x,y])=>[x,y,-31]),'#102f36','#101e1e',3);
+  for(let j=0;j<q.length;j++){const a=q[j],e=q[(j+1)%q.length],pts=[P(...a,-10),P(...e,-10),P(...e,-31),P(...a,-31)];fillAt(b,pts,'#292d29','#161d1c',1.2);hatch(b,pts,20+j,1.1)}
+ }
+ // Shadow strata partly submerged, built on the same lower plane.
+
+ const deck=document.createElement('canvas');deck.width=authW;deck.height=authH;const d=deck.getContext('2d');
+ // Cut vertical basalt edges, visible around the union of the walkable cavern.
+ for(let i=0;i<cavePoly.length;i++){
+  const a=cavePoly[i],b=cavePoly[(i+1)%cavePoly.length];if(i===0)continue;
+  const f=[P(...a),P(...b),P(...b,-12),P(...a,-12)];fillAt(d,f,i%2?'#333936':'#30352e',NINK,3);hatch(d,f,81+i,1.1);
+  lineAt(d,P(...a),P(...b),'#9b8970a0',2)
+ }
+ d.save();pathAt(d,cavePoly.map(a=>P(...a)));d.clip();
+ fillAt(d,cavePoly.map(a=>P(...a)),'#3a3d38',null);
+ for(let y=396,j=0;y<983;y+=62,j++)for(let x=2960+(j%2)*35,k=0;x<4330;x+=94,k++)tile(d,x,y,94,62,j*19+k+19);
+ // Material tooth from approved game mural pigment, stripped of low-frequency
+ // image content. It cannot introduce another perspective, rail or object.
+ d.save();d.globalCompositeOperation='overlay';d.globalAlpha=.9;d.fillStyle=d.createPattern(authModules[4],'repeat');d.fillRect(0,0,authW,authH);d.restore();
+ rail(d);d.restore();
+ // Exact support feet on rear edge, not a floating decorative backdrop.
+ for(const x of [3150,3670])arch(d,x,412);
+ pipe(d,[[3018,412,118],[3080,412,118],[3080,412,175],[3470,412,175],[3470,412,124],[4130,412,124],[4130,412,77],[4290,412,77]],'#77503a',20);
+ for(const x of [3100,3450,3860,4215])lamp(d,x,412,146);
+ // One pump asset built on the exact rear edge, pipe remains geometry.
+ const [pumpX,pumpY]=P(4150,413);authOval(d,pumpX,pumpY+2,102,12,'#151b18c0');nativeSprite(d,2,4150,413,236,1);
+ // Mineral rim stones outside playable area, not in the path.
+ for(const [idx,x,y,w,f] of [[1,2900,530,170,-1],[0,2915,700,155,1],[1,4450,555,179,1],[0,4410,725,164,-1],[1,3010,1020,276,-1],[0,4310,1035,218,1],[1,3180,1060,235,1],[1,4110,1060,235,-1]])nativeSprite(d,idx,x,y,w,f);
+ authStatic=base;authDeck=deck;
+}
+function drawWater(t){
+ const still=authReduce.matches||real.Q4J?.state?.reduce;
+ ac.save();ac.beginPath();for(const q of pools){q.forEach(([x,y],i)=>i?ac.lineTo(...P(x,y,-31)):ac.moveTo(...P(x,y,-31)));ac.closePath()}ac.clip();
+ // The visible crystal clusters at each pool rim produce colored bands only inside water.
+ for(const [kind,x,y,w] of [[1,2960,1000,136],[3,3140,1037,130],[2,4300,1005,154],[3,4125,1040,138]]){
+  const [u,v]=P(x,y-48,-31),col=authColors[kind],phase=still?0:t;
+  crystalBloom(ac,u,v,w*.72,w*.31,col,.29+.045*Math.sin(phase*1.7+kind));
+  for(let j=0;j<15;j++){
+   const yy=v-j*3.1,xx=u+Math.sin(phase*2+j*1.72+kind)*6,
+    span=(w*.42)*(1-j/18)*(.43+.57*prng(j,kind+6));
+   ac.globalAlpha=(.23+.20*Math.sin(phase*1.8+j*.53)**2)*(1-j/22);
+   lineAt(ac,[xx-span*.5,yy],[xx+span*.5,yy-1],col,j%4===0?2:1);
+  }ac.globalAlpha=1
+ }
+ for(let j=0;j<300;j++){
+  const x=2920+prng(j,4)*1490,y=390+prng(j,8)*670,l=18+prng(j,15)*44,t0=still?0:t;
+  let dx=Math.sin(t0*.85+j*.72)*9;lineW(ac,[x+dx,y,-31],[x+l+dx,y+2,-31],j%7===0?'#83b3a09c':j%3===0?'#4c817b9c':'#345f5e98',j%9===0?2.5:1.6)
+ }
+ ac.restore()
+}
+function valve(x,y,h,t){const [u,v]=P(x,y,h);authOval(ac,u,v,21,21,NINK);authOval(ac,u,v,17,17,'#8f6245');authOval(ac,u,v,13.5,13.5,'#292b29');const theta=(authReduce.matches||real.Q4J?.state?.reduce?0:t)*.31;
+ for(let j=0;j<6;j++){const a=j*Math.PI/3+theta;lineAt(ac,[u,v],[u+12*Math.cos(a),v+12*Math.sin(a)],'#b27c51',3.3)}authOval(ac,u,v,4,4,'#ae8654')
+}
+function crystal(c,x,y,h,w,col,seed){const a=[[x-w*.5,y],[x-w*.43,y-h*.56],[x-w*.06,y-h],[x+w*.42,y-h*.67],[x+w*.52,y-h*.14],[x+w*.18,y+1]];fillAt(c,a,col,NINK,2.7);
+ fillAt(c,[a[1],a[2],[x+w*.03,y-h*.18],a[0]],'#2e3938',NINK,1.2);
+ fillAt(c,[a[2],a[3],[x+w*.03,y-h*.18]],seed%2?'#a5c3ad':'#c1a984',NINK,1.2);
+ lineAt(c,a[2],[x+w*.03,y-h*.18],'#f2d6ab9b',1.6);hatch(c,a,seed,.8);
+}
+// Reflected color travels over actual stone plane, clipped to the walkable deck.
+// Narrow hatching strokes, broken by regular seams, not a glowing floor sticker.
+function floorMineralLight(t){
+ const still=authReduce.matches||real.Q4J?.state?.reduce,phase=still?0:t;
+ ac.save();pathAt(ac,cavePoly.map(a=>P(...a)));ac.clip();
+ for(const i of [3,4,5]){
+  const [x,y,kind]=seams[i],level=s.ore[i];if(level>=3)continue;
+  const col=authColors[kind],[u,v]=P(x,y),strength=(level===2?.14:.34)*(.9+.1*Math.sin(phase*1.2+i));
+  crystalBloom(ac,u,v+12,level===2?52:115,level===2?16:40,col,strength);
+  ac.globalCompositeOperation='screen';
+  const maxRadius=level===2?40:102;
+  for(let j=0;j<23;j++){
+   const dx=(prng(i*317+j,21)-.5)*maxRadius*2,dy=prng(i*317+j,72)*maxRadius*.8,
+    fall=Math.exp(-(dx*dx+dy*dy*1.5)/(maxRadius*66)),pulse=.75+.25*Math.sin(phase*1.4+j*.7)**2;
+   ac.globalAlpha=fall*.24*pulse*(level===2?.45:1);
+   const start=[x+dx,y+dy,.6],end=[x+dx+8+prng(i,j)*17,y+dy,.6];
+   lineW(ac,start,end,col,j%7===0?1.9:1)
+  }
+  ac.globalAlpha=1;ac.globalCompositeOperation='source-over';
+ }
+ ac.restore()
+}
+function authOre(i,t){
+ const [x,y]=P(...seams[i].slice(0,2)),kind=seams[i][2],level=s.ore[i],col=authColors[kind];
+ if(level===3){authOval(ac,x,y+1,40,8,'#191e1b99');return}
+ authOval(ac,x,y+1,61,13,'#101b1a88');
+ if(level===2){crystalBloom(ac,x,y-19,36,38,col,.23);crystal(ac,x,y-3,35,27,col,i);facetStar(ac,x,y-31,4,'#fff4da',.85);return}
+ const width=kind===2?186:kind===1?169:158;
+ gemSprite(ac,kind,seams[i][0],seams[i][1],width,t,false,level===1);
+}
+
+function authText(x,y,txt,col='#e8dbaf'){
+ ac.save();ac.font='700 20px MineBrush1459,serif';ac.textAlign='center';const w=ac.measureText(txt).width+18;ac.fillStyle='#152018e8';ac.fillRect(x-w/2,y-29,w,31);ac.strokeStyle='#9b8155';ac.strokeRect(x-w/2+.5,y-28.5,w-1,30);ac.fillStyle=col;ac.fillText(txt,x,y-6);ac.restore()
+}
+function authCavePaint(t){
+ const still=authReduce.matches||real.Q4J?.state?.reduce,key=screen444.width+'x'+screen444.height;if(t-authLast<1/24&&authSize===key)return;
+ authLast=t;authSize=key;if(!authStatic)buildNative();
+ ac.setTransform(1,0,0,1,0,0);ac.drawImage(authStatic,0,0);drawWater(t);
+ for(const [kind,x,y,w] of caveGems)if(y<420)gemSprite(ac,kind,x,y,w,t,true);
+ ac.drawImage(authDeck,0,0);floorMineralLight(t);
+ for(const [kind,x,y,w] of caveGems)if(y>=420)gemSprite(ac,kind,x,y,w,t,true);
+ valve(3470,412,125,t);valve(4129,412,124,-t);
+ // Outlet water descends into right pool. Source and landing use same plane.
+ const [wx,wy]=P(4318,743,-10),[tx,ty]=P(4318,743,-31),flow=still?0:t;
+ for(let j=0;j<4;j++){const dx=j*2.2-3.8,phase=(flow*1.5+j*.21)%1;lineAt(ac,[wx+dx,wy+phase*8],[tx+dx,ty-2],'#66b0a1a8',1.7)}
+ for(let j=0;j<3;j++){const r=8+((flow*.65+j*.31)%1)*16;ac.save();ac.strokeStyle='#73b1a175';ac.lineWidth=1.2;ac.beginPath();ac.ellipse(tx,ty,r,r*.34,0,0,Math.PI*2);ac.stroke();ac.restore()}
+ for(const x of [3100,3450,3860,4215]){const [u,v]=P(x,412,146),[gx,gy]=P(x,440);const light=still?.28:.24+.055*Math.sin(t*1.7+x*.01);crystalBloom(ac,u,v,44,51,'#ffd27b',light);crystalBloom(ac,gx,gy,67,20,'#ffb962',light*.70)}
+ const [u,w]=P(p.x,p.y),move=hypot(p.vx,p.vy)>9,swing=(t-swingTime)/.44;
+ const draw=[3,4,5].map(i=>({y:seams[i][1],fn:()=>authOre(i,t)}));
+ draw.push({y:p.y,fn:()=>{
+  authOval(ac,u,w+1,25,8,'#090e0fba');
+  ac.save();ac.translate(u,w);const opts={i:0,skin:'original',evo:true,face:p.face,height:1.75*80,time:still?0:t,actor20:authActor,cycle:(t*1.78)%1,move:swing<1?'attack':move?'walk':'idle',run:+move,progress:swing<1?clamp(swing,0,1):0,poseOnly:true,still};
+  if(!real.Q15Team?.draw?.(ac,opts))real.Q73Rig?.draw?.(ac,opts);
+  if(swing<1){ac.save();ac.translate(p.face*17,-63);ac.scale(p.face,1);ac.rotate(-1.20+Math.sin(swing*Math.PI)*1.6);lineAt(ac,[1,4],[52,4],NINK,8);lineAt(ac,[1,4],[52,4],'#b18b59',4);lineAt(ac,[52,-10],[52,17],NINK,10);lineAt(ac,[52,-10],[52,17],'#8c9290',6);ac.restore()}
+  ac.restore()
+ }});
+ draw.sort((a,b)=>a.y-b.y).forEach(o=>o.fn());
+ for(const q of dust){const f=(t-q.t)/.66;if(f>1||f<0)continue;const [x,y]=P(q.x,q.y);ac.globalAlpha=1-f;for(let j=0;j<9;j++){const a=j*2.399,factor=25+10*(j%3);authOval(ac,x+Math.cos(a)*factor*f,y-30-Math.sin(Math.PI*f)*factor*.65,2+2*(1-f),1+1.5*(1-f),j%2?q.col:'#9f805d')}ac.globalAlpha=1}
+ const k=Shaft.near(s,p);
+ if(k.startsWith('hit')){const i=+k[3],[a,b]=P(...seams[i].slice(0,2));authText(a+(u<a?90:-90),b-110,Shaft.labels[i],authColors[seams[i][2]])}
+ else if(k==='return08'){const [a,b]=P(3074,602);authText(a+25,b-65,'‹ Bơm 08')}
+ const ratio=screen444.width/screen444.height;let viewW,viewH,viewX,viewY;
+ if(ratio>=authW/authH){viewW=authW;viewH=viewW/ratio;viewX=0;viewY=clamp(w-viewH*.65,0,authH-viewH)}
+ else{viewH=authH;viewW=viewH*ratio;viewX=clamp(u-viewW*.46,0,authW-viewW);viewY=0}
+ g.setTransform(1,0,0,1,0,0);g.drawImage(authWorld,viewX,viewY,viewW,viewH,0,0,screen444.width,screen444.height);
+ host.dataset.visualCandidate='mining1459';if(authEntered<0){authEntered=t;if(!still)screen444.animate?.([{opacity:.25},{opacity:1}],{duration:235,easing:'ease-out'})}
+}
+
 const q4Fade=()=>false,ink='#100e0a',rust='#a04420',rim='#c28d53',hues=['#ff9746','#83ebca','#e0ff62','#ffc573','#84efd1','#efaece']
 let VW=1120,VH=630,ixCam=0,iyCam=0,ctx=g,plate,short,water,grain
 const project=(x,y,h=0)=>pr(x,y,z(y)+h)
@@ -3757,6 +4080,113 @@ function wire(x,y,u,v,sag=42){
 }
 function factory(x,y,w,d,h,kind){
  ctx.save();ctx.translate(0,-z(y+d)*IZ*IZOOM);Q14Front.lot({x,y,w,d,h,kind,seed:x===74?((4-(1009*x+43*y+533))%8+8)%8:0},0);ctx.restore()
+}
+// Bơm 08: Khang's anchored workbench. Three glass vessels, each has a
+// structurally different silhouette, clamps and local glass highlights.
+// Original world projection, walk mesh, workbench interaction unchanged.
+function alchemyStation1461(x,y){
+ const [u,v]=project(x,y),edge='#15130e',brass='#92734b',light='#c1a16b',dark='#332b21';
+ ctx.save();ctx.translate(u,v);
+ const poly=(a,c,e=edge,w=1.5)=>{ctx.beginPath();for(let i=0;i<a.length;i++)i?ctx.lineTo(...a[i]):ctx.moveTo(...a[i]);ctx.closePath();ctx.fillStyle=c;ctx.fill();if(w){ctx.strokeStyle=e;ctx.lineWidth=w;ctx.stroke()}};
+ const outlined=(d,c,w=1.5)=>{let q=new Path2D(d);ctx.fillStyle=c;ctx.fill(q);ctx.strokeStyle=edge;ctx.lineWidth=w;ctx.stroke(q);return q};
+ const screw=(a,b)=>{oval(a,b,1.8,1.8,edge);oval(a,b-.35,.8,.8,light)};
+ // Foot shadows and projected top; table is a proper depth-bearing iron frame.
+ oval(0,2,60,12,'#08090870');oval(-43,3,9,3,'#08090694');oval(42,0,9,3,'#08090694');
+ for(let [a,b,h] of [[-43,-5,31],[39,-12,30],[-32,2,32],[45,-4,33]]){
+  poly([[a-3,b],[a+3,b-1],[a+3,b-h],[a-3,b-h+1]],dark);line(a-1,b-1,a-1,b-h+2,1,brass);poly([[a-5,b],[a+5,b-1],[a+5,b+2],[a-5,b+3]],'#4f402e',edge,1);
+ }
+ beam([-39,-12],[39,-18],3,'#58482d');beam([-32,-2],[43,-8],3,'#695139');
+ // The near lip occludes the vessel base; worn copper bevels and timber hatching.
+ poly([[-57,-39],[45,-46],[59,-35],[-45,-28]],'#585548');
+ poly([[-45,-28],[59,-35],[58,-28],[-45,-21]],'#513f2e');
+ poly([[-57,-39],[-45,-28],[-45,-21],[-57,-32]],'#2f2920');
+ line(-53,-38,44,-44,1.2,'#a08a61');line(-43,-28,57,-35,1.4,light);
+ for(let j=0;j<19;j++){const a=-50+j*5.5;line(a,-37-j*.31,a+6,-33-j*.31,.75,j%3?'#26251c90':'#b79a6c80')}
+ for(const a of [-38,-5,27,51])screw(a,-25-(a+40)*.065);
+ // Tool rack: metal pipe posts behind the three different containers.
+ beam([-49,-40],[-49,-84],4,'#59462d');beam([48,-47],[48,-90],4,'#59462d');
+ beam([-49,-84],[-17,-86],3,'#6a5338');beam([15,-88],[48,-90],3,'#6a5338');line(-47,-85,-19,-87,1,'#b59a69');line(17,-89,46,-91,1,'#b59a69');
+ // Glass rendering is dark mineral glass, not flat coloured fill.
+ const vessel=(ox,oy,shape,liquid,base,cap)=>{
+  ctx.save();ctx.translate(ox,oy);oval(0,1,13,3,'#11100cb3');
+  const q=outlined(shape,'#232c28',2);ctx.save();ctx.clip(q);
+  const gr=ctx.createLinearGradient(-13,0,13,-37);gr.addColorStop(0,'#19231f');gr.addColorStop(.3,base);gr.addColorStop(.6,liquid);gr.addColorStop(1,'#252f29');
+  ctx.fillStyle=gr;ctx.fillRect(-16,-22,32,28);
+  oval(0,-22,12,3,liquid+'b0');line(-11,-20,10,-20,1.2,liquid+'88');
+  const glassShard=new Path2D('M-3 -5 L-6 -12 L2 -18 L5 -11 L3 -4 Z');ctx.fillStyle=liquid+'92';ctx.fill(glassShard);ctx.strokeStyle='#17211d';ctx.lineWidth=1;ctx.stroke(glassShard);line(2,-18,0,-7,.8,liquid);
+  for(let j=0;j<7;j++){const a=-7+j*2.5,b=-3-((j*7)%16);oval(a,b,.8+(j%3)*.3,.9,liquid+'aa')}
+  line(-10,-28,-10,-5,2.3,'#d1c69b85');line(-8,-28,-7,-12,.9,'#f0e0afba');line(9,-28,9,-4,1.4,'#101715bd');
+  ctx.restore();
+  // Antiqued brackets, cap flanges and seams, not a cartoon outline.
+  beam([-10,-2],[10,-2],3,dark);line(-8,-3,8,-3,1.1,brass);
+  cap();ctx.restore();
+ };
+ // Acid retort, rebreather canister, reagent ampoule.
+ vessel(-29,-35,'M-5 -43 L5 -43 L5 -30 Q15 -20 13 -7 Q10 0 -1 0 Q-14 -1 -14 -9 Q-14 -21 -5 -30 Z','#ce9852','#68422d',()=>{beam([-7,-43],[7,-43],4,'#746342');line(-5,-48,5,-48,3,dark);beam([-4,-44],[-4,-32],2,'#9b815b')});
+ vessel(0,-37,'M-10 -47 Q0 -52 10 -47 L11 -6 Q5 1 0 1 Q-10 1 -11 -6 Z','#75c7b4','#355d56',()=>{beam([-12,-46],[12,-46],4,'#746342');beam([-13,-33],[13,-33],3,'#6f5b3f');beam([-13,-7],[13,-7],3,'#6f5b3f');line(-13,-45,-13,-7,2,brass);line(13,-45,13,-7,2,brass);screw(-11,-32);screw(11,-8);line(0,-51,0,-55,4,brass)});
+ vessel(31,-40,'M-5 -45 L5 -45 L6 -34 Q12 -30 12 -20 L10 -5 Q4 3 -4 1 Q-11 0 -12 -9 L-12 -23 Q-11 -29 -5 -34 Z','#a4ba68','#4f653e',()=>{beam([-7,-45],[7,-45],4,'#6a5c3e');beam([-11,-13],[11,-13],3,'#756240');line(-12,-32,-11,-6,1.8,brass);screw(8,-14)});
+ // One braided copper hose and valve run along the existing rack.
+ const hose=new Path2D('M-29 -82 Q-29 -86 -17 -86 L-7 -87 Q0 -87 0 -92 M31 -85 Q31 -89 43 -90 L48 -90');
+ ctx.lineWidth=4;ctx.strokeStyle=edge;ctx.stroke(hose);ctx.strokeStyle='#8f6745';ctx.lineWidth=2;ctx.stroke(hose);line(-16,-86,-8,-87,.8,light);
+ oval(48,-68,7,7,edge);oval(48,-68,5.2,5.2,'#69563c');line(48,-68,51,-71,1.2,'#dfb678');
+ // Subtle material-bound light spills onto tabletop only.
+ ctx.save();ctx.globalCompositeOperation='screen';glow(-29,-34,13,6,'#bf8d47',.19);glow(0,-36,13,6,'#60b2a1',.18);glow(31,-39,13,6,'#91ad62',.17);ctx.restore();
+ ctx.restore();
+}
+// Local alchemy motion: bubbles stay inside each vessel, existing lamp hue
+// never brightens the whole scene; reduced-motion keeps the exact static plate.
+function alchemyLife1461(t){
+ if(authReduce.matches||real.Q4J?.state?.reduce)return;
+ const [u,v]=project(202,543);
+ if(u<-75||u>VW+75||v<-30||v>VH+96)return;
+ ctx.save();ctx.translate(u,v);
+ const phases=[[-29,-35,'#ce9852'],[0,-37,'#75c7b4'],[31,-40,'#a4ba68']];
+ for(let i=0;i<phases.length;i++){const [x,y,c]=phases[i];for(let j=0;j<3;j++){const f=(t*.34+j/3+i*.16)%1,xx=x+(j-1)*3+sin(f*4+i)*.7,yy=y-5-f*15;oval(xx,yy,.8+.25*(1-f),.85,c+Math.round((.17+.42*sin(f*PI))*255).toString(16).padStart(2,'0'));}glow(x,y-12,8,10,c,.05+.04*sin(t*1.7+i));}
+ ctx.restore();
+}
+// Ore trolley: original foundry palette, 3D bin, visible reinforcing ribs,
+// mechanical axles and raw angular crystals. Animation is visual only.
+let trolley1461,cartAngle1461=0,cartOld1461=null,trolleyWheel1461;
+function makeTrolley1461(){
+ const body=Q90Block.canvas(116,86),old=ctx;ctx=body.getContext('2d');ctx.translate(58,63);
+ const e='#14110e',b='#8a6644',p=(pts,c,w=1.4)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.strokeStyle=e;ctx.lineWidth=w;ctx.stroke()};
+ // Far axle & undercarriage are behind the deep hopper.
+ beam([-31,1],[28,-4],5,'#494132');beam([-22,1],[-22,-12],3,'#7b6b4b');beam([24,-4],[24,-16],3,'#7b6b4b');
+ p([[-43,-25],[-31,-38],[42,-41],[50,-29],[39,-25],[-35,-20]],'#3a3a31');
+ p([[-38,-31],[42,-36],[44,-28],[-34,-23]],'#171a16');
+ p([[-43,-25],[-34,-8],[34,-13],[48,-28],[39,-25],[-35,-20]],'#332d24');
+ p([[-34,-20],[39,-25],[33,-9],[-29,-4]],'#6c392d');p([[39,-25],[50,-30],[40,-13],[33,-9]],'#3b2c22');
+ // Oxidized iron panel seams and battered top band.
+ for(let j=0;j<5;j++){const x=-28+j*13,y=-20-j*.8;line(x,y,x+3,y+14,3,'#251d17');line(x+1,y,x+4,y+13,.9,'#b78a59');oval(x+2,y+3,1.3,1.3,'#c2a16d');oval(x+4,y+11,1.2,1.2,'#4a2c1c')}
+ beam([-40,-24],[39,-29],4,'#72543c');beam([-30,-6],[34,-11],4,'#574739');line(-35,-23,34,-28,1, '#c7a06a');
+ for(let j=0;j<13;j++){let x=-28+j*4.9;line(x,-16-j*.28,x+4,-12-j*.22,.65,j%3?'#251c1788':'#c5976577')}
+ ctx=old;
+ trolley1461=body;
+ trolleyWheel1461=part(30,30,()=>{wheel(0,0,12,.1);oval(0,0,3.1,3.1,'#aaa07a');oval(-.5,-.5,1.1,1.1,'#e0c18a')});
+}
+function drawTrolley1461(u,w,t,moving,bag){
+ if(!trolley1461)makeTrolley1461();
+ const face=p.face<0?-1:1,cx=u-face*73,cy=w-3;
+ if(cartOld1461!==null&&moving&&!authReduce.matches&&!real.Q4J?.state?.reduce)cartAngle1461+=hypot(p.x-cartOld1461[0],p.y-cartOld1461[1])*.065;
+ cartOld1461=[p.x,p.y];
+ ctx.save();ctx.translate(cx,cy);ctx.scale(face,1);
+ oval(0,4,45,7,'#09090688');oval(-25,4,13,4,'#090906b5');oval(25,0,13,4,'#090906b5');
+ // Connected drawbar, ring joint, actual wheel rotation only when advancing.
+ beam([38,-13],[57,-23],4,'#4b3a2c');beam([57,-23],[73,-19],3,'#8e7652');
+ oval(57,-23,4,4,'#211c16');oval(57,-23,2,2,'#aa8960');
+ for(const [x,y] of [[-25,-1],[24,-4]]){ctx.save();ctx.translate(x,y);ctx.rotate(cartAngle1461);ctx.drawImage(trolleyWheel1461,-15,-15);ctx.restore()}
+ ctx.drawImage(trolley1461,-58,-63);
+ // Individual rough ore pieces, angular facets and narrow edges, not spheres.
+ const palette=[['#412c20','#8f6440','#d9a566'],['#20433e','#438c7e','#93d9c1'],['#3a2d43','#785b83','#caabce']];
+ for(let i=0;i<3;i++)if(bag[i]){
+  const col=palette[i],x=-23+i*21,y=-29-i*.65;
+  for(let j=0;j<Math.min(3,bag[i]);j++){
+   const a=x+j*5-3,h=12+(i+j)%3*4;
+   ctx.save();ctx.translate(a,y);const gem=authModules[5+i],gw=16+j*2,gh=gw*gem.height/gem.width;ctx.imageSmoothingEnabled=true;ctx.drawImage(gem,-gw/2,-gh+1,gw,gh);ctx.restore();
+  }
+  glow(x,y+3,12,8,col[2],.13);
+ }
+ ctx.restore();
 }
 function bake(){
  let old=[VW,VH,ixCam,iyCam]
@@ -3821,11 +4251,7 @@ function bake(){
   let p=project(x,y,147),q=project(u,v,147);wire(...p,...q,140);wire(...p,...q,169)
  }
  for(let [x,y,txt] of [[208,434,'LÂM DI KHANG'],[598,397,'GIÀN CAO'],[640,844,'HẦM NGẬP'],[1470,452,'TỜI 08']])sign(...project(x,y,x===208?16:46),txt)
- const [bx,by]=project(202,513)
- for(let j=-1;j<=1;j++){beam([bx+j*27,by],[bx+j*27,by-24],7,'#613717')}
- beam([bx-42,by-25],[bx+42,by-25],9,'#896332')
- for(let j=-1;j<=1;j++){let u=bx+j*18;oval(u,by-37,7,10,ink);oval(u,by-36,5,6,hues[j+1]);line(u,by-48,u,by-40,5,rim)}
- glow(bx,by-42,52,45,hues[1],.35)
+ alchemyStation1461(202,543)
  for(const [x,y] of [[1452,527],[525,556]]){
  let [u,v]=project(x,y);beam([u,v],[u,v-50],18,'#693625');wheel(u,v-43,30,.9)}
  short=Q90Block.canvas(VW,VH);ctx=short.getContext('2d');deck(bridge,6)
@@ -4115,6 +4541,7 @@ function cavernFrame(t,dz){
 }
 
 function paint(t){
+ if(s.cave){authCavePaint(t);return}
  ctx=g;ctx.setTransform(screen444.width/VW,0,0,screen444.height/VH,0,0)
  const dz=z(iyCam)*IZ*IZOOM
  ctx.save();ctx.translate(0,dz)
@@ -4126,6 +4553,7 @@ function paint(t){
  ctx.drawImage(plate,srcX,srcY,screen444.width,screen444.height,0,0,screen444.width,screen444.height)
  ctx.translate(0,dz)
  pistons(t)
+ alchemyLife1461(t)
  for(let j=0;j<9;j++){
   const X=(j*211+t*10)%VW,Y=(j*137+VH-(t*9)%VH)%VH
   ctx.fillStyle=j%4?'#e8ca7659':'#fff9c894';ctx.fillRect(X,Y,2,1)
@@ -4155,23 +4583,17 @@ function paint(t){
  oval(ex,ey,60,16,'#0c09069c')
  if(ex>-120&&ex<VW+120&&ey>-130&&ey<VH+200)ctx.drawImage(Q14Beasts.frame('ret',32+Math.floor(t*12)%16),ex-78,ey-130,156,156)
  const [u,w]=project(p.x,p.y)
- if(s.bag.some(Boolean)){
-  let cx=u-p.face*64,cy=w-5+sin(t*15)*.9
-  beam([u,w-20],[cx,cy-11],2,'#876245')
-  oval(cx,cy+6,28,6,'#10090778')
-  for(let k of [-12,12]){ctx.save();ctx.translate(cx+k,cy);ctx.rotate(t*2);ctx.drawImage(smallWheel,-10,-10);ctx.restore()}
-  beam([cx-19,cy-13],[cx+19,cy-13],14,'#6a3320')
-  beam([cx-22,cy-21],[cx+22,cy-21],3,'#9a7852')
-  s.bag.forEach((n,i)=>{if(n){oval(cx-10+i*10,cy-24,7,7,hues[i]);glow(cx-10+i*10,cy-24,30,29,hues[i],.38)}})
- }
+ if(s.bag.some(Boolean))drawTrolley1461(u,w,t,hypot(p.vx,p.vy)>9,s.bag)
  glow(u,w,100,48,s.lamp?'#c8ff65':'#ffc47c',.31)
  oval(u,w,28,10,'#090802c9')
  ctx.beginPath();ctx.ellipse(u,w,20,8,0,0,7);ctx.strokeStyle='#d8e78c';ctx.lineWidth=1.5;ctx.stroke()
  const swing=(t-swingTime)/.44,moving=hypot(p.vx,p.vy)>9
  rig(u,w,t,swing<1?'attack':moving?'run':'idle',swing<1?swing:0)
  if(s.bag.some(Boolean)){
-  let a=u-p.face*30;beam([a,w-12],[a,w-31],18,'#885532')
-  s.bag.forEach((n,i)=>{if(n)oval(a-6+i*6,w-34,4,6,hues[i])})
+  let a=u-p.face*24;beam([a,w-13],[a,w-28],13,'#503b29')
+  beam([a-5,w-29],[a+5,w-29],3,'#876745')
+  for(let i=-1;i<=1;i++)line(a+i*3,w-23,a+i*3,w-15,.8,'#b39561')
+  s.bag.forEach((n,i)=>{if(n){line(a-4+i*4,w-30,a-3+i*4,w-27,1.2,['#a57943','#78b4a1','#ad8ea5'][i])}})
  }
  if(s.lamp)glow(u+p.face*18,w-49,37,35,hues[2],.5)
  if(swing<1){
@@ -4293,6 +4715,7 @@ const stick=$('stick'),knob=$('knob'),modal=root.querySelector('dialog'),joy={x:
 let s=MinePort.read(),dust=[],swingTime=-1,t=0,busy=false,playing=false,last=0,alertUntil=0,notice='',until=0
 real.Q444SFX?.setScene(s.cave?'activity.cave':'activity.pump');
 function arrive(){
+ if(s.cave)authEntered=-1;
  resetInput()
  ixCam=p.x=s.cave?3150:1950;iyCam=p.y=624
  p.face=s.cave?1:-1;p.vx=p.vy=0;dust=[]
@@ -4330,7 +4753,7 @@ async function use(){
  }else if(k==='brew'){
   const what=s.bag[2]?'Tủy đèn + lá vườn → 2 liều hồi sức đi săn':s.bag[1]?'Tinh vọng + dịch ươm → đánh thức ổ phôi':s.bag[0]?'Rỉ âm → gia cố trụ phố':''
   if(!what)return tell('Khang cần khoáng · qua tời rồi rẽ lên hoặc xuống')
-  dialog('LÂM DI KHANG',what,s.bag[2]||s.bag[1]?'Pha thuốc':'Gia cố',async()=>{if(await commit('brew'))dialog('ĐÃ VỀ XƯỞNG',s.report,'Về phố',leave,true)},true)
+  dialog('LÂM DI KHANG',what,s.bag[2]||s.bag[1]?'Pha thuốc':'Gia cố',async()=>{if(await commit('brew'))dialog('ĐÃ VỀ XƯỞNG',s.report,returnText,leave,true)},true)
  }else if(k==='lamp'){
   if(s.lamp)return tell('Đèn búa đã sáng · lối sâu bên phải')
   if(!s.bag[0]&&!s.bag[1])return tell('Thiếu khoáng · tìm vân sáng trên hai giàn')
@@ -4344,7 +4767,7 @@ async function use(){
  }
 }
 function leave(){if(busy)return;playing=false;resetInput();finish()}
-$('exit').onclick=()=>!busy&&dialog('RỜI XƯỞNG','Giữ khoáng và các lối đã mở khi quay lại.','Về phố',leave)
+$('exit').onclick=()=>!busy&&dialog('RỜI XƯỞNG','Giữ khoáng và các lối đã mở khi quay lại.',returnText,leave)
 $('act').onclick=use
 real.addEventListener('keydown',e=>{if(!playing||modal.open)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave();return}if(e.key!=='Tab')e.stopImmediatePropagation();let k=e.key.toLowerCase();keys[k]=true;if(['e',' ','j'].includes(k)){e.preventDefault();if(!e.repeat)use()}},{capture:true,signal});
 real.addEventListener('keyup',e=>{if(playing&&!modal.open)e.stopImmediatePropagation();keys[e.key.toLowerCase()]=false},{capture:true,signal});real.addEventListener('blur',resetInput,{signal});
@@ -4355,6 +4778,7 @@ stick.onlostpointercapture=resetInput
 function frame(ms){
  let dt=Math.min(.09,(ms-last)/1000);last=ms
  if(!playing)return
+ if(document.hidden){last=ms;resetInput();requestAnimationFrame(frame);return}
  if(!modal.open){
   t+=dt
   dust=dust.filter(q=>t-q.t<.7)
@@ -4371,7 +4795,7 @@ function frame(ms){
   paint(t);host.dataset.pose=Math.round(p.x)+","+Math.round(p.y);
   const k=Shaft.near(s,p)
   const write=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
-  write('hud',(s.cave?'HANG VỌNG  /  ':'XƯỞNG BƠM  /  ')+(s.bag.map((n,i)=>n?Shaft.labels[i]:'').filter(Boolean).join(' · ')||'444')+(s.lamp?'  + Đèn':''))
+  write('hud',s.cave?'HANG VỌNG · BƠM 08':'XƯỞNG BƠM 08');write('bag1459','Rỉ âm '+s.bag[0]+' · Tinh vọng '+s.bag[1]+' · Tủy đèn '+s.bag[2]+(s.lamp?' · Đèn sáng':''))
   write('act','E · '+(k==='enter08'?'Vào hang':k==='return08'?'Ra hang':k.startsWith('hit')?'Đập mạch':k==='brew'?'Gặp Khang':k==='lamp'?'Tời 08':k==='winch'?'Cầu thợ':'Dò mạch'))
   write('hint',until>t?notice:k==='enter08'?'Đèn búa mở đường xuống hang':k==='return08'?'Quay lại Bơm 08':s.cave?(k.startsWith('hit')?'Đập vỉa sáng · bước tới để nhặt':'Rẽ xuống hồ hoặc theo ray · ra bên trái'):danger?'Rết bám chân · lách sát mép giàn':p.x<505?'Bàn pha bên trái · Hai giàn bên phải':k.startsWith('hit')?'Đập tại chỗ để tách lớp vỏ':p.x>1580?'Tủy đèn phía trên · cửa hang bên phải':s.lamp?'Qua cầu giữa để về · cửa sâu bên phải':p.y<404?'Giàn cao · Rỉ âm':p.y>815?'Hầm ngập · tránh Rết Ngàn Đốt':'Đi lên giàn cao hoặc xuống hầm ngập')
  }
@@ -4379,6 +4803,6 @@ function frame(ms){
 }
 $('play').onclick=()=>{if(playing)return;if(s.cave)arrive();playing=true;ixCam=p.x;iyCam=p.y;$('entry').hidden=true;$('ui').hidden=false;last=performance.now();requestAnimationFrame(frame)}
 real.addEventListener('resize',size,{signal});size()
-Promise.all([art.mx_cast_quai.decode(),art.dao.decode(),document.fonts.load('20px ButDe444'),document.fonts.load('17px ButDe444')]).then(async()=>{bake();if(typeof createImageBitmap==='function'){try{plate=await createImageBitmap(plate)}catch{}}if(!closed){$('play').disabled=false;$('play').click()}}).catch(()=>finish())
+Promise.all([art.mx_cast_quai.decode(),art.dao.decode(),...authModules.map(im=>im.decode()),...miningFonts,real.Q15Team?.ready,document.fonts.load('20px ButDe444'),document.fonts.load('17px ButDe444')]).then(async()=>{bake();if(typeof createImageBitmap==='function'){try{plate=await createImageBitmap(plate)}catch{}}if(!closed){$('play').disabled=false;$('play').click()}}).catch(()=>finish())
 
 return true;}real.QPumpReview444=Object.freeze({enter,get active(){return !!current}});})();

@@ -1,0 +1,2 @@
+# QUẬN 444 · 14.6.0
+Đời Sống: Vườn ươm dị thể, Săn ảnh theo phòng, Bằng chứng sống, Đào đá ngay từ Kiếm việc làm; chỉnh giao hàng và điều kiện xe; hoạt cảnh Trụ sở và chất liệu phố/chiến trường. Giữ cốt truyện Mắt Xanh và Mắt Nâu, hình ảnh gốc đã duyệt, các đường dẫn và dữ liệu lưu trên máy. Nâng cấp hướng dẫn tân thủ, bảo vệ dữ liệu khi sao lưu không thành công, và động tác tay gắn liền nhân vật. Không chuyển tiến trình giữa các tên miền.

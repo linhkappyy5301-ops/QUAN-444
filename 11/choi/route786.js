@@ -22,6 +22,7 @@
   ray:[0,3,['container']],bat:[0,2,['stall']],kenh:[0,0,['tower']]
  };
  const odds={hunters:35,drain:45,shadow:60};
+ const reliefRoute=a=>['repair','market','rice','bandage','plate','film'].includes(a.id);
  const rate=n=>Math.max(1,Math.round(ldContract.coins*n/100));
  const signed=n=>n>0?'+'+n:n<0?'−'+(-n):'±0';
  function choices(next){
@@ -101,6 +102,17 @@
    const other=list.filter(a=>a.type!==first.type&&a.perk!==first.perk);
    const events=other.filter(encounter);
    second=pick(!fixed&&!encounter(first)&&events.length?events:other);
+  }
+  const evidence=G.QReview444?.snapshot()?.photo?.livingEvidence;
+  // Only a normal hunt route, no boss/story/special/preparation-only override.
+  if(!fixed&&contrast&&hero().hp/hero().maxhp>=.65&&!q4StoryRoute(ldContract)&&evidence?.status==='ready'&&evidence.v===1){
+   const target=evidence.choice==='chusau'?'film':evidence.choice==='pho'?'repair':null;
+   const option=list.find(a=>a.id===target);
+   if(option&&!(option.count===0&&target==='repair')){
+    first={...option,approach:target==='film'?'ẢNH HIỆN TRƯỜNG':'LỐI ĐÃ BÁO',livingEvidence:evidence.proof};
+    const alternatives=list.filter(a=>a.id!==first.id&&a.perk!==first.perk&&!reliefRoute(a));
+    if(!alternatives.some(a=>a.id===second.id)&&alternatives.length)second={...pick(alternatives),approach:'MẠO HIỂM'};
+   }
   }
   recent=[first.id,second.id,...recent].slice(0,4);
   try{Q98Save.local.setItem(key,JSON.stringify(recent))}catch{}
@@ -185,7 +197,7 @@
   const rec=recommended(pair.items);
   box.innerHTML='<header><span>ẢI '+(Q4.idx+1)+' / '+Q4.plan.length+'</span><b>'+Math.ceil(hero().hp)+' / '+hero().maxhp+' HP</b></header>'+
    '<h2 id="title786">'+(next.boss?'Chuẩn bị gặp trùm':G.Q72Life?.guidedHunt?.()?'Chọn 1 trong 2 lối đi':'Đi đâu tiếp?')+'</h2>'+
-   '<p>Nâng cấp giữ hết kèo.</p>'+
+   '<p>'+(pair.items.some(a=>a.livingEvidence)?'Bằng chứng của Dũng mở một lối riêng cho kèo này.':'Nâng cấp giữ hết kèo.')+'</p>'+
    '<section>'+pair.items.map((a,i)=>card(a,i,i===rec)).join('')+'</section>'+
    '<footer><span>'+(delta?'Lộ trình khi thắng <b>'+signed(delta)+' xu</b>':'Chốt tiền khi thắng kèo')+'</span><button class="stay98" type="button"><kbd>Esc</kbd> Ở lại ải</button></footer>';
   G.Q78Hem?.offer(box);
@@ -206,6 +218,8 @@
   const {next,items}=pair,a=items[i];
   if(!a)return;
   const perk=Q4K.api.PERKS.find(p=>p.id===a.perk);
+  const proof=items.find(r=>r.livingEvidence)?.livingEvidence;
+  if(proof&&!G.QReview444.change('living-evidence:used:'+proof,d=>{const ev=d.photo?.livingEvidence;if(ev?.status!=='ready'||ev.proof!==proof)return false;d.photo.livingEvidence={...ev,status:'used',route:a.id,followed:!!a.livingEvidence};return true}))return;
   close();
   if(a.map){
    const m=G.Q81Atlas?.maps[a.map];

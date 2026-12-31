@@ -1,0 +1,212 @@
+/* HQ ONLY — 14.6.6. The room scene is the hero, the crew controls are
+   a practical workbench, and utilities read like a compact station directory.
+   Every original DOM control and native callback remains intact. */
+@layer qmenu1464 {
+@media (forced-colors:none){
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57){
+ --hq1466-ink:#f1dbad;--hq1466-rule:#96734f;--hq1466-muted:#cbb493;
+ --hq1466-stock:linear-gradient(110deg,#2a251be8,#19291eee),url("assets/lab-paper444.webp") center/290px auto repeat;
+ --hq1466-cut:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,5px 100%,0 calc(100% - 5px));
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;
+ align-content:start!important;box-sizing:border-box!important;
+ max-height:96dvh!important;overflow:auto!important;scrollbar-width:thin;
+ padding:10px!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>*{zoom:1!important;min-width:0!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>.dialogtag {
+ display:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57 {
+ display:flex!important;position:relative!important;inset:auto!important;
+ align-items:center!important;justify-content:space-between!important;gap:6px!important;
+ width:100%!important;max-width:none!important;height:auto!important;min-height:44px!important;margin:0!important;padding:2px 4px!important;
+ clip-path:none!important;overflow:visible!important;white-space:normal!important;
+ font:700 clamp(17px,4.7vw,24px)/1.25 BangDo444,sans-serif!important;
+ color:var(--hq1466-ink)!important;
+ background:transparent!important;border:0!important;border-bottom:1px solid #795b3e!important;box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57 #lensHQ15{
+ width:44px!important;height:44px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;
+ background:var(--hq1466-stock)!important;border:1px solid var(--hq1466-rule)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>.ldProfile {
+ display:flex!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:44px!important;margin:0!important;padding:3px 6px!important;gap:7px!important;
+ background:var(--hq1466-stock)!important;border:0!important;border-bottom:1px solid #735637!important;
+ box-shadow:none!important;clip-path:none!important;align-items:center!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile .ldRank{
+ display:grid!important;place-items:center!important;position:relative!important;inset:auto!important;
+ width:30px!important;height:30px!important;flex:0 0 30px!important;min-width:30px!important;font-size:18px!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile .ldXP{
+ display:block!important;height:4px!important;min-height:4px!important;margin:2px 0!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile .ldStats span{display:block!important;}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile .ldStats{
+ display:block!important;min-width:0!important;flex:1 1 auto!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile .ldStats>b{
+ font-size:13px!important;line-height:1.3!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile :is(.ldStats span,.ldWallet b,.ldWallet span){
+ font-size:11px!important;line-height:1.28!important;white-space:normal!important;letter-spacing:0!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .stage57.rooms78{
+ height:clamp(196px,33dvh,320px)!important;min-height:0!important;max-height:none!important;
+ margin:0!important;border:1px solid #846541!important;box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .turn1392{
+ background:var(--hq1466-stock)!important;box-shadow:inset 0 -1px #806240!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .turn1392>button {
+ background:var(--hq1466-stock)!important;border:0!important;border-bottom:1px solid #806240!important;color:#e9c895!important;
+ box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .place1392 span{
+ font-size:clamp(11px,3.35vw,15px)!important;white-space:normal!important;line-height:1.18!important;text-align:center!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .comm57{
+ padding:2px 5px 2px 8px!important;min-height:44px!important;height:auto!important;
+ margin:0!important;background:var(--hq1466-stock)!important;border:0!important;
+ border-bottom:1px solid #856540!important;box-shadow:none!important;gap:6px!important;
+ align-items:center!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .comm57>div{
+ min-width:0!important;flex:1 1 auto!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .comm57 strong{
+ font:700 12px/1.25 BangDo444,sans-serif!important;color:#e2c08d!important;
+ letter-spacing:0!important;display:block!important;margin:0 0 1px!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .comm57 p{
+ display:block!important;font:500 12px/1.38 BangDo444,sans-serif!important;color:#e8d4ad!important;
+ margin:0!important;white-space:normal!important;overflow-wrap:normal!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #more57{
+ width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:8px!important;
+ background:transparent!important;border:0!important;border-left:1px solid #765b3d!important;box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:3px!important;padding:4px 0 0!important;margin:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 button{
+ min-height:44px!important;margin:0!important;padding:4px 7px!important;
+ border:1px solid #6f593e!important;background:var(--hq1466-stock)!important;
+ box-shadow:none!important;clip-path:var(--hq1466-cut)!important;color:#e7d4a6!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 :is(#captain997,#practice140){
+ font-size:13px!important;line-height:1.28!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;
+ align-content:center!important;gap:0!important;text-align:left!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982>b{
+ grid-column:1/-1!important;font-size:13px!important;line-height:1.22!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982 :is(.effect982,.price982){
+ grid-column:1!important;grid-row:auto!important;font-size:11px!important;line-height:1.26!important;white-space:normal!important;min-width:0!important;text-align:left!important;justify-self:start!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982:disabled{
+ color:#a79777!important;opacity:.72!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(44px,auto)!important;gap:3px!important;margin:4px 0 0!important;padding:0!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 .more78{
+ display:contents!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id]{
+ grid-area:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ min-width:0!important;min-height:44px!important;height:auto!important;gap:7px!important;padding:5px 9px!important;margin:0!important;
+ text-align:left!important;overflow:visible!important;clip-path:var(--hq1466-cut)!important;
+ color:var(--hq1466-ink)!important;background:var(--hq1466-stock)!important;border:1px solid #725a39!important;box-shadow:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id] svg{
+ display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;margin:0!important;color:#d0b783!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id] b{
+ font:700 13px/1.44 BangDo444,sans-serif!important;letter-spacing:0!important;
+ color:var(--hq1466-ink)!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin:0!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id] span:not(.keyHint59){
+ display:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqMissions{
+ grid-column:1/-1!important;justify-content:center!important;gap:9px!important;min-height:48px!important;
+ background:var(--q14-stud) left 5px center/10px no-repeat,var(--q14-stud) right 5px center/10px no-repeat,var(--q12-paint)!important;border:1px solid #b68b57!important;clip-path:var(--hq1466-cut)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqMissions b{
+ color:#ffe2ad!important;font-size:16px!important;line-height:1.3!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqMissions svg{
+ color:#f6d9a2!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin{
+ padding:5px 7px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:3px!important;
+ background:var(--hq1466-stock)!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin .posters981{
+ display:none!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin small{
+ display:block!important;font:600 10px/1.45 BangDo444,sans-serif!important;
+ color:#d5bc8c!important;background:transparent!important;clip-path:none!important;padding:0!important;white-space:normal!important;
+}
+body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button:focus-visible{
+ outline:2px solid #f0c887!important;outline-offset:-2px!important;
+}
+@media (min-width:720px){
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57){
+  grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;gap:4px 9px!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57{
+  grid-column:2!important;grid-row:1!important;align-self:start!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>.ldProfile{
+  grid-column:2!important;grid-row:2!important;align-self:start!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57{
+  grid-column:1!important;grid-row:1/4!important;align-self:stretch!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78{
+  grid-column:2!important;grid-row:3!important;align-content:stretch!important;grid-template-rows:50px repeat(3,minmax(44px,1fr))!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .stage57.rooms78{
+  height:clamp(220px,42dvh,330px)!important;
+ }
+}
+@media(min-width:1040px) and (min-height:600px){
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id]{
+  justify-content:center!important;text-align:center!important;gap:9px!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id] b{
+  font-size:16px!important;line-height:1.4!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 button[id] svg{
+  width:22px!important;height:22px!important;flex-basis:22px!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;text-align:center!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin small{font-size:12px!important;}
+}
+@media (max-height:440px) and (orientation:landscape){
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .stage57.rooms78{height:170px!important;}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .comm57{min-height:44px!important;}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78{margin-top:0!important;}
+}
+@media (max-height:650px) and (orientation:portrait){
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57){padding:7px!important;}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .stage57.rooms78{height:150px!important;}
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqMissions{min-height:44px!important;}
+}
+}
+}

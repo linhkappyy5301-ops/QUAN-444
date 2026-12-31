@@ -1,0 +1,200 @@
+/* QUẬN 444 • Bảng chiến trường / Hồ sơ phòng ươm
+   Material-only overlay. Native hit geometry, button semantics, live values,
+   focus, cooldown/radial charge, reduced motion and map pixels stay intact.
+   Reuses the current native ink SVG plate and paper fibre (no generated art). */
+@layer readable444 {
+@media (forced-colors:none) {
+html body.u4:not(.ui57-contrast) #app #viewport,
+html body.u4:not(.ui57-contrast) #wire790.air790,
+html body:not(.ui57-contrast) #dialog:has(>.receipt143) {
+ --ch-ink:#0e120d;
+ --ch-bone:#fff0cc;
+ --ch-brass:#bf8b55;
+ --ch-lime:#cce997;
+ --ch-fibre:url("assets/lab-paper444.webp");
+ --ch-native:url("assets/ink-ui444-labplate.svg");
+ --ch-ticket:url("assets/ink-ui444-ticket.svg");
+ --ch-screw:radial-gradient(circle,#2c2015 0 14%,#d4a56b 17% 38%,#75532d 42% 63%,#151612 66% 74%,transparent 77%);
+ --ch-fasteners:var(--ch-screw) left 4px top 4px/7px 7px no-repeat,var(--ch-screw) right 4px top 4px/7px 7px no-repeat,var(--ch-screw) left 4px bottom 4px/7px 7px no-repeat,var(--ch-screw) right 4px bottom 4px/7px 7px no-repeat;
+ --ch-dark:linear-gradient(112deg,#263127ed,#17241ce9 54%,#151d17f0),var(--ch-fibre) center/176px auto repeat;
+ --ch-stock:linear-gradient(107deg,#d2a56be8,#f4d49aef 27%,#e5bc80ee 77%,#c69b61e9),var(--ch-fibre) center/176px auto repeat;
+ --ch-red:linear-gradient(120deg,#ad3b25ed,#6d261be9 79%,#48211aef),var(--ch-fibre) center/176px auto repeat;
+ --ch-gauge-divider:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#100f0b 20% calc(20% + .1px));
+ --ch-rolled:inset 0 0 0 1px #090d0a,inset 0 0 0 3px #9d6d414d,0 2px 0 #0c0d0a;
+ /* Angular cut corners are painted on the plate, not clipped from hit regions. */
+ --ch-corners:linear-gradient(45deg,#0b100d 0 5px,#a77745 5.5px 6.5px,transparent 7px) left bottom/12px 12px no-repeat,linear-gradient(225deg,#0b100d 0 5px,#a77745 5.5px 6.5px,transparent 7px) right top/12px 12px no-repeat;
+}
+/* The gauge is a reagent reader clipped into the native field terminal.
+   Preserve portrait, skin/charge ring, numerical HP, native live fill widths. */
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4 #u4stat,#hud #party .member){
+ background:var(--ch-fasteners),var(--ch-corners),
+   linear-gradient(90deg,transparent 0 21%,#9a714536 21% 22%,#141b18b2 24% 93%,transparent 100%),
+   var(--ch-native) center/100% 100% no-repeat,var(--ch-dark)!important;
+ background-origin:border-box!important;border-color:#c49a64 #81603b #785937 #c19760!important;
+ box-shadow:inset 0 0 0 1px #070b08,inset 0 0 0 2px #c29c643d!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4stat .u4face,#party .member .portrait){
+ background:conic-gradient(#cdeca0 var(--chg,0%),#905c37 0,#e0b577 43%,#7a4e30 70%,#d7aa65)!important;
+ box-shadow:0 0 0 1px #080b07,inset 0 0 0 1px #f7d49a!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4stat .u4lcd,#hud #party .member .bar,#hud #bossbar .bar){
+ background:#0c100c!important;box-shadow:0 1px #c6975978,0 -1px #080a07,inset 0 0 0 1px #191e14!important;
+ border-color:#070b08!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4stat .u4lcd,#hud #party .member .bar,#hud #bossbar .bar)::after{
+ background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#1e160e 20% calc(20% + .1px))!important;
+ box-shadow:inset 0 1px #f6dca846!important;pointer-events:none;
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4hp,#hp){
+ background:linear-gradient(#ffbe84 0 10%,#e4593a 12% 36%,#b32c22 40% 82%,#7e2e20 83%)!important;
+ box-shadow:inset -1px 0 #ffcf93!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4en,#en){
+ background:linear-gradient(#e7ffc4 0 13%,#a2d678 19% 46%,#6d9d4c 49% 79%,#456735 81%)!important;
+ box-shadow:inset -1px 0 #d6f4a4!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4stat .u4name,#party .nameRow,#u4hpTxt){
+ color:var(--ch-bone)!important;font-variant-numeric:tabular-nums;text-shadow:1px 1px #060b07!important;
+}
+/* Pinned, printed evidence tag. Distance and navigator remain the actual
+   native goal. The dark moss arrow is deliberately legible on paper. */
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4pill{
+ background:var(--ch-corners),linear-gradient(90deg,#733b20 0 3px,transparent 3px calc(100% - 3px),#86552c calc(100% - 3px)),var(--ch-stock)!important;
+ background-origin:border-box!important;border-color:#bc8a55 #94613a #7b4926 #c19262!important;
+ box-shadow:inset 0 0 0 1px #76512c67,inset 0 -2px #aa77433d!important;
+ color:#2a2013!important;text-shadow:none!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4pill #u4goal{
+ color:#271e13!important;text-shadow:none!important;font-weight:700!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4pill :is(#u4dist,#u4arrow,.u4chev){
+ color:#294827!important;text-shadow:none!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4gem{
+ color:#fff0ce!important;text-shadow:0 1px #321b11!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .u4gem::before{
+ background:#763c24!important;border-color:#321f14!important;box-shadow:0 0 0 1px #b7894c!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .route67 .here{
+ background:#a23b24!important;box-shadow:none!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest .route67 .past{background:#587d3a!important}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4quest #guideGo60{
+ background:linear-gradient(116deg,#344a2d,#1a3424)!important;border-color:#c9d994!important;color:#f3f8d7!important;
+ box-shadow:inset 0 0 0 1px #182215!important;
+}
+/* Inked switches, sample-cartridge drawers, no clipping or layout changes.
+   Leave skill icons and :before/after, radial cooldowns and contact states. */
+html body.u4:not(.ui57-contrast) #app #viewport :is(#u4 #u4top #u4menu,#u4 #u4more,#u4 #u4info,#u4 #u4edge,#gamebar #scan,#gamebar .inventory,#gamebar #overload,#ldEffects,#prompt,#q4Pill){
+ background:var(--ch-corners),var(--ch-dark)!important;
+ border-color:#bb8f5a!important;color:var(--ch-bone)!important;
+ box-shadow:var(--ch-rolled)!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #u4top #u4run{
+ background:var(--ch-corners),var(--ch-red)!important;
+ border-color:#d39365!important;color:var(--ch-bone)!important;box-shadow:var(--ch-rolled)!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:is(#q4skill0,#q4skill1,#q4dossierBtn){
+ --ch-v:var(--v59-ink,#d8b178);
+ background:var(--ch-fasteners),var(--ch-corners),
+  linear-gradient(135deg,color-mix(in srgb,var(--ch-v) 37%,#17251c) 0 7%,transparent 7% 92%,#96704550 92%),
+  var(--ch-dark)!important;
+ border-color:color-mix(in srgb,var(--ch-v) 60%,#ad8150)!important;border-radius:2px 9px!important;
+ box-shadow:var(--ch-rolled)!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59[data-verb=locked]{
+ background:var(--ch-corners),linear-gradient(135deg,#3f4034e8,#1d231be9),var(--ch-fibre) center/176px auto repeat!important;
+ border-color:#867557!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #u4 #q4skills button.v59:is([data-verb=ready],[data-verb=low],[data-verb=cool])::after{
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#10170f 25% calc(25% + .1px)),linear-gradient(to right,var(--v59-meter) var(--v59-fill),#2b382c var(--v59-fill))!important;
+ box-shadow:0 1px #0e130a!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button.u4b{
+ --ch-disc1:#4e5233;--ch-disc2:#172b20;
+ background:radial-gradient(circle at 50% 50%,transparent 0 58%,#171b16 59% 63%,transparent 64%),
+   radial-gradient(circle at 48% 27%,var(--ch-disc1),var(--ch-disc2) 72%),var(--ch-fibre) center/112px auto repeat,var(--foil95)!important;
+ background-origin:padding-box,padding-box,padding-box,border-box!important;
+ background-clip:padding-box,padding-box,padding-box,border-box!important;
+ border:2px solid #ad7c47!important;
+ box-shadow:inset 0 0 0 2px #111610,inset 0 0 0 3px #c4945d68,0 2px 0 #0d110d!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4attack:not(.reloading64){
+ --ch-disc1:#cd5633;--ch-disc2:#5d1d17;
+ border-color:#edb56e!important;box-shadow:inset 0 0 0 2px #341611,inset 0 0 0 4px #b7643e,0 0 0 1px #0d100b,0 2px #0d100b!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button:is(#u4dash,#u4act,#u4over){
+ --ch-disc1:#557342;--ch-disc2:#163628;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button#u4over:is(.ready,.active),
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4.ctx #u4cluster button#u4act{
+ border-color:#cbf093!important;box-shadow:inset 0 0 0 2px #21452d,0 0 0 1px #c4ea8e,0 2px #0b150d!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4cluster button.u4b:is(:active,.pressed){
+ box-shadow:inset 0 0 0 3px #f5daa1,0 2px #0d100b!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4ring{
+ background:radial-gradient(closest-side,#151e18d9 0 45%,#917344b4 46% 48%,#17241bae 49% 75%,#171d14a8 76% 80%,#b68b55cb 81% 84%,#1e2319d6 85% 91%,#b78e59c2 92% 94%,transparent 95%)!important;
+}
+html body.u4touch:not(.ui57-contrast) #app #viewport #u4 #u4stick .u4knob{
+ background:radial-gradient(circle at 48% 32%,#4f613b,#1f3020 59%,#08120b)!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #hud #bossbar{
+ background:var(--ch-fasteners),var(--ch-corners),var(--ch-red)!important;border-color:#c58658!important;
+ box-shadow:var(--ch-rolled)!important;
+}
+html body.u4:not(.ui57-contrast) #wire790.air790{
+ background:var(--ch-corners),linear-gradient(105deg,var(--bg790),#222b1ef0 38%,#111b14ed 82%),var(--ch-fibre) center/176px auto repeat!important;
+ border-color:var(--ink790,#ddb67e) #91683e #835335!important;
+}
+html body.u4:not(.ui57-contrast) #wire790.air790>div{
+ background:linear-gradient(110deg,var(--bg790),#243325)!important;
+}
+html body.u4:not(.ui57-contrast) #app #viewport #notice{
+ background:linear-gradient(94deg,#1a2118ed,#131a13ee),var(--ch-fibre) center/176px auto repeat!important;
+ color:var(--ch-bone)!important;border-left:3px solid #cba269!important;text-shadow:0 1px #090c07!important;
+}
+/* Result receipt is a separate stamp-and-stock ledger, not a combat overlay.
+   Native responsive layout and button DOM remain unchanged. */
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt143):not(.hidden){
+ background:var(--ch-fasteners),var(--ch-corners),var(--ch-dark)!important;
+ border-color:#c29b66 #a57a4c #805630!important;box-shadow:var(--ch-rolled)!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt143 header.outcome444{
+ background:linear-gradient(90deg,#293725ee,#1f2b1fe9),var(--ch-fibre) center/176px auto repeat!important;
+ border-color:#a57f4c!important;box-shadow:inset 0 -1px #9c77473b!important;color:var(--ch-bone)!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt143 :is(.grade444,.loot143){
+ background:var(--ch-corners),var(--ch-stock)!important;border-color:#aa7d45!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt143 .grade444 :is(b,span),
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt143 .loot143 :is(strong,span){
+ color:#59291a!important;text-shadow:none!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt143 :is(.level143,.goal143,.lesson143,.scoreHint444,.rewardUse444,.petLoot444){
+ background:var(--ch-dark)!important;border-color:#9c7745!important;color:var(--ch-bone)!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog .receipt143 .level143>i>i{
+ background:repeating-linear-gradient(112deg,transparent 0 7px,#52703c50 7px 8px),#bedb83!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt143)>.actions75>button{
+ background:var(--ch-corners),var(--ch-dark)!important;border-color:#bb8b55!important;
+ box-shadow:var(--ch-rolled)!important;color:var(--ch-bone)!important;
+}
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt143)>.actions75>button.primary{
+ background:var(--ch-corners),var(--ch-red)!important;border-color:#e4a56b!important;
+ box-shadow:inset 0 0 0 1px #38160e,inset 0 0 0 3px #bb674340!important;
+}
+/* Prior landscape receipt buttons were 43px (one below touch minimum).
+   Give native controls three extra px without changing the action order. */
+@media (orientation:landscape) and (max-height:500px){
+ html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt143)>.actions75>button{
+  min-height:46px!important;
+ }
+}
+html body:not(.ui57-contrast) #app #overlay #dialog:has(>.receipt143) .report143 summary{
+ color:#ebcc8c!important;border-color:#a9804e!important;
+}
+}
+}

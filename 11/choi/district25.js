@@ -1002,7 +1002,12 @@ function draw(t){if(!player)return;q444MusicTick(t);globalThis.Q90Lens?.begin();
  globalThis.QEpicFight?.paint?.();
  globalThis.Q90Lens?.finish(t);globalThis.Q18Duy?.hud(ctx);globalThis.Q27Skins?.hud(ctx);
  for(let s of slash){let q=pr(s.x,s.y,4),progress=1-s.t/s.max,r=s.r*(.28+progress*.72);ctx.save();ctx.globalAlpha=s.t/s.max;ctx.strokeStyle=s.color;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(q[0],q[1],r,r*.61,0,0,7);ctx.stroke();ctx.restore()}
- for(let p of projectiles){let q=pr(p.x,p.y,p.z);ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}for(let p of particles){let q=pr(p.x,p.y,p.z);ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
+ // Cull only paint commands, never physics or hitboxes. The margin covers
+ // the largest native glow, recoil, and edge antialiasing. Large epic beams
+ // remain in QEpicFight.paint() above (their endpoints can both be offscreen).
+ const visibleFX=(q,pad)=>q[0]>=-pad&&q[0]<=VW+pad&&q[1]>=-pad&&q[1]<=VH+pad;
+ for(let p of projectiles){let q=pr(p.x,p.y,p.z);if(!visibleFX(q,96))continue;ctx.fillStyle=p.color;ctx.fillRect(q[0]-3,q[1]-2,6,4);light(q[0],q[1],12,p.color+'66')}
+ for(let p of particles){let q=pr(p.x,p.y,p.z);if(!visibleFX(q,96+Math.max(0,p.size||0)))continue;ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;ctx.fillRect(q[0],q[1],p.size,p.size)}ctx.globalAlpha=1;
  if(globalThis.Q4Street){globalThis.Q4Street.weather(t);globalThis.Q81Scenery?.weather(t)}
  else {ctx.fillStyle=stage?'#8cc4b732':'#d0c8cc35';for(let i=0;i<75;i++){let x=(i*137.8+t*(18+i%5*3))%VW,y=(i*73.7+t*(95+i%7*6))%VH;ctx.fillRect(x,y,1,4)}}
  if(!globalThis.Q73Quay?.grade()){let v=ctx.createRadialGradient(VW*.5,VH*.55,145,VW*.5,VH*.55,VW*.62);v.addColorStop(0,'transparent');v.addColorStop(1,'#02040d82');ctx.fillStyle=v;ctx.fillRect(0,0,VW,VH);}

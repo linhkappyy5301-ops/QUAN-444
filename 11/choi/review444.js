@@ -4,7 +4,29 @@
  const fresh=()=>({v:1,rev:0,mine:null,nu:0,pets:[],following:null,receipts:[],skinClaims:[],skillUses:[],photo:null,shipper:null,petGrants:{},petSkillDays:{}});
  const ownsNew=(x,id)=>Object.hasOwn(newPets,id)&&x?.petGrants?.[id]===newPets[id];
  const dayKey=()=>{const t=G.Q72Life?.read?.();return Number.isInteger(t?.week)&&t.week>=1&&Number.isInteger(t.slot)&&t.slot>=0&&t.slot<=14?t.week+':'+Math.min(6,Math.floor(t.slot/2)):null};
- function photoProofs(photo){return Object.entries(photo?.receipts||{}).filter(([key,r])=>r?.event==='photo.evidence'&&typeof r.proof==='string'&&r.proof.length>0&&['cua-kim-sat','ma-ao-mua','ho-kim-giay'].includes(r.subject)&&key==='photo444/'+r.subject+(r.rare===true?'/rare':'/base'))}
+ // Shared delivery evidence. The two activity ports may use different
+ // simulations, but a single island slot admits at most one new shift.
+ // Only proven direct food deliveries count; no retrospective rewards.
+ function directRiceTurns(shipper=LD.review444?.shipper){
+  const logs=new Set((shipper?.log||[]).filter(x=>x&&typeof x.id==='string').map(x=>x.id));
+  return [...new Set(Array.isArray(shipper?.riceTurns)?shipper.riceTurns:[])].filter(id=>typeof id==='string'&&/^shipper444:\d+:\d+$/.test(id)&&logs.has(id))
+ }
+ function deliveryRice(){return (Number.isSafeInteger(LD.ship99?.rice)&&LD.ship99.rice>=0?LD.ship99.rice:0)+directRiceTurns().length}
+ function deliveryBlock(port){
+  const life=G.Q72Life?.read?.();if(!life)return '';
+  const id='shipper444:'+life.week+':'+life.slot,turn=life.week*16+life.slot;
+  if(port==='direct'){
+   const a=LD.ship99;
+   if(a&&!a.paid)return 'Ca đang dở trong phố';
+   if(a?.paid&&a.turn>=turn)return 'Đã chốt ca ở phố buổi này'
+  }else if(port==='native'){
+   const a=LD.review444?.shipper;
+   if(a?.phase==='plan'||a?.phase==='street')return 'Ca đang dở ở Kiếm việc làm';
+   if(a?.log?.some(x=>x.id===id))return 'Đã chốt ca ở Kiếm việc làm buổi này'
+  }
+  return ''
+ }
+ function photoProofs(photo){return Object.entries(photo?.receipts||{}).filter(([key,r])=>r?.event==='photo.evidence'&&typeof r.proof==='string'&&r.proof.length>0&&(['cua-kim-sat','ma-ao-mua','ho-kim-giay'].includes(r.subject)||r.rare===true&&['long-mach','long-mach-con','map-loc'].includes(r.subject))&&key==='photo444/'+r.subject+(r.rare===true?'/rare':'/base'))}
  function petProgress(id){
   if(id==='u-mua')return {ready:LD.ben444?.garden?.seen===true,text:LD.ben444?.garden?.seen===true?'Đã tạo biến dị':'Tạo biến dị một luống trong vườn'};
   if(id==='muc-am-ban'){const count=new Set(photoProofs(LD.review444?.photo).map(([,r])=>r.subject)).size;return {ready:count>=2,text:Math.min(2,count)+'/2 dị thể khác nhau có ảnh đã nộp Dũng'}}
@@ -27,7 +49,16 @@
  const following=()=>{const id=LD.review444?.following;return has(id)?id:LD.ben444?.pet===3&&LD.ben444?.garden?.follow?'ca-bong-kinh':null};
  function commitPatch(fields){
   try{if(Q98Save.local.getItem(ldKey11)!==ldLast11)return false}catch{return false}
-  if(!fields||Object.keys(fields).some(k=>!['review444','ben444','coins','crystals','trust','ship99','bike99','pho143'].includes(k)))return false;
+  if(!fields||Object.keys(fields).some(k=>!['review444','ben444','coins','crystals','trust','ship99','bike99','pho143','specimenSpent'].includes(k)))return false;
+  if('specimenSpent' in fields){
+   const n=fields.specimenSpent,old=LD.specimenSpent||{};
+   if(!n||typeof n!=='object'||Array.isArray(n))return false;
+   for(const id of new Set([...Object.keys(old),...Object.keys(n)])){
+    if(!/^[a-z0-9_-]{1,80}$/i.test(id)||['constructor','prototype','__proto__'].includes(id))return false;
+    const prev=old[id]||0,next=n[id]||0,delta=next-prev;
+    if(!Number.isSafeInteger(next)||next<prev||delta>0&&(!G.Q78Album||G.Q78Album.available(id)<delta))return false;
+   }
+  }
   if('ship99' in fields&&!G.QShip99?.valid(fields.ship99))return false;
   if('bike99' in fields&&!G.QBike99?.valid(fields.bike99))return false;
   if('pho143' in fields&&!G.QPho143?.validDistrict(fields.pho143))return false;
@@ -75,5 +106,5 @@
  const artPreview=true;const nuImage=new Image();if(artPreview)nuImage.src='review444/nu.png';
  function drawNu(c,x,y,heroHeight,dir,moving,ms){if(!artPreview||!nuImage.complete||!nuImage.naturalWidth)return;const base=dir<0?18:0,frame=moving?base+2+Math.floor(ms/110)%6:base+(Math.floor(ms/3210)%2),k=heroHeight*.22/154;c.save();c.translate(x,y);c.drawImage(nuImage,frame%6*384,Math.floor(frame/6)*224,384,224,-192*k,-200*k,384*k,224*k);c.restore()}
 
- G.QReview444=Object.freeze({snapshot,following,commitPatch,change,nu,follow,claimPet,petProgress,dayKey,canReprint,reprintPhoto,benefits,price,skill,drawNu,artPreview,wallet:()=>({coins:LD.coins,crystals:LD.crystals}),cityLots:()=>clone(G.QPho143?.read()||LD.pho143?.lots||[]),registry:Object.freeze([{id:'nu',name:'Nu',kind:'đồng hành',role:'exploration',skillId:'mat-meo',skillName:'Mắt mèo',skillEffect:'Gợi ý hướng tới vật kỷ niệm còn ẩn, một lần mỗi ca ghé khu',origin:'Nhiệm vụ phố không chiến đấu',art:'Duy duyệt tạo hình Nu, chờ duyệt build',sale:false},{id:'ca-bong-kinh',name:'Cá bóng kính',kind:'đồng hành',role:'garden',skillId:'tuoi-nam',skillName:'Tưới nấm',skillEffect:'Cá trưởng thành phụ chăm vườn; dùng hook B',origin:'Ảnh và ươm ở Bến Hàm Cá',sale:false},{id:'u-mua',name:'Ú Mưa',role:'garden',skillId:'hung-suong',skillName:'Hứng sương',origin:'Tạo biến dị một luống trong vườn',skillEffect:'Tưới Nấm mang không cần bình · một lần mỗi ngày trong game',asset:'review444/rain.json',sale:false},{id:'muc-am-ban',name:'Mực Âm Bản',role:'specimen',skillId:'in-bong',skillName:'In bóng',origin:'Nộp ảnh của 2 dị thể khác nhau cho Dũng',skillEffect:'+1 tiêu bản mỗi ngày trong game khi nộp hoặc in bóng ảnh hợp lệ mới chụp',asset:'review444/negative.json',sale:false},{id:'ham-sap',name:'Hàm Sập',role:'combat',skillId:'khien-song-sat',skillName:'Khiên song sắt',origin:'Khai thác 3 mạch khoáng ở Bơm 08',skillEffect:'Giảm 10% một đòn trúng trong kèo PvE thông thường',asset:'review444/gate.json',sale:false},{id:'long-mach-con',name:'Long Mạch Con',role:'mount',lengthM:3.5,rideable:true,terrain:'land-wide',sale:false,skillId:'luot-dia-mach',skillName:'Lướt địa mạch',skillEffect:'Cưỡi đi nhanh trên đường rộng · báo vùng nguy hiểm khi đi săn',status:'Art đã duyệt · mở lần đầu thắng Long Mạch S'},{id:'map-loc',name:'Mập Lọc',role:'mount',lengthM:3,rideable:true,terrain:'water',sale:false,status:'Art đã duyệt · chưa mở điều kiện nhận hoặc đường nước'}]),skinRoutes:Object.freeze(['photo','garden','delivery','relationship','exploration'])});
+ G.QReview444=Object.freeze({snapshot,directRiceTurns,deliveryRice,deliveryBlock,following,commitPatch,change,nu,follow,claimPet,petProgress,dayKey,canReprint,reprintPhoto,benefits,price,skill,drawNu,artPreview,wallet:()=>({coins:LD.coins,crystals:LD.crystals}),cityLots:()=>clone(G.QPho143?.read()||LD.pho143?.lots||[]),registry:Object.freeze([{id:'nu',name:'Nu',kind:'đồng hành',role:'exploration',skillId:'mat-meo',skillName:'Mắt mèo',skillEffect:'Gợi ý hướng tới vật kỷ niệm còn ẩn, một lần mỗi ca ghé khu',origin:'Nhiệm vụ phố không chiến đấu',art:'Duy duyệt tạo hình Nu, chờ duyệt build',sale:false},{id:'ca-bong-kinh',name:'Cá bóng kính',kind:'đồng hành',role:'garden',skillId:'tuoi-nam',skillName:'Tưới nấm',skillEffect:'Cá trưởng thành phụ chăm vườn; dùng hook B',origin:'Ảnh và ươm ở Bến Hàm Cá',sale:false},{id:'u-mua',name:'Ú Mưa',role:'garden',skillId:'hung-suong',skillName:'Hứng sương',origin:'Tạo biến dị một luống trong vườn',skillEffect:'Tưới Nấm mang không cần bình · một lần mỗi ngày trong game',asset:'review444/rain.json',sale:false},{id:'muc-am-ban',name:'Mực Âm Bản',role:'specimen',skillId:'in-bong',skillName:'In bóng',origin:'Nộp ảnh của 2 dị thể khác nhau cho Dũng',skillEffect:'+1 tiêu bản mỗi ngày trong game khi nộp hoặc in bóng ảnh hợp lệ mới chụp',asset:'review444/negative.json',sale:false},{id:'ham-sap',name:'Hàm Sập',role:'combat',skillId:'khien-song-sat',skillName:'Khiên song sắt',origin:'Khai thác 3 mạch khoáng ở Bơm 08',skillEffect:'Giảm 10% một đòn trúng trong kèo PvE thông thường',asset:'review444/gate.json',sale:false},{id:'long-mach-con',name:'Long Mạch Con',role:'mount',lengthM:3.5,rideable:true,terrain:'land-wide',sale:false,skillId:'luot-dia-mach',skillName:'Lướt địa mạch',skillEffect:'Cưỡi đi nhanh trên đường rộng · báo vùng nguy hiểm khi đi săn',status:'Art đã duyệt · mở lần đầu thắng Long Mạch S'},{id:'map-loc',name:'Mập Lọc',role:'mount',lengthM:3,rideable:true,terrain:'water',sale:false,status:'Art đã duyệt · chưa mở điều kiện nhận hoặc đường nước'}]),skinRoutes:Object.freeze(['photo','garden','delivery','relationship','exploration'])});
 })();

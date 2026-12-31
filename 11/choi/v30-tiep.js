@@ -84,10 +84,12 @@
  const money=n=>G.QTien999?.money(n)||n+' xu';
  function paint(b,swap){
   const st=state(),c=hand[at];
-  if(st==='pay'||st==='home'||!c){b.innerHTML='<b>'+(st==='pay'?'Nhận công tuần':'Về đảo')+'</b><small>'+(st==='pay'?'Đủ 4 dấu rồi':'Chọn kèo ở đảo')+'</small>';swap.hidden=true;return}
-  b.innerHTML='<i class="hang30b rank'+c.rank+'">'+c.rank+'</i><b>'+(st==='week'?'Tuần mới →':'Kèo tiếp →')+'</b><small></small>';
+  if(st==='pay'||st==='home'||!c){b.innerHTML='<b>'+(st==='pay'?'Nhận công tuần':'Về đảo')+'</b><small>'+(st==='pay'?'Đủ 4 dấu rồi':'Chọn kèo ở đảo')+'</small>';b.removeAttribute('aria-label');swap.hidden=true;return}
+  b.innerHTML='<i class="hang30b rank'+c.rank+'">'+c.rank+'</i><b></b><small></small>';
+  b.querySelector('b').textContent=(st==='week'?'Tuần mới · ':'')+c.title+' ›';
   b.lastChild.textContent='1 buổi · +'+money(c.coins)+' · '+c.xp+' XP';
   b.title=c.title+' · 1 buổi';
+  b.setAttribute('aria-label','Kèo tiếp: '+c.title+' · '+b.lastChild.textContent);
   swap.hidden=hand.length<2;
  }
  function attach(receipt){

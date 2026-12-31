@@ -5,10 +5,14 @@
  if(typeof document==='undefined'||!document.defaultView)return;
  try {
   // Separate local namespace for the four-week draft, never the live save.
-  const fresh=new URLSearchParams(location.search).get('fresh')==='1'||window.top!==window;
+  const params=new URLSearchParams(location.search);
+  const validTrial=/^[a-z0-9-]{1,48}$/i.test(params.get('trial')||'');
+  // An incorrectly copied trial identifier must never fall back to the regular save.
+  const fresh=params.get('fresh')==='1'||window.top!==window||params.has('trial')&&!validTrial;
+  const trial=!fresh&&validTrial?params.get('trial'):'';
   let volatile=fresh;
   for(const key of ['localStorage','sessionStorage']){
-   const prefix='mvs-10.25/',map=new Map();
+   const prefix=trial?'mvs-trial-'+trial+'/':'mvs-10.25/',map=new Map();
    let backing=null;
    if(!fresh)try{
      const api=window[key];
@@ -26,6 +30,7 @@
    if(window[key]!==facade)throw Error('Storage not isolated');
   }
   window.Q25Volatile=volatile;
+  window.Q444Trial=trial;
   window.V10Preview=true;
   window.V10Private=document.currentScript.hasAttribute('data-art');
   if(window.V10Private)document.documentElement.setAttribute("data-masters","");
@@ -33,7 +38,7 @@
   // The preview is always a new guest. Never bring a public playtest token here.
   // Keep the build on reload so an older cached guest page cannot reload old scripts.
   const build=new URL(document.currentScript.src).searchParams.get('v');
-  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+'?khach=1'+(build?'&v='+encodeURIComponent(build):'')+(fresh?'&fresh=1':'')+(new URLSearchParams(location.search).get('touch')==='1'?'&touch=1':''));
+  if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+'?khach=1'+(build?'&v='+encodeURIComponent(build):'')+(trial?'&trial='+encodeURIComponent(trial):fresh?'&fresh=1':'')+(new URLSearchParams(location.search).get('touch')==='1'?'&touch=1':''));
  } catch(error){
   window.stop();
   document.open();document.write('<meta charset="utf-8"><p>Không thể tách dữ liệu thử. Hãy dùng trình duyệt khác.</p>');document.close();

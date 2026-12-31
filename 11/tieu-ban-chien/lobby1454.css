@@ -1,0 +1,146 @@
+/* Tiêu Bản Chiến 14.5.4: a single native battle camera plate, a physical
+   specimen ledger. All surfaces, fonts, portraits and fixtures are original
+   Q444 assets, no separate invented environment. Scoped to HOME only. */
+#app>.man.homeCinema444{
+ --ledger-ink:#ede1b9;--ledger-muted:#c9c6a0;--ledger-edge:#8a6844;--ledger-rust:#c85837;
+ padding:0 max(10px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))!important;
+ background:linear-gradient(150deg,#22271dcc,#141812f0 70%),url(../choi/assets/hem/grit.webp)!important;
+ color:var(--ledger-ink);scrollbar-width:thin;
+}
+#app>.man.homeCinema444 .homeBar444{min-height:48px;padding-top:env(safe-area-inset-top);flex:none;border-bottom:1px solid #6f583a}
+#app>.man.homeCinema444 .homeBody444{width:min(100%,1120px);display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch;justify-content:start}
+#app>.man.homeCinema444 .homeIntro444{
+ display:flex;flex-direction:column;position:relative;overflow:hidden;flex:none;
+ height:auto!important;min-height:0;max-height:none!important;margin:0 0 10px!important;
+ border:1px solid #927044!important;border-top:0!important;border-bottom:3px solid #a65c36!important;
+ padding:0!important;background:#141a12;isolation:isolate
+}
+#app>.man.homeCinema444 .homeBill444{
+ position:relative!important;inset:auto!important;order:-1;z-index:5;
+ padding:12px 13px 9px!important;background:linear-gradient(110deg,#181c15,#25271b 59%,#1a2017);
+ border-bottom:1px solid #94724477;pointer-events:none;text-shadow:1px 2px #100f09
+}
+#app>.man.homeCinema444 .homeKicker444{font-size:10px!important;letter-spacing:.16em!important;color:#c9d68b}
+#app>.man.homeCinema444 .homeTitle444{font-size:clamp(34px,8.7vw,49px)!important;line-height:1.03;margin:0 0 2px!important;color:#ede3bf!important;letter-spacing:-.035em!important}
+#app>.man.homeCinema444 .homeTitle444 em{color:#ed7950!important}
+#app>.man.homeCinema444 .homeBill444 p{font-size:12px!important;margin:3px 0 0;color:#c8c6a1!important}
+#app>.man.homeCinema444 .homeStage444{
+ position:relative!important;inset:auto!important;flex:none;width:100%;height:auto!important;
+ aspect-ratio:16/9;min-height:0!important;max-height:none!important;overflow:hidden;margin:0;
+}
+#app>.man.homeCinema444 .homeStage444 .stageScene444{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center!important;opacity:1;z-index:1;
+}
+#app>.man.homeCinema444 .homeStage444::before{content:none}
+#app>.man.homeCinema444 .homeStage444::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border:0;background:linear-gradient(0deg,#13190ee6 0,transparent 22%,transparent 86%,#12170f30 100%)!important}
+#app>.man.homeCinema444 .stageSig444,#app>.man.homeCinema444 .stageReplay444{
+ position:absolute;bottom:8px;font-size:10px!important;line-height:1.1;z-index:4;
+ background:none!important;white-space:nowrap;color:#f4dfae!important;letter-spacing:.02em!important;text-shadow:0 2px 3px #090b08;
+ padding:0!important;border:0!important
+}
+#app>.man.homeCinema444 .stageSig444{right:10px}
+#app>.man.homeCinema444 .stageReplay444{left:10px;color:#ecbd8c!important;font-size:9px!important;letter-spacing:.09em!important}
+#app>.man.homeCinema444 .homePlay444{
+ gap:9px!important;padding:0 0 7px!important;background:none!important;border:0!important;
+}
+#app>.man.homeCinema444 .homeDeck444{
+ position:relative;display:block;padding:10px 10px 7px!important;background:linear-gradient(160deg,#2c3124,#20241b 55%,#191e16);
+ border:1px solid #7f704b!important;border-top:2px solid #b2915e!important;box-shadow:inset 0 0 0 3px #141711;
+}
+#app>.man.homeCinema444 .homeDeckInfo444{gap:5px}
+#app>.man.homeCinema444 .homeDeckInfo444>small,#app>.man.homeCinema444 .homeArena444>small{
+ font-size:12px!important;letter-spacing:.10em!important;color:#dcc69c!important;
+}
+#app>.man.homeCinema444 .homeTeamPick444{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;margin:0;
+}
+#app>.man.homeCinema444 .homeTeamPick444 button{
+ min-height:96px!important;height:clamp(98px,15dvh,130px)!important;width:100%;border:0!important;background:none!important;
+}
+#app>.man.homeCinema444 .homeTeamPick444 button::before{
+ inset:0 0 6px;clip-path:none;border:1px solid #695d39!important;border-image:none!important;
+ background:linear-gradient(155deg,#312c20,#1a2219 85%)!important;box-shadow:inset 0 0 0 3px #141a13!important;
+}
+#app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]::before{
+ background:linear-gradient(145deg,#5b6437,#32442a 70%)!important;border:1px solid #c4d487!important;box-shadow:inset 0 0 0 3px #293526,inset 0 0 16px #c0d17a55!important;
+}
+#app>.man.homeCinema444 .homeTeamPick444 button img{height:calc(100% - 25px)!important;top:1px;object-position:center bottom;filter:brightness(.92)}
+#app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true] img{filter:drop-shadow(0 2px 3px #10150b)!important}
+#app>.man.homeCinema444 .homeTeamPick444 button span{
+ height:31px;left:1px;right:1px;background:url(asset/khung/nut.webp) center/100% 100% no-repeat!important;
+ font-size:15px!important;line-height:1.1;text-shadow:0 2px #15190f;color:#f0dcaf!important;
+}
+#app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true] span{
+ background:url(asset/khung/nut-xanh.webp) center/100% 100% no-repeat!important;color:#f0f6c9!important
+}
+#app>.man.homeCinema444 .homeIdentity444{border-bottom:0;padding:2px 0 0;gap:10px;align-items:baseline}
+#app>.man.homeCinema444 .homeIdentity444 strong{font-size:20px!important;color:#f2dfad!important;line-height:1.08;white-space:normal}
+#app>.man.homeCinema444 .homeIdentity444 p{font-size:12px!important;color:#d1d5a4!important;max-width:47%;text-align:right}
+#app>.man.homeCinema444 .homeMatch444{display:flex;flex-direction:column;gap:9px!important}
+#app>.man.homeCinema444 .homeAlt444{display:flex;flex-direction:column;gap:8px;border:0!important;padding:0!important}
+#app>.man.homeCinema444 .homeArena444{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:5px 10px;padding:0 2px;align-items:center
+}
+#app>.man.homeCinema444 .homeArena444 > small{grid-column:1/-1}
+#app>.man.homeCinema444 .homeArena444 select{
+ height:48px!important;background:url(asset/khung/nut.webp) center/100% 100% no-repeat!important;
+ border:none!important;box-shadow:none!important;color:#f0d6a2!important;padding:0 15px!important;text-align:left;font-size:18px!important;
+}
+#app>.man.homeCinema444 #arenaNote444{max-width:115px;color:#d5c693!important;font-size:12px!important;line-height:1.12}
+#app>.man.homeCinema444 .homeStart444{
+ min-height:55px!important;max-width:none!important;justify-content:center!important;
+ gap:13px!important;padding:6px 24px 10px!important;background:none!important;
+ border:0!important;border-image:url(asset/khung/a-het.webp) 65 102 65 102 fill/16px 42px!important;
+ color:#fff0c7!important;font-size:21px!important;line-height:1.03!important;
+ clip-path:none!important;box-shadow:none!important;text-shadow:1px 2px #301a0e;
+}
+#app>.man.homeCinema444 .homeAlt444 .homeStart444{border-image-source:url(asset/khung/nut-do.webp)!important;font-size:19px!important}
+#app>.man.homeCinema444 .homeStart444 i{color:#fff0c7!important}
+#app>.man.homeCinema444 .homeTraining444{font-size:12px!important;text-align:center}
+#app>.man.homeCinema444 .homeUtility444{
+ border-top:1px solid #9b7544!important;border-bottom:1px solid #7c6545;padding:7px 0!important;gap:2px
+}
+#app>.man.homeCinema444 .homeUtility444 button:nth-child(n){
+ min-height:54px!important;min-width:0!important;font-size:12px!important;line-height:1.12!important;gap:3px!important;
+ color:#ebdcb0!important;white-space:normal!important;
+}
+#app>.man.homeCinema444 .homeUtility444 button::before{display:none!important}
+#app>.man.homeCinema444 .homeUtility444 svg{width:24px;height:24px;color:#eccb8c}
+#app>.man.homeCinema444 .homeInfo444{
+ display:block;padding:9px 10px 10px!important;background:linear-gradient(145deg,#2c2c1f,#1c2319);
+ border:1px solid #6c6141!important;border-left:3px solid #b6bd79!important;
+}
+#app>.man.homeCinema444 .homeInfo444 h2{margin:0 0 5px;font:700 16px/1.08 var(--ink444-display);color:#d9dfaa}
+#app>.man.homeCinema444 .homeInfo444 p{font-size:13px!important;color:#ddd6b2!important;margin:3px 0!important;line-height:1.27}
+@media(min-aspect-ratio:1/1){
+ #app>.man.homeCinema444 .homeBody444{
+  display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:clamp(14px,2vw,32px)!important;padding-top:12px;align-items:start;
+ }
+ #app>.man.homeCinema444 .homeIntro444{border-top:1px solid #927044!important}
+ #app>.man.homeCinema444 .homeBill444{padding:19px 18px 13px!important}
+ #app>.man.homeCinema444 .homeTitle444{font-size:clamp(36px,4.8vw,64px)!important}
+ #app>.man.homeCinema444 .homeStage444{aspect-ratio:16/10}
+ #app>.man.homeCinema444 .homeTeamPick444 button{height:clamp(90px,16dvh,126px)!important}
+}
+@media(max-width:350px) and (max-aspect-ratio:1/1){
+ #app>.man.homeCinema444 .homeTitle444{font-size:30px!important}
+ #app>.man.homeCinema444 .homeTeamPick444 button{height:92px!important;min-height:92px!important}
+ #app>.man.homeCinema444 .homeArena444 select{font-size:15px!important;padding-inline:9px!important}
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(n){font-size:11px!important}
+}
+/* Continuous hero composition: type is inked over the upper environment,
+   not a separate generic header. The actual fighting floor remains clear. */
+#app>.man.homeCinema444 .homeIntro444{display:block;aspect-ratio:1.50;position:relative;background:#151b11}
+#app>.man.homeCinema444 .homeStage444{position:absolute!important;inset:0!important;aspect-ratio:auto!important;height:100%!important}
+#app>.man.homeCinema444 .homeStage444 .stageScene444{object-position:center bottom!important}
+#app>.man.homeCinema444 .homeStage444::after{
+ background:linear-gradient(0deg,#10160dd9 0,transparent 16%),linear-gradient(180deg,#13180fba 0%,#13180f75 15%,transparent 47%),linear-gradient(125deg,#13180f80 0%,transparent 30%)!important
+}
+#app>.man.homeCinema444 .homeBill444{
+ position:absolute!important;inset:0 0 auto!important;background:none!important;border:0!important;
+ padding:13px 12px 0!important;text-shadow:1px 2px #100f09,0 1px 8px #10120a
+}
+@media(min-aspect-ratio:1/1){
+ #app>.man.homeCinema444 .homeIntro444{aspect-ratio:1.38}
+ #app>.man.homeCinema444 .homeBill444{padding:18px 17px 0!important}
+}

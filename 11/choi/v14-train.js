@@ -26,7 +26,7 @@
  }
  #train14 button:focus-visible{outline:3px solid #fff1aa;outline-offset:3px}
  #train14 .skip14{position:absolute;right:var(--side);top:max(env(safe-area-inset-top),2.4vh);
-   padding:0 .74em;gap:.45em;background:#120e0cee;border:1px solid #b38657;box-shadow:inset 0 0 0 3px #391f17}
+   padding:.35em .74em;gap:.45em;max-width:calc(100% - 2 * var(--side));background:#120e0cee;border:1px solid #b38657;box-shadow:inset 0 0 0 3px #391f17}
  #train14 .skip14:hover{background:#752818}
  #train14 .skip14 i{font:inherit;color:#f4b572}
  #train14 .brief14{position:absolute;top:max(env(safe-area-inset-top),2.2vh);left:var(--side);
@@ -39,14 +39,14 @@
  #train14.finished14 canvas.sample14{display:none}
  #train14 .speaker14 canvas{position:relative;inset:auto;width:clamp(75px,21vh,228px)!important;
    height:auto!important;aspect-ratio:1;flex:none;mix-blend-mode:screen}
- #train14 .speaker14 article{flex:1;max-width:23em;padding:.36em .4em .52em .5em;
+ #train14 .speaker14 article{flex:1;max-width:23em;min-width:0;padding:.45em .62em .65em .65em;
    background:linear-gradient(101deg,#0e0c08ed,#100c0bcc 78%,#120c0800);
-   clip-path:polygon(0 5%,79% 0,100% 6%,98% 90%,4% 100%,1% 77%)}
+   clip-path:polygon(0 0,96% 0,100% 12%,100% 99%,3% 100%,0 83%)}
  #train14 .voice14{display:flex;align-items:center;gap:.6em;margin-bottom:.2em}
- #train14 .voice14 span{font:400 1.22em/1.2 var(--title)!important;color:#fff5de!important}
+ #train14 .voice14 span{font:400 1.18em/1.25 var(--title)!important;white-space:nowrap;color:#fff5de!important}
  #train14 .voice14 i{width:3.4em;height:.82em;background:repeating-linear-gradient(90deg,#b4df5b 0 2px,transparent 2px 4px);
    clip-path:polygon(0 47%,10% 22%,23% 42%,35% 3%,45% 35%,52% 20%,66% 45%,75% 12%,86% 40%,94% 24%,100% 46%,100% 56%,85% 75%,77% 57%,63% 89%,48% 60%,36% 97%,27% 69%,11% 83%,0 52%)}
- #train14 .line14{display:block;font:400 1.1em/1.2 var(--body)!important;text-shadow:0 2px 2px black;color:var(--paper)!important}
+ #train14 .line14{display:block;font:400 1em/1.32 var(--body)!important;overflow-wrap:anywhere;text-shadow:0 2px 2px black;color:var(--paper)!important}
  #train14 header{position:absolute;bottom:calc(var(--edge) + .3vh);left:24%;width:52%;text-align:center}
  #train14 .steps14{display:flex;gap:.34em;align-items:center;justify-content:center;letter-spacing:.05em;
     font:400 .85em/1.3 var(--body)!important;color:#edba7a!important;text-shadow:1px 2px 1px #000}
@@ -75,7 +75,19 @@
  #train14 .pad14.cue14 span,#train14 .actions14 button.cue14{border-color:#eaffaa;box-shadow:0 0 .72em .15em #d6f96c99,inset 0 0 0 3px #614024}
  #train14 .pad14.cue14 svg{filter:drop-shadow(0 0 5px #d6f96caf)}
  #train14 .actions14 button.down14{translate:0 3px;background:#b95027;box-shadow:inset 2px 3px 4px #1b0a07}
- #train14.finished14 header{width:90%;left:5%}
+
+ #train14.finished14 header{width:90%;left:5%;bottom:calc(var(--edge) + 65px)}
+ #train14.finished14 .skip14{
+  top:auto;bottom:var(--edge);right:50%;transform:translateX(50%);
+  width:min(88%,280px);min-height:50px;justify-content:center;
+  background:var(--grain444,none),linear-gradient(118deg,#ac3723,#6f2116);
+  border:2px solid #eab176;box-shadow:inset 0 0 0 3px #46261b,0 4px 0 #100c08;
+ }
+ #train14.finished14 .skip14 i{display:none}
+ #train14.finished14 .steps14 i{background:#dadd8c}
+ #train14 .steps14 span{white-space:nowrap}
+ #train14 .goal14{overflow-wrap:anywhere;text-wrap:balance}
+
  #train14.finished14 .pad14,#train14.finished14 .actions14{display:none}
  @media (pointer:coarse),(max-width:740px){
   #train14 .pad14 span,#train14 .actions14 button i,#train14 .skip14 i{font-size:0!important}
@@ -88,9 +100,10 @@
   #train14 .speaker14 canvas{width:min(26vw,15vh)!important}
   #train14 canvas.sample14{width:min(49vw,25vh)!important}
   #train14 .speaker14 article{max-width:none}
-  #train14 header,#train14.finished14 header{left:2%;width:96%;bottom:calc(var(--edge) + var(--key)*1.65 + .65em)}
+  #train14 header{left:3%;width:94%;bottom:calc(var(--edge) + var(--key)*1.65 + .65em)}
   #train14 .goal14{font-size:clamp(22px,6.5vw,38px)!important}
-  #train14 .actions14{gap:.83em}
+  #train14 .actions14{gap:.6em}
+  #train14 .skip14{padding:.35em .56em}
  }
  @media(min-aspect-ratio:2/3) and (max-aspect-ratio:4/3){
   #train14 .brief14,#train14 .brief14.launch14{right:var(--side);top:max(9.6vh,calc(2.4vh + 48px),calc(env(safe-area-inset-top) + 51px));flex-direction:row}
@@ -100,6 +113,9 @@
  @media(max-height:440px) and (min-aspect-ratio:9/10){
   #train14{font-size:15px;--edge:max(2vh,env(safe-area-inset-bottom))}
   #train14 .speaker14 article{max-width:27em}
+  #train14 .brief14{gap:8px}
+  #train14 .speaker14{gap:6px}
+  #train14 .voice14 i{width:2em}
   #train14 .goal14{font-size:clamp(16px,2.65vw,22px)!important}
   #train14 .line14{font-size:1.04em!important}
  }`;
@@ -207,12 +223,13 @@
   const goal=s=>find('.goal14').textContent=s;
   function progress(i){
    step=i;since=time;
+   find('.steps14 span').textContent=i===3?'LÒ ĐÚC · 3/3':'LÒ ĐÚC · '+(i+1)+'/3';
    [...root.querySelectorAll('.steps14 i')].forEach((node,k)=>node.className=k===i?'lit14':k<i?'past14':'');
    btnJ.classList.toggle('lit14',i===1);btnK.classList.toggle('lit14',i===2);
    if(!i){voice('Duy, tới gõ cửa thằng nồi cơm kia coi!');goal(touch?'Kéo cần tới vòng phấn':'WASD · Tới vòng phấn')}
    if(i===1){voice('Gõ mạnh vô! Nó bị lãng tai.');goal(touch?'Giữ Đánh · 0/3':'Giữ J để đánh · 0/3')}
    if(i===2){voice('Nó khè lửa kìa! Thấy đỏ là né nghen!');goal(touch?'Vệt đỏ · Chạm Né':'Thấy vệt đỏ · Bấm K');redDelay=0;cooldown=0}
-   if(i===3){voice('Chú kêu gõ cửa, con đập luôn cái nhà!');goal('Qua bài rồi, Duy!');root.classList.add('finished14');skip.querySelector('span').textContent='Đi tiếp';over=2.55}
+   if(i===3){voice('Chú kêu gõ cửa, con đập luôn cái nhà!');goal('Qua bài rồi, Duy!');root.classList.add('finished14');skip.querySelector('span').textContent='Đi tiếp';skip.setAttribute('aria-label','Hoàn tất tập luyện · Đi tiếp');skip.title='Hoàn tất tập luyện · Đi tiếp';over=2.55;skip.focus({preventScroll:true})}
   }
   let audio,ownAudio=false;
   function blip(a,b,d=.13,vol=.05,wave='triangle'){
@@ -238,7 +255,7 @@
    if(!silent&&typeof done==='function')done(skipped?'skip':undefined);
   }
   active=close;D.body.append(root);root.showModal();root.tabIndex=-1;root.focus({preventScroll:true});
-  on(root,'cancel',e=>{e.preventDefault();close(false,true)});
+  on(root,'cancel',e=>{e.preventDefault();close(false,step!==3)});
   on(root,'close',()=>close());
   on(skip,'click',e=>{e.stopPropagation();close(false,step!==3)});
   on(root,'contextmenu',e=>e.preventDefault());
@@ -264,7 +281,7 @@
    e.preventDefault();const k=key(e);
    if(e.type==='keyup'){keys.delete(k);return}
    if(e.repeat)return;
-   if(k==='escape'||step===3&&k==='enter'){close(false,k==='escape');return}
+   if(k==='escape'||step===3&&k==='enter'){close(false,k==='escape'&&step!==3);return}
    if((k==='enter'||k===' ')&&D.activeElement?.matches('#train14 button')){D.activeElement.click();return}
    keys.add(k);if(k==='k')slide();
   }
@@ -306,7 +323,7 @@
    time+=dt;
    if(freeze>0){freeze-=dt;return}
    const [ax,az]=axis(),px=x*width,target=tx*width;
-   run=Math.hypot(ax,az);
+   run=step===3?0:Math.hypot(ax,az);
    cooldown=Math.max(0,cooldown-dt);flash=Math.max(0,flash-dt);stun=Math.max(0,stun-dt);
    if(dash>0||step<3){
     const d=dash>0;
@@ -355,7 +372,7 @@
     }
    }
    if(step===3){
-    over-=dt;
+    over=Math.max(0,over-dt);
     if(go>0){
      go-=dt;
      if(go<=0){
@@ -368,7 +385,8 @@
      tx=still?landing:tx+(landing-tx)*Math.min(1,dt*6.8);
      if(dash<=0)dir=x<landing?1:-1;
     }
-    if(over<0){close();return}
+    // Acknowledge a real win only when the player chooses to continue.
+    // No timer eats the final lesson or advances the story while they read.
    }
    for(let i=dust.length-1;i>=0;i--){
     const s=dust[i];s.t-=dt;if(s.t<=0){dust.splice(i,1);continue}

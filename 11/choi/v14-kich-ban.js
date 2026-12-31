@@ -25,9 +25,10 @@
    if(focus)return true;
    if(G.Q25Campaign?.started()){seen=true;skippedOpening=true;G.QCompass991?.skip()}
    if(seen||mode!=='menu')return false;
-   seen=true;audioStart();G.QCompass991?.skip();
+   seen=true;G.Q4Music?.beginOpening?.();audioStart();G.QCompass991?.skip();
    // Only the campaign can skip the first landing. Preview exits return to the reel.
    function arrive(outcome){
+     G.Q4Music?.endOpening?.();
      skippedOpening=outcome==='skip';
      G.Q25Campaign?.start();
      if(skippedOpening&&G.Q27Skip?.arrive())return;

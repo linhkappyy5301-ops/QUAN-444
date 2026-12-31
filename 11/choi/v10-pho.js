@@ -449,6 +449,19 @@
   const tw=(p+1)*1560/height,start=(w-tw)*.5-x*.32;
   return {top:cut-height,height,span:tw,start,scale:(p+1)/height};
  }
+ function groundArt(zone){return G.QStreetGround1459?.valid(zone)?request(names[zone]):null}
+ function groundLights(s){
+  const survey={0:[[300,550,.45],[899,555,.45],[72,365,1],[628,485,.9],[980,491,.9],[1268,286,.85,1]],3:[[168,403,.9],[574,405,.9],[645,167,.57],[814,257,.67],[995,206,.63],[1220,383,1,1],[1508,385,.82]],4:[[128,219,.82],[1276,376,1],[840,510,1.3]]};
+  const b=muralBox(s),anchors=survey[s.zone]||[],out=[];
+  for(let i=Math.floor(-b.start/b.span)-1;b.start+i*b.span<s.W+b.span;i++){
+   const u=b.start+i*b.span,flip=i%2!==0;
+   for(const [x,y,p,green] of anchors){
+    if(y<b.top||y>b.top+b.height)continue;
+    const f=(x-20)/1560;out.push({x:u+(flip?1-f:f)*b.span,scale:b.scale,power:p,green:!!green,seed:x+i*17});
+   }
+  }
+  return out
+ }
  function mural(c,s,front){
   const {W:w,H:h,plane:p,camX:x,zone,day,zoom}=s;
   // Anchor the curb to the floor, preserving landmarks between rows 260 and
@@ -495,5 +508,5 @@
   finally{c.restore()}
  };
  if(G.V10Private)request('pho');
- G.V10Pho=Object.freeze({light,paving,bounce,bank,stride:295*.218*2,figure:.86,people,scenery,name:label,get stats(){return {version,dusk,errors}},get ambient(){return {...ambientStats,cachedWalkers:walkers.size}}});
+ G.V10Pho=Object.freeze({light,paving,bounce,bank,groundArt,groundLights,stride:295*.218*2,figure:.86,people,scenery,name:label,get stats(){return {version,dusk,errors}},get ambient(){return {...ambientStats,cachedWalkers:walkers.size}}});
 })();

@@ -1,0 +1,56 @@
+/* Contact-sheet from the wet lab, not a retail product grid. Real album art
+   supplies the silhouettes; green is a status signal, not a fill color. */
+#farmSpecies444[open]{
+ --label:#cfd0b9;--signal:#b4fa62;--cut:#b84337;
+ position:fixed;inset:0;margin:auto;box-sizing:border-box;
+ width:min(93vw,560px);max-height:calc(100dvh - 24px);padding:15px 17px 10px;
+ overflow:auto;isolation:isolate;
+ color:var(--label)!important;
+ background:linear-gradient(155deg,#161b17e8,#151711f7 65%),url(assets/hem/grit.webp) center/cover!important;
+ border:0!important;border-top:4px solid var(--cut)!important;outline:1px solid #787a6144!important;outline-offset:0!important;
+ box-shadow:0 15px 40px #000d!important;
+ font:500 14px/1.3 system-ui,sans-serif!important;
+}
+#farmSpecies444::backdrop{background:#060808b5!important}
+#farmSpecies444 header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0;padding:0 0 8px;border:0}
+#farmSpecies444 header>div{min-width:0}
+#farmSpecies444 header .farmIndex444{display:block;font:700 10px/1.15 ui-monospace,monospace!important;letter-spacing:.11em;color:#df8a77!important;margin:0 0 5px}
+#farmSpecies444 header b{display:block;color:#f0e9d8!important;font:750 clamp(23px,6vw,32px)/1 var(--ink444-display),serif!important;text-shadow:none!important}
+#farmSpecies444 p{font:500 12px/1.3 system-ui,sans-serif!important;color:#c2c4ae!important;padding:0;margin:4px 0 12px}
+#farmSpecies444 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-block:1px solid #a3a68d4d}
+#farmSpecies444 section>p{grid-column:1/-1;padding:16px 0}
+#farmSpecies444 button:not(.farmChoice444){min-width:44px;min-height:44px;width:44px;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;text-align:center;color:var(--label)!important;font:500 25px/1 system-ui,sans-serif!important}
+#farmSpecies444 button:not(.farmChoice444):disabled{opacity:.22}
+#farmSpecies444 button.farmChoice444{
+ display:grid!important;grid-template-rows:clamp(84px,16dvh,132px) auto auto!important;justify-items:center;align-content:center;text-align:center;gap:4px!important;
+ min-width:0;min-height:44px;padding:12px 6px 10px!important;
+ position:relative;overflow:hidden;border:0!important;border-radius:0!important;box-shadow:none!important;
+ border-bottom:1px solid #a3a68d35!important;background:radial-gradient(ellipse at 50% 40%,#5c654438 1%,transparent 62%)!important;color:var(--label)!important;
+}
+#farmSpecies444 button.farmChoice444:nth-child(odd){border-right:1px solid #a3a68d35!important}
+#farmSpecies444 button.farmChoice444:before{content:'M/' attr(data-serial);position:absolute;top:6px;left:6px;color:#c7cdb884;font:600 10px/1 ui-monospace,monospace;letter-spacing:.08em;pointer-events:none}
+#farmSpecies444[data-kind=pet] button.farmChoice444:before{content:'P/' attr(data-serial)}
+#farmSpecies444 button.farmChoice444 :is(img,canvas){position:static!important;display:block;width:100%!important;height:100%!important;max-width:156px!important;object-fit:contain;filter:drop-shadow(0 3px 3px #000b)}
+#farmSpecies444 button.farmChoice444 b{font:750 13px/1.2 system-ui,sans-serif!important;color:#f2efdf!important;white-space:normal;overflow-wrap:anywhere}
+#farmSpecies444 button.farmChoice444 small{color:var(--signal)!important;font:650 11px/1.2 ui-monospace,monospace!important;letter-spacing:0!important}
+#farmSpecies444 button.farmChoice444:disabled{opacity:.50!important;filter:saturate(.3)}
+#farmSpecies444 button.farmChoice444:disabled small{color:#c8baa8!important}
+#farmSpecies444 button.farmChoice444:not(:disabled):is(:hover,:focus-visible){background:radial-gradient(ellipse at 50% 40%,#6dbd4838,transparent 65%)!important;outline:1px dashed var(--signal)!important;outline-offset:-3px!important}
+#farmSpecies444 button:active{filter:brightness(1.15)}
+#farmSpecies444 footer{display:flex;justify-content:center;align-items:center;gap:16px;padding:0;margin:2px 0 0;border:0}
+#farmSpecies444 footer span{font:600 12px/1 ui-monospace,monospace;color:#c2c6b6}
+@media(max-width:350px){#farmSpecies444[open]{padding:10px}#farmSpecies444 button.farmChoice444 b{font-size:12px!important}}
+@media(max-height:460px) and (orientation:landscape){
+ #farmSpecies444[open]{width:min(92vw,760px);padding-block:10px 5px}
+ #farmSpecies444 section{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #farmSpecies444 button.farmChoice444{grid-template-rows:clamp(52px,27dvh,112px) auto auto!important;border-right:1px solid #a3a68d35!important}
+ #farmSpecies444 button.farmChoice444:last-child{border-right:0!important}
+ #farmSpecies444 p{margin-bottom:6px}
+}
+/* Don't inherit the dock's generic header plate / section background. */
+#farmSpecies444[open] :is(header,section,footer){background:transparent!important;box-shadow:none!important}
+#farmSpecies444[open] header::before,#farmSpecies444[open] header::after{content:none!important}
+#farmSpecies444[open] :is(header,section,footer){padding-inline:0!important}
+#farmSpecies444[open] p{font-family:system-ui,sans-serif!important;color:#c2c4ae!important}
+#farmSpecies444[open] button.farmChoice444 b{font-family:system-ui,sans-serif!important}
+#farmSpecies444[open] button.farmChoice444 small,#farmSpecies444[open] header .farmIndex444,#farmSpecies444[open] footer span{font-family:ui-monospace,monospace!important}

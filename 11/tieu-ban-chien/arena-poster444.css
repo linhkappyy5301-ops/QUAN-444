@@ -1,0 +1,195 @@
+/* Tiêu Bản Chiến: the actual arena at the centre of the poster.
+ * All backdrop, battle deck illustrations, metal fixtures and button skins
+ * derive from the current approved game's own art. No imported interface kit.
+ */
+@layer readable444 {
+ #app>.man.homeCinema444{
+   background-color:#171813!important;background-image:url(../choi/assets/hem/grit.webp)!important;
+   padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))!important
+ }
+ #app>.man.homeCinema444 .homeBar444{min-height:43px;border-bottom:1px solid #675847}
+ #app>.man.homeCinema444 .homeBar444 .nho{min-height:44px}
+ #app>.man.homeCinema444 .homeMoney444{color:#d3e48e}
+ #app>.man.homeCinema444 .homeBody444{gap:4px}
+ #app>.man.homeCinema444 .homeIntro444 {
+   position:relative;isolation:isolate;display:block;overflow:hidden;
+   border:0!important;border-bottom:3px solid #874a2e!important;
+   margin:0 -10px 1px;padding:0;height:clamp(180px,29dvh,300px);background:#171a12
+ }
+ #app>.man.homeCinema444 .homeStage444{
+   position:absolute;inset:0;margin:0;height:auto;min-height:0;max-height:none;border:0;
+   background:#171a12;box-shadow:none;overflow:hidden;
+ }
+ #app>.man.homeCinema444 .homeStage444::before{content:none}
+ #app>.man.homeCinema444 .homeStage444::after {
+   inset:0;border:0;background:linear-gradient(180deg,#120f0be8 0%,#1b1810a0 15%,transparent 56%,#14130c50 100%);
+   z-index:3
+ }
+ #app>.man.homeCinema444 .homeStage444 :is(.stageScene444,.stageArena444){
+   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 59%;
+   filter:none;animation:none;opacity:1
+ }
+ #app>.man.homeCinema444 .homeStage444 .stageScene444{z-index:1}
+ #app>.man.homeCinema444 .homeStage444 .stageArena444{
+   z-index:2;object-position:50% 50%;transform:translateY(19%);object-fit:contain;
+   filter:drop-shadow(0 7px 3px #110d0a88)
+ }
+ #app>.man.homeCinema444 .homeStage444 .stageSig444{
+   color:#eee0a7;font-size:11px;bottom:5px;right:12px;text-shadow:1px 2px #100d09;
+   background:#22180fe0;border-left:2px solid #9e6d3f;padding:4px 6px
+ }
+ #app>.man.homeCinema444 .homeBill444{
+   position:absolute;inset:0 0 auto;padding:14px 13px 0;border:0;pointer-events:none;
+   text-shadow:1px 3px #1a110c,0 0 5px #000
+ }
+ #app>.man.homeCinema444 .homeKicker444{color:#dbe69b;letter-spacing:.18em!important;font-size:11px}
+ #app>.man.homeCinema444 .homeTitle444 {color:#f2e6be;font-size:clamp(31px,9vw,49px)!important;text-shadow:2px 3px #160c09,0 0 7px #080605;letter-spacing:-.025em!important}
+ #app>.man.homeCinema444 .homeTitle444 em{color:#df785d}
+ #app>.man.homeCinema444 .homeBill444 p{color:#c8c39e;font-size:12px}
+ /* Deck selection is an illustrated rail. The chosen portrait is lit, no
+    separate duplicate character preview. The labels are attached plates. */
+ #app>.man.homeCinema444 .homeDeck444{display:block;padding:2px 0 5px;border-bottom:0}
+ #app>.man.homeCinema444 .homeDeckInfo444{display:flex;flex-direction:column;gap:3px}
+ #app>.man.homeCinema444 .homeDeckInfo444 small,#app>.man.homeCinema444 .homeArena444>small{
+   font-size:11px!important;font-weight:800!important;letter-spacing:.13em!important;color:#d2ba8f
+ }
+ #app>.man.homeCinema444 .homeTeamPick444{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+ #app>.man.homeCinema444 .homeTeamPick444 button{
+   min-height:70px;height:clamp(70px,13dvh,106px);padding:2px 0 0!important;position:relative;overflow:hidden;
+   background:none!important;border:0!important;box-shadow:none!important;isolation:isolate;clip-path:none;
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button::before{
+   content:"";position:absolute;inset:1px 4px 10px;background:#27231a;opacity:.84;
+   border:1px solid #76603c;clip-path:polygon(5% 0,95% 0,100% 8%,100% 88%,90% 100%,10% 100%,0 88%,0 8%);z-index:-1
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button img{position:absolute;left:3%;top:2px;width:94%;height:calc(100% - 18px);object-fit:contain;object-position:center bottom;filter:grayscale(.3) brightness(.8);pointer-events:none}
+ #app>.man.homeCinema444 .homeTeamPick444 button span{
+   position:absolute;bottom:0;height:27px;left:0;right:0;display:grid;place-items:center;
+   border:0!important;background:url(asset/khung/nut.webp) center/100% 100% no-repeat;
+   color:#f0d9a8;text-shadow:0 2px #1c1309;font-size:14px
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]{background:none!important;border:0!important;box-shadow:none!important}
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]::before{
+   background:#40522b;border-color:#c9e285;box-shadow:inset 0 0 9px #c5e476;opacity:1
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true] img{filter:drop-shadow(0 1px 4px #bdde88aa)}
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true] span{
+   background-image:url(asset/khung/nut-xanh.webp);color:#f4f6d8
+ }
+ #app>.man.homeCinema444 .homeIdentity444{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-bottom:1px dashed #695642;padding-bottom:5px}
+ #app>.man.homeCinema444 .homeIdentity444 strong{font-size:clamp(15px,4.3vw,20px);flex:0 1 auto;overflow:visible;white-space:normal}
+ #app>.man.homeCinema444 .homeIdentity444 p{font-size:11px;line-height:1.2;text-align:right}
+ #app>.man.homeCinema444 .homePlay444{gap:6px}
+ #app>.man.homeCinema444 .homeArena444{gap:2px 6px}
+ #app>.man.homeCinema444 .homeArena444 select{
+   background:url(asset/khung/nut.webp) center/100% 100% no-repeat!important;box-shadow:none!important;
+   border:0!important;color:#f3dfa5;font-size:15px!important;padding:4px 12px
+ }
+ #app>.man.homeCinema444 #arenaNote444{color:#d3c38b}
+ /* Full-height original die-cast button image, not a CSS imitation. */
+ #app>.man.homeCinema444 .homeStart444{
+   min-height:52px;max-width:none;width:100%;clip-path:none!important;
+   background:url(asset/khung/a-het.webp) center/100% 100% no-repeat!important;
+   border:0!important;box-shadow:none!important;justify-content:center;gap:11px;
+   color:#f9e7bc;font-size:20px!important;padding:7px 20px 10px!important;text-shadow:1px 2px #34150e
+ }
+ #app>.man.homeCinema444 .homeStart444::before{display:none}
+ #app>.man.homeCinema444 .homeStart444 i{
+   width:18px;height:23px;border:0;border-radius:0;background:none;color:#fbe8b3!important;
+   font-size:28px!important;box-shadow:none!important;display:grid;place-items:center
+ }
+ #app>.man.homeCinema444 .homeTraining444{text-align:center;color:#c6cd97;margin:0;font-size:11px}
+ #app>.man.homeCinema444 .homeUtility444{border-top:1px solid #705234!important;gap:3px;padding-top:4px}
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(n){
+   background:none!important;position:relative;isolation:isolate;
+   border:0!important;min-height:49px;color:#e5d1a9!important;justify-content:center
+ }
+ #app>.man.homeCinema444 .homeUtility444 button::before{
+   position:absolute;content:"";z-index:-1;width:34px;height:34px;top:0;left:50%;translate:-50% 0;
+   background:url(asset/khung/phi-tat.webp) center/contain no-repeat;opacity:.8;pointer-events:none
+ }
+ #app>.man.homeCinema444 .homeUtility444 svg{color:#e3dbb0;width:20px;height:20px;stroke-width:2;filter:drop-shadow(0 2px #1c140b)}
+ #app>.man.homeCinema444 .homeInfo444{padding:0;border-top:0}
+ /* Re-establish the actual hand-painted game surfaces across card screens.
+    Art is from the shipped battle kit, with original 9-slice treatment.
+    This replaces the previous generic flat rectangles. */
+ #app>.man:not(.homeCinema444) :is(.nut,.nho,.loc button),#app:has(>.man,>.dau)>.hop .nut,#app>.dau :is(.menu,.tocUX,.chieu,.chu .nut){
+   background:none!important;border:10px solid transparent!important;
+   border-image:url(asset/khung/nut.webp) 24 fill/10px!important;box-shadow:none!important;color:#f3dfac!important
+ }
+ #app>.man:not(.homeCinema444) :is(.nut.chinh,.nut.xanh,.loc .c),#app:has(>.man,>.dau)>.hop .nut.chinh,#app>.dau .chieu.d{
+   border-image:url(asset/khung/nut-do.webp) 24 fill/10px!important;color:#fff2c5!important
+ }
+ #app>.man:not(.homeCinema444) .nut.xanh,#app>.man:not(.homeCinema444) .loc .c{border-image-source:url(asset/khung/nut-xanh.webp)!important}
+ #app>.dau .lessonV5{
+   background:none!important;box-shadow:none!important;border:9px solid transparent!important;
+   border-image:url(asset/khung/tam.webp) 40 fill/9px!important
+ }
+ #app>.dau .lessonV5 .lessonButton{
+   background:none!important;box-shadow:none!important;border:9px solid transparent!important;
+   border-image:url(asset/khung/nut-xanh.webp) 24 fill/9px!important;border-radius:0;color:#f4f7cd!important
+ }
+ @media(max-height:660px) and (max-aspect-ratio:1/1){
+   #app>.man.homeCinema444 .homeIntro444{height:clamp(140px,26dvh,172px)}
+   #app>.man.homeCinema444 .homeBill444{padding:8px 12px 0}
+   #app>.man.homeCinema444 .homeTitle444{font-size:clamp(27px,9vw,42px)!important}
+   #app>.man.homeCinema444 .homePlay444{gap:3px}
+   #app>.man.homeCinema444 .homeTeamPick444 button{height:64px;min-height:64px}
+   #app>.man.homeCinema444 .homeIdentity444{padding-bottom:3px}
+   #app>.man.homeCinema444 .homeStart444{min-height:46px}
+   #app>.man.homeCinema444 .homeUtility444 button:nth-child(n){min-height:44px}
+ }
+ @media(min-aspect-ratio:1/1){
+   #app>.man.homeCinema444 .homeBody444{gap:clamp(16px,3vw,40px);grid-template-columns:minmax(0,1.12fr) minmax(265px,.88fr)}
+   #app>.man.homeCinema444 .homeIntro444{height:clamp(260px,65dvh,520px);margin:0;max-height:none}
+   #app>.man.homeCinema444 .homeTitle444{font-size:clamp(39px,5.4vw,69px)!important}
+   #app>.man.homeCinema444 .homeTeamPick444 button{height:clamp(85px,17dvh,130px)}
+   #app>.man.homeCinema444 .homeBill444{padding:17px 13px 0}
+ }
+ @media(min-aspect-ratio:1/1) and (max-height:420px){
+   #app>.man.homeCinema444 .homeIntro444{height:260px}
+   #app>.man.homeCinema444 .homePlay444{gap:3px}
+   #app>.man.homeCinema444 .homeTeamPick444 button{height:66px;min-height:66px}
+   #app>.man.homeCinema444 .homeStart444{min-height:44px}
+   #app>.man.homeCinema444 .homeUtility444 button:nth-child(n){min-height:44px}
+ }
+}
+@layer readable444 {
+ #app>.man.homeCinema444 .homeStage444 .stageArena444{
+   inset:13% 0 0;height:87%;width:100%;object-fit:contain;transform:none;object-position:center bottom
+ }
+ #app>.man.homeCinema444 .homeStart444{
+   background:none!important;border:0!important;
+   border-image:url(asset/khung/a-het.webp) 65 102 65 102 fill/16px 42px!important;
+   max-width:320px;align-self:center;margin-inline:auto!important;
+   padding:6px 34px 9px!important;
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button::before{
+   border:6px solid transparent;border-image:url(asset/khung/tam.webp) 34 fill/6px;
+   clip-path:none;opacity:1
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]::before{
+   border-image:url(asset/khung/nut-xanh.webp) 24 fill/5px;
+   background:#344226
+ }
+}
+/* Narrow rule viewer: pagination grows to two lines rather than cutting the
+   last button off-screen. Keep the actual page/step actions intact. */
+@media(max-width:375px){
+ #app>.man.luat .luiL{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;padding:0;min-width:0}
+ #app>.man.luat .luiL>div{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;min-width:0}
+ #app>.man.luat .luiL>div button{width:100%;height:44px;min-width:0}
+ #app>.man.luat .luiL>.nut{grid-row:2;min-width:0;width:100%;min-height:44px}
+ #app>.man.luat .luiL>.nut:first-child{grid-column:1}
+ #app>.man.luat .luiL>.nut:last-child{grid-column:2}
+ #app>.man.luat .vaiL{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app>.man .luoi:has([data-bot]),#app>.man .luoi:has([data-them]){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;padding-inline:0}
+ #app>.man .luoi:has([data-bot]) .dem,#app>.man .luoi:has([data-them]) .dem{right:0;font-size:12px;padding:3px 6px}
+}
+/* Physical safe margin for card stats, including iOS home-indicator inset.
+   boTri positions bottom controls above the raised portrait hand. */
+#app>.dau .tay{bottom:calc(8px + env(safe-area-inset-bottom))}
+#app>.dau .chieu{min-height:44px}
+/* Actual in-turn cue should also use the shipped painted plate; same bounds
+   and pointer-events as the prior tooltip. */
+#app>.dau .chu:not(.hocUX){background:none!important;box-shadow:none!important;border-image:url(asset/khung/tam.webp) 40 fill/8px!important}

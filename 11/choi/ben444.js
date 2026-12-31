@@ -71,8 +71,8 @@
  function commit(change){
   // ldSave also accepts a no-op identical write. A stale command must report failure.
   try{if(Q98Save.local.getItem(ldKey11)!==ldLast11)return false}catch{return false}
-  const old={ben444:LD.ben444,coins:LD.coins,crystals:LD.crystals,trust:LD.trust};
-  const s=read(),wallet={coins:LD.coins,crystals:LD.crystals,trust:{...LD.trust}};
+  const old={ben444:LD.ben444,coins:LD.coins,crystals:LD.crystals,trust:LD.trust,specimenSpent:LD.specimenSpent};
+  const s=read(),wallet={coins:LD.coins,crystals:LD.crystals,trust:{...LD.trust},specimenSpent:{...LD.specimenSpent}};
   if(!change(s,wallet)||bagSize(s)>12||[...s.bag,wallet.coins,wallet.crystals].some(n=>!Number.isSafeInteger(n)||n<0))return false;
   if(G.QReview444)return G.QReview444.commitPatch({...wallet,ben444:s});
   Object.assign(LD,wallet,{ben444:s});
@@ -91,7 +91,7 @@
  }
  const d=D.createElement('dialog');d.id='ben444';d.setAttribute('aria-label','Bến Hàm Cá');
  let view='home',shore=-560,hook=0,person=0,stop=null,pattern='',message='',blocked=0;
- let streetReturn=null,streetLead=0,streetMode='garden';
+ let streetReturn=null,streetLead=0,streetMode='garden',streetOrigin='street';
  const fail='Chưa lưu được. Kiểm tra túi hoặc tải lại hồ sơ.';
  function go(page,note=''){if(page!=='rumor')pattern='';view=page;message=note;draw()}
  function save(fn,page,note){go(page,commit(fn)?note:fail)}
@@ -108,7 +108,7 @@
   };
   const link=(id,label,page)=>btn(id,label,()=>go(page));
   const close=btn('exit','Đóng',()=>d.close());head.append(close);buttons.pop();
-  const back=btn('back',streetReturn?(streetMode==='fish'?'‹ Về bến':'‹ Về lab'):view==='home'?'Về đảo':'‹ Bến Hàm Cá',()=>streetReturn?(streetMode==='fish'?(view==='home'||view==='fish'?d.close():go('fish')):go('garden')):view==='home'?d.close():go('home'));buttons.pop();
+  const back=btn('back',streetReturn?(streetMode==='fish'?((view==='home'||view==='fish')?(streetOrigin==='menu'?'‹ Việc làm':'‹ Về bến'):'‹ Câu cá'):'‹ Khu ươm'):view==='home'?'Về đảo':'‹ Bến Hàm Cá',()=>streetReturn?(streetMode==='fish'?(view==='home'||view==='fish'?d.close():go('fish')):go('garden')):view==='home'?d.close():go('home'));buttons.pop();
   foot.append(back);
   const title=(name,desc)=>{body.innerHTML='<h3>'+name+'</h3><p>'+desc+'</p>'};
   const tip=night?'Đêm':'Sáng';
@@ -153,7 +153,7 @@
    link('bag','Bếp & chợ<small>Giỏ '+bagSize(s)+'/12</small>','bag');
    link('rumor','Đèn dưới nước<small>'+['Chưa có tin','Đài nhiễu','Âm bản ướt','Đã rửa'][s.story]+'</small>','rumor');
    link('photo','Phòng Rửa Ảnh<small>'+(s.pet?['','Mầm','Cá non','Trưởng thành'][s.pet]:'Anh Dũng')+'</small>','photo');
-   link('garden','Vườn sinh hóa<small>Gieo · Tưới · Nuôi</small>','garden');
+   link('garden','Khu ươm dị thể<small>Trồng · Ủ mẫu · Nuôi</small>','garden');
    link('shops','Xây phố<small>Việc ở bến</small>','shops');
    const marks=[
     'M6 4h11v4h-3v10a5 5 0 1 1-10 0v-3l5 4M12 4V1',
@@ -167,8 +167,8 @@
    buttons.forEach((b,i)=>b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+marks[i]+'"/></svg>'));
    wait();
   }else if(view==='garden'){
-   stop=G.QVuon444.mount(d,{read,street:!!streetReturn,lead:streetReturn?streetLead:G.Q75.main,back:()=>streetReturn?d.close():go('home'),photo:()=>go('photo'),
-    apply:(id,op,site,seed)=>commit((a,w)=>G.QVuon444.action(a,id,op,site,seed,w))?read():null});
+   stop=G.QVuon444.mount(d,{read,street:!!streetReturn,backLabel:streetReturn&&streetOrigin==='menu'?'Menu':null,lead:streetReturn?streetLead:G.Q75.main,back:()=>streetReturn?d.close():go('home'),photo:()=>go('photo'),
+    apply:(id,op,site,seed,choice)=>commit((a,w)=>G.QVuon444.action(a,id,op,site,seed,w,choice))?read():null});
    return;
   }else if(view==='fish'){
    if(bagSize(s)>=12){
@@ -176,7 +176,7 @@
     link('bag','Mở giỏ','bag');wait();
    }else{
     d.dataset.view='river';
-    stop=G.QCau444.mount(d,{lead:streetReturn?streetLead:G.Q75.main,night,level,places,fish,bait,hook,shore,winch:built('shop'),count:bagSize(s),
+    stop=G.QCau444.mount(d,{backLabel:streetReturn&&streetOrigin==='menu'?'Việc làm':null,lead:streetReturn?streetLead:G.Q75.main,night,level,places,fish,bait,hook,shore,winch:built('shop'),count:bagSize(s),
      wares:wares.map(([name,price,n,desc])=>[name,G.QReview444?.price(price)??price,n,desc]),gear:s.gear,balance:()=>LD.coins,
      transact:(rev,i,cast)=> (cast?useBait:issue)(rev,i)?read().gear:null,
      move:(x,b)=>{shore=x;hook=b},back:()=>streetReturn&&streetMode==='fish'?d.close():go('home'),bag:()=>go('bag'),
@@ -246,8 +246,13 @@
    }else if(s.story>=2)link('photo','Tới anh Dũng','photo');
    else{link('people','Tìm người quen','people');wait()}
   }else if(view==='photo'){
+   head.querySelector('h2').textContent='Phòng tối';head.querySelector('small').textContent='ANH DŨNG · HỒ SƠ DỊ THỂ';
    const lead=G.Q75.main??0,p=ldForgePrice(lead),gems=built('photo')?3:2;
-   title('Phòng Rửa Ảnh · Anh Dũng',s.story<2?hint:s.story===2?'Rửa một lần · '+gems+' Tiêu bản và '+money(480):'Cá bóng kính · Dùng chung Tiêu bản. Ươm xong có thể thiếu để rèn.');
+   title('Phòng tối · Anh Dũng',s.story<2?hint:s.story===2?'Rửa một lần · '+gems+' Tiêu bản và '+money(480):'Cá bóng kính · Dùng chung Tiêu bản. Ươm xong có thể thiếu để rèn.');
+   title('Hồ sơ dị thể','Tiêu bản rơi theo loài đã quét. Chọn loài ở bình ươm.');
+   const seen=G.QVuon444.farmSpecies(),proofRows=['Đã quét '+seen.length+' loài','Có '+seen.reduce((n,m)=>n+m.count,0)+' Tiêu bản dùng được','Chụp và rửa ảnh vẫn lưu hồ sơ riêng.'];
+   const proofBox=D.createElement('div');proofBox.className='benProof444';proofRows.forEach(row=>{const x=D.createElement('p');x.textContent=row;proofBox.append(x)});body.append(proofBox);
+   btn('photoProofs','Mở máy ảnh · Chụp / rửa',()=>{if(!d.open)return;import(new URL('photo-review444.mjs?v=1465',D.baseURI).href).then(m=>{if(d.open)m.enter(()=>{if(d.open)go('photo')})}).catch(()=>go('photo','Chưa mở được máy ảnh. Thử lại.'))});
    if(s.story===2)btn('print','Rửa âm bản',()=>save((a,w)=>{if(a.story!==2)return false;a.story=3;w.crystals+=gems;w.coins+=480;return true},view,'Đã nhận phim và công tìm đèn.'));
    if(s.story===3&&!s.pet){
     for(const bold of [false,true])if(LD.crystals)ask(bold?'bold':'calm','Ươm 1 Tiêu bản · '+(bold?'Nước xiết / Dạn':'Nước êm / Điềm'),()=>incubate(hatchID,bold),'hatch','Mầm đã bám vào vảy. Câu thêm rồi cho ăn.');
@@ -263,9 +268,7 @@
      else link('fish','Câu cá đối ở cọc gỗ','fish');
     }else btn('job',s.job?'Cho nghỉ · '+s.loads+' lượt tích lũy':'Giao việc kéo lưới',()=>save(a=>{a.job=!a.job;if(a.job)a.garden.follow=false;return true},view,'Đã đổi ca.'));
    }
-   const label='Rèn đội trưởng cấp '+(p.level+1)+' · '+p.crystals+' Tiêu bản + '+money(p.coins);
-   if(p.level<5&&LD.coins>=p.coins&&LD.crystals>=p.crystals)ask('forge',label,()=>ldForge(lead,p.level),'forge');
-   else btn('forge',p.level===5?'Đã rèn tối đa':label,()=>{},true);
+
   }
   if(message){const n=D.createElement('output');n.textContent=message;body.append(n)}
   const box=D.createElement('article');box.append(...buttons);body.append(box);
@@ -290,16 +293,16 @@
   D.getElementById('titleScreen').append(launch);
   launch.onclick=()=>{G.Q72Life.open(true);G.QBen444.open()};
  }
- d.onclose=()=>{if(d.open)return;stop?.();stop=null;pattern='';blocked=0;d.replaceChildren();d.remove();const done=streetReturn;streetReturn=null;streetMode='garden';done?.()};
+ d.onclose=()=>{if(d.open)return;stop?.();stop=null;pattern='';blocked=0;d.replaceChildren();d.remove();const done=streetReturn;streetReturn=null;streetMode='garden';streetOrigin='street';done?.()};
  d.addEventListener('keydown',e=>{e.stopPropagation();if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()});
  G.QBen444=Object.freeze({incubate,hatchID,snapshot:()=>G.QVuon444.snapshot(read()),
-  enterLab(lead,done){
+  enterLab(lead,done,origin='street'){
    if(d.open||G.Q72Life.read().run||typeof done!=='function')return false;
-   streetLead=lead;streetReturn=done;streetMode='garden';D.body.append(d);go('garden');d.showModal();return true;
+   streetLead=lead;streetReturn=done;streetMode='garden';streetOrigin=origin;D.body.append(d);go('garden');d.showModal();return true;
   },
-  enterFishing(lead,done){
+  enterFishing(lead,done,origin='street'){
    if(d.open||G.Q72Life.read().run||typeof done!=='function')return false;
-   streetLead=lead;streetReturn=done;streetMode='fish';D.body.append(d);go('fish');d.showModal();return true;
+   streetLead=lead;streetReturn=done;streetMode='fish';streetOrigin=origin;D.body.append(d);go('fish');d.showModal();return true;
   },
   match:(id,op,food,token)=>commit(a=>G.QVuon444.match(a,id,op,food,token)),
   open(){

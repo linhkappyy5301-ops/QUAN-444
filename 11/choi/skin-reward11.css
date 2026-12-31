@@ -77,3 +77,7 @@
 
 /* Rank line in the HQ header stays on one row. */
 #room57 .ldProfile .ldStats>b,.ldProfile .ldStats>b{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:min(1em,14px);letter-spacing:-.02em}
+
+#gift11Alert{position:fixed;z-index:90;right:max(10px,env(safe-area-inset-right));bottom:max(32px,calc(env(safe-area-inset-bottom) + 20px));min-width:96px;min-height:44px;padding:7px 11px;border:1px solid #c99865;background:#263922;color:#ffe9b2;box-shadow:0 2px 7px #070604;cursor:pointer;font:700 15px/1.12 var(--ink444-copy,BangDo444),sans-serif}
+#gift11Alert[hidden]{display:none!important}
+#gift11 .gift11Loading{position:absolute;bottom:5%;text-align:center;color:#ead7ad;background:#17231be8;padding:5px 10px;pointer-events:none;font-size:13px}

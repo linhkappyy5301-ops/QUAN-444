@@ -5,16 +5,36 @@
  const crops=['Nấm mang','Lá gỉ'],ids=['nam-mang','la-gi'],water=['Cạn','Ngọt','Lợ'];
  const sites=[[-450,'Bơm ngọt'],[-220,'Vòm râm'],[15,'Bãi sáng'],[250,'Bơm lợ'],[490,'Bể kính']];
  const prices=[16,21],effects=['Hồi 12% máu tối đa','Giảm 20% mức chậm do địa hình'];
- const seedStock=[3,3];
+ const seedStock=[3,3],seedMax=12,canMax=4,plotSites=[1,2,7,8,9,10,11,12],penSites=[17,18,19],tubeSites=[21,22,23],ranchIDs=['cua-kim-sat','ma-ao-mua','ho-kim-giay'],ranchNames=['Cua Kim Sắt','Ma Áo Mưa','Hổ Kim Giây'],ranchGoods=['Mảnh càng sắt','Dịch màng mưa','Vụn kim giây'],ranchPrices=[25,32,40];
+ const plotIndex=site=>plotSites.indexOf(site),penIndex=site=>penSites.indexOf(site),tubeIndex=site=>tubeSites.indexOf(site),habitat=i=>i%2;
+ const validProof=(key,i)=>key==='photo444/'+ranchIDs[i]+'/base'||key==='photo444/'+ranchIDs[i]+'/rare';
+ const validSpecies=id=>typeof id==='string'&&id.length<=80&&/^[a-zA-Z0-9_-]+$/.test(id)&&!['constructor','prototype','__proto__'].includes(id);
+ const farmSpecies=()=>G.Q78Album?.farmSpecies?.()||G.Q78Album?.inventory?.()||[];
+ const speciesName=id=>farmSpecies().find(m=>m.id===id)?.name||G.Q78Album?.profile?.(id)?.name||ranchNames[ranchIDs.indexOf(id)]||id||'Chưa có dị thể';
+ const capacity=b=>2+(b?.level||1),available=id=>G.Q78Album?.available?.(id)||0;
+ const eligibleSpecies=b=>farmSpecies().filter(m=>!b.species||m.id===b.species).sort((a,b)=>Number(b.count>0)-Number(a.count>0)||a.name.localeCompare(b.name,'vi'));
+ const petRoster=()=>{const r=G.QReview444?.snapshot?.();return (G.QReview444?.registry||[]).filter(x=>r?.pets?.includes(x.id)&&x.role!=='mount')};
+ function fillPlots(g){for(let i=0;i<8;i++)if(!g.plots[i]){const j=g.plots.findIndex((b,j)=>j>=8&&b);if(j>=0){g.plots[i]=g.plots[j];g.plots[j]=null}}}
+ 
  function recover(raw){
   const x=raw?.v===1?raw:{};
-  return {v:1,rev:num(x.rev),growTurn:num(x.growTurn??x.rev),can:num(x.can,2),follow:x.follow===true,seen:x.seen===true,
+  const value={v:1,rev:num(x.rev),growTurn:num(x.growTurn??x.rev),can:num(x.can,2),canLeft:num(x.canLeft??(x.can?1:0),canMax),follow:x.follow===true,seen:x.seen===true,
    rainDay:typeof x.rainDay==='string'&&/^\d+:[0-6]$/.test(x.rainDay)?x.rainDay:null,packed:ids.map((_,i)=>num(x.packed?.[i],99)),matchSeq:num(x.matchSeq),active:x.active===1||x.active===2?x.active:0,
-   stock:ids.map((_,i)=>num(x.stock?.[i],99)),seeds:seedStock.map((v,i)=>num(x.seeds?.[i]??v,3)),
-   plots:[0,1].map(i=>{
+   stock:ids.map((_,i)=>num(x.stock?.[i],99)),seeds:seedStock.map((v,i)=>num(x.seeds?.[i]??v,seedMax)),
+   ranch:penSites.map((_,i)=>{
+    const b=x.ranch?.[i],cur=b?.schema===3,old=b?.schema===2,used=old?[...new Set((Array.isArray(b.used)?b.used:[]).filter(key=>validProof(key,i)))]:[];
+    const oldEgg=old&&b.egg&&used.includes(b.egg.proof)&&[1,2].includes(b.egg.stage);
+    const level=cur?Math.max(1,num(b.level,3)):1;
+    const count=cur?num(b.count,2+level):old?Math.min(num(b.count,3),Math.max(0,used.length-(oldEgg?1:0))):0;
+    const sp=cur&&validSpecies(b.species)?b.species:old&&(count||oldEgg)?ranchIDs[i]:null;
+    const egg=sp&&(oldEgg||cur&&b.egg?.species===sp&&[1,2].includes(b.egg.stage))?{species:sp,stage:b.egg.stage,due:num(b.egg.due)}:null;
+    return {schema:3,species:sp||null,level,count:sp?count:0,due:cur||old?num(b.due):0,fed:(cur||old)&&count>0&&b.fed===true,goods:num(b?.goods,99),legacyCount:cur||old?num(b.legacyCount,3):num(b?.count,3),egg};
+
+   }),
+   plots:Array.from({length:12},(_,i)=>{
     const b=x.plots?.[i];
     return b&&[0,1].includes(b.kind)?{kind:b.kind,stage:num(b.stage,3),due:num(b.due)}:null;
-   })};
+   })};fillPlots(value);return value;
  }
  const tx=g=>'ben444:garden:v1:'+String(g.rev+1);
  const rainToday=g=>{const r=G.QReview444,day=r?.dayKey();return day&&r.following()==='u-mua'&&g.rainDay!==day?day:null};
@@ -24,7 +44,7 @@
    {type:'produce',id,quantity:g.stock[i]},{type:'consumable',id,quantity:g.packed[i]},{type:'seed',id,quantity:g.seeds[i]}]),
    match:{effectSpec:g.active===1?{kind:'healMax',fraction:.12,trigger:'onceOnStart'}:g.active===2?{kind:'terrainSlow',penaltyMultiplier:.80,until:'matchEnd'}:null,sequence:g.matchSeq,active:g.active?ids[g.active-1]:null,effect:g.active?effects[g.active-1]:null},
    week:G.Q72Life.read().week,rep:G.Q72Life.read().rep,relationships:Object.entries(LD.trust||{}).map(([id,trust])=>({id,trust})),
-   time:{unit:'garden-action',value:g.growTurn,tide:s.tide,slot:G.Q72Life.read().slot},pet:{stage:s.pet,following:g.follow,receipt:s.receipt}};
+   ranch:g.ranch.map((b,i)=>({...b,speciesName:speciesName(b.species),capacity:capacity(b)})),time:{unit:'garden-action',value:g.growTurn,tide:s.tide,slot:G.Q72Life.read().slot},pet:{stage:s.pet,following:g.follow,receipt:s.receipt}};
  }
  // Native consumption bridge. Only a newer match sequence can consume a portion.
  function match(s,id,op,food,token){
@@ -44,36 +64,40 @@
   }else return false;
   g.rev++;return true;
  }
- function action(s,id,op,site,seed,wallet){
-  const g=s.garden,i=site-1,b=g.plots[i];
-  if(id!==tx(g)||g.rev>=1e8||![0,1].includes(seed))return false;
+ function action(s,id,op,site,seed,wallet,choice){
+  const g=s.garden,i=plotIndex(site),b=g.plots[i],p=penIndex(site),pen=g.ranch[p],ti=tubeIndex(site),tank=g.ranch[ti];
+  if(id!==tx(g)||g.rev>=1e8||!(op==='ranch-sell'?[0,1,2]:[0,1]).includes(seed))return false;
+  const drain=()=>{if(--g.canLeft<=0){g.canLeft=0;g.can=0}};
   switch(op){
    case 'pump':{
     if(site!==0&&site!==3)return false;
     const kind=site===0?1:2;
-    if(g.can===kind)return false;
-    g.can=kind;break;
+    if(g.can===kind&&g.canLeft===canMax)return false;
+    g.can=kind;g.canLeft=canMax;break;
    }
    case 'sow':
-    if(![0,1].includes(i)||b||!g.seeds[seed]||g.stock[seed]>97)return false;
+    if(i<0||b||!g.seeds[seed]||g.stock[seed]>97)return false;
     g.seeds[seed]--;g.plots[i]={kind:seed,stage:0,due:0};break;
    case 'rain':{
     const day=rainToday(g);if(!day||!b||b.kind!==0||b.stage!==0)return false;
-    g.rainDay=day;b.stage=1;b.due=g.growTurn+1+(i===b.kind?1:2);break;
+    g.rainDay=day;b.stage=1;b.due=g.growTurn+1+(habitat(i)===b.kind?1:2);break;
    }
    case 'water':case 'help':{
     if(!b||b.stage!==0)return false;
     const helper=op==='help';
     if(helper?!(s.pet===3&&g.follow&&b.kind===0):g.can!==b.kind+1)return false;
-    if(!helper)g.can=0;
-    b.stage=1;b.due=g.growTurn+1+(i===b.kind?1:2);break;
+    if(!helper)drain();
+    b.stage=1;b.due=g.growTurn+1+(habitat(i)===b.kind?1:2);break;
    }
    case 'mutate':
-    if(!b||b.stage!==2||g.can!==(b.kind?1:2)||i!==b.kind)return false;
-    g.can=0;b.stage=3;g.seen=true;break;
+    if(!b||b.stage!==2||g.can!==(b.kind?1:2)||habitat(i)!==b.kind)return false;
+    drain();b.stage=3;g.seen=true;break;
    case 'pick':
     if(!b||b.stage<2||g.stock[b.kind]+(b.stage===3?2:1)>99)return false;
-    g.stock[b.kind]+=b.stage===3?2:1;g.seeds[b.kind]++;g.plots[i]=null;break;
+    g.stock[b.kind]+=b.stage===3?2:1;g.seeds[b.kind]=Math.min(seedMax,g.seeds[b.kind]+1);g.plots[i]=null;fillPlots(g);break;
+   case 'seed-buy':
+    if(site!==5||!wallet||wallet.coins<5||g.seeds[seed]>=seedMax)return false;
+    wallet.coins-=5;g.seeds[seed]++;break;
    case 'sell':case 'pack':
     if(site!==5||!g.stock[seed]||!wallet)return false;
     if(op==='pack'){
@@ -84,6 +108,32 @@
      wallet.coins+=prices[seed];
     }
     g.stock[seed]--;break;
+   case 'incubate-ranch':{
+    if(!tank||tank.count>=capacity(tank)||tank.egg||!validSpecies(choice)||tank.species&&tank.species!==choice||!eligibleSpecies(tank).some(m=>m.id===choice)||!wallet)return false;
+    if(!G.Q78Album?.farmDebit?.(wallet,choice,1))return false;
+    tank.species=choice;tank.egg={species:choice,stage:1,due:0};break;
+   }
+   case 'ranch-upgrade':{
+    if(!pen?.species||!pen.count||pen.level>=3||!wallet||!G.Q78Album?.farmDebit?.(wallet,pen.species,pen.level+1))return false;
+    pen.level++;break;
+   }
+   case 'nourish-ranch':
+    if(!tank?.egg||tank.egg.stage!==1||!g.stock[ti%2])return false;
+    g.stock[ti%2]--;tank.egg.stage=2;tank.egg.due=g.growTurn+3;break;
+   case 'hatch-ranch':
+    if(!tank?.egg||tank.egg.stage!==2||tank.egg.due>g.growTurn||tank.count>=capacity(tank))return false;
+    tank.count++;tank.egg=null;break;
+   case 'ranch-feed':
+    if(!pen?.count||pen.fed||g.stock[p%2]<1)return false;
+    g.stock[p%2]--;pen.fed=true;pen.due=g.growTurn+3;break;
+   case 'ranch-collect':
+    if(!pen?.count||!pen.fed||pen.due>g.growTurn||pen.goods+pen.count>99)return false;
+    pen.goods+=pen.count;pen.fed=false;pen.due=0;break;
+   case 'ranch-sell':{
+    const j=seed;
+    if(site!==20||!g.ranch[j]?.goods||!wallet||!Number.isSafeInteger(wallet.coins+ranchPrices[j]))return false;
+    g.ranch[j].goods--;wallet.coins+=ranchPrices[j];break;
+   }
    case 'feed':
     if(site!==4||![1,2].includes(s.pet)||!g.stock[s.pet-1])return false;
     g.stock[s.pet-1]--;s.pet++;s.fed=s.tide;break;
@@ -97,35 +147,54 @@
  }
  function mount(d,o){
   d.dataset.view='garden';
-  d.innerHTML='<canvas class="beds444" tabindex="0" aria-label="Phòng ươm. WASD hoặc chạm sàn để đi."></canvas><div class="gh444"><button data-ben="back">‹ '+(o.street?'Phố':'Bến')+'</button><b></b><button data-ben="focus">Nhìn gần</button><button data-ben="lab">Ảnh · Dũng</button></div><div class="route444"></div><div class="gardentools"><output aria-live="polite"></output><div><button data-ben="seed"></button><button data-ben="do"></button><button data-ben="alt"></button></div></div>';
+  d.innerHTML='<canvas class="beds444" tabindex="0" aria-label="Khu ươm dị thể · WASD hoặc chạm đất để đi."></canvas><div class="gh444"><button data-ben="back">‹ '+(o.backLabel||(o.street?'Phố':'Bến'))+'</button><b></b><button data-ben="focus">Nhìn gần</button><button data-ben="lab">Phòng tối</button></div><div class="route444"></div><div class="gardentools"><output aria-live="polite"></output><div><button data-ben="seed"></button><button data-ben="do"></button><button data-ben="alt"></button><button data-ben="buy" hidden>Mua giống · 5 xu</button><button data-ben="extra" hidden></button></div></div>';
   const $=key=>d.querySelector('[data-ben="'+key+'"]'),cv=d.querySelector('.beds444'),c=cv.getContext('2d'),tip=d.querySelector('output');
-  let state=o.read(),g=state.garden,seed=0,site=-1,t=0,alive=true,lock=0,msg='',until=0,main='',alt='';
-  $('back').onclick=o.back;$('lab').onclick=o.photo;
+  let state=o.read(),g=state.garden,seed=0,ranchChoice=0,site=-1,t=0,alive=true,lock=0,msg='',until=0,main='',alt='',extra='';
+  $('back').onclick=o.back;$('lab').onclick=()=>room.visit(24);
   function show(text){msg=text;until=t+1.65}
   function ui(){
-   const b=g.plots[site-1];
-   let line='',label='',other='';main='';alt='';
-   if(site<0){line='Chạm thiết bị để đi tới · WASD hoặc chạm sàn.';label=''}
-   else if(site===6){line='Cửa ra · '+(o.street?'Bến Hàm Cá':'Về bến');label='Ra ngoài';main='exit'}
-   else if(site===5){
+   const i=plotIndex(site),b=g.plots[i],p=penIndex(site),pen=g.ranch[p],ti=tubeIndex(site),tank=g.ranch[ti];
+   let line='',label='',other='',bonus='';main='';alt='';extra='';
+   if(site<0){line='Chạm đất hoặc chạm luống / chuồng để đi tới.';label=''}
+   else if(site===6){line='Cửa ra · '+(o.backLabel?'Về '+o.backLabel:(o.street?'Về phố':'Về bến'));label='Ra ngoài';main='exit'}
+   else if(site===24){line='Anh Dũng · Hồ sơ đã quét và rửa ảnh.';label='Vào phòng tối';main='photo'}
+   else if(site===25){const pets=petRoster(),following=G.QReview444?.following?.();line=pets.length?(pets.length+' pet đã mở · '+(pets.find(p=>p.id===following)?.name||'Chưa có pet đi theo')):'Chưa có pet · Mở đồng hành từ nhiệm vụ và bến cá.';label='Chọn pet';if(pets.length)main='choose-pet'}
+   else if(ti>=0){
+    line='Bình ươm '+(ti+1)+(tank.species?' · '+speciesName(tank.species):' · Trống');
+    if(!tank.egg){label='Chọn dị thể';if(tank.count<capacity(tank)){main='choose-species';line+=' · Dùng Tiêu bản đã quét.'}else{line+=' · Chuồng đã đầy.';label='Tới chuồng';main='to-pen'}}
+    else if(tank.egg.stage===1){line+=' · Cần 1 '+crops[ti%2]+' làm dinh dưỡng.';label='Bổ sung dinh dưỡng';if(g.stock[ti%2])main='nourish-ranch'}
+    else if(tank.egg.due<=g.growTurn){line+=' · Đã phát triển đủ.';label='Nở · Đưa về chuồng';main='hatch-ranch'}
+    else {line+=' · Còn '+(tank.egg.due-g.growTurn)+' lượt chăm.';label='Đang ươm'}
+   }else if(site===20){
+    const j=ranchChoice;
+    line='Mẫu nuôi '+speciesName(g.ranch[j].species)+' ×'+g.ranch[j].goods+' · '+G.QTien999.money(ranchPrices[j])+'/món';
+    label='Bán 1';if(g.ranch[j].goods)main='ranch-sell';
+   }else if(p>=0){
+    line='Chuồng '+(p+1)+(pen.species?' · '+speciesName(pen.species):' · Trống')+' · '+pen.count+'/'+capacity(pen);
+    if(!pen.count){line+=' · Chọn loài đã quét ở bình ươm.';label='Tới bình ươm';main='to-tube'}
+    else if(pen.fed){if(pen.due<=g.growTurn){line+=' · Có mẫu nuôi';label='Thu sản phẩm';main='ranch-collect'}else{line+=' · Còn '+(pen.due-g.growTurn)+' lượt chăm';label='Đang nghỉ'}}
+    else{line+=' · Ăn '+crops[p%2];label='Cho cả chuồng ăn';if(g.stock[p%2])main='ranch-feed';if(pen.count<capacity(pen)){alt='to-tube';other='Tới bình ươm'}}
+   if(p>=0&&pen?.species&&pen.count&&pen.level<3){bonus='Nâng chuồng · '+(pen.level+1)+' mẫu';if(available(pen.species)>=pen.level+1)extra='ranch-upgrade'}
+   }else if(site===5){
     line=crops[seed]+' ×'+g.stock[seed]+' · '+effects[seed]+' · Đã gói '+g.packed[seed]+' · Túi đồ khi săn (1 món/kèo)';
     label='Bán 1 · '+G.QTien999.money(prices[seed]);other='Gói 1';
-    if(g.stock[seed]){main='sell';if(g.packed[seed]<99)alt='pack'}
+    if(g.stock[seed]){main='sell';if(g.packed[seed]<99)alt='pack'}else if(g.seeds[seed]<seedMax){if(LD.coins>=5)main='seed-buy';label='Mua giống · 5 xu';other=''}
+    if(g.seeds[seed]<seedMax&&!alt&&g.stock[seed]){alt='seed-buy';other='Mua giống · 5 xu'}
    }
    else if(site===0||site===3){
     const v=site===0?1:2;
     line=site===0?'Nấm mang ưa nước ngọt và bóng râm.':'Lá gỉ ưa nước lợ và ánh đèn.';
-    if(g.can===v){label='Đã đầy';line+=' Mang tới luống.'}
+    if(g.can===v&&g.canLeft===canMax){label='Đã đầy';line+=' Mang tới luống.'}
     else{main='pump';label=g.can?'Đổi nước':'Bơm nước'}
    }else if(site===4){
     if(!state.pet){line='Cá bóng kính · Rửa âm bản ở phòng anh Dũng để ươm.';main='photo';label='Tới phòng ảnh'}
     else if(state.pet<3){
      const k=state.pet-1;line=(k?'Cá non':'Mầm')+' cần 1 '+crops[k]+'.';label='Cho ăn';
-     if(g.stock[k])main='feed';else line+=' Gieo ở '+sites[k+1][1]+'.';
+     if(g.stock[k])main='feed';else line+=' Trồng thức ăn ở luống.';
     }else{line='Cá trưởng thành · Có thể tưới nấm bên bạn.';main='follow';label=g.follow?'Về bể':'Đi theo'}
    }else if(!b){
-    line=crops[seed]+' · '+(seed===site-1?'Hợp đất.':'Chậm thêm 1 lượt.')+' Cần nước '+water[seed+1].toLowerCase()+'.';
-    if(g.stock[seed]>97)line='Kho gần đầy. Đổi giống.';else main='sow';label='Gieo';
+    line=crops[seed]+' · '+(seed===habitat(i)?'Hợp đất.':'Chậm thêm 1 lượt.')+' Cần nước '+water[seed+1].toLowerCase()+'.';
+    if(g.stock[seed]>97){line='Kho gần đầy. Đổi giống.';label='Gieo'}else if(!g.seeds[seed]){line='Hết giống · Ghé kho nông sản.';label='Tới kho';main='to-store'}else{main='sow';label='Gieo'}
    }else if(!b.stage){
     line=crops[b.kind]+' · Cần nước '+water[b.kind+1].toLowerCase()+'.';label='Tưới';
     if(g.can===b.kind+1)main='water';else line+=' Ghé '+sites[b.kind?3:0][1]+'.';
@@ -134,36 +203,78 @@
     line='Còn '+(b.due-g.growTurn)+' lượt · Bơm nước hoặc chăm luống bên.';label='Đang lớn';
    }else{
     main='pick';label='Hái ×'+(b.stage===3?2:1);line=crops[b.kind]+(b.stage===3?' · Hai miệng cùng thở.':' đã chín.');
-    if(b.stage===2&&b.kind===site-1){
+    if(b.stage===2&&b.kind===habitat(i)){
      line+=' Thử nước '+water[2-b.kind].toLowerCase()+' để biến dị.';
      if(g.can===2-b.kind){alt='mutate';other='Đổi dòng'}
     }
    }
-   for(const [k,v] of [['do',label],['alt',other],['seed',site===5?'Đổi món':crops[seed]+' ×'+g.seeds[seed]]])if($(k).textContent!==v)$(k).textContent=v;
-   $('seed').hidden=![1,2,5].includes(site);$('do').hidden=!label;$('alt').hidden=!alt;$('do').disabled=!main;
-   const status=site===5?('Kho · '+G.QTien999.money(LD.coins)):'Bình '+water[g.can]+' · Nấm '+g.stock[0]+' · Lá '+g.stock[1];
+   for(const [k,v] of [['do',label],['alt',other],['extra',bonus],['seed',site===20?'Đổi sản phẩm':site===5?'Đổi món':crops[seed]+' ×'+g.seeds[seed]]])if($(k).textContent!==v)$(k).textContent=v;
+   $('seed').hidden=!(i>=0||site===5||site===20);$('do').hidden=!label;$('alt').hidden=!alt;$('do').disabled=!main;$('extra').hidden=!bonus;$('extra').disabled=!extra; $('buy').hidden=site!==5||g.seeds[seed]>=seedMax||!g.stock[seed]; $('buy').disabled=LD.coins<5;
+   const status=site===5?('Kho · '+G.QTien999.money(LD.coins)):'Bình '+water[g.can]+(g.can?' '+g.canLeft+'/'+canMax:'')+' · Nấm '+g.stock[0]+' · Lá '+g.stock[1];
    const h=d.querySelector('b');if(h.textContent!==status)h.textContent=status;
    if(tip.textContent!==(t<until?msg:line))tip.textContent=t<until?msg:line;
   }
-  function run(op){
+  function openPicker(kind,slot){
+   if(d.dataset.picking==='1')return;
+   const pet=kind==='pet',rows=pet?petRoster():eligibleSpecies(g.ranch[slot]);
+   const sheet=document.createElement('dialog');sheet.id='farmSpecies444';sheet.dataset.kind=kind;sheet.setAttribute('aria-label',pet?'Chọn pet':'Chọn dị thể đã quét');
+   sheet.innerHTML='<header><div><small class="farmIndex444"></small><b></b></div><button type="button" data-close aria-label="Đóng">×</button></header><p aria-live="polite"></p><section></section><footer><button type="button" data-prev aria-label="Trang trước">‹</button><span></span><button type="button" data-next aria-label="Trang sau">›</button></footer>';
+   let page=0;const title=sheet.querySelector('header b'),body=sheet.querySelector('section'),info=sheet.querySelector('footer span'),msg=sheet.querySelector('p'),close=()=>{d.dataset.picking='';if(sheet.open)sheet.close();sheet.remove();};
+   sheet.querySelector('.farmIndex444').textContent=pet?'HỒ SƠ ĐỒNG HÀNH':'TỦ TIÊU BẢN / BÌNH 0'+(slot+1);
+   title.textContent=pet?'Chọn pet':'Chọn dị thể';
+   const pages=Math.max(1,Math.ceil(rows.length/4));
+   function draw(){
+    body.replaceChildren();info.textContent=(page+1)+' / '+pages;sheet.querySelector('[data-prev]').disabled=page===0;sheet.querySelector('[data-next]').disabled=page>=pages-1;
+    if(!rows.length){const empty=document.createElement('p');empty.textContent=pet?'Chưa có pet.':'Chưa quét được dị thể nào. Đi săn và thu Tiêu bản trước.';body.append(empty)}
+    for(const [index,m] of rows.slice(page*4,page*4+4).entries()){
+     const b=document.createElement('button');b.type='button';b.className='farmChoice444';b.dataset.serial=String(page*4+index+1).padStart(2,'0');
+     if(!pet){if(m.src&&!G.Q14Beasts?.has(m.id)){const img=new Image();img.src=m.src;img.alt='';b.append(img)}else{const cv=document.createElement('canvas');cv.width=144;cv.height=144;cv.dataset.frame788=m.frame||m.id;b.append(cv)}}
+     else{const cv=document.createElement('canvas');cv.width=144;cv.height=116;b.append(cv);const pen=cv.getContext('2d'),atlas={'u-mua':'rain','muc-am-ban':'negative','ham-sap':'gate',nu:'nu'}[m.id];
+      if(atlas){const im=new Image();im.onload=()=>{if(!cv.isConnected)return;const box={nu:[15,30,318,179],rain:[88,88,211,216],negative:[67,18,243,260],gate:[61,132,314,177]}[atlas];const [sx,sy,cw,ch]=box,k=Math.min(144/cw,116/ch);pen.drawImage(im,sx,sy,cw,ch,(144-cw*k)/2,(116-ch*k)/2,cw*k,ch*k)};im.src='review444/'+atlas+'.png'}
+      else{pen.fillStyle='#a6dd93';pen.beginPath();pen.ellipse(68,63,34,18,0,0,Math.PI*2);pen.fill();pen.fillStyle='#ac7142';pen.beginPath();pen.moveTo(39,63);pen.lineTo(9,38);pen.lineTo(13,83);pen.closePath();pen.fill();pen.fillStyle='#141c16';pen.beginPath();pen.ellipse(92,59,6,8,0,0,Math.PI*2);pen.fill()}}
+
+     const label=document.createElement('b');label.textContent=m.name;const count=document.createElement('small');
+     count.textContent=pet?(G.QReview444?.following?.()===m.id?'Đang đi theo':'Gọi đi theo'):(m.count?'×'+m.count+' Tiêu bản':'Hết Tiêu bản');
+     b.append(label,count);b.disabled=!pet&&m.count<1;b.onclick=()=>{close();if(pet){const want=G.QReview444?.following?.()===m.id?null:m.id;if(G.QReview444?.follow?.(want)){state=o.read();g=state.garden;room.react?.('pet-follow',25);show(want?m.name+' đi theo bạn.':'Pet về khu nghỉ.');ui()}else show('Chưa đổi được pet.')}else run('incubate-ranch',m.id)};
+     body.append(b);
+    }
+    if(!pet)G.Q78Album?.illustrate?.(body);
+    msg.textContent=pet?'Chọn pet đã mở. Bấm lại để cho nghỉ.':'Dùng 1 Tiêu bản của loài đã quét để ươm.';
+   }
+   sheet.querySelector('[data-close]').onclick=close;sheet.querySelector('[data-prev]').onclick=()=>{if(page>0){page--;draw()}};sheet.querySelector('[data-next]').onclick=()=>{if(page<pages-1){page++;draw()}};sheet.oncancel=e=>{e.preventDefault();close()};sheet.onclose=()=>{d.dataset.picking='';sheet.remove()};document.body.append(sheet);d.dataset.picking='1';sheet.showModal();draw();
+  }
+  function run(op,choice){
    if(!op||performance.now()<lock||!alive)return;
    if(op==='exit')return o.back();
    if(op==='photo')return o.photo();
-   const before=g.plots[site-1],next=o.apply(tx(g),op,site,seed);
+   if(op==='choose-species')return openPicker('species',tubeIndex(site));
+   if(op==='choose-pet')return openPicker('pet',0);
+   if(op==='to-pen')return room.visit(penSites[tubeIndex(site)]);
+   if(op==='to-tube')return room.visit(tubeSites[penIndex(site)]);
+   if(op==='to-store')return room.visit(5);
+   const before=g.plots[plotIndex(site)],next=o.apply(tx(g),op,site,op==='ranch-sell'?ranchChoice:seed,choice);
    if(!next){show('Chưa lưu được. Kiểm tra kho hoặc tải lại.');return}
-   lock=performance.now()+320;state=next;g=state.garden;
+   lock=performance.now()+320;state=next;g=state.garden;room.react?.(op,site);
    if(op==='help')show('Cá tưới nấm. Bình vẫn còn nguyên.');
    if(op==='rain'){show('Ú Mưa hứng sương tưới Nấm. Bình vẫn nguyên.');G.QPetFollow444?.react('u-mua')}
    if(op==='mutate')show('Ống nước đập hai nhịp. Luống mọc thêm một đầu.');
    if(op==='pick')show('+'+(before.stage===3?2:1)+' '+crops[before.kind]+' · Giữ lại giống.');
    if(op==='feed')show(state.pet===3?'Cá đã lớn. Gọi nó đi cùng.':'Cá non mở mắt. Bữa sau ăn Lá gỉ.');
    if(op==='help')room.water();
+   if(op==='incubate-ranch')show('Tiêu bản đã được đưa vào bình.');
+   if(op==='nourish-ranch')show('Mầm dị thể bắt đầu phát triển.');
+   if(op==='hatch-ranch')show('Dị thể đã nở, chuyển đến khu nuôi.');
+   if(op==='ranch-upgrade')show('Chuồng đã được mở rộng.');
+   if(op==='ranch-feed')show('Cả chuồng đang tiêu hóa.');
+   if(op==='ranch-collect')show('Đã nhập sản phẩm dị thể vào kho.');
+   if(op==='seed-buy')show('Đã mua 1 giống '+crops[seed]+'.');
+   if(op==='ranch-sell')show('Đã bán một sản phẩm.');
    if(op==='pack')show('Đã gói 1 '+crops[seed]+'. Mở Túi đồ khi săn.');
    if(op==='sell')show('Đã bán 1 '+crops[seed]+' · +'+G.QTien999.money(prices[seed]));
    if(G.Q444SFX)G.Q444SFX.emit('garden.'+op);else G.QBell99?.fx(['pump','help','water'].includes(op)?'splash':'chime');ui();
   }
-  $('do').onclick=()=>run(main);$('alt').onclick=()=>run(alt);
-  $('seed').onclick=()=>{seed=1-seed;until=0;ui()};
+  $('do').onclick=()=>run(main);$('alt').onclick=()=>run(alt);$('extra').onclick=()=>run(extra);
+  $('buy').onclick=()=>run('seed-buy');$('seed').onclick=()=>{if(site===20)ranchChoice=(ranchChoice+1)%3;else seed=1-seed;until=0;ui()};
   const black='#100f13',gold='#f4b35b',mint='#a8ec87',rust='#9c442a';
   function poly(fill,...p){
    c.beginPath();c.moveTo(p[0],p[1]);for(let j=2;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);
@@ -210,9 +321,9 @@
    if(stage===3){oval(0,-64,8,8,black);oval(0,-64,6,5,tint);oval(0,-64,2,5,black)}
    c.restore();
   }
-  const room=G.QPhongB.mount(d,{...o,state:()=>state,grow,fish,exit:o.back,clear:()=>{if(until){until=0;ui()}},seed:()=>$('seed').click(),use:isAlt=>run(isAlt?alt:main),
+  const room=G.QFarm1445.mount(d,{...o,state:()=>state,grow,fish,exit:o.back,clear:()=>{if(until){until=0;ui()}},seed:()=>$('seed').click(),use:isAlt=>run(isAlt?alt:main),
    ui:(i,time)=>{const dirty=i!==site||!t||(t<until&&time>=until);site=i;t=time;if(dirty)ui()}});
-  return ()=>{alive=false;room.stop()};
+  return ()=>{alive=false;delete d.dataset.picking;const sheet=document.getElementById('farmSpecies444');if(sheet?.open)sheet.close();sheet?.remove();room.stop()};
  }
- G.QVuon444=Object.freeze({recover,action,match,mount,snapshot});
+ G.QVuon444=Object.freeze({recover,action,match,mount,snapshot,plotSites,penSites,tubeSites,ranchIDs,ranchNames,ranchGoods,speciesName,capacity,farmSpecies,petRoster});
 })();

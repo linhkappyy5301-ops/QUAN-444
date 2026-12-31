@@ -145,36 +145,6 @@
     spray(x,y-8,radius,q,big?14:10);
    }
   }
-  function punch(){
-   // Slime is 2m tall in the existing actor-height contract. Arm begins
-   // inside its near shoulder, at body scale, and joins the glove.
-   const h=window.QEpicHeight?.(9,false)||87,hand=h*.205;
-   const dir=u<x?-1:u>x?1:(f.face<0?-1:1);
-   const sx=x+dir*h*.21,sy=y-h*.45,tx=u,ty=v-h*.34;
-   const length=hypot(tx-sx,ty-sy),reach=quiet?.76:out(p/.36)*(1-sat((p-.53)/.46)**2);
-   const d=max(hand*.6,length*reach),k=.46+.54*reach;
-   g.save();g.translate(sx,sy);
-   g.rotate(length<2?(dir<0?PI:0):atan2(ty-sy,tx-sx));
-   fade(sat((1-p)*6));
-   const waist=h*.075,wide=hand*.7,bow=move*sin(tau*p)*h*.04;
-   // Use reflective, subdued pigments from the approved slime sheet.
-   const body=paint(0,-wide,0,wide,'#d3bfd7','#777f9f','#6f8d91','#9db9ad','#6a728f');
-   g.beginPath();g.moveTo(-h*.10,-waist);
-   g.bezierCurveTo(d*.30,bow-waist,d*.68,bow-wide,d,-wide);
-   g.lineTo(d,wide);g.bezierCurveTo(d*.72,bow+wide,d*.33,bow+waist,-h*.10,waist);
-   g.closePath();rim(body,1.9);
-   g.beginPath();g.moveTo(0,-waist*.45);g.quadraticCurveTo(d*.55,bow-waist*.45,d,-wide*.52);
-   stroke('#b7cbbf',1.25);
-   // One connected fist, scaled to the character's actual atlas hand.
-   g.translate(d,0);g.scale(k*hand/27,k*hand/27);
-   g.beginPath();g.moveTo(-23,-3);
-   g.bezierCurveTo(-28,-21,-12,-31,-2,-24);g.bezierCurveTo(9,-33,25,-24,23,-16);
-   g.bezierCurveTo(36,-12,35,5,28,8);g.bezierCurveTo(31,22,12,29,2,20);
-   g.bezierCurveTo(-17,31,-33,12,-23,-3);g.closePath();
-   rim(paint(0,-28,0,28,'#ded0df','#8c90ae','#7faca2','#a4b7a9','#666d89'),2);
-   oval(13,-13,7,5,'#dde2ce',0,0,tau,.39);
-   g.restore();
-  }
   // Spirit anatomy. The same vertical aperture opens at the fingers, on
   // the moving tip of the bolt and at the gravitational focus of Tâm chấn.
   const hot='#ff48c6',ion='#4bf8ff',voidColor='#170e32';
@@ -445,7 +415,7 @@
   }
   switch(f.kind){
    case 'meteor':meteor();break;
-   case 'punch':punch();break;
+   // Slime punches are rendered as part of the atlas actor, not FX.
    case 'beam':beam();break;
    case 'wave':wave();break;
    case 'howl':howl();break;

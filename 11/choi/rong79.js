@@ -96,6 +96,8 @@
    return;
   }
   const ctx=reset(root);
+  // HQ owns a scrollable responsive layout; preserve actual 44px targets.
+  if(root===panel&&root.querySelector(':scope>#room57'))return;
   // The compact result owns its responsive layout and detail disclosure.
   // Do not paginate or shrink it a second time (old text was unreadable on phones).
   if((root===panel&&root.querySelector(':scope>.receipt444V8'))||root.closest('.report143'))return;
@@ -141,7 +143,7 @@
   frame=0;
   const life=island.querySelector('.l72panel');
   if(island.open&&life)fit(life);
-  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82,#tree992,#forge16,#show16,#zoom16,#mission991,#do99,#do99Evidence,#q14rush,#tuong30,#book18,#drill140),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
+  const roots=D.querySelectorAll('dialog[open]:not(#life72,#missions82,#tree992,#forge16,#show16,#zoom16,#mission991,#do99,#do99Evidence,#q14rush,#tuong30,#book18,#drill140,#firstHunt1458),#shStores,#shMissions,#shTalk,#u4quest.open #u4more,#a5perk .a5memList,#a5tape .a5endcard');
   for(const el of roots)fit(el);
   if(panel.clientWidth){
    fit(panel.querySelector('.summary75'));fit(panel);

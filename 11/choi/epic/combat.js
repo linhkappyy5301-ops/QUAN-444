@@ -191,7 +191,7 @@
     if(e.hp>=before)return false;
     for(const [t,s] of fired)cut(t,s);
     if(own&&key==='j')G.Q1393?.trail(e,source,G.Q1393Origin||forms());
-    if(key!=='l' && key!=='aid' && !(key==='j' && forms()==='uni')){
+    if(key!=='l' && key!=='aid' && !(key==='j' && (forms()==='uni'||forms()==='slime'))){
       effect('spark',e,.29,pair(active)?(forms()==='an'?blue:gold):(forms()==='slime'?mint:violet),{face:aim(source,e)});
     }
     if(stun && !e.dead)e.stun=max(e.stun||0,stun*(heavy(e) ? 0.28 :1));
@@ -265,7 +265,9 @@
     if(f==='spirit')landed=beam(a,b,n*1.17,'j',false);
     else {
       const sword=f==='an';
-      effect(sword?'slash':'punch',a,.38,sword?blue:mint,{end:b,face:player.face,stroke:s.draws++%2});
+      if(sword)effect('slash',a,.38,blue,{end:b,face:player.face,stroke:s.draws++%2});
+      else {s.arm={...b,face:player.face};s.draws++} // actor-owned physical arm, no detached punch FX
+
       for (const e of list){
         if(!along(a,b,e,sword?61:53))continue;
         if(hit(e,n*(sword?1.38:1.23),'j',sword ? 0.28 :.15))landed=true;
@@ -686,16 +688,12 @@
   // Draw once on the same projected plane as the cast, even when an endpoint
   // leaves a narrow viewport. The renderer only sees active-scene effects.
   const tarot=new Set(['moon','thread','spread','tower','card']);
-  const jelly=new Set(['meteor','punch','wave','howl','beam']);
+  const jelly=new Set(['meteor','wave','howl','beam']);
   function paint(){
     if(!scene?.fx.length||scene.actor!==player||scene.room!==Q4.R||scene.contract!==ldContract)return;
     const quiet=reduced(),g=ctx;
     for(const f of scene.fx){
-      // The slime arm belongs to the live body, not the original cast marker.
-      // Do not attach to another character after a form/party switch.
-      const attached=f.kind==='punch'&&active===9&&forms()==='slime';
-      const root=attached?pos(player):f;
-      const [x,y]=pr(root.x,root.y,root.z||0),[u,v]=f.end?pr(f.end.x,f.end.y,f.end.z||0):[x,y];
+      const [x,y]=pr(f.x,f.y,f.z||0),[u,v]=f.end?pr(f.end.x,f.end.y,f.end.z||0):[x,y];
       if(max(x,u)<-255||min(x,u)>VW+255||max(y,v)<-200||min(y,v)>VH+440)continue;
       const p=cap(f.age/f.life);
       const render=f.kind==='gravity'?G.QGravityFX:tarot.has(f.kind)?G.QTarotFX:jelly.has(f.kind)?G.QGelFX:G.QFilmFX;

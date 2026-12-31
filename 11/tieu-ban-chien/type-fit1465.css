@@ -1,0 +1,51 @@
+/* 14.6.5 · typography only: preserve accepted 1464 plate, card art, maps and controls.
+   Local Vietnamese glyphs have tall marks: reserve a real line box instead of
+   clipping the diacritics to the original painted label's fixed percent. */
+#app .the .ten[data-full]{top:auto!important;bottom:16.1%!important;height:max(10%,1.55em)!important;min-height:1.55em!important;line-height:1.12!important;box-sizing:border-box;letter-spacing:0!important;overflow:hidden!important;white-space:nowrap!important;align-items:center;justify-content:center}
+#app>.dau .la .the .ten[data-full]{top:auto!important;bottom:14.5%!important;height:max(12%,1.55em)!important;min-height:1.55em!important;padding:1px!important}
+#app .fieldManual1462 .the .ten[data-full],#app .workshop1462 .the .ten[data-full]{height:max(11%,1.55em)!important}
+#app>.man[data-ledger1462] .luoi .the .so{width:26%!important;font-size:18.5cqw!important;line-height:1.05!important}
+#app>.man[data-ledger1462] .luoi .the :is(.phi,.suc){left:1.5%!important}
+#app>.man[data-ledger1462] .luoi .the :is(.utg,.ben){right:1.5%!important}
+#app>.man[data-ledger1462] .luoi .the :is(.phi,.utg){top:1%!important}
+#app>.man[data-ledger1462] .luoi .the :is(.suc,.ben){bottom:1%!important}
+/* Preview is still on its original arena: only bring the card's text/counters on-screen. */
+#app>.workshop1462 .xemthu .la1{bottom:2.5%!important;width:13.5%!important}
+#app>.workshop1462 .xemthu .la1 .so{width:26%!important;font-size:18.5cqw!important;line-height:1.05!important}
+#app>.workshop1462 .xemthu .la1 :is(.suc,.ben){bottom:1%!important}
+#app>.workshop1462 .xemthu .la1 :is(.phi,.utg){top:1%!important}
+#app>.workshop1462 .xemthu .la1 :is(.phi,.suc){left:1.5%!important}
+#app>.workshop1462 .xemthu .la1 :is(.utg,.ben){right:1.5%!important}
+#app>.hop .resultMast1463 h3{font-size:clamp(31px,8.8vw,43px)!important;line-height:1.08!important;white-space:nowrap;max-width:100%;margin:3px 0 3px!important}
+.resultMast1463 small{font-size:11px;line-height:1.28}.resultMast1463>span{font-size:10px;line-height:1.25;letter-spacing:.035em}
+.resultDuel1463 .pressureRead1464 small{font-size:11px!important;line-height:1.2!important;min-height:1.22em;letter-spacing:0;text-overflow:ellipsis}
+.resultRounds1463 small{font-size:10px;line-height:1.25}.resultRounds1463 b{font-size:14px!important;line-height:1.2!important;transform:none!important}
+.resultReward1463 small{font-size:11px;line-height:1.25}.resultSpecimen1463 small{font-size:10px;line-height:1.3}.resultSpecimen1463 b{line-height:1.17}
+.resultRailTitle1463>span{font-size:17px;line-height:1.2}.resultRailTitle1463>small{font-size:11px;line-height:1.2}
+#app>.hop.resultHall1463 .resultActions1463 button{line-height:1.25!important;font-size:16px!important;white-space:nowrap}
+@media(max-width:360px){.resultMast1463 small{font-size:10px}.resultMast1463>span{font-size:9px}.resultDuel1463 .pressureRead1464 small{font-size:9.5px!important}.resultRounds1463>div{flex-direction:column;gap:1px;padding:4px 2px;min-height:38px}.resultRounds1463 small{font-size:9px}.resultRounds1463 b{font-size:12px!important}.resultReward1463 small{font-size:10px}.resultRailTitle1463>span{font-size:16px}.resultRailTitle1463>small{font-size:10px}}
+@media(min-aspect-ratio:1/1) and (max-height:460px){#app>.hop .resultMast1463 h3{font-size:36px!important}.resultRailTitle1463>span{font-size:16px}.resultMast1463>span{font-size:9px}}
+
+/* 14.6.9 — measured glyph-box fixes for the approved native parchment and
+   pressure gauge. Font ascenders/descenders need real space at all resolutions,
+   especially the Vietnamese diacritics on the first line of the arena poster. */
+@layer readable444{
+ #app>.man.homeCinema444 .homeTitle444{line-height:1.34!important;margin-block:0 1px!important}
+ #app>.man.homeCinema444 .homeStart444{line-height:1.36!important}
+ #app>.man.homeCinema444 .homeStart444>span{min-width:0;line-height:1.36!important;text-wrap:balance}
+}
+#app>.dau .hud .energyGauge{padding-block:2px!important;align-items:center}
+#app>.dau .hud .energyGauge>span{align-items:center;line-height:1.35!important;min-height:1.28em}
+#app>.dau .hud .energyGauge small{line-height:1.36!important}
+#app>.dau .hud .energyGauge b,#app>.dau .hud.b1 .energyGauge b{line-height:1.3!important}
+#app>.dau .menu{font-size:16px!important;line-height:1.4!important}
+@media(min-aspect-ratio:1/1){
+ @layer readable444{#app>.man.homeCinema444 .homeTitle444{line-height:1.5!important}}
+ /* Place equivalent values at matching heights on both instruments. */
+ #app>.dau .hud{grid-template-columns:minmax(0,1fr)!important;margin:0!important}
+ #app>.dau .hud>strong{grid-column:1!important;grid-row:1!important;order:0!important}
+ #app>.dau .hud>.od{grid-column:1!important;grid-row:2!important;order:0!important}
+ #app>.dau .hud>.hang2:not(.hang3){grid-column:1!important;grid-row:3!important;order:0!important}
+ #app>.dau .hud>.hang3{grid-column:1!important;grid-row:4!important;order:0!important}
+ #app>.dau .hud .energyGauge b,#app>.dau .hud.b1 .energyGauge b{line-height:1.5!important}
+}

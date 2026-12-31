@@ -5,7 +5,7 @@
  const G=globalThis,S=G.Q4Street;
  const clamp01=n=>Math.max(0,Math.min(1,n)),pi2=Math.PI*2;
  const smooth=n=>{n=clamp01(n);return n*n*(3-2*n)};
- const reduce=()=>!!G.Q4J?.state.reduce;
+ const reduce=()=>!!(G.Q4J?.state?.reduce||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.body?.classList.contains('ui57-still'));
  const touch=()=>typeof U4!=='undefined'&&U4.touch;
  const valid=()=>(ldAccepted||G.Q59Tap?.active)&&Q4.spec&&player&&!G.Q444StreetHub?.active;
  const gold='#ff9940',cyan='#40d8f1',jade='#65edbc';
@@ -153,8 +153,8 @@
   const flicker=reduce()?1:.975+.025*Math.sin(t*4+b.seed);
   ctx.save();ctx.globalCompositeOperation='lighter';
   const strength=flicker*(.63+.26*smooth(safe));
-  pool(x,y,67,56,col,strength*.57);pool(x,y,29,17,'#ffe39f',strength*.9);
-  pool(x,y,44,2,'#ffe9b7',strength);beam(x,y,182,30,col,strength*.86);
+  pool(x,y,35,31,col,strength*.39);pool(x,y,18,11,'#ffe39f',strength*.69);
+  pool(x,y,25,1.4,'#ffe9b7',strength*.58);
   ctx.fillStyle='#fff5cd';ctx.fillRect(x-6,y-2,12,3);
   if(!reduce()&&x>-105&&x<VW+105&&y>-166&&y<VH+45){
    const since=age-startled;
@@ -255,14 +255,14 @@
    const col=stage?cyan:b.shop?b.seed%2?gold:'#f36148':gold;
    fixtures[count++]=x;fixtures[count++]=y+16;
    const gain=.82+.28*calm+.035*Math.sin(t*2+b.x);
-   pool(x+16,y+40,165,91,col,.32*gain);pool(x+20,y+42,83,37,'#ffbc61',.23*gain);
-   broken(x+8,y+6,150,col,.59*gain,t,b.seed|0,true);
+   pool(x+6,y+12,59,25,col,.18*gain);pool(x+7,y+12,28,10,'#ffbc61',.13*gain);
+   broken(x+4,y+3,42,col,.19*gain,t,b.seed|0,true);
   }
   // Breathing room at the entrance, independent of procedural building placement.
   const a=G.Q59Tap?.active?pr(521,427):pr(START.x+62,START.y-41);
-  pool(a[0],a[1],243,145,stage?'#20bcb6':gold,.29+(still?0:.24*(1-smooth(age/4))));
-  pool(u,v,133,78,over?chars[active].color:'#ffc878',over?.34:.16);
-  pool(u,v+6,65,25,'#ffe19b',.17);
+  // Entrance lanterns already illuminate the scene physically.
+  if(over)pool(u,v,69,32,chars[active].color,.24);
+  if(over)pool(u,v+6,36,13,'#ffe19b',.10);
   if(over)broken(u,v+8,52,chars[active].color,.44,still?0:t,47,true);
   // One pair of matching chevrons when dash is usable again. No new HUD.
   if(!still&&age-ready<.31&&player.ground&&!(active===3&&G.Q72Duo?.hidden())){
@@ -369,8 +369,8 @@
   pool(u-35,v-56,112,133,wash,.088);
   const [sx,sy]=G.Q59Tap?.active?pr(430,380,109):pr(START.x-36,START.y-120,130);
   if(!r){
-   pool(sx,sy,288,247,wash,dawn?.21:.14);
-   beam(sx,sy,242,103,wash,dawn?.34:.19);
+   // No synthetic camera-following ambient beam from the entrance.
+
   }else{
    const [x,y]=pr(r.entity.x,r.entity.y);
    pool(x,y-53,176,125,'#ff5319',.17);

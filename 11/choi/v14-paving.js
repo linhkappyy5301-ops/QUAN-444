@@ -157,7 +157,7 @@
    }
    c.restore()
   }
-  if(!wood&&!combat){
+  if(!wood&&!combat&&!c.qStreetGround1459){
    // The foreground reads like masonry, not the repeated rectangle of
    // a screenshot. Damage clusters around corners and drainage slots.
    box(0,0,W,H,dark+'b3');
@@ -197,6 +197,7 @@
   // Spine of a cast-iron storm drain. On the quay it becomes a bolted strap.
   if(!combat)for(const side of [-1,1]){
    const y=mid+side*spread;
+   c.save();if(c.qStreetGround1459){box(0,y-10,W,21,'#130f0c42');c.globalAlpha=.82;}
    box(0,y-7,W,17,'#100d09e3');
    box(0,y-9,W,2,brass+'7a');box(0,y+7,W,1.2,brass+'89');
    for(let x=0;x<W;x+=64){
@@ -224,10 +225,11 @@
     for(let j=0;j<5;j++){c.rotate(TAU/5);line(0,1,0,8,1.8,'#87613f')}
     lip(0,0,2.8);c.restore()
    }
+   c.restore();
   }
   // Broken silhouettes in still water. Jagged scan bands are paper cuts,
   // never a moving video overlay. World X repeats after exactly W units.
-  for(let j=0,x=75;j<(combat?5:9);j++,x+=W/(combat?5:9)){
+  for(let j=0,x=75;!c.qStreetGround1459&&j<(combat?5:9);j++,x+=W/(combat?5:9)){
    const tint=j%4===0&&port?'#c7db84':forge&&j%2?'#ff6831':market&&j%3===1?'#fa7e34':'#ffb443';
    const y=mid+spread*((j%2?-.59:.39)+rnd()*.46);
    const a=k*(36+36*rnd()),b=k*(40+49*rnd());

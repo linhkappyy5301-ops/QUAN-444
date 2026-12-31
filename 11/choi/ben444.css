@@ -116,3 +116,416 @@
 #ben444 .gardentools button{pointer-events:auto}
 #ben444 .gh444 b{color:#f4e4bd;font-size:.87em}
 @media(max-width:490px){#ben444 .gh444 b{max-width:105px;font-size:12px}#ben444 .gardentools{bottom:4%}}
+/* 14.4.5 farm candidate: single continuous view; safe touch targets. */
+#ben444[data-view=garden] .route444{position:absolute;inset:0;pointer-events:none;display:block;z-index:1}
+#ben444[data-view=garden] .route444 .stationB{opacity:0;min-width:38px;min-height:38px}
+#ben444[data-view=garden] .farmHop{position:absolute;right:8px;top:56px;z-index:4;display:flex;gap:4px;pointer-events:none}
+#ben444[data-view=garden] .farmHop button{pointer-events:auto;background:#26362deb;border:1px solid #9c8056;min-height:35px;font-size:13px;padding:4px 9px}
+#ben444[data-view=garden] .gardentools{z-index:5;bottom:max(5px,env(safe-area-inset-bottom));padding-bottom:5px;background:linear-gradient(transparent,#071718f0)}
+#ben444[data-view=garden] .gardentools output{max-width:94%;min-height:25px}
+#ben444[data-view=garden] .gh444{background:#121b16ea;z-index:5}
+@media(max-width:490px){#ben444[data-view=garden] .gh444 button{min-height:43px;padding:5px}#ben444[data-view=garden] .farmHop{top:54px}}
+#ben444[data-view=garden] .stationB[hidden]{display:none!important}
+
+#ben444[data-view=garden] .farmHop{left:7px;right:7px;align-items:center;justify-content:flex-end;top:56px}
+#ben444[data-view=garden] .farmHop>strong{margin-right:auto;font:700 clamp(12px,3.1vw,18px)/1.15 var(--ink444-display,ButDe444),sans-serif;color:#f1dbad;text-shadow:0 2px 3px #111a14;white-space:nowrap}
+#ben444[data-view=garden] .farmHop button{min-height:40px}
+@media(max-width:350px){#ben444[data-view=garden] .farmHop button{padding:4px 6px;min-width:42px}#ben444[data-view=garden] .farmHop>strong{font-size:11px}}
+#ben444[data-view=garden] .gardentools>div{flex-wrap:wrap;max-width:min(96%,700px);margin-inline:auto;gap:4px}
+#ben444[data-view=garden] .gardentools button{min-height:44px;max-width:95%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:360px){#ben444[data-view=garden] .gardentools button{font-size:13px;padding:5px;min-height:42px}}
+
+#ben444 .benProof444{display:grid;gap:4px;margin:7px 0;padding:9px;border:1px solid #aa8656;background:#27382b;color:#e9d4a9}
+#ben444 .benProof444 p{margin:0;font-size:14px}
+#farmSpecies444{position:fixed;inset:0;margin:auto;width:min(94vw,540px);max-height:92dvh;box-sizing:border-box;background:#1e2a20;color:#f7deb1;border:2px solid #a98b5b;box-shadow:0 8px 40px #02100cd9;padding:9px;overflow:auto;font:16px/1.2 var(--ink444-copy,BangDo444),sans-serif}
+#farmSpecies444::backdrop{background:#0a1211c0}
+#farmSpecies444 header,#farmSpecies444 footer{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:44px;margin-bottom:7px}
+#farmSpecies444 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#farmSpecies444 button{font:inherit;color:#f7deb1;min-height:44px;border:1px solid #ac8854;background:#26392d;cursor:pointer}
+#farmSpecies444 button[disabled]{opacity:.6;cursor:not-allowed}
+#farmSpecies444 header button,#farmSpecies444 footer button{min-width:44px}
+#farmSpecies444 .farmChoice444{display:grid;grid-template-rows:clamp(54px,14dvh,130px) auto auto;justify-items:center;gap:2px;padding:7px;min-width:0}
+#farmSpecies444 .farmChoice444 :is(img,canvas){position:static!important;width:100%!important;height:100%!important;max-width:130px;object-fit:contain}
+#farmSpecies444 .farmChoice444 small{color:#bdce83}
+#farmSpecies444 .farmPetMark{display:grid;place-items:center;font-size:48px;color:#b0d889}
+#farmSpecies444 p{font-size:14px;margin:5px 0}
+@media(max-height:460px) and (orientation:landscape){#farmSpecies444{width:min(92vw,710px)}#farmSpecies444 section{grid-template-columns:repeat(4,minmax(0,1fr))}#farmSpecies444 .farmChoice444{grid-template-rows:minmax(45px,20dvh) auto auto}}
+#farmSpecies444{background:linear-gradient(145deg,#243b30dd,#181d17f5),url('assets/lab-paper444.webp') repeat;outline:1px solid #3a3423;outline-offset:3px;border:1px solid #b28e58}
+#farmSpecies444 header{border-bottom:1px solid #a6885166}
+#farmSpecies444 header b{font:700 clamp(17px,4.9vw,23px)/1.14 var(--ink444-display,ButDe444),sans-serif;text-shadow:0 2px 2px #111710}
+#farmSpecies444 .farmChoice444{background:linear-gradient(155deg,#4f4b31cc,#17291d),url('assets/lab-paper444.webp');border:1px solid #b28f56;box-shadow:inset 0 0 0 2px #191e18;position:relative}
+#farmSpecies444 .farmChoice444:not([disabled]):is(:focus-visible,:active){outline:2px solid #b7d888;outline-offset:-3px}
+#farmSpecies444 footer{border-top:1px solid #a6885166;padding-top:6px;margin-top:6px}
+
+/* Industrial estate navigation: quiet chrome on top of the painted world. */
+#ben444[data-view=garden][data-farm-art=industrial]{--lit:#c5ff80;color:#e5ebd7;background:#080f0d}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444{padding:3px max(5px,env(safe-area-inset-right)) 3px max(5px,env(safe-area-inset-left));gap:3px;min-height:40px;background:#08100de8;border-bottom:1px solid #344b36;color:#e9eadb}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button,#ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{
+  min-height:37px;min-width:37px;padding:5px 7px;border:0;border-bottom:2px solid #415341;background:#15211ae8;color:#dbe6cb;box-shadow:none;border-radius:0;font:600 12px/1.05 system-ui,sans-serif;text-align:center
+}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben=back]{border-left:2px solid #bc603a}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben=focus]{border-bottom-color:#a9d963;color:#c8ec95}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button:is(:active,:focus-visible),#ben444[data-view=garden][data-farm-art=industrial] .farmHop>button:is(:active,:focus-visible){border-bottom-color:#b6ff75;color:#d6ffac;outline:0}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font:600 clamp(10px,2.8vw,13px)/1.08 system-ui,sans-serif;max-width:150px;color:#b9c5a8}
+#ben444[data-view=garden][data-farm-art=industrial] .farmHop{left:5px;right:5px;gap:3px;min-height:35px}
+#ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{font:750 12px/1 system-ui,sans-serif;letter-spacing:.06em;color:#e3ebd4;text-shadow:0 1px 3px #000}
+#ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{background:#101b16ec;min-height:34px;border-bottom:1px solid #71855266}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools{background:linear-gradient(0deg,#070e0de6,transparent);padding-bottom:max(4px,env(safe-area-inset-bottom))}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools>output{font:500 12px/1.2 system-ui,sans-serif;color:#d6e1c7;background:#0a140fdd;border:0;border-left:2px solid #a3d470;padding:5px 8px;margin:0 auto 4px;min-height:0;max-width:calc(100% - 15px)}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools button{font:650 13px/1.12 system-ui,sans-serif;border:0;border-bottom:2px solid #67864b;background:#18251bfa;color:#d9e8c9;min-height:40px;padding:6px 10px;border-radius:0;box-shadow:none}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=do]{background:#203a23;color:#d8ffc0;border-bottom-color:#aeef78}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=alt]{color:#c0dfbc}
+@media(max-width:350px){#ben444[data-view=garden][data-farm-art=industrial] .gh444>button,#ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{font-size:11px;padding:5px 6px}#ben444[data-view=garden][data-farm-art=industrial] .gh444>b{max-width:85px}}
+
+/* 14.4.8 • Bến Hàm Cá, bến and fishing only. The crop/garden selectors
+   are intentionally untouched. Controls are stamped on a dark field ledger
+   instead of rectangular gold panels; original scene/game hitboxes stay. */
+#ben444:is([data-view=home],[data-view=fish],[data-view=river]){
+ --dock-black:#14130f;--dock-ink:#f4dfb6;--dock-rust:#a53722;--dock-live:#c0e58b;--dock-paper:#67543a;
+ font:600 clamp(13px,2vw,17px)/1.3 var(--ink444-copy,Arial),sans-serif;
+}
+#ben444[data-view=home]{width:min(94vw,630px);border:1px solid #8d704d;box-shadow:0 0 0 3px #0a100d,0 20px 65px #000e;background:#181b13}
+@layer readable444{
+ #ben444[data-view=home] .benSheet{background:#171b14!important}
+ #ben444[data-view=home] .benSheet header{background:#131714!important;border:0!important;border-bottom:1px solid #766246!important;padding:9px 12px!important;gap:10px}
+ #ben444[data-view=home] .benSheet header:after{height:2px;background:repeating-linear-gradient(90deg,#6e583a 0 22px,transparent 22px 27px)}
+ #ben444[data-view=home] .benSheet header h2{font-size:clamp(22px,5.2vw,32px)!important;line-height:1.05}
+ #ben444[data-view=home] .benSheet .pier button{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #8a70404f!important;color:var(--dock-ink)!important;text-align:left;position:relative;padding:7px 22px 7px 5px;min-height:48px;font-size:clamp(13px,3.8vw,17px)}
+ #ben444[data-view=home] .benSheet .pier button.primary{background:linear-gradient(103deg,#823925,#57271d)!important;border-bottom:2px solid #d9743b!important;color:#ffe5bd!important;grid-column:1/-1;padding-left:12px;font-size:1.3em;min-height:55px}
+ #ben444[data-view=home] .benSheet .pier button:not(.primary):not([data-ben=wait])::after{content:'›';position:absolute;right:5px;top:50%;transform:translateY(-50%);font:700 21px/1 Arial;color:#b7cc7d}
+ #ben444[data-view=home] .benSheet .pier button.primary::after{content:'›';position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 26px/1 Arial;color:#ffe2b0}
+ #ben444[data-view=home] .benSheet .pier [data-ben=wait]{background:#25271c!important;border:0!important;border-bottom:1px dashed #8a7040!important;color:#d9d7a0!important;text-align:center;min-height:44px!important;padding:7px}
+}
+#ben444[data-view=home] .pier{display:grid;grid-template-areas:"harbour" "title" "hint" "message" "actions";gap:0;background:#131b15 url(assets/lab-paper444.webp) center/400px repeat;padding:0 12px 9px}
+#ben444[data-view=home] .pier .harbour{grid-area:harbour;min-height:90px;height:clamp(108px,19vh,176px);margin:0 -12px 8px;display:block;background-image:linear-gradient(0deg,#111a14cc,transparent 58%),url(v10-private/island/plate-mobile.webp);background-position:center 64%;border-bottom:1px solid #b08a4d;isolation:isolate}
+#ben444[data-view=home] .pier .harbour::before{content:'BẾN 01  /  HÀM CÁ';position:absolute;left:9px;top:9px;z-index:2;background:#0f1612dd;padding:5px 8px;color:#ffdb9d;font:800 12px/1 var(--ink444-copy,Arial);border-left:3px solid #c35b31;letter-spacing:.075em}
+#ben444[data-view=home] .pier h3{grid-area:title;font:700 clamp(20px,4.8vw,27px)/1.1 var(--ink444-display,serif);color:#d6df98;margin:3px 0}
+#ben444[data-view=home] .pier p{grid-area:hint;font-size:clamp(12px,3.7vw,15px);max-width:none;line-height:1.3;margin:3px 0 8px;padding-left:9px;border-left:2px solid #789460}
+#ben444[data-view=home] .pier output{grid-area:message}
+#ben444[data-view=home] .pier article{grid-area:actions;gap:0 10px;align-items:center}
+#ben444[data-view=home] .pier small{color:#c6c3a5;line-height:1.25;font-size:.75em}
+#ben444[data-view=home] .pier svg{height:25px;width:25px;margin:1px 8px 0 0;stroke:#d3b17c}
+#ben444[data-view=home] .pier button.primary svg{width:32px;height:32px;stroke:#ffe7b9}
+#ben444[data-view=home] .pier button:not(:disabled):focus-visible{outline:2px solid #c7ed81;outline-offset:-2px}
+#ben444[data-view=home] .benSheet footer{padding:5px 12px;background:#151a15;border-top:1px solid #8a704070;border-bottom:0}
+#ben444[data-view=home] .benSheet footer button{min-height:44px}
+
+/* Native canvas: two tactile control groups on the shoreline, printed
+   green signal ticker stays above land/water line rather than on the fish. */
+#ben444[data-view=river] nav.north444{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:5px;top:env(safe-area-inset-top);align-items:center;padding:5px max(9px,env(safe-area-inset-right)) 9px max(9px,env(safe-area-inset-left));background:linear-gradient(#0b1410f5,#10171291 75%,transparent)}
+#ben444[data-view=river] nav.north444 strong{text-align:left;color:#d6eab0;overflow-wrap:anywhere;line-height:1.12;font:700 clamp(15px,4vw,23px)/1.1 var(--ink444-display,serif)}
+#ben444[data-view=river] nav.north444 strong::before{content:'BẾN HÀM CÁ';display:block;color:#e7b77b;font:700 10px/1.1 var(--ink444-copy,Arial);letter-spacing:.1em}
+#ben444[data-view=river] button:not([data-ben=gear]){border:1px solid #837050;border-radius:0;background:linear-gradient(110deg,#201d16ec,#16271af5);box-shadow:inset 0 -2px #050a07;color:var(--dock-ink);font:700 clamp(13px,3.2vw,16px)/1.12 var(--ink444-copy,Arial);text-shadow:none;min-height:44px;min-width:44px;padding:5px 10px}
+#ben444[data-view=river] nav.north444 button{border:0;border-bottom:2px solid #967c56;min-width:44px;padding:4px 7px;white-space:normal}
+#ben444[data-view=river] nav.south444{padding:6px max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));gap:5px;align-items:center;background:linear-gradient(transparent,#071312a0 35%,#0b100dec)}
+#ben444[data-view=river] nav.south444 [data-ben=left],#ben444[data-view=river] nav.south444 [data-ben=right]{width:clamp(44px,9vw,62px);height:clamp(44px,9vw,62px);border:1px solid #ac8a57;background:#19271df2;color:#e0d6a4;font:700 21px/1 Arial;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+#ben444[data-view=river] nav.south444 [data-ben=right]{margin-right:auto}
+#ben444[data-view=river] nav.south444 [data-ben=bait]{border-bottom:2px solid #b4dc86;color:#d1e79b}
+#ben444[data-view=river] nav.south444 [data-ben=reel]{font:800 clamp(16px,4.2vw,22px)/1 var(--ink444-copy,Arial);background:radial-gradient(ellipse at 30% 20%,#b94d30,#70291d 70%);border:1px solid #e9a365;box-shadow:inset 0 0 0 3px #482219,0 2px 0 #100b08;color:#fff0cc;width:clamp(54px,13vw,75px);height:clamp(54px,13vw,75px);border-radius:50%;padding:3px;min-width:54px}
+#ben444[data-view=river] button:not(:disabled):focus-visible{outline:2px solid #cde990;outline-offset:-3px}
+#ben444[data-view=river] button:not(:disabled):active{color:#fff1ca;filter:brightness(1.35)}
+#ben444[data-view=river] output{top:clamp(58px,10dvh,84px);left:max(9px,env(safe-area-inset-left));transform:none;width:max-content;max-width:min(88vw,460px);background:#0d1713e8;border-left:3px solid #a5d870;border-bottom:1px solid #5f704e;color:#f2e8cf;font:600 clamp(12px,3.2vw,15px)/1.2 var(--ink444-copy,Arial);padding:6px 9px;text-align:left}
+#ben444[data-view=river] output.danger{background:#5b231af2;border-color:#ffae68}
+#ben444[data-view=river] .case444{background:linear-gradient(130deg,#1c2116e8,#152419f5),url(assets/lab-paper444.webp);border:1px solid #b88d52;box-shadow:0 0 0 3px #12130d,0 10px 32px #0a0d08cc;max-width:calc(100vw - 18px);padding:12px;bottom:9px;right:9px;line-height:1.25;font:600 clamp(14px,3.4vw,17px)/1.25 var(--ink444-copy,Arial);touch-action:pan-y}
+#ben444[data-view=river] .case444 img{height:69px;width:50px;object-fit:contain;margin:0 8px 3px 0}
+#ben444[data-view=river] .case444 b{font:700 23px/1.15 var(--ink444-display,serif);color:#ffe0a8;display:block}
+#ben444[data-view=river] .case444 .goods444{gap:4px;padding:8px 0}
+#ben444[data-view=river] .case444 [aria-pressed=true]{border-bottom:3px solid #c9eb90;color:#e3f4bc;background:#37482d}
+#ben444[data-view=river] .case444 [data-ben=buy]:enabled{background:#8a3824;border-bottom:3px solid #cb824a}
+#ben444[data-view=river]:has(.gear444:not([hidden])) :is(output,nav){visibility:hidden}
+@media(max-height:500px) and (orientation:landscape){
+ #ben444[data-view=home] .pier{grid-template-areas:"harbour title" "harbour hint" "harbour message" "harbour actions";grid-template-columns:minmax(140px,32%) 1fr;column-gap:12px;padding:8px}
+ #ben444[data-view=home] .pier .harbour{margin:0;height:100%;min-height:220px;background-position:55% center;background-size:auto 100%;border:0}
+ #ben444[data-view=home] .pier h3{font-size:19px}
+ #ben444[data-view=home] .pier article{gap:0 10px}
+ #ben444[data-view=home] .pier button svg{width:18px;height:18px;margin-right:3px}
+ #ben444[data-view=river] output{top:51px;max-width:75vw}
+ #ben444[data-view=river] nav.south444 [data-ben=right]{margin-right:min(18vw,120px)}
+ #ben444[data-view=river] .case444{max-height:95%;overflow-y:auto}
+}
+@media(max-width:360px){
+ #ben444[data-view=river] nav.north444,#ben444[data-view=river] nav.south444{gap:3px;padding-inline:5px}
+ #ben444[data-view=river] nav.south444 button:not([data-ben=reel]){padding-inline:5px;font-size:12px}
+ #ben444[data-view=river] nav.south444 :is([data-ben=left],[data-ben=right]){font-size:19px}
+}
+
+/* Override the global printed-brass theme only inside this industrial estate. */
+#ben444[data-view=garden][data-farm-art=industrial] .gh444{background:#08100de8!important;color:#e9eadb!important;font-family:system-ui,sans-serif!important;padding-bottom:3px!important}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font-family:system-ui,sans-serif!important;font-weight:600!important;color:#b9c5a8!important;text-shadow:none!important}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben],#ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{
+  font-family:system-ui,sans-serif!important;font-weight:650!important;background:#15211aea!important;border:0!important;border-bottom:2px solid #415341!important;color:#dbe6cb!important;box-shadow:none!important
+}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben=back]{border-left:2px solid #b85836!important}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben=focus]{border-bottom-color:#a9d963!important;color:#c8ec95!important}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools button[data-ben]{font-family:system-ui,sans-serif!important;font-weight:650!important;background:#18251bfa!important;color:#d9e8c9!important;border:0!important;border-bottom:2px solid #67864b!important;box-shadow:none!important}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=do]{background:#203a23!important;color:#d8ffc0!important;border-bottom-color:#aeef78!important}
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools>output{font-family:system-ui,sans-serif!important;font-weight:500!important;color:#d6e1c7!important;background:#0a140fdd!important;border:0!important;border-left:2px solid #a3d470!important;box-shadow:none!important}
+/* Final dock contrast/compact fit: grain must never bleach the printed type. */
+#ben444[data-view=home] .pier{background:linear-gradient(115deg,#172117f2,#1c2018f5),url(assets/lab-paper444.webp) center/400px repeat}
+@layer readable444{
+ #ben444[data-view=home] .benSheet .pier :is(p,small,button){font-family:system-ui,Arial,sans-serif!important}
+ #ben444[data-view=home] .benSheet .pier button{font-weight:750}
+ #ben444[data-view=home] .benSheet header :is(small,button),#ben444[data-view=home] .benSheet footer button{font-family:system-ui,sans-serif!important}
+}
+#ben444[data-view=home] .pier h3{color:#d8e9af}
+#ben444[data-view=home] .harbour::before{font-family:system-ui,sans-serif}
+@media(max-height:500px) and (orientation:landscape){
+ #ben444[data-view=home]{width:min(96vw,790px)}
+ #ben444[data-view=home] .pier{grid-template-columns:minmax(120px,29%) 1fr;column-gap:9px;padding:5px}
+ #ben444[data-view=home] .pier article{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px}
+ #ben444[data-view=home] .pier .harbour{min-height:174px}
+ #ben444[data-view=home] .pier h3{margin:0;font-size:18px}
+ #ben444[data-view=home] .pier p{font-size:12px;margin:2px 0 5px}
+ #ben444[data-view=home] .pier small{font-size:10px}
+ @layer readable444{
+  #ben444[data-view=home] .benSheet header{padding:4px 9px!important;min-height:45px}
+  #ben444[data-view=home] .benSheet .pier button{padding:3px 12px 3px 2px;min-height:44px!important;font-size:12px;line-height:1.1}
+  #ben444[data-view=home] .benSheet .pier button.primary{font-size:17px;padding-left:8px;min-height:44px!important}
+  #ben444[data-view=home] .benSheet .pier button::after{font-size:13px!important;right:2px!important}
+  #ben444[data-view=home] .benSheet .pier button[data-ben=wait]{min-height:44px!important;padding:3px}
+ }
+ #ben444[data-view=home] .benSheet footer{padding:3px 9px}
+}
+#ben444[data-view=river] button:not([data-ben=gear]),#ben444[data-view=river] output,#ben444[data-view=river] .case444{font-family:system-ui,Arial,sans-serif}
+#ben444[data-view=river] nav.north444 strong::before{font-family:system-ui,sans-serif}
+#ben444[data-view=river] nav.south444 [data-ben=reel]{font-family:system-ui,Arial,sans-serif}
+@media(max-height:500px) and (orientation:landscape){
+ @layer readable444{
+  #ben444[data-view=home] .benSheet header h2{font-size:23px!important}
+  #ben444[data-view=home] .benSheet header small{font-size:10px}
+ }
+ #ben444[data-view=home] .benSheet header>div+div{font-size:12px}
+}
+
+
+/* 14.4.9 • Exact native front page / HQ / combat skin; geometry and the
+   previously approved Bến scene remain untouched. */
+@layer readable444 {
+ #ben444[data-view=home]{color:var(--q12-paper)!important;background:var(--q12-dark)!important;border:1px solid var(--q12-seam)!important;border-radius:0!important;box-shadow:none!important}
+ #ben444[data-view=home] .benSheet{background:var(--q12-dark)!important}
+ #ben444[data-view=home] .benSheet header{background:var(--q12-iron)!important;border-bottom:1px solid var(--q12-rule)!important}
+ #ben444[data-view=home] .benSheet header::after{display:none!important}
+ #ben444[data-view=home] .benSheet header :is(h2,small),#ben444[data-view=home] .pier h3{color:var(--q12-paper)!important;font-family:ButDe444,sans-serif!important}
+ #ben444[data-view=home] .benSheet .pier{background:var(--q12-dark)!important}
+ #ben444[data-view=home] .benSheet .pier .harbour{
+  background:url("mx/stage/quay.webp") center 53%/cover!important;border-bottom:1px solid var(--q12-seam)!important
+ }
+ #ben444[data-view=home] .pier .harbour::before,#ben444[data-view=home] .pier .harbour::after,#ben444[data-view=home] .pier .harbour span{display:none!important}
+ #ben444[data-view=home] .pier p{border-left:2px solid var(--q12-clay)!important;color:var(--q12-paper)!important;text-shadow:none!important}
+ #ben444[data-view=home] .benSheet :is(.pier,header,footer) button{
+  background:var(--q12-iron)!important;color:var(--q12-paper)!important;border:0!important;border-left:3px solid var(--q12-seam)!important;
+  border-radius:0!important;box-shadow:none!important;clip-path:var(--q12-brush)!important;text-shadow:none!important;
+  min-height:44px!important;font-family:BangDo444,sans-serif!important;
+ }
+ #ben444[data-view=home] .benSheet .pier button.primary,#ben444[data-view=home] .benSheet .pier button:not(:disabled):is(:active,:focus-visible){
+  background:var(--q12-paint)!important;border-left-color:#edb469!important;color:var(--q12-paper)!important
+ }
+ #ben444[data-view=home] .benSheet .pier [data-ben=wait]{background:var(--q12-iron)!important;border-left:3px solid var(--q12-seam)!important;color:var(--q12-paper)!important}
+ #ben444[data-view=home] .pier button::after{color:var(--q12-paper)!important}
+ #ben444[data-view=home] .pier small{color:var(--q12-paper)!important;font-family:BangDo444,sans-serif!important;font-size:.78em}
+ #ben444[data-view=home] .pier button svg{stroke:var(--q12-paper)!important}
+ #ben444[data-view=home] .benSheet footer{background:var(--q12-dark)!important;border-top:1px solid var(--q12-rule)!important}
+ #ben444[data-view=river] nav.north444,#ben444[data-view=river] nav.south444{background:var(--q12-dark)!important;border-color:var(--q12-rule)!important}
+ #ben444[data-view=river] nav.north444 strong{color:var(--q12-paper)!important;font-family:ButDe444,sans-serif!important}
+ #ben444[data-view=river] nav.north444 strong::before{color:var(--q12-paper)!important;font-family:BangDo444,sans-serif!important}
+ #ben444[data-view=river] :is(nav,.case444) button{
+  color:var(--q12-paper)!important;background:var(--q12-iron)!important;border:1px solid var(--q12-seam)!important;
+  border-radius:0!important;box-shadow:none!important;clip-path:var(--q12-edge)!important;text-shadow:none!important;
+  font-family:BangDo444,sans-serif!important;min-height:44px!important
+ }
+ #ben444[data-view=river] nav.south444 [data-ben=reel]{
+  background:var(--q12-paint)!important;border:1px solid #edb475!important;border-radius:50%!important;clip-path:none!important;
+  color:white!important;font-family:BangDo444,sans-serif!important
+ }
+ #ben444[data-view=river] nav.south444 [data-ben=bait]{color:var(--q12-radio)!important}
+ #ben444[data-view=river] output,#ben444[data-view=river] .case444{
+  background:var(--q12-dark)!important;color:var(--q12-paper)!important;border:0!important;border-left:2px solid var(--q12-seam)!important;
+  text-shadow:none!important;box-shadow:none!important;font-family:BangDo444,sans-serif!important
+ }
+ #ben444[data-view=river] output.danger,#ben444[data-view=river] .case444 [data-ben=buy]:enabled{
+  background:var(--q12-paint)!important;color:var(--q12-paper)!important
+ }
+ #ben444[data-view=river] .case444 button[aria-pressed=true]{background:var(--q12-paint)!important;color:var(--q12-paper)!important}
+ #ben444[data-view=river] .case444 b{font-family:ButDe444,sans-serif!important;color:var(--q12-paper)!important}
+}
+
+/* Farm follows the accepted v12 street/HQ stamp controls; native paper/ink, not a new UI theme. */
+@layer readable444{
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444{background:var(--q12-dark)!important;color:var(--q12-paper)!important;border-bottom:1px solid var(--q12-seam)!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font-family:BangDo444,sans-serif!important;color:var(--q12-paper)!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop strong{font-family:BangDo444,sans-serif!important;color:var(--q12-paper)!important}
+ #ben444[data-view=garden][data-farm-art=industrial] :is(.gh444,.farmHop,.gardentools) button[data-ben],#ben444[data-view=garden][data-farm-art=industrial] .farmHop button{background:var(--q12-iron)!important;color:var(--q12-paper)!important;font-family:BangDo444,sans-serif!important;border:0!important;border-left:2px solid var(--q12-seam)!important;clip-path:var(--q12-edge)!important;min-height:44px!important;box-shadow:none!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=do]{background:var(--q12-paint)!important;border-left-color:#e7ad72!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gardentools>output{background:var(--q12-dark)!important;color:var(--q12-paper)!important;border-left:2px solid var(--q12-seam)!important;font-family:BangDo444,sans-serif!important}
+}
+/* Estate 1452: field ledger follows original ink/copper HUD. Compact controls, with actual illustrated scene unobstructed. */
+@layer readable444{
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444{min-height:46px!important;padding:4px 6px!important;gap:4px!important;background:linear-gradient(180deg,#1d2019f5,#161813e8)!important;border-bottom:1px solid #977847!important;box-shadow:0 2px #0d100c!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>button{min-height:42px!important;padding:4px 7px!important;font-size:clamp(12px,2.8vw,15px)!important;border:1px solid #78613c!important;border-bottom:2px solid #a68751!important;background:linear-gradient(145deg,#26352c,#151b15)!important;clip-path:var(--q12-edge)!important;box-shadow:inset 0 0 0 1px #121510!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben=back]{border-left:2px solid #a84e32!important;background:#32271d!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>button[data-ben=focus]{color:#d9e8a7!important;border-left:2px solid #829b5e!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{max-width:none!important;font-size:clamp(11px,2.7vw,14px)!important;letter-spacing:0!important;flex:1;text-align:center;white-space:nowrap}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop{left:8px!important;right:8px!important;gap:4px!important;justify-content:flex-end}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{font-family:ButDe444,sans-serif!important;font-size:clamp(13px,3.1vw,19px)!important;letter-spacing:.035em;color:#e5cf9a!important;padding:5px 7px;background:#101510dc;border-left:2px solid #a77345!important;white-space:nowrap}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px!important;min-width:43px!important;padding:3px 5px!important;border:1px solid #6c5c37!important;border-bottom:2px solid #907140!important;background:#1c2019e9!important;clip-path:var(--q12-edge)!important;color:#e8d2a1!important;font-size:12px!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button svg{display:block;width:16px;height:15px;fill:none;stroke:#d6bd83;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button.active{border-color:#d5b477!important;border-bottom-color:#d2dc8f!important;background:#384338f3!important;color:#ecf1c4!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button.active svg{stroke:#e3efaa}
+ #ben444[data-view=garden][data-farm-art=industrial] .gardentools>output{max-width:calc(100% - 26px)!important;font-size:13px!important;padding:6px 10px!important;background:#1b1d14ed!important;border:1px solid #837047!important;border-left:3px solid #a9b77c!important;box-shadow:0 2px 0 #11150d!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gardentools button{min-height:44px!important;border:1px solid #997746!important;clip-path:var(--q12-edge)!important;padding:6px 12px!important;font-size:14px!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=do]{background:linear-gradient(105deg,#843923,#4f2c1e)!important;border-left:3px solid #e2a76a!important;color:#fae7bd!important}
+ @media(max-width:350px){#ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{font-size:11px!important;padding:4px!important}#ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font-size:10px!important}#ben444[data-view=garden][data-farm-art=industrial] .gh444>button{font-size:11px!important;padding:4px!important}}
+}
+
+/* 1458: the 320px estate keeps an actual legible centered ledger and
+   all four station shortcuts without touching world/camera geometry. */
+@layer readable444{
+ @media(max-width:350px){
+  #ben444[data-view=garden][data-farm-art=industrial] .gh444{padding:4px 7px!important;gap:3px!important}
+  #ben444[data-view=garden][data-farm-art=industrial] .gh444>button{min-height:44px!important;min-width:44px!important;flex:none!important}
+  #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{min-width:0!important;white-space:normal!important;line-height:1.16!important;font-size:12px!important;overflow-wrap:normal!important}
+  #ben444[data-view=garden][data-farm-art=industrial] .farmHop{left:10px!important;right:8px!important;gap:3px!important}
+  #ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{font-size:12px!important;padding:5px 6px!important;letter-spacing:0!important}
+  #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{min-width:44px!important;min-height:44px!important}
+ }
+}
+
+/* 1464 • Đời Sống / native activity HUDs. Only surface treatments; unchanged control
+   geometry, hit targets, canvas, NPC/creature art, and state. Reuse approved plates. */
+@layer readable444{
+#ben444,#farmSpecies444,#do99{--act-plate:url(assets/ink-ui444-labplate.svg);--act-ticket:url(assets/ink-ui444-ticket.svg);--act-city:url(assets/ink-ui444-municipal.svg);--act-paper:url(assets/lab-paper444.webp);--act-red:url(../tieu-ban-chien/asset/khung/nut-do.webp);--act-green:url(../tieu-ban-chien/asset/khung/nut-xanh.webp);--act-copy:Ink444Copy,VietMoc16,Arial,sans-serif;--act-brush:Ink444Brush,ButDeDau444,serif}
+#ben444[data-view=river] nav.north444,
+#ben444[data-view=garden][data-farm-art=industrial] .gh444{
+ background:linear-gradient(0deg,#0b120e30,#0b120e35),var(--act-plate) center/100% 100% no-repeat!important;
+ border-block:1px solid #a37549!important;box-shadow:0 3px 0 #10150ecc!important;color:#f6e1ae!important;
+}
+#ben444[data-view=river] nav.south444,
+#ben444[data-view=garden][data-farm-art=industrial] .gardentools{
+ background:linear-gradient(0deg,#0e1a13e5,#10181152 72%,transparent),var(--act-plate) center bottom/100% 52px no-repeat!important;
+}
+#ben444[data-view=river] nav :is(button),#ben444[data-view=river] .case444 button,
+#ben444[data-view=garden][data-farm-art=industrial] :is(.gh444,.farmHop,.gardentools) button:not(.stationB){
+ font-family:var(--act-copy)!important;background:var(--act-ticket) center/100% 100% no-repeat!important;
+ color:#f3dfb5!important;border-color:transparent!important;border-radius:0!important;
+ text-shadow:0 1px 2px #080a06!important;box-shadow:none!important;
+}
+#ben444[data-view=river] nav [data-ben=reel],#ben444[data-view=river] .case444 [data-ben=buy]:enabled{
+ background:var(--act-red) center/100% 100% no-repeat!important;color:#ffedc6!important;
+}
+#ben444[data-view=river] nav [data-ben=bait],#ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=do],
+#ben444[data-view=garden][data-farm-art=industrial] .gh444 [data-ben=focus]{
+ background:var(--act-green) center/100% 100% no-repeat!important;color:#e4ffc6!important;
+}
+#ben444[data-view=river] nav.north444 strong,#ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{
+ font-family:var(--act-brush)!important;color:#ffe0a4!important;text-shadow:0 2px #16170e!important;
+}
+#ben444[data-view=garden][data-farm-art=industrial] .gh444>b{
+ font-family:var(--act-copy)!important;color:#d9ecaa!important;letter-spacing:0!important;
+}
+#ben444[data-view=river] output,#ben444[data-view=garden][data-farm-art=industrial] .gardentools>output{
+ background:linear-gradient(90deg,#111b11ee,#282119f2),var(--act-paper) center/240px repeat!important;
+ border:1px solid #a78659!important;border-left:3px solid #c0d876!important;color:#eff0ce!important;font-family:var(--act-copy)!important;
+}
+#ben444[data-view=river] output.danger{border-left-color:#ef9059!important;color:#ffe0aa!important;background:#4c2219f5!important}
+#ben444[data-view=river] .case444,#ben444:not([data-view=garden]):not([data-view=river]) .benSheet,#farmSpecies444[open]{
+ background:linear-gradient(150deg,#241a11d9,#151f17ed),var(--act-paper) center/320px repeat!important;
+ box-shadow:inset 0 0 0 2px #17120d,inset 0 0 0 3px #bd915e,0 10px 32px #050807d0!important;
+}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet header,#farmSpecies444[open] header{
+ background:var(--act-plate) center/100% 100% no-repeat!important;border-bottom:1px solid #b78b52!important;
+}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet :is(section,footer) button,
+#farmSpecies444[open] :is(header,footer) button{
+ background:var(--act-ticket) center/100% 100% no-repeat!important;border-color:transparent!important;color:#f7e0b2!important;font-family:var(--act-copy)!important;
+}
+#ben444:not([data-view=garden]):not([data-view=river]) .benSheet button.primary{
+ background:var(--act-red) center/100% 100% no-repeat!important;
+}
+#farmSpecies444[open] .farmChoice444{
+ background:url(../tieu-ban-chien/asset/khung/khung-sat.webp) center/100% 100% no-repeat,linear-gradient(#303022de,#171e15f2),var(--act-paper) center/180px repeat!important;
+ border:1px solid #96683f!important;box-shadow:inset 0 0 0 2px #171a13!important;color:#f2dfb3!important;
+ font-family:var(--act-copy)!important;
+}
+#farmSpecies444[open] .farmChoice444 small{color:#dceba3!important;}
+#farmSpecies444[open] header b{font-family:var(--act-brush)!important;color:#ffdc9e!important;}
+/* Native city/ride: don't repaint the approved canvas, overlays, hotspot or map art. */
+#do99 #doHUD header{
+ background:linear-gradient(90deg,#1d1b11a8,#17251c69),var(--act-city) center/100% 100% no-repeat!important;
+ box-shadow:0 1px #b7935e!important;
+}
+#do99 #do99Quest{background:var(--act-ticket) center/100% 100% no-repeat!important;border-color:transparent!important;box-shadow:none!important;}
+#do99 #doTitle{font-family:var(--act-brush)!important;color:#f7d59e!important;}
+#do99 #doPlace{font-family:var(--act-copy)!important;color:#c8e18a!important;}
+#do99 :is(#doExit,#doMem,#doMap,#doBuild),#do99 #doPaper:not(.cityAtlas444) button{
+ background:var(--act-ticket) center/100% 100% no-repeat!important;border-color:transparent!important;
+ color:#f7e0b5!important;box-shadow:none!important;border-radius:0!important;
+}
+#do99 #doAct{
+ background:var(--act-red) center/100% 100% no-repeat!important;border-color:transparent!important;
+ color:#ffeac0!important;box-shadow:none!important;border-radius:0!important;
+ font-family:var(--act-brush)!important;
+}
+#do99 #doTip{background:var(--act-ticket) center/100% 100% no-repeat!important;color:#e9edc9!important;font-family:var(--act-copy)!important;}
+#do99 #doPaper:not(.cityAtlas444),#do99 #doLines{
+ background:linear-gradient(148deg,#2a1a10ea,#172217f4),var(--act-paper) center/320px repeat!important;
+ border:1px solid #b78d59!important;box-shadow:inset 0 0 0 2px #11150e,inset 0 0 0 3px #8f6743,0 10px 36px #000b!important;
+}
+#do99 #doPaper:not(.cityAtlas444) h2,#do99 #doWho{font-family:var(--act-brush)!important;color:#ffe0a4!important;}
+#do99 #doPaper:not(.cityAtlas444) :is(p,small,button),#do99 #doLines p{font-family:var(--act-copy)!important;color:#eee0c1!important;}
+#do99 #doPaper:not(.cityAtlas444) button:first-child:not([data-note]):not([data-do=back]){background:var(--act-red) center/100% 100% no-repeat!important;}
+#do99 #doPaper:not(.cityAtlas444) button[data-do=back]{color:#e1eeb0!important;background:var(--act-ticket) center/100% 100% no-repeat!important;}
+#do99 #doStick{
+ background:url(assets/ui/ring.svg) center/100% 100% no-repeat,radial-gradient(circle,#493b226e,#1018109e)!important;
+ box-shadow:0 0 0 1px #c2a574,inset 0 0 0 4px #160e08b0!important;
+}
+#do99 #doKnob{background:radial-gradient(circle at 35% 30%,#b7cb79,#43542e 48%,#23291a 75%)!important;border-color:#e7c078!important;}
+#ben444 :is(nav,.gh444,.farmHop,.gardentools,.benSheet,.case444) button:focus-visible,#farmSpecies444 button:focus-visible,#do99 button:focus-visible{outline:2px solid #dcf3a0!important;outline-offset:-3px!important;}
+}
+/* Real fishing-line strain: glass gauge is bound to the existing actual tension
+   fraction, not a new timing game. Appears only while a fish is hooked. */
+@layer readable444{
+ #ben444[data-view=river]:has(canvas.river444[data-phase=hook]) nav.south444 [data-ben=reel]{position:relative}
+ #ben444[data-view=river]:has(canvas.river444[data-phase=hook]) nav.south444 [data-ben=reel]::after{
+  content:'';position:absolute;pointer-events:none;right:5px;top:-32px;width:21px;height:30px;
+  background:url(../tieu-ban-chien/asset/khung/be-kinh.webp) center/100% 100% no-repeat,
+   linear-gradient(to top,#bfd876 0 var(--fish-tension,0%),#172018  var(--fish-tension,0%) 100%) center/61% 75% no-repeat,
+   url(../tieu-ban-chien/asset/khung/be-day.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 1px #0c1009);
+ }
+ #ben444[data-view=river]:has(output.danger) nav.south444 [data-ben=reel]::after{
+  background-image:url(../tieu-ban-chien/asset/khung/be-kinh.webp),linear-gradient(to top,#f0814c 0 var(--fish-tension,0%),#321b17 var(--fish-tension,0%) 100%),url(../tieu-ban-chien/asset/khung/be-day.webp)
+ }
+}
+
+/* 14.6.5 • activities type fit only. Keep the accepted 14.6.4 frames/materials,
+ * controls and artwork. Full native labels, responsive type + actual font leading. */
+@layer readable444 {
+ #ben444[data-view=river] nav.north444 strong{font-size:clamp(14px,3.55vw,21px)!important;line-height:1.65!important;letter-spacing:0!important}
+ #ben444[data-view=river] nav.north444 strong::before{font-size:clamp(9px,2.6vw,11px)!important;line-height:1.55!important;letter-spacing:.025em!important}
+ #ben444[data-view=river] nav.north444 button,#ben444[data-view=river] nav.south444 button:not([data-ben=reel]){line-height:1.32!important}
+ #ben444[data-view=river] nav.south444 [data-ben=reel]{font-size:clamp(15px,3.75vw,20px)!important;line-height:1.28!important}
+ #ben444[data-view=river] output,#ben444[data-view=river] .case444 :is(b,p,small,button){line-height:1.38!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>button,#ben444[data-view=garden][data-farm-art=industrial] .farmHop>button,#ben444[data-view=garden][data-farm-art=industrial] .gardentools button{line-height:1.28!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font-size:clamp(12px,2.6vw,14px)!important;line-height:1.65!important;white-space:normal!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{line-height:1.55!important;letter-spacing:0!important}
+ #ben444[data-view=garden][data-farm-art=industrial] .gardentools>output{line-height:1.35!important}
+ #farmSpecies444[open][data-kind] header b{font-size:clamp(19px,4.7vw,26px)!important;line-height:1.65!important}
+ #farmSpecies444[open][data-kind] :is(p,small,button){line-height:1.6!important}
+ #farmSpecies444[open][data-kind] header .farmIndex444{font-size:11px!important;line-height:1.65!important;letter-spacing:.02em!important}
+ #farmSpecies444[open][data-kind] button.farmChoice444 :is(b,small){max-width:100%;font-size:clamp(12px,3.6vw,15px)!important;line-height:1.65!important;overflow-wrap:anywhere!important;white-space:normal!important;text-align:center}
+ #do99 #doTitle,#do99 #doPaper:not(.cityAtlas444) h2,#do99 #doWho{line-height:1.65!important}
+ #do99 #doPlace,#do99 #doPaper:not(.cityAtlas444) :is(p,small,button),#do99 #doLines p{line-height:1.55!important}
+ #do99 #doPaper:not(.cityAtlas444) h2{font-size:clamp(23px,5.9vmin,34px)!important}
+ #do99 #doPaper:not(.cityAtlas444) button{font-size:clamp(13px,3.65vmin,16px)!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ #do99 #doAct{font-size:clamp(17px,4.2vmin,23px)!important;line-height:1.3!important}
+ @media(max-width:350px){
+  #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font-size:11px!important}
+  #ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{font-size:12px!important}
+ }
+}
+/* Center the creature name on the existing parchment label painted into the
+   approved card frame; a baseline shift, not a resized card. */
+@layer readable444{
+ #farmSpecies444[open][data-kind] button.farmChoice444>b{position:relative;top:6px!important}
+ @media(max-height:460px) and (orientation:landscape){#farmSpecies444[open][data-kind] button.farmChoice444>b{top:3px!important}}
+}

@@ -130,9 +130,9 @@
    const bulb=b.kind==='lamp'||b.kind==='demLight';
    if(!bulb&&(!b.solid||b.h<43||b.cover))continue;
    const x=b.x-Q4.R.x0+(bulb?16:b.w*.47),y=b.y-Q4.R.y0+(bulb?0:b.d);
-   pool(x-94,y-10,188,190,b.kind==='radio'||b.kind==='pump'?fillLight:hot,.95)
+   pool(x-36,y-4,72,54,b.kind==='radio'||b.kind==='pump'?fillLight:hot,.48)
   }
-  for(let x=52,j=0;x<W;x+=256,j++)pool(x-98,H-172,196,180,cold&&j%2?fillLight:hot,.77);
+  // The actual rail fixtures already supply the canal-side reflection.
   g.restore()
  }
  // The glint field stays in the street while the attack travels over it.

@@ -1,4 +1,4 @@
-// Tiêu bản rơi chỉ đi vào Sổ tay. Không ghi vào bộ bài, vật chứng hay danh sách triệu hồi.
+// Sổ tay giữ tổng tiêu bản từng loài đã thu. Khu ươm trừ mẫu đã dùng trong ví LD; không ghi vào bộ bài, vật chứng hay danh sách triệu hồi.
 (()=>{
  'use strict';
  const G=globalThis,key='qt444-album-v1',types=new Map(),drops=[];
@@ -37,8 +37,20 @@
    species<markAt?[markAt,'Hạ quái đã đánh dấu để lấy mẫu mới']:[types.size,'Đủ bộ tiêu bản'];
   return {count:species,total:types.size,range:range(),threshold,next};
  }
- const odds=(id,marked)=>book[id]?0.08:marked&&species>=markAt?1:0.25;
+ const odds=(id,marked)=>book[id]?0.32:marked&&species>=markAt?1:0.25;
  const collected=()=>Object.keys(book).reverse().map(id=>({...types.get(id),count:book[id]}));
+ // The lifetime book is never depleted. Debit only a caller-supplied transactional
+ // wallet: LD and the farm state must be saved together by the caller.
+ const spent=(id,wallet)=>Number.isSafeInteger(wallet?.specimenSpent?.[id])&&wallet.specimenSpent[id]>0?wallet.specimenSpent[id]:0;
+ const available=(id,wallet=LD)=>types.has(id)?Math.max(0,(book[id]||0)-spent(id,wallet)):0;
+ const inventory=()=>[...new Set([...Object.keys(book),...known()])].filter(id=>types.has(id))
+  .map(id=>({...types.get(id),count:available(id),total:book[id]||0}));
+ const farmInventory=()=>Object.fromEntries(inventory().map(m=>[m.id,m.count]));
+ function farmDebit(wallet,id,n=1){
+  if(!wallet||wallet===LD||typeof wallet!=='object'||!Number.isSafeInteger(n)||n<=0||available(id,wallet)<n)return false;
+  wallet.specimenSpent={...wallet.specimenSpent,[id]:spent(id,wallet)+n};
+  return true;
+ }
  const progress=list=>'Tiêu bản · '+list.length+'/'+types.size+' loài';
  const eligible=()=>mode==='play'&&ldAccepted&&!ldRewarded&&ldContract&&Q4.spec&&!Q4.spec.practice&&!Q4.spec.gate22&&!Q4.spec.arena999&&
   !ldContract.practice&&!ldContract.arena999&&!ldContract.gate22&&!G.Q18Practice?.active&&
@@ -107,7 +119,9 @@
    fresh=G.Q444Next.recordHit(e.qKind);
    if(id==='mom')m={id:'boss',name:'Mồm Cống',src:'assets/boss.png'};
   }
-  if(fresh&&m)celebrate(m,'Hồ sơ mới','Đã ghi vào sổ',1,true);
+  // Recording a live encounter does not mean a specimen was recovered.
+  // Use a brief combat label, preserving the celebration for actual first loot.
+  if(fresh&&m)G.Q4J?.num(e.x,e.y,50,'HỒ SƠ MỚI','#9bddff',true);
  }
  function evidenceNotice(sample,count){
   const art=sample.name==='HOA HUYẾT'?types.get('hoa'):sample.name==='BÀO TỬ CỐNG'?types.get('bao'):null;
@@ -130,9 +144,8 @@
   if(fresh&&species===markAt)foot='Hạ quái còn dấu để lấy mẫu mới';
   try{Q98Save.local.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
   G.Q82?.event('scan',1);
-  const tag=fresh?(species===types.size?'Đủ bộ tiêu bản!':'Loài mới'):'Đã nhặt · ×'+book[id];
-  celebrate(types.get(id),tag,foot,1,fresh);
-  G.Q4J?.num(e.x,e.y,50,'+1 MẪU','#9bddff',true);
+  if(fresh)celebrate(types.get(id),species===types.size?'Đủ bộ tiêu bản!':'Tiêu bản mới!',foot,1,true);
+  G.Q4J?.num(e.x,e.y,50,'+1 MẪU · '+types.get(id).name,'#9bddff',true);
   if(!G.Q4J?.state?.reduce&&!document.body.classList.contains('ui57-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    if(drops.length>=6)drops.shift();
    drops.push({id,x:e.x,y:e.y,type:'Dữ liệu',born:elapsed});
@@ -206,15 +219,15 @@
    const [label,tell,weak]=localNotes[sg?.aiArchetype||id]||['Theo dõi','Để ý vệt báo trên mặt đất.','Lướt ngang rồi đánh trả.'];
    info={label,tell,weak};
   }
-  return {...m,...info,place:habitat(id),count:book[id]||0,chance:odds(id,false)};
+  return {...m,...info,place:habitat(id),count:book[id]||0,available:available(id),chance:odds(id,false)};
  }
  function grid(list){
   const {count,threshold,next}=status();
   const hint=count===types.size?'Đã đủ bộ · Hút vật chứng xa hơn':count>=markAt?'Hạ quái còn dấu để lấy mẫu mới.':count+'/'+threshold+' loài · '+next;
   const guide='<button type="button" class="index80" data-file80="all"><span>'+hint+'</span><b>Tra cứu ›</b></button>';
   return '<div class="samples788">'+guide+(list.length?list.map(m=>
-   '<article>'+photo(m)+'<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong>×'+m.count+'</strong>'+
-   '<button type="button" data-file80="'+m.id+'" aria-label="Xem hồ sơ '+m.name+', '+m.count+' mẫu"></button></article>'
+   '<article>'+photo(m)+'<div><small>'+m.group+'</small><b>'+m.name+'</b></div><strong title="Còn '+available(m.id)+' mẫu · Đã thu '+m.count+'">×'+available(m.id)+'</strong>'+
+   '<button type="button" data-file80="'+m.id+'" aria-label="Xem hồ sơ '+m.name+', còn '+available(m.id)+' mẫu"></button></article>'
   ).join(''):'<p>Hạ quái. Mẫu rơi tự vào sổ.</p>')+'</div>';
  }
  function openFile(id){
@@ -235,7 +248,7 @@
   function paint(){
    const key=list[index],m=profile(key),live=scans.has(key);
    jump.selectedIndex=index;
-   const mark=m.count?'Đã thu ×'+m.count:live?'Đã gặp · thiếu mẫu':'Chưa thu mẫu';
+   const mark=m.count?'Đã thu ×'+m.count+' · còn '+m.available:live?'Đã quét · thiếu mẫu':'Chưa thu mẫu';
    const drop='Lọ xanh · '+(m.chance*100)+'%'+(!m.count&&species>=markAt?', còn dấu 100%':' khi hạ');
    filter.setAttribute('aria-pressed',String(list===missing));
    body.innerHTML='<div class="print80">'+photo(m)+'<small>'+mark+'</small></div>'+
@@ -282,5 +295,5 @@
   }
   return out;
  };
- G.Q78Album=Object.freeze({strike,evidenceRange:()=>eligible()?range():0,collected,profile,status,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
+ G.Q78Album=Object.freeze({strike,evidenceRange:()=>eligible()?range():0,collected,available,inventory,farmSpecies:inventory,farmInventory,farmDebit,profile,status,progress,grid,illustrate,draw,inReach,pending,revealing:()=>performance.now()<revealUntil});
 })();

@@ -328,7 +328,14 @@
    if(!still)sound('suck');
    frame();
  }
+ // Đường dây đầu truyện: cùng máy chiếu, cùng cel mực và hiệu ứng quét
+ // như bảng nhận kèo; tuyệt đối không tạo/vận chuyển actor trên mặt đất.
+ function storyProjection(p,clock,w,h,rise,still,speaking,loud,age){
+   const cel=speaking?exposure(loud?1:0,Math.max(0,age)*1000,still):0;
+   projection(p,cel,clock,w,h,rise,still);
+   return !!pose.naturalWidth;
+ }
  G.V10Sau=Object.freeze({
-   play,stop:()=>live?.stop(),skip:()=>live?.skip(),key:e=>live?.key(e)
+   storyProjection,play,stop:()=>live?.stop(),skip:()=>live?.skip(),key:e=>live?.key(e)
  });
 })();

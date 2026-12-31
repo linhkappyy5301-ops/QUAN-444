@@ -81,7 +81,7 @@
   // family as the city and hunt exits. Preserve its world anchor and
   // the existing interaction region owned by ben-pho99.
   if(globalThis.Q16Gates?.paper(c,'lab',.72,t,184)){
-   globalThis.Q16Gates.plaque(c,0,-190,'VƯỜN 444 · VÀO',.96,156);return;
+   globalThis.Q16Gates.plaque(c,0,-190,'KHU ƯƠM · VÀO',.96,156);return;
   }
   const {poly,line,glow,text,tube,oval}=pen(c);
   oval(0,0,100,19,'#0b0b10bf');
@@ -103,7 +103,7 @@
    for(const side of [-1,1])oval(side*55,-8-23*i,3,3,gold,ink);
   }
   for(let i=0;i<4;i++)line('#a36332',4,[-57-i*3,i*3],[57+i*3,i*3]);
-  glow(0,-85,77,'#59ffbb70');line(mint,4,[-40,-133],[40,-133]);text('VƯỜN 444',0,-151,18);
+  glow(0,-85,77,'#59ffbb70');line(mint,4,[-40,-133],[40,-133]);text('KHU ƯƠM',0,-151,18);
   text('⌄',0,-50+sin(t*2)*4,40,mint);line(gold,5,[-50,-4],[50,-4]);
  }
  function backdrop(c){

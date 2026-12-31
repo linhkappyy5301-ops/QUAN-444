@@ -1,0 +1,106 @@
+/* 1455: original Đảo 08 field dossier, exact game type hierarchy.
+   Scope entirely to the photo ShadowRoot; the canvas controls and receipts keep their behavior. */
+:host{--field-paper:#ead8ac;--field-live:#d1e5a3;--field-seam:#ae8350;--field-deep:#171b13;--field-copy:Ink444Copy,Moc,serif;--field-display:Ink444Brush,But,serif}
+#brief[open]{
+ position:fixed!important;inset:0!important;margin:auto!important;padding:0!important;
+ width:min(1000px,calc(100vw - 28px))!important;max-width:none!important;max-height:calc(100dvh - 20px)!important;
+ height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;
+ color:var(--field-paper);border:1px solid var(--field-seam)!important;outline:0!important;border-radius:0!important;clip-path:none!important;
+ background:linear-gradient(125deg,#272b1fd9,#151a11e9),url(assets/hem/grit.webp)!important;
+ overflow:auto!important;box-shadow:0 15px 60px #000b!important;scrollbar-width:thin;touch-action:pan-y;
+}
+#brief::backdrop{background:#0c100eea}
+#brief .poster{
+ min-height:470px;position:relative;overflow:hidden;isolation:isolate;border:0!important;border-right:1px solid var(--field-seam)!important;
+ background:linear-gradient(0deg,#151a11f0,transparent 44%),linear-gradient(90deg,#11160ee5,#11160e44 70%,transparent),url(assets/photo-island1455.webp) 48% 50%/cover!important;
+}
+#brief .poster:after{content:'';position:absolute;inset:auto 0 0;height:7px;background:#9a5b39;display:block!important;opacity:1!important;border:0!important}
+#brief .poster #model{
+ position:absolute;inset:auto 0 0 auto;left:auto!important;top:auto!important;right:-10%!important;bottom:0!important;
+ width:86%!important;height:auto!important;max-width:330px;aspect-ratio:500/680;object-fit:contain;transform:none!important;filter:none!important;z-index:2;
+}
+#brief .poster .photoHeroText{
+ position:absolute;z-index:3;left:20px;right:16px;top:66px;bottom:auto;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;
+ text-shadow:0 2px 3px #14150d,1px 2px #14150d;pointer-events:none
+}
+#brief .photoHeroText .photoEyebrow{position:static!important;display:block;left:auto;right:auto;bottom:auto;letter-spacing:.12em!important;font:700 12px/1.14 var(--field-copy)!important;color:#d6e4a3;background:none!important}
+#brief .photoHeroText .photoTitle{position:static!important;display:block;left:auto;right:auto;bottom:auto;font:750 clamp(39px,5.4vw,66px)/.96 var(--field-display)!important;color:#f3e4b6!important;margin:0;letter-spacing:-.035em;text-align:left}
+#brief .photoHeroText .photoTitle em{font:inherit;color:#f28355;font-style:normal}
+#brief .photoHeroText .photoCredit{position:static!important;font:700 15px/1.2 var(--field-copy)!important;color:#f0cca2;text-align:left;text-shadow:0 2px 3px #10150e;letter-spacing:0!important}
+#brief #briefReturn{
+ position:absolute!important;top:max(8px,env(safe-area-inset-top))!important;left:12px!important;z-index:6;
+ min-height:44px!important;padding:6px 12px!important;background:#1a2418e8!important;border:1px solid #9b8052!important;clip-path:none!important;
+ font:700 14px/1.1 var(--field-copy)!important;color:#e9d8ab!important;
+}
+#brief article{min-width:0;padding:23px 23px 19px!important;display:flex;flex-direction:column;gap:9px;text-align:left}
+#brief article>small{
+ display:block;font:700 12px/1.12 var(--field-copy)!important;letter-spacing:.12em!important;color:#cddc9a!important;
+ border:0!important;padding:0!important;margin:0!important
+}
+#brief article h2{
+ display:block!important;margin:0!important;color:#efdeaf!important;font:750 clamp(26px,3.8vw,38px)/1.05 var(--field-display)!important;letter-spacing:0!important;
+ text-align:left;text-shadow:0 2px #151a10
+}
+#brief #pick{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;align-items:stretch;flex:none;margin:0!important;
+}
+#brief #pick button{
+ display:grid!important;grid-template-columns:106px minmax(0,1fr) 15px;grid-template-rows:auto;align-items:center;gap:11px;
+ min-height:76px!important;width:100%!important;max-width:none!important;text-align:left;padding:5px 10px 5px 5px!important;position:relative;
+ background:linear-gradient(115deg,#262d21,#1d251a)!important;border:1px solid #736446!important;border-left:3px solid #78613d!important;
+ color:#eadab0!important;box-shadow:inset 0 0 0 2px #151b13!important;border-radius:0!important;clip-path:none!important;transform:none!important;
+}
+#brief #pick button.active{
+ background:linear-gradient(115deg,#485236,#26351f)!important;border:1px solid #b6cc7b!important;border-left:4px solid #cfe494!important;
+ outline:none!important;color:#eef2c1!important;box-shadow:inset 0 0 0 2px #25301d!important;
+}
+#brief #pick button::after{content:'›'!important;position:static!important;grid-column:3;grid-row:1;color:#c7a879;background:none!important;border:0!important;transform:none!important;font:700 27px/1 var(--field-copy)!important}
+#brief #pick button.active::after{content:'✓'!important;color:#d1e78b!important;font:700 17px/1 Arial!important}
+#brief #pick canvas{
+ position:static!important;grid-column:1;grid-row:1;width:100%!important;height:64px!important;max-height:none!important;
+ background:radial-gradient(ellipse at 50% 68%,#8c77453e,#151e16 71%)!important;
+ border:1px solid #5e583c!important;margin:0!important;object-fit:contain!important;display:block;
+}
+#brief #pick button .photoSpecText{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+#brief #pick button strong{display:block;text-align:left;font:700 18px/1.1 var(--field-copy)!important;color:inherit;white-space:normal;overflow-wrap:normal}
+#brief #pick button small{
+ text-align:left;color:#c9c39c!important;font:550 13px/1.12 var(--field-copy)!important;letter-spacing:0!important;margin:0!important;padding:0!important;border:0!important;
+}
+#brief #goal{color:var(--field-live)!important;border-top:1px dashed #85754d!important;border-bottom:0!important;margin:2px 0 0!important;padding:9px 0 0!important;font:700 15px/1.25 var(--field-copy)!important;text-align:left}
+#brief .photoHow{font:550 14px/1.35 var(--field-copy)!important;color:#d3c8a0!important;margin:0!important}
+#brief .photoHow b{color:#e4bb7f!important}
+#brief #begin{
+ position:relative;display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:54px!important;width:100%!important;
+ background:none!important;border:0!important;border-image:url(../tieu-ban-chien/asset/khung/a-het.webp) 65 102 65 102 fill/16px 42px!important;
+ color:#fff0c6!important;font:750 21px/1.1 var(--field-display)!important;letter-spacing:0!important;padding:6px 32px 10px!important;clip-path:none!important;box-shadow:none!important;
+}
+#brief #begin:before,#brief #begin:after{display:none!important}
+@media(orientation:portrait){
+ #brief[open]{width:100vw!important;max-height:100dvh!important;height:100dvh!important;grid-template-columns:1fr!important;display:flex!important;flex-direction:column!important;border:0!important}
+ #brief .poster{min-height:0!important;height:clamp(180px,28dvh,235px)!important;flex:none;border-right:0!important;border-bottom:2px solid var(--field-seam)!important;background-position:50% 48%!important}
+ #brief .poster .photoHeroText{top:auto;bottom:16px;left:16px;right:40%;gap:3px}
+ #brief .photoHeroText .photoTitle{font-size:clamp(37px,10.5vw,54px)!important;white-space:nowrap}
+ #brief .photoHeroText .photoCredit{font-size:14px!important}
+ #brief .poster #model{width:47%!important;max-width:220px!important;right:-1%!important;bottom:0!important}
+ #brief article{padding:12px 15px max(16px,env(safe-area-inset-bottom))!important;gap:8px}
+ #brief article h2{font-size:28px!important}
+ #brief #pick button{min-height:72px!important;grid-template-columns:91px minmax(0,1fr) 13px;gap:10px}
+ #brief #pick canvas{height:57px!important}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #brief[open]{grid-template-columns:.8fr 1.2fr!important;max-height:calc(100dvh - 8px)!important}
+ #brief .poster{min-height:350px!important}
+ #brief .photoHeroText .photoTitle{font-size:40px!important}
+ #brief article{padding:12px 15px!important;gap:6px}
+ #brief article h2{font-size:26px!important}
+ #brief #pick button{min-height:59px!important;grid-template-columns:76px minmax(0,1fr) 14px}
+ #brief #pick canvas{height:47px!important}
+}
+
+@media(orientation:portrait) and (min-height:720px){
+ #brief .poster{height:clamp(200px,30dvh,270px)!important}
+ #brief article{flex:1;gap:10px;padding-bottom:max(18px,env(safe-area-inset-bottom))!important}
+ #brief #pick button{min-height:78px!important}
+ #brief #pick canvas{height:64px!important}
+ #brief #begin{margin-top:auto!important}
+}

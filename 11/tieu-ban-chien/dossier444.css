@@ -1,0 +1,107 @@
+/* A field dossier: ink, copper and acid on numbered engraved plates.
+   One approved specimen as the frontispiece; the player portrait is only in the setup.
+   This is deliberately not a new virtual room or an illustration of gameplay. */
+@layer readable444 {
+ #app>.man.homeCinema444{
+  background-color:#141610!important;
+  background-image:url(../choi/assets/hem/grit.webp)!important;
+  --paper:#f3e3b6;--rule:#a78b5a;
+  padding-inline:max(15px,env(safe-area-inset-left)) max(15px,env(safe-area-inset-right))!important
+ }
+ #app>.man.homeCinema444 .homeBar444{min-height:49px;border-color:#716044}
+ #app>.man.homeCinema444 .homeBack444{font-size:14px;color:#d9c9a0}
+ #app>.man.homeCinema444 .homeMoney444{font-weight:800;color:#cfda85}
+ #app>.man.homeCinema444 .homeBody444{flex:none;width:min(100%,520px);gap:8px;padding:0 0 6px}
+ #app>.man.homeCinema444 .homeIntro444{flex:none}
+ #app>.man.homeCinema444 .homeBill444{padding:12px 0 8px;border-bottom:2px solid #a78b5a}
+ #app>.man.homeCinema444 .homeKicker444{color:#b2bc79;font-size:10px}
+ #app>.man.homeCinema444 .homeTitle444{font-size:clamp(28px,8.9vw,48px)!important;color:#f3e3b6;letter-spacing:-.035em!important}
+ #app>.man.homeCinema444 .homeTitle444 em{color:#d86c4c}
+ #app>.man.homeCinema444 .homeBill444 p{font-size:12px;color:#b9ad88}
+ #app>.man.homeCinema444 .homeStage444{
+   min-height:0;height:clamp(125px,24dvh,225px);flex:none;margin:8px 0 2px;
+   border:1px solid #9b8255;background-color:#34391f;
+   background-image:repeating-linear-gradient(0deg,#15180e18 0 1px,transparent 1px 4px),url(../choi/assets/hem/grit.webp);
+   box-shadow:inset 0 0 0 4px #171910
+ }
+ .homeStage444::before{inset:10px;clip-path:none;background:none;border:1px solid #b4a16866;z-index:0}
+ .homeStage444::after{inset:12px;background:none;border-top:1px dashed #aa9a5b80;border-bottom:1px dashed #aa9a5b80;z-index:0}
+ .homeStage444 .stageStamp444{transform:none;opacity:1;left:14px;right:auto;top:14px;writing-mode:vertical-rl;font:750 10px/1 var(--ink444-copy);letter-spacing:.12em;color:#d5cc9b;z-index:4}
+ .stageStamp444 span{color:#d66f4f;margin:5px 0}
+ .homeStage444 .stageMap444{animation:none;width:77%;height:84%;left:13%;top:2%;filter:drop-shadow(3px 5px 0 #17190ec2)}
+ .homeStage444 .stageSig444{right:14px;bottom:10px;font-size:9px;color:#e5d5a2}
+ #app>.man.homeCinema444 .homePlay444{gap:10px;padding:0}
+ #app>.man.homeCinema444 .homeDeck444{grid-template-columns:56px minmax(0,1fr);gap:9px;border-block:0;border-bottom:1px solid #6d5a42;padding:7px 0}
+ #app>.man.homeCinema444 .homePortrait444{height:74px;width:56px;background:#25291a;border:1px solid #7d8050;box-shadow:inset 0 0 0 3px #14170f}
+ #app>.man.homeCinema444 .homeDeckInfo444 strong{font-size:20px}
+ #app>.man.homeCinema444 .homeDeckInfo444 small,#app>.man.homeCinema444 .homeArena444>small{color:#b7bb80;letter-spacing:.13em!important}
+ #app>.man.homeCinema444 .homeTeamPick444{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:4px}
+ #app>.man.homeCinema444 .homeTeamPick444 button{
+  clip-path:none;border:1px solid #766745!important;box-shadow:inset 0 -2px #11160e!important;background:#22251a!important;
+  min-height:44px;padding:3px;font-size:14px!important;color:#ded0a7
+ }
+ #app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]{border-color:#b7c986!important;background:#3e4a27!important;color:#f1f7c7;box-shadow:inset 3px 0 #d1df89!important}
+ #app>.man.homeCinema444 .homeArena444{gap:4px 7px}
+ #app>.man.homeCinema444 .homeArena444 select{background:#262719!important;border-color:#97835b!important;box-shadow:inset 0 -2px #13150f!important;font-size:14px!important}
+ #app>.man.homeCinema444 .homeStart444{
+  min-height:54px;clip-path:none!important;background-color:#a03e29!important;background-image:url(../choi/assets/hem/grit.webp)!important;border:1px solid #d4a674!important;border-block:1px solid #d4a674!important;border-radius:0!important;
+  box-shadow:inset 0 0 0 3px #55271b,inset 0 -5px #55271b!important;text-shadow:1px 1px #512418
+ }
+ #app>.man.homeCinema444 .homeStart444::before{border:1px solid #e6bd8866;inset:5px}
+ #app>.man.homeCinema444 .homeStart444 i{border-radius:0;background:#c2d27f;box-shadow:none!important;color:#272e19!important;animation:none;border-color:#222516;width:28px;height:26px}
+ #app>.man.homeCinema444 .homeUtility444{border-top:1px solid #756449!important;gap:0;padding-top:2px}
+ #app>.man.homeCinema444 .homeUtility444 button{background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-right:1px solid #65553a!important;color:#dfcda4!important;min-height:47px}
+ #app>.man.homeCinema444 .homeUtility444 button:last-child{border:none!important}
+ #app>.man.homeCinema444 .homeUtility444 button::after{display:none}
+ #app>.man.homeCinema444 .homeUtility444 svg{color:#c0c88c;filter:none;stroke-width:1.5}
+ #app>.man.homeCinema444 .homeTraining444{font-size:12px;color:#c0c69a;margin-top:-4px}
+ #app>.man.homeCinema444 .homeInfo444{border-top:1px solid #574b36;padding-top:2px}
+ @media (max-height:660px) and (max-aspect-ratio:1/1){
+  #app>.man.homeCinema444 .homeBody444{gap:4px}
+  #app>.man.homeCinema444 .homeStage444{height:clamp(90px,18dvh,130px);min-height:0;margin:6px 0 0}
+  #app>.man.homeCinema444 .homeBill444{padding:6px 0}
+  #app>.man.homeCinema444 .homeBar444{min-height:44px}
+  #app>.man.homeCinema444 .homePlay444{gap:5px}
+  #app>.man.homeCinema444 .homeStart444{min-height:47px}
+  #app>.man.homeCinema444 .homePortrait444{height:67px}
+  #app>.man.homeCinema444 .homeDeck444{padding:4px 0}
+ }
+ @media (min-aspect-ratio:1/1){
+  #app>.man.homeCinema444 .homeBody444{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);width:min(100%,1080px);gap:clamp(22px,5vw,65px);flex:1;align-items:center;padding:12px 0}
+  #app>.man.homeCinema444 .homeIntro444{height:auto;max-height:none}
+  #app>.man.homeCinema444 .homeStage444{height:clamp(160px,44dvh,390px);max-height:none}
+  #app>.man.homeCinema444 .homeTitle444{font-size:clamp(32px,4.5vw,61px)!important}
+  #app>.man.homeCinema444 .homePlay444{gap:12px}
+ }
+ @media (min-aspect-ratio:1/1) and (max-height:420px){
+  #app>.man.homeCinema444 .homeBody444{gap:22px;padding:3px 0}
+  #app>.man.homeCinema444 .homePlay444{gap:5px}
+  #app>.man.homeCinema444 .homeDeck444{padding:3px 0}
+  #app>.man.homeCinema444 .homeStage444{height:40dvh}
+  #app>.man.homeCinema444 .homeStart444{min-height:44px}
+  #app>.man.homeCinema444 .homePortrait444{height:62px}
+  #app>.man.homeCinema444 .homeBar444{min-height:44px}
+ }
+}
+@layer readable444 {
+ #app>.man.homeCinema444 .homeMoney444{margin-left:auto!important}
+ #app>.man.homeCinema444 .homeBack444{padding-left:0!important}
+ #app>.man.homeCinema444 .homeStart444{padding:8px 15px!important}
+ #app>.man.homeCinema444 .homeUtility444 button:nth-child(n){background:none!important;color:#dfcda4!important}
+ /* Preserve real battle art and interaction. Sit the two portraits wholly
+    inside the edge, and keep the hand on a straight rail on portrait screens. */
+ @media(max-aspect-ratio:1/1){
+   #app>.dau #c .nth1{left:auto!important;right:6px!important;translate:0 -100%}
+   #app>.dau .la .the .ten{font-size:clamp(9px,2.7vw,12px);line-height:1.05}
+   #app>.dau .la.chon .the .ten{font-size:clamp(11px,3.2vw,14px)}
+ }
+ #app>.dau .lessonV5{border:1px solid #b69a64;background:#272b1bee!important;box-shadow:0 3px 0 #15160f,inset 0 0 0 3px #454326}
+ #app>.dau .lessonV5 .lessonButton{background:#647d43!important;background-image:url(../choi/assets/hem/grit.webp)!important;border:1px solid #becd92!important;box-shadow:inset 0 -2px #324120!important;border-radius:0}
+}
+@layer readable444 {
+ #app>.dau .tocUX{min-height:44px}
+ @media(max-height:660px) and (max-aspect-ratio:1/1){#app>.man.homeCinema444 .homeStage444{height:clamp(88px,17.5dvh,128px)}}
+}
+/* Existing unlayered battlefield sizing has precedence; make the speed
+   switch a real 44px touch target on wide and short screens too. */
+#app>.dau .tocUX{min-height:44px!important}

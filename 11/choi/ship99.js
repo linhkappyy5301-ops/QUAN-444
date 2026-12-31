@@ -25,7 +25,7 @@
    new Set(a.orders.map(o=>o.i)).size===a.orders.length&&Number.isFinite(a.minutes)&&a.minutes>=0
  }
  // Convert a prior RC1 review-shift once, never mint another reward/charge.
- function migrate(old,zone,now){
+ function migrate(old,zone,now,counted=false){
   if(old?.v!==1)return null;
   const match=id=>{const m=/^shipper444:(\d+):(\d+)$/.exec(String(id||''));return m?Number(m[1])*16+Number(m[2]):-1};
   const keys=(Array.isArray(old.log)?old.log:[]).map(l=>match(l.id)).filter(n=>Number.isSafeInteger(n)&&n>=0);
@@ -33,11 +33,19 @@
   const same=id===t,paid=keys.includes(id)||!same||old.phase==='home';
   const orders=same&&Array.isArray(old.orders)?old.orders.filter(o=>[0,1,2].includes(o.i)).map(o=>({i:o.i,done:o.status==='done',pack:o.wrap===true,good:o.quality===true,care:o.correct===true})):[];
   const uniq=orders.filter((o,i)=>orders.findIndex(a=>a.i===o.i)===i);if(!uniq.length)uniq.push({i:0,done:false,pack:false});
-  return {v:1,turn:id,rice:Number(paid&&same&&uniq.some(o=>o.i===0&&o.done)),zone:zone===3?3:0,orders:uniq,minutes:same&&Number.isFinite(old.minute)?Math.max(0,old.minute):0,cost:same?uniq.filter(o=>o.pack).length:0,jam:same&&old.jam===true,road:same?String(old.route||''):'',event:same?String(old.event||''):'',paid,legacy:true};
+  return {v:1,turn:id,rice:Number(!counted&&paid&&same&&uniq.some(o=>o.i===0&&o.done)),zone:zone===3?3:0,orders:uniq,minutes:same&&Number.isFinite(old.minute)?Math.max(0,old.minute):0,cost:same?uniq.filter(o=>o.pack).length:0,jam:same&&old.jam===true,road:same?String(old.route||''):'',event:same?String(old.event||''):'',paid,legacy:true};
  }
  function attach({state,walk,panel,go,save,travel,regular,places}){
   const bike=globalThis.QBike99.attach({state,walk,panel,go,travel})
-  function restore(){if(!LD.ship99){const old=migrate(LD.review444?.shipper,state().zone,turn());if(old&&!commit(undefined,old))return false}return true}
+  function restore(){
+   // Preserve an in-progress direct route; never migrate it into a second
+   // simultaneous active simulation. Completed legacy receipts may migrate.
+   if(!LD.ship99){const src=LD.review444?.shipper;if(src?.phase==='plan'||src?.phase==='street')return true;
+    const counted=globalThis.QReview444?.directRiceTurns?.(src).includes(src?.shiftId);
+    const old=migrate(src,state().zone,turn(),!!counted);if(old&&!commit(undefined,old))return false
+   }
+   return true
+  }
   const current=()=>LD.ship99,active=()=>current()&&!current().paid?current():null
   const turn=()=>{const d=Q72Life.read();return d.week*16+d.slot}
   const back=['back','Trở lại',()=>walk()]
@@ -46,6 +54,8 @@
   const local=()=>active()?.zone===state().zone?active():null
   const find=id=>state().spots.find(o=>o.id===id)
   const show=(title,msg,buttons)=>panel('Cô Tư   /   Giao hàng',title,msg,buttons)
+  const otherShift=()=>globalThis.QReview444?.deliveryBlock?.('native')||'';
+  const blocked=()=>show('Chưa thể nhận ca',otherShift()+'. Trở về đúng nơi đang làm việc hoặc chờ buổi sau.',[back]);
   const fail=()=>show('Chưa lưu được','Kiểm tra hồ sơ trước khi giao tiếp. Tiền trong ví chưa đổi.',[back])
   function commit(old,a,delta=0){
    if(current()!==old||!valid(a)||LD.coins+delta<0||!Number.isSafeInteger(LD.coins+delta))return false
@@ -64,6 +74,7 @@
   function visit(){
    if(!restore())return
    if(active())return book()
+   if(otherShift())return blocked()
    if(!QBike99.owned())return bike.needed()
    const prev=current(),id=turn(),zone=state().zone
    if(prev?.turn>=id)return show('Đã chốt ca','Ghé lại vào buổi kế tiếp nghen. Đơn cơm đã giao được tính cho Xây phố.',[back])
@@ -81,7 +92,7 @@
        ...(bag.has(i)?[['shipDrop','Bỏ đơn',()=>{bag.delete(i);menu()}]]:[]),['back','Trở lại',menu]])
      }]),
      ...(bag.size?[['shipStart','Đi giao · '+bag.size+' đơn',()=>{
-      if(!QBike99.owned()||current()!==prev||turn()!==id)return walk()
+      if(otherShift()||!QBike99.owned()||current()!==prev||turn()!==id)return walk()
       const cost=[...bag.values()].filter(Boolean).length
       if(cost>LD.coins||cost>2)return show('Thiếu vật tư','Tối đa hai gói chống nước, mỗi gói tốn một xu.',[['back','Gói lại',menu]])
       const a={v:1,zone,turn:id,rice:prev?.rice||0,minutes:0,cost,jam,road:'',event:'',orders:[...bag].map(([i,pack])=>({i,pack,done:false}))}
@@ -136,6 +147,7 @@
   function rank(){
    if(!restore())return
    if(active())return book()
+   if(otherShift())return blocked()
    if(!QBike99.owned())return bike.needed()
    if(current()?.turn>=turn())return show('Hết ca','Buổi sau hẵng chạy tiếp nghen.',[back])
    panel('Quái Xế  /  Chợ đêm','Ai cần quá giang?','Đón ở Phố Ốc Vỏ Rỗng. Trả khách tại Bến Hàm Cá.',[
@@ -145,7 +157,7 @@
     }]),back])
   }
   function waitingCast(g){
-   if(!QBike99.owned()||g.zone!==0||current()?.turn>=turn())return
+   if(otherShift()||!QBike99.owned()||g.zone!==0||current()?.turn>=turn())return
    waiting().forEach((i,n)=>{
     const x=n?-599:-808,z=n?162:124
     regular('citizen',x,z,128,riders[i][0],'ride'+i,58+i)
@@ -153,10 +165,10 @@
    })
   }
   function offer(i){
-   if(!restore()||!QBike99.owned()||active()||!waiting().includes(i)||current()?.turn>=turn())return walk()
+   if(!restore()||otherShift()||!QBike99.owned()||active()||!waiting().includes(i)||current()?.turn>=turn())return walk()
    const person=riders[i],before=current(),id=turn()
    function start(via){
-    if(!QBike99.owned()||current()!==before||id!==turn()||state().zone!==0)return walk()
+    if(otherShift()||!QBike99.owned()||current()!==before||id!==turn()||state().zone!==0)return walk()
     const a={v:1,ride:i,via,leg:0,stopped:false,orders:[],zone:0,turn:id,rice:before?.rice||0,cost:0,minutes:0,jam:QBike99.street(0,true).jam,road:'',event:''}
     if(commit(before,a)){globalThis.Q444SFX?.emit('ride.start');walk()}
    }
@@ -208,7 +220,9 @@
    g.shipNight=!!a;g.shipJam=null;g.ride=null
    g.traffic=QBike99.street(g.zone,!!a)
    if(!a&&!g.day&&g.traffic.density>=.5&&g.traffic.jam)g.shipJam=queue(g)
-   if(a&&QBike99.owned())g.ride={index:null}
+   // The delivery rider is a mission-local role, not the player's saved party.
+   g.hero.id=a&&QBike99.owned()?0:(g.freeHero??g.hero.id);
+   if(a&&QBike99.owned()){g.ride={index:null};g.longMount=false;globalThis.QBikeArt444?.prepareQuai?.().catch(()=>{})}
    if(!a){
     const last=current()
     if(g.zone===1&&last?.paid&&last.ride!=null&&last.pay>0&&last.turn===turn())

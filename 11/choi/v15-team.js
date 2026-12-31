@@ -429,6 +429,21 @@
    u=x+(j?4:2)*f;v=y+56*f;X=r.bx+(j?64:26)*f;Y=r.y+(j?246:252)*f;
   }
   [x,y,u,v,X,Y]=join(m,'tay'+j,[x,y,u,v,X,Y]);
+  if(m.originalDuy&&m.planted&&m.action==='attack'){
+   // Basic Original fists use the lengths of the artist's actual bones.
+   // Hip turn and shoulder follow-through carry the punch; neither sleeve
+   // telescopes. Keep the same combat clock, step, and target/reach.
+   const base=r.bx+(j?1:-1)*44*f,limit=(striking?(j?12:17):14)*f;
+   const shift=Math.max(-limit,Math.min(limit,x-base))-(x-base);
+   x+=shift;u+=shift;X+=shift;
+   const a=Math.max(1,Math.hypot(u-x,v-y)),maxUpper=Math.hypot(ex-sx,ey-sy)*(m.evo?1.05:1.09);
+   const first=Math.min(1,maxUpper/a),oldU=u,oldV=v;
+   u=x+(u-x)*first;v=y+(v-y)*first;
+   X+=u-oldU;Y+=v-oldV;
+   const b=Math.max(1,Math.hypot(X-u,Y-v)),maxLower=Math.hypot(wx-ex,wy-ey)*1.10;
+   const last=Math.min(1,maxLower/b);
+   X=u+(X-u)*last;Y=v+(Y-v)*last;
+  }
   const tone=r.trim?.cloth||(m.evo?'#413330':'#53492f');
   // 13.6: lúc chạy và ngồi, miếng lót vai thò ra thành đốm xanh trên ngực áo; kéo vào dưới ống tay.
   backing(c,x,y,r.bx+(j?19:m.striding?-52:-19),y+(m.striding&&!j?9:15),m.striding?38:51,tone);
@@ -527,7 +542,15 @@
    shimmer(c,3,t,.8);
   }
  }
- function torso(c,r,m){
+ // Record the bottom of the native head cutting polygon after all rotations
+ // so a low guard, crouch or turn never stretches the head/visor/lure.
+ function keepHead(c,r,meta){
+  if(!meta||!r.head)return;
+  const q=c.getTransform();let bottom=-Infinity;
+  for(let j=0;j<r.head.length;j+=2)bottom=Math.max(bottom,q.b*r.head[j]+q.d*r.head[j+1]+q.f);
+  meta.headBottom=bottom;
+ }
+ function torso(c,r,m,meta){
   const p=r.p,x=r.bx,y=r.by,f=r.unit,[nx,ny]=r.neck;
   const cadence=m.phase*TAU,pace=m.run*(m.move==='walk'?.42:1);
   const load=pace*cos(2*cadence-2.1);
@@ -554,6 +577,7 @@
   part(c,p.collar);
   r.trim?.belt?.(c,m);
   c.save();c.translate(nx,p.faceMask?ny:ny-4*load);c.rotate(-.59*m.tilt+.031*load+.023*m.breath+m.hit*.11+.0018*m.aim);c.translate(-nx,-ny);
+  keepHead(c,r,meta);
   if(p.faceMask){
    c.save();c.translate(r.x,r.y);c.clip(p.faceMask);c.drawImage(r.im,0,0,r.im.naturalWidth/(r.k||1),r.im.naturalHeight/(r.k||1));c.restore();
   }else part(c,p.head);
@@ -576,7 +600,7 @@
   const im=G.Q40Net('v10-private/team15/'+r.name+(buon?'-buon':'')+'.png');if(!im)return r;
   const to={...r,im,p:null,k:im.naturalWidth/r.im.naturalWidth};prepare(to);net.set(r,to);return to;
  }
- function draw(c,o,variant){
+ function drawNative(c,o,variant,meta){
   const mood=o?.mood;
   if(!variant&&!valid(o))return !!(o?.skin&&o.skin!=='original'&&G.Q16Skins?.draw(c,o));
   o=G.Q16FX?.poseInput?.(o)||o;
@@ -592,6 +616,7 @@
   // Vừa dứt một động tác: còn vẽ bằng khớp cho tới khi tan hết phần chênh rồi mới về hình đứng yên.
   const tail=joints.get(o.actor20),easing=!still&&!o.poseOnly&&tail&&(tail.id.slice(0,2)!=='di'||tail.w>.02)&&o.time-tail.t<.125;
   const move=o.move||'idle',portrait=still&&o.poseOnly&&move!=='idle';
+  if(meta)meta.move=move;
   const t=portrait?1.4:o.time||0,k=portrait?.36:cap(o.progress||0),step=portrait?0:o.step||0;
   c.save();
   try{
@@ -609,6 +634,7 @@
     r.trim?.back(c,rest);
     if(!still&&r.p.flap)part(c,r.p.flap,r.bx-75,r.neck[1]+26,.015+.083*sin(t*3.3*rest.rate+n));
     if(r.trim?.stick){r.trim.stick(c,101,331,0,rest,0);r.trim.stick(c,230,331,0,rest,1)}
+    keepHead(c,r,meta);
     if(!still&&r.p.rest)part(c,r.p.rest);else c.drawImage(im,r.x,r.y,im.naturalWidth/(r.k||1),im.naturalHeight/(r.k||1));
     r.trim?.belt?.(c,rest);
     r.trim?.hat(c,rest);
@@ -619,7 +645,7 @@
    const dash=+(move==='dash'),air=+(move==='jump'),hit=move==='hit'?beat(k,-.09,.19,1):0;
    const land=move==='land'?beat(k,-.07,.23,.96):0,charge=move==='evolve'?beat(k,0,.4,1):0;
    const isRun=move==='run'||move==='walk';
-   const m={step,camera,i:o.i,evo:n===1,stride:o.stride,move:attack?'attack':move,run:isRun?cap(o.run??1):0,phase,t,k,
+   const m={step,camera,i:o.i,evo:n===1,originalDuy:!!meta,stride:o.stride,move:attack?'attack':move,run:isRun?cap(o.run??1):0,phase,t,k,
     wind:0,snap:0,settle:0,act:0,hit,land,air,dash,travel:(o.span||height*.94)*416/height,
     axis:21*dash-18*hit,sink:21*dash+28*land+13*hit+6*air,tilt:.34*dash+.16*land-.21*hit-.12*charge+.04*air};
    // In the fitting room and viewfinder the user can request a different
@@ -649,9 +675,77 @@
     m.tilt+=.32*lower.tilt;
     lower.sink=m.sink;lower.axis=m.axis;
    }
-   leg(c,r,lower,1);leg(c,r,lower,0);torso(c,r,m);
+   leg(c,r,lower,1);leg(c,r,lower,0);torso(c,r,m,meta);
    return true;
   }finally{c.restore()}
+ }
+ // Original-only proportion pass. This is the approved native-sprite proof:
+ // widen the cloth, shoulder and leg silhouette below the head seam, without
+ // changing head pixels, soles, world scale, costume assets, or animation time.
+ // The bounded pair of canvases is reused. Only rows through the body need
+ // remapping; copy head and boots in one blit each, then compose the full actor.
+ const bodyProfiles=[
+  [[0,0],[.33,0],[.42,.08],[.57,.09],[.67,.05],[.76,.055],[.86,.04],[.92,0],[1,0]],
+  [[0,0],[.33,0],[.41,.11],[.55,.12],[.65,.085],[.75,.08],[.86,.055],[.92,0],[1,0]]
+ ];
+ const bodyBufferSets=[];
+ function bodyAmount(p,curve){
+  for(let j=1;j<curve.length;j++)if(p<=curve[j][0]){
+   const [x,y]=curve[j-1],[X,Y]=curve[j];return mix(y,Y,smooth((p-x)/(X-x)));
+  }
+  return 0;
+ }
+ function draw(c,o,variant){
+  if(variant||o?.i!==0||(o.skin??'original')!=='original'||o.costume||!forms[formIndex(o)]?.p)
+   return drawNative(c,o,variant);
+  const h=o.height||(o.evo?75*175/172:75);
+  if(!Number.isFinite(h)||h<=0)return drawNative(c,o,variant);
+  // Respect the destination's physical pixel density but bound story/wardrobe
+  // scratch allocations. Never use a scaled height in the native gait math.
+  const q=c.getTransform(),density=Math.min(3,Math.max(1,Math.hypot(q.a,q.b),Math.hypot(q.c,q.d)));
+  const pxH=Math.min(720,Math.max(1,Math.ceil(h*density))),scale=pxH/h;
+  const ox=Math.ceil(pxH*1.18),oy=Math.ceil(pxH*1.48),w=Math.ceil(pxH*3.05),hh=Math.ceil(pxH*1.82);
+  // Keep a separate small pair for live play so a story/wardrobe portrait
+  // cannot force repeated canvas reallocations when the camera returns.
+  const slot=+(pxH>220),bodyBuffers=bodyBufferSets[slot]??(bodyBufferSets[slot]=[document.createElement('canvas'),document.createElement('canvas')]);
+  const [a,b]=bodyBuffers;
+  for(const cv of bodyBuffers){
+   cv.v10Inked=true;
+   if(cv.width<w||cv.height<hh){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,hh)}
+  }
+  const ac=a.getContext('2d'),bc=b.getContext('2d'),top=oy-pxH,meta={};
+  ac.setTransform(1,0,0,1,0,0);ac.clearRect(0,0,w,hh);
+  ac.save();ac.setTransform(scale,0,0,scale,ox,oy);
+  let ok;try{ok=drawNative(ac,{...o,height:h,face:1,alpha:1},undefined,meta)}finally{ac.restore()}
+  if(!ok)return false;
+  bc.setTransform(1,0,0,1,0,0);bc.clearRect(0,0,w,hh);
+  bc.imageSmoothingEnabled=true;
+  const seam=Math.max(top+.33*pxH,meta.headBottom??top),first=Math.min(hh,Math.ceil(seam)),end=Math.max(first,Math.min(hh,Math.ceil(top+.92*pxH)));
+  if(first>0)bc.drawImage(a,0,0,w,first,0,0,w,first);
+  const curve=bodyProfiles[+!!o.evo];
+  // A live 75-unit sprite needs no hundreds of sub-pixel blits on phones.
+  // Photo/wardrobe close-ups retain exact one-row proof resolution.
+  const strip=h<=130?Math.max(1,Math.round(pxH/46)):1;
+  for(let y=first;y<end;y+=strip){
+   const bh=Math.min(strip,end-y),p=(y+bh*.5-top)/pxH;
+   let k=bodyAmount(p,curve);
+   if(seam>top+.33*pxH)k*=smooth((y-seam)/Math.max(1,pxH*.055));
+   if(k<.0001){bc.drawImage(a,0,y,w,bh,0,y,w,bh);continue}
+   // Stretch the transverse body only. The hand outside the torso band
+   // is translated, not enlarged into a longer wrist or a bigger fist.
+   const center=ox+(meta.move==='attack'?Math.max(0,1-Math.abs(p-.56)/.5)*pxH*16/290:0);
+   const lo=Math.max(0,Math.round(center-pxH*.34)),hi=Math.min(w,Math.round(center+pxH*.34));
+   const left=lo-k*(center-lo),right=hi+k*(hi-center);
+   if(lo)bc.drawImage(a,0,y,lo,bh,left-lo,y,lo,bh);
+   bc.drawImage(a,lo,y,hi-lo,bh,left,y,right-left,bh);
+   if(hi<w)bc.drawImage(a,hi,y,w-hi,bh,right,y,w-hi,bh);
+  }
+  if(end<hh)bc.drawImage(a,0,end,w,hh-end,0,end,w,hh-end);
+  c.save();try{
+   c.globalAlpha*=o.alpha??1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
+   c.scale((o.face||1)<0?-1:1,1);c.drawImage(b,0,0,w,hh,-ox/scale,-oy/scale,w/scale,hh/scale);
+  }finally{c.restore()}
+  return true;
  }
  const jobs=forms.map(r=>new Promise(resolve=>{
   const im=r.im=new Image();r.unit=(518-r.y)/400;

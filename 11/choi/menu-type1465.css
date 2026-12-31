@@ -1,0 +1,63 @@
+/* 14.6.5 — typography only. Retain the approved 14.6.4 iron, paper,
+   background, click geometry and native lettering; scoped to menu/HQ. */
+@layer qmenu1464 {
+@media(forced-colors:none){
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button.fieldChoice444 {
+ font-size:clamp(12px,3.6vw,14px)!important;line-height:1.38!important;letter-spacing:0!important;
+}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 .fieldSides444 button.fieldChoice444{
+ font-size:clamp(11px,3.2vw,13px)!important;line-height:1.36!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 .more78 button[id] b{
+ line-height:1.5!important;letter-spacing:0!important;font-size:clamp(11px,3.05vw,13px)!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 .more78 #hqSkin b{
+ font-size:clamp(14px,3.9vw,17px)!important;line-height:1.5!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 .more78 #hqSkin small{
+ font-size:11px!important;line-height:1.48!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 button.main78 b{
+ font-size:clamp(16px,4.6vw,18px)!important;line-height:1.18!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 button.main78 span:not(.keyHint59){
+ font-size:clamp(11px,3.1vw,12px)!important;line-height:1.3!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #room57 .mate57 b{
+ font-size:clamp(11px,3.1vw,14px)!important;line-height:1.42!important;letter-spacing:0!important;
+}
+body:not(.ui57-contrast) #dialog:has(#room57) #train78 .mod982 :is(small,span){
+ line-height:1.23!important;
+}
+body:not(.ui57-contrast) #life72 .guide143 .act143 :is(span,b){
+ line-height:1.46!important;
+}
+body:not(.ui57-contrast) #life72 .home86 .dock92 button.ink107 :is(small,span){
+ line-height:1.43!important;letter-spacing:0!important;
+}
+body:not(.ui57-contrast) #life72 .home86 #clock25 span:first-child{
+ font-size:10px!important;line-height:1.45!important;letter-spacing:0!important;
+}
+body:not(.ui57-contrast) #life72 .home86 #clock25 b{
+ line-height:1.3!important;
+}
+body:not(.ui57-contrast) #jobsDesk444 .jobsMast444 h2{
+ font-size:clamp(20px,4.5vw,32px)!important;line-height:1.2!important;letter-spacing:0!important;
+}
+body:not(.ui57-contrast) #jobsDesk444 .deskBack444{
+ line-height:1.4!important;
+}
+@media(max-width:350px){
+ body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 .more78 #hqCards b{font-size:11px!important;}
+ body:not(.ui57-contrast) #dialog:has(#room57) #train78 .mod982 :is(small,span){font-size:11.5px!important;}
+}
+@media(max-height:440px) and (orientation:landscape){
+ body:not(.ui57-contrast) #dialog:has(#room57) #hqDock78 button.main78 b{font-size:15px!important;}
+}
+}
+}
+@layer qmenu1464 {
+ @media(max-height:440px) and (orientation:landscape){
+ body:not(.ui57-contrast) #dialog.ldBoard .live107 .say71>b{line-height:1.45!important;min-height:1.45em!important}
+ }
+}

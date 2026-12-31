@@ -568,7 +568,21 @@ const wetQuay444=(()=>{
    }
    for(let y=0;y<height;y+=sh)for(let x=-sw+(y*73)%sw;x<width;x+=sw)g.drawImage(stamp,x+x0,y+y0)
   }
-  function band(x,y,width,reach,ink,glint,opacity){
+  function band(x,y,width,reach,ink,glint,opacity,stone=false){
+   if(stone){
+    // A matte floor retains the nib work of the actual deck. A light
+    // strikes short broken facets; it is not a column of reflected sky.
+    spot(x,y+reach*.16,width*1.23,reach*.34,ink+'20');
+    for(let k=0;k<19;k++){
+     const f=rnd(),d=rnd()+rnd()-1,span=width*(.12+rnd()*.38);
+     const u=x+d*width*(.45+.22*f),v=y+f*reach;
+     g.globalAlpha=opacity*(1-f)**1.7*(.14+rnd()*.64);
+     g.fillStyle=k%6?ink:glint;
+     g.beginPath();g.moveTo(u-span*.5,v);g.lineTo(u+span*.19,v-.6);
+     g.lineTo(u+span*.5,v+.4);g.lineTo(u-span*.33,v+.8);g.closePath();g.fill()
+    }
+    g.globalAlpha=1;return
+   }
    spot(x,y+reach*.35,width*1.7,reach,ink+'43');
    for(let k=0;k<reach*(opacity<.3?.5:1.26);k++){
     const f=rnd(),d=(rnd()+rnd()+rnd()-1.5),a=width*(.1+rnd()*.41);
@@ -631,16 +645,9 @@ const wetQuay444=(()=>{
    }
   }
   grain(false,ox,0,w,h);
-  if(dawn){
-   spot(ox+124,oy+62,367,203,'#f0834240');
-   band(ox+132,oy-28,88,273,'#ff9740','#ffe69a',.47);
-   band(ox+308,oy-56,40,225,'#ff8636','#ffc278',.32)
-  }else{
-   for(let x=70;x<W;x+=243){
-    const [a,b]=at(x,24);
-    band(a,b,drain?45:32,190+rnd()*92,drain?'#4eb4df':x%2?'#f54f47':'#329eae','#bee6e9',.35)
-   }
-  }
+  // The sun may color the deck but it cannot cast independent bright
+  // reflection columns; those need actual lamps or a lit shop front.
+  if(dawn)spot(ox+112,oy+43,164,76,'#f0834217');
   if(dawn){
    // Low sun casts the actual back rail and lamps across the wet slabs.
    g.save();g.translate(ox,oy);g.transform(X,-Y*ID,Y,X*ID,0,0);
@@ -674,7 +681,7 @@ const wetQuay444=(()=>{
     if(!(b.shop||b.kind==='house'||b.sgId==='nha-pho'))continue
    }
    const ink=drain?'#4bd0f7':lamp?'#ffae51':b.seed%2?'#ff5536':'#48ccd2';
-   band(a,v, lamp?25:36,lamp?170:116,ink,'#fff1b4',.63);
+   band(a,v,lamp?22:30,lamp?58:39,ink,'#fff1b4',.31,true);
    gleams.push([a,v,ink])
   }
   g.restore();left=ox;top=oy;
@@ -708,13 +715,13 @@ const wetQuay444=(()=>{
   }
   const sx=Math.max(0,-x),sy=Math.max(0,-y),w=Math.min(VW-x,pw)-sx,h=Math.min(VH-y,ph)-sy;
   if(w>0&&h>0)ctx.drawImage(plate,sx*density,sy*density,w*density,h*density,x+sx,y+sy,w,h);
-  if(!globalThis.Q4J?.state?.reduce)for(const [a,v,ink] of gleams){
+  if(!globalThis.Q4J?.state?.reduce&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches&&!document.body?.classList.contains('ui57-still')&&!document.hidden)for(const [a,v,ink] of gleams){
    if(x+a<0||x+a>VW||y+v>VH||y+v< -116)continue;
    ctx.fillStyle=ink;
-   for(let i=0;i<11;i++){
+   for(let i=0;i<5;i++){
     const pulse=Math.sin(i*11.7+t*(2+i%4));
-    ctx.globalAlpha=.24+.23*pulse;
-    ctx.fillRect(Math.round(x+a+13*Math.sin(i*13)+3*pulse),Math.round(y+v+i*11),4+i%5,1)
+    ctx.globalAlpha=.07+.06*pulse;
+    ctx.fillRect(Math.round(x+a+13*Math.sin(i*13)+3*pulse),Math.round(y+v+i*7),3+i%3,.95)
    }
   }
   ctx.restore();return true

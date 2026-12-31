@@ -40,7 +40,7 @@ ready.catch(()=>{});
 (() => {
   'use strict';
   const N = 1536, M = 504, pitch = 2, farZ = -325, period = N * pitch;
-  const maps = [];
+  const maps = [],inkMaps=new Map();
   function surface(area,day=false,zone=area) {
     const wood = area !== 0, water = area === 2;
     const cv = document.createElement('canvas');
@@ -184,12 +184,19 @@ ready.catch(()=>{});
   };
   deck = function(c, area, W, H, t, project, camX, day, zone=area) {
     const slot=day?zone+5:zone;
-    const tex=maps[slot] || (maps[slot]=surface(area,day,zone));
+    const front=area===0&&window.V10Pho?.groundArt?.(zone),ink=!!front;
+    let tex=ink?inkMaps.get(slot):maps[slot];
+    if(ink&&!tex){
+      const atlas=document.createElement('canvas');atlas.width=N*2;atlas.height=M*2;const g=atlas.getContext('2d');g.scale(2,2);g.qStreetGround1459=true;
+      window.QStreetGround1459.stone(g,N,M,zone,day,front);window.Q14Paving?.wet(g,N,M,zone,day);
+      tex={atlas,ink:true};if(inkMaps.size>=2)inkMaps.delete(inkMaps.keys().next().value);inkMaps.set(slot,tex);
+    }else if(!tex)tex=maps[slot]=surface(area,day,zone);
+
     const origin=project(camX,0), rear=project(camX,farZ);
     const scale=origin.k, horizon=origin.y-depth*scale;
     const mid=origin.x;
     c.save();
-    c.imageSmoothingEnabled=false;
+    c.imageSmoothingEnabled=!!tex.ink;if(tex.ink)c.imageSmoothingQuality='high';
     let y=Math.floor(rear.y), step=c.canvas?.height<H*.7?3:2;
     for(;y<H;y+=step){
       const k=(y+step*.5-horizon)/depth;
@@ -202,7 +209,7 @@ ready.catch(()=>{});
         tex.g.putImageData(tex.line,0,0);
       }
       for(;left<W;left+=wide){
-        c.drawImage(tex.atlas || tex.cv,0,tex.atlas?sy:0,N,1,left-1,y,wide+2,step+.75);
+        c.drawImage(tex.atlas || tex.cv,0,tex.atlas?(tex.ink?sy*2:sy):0,tex.ink?N*2:N,tex.ink?2:1,left-1,y,wide+2,step+.75);
       }
     }
     // The pier has a short raised beam along its outside edge, with the
@@ -220,7 +227,7 @@ ready.catch(()=>{});
         c.fillStyle='rgba(235,185,116,.52)';c.fillRect(a+8,y-h,37*rear.k,1.4);
       }
     }
-    c.restore();
+    c.restore();return !!tex.ink;
   };
 })();
 
@@ -992,8 +999,10 @@ function prop(o){
  if(id===2&&!day)glow(p.x+.22*h,p.y-.768*h,33,33,'255,167,51',.4);
  c.restore()
 }
+let inkGround1459=false;
 function ground(){
- deck(c,area,W,H,t,project,camX,day,zone);
+ inkGround1459=!!deck(c,area,W,H,t,project,camX,day,zone);
+ if(inkGround1459)return;
  let s=c.createLinearGradient(0,plane,0,H);
  if(day){
   s.addColorStop(0,'rgba(15,36,59,.32)');s.addColorStop(.39,'rgba(255,182,96,.048)');s.addColorStop(1,'rgba(4,26,52,.28)');
@@ -1582,7 +1591,7 @@ function scenery(){
  const sky=window.V10Pho?.light(day,t,zone,reduce);
  const key=[area,zone,day,camX,anchor,zoom,sky].join('/');
  const reusable=!hero.running&&view!=='intro';
- const paint=()=>{backdrop();ground();window.V10Pho?.bounce(c,{area,day,zone,W,H,plane,camX,project});for(let o of objects)if(o[2]<300)prop(o)};
+ const paint=()=>{backdrop();ground();if(!inkGround1459)window.V10Pho?.bounce(c,{area,day,zone,W,H,plane,camX,project});for(let o of objects)if(o[2]<300)prop(o)};
  if(!reusable){paint();return}
  if(key!==cacheKey){
   if(!cache){cache=document.createElement('canvas');cache.width=canvas.width;cache.height=canvas.height}
@@ -1595,29 +1604,11 @@ function scenery(){
 }
 // Local scale follows the native street projection. No second scene or hero sheet.
 function drawRide(p,height,passenger){
- const bike=streetProps[5],dir=hero.dir||1
- if(!bike?.naturalWidth||!window.V10Residents)return false
- if(window.QBikeArt444?.rider?.(c,{x:p.x,y:p.y,height,hero:hero.id,face:dir,speed:+hero.running,t,passenger,reduce,wheel,turnBike}))return true
- const k=height/136,bob=reduce||!hero.running?0:Math.sin(t*18)*1.45
- c.save();c.translate(p.x,p.y);c.scale(k*dir,k)
- oval(0,0,91,10,'#100a06ac')
- c.save();c.translate(0,bob)
- // Seated pose shared with the low stools. The lead retains the selected skin.
- if(passenger!=null)window.V10Residents.draw(c,-42,-35,112,passenger,t,false,1,'ngoi')
- c.save();c.beginPath();c.rect(-75,-230,176,182);c.clip()
- drawLeader(c,'lead',9,-13,136*(window.V10Pho?.figure||1),1,t,'idle')
- c.restore()
- c.drawImage(bike,-88,-108,171,110)
- c.restore()
- if(hero.running&&!reduce){
-  glow(78,-69,42,22,'255,187,85',.28)
-  for(let j=0;j<4;j++){
-   const u=(t*1.9+j*.25)%1
-   oval(-78-40*u,-31-8*u,2+4*u,2+3*u,'rgba(196,186,137,'+(.5*(1-u))+')')
-  }
- }
- c.restore()
- return true
+ // Both food shifts and passenger fares use Quái on his native motorbike.
+ // The bike is asynchronously decoded; never display another leader or a
+ // pedestrian as a temporary rider while it loads.
+ window.QBikeArt444?.rider?.(c,{x:p.x,y:p.y,height,hero:0,face:hero.dir||1,speed:+hero.running,t,passenger,reduce,wheel,turnBike,delivery:true});
+ return true;
 }
 function frame(state,dt){
  if(!low&&dt>0&&total<24){
@@ -1633,6 +1624,10 @@ function frame(state,dt){
   crossing(clamp(1+g.intro/5.6,0,1));c.restore();return
  }
  scenery();
+ if(area===0&&window.V10Pho?.groundArt?.(zone)){
+   const lightArgs={W,H,plane,day,t,reduce,camX,zoom,zone};
+   window.QStreetGround1459.shine(c,{...lightArgs,lights:window.V10Pho.groundLights(lightArgs)});
+ }
  atmosphere();
  const rearStalls=[...(g.stalls||[])].sort((a,b)=>Number(['hq','shelter'].includes(b.id))-Number(['hq','shelter'].includes(a.id))); if(zone===0)for(const b of rearStalls)frontage(b);
  let local=0;
@@ -1679,6 +1674,8 @@ function frame(state,dt){
   }
  }
  if(g.shipJam!=null)for(let i=-1;i<=1;i++)prop([11,g.shipJam+18*sin(t+i)+42*i,i*80,83]);
+ // A fixed service gate sits at the rear sidewalk; draw it before people.
+ if(view==='walk')for(const s of g.spots||[])if(s.id==='lab444')marker(s);
  const list=[{...hero,kind:'lead',h:streetHeight(hero.id)},...(g.npcs||[])];
  const pets=window.QPetFollow444,petID=pets?.selected();
  if(view==='walk'&&!g.ride&&!g.longMount&&petID){
@@ -1705,7 +1702,7 @@ function frame(state,dt){
  for(const b of g.outlets||[])if(b.area===zone&&b.z>0)frontage(b);
  for(const o of objects)if(o[2]>=300)prop(o);
  if(!reduce)particles();
- if(view==='walk')(g.spots||[]).forEach(marker);
+ if(view==='walk')(g.spots||[]).filter(s=>s.id!=='lab444').forEach(marker);
  c.restore();
 }
 function aim(ex,ey){

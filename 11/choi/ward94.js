@@ -218,11 +218,11 @@
   G.Q95Ben?.relief(g,W,H,hot,fill,cold);
   // Where the warm windows meet the water. Light grazes just the stone lips.
   function spill(x,y,w,h,c,k){
-   shine(g,x,y,w,h,c,.24*k);shine(g,x,y,w*.45,h*.68,c,.23*k);
-   for(let j=0;j<52;j++){
-    const f=hash(j,fl(x)),u=x+(hash(j,fl(y))-.5)*w*.57-f*8;
-    g.globalAlpha=(1-f)*.34*k;
-    box(g,u,y+h*f*.96,1+hash(j,57)*15,j%3?1.5:2.7,j%5?c:'#ffedc6')
+   shine(g,x,y,w,h,c,.14*k);shine(g,x,y,w*.45,h*.68,c,.11*k);
+   for(let j=0;j<18;j++){
+    const f=hash(j,fl(x)),u=x+(hash(j,fl(y))-.5)*w*.47-f*3;
+    g.globalAlpha=(1-f)*.18*k;
+    box(g,u,y+h*f*.76,1+hash(j,57)*5,.8,j%5?c:'#ffedc6')
    }
    g.globalAlpha=1
   }
@@ -230,7 +230,7 @@
    const seed=(Q4.idx+Q4.spec.theme.length)*17;
    for(let x=93+hash(seed,2)*109,j=0;x<W-50;x+=268+hash(j++,seed+9)*109){
     const w=round(88+38*hash(seed,j+7));
-    for(const s of [-1,1])spill(x+s*(w/2+6),7,85,122,s===1&&cold?fill:hot,.75);
+    // Retain windows in the facade; do not project unrelated light across the deck.
    }
   }
   // Scattered brick edges and larger, directional casts make disconnected
@@ -239,7 +239,7 @@
    if(b.lw||b.sgActor||!b.h||b.kind.startsWith('wall'))continue;
    const lamp=b.kind==='lamp',x=b.x-R.x0,y=b.y-R.y0+(lamp?0:b.d),w=b.w,h=G.Q4KHOI?.visualHeight(b)||b.h;
    if(lamp){
-    spill(x+18,y+8,113,133,hot,.88);
+    spill(x+12,y+4,44,41,hot,.62);
     glow(g,x,y,26,23,'#010211',.96);
     box(g,x-8,y-8,16,17,ink);box(g,x-7,y-7,14,13,'#6c574b');box(g,x-6,y-7,12,10,'#282328');
     for(const a of [-6,5])box(g,x+a,y+3,2,2,brass);
@@ -252,14 +252,14 @@
    glow(g,x+w*.5,y,w*.77+16,min(28,b.d+8),'#010313',.83);
    if(h<51||b.cover)continue;
    const light=b.kind==='radio'||b.kind==='pump'?fill:hot;
-   spill(x+w*.43,y+5,w*.72,127,light,.79);
+   spill(x+w*.43,y+4,w*.42,42,light,.54);
    for(let j=0;j<53;j++){
     const a=j%2?x:x+w,px=a+(hash(j,44)-.5)*36,py=y+hash(j,56)*27;
     box(g,px,py,1+hash(j,3)*4,j%2?3:1.6,[dark+'b0','#d6815277','#cfb57859','#0a0b179f'][j%4])
    }
   }
   for(let x=52,j=0;x<W;x+=256,j++){
-   spill(x,H-7,84,148,j%2?hot:cold?fill:hot,.78);
+   spill(x,H-2,38,19,j%2?hot:cold?fill:hot,.45);
    glow(g,x,H,14,9,'#070916',.78)
   }
   // The guardrail and the plane trees break up the wash at the near bank.
@@ -344,7 +344,11 @@
   const {blur,ww,hh,ox,oy}=close;
   ctx.save();ctx.imageSmoothingEnabled=true;
   // On a tall screen the soft foreground occupies much more of the view.
-  ctx.globalAlpha*=VH>VW?.42:.82;ctx.drawImage(blur,round(x-ox),round(y-oy+32),ww,hh);ctx.restore();
+  if(VH>VW){
+   const a=pr(R.x0,R.y1),b=pr(R.x1,R.y1),m=(b[1]-a[1])/(b[0]-a[0]);
+   ctx.beginPath();ctx.moveTo(-4,a[1]+m*(-4-a[0])+5);ctx.lineTo(VW+4,a[1]+m*(VW+4-a[0])+5);ctx.lineTo(VW+4,VH+4);ctx.lineTo(-4,VH+4);ctx.closePath();ctx.clip()
+  }
+  ctx.globalAlpha*=VH>VW?.26:.82;ctx.drawImage(blur,round(x-ox),round(y-oy+32),ww,hh);ctx.restore();
  }
  // One tiny threshold pyramid. Raising the downsampled light to the fourth
  // power suppresses the asphalt; the sprite itself is never downsampled.

@@ -155,3 +155,13 @@ html body #do99 #q444SongName{bottom:calc(var(--b) + 118px)!important;right:var(
  #do99 #doPaper.cityAtlas444 .cityAtlasGrid444 button small{font-size:11px}
  #do99 #doPaper.cityAtlas444 .cityAtlasTabs444 button,#do99 #doPaper.cityAtlas444>button[data-do=back]{min-height:30px}
 }
+
+/* Full-size street navigation targets, labels shrink instead of spilling under adjacent buttons. */
+#do99 #doHUD header{gap:5px}
+#do99 #doHUD header :is(#doExit,#doMem,#doMap){flex:none;min-width:44px;min-height:44px}
+#do99 #doHUD header #doExit{width:44px}
+#do99 #doHUD header #do99Quest{min-width:0;overflow:hidden}
+#do99 #doHUD header #do99Quest :is(#doPlace,#doTitle){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#do99 #doPaper button{min-height:44px}
+#do99 #doTip{min-height:40px}
+@media(max-height:390px) and (orientation:landscape){#do99 #doTip{min-height:36px}#do99 #doPaper button{min-height:40px}}

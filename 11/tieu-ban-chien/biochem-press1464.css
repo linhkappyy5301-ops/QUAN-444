@@ -1,0 +1,195 @@
+/* QUẬN 444 · BIOCHEMICAL / MECHANICAL / PAPER CUT
+   Native press assets, etched plate geometry, original type. Additive theme
+   over approved 1462 layout. No new rule, click handler or illustration. */
+:root{
+ --bio-frame:url(asset/khung/tam.webp);--bio-button:url(asset/khung/nut.webp);
+ --bio-button-live:url(asset/khung/nut-xanh.webp);--bio-button-red:url(asset/khung/nut-do.webp);
+ --bio-paper:url(../choi/assets/lab-paper444.webp);--bio-grit:url(../choi/assets/hem/grit.webp);
+ --bio-dark:#1b2119;--bio-brass:#b28a52;--bio-rust:#9c5735;--bio-paper-base:#c7b58b;
+}
+@supports(clip-path:polygon(0 0,100% 0,100% 100%,0 100%)){
+ #app .ledgerIntro1462,#app .resultRailTitle1463,#app .receiptLoot1462 h4{
+  position:relative;isolation:isolate;background:none!important;border:none!important;color:#29281c!important;
+  padding:9px 13px!important
+ }
+ #app .ledgerIntro1462:before,#app .resultRailTitle1463:before,#app .receiptLoot1462 h4:before{
+  content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(145deg,#cfbd90d8,#a08b62e0),var(--bio-paper);
+  background-blend-mode:multiply;clip-path:polygon(0 7%,5% 0,14% 4%,26% 0,37% 5%,49% 1%,58% 4%,73% 0,82% 4%,96% 0,100% 8%,98% 29%,100% 50%,98% 70%,100% 95%,88% 100%,73% 96%,61% 100%,51% 97%,35% 100%,21% 96%,8% 100%,0 93%,2% 66%,0 42%,2% 18%);
+  box-shadow:inset 0 0 0 1px #4e402d;pointer-events:none
+ }
+ #app .ledgerIntro1462:after{content:'';position:absolute;left:4px;top:-1px;width:5px;height:31px;background:linear-gradient(90deg,#3b2c1a,#b18c55 40%,#604528);border:1px solid #252519;border-radius:3px;box-shadow:0 1px 1px #141b13;z-index:1;pointer-events:none}
+ #app .ledgerIntro1462 small{color:#6d3926;font-weight:900;letter-spacing:.05em}
+ #app .ledgerIntro1462 p{color:#29281c!important;font-weight:800;text-shadow:none!important}
+ #app .ledgerSection1462 small{background:linear-gradient(#bca679,#91754b);color:#292618;border:1px solid #513922;box-shadow:inset 0 1px #e3cf98,0 1px 2px #141712;border-radius:1px;clip-path:polygon(0 15%,13% 0,92% 0,100% 12%,100% 87%,87% 100%,8% 96%,0 85%)}
+}
+/* Common physically pressed plate: do not replace the original button art
+   or approved card illustrations. The border image supplies original ink,
+   skin, oxidized brass edges and rivets rather than a plain modern rectangle. */
+#app>.man.homeCinema444 .homeDeck444,#app>.man.homeCinema444 .homeInfo444{
+ background:#26291ce8!important;border:13px solid transparent!important;border-image:var(--bio-frame) 40 fill/13px!important;
+ padding:3px 5px!important;box-shadow:0 4px 6px #0a0d09aa!important;
+}
+#app>.man.homeCinema444 .homeDeck444{padding:2px 4px 3px!important}
+#app>.man.homeCinema444 .homeTeamPick444 button::before{
+ border:9px solid transparent!important;border-image:var(--bio-frame) 40 fill/9px!important;background:none!important;box-shadow:none!important;inset:0 0 4px!important
+}
+#app>.man.homeCinema444 .homeTeamPick444 button[aria-pressed=true]::before{
+ border-image:var(--bio-frame) 40 fill/9px!important;background:radial-gradient(ellipse at 48% 45%,#6c854683,transparent 74%)!important;box-shadow:inset 0 0 0 1px #b9ce8f!important
+}
+#app>.man.homeCinema444 .homeUtility444 button:nth-child(n){
+ border:7px solid transparent!important;border-image:var(--bio-button) 24 fill/7px!important;
+ background:none!important;box-shadow:none!important;padding:2px 0!important;min-height:55px!important;
+}
+#app>.man.homeCinema444 .homeUtility444 svg{filter:drop-shadow(1px 1px #352619);color:#e0c28b}
+#app>.man.homeCinema444 .homeArena444 select{border-image:var(--bio-button) 24 fill/9px!important}
+#app>.man.homeCinema444 .homeBar444 .homeMoney444{
+ padding:5px 12px;border:8px solid transparent;border-image:var(--bio-frame) 40 fill/8px;background:none;color:#ead8a1;
+}
+#app>.man[data-ledger1462]:not(.homeCinema444)>.dau2{
+ border-bottom:3px solid #a57343;box-shadow:inset 0 -1px #52331e,0 3px 5px #10150eaa;
+ background-image:linear-gradient(110deg,#403a27e8,#1d281ddc),var(--bio-grit)!important;
+}
+#app>.man[data-ledger1462]:not(.homeCinema444)>.dau2 h2{text-shadow:1px 2px #13180f}
+#app>.man .deckMeter1462{
+ position:relative;border:2px solid #8d6b45;padding:5px 8px;background:linear-gradient(180deg,#0f1711,#263024);
+ box-shadow:inset 0 0 0 2px #3c3525;
+}
+#app>.man .deckMeter1462:after,#app>.man .deckMeter1462:before{content:'';position:absolute;top:50%;margin-top:-3px;width:5px;height:5px;border:1px solid #261c10;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d3ad73 0 25%,#866034 45% 70%,#4a3320);pointer-events:none}
+#app>.man .deckMeter1462:before{left:1px}#app>.man .deckMeter1462:after{right:1px}
+#app>.man .deckMeter1462 i.filled{background:linear-gradient(180deg,#d1dfa1,#71984e 55%,#405f35)}
+#app>.man[data-ledger1462] .luoi{
+ border:11px solid transparent!important;border-image:var(--bio-frame) 40 fill/11px!important;
+ background:linear-gradient(130deg,#34322988,#1b2117aa),var(--bio-grit)!important;
+}
+#app>.man[data-ledger1462] .luoi>button{
+ border:1px solid #8e7950;box-shadow:inset 0 0 0 2px #23261d,0 3px 5px #080d08;background:#171f16
+}
+#app>.man[data-ledger1462] .luoi>button .dem{
+ color:#2b271c!important;background:linear-gradient(115deg,#c6af7e,#a68e60),var(--bio-paper)!important;background-blend-mode:multiply;
+ border-top:1px solid #e3c894!important;clip-path:polygon(0 7%,10% 0,20% 5%,89% 0,100% 8%,98% 95%,89% 100%,6% 96%,0 100%);
+}
+#app>.man[data-ledger1462] .luoi>button[data-state=ready] .dem{background:linear-gradient(135deg,#b8ca8b,#809a64)!important}
+#app>.man[data-ledger1462] .luoi>button[data-state=locked] .dem{background:linear-gradient(135deg,#c3a17b,#93684e)!important}
+#app>.man[data-ledger1462] :is(.resourceGrid1462>div,.specimenStock1462>div,.rankLedger1462>div,.itemShelf1462 button){
+ position:relative;background:linear-gradient(145deg,#3a392a,#20291e),var(--bio-grit)!important;
+ border:1px solid #9b784b!important;box-shadow:inset 0 0 0 2px #272a20,inset 0 1px #b99c645c,0 2px 3px #10150fa1!important
+}
+#app>.man[data-ledger1462] :is(.resourceGrid1462>div,.specimenStock1462>div,.rankLedger1462>div,.itemShelf1462 button):after{
+ content:'';position:absolute;right:3px;top:3px;width:4px;height:4px;border:1px solid #342619;border-radius:50%;background:radial-gradient(circle at 30% 26%,#d9ae79,#90643d 50%,#49301c);pointer-events:none
+}
+#app>.man[data-ledger1462] .resourceGrid1462 small{color:#e0c5a0}#app>.man[data-ledger1462] .resourceGrid1462 b{color:#d8e6ac}
+#app>.man[data-ledger1462] .rankLedger1462 span i{border:1px solid #8c6a44;background:linear-gradient(180deg,#151b12,#4d492f)}#app>.man[data-ledger1462] .rankLedger1462 span i::after{background:linear-gradient(#c4d688,#639343)}
+#app>.man[data-ledger1462] .itemShelf1462 button.c{border-color:#b6d095!important;background:radial-gradient(ellipse at 20% 25%,#70874a,#34462f 70%)!important}
+#app>.man[data-ledger1462] .sampleThumb1462,#app>.man[data-ledger1462] .specimenStock1462 img{border:2px solid #99815a!important;background:#111a11!important}
+#app>.man.fieldManual1462 .tra{border:10px solid transparent!important;border-image:var(--bio-frame) 40 fill/10px!important;background:none!important;padding:0 2px!important}
+#app>.man.fieldManual1462 .tra summary{color:#e2c28b;font-weight:800}
+#app>.dau .hud::before{
+ background:none!important;border:10px solid transparent!important;border-image:var(--bio-frame) 40 fill/10px!important;
+ box-shadow:0 4px 6px #10150dbc!important;inset:-4px -5px!important;
+}
+#app>.dau .hud .energyGauge{
+ position:relative;background:linear-gradient(180deg,#36552d,#23381f)!important;border:2px solid #8d6f43!important;
+ box-shadow:inset 0 0 0 1px #182317,inset 0 1px #cadca184!important;color:#e5efbd!important;
+}
+#app>.dau .hud.b1 .energyGauge{background:linear-gradient(180deg,#704930,#3c2e20)!important;color:#f0d1a3!important}
+#app>.dau .hud .od div{background:#161d17!important;border:2px solid #a18051!important;box-shadow:inset 0 1px 2px #10150a!important;padding:1px!important}
+#app>.dau .hud .od i.d{background:linear-gradient(#d4e3a4,#90b86d)!important}
+#app>.dau .hud.b1 .od i.d{background:linear-gradient(#e4b38a,#b26942)!important}
+#app>.dau .hud .od.nguy_ i.d{background:linear-gradient(#f7ad7a,#ae412c)!important}
+#app>.dau .hud .mocs i{box-shadow:0 0 0 1px #1a180f,0 0 0 2px #ad8751!important}
+#app>.dau .duoi_{background:linear-gradient(155deg,#393527d9,#20281ed4),var(--bio-grit)!important;box-shadow:inset 0 0 0 2px #2c291b,0 2px 5px #12170dab!important;border-color:#a88454!important}
+#app>.dau .ht .buoc i{background:linear-gradient(130deg,#a99261,#7f6946)!important;color:#28251b!important;border-color:#493820!important;text-shadow:none!important;-webkit-text-stroke:0!important}
+#app>.dau .ht .buoc i.d{background:linear-gradient(130deg,#c4d38d,#8fa76a)!important;border-color:#d8e6a8!important;color:#25311f!important}
+#app>.dau .tactical1462:not(.duoi2),#app>.dau .lessonV5,#app>.dau .chu:not(.hocUX){border-image:var(--bio-frame) 40 fill/8px!important;box-shadow:0 3px 6px #070d08b0!important}
+#app>.dau .lessonV5 .lessonButton{border-image:var(--bio-button-live) 24 fill/8px!important;border-color:transparent!important;background:none!important}
+/* Result ceremony: two mechanical glass pressure tubes, clipped paper slips,
+   native etched copper frame and paper specimens as physical rewards. */
+#app>.hop.resultHall1463>.tam{
+ border:12px solid transparent!important;border-image:var(--bio-frame) 40 fill/12px!important;
+ box-shadow:0 12px 40px #040805d8!important;background:#1b2519!important;
+}
+.resultHero1463{border-bottom:4px solid #765334!important;box-shadow:inset 0 -1px #aa8150}
+.resultMast1463{top:9px}
+#app>.hop .resultMast1463 h3{color:#f3d79c!important;text-shadow:2px 3px #171b0e,0 0 12px #251c0f;position:relative;display:inline-block;isolation:isolate}
+#app>.hop .resultMast1463 h3:before{
+ content:'';position:absolute;inset:0 -12px -3px;z-index:-1;background:linear-gradient(120deg,#493720e6,#302a1bd9),var(--bio-paper);background-blend-mode:multiply;
+ clip-path:polygon(0 6%,7% 0,17% 4%,31% 0,54% 5%,72% 0,89% 4%,100% 0,98% 22%,100% 38%,98% 55%,100% 78%,97% 98%,86% 94%,73% 100%,56% 97%,41% 100%,24% 95%,11% 100%,0 92%,2% 66%,0 46%,2% 25%);
+ filter:drop-shadow(0 2px 2px #151b0f);
+}
+.resultDuel1463.biochemicalDuel1464{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);padding:5px 3px 6px;min-height:66px;gap:3px;background:linear-gradient(180deg,#302b1ee8,#1c2318ef),var(--bio-grit);border:1px solid #bb8b51;border-block-width:3px;box-shadow:inset 0 0 0 2px #3b2b1b,0 -3px 7px #15190c88}
+.resultPressure1464{position:relative;min-width:0;width:100%;display:block!important;border:1px solid #695034;background:#1d281bb8;box-shadow:inset 0 0 0 1px #3b311e}
+.resultPressure1464:after{content:'';position:absolute;right:2px;top:2px;width:5px;height:5px;border:1px solid #3b291a;border-radius:50%;background:radial-gradient(circle at 30% 27%,#d4ac72,#8f673b 48%,#3e2b19);pointer-events:none}
+.resultPressure1464.foe:after{left:2px;right:auto}
+.pressureBody1464{display:flex!important;align-items:center;gap:3px;padding:2px 3px;min-width:0}
+.resultPressure1464.foe .pressureBody1464{flex-direction:row-reverse}
+.pressureGlass1464{width:27px;height:54px;position:relative;flex:none;background:#101810}
+.pressureGlass1464 img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pressureGlass1464 .pressureBase1464{z-index:1}
+.pressureGlass1464 .pressureShell1464{z-index:3;opacity:.97}
+.pressureGlass1464 .pressureLid1464{z-index:4;height:21%;inset:0 0 auto!important}
+.pressureLiquid1464{
+ position:absolute;left:18%;right:18%;bottom:15%;height:calc(var(--fill1464)*.72);
+ background:linear-gradient(90deg,#2b5436,#a1c67a 38%,#74a65f 64%,#395a37);opacity:.9;z-index:2;
+ border-top:1px solid #dcea9c;box-shadow:inset 0 0 4px #7cbe6a,0 0 4px #8bac5e56
+}
+.pressureLiquid1464:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 34% 80%,#d5efb1a6 0 1px,transparent 1.5px),radial-gradient(circle at 65% 51%,#d5efb184 0 .8px,transparent 1.2px);opacity:.62}
+.resultPressure1464.foe .pressureLiquid1464{background:linear-gradient(90deg,#692f1d,#c88353 38%,#a95333 66%,#5c2e20);border-top-color:#f2bc87;box-shadow:inset 0 0 4px #c47a42,0 0 4px #b1764559}
+.resultPressure1464.foe .pressureLiquid1464:after{filter:sepia(1)}
+.pressureTicks1464{position:absolute;left:-1px;top:14%;height:68%;width:4px;z-index:5;background:repeating-linear-gradient(0deg,#bc9c62 0 1px,transparent 1px 6px);opacity:.8}
+.resultPressure1464.foe .pressureTicks1464{right:-1px;left:auto}
+.pressureRead1464{display:grid;flex:1;min-width:0;gap:4px;text-align:center}
+.resultDuel1463 .pressureRead1464 small{font-size:10px!important;text-overflow:ellipsis;overflow:hidden}
+.resultDuel1463 .pressureRead1464 b{font-size:29px!important;line-height:1;color:#d7e9b5}
+.resultDuel1463 .pressureRead1464 b sup{font:750 10px/1 var(--ink444-copy,Moc);color:#c1b48d;vertical-align:baseline;margin-left:1px}
+.resultDuel1463 .foe .pressureRead1464 b{color:#edb481}
+.resultMedalArt1464{position:relative;width:35px;min-height:48px;display:grid!important;justify-items:center;align-content:center}
+.resultMedalArt1464 img{width:24px;height:24px;object-fit:contain;filter:drop-shadow(1px 2px 1px #14190d)}
+.resultMedalArt1464 span{font-size:8px!important;color:#e4ca93;white-space:nowrap}
+.resultMedalArt1464:before,.resultMedalArt1464:after{content:'';width:5px;height:8px;position:absolute;top:21px;border:1px solid #45311c;background:linear-gradient(#bd9659,#734c28);box-shadow:0 1px #21190c;pointer-events:none}
+.resultMedalArt1464:before{left:-5px}.resultMedalArt1464:after{right:-5px}
+.resultBook1463{background-image:linear-gradient(145deg,#47412bdb,#202a1dea),var(--bio-grit)!important;box-shadow:inset 3px 0 #6e4f2d,inset -3px 0 #523c25}
+.resultRailTitle1463{margin-bottom:5px;padding:6px 9px!important}
+#app .resultRailTitle1463 small{color:#63452a!important;font-weight:900}
+.resultRounds1463{gap:5px;padding:5px 0;position:relative}
+.resultRounds1463:before{content:'';position:absolute;left:0;right:0;top:50%;height:5px;background:linear-gradient(#ae8952,#5b4228);border:1px solid #382a1a;box-shadow:0 1px #17170d;z-index:0}
+.resultRounds1463>div{position:relative;z-index:1;isolation:isolate;min-height:38px;background:none!important;border:none!important;color:#2e3e22!important;box-shadow:none!important;gap:3px}
+.resultRounds1463>div:before{
+ content:'';position:absolute;inset:0;z-index:-1;
+ background-image:linear-gradient(130deg,#c7ba83e5,#a69f6beb),var(--bio-paper);background-blend-mode:multiply;
+ clip-path:polygon(0 5%,12% 0,25% 5%,42% 0,64% 4%,83% 0,100% 6%,97% 24%,100% 43%,96% 64%,100% 94%,86% 100%,63% 96%,43% 100%,25% 95%,8% 100%,0 93%,3% 73%,0 54%,3% 32%);
+}
+.resultRounds1463>div[data-result=loss]{color:#702e1e!important}.resultRounds1463>div[data-result=loss]:before{background-image:linear-gradient(130deg,#c4a486e5,#a28063eb),var(--bio-paper)}
+.resultRounds1463>div[data-result=draw]{color:#6b4b22!important}.resultRounds1463>div[data-result=draw]:before{background-image:linear-gradient(130deg,#d2ba86e5,#b19864eb),var(--bio-paper)}
+.resultRounds1463 small{color:#493e25!important}.resultRounds1463 b{font-size:14px!important;transform:rotate(-2deg)}
+.resultExplain1463 summary{color:#e0d1a5}
+.resultResources1463{gap:3px;padding:4px 0;background:linear-gradient(180deg,#332b1a,#241f15);border-top:2px solid #947042;border-bottom:2px solid #947042}
+.resultReward1463{position:relative;isolation:isolate;padding:4px;background:linear-gradient(145deg,#3f3928,#252b1d)!important;border:1px solid #a37d47!important;min-height:46px;box-shadow:inset 0 0 0 2px #2b291d}
+.resultReward1463:after{content:'';position:absolute;right:2px;top:2px;width:4px;height:4px;border:1px solid #332518;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e0bc81,#8c623c 48%,#543023);pointer-events:none}
+.resultReward1463 b{color:#ecd19a;font-size:22px}.resultReward1463 small{color:#debf8d}
+.lootFlask1464{position:relative;width:26px;height:36px;flex:none;background:#1c2819}
+.lootFlask1464 img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.lootFlask1464 .lfBase{z-index:1}.lootFlask1464 i{position:absolute;left:18%;right:18%;bottom:13%;height:42%;background:linear-gradient(90deg,#486a34,#b2ce80,#648d46);border-top:1px solid #dae6aa;z-index:2}
+.lootFlask1464 .lfGlass{z-index:3}.lootFlask1464 .lfLid{z-index:4;height:25%}
+.resultSpecimen1463{position:relative;background-image:linear-gradient(130deg,#c8b686d9,#a18c60e7),var(--bio-paper)!important;background-blend-mode:multiply;border:1px solid #977344;border-left:3px solid #7a9657;color:#302d1d;box-shadow:0 2px 3px #11170f, inset 0 0 0 2px #8f784f;clip-path:polygon(0 4%,6% 0,15% 4%,29% 0,42% 3%,62% 0,79% 4%,98% 0,100% 8%,98% 40%,100% 72%,98% 98%,85% 100%,61% 97%,43% 100%,27% 96%,10% 100%,0 96%,2% 60%)}
+.resultSpecimen1463>img{border:3px solid #d9c79e;box-shadow:0 1px 3px #473523;background:#1d271c;transform:rotate(-3deg)}
+.resultSpecimen1463 small{color:#5b4329!important}.resultSpecimen1463 b{color:#26371f!important}.resultSpecimen1463>strong{color:#3e5d29!important}
+.resultActions1463{background:linear-gradient(175deg,#413928,#1c271c),var(--bio-grit);border-top:3px solid #9e7546!important}
+#app>.hop.resultHall1463 .resultActions1463 .nut:not(.chinh){border:1px solid transparent!important;border-image:var(--bio-button) 24 fill/10px!important;background:none!important}
+@media(max-width:360px){#app>.hop.resultHall1463>.tam{border-width:8px!important;border-image-width:8px!important}.resultDuel1463.biochemicalDuel1464{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:2px}.pressureGlass1464{width:23px;height:46px}.resultDuel1463 .pressureRead1464 small{font-size:8px!important}.resultDuel1463 .pressureRead1464 b{font-size:24px!important}.resultMedalArt1464{width:28px}.resultMedalArt1464 span{font-size:7px!important}.resultReward1463 svg{width:25px;height:25px}.resultRounds1463 small{font-size:8px}.resultRounds1463 b{font-size:12px!important}}
+@media(min-aspect-ratio:1/1) and (max-height:520px){#app>.man.homeCinema444 .homeDeck444,#app>.man.homeCinema444 .homeInfo444{border-width:9px!important;border-image-width:9px!important}.resultDuel1463.biochemicalDuel1464{min-height:59px}}
+
+/* Art review: the source noise is a texture underneath a pigmented paper
+   sheet. Keep it subtle: legibility wins over exaggerated grain. */
+#app .ledgerIntro1462:before,#app .resultRailTitle1463:before,#app .receiptLoot1462 h4:before{
+ background-image:linear-gradient(137deg,#dcc89bf1,#b9a579f0),var(--bio-paper)!important;
+ background-blend-mode:normal!important;
+}
+#app .resultRailTitle1463>span{color:#3c3321!important;text-shadow:none!important}
+#app .resultRailTitle1463>small{color:#58452c!important}
+.resultRounds1463>div:before{background-image:linear-gradient(135deg,#d2c994f0,#b6b07cf0),var(--bio-paper)!important;background-blend-mode:normal!important}
+.resultRounds1463>div[data-result=loss]:before{background-image:linear-gradient(135deg,#d8b697f2,#bea582f0),var(--bio-paper)!important}
+.resultRounds1463>div[data-result=draw]:before{background-image:linear-gradient(135deg,#dbc68df0,#c0aa71f0),var(--bio-paper)!important}
+.resultSpecimen1463{background-image:linear-gradient(130deg,#d8c59bf0,#c0ad83ef),var(--bio-paper)!important;background-blend-mode:normal!important}
+.resultSpecimen1463 b{color:#2c3b21!important}.resultSpecimen1463 small{color:#664e2f!important}
+.resultDuel1463.biochemicalDuel1464{border-block-color:#b48c54!important}
+#app>.hop.resultHall1463>.tam{outline:1px solid #88663b;outline-offset:-2px}

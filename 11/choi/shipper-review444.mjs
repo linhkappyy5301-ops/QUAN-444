@@ -1,4 +1,89 @@
-const real=globalThis;let current=null;export function enter(done){if(current||typeof done!=='function')return false;const shell=document.createElement('dialog');shell.id='shipperReview444';shell.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#141611';const pane=document.createElement('div');shell.append(pane);const root=pane.attachShadow({mode:'open'});root.innerHTML="<style>\n@font-face{font-family:Ink;src:url(shipper-review444/sairacondensed700.ttf)}\n@font-face{font-family:Body;src:url(shipper-review444/sairasemicondensed500.ttf)}\n*{box-sizing:border-box;touch-action:manipulation}\n:host{margin:0;background:#141611;color:#ffe6b4;font:18px/1.28 Body,sans-serif;overflow:hidden;user-select:none}\ncanvas{position:absolute;width:100%;height:100%;touch-action:none}\nheader,footer,aside{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 3vw;width:100%;background:#101910ee}\nheader{top:0;border-bottom:2px solid #ad7543}\nheader strong{margin-right:auto;font:24px Ink;color:#ffa059}\nfooter{bottom:0;justify-content:center;border-top:2px solid #995936}\naside{top:59px;background:none;pointer-events:none;align-items:start;flex-wrap:wrap}\naside span{background:#112019ef;border-left:3px solid #ec9056;padding:6px 10px;font-size:16px}\nbutton{font:20px/1.1 Ink,sans-serif;cursor:pointer;color:#ffe5ad;background:#28392d;border:1px solid #b48a56;padding:10px 16px;min-height:44px;box-shadow:0 3px #130f0a}\nbutton:active{transform:translateY(2px)}\nbutton:hover{border-color:#ffdf91}\nbutton.active{background:#f99757;color:#23150f;border-color:#ffd99d}\nbutton:disabled{opacity:.47;cursor:default}\nsection{position:absolute;right:5%;top:53%;transform:translateY(-50%);width:min(425px,92%);max-height:80%;overflow:auto;background:linear-gradient(135deg,#ffedbc,#d4ab77);color:#261e18;padding:20px 24px;box-shadow:0 12px 48px #100900ab;outline:1px solid #674528;outline-offset:-6px}\nsection:empty,footer:empty{display:none}\nh1,h2,b{font-family:Ink;margin:0;line-height:1.05}\nh1{font-size:clamp(38px,5vw,64px)}\nh2{font-size:32px}\nsmall{color:#813818;font:18px Ink;letter-spacing:1px}\np{margin:10px 0}\nsection button{margin:4px 4px 4px 0}\n.row{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}\n.row em{font:16px Body}\n.walk{font-size:26px;min-width:72px;touch-action:none}\n#hint{position:absolute;bottom:85px;left:50%;transform:translateX(-50%);max-width:97%;width:max-content;text-align:center;padding:6px 10px;background:#181811df;border-bottom:2px solid #db8d55;pointer-events:none}\n#hint:empty{display:none}\n@media(max-width:650px){\n :host{font-size:16px}section{top:auto;bottom:3%;right:4%;transform:none;padding:15px 17px}\n header strong{font-size:19px}header{gap:5px;padding:8px;font-size:15px}\n aside{top:44px;gap:3px;padding:5px}aside span{font-size:14px;padding:4px}\n footer{gap:4px;padding:9px 4px}button{padding:8px;font-size:18px}.walk{min-width:49px}\n}\n@media(max-height:530px){header{padding:3px 12px;font-size:15px}header strong{font-size:19px}aside{top:34px;padding:3px 10px}aside span{font-size:14px;padding:2px 6px}\nsection{padding:12px 16px;max-height:87%;top:55%;width:min(405px,75%)}section button{padding:5px 10px;min-height:39px;font-size:17px}p{margin:4px 0}footer{padding:4px}#hint{bottom:60px;font-size:15px}}\n\nheader,footer,aside{padding:6px 2vw}header,footer{background:linear-gradient(#0d120edb,#0b100c99);border:none}\naside{top:42px}aside span{padding:3px 9px;font-size:15px;background:#0b1512c9}\n.walk{min-width:48px;font-size:21px}\n#hint{bottom:62px;padding:3px 10px;font-size:16px}\nsection{top:auto;bottom:4%;transform:none;right:3%;padding:15px 18px;width:min(380px,93%);background:linear-gradient(125deg,#f1daa8f7,#c69d69f7);box-shadow:0 4px 18px #10090077}\nsection button{padding:6px 12px;min-height:40px;font-size:18px}\nh1{font-size:46px} h2{font-size:25px}p{margin:6px 0}\n@media(max-height:530px){section{max-height:83%;padding:10px 14px;width:345px}section p{font-size:15px;margin:3px 0}section button{min-height:36px;margin:2px 4px 2px 0}header{padding:3px 12px}aside{top:29px}#hint{bottom:55px;font-size:14px}footer{padding:4px}h2{font-size:22px}}\n@media(max-width:650px){.walk{min-width:39px;padding:4px}footer{gap:3px}footer button{font-size:16px;padding:6px}aside{top:40px}#hint{bottom:70px}section{max-height:72%}}\n\n:host{position:fixed;inset:0;width:100%;height:100%;display:block}#cityReturn{position:absolute;right:10px;top:76px;z-index:3;min-height:34px;padding:6px 10px;font-size:15px} @media(max-height:480px){#cityReturn{top:54px}}</style>\n<canvas></canvas><header></header><aside></aside><footer></footer><div id=\"hint\"></div><section></section>\n<button id=\"cityReturn\">V\u1ec1 ph\u1ed1</button>";document.body.append(shell);shell.showModal();const controller=new AbortController(),signal=controller.signal;const privateG={matchMedia:real.matchMedia.bind(real)};const globalThis=privateG,window=privateG;let closed=false;const finish=()=>{if(closed)return;closed=true;controller.abort();shell.close();shell.remove();current=null;done()};current={shell,finish};shell.addEventListener('cancel',e=>{e.preventDefault();if(!busy)finish()});root.querySelector('#cityReturn').onclick=()=>{if(!busy){stop();if(!busy)finish();else{const timer=setInterval(()=>{if(!busy){clearInterval(timer);finish()}},30)}}};
+const real=globalThis;let current=null;export function enter(done){if(current||typeof done!=='function'||!real.QBike99?.owned())return false;const shell=document.createElement('dialog');shell.id='shipperReview444';shell.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#141611';const pane=document.createElement('div');shell.append(pane);const root=pane.attachShadow({mode:'open'});root.innerHTML="<style>\n@font-face{font-family:Ink;src:url(shipper-review444/sairacondensed700.ttf)}\n@font-face{font-family:Body;src:url(shipper-review444/sairasemicondensed500.ttf)}\n*{box-sizing:border-box;touch-action:manipulation}\n:host{margin:0;background:#141611;color:#ffe6b4;font:18px/1.28 Body,sans-serif;overflow:hidden;user-select:none}\ncanvas{position:absolute;width:100%;height:100%;touch-action:none}\nheader,footer,aside{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 3vw;width:100%;background:#101910ee}\nheader{top:0;border-bottom:2px solid #ad7543}\nheader strong{margin-right:auto;font:24px Ink;color:#ffa059}\nfooter{bottom:0;justify-content:center;border-top:2px solid #995936}\naside{top:59px;background:none;pointer-events:none;align-items:start;flex-wrap:wrap}\naside span{background:#112019ef;border-left:3px solid #ec9056;padding:6px 10px;font-size:16px}\nbutton{font:20px/1.1 Ink,sans-serif;cursor:pointer;color:#ffe5ad;background:#28392d;border:1px solid #b48a56;padding:10px 16px;min-height:44px;box-shadow:0 3px #130f0a}\nbutton:active{transform:translateY(2px)}\nbutton:hover{border-color:#ffdf91}\nbutton.active{background:#f99757;color:#23150f;border-color:#ffd99d}\nbutton:disabled{opacity:.47;cursor:default}\nsection{position:absolute;right:5%;top:53%;transform:translateY(-50%);width:min(425px,92%);max-height:80%;overflow:auto;background:linear-gradient(135deg,#ffedbc,#d4ab77);color:#261e18;padding:20px 24px;box-shadow:0 12px 48px #100900ab;outline:1px solid #674528;outline-offset:-6px}\nsection:empty,footer:empty{display:none}\nh1,h2,b{font-family:Ink;margin:0;line-height:1.05}\nh1{font-size:clamp(38px,5vw,64px)}\nh2{font-size:32px}\nsmall{color:#813818;font:18px Ink;letter-spacing:1px}\np{margin:10px 0}\nsection button{margin:4px 4px 4px 0}\n.row{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}\n.row em{font:16px Body}\n.walk{font-size:26px;min-width:72px;touch-action:none}\n#hint{position:absolute;bottom:85px;left:50%;transform:translateX(-50%);max-width:97%;width:max-content;text-align:center;padding:6px 10px;background:#181811df;border-bottom:2px solid #db8d55;pointer-events:none}\n#hint:empty{display:none}\n@media(max-width:650px){\n :host{font-size:16px}section{top:auto;bottom:3%;right:4%;transform:none;padding:15px 17px}\n header strong{font-size:19px}header{gap:5px;padding:8px;font-size:15px}\n aside{top:44px;gap:3px;padding:5px}aside span{font-size:14px;padding:4px}\n footer{gap:4px;padding:9px 4px}button{padding:8px;font-size:18px}.walk{min-width:49px}\n}\n@media(max-height:530px){header{padding:3px 12px;font-size:15px}header strong{font-size:19px}aside{top:34px;padding:3px 10px}aside span{font-size:14px;padding:2px 6px}\nsection{padding:12px 16px;max-height:87%;top:55%;width:min(405px,75%)}section button{padding:5px 10px;min-height:39px;font-size:17px}p{margin:4px 0}footer{padding:4px}#hint{bottom:60px;font-size:15px}}\n\nheader,footer,aside{padding:6px 2vw}header,footer{background:linear-gradient(#0d120edb,#0b100c99);border:none}\naside{top:42px}aside span{padding:3px 9px;font-size:15px;background:#0b1512c9}\n.walk{min-width:48px;font-size:21px}\n#hint{bottom:62px;padding:3px 10px;font-size:16px}\nsection{top:auto;bottom:4%;transform:none;right:3%;padding:15px 18px;width:min(380px,93%);background:linear-gradient(125deg,#f1daa8f7,#c69d69f7);box-shadow:0 4px 18px #10090077}\nsection button{padding:6px 12px;min-height:40px;font-size:18px}\nh1{font-size:46px} h2{font-size:25px}p{margin:6px 0}\n@media(max-height:530px){section{max-height:83%;padding:10px 14px;width:345px}section p{font-size:15px;margin:3px 0}section button{min-height:36px;margin:2px 4px 2px 0}header{padding:3px 12px}aside{top:29px}#hint{bottom:55px;font-size:14px}footer{padding:4px}h2{font-size:22px}}\n@media(max-width:650px){.walk{min-width:39px;padding:4px}footer{gap:3px}footer button{font-size:16px;padding:6px}aside{top:40px}#hint{bottom:70px}section{max-height:72%}}\n\n:host{position:fixed;inset:0;width:100%;height:100%;display:block}#cityReturn{position:absolute;right:10px;top:76px;z-index:3;min-height:34px;padding:6px 10px;font-size:15px} @media(max-height:480px){#cityReturn{top:54px}}</style>\n<canvas></canvas><header></header><aside></aside><footer></footer><div id=\"hint\"></div><section></section>\n<button id=\"cityReturn\">V\u1ec1 ph\u1ed1</button>";document.body.append(shell);shell.showModal();const controller=new AbortController(),signal=controller.signal;const privateG={matchMedia:real.matchMedia.bind(real)};const globalThis=privateG,window=privateG;let closed=false;const finish=()=>{if(closed)return;closed=true;controller.abort();shell.close();shell.remove();current=null;done()};current={shell,finish};shell.addEventListener('cancel',e=>{e.preventDefault();if(!busy)finish()});root.querySelector('#cityReturn').onclick=()=>{if(!busy){stop();if(!busy)finish();else{const timer=setInterval(()=>{if(!busy){clearInterval(timer);finish()}},30)}}};
+const shipUI444=document.createElement('style');shipUI444.textContent=`/* SHIPPER 444 • dispatch log. Actual street remains the full-bleed scene. */
+@font-face{font-family:QBrush;src:url(DeMoc16.woff2) format("woff2");font-display:swap}
+@font-face{font-family:QCopy;src:url(VietMoc16.woff2) format("woff2");font-display:swap}
+:host{--paper:#f4dbad;--live:#c4e48e;--rust:#a8402a;--dark:#101711;--rule:#917655;display:block;position:fixed;inset:0;font:16px/1.27 QCopy,Body,Arial;color:var(--paper);background:var(--dark)}
+header,footer,aside,section{position:absolute;box-sizing:border-box}
+header{height:58px;top:0;left:0;right:0;display:grid;grid-template-columns:minmax(110px,1fr) auto;gap:4px;align-items:center;padding:7px 94px 7px 14px;background:linear-gradient(180deg,#151a14f7 0 70%,#151a14d9);border-bottom:1px solid #94774e}
+header strong{margin:0;color:#ecc891;font:700 clamp(18px,4.5vw,27px)/1 var(--ink444-display,serif);white-space:nowrap}
+header strong small{display:block;color:#bdcb9b;font:600 10px/1 QCopy,Arial;letter-spacing:2px;margin-top:3px}
+header .shiftMeta{display:grid;font:650 clamp(12px,3vw,16px)/1.12 QCopy,Arial;text-align:right;white-space:nowrap}
+header .shiftMeta b{font:inherit;color:#dcf59b}
+#cityReturn{z-index:3;top:7px;right:10px;min-height:44px;min-width:68px;padding:4px 5px;font-size:13px;border:0;border-bottom:2px solid #9d8055;background:#27271b}
+aside{top:59px;left:0;right:auto;max-width:min(96vw,680px);justify-content:flex-start;gap:4px;padding:6px 12px;background:transparent}
+aside span{font:600 13px/1.18 QCopy,Arial;background:#111c15dc;color:#e8d8b8;padding:5px 7px 5px 9px;border:0;border-left:3px solid #ad8357}
+aside span[data-state=bag]{border-color:#aad375;color:#e0efb0}
+aside span[data-state=done]{border-color:#708060;color:#b7c3a7;background:#17261ad2}
+button{font:700 15px/1.15 QCopy,Arial;color:#f7e2bf;min-height:44px;box-shadow:none;border:0;border-bottom:2px solid #897252;border-radius:0;padding:6px 12px;background:#222d20e8;transition:filter .12s}
+button:enabled:active{transform:none;filter:brightness(1.32)}
+button:focus-visible{outline:2px solid #d9ef9e;outline-offset:-3px}
+button.active{background:linear-gradient(125deg,#8d3826,#5b221a);color:#ffe9bd;border-bottom-color:#d48a51}
+section:not(:empty){top:auto;bottom:14px;right:14px;width:min(430px,96vw);max-height:calc(100% - 78px);overflow:auto;transform:none;padding:12px 15px 13px;background:linear-gradient(115deg,#231d15f8,#17261cf5),url(assets/lab-paper444.webp) repeat;color:var(--paper);border:1px solid #ab8a57;border-top:5px solid #983c25;outline:1px solid #20180e;outline-offset:3px;box-shadow:0 10px 35px #000b;scrollbar-color:#94774e #141710}
+section::before{content:'HỒ SƠ GIAO NHẬN';display:block;color:#aabd8b;font:700 10px/1.1 QCopy,Arial;letter-spacing:2px;border-bottom:1px dashed #867247;padding-bottom:7px;margin-bottom:8px}
+section[data-stage=home]::after{content:'';display:block;position:absolute;right:10px;bottom:47px;width:80px;height:105px;background:url(shipper-review444/co-tu.webp) center bottom/contain no-repeat;pointer-events:none;filter:drop-shadow(3px 3px #0c0b08);opacity:.95}
+section[data-stage=home]>p{max-width:calc(100% - 80px)}
+section small{font:700 12px/1.2 QCopy,Arial;color:#caac7b;letter-spacing:.07em}
+section h1{font:700 clamp(31px,6.7vw,49px)/1.1 var(--ink444-display,serif);color:#f2d39f;margin:3px 0 6px}
+section h2{font:700 clamp(21px,4.5vw,29px)/1.1 var(--ink444-display,serif);color:#f2d39f;margin:2px 0 6px}
+section p{font:550 15px/1.28 QCopy,Arial;margin:6px 0;color:#d7d2b3}
+section button{min-height:44px;font-size:15px;margin:3px 2px 3px 0;padding:6px 10px}
+section button[data-k=begin],section button[data-k=go]{width:100%;margin-top:7px;display:block}
+section .row{width:100%;background:#18251a;color:#e4d9b5;text-align:left;gap:8px;margin:0;padding:6px 4px;border:0;border-bottom:1px dashed #81734c;min-height:46px}
+section .row em{font:600 13px/1.2 QCopy,Arial;color:#b1bd9b;text-align:right;max-width:55%;overflow-wrap:anywhere}
+section .row.active{color:#d4efa1;background:#31462b;border-left:3px solid #b6d67c;padding-left:8px}
+section .row.active em{color:#c4dda1}
+section[data-stage=receipt] h2:nth-of-type(2){color:#d9eea0;border-top:1px dashed #8d7755;padding-top:7px}
+footer{bottom:0;left:0;right:0;width:100%;background:linear-gradient(transparent,#0b120fd8 30%,#131a12f5);padding:5px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:5px;display:grid;grid-template-columns:repeat(2,44px) minmax(80px,200px) repeat(2,44px) minmax(62px,100px);justify-content:center}
+footer .walk{min-width:44px;width:44px;height:44px;min-height:44px;padding:0;font:700 25px/1 Arial;background:#233124;border:1px solid #958255;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+footer [data-k=order],footer [data-k=map]{min-height:44px;padding-inline:6px}
+footer [data-k=end]{font-size:13px}
+#hint{width:max-content;max-width:min(92vw,550px);bottom:62px;background:#101a14ed;color:#d8eab5;border:0;border-left:3px solid #b6d977;box-shadow:0 1px #050805;text-align:left;font:650 14px/1.2 QCopy,Arial;padding:5px 9px}
+@media(max-width:430px){
+ header{padding-left:7px;padding-right:82px;grid-template-columns:minmax(80px,1fr) auto;gap:4px}
+ header strong{font-size:18px}
+ header .shiftMeta{font-size:11px}
+ #cityReturn{right:5px;min-width:66px;font-size:13px}
+ section:not(:empty){right:9px;bottom:10px;width:calc(100vw - 18px);padding:10px 12px;max-height:calc(100% - 79px)}
+ section[data-stage=home]::after{width:65px;height:90px}
+ section[data-stage=home]>p{max-width:calc(100% - 65px)}
+ footer{grid-template-columns:repeat(2,44px) minmax(65px,1fr) repeat(2,44px) minmax(54px,62px);gap:3px;padding-inline:5px}
+ footer button{font-size:13px;padding-inline:4px}
+ #hint{bottom:62px;font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ header{height:48px;padding-block:3px}
+ header strong{font-size:21px}
+ #cityReturn{top:2px}
+ aside{top:49px}
+ section:not(:empty){right:9px;bottom:9px;width:min(390px,59vw);max-height:calc(100% - 64px);padding:8px 12px}
+ section small{font-size:11px}section h2{font-size:23px}section h1{font-size:33px}section p{font-size:13px}
+ section::before{padding-bottom:3px;margin-bottom:4px}
+ section button{padding-block:4px;margin-block:2px}
+}
+
+/* Native Quận 444 main / HQ paint, literal inherited Q12 variables. */
+:host{--paper:var(--q12-paper);--live:var(--q12-radio);--dark:var(--q12-coal);--rule:var(--q12-rule);color:var(--q12-paper);background:var(--q12-dark);font-family:BangDo444,sans-serif}
+header,footer{background:var(--q12-dark);border-color:var(--q12-rule);box-shadow:none}
+header strong,section h1,section h2{font-family:ButDe444,sans-serif;color:var(--q12-paper)}
+header strong small,header .shiftMeta,section small,section p,section .row em,aside span,#hint{font-family:BangDo444,sans-serif;color:var(--q12-paper)}
+header .shiftMeta b{color:var(--q12-radio)}
+button,#cityReturn,footer .walk{background:var(--q12-iron);color:var(--q12-paper);border:0;border-left:3px solid var(--q12-seam);border-radius:0;box-shadow:none;clip-path:var(--q12-brush);font-family:BangDo444,sans-serif;text-shadow:none}
+footer .walk{font-family:Arial,sans-serif;clip-path:var(--q12-edge)}
+button.active,button:enabled:active{background:var(--q12-paint);color:var(--q12-paper);border-left-color:#edb469}
+section:not(:empty){background:var(--q12-dark);color:var(--q12-paper);border:1px solid var(--q12-seam);outline:none;box-shadow:none;border-radius:0;clip-path:var(--q12-edge)}
+section::before{display:none}
+section[data-stage=home]::after{background-image:url(assets/saigon444/npc/co-tu.webp)}
+section .row{background:var(--q12-iron);color:var(--q12-paper);border:0;border-left:3px solid var(--q12-seam);clip-path:var(--q12-edge)}
+section .row.active{background:var(--q12-paint);color:var(--q12-paper);border-left-color:#edb469}
+section .row.active em{color:var(--q12-paper)}
+section[data-stage=receipt] h2:nth-of-type(2){color:var(--q12-radio);border-top:1px dashed var(--q12-rule)}
+aside span,#hint{background:var(--q12-dark);color:var(--q12-paper);border-left-color:var(--q12-seam);box-shadow:none}
+aside span[data-state=bag],aside span[data-state=done]{background:var(--q12-dark);color:var(--q12-radio);border-left-color:var(--q12-radio)}
+
+header{padding-right:112px}#cityReturn{width:96px;white-space:normal;line-height:1.05}@media(max-width:430px){header{padding-right:105px}}
+`;root.append(shipUI444);
+const actSkin1464=document.createElement('style');actSkin1464.textContent='/* 1464 : sealed municipal dispatch slips, not map or canvas. */\n:host{--act-frame:url(assets/ink-ui444-municipal.svg);--act-ticket:url(assets/ink-ui444-ticket.svg);--act-paper:url(assets/lab-paper444.webp);--act-red:url(../tieu-ban-chien/asset/khung/nut-do.webp);}\nheader{background:linear-gradient(100deg,#221a1288,#111c1588),var(--act-frame) center/100% 100% no-repeat;border-bottom:1px solid #bd8d59;box-shadow:0 2px #100f0a;color:#f2ddae}\nheader strong{color:#ffdc9e;text-shadow:0 1px #1c150c}\nheader .shiftMeta b{color:#e1ed9f}\n#cityReturn,button,footer .walk{background:var(--act-ticket) center/100% 100% no-repeat;border:1px solid transparent;box-shadow:none;color:#f6e1b9}\nfooter{background:linear-gradient(transparent,#100e0b99),url(assets/ink-ui444-labplate.svg) center bottom/100% 52px no-repeat}\nsection:not(:empty){background:linear-gradient(145deg,#2a1b12ec,#18251af2),var(--act-paper) center/300px repeat;border:1px solid #b78a55;border-top:3px solid #b45232;box-shadow:inset 0 0 0 2px #14160f,inset 0 0 0 3px #9d7148,0 8px 30px #080a06e0}\nsection .row{background:linear-gradient(90deg,#3a2919ae,#182419dd);border:1px solid #9b7749;border-left:3px solid #ad8357}\nsection .row.active{background:linear-gradient(90deg,#465832df,#273c25f4);border-color:#b5cf7e}\nsection button[data-k=begin],section button[data-k=go],section button[data-k=finish],button.active,footer [data-k=order]{background:var(--act-red) center/100% 100% no-repeat;border-color:transparent;color:#fff0c3}\naside span,#hint{background:linear-gradient(95deg,#2c2117e8,#15271bea),var(--act-paper) center/220px repeat;border:1px solid #9f7c4c;border-left:3px solid #bd9660;color:#f1dfb2;box-shadow:0 1px #11150d}\naside span[data-state=bag],#hint{border-left-color:#d4e58b;color:#e6f0bc}\naside span[data-state=done]{border-left-color:#8ba477}\nbutton:focus-visible{outline:2px solid #d7f59e;outline-offset:-3px}\n';root.append(actSkin1464);
+const typography1465=document.createElement('style');typography1465.textContent='/* 1465 • dispatch label hierarchy/leading; no material or control change. */\nheader strong{font-size:clamp(17px,4.25vw,22px);line-height:1.62;letter-spacing:0}\nheader strong small{font-size:clamp(10px,2.55vw,11px);line-height:1.6;letter-spacing:.035em;margin-top:0}\nheader .shiftMeta{font-size:clamp(11px,2.8vw,13px);line-height:1.65}\n#cityReturn{font-size:clamp(12px,3.1vw,14px);line-height:1.28;white-space:nowrap}\nbutton,section button,footer button{line-height:1.3}\nsection h1{font-size:clamp(28px,6.7vw,43px);line-height:1.65}\nsection h2{font-size:clamp(20px,5.1vw,27px);line-height:1.65}\nsection :is(p,small,.row em),aside span,#hint{line-height:1.65}\nsection button{white-space:normal;overflow-wrap:normal}\nfooter button:not(.walk){font-size:clamp(12px,3.3vw,15px)}\n@media(max-width:350px){\n header{padding-right:105px;grid-template-columns:minmax(0,1fr) auto;gap:3px}\n header strong{font-size:17px}header strong small{font-size:10px;letter-spacing:0;white-space:normal}\n header .shiftMeta{font-size:11px}\n #cityReturn{font-size:12px;padding-inline:4px}\n}\n\n@media(max-height:530px){header strong{font-size:18px}header strong small{font-size:10px}header .shiftMeta{font-size:12px}}\n';root.append(typography1465);
 // Quái! Lê Duy • duy-run.png, 552 × 613. Local coordinates, positive X forward.
 // One cycle is two contacts. Pelvis translation and perspective belong to actor57.
 (()=>{
@@ -166,7 +251,7 @@ function leave(s){
 }
 
 const hostState=()=>{const x=real.QReview444.snapshot().shipper,cur=real.QReview444.wallet();let v=x?structuredClone(x):initial();v.wallet={xu:cur.coins,specimen:cur.crystals};if(v.phase==='home'){const l=real.Q72Life.read();v.day=(l.week-1)*7+Math.floor(l.slot/2)+1;}return v};
-function shift(){const life=real.Q72Life.read(),day=(life.week-1)*7+Math.floor(life.slot/2)+1,id='shipper444:'+life.week+':'+life.slot,old=hostState(),closed=old.log.some(a=>a.id===id);const lots=closed?[]:real.QReview444.cityLots();
+function shift(){const life=real.Q72Life.read(),day=(life.week-1)*7+Math.floor(life.slot/2)+1,id='shipper444:'+life.week+':'+life.slot,old=hostState(),blocked=real.QReview444.deliveryBlock?.('direct')||'',closed=old.log.some(a=>a.id===id)||!!blocked||!real.QBike99?.owned();const lots=closed?[]:real.QReview444.cityLots();
  const h=(Math.imul(day,1664525)+Math.imul(life.slot,1013904223))>>>0;return {shiftId:id,day,lots,invited:!closed,jam:life.slot%2===1&&(day%7===0||day%7===6||h%100<27)};}
 const statuses={new:0,bag:1,done:2};
 function validate(old,next,rc){
@@ -199,7 +284,12 @@ function validate(old,next,rc){
 }
 privateG.Shipper444Host={read:hostState,shift,returnToStreet:finish,commit:async({expected,next,receipt:rc})=>{
  const old=hostState();if(old.rev!==expected)return false;const v=validate(old,next,rc);if(!v)return false;
- return real.QReview444.change('shipper:rev:'+next.rev,(d,w)=>{if((d.shipper?.rev||0)!==expected||w.coins!==old.wallet.xu||w.crystals!==old.wallet.specimen)return false;w.coins+=v.pay-v.cost;const n=structuredClone(next);delete n.wallet;d.shipper=n;return true});
+ return real.QReview444.change('shipper:rev:'+next.rev,(d,w)=>{if((d.shipper?.rev||0)!==expected||w.coins!==old.wallet.xu||w.crystals!==old.wallet.specimen)return false;w.coins+=v.pay-v.cost;const n=structuredClone(next);delete n.wallet;
+  // Save receipt identity alongside the already-validated order completion.
+  // It is derived from native order state, never from an untrusted result label.
+  const turns=real.QReview444.directRiceTurns?.(d.shipper)||[];
+  if(old.phase==='street'&&next.phase==='receipt'&&next.orders.some(o=>o.i===0&&o.status==='done')&&!turns.includes(next.shiftId))turns.push(next.shiftId);
+  n.riceTurns=turns;d.shipper=n;return true});
 }};
 
 const KEY='demo.shipper444.quay.v2'
@@ -236,9 +326,11 @@ function publish(prev,next){
 }
 
 const canvas=root.querySelector('canvas'),c=canvas.getContext('2d',{alpha:false}),art={}
-const files='dusk ships dawn cover bai-xe oc bep-than ba-ve-chai anh-dai com-tam banh-mi sua-xe chot-bao-ve nha-pho ong-sau hoa chu-bay co-tu ma-ao-mua xe-may ban-ghe thung-dau rao duy-idle duy-run'.split(' ')
-for(const n of files){let im=art[n]=new Image();im.src='shipper-review444/'+n+(n.startsWith('duy')?'.png':'.webp')}
-const cycle=[],road=438
+const files='dusk ships dawn cover bai-xe oc bep-than ba-ve-chai anh-dai com-tam banh-mi sua-xe chot-bao-ve nha-pho ong-sau hoa chu-bay co-tu ma-ao-mua xe-may ban-ghe thung-dau rao'.split(' ')
+const nativeProps=new Set(['oc','bep-than','com-tam','banh-mi','sua-xe','chot-bao-ve','nha-pho','xe-may','ban-ghe','thung-dau','rao','bai-xe']);
+const nativeNPC=new Set(['ba-ve-chai','anh-dai','ong-sau','hoa','chu-bay','co-tu']);
+for(const n of files){let im=art[n]=new Image();const p=n==='dusk'?'ben-art99/river.webp':nativeProps.has(n)&&n!=='bai-xe'?'assets/saigon444/props/'+n+'.webp':nativeNPC.has(n)?'assets/saigon444/npc/'+n+'.webp':'shipper-review444/'+n+(n.startsWith('duy')?'.png':'.webp');im.src=p}
+const road=438,stillWater=real.matchMedia('(prefers-reduced-motion: reduce)')
 let W,H,scale,camera,face=1,steps=0,offset,ratio,plate,sky,ready=false
 function size(){
  W=innerWidth;H=innerHeight
@@ -251,7 +343,17 @@ real.addEventListener('resize',size,{signal});size()
 function sheet(w,h){const el=document.createElement('canvas');el.width=w;el.height=h;return el.getContext('2d')}
 function sprite(g,n,x,y,h,flip=1){
  const im=art[n],w=h*im.width/im.height
- g.save();g.translate(x,y);g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);g.restore()
+ g.save();g.translate(x,y);g.scale(flip,1);g.drawImage(im,-w/2,-h,w,h);
+ // The shop itself is approved. Re-letter its existing plaque in the native
+ // title face instead of re-rendering or covering the shop.
+ if(n==='com-tam'){
+  g.save();g.translate(-w/2,-h);g.scale(w/421,h/508);
+  g.beginPath();g.moveTo(133,257);g.lineTo(306,237);g.lineTo(313,276);g.lineTo(140,297);g.closePath();g.clip();
+  g.fillStyle='#211d1b';g.fillRect(128,231,188,68);
+  g.strokeStyle='#6d574024';g.lineWidth=1.3;for(let k=0;k<8;k++){g.beginPath();g.moveTo(130,239+8*k);g.lineTo(315,221+8*k);g.stroke();}
+  g.translate(221,270);g.rotate(-.115);g.font='700 34px ButDe444, BangDo444, sans-serif';g.textAlign='center';g.textBaseline='middle';g.strokeStyle='#130f0d';g.lineWidth=1;g.strokeText('CƠM TẤM',0,0,165);g.fillStyle='#f0e1bf';g.fillText('CƠM TẤM',0,0,165);g.restore();
+ }
+ g.restore()
 }
 function draw(n,x,y,h,flip=1){if(x>=camera-h&&x<=camera+W/scale+h)sprite(c,n,x,y,h,flip)}
 function halo(g,x,y,r,color){
@@ -260,7 +362,8 @@ function halo(g,x,y,r,color){
 }
 function label(x,y,str,color='#ffdda1'){
  if(x<camera||x>camera+W/scale)return
- c.font=(H<500?25:19)+'px Ink';c.textAlign='center'
+ const px=H<500?25:19;
+ c.font=real.V10Ink?.titleFont?.(px)||px+'px ButDe444, BangDo444, sans-serif';c.textAlign='center'
  const w=c.measureText(str).width+22
  c.fillStyle='#121910eb';c.fillRect(x-w/2,y-23,w,32)
  c.fillStyle=color;c.fillText(str,x,y)
@@ -350,7 +453,7 @@ function bake(){
  }
  ready=true
 }
-Promise.all(files.map(n=>art[n].decode())).then(bake)
+Promise.all([...files.map(n=>art[n].decode()),real.QBikeArt444?.prepareQuai?.()]).then(bake)
 function scene(t,walking){
  const playing=s.phase==='street',v=W/scale
  camera=Math.min(2310-v,Math.max(-320,s.x-v*(playing?.44:.24)))
@@ -370,6 +473,21 @@ function scene(t,walking){
  c.translate(-camera,0)
  const left=Math.max(0,Math.floor(camera+450)),right=Math.min(3000,Math.ceil(camera+450+v)),bottom=Math.min(1250,Math.ceil((H-offset)/scale))
  c.drawImage(plate,left,0,right-left,bottom,left-450,0,right-left,bottom)
+ // Existing dock lamps glint on open water, behind the actors. No state/RNG.
+ // Each glint is small, warm and slow; reduced-motion users see the still image.
+ if(!stillWater.matches){
+  c.save();
+  for(const x of [38,292,501,1178,1406,1692,1928]){
+   if(x<camera-30||x>camera+v+30)continue;
+   for(let i=0;i<4;i++){
+    const phase=t*.0011+x*.037+i*.89,dx=Math.sin(phase)*7;
+    const y=497+i*10,len=8+i*4+Math.cos(phase)*3;
+    c.globalAlpha=.12+.07*Math.sin(phase);
+    line(c,x+dx-len/2,y,x+dx+len/2,y,'#e6a15c',1.3);
+   }
+  }
+  c.restore();
+ }
  const boat=635+(t*.023%360)
  c.drawImage(art.ships,0,0,240,152,boat-50,222+Math.sin(t*.002)*3,112,71)
  for(let i=0;i<15;i++){
@@ -405,16 +523,13 @@ function scene(t,walking){
  }
  const y=road+s.z,h=92+s.z*.103
  c.fillStyle='#0b100ec9';c.beginPath();c.ellipse(s.x,y,32,7,0,0,7);c.fill()
- if(walking&&art['duy-run'].naturalWidth){
-  c.save();c.translate(s.x,y);c.scale(face*h/613,h/613);let f=Math.floor(steps/105*20)%20
-  if(!cycle[f]){
-   const sheet=cycle[f]=document.createElement('canvas')
-   sheet.width=sheet.height=300
-   const g=sheet.getContext('2d');g.scale(.4,.4);g.translate(111,62)
-   duyRun24(g,art['duy-run'],f/20,.42)
-  }
-  c.drawImage(cycle[f],-375,-656,750,750);c.restore()
- }else draw('duy-idle',s.x,y,h,face)
+ // The job is always Quái Lê Duy on his own approved native bike rig.
+ // Movement changes wheel roll, not the combat leader or its walking animation.
+ const geom=real.QBike99?.geometry;
+ const wheel=geom?steps*geom.referenceHeight/(geom.wheelRadius*h):0;
+ const artTime=t/1000;
+ real.QBikeArt444?.rider?.(c,{x:s.x,y,height:h,hero:0,face,speed:+walking,t:artTime,
+  reduce:stillWater.matches,wheel,turnBike:0,passenger:null,delivery:true});
  if(playing&&s.z<0)traffic()
  for(let x of [-120,220,1420,1860]){
   const near=x+(x-camera-v/2)*.15
@@ -433,19 +548,19 @@ const day=()=>['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','T
 const clock=()=>new Date((18*60+Math.floor(s.minute||0))*60000).toISOString().slice(11,16)
 function say(t){notice=t;until=performance.now()+3200}
 function hud(){
- bar.innerHTML='<strong>SHIPPER 444</strong>'+day()+' · '+(s.phase==='home'?'18:00':clock())+'　'+s.wallet.xu+' Xu'
+ bar.innerHTML='<strong>GIAO HÀNG<small>QUÁI LÊ DUY · BẾN TỐI</small></strong><div class="shiftMeta"><span>'+day()+' · '+(s.phase==='home'?'18:00':clock())+'</span><b>'+s.wallet.xu+' Xu</b></div>'
  chips.innerHTML=s.phase!=='street'?'':s.orders.map(o=>{
   let j=jobs[o.i],bag=o.status==='bag'
-  return '<span>'+j.name+' · '+(bag?j.who+' '+(o.wet?'ướt':Math.max(0,Math.ceil(j.max+(o.wrap?6:0)+o.at-s.minute))+'′'):o.status==='new'?'Lấy ở '+j.shop:'✓')+'</span>'
+  return '<span data-state="'+o.status+'">'+j.name+' · '+(bag?j.who+' '+(o.wet?'ướt':Math.max(0,Math.ceil(j.max+(o.wrap?6:0)+o.at-s.minute))+'′'):o.status==='new'?'Lấy ở '+j.shop:'✓')+'</span>'
  }).join('')
 }
 function render(){
- hud();panel.innerHTML='';foot.innerHTML='';hint.textContent=''
+ hud();panel.innerHTML='';foot.innerHTML='';hint.textContent='';panel.dataset.stage=s.phase
  let key=near=here(s),b=s.orders&&bill(s)
  if(s.phase==='home'){
-  panel.innerHTML='<small>VÀO PHỐ　/　BẾN TỐI　·　BẢN THỬ</small><h1>SHIPPER 444</h1><p>Cô Tư nhắn “Bữa nay con chạy giùm cô một vòng nghen?”</p>'+ (s.log.length?'<p>Ca trước +'+(s.log.at(-1).pay-s.log.at(-1).cost)+' Xu · Thân tình '+s.relation.reduce((a,b)=>a+b)+'</p>':'')+btn('begin',getShift(s.day).available.length?'Nhận ca ở quán':'Đã nhận ca buổi này',true,!getShift(s.day).available.length)
+  panel.innerHTML='<small>VÀO PHỐ　/　BẾN TỐI</small><h1>Giao hàng</h1><p>Cô Tư nhắn “Bữa nay con chạy giùm cô một vòng nghen?”</p>'+ (s.log.length?'<p>Ca trước +'+(s.log.at(-1).pay-s.log.at(-1).cost)+' Xu · Thân tình '+s.relation.reduce((a,b)=>a+b)+'</p>':'')+btn('begin',getShift(s.day).available.length?'Nhận ca ở quán':real.QReview444.deliveryBlock?.('direct')||'Đã nhận ca buổi này',true,!getShift(s.day).available.length)
  }else if(s.phase==='plan'){
-  panel.innerHTML='<small>CÔ TƯ　/　'+(s.jam?'BẾN ĐANG KẸT XE':'ĐƯỜNG THOÁNG')+'</small><h2>Chọn '+Math.min(2,s.available.length)+' đến '+s.available.length+' đơn</h2><p>Ghé từng quầy lấy đồ. Phụ tùng giao chiều về.</p>'+s.available.map(i=>{
+  panel.innerHTML='<small>CÔ TƯ　/　'+(s.jam?'BẾN ĐANG KẸT XE':'ĐƯỜNG THOÁNG')+'</small><h2>Chọn '+(s.available.length<=2?String(s.available.length):'2–'+s.available.length)+' đơn</h2><p>Ghé từng quầy lấy đồ. Phụ tùng giao chiều về.</p>'+s.available.map(i=>{
    let j=jobs[i],on=s.orders.some(o=>o.i===i)
    return '<button class="row '+(on?'active':'')+'" data-k="job'+i+'">'+(on?'✓ ':'＋ ')+j.name+'<em>'+j.shop+' → '+j.who+'</em></button>'
   }).join('')+btn('go','Ra phố',true,!s.orders.length||s.orders.length<Math.min(2,s.available.length))+btn('back','Để bữa khác')
@@ -466,7 +581,7 @@ function render(){
    foot.innerHTML='<button class="walk" data-d="-2">↑</button><button class="walk" data-d="-1">←</button>'+btn(key?'order':'map',key?(key.startsWith('pack')?'Gói ':'Giao ')+jobs[+key.slice(4)].name:'Xem tuyến',!!key)+'<button class="walk" data-d="1">→</button>'+'<button class="walk" data-d="2">↓</button>'+btn('end','Tan ca',b.n===s.orders.length)
    if(modal==='map'){
     foot.innerHTML=''
-    panel.innerHTML='<small>ĐƯỜNG BẾN　/　TỪ TRÁI SANG PHẢI</small><h2>Cơm → Xe bánh mì → Bến</h2><p>Qua bến gặp Ông Sáu, rồi Hoa, cuối đường là tiệm sửa xe. Chú Bảy ở xe bánh mì.</p><p>Đi bằng A D, rẽ bằng W S tại cầu nối. Có thể chạm đường hoặc giữ nút. Đồng hồ chỉ chạy khi đi và chọn hành động.</p>'+btn('resume','Đi tiếp',true)
+    panel.innerHTML='<small>ĐƯỜNG BẾN　/　TỪ TRÁI SANG PHẢI</small><h2>Cơm → Xe bánh mì → Bến</h2><p>Qua bến gặp Ông Sáu, rồi Hoa, cuối đường là tiệm sửa xe. Chú Bảy ở xe bánh mì.</p><p>Lái xe bằng A D, rẽ bằng W S tại cầu nối. Chạm đường hoặc giữ nút. Đồng hồ chỉ chạy khi đi và chọn hành động.</p>'+btn('resume','Đi tiếp',true)
    }
   }
  }
@@ -536,7 +651,7 @@ function frame(t){if(closed)return;
  }
  if(s.phase==='street'&&!modal){
   if(prior!==Math.floor(s.minute)){hud();prior=Math.floor(s.minute)}
-  let msg=t<until?notice:here(s)?'E · '+(here(s).startsWith('pack')?'Nhận hàng tại quầy':'Đã đến nhà khách'):s.orders.every(o=>o.status==='done')?'Đã đủ đơn · Có thể tan ca':'Giữ ← → hoặc chạm đường để đi'
+  let msg=t<until?notice:here(s)?'E · '+(here(s).startsWith('pack')?'Nhận hàng tại quầy':'Đã đến nhà khách'):s.orders.every(o=>o.status==='done')?'Đã đủ đơn · Có thể tan ca':'Giữ ← → hoặc chạm đường để lái xe'
   if(atQuay(s)&&s.route){
    if(s.z)msg=paths.includes(s.z)?((s.x===560?'Đi phải →':'← Đi trái')+'   ·   Về phố '+(s.z>0?'↑ W':'↓ S')):'Đi tiếp '+(s.z>0?'↓ S':'↑ W')+' hoặc quay lại'
    else if(!openRoad(s))msg=(s.permit?'↑ W qua chốt   ·   ':'')+'↓ S xuống cầu gỗ'+(s.x===1100?'   ·   → tới nhà khách':'')

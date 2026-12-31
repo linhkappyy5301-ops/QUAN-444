@@ -172,3 +172,5 @@
 #forge16[data-result=saved] .tag16 strong{color:#fff4d5;background:#315734;padding:.08em .32em}
 #forge16[data-result=saved] .slip16 p{color:#25471d}
 #forge16[data-result=error] .slip16 p{color:#831f10}
+#forge16 #back16{min-height:40px}
+@media(min-height:500px){#forge16 #back16{min-height:44px}}

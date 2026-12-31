@@ -153,7 +153,7 @@
  'use strict';
  const S=globalThis.Q4Street;if(!S)return;
  const warm=['#ffc270','#88dcff','#ffdb8d'];
- const reduced=()=>!!globalThis.Q4J?.state?.reduce;
+ const reduced=()=>!!(globalThis.Q4J?.state?.reduce||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.body?.classList.contains('ui57-still'));
  const touch=()=>typeof U4!=='undefined'&&U4.touch;
  // The six lamp colours and the shop/tunnel lights are constant across rooms.
  // Reusing their alpha masks avoids gradient construction on every frame.
@@ -181,13 +181,13 @@
    if(b.kind==='demLight'||b.kind==='lamp'){
     const x=b.x+(b.kind==='demLight'?35:0);
     const [u,v]=pr(x,y,0);
-    spot(u,v,132,68,col+'58');spot(u,v,75,43,col+'5f');
+    spot(u,v,62,27,col+'30');spot(u,v,32,14,col+'40');
     if(b.kind==='demLight'){
-     for(let n=0;n<27;n+=mobile?2:1){
-      const w=hash(n,b.x)*27+3;
-      const dy=6+3.3*n;
-      const px=u+Math.sin(n*.33+t*1.5)*5;
-      ctx.fillStyle=col+(n%4?'47':'90');ctx.fillRect(Math.round(px-w*.5),Math.round(v+dy),w,1+n%2);
+     for(let n=0;n<10;n+=mobile?2:1){
+      const w=hash(n,b.x)*8+2;
+      const dy=5+2.4*n;
+      const px=u+Math.sin(n*.33+t*.85)*1.2;
+      ctx.fillStyle=col+(n%4?'24':'36');ctx.fillRect(px-w*.5,v+dy,w,.7);
      }
      const dx=player.x-x,dy=player.y-y,D=Math.hypot(dx,dy);
      if(D<156&&D>5&&player.ground){
@@ -204,7 +204,7 @@
     poly([[x,y,0],[x+w,y,0],[x+w+dx,y+reach,0],[x+dx,y+reach,0]],i===2?'#421f475a':'#01051943');
     if(b.shop){
      let a=pr(x+w*.52,y,1);
-     spot(...a,111,90,'#ffa55041');
+     spot(...a,48,25,'#ffa55024');
     }
    }
   }
@@ -222,10 +222,10 @@
  S.cone=function(b,t){
   const i=S.scene(), col=warm[i],base=pr(b.x+35,b.y+4),top=pr(b.x+35,b.y+4,i===0?71:99);
   const g=ctx.createLinearGradient(0,top[1],0,base[1]);
-  g.addColorStop(0,col+'63');g.addColorStop(.45,col+'25');g.addColorStop(1,col+'06');
+  g.addColorStop(0,col+'32');g.addColorStop(.45,col+'12');g.addColorStop(1,col+'00');
   ctx.save();ctx.fillStyle=g;
   ctx.beginPath();ctx.moveTo(top[0]-6,top[1]);ctx.lineTo(top[0]+6,top[1]);
-  ctx.ellipse(...base,60,22,0,0,Math.PI);ctx.closePath();ctx.fill();
+  ctx.ellipse(...base,25,9,0,0,Math.PI);ctx.closePath();ctx.fill();
   ctx.fillStyle=col+'a8';
   if(!reduced())for(let k=0;k<(touch()?6:12);k++){
    const f=(hash(k,b.x)+t*.21)%1;

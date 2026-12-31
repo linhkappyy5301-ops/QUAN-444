@@ -253,8 +253,36 @@ function mediaFallback(score,scene,force){
  if(t-M.mediaAt<(sameSong?550:2400)||t-M.mediaSince<6800)return;
  M.mediaTarget=id;fadeMp3(0,1.9);M.mediaTimer=setTimeout(open,1960);
 }
+// The opening cinematic is scored with the existing original instrumental.
+ // It owns the music bus until the first story sequence/training hands back.
+ // No radio catalogue segment or vocal may bleed into this window.
+function openingRefresh(muted,score){
+ const m=$m();if(!m)return;
+ const level=muted?0:.36*(score?.state?.().volume??60)/100;
+ const file=TRACKS['mp3:hem'].file;
+ if(m.getAttribute('src')!==file){clearInterval(M.fadeTimer);m.pause();m.src=file;m.loop=true;m.volume=0;M.openingLevel=null}
+ M.context='opening';M.curId='mp3:hem';
+ if(level<=0){clearInterval(M.fadeTimer);m.volume=0;m.pause();M.openingLevel=0;return}
+ if(M.openingLevel!==level||m.paused){M.openingLevel=level;fadeMp3(level,.24)}
+}
+function beginOpening(){
+ if(M.opening)return;
+ M.opening=true;M.openingLevel=null;
+ clearTimeout(M.mediaTimer);M.mediaTimer=null;clearInterval(M.fadeTimer);
+ W.Q444Score?.stop(.08);stopProc(.08);M.score=false;M.hadMedia=false;
+ M.mediaRequest=M.mediaTarget=null;M.curId=M.context=null;
+ const m=$m();if(m){m.pause();m.volume=0}
+ refresh(true);
+}
+function endOpening(){
+ if(!M.opening)return;
+ M.opening=false;M.openingLevel=null;clearInterval(M.fadeTimer);
+ const m=$m();if(m){m.pause();m.volume=0}
+ M.curId=M.context=null;M.lastLevel=null;refresh(true);
+}
 function refresh(force){
  let muted=false;try{muted=mute}catch(e){}
+ if(M.opening){openingRefresh(muted,W.Q444Score);return}
  if(muted){M.lastLevel=null;W.Q444Score?.stop(.08);if(M.master&&M.ctx)M.master.gain.setTargetAtTime(.0001,M.ctx.currentTime,.05);return}
  if(Date.now()<M.stingerUntil)return;
  const score=W.Q444Score;
@@ -314,7 +342,7 @@ if(typeof setInterval==='function'){
 }
 
 // Công cụ nghe thử/kiểm tra: Q4Music.preview('trap'), Q4Music.list(), Q4Music.state()
-W.Q4Music={TRACKS,PLAYLIST,SONG,I,sceneOf,refresh,stinger,
+W.Q4Music={TRACKS,PLAYLIST,SONG,I,sceneOf,refresh,stinger,beginOpening,endOpening,
  saveRotation(catalog){M.rot.catalog=catalog;savePref()},
  preview(id){const c=ensure();if(!c)return false;W.Q444Score?.stop();M.score=M.hadMedia=false;clearTimeout(M.mediaTimer);M.mediaTimer=null;c.resume();M.stingerUntil=Date.now()+864e5;M.curId=null;play(id,.5);M.master.gain.setTargetAtTime(.55,c.currentTime,.05);return true},
  release(){M.stingerUntil=0;M.context=null;M.curId=null;refresh(true)},

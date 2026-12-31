@@ -249,12 +249,12 @@
   const lights=[];
   function reflection(x,y,w,h,color,opacity){
    g.globalAlpha=opacity;
-   lens(g,x-7,y+h*.44,w*1.6,h*.74,color,.34);
-   for(let i=0;i<h*.8;i++){
-    const u=i/h,v=hash(i,x+12),xx=x+sin(i*.82)*u*24-i*.31,w2=w*(.23+v*.77);
-    g.globalAlpha=(1-u)*opacity*hash(i,y+8)*.62;
-    rect(g,xx-w2/2,y+i*1.25,w2,.6+hash(x,i)*2.5,color);
-    if(v>.61)rect(g,xx-3,y+i*1.25,5+hash(i,44)*6,1.5,'#ffdfa9');
+   lens(g,x-3,y+h*.19,w*1.12,h*.39,color,.18);
+   for(let i=0;i<h*.6;i+=2){
+    const u=i/h,v=hash(i,x+12),xx=x+sin(i*.82)*u*7-i*.12,w2=w*(.12+v*.38);
+    g.globalAlpha=(1-u)**1.6*opacity*hash(i,y+8)*.39;
+    rect(g,xx-w2/2,y+i,w2,.65+hash(x,i)*.54,color);
+    if(v>.81)rect(g,xx-1,y+i,2+hash(i,44)*2,.8,'#ffdfa9');
    }
    g.globalAlpha=1
   }
@@ -271,22 +271,16 @@
    const u=b.x-r.x0,v=(b.y-r.y0+b.d)*.58;
    if(b.kind==='lamp'||b.kind==='demLight'){
     lights.push([b.x,b.y,b.h||65]);
-    reflection(u+5,v,45,169,amber,.87)
+    reflection(u+5,v,31,59,amber,.55)
    }else if((b.w||0)>82&&(b.h||0)>32){
     const span=b.w;
     lens(g,u+span*.5,v,span*.86,52,'#020810',.67);
-    reflection(u+span*.29,v+2,26,88,accent,.63);
-    reflection(u+span*.68,v+3,33,76,amber,.49);
+    reflection(u+span*.29,v+2,19,34,accent,.26);
+    reflection(u+span*.68,v+3,24,33,amber,.23);
    }
   }
-  for(let j=0;j<4;j++)reflection((.13+.241*j)*w,0,61,119,j%2?amber:accent,.62);
-  // A cut of moonlight from the far bank.
-  const wedge=new Path2D('M18 0 L318 0 L0 381 L0 201Z');
-  path(g,wedge,metal(g,135,0,0,349,accent+'43',accent+'16',amber+'14'));
-  for(let j=0;j<4;j++){
-   const x=86+j*38;line(g,x-114,171,x,0,1.3,accent+'42');
-  }
-  for(let j=0;j<6;j++)reflection(22,13+j*57,17,56,j%2?amber:accent,.74);
+  // No detached reflection columns or moonbeam geometry on the combat deck.
+  // Existing real emitters own all reflected illumination.
   g.globalAlpha=.44;
   for(let j=0;j<h;j+=3)for(let x=0;x<w;x+=7)if(hash(j,x)>.66)rect(g,x+j%2,j,1.45,.91,j%2?'#01060d66':'#fdd28838');
   stats.bakes++;return {cv,lights}
@@ -303,7 +297,7 @@
   const {x0,y0,x1,y1}=r,a=project(x0,y0),b=project(x1,y0),d=project(x0,y1),k=record.cv;
   c.save();
   c.transform((b[0]-a[0])/k.width,(b[1]-a[1])/k.width,(d[0]-a[0])/k.height,(d[1]-a[1])/k.height,...a);
-  c.imageSmoothingEnabled=false;c.drawImage(k,0,0);
+  c.imageSmoothingEnabled=true;c.drawImage(k,0,0);
   c.restore();
   const tall=VH>VW*1.26,scale=tall?.75:min(1,max(.774,(VH-88)/538));
   const [x,y]=tall?project(x0+78,y1+297,-35):project(x0-147,y0+122,-25);
@@ -323,14 +317,14 @@
    const [u,v]=project(x0+(j+.35)*(x1-x0)/8,y0);
    if(u< -129||u>VW+129||v>VH+45||v< -60)continue;
    const lag=abs(phase-2.58-j*.23),power=(1-ease(lag/.86))*.24+stress*.28;
-   lens(c,u,v-14,95,65,tone,power+.035)
+   lens(c,u,v-8,43,28,tone,power*.52+.018)
   }
   const pulse=.23+.19*air+.22*stress;
-  lens(c,a[0]+20,a[1]+160,122,133,'#ffa452',pulse);
+  // Floor light belongs to actual lamp bases below.
   for(let [x,y,z] of record.lights){
    const [u,v]=project(x,y);if(u< -92||u>VW+92||v>VH+61||v< -80)continue;
-   lens(c,u,v,83,38,tone,pulse*.71);
-   lens(c,u,v-z*.55,69,110,tone,pulse*.45)
+   lens(c,u,v,36,19,tone,pulse*.52);
+   lens(c,u,v-z*.55,32,43,tone,pulse*.34)
   }
   stats.painted++
  }

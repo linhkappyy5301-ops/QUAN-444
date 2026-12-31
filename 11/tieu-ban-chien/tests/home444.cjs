@@ -20,11 +20,11 @@ function boot(change=()=>{}){
 }
 const count=(h,p)=>(h.match(p)||[]).length;
 const b=boot();let h=b.render();
-assert.match(h,/v10-private\/team15\/duy\.png/);assert.match(h,/long-mach444\/long-mach-con0\.png/);assert.match(h,/long-mach444\/map-loc0\.png/);assert.doesNotMatch(h,/duy-idle\.png|oc-mat-nguoi\.webp|cua-kim-sat\.webp|arena-book444|arena-home444/);assert.equal(count(h,/data-ban=/g),1);assert.match(h,/Vào trận tập/);assert.equal(count(h,/data-bo=/g),3);assert.equal(count(h,/class="homePortrait444"/g),1);assert.doesNotMatch(h,/class="the |class="ban1|class="batdauUX/);
+assert.match(h,/asset\/replay1454\/ca-phe\.webp/);assert.equal(count(h,/class="stageScene444"/g),1);assert.doesNotMatch(h,/stageArena444|stageNative444|stageMap444|stageHuman444|stageLong444/);assert.doesNotMatch(h,/<details class="homeInfo444"/);assert.match(h,/<section class="homeInfo444"/);assert.equal(count(h,/data-ban=/g),1);assert.match(h,/Vào trận tập/);assert.equal(count(h,/data-bo=/g),3);assert.equal(count(h,/portraits1421\//g),3);assert.doesNotMatch(h,/class="the |class="ban1|class="batdauUX/);
 for(const route of ['bo','rua','sap','luat'])assert(h.includes('data-di="'+route+'"'));assert(h.includes('data-tbc-return'));assert(h.includes('data-loa'));assert(h.includes('data-hoc'));
 assert.deepEqual(b.select('cho-mu'),['cho-mu','Khó · Người Giữ Sạp']);b.ctx.boChon='linh';h=b.render();assert.match(h,/Sương Thạch Anh/);assert.match(h,/data-ban="cho-mu"/);b.launch();assert.deepEqual(b.calls,[['tutorial','cho-mu']]);assert.equal(b.s.hoc,undefined);
 const v=boot(s=>s.hoc=1);assert.match(v.render(),/Bắt đầu trận/);v.select('tru-so');v.launch();assert.equal(v.ctx.tr.ban,'tru-so');assert.deepEqual(v.calls,[['save'],['battle']]);
 const old=boot(s=>s.thang=1);assert.match(old.render(),/Bắt đầu trận/);
-const resume=boot(s=>s.dangChoi={ma:'saved'});h=resume.render();assert.match(h,/data-tiep><span>Tiếp tục trận dở/);assert.match(h,/<details class="homeAlt444">/);assert(h.includes('data-ban="ca-phe"'));
+const resume=boot(s=>s.dangChoi={ma:'saved'});h=resume.render();assert.match(h,/data-tiep><span>Tiếp tục trận dở/);assert.match(h,/<div class="homeAlt444">/);assert.doesNotMatch(h,/<details class="homeAlt444">/);assert.match(h,/Bắt đầu trận khác/);assert(h.includes('data-ban="ca-phe"'));
 const invalid=boot(s=>{s.bo.duy.la=[]});h=invalid.render();assert.match(h,/homeInvalid444/);assert.match(h,/data-ban="ca-phe" disabled/);invalid.launch();assert.deepEqual(invalid.calls,[]);
 console.log('PASS fresh gate selected arena/deck, learned/veteran game, resume/alternate, malformed deck, all retained routes.');

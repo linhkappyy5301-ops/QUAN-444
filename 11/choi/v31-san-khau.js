@@ -32,7 +32,6 @@ function castOf(id,lines){
  if(id==='fearLinh')set.delete('a');
  for(const row of lines){let w=row[0];if(w==='q')w='d';if(w==='r')w='m';if(w!=='x'&&w!=='-')set.add(w)}
  if(['return','home'].includes(id))set.add('m');
- if(id==='sau')return ['l','d','a','s'];
  const list=[...set].sort((p,q)=>ORDER.indexOf(p)-ORDER.indexOf(q));
  return list;
 }
@@ -104,7 +103,34 @@ function radio(c,h,t,face,speaking,loud,still){
  c.drawImage(frame,-41,-91+beat*.85,82,82);
  c.restore();
 }
+// Cảnh riêng trong đường dây hologram: chỉ một máy chiếu đã được duyệt.
+// Lời đáp của cả đội ở ngoài khung vẫn đọc được theo kịch bản gốc.
+function mountSauChannel(land,still){
+ const view=D.createElement('canvas');view.className='q31cast q31holo1468';view.setAttribute('aria-hidden','true');land.append(view);
+ const c=view.getContext('2d');let W=0,H=0,dpr=1,raf=0,last=0,since=0,elapsed=0,who='s',loud=false,gone=false,callback=null,port=true,retry=0;
+ function layout(){W=land.clientWidth||innerWidth;H=land.clientHeight||innerHeight;port=W/H<=1.1;dpr=min(devicePixelRatio||1,2,1700/W);view.width=Math.round(W*dpr);view.height=Math.round(H*dpr)}
+ function speak(i,actor){who=actor[0];loud=actor[1]==='!';since=elapsed;land.dataset.speaker=who;land.dataset.line=i;if(still&&W)frame(performance.now())}
+ function frame(ms){
+  if(gone)return;
+  if(!still)raf=requestAnimationFrame(frame);
+  if(!view.isConnected||!W)return;
+  const dt=last?min(.06,max(0,(ms-last)/1000)):0;last=ms;elapsed+=dt;
+  const rise=still?1:min(1,elapsed/.62);const smooth=rise*rise*(3-2*rise);
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  // Keep the whole projection and base inside the exact same fixed signal zone.
+  // Portrait: upper stage + lower transcript. Landscape: left projector, right transcript.
+  const top=port?max(48,H*.064):max(48,H*.10),zoneH=max(1,port?H*.81-top:H-top-54);
+  c.save();c.translate(0,top);const ready=G.V10Sau?.storyProjection(c,elapsed,W,zoneH,smooth,still,who==='s',loud,elapsed-since);c.restore();
+  if(still&&ready&&retry){clearInterval(retry);retry=0;}
+  land.dataset.holoRise=String(Math.round(smooth*100));callback?.();
+ }
+ const ro=G.ResizeObserver?new ResizeObserver(()=>{layout();if(still)frame(performance.now())}):null;ro?.observe(land);
+ // A reduced-motion user may open before the native atlas finishes downloading.
+ if(still)retry=setInterval(()=>{if(!gone&&W)frame(performance.now())},160);
+ return {speak,ids:['s'],start(fn){callback=fn;layout();if(still)frame(performance.now());else raf=requestAnimationFrame(frame)},destroy(){gone=true;cancelAnimationFrame(raf);clearInterval(retry);ro?.disconnect();view.remove()},has:()=>false,ceiling:()=>H,get at(){return null},get eye(){return null},get port(){return port}};
+}
 function mount(land,{id,place,lines,still,hasGate}){
+ if(id==='sau')return mountSauChannel(land,still);
  const view=D.createElement('canvas');view.className='q31cast';land.append(view);
  const c=view.getContext('2d'),ids=castOf(id,lines),cues=CUES[id]||{};
  const cast=ids.map((k,n)=>({k,n,x:0,to:0,face:n<ids.length/2?1:-1,hop:9,a:0,cue:'in',top:0,sx:0}));
@@ -141,7 +167,8 @@ function mount(land,{id,place,lines,still,hasGate}){
   const h=size*(TALL[a.k]||1),dance=a.cue==='dance'&&!still,hop=a.k!=='s'&&a.hop<.36&&!still?sin(a.hop/.36*PI)*size*(a.loud?.085:.035):0;
   let x=W/2+a.x,y=floor,move='idle',run=1;
   const walking=!still&&abs(a.x-a.goal)>2;
-  if(walking)move='run';
+  // Keep the runner facing its actual travel, including Dũng on entry.
+  if(walking){move='run';a.face=a.goal<a.x?-1:1;}
   a.sx=x;a.top=y-h*(a.k==='s'?.91:1)-hop;
   c.save();c.globalAlpha=a.a;
   if(a.cue==='fall'){

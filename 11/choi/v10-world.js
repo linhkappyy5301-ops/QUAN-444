@@ -328,7 +328,7 @@
   if(wall){
    for(let j=0;j<80;j++){
     const f=j/80;
-    c.globalAlpha=(1-f)*(ice?.17:.24);
+    c.globalAlpha=(1-f)*(ice?.042:.05);
     c.drawImage(wall,0,wall.height-4-f*240,w,3,-f*43+hash(j,key)*14,j*4,w,4);
    }
   }
@@ -407,19 +407,14 @@
    const [u,v]=project(x,y);
    if(u< -90||u>w+90||v< -128||v>h)continue;
    const col=ice?p.glass:obj.shop?p.bounce:'#ffbb61',pulse=.8+.16*sin(t*2+x);
-   fog(c,u,v+12,56,28,col,.24*pulse);
-   for(let j=0;j<(low?6:16);j++){
-    const k=hash(j,x),s=5+hash(x,j)*25;
-    rect(c,u-s*.5+sin(j+t)*3,v+k*72,s,1.8,col+'39');
+   fog(c,u,v+6,32,14,col,.16*pulse);
+   for(let j=0;j<(low?4:7);j++){
+    const k=hash(j,x),s=3+hash(x,j)*9;
+    rect(c,u-s*.5+sin(j+t*.7)*.8,v+k*21,s,.8,col+'1c');
    }
   }
-  for(let i=0;i<(low?3:6);i++){
-   const f=hash(i,key+150),[x,y]=project(x0+f*(x1-x0),y0,5);
-   if(x< -180||x>w+180||y< -90||y>h+130)continue;
-   const pulse=.16+.044*sin(t*1.6+i);
-   fog(c,x,y,145,51,p.bounce,pulse);
-   if(!low||hot||under||ice)fog(c,x+sin(i+t*.36)*19,y-28,98,40,p.glass,.09);
-  }
+  // Every glint above is attached to one existing lamp/shop.
+  // Do not wash the walkable deck with randomly assigned light pools.
   if(ice||hot||under)for(let i=0;i<(low?19:54);i++){
    const f=(hash(i,4)+t*(ice?.155:.22))%1;
    const [u,v]=project(x0+(x1-x0)*hash(i,16),y0+(y1-y0)*hash(82,i),130*(ice?1-f:f));

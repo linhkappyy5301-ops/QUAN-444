@@ -1,0 +1,41 @@
+/* 14.5.1 TBC, old circular arena: pressed copper instrument faces and quieter growth/status cues. Original card illustration, rarity frame, geometry all retained. */
+#app .the .ten[data-full]{font-size:var(--cardFit444,clamp(8.5px,9.8cqw,18px))!important;font-weight:800!important;line-height:1.04!important;white-space:nowrap!important;overflow:hidden!important;text-wrap:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;padding:0 1px!important;min-width:0;text-align:center!important;display:flex!important;align-items:center;justify-content:center}
+#app>.dau .la .the .ten[data-full]{top:73.5%!important;height:12%!important;background:#e5d2a5;color:#20160e;box-sizing:border-box;letter-spacing:0!important}
+#app>.dau .o .tag[data-full]{font-size:var(--cardFit444,10px)!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip;max-width:94%;min-width:0;letter-spacing:0!important;line-height:1.05!important}
+#app>.dau .het{width:clamp(90px,28vw,118px)!important;min-height:44px!important;height:44px!important;aspect-ratio:auto!important;background:none!important;border:1px solid transparent!important;border-image:url(asset/khung/a-het.webp) 65 102 65 102 fill/13px 26px!important;padding:4px 13px 6px!important;color:#fff0ca!important;font:800 15px/1.04 var(--ink444-copy)!important;text-shadow:0 1px #28180e!important;filter:none!important}
+#app>.dau .het.xong_{border-image-source:url(asset/khung/a-het-sang.webp)!important;color:#f5f6d0!important;filter:none!important}
+#app>.dau .het.cho{border-image-source:url(asset/khung/a-het-cho.webp)!important;color:#c0b49b!important}
+#app>.dau .het::before,#app>.dau .het::after,#app>.dau .chi i{display:none!important;content:none!important}
+#app>.dau .chi{border-width:2px!important;box-shadow:0 0 0 1px #351f10,0 0 6px #c7b16d9c!important}
+#app>.dau .bien.birthBanner444{font-size:clamp(18px,5vw,30px)!important;line-height:1.05;border-width:1px 0!important;padding:6px 10px!important;background:#25271ccf!important;text-shadow:0 1px #110e09;-webkit-text-stroke:0}
+#app>.dau .hud{--side444:#a8c778;--deep444:#2b3925}
+#app>.dau .hud.b1{--side444:#d28e64;--deep444:#503225}
+#app>.dau .hud::before{inset:-4px -5px!important;background:none!important;border:6px solid transparent!important;border-image:url(asset/khung/tam.webp) 40 fill/6px!important;box-shadow:0 2px 3px #07050399!important}
+#app>.dau .hud strong{display:flex!important;align-items:center;gap:4px;min-width:0;width:100%;border-bottom:1px solid var(--side444);padding-bottom:2px;line-height:1.1!important}
+#app>.dau .hud.b1 strong{flex-direction:row-reverse;justify-content:flex-start!important}
+#app>.dau .hud .hudSide444{background:var(--deep444);color:var(--side444);padding:2px 3px;font:800 10px/1 var(--ink444-copy);letter-spacing:.02em;flex:none;text-shadow:none;white-space:nowrap}
+#app>.dau .hud strong small{flex:1 1 auto;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;margin:0!important;color:#eadfc2!important;font-size:clamp(10px,2.6vw,14px)!important}
+#app>.dau .hud.b1 strong small{text-align:right}
+#app>.dau .hud .od div{background:#191a12;box-shadow:inset 0 0 0 1px var(--side444);padding:2px;min-width:0}
+#app>.dau .hud .od i.d{background:var(--side444)!important;box-shadow:inset 0 -1px #4b3b25}
+#app>.dau .hud .od b{color:var(--side444)!important}
+#app>.dau .hud .od.nguy_ i.d,#app>.dau .hud .od.nguy_ b{color:#f1996d!important;background-color:#b95134!important}
+#app>.dau .hud .od.nguy_ b{background:none!important}
+#app>.dau .hud .energyGauge{border-color:var(--side444)!important;background:var(--deep444)!important;color:#f2e4bd!important}
+#app>.dau .hud .mocs i.d{background:var(--side444)!important}
+@media(max-aspect-ratio:1/1){#app>.dau .hud strong{gap:2px}#app>.dau .hud .hudSide444{font-size:9px;padding:2px}#app>.dau .hud strong small{font-size:10px!important}}
+#app>.dau .o .dichl{animation:none!important;opacity:.77;filter:brightness(.88) saturate(.8);background:linear-gradient(180deg,#fef6d62b 0 1px,transparent 4px),linear-gradient(180deg,color-mix(in srgb,var(--dich),transparent 37%),var(--dich))!important}
+#app>.dau .o[data-growth="0"] .dichl{opacity:.62}
+#app>.dau .o[data-growth="1"] .dichl{opacity:.84;filter:brightness(1) saturate(.85)}
+#app>.dau .o[data-growth="2"] .dichl{opacity:.88;filter:brightness(1.04) saturate(.88);box-shadow:inset 0 0 5px #e4d19965}
+#app>.dau .o.nuoi .pips{animation:none!important}
+#app>.dau .o .birthReady444{position:absolute;right:6%;top:2%;z-index:8;font:750 clamp(8px,2.2vw,11px)/1.05 var(--ink444-copy);color:#d8e3ba;background:#263322e0;padding:2px 3px;border-left:1px solid #c1ce8c;pointer-events:none;white-space:nowrap}
+@media(min-aspect-ratio:1/1){#app>.dau .o .birthReady444{font-size:clamp(8px,1.1vw,12px)}}
+
+/* 1458: counters sit inside their own card edges, preserving the original
+   illustrated counters and card frame. Avoid adjacent-hand overlap. */
+ #app>.dau .tay .the .so{width:27%!important;font-size:19cqw!important;line-height:1!important}
+ #app>.dau .tay .the :is(.phi,.suc){left:1.5%!important}
+ #app>.dau .tay .the :is(.utg,.ben){right:1.5%!important}
+ #app>.dau .tay .the :is(.phi,.utg){top:0!important}
+ #app>.dau .tay .the :is(.suc,.ben,.loai.giua){bottom:0!important}
