@@ -281,7 +281,7 @@ function settle(kind,win,trace){
    if(!rematchReady())return
    // Ownership is committed before the film. Replay never grants anything.
    s.won=true;s.final=1;save();G.Q11Gifts?.check()
-   try{if(trace?.version===1)LS.setItem(T,JSON.stringify(trace))}catch{notice='Bộ nhớ đầy. Không lưu được bản ghi trận vừa qua.'}
+   try{if(trace?.version===1||(trace?.version===2&&trace.native1474===true))LS.setItem(T,JSON.stringify(trace))}catch{notice='Bộ nhớ đầy. Không lưu được bản ghi trận vừa qua.'}
    ending()
  }
 }
@@ -291,28 +291,25 @@ function fight(kind){
  if(kind==='return'&&!rematchReady())return
  if(kind==='replay'&&!s.won)return
  if(kind==='hunt'&&(!s.won||!s.ghost))return
- const frame=D.createElement('iframe');frame.title='Mắt Xanh';inFrame=frame
- b.className='story25fight';b.innerHTML='<button data-escape="true" type="button">Trở lại</button>'
- b.prepend(frame);host().append(b);b.showModal();frame.src='mx/index.html?v=1200'
- const abort=()=>{
-   leave()
-   if(kind==='replay')welcome()
-   if(kind==='first'&&clock.read().due&&!first())withdraw(()=>fight('first'))
- }
- function leave(){G.removeEventListener('message',listen);clear()}
- function listen(e){
-   if(e.source!==frame.contentWindow||inFrame!==frame||e.data?.channel!=='mat-xanh')return
-   if(e.data.type==='ready'){
-     frame.contentWindow.postMessage({channel:'mat-xanh',kind,level:getLevel(),branch:s.branch,foot:prediction(),armor:armor(),trace:kind==='replay'?read(T):null,muted:typeof mute!=='undefined'&&mute},'*')
-     b.querySelector('[data-escape]').hidden=true;frame.focus()
-   }else if(e.data.type==='exit')abort()
-   else if(e.data.type==='settled'&&kind!=='practice'&&typeof e.data.won==='boolean'){
-      leave();settle(kind,e.data.won,e.data.trace)
-   }
- }
- b.onclick=e=>{if(e.target.dataset.escape)abort()}
- b.oncancel=e=>{e.preventDefault();abort()}
- G.addEventListener('message',listen)
+ const frame=D.createElement('iframe');frame.title='Mắt Xanh · Đấu trường';inFrame=frame
+ frame.q11stage='mx-native';frame.qMXKind=kind;frame.qMXArmor=armor();frame.qMXFoot=prediction();frame.qMXBranch=s.branch;frame.qMXTrace=kind==='replay'?read(T):null;
+ const now=JSON.parse(JSON.stringify(LD));now.roster75={...now.roster75,joined:[...new Set([...(now.roster75?.joined||[]),0,1,2])],main:0}
+ frame.q11save=LS.keys().filter(k=>!['qt444-rift11','qt444-living-v1','qt444-q25-hero'].includes(k)).map(k=>[k,LS.getItem(k)]).filter(([,v])=>v!=null)
+ frame.q11save.push(['qt444-living-v1',JSON.stringify(now)],['qt444-q25-hero',kind==='replay'?'1':'0'],['q444-chi-duong-v1','{"off":1,"seen":{}}'],['qt444-la-ban991','done'])
+ b.className='story25fight';b.innerHTML='<div class="mx-load1474" role="status">ĐANG MỞ CỔNG ĐẤU TRƯỜNG</div><button data-escape="true" type="button">Trở lại</button>'
+ b.prepend(frame);host().append(b);b.showModal()
+ const music=D.getElementById('music'),oldMuted=music?.muted,audio=G.Q4Music?._M?.ctx, resume=audio?.state==='running'
+ if(music)music.muted=true;if(resume)audio.suspend().catch(()=>{})
+ const game=D.getElementById('game');if(game&&mode==='menu')game.width=game.height=1
+ let timer,finished=false;
+ const leave=()=>{if(finished)return;finished=true;clearTimeout(timer);if(music)music.muted=oldMuted;if(resume)audio.resume().catch(()=>{});if(game?.width===1)G.u4Fit?.();clear()}
+ const abort=()=>{leave();if(kind==='replay')welcome();if(kind==='first'&&clock.read().due&&!first())withdraw(()=>fight('first'))}
+ const failed=()=>{if(finished)return;leave();message('Mất tín hiệu','Chưa mở được cổng đấu trường','Tiến độ của mày vẫn còn nguyên.','Thử lại',()=>fight(kind))}
+ const receive=m=>{if(finished||inFrame!==frame)return;if(m.ready){clearTimeout(timer);b.querySelector('.mx-load1474')?.remove();b.querySelector('[data-escape]').hidden=true;frame.focus()}else if(m.fail)failed();else if(m.exit)abort();else if(typeof m.won==='boolean'){leave();if(kind==='practice')message('Đấu tập','Kết thúc','Không đổi tiến độ hay phần thưởng.','Tập lại',()=>fight('practice'));else settle(kind,m.won,m.trace)}}
+ frame.qMXPost=m=>setTimeout(receive,0,m)
+ b.onclick=e=>{if(e.target.dataset.escape)abort()};b.oncancel=e=>{e.preventDefault();abort()}
+ timer=setTimeout(failed,45000);
+ frame.src=new URL('../ban-sao.html?v=1476',D.baseURI).href
 }
 // Level, coins and specimens commit in a single write in the same 10.25 save.
 const getLevel=()=>Math.min(5,Math.max(1,Math.floor(LD.genLevel26||1)))

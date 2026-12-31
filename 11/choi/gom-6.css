@@ -4959,6 +4959,7 @@ padding:13px 16px;background:linear-gradient(130deg,#243221f0,#131911f7),url(ass
 #story25 .track25 i{display:block;height:100%;background:linear-gradient(90deg,#688133,#ccdc66)}
 #story25 .track25:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 3px),#151009 calc(25% - 3px) 25%)}
 @media(max-height:460px){#story25 section{padding:14px 23px}#story25 h2{font-size:1.4em}#story25 p{margin:.45em 0}#story25 footer{padding-top:.5em}}
+#story25 .mx-load1474{position:absolute;inset:0;display:grid;place-items:center;background:#10150f;color:#b9f27b;font:1em BangDo444,sans-serif;text-align:center;padding:48px;pointer-events:none}
 
 #app #viewport #u4 #q4skills :is(#q25song,#q26hook)[hidden]{display:none!important}
 #app #viewport #u4 #q4skills :is(#q25song,#q26hook):not([hidden]){

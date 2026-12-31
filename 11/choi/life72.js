@@ -1134,7 +1134,7 @@
    close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
   }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1472'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1476'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

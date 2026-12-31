@@ -1,12 +1,12 @@
 {
- "nguon": "65b5a4727e765c003c80b785e0a06099c5ba30a4d2d2a3c856f62905d06b3635",
+ "nguon": "178f7d66cecf4f4f0904064e2c1e4d8a6392244dfe9008c8580681b9c425cc36",
  "ra": {
   "choi/gom-1.css": "eddff3d48b",
   "choi/gom-2.css": "b1a3cd58b5",
   "choi/gom-3.css": "28a0483d03",
   "choi/gom-4.css": "60628d866b",
   "choi/gom-5.css": "f330498a24",
-  "choi/gom-6.css": "da55e76ae7",
+  "choi/gom-6.css": "5af3b1b6da",
   "choi/gom-7.css": "adaa0b3b22",
   "choi/gom-8.css": "bb3bada85c",
   "choi/gom-9.css": "7c7f4aa365",
@@ -17,10 +17,10 @@
   "choi/gom-14.css": "360939152b",
   "choi/gom-15.css": "5ed76f91f6",
   "choi/gom-1.js": "d214d4b972",
-  "choi/gom-2.js": "406a4d802d",
-  "choi/gom-3.js": "482e464eab",
-  "index.html": "f272ed6191",
-  "dau-di-ban.html": "95ee1fb203",
-  "ban-sao.html": "ce943812d3"
+  "choi/gom-2.js": "bf10552003",
+  "choi/gom-3.js": "e1aae5ccc1",
+  "index.html": "0f75c0d3a6",
+  "dau-di-ban.html": "a3074a6a2c",
+  "ban-sao.html": "db911c5915"
  }
 }

@@ -7,18 +7,18 @@ Code được bỏ ghi chú và khoảng trắng (terser), không đổi tên bi
 import re,sys,json,hashlib,pathlib,subprocess
 root=pathlib.Path(__file__).resolve().parent.parent/'11';choi=root/'choi'
 BO=['v10-world','v10-pho','v10-districts','v13-street','v13-tide','v14-paving','v14-props','v14-facades','v21-street','v21-tide'] # dị bản: bỏ các lớp vẽ phố mới
-RIENG={'v10-preview.js','v31-bong.js','v35-tieng.js','v33-lenh.js','v33-diban.js','mx/generate.js'} # tự hỏi địa chỉ của mình, hoặc chỉ dị bản dùng
+RIENG={'v10-preview.js','v31-bong.js','v35-tieng.js','v33-lenh.js','v33-diban.js','mat-xanh1476.js','mx/generate.js'} # tự hỏi địa chỉ của mình, hoặc chỉ dị bản dùng
 PHAN=3 # số gói code: tải song song, gói đầu xong là chạy trước
 S=re.compile(r'<script src="([^"?]+)(?:\?[^"]*)?"></script>');L=re.compile(r'<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?">')
 ma=lambda s:hashlib.sha256(s.encode()).hexdigest()[:10]
 def diban(t,archive=True):
     for d in BO if archive else []:
         t,n=re.subn(r'<script src="%s\.js[^>]*></script>\n?'%re.escape(d),'',t);assert n==1,d
-    t,n=re.subn(r'(<script src="v10-preview\.js[^>]*></script>)',r'<script src="v31-bong.js?v=1472"></script>\1<script src="v33-lenh.js?v=115"></script>',t);assert n==1
+    t,n=re.subn(r'(<script src="v10-preview\.js[^>]*></script>)',r'<script src="v31-bong.js?v=1476"></script>\1<script src="v33-lenh.js?v=115"></script>',t);assert n==1
     t=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',t,count=1)
     t=re.sub(r'<link rel="manifest"[^>]*>','',t)
     a='</body></html>';assert a in t
-    return t.replace(a,'<script src="v33-diban.js?v=1472"></script>'+a)
+    return t.replace(a,'<script src="v33-diban.js?v=1476"></script><script src="mat-xanh1476.js?v=1476"></script>'+a)
 def bop(code):
     """Bỏ ghi chú, khoảng trắng. Không nén logic, không đổi tên."""
     js="""const {minify}=require('terser');let s='';process.stdin.on('data',d=>s+=d).on('end',async()=>{const o=JSON.parse(s);for(const k in o)o[k]=(await minify({[k]:o[k]},{compress:false,mangle:false,format:{semicolons:true}})).code;process.stdout.write(JSON.stringify(o))})"""
@@ -26,7 +26,7 @@ def bop(code):
 def dau():
     """Dấu vân tay của mọi file nguồn, để biết đã gom lại chưa mà không cần terser."""
     goc=(root/'goc.html').read_text();h=hashlib.sha256(goc.encode()+pathlib.Path(__file__).read_bytes())
-    for f in S.findall(goc)+L.findall(goc):h.update((choi/f).read_bytes())
+    for f in S.findall(goc)+L.findall(goc)+['mat-xanh1476.js']:h.update((choi/f).read_bytes())
     return h.hexdigest()
 def cum(t,rx):
     """Các thẻ đứng liền nhau -> [(đầu, cuối, [tên file])]"""
