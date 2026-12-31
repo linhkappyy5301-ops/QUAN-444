@@ -6637,16 +6637,16 @@ background:linear-gradient(0deg,#0e1a13e5,#10181152 72%,transparent),var(--act-p
 }
 #ben444[data-view=river] nav :is(button),#ben444[data-view=river] .case444 button,
 #ben444[data-view=garden][data-farm-art=industrial] :is(.gh444,.farmHop,.gardentools) button:not(.stationB){
-font-family:var(--act-copy)!important;background:var(--act-ticket) center/100% 100% no-repeat!important;
-color:#f3dfb5!important;border-color:transparent!important;border-radius:0!important;
+font-family:var(--act-copy)!important;background:none!important;border:1px solid transparent!important;border-image:var(--act-ticket) 0 16 fill/0 13px stretch!important;
+color:#f3dfb5!important;border-radius:0!important;
 text-shadow:0 1px 2px #080a06!important;box-shadow:none!important;
 }
 #ben444[data-view=river] nav [data-ben=reel],#ben444[data-view=river] .case444 [data-ben=buy]:enabled{
-background:var(--act-red) center/100% 100% no-repeat!important;color:#ffedc6!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--act-red) 0 34 fill/0 10px stretch!important;color:#ffedc6!important;
 }
 #ben444[data-view=river] nav [data-ben=bait],#ben444[data-view=garden][data-farm-art=industrial] .gardentools [data-ben=do],
 #ben444[data-view=garden][data-farm-art=industrial] .gh444 [data-ben=focus]{
-background:var(--act-green) center/100% 100% no-repeat!important;color:#e4ffc6!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--act-green) 0 34 fill/0 10px stretch!important;color:#e4ffc6!important;
 }
 #ben444[data-view=river] nav.north444 strong,#ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong{
 font-family:var(--act-brush)!important;color:#ffe0a4!important;text-shadow:0 2px #16170e!important;
@@ -6668,10 +6668,10 @@ background:var(--act-plate) center/100% 100% no-repeat!important;border-bottom:1
 }
 #ben444:not([data-view=garden]):not([data-view=river]) .benSheet :is(section,footer) button,
 #farmSpecies444[open] :is(header,footer) button{
-background:var(--act-ticket) center/100% 100% no-repeat!important;border-color:transparent!important;color:#f7e0b2!important;font-family:var(--act-copy)!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--act-ticket) 0 16 fill/0 13px stretch!important;color:#f7e0b2!important;font-family:var(--act-copy)!important;
 }
 #ben444:not([data-view=garden]):not([data-view=river]) .benSheet button.primary{
-background:var(--act-red) center/100% 100% no-repeat!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--act-red) 0 34 fill/0 10px stretch!important;
 }
 #farmSpecies444[open] .farmChoice444{
 background:url(../tieu-ban-chien/asset/khung/khung-sat.webp) center/100% 100% no-repeat,linear-gradient(#303022de,#171e15f2),var(--act-paper) center/180px repeat!important;
@@ -6684,27 +6684,27 @@ font-family:var(--act-copy)!important;
 background:linear-gradient(90deg,#1d1b11a8,#17251c69),var(--act-city) center/100% 100% no-repeat!important;
 box-shadow:0 1px #b7935e!important;
 }
-#do99 #do99Quest{background:var(--act-ticket) center/100% 100% no-repeat!important;border-color:transparent!important;box-shadow:none!important;}
+#do99 #do99Quest{background:none!important;border:1px solid transparent!important;border-image:var(--act-ticket) 0 16 fill/0 13px stretch!important;box-shadow:none!important;}
 #do99 #doTitle{font-family:var(--act-brush)!important;color:#f7d59e!important;}
 #do99 #doPlace{font-family:var(--act-copy)!important;color:#c8e18a!important;}
 #do99 :is(#doExit,#doMem,#doMap,#doBuild),#do99 #doPaper:not(.cityAtlas444) button{
-background:var(--act-ticket) center/100% 100% no-repeat!important;border-color:transparent!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--act-ticket) 0 16 fill/0 13px stretch!important;
 color:#f7e0b5!important;box-shadow:none!important;border-radius:0!important;
 }
 #do99 #doAct{
-background:var(--act-red) center/100% 100% no-repeat!important;border-color:transparent!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--act-red) 0 34 fill/0 10px stretch!important;
 color:#ffeac0!important;box-shadow:none!important;border-radius:0!important;
 font-family:var(--act-brush)!important;
 }
-#do99 #doTip{background:var(--act-ticket) center/100% 100% no-repeat!important;color:#e9edc9!important;font-family:var(--act-copy)!important;}
+#do99 #doTip{background:none!important;border:1px solid transparent!important;border-image:var(--act-ticket) 0 16 fill/0 13px stretch!important;color:#e9edc9!important;font-family:var(--act-copy)!important;}
 #do99 #doPaper:not(.cityAtlas444),#do99 #doLines{
 background:linear-gradient(148deg,#2a1a10ea,#172217f4),var(--act-paper) center/320px repeat!important;
 border:1px solid #b78d59!important;box-shadow:inset 0 0 0 2px #11150e,inset 0 0 0 3px #8f6743,0 10px 36px #000b!important;
 }
 #do99 #doPaper:not(.cityAtlas444) h2,#do99 #doWho{font-family:var(--act-brush)!important;color:#ffe0a4!important;}
 #do99 #doPaper:not(.cityAtlas444) :is(p,small,button),#do99 #doLines p{font-family:var(--act-copy)!important;color:#eee0c1!important;}
-#do99 #doPaper:not(.cityAtlas444) button:first-child:not([data-note]):not([data-do=back]){background:var(--act-red) center/100% 100% no-repeat!important;}
-#do99 #doPaper:not(.cityAtlas444) button[data-do=back]{color:#e1eeb0!important;background:var(--act-ticket) center/100% 100% no-repeat!important;}
+#do99 #doPaper:not(.cityAtlas444) button:first-child:not([data-note]):not([data-do=back]){background:none!important;border:1px solid transparent!important;border-image:var(--act-red) 0 34 fill/0 10px stretch!important;}
+#do99 #doPaper:not(.cityAtlas444) button[data-do=back]{color:#e1eeb0!important;background:none!important;border:1px solid transparent!important;border-image:var(--act-ticket) 0 16 fill/0 13px stretch!important;}
 #do99 #doStick{
 background:url(assets/ui/ring.svg) center/100% 100% no-repeat,radial-gradient(circle,#493b226e,#1018109e)!important;
 box-shadow:0 0 0 1px #c2a574,inset 0 0 0 4px #160e08b0!important;
@@ -6775,8 +6775,8 @@ body:not(.ui57-contrast) #dialog:has(#room57) :is(#hqDock78 button,#hqBag,#hqCar
 body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .deskBack444,
 body:not(.ui57-contrast) :is(#doi75,.book1392) :is(.turn1392 button,.ready75,#ready792),
 body:not(.ui57-contrast) :is(#hd78guide,#hd78quick,#new444,#dan144) :is(button,.routeCall444) {
-background:var(--qm-iron) center/100% 100% no-repeat!important;
-color:var(--qm-ink)!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--qm-iron) 0 100 fill/0 21px stretch!important;
+color:var(--qm-ink)!important;border-radius:0!important;box-shadow:none!important;
 text-shadow:0 1px 1px #200a03,0 1px 2px #090603!important;clip-path:none!important;
 }
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 #start,
@@ -6784,21 +6784,21 @@ body:not(.ui57-contrast) #life72 .home86 .quick997 button:first-child,
 body:not(.ui57-contrast) #dialog:has(#room57) #hqMissions,
 body:not(.ui57-contrast) :is(#doi75,.book1392) :is(.ready75,#ready792),
 body:not(.ui57-contrast) :is(#hd78guide,#new444,#dan144) :is(.routeCall444,.routePrimary444,.hot144) {
-background:var(--qm-green) center/100% 100% no-repeat!important;color:#fff0bd!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--qm-green) 0 34 fill/0 10px stretch!important;color:#fff0bd!important;
 }
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 .fieldSides444 button,
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 :is(#hubTitle444,#jobsTitle444),
 body:not(.ui57-contrast) #life72 .home86 #menu143 button[data-life=tbc144]{
-background:var(--qm-red) center/100% 100% no-repeat!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--qm-red) 0 34 fill/0 10px stretch!important;
 }
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button.fieldChoice444 .brand12 {
 color:#ffeabe!important;inset:auto auto auto 5%!important;filter:drop-shadow(0 1px #201008)!important;
 }
 body:not(.ui57-contrast):not(.keyboard59) #titleScreen.fieldMenu444 #nav57 button:focus-visible{outline:none!important}
-body:not(.ui57-contrast) #titleScreen.fieldMenu444 #share98{background:var(--qm-iron) center/100% 100% no-repeat!important;clip-path:none!important;color:#f9dfae!important}
+body:not(.ui57-contrast) #titleScreen.fieldMenu444 #share98{background:none!important;border:1px solid transparent!important;border-image:var(--qm-iron) 0 100 fill/0 21px stretch!important;clip-path:none!important;color:#f9dfae!important}
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #prefs57 {background:var(--qm-dial) center/100% 100% no-repeat!important;color:#f9dfae!important}
 body:not(.ui57-contrast) #life72 .home86 :is(#compass991,#clock25,.exitIsland72) {
-background:var(--qm-iron) center/100% 100% no-repeat!important;color:#f9dfae!important;border-color:transparent!important;
+background:none!important;border:1px solid transparent!important;border-image:var(--qm-iron) 0 100 fill/0 21px stretch!important;color:#f9dfae!important;
 }
 body:not(.ui57-contrast) #life72 .home86 .dock92 button {
 background:var(--qm-stock)!important;border-color:#97734d!important;

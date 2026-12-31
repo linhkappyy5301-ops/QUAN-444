@@ -290,7 +290,7 @@
    return old.call(this,c,rig,opt,lead);
   },old));
   patch(G.QStreet99,'frame',old=>function(canvas,g){
-   const c=canvas?.getContext?.('2d',{alpha:false,willReadFrequently:true});
+   const c=canvas?.getContext?.('2d',{alpha:false});
    return scope(c,g?.clock,old,this,arguments);
   });
   if(G.MutationObserver&&D.body&&D.defaultView){

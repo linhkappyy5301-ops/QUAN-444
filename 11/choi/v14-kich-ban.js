@@ -101,7 +101,7 @@
    refresh();
  }
  G.Q14KichBan=Object.freeze({goi});
- G.Q14Story=Object.freeze({begin,tick,contract,skipIntro(skipped=false){seen=true;if(skipped)skippedOpening=true},get skippedOpening(){return skippedOpening},
+ G.Q14Story=Object.freeze({begin,tick,contract,skipIntro(skipped=false){seen=true;if(skipped)skippedOpening=true;else G.QDanDuong?.all()},get skippedOpening(){return skippedOpening},
    get pending22(){return !!armed&&armed===ldContract},get active(){return !!focus||!!G.Q25Lines?.active||!!G.Q25Campaign?.active}, get rescued(){return trial==='gate'||(G.Q25Campaign?G.Q25Campaign.gateReady():helped)},
    get won(){return won||!!G.Q25Campaign?.gateDone()},get clears(){return cleared},get previewing(){return !!trial},
    preview(key,done){

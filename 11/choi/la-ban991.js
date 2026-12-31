@@ -18,7 +18,9 @@
  function checkpoint(v){phase=v;put(key,v)}
  function skip(){checkpoint('done');mode991='intro'}
  function list(){
-  const result=G.QPlan991?.list()||[];
+  const result=[...(G.QPlan991?.list()||[])],mine=G.QDan144?.task?.();
+  // An explorer sees the next place to unlock first; the story waits below.
+  if(mine){const at=result.findIndex(o=>o.id==='story');if(at>=0)result.push(...result.splice(at,1));result.unshift(mine)}
   if(!result.length)result.push({id:'go',title:'Săn dị thể',advice:'Mở bảng và chọn một kèo săn.',progress:'Đảo 444',action:'mission',cta:'Nhận kèo'});
   if(pinned&&!result.some(o=>o.id===pinned)){pinned='';put(pinKey,'')}
   return result;
@@ -42,6 +44,7 @@
  popup.oncancel=()=>{if(current?.isConnected)showCard(current)};
  function goTo(t){
   leavePopup();
+  if(t.action?.startsWith('kham:')){G.QDan144.run(t.action.slice(5));return}
   if(G.QPlan991.follow?.(t))return;
   if(!current?.isConnected)return;
   const act=t.action,nav=cmd=>current.querySelector('[data-life="'+cmd+'"]');
@@ -140,6 +143,9 @@
  }
  // The island walkthrough is separate from the training button beside it.
  function walk(){mode991='after';G.Q78Tour.start()}
- G.QCompass991=Object.freeze({mount,steps,skip,walk});
+ const home=()=>isle.open&&isle.querySelector('.home86');
+ function go(t){const root=home();if(root){current=root;goTo(t)}}
+ function refresh(){const root=home();if(root){showCard(root);G.QDan144?.hint(root)}}
+ G.QCompass991=Object.freeze({mount,steps,skip,walk,go,refresh});
  if(isle.open)mount(isle.querySelector('.home86'));
 })();

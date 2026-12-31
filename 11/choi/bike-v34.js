@@ -235,7 +235,7 @@ function bike(ctx,images,{form='quai',face=1,roll=0,t=0,steer=0,speed=0,still=fa
  let a=[pivot[0]+(r.shoulder[0]-r.bx)*cos(tilt)-(r.shoulder[1]-r.by)*sin(tilt),h+(r.shoulder[0]-r.bx)*sin(tilt)+(r.shoulder[1]-r.by)*cos(tilt)];
  at(...pivot,tilt,()=>{
  c.translate(-r.bx,-r.by);
- at(r.bx-54,184,.3*speed+.06*sin(t*6),()=>{c.translate(54-r.bx,-184);part(r,r.flap)});
+ at(r.bx-54,184,.3*speed+.06*sin(t*8),()=>{c.translate(54-r.bx,-184);part(r,r.flap)});
  part(r,r.collar);
  at(...r.neck,-tilt*.7+.012*sin(t*4),()=>{c.translate(-r.neck[0],-r.neck[1]);part(r,r.head)})
  });

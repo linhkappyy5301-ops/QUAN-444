@@ -312,7 +312,7 @@
  }
  function walk(stage=s.stage){
   s.stage=stage;cast();ship.cast();set('walk');hints();
-  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?'Quái Lê Duy · Lái xe bằng cần hoặc WASD · Chạm điểm đến':'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
+  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(touch()?'Kéo cần để lái · Chạm điểm đến':'Quái Lê Duy · Lái xe bằng cần hoặc WASD · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
   $('doPlace').textContent=stamp();$('doTitle').textContent=g.goal.title;
   $('doCount').textContent=count()+' / 3';
   $('do99Quest').setAttribute('aria-label',g.goal.title);
@@ -651,7 +651,10 @@
   if(ship.active()){ship.step(ox,oz);if(g.view!=='walk')return}
   if(g.longMount&&(Math.abs(h.x)>=878||!G.Q444LongMachDraft?.owned()||g.ride||ship.active())){g.longMount=false;g.cut=true}
   if(roadAtEdge(x))return;
-  if(Math.abs(x)>.07)h.dir=x>=0?1:-1;
+  // A thumb pushing straight up wobbles sideways. Turn around only on a clear
+  // sideways push, otherwise the hero and the camera flip back and forth.
+  const across=x/Math.max(1e-6,Math.hypot(x,z));
+  if(Math.abs(across)>(across*h.dir<0?.34:.07))h.dir=x>=0?1:-1;
   h.running=Math.abs(h.x-ox)+Math.abs(h.z-oz)>.001;
   if(h.running&&!s.streetLearn&&!ship.active()){s.streetLearn=1;hints();save()}
   if(h.running&&g.clock>nextStep){nextStep=g.clock+.218;fx('step')}
@@ -796,7 +799,7 @@
  G.QDo99=Object.freeze({enter,close,openBuild,releaseInput:stop,onResult,invitation,
   firstClue:()=>G.Q72Life.clue99(),get active(){return active()},get riding(){return active()&&!!g.ride},
   get position(){return {x:h.x,y:h.z,z:h.z,zone:[1,3,3,0,2][g.zone],walking:h.running,remaining:g.dest?1:0}},
-  get state(){return active()?{stage:s.stage,view:g.view,area:g.zone,found:s.found,hero:h.id,longMount:!!g.longMount}:read()},
+  get state(){return active()?{stage:s.stage,view:g.view,area:g.zone,found:s.found,hero:h.id,dir:h.dir,longMount:!!g.longMount}:read()},
   encounter:()=>G.QRun99?.encounter()||null
  });
  for(const k of ['keydown','keyup'])G.addEventListener(k,keyboard,true);

@@ -829,10 +829,12 @@ drawEnemy=(ctx,kind,x,y,h,dir=-1,t=0,action="idle",progress=0)=>{
 /* Chuyến đò 0 giờ • perspective stage and choreography */
 function makeStage(canvas) {
 'use strict';
-let c=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+// Never willReadFrequently here: it moves the whole street onto the CPU, which
+// is what made the picture stutter on phones. Nothing reads these pixels back.
+let c=canvas.getContext('2d',{alpha:false});
 const sin=Math.sin, cos=Math.cos, pi=Math.PI, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,f)=>a+(b-a)*f;
-function bitmap(w,h,paint){
- let b=document.createElement('canvas');b.width=w;b.height=h;paint(b.getContext('2d',{willReadFrequently:true}));return b
+function bitmap(w,h,paint,read=false){
+ let b=document.createElement('canvas');b.width=w;b.height=h;paint(b.getContext('2d',{willReadFrequently:read}));return b
 }
 const props=[[149,8,310,498],[557,4,428,487],[1006,70,526,391],[20,571,508,425],[610,519,286,497],[1014,516,513,501]].map(([x,y,w,h])=>bitmap(w,h,d=>d.drawImage(pics[3],x,y,w,h,0,0,w,h)));
 props.push(...streetProps.slice(0,8));
@@ -873,7 +875,7 @@ const layouts=[
 ];
 const screen=c;
 let cacheKey='',cache=null,slow=0,total=0,low=false;
-let W=1280,H=720,ratio=1,t=0,camX=0,zoom=1,anchor=500;
+let lead=0,W=1280,H=720,ratio=1,t=0,camX=0,zoom=1,anchor=500;
 let area,zone,day,g,portrait,view,hero,short,plane,objects,spots=[],lastArea=-1;
 let wheel=0,turnBike=0;
 let sw=0,sh=0,dpr=0,reduce=false,cycle=0,hx=0,hz=0,lastHero=-1;
@@ -896,8 +898,12 @@ function size(){
  canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
 }
 function camera(dt){
- const u=1-Math.exp(-dt*4.55);
- let x=hero.x+(reduce?0:hero.dir*Math.min(59,W*.077)),z=portrait?1.13:1.015,y=H*(portrait?.615:.662)-hero.z*.195;
+ const u=1-Math.exp(-dt*4.55),cutNow=lastArea!==zone||g.cut||lastHero!==hero.id;
+ // The look-ahead follows a turn slowly, so a quick change of facing does
+ // not throw the whole street sideways.
+ const ahead=reduce?0:hero.dir*Math.min(59,W*.077);
+ lead=cutNow?ahead:mix(lead,ahead,1-Math.exp(-dt*2.1));
+ let x=hero.x+lead,z=portrait?1.13:1.015,y=H*(portrait?.615:.662)-hero.z*.195;
  if(view==='intro'&&!reduce){
   const u=clamp(g.intro/2.5,0,1);x=hero.x+210*(1-u)**2;z=.89+.125*u;y=H*(.78-.118*u)
  }else if(g.longMount&&view==='walk'){z=Math.min(z,portrait?.91:.98);y=H*(portrait?.63:.66)-hero.z*.195;}else if(view==='talk'){
@@ -906,7 +912,7 @@ function camera(dt){
   z=Math.min(reduce?1.05:portrait?1.2:1.48,W*.76/Math.max(1,Math.abs(hero.x-at.x)));
   y=H*(portrait?.568:.61)-.5*(at.z+hero.z)*.405;
  }
- const cut=lastArea!==zone||g.cut||lastHero!==hero.id;
+ const cut=cutNow;
  if(cut){cycle=0}
  else if(hero.running)cycle=(cycle+Math.min(44,Math.hypot(hero.x-hx,hero.z-hz))/(window.V10Pho?.stride||146))%1;
  if(g.ride&&!cut&&hero.running){
@@ -1263,12 +1269,36 @@ function inkLayer(id,html){
   svg.removeAttribute('style');
   const [,,w,h]=svg.getAttribute('viewBox').split(' ');
   svg.setAttribute('width',w);svg.setAttribute('height',h);
-  const im=new Image();
+  // An SVG used as a picture cannot load the game's lettering and falls back
+  // to a serif. Lift the words out and paint them with the street typeface.
+  svg.style.cssText='position:fixed;left:-9999px;top:0;width:'+w+'px;height:'+h+'px';
+  document.body.append(svg);
+  const words=[...svg.querySelectorAll('text')].map(n=>{
+   const m=n.getCTM(),word={m:[m.a,m.b,m.c,m.d,m.e,m.f],x:+n.getAttribute('x')||0,y:+n.getAttribute('y')||0,
+    size:parseFloat(n.getAttribute('font-size'))||30,fill:n.getAttribute('fill')||'#fff3d9',text:n.textContent.trim()};
+   n.remove();return word;
+  });
+  svg.remove();svg.removeAttribute('style');
+  const im=new Image(),layer={im,words,w:+w,h:+h,art:null};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
-  inkLayers.set(id,im);
+  inkLayers.set(id,layer);
  }
- const im=inkLayers.get(id);
- return im?.naturalWidth?im:null;
+ const layer=inkLayers.get(id);
+ if(!layer)return null;
+ if(layer.art)return layer.art;
+ if(!layer.im.naturalWidth)return null;
+ const art=bitmap(layer.w,layer.h,d=>{
+  d.drawImage(layer.im,0,0,layer.w,layer.h);d.textAlign='center';
+  for(const n of layer.words){
+   d.save();d.transform(...n.m);d.fillStyle=n.fill;d.font=n.size+'px '+streetFont;
+   d.fillText(n.text,n.x,n.y);d.restore();
+  }
+ });
+ art.naturalWidth=layer.w;art.naturalHeight=layer.h;
+ // Keep the lettering only once its font has arrived.
+ if(!document.fonts||document.fonts.check('30px '+streetFont,'CƠM SƯỜN'))layer.art=art;
+ else document.fonts.load('30px '+streetFont,'CƠM SƯỜN').catch(()=>{});
+ return art;
 }
 const streetFont=getComputedStyle(document.body).getPropertyValue('--press444').trim()||'QUI,sans-serif';
 // Brass emblems distinguish the services that reuse a common building shell.
@@ -1595,7 +1625,7 @@ function scenery(){
  if(!reusable){paint();return}
  if(key!==cacheKey){
   if(!cache){cache=document.createElement('canvas');cache.width=canvas.width;cache.height=canvas.height}
-  c=cache.getContext('2d',{alpha:false,willReadFrequently:true});
+  c=cache.getContext('2d',{alpha:false});
   c.setTransform(ratio,0,0,ratio,0,0);paint();c=screen;cacheKey=key;
  }
  // Same backing size; do not resample again at a fractional device ratio.
@@ -1611,9 +1641,10 @@ function drawRide(p,height,passenger){
  return true;
 }
 function frame(state,dt){
- if(!low&&dt>0&&total<24){
-  total++;slow+=dt>.043?1:0;
-  if(total===24&&slow>11){low=true;sw=0}
+ // The first frames decode and upload art; judge the phone after that.
+ if(!low&&dt>0&&total<70){
+  total++;slow+=total>30&&dt>.043?1:0;
+  if(total===70&&slow>22){low=true;sw=0}
  }
  size();
  g=state;view=g.view;area=g.area;zone=g.zone??area;day=!!g.day;hero=g.hero;spots=[];
@@ -1649,7 +1680,7 @@ function frame(state,dt){
   if(s.marker!=='passage'||!s.road)continue;
   // Physical sign stands along the far sidewalk, well above the 132-unit
   // human silhouette. Navigation target remains on the existing road edge.
-  const sign=s.sign||Math.sign(s.x),base=project(s.x-sign*82,-224),k=base.k;
+  const sign=s.sign||Math.sign(s.x),base=project(s.x-sign*14,-224),k=base.k;
   if(base.x<-95*k||base.x>W+95*k)continue;
   const px=base.x,py=base.y-166*k;
   c.save();c.translate(px,base.y);c.scale(k,k);

@@ -600,7 +600,7 @@
    change(el('reel'),phase==='walk'?'Ném':target?'Kéo':'Rê');
    const hint=t<until?caption:phase==='walk'&&zone===0&&t%12>6?'A/D hoặc ❮ ❯ để đi · Mạn ghe và chân đèn ở bên phải.':snag?'Vướng cọc! Nhả dây, đi ngang để gỡ.':tension>.60?'Dây sắp đứt · nhả tay, đi theo cá!':target?'Cá cắn! Giữ Kéo hoặc Space. Dây đỏ thì nhả.':
     phase==='walk'&&visitor&&Math.abs(hero.x-gx)<108?visitor.name+' · Thả '+(night?'tép bạc':'cơm nguội')+' sát vòng nước để dụ cá.':
-    phase==='walk'?(zone===2&&(!night||o.level<2)?'Cá bóng kính chỉ hiện ban đêm · cần 3 cá.':zone===1&&!bait?'Cá đèn thích tép bạc. Đổi mồi dưới bến.':zone===0&&!bait?'Chạm nước để ném · Hoặc ngắm bằng phím mũi tên, ném bằng Space.':'Chạm nước để ném · A/D đi, ↑↓←→ ngắm, Space ném.'):
+    phase==='walk'?(zone===2&&(!night||o.level<2)?'Cá bóng kính chỉ hiện ban đêm · cần 3 cá.':zone===1&&!bait?'Cá đèn thích tép bạc. Đổi mồi dưới bến.':zone===0&&!bait?(matchMedia('(pointer:coarse)').matches?'Chạm mặt nước để ném câu.':'Chạm nước để ném · Hoặc ngắm bằng phím mũi tên, ném bằng Space.'):'Chạm nước để ném · A/D đi, ↑↓←→ ngắm, Space ném.'):
     phase==='drift'&&bait===2&&lure.z<140?'Mồi đèn cần nước sâu · Ném xa bờ hơn.':phase==='flight'?'Mồi đang bay…':'Chờ cá đớp. Giữ Rê để kéo mồi lại gần.';
    if(note.textContent!==hint)note.textContent=hint;
    note.classList.toggle('danger',!!snag||tension>.60);

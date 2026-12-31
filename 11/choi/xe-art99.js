@@ -194,12 +194,15 @@ function pose(form,t,moving,phase=t*8,steer=0){
 }
 // V3.4 art candidate is isolated behind the same game geometry contract; keep civilian art unchanged.
 const v34Cache=new Map();
-function v34(form,t,moving,phase=t*8,steer=0){
- const n=moving?1+Math.floor(phase*4/Math.PI)%8:0,key=form+n+":"+steer;
+// Sixteen wheel positions; the rider's sway completes whole cycles over one
+// turn, so the last picture meets the first without a jump.
+function v34(form,t,moving,phase=t*8){
+ const n=moving?1+Math.floor(phase*8/Math.PI)%16:0,key=form+n;
  if(v34Cache.has(key))return v34Cache.get(key);
  const cv=document.createElement('canvas');cv.width=460;cv.height=330;const ctx=cv.getContext('2d');ctx.scale(.5,.5);
- window.QBikeV34.bike(ctx,atlas,{form,t:n/10,steer,roll:(n-1)*Math.PI/4,speed:+moving,still:!moving});v34Cache.set(key,cv);return cv;
+ window.QBikeV34.bike(ctx,atlas,{form,t:(n-1)*Math.PI/32,steer:0,roll:(n-1)*Math.PI/8,speed:+moving,still:!moving});v34Cache.set(key,cv);return cv;
 }
+let lean=0,leanAt=0;
 window.QBikeArt444={
  prepareQuai(){load();return atlas.quai.decode()},
  preview(img,form){
@@ -215,7 +218,11 @@ window.QBikeArt444={
   const geo=window.QBike99.geometry,k=height/geo.referenceHeight
   ctx.save();ctx.translate(x,y);ctx.scale(face*k,k)
   if(passenger!=null)window.V10Residents.draw(ctx,-204,-154,389,passenger,t,false,1,'ngoi')
-  ctx.drawImage(v34(form,t,!!speed&&!reduce,wheel,reduce?0:turnBike),-geo.anchor[0],-geo.anchor[1],920,660)
+  // Lean eases in and out about the tyres instead of snapping between three poses.
+  const gone=t-leanAt;leanAt=t;
+  lean=reduce||gone<0||gone>.5?0:lean+((turnBike||0)-lean)*(1-Math.exp(-gone*7));
+  ctx.transform(1,0,-.065*lean,1,0,0);
+  ctx.drawImage(v34(form,t,!!speed&&!reduce,wheel),-geo.anchor[0],-geo.anchor[1],920,660)
   ctx.restore();return true
  },
  civilian(ctx,{index,t}){

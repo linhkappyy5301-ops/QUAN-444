@@ -170,3 +170,134 @@ transform:none!important;opacity:.95!important;
 }
 }
 
+
+@layer qmenu1464 {
+html body:not(#v1473) #dan144[open]{
+height:min(680px,calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+}
+html body:not(#v1473) #dan144 section{flex:1 1 auto!important;padding-bottom:16px!important}
+html body:not(#v1473) #dan144 nav{gap:6px!important}
+html body:not(#v1473) #dan144 nav button{padding:5px 8px!important;line-height:1.2!important;outline-offset:-6px!important;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 12px stretch!important;color:#dcc59b!important}
+html body:not(#v1473) #dan144 nav button[aria-pressed=true],html body:not(#v1473) #dan144 .path1473 button[aria-pressed=true]{
+border-image:url(../tieu-ban-chien/asset/khung/nut-do.webp) 0 34 fill/0 10px stretch!important;color:#ffefc8!important}
+html body:not(#v1473) #dan144 .links144{display:grid!important;gap:6px!important}
+html body:not(#v1473) #dan144 .links144 button,html body:not(#v1473) #dan144 .wayStory442{
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 13px stretch!important;
+box-sizing:border-box!important;min-height:58px!important;padding:9px 20px!important;gap:10px!important;
+display:flex!important;align-items:center!important;justify-content:space-between!important;text-align:left!important}
+html body:not(#v1473) #dan144 .wayStory442{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important}
+html body:not(#v1473) #dan144 .links144 button>span{flex:1 1 0!important;min-width:0!important;display:block!important}
+html body:not(#v1473) #dan144 .links144 :is(b,small){display:block!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.32!important}
+html body:not(#v1473) #dan144 .links144 b{color:#ffe9bd!important}
+html body:not(#v1473) #dan144 .links144 small{color:#d9c59d!important;margin-top:2px!important}
+html body:not(#v1473) #dan144 .links144 em{flex:0 1 auto!important;max-width:33%!important;font-style:normal!important;color:#cfe58d!important;text-align:right!important;font-size:.88em!important;line-height:1.25!important}
+html body:not(#v1473) #dan144 .row144 button{padding:7px 14px!important;line-height:1.25!important;min-width:0!important}
+html body:not(#v1473) #dan144 .row144{gap:8px!important}
+html body:not(#v1473) #dan144 :is(.trio144,.learn144) button{
+border-image:none!important;background:url(../tieu-ban-chien/asset/khung/tam.webp) center/100% 100% no-repeat!important;
+padding:12px 10px 11px!important;gap:3px!important;min-width:0!important}
+html body:not(#v1473) #dan144 :is(.trio144,.learn144){gap:8px!important}
+html body:not(#v1473) #dan144 :is(.trio144,.learn144) :is(b,small){line-height:1.25!important;text-align:center!important}
+html body:not(#v1473) #dan144 details{padding:0!important}
+html body:not(#v1473) #dan144 details p{line-height:1.4!important}
+html body:not(#v1473) #dan144 .path1473{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+html body:not(#v1473) #dan144 .path1473 button{min-height:44px!important;padding:5px 14px!important;line-height:1.2!important;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 12px stretch!important;color:#dcc59b!important}
+html body:not(#v1473) #dan144 .road1473{width:100%!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;
+gap:14px!important;align-items:center!important;text-align:left!important;padding:14px 18px!important;min-height:132px!important;
+border:1px solid transparent!important;border-image:url(../tieu-ban-chien/asset/khung/tam.webp) 30 fill/20px stretch!important;background:none!important}
+html body:not(#v1473) #dan144 .road1473 img{width:84px!important;height:96px!important;object-fit:cover!important;object-position:50% 12%!important;border:0!important;display:block!important}
+html body:not(#v1473) #dan144 .road1473 b{display:block!important;font-size:1.16em!important;line-height:1.3!important;color:#ffe3a6!important}
+html body:not(#v1473) #dan144 .road1473 small{display:block!important;margin-top:5px!important;line-height:1.4!important;color:#e4d2ad!important}
+html body:not(#v1473) #dan144 .next1473{padding:12px 14px 14px!important}
+html body:not(#v1473) #dan144 .next1473>small{color:#e9bc73!important}
+html body:not(#v1473) #dan144 .next1473 h3{line-height:1.3!important;margin:3px 0!important}
+html body:not(#v1473) #dan144 .next1473 p{margin:0 0 10px!important;line-height:1.4!important}
+html body:not(#v1473) #dan144 .next1473>.hot144{width:100%!important;min-height:48px!important}
+html body:not(#v1473) #dan144 .group1473 summary{display:grid!important;grid-template-columns:minmax(0,1fr) 74px auto!important;gap:10px!important;align-items:center!important;
+min-height:44px!important;border-bottom:1px solid #725537!important;padding:4px 6px!important;list-style:none!important;color:#f3d79f!important}
+html body:not(#v1473) #dan144 .group1473 summary::-webkit-details-marker{display:none!important}
+html body:not(#v1473) #dan144 .group1473 summary strong{min-width:3.1em!important;text-align:right!important;color:#cfe58d!important}
+html body:not(#v1473) #dan144 .group1473 summary>span::before{content:'▸ ';color:#d8a76b}
+html body:not(#v1473) #dan144 .group1473[open] summary>span::before{content:'▾ '}
+html body:not(#v1473) #dan144 .bar1473{display:block!important;height:7px!important;background:#0d0b08!important;border:1px solid #7b5a36!important}
+html body:not(#v1473) #dan144 .bar1473>i{display:block!important;height:100%!important;background:#9fbf4a!important}
+html body:not(#v1473) #dan144 .group1473>p{padding:7px 6px!important}
+@media(max-height:480px) and (orientation:landscape){
+html body:not(#v1473) #dan144 section{padding-bottom:10px!important}
+html body:not(#v1473) #dan144 .road1473{min-height:0!important;padding:10px 16px!important}
+html body:not(#v1473) #dan144 .road1473 img{height:72px!important}
+}
+html body:not(#v1473) #do99 #do99Quest{padding:6px 18px 6px 19px!important}
+html body:not(#v1473) #do99 #doTip{padding:7px 18px!important}
+html body:not(#v1473) #do99 :is(#doBuild,#doMap){padding-inline:14px!important}
+html body:not(#v1473) #do99 #doAct{padding:10px 18px!important}
+html body:not(#v1473) #do99 #doPaper:not(.cityAtlas444) button{padding:9px 22px!important}
+html body:not(#v1473) #do99 #doPaper:not(.cityAtlas444) button[data-note]{padding-inline:12px!important}
+}
+#life72 .home86 .mu1473{filter:grayscale(.8) brightness(.62)!important;opacity:.62!important}
+#life72 .home86 .mu1473 :is(strong,small,b){color:transparent!important;text-shadow:none!important}
+#life72 .home86 .map87 .mu1473 strong{visibility:hidden!important}
+#life72 .home86 .mu1473 .disc72 :is(svg,img){visibility:hidden!important}
+#life72 .home86 .map87 .mu1473 .disc72::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;font:400 22px/1 ButDe444,BangDo444,sans-serif;color:#f3d79f}
+#life72 .home86 .map87 .mu1473 .disc72{position:relative}
+#life72 .home86 .moi1473{animation:hien1473 .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes hien1473{0%{scale:.4;filter:brightness(2.4)}100%{scale:1;filter:none}}
+#app .cho1473{visibility:hidden!important;pointer-events:none!important}
+#app .ra1473{animation:hien1473 .55s cubic-bezier(.2,1.6,.4,1) both}
+.chi1473{position:absolute;inset:0;z-index:90;overflow:hidden;touch-action:manipulation}
+.chi1473 .lo1473{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);translate:-50% -50%;border-radius:14px;
+box-shadow:0 0 0 200vmax #090604d1,inset 0 0 0 2px #ffe0a1,inset 0 0 16px #ffb75f;animation:tim1473 .45s ease-out both}
+.chi1473 .nen1473{position:absolute;inset:0;background:#090604d1}
+@keyframes tim1473{0%{scale:5;opacity:0}100%{scale:1;opacity:1}}
+.chi1473 section{position:absolute;left:50%;translate:-50% 0;width:min(94%,520px);box-sizing:border-box;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px 12px;align-items:end;animation:noi1473 .35s .12s ease-out both}
+.chi1473.duoi1473 section{bottom:max(18px,env(safe-area-inset-bottom))}
+.chi1473.tren1473 section{top:calc(18px + env(safe-area-inset-top))}
+@keyframes noi1473{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+.chi1473 .mat1473{width:84px;height:104px;display:block;background:50% 10%/cover no-repeat;filter:drop-shadow(0 3px 0 #0c0704)}
+.chi1473 .mat1473.sau1473{height:84px;background-size:400% 200%;background-position:0 0;image-rendering:pixelated;border:2px solid #7d603d;background-color:#0b120c;box-sizing:border-box}
+.chi1473 .loi1473{position:relative;background:#f5e7c4;color:#2a1a10;border:2px solid #1a110b;border-radius:10px;padding:10px 14px 12px;box-shadow:0 4px 0 #0c0704;text-align:left}
+.chi1473 .loi1473::before{content:'';position:absolute;left:-13px;bottom:22px;border:7px solid transparent;border-right-color:#f5e7c4;border-left-width:0;border-right-width:13px}
+.chi1473 .loi1473 small{display:block;font:400 14px/1.3 BangDo444,sans-serif;color:#a5351e}
+.chi1473 .loi1473 h3{margin:1px 0 3px;font:400 22px/1.3 ButDe444,BangDo444,sans-serif;color:#2a1a10}
+.chi1473 .loi1473 p{margin:0;font:400 17px/1.4 BangDo444,sans-serif;color:#2a1a10;text-wrap:pretty}
+.chi1473 footer{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+.chi1473 footer button{min-height:50px;box-sizing:border-box;padding:8px 18px;border:1px solid transparent;background:none;color:#f7e0b5;font:400 17px/1.25 BangDo444,sans-serif;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 13px stretch;touch-action:manipulation}
+.chi1473 footer button.chinh1473{color:#fff4c9;border-image:url(../tieu-ban-chien/asset/khung/nut-xanh.webp) 0 34 fill/0 11px stretch}
+.chi1473 footer button:active{filter:brightness(1.2)}
+@media(max-height:440px) and (orientation:landscape){.chi1473 section{grid-template-columns:64px minmax(0,1fr) 150px;gap:8px;width:min(94%,640px)}.chi1473 .mat1473{width:64px;height:78px}.chi1473 .mat1473.sau1473{height:64px}.chi1473 footer{grid-column:auto;grid-template-columns:1fr}.chi1473 footer button{min-height:44px;padding-inline:14px}.chi1473 footer .chinh1473{order:-1}}
+@media(prefers-reduced-motion:reduce){.chi1473 *,#app .ra1473,#life72 .home86 .moi1473{animation:none!important}}
+body.ui57-still .chi1473 *,body.ui57-still #life72 .home86 .moi1473{animation:none!important}
+@layer qmenu1464{
+html body:not(#v1473) .chi1473 .loi1473 small{color:#a5351e!important}
+html body:not(#v1473) .chi1473 .loi1473 :is(h3,p){color:#2a1a10!important;text-shadow:none!important}
+html body:not(#v1473) .chi1473 footer button{background:none!important;border:1px solid transparent!important;color:#f7e0b5!important;box-shadow:none!important;outline-offset:2px!important;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 13px stretch!important}
+html body:not(#v1473) .chi1473 footer button.chinh1473{color:#fff4c9!important;border-image:url(../tieu-ban-chien/asset/khung/nut-xanh.webp) 0 34 fill/0 11px stretch!important}
+html body:not(.keyboard59):not(#v1473) .chi1473 footer button:focus{outline:0!important}
+html body:not(#v1473) #life72 .home86 .map87 .pier72.mu1473{visibility:visible!important;display:grid!important;opacity:.85!important;filter:none!important}
+html body:not(#v1473) #life72 .home86 .map87 .mu1473 .disc72::before{content:'?'!important;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;font:400 23px/1 ButDe444,BangDo444,sans-serif!important;color:#f3d79f!important;background:none!important;opacity:1!important;visibility:visible!important;transform:none!important;width:auto!important;height:auto!important}
+html body:not(#v1473) #life72 .home86 .map87 .mu1473 .disc72{position:relative!important;visibility:visible!important;opacity:1!important;border:2px solid #c9ad7c!important;border-radius:50%!important;background:#1a1510!important;width:40px!important;height:40px!important}
+}
+@layer qmenu1464{
+html body:not(#v1473) #life72 .home86 .shift72{padding-right:14px!important}
+}
+@layer qmenu1464{
+html body:not(#v1473) #life72 .home86 #clock25{padding:7px 12px 6px!important}
+html body:not(#v1473) #life72 .home86 #clock25 span{font-size:11px!important;line-height:1.15!important;letter-spacing:0!important}
+html body:not(#v1473) #life72 .home86 .dock92 [data-life=dan144] small{font-size:clamp(11px,2.9vw,13px)!important;line-height:1.15!important}
+html body:not(#v1473) #do99 #doPlace{font-size:11.5px!important;line-height:1.4!important}
+html body:not(#v1473) #dan144 .wayKicker442{font-size:12px!important}
+html body:not(#v1473) #ben444[data-view=garden][data-farm-art=industrial] .gh444>button{padding-inline:13px!important}
+html body:not(#v1473) #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{border-image-width:0 9px!important;padding:4px 9px!important}
+}
+@layer qmenu1464{
+html body:not(#v1473) #life72 .home86 #clock25{min-width:82px!important;padding:5px 10px!important;border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 11px stretch!important}
+html body:not(#v1473) #life72 .home86 #clock25 :is(span,b){display:block!important;white-space:nowrap!important;line-height:1.2!important;margin:0!important}
+@media(max-width:350px){html body:not(#v1473) #do99 #doPlace{font-size:10.5px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+html body:not(#v1473) #dan144 nav button{padding-inline:5px!important}
+html body:not(#v1473) #life72 .home86 #clock25{min-width:70px!important;padding-inline:7px!important}}
+}
+
