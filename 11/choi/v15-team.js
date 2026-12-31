@@ -688,7 +688,7 @@
   [[0,0],[.33,0],[.42,.08],[.57,.09],[.67,.05],[.76,.055],[.86,.04],[.92,0],[1,0]],
   [[0,0],[.33,0],[.41,.11],[.55,.12],[.65,.085],[.75,.08],[.86,.055],[.92,0],[1,0]]
  ];
- const bodyBufferSets=[];
+ const bodyBufferSets=[];let lastPose='';
  function bodyAmount(p,curve){
   for(let j=1;j<curve.length;j++)if(p<=curve[j][0]){
    const [x,y]=curve[j-1],[X,Y]=curve[j];return mix(y,Y,smooth((p-x)/(X-x)));
@@ -713,6 +713,20 @@
    cv.v10Inked=true;
    if(cv.width<w||cv.height<hh){cv.width=Math.max(cv.width,w);cv.height=Math.max(cv.height,hh)}
   }
+  // The wet-street reflection asks for the same pose again in the same frame.
+  // Small live figures only: close-ups may receive sharper art between calls.
+  let same='';
+  if(h<=260&&!o.actor20&&o.time!=null){
+   same=slot+'|'+pxH;for(const k in o){const v=o[k];if(k==='alpha'||k==='face')continue;if(v&&typeof v==='object'||typeof v==='function'){same='';break}same+='|'+k+v}
+   if(same&&lastPose===same){paste();return true}
+  }
+  lastPose='';
+  function paste(){
+   c.save();try{
+    c.globalAlpha*=o.alpha??1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
+    c.scale((o.face||1)<0?-1:1,1);c.drawImage(b,0,0,w,hh,-ox/scale,-oy/scale,w/scale,hh/scale);
+   }finally{c.restore()}
+  }
   const ac=a.getContext('2d'),bc=b.getContext('2d'),top=oy-pxH,meta={};
   ac.setTransform(1,0,0,1,0,0);ac.clearRect(0,0,w,hh);
   ac.save();ac.setTransform(scale,0,0,scale,ox,oy);
@@ -725,7 +739,9 @@
   const curve=bodyProfiles[+!!o.evo];
   // A live 75-unit sprite needs no hundreds of sub-pixel blits on phones.
   // Photo/wardrobe close-ups retain exact one-row proof resolution.
-  const strip=h<=130?Math.max(1,Math.round(pxH/46)):1;
+  // 14.7.8: the street hero stands about 140 units tall. At one row per blit he
+  // alone cost several hundred draws a frame, most of the walk's budget.
+  const strip=h<=260?Math.max(1,Math.round(pxH/40)):1;
   for(let y=first;y<end;y+=strip){
    const bh=Math.min(strip,end-y),p=(y+bh*.5-top)/pxH;
    let k=bodyAmount(p,curve);
@@ -741,10 +757,7 @@
    if(hi<w)bc.drawImage(a,hi,y,w-hi,bh,right,y,w-hi,bh);
   }
   if(end<hh)bc.drawImage(a,0,end,w,hh-end,0,end,w,hh-end);
-  c.save();try{
-   c.globalAlpha*=o.alpha??1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
-   c.scale((o.face||1)<0?-1:1,1);c.drawImage(b,0,0,w,hh,-ox/scale,-oy/scale,w/scale,hh/scale);
-  }finally{c.restore()}
+  paste();lastPose=same;
   return true;
  }
  const jobs=forms.map(r=>new Promise(resolve=>{

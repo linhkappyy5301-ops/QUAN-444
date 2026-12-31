@@ -171,11 +171,11 @@
  function suggest(){
   const room=board.querySelector('#room57');
   if(room)explain(room,room.querySelector('.comm57 strong'),room.querySelector('.comm57 p'),'hq',[
-   ['Phòng đội','Chọn người muốn rèn rồi mở Xưởng Sắt.'],
-   ['Nâng cấp','Dùng xu và tiêu bản để nâng máu, sức đánh. Khi luyện chiêu, mỗi tầng chỉ chọn một nhánh.'],
-   ['Trang phục','Xem thử ở Trang phục. Mỗi bộ có một thử thách theo độ hiếm.'],
-   ['Tiêu Bản Chiến','Nuôi quái, ghép thẻ, rồi thả quái ra sân. Bộ bài và xu riêng.'],
-   ['Chọn đội','Chọn đội hình và hợp đồng. Đĩa 444 là nhiệm vụ theo bài nhạc.']
+   ['Phòng đội','Chạm người, rồi Nâng cấp.'],
+   ['Nâng cấp','Xu và tiêu bản (TB) đổi lấy máu, công.'],
+   ['Trang phục','Mỗi bộ áo có một thử thách.'],
+   ['Đấu bài','Nuôi quái, ghép thẻ, ra sân.'],
+   ['Chọn đội','Chọn đội, rồi nhận kèo.']
   ]);
   if(!novice()||mode!=='board'||!ldOffers?.length||ldOffers[0].risk68)return;
   const score=c=>c.k+2*c.s+c.c+(c.mod==='tinhnhue'?4:0)+(c.mission80==='sweep'?0:2);

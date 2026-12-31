@@ -175,10 +175,25 @@ function bike(ctx,images,{form='quai',face=1,roll=0,t=0,steer=0,speed=0,still=fa
 }
 // D • Đèn Lươn. The two wheels share a ground contact ordinate of 600.
 const atlas={},cache=new Map()
+// A phone can report a size before the picture is really decoded; a pose cut at
+// that moment was cached without its rider. Copy the decoded sheet to a canvas,
+// check it holds ink, and only then let poses be built from it.
+const plates={}
 function load(){
  for(const key of ['quai','duy'])if(!atlas[key]){
   const im=atlas[key]=new Image()
   im.src='assets/den-luon/'+key+'.webp'
+  let tries=0
+  const settle=()=>{
+   if(plates[key]||!im.naturalWidth)return
+   const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight
+   const g=cv.getContext('2d');g.drawImage(im,0,0)
+   const d=g.getImageData(cv.width>>2,cv.height>>2,cv.width>>1,cv.height>>1).data
+   let ink=0;for(let i=3;i<d.length;i+=4*97)if(d[i]>40)ink++
+   if(ink<20){if(++tries<12)setTimeout(settle,120*tries);return}
+   cv.naturalWidth=cv.width;cv.naturalHeight=cv.height;plates[key]=cv
+  }
+  im.decode().then(settle,()=>{im.onload=settle;settle()})
  }
 }
 function pose(form,t,moving,phase=t*8,steer=0){
@@ -200,7 +215,7 @@ function v34(form,t,moving,phase=t*8){
  const n=moving?1+Math.floor(phase*8/Math.PI)%16:0,key=form+n;
  if(v34Cache.has(key))return v34Cache.get(key);
  const cv=document.createElement('canvas');cv.width=460;cv.height=330;const ctx=cv.getContext('2d');ctx.scale(.5,.5);
- window.QBikeV34.bike(ctx,atlas,{form,t:(n-1)*Math.PI/32,steer:0,roll:(n-1)*Math.PI/8,speed:+moving,still:!moving});v34Cache.set(key,cv);return cv;
+ window.QBikeV34.bike(ctx,plates,{form,t:(n-1)*Math.PI/32,steer:0,roll:(n-1)*Math.PI/8,speed:+moving,still:!moving});v34Cache.set(key,cv);return cv;
 }
 let lean=0,leanAt=0;
 window.QBikeArt444={
@@ -208,13 +223,13 @@ window.QBikeArt444={
  preview(img,form){
   load()
   img.src=v34('empty',0,false).toDataURL()
-  atlas[form].decode().then(()=>{if(img.isConnected)img.src=v34(form,0,false).toDataURL()}).catch(()=>{})
+  const show=n=>{if(!img.isConnected)return;if(plates[form])img.src=v34(form,0,false).toDataURL();else if(n)setTimeout(show,150,n-1)};show(40)
  },
  rider(ctx,{x,y,height,hero,face,speed,t,passenger,reduce,wheel,turnBike,delivery=false}){
   load()
   if(hero!==0)return false
   const form=delivery?'quai':(LD.bike99?.form==='duy'?'duy':'quai')
-  if(!atlas[form].naturalWidth)return false
+  if(!plates[form]||!plates.quai)return false
   const geo=window.QBike99.geometry,k=height/geo.referenceHeight
   ctx.save();ctx.translate(x,y);ctx.scale(face*k,k)
   if(passenger!=null)window.V10Residents.draw(ctx,-204,-154,389,passenger,t,false,1,'ngoi')

@@ -922,15 +922,15 @@
    spot('fishmap444','book87',icon('map'),'Bến Hàm Cá')+
    spot('labmap444','crew87',icon('fort'),'Vườn 444')+
    spot('forge','extras86',icon('fort'),'Xưởng Sắt');
-  const cardGate=button('tbc144','<svg aria-hidden="true" viewBox="0 0 56 46"><defs><linearGradient id="tbcMapBrass444" x2="1" y2="1"><stop stop-color="#f1ca82"/><stop offset=".62" stop-color="#b17d47"/><stop offset="1" stop-color="#664127"/></linearGradient></defs><path d="M10 7L27 2L34 34L15 39L8 28Z" fill="#963c26" stroke="#1e130e" stroke-width="3"/><path d="M12 8L25 5L31 31L17 35Z" fill="none" stroke="#eab274" stroke-width="1.6"/><path d="M28 11L46 7L51 16L45 39L29 44L19 36L22 15Z" fill="url(#tbcMapBrass444)" stroke="#20140d" stroke-width="3"/><path d="M31 13L44 11L47 17L42 36L30 39L24 34L26 18Z" fill="#26392c" stroke="#ddaa63" stroke-width="1.5"/><path d="M36 16L41 23L35 32L30 25Z" fill="#a7d565" stroke="#111c16" stroke-width="1.6"/><path d="M35 19L35 29M32 25L39 23" stroke="#eee3ab" stroke-width="1"/><path d="M9 11L13 10M45 41L49 36M19 4L23 3M7 29L11 33" fill="none" stroke="#c99961" stroke-width="1.4"/><circle cx="27" cy="18" r="1.2" fill="#dbb479"/><circle cx="42" cy="33" r="1.2" fill="#dbb479"/></svg><span>Đấu bài</span>','tbcMap444','aria-label="Vào Tiêu Bản Chiến" title="Tiêu Bản Chiến" hidden');
+  const cardGate=button('tbc144','<svg aria-hidden="true" viewBox="0 0 56 46"><g transform="translate(20 25) rotate(-16)"><rect x="-11" y="-16" width="22" height="32" rx="3" fill="#1b110b"/><rect x="-9" y="-14" width="18" height="28" rx="2" fill="#b13d28"/><rect x="-6.6" y="-11.6" width="13.2" height="23.2" rx="1" fill="none" stroke="#1b110b" stroke-width="1.2"/><path d="M0-7 5 0 0 7-5 0Z" fill="#f3d79f"/></g><g transform="translate(36 23) rotate(12)"><rect x="-11" y="-16" width="22" height="32" rx="3" fill="#1b110b"/><rect x="-9" y="-14" width="18" height="28" rx="2" fill="#f3dfae"/><rect x="-6.6" y="-11.6" width="13.2" height="23.2" rx="1" fill="none" stroke="#1b110b" stroke-width="1.2"/><path d="M-6 0Q0-7 6 0 0 7-6 0Z" fill="#7fae3e" stroke="#1b110b" stroke-width="1.2"/><circle r="2.1" fill="#1b110b"/></g></svg><span>Đấu bài</span>','tbcMap444','aria-label="Vào Tiêu Bản Chiến" title="Tiêu Bản Chiến" hidden');
   const pin=g&&g.key!=='case'?button(g.code,icon('mark')+'<strong>'+esc(g.title)+'</strong><span>'+esc(g.progress)+'</span>'+icon('next'),'pin86'):'';
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
    slip('hq','fort','Trụ sở','Xếp đội')+
    slip('street99','map','Vào phố',lead.action==='street'?'Dạo phố buổi tối':'Gặp cư dân')+
-   slip('dan144','mark','Lối về',lead.action==='story'?lead.hint:'Chưa biết làm gì?')+'</nav>';
+   slip('dan144','mark','Lối về',lead.action==='story'?lead.hint:'Gợi ý')+'</nav>';
   return '<div class="l72wrap l72isle home86 playFirst444 '+(night?'dark72':'')+'" data-play444="'+lead.action+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+cardGate+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶</span> Cách chơi')+button('sau444','Đài Rỉ Sét')+button('more143','Khám phá ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+cardGate+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶</span> Cách chơi')+button('sau444','Đài Rỉ Sét')+button('more143','Khám phá','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
     '<nav id="menu143" hidden aria-label="Tiện ích">'+button('goals','Mục tiêu')+button('album','Hồ sơ tiêu bản')+button('book','Sổ tay')+button('radio','Radio 444')+button('jobs23','Công tuần')+button('tbc144','Tiêu Bản Chiến')+button('more143','Đóng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }
@@ -1134,7 +1134,7 @@
    close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
   }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1477'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1478'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

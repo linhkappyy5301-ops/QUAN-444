@@ -80,9 +80,9 @@
   .map(([id,name])=>'<button type="button" data-go144="way-'+id+'" aria-pressed="'+(way===id)+'">'+name+'</button>').join('')+'</div>';
  function ask(){
   const side=(id,face,name,copy)=>'<button type="button" class="road1473" data-go144="way-'+id+'"><img alt="" src="portraits1421/'+face+'.webp"><span><b>'+name+'</b><small>'+copy+'</small></span></button>';
-  return '<p>Bạn muốn chơi kiểu nào? Đổi lại lúc nào cũng được, không mất gì.</p>'+
-   side('truyen','duy-evo','Tôi muốn chơi cốt truyện','Theo chuyện 28 ngày: săn quái, rèn đội, gặp Mắt Xanh rồi về nhà.')+
-   side('kham','dung','Tôi là nhà thám hiểm','Mở hết Quận 444: câu cá, vườn, xây phố, xe máy, rồi trang phục, chiêu, đồ sưu tầm.');
+  return '<p>Muốn chơi kiểu nào? Đổi lúc nào cũng được.</p>'+
+   side('truyen','duy-evo','Tôi muốn chơi cốt truyện','28 ngày săn quái để tìm đường về nhà.')+
+   side('kham','dung','Tôi là nhà thám hiểm','Câu cá, xây phố, sưu tầm áo và chiêu.');
  }
  function explorer(){
   const all=groups(),open=all.find(g=>g.rows.length),first=open?.rows[0];
@@ -114,13 +114,13 @@
   if(!way)return ask();
   if(exploring())return explorer();
   const free=features().filter(o=>!o.done).length;
-  return pathBar()+goal(p,c)+(free?'<div class="links144">'+link('way-kham','Còn '+free+' tính năng chưa mở','Câu cá, xây phố, trang phục, chiêu. Xem danh sách của nhà thám hiểm.')+'</div>':'');
+  return pathBar()+goal(p,c)+(free?'<div class="links144">'+link('way-kham','Còn '+free+' tính năng chưa mở','Xem danh sách thám hiểm.')+'</div>':'');
  }
  function forge(p){
   const order=[0,2,1],open=i=>G.Q75.unlocked(i),lv=i=>Math.min(4,LD.upgrades[i]||0);
   const weak=order.filter(i=>open(i)&&lv(i)<4).sort((a,b)=>lv(a)-lv(b))[0],locked=order.find(i=>!open(i));
   const trio=order.map(i=>btn(open(i)?'forge-'+i:'mission','<img alt="" src="'+portraitURL72(i)+'"><b>'+names[i]+'</b><small>'+(open(i)?lv(i)+'/4':'Mở khóa')+'</small>')).join('');
-  const top='<p>Rèn ba thành viên để có thêm tối đa <b>72 máu</b> khi đấu Mắt Xanh.</p><div class="trio144">'+trio+'</div>';
+  const top='<p>Rèn cả ba: thêm tối đa <b>72 máu</b> khi đấu Mắt Xanh.</p><div class="trio144">'+trio+'</div>';
   const recruit=locked==null?'':link('mission','Mở '+names[locked],G.Q75.condition(locked));
   if(weak==null)return top+'<div class="links144">'+recruit+link('tab-0',p?'Đi tiếp câu chuyện':'Trở lại mục tiêu','Đã rèn đủ các thành viên hiện có.')+'</div>';
   const bill=ldForgePrice(weak),cash=bill.coins-LD.coins,gems=bill.crystals-LD.crystals;
@@ -138,11 +138,11 @@
    ['milestones','Xem mốc khu phố','Nâng Chốt gác lên cấp 3 rồi cấp 5 để thuê tối đa ba người.'];
   return '<p><b>Vào phố → Xây phố</b> · Cấp '+s.level+' · '+n+' người canh</p>'+
    card(title,hint,actions(btn('build-'+part,title,true),part==='food'?btn('job-2','Giao cơm'):btn('street99','Vào phố')))+
-   '<div class="links144">'+link('build-services','Dịch vụ · 3 ô mỗi khu','Mở Gợi ý để chọn hướng xây cho 5 khu. Có thể xây trùng.')+'</div>'+
+   '<div class="links144">'+link('build-services','Dịch vụ · 3 ô mỗi khu','Mở Gợi ý để chọn hướng xây.')+'</div>'+
    '<details><summary>Chọn hướng xây nào?</summary>'+G.QGoi144.plans.map(x=>'<p><b>'+x.name+'</b> · '+x.desc+'</p>').join('')+'</details>'+
    '<div class="links144">'+[
     ['shelter','Khu bảo hộ','Dân đánh phụ khi có quái ở gần.'],
-    ['watch','Chốt gác','Đặt cạnh Khu bảo hộ để đội canh mạnh hơn.'],
+    ['watch','Chốt gác','Cạnh Khu bảo hộ, đội canh mạnh hơn.'],
     ['guards','Đội canh phố','Dựng Chốt gác rồi thuê người bảo vệ.'],
     ['hq','Trụ sở Xuân Về','Đỡ đòn đầu mỗi kèo, tăng sức dân và đội canh.'],
     ['cafe','Cà phê','Hồi năng lượng, tốt hơn khi cạnh Trụ sở.'],

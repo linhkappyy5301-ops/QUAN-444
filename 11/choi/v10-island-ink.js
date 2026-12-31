@@ -72,8 +72,8 @@
    (stamp?rim:'')+art[kind]+'</svg>';
  // Captions stay visible even on touch screens. Keep the original longer
  // descriptions, action names and available shortcuts on the native buttons.
- const captions={team997:'Chọn nhân vật',fishmap444:'Câu cá',labmap444:'Ươm · Trồng',mission:'Săn quái',goals:'Xem thưởng',book:'Nhật ký',
-   crew:'Kiếm tiền',album:'Hồ sơ quái',sau444:'Chú Sáu',forge:'Tăng sức'};
+ // 14.7.8: one large name per sign. The longer hint stays in title/aria-label.
+ const captions={};
  // The letter dispatched by the eye carries the same seal as the map.
  globalThis.V10BuildMark=()=>svg('build143',false);
  globalThis.V10DispatchSeal=()=>svg('mission',true);

@@ -48,7 +48,7 @@
   ],day:'Kho mới sắp xong. Coi lại đồ trước khi đi nghen.',night:'Ông gom đồ gần cửa rồi. Muốn coi kho thì qua đây.'},
   'Bà ve chai':{key:'ba-ve-chai',beats:[
    'Bà nhặt miếng sắt, cái lon. Người ta bỏ đi chớ chưa chắc hết xài được đâu.',
-   'Bà có nhặt một chiếc thuyền giấy ghi tên mình. Nét chữ y như hồi bà còn nhỏ.',
+   'Bà có nhặt một tờ giấy ghi tên mình. Nét chữ y như hồi bà còn nhỏ.',
    'Bà thả chiếc đó xuống nước lại. Có thứ lượm được không nhất thiết phải giữ.'
   ],day:'Bà gom mấy chai bên mép bến. Con coi chừng dưới chân.',night:'Bà kéo giỏ tránh lối đò. Dưới bờ có thứ gì nhẹ nhẹ trôi qua.'},
   'Hỏa':{key:'hoa',beats:[
@@ -93,11 +93,9 @@
   const guild=NPC444[p.name];if(!guild)return 'Đi cẩn thận nghen!';
   const nu=G.QReview444?.snapshot()?.nu||0;
   const built=(g.town?.level||0)>0;
-  const remembered=!!s.found;
   if(guild.key==='co-tu'&&nu===4)return 'Nu về nhà rồi. Cô mừng quá, bữa nay gặp con lại thấy yên tâm.';
   if(guild.key==='hoa'&&s.stage===7)return 'Kèo dưới bến xong rồi hả? Về trụ sở nghỉ ngơi, tui coi ngõ cho.';
   if(guild.key==='be-ti'&&built)return 'Em thấy phố có nhà mới xây! Để em xếp thêm một cái nhà nắp chai.';
-  if(guild.key==='ba-ve-chai'&&remembered)return 'Con nhặt được thuyền giấy rồi hả? Cất cho phẳng, đừng để gấp mũi.';
   if(guild.key==='ong-oc'&&G.QBike99?.owned())return g.day?'Xe máy của con còn đó. Ông coi xe thì cứ tấp vào.':'Tối đường khó nhìn. Bữa nay chạy xe chậm thôi con.';
   if(guild.key==='co-tu'&&typeof LD!=='undefined'&&(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))>0)return 'Cảm ơn con nghen, có con giao cơm cô đỡ chạy qua lại một mình.';
   return g.day?guild.day:guild.night;
@@ -143,7 +141,7 @@
   g.longMount=false;zone(n);h.x=at>0?-815:at<0?818:-874;h.z=32;h.dir=at<0?-1:1;g.cut=true;
   walk();fx('chime')
  }
- const boats=[[-60,99],[-374,84],[-514,90]].map(([x,z],i)=>({x,z,extra:true,id:10+i}));
+ // 14.7.8: the paper-boat hunt is gone (owner). `found` stays in old saves, unused.
  const route=n=>n<3?0:n<5?1:2;
  let storageOK=true;
  function read(){
@@ -159,7 +157,7 @@
  }
  function write(v){try{store.setItem(SAVE,JSON.stringify(v))}catch{storageOK=false}}
  let root,g,h,s,fromMap,raf,last,nextStep,lines,done,axis,stick,previous,frameReady,failed,notes,near,sceneGen=0;
- const held=new Set(),count=()=>[1,2,4].filter(n=>s.found&n).length;
+ const held=new Set();
  const active=()=>!!root?.open;
  function save(){if(h&&s)write(Object.assign(s,{area:g.zone,x:h.x,z:h.z,dir:h.dir}))}
  function syncAudio(){if(D.hidden)last=0;snd.mute(!!mute);snd.pause(!active()||D.hidden)}
@@ -286,7 +284,6 @@
   if(here===2&&s.stage===5)regular('an',260,-68,132,'Trạm săn','an');
   g.shrine=onQuest&&s.stage===3?g.goal:{marker:'shrine',x:shrines[here],z:-240,h:154,id:'shrine',name:'Miếu',verb:'Vào miếu'};
   if(g.shrine!==g.goal||!onQuest)g.spots.push(g.shrine);
-  if(here<3&&!(s.found&(1<<here)))g.spots.push(boats[here]);
   const gates=roads[here].map((to,i)=>({id:'gate',to,sign:i?1:-1,name:here===2?'Về '+places[to]:places[to],verb:here===2?'Lên đò':'Đi tới '+places[to],x:i?988:-969,z:i?-52:33,h:65,marker:'passage',road:here!==2,main:false}));
   if(here===1&&s.stage>=5)gates.push({id:'gate',to:2,sign:1,name:'Qua đò',verb:'Lên đò',x:905,z:142,h:65,marker:'passage',main:false});
   if(!onQuest){
@@ -307,14 +304,13 @@
    4:touch()?'Chạm dấu mũi tên để lên đò.':'Nhấn Enter để lên đò.',
    5:touch()?'Chạm dấu ! để xem kèo săn.':'Nhấn Enter tới trạm săn.'
   };
-  const tip=$('doTip');tip.textContent=!storageOK?'Máy không lưu được tiến độ.':s.tipsOff?'':!s.streetLearn?(touch()?'Chạm đường để đi · Hoạt động để chọn nơi chơi.':'WASD hoặc chạm đường · Hoạt động để chọn nơi chơi.'):s.streetLearn===1?'Đi theo biển tên phố · Chạm dấu ! để tương tác.':tips[s.stage]||'';
+  const tip=$('doTip');tip.textContent=!storageOK?'Máy không lưu được tiến độ.':s.tipsOff?'':!s.streetLearn?(touch()?'Chạm đường để đi.':'WASD hoặc chạm đường · Hoạt động để chọn nơi chơi.'):s.streetLearn===1?'Đi theo biển tên phố · Chạm dấu ! để tương tác.':tips[s.stage]||'';
   tip.hidden=!tip.textContent;
  }
  function walk(stage=s.stage){
   s.stage=stage;cast();ship.cast();set('walk');hints();
   if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(touch()?'Kéo cần để lái · Chạm điểm đến':'Quái Lê Duy · Lái xe bằng cần hoặc WASD · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
   $('doPlace').textContent=stamp();$('doTitle').textContent=g.goal.title;
-  $('doCount').textContent=count()+' / 3';
   $('do99Quest').setAttribute('aria-label',g.goal.title);
   near=undefined;proximity();save();
  }
@@ -403,7 +399,6 @@
       if(!G.Q444LongMachDraft.canMount(h,g,!!ship.active())){const tip=$('doTip');tip.hidden=false;tip.textContent='Cần lêDUY mặc định · đường thoáng · không giao hàng';return}
       g.longMount=true;g.cut=true;const tip=$('doTip');tip.hidden=false;tip.textContent='Long Mạch Con · đi đường rộng. Tới lối ra sẽ xuống thú.';
      },'Thú cưỡi · đường rộng']]:[]),
-   ...(G.QReview444?.snapshot().following==='nu'?[['nuSkill','Nu · Mắt mèo',()=>{const cal=G.Q72Life.read();const key=cal.week+':'+cal.slot+':'+g.zone;const found=g.spots.find(o=>o.extra);if(!found){say([['Nu','Chỗ này không còn thuyền giấy ẩn.']],()=>walk());return}if(!G.QReview444.skill('nu','exploration',key)){say([['Nu','Đã dùng Mắt mèo ở khu này trong buổi hiện tại.']],()=>walk());return}say([['Nu','Meo! Có thuyền giấy ở phía '+(found.x<h.x?'trái':'phải')+' của phố.']],()=>walk());},'Tìm thuyền giấy']]:[]),
    ...(s.stage===7?[['replay','Săn lại thủy quái',hunt,'Bến Cửa Mang · tốn 1 buổi']]:[]),
    ['guide','Cách chơi',guide,'Đi phố · tương tác']
   ];
@@ -505,15 +500,6 @@
     say([['Lộc bình an   /   '+prize,'Đã cộng vào túi. Sáng mai có thể nhận lượt mới.']],()=>walk(),g.shrine);
    }],back]);
   const pray=$('doPaper').querySelector('[data-do=pray]');if(pray)pray.disabled=paid;
- }
- function memories(){
-  const i=boats.findIndex((_,i)=>!(s.found&1<<i));
-  const msg=boats.map((b,i)=>(s.found&1<<i?'✓  ':'◇  ')+places[i]).join('\n\n');
-  const opts=[];
-  if(i>=0&&openZone(i))opts.push(['search','Tìm thuyền ở '+places[i],()=>{
-   if(i!==g.zone){zone(i);g.cut=true;h.x=-874;h.z=24}walk();go(boats[i])
-  }]);
-  panel('Đã nhặt   /   '+count()+' trên 3','Thuyền giấy',msg,opts.concat([back]));
  }
  function puzzle(err=false){
   const sequence=['low','high','mid'],names={low:'Trầm',mid:'Giữa',high:'Bổng'};
@@ -703,7 +689,7 @@
   };
   $('do99Quest').onclick=()=>go(g.goal);$('doAct').onclick=()=>go(near||g.goal);
   $('doBuild').onclick=()=>openBuild(!g.zone&&g.town.ready?'milestones':undefined);
-  $('doMem').onclick=memories;$('doMap').onclick=map;
+  $('doMap').onclick=map;
   $('do99Next').onclick=advance;$('doTip').onclick=()=>{s.tipsOff=true;hints();save()};
   $('doExit').onclick=()=>close();
   root.oncancel=e=>{e.preventDefault();escape()};
@@ -754,7 +740,6 @@
    <div id="doHUD" hidden>
     <header><button id="doExit" aria-label="Quay lại" title="Quay lại (Esc)">‹</button>
     <button id="do99Quest"><small id="doPlace"></small><strong id="doTitle"></strong></button>
-    <button id="doMem" aria-label="Sưu tầm thuyền giấy"><svg width="24" viewBox="0 0 40 24" fill="#ffdf9d"><path d="M1 9L15 13 21 1 26 11 39 7 30 22 10 22ZM16 14L28 20 34 11Z" fill-rule="evenodd"/></svg><span id="doCount"></span></button>
     <button id="doMap" data-do="places" aria-label="Hoạt động và bản đồ khu phố">Hoạt động</button></header>
     <div id="doStick" aria-hidden="true"><i id="doKnob"></i></div>
     <button id="doTip" title="Ẩn gợi ý"></button>

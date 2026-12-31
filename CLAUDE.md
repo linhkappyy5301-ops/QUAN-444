@@ -43,3 +43,11 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - Street canvas must not use `willReadFrequently`: it moves drawing to the CPU.
 - The owner asked for less shake: ordinary hits do not move the picture; heavy hits nudge it at most 1.15 px on phones (`juice444.js`).
 - Test: `tests/loive1473.cjs`.
+
+## 14.7.8 street, residents, picture cards (1 Jan 2027, owner)
+- `v10-private/residents.js`: a new canvas is 300×150, exactly W*2 wide. Always compare width AND height before reusing a tile, or the person is cut in half.
+- `v15-team.js`: at 260 px and below, a limb is drawn in wider strips and the same pose is pasted for body and reflection. One-row strips were most of the street's frame cost.
+- Street paper boats are gone (owner). Do not bring them back. Ambient walkers keep to two pavement lanes, opaque, at the size of named residents.
+- `xe-art99.js`: the riding plate must be checked for ink before its poses are cached; without a plate the walking hero is drawn.
+- Any `display:…!important` on `#dialog` or `#titleScreen` must leave `.hidden` alone (the menu once showed beside HQ).
+- Outfit picker: one row of picture cards (`dressCards`, `flipCard` in `skins444.js`). TB = tiêu bản in tight labels. `QTien999.gon` is for headers only, never for prices.

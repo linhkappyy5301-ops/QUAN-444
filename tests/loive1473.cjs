@@ -53,8 +53,17 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
    }
    assert.deepEqual([...la],[],'chữ lạ ở '+ten);
   }
+  // 14.7.8: trụ sở đã giấu thì không được hiện cạnh menu.
+  await dao(p);assert.equal(await p.evaluate(()=>{ldHQ();document.getElementById('dialog').classList.add('hidden');return getComputedStyle(document.getElementById('dialog')).display}),'none');
+  // 14.7.8: người dân vẽ to vẫn đủ từ đầu tới chân.
+  for(const co of [172,300,520])assert.ok(await p.evaluate(h=>{const c=document.createElement('canvas');c.width=600;c.height=600;const g=c.getContext('2d');V10Residents.draw(g,300,560,h,58,0);
+   const d=g.getImageData(0,0,600,600).data;let t=600,b=0,r=0;for(let y=0;y<600;y++){let n=0;for(let x=0;x<600;x++)if(d[(y*600+x)*4+3]>40)n++;if(n){t=Math.min(t,y);b=y;r=Math.max(r,n)}}return b-t>h*.85&&r<h*.75&&r>h*.3},co),'người dân bị cắt ở cỡ '+co);
+  // 14.7.8: mỗi trang phục là một thẻ có hình.
+  await p.evaluate(()=>{ldHQ();Q444Skins.open('hip-hop')});await p.waitForTimeout(2500);
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.skinChoices444 [data-skin]')].slice(0,4).filter(b=>{const c=b.querySelector('canvas');return !c||!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>99)}).map(b=>b.dataset.skin)),[]);
   // Phố: canvas không bị ép vẽ bằng CPU; đẩy cần gần thẳng đứng không làm đổi mặt liên tục.
   await p.setViewportSize({width:390,height:700});await dao(p);await p.evaluate(()=>{document.querySelector('[data-life=exit]').click();QDo99.enter(true)});await p.waitForSelector('#doStick',{state:'visible'});await p.waitForTimeout(1500);
+  assert.equal(await p.evaluate(()=>!!document.getElementById('doMem')),false,'thuyền giấy đã bỏ');
   assert.equal(await p.evaluate(()=>!!document.getElementById('doCanvas').getContext('2d').getContextAttributes?.().willReadFrequently),false);
   const cdp=await p.context().newCDPSession(p),s=await p.locator('#doStick').boundingBox(),x=s.x+s.width/2,y=s.y+s.height/2,mat=[];
   const touch=(t,dx,dy)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x:x+dx,y:y+dy}]});

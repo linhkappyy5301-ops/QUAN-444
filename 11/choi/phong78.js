@@ -73,20 +73,20 @@ function cell(i){
  const open=has(i);
  const lock='<svg viewBox="0 0 22 25" aria-hidden="true"><path d="M6 12V8a5 5 0 0 1 10 0v4M3 11h16v12H3zM11 15v5" stroke="currentColor" fill="none" stroke-width="2"/></svg>';
  return '<button class="mate57 room78'+(open?'':' locked78')+'" id="talk57-'+i+'" type="button" aria-pressed="false" aria-label="'+(open?'Phòng của '+NAMES[i]:'Phòng khóa · '+NAMES[i]+' · '+esc(goal(i)))+'">'+
-  '<img alt="" src="'+art(i)+'"><b>'+(open?'':lock)+NAMES[i]+'</b></button>';
+  '<img alt="" src="'+art(i)+'"><b>'+(open?'':lock)+(['lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][i]||NAMES[i])+'</b></button>';
 }
 let showRoom;
 function trainHTML(){
  const action=(id,label,gain)=>'<button type="button" class="mod982" id="'+id+'">'+
   '<b>'+label+' <i></i></b><span class="effect982">'+gain+'</span><span class="price982"></span></button>';
- return '<div id="train78" role="group" aria-label="Quản lý nhân vật"><button type="button" id="captain997" class="captain997">Đổi đội trưởng</button><button type="button" id="practice140" class="captain997">Thử chiêu</button>'+
+ return '<div id="train78" role="group" aria-label="Quản lý nhân vật"><button type="button" id="captain997" class="captain997">Đội trưởng</button><button type="button" id="practice140" class="captain997">Thử chiêu</button>'+
   action('hqUpgrade','NÂNG CẤP','+7 HP · +2 ATK')+action('train78btn','LUYỆN CHIÊU','Cây kỹ năng')+'</div>';
 }
 function wallet(){
  const w=document.querySelector('#dialog .ldWallet');
  if(!w)return;
- w.querySelector('b').textContent='◈ '+G.QTien999.balance(LD.coins);
- w.querySelector('span').textContent='✦ '+crystals()+' TIÊU BẢN';
+ w.querySelector('b').textContent='◈ '+(G.QTien999.gon??G.QTien999.balance)(LD.coins);
+ w.querySelector('span').textContent='✦ '+crystals()+' TB';
 }
 function paintTrain(){
  const box=by('train78');if(!box)return;
@@ -95,16 +95,16 @@ function paintTrain(){
  wallet();
  const button=by('captain997'),pinned=G.Q75?.pin?.()===i;
  box.setAttribute('aria-label',NAMES[i]+(open?' · Nâng cấp và luyện chiêu':' · Chiêu mộ'));
- button.textContent=open?'Đổi đội trưởng':pinned?'Bỏ ghim':'Ghim chiêu mộ';
+ button.textContent=open?'Đội trưởng':pinned?'Bỏ ghim':'Ghim';
  button.setAttribute('aria-label',button.textContent+' · '+NAMES[i]);
  if(open)button.removeAttribute('aria-pressed');
  else button.setAttribute('aria-pressed',String(pinned));
  function paint(id,lv,coins,gem,name,gain){
   const btn=by(id),max=lv>=MAX;
-  const cost=(coins?G.QTien999.balance(coins)+' · ':'')+gem+' tiêu bản';
+  const cost=(coins?G.QTien999.balance(coins)+' · ':'')+gem+' TB';
   const label=!open?'Chưa vào đội':max?'Tối đa':cost;
   const shortCoins=Math.max(0,coins-LD.coins),shortGem=Math.max(0,gem-crystals());
-  const need=[shortCoins&&G.QTien999.balance(shortCoins),shortGem&&shortGem+' tiêu bản'].filter(Boolean).join(' · ');
+  const need=[shortCoins&&G.QTien999.balance(shortCoins),shortGem&&shortGem+' TB'].filter(Boolean).join(' · ');
   btn.disabled=!open||max||!!need;
   btn.querySelector('b i').textContent=lv+'/'+MAX;
   btn.querySelector('.price982').textContent=open&&!max&&need?'Thiếu '+need:label;
@@ -122,7 +122,7 @@ function paintTrain(){
  tree.setAttribute('aria-haspopup','dialog');
  tree.querySelector('b i').textContent=lv+'/'+MAX;
  tree.querySelector('.effect982').textContent=open?'Cây kỹ năng':'Chưa vào đội';
- tree.querySelector('.price982').textContent=!open?'':lv===MAX?'Đổi nhánh':S.picks[i].slice(0,lv).includes(-1)?'Chọn nhánh':COST[lv]+' tiêu bản';
+ tree.querySelector('.price982').textContent=!open?'':lv===MAX?'Đổi nhánh':S.picks[i].slice(0,lv).includes(-1)?'Chọn nhánh':COST[lv]+' TB';
  tree.title=NAMES[i]+' · Cây kỹ năng · '+lv+'/'+MAX;
  tree.setAttribute('aria-label','Luyện chiêu · '+tree.title);
  tree.style.setProperty('--lv982',lv*100/MAX+'%');

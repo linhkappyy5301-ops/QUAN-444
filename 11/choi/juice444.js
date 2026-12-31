@@ -361,7 +361,7 @@ const _draw=draw;
 draw=function(t){
  // A single squared trauma envelope also covers the native boss and
  // evolution pulses. Its phase advances through the hit pause, not on draw.
- // 14.7.7: ordinary contacts no longer move the picture; spark, number and hit
+ // 14.7.8: ordinary contacts no longer move the picture; spark, number and hit
  // pause carry them. Only heavy blows nudge it once, softly, and it settles
  // without the old twelve-times-a-second rattle.
  const world=Math.min(1,shake*3),drive=Math.max(0,(Math.max(J.kick,world)-.55)/.45);

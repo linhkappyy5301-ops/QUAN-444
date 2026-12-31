@@ -188,7 +188,7 @@ function openQuick(){
 // ---------- CÁCH CHƠI ----------
 const guide=doc.createElement('dialog');guide.id='hd78guide';guide.setAttribute('aria-labelledby','hd78gh');
 doc.body.appendChild(guide);
-const TABS=[['loop','Bắt đầu'],['demo','Thử thao tác'],['keys','Phím'],['tips','Sổ tay'],['road','Lộ trình']];
+const TABS=[['loop','Bắt đầu'],['demo','Tập'],['keys','Phím'],['tips','Sổ tay'],['road','Lộ trình']];
 let tab='loop',fromIsland=false;
 function roadHTML(){
  const st=status();

@@ -878,13 +878,16 @@ let cacheKey='',cache=null,slow=0,total=0,low=false;
 let lead=0,W=1280,H=720,ratio=1,t=0,camX=0,zoom=1,anchor=500;
 let area,zone,day,g,portrait,view,hero,short,plane,objects,spots=[],lastArea=-1;
 let wheel=0,turnBike=0;
-let sw=0,sh=0,dpr=0,reduce=false,cycle=0,hx=0,hz=0,lastHero=-1;
+let sizeWait=0,sw=0,sh=0,dpr=0,reduce=false,cycle=0,hx=0,hz=0,lastHero=-1;
 const project=(x,z,e=0)=>{let f=1030/(1030-z),k=f*zoom;return {x:W/2+(x-camX)*k,y:anchor+(f-1)*depth*zoom-e*k,k}};
 function unproject(x,y){
  const f=clamp(1+(y-anchor)/(depth*zoom),1030/1275,1030/795);
  return {x:camX+(x-W/2)/f/zoom,z:1030*(1-1/f)}
 }
 function size(){
+ // Reading layout on every frame forced a style pass; look again only now and then.
+ if(sw&&++sizeWait<24&&canvas.width)return;
+ sizeWait=0;
  const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight,p=window.devicePixelRatio||1;
  if(sw===w&&sh===h&&p===dpr)return;
  sw=w;sh=h;dpr=p;
@@ -1398,9 +1401,9 @@ function frontage(b){
  if(food){
   const guests=lv>2?2:1;
   for(let i=0;i<guests;i++){
-   const x=i?66:22;
-   oval(x,8,18,4,'#110b08ad');
-   window.V10Residents?.draw(c,x,8,68,i+(id==='cafe'?8:12),t,false,i?-1:1);
+   const x=i?96:-14;
+   oval(x,8,20,4,'#110b08ad');
+   window.V10Residents?.draw(c,x,8,92,i+(id==='cafe'?8:12),t,false,i?-1:1);
   }
   if(streetProps[1].naturalWidth)c.drawImage(streetProps[1],12,-27,66,47);
   for(let i=0;i<3;i++){
@@ -1428,19 +1431,19 @@ function frontage(b){
  c.restore();
 }
 function traffic(count){
- const bike=streetProps[5],rider=inkLayer('ride',()=>window.QPho143.courier());
- if(!rider||!bike.naturalWidth)return;
+ // Same resident and scooter art as the rest of the city; at most one a lane
+ // on phones so riders never pile up on the pedestrians.
+ if(!window.QBikeArt444?.civilian)return;
+ count=Math.min(count,portrait||low?2:4);
  for(let i=0;i<count;i++){
   const dir=i%2?-1:1;
   const d=((460+i*3120/count+t*dir*(i%2?188:214))%3120+3120)%3120;
   const q=project(d-1560,i%2?-140:-208);
   if(q.x< -130||q.x>W+130)continue;
-  const k=q.k*.198;
-  c.save();c.translate(q.x,q.y);c.scale(k*dir,k);
-  oval(0,1,232,26,'#1a110bcc');
-  c.drawImage(bike,-240,-308,480,308);
-  c.drawImage(rider,-240,-472,490,472);
-  glow(216,-182,97,83,'255,195,87',day?.27:.83);
+  c.save();c.translate(q.x,q.y);c.scale(q.k*dir*1.12,q.k*1.12);
+  oval(0,1,58,7,'#1a110bcc');
+  window.QBikeArt444.civilian(c,{index:(i*5+zone)%9,t});
+  glow(50,-40,22,18,'255,195,87',day?.2:.6);
   c.restore();
  }
 }
@@ -1452,7 +1455,6 @@ function marker(s){
   c.save();c.translate(p.x,p.y);c.scale(p.k,p.k);window.QPhongB.door(c,t);c.restore();
   spots.push({s,px:p.x,py:p.y-85*p.k,r:82*p.k});return;
  }
- if(s.extra){paperBoat(p);spots.push({s,px:p.x,py:p.y-20,r:42});return}
  const type=s.marker||([2,4,8].includes(s.id)?'passage':s.id===3?'shrine':'quest');
  const passage=type==='passage',shrine=type==='shrine',service=type==='service';
  const main=s.main??(!service&&!shrine||s.id===3);
@@ -1462,7 +1464,7 @@ function marker(s){
  if(off){
   if(!main||spots.some(q=>q.off&&q.px===x))return;
   // Offscreen objectives must leave the portraits of merchants clickable.
-  y=H*(portrait?.332:.442)
+  y=H*(portrait?.63:.442)
  }
  const color=main?'#ffe299':passage?'#c7f8f5':shrine?'#ffd2a0':'#f2f5e4';
  if(!off&&passage&&!s.road){
@@ -1637,8 +1639,7 @@ function drawRide(p,height,passenger){
  // Both food shifts and passenger fares use Quái on his native motorbike.
  // The bike is asynchronously decoded; never display another leader or a
  // pedestrian as a temporary rider while it loads.
- window.QBikeArt444?.rider?.(c,{x:p.x,y:p.y,height,hero:0,face:hero.dir||1,speed:+hero.running,t,passenger,reduce,wheel,turnBike,delivery:true});
- return true;
+ return !!window.QBikeArt444?.rider?.(c,{x:p.x,y:p.y,height,hero:0,face:hero.dir||1,speed:+hero.running,t,passenger,reduce,wheel,turnBike,delivery:true});
 }
 function frame(state,dt){
  // The first frames decode and upload art; judge the phone after that.
@@ -1691,7 +1692,7 @@ function frame(state,dt){
   window.Q16Gates.plaque(c,px,py,(sign<0?'‹ ':'')+s.name+(sign>0?' ›':''),Math.max(.88,k),203);
   if(px>=20&&px<=W-20&&py>=65&&py<=H-30)spots.push({s,px,py,r:Math.max(44,64*k),roadSign:true});
  }
- if(g.traffic?.density>0&&!reduce){
+ if(g.traffic?.density>0&&!reduce&&!vehicles){
   const n=Math.min(low||portrait?2:4,Math.ceil(g.traffic.density*4))
   for(let j=0;j<n;j++){
    const side=j%2?1:-1,x=side*((t*(99+j*7)+j*579+g.traffic.seed*18)%2440-1220),p=project(x,-231+j%2*18)

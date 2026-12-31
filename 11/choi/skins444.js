@@ -381,8 +381,9 @@ function show(i){
   const item=rule(id),pending=owed(id);
   const hint=item?' · '+item.rarity+(pending?' · Chưa mở':' · Đã mở'):'';
   return '<button type="button" data-skin="'+id+'" aria-label="'+n[0]+hint+'" style="--tone:'+n[2]+';--grade85:'+(item?.tone||n[2])+'">'+
-   '<i></i><span>'+(id===sun||id===abyss?'<em>S+</em> ':'')+n[0]+'</span>'+(pending?padlock:'')+'</button>';
+   '<i></i><canvas class="anh1478" width="168" height="188" aria-hidden="true"></canvas><span>'+(id===sun||id===abyss?'<em>S+</em> ':'')+n[0]+'</span>'+(pending?padlock:'')+'</button>';
  }).join('');
+ dressCards(list,i);
  list.style.setProperty('--count',Object.keys(choices()).length);
  if(list.children.length===1){
   const info=document.createElement('small');info.textContent=choices().original[1];list.firstElementChild.append(info);
@@ -394,6 +395,31 @@ const base={
  human:{idle:'human-idle',run:'human-run',attack:'human-attack',jump:'human-jump'},
  quai:{idle:'duy-idle',run:'duy-run',attack:'duy-attack',jump:'duy-jump'}
 };
+// 14.7.8 · Each outfit is a small picture of the hero wearing it. One card is
+// drawn per frame; the chosen card turns over to show the evolved form.
+let cardTurn=0,flipped='';
+function dressCard(card,i,evo=false){
+ const cv=card?.querySelector('.anh1478'),id=card?.dataset.skin;if(!cv)return;
+ if(id!=='original'&&api.rewardPreview(cv,id,evo))return;
+ const src=globalThis.QPortrait1421?.stand(i,evo);if(!src)return;
+ const im=new Image(),pen=cv.getContext('2d'),mine=cv.job1478={};
+ im.onload=()=>{if(cv.job1478!==mine)return;const k=Math.min(cv.width*.92/im.naturalWidth,cv.height*.94/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;pen.clearRect(0,0,cv.width,cv.height);pen.drawImage(im,(cv.width-w)/2,cv.height*.98-h,w,h)};
+ im.src=src;
+}
+function dressCards(list,i){
+ const mine=++cardTurn,todo=[...list.querySelectorAll('[data-skin]')];flipped='';
+ // Nearest to the current outfit first, so the visible cards fill at once.
+ const at=Math.max(0,todo.findIndex(b=>b.dataset.skin===preview));
+ todo.sort((a,b)=>Math.abs([...list.children].indexOf(a)-at)-Math.abs([...list.children].indexOf(b)-at));
+ const next=()=>{if(mine!==cardTurn||!list.isConnected)return;const b=todo.shift();if(!b)return;dressCard(b,i,b.dataset.skin===flipped);requestAnimationFrame(next)};
+ requestAnimationFrame(next);
+}
+function flipCard(){
+ if(flipped===preview||!sheet.open)return;
+ const i=index(),find=id=>sheet.querySelector('.skinChoices444 [data-skin="'+id+'"]'),old=find(flipped),card=find(preview);
+ flipped=preview;if(old)dressCard(old,i);
+ if(card){card.classList.remove('lat1478');void card.offsetWidth;card.classList.add('lat1478');setTimeout(()=>{if(flipped===card.dataset.skin)dressCard(card,i,true)},170)}
+}
 // Keep selection visible without moving the dialog or the page behind it.
 function revealLook(){
  if(!sheet.open)return;
@@ -410,7 +436,7 @@ function update(){
  sheet.querySelectorAll('[data-skin]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===preview)));
  sheet.querySelectorAll('[data-move]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.move===move)));
  sheet.querySelectorAll('[data-cover981]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cover981===preview)));
- revealLook();
+ revealLook();flipCard();
  const prize=hasReel(preview),pending=owed(preview);
  const skillReady=i>=6?!!globalThis.Q27Team?.trial:!!globalThis.Q16Show?.openSkin||prize||!!globalThis.Q16FX&&preview!=='original';
  const reel=!!skillReady&&move==='skill';

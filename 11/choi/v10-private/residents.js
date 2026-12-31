@@ -435,7 +435,8 @@
    if(K===1&&cache.size>=MAX){const first=cache.keys().next().value;cv=cache.get(first);cache.delete(first)}
    else if(K>1&&to2.length>=18){const cu=to2.shift();cv=cache.get(cu);cache.delete(cu)}
    if(!cv){cv=document.createElement('canvas')}
-   if(cv.width!==W*K){cv.width=W*K;cv.height=H*K}
+   // A new canvas is 300×150: its width already equals W*2, so test the height too.
+   if(cv.width!==W*K||cv.height!==H*K){cv.width=W*K;cv.height=H*K}
    if(K>1)to2.push(key);
    const g=cv.getContext('2d');g.setTransform(K,0,0,K,0,0);g.clearRect(0,0,W,H);g.save();g.translate(W/2,H-1);
    painter(g,id,frame*TAU/steps,state,state==='idle'&&frame===8);g.restore();

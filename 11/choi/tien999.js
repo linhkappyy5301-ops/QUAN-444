@@ -55,5 +55,7 @@ function balance(xu){
  if(Math.abs(n)<100)return money(n);
  return Math.abs(n)<100000?trim(n/100,2)+'m':trim(n/100000,5)+'b'
 }
-G.QTien999=Object.freeze({money,balance,convert,rate:RATE});
+// Short form for headers. Prices and purchase screens keep every unit.
+function gon(xu){const n=Math.round(+xu||0),a=Math.abs(n);return a<100?money(n):a<100000?trim(n/100,a<10000?1:0)+'m':trim(n/100000,a<1e6?2:1)+'b'}
+G.QTien999=Object.freeze({money,balance,gon,convert,rate:RATE});
 })();

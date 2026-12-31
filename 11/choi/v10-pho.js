@@ -279,20 +279,20 @@
  }
  // People going about their business behind the interactable residents.
  // Small cached poses keep the crowd inexpensive on mobile.
- const walkers=new Map(),MAX_WALKERS=120;
+ const walkers=new Map(),MAX_WALKERS=96;
  let haze;
  const ambientStats={zone:-1,draws:0,residents:0,machinery:0,steam:0};
  const ease=u=>(u=clamp(u),u*u*(3-2*u));
- function pedestrian(c,x,y,h,i,t,dir,reduce,walking=true,alpha=.68){
+ function pedestrian(c,x,y,h,i,t,dir,reduce,walking=true,alpha=1){
   const frame=reduce?0:floor((t*7/(PI*2)%1)*12),key=[i,walking&&!reduce?1:0,frame].join('/');
   let cell=walkers.get(key);
   if(!cell){
    // Recycle one small sprite surface, never keep a canvas per person per zone.
    if(walkers.size>=MAX_WALKERS){
     const old=walkers.keys().next().value;cell=walkers.get(old);walkers.delete(old);
-    cell.width=80;
-   }else{cell=document.createElement('canvas');cell.width=80;cell.height=104}
-   const g=cell.getContext('2d');
+    cell.width=176;
+   }else{cell=document.createElement('canvas');cell.width=176;cell.height=229}
+   const g=cell.getContext('2d');g.setTransform(2.2,0,0,2.2,0,0);
    G.V10Residents.draw(g,40,101,95,i,frame*PI/42,walking&&!reduce,1);
    walkers.set(key,cell);
   }else{walkers.delete(key);walkers.set(key,cell)}
@@ -403,7 +403,7 @@
    const q=project(home+span*out,z+9*out),height=(i===1?91:106)*q.k;
    if(q.x< -height||q.x>w+height)continue;
    shine(c,q.x,q.y,16*q.k,5*q.k,'#070602bc');
-   pedestrian(c,q.x,q.y,height,id,t,dir,reduce,moving,.94);
+   pedestrian(c,q.x,q.y,height,id,t,dir,reduce,moving);
    ambientStats.residents++;
   }
  }
@@ -425,19 +425,18 @@
     }
    }
    if(!G.V10Residents)return;
-   // Let the working residents be readable. Avoid doubling the existing
-   // anonymous street traffic in these two districts.
-   const base=zone===1||zone===3?(small?6:10):(small?8:16);
-   const n=base+Math.ceil((s.level||0)/(small?4:2.5));
+   // Two sidewalk lanes, everybody whole and the same size as the named
+   // residents. Equal gaps and one pace per lane: nobody merges into anybody.
+   const n=(zone===1||zone===3?3:4)+min(small?1:3,Math.floor((s.level||0)/12));
    ambientStats.walkers=n;ambientStats.vehicles=s.vehicles||0;
-   for(let i=0;i<n;i++){
-    const dir=i%2===0?1:-1;
-    const distance=(i*451+t*dir*(i%3*7+24))%3000;
-    const pos=w*.5+((distance+3000)%3000-1500-x)*.774*zoom;
-    if(pos< -70||pos>w+70)continue;
-    const y=p+(i%3*7+8)*k,ht=(58+i%4*4)*k;
-    shine(c,pos,y,20,5,'#070602cf');
-    pedestrian(c,pos,y,ht,i,t,dir,reduce)
+   if(!s.project)return;
+   const loop=2700;
+   for(const [lane,z,dir,pace] of [[0,-272,1,27],[1,-246,-1,23]])for(let i=0;i<n;i++){
+    const at=((i*loop/n+lane*loop/n*.46+(reduce?0:t*pace*dir))%loop+loop)%loop-loop/2;
+    const q=s.project(at,z),ht=(98+(i*7+lane*3)%4*3)*q.k;
+    if(q.x< -ht||q.x>w+ht)continue;
+    shine(c,q.x,q.y,17*q.k,4.5*q.k,'#070602d8');
+    pedestrian(c,q.x,q.y,ht,(i*7+lane*11+zone*5)%36,t,dir,reduce);
    }
   }finally{c.restore()}
  }

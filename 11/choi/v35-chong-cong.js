@@ -135,7 +135,7 @@ function play({root,ctx,arena,s,size,quiet,tieng,done}){
  // Sau khi cổng sập: Duy cúi mặt trong bóng tóc, một gối chống sàn. Hình gốc chỉ có một nét mặt nên dùng bóng thay cho vẻ mặt mới.
  let giay=null;
  function cuiDau(c,p,h,t,i){
-  const K=2,W=Math.ceil(h*1.3*K*Math.min(3,cam?cam[2]:1)),q2=W/(h*1.3);giay||=document.createElement('canvas');if(giay.width!==W){giay.width=W;giay.height=W}
+  const K=2,W=Math.ceil(h*1.3*K*Math.min(3,cam?cam[2]:1)),q2=W/(h*1.3);giay||=document.createElement('canvas');if(giay.width!==W||giay.height!==W){giay.width=W;giay.height=W}
   const g=giay.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,W);g.setTransform(q2,0,0,q2,W/2,W*.95);
   G.Q15Team?.draw(g,{i,evo:false,height:h,sit:!i&&p.toi&&p.quy>.45?'quy':'',poseOnly:true,time:t,face:p.f,move:p.chuyen?'run':'idle',cycle:p.cy,progress:.35,step:1,run:1,skin:'original'});
   g.globalCompositeOperation='source-atop';
