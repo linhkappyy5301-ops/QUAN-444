@@ -245,7 +245,7 @@ body.ui57-contrast #doi75 .desk75,body.ui57-contrast #doi75 .read75{background:#
 #doi75 .pick75 small{color:var(--warm75);font-variant-numeric:tabular-nums}
 #doi75 .pick75 svg{width:.8em;color:var(--warm75)}
 #doi75 .pick75:focus-within{outline:2px dashed #ffdb8e;outline-offset:-4px}
-#doi75 .pick75 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:16px system-ui}
+#doi75 .pick75 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:16px BangDo444,sans-serif}
 #doi75 .area75 button svg{color:#fdd69b}
 #doi75 .desk75 .zones75{
  container-type:size;position:relative;

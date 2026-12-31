@@ -141,16 +141,16 @@ html body #hd78guide[open][data-tab=loop] .body78{display:grid;grid-template-col
 #hd78guide .guidePrimary444 h3{position:relative;font:clamp(23px,6.4vw,30px)/1.12 Hem444,serif;color:#ffdfab;margin:0}
 #hd78guide .guidePrimary444 p{position:relative;font:650 14px/1.2 QUI,Arial,sans-serif;color:#f7e8c8;margin:0 0 2px}
 #hd78guide .guidePrimary444 .routeCall444{position:relative;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font:900 14px/1.15 QUI,Arial,sans-serif;color:#25160d;background:linear-gradient(100deg,#f2c17b,#d69b58);border:1px solid #ffe0a6;box-shadow:0 3px 0 #734221;text-align:left;letter-spacing:0;padding:7px 11px;z-index:1}
-#hd78guide .routeCall444 span{font:900 25px/1 Arial,sans-serif;animation:guide444Arrow 1.8s ease-in-out infinite}
+#hd78guide .routeCall444 span{font:900 25px/1 BangDo444,sans-serif;animation:guide444Arrow 1.8s ease-in-out infinite}
 #hd78guide .routeCall444:active{transform:translateY(2px);box-shadow:0 1px 0 #734221}
 #hd78guide .guideOther444>small{display:block;font:800 10px/1.2 QUI,Arial,sans-serif;letter-spacing:.07em;color:#c5d8ad;margin:3px 0 5px}
 #hd78guide .guideOther444>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 #hd78guide .guideOther444 button{min-height:52px;display:grid;grid-template-columns:23px minmax(0,1fr) 8px;gap:5px;align-items:center;width:100%;padding:5px;background:#15231ce8;border:1px solid #65765b;color:#ebead4;text-align:left;font-family:QUI,Arial,sans-serif;letter-spacing:0}
-#hd78guide .guideOther444 button i{font:800 19px/1 Arial,sans-serif;color:#bde5ab;text-align:center}
+#hd78guide .guideOther444 button i{font:800 19px/1 BangDo444,sans-serif;color:#bde5ab;text-align:center}
 #hd78guide .guideOther444 button span{min-width:0;display:grid;gap:3px}
 #hd78guide .guideOther444 button b{font:800 13px/1.12 QUI,Arial,sans-serif;color:#f7e0b5}
 #hd78guide .guideOther444 button small{font:650 11px/1.12 QUI,Arial,sans-serif;color:#c9d5bc}
-#hd78guide .guideOther444 button em{font:800 15px/1 Arial,sans-serif;color:#abc28e}
+#hd78guide .guideOther444 button em{font:800 15px/1 BangDo444,sans-serif;color:#abc28e}
 #hd78guide[data-tab=loop] footer{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;margin:8px 0 0}
 html body #hd78guide[open][data-tab=loop] footer #hd78again{margin:0;background:#243521;border-color:#9aab72;color:#dfefbd}
 #hd78guide[data-tab=loop] footer button{min-width:0;min-height:44px;font:800 12px/1.12 QUI,Arial,sans-serif;padding:5px 6px;letter-spacing:0;white-space:normal}

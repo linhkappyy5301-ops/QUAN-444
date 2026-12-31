@@ -46,9 +46,9 @@ box-shadow:inset 0 0 0 2px #20130d,0 4px 0 #080e0a80;
 #life72 .home86 .map87 .tbcMap444.tbcCompact444 span{font-size:11px!important;padding:1px 5px!important}
 
 
-@font-face{font-family:Ink444Brush;src:url(DeMoc16.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:Ink444Copy;src:url(VietMoc16.woff2) format("woff2");font-weight:400 550;font-display:swap}
-@font-face{font-family:Ink444Copy;src:url(VietMoc16.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:Ink444Brush;src:url(ChuDe1477.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Ink444Copy;src:url(ChuHem1477.woff2) format("woff2");font-weight:400 550;font-display:swap}
+@font-face{font-family:Ink444Copy;src:url(ChuHem1477.woff2) format("woff2");font-weight:600 900;font-display:swap}
 :root{
 --ink444-display:Ink444Brush,ButDeDau444,serif;
 --ink444-copy:Ink444Copy,QUI,Arial,sans-serif;
@@ -357,17 +357,17 @@ color:var(--label)!important;
 background:linear-gradient(155deg,#161b17e8,#151711f7 65%),url(assets/hem/grit.webp) center/cover!important;
 border:0!important;border-top:4px solid var(--cut)!important;outline:1px solid #787a6144!important;outline-offset:0!important;
 box-shadow:0 15px 40px #000d!important;
-font:500 14px/1.3 system-ui,sans-serif!important;
+font:500 14px/1.3 BangDo444,sans-serif!important;
 }
 #farmSpecies444::backdrop{background:#060808b5!important}
 #farmSpecies444 header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0;padding:0 0 8px;border:0}
 #farmSpecies444 header>div{min-width:0}
 #farmSpecies444 header .farmIndex444{display:block;font:700 10px/1.15 ui-monospace,monospace!important;letter-spacing:.11em;color:#df8a77!important;margin:0 0 5px}
 #farmSpecies444 header b{display:block;color:#f0e9d8!important;font:750 clamp(23px,6vw,32px)/1 var(--ink444-display),serif!important;text-shadow:none!important}
-#farmSpecies444 p{font:500 12px/1.3 system-ui,sans-serif!important;color:#c2c4ae!important;padding:0;margin:4px 0 12px}
+#farmSpecies444 p{font:500 12px/1.3 BangDo444,sans-serif!important;color:#c2c4ae!important;padding:0;margin:4px 0 12px}
 #farmSpecies444 section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-block:1px solid #a3a68d4d}
 #farmSpecies444 section>p{grid-column:1/-1;padding:16px 0}
-#farmSpecies444 button:not(.farmChoice444){min-width:44px;min-height:44px;width:44px;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;text-align:center;color:var(--label)!important;font:500 25px/1 system-ui,sans-serif!important}
+#farmSpecies444 button:not(.farmChoice444){min-width:44px;min-height:44px;width:44px;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;text-align:center;color:var(--label)!important;font:500 25px/1 BangDo444,sans-serif!important}
 #farmSpecies444 button:not(.farmChoice444):disabled{opacity:.22}
 #farmSpecies444 button.farmChoice444{
 display:grid!important;grid-template-rows:clamp(84px,16dvh,132px) auto auto!important;justify-items:center;align-content:center;text-align:center;gap:4px!important;
@@ -379,7 +379,7 @@ border-bottom:1px solid #a3a68d35!important;background:radial-gradient(ellipse a
 #farmSpecies444 button.farmChoice444:before{content:'M/' attr(data-serial);position:absolute;top:6px;left:6px;color:#c7cdb884;font:600 10px/1 ui-monospace,monospace;letter-spacing:.08em;pointer-events:none}
 #farmSpecies444[data-kind=pet] button.farmChoice444:before{content:'P/' attr(data-serial)}
 #farmSpecies444 button.farmChoice444 :is(img,canvas){position:static!important;display:block;width:100%!important;height:100%!important;max-width:156px!important;object-fit:contain;filter:drop-shadow(0 3px 3px #000b)}
-#farmSpecies444 button.farmChoice444 b{font:750 13px/1.2 system-ui,sans-serif!important;color:#f2efdf!important;white-space:normal;overflow-wrap:anywhere}
+#farmSpecies444 button.farmChoice444 b{font:750 13px/1.2 BangDo444,sans-serif!important;color:#f2efdf!important;white-space:normal;overflow-wrap:anywhere}
 #farmSpecies444 button.farmChoice444 small{color:var(--signal)!important;font:650 11px/1.2 ui-monospace,monospace!important;letter-spacing:0!important}
 #farmSpecies444 button.farmChoice444:disabled{opacity:.50!important;filter:saturate(.3)}
 #farmSpecies444 button.farmChoice444:disabled small{color:#c8baa8!important}
@@ -398,7 +398,7 @@ border-bottom:1px solid #a3a68d35!important;background:radial-gradient(ellipse a
 #farmSpecies444[open] :is(header,section,footer){background:transparent!important;box-shadow:none!important}
 #farmSpecies444[open] header::before,#farmSpecies444[open] header::after{content:none!important}
 #farmSpecies444[open] :is(header,section,footer){padding-inline:0!important}
-#farmSpecies444[open] p{font-family:system-ui,sans-serif!important;color:#c2c4ae!important}
-#farmSpecies444[open] button.farmChoice444 b{font-family:system-ui,sans-serif!important}
+#farmSpecies444[open] p{font-family:BangDo444,sans-serif!important;color:#c2c4ae!important}
+#farmSpecies444[open] button.farmChoice444 b{font-family:BangDo444,sans-serif!important}
 #farmSpecies444[open] button.farmChoice444 small,#farmSpecies444[open] header .farmIndex444,#farmSpecies444[open] footer span{font-family:ui-monospace,monospace!important}
 

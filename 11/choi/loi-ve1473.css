@@ -140,3 +140,6 @@ body.ui57-still .chi1473 *,body.ui57-still #life72 .home86 .moi1473{animation:no
   html body:not(#v1473) #dan144 nav button{padding-inline:5px!important}
   html body:not(#v1473) #life72 .home86 #clock25{min-width:70px!important;padding-inline:7px!important}}
 }
+@layer qmenu1464{
+ html body:not(#v1473) #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 #start .fieldLabel444{white-space:nowrap!important;font-size:clamp(9.5px,6.7cqw,12.5px)!important}
+}

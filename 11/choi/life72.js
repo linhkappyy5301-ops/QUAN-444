@@ -930,7 +930,7 @@
    slip('street99','map','Vào phố',lead.action==='street'?'Dạo phố buổi tối':'Gặp cư dân')+
    slip('dan144','mark','Lối về',lead.action==='story'?lead.hint:'Chưa biết làm gì?')+'</nav>';
   return '<div class="l72wrap l72isle home86 playFirst444 '+(night?'dark72':'')+'" data-play444="'+lead.action+'" data-screen="home">'+bar+
-    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+cardGate+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶︎</span> Cách chơi')+button('sau444','Đài Rỉ Sét')+button('more143','Khám phá ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
+    '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+cardGate+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶</span> Cách chơi')+button('sau444','Đài Rỉ Sét')+button('more143','Khám phá ⋯','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
     '<nav id="menu143" hidden aria-label="Tiện ích">'+button('goals','Mục tiêu')+button('album','Hồ sơ tiêu bản')+button('book','Sổ tay')+button('radio','Radio 444')+button('jobs23','Công tuần')+button('tbc144','Tiêu Bản Chiến')+button('more143','Đóng')+'</nav>'+
     '<div class="log87">'+progress+pin+'</div>'+(alert?'<small role="alert">'+alert+'</small>':'')+'</div>';
  }

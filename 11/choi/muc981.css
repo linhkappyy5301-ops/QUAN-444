@@ -1,20 +1,7 @@
 /* Máu Khô for the hand-cut signage. Bụi Sắt retains both cases and separate
    Vietnamese tones for dialogue, labels and small control copy. */
-@font-face{font-family:MauKho;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:BuiSat;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 550;font-display:swap}
-@font-face{font-family:BuiSat;src:url(assets/fonts/BuiSatDam981.woff2) format('woff2');font-weight:551 900;font-display:swap}
 /* Legacy canvas signs and HUDs look up these names directly. They share
    the same three WOFF2 resources as the DOM. */
-@font-face{font-family:QUI;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 550;font-display:swap}
-@font-face{font-family:QUI;src:url(assets/fonts/BuiSatDam981.woff2) format('woff2');font-weight:551 900;font-display:swap}
-@font-face{font-family:QPunk;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:QBody;src:url(assets/fonts/BuiSat981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:QGothic;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:QGaiSat;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Hem444Panel;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:Hem444;src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:"Q444 Ben Tau Punk";src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:800;font-display:swap}
-@font-face{font-family:"Q444 Ben Tau";src:url(assets/fonts/MauKho981.woff2) format('woff2');font-weight:800;font-display:swap}
 html:root,html body{
  --paint981:MauKho,BuiSat,sans-serif;
  --copy981:BuiSat,'Arial Narrow',sans-serif;

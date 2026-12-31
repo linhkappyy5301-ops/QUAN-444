@@ -5,7 +5,7 @@
 #arena999{
  --bg:#0d0f10;--panel:#161b1b;--line:#4c574f;--text:#f1eadb;--muted:#aeb6ad;--blue:#8fdcff;--red:#ff8a73;--gold:#f2c27a;
  width:min(1000px,97vw);max-height:96dvh;margin:auto;padding:0;border:1px solid #6d5a40;border-radius:6px;
- background:linear-gradient(180deg,#151917,#0b0d0e);color:var(--text);font:600 15px/1.35 system-ui,sans-serif;overflow:hidden;
+ background:linear-gradient(180deg,#151917,#0b0d0e);color:var(--text);font:600 15px/1.35 BangDo444,sans-serif;overflow:hidden;
  box-shadow:0 0 0 1px #000,0 20px 60px #000c
 }
 #arena999:not([open]){display:none}
@@ -63,7 +63,7 @@
 #arena999 .a9how{border-left:3px solid #c9945a;padding-left:10px}
 #arena999 .a9result.win h2{color:#b8f78a}
 #arena999 .a9result.loss h2{color:#ff8a73}
-#arena999 .a9rank{display:inline-grid;place-items:center;width:1.9em;height:1.9em;margin-right:.5em;vertical-align:middle;border-radius:3px;font:900 13px/1 system-ui;color:#101210;background:var(--rk,#8c9a8f);box-shadow:inset 0 -3px #0005,0 0 0 1px #000}
+#arena999 .a9rank{display:inline-grid;place-items:center;width:1.9em;height:1.9em;margin-right:.5em;vertical-align:middle;border-radius:3px;font:900 13px/1 BangDo444,sans-serif;color:#101210;background:var(--rk,#8c9a8f);box-shadow:inset 0 -3px #0005,0 0 0 1px #000}
 #arena999 .a9rank.big{width:64px;height:64px;font-size:34px;margin:0;flex:none;border-radius:6px;box-shadow:inset 0 -6px #0005,0 0 0 2px #000,0 0 24px var(--rk)}
 #arena999 .rF{--rk:#8c9a8f}#arena999 .rE{--rk:#9fc98a}#arena999 .rD{--rk:#6fd3a8}#arena999 .rC{--rk:#6fb8ff}#arena999 .rB{--rk:#b597ff}#arena999 .rA{--rk:#ffb45c}#arena999 .rS{--rk:#ff5a4a;color:#fff6e8}
 #arena999 .a9me{display:flex;align-items:center;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#121716}
@@ -119,7 +119,7 @@
 #arena999 .a9area{display:grid;gap:4px;grid-template-columns:var(--turn) 1fr var(--turn)}
 #arena999 .a9area button{
  background:#352318;border:1px solid var(--gold);padding:0;
- font:normal 32px/1 sans-serif;display:grid;place-items:center
+ font:normal 32px/1 BangDo444,sans-serif;display:grid;place-items:center
 }
 #arena999 .a9area div{
  position:relative;display:flex;justify-content:center;align-items:center;gap:.58em;

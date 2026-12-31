@@ -1,17 +1,17 @@
 
-@font-face{font-family:ButDe444;src:url(DeMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:BangDo444;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:BuiSat;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:MauKho;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:QUI;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:QPunk;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:QBody;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:QGothic;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:QGaiSat;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Hem444Panel;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Hem444;src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Q444 Ben Tau Punk";src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Q444 Ben Tau";src:url(VietMoc16.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:ButDe444;src:url(ChuDe1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:BangDo444;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:BuiSat;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:MauKho;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QUI;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QPunk;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QBody;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QGothic;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:QGaiSat;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444Panel;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hem444;src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau Punk";src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Q444 Ben Tau";src:url(ChuHem1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html:root,html body{--paint981:BangDo444,sans-serif;--copy981:var(--paint981)}
 @layer v10-lettering {
 :where(body,body *),body ::before,body ::after,body ::placeholder {

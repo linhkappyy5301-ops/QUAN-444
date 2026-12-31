@@ -10,7 +10,7 @@
 .mnDiThe.mnArt .mnSlide.on{transform:scale(1.07)}
 .mnStage .mnCap{position:absolute;left:0;right:0;bottom:3%;z-index:5;text-align:center;line-height:1.05;pointer-events:none;text-shadow:0 2px 0 #000,0 0 8px #000}
 .mnCap b{display:block;font:700 clamp(12px,2.2cqw,20px) QPunk,'Oswald',sans-serif;letter-spacing:2px;color:#c9ff9e}
-.mnCap small{display:block;margin-top:2px;font:600 clamp(9px,1.4cqw,12px) 'Barlow Condensed',sans-serif;letter-spacing:1.5px;color:#e6c08a}
+.mnCap small{display:block;margin-top:2px;font:600 clamp(9px,1.4cqw,12px) BangDo444,sans-serif;letter-spacing:1.5px;color:#e6c08a}
 @media (prefers-reduced-motion: reduce){.mnDiThe .mnSlide{transition:opacity .6s linear;transform:translateX(-50%)!important}.mnDiThe.mnArt .mnSlide{transform:none!important}}
 
 /* ---- Sổ lệnh F–S ---- */
@@ -28,7 +28,7 @@
 
 /* ---- Nhiệm vụ nhạc đặc biệt ---- */
 .ldContract.b4special{position:relative;border-color:var(--c,#7dffb0)!important;box-shadow:0 0 0 1px var(--c,#7dffb0),0 0 18px -4px var(--c,#7dffb0)}
-.b4ribbon{position:absolute;top:-11px;left:10px;z-index:2;padding:2px 8px;background:var(--c,#7dffb0);color:#0b0c0d;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.8px;max-width:calc(100% - 20px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.b4ribbon{position:absolute;top:-11px;left:10px;z-index:2;padding:2px 8px;background:var(--c,#7dffb0);color:#0b0c0d;font:700 11px BangDo444,sans-serif;letter-spacing:.8px;max-width:calc(100% - 20px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .b4disc.b4pool .b4head{flex-wrap:wrap;row-gap:2px}
 .b4disc.b4pool .b4head span{font-size:12px}
 
@@ -52,11 +52,11 @@
 .mnDiThe.mnStory .mnSlide{left:auto;right:4%;bottom:34%;height:50%;max-width:42%;transform:translateY(6px);opacity:0}
 .mnDiThe.mnStory .mnSlide.on{opacity:.97;transform:translateY(0)}
 .mnStage .mnCap.mnCap{bottom:0;padding:16% 4% 3%;text-align:left;background:linear-gradient(0deg,#07060af2 0%,#07060ad0 55%,transparent);line-height:1.2}
-.mnCap p{margin:4px 0 0;font:500 clamp(10.5px,1.9cqw,13.5px)/1.32 'Barlow Condensed',sans-serif;color:#efe4cf;letter-spacing:.2px;text-wrap:pretty}
+.mnCap p{margin:4px 0 0;font:500 clamp(10.5px,1.9cqw,13.5px)/1.32 BangDo444,sans-serif;color:#efe4cf;letter-spacing:.2px;text-wrap:pretty}
 .mnBottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mnDots{display:flex;gap:5px;flex-wrap:wrap}
 .mnDots i{width:6px;height:6px;border-radius:50%;background:#5c513f}
 .mnDots i.on{background:#c9ff9e;box-shadow:0 0 6px #9df27a}
-.mnNext{pointer-events:auto;min-height:28px;padding:3px 10px;border:1px solid #6b5a44;background:#17191ccc;color:#e6c08a;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:1px;cursor:pointer}
+.mnNext{pointer-events:auto;min-height:28px;padding:3px 10px;border:1px solid #6b5a44;background:#17191ccc;color:#e6c08a;font:700 12px BangDo444,sans-serif;letter-spacing:1px;cursor:pointer}
 .mnNext:hover,.mnNext:focus-visible{border-color:#c9ff9e;color:#c9ff9e}
 @media (prefers-reduced-motion: reduce){#mnBg img,.mnDiThe.mnStory .mnPic{transition:opacity .6s linear;transform:none!important}}

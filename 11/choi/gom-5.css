@@ -2,7 +2,7 @@
 #new444{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(94vw,480px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #c5925e;border-radius:2px;background:repeating-linear-gradient(103deg,#a46c3220 0 1px,transparent 1px 11px),linear-gradient(145deg,#33271d,#161714 48%,#101b19);color:#f4e5c9;box-shadow:inset 0 0 0 3px #100e0b,inset 0 0 0 4px #70583d,0 15px 55px #020706de;font:600 14px/1.23 QUI,Arial,sans-serif;text-align:left;z-index:9999}
 #new444::backdrop{background:#080908b5}#new444 *{box-sizing:border-box}
 #new444 header{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#e7bb88;font:800 11px/1.15 QUI,Arial,sans-serif;letter-spacing:.09em}
-#new444 header button{width:44px;height:44px;padding:0;background:#22221b;border:1px solid #96815b;color:#ffeac9;font:800 24px/1 Arial,sans-serif;cursor:pointer;border-radius:2px}
+#new444 header button{width:44px;height:44px;padding:0;background:#22221b;border:1px solid #96815b;color:#ffeac9;font:800 24px/1 BangDo444,sans-serif;cursor:pointer;border-radius:2px}
 #new444 .guideInk444{position:relative;margin:6px 0 10px;padding:11px 12px;border-left:3px solid #df995e;background:linear-gradient(95deg,#59301fbb,#221b14);box-shadow:inset 0 0 0 1px #b182534d;overflow:hidden}
 #new444 .guideInk444:after{content:'444';position:absolute;right:4%;top:-14%;font:clamp(65px,20vw,110px)/1 Hem444,serif;color:#dfb18013;pointer-events:none}
 #new444 .guideInk444 small{color:#d4b77f;font-size:10px;font-weight:850;letter-spacing:.14em}
@@ -10,12 +10,12 @@
 #new444 p{position:relative;margin:0;font:600 13px/1.25 QUI,Arial,sans-serif;color:#f4e2be}
 #new444 .new444rows{display:grid;grid-template-columns:1fr;gap:5px}
 #new444 .route444{box-sizing:border-box;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 14px;align-items:center;gap:8px;min-height:58px;width:100%;padding:5px 9px;background:#111c18e8;border:1px solid #6e6948;color:#e9ead0;text-align:left;cursor:pointer;border-radius:2px;font-family:QUI,Arial,sans-serif;touch-action:manipulation}
-#new444 .route444 .routeIcon444{display:grid;place-items:center;width:32px;height:32px;border:1px solid #789678;background:linear-gradient(145deg,#203629,#141d18);color:#cbe2a6;font:800 22px/1 Arial,sans-serif;clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%)}
+#new444 .route444 .routeIcon444{display:grid;place-items:center;width:32px;height:32px;border:1px solid #789678;background:linear-gradient(145deg,#203629,#141d18);color:#cbe2a6;font:800 22px/1 BangDo444,sans-serif;clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%)}
 #new444 .route444>span:nth-child(2){min-width:0;display:grid;gap:1px}
 #new444 .route444 small{font-size:8px;color:#c0ae8a;letter-spacing:.08em}
 #new444 .route444 b{display:block;font:900 14px/1.1 QUI,Arial,sans-serif;color:#f8dfb2}
 #new444 .route444>span:nth-child(2)>span{font-size:12px;color:#e3d7bb;line-height:1.2}
-#new444 .route444 i{font:800 24px/1 Arial,sans-serif;color:#b8d6a7}
+#new444 .route444 i{font:800 24px/1 BangDo444,sans-serif;color:#b8d6a7}
 #new444 .routePrimary444{background:linear-gradient(110deg,#693a24,#321f16);border-color:#e6ad76;box-shadow:inset 0 0 0 2px #9b613744,0 0 9px #e5a16a2a}
 #new444 .routePrimary444 .routeIcon444{color:#fce2ae;background:#422c1c;border-color:#dfae73}
 #new444 .routePrimary444 i{color:#ffce95;animation:route444Nudge 1.8s ease-in-out infinite}

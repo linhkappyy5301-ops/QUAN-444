@@ -120,7 +120,7 @@ body.ui57-compact #app #overlay #dialog .ldHQOptions button{min-height:54px!impo
  #app #overlay #dialog.ldModal .briefHero.scene60{min-height:64px;padding:8px!important}
 }
 body.ui57-compact #app #a5perk .a5card :is(.a5mem,.a5who){display:none!important}
-body.ui57-compact #app #a5perk .a5card .a5ic{font-family:system-ui,sans-serif!important}
+body.ui57-compact #app #a5perk .a5card .a5ic{font-family:BangDo444,sans-serif!important}
 body.ui57-compact #app #a5perk .a5card{min-height:96px!important}
 body.ui57-compact #app #a5perk .a5card .hint57{letter-spacing:.025em!important}
 body.ui57-compact #app #a5perk .a5card.t-hiem .a5ic{color:#95eafa}

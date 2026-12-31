@@ -551,7 +551,7 @@ function browse(k){
  roster.style.setProperty('--a9room',zone.heroes.length<=2&&room?'url("'+room.image+'")':'none');
  roster.innerHTML=zone.heroes.map(i=>{
   const name=esc(short(i));
-  if(!unlocked(i))return '<button type="button" class="a9hero locked" disabled aria-label="'+name+' chưa tuyển">'+heroCard(i)+'<i aria-hidden="true">🔒</i></button>';
+  if(!unlocked(i))return '<button type="button" class="a9hero locked" disabled aria-label="'+name+' chưa tuyển">'+heroCard(i)+'<i aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><path fill="currentColor" d="M5 11h14v10H5z"/></svg></i></button>';
   const at=A.team.indexOf(i);
   return '<button type="button" class="a9hero'+(at>=0?' in':'')+'" data-hero="'+i+'" aria-label="'+name+(at>=0?' · '+SLOT[at]:'')+'" style="--hero:'+chars[i].color+'">'+heroCard(i)+'<i aria-hidden="true">'+(at===0?'ĐT':at>0?'HT'+at:'＋')+'</i></button>';
  }).join('');

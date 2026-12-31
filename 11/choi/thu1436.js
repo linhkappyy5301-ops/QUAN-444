@@ -78,7 +78,7 @@
    c.beginPath();c.ellipse(x,y,b,d,0,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=l;c.stroke()}
   }
   function say(x,y,s,col=sand,sz=26,max=300){
-   c.save();c.font=sz+'px VietMoc16,BangDo444,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=5;c.strokeStyle=ink;c.strokeText(s,x,y,max);c.fillStyle=col;c.fillText(s,x,y,max);c.restore()
+   c.save();c.font=sz+'px BangDo444,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=5;c.strokeStyle=ink;c.strokeText(s,x,y,max);c.fillStyle=col;c.fillText(s,x,y,max);c.restore()
   }
   function spark(x,y,col=brass){
    if(!done||done>1.05||still)return;

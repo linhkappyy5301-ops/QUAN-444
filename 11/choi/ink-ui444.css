@@ -1,8 +1,8 @@
 /* QUẬN 444 • use the exact face files mapped by the approved v10/v12 main shell.
    No new typeface or generated frame artwork. */
-@font-face{font-family:Ink444Brush;src:url(DeMoc16.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:Ink444Copy;src:url(VietMoc16.woff2) format("woff2");font-weight:400 550;font-display:swap}
-@font-face{font-family:Ink444Copy;src:url(VietMoc16.woff2) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:Ink444Brush;src:url(ChuDe1477.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Ink444Copy;src:url(ChuHem1477.woff2) format("woff2");font-weight:400 550;font-display:swap}
+@font-face{font-family:Ink444Copy;src:url(ChuHem1477.woff2) format("woff2");font-weight:600 900;font-display:swap}
 :root{
  --ink444-display:Ink444Brush,ButDeDau444,serif;
  --ink444-copy:Ink444Copy,QUI,Arial,sans-serif;

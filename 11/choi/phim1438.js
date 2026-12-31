@@ -27,7 +27,7 @@
    if(width){c.strokeStyle=color;c.lineWidth=width;c.stroke()}else{c.closePath();c.fillStyle=color;c.fill()}
   }
   function label(x,y,s,col=paper,sz=29){
-   c.save();c.font=sz+'px VietMoc16,BangDo444,sans-serif';c.textAlign='center';c.textBaseline='middle';
+   c.save();c.font=sz+'px BangDo444,sans-serif';c.textAlign='center';c.textBaseline='middle';
    c.lineWidth=6;c.strokeStyle=ink;c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y);c.restore()
   }
   function star(x,y,r,col,a=0){

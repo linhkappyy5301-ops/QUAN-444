@@ -41,6 +41,18 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
    }
    assert.equal(new Set(cao).size,1,'hộp phải đứng yên khi đổi mục: '+cao);
   }
+  // Một bộ chữ cho cả game: không màn nào rơi về chữ của máy.
+  await p.setViewportSize({width:390,height:700});
+  const cdp0=await p.context().newCDPSession(p);await cdp0.send('DOM.enable');await cdp0.send('CSS.enable');
+  for(const [ten,js] of [['đảo','Q72Life.open(true)'],['Lối về','Q72Life.open(true);QDan144.open()'],['trụ sở','ldHQ()'],['bảng kèo','ldBoard(true)']]){
+   await dao(p);await p.evaluate(js);await p.waitForTimeout(700);await p.evaluate(()=>document.fonts.ready);
+   const {root:r0}=await cdp0.send('DOM.getDocument'),la=new Set();
+   for(const sel of ['#life72[open] button','#dan144[open] button','#dialog:not(.hidden) button','#dialog:not(.hidden) span']){
+    const {nodeIds}=await cdp0.send('DOM.querySelectorAll',{nodeId:r0.nodeId,selector:sel});
+    for(const nodeId of nodeIds.slice(0,30)){const {fonts}=await cdp0.send('CSS.getPlatformFontsForNode',{nodeId});for(const f of fonts)if(!/^Chu (Hem|De) 1477$/.test(f.familyName))la.add(f.familyName)}
+   }
+   assert.deepEqual([...la],[],'chữ lạ ở '+ten);
+  }
   // Phố: canvas không bị ép vẽ bằng CPU; đẩy cần gần thẳng đứng không làm đổi mặt liên tục.
   await p.setViewportSize({width:390,height:700});await dao(p);await p.evaluate(()=>{document.querySelector('[data-life=exit]').click();QDo99.enter(true)});await p.waitForSelector('#doStick',{state:'visible'});await p.waitForTimeout(1500);
   assert.equal(await p.evaluate(()=>!!document.getElementById('doCanvas').getContext('2d').getContextAttributes?.().willReadFrequently),false);

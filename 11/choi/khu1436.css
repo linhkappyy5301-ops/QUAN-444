@@ -23,7 +23,7 @@ html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 button.chon1436{
 html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 .chon1436 span{position:static!important;text-align:center;white-space:nowrap;font:inherit!important}
 html body .ds1436 .vung1436 button.chon1436::before{content:""!important;display:block!important;position:static!important;width:0;height:0;
  background:none!important;box-shadow:none!important;border:5px solid transparent;border-top:6px solid currentColor;transform:translateY(3px);order:1}
-html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 button:not(.chon1436){display:flex!important;justify-content:center;align-items:center;font:700 23px/.8 sans-serif!important;background:#51211a!important;border-top:1px solid #755633!important}
+html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 button:not(.chon1436){display:flex!important;justify-content:center;align-items:center;font:700 23px/.8 BangDo444,sans-serif!important;background:#51211a!important;border-top:1px solid #755633!important}
 html body .ds1436 .vung1436 button:is(:hover,:focus-visible){outline:2px solid #ffe19a!important;outline-offset:-2px}
 html body .ds1436 .vung1436 button::after{display:none!important}
 html body #forge16 nav.ds1436 button.nguoi1436{padding:0!important;display:flex!important;flex-direction:column;align-items:center;position:relative}

@@ -28,7 +28,7 @@ body #app #supportDock button.support{
 body #app #viewport #u4 #u4top #u4run{
  background:linear-gradient(145deg,#531f1eeb,#1e1013e8)!important;border-color:#db866b!important
 }
-body #app #viewport #u4 #u4menu{font-family:system-ui,sans-serif!important;font-size:18px;line-height:1}
+body #app #viewport #u4 #u4menu{font-family:BangDo444,sans-serif!important;font-size:18px;line-height:1}
 body #app #viewport #u4 #u4more,body #app #viewport #u4 #u4info{
  background:var(--h90-tape),linear-gradient(110deg,#162d2c,#08161a 60%,#0a1518)!important
 }

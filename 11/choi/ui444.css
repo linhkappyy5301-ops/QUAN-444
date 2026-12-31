@@ -1,5 +1,4 @@
 /* QUẬN 444 · giao diện "Hẻm Máy": kim loại xám + LCD, đồng-xanh hữu cơ, khung xương-sừng. Tải sau district25.css. */
-@font-face{font-family:QGaiSat;src:url('assets/q444-gaisat.ttf?v=3') format('truetype');font-weight:400 900;font-display:swap}
 :root{--u4metal:linear-gradient(180deg,#7d8388,#5a6065 12%,#40464a 55%,#23272a);--u4lcd:#0e1b10;--u4lcdTxt:#9df27a;--u4copper:#b0643a;--u4patina:#4f8f6a;--u4bone:#d8ccb0;--u4blood:#8e1f1a}
 
 /* ---------- Font tiêu đề chrome gai ---------- */
@@ -185,14 +184,7 @@ body.u4portrait #ldRadio{top:auto!important;bottom:calc(var(--u4k,1)*296px + 8px
    Một họ chữ duy nhất: Barlow Condensed (thân chữ, nút, nhãn) + "Q444 Gai Sắt 2"
    (cùng khung Barlow Condensed Black Italic, gai thép) cho tiêu đề. Đều đủ dấu tiếng Việt.
    ===================================================================== */
-@font-face{font-family:QUI;src:url('assets/q444-body.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:QUI;src:url('assets/q444-ui-medium.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:QUI;src:url('assets/q444-ui-semibold.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:QUI;src:url('assets/q444-ui-bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
 /* Tên chữ cũ (Oswald / Cormorant) trỏ về cùng họ Barlow để cả canvas lẫn CSS cũ đồng bộ */
-@font-face{font-family:QPunk;src:url('assets/q444-ui-bold.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:QGothic;src:url('assets/q444-ui-bold.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:QBody;src:url('assets/q444-ui-medium.ttf') format('truetype');font-weight:100 900;font-display:swap}
 :root{--mono:QUI,'Arial Narrow',sans-serif;--u4ui:QUI,'Arial Narrow',sans-serif;--u4steel:linear-gradient(180deg,#fbfbff 0%,#d9d6e6 30%,#6d6a82 50%,#f1eefb 57%,#a29dbb 78%,#4d4962 100%)}
 html,body,button,input,select,textarea{font-family:var(--u4ui)}
 #goal,#bossbar,.titlecontent p,.support small,.heroInfo strong,#dialog .heroInfo p,.ldRankTabs button,.ldContractBody strong,.ldClientSmall span,.ldObjectives li,#ldRadio,#u4,#u4 button,.u4row.opt span,.u4hint,#u4info p{font-family:var(--u4ui)!important}

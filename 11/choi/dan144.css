@@ -28,7 +28,7 @@
 #dan144 :is(button,summary):focus-visible{outline:2px solid #dbff94;outline-offset:-3px}
 #dan144 button:active{filter:brightness(1.22)}
 #dan144 :is(.hot144,[aria-pressed=true]){background:var(--grain444),linear-gradient(#b94d32,#902c1c);border-color:#e6ad70;color:#fff9eb}
-#dan144 header button{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);width:44px;font-family:sans-serif;font-size:23px;background:#19140fdb}
+#dan144 header button{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);width:44px;font-family:BangDo444,sans-serif;font-size:23px;background:#19140fdb}
 #dan144 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:var(--g);flex:none}
 #dan144 nav button{padding:5px 1px;font-size:clamp(15px,4.3vw,21px)}
 #dan144 section{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 var(--g) var(--g);scrollbar-width:thin;scrollbar-color:#d39957 #1e180f}
@@ -43,7 +43,7 @@
 #dan144 .trio144 img{width:clamp(42px,8dvh,76px);max-width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #966b41}
 #dan144 .links144 button{width:100%;justify-content:space-between;text-align:left;padding:.45em .6em;background:#150f0b70;border:0;border-bottom:1px solid #725537;box-shadow:none}
 #dan144 .links144 b{color:#fff0d6}
-#dan144 .links144 i{color:#e6b370;font:1.4em/1 sans-serif}
+#dan144 .links144 i{color:#e6b370;font:1.4em/1 BangDo444,sans-serif}
 #dan144 summary{cursor:pointer;color:#f1c284;padding:.48em .2em;min-height:42px}
 #dan144 details p{font-size:.94em}
 @media(max-height:480px){
@@ -90,7 +90,7 @@ html body #life72 .weekOnly444 article .docket23{display:flex;justify-content:ce
 #dan144 .playWay444 p{font:650 14px/1.25 QUI,Arial,sans-serif;margin:0 0 9px;color:#f4e9ce}
 #dan144 .playWay444 .wayAction442{display:block}
 #dan144 .playWay444 .wayAction442 .hot144{width:100%;min-height:48px;justify-content:space-between;position:relative;font:850 15px/1.15 QUI,Arial,sans-serif;padding:8px 12px;text-align:left}
-#dan144 .playWay444 .wayAction442 .hot144:after{content:'›';font:900 25px/1 Arial,sans-serif;color:#ffdb9b;animation:playWayPulse444 2.8s ease-in-out infinite}
+#dan144 .playWay444 .wayAction442 .hot144:after{content:'›';font:900 25px/1 BangDo444,sans-serif;color:#ffdb9b;animation:playWayPulse444 2.8s ease-in-out infinite}
 #dan144 .wayOptional444{border:1px solid #705337;background:#1b2019;padding:0 8px}
 #dan144 .wayOptional444 summary{min-height:44px;font:750 13px/1.14 QUI,Arial,sans-serif;color:#d9c19a;display:flex;align-items:center;gap:8px}
 #dan144 .wayOptional444 summary:before{content:'+';font-size:16px;color:#d8a76b}

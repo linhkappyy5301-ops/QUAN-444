@@ -53,7 +53,8 @@
   if(wide&&reduced&&!large)zoom=port?.88:U4.touch?.94:.94;
   if(wide&&previous&&!reduced){
    const gap=zoom-previous.base.zoom;
-   if(gap<0)zoom=previous.base.zoom+gap*(1-exp(-dt*9)),rest=0;
+   if(gap<-.012)zoom=previous.base.zoom+gap*(1-exp(-dt*5.5)),rest=0;
+   else if(gap<0)zoom=previous.base.zoom;
    else{
     rest=gap>.035||rest>.7?rest+dt:0;
     zoom=previous.base.zoom+(rest>.7?gap*(1-exp(-dt*1.7)):0);

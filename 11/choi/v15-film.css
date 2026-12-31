@@ -14,7 +14,7 @@
 #film15 canvas{display:block;max-width:100%;width:100%;height:auto}
 #film15 .reticle15{position:absolute;inset:7% 5%;border:2px solid #ffdfa3b3;mask:linear-gradient(90deg,#000 7%,transparent 7% 93%,#000 93%),linear-gradient(#000 11%,transparent 11% 89%,#000 89%);mask-composite:intersect;pointer-events:none}
 #film15 .scope15 :is(span,output){position:absolute;top:8%;left:6%;font-size:.9em;padding:.2em .45em;background:#1d0b04e3;color:#f1c374;pointer-events:none}
-#film15 .scope15 output{left:auto;right:6%;font-family:monospace}
+#film15 .scope15 output{left:auto;right:6%;font-family:BangDo444,sans-serif}
 #film15 aside{display:flex;width:30%;flex-flow:column;justify-content:space-around;align-items:center;gap:.5em}
 #film15 .stamp15{width:88%;border:.27em double #735937;box-shadow:0 .15em 1em #110b07;overflow:hidden;position:relative}
 #film15 .stamp15 canvas{filter:sepia(.47) hue-rotate(37deg)}

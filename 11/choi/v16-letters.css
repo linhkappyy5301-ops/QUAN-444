@@ -1,6 +1,6 @@
 /* Only selected words go through the second press. Body and headings
    share the original irregular cut, alternates and Vietnamese marks. */
-@font-face{font-family:ButDeDau444;src:url(ButDe444.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:ButDeDau444;src:url(ChuDe1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @layer type16{
  #titleScreen h1.mark57 strong,#dialog .mast107 strong em,
  #show16 .rub16,#h77 .rub16,#forge16 .rub16{

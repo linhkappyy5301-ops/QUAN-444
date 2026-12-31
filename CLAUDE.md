@@ -34,3 +34,12 @@ Compare each proposed monster with its current release at the same in-game scale
 ## Build and review
 
 Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use the same version for the title, footer and v10-preview query. Run `npm install --prefix tools`, `python3 tools/gom.py`, then `python3 tools/gom.py --kiem`. Generated index, variant entry and gom files must match. Serve with `python3 -m http.server 8000` from the root. Open `/11/` and `/11/?thu=epic` with a separate test profile. Both must land at the normal entry. Test all ten loans in Trụ sở using Thử chiêu. See README.md for regression commands. Check phone portrait, landscape and desktop, motion settings and reload before publishing.
+
+## 14.7.7 · chữ, khung nút, dẫn đường (1 Jan 2027, owner's request, branch until the owner says yes)
+- Two typefaces only. Titles: `ChuDe1477.woff2`. Everything else (copy, buttons, HUD, canvas): `ChuHem1477.woff2`. Both are built from fonts already in the repo by `tools/chu1477.py`. All old family names are aliases in `v10-ui.css`; never write `system-ui`, `Arial` or a new face. "lêDUY" keeps its lower-case l and ê through a ligature.
+- Painted plates are three-slice (`border-image ... 0 N fill`), never `background: ... 100% 100%` on a wide row. Red and green plates are for actions; list rows use the dark ticket.
+- `#dan144` keeps one height for every tab. `dan144.js` owns the two roads (story / explorer), stored in `qt444-loi-ve-v1`. It reads game state and never writes it.
+- `dan-duong1473.js` reveals one place on the island per visit for new profiles only (`qt444-dan-duong-v1`). Profiles that have played see everything.
+- Street canvas must not use `willReadFrequently`: it moves drawing to the CPU.
+- The owner asked for less shake: ordinary hits do not move the picture; heavy hits nudge it at most 1.15 px on phones (`juice444.js`).
+- Test: `tests/loive1473.cjs`.

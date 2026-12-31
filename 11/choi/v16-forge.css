@@ -59,7 +59,7 @@
 #forge16 .tag16 strong{color:#722e18;white-space:nowrap}
 #forge16 .billet16>div{display:grid;align-items:center;grid-template-columns:1fr 1fr .65fr 1fr;gap:.25em;text-align:center;padding:.12em 0;border-bottom:1px dashed #8f5c35}
 #forge16 .billet16 span{text-align:left}
-#forge16 .billet16 i{font:1.06em/1 sans-serif;color:#8a4a25}
+#forge16 .billet16 i{font:1.06em/1 BangDo444,sans-serif;color:#8a4a25}
 #forge16 .billet16 :is(strong,b){font:1.29em/1.2 var(--font16)}
 #forge16 .billet16 strong{color:#7c2613}
 #forge16 #strike16,#forge16 .ways16 button{color:#ffebc0;font:1.05em/1.14 var(--font16);border:1px solid #4a2315;padding:.42em .18em;min-height:40px}

@@ -23,7 +23,7 @@ background:var(--q12-fibre),#17241e!important;font:normal clamp(15px,2.45vw,22px
 html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 .chon1436 span{position:static!important;text-align:center;white-space:nowrap;font:inherit!important}
 html body .ds1436 .vung1436 button.chon1436::before{content:""!important;display:block!important;position:static!important;width:0;height:0;
 background:none!important;box-shadow:none!important;border:5px solid transparent;border-top:6px solid currentColor;transform:translateY(3px);order:1}
-html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 button:not(.chon1436){display:flex!important;justify-content:center;align-items:center;font:700 23px/.8 sans-serif!important;background:#51211a!important;border-top:1px solid #755633!important}
+html body :is(#forge16,#life72,#missions82,#tap59bar) .vung1436 button:not(.chon1436){display:flex!important;justify-content:center;align-items:center;font:700 23px/.8 BangDo444,sans-serif!important;background:#51211a!important;border-top:1px solid #755633!important}
 html body .ds1436 .vung1436 button:is(:hover,:focus-visible){outline:2px solid #ffe19a!important;outline-offset:-2px}
 html body .ds1436 .vung1436 button::after{display:none!important}
 html body #forge16 nav.ds1436 button.nguoi1436{padding:0!important;display:flex!important;flex-direction:column;align-items:center;position:relative}
@@ -118,14 +118,14 @@ html body #hd78guide[open][data-tab=demo] .tabs78,html body #hd78guide[open][dat
 html body #hd78guide[open][data-tab=demo] :is(.tabs78,footer) button{
 width:auto!important;min-width:0!important;flex:1 1 auto!important;min-height:clamp(34px,5.7dvh,48px)!important;padding:.32em .16em!important;font:clamp(14px,4.1vw,21px)/1.13 var(--face,BangDo444)!important;white-space:nowrap!important
 }
-html body .hoc1436{--go:#be3921;--ink:#110e0a;--sand:#ffdda6;--deck:#1d2620;--line:#926b3c;display:grid!important;grid-template-columns:1fr;gap:clamp(6px,1dvh,12px)!important;min-width:0;color:#fff1d1;font:clamp(17px,4.3vw,24px)/1.12 var(--face,VietMoc16)}
+html body .hoc1436{--go:#be3921;--ink:#110e0a;--sand:#ffdda6;--deck:#1d2620;--line:#926b3c;display:grid!important;grid-template-columns:1fr;gap:clamp(6px,1dvh,12px)!important;min-width:0;color:#fff1d1;font:clamp(17px,4.3vw,24px)/1.12 var(--face,BangDo444)}
 .hoc1436 *{box-sizing:border-box;min-width:0}
 html body .hoc1436 .mon1436{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 html body :is(#chi30,#hd78guide,#tapthu1436) .hoc1436 :is(button,select){
 position:relative!important;display:flex!important;min-width:0!important;max-width:100%!important;min-height:clamp(36px,5.25dvh,46px)!important;width:100%!important;align-items:center;justify-content:center;
 color:#f9e7c9!important;border:1px solid #765535!important;background:var(--deck)!important;box-shadow:none!important;clip-path:none!important;border-radius:0!important;
 padding:3px 5px!important;letter-spacing:0!important;text-transform:none!important;
-cursor:pointer!important;white-space:nowrap;touch-action:manipulation;font:clamp(15px,4.25vw,21px)/1.05 var(--face,VietMoc16)!important
+cursor:pointer!important;white-space:nowrap;touch-action:manipulation;font:clamp(15px,4.25vw,21px)/1.05 var(--face,BangDo444)!important
 }
 html body .hoc1436 button:after,html body .hoc1436 button:before,html body .hoc1436 button .keyHint59{display:none!important}
 html body :is(#chi30,#hd78guide,#tapthu1436) .hoc1436 button[aria-pressed=true]{background:#7c2517!important;border-color:#f3b971!important;color:#fff!important;box-shadow:inset 0 -3px 0 #e2ad56!important}
@@ -135,14 +135,14 @@ html body .hoc1436 .chon1436{display:grid;grid-template-columns:1fr 4fr 1fr;gap:
 html body :is(#chi30,#hd78guide,#tapthu1436) .hoc1436 .chon1436 select{
 display:block!important;text-align:center;text-align-last:center;color-scheme:dark;background:#211a12!important;color:#ffdda6!important;font-size:clamp(18px,5vw,25px)!important
 }
-html body :is(#chi30,#hd78guide,#tapthu1436) .hoc1436 .chon1436 button{font:700 26px/.88 sans-serif!important}
+html body :is(#chi30,#hd78guide,#tapthu1436) .hoc1436 .chon1436 button{font:700 26px/.88 BangDo444,sans-serif!important}
 html body .hoc1436 .san1436{position:relative;background:#140f0d;border:1px solid #b28751;isolation:isolate}
 html body .hoc1436 .san1436 canvas{width:100%!important;max-width:none!important;aspect-ratio:48/25;display:block;height:auto!important;cursor:pointer;touch-action:manipulation;position:static!important;transform:none!important}
-html body .hoc1436 .san1436 :is(b,span){position:absolute;top:0;background:#110d09ed;color:var(--sand)!important;display:block!important;pointer-events:none;padding:5px 9px;font:clamp(13px,3.92vw,19px)/1.04 var(--face,VietMoc16)!important}
+html body .hoc1436 .san1436 :is(b,span){position:absolute;top:0;background:#110d09ed;color:var(--sand)!important;display:block!important;pointer-events:none;padding:5px 9px;font:clamp(13px,3.92vw,19px)/1.04 var(--face,BangDo444)!important}
 html body .hoc1436 .san1436 b{left:0;border-left:4px solid #df4927}
 html body .hoc1436 .san1436 span{right:0}
 html body .hoc1436:is([data-mode=win],[data-mode=go]) .san1436 b{color:#bcffdd!important;border-color:#87fcca}
-html body .hoc1436 .nhac1436{min-height:2.35em;display:flex;align-items:center;justify-content:center;text-align:center;color:#ffecca!important;text-wrap:balance;font:clamp(16px,4.4vw,22px)/1.15 var(--face,VietMoc16)!important}
+html body .hoc1436 .nhac1436{min-height:2.35em;display:flex;align-items:center;justify-content:center;text-align:center;color:#ffecca!important;text-wrap:balance;font:clamp(16px,4.4vw,22px)/1.15 var(--face,BangDo444)!important}
 html body .hoc1436[data-mode=win] .nhac1436{color:#9bffda!important}
 html body .hoc1436 .lam1436{display:grid!important;grid-template-columns:1fr 1.7fr;gap:6px}
 html body :is(#chi30,#hd78guide,#tapthu1436) .hoc1436 .lam1436 button{min-height:clamp(40px,6dvh,55px)!important;font-size:clamp(17px,4.7vw,24px)!important}
@@ -168,7 +168,7 @@ html body #mach30.gon1424.ve1436 .hinh30{display:block!important;flex:none}
 html body #mach30.gon1424.ve1436 .tranh30{width:67px!important;height:41px!important}
 html body #mach30.gon1424.ve1436 b{display:none}
 html body #mach30.gon1424.ve1436 p{font-size:clamp(14px,3.7vw,17px);line-height:1.14}
-.chonThu1436{color:#edb562;margin-right:.35em;font:15px sans-serif}
+.chonThu1436{color:#edb562;margin-right:.35em;font:15px BangDo444,sans-serif}
 @media(max-height:560px) and (orientation:landscape){
 html body #hd78guide[open][data-tab=demo],html body #chi30 section.thuong1436{width:min(96vw,148dvh,800px)!important;max-height:98dvh!important;gap:5px!important;padding:6px!important}
 html body #hd78guide[open][data-tab=demo] :is(.tabs78,footer) button{min-height:29px!important;font-size:15px!important}

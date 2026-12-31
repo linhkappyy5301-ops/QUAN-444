@@ -55,7 +55,7 @@ body #tree992{
 #tree992 .axis992{display:grid;grid-column:2;grid-row:1;align-self:center;justify-self:center;place-items:center;
  width:calc(var(--spine992)*.52);aspect-ratio:1;transform:rotate(45deg);background:#121f1f;color:#ecddb9;
  border:1px solid var(--cable992);box-shadow:inset 0 0 0 2px #050d0f;z-index:1;pointer-events:none}
-#tree992 .axis992 span{transform:rotate(-45deg);font:800 clamp(12px,1.9vmin,17px)/1 Georgia,serif}
+#tree992 .axis992 span{transform:rotate(-45deg);font:800 clamp(12px,1.9vmin,17px)/1 BangDo444,sans-serif}
 #tree992 .bud992{--edge992:#a18152;grid-row:1;z-index:1;display:flex;gap:7px;padding:2px clamp(6px,1.3vw,14px);align-self:center;
  height:min(76%,68px);min-height:min(100%,41px);justify-content:flex-start;border:1px solid var(--edge992);border-radius:5px 1px;
  box-shadow:inset 0 0 0 2px #090e0c,0 4px 6px #0005;background:linear-gradient(120deg,#31433c,#192623 83%);color:#f6e9cc}

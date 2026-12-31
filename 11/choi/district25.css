@@ -1,6 +1,3 @@
-@font-face{font-family:QGothic;src:url('assets/q444-gothic.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:QPunk;src:url('assets/q444-punk.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:QBody;src:url('assets/q444-body.ttf') format('truetype');font-weight:400;font-display:swap}
 :root{--mono:QPunk,'Arial Narrow',Arial,sans-serif;--brass:#be925d;--copper:#8e563d;--acid:#c5f78c;--steel:#20252a;--parchment:#ead8bb}
 body{font-family:QBody,Arial,sans-serif;color:var(--parchment);font-size:18px}
 button,.primary,.secondary{font-family:QPunk,Arial,sans-serif!important;letter-spacing:.6px}

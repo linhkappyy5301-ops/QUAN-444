@@ -24,7 +24,7 @@
 #show16 .rail16{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.24em;text-align:center;align-items:center;border-bottom:1px dashed #84542f;padding-bottom:.58em}
 #show16 button{font:1em/1.12 BangDo444,sans-serif;min-height:var(--row16);min-width:40px;padding:.25em .45em;cursor:pointer;touch-action:manipulation;border:var(--edge16);border-radius:0;background:#1a100b;color:#ffdfac;text-shadow:none}
 #show16 nav button{flex:auto;padding:.31em .08em}
-#show16 .rail16 button{font:1.35em/1 sans-serif;padding:.05em .25em;min-width:var(--row16)}
+#show16 .rail16 button{font:1.35em/1 BangDo444,sans-serif;padding:.05em .25em;min-width:var(--row16)}
 #show16 .trigger16{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.26em}
 #show16 .trigger16 button{font-size:.94em;padding:.33em .04em;letter-spacing:0}
 #show16 .trigger16 button:is([data-pause],[data-chain]){color:#502010;background:#b370351c;border:1px solid #814521}

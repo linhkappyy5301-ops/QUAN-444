@@ -55,7 +55,7 @@
  outline:none!important;color:#eef2c1!important;box-shadow:inset 0 0 0 2px #25301d!important;
 }
 #brief #pick button::after{content:'›'!important;position:static!important;grid-column:3;grid-row:1;color:#c7a879;background:none!important;border:0!important;transform:none!important;font:700 27px/1 var(--field-copy)!important}
-#brief #pick button.active::after{content:'✓'!important;color:#d1e78b!important;font:700 17px/1 Arial!important}
+#brief #pick button.active::after{content:'✓'!important;color:#d1e78b!important;font:700 17px/1 BangDo444,sans-serif!important}
 #brief #pick canvas{
  position:static!important;grid-column:1;grid-row:1;width:100%!important;height:64px!important;max-height:none!important;
  background:radial-gradient(ellipse at 50% 68%,#8c77453e,#151e16 71%)!important;

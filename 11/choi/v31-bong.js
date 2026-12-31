@@ -7,8 +7,8 @@ const G=window,D=document,base=new URL('.',D.currentScript.src).href;
 if(G.Q31Bong)return;
 const names={a:'Anh Dũng',d:'QUÁI! lêDUY',l:'Phương Linh',x:'Mắt Xanh',o:G.frameElement?.q11stage==='copy'?'QUÁI! lêDUY · Bản sao':'QUÁI! lêDUY Dị Bản',h:'Bé Hồng',c:'Cư dân'};
 const css=`
-@font-face{font-family:But31;src:url(${base}DeMoc16.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Bang31;src:url(${base}VietMoc16.woff2) format("woff2");font-display:swap}
+@font-face{font-family:But31;src:url(${base}ChuDe1477.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bang31;src:url(${base}ChuHem1477.woff2) format("woff2");font-display:swap}
 #bong31{position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;font:400 clamp(16px,min(2vw,4dvh),25px)/1.34 Bang31,sans-serif;color:#24170f;letter-spacing:0;text-transform:none}
 #bong31 *{box-sizing:border-box;letter-spacing:0;text-transform:none}
 #bong31:before,#bong31:after{content:"";position:absolute;left:0;right:0;height:6.5dvh;background:#0b0908;pointer-events:none}

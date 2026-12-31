@@ -73,7 +73,7 @@
 #book15 .tools15 .strike15{background:var(--q12-paint,#a93920);clip-path:var(--q12-brush);border-color:transparent}
 #book15 .tools15 [aria-pressed="true"]{border-color:var(--focus);color:var(--focus)!important}
 #book15 footer{justify-content:center;gap:1.5em;border-top:1px solid #835630;padding-top:.25em}
-#book15 footer button{font:400 1.68em/1 sans-serif!important;color:#f3ba72!important}
+#book15 footer button{font:400 1.68em/1 BangDo444,sans-serif!important;color:#f3ba72!important}
 #book15 output{letter-spacing:.19em}
 @media(max-aspect-ratio:11/10){
  #book15[open]{font-size:clamp(16px,min(4.75vw,2.6vh),25px)}

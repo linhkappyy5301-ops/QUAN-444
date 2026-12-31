@@ -26,7 +26,7 @@
 #gift11 section{padding:.8em 1em .95em}
 #gift11 .wearer11{font-size:.88em;letter-spacing:.08em;color:#ffc67c;text-transform:uppercase}
 #gift11 h2{font-size:1.7em;color:var(--tint);margin:.08em 0 .22em;text-wrap:balance}
-#gift11 p{margin:0;color:#f5e6cf;font:500 clamp(14px,.71em,17px)/1.38 system-ui,sans-serif}
+#gift11 p{margin:0;color:#f5e6cf;font:500 clamp(14px,.71em,17px)/1.38 BangDo444,sans-serif}
 #gift11 .move11{display:grid;grid-template-columns:1.52em 1fr;align-items:start;gap:.6em;margin-top:.59em;padding-top:.53em;border-top:1px solid var(--q12-rule)}
 #gift11 .move11 b{color:#1d1009;background:var(--q12-card);clip-path:var(--q12-edge);font:normal 1em/1.48 ButDe444,sans-serif;text-align:center}
 #gift11 .move11 strong{font-weight:400;font-size:1.1em;color:var(--tint)}

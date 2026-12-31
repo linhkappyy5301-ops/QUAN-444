@@ -3,7 +3,7 @@
 .n4lead{margin:0;color:#d8ccb0;font-size:15px;line-height:1.4}
 .n4add{display:flex;justify-content:center;cursor:pointer}
 .n4add input{position:absolute;width:1px;height:1px;opacity:0}
-.n4add span{display:inline-block;padding:10px 18px;border:1px solid #9df27a;border-radius:8px;background:#13240f;color:#c9ff9e;font:700 16px/1 'Barlow Condensed',QBody,sans-serif;letter-spacing:1.5px}
+.n4add span{display:inline-block;padding:10px 18px;border:1px solid #9df27a;border-radius:8px;background:#13240f;color:#c9ff9e;font:700 16px/1 BangDo444,sans-serif;letter-spacing:1.5px}
 .n4add:focus-within span,.n4add:hover span{background:#1f3a18}
 .n4msg{min-height:1.2em;text-align:center;color:#9df27a;font-size:13px}
 .n4list{display:grid;gap:8px;max-height:min(42vh,340px);overflow:auto;padding-right:4px}
@@ -12,7 +12,7 @@
 .n4name b{display:block;color:#efe6cc;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .n4name small{color:#8a9a8a;font-size:12px}
 .n4places{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
-.n4chip{padding:4px 8px;border-radius:12px;border:1px solid #5a5f5a;background:#1a1e1e;color:#a8aca8;font:600 13px/1 'Barlow Condensed',QBody,sans-serif;cursor:pointer;min-height:28px}
+.n4chip{padding:4px 8px;border-radius:12px;border:1px solid #5a5f5a;background:#1a1e1e;color:#a8aca8;font:600 13px/1 BangDo444,sans-serif;cursor:pointer;min-height:28px}
 .n4chip.on{border-color:#9df27a;background:#26421d;color:#d9ffbf}
 .n4chip:disabled{cursor:default;opacity:.85}
 .n4btns{grid-row:1;grid-column:2;display:flex;gap:6px}
@@ -22,9 +22,9 @@
 .n4row input[type=range]{flex:1;min-width:120px;accent-color:#9df27a}
 .n4help{color:#b8b0a0;font-size:13px}.n4help summary{cursor:pointer;color:#d8ccb0}.n4help code{color:#9df27a;word-break:break-all}
 /* Ghi đè kiểu nút kim loại chung của hộp thoại (ui444, độ ưu tiên cao) để ô chỗ phát nhìn rõ bật/tắt */
-#dialog .n4 button:not(.primary):not(.z1):not(.z2):not(.z3){font-family:'Barlow Condensed',QBody,sans-serif!important;text-transform:none!important;letter-spacing:.3px!important;box-shadow:none!important;text-shadow:none!important;min-width:0!important;width:auto!important;margin:0!important;background-image:none!important}
+#dialog .n4 button:not(.primary):not(.z1):not(.z2):not(.z3){font-family:BangDo444,sans-serif!important;text-transform:none!important;letter-spacing:.3px!important;box-shadow:none!important;text-shadow:none!important;min-width:0!important;width:auto!important;margin:0!important;background-image:none!important}
 #dialog .n4 button.n4chip:not(.z1):not(.z2):not(.z3){padding:4px 9px!important;border:1px solid #5a5f5a!important;border-radius:12px!important;background:#1a1e1e!important;color:#a8aca8!important;font-size:13px!important;font-weight:600!important;min-height:28px!important;height:auto!important}
 #dialog .n4 button.n4chip.on:not(.z1):not(.z2):not(.z3){border-color:#9df27a!important;background:#26421d!important;color:#d9ffbf!important}
 #dialog .n4 button.n4chip.on::before{content:'✓ '}
-#dialog .n4 .n4btns button:not(.z1):not(.z2):not(.z3){width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;border:1px solid #8a8f8a!important;background:#202626!important;color:#efe6cc!important;font-size:14px!important;font-family:system-ui,sans-serif!important}
+#dialog .n4 .n4btns button:not(.z1):not(.z2):not(.z3){width:36px!important;height:36px!important;padding:0!important;border-radius:50%!important;border:1px solid #8a8f8a!important;background:#202626!important;color:#efe6cc!important;font-size:14px!important;font-family:BangDo444,sans-serif!important}
 #dialog .n4 .n4btns button.n4del:not(.z1):not(.z2):not(.z3){border-color:#a8453a!important;color:#ffb0a0!important}

@@ -51,8 +51,8 @@ function frameTarget(p){
   J.aimX76=J.aimY76=0;return;
  }
  const gate=Math.max(0,1-Math.hypot(p.vx,p.vy)/155)*Math.min(1,J.focusT/.13);
- J.aimX76=clamp((f.x-p.x)*.18,-32,32)*gate;
- J.aimY76=clamp((f.y-p.y)*.18,-18,18)*gate;
+ J.aimX76=clamp((f.x-p.x)*.12,-18,18)*gate;
+ J.aimY76=clamp((f.y-p.y)*.12,-10,10)*gate;
 }
 
 // ---------- Sheet đòn đánh Duy (dạng người) ----------
@@ -361,12 +361,15 @@ const _draw=draw;
 draw=function(t){
  // A single squared trauma envelope also covers the native boss and
  // evolution pulses. Its phase advances through the hit pause, not on draw.
- const world=Math.min(1,shake*3),drive=Math.max(J.kick,world);
+ // 14.7.7: ordinary contacts no longer move the picture; spark, number and hit
+ // pause carry them. Only heavy blows nudge it once, softly, and it settles
+ // without the old twelve-times-a-second rattle.
+ const world=Math.min(1,shake*3),drive=Math.max(0,(Math.max(J.kick,world)-.55)/.45);
  const recoil=mode==='play'&&drive>0&&!J.reduce;
  if(recoil){
-  const m=(typeof U4!=='undefined'&&U4.touch?2.15:3.25)*drive*drive;
+  const m=(typeof U4!=='undefined'&&U4.touch?1.15:1.9)*drive*drive;
   const direct=J.kick>=world,age=direct?J.recoilAge:J.clock,side=direct?J.recoilDir:1;
-  ctx.save();ctx.translate(side*m*(.81*Math.cos(age*79)+.19*Math.cos(age*123)),m*.55*Math.sin(age*98));
+  ctx.save();ctx.translate(side*m*Math.cos(age*34),m*.35*Math.sin(age*34));
  }
  _draw(t);
  if(mode==='play'){globalThis.Q59FX?.paint();globalThis.Q981Ink?.paint();drawReadability()}
