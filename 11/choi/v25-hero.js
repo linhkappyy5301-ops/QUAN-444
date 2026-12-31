@@ -28,8 +28,9 @@
  };
  picture.src='mx/mx.webp';
  const reduce=()=>!!G.Q4J?.state?.reduce;
+ const nativeReplay=()=>G.frameElement?.q11stage==='mx-native'&&G.frameElement?.qMXKind==='replay';
  const eyeTrial=()=>G.Q27Skins?.eyeTrial()&&G.Q59Tap?.active;
- const valid=()=>!!(state&&state.p===player&&active===0&&eyeTrial())||!!(state&&state.c===ldContract&&ldAccepted&&!ldRewarded&&active===0&&state.p===player&&!G.Q59Tap?.active&&!G.Q14Train?.active&&!G.Q80Training?.active&&!G.Q14Story?.active&&!Q4.spec?.practice&&!Q4.spec?.arena999);
+ const valid=()=>!!(state&&state.p===player&&active===0&&eyeTrial())||!!(state&&state.c===ldContract&&ldAccepted&&!ldRewarded&&active===0&&state.p===player&&!G.Q59Tap?.active&&!G.Q14Train?.active&&!G.Q80Training?.active&&!G.Q14Story?.active&&!Q4.spec?.practice&&(!Q4.spec?.arena999||nativeReplay()));
  const live=()=>mode==='play'&&valid();
  const candidates=()=>[...enemies,...(boss?[boss]:[])].filter(e=>e&&!e.dead&&e.hp>0&&!e.c80?.buried&&!e.hide);
  // Each copy is anchored to the current contract and room. The clock listens
@@ -216,7 +217,7 @@
  loadLevel=function(zone,carry=true){
    if(!carry){
      state=null;
-     if(pen&&eyeTrial()||pen&&enabled()&&ldContract&&ldAccepted&&!ldRewarded&&!ldContract.practice&&!ldContract.arena999&&!ldContract.gate22&&!ldContract.do99&&!G.Q59Tap?.active&&!G.Q14Train?.active&&!G.Q80Training?.active&&!G.Q14Story?.active){
+     if(pen&&eyeTrial()||pen&&enabled()&&ldContract&&ldAccepted&&!ldRewarded&&!ldContract.practice&&(!ldContract.arena999||nativeReplay())&&!ldContract.gate22&&!ldContract.do99&&!G.Q59Tap?.active&&!G.Q14Train?.active&&!G.Q80Training?.active&&!G.Q14Story?.active){
        active=0;
        state={c:ldContract,p:null,t:0,cd:0,guard:0,memory:null,combo:-1,last:-2,history:[],echo:null,fx:[],dance:null};
      }
@@ -225,7 +226,7 @@
  };
  Q4.onEnter.push(spec=>{
    if(!state)return;
-   if(!eyeTrial()&&(state.c!==ldContract||spec?.practice||spec?.arena999)){state=null;return}
+   if(!eyeTrial()&&(state.c!==ldContract||spec?.practice||(spec?.arena999&&!nativeReplay()))){state=null;return}
    Object.assign(state,{p:player,army:mountArmy(),chime:0,shots:[],written:null,hookCD:0,fx:[],guard:0,echo:null,dance:null,motion:null,combo:-1,last:-2,hit:null});
    if(valid()){
      party[0].name='Mắt Xanh';party[0].color='#c3ee69';

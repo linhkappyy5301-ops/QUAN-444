@@ -167,9 +167,9 @@ function makeFoe(id,slot){
  for(let j=0;j<24;j++){const c=freeNear(R.x0+80+Math.random()*(R.x1-R.x0-160),R.y0+70+Math.random()*(R.y1-R.y0-140));const d=Math.hypot(c.x-p.x,c.y-p.y);if(!best||d>best.d)best={...c,d};if(d>330)break}
  const pw=A.pw||previewPower(A.team[0]),hp=Math.round(power('hp')*pw.hp);
  return {x:best.x,y:best.y,z:slot?150:0,vx:0,vy:0,hp,max:hp,timer:99,action:'arena',flash:0,marked:0,stun:0,frozen:0,dead:false,awake:true,phase:1,face:-1,hero:id,
-  name:short(id),
+  name:story()?.name||short(id),
   skin:A.skins[slot]||'original',
-  intro99:{serial:900+slot,name:chars[id].name,tag:'Đội '+A.foeTeam+' · Hạng '+RANKS[A.foeRank]+' · Ra sân '+(slot+1)+'/3',ink:chars[id].color||k.col,glow:'#ff5a4a',h:118},
+  intro99:{serial:900+slot,name:story()?.name||chars[id].name,tag:'Đội '+A.foeTeam+' · Hạng '+RANKS[A.foeRank]+' · Ra sân '+(slot+1)+'/3',ink:chars[id].color||k.col,glow:'#ff5a4a',h:118},
   ar:{state:'ready',wait:0,next:1.6+Math.random(),basic:1.2,last:'',side:Math.random()<.5?1:-1,sideT:2,pace:.75,shield:0,fade:0,atk:9,dodge:1,dash:null,trail:[],vz:0,hurt:9,chain:false,slot},
   body:{x:best.x,y:best.y,z:0,vx:0,vy:0,face:-1,dx:-1,dy:0,ground:true,attack:0,inv:0,frame:0,trail:[],t:9,max:0,dash:0}};
 }
@@ -190,7 +190,7 @@ Q4.onEnter.push(spec=>{
  try{ldRival=null}catch{}
  EXIT.x=-9000;EXIT.y=-9000;
  A.lead=0;A.down=[];A.ghosts=[];A.fallen=[];track.ok=false;A.assist=8;A.time=0;A.hurt=0;
- boss=makeFoe(A.foes[0],0);
+ boss=makeFoe(A.foes[0],0);story()?.init?.(boss);
 });
 
 // ---------- AI ----------
@@ -301,6 +301,7 @@ function tick(dt){
  A.fallen=A.fallen.filter(f=>f.t<1.4);
  const b=boss,p=player;
  if(!b?.ar||b.dead||!p)return;
+ if(story()?.tick?.(b,p,dt))return;
  const ar=b.ar,k=KITS[b.hero],x0=b.x,y0=b.y;
  b.action='arena';b.timer=99;b.awake=true;
  ar.shield=Math.max(0,ar.shield-dt);ar.fade=Math.max(0,ar.fade-dt);ar.atk+=dt;ar.hurt+=dt;ar.dodge=Math.max(0,ar.dodge-dt);
@@ -382,6 +383,7 @@ hitBoss=function(n){
  const b=boss;
  if(!A.live||!b?.ar||b.dead)return hit0.apply(this,arguments);
  if(b.ar.shield>0&&n>0){arguments[0]=n*.35;if(!b.ar.shieldNote||elapsed-b.ar.shieldNote>.7){b.ar.shieldNote=elapsed;try{G.Q4J?.num(b.x,b.y,90,'KHIÊN THẠCH ANH','#e8f6ff',true)}catch{}}}
+ const n2=story()?.damage?.(b,arguments[0],arguments[1]);if(Number.isFinite(n2))arguments[0]=n2;
  const out=hit0.apply(this,arguments);
  // Khựng lại và bị đẩy lùi nhẹ khi trúng đòn (không ngắt chiêu đang ra).
  if(!b.dead&&player){const d=Math.hypot(b.x-player.x,b.y-player.y)||1;moveO(b,(b.x-player.x)/d*5,(b.y-player.y)/d*5,24);b.ar.hurt=0}
@@ -391,12 +393,12 @@ hitBoss=function(n){
 function knockOut(b){
  for(const f of G.Q4B.fx)if(f.source===b||f.stick===b||f.caster===b){f.done=true;f.life=0;f.dmg=0}
  A.down.push(b.ar.slot);
- A.fallen.push({hero:b.hero,skin:b.skin,x:b.x,y:b.y,face:b.face,evo:P2(b),t:0,body:b.body});
+ if(!story()?.customFallen)A.fallen.push({hero:b.hero,skin:b.skin,x:b.x,y:b.y,face:b.face,evo:P2(b),t:0,body:b.body});
  try{burst(b.x,b.y,KITS[b.hero].col,26);ring(b.x,b.y,'#ff5a4a',90,.45);shake=Math.max(shake,.22)}catch{}
  const left=nextFoe();
  if(left<0){
   Q4.clear=true;
-  toast('ĐỘI ĐỐI THỦ ĐÃ GỤC HẾT');
+  toast(story()?.name?story().name+' ĐÃ GỤC':'ĐỘI ĐỐI THỦ ĐÃ GỤC HẾT');
   setTimeout(()=>{if(A.live)end('win')},1500);
   return;
  }
@@ -470,7 +472,7 @@ updateHUD=function(){
   const bar=by('bossbar'),nm=bar?.querySelector('div'),ph=by('bossphase');
   bar?.classList.remove('hidden');
   if(nm)nm.textContent=story()?.name||short(b.hero)+' · HẠNG '+RANKS[A.foeRank]+' · '+(b.ar.slot+1)+'/3';
-  if(ph)ph.textContent=b.ar.shield>0?'KHIÊN THẠCH ANH · GIẢM SÁT THƯƠNG':b.ar.state==='recover'?'SƠ HỞ · PHẢN CÔNG':(P2(b)?'TIẾN HÓA · ':'')+KITS[b.hero].tip;
+  if(ph)ph.textContent=story()?.hud?.(b)??(b.ar.shield>0?'KHIÊN THẠCH ANH · GIẢM SÁT THƯƠNG':b.ar.state==='recover'?'SƠ HỞ · PHẢN CÔNG':(P2(b)?'TIẾN HÓA · ':'')+KITS[b.hero].tip);
  }
  return out;
 };
