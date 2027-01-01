@@ -21,7 +21,7 @@
  const interrupted=G.Q72Life?.read?.().journal?.at(-1);
  if(interrupted?.kind==='mission'&&interrupted.lost&&interrupted.text==='Đã rút lui.')say('Kèo gián đoạn · đã tính 1 buổi. Xem Câu chuyện chính để tiếp.',12000);
  function begin(fn,back){if(!ready())return;if(blocked()){resume();return;}try{if(!fn(back||(()=>{})))say('Chưa thể mở. Thử lại.')}catch(e){console.error('Menu hoạt động',e);say('Chưa thể mở. Thử lại.')}}
- cards.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}location.assign(new URL('../tieu-ban-chien/index.html?v=1478'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),D.baseURI));});
+ cards.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}location.assign(new URL('../tieu-ban-chien/index.html?v=1479'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),D.baseURI));});
  garden.addEventListener('click',()=>begin(done=>G.QBen444?.enterLab(G.Q75.main,done,'menu')));
  hunt.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}if(!G.Q72Life?.contract(G.Q75.main))resume()});
  const options=[
@@ -64,7 +64,7 @@
    // Keep the selected job screen visible until the module is ready. Back/Escape
    // cancels only the pending launch, never a playing job or its saved progress.
    deskStatus('Đang mở '+opt[1]+'…',true);
-   import(new URL(opt[4]+'?v=1478',D.baseURI).href).then(activate).catch(e=>{
+   import(new URL(opt[4]+'?v=1479',D.baseURI).href).then(activate).catch(e=>{
     console.error(e);if(ticket!==launchToken)return;cancelLoad();
     if(mode==='work444')deskStatus('Chưa mở được công việc. Hãy thử lại.');
    });return;

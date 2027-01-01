@@ -141,7 +141,7 @@
   g.longMount=false;zone(n);h.x=at>0?-815:at<0?818:-874;h.z=32;h.dir=at<0?-1:1;g.cut=true;
   walk();fx('chime')
  }
- // 14.7.8: the paper-boat hunt is gone (owner). `found` stays in old saves, unused.
+ // 14.7.9: the paper-boat hunt is gone (owner). `found` stays in old saves, unused.
  const route=n=>n<3?0:n<5?1:2;
  let storageOK=true;
  function read(){

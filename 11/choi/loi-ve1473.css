@@ -143,7 +143,7 @@ body.ui57-still .chi1473 *,body.ui57-still #life72 .home86 .moi1473{animation:no
 @layer qmenu1464{
 
 }
-/* ===== 14.7.8 ===== */
+/* ===== 14.7.9 ===== */
 @layer qmenu1464{
  /* Trụ sở ép display:grid, đè luôn .hidden: menu và trụ sở từng hiện cạnh nhau. */
  html body:not(#v1473) #app #overlay :is(#dialog,#titleScreen).hidden{display:none!important}

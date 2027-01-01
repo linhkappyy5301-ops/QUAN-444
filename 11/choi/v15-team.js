@@ -739,7 +739,7 @@
   const curve=bodyProfiles[+!!o.evo];
   // A live 75-unit sprite needs no hundreds of sub-pixel blits on phones.
   // Photo/wardrobe close-ups retain exact one-row proof resolution.
-  // 14.7.8: the street hero stands about 140 units tall. At one row per blit he
+  // 14.7.9: the street hero stands about 140 units tall. At one row per blit he
   // alone cost several hundred draws a frame, most of the walk's budget.
   const strip=h<=260?Math.max(1,Math.round(pxH/40)):1;
   for(let y=first;y<end;y+=strip){

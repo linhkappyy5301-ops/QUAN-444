@@ -1931,6 +1931,12 @@ max-width:38%!important
 html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #bench75{white-space:nowrap!important;padding-inline:6px!important}
 }
 }
+@layer gon30{
+@media (orientation:portrait){
+html body #app #overlay #dialog.selection .roster72 #stage72.evolution72[data-id1392="3"]:not(.widePose72) #actor72{left:41.5%!important;right:-1%!important}
+html body #app #overlay #dialog.selection .roster72 #stage72.evolution72[data-id1392="3"]:not(.widePose72) #read72 :is(.name72,#job72,.move72,.stats72){max-width:41%!important}
+}
+}
 
 
 #app #overlay #titleScreen #nav57 :is(#story60,#life72Open){
