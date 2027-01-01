@@ -140,22 +140,5 @@
    if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select((focus+(e.key==='ArrowLeft'?3:1))%4);faces[focus].focus()}
    if(e.key.toLowerCase()==='c'&&!e.repeat){e.preventDefault();snap()}
  }
- const desk=D.getElementById('dialog');
- let watched;
- const ro=G.ResizeObserver?new ResizeObserver(attach):null;
- function attach(){
-   const heading=desk?.querySelector('#panelTitle57'),stage=desk?.querySelector('#room57 .stage57');
-   if(!heading||!stage){ro?.disconnect();watched=null;return}
-   if(watched!==heading){ro?.disconnect();ro?.observe(heading);watched=heading}
-   const slot=heading.offsetWidth?heading:stage;
-   let photo=desk.querySelector('#lensHQ15');
-   if(photo?.parentElement===slot)return;
-   if(!photo){
-     photo=button('',b=>open(0,()=>b.focus()));photo.id='lensHQ15';
-     photo.innerHTML=sigil(8);photo.setAttribute('aria-label','Ống kính của Dũng');photo.title='Ống kính của Dũng';
-   }
-   slot.append(photo);
- }
- if(desk){attach();new MutationObserver(attach).observe(desk,{childList:true,subtree:true})}
  G.Q15Film=Object.freeze({open,key});
 })();

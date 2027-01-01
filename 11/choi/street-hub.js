@@ -262,7 +262,7 @@ function enter(){
  if(open||ldAccepted)return;
  clearKeys();returnFocus=document.activeElement;origin=document.getElementById('app');
  if(origin)origin.inert=true;
- if(!ldOffers.length)ldRoll();spots=landmarks.map(p=>({...p}));
+ if(!ldOffers.length||ldOffers.some(c=>c.ri!==Q4H.drawRank()))ldRoll();spots=landmarks.map(p=>({...p}));
  ldOffers.slice(0,7).forEach((v,i)=>{const a=missionLoc[i],ri=ranks.indexOf(v.rank);spots.push({id:'mission'+i,x:a[0],y:a[1],name:v.title,kind:'mission',offer:v,rank:v.rank,color:colors[ri<0?0:ri],desc:ldNPC(v.npc).name,prop:null})});
  npc=buildNPC();root=document.createElement('section');root.id='streetHub';
  root.setAttribute('aria-label','Đường phố Quận 444');

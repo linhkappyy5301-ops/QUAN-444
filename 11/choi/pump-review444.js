@@ -3681,8 +3681,8 @@ const Shaft=(()=>{
    if(k==='brew'){
     if(!b.some(Boolean))throw Error('Chưa có khoáng')
     if(b[2]){b[2]--;n.heals+=2;n.report='Tủy đèn · 2 liều hồi sức cho chuyến săn'}
-    else if(b[1]){b[1]--;n.incubator++;n.report='Tinh vọng · ổ ươm đã sáng'}
-    else {b[0]--;n.district++;n.report='Rỉ âm · gia cố trụ phố'}
+    else if(b[1]){b[1]--;n.incubator++;n.report='Tinh vọng · bớt 1 lượt chăm khi bổ sung dinh dưỡng'}
+    else {b[0]--;n.district++;n.report='Rỉ âm · giảm phí Khu bảo hộ và Chốt gác'}
    }
   }
   n.ids.push(a.id);n.rev++
@@ -4751,7 +4751,7 @@ async function use(){
    }
   }finally{busy=false}
  }else if(k==='brew'){
-  const what=s.bag[2]?'Tủy đèn + lá vườn → 2 liều hồi sức đi săn':s.bag[1]?'Tinh vọng + dịch ươm → đánh thức ổ phôi':s.bag[0]?'Rỉ âm → gia cố trụ phố':''
+  const what=s.bag[2]?'1 Tủy đèn → 2 liều hồi 12% máu khi săn':s.bag[1]?'1 Tinh vọng → giảm 1 lượt chăm ở bình ươm kế tiếp':s.bag[0]?'Rỉ âm → giảm 5% phí xây và nâng Khu bảo hộ, Chốt gác':''
   if(!what)return tell('Khang cần khoáng · qua tời rồi rẽ lên hoặc xuống')
   dialog('LÂM DI KHANG',what,s.bag[2]||s.bag[1]?'Pha thuốc':'Gia cố',async()=>{if(await commit('brew'))dialog('ĐÃ VỀ XƯỞNG',s.report,returnText,leave,true)},true)
  }else if(k==='lamp'){

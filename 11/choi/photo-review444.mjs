@@ -11,7 +11,7 @@ const routes=[
  {id:'ben-basin',room:'Bến Hàm Cá · Khoang nước',subject:{id:'map-loc',label:'Mập Lọc',pose:'long-mach444/map-loc0.png',bodyM:3,span:791,anchor:[600,767],bounds:[188,305,979,767],x:1160,y:772,face:-1,behavior:'Lướt qua vùng sáng'},plate:'assets/photo1457/ben.webp',spawn:[275,789],cover:{x1:327,x2:464,y1:750,y2:786,poly:[[327,786],[327,704],[346,689],[359,680],[464,679],[464,757],[449,785]]},walk:{x:[100,690],y:[650,885]},window:[4.2,8.2],cycle:10.5,water:true}
 ];
 const routeById=id=>routes.find(r=>r.id===id);
-const fresh=()=>({v:1,wallet:{xu:0,tieuBan:0},building:{lab:true},npc:'Dũng',inventory:['Máy ảnh'],shots:[],receipts:{}});
+const fresh=()=>({v:1,building:{lab:true},npc:'Dũng',inventory:['Máy ảnh'],shots:[],receipts:{}});
 function photo(d=G.QReview444.snapshot()){const n=d.photo?.v===1?d.photo:fresh();if(!Array.isArray(n.shots))n.shots=[];if(!Array.isArray(n.inventory))n.inventory=['Máy ảnh'];if(!n.receipts||typeof n.receipts!=='object')n.receipts={};return n}
 function mix(seed,n){let x=(seed^Math.imul(n+1,0x9e3779b1))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return (x^(x>>>15))>>>0}
 function shuffled(seed,round){let v=routes.map(r=>r.id),x=mix(seed,round);for(let i=v.length-1;i>0;i--){x=mix(x,i);let j=x%(i+1);[v[i],v[j]]=[v[j],v[i]]}return v}
@@ -30,6 +30,7 @@ function recordShot(shot,offer){
  return G.QReview444.change('photo:shot:'+shot.uid,d=>{const n=photo(d);if(!validOffer(n.focus1457)||n.focus1457.id!==offer.id||n.focus1457.status!=='active'||n.shots.some(s=>s.mission===offer.id))return false;n.shots.unshift({...shot,capturedDay:G.QReview444.dayKey()});n.shots=n.shots.slice(0,3);d.photo=n;return true})
 }
 function deliver(shot,offer){
+ const crystals=G.QReview444.wallet().crystals;
  const key='photo444/'+shot?.id+'/rare',before=photo(),repeat=!!before.receipts[key];
  if(!shot?.ok||shot.rare!==true||shot.mission!==offer.id||shot.id!==routeById(offer.route)?.subject.id)return false;
  const ok=G.QReview444.change(repeat?'photo:mission-complete:'+offer.id:'photo:receipt:'+key,d=>{
@@ -42,7 +43,7 @@ function deliver(shot,offer){
  // A repeat valid shot may consume the pre-existing daily Mực reprint allowance,
  // but may never create a second species receipt or a Long Mạch mount grant.
  if(repeat&&G.QReview444.canReprint(shot.uid))G.QReview444.reprintPhoto(shot.uid);
- return {repeat}
+ return {repeat,ink:G.QReview444.wallet().crystals===crystals+1}
 }
 let current=null;
 export function enter(done){
@@ -184,7 +185,18 @@ const typography1465=document.createElement('style');typography1465.textContent=
  $('#album1457').onclick=()=>showReview(0);
  $('#prev1457').onclick=()=>showReview(reviewIndex-1);$('#next1457').onclick=()=>showReview(reviewIndex+1);
  $('#again1457').onclick=()=>{if(photo().focus1457?.id===offer.id&&photo().focus1457.status==='done'){next();return}reviewMode=false;root.classList.remove('review');p.aim=false;p.shot=null;p.message='';p.aimDX=p.aimDY=0;paint();updateHUD()};
- $('#give1457').onclick=()=>{const b=$('#give1457');b.disabled=true;const s=photo().shots[reviewIndex],result=deliver(s,offer);if(result){G.Q444SFX?.emit('photo.accept');showReview(reviewIndex,result.repeat?'Kèo xong. Loài này đã có hồ sơ, không cộng lại.':photo().livingEvidence?.status==='pending'?'Ảnh đã nộp. Chọn người nhận tin.':'Đã nộp hồ sơ hiếm. Kèo mới đã mở.')}else $('#reviewNote1457').textContent='Chưa nộp được. Thử lại.';b.disabled=false};
+ $('#give1457').onclick=()=>{
+  const b=$('#give1457');b.disabled=true;
+  const s=photo().shots[reviewIndex],result=deliver(s,offer);
+  if(result){
+   G.Q444SFX?.emit('photo.accept');
+   const paper=result.repeat?'Đã có hồ sơ.':'Đấu bài +1 giấy ảnh.';
+   const ink=result.ink?' Mực Âm Bản: +1 tiêu bản.':'';
+   const next=photo().livingEvidence?.status==='pending'?' Chọn người nhận tin.':' Đã mở kèo mới.';
+   showReview(reviewIndex,paper+ink+next);
+  }else $('#reviewNote1457').textContent='Chưa nộp được. Thử lại.';
+  b.disabled=false;
+ };
  cv.onpointerdown=e=>{if(p.aim&&!reviewMode){cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};p.still=0}};
  cv.onpointermove=e=>{if(drag&&p.aim){p.aimDX=clamp(p.aimDX+(drag.x-e.clientX)*view.w/root.clientWidth,-180,180);p.aimDY=clamp(p.aimDY+(drag.y-e.clientY)*view.h/root.clientHeight,-160,160);drag={x:e.clientX,y:e.clientY};p.still=0}};
  cv.onlostpointercapture=()=>drag=null;

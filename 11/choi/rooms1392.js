@@ -13,13 +13,11 @@ const QRooms1392=(()=>{
  // UI only. Keep the child smaller but readable in the directory, even on a phone.
  const scale=i=>i===6 ? 110/172 : (globalThis.QTiLe999?.RATIO[i] ?? 1);
 
- // The standing plates include the brim, loose hair or a tall accessory.
- // Estimate the crown on the actual human cels; the whole cel always scales
- // uniformly. A 4% margin is typical of the approved original trio.
+ // Head sizes are matched to the default Duy cut in ti-le999.js.
+ // Only the extra cloth above a crown changes its standing height.
  const crownInset={
-  'dung-hao':.057,'dung-long':.04,'dung-may':.04,'rap-deo-vai':.065,
-  'dieu-ca-nguoc-gio':.032,'linh-hoa':.056,'linh-loi':.064,
-  'ben-cang':.066,'lan-go-cua':.054,'xuan-ve':.046
+  'dung-hao':.055,'rap-deo-vai':.09,'dieu-ca-nguoc-gio':.042,
+  'ben-cang':.054,'lan-go-cua':.044
  };
  // Fit the room as a group. Lend empty space from a narrower coat to the
  // wings before reducing the common scale. The name strips stay clickable.

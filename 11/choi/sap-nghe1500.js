@@ -7,8 +7,7 @@
  const G=globalThis,D=document,KEY='qt444-sap-nghe-v1';
  if(G.QQuan1500||typeof update!=='function')return;
  const {sin,cos,PI,min,max,abs,floor,round,random}=Math,TAU=PI*2,INK='#150d08';
- // Giá một món = 3% tiền kèo cùng hạng (ảnh 5%), đưa nhanh thêm một nửa. Mười khách,
- // tối đa hai người hỏi ảnh, nên cả tối không quá 51% một kèo; trần việc phụ là 90%.
+ // Món thường trả 3% tiền kèo gốc, ảnh 5%. Đưa nhanh thêm một nửa, tối đa 10 khách.
  const N=Object.freeze({share:.03,photo:.05,tip:.5,guests:10,least:3,photos:2,help:3,wait:13,cap:99,roll:4});
  const MENU=[
   {id:'den',ten:'Đèn nhớt',dung:'Nhà tối, hầm tối',ke:['Nhà tui tối thui!','Tui sắp xuống cống.','Bóng đèn lại cháy.'],noi:['Sáng trưng!','Thấy đường rồi!'],mau:'#8fc96a'},
@@ -30,9 +29,32 @@
  const beast=e=>[e.qKind,e.type].find(id=>id&&G.Q14Beasts?.has(id))||null;
 
  const box=()=>G.Q98Save?.local||localStorage;
- const kho={co:[0,0,0,0],anh:{},dem:0,khach:0,qua:''};
- try{const d=JSON.parse(box().getItem(KEY));if(d&&Array.isArray(d.co)){kho.co=MENU.map((_,i)=>min(N.cap,max(0,d.co[i]|0)));kho.dem=max(0,d.dem|0);kho.khach=max(0,d.khach|0);kho.qua=NIGHT.some(x=>x.qua===d.qua)?d.qua:'';for(const [id,n] of Object.entries(d.anh||{}))if(/^[a-z0-9-]{1,24}$/.test(id)&&n>0)kho.anh[id]=min(9,n|0)}}catch{}
- const save=()=>{try{box().setItem(KEY,JSON.stringify(kho))}catch{}};
+ const kho={co:[0,0,0,0],anh:{},hang:['','','',''],hangAnh:{},dem:0,khach:0,qua:''};
+ // Mỗi chữ số là hạng kèo của một món. Bán theo thứ tự nhặt, tránh bán đồ F giá S.
+ // Hàng cũ chưa có dấu giữ hạng của chủ sạp lúc mở bản lưu.
+ const stamps=(v,n)=>typeof v==='string'&&v.length===n&&/^[0-6]*$/.test(v)?v:String(ldRank()).repeat(n);
+ try{
+  const d=JSON.parse(box().getItem(KEY));
+  if(d&&Array.isArray(d.co)){
+   kho.co=MENU.map((_,i)=>min(N.cap,max(0,d.co[i]|0)));
+   kho.hang=kho.co.map((n,i)=>stamps(d.hang?.[i],n));
+   kho.dem=max(0,d.dem|0);kho.khach=max(0,d.khach|0);kho.qua=NIGHT.some(x=>x.qua===d.qua)?d.qua:'';
+   for(const [id,n] of Object.entries(d.anh||{}))if(/^[a-z0-9-]{1,24}$/.test(id)&&(n|0)>0){
+    kho.anh[id]=min(9,n|0);kho.hangAnh[id]=stamps(d.hangAnh?.[id],kho.anh[id]);
+   }
+  }
+ }catch{}
+ const save=()=>{try{const data=JSON.stringify(kho);box().setItem(KEY,data);return box().getItem(KEY)===data}catch{return false}};
+ function add(items,ids=[],ri=ldRank()){
+  const mark=String(Number.isInteger(ri)&&ri>=0&&ri<=6?ri:0);
+  const got=kho.co.map((n,i)=>min(N.cap-n,max(0,items[i]|0)));
+  got.forEach((count,i)=>{kho.co[i]+=count;kho.hang[i]+=mark.repeat(count)});
+  let anh=0;
+  for(const id of ids)if((kho.anh[id]||0)<9){
+   kho.anh[id]=(kho.anh[id]||0)+1;kho.hangAnh[id]=(kho.hangAnh[id]||'')+mark;anh++;
+  }
+  save();return {got,n:got.reduce((a,b)=>a+b,0),anh};
+ }
  const total=()=>kho.co.reduce((a,b)=>a+b,0);
  const album=()=>Object.keys(kho.anh).filter(id=>kho.anh[id]>0&&G.Q14Beasts?.has(id));
  const photos=()=>album().reduce((a,id)=>a+kho.anh[id],0);
@@ -56,9 +78,9 @@
   const r=finish.apply(this,arguments);
   if(!before&&ldRewarded&&mine){
    // Thua vẫn mang về được một nửa.
-   const ok=LD.completed>wins,got=bag.map(n=>ok?n:floor(n/2));
-   const shots=[...roll].slice(0,ok?N.roll:floor(roll.size/2));for(const id of shots)kho.anh[id]=min(9,(kho.anh[id]||0)+1);
-   last={job,got,n:got.reduce((a,b)=>a+b,0),anh:shots.length};kho.co=kho.co.map((n,i)=>min(N.cap,n+got[i]));save();job=null;
+   const ok=LD.completed>wins,items=bag.map(n=>ok?n:floor(n/2));
+   const shots=[...roll].slice(0,ok?N.roll:floor(roll.size/2));
+   last={job,...add(items,shots,job.ri)};job=null;
   }
   return r;
  };
@@ -111,8 +133,8 @@
 
  // ---- Bán hàng.
  let on=null;
- const money=n=>G.QTien999?.money?.(n)??n+' xu';
- const pays=(m,quick)=>max(1,round(G.Q4H.H.coins[ldRank()]*(m===4?N.photo:N.share)*(quick?1+N.tip:1)));
+ const money=n=>G.QTien999?.balance?.(n)??n+' xu';
+ const pays=(m,quick,ri)=>max(1,round(G.Q4H.H.coins[min(ri,ldRank())]*(m===4?N.photo:N.share)*(quick?1+N.tip:1)));
  // Chuyện tối nay đi theo vòng, tải lại trang không đổi được.
  const night=()=>{const e=[0,3,1,2][kho.dem%4];return kho.co[e]?e:kho.co.indexOf(max(...kho.co))};
  const still=()=>!!G.Q4J?.state?.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -135,7 +157,7 @@
  function bay(){
   const o=on,n=total(),enough=n>=N.least,e=o.e=night(),x=NIGHT[e],need=min(N.help,kho.co[e]);
   o.phase='bay';o.giup=0;o.need=enough?need:0;o.q('header p').textContent=enough?'Hàng: '+n+' món':'Hết hàng';o.q('.q15tien').textContent='';
-  card('<h3>'+(enough?'Tối nay: '+x.ten:'Chưa đủ hàng để bán')+'</h3><p>'+(enough?'Khách kể chuyện, mình đoán món họ cần. Bán '+need+' '+MENU[e].ten.toLowerCase()+' là hẻm qua nạn, xóm gửi quà cho kèo sau.':'Hạ quái là có đồ chế hàng và ảnh. Cần ít nhất '+N.least+' món.')+'</p><ul>'+
+  card('<h3>'+(enough?'Tối nay: '+x.ten:'Chưa đủ hàng để bán')+'</h3><p>'+(enough?'Giá theo hạng kèo nhặt đồ. Đoán đúng, giao nhanh có thêm tiền. Bán '+need+' '+MENU[e].ten.toLowerCase()+' là hẻm qua nạn, xóm gửi quà cho kèo sau.':'Hạ quái là có đồ chế hàng và ảnh. Cần ít nhất '+N.least+' món.')+'</p><ul>'+
    [...MENU,ANH].map((m,i)=>'<li'+(enough&&i===e?' data-nay':'')+'><b>'+m.ten+'</b><span>'+m.dung+'</span><strong>'+(i===4?photos():kho.co[i])+'</strong></li>').join('')+'</ul><div>'+
    (enough?'<button type="button" class="q15chinh" data-mo>Mở sạp</button>':'<button type="button" class="q15chinh" data-dong>Để tối mai</button>')+'</div>');
   o.q('[data-mo]')?.addEventListener('click',open);o.q('[data-dong]')?.addEventListener('click',leave);
@@ -187,16 +209,31 @@
   give(best);
  }
  function give(best){
-  const o=on,s=o.seats[best];if(!s)return;const m=s.m,quick=s.t/s.wait<.5,pay=pays(m,quick);
-  if(m===4){tray(null);kho.anh[s.id]=max(0,(kho.anh[s.id]||0)-1);if(!kho.anh[s.id])delete kho.anh[s.id]}
-  else{o.have[m]--;o.want[m]--;kho.co[m]=max(0,kho.co[m]-1)}
+  const o=on,s=o.seats[best];if(!s||s.eat>=0||s.gone>=0)return;
+  const m=s.m,quick=s.t/s.wait<.5,id=m===4?s.id:m;
+  const items=m===4?kho.anh:kho.co,stamps=m===4?kho.hangAnh:kho.hang;
+  if(!items[id]||!stamps[id])return;
+  const marks=stamps[id],pay=pays(m,quick,+marks[0]),oldGift=kho.qua;
+  if(!Number.isSafeInteger(LD.coins+pay))return;
+  const gift=m===o.e&&o.giup+1===o.need;
+  if(gift)kho.qua=NIGHT[o.e].qua;
+  kho.khach++;items[id]--;stamps[id]=marks.slice(1);
+  if(m===4&&!items[id]){delete items[id];delete stamps[id]}
+  const stored=save();
+  if(stored)LD.coins+=pay;
+  if(!stored||ldSave()===false){
+   kho.qua=oldGift;kho.khach--;items[id]=marks.length;stamps[id]=marks;
+   if(stored){LD.coins-=pay;save()}
+   return shake(null,'Chưa lưu được. Mở lại sạp để thử lại.');
+  }
+  if(m===4)tray(null);
+  else{o.have[m]--;o.want[m]--}
   o.used[m]++;o.served++;o.done++;o.coins+=pay;o.streak++;
   s.eat=0;s.say=(MENU[m]||ANH).noi[random()<.5?0:1];o.pops.push({k:best,t:0,s:'+'+money(pay),quick});
   // Hẻm qua nạn: xóm gửi một món, để sẵn trong kèo thường kế tiếp.
-  if(m===o.e&&o.giup<o.need&&++o.giup===o.need){kho.qua=NIGHT[o.e].qua;o.vui=2.6}
+  if(m===o.e&&o.giup<o.need)o.giup++;
+  if(gift)o.vui=2.6;
   try{sound(quick?760:600,.1,'sine',.035)}catch{}
-  // Ghi ngay từng món: tắt máy giữa chừng cũng không mất hàng hay tiền.
-  kho.khach++;LD.coins+=pay;ldSave();save();
   paintStock();status();
  }
  function status(){const o=on,x=NIGHT[o.e];o.q('header p').textContent=o.giup>=o.need?x.xong:x.ten+' '+o.giup+'/'+o.need+' · Khách '+min(o.guests,o.done+1)+'/'+o.guests;o.q('.q15tien').textContent=o.coins?'+'+money(o.coins):''}
@@ -330,5 +367,5 @@
  G.QQuan1500=Object.freeze({picture,enter,street,receipt,total,SPOT,MENU,NIGHT,N,KEY,
   // Món xóm gửi cho kèo kế tiếp; QHem1480 đặt xong thì nhận.
   get gift(){return kho.qua},take(){kho.qua='';save()},get photos(){return photos()},get ready(){return total()>=N.least},get stock(){return kho.co.slice()},get active(){return !!on},get opened(){return kho.dem>0},
-  get state(){return on&&{phase:on.phase,e:on.e,giup:on.giup,need:on.need,seats:on.seats.map(s=>s&&{m:s.m,id:s.id,t:s.t,eat:s.eat}),served:on.served,done:on.done,guests:on.guests,coins:on.coins}},add(a,ids=[]){kho.co=kho.co.map((n,i)=>min(N.cap,n+(a[i]|0)));for(const id of ids)kho.anh[id]=min(9,(kho.anh[id]||0)+1);save()}});
+  get state(){return on&&{phase:on.phase,e:on.e,giup:on.giup,need:on.need,seats:on.seats.map(s=>s&&{m:s.m,id:s.id,t:s.t,eat:s.eat}),served:on.served,done:on.done,guests:on.guests,coins:on.coins}},add(a,ids){add(a,ids)}});
 })();

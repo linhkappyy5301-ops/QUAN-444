@@ -10,9 +10,9 @@ const BO={
   la:x(['bao'],['bat'],['rac81',1],['cot'],['foe-kim',1],['loa81'],['phong-to',1],['va-ton',1],['rua-anh',1],['den-chop',1],['phong-toi',1],['cua-kim-sat',1],['meo',1],['chup-chong',1],['foe-mai',1],['nhan',1])}
 };
 const BAN=[
- {id:'ca-phe',ten:'Quán cà phê',doi:'Khách Bàn Số 4',bo:'dung',nen:'dao',nhac:'save',mat:'khach-z1',kho:0,y:'Ủ thong thả, hợp làm quen.',thuong:{xu:60,giay:2,hoa:1,tieu:{'com-suon-quy':1}}},
- {id:'tru-so',ten:'Trụ sở XUÂNVỀ',doi:'Khứa Dũng',bo:'duy',nen:'lo',nhac:'ran',mat:null,kho:1,y:'Ép chín rất sớm. Nhớ có con Chắn.',thuong:{xu:90,giay:2,hoa:2,tieu:{'ho-kim-giay':1}}},
- {id:'cho-mu',ten:'Chợ Mù',doi:'Người Giữ Sạp',bo:'linh',nen:'cho',nhac:'vndna',mat:'khach-z3',kho:2,y:'Phá bể rất gắt. Thủ sẵn Bảo hộ.',thuong:{xu:130,giay:3,hoa:2,tieu:{'tay-troi':1}}}
+ {id:'ca-phe',ten:'Quán cà phê',doi:'Khách Bàn Số 4',bo:'dung',nen:'dao',nhac:'save',mat:'khach-z1',kho:0,y:'Ủ thong thả, hợp làm quen.',thuong:{xu:30,giay:2,hoa:1,tieu:{'com-suon-quy':1}}},
+ {id:'tru-so',ten:'Trụ sở XUÂNVỀ',doi:'Khứa Dũng',bo:'duy',nen:'lo',nhac:'ran',mat:null,kho:1,y:'Ép chín rất sớm. Nhớ có con Chắn.',thuong:{xu:45,giay:2,hoa:2,tieu:{'ho-kim-giay':1}}},
+ {id:'cho-mu',ten:'Chợ Mù',doi:'Người Giữ Sạp',bo:'linh',nen:'cho',nhac:'vndna',mat:'khach-z3',kho:2,y:'Phá bể rất gắt. Thủ sẵn Bảo hộ.',thuong:{xu:65,giay:3,hoa:2,tieu:{'tay-troi':1}}}
 ];
 /* kho: {id: số lá đang có}. Bỏ trống thì chỉ kiểm luật, không kiểm sở hữu. */
 function kiemBo(bo,kho,dangCo){

@@ -73,7 +73,7 @@
   sound(740,.42,'triangle',.055);
  }
  function dossier(lead){
-  const ri=G.QRank992?.ferryRank(lead)??ldRank(),H=G.Q4H.H;
+  const ri=G.Q4H.drawRank(),H=G.Q4H.H;
   return {id:'do99-'+Date.now(),do99:true,special:true,v:'fs',rank:LD_RANKS[ri],ri,
    title:'Săn thủy quái',cat:'Săn boss',npc:'tin',zone:1,condition:'Triều lên lúc nửa đêm',
    desc:'Hạ Cá Nuốt Chuông rồi đánh Long Đò.',
@@ -86,6 +86,7 @@
   const state=G.Q72Life.read();
   if(state.run||state.slot>=14||state.dig85)return false;
   const lead=mode==='board'&&G.Q75.unlocked(chosen)?chosen:G.Q75.main;
+  if(G.Q4H.drawRank()===6&&!G.QRank992.ready(lead))return false;
   // Go through the island's normal clock reservation, even from a standalone
   // board. Resume the existing hand so returning from the street can't reroll it.
   if(mode==='board')menu();

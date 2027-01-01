@@ -29,7 +29,7 @@
   };
  }
  const tasks={photo:p=>G.QViec143.photo(p),mine,rice:p=>G.QViec143.rice(p),leaf};
- function mount(dlg,{list,icon,esc,done,first,shaft,field:inRun,back:goBack,fromDesk=false,setRank=null}){
+ function mount(dlg,{list,icon,esc,done,first,shaft,field:inRun,back:goBack,fromDesk=false}){
   const back=icon('back');
   function start(i,tries=0){
    const t=list[i],spec=rules(t.level),arcade=t.id==='photo'||t.id==='rice';
@@ -50,12 +50,11 @@
    sound('leaf');
    dlg.innerHTML='<div class="viec79" data-screen="'+t.id+'" style="--scene:url(assets/'+t.bg+'.webp?v=1402)">'+
     '<div class="ve79">'+action('back',back+'<span>'+backLabel+'</span>','aria-label="'+backLabel+'"')+
-    '<h2 id="lifeTitle72"><span class="rank86 hang'+spec.rank+'" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+(arcade?t.label:t.title)+'</h2><strong aria-live="polite"></strong>'+home+'</div>'+
+    '<h2 id="lifeTitle72"><span class="rank86 hang'+spec.rank+'" title="Bốc hạng theo buổi" aria-label="Hạng '+spec.rank+'">'+spec.rank+'</span>'+(arcade?t.label:t.title)+'</h2><strong aria-live="polite"></strong>'+home+'</div>'+
     '<div class="field79"></div><section class="talk79">'+
     host+'</b><small>'+t.place+'</small></div></div>'+
     note+'<div class="status79" role="status" aria-atomic="true"></div>'+
     '<div class="controls79"></div>'+(t.id==='mine'?'':'<div class="dong30" role="timer" aria-label="Thời gian còn lại"><i></i><b></b></div>')+
-    (setRank&&!tries&&t.top30?'<div class="hang30">'+action('rank-down','‹ Hạ hạng',t.level?'':'disabled')+'<span>Hạng '+spec.rank+' / '+'FEDCBAS'[t.top30]+'</span>'+action('rank-up','Lên hạng ›',t.level<t.top30?'':'disabled')+'</div>':'')+
     '<div class="prize79"><b>'+esc(t.reward)+'</b><small>'+esc(inRun?'Giữa ải · Không tốn lượt':(t.timing||'1 lượt trên đảo'))+'</small></div>'+
     '</section></div>';
    const root=dlg.firstElementChild,field=root.querySelector('.field79'),controls=root.querySelector('.controls79');
@@ -105,7 +104,6 @@
     // Programmatic button clicks also cover the shared keyboard shortcuts.
     for(const type of ['pointerdown','click'])root.addEventListener(type,e=>{if(e.target.closest?.('.field79,.controls79'))begin()},{capture:true});
    }
-   for(const [code,d] of [['rank-down',-1],['rank-up',1]]){const b=root.querySelector('[data-work='+code+']');if(b)b.onclick=()=>{halt();setRank(i,d)}}
    // Time in hand and clean work decide the grade. A retry pays C, then D.
    const grade=()=>tries?(tries>1?'D':'C'):left>total*.42&&!slips?'S':left>total*.2&&slips<2?'A':'B';
    root.querySelector('[data-work=back]').onclick=goBack;

@@ -11,14 +11,13 @@
  function follow(task){
   if(task.action?.startsWith('story:'))return !!G.Q25Campaign?.go(task.action.slice(6));
   const life=G.Q72Life,role=task.hero??G.Q75.main;
-  // Use the normal calendar reservation and board filter. The player
+  // Use the normal calendar reservation and the shared rank draw. The player
   // still chooses a hunt and confirms the captain before spending a turn.
   if(duel(task.skin)&&task.action!=='skills'){
    const captain=task.skin===jet?3:0;
    if(!document.getElementById('life72')?.open||!G.QRank992.ready(captain)||G.Q4H.cap(ldRank())<6)return false;
    if(!life.contract(captain))return false;
    if(task.action==='armour993')G.QHard991.set(true);
-   ldBoard(true,'S');
    return true;
   }
   if(!['tree992','forge992','mine992','rice992'].includes(task.action))return false;
@@ -210,10 +209,11 @@
     }else advice+=(have===1||have===5?' Lách nhịp rồi đánh trúng trong 2 giây.':
      have===0||have===3?' Đừng ngắt chuỗi quá 2,8 giây.':'')+' Thắng để thắp đèn.';
     if(!armour)action='armour993';
-    cta=armour?'Chọn kèo S':'Bật Huyền Thoại · Kèo S';
+    cta=armour?'Nhận kèo':'Bật Huyền Thoại · Nhận kèo';
+    advice='Cần bốc trúng S. '+advice;
     if(swap){action='skills';cta='Chỉnh chiêu';advice='Chọn ô U gốc để dùng Ẩn mình. '+advice}
    }else if(tier===3||id==='xuan-ve'){
-    advice='Thắng kèo hạng S. '+o.goal;
+    advice='Bốc trúng S rồi thắng kèo. '+o.goal;
     if(swap){action='skills';cta='Chỉnh chiêu';advice='Chọn chiêu gốc trong Kho chiêu trước. '+advice}
    }else if(id==='ben-cang'){
     advice=o.steps+'. '+o.goal;

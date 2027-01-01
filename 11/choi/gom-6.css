@@ -3516,9 +3516,6 @@ font:normal clamp(16px,min(1.68vw,3.05dvh),26px)/1.1 BangDo444,sans-serif;color:
 #tapes15 nav button svg{position:absolute;left:.55em;top:50%;transform:translateY(-50%);width:2em;color:#d5a567}
 #tapes15 [data-slot="1"] svg,#tapes15 [data-slot="4"] svg{color:#a8db99}
 #tapes15 [data-slot="6"] svg,#tapes15 [data-slot="7"] svg{color:#d2abdd}
-#dialog #panelTitle57 button#lensHQ15{position:relative;display:inline-grid!important;place-items:center;vertical-align:middle;cursor:pointer;width:1.43em!important;height:1.13em!important;min-width:29px;min-height:26px;padding:0!important;margin:0 0 0 .44em!important;font:inherit!important;background:var(--q12-paint)!important;color:white!important;border:none!important;clip-path:var(--q12-edge)}
-#lensHQ15 svg{width:74%;height:94%;position:absolute;inset:auto}
-#lensHQ15:hover,#lensHQ15:focus-visible{filter:brightness(1.47)}
 @media(max-height:500px),(max-width:650px){
 #tapes15 nav button{padding:.44em .1em .44em 2.32em}
 #tapes15 nav button svg{width:1.56em;left:.32em}
@@ -3531,7 +3528,6 @@ font:normal clamp(16px,min(1.68vw,3.05dvh),26px)/1.1 BangDo444,sans-serif;color:
 #film15 .who15{font:normal 1.24em/1.1 ButDe444,sans-serif;color:#fff;text-transform:uppercase;margin-right:auto}
 #film15 nav{margin-right:0}
 @media(max-aspect-ratio:1/1),(max-width:720px){#film15 .who15{display:none}}
-#dialog #room57 .stage57>button#lensHQ15{position:absolute!important;display:grid!important;place-items:center;cursor:pointer;top:3px!important;left:3px!important;z-index:6;width:34px!important;height:32px!important;min-height:0!important;padding:0!important;margin:0!important;background:var(--q12-paint)!important;color:white!important;border:1px solid #d3985c!important;clip-path:var(--q12-edge)}
 
 @layer q12-board{
 #app #dialog.ldBoard .say71>b{width:100%!important;gap:.34em}
@@ -5964,7 +5960,7 @@ border-color:#80603d;box-shadow:inset 0 1px #c89f6133;color:#f1dfb0;
 #dialog.ldBoard:not(.aux60) .ldContractGrid .mission60.next1424 .info60{box-shadow:inset 5px 0 #bc4123,inset 0 0 0 2px #ab3617!important}
 #dialog.ldBoard:not(.aux60) .mission60 .type87{letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
 #dialog.ldBoard:not(.aux60) .mission60 .ldRewards>span:first-child{padding-right:.6em!important}
-#dialog.ldBoard:not(.aux60) .risk68[data-tier="0"] #stake68{visibility:hidden!important}
+#dialog.ldBoard:not(.aux60) .risk68[data-tier="0"] #stake68 b{white-space:normal!important}
 #dialog.ldBoard:not(.aux60) .risk68 #stake68 span{white-space:normal!important}
 #dialog:has(>.receipt143):not(.hidden){
 --fit143:clamp(14px,2.15vmin,20px);
@@ -6772,7 +6768,7 @@ background-image:url(../tieu-ban-chien/asset/khung/be-kinh.webp),linear-gradient
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button.fieldChoice444,
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 :is(#prefs57,#share98),
 body:not(.ui57-contrast) #life72 .home86 :is(.quick997,#menu143) button,
-body:not(.ui57-contrast) #dialog:has(#room57) :is(#hqDock78 button,#hqBag,#hqCards,#hqFriends,#hqHome,#lensHQ15),
+body:not(.ui57-contrast) #dialog:has(#room57) :is(#hqDock78 button,#hqBag,#hqCards,#hqFriends,#hqHome),
 body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .deskBack444,
 body:not(.ui57-contrast) :is(#doi75,.book1392) :is(.turn1392 button,.ready75,#ready792),
 body:not(.ui57-contrast) :is(#hd78guide,#hd78quick,#new444,#dan144) :is(button,.routeCall444) {
@@ -7211,10 +7207,6 @@ font:700 clamp(17px,4.7vw,24px)/1.25 BangDo444,sans-serif!important;
 color:var(--hq1466-ink)!important;
 background:transparent!important;border:0!important;border-bottom:1px solid #795b3e!important;box-shadow:none!important;
 }
-body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57 #lensHQ15{
-width:44px!important;height:44px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;
-background:var(--hq1466-stock)!important;border:1px solid var(--hq1466-rule)!important;
-}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>.ldProfile {
 display:flex!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:44px!important;margin:0!important;padding:3px 6px!important;gap:7px!important;
 background:var(--hq1466-stock)!important;border:0!important;border-bottom:1px solid #735637!important;
@@ -7412,7 +7404,6 @@ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57){
 --hqicon-practice:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%2020l5-5%201-6%204-4%206%204-1%206-5%202-5%205z%22%20fill%3D%22%238a623a%22%2F%3E%3Cpath%20d%3D%22M8%2015l4%204m-3-7%204%202m0-8%201-4m3%204%204-3m-2%206%204-1%22%20stroke%3D%22%23e0b77d%22%2F%3E%3Cpath%20d%3D%22M5%2019l3%203%22%20stroke%3D%22%23a6a568%22%2F%3E%3C%2Fsvg%3E");
 --hqicon-upgrade:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%2015l8-8-1-4%204-1%203%203-4%204-3%201-6%209-3%201-1-3z%22%20fill%3D%22%239d7749%22%2F%3E%3Cpath%20d%3D%22M17%2013l3%201%201%203-2%203-3%201-3-2v-3z%22%20fill%3D%22%23725333%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.3%22%20fill%3D%22%23c3a361%22%2F%3E%3Cpath%20d%3D%22M5%2017l2-2%22%20stroke%3D%22%23354533%22%2F%3E%3C%2Fsvg%3E");
 --hqicon-skill:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021v-8L5%209V5M12%2013l7-4V5M12%209V3%22%20stroke%3D%22%23be955a%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%202h4v4H3zM10%201h4v4h-4zM17%202h4v4h-4zM9%2017h6v5H9z%22%20fill%3D%22%23859d62%22%2F%3E%3Cpath%20d%3D%22M4%203h2M11%202h2M18%203h2M10%2019h4%22%20stroke%3D%22%23e2c18a%22%2F%3E%3C%2Fsvg%3E");
---hqicon-lens:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h4l2-3h6l2%203h4v13H3z%22%20fill%3D%22%23805b35%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213.5%22%20r%3D%226%22%20fill%3D%22%23b38d50%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213.5%22%20r%3D%223.7%22%20fill%3D%22%23354e36%22%2F%3E%3Cpath%20d%3D%22M11%2011l2-1m2%203-1%202m-9-6h2m11%208h2%22%20stroke%3D%22%23d9c18b%22%2F%3E%3C%2Fsvg%3E");
 --hqicon-next:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%203l7%203%207%206-7%206-7%203%205-9z%22%20fill%3D%22%23a27a48%22%2F%3E%3Cpath%20d%3D%22M9%207l7%205-7%205%203-5z%22%20fill%3D%22%23dcc18a%22%2F%3E%3C%2Fsvg%3E");
 --hqicon-prev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22%23e0bd82%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M19%203l-7%203-7%206%207%206%207%203-5-9z%22%20fill%3D%22%23a27a48%22%2F%3E%3Cpath%20d%3D%22M15%207l-7%205%207%205-3-5z%22%20fill%3D%22%23dcc18a%22%2F%3E%3C%2Fsvg%3E");
 --hqpolish-rivet:radial-gradient(circle at center,#f1d1a1 0 .55px,#8b603a .6px 1.45px,#2a2115 1.6px 2.3px,transparent 2.45px);
@@ -7431,8 +7422,6 @@ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqFriends > svg{bac
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqFriends > svg > *{visibility:hidden!important;}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqHome > svg{background:var(--hqicon-home) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqHome > svg > *{visibility:hidden!important;}
-body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #lensHQ15 > svg{background:var(--hqicon-lens) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
-body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #lensHQ15 > svg > *{visibility:hidden!important;}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #more57 > svg{background:var(--hqicon-next) center/contain no-repeat!important;filter:drop-shadow(0 1px 0 #130c07)!important;}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #more57 > svg > *{visibility:hidden!important;}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hallPrev78 > svg{background:var(--hqicon-prev) center/contain no-repeat!important;transform:none!important;rotate:none!important;scale:none!important;filter:drop-shadow(0 1px 0 #130c07)!important;}

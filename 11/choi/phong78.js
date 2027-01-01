@@ -85,7 +85,7 @@ function trainHTML(){
 function wallet(){
  const w=document.querySelector('#dialog .ldWallet');
  if(!w)return;
- w.querySelector('b').textContent='◈ '+(G.QTien999.gon??G.QTien999.balance)(LD.coins);
+ w.querySelector('b').textContent='◈ '+G.QTien999.balance(LD.coins);
  w.querySelector('span').textContent='✦ '+crystals()+' TB';
 }
 function paintTrain(){

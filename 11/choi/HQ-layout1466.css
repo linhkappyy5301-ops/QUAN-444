@@ -25,10 +25,6 @@ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57 {
  color:var(--hq1466-ink)!important;
  background:transparent!important;border:0!important;border-bottom:1px solid #795b3e!important;box-shadow:none!important;
 }
-body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57 #lensHQ15{
- width:44px!important;height:44px!important;flex:0 0 44px!important;padding:0!important;margin:0!important;
- background:var(--hq1466-stock)!important;border:1px solid var(--hq1466-rule)!important;
-}
 body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>.ldProfile {
  display:flex!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:44px!important;margin:0!important;padding:3px 6px!important;gap:7px!important;
  background:var(--hq1466-stock)!important;border:0!important;border-bottom:1px solid #735637!important;

@@ -54,3 +54,98 @@
 #farmSpecies444[open] p{font-family:BangDo444,sans-serif!important;color:#c2c4ae!important}
 #farmSpecies444[open] button.farmChoice444 b{font-family:BangDo444,sans-serif!important}
 #farmSpecies444[open] button.farmChoice444 small,#farmSpecies444[open] header .farmIndex444,#farmSpecies444[open] footer span{font-family:ui-monospace,monospace!important}
+/* Trụ sở + Vườn ươm. Chữ Đề cho tên màn, Chữ Hẻm cho nội dung.
+   Cùng lớp với luật giao diện để các font cũ không chen vào nhãn. */
+@layer qmenu1464 {
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57)>#panelTitle57,
+ #ben444[data-view=garden][data-farm-art=industrial] .farmHop>strong,
+ #farmSpecies444[open][data-kind] header b {
+   font-family:ButDe444,BangDo444,sans-serif!important;
+   font-synthesis:none!important;letter-spacing:.025em!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) :is(.ldProfile,#room57,#hqDock78) :is(b,button,small,strong,span,p,i,.ldRank),
+ #ben444[data-view=garden][data-farm-art=industrial] :is(.gh444,.farmHop,.gardentools) :is(button,span,b,output),
+ #farmSpecies444[open][data-kind] :is(button,button>b,small,p,footer span),
+ #farmSpecies444[open][data-kind] .farmChoice444::before {
+   font-family:BangDo444,sans-serif!important;
+   font-style:normal!important;font-synthesis:none!important;letter-spacing:0!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) .ldProfile .ldStats>b {
+   line-height:1.45!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .mate57 b {
+   font-size:clamp(11px,3.45vw,15px)!important;line-height:1.55!important;text-transform:none!important;
+ }
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982>b {
+   font-size:clamp(11px,3.25vw,14px)!important;line-height:1.45!important;
+ }
+
+ body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 #train78 .mod982>b i {
+   font-size:inherit!important;line-height:inherit!important;
+ }
+ @media(max-width:719px) {
+   body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin {
+     grid-template-columns:100%!important;align-content:center!important;gap:0!important;
+     padding-block:2px!important;
+   }
+   body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #hqDock78.tidy78 #hqSkin small {
+     margin-inline-start:17px!important;justify-self:start!important;
+   }
+ }
+ @media(max-height:440px) and (orientation:landscape) {
+   body:not(.ui57-contrast) #app #overlay #dialog:has(#room57) #room57 .mate57 b {
+     font-size:12px!important;line-height:1.4!important;
+   }
+ }
+
+ /* Ảnh khung-sat.webp đặt tâm hai nhãn ở y=434 và y=491 trên 537 px.
+    Neo theo khung, không cộng bù một số px cố định. */
+ @media (forced-colors:none) {
+ #farmSpecies444[open][data-kind] header>div {padding-inline-start:7%!important}
+ #farmSpecies444[open][data-kind] header .farmIndex444 {
+   margin:4px 0 0!important;line-height:1.6!important;
+ }
+ #farmSpecies444[open][data-kind] button.farmChoice444 {
+   --card-h:clamp(172px,calc(16dvh + 78px),210px);
+   box-sizing:border-box!important;position:relative!important;
+   height:var(--card-h)!important;padding:0!important;gap:0!important;
+   grid-template:100% / 100%!important;container-type:size;
+ }
+ #farmSpecies444[open][data-kind] button.farmChoice444 :is(img,canvas) {
+   position:absolute!important;inset:8% 0 auto!important;margin:auto!important;
+   width:88%!important;height:65%!important;object-fit:contain!important;
+ }
+ #farmSpecies444[open][data-kind] button.farmChoice444::before {
+   top:9%!important;left:11%!important;color:#cebea0!important;z-index:1!important;
+   font-size:10px!important;line-height:1.2!important;text-shadow:0 1px 2px #0e0c08;
+ }
+ #farmSpecies444[open][data-kind] button.farmChoice444 :is(b,small) {
+   position:absolute!important;inset:auto 0!important;
+   display:block!important;box-sizing:border-box!important;
+   margin:auto!important;padding:0!important;white-space:nowrap!important;
+   line-height:1.45!important;transform:translateY(-50%)!important;text-align:center!important;
+   text-shadow:none!important;
+ }
+   #farmSpecies444[open][data-kind] button.farmChoice444>b {
+     width:81%!important;top:80.8%!important;color:#241809!important;
+     font-size:clamp(11px,3.55vw,15px)!important;
+     font-size:min(9cqi,8.5cqb,16px)!important;
+     background:rgba(245,221,161,.28)!important;
+   }
+   #farmSpecies444[open][data-kind] button.farmChoice444>small {
+     width:max-content!important;max-width:84%!important;top:91.5%!important;
+     color:#e2f2b2!important;font-size:clamp(11px,3.17vw,13px)!important;
+     font-size:min(8cqi,7.4cqb,14px)!important;
+     padding-inline:3px!important;line-height:1.12!important;
+     background:linear-gradient(90deg,transparent,#382013 8% 92%,transparent)!important;
+     text-shadow:0 1px 1px #241409!important;
+   }
+   #farmSpecies444[open][data-kind] button.farmChoice444:disabled {
+     opacity:.8!important;filter:saturate(.37)!important;
+   }
+   #farmSpecies444[open][data-kind] button.farmChoice444:disabled>small {color:#e5d4b7!important}
+ }
+ @media(max-height:460px) and (orientation:landscape){
+   #farmSpecies444[open][data-kind] button.farmChoice444 {--card-h:clamp(154px,46dvh,200px)}
+ }
+}

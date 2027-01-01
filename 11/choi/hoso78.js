@@ -1,4 +1,4 @@
-// Sổ tay giữ tổng tiêu bản từng loài đã thu. Khu ươm trừ mẫu đã dùng trong ví LD; không ghi vào bộ bài, vật chứng hay danh sách triệu hồi.
+// Sổ tay giữ lịch sử săn. Vườn và Rửa ảnh trừ chung số mẫu đã dùng, không thay số loài đã quét.
 (()=>{
  'use strict';
  const G=globalThis,key='qt444-album-v1',types=new Map(),drops=[];
@@ -42,9 +42,22 @@
  // The lifetime book is never depleted. Debit only a caller-supplied transactional
  // wallet: LD and the farm state must be saved together by the caller.
  const spent=(id,wallet)=>Number.isSafeInteger(wallet?.specimenSpent?.[id])&&wallet.specimenSpent[id]>0?wallet.specimenSpent[id]:0;
- const available=(id,wallet=LD)=>types.has(id)?Math.max(0,(book[id]||0)-spent(id,wallet)):0;
- const inventory=()=>[...new Set([...Object.keys(book),...known()])].filter(id=>types.has(id))
-  .map(id=>({...types.get(id),count:available(id),total:book[id]||0}));
+ // Hai boss Nhiễu Sóng lưu lượt quét trong hồ sơ riêng. Không thêm chúng vào
+ // mẫu rơi thông thường hoặc tăng tổng số loài cần cho thành tích sổ tay.
+ function scannedBoss(id){
+  if(id!=='ho-kim-giay'&&id!=='tay-troi')return;
+  const dem=G.Q4DEM,i=dem?.maps.findIndex(m=>m.monster===id);
+  if(!(i>=0&&dem.book.scans&(1<<i)))return;
+  return {id,name:dem.maps[i].boss,group:'Nhiễu Sóng',frame:id,src:'assets/tape/monsters/'+id+'.webp'};
+ }
+ const available=(id,wallet=LD)=>{
+  if(!types.has(id)&&!scannedBoss(id))return 0;
+  const w=wallet===LD?LD:{specimenSpent:wallet.specimenSpent,tbc1500:LD.tbc1500};
+  return G.QVi1500?.available(id,book[id],w)??Math.max(0,(book[id]||0)-spent(id,w));
+ };
+ const inventory=()=>[...new Set([...Object.keys(book),...known(),'ho-kim-giay','tay-troi'])]
+  .map(id=>types.get(id)||scannedBoss(id)).filter(Boolean)
+  .map(m=>({...m,count:available(m.id),total:book[m.id]||0}));
  const farmInventory=()=>Object.fromEntries(inventory().map(m=>[m.id,m.count]));
  function farmDebit(wallet,id,n=1){
   if(!wallet||wallet===LD||typeof wallet!=='object'||!Number.isSafeInteger(n)||n<=0||available(id,wallet)<n)return false;
@@ -212,7 +225,7 @@
   return zones.join(', ');
  }
  function profile(id){
-  const m=types.get(id);if(!m)return;
+  const m=types.get(id)||scannedBoss(id);if(!m)return;
   const sg=G.Q4SG.MON[id];
   let info=G.Q80Combat?.profile(id);
   if(sg||!info){

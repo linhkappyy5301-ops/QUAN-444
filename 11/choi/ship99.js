@@ -113,11 +113,12 @@
   }
   function finish(a){
    if(active()!==a)return
-   const done=a.orders.filter(o=>o.done),base=done.length*6,quality=done.filter(o=>o.good).length*3,care=done.filter(o=>o.care).length*2
+   const done=a.orders.filter(o=>o.done),base=done.length*4,quality=done.filter(o=>o.good).length*2,care=done.filter(o=>o.care).length*2
    const pay=base+quality+care,n={...a,legacy:false,paid:true,rice:a.rice+Number(done.some(o=>o.i===0)),pay}
    if(!commit(a,n,pay))return
    dispatchEvent(new CustomEvent('shipper444.shift.closed.v1',{detail:{id:'ship99/'+a.turn,gross:pay,supplies:a.cost,net:pay-a.cost,orders:done.map(o=>({id:['food','bread','shop'][o.i],quality:o.good,care:o.care}))}}))
-   show('Thực nhận '+(pay-a.cost)+' xu','Tiền công '+base+' · Giữ hàng '+quality+' · Đúng lời dặn '+care+' · Vật tư −'+a.cost,[['shipDone','Dạo phố tiếp',()=>walk()]])
+   const money=globalThis.QTien999.balance;
+   show('Thực nhận '+money(pay-a.cost),'Tiền công '+money(base)+' · Giữ hàng '+money(quality)+' · Đúng lời dặn '+money(care)+' · Vật tư −'+money(a.cost),[['shipDone','Dạo phố tiếp',()=>walk()]])
   }
   function hand(i){
    const a=local(),o=a?.orders.find(x=>x.i===i&&!x.done)

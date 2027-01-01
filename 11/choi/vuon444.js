@@ -4,8 +4,8 @@
  const G=globalThis,clamp=(v,l,h)=>Math.min(h,Math.max(l,v)),num=(v,n=1e8)=>Number.isSafeInteger(v)?clamp(v,0,n):0;
  const crops=['Nấm mang','Lá gỉ'],ids=['nam-mang','la-gi'],water=['Cạn','Ngọt','Lợ'];
  const sites=[[-450,'Bơm ngọt'],[-220,'Vòm râm'],[15,'Bãi sáng'],[250,'Bơm lợ'],[490,'Bể kính']];
- const prices=[16,21],effects=['Hồi 12% máu tối đa','Giảm 20% mức chậm do địa hình'];
- const seedStock=[3,3],seedMax=12,canMax=4,plotSites=[1,2,7,8,9,10,11,12],penSites=[17,18,19],tubeSites=[21,22,23],ranchIDs=['cua-kim-sat','ma-ao-mua','ho-kim-giay'],ranchNames=['Cua Kim Sắt','Ma Áo Mưa','Hổ Kim Giây'],ranchGoods=['Mảnh càng sắt','Dịch màng mưa','Vụn kim giây'],ranchPrices=[25,32,40];
+ const prices=[12,15],effects=['Hồi 12% máu tối đa','Giảm 20% mức chậm do địa hình'];
+ const seedStock=[3,3],seedMax=12,canMax=4,plotSites=[1,2,7,8,9,10,11,12],penSites=[17,18,19],tubeSites=[21,22,23],ranchIDs=['cua-kim-sat','ma-ao-mua','ho-kim-giay'],ranchNames=['Cua Kim Sắt','Ma Áo Mưa','Hổ Kim Giây'],ranchGoods=['Mảnh càng sắt','Dịch màng mưa','Vụn kim giây'],ranchPrices=[18,23,28];
  const plotIndex=site=>plotSites.indexOf(site),penIndex=site=>penSites.indexOf(site),tubeIndex=site=>tubeSites.indexOf(site),habitat=i=>i%2;
  const validProof=(key,i)=>key==='photo444/'+ranchIDs[i]+'/base'||key==='photo444/'+ranchIDs[i]+'/rare';
  const validSpecies=id=>typeof id==='string'&&id.length<=80&&/^[a-zA-Z0-9_-]+$/.test(id)&&!['constructor','prototype','__proto__'].includes(id);
@@ -19,6 +19,7 @@
  function recover(raw){
   const x=raw?.v===1?raw:{};
   const value={v:1,rev:num(x.rev),growTurn:num(x.growTurn??x.rev),can:num(x.can,2),canLeft:num(x.canLeft??(x.can?1:0),canMax),follow:x.follow===true,seen:x.seen===true,
+   doseUsed:num(x.doseUsed,4),boostUsed:num(x.boostUsed,2),
    rainDay:typeof x.rainDay==='string'&&/^\d+:[0-6]$/.test(x.rainDay)?x.rainDay:null,packed:ids.map((_,i)=>num(x.packed?.[i],99)),matchSeq:num(x.matchSeq),active:x.active===1||x.active===2?x.active:0,
    stock:ids.map((_,i)=>num(x.stock?.[i],99)),seeds:seedStock.map((v,i)=>num(x.seeds?.[i]??v,seedMax)),
    ranch:penSites.map((_,i)=>{
@@ -38,10 +39,13 @@
  }
  const tx=g=>'ben444:garden:v1:'+String(g.rev+1);
  const rainToday=g=>{const r=G.QReview444,day=r?.dayKey();return day&&r.following()==='u-mua'&&g.rainDay!==day?day:null};
+ // Bơm 08 giữ tổng đã pha. Lưu số đã dùng cùng giao dịch túi đồ hoặc bình ươm.
+ const doses=g=>Math.max(0,num(LD.review444?.mine?.heals,4)-num(g?.doseUsed,4));
+ const boost=g=>num(LD.review444?.mine?.incubator,2)>num(g?.boostUsed,2);
  function snapshot(s){
   const g=s.garden;
   return {version:1,nextTransaction:tx(g),wallet:{coins:LD.coins,crystals:LD.crystals},album:{developed:s.story===3,mutated:g.seen},inventory:ids.flatMap((id,i)=>[
-   {type:'produce',id,quantity:g.stock[i]},{type:'consumable',id,quantity:g.packed[i]},{type:'seed',id,quantity:g.seeds[i]}]),
+   {type:'produce',id,quantity:g.stock[i]},{type:'consumable',id,quantity:g.packed[i]},{type:'seed',id,quantity:g.seeds[i]}]).concat(doses(g)?[{type:'consumable',id:'tuy-den',quantity:doses(g)}]:[]),
    match:{effectSpec:g.active===1?{kind:'healMax',fraction:.12,trigger:'onceOnStart'}:g.active===2?{kind:'terrainSlow',penaltyMultiplier:.80,until:'matchEnd'}:null,sequence:g.matchSeq,active:g.active?ids[g.active-1]:null,effect:g.active?effects[g.active-1]:null},
    week:G.Q72Life.read().week,rep:G.Q72Life.read().rep,relationships:Object.entries(LD.trust||{}).map(([id,trust])=>({id,trust})),
    ranch:g.ranch.map((b,i)=>({...b,speciesName:speciesName(b.species),capacity:capacity(b)})),time:{unit:'garden-action',value:g.growTurn,tide:s.tide,slot:G.Q72Life.read().slot},pet:{stage:s.pet,following:g.follow,receipt:s.receipt}};
@@ -53,8 +57,15 @@
   if(op==='use'){
    // Live bag uses a single persisted transaction, no stale active lock on reload.
    // Historical pilot start/end state is retained until a real new use.
-   if(token<=g.matchSeq||k<0||!g.packed[k])return false;
-   g.packed[k]--;g.active=0;g.matchSeq=token;
+   if(token<=g.matchSeq)return false;
+   if(food==='tuy-den'){
+    if(!doses(g))return false;
+    g.doseUsed++;
+   }else{
+    if(k<0||!g.packed[k])return false;
+    g.packed[k]--;
+   }
+   g.active=0;g.matchSeq=token;
   }else if(op==='start'){
    if(g.active||token<=g.matchSeq||k<0||!g.packed[k])return false;
    g.packed[k]--;g.active=k+1;g.matchSeq=token;
@@ -119,7 +130,8 @@
    }
    case 'nourish-ranch':
     if(!tank?.egg||tank.egg.stage!==1||!g.stock[ti%2])return false;
-    g.stock[ti%2]--;tank.egg.stage=2;tank.egg.due=g.growTurn+3;break;
+    g.stock[ti%2]--;tank.egg.stage=2;tank.egg.due=g.growTurn+3;
+    if(boost(g)){g.boostUsed++;tank.egg.due--}break;
    case 'hatch-ranch':
     if(!tank?.egg||tank.egg.stage!==2||tank.egg.due>g.growTurn||tank.count>=capacity(tank))return false;
     tank.count++;tank.egg=null;break;
@@ -162,7 +174,7 @@
    else if(ti>=0){
     line='Bình ươm '+(ti+1)+(tank.species?' · '+speciesName(tank.species):' · Trống');
     if(!tank.egg){label='Chọn dị thể';if(tank.count<capacity(tank)){main='choose-species';line+=' · Dùng Tiêu bản đã quét.'}else{line+=' · Chuồng đã đầy.';label='Tới chuồng';main='to-pen'}}
-    else if(tank.egg.stage===1){line+=' · Cần 1 '+crops[ti%2]+' làm dinh dưỡng.';label='Bổ sung dinh dưỡng';if(g.stock[ti%2])main='nourish-ranch'}
+    else if(tank.egg.stage===1){line+=' · Cần 1 '+crops[ti%2]+' làm dinh dưỡng.';label=boost(g)?'Nuôi · Tinh vọng −1 lượt':'Bổ sung dinh dưỡng';if(g.stock[ti%2])main='nourish-ranch'}
     else if(tank.egg.due<=g.growTurn){line+=' · Đã phát triển đủ.';label='Nở · Đưa về chuồng';main='hatch-ranch'}
     else {line+=' · Còn '+(tank.egg.due-g.growTurn)+' lượt chăm.';label='Đang ươm'}
    }else if(site===20){
@@ -210,7 +222,7 @@
    }
    for(const [k,v] of [['do',label],['alt',other],['extra',bonus],['seed',site===20?'Đổi sản phẩm':site===5?'Đổi món':crops[seed]+' ×'+g.seeds[seed]]])if($(k).textContent!==v)$(k).textContent=v;
    $('seed').hidden=!(i>=0||site===5||site===20);$('do').hidden=!label;$('alt').hidden=!alt;$('do').disabled=!main;$('extra').hidden=!bonus;$('extra').disabled=!extra; $('buy').hidden=site!==5||g.seeds[seed]>=seedMax||!g.stock[seed]; $('buy').disabled=LD.coins<5;
-   const status=site===5?('Kho · '+G.QTien999.money(LD.coins)):'Bình '+water[g.can]+(g.can?' '+g.canLeft+'/'+canMax:'')+' · Nấm '+g.stock[0]+' · Lá '+g.stock[1];
+   const status=site===5?('Kho · '+G.QTien999.balance(LD.coins)):'Bình '+water[g.can]+(g.can?' '+g.canLeft+'/'+canMax:'')+' · Nấm '+g.stock[0]+' · Lá '+g.stock[1];
    const h=d.querySelector('b');if(h.textContent!==status)h.textContent=status;
    if(tip.textContent!==(t<until?msg:line))tip.textContent=t<until?msg:line;
   }
@@ -325,5 +337,5 @@
    ui:(i,time)=>{const dirty=i!==site||!t||(t<until&&time>=until);site=i;t=time;if(dirty)ui()}});
   return ()=>{alive=false;delete d.dataset.picking;const sheet=document.getElementById('farmSpecies444');if(sheet?.open)sheet.close();sheet?.remove();room.stop()};
  }
- G.QVuon444=Object.freeze({recover,action,match,mount,snapshot,plotSites,penSites,tubeSites,ranchIDs,ranchNames,ranchGoods,speciesName,capacity,farmSpecies,petRoster});
+ G.QVuon444=Object.freeze({recover,action,match,mount,snapshot,doses,plotSites,penSites,tubeSites,ranchIDs,ranchNames,ranchGoods,speciesName,capacity,farmSpecies,petRoster});
 })();

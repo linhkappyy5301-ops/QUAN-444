@@ -7,8 +7,7 @@
  let log=[];
  try{const a=JSON.parse(Q98Save.local.getItem(KEY));if(Array.isArray(a))log=a.filter(x=>x&&Number.isInteger(x.ri)).slice(0,6)}catch{}
  const plain=c=>c&&c.song==null&&!c.a5&&!c.dem&&!c.do99&&!c.arena999&&!c.gate22&&!c.practice&&!c.special&&!c.boss997&&!q4StoryRoute(c);
- const clampRank=n=>Math.max(0,Math.min(Q4H.cap(ldRank()),n));
- const canLead=(c,i)=>!G.QRank992?.required(c)||G.QRank992.ready(i);
+ const canLead=(c,i)=>c.longMach444?G.QRank992.progress(i).count===5:!G.QRank992?.required(c)||G.QRank992.ready(i);
  // −1 after two defeats in three, +1 after three clean wins, else 0.
  function form(){
   const a=log.slice(0,3);
@@ -29,23 +28,20 @@
   return c.ri===r?'Vừa sức':'Dễ thở';
  }
  const roll=ldRoll;
- ldRoll=function(filter=null){
+ ldRoll=function(){
   const out=roll.apply(this,arguments);
   try{
-   if(filter||!LD.completed||!Array.isArray(ldOffers))return out;
-   const r=ldRank(),f=form(),w=wants(),i=ldOffers.findIndex(plain);
-   const swap=(at,ri,test)=>{
-    const rest=ldOffers.filter((_,j)=>j!==at);let best=null;
-    for(let t=0;t<7;t++){const c=ldMake(clampRank(ri),at,null,rest);if(rest.some(o=>o.title===c.title))continue;best=c;if(!test||test(c))break}
-    if(best)ldOffers[at]=best;
-   };
-   const slots=ldOffers.map((c,j)=>plain(c)?j:-1).filter(j=>j>=0);
-   if(!slots.length)return out;
-   // Slot by slot: one that fits, one that answers a need, one that leans on form.
-   const lean=slots.at(-1);
-   if(f)swap(lean,r+f);
-   if(slots.length>1&&(w.gem||w.scan)&&!ldOffers.some(c=>w.scan?c.s>0:c.c+c.s>=3))swap(slots[0],r,c=>w.scan?c.s>0:c.c+c.s>=3);
-   if(!ldOffers.some(c=>c.ri<=r))swap(slots[0],r);
+   if(!LD.completed||!Array.isArray(ldOffers))return out;
+   const w=wants(),i=ldOffers.findIndex(plain);
+   // Suggestions can change the objective, never the rank of a dossier.
+   const wanted=c=>w.scan?c.s>0:c.c+c.s>=3;
+   if(i>=0&&(w.gem||w.scan)&&!ldOffers.some(wanted)){
+    const rest=ldOffers.filter((_,j)=>j!==i);
+    for(let t=0;t<7;t++){
+     const c=ldMake(ldOffers[i].ri,i,null,rest);
+     if(wanted(c)&&!rest.some(o=>o.title===c.title)){ldOffers[i]=c;break}
+    }
+   }
    for(const c of ldOffers)if(plain(c))c.vi30=reason(c);
   }catch(e){console.warn('Q30Next.roll',e)}
   return out;
@@ -57,7 +53,7 @@
   const keep=ldOffers,lead=G.Q75.main;
   try{
    ldRoll();
-   hand=ldOffers.filter(c=>c.a5!=='tut'&&canLead(c,lead)&&c.ri<=Q4H.cap(ldRank())).map(c=>({...c,quick60:true,risk68:0,loss68:0,injury68:0,vi30:c.vi30||reason(c)}));
+   hand=ldOffers.filter(c=>c.a5!=='tut'&&canLead(c,lead)&&c.ri===Q4H.drawRank()).map(c=>({...c,quick60:true,risk68:0,loss68:0,injury68:0,vi30:c.vi30||reason(c)}));
    hand.sort((a,b)=>value(b)-value(a));
   }finally{ldOffers=keep}
   at=0;return hand.length;
@@ -72,7 +68,7 @@
   if(busy||ldAccepted&&!ldRewarded)return false;
   busy=true;
   try{
-   if(!hand.length&&!deal())return false;
+   if((!hand.length||hand[at]?.ri!==Q4H.drawRank())&&!deal())return false;
    const c=hand[at],lead=G.Q75.main;
    if(mode!=='menu')menu();
    if(state()==='week'&&!G.Q72Life.nextWeek())return false;
@@ -81,7 +77,7 @@
    return ldContract===c&&(ldAccepted||mode==='entry69');
   }finally{busy=false}
  }
- const money=n=>G.QTien999?.money(n)||n+' xu';
+ const money=n=>G.QTien999?.balance(n)||n+' xu';
  function paint(b,swap){
   const st=state(),c=hand[at];
   if(st==='pay'||st==='home'||!c){b.innerHTML='<b>'+(st==='pay'?'Nhận công tuần':'Về đảo')+'</b><small>'+(st==='pay'?'Đủ 4 dấu rồi':'Chọn kèo ở đảo')+'</small>';b.removeAttribute('aria-label');swap.hidden=true;return}

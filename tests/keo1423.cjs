@@ -17,7 +17,11 @@ async function test(p,url,mobile){
  await p.goto(url);
  const ready=()=>p.waitForFunction(()=>window.Q75&&window.Q16Skins&&window.Q30Coach&&window.Q18Book,null,{timeout:60000});
  await ready();
+ // The first visit correctly marks this browser as a new player. Prepare a
+ // pre-guide returning profile only in this test's isolated browser context.
+ await p.waitForFunction(()=>window.QNew444&&Q98Save.local.getItem(QNew444.key)==='fresh');
  await p.evaluate(()=>{
+  Q98Save.local.removeItem(QNew444.key);
   QCompass991.skip();Q14Story.skipIntro();Q98Save.local.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}));
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
   LD.roster75.joined=[0,1,2];LD.completed=8;LD.equipment=['medkit','armor'];ldSave();

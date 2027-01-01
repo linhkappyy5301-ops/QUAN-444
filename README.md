@@ -1,6 +1,13 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**14.4.4** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1444)
+**15.0.1** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1501)
+
+## 15.0.1 · Ví chung
+
+- Chú Sáu bốc hạng cho cả ba hồ sơ săn nhanh. Đổi hồ sơ vẫn giữ hạng. Qua buổi hoặc thắng kèo sẽ bốc lại.
+- Đấu bài và săn quái dùng chung ví. Điều chỉnh tiền công và kết nối tiêu bản với chế bài.
+- Trụ sở cân lại tỉ lệ nhân vật và bỏ nút máy ảnh. Chụp ảnh dị thể vẫn có trong Kiếm việc làm.
+- Vườn ươm tải nền sớm hơn và sửa chữ tiếng Việt.
 
 ## 14.4.4 · Mắt Xanh và Mắt Nâu
 - Giữ thế giới hiện hành, bốn tuần/28 ngày, Bà Tư và các hệ Đời Sống 444. Tuyến trùm: Bảy Móc → Quái Lê Duy bản sao → Mắt Xanh. Bản sao chạy trong bản đồ và rig hiện hành, không dùng tạo hình Dị Bản cũ.

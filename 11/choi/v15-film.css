@@ -64,9 +64,6 @@
 #tapes15 nav button svg{position:absolute;left:.55em;top:50%;transform:translateY(-50%);width:2em;color:#d5a567}
 #tapes15 [data-slot="1"] svg,#tapes15 [data-slot="4"] svg{color:#a8db99}
 #tapes15 [data-slot="6"] svg,#tapes15 [data-slot="7"] svg{color:#d2abdd}
-#dialog #panelTitle57 button#lensHQ15{position:relative;display:inline-grid!important;place-items:center;vertical-align:middle;cursor:pointer;width:1.43em!important;height:1.13em!important;min-width:29px;min-height:26px;padding:0!important;margin:0 0 0 .44em!important;font:inherit!important;background:var(--q12-paint)!important;color:white!important;border:none!important;clip-path:var(--q12-edge)}
-#lensHQ15 svg{width:74%;height:94%;position:absolute;inset:auto}
-#lensHQ15:hover,#lensHQ15:focus-visible{filter:brightness(1.47)}
 @media(max-height:500px),(max-width:650px){
  #tapes15 nav button{padding:.44em .1em .44em 2.32em}
  #tapes15 nav button svg{width:1.56em;left:.32em}
@@ -81,4 +78,3 @@
 #film15 nav{margin-right:0}
 @media(max-aspect-ratio:1/1),(max-width:720px){#film15 .who15{display:none}}
 
-#dialog #room57 .stage57>button#lensHQ15{position:absolute!important;display:grid!important;place-items:center;cursor:pointer;top:3px!important;left:3px!important;z-index:6;width:34px!important;height:32px!important;min-height:0!important;padding:0!important;margin:0!important;background:var(--q12-paint)!important;color:white!important;border:1px solid #d3985c!important;clip-path:var(--q12-edge)}

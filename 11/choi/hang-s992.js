@@ -31,16 +31,14 @@
   const rate=G.QPressure992?.readiness?.(i);
   return rate?'Gây '+Math.round(100*rate.dealt)+'% · Nhận '+Math.round(100*rate.received)+'% sát thương':'';
  }
- // The side story follows the leader's available rank and pays that rank's
- // actual rewards. It must not strand an older save at the far bank.
- const ferryRank=i=>ldRank()===6&&!ready(i)?5:ldRank();
+ // The ferry uses the same draw as the board, even if the player swaps leaders.
+ const ferryRank=()=>G.Q4H?.drawRank?.()??ldRank();
  function show(c,i){
   if(!required(c)||ready(i))return true;
   if(!D.body||!D.defaultView||D.querySelector('#rank992[open]'))return false;
   const sheet=D.createElement('dialog');
   sheet.id='rank992';sheet.setAttribute('aria-labelledby','rankTitle992');
   const others=eligible(),p=progress(i);
-  const tier=Math.max(0,Math.min(ldRank(),4)),rank=LD_RANKS[tier];
   const reason=p.lv>p.count?'Vào Luyện chiêu chọn '+(p.lv-p.count)+' nhánh đã trả phí.':
    'Dùng tiêu bản học nhánh ở Xưởng Sắt.';
   const names=others.map(name).join(', ');
@@ -58,7 +56,6 @@
    (others.length>3?'<details><summary>'+others.length+' người có thể dẫn đội</summary><p>'+names+'</p></details>':
     names?'<p>Có thể dẫn đội · '+names+'</p>':'')+
    '<footer><button type="button" data-rank992="room">Trụ sở</button>'+
-   '<button type="button" data-rank992="easier">Xem kèo '+rank+'</button>'+
    (others.length?'<button type="button" data-rank992="party">Xếp đội</button>':'')+
    '<button type="button" data-rank992="back">Trở lại</button></footer>';
   const drop=()=>sheet.remove();
@@ -70,10 +67,6 @@
    if(c!==ldContract||ldAccepted)return;
    if(op==='room'){
     ldHQ();queueMicrotask(()=>{if(mode==='hq')G.Q78Phong.select(i)});
-   }else if(op==='easier'){
-    // Return via the brief so the calendar retains the pending turn.
-    if(mode==='prepare')ldBrief(c);
-    ldBoard(true,rank);
    }else if(op==='party'&&others.length){
     ldDeploy();
    }

@@ -518,13 +518,18 @@
  function hunt(){
   const hard=G.QHard991.enabled;
   const lead=mode==='board'&&G.Q75.unlocked(chosen)?chosen:G.Q75.main;
-  const lower=G.QRank992&&G.QRank992.ferryRank(lead)<ldRank();
-  const warn=ldRank()===6&&G.QRank992&&!G.QRank992.progress(lead).max;
+  const ri=G.Q4H.drawRank();
+  if(ri===6&&!G.QRank992.ready(lead)){
+   panel('Kèo đặc biệt   /   Hạng S','Dưới lòng bến',
+    'Chọn đội trưởng đã học 3 nhánh để nhận kèo S.',[['later','Để sau',()=>close()],back]);
+   return;
+  }
+  const warn=ri===6&&!G.QRank992.progress(lead).max;
   panel('Kèo đặc biệt   /   1 buổi · 2 thủy quái','Dưới lòng bến',
-   (lower?'Hạng A · Đội trưởng chọn 3 nhánh để mở kèo S.\n':warn?'Hạng S · Nên đủ 5 nhánh và Nâng cấp 5/5.\n':'')+
+   'Bốc trúng hạng '+LD_RANKS[ri]+(warn?' · Nên đủ 5 nhánh và Nâng cấp 5/5.':'')+'\n'+
    'Hạ Cá Nuốt Chuông ở B3 rồi đánh Long Đò dưới gốc đa.'+
    (hard?'\n\nThử thách Huyền Thoại. Đánh liên tiếp ba đòn vào cùng mục tiêu để phá giáp. Lướt đúng nhịp rồi phản đòn trong 2 giây.':'\n\n'+(touch()?'Giữ Đánh để ra đòn. Bấm Lướt tránh vùng đỏ.':'Giữ J để đánh. Nhấn K để lướt khỏi vùng đỏ.')),
-   [['accept',lower?'Xuống B3 · Hạng A':'Xuống cống B3',launch],['hard',hard?'Chuyển về Tiêu chuẩn':'Bật Thử thách Huyền Thoại',()=>{G.QHard991.set(!hard);hunt()}],['later','Ở lại trên bến',()=>walk()]]);
+   [['accept','Xuống B3 · Hạng '+LD_RANKS[ri],launch],['hard',hard?'Chuyển về Tiêu chuẩn':'Bật Thử thách Huyền Thoại',()=>{G.QHard991.set(!hard);hunt()}],['later','Ở lại trên bến',()=>walk()]]);
  }
  function launch(){
   save();close(false);
@@ -541,7 +546,7 @@
   if(target.id==='photoReview444'){
    save();set('lab');snd.pause(true);
    const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
-   import(new URL('photo-review444.mjs?v=1465',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
+   import(new URL('photo-review444.mjs?v=1501',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
   }
   if(target.id==='quan1500'){
    save();set('lab');snd.pause(true);

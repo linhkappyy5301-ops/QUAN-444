@@ -197,7 +197,7 @@
  }
  function wages({kind,index:i,choice,bonus=0,gems=0,research=0,coins}){
   const pay=coins??(bonus+(kind==='job'?12:0)+(choice==='cash'?12:0)),trust=choice==='bond'||bond(kind,i)===1;
-  const gains=[gems&&'+'+gems+' tiêu bản',pay&&'+'+pay+' xu',!gems&&!pay&&trust&&'Được tin cậy',!gems&&!pay&&choice==='clue'&&'+1 dấu tuần'].filter(Boolean);
+  const gains=[gems&&'+'+gems+' tiêu bản',pay&&'+'+G.QTien999.balance(pay),!gems&&!pay&&trust&&'Được tin cậy',!gems&&!pay&&choice==='clue'&&'+1 dấu tuần'].filter(Boolean);
   return {pay,trust,reward:gains.join(' · ')||'Thân hơn với '+rosters[kind][i].name};
  }
  function help(task){
@@ -214,26 +214,39 @@
  const MUL30={S:1.15,A:1.05,B:.92,C:.75,D:.5};
  const graded30=(t,g='B')=>({...t,grade30:g,bonus:Math.min(cap30(),Math.round(t.bonus*(MUL30[g]||1))),
   coins:t.i>=2?Math.min(cap30(),Math.round(t.coins*(MUL30[g]||1))):t.coins==null?undefined:Math.min(cap30(),Math.round(t.coins*(MUL30[g]||1)))});
- // Side jobs rank F to S. They can beat a hunt of the same rank, but the cap
- // stays under the cheapest rank A hunt whatever the grade or bonus.
- const PAY30=[120,330,850,2100,5600,11000,15500],BONUS30=[60,160,400,1000,2600,5200,7600];
- const cap30=()=>Math.floor((G.Q4H?.H?.coins?.[5]||20000)*.9);
- const rankPick30=[null,null,null,null];
+ // Việc trả thuần tiền hưởng 70% giá săn. Có thêm tiêu bản thì nhận nửa mức đó.
+ // Kể cả thưởng giờ cao điểm và điểm S, trần mỗi việc vẫn dưới giá săn hạng A.
+ const huntPay30=G.Q4H.H.coins;
+ const PAY30=huntPay30.map(n=>Math.round(n*.7)),BONUS30=huntPay30.map(n=>Math.round(n*.35));
+ const cap30=()=>Math.floor(huntPay30[5]*.9);
+ const turn=()=>(s.week-1)*14+s.slot;
  function hot30(i){let h=(s.week*7+s.slot)*2654435761>>>0;h^=h>>>13;return h%4===i}
- function base30(i){return wins86.filter(n=>s.work86[i]>=n).length-1}
- function setRank30(i,d){
-  const top=Math.min(6,base30(i)+tier87(returning86?.tier)),now=rankPick30[i]??top;
-  rankPick30[i]=Math.max(0,Math.min(top,now+d));goto('viec',i);
+ // One grade draw for the shift. Scale it to each job's unlocked ceiling.
+ // Shift 14 and the following Monday share the same draw.
+ const workKey='qt444-hang-viec-v1';
+ let workDraw;
+ function workLevel(top){
+  if(!top)return 0;
+  const slot=turn();
+  if(workDraw?.slot!==slot){
+   let saved;
+   try{saved=JSON.parse(Q98Save.local.getItem(workKey))}catch{}
+   if(saved?.slot===slot&&Number.isFinite(saved.roll)&&saved.roll>=0&&saved.roll<1)workDraw=saved;
+   else{
+    workDraw={slot,roll:Math.random()};
+    try{Q98Save.local.setItem(workKey,JSON.stringify(workDraw))}catch{}
+   }
+  }
+  return Math.max(0,top-(workDraw.roll<.5?0:workDraw.roll<.8?1:2));
  }
  function errandList(tier=0,field=false,huntPay=0){
   return errands.map((base,i)=>{
    const done=s.work86[i],baseLevel=wins86.filter(n=>done>=n).length-1,next=wins86[baseLevel+1]??null;
-   const top30=Math.min(6,baseLevel+tier87(tier)),level=field?top30:s.dig85?Math.min(6,s.dig85.level30??top30):Math.min(top30,rankPick30[i]??top30);
+   const top30=Math.min(6,baseLevel+tier87(tier)),level=!field&&i===1&&s.dig85?Math.min(6,s.dig85.level30??top30):workLevel(top30);
    const spec=G.Q79Work.rules(level),{rank,locks,flyers,people,stops,blocks}=spec,hot=!field&&hot30(i),bonus=Math.min(cap30(),Math.round(BONUS30[level]*(hot?1.4:1)));
    const gems=i===1?(field?1:3+Math.floor(level/2)):i===0?(field?1:2+Math.floor(level/3)):0;
    const research=0;
-   const payFloor=0; // 9.9.9: việc vặt trả theo giá thực tế, không ăn theo giá kèo
-   const coins=i>=2?Math.min(cap30(),Math.max(payFloor,Math.round(PAY30[level]*(hot?1.4:1)))):bonus;
+   const coins=i>=2?Math.min(cap30(),Math.round(PAY30[level]*(hot?1.4:1))):bonus;
    const t={...base,i,done,level,top30,hot,rank,next,bonus,gems,research,coins,who:rosters[base.kind][base.index],
     label:['Săn ảnh','Đào B3','Giao cơm','Phát tờ rơi'][i],pic:'assets/'+base.sprite+'.webp'};
    if(i===2)t.ask='Giao đủ '+stops+' điểm trước khi hết giờ.';
@@ -241,7 +254,7 @@
    if(i===0){t.ask='Chụp đủ '+spec.shots+' ảnh.';t.result='Đã chụp đủ '+spec.shots+' ảnh.'}
    t.rule=(hot?'KHÁCH SỘP · ':'')+['Chụp '+spec.shots+' ảnh · '+(locks?locks+' lần khóa nét':'Tự canh nét'),
     digs30(level)+' nhát · '+widths86[level]*3+' ô',stops+' điểm giao · '+blocks+' rào chắn',flyers+' tờ · '+people+' khách'][i];
-   t.benefit='+'+coins+' xu'+(gems?' · +'+gems+' tiêu bản':'');
+   t.benefit='+'+G.QTien999.balance(coins)+(gems?' · +'+gems+' tiêu bản':'');
    t.reward=wages(t).reward;
    // The board, retry quote and final payment use the same rounding and caps.
    if(!field&&i!==1){
@@ -315,7 +328,7 @@
    if(t.choice==='art')s.art++;
    s.clues++;
    addSound(t.sound);keep(t.gift);
-   reward=['+1 tiêu bản',t.bonus?'+'+t.bonus+' xu':'',stamp(t.id)].filter(Boolean).join(' · ');
+   reward=['+1 tiêu bản',t.bonus?'+'+G.QTien999.balance(t.bonus):'',stamp(t.id)].filter(Boolean).join(' · ');
   }else return;
   e.extra={title:t.title,reward};
   if(!save(!dry&&t?t.bonus:0,!dry&&t?t.gems:0)){
@@ -351,15 +364,19 @@
   // On the island the first miss reserves this shift across saves. Between
   // stages the contract already owns the shift and cannot survive a reload.
   const owner=field?live:s,site=owner.dig85||vein85(t.level);
+  // Giá cuốc kế tiếp và giá khi đào trúng dùng cùng mức thưởng, kể cả sau khi tạm dừng.
+  const quote=()=>field?t:graded30(t,['S','S','A','B','C'][site.dug.length]);
+  t.reward=wages(quote()).reward;
   let settled=false;
   function strike(n){
    if(settled||!cell85(n,site.cols)||site.dug.includes(n)||!dlg.open||view!=='viec'||
       (field?owner!==live||!inField():owner!==s||!shiftOK(id)))return;
-   const hit=n===site.stone;
+   const hit=n===site.stone,payment=quote();
    site.dug.push(n);
    if(!hit&&site.dug.length<(site.max||5)){
     if(!field&&!owner.dig85)site.tier87=tier87(returning86?.tier);
     owner.dig85=site;
+    t.reward=wages(quote()).reward;
     if(field)side.trigger.textContent='Đào tiếp · Còn '+((site.max||5)-site.dug.length)+' nhát';
     else if(!save()){goto('home');return}
     G.Q444SFX?.emit('mine.hit');return 'miss';
@@ -372,7 +389,7 @@
     if(!fieldPay(t,!hit))return;
    }else{
     pick={kind:t.kind,index:t.index};
-    const ok=hit?help(graded30(t,['S','S','A','B','C'][site.dug.length-1])):spend({kind:'dry',title:'Đào hụt ở cống B3',
+    const ok=hit?help(payment):spend({kind:'dry',title:'Đào hụt ở cống B3',
      text:'Cuốc hết nhát chỉ gặp đá vụn. Cả đội về tay không.',reward:'Không có thưởng'});
     if(!ok){goto('home');return}
    }
@@ -396,7 +413,7 @@
  function errandsView(id,first){
   const field=!!side,list=errandList(field?0:s.dig85?tier87(s.dig85.tier87):returning86?.tier,field,returning86?.huntPay);
   const shaft=list[first]?.id==='mine'?dig85(id,list[first],field):null;
-  G.Q79Work.mount(dlg,{list,icon,esc,first,field,shaft,fromDesk:!!returning86&&!field,setRank:field||s.dig85?null:setRank30,back:()=>goto(field||returning86?'board':'jobs23',first),done:(i,g='B')=>{
+  G.Q79Work.mount(dlg,{list,icon,esc,first,field,shaft,fromDesk:!!returning86&&!field,back:()=>goto(field||returning86?'board':'jobs23',first),done:(i,g='B')=>{
    if(!dlg.open||view!=='viec'||!index(i,errands)||list[i].id==='mine')return;
    const t=list[i];
    if(field){if(i<2)fieldPay(t);return}
@@ -646,7 +663,7 @@
  function favorsNative(){return s.favors+Object.keys(G.QReview444?.snapshot()?.photo?.receipts||{}).length+(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))}
  G.Q72Life=Object.freeze({
   showJobs143(){if(!dlg.open||side||!['home','wrap86'].includes(view)||s.run)return false;goto('jobs23');return true},
-  work992:i=>activity992('viec',i),read:()=>({...copy(s),cash:LD.coins}),nextWeek,contract,open,setLead,jobs86,shift86,take86,
+  work992:i=>activity992('viec',i),read:()=>({...copy(s),cash:LD.coins}),nextWeek,contract,open,setLead,jobs86,shift86,take86,turn,
   beginMonday,collection,pray99,prayed99,clue99,
   guidedHunt:()=>guided()&&(!s.slot&&!!pending||s.slot===1&&s.run&&live?.c===ldContract&&!ldRewarded),
   goal:tracked,favors:favorsNative,deliveries:()=>s.rice85+(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0)),fullStamps25:()=>s.fullStamps25,fieldStart,sideOpen,sideAvailable,
@@ -937,7 +954,7 @@
  // Four successful shifts stamp a single weekly pay slip. A stamp is progress,
  // never a third spendable currency. Use the island journal's atomic receipt.
  function owed23(){return s.clues>=4&&!s.paid23}
- function rate23(){const r=ldRank();return [ [260,520,1100,2600,6400,14500,30000][r],Math.min(6,3+Math.floor(r/2)) ]}
+ function rate23(){const r=ldRank();return [Math.round(huntPay30[r]*.6),Math.min(6,3+Math.floor(r/2)) ]}
  function claim23(choice,id){
   if(!['cash','jar'].includes(choice)||!owed23()||s.run||side||id!==clock()||view!=='jobs23')return;
   const [money,jars]=rate23(),xu=choice==='cash'?money:0,gem=xu?0:jars;
@@ -946,7 +963,7 @@
   G.Q59Sound?.play('paper');render('paid23');
  }
  function jobs23(focus){
-  const [money,jars]=rate23(),fmt=n=>G.QTien999.money(n),paid=s.paid23,available=owed23(),done=s.slot===14;
+  const [money,jars]=rate23(),fmt=n=>G.QTien999.balance(n),paid=s.paid23,available=owed23(),done=s.slot===14;
   const meter=[1,2,3,4].map(i=>'<i class="'+(s.clues>=i?'ok23':'')+'">'+i+'</i>').join('');
   const line=available?'Chọn một khoản · Kèo tới +10% sát thương':paid?'Đã nhận '+(paid.xu?fmt(paid.xu):paid.gem+' tiêu bản'):'Thắng kèo săn để đóng đủ 4 dấu.';
   const actions=available?button('pay23-cash','+'+fmt(money),'pay23','style="background:var(--q12-paint)!important"')+button('pay23-jar','+'+jars+' tiêu bản','pay23','style="background:var(--q12-paint)!important"'):button('home',done?'Tổng kết tuần':'Về đảo','pay23');
@@ -1023,7 +1040,7 @@
   const price=ldForgePrice(G.Q75?.main??s.hero);
   const arr=tab==='journal'?s.journal.map((e,i)=>[days[i>>1]+' · '+(i%2?'Tối':'Sáng')+' / '+e.title,e.reward?e.text+' · '+e.reward:e.text]).reverse():
    tab==='items'?s.items.map((gift,i)=>[s.oldItems14?.includes(gift)&&!errands.some(t=>t.gift===gift)?'Vật phẩm đã lưu · '+(s.items.length-i):gift,'']):
-   [['Tiền công · '+G.QTien999.money(LD.coins),'Săn quái hoặc nhận ca giao hàng trong phố.'],
+   [['Tiền công · '+G.QTien999.balance(LD.coins),'Săn quái hoặc nhận ca giao hàng trong phố.'],
     ['Tiêu bản · '+LD.crystals,'Đi săn quái để nhặt tiêu bản.'],
     ['Rèn đội trưởng',price.level>=5?'Đã tối đa':G.QTien999.money(price.coins)+' · '+price.crystals+' tiêu bản'],
     ['Máu cả đội · +'+G.Q999.links()*3+'%','Rèn lần đầu cho mỗi người tăng 3%.']];
@@ -1082,7 +1099,7 @@
   const panel=({mission:crew,result,book,radio})[view]();
   const header='<header>'+button(view==='mission'?'board':back,icon('back'),'l72square','aria-label="'+(view==='mission'?'Trở lại':'Về đảo')+'"')+
    '<b>'+icon(s.slot%2||s.slot===14?'moon':'sun')+' Tuần '+number(s.week)+'</b>'+
-   '<small>Ví <strong>'+LD.coins+' xu</strong></small><small>Tiêu bản <strong>'+LD.crystals+'</strong></small></header>';
+   '<small>Ví <strong>'+G.QTien999.balance(LD.coins)+'</strong></small><small>Tiêu bản <strong>'+LD.crystals+'</strong></small></header>';
   const footer='<footer>'+button('home',icon('map')+' Về đảo','','aria-pressed="'+(view==='home')+'"')+
    button('book',icon('book')+' Sổ tay','','aria-pressed="'+(view==='book')+'"')+
    (s.slot===14?button('home',icon('book')+' Tổng kết'):button('jobs23',icon('mark')+' Công tuần'))+'</footer>';
@@ -1148,7 +1165,7 @@
    close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
   }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1500'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){ldGoCards1500();return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

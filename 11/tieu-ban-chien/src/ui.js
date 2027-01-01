@@ -40,19 +40,42 @@ const $=(q,g=document)=>g.querySelector(q),$$=(q,g=document)=>[...g.querySelecto
 // A fresh or embedded review must never read or write the durable account.
 const routeParams=new URLSearchParams(location.search);
 const validTrial=/^[a-z0-9-]{1,48}$/i.test(routeParams.get('trial')||'');
-let o,readReal=()=>null,volatile=routeParams.has('fresh')||window.top!==window||routeParams.has('trial')&&!validTrial;
+let volatile=routeParams.has('fresh')||window.top!==window||routeParams.has('trial')&&!validTrial;
 let trial=!volatile&&validTrial?routeParams.get('trial'):'';
 try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin){if(ref.searchParams.has('fresh')||ref.searchParams.has('trial')&&!/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))volatile=true;else if(!trial&&/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))trial=ref.searchParams.get('trial')}}}catch{}
+const island=()=>new URL('../index.html?v=1501'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
+const back=()=>location.assign(island().href);
+function blocked(message){
+ const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
+ d.style.cssText='margin:auto;max-width:min(88vw,24rem);background:#201e16;padding:1.1rem;border:1px solid #cb9b60;color:#ffe4ab;text-align:center;font:18px/1.4 inherit';
+ p.textContent=message;b.className='nut chinh';b.textContent='Về Đảo 08';b.onclick=back;
+ d.append(p,b);document.body.append(d);d.oncancel=e=>e.preventDefault();d.showModal();
+}
+let wallet;
 try{
- if(volatile)throw Error('Bản thử tạm');
- const raw=localStorage,prefix=(trial?'mvs-trial-'+trial+'/':'mvs-10.25/')+'q98/',account=()=>{try{return JSON.parse(raw.getItem(prefix+'qt444-tk77-v1')||'null')?.cur||null}catch{return null}},first=account();
- const guard=()=>{if(account()!==first)throw Error('Hồ sơ đã đổi. Hãy trở về Đảo 08.')};
- const key=k=>first?prefix+k:(trial?'mvs-trial-'+trial+'/card-guest/':'q444-tbc-guest/')+k;
- o={getItem:k=>{guard();return raw.getItem(key(k))},setItem:(k,v)=>{guard();raw.setItem(key(k),v)}};
- if(first)readReal=()=>{guard();return JSON.parse(raw.getItem(prefix+'qt444-living-v1')||'null')?.tbcA144||null};
- o.getItem('x');
-}catch{const m={};volatile=true;readReal=()=>null;o={getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=v}}}
-const kho=T.moKho(o,{realHunts:readReal}),day=T.dayGia(kho),it=matchMedia('(prefers-reduced-motion:reduce)');
+ const vi=globalThis.QVi1500;
+ if(volatile){
+  const temp=new Map([[vi.main,'{"coins":0}']]);
+  wallet=vi.open({getItem:k=>temp.get(k)??null,setItem:(k,v)=>temp.set(k,v)},T.khoMoi);
+ }else{
+  const raw=localStorage,prefix=(trial?'mvs-trial-'+trial+'/':'mvs-10.25/')+'q98/';
+  const owner=()=>JSON.parse(raw.getItem(prefix+'qt444-tk77-v1')||'null')?.cur;
+  const first=owner(),guard=()=>{
+   if(!first||owner()!==first||(first!=='khach'&&sessionStorage.getItem(prefix+'qt444-tk77-in')!==first))throw Error('Hồ sơ đã đổi.');
+  };
+  const store={getItem:k=>{guard();return raw.getItem(prefix+k)},setItem:(k,v)=>{guard();raw.setItem(prefix+k,v)}};
+  wallet=vi.open(store,T.khoMoi);
+  let stale=false;
+  function check(){
+   if(stale)return;
+   try{if(wallet.current())return}catch{}
+   stale=true;blocked('Hồ sơ đã thay đổi ở tab khác. Về Đảo 08 để dùng số dư mới.');
+  }
+  addEventListener('storage',check);addEventListener('pageshow',check);
+ }
+}catch{blocked('Chưa mở được ví chung. Vào Đảo 08 rồi chọn Đấu bài trong hồ sơ của bạn.');return}
+const money=n=>globalThis.QTien999.balance(n);
+const kho=T.moKho(null,{realHunts:wallet.hunts,wallet}),day=T.dayGia(kho),it=matchMedia('(prefers-reduced-motion:reduce)');
 const U=p=>p.startsWith('../')?p:(T.HINH||{})['asset/'+p]||'asset/'+p,IM=(p,k='')=>`<img src="${U(p)}" class="${k}" alt="">`;
 const MA={mau:'#e2452b',sat:'#e09a3e',tinh:'#7cc8ea',anh:'#a5e23f'};
 const approvedExplorerArt1462={'nv-linh':'../choi/assets/linh-evo.png','nv-dung':'../choi/assets/dung74/dung-evo.webp'};
@@ -86,21 +109,21 @@ function trangChu(){
  const fresh=!s.hoc&&!saved&&!(s.thang||s.thua||s.hoaTran||Object.keys(NGUOI).some(k=>kho.soTran(k,s)>0)||Object.values(s.quen||{}).some(Number));
  const arena=BAN.find(x=>x.id===banChon444)||BAN[0];banChon444=arena.id;
  const teamNames={duy:'Duy',linh:'Linh',dung:'Dũng'},identity={duy:'Nuôi nhanh · đổi máu bể',linh:'Làm lạnh · phá nhịp địch',dung:'Ghép cặp · cộng sinh'};
- const note=x=>['Dễ','Vừa','Khó'][x.kho]+' · '+x.doi;
+ const note=x=>['Dễ','Vừa','Khó'][x.kho]+' · '+x.doi+(fresh?' · Tập không thưởng':' · Thắng +'+money(x.thuong.xu));
  const scene444=x=>'asset/replay1454/'+homeEsc444(x.id)+'.webp';
  const motion444=x=>'asset/replay1462/'+homeEsc444(x.id)+'.webp';
  const mountReplay444=()=>{const m=$('.stageMotion1462');if(m){m.onerror=()=>{m.hidden=true};m.hidden=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m.hidden&&m.dataset.src)m.src=m.dataset.src;else m.removeAttribute('src');}};
  const arenaPick='<label class="homeArena444" for="arena444"><small>02 / CHỌN BÀN</small><select id="arena444" aria-label="Chọn bàn đấu">'+BAN.map(x=>'<option value="'+homeEsc444(x.id)+'" '+(x.id===arena.id?'selected':'')+'>'+homeEsc444(x.ten)+'</option>').join('')+'</select><span id="arenaNote444">'+homeEsc444(note(arena))+'</span></label>';
  const start='<button type="button" class="homeStart444" id="arenaStart444" data-ban="'+homeEsc444(arena.id)+'" '+(loi.length?'disabled':'')+'><span>'+(fresh?'Vào trận tập':saved?'Bắt đầu trận khác':'Bắt đầu trận')+'</span><i aria-hidden="true">›</i></button>';
  const resume=saved?'<button type="button" class="homeStart444 homeResume444" data-tiep><span>Tiếp tục trận dở</span><i aria-hidden="true">›</i></button><div class="homeAlt444">'+arenaPick+start+'</div>':arenaPick+start;
- ve_('chu','<main class="man homeCinema444"><header class="homeBar444"><button type="button" class="homeBack444" data-tbc-return>‹ Đảo 08</button><span class="homeMoney444">'+homeEsc444(s.xu)+' Xu</span>'+loaNut(s)+'</header>'+
+ ve_('chu','<main class="man homeCinema444"><header class="homeBar444"><button type="button" class="homeBack444" data-tbc-return>‹ Đảo 08</button><span class="homeMoney444">'+(volatile?'Tập · ':'Ví · ')+money(s.xu)+'</span>'+loaNut(s)+'</header>'+
  '<div class="homeBody444"><section class="homeIntro444" aria-label="Tiêu Bản Chiến"><div class="homeStage444" aria-label="Ảnh minh họa từ một trận thật"><img class="stageScene444" src="'+scene444(arena)+'" alt="Dị thể đối chiến trên sân"><img class="stageMotion1462" data-src="'+motion444(arena)+'" alt="" hidden><small class="stageSig444">'+homeEsc444(arena.ten)+'</small><small class="stageReplay444">TRÍCH TRẬN ĐẤU</small></div><div class="homeBill444"><span class="homeKicker444">SÂN ĐẤU DỊ THỂ</span><h1 class="homeTitle444">TIÊU BẢN <em>CHIẾN</em></h1><p>Ấp dị thể · Ghép đội · Đối chiến</p></div></section>'+
  '<section class="homePlay444" aria-label="Chuẩn bị trận"><div class="homeDeck444"><div class="homeDeckInfo444"><small>01 / CHỌN ĐỘI</small><div class="homeTeamPick444" role="group" aria-label="Chọn đội">'+Object.values(s.bo).map(x=>'<button type="button" data-bo="'+homeEsc444(x.id)+'" aria-pressed="'+(x.id===boChon)+'"><img src="../choi/portraits1421/'+homeEsc444(x.nguoi)+'.webp" alt=""><span>'+homeEsc444(teamNames[x.id]||x.ten)+'</span></button>').join('')+'</div><div class="homeIdentity444"><strong>'+homeEsc444(b.ten)+'</strong><p>'+homeEsc444(identity[b.id]||plain(b.manh))+'</p></div></div></div>'+
  (loi.length?'<p class="homeInvalid444" role="status">'+homeEsc444(loi[0])+'</p>':'')+
  '<div class="homeMatch444">'+resume+'</div>'+
  (fresh&&!saved?'<p class="homeTraining444">Trận đầu có Quái hướng dẫn từng bước.</p>':'')+
  '<nav class="homeUtility444" aria-label="Tiện ích"><button type="button" data-di="bo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 5l16 1-1 19-16-2zM3 7l1 16 13 3M9 9l9 1-1 9-9-1zM11 14l3-3 3 4-3 3z"/></svg>Bộ bài</button><button type="button" data-di="rua"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h17l2 15H4zM8 9l1 9 10-1 1-8zM10 15l3-3 4 4M15 10h2"/></svg>Rửa ảnh</button><button type="button" data-di="sap"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h22l-2 7H5zM6 12v12h16V12M9 5v7M15 5v7M19 5v7M10 24v-7h8v7"/></svg>Cửa hàng</button><button type="button" data-di="luat"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4h14l3 4v16H6zM20 4v5h3M9 12h11M9 16h9M9 20h8"/></svg>Cách chơi</button><button type="button" data-hoc><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14a10 10 0 1 1 4 8M4 14V5l6 4M12 9l7 5-7 5z"/></svg>'+(s.hoc?'Tập lại':'Tập thử')+'</button></nav>'+
- '<section class="homeInfo444" aria-label="Luật và điểm yếu"><h2>Luật &amp; điểm yếu</h2><p>Mỗi bên có 12 máu bể. Sau 3 vòng, bên còn nhiều máu hơn thắng.</p><p>'+homeEsc444(b.ten)+': '+homeEsc444(plain(b.yeu))+'</p><p>Xu và bộ bài riêng của Tiêu Bản Chiến.</p></section></section></div></main>');
+ '<section class="homeInfo444" aria-label="Luật và điểm yếu"><h2>Luật &amp; điểm yếu</h2><p>Mỗi bên có 12 máu bể. Sau 3 vòng, bên còn nhiều máu hơn thắng.</p><p>'+homeEsc444(b.ten)+': '+homeEsc444(plain(b.yeu))+'</p><p>Tiền dùng chung với săn quái. Mẫu rửa thẻ cũng dùng được ở Vườn ươm sau khi quét loài đó.</p></section></section></div></main>');
  mountReplay444();const select=$('#arena444');
  if(select)select.onchange=()=>{const x=BAN.find(q=>q.id===select.value);if(!x)return;banChon444=x.id;const start=$('#arenaStart444');if(start)start.dataset.ban=x.id;const n=$('#arenaNote444');if(n)n.textContent=note(x);const art=$('.stageScene444'),sig=$('.stageSig444');if(art)art.src=scene444(x);const m=$('.stageMotion1462');if(m){m.dataset.src=motion444(x);mountReplay444()}if(sig)sig.textContent=x.ten};
 }
@@ -113,14 +136,25 @@ function manBo(){const s=kho.doc();if(!nhap||nhap.id!==boChon)nhap=T.chep(s.bo[b
  ${loi.length?`<p class="loi">${loi[0]}</p>`:'<p class="tot">Bộ bài sẵn sàng.</p>'}<div class="doi"><button class="nut" data-boreset>Về bộ gốc</button><button class="nut chinh" data-luubo ${loi.length?'disabled':''}>Lưu bộ</button></div>
  <h3 class="ledgerSection1462"><small>03</small>Kho thẻ</h3><div class="loc">${[['het','Tất cả'],...Object.entries(HE).map(([k,v])=>[k,v.ten]),...Object.entries(LOAI)].map(([k,v])=>`<button data-loc="${k}" class="${loc===k?'c':''}">${v}</button>`).join('')}</div>
  <div class="luoi deckStock1462">${cung.map(i=>{const con=s.co[i]-(dem[i]||0);return `<button data-them="${i}" class="${con>0?'':'mo1'}" aria-label="Thêm ${THE[i].ten}">${the(i)}<span class="dem">${con}</span></button>`}).join('')}</div><p class="duoi">Chạm thẻ để thêm/bớt. Giữ lâu để xem tác dụng.</p></main>`)}
-const tui=s=>`<section class="resourceLedger1462" aria-label="Vật liệu rửa ảnh"><h3 class="ledgerSection1462"><small>01</small>Vật liệu</h3><div class="resourceGrid1462">${[['Xu',s.xu],['Giấy ảnh',s.giay],['Hóa chất',s.hoa]].map(([t,n])=>`<div><small>${t}</small><b>${n}</b></div>`).join('')}</div><div class="specimenStock1462">${['com-suon-quy','ho-kim-giay','tay-troi'].map(k=>`<div><img src="${U('tranh/'+k+'.webp')}" alt=""><span>${THE[k].ten}</span><b>${s.tieu[k]||0}</b></div>`).join('')}</div><h3 class="ledgerSection1462"><small>02</small>Hồ sơ hạng A</h3><div class="rankLedger1462">${Object.keys(NGUOI).map(k=>`<div><img src="../choi/portraits1421/${k}.webp" alt=""><span>${NGUOI[k].ten}<i style="--p:${Math.min(1,kho.soTran(k,s)/T.CAN_A)*100}%"></i></span><b>${kho.soTran(k,s)}/${T.CAN_A}</b></div>`).join('')}</div></section>`;
+const tui=s=>`<section class="resourceLedger1462" aria-label="Vật liệu rửa ảnh"><h3 class="ledgerSection1462"><small>01</small>Vật liệu</h3><div class="resourceGrid1462">${[['Ví chung',money(s.xu)],['Giấy ảnh',s.giay],['Hóa chất',s.hoa]].map(([t,n])=>`<div><small>${t}</small><b>${n}</b></div>`).join('')}</div><div class="specimenStock1462">${['com-suon-quy','ho-kim-giay','tay-troi'].map(k=>`<div><img src="${U('tranh/'+k+'.webp')}" alt=""><span>${THE[k].ten}</span><b>${s.tieu[k]||0}</b></div>`).join('')}</div><button class="nut" id="supplies1500" style="width:100%;margin-top:8px">Đổi vật liệu · 1 TB + 200k</button><h3 class="ledgerSection1462"><small>02</small>Hồ sơ hạng A</h3><div class="rankLedger1462">${Object.keys(NGUOI).map(k=>`<div><img src="../choi/portraits1421/${k}.webp" alt=""><span>${NGUOI[k].ten}<i style="--p:${Math.min(1,kho.soTran(k,s)/T.CAN_A)*100}%"></i></span><b>${kho.soTran(k,s)}/${T.CAN_A}</b></div>`).join('')}</div></section>`;
 const theMon=id=>{if(id[0]!=='*')return the(id);const d=DANG[id.slice(1)],f=FORM[d.id],he=NGUOI[d.nguoi].he;return `<div class="the he-${he}">${IM('tranh/'+(he==='mau'?'dem-ri-mau':he==='tinh'?'nv-linh':'nv-dung')+'.webp','t')}${f?`<img src="${U('nguoi/'+f+'-idle.webp')}" alt="" style="position:absolute;left:14%;top:10%;width:72%;height:65%;object-fit:contain">`:`<div class="sealedArt1462"><img src="../choi/portraits1421/${d.nguoi}.webp" alt=""><span>HỒ SƠ NIÊM PHONG</span></div>`}${IM(khung(he),'k')}${cardName444(d.ten)}${IM('khung/hiem-2.webp','h')}</div>`};
-function manRua(){const s=kho.doc();ve_('rua',`<main class="man darkroom1462">${dauMan('Phòng Rửa Ảnh')}<section class="ledgerIntro1462"><small>ÂM BẢN · HỒ SƠ</small><p>Thẻ nhà thám hiểm: ${T.CAN_A} kèo A đã kết thúc (thắng hoặc thua). Dẫn đội, đánh trúng và tham chiến ít nhất 30% trận.</p></section>${tui(s)}<h3 class="ledgerSection1462"><small>03</small>Công thức rửa ảnh</h3>
+function manRua(){const s=kho.doc();ve_('rua',`<main class="man darkroom1462">${dauMan('Phòng Rửa Ảnh')}<section class="ledgerIntro1462"><small>ÂM BẢN · HỒ SƠ</small><p>Dùng mẫu chung với Vườn ươm. Thẻ nhà thám hiểm cần ${T.CAN_A} kèo A đã kết thúc (thắng hoặc thua). Dẫn đội, đánh trúng và tham chiến ít nhất 30% trận.</p></section>${tui(s)}<h3 class="ledgerSection1462"><small>03</small>Công thức rửa ảnh</h3>
  <div class="luoi archiveGrid1462">${Object.keys(T.CONG).map(id=>{const k=kho.kiem(id,s);return `<button data-mon="${id}" data-state="${k.day?'owned':k.ok?'ready':'locked'}"><div class="${k.ok||k.day?'':'mo1'}">${theMon(id)}</div><span class="dem">${k.day?'Đã có':k.ok?'Rửa được':'Còn thiếu'}</span></button>`}).join('')}</div>
- </main>`)}
+ </main>`);
+ $('#supplies1500').onclick=()=>{
+  const ma=T.maMoi('vat-lieu'),ok=s.tb>=1&&s.xu>=20;
+  const h=hop(`<h3>Giấy ảnh và hóa chất</h3><p>Nộp ảnh cho Dũng được 1 giấy ảnh mỗi loài. Nhặt khoáng ở Bơm 08 được 1 hóa chất mỗi mạch. Thắng bài cũng có cả hai.</p><p>Đổi 1 TB rèn và 200k lấy 2 giấy ảnh và 1 hóa chất. Giữ nguyên mẫu ươm.</p><ul class="dk"><li><span>Đang có</span><b>${s.tb} TB · ${money(s.xu)}</b></li></ul><p class="loi" id="supplyMsg1500">${ok?'':'Chưa đủ tiền hoặc TB.'}</p><div class="doi"><button class="nut" data-dong>Để sau</button><button class="nut chinh" id="pay1500" ${ok?'':'disabled'}>Đổi ngay</button></div>`);
+  $('#pay1500',h).onclick=()=>{
+   const r=kho.vatLieu(ma);
+   if(!r.ok){$('#supplyMsg1500',h).textContent=r.ly;return}
+   h.remove();manRua();$('#supplies1500').textContent='+2 giấy ảnh · +1 hóa chất';
+   const el=$('#supplies1500');setTimeout(()=>{if(el.isConnected)el.textContent='Đổi vật liệu · 1 TB + 200k'},1550);
+  };
+ };
+}
 let veSau=null;
 function hopMon(id){const s=kho.doc(),k=kho.kiem(id,s),ma=T.maMoi('rua'),d=id[0]==='*'?DANG[id.slice(1)]:THE[id];
- const h=hop(`<div class="to">${theMon(id)}</div><h3>${T.tenMon(id)}</h3><p>${id[0]==='*'?d.chu:moTa(d)}</p><ul class="dk">${k.thieu.map(x=>`<li><span>${x.ten}</span><b class="${x.du?'du':'thieu'}">${Math.min(x.co,9999)}/${x.can}</b></li>`).join('')}</ul><p class="loi" id="bao"></p><div class="doi"><button class="nut" data-dong>Để sau</button><button class="nut chinh" id="rua" ${k.ok?'':'disabled'}>${k.day?'Đã có đủ':'Rửa ảnh'}</button></div>`);
+ const h=hop(`<div class="to">${theMon(id)}</div><h3>${T.tenMon(id)}</h3><p>${id[0]==='*'?d.chu:moTa(d)}</p><ul class="dk">${k.thieu.map(x=>`<li><span>${x.ten}</span><b class="${x.du?'du':'thieu'}">${x.loai==='xu'?money(x.co)+' / '+money(x.can):Math.min(x.co,9999)+'/'+x.can}</b></li>`).join('')}</ul><p class="loi" id="bao"></p><div class="doi"><button class="nut" data-dong>Để sau</button><button class="nut chinh" id="rua" ${k.ok?'':'disabled'}>${k.day?'Đã có đủ':'Rửa ảnh'}</button></div>`);
  const nut=$('#rua',h);nut.onclick=async()=>{nut.disabled=true;nut.textContent='Đang rửa…';AM.keu('rua');const r=await T.guiChac(day,ma,id); // cùng một mã suốt hộp này: bấm mấy lần cũng một lần trừ
   if(r.ok){$('.to .the',h).classList.add('rua');$('.dk',h).remove();$('#bao',h).className='tot';$('#bao',h).textContent=id[0]==='*'?'Đã mở dạng mới. Chọn nó trong Bộ bài.':'Đã có thẻ mới. Thêm nó trong Bộ bài.';nut.parentNode.innerHTML='<button class="nut xanh" data-dong style="grid-column:1/3">Xong</button>';veSau=manRua;setTimeout(()=>AM.giong(id),900)}
   else{$('#bao',h).textContent=r.ly;nut.disabled=false;nut.textContent='Rửa ảnh'}}}
@@ -140,10 +174,10 @@ const pip=(t,c,k)=>Array.from({length:t.u+2},(_,i)=>`<i class="${i<c?'d':i<k?'k'
 let quay='ban',thuDo=null,maMua='';
 function manSap(){const s=kho.doc();thuDo??={...s.deo};const id=thuDo[quay],m=DO[quay].mon[id],co=kho.coDo(quay,id,s),dang=s.deo[quay]===id,cu=Do;Do=thuDo;
  const con=(b,i,id,c)=>{const [x,y,w]=CHO_N['b'+b][i];return `<div class="o o${b} co" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1/1.4;--dich:${DICH[b?'anh':'mau']}">${ongTinh().replace('<div class="mang"></div>',`<div class="v ${lop(id,c)}" data-thu="${id}">${IM('the/'+id+'.webp','q')}</div>`)}</div>`};
- const h=`<main class="man workshop1462">${dauMan('Sạp Đồ Nghề',`<span class="xu">${s.xu} Xu</span>`)}<section class="ledgerIntro1462"><small>XƯỞNG SẮT · PHỤ KIỆN</small><p>Thử thay vật liệu trên bàn trước khi mua.</p></section><div class="xemthu" style="background-image:${nenCua(BAN[0],'ngang',thuDo)}">${con(1,0,'loa81',2)+con(1,1,'cot',1)+con(1,2,'bat',3)+con(0,0,'ret',2)+con(0,1,'boss',4)+con(0,2,'pounce',1)}<img class="lg" src="${U('khung/lung-'+thuDo.lung+'.webp')}" alt="">${['ret','ma-ao-mua','cua-kim-sat'].map((i,n)=>`<div class="la1" style="transform:translateX(${-155+n*105}%) rotate(${(n-1)*6}deg)">${the(i)}</div>`).join('')}</div>
+ const h=`<main class="man workshop1462">${dauMan('Sạp Đồ Nghề',`<span class="xu">Ví · ${money(s.xu)}</span>`)}<section class="ledgerIntro1462"><small>XƯỞNG SẮT · PHỤ KIỆN</small><p>Thử thay vật liệu trên bàn trước khi mua.</p></section><div class="xemthu" style="background-image:${nenCua(BAN[0],'ngang',thuDo)}">${con(1,0,'loa81',2)+con(1,1,'cot',1)+con(1,2,'bat',3)+con(0,0,'ret',2)+con(0,1,'boss',4)+con(0,2,'pounce',1)}<img class="lg" src="${U('khung/lung-'+thuDo.lung+'.webp')}" alt="">${['ret','ma-ao-mua','cua-kim-sat'].map((i,n)=>`<div class="la1" style="transform:translateX(${-155+n*105}%) rotate(${(n-1)*6}deg)">${the(i)}</div>`).join('')}</div>
  <h3 class="ledgerSection1462"><small>01</small>Chi tiết bàn</h3><div class="loc">${Object.entries(DO).map(([k,v])=>`<button data-quay="${k}" class="${k===quay?'c':''}">${v.ten}</button>`).join('')}</div>
- <h3 class="ledgerSection1462"><small>02</small>Chọn vật liệu</h3><div class="mon itemShelf1462">${Object.entries(DO[quay].mon).map(([k,v])=>`<button data-thumon="${k}" class="${k===id?'c':''}" aria-pressed="${k===id}">${quay==='phep'?'<i class="sampleInk1462 '+k+'"></i>':IM(quay==='ban'?'ban/san-'+k+'-ngang.webp':quay==='nen'?'ban/nen-'+(k==='theo'?BAN[0].nen:k)+'-ngang.webp':quay==='lung'?'khung/lung-'+k+'.webp':khung('sat',k),'sampleThumb1462')}<span>${v[0]}<small>${s.deo[quay]===k?'Đang dùng':kho.coDo(quay,k,s)?'Đã có':v[1]+' Xu'}</small></span></button>`).join('')}</div>
- <p class="loi" id="baosap"></p><button class="nut ${dang?'':'xanh'}" id="muado" style="width:100%" ${dang?'disabled':''}>${dang?'Đang dùng':co?'Dùng '+m[0]:`Mua ${m[0]} · ${m[1]} Xu`}</button><p class="duoi" style="margin-top:12px">Đồ ở sạp chỉ để đẹp, không làm hồ sơ mạnh hơn. Thắng trận thì có Xu.</p></main>`;Do=cu;ve_('sap',h);
+ <h3 class="ledgerSection1462"><small>02</small>Chọn vật liệu</h3><div class="mon itemShelf1462">${Object.entries(DO[quay].mon).map(([k,v])=>`<button data-thumon="${k}" class="${k===id?'c':''}" aria-pressed="${k===id}">${quay==='phep'?'<i class="sampleInk1462 '+k+'"></i>':IM(quay==='ban'?'ban/san-'+k+'-ngang.webp':quay==='nen'?'ban/nen-'+(k==='theo'?BAN[0].nen:k)+'-ngang.webp':quay==='lung'?'khung/lung-'+k+'.webp':khung('sat',k),'sampleThumb1462')}<span>${v[0]}<small>${s.deo[quay]===k?'Đang dùng':kho.coDo(quay,k,s)?'Đã có':money(v[1])}</small></span></button>`).join('')}</div>
+ <p class="loi" id="baosap"></p><button class="nut ${dang?'':'xanh'}" id="muado" style="width:100%" ${dang?'disabled':''}>${dang?'Đang dùng':co?'Dùng '+m[0]:`Mua ${m[0]} · ${money(m[1])}`}</button><p class="duoi" style="margin-top:12px">Đồ ở sạp chỉ để đẹp, không làm hồ sơ mạnh hơn. Mua bằng tiền chung với săn quái.</p></main>`;Do=cu;ve_('sap',h);
 
  $('#muado').onclick=()=>{if(co){kho.deo(quay,id);AM.keu('tha')}else{const r=kho.mua(maMua||=T.maMoi('mua'),quay,id);if(!r.ok){$('#baosap').textContent=r.ly;return}AM.keu('xu')}maMua='';Do=kho.doc().deo;giuCho(manSap)};
  if(quay==='phep')setTimeout(()=>{const v=$('[data-thu=boss]');if(v&&man_==='sap')troi(v,'boss',thuDo.phep)},260)}
@@ -518,7 +552,7 @@ function resultRounds1463(S){
 }
 function resultRewards1463(r){
  const tieu=Object.keys(r.tieu||{});
- return `<section class="resultLoot1463"><div class="resultRailTitle1463"><span>CHIẾN LỢI PHẨM</span><small>ĐÃ NHẬN</small></div><div class="resultResources1463">${[['xu','Xu',r.xu],['giay','Giấy ảnh',r.giay],['hoa','Hóa chất',r.hoa]].map(([k,t,n])=>`<div class="resultReward1463">${k==='hoa'?'<div class="lootFlask1464" aria-hidden="true">'+IM('khung/be-day.webp','lfBase')+'<i></i>'+IM('khung/be-kinh.webp','lfGlass')+IM('khung/be-nap.webp','lfLid')+'</div>':rewardIcon1463[k]}<div><b>+${n}</b><small>${t}</small></div></div>`).join('')}</div>${tieu.length?`<div class="resultSpecimens1463">${tieu.map(k=>`<div class="resultSpecimen1463">${IM('tranh/'+k+'.webp')}<div><small>TIÊU BẢN NHẬN ĐƯỢC</small><b>${cardEsc444(THE[k].ten)}</b></div><strong>+${r.tieu[k]}</strong></div>`).join('')}</div>`:''}</section>`
+ return `<section class="resultLoot1463"><div class="resultRailTitle1463"><span>CHIẾN LỢI PHẨM</span><small>ĐÃ NHẬN</small></div><div class="resultResources1463">${[['xu','Tiền',money(r.xu)],['giay','Giấy ảnh',r.giay],['hoa','Hóa chất',r.hoa]].map(([k,t,n])=>`<div class="resultReward1463">${k==='hoa'?'<div class="lootFlask1464" aria-hidden="true">'+IM('khung/be-day.webp','lfBase')+'<i></i>'+IM('khung/be-kinh.webp','lfGlass')+IM('khung/be-nap.webp','lfLid')+'</div>':rewardIcon1463[k]}<div><b>+${n}</b><small>${t}</small></div></div>`).join('')}</div>${tieu.length?`<div class="resultSpecimens1463">${tieu.map(k=>`<div class="resultSpecimen1463">${IM('tranh/'+k+'.webp')}<div><small>TIÊU BẢN NHẬN ĐƯỢC</small><b>${cardEsc444(THE[k].ten)}</b></div><strong>+${r.tieu[k]}</strong></div>`).join('')}</div>`:''}</section>`
 }
 function ketThuc(){if(tr.hoc!=null)return xongHoc();const thang=S.xong===0,b=banNay();let q='';
  if(!tr.tra){const r=kho.ketQua(tr.ma,tr.ban,S.xong,tr.la||[]);if(r.ok){tr.tra=true;
@@ -548,7 +582,7 @@ addEventListener('pointerup',e=>{clearTimeout(giuL);const k=keo;keo=null;boKeo()
  if(U_.length&&U_[0].k!=='u'&&!U_[0].dich&&cao)return dungNgay();if(d&&U_.length){const [,b,o]=d.split(':').map(Number),a=U_.find(a=>a.k==='u'?b===0&&a.o===o:a.dich&&a.dich.b===b&&a.dich.o===o);if(a)return lamDi(a)}
  if(!(cao&&!U_.length))chon=null;ve()});
 addEventListener('pointercancel',()=>{clearTimeout(giuL);keo=null;boKeo();if(chon&&$('.dau')){chon=null;ve()}});
-app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){location.assign(new URL('../index.html?khach=1&v=1476'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href));return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
+app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){back();return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
  if($('.dau')){if(t('guide')){
  if(ban||S?.den!==0||tr?.hoc==null||S.xong!=null)return;
  const z=buocHoc();if(!z)return;if(z.den()==='[data-nuoi]'){const a=ung().find(v=>v.k==='nuoi'&&v.o===1);if(a)lamDi(a);return}

@@ -236,7 +236,7 @@ function act(s,key,a){
 }
 function bill(s){
  const done=s.orders.filter(o=>o.status==='done')
- const base=done.length*6,quality=done.filter(o=>o.quality).length*3,care=done.filter(o=>o.correct).length*2
+ const base=done.length*4,quality=done.filter(o=>o.quality).length*2,care=done.filter(o=>o.correct).length*2
  return {id:s.shiftId||'demo/shipper/'+s.day,base,quality,care,n:done.length,cost:2-s.stock,pay:base+quality+care}
 }
 function closeShift(s){
@@ -547,8 +547,11 @@ const btn=(key,t,active=false,disabled=false)=>'<button data-k="'+key+'" class="
 const day=()=>['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][s.day%7]
 const clock=()=>new Date((18*60+Math.floor(s.minute||0))*60000).toISOString().slice(11,16)
 function say(t){notice=t;until=performance.now()+3200}
+// Shadow DOM không nằm trong vùng đổi đơn vị tự động của giao diện chính.
+const money=n=>real.QTien999.balance(n)
+const net=b=>(b.pay>=b.cost?'+':'')+money(b.pay-b.cost)
 function hud(){
- bar.innerHTML='<strong>GIAO HÀNG<small>QUÁI! lêDUY · BẾN TỐI</small></strong><div class="shiftMeta"><span>'+day()+' · '+(s.phase==='home'?'18:00':clock())+'</span><b>'+s.wallet.xu+' Xu</b></div>'
+ bar.innerHTML='<strong>GIAO HÀNG<small>QUÁI! lêDUY · BẾN TỐI</small></strong><div class="shiftMeta"><span>'+day()+' · '+(s.phase==='home'?'18:00':clock())+'</span><b>'+money(s.wallet.xu)+'</b></div>'
  chips.innerHTML=s.phase!=='street'?'':s.orders.map(o=>{
   let j=jobs[o.i],bag=o.status==='bag'
   return '<span data-state="'+o.status+'">'+j.name+' · '+(bag?j.who+' '+(o.wet?'ướt':Math.max(0,Math.ceil(j.max+(o.wrap?6:0)+o.at-s.minute))+'′'):o.status==='new'?'Lấy ở '+j.shop:'✓')+'</span>'
@@ -556,16 +559,16 @@ function hud(){
 }
 function render(){
  hud();panel.innerHTML='';foot.innerHTML='';hint.textContent='';panel.dataset.stage=s.phase
- let key=near=here(s),b=s.orders&&bill(s)
+ let key=near=here(s),b=s.phase==='receipt'&&s.log.length?s.log.at(-1):s.orders&&bill(s)
  if(s.phase==='home'){
-  panel.innerHTML='<small>VÀO PHỐ　/　BẾN TỐI</small><h1>Giao hàng</h1><p>Cô Tư nhắn “Bữa nay con chạy giùm cô một vòng nghen?”</p>'+ (s.log.length?'<p>Ca trước +'+(s.log.at(-1).pay-s.log.at(-1).cost)+' Xu · Thân tình '+s.relation.reduce((a,b)=>a+b)+'</p>':'')+btn('begin',getShift(s.day).available.length?'Nhận ca ở quán':real.QReview444.deliveryBlock?.('direct')||'Đã nhận ca buổi này',true,!getShift(s.day).available.length)
+  panel.innerHTML='<small>VÀO PHỐ　/　BẾN TỐI</small><h1>Giao hàng</h1><p>Cô Tư nhắn “Bữa nay con chạy giùm cô một vòng nghen?”</p>'+ (s.log.length?'<p>Ca trước '+net(s.log.at(-1))+' · Thân tình '+s.relation.reduce((a,b)=>a+b)+'</p>':'')+btn('begin',getShift(s.day).available.length?'Nhận ca ở quán':real.QReview444.deliveryBlock?.('direct')||'Đã nhận ca buổi này',true,!getShift(s.day).available.length)
  }else if(s.phase==='plan'){
   panel.innerHTML='<small>CÔ TƯ　/　'+(s.jam?'BẾN ĐANG KẸT XE':'ĐƯỜNG THOÁNG')+'</small><h2>Chọn '+(s.available.length<=2?String(s.available.length):'2–'+s.available.length)+' đơn</h2><p>Ghé từng quầy lấy đồ. Phụ tùng giao chiều về.</p>'+s.available.map(i=>{
    let j=jobs[i],on=s.orders.some(o=>o.i===i)
    return '<button class="row '+(on?'active':'')+'" data-k="job'+i+'">'+(on?'✓ ':'＋ ')+j.name+'<em>'+j.shop+' → '+j.who+'</em></button>'
   }).join('')+btn('go','Ra phố',true,!s.orders.length||s.orders.length<Math.min(2,s.available.length))+btn('back','Để bữa khác')
  }else if(s.phase==='receipt'){
-  panel.innerHTML='<small>SỔ CA　/　'+clock()+'</small><h2>Đã giao '+b.n+' / '+s.orders.length+' đơn</h2><p>Tiền công +'+b.base+'　Giữ hàng +'+b.quality+'<br>Đúng lời dặn +'+b.care+'　Vật tư −'+b.cost+'</p><h2>Thực nhận '+(b.pay>=b.cost?'+':'')+(b.pay-b.cost)+' Xu</h2><p>'+s.orders.map(o=>jobs[o.i].who+' '+(o.status==='done'?(o.quality?'nguyên vẹn':'giảm chất lượng')+(o.correct?' · thân tình +1':''):'· trả đơn')).join('<br>')+'</p>'+btn('back','Về sinh hoạt',true)
+  panel.innerHTML='<small>SỔ CA　/　'+clock()+'</small><h2>Đã giao '+b.n+' / '+s.orders.length+' đơn</h2><p>Tiền công +'+money(b.base)+'　Giữ hàng +'+money(b.quality)+'<br>Đúng lời dặn +'+money(b.care)+'　Vật tư −'+money(b.cost)+'</p><h2>Thực nhận '+net(b)+'</h2><p>'+s.orders.map(o=>jobs[o.i].who+' '+(o.status==='done'?(o.quality?'nguyên vẹn':'giảm chất lượng')+(o.correct?' · thân tình +1':''):'· trả đơn')).join('<br>')+'</p>'+btn('back','Về sinh hoạt',true)
  }else{
   if(key==='fork'||key==='echo')modal=key
   if(modal==='fork'){
@@ -576,7 +579,7 @@ function render(){
    panel.innerHTML='<h2>Chốt '+b.n+' / '+s.orders.length+' đơn?</h2><p>Gói chưa giao trả về quán. Vật tư đã dùng vẫn tính phí.</p>'+btn('finish','Chốt ca',true)+btn('resume','Đi tiếp')
   }else if(modal==='order'){
    const i=+key.slice(4),j=jobs[i],o=s.orders.find(o=>o.i===i)
-   panel.innerHTML='<small>'+j.name.toUpperCase()+'　/　'+j.who.toUpperCase()+'</small><h2>“'+j.tip+'”</h2>'+(o.status==='new'?'<p>Gói thường giữ '+j.max+' phút. Còn '+s.stock+' lớp chống nước, mỗi lớp thêm 6 phút.</p>'+btn('wrap',j.pack+' · 1 Xu',true,!s.stock||!s.wallet.xu)+btn('plain','Gói thường'):'<p>'+(o.wet?'Gói bị ướt':s.minute-o.at>j.max+(o.wrap?6:0)?'Đã quá hạn giữ hàng':'Hàng còn tốt')+' · Thân tình '+s.relation[i]+'</p>'+[btn('right',j.good),btn('wrong',j.bad)].sort((a,b)=>i===1?b.localeCompare(a):a.localeCompare(b)).join(''))+btn('resume','Đóng')
+   panel.innerHTML='<small>'+j.name.toUpperCase()+'　/　'+j.who.toUpperCase()+'</small><h2>“'+j.tip+'”</h2>'+(o.status==='new'?'<p>Gói thường giữ '+j.max+' phút. Còn '+s.stock+' lớp chống nước, mỗi lớp thêm 6 phút.</p>'+btn('wrap',j.pack+' · '+money(1),true,!s.stock||!s.wallet.xu)+btn('plain','Gói thường'):'<p>'+(o.wet?'Gói bị ướt':s.minute-o.at>j.max+(o.wrap?6:0)?'Đã quá hạn giữ hàng':'Hàng còn tốt')+' · Thân tình '+s.relation[i]+'</p>'+[btn('right',j.good),btn('wrong',j.bad)].sort((a,b)=>i===1?b.localeCompare(a):a.localeCompare(b)).join(''))+btn('resume','Đóng')
   }else{
    foot.innerHTML='<button class="walk" data-d="-2">↑</button><button class="walk" data-d="-1">←</button>'+btn(key?'order':'map',key?(key.startsWith('pack')?'Gói ':'Giao ')+jobs[+key.slice(4)].name:'Xem tuyến',!!key)+'<button class="walk" data-d="1">→</button>'+'<button class="walk" data-d="2">↓</button>'+btn('end','Tan ca',b.n===s.orders.length)
    if(modal==='map'){

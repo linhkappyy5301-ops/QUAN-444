@@ -38,7 +38,7 @@ for(const r of relays){
  city.DENS[r.theme]=city.DENS[r.base]??0;
 }
 function contract(){
- const ri=clamp(ldRank(),0,LD_RANKS.length-1),rank=LD_RANKS[ri],base=ldMake(rank);
+ const ri=G.Q4H.drawRank(),rank=LD_RANKS[ri],base=ldMake(rank);
  const k=9+relays.slice(0,q4StageCount({rank,dem:true})-maps.length).reduce((sum,r)=>sum+r.wave.length,0);
  return {...base,id:'DEM-'+Date.now(),dem:true,rank,ri,zone:0,npc:'tin',title:'Nhiễu sóng',cat:'Truy vết',
   desc:'Thu tín hiệu, thu vật chứng và hạ ba dị thể.',

@@ -30,7 +30,7 @@
  #dialog.ldBoard:not(.aux60) .ldContractGrid .mission60.next1424 .info60{box-shadow:inset 5px 0 #bc4123,inset 0 0 0 2px #ab3617!important}
  #dialog.ldBoard:not(.aux60) .mission60 .type87{letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
  #dialog.ldBoard:not(.aux60) .mission60 .ldRewards>span:first-child{padding-right:.6em!important}
- #dialog.ldBoard:not(.aux60) .risk68[data-tier="0"] #stake68{visibility:hidden!important}
+ #dialog.ldBoard:not(.aux60) .risk68[data-tier="0"] #stake68 b{white-space:normal!important}
  #dialog.ldBoard:not(.aux60) .risk68 #stake68 span{white-space:normal!important}
  /* A single fixed action row survives detail toggles and small landscape phones. */
  #dialog:has(>.receipt143):not(.hidden){

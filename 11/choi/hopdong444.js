@@ -1,11 +1,9 @@
-// QUẬN 444 — Alpha 5.3 "SỔ LỆNH F–S": hợp đồng đủ 7 hạng F E D C B A S, bốc ngẫu nhiên đa hạng.
-// · HẠNG NHÀ THÁM HIỂM (ldRank(), theo XP, lưu trong qt444-living-v1) và HẠNG HỢP ĐỒNG (c.rank / c.ri, độ khó) là HAI biến riêng.
-// · Bảng 3 ô: mỗi ô bốc hạng theo bảng xác suất quanh hạng nhà thám hiểm; trần = hạng nhà thám hiểm. Luôn có ≥2 hạng khác nhau
-//   khi đã mở ≥2 hạng, và luôn có ít nhất 1 hợp đồng không cao hơn hạng của mình.
+// QUẬN 444 · Cả bàn bốc chung một hạng. Hạng đội theo XP là trần.
+// Đổi hồ sơ hoặc tăng cược chỉ thay mục tiêu / độ khó, không đổi hạng.
 // · Mỗi hợp đồng còn bốc: khu, khách (NPC), kiểu nhiệm vụ, mục tiêu, thời tiết/điều kiện, TIN BÁO sự kiện (đội tranh công, kho giấu,
 //   đột biến, radio, vùng nhiễu, yên ắng) và một BIẾN THỂ (tinh nhuệ / nhiều tiêu bản / thường). Tin báo là thật: sự kiện trong màn
 //   đúng như bảng ghi.
-// · MỌI CON SỐ Ở ĐÂY LÀ ĐỀ XUẤT CHỜ DUY DUYỆT (bảng H bên dưới). A và S giữ đúng độ khó/thưởng của bản 4.0–5.2.
+// · Bảng H bên dưới quy định độ khó, tiền công cơ bản và kinh nghiệm theo hạng.
 // Nạp SAU q444-frontier.js (nó định nghĩa lại ldRoll) và TRƯỚC music444.js / bai444.js / story444.js (chúng bọc ldBoard/ldRoll/ldBrief).
 (function(){
 'use strict';
@@ -15,8 +13,8 @@ const H={
  // độ khó (nhân HP/sát thương/tốc độ quái). A=.88, S=1.28 như cũ.
  diff:[.58,.64,.70,.76,.82,.88,1.28],
  xp:[35,45,55,66,78,90,180],
- // 9.9.9 · xu nội bộ, hiển thị ×10.000 đồng: F 1,5m · E 4m · D 10m · C 25m · B 70m · A 200m · S 520m
- coins:[150,400,1000,2500,7000,20000,52000],
+ // Mốc tiền công dùng chung. Mỗi xu vẫn bằng 10.000 đồng, chỉ đổi giá kèo mới.
+ coins:[110,250,560,1320,3200,7600,19000],
  bonus:[10,12,14,16,18,20,40],
  // tỉ lệ mục tiêu so với mẫu hạng A (F làm ít việc hơn nhiều)
  scale:[.4,.5,.6,.7,.85,1,1],
@@ -24,7 +22,7 @@ const H={
  // xác suất theo độ lệch (hạng hợp đồng − hạng nhà thám hiểm); hạng ngoài [F, trần] bị bỏ rồi chia lại
  offset:{'-4':.04,'-3':.07,'-2':.13,'-1':.22,'0':.34,'1':.15},
  above:0, // Higher risk changes challenge and pay, never the player's clearance.
- rareS:.055, // S appears sparingly on mixed boards. The explicit S filter is unchanged.
+ rareS:.4, // ~26% khi đội hạng S đã có người đủ 3 nhánh. A còn ~29% cho TBC.
  slots:3,
  // tin báo sự kiện (giống tỉ lệ cũ của district25)
  events:[['rival',.30],['cache',.18],['mutation',.16],['radio',.12],['hazard',.10],['none',.14]],
@@ -34,14 +32,34 @@ const EVT={rival:'Có đội khác tranh công',cache:'Có kho đồ giấu',mut
 const MOD={thuong:null,tinhnhue:{name:'DỊ THỂ TINH NHUỆ',desc:'Quái +12% · Tiền +20%'},nhieutt:{name:'NHIỀU TIÊU BẢN',desc:'Thu thêm 1 tiêu bản · Tiền +10%'}};
 const pickW=list=>{let s=list.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const [k,w] of list){if((r-=w)<0)return k}return list[list.length-1][0]};
 const capOf=r=>Math.min(6,r+H.above);
-function weights(r){const cap=capOf(r),out=[];for(let k=0;k<=cap;k++){const w=H.offset[String(k-r)]||0;if(w>0)out.push([k,k===6?w*H.rareS*(W.QRank992?.eligible?.().some(i=>W.QRank992.progress(i).count===5)?1:.02):k===5?w*.7:w])}
- // người chơi hạng thấp: hạng F luôn có mặt trong bảng xác suất
- if(!out.length)out.push([0,1]);return out}
+function weights(r){
+ const out=[];
+ for(let k=0;k<=capOf(r);k++){
+  const w=H.offset[String(k-r)]||0;
+  if(!w||(k===6&&!W.QRank992?.eligible?.().length))continue;
+  out.push([k,k===6?w*H.rareS:k===5?w*.7:w]);
+ }
+ return out.length?out:[[0,1]];
+}
 function chance(r){const w=weights(r),s=w.reduce((a,b)=>a+b[1],0);const o={};for(const [k,v] of w)o[R[k]]=v/s;return o}
-// Bốc 3 hạng: ≥2 hạng khác nhau nếu có thể, ≥1 hạng ≤ hạng nhà thám hiểm.
-function rollRanks(r,n=H.slots){const w=weights(r);let ks=[];for(let t=0;t<40;t++){ks=[];for(let i=0;i<n;i++)ks.push(pickW(w));
-  const distinct=new Set(ks).size>1||w.length<2,safe=ks.some(k=>k<=r);if(distinct&&safe)break}
- return ks.sort((a,b)=>a-b)}
+function rollRanks(r,n=H.slots){return Array(n).fill(pickW(weights(r)))}
+// One rank per calendar shift. Quick hunts spend no shift, so a settled win
+// also releases the draw. Only the rank is saved, never a quote or reward.
+const rankKey='qt444-hang-keo-v1';
+let locked=null;
+function drawRank(){
+ const shift=W.Q72Life?.turn?.()??0,wins=LD.completed||0;
+ const r=wins?ldRank():0,pool=weights(r);
+ const valid=x=>x?.shift===shift&&x.wins===wins&&pool.some(([k])=>k===x.rank);
+ if(valid(locked))return locked.rank;
+ try{
+  const old=JSON.parse(W.Q98Save.local.getItem(rankKey));
+  if(valid(old)){locked=old;return old.rank}
+ }catch{}
+ locked={shift,wins,rank:pickW(pool)};
+ try{W.Q98Save.local.setItem(rankKey,JSON.stringify(locked))}catch{}
+ return locked.rank;
+}
 function scaled(v,sc,min){return Math.max(min,Math.round(v*sc))}
 function make(rank,variant=0,source=null,others=[]){
  let ri=typeof rank==='number'?rank:R.indexOf(rank);if(ri<0)ri=5;rank=R[ri];
@@ -64,10 +82,9 @@ function make(rank,variant=0,source=null,others=[]){
  W.Q80Director?.assign(offer,others);
  return offer;
 }
-// Bốc cả bảng: hạng khác nhau, khu khác nhau khi được, không trùng khách/tiêu đề.
-function roll(filter=null){
- const r=ldRank();let ks;
- if(filter&&R.includes(filter)){const fi=Math.min(capOf(r),R.indexOf(filter));ks=[fi,fi,fi]}else ks=rollRanks(r);
+// Bốc mục tiêu riêng trong cùng hạng, ưu tiên khu và khách khác nhau.
+function roll(){
+ const ks=Array(H.slots).fill(drawRank());
  const zones=ldShuffle([0,1,2,3]),offers=[];
  ks.forEach((ri,i)=>{
   const sources=ri===6?S_CONTRACTS:ri===4&&Math.random()<.3?S_CONTRACTS.filter(v=>!v[8]):A_CONTRACTS;
@@ -116,24 +133,25 @@ const stakes68=[
  {loss:15,wound:10,pay:1.5,xp:1.25},
  {loss:40,wound:20,pay:2,xp:1.5}
 ];
-function quote68(c,tier,prior){
+const basis68=new WeakMap();
+function quote68(c,tier){
  const terms=stakes68[tier];
- return {...c,quick60:true,risk68:tier,loss68:terms.loss,injury68:terms.wound,
-  coins:Math.max(Math.round(c.coins*terms.pay),prior?Math.round(prior.coins*1.05):0),
-  xp:Math.max(Math.round(c.xp*1.2*terms.xp),prior?prior.xp+10:0)};
+ const q={...c,quick60:true,risk68:tier,loss68:terms.loss,injury68:terms.wound,
+  coins:Math.round(c.coins*terms.pay),xp:Math.round(c.xp*1.2*terms.xp)};
+ basis68.set(q,c);
+ return q;
 }
 // Choose without replacement. Prefer distinct clients and neighbourhoods,
 // even at S where additional pressure has to come from the monsters.
-function redraw68(rank,excluded,other,slot){
+function redraw68(rank,other,slot){
  const pool=(rank===6?S_CONTRACTS:A_CONTRACTS).filter(x=>
-  !excluded.has(x[0])&&!other.some(o=>o.title===x[0]));
+  !other.some(o=>o.title===x[0]));
  const fresh=pool.filter(x=>!other.some(o=>o.npc===x[3]));
  const different=fresh.filter(x=>!other.some(o=>o.zone===x[2]));
  const choices=different.length?different:fresh.length?fresh:pool;
  return make(rank,slot,W.Q80Director?.source(choices)||ldRand(choices),other);
 }
 let intro68=null;
-const declined68=new Set();
 function standard68(tier=0){
  // The tutorial stays available from Lựa chọn, freeing all three slots.
  const raw=ldOffers.slice();
@@ -141,25 +159,21 @@ function standard68(tier=0){
  const output=[];
  raw.forEach((item,i)=>{
   const same=output.some(c=>c.title===item.title);
-  const fresh=item===intro68||same?redraw68(item.ri,new Set(),[...output,...raw.slice(i+1)],i):item;
-  const higher=tier?redraw68(Math.min(capOf(ldRank()),R.indexOf(fresh.rank)+tier),declined68,output,i):fresh;
-  output.push(quote68(higher,tier));
+  const fresh=item===intro68||same?redraw68(item.ri,[...output,...raw.slice(i+1)],i):item;
+  output.push(fresh);
  });
- ldOffers=ldShuffle(output);
+ // Pin destinations before quoting so a risk change keeps the same map.
+ const dossiers=ldShuffle(output);
+ W.Q81Atlas?.locations(dossiers,W.Q80Director?.history);
+ ldOffers=dossiers.map(c=>quote68(c,tier));
 }
 function raise68(board){
  if(mode!=='board'||board!==ldOffers||board.length!==3)return;
  const tier=(board[0].risk68||0)+1;
  if(tier>=stakes68.length)return;
- // All nine offers in one sequence have different titles, even at rank S.
- for(const c of board)declined68.add(c.title);
- const next=[];
- board.forEach((old,i)=>{
-  const rank=Math.min(capOf(ldRank()),R.indexOf(old.rank)+1);
-  next.push(quote68(redraw68(rank,declined68,next,i),tier,old));
- });
- ldOffers=next;
- lastFilter60=null;lastBoard60=next;
+ // Price the same dossiers from their base quote. Keep special encounters.
+ const next=board.map(c=>quote68(basis68.get(c)||c,tier));
+ ldOffers=lastBoard60=next;
  deal71(next);
  ldBoard(false);
  W.Q59Sound?.play('paper');
@@ -187,11 +201,13 @@ function reveal71(fresh){
 }
 function riskBar68(tier,hand){
  const cap=tier===2,rule=stakes68[tier];
- const tip=tier?'Thua mất tối đa '+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':hand.some(t=>t.id==='mine')?'Đào hụt hết thì trắng tay':'Bốc lại không mất lượt';
- const label=['Kèo khó hơn','Tăng độ khó','Khó nhất'][tier];
+ const tip=tier?'Thua mất tối đa '+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':hand.some(t=>t.id==='mine')?'Đào hụt hết thì trắng tay':'Đổi hồ sơ vẫn giữ hạng';
+ const grade=!LD.completed||ldRank()===0?'TÂN BINH · HẠNG F':'BỐC TRÚNG HẠNG '+hand[0].c.rank;
+ const status=tier?['','MẠO HIỂM','LIỀU MẠNG'][tier]+' · '+(tier+1)+'/3':grade;
+ const label=['Mạo hiểm','Liều mạng','Tối đa'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
- return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Bốc lại</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
- '<div aria-live="polite" id="stake68"><b>'+['THƯỜNG','MẠO HIỂM','LIỀU MẠNG'][tier]+' · '+(tier+1)+'/3</b><span>'+tip+'</span></div></div>';
+ return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button" title="Đổi hồ sơ, giữ nguyên hạng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Đổi hồ sơ</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
+ '<div aria-live="polite" id="stake68"><b>'+status+'</b><span>'+tip+'</span></div></div>';
 }
 // ldOffers is also used by the street map and story wrappers. Keep its
 // combat objects valid and retain their indices when dealing a mixed hand.
@@ -201,11 +217,7 @@ let lastPair87='';
 function hand87(board,tier){
  const life=W.Q72Life,shift=life?.shift86?.(),old=hands87.get(board);
  if(old&&old.shift===shift)return old.cards;
- const available=shift&&shift!=='Hết tuần';
  const cards=board.map(c=>({c,id:'hunt'}));
- // Only spend a destination on a hunt the player can actually pick. A
- // return from its brief uses the cached hand and keeps the same street.
- W.Q81Atlas?.locations(cards.filter(o=>o.id==='hunt').map(o=>o.c),W.Q80Director?.history);
  hands87.set(board,{shift,cards});
  return cards;
 }
@@ -231,7 +243,7 @@ function dossier87({c,t,id},i){
  const print=plate107(c,id);
  const rule=t?'<span class="rule87">'+t.rule+'</span>':'<span class="by60">'+q4StageCount(c)+' ải</span>'+objectives60(c,true);
  const reward=t?t.benefit.toUpperCase():
-  '+'+c.coins+' XU · +'+(c.c+c.s+ldBossPay23(c))+' TIÊU BẢN';
+  '+'+W.QTien999.balance(c.coins)+' · +'+(c.c+c.s+ldBossPay23(c))+' TIÊU BẢN';
  const tag=t?' data-job86="'+t.i+'" title="'+t.rule+' · '+t.timing+'"':' data-xp143="'+c.xp+'" aria-describedby="stake68"';
  return '<button type="button" class="ldContract mission60 rank'+rank+'" id="ldOffer'+i+'" data-kind87="'+id+'"'+tag+' data-print="'+print+'">'+
   '<span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span aria-hidden="true" class="clip71"></span>'+
@@ -242,38 +254,29 @@ function dossier87({c,t,id},i){
   '<span class="ldRewards"><span>'+reward+'</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
 }
 
-let lastFilter60=null,lastBoard60=null,dealTier87=0;
-ldBoard=function(reroll=true,filter=null){
- if(filter&&(!R.includes(filter)||R.indexOf(filter)>capOf(ldRank())))filter=R[capOf(ldRank())];
- if(!reroll&&ldOffers.some(c=>R.indexOf(c.rank)>capOf(ldRank())))reroll=true;
+let lastBoard60=null,dealTier87=0;
+ldBoard=function(reroll=true){
+ const rank=drawRank();
+ if(ldOffers.some(c=>c.ri!==rank||c.rank!==R[rank]))reroll=true;
  const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
  ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();
- if(reroll||!ldOffers.length){
-  declined68.clear();
-  ldRoll(filter);
-  // Story wrappers pin a tutorial or finale to slot one. Suppress an
-  // out-of-filter pin only here. All ranks still offers the original pin.
-  if(filter&&ldOffers.some(c=>c.rank!==filter))roll(filter);
-  standard68(dealTier87);lastFilter60=filter;lastBoard60=ldOffers;
- }else if(ldOffers!==lastBoard60){
-  // A board can also originate from the street hub.
-  declined68.clear();standard68();lastFilter60=filter=null;lastBoard60=ldOffers;
- }else filter=lastFilter60;
+ if(redraw){
+  if(reroll||!ldOffers.length)ldRoll();
+  standard68(dealTier87);lastBoard60=ldOffers;
+ }
  const board=ldOffers,tier=board[0]?.risk68||0;
  if(redraw)deal71(board);
  const hand=hand87(board,tier);
- const r=ldRank(),cap=capOf(r),cards=hand.map(dossier87).join('');
- const tabs='<div class="contractFilters hdFilters" role="group" aria-label="Lọc hạng săn quái"><span class="huntFilter87">Hạng săn quái</span><button id="allRanks" aria-pressed="'+(!filter)+'" class="'+(!filter?'selected':'')+'">Tất cả</button>'+
-  R.map((x,i)=>'<button id="hdRank'+i+'" aria-label="Hạng '+x+' · '+H.label[i]+'" aria-pressed="'+(filter===x)+'" class="rank'+x+(filter===x?' selected':'')+'"'+(i>cap?' disabled title="Mở ở hạng '+R[Math.max(0,i-H.above)]+'"':'')+'>'+x+'</button>').join('')+'</div>';
+ const r=ldRank(),cards=hand.map(dossier87).join('');
  // Keep both attachment points for the Nhiễu Sóng and Đĩa 444 wrappers below
  // the ordinary missions. The squad and full player stats stay accessible.
  const squad='<div class="hdNote ldSquad"><b>Dẫn đội · '+chars[chosen].name+'</b><span>Hỗ trợ · '+(supportsForChosen().map(i=>chars[i].name).join(' + ')||'Chưa có')+'</span></div>';
  const profile='<details class="team60"><summary>Hồ sơ đội · Hạng '+R[r]+'</summary>'+ldProfile()+'</details>';
- const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về bậc 1':'Làm mới')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
- const more=filter?'Săn '+filter+' ☰':'Lựa chọn ☰';
+ const actions='<div class="ldActions">'+(intro68&&!LD.completed?'<button id="intro68" class="secondary">Đêm đầu tiên</button>':'')+'<button id="ldRandom" class="secondary">Ngẫu nhiên</button><button id="ldReroll" class="secondary">'+(tier?'Về mức thường':'Đổi hồ sơ')+'</button><button id="ldHQ" class="secondary">Trụ sở</button><button id="ldSwap" class="secondary">Đổi đội trưởng</button></div>';
+ const more='Lựa chọn ☰';
  const note='<button class="navBoard60" type="button" id="boardMore60" aria-expanded="false">'+more+'</button>'+
-  '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+LD.coins+' xu</b>'+(LD.wound68?'<span class="hurt86">'+(100-LD.wound68)+'% HP</span>':'')+'</div>';
- ldModal('NHẬN KÈO',!LD.completed&&hand.some(o=>o.id==='hunt'&&o.c?.rank==='F')?'Bắt đầu với kèo F':'Chọn kèo',note+desk71(tier,filter,from)+tabs+
+  '<div class="cap60">Đội <b>'+R[r]+'</b> · <b>'+W.QTien999.balance(LD.coins)+'</b>'+(LD.wound68?'<span class="hurt86">'+(100-LD.wound68)+'% HP</span>':'')+'</div>';
+ ldModal('NHẬN KÈO',!LD.completed&&hand.some(o=>o.id==='hunt'&&o.c?.rank==='F')?'Bắt đầu với kèo F':'Hạng '+R[rank]+' · Bốc ngẫu nhiên',note+desk71(tier,null,from)+
   '<div class="ldContractGrid" role="group" aria-label="Chọn một trong ba hồ sơ">'+cards+'</div>'+
   riskBar68(tier,hand)+squad+actions+profile,[],'board');
  $('dialog').classList.add('ldBoard');
@@ -290,7 +293,7 @@ ldBoard=function(reroll=true,filter=null){
  $('draw87').onclick=()=>{
   if(mode!=='board'||board!==ldOffers)return;
   dealTier87=tier;
-  try{ldBoard(true,filter)}finally{dealTier87=0}
+  try{ldBoard(true)}finally{dealTier87=0}
  };
  if(intro68&&!LD.completed)$('intro68').onclick=()=>accept({c:{...intro68,quick60:true}});
  $('boardMore60').onclick=()=>{
@@ -307,8 +310,7 @@ ldBoard=function(reroll=true,filter=null){
   if(mode==='brief'&&ldContract===offer.c)ldDeploy({backToBoard:true});
  };
  hand.forEach((o,i)=>$('ldOffer'+i).onclick=()=>accept(o));
- $('allRanks').onclick=()=>ldBoard(true);R.forEach((x,i)=>{if(i<=cap)$('hdRank'+i).onclick=()=>ldBoard(true,x)});
- $('ldRandom').onclick=()=>accept(ldRand(hand));$('ldReroll').onclick=()=>ldBoard(true,filter);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
+ $('ldRandom').onclick=()=>accept(ldRand(hand));$('ldReroll').onclick=()=>ldBoard(true);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
 };
 // One dispatch line per offer. Reopening a file cannot consume a gameplay roll.
 const tips70={
@@ -320,7 +322,7 @@ const tips70={
 };
 ldBrief=function(c){
  if(!c.practice&&!c.arena999&&!c.gate22&&R.indexOf(c.rank)>capOf(ldRank())){
-  ldBoard(true,R[capOf(ldRank())]);return;
+  ldBoard(true);return;
  }
  ldAccepted=false;ldContract=c;
  const n=ldNPC(c.npc),tr=ldTrust(c.npc),mod=MOD[c.mod];
@@ -332,7 +334,7 @@ ldBrief=function(c){
    '<div><b>'+q4StageCount(c)+' ẢI · '+lab(c)+tag+'</b><small>'+zone60(c)+wound+'</small>'+sau+'</div></div>';
  const mission=W.Q80Director?.describe(c);
  const recruit=recruit1393(c);
- const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn quái, ra cổng')+' <b>+'+c.coins+' XU · '+c.xp+' XP'+(ldBossPay23(c)?' · Trùm +'+ldBossPay23(c)+' tiêu bản':'')+'</b></div>'+
+ const goals='<div class="goals60">'+objectives60(c)+'<div class="payout60">'+(mission?.name||'Dọn quái, ra cổng')+' <b>+'+W.QTien999.balance(c.coins)+' · '+c.xp+' XP'+(ldBossPay23(c)?' · Trùm +'+ldBossPay23(c)+' tiêu bản':'')+'</b></div>'+
    (recruit?'<div class="pin1393" style="margin-top:5px;color:var(--hp-lit);line-height:1.3">Rủ '+recruit.name+' · '+recruit.task+(recruit.task==='Thắng kèo'?'':' rồi thắng kèo')+'</div>':'')+
    (c.loss68?'<div class="terms68">Thua mất tối đa '+c.loss68+' xu · Lượt sau −'+c.injury68+'% HP</div>':'')+'</div>';
  const tip=c.dem?'Thu 3 băng cư dân để nhận thêm XP.':tips70[c.evt]?.[c.zone];
@@ -351,5 +353,5 @@ ldBrief=function(c){
  ldModal('<strong class="order110">'+c.title+'</strong>'+badge60(c),c.cat+' · '+n.name,hero+goals+side+report+extra,
   [['XẾP ĐỘI',ldPrepare],['QUAY LẠI',()=>ldBoard(false)]],'brief');
 };
-const API={H,R,EVT,MOD,recruit1393,weights,chance,rollRanks,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
+const API={H,R,EVT,MOD,recruit1393,weights,chance,rollRanks,drawRank,make,roll,cap:capOf,label:lab};W.Q4H=API;try{globalThis.Q4H=API}catch(e){}
 })();

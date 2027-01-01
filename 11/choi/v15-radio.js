@@ -150,7 +150,7 @@
     return box(field('.badge60'),field('.place60'),field('.name60'),b.dataset.kind87==='hunt'?'Xem':'Làm','job'+i)
    }):hints.slice(0,3).map(([t],i)=>box(pulse,'Mẹo đi săn',t,'Xem','tip'+i));
    section.innerHTML=`<div class="ticker15">${pulse}<span>${actual?'Kèo đang mở · '+(D.querySelector('.cap60')?.textContent.trim()||''):'Thử máy · Chọn một cuộn để xem'}</span></div><div class="slots15">${[...stalls,
-    actual?box('↻','Không mất lượt','Bốc lại','Đổi','deal'):box(pulse,'Mẹo đi săn',hints[3][0],'Xem','tip3'),
+    actual?box('↻','Không mất lượt','Đổi hồ sơ','Đổi','deal'):box(pulse,'Mẹo đi săn',hints[3][0],'Xem','tip3'),
     box(valve,'Có người trực','Ống nhớ','Vào','2'),box(note,'Ngẫu nhiên','Dò sóng','Dò','scan')].join('')}</div>`;
   }
   function scan(){

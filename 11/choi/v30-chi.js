@@ -127,8 +127,8 @@
    ['[data-life=hq]','bup','Trụ sở','Xếp đội, rèn chỉ số, luyện chiêu, thay trang phục.']]],
   ['keo',()=>mode==='board'&&by('ldOffer0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['#ldOffer0','the','Ba hồ sơ','F dễ nhất. Hạng càng cao, thưởng càng lớn.'],
-   ['#harder68','trum','Kèo khó hơn','Thưởng cao hơn. Thua mất xu và thiếu máu ở lượt sau.'],
-   ['#draw87','boc','Bốc lại','Đổi kèo miễn phí.']]],
+   ['#harder68','trum','Mạo hiểm','Giữ hạng, tăng độ khó và thưởng. Thua mất tiền và giảm máu lượt sau.'],
+   ['#draw87','boc','Đổi hồ sơ','Đổi kèo miễn phí, giữ hạng đã bốc.']]],
   ['brief',()=>mode==='brief'&&by('db0')&&!D.querySelector('dialog[open]')&&by('dialog'),[
    ['.goals60','tieu','Mục tiêu','Làm đủ mấy ô này rồi ra cổng là thắng.'],
    ['#db0','cong','Xếp đội','Đổi người và trang phục trước khi vào trận.']]],

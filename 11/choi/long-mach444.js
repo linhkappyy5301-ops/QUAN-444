@@ -13,13 +13,12 @@
  const active=()=>ldContract?.longMach444===C.ID&&Q4.spec?.longMach444===C.ID&&ldAccepted&&!ldRewarded&&boss?.longMach444===C.ID;
  const port=C.createSettlementPort(),runs=new WeakMap();
  Q4_THEMES[key]={...Q4_THEMES.kenh,name:'SÂN LONG MẠCH'};
- // Explicit S filter always exposes one special hunt when eligible; regular S
- // offers and the mixed-rank rarity curve remain unchanged.
+ // Reserve one ordinary dossier on a rolled S board for Long Mạch.
  const roll0=ldRoll;
- ldRoll=function(filter){
+ ldRoll=function(){
   const cards=roll0.apply(this,arguments)||ldOffers;
-  if(filter==='S'&&canOffer()&&Array.isArray(cards)){
-   const c=cards.find(v=>v.rank==='S'&&!v.special&&!v.do99&&!v.a5&&v.song==null&&!v.dem);
+  if(Array.isArray(cards)&&cards[0]?.rank==='S'&&canOffer()){
+   const c=cards.find(v=>v.rank==='S'&&!v.boss997&&!v.special&&!v.do99&&!v.a5&&v.song==null&&!v.dem);
    if(c)Object.assign(c,{longMach444:C.ID,special:true,rank:'S',ri:6,zone:1,npc:'tin',cat:'Săn boss',
     title:'Truy săn Long Mạch',desc:'Hạ Long Mạch · nhận Long Mạch Con lần đầu.',condition:'Sân Long Mạch · Cần 5 nhánh',
     c:0,s:0,k:0,boss:true,boss997:null,evt:'none',mod:'thuong',mission80:null,optS:0,optK:0,bonus:0});

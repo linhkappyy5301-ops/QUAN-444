@@ -483,16 +483,16 @@ const _hud=updateHUD;updateHUD=function(){const r=_hud.apply(this,arguments);bos
 // ---------- Bảng ĐĨA 444 trên sổ lệnh ----------
 function strip(){const n=SONGS.filter((s,i)=>cleared(i)).length,met=SONGS.filter(s=>D.seen.includes(s.id)||D.clear[s.id]).length;
  if(!ALL){const r=rankNow(),p=chance(r);
-  return '<div class="b4disc b4pool" role="note" aria-label="Nhiệm vụ nhạc đặc biệt"><div class="b4head"><b>NHIỆM VỤ NHẠC ĐẶC BIỆT</b><span>'+(p>0?'Mỗi lần làm mới sổ lệnh: '+Math.round(p*100)+'% gặp một bài của QUÁI! lêDUY':'Xuất hiện khi nhà thám hiểm đạt hạng '+LD_RANKS[SPECIAL.from])+'</span><em>'+n+' / 9 đã hạ · '+met+' / 9 đã gặp</em></div></div>'}
+  return '<div class="b4disc b4pool" role="note" aria-label="Nhiệm vụ nhạc đặc biệt"><div class="b4head"><b>NHIỆM VỤ NHẠC ĐẶC BIỆT</b><span>'+(p>0?'Đổi hồ sơ từ hạng D · '+Math.round(p*100)+'% gặp một bài của QUÁI! lêDUY':'Xuất hiện trong kèo từ hạng '+LD_RANKS[SPECIAL.from])+'</span><em>'+n+' / 9 đã hạ · '+met+' / 9 đã gặp</em></div></div>'}
  return '<div class="b4disc" role="group" aria-label="Đĩa 444: 9 bài, 9 bản đồ, 9 trùm (chế độ kiểm thử)"><div class="b4head"><b>ĐĨA 444 · KIỂM THỬ</b><span>9 BÀI · 9 BẢN ĐỒ · 9 TRÙM</span><em>'+n+' / 9</em></div><div class="b4row">'+
  SONGS.map((s,i)=>{const c=D.clear[s.id];return '<button class="b4trk'+(c?' done':'')+'" id="b4trk'+i+'" style="--c:'+s.col+'"><i class="b4vin" aria-hidden="true"></i><span class="b4no">'+String(i+1).padStart(2,'0')+'</span><b>'+s.title+'</b><small>TRÙM: '+s.boss+'</small>'+(c?'<em class="b4g g'+c.g+'">'+c.g+'</em>':'')+'</button>'}).join('')+'</div></div>'}
-// Sổ lệnh: thỉnh thoảng một ô được thay bằng nhiệm vụ nhạc (không áp khi đang lọc theo hạng).
+// Sổ lệnh: thỉnh thoảng một ô được thay bằng nhiệm vụ nhạc cùng hạng.
 const _roll=ldRoll;
-ldRoll=function(filter=null){const offers=_roll.apply(this,arguments)||ldOffers;try{if(!filter&&offers&&offers.length&&!ALL&&Math.random()<chance()){const i=pickSong(),c=contract(i);B.lastSong=i;offers[offers.length-1]=c;ldOffers=offers;
+ldRoll=function(){const offers=_roll.apply(this,arguments)||ldOffers;try{if(offers?.[0]?.ri>=SPECIAL.from&&!ALL&&Math.random()<chance()){const i=pickSong(),c=contract(i,offers[0].ri);B.lastSong=i;offers[offers.length-1]=c;ldOffers=offers;
   if(!D.seen.includes(SONGS[i].id)){D.seen.push(SONGS[i].id);save()}}}catch(e){oops(e)}return offers};
 const _board=ldBoard;
 ldBoard=function(){const r=_board.apply(this,arguments);try{const d=$('dialog'),sq=d&&d.querySelector('.ldSquad');if(sq&&sq.insertAdjacentHTML&&!d.querySelector('.b4disc')){sq.insertAdjacentHTML('afterend',strip());
- SONGS.forEach((s,i)=>{const b=$('b4trk'+i);if(!b)return;b.onclick=()=>ldBrief(contract(i))})}
+ SONGS.forEach((s,i)=>{const b=$('b4trk'+i);if(!b)return;const ri=ldOffers[0].ri;b.disabled=ri<SPECIAL.from;b.onclick=()=>{if(ri>=SPECIAL.from&&W.Q4H.drawRank()===ri)ldBrief(contract(i,ri))}})}
  // đánh dấu ô nhiệm vụ nhạc trên bảng
  (ldOffers||[]).forEach((c,i)=>{const b=$('ldOffer'+i);if(b&&c&&c.song!=null&&b.classList){b.classList.add('b4special');b.style&&b.style.setProperty&&b.style.setProperty('--c',SONGS[c.song].col);if(b.insertAdjacentHTML)b.insertAdjacentHTML('afterbegin','<span class="b4ribbon">ĐĨA 444</span>')}})}catch(e){}return r};
 const _brief=ldBrief;
@@ -500,13 +500,13 @@ ldBrief=function(c){const r=_brief.apply(this,arguments);try{if(c&&c.song!=null&
  const summary=d?.querySelector('.file60 summary');
  if(h&&h.insertAdjacentHTML)(summary||h).insertAdjacentHTML('afterend','<div class="b4brief" style="--c:'+s.col+'"><small>ĐĨA 444 · BÀI '+String(c.song+1).padStart(2,'0')+' / 09</small><b>♪ '+s.title+'</b><ul><li><span>Bản đồ</span>'+route(c).map(j=>Q4_THEMES['bai_'+s.id+'_'+j].name).join(' → ')+'</li><li><span>Trùm</span>'+s.boss+' · '+s.epi+'</li><li><span>Bẫy</span>'+s.hazTxt+'</li><li><span>Nhạc</span>'+trackName(s)+'</li>'+(rec?'<li><span>Kỷ lục</span>Hạng '+rec.g+' · đã hạ '+rec.n+' lần</li>':'<li><span>Lần đầu</span>+'+(60+c.song*15)+' xu thưởng thêm</li>')+'</ul></div>')}}catch(e){}return r};
 const _done=ldComplete;
-ldComplete=function(win){const was=ldRewarded,c=ldContract;
+ldComplete=function(win){const was=ldRewarded,c=ldContract,before=LD.completed;
  // Thẻ bài 'Mồm Cống' chỉ dành cho trùm Mồm Cống: hạ trùm bài hát không tặng nhầm thẻ này (luật thẻ mới cần chủ thế giới duyệt).
  const hold=!!(c&&(c.song!=null||c.do99)&&LD&&Array.isArray(LD.cards)&&!LD.cards.includes('mom'));if(hold)LD.cards.push('mom');
  let r;try{r=_done.apply(this,arguments)}finally{if(hold){const k=LD.cards.indexOf('mom');if(k>=0)LD.cards.splice(k,1);try{ldSave()}catch(e){}}}
- try{if(c&&c.song!=null&&SONGS[c.song]&&win&&ldRewarded&&!was){const i=c.song,s=SONGS[i],prev=D.clear[s.id],first=!prev;let g='D';try{g=W.Q4J?W.Q4J.grade():'B'}catch(e){}
+ try{if(c&&c.song!=null&&SONGS[c.song]&&win&&ldRewarded&&!was&&LD.completed>before){const i=c.song,s=SONGS[i],prev=D.clear[s.id],first=!prev;let g='D';try{g=W.Q4J?W.Q4J.grade():'B'}catch(e){}
   const order='DCBAS',score=W.Q4J&&W.Q4J.state?W.Q4J.state.score|0:0;D.clear[s.id]={n:(prev?prev.n:0)+1,g:prev&&order.indexOf(prev.g)>order.indexOf(g)?prev.g:g,score:Math.max(prev?prev.score:0,score),at:Date.now()};save();
-  let bonus=0;if(first){bonus=6000+i*1500;LD.coins+=bonus;ldSave()}
+  let bonus=0;if(first){bonus=1200+i*300;LD.coins+=bonus;ldSave()}
   const d=$('dialog'),h2=d&&d.querySelector('h2');
   if(h2&&h2.insertAdjacentHTML)h2.insertAdjacentHTML('afterend','<div class="b4done" style="--c:'+s.col+'"><small>ĐĨA 444 · BÀI '+String(i+1).padStart(2,'0')+'</small><b>♪ '+s.title+' — BÀI HÁT ĐÃ GIẢI PHÓNG</b>'+(bonus?'<span>Lần đầu hạ '+s.boss+': +'+bonus+' xu</span>':'<span>Hạ '+s.boss+' lần thứ '+D.clear[s.id].n+'</span>')+
    (first&&SONGS.every(x=>D.clear[x.id])?'<em>ĐĨA 444 TRỌN VẸN · 9 / 9</em>':'')+'</div>');

@@ -328,7 +328,7 @@ function mount(){
 }
 mount();
 
-// Kèo thắng luôn trả ít nhất mức tiền gốc của hạng (S ≥ 520m), dù kèo đến từ nguồn nào.
+// Kèo thắng luôn trả ít nhất mức tiền gốc của hạng, dù kèo đến từ nguồn nào.
 const done0=ldComplete;
 ldComplete=function(){
  const c=ldContract,H=G.Q4H?.H;

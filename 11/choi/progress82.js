@@ -4,11 +4,11 @@
  'use strict';
  const G=globalThis,acc=G.Q77Acc,PRICE=2500; // 9.9.9: mở chiêu 2 = 25m
  const weekly=[
-  {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:1500},
-  {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:900},
-  {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Đánh trúng là có dấu trong 5 giây.',xu:1200}
+  {k:'win',n:3,t:'Thắng 3 hợp đồng',hint:'Đưa cả đội qua cổng cuối.',xu:360},
+  {k:'skill',n:12,t:'Dùng 12 chiêu tốn EN',hint:'Đổi chiêu miễn phí không tính.',xu:220},
+  {k:'mark',n:6,t:'Hạ 6 quái còn dấu',hint:'Đánh trúng là có dấu trong 5 giây.',xu:300}
  ];
- const weekChest={xu:2500};
+ const weekChest={xu:600};
  const targets82={
   hoa:{name:'Hoa Huyết',rank:'S',art:'hoa',n:2,how:'Đánh trúng rồi hạ 2 con khi dấu còn sáng.',where:'Hẻm, chợ hoặc cống từ hạng E.'},
   mom:{name:'Mồm Cống',rank:'S',art:'boss',n:2,how:'Hạ trùm Mồm Cống 2 lần.',where:'Hợp đồng săn trùm hạng S.'},

@@ -5,6 +5,7 @@
  const G=globalThis,D=document;
  // One hatch slot for the existing profile. Both temperaments share the same receipt.
  const hatchID='ben444:v1:am-ban-01:ca-bong-kinh';
+ const orderPay=150,filmPay=180;
  const fish=['Cá đối','Cá đèn','Cá kìm','Cá bóng kính'];
  const places=['Cọc gỗ','Mạn ghe','Chân đèn'];
  const bait=['Cơm nguội','Tép bạc','Mồi đèn'];
@@ -206,7 +207,7 @@
    if(completed(s,0)&&s.bag[0]&&s.bag[1])ask('cook','Kho 1 cá đối + 1 cá đèn → 1 cơm cá kho',a=>{a.bag[0]--;a.bag[1]--;a.bag[4]++;return true},view,'Cơm nóng rồi. Để dành cho Tín Radio nhé.');
    else link('recipe',completed(s,0)?'Cần 1 cá đối + 1 cá đèn':'Học nấu từ Cô Ba',completed(s,0)?'fish':'people');
    goods.forEach((n,i)=>{
-    const price=[22,36,30,55,built('food')?120:100][i];
+    const price=[12,23,20,34,built('food')?76:64][i];
     if(!s.bag[i])return;
     // Limited P1 buy orders. Keep a way to clear a full basket without printing money.
     if(s.sold>=24)ask('share'+i,'Biếu bếp 1 '+n+' · Chợ đã mua đủ 24 phần, không nhận xu',a=>{a.bag[i]--;return true},view,'Bếp đã nhận.');
@@ -217,7 +218,7 @@
    });
    if(s.story===3&&s.orders<4){
     const j=[2,3,1,0][s.orders];
-    if(s.bag[4]&&s.bag[j]>=2)ask('order','Giao 1 cơm + 2 '+fish[j]+' · +'+money(220)+(s.orders?'':' và 1 Tiêu bản'), (a,w)=>{a.bag[4]--;a.bag[j]-=2;if(!a.orders)w.crystals++;a.orders++;w.coins+=220;return true},view,'Đã giao chuyến '+(s.orders+1)+'/4.');
+    if(s.bag[4]&&s.bag[j]>=2)ask('order','Giao 1 cơm + 2 '+fish[j]+' · +'+money(orderPay)+(s.orders?'':' và 1 Tiêu bản'), (a,w)=>{a.bag[4]--;a.bag[j]-=2;if(!a.orders)w.crystals++;a.orders++;w.coins+=orderPay;return true},view,'Đã giao chuyến '+(s.orders+1)+'/4.');
     else link('order','Chuyến '+(s.orders+1)+'/4 · cần 1 cơm + 2 '+fish[j],'fish');
    }
    link('fish','Ra câu','fish');
@@ -248,12 +249,12 @@
   }else if(view==='photo'){
    head.querySelector('h2').textContent='Phòng tối';head.querySelector('small').textContent='ANH DŨNG · HỒ SƠ DỊ THỂ';
    const lead=G.Q75.main??0,p=ldForgePrice(lead),gems=built('photo')?3:2;
-   title('Phòng tối · Anh Dũng',s.story<2?hint:s.story===2?'Rửa một lần · '+gems+' Tiêu bản và '+money(480):'Cá bóng kính · Dùng chung Tiêu bản. Ươm xong có thể thiếu để rèn.');
+   title('Phòng tối · Anh Dũng',s.story<2?hint:s.story===2?'Rửa một lần · '+gems+' Tiêu bản và '+money(filmPay):'Cá bóng kính · Dùng chung Tiêu bản. Ươm xong có thể thiếu để rèn.');
    title('Hồ sơ dị thể','Tiêu bản rơi theo loài đã quét. Chọn loài ở bình ươm.');
-   const seen=G.QVuon444.farmSpecies(),proofRows=['Đã quét '+seen.length+' loài','Có '+seen.reduce((n,m)=>n+m.count,0)+' Tiêu bản dùng được','Chụp và rửa ảnh vẫn lưu hồ sơ riêng.'];
+   const seen=G.QVuon444.farmSpecies(),proofRows=['Đã quét '+seen.length+' loài','Có '+seen.reduce((n,m)=>n+m.count,0)+' Tiêu bản dùng được','Mẫu dùng để ươm cũng có thể dùng rửa thẻ bài.'];
    const proofBox=D.createElement('div');proofBox.className='benProof444';proofRows.forEach(row=>{const x=D.createElement('p');x.textContent=row;proofBox.append(x)});body.append(proofBox);
-   btn('photoProofs','Mở máy ảnh · Chụp / rửa',()=>{if(!d.open)return;import(new URL('photo-review444.mjs?v=1465',D.baseURI).href).then(m=>{if(d.open)m.enter(()=>{if(d.open)go('photo')})}).catch(()=>go('photo','Chưa mở được máy ảnh. Thử lại.'))});
-   if(s.story===2)btn('print','Rửa âm bản',()=>save((a,w)=>{if(a.story!==2)return false;a.story=3;w.crystals+=gems;w.coins+=480;return true},view,'Đã nhận phim và công tìm đèn.'));
+   btn('photoProofs','Mở máy ảnh · Chụp / rửa',()=>{if(!d.open)return;import(new URL('photo-review444.mjs?v=1501',D.baseURI).href).then(m=>{if(d.open)m.enter(()=>{if(d.open)go('photo')})}).catch(()=>go('photo','Chưa mở được máy ảnh. Thử lại.'))});
+   if(s.story===2)btn('print','Rửa âm bản',()=>save((a,w)=>{if(a.story!==2)return false;a.story=3;w.crystals+=gems;w.coins+=filmPay;return true},view,'Đã nhận phim và công tìm đèn.'));
    if(s.story===3&&!s.pet){
     for(const bold of [false,true])if(LD.crystals)ask(bold?'bold':'calm','Ươm 1 Tiêu bản · '+(bold?'Nước xiết / Dạn':'Nước êm / Điềm'),()=>incubate(hatchID,bold),'hatch','Mầm đã bám vào vảy. Câu thêm rồi cho ăn.');
     if(!LD.crystals)link('bag','Hết Tiêu bản · kiếm thêm từ kèo săn','home');

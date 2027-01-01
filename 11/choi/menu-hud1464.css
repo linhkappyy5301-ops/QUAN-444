@@ -16,7 +16,7 @@
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 #nav57 button.fieldChoice444,
 body:not(.ui57-contrast) #titleScreen.fieldMenu444 :is(#prefs57,#share98),
 body:not(.ui57-contrast) #life72 .home86 :is(.quick997,#menu143) button,
-body:not(.ui57-contrast) #dialog:has(#room57) :is(#hqDock78 button,#hqBag,#hqCards,#hqFriends,#hqHome,#lensHQ15),
+body:not(.ui57-contrast) #dialog:has(#room57) :is(#hqDock78 button,#hqBag,#hqCards,#hqFriends,#hqHome),
 body:not(.ui57-contrast) #dialog:has(#jobsDesk444) .deskBack444,
 body:not(.ui57-contrast) :is(#doi75,.book1392) :is(.turn1392 button,.ready75,#ready792),
 body:not(.ui57-contrast) :is(#hd78guide,#hd78quick,#new444,#dan144) :is(button,.routeCall444) {

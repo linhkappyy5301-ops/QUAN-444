@@ -24,14 +24,14 @@
   {id:'bac',index:4,name:'Bạc',skill:'Bắn xa, nhắm con mạnh nhất.',cost:850}
  ];
  const milestones=[
-  [1,'Mở hàng',80,0],[4,'Hẻm lên đèn',260,1],[8,'Phố đông vui',1000,2],
-  [12,'Chợ đêm',2100,3],[18,'Bến sầm uất',4800,5],[24,'Phố phồn hoa',9800,8],
-  [30,'Phố không ngủ',16500,10],[36,'Cảng rực sáng',24000,12],[40,'Trái tim Quận 444',35000,18]
+  [1,'Mở hàng',50,0],[4,'Hẻm lên đèn',160,1],[8,'Phố đông vui',600,2],
+  [12,'Chợ đêm',1250,3],[18,'Bến sầm uất',2800,5],[24,'Phố phồn hoa',5800,8],
+  [30,'Phố không ngủ',9900,10],[36,'Cảng rực sáng',14400,12],[40,'Trái tim Quận 444',21000,18]
  ];
  // Reward IDs 101..145 belong to service levels. A change of tenant
  // preserves the level, so it cannot award the same milestone again.
- const prizes=[...milestones,[103,'Phố mở cửa',180,1],[109,'Dịch vụ đầu hẻm',850,2],
-  [118,'Hàng quán đông vui',2900,3],[130,'Năm khu kết nối',5300,5],[145,'Đèn sáng khắp quận',11500,9]];
+ const prizes=[...milestones,[103,'Phố mở cửa',110,1],[109,'Dịch vụ đầu hẻm',510,2],
+  [118,'Hàng quán đông vui',1750,3],[130,'Năm khu kết nối',3200,5],[145,'Đèn sáng khắp quận',6900,9]];
  const reached=(id,city)=>id>100?city.serviceLevel>=id-100:city.level>=id;
  const statName={hp:'Máu',atk:'Công',shelter:'Bảo hộ',watch:'Gác phố'};
  const cellNames=['A1','A2','A3','A4','B1','B2','B3','B4'];
@@ -430,13 +430,16 @@
   const lots=read(),next=lots.slice(),s=shops[which],from=slot(lots,which);
   const level=lots[from]?.lv||0,own=level>0;
   const discounted=!own&&s.discount&&eligible(s);
-  const price=move?0:own?s.up*(upgrade[level]||0):s.cost-(discounted?s.discount:0);
+  const basePrice=move?0:own?s.up*(upgrade[level]||0):s.cost-(discounted?s.discount:0);
+  const reinforcements=LD.review444?.mine?.district;
+  const iron=!move&&['shelter','watch'].includes(s.id)&&Number.isSafeInteger(reinforcements)?Math.min(2,Math.max(0,reinforcements))*5:0;
+  const price=Math.ceil(basePrice*(100-iron)/100);
   const ready=move?own&&where!==from:own?from===where&&level<cap:!lots[where];
   if(ready){
    if(move)[next[from],next[where]]=[next[where],next[from]];
    else next[where]={id:s.id,lv:level+1};
   }
-  return {s,lots,next,from,level,own,discounted,price,ready,after:buffs(next),before:buffs(lots)};
+  return {s,lots,next,from,level,own,discounted,price,iron,ready,after:buffs(next),before:buffs(lots)};
  }
  function updateTile(b,i,p){
   const {lots,next}=p,shop=next[i],idx=shops.findIndex(s=>s.id===shop?.id);
@@ -480,7 +483,7 @@
    b.querySelector('small').innerHTML=icons[shops[i].stat]+(lv?'Cấp '+lv:i>=4?['Dân giúp','Thuê người','Đỡ đòn','Hồi EN'][i-4]:'+1% '+statName[shops[i].stat].toLowerCase());
   });
   q('.name143 h3').textContent=s.name;
-  q('.name143 span').textContent=move?'Dời chỗ':own?'Cấp '+level+'/'+cap:discounted?'Đã giảm '+money(s.discount):'Ô '+cellNames[where];
+  q('.name143 span').textContent=move?'Dời chỗ':p.iron?'Rỉ âm −'+p.iron+'%':own?'Cấp '+level+'/'+cap:discounted?'Đã giảm '+money(s.discount):'Ô '+cellNames[where];
   const paired=pair(next,which),mate=shops[which^1].name;
   const deal=s.id==='food'?'Giao cơm để xây miễn phí':'Săn ảnh giảm '+money(s.discount||0);
   const to=level+Number(ready&&!move);

@@ -32,7 +32,6 @@
 @layer readable444{
  html body #life72 .home86 .skyline72 #compass991{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;margin-inline:2px}
  html body #life72 .home86 .skyline72 #clock25{min-height:44px!important}
- #dialog #panelTitle57 button#lensHQ15{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;margin-left:5px!important}
  #dialog:has(#room57) :is(#hqBag,#hqCards,#hqFriends){min-height:44px!important}
  @media(max-width:340px){html body #life72 .home86 .skyline72 #compass991{min-width:40px!important;width:40px!important;min-height:40px!important;height:40px!important}html body #life72 .home86 .skyline72 #clock25{min-height:40px!important}}
  @media(max-height:390px) and (orientation:landscape){html body #life72 .home86 .skyline72 #compass991{min-width:40px!important;width:40px!important;min-height:40px!important;height:40px!important}html body #life72 .home86 .skyline72 #clock25{min-height:40px!important}}

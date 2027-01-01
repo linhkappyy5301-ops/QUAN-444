@@ -30,7 +30,7 @@ if(S.seen==null&&(Number((typeof LD!=='undefined'&&LD?LD.completed:0))||0)>0){S.
 const num=v=>Number(v)||0;
 const STEPS=[
  {id:'first',t:'Thắng kèo Săn quái',
-  tip:()=>'Nhận kèo → hạng F → Xếp đội. Thắng để lấy 1 dấu.',
+  tip:()=>'Nhận kèo F → Xếp đội. Thắng để lấy 1 dấu.',
   ok:()=>num(LD.completed)>=1},
  {id:'scan',t:'Thu vật chứng',
   tip:()=>'Đến gần để nhặt vật chứng. Mẫu rơi tự vào sổ.',
@@ -49,7 +49,7 @@ const STEPS=[
   ok:()=>{const P=G.Q78Phong;if(!P)return false;for(let i=0;i<6;i++)if(P.level(i)>0)return true;return false}},
  {id:'cards',t:'Thử một ván Tiêu Bản Chiến',
   tip:()=>'Trụ sở → Tiêu Bản Chiến. Nuôi và ghép quái để đấu.',
-  ok:()=>{try{const c=JSON.parse(G.Q98Save.local.getItem('q444-card-prototype-v1')||'null');return num(LD.duels)>0||num(c?.thang)+num(c?.thua)+num(c?.hoaTran)>0}catch{return num(LD.duels)>0}}}
+  ok:()=>{try{const c=LD.tbc1500?.cards||JSON.parse(G.Q98Save.local.getItem('q444-card-prototype-v1')||'null');return num(LD.duels)>0||num(c?.thang)+num(c?.thua)+num(c?.hoaTran)>0}catch{return num(LD.duels)>0}}}
 ];
 function status(){
  S=read();
@@ -123,7 +123,7 @@ const TIPS=[
  ['Đào B3','Ghé Hẻm cơ khí, vào Xưởng Bơm 08 để đào mạch đá.'],
  ['Radio 444','Đảo → Thêm → Radio 444.'],
  ['Mở trang phục','Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
- ['Chọn hạng vừa sức','Tập tại Trụ sở để giữ lượt. Chọn F kiếm mẫu, E tập đánh điểm yếu.'],
+ ['Hạng kèo ngẫu nhiên','Kèo đầu hạng F. Sang buổi hoặc thắng săn nhanh sẽ bốc hạng mới, tối đa bằng hạng đội. Đổi hồ sơ vẫn giữ hạng.'],
  ['Hồ sơ quái','Đánh trúng, hồ sơ tự lưu và dấu trên quái sáng trong 5 giây. Dũng gọi được dị thể có thẻ.'],
  ['Thấy vệt đỏ là né',()=>''+(touch()?'Chạm »':'Bấm K')+' để lướt ngang. Mỗi lần lướt tốn năng lượng.'],
  ['Đánh quái bay',()=>'Giữ '+(touch()?'ĐÁNH':'J')+' để tự ngắm. Nếu đánh cận chiến, hãy nhảy đánh hoặc chờ quái đáp xuống.'],
@@ -155,7 +155,7 @@ function collectionHTML(){
   '</dl></div>';
 }
 const CARDS=[
- ()=>['NHẬN KÈO ĐẦU TIÊN','<div class="guideNext444"><i>01</i><div><b>Nhận kèo → Hạng F</b><p>Xếp đội rồi bấm Vào trận.</p></div></div><div class="guideNext444"><i>02</i><div><b>Thắng 2 kèo</b><p>Mở Phương Linh hỗ trợ.</p></div></div>'],
+ ()=>['NHẬN KÈO ĐẦU TIÊN','<div class="guideNext444"><i>01</i><div><b>Nhận kèo hạng F</b><p>Xếp đội rồi bấm Vào trận.</p></div></div><div class="guideNext444"><i>02</i><div><b>Thắng 2 kèo</b><p>Mở Phương Linh hỗ trợ.</p></div></div>'],
  ()=>[touch()?'ĐIỀU KHIỂN CẢM ỨNG':'PHÍM CHIẾN ĐẤU',rows(touch()?PHONE_SHORT:PC_SHORT)],
  ()=>['SAU TRẬN CHIẾN','<div class="guideNext444"><i>03</i><div><b>Kèo tiếp</b><p>Săn thêm, lên hạng và nhận thưởng.</p></div></div><div class="guideNext444"><i>04</i><div><b>Về đảo</b><p>Rèn chiêu, vào phố hoặc theo Lối về.</p></div></div>']
 ];
@@ -210,7 +210,7 @@ function nextHTML(){
  const n=Math.max(0,num(LD?.completed)),first=n===0,second=n===1;
  const step=first?'01 / KÈO ĐẦU':second?'02 / MỞ ĐỒNG ĐỘI':'03 / SĂN & KHÁM PHÁ';
  const title=first?'Nhận kèo đầu tiên':second?'Thắng thêm 1 kèo':'Nhận kèo săn';
- const desc=first?'Chọn kèo → Xếp đội → Vào trận.':second?'Thắng kèo thứ hai để Linh vào đội.':'Chọn hạng phù hợp và mở thêm sức mạnh.';
+ const desc=first?'Chọn kèo → Xếp đội → Vào trận.':second?'Thắng kèo thứ hai để Linh vào đội.':'Đổi hồ sơ vẫn giữ hạng đã bốc.';
  const label=!fromIsland?'VÀO ĐẢO 444':first?'NHẬN KÈO ĐẦU TIÊN':second?'NHẬN KÈO TIẾP':'NHẬN KÈO SĂN';
  const primary='<div class="guidePrimary444"><span class="guideStep444">'+step+'</span><h3>'+title+'</h3><p>'+desc+'</p><button type="button" id="hd78native" class="go78 routeCall444" data-native="mission">'+label+' <span aria-hidden="true">›</span></button></div>';
  return primary+'<div class="guideOther444"><small>KHÁM PHÁ THEO CÁCH CỦA BẠN</small><div>'+ROUTES444.map(([id,icon,name,desc])=>'<button type="button" data-native="'+id+'"><i aria-hidden="true">'+icon+'</i><span><b>'+name+'</b><small>'+desc+'</small></span><em aria-hidden="true">›</em></button>').join('')+'</div></div>';

@@ -4,7 +4,7 @@
 'use strict';
 const G=globalThis,D=document;
 if(G.QHang999)return;
-const GRANTS=[[0,0],[240,2],[600,3],[1400,5],[3600,7],[9500,10],[24000,14]];
+const GRANTS=[[0,0],[150,2],[320,3],[720,5],[1700,7],[4000,10],[10000,14]];
 const rank=()=>Math.max(0,Math.min(6,ldRank()));
 const paid=()=>Number.isInteger(LD.rankPaid23)?LD.rankPaid23:0;
 const legacy=()=>{try{return Math.max(0,Math.min(rank(),parseInt(Q98Save.local.getItem('q444-hang-v1'),10)||rank()))}catch{return rank()}};
@@ -51,7 +51,7 @@ function show(from,to){
  dlg.innerHTML='<div class="award23"><div class="harbor23" aria-hidden="true"><span>HIỆP HỘI THÁM HIỂM</span><div>'+members+'</div><b>QUẬN 444</b></div>'+
   '<section><header><span>GIẤY BÁO TIN VUI</span><i>444 / 0'+to+'</i></header>'+
   '<h2 id="hang999Title" style="--heading106:#902f1d!important;color:#902f1d!important;-webkit-text-fill-color:#902f1d!important">Thăng hạng!</h2><div class="promotion23">'+seal(r)+'<div><b>'+LD_RANKS[from]+' → '+r+'</b><strong>'+info[0][1]+'</strong><span>'+(to===2?'Mở săn ĐĨA 444':info[1][1])+'</span></div></div>'+
-  '<div class="receipt23"><small>Đã vào túi đội</small><b>+'+G.QTien999.money(cash)+'</b><b>+'+samples+' tiêu bản</b></div>'+
+  '<div class="receipt23"><small>Đã vào túi đội</small><b>+'+G.QTien999.balance(cash)+'</b><b>+'+samples+' tiêu bản</b></div>'+
   '<button class="h9ok" type="button">Đi tiếp <span aria-hidden="true">→</span></button></section></div>';
  dlg.className=G.Q4J?.state?.reduce||D.body.classList.contains('ui57-still')?'still23':'';
  const btn=dlg.querySelector('.h9ok');

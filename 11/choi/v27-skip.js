@@ -23,7 +23,7 @@
   const lead=team.unlocked(team.main)?team.main:0;
   if(!life.contract(lead))return false;
   let picks=ldOffers.filter(regular);
-  if(!picks.length){ldBoard(true,'F');picks=ldOffers.filter(regular)}
+  if(!picks.length){ldBoard(true);picks=ldOffers.filter(regular)}
   const c=picks.find(m=>m.mod==='thuong')||picks[0];
   if(!c)return mode==='board'; // Non-standard mission pack: retain the player's choice.
   launch=c;

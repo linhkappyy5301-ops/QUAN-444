@@ -131,8 +131,10 @@
      P.equipped(lead,j)===id?'Gỡ ô '+(j+1):j&&!P.hasSecond(lead)?icon('lock')+' Ô 2':'Gắn ô '+(j+1),'mini82',j===1&&!P.hasSecond(lead))).join(''))+'</div>';
   }else{
    const fixed=['mom','randen','thanchet'].includes(id);
-   options='<div class="chest82"><div><b>'+t.where+'</b><p>'+(fixed?'Cần đội hạng S và 3 nhánh cho đội trưởng.':'Chỉ tính trong hợp đồng.')+'</p></div>'+
-    (fixed?action('target','Săn hạng S',ldRank()<6):action('play','Nhận kèo'))+'</div>';
+   const target=fixed&&ldRank()===6&&G.Q4H.drawRank()===6;
+   const hint=fixed?'Cần đội hạng S và 3 nhánh cho đội trưởng. '+(target?'Buổi này đã bốc trúng S.':'Khi bốc trúng S, quay lại đây để săn.'):'Chỉ tính trong hợp đồng.';
+   options='<div class="chest82"><div><b>'+t.where+'</b><p>'+hint+'</p></div>'+
+    (target?action('target','Săn loài này'):action('play','Nhận kèo'))+'</div>';
   }
   return cover+page(label('Bộ sưu tập',count()+' / '+ids.length+' loài')+strip+
    '<div class="effect82"><small>'+item.cost+' EN　·　Hồi '+item.cd+' giây</small><h3>'+item.name+'</h3><p>'+item.desc+'</p></div>'+options);
@@ -143,7 +145,7 @@
  function render(message='',focus=''){
   if(!book.open)return;
   book.dataset.page=pane;
-  by('purse82').innerHTML=icon('coin')+LD.coins+' xu';
+  by('purse82').innerHTML=icon('coin')+G.QTien999.balance(LD.coins);
   for(const b of book.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===pane));
   desk.style.setProperty('--street82','url(assets/'+cuts[Object.keys(tabs).indexOf(pane)]+'.webp?v=1402)');
   desk.innerHTML=pane==='prizes'?prizes():pane==='skills'?skills():pane==='hunt'?hunt():quests(pane==='week');
@@ -174,7 +176,7 @@
   if(code.startsWith('loadout'))return G.Q18Book.open(lead,code==='loadout'?undefined:+code.at(-1),undefined,()=>render('',code));
   if(code==='team')return exit(()=>selectHero());
   if(code==='play')return exit(()=>{audioStart();if(mode==='menu')G.Q60Quick.launch();else ldBoard(true)});
-  if(code==='target'&&ldRank()>=6&&['mom','randen','thanchet'].includes(specimen)){
+  if(code==='target'&&ldRank()===6&&G.Q4H.drawRank()===6&&['mom','randen','thanchet'].includes(specimen)){
    return exit(()=>{
     audioStart();
     const c=specimen==='mom'?ldMake('S',0,S_CONTRACTS.find(x=>x[8]&&x[0].includes('Mồm Cống'))):

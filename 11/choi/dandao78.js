@@ -19,7 +19,7 @@
    ['.shift72','Lượt chơi',slot%2?'Còn 1 lượt tối':'Còn 2 lượt hôm nay',
     'Chạm <b>Nhận kèo</b> để săn quái, hoặc <b>Vào phố</b> nhận ca giao hàng.'],
    ['.mission72','Nhận kèo','Chọn 1 trong 3 hồ sơ',
-    'Mỗi lần mở bảng có <b>3 hồ sơ ngẫu nhiên</b>. Đọc nhãn và phần thưởng trên thẻ. Chưa thấy loại mình cần thì chọn <b>Bốc lại</b>.','Nhận kèo']
+    'Mỗi buổi bốc một hạng cho <b>3 hồ sơ</b>. Đọc mục tiêu và phần thưởng. Bấm <b>Đổi hồ sơ</b> để tìm kèo khác cùng hạng.','Nhận kèo']
   ];
   return list.map(([selector,tag,title,body,action])=>({target:root.querySelector(selector),tag,title,body,action})).filter(s=>s.target);
  }

@@ -264,10 +264,10 @@ function settle(kind,win,trace){
    if(!s.ghost||!s.won)return
    if(!win)return message('Truy nã S+','Bóng mắt chưa tan','Kèo vẫn còn trong sổ. Luyện tiếp hoặc đánh lại.','Đấu lại',()=>fight('hunt'))
    // Single outstanding bounty; the receipt travels with the existing wallet.
-   const seq=s.broadcast+1
-   if((LD.lastSignal25||0)<seq){LD.coins+=52000;LD.crystals+=8;LD.lastSignal25=seq;ldSave()}
+   const seq=s.broadcast+1,bounty=Math.round(G.Q4H.H.coins[6]*1.25)
+   if((LD.lastSignal25||0)<seq){LD.coins+=bounty;LD.crystals+=8;LD.lastSignal25=seq;ldSave()}
    s.ghost=false;s.broadcast=seq;s.free=0;save()
-   message('Kèo S+  ·  Đã nhận','Đứt sóng','Cả đội nhận 520m và 8 tiêu bản.','Về đảo',()=>{},'')
+   message('Kèo S+  ·  Đã nhận','Đứt sóng','Cả đội nhận '+G.QTien999.balance(bounty)+' và 8 tiêu bản.','Về đảo',()=>{},'')
    return
  }
  if(kind==='first'){
@@ -309,7 +309,7 @@ function fight(kind){
  frame.qMXPost=m=>setTimeout(receive,0,m)
  b.onclick=e=>{if(e.target.dataset.escape)abort()};b.oncancel=e=>{e.preventDefault();abort()}
  timer=setTimeout(failed,45000);
- frame.src=new URL('../ban-sao.html?v=1500',D.baseURI).href
+ frame.src=new URL('../ban-sao.html?v=1501',D.baseURI).href
 }
 // Level, coins and specimens commit in a single write in the same 10.25 save.
 const getLevel=()=>Math.min(5,Math.max(1,Math.floor(LD.genLevel26||1)))
