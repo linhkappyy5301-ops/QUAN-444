@@ -68,7 +68,12 @@ function run(next,abort=()=>{}){
  next();
 }
 function hem(){s.hem=true;save()}
-function replayForOldSave(){if(!G.Q14Gate.preview(won=>{if(won)run(()=>{finish();portal()},portal);else portal()},true))portal()}
+// Từ 14.4.4 tuyến này chỉ chơi ở Kho Dị Bản. Thắng Bảy Móc ở Hẻm Trên Cao rồi thì ghi lại, lỡ thoát giữa chừng không phải đánh lại từ đầu.
+function replayForOldSave(){
+ const go=()=>run(()=>{finish();portal()},portal);
+ if(s.hem)return go();
+ if(!G.Q14Gate.preview(won=>{if(won){hem();go()}else portal()},true))portal();
+}
 function portal(){if(!G.Q25Campaign.watched())return;panel('Dị bản','Hai thế giới vẫn tồn tại. Đi qua cổng để khám phá, dùng cổng về ở góc màn hình. Tiến độ mỗi bản được tách riêng.',[...(s.done?[]:[['Chơi tuyến Rách Dị Bản',replayForOldSave]]),['Dị bản cũ',()=>enter('old',null,portal)],['Low Poly',()=>enter('poly',null,portal)],['Về đảo',()=>{}]])}
 G.Q11=Object.freeze({copy,rescued:()=>s.rescued,lowDone:()=>s.low,chaseDone:()=>s.chase,complete:()=>s.done,hemDone:()=>!!s.hem&&!s.done,hem,run,begin,low,chase,finish,open:portal});
 if(s.done)G.Q25Awards.grantHero11();

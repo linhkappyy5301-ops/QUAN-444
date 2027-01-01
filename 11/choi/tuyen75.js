@@ -105,7 +105,7 @@
   if(unlocked(i))return 'Đã mở';
   if(i===8)return state.takes139+'/3 cảnh đã quay';
   if(i===9)return state.stars139+'/3 lần thức tỉnh';
-  if(i===6)return G.Q11?.rescued()?state.hong11+'/3 kèo C trở lên':'Cần cứu Bé Hồng ở dị bản';
+  if(i===6)return G.Q11?.rescued()?state.hong11+'/3 kèo C trở lên':G.Q25Campaign?.watched()?'Cần cứu Bé Hồng ở Kho Dị Bản':'Cần xong Cốt truyện trước';
   if(i===7)return state.khoi11+'/5 kèo từ hạng A'+(!trio()?' · Cần đủ Xuân Về':'');
   if(i===2)return wins()+'/'+NEED.linh+' kèo thắng';
   if(i===1)return unlocked(2)?state.scans+'/'+NEED.scans+' kèo thắng':'Cần mở Linh';

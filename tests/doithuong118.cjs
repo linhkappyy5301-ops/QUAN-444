@@ -1,4 +1,6 @@
 // node tests/doithuong118.cjs · 11.8: ba lần ghé hàng xôi rồi tối ngoài hiên phải tới trước cổng, đúng thứ tự, và không còn mày/tao giữa Duy với anh Dũng.
+// 14.4.4 đổi tuyến chính: sau cổng là regret → chosen → bản sao → Mắt Xanh; "Đợi ghe" và Ngày 29 không còn chen vào (README 14.4.4).
+// Bài này giữ cả hai đầu: tuyến chính đúng thứ tự mới, và các cảnh cũ vẫn còn nguyên, chiếu được, không đụng ví.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg'};
@@ -24,28 +26,36 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
    if(id){seen.push(id);await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(150);assert.equal(await p.evaluate(()=>Q36Canh.active),false)}
   }
   assert.deepEqual(seen,['Bốn gói','Mưa','Tên']);
-  // 11.9: sau cổng là năm mẩu Đợi ghe, mỗi mẩu đúng ngày của nó.
+  // Sau cổng: regret ngay, ba buổi sau tới chosen, tuần thứ tư mới có lời mời. Không mẩu Đợi ghe nào chen vào.
   const mvs=o=>p.evaluate(o=>{const L=Q98Save.local,s=JSON.parse(L.getItem('qt444-mvs25'));s.seen=[...new Set([...s.seen,...(o.them||[])])];delete o.them;Object.assign(s,o);L.setItem('qt444-mvs25',JSON.stringify(s))},o);
   const ten=()=>p.evaluate(()=>Q36Canh.active?document.querySelector('.canh36 .band111 b').textContent:'');
-  const doi=[];
-  for(let n=1;n<=7;n++){
-   await mvs({them:['star','argue','hien','regret','chosen','dance'],fell:true,gate:true,round:40+n,next:999,pending:'',invited:true});
-   await p.evaluate(t=>{const L=Q98Save.local;L.setItem('qt444-q25-clock-v1',JSON.stringify({v:1,turn:t,prior:0,rewinds:0,finished:false,reason:'',last:0,reset:-1}))},[20,23,31,39,47,53,54][n-1]);
-   await mo();assert.equal(await p.evaluate(()=>Q25Clock.read().turn),[20,23,31,39,47,53,54][n-1]);await p.evaluate(()=>Q25Campaign.island());await p.waitForTimeout(400);
-   const id=await ten();doi.push(id);if(id)await p.click('.canh36 [data-do=skip]');
+  const dang=()=>p.evaluate(()=>Q36Canh.active?document.querySelector('.canh36 .band111 b').textContent:Q25Lines.active||document.querySelector('#story25[open] h2')?.textContent||'');
+  const gio=t=>p.evaluate(t=>Q98Save.local.setItem('qt444-q25-clock-v1',JSON.stringify({v:1,turn:t,prior:0,rewinds:0,finished:false,reason:'',last:0,reset:-1})),t);
+  await mvs({them:['star','argue','hien','dance','fearDuy','fearDung','fearLinh','market','ferry','radio','lantern'],fell:true,gate:true,anchor:40,round:40,visit:39,next:41,pending:'regret'});
+  const sau=[];
+  for(const [n,t] of [[40,20],[41,23],[42,31],[43,39],[44,41],[45,47],[46,53]]){
+   if(n>40)await mvs({round:n,next:n});await gio(t);await mo();
+   assert.equal(await p.evaluate(()=>Q25Clock.read().turn),t);await p.evaluate(()=>Q25Campaign.island());await p.waitForTimeout(400);
+   const id=await dang();sau.push(id);
+   if(['regret','chosen'].includes(id)){await p.click('#q25lines [data-q25=skip]');await p.waitForFunction(()=>!Q25Lines.active,null,{timeout:20000})}
+   else if(id)await p.click('#story25 [data-event=b]');
   }
-  assert.deepEqual(doi,['','Một gói','Hôm qua ăn gì','Nhịp bốn','Mượn máy','Ai?','']);
-  // Ngày 29: chỉ sau lần đầu gặp Mắt Xanh; cảnh, đoạn tự cầm Duy, cảnh. Không đổi tiền, hạng hay đồ.
-  await mvs({picks:['rush'],branch:'rush',round:60});await mo();
-  const vi=()=>p.evaluate(()=>JSON.stringify([LD.coins,LD.crystals,LD.completed,LD.xp]));const truoc=await vi();
-  await p.evaluate(()=>Q25Campaign.island());await p.waitForTimeout(400);assert.equal(await ten(),'Ngày 29');
+  assert.deepEqual(sau,['regret','','','chosen','','Bản sao QUÁI! lêDUY','']);
+  // Cảnh cũ vẫn là của chủ dự án: còn đủ và chiếu được. Ngày 29 gồm cảnh, đoạn tự cầm Duy, cảnh. Không đổi tiền, hạng hay đồ.
+  const vi=()=>p.evaluate(()=>JSON.stringify([LD.coins,LD.crystals,LD.completed,LD.xp]));const truoc=await vi(),cu=[];
+  for(const id of ['n12','n16','n20','n24','n27']){assert(await p.evaluate(id=>Q36Canh.play(id,()=>{}),id),id);await p.waitForTimeout(250);cu.push(await ten());await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(120)}
+  assert.deepEqual(cu,['Một gói','Hôm qua ăn gì','Nhịp bốn','Mượn máy','Ai?']);
+  await p.evaluate(()=>Q36Canh.play('n29a',()=>Q37Ngay.play(()=>Q36Canh.play('n29b',()=>{}))));await p.waitForTimeout(300);assert.equal(await ten(),'Ngày 29');
   await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(300);
   assert.equal(await p.evaluate(()=>Q37Ngay.active&&Q25Campaign.active),true,'phải trao tay cầm');
   await p.keyboard.down('d');await p.waitForTimeout(900);await p.keyboard.up('d');assert((await p.evaluate(()=>Q37Ngay.xem.x))>.5,'phải chạy được');
   if(process.env.DAI)await p.waitForFunction(()=>!Q37Ngay.active,null,{timeout:120000});else await p.click('.canh37 [data-do=skip]');
   await p.waitForTimeout(300);assert.equal(await ten(),'Ngày 29');await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(200);
   assert.equal(await vi(),truoc);assert.equal(await p.evaluate(()=>Q25Campaign.active),false);
-  await mo();await p.evaluate(()=>Q25Campaign.island());await p.waitForTimeout(400);assert.equal(await ten(),'','Ngày 29 chỉ chiếu một lần');
+  // Xong nhánh đầu thì về đảo yên, không bị kéo vào Ngày 29; sổ truyện mời thử nhánh còn lại.
+  await mvs({copy:true,picks:['rush'],branch:'rush',round:60});await mo();
+  await p.evaluate(()=>Q25Campaign.island());await p.waitForTimeout(400);assert.equal(await dang(),'');
+  assert.deepEqual(await p.evaluate(()=>{const p=Q25Campaign.plan();return [p.id,p.cta,p.left]}),['set','Thử nhánh còn lại',0]);
   // 12.0: giữ nguyên chọn nhánh → đánh → đủ bộ → đánh lại → kết thật. Kết thật nay là các cảnh mới, đúng thứ tự.
   await mvs({won:true,final:1,picks:['rush','hold'],pending:''});await mo();
   const ket=[];await p.evaluate(()=>Q25Campaign.island());
@@ -59,9 +69,9 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   // Sao băng: hai cảnh nối nhau rồi mới trả lại trận.
   await mo();await p.evaluate(()=>{window.__s=0;Q14Fall.start(()=>window.__s++,{standalone:true})});await p.waitForTimeout(300);assert.equal(await ten(),'Sao Băng Xé Trời');await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(300);
   assert.equal(await ten(),'Sau cửa sắt');assert.equal(await p.evaluate(()=>window.__s),0);await p.click('.canh36 [data-do=skip]');await p.waitForTimeout(200);assert.equal(await p.evaluate(()=>window.__s),1);
-  // Mở màn rồi mới tới bến ghe.
+  // Người mới vào thẳng bến ghe, không còn đoạn nhìn trước Ngày 29.
   const q=await(await b.newContext({viewport:{width:1100,height:620}})).newPage();q.on('pageerror',e=>errors.push(e.message));await q.goto('http://localhost:'+srv.address().port+'/11/index.html?khach');await q.waitForFunction(()=>globalThis.Q36Canh&&globalThis.Q30Coach,null,{timeout:60000});await q.waitForTimeout(900);
-  await q.evaluate(()=>{Q14Story.begin(()=>{})});await q.waitForTimeout(300);assert.equal(await q.evaluate(()=>Q36Canh.active),true,'mở màn');await q.click('.canh36 [data-do=skip]');await q.waitForTimeout(300);assert.equal(await q.evaluate(()=>Q25Lines.active),'boat');await q.close();
-  assert.deepEqual(errors,[]);console.log('cốt truyện 12.0 ✓');
+  await q.evaluate(()=>{Q14Story.begin(()=>{})});await q.waitForTimeout(300);assert.deepEqual(await q.evaluate(()=>[Q36Canh.active,Q25Lines.active]),[false,'boat'],'mở màn là bến ghe');await q.close();
+  assert.deepEqual(errors,[]);console.log('cốt truyện đời thường ✓');
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
