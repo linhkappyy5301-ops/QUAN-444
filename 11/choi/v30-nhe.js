@@ -88,7 +88,7 @@
  // Bảng báo đang hiện hay không: đánh dấu bằng lớp thay vì để CSS đọc chữ trong thuộc tính style.
  D.addEventListener('DOMContentLoaded',()=>{const b=D.getElementById('notice');if(!b)return;const f=()=>b.classList.toggle('hien38',b.style.opacity==='1');new MutationObserver(f).observe(b,{attributes:true,attributeFilter:['style']});f()});
 
- // 14.8.0 · Nhịp và độ rung dùng chung cho mọi chế độ.
+ // 14.9.0 · Nhịp và độ rung dùng chung cho mọi chế độ.
  // Safari làm tròn mốc giờ về 1 ms, nên khung 16,67 ms báo thành 16 hoặc 17: vòng mô phỏng lúc đứng lúc nhảy hai
  // bước. Lệch dưới 1,6 ms so với bội của 1/120 giây thì coi là đúng nhịp.
  G.Q38Nhip=d=>{const k=Math.round(d*120);return k>0&&Math.abs(d-k/120)<.0016?k/120:d};

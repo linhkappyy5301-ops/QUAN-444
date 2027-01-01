@@ -41,7 +41,7 @@
   gay:n=>['Nó tự bắn trúng đồ rồi nó bay.','Tui đứng trên gác, thấy hết.'],
   trum:n=>['Con trùm bị giật dựng tóc.','Nó có tóc hả?']}}
  const WEIGHT={loa:1,nuocdien:2,ga3:3,gay:4,day:5,phao:6,trum:7,karaoke:8};
- let seed=1,run=null,things=[],pools=[],shocks=[],booms=[],lastSet=-1,wasAttack=0,best=null,now=0;
+ let seed=1,run=null,things=[],pools=[],shocks=[],booms=[],lastSet=-1,wasAttack=0,best=null,now=0,blasts=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  function ordinary(){
   const s=Q4.spec,c=ldContract;
@@ -122,7 +122,7 @@
   for(const b of things)if(b!==o&&b.state==='yen'&&(dist(b,o)<N.shock||live.some(p=>dist(p,b)<p.r)))b.arm=.16;
  }
  function boom(o){
-  o.state='het';booms.push({x:o.x,y:o.y,t:0});
+  o.state='het';booms.push({x:o.x,y:o.y,t:0});blasts++;
   const song=listening(),hit=foes().filter(e=>dist(e,o)<N.blast+(e===boss?34:0)&&visible(o,e));
   const dance=song?hit.filter(e=>dist(e,song)<115).length:0;
   for(const e of hit){
@@ -282,13 +282,13 @@
    });
   }
   for(const s of shocks)if(s.t<.55)add(s.x,s.y,()=>{
-   const a=pr(s.x,s.y,38);ctx.save();ctx.globalAlpha=min(1,(.55-s.t)*5);
+   const a=pr(s.x,s.y,38);G.QHat1490?.glow(ctx,a[0],a[1],120,'#a6ff8a',calm?.3:.34+.16*sin(t*60));for(const p of s.live){const q=pr(p.x,p.y);G.QHat1490?.glow(ctx,q[0],q[1],p.r*1.25,'#a6ff8a',.34)}ctx.save();ctx.globalAlpha=min(1,(.55-s.t)*5);
    s.live.forEach((p,i)=>{const q=pr(p.x,p.y);bolt(a[0],a[1],q[0],q[1],beat+i);for(let k=0;k<5;k++){const u=k/5*TAU+beat*.7;bolt(q[0],q[1],q[0]+cos(u)*p.r*.9,q[1]+sin(u)*p.r*.55,beat+k*3)}});
    s.hit.slice(0,7).forEach((e,i)=>{const q=pr(e.x,e.y,28);if(!s.live.length)bolt(a[0],a[1],q[0],q[1],beat+i*2);else bolt(q[0],q[1]+28,q[0],q[1]-20,beat+i*2)});
    ctx.restore();
   });
   for(const b of booms)add(b.x-IY*30,b.y+IX*30,()=>{
-   const [x,y]=pr(b.x,b.y,24),u=b.t/.8;ctx.save();
+   const [x,y]=pr(b.x,b.y,24),u=b.t/.8;if(u<.5)G.QHat1490?.glow(ctx,x,y,210,'#ff9a45',.8*(1-u*2));ctx.save();
    if(u>.16){ctx.globalAlpha=max(0,1-(u-.16)/.84);put(star(1),x,y-26*u,0,.62+.5*u)}
    if(u<.34){ctx.globalAlpha=1-u/.34*.5;put(star(0),x,y,.1,.5+.55*min(1,u*6))}
    ctx.restore();
@@ -345,5 +345,5 @@
  const receipt=()=>{const b=best;if(!b)return '';const t=TIPS.find(x=>x[0]===b.id);return t[1]+(b.n>1?' ×'+b.n:'')};
  Q4.onEnter.push(enter);
  G.QHem1480=Object.freeze({draw,street,page,receipt,settle,enter,trigger:(k,by='ta')=>trigger(things.find(o=>o.kind===k&&o.state==='yen'),by,player),
-  get things(){return things},get pools(){return pools},get tips(){return book.tips.slice()},get feat(){return book.feat},get best(){return best},KEY,total:TIPS.length});
+  get things(){return things},get pools(){return pools},get tips(){return book.tips.slice()},get feat(){return book.feat},get booms(){return blasts},get best(){return best},KEY,total:TIPS.length});
 })();

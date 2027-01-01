@@ -1,4 +1,4 @@
-// 14.8.0 · Chuyện riêng của điện thoại: vuốt mép, âm thanh ngủ quên, tắt tiếng,
+// 14.9.0 · Chuyện riêng của điện thoại: vuốt mép, âm thanh ngủ quên, tắt tiếng,
 // màn hình tự tắt và giữ chỗ lưu. Không đụng luật chơi hay số liệu nào.
 (()=>{
  'use strict';

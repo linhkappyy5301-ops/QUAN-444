@@ -67,3 +67,9 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - Street gossip: two unnamed residents tell the best moment of the last hunt once (`street`). Lines are in `TALK`. Key `qt444-hem-vu-khi-v1`.
 - `tay-cam1480.js`: `targets()` prefers the side the stick points to (order only); support taps are buffered 0.22 s.
 - No new sound: the owner has not asked for combat sounds.
+
+## 14.9.0 from the owner's 20-repo list (1 Jan 2027)
+- Decisions per repo: `docs/GITHUB-20.md`. No library was added and no code copied. Do not port the game to a 3D engine.
+- `tests/bot-choi.cjs` plays real hunts without cheats. Use it to check balance before and after changing combat numbers.
+- `hat1490.js` draws all combat particles from one baked sheet (count and motion unchanged) plus a small glow for blasts and arcs.
+- `nhac-tran1490.js`: the playing song goes through the speaker, dips after a blast, and turns dull below 25% HP. It adds no sound of its own.

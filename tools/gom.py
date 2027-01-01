@@ -14,11 +14,11 @@ ma=lambda s:hashlib.sha256(s.encode()).hexdigest()[:10]
 def diban(t,archive=True):
     for d in BO if archive else []:
         t,n=re.subn(r'<script src="%s\.js[^>]*></script>\n?'%re.escape(d),'',t);assert n==1,d
-    t,n=re.subn(r'(<script src="v10-preview\.js[^>]*></script>)',r'<script src="v31-bong.js?v=1480"></script>\1<script src="v33-lenh.js?v=115"></script>',t);assert n==1
+    t,n=re.subn(r'(<script src="v10-preview\.js[^>]*></script>)',r'<script src="v31-bong.js?v=1490"></script>\1<script src="v33-lenh.js?v=115"></script>',t);assert n==1
     t=re.sub(r'<link rel="canonical"[^>]*>','<meta name="robots" content="noindex">',t,count=1)
     t=re.sub(r'<link rel="manifest"[^>]*>','',t)
     a='</body></html>';assert a in t
-    return t.replace(a,'<script src="v33-diban.js?v=1480"></script><script src="mat-xanh1476.js?v=1480"></script>'+a)
+    return t.replace(a,'<script src="v33-diban.js?v=1490"></script><script src="mat-xanh1476.js?v=1490"></script>'+a)
 def bop(code):
     """Bỏ ghi chú, khoảng trắng. Không nén logic, không đổi tên."""
     js="""const {minify}=require('terser');let s='';process.stdin.on('data',d=>s+=d).on('end',async()=>{const o=JSON.parse(s);for(const k in o)o[k]=(await minify({[k]:o[k]},{compress:false,mangle:false,format:{semicolons:true}})).code;process.stdout.write(JSON.stringify(o))})"""
