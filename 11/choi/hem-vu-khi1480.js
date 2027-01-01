@@ -77,7 +77,8 @@
     if(free(x,y,mid?100:150))at={x,y};
    }
    if(!at)continue;
-   mid??=at;things.push({kind,...at,id:things.length,state:'yen',t:0,seen:0,vx:0,vy:0,spin:0,phase:rnd()*6});if(gift&&j0===set.length-1){things.at(-1).gui=true;G.QQuan1500.take()}
+   const gifted=!!gift&&j0===set.length-1;if(gifted&&!G.QQuan1500.take())continue;
+   mid??=at;things.push({kind,...at,id:things.length,state:'yen',t:0,seen:0,vx:0,vy:0,spin:0,phase:rnd()*6});if(gifted)things.at(-1).gui=true;
   }
  }
  const alive=e=>e&&!e.dead&&e.hp>0&&!e.hide&&!e.c80?.buried&&!(e.lwSpawn>0);

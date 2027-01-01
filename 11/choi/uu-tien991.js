@@ -6,6 +6,11 @@
  const words={win:'kèo thắng',kill:'dị thể',gem:'tiêu bản',scan:'mẫu',mark:'quái còn dấu',skill:'chiêu tốn EN'};
  const fate='thien-menh-anh-hung',doom='khong-ngay-tro-ve';
  const jet='en-sieu-thanh',duel=id=>id===fate||id===doom||id===jet;
+ // Guide to a currently usable source of money, never change the route's pay.
+ const money=n=>G.QTien999?.balance?.(n)??n+' xu';
+ const cashRoute=()=>G.QQuan1500?.ready?['quan992','Mở sạp','Bán đồ nghề đã nhặt.']:
+  G.QBike99?.owned?.()?['rice992','Giao cơm','Giao cơm để kiếm thêm.']:
+  ['mission','Nhận kèo săn','Săn quái để kiếm xu và đồ nghề.'];
  // Every destination opens a preview. Even on the loss screen the player
  // still decides whether to spend a turn, pay crystals, or change a branch.
  function follow(task){
@@ -20,11 +25,15 @@
    if(task.action==='armour993')G.QHard991.set(true);
    return true;
   }
-  if(!['tree992','forge992','mine992','rice992'].includes(task.action))return false;
+  if(!['tree992','forge992','mine992','rice992','photo992','bike992','quan992'].includes(task.action))return false;
   const island=document.getElementById('life72');
   if(!island?.open||!island.querySelector('.home86'))return false;
-  if(task.action==='mine992'||task.action==='rice992'){
-   if(!life.work992?.(task.action==='mine992'?1:2))island.querySelector('[data-life=mission]')?.click();
+  if(task.action==='bike992'||task.action==='quan992'){
+   const state=life.read();if(mode!=='menu'||state.run||state.dig85||state.slot>=14)return false;
+   island.querySelector('[data-life=exit]')?.click();
+   if(!G.QDo99?.enter(true,task.action==='bike992'?'activity-bike':'activity-quan'))life.open(true);
+  }else if(['mine992','rice992','photo992'].includes(task.action)){
+   if(!life.work992?.(task.action==='photo992'?0:task.action==='mine992'?1:2))island.querySelector('[data-life=mission]')?.click();
   }else{
    if(G.Q16Forge)return G.Q16Forge.open(role,task.action==='tree992'?'tree':'stats');
    island.querySelector('[data-life=hq]')?.click();
@@ -50,8 +59,8 @@
    'Còn '+(paid-level)+' tầng đã luyện. Chọn một nhánh cho mỗi tầng, miễn phí.',true);
   const gems=(forge?stats.crystals:skill.COST[n])-LD.crystals;
   if(gems>0)return plan('mission','Nhận kèo săn','Thiếu '+gems+' tiêu bản. Săn quái và nhặt mẫu để luyện chiêu.');
-  if(forge&&LD.coins<stats.coins)return plan('rice992','Giao cơm','Thiếu '+(stats.coins-LD.coins)+' xu để nâng chỉ số cho '+name+'. Nhận kèo để kiếm nhanh, giao cơm cũng có tiền.');
-  if(forge)return plan('forge992','Nâng chỉ số','Dùng '+stats.coins+' xu và '+stats.crystals+' tiêu bản. '+G.Q999.gainText(i)+'.',true);
+  if(forge&&LD.coins<stats.coins){const [action,cta,why]=cashRoute();return plan(action,cta,'Thiếu '+money(stats.coins-LD.coins)+' để nâng chỉ số cho '+name+'. '+why);}
+  if(forge)return plan('forge992','Nâng chỉ số','Dùng '+money(stats.coins)+' và '+stats.crystals+' tiêu bản. '+G.Q999.gainText(i)+'.',true);
   return plan('tree992','Luyện chiêu','Đủ '+skill.COST[n]+' tiêu bản. Chọn một trong hai nhánh ở tầng '+(n+1)+'. Đổi nhánh ở Xưởng Sắt miễn phí.',true);
  }
  // Story first. While a chapter is still days away the same card trains the crew
@@ -189,12 +198,15 @@
     advice='Cho QUÁI! lêDUY dẫn đội thắng thêm '+remaining(id)+' kèo.'+(pendingScan?' Mỗi kèo đánh trúng quái hoặc nhặt vật chứng để rủ luôn Dũng.':!owned(2)?' Đủ 2 kèo thắng, Linh sẽ vào đội.':!P.skin('qua-tai')?' Hóa quái trước khi hạ địch để tiến tới Quá Tải.':'');
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
-    const rice=owned(1)&&!P.skin('dung-hao');
-    action='rice992';cta='Giao cơm';
-    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(rice?' Giao cơm để tích cả Há Cảo.':' Hồ sơ săn ảnh và ca giao cơm trong phố đều tính.');
+    const bike=!!G.QBike99?.owned?.(),rice=bike&&owned(1)&&!P.skin('dung-hao');
+    action=bike?'rice992':'photo992';cta=bike?'Giao cơm':'Săn ảnh';
+    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(rice?' Giao cơm để tích cả Há Cảo.':bike?' Hồ sơ săn ảnh và ca giao cơm đều tính.':' Chưa có xe: nộp ảnh dị thể để tiến tới Hip Hop.');
    }else if(id==='dung-hao'){
-    action='rice992';cta='Giao cơm';
-    advice='Giao cơm thành công thêm '+remaining(id)+' chuyến.'+(!P.skin('hip-hop')?' Mỗi chuyến cũng tính cho Hip Hop.':'');
+    const bike=!!G.QBike99?.owned?.(),quote=G.QBike99?.price?.()??Infinity,afford=LD.coins>=quote;
+    const route=cashRoute();
+    action=bike?'rice992':afford?'bike992':route[0];cta=bike?'Giao cơm':afford?'Xem xe máy':route[1];
+    advice='Giao cơm thành công thêm '+remaining(id)+' chuyến.'+(!P.skin('hip-hop')?' Mỗi chuyến cũng tính cho Hip Hop.':'')+
+     (bike?'':afford?' Có đủ xu để xem mua xe máy.':' Cần xe máy trước. '+route[2]);
    }else if(id==='dung-long'&&!owned(4)&&!summonBlocked){
     advice='Dũng dẫn đội, hạ quái còn dấu. Dùng Triệu hồi rồi thắng để rủ thêm Khang.';
    }else if(duel(id)){
@@ -230,10 +242,11 @@
    const i=lacking.find(j=>blocked.has(j))??(lacking.includes(lead)?lead:lacking[0]);
    const short=P.state.done<=P.used,missing=Math.max(0,P.price-LD.coins);
    const task=P.rows().some(r=>!r.done)?'day':P.weekRows().some(r=>!r.done)?'week':null;
+   const route=cashRoute();
    if(!short||task)add(blocked.has(i)?101:68,'skill-'+i,'Chiêu thứ hai · '+cast[i],
-    short?'Thiếu 1 việc':'Thiếu '+missing+' xu',
-    (short?'Hoàn thành một việc '+(task==='day'?'ngày':'tuần')+'. ':'')+(missing?'Cần thêm '+missing+' xu. ':'')+
-    'Đủ điều kiện thì vào Xưởng Sắt → Nâng chiêu của '+cast[i]+' để mở ô thứ hai.',short?task:'rice992',short?'Xem nhiệm vụ':'Giao cơm',i);
+    short?'Thiếu 1 việc':'Thiếu '+money(missing),
+    (short?'Hoàn thành một việc '+(task==='day'?'ngày':'tuần')+'. ':'')+(missing?'Cần thêm '+money(missing)+'. ':'')+
+    'Đủ điều kiện thì vào Xưởng Sắt → Nâng chiêu của '+cast[i]+' để mở ô thứ hai.',short?task:route[0],short?'Xem nhiệm vụ':route[1],i);
   }
   for(const [id,target] of Object.entries(P.hunts)){
    if(P.got(id)||cap<({hoa:1,meteor:2}[id]??6))continue;

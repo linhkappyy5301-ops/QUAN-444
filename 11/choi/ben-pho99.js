@@ -1231,7 +1231,7 @@ function actor(kind,p,h,dir,action='idle',u=0,lev=0,index=0){
 // Use Quận 444's selected character, costume and joint rigs. World-space
 // distance drives the same heel cycle in both the body and its reflection.
 // Q73Rig applies the individual Epic ratio to the 136-unit street camera.
-const streetHeight=i=>[136,132,130,136,139,136,136,136,136,136][i]??128;
+const streetHeight=i=>window.QTiLe999?.fieldHeight(136,i)??([136,132,130,136,139,136,136,136,136,136][i]??128);
 function drawLeader(c,kind,x,y,h,dir,tick,action){
  const i=hero.id??0, skins=window.Q444Skins;
  const skin=([skins?.current,skins?.currentDung,skins?.currentLinh][i]||'original');

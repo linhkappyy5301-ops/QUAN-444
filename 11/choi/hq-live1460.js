@@ -65,7 +65,7 @@ function paintMachine(a,t){
 }
 function eligible(item){
  const {i,pic,b}=item,e=ids[i];
- return !!(e&&b.isConnected&&pic.isConnected&&b.querySelector('img')===pic&&!b.classList.contains('locked78')&&(G.Q16Skins?.current(i)||'original')==='original'&&pic.src.includes(nativeURL(e.name))&&pic.complete&&pic.naturalWidth&&G.Q15Team?.available({i,evo:false,skin:'original'}));
+ return !!(e&&b.isConnected&&pic.isConnected&&b.querySelector('img')===pic&&!b.classList.contains('locked78')&&(G.Q16Skins?.current(i)||'original')==='original'&&(pic.src.includes(nativeURL(e.name))||i===0&&G.QTiLe999?.nativeDuy(pic))&&pic.complete&&pic.naturalWidth&&G.Q15Team?.available({i,evo:false,skin:'original'}));
 }
 function paintActor(item,t){
  if(!eligible(item)){item.cv.style.visibility='hidden';item.pic.style.visibility=item.visibility;return false}
@@ -76,7 +76,7 @@ function paintActor(item,t){
  // Canvas retains just 4px bleed above/below for native breathing.
  const w=Math.round(width*dpr),h=Math.round((height+2*extra)*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  cv.style.left=(r.left-parent.left)+'px';cv.style.top=(r.top-parent.top-extra)+'px';cv.style.width=width+'px';cv.style.height=(height+2*extra)+'px';
- const c=cv.getContext('2d'),k=Math.min(width/iw,height/ih),drawingH=ih*k,foot=extra+height,face=(getComputedStyle(pic).scale||'').trim().startsWith('-')?-1:1,x=width*.5+face*ids[i].anchor*k;
+ const c=cv.getContext('2d'),k=Math.min(width/iw,height/ih),drawingH=ih*k,foot=extra+height,face=(getComputedStyle(pic).scale||'').trim().startsWith('-')?-1:1,x=width*.5+face*(G.QTiLe999?.nativeAxis(pic)??ids[i].anchor)*k;
  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,width,height+2*extra);
  // Feet stay on the exact original sole anchor, local soft contact only.
  c.save();const ry=Math.max(1.2,drawingH*.012),rx=Math.max(3,drawingH*.12);c.translate(width*.5,foot-.4);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#0b0807b3');g.addColorStop(1,'#0b080700');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();

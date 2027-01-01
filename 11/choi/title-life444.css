@@ -1,14 +1,17 @@
 /* Native v12 die-cut title and contract dossier materials; layout only. */
 @layer readable444 {
- html body #app #overlay #titleScreen.fieldMenu444 #nav57>:is(#arena999Open,#life72Open),html body #app #overlay #titleScreen.fieldMenu444 #skip27{display:none!important;visibility:hidden!important}
- html.preview10[data-masters] body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57{width:min(164px,41vw)!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(4,44px)!important;grid-auto-rows:auto!important;gap:3px!important;overflow:visible!important;container-type:inline-size!important}
+ html body #app #overlay #titleScreen.fieldMenu444 #nav57>#life72Open,html body #app #overlay #titleScreen.fieldMenu444 #skip27{display:none!important;visibility:hidden!important}
+ html.preview10[data-masters] body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57{width:min(164px,41vw)!important;display:grid!important;grid-template-columns:1fr!important;grid-template-rows:repeat(5,44px)!important;grid-auto-rows:auto!important;gap:3px!important;overflow:visible!important;container-type:inline-size!important}
  html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444{display:flex!important;position:relative!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;white-space:nowrap!important;letter-spacing:.007em!important;padding:0 4% 0 19%!important;gap:0!important;width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;background:var(--q12-iron)!important;border:none!important;border-left:3px solid var(--q12-seam)!important;box-shadow:none!important;border-radius:0!important;clip-path:var(--q12-brush)!important;text-shadow:none!important;filter:none!important;font:500 clamp(11px,3.5vw,14px)/1.12 BangDo444,sans-serif!important;color:var(--q12-paper)!important;touch-action:manipulation;translate:none!important;transform:none!important}
  html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444::before,html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444::after{content:none!important;display:none!important}
  html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 #start.fieldChoice444{background:var(--q12-paint)!important;border-left-color:#edb469!important}
  html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .brand12{position:absolute!important;inset:auto auto auto 3.7%!important;width:12%!important;height:auto!important;max-height:75%!important;display:block!important;flex:none!important;color:var(--q12-paper)!important;pointer-events:none;transform:rotate(-6deg)!important}
  .fieldSides444{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;min-width:0}
  html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 .fieldSides444 button.fieldChoice444{padding:0 3px!important;justify-content:center!important;font-size:clamp(10px,3.15vw,12px)!important}
- .fieldLabel444{font:inherit;line-height:1.1;max-width:100%;pointer-events:none}
+ .fieldLabel444{font:inherit;line-height:1.17;min-width:0;max-width:100%;pointer-events:none;white-space:normal;overflow-wrap:normal;text-align:inherit}
+ @media(max-width:340px){html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444{font-size:clamp(10.5px,3.35vw,12px)!important}}
+ @media(max-height:390px) and (orientation:landscape){html.preview10[data-masters] body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57{grid-template-rows:repeat(5,minmax(36px,10.3dvh))!important}html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444{height:auto!important;min-height:36px!important}}
+
  html body:not(.keyboard59) #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:focus-visible{outline:none!important}
  html body.keyboard59 #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:focus-visible{background:var(--q12-paint)!important;border-left-color:#edb469!important;box-shadow:inset 3px 0 #ffefba!important;outline:1px solid #ffe2a0!important;outline-offset:-3px!important}
  @media(hover:hover){html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:hover{background:var(--q12-paint)!important;border-left-color:#edb469!important}}
@@ -73,4 +76,29 @@
  @media(max-width:350px){
   html body #app #overlay #dialog #hqDock78.tidy78 .more78 button#hqSkin{width:100%!important;padding:3px 7px!important}
  }
+}
+
+/* A cancellable network load, not an extra navigation screen. */
+#activityDirect1504{box-sizing:border-box;width:min(300px,88vw);max-width:100%;padding:20px;margin:auto;color:var(--q12-paper,#f5e0b4);background:var(--q12-dark,#17251c);border:2px solid var(--q12-seam,#8a754c);font:500 17px/1.35 BangDo444,sans-serif;text-align:center}
+#activityDirect1504 p{margin:0 0 12px;overflow-wrap:anywhere}
+#activityDirect1504 button{box-sizing:border-box;max-width:100%;min-height:44px;padding:6px 12px;font:inherit;white-space:normal}
+
+/* Work dossiers: show real payout and its use without shrinking below readable text. */
+@layer readable444 {
+ html body #app #overlay #dialog.ldBoard #jobsDesk444 .ldContractGrid .mission60[data-print] {
+   height:auto!important;max-height:none!important;min-height:150px!important;grid-template-rows:auto!important;align-items:stretch!important;
+ }
+ html body #app #overlay #dialog.ldBoard #jobsDesk444 .mission60 .info60 {
+   height:auto!important;max-height:none!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:4px!important;overflow:visible!important;
+ }
+ #jobsDesk444 .jobValue1504 {display:grid;gap:3px;text-align:left;min-width:0;max-width:100%;white-space:normal;font:500 clamp(13px,3.25vw,15px)/1.35 BangDo444,sans-serif;color:#392519;letter-spacing:0;overflow-wrap:break-word}
+ #jobsDesk444 .jobValue1504>span {display:block;min-width:0;max-width:100%;white-space:normal}
+ #jobsDesk444 .jobValue1504 b {color:#752514;font-weight:700;font-size:inherit}
+ @media(max-width:550px){html body #app #overlay #dialog.ldBoard #jobsDesk444 .mission60[data-print]{min-height:144px!important}}
+}
+
+/* This job list scrolls rather than being shrunk by the generic dialog fitter. */
+@layer qmenu1464 {
+ html body #app #overlay #dialog.ldBoard:has(#jobsDesk444) {max-height:96dvh!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain}
+ html body #app #overlay #dialog.ldBoard #jobsDesk444 .jobsMast444{position:sticky;top:0;z-index:2}
 }

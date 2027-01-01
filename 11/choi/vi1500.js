@@ -7,8 +7,18 @@
  const count=n=>natural(n)?n:0;
  function check(ok){if(!ok)throw Error('Chưa thể đồng bộ ví. Mở lại từ Đảo 08.')}
  function add(a,b){check(natural(a)&&natural(b)&&natural(a+b));return a+b}
+ // Research receipts are evidence of real accepted photographs, not kills,
+ // and mint at most one specimen per ordinary species in this isolated pilot.
+ const nurseryRoutes=Object.freeze({'cua-kim-sat':'research-cua1504','ma-ao-mua':'research-mua1504'});
+ function photoSample(id,w){
+  if(G.Q444Trial!=='gardenflow1504'||!Object.hasOwn(nurseryRoutes,id))return 0;
+  const r=w?.review444?.photo?.receipts?.['photo444/'+id+'/nursery1504'];
+  return r?.event==='photo.nursery'&&r.subject===id&&r.rare===true&&r.route===nurseryRoutes[id]&&
+   typeof r.mission==='string'&&/^nursery1504-[0-9a-f]+-\d+$/.test(r.mission)&&typeof r.proof==='string'&&r.proof.length>0?1:0;
+ }
+ const photoSampleIds=w=>Object.keys(nurseryRoutes).filter(id=>photoSample(id,w));
  function available(id,found,w){
-  const total=add(count(found),count(w?.tbc1500?.samples?.[id]));
+  const total=add(add(count(found),count(w?.tbc1500?.samples?.[id])),photoSample(id,w));
   return Math.max(0,total-count(w?.specimenSpent?.[id]));
  }
  function split(s){
@@ -45,7 +55,7 @@
   const imported=importCards(w,store);
   const t=w.tbc1500||{v:1,samples:{}};
   let state=t.cards||split(make()),samples=t.samples||{},spent=w.specimenSpent||{};
-  const stock=()=>Object.fromEntries(ids.map(id=>[id,available(id,found[id],{specimenSpent:spent,tbc1500:{samples}})]));
+  const stock=()=>Object.fromEntries(ids.map(id=>[id,available(id,found[id],{specimenSpent:spent,tbc1500:{samples},review444:w.review444})]));
   function current(){return store.getItem(main)===base&&store.getItem(album)===book}
   function commit(data){
    const raw=JSON.stringify(data);
@@ -77,5 +87,5 @@
   }
   return Object.freeze({read,save,current,hunts:()=>w.tbcA144||null});
  }
- G.QVi1500=Object.freeze({open,importCards,available,main,album,old});
+ G.QVi1500=Object.freeze({open,importCards,available,photoSample,photoSampleIds,main,album,old});
 })(globalThis);

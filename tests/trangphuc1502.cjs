@@ -94,7 +94,13 @@ const suits=[jacket,'rap-deo-vai','dieu-ca-nguoc-gio','thien-dieu-xuan-ve','tiet
    const from=street?'phố':'menu',label=from+' · '+i+' · '+id;
    const old=await profile();
    await p.evaluate(()=>window.traceFarm={player:[],visitor:[]});
-   if(street)assert.equal(await p.evaluate(()=>QDo99.enter(false,'activity-lab')),true,'từ phố đến khu ươm');
+   if(street){
+    // The actual city atlas still supports returning to the street. The
+    // activity-lab shortcut from the title/island now bypasses it entirely.
+    assert.equal(await p.evaluate(()=>{Q98Save.local.setItem('qt444-chuyendo99',JSON.stringify({stage:7,area:1,x:-870,z:24,dir:1,started:true}));return QDo99.enter(false)}),true,'vào phố');
+    await p.waitForFunction(()=>QDo99.active&&QDo99.state.view==='walk');
+    await p.tap('#doMap');await p.tap('#doPaper [data-do="lab444"]');
+   }
    else await p.tap('#gardenTitle444');
    await p.waitForSelector('#ben444[open] .beds444');
    await p.waitForFunction(i=>traceFarm.ink&&traceFarm.player.length>=3&&(i===1||traceFarm.visitor.length>0),i,{timeout:15000});

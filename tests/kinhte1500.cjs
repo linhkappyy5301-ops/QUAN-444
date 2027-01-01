@@ -83,6 +83,7 @@ const srv=http.createServer((req,res)=>{
   // Hồ sơ trước bản cập nhật không có dấu hạng trên hàng, giữ đủ đồ, ảnh và tiền.
   await p.evaluate(()=>{
    Q98Save.local.setItem(QQuan1500.KEY,JSON.stringify({co:[2,3,0,4],anh:{'ma-lon':2}}));
+   delete LD.sapNghe1500; // Replay a genuine pre-migration save.
    Object.assign(LD,{coins:311000,crystals:140});ldSave();
   });
   await restart();assert.deepEqual(await wallet(),[311000,140,6]);

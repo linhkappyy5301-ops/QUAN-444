@@ -30,10 +30,11 @@ async function check(browser,slow){
  const p=await ctx.newPage(),err=[];
  p.on('pageerror',e=>err.push(e.message));
  const tap=s=>p.locator(s).tap({timeout:10000});
- let release,requested=false;
+ let release,requestSeen,requested=false;
+ const humanRequest=new Promise(r=>requestSeen=r);
  const gate=new Promise(r=>release=r);
  try{
-  if(slow)await p.route('**/v19/human.png*',async r=>{requested=true;await gate;await r.continue()});
+  if(slow)await p.route('**/v19/human.png*',async r=>{requested=true;requestSeen();await gate;await r.continue()});
   await p.goto('http://127.0.0.1:'+server.address().port+'/'+entry+'?khach=1',{waitUntil:'domcontentloaded'});
   await ready(p);
   await p.evaluate(()=>{
@@ -46,6 +47,10 @@ async function check(browser,slow){
   if(await p.locator('#chi30 [data-c30=off]').isVisible())await tap('#chi30 [data-c30=off]');
   if(slow){
    await p.waitForFunction(()=>!!window.Q19Press?.portrait(0,'hac-hoa',true));
+   // Promote the deferred human sheet and wait for actual interception,
+   // rather than assuming it was requested before the monster.
+   await p.evaluate(()=>{void Q19Press.portrait(0,'hac-hoa',false)});
+   let timer;try{await Promise.race([humanRequest,new Promise((_,reject)=>timer=setTimeout(()=>reject(Error('Không tải ảnh dạng người')),10000))])}finally{clearTimeout(timer)}
    assert.ok(requested,'Chưa giữ được ảnh dạng người');
    assert.ok(await p.evaluate(()=>Q444Skins.set('hac-hoa')));
   }else await p.evaluate(async()=>{await QTeamMotion1403.ready});

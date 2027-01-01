@@ -160,8 +160,8 @@
   // Đồ nghề chế từ quái vừa hạ: mở sạp ngay từ đây, đóng lại vẫn còn bảng kết quả.
   const nau=G.QQuan1500?.receipt();
   if(nau){
-   const b=D.createElement('button');b.type='button';b.className='quan1500nut';b.innerHTML='<b>+'+nau.n+' đồ nghề</b><span>'+(G.QQuan1500.ready?'Mở sạp ›':'Cần '+G.QQuan1500.N.least+' món để mở sạp')+'</span>';
-   b.disabled=!G.QQuan1500.ready;b.onclick=()=>G.QQuan1500.enter(()=>{b.disabled=!G.QQuan1500.ready;b.querySelector('span').textContent=G.QQuan1500.ready?'Mở sạp ›':'Đã dọn sạp'});
+   const b=D.createElement('button');b.type='button';b.className='quan1500nut';b.innerHTML='<b>+'+nau.n+' đồ nghề</b><span>'+(G.QQuan1500.ready?'Bán lấy xu · mở sạp ›':'Cần '+G.QQuan1500.N.least+' món để mở sạp')+'</span>';
+   b.disabled=!G.QQuan1500.ready;b.onclick=()=>G.QQuan1500.enter(()=>{b.disabled=!G.QQuan1500.ready;b.querySelector('span').textContent=G.QQuan1500.ready?'Bán lấy xu · mở sạp ›':'Đã dọn sạp'});
    receipt.append(b);
   }
   rewardUse444(receipt,receipt.querySelector('.loot143'),r,state,!!rewardPet||dragon,ldContract);

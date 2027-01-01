@@ -56,9 +56,16 @@ if(typeof actor57==='function'){
 
 // ---------- Ảnh đứng trên giao diện ----------
 const SEL='#room57 .mate57 img,img#figure72,img#doi75Figure';
-const cache=new Map();
+// Same visual standing unit everywhere people are compared. Crown/prop height
+// is not an extra centimetre of the wearer's body. Never use this for hitboxes.
+const crownInset={'dung-hao':.055,'rap-deo-vai':.09,'dieu-ca-nguoc-gio':.042,'ben-cang':.054,'lan-go-cua':.044};
+const standRatio=(i,id='original')=>(RATIO[i]??1)*.96/(1-(crownInset[id]??.04));
+// Native guest/epic renderers take the reference height and apply their
+// own body/form scale (child, 1m80, U Nhi/An, 2m slime). Do not double-count.
+const fieldHeight=(unit,i)=>unit*(i<6?(RATIO[i]??1):1);
+const cache=new Map(),plateSource=new WeakMap(),nativeMeta=new WeakMap();
 function bounds(im){
- const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;
+ const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,c=document.createElement('canvas');c.width=w;c.height=h;
  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
  const d=g.getImageData(0,0,w,h).data,rows=new Uint16Array(h),cols=new Uint16Array(w);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>60){rows[y]++;cols[x]++}
@@ -78,7 +85,9 @@ const cutsHQ={
    'ben-cang':[22,91,1.035,50,62], 'hac-hoa':[13,82,1.12,50,43],
    'hip-hop':[13,82,1.12,50,43], 'khong-ngay-tro-ve':[10,82,1.13,65,40],
    'lan-go-cua':[9,88,1.035,64,42], 'qua-tai':[9,82,1.115,56,43],
-   'thien-menh-anh-hung':[13,82,1.12,57,44], 'xuan-ve':[13,82,1.12,53,44]
+   // Thiên Mệnh S+: keep the approved human face and glasses pixel-exact.
+   // Local head resampling distorted the jaw and lenses (Duy, 2/1/2027).
+   'xuan-ve':[13,82,1.12,53,44]
  },
  1:{
    'dung-hao':[11,101,.855,73,51], 'dung-long':[15,99,.865,59,57],
@@ -94,13 +103,23 @@ const cutsHQ={
  7:{original:[-1,103,.84,67,67]},
  8:{original:[0,68,1.355,0,0,0,false,true]}
 };
-function roomCut(im){
+function displayId(im){
  const slot=im.closest('#room57 .mate57');
- if(!slot)return null;
- const i=Number(slot.id.split('-')[1]);
+ const lead=im.dataset.lead;
+ return slot?Number(slot.id.split('-')[1]):
+  (im.matches('img#doi75Figure,img#figure72')&&/^\d+$/.test(lead??'')?Number(lead):-1);
+}
+function roomCut(im){
+ const i=displayId(im);
+ if(i<0)return null;
  const id=G.Q16Skins?.current(i)||'original';
  // A delayed wardrobe request may still be showing the default drawing.
- if(id!=='original'&&!im.getAttribute('src').startsWith('data:'))return null;
+ const src=im.getAttribute('src')||'';
+ if(id!=='original'){
+  if(!src.startsWith('data:'))return null;
+  const expected=G.Q444Skins?.standing?.(i,id);
+  if(!expected||src!==expected)return null;
+ }
  return cutsHQ[i]?.[id]||null;
 }
 function fitHead(k,[cx,chin,s,left,right,fall=26,roof=false,cards=false]){
@@ -150,13 +169,12 @@ function fitHead(k,[cx,chin,s,left,right,fall=26,roof=false,cards=false]){
  return out.toDataURL('image/png');
 }
 
-function tight(im){
+function tightPlate(im,profile){
  const src=im.getAttribute('src');
  if(!src||im.dataset.tl999===src)return;
- const profile=roomCut(im);
  const key=profile?'room:'+profile+'|'+src:src;
- if(cache.has(key)){const u=cache.get(key);im.dataset.tl999=u;if(u!==src)im.src=u;return}
- if(!im.complete||!im.naturalWidth){im.addEventListener('load',()=>tight(im),{once:true});return}
+ if(cache.has(key)){const u=cache.get(key);im.dataset.tl999=u;plateSource.set(im,src);if(u!==src)im.src=u;return}
+ if(!im.complete||!im.naturalWidth){im.addEventListener('load',()=>tightPlate(im,profile),{once:true});return}
  let u=src;
  try{
   const k=bounds(im),fw=k.r-k.l+1,fh=k.b-k.t+1;
@@ -171,7 +189,69 @@ function tight(im){
   }
  }catch{u=src}
  cache.set(key,u);cache.set(u,u);
- im.dataset.tl999=u;if(u!==src)im.src=u;
+ im.dataset.tl999=u;plateSource.set(im,src);if(u!==src)im.src=u;
+}
+function tight(im){
+ const src=im.getAttribute('src');
+ if(!src)return;
+ // Re-evaluate the selected outfit after a slow decode, not the old profile.
+ if(!im.complete||!im.naturalWidth){im.addEventListener('load',()=>tight(im),{once:true});return}
+ // The source art of the original Duy stand predates the approved wider
+ // combat silhouette. Reuse the same native rig's still, at print size,
+ // in the HQ and team screens (including reduced-motion mode). No new
+ // body remap is performed here.
+ if(G.Q15Team&&displayId(im)===0&&(G.Q16Skins?.current(0)||'original')==='original'&&/team15\/duy\.png(?:\?.*)?$/.test(src)){
+  nativeStand().then(stand=>{
+   if(!stand||!im.isConnected||im.getAttribute('src')!==src||(G.Q16Skins?.current(0)||'original')!=='original')return;
+   im.dataset.tl999=stand.src;plateSource.set(im,src);
+   nativeMeta.set(im,{src:stand.src,axis:Number(stand.dataset.nativeDuyAxis)});
+   im.src=stand.src;
+  });
+  return
+ }
+ if(im.dataset.tl999===src)return;
+ tightPlate(im,roomCut(im));
+}
+const sameSource=(im,src)=>im.getAttribute('src')===src||
+ (im.dataset.tl999===im.getAttribute('src')&&plateSource.get(im)===src);
+const lineupCache=new Map();
+let nativePromise=null;
+function nativeStand(){
+ const rig=G.Q15Team;
+ if(!rig)return Promise.resolve(null);
+ return nativePromise??=Promise.resolve(rig.ready).then(async()=>{
+  const cv=document.createElement('canvas');cv.width=640;cv.height=560;
+  const p=cv.getContext('2d');p.translate(320,510);
+  if(!rig.draw(p,{i:0,skin:'original',evo:false,height:480,face:1,move:'idle',time:0,still:true,poseOnly:true}))return null;
+  const k=bounds(cv),w=k.r-k.l+1,h=k.b-k.t+1;
+  if(w<=0||h<=0)return null;
+  const cut=document.createElement('canvas');cut.width=w;cut.height=h;
+  cut.getContext('2d').drawImage(k.c,k.l,k.t,w,h,0,0,w,h);
+  const im=new Image();im.src=cut.toDataURL();im.dataset.nativeDuyAxis=String(320-k.l-w/2);
+  await im.decode();return im;
+ }).catch(()=>null);
+}
+const nativeDuy=im=>!!nativeMeta.get(im)&&im.getAttribute('src')===nativeMeta.get(im).src;
+const nativeAxis=im=>nativeDuy(im)?nativeMeta.get(im).axis:null;
+// Static comparison uses the exact same calibrated standee as HQ.
+// Duy original comes from the approved native still; all other figures
+// share the same crop/collar map as a single stand in the actual room.
+async function standee(i,id='original'){
+ if(i===0&&id==='original'){
+  const base=await nativeStand();if(base)return base;
+ }
+ await Promise.resolve(G.Q16Skins?.ready);
+ const src=id==='original'?G.QPortrait1421?.stand(i):G.Q444Skins?.standing(i,id);
+ if(!src)return null;
+ const key=i+'/'+id+'|'+src;
+ if(lineupCache.has(key))return lineupCache.get(key);
+ const ready=(async()=>{
+  const im=new Image();im.src=src;await im.decode();
+  tightPlate(im,cutsHQ[i]?.[id]||null);await im.decode();
+  return im;
+ })().catch(()=>null);
+ if(lineupCache.size>=24)lineupCache.delete(lineupCache.keys().next().value);
+ lineupCache.set(key,ready);return ready;
 }
 function scan(root){
  if(root.matches?.(SEL))tight(root);
@@ -188,6 +268,6 @@ function start(){
 }
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
 
-G.QTiLe999=Object.freeze({RATIO,NAMES,BASE,MEAS,factor,scale,skinOf,tight,
+G.QTiLe999=Object.freeze({RATIO,NAMES,BASE,MEAS,factor,scale,skinOf,tight,standRatio,fieldHeight,standee,sameSource,nativeDuy,nativeAxis,
  cm:(i,evo=false)=>i===6?110:Math.round(172*(i===8||i===9?G.QEpicHeight(i,evo)/BASE:RATIO[i]))});
 })();

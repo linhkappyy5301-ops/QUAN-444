@@ -1,6 +1,14 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**15.0.3** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1503)
+**15.0.4 · Liên mạch** · [Link chính](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1504)
+
+## 15.0.4 · Liên mạch
+
+- Từ màn chính, Lối về và bản đồ hoạt động, mở khu chơi thẳng; không đi bộ xuyên phố. Đấu trường nhanh mở sảnh đội như cũ; săn nhanh vẫn qua Chú Sáu. Khi đang giao đơn/phải mua xe, giữ đúng điều kiện.
+- Rà khung chữ/icon trên màn dọc nhỏ, ngang và desktop. Năm thẻ việc làm hiển thị THƯỞNG và DÙNG ĐỂ; cho cuộn dọc thay vì tự bóp chữ. Không gọi Bếp là một nghề riêng. Giữ hình ảnh và font Quận 444 đã duyệt.
+- Đồng bộ thân, đầu, đường chân, skin thật của đồng đội trong Trụ sở, So dáng, phố và khu ươm. Thiên Mệnh S+ dạng người bỏ tranh thay RC02, dùng lại cel đứng và đòn đánh native V19 nguyên bản; không nội suy mặt, giữ form sáu tay. Không đổi sát thương/chiêu/tiến trình.
+- Lối về gợi một bước tiếp theo; chỉ ghi hoàn tất khi có hoạt động thật. Sạp Đồ Nghề dùng một giao dịch kho + ví chính, giữ dữ liệu cũ và chống lưu trùng.
+- Thử nghiệm riêng bằng `?khach=1&trial=gardenflow1504`: ảnh Cua Kìm Sắt/Ma Áo Mưa cấp mẫu ươm duy nhất; vườn đang được chăm tiến tối đa 2 nhịp/ngày qua công việc đã hoàn thành; sản phẩm hai loài gửi vào Sạp không sinh tiền trùng. Hồ sơ thường không bật tính năng mới. Bản chính phải được Duy duyệt trước khi cập nhật.
 
 ## 15.0.3 · Tiêu Bản Chiến
 

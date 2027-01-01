@@ -52,10 +52,10 @@
  }
  const available=(id,wallet=LD)=>{
   if(!types.has(id)&&!scannedBoss(id))return 0;
-  const w=wallet===LD?LD:{specimenSpent:wallet.specimenSpent,tbc1500:LD.tbc1500};
+  const w=wallet===LD?LD:{specimenSpent:wallet.specimenSpent,tbc1500:LD.tbc1500,review444:LD.review444};
   return G.QVi1500?.available(id,book[id],w)??Math.max(0,(book[id]||0)-spent(id,w));
  };
- const inventory=()=>[...new Set([...Object.keys(book),...known(),'ho-kim-giay','tay-troi'])]
+ const inventory=()=>[...new Set([...Object.keys(book),...known(),...(G.QVi1500?.photoSampleIds(LD)||[]),'ho-kim-giay','tay-troi'])]
   .map(id=>types.get(id)||scannedBoss(id)).filter(Boolean)
   .map(m=>({...m,count:available(m.id),total:book[m.id]||0}));
  const farmInventory=()=>Object.fromEntries(inventory().map(m=>[m.id,m.count]));

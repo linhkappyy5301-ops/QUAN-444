@@ -97,7 +97,7 @@
   }
   const ctx=reset(root);
   // HQ owns a scrollable responsive layout; preserve actual 44px targets.
-  if(root===panel&&root.querySelector(':scope>#room57'))return;
+  if(root===panel&&root.querySelector(':scope>#room57,:scope>#jobsDesk444'))return;
   // The compact result owns its responsive layout and detail disclosure.
   // Do not paginate or shrink it a second time (old text was unreadable on phones).
   if((root===panel&&root.querySelector(':scope>.receipt444V8'))||root.closest('.report143'))return;

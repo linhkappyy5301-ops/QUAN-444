@@ -15,6 +15,11 @@ Duy chose **13.9.2**, commit `a8176af0de3036505f591ddba8364ca69c1f852e`, as the 
 
 `11/di-ban-cu/`, `11/low-poly/` and `11/dau-di-ban.html` serve Rách Dị Bản. Treat them solely as runtime dependencies. Keep their paths and progress bridges. File-name numbers in `11/choi/` identify modules. Never remove a dependency by its number. The aliases `/`, `/98/`, `/choi/` and `/tai/` lead to the active game. Keep `404.html` and the cache cleanup in `sw444.js`. Protect the `mvs-10.25/` namespace, previous saves and local accounts. Never clear player storage to repair a field.
 
+## Rejected reference examples (Duy, 2 Jan 2027)
+Do not use the rejected XUÂNVỀ “Đêm nay đội về” triptych or faux-creased “ALO MR QUÁI” poster, including their anime Dũng/Linh, overrendered human faces, glossy fantasy armor or conspicuous AI paper mockups, as art references, conditioning images, prompt sources or mood-board anchors. Quarantine them as rejected examples only; never use the rejected look to replace approved native characters, sprites, HUD, backgrounds or animations. The accepted in-game paper-cut/ink models and environments remain the reference. Photo-real alley research belongs to the separate CON HẺM LÀ CON THÚ project, not the 2.5D game.
+
+For Thiên Mệnh Anh Hùng human form, Duy also rejected both local head expansion and face-only cheek/jaw resampling. Restore original source proportions, not individual facial feature warps; preserve the six-arm monster form.
+
 ## Nursery UI reference (Duy, 1 Jan 2027)
 
 Use [Vườn ươm](11/Art-direction/Vuon-uom.md) for the farm and specimen picker. Preserve the copper machinery, dark green estate, worn paper labels and four-card mobile view. Exclude the old loading screen, font mismatch and low-contrast names. Keep Đảo 08 and actor references in their existing roles.
@@ -83,7 +88,7 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - `sap-nghe1500.js` (`QQuan1500`): kills in real hunts become gear by body shape (`STUFF`: slime = lamp, shell = helmet, wing = umbrella, tentacle = antenna), and up to 4 species per hunt are photographed. Win = all, loss = half.
 - Customers never name the item: they tell their trouble (`ke`) and the player works out what helps. Photo customers show a silhouette; the player picks the right photo.
 - Each evening the alley has one trouble (`NIGHT`). Selling 3 of the matching item clears it and the neighbours leave one extra alley object in the next ordinary hunt (`gift` / `take()`, placed by `enter` in `hem-vu-khi1480.js`).
-- An item pays 3% of the rank's hunt coins, a photo 5%, +50% when quick: at most 51% a night, under the 90% side-job cap. No session of the day is spent. Key `qt444-sap-nghe-v1`; written at every sale.
+- An item pays 3% of the rank's hunt coins, a photo 5%, +50% when quick: at most 51% a night, under the 90% side-job cap. No session of the day is spent. Stock, rank stamps, gift and sale cash are written together in `LD.sapNghe1500` (main save); the legacy `qt444-sap-nghe-v1` key remains a read-only migration backup, never summed or imported again after the main field exists.
 - Ways in: result screen, "Kiếm việc làm", the cart in zone 0, the street map, the day-end line, and a street remark until the stall has been opened once. Item names and lines are DRAFT until the owner approves them.
 - Heights (owner): Bé Hồng 1.10 m; evolved Dũng has exactly the human body scale, only added gear.
 - Ngày 29 and the five "Đợi ghe" scenes are replayable from Kho Dị Bản (`portal()` in `rift11.js`). They write nothing to the save.

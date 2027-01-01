@@ -4,46 +4,61 @@ import {makePhotoEnvironment} from './photo-env1459.mjs?v=1502';
    Mission state lives in the existing QReview444 transaction / legacy photo log. */
 const G=globalThis;
 const W=1672,H=941,PX=80;
-const routes=[
+const baseRoutes=[
  {id:'b3-main',room:'Cống Ngầm B3 · Cửa cống',subject:{id:'long-mach',label:'Long Mạch',pose:'long-mach444/long-mach0.png',bodyM:11.45,span:1394,anchor:[956,685],bounds:[592,147,1168,685],x:1080,y:733,face:-1,behavior:'Mạch sáng'},plate:'assets/photo1457/b3.webp',spawn:[315,789],cover:{x1:368,x2:505,y1:749,y2:785,poly:[[366,786],[366,700],[390,681],[413,675],[504,678],[507,758],[481,785]]},walk:{x:[100,1572],y:[650,865]},window:[4.5,8],cycle:10},
  {id:'b3-flank',room:'Cống Ngầm B3 · Sàn bảo trì',subject:{id:'long-mach-con',label:'Long Mạch Con',pose:'long-mach444/long-mach-con0.png',bodyM:3.5,span:898,anchor:[600,774],bounds:[161,298,1059,774],x:742,y:722,face:-1,behavior:'Vảy phát sáng'},plate:'assets/photo1457/b3-maintenance.webp',spawn:[525,845],cover:{x1:368,x2:505,y1:749,y2:785,poly:[[366,786],[366,700],[390,681],[413,675],[504,678],[507,758],[481,785]]},walk:{x:[100,1572],y:[650,865]},window:[3.5,7.7],cycle:9},
  // Water-only specimen. A separate authored plate, not the dry B3 floor.
  {id:'ben-basin',room:'Bến Hàm Cá · Khoang nước',subject:{id:'map-loc',label:'Mập Lọc',pose:'long-mach444/map-loc0.png',bodyM:3,span:791,anchor:[600,767],bounds:[188,305,979,767],x:1160,y:772,face:-1,behavior:'Lướt qua vùng sáng'},plate:'assets/photo1457/ben.webp',spawn:[275,789],cover:{x1:327,x2:464,y1:750,y2:786,poly:[[327,786],[327,704],[346,689],[359,680],[464,679],[464,757],[449,785]]},walk:{x:[100,690],y:[650,885]},window:[4.2,8.2],cycle:10.5,water:true}
 ];
+// Only the isolated trial namespace may open the nursery research hunt.
+const nursery=G.Q444Trial==='gardenflow1504';
+const nurseryRoutes=[
+ { ...baseRoutes[0],id:'research-cua1504',environmentId:'b3-main',room:'Cống B3 · Cửa cống',
+   subject:{id:'cua-kim-sat',label:'Cua Kìm Sắt',native:true,x:890,y:760,face:-1,behavior:'Càng mở'},cycle:9,window:[3.5,7.8] },
+ { ...baseRoutes[1],id:'research-mua1504',environmentId:'b3-flank',room:'Cống B3 · Sàn bảo trì',
+   subject:{id:'ma-ao-mua',label:'Ma Áo Mưa',native:true,x:870,y:755,face:-1,behavior:'Áo mưa động'},cycle:9,window:[3.5,7.8] }
+];
+const routes=nursery?nurseryRoutes:baseRoutes;
+const offerField=nursery?'focusNursery1504':'focus1457',offerPrefix=nursery?'nursery1504-':'focus1457-';
+const researchShot=shot=>!!(shot&&nurseryRoutes.some(r=>r.id===shot.route&&r.subject.id===shot.id)&&typeof shot.mission==='string'&&/^nursery1504-[0-9a-f]+-\d+$/.test(shot.mission));
+const receiptKey=shot=>'photo444/'+shot?.id+(researchShot(shot)?'/nursery1504':shot?.rare?'/rare':'/base');
 const routeById=id=>routes.find(r=>r.id===id);
 const fresh=()=>({v:1,building:{lab:true},npc:'Dũng',inventory:['Máy ảnh'],shots:[],receipts:{}});
 function photo(d=G.QReview444.snapshot()){const n=d.photo?.v===1?d.photo:fresh();if(!Array.isArray(n.shots))n.shots=[];if(!Array.isArray(n.inventory))n.inventory=['Máy ảnh'];if(!n.receipts||typeof n.receipts!=='object')n.receipts={};return n}
 function mix(seed,n){let x=(seed^Math.imul(n+1,0x9e3779b1))>>>0;x=Math.imul(x^(x>>>16),0x21f0aaad);x=Math.imul(x^(x>>>15),0x735a2d97);return (x^(x>>>15))>>>0}
 function shuffled(seed,round){let v=routes.map(r=>r.id),x=mix(seed,round);for(let i=v.length-1;i>0;i--){x=mix(x,i);let j=x%(i+1);[v[i],v[j]]=[v[j],v[i]]}return v}
-function routeAt(seed,seq){const n=routes.length,k=Math.floor(seq/n),order=shuffled(seed,k);if(k>0){const prev=shuffled(seed,k-1);if(order[0]===prev[n-1])[order[0],order[1]]=[order[1],order[0]]}return order[seq%n]}
-const validOffer=o=>o?.v===1&&Number.isSafeInteger(o.seed)&&o.seed>=0&&o.seed<=0xffffffff&&Number.isSafeInteger(o.seq)&&o.seq>=0&&o.seq<1000000&&!!routeById(o.route)&&o.route===routeAt(o.seed,o.seq)&&['active','done'].includes(o.status)&&o.id==='focus1457-'+o.seed.toString(16)+'-'+o.seq;
+function routeAt(seed,seq){const n=routes.length;if(n===2)return shuffled(seed,0)[seq%2];const k=Math.floor(seq/n),order=shuffled(seed,k);if(k>0){const prev=shuffled(seed,k-1);if(order[0]===prev[n-1])[order[0],order[1]]=[order[1],order[0]]}return order[seq%n]}
+const validOffer=o=>o?.v===1&&Number.isSafeInteger(o.seed)&&o.seed>=0&&o.seed<=0xffffffff&&Number.isSafeInteger(o.seq)&&o.seq>=0&&o.seq<1000000&&!!routeById(o.route)&&o.route===routeAt(o.seed,o.seq)&&['active','done'].includes(o.status)&&o.id===offerPrefix+o.seed.toString(16)+'-'+o.seq;
 function newOffer(){
- const cur=photo().focus1457;
+ const cur=photo()[offerField];
  if(validOffer(cur)&&(cur.status==='active'||photo().livingEvidence?.status==='pending'&&photo().livingEvidence.proof===cur.proof))return cur;
  const seed=validOffer(cur)?cur.seed:crypto.getRandomValues(new Uint32Array(1))[0],seq=validOffer(cur)?cur.seq+1:0;
- const next={v:1,seed,seq,id:'focus1457-'+seed.toString(16)+'-'+seq,route:routeAt(seed,seq),status:'active'};
- const ok=G.QReview444.change('photo:offer:'+next.id,d=>{const n=photo(d);if(validOffer(n.focus1457)&&n.focus1457.status==='active')return false;n.focus1457=next;d.photo=n;return true});
- const stored=photo().focus1457;return ok?next:validOffer(stored)&&stored.status==='active'?stored:null
+ const next={v:1,seed,seq,id:offerPrefix+seed.toString(16)+'-'+seq,route:routeAt(seed,seq),status:'active'};
+ const ok=G.QReview444.change('photo:offer:'+next.id,d=>{const n=photo(d);if(validOffer(n[offerField])&&n[offerField].status==='active')return false;n[offerField]=next;d.photo=n;return true});
+ const stored=photo()[offerField];return ok?next:validOffer(stored)&&stored.status==='active'?stored:null
 }
 function recordShot(shot,offer){
- if(!shot?.ok||shot.mission!==offer.id||shot.id!==routeById(offer.route)?.subject.id||typeof shot.img!=='string'||shot.img.length>850000)return false;
- return G.QReview444.change('photo:shot:'+shot.uid,d=>{const n=photo(d);if(!validOffer(n.focus1457)||n.focus1457.id!==offer.id||n.focus1457.status!=='active'||n.shots.some(s=>s.mission===offer.id))return false;n.shots.unshift({...shot,capturedDay:G.QReview444.dayKey()});n.shots=n.shots.slice(0,3);d.photo=n;return true})
+ if(!shot?.ok||shot.mission!==offer.id||shot.route!==offer.route||shot.id!==routeById(offer.route)?.subject.id||typeof shot.uid!=='string'||!shot.uid||typeof shot.img!=='string'||!shot.img.startsWith('data:image/jpeg;base64,')||shot.img.length>850000)return false;
+ return G.QReview444.change('photo:shot:'+shot.uid,d=>{const n=photo(d);if(!validOffer(n[offerField])||n[offerField].id!==offer.id||n[offerField].status!=='active'||n.shots.some(s=>s.mission===offer.id))return false;n.shots.unshift({...shot,capturedDay:G.QReview444.dayKey()});n.shots=n.shots.slice(0,3);d.photo=n;return true})
 }
 function deliver(shot,offer){
  const crystals=G.QReview444.wallet().crystals;
- const key='photo444/'+shot?.id+'/rare',before=photo(),repeat=!!before.receipts[key];
- if(!shot?.ok||shot.rare!==true||shot.mission!==offer.id||shot.id!==routeById(offer.route)?.subject.id)return false;
+ const research=nursery&&researchShot(shot),key=receiptKey(shot),before=photo(),repeat=!!before.receipts[key];
+ if(!shot?.ok||shot.rare!==true||shot.mission!==offer.id||shot.route!==offer.route||shot.id!==routeById(offer.route)?.subject.id||nursery!==research)return false;
  const ok=G.QReview444.change(repeat?'photo:mission-complete:'+offer.id:'photo:receipt:'+key,d=>{
-  const n=photo(d),m=n.focus1457,s=n.shots.find(x=>x.uid===shot.uid&&x.mission===offer.id&&x.id===shot.id&&x.ok===true&&x.rare===true);
+  const n=photo(d),m=n[offerField],s=n.shots.find(x=>x.uid===shot.uid&&x.mission===offer.id&&x.id===shot.id&&x.route===offer.route&&x.ok===true&&x.rare===true);
   if(!s||!validOffer(m)||m.id!==offer.id||m.status!=='active'||!!n.receipts[key]!==repeat)return false;
-  if(!repeat){n.receipts[key]={proof:shot.uid,event:'photo.evidence',subject:shot.id,rare:true};if(!n.inventory.includes('Ống 105 mm'))n.inventory.push('Ống 105 mm')}
-  n.focus1457={...m,status:'done',proof:shot.uid};if(!repeat&&!n.livingEvidence){n.livingEvidence={v:1,proof:shot.uid,species:shot.id,mission:offer.id,status:'pending'}}d.photo=n;return true
+  if(!repeat){
+   if(research)n.receipts[key]={proof:shot.uid,event:'photo.nursery',subject:shot.id,rare:true,mission:offer.id,route:offer.route};
+   else{n.receipts[key]={proof:shot.uid,event:'photo.evidence',subject:shot.id,rare:true};if(!n.inventory.includes('Ống 105 mm'))n.inventory.push('Ống 105 mm')}
+  }
+  n[offerField]={...m,status:'done',proof:shot.uid};if(!research&&!repeat&&!n.livingEvidence){n.livingEvidence={v:1,proof:shot.uid,species:shot.id,mission:offer.id,status:'pending'}}d.photo=n;return true
  });
  if(!ok)return false;
  // A repeat valid shot may consume the pre-existing daily Mực reprint allowance,
  // but may never create a second species receipt or a Long Mạch mount grant.
- if(repeat&&G.QReview444.canReprint(shot.uid))G.QReview444.reprintPhoto(shot.uid);
- return {repeat,ink:G.QReview444.wallet().crystals===crystals+1}
+ if(!research&&repeat&&G.QReview444.canReprint(shot.uid))G.QReview444.reprintPhoto(shot.uid);
+ return {repeat,research,ink:G.QReview444.wallet().crystals===crystals+1}
 }
 let current=null;
 export function enter(done){
@@ -63,7 +78,7 @@ export function enter(done){
  const finishStyle=document.createElement('style');
  finishStyle.textContent='#photoFocus1457 #cover1457,#photoFocus1457 #cityReturn{border:0!important;background:url('+new URL('../tieu-ban-chien/asset/khung/nut.webp',document.baseURI).href+') center/100% 100% no-repeat;color:#f2dfb7;text-shadow:0 2px #281a0f;min-width:72px;padding:8px 13px}#photoFocus1457 #cover1457[aria-pressed=true]{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 .focus1457 small{background:#11180e9c;padding:2px 5px}#photoFocus1457 .focus1457{inset:16% 5% 14%}@media(orientation:landscape){#photoFocus1457 .focus1457{inset:13% 15% 15%}}';
  finishStyle.textContent += '#photoFocus1457 .title1457 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#photoFocus1457 .review1457{inset:0!important;margin:auto;width:min(660px,calc(100vw - 24px));height:max-content;max-height:calc(100dvh - 24px);padding:12px 14px;align-items:stretch;overflow:auto;background:linear-gradient(135deg,#252a1e,#161d14);border:1px solid #b59865}#photoFocus1457 .review1457 img{align-self:center;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 125px);flex:none;background:none;object-fit:contain;border:4px solid #c6ad80}#photoFocus1457 .review1457 h2{color:#e5e9b6;margin:0;font:750 22px/1.1 ButDe444}#photoFocus1457 .review1457 button{min-height:44px;background:url('+new URL('../tieu-ban-chien/asset/khung/nut.webp',document.baseURI).href+') center/100% 100% no-repeat;border:0;padding:8px 14px;color:#f3dfb0}';
- finishStyle.textContent+='#photoFocus1457 .review1457{max-height:calc(100dvh - 18px);overflow-y:auto}#photoFocus1457 .review1457 img{max-height:calc(100dvh - 210px)}#photoFocus1457 #reviewNote1457{font:700 13px/1.3 BangDo444;margin:0;color:#d9d5b0}#photoFocus1457 .reviewActions1457{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end}#photoFocus1457 .reviewActions1457 a{font:700 14px BangDo444;color:#d9ebac;padding:12px 6px;min-height:44px}#photoFocus1457 #give1457{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 button:disabled{opacity:.5;cursor:not-allowed}#photoFocus1457 .review1457 [hidden]{display:none!important}#photoFocus1457 header{gap:7px}#photoFocus1457 #album1457{font-size:13px;min-width:67px;padding:7px 8px}#photoFocus1457 .goal1457{max-width:82%}#photoFocus1457 .title1457 small{font-size:10px}#photoFocus1457 #cityReturn{white-space:normal;line-height:1.1;max-width:100px}#photoFocus1457 .focus1457 small{pointer-events:none}#photoFocus1457 .review1457 h2{line-height:1.15}@media(max-width:390px){#photoFocus1457 #cityReturn{min-width:58px;max-width:83px;padding-inline:5px}#photoFocus1457 header{gap:5px;padding-inline:7px}#photoFocus1457 #primary1457{min-width:100px}}';finishStyle.textContent+='#photoFocus1457 #sighting1457{position:absolute;right:10px;top:133px;width:clamp(106px,33vw,145px);height:auto;min-height:80px;padding:4px 4px 6px;display:grid;gap:4px;background:#111910e8;border:1px solid #97a86b;border-radius:0;box-shadow:0 2px 8px #070a04a8;font:700 12px BangDo444;color:#d6e9aa}#photoFocus1457 #sighting1457[hidden]{display:none!important}#photoFocus1457 #sighting1457 canvas{position:static;display:block;width:100%;height:auto;border:1px solid #8f8058}#photoFocus1457.aim #sighting1457,#photoFocus1457.review #sighting1457{display:none!important}@media(orientation:landscape){#photoFocus1457 #sighting1457{display:none!important}}';root.append(finishStyle);
+ finishStyle.textContent+='#photoFocus1457 .review1457{max-height:calc(100dvh - 18px);overflow-y:auto}#photoFocus1457.review .review1457{inset:var(--photoTop,72px) 0 0!important;max-height:calc(100dvh - var(--photoTop,72px) - 12px)}#photoFocus1457 .review1457 img{max-height:calc(100dvh - 210px)}#photoFocus1457 #reviewNote1457{font:700 13px/1.7 BangDo444;margin:0;padding-block:3px;color:#d9d5b0}#photoFocus1457 .reviewActions1457{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end}#photoFocus1457 .reviewActions1457 a{font:700 14px BangDo444;color:#d9ebac;padding:12px 6px;min-height:44px}#photoFocus1457 #give1457{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 button:disabled{opacity:.5;cursor:not-allowed}#photoFocus1457 .review1457 [hidden]{display:none!important}#photoFocus1457 header{gap:7px}#photoFocus1457 #album1457{font-size:13px;min-width:67px;padding:7px 8px}#photoFocus1457 .goal1457{max-width:82%}#photoFocus1457 .title1457 small{font-size:10px}#photoFocus1457 #cityReturn{white-space:normal;line-height:1.1;max-width:100px}#photoFocus1457 .focus1457 small{pointer-events:none}#photoFocus1457 .review1457 h2{line-height:1.15}@media(max-width:390px){#photoFocus1457 #cityReturn{min-width:58px;max-width:83px;padding-inline:5px}#photoFocus1457 header{gap:5px;padding-inline:7px}#photoFocus1457 #primary1457{min-width:100px}}';finishStyle.textContent+='#photoFocus1457 #sighting1457{position:absolute;right:10px;top:133px;width:clamp(106px,33vw,145px);height:auto;min-height:80px;padding:4px 4px 6px;display:grid;gap:4px;background:#111910e8;border:1px solid #97a86b;border-radius:0;box-shadow:0 2px 8px #070a04a8;font:700 12px BangDo444;color:#d6e9aa}#photoFocus1457 #sighting1457[hidden]{display:none!important}#photoFocus1457 #sighting1457 canvas{position:static;display:block;width:100%;height:auto;border:1px solid #8f8058}#photoFocus1457.aim #sighting1457,#photoFocus1457.review #sighting1457{display:none!important}@media(orientation:landscape){#photoFocus1457 #sighting1457{display:none!important}}';root.append(finishStyle);
 const actSkin1464=document.createElement('style');actSkin1464.textContent='/* 1464 : aperture lab plate, field report and actual album. */\n#photoFocus1457{--act-ticket:url(assets/ink-ui444-ticket.svg);--act-plate:url(assets/ink-ui444-labplate.svg);--act-paper:url(assets/lab-paper444.webp);--act-red:url(../tieu-ban-chien/asset/khung/nut-do.webp);--act-green:url(../tieu-ban-chien/asset/khung/nut-xanh.webp)}\n#photoFocus1457 header{background:linear-gradient(0deg,#0c170d30,#12160f20),var(--act-plate) center/100% 100% no-repeat;border-bottom:1px solid #aa8859;box-shadow:0 2px 0 #10170d}\n#photoFocus1457 .title1457 b{color:#f8daa4;text-shadow:0 2px #1d1b10}\n#photoFocus1457 button:not(#sighting1457){background:var(--act-ticket) center/100% 100% no-repeat;border:1px solid transparent;box-shadow:none;color:#f6e1b7}\n#photoFocus1457 :is(#primary1457,#give1457,#begin){background:var(--act-red) center/100% 100% no-repeat!important;border-color:transparent;color:#fff0c8!important}\n#photoFocus1457 #cover1457[aria-pressed=true]{background:var(--act-green) center/100% 100% no-repeat;color:#e0f3af}\n#photoFocus1457 .goal1457{background:linear-gradient(90deg,#2e2117ec,#182419ee),var(--act-paper) center/220px repeat;border:1px solid #b58b52;border-left:3px solid #d0e389;box-shadow:0 2px #12160e}\n#photoFocus1457 .goal1457>b{color:#ffe0a6}\n#photoFocus1457 :is(.review1457,.brief1457){background:linear-gradient(140deg,#291e13f1,#1a281bf4),var(--act-paper) center/300px repeat;border:1px solid #b68f5a;box-shadow:inset 0 0 0 2px #19150c,inset 0 0 0 3px #ad7e4b,0 10px 30px #050a05cc}\n#photoFocus1457 .proofChoice444{border-top:1px dashed #c7a360}\n\n\n#photoFocus1457 button:focus-visible{outline:2px solid #d7f59e;outline-offset:-3px}\n#photoFocus1457 footer{background:linear-gradient(0deg,#100e0ce5,#121b1066 70%,transparent),var(--act-plate) center bottom/100% 57px no-repeat}\n';root.append(actSkin1464);
 const typography1465=document.createElement('style');typography1465.textContent='/* 1465 • title and label legibility only, preserve accepted plates. */\n#photoFocus1457 .title1457 b{font-size:clamp(17px,4.25vw,23px);line-height:1.6;letter-spacing:0;overflow:visible;text-overflow:clip}\n#photoFocus1457 .title1457 small{font-size:clamp(10px,2.5vw,11px);line-height:1.6;letter-spacing:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;margin-top:0}\n#photoFocus1457 header{gap:7px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}\n#photoFocus1457 header button{font-size:clamp(12px,3.1vw,15px);line-height:1.4;white-space:normal;padding-inline:7px;max-width:105px}\n#photoFocus1457 .goal1457 b{font-size:clamp(16px,4.4vw,19px);line-height:1.65}\n#photoFocus1457 .goal1457 span,#photoFocus1457 #hint1457{font-size:clamp(12px,3.2vw,14px);line-height:1.6}\n#photoFocus1457 #primary1457{font-size:clamp(17px,4.6vw,20px);line-height:1.28}\n#photoFocus1457 footer button{line-height:1.3}\n#photoFocus1457 :is(.review1457,.brief1457) h2{font-size:clamp(20px,5.4vw,25px);line-height:1.6}\n#photoFocus1457 :is(.review1457,.brief1457) :is(p,button,a),#photoFocus1457 .proofChoice444 :is(p,small,b){line-height:1.55}\n#photoFocus1457 .reviewActions1457 a,#photoFocus1457 .reviewActions1457 button{font-size:clamp(13px,3.5vw,15px);white-space:normal;overflow-wrap:normal}\n@media(max-width:350px){\n #photoFocus1457 header{gap:4px;padding-inline:5px}\n #photoFocus1457 header button{font-size:12px;padding-inline:5px;max-width:78px}\n #photoFocus1457 .title1457 b{font-size:17px}\n #photoFocus1457 .title1457 small{font-size:10px}\n}\n';root.append(typography1465);
  const proofChoice=document.createElement('section');proofChoice.className='proofChoice444';proofChoice.hidden=true;proofChoice.innerHTML='<h3>BẰNG CHỨNG SỐNG</h3><p>Ảnh này sẽ chỉ đường cho một kèo săn.</p><div><button type="button" data-evidence="chusau"><b>Báo Chú Sáu</b><small>Soi âm bản · đòn đầu +50%</small></button><button type="button" data-evidence="pho"><b>Cảnh báo phố</b><small>Tiệm sửa xe · bớt 1 quái</small></button></div>';root.querySelector('.reviewActions1457').before(proofChoice);
@@ -203,6 +218,7 @@ const typography1465=document.createElement('style');typography1465.textContent=
  const phase=()=>p.t%F.cycle;
  const rare=()=>phase()>=F.window[0]&&phase()<=F.window[1];
  const scaleOf=()=>PX*subject.bodyM/subject.span;
+ let nativeFrames=null;
  const still=()=>reduce.matches||document.body.classList.contains('ui57-still')||!!G.Q4J?.state?.reduce;
  function poseState(){return{x:subject.x+(F.water&&!still()?Math.sin(p.t*.5)*55:0),y:subject.y+(F.water&&!still()?Math.sin(p.t*.5)*9:0),face:subject.face}}
  function subjectBounds(){const a=poseState(),s=scaleOf(),[l,t,r,b]=subject.bounds,[ax,ay]=subject.anchor;return{l:a.x+Math.min((l-ax)*s*a.face,(r-ax)*s*a.face),r:a.x+Math.max((l-ax)*s*a.face,(r-ax)*s*a.face),t:a.y+(t-ay)*s,b:a.y+(b-ay)*s}}
@@ -234,6 +250,7 @@ const typography1465=document.createElement('style');typography1465.textContent=
   if(loading||closed)return;
   c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0,W,H);environment(c,p.t,still());
   const s=scaleOf(),a=poseState(),dy=still()?0:Math.sin(p.t*1.3)*2;
+  if(nativeFrames)im=nativeFrames[still()?0:Math.floor(p.t*8)%nativeFrames.length];
   if(F.water){
    // The shark is in the basin, never on the quay. Light moving across the
    // already-painted water plus native alpha silhouette, no monster redraw.
@@ -249,7 +266,7 @@ const typography1465=document.createElement('style');typography1465.textContent=
    c.save();c.strokeStyle='#9edbc0';c.lineWidth=1.7;
    for(let j=0;j<9;j++){let x=a.x-129+j*31,y=line+9*Math.sin(j*.85)+(still()?0:Math.sin(p.t*1.7+j)*2);c.globalAlpha=.19+.16*Math.cos(j*.42);c.beginPath();c.moveTo(x-17,y);c.quadraticCurveTo(x,y-2.5,x+17,y);c.stroke()}c.restore();
   }else{
-   const radius=subject.id==='long-mach'?112:108;
+   const radius=subject.native?Math.max(22,(subjectBounds().r-subjectBounds().l)*.38):subject.id==='long-mach'?112:108;
    drawShadow(a.x,a.y+1,radius,17,.40);glow(a.x,a.y+7,radius*1.43,rare()?.14:.045);
    c.save();c.beginPath();c.rect(a.x-230,a.y,460,47);c.clip();c.translate(a.x,a.y+1);c.scale(a.face,-.17);c.globalAlpha=.09;c.drawImage(im,-subject.anchor[0]*s,-subject.anchor[1]*s,im.width*s,im.height*s);c.restore();
    c.save();c.translate(a.x,a.y+dy);c.scale(a.face,1);c.drawImage(im,-subject.anchor[0]*s,-subject.anchor[1]*s,im.width*s,im.height*s);c.restore();
@@ -306,14 +323,14 @@ const typography1465=document.createElement('style');typography1465.textContent=
 
  function showReview(n=0,msg=''){
   reviewMode=true;clearInput();const list=photo().shots,shot=list[(n+list.length)%Math.max(1,list.length)];reviewIndex=(n+list.length)%Math.max(1,list.length);reviewMode=true;root.classList.add('review');
-  const isCurrent=shot?.mission===offer.id,done=photo().focus1457?.id===offer.id&&photo().focus1457?.status==='done',received=shot&&photo().receipts['photo444/'+shot.id+(shot.rare?'/rare':'/base')];
-  $('#reviewTitle1457').textContent=shot?(shot.ok?'Khoảnh khắc hiếm · '+shot.name:'Ảnh chưa đạt'):'Chưa có ảnh';
+  const isCurrent=shot?.mission===offer.id,done=photo()[offerField]?.id===offer.id&&photo()[offerField]?.status==='done',received=shot&&photo().receipts[receiptKey(shot)];
+  $('#reviewTitle1457').textContent=shot?(shot.ok?(researchShot(shot)?'Mẫu ươm · ':'Khoảnh khắc hiếm · ')+shot.name:'Ảnh chưa đạt'):'Chưa có ảnh';
   const img=$('.review1457 img');img.hidden=!shot;img.src=shot?.img||'';
-  $('#reviewNote1457').textContent=msg||(!shot?'Núp sau thùng, đợi hành vi hiếm rồi giơ máy.':(shot.room||'Ảnh hiện trường')+' · '+(received?'Đã có hồ sơ loài này.':shot.ok?'Trọn khung · Hiếm · Rõ':'Chưa đạt'));
+  $('#reviewNote1457').textContent=msg||(!shot?'Núp sau thùng, đợi hành vi hiếm rồi giơ máy.':(shot.room||'Ảnh hiện trường')+' · '+(received?(researchShot(shot)?'Mẫu đã in, xem kho Vườn ươm.':'Đã có hồ sơ loài này.'):shot.ok?'Trọn khung · Hiếm · Rõ':'Chưa đạt'));
   $('#prev1457').disabled=$('#next1457').disabled=list.length<2;
   $('#save1457').hidden=!shot;if(shot){$('#save1457').href=shot.img;$('#save1457').download='444-'+shot.uid+'.jpg'}
-  $('#give1457').hidden=!shot||!shot.ok||!isCurrent||done;$('#give1457').textContent=received?'Hoàn tất kèo':'Nộp ảnh';
-  const pending=photo().livingEvidence?.status==='pending'&&photo().livingEvidence.proof===shot?.uid;proofChoice.hidden=!pending;root.classList.toggle('evidencePending',pending);$('#again1457').textContent=done?'Kèo tiếp theo':'Quay lại';$('#album1457').textContent='Ảnh '+list.length;
+  $('#give1457').hidden=!shot||!shot.ok||!isCurrent||done;$('#give1457').textContent=received?'Hoàn tất kèo':researchShot(shot)?'In mẫu ươm':'Nộp ảnh';
+  const pending=!nursery&&photo().livingEvidence?.status==='pending'&&photo().livingEvidence.proof===shot?.uid;proofChoice.hidden=!pending;root.classList.toggle('evidencePending',pending);$('#again1457').textContent=done?'Kèo tiếp theo':'Quay lại';$('#album1457').textContent='Ảnh '+list.length;
  }
  function snap(){
   if(loading||reviewMode)return;
@@ -333,12 +350,23 @@ const typography1465=document.createElement('style');typography1465.textContent=
  }
  async function loadRoute(){
   loading=true;clearInput();reset();retry.hidden=true;sighting.hidden=true;root.classList.remove('review','aim','ready');brief(guideOpen);updateHUD();
-  const mine=offer.id;im=new Image();bg=new Image();im.src=new URL(subject.pose,document.baseURI);bg.src=new URL(F.plate,document.baseURI);
+  const mine=offer.id;im=new Image();bg=new Image();nativeFrames=null;bg.src=new URL(F.plate,document.baseURI);
   try{
-   await Promise.all([im.decode(),bg.decode()]);
+   if(subject.native){
+    // Same native combat artist, measured alpha rather than a new sprite.
+    const frames=Array.from({length:8},(_,i)=>G.Q14Beasts?.frame(subject.id,i));
+    if(frames.some(f=>!f||!f.width||!f.height))throw Error('Thiếu model dị thể gốc');
+    let l=Infinity,t=Infinity,r=-1,b=-1;
+    for(const f of frames){const px=f.getContext('2d').getImageData(0,0,f.width,f.height).data;for(let y=0,i=3;y<f.height;y++)for(let x=0;x<f.width;x++,i+=4)if(px[i]>16){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}}
+    if(!(l<r&&t<b))throw Error('Không tìm được dáng dị thể');
+    const height=G.Q59Size?.height({sg:subject.id});
+    if(!(height>0))throw Error('Thiếu tỉ lệ dị thể gốc');
+    subject={...subject,bodyM:1.72*height/75,span:b-t+1,bounds:[l,t,r+1,b+1],anchor:[(l+r+1)*.5,b+1]};
+    nativeFrames=frames;im=frames[0];await bg.decode();
+   }else{im.src=new URL(subject.pose,document.baseURI);await Promise.all([im.decode(),bg.decode()])}
    if(closed||mine!==offer.id)return;
    fitHUD();
-   environment=makePhotoEnvironment(bg,F.id,W,H);loading=false;paint();if(!reduce.matches&&!document.body.classList.contains('ui57-still')&&!G.Q4J?.state?.reduce)cv.animate?.([{opacity:.18},{opacity:1}],{duration:240,easing:'ease-out'});updateHUD();$('#album1457').textContent='Ảnh '+photo().shots.length;
+   environment=makePhotoEnvironment(bg,F.environmentId||F.id,W,H);loading=false;paint();if(!reduce.matches&&!document.body.classList.contains('ui57-still')&&!G.Q4J?.state?.reduce)cv.animate?.([{opacity:.18},{opacity:1}],{duration:240,easing:'ease-out'});updateHUD();$('#album1457').textContent='Ảnh '+photo().shots.length;
    const pending=photo().shots.findIndex(s=>s.mission===offer.id&&s.ok);if(pending>=0)showReview(pending);
   }catch(e){if(!closed&&mine===offer.id){loading=true;retry.hidden=false;hint.hidden=false;hint.textContent='Chưa tải được cảnh.';console.error('Săn ảnh: cảnh chưa sẵn sàng',e)}}
  }
@@ -358,16 +386,17 @@ const typography1465=document.createElement('style');typography1465.textContent=
  };
  $('#album1457').onclick=()=>{if(!loading&&!reviewMode)showReview(0)};
  $('#prev1457').onclick=()=>showReview(reviewIndex-1);$('#next1457').onclick=()=>showReview(reviewIndex+1);
- $('#again1457').onclick=()=>{if(photo().focus1457?.id===offer.id&&photo().focus1457.status==='done'){next();return}reviewMode=false;root.classList.remove('review');p.aim=false;p.shot=null;p.message='';p.aimDX=p.aimDY=0;paint();updateHUD()};
+ $('#again1457').onclick=()=>{if(photo()[offerField]?.id===offer.id&&photo()[offerField].status==='done'){next();return}reviewMode=false;root.classList.remove('review');p.aim=false;p.shot=null;p.message='';p.aimDX=p.aimDY=0;paint();updateHUD()};
  $('#give1457').onclick=()=>{
   const b=$('#give1457');b.disabled=true;
-  const s=photo().shots[reviewIndex],result=deliver(s,offer);
+  const s=photo().shots[reviewIndex],beforeGarden=nursery&&typeof LD!=='undefined'?Number(LD.ben444?.garden?.growTurn)||0:0,result=deliver(s,offer);
   if(result){
    G.Q444SFX?.emit('photo.accept');
-   const paper=result.repeat?'Đã có hồ sơ.':'Đấu bài +1 giấy ảnh.';
+   const paper=result.research?(result.repeat?'Mẫu loài này đã in · Không cấp lại.':'+1 Tiêu bản '+s.name+' · Dùng tại Vườn ươm.'):(result.repeat?'Đã có hồ sơ.':'Đấu bài +1 giấy ảnh.');
    const ink=result.ink?' Mực Âm Bản: +1 tiêu bản.':'';
-   const next=photo().livingEvidence?.status==='pending'?' Chọn người nhận tin.':' Đã mở kèo mới.';
-   showReview(reviewIndex,paper+ink+next);
+   const next=nursery?'':photo().livingEvidence?.status==='pending'?' Chọn người nhận tin.':' Đã mở kèo mới.';
+   const grew=nursery&&typeof LD!=='undefined'&&Number(LD.ben444?.garden?.growTurn)>beforeGarden?' Vườn +1 nhịp.':'';
+   showReview(reviewIndex,paper+ink+next+grew);
   }else $('#reviewNote1457').textContent='Chưa nộp được. Thử lại.';
   b.disabled=false;
  };

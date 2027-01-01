@@ -728,12 +728,12 @@ function refresh(){
   const i=['duy','dung','linh'].indexOf(hero),selector='#talk57-'+i+' img,#pick'+i+' .heroArt img,img#figure72[data-lead="'+i+'"],img#doi75Figure[data-lead="'+i+'"]';
   const style=document.documentElement.style;
   if(i||hero==='duy')for(const suffix of ['','-evo'])style.removeProperty('--face-'+hero+suffix);
-  if(id==='original'){document.querySelectorAll(selector).forEach(im=>{if(!im.src.endsWith(original))im.src=original});continue}
+  if(id==='original'){document.querySelectorAll(selector).forEach(im=>{if(!im.src.endsWith(original)&&!globalThis.QTiLe999?.sameSource(im,original))im.src=original});continue}
   if(globalThis.Q16Skins){
    const showNew=()=>{
     if(Q16Skins.current(i)!==id)return true;
     const url=api.standing(i,id);if(!url)return false;
-    document.querySelectorAll(selector).forEach(el=>{if(el.src!==url)el.src=url});
+    document.querySelectorAll(selector).forEach(el=>{if(el.src!==url&&!globalThis.QTiLe999?.sameSource(el,url))el.src=url});
     for(const evo of [false,true]){
      const head=Q16Skins.portrait(i,id,evo);
      if(!head)return false;
@@ -758,7 +758,7 @@ function refresh(){
     api.rewardPreview(cut,id);
    }else pen.drawImage(im,...r,0,0,r[2],r[3]);
    const url=cut.toDataURL('image/png');
-   document.querySelectorAll(selector).forEach(el=>{if(el.src!==url)el.src=url});
+   document.querySelectorAll(selector).forEach(el=>{if(el.src!==url&&!globalThis.QTiLe999?.sameSource(el,url))el.src=url});
    if(!i&&classicHead(id))return;
    for(const row of i||reward(id)?['human','elf']:['elf']){
     const evo=row==='elf',cell=i?data[id][row][0]:DATA[source(id,evo)][evo?'quai':'human'][0];

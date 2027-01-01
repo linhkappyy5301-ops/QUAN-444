@@ -457,7 +457,7 @@
   return [
    goal('case','jobs23','Công tuần',n+'/4',
     n===4?s.paid23?'Đã nhận công tuần':'Chọn tiền hoặc tiêu bản':'Thắng kèo săn',n,4),
-   goal('skin',wear?'skin':'activity-ship','Bộ Hip Hop',wear?'Đã mở':favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm',favors,3,wear?'Mặc thử ngay':'Săn ảnh hoặc giao cơm trong phố'),
+   goal('skin',wear?'skin':'activity-ship','Bộ Hip Hop',wear?'Đã mở':favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm',favors,3,wear?'Mặc thử ngay':'Săn ảnh hoặc giao cơm'),
    goal('crew23','forge','Rèn cả đội',trained+'/'+chars.length,'Rèn mỗi người lần đầu · Cả đội thêm 3% máu',trained,chars.length),
    goal('practice',craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='mission'?'Đi săn · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
@@ -911,7 +911,7 @@
   if(n===1)return {action:'hunt',hint:linhUnlocked?'Thử một kèo khác':'Thắng thêm 1 kèo mở Linh'};
   // After the first two hunts, the evening is a meaningful opt-in rhythm:
   // street life is encouraged, not forced (hunting still spends normal shifts).
-  if(night)return {action:'street',hint:'Dạo phố · Gặp cư dân'};
+  if(night)return {action:'street',hint:'Gặp dân · Kiếm xu để rèn'};
   return {action:'hunt',hint:'Săn dị thể · Khám phá'};
  }
  function island(alert){
@@ -944,7 +944,7 @@
   const slip=(cmd,art,name,detail)=>button(cmd,icon(art)+'<span><b>'+name+'</b><small>'+esc(detail)+'</small></span>');
   const dock='<nav class="dock92" aria-label="Điểm đến">'+
    slip('hq','fort','Trụ sở','Xếp đội')+
-   slip('street99','map','Vào phố',lead.action==='street'?'Dạo phố buổi tối':'Gặp cư dân')+
+   slip('street99','map','Vào phố',lead.action==='street'?'Kiếm xu, nhận hỗ trợ':'Gặp cư dân')+
    slip('dan144','mark','Lối về',lead.action==='story'?lead.hint:'Gợi ý')+'</nav>';
   return '<div class="l72wrap l72isle home86 playFirst444 '+(night?'dark72':'')+'" data-play444="'+lead.action+'" data-screen="home">'+bar+
     '<nav class="map87" aria-label="Bản đồ đảo">'+terrain+pins+cardGate+'</nav>'+dock+'<nav class="quick997" aria-label="Lối tắt">'+button('guide92','<span class="chonThu1436" aria-hidden="true">▶</span> Cách chơi')+button('sau444','Đài Rỉ Sét')+button('more143','Khám phá','','aria-expanded="false" aria-controls="menu143"')+'</nav>'+
@@ -999,7 +999,7 @@
     '<div class="l72receipt earned143"><b>'+esc(e.reward)+'</b><span>'+icon('mark')+
     Math.min(4,s.clues)+'/4 dấu tuần · '+esc(e.gift)+'</span></div>'+
     button('home',esc(end?'Tổng kết tuần':'Về đảo')+' '+icon('next'),'l72primary')+
-    (canContinue?'<div class="tiep30">'+button('activity-'+(job30===0?'photo':job30===1?'pump':'ship'),'Vào phố')+button('hunt30','Săn quái')+'</div>'+use:'');
+    (canContinue?'<div class="tiep30">'+button('activity-'+(job30===0?'photo':job30===1?'pump':'ship'),job30===0?'Săn ảnh':job30===1?'Đào đá':'Giao hàng')+button('hunt30','Săn quái')+'</div>'+use:'');
   }
   // Một lý do duy nhất để chơi tiếp, đọc từ tiến độ thật. Không thưởng mới.
   const ngayMai=()=>{
@@ -1020,7 +1020,7 @@
    '<div class="l72receipt"><small>'+esc(note)+'</small><b>'+esc(e.gift)+'</b><span>'+icon('mark')+
    Math.min(4,s.clues)+'/4 dấu tuần'+'</span><span>'+esc(e.reward)+'</span></div>'+
    ngayMai()+
-   (s.slot<14&&turnOK(clock())?'<div class="tiep30">'+(job30>=0?button('activity-'+(job30===0?'photo':job30===1?'pump':'ship'),'Vào phố'):'')+button('hunt30','Săn quái ngay '+icon('next'))+'</div>':'')+
+   (s.slot<14&&turnOK(clock())?'<div class="tiep30">'+(job30>=0?button('activity-'+(job30===0?'photo':job30===1?'pump':'ship'),job30===0?'Săn ảnh':job30===1?'Đào đá':'Giao hàng'):'')+button('hunt30','Săn quái ngay '+icon('next'))+'</div>':'')+
    button('home',esc(next)+' '+icon('next'),'l72primary');
  }
  const playButton=()=>button('listen',icon('mark')+' Nghe thử','', 'id="l72play" aria-pressed="false"');

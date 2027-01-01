@@ -38,27 +38,54 @@
   return G.Q73Rig.draw(c,o)
  }
  // Static cast strip. Same scale through all three slots, even with a wide lantern.
+ let comparisonTicket=0;
  function lineup(){
-  const start=hero<3?0:3,ids=[start,start+1,start+2];
-  c.clearRect(0,0,1120,630);
-  c.save();
-  const shade=c.createLinearGradient(0,0,0,630);
-  shade.addColorStop(0,'#110b0650');shade.addColorStop(.5,'#170d0540');shade.addColorStop(1,'#0b0503f2');
-  c.fillStyle=shade;c.fillRect(0,0,1120,630);
-  c.fillStyle='#e8b8728a';c.fillRect(32,506,1056,2);
-  c.textAlign='center';c.font='39px BangDo444,sans-serif';
-  for(const [j,i] of ids.entries()){
-   const h=397*(G.QTiLe999?.RATIO[i]??1),x=190+j*370,y=506,lead=i===hero;
-   c.save();c.translate(x,y);
-   c.fillStyle='#0e0604ba';c.beginPath();c.ellipse(0,1,116,14,0,0,Math.PI*2);c.fill();
-   const o={i,move:'idle',evo:false,height:h,skin:lead?a.id:'original',still:true,face:1};
-   actor(o);
-   c.fillStyle=lead?'#ffce85':'#ffefcf';
-   c.fillText(names[i],0,64,333);
-   if(lead){c.fillStyle='#df502f';c.fillRect(-64,80,128,4)}
+  const start=hero<3?0:3,ids=[start,start+1,start+2],selectedHero=hero,selectedSkin=a.id;
+  // Compare the selected preview with the actual equipped teammates, not
+  // three generic defaults. Keep this as a still, never equip an outfit.
+  const looks=ids.map(i=>i===selectedHero?selectedSkin:(costumes.current(i)||'original'));
+  const ticket=++comparisonTicket;
+  delete cv.dataset.lineupReady;delete cv.dataset.lineup;
+  function drawLineup(images){
+   const scale=G.QTiLe999;
+   const ratios=ids.map((i,j)=>scale?.standRatio(i,looks[j])??ratio(i));
+   // One unit for the whole cast strip; wide gear may reduce the common
+   // unit, but never shrink its wearer independently of the others.
+   const unit=Math.min(397,...images.map((im,j)=>im?.naturalHeight?
+    328/(ratios[j]*im.naturalWidth/im.naturalHeight):397));
+   c.clearRect(0,0,1120,630);
+   c.save();
+   const shade=c.createLinearGradient(0,0,0,630);
+   shade.addColorStop(0,'#110b0650');shade.addColorStop(.5,'#170d0540');shade.addColorStop(1,'#0b0503f2');
+   c.fillStyle=shade;c.fillRect(0,0,1120,630);
+   c.fillStyle='#e8b8728a';c.fillRect(32,506,1056,2);
+   c.textAlign='center';c.font='39px BangDo444,sans-serif';
+   for(const [j,i] of ids.entries()){
+    const h=unit*ratios[j],x=190+j*370,y=506,lead=i===selectedHero;
+    c.save();c.translate(x,y);
+    c.fillStyle='#0e0604ba';c.beginPath();c.ellipse(0,1,116,14,0,0,Math.PI*2);c.fill();
+    const im=images[j];
+    if(im?.naturalHeight){
+     const w=h*im.naturalWidth/im.naturalHeight;
+     c.drawImage(im,-w/2,-h,w,h);
+    }else actor({i,move:'idle',evo:false,height:h,skin:looks[j],still:true,face:1});
+    c.fillStyle=lead?'#ffce85':'#ffefcf';
+    c.fillText(names[i],0,64,333);
+    if(lead){c.fillStyle='#df502f';c.fillRect(-64,80,128,4)}
+    c.restore();
+   }
    c.restore();
   }
-  c.restore();
+  drawLineup([]);
+  const api=G.QTiLe999;
+  if(api?.standee)Promise.all(ids.map((i,j)=>api.standee(i,looks[j]))).then(images=>{
+   if(ticket!==comparisonTicket||!dlg.open||!compare||hero!==selectedHero||a.id!==selectedSkin)return;
+   // Expose the comparison's resolved input for regression checks, with
+   // no save or combat state changes.
+   cv.dataset.lineup=looks.join(',');
+   cv.dataset.lineupReady=images.every(Boolean)?'true':'fallback';
+   drawLineup(images);
+  });
  }
  function duration(){
   if(kind==='attack')return 1.53;

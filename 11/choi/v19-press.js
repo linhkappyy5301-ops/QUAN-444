@@ -32,7 +32,9 @@ const actions={human:'strike',quai:'howl',ally:'aim',evo:'rise'};
 // A patch is a local crop, not an edited copy of a whole sheet. This keeps
 // all unmodified atlas bytes unchanged and avoids allocating eight duplicate
 // full-size canvases on a phone.
-const patchManifest={human:[5],quai:[5],strike:[5],howl:[5]};
+// Duy rejected the wide-face RC02 human cels. Restore native v19 standing
+// and strike, without modifying their pixels or proportions. Keep monster patches.
+const patchManifest={quai:[5],howl:[5]};
 const reverseAction={strike:'human',howl:'quai',aim:'ally',rise:'evo'};
 const patchInfo=new Map();
 const patchKey=(key,idx)=>key+'/'+idx;

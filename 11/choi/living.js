@@ -82,6 +82,7 @@ function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;
  if(raw.tbcA144?.v===1)d.tbcA144=tbcRead144(raw.tbcA144);
  if(raw.specimenSpent&&typeof raw.specimenSpent==='object'&&!Array.isArray(raw.specimenSpent))d.specimenSpent=Object.fromEntries(Object.entries(raw.specimenSpent).filter(([id,n])=>/^[a-z0-9_-]{1,80}$/i.test(id)&&!['constructor','prototype','__proto__'].includes(id)&&Number.isSafeInteger(n)&&n>0));
  if(raw.ben444?.v===1)d.ben444=raw.ben444;
+ if(raw.sapNghe1500?.v===1&&Array.isArray(raw.sapNghe1500.co))d.sapNghe1500=raw.sapNghe1500;
  if(raw.review444?.v===1)d.review444=raw.review444;
  if(globalThis.QBike99?.valid(raw.bike99))d.bike99=raw.bike99;
  if(globalThis.QShip99?.valid(raw.ship99))d.ship99=raw.ship99;
@@ -109,7 +110,7 @@ function ldGoCards1500(){
  const g=globalThis;
  if(g.Q82?.skin)LD.tbcSkins1500=[['qua-tai','duy:qua-tai'],['linh-hoa','linh:hoa'],['dung-long','dung:long']].filter(([id])=>g.Q82.skin(id)).map(([,form])=>form);
  if(!ldSave()){if(typeof toast==='function')toast(ldSaveNotice11());return false}
- const url=new URL('../tieu-ban-chien/index.html?v=1503',document.baseURI);
+ const url=new URL('../tieu-ban-chien/index.html?v=1504',document.baseURI);
  if(g.Q25Volatile)url.searchParams.set('fresh','1');else if(g.Q444Trial)url.searchParams.set('trial',g.Q444Trial);
  location.assign(url.href);return true;
 }
@@ -209,7 +210,7 @@ function ldHomeLine(c){
 }
 // Boss commissions pay for the specimen intact, not for a repeatable last hit.
 function ldBossPay23(c){return c?.boss&&!c.gate22&&!c.arena999&&!c.practice?2+Math.floor((c.ri||0)/2):0}
-function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=ldContract,ok=win&&ldReady(),boost=0,coins=0,earned23=0,xp=0,newCard=null,oldRank=ldRank(),loss='',recruit='';if(ok&&ldAccepted){
+function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=ldContract,ok=win&&ldReady(),boost=0,coins=0,earned23=0,xp=0,newCard=null,oldRank=ldRank(),loss='',recruit='',gardenAdvance=false;if(ok&&ldAccepted){
  // Long Mạch draft hook: only the final native win branch may stage a grant.
  // Adapter must be installed with an approved arena and art; inactive by default.
  const grant444=globalThis.Q444LongMachDraft?.stageWin?.(LD.review444,{contract:c,boss,room:Q4.spec,hero:chosen,
@@ -217,7 +218,12 @@ function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=
  if(grant444)LD.review444=grant444;
  tbcResolve144(c,true,ok);
  ldRewarded=true;let opts=(c.optS&&archive.length>=c.optS?1:0)+(c.optK&&kills>=c.optK?1:0);xp=c.xp+opts*c.bonus;coins=Math.max(1,Math.round(c.coins*(ldRival?.split ? .9 : 1)))+ldEventBonus;LD.xp+=xp;LD.coins+=coins;earned23=found+ldSecret+ldResearch+archive.length+ldBossPay23(c);
- LD.crystals+=earned23;LD.completed++;globalThis.Q82?.event('win');recruit=globalThis.Q75?.settle(true)||'';LD.history.push(c.title);LD.history=LD.history.slice(-25);for(let a of archive)if(!LD.discovered.includes(a.name))LD.discovered.push(a.name);ldBump(c.npc,1);let possible=[...(archive.some(a=>a.name.includes('HOA'))?['hoa']:[]),...(archive.some(a=>a.name.includes('SẮT'))?['sat']:[]),...(archive.some(a=>a.name.includes('BÀO'))?['bao']:[]),...(boss?.dead?['mom']:[]),...(ldTrust(c.npc)>=4?['trang']:[]),...(LD.rival>=2?['kinh']:[])].filter(x=>!LD.cards.includes(x));if(possible.length){newCard=ldRand(possible);LD.cards.push(newCard)}ldSave()}else if(!ok){
+ LD.crystals+=earned23;LD.completed++;globalThis.Q82?.event('win');recruit=globalThis.Q75?.settle(true)||'';LD.history.push(c.title);LD.history=LD.history.slice(-25);for(let a of archive)if(!LD.discovered.includes(a.name))LD.discovered.push(a.name);ldBump(c.npc,1);let possible=[...(archive.some(a=>a.name.includes('HOA'))?['hoa']:[]),...(archive.some(a=>a.name.includes('SẮT'))?['sat']:[]),...(archive.some(a=>a.name.includes('BÀO'))?['bao']:[]),...(boss?.dead?['mom']:[]),...(ldTrust(c.npc)>=4?['trang']:[]),...(LD.rival>=2?['kinh']:[])].filter(x=>!LD.cards.includes(x));if(possible.length){newCard=ldRand(possible);LD.cards.push(newCard)}
+ const saved=ldSave();
+ if(saved===true&&c?.id&&Q4.plan&&Q4.idx===Q4.plan.length-1&&!Q4.spec?.practice&&!c.practice&&!c.arena999&&!c.gate22&&
+   !globalThis.QArena999?.active&&!globalThis.Q59Tap?.active&&!globalThis.Q80Training?.active&&!globalThis.Q18Practice?.active&&!globalThis.Q76Beat?.training)
+  gardenAdvance=globalThis.QBen444?.growFromHunt?.(c.id)===true
+ }else if(!ok){
   const tbcPlayed=tbcResolve144(c,false,false);
   ldRewarded=true;recruit=globalThis.Q75?.settle(false)||'';
   // Settle once, on a real defeat only. No debt and no hero lockout.
@@ -230,7 +236,7 @@ function ldComplete(win){if(mode==='end'||ldRewarded)return;ldStopVoice();let c=
   }else if(tbcPlayed)ldSave()
  }
  let score=Math.max(0,Math.round(totalCrystals*250+kills*110+archive.length*350+(ok?1500:0)+party[active].hp-elapsed));if(score>best){best=score;try{Q98Save.local.setItem('qt444-best',String(best))}catch{}}
- sound(ok?600:70,.36,ok?'sine':'sawtooth');const body=recruit+'<p class="report80">'+(ok?ldHomeLine(c):[loss,globalThis.Q80?.counter()].filter(Boolean).join(' ')||'Vẫn giữ đồ. Thử đổi đội hoặc trang bị.')+'</p>'+ldProfile()+(ok?'<div class="ldRewardBanner">◈ +'+ldMoney1500(coins)+' · +'+xp+' XP · +'+earned23+' tiêu bản</div><p>Tin cậy '+ldNPC(c.npc).name+': '+ldTrust(c.npc)+'/10'+(newCard?' · Thẻ mới: '+LD_CARDS.find(a=>a.id===newCard).name:'')+'</p>':'')+(ldRank()>oldRank?'<div class="ldRewardBanner">THĂNG HẠNG '+LD_RANKS[oldRank]+' → '+LD_RANKS[ldRank()]+'!</div>':'')+'<div class="results"><div>LỌ ĐÃ NHẶT<strong>'+found+'</strong></div><div>DẤU ĐÃ THU<strong>'+archive.length+'</strong></div><div>DỊ THỂ<strong>'+kills+'</strong></div><div>ĐIỂM / KỶ LỤC<strong>'+score+' / '+best+'</strong></div></div>';
+ sound(ok?600:70,.36,ok?'sine':'sawtooth');const body=recruit+'<p class="report80">'+(ok?ldHomeLine(c):[loss,globalThis.Q80?.counter()].filter(Boolean).join(' ')||'Vẫn giữ đồ. Thử đổi đội hoặc trang bị.')+'</p>'+ldProfile()+(ok?'<div class="ldRewardBanner">◈ +'+ldMoney1500(coins)+' · +'+xp+' XP · +'+earned23+' tiêu bản</div>'+(gardenAdvance?'<p>Vườn ươm · Lớn thêm 1 nhịp sau kèo.</p>':'')+'<p>Tin cậy '+ldNPC(c.npc).name+': '+ldTrust(c.npc)+'/10'+(newCard?' · Thẻ mới: '+LD_CARDS.find(a=>a.id===newCard).name:'')+'</p>':'')+(ldRank()>oldRank?'<div class="ldRewardBanner">THĂNG HẠNG '+LD_RANKS[oldRank]+' → '+LD_RANKS[ldRank()]+'!</div>':'')+'<div class="results"><div>LỌ ĐÃ NHẶT<strong>'+found+'</strong></div><div>DẤU ĐÃ THU<strong>'+archive.length+'</strong></div><div>DỊ THỂ<strong>'+kills+'</strong></div><div>ĐIỂM / KỶ LỤC<strong>'+score+' / '+best+'</strong></div></div>';
  ldModal(ok?'XONG KÈO!':'BỂ KÈO RỒI!',(c?'HẠNG '+c.rank:'QUẬN 444'),body,[['VỀ TRỤ SỞ',ldHQ],['HỢP ĐỒNG MỚI',()=>ldBoard(true)],['ĐỔI ĐỘI TRƯỞNG',selectHero]],'end')}
 function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 444','HỒ SƠ NHÀ THÁM HIỂM',ldProfile()+'<div class="ldHQOptions"><button id="hqMissions"><b>Hợp đồng mới</b><span>Chọn MAIN, chọn nhiệm vụ</span></button><button id="hqBag"><b>Kho đồ</b><span>Túi cứu thương · '+LD.crystals+' tiêu bản</span></button><button id="hqCards"><b>Tiêu Bản Chiến</b><span>Nuôi quái · Ghép thẻ</span></button><button id="hqFriends"><b>Quan hệ khu phố</b><span>'+LD_NPCS.length+' hồ sơ · đội Kính Gỉ</span></button><button id="hqHome"><b>Về menu</b><span>QUẬN 444</span></button></div>',[],'hq');$('hqMissions').onclick=selectHero;$('hqBag').onclick=ldInventory;$('hqCards').onclick=()=>ldGoCards1500();$('hqFriends').onclick=ldRelationships;$('hqHome').onclick=menu}
 // Equipment bought in an earlier version remains on the profile. No shop or

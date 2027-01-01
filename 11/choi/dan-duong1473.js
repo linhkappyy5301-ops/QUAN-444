@@ -17,12 +17,12 @@
  // [nút trên đảo, tên, ai chỉ, câu nói, khi nào, cách mở]
  const PLACES=[
   ['forge','Xưởng Sắt','sau','Có tiêu bản rồi hả? Đem qua đây chú rèn cho, kèo sau đỡ đau hơn liền.',()=>wins()>=1,'Thắng 1 kèo săn'],
-  ['street99','Vào phố','dung','Trong phố đông vui lắm em. Dạo không tốn lượt, mà việc kiếm tiền thì đầy.',()=>wins()>=1,'Thắng 1 kèo săn'],
+  ['street99','Vào phố','dung','Dạo phố không tốn lượt săn. Bán đồ nghề giúp dân, có xu rèn đội và quà cho kèo sau.',()=>wins()>=1,'Thắng 1 kèo săn'],
   ['team997','Xếp đội','linh','Mình đi chung nha. Vô Xếp đội chọn ai dẫn đầu, ai đứng sau hỗ trợ.',()=>G.Q75.unlocked(2),'Mở Phương Linh'],
-  ['fishmap444','Bến Hàm Cá','dung','Bến Hàm Cá có con cá mang cái đèn trên đầu kìa. Em câu lên, anh chụp cho một tấm!',()=>wins()>=2,'Thắng 2 kèo săn'],
+  ['fishmap444','Bến Hàm Cá','dung','Câu cá bán lấy xu, hoặc tặng cư dân ở bến. Họ chỉ cho em chuyện cái bóng dưới sông.',()=>wins()>=2,'Thắng 2 kèo săn'],
   ['hq','Trụ sở','linh','Đồ đạc để hết ở Trụ sở rồi. Áo mới, chiêu mới cũng thay ở đó.',()=>wins()>=2,'Thắng 2 kèo săn'],
-  ['labmap444','Vườn 444','linh','Trứng dị thể nhặt được đừng bỏ. Đem ra vườn ấp thử coi nở con gì.',()=>wins()>=3,'Thắng 3 kèo săn'],
-  ['tbc144','Đấu bài','dung','Có sòng bài tiêu bản mới mở. Thua thì đừng có khóc nghen!',()=>wins()>=3,'Thắng 3 kèo săn'],
+  ['labmap444','Vườn 444','linh','Mẫu dị thể đã quét thì để dành ươm. Trồng nấm, gói đem đi săn hồi máu.',()=>wins()>=3,'Thắng 3 kèo săn'],
+  ['tbc144','Đấu bài','dung','Mẫu săn, giấy ảnh và hóa chất đem rửa thẻ. Đấu bài dùng chung ví xu với săn quái.',()=>wins()>=3,'Thắng 3 kèo săn'],
   ['more143','Khám phá','sau','Còn lại thì tự mò đi con. Sổ tay, radio, công tuần, chú để hết trong này.',()=>wins()>=4,'Thắng 4 kèo săn']
  ];
  const place=id=>PLACES.find(p=>p[0]===id),known=id=>S.all||!place(id)||S.open.includes(id);

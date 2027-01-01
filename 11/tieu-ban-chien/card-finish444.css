@@ -39,3 +39,9 @@
  #app>.dau .tay .the :is(.utg,.ben){right:1.5%!important}
  #app>.dau .tay .the :is(.phi,.utg){top:0!important}
  #app>.dau .tay .the :is(.suc,.ben,.loai.giua){bottom:0!important}
+
+/* 15.0.4 · The top stat glyph and its accent/ink need real room inside
+   the playing-card silhouette, even during the tilted hand animation. */
+#app>.dau .tay .the :is(.phi,.utg){top:5%!important}
+#app>.dau .tay .the .so{font-size:17cqw!important;line-height:1!important}
+#app>.dau .lessonV5 header{line-height:1.42!important;padding-block:3px!important}

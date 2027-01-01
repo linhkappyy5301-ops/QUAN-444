@@ -48,7 +48,7 @@ const STEPS=[
   tip:()=>'Xưởng Sắt → Nhánh luyện. Mỗi tầng chọn một nhánh.',
   ok:()=>{const P=G.Q78Phong;if(!P)return false;for(let i=0;i<6;i++)if(P.level(i)>0)return true;return false}},
  {id:'cards',t:'Thử một ván Tiêu Bản Chiến',
-  tip:()=>'Trụ sở → Tiêu Bản Chiến. Nuôi và ghép quái để đấu.',
+  tip:()=>'Menu → Đấu bài. Mẫu săn, giấy ảnh và hóa chất dùng để rửa thẻ.',
   ok:()=>{try{const c=LD.tbc1500?.cards||JSON.parse(G.Q98Save.local.getItem('q444-card-prototype-v1')||'null');return num(LD.duels)>0||num(c?.thang)+num(c?.thua)+num(c?.hoaTran)>0}catch{return num(LD.duels)>0}}}
 ];
 function status(){
@@ -111,16 +111,17 @@ const PC_SHORT=[PC[0],PC[1],PC[2],PC[3],PC[5],PC[10]];
 const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Mở Linh','Thắng <b>2 kèo săn</b>. Đủ mục tiêu, đi qua cổng.'],
- ['Sau trận','<b>Kèo tiếp</b> đi săn ngay. <b>Về đảo</b> để rèn hoặc đổi việc.'],
- ['Vào phố → Xây phố','<b>Giao cơm</b> để mở Cơm sườn miễn phí. Xây Khu bảo hộ cho dân đánh phụ, Chốt gác để thuê người.'],
+ ['Sau trận','<b>Kèo tiếp</b> đi săn ngay. <b>Về đảo</b> để dùng xu, tiêu bản rèn đội.'],
+ ['Làm nghề','Chụp ảnh lấy giấy ảnh, đào đá lấy hóa chất để rửa thẻ. Trồng nấm dùng trong trận hoặc bán lấy xu.'],
+ ['Xây phố','<b>Giao cơm</b> để mở Cơm sườn miễn phí. Xây Khu bảo hộ cho dân đánh phụ, Chốt gác để thuê người.'],
  ['Nhận công','Thắng kèo săn được <b>1 dấu</b>. Đủ 4 dấu chọn tiền hoặc tiêu bản.'],
  ['Cốt truyện','Có <b>28 ngày</b> để hạ Mắt Xanh. Mỗi ngày hai buổi. Chạm <b>Lối về</b> trên đảo để xem bước kế.']
 ];
 const TIPS=[
- ['Chọn kèo theo phần thưởng','Săn quái để lên cấp. Vào phố gặp cư dân, săn ảnh, đào đá, chăm vườn hoặc giao hàng.'],
+ ['Một ví, nhiều cách kiếm','Săn quái, làm nghề, bán đồ và đấu bài dùng chung xu. Dùng xu và tiêu bản rèn đội; xây hoặc chăm vườn để hỗ trợ kèo sau.'],
  ['Hạng đội','Thắng kèo săn để lấy XP. Điểm trận quyết định tiền thưởng. Đủ hạng S, chọn 3 nhánh luyện cho người dẫn.'],
  ['Lên hạng từ F đến S','Hạng săn cao hơn, kèo khó hơn và thưởng lớn hơn.'],
- ['Đào B3','Ghé Hẻm cơ khí, vào Xưởng Bơm 08 để đào mạch đá.'],
+ ['Đào đá','Menu → Kiếm việc làm → Đào đá. Hóa chất từ mạch đã nhặt dùng rửa thẻ; pha khoáng để hỗ trợ săn, ươm hoặc xây phố.'],
  ['Radio 444','Đảo → Thêm → Radio 444.'],
  ['Mở trang phục','Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
  ['Hạng kèo ngẫu nhiên','Kèo đầu hạng F. Sang buổi hoặc thắng săn nhanh sẽ bốc hạng mới, tối đa bằng hạng đội. Đổi hồ sơ vẫn giữ hạng.'],
@@ -200,17 +201,17 @@ function roadHTML(){
 }
 // Native targets only; no fake completion, rewards or automatic training skip.
 const ROUTES444=Object.freeze([
- ['street99','◈','Vào phố','Cư dân · xây phố'],
- ['forge','✦','Xưởng Sắt','Nâng cấp · luyện chiêu'],
+ ['street99','◈','Vào phố','Xây phố · trợ lực khi săn'],
+ ['forge','✦','Xưởng Sắt','Xu, tiêu bản → tăng sức'],
  ['dan144','◎','Lối về','Tiếp cốt truyện'],
- ['fishmap444','≈','Bến Hàm Cá','Câu cá · khám phá']
+ ['fishmap444','≈','Bến Hàm Cá','Câu cá → xu, tặng dân']
 ]);
 const NAV444=new Set(['mission',...ROUTES444.map(r=>r[0])]);
 function nextHTML(){
  const n=Math.max(0,num(LD?.completed)),first=n===0,second=n===1;
  const step=first?'01 / KÈO ĐẦU':second?'02 / MỞ ĐỒNG ĐỘI':'03 / SĂN & KHÁM PHÁ';
  const title=first?'Nhận kèo đầu tiên':second?'Thắng thêm 1 kèo':'Nhận kèo săn';
- const desc=first?'Chọn kèo → Xếp đội → Vào trận.':second?'Thắng kèo thứ hai để Linh vào đội.':'Đổi hồ sơ vẫn giữ hạng đã bốc.';
+ const desc=first?'Chọn kèo → Xếp đội → Vào trận.':second?'Thắng thêm kèo để Linh vào đội; dùng xu và tiêu bản rèn sức.':'Săn lấy xu, chế đồ giúp dân, rèn đội rồi săn tiếp.';
  const label=!fromIsland?'VÀO ĐẢO 444':first?'NHẬN KÈO ĐẦU TIÊN':second?'NHẬN KÈO TIẾP':'NHẬN KÈO SĂN';
  const primary='<div class="guidePrimary444"><span class="guideStep444">'+step+'</span><h3>'+title+'</h3><p>'+desc+'</p><button type="button" id="hd78native" class="go78 routeCall444" data-native="mission">'+label+' <span aria-hidden="true">›</span></button></div>';
  return primary+'<div class="guideOther444"><small>KHÁM PHÁ THEO CÁCH CỦA BẠN</small><div>'+ROUTES444.map(([id,icon,name,desc])=>'<button type="button" data-native="'+id+'"><i aria-hidden="true">'+icon+'</i><span><b>'+name+'</b><small>'+desc+'</small></span><em aria-hidden="true">›</em></button>').join('')+'</div></div>';

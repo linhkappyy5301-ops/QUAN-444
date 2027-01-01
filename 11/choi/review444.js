@@ -49,7 +49,7 @@
  const following=()=>{const id=LD.review444?.following;return has(id)?id:LD.ben444?.pet===3&&LD.ben444?.garden?.follow?'ca-bong-kinh':null};
  function commitPatch(fields){
   try{if(Q98Save.local.getItem(ldKey11)!==ldLast11)return false}catch{return false}
-  if(!fields||Object.keys(fields).some(k=>!['review444','ben444','coins','crystals','trust','ship99','bike99','pho143','specimenSpent'].includes(k)))return false;
+  if(!fields||Object.keys(fields).some(k=>!['review444','ben444','coins','crystals','trust','ship99','bike99','pho143','specimenSpent','sapNghe1500'].includes(k)))return false;
   if('specimenSpent' in fields){
    const n=fields.specimenSpent,old=LD.specimenSpent||{};
    if(!n||typeof n!=='object'||Array.isArray(n))return false;
@@ -63,6 +63,15 @@
   if('bike99' in fields&&!G.QBike99?.valid(fields.bike99))return false;
   if('pho143' in fields&&!G.QPho143?.validDistrict(fields.pho143))return false;
   for(const k of ['coins','crystals'])if(k in fields&&(!Number.isSafeInteger(fields[k])||fields[k]<0))return false;
+  if('sapNghe1500' in fields&&(!G.QVuon444?.stallTransferValid?.(LD.ben444,fields.ben444,fields.sapNghe1500)||
+   'coins' in fields&&fields.coins!==LD.coins||'crystals' in fields&&fields.crystals!==LD.crystals||
+   'specimenSpent' in fields&&JSON.stringify(fields.specimenSpent)!==JSON.stringify(LD.specimenSpent||{})))return false;
+  // Native city delivery has its own verified settlement adapter.
+  const ship=fields.ship99,oldShip=LD.ship99;
+  if(!fields.ben444&&G.QVuon444?.flowEnabled?.()&&oldShip&&!oldShip.paid&&ship?.paid&&ship.turn===oldShip.turn&&
+   !ship.legacy&&!ship.cancelled&&Number.isSafeInteger(ship.pay)&&ship.pay>0){
+   const next=G.QVuon444.externalStep(LD.ben444,'native:'+ship.turn,'ship',dayKey());if(next)fields.ben444=next;
+  }
   // One equipped follower across city and lab, while existing work assignments stay separate.
   const b=fields.ben444;
   if(b){const d=fields.review444||snapshot();if(b.pet===3&&!d.pets.includes('ca-bong-kinh'))d.pets.push('ca-bong-kinh');const was=LD.ben444?.garden?.follow===true,now=b.garden?.follow===true;
@@ -70,8 +79,29 @@
    if(b.pet===3||fields.review444||was!==now)fields.review444=d;
   }else if(fields.review444&&LD.ben444?.pet===3&&LD.ben444.garden){const wants=fields.review444.following==='ca-bong-kinh';if(wants!==!!LD.ben444.garden.follow){const n=clone(LD.ben444);n.garden.follow=wants;if(wants)n.job=false;fields.ben444=n}}
   let old={};for(const k in fields)old[k]=LD[k];Object.assign(LD,fields);
-  try{if(ldSave())return true}catch{}
+  let saved=false;try{saved=!!ldSave()}catch{}
+  if(saved){if('sapNghe1500' in fields)G.QQuan1500?.syncGardenStock();return true}
   for(const k in old)if(old[k]===undefined)delete LD[k];else LD[k]=old[k];return false;
+ }
+ function gardenActivity(id,before,after){
+  if(!G.QVuon444?.flowEnabled?.()||!LD.ben444?.garden)return null;
+  let proof=null,kind=null;
+  const nursery=id.startsWith('photo:mission-complete:nursery1504-')||id.startsWith('photo:receipt:photo444/')&&id.endsWith('/nursery1504');
+  const field=nursery?'focusNursery1504':'focus1457',a=before?.photo?.[field],b=after?.photo?.[field];
+  if((id.startsWith('photo:receipt:')||id.startsWith('photo:mission-complete:'))&&a?.id&&b?.id===a.id&&
+   a.status==='active'&&b.status==='done'&&b.proof&&after.photo.shots?.some(s=>s.uid===b.proof&&s.mission===b.id&&s.ok===true)){
+   proof=b.id;kind='photo';
+  }
+  const d=before?.shipper,e=after?.shipper;
+  if(id.startsWith('shipper:rev:')&&d?.phase==='street'&&e?.phase==='receipt'&&d.shiftId===e.shiftId&&
+   e.log?.length===d.log?.length+1&&e.log.at(-1)?.id===e.shiftId&&e.orders?.some(o=>o.status==='done')){
+   proof='direct:'+e.shiftId;kind='ship';
+  }
+  if(id.startsWith('mine:')&&Array.isArray(before?.mine?.ore)&&Array.isArray(after?.mine?.ore)){
+   const i=after.mine.ore.findIndex((n,i)=>n===3&&before.mine.ore[i]===2);
+   if(i>=0){proof='mach:'+i;kind='mine'}
+  }
+  return proof&&kind?G.QVuon444.externalStep(LD.ben444,proof,kind,dayKey()):null;
  }
  function change(id,mutate){const d=snapshot();if(typeof id!=='string'||!id||d.receipts.includes(id))return false;const w={coins:LD.coins,crystals:LD.crystals,trust:{...LD.trust}};
   // Mực Âm Bản rewards only a new, accepted native photo proof, once per game day.
@@ -80,7 +110,9 @@
   if(key&&!prior&&d.following==='muc-am-ban'&&ownsNew(d,'muc-am-ban')&&photoProofs(d.photo).some(([k])=>k===key)){
    const today=dayKey();if(today&&d.petSkillDays.muc!==today&&Number.isSafeInteger(w.crystals+1)){d.petSkillDays.muc=today;w.crystals++}
   }
-  d.rev++;d.receipts.push(id);d.receipts=d.receipts.slice(-200);return commitPatch({review444:d,...w})
+  // Apply the same once-only household tick in the verified job transaction.
+  const garden=gardenActivity(id,LD.review444,d);
+  d.rev++;d.receipts.push(id);d.receipts=d.receipts.slice(-200);return commitPatch({review444:d,...w,...(garden?{ben444:garden}:{})})
  }
  function claimPet(id){if(!Object.hasOwn(newPets,id)||has(id)||!petProgress(id).ready)return false;return change(newPets[id],d=>{if(ownsNew(d,id)||!petProgress(id).ready)return false;d.petGrants[id]=newPets[id];d.pets.push(id);return true})}
  // In bóng is a daily reprint of a NEW real valid photograph, never replay

@@ -29,12 +29,14 @@
  const beast=e=>[e.qKind,e.type].find(id=>id&&G.Q14Beasts?.has(id))||null;
 
  const box=()=>G.Q98Save?.local||localStorage;
- const kho={co:[0,0,0,0],anh:{},hang:['','','',''],hangAnh:{},dem:0,khach:0,qua:''};
+ let kho={v:1,co:[0,0,0,0],anh:{},hang:['','','',''],hangAnh:{},dem:0,khach:0,qua:''};
  // Mỗi chữ số là hạng kèo của một món. Bán theo thứ tự nhặt, tránh bán đồ F giá S.
  // Hàng cũ chưa có dấu giữ hạng của chủ sạp lúc mở bản lưu.
  const stamps=(v,n)=>typeof v==='string'&&v.length===n&&/^[0-6]*$/.test(v)?v:String(ldRank()).repeat(n);
  try{
-  const d=JSON.parse(box().getItem(KEY));
+  // Once the main profile contains a Sạp, the old key is read-only backup.
+  // Q98Save scopes both keys to the active save; never merge them or reimport.
+  const d=LD.sapNghe1500?.v===1?LD.sapNghe1500:JSON.parse(box().getItem(KEY));
   if(d&&Array.isArray(d.co)){
    kho.co=MENU.map((_,i)=>min(N.cap,max(0,d.co[i]|0)));
    kho.hang=kho.co.map((n,i)=>stamps(d.hang?.[i],n));
@@ -44,16 +46,44 @@
    }
   }
  }catch{}
- const save=()=>{try{const data=JSON.stringify(kho);box().setItem(KEY,data);return box().getItem(KEY)===data}catch{return false}};
+ // One atomic main-profile write, so goods, gift receipts and coins cannot
+ // diverge when local storage is full, stale, or the player changes accounts.
+ const copyKho=()=>JSON.parse(JSON.stringify(kho));
+ function save(next,delta=0){
+  const old=LD.sapNghe1500,cash=LD.coins,balance=cash+delta;
+  if(!Number.isSafeInteger(balance)||balance<0)return false;
+  LD.sapNghe1500=next;LD.coins=balance;
+  try{if(ldSave()===true){kho=next;return true}}catch{}
+  if(old===undefined)delete LD.sapNghe1500;else LD.sapNghe1500=old;
+  LD.coins=cash;return false;
+ }
  function add(items,ids=[],ri=ldRank()){
-  const mark=String(Number.isInteger(ri)&&ri>=0&&ri<=6?ri:0);
-  const got=kho.co.map((n,i)=>min(N.cap-n,max(0,items[i]|0)));
-  got.forEach((count,i)=>{kho.co[i]+=count;kho.hang[i]+=mark.repeat(count)});
+  const next=copyKho(),mark=String(Number.isInteger(ri)&&ri>=0&&ri<=6?ri:0);
+  const got=next.co.map((n,i)=>min(N.cap-n,max(0,items[i]|0)));
+  got.forEach((count,i)=>{next.co[i]+=count;next.hang[i]+=mark.repeat(count)});
   let anh=0;
-  for(const id of ids)if((kho.anh[id]||0)<9){
-   kho.anh[id]=(kho.anh[id]||0)+1;kho.hangAnh[id]=(kho.hangAnh[id]||'')+mark;anh++;
+  for(const id of ids)if((next.anh[id]||0)<9){
+   next.anh[id]=(next.anh[id]||0)+1;next.hangAnh[id]=(next.hangAnh[id]||'')+mark;anh++;
   }
-  save();return {got,n:got.reduce((a,b)=>a+b,0),anh};
+  if(!save(next))return {got:[0,0,0,0],n:0,anh:0};
+  return {got,n:got.reduce((a,b)=>a+b,0),anh};
+ }
+ // Nursery products already have physical species identity. Only the two
+ // approved pilot groups have a proven STUFF mapping. Old stock is preserved.
+ const gardenKinds=Object.freeze({'cua-kim-sat':1,'ma-ao-mua':0});
+ function gardenQuote(species){
+  if(!G.QVuon444?.flowEnabled?.()||!Object.hasOwn(gardenKinds,species))return null;
+  const i=gardenKinds[species];return {i,name:MENU[i].ten,can:!on&&kho.co[i]<N.cap};
+ }
+ function stageGardenTransfer(species){
+  const q=gardenQuote(species);if(!q?.can)return null;
+  const next=copyKho();next.co[q.i]++;
+  // Garden harvests currently do not store hunt rank provenance. Use the
+  // conservative F stamp in this pilot, never sell F materials at rank S.
+  next.hang[q.i]+='0';return next;
+ }
+ function syncGardenStock(){
+  if(G.QVuon444?.flowEnabled?.()&&LD.sapNghe1500?.v===1)kho=JSON.parse(JSON.stringify(LD.sapNghe1500));
  }
  const total=()=>kho.co.reduce((a,b)=>a+b,0);
  const album=()=>Object.keys(kho.anh).filter(id=>kho.anh[id]>0&&G.Q14Beasts?.has(id));
@@ -211,21 +241,15 @@
  function give(best){
   const o=on,s=o.seats[best];if(!s||s.eat>=0||s.gone>=0)return;
   const m=s.m,quick=s.t/s.wait<.5,id=m===4?s.id:m;
-  const items=m===4?kho.anh:kho.co,stamps=m===4?kho.hangAnh:kho.hang;
+  const next=copyKho(),items=m===4?next.anh:next.co,stamps=m===4?next.hangAnh:next.hang;
   if(!items[id]||!stamps[id])return;
-  const marks=stamps[id],pay=pays(m,quick,+marks[0]),oldGift=kho.qua;
+  const marks=stamps[id],pay=pays(m,quick,+marks[0]);
   if(!Number.isSafeInteger(LD.coins+pay))return;
   const gift=m===o.e&&o.giup+1===o.need;
-  if(gift)kho.qua=NIGHT[o.e].qua;
-  kho.khach++;items[id]--;stamps[id]=marks.slice(1);
+  if(gift)next.qua=NIGHT[o.e].qua;
+  next.khach++;items[id]--;stamps[id]=marks.slice(1);
   if(m===4&&!items[id]){delete items[id];delete stamps[id]}
-  const stored=save();
-  if(stored)LD.coins+=pay;
-  if(!stored||ldSave()===false){
-   kho.qua=oldGift;kho.khach--;items[id]=marks.length;stamps[id]=marks;
-   if(stored){LD.coins-=pay;save()}
-   return shake(null,'Chưa lưu được. Mở lại sạp để thử lại.');
-  }
+  if(!save(next,pay))return shake(null,'Chưa lưu được. Mở lại sạp để thử lại.');
   if(m===4)tray(null);
   else{o.have[m]--;o.want[m]--}
   o.used[m]++;o.served++;o.done++;o.coins+=pay;o.streak++;
@@ -239,7 +263,7 @@
  function status(){const o=on,x=NIGHT[o.e];o.q('header p').textContent=o.giup>=o.need?x.xong:x.ten+' '+o.giup+'/'+o.need+' · Khách '+min(o.guests,o.done+1)+'/'+o.guests;o.q('.q15tien').textContent=o.coins?'+'+money(o.coins):''}
  function paintStock(){const o=on;o.d.dataset.phase=o.phase;o.d.querySelectorAll('[data-mon]').forEach((b,i)=>{const n=i===4?photos():o.phase==='ban'?o.have[i]:kho.co[i];b.querySelector('span').textContent='×'+n;b.disabled=!n||o.phase!=='ban';b.setAttribute('aria-label',(MENU[i]||ANH).ten+', còn '+n)})}
  function close(){
-  const o=on;o.phase='xong';kho.dem++;save();paintStock();
+  const o=on;o.phase='xong';const next=copyKho();next.dem++;save(next);paintStock();
   tray(null);const best=o.used.indexOf(max(...o.used)),miss=o.guests-o.served,ok=o.giup>=o.need,x=NIGHT[o.e];
   o.q('header p').textContent='Dọn sạp';
   card('<h3>'+(ok?x.xong+'!':miss===0?'Sạch sạp!':o.served?'Dọn sạp':'Ế rồi')+'</h3><p class="q15tong">+'+money(o.coins)+'</p><p>'+(ok?'Xóm gửi '+x.mon+' vào kèo sau. ':'')+'Bán cho '+o.served+'/'+o.guests+' khách'+(o.served?', chạy nhất là '+(MENU[best]||ANH).ten.toLowerCase():'')+'.</p><div>'+(total()>=N.least?'<button type="button" class="q15phu" data-them>Bán tiếp</button>':'')+'<button type="button" class="q15chinh" data-ve>Dọn về</button></div>');
@@ -364,8 +388,8 @@
   }});
  }
  const picture=()=>{try{return '<img class="quan1500anh" alt="" src="'+cart().toDataURL()+'">'}catch{return ''}};
- G.QQuan1500=Object.freeze({picture,enter,street,receipt,total,SPOT,MENU,NIGHT,N,KEY,
+ G.QQuan1500=Object.freeze({picture,enter,street,receipt,total,SPOT,MENU,NIGHT,N,KEY,gardenQuote,stageGardenTransfer,syncGardenStock,
   // Món xóm gửi cho kèo kế tiếp; QHem1480 đặt xong thì nhận.
-  get gift(){return kho.qua},take(){kho.qua='';save()},get photos(){return photos()},get ready(){return total()>=N.least},get stock(){return kho.co.slice()},get active(){return !!on},get opened(){return kho.dem>0},
+  get gift(){return kho.qua},take(){if(!kho.qua)return false;const next=copyKho();next.qua='';return save(next)},get photos(){return photos()},get ready(){return total()>=N.least},get stock(){return kho.co.slice()},get active(){return !!on},get opened(){return kho.dem>0},
   get state(){return on&&{phase:on.phase,e:on.e,giup:on.giup,need:on.need,seats:on.seats.map(s=>s&&{m:s.m,id:s.id,t:s.t,eat:s.eat}),served:on.served,done:on.done,guests:on.guests,coins:on.coins}},add(a,ids){add(a,ids)}});
 })();

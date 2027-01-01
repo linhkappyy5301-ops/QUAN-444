@@ -5,7 +5,14 @@
  const crops=['Nấm mang','Lá gỉ'],ids=['nam-mang','la-gi'],water=['Cạn','Ngọt','Lợ'];
  const sites=[[-450,'Bơm ngọt'],[-220,'Vòm râm'],[15,'Bãi sáng'],[250,'Bơm lợ'],[490,'Bể kính']];
  const prices=[12,15],effects=['Hồi 12% máu tối đa','Giảm 20% mức chậm do địa hình'];
- const seedStock=[3,3],seedMax=12,canMax=4,plotSites=[1,2,7,8,9,10,11,12],penSites=[17,18,19],tubeSites=[21,22,23],ranchIDs=['cua-kim-sat','ma-ao-mua','ho-kim-giay'],ranchNames=['Cua Kim Sắt','Ma Áo Mưa','Hổ Kim Giây'],ranchGoods=['Mảnh càng sắt','Dịch màng mưa','Vụn kim giây'],ranchPrices=[18,23,28];
+ // Private, isolated pilot: no change to ordinary saves or the approved
+ // calendar. Only committed work after the garden was fed/watered can help.
+ const flowKinds=Object.freeze({hunt:'Thắng kèo săn',photo:'Nộp ảnh',ship:'Chốt ca giao hàng',mine:'Nhặt khoáng',fish:'Câu được cá'});
+ const flowEnabled=()=>G.Q444Trial==='gardenflow1504';
+ const flowDay=v=>typeof v==='string'&&/^\d+:[0-6]$/.test(v);
+ function flowRead(v){return v?.v===1?{v:1,day:flowDay(v.day)?v.day:null,used:num(v.used,2),
+  last:Object.hasOwn(flowKinds,v.last)?v.last:null,seen:Array.isArray(v.seen)?[...new Set(v.seen.filter(x=>typeof x==='string'&&x.length<=220))].slice(-96):[]}:null}
+ const seedStock=[3,3],seedMax=12,canMax=4,plotSites=[1,2,7,8,9,10,11,12],penSites=[17,18,19],tubeSites=[21,22,23],ranchIDs=['cua-kim-sat','ma-ao-mua','ho-kim-giay'],ranchNames=['Cua Kìm Sắt','Ma Áo Mưa','Hổ Kim Giây'],ranchGoods=['Mảnh càng sắt','Dịch màng mưa','Vụn kim giây'],ranchPrices=[18,23,28];
  const plotIndex=site=>plotSites.indexOf(site),penIndex=site=>penSites.indexOf(site),tubeIndex=site=>tubeSites.indexOf(site),habitat=i=>i%2;
  const validProof=(key,i)=>key==='photo444/'+ranchIDs[i]+'/base'||key==='photo444/'+ranchIDs[i]+'/rare';
  const validSpecies=id=>typeof id==='string'&&id.length<=80&&/^[a-zA-Z0-9_-]+$/.test(id)&&!['constructor','prototype','__proto__'].includes(id);
@@ -17,8 +24,9 @@
  function fillPlots(g){for(let i=0;i<8;i++)if(!g.plots[i]){const j=g.plots.findIndex((b,j)=>j>=8&&b);if(j>=0){g.plots[i]=g.plots[j];g.plots[j]=null}}}
  
  function recover(raw){
-  const x=raw?.v===1?raw:{};
+  const x=raw?.v===1?raw:{},flow=flowRead(x.flow1504);
   const value={v:1,rev:num(x.rev),growTurn:num(x.growTurn??x.rev),can:num(x.can,2),canLeft:num(x.canLeft??(x.can?1:0),canMax),follow:x.follow===true,seen:x.seen===true,
+   ...(flow?{flow1504:flow}:{}),
    doseUsed:num(x.doseUsed,4),boostUsed:num(x.boostUsed,2),
    rainDay:typeof x.rainDay==='string'&&/^\d+:[0-6]$/.test(x.rainDay)?x.rainDay:null,packed:ids.map((_,i)=>num(x.packed?.[i],99)),matchSeq:num(x.matchSeq),active:x.active===1||x.active===2?x.active:0,
    stock:ids.map((_,i)=>num(x.stock?.[i],99)),seeds:seedStock.map((v,i)=>num(x.seeds?.[i]??v,seedMax)),
@@ -36,6 +44,24 @@
     const b=x.plots?.[i];
     return b&&[0,1].includes(b.kind)?{kind:b.kind,stage:num(b.stage,3),due:num(b.due)}:null;
    })};fillPlots(value);return value;
+ }
+ // A candidate, not a write. The work transaction owns the save. The
+ // source adapters only call this after validating a new completion proof.
+ function externalStep(base,id,kind,day=G.QReview444?.dayKey?.()){
+  if(!flowEnabled()||base?.v!==1||!base.garden||!Object.hasOwn(flowKinds,kind)||!flowDay(day)||
+   typeof id!=='string'||!id||id.length>200)return null;
+  const g=recover(base.garden),f=flowRead(g.flow1504)||{v:1,day:null,used:0,last:null,seen:[]};
+  const key=kind+':'+id;
+  if(f.seen.includes(key)||(f.day===day&&f.used>=2)||g.rev>=1e8||g.growTurn>=1e8)return null;
+  // No advance for empty beds, seedlings without water, dry eggs or an
+  // unfed pen. A mature item cannot turn an unrelated job into free ticks.
+  if(!g.plots.some(q=>q?.stage===1&&q.due>g.growTurn)&&
+   !g.ranch.some(q=>q.egg?.stage===2&&q.egg.due>g.growTurn||q.count&&q.fed&&q.due>g.growTurn))return null;
+  g.growTurn++;g.rev++;
+  for(const q of g.plots)if(q?.stage===1&&q.due<=g.growTurn)q.stage=2;
+  if(f.day!==day){f.day=day;f.used=0}f.used++;f.last=kind;f.seen.push(key);f.seen=f.seen.slice(-96);
+  g.flow1504=f;
+  return {...base,garden:g};
  }
  const tx=g=>'ben444:garden:v1:'+String(g.rev+1);
  const rainToday=g=>{const r=G.QReview444,day=r?.dayKey();return day&&r.following()==='u-mua'&&g.rainDay!==day?day:null};
@@ -77,7 +103,7 @@
  }
  function action(s,id,op,site,seed,wallet,choice){
   const g=s.garden,i=plotIndex(site),b=g.plots[i],p=penIndex(site),pen=g.ranch[p],ti=tubeIndex(site),tank=g.ranch[ti];
-  if(id!==tx(g)||g.rev>=1e8||!(op==='ranch-sell'?[0,1,2]:[0,1]).includes(seed))return false;
+  if(id!==tx(g)||g.rev>=1e8||!(['ranch-sell','ranch-send'].includes(op)?[0,1,2]:[0,1]).includes(seed))return false;
   const drain=()=>{if(--g.canLeft<=0){g.canLeft=0;g.can=0}};
   switch(op){
    case 'pump':{
@@ -146,6 +172,12 @@
     if(site!==20||!g.ranch[j]?.goods||!wallet||!Number.isSafeInteger(wallet.coins+ranchPrices[j]))return false;
     g.ranch[j].goods--;wallet.coins+=ranchPrices[j];break;
    }
+   case 'ranch-send':{
+    const j=seed,pen=g.ranch[j];
+    if(!flowEnabled()||site!==20&&site!==penSites[j]||!pen?.goods||!wallet||Object.hasOwn(wallet,'sapNghe1500'))return false;
+    const next=G.QQuan1500?.stageGardenTransfer(pen.species);if(!next)return false;
+    pen.goods--;wallet.sapNghe1500=next;break;
+   }
    case 'feed':
     if(site!==4||![1,2].includes(s.pet)||!g.stock[s.pet-1])return false;
     g.stock[s.pet-1]--;s.pet++;s.fed=s.tide;break;
@@ -154,8 +186,19 @@
     g.follow=!g.follow;if(g.follow)s.job=false;break;
    default:return false;
   }
-  g.rev++;if(!["sell","pack"].includes(op))g.growTurn++;for(const q of g.plots)if(q?.stage===1&&q.due<=g.growTurn)q.stage=2;
+  g.rev++;if(!["sell","pack","ranch-send"].includes(op))g.growTurn++;for(const q of g.plots)if(q?.stage===1&&q.due<=g.growTurn)q.stage=2;
   return true;
+ }
+ // Re-run the exact transfer on a clone for validation; QReview owns the
+ // atomic save and no other call can independently credit the stall.
+ function stallTransferValid(before,after,stall){
+  if(!flowEnabled()||before?.v!==1||after?.v!==1||!before.garden||!after.garden)return false;
+  for(let j=0;j<3;j++){
+   const trial={garden:recover(before.garden)},w={coins:LD.coins,crystals:LD.crystals};
+   if(action(trial,tx(trial.garden),'ranch-send',20,j,w)&&
+    JSON.stringify(trial.garden)===JSON.stringify(after.garden)&&JSON.stringify(w.sapNghe1500)===JSON.stringify(stall))return true;
+  }
+  return false;
  }
  function mount(d,o){
   d.dataset.view='garden';
@@ -167,7 +210,7 @@
   function ui(){
    const i=plotIndex(site),b=g.plots[i],p=penIndex(site),pen=g.ranch[p],ti=tubeIndex(site),tank=g.ranch[ti];
    let line='',label='',other='',bonus='';main='';alt='';extra='';
-   if(site<0){line='Kéo cần bên trái để đi. Thả tay để dừng.';label=''}
+   if(site<0){line=flowEnabled()?(g.flow1504?.day===G.QReview444?.dayKey?.()&&g.flow1504.last?flowKinds[g.flow1504.last]+' · Vườn đã lớn thêm một nhịp. Hôm nay '+g.flow1504.used+'/2 nhịp.':'Chăm trước, rồi đi săn hoặc làm việc để cây và dị thể lớn thêm (2 nhịp/ngày).'):'Kéo cần bên trái để đi. Thả tay để dừng.';label=''}
    else if(site===6){line='Cửa ra · '+(o.backLabel?'Về '+o.backLabel:(o.street?'Về phố':'Về bến'));label='Ra ngoài';main='exit'}
    else if(site===24){line='Anh Dũng · Hồ sơ đã quét và rửa ảnh.';label='Vào phòng tối';main='photo'}
    else if(site===25){const pets=petRoster(),following=G.QReview444?.following?.();line=pets.length?(pets.length+' pet đã mở · '+(pets.find(p=>p.id===following)?.name||'Chưa có pet đi theo')):'Chưa có pet · Mở đồng hành từ nhiệm vụ và bến cá.';label='Chọn pet';if(pets.length)main='choose-pet'}
@@ -180,13 +223,14 @@
    }else if(site===20){
     const j=ranchChoice;
     line='Mẫu nuôi '+speciesName(g.ranch[j].species)+' ×'+g.ranch[j].goods+' · '+G.QTien999.money(ranchPrices[j])+'/món';
-    label='Bán 1';if(g.ranch[j].goods)main='ranch-sell';
+    label='Bán 1';if(g.ranch[j].goods){main='ranch-sell';const quote=G.QQuan1500?.gardenQuote(g.ranch[j].species);if(quote){line+=' · Sạp: '+quote.name+(quote.can?'':' (đầy)');if(quote.can){alt='ranch-send';other='Gửi Sạp'}}}
    }else if(p>=0){
     line='Chuồng '+(p+1)+(pen.species?' · '+speciesName(pen.species):' · Trống')+' · '+pen.count+'/'+capacity(pen);
     if(!pen.count){line+=' · Chọn loài đã quét ở bình ươm.';label='Tới bình ươm';main='to-tube'}
     else if(pen.fed){if(pen.due<=g.growTurn){line+=' · Có mẫu nuôi';label='Thu sản phẩm';main='ranch-collect'}else{line+=' · Còn '+(pen.due-g.growTurn)+' lượt chăm';label='Đang nghỉ'}}
     else{line+=' · Ăn '+crops[p%2];label='Cho cả chuồng ăn';if(g.stock[p%2])main='ranch-feed';if(pen.count<capacity(pen)){alt='to-tube';other='Tới bình ươm'}}
    if(p>=0&&pen?.species&&pen.count&&pen.level<3){bonus='Nâng chuồng · '+(pen.level+1)+' mẫu';if(available(pen.species)>=pen.level+1)extra='ranch-upgrade'}
+   if(p>=0&&pen?.goods){const quote=G.QQuan1500?.gardenQuote(pen.species);if(quote){line+=' · Hàng ×'+pen.goods;if(quote.can){alt='ranch-send';other='Gửi Sạp'}else line+=' · Sạp đầy'}}
    }else if(site===5){
     line=crops[seed]+' ×'+g.stock[seed]+' · '+effects[seed]+' · Đã gói '+g.packed[seed]+' · Túi đồ khi săn (1 món/kèo)';
     label='Bán 1 · '+G.QTien999.money(prices[seed]);other='Gói 1';
@@ -212,7 +256,7 @@
     if(g.can===b.kind+1)main='water';else line+=' Ghé '+sites[b.kind?3:0][1]+'.';
     if(g.follow&&state.pet===3&&!b.kind){alt='help';other='Nhờ cá'}else if(!b.kind&&rainToday(g)){alt='rain';other='Ú Mưa · Tưới'}
    }else if(b.stage===1){
-    line='Còn '+(b.due-g.growTurn)+' lượt · Bơm nước hoặc chăm luống bên.';label='Đang lớn';
+    line='Còn '+(b.due-g.growTurn)+' lượt · '+(flowEnabled()?'Chăm luống hoặc hoàn tất ca bên ngoài.':'Bơm nước hoặc chăm luống bên.');label='Đang lớn';
    }else{
     main='pick';label='Hái ×'+(b.stage===3?2:1);line=crops[b.kind]+(b.stage===3?' · Hai miệng cùng thở.':' đã chín.');
     if(b.stage===2&&b.kind===habitat(i)){
@@ -264,7 +308,7 @@
    if(op==='to-pen')return room.visit(penSites[tubeIndex(site)]);
    if(op==='to-tube')return room.visit(tubeSites[penIndex(site)]);
    if(op==='to-store')return room.visit(5);
-   const before=g.plots[plotIndex(site)],next=o.apply(tx(g),op,site,op==='ranch-sell'?ranchChoice:seed,choice);
+   const before=g.plots[plotIndex(site)],next=o.apply(tx(g),op,site,['ranch-sell','ranch-send'].includes(op)?(site===20?ranchChoice:penIndex(site)):seed,choice);
    if(!next){show('Chưa lưu được. Kiểm tra kho hoặc tải lại.');return}
    lock=performance.now()+320;state=next;g=state.garden;room.react?.(op,site);
    if(op==='help')show('Cá tưới nấm. Bình vẫn còn nguyên.');
@@ -281,6 +325,7 @@
    if(op==='ranch-collect')show('Đã nhập sản phẩm dị thể vào kho.');
    if(op==='seed-buy')show('Đã mua 1 giống '+crops[seed]+'.');
    if(op==='ranch-sell')show('Đã bán một sản phẩm.');
+   if(op==='ranch-send')show('Đã gửi 1 món sang Sạp. Nhận công khi bán.');
    if(op==='pack')show('Đã gói 1 '+crops[seed]+'. Mở Túi đồ khi săn.');
    if(op==='sell')show('Đã bán 1 '+crops[seed]+' · +'+G.QTien999.money(prices[seed]));
    if(G.Q444SFX)G.Q444SFX.emit('garden.'+op);else G.QBell99?.fx(['pump','help','water'].includes(op)?'splash':'chime');ui();
@@ -337,5 +382,5 @@
    ui:(i,time)=>{const dirty=i!==site||!t||(t<until&&time>=until);site=i;t=time;if(dirty)ui()}});
   return ()=>{alive=false;delete d.dataset.picking;const sheet=document.getElementById('farmSpecies444');if(sheet?.open)sheet.close();sheet?.remove();room.stop()};
  }
- G.QVuon444=Object.freeze({recover,action,match,mount,snapshot,doses,plotSites,penSites,tubeSites,ranchIDs,ranchNames,ranchGoods,speciesName,capacity,farmSpecies,petRoster});
+ G.QVuon444=Object.freeze({recover,action,match,mount,snapshot,doses,flowEnabled,externalStep,stallTransferValid,plotSites,penSites,tubeSites,ranchIDs,ranchNames,ranchGoods,speciesName,capacity,farmSpecies,petRoster});
 })();

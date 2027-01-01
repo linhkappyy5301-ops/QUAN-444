@@ -13,12 +13,6 @@ const QRooms1392=(()=>{
  // UI only. Keep the child smaller but readable in the directory, even on a phone.
  const scale=i=>i===6 ? 110/172 : (globalThis.QTiLe999?.RATIO[i] ?? 1);
 
- // Head sizes are matched to the default Duy cut in ti-le999.js.
- // Only the extra cloth above a crown changes its standing height.
- const crownInset={
-  'dung-hao':.055,'rap-deo-vai':.09,'dieu-ca-nguoc-gio':.042,
-  'ben-cang':.054,'lan-go-cua':.044
- };
  // Fit the room as a group. Lend empty space from a narrower coat to the
  // wings before reducing the common scale. The name strips stay clickable.
  function fitTrio(wing){
@@ -34,11 +28,11 @@ const QRooms1392=(()=>{
    const compact=matchMedia('(orientation:portrait) and (max-height:690px), (orientation:landscape) and (max-height:540px)').matches;
    const unit=.94*(room.height-tag-(compact?2:8));
    if(unit<=0)return;
-   const ratios=mates.map(({id})=>{
-    const inset=crownInset[globalThis.Q16Skins?.current(id)]??.04;
-    return scale(id)*.96/(1-inset);
-   });
-   const spans=mates.map(({img},j)=>ratios[j]*(img.naturalWidth/ img.naturalHeight||.5)/.98);
+   const looks=mates.map(({id})=>globalThis.Q16Skins?.current(id)||'original');
+   const ratios=mates.map(({id},j)=>globalThis.QTiLe999?.standRatio(id,looks[j])??scale(id));
+   // The already-approved native Duy rig's coat is ~8% broader than the
+   // old fallback PNG. Reserve this space even when reduced motion is on.
+   const spans=mates.map(({img,id},j)=>ratios[j]*(img.naturalWidth/img.naturalHeight||.5)*(id===0&&looks[j]==='original'&&!globalThis.QTiLe999?.nativeDuy(img)?1.08:1)/.98);
    const width=room.width-1;
    const minWidth=Math.min(width/3,Math.max(68,width*.25));
    const tracks=k=>spans.map(w=>Math.max(minWidth,w*k));
