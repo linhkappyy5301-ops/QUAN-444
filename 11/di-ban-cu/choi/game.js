@@ -268,7 +268,8 @@ function loop(ms){
  if(!last||t<last){
   carry76=0;last=t;draw(t);return;
  }
- carry76+=Math.min(.1,t-last);last=t;
+ // 14.7.9: Safari làm tròn mốc giờ về 1 ms; lệch nhỏ so với bội 1/120 giây là đúng nhịp.
+ {const d=t-last,k=Math.round(d*120);carry76+=Math.min(.1,k&&Math.abs(d-k/120)<.0016?k/120:d)}last=t;
  // At most six updates after a hitch, with the fractional remainder kept.
  // Capping duplicate paints protects the GPU on high-refresh phones.
  if(carry76+1e-9<SIM_STEP76)return;

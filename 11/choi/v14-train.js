@@ -597,7 +597,7 @@
     btnK.classList.toggle('cue14',action==='dash'&&warn>0&&cue);
    }
    c.save();c.lineJoin='round';c.lineCap='round';
-   if(!still&&flash>.086)c.translate(Math.sin(t*122)*flash*12,0);
+   if(!still&&flash>.086)c.translate(Math.sin(t*60)*(flash-.086)*24*(G.Q38Rung?.he??1),0);
    backdrop(t);pot(t);player(t);
    for(const s of dust){
     c.globalAlpha=s.t/s.m;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.vx*.026,s.y-s.vy*.026);c.lineWidth=s.w;c.strokeStyle=s.col;c.stroke();

@@ -222,7 +222,7 @@ function play({root,ctx,arena,s,size,quiet,tieng,done}){
   const z=cam[2],cx=kep(cam[0],480/z-9,969-480/z),cy=kep(cam[1],H/2/z,H-H/2/z),c=ctx;
   c.save();c.translate(480,H/2);c.scale(z,z);c.translate(-cx,-cy);
   const theo=[...cacNguoi].sort((m,n)=>a[n].d-a[m].d);
-  cong.an=f.an;cong.behind=()=>{if(b.cam==='mat')return;const p=cong.jolt*4;c.save();c.translate(sin(s.clock*71)*p,0);if(a.boss)nguoi(c,'boss');cau(c,y);for(const k of theo)if(k!=='boss'&&a[k].d>.02)nguoi(c,k);c.restore()};
+  cong.an=f.an;cong.behind=()=>{if(b.cam==='mat')return;const p=G.Q38Rung?.day(c,cong.jolt,4)??cong.jolt*4;c.save();c.translate(sin(s.clock*46)*p,0);if(a.boss)nguoi(c,'boss');cau(c,y);for(const k of theo)if(k!=='boss'&&a[k].d>.02)nguoi(c,k);c.restore()};
   s.scene=0;arena.paint(c,s,H,quiet);
   if(!f.an)den(c,y);
   // Bên này ấm, bên kia lạnh: nhìn màu là biết phía nào an toàn.

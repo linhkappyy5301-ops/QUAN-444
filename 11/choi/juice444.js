@@ -22,16 +22,23 @@ J.simDelta76=function(dt,consume=false){
 };
 function settleLens(){
  J.stop=J.slow=J.kick=J.recoilAge=J.aimX76=J.aimY76=0;
- J.slowK=J.recoilDir=1;J.killSoundAt=-1;
+ J.met=0;J.slowK=J.recoilDir=J.giam=1;J.killSoundAt=-1;
 }
 settleLens();
+// 14.7.9: many hits landing together are one nudge, and a long flurry tires:
+// every nudge soon after another is weaker, so the picture never keeps rocking.
+function nudge(power){
+ if(power<=.55||J.recoilAge<.16&&J.kick>.55)return;
+ J.giam=1-.8*(J.met||0);J.met=Math.min(1,(J.met||0)+.4);
+}
 function impulse(power,pause,side){
  // In a crowd the strongest strike owns the direction. Never stack pauses
  // for multiple contacts from one swing or a fan of projectiles.
  J.stop=Math.max(J.stop,pause);
  if(J.reduce)return;
- if(power>=J.kick){J.recoilAge=0;J.recoilDir=side}
- J.kick=Math.min(1,Math.max(power,J.kick)+Math.min(power,J.kick)*.12);
+ nudge(power);
+ if(power>=J.kick&&(J.recoilAge>=.16||J.kick<=.55)){J.recoilAge=0;J.recoilDir=side}
+ J.kick=Math.min(1,Math.max(power,J.kick));
 }
 function impact(target,dealt,own,crit){
  target.crit98=crit;
@@ -340,7 +347,7 @@ update=function(dt){
   // the stamp, and never wait for a render to retire it.
   if(J.stamp&&(J.stamp.age+=dt)>2.2)J.stamp=null;
   globalThis.Q981Ink?.tick(dt);
-  J.recoilAge+=dt;J.kick=J.reduce?0:Math.max(0,J.kick-dt*4.2);
+  J.recoilAge+=dt;J.kick=J.reduce?0:Math.max(0,J.kick-dt*4.2);J.met=Math.max(0,J.met-dt*.7);
   dt=J.simDelta76(dt,true);
   J.clock+=dt;J.roomT+=dt;if(J.stamp)J.stamp.t+=dt;if(J.comboT>0&&(J.comboT-=dt)<=0)J.combo=0;if(J.pickT>0)J.pickT-=dt;
   magnet(dt);hintTick(dt);
@@ -365,10 +372,9 @@ draw=function(t){
  // pause carry them. Only heavy blows nudge it once, softly, and it settles
  // without the old twelve-times-a-second rattle.
  const world=Math.min(1,shake*3),drive=Math.max(0,(Math.max(J.kick,world)-.55)/.45);
- const recoil=mode==='play'&&drive>0&&!J.reduce;
+ const he=globalThis.Q38Rung?.he??1,recoil=mode==='play'&&drive>0&&!J.reduce&&he>0;
  if(recoil){
-  const m=(typeof U4!=='undefined'&&U4.touch?1.15:1.9)*drive*drive;
-  const direct=J.kick>=world,age=direct?J.recoilAge:J.clock,side=direct?J.recoilDir:1;
+  const direct=J.kick>=world,m=1.9*he*drive*drive*(direct?J.giam:1),age=direct?J.recoilAge:J.clock,side=direct?J.recoilDir:1;
   ctx.save();ctx.translate(side*m*Math.cos(age*34),m*.35*Math.sin(age*34));
  }
  _draw(t);

@@ -330,9 +330,11 @@ draw=function(t){
  const world=Math.min(1,shake*3),drive=Math.max(J.kick,world);
  const recoil=mode==='play'&&drive>0&&!J.reduce;
  if(recoil){
-  const m=(typeof U4!=='undefined'&&U4.touch?2.15:3.25)*drive*drive;
+  // 14.7.9: cùng mức rung với bản chính, không còn lắc mười mấy lần mỗi giây.
+  let he=1;try{const v=localStorage.getItem('q444-rung-v1')??parent.Q38Rung?.muc??(typeof U4!=='undefined'&&U4.touch?1:2);he=[0,.6,1][v]??1}catch{}
+  const m=1.9*he*drive*drive;
   const direct=J.kick>=world,age=direct?J.recoilAge:J.clock,side=direct?J.recoilDir:1;
-  ctx.save();ctx.translate(side*m*(.81*Math.cos(age*79)+.19*Math.cos(age*123)),m*.55*Math.sin(age*98));
+  ctx.save();ctx.translate(side*m*Math.cos(age*34),m*.35*Math.sin(age*34));
  }
  _draw(t);
  if(mode==='play'){globalThis.Q59FX?.paint();globalThis.Q981Ink?.paint();drawReadability()}

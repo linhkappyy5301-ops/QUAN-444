@@ -650,7 +650,7 @@
   if(!active())return;
   // Travel in world time when rendering is slow, without letting a
   // suspended tab walk by itself. Manual inputs stay tightly bounded.
-  const dt=Math.min(g.dest?.spot ? 0.32 : 0.12,Math.max(0,(now-(last||now))/1000));last=now;
+  const dt=Math.min(g.dest?.spot ? 0.32 : 0.12,Math.max(0,G.Q38Nhip((now-(last||now))/1000)));last=now;
   if(frameReady&&!D.hidden&&g.view!=='lab'&&!$('pho143')?.open){
    g.clock+=dt;
    if(g.view==='intro'){
@@ -755,9 +755,9 @@
    <div id="doLoading">Đang lên đèn…</div>`;
   D.body.appendChild(root);root.showModal();bind();set('loading');syncAudio();if(!mute)snd.start();
   const generation=++sceneGen;
-  art.ready.then(()=>{
+  art.ready.then(()=>Promise.all([snd.ready?.(),active()&&generation===sceneGen&&art.warm?.(g)]).catch(()=>{})).then(()=>{
    if(!active()||generation!==sceneGen)return;
-   frameReady=true;
+   frameReady=true;last=0;
    if(g.view==='loading'){
     if(prefer){s.started=true;walk();if(String(prefer).startsWith('activity-')){const key=String(prefer).slice(9),d={photo:[1,'photoReview444'],lab:[1,'lab444'],fish:[1,'fish444'],pump:[4,'pump444'],ship:[0,'rice'],bike:[4,'mechanic']}[key];if(d){travel(d[0]);go(g.spots.find(p=>p.id===d[1]));}}else openBuild(prefer)}
     else if(!s.started){s.started=true;intro(0)}
@@ -770,7 +770,7 @@
   if(!active())return;
   save();stop();clearKeys();cancelAnimationFrame(raf);sceneGen++;snd.pause(true);
   if($('pho143')?.open)$('pho143').close();
-  root.close();root.remove();root=null;
+  root.close();root.remove();root=null;art.rest?.();
   if(backToMap&&fromMap&&mode==='menu')G.Q72Life.open(true);
  }
  function onResult(won){

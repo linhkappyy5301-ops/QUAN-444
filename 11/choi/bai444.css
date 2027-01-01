@@ -64,3 +64,4 @@ body.u4touch.b4boss #q4Pill{opacity:0;pointer-events:none}
 .n4chip.n4bai{border-style:dashed}
 
 @media (prefers-reduced-motion:reduce){.b4card,.b4card.on{transition:none}.b4card.boss b{animation:none}.b4trk:not(.lock):hover .b4vin{animation:none}}
+body:is(.rung0,.rung1) .b4card.boss b{animation:none}

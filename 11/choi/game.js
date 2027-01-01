@@ -289,7 +289,7 @@ function loop(ms){
  if(!last||t<last){
   carry76=0;last=t;draw(t);return;
  }
- carry76+=Math.min(.1,t-last);last=t;
+ carry76+=Math.min(.1,globalThis.Q38Nhip?.(t-last)??t-last);last=t;
  // At most six updates after a hitch, with the fractional remainder kept.
  // Capping duplicate paints protects the GPU on high-refresh phones.
  if(carry76+1e-9<SIM_STEP76)return;

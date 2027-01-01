@@ -7,7 +7,8 @@
 
   // Each instrument is struck once into an in-memory sample. Keep sound
   // generation off the critical path during play and render bends at audio rate.
-  function atelier(c) {
+  // 14.7.9: mỗi nhạc cụ là một nhịp, không dồn hơn 100 ms vào đúng lúc bấm vào phố.
+  function* atelier(c) {
     let seed=673544;
     function noise() {seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1}
     const bank={};
@@ -40,51 +41,51 @@
         }
       };
     }
-    body('tranh',69,2.7,.0018,[
+    yield;body('tranh',69,2.7,.0018,[
       [1,1,.70],[1.002,.35,.64],[2.001,.70,.38],[3.008,.44,.45,1.2],
       [4.015,.22,.22],[5.029,.15,.16],[6.06,.19,.10,2],[8.09,.13,.045],[11.2,.1,.03]
     ],air(.42,.016,.83,.21));
-    body('bau',69,4,.064,[
+    yield;body('bau',69,4,.064,[
       [1,1,5],[2,.23,2],[3,.05,1.1],[4,.016,1],[5,.014,.4]
     ]);
-    body('piano',62,5.1,.004,[
+    yield;body('piano',62,5.1,.004,[
       [1,.58,1.21],[.9988,.55,1.04],[1.0017,.49,1.22],[2.002,.54,.79],[1.999,.33,.64,1.7],
       [3.004,.31,.54],[4.013,.18,.39,1],[5.03,.065,.33],[6.04,.07,.25],[7.085,.06,.15]
     ],air(.22,.019,.38,.07));
-    body('bass',38,5,.012,[[1,1,1.5],[2,.49,.72],[3,.16,.35],[4,.1,.28,2],[6,.055,.14]]);
-    body('bow',55,6,.35,[
+    yield;body('bass',38,5,.012,[[1,1,1.5],[2,.49,.72],[3,.16,.35],[4,.1,.28,2],[6,.055,.14]]);
+    yield;body('bow',55,6,.35,[
       [.995,.38,7],[1,.55,6,2],[1.004,.42,5],[2.001,.22,4],[1.99,.12,6,2],
       [3.009,.12,4,1],[3.001,.07,3],[3.988,.036,2],[5.01,.02,2]
     ]);
-    body('ferry',38,3.8,.41,[
+    yield;body('ferry',38,3.8,.41,[
       [1,.3,8],[1.007,.26,4],[1.49,.43,4],[2,.45,3],[2.013,.36,5,2],
       [3.002,.28,4],[3.98,.17,3],[4.46,.17,3],[5,.05,5]
     ],air(.18,1.7,.11,.02,.4));
-    body('bronze',64,4.6,.002,[
+    yield;body('bronze',64,4.6,.002,[
       [.502,.25,1.52],[1,1,1.3],[1.006,.35,1],[1.197,.23,.8],[1.5,.36,.52],
       [2.014,.29,.48],[2.71,.29,.51],[3.25,.22,.24],[4.17,.15,.13],[5.38,.1,.14]
     ],air(.18,.038,.7,.06));
-    body('gong',43,3.9,.028,[
+    yield;body('gong',43,3.9,.028,[
       [1,.90,.97],[.986,.7,.90],[1.122,.57,.83],[1.99,.37,.8],[2.05,.26,.89],
       [2.99,.18,.58],[3.45,.21,.74],[4.19,.28,.44],[5.97,.22,.36],[7.1,.17,.22]
     ],air(.52,.28,.27,.06,.075));
-    body('wood',69,.3,.001,[[1,1,.031],[1.62,.62,.024],[3.31,.34,.012],[4.99,.8,.007]],air(.75,.01,.89,.22));
-    body('stick',69,.3,.001,[[.52,.54,.046],[.9,.36,.023]],air(1,.031,.92,.18));
-    body('sand',69,.32,.0008,[],air(1,.051,1,.56));
-    body('swish',69,.5,.004,[],air(1,.063,.32,.025,.104));
-    body('iron',69,.77,.001,[[1,.43,.068],[1.46,.33,.14],[2.17,.29,.081],[3.08,.35,.16],
+    yield;body('wood',69,.3,.001,[[1,1,.031],[1.62,.62,.024],[3.31,.34,.012],[4.99,.8,.007]],air(.75,.01,.89,.22));
+    yield;body('stick',69,.3,.001,[[.52,.54,.046],[.9,.36,.023]],air(1,.031,.92,.18));
+    yield;body('sand',69,.32,.0008,[],air(1,.051,1,.56));
+    yield;body('swish',69,.5,.004,[],air(1,.063,.32,.025,.104));
+    yield;body('iron',69,.77,.001,[[1,.43,.068],[1.46,.33,.14],[2.17,.29,.081],[3.08,.35,.16],
       [4.04,.33,.12],[4.46,.24,.06],[5.29,.23,.16],[8.56,.26,.04]],air(.78,.044,.85,.24));
-    body('drum',38,1.3,.002,[[1,1,.26],[1.51,.48,.16],[2.13,.36,.097],[3.07,.17,.052]],air(.56,.035,.64,.06));
-    body('kick',38,.84,.0019,[],(v,r)=>{
+    yield;body('drum',38,1.3,.002,[[1,1,.26],[1.51,.48,.16],[2.13,.36,.097],[3.07,.17,.052]],air(.56,.035,.64,.06));
+    yield;body('kick',38,.84,.0019,[],(v,r)=>{
       let a=0,e=1,drop=1;
       for(let i=0;i<v.length;i++){
         a+=(52+125*drop)*tau/rate;
         v[i]=e*(Math.sin(a)+.23*Math.sin(2*a)+.37*drop*r()); e*=.999742; drop*=.99785;
       }
     });
-    const ir=c.createBuffer(2,Math.floor(c.sampleRate*1.84),c.sampleRate);
+    yield;const ir=c.createBuffer(2,Math.floor(c.sampleRate*1.84),c.sampleRate);
     for(let ch=0;ch<2;ch++){
-      const v=ir.getChannelData(ch);
+      yield;const v=ir.getChannelData(ch);
       let a=0,b=0,energy=0;
       for(let i=Math.round(.023*c.sampleRate);i<v.length;i++){
         const x=i/c.sampleRate;
@@ -99,8 +100,8 @@
     return {bank,ir};
   }
 
-  function mix(c) {
-    const {bank,ir}=atelier(c), bus=c.createGain(), master=c.createGain(), limiter=c.createDynamicsCompressor();
+  function mix(c,{bank,ir}) {
+    const bus=c.createGain(), master=c.createGain(), limiter=c.createDynamicsCompressor();
     limiter.threshold.value=-11; limiter.knee.value=7; limiter.ratio.value=7;
     limiter.attack.value=.003; limiter.release.value=.18;
     master.gain.value=0;
@@ -204,16 +205,30 @@
   }
 
   function sync(){if(engine)engine.enable(!muted&&!paused)}
+  // Dựng xong bộ tiếng thì mở tiếng, và trả lại tiếng vừa bị hụt nếu còn mới.
+  let viec=null,hut=null;
+  function dung(c){
+    if(viec?.c===c)return;
+    const w=viec={c};
+    w.xong=(async()=>{
+      const g=atelier(c);let r;
+      for(;;){const t=performance.now();do r=g.next();while(!r.done&&performance.now()-t<6);if(r.done)break;await new Promise(k=>setTimeout(k))}
+      if(viec!==w||context!==c)return;
+      engine=mix(c,r.value);viec=null;sync();
+      if(hut&&performance.now()-hut[1]<400)window.QBell99.fx(hut[0]);hut=null;
+    })().catch(()=>{if(viec===w)viec=engine=context=null});
+  }
   window.QBell99={
+    ready(){return viec?.xong},
     start(){
       try {
         const shared=globalThis.Q4Music?._M?.ctx || (typeof ac==='undefined'?null:ac);
         if(!shared)return;
         if(engine&&context!==shared){engine.enable(false);engine=null}
-        if(!engine){
+        if(!engine&&!(viec&&context===shared)){
           context=shared;
           if(context.state!=='running'&&!muted&&!paused)context.resume().catch(()=>{});
-          engine=mix(context);
+          dung(context);
         }
         sync();
       } catch(_) {
@@ -223,6 +238,6 @@
     },
     mute(on){muted=!!on;sync()},
     pause(on){paused=!!on;sync()},
-    fx(id){if(engine&&!document.hidden&&!(typeof mute!=='undefined'&&mute))engine.fx(id)}
+    fx(id){if(!engine&&viec){hut=[id,performance.now()];return}if(engine&&!document.hidden&&!(typeof mute!=='undefined'&&mute))engine.fx(id)}
   };
 })();

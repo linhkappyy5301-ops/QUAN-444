@@ -281,13 +281,15 @@
    }
  }
  function sync(){
+   // 14.7.9: bảng nào đang mở (đảo, phố, Lối về…) cũng phủ kín màn đầu: nghỉ mưa.
    const run=!document.hidden && !document.body.classList.contains('ui57-still') &&
-       !title.classList.contains('hidden') && !overlay.classList.contains('hidden');
+       !title.classList.contains('hidden') && !overlay.classList.contains('hidden') && !document.querySelector('dialog[open]');
    if(run && !frame){size();frame=requestAnimationFrame(draw)}
    if(!run && frame){cancelAnimationFrame(frame);frame=0;pen.clearRect(0,0,rain.width,rain.height)}
  }
  const observer=new MutationObserver(sync);
  for(const el of [document.body,title,overlay])observer.observe(el,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
  window.addEventListener('resize',()=>{if(frame)size()});
  document.addEventListener('visibilitychange',sync);
  sync();

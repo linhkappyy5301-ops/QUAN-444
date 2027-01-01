@@ -6,7 +6,8 @@ const G=globalThis;
 const valid=z=>z===0||z===3||z===4;
 const crop={0:619,3:552,4:622};
 let builds=0,ms=0;
-function stone(c,W,H,zone,day,img){
+// 14.7.9: khắc theo lát (generator) để ai cần thì chia nhỏ ra nhiều nhịp. Tấm nhám đối xứng nên chỉ tính một nửa rồi lật.
+function* stone(c,W,H,zone,day,img){
  const started=performance.now();
  if(!valid(zone)||!img?.naturalWidth)return false;
  // c is set to 2x atlas resolution (same world dimensions). The approved
@@ -14,7 +15,7 @@ function stone(c,W,H,zone,day,img){
  // native deck plane. Each source image is sampled in two mirrored spans
  // for continuity at the outer period and across camera movement.
  const iw=img.naturalWidth,ih=img.naturalHeight,cut=crop[zone]*ih/900;
- const wide=Math.round(W*2),high=Math.round(H*2),plate=document.createElement('canvas');plate.width=wide;plate.height=high;
+ const wide=Math.round(W*2),high=Math.round(H*2),plate=document.createElement('canvas'),nua=wide/2;plate.width=nua;plate.height=high;
  const p=plate.getContext('2d',{willReadFrequently:true});p.imageSmoothingEnabled=true;p.imageSmoothingQuality='high';
  const near=ih-5,edge=cut+4;
  // Source y follows the handpainted perspective rows: compressed at the
@@ -22,23 +23,25 @@ function stone(c,W,H,zone,day,img){
  for(let y=0;y<high;y+=2){
   const f=y/(high-1),v=Math.pow(f,1.32);
   const sy=edge+v*(near-edge),dx=iw*(.13*(1-v)),sw=iw-2*dx;
-  const half=wide/2;
-  p.drawImage(img,dx,sy,sw,1.7,0,y,half,2);
-  p.save();p.translate(wide,y);p.scale(-1,1);p.drawImage(img,dx,sy,sw,1.7,0,0,half,2);p.restore();
+  p.drawImage(img,dx,sy,sw,1.7,0,y,nua,2);
  }
+ yield;
  // Use material pigment from the approved printed floor without retaining
  // its baked facade light or perspective seam. Build native angular blocks
  // in the exact rectified atlas coordinates, then apply only the high-
  // frequency scratch texture. The camera still owns all perspective.
- const im=p.getImageData(0,0,wide,high),d=im.data,raw=new Float32Array(wide*high);
+ // Đọc và trả điểm ảnh theo dải: đọc cả tấm một lần là một cú khựng.
+ const DAI=126,im=p.createImageData(nua,high),d=im.data,raw=new Float32Array(nua*high);
+ for(let y=0;y<high;y+=DAI){d.set(p.getImageData(0,y,nua,Math.min(DAI,high-y)).data,y*nua*4);yield}
  for(let i=0,j=0;i<d.length;i+=4,j++)raw[j]=d[i]*.28+d[i+1]*.57+d[i+2]*.15;
- for(let y=0;y<high;y++)for(let x=0;x<wide;x++){
-  const j=y*wide+x,i=j*4;
-  let avg=raw[j]*2+raw[y*wide+Math.max(0,x-5)]+raw[y*wide+Math.min(wide-1,x+5)]+raw[Math.max(0,y-5)*wide+x]+raw[Math.min(high-1,y+5)*wide+x];
+ yield;
+ for(let y=0;y<high;y++){if(y%84===83)yield;for(let x=0;x<nua;x++){
+  const j=y*nua+x,i=j*4;
+  let avg=raw[j]*2+raw[y*nua+Math.max(0,x-5)]+raw[y*nua+(x+5<nua?x+5:2*nua-x-6)]+raw[Math.max(0,y-5)*nua+x]+raw[Math.min(high-1,y+5)*nua+x];
   avg/=6;const delta=Math.max(-11,Math.min(11,(raw[j]-avg)*1.15));
   d[i]=d[i+1]=d[i+2]=128+delta*2.1;d[i+3]=255;
- }
- p.putImageData(im,0,0);
+ }}
+ for(let y=0;y<high;y+=DAI){p.putImageData(im,0,0,0,y,nua,DAI);yield}
  let seed=4441459+zone*6789;
  const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const fill=['#45372b','#3e382d','#4c4033','#39362d','#474034','#44392e'];
@@ -83,15 +86,21 @@ function stone(c,W,H,zone,day,img){
    c.restore();
    x+=w;
   }
-  y+=h;
+  y+=h;yield;
  }
  // Printed material tooth from the original facade stone, without
  // copied joints, reflected lamps or photo-like gloss.
- c.globalCompositeOperation='overlay';c.globalAlpha=.57;c.drawImage(plate,0,0,wide,high,0,0,W,H);
+ c.globalCompositeOperation='overlay';c.globalAlpha=.57;c.drawImage(plate,0,0,nua,high,0,0,W/2,H);
+ c.save();c.translate(W,0);c.scale(-1,1);c.drawImage(plate,0,0,nua,high,0,0,W/2,H);c.restore();G.Q37Nha?.(plate);
  c.globalCompositeOperation='source-over';c.globalAlpha=1;
  if(!day){c.fillStyle='#14141146';c.fillRect(0,0,W,H)}
  c.restore();builds++;ms=performance.now()-started;
  return true;
+}
+const pools=[];
+function pool(c,hue){
+ const g=c.createRadialGradient(0,0,.05,0,0,1);
+ g.addColorStop(0,'rgba('+hue+',1)');g.addColorStop(.42,'rgba('+hue+',.48)');g.addColorStop(1,'rgba('+hue+',0)');return g;
 }
 function shine(c,{W,H,plane,day,t,reduce,lights}){
  if(!Array.isArray(lights)||!lights.length)return;
@@ -107,9 +116,7 @@ function shine(c,{W,H,plane,day,t,reduce,lights}){
   const alive=reduce?1:.91+.09*Math.sin(t*.88+l.seed*1.61);
   const opacity=(day?.19:.26)*(l.power||1)*alive;
   c.save();c.translate(x,y);c.scale(rx,Math.max(18,ry));
-  const g=c.createRadialGradient(0,0,.05,0,0,1);const hue=l.green?'139,175,102':'230,163,76';
-  g.addColorStop(0,'rgba('+hue+','+opacity+')');g.addColorStop(.42,'rgba('+hue+','+opacity*.48+')');g.addColorStop(1,'rgba('+hue+',0)');
-  c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore();
+  c.globalAlpha=opacity;c.fillStyle=pools[+!!l.green]??=pool(c,l.green?'139,175,102':'230,163,76');c.fillRect(-1,-1,2,2);c.restore();
  }
  c.restore();
 }

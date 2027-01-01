@@ -89,8 +89,8 @@
    const t=s.clock;
    const y=H*.72,h=s.cut?.h||min(384,H*.49);
    const jolt=s.cut?s.cut.jolt:s.scene===3?clip(1-abs(t-s.fallAt-.39)*8,0,1):0;
-   const amp=quiet?0:5*jolt;
-   c.save();c.translate(sin(t*83)*amp,cos(t*94)*amp*.7);
+   const amp=quiet?0:G.Q38Rung?.day(c,jolt,5)??5*jolt;
+   c.save();c.translate(sin(t*46)*amp,cos(t*39)*amp*.7);
    G.Q444Sky.draw(c,H,s,quiet);
    const shade=c.createLinearGradient(0,0,0,H);
    shade.addColorStop(0,'rgba(6,6,4,.5)');shade.addColorStop(.3,'rgba(6,6,4,0)');
