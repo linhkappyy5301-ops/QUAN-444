@@ -1,0 +1,362 @@
+
+#jobsDesk444 .jobsStatus1469{margin:6px var(--edge71,12px) 0;padding:8px 10px;border-left:3px solid #b58b53;background:#201d18;color:#f0dfbc;font:600 14px/1.35 BangDo444,sans-serif;overflow-wrap:anywhere}
+#jobsDesk444 .jobsStatus1469[hidden]{display:none}
+#jobsDesk444[data-launching="true"] .mission60:disabled{cursor:wait;opacity:.66}
+#jobsDesk444[data-launching="true"] .deskBack444{opacity:1;pointer-events:auto}
+@layer qmenu1464{
+html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .ldContractGrid{
+grid-template-columns:repeat(2,minmax(0,1fr))!important;
+align-items:stretch!important;gap:clamp(8px,1.4vw,18px)!important
+}
+html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .mission60{
+min-width:0!important;max-width:100%!important;align-self:stretch!important;
+}
+html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .mission60 :is(.name60,.place60){
+min-width:0!important;max-width:100%!important;white-space:normal!important;
+overflow-wrap:break-word!important;line-height:1.25!important;
+}
+@media(min-width:790px){
+html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444){
+width:min(1110px,95vw)!important
+}
+html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .ldContractGrid{
+grid-template-columns:repeat(4,minmax(0,1fr))!important
+}
+}
+@media(max-width:550px) and (orientation:portrait){
+html body #app #overlay #dialog.ldBoard:not(.aux60):has(#jobsDesk444) .ldContractGrid{
+grid-template-columns:minmax(0,1fr)!important
+}
+}
+}
+
+
+@layer qmenu1464 {
+html body #doi75 .seats75 [data-seat] > span:not(.seatPic75) {
+min-inline-size:0!important; max-inline-size:100%!important;
+flex:1 1 auto!important; overflow-wrap:normal!important;
+}
+html body #doi75 .seats75 [data-seat] > span:not(.seatPic75) :is(small,b) {
+min-inline-size:0!important; max-inline-size:100%!important;
+white-space:normal!important; text-wrap:balance!important; line-height:1.27!important;
+letter-spacing:0!important;
+}
+html body #doi75 .desk75 .zones75 [data-hero] > span {
+min-inline-size:0!important;max-inline-size:100%!important;
+padding-inline:2px!important; line-height:1.3!important;
+letter-spacing:0!important;
+}
+html body #doi75 :is(.pick75,.place75,.note75,.read75 h3,#doi75Guide) {
+min-inline-size:0!important;max-inline-size:100%!important;
+}
+html body #doi75 .pick75>span{
+min-inline-size:0!important;white-space:normal!important;text-align:center!important;
+overflow-wrap:break-word!important;line-height:1.15!important;
+}
+html body #doi75 .pick75 :is(small,svg){flex:none!important}
+html body #doi75 .read75 h3 {overflow-wrap:break-word!important;line-height:1.23!important}
+html body #doi75 .view75 .read75 :is(.place75,.note75) span{
+min-inline-size:0!important;overflow-wrap:break-word!important;
+}
+html body #doi75 #doi75Confirm>span{
+min-inline-size:0!important; max-inline-size:100%!important;
+white-space:normal!important;line-height:1.2!important;letter-spacing:0!important;
+text-wrap:balance!important;
+}
+html body #doi75 #doi75Aid {min-inline-size:0!important;min-block-size:44px!important}
+html body #doi75 #doi75Aid i {flex:none!important}
+html body #doi75.hunt75 footer button {
+min-height:44px!important; line-height:1.22!important;
+}
+html body #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60 :is(.docket110,.ldRewards,.mini70) {
+min-width:0!important;max-width:100%!important;
+}
+html body #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .info60 .ldRewards>span:first-child{
+min-width:0!important;flex:1 1 auto!important;white-space:normal!important;
+overflow-wrap:break-word!important;line-height:1.3!important;letter-spacing:0!important;
+}
+html body #app #overlay #dialog.ldBoard:not(.aux60) .mission60 .docket110 .name60{
+min-width:0!important;overflow-wrap:break-word!important;line-height:1.25!important;
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60)>h2#panelTitle57{
+max-width:100%!important;overflow-wrap:break-word!important;line-height:1.25!important;
+}
+html body #app #overlay #dialog.ldModal:has(>.scene60) .goals60 :is(.tasks60,.task60,.payout60){
+min-width:0!important;overflow-wrap:break-word!important;
+}
+@media(max-width:450px) and (orientation:portrait){
+html body:not(.ui57-large) #doi75 .seats75 [data-seat] > span:not(.seatPic75) :is(small,b){
+font-size:clamp(12px,3.25vw,14px)!important;
+}
+html body #doi75 .seats75 [data-seat] .seatPic75{width:29%!important}
+html body:not(.ui57-large) #doi75.hunt75 #doi75Confirm>span {font-size:clamp(14px,3.85vw,16px)!important}
+}
+@media(max-width:360px) and (orientation:portrait){
+html body #doi75 .desk75 .zones75 [data-hero]{
+grid-template-rows:minmax(0,1fr) max(var(--tag75),2.55em)!important;
+}
+html body #doi75 .desk75 .zones75 [data-hero] > span{
+white-space:normal!important;text-align:center!important;
+font-size:clamp(11px,3.25vw,13px)!important;overflow-wrap:break-word!important;
+}
+html body #doi75 .desk75 {grid-template-rows:auto 44px auto minmax(0,1fr) 44px!important}
+html body #doi75 header {min-height:44px!important}
+}
+@media(max-height:440px) and (orientation:landscape){
+html body #doi75 .desk75{grid-template-rows:auto clamp(44px,12dvh,54px) auto minmax(0,1fr) 44px!important}
+html body #doi75 #doi75Aid {font-size:14px!important}
+html body:not(.ui57-large) #doi75.hunt75 #doi75Confirm>span{font-size:clamp(13px,2.15vw,16px)!important}
+}
+}
+@layer readable444 {
+html body #ben444[data-view=garden][data-farm-art=industrial] .gardentools>output,
+html body #ben444[data-view=river] :is(.case444,output) {
+min-width:0!important;white-space:normal!important;
+overflow-wrap:break-word!important;line-height:1.3!important;
+}
+html body #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{
+min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;
+line-height:1.25!important;letter-spacing:0!important;
+}
+}
+@layer guide143 {
+#life72 .home86 .guide143 .act143 :is(span,b) {
+min-width:0!important;max-width:100%!important;white-space:normal!important;
+overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;
+line-height:1.3!important;letter-spacing:0!important;
+}
+#life72 .home86 .guide143>.act143 {min-width:0!important;min-height:48px!important}
+}
+
+
+@layer qmenu1464 {
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444{
+box-sizing:border-box!important;display:grid!important;
+grid-template-columns:clamp(12px,9.3cqw,16px) minmax(0,1fr)!important;
+align-items:center!important;justify-content:stretch!important;column-gap:4px!important;
+padding:5px 12% 5px 15%!important;min-width:0!important;
+font:700 clamp(10px,7.55cqw,13px)/1.22 BangDo444,sans-serif!important;
+letter-spacing:0!important;text-transform:uppercase!important;text-align:center!important;
+transform:none!important;translate:none!important;overflow:hidden!important;outline:0!important;outline-offset:-7px!important;
+}
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .brand12{
+position:static!important;inset:auto!important;width:100%!important;height:auto!important;
+max-height:20px!important;transform:none!important;filter:none!important;
+aspect-ratio:1;justify-self:center!important;align-self:center!important;
+}
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .fieldLabel444{
+display:block!important;min-width:0!important;max-width:100%!important;
+width:100%!important;line-height:1.22!important;white-space:normal!important;
+text-wrap:balance!important;overflow-wrap:normal!important;text-align:left!important;
+text-transform:uppercase!important;letter-spacing:0!important;
+}
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 .fieldSides444 button.fieldChoice444{
+grid-template-columns:minmax(0,1fr)!important;padding:5px clamp(5px,4.2cqw,8px)!important;
+font-size:clamp(10px,7.3cqw,12px)!important;
+}
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 .fieldSides444 button.fieldChoice444 .fieldLabel444{text-align:center!important}
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:is(:focus,:focus-visible){
+outline:0!important;outline-offset:-8px!important;box-shadow:none!important;
+filter:brightness(1.13)!important;translate:none!important;transform:none!important;
+}
+html body #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .keyHint59{display:none!important}
+@media(pointer:fine) and (hover:hover){
+html body.keyboard59 #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444:focus-visible::after{
+display:block!important;content:""!important;position:absolute!important;inset:8px 10%!important;
+pointer-events:none!important;border:1px solid #ffe0a1!important;border-radius:4px!important;
+width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;
+transform:none!important;opacity:.95!important;
+}
+}
+}
+
+
+@layer qmenu1464 {
+html body:not(#v1473) #dan144[open]{
+height:min(680px,calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+}
+html body:not(#v1473) #dan144 section{flex:1 1 auto!important;padding-bottom:16px!important}
+html body:not(#v1473) #dan144 nav{gap:6px!important}
+html body:not(#v1473) #dan144 nav button{padding:5px 8px!important;line-height:1.2!important;outline-offset:-6px!important;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 12px stretch!important;color:#dcc59b!important}
+html body:not(#v1473) #dan144 nav button[aria-pressed=true],html body:not(#v1473) #dan144 .path1473 button[aria-pressed=true]{
+border-image:url(../tieu-ban-chien/asset/khung/nut-do.webp) 0 34 fill/0 10px stretch!important;color:#ffefc8!important}
+html body:not(#v1473) #dan144 .links144{display:grid!important;gap:6px!important}
+html body:not(#v1473) #dan144 .links144 button,html body:not(#v1473) #dan144 .wayStory442{
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 13px stretch!important;
+box-sizing:border-box!important;min-height:58px!important;padding:9px 20px!important;gap:10px!important;
+display:flex!important;align-items:center!important;justify-content:space-between!important;text-align:left!important}
+html body:not(#v1473) #dan144 .wayStory442{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important}
+html body:not(#v1473) #dan144 .links144 button>span{flex:1 1 0!important;min-width:0!important;display:block!important}
+html body:not(#v1473) #dan144 .links144 :is(b,small){display:block!important;white-space:normal!important;overflow-wrap:break-word!important;line-height:1.32!important}
+html body:not(#v1473) #dan144 .links144 b{color:#ffe9bd!important}
+html body:not(#v1473) #dan144 .links144 small{color:#d9c59d!important;margin-top:2px!important}
+html body:not(#v1473) #dan144 .links144 em{flex:0 1 auto!important;max-width:33%!important;font-style:normal!important;color:#cfe58d!important;text-align:right!important;font-size:.88em!important;line-height:1.25!important}
+html body:not(#v1473) #dan144 .row144 button{padding:7px 14px!important;line-height:1.25!important;min-width:0!important}
+html body:not(#v1473) #dan144 .row144{gap:8px!important}
+html body:not(#v1473) #dan144 :is(.trio144,.learn144) button{
+border-image:none!important;background:url(../tieu-ban-chien/asset/khung/tam.webp) center/100% 100% no-repeat!important;
+padding:12px 10px 11px!important;gap:3px!important;min-width:0!important}
+html body:not(#v1473) #dan144 :is(.trio144,.learn144){gap:8px!important}
+html body:not(#v1473) #dan144 :is(.trio144,.learn144) :is(b,small){line-height:1.25!important;text-align:center!important}
+html body:not(#v1473) #dan144 details{padding:0!important}
+html body:not(#v1473) #dan144 details p{line-height:1.4!important}
+html body:not(#v1473) #dan144 .path1473{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+html body:not(#v1473) #dan144 .path1473 button{min-height:44px!important;padding:5px 14px!important;line-height:1.2!important;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 12px stretch!important;color:#dcc59b!important}
+html body:not(#v1473) #dan144 .road1473{width:100%!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;
+gap:14px!important;align-items:center!important;text-align:left!important;padding:14px 18px!important;min-height:132px!important;
+border:1px solid transparent!important;border-image:url(../tieu-ban-chien/asset/khung/tam.webp) 30 fill/20px stretch!important;background:none!important}
+html body:not(#v1473) #dan144 .road1473 img{width:84px!important;height:96px!important;object-fit:cover!important;object-position:50% 12%!important;border:0!important;display:block!important}
+html body:not(#v1473) #dan144 .road1473 b{display:block!important;font-size:1.16em!important;line-height:1.3!important;color:#ffe3a6!important}
+html body:not(#v1473) #dan144 .road1473 small{display:block!important;margin-top:5px!important;line-height:1.4!important;color:#e4d2ad!important}
+html body:not(#v1473) #dan144 .next1473{padding:12px 14px 14px!important}
+html body:not(#v1473) #dan144 .next1473>small{color:#e9bc73!important}
+html body:not(#v1473) #dan144 .next1473 h3{line-height:1.3!important;margin:3px 0!important}
+html body:not(#v1473) #dan144 .next1473 p{margin:0 0 10px!important;line-height:1.4!important}
+html body:not(#v1473) #dan144 .next1473>.hot144{width:100%!important;min-height:48px!important}
+html body:not(#v1473) #dan144 .group1473 summary{display:grid!important;grid-template-columns:minmax(0,1fr) 74px auto!important;gap:10px!important;align-items:center!important;
+min-height:44px!important;border-bottom:1px solid #725537!important;padding:4px 6px!important;list-style:none!important;color:#f3d79f!important}
+html body:not(#v1473) #dan144 .group1473 summary::-webkit-details-marker{display:none!important}
+html body:not(#v1473) #dan144 .group1473 summary strong{min-width:3.1em!important;text-align:right!important;color:#cfe58d!important}
+html body:not(#v1473) #dan144 .group1473 summary>span::before{content:'▸ ';color:#d8a76b}
+html body:not(#v1473) #dan144 .group1473[open] summary>span::before{content:'▾ '}
+html body:not(#v1473) #dan144 .bar1473{display:block!important;height:7px!important;background:#0d0b08!important;border:1px solid #7b5a36!important}
+html body:not(#v1473) #dan144 .bar1473>i{display:block!important;height:100%!important;background:#9fbf4a!important}
+html body:not(#v1473) #dan144 .group1473>p{padding:7px 6px!important}
+@media(max-height:480px) and (orientation:landscape){
+html body:not(#v1473) #dan144 section{padding-bottom:10px!important}
+html body:not(#v1473) #dan144 .road1473{min-height:0!important;padding:10px 16px!important}
+html body:not(#v1473) #dan144 .road1473 img{height:72px!important}
+}
+html body:not(#v1473) #do99 #do99Quest{padding:6px 18px 6px 19px!important}
+html body:not(#v1473) #do99 #doTip{padding:7px 18px!important}
+html body:not(#v1473) #do99 :is(#doBuild,#doMap){padding-inline:14px!important}
+html body:not(#v1473) #do99 #doAct{padding:10px 18px!important}
+html body:not(#v1473) #do99 #doPaper:not(.cityAtlas444) button{padding:9px 22px!important}
+html body:not(#v1473) #do99 #doPaper:not(.cityAtlas444) button[data-note]{padding-inline:12px!important}
+}
+#life72 .home86 .mu1473{filter:grayscale(.8) brightness(.62)!important;opacity:.62!important}
+#life72 .home86 .mu1473 :is(strong,small,b){color:transparent!important;text-shadow:none!important}
+#life72 .home86 .map87 .mu1473 strong{visibility:hidden!important}
+#life72 .home86 .mu1473 .disc72 :is(svg,img){visibility:hidden!important}
+#life72 .home86 .map87 .mu1473 .disc72::after{content:'?';position:absolute;inset:0;display:grid;place-items:center;font:400 22px/1 ButDe444,BangDo444,sans-serif;color:#f3d79f}
+#life72 .home86 .map87 .mu1473 .disc72{position:relative}
+#life72 .home86 .moi1473{animation:hien1473 .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes hien1473{0%{scale:.4;filter:brightness(2.4)}100%{scale:1;filter:none}}
+#app .cho1473{visibility:hidden!important;pointer-events:none!important}
+#app .ra1473{animation:hien1473 .55s cubic-bezier(.2,1.6,.4,1) both}
+.chi1473{position:absolute;inset:0;z-index:90;overflow:hidden;touch-action:manipulation}
+.chi1473 .lo1473{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);translate:-50% -50%;border-radius:14px;
+box-shadow:0 0 0 200vmax #090604d1,inset 0 0 0 2px #ffe0a1,inset 0 0 16px #ffb75f;animation:tim1473 .45s ease-out both}
+.chi1473 .nen1473{position:absolute;inset:0;background:#090604d1}
+@keyframes tim1473{0%{scale:5;opacity:0}100%{scale:1;opacity:1}}
+.chi1473 section{position:absolute;left:50%;translate:-50% 0;width:min(94%,520px);box-sizing:border-box;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px 12px;align-items:end;animation:noi1473 .35s .12s ease-out both}
+.chi1473.duoi1473 section{bottom:max(18px,env(safe-area-inset-bottom))}
+.chi1473.tren1473 section{top:calc(18px + env(safe-area-inset-top))}
+@keyframes noi1473{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:none}}
+.chi1473 .mat1473{width:84px;height:104px;display:block;background:50% 10%/cover no-repeat;filter:drop-shadow(0 3px 0 #0c0704)}
+.chi1473 .mat1473.sau1473{height:84px;background-size:400% 200%;background-position:0 0;image-rendering:pixelated;border:2px solid #7d603d;background-color:#0b120c;box-sizing:border-box}
+.chi1473 .loi1473{position:relative;background:#f5e7c4;color:#2a1a10;border:2px solid #1a110b;border-radius:10px;padding:10px 14px 12px;box-shadow:0 4px 0 #0c0704;text-align:left}
+.chi1473 .loi1473::before{content:'';position:absolute;left:-13px;bottom:22px;border:7px solid transparent;border-right-color:#f5e7c4;border-left-width:0;border-right-width:13px}
+.chi1473 .loi1473 small{display:block;font:400 14px/1.3 BangDo444,sans-serif;color:#a5351e}
+.chi1473 .loi1473 h3{margin:1px 0 3px;font:400 22px/1.3 ButDe444,BangDo444,sans-serif;color:#2a1a10}
+.chi1473 .loi1473 p{margin:0;font:400 17px/1.4 BangDo444,sans-serif;color:#2a1a10;text-wrap:pretty}
+.chi1473 footer{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+.chi1473 footer button{min-height:50px;box-sizing:border-box;padding:8px 18px;border:1px solid transparent;background:none;color:#f7e0b5;font:400 17px/1.25 BangDo444,sans-serif;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 13px stretch;touch-action:manipulation}
+.chi1473 footer button.chinh1473{color:#fff4c9;border-image:url(../tieu-ban-chien/asset/khung/nut-xanh.webp) 0 34 fill/0 11px stretch}
+.chi1473 footer button:active{filter:brightness(1.2)}
+@media(max-height:440px) and (orientation:landscape){.chi1473 section{grid-template-columns:64px minmax(0,1fr) 150px;gap:8px;width:min(94%,640px)}.chi1473 .mat1473{width:64px;height:78px}.chi1473 .mat1473.sau1473{height:64px}.chi1473 footer{grid-column:auto;grid-template-columns:1fr}.chi1473 footer button{min-height:44px;padding-inline:14px}.chi1473 footer .chinh1473{order:-1}}
+@media(prefers-reduced-motion:reduce){.chi1473 *,#app .ra1473,#life72 .home86 .moi1473{animation:none!important}}
+body.ui57-still .chi1473 *,body.ui57-still #life72 .home86 .moi1473{animation:none!important}
+@layer qmenu1464{
+html body:not(#v1473) .chi1473 .loi1473 small{color:#a5351e!important}
+html body:not(#v1473) .chi1473 .loi1473 :is(h3,p){color:#2a1a10!important;text-shadow:none!important}
+html body:not(#v1473) .chi1473 footer button{background:none!important;border:1px solid transparent!important;color:#f7e0b5!important;box-shadow:none!important;outline-offset:2px!important;
+border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 13px stretch!important}
+html body:not(#v1473) .chi1473 footer button.chinh1473{color:#fff4c9!important;border-image:url(../tieu-ban-chien/asset/khung/nut-xanh.webp) 0 34 fill/0 11px stretch!important}
+html body:not(.keyboard59):not(#v1473) .chi1473 footer button:focus{outline:0!important}
+html body:not(#v1473) #life72 .home86 .map87 .pier72.mu1473{visibility:visible!important;display:grid!important;opacity:.85!important;filter:none!important}
+html body:not(#v1473) #life72 .home86 .map87 .mu1473 .disc72::before{content:'?'!important;position:absolute!important;inset:0!important;display:grid!important;place-items:center!important;font:400 23px/1 ButDe444,BangDo444,sans-serif!important;color:#f3d79f!important;background:none!important;opacity:1!important;visibility:visible!important;transform:none!important;width:auto!important;height:auto!important}
+html body:not(#v1473) #life72 .home86 .map87 .mu1473 .disc72{position:relative!important;visibility:visible!important;opacity:1!important;border:2px solid #c9ad7c!important;border-radius:50%!important;background:#1a1510!important;width:40px!important;height:40px!important}
+}
+@layer qmenu1464{
+html body:not(#v1473) #life72 .home86 .shift72{padding-right:14px!important}
+}
+@layer qmenu1464{
+html body:not(#v1473) #life72 .home86 #clock25{padding:7px 12px 6px!important}
+html body:not(#v1473) #life72 .home86 #clock25 span{font-size:11px!important;line-height:1.15!important;letter-spacing:0!important}
+html body:not(#v1473) #life72 .home86 .dock92 [data-life=dan144] small{font-size:clamp(11px,2.9vw,13px)!important;line-height:1.15!important}
+html body:not(#v1473) #do99 #doPlace{font-size:11.5px!important;line-height:1.4!important}
+html body:not(#v1473) #dan144 .wayKicker442{font-size:12px!important}
+html body:not(#v1473) #ben444[data-view=garden][data-farm-art=industrial] .gh444>button{padding-inline:13px!important}
+html body:not(#v1473) #ben444[data-view=garden][data-farm-art=industrial] .farmHop>button{border-image-width:0 9px!important;padding:4px 9px!important}
+}
+@layer qmenu1464{
+html body:not(#v1473) #life72 .home86 #clock25{min-width:82px!important;padding:5px 10px!important;border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 11px stretch!important}
+html body:not(#v1473) #life72 .home86 #clock25 :is(span,b){display:block!important;white-space:nowrap!important;line-height:1.2!important;margin:0!important}
+@media(max-width:350px){html body:not(#v1473) #do99 #doPlace{font-size:10.5px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;max-width:100%!important}
+html body:not(#v1473) #dan144 nav button{padding-inline:5px!important}
+html body:not(#v1473) #life72 .home86 #clock25{min-width:70px!important;padding-inline:7px!important}}
+}
+@layer qmenu1464{
+}
+@layer qmenu1464{
+html body:not(#v1473) #app #overlay :is(#dialog,#titleScreen).hidden{display:none!important}
+html body:not(#v1473) #doi75 .seatPic75{background:radial-gradient(circle at 50% 42%,#d08a45 0,#7d4526 45%,#33201a 100%)!important;border:1px solid #e0ab67!important;border-radius:4px!important;box-sizing:border-box!important;overflow:hidden!important}
+html body:not(#v1473) #doi75 .zones75 [data-hero] .print75{background:radial-gradient(circle at 50% 40%,#8a7a4e 0,#4b4a35 48%,#1f2620 100%)!important}
+html body:not(#v1473) #doi75 .zones75 [data-hero][aria-pressed=true] .print75{background:radial-gradient(circle at 50% 40%,#e09a4d 0,#8d4527 50%,#351c16 100%)!important}
+html body:not(#v1473) #life72 .home86.isle10 .map87 button.pier72.ink107:not(.mission72):not(.mu1473) strong{font-size:clamp(14px,3.9vw,18px)!important;line-height:1.25!important;padding:5px 9px 6px!important;white-space:nowrap!important}
+html body:not(#v1473) #life72 .home86 .map87 .tbcMap444{width:84px!important;height:64px!important}
+html body:not(#v1473) #life72 .home86 .map87 .tbcMap444 svg{width:50px!important;height:41px!important}
+html body:not(#v1473) #life72 .home86 .map87 .tbcMap444 span{font-size:15px!important;line-height:1.2!important;padding:3px 8px!important}
+html body:not(#v1473) #life72 .home86 .dock92 button b{font-size:clamp(15px,4.2vw,19px)!important;white-space:nowrap!important}
+html body:not(#v1473) #life72 .home86 .dock92 [data-life=dan144] small{font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+html body:not(#v1473) #life72 .home86 .quick997 button{font-size:clamp(14px,3.8vw,17px)!important;white-space:nowrap!important}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) .ldProfile :is(.ldStats b,.ldWallet b,.ldWallet span){font-size:clamp(15px,4.1vw,19px)!important;white-space:nowrap!important}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) .ldProfile .ldStats span{font-size:clamp(13px,3.6vw,16px)!important;white-space:nowrap!important}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) #train78 .captain997,html body:not(#v1473) #app #overlay #dialog:has(#room57) #hqDock78 button b{font-size:clamp(15px,4.1vw,19px)!important;letter-spacing:0!important;white-space:nowrap!important}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) #train78 .mod982 b{font-size:clamp(15px,4.1vw,19px)!important;letter-spacing:0!important;white-space:nowrap!important}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) #train78 .mod982 span{font-size:clamp(13px,3.5vw,16px)!important;white-space:nowrap!important}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) .comm57 p{font-size:clamp(14px,3.8vw,17px)!important}
+html body:not(#v1473) #dan144 header small{line-height:1.35!important;margin-bottom:5px!important;font-size:13px!important}
+html body:not(#v1473) #dan144 .road1473 small,html body:not(#v1473) #dan144 .links144 small{font-size:14px!important;line-height:1.35!important}
+html body:not(#v1473) #skin444.regions75 header #skinStation75{display:none!important}
+html body:not(#v1473) #dan144 .links144 small,html body:not(#v1473) #dan144 .road1473 small{text-wrap:balance}
+html body:not(#v1473) #app #overlay #dialog:has(#room57) #hqDock78 button small{font-size:12px!important;white-space:nowrap!important}
+@media(orientation:landscape) and (max-height:480px){html body:not(#v1473) #app #overlay #dialog:has(#room57) #hqDock78 #hqSkin small{display:none!important}}
+html body:not(#v1473) #missions82 small{font-size:max(12px,1em)!important}
+html body:not(#v1473) #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .fieldLabel444{white-space:nowrap!important;font-size:clamp(11.5px,3.4vw,14px)!important;letter-spacing:0!important;max-width:none!important}
+@media(orientation:landscape){html body:not(#v1473) #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 .fieldLabel444{font-size:13px!important}}
+html body:not(#v1473) #titleScreen .ldTitleFooter :is(span,b){font-size:12px!important;white-space:nowrap!important}
+@media(max-width:350px){html body:not(#v1473) #life72 .home86 header span{white-space:nowrap}html body:not(#v1473) #app #overlay #titleScreen.fieldMenu444.ticket74 #nav57 button.fieldChoice444 svg{display:none!important}html body:not(#v1473) #titleScreen .ldTitleFooter{white-space:nowrap}}
+html body:not(#v1473) #skin444.regions75 .skinChoices444{display:flex!important;flex-flow:row nowrap!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;
+padding:14px 6px 8px!important;margin-top:2px!important;height:auto!important;max-height:none!important;scroll-snap-type:x proximity;scrollbar-width:none;touch-action:pan-x!important;perspective:700px}
+html body:not(#v1473) #skin444.regions75 .skinChoices444::-webkit-scrollbar{display:none}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]{position:relative!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;height:136px!important;min-height:0!important;box-sizing:border-box!important;
+display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;gap:0!important;padding:0!important;overflow:hidden!important;scroll-snap-align:center;clip-path:none!important;transform:none;
+border:2px solid color-mix(in srgb,var(--grade85,#bd9962) 62%,#20160f)!important;border-radius:7px!important;box-shadow:0 3px 0 #0b0705!important;
+background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--tone,#bd9962) 52%,#2a2018) 0,#241a14 64%,#120d0a 100%)!important;transition:transform .18s cubic-bezier(.3,1.5,.5,1),border-color .18s!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]::before,html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]::after{content:none!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin] i{display:block!important;position:absolute!important;inset:0 0 auto 0!important;width:auto!important;height:5px!important;margin:0!important;background:var(--grade85,var(--tone))!important;box-shadow:none!important;z-index:2}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 .anh1478{position:absolute!important;inset:7px 0 auto 0!important;width:100%!important;height:100px!important;object-fit:contain!important;display:block!important;filter:drop-shadow(0 2px 0 #0c0805);animation:none}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]>span{position:absolute!important;inset:auto 0 0 0!important;z-index:2;display:grid!important;grid-template-columns:minmax(0,1fr)!important;place-items:center!important;min-width:0!important;max-width:100%!important;width:100%!important;height:32px!important;min-height:32px!important;box-sizing:border-box!important;padding:2px 4px!important;margin:0!important;
+font:400 13px/1.08 BangDo444,sans-serif!important;letter-spacing:0!important;text-align:center!important;white-space:normal!important;text-wrap:balance;color:#ffecc6!important;background:linear-gradient(#17100ce8,#120c09)!important;border-top:1px solid #7a5836!important;text-shadow:none!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin] bdi{white-space:normal!important;display:inline!important;font-size:13px!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin] em{display:inline!important;font-style:normal!important;color:#ffb45e!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]>svg{position:absolute!important;z-index:3;right:5px!important;top:9px!important;width:18px!important;height:18px!important;padding:3px!important;box-sizing:content-box!important;background:#140d0ad9!important;border-radius:50%!important;color:#f1cf94!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]:has(>svg) .anh1478{filter:grayscale(.55) brightness(.72) drop-shadow(0 2px 0 #0c0805)}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true]{transform:translateY(-8px) scale(1.06)!important;border-color:#ffe1a0!important;box-shadow:0 6px 0 #0b0705,0 0 16px color-mix(in srgb,var(--tone,#ffb45e) 70%,transparent)!important;z-index:2}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true] .anh1478{filter:drop-shadow(0 2px 0 #0c0805)!important;animation:tho1478 2.4s ease-in-out infinite!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true]>span{background:linear-gradient(#b23a26,#7d2417)!important;color:#fff3cf!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button.lat1478{animation:lat1478 .36s ease-in-out!important}
+html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]:active{transform:translateY(-3px) scale(.97)!important}
+html body:not(#v1473) #skin444.regions75 .skinWho444 button{transition:transform .15s!important}
+html body:not(#v1473) #skin444.regions75 .skinWho444 button:active,html body:not(#v1473) #skin444.regions75 .skinMoves444 button:active{transform:scale(.95)!important}
+@media(max-height:480px) and (orientation:landscape){html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]{flex-basis:84px!important;width:84px!important;min-width:84px!important;height:96px!important}html body:not(#v1473) #skin444.regions75 .skinChoices444 .anh1478{height:64px!important}html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin]>span{height:26px!important;min-height:26px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){html body:not(#v1473) #skin444.regions75 .skinChoices444 button.lat1478,html body:not(#v1473) #skin444.regions75 .skinChoices444 button[data-skin][aria-pressed=true] .anh1478{animation:none!important}}
+}
+@keyframes lat1478{50%{rotate:y 88deg}100%{rotate:y 0deg}}
+@keyframes tho1478{50%{translate:0 -2px;scale:1.03}}
+

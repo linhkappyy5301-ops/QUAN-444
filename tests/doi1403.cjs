@@ -111,6 +111,8 @@ async function check(p,touch){
  };
  const region=async(index,reference)=>{
   assert.equal(await picker.inputValue(),String(index));
+  // Bảng sập vào chỗ trong 190 ms; đo sau khi đứng yên.
+  await p.waitForFunction(()=>!document.querySelector('#doi75').getAnimations().some(a=>a.playState==='running'));
   const {board,points}=await p.evaluate(grid),{heroes,name}=regions[index];
   assert.deepEqual(points.map(b=>b.id),heroes,name);
   assert.ok(heroes.includes(await preview()),name+' hiển thị sai nhân vật');
