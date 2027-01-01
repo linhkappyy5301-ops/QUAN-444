@@ -178,12 +178,31 @@
   if(view==='walk')$('doCanvas').focus({preventScroll:true});
  }
  let addLocal;
+ // The lab print is 343 × 184/327 world units across (phongB.door).
+ // Its posts reach the back edge of the walkable quay. A sloped shoulder
+ // guides both stick movement and ground taps around the two outer corners.
+ const labGate={
+  id:'lab444',x:-406,z:-213,h:154,marker:'service',name:'Khu ươm dị thể',verb:'Vào khu ươm',
+  outside(x,pad){return Math.max(0,Math.abs(x-this.x)-97-pad)},
+  edge(x,pad,clearance){return this.z+clearance-this.outside(x,pad)},
+  // Approach the sidewalk gradually, then stay level while passing the gate.
+  lane(x,z,pad,clearance){
+   const u=clamp(this.outside(x,pad)/265,0,1);
+   return z+(this.z+clearance-z)*(1-u*u*(3-2*u));
+  }
+ };
+ function clearLab(p){
+  const gate=g.labGate;
+  if(!gate)return;
+  const edge=g.ride?gate.edge(p.x,122,110):g.longMount?gate.edge(p.x,246,126):gate.edge(p.x,36,68);
+  p.z=Math.max(p.z,edge);
+ }
  // The two blocks share the same address order as the planner. The shrine
  // between them and both exits retain their original walk and tap targets.
  const sites=[-867,-682,-497,-312,34,278,524,772];
  // Extra concessions face the market across the road. Elsewhere the
- // rear sidewalk is clear, leaving the ferry, hunt and shrine unobstructed.
- const outlets=[[-530,190,615],[-402,-99,590],[-435,-80,586],[-770,34,492],[-399,64,502]];
+ // first dock service stands west of the nursery, clear of the entrance.
+ const outlets=[[-530,190,615],[-805,-99,590],[-435,-80,586],[-770,34,492],[-399,64,502]];
  function town(){
   const city=G.QPho143,lots=city?.read()||[],status=city?.status();
   g.stalls=[];g.outlets=[];g.town=status||{level:0,guards:[]};
@@ -269,7 +288,8 @@
   g.npcs=[];g.spots=[];
   if(here===0&&G.QQuan1500)g.spots.push({...G.QQuan1500.SPOT});
   if(here===1&&G.QBen444?.enterFishing)g.spots.push({id:'fish444',x:45,z:-213,h:85,marker:'service',name:'Bến Hàm Cá · Câu cá',verb:'Đi câu'});
-  if(here===1&&G.QBen444?.enterLab)g.spots.push({id:'lab444',x:-406,z:-213,h:154,marker:'service',name:'Khu ươm dị thể',verb:'Vào khu ươm'});
+  g.labGate=here===1&&G.QBen444?.enterLab?labGate:null;
+  if(g.labGate)g.spots.push(g.labGate);
   if(here===1&&G.QReview444)g.spots.push({id:'photoReview444',x:495,z:-200,h:85,marker:'service',name:'Âm bản · Phòng ảnh',verb:'Săn ảnh'});
   if(here===4&&G.QPumpReview444)g.spots.push({id:'pump444',x:-220,z:-200,h:85,marker:'service',name:'Xưởng Bơm 08',verb:'Vào xưởng'});
   if((here===0||here===3)&&G.QReview444?.snapshot().nu>=1&&G.QReview444.snapshot().nu<4)g.spots.push({id:'nu444',x:here===0?-440:420,z:118,h:85,marker:'service',name:'Nu · con hẻm',verb:'Tìm Nu'});
@@ -309,7 +329,7 @@
   tip.hidden=!tip.textContent;
  }
  function walk(stage=s.stage){
-  s.stage=stage;cast();ship.cast();set('walk');hints();
+  s.stage=stage;cast();ship.cast();clearLab(h);set('walk');hints();
   if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(touch()?'Kéo cần để lái · Chạm điểm đến':'QUÁI! lêDUY · Lái xe bằng cần hoặc WASD · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
   $('doPlace').textContent=stamp();$('doTitle').textContent=g.goal.title;
   $('do99Quest').setAttribute('aria-label',g.goal.title);
@@ -399,7 +419,7 @@
    ...(G.Q444LongMachDraft?.owned()?[['longMount',mounted?'Xuống Long Mạch Con':'Cưỡi Long Mạch Con',()=>{
       walk();if(mounted){g.longMount=false;g.cut=true;return}
       if(!G.Q444LongMachDraft.canMount(h,g,!!ship.active())){const tip=$('doTip');tip.hidden=false;tip.textContent='Cần lêDUY mặc định · đường thoáng · không giao hàng';return}
-      g.longMount=true;g.cut=true;const tip=$('doTip');tip.hidden=false;tip.textContent='Long Mạch Con · đi đường rộng. Tới lối ra sẽ xuống thú.';
+      g.longMount=true;clearLab(h);g.cut=true;const tip=$('doTip');tip.hidden=false;tip.textContent='Long Mạch Con · đi đường rộng. Tới lối ra sẽ xuống thú.';
      },'Thú cưỡi · đường rộng']]:[]),
    ...(s.stage===7?[['replay','Săn lại thủy quái',hunt,'Bến Cửa Mang · tốn 1 buổi']]:[]),
    ['guide','Cách chơi',guide,'Đi phố · tương tác']
@@ -546,7 +566,7 @@
   if(target.id==='photoReview444'){
    save();set('lab');snd.pause(true);
    const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
-   import(new URL('photo-review444.mjs?v=1501',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
+   import(new URL('photo-review444.mjs?v=1502',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
   }
   if(target.id==='quan1500'){
    save();set('lab');snd.pause(true);
@@ -618,6 +638,10 @@
    const bounds=g.ride?QBike99.geometry.footprint:[-1030,1040,-245,235];
    g.dest={x:p.sign<0?bounds[0]:bounds[1],z:p.z,spot:p};return;
   }
+  if(p===g.labGate){
+   // Stop at the front step, not beside or behind either post.
+   g.dest={x:p.x,z:p.z+(g.ride?120:84),spot:p};return;
+  }
   const side=p.x<-850?1:p.x>830?-1:-(Math.sign(p.x-h.x)||1);
   g.dest={x:clamp(p.x+side*(p.extra?26:p.marker==='shrine'||p.marker==='lot'?48:102),-1030,1040),z:clamp(p.z+(p.extra?0:46),-245,235),spot:p};
  }
@@ -635,6 +659,7 @@
   if(x||z)g.dest=null;
   if(g.dest){
    const d=g.dest;if(g.ride){const b=QBike99.geometry.footprint;d.x=clamp(d.x,b[0],b[1]);d.z=clamp(d.z,b[2],b[3])}
+   clearLab(d);
    x=d.x-h.x;z=d.z-h.z;
    if(Math.hypot(x,z)<Math.max(7,dt*(g.ride?380:320))){
     const ox=h.x,oz=h.z
@@ -646,6 +671,7 @@
   const ox=h.x,oz=h.z,step=dt*(g.ride?378:g.longMount?350:295)/Math.max(1,Math.hypot(x,z));
   const bounds=g.ride?QBike99.geometry.footprint:g.longMount?[-880,890,-150,145]:[-1030,1040,-245,235];
   h.x=clamp(h.x+step*x,bounds[0],bounds[1]);h.z=clamp(h.z+step*z,bounds[2],bounds[3]);
+  clearLab(h);
   if(ship.active()){ship.step(ox,oz);if(g.view!=='walk')return}
   if(g.longMount&&(Math.abs(h.x)>=878||!G.Q444LongMachDraft?.owned()||g.ride||ship.active())){g.longMount=false;g.cut=true}
   if(roadAtEdge(x))return;

@@ -379,6 +379,19 @@
    c.restore();ambientStats.machinery++;
   }
  }
+ // At the quay the moving crowd shares the depth queue with the gate
+ // and the player. Streets without an obstacle keep their original pass.
+ function passer(c,s,x,z,height,id,dir,moving){
+  const p=s.project(x,z),h=height*p.k;
+  if(p.x< -h||p.x>s.W+h)return;
+  function draw(){
+   shine(c,p.x,p.y,17*p.k,4.5*p.k,'#070602d8');
+   pedestrian(c,p.x,p.y,h,id,s.t,dir,s.reduce,moving);
+  }
+  if(s.actors)s.actors.push({kind:'walker',x,z,hem:draw});
+  else draw();
+  return true;
+ }
  function localLife(c,s,small){
   const {project,zone,W:w,t,reduce}=s;
   if(!project||![1,3].includes(zone))return;
@@ -397,17 +410,13 @@
   // Service NPC positions and triggers remain unchanged. Background shifts
   // use the existing anonymous resident rigs, scaled by native projection.
   const routes=zone===1?
-    [[-462,-247,142,9,0],[-82,-250,95,5,3],[658,-235,145,22,7]]:
+    [[s.labGate?-842:-462,-247,142,9,0],[-82,-250,95,5,3],[658,-235,145,22,7]]:
     [[-799,-246,115,10,0],[310,-246,78,1,5],[768,-236,108,20,9]];
   for(let i=0;i<routes.length;i++){
    const [home,z,span,id,offset]=routes[i],u=reduce?0:((t+offset)%18)/18;
    const out=ease((u-.12)/.23)*(1-ease((u-.58)/.22)),dir=u<.58?1:-1;
    const moving=!reduce&&(u>.12&&u<.35||u>.58&&u<.80);
-   const q=project(home+span*out,z+9*out),height=(i===1?91:106)*q.k;
-   if(q.x< -height||q.x>w+height)continue;
-   shine(c,q.x,q.y,16*q.k,5*q.k,'#070602bc');
-   pedestrian(c,q.x,q.y,height,id,t,dir,reduce,moving);
-   ambientStats.residents++;
+   if(passer(c,s,home+span*out,z+9*out,i===1?91:106,id,dir,moving))ambientStats.residents++;
   }
  }
  function people(c,s){
@@ -436,10 +445,8 @@
    const loop=2700;
    for(const [lane,z,dir,pace] of [[0,-272,1,27],[1,-246,-1,23]])for(let i=0;i<n;i++){
     const at=((i*loop/n+lane*loop/n*.46+(reduce?0:t*pace*dir))%loop+loop)%loop-loop/2;
-    const q=s.project(at,z),ht=(98+(i*7+lane*3)%4*3)*q.k;
-    if(q.x< -ht||q.x>w+ht)continue;
-    shine(c,q.x,q.y,17*q.k,4.5*q.k,'#070602d8');
-    pedestrian(c,q.x,q.y,ht,(i*7+lane*11+zone*5)%36,t,dir,reduce);
+    const track=s.labGate?s.labGate.lane(at,z,46,lane?116:72):z;
+    passer(c,s,at,track,98+(i*7+lane*3)%4*3,(i*7+lane*11+zone*5)%36,dir,true);
    }
   }finally{c.restore()}
  }

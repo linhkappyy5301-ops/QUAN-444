@@ -159,7 +159,7 @@
  }
  function mount(d,o){
   d.dataset.view='garden';
-  d.innerHTML='<canvas class="beds444" tabindex="0" aria-label="Khu ươm dị thể · WASD hoặc chạm đất để đi."></canvas><div class="gh444"><button data-ben="back">‹ '+(o.backLabel||(o.street?'Phố':'Bến'))+'</button><b></b><button data-ben="focus">Nhìn gần</button><button data-ben="lab">Phòng tối</button></div><div class="route444"></div><div class="gardentools"><output aria-live="polite"></output><div><button data-ben="seed"></button><button data-ben="do"></button><button data-ben="alt"></button><button data-ben="buy" hidden>Mua giống · 5 xu</button><button data-ben="extra" hidden></button></div></div>';
+  d.innerHTML='<canvas class="beds444" tabindex="0" aria-label="Khu ươm dị thể · Kéo cần bên trái hoặc dùng WASD để đi."></canvas><div class="gh444"><button data-ben="back">‹ '+(o.backLabel||(o.street?'Phố':'Bến'))+'</button><b></b><button data-ben="focus">Nhìn gần</button><button data-ben="lab">Phòng tối</button></div><div class="route444"></div><div class="gardentools"><output aria-live="polite"></output><div><button data-ben="seed"></button><button data-ben="do"></button><button data-ben="alt"></button><button data-ben="buy" hidden>Mua giống · 5 xu</button><button data-ben="extra" hidden></button></div></div>';
   const $=key=>d.querySelector('[data-ben="'+key+'"]'),cv=d.querySelector('.beds444'),c=cv.getContext('2d'),tip=d.querySelector('output');
   let state=o.read(),g=state.garden,seed=0,ranchChoice=0,site=-1,t=0,alive=true,lock=0,msg='',until=0,main='',alt='',extra='';
   $('back').onclick=o.back;$('lab').onclick=()=>room.visit(24);
@@ -167,7 +167,7 @@
   function ui(){
    const i=plotIndex(site),b=g.plots[i],p=penIndex(site),pen=g.ranch[p],ti=tubeIndex(site),tank=g.ranch[ti];
    let line='',label='',other='',bonus='';main='';alt='';extra='';
-   if(site<0){line='Chạm đất hoặc chạm luống / chuồng để đi tới.';label=''}
+   if(site<0){line='Kéo cần bên trái để đi. Thả tay để dừng.';label=''}
    else if(site===6){line='Cửa ra · '+(o.backLabel?'Về '+o.backLabel:(o.street?'Về phố':'Về bến'));label='Ra ngoài';main='exit'}
    else if(site===24){line='Anh Dũng · Hồ sơ đã quét và rửa ảnh.';label='Vào phòng tối';main='photo'}
    else if(site===25){const pets=petRoster(),following=G.QReview444?.following?.();line=pets.length?(pets.length+' pet đã mở · '+(pets.find(p=>p.id===following)?.name||'Chưa có pet đi theo')):'Chưa có pet · Mở đồng hành từ nhiệm vụ và bến cá.';label='Chọn pet';if(pets.length)main='choose-pet'}

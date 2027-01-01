@@ -216,7 +216,15 @@
  }
 
  window.addEventListener('keydown',e=>{
-  if(by('shipperReview444')?.open||by('photoReview444')?.open||by('pumpReview444')?.open)return; // destination owns its input
+  // The garden and photo room listen on this same window in capture phase.
+  // Let their listeners and native dialog defaults run, shielding shortcuts on
+  // the document and window bubble phase. Leave keyup free to release held keys.
+  const garden=by('ben444');
+  if(by('photoReview444')?.open||(garden?.open&&garden.querySelector('.beds444'))){
+   if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();
+   e.stopPropagation();return;
+  }
+  if(by('shipperReview444')?.open||by('pumpReview444')?.open)return;
 
   // A visible, focused team sheet owns navigation immediately. Background
   // story/training/coach transitions cannot steal keys from the top sheet.

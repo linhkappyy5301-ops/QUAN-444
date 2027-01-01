@@ -1,4 +1,4 @@
-import {makePhotoEnvironment} from './photo-env1459.mjs?v=1460';
+import {makePhotoEnvironment} from './photo-env1459.mjs?v=1502';
 /* 14.5.7 · Native field camera, one validated creature per mission.
    Artwork derived from approved in-engine B3 proof and the exact source creature atlas.
    Mission state lives in the existing QReview444 transaction / legacy photo log. */
@@ -58,46 +58,182 @@ export function enter(done){
  const reset=()=>{p={x:F.spawn[0],y:F.spawn[1],face:F.spawn[0]>cover.x2?-1:1,crouch:false,aim:false,t:0,still:0,walk:false,shot:null,message:'',aimDX:0,aimDY:0};keys.clear();last=0;lastPaint=0;noticeUntil=0;rendered=false;reviewMode=false};
  reset();
  const root=document.createElement('div');root.id='photoFocus1457';root.innerHTML='<style>'+
- '#photoFocus1457{position:fixed;inset:0;z-index:100000;background:#101710;color:#eddfb9;font:700 14px/1.2 Photo1457Copy;overflow:hidden;isolation:isolate;touch-action:none}#photoFocus1457 *{box-sizing:border-box}#photoFocus1457 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#photoFocus1457 button{font:700 15px/1.12 Photo1457Copy;color:#f2dfb7;background:#212a1ee8;border:1px solid #9b8054;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}#photoFocus1457 header{position:absolute;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top)) 12px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(180deg,#11180ee8,#11180e8c 72%,transparent);pointer-events:none}#photoFocus1457 header button{pointer-events:auto}#photoFocus1457 .title1457{min-width:0}#photoFocus1457 .title1457 b{display:block;font:750 clamp(20px,3vw,30px)/1 Photo1457Brush;color:#f2e1b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#photoFocus1457 .title1457 small{font:700 11px/1.1 Photo1457Copy;display:block;color:#c7d69a;margin-top:3px;letter-spacing:.06em}#photoFocus1457 .count1457{color:#e4d3a4;white-space:nowrap}#photoFocus1457 .goal1457{position:absolute;left:13px;top:71px;max-width:75%;border-left:3px solid #b8d282;padding:7px 10px;background:#141d13db;text-shadow:0 2px #10130c;pointer-events:none}#photoFocus1457 .goal1457 b{display:block;font:750 18px/1.1 Photo1457Brush;color:#e8dda7}#photoFocus1457 .goal1457 span{display:block;font-size:12px;margin-top:3px;color:#cbd8a4}#photoFocus1457 footer{position:absolute;left:0;right:0;bottom:0;padding:12px 12px max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(0deg,#11180ef0,#11180eab 75%,transparent)}#photoFocus1457 .pad1457{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:2px}#photoFocus1457 .pad1457 button{padding:0;width:44px;height:44px;font-size:18px}#photoFocus1457 .pad1457 [data-k=w]{grid-column:2}#photoFocus1457 .pad1457 [data-k=a]{grid-column:1;grid-row:2}#photoFocus1457 .pad1457 [data-k=s]{grid-column:2;grid-row:2}#photoFocus1457 .pad1457 [data-k=d]{grid-column:3;grid-row:2}#photoFocus1457 #primary1457{min-height:54px;min-width:116px;max-width:154px;border:0;background:url('+new URL('../tieu-ban-chien/asset/khung/a-het.webp',document.baseURI).href+') center/100% 100% no-repeat;font:750 20px/1 Photo1457Brush;text-shadow:1px 2px #3c1d11}#photoFocus1457 #cover1457{min-width:65px}#photoFocus1457 #cover1457[aria-pressed=true]{border-color:#cfe88d;color:#d9eda6;background:#35472c}#photoFocus1457 .focus1457{position:absolute;inset:20% 20% 16%;pointer-events:none;display:none}#photoFocus1457.aim .focus1457{display:block}#photoFocus1457 .focus1457 i{position:absolute;width:22px;height:22px;border:2px solid #eadfb3}#photoFocus1457 .focus1457 i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}#photoFocus1457 .focus1457 i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}#photoFocus1457 .focus1457 i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#photoFocus1457 .focus1457 i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}#photoFocus1457 .focus1457 b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#f4dfb7;font:24px Photo1457Copy}#photoFocus1457 .focus1457 small{position:absolute;right:0;bottom:4px;color:#c8deb4;font:700 12px Photo1457Copy}#photoFocus1457.ready .focus1457 i{border-color:#d7ee9a}#photoFocus1457.aim .pad1457{visibility:hidden}#photoFocus1457 .review1457{display:none;position:absolute;inset:12% 5%;background:#1b2118f5;border:1px solid #aa8a5a;padding:12px;flex-direction:column;gap:9px;box-shadow:0 0 0 100vmax #0c100cb7}#photoFocus1457.review .review1457{display:flex}#photoFocus1457 .review1457 img{width:100%;min-height:0;flex:1;object-fit:contain;background:#111810;border:4px solid #c6ad80}#photoFocus1457 .review1457 h2{font:750 23px Photo1457Brush;margin:0;color:#d6e9a3}#photoFocus1457 .review1457 button{align-self:flex-end} @media(orientation:landscape){#photoFocus1457 .pad1457{display:flex}#photoFocus1457 footer{padding:7px 12px}#photoFocus1457 .focus1457{inset:20% 29% 20%}}'+
- '</style><canvas aria-label="Khu săn ảnh Cống Ngầm B3"></canvas><header><button id="cityReturn">‹ Về</button><div class="title1457"><b>SĂN ẢNH</b><small id="room1457">ĐANG VÀO CẢNH...</small></div><button type="button" id="album1457" class="count1457" aria-label="Mở ảnh đã chụp">Ảnh 0/1</button></header><section class="goal1457"><b id="subject1457">Kèo săn ảnh</b><span id="hint1457"></span></section><button id="sighting1457" hidden aria-label="Giơ máy hướng về dị thể"><canvas width="240" height="148" aria-hidden="true"></canvas><span>Dị thể →</span></button><div class="focus1457"><i></i><i></i><i></i><i></i><b>+</b><small>55 mm</small></div><footer><div class="pad1457"><button data-k="w">↑</button><button data-k="a">←</button><button data-k="s">↓</button><button data-k="d">→</button></div><button id="cover1457" aria-pressed="false">Núp</button><button id="primary1457">Giơ máy</button></footer><section class="review1457"><h2 id="reviewTitle1457">Khoảnh khắc hiếm</h2><img alt="Ảnh thật do Dũng chụp"><p id="reviewNote1457"></p><div class="reviewActions1457"><button id="prev1457">‹ Ảnh</button><button id="next1457">Ảnh ›</button><a id="save1457" download>↓ JPEG</a><button id="again1457">Quay lại</button><button id="give1457">Nộp ảnh</button></div></section>';
- const pad=root.querySelector('.pad1457');pad.innerHTML='<button id="stick1457" aria-label="Điều khiển di chuyển"><i></i></button>';
+ '#photoFocus1457{position:fixed;inset:0;z-index:100000;background:#101710;color:#eddfb9;font:700 14px/1.2 BangDo444;overflow:hidden;isolation:isolate;touch-action:none}#photoFocus1457 *{box-sizing:border-box}#photoFocus1457 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#photoFocus1457 button{font:700 15px/1.12 BangDo444;color:#f2dfb7;background:#212a1ee8;border:1px solid #9b8054;min-height:44px;min-width:44px;padding:6px 9px;cursor:pointer}#photoFocus1457 header{position:absolute;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top)) 12px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(180deg,#11180ee8,#11180e8c 72%,transparent);pointer-events:none}#photoFocus1457 header button{pointer-events:auto}#photoFocus1457 .title1457{min-width:0}#photoFocus1457 .title1457 b{display:block;font:750 clamp(20px,3vw,30px)/1 ButDe444;color:#f2e1b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#photoFocus1457 .title1457 small{font:700 11px/1.1 BangDo444;display:block;color:#c7d69a;margin-top:3px;letter-spacing:.06em}#photoFocus1457 .count1457{color:#e4d3a4;white-space:nowrap}#photoFocus1457 .goal1457{position:absolute;left:13px;top:71px;max-width:75%;border-left:3px solid #b8d282;padding:7px 10px;background:#141d13db;text-shadow:0 2px #10130c;pointer-events:none}#photoFocus1457 .goal1457 b{display:block;font:750 18px/1.1 ButDe444;color:#e8dda7}#photoFocus1457 .goal1457 span{display:block;font-size:12px;margin-top:3px;color:#cbd8a4}#photoFocus1457 footer{position:absolute;left:0;right:0;bottom:0;padding:12px 12px max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(0deg,#11180ef0,#11180eab 75%,transparent)}#photoFocus1457 #primary1457{min-height:54px;min-width:116px;max-width:154px;border:0;background:url('+new URL('../tieu-ban-chien/asset/khung/a-het.webp',document.baseURI).href+') center/100% 100% no-repeat;font:750 20px/1 ButDe444;text-shadow:1px 2px #3c1d11}#photoFocus1457 #cover1457{min-width:65px}#photoFocus1457 #cover1457[aria-pressed=true]{border-color:#cfe88d;color:#d9eda6;background:#35472c}#photoFocus1457 .focus1457{position:absolute;inset:20% 20% 16%;pointer-events:none;display:none}#photoFocus1457.aim .focus1457{display:block}#photoFocus1457 .focus1457 i{position:absolute;width:22px;height:22px;border:2px solid #eadfb3}#photoFocus1457 .focus1457 i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}#photoFocus1457 .focus1457 i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}#photoFocus1457 .focus1457 i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}#photoFocus1457 .focus1457 i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}#photoFocus1457 .focus1457 b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#f4dfb7;font:24px BangDo444}#photoFocus1457 .focus1457 small{position:absolute;right:0;bottom:4px;color:#c8deb4;font:700 12px BangDo444}#photoFocus1457.ready .focus1457 i{border-color:#d7ee9a}#photoFocus1457 .review1457{display:none;position:absolute;inset:12% 5%;background:#1b2118f5;border:1px solid #aa8a5a;padding:12px;flex-direction:column;gap:9px;box-shadow:0 0 0 100vmax #0c100cb7}#photoFocus1457.review .review1457{display:flex}#photoFocus1457 .review1457 img{width:100%;min-height:0;flex:1;object-fit:contain;background:#111810;border:4px solid #c6ad80}#photoFocus1457 .review1457 h2{font:750 23px ButDe444;margin:0;color:#d6e9a3}#photoFocus1457 .review1457 button{align-self:flex-end} @media(orientation:landscape){#photoFocus1457 footer{padding:7px 12px}#photoFocus1457 .focus1457{inset:20% 29% 20%}}'+
+ '</style><canvas aria-label="Hiện trường săn ảnh"></canvas><header><button id="cityReturn">‹ Về</button><div class="title1457"><b>SĂN ẢNH</b><small id="room1457">ĐANG VÀO CẢNH...</small></div><button type="button" id="album1457" class="count1457" aria-label="Mở ảnh đã chụp">Ảnh 0/1</button></header><section class="goal1457"><b id="subject1457">Kèo săn ảnh</b><span id="hint1457"></span></section><button id="sighting1457" hidden aria-label="Giơ máy hướng về dị thể"><canvas width="240" height="148" aria-hidden="true"></canvas><span>Dị thể →</span></button><div class="focus1457"><i></i><i></i><i></i><i></i><b>+</b><small>55 mm</small></div><footer><button id="cover1457" aria-pressed="false">Núp</button><button id="primary1457">Giơ máy</button></footer><section class="review1457"><h2 id="reviewTitle1457">Khoảnh khắc hiếm</h2><img alt="Ảnh thật do Dũng chụp"><p id="reviewNote1457"></p><div class="reviewActions1457"><button id="prev1457">‹ Ảnh</button><button id="next1457">Ảnh ›</button><a id="save1457" download>↓ JPEG</a><button id="again1457">Quay lại</button><button id="give1457">Nộp ảnh</button></div></section>';
  const finishStyle=document.createElement('style');
- finishStyle.textContent='#photoFocus1457 .pad1457{display:block;height:72px;width:72px}#photoFocus1457 #stick1457{width:72px;height:72px;border-radius:50%;padding:0;position:relative;border:1px solid #bd9b63;background:radial-gradient(ellipse,#303c28,#171c13 72%);box-shadow:inset 0 0 0 4px #22281b,0 2px 4px #0007}#photoFocus1457 #stick1457 i{position:absolute;left:50%;top:50%;width:31px;height:31px;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#667653,#283b24);border:1px solid #d2b477;box-shadow:0 0 0 3px #1b2518;transform:translate(-50%,-50%)}#photoFocus1457 #cover1457,#photoFocus1457 #cityReturn{border:0!important;background:url('+new URL('../tieu-ban-chien/asset/khung/nut.webp',document.baseURI).href+') center/100% 100% no-repeat;color:#f2dfb7;text-shadow:0 2px #281a0f;min-width:72px;padding:8px 13px}#photoFocus1457 #cover1457[aria-pressed=true]{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 .focus1457 small{background:#11180e9c;padding:2px 5px}#photoFocus1457 .focus1457{inset:16% 5% 14%}@media(orientation:landscape){#photoFocus1457 .focus1457{inset:13% 15% 15%}#photoFocus1457 .pad1457,#photoFocus1457 #stick1457{height:65px;width:65px}}';
- finishStyle.textContent += '#photoFocus1457 .title1457 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#photoFocus1457 .review1457{inset:0!important;margin:auto;width:min(660px,calc(100vw - 24px));height:max-content;max-height:calc(100dvh - 24px);padding:12px 14px;align-items:stretch;overflow:auto;background:linear-gradient(135deg,#252a1e,#161d14);border:1px solid #b59865}#photoFocus1457 .review1457 img{align-self:center;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 125px);flex:none;background:none;object-fit:contain;border:4px solid #c6ad80}#photoFocus1457 .review1457 h2{color:#e5e9b6;margin:0;font:750 22px/1.1 Photo1457Brush}#photoFocus1457 .review1457 button{min-height:44px;background:url('+new URL('../tieu-ban-chien/asset/khung/nut.webp',document.baseURI).href+') center/100% 100% no-repeat;border:0;padding:8px 14px;color:#f3dfb0}';
- finishStyle.textContent+='#photoFocus1457 .review1457{max-height:calc(100dvh - 18px);overflow-y:auto}#photoFocus1457 .review1457 img{max-height:calc(100dvh - 210px)}#photoFocus1457 #reviewNote1457{font:700 13px/1.3 Photo1457Copy;margin:0;color:#d9d5b0}#photoFocus1457 .reviewActions1457{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end}#photoFocus1457 .reviewActions1457 a{font:700 14px Photo1457Copy;color:#d9ebac;padding:12px 6px;min-height:44px}#photoFocus1457 #give1457{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 button:disabled{opacity:.5;cursor:not-allowed}#photoFocus1457 .review1457 [hidden]{display:none!important}#photoFocus1457 header{gap:7px}#photoFocus1457 #album1457{font-size:13px;min-width:67px;padding:7px 8px}#photoFocus1457 .goal1457{max-width:82%}#photoFocus1457 .title1457 small{font-size:10px}#photoFocus1457 #cityReturn{white-space:normal;line-height:1.1;max-width:100px}#photoFocus1457 .focus1457 small{pointer-events:none}#photoFocus1457 .review1457 h2{line-height:1.15}@media(max-width:390px){#photoFocus1457 #cityReturn{min-width:58px;max-width:83px;padding-inline:5px}#photoFocus1457 header{gap:5px;padding-inline:7px}#photoFocus1457 #primary1457{min-width:100px}}';finishStyle.textContent+='#photoFocus1457 #sighting1457{position:absolute;right:10px;top:133px;width:clamp(106px,33vw,145px);height:auto;min-height:80px;padding:4px 4px 6px;display:grid;gap:4px;background:#111910e8;border:1px solid #97a86b;border-radius:0;box-shadow:0 2px 8px #070a04a8;font:700 12px Photo1457Copy;color:#d6e9aa}#photoFocus1457 #sighting1457[hidden]{display:none!important}#photoFocus1457 #sighting1457 canvas{position:static;display:block;width:100%;height:auto;border:1px solid #8f8058}#photoFocus1457.aim #sighting1457,#photoFocus1457.review #sighting1457{display:none!important}@media(orientation:landscape){#photoFocus1457 #sighting1457{display:none!important}}';root.append(finishStyle);
-const actSkin1464=document.createElement('style');actSkin1464.textContent='/* 1464 : aperture lab plate, field report and actual album. */\n#photoFocus1457{--act-ticket:url(assets/ink-ui444-ticket.svg);--act-plate:url(assets/ink-ui444-labplate.svg);--act-paper:url(assets/lab-paper444.webp);--act-red:url(../tieu-ban-chien/asset/khung/nut-do.webp);--act-green:url(../tieu-ban-chien/asset/khung/nut-xanh.webp)}\n#photoFocus1457 header{background:linear-gradient(0deg,#0c170d30,#12160f20),var(--act-plate) center/100% 100% no-repeat;border-bottom:1px solid #aa8859;box-shadow:0 2px 0 #10170d}\n#photoFocus1457 .title1457 b{color:#f8daa4;text-shadow:0 2px #1d1b10}\n#photoFocus1457 button:not(#stick1457):not(#sighting1457){background:var(--act-ticket) center/100% 100% no-repeat;border:1px solid transparent;box-shadow:none;color:#f6e1b7}\n#photoFocus1457 :is(#primary1457,#give1457,#begin){background:var(--act-red) center/100% 100% no-repeat!important;border-color:transparent;color:#fff0c8!important}\n#photoFocus1457 #cover1457[aria-pressed=true]{background:var(--act-green) center/100% 100% no-repeat;color:#e0f3af}\n#photoFocus1457 .goal1457{background:linear-gradient(90deg,#2e2117ec,#182419ee),var(--act-paper) center/220px repeat;border:1px solid #b58b52;border-left:3px solid #d0e389;box-shadow:0 2px #12160e}\n#photoFocus1457 .goal1457>b{color:#ffe0a6}\n#photoFocus1457 :is(.review1457,.brief1457){background:linear-gradient(140deg,#291e13f1,#1a281bf4),var(--act-paper) center/300px repeat;border:1px solid #b68f5a;box-shadow:inset 0 0 0 2px #19150c,inset 0 0 0 3px #ad7e4b,0 10px 30px #050a05cc}\n#photoFocus1457 .proofChoice444{border-top:1px dashed #c7a360}\n#photoFocus1457 #stick1457{background:url(assets/ui/ring.svg) center/100% 100% no-repeat,radial-gradient(#3b4329,#191d14 72%);border-color:#d7b175}\n#photoFocus1457 #stick1457 i{background:radial-gradient(ellipse at 32% 26%,#a8c56c,#40552e 45%,#24291b);border-color:#e9be7a}\n#photoFocus1457 button:focus-visible{outline:2px solid #d7f59e;outline-offset:-3px}\n#photoFocus1457 footer{background:linear-gradient(0deg,#100e0ce5,#121b1066 70%,transparent),var(--act-plate) center bottom/100% 57px no-repeat}\n';root.append(actSkin1464);
-const typography1465=document.createElement('style');typography1465.textContent='/* 1465 • title and label legibility only, preserve accepted plates. */\n#photoFocus1457 .title1457 b{font-size:clamp(17px,4.25vw,23px);line-height:1.6;letter-spacing:0;overflow:visible;text-overflow:clip}\n#photoFocus1457 .title1457 small{font-size:clamp(10px,2.5vw,11px);line-height:1.6;letter-spacing:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;margin-top:0}\n#photoFocus1457 header{gap:7px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}\n#photoFocus1457 header button{font-size:clamp(12px,3.1vw,15px);line-height:1.4;white-space:normal;padding-inline:7px;max-width:105px}\n#photoFocus1457 .goal1457 b{font-size:clamp(16px,4.4vw,19px);line-height:1.65}\n#photoFocus1457 .goal1457 span,#photoFocus1457 #hint1457{font-size:clamp(12px,3.2vw,14px);line-height:1.6}\n#photoFocus1457 #primary1457{font-size:clamp(17px,4.6vw,20px);line-height:1.28}\n#photoFocus1457 footer button:not(#stick1457){line-height:1.3}\n#photoFocus1457 :is(.review1457,.brief1457) h2{font-size:clamp(20px,5.4vw,25px);line-height:1.6}\n#photoFocus1457 :is(.review1457,.brief1457) :is(p,button,a),#photoFocus1457 .proofChoice444 :is(p,small,b){line-height:1.55}\n#photoFocus1457 .reviewActions1457 a,#photoFocus1457 .reviewActions1457 button{font-size:clamp(13px,3.5vw,15px);white-space:normal;overflow-wrap:normal}\n@media(max-width:350px){\n #photoFocus1457 header{gap:4px;padding-inline:5px}\n #photoFocus1457 header button{font-size:12px;padding-inline:5px;max-width:78px}\n #photoFocus1457 .title1457 b{font-size:17px}\n #photoFocus1457 .title1457 small{font-size:10px}\n}\n';root.append(typography1465);
+ finishStyle.textContent='#photoFocus1457 #cover1457,#photoFocus1457 #cityReturn{border:0!important;background:url('+new URL('../tieu-ban-chien/asset/khung/nut.webp',document.baseURI).href+') center/100% 100% no-repeat;color:#f2dfb7;text-shadow:0 2px #281a0f;min-width:72px;padding:8px 13px}#photoFocus1457 #cover1457[aria-pressed=true]{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 .focus1457 small{background:#11180e9c;padding:2px 5px}#photoFocus1457 .focus1457{inset:16% 5% 14%}@media(orientation:landscape){#photoFocus1457 .focus1457{inset:13% 15% 15%}}';
+ finishStyle.textContent += '#photoFocus1457 .title1457 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#photoFocus1457 .review1457{inset:0!important;margin:auto;width:min(660px,calc(100vw - 24px));height:max-content;max-height:calc(100dvh - 24px);padding:12px 14px;align-items:stretch;overflow:auto;background:linear-gradient(135deg,#252a1e,#161d14);border:1px solid #b59865}#photoFocus1457 .review1457 img{align-self:center;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 125px);flex:none;background:none;object-fit:contain;border:4px solid #c6ad80}#photoFocus1457 .review1457 h2{color:#e5e9b6;margin:0;font:750 22px/1.1 ButDe444}#photoFocus1457 .review1457 button{min-height:44px;background:url('+new URL('../tieu-ban-chien/asset/khung/nut.webp',document.baseURI).href+') center/100% 100% no-repeat;border:0;padding:8px 14px;color:#f3dfb0}';
+ finishStyle.textContent+='#photoFocus1457 .review1457{max-height:calc(100dvh - 18px);overflow-y:auto}#photoFocus1457 .review1457 img{max-height:calc(100dvh - 210px)}#photoFocus1457 #reviewNote1457{font:700 13px/1.3 BangDo444;margin:0;color:#d9d5b0}#photoFocus1457 .reviewActions1457{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:flex-end}#photoFocus1457 .reviewActions1457 a{font:700 14px BangDo444;color:#d9ebac;padding:12px 6px;min-height:44px}#photoFocus1457 #give1457{background-image:url('+new URL('../tieu-ban-chien/asset/khung/nut-xanh.webp',document.baseURI).href+')!important}#photoFocus1457 button:disabled{opacity:.5;cursor:not-allowed}#photoFocus1457 .review1457 [hidden]{display:none!important}#photoFocus1457 header{gap:7px}#photoFocus1457 #album1457{font-size:13px;min-width:67px;padding:7px 8px}#photoFocus1457 .goal1457{max-width:82%}#photoFocus1457 .title1457 small{font-size:10px}#photoFocus1457 #cityReturn{white-space:normal;line-height:1.1;max-width:100px}#photoFocus1457 .focus1457 small{pointer-events:none}#photoFocus1457 .review1457 h2{line-height:1.15}@media(max-width:390px){#photoFocus1457 #cityReturn{min-width:58px;max-width:83px;padding-inline:5px}#photoFocus1457 header{gap:5px;padding-inline:7px}#photoFocus1457 #primary1457{min-width:100px}}';finishStyle.textContent+='#photoFocus1457 #sighting1457{position:absolute;right:10px;top:133px;width:clamp(106px,33vw,145px);height:auto;min-height:80px;padding:4px 4px 6px;display:grid;gap:4px;background:#111910e8;border:1px solid #97a86b;border-radius:0;box-shadow:0 2px 8px #070a04a8;font:700 12px BangDo444;color:#d6e9aa}#photoFocus1457 #sighting1457[hidden]{display:none!important}#photoFocus1457 #sighting1457 canvas{position:static;display:block;width:100%;height:auto;border:1px solid #8f8058}#photoFocus1457.aim #sighting1457,#photoFocus1457.review #sighting1457{display:none!important}@media(orientation:landscape){#photoFocus1457 #sighting1457{display:none!important}}';root.append(finishStyle);
+const actSkin1464=document.createElement('style');actSkin1464.textContent='/* 1464 : aperture lab plate, field report and actual album. */\n#photoFocus1457{--act-ticket:url(assets/ink-ui444-ticket.svg);--act-plate:url(assets/ink-ui444-labplate.svg);--act-paper:url(assets/lab-paper444.webp);--act-red:url(../tieu-ban-chien/asset/khung/nut-do.webp);--act-green:url(../tieu-ban-chien/asset/khung/nut-xanh.webp)}\n#photoFocus1457 header{background:linear-gradient(0deg,#0c170d30,#12160f20),var(--act-plate) center/100% 100% no-repeat;border-bottom:1px solid #aa8859;box-shadow:0 2px 0 #10170d}\n#photoFocus1457 .title1457 b{color:#f8daa4;text-shadow:0 2px #1d1b10}\n#photoFocus1457 button:not(#sighting1457){background:var(--act-ticket) center/100% 100% no-repeat;border:1px solid transparent;box-shadow:none;color:#f6e1b7}\n#photoFocus1457 :is(#primary1457,#give1457,#begin){background:var(--act-red) center/100% 100% no-repeat!important;border-color:transparent;color:#fff0c8!important}\n#photoFocus1457 #cover1457[aria-pressed=true]{background:var(--act-green) center/100% 100% no-repeat;color:#e0f3af}\n#photoFocus1457 .goal1457{background:linear-gradient(90deg,#2e2117ec,#182419ee),var(--act-paper) center/220px repeat;border:1px solid #b58b52;border-left:3px solid #d0e389;box-shadow:0 2px #12160e}\n#photoFocus1457 .goal1457>b{color:#ffe0a6}\n#photoFocus1457 :is(.review1457,.brief1457){background:linear-gradient(140deg,#291e13f1,#1a281bf4),var(--act-paper) center/300px repeat;border:1px solid #b68f5a;box-shadow:inset 0 0 0 2px #19150c,inset 0 0 0 3px #ad7e4b,0 10px 30px #050a05cc}\n#photoFocus1457 .proofChoice444{border-top:1px dashed #c7a360}\n\n\n#photoFocus1457 button:focus-visible{outline:2px solid #d7f59e;outline-offset:-3px}\n#photoFocus1457 footer{background:linear-gradient(0deg,#100e0ce5,#121b1066 70%,transparent),var(--act-plate) center bottom/100% 57px no-repeat}\n';root.append(actSkin1464);
+const typography1465=document.createElement('style');typography1465.textContent='/* 1465 • title and label legibility only, preserve accepted plates. */\n#photoFocus1457 .title1457 b{font-size:clamp(17px,4.25vw,23px);line-height:1.6;letter-spacing:0;overflow:visible;text-overflow:clip}\n#photoFocus1457 .title1457 small{font-size:clamp(10px,2.5vw,11px);line-height:1.6;letter-spacing:0;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;margin-top:0}\n#photoFocus1457 header{gap:7px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}\n#photoFocus1457 header button{font-size:clamp(12px,3.1vw,15px);line-height:1.4;white-space:normal;padding-inline:7px;max-width:105px}\n#photoFocus1457 .goal1457 b{font-size:clamp(16px,4.4vw,19px);line-height:1.65}\n#photoFocus1457 .goal1457 span,#photoFocus1457 #hint1457{font-size:clamp(12px,3.2vw,14px);line-height:1.6}\n#photoFocus1457 #primary1457{font-size:clamp(17px,4.6vw,20px);line-height:1.28}\n#photoFocus1457 footer button{line-height:1.3}\n#photoFocus1457 :is(.review1457,.brief1457) h2{font-size:clamp(20px,5.4vw,25px);line-height:1.6}\n#photoFocus1457 :is(.review1457,.brief1457) :is(p,button,a),#photoFocus1457 .proofChoice444 :is(p,small,b){line-height:1.55}\n#photoFocus1457 .reviewActions1457 a,#photoFocus1457 .reviewActions1457 button{font-size:clamp(13px,3.5vw,15px);white-space:normal;overflow-wrap:normal}\n@media(max-width:350px){\n #photoFocus1457 header{gap:4px;padding-inline:5px}\n #photoFocus1457 header button{font-size:12px;padding-inline:5px;max-width:78px}\n #photoFocus1457 .title1457 b{font-size:17px}\n #photoFocus1457 .title1457 small{font-size:10px}\n}\n';root.append(typography1465);
  const proofChoice=document.createElement('section');proofChoice.className='proofChoice444';proofChoice.hidden=true;proofChoice.innerHTML='<h3>BẰNG CHỨNG SỐNG</h3><p>Ảnh này sẽ chỉ đường cho một kèo săn.</p><div><button type="button" data-evidence="chusau"><b>Báo Chú Sáu</b><small>Soi âm bản · đòn đầu +50%</small></button><button type="button" data-evidence="pho"><b>Cảnh báo phố</b><small>Tiệm sửa xe · bớt 1 quái</small></button></div>';root.querySelector('.reviewActions1457').before(proofChoice);
- finishStyle.textContent+='#photoFocus1457 .proofChoice444{flex:0 0 auto;border-top:1px solid #ad9362;padding:8px 0 0;display:grid;gap:4px;color:#f1dfb4}#photoFocus1457 .proofChoice444 h3{margin:0;color:#dbeaaa;font:750 18px/1 Photo1457Brush}#photoFocus1457 .proofChoice444 p{margin:0;font:700 13px/1.2 Photo1457Copy}#photoFocus1457 .proofChoice444 div{display:grid;grid-template-columns:1fr 1fr;gap:7px}#photoFocus1457 .proofChoice444 button{min-height:56px;display:grid;gap:2px;align-content:center;text-align:left;padding:8px 13px}#photoFocus1457 .proofChoice444 b{font:750 16px/1 Photo1457Brush}#photoFocus1457 .proofChoice444 small{font:700 11px/1.2 Photo1457Copy;color:#d7c9a6}#photoFocus1457.evidencePending .review1457 img{max-height:calc(100dvh - 320px)}#photoFocus1457.evidencePending .reviewActions1457{display:none}';
+ finishStyle.textContent+='#photoFocus1457 .proofChoice444{flex:0 0 auto;border-top:1px solid #ad9362;padding:8px 0 0;display:grid;gap:4px;color:#f1dfb4}#photoFocus1457 .proofChoice444 h3{margin:0;color:#dbeaaa;font:750 18px/1 ButDe444}#photoFocus1457 .proofChoice444 p{margin:0;font:700 13px/1.2 BangDo444}#photoFocus1457 .proofChoice444 div{display:grid;grid-template-columns:1fr 1fr;gap:7px}#photoFocus1457 .proofChoice444 button{min-height:56px;display:grid;gap:2px;align-content:center;text-align:left;padding:8px 13px}#photoFocus1457 .proofChoice444 b{font:750 16px/1 ButDe444}#photoFocus1457 .proofChoice444 small{font:700 11px/1.2 BangDo444;color:#d7c9a6}#photoFocus1457.evidencePending .review1457 img{max-height:calc(100dvh - 320px)}#photoFocus1457.evidencePending .reviewActions1457{display:none}';
  proofChoice.onclick=e=>{const choice=e.target.closest('[data-evidence]')?.dataset.evidence;if(!['chusau','pho'].includes(choice))return;const old=photo().livingEvidence;if(old?.status!=='pending')return;if(G.QReview444.change('living-evidence:choice:'+old.proof,d=>{const n=photo(d),v=n.livingEvidence;if(v?.status!=='pending'||v.proof!==old.proof||n.receipts['photo444/'+v.species+'/rare']?.proof!==v.proof)return false;n.livingEvidence={...v,status:'ready',choice};d.photo=n;return true})){showReview(reviewIndex,choice==='chusau'?'Đã báo Chú Sáu. Lối Soi âm bản sẽ xuất hiện trong kèo săn tới.':'Đã cảnh báo phố. Lối Tiệm sửa xe sẽ xuất hiện trong kèo săn tới.')}else $('#reviewNote1457').textContent='Chưa gửi được. Thử lại.'};
- const $=q=>root.querySelector(q),stick=pad.querySelector('#stick1457'),knob=stick.querySelector('i');
+ const $=q=>root.querySelector(q);
  const cv=root.firstElementChild?.tagName==='CANVAS'?root.firstElementChild:root.querySelector(':scope > canvas'),sighting=$('#sighting1457'),sightCtx=sighting.querySelector('canvas').getContext('2d'),g=cv.getContext('2d',{alpha:false}),hint=$('#hint1457'),primary=$('#primary1457'),coverButton=$('#cover1457');
- function clearInput(){keys.clear();drag=null;knob.style.transform='translate(-50%,-50%)'}
- function slideStick(e){const r=stick.getBoundingClientRect(),x=e.clientX-(r.x+r.width/2),y=e.clientY-(r.y+r.height/2),dx=clamp(x,-22,22),dy=clamp(y,-22,22);knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';for(const k of ['a','d','w','s'])keys.delete(k);if(dx<-7)keys.add('a');if(dx>7)keys.add('d');if(dy<-7)keys.add('w');if(dy>7)keys.add('s')}
- stick.onpointerdown=e=>{if(p.aim||loading||reviewMode)return;stick.setPointerCapture(e.pointerId);slideStick(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))slideStick(e)};stick.onlostpointercapture=clearInput;
- const quiet=()=>p.crouch&&p.x<cover.x1+15&&p.x>=cover.x1-95&&Math.abs(p.y-cover.y2)<80;
+ // The brief lives on the scene. Nothing covers the stick or stops a player
+ // from trying the first action immediately.
+ const guideKey='q444-photo-brief-1502';
+ let guideOpen=true;
+ try{guideOpen=G.Q98Save.local.getItem(guideKey)!=='1'}catch{}
+ const card=$('.goal1457');
+ card.insertAdjacentHTML('beforeend',`
+  <button type="button" id="guide1502" aria-controls="steps1502" aria-label="Hướng dẫn săn ảnh">?</button>
+  <ol id="steps1502">
+   <li><i>1</i><span>Kéo cần tới thùng gỗ rồi <b>Núp</b>.</span></li>
+   <li><i>2</i><span><b>Giơ máy</b> rồi giữ yên.</span></li>
+   <li><i>3</i><span>Khung xanh thì <b>Chụp</b> và <b>Nộp ảnh</b>.</span></li>
+  </ol>
+  <div class="meter1502" aria-hidden="true"><i></i></div>`);
+ const help=$('#guide1502'),steps=$('#steps1502'),meter=$('.meter1502 i');
+ const pin=document.createElement('span');pin.id='hide1502';pin.setAttribute('aria-hidden','true');
+ const center=document.createElement('button');center.id='center1502';center.textContent='Căn lại';center.hidden=true;
+ const retry=document.createElement('button');retry.id='retry1502';retry.textContent='Tải lại cảnh';retry.hidden=true;
+ root.insertBefore(pin,$('footer'));$('footer').insertBefore(center,primary);card.append(retry);
+ const ui=document.createElement('style');
+ ui.textContent=`
+ #photoFocus1457 {--edge1502:clamp(8px,3.2vw,16px);--photoTop:66px}
+ #photoFocus1457 .goal1457{top:var(--photoTop);left:var(--edge1502);padding:6px 11px 8px 11px;min-width:147px;max-width:calc(100% - 2 * var(--edge1502));line-height:1.3;z-index:2}
+ #photoFocus1457 .goal1457>b{padding-right:39px;line-height:1.55}
+ #photoFocus1457 #hint1457{max-width:60vw;line-height:1.45;margin:1px 0;color:#e2eab5;font-size:clamp(13px,3.55vw,15px)}
+ #photoFocus1457 #guide1502{position:absolute;top:0;right:0;min-width:42px;width:42px;height:42px;min-height:42px;pointer-events:auto;background:none!important;color:#d1e99a!important;font:800 19px ButDe444;padding:0}
+ #photoFocus1457 #steps1502{list-style:none;margin:5px 0 0;padding:5px 0 0;border-top:1px solid #a1824d97}
+ #photoFocus1457 #steps1502 li{display:flex;gap:7px;align-items:baseline;padding-block:2px;color:#f5e6bf}
+ #photoFocus1457 #steps1502 span{font:700 clamp(13px,3.5vw,15px)/1.48 BangDo444;color:inherit;margin:0}
+ #photoFocus1457 #steps1502 b{display:inline;font:inherit;color:#cdec8e}
+ #photoFocus1457 #steps1502 i{display:inline-block;min-width:18px;border:1px solid #ae895b;text-align:center;color:#f6d48d;font:700 13px/1.28 BangDo444}
+ #photoFocus1457 #steps1502 .now i{background:#bdd581;color:#16231a}
+ #photoFocus1457 #sighting1457{top:var(--photoTop);width:clamp(84px,26vw,128px);min-height:0;right:var(--edge1502)}
+ #photoFocus1457.expanded1502 #sighting1457{top:calc(var(--photoTop) + var(--card1502) + 8px)}
+ #photoFocus1457:not(.aim) footer{justify-content:flex-end;gap:clamp(5px,2vw,20px);padding-right:max(11px,env(safe-area-inset-right))}
+ #photoFocus1457 .focus1457 b{position:fixed;opacity:.86}
+ @media(max-width:360px){#photoFocus1457 #primary1457{min-width:89px;padding-inline:7px}#photoFocus1457 #cover1457{min-width:60px;padding-inline:6px}}
+ @media(orientation:landscape){#photoFocus1457 .focus1457{inset:calc(var(--photoTop) + 4px) 18% 19%}}
+ #photoFocus1457 .meter1502{position:absolute;bottom:0;left:0;right:0;height:3px;background:#160e07;display:none}
+ #photoFocus1457.aim .meter1502{display:block}
+ #photoFocus1457 .meter1502 i{display:block;transform-origin:left;height:100%;background:#e2a855}
+ #photoFocus1457.ready .meter1502 i{background:#bef86c}
+ #photoFocus1457.ready #primary1457{background:var(--act-green) center/100% 100% no-repeat!important;color:#e4ffad!important;filter:drop-shadow(0 0 6px #acdf6d85)}
+ #photoFocus1457.ready .focus1457 i{border-color:#bfff78;border-width:3px}
+ #photoFocus1457 #hide1502{position:absolute;transform:translate(-50%,-100%);pointer-events:none;padding:2px 7px;color:#e9fbbb;background:#131d13de;border-bottom:1px solid #d2e99d;font:700 14px/1.4 BangDo444;white-space:nowrap;filter:drop-shadow(0 2px 3px #0009)}
+ #photoFocus1457 #hide1502::after{content:'';position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#d2e99d}
+ #photoFocus1457 #center1502{min-width:0;padding-inline:8px;max-width:29vw}
+ #photoFocus1457 #retry1502{pointer-events:auto;display:block}
+ #photoFocus1457 [hidden],#photoFocus1457.review :is(.goal1457,footer,.focus1457,#center1502,#hide1502){display:none!important}
+ 
+ #photoFocus1457 .review1457{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;z-index:5}
+ #photoFocus1457.review{touch-action:pan-y}
+ #photoFocus1457 .reviewActions1457{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+ #photoFocus1457 .reviewActions1457>*{text-align:center}
+ #photoFocus1457 .reviewActions1457 button{padding:6px 5px;align-self:stretch;min-width:0}
+ #photoFocus1457 #again1457{grid-column:1/2}
+ #photoFocus1457 #give1457{grid-column:2/4}
+ #photoFocus1457 .review1457 img{max-height:max(78px,calc(100dvh - 258px))}
+ #photoFocus1457.evidencePending .review1457 img{max-height:max(76px,calc(100dvh - 334px))}
+ @media(orientation:portrait){
+  #photoFocus1457:not(.aim):not(.expanded1502) #hint1457{max-width:55vw}
+  #photoFocus1457 .focus1457{inset:23% 4% 16%}
+ }
+ @media(max-height:490px) and (orientation:landscape){
+  #photoFocus1457 #steps1502 span{font-size:12px}
+  #photoFocus1457 .goal1457{padding-block:3px;max-width:43vw}
+  #photoFocus1457 .goal1457>b{font-size:15px}
+  #photoFocus1457 #steps1502{margin:0;padding:1px 0}
+  #photoFocus1457 .review1457{display:none}
+  #photoFocus1457.review .review1457{display:grid;grid-template-columns:38% 1fr;align-items:center}
+  #photoFocus1457 .review1457 img{grid-column:1;grid-row:1/5;max-height:calc(100dvh - 60px)!important}
+  #photoFocus1457 .review1457 h2{font-size:17px;line-height:1.3}
+ }
+ `;
+ root.append(ui);
+ function fitHUD(){
+  root.style.setProperty('--photoTop',($('header').offsetHeight+7)+'px');
+  root.style.setProperty('--card1502',card.offsetHeight+'px');
+ }
+ function brief(open,remember=false){
+  guideOpen=open;steps.hidden=!open;root.classList.toggle('expanded1502',open);
+  help.setAttribute('aria-expanded',String(open));help.textContent=open?'×':'?';fitHUD();
+  if(remember)try{G.Q98Save.local.setItem(guideKey,'1')}catch{}
+ }
+ help.onclick=()=>brief(!guideOpen,true);
+ const dismiss=()=>{if(guideOpen)brief(false,true)};
+ let walk=[],raiseAtCover=false,ax=0,ay=0;
+ function clearInput(){
+  keys.clear();drag=null;walk=[];raiseAtCover=false;
+  control.reset();
+ }
+ const control=G.QStick1502.mount(root,{
+  enabled:()=>!closed&&!p.aim&&!reviewMode&&!loading,
+  tilt:.55,onStart:()=>{keys.clear();walk=[];raiseAtCover=false;p.message='';dismiss()},
+  onMove:(x,y)=>{ax=x;ay=y}
+ });
+ const atCover=()=>p.x<cover.x1-11&&p.x>=cover.x1-95&&Math.abs(p.y-cover.y2)<80;
+ const quiet=()=>p.crouch&&atCover()&&!walk.length&&!p.walk;
+ function aim(on){
+  clearInput();p.aim=on;p.aimDX=p.aimDY=p.still=0;p.message='';paint();updateHUD();
+ }
+ // From either side of the crate, use the clear aisle in front of it.
+ // Walking, moving the stick or pressing Stop cancels the approach.
+ function hide(raise=false){
+  if(loading||reviewMode)return;
+  dismiss();clearInput();p.message='';p.still=0;p.walk=false;
+  if(atCover()){p.face=1;p.crouch=true;aim(raise);return}
+  const x=cover.x1-54,y=cover.y2+7,aisle=cover.y2+43;
+  p.crouch=false;raiseAtCover=raise;
+  if(p.x<=cover.x1-12)walk.push([x,y]);
+  else{
+   if(p.x>=cover.x2+12)walk.push([p.x,aisle]);
+   else if(p.y<=cover.y1)walk.push([x,p.y]);
+   if(p.y>cover.y1||p.x>=cover.x2+12)walk.push([x,aisle]);
+   walk.push([x,y]);
+  }
+  updateHUD();
+ }
+ function approach(dt){
+  const [x,y]=walk[0],dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy/.55),k=d?Math.min(1,dt*225/d):1;
+  const u=p.x+dx*k,v=p.y+dy*k;
+  if(!free(u,v)){clearInput();p.walk=false;return}
+  if(Math.abs(dx)>.1)p.face=Math.sign(dx);p.walk=true;p.x=u;p.y=v;p.still=0;
+  if(k===1)walk.shift();
+  if(!walk.length){p.walk=false;p.face=1;p.crouch=atCover();aim(p.crouch&&raiseAtCover)}
+ }
+ center.onclick=()=>aim(true);
+ retry.onclick=()=>{if(loading&&!retry.hidden)loadRoute()};
+
  const phase=()=>p.t%F.cycle;
  const rare=()=>phase()>=F.window[0]&&phase()<=F.window[1];
  const scaleOf=()=>PX*subject.bodyM/subject.span;
- function poseState(){return{x:subject.x+(F.water?Math.sin(p.t*.5)*55:0),y:subject.y+(F.water?Math.sin(p.t*.5)*9:0),face:subject.face}}
+ const still=()=>reduce.matches||document.body.classList.contains('ui57-still')||!!G.Q4J?.state?.reduce;
+ function poseState(){return{x:subject.x+(F.water&&!still()?Math.sin(p.t*.5)*55:0),y:subject.y+(F.water&&!still()?Math.sin(p.t*.5)*9:0),face:subject.face}}
  function subjectBounds(){const a=poseState(),s=scaleOf(),[l,t,r,b]=subject.bounds,[ax,ay]=subject.anchor;return{l:a.x+Math.min((l-ax)*s*a.face,(r-ax)*s*a.face),r:a.x+Math.max((l-ax)*s*a.face,(r-ax)*s*a.face),t:a.y+(t-ay)*s,b:a.y+(b-ay)*s}}
  const frameOk=()=>{const b=subjectBounds(),m=.035;return b.l>=view.x+view.w*m&&b.r<=view.x+view.w*(1-m)&&b.t>=view.y+view.h*m&&b.b<=view.y+view.h*(1-m)};
- const ready=()=>!loading&&quiet()&&p.still>=.7&&rare()&&(!p.aim||frameOk());
+ const ready=()=>!loading&&p.aim&&quiet()&&p.still>=.7&&rare()&&frameOk();
  function project(){
-  const sw=root.clientWidth||innerWidth,sh=root.clientHeight||innerHeight,aspect=sw/sh;let w,h,x,y;
+  // Leave the full apron visible above the action bar and clear of the stick.
+  // The viewfinder and the resulting photo always use the entire screen.
+  const sw=root.clientWidth||innerWidth,full=root.clientHeight||innerHeight;
+  const sh=p.aim?full:Math.max(1,full-(sw>full?54:40)),aspect=sw/sh;let w,h,x,y;
+  if(cv.style.height!==sh+'px')cv.style.height=sh+'px';
   if(p.aim){
-   h=Math.min(H,Math.max(subject.id==='long-mach'?525:385,(subject.id==='long-mach'?438:310)/aspect));w=h*aspect;if(w>W){w=W;h=w/aspect}
+   // On extra-tall screens keep the entire subject in frame. When the plate
+   // is shorter than the screen, fit it without stretching the saved image.
+   const big=subject.id==='long-mach';
+   w=Math.max(big?452:322,(big?550:398)*aspect);
+   h=Math.min(H,w/aspect);w=Math.min(w,W);
    const b=subjectBounds();x=clamp((b.l+b.r)*.5-w*.5+p.aimDX,0,W-w);y=clamp((b.t+b.b)*.5-h*.5+p.aimDY,0,H-h);
-  }else if(aspect>=W/H){w=W;h=w/aspect;x=0;y=(H-h)*.91}
-  else{h=H;w=h*aspect;x=clamp(F.id==='b3-flank'&&p.x<680&&p.x>430?Math.min(p.x-w*.30,cover.x1-20):p.x-w*.30,0,W-w);y=0}
+  }else{
+   // Keep Dũng at least 78 CSS pixels high on small screens.
+   h=Math.min(H,W/aspect,sh*1.7);w=h*aspect;
+   x=clamp(p.x-w*(sw<sh?.44:.30),0,W-w);y=(H-h)*.91;
+  }
   return{x,y,w,h}
  }
  function drawShadow(x,y,rx,ry,alpha){c.save();c.translate(x,y);c.scale(1,ry/rx);const sh=c.createRadialGradient(0,0,2,0,0,rx);sh.addColorStop(0,'rgba(6,10,8,'+alpha+')');sh.addColorStop(1,'rgba(6,10,8,0)');c.fillStyle=sh;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()}
  function glow(x,y,r,opacity){c.save();c.translate(x,y);c.scale(1,.22);const gg=c.createRadialGradient(0,0,0,0,0,r);gg.addColorStop(0,'rgba(64,214,198,'+opacity+')');gg.addColorStop(1,'rgba(64,214,198,0)');c.fillStyle=gg;c.fillRect(-r,-r,r*2,r*2);c.restore()}
  function paint(){
   if(loading||closed)return;
-  c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0,W,H);environment(c,p.t,reduce.matches||document.body.classList.contains('ui57-still')||!!G.Q4J?.state?.reduce);
-  const s=scaleOf(),a=poseState(),dy=reduce.matches?0:Math.sin(p.t*1.3)*2;
+  c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0,W,H);environment(c,p.t,still());
+  const s=scaleOf(),a=poseState(),dy=still()?0:Math.sin(p.t*1.3)*2;
   if(F.water){
    // The shark is in the basin, never on the quay. Light moving across the
    // already-painted water plus native alpha silhouette, no monster redraw.
@@ -111,7 +247,7 @@ const typography1465=document.createElement('style');typography1465.textContent=
     c.save();c.beginPath();c.rect(wb.l-8,y,wb.r-wb.l+16,4.1);c.clip();c.globalAlpha=band;c.drawImage(bg,0,0,W,H);c.restore();
    }
    c.save();c.strokeStyle='#9edbc0';c.lineWidth=1.7;
-   for(let j=0;j<9;j++){let x=a.x-129+j*31,y=line+9*Math.sin(j*.85)+(reduce.matches?0:Math.sin(p.t*1.7+j)*2);c.globalAlpha=.19+.16*Math.cos(j*.42);c.beginPath();c.moveTo(x-17,y);c.quadraticCurveTo(x,y-2.5,x+17,y);c.stroke()}c.restore();
+   for(let j=0;j<9;j++){let x=a.x-129+j*31,y=line+9*Math.sin(j*.85)+(still()?0:Math.sin(p.t*1.7+j)*2);c.globalAlpha=.19+.16*Math.cos(j*.42);c.beginPath();c.moveTo(x-17,y);c.quadraticCurveTo(x,y-2.5,x+17,y);c.stroke()}c.restore();
   }else{
    const radius=subject.id==='long-mach'?112:108;
    drawShadow(a.x,a.y+1,radius,17,.40);glow(a.x,a.y+7,radius*1.43,rare()?.14:.045);
@@ -121,10 +257,17 @@ const typography1465=document.createElement('style');typography1465.textContent=
   // The viewfinder observes the subject; the photographer is not in his own photo.
   if(!p.aim){
    drawShadow(p.x,p.y+1,20,5,.48);c.save();c.translate(p.x,p.y);
-   G.Q15Team.draw(c,{i:1,skin:'original',evo:false,height:1.67*PX,face:p.face,time:p.t,move:p.walk?'walk':'idle',actor20:actor,cycle:p.t*1.7,run:p.walk?1:0,creep:p.crouch&&p.walk,sit:p.crouch&&!p.walk?'quy':undefined,poseOnly:true});c.restore();
+   (G.Q73Rig||G.Q15Team).draw(c,{i:1,skin:G.Q16Skins?.current(1)??'original',evo:false,height:1.67*PX,face:p.face,time:p.t,move:p.walk?'walk':'idle',actor20:actor,cycle:p.t*1.7,run:p.walk?1:0,creep:p.crouch&&p.walk,still:still(),sit:p.crouch&&!p.walk?'quy':undefined,poseOnly:true});c.restore();
    if(p.y<cover.y2-4){c.save();c.beginPath();cover.poly.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.closePath();c.clip();c.drawImage(bg,0,0,W,H);c.restore()}
   }
-  view=project();const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(root.clientWidth*dpr)),h=Math.max(1,Math.round(root.clientHeight*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}g.drawImage(world,view.x,view.y,view.w,view.h,0,0,w,h);rendered=true;
+  view=project();const dpr=Math.min(devicePixelRatio||1,2,1600/Math.max(root.clientWidth,root.clientHeight)),w=Math.max(1,Math.round(root.clientWidth*dpr)),h=Math.max(1,Math.round(cv.clientHeight*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const fit=Math.min(w/view.w,h/view.h),dw=fit*view.w,dh=fit*view.h;
+  if(dw<w-.5||dh<h-.5){g.fillStyle='#0e1510';g.fillRect(0,0,w,h)}
+  g.drawImage(world,view.x,view.y,view.w,view.h,(w-dw)/2,(h-dh)/2,dw,dh);rendered=true;
+  if(p.aim){
+   const bb=subjectBounds(),aim=$('.focus1457 b');
+   const cx=(w-dw)/2+((bb.l+bb.r)/2-view.x)*fit,cy=(h-dh)/2+((bb.t+bb.b)/2-view.y)*fit;
+   aim.style.left=(cx*root.clientWidth/w)+'px';aim.style.top=(cy*root.clientHeight/h)+'px';
+  }
   const bb=subjectBounds(),outside=bb.l>=view.x+view.w||bb.r<=view.x;
   const hideSight=!!(p.aim||!outside||root.clientWidth>=root.clientHeight);if(sighting.hidden!==hideSight)sighting.hidden=hideSight;
   if(!sighting.hidden){const sw=Math.max(440,(bb.r-bb.l)*1.1),sh=sw*148/240,sx=clamp((bb.l+bb.r-sw)/2,0,W-sw),sy=clamp((bb.t+bb.b-sh)/2,0,H-sh);sightCtx.drawImage(world,sx,sy,sw,sh,0,0,240,148);setText(sightLabel,'Dị thể '+(bb.l>=view.x+view.w?'→':'←'))}
@@ -134,14 +277,35 @@ const typography1465=document.createElement('style');typography1465.textContent=
  const roomLabel=$('#room1457'),subjectLabel=$('#subject1457'),sightLabel=sighting.querySelector('span');
  const setText=(el,text)=>{if(el.textContent!==text)el.textContent=text};
  function updateHUD(){
-  root.classList.toggle('aim',p.aim);root.classList.toggle('ready',ready());const pressed=String(p.crouch&&!p.aim);if(coverButton.getAttribute('aria-pressed')!==pressed)coverButton.setAttribute('aria-pressed',pressed);setText(coverButton,p.aim?'Hạ máy':p.crouch?'Đứng lên':'Núp');setText(primary,p.aim?'Chụp ảnh':'Giơ máy');
-  if(coverButton.disabled!==loading)coverButton.disabled=loading;if(primary.disabled!==loading)primary.disabled=loading;setText(roomLabel,F.room.toUpperCase()+' · LÂM CHÍ DŨNG');setText(subjectLabel,subject.label);
-  const status=loading?'Đang tải kèo...':!quiet()?(p.x>cover.x2?'← Về thùng bên trái':'Núp sau thùng, giữ im lặng'):p.aim&&!frameOk()?'Nới khung để thấy trọn dị thể':p.still<.7?'Giữ máy yên':rare()?subject.behavior+' · Chụp ngay':'Chờ '+subject.behavior.toLowerCase();
+  control.refresh();
+  const onSpot=quiet(),walking=walk.length>0,aligned=!p.aim||frameOk(),ok=ready();
+  root.classList.toggle('aim',p.aim);root.classList.toggle('ready',ok);
+  const pressed=String(p.crouch&&!p.aim);if(coverButton.getAttribute('aria-pressed')!==pressed)coverButton.setAttribute('aria-pressed',pressed);
+  setText(coverButton,p.aim?'Hạ máy':walking?'Dừng':onSpot?'Đứng lên':'Núp');
+  setText(primary,p.aim?(ok?'Chụp ngay':'Chụp ảnh'):walking&&raiseAtCover?'Đang tới…':'Giơ máy');
+  coverButton.disabled=loading;primary.disabled=loading||(walking&&raiseAtCover);
+  setText(roomLabel,F.room.toUpperCase()+' · LÂM CHÍ DŨNG');setText(subjectLabel,subject.label);
+  const phaseNow=phase(),wait=(F.window[0]-phaseNow+F.cycle)%F.cycle;
+  hint.hidden=guideOpen&&!loading&&!p.message&&!p.aim&&!walking&&!onSpot;
+  const status=loading?'Đang tải kèo…':walking?'Đang tới chỗ núp…':!onSpot?'Kéo cần tới thùng gỗ rồi Núp':!p.aim?'Đã núp · Giơ máy':!aligned?'Bấm Căn lại để lấy trọn hình':p.still<.7?'Giữ máy yên…':ok?subject.behavior+' · Chụp ngay!':'Chờ khung xanh · '+Math.ceil(wait)+' giây';
   setText(hint,p.message&&p.t<noticeUntil?p.message:status);
-  if(qaEnabled)host.dataset.pose=JSON.stringify({room:F.room,route:F.id,subject:subject.id,seed:offer.seed,seq:offer.seq,offer:offer.id,x:p.x,y:p.y,mode:p.aim?'aim':'street',locked:loading||reviewMode,quiet:quiet(),rare:rare(),grade:ready(),view,water:!!F.water})
+  const step=p.aim?2:onSpot?1:0;
+  if(steps.dataset.step!==String(step)){steps.dataset.step=step;Array.from(steps.children).forEach((li,i)=>li.classList.toggle('now',i===step))}
+  center.hidden=!p.aim||(!p.aimDX&&!p.aimDY);
+  if(p.aim)meter.style.transform='scaleX('+(ok?1:!aligned?0:p.still<.7?p.still/.7:1-wait/(F.cycle-F.window[1]+F.window[0]))+')';
+  pin.hidden=loading||reviewMode||p.aim||walking||onSpot;
+  if(!pin.hidden){
+   const x=(cover.x1+cover.x2)*.5,u=(x-view.x)*root.clientWidth/view.w;
+   const v=(cover.poly[3][1]-view.y)*cv.clientHeight/view.h;
+   pin.style.left=clamp(u,53,root.clientWidth-53)+'px';
+   pin.style.top=clamp(v-6,Math.min(156,root.clientHeight*.5),root.clientHeight-98)+'px';
+   setText(pin,u<0?'‹ Thùng gỗ':u>root.clientWidth?'Thùng gỗ ›':'Thùng gỗ');
+  }
+  if(qaEnabled)host.dataset.pose=JSON.stringify({room:F.room,route:F.id,subject:subject.id,seed:offer.seed,seq:offer.seq,offer:offer.id,x:p.x,y:p.y,mode:p.aim?'aim':'street',locked:loading||reviewMode,quiet:onSpot,rare:rare(),grade:ok,view,water:!!F.water})
  }
+
  function showReview(n=0,msg=''){
-  clearInput();const list=photo().shots,shot=list[(n+list.length)%Math.max(1,list.length)];reviewIndex=(n+list.length)%Math.max(1,list.length);reviewMode=true;root.classList.add('review');
+  reviewMode=true;clearInput();const list=photo().shots,shot=list[(n+list.length)%Math.max(1,list.length)];reviewIndex=(n+list.length)%Math.max(1,list.length);reviewMode=true;root.classList.add('review');
   const isCurrent=shot?.mission===offer.id,done=photo().focus1457?.id===offer.id&&photo().focus1457?.status==='done',received=shot&&photo().receipts['photo444/'+shot.id+(shot.rare?'/rare':'/base')];
   $('#reviewTitle1457').textContent=shot?(shot.ok?'Khoảnh khắc hiếm · '+shot.name:'Ảnh chưa đạt'):'Chưa có ảnh';
   const img=$('.review1457 img');img.hidden=!shot;img.src=shot?.img||'';
@@ -153,36 +317,46 @@ const typography1465=document.createElement('style');typography1465.textContent=
  }
  function snap(){
   if(loading||reviewMode)return;
-  if(!p.aim){p.aim=true;p.message='';p.still=0;clearInput();paint();updateHUD();return}
+  dismiss();
+  if(!p.aim){if(!quiet()){hide(true);return}aim(true);return}
   // Capture the exact live scene and crop. Re-evaluate framing from the
   // frame that will be captured, never from a stale preview or fabricated JPEG.
-  paint();if(!ready()){p.message='Chưa đúng khoảnh khắc';noticeUntil=p.t+1.2;updateHUD();return}
+  paint();if(!ready()){if(!frameOk())aim(true);else updateHUD();return}
   if(photo().shots.some(s=>s.mission===offer.id)){showReview(photo().shots.findIndex(s=>s.mission===offer.id));return}
   const shot=document.createElement('canvas');const factor=Math.min(1,1150/view.w,1000/view.h);shot.width=Math.max(1,Math.round(view.w*factor));shot.height=Math.max(1,Math.round(view.h*factor));shot.getContext('2d').drawImage(world,view.x,view.y,view.w,view.h,0,0,shot.width,shot.height);
-  const record={id:subject.id,name:subject.label,room:F.room,act:subject.behavior,why:'Đúng khoảnh khắc hiếm.',uid:crypto.randomUUID?.()||offer.id+'-'+Date.now().toString(36),ok:true,rare:true,comp:true,clear:true,mm:55,mission:offer.id,route:F.id,img:shot.toDataURL('image/jpeg',.91)};
+  let img=shot.toDataURL('image/jpeg',.90);
+  if(img.length>850000)img=shot.toDataURL('image/jpeg',.73);
+  if(!img.startsWith('data:image/jpeg;base64,')){p.message='Không tạo được ảnh. Chụp lại nhé.';noticeUntil=p.t+2;updateHUD();return}
+  const record={id:subject.id,name:subject.label,room:F.room,act:subject.behavior,why:'Đúng khoảnh khắc hiếm.',uid:crypto.randomUUID?.()||offer.id+'-'+Date.now().toString(36),ok:true,rare:true,comp:true,clear:true,mm:55,mission:offer.id,route:F.id,img};
   if(!recordShot(record,offer)){p.message='Chưa lưu được ảnh. Thử lại.';noticeUntil=p.t+2;updateHUD();return}
   G.Q444SFX?.emit('photo.shutter');p.shot=record.uid;showReview(0)
  }
  async function loadRoute(){
-  loading=true;reset();root.classList.remove('review','aim','ready');updateHUD();
+  loading=true;clearInput();reset();retry.hidden=true;sighting.hidden=true;root.classList.remove('review','aim','ready');brief(guideOpen);updateHUD();
   const mine=offer.id;im=new Image();bg=new Image();im.src=new URL(subject.pose,document.baseURI);bg.src=new URL(F.plate,document.baseURI);
   try{
-   const fonts=['Photo1457Copy','Photo1457Brush'].map((name,i)=>[...document.fonts].some(f=>f.family===name&&f.status==='loaded')?null:new FontFace(name,'url('+new URL(i?'DeMoc16.woff2':'VietMoc16.woff2',document.baseURI).href+')',{weight:'400 900'}));
-   const [,,,...loaded]=await Promise.all([im.decode(),bg.decode(),G.Q15Team.ready,...fonts.map(f=>f?.load())]);
-   if(closed||mine!==offer.id)return;for(const font of loaded)if(font)document.fonts.add(font);
+   await Promise.all([im.decode(),bg.decode()]);
+   if(closed||mine!==offer.id)return;
+   fitHUD();
    environment=makePhotoEnvironment(bg,F.id,W,H);loading=false;paint();if(!reduce.matches&&!document.body.classList.contains('ui57-still')&&!G.Q4J?.state?.reduce)cv.animate?.([{opacity:.18},{opacity:1}],{duration:240,easing:'ease-out'});updateHUD();$('#album1457').textContent='Ảnh '+photo().shots.length;
    const pending=photo().shots.findIndex(s=>s.mission===offer.id&&s.ok);if(pending>=0)showReview(pending);
-  }catch(e){if(!closed){hint.textContent='Không tải được cảnh. Thoát và thử lại.';console.error('Săn ảnh: cảnh chưa sẵn sàng',e)}}
+  }catch(e){if(!closed&&mine===offer.id){loading=true;retry.hidden=false;hint.hidden=false;hint.textContent='Chưa tải được cảnh.';console.error('Săn ảnh: cảnh chưa sẵn sàng',e)}}
  }
  function next(){
   const n=newOffer();if(!n){$('#reviewNote1457').textContent='Chưa thể nhận kèo mới. Thử lại.';return}
   offer=n;F=routeById(n.route);subject=F.subject;cover=F.cover;loadRoute()
  }
- function close(){if(closed)return;closed=true;current=null;cancelAnimationFrame(raf);obs.disconnect();life.abort();keys.clear();host.close();host.remove();done()}
- const obs=new ResizeObserver(()=>{if(rendered&&!loading)paint()});obs.observe(root);
+ function close(){if(closed)return;closed=true;control.stop();current=null;cancelAnimationFrame(raf);obs.disconnect();life.abort();keys.clear();host.close();host.remove();done()}
+ const obs=new ResizeObserver(()=>{fitHUD();if(rendered&&!loading){paint();updateHUD()}});obs.observe(root);obs.observe($('header'));obs.observe(card);
  $('#cityReturn').onclick=close;host.addEventListener('cancel',e=>{e.preventDefault();close()});primary.onclick=snap;sighting.onclick=snap;
- coverButton.onclick=()=>{if(loading||reviewMode)return;if(p.aim){p.aim=false;p.message='';p.still=0;p.aimDX=p.aimDY=0}else p.crouch=!p.crouch;paint();updateHUD()};
- $('#album1457').onclick=()=>showReview(0);
+ coverButton.onclick=()=>{
+  if(loading||reviewMode)return;
+  dismiss();
+  if(p.aim){aim(false);return}
+  if(walk.length||quiet()){clearInput();p.crouch=false;p.walk=false;p.message='';p.still=0;paint();updateHUD();return}
+  hide();
+ };
+ $('#album1457').onclick=()=>{if(!loading&&!reviewMode)showReview(0)};
  $('#prev1457').onclick=()=>showReview(reviewIndex-1);$('#next1457').onclick=()=>showReview(reviewIndex+1);
  $('#again1457').onclick=()=>{if(photo().focus1457?.id===offer.id&&photo().focus1457.status==='done'){next();return}reviewMode=false;root.classList.remove('review');p.aim=false;p.shot=null;p.message='';p.aimDX=p.aimDY=0;paint();updateHUD()};
  $('#give1457').onclick=()=>{
@@ -197,10 +371,13 @@ const typography1465=document.createElement('style');typography1465.textContent=
   }else $('#reviewNote1457').textContent='Chưa nộp được. Thử lại.';
   b.disabled=false;
  };
- cv.onpointerdown=e=>{if(p.aim&&!reviewMode){cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};p.still=0}};
- cv.onpointermove=e=>{if(drag&&p.aim){p.aimDX=clamp(p.aimDX+(drag.x-e.clientX)*view.w/root.clientWidth,-180,180);p.aimDY=clamp(p.aimDY+(drag.y-e.clientY)*view.h/root.clientHeight,-160,160);drag={x:e.clientX,y:e.clientY};p.still=0}};
- cv.onlostpointercapture=()=>drag=null;
- addEventListener('keydown',e=>{if(closed||loading||e.key==='Tab')return;const k=e.key.toLowerCase();if(['w','a','s','d','f','c',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();e.stopImmediatePropagation()}if(reviewMode)return;const arrows={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'};if(['w','a','s','d'].includes(k)||arrows[k])keys.add(arrows[k]||k);if(!e.repeat&&(k==='f'||k===' '))snap();if(!e.repeat&&k==='c')coverButton.click()},{capture:true,signal:life.signal});
+ cv.onpointerdown=e=>{
+  if(loading||reviewMode||!e.isPrimary)return;
+  if(p.aim){cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};p.still=0;return}
+ };
+ cv.onpointermove=e=>{if(drag?.id===e.pointerId&&p.aim){p.aimDX=clamp(p.aimDX+(drag.x-e.clientX)*view.w/root.clientWidth,-180,180);p.aimDY=clamp(p.aimDY+(drag.y-e.clientY)*view.h/root.clientHeight,-160,160);drag={id:e.pointerId,x:e.clientX,y:e.clientY};p.still=0}};
+ cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
+ addEventListener('keydown',e=>{if(closed||loading||e.key==='Tab')return;const k=e.key.toLowerCase();if(['w','a','s','d','f','c',' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();e.stopImmediatePropagation()}if(reviewMode)return;const arrows={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'};if(!p.aim&&(['w','a','s','d'].includes(k)||arrows[k])){if(walk.length)clearInput();dismiss();keys.add(arrows[k]||k)}if(!e.repeat&&(k==='f'||k===' '))snap();if(!e.repeat&&k==='c')coverButton.click()},{capture:true,signal:life.signal});
  addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(({arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'})[k]||k)},{capture:true,signal:life.signal});
  addEventListener('blur',clearInput,{signal:life.signal});
  function free(x,y){
@@ -209,11 +386,11 @@ const typography1465=document.createElement('style');typography1465.textContent=
  }
  function tick(ms){
   if(closed)return;if(document.hidden){last=0;clearInput();raf=requestAnimationFrame(tick);return}
-  const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;
+  const dt=last?Math.min(.125,(ms-last)/1000):0;last=ms;
   if(!loading&&!reviewMode){
-   p.t+=dt;const x=(keys.has('d')?1:0)-(keys.has('a')?1:0),y=(keys.has('s')?1:0)-(keys.has('w')?1:0);p.walk=!!((x||y)&&!p.aim);
-   if(p.walk){const speed=p.crouch?82:135,nx=clamp(p.x+x*dt*speed,...F.walk.x),ny=clamp(p.y+y*dt*speed*.55,...F.walk.y);if(free(nx,p.y))p.x=nx;if(free(p.x,ny))p.y=ny;if(x)p.face=Math.sign(x);p.still=0;p.message=''}
-   else p.still+=dt;
+   p.t+=dt;if(walk.length)approach(dt);else{const x=ax+(keys.has('d')?1:0)-(keys.has('a')?1:0),y=ay+(keys.has('s')?1:0)-(keys.has('w')?1:0);p.walk=!!((x||y)&&!p.aim);
+   if(p.walk){const speed=(p.crouch?82:165)/Math.max(1,Math.hypot(x,y)),nx=clamp(p.x+x*dt*speed,...F.walk.x),ny=clamp(p.y+y*dt*speed*.55,...F.walk.y);if(free(nx,p.y))p.x=nx;if(free(p.x,ny))p.y=ny;if(Math.abs(x)>.045)p.face=Math.sign(x);p.still=0;p.message=''}
+   else if(!drag)p.still+=dt;}
    if(ms-lastPaint>=1000/24){lastPaint=ms;paint();updateHUD()}
   }
   raf=requestAnimationFrame(tick)

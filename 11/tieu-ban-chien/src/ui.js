@@ -43,7 +43,7 @@ const validTrial=/^[a-z0-9-]{1,48}$/i.test(routeParams.get('trial')||'');
 let volatile=routeParams.has('fresh')||window.top!==window||routeParams.has('trial')&&!validTrial;
 let trial=!volatile&&validTrial?routeParams.get('trial'):'';
 try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin){if(ref.searchParams.has('fresh')||ref.searchParams.has('trial')&&!/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))volatile=true;else if(!trial&&/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))trial=ref.searchParams.get('trial')}}}catch{}
-const island=()=>new URL('../index.html?v=1501'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
+const island=()=>new URL('../index.html?v=1502'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
 const back=()=>location.assign(island().href);
 function blocked(message){
  const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');

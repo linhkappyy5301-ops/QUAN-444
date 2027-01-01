@@ -155,6 +155,15 @@ const typography1465=document.createElement('style');typography1465.textContent=
  };
 })();
 
+const driveStyle=document.createElement('style')
+driveStyle.textContent=`
+footer:empty,#hint:empty{display:none}
+footer:not(:empty){left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:min(310px,calc(100vw - 162px));padding:0;grid-template-columns:minmax(0,1fr) minmax(56px,auto);gap:6px;background:none}
+footer button:not(.walk){min-height:50px;height:100%;padding:7px 6px;line-height:1.2}
+#hint{right:max(10px,env(safe-area-inset-right));left:auto;transform:none;bottom:max(78px,calc(64px + env(safe-area-inset-bottom)));max-width:min(380px,calc(100vw - 184px));line-height:1.25}
+@media(max-width:355px){footer button:not(.walk){font-size:12px;padding:5px 3px}#hint{font-size:12px}}
+`
+root.append(driveStyle)
 const {duyRun24}=privateG;
 
 const jobs=[
@@ -542,7 +551,19 @@ function scene(t,walking){
 }
 
 const el=q=>root.querySelector(q),panel=el('section'),foot=el('footer'),bar=el('header'),chips=el('aside'),hint=el('#hint')
-let s=load(),dir=0,aim=null,modal='',busy=false,last=0,dirty=false,near='',notice='',until=0
+let s=load(),dir=0,modal='',busy=false,last=0,dirty=false,near='',notice='',until=0
+const axis={x:0,y:0}
+let crossed=0
+const controls=real.QStick1502.mount(root,{
+ enabled:()=>!closed&&canWalk(),
+ onMove(x,y){
+  const moving=axis.x||axis.y
+  if(Math.sign(y)!==crossed||Math.abs(x)>Math.abs(y))crossed=0
+  axis.x=x;axis.y=crossed?0:y
+  if(moving&&!x&&!y&&!dir&&canWalk())stop()
+ }
+})
+signal.addEventListener('abort',()=>controls.stop(),{once:true})
 const btn=(key,t,active=false,disabled=false)=>'<button data-k="'+key+'" class="'+(active?'active':'')+'" '+(disabled?'disabled':'')+'>'+t+'</button>'
 const day=()=>['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'][s.day%7]
 const clock=()=>new Date((18*60+Math.floor(s.minute||0))*60000).toISOString().slice(11,16)
@@ -581,17 +602,19 @@ function render(){
    const i=+key.slice(4),j=jobs[i],o=s.orders.find(o=>o.i===i)
    panel.innerHTML='<small>'+j.name.toUpperCase()+'　/　'+j.who.toUpperCase()+'</small><h2>“'+j.tip+'”</h2>'+(o.status==='new'?'<p>Gói thường giữ '+j.max+' phút. Còn '+s.stock+' lớp chống nước, mỗi lớp thêm 6 phút.</p>'+btn('wrap',j.pack+' · '+money(1),true,!s.stock||!s.wallet.xu)+btn('plain','Gói thường'):'<p>'+(o.wet?'Gói bị ướt':s.minute-o.at>j.max+(o.wrap?6:0)?'Đã quá hạn giữ hàng':'Hàng còn tốt')+' · Thân tình '+s.relation[i]+'</p>'+[btn('right',j.good),btn('wrong',j.bad)].sort((a,b)=>i===1?b.localeCompare(a):a.localeCompare(b)).join(''))+btn('resume','Đóng')
   }else{
-   foot.innerHTML='<button class="walk" data-d="-2">↑</button><button class="walk" data-d="-1">←</button>'+btn(key?'order':'map',key?(key.startsWith('pack')?'Gói ':'Giao ')+jobs[+key.slice(4)].name:'Xem tuyến',!!key)+'<button class="walk" data-d="1">→</button>'+'<button class="walk" data-d="2">↓</button>'+btn('end','Tan ca',b.n===s.orders.length)
+   foot.innerHTML=btn(key?'order':'map',key?(key.startsWith('pack')?'Gói ':'Giao ')+jobs[+key.slice(4)].name:'Xem tuyến',!!key)+btn('end','Tan ca',b.n===s.orders.length)
    if(modal==='map'){
     foot.innerHTML=''
-    panel.innerHTML='<small>ĐƯỜNG BẾN　/　TỪ TRÁI SANG PHẢI</small><h2>Cơm → Xe bánh mì → Bến</h2><p>Qua bến gặp Ông Sáu, rồi Hoa, cuối đường là tiệm sửa xe. Chú Bảy ở xe bánh mì.</p><p>Lái xe bằng A D, rẽ bằng W S tại cầu nối. Chạm đường hoặc giữ nút. Đồng hồ chỉ chạy khi đi và chọn hành động.</p>'+btn('resume','Đi tiếp',true)
+    panel.innerHTML='<small>ĐƯỜNG BẾN　/　TỪ TRÁI SANG PHẢI</small><h2>Cơm → Xe bánh mì → Bến</h2><p>Qua bến gặp Ông Sáu, rồi Hoa, cuối đường là tiệm sửa xe. Chú Bảy ở xe bánh mì.</p><p>Kéo cần ngang để lái. Tới cầu nối, kéo lên hoặc xuống để rẽ. Bàn phím dùng A D và W S. Đồng hồ chỉ chạy khi đi và chọn hành động.</p>'+btn('resume','Đi tiếp',true)
    }
   }
  }
+ if(canWalk())controls.refresh()
+ else resetDrive()
 }
 async function update(fn){
  if(busy)return
- busy=true;dir=0;aim=null;dirty=false
+ busy=true;dir=0;dirty=false
  let next=structuredClone(s)
  try{
   fn(next)
@@ -604,7 +627,7 @@ root.addEventListener('click',e=>{
  const k=e.target.dataset.k
  if(!k||busy)return
  const key=here(s)
- if(['order','map','end','resume'].includes(k)){dir=0;aim=null;modal=k==='resume'?'':k;render();return}
+ if(['order','map','end','resume'].includes(k)){modal=k==='resume'?'':k;render();return}
  update(n=>{
   if(k==='begin')begin(n,getShift(s.day))
   if(k.startsWith('job'))toggle(n,+k.at(-1))
@@ -613,7 +636,7 @@ root.addEventListener('click',e=>{
   if(k==='finish'&&modal==='end')closeShift(n)
   if(modal==='fork'||modal==='echo'){
    act(n,key,k)
-   say(({wait:'Đường thông rồi.',ask:'Đi lên chốt bằng W hoặc ↑',alley:'Đi xuống cầu gỗ bằng S hoặc ↓',check:'Không có nhà nào ở đây…',rush:'Đã qua màn nước.'})[k])
+   say(({wait:'Đường thông rồi.',ask:'Kéo cần lên để qua chốt',alley:'Kéo cần xuống để qua cầu gỗ',check:'Không có nhà nào ở đây…',rush:'Đã qua màn nước.'})[k])
   }
   if(modal==='order'){
    let j=jobs[+key.slice(4)]
@@ -623,19 +646,14 @@ root.addEventListener('click',e=>{
  })
 },{signal});
 function canWalk(){return s.phase==='street'&&!modal&&!busy}
-let held=false
-root.addEventListener('pointerdown',e=>{
- if(!canWalk())return
- if(e.target.dataset.d){held=true;dir=+e.target.dataset.d;aim=null;e.target.setPointerCapture(e.pointerId)}
- else if(e.target===canvas){
-  const z=(e.clientY-offset)/scale-road
-  if(atQuay(s)&&s.route&&Math.abs(z-s.z)>49){dir=z>s.z?2:-2;aim=null;return}
-  aim=Math.max(60,Math.min(1880,camera+e.clientX/scale));dir=Math.sign(aim-s.x)}
-},{signal});
-function stop(){dir=0;held=false;aim=null;if(dirty&&!busy&&!modal)update(()=>{})}
-for(const type of ['pointerup','pointercancel'])real.addEventListener(type,()=>{if(held)stop()},{signal});real.addEventListener('blur',stop,{signal});real.addEventListener('keydown',e=>{if(closed||!canWalk())return;if(e.key!=='Tab')e.stopImmediatePropagation();
- if(['ArrowRight','d','D','ArrowLeft','a','A'].includes(e.key)){aim=null;dir=['ArrowRight','d','D'].includes(e.key)?1:-1}
- if(['ArrowUp','ArrowDown','w','s','W','S'].includes(e.key)){aim=null;dir=['ArrowUp','w','W'].includes(e.key)?-2:2}
+function resetDrive(){crossed=0;dir=0;axis.x=axis.y=0;controls.reset()}
+function stop(){dir=0;if(dirty&&!closed&&canWalk())update(()=>{})}
+function pauseDrive(){resetDrive();stop()}
+real.addEventListener('blur',pauseDrive,{signal})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseDrive()},{signal})
+real.addEventListener('keydown',e=>{if(closed||!canWalk())return;if(e.key!=='Tab')e.stopImmediatePropagation();
+ if(['ArrowRight','d','D','ArrowLeft','a','A'].includes(e.key)){dir=['ArrowRight','d','D'].includes(e.key)?1:-1}
+ if(['ArrowUp','ArrowDown','w','s','W','S'].includes(e.key)){dir=['ArrowUp','w','W'].includes(e.key)?-2:2}
  if(e.key==='e'&&here(s)){modal='order';dir=0;render()}
 },{capture:true,signal});
 real.addEventListener('keyup',e=>{if(/^(ArrowRight|ArrowLeft|ArrowUp|ArrowDown|a|d|w|s)$/i.test(e.key))stop()},{capture:true,signal});
@@ -643,21 +661,27 @@ let prior=-1,lastPaint='',paintTime=0
 function frame(t){if(closed)return;
  const dt=Math.min(50,t-last);last=t
  let walking=false
- if(canWalk()&&dir){
+ // The delivery road is a set of lanes joined only at the two quays.
+ // Follow the stronger axis there, and finish a crossing before driving on.
+ const across=atQuay(s)&&s.route&&(!paths.includes(s.z)||Math.abs(axis.y)>Math.abs(axis.x))
+ const motion=dir||(across?2*Math.sign(axis.y):Math.sign(axis.x))
+ const throttle=dir?1:Math.abs(across?axis.y:axis.x)
+ if(canWalk()&&motion&&throttle>.08){
   let old=s.x,z=s.z
-  if(Math.abs(dir)===2)cross(s,Math.sign(dir)*dt*.214)
-  else {face=dir;move(s,dir*Math.min(dt*.275,aim===null?Infinity:Math.abs(aim-s.x)))}
-  steps+=Math.abs(s.x-old)+Math.abs(s.z-z);walking=s.x!==old||z!==s.z;dirty=true
+  if(Math.abs(motion)===2)cross(s,Math.sign(motion)*dt*.214*throttle)
+  else {face=motion;move(s,motion*dt*.275*throttle)}
+  steps+=Math.abs(s.x-old)+Math.abs(s.z-z);walking=s.x!==old||z!==s.z;if(walking)dirty=true
   let key=here(s)
-  if(['fork','echo'].includes(key)||aim===s.x||!walking||(z!==s.z&&paths.includes(s.z))){stop()}
+  if(z!==s.z&&s.z===0){crossed=Math.sign(axis.y);axis.y=0}
+  if(['fork','echo'].includes(key)||!walking||(z!==s.z&&paths.includes(s.z))){stop()}
   else if(near!==key)render()
  }
  if(s.phase==='street'&&!modal){
   if(prior!==Math.floor(s.minute)){hud();prior=Math.floor(s.minute)}
-  let msg=t<until?notice:here(s)?'E · '+(here(s).startsWith('pack')?'Nhận hàng tại quầy':'Đã đến nhà khách'):s.orders.every(o=>o.status==='done')?'Đã đủ đơn · Có thể tan ca':'Giữ ← → hoặc chạm đường để lái xe'
+  let msg=t<until?notice:here(s)?(matchMedia('(pointer:coarse)').matches?'':'E · ')+(here(s).startsWith('pack')?'Nhận hàng tại quầy':'Đã đến nhà khách'):s.orders.every(o=>o.status==='done')?'Đã đủ đơn · Có thể tan ca':'Kéo cần sang trái hoặc phải để lái xe'
   if(atQuay(s)&&s.route){
-   if(s.z)msg=paths.includes(s.z)?((s.x===560?'Đi phải →':'← Đi trái')+'   ·   Về phố '+(s.z>0?'↑ W':'↓ S')):'Đi tiếp '+(s.z>0?'↓ S':'↑ W')+' hoặc quay lại'
-   else if(!openRoad(s))msg=(s.permit?'↑ W qua chốt   ·   ':'')+'↓ S xuống cầu gỗ'+(s.x===1100?'   ·   → tới nhà khách':'')
+   if(s.z)msg=paths.includes(s.z)?((s.x===560?'Đi phải →':'← Đi trái')+'   ·   Về phố '+(s.z>0?'↑':'↓')):'Đi tiếp '+(s.z>0?'↓':'↑')+' hoặc quay lại'
+   else if(!openRoad(s))msg=(s.permit?'↑ qua chốt   ·   ':'')+'↓ xuống cầu gỗ'+(s.x===1100?'   ·   → tới nhà khách':'')
   }else if(s.z)msg=s.z>0?'Cầu gỗ   /   Đường vòng':'Bờ kè   /   Lối qua chốt'
   if(hint.textContent!==msg)hint.textContent=msg
  }

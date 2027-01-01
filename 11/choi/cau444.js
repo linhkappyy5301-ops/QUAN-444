@@ -12,7 +12,7 @@
   const night=o.night,art=G.QStreet99;
   d.innerHTML='<canvas class="bank444"></canvas><canvas tabindex="0" aria-label="Câu cá trên bến" class="river444"></canvas>'+
    '<nav class="north444"><button data-ben="back">‹ '+(o.backLabel||'Bến')+'</button><strong></strong><button data-ben="wait"></button><button data-ben="bag">Giỏ '+o.count+'/12</button></nav>'+
-   '<output aria-live="polite"></output><nav class="south444"><button data-ben="left" aria-label="Đi trái">❮</button><button data-ben="right" aria-label="Đi phải">❯</button><button data-ben="bait"></button><button data-ben="reset">Thu dây</button><button data-ben="reel">Ném</button></nav>';
+   '<output aria-live="polite"></output><nav class="south444"><button data-ben="bait"></button><button data-ben="reset">Thu dây</button><button data-ben="reel">Ném</button></nav>';
   const top=d.querySelector('.bank444'),cv=d.querySelector('.river444');let c=cv.getContext('2d');
   const el=k=>d.querySelector('[data-ben="'+k+'"]'),note=d.querySelector('output'),name=d.querySelector('strong');
   const marker=document.createElement('button'),shop=document.createElement('div');
@@ -31,6 +31,14 @@
   let lure=null,target=null,phase='walk',bait=o.hook,aimX=45,aimZ=130,steer=0,tension=0,snag=null;
   let pointer=null,caption='',until=0,biteTime=0,castTime=0,life=o.count;
   const down=k=>keys.has(k)||Array.from(touch.values()).includes(k);
+  // Walking follows the pier. Keep the water free for casting and steering the line.
+  let stride=0;
+  const stick=G.QStick1502.mount(d,{
+   enabled:()=>running&&ready&&d.open&&shop.hidden,
+   bottom:'12px',left:'12px',
+   zone:(e,r)=>e.clientX-r.left<Math.min(r.width*.37,218)&&r.bottom-e.clientY<Math.min(r.height*.28,185),
+   onMove:x=>{stride=Math.abs(x)<.08?0:x}
+  });
   const sx=x=>w/2+(x-cam)*scale,sy=z=>edge+z*vz;
   const say=(s,seconds=2.6)=>{caption=s;until=t+seconds};
   const sound=id=>{if(!mute&&!document.hidden){const event={step:'world.step',splash:'fish.splash',chime:'fish.bite',bell:'fish.catch'}[id];if(event&&G.Q444SFX){G.Q444SFX.emit(event);return}G.QBell99?.fx(id)}};
@@ -53,7 +61,7 @@
    shop.hidden=true;preview=gear.skin;release();cv.focus();
   }
   function shelf(i,feedback=''){
-   release();selection=i;shop.hidden=false;marker.hidden=true;
+   selection=i;shop.hidden=false;release();marker.hidden=true;
    const [label,price,qty,detail]=o.wares[i],rod=i>=3,owned=i===3||i===4&&gear.owns;
    preview=rod?i-3:gear.skin;
    const cost=owned?0:price,coins=o.balance(),rev=gear.rev;
@@ -92,7 +100,7 @@
    if(phase!=='walk'){say('Thu dây rồi đổi mồi.');return}
    bait=(bait+1)%(gear.stock[2]||bait===2?3:2);o.move(hero.x,bait);say(o.wares[bait][3]);
   }
-  function release(){keys.clear();touch.clear();pointer=null;steer=0}
+  function release(){keys.clear();touch.clear();pointer=null;steer=0;stride=0;stick.reset()}
   G.addEventListener('blur',release);
   active=e=>{
    if(!running||!d.open)return false;
@@ -114,15 +122,15 @@
   el('back').onclick=o.back;el('bag').onclick=o.bag;el('wait').onclick=o.shift;
   el('wait').textContent=night?'Qua sáng':'Chờ tối';el('bait').onclick=cycle;
   el('reset').onclick=()=>reset('Đã thu dây.');
-  for(const k of ['left','right','reel']){
-   const b=el(k);
-   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,k);if(k==='reel')cast()};
-   b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>touch.delete(e.pointerId);
-  }
+  const reel=el('reel');
+  reel.onpointerdown=e=>{
+   e.preventDefault();reel.setPointerCapture(e.pointerId);touch.set(e.pointerId,'reel');cast();
+  };
+  reel.onlostpointercapture=reel.onpointerup=reel.onpointercancel=e=>touch.delete(e.pointerId);
   cv.onpointerdown=e=>{
-   if(pointer!==null||!ready)return;
+   if(e.defaultPrevented||pointer!==null||!ready||!shop.hidden)return;
+   if(phase==='walk'&&e.clientY<cv.getBoundingClientRect().top+edge)return;
    e.preventDefault();cv.setPointerCapture(e.pointerId);pointer=e.pointerId;
-   if(phase==='walk'&&e.clientY<edge){touch.set(pointer,e.clientX<sx(hero.x)?'left':'right');return}
    if(phase==='walk'){aim(e);touch.set(pointer,'aim')}
    else{touch.set(pointer,'reel');steer=clamp((e.clientX-sx(lure.x))/110,-1,1)}
   };
@@ -184,10 +192,10 @@
   }
   function step(dt){
    t+=dt;scene.clock=t;
-   const dx=+down('right')- +down('left'),dir=+down('arrowright')- +down('arrowleft');
+   const dx=(+keys.has('right')- +keys.has('left'))||stride,dir=+keys.has('arrowright')- +keys.has('arrowleft');
    hero.running=!!dx;
-   if(dx&&t>stepAt){sound('step');stepAt=t+.29}
-   if(dx){hero.dir=dx;hero.x=clamp(hero.x+dx*dt*208,-835,835);o.move(hero.x,bait)}
+   if(dx&&t>stepAt){sound('step');stepAt=t+.29/Math.max(.3,Math.abs(dx))}
+   if(dx){hero.dir=Math.sign(dx);hero.x=clamp(hero.x+dx*dt*208,-835,835);o.move(hero.x,bait)}
    zone=hero.x<-260?0:hero.x<280?1:2;
    if(phase==='walk'){
     aimX=clamp(aimX+dir*dt*225,-280,280);
@@ -598,9 +606,9 @@
    if(+el('bait').dataset.count!==gear.stock[bait])el('bait').dataset.count=gear.stock[bait];if(cv.dataset.skin!==String(preview))cv.dataset.skin=preview;
    cv.dataset.bait=bait;
    change(el('reel'),phase==='walk'?'Ném':target?'Kéo':'Rê');
-   const hint=t<until?caption:phase==='walk'&&zone===0&&t%12>6?'A/D hoặc ❮ ❯ để đi · Mạn ghe và chân đèn ở bên phải.':snag?'Vướng cọc! Nhả dây, đi ngang để gỡ.':tension>.60?'Dây sắp đứt · nhả tay, đi theo cá!':target?'Cá cắn! Giữ Kéo hoặc Space. Dây đỏ thì nhả.':
+   const hint=t<until?caption:phase==='walk'&&zone===0&&t%12>6?'Kéo cần bên trái để đi dọc bến. Mạn ghe ở bên phải.':snag?'Vướng cọc! Nhả dây, đi ngang để gỡ.':tension>.60?'Dây sắp đứt · nhả tay, đi theo cá!':target?'Cá cắn! Giữ Kéo hoặc Space. Dây đỏ thì nhả.':
     phase==='walk'&&visitor&&Math.abs(hero.x-gx)<108?visitor.name+' · Thả '+(night?'tép bạc':'cơm nguội')+' sát vòng nước để dụ cá.':
-    phase==='walk'?(zone===2&&(!night||o.level<2)?'Cá bóng kính chỉ hiện ban đêm · cần 3 cá.':zone===1&&!bait?'Cá đèn thích tép bạc. Đổi mồi dưới bến.':zone===0&&!bait?(matchMedia('(pointer:coarse)').matches?'Chạm mặt nước để ném câu.':'Chạm nước để ném · Hoặc ngắm bằng phím mũi tên, ném bằng Space.'):'Chạm nước để ném · A/D đi, ↑↓←→ ngắm, Space ném.'):
+    phase==='walk'?(zone===2&&(!night||o.level<2)?'Cá bóng kính chỉ hiện ban đêm · cần 3 cá.':zone===1&&!bait?'Cá đèn thích tép bạc. Đổi mồi dưới bến.':zone===0&&!bait?(matchMedia('(pointer:coarse)').matches?'Kéo cần bên trái để đi. Chạm nước để ném câu.':'Chạm nước để ném · Hoặc ngắm bằng phím mũi tên, ném bằng Space.'):'Kéo cần bên trái hoặc dùng A/D để đi. Chạm nước để ném.'):
     phase==='drift'&&bait===2&&lure.z<140?'Mồi đèn cần nước sâu · Ném xa bờ hơn.':phase==='flight'?'Mồi đang bay…':'Chờ cá đớp. Giữ Rê để kéo mồi lại gần.';
    if(note.textContent!==hint)note.textContent=hint;
    note.classList.toggle('danger',!!snag||tension>.60);
@@ -618,8 +626,8 @@
    frame=requestAnimationFrame(tick);
   }
   note.textContent='Đang ra bến…';
-  art.ready.then(()=>{if(running){ready=true;cv.focus();frame=requestAnimationFrame(tick)}}).catch(()=>{note.textContent='Không tải được bến. Quay lại để thử lại.'});
-  return ()=>{running=false;G.QBell99?.pause(true);cancelAnimationFrame(frame);active=null;release();G.removeEventListener('blur',release)};
+  art.ready.then(()=>{if(running){ready=true;stick.refresh();cv.focus();frame=requestAnimationFrame(tick)}}).catch(()=>{note.textContent='Không tải được bến. Quay lại để thử lại.'});
+  return ()=>{running=false;G.QBell99?.pause(true);cancelAnimationFrame(frame);active=null;release();stick.stop();G.removeEventListener('blur',release)};
  }
  G.QCau444=Object.freeze({mount});
 })();

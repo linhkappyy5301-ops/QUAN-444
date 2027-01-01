@@ -1455,30 +1455,52 @@ function frontage(b){
  }
  c.restore();
 }
-function traffic(count){
- // Same resident and scooter art as the rest of the city; at most one a lane
- // on phones so riders never pile up on the pedestrians.
+function scooter(actors,x,lane,dir,index,fallback=false){
+ const back=fallback?-231+18*lane:lane?-140:-208;
+ const z=g.labGate?g.labGate.lane(x,back,78,lane?261:182):back;
+ const p=project(x,z);
+ if(p.x< -130||p.x>W+130)return;
+ function draw(){
+  c.save();c.translate(p.x,p.y);
+  const k=p.k*(fallback?1:1.12);
+  c.scale(k*dir,k);
+  if(!fallback)oval(0,1,58,7,'#1a110bcc');
+  if(!window.QBikeArt444?.civilian?.(c,{index,t,speed:1})&&fallback){
+   window.V10Residents?.draw(c,-3,-20,100,21+index,t,false,1,'ngoi');
+   c.drawImage(streetProps[5],-56,-71,112,72);
+  }
+  c.restore();
+  if(actors&&!fallback)glow(p.x+dir*50*k,p.y-40*k,22*k,18*k,'255,195,87',day?.2:.6);
+ }
+ if(actors)actors.push({kind:'scooter',x,z,hem:draw});
+ else draw();
+}
+function traffic(count,actors){
  if(!window.QBikeArt444?.civilian)return;
  count=Math.min(count,portrait||low?2:4);
  for(let i=0;i<count;i++){
   const dir=i%2?-1:1;
   const d=((460+i*3120/count+t*dir*(i%2?188:214))%3120+3120)%3120;
-  const q=project(d-1560,i%2?-140:-208);
-  if(q.x< -130||q.x>W+130)continue;
-  c.save();c.translate(q.x,q.y);c.scale(q.k*dir*1.12,q.k*1.12);
-  oval(0,1,58,7,'#1a110bcc');
-  window.QBikeArt444.civilian(c,{index:(i*5+zone)%9,t});
-  glow(50,-40,22,18,'255,195,87',day?.2:.6);
-  c.restore();
+  scooter(actors,d-1560,i%2,dir,(i*5+zone)%9);
  }
 }
 function marker(s){
  if(s.marker==='lot'||s.road&&spots.some(q=>q.s===s&&q.roadSign))return;
  const p=project(s.x,s.z),ht=(s.h||105)*p.k;
  if(s.id==='lab444'){
-  if(p.x<-90||p.x>W+90)return;
-  c.save();c.translate(p.x,p.y);c.scale(p.k,p.k);window.QPhongB.door(c,t);c.restore();
-  spots.push({s,px:p.x,py:p.y-85*p.k,r:82*p.k});return;
+  const k=p.k;
+  if(p.x<-110*k||p.x>W+110*k)return;
+  c.save();c.translate(p.x,p.y);c.scale(k,k);window.QPhongB.door(c,t);c.restore();
+  // Lân tinh từ vườn. Reuse the street light texture and animation clock.
+  const green='147,231,143';
+  glow(p.x,p.y-42*k,44*k,61*k,green,(day?.24:.4)+.055*sin(t*1.8));
+  if(!reduce)for(let i=0;i<(low?3:6);i++){
+   const f=(t*.22+i*.381)%1,a=sin(f*pi),x=p.x+k*(i%2?1:-1)*(45+11*sin(2*t+i*7)+f*28),y=p.y-k*(16+107*f);
+   glow(x,y,8*k,8*k,green,a*.6);
+   oval(x,y,1.5*k*a,1.8*k*a,'#deff9a');
+  }
+  if(view==='walk')spots.push({s,px:p.x,py:p.y-85*k,r:90*k},{s,px:p.x,py:p.y-190*k,r:84*k,ry:28*k});
+  return;
  }
  const type=s.marker||([2,4,8].includes(s.id)?'passage':s.id===3?'shrine':'quest');
  const passage=type==='passage',shrine=type==='shrine',service=type==='service';
@@ -1697,8 +1719,11 @@ function frame(state,dt){
  }
  const level=(g.town?.level||0)+2*local;
  const vehicles=zone===2?0:Math.ceil(level/5);
- window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low,project,level,vehicles});
- if(vehicles)traffic(vehicles);
+ const list=[{...hero,kind:'lead',h:streetHeight(hero.id)},...(g.npcs||[])];
+ const actors=g.labGate?list:null;
+ if(g.labGate)list.push({kind:'lab444',x:g.labGate.x,z:g.labGate.z,hem(){marker(g.labGate)}});
+ window.V10Pho?.people(c,{W,H,t,plane,camX,zoom,zone,reduce,low,project,level,vehicles,actors,labGate:g.labGate});
+ if(vehicles)traffic(vehicles,actors);
  incense();if(!reduce&&!day)splashes();
  if(g.dest&&view==='walk'){
   const p=project(g.dest.x,g.dest.z);oval(p.x,p.y,24+sin(t*7)*4,8,'#ffe2a6a8',2)
@@ -1723,25 +1748,18 @@ function frame(state,dt){
  if(g.traffic?.density>0&&!reduce&&!vehicles){
   const n=Math.min(low||portrait?2:4,Math.ceil(g.traffic.density*4))
   for(let j=0;j<n;j++){
-   const side=j%2?1:-1,x=side*((t*(99+j*7)+j*579+g.traffic.seed*18)%2440-1220),p=project(x,-231+j%2*18)
-   if(p.x< -120||p.x>W+120||Math.abs(x-hero.x)<115||Math.abs(x-g.shipJam)<165&&g.shipJam!=null)continue
-   c.save();c.translate(p.x,p.y);c.scale(side*p.k,p.k)
-   if(!window.QBikeArt444?.civilian?.(c,{index:j%2,t,speed:1})){
-    window.V10Residents?.draw(c,-3,-20,100,21+j,t,false,1,'ngoi')
-    c.drawImage(streetProps[5],-56,-71,112,72)
-   }
-   c.restore()
+   const side=j%2?1:-1,x=side*((t*(99+j*7)+j*579+g.traffic.seed*18)%2440-1220);
+   if(Math.abs(x-hero.x)<115||g.shipJam!=null&&Math.abs(x-g.shipJam)<165)continue;
+   scooter(actors,x,j%2,side,j%2,true);
   }
  }
  if(g.shipJam!=null)for(let i=-1;i<=1;i++)prop([11,g.shipJam+18*sin(t+i)+42*i,i*80,83]);
- // A fixed service gate sits at the rear sidewalk; draw it before people.
- if(view==='walk')for(const s of g.spots||[])if(s.id==='lab444')marker(s);
- const list=[{...hero,kind:'lead',h:streetHeight(hero.id)},...(g.npcs||[])];
  const pets=window.QPetFollow444,petID=pets?.selected();
  if(view==='walk'&&!g.ride&&!g.longMount&&petID){
   const gap=pets.gap(petID),z=Math.max(-176,Math.min(180,hero.z+12)),face=hero.dir||1;
-  const opts=[{x:hero.x-face*gap,y:z},{x:hero.x+face*gap,y:z}];
-  g.pet444=pets.trail(g.pet444,petID,{x:hero.x,y:hero.z,dir:face},opts,dt,q=>Math.abs(q.x)<(petID==='long-mach-con'?900:1040)&&Math.abs(q.y)<200,g.cut);
+  const edge=x=>g.labGate?.edge(x,petID==='long-mach-con'?150:46,63)??-Infinity;
+  const opts=[hero.x-face*gap,hero.x+face*gap].map(x=>({x,y:Math.max(z,edge(x))}));
+  g.pet444=pets.trail(g.pet444,petID,{x:hero.x,y:hero.z,dir:face},opts,dt,q=>Math.abs(q.x)<(petID==='long-mach-con'?900:1040)&&Math.abs(q.y)<200&&q.y>=edge(q.x),g.cut);
   if(g.pet444){const n=g.pet444;list.push({kind:'pet444',petID,x:n.x,z:n.y,dir:n.dir,running:n.moving,h:streetHeight(hero.id)})}
  }else g.pet444=null;
 
@@ -1772,7 +1790,7 @@ function aim(ex,ey){
  const x=W*(ex-r.left)/r.width,y=H*(ey-r.top)/r.height;
  let hit=null,closest=1;
  for(const q of spots){
-  const distance=Math.hypot(q.px-x,q.py-y)/q.r;
+  const distance=Math.hypot((q.px-x)/q.r,(q.py-y)/(q.ry||q.r));
   if(distance<closest){hit=q;closest=distance}
  }
  return hit?{spot:hit.s}:unproject(x,y)

@@ -104,7 +104,7 @@ const srv=http.createServer((req,res)=>{
   // Số tiền ở khung Giao hàng phải đúng đơn vị chung sau khi mua xe.
   const bike=await p.evaluate(async()=>{
    const cost=QBike99.price(),ok=QBike99.buy(cost);
-   const m=await import(new URL('shipper-review444.mjs?v=1501',document.baseURI));
+   const m=await import(new URL('shipper-review444.mjs?v=1502',document.baseURI));
    const entered=m.enter(()=>{});
    const shown=document.querySelector('#shipperReview444 > div')?.shadowRoot?.querySelector('.shiftMeta b')?.textContent;
    return {cost,ok,entered,shown,expected:QTien999.balance(LD.coins),balance:LD.coins};

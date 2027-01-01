@@ -318,12 +318,14 @@
   if(!nhac&&(!book.feat||book.feat.told)&&G.QQuan1500?.ready&&!G.QQuan1500.opened){nhac=true;book.feat={id:'quan',n:min(40,G.QQuan1500.total()),told:false}}
   if(!book.feat||book.feat.told||g.ride||g.longMount||g.cut||!G.V10Residents){if(pair&&(g.ride||g.cut))pair=null;if(!pair)return}
   const hero=list[0];if(!hero)return;
+  if(pair&&g.labGate&&g.labGate.edge(pair.x,74,46)>-196)pair=null;
   if(!pair){
    // Chờ máy quay vào phố đứng yên rồi mới chọn chỗ.
    const k=o.project(hero.x,-196).k;calmFor=abs(k-lastK)<.002?calmFor+o.dt:0;lastK=k;if(calmFor<.5)return;
    // Chọn chỗ trống rộng nhất trên lề, ngay trong màn hình đang thấy.
    let x=null,room=50;
    for(let q=hero.x-330;q<=hero.x+330;q+=15){
+    if(g.labGate&&g.labGate.edge(q,74,46)>-196)continue;
     const at=o.project(q,-196);if(abs(q)>880||at.x<74||at.x>o.W-74)continue;
     let near=min(200,abs(q-hero.x));for(const a of list)if(a!==hero&&!a.hem&&a.x!=null)near=min(near,abs(a.x-q));
     if(near>room){room=near;x=q}

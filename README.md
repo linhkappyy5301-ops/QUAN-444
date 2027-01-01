@@ -1,6 +1,12 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**15.0.1** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1501)
+**15.0.2** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1502)
+
+## 15.0.2 · Săn ảnh
+
+- Kéo cần như lúc săn quái trong Vườn ươm, Săn ảnh, Câu cá, Giao hàng và Xưởng Bơm. Thả tay để dừng.
+- Vườn ươm giữ trang phục đang mặc và sửa đường đi qua cổng, quanh luống.
+- Săn ảnh có hướng dẫn ngay tại hiện trường, tự đi tới thùng khi bấm Núp và báo lúc chụp bằng khung xanh.
 
 ## 15.0.1 · Ví chung
 

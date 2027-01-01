@@ -65,7 +65,7 @@
    // Keep the selected job screen visible until the module is ready. Back/Escape
    // cancels only the pending launch, never a playing job or its saved progress.
    deskStatus('Đang mở '+opt[1]+'…',true);
-   import(new URL(opt[4]+'?v=1501',D.baseURI).href).then(activate).catch(e=>{
+   import(new URL(opt[4]+'?v=1502',D.baseURI).href).then(activate).catch(e=>{
     console.error(e);if(ticket!==launchToken)return;cancelLoad();
     if(mode==='work444')deskStatus('Chưa mở được công việc. Hãy thử lại.');
    });return;

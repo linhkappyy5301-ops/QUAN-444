@@ -6462,9 +6462,7 @@ font:600 clamp(13px,2vw,17px)/1.3 var(--ink444-copy,Arial),sans-serif;
 #ben444[data-view=river] nav.north444 strong::before{content:'BẾN HÀM CÁ';display:block;color:#e7b77b;font:700 10px/1.1 var(--ink444-copy,Arial);letter-spacing:.1em}
 #ben444[data-view=river] button:not([data-ben=gear]){border:1px solid #837050;border-radius:0;background:linear-gradient(110deg,#201d16ec,#16271af5);box-shadow:inset 0 -2px #050a07;color:var(--dock-ink);font:700 clamp(13px,3.2vw,16px)/1.12 var(--ink444-copy,Arial);text-shadow:none;min-height:44px;min-width:44px;padding:5px 10px}
 #ben444[data-view=river] nav.north444 button{border:0;border-bottom:2px solid #967c56;min-width:44px;padding:4px 7px;white-space:normal}
-#ben444[data-view=river] nav.south444{padding:6px max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));gap:5px;align-items:center;background:linear-gradient(transparent,#071312a0 35%,#0b100dec)}
-#ben444[data-view=river] nav.south444 [data-ben=left],#ben444[data-view=river] nav.south444 [data-ben=right]{width:clamp(44px,9vw,62px);height:clamp(44px,9vw,62px);border:1px solid #ac8a57;background:#19271df2;color:#e0d6a4;font:700 21px/1 BangDo444,sans-serif;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
-#ben444[data-view=river] nav.south444 [data-ben=right]{margin-right:auto}
+#ben444[data-view=river] nav.south444{justify-content:flex-end;padding:6px max(9px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));gap:5px;align-items:center;background:linear-gradient(transparent,#071312a0 35%,#0b100dec)}
 #ben444[data-view=river] nav.south444 [data-ben=bait]{border-bottom:2px solid #b4dc86;color:#d1e79b}
 #ben444[data-view=river] nav.south444 [data-ben=reel]{font:800 clamp(16px,4.2vw,22px)/1 var(--ink444-copy,Arial);background:radial-gradient(ellipse at 30% 20%,#b94d30,#70291d 70%);border:1px solid #e9a365;box-shadow:inset 0 0 0 3px #482219,0 2px 0 #100b08;color:#fff0cc;width:clamp(54px,13vw,75px);height:clamp(54px,13vw,75px);border-radius:50%;padding:3px;min-width:54px}
 #ben444[data-view=river] button:not(:disabled):focus-visible{outline:2px solid #cde990;outline-offset:-3px}
@@ -6484,14 +6482,12 @@ font:600 clamp(13px,2vw,17px)/1.3 var(--ink444-copy,Arial),sans-serif;
 #ben444[data-view=home] .pier h3{font-size:19px}
 #ben444[data-view=home] .pier article{gap:0 10px}
 #ben444[data-view=home] .pier button svg{width:18px;height:18px;margin-right:3px}
-#ben444[data-view=river] output{top:51px;max-width:75vw}
-#ben444[data-view=river] nav.south444 [data-ben=right]{margin-right:min(18vw,120px)}
+#ben444[data-view=river] output{top:calc(71px + env(safe-area-inset-top));max-width:75vw}
 #ben444[data-view=river] .case444{max-height:95%;overflow-y:auto}
 }
 @media(max-width:360px){
 #ben444[data-view=river] nav.north444,#ben444[data-view=river] nav.south444{gap:3px;padding-inline:5px}
 #ben444[data-view=river] nav.south444 button:not([data-ben=reel]){padding-inline:5px;font-size:12px}
-#ben444[data-view=river] nav.south444 :is([data-ben=left],[data-ben=right]){font-size:19px}
 }
 #ben444[data-view=garden][data-farm-art=industrial] .gh444{background:#08100de8!important;color:#e9eadb!important;font-family:BangDo444,sans-serif!important;padding-bottom:3px!important}
 #ben444[data-view=garden][data-farm-art=industrial] .gh444>b{font-family:BangDo444,sans-serif!important;font-weight:600!important;color:#b9c5a8!important;text-shadow:none!important}
@@ -6749,6 +6745,10 @@ background-image:url(../tieu-ban-chien/asset/khung/be-kinh.webp),linear-gradient
 @layer readable444{
 #farmSpecies444[open][data-kind] button.farmChoice444>b{position:relative;top:6px!important}
 @media(max-height:460px) and (orientation:landscape){#farmSpecies444[open][data-kind] button.farmChoice444>b{top:3px!important}}
+}
+@media(max-width:410px){
+#ben444[data-view=river] nav.south444{padding-left:calc(max(12px,env(safe-area-inset-left)) + 106px)}
+#ben444[data-view=river] nav.south444 :is([data-ben=bait],[data-ben=reset]){white-space:normal;min-width:48px;padding-inline:5px}
 }
 
 

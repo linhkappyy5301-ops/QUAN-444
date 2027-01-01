@@ -253,7 +253,7 @@
    title('Hồ sơ dị thể','Tiêu bản rơi theo loài đã quét. Chọn loài ở bình ươm.');
    const seen=G.QVuon444.farmSpecies(),proofRows=['Đã quét '+seen.length+' loài','Có '+seen.reduce((n,m)=>n+m.count,0)+' Tiêu bản dùng được','Mẫu dùng để ươm cũng có thể dùng rửa thẻ bài.'];
    const proofBox=D.createElement('div');proofBox.className='benProof444';proofRows.forEach(row=>{const x=D.createElement('p');x.textContent=row;proofBox.append(x)});body.append(proofBox);
-   btn('photoProofs','Mở máy ảnh · Chụp / rửa',()=>{if(!d.open)return;import(new URL('photo-review444.mjs?v=1501',D.baseURI).href).then(m=>{if(d.open)m.enter(()=>{if(d.open)go('photo')})}).catch(()=>go('photo','Chưa mở được máy ảnh. Thử lại.'))});
+   btn('photoProofs','Mở máy ảnh · Chụp / rửa',()=>{if(!d.open)return;import(new URL('photo-review444.mjs?v=1502',D.baseURI).href).then(m=>{if(d.open)m.enter(()=>{if(d.open)go('photo')})}).catch(()=>go('photo','Chưa mở được máy ảnh. Thử lại.'))});
    if(s.story===2)btn('print','Rửa âm bản',()=>save((a,w)=>{if(a.story!==2)return false;a.story=3;w.crystals+=gems;w.coins+=filmPay;return true},view,'Đã nhận phim và công tìm đèn.'));
    if(s.story===3&&!s.pet){
     for(const bold of [false,true])if(LD.crystals)ask(bold?'bold':'calm','Ươm 1 Tiêu bản · '+(bold?'Nước xiết / Dạn':'Nước êm / Điềm'),()=>incubate(hatchID,bold),'hatch','Mầm đã bám vào vảy. Câu thêm rồi cho ăn.');
