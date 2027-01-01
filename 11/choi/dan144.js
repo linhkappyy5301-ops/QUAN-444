@@ -22,7 +22,7 @@
   if(!p)return ['Cả đội đã về nhà','Khám phá quận hoặc xem lại câu chuyện.',btn('clock25','Xem lại truyện',true)];
   if(p.id==='set')return ['Hai lựa chọn','Thử nhánh còn lại để mở đường về.',btn('story-eye','Thử nhánh còn lại',true)];
   if(p.id==='home')return [p.name,p.todo,btn('story-home',p.cta,true)];
-  if(c.due)return ['Giờ cuối đã điểm','Ra cổng: Bảy Móc, bản sao Quái Lê Duy, rồi Mắt Xanh.',btn('story-eye','Ra cổng',true)];
+  if(c.due)return ['Giờ cuối đã điểm','Ra cổng: Bảy Móc, bản sao QUÁI! lêDUY, rồi Mắt Xanh.',btn('story-eye','Ra cổng',true)];
   if(p.id==='gate')return ['Hạ Bảy Móc','Tập đọc đòn miễn phí, rồi đấu thật.',actions(btn('story-drill','Đấu tập'),btn('story-gate','Đấu thật',true))];
   if(p.id==='copy')return ['Đối chứng bản sao','Đi cùng Linh và anh Dũng, đổi nhịp tấn công.',btn('story-copy','Đấu bản sao',true)];
   if(p.id==='first'&&!p.left)return [p.retry?'Trở lại cổng':'Mắt Xanh đã lộ mặt','Đã rèn +'+p.armor+'/72 máu. Thua trận thật lùi 2 ngày.',actions(btn('story-eyetry','Đấu tập'),btn('story-eye','Gặp Mắt Xanh',true))];

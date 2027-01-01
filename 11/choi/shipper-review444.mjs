@@ -548,7 +548,7 @@ const day=()=>['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','T
 const clock=()=>new Date((18*60+Math.floor(s.minute||0))*60000).toISOString().slice(11,16)
 function say(t){notice=t;until=performance.now()+3200}
 function hud(){
- bar.innerHTML='<strong>GIAO HÀNG<small>QUÁI LÊ DUY · BẾN TỐI</small></strong><div class="shiftMeta"><span>'+day()+' · '+(s.phase==='home'?'18:00':clock())+'</span><b>'+s.wallet.xu+' Xu</b></div>'
+ bar.innerHTML='<strong>GIAO HÀNG<small>QUÁI! lêDUY · BẾN TỐI</small></strong><div class="shiftMeta"><span>'+day()+' · '+(s.phase==='home'?'18:00':clock())+'</span><b>'+s.wallet.xu+' Xu</b></div>'
  chips.innerHTML=s.phase!=='street'?'':s.orders.map(o=>{
   let j=jobs[o.i],bag=o.status==='bag'
   return '<span data-state="'+o.status+'">'+j.name+' · '+(bag?j.who+' '+(o.wet?'ướt':Math.max(0,Math.ceil(j.max+(o.wrap?6:0)+o.at-s.minute))+'′'):o.status==='new'?'Lấy ở '+j.shop:'✓')+'</span>'

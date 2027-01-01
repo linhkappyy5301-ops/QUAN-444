@@ -568,16 +568,16 @@
   if(live||!['menu','board','brief'].includes(mode))detach();
   if(pending)pending.c=null;
   const r=board.apply(this,arguments);
-  if(pending&&mode==='board'){
-   const back=by('ldSwap');
+  if(mode==='board'){
+   const back=by('ldSwap'),home=!!pending;
    if(back){
-    back.onclick=returnHome;
+    if(home)back.onclick=returnHome;
     // Keep Escape on the same node. Also expose it outside the optional filters.
     const more=by('boardMore60');
     if(more&&native){
      back.classList.remove('secondary');back.classList.add('navBoard60','islandReturn72');more.before(back);
      // The board decorator assigns its standard Đổi đội caption on insertion.
-     Promise.resolve().then(()=>{if(back.isConnected)back.textContent='‹ Về đảo'});
+     Promise.resolve().then(()=>{if(back.isConnected)back.textContent=home?'‹ Về đảo':'‹ Đổi đội'});
     }
    }
   }
@@ -888,7 +888,7 @@
   const n=Math.max(0,Number(completed)||0);
   const activeStory=!!plan&&!plan.over&&!clock?.finished;
   if(activeStory&&(clock?.due||plan.id==='gate'||plan.id==='copy'||plan.id==='home'||plan.id==='first'&&!plan.left))
-   return {action:'story',hint:clock?.due?'Mắt Xanh gọi ra cổng':plan.id==='gate'?'Bảy Móc chờ ngoài cổng':plan.id==='copy'?'Bản sao Quái Lê Duy đang đợi':plan.id==='home'?'Đưa cả đội về nhà':'Mắt Xanh đã lộ mặt'};
+   return {action:'story',hint:clock?.due?'Mắt Xanh gọi ra cổng':plan.id==='gate'?'Bảy Móc chờ ngoài cổng':plan.id==='copy'?'Bản sao QUÁI! lêDUY đang đợi':plan.id==='home'?'Đưa cả đội về nhà':'Mắt Xanh đã lộ mặt'};
   if(activeStory&&plan.id==='star'&&!plan.left)return {action:'hunt',hint:'Sao băng sắp rơi'};
   if(n===0)return {action:'hunt',hint:'Chọn kèo → Xếp đội → Vào trận'};
   if(n===1)return {action:'hunt',hint:linhUnlocked?'Thử một kèo khác':'Thắng thêm 1 kèo mở Linh'};

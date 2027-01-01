@@ -190,7 +190,7 @@ function island(){
  // Vụ mất Bà Tư không dùng chuỗi đợi ghe của dị bản cũ.
  if(s.gate&&has('chosen')&&!first()&&clock.read().turn>=42&&!s.invited){
     s.invited=true;save()
-    message('Tín hiệu từ Mắt Xanh',s.copy?'Mắt Xanh đang đợi':'Quái Lê Duy bản sao',s.copy?'Còn một cuộc thương lượng cuối cùng.':'Nó đã học cách Duy đánh. Cả đội phải đi cùng nhau.',s.copy?'Ra cổng':'Gặp bản sao',choose,'Để sau')
+    message('Tín hiệu từ Mắt Xanh',s.copy?'Mắt Xanh đang đợi':'Bản sao QUÁI! lêDUY',s.copy?'Còn một cuộc thương lượng cuối cùng.':'Nó đã học cách Duy đánh. Cả đội phải đi cùng nhau.',s.copy?'Ra cổng':'Gặp bản sao',choose,'Để sau')
  }
 }
 function deadline(){
@@ -342,7 +342,7 @@ function line25(){
   {id:'argue',name:'Những người mắt nâu',ok:has('argue'),read:'argue',left:Math.max(1,s.anchor+5-n,18-m.turn,s.next-n),todo:'Tìm Bà Tư và nghe cả đội trước khi tới Hẻm Trên Cao.'},
   {id:'gate',name:'Kẻ Gác Cổng',ok:s.gate,read:'regret',left:0,go:'gate',cta:'Đấu Bảy Móc',todo:'Hạ Bảy Móc ở Hẻm Trên Cao để mở cổng. Thua thì lùi hai ngày rồi đánh lại.'},
   {id:'chosen',name:'Cái giá phải trả',ok:has('chosen'),read:'chosen',left:Math.max(1,s.anchor+3-n,s.next-n),todo:'Cả đội phải nói chuyện sau khi Bảy Móc ngã xuống.'},
-  {id:'copy',name:'Quái Lê Duy bản sao',ok:!!s.copy,read:'copyAfter',left:0,go:'copy',cta:'Đấu bản sao',todo:'Mắt Xanh đã tạo một Duy tối ưu. Hạ bản sao trước khi đối mặt Mắt Xanh.'},
+  {id:'copy',name:'Bản sao QUÁI! lêDUY',ok:!!s.copy,read:'copyAfter',left:0,go:'copy',cta:'Đấu bản sao',todo:'Mắt Xanh đã tạo một Duy tối ưu. Hạ bản sao trước khi đối mặt Mắt Xanh.'},
   {id:'first',name:'Đối mặt Mắt Xanh',ok:first(),read:s.branch,left:s.retry||m.due?0:wait(READY42-m.turn),go:'eye',cta:'Gặp Mắt Xanh',todo:s.retry||m.due||m.turn>=READY42?'Trùm cuối đang đợi ngoài cổng. Lựa chọn của cả đội quyết định kết cục.':'Mắt Xanh lộ mặt ở tuần thứ tư. Tranh thủ luyện đội từ bây giờ.'},
   {id:'set',name:'Hai lựa chọn',ok:rematchReady(),left:0,go:'eye',cta:'Thử nhánh còn lại',todo:'Thử lựa chọn còn lại để tìm cách đưa cả đội về. Không cần sưu tập trang phục.'},
   {id:'home',name:'Về nhà',ok:s.won,read:'home',left:0,go:'home',cta:'Đưa cả đội về',todo:'Đã hiểu hai lựa chọn. Đấu lại Mắt Xanh để đưa cả đội về nhà.'}]

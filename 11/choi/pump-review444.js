@@ -3708,7 +3708,7 @@ const miningStyle=document.createElement('style');miningStyle.textContent=`
 #act{right:11px;bottom:18px;min-width:112px;min-height:53px;padding:7px 10px;font:700 17px MineBrush1459,serif;background-image:url(../tieu-ban-chien/asset/khung/a-het.webp)}
 #stick{left:15px;bottom:18px;width:74px;height:74px;border:1px solid #bcaa6e;background:radial-gradient(#303c28,#171c13 70%);box-shadow:inset 0 0 0 4px #22281b}
 #stick:after{display:none}#knob{width:31px;height:31px;border:1px solid #ceb075;background:radial-gradient(ellipse at 30% 30%,#65764b,#293b24);box-shadow:0 0 0 3px #192117}
-dialog{font-family:MineCopy1459,sans-serif;text-align:left;background:#182018;color:#eedbb7;border:1px solid #b39762;box-shadow:0 0 0 100vmax #080a06b0}
+dialog{inset:0;margin:auto;height:fit-content;font-family:MineCopy1459,sans-serif;text-align:left;background:#182018;color:#eedbb7;border:1px solid #b39762;box-shadow:0 0 0 100vmax #080a06b0}
 dialog #title{font:700 21px MineBrush1459,serif;color:#dfecaf}dialog p{font:700 15px MineCopy1459,sans-serif;line-height:1.4}
 dialog button{min-height:44px;font:700 15px MineCopy1459,sans-serif;padding:8px 13px}
 @media(orientation:landscape){#hud{right:auto;min-width:190px;font-size:20px}#bag1459{top:57px}#hint{bottom:15px;max-width:52%}#stick{width:65px;height:65px;left:13px;bottom:13px}#act{min-width:104px;min-height:47px;bottom:14px}}
@@ -4796,13 +4796,13 @@ function frame(ms){
   const k=Shaft.near(s,p)
   const write=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
   write('hud',s.cave?'HANG VỌNG · BƠM 08':'XƯỞNG BƠM 08');write('bag1459','Rỉ âm '+s.bag[0]+' · Tinh vọng '+s.bag[1]+' · Tủy đèn '+s.bag[2]+(s.lamp?' · Đèn sáng':''))
-  write('act','E · '+(k==='enter08'?'Vào hang':k==='return08'?'Ra hang':k.startsWith('hit')?'Đập mạch':k==='brew'?'Gặp Khang':k==='lamp'?'Tời 08':k==='winch'?'Cầu thợ':'Dò mạch'))
+  write('act',(matchMedia('(pointer:coarse)').matches?'':'E · ')+(k==='enter08'?'Vào hang':k==='return08'?'Ra hang':k.startsWith('hit')?'Đập mạch':k==='brew'?'Gặp Khang':k==='lamp'?'Tời 08':k==='winch'?'Cầu thợ':'Dò mạch'))
   write('hint',until>t?notice:k==='enter08'?'Đèn búa mở đường xuống hang':k==='return08'?'Quay lại Bơm 08':s.cave?(k.startsWith('hit')?'Đập vỉa sáng · bước tới để nhặt':'Rẽ xuống hồ hoặc theo ray · ra bên trái'):danger?'Rết bám chân · lách sát mép giàn':p.x<505?'Bàn pha bên trái · Hai giàn bên phải':k.startsWith('hit')?'Đập tại chỗ để tách lớp vỏ':p.x>1580?'Tủy đèn phía trên · cửa hang bên phải':s.lamp?'Qua cầu giữa để về · cửa sâu bên phải':p.y<404?'Giàn cao · Rỉ âm':p.y>815?'Hầm ngập · tránh Rết Ngàn Đốt':'Đi lên giàn cao hoặc xuống hầm ngập')
  }
  requestAnimationFrame(frame)
 }
 $('play').onclick=()=>{if(playing)return;if(s.cave)arrive();playing=true;ixCam=p.x;iyCam=p.y;$('entry').hidden=true;$('ui').hidden=false;last=performance.now();requestAnimationFrame(frame)}
-real.addEventListener('resize',size,{signal});size()
+real.addEventListener('resize',()=>{size();if(playing&&modal.open)paint(t)},{signal});size()
 Promise.all([art.mx_cast_quai.decode(),art.dao.decode(),...authModules.map(im=>im.decode()),...miningFonts,real.Q15Team?.ready,document.fonts.load('20px ButDe444'),document.fonts.load('17px ButDe444')]).then(async()=>{bake();if(typeof createImageBitmap==='function'){try{plate=await createImageBitmap(plate)}catch{}}if(!closed){$('play').disabled=false;$('play').click()}}).catch(()=>finish())
 
 return true;}real.QPumpReview444=Object.freeze({enter,get active(){return !!current}});})();

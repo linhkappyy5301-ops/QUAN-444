@@ -273,7 +273,7 @@ function u4Bind(){
  u4$('u4menu').addEventListener('click',()=>{if(mode==='play')pause()});
  // RÚT: hold 1 s
  let rb=u4$('u4run'),rt=null,rid=null;
- const stopRun=e=>{if(e&&rid!==e.pointerId)return;clearTimeout(rt);rid=null;rb.classList.remove('arming')};
+ const stopRun=e=>{if(e&&rid!==e.pointerId)return;if(e?.type==='pointerup'&&mode==='play')toast('Giữ RÚT 1 giây để rời kèo');clearTimeout(rt);rid=null;rb.classList.remove('arming')};
  rb.addEventListener('pointerdown',e=>{
   if(mode!=='play'||rid!==null||e.button>0)return;
   e.preventDefault();rid=e.pointerId;rb.classList.add('arming');
