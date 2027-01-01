@@ -766,6 +766,12 @@ function reel(canvas,i,id,time,still){
  G.Q16FX.draw(c,{...opt,layer:'front'});
  return ok;
 }
+// The compact optional patches do not delay the native print promise.
+// Refresh any preview cached before a patch decoded.
+document.addEventListener('q19patch',()=>{
+ outlines.clear();portraits.clear();G.Q444Skins?.refresh?.();
+ document.dispatchEvent(new Event('q30skins'));
+});
 let loadingPress=!!G.Q19Press?.ready;
 const prints=Promise.resolve(G.Q19Press?.ready).catch(()=>false).finally(()=>{loadingPress=false;setTimeout(()=>{outlines.clear();portraits.clear();G.Q444Skins?.refresh?.();document.dispatchEvent(new Event('q30skins'))},0)});
 const ready=Promise.all([G.Q15Team?.ready,G.Q16Cast?.ready,G.Q18Tailor?.ready,G.Q18Other?.ready,prints,G.Q27Skins?.ready]);

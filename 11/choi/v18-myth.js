@@ -128,6 +128,8 @@ function brush(col){
 function draw(c,o){
  const {id,kind}=o;
  if(!kinds.includes(kind)||![forge,deep,hero].includes(id))return false;
+ // RC02 legendary physical arms and synchronised FX. Fallback is the original painter.
+ if(id===hero&&window.Q993Sun?.live?.(c,o))return true;
  const still=o.still||reduced?.matches,t=still?.39:sat(o.progress??.39);
  // Returning true also at the empty endpoints suppresses the legacy emblem.
  if(t<=0||t>=1)return true;
