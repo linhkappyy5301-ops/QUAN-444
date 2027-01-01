@@ -26,19 +26,22 @@
   card.className=star?'sao30':'';card.hidden=false;D.body.classList.add('lw-cinematic');
   clearKeys();G.Q59Sound?.play(star?'entry':'boss',active,{stage:Q4.idx});
  }
- function close(){
-  if(!shot)return;shot=null;card.hidden=true;D.body.classList.remove('lw-cinematic');clearKeys();
+ // 14.7.9: chạm bỏ qua thì trận chạy tiếp ngay, còn máy quay lùi về trong 0,26 giây thay vì giật một khung.
+ let rut=null;
+ function close(cat){
+  if(!shot)return;const f=!cat&&!calm()&&shot.led?focus():null;rut=f&&f.k>.02?{f,k:f.k,t:0,room:shot.room}:null;shot=null;card.hidden=true;D.body.classList.remove('lw-cinematic');clearKeys();
   if(player)player.inv=Math.max(player.inv||0,1);
  }
  // Menus stop the simulation. Retire the shot before its room goes away,
  // even if the player exits during the first few frames of a meteor.
  const resetBattle=reset;
  reset=function(){
-  close();
+  close(true);rut=null;
   return resetBattle.apply(this,arguments);
  };
  const step=update;
  update=function(dt){
+  if(rut&&((rut.t+=dt)>=.26||rut.room!==Q4.R))rut=null;
   if(shot){
    shot.t+=dt;
    if(shot.t>=shot.len||mode!=='play'||shot.room!==Q4.R||shot.e.dead){close();return}
@@ -59,6 +62,7 @@
  // The combat camera reads this and moves there. The crop below only serves
  // screens that camera does not own.
  function focus(){
+  if(!shot&&rut){const u=1-rut.t/.26;return {...rut.f,k:rut.k*u*u*(3-2*u)}}
   if(!shot||shot.star)return null;
   shot.led=true;return {x:shot.e.x,y:shot.e.y,z:shot.h+(shot.e.z||0),h:shot.h/.52,zoom:calm()?1.2:shot.z+.09*shot.t,k:calm()?1:glide()};
  }

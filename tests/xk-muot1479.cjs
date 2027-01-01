@@ -35,7 +35,7 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   await p.evaluate(()=>QDo99.close(false));assert.equal(await p.evaluate(()=>!!document.getElementById('doCanvas')),false);
 
   // Trận đánh, đồng hồ giả có mốc giờ làm tròn 1 ms như Safari.
-  await p.evaluate(async()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();const c={...ldMake('C',0),evt:'none',boss:false,theme:0};Q75.main=chosen=0;ldContract=c;ldAccepted=ldRewarded=false;mode='brief';Q75.launchReady(c);for(let i=0;i<100&&mode!=='play';i++){document.querySelector('#firstHunt1458 .fh1458Go')?.click();await new Promise(r=>setTimeout(r,200))}});
+  await p.evaluate(async()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();const c={...ldMake('C',0),evt:'none',boss:true,theme:0};Q75.main=chosen=0;ldContract=c;ldAccepted=ldRewarded=false;mode='brief';Q75.launchReady(c);for(let i=0;i<100&&mode!=='play';i++){document.querySelector('#firstHunt1458 .fh1458Go')?.click();await new Promise(r=>setTimeout(r,200))}});
   assert.equal(await p.evaluate(()=>mode),'play');
   const r=await p.evaluate(async()=>{
    const o1=window.requestAnimationFrame,o2=performance.now;let q=[],now=Math.ceil(performance.now())+50;window.requestAnimationFrame=f=>{q.push(f);return q.length};performance.now=()=>now;await new Promise(r=>setTimeout(r,200));
@@ -49,7 +49,14 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
    out.rung=[0,1,2].map(rung);Q38Rung.chon(1);
    cx.translate=tr;update=up;window.requestAnimationFrame=o1;performance.now=o2;for(const f of q)o1(f);return out});
   assert.deepEqual(r.nhip,{30:'2',60:'1',120:true},'khung hình lệch nhịp mô phỏng');
+  // Chạm bỏ qua cảnh trùm ra mắt: máy quay lùi về êm, không nhảy trong một khung.
+  const lui=await p.evaluate(async()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();const k=Q4.plan.findIndex(x=>x.boss);Q4.idx=k<0?Q4.idx:k;if(k>=0)q4Enter(k);else boss={...enemies[0],hp:400,max:400,awake:false};
+   const cho=()=>new Promise(r=>requestAnimationFrame(r));for(let i=0;i<400&&!Q30Scene.active;i++){party[active].hp=party[active].maxhp;await cho()}if(!Q30Scene.active)return null;for(let i=0;i<300&&QClose99.scale<1.7;i++)await cho();
+   const o1=window.requestAnimationFrame,o2=performance.now;let q=[],now=performance.now();window.requestAnimationFrame=f=>{q.push(f);return q.length};performance.now=()=>now;await new Promise(r=>setTimeout(r,200));
+   const z=[];for(let i=0;i<40;i++){if(i===3){dispatchEvent(new KeyboardEvent('keydown',{key:'l',bubbles:true}))}now+=1000/60;const a=q;q=[];for(const f of a)f(now);z.push(QClose99.scale)}
+   window.requestAnimationFrame=o1;performance.now=o2;for(const f of q)o1(f);return {tu:z[2],den:z.at(-1),buoc:Math.max(...z.slice(1).map((v,i)=>Math.abs(v-z[i]))),dong:!Q30Scene.active}});
+  assert.ok(lui&&lui.dong&&lui.tu-lui.den>.4,'phải có cảnh trùm ra mắt rồi lùi về: '+JSON.stringify(lui));assert.ok(lui.buoc<(lui.tu-lui.den)*.2,'máy quay giật khi bỏ qua: '+JSON.stringify(lui));
   const [tat,nhe,vua]=r.rung;assert.deepEqual(tat,[0,0],'mức Tắt vẫn rung');assert.ok(nhe[0]>.2&&nhe[0]<=1.15,'mức Nhẹ: '+nhe);assert.ok(vua[0]>nhe[0]&&vua[0]<=1.91,'mức Vừa: '+vua);assert.equal(nhe[1]+vua[1],0,'hết đánh mà hình còn rung');
-  assert.deepEqual(loi,[]);console.log('PASS xk-muot1479',JSON.stringify(r));
+  assert.deepEqual(loi,[]);console.log('PASS xk-muot1479',JSON.stringify({...r,lui}));
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
