@@ -8,7 +8,7 @@
  const STORE='qt444-tk77-v1',SNAP='qt444-tk77-snap:',BAK='qt444-tk77-bak:',SESSION='qt444-tk77-in';
  const DAILY='qt444-nhatlenh-v1';
  // Device preferences stay shared by every account on this device.
- const DEVICE=new Set(['q444-interface-57','qt444-ui','q444-gpu-v1','q444-music-level','qt444-music-v1','qt444-playtest-v1','qt444-playtest-v1-join']);
+ const DEVICE=new Set(['q444-interface-57','qt444-ui','q444-gpu-v1','q444-music-level','qt444-music-v1','qt444-playtest-v1','qt444-playtest-v1-join','q444-tat-tieng-v1']);
  const mine=k=>/^qt?444-/.test(k)&&!k.startsWith('qt444-tk77')&&!DEVICE.has(k);
  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const read=(k,d)=>{try{const v=JSON.parse(LS.getItem(k));return v??d}catch{return d}};
@@ -250,9 +250,15 @@
   const file=d.querySelector('#file77'),paste=d.querySelector('#tk77paste');
   const lock=()=>{ta.readOnly=true;for(const id of ['tk77copy','saveFile77','openFile77'])d.querySelector('#'+id).disabled=true};
   if(!code){err.textContent='Chưa tạo được mã. Hãy thử lại.';d.querySelector('#saveFile77').disabled=true;d.querySelector('#tk77copy').disabled=true}
-  d.querySelector('#saveFile77').onclick=()=>{
+  d.querySelector('#saveFile77').onclick=async()=>{
+   const name='Quan444-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';
+   // Điện thoại mở bảng Chia sẻ để cất vào Tệp hoặc gửi cho chính mình.
+   try{
+    const f=new File([code],name,{type:'text/plain'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}
+   }catch(e){if(e?.name==='AbortError')return}
    const url=URL.createObjectURL(new Blob([code],{type:'text/plain'})),link=doc.createElement('a');
-   link.href=url;link.download='Quan444-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';
+   link.href=url;link.download=name;
    d.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   };
   d.querySelector('#openFile77').onclick=()=>file.click();

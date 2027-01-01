@@ -154,7 +154,7 @@
  const tide=d=>{const a=moon(d),q=min(a,abs(a-14.765),29.53-a);return 1-.34*ease((q-1)/5)};
  const water=()=>part('vung',200,60,100,30,g=>{
   const d='M-88 2C-80-9-61-8-47-15C-28-23-6-16 12-19C35-24 51-14 66-12C85-9 92 1 78 8C66 15 48 12 33 18C12 24-9 17-28 19C-51 22-61 13-74 11C-85 9-92 6-88 2Z';
-  const wet=g.createRadialGradient(0,0,6,0,0,92);wet.addColorStop(0,'#1d4a4be8');wet.addColorStop(.7,'#12302fe0');wet.addColorStop(1,'#0c1c1bd0');
+  const wet=g.createRadialGradient(0,0,6,0,0,92);wet.addColorStop(0,'#2a3a33d0');wet.addColorStop(.7,'#1a2622c8');wet.addColorStop(1,'#12191699');
   cut(g,d,'#0a0f0c55',9);cut(g,d,'#0a0f0c88',4);g.fillStyle=wet;g.fill(new Path2D(d));
   g.save();g.clip(new Path2D(d));g.translate(0,1.800);cut(g,d,'#a9d8c077',1.5);g.restore();
   g.save();g.clip(new Path2D(d));
@@ -188,7 +188,7 @@
   if(on){
    const f=clamp((u-.05)/.5),x=(-46+96*f)*k,y=-hump(f)*78;
    splash((u-.04)/.24,-46*k,-2,5,22,26);splash((u-.53)/.26,50*k,-2,6,26,30);
-   if(f>0&&f<1)put(fish(),x,y,-1.05+2.1*f,1.05);
+   if(f>0&&f<1)put(fish(),x,y,-1.05+2.1*f,.72);
    for(let i=0;i<2;i++){const r=clamp((u-.52-i*.09)/.36);if(r>0&&r<1)ring(50*k,0,8+38*r,.8*(1-r))}
   }
  }
