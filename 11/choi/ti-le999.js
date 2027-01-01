@@ -32,8 +32,8 @@ function factor(i,pose){
  // 10.16 tailors all skins on one rig. Never apply the archived
  // sheet corrections to this rig (e.g. the 80px Bến Cảng coat).
  // 14.7.9: khung trận vẽ Dũng 70/75 nên thấp hơn cả Linh (72/75),
- // còn dạng tiến hóa 84/75 thì cao hơn cả Quái Thể (76/75). Cả hai về 1m67, dạng tiến hóa nhỉnh hơn 175/172 như Duy.
- if(G.Q16Skins&&i===1)return BASE*RATIO[1]*(pose==='dung-evo'?175/172/84:1/70);
+ // còn dạng tiến hóa 84/75 thì cao hơn cả Quái Thể (76/75). Cả hai về đúng 1m67: dạng tiến hóa giữ nguyên thân hình, chỉ thêm đồ (chủ game, 1/1/2027).
+ if(G.Q16Skins&&i===1)return BASE*RATIO[1]/(pose==='dung-evo'?84:70);
  if(G.Q16Skins)return i<3?1:BASE*RATIO[i]/[75,78,75][i-3];
  const id=skinOf(i),m=row[id]||row.original;
  if(i>2)return BASE*RATIO[i]/m[0];
@@ -101,5 +101,5 @@ function start(){
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
 
 G.QTiLe999=Object.freeze({RATIO,NAMES,BASE,MEAS,factor,scale,skinOf,tight,
- cm:(i,evo=false)=>i===6?null:Math.round(172*(i===8||i===9?G.QEpicHeight(i,evo)/BASE:RATIO[i]))});
+ cm:(i,evo=false)=>i===6?110:Math.round(172*(i===8||i===9?G.QEpicHeight(i,evo)/BASE:RATIO[i]))});
 })();

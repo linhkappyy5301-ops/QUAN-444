@@ -395,7 +395,7 @@ const base={
  human:{idle:'human-idle',run:'human-run',attack:'human-attack',jump:'human-jump'},
  quai:{idle:'duy-idle',run:'duy-run',attack:'duy-attack',jump:'duy-jump'}
 };
-// 14.9.0 · Each outfit is a small picture of the hero wearing it. One card is
+// 15.0.0 · Each outfit is a small picture of the hero wearing it. One card is
 // drawn per frame; the chosen card turns over to show the evolved form.
 let cardTurn=0,flipped='';
 function dressCard(card,i,evo=false){

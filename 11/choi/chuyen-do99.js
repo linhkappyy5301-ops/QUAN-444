@@ -267,6 +267,7 @@
  function cast(){
   const here=g.zone,chapter=route(s.stage),onQuest=here===chapter&&s.stage!==7;
   g.npcs=[];g.spots=[];
+  if(here===0&&G.QQuan1500)g.spots.push({...G.QQuan1500.SPOT});
   if(here===1&&G.QBen444?.enterFishing)g.spots.push({id:'fish444',x:45,z:-213,h:85,marker:'service',name:'Bến Hàm Cá · Câu cá',verb:'Đi câu'});
   if(here===1&&G.QBen444?.enterLab)g.spots.push({id:'lab444',x:-406,z:-213,h:154,marker:'service',name:'Khu ươm dị thể',verb:'Vào khu ươm'});
   if(here===1&&G.QReview444)g.spots.push({id:'photoReview444',x:495,z:-200,h:85,marker:'service',name:'Âm bản · Phòng ảnh',verb:'Săn ảnh'});
@@ -372,6 +373,7 @@
   const m=ship.active();
   // [native id, concise action, existing action, location / requirement]
   const rows=[
+   ...(G.QQuan1500?[['quan1500','Quán Đêm',direct444(0,'quan1500'),G.QQuan1500.ready?'Có '+G.QQuan1500.total()+' phần để bán':'Đi săn để có đồ nấu']]:[]),
    ...(G.QBen444?.enterFishing?[['fish444','Câu cá',direct444(1,'fish444'),'Bến Hàm Cá']]:[]),
    ...(G.QBen444?.enterLab?[['lab444','Khu ươm dị thể',direct444(1,'lab444'),'Bến Hàm Cá · khu ươm']]:[]),
    ...(G.QReview444?[['photoReview444','Săn ảnh',direct444(1,'photoReview444'),'Bến Hàm Cá']]:[]),
@@ -540,6 +542,11 @@
    save();set('lab');snd.pause(true);
    const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
    import(new URL('photo-review444.mjs?v=1465',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
+  }
+  if(target.id==='quan1500'){
+   save();set('lab');snd.pause(true);
+   const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
+   if(!G.QQuan1500.enter(resume))resume();return;
   }
   if(target.id==='pump444'){
    save();set('lab');snd.pause(true);

@@ -11,7 +11,7 @@ const QRooms1392=(()=>{
   {id:3,title:'Quận 222',heroes:[5],image:'assets/ghost/thuthiem.webp'}
  ];
  // UI only. Keep the child smaller but readable in the directory, even on a phone.
- const scale=i=>i===6 ? .70 : (globalThis.QTiLe999?.RATIO[i] ?? 1);
+ const scale=i=>i===6 ? 110/172 : (globalThis.QTiLe999?.RATIO[i] ?? 1);
 
  // The standing plates include the brim, loose hair or a tall accessory.
  // Estimate the crown on the actual human cels; the whole cel always scales

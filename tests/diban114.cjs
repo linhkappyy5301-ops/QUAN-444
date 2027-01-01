@@ -54,7 +54,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   const film=async()=>{const seen=[];for(let i=0;i<900;i++){const n=await noi();if(!n)break;if(n==='giu'){if(seen.at(-1)!=='giu'){seen.push('giu');await p.keyboard.down('j')}await p.waitForTimeout(150);continue}if(seen.at(-1)==='giu')await p.keyboard.up('j');if(n==='im'){seen.at(-1)==='im'||seen.push('im');await p.waitForTimeout(100);continue}
    seen.push(n);await p.waitForTimeout(260);await p.keyboard.press('Enter');await p.waitForTimeout(40)}return seen};
   await moKho();
-  assert.deepEqual(await kho(),['Chơi tuyến Rách Dị Bản','Dị bản cũ','Low Poly','Về đảo']);
+  assert.deepEqual(await kho(),['Chơi tuyến Rách Dị Bản','Dị bản cũ','Low Poly','Đợi ghe · 5 cảnh','Ngày 29','Về đảo']);
   await p.locator('#rift11 footer button').filter({hasText:'Chơi tuyến Rách Dị Bản'}).click();
   await p.waitForFunction(()=>document.querySelector('#hem111')?.dataset.phim,null,{timeout:60000});
   const cong=await film();
@@ -100,7 +100,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   assert.equal(await read(f),2,'đuổi Bảy Móc');await p.waitForTimeout(700);
   await f.evaluate(()=>finish(true));await talking(f);assert.equal(await read(f),1);
   await p.waitForFunction(()=>Q11.complete(),null,{timeout:20000});await p.waitForTimeout(300);
-  assert.deepEqual(await kho(),['Dị bản cũ','Low Poly','Về đảo'],'xong tuyến thì về Kho Dị Bản');
+  assert.deepEqual(await kho(),['Dị bản cũ','Low Poly','Đợi ghe · 5 cảnh','Ngày 29','Về đảo'],'xong tuyến thì về Kho Dị Bản');
   assert(await p.evaluate(()=>Q11.rescued()),'đã cứu Bé Hồng');
   assert.equal(await truyen(),truyenTruoc,'tuyến phụ không đụng tiến độ Cốt truyện');
   await p.locator('#rift11 footer button').filter({hasText:'Về đảo'}).click();assert.equal(await p.evaluate(()=>document.querySelector('#rift11').open),false);

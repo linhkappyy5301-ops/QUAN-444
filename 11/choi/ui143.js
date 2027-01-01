@@ -157,6 +157,13 @@
   receipt.innerHTML='<header class="outcome444"><div><span class="eyebrow444">KÈO '+text(ldContract.rank)+' · '+(win?'HOÀN THÀNH':'CHƯA HOÀN THÀNH')+'</span><h3 id="resultTitle143">'+label+'</h3><span class="mission444">'+text(mission)+'</span></div>'+
    (win?'<div class="grade444" data-grade="'+text(r.grade)+'"><span>ĐIỂM TRẬN</span><b>'+text(r.grade)+'</b></div>':'')+'</header>'+pet+payout+
    (win&&scoreHint?'<p class="scoreHint444">'+text(scoreHint)+'</p>':'')+(!win&&retry?remaining1435(ldContract):'')+chuyenHem()+rank();
+  // Đồ nấu lụm trong kèo: mở quán ngay từ đây, đóng lại vẫn còn bảng kết quả.
+  const nau=G.QQuan1500?.receipt();
+  if(nau){
+   const b=D.createElement('button');b.type='button';b.className='quan1500nut';b.innerHTML='<b>+'+nau.n+' đồ nấu</b><span>'+(G.QQuan1500.ready?'Mở Quán Đêm ›':'Cần '+G.QQuan1500.N.least+' phần để mở quán')+'</span>';
+   b.disabled=!G.QQuan1500.ready;b.onclick=()=>G.QQuan1500.enter(()=>{b.disabled=!G.QQuan1500.ready;b.querySelector('span').textContent=G.QQuan1500.ready?'Mở Quán Đêm ›':'Đã dọn quán'});
+   receipt.append(b);
+  }
   rewardUse444(receipt,receipt.querySelector('.loot143'),r,state,!!rewardPet||dragon,ldContract);
   if(rewardPet)rewardPet.remove();
   let goal=lin?'Mở Linh · '+Math.min(2,LD.completed)+'/2 kèo thắng':dung?'Mở Dũng · '+(LD.roster75?.scans?1:0)+'/2 kèo có vật chứng':'';

@@ -21,16 +21,17 @@
  const interrupted=G.Q72Life?.read?.().journal?.at(-1);
  if(interrupted?.kind==='mission'&&interrupted.lost&&interrupted.text==='Đã rút lui.')say('Kèo gián đoạn · đã tính 1 buổi. Xem Câu chuyện chính để tiếp.',12000);
  function begin(fn,back){if(!ready())return;if(blocked()){resume();return;}try{if(!fn(back||(()=>{})))say('Chưa thể mở. Thử lại.')}catch(e){console.error('Menu hoạt động',e);say('Chưa thể mở. Thử lại.')}}
- cards.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}location.assign(new URL('../tieu-ban-chien/index.html?v=1490'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),D.baseURI));});
+ cards.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}location.assign(new URL('../tieu-ban-chien/index.html?v=1500'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),D.baseURI));});
  garden.addEventListener('click',()=>begin(done=>G.QBen444?.enterLab(G.Q75.main,done,'menu')));
  hunt.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}if(!G.Q72Life?.contract(G.Q75.main))resume()});
  const options=[
  ['fish','Câu cá','Bến Hàm Cá',done=>G.QBen444?.enterFishing(G.Q75.main,done,'menu'),null,'ben'],
+ ['quan','Quán Đêm','Bán đồ săn được',done=>G.QQuan1500?.enter(done),null,'quan'],
  ['ship','Giao hàng','Nhận đơn tại quán',null,'shipper-review444.mjs','rice'],
  ['photo','Chụp ảnh dị thể','Máy ảnh của anh Dũng',null,'photo-review444.mjs','photo'],
  ['mine','Đào đá','Xưởng Bơm 08',done=>G.QPumpReview444?.enter(done,'menu'),null,'mine']
  ];
- const dossier=(o,i)=>'<button type="button" class="ldContract mission60" id="jobTitle444'+o[0]+'" data-kind87="'+o[0]+'" data-print="work444" aria-label="'+o[1]+'"><span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span class="shot60">'+G.V10Ink.art(o[5])+'<span class="place60">'+o[2]+'</span></span><span class="info60"><span class="docket110"><strong class="name60">'+o[1]+'</strong></span><span class="ldRewards"><span>Nhận việc</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
+ const dossier=(o,i)=>'<button type="button" class="ldContract mission60" id="jobTitle444'+o[0]+'" data-kind87="'+o[0]+'" data-print="work444" aria-label="'+o[1]+'"><span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span class="shot60">'+(o[5]==='quan'?G.QQuan1500?.picture()||'':G.V10Ink.art(o[5]))+'<span class="place60">'+o[2]+'</span></span><span class="info60"><span class="docket110"><strong class="name60">'+o[1]+'</strong></span><span class="ldRewards"><span>Nhận việc</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
  let launching=false, launchToken=0;
  function cancelLoad(){launchToken++;launching=false;}
  function deskStatus(text,busy=false){const desk=by('jobsDesk444');if(!desk)return;let status=desk.querySelector('.jobsStatus1469');if(!status){status=D.createElement('p');status.className='jobsStatus1469';status.setAttribute('role','status');desk.querySelector('.jobsMast444').after(status);}status.textContent=text;status.hidden=!text;desk.dataset.launching=String(busy);desk.querySelector('.ldContractGrid')?.setAttribute('aria-busy',String(busy));desk.querySelectorAll('.mission60').forEach(b=>{b.disabled=busy;});}
@@ -64,7 +65,7 @@
    // Keep the selected job screen visible until the module is ready. Back/Escape
    // cancels only the pending launch, never a playing job or its saved progress.
    deskStatus('Đang mở '+opt[1]+'…',true);
-   import(new URL(opt[4]+'?v=1490',D.baseURI).href).then(activate).catch(e=>{
+   import(new URL(opt[4]+'?v=1500',D.baseURI).href).then(activate).catch(e=>{
     console.error(e);if(ticket!==launchToken)return;cancelLoad();
     if(mode==='work444')deskStatus('Chưa mở được công việc. Hãy thử lại.');
    });return;

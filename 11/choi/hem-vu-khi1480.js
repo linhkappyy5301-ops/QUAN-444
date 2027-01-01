@@ -39,7 +39,8 @@
   phao:n=>['Hát chưa hết bài đã nổ.','Karaoke xóm mình lúc nào chả vậy.'],
   day:n=>['Nổ một cái, kéo theo cả hẻm.','Ở đây cái gì cũng nối với nhau.'],
   gay:n=>['Nó tự bắn trúng đồ rồi nó bay.','Tui đứng trên gác, thấy hết.'],
-  trum:n=>['Con trùm bị giật dựng tóc.','Nó có tóc hả?']}}
+  trum:n=>['Con trùm bị giật dựng tóc.','Nó có tóc hả?'],
+  quan:n=>['Duy mang về '+n+' phần đồ nấu kìa.','Dọn xe ra đi, đói quá rồi!']}}
  const WEIGHT={loa:1,nuocdien:2,ga3:3,gay:4,day:5,phao:6,trum:7,karaoke:8};
  let seed=1,run=null,things=[],pools=[],shocks=[],booms=[],lastSet=-1,wasAttack=0,best=null,now=0,blasts=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -296,7 +297,7 @@
  }
 
  // ---- Người trong phố kể lại: hai cư dân vô danh, một lần, rồi thôi.
- let pair=null,calmFor=0,lastK=0;
+ let pair=null,calmFor=0,lastK=0,nhac=false;
  function wrap(c,s,w){const out=[];let l='';for(const k of s.split(' ')){const n=l?l+' '+k:k;if(c.measureText(n).width>w&&l){out.push(l);l=k}else l=n}out.push(l);return out}
  function bubble(c,x,y,s,W){
   c.save();c.font='400 16px BangDo444,sans-serif';c.textAlign='center';c.textBaseline='middle';
@@ -310,6 +311,8 @@
   c.fillStyle='#2a1710';lines.forEach((l,i)=>c.fillText(l,bx,top+18+i*20));c.restore();
  }
  function street(list,g,o){
+  // Có đồ mà chưa mở quán lần nào: xóm nhắc một câu mỗi lần vào game.
+  if(!nhac&&(!book.feat||book.feat.told)&&G.QQuan1500?.ready&&!G.QQuan1500.opened){nhac=true;book.feat={id:'quan',n:min(40,G.QQuan1500.total()),told:false}}
   if(!book.feat||book.feat.told||g.ride||g.longMount||g.cut||!G.V10Residents){if(pair&&(g.ride||g.cut))pair=null;if(!pair)return}
   const hero=list[0];if(!hero)return;
   if(!pair){
@@ -344,6 +347,6 @@
   TIPS.map(([id,name,how])=>{const on=book.tips.includes(id);return '<li data-on="'+on+'"><b>'+(on?name:'? ? ?')+'</b><small>'+how+'</small></li>'}).join('')+'</ul></details>';
  const receipt=()=>{const b=best;if(!b)return '';const t=TIPS.find(x=>x[0]===b.id);return t[1]+(b.n>1?' ×'+b.n:'')};
  Q4.onEnter.push(enter);
- G.QHem1480=Object.freeze({draw,street,page,receipt,settle,enter,trigger:(k,by='ta')=>trigger(things.find(o=>o.kind===k&&o.state==='yen'),by,player),
+ G.QHem1480=Object.freeze({ink,cut,el,draw,street,page,receipt,settle,enter,trigger:(k,by='ta')=>trigger(things.find(o=>o.kind===k&&o.state==='yen'),by,player),
   get things(){return things},get pools(){return pools},get tips(){return book.tips.slice()},get feat(){return book.feat},get booms(){return blasts},get best(){return best},KEY,total:TIPS.length});
 })();

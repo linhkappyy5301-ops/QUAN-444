@@ -12,7 +12,7 @@
  const lerp=(a,b,k)=>a+(b-a)*k;
  const ease=v=>(v=clamp(v,0,1),v*v*(3-2*v));
  // Measure the baby, never the jaw. The fallback is for the standalone clock test.
- const infant=G.Q27Scale?.hong??33;
+ const infant=G.Q27Scale?.hong??48;
  const base=[75,70,72,73.275,74.1,75,infant,75*180/172],forms=[75*175/172,84,82,51*.977,84*74.1/78,86,infant,75*180/172];
  const height=(i,evo)=>(evo?forms:base)[i]||G.QEpicHeight?.(i,evo)||75;
  function channel(actor){

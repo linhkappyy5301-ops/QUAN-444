@@ -73,3 +73,10 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - `tests/bot-choi.cjs` plays real hunts without cheats. Use it to check balance before and after changing combat numbers.
 - `hat1490.js` draws all combat particles from one baked sheet (count and motion unchanged) plus a small glow for blasts and arcs.
 - `nhac-tran1490.js`: the playing song goes through the speaker, dips after a blast, and turns dull below 25% HP. It adds no sound of its own.
+
+## 15.0.0 Quán Đêm (1 Jan 2027, owner approved the idea and asked to make it easy to find)
+- `quan-dem1500.js` (`QQuan1500`): kills in real hunts become four ingredients (win = all, loss = half), sold at the night cart. One portion pays 3% of the rank's hunt coins, +50% when served quickly, so ten guests stay under the 90% side-job cap. It costs no session of the day. Key `qt444-quan-dem-v1`; coins and stock are written at every serving.
+- Ways in: result screen, "Kiếm việc làm", the cart in zone 0, the street map, the day-end line, and a street remark until the stall has been opened once. Dish names and remarks are DRAFT until the owner approves them.
+- Heights (owner): Bé Hồng 1.10 m; evolved Dũng has exactly the human body scale, only added gear.
+- Ngày 29 and the five "Đợi ghe" scenes are replayable from Kho Dị Bản (`portal()` in `rift11.js`). They write nothing to the save.
+- Test: `tests/quan1500.cjs`.

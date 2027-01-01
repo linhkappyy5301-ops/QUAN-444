@@ -7,7 +7,7 @@ const {createHash}=require('node:crypto');
 const root=path.resolve(__dirname,'../11'),out=process.env.PREVIEW_DIR;
 const sizes=[[390,844],[320,568],[667,375],[844,390],[1280,720]];
 const rooms=[[0,1,2],[8],[6,3],[7],[9],[4],[5]];
-const scale=[1,167/172,165/172,.977,.988,1,.70,180/172,164/172,200/172];
+const scale=[1,167/172,165/172,.977,.988,1,110/172,180/172,164/172,200/172];
 const {normal,heights}=require('./tile444-1421.json');
 const manifest=require('../11/choi/portraits1421/manifest.json');
 // 14.4.1: Lâm Di Khang dùng bộ hình V3 riêng, không còn nằm trong portraits1421.
@@ -158,7 +158,7 @@ async function check(p){
     label+' cao '+round(m.height)+' px, cần '+round(target)+' px, khung '+[w,h]);
   // The parent frame could itself have shrunk. Keep the measured
   // 14.2.1 floor independent of CSS and allow future increases.
-  const previous=heights[width+'x'+height][evo?'evolved':area][i];
+  const previous=heights[width+'x'+height][evo?'evolved':area][i]*(i===6?(110/172)/.70:1); // Bé Hồng 1m10 từ 15.0.0 (chủ game)
   // 14.2.2 fixes a variable landscape row. The old row varied with the
   // number of lines of text. Use an independent viewport-based floor here.
   const narrow=area==='team'&&width>height&&height<=540;

@@ -12,7 +12,7 @@
  // keeps the little child legible at 70%. Quái human 172, transformed 175.
  const scale=(i,evo=false)=>{
   if(i===8||i===9)return G.QEpicHeight(i,evo)/75;
-  const base=G.QRooms1392?.scale?.(i)??[1,167/172,165/172,.977,.988,1,.70,180/172][i]??1;
+  const base=G.QRooms1392?.scale?.(i)??[1,167/172,165/172,.977,.988,1,110/172,180/172][i]??1;
   return i===0&&evo?175/172:base;
  };
  const cache=new Map();

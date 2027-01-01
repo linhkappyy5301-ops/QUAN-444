@@ -36,7 +36,7 @@ const srv=http.createServer((q,r)=>{
   const giaiTan=()=>p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu()});
   await giaiTan();let truoc=await vi();
   await p.locator('#jobsTitle444').click();await ban();
-  assert.deepEqual(await p.locator('#jobsDesk444 .mission60').evaluateAll(a=>a.map(b=>b.dataset.kind87)),['fish','ship','photo','mine']);
+  assert.deepEqual(await p.locator('#jobsDesk444 .mission60').evaluateAll(a=>a.map(b=>b.dataset.kind87)),['fish','quan','ship','photo','mine']);
   // Chưa có xe thì nói rõ cần gì và chỉ chỗ mua, không đứng im.
   await p.locator('#jobTitle444ship').click();await p.locator('#deliveryNeedBike1460 [data-bike-garage1460]').waitFor({state:'visible'});
   await p.locator('#deliveryNeedBike1460 [data-bike-back1460]').click();await ban();

@@ -6,7 +6,7 @@ const G=window,D=document,ls=Q98Save.local,key='qt444-rift11';
 let data;try{data=JSON.parse(ls.getItem(key)||'null')}catch{}
 const s=data?.v===1?data:{v:1,rescued:false,low:false,chase:false,done:false};
 const save=()=>ls.setItem(key,JSON.stringify(s));
-const urls={copy:'../ban-sao.html?v=1490',duy:'../dau-di-ban.html?v=1490',moc:'../dau-di-ban.html?v=1490',old:'../di-ban-cu/index.html?v=1200',low:'../low-poly/index.html?v=1200',poly:'../low-poly/index.html?v=1200'};
+const urls={copy:'../ban-sao.html?v=1500',duy:'../dau-di-ban.html?v=1500',moc:'../dau-di-ban.html?v=1500',old:'../di-ban-cu/index.html?v=1200',low:'../low-poly/index.html?v=1200',poly:'../low-poly/index.html?v=1200'};
 const dlg=D.createElement('dialog');dlg.id='rift11';dlg.style.cssText='color:#f3e8c5;background:#1b1d1a;border:2px solid #735646;padding:0;max-width:100%;max-height:100%;width:min(680px,95vw);box-shadow:0 0 36px #000';D.body.append(dlg);
 const css=D.createElement('style');css.textContent='#rift11::backdrop{background:#0a1011dd}#rift11 section{padding:clamp(14px,4vw,32px);font-family:BangDo444,sans-serif}#rift11 h2{font-family:ButDe444,sans-serif;color:#e8ac79;font-size:clamp(25px,5vw,42px);margin:.4em 0}#rift11 p{line-height:1.6;font-size:clamp(15px,2.8vw,19px)}#rift11 small{color:#abcc83}#rift11 footer{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#rift11 button{font:inherit;color:#fff1cc;background:#543426;border:1px solid #b38561;min-height:44px;padding:9px 14px;cursor:pointer}#rift11[data-frame]{width:100vw!important;height:100dvh;max-width:none!important;max-height:none!important;margin:0;border:0;overflow:hidden}#rift11 iframe{width:100%;height:100%;border:0;display:block}#rift11 .riftExit{position:absolute;top:50%;left:0;z-index:9;font-size:20px;line-height:1;width:44px;min-height:44px;padding:0;border-left:0;border-radius:0 8px 8px 0;opacity:.82}#rift11 .riftExit[hidden]{display:none}#rift11 .rach31{position:absolute;inset:0;z-index:8;overflow:hidden}#rift11 .rach31 i{position:absolute;inset:0;background:#0d1311 radial-gradient(circle at 50% 50%,#2c4a34,#0d1311 62%);transition:transform .56s cubic-bezier(.6,0,.9,.5)}#rift11 .rach31 i:nth-child(1){clip-path:polygon(0 0,54% 0,49% 13%,55% 24%,47% 39%,53% 52%,46% 66%,52% 79%,47% 100%,0 100%)}#rift11 .rach31 i:nth-child(2){clip-path:polygon(100% 0,54.4% 0,49.4% 13%,55.4% 24%,47.4% 39%,53.4% 52%,46.4% 66%,52.4% 79%,47.4% 100%,100% 100%)}#rift11 .rach31{background:#a8f28a}#rift11 .rach31[data-mo]{background:none}#rift11 .rach31[data-mo] i:nth-child(1){transform:translateX(-58%)}#rift11 .rach31[data-mo] i:nth-child(2){transform:translateX(58%)}#rift11 .rach31 b{position:absolute;left:0;right:0;bottom:15%;text-align:center;font:400 clamp(24px,5vw,44px)/1.2 ButDe444,sans-serif;color:#eaf6cf;transition:opacity .2s}#rift11 .rach31[data-mo] b{opacity:0}@media (prefers-reduced-motion:no-preference){#rift11 .rach31:not([data-mo]){animation:rach31 1.1s steps(3) infinite}@keyframes rach31{50%{background:#efffd2}}}';D.head.append(css);
 let f=null,music=null,oldMuted=null,audio=null,resumeAudio=false,slow=0;
@@ -15,6 +15,7 @@ const show=()=>{(D.fullscreenElement||D.body).append(dlg);if(!dlg.open)dlg.showM
 function panel(title,paragraph,buttons){
  close();const sec=D.createElement('section');sec.innerHTML='<h2></h2><p></p><footer></footer>';sec.querySelector('h2').textContent=title;sec.querySelector('p').textContent=paragraph;
  for(const [label,fn] of buttons){const b=D.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{close();fn()};sec.querySelector('footer').append(b)}
+ if(buttons.length>3)sec.querySelector('footer').className='luoi1500'
  dlg.append(sec);dlg.oncancel=e=>{e.preventDefault();close()};show();
 }
 // Tiến trình mới nhất của người chơi đi theo vào trận: cấp, đồ, chiêu, trang phục. Linh và Dũng luôn có mặt trong chương này.
@@ -74,7 +75,10 @@ function replayForOldSave(){
  if(s.hem)return go();
  if(!G.Q14Gate.preview(won=>{if(won){hem();go()}else portal()},true))portal();
 }
-function portal(){if(!G.Q25Campaign.watched())return;panel('Dị bản','Hai thế giới vẫn tồn tại. Đi qua cổng để khám phá, dùng cổng về ở góc màn hình. Tiến độ mỗi bản được tách riêng.',[...(s.done?[]:[['Chơi tuyến Rách Dị Bản',replayForOldSave]]),['Dị bản cũ',()=>enter('old',null,portal)],['Low Poly',()=>enter('poly',null,portal)],['Về đảo',()=>{}]])}
+// Năm cảnh "Đợi ghe" và Ngày 29 đã rời tuyến chính từ 14.4.4; đây là lối vào còn lại (chủ game, 1/1/2027).
+function doiGhe(){const ids=['n12','n16','n20','n24','n27'],go=()=>{const id=ids.shift();if(!id||!G.Q36Canh?.play(id,go))portal()};go()}
+function ngay29(){const cuoi=()=>{if(!G.Q36Canh.play('n29b',portal))portal()};if(!G.Q36Canh?.play('n29a',()=>{if(!G.Q37Ngay?.play(cuoi))cuoi()}))portal()}
+function portal(){if(!G.Q25Campaign.watched())return;panel('Dị bản','Hai thế giới vẫn tồn tại. Đi qua cổng để khám phá, dùng cổng về ở góc màn hình. Tiến độ mỗi bản được tách riêng.',[...(s.done?[]:[['Chơi tuyến Rách Dị Bản',replayForOldSave]]),['Dị bản cũ',()=>enter('old',null,portal)],['Low Poly',()=>enter('poly',null,portal)],['Đợi ghe · 5 cảnh',doiGhe],['Ngày 29',ngay29],['Về đảo',()=>{}]])}
 G.Q11=Object.freeze({copy,rescued:()=>s.rescued,lowDone:()=>s.low,chaseDone:()=>s.chase,complete:()=>s.done,hemDone:()=>!!s.hem&&!s.done,hem,run,begin,low,chase,finish,open:portal});
 if(s.done)G.Q25Awards.grantHero11();
 const nav=D.getElementById('nav57'),prefs=D.getElementById('prefs57');

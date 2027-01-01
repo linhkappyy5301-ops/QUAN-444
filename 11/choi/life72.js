@@ -988,7 +988,8 @@
   const ngayMai=()=>{
    if(s.slot===14||owed23())return '';
    let t='';
-   if(s.clues===3)t='Còn 1 dấu là nhận công tuần.';
+   if(G.QQuan1500?.ready)t='Có '+G.QQuan1500.total()+' phần đồ nấu. Ghé phố mở Quán Đêm.';
+   else if(s.clues===3)t='Còn 1 dấu là nhận công tuần.';
    else{
     const r=ldRank(),left=(LD_THRESH[r+1]??0)-LD.xp;
     if(LD_RANKS[r+1]&&left>0&&left<=(LD_THRESH[r+1]-LD_THRESH[r])*.35)t='Còn '+left+' XP là lên hạng '+LD_RANKS[r+1]+'.';
@@ -1147,7 +1148,7 @@
    close();if(!G.QDo99?.enter(true,'activity-'+(cmd==='fishmap444'?'fish':'lab')))open(true);return;
   }
   if(cmd==='dan144'&&view==='home'&&!side){G.QDan144?.open();return}
-  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1490'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
+  if(cmd==='tbc144'&&view==='home'&&!side&&!s.run){location.href=new URL('../tieu-ban-chien/index.html?v=1500'+(G.Q444Trial?'&trial='+encodeURIComponent(G.Q444Trial):G.Q25Volatile?'&fresh=1':''),document.baseURI).href;return}
   if(cmd==='more143'&&view==='home'){
    const nav=by('menu143'),trigger=dlg.querySelector('.quick997 [data-life=more143]');
    nav.hidden=!nav.hidden;trigger.setAttribute('aria-expanded',String(!nav.hidden));

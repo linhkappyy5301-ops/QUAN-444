@@ -24,13 +24,13 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
     const d=ctx.getImageData(0,0,W,H).data;let t=-1;for(let y=0;y<H&&t<0;y++){let n=0;for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>130)n++;if(n>3)t=y}return (y0-t)/S};
    const nv=(i,pose)=>{const f=()=>actor57(i,{x:player.x,y:player.y,z:0,vx:0,vy:0,ground:true,attack:0},0,[0,0],pose,75,false,1,false,true);cao(f);return cao(f)};
    const npc=a=>{const n=Q444LivingWorld.state.npcs;return n.map(b=>[b.lw.actor.id,b.h])};
-   return {duy:nv(0,'human-idle'),dung:nv(1,'dung-new'),linh:nv(2,'linh-new'),quai:nv(0,'duy-idle'),dungEvo:nv(1,'dung-evo'),npc:npc()};
+   return {duy:nv(0,'human-idle'),dung:nv(1,'dung-new'),linh:nv(2,'linh-new'),quai:nv(0,'duy-idle'),dungEvo:nv(1,'dung-evo'),hong:nv(6,chars[6].normal),npc:npc()};
   });
   console.log(JSON.stringify(r));
   const gan=(a,b,t)=>assert.ok(Math.abs(a-b)<=1.2,t+' '+a.toFixed(1)+', cần '+b.toFixed(1));
   gan(r.dung,r.duy*167/172,'Dũng trong trận');gan(r.linh,r.duy*165/172,'Linh trong trận');
   assert.ok(r.duy>r.dung&&r.dung>r.linh,'Thứ tự cao thấp');
-  assert.ok(r.quai>r.dungEvo&&r.dungEvo>r.dung,'Dũng tiến hóa không cao hơn Quái Thể');
+  gan(r.dungEvo,r.dung,'Dũng tiến hóa giữ cỡ dạng người');gan(r.hong,r.duy*110/172,'Bé Hồng 1m10');
   assert.deepEqual(loi,[]);console.log('Tỉ lệ ba nhân vật ✓');
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

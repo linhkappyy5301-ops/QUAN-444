@@ -309,7 +309,7 @@ function fight(kind){
  frame.qMXPost=m=>setTimeout(receive,0,m)
  b.onclick=e=>{if(e.target.dataset.escape)abort()};b.oncancel=e=>{e.preventDefault();abort()}
  timer=setTimeout(failed,45000);
- frame.src=new URL('../ban-sao.html?v=1490',D.baseURI).href
+ frame.src=new URL('../ban-sao.html?v=1500',D.baseURI).href
 }
 // Level, coins and specimens commit in a single write in the same 10.25 save.
 const getLevel=()=>Math.min(5,Math.max(1,Math.floor(LD.genLevel26||1)))
