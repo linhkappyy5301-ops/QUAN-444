@@ -38,9 +38,12 @@
  }
  function shine(c,x,y,w,h,col){
   c.save();c.translate(x,y);c.scale(w,h);
-  const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
+  // Cùng một vòng sáng đơn vị cho mỗi màu: giữ lại thay vì tạo mới hàng chục lần mỗi khung.
+  let g=sang.get(col);
+  if(!g){g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');if(sang.size>63)sang.clear();sang.set(col,g)}
   fill(c,-1,-1,2,2,g);c.restore()
  }
+ const sang=new Map();
  function paving(c,area,day,zone=area){
   const w=c.canvas.width,h=c.canvas.height;
   c.save();
@@ -466,7 +469,6 @@
   // Anchor the curb to the floor, preserving landmarks between rows 260 and
   // 550. The live fan uses the same crop and mirrored tile geometry.
   const b=muralBox(s);
-  fill(c,0,0,w,p+2,'#0d0c08');
   band(c,front,b.top,b.height,b.start,0,b.span,p+1,w,true);
   if(zone!==2){
    if(day){
@@ -507,5 +509,5 @@
   finally{c.restore()}
  };
  if(G.V10Private)request('pho');
- G.V10Pho=Object.freeze({light,paving,bounce,bank,groundArt,groundLights,stride:295*.218*2,figure:.86,people,scenery,name:label,get stats(){return {version,dusk,errors}},get ambient(){return {...ambientStats,cachedWalkers:walkers.size}}});
+ G.V10Pho=Object.freeze({tha(){G.Q37Nha?.(...walkers.values());walkers.clear()},light,paving,bounce,bank,groundArt,groundLights,stride:295*.218*2,figure:.86,people,scenery,name:label,get stats(){return {version,dusk,errors}},get ambient(){return {...ambientStats,cachedWalkers:walkers.size}}});
 })();

@@ -349,3 +349,5 @@ body.u4touch #a5mem{top:30%}
 .a5gradeR .mark444 summary::before{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-.05em) rotate(45deg);margin:0 .52em 0 .1em}
 .a5gradeR .mark444[open] summary::before{transform:translateY(-.18em) rotate(135deg)}
 .a5gradeR .mark444 span{display:block;margin-bottom:.25em}
+/* 14.7.9: rung ở mức Tắt hoặc Nhẹ thì tựa băng đứng yên. */
+body:is(.rung0,.rung1) :is(.a5title b,.a5big){animation:none}

@@ -4,7 +4,7 @@
  */
 (() => {
 'use strict';
-let deck, floor, drawEnemy;
+let deck, floor, drawEnemy, lat, dungDa;
 const depth=468;
 const streetImages=[];
 function localArt(src){
@@ -41,11 +41,12 @@ ready.catch(()=>{});
   'use strict';
   const N = 1536, M = 504, pitch = 2, farZ = -325, period = N * pitch;
   const maps = [],inkMaps=new Map();
-  function surface(area,day=false,zone=area) {
+  function* surface(area,day=false,zone=area) {
     const wood = area !== 0, water = area === 2;
     const cv = document.createElement('canvas');
     cv.width = N; cv.height = M;
-    const g = cv.getContext('2d',{willReadFrequently:true});
+    // 14.7.9: không ai đọc lại tấm này; để nó nằm trên GPU thì mỗi khung không phải chép lại.
+    const g = cv.getContext('2d');
     const img = g.createImageData(N,M), px = img.data;
     let seed=238873 + area*411;
     function rnd(){ seed=(Math.imul(seed,1664525)+1013904223)>>>0; return seed/4294967296; }
@@ -69,6 +70,7 @@ ready.catch(()=>{});
       phase[i]=Math.sin(i*Math.PI*2/N*7)+.56*Math.sin(i*Math.PI*2/N*5);
     }
     for(let y=0;y<M;y++){
+      if(y&&y%24===0)yield;
       if(y>=base){
         plank++;
         top=y; base+=wood?19+Math.floor(rnd()*9):31+Math.floor(rnd()*14);
@@ -172,7 +174,7 @@ ready.catch(()=>{});
 
   // Share the raw atlas with the depth-aware Quận 444 combat renderer.
   floor = function(area) {
-    const tex=maps[area] || (maps[area]=surface(area));
+    const tex=maps[area] || (maps[area]=het(surface(area)));
     if (tex.atlas) return tex.atlas;
     if (!tex.full) {
       const cv=tex.full=document.createElement('canvas');
@@ -182,15 +184,29 @@ ready.catch(()=>{});
     }
     return tex.full;
   };
+  // 14.7.9: mặt đường khắc dần từng lát (lúc "Đang lên đèn", hoặc lúc đang đi về phía khu kế) nên không còn
+  // khựng ở khung hình đầu. Ai cần ngay thì het() khắc nốt. Đá giữ hai tấm dùng gần nhất, tấm bỏ trả bộ nhớ liền.
+  const dangKhac=new Map();lat=(...a)=>mat(...a);dungDa=inkMaps;
+  const het=g=>{let r;do r=g.next();while(!r.done);return r.value};
+  function* mat(area,day,zone=area){
+    const slot=day?zone+5:zone,front=area===0&&window.V10Pho?.groundArt?.(zone),kho=front?inkMaps:null;
+    const co=kho?kho.get(slot):maps[slot];
+    if(co){if(kho&&kho.size>1){kho.delete(slot);kho.set(slot,co)}return co}
+    const ma=slot+(kho?'da':'');let viec=dangKhac.get(ma);
+    if(!viec)dangKhac.set(ma,viec=kho?da(zone,day,front):surface(area,day,zone));
+    let r;while(!(r=viec.next()).done)yield;
+    dangKhac.delete(ma);const tex=r.value;
+    if(!kho)return maps[slot]=tex;
+    while(kho.size>1){const cu=kho.keys().next().value;window.Q37Nha?.(kho.get(cu).atlas);kho.delete(cu)}
+    kho.set(slot,tex);return tex;
+  }
+  function* da(zone,day,front){
+    const atlas=document.createElement('canvas');atlas.width=N*2;atlas.height=M*2;const g=atlas.getContext('2d');g.scale(2,2);g.qStreetGround1459=true;
+    yield* window.QStreetGround1459.stone(g,N,M,zone,day,front);window.Q14Paving?.wet(g,N,M,zone,day);
+    return {atlas,ink:true};
+  }
   deck = function(c, area, W, H, t, project, camX, day, zone=area) {
-    const slot=day?zone+5:zone;
-    const front=area===0&&window.V10Pho?.groundArt?.(zone),ink=!!front;
-    let tex=ink?inkMaps.get(slot):maps[slot];
-    if(ink&&!tex){
-      const atlas=document.createElement('canvas');atlas.width=N*2;atlas.height=M*2;const g=atlas.getContext('2d');g.scale(2,2);g.qStreetGround1459=true;
-      window.QStreetGround1459.stone(g,N,M,zone,day,front);window.Q14Paving?.wet(g,N,M,zone,day);
-      tex={atlas,ink:true};if(inkMaps.size>=2)inkMaps.delete(inkMaps.keys().next().value);inkMaps.set(slot,tex);
-    }else if(!tex)tex=maps[slot]=surface(area,day,zone);
+    const tex=het(mat(area,day,zone));
 
     const origin=project(camX,0), rear=project(camX,farZ);
     const scale=origin.k, horizon=origin.y-depth*scale;
@@ -836,9 +852,13 @@ const sin=Math.sin, cos=Math.cos, pi=Math.PI, clamp=(v,a,b)=>Math.min(b,Math.max
 function bitmap(w,h,paint,read=false){
  let b=document.createElement('canvas');b.width=w;b.height=h;paint(b.getContext('2d',{willReadFrequently:read}));return b
 }
-const props=[[149,8,310,498],[557,4,428,487],[1006,70,526,391],[20,571,508,425],[610,519,286,497],[1014,516,513,501]].map(([x,y,w,h])=>bitmap(w,h,d=>d.drawImage(pics[3],x,y,w,h,0,0,w,h)));
+// Chỉ bản không có V10Private mới dùng bộ đồ vẽ cũ: dựng khi cần, đỡ 15 MB và 50 ms lúc vào phố.
+let props=null,blurProps=null;
+function doCu(){
+ props=[[149,8,310,498],[557,4,428,487],[1006,70,526,391],[20,571,508,425],[610,519,286,497],[1014,516,513,501]].map(([x,y,w,h])=>bitmap(w,h,d=>d.drawImage(pics[3],x,y,w,h,0,0,w,h)));
 props.push(...streetProps.slice(0,8));
-const blurProps=props.map(im=>bitmap(im.width+30,im.height+30,d=>{if(im.width){d.filter='blur(5px)';d.drawImage(im,15,15)}}));
+ blurProps=props.map(im=>bitmap(im.width+30,im.height+30,d=>{if(im.width){d.filter='blur(5px)';d.drawImage(im,15,15)}}));
+}
 // Reuse silhouettes during the whole walk. Filtering every stall every
 // frame makes the street considerably slower on software canvas.
 const silhouettes=[];
@@ -873,11 +893,11 @@ const layouts=[
  [[5,-1141,-280,98],[9,-867,-268,159],[7,-662,-273,66],[0,-528,-281,259],[3,-335,-287,69],[1,-175,-240,154],[5,-20,-291,102],[2,269,-275,69],[0,458,-282,268],[8,711,-271,169],[7,892,-279,74],[5,1098,-280,96],[5,-889,402,117],[3,-339,382,88],[5,173,395,103],[7,637,389,74],[5,1075,398,123]],
  [[12,-1215,-294,71],[13,-920,-277,184],[10,-693,-278,94],[2,-551,-277,73],[0,-415,-284,264],[1,-175,-240,154],[5,-40,-279,102],[11,190,-268,85],[10,425,-279,98],[0,660,-291,261],[12,874,-282,64],[2,1008,-277,71],[10,-1002,400,99],[12,-596,376,67],[5,-73,413,110],[12,394,373,64],[10,805,389,91]]
 ];
-const screen=c;
+let screen=c;
 let cacheKey='',cache=null,slow=0,total=0,low=false;
 let lead=0,W=1280,H=720,ratio=1,t=0,camX=0,zoom=1,anchor=500;
 let area,zone,day,g,portrait,view,hero,short,plane,objects,spots=[],lastArea=-1;
-let wheel=0,turnBike=0;
+let wheel=0,turnBike=0,troi=false;
 let sizeWait=0,sw=0,sh=0,dpr=0,reduce=false,cycle=0,hx=0,hz=0,lastHero=-1;
 const project=(x,z,e=0)=>{let f=1030/(1030-z),k=f*zoom;return {x:W/2+(x-camX)*k,y:anchor+(f-1)*depth*zoom-e*k,k}};
 function unproject(x,y){
@@ -924,8 +944,10 @@ function camera(dt){
   turnBike=Math.abs(dz)>.28*d?Math.sign(dz)*hero.dir:0
  }else turnBike=0
  hx=hero.x;hz=hero.z;lastHero=hero.id;
+ const camCu=camX,neoCu=anchor;
  camX=cut?x:mix(camX,x,u);zoom=cut?z:mix(zoom,z,u);anchor=cut?y:mix(anchor,y,u);
  if(Math.abs(camX-x)<.3)camX=x;if(Math.abs(zoom-z)<.001)zoom=z;if(Math.abs(anchor-y)<.3)anchor=y;
+ troi=!cut&&(Math.abs(camX-camCu)+Math.abs(anchor-neoCu)>.01||hero.running);
  g.cut=false;lastArea=zone;plane=project(0,-325).y;
 }
 function backdrop(){
@@ -993,6 +1015,7 @@ function prop(o){
  const [id,x,z,height]=o,p=project(x,z),h=p.k*height,fore=z>=300;
  if(p.x<-h||p.x>W+h)return;
  if(window.V10Pho?.scenery(c,id,p,h,fore))return;
+ if(!props)doCu();
  const im=fore?blurProps[id]:props[id];
  if(!im.width||!im.height)return;
  const w=h*im.width/im.height;
@@ -1195,7 +1218,9 @@ function actor(kind,p,h,dir,action='idle',u=0,lev=0,index=0){
  if(kind==='lead'){glow(x,dy-h*.48,h*.65,h*.78,'255,169,62',.18);if(hero.running&&!reduce&&!day){
   for(let i=0;i<12;i++){let v=(t*2.95+i*.14)%1;c.fillStyle='rgba(161,219,249,'+(.56*(1-v))+')';c.fillRect(x-dir*v*78+cos(i)*16,y-23*sin(v*pi)*stars[i][1]+cos(i)*3,2+v*3,3)}
  }}
- fn(c,kind,Math.round(x),Math.round(dy),h,dir,t,action,fn===citizen?index:u);
+ // Đứng yên thì đặt đúng điểm ảnh cho nét; máy quay đang trôi mà làm tròn thì người run so với mặt đường.
+ const ne=v=>troi?v:Math.round(v*ratio)/ratio;
+ fn(c,kind,ne(x),ne(dy),h,dir,t,action,fn===citizen?index:u);
  if(action==='guard'){
   c.lineWidth=3;c.strokeStyle='#83ffef';c.beginPath();c.arc(x,dy-h*.49,h*.62,-1.25,1.25);c.stroke();
   glow(x+h*.43,dy-h*.5,h*.44,h*.7,'79,255,221',.4)
@@ -1274,14 +1299,14 @@ function inkLayer(id,html){
   svg.setAttribute('width',w);svg.setAttribute('height',h);
   // An SVG used as a picture cannot load the game's lettering and falls back
   // to a serif. Lift the words out and paint them with the street typeface.
-  svg.style.cssText='position:fixed;left:-9999px;top:0;width:'+w+'px;height:'+h+'px';
-  document.body.append(svg);
+  // The transform attributes say where; no layout pass over the whole page.
   const words=[...svg.querySelectorAll('text')].map(n=>{
-   const m=n.getCTM(),word={m:[m.a,m.b,m.c,m.d,m.e,m.f],x:+n.getAttribute('x')||0,y:+n.getAttribute('y')||0,
+   let m=new DOMMatrix();
+   for(let e=n;e&&e!==svg;e=e.parentNode){const a=e.transform?.baseVal?.consolidate()?.matrix;if(a)m=new DOMMatrix([a.a,a.b,a.c,a.d,a.e,a.f]).multiply(m)}
+   const word={m:[m.a,m.b,m.c,m.d,m.e,m.f],x:+n.getAttribute('x')||0,y:+n.getAttribute('y')||0,
     size:parseFloat(n.getAttribute('font-size'))||30,fill:n.getAttribute('fill')||'#fff3d9',text:n.textContent.trim()};
    n.remove();return word;
   });
-  svg.remove();svg.removeAttribute('style');
   const im=new Image(),layer={im,words,w:+w,h:+h,art:null};
   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
   inkLayers.set(id,layer);
@@ -1651,7 +1676,10 @@ function frame(state,dt){
  g=state;view=g.view;area=g.area;zone=g.zone??area;day=!!g.day;hero=g.hero;spots=[];
  reduce=!!(g.reduce||window.Q4J?.state?.reduce);t=reduce?0:g.clock;
  camera(dt);objects=layouts[zone]||layouts[area];
- c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle='#021023';c.fillRect(0,0,W,H);c.save();
+ c.setTransform(ratio,0,0,ratio,0,0);
+ // Cảnh phố phủ kín khung. Chỉ đoạn qua sông mới cần nền.
+ if(view==='intro'){c.fillStyle='#021023';c.fillRect(0,0,W,H)}
+ c.save();
  if(view==='intro'&&g.intro<0){
   crossing(clamp(1+g.intro/5.6,0,1));c.restore();return
  }
@@ -1749,17 +1777,49 @@ function aim(ex,ey){
  }
  return hit?{spot:hit.s}:unproject(x,y)
 }
-return {frame,aim}
+// 14.7.9: một sân khấu cho mọi lần vào phố. Đổi canvas chứ không dựng lại tranh tiệm, và trả canvas cũ ngay.
+function gan(cv){
+ if(cache)window.Q37Nha?.(cache);
+ canvas=cv;c=screen=cv.getContext('2d',{alpha:false});cache=null;cacheKey='';sw=sizeWait=0;lastArea=-1;
+ total=slow=0;low=false; // mỗi lần vào phố đo lại máy, không giữ mãi nét thấp
+}
+function nghi(){if(cache)window.Q37Nha?.(cache);cache=null;cacheKey=''}
+function tha(){nghi();for(const x of inkLayers.values())if(x?.art){window.Q37Nha?.(x.art);x.art=null}}
+return {frame,aim,gan,nghi,tha}
+}
+// Đang đứng hay đi gần lối ra nào thì khắc trước mặt đường khu đó, mỗi khung tối đa 3 ms.
+let khu=null,khuMa='',khuCho=0;
+function ke(g){
+ const h=g.hero;if(Math.abs(h.x)<200){khuCho=0;return}
+ const s=(g.spots||[]).find(o=>o.road&&o.sign===Math.sign(h.x));if(!s)return;
+ const ma=s.to+(g.day?'d':'t');if(ma!==khuMa){khuMa=ma;khu=null;khuCho=0}
+ if(khu===true||++khuCho<12)return;
+ const n=s.to,a=n===1||n===2?n:0;
+ if(a===0&&!window.V10Pho?.groundArt?.(n))return; // tranh khu đó còn đang tải
+ khu??=lat(a,!!g.day&&n!==2,n);
+ const t=performance.now();let r;do r=khu.next();while(!r.done&&performance.now()-t<3);
+ if(r.done)khu=true;
 }
 window.QStreet99={
  ready,floor,monster:drawEnemy,
  frame(canvas,g,dt=1/60){
   if(!loaded)return false;
-  if(target!==canvas){stage=makeStage(canvas);target=canvas}
-  stage.frame(g,dt);return true;
+  if(target!==canvas){if(stage)stage.gan(canvas);else stage=makeStage(canvas);target=canvas}
+  stage.frame(g,dt);if(g.view==='walk')ke(g);return true;
  },
+ // Dựng sẵn mặt đường và tranh tiệm theo lát, mỗi nhịp vài mili giây, trong lúc còn màn "Đang lên đèn".
+ async warm(g,ms=7){
+  for(let i=0;i<50&&!g.area&&window.QStreetGround1459?.valid(g.zone)&&window.V10Pho&&!window.V10Pho.groundArt(g.zone);i++)await new Promise(r=>setTimeout(r,30));
+  const viec=lat(g.area,!!g.day,g.zone);
+  for(let xong=false;!xong;){const t=performance.now();do xong=viec.next().done;while(!xong&&performance.now()-t<ms);await new Promise(r=>setTimeout(r))}
+ },
+ free(){for(const x of dungDa.values())window.Q37Nha?.(x.atlas);dungDa.clear();window.V10Pho?.tha?.();stage?.tha()},
+ // Rời phố: trả tấm đệm và canvas.
+ rest(){if(!stage)return;stage.nghi();khu=null;const cv=target;target=null;if(cv&&!cv.isConnected)window.Q37Nha?.(cv)},
  aim(canvas,clientX,clientY){
   return target===canvas&&stage?stage.aim(clientX,clientY):null;
  }
 };
+// Vào trận thì trả hết bộ nhớ của phố; quay lại sẽ khắc lại trong lúc "Đang lên đèn".
+addEventListener('load',()=>{try{Q4.onEnter.push(()=>{if(!window.QDo99?.active)QStreet99.free()})}catch{}});
 })();

@@ -115,7 +115,7 @@ function play(xong){
  }
  function ve(dt){
   const y=dat0();cam+=(d.x+d.f*.35-cam)*(1-exp(-dt*3));const nua=480/U,cx=kep(cam,-RONG-1+nua,RONG+1-nua)||0,X=x=>480+(x-(nua>RONG+1?0:cx))*U;
-  c.save();if(rung>0)c.translate(sin(t*90)*3.2*rung,sin(t*71)*2*rung);
+  c.save();if(rung>0){const r=rung*rung*(G.Q38Rung?.he??1);c.translate(sin(t*46)*3.2*r,sin(t*39)*2*r)}
   c.fillStyle='#030805';c.fillRect(-20,-20,1000,H+40);
   // chợ còn đó, nhưng hắn chỉ thấy lờ mờ
   const im1=tranh('market'),im2=tranh('pho'),k=max(960/1600,H/900),w=1600*k,h=900*k;
