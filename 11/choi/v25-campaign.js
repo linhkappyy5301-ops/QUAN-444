@@ -190,7 +190,7 @@ function island(){
  // Vụ mất Bà Tư không dùng chuỗi đợi ghe của dị bản cũ.
  if(s.gate&&has('chosen')&&!first()&&clock.read().turn>=42&&!s.invited){
     s.invited=true;save()
-    message('Tín hiệu từ Mắt Xanh',s.copy?'Mắt Xanh đang đợi':'Bản sao QUÁI! lêDUY',s.copy?'Còn một cuộc thương lượng cuối cùng.':'Nó đã học cách Duy đánh. Cả đội phải đi cùng nhau.',s.copy?'Ra cổng':'Gặp bản sao',choose,'Để sau')
+    message('Tín hiệu từ Mắt Xanh',s.copy?'Mắt Xanh đang đợi':'Bản sao <span style="text-transform:none">QUÁI! lêDUY</span>',s.copy?'Còn một cuộc thương lượng cuối cùng.':'Nó đã học cách Duy đánh. Cả đội phải đi cùng nhau.',s.copy?'Ra cổng':'Gặp bản sao',choose,'Để sau')
  }
 }
 function deadline(){
