@@ -1231,7 +1231,7 @@ function actor(kind,p,h,dir,action='idle',u=0,lev=0,index=0){
 // Use Quận 444's selected character, costume and joint rigs. World-space
 // distance drives the same heel cycle in both the body and its reflection.
 // Q73Rig applies the individual Epic ratio to the 136-unit street camera.
-const streetHeight=i=>[136,127,131,136,139,136,136,136,136,136][i]??128;
+const streetHeight=i=>[136,132,130,136,139,136,136,136,136,136][i]??128;
 function drawLeader(c,kind,x,y,h,dir,tick,action){
  const i=hero.id??0, skins=window.Q444Skins;
  const skin=([skins?.current,skins?.currentDung,skins?.currentLinh][i]||'original');
@@ -1428,7 +1428,7 @@ function frontage(b){
   for(let i=0;i<guests;i++){
    const x=i?96:-14;
    oval(x,8,20,4,'#110b08ad');
-   window.V10Residents?.draw(c,x,8,92,i+(id==='cafe'?8:12),t,false,i?-1:1);
+   window.V10Residents?.draw(c,x,8,108,i+(id==='cafe'?8:12),t,false,i?-1:1);
   }
   if(streetProps[1].naturalWidth)c.drawImage(streetProps[1],12,-27,66,47);
   for(let i=0;i<3;i++){
@@ -1727,7 +1727,7 @@ function frame(state,dt){
    if(p.x< -120||p.x>W+120||Math.abs(x-hero.x)<115||Math.abs(x-g.shipJam)<165&&g.shipJam!=null)continue
    c.save();c.translate(p.x,p.y);c.scale(side*p.k,p.k)
    if(!window.QBikeArt444?.civilian?.(c,{index:j%2,t,speed:1})){
-    window.V10Residents?.draw(c,-3,-20,87,21+j,t,false,1,'ngoi')
+    window.V10Residents?.draw(c,-3,-20,100,21+j,t,false,1,'ngoi')
     c.drawImage(streetProps[5],-56,-71,112,72)
    }
    c.restore()
