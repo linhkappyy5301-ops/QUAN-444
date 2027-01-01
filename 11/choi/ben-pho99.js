@@ -1717,8 +1717,10 @@ function frame(state,dt){
   if(g.pet444){const n=g.pet444;list.push({kind:'pet444',petID,x:n.x,z:n.y,dir:n.dir,running:n.moving,h:streetHeight(hero.id)})}
  }else g.pet444=null;
 
+ window.QHem1479?.join(list,g,{project,W,H,dt,reduce});
  list.sort((a,b)=>a.z-b.z);
  for(const a of list){
+  if(a.hem){a.hem(c,a,t);continue}
   const p=project(a.x,a.z);
   if(a.kind==='lead'&&g.longMount&&window.Q444LongMachDraft?.drawMount(c,p,a.h*p.k,a.dir,a.running,t))continue;
   if(a.kind==='lead'&&g.ride&&drawRide(p,a.h*p.k,g.ride.index))continue;
