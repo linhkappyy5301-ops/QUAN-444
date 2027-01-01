@@ -7,7 +7,7 @@
 const G=globalThis,{sin,cos,min,max,abs,PI,exp}=Math,U=132,GATE=282,TAY=122;
 const kep=(v,a=0,b=1)=>max(a,min(b,v)),em=v=>{v=kep(v);return v*v*(3-2*v)};
 const TEN={tu:'Bà Tư',nho:'Đứa nhỏ',duy:'QUÁI! lêDUY',linh:'Phương Linh',dung:'Anh Dũng',boss:'Bảy Móc'};
-const CAO={duy:1,dung:.95,linh:.965,tu:.9,nho:.6,boss:1.55};
+const CAO={duy:1,dung:.971,linh:.959,tu:.9,nho:.6,boss:1.55};
 // Phối cảnh: càng sâu càng nhỏ và càng cao trên khung.
 const nho=d=>1/(1+1.08*d),len=d=>1.45*(1-nho(d));
 

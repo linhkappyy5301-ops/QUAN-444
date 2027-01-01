@@ -114,8 +114,8 @@
   for(const b of escorts)add(b.x,b.y,()=>{
    const [x,y]=pr(b.x,b.y);
    shadow3(b.x,b.y,14);
-   G.V10Residents.draw(ctx,Math.round(x),Math.round(y),56,b.index,t,b.moving,b.face,b.pose?'attack':b.moving?'walk':'idle');
-   ctx.save();ctx.translate(x,y-66);ctx.fillStyle=squad[b.id][0];ctx.strokeStyle='#1c1715';ctx.lineWidth=1.5;
+   G.V10Residents.draw(ctx,Math.round(x),Math.round(y),70,b.index,t,b.moving,b.face,b.pose?'attack':b.moving?'walk':'idle');
+   ctx.save();ctx.translate(x,y-80);ctx.fillStyle=squad[b.id][0];ctx.strokeStyle='#1c1715';ctx.lineWidth=1.5;
    ctx.beginPath();ctx.moveTo(0,5);ctx.lineTo(-5,1);ctx.lineTo(-5,-5);ctx.lineTo(5,-5);ctx.lineTo(5,1);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
   });
   for(const q of shots){
