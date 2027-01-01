@@ -848,6 +848,7 @@ body.u4touch #a5mem{top:30%}
 .a5gradeR .mark444 summary::before{content:"";display:inline-block;width:.42em;height:.42em;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-.05em) rotate(45deg);margin:0 .52em 0 .1em}
 .a5gradeR .mark444[open] summary::before{transform:translateY(-.18em) rotate(135deg)}
 .a5gradeR .mark444 span{display:block;margin-bottom:.25em}
+body:is(.rung0,.rung1) :is(.a5title b,.a5big){animation:none}
 
 
 .b4card{position:absolute;left:50%;top:19%;transform:translate(-50%,-8px) skewX(-6deg);z-index:6;pointer-events:none;opacity:0;
@@ -901,6 +902,7 @@ min-height:74px;padding:7px 8px;background:#191416;border:1px solid #4a3d36;bord
 .n4grp{flex-basis:100%;font-weight:700;font-size:11px;letter-spacing:.12em;color:#b9ab8c;margin-top:4px}
 .n4chip.n4bai{border-style:dashed}
 @media (prefers-reduced-motion:reduce){.b4card,.b4card.on{transition:none}.b4card.boss b{animation:none}.b4trk:not(.lock):hover .b4vin{animation:none}}
+body:is(.rung0,.rung1) .b4card.boss b{animation:none}
 
 
 .mnStage .mnDiThe{position:absolute;inset:0;z-index:3;pointer-events:none}
