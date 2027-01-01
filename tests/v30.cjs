@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
+const type={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav'};
 const srv=http.createServer((q,r)=>{
  const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));
  fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':type[path.extname(f)]||'application/octet-stream'});r.end(e?'':d)});
@@ -27,55 +27,31 @@ const srv=http.createServer((q,r)=>{
   },[work,extra]);
   await open();
 
-  // Mini game: thắng được ở mọi hạng, trả công dưới kèo săn hạng A.
-  const wins=[0,1,3,6,10,15,21],pay={};
-  for(const level of [0,2,4,6])for(const job of [0,2,3]){
-   await life([wins[level],0,wins[level],wins[level]]);await open();
-   await p.evaluate(()=>{Q30Coach.seen;Q72Life.open(true)});await p.waitForTimeout(500);
-   await p.evaluate(()=>{for(let k=0;k<4;k++)document.querySelectorAll('dialog[open]:not(#life72)').forEach(d=>d.close())});
-   const r=await p.evaluate(async job=>{
-    const q=s=>document.querySelector('#life72 '+s),wait=ms=>new Promise(r=>setTimeout(r,ms));
-    q('[data-life=jobs23],[data-life=crew]')?.click();await wait(80);q('[data-life="viec-'+job+'"]').click();await wait(120);
-    const rank=q('.rank86').textContent,before=LD.coins;
-    for(let k=0;k<900&&!q('[data-work=finish]')&&q('.viec79:not(.thua30)');k++){
-     if(job===0){
-      // Chạm đúng quái để khóa nét khi còn lượt, tự canh khung ở hạng cao.
-      q('.lens79 [data-work=aim]').click();
-      if(!q('.lens79[data-focus=sharp]'))throw Error('Không canh được tâm ảnh hạng '+rank);
-      q('[data-work=snap]').click();
-      if(document.querySelectorAll('#life72 .roll79 .print143 svg').length!==k+1)throw Error('Thiếu ảnh đúng tâm hạng '+rank);
-      await wait(12);
-     }else if(job===2){
-      const give=q('[data-work=deliver]');if(!give.disabled){give.click();await wait(10);continue}
-      // Tính đường độc lập, ghé ô lửa trước khi tới khách. Mũi tên phải chỉ một đường ngắn nhất.
-      const road=q('.road79'),t=[...road.querySelectorAll('button[data-work]')],cols=+getComputedStyle(road).getPropertyValue('--cols86');
-      const find=cls=>t.findIndex(b=>b.classList.contains(cls)),at=find('at79'),goal=find('to79'),fire=find('fuel143'),n=find('hint143');
-      const to=fire<0?goal:fire,blocked=i=>t[i].classList.contains('block143')||(fire>=0&&i===goal);
-      const D=[],Q=[to];D[to]=0;
-      for(const i of Q)for(const j of [i-cols,i+cols,i%cols?i-1:-1,i%cols<cols-1?i+1:-1])if(j>=0&&j<t.length&&D[j]==null&&!blocked(j)){D[j]=D[i]+1;Q.push(j)}
-      if(!t[n]||t[n].disabled||D[n]!==D[at]-1)throw Error('Sai đường giao cơm hạng '+rank+' từ '+at+' đến '+to);
-      t[n].click();await wait(8);
-     }else{
-      const want=q('.flyer79 b').textContent,M={'Sạp vải':/lụa|áo dài/i,'Sạp đá':/thạch anh|đá quý/i,'Sạp băng':/nhạc/i,'Tiệm sửa xe':/bánh xe|lốp/i,'Quán ốc':/ốc/i,'Xe bánh mì':/bánh mì|đặc biệt/i};
-      [...document.querySelectorAll('#life72 .walk79 button')].find(b=>M[want].test(b.querySelector('b').textContent)).click();await wait(20);
-     }
-    }
-    const grade=q('.viec79')?.dataset.grade30,f=q('[data-work=finish]');if(!f)return {rank,fail:q('.status79')?.textContent};
-    f.click();await wait(150);return {rank,grade,gain:LD.coins-before,next:!!q('[data-life=hunt30]'),again:!!q('[data-life^=viec-]'),screen:q('[data-screen]')?.dataset.screen};
-   },job);
-   assert.equal(r.rank,'FEDCBAS'[level],'hạng việc '+JSON.stringify(r));assert(r.grade,'xong việc '+job+' '+JSON.stringify(r));
-   assert(r.gain>0&&r.gain<20000,'công dưới kèo A '+r.gain);assert(r.next&&r.again,'có nút làm tiếp '+JSON.stringify(r));
-   pay[job+r.rank]=r.gain+r.grade;
+  // Việc lẻ. Từ 14.4.1 bốn trò ô vuông trên đảo được thay bằng bốn việc thật, vào từ "Kiếm việc làm" ở màn đầu.
+  // Vì vậy phần chơi thử từng hạng của trò cũ không còn chỗ để kiểm. Vẫn giữ: việc nào cũng vào được, về lại được,
+  // mở xem không mất lượt hay tiền, và ngoài đảo không còn lối dẫn vào trò cũ.
+  await life([21,21,21,21]);await open();
+  const vi=()=>p.evaluate(()=>[LD.coins,LD.crystals,Q72Life.read().slot]);
+  const ban=()=>p.waitForFunction(()=>document.querySelector('#jobsDesk444')&&!document.querySelector('#jobsDesk444').closest('[data-launching=true]')&&mode==='work444',null,{timeout:20000});
+  const giaiTan=()=>p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu()});
+  await giaiTan();let truoc=await vi();
+  await p.locator('#jobsTitle444').click();await ban();
+  assert.deepEqual(await p.locator('#jobsDesk444 .mission60').evaluateAll(a=>a.map(b=>b.dataset.kind87)),['fish','ship','photo','mine']);
+  // Chưa có xe thì nói rõ cần gì và chỉ chỗ mua, không đứng im.
+  await p.locator('#jobTitle444ship').click();await p.locator('#deliveryNeedBike1460 [data-bike-garage1460]').waitFor({state:'visible'});
+  await p.locator('#deliveryNeedBike1460 [data-bike-back1460]').click();await ban();
+  assert.deepEqual(await vi(),truoc);
+  assert.equal(await p.evaluate(()=>{LD.coins+=QBike99.price();return QBike99.buy(QBike99.price())}),'ok');truoc=await vi();
+  for(const [job,man] of [['fish','#ben444'],['ship','#shipperReview444'],['photo','#photoReview444'],['mine','#pumpReview444']]){
+   await p.locator('#jobTitle444'+job).click();
+   await p.locator(man).waitFor({state:'visible',timeout:30000});await p.waitForTimeout(700);
+   await p.keyboard.press('Escape');
+   try{await ban()}catch{throw Error('Không về được bàn việc từ '+job+' '+await p.evaluate(()=>mode+' '+[...document.querySelectorAll('dialog[open]')].map(d=>d.id)))}
   }
-  console.log('công việc lẻ',JSON.stringify(pay));
-
-  // Hết giờ thì cho làm lại, công giảm. Hạ hạng được.
-  await life([0,0,0,21]);await open();await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());Q72Life.open(true)});await p.waitForTimeout(300);
-  const late=await p.evaluate(async()=>{const q=s=>document.querySelector('#life72 '+s),wait=ms=>new Promise(r=>setTimeout(r,ms));
-   q('[data-life=jobs23],[data-life=crew]').click();await wait(60);q('[data-life="viec-3"]').click();await wait(60);q('[data-work=rank-down]').click();await wait(60);const rank=q('.rank86').textContent;
-   for(let k=0;k<40&&!q('.thua30');k++){const w=q('.flyer79 b').textContent,wrong=[...document.querySelectorAll('#life72 .walk79 button')].find(b=>!(/lụa|áo dài/i.test(b.textContent)&&w==='Sạp vải')&&!(/ốc/i.test(b.textContent)&&w==='Quán ốc')&&!(/nhạc/i.test(b.textContent)&&w==='Sạp băng')&&!(/thạch|đá quý/i.test(b.textContent)&&w==='Sạp đá')&&!(/lốp|bánh xe/i.test(b.textContent)&&w==='Tiệm sửa xe')&&!(/bánh mì|đặc biệt/i.test(b.textContent)&&w==='Xe bánh mì'));wrong.click();await wait(15)}
-   return [rank,q('.status79').textContent,!!q('[data-work=again]')]});
-  assert.equal(late[0],'A');assert(/Hết giờ/.test(late[1])&&late[2],late.join());
+  assert.deepEqual(await vi(),truoc,'mở xem việc không mất tiền, tiêu bản hay lượt');
+  await giaiTan();await p.evaluate(()=>{Q72Life.open(true)});await p.waitForTimeout(500);
+  assert.equal(await p.evaluate(()=>{document.querySelectorAll('dialog[open]:not(#life72)').forEach(d=>d.close());document.querySelector('#life72 [data-life=jobs23]').click();return document.querySelectorAll('#life72 [data-life^=viec-]').length}),0,'không còn lối vào trò cũ');
+  console.log('bốn việc lẻ: vào, về, không mất gì ✓');
 
   // Kèo tiếp: hết kèo → N → vào thẳng trận mới, đúng một buổi.
   await life([0,0,0,0]);await open();
@@ -85,7 +61,9 @@ const srv=http.createServer((q,r)=>{
   for(let n=1;n<=3;n++){
    await p.evaluate(()=>{const g=ldReady;ldReady=()=>true;ldComplete(true);ldReady=g});await p.waitForTimeout(700);
    for(let i=0;i<6;i++){if(!await p.evaluate(()=>!!document.querySelector('dialog[open]')))break;await p.keyboard.press('Escape');await p.waitForTimeout(700)}
-   const [text,old]=await p.evaluate(()=>[document.getElementById('next30')?.innerText,ldContract.id]);assert(/tiếp/i.test(text),'nút kèo tiếp '+text);
+   // Nút ghi thẳng tên kèo, công và số buổi; câu "Kèo tiếp" nằm trong nhãn đọc màn hình.
+   const [text,label,title,old]=await p.evaluate(()=>{const b=document.getElementById('next30');return [b?.innerText||'',b?.getAttribute('aria-label')||'',b?.title.replace(/ · 1 buổi$/,'')||'',ldContract.id]});
+   assert(title&&text.toLowerCase().includes(title.toLowerCase())&&/1 buổi · \+/i.test(text)&&/^Kèo tiếp: /.test(label),'nút kèo tiếp '+[text,label,title]);
    await p.keyboard.press('n');await play();
    const [slot,id,sau]=await p.evaluate(()=>[Q72Life.read().slot,ldContract.id,!!document.querySelector('#sau106')]);
    assert.equal(slot,n+1);assert.notEqual(id,old);assert(!sau);

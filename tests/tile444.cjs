@@ -10,7 +10,15 @@ const rooms=[[0,1,2],[8],[6,3],[7],[9],[4],[5]];
 const scale=[1,167/172,165/172,.977,.988,1,.70,180/172,164/172,200/172];
 const {normal,heights}=require('./tile444-1421.json');
 const manifest=require('../11/choi/portraits1421/manifest.json');
+// 14.4.1: Lâm Di Khang dùng bộ hình V3 riêng, không còn nằm trong portraits1421.
+const khangV3=[
+ {key:'khang',id:4,evolved:false,source:'assets/khang-v3/original-stand.webp',source_sha256:'392397876bf4bdd62814e916185bed54837055cd05b4993ab8e4cff2189a7b28',
+  icon:'assets/khang-v3/original-icon.webp',sha256:'86625ae23b2ee0adf9094eb99fff6b3cd491ab4cacdb17f25828ceb6a143a471'},
+ {key:'khang-evo',id:4,evolved:true,source:'assets/khang-v3/original-evo-stand.webp',source_sha256:'cada98895f20365927143dc8f5b8271c15839f12a4a6b059d6ebe3e1148e2ab0',
+  icon:'assets/khang-v3/original-evo-icon.webp',sha256:'84e9e407cbff7ae98259b968e8ae6ee7b7e5c52a62933ed05ccecef193844f19'}];
+const iconOf=e=>e.icon||'portraits1421/'+e.key+'.webp';
 function model(i,evo=false){
+ if(i===4)return khangV3[+evo];
  const key=evo?(i===8?'an':normal[i]+'-evo'):normal[i];
  const entry=manifest.entries.find(e=>e.key===key);
  assert.ok(entry&&entry.id===i&&entry.evolved===evo,'Sai mã hoặc dạng '+key);
@@ -20,7 +28,7 @@ function verifyArt(){
  assert.equal(manifest.entries.length,20);
  for(const i of normal.keys())for(const evo of [false,true]){
   const e=model(i,evo);
-  for(const [file,digest] of [[e.source,e.source_sha256],['portraits1421/'+e.key+'.webp',e.sha256]]){
+  for(const [file,digest] of [[e.source,e.source_sha256],[iconOf(e),e.sha256]]){
    const bytes=fs.readFileSync(path.join(root,'choi',file));
    assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,'Khác ảnh đã duyệt '+file);
   }
@@ -128,8 +136,8 @@ async function check(p){
   }
   if(out)fs.writeFileSync(path.join(out,'tile444-combat.json'),JSON.stringify(rows,null,2));
  }
- async function face(sel,key){
-  await p.locator(sel).evaluate(measure,{src:'portraits1421/'+key+'.webp',face:true});
+ async function face(sel,i,evo=false){
+  await p.locator(sel).evaluate(measure,{src:iconOf(model(i,evo)),face:true});
  }
  async function body(sel,area,i,evo=false){
   const {source,key}=model(i,evo),label=area+' · '+key;
@@ -187,11 +195,11 @@ async function check(p){
    const card='#pick'+i;
    await p.locator(card).click();
    assert.equal(await p.locator('#stage72').getAttribute('data-id1392'),String(i));
-   await face(card+' img',normal[i]);
+   await face(card+' img',i);
    const a=await body('#figure72','select',i);
    await p.locator('#form72').click();
    assert.equal(await p.locator('#form72').getAttribute('aria-pressed'),'true');
-   await face(card+' img',i===8?'an':normal[i]);
+   await face(card+' img',i,i===8);
    const b=await body('#figure72','select',i,true);
    // Preserve full wings and equipment. Report large changes in apparent
    // size separately so an intact but tiny wide pose isn't silently approved.
@@ -212,7 +220,7 @@ async function check(p){
    const btn='#doi75 [data-hero="'+i+'"]';
    await p.locator(btn).click();
    assert.equal(await p.locator('#doi75Figure').getAttribute('data-lead'),String(i));
-   await face(btn+' canvas[data-face]',normal[i]);
+   await face(btn+' canvas[data-face]',i);
    await body('#doi75Figure','team',i);
   }
  }

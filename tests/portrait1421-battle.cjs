@@ -19,7 +19,7 @@ try{
   await p.evaluate(([i,form])=>{active=i;chosen=i;over=form?8:0;player.inv=99;Q75.main=i;LD.roster75.bench=[(i+1)%10,(i+2)%10];u4RenderHUD()},[i,form]);
   await p.waitForFunction(([i,form])=>{const e=document.querySelector('#u4faceImg');return e?.complete&&e.naturalWidth&&e.getAttribute('src')===QPortrait1421.icon(i,form)},[i,form],{timeout:15000});
   const v=await p.evaluate(()=>{const e=document.querySelector('#u4faceImg'),c=document.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const p=c.getContext('2d');p.drawImage(e,0,0);const a=p.getImageData(0,0,c.width,c.height).data;let clear=0;for(let i=3;i<a.length;i+=4)if(a[i]<8)clear++;return {src:e.getAttribute('src'),clear:clear/(c.width*c.height),name:document.getElementById('u4name').textContent,supports:[...document.querySelectorAll('#u4sup0 img,#u4sup1 img')].map(x=>x.getAttribute('src'))}});
-  assert.ok(v.clear>.1&&v.supports.every(x=>x?.includes('portraits1421/')),JSON.stringify(v));evidence.push(v);
+  assert.ok(v.clear>.1&&v.supports.every(x=>/portraits1421\/|khang-v3\/original(-evo)?-icon\.webp/.test(x||'')),JSON.stringify(v));evidence.push(v);
   if(out&&[0,5,8].includes(i))await p.screenshot({path:path.join(out,'battle-'+i+'-'+Number(form)+'.png')});
  }
  await p.evaluate(()=>{active=chosen=0;over=0;player.inv=99;charge=100;combatHits=4;u4RenderHUD()});

@@ -31,9 +31,11 @@ async function test(p,url,mobile){
   for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();
   Q72Life.open(true);
  });
- await tap('#life72 button.mission72');await p.waitForSelector('#eye104[open] #prep104:not([hidden])');
- assert.equal(await p.locator('[data-kit=gear]').count(),0);
- await tap('#go104');await tap('#sau106 .skip106');await p.waitForSelector(ticket);
+ // 14.4.1: hồ sơ cũ gặp bảng giới thiệu một lần, đóng bằng nút thật rồi không hiện lại.
+ // Săn quái mở thẳng bảng kèo, không còn màn chuẩn bị và cuộc gọi ở giữa.
+ await p.waitForSelector('#new444[open]');await tap('#new444 .new444skip');await p.waitForSelector('#new444',{state:'detached'});
+ await tap('#life72 button.mission72');await p.waitForSelector(ticket);
+ assert.equal(await p.locator('[data-kit=gear],#new444,#eye104[open],#sau106').count(),0);
  const start=await p.evaluate(state),cards=await p.evaluate(hand);
  assert.equal(cards.length,3);assert.ok(start.items.includes('armor'));
  await tap(ticket);await p.waitForSelector('#doi75[open]');await p.waitForTimeout(200);

@@ -2,6 +2,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),http
 const root=path.resolve(__dirname,'..'),out=process.env.PREVIEW_DIR&&path.resolve(process.env.PREVIEW_DIR),screens=(process.env.SIZES||'390x844,320x568,844x390,1280x720').split(',').map(s=>s.split('x').map(Number));if(out)fs.mkdirSync(out,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.mp3':'audio/mpeg','.wav':'audio/wav','.svg':'image/svg+xml','.json':'application/json'};const srv=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'http://localhost').pathname);if(p.endsWith('/'))p+='index.html';fs.readFile(root+p,(e,d)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(p)]||'application/octet-stream'});r.end(e?'':d)})});
 const pause=ms=>new Promise(r=>setTimeout(r,ms));let base;
+// 14.4.1: Lâm Di Khang dùng bộ vẽ V3 riêng, mọi người khác dùng portraits1421.
+const KHUNG=/portraits1421\/|khang-v3\/original(-evo)?-icon\.webp/;
 async function click(p,sel){await p.locator(sel).first().click({timeout:15000})}
 async function ready(p){await p.waitForFunction(()=>window.Q75&&window.Q72Life&&window.Q30Coach&&window.Q77Acc?.account,null,{timeout:70000});await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();Q98Save.local.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}))});await p.reload();await p.waitForFunction(()=>window.Q75&&window.Q72Life&&window.Q30Coach&&window.Q77Acc?.account,null,{timeout:70000});await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu()});await pause(900);for(let k=0;k<8;k++){if(await p.locator('#gift11[open]').isVisible()){await p.locator('#gift11[open] button').filter({hasText:/Bộ tiếp theo|Tiếp tục/}).click();await pause(500)}else break}}
 async function hq(p){for(let k=0;k<8;k++){try{await p.locator('#start').click({timeout:2500});break}catch(e){if(await p.locator('#gift11[open]').isVisible()){await p.locator('#gift11[open] button').filter({hasText:/Bộ tiếp theo|Tiếp tục/}).click();await pause(800)}else throw e}}await p.waitForSelector('#life72[open]');if(await p.locator('#chi30 [data-c30=off]').isVisible())await click(p,'#chi30 [data-c30=off]');await p.waitForSelector('#life72 [data-life=hq]',{state:'visible'});await click(p,'#life72 [data-life=hq]');await p.waitForSelector('#hqMissions');await click(p,'#hqMissions');await p.waitForSelector('#stage72')}
@@ -28,13 +30,13 @@ await p.goto(base);await ready(p);await hq(p);await snap(p,pre+'fresh');await se
 await click(p,'#backSelect');await p.evaluate(()=>{for(let i=0;i<10;i++)if(!LD.roster75.joined.includes(i))LD.roster75.joined.push(i);LD.roster75.main=5;LD.roster75.bench=[6,2];ldSave()});
 await ready(p);await hq(p);const measures=[];
 for(let i=0;i<10;i++){await select(p,i);await snap(p,pre+'select-'+i);const a=await painted(p);await click(p,'#form72');await snap(p,pre+'evolved-'+i);const z=await painted(p);await click(p,'#form72');
- for(const icon of [...a.icons,...a.supports,...z.icons,...z.supports]){assert.ok(icon.clear>.1&&icon.topClear.every(v=>v<8),'Opaque legacy tile: '+JSON.stringify(icon));assert.match(icon.src,/portraits1421\//)}
+ for(const icon of [...a.icons,...a.supports,...z.icons,...z.supports]){assert.ok(icon.clear>.1&&icon.topClear.every(v=>v<8),'Opaque legacy tile: '+JSON.stringify(icon));assert.match(icon.src,KHUNG)}
  assert.ok(a.body.clear>.07&&z.body.clear>.07,'Opaque/non-body pose '+i);assert.ok(a.body.height>=30&&z.body.height>=25,'Blank character '+i);
  if(i===0){assert.ok(z.body.height>=a.body.height*.97,'Quái form must not be miniature '+JSON.stringify({a:a.body,z:z.body}));assert.ok(Math.abs(a.body.foot-z.body.foot)<=3,'Quái same feet baseline')}
  if(i===8){assert.match(a.icons[0].src,/u-nhi/);assert.match(z.icons[0].src,/an.webp/);assert.match(await p.locator('#pick8 strong').innerText(),/U Nhi/)}
  measures.push({id:i,normal:a.body,evolved:z.body,icons:a.icons,supports:a.supports})
 }
-const iconSizes=measures.flatMap(v=>v.icons.filter(q=>q.src.includes('portraits1421')).map(q=>q.frame[0]));
+const iconSizes=measures.flatMap(v=>v.icons.filter(q=>KHUNG.test(q.src)).map(q=>q.frame[0]));
 assert.ok(Math.max(...iconSizes)-Math.min(...iconSizes)<=3,'Region icon frame sizes differ '+JSON.stringify(iconSizes));
 const cardSizes=measures.flatMap(m=>m.icons.map(q=>q.card));for(const j of [0,1]){const values=cardSizes.map(x=>x[j]);assert.ok(Math.max(...values)-Math.min(...values)<=3,'Region card sizes differ '+JSON.stringify(cardSizes))}
 if(out)fs.writeFileSync(path.join(out,pre+'measures.json'),JSON.stringify(measures,null,2));

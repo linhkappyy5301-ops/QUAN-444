@@ -9,10 +9,18 @@ const srv=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.ur
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const errors=[];
  const context=async(viewport)=>{const c=await b.newContext({viewport,reducedMotion:'reduce'});const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&!/favicon/.test(r.url()))errors.push(r.status()+' '+r.url())});return {p,c}};
- const open=async p=>{await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.Q25Campaign&&window.Q11&&window.Q36Canh&&window.Q30Coach,null,{timeout:60000});await p.waitForTimeout(500);assert.match(await p.title(),/14\.6\.0/);};
+ const open=async p=>{await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.Q25Campaign&&window.Q11&&window.Q36Canh&&window.Q30Coach,null,{timeout:60000});await p.waitForTimeout(500);assert.equal(await p.title(),require('./ban-nay.cjs').title);};
  const seed=async(p,extra={})=>{await p.evaluate(extra=>{Q25Campaign.start();const L=Q98Save.local,s=JSON.parse(L.getItem('qt444-mvs25'));Object.assign(s,{started:true,seen:['weeks','heart','star','argue','hien'],fell:true,round:40,visit:40,next:999,gate:false,picks:[],won:false,final:0,pending:'',copy:false},extra);L.setItem('qt444-mvs25',JSON.stringify(s));L.setItem('qt444-q25-clock-v1',JSON.stringify({v:1,turn:44,prior:44,rewinds:0,finished:false,reason:'',last:44,reset:-1}));LD.upgrades[0]=4;ldSave();},extra);await open(p)};
  const st=p=>p.evaluate(()=>JSON.parse(Q98Save.local.getItem('qt444-mvs25')));
  const frame=async(p,word)=>{let f;for(let i=0;i<450&&!f;i++){f=p.frames().find(f=>f.url().includes(word));if(!f)await p.waitForTimeout(100)}assert(f,word);return f};
+ // 14.7.6: trận Mắt Xanh chạy trên đấu trường chính trong ban-sao.html. Hạ trùm bằng đòn thật để đi qua đúng đường báo thắng.
+ const hamatxanh=async p=>{
+  const f=await frame(p,'ban-sao.html');
+  await p.waitForFunction(()=>document.querySelector('#story25 iframe')?.q11stage==='mx-native'&&document.querySelector('#story25 [data-escape]')?.hidden,null,{timeout:60000});
+  assert.match(await f.evaluate(()=>boss.name),/MẮT XANH/i);
+  for(let i=0;i<60&&!f.isDetached();i++){await f.evaluate(()=>{player.inv=99;for(let k=0;k<25;k++)if(boss&&!boss.dead)hitBoss(100000)}).catch(()=>{});await p.waitForTimeout(400)}
+  await p.waitForFunction(()=>!document.querySelector('#story25 iframe'),null,{timeout:20000});
+ };
  const skipLines=async(p,id)=>{await p.waitForFunction(id=>Q25Lines.active===id,id,{timeout:30000});await p.locator('#q25lines [data-q25=skip]').click();await p.waitForFunction(()=>!Q25Lines.active,null,{timeout:30000})};
  try{
   const fresh=await context({width:390,height:844});await open(fresh.p);await fresh.p.evaluate(()=>Q14Story.begin(()=>{}));await fresh.p.waitForFunction(()=>Q25Lines.active==='boat',null,{timeout:25000});assert.equal(await fresh.p.evaluate(()=>Q36Canh.active),false);await fresh.p.locator('#q25lines [data-q25=skip]').click();await fresh.p.waitForFunction(()=>Q25Campaign.started(),null,{timeout:25000});await fresh.c.close();console.log('PASS fresh portrait: direct opening and skip');
@@ -32,13 +40,13 @@ const srv=http.createServer((q,r)=>{let p=path.join(root,decodeURIComponent(q.ur
   await f.evaluate(()=>Q33Diban.end(true));await f.waitForFunction(()=>Q31Bong.active,null,{timeout:20000});await f.locator('#bong31 .qua').click();await p.waitForFunction(()=>Q25Campaign.copyDone(),null,{timeout:30000});
   assert.equal(await p.evaluate(()=>JSON.stringify([LD.coins,LD.crystals,LD.completed,LD.upgrades])),wallet);assert.equal((await st(p)).copy,true);await p.locator('#story25 button').filter({hasText:'Nghe Mắt Xanh'}).click();
   await p.waitForFunction(()=>Q25Lines.active==='choice',null,{timeout:30000});for(let i=0;i<20;i++){if(await p.locator('#q25lines [data-q25=rush]').isVisible())break;await p.locator('#q25lines [data-q25=next]').click();}
-  await p.locator('#q25lines [data-q25=hold]').click();let m=await frame(p,'mx/index.html');await m.waitForLoadState('domcontentloaded');await m.evaluate(()=>parent.postMessage({channel:'mat-xanh',type:'settled',won:true},'*'));await p.waitForFunction(()=>JSON.parse(Q98Save.local.getItem('qt444-mvs25')).picks.includes('hold'),null,{timeout:30000});assert((await st(p)).picks.includes('hold'));console.log('PASS copy actual current world, loss/retry/win, isolated wallet, Mắt Xanh launched and hold recorded');
+  await p.locator('#q25lines [data-q25=hold]').click();await hamatxanh(p);await p.waitForFunction(()=>JSON.parse(Q98Save.local.getItem('qt444-mvs25')).picks.includes('hold'),null,{timeout:30000});assert((await st(p)).picks.includes('hold'));console.log('PASS copy actual current world, loss/retry/win, isolated wallet, Mắt Xanh launched and hold recorded');
   await skipLines(p,'hold');await p.locator('#story25 button').filter({hasText:'Thử nhánh còn lại'}).click();
   await p.waitForFunction(()=>Q25Lines.active==='choice',null,{timeout:30000});for(let i=0;i<20;i++){if(await p.locator('#q25lines [data-q25=rush]').isVisible())break;await p.locator('#q25lines [data-q25=next]').click();}
-  await p.locator('#q25lines [data-q25=rush]').click();m=await frame(p,'mx/index.html');await m.waitForLoadState('domcontentloaded');await m.evaluate(()=>parent.postMessage({channel:'mat-xanh',type:'settled',won:true},'*'));await p.waitForFunction(()=>JSON.parse(Q98Save.local.getItem('qt444-mvs25')).picks.includes('rush'),null,{timeout:30000});
+  await p.locator('#q25lines [data-q25=rush]').click();await hamatxanh(p);await p.waitForFunction(()=>JSON.parse(Q98Save.local.getItem('qt444-mvs25')).picks.includes('rush'),null,{timeout:30000});
   await skipLines(p,'rush');assert.equal(await p.evaluate(()=>Q25Awards.collection().full),false,'true ending no longer needs all 21 skins');
   await p.locator('#story25 button').filter({hasText:'Về nhà'}).click();await skipLines(p,'return');
-  m=await frame(p,'mx/index.html');await m.waitForLoadState('domcontentloaded');await m.evaluate(()=>parent.postMessage({channel:'mat-xanh',type:'settled',won:true},'*'));await p.waitForFunction(()=>Q25Campaign.owned(),null,{timeout:30000});
+  await hamatxanh(p);await p.waitForFunction(()=>Q25Campaign.owned(),null,{timeout:30000});
   for(let i=0;i<4;i++){await p.waitForFunction(()=>!!Q36Canh.active,null,{timeout:30000});await p.locator('.canh36 [data-do=skip]').click();await p.waitForTimeout(250)}
   await p.waitForFunction(()=>Q25Lines.active==='credits',null,{timeout:30000});await p.locator('#q25lines [data-q25=continue]').click();await p.waitForFunction(()=>Q25Campaign.watched(),null,{timeout:30000});assert(await p.evaluate(()=>Q25Campaign.owned()&&Q25Campaign.watched()));console.log('PASS both choices and True Ending, Mắt Xanh unlock, no wardrobe grind or Ngày 29');
   await c.close();

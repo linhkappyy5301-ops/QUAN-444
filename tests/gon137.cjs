@@ -21,12 +21,15 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
     return raw.apply(this,arguments);
    };
   });
-  const goc='http://localhost:'+srv.address().port;let soFile=0;p.on('request',q=>{if(['script','stylesheet'].includes(q.resourceType()))soFile++});await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);
-  assert.ok(soFile<20,'số file code phải ít: '+soFile);
+  const goc='http://localhost:'+srv.address().port;const code=new Set(),demRoi=new Set(),dem=s=>q=>{if(['script','stylesheet'].includes(q.resourceType()))s.add(new URL(q.url()).pathname.split('/').pop())};p.on('request',dem(code));await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);
   const ten=()=>Object.getOwnPropertyNames(window).filter(k=>k!=='Q37'&&!/^\d+$/.test(k)).sort().join();
-  const gom=await p.evaluate(ten),roi=await(await b.newContext({viewport:{width:900,height:600}})).newPage();
+  const gom=await p.evaluate(ten),roi=await(await b.newContext({viewport:{width:900,height:600}})).newPage();roi.on('request',dem(demRoi));
   await roi.goto(goc+'/11/goc.html?khach=1');await roi.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});
   assert.equal(gom,await roi.evaluate(ten),'bản gom và bản rời phải có cùng các biến chung');
+  // Chỉ những file tự hỏi địa chỉ của mình mới được tải lẻ, còn lại phải nằm trong gói.
+  assert.deepEqual([...code].filter(f=>!/^gom-\d+\.(js|css)$/.test(f)).sort(),['district.js','generate.js','v10-preview.js','v35-tieng.js'],'file tải lẻ ngoài gói');
+  assert.ok([...code].filter(f=>f.endsWith('.js')).length<=7,'số file js phải ít');
+  assert.ok(code.size*10<=demRoi.size,'bản gom phải tải ít hơn bản rời ít nhất 10 lần: '+code.size+' / '+demRoi.size);
   // tấm nền phố: đổi khu vẫn là một tấm
   await roi.close();await p.bringToFront();
   const tam=await p.evaluate(async()=>{
@@ -54,6 +57,6 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
    await r.goto(goc+l);await r.waitForURL(/\/11\/(\?|$)/,{timeout:20000});assert.equal(await r.evaluate(()=>{const f=document.createElement('iframe');f.src='/11/choi/assets/duy-face.png';document.body.append(f);return new Promise(d=>f.onload=()=>d(f.contentWindow.localStorage.getItem('qt444-living-v1')))}),'{"coins":444}','hồ sơ cũ không được bị đụng tới');
    await y.close();
   }
-  assert.deepEqual(loi,[]);console.log('gon137: đạt, file code',soFile);
+  assert.deepEqual(loi,[]);console.log('gon137: đạt, file code',code.size,'/',demRoi.size);
  }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

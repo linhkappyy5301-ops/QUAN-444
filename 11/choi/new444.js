@@ -35,7 +35,7 @@
  // Route through the actual island's visible controls.
  const routes=[
   ['street99','VÀO PHỐ','Xây phố · cư dân · giao cơm','◈'],
-  ['ben444','BẾN HÀM CÁ','Câu cá và khám phá','≈'],
+  ['fishmap444','BẾN HÀM CÁ','Câu cá và khám phá','≈'],
   ['tbc144','TIÊU BẢN CHIẾN','Nuôi và ghép quái','▤'],
   ['dan144','LỐI VỀ','Tiếp cốt truyện','◎']
  ];

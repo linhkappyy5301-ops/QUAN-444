@@ -203,7 +203,7 @@ const ROUTES444=Object.freeze([
  ['street99','◈','Vào phố','Cư dân · xây phố'],
  ['forge','✦','Xưởng Sắt','Nâng cấp · luyện chiêu'],
  ['dan144','◎','Lối về','Tiếp cốt truyện'],
- ['ben444','≈','Bến Hàm Cá','Câu cá · khám phá']
+ ['fishmap444','≈','Bến Hàm Cá','Câu cá · khám phá']
 ]);
 const NAV444=new Set(['mission',...ROUTES444.map(r=>r[0])]);
 function nextHTML(){
