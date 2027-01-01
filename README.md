@@ -1,6 +1,12 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**15.0.2** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1502)
+**15.0.3** · [Chơi Quận 444](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1503)
+
+## 15.0.3 · Tiêu Bản Chiến
+
+- Vào **Đấu bài** ở menu chính. Chọn Duy, Linh hoặc Dũng để xem thẻ từ bộ đang dùng. Chọn bàn để đổi cảnh và dị thể đối thủ. Khi bật giảm chuyển động, sảnh hiện ảnh tĩnh.
+- Tiêu đề dùng Chữ Đề. Nút, tên bộ bài và hướng dẫn dùng Chữ Hẻm. Giữ mặt sân, vị trí các bình, luật và ví chung.
+- Kiểm tra bằng `bash tests/chay.sh tbc1503 vi1500 vi-so1500 check-font` cùng các bài `home444.cjs`, `kho.cjs`, `luat.cjs` trong `11/tieu-ban-chien/tests/`.
 
 ## 15.0.2 · Săn ảnh
 

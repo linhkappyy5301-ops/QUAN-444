@@ -43,7 +43,7 @@ const validTrial=/^[a-z0-9-]{1,48}$/i.test(routeParams.get('trial')||'');
 let volatile=routeParams.has('fresh')||window.top!==window||routeParams.has('trial')&&!validTrial;
 let trial=!volatile&&validTrial?routeParams.get('trial'):'';
 try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin){if(ref.searchParams.has('fresh')||ref.searchParams.has('trial')&&!/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))volatile=true;else if(!trial&&/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))trial=ref.searchParams.get('trial')}}}catch{}
-const island=()=>new URL('../index.html?v=1502'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
+const island=()=>new URL('../index.html?v=1503'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
 const back=()=>location.assign(island().href);
 function blocked(message){
  const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
@@ -103,6 +103,34 @@ const dauMan=(t,x='')=>`<div class="dau2"><button class="nho" data-di="chu" aria
 // oversized cards. The existing click routes own the actual game/save logic.
 let banChon444='ca-phe';
 const homeEsc444=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Mẫu xem trước, chỉ đọc bộ đang chọn. Không tạo trận, rút lá hay đụng ví.
+function table1503(deck,arena){
+ const unique=[...new Set((Array.isArray(deck.la)?deck.la:[]).filter(id=>THE[id]?.loai==='di'))];
+ if(!unique.length)return '';
+ const lead=({duy:'foe-vo',linh:'tre',dung:'nhan'})[deck.id];
+ const hero=unique.includes(lead)?lead:unique[0];
+ const rest=unique.filter(id=>id!==hero);
+ const hand=[rest[1]||rest[0]||hero,rest[0]||hero,hero];
+ const rival=({duy:'ret',linh:'guong',dung:'bat'})[arena.bo];
+ const art=(id,cls)=>IM(hinhCon(id),cls+(id==='foe-vo'?' turn1503':''));
+ const plate=side=>IM('khung/a-o-'+side+'.webp','socket1503');
+ const jar=(id,side)=>`<div class="jar1503 ${side}" style="--fluid:${MA[THE[id].he]}">
+  ${plate(side==='near1503'?'sang':'dich')}
+  <div class="glass1503">${IM('khung/be-day.webp','wall1503')}<div class="liquid1503"></div>
+   <div class="bubble1503"></div>${art(id,'sample1503')}${IM('khung/be-kinh.webp','wall1503')}${IM('khung/be-nap.webp','lid1503')}
+  </div></div>`;
+ return `<div class="table1503" data-table="${homeEsc444(arena.id)}" aria-hidden="true" style="--tone:${MA[THE[hero].he]}">
+  ${IM('ban/nen-'+arena.nen+'-ngang.webp','view1503')}
+  <div class="desk1503"><i></i></div>
+  <div class="pack1503">${IM('khung/lung-'+Do.lung+'.webp')}</div>
+  ${jar(rival,'far1503')}${jar(hero,'near1503')}
+  <div class="fan1503">${hand.map(id=>`<div class="leaf1503">${the(id)}</div>`).join('')}</div>
+  <div class="flare1503"></div>
+  <div class="live1503">${art(hero,'actor1503')}</div>
+  <div class="impact1503"></div>
+  <div class="motes1503"></div>
+ </div><small class="stageSig444">${homeEsc444(arena.ten)}</small>`;
+}
 function trangChu(){
  const s=kho.doc();Do=s.deo;if(!s.bo[boChon])boChon='duy';
  const b=s.bo[boChon],loi=T.kiemBo(b,s.co,s.dang),saved=!!s.dangChoi;
@@ -110,22 +138,19 @@ function trangChu(){
  const arena=BAN.find(x=>x.id===banChon444)||BAN[0];banChon444=arena.id;
  const teamNames={duy:'Duy',linh:'Linh',dung:'Dũng'},identity={duy:'Nuôi nhanh · đổi máu bể',linh:'Làm lạnh · phá nhịp địch',dung:'Ghép cặp · cộng sinh'};
  const note=x=>['Dễ','Vừa','Khó'][x.kho]+' · '+x.doi+(fresh?' · Tập không thưởng':' · Thắng +'+money(x.thuong.xu));
- const scene444=x=>'asset/replay1454/'+homeEsc444(x.id)+'.webp';
- const motion444=x=>'asset/replay1462/'+homeEsc444(x.id)+'.webp';
- const mountReplay444=()=>{const m=$('.stageMotion1462');if(m){m.onerror=()=>{m.hidden=true};m.hidden=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m.hidden&&m.dataset.src)m.src=m.dataset.src;else m.removeAttribute('src');}};
  const arenaPick='<label class="homeArena444" for="arena444"><small>02 / CHỌN BÀN</small><select id="arena444" aria-label="Chọn bàn đấu">'+BAN.map(x=>'<option value="'+homeEsc444(x.id)+'" '+(x.id===arena.id?'selected':'')+'>'+homeEsc444(x.ten)+'</option>').join('')+'</select><span id="arenaNote444">'+homeEsc444(note(arena))+'</span></label>';
  const start='<button type="button" class="homeStart444" id="arenaStart444" data-ban="'+homeEsc444(arena.id)+'" '+(loi.length?'disabled':'')+'><span>'+(fresh?'Vào trận tập':saved?'Bắt đầu trận khác':'Bắt đầu trận')+'</span><i aria-hidden="true">›</i></button>';
  const resume=saved?'<button type="button" class="homeStart444 homeResume444" data-tiep><span>Tiếp tục trận dở</span><i aria-hidden="true">›</i></button><div class="homeAlt444">'+arenaPick+start+'</div>':arenaPick+start;
  ve_('chu','<main class="man homeCinema444"><header class="homeBar444"><button type="button" class="homeBack444" data-tbc-return>‹ Đảo 08</button><span class="homeMoney444">'+(volatile?'Tập · ':'Ví · ')+money(s.xu)+'</span>'+loaNut(s)+'</header>'+
- '<div class="homeBody444"><section class="homeIntro444" aria-label="Tiêu Bản Chiến"><div class="homeStage444" aria-label="Ảnh minh họa từ một trận thật"><img class="stageScene444" src="'+scene444(arena)+'" alt="Dị thể đối chiến trên sân"><img class="stageMotion1462" data-src="'+motion444(arena)+'" alt="" hidden><small class="stageSig444">'+homeEsc444(arena.ten)+'</small><small class="stageReplay444">TRÍCH TRẬN ĐẤU</small></div><div class="homeBill444"><span class="homeKicker444">SÂN ĐẤU DỊ THỂ</span><h1 class="homeTitle444">TIÊU BẢN <em>CHIẾN</em></h1><p>Ấp dị thể · Ghép đội · Đối chiến</p></div></section>'+
+ '<div class="homeBody444"><section class="homeIntro444" aria-label="Tiêu Bản Chiến"><div class="homeStage444" aria-hidden="true">'+table1503(b,arena)+'</div><div class="homeBill444"><h1 class="homeTitle444">TIÊU BẢN <em>CHIẾN</em></h1><p>Ấp dị thể · Ghép đội · Đối chiến</p></div></section>'+
  '<section class="homePlay444" aria-label="Chuẩn bị trận"><div class="homeDeck444"><div class="homeDeckInfo444"><small>01 / CHỌN ĐỘI</small><div class="homeTeamPick444" role="group" aria-label="Chọn đội">'+Object.values(s.bo).map(x=>'<button type="button" data-bo="'+homeEsc444(x.id)+'" aria-pressed="'+(x.id===boChon)+'"><img src="../choi/portraits1421/'+homeEsc444(x.nguoi)+'.webp" alt=""><span>'+homeEsc444(teamNames[x.id]||x.ten)+'</span></button>').join('')+'</div><div class="homeIdentity444"><strong>'+homeEsc444(b.ten)+'</strong><p>'+homeEsc444(identity[b.id]||plain(b.manh))+'</p></div></div></div>'+
  (loi.length?'<p class="homeInvalid444" role="status">'+homeEsc444(loi[0])+'</p>':'')+
  '<div class="homeMatch444">'+resume+'</div>'+
  (fresh&&!saved?'<p class="homeTraining444">Trận đầu có Quái hướng dẫn từng bước.</p>':'')+
  '<nav class="homeUtility444" aria-label="Tiện ích"><button type="button" data-di="bo"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 5l16 1-1 19-16-2zM3 7l1 16 13 3M9 9l9 1-1 9-9-1zM11 14l3-3 3 4-3 3z"/></svg>Bộ bài</button><button type="button" data-di="rua"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h17l2 15H4zM8 9l1 9 10-1 1-8zM10 15l3-3 4 4M15 10h2"/></svg>Rửa ảnh</button><button type="button" data-di="sap"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 5h22l-2 7H5zM6 12v12h16V12M9 5v7M15 5v7M19 5v7M10 24v-7h8v7"/></svg>Cửa hàng</button><button type="button" data-di="luat"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 4h14l3 4v16H6zM20 4v5h3M9 12h11M9 16h9M9 20h8"/></svg>Cách chơi</button><button type="button" data-hoc><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14a10 10 0 1 1 4 8M4 14V5l6 4M12 9l7 5-7 5z"/></svg>'+(s.hoc?'Tập lại':'Tập thử')+'</button></nav>'+
  '<section class="homeInfo444" aria-label="Luật và điểm yếu"><h2>Luật &amp; điểm yếu</h2><p>Mỗi bên có 12 máu bể. Sau 3 vòng, bên còn nhiều máu hơn thắng.</p><p>'+homeEsc444(b.ten)+': '+homeEsc444(plain(b.yeu))+'</p><p>Tiền dùng chung với săn quái. Mẫu rửa thẻ cũng dùng được ở Vườn ươm sau khi quét loài đó.</p></section></section></div></main>');
- mountReplay444();const select=$('#arena444');
- if(select)select.onchange=()=>{const x=BAN.find(q=>q.id===select.value);if(!x)return;banChon444=x.id;const start=$('#arenaStart444');if(start)start.dataset.ban=x.id;const n=$('#arenaNote444');if(n)n.textContent=note(x);const art=$('.stageScene444'),sig=$('.stageSig444');if(art)art.src=scene444(x);const m=$('.stageMotion1462');if(m){m.dataset.src=motion444(x);mountReplay444()}if(sig)sig.textContent=x.ten};
+ const select=$('#arena444');
+ if(select)select.onchange=()=>{const x=BAN.find(q=>q.id===select.value);if(!x)return;banChon444=x.id;const start=$('#arenaStart444');if(start)start.dataset.ban=x.id;const n=$('#arenaNote444');if(n)n.textContent=note(x);const stage=$('.homeStage444');if(stage)stage.innerHTML=table1503(b,x)};
 }
 let nhap=null,loc='het';
 function manBo(){const s=kho.doc();if(!nhap||nhap.id!==boChon)nhap=T.chep(s.bo[boChon]);const dem={};nhap.la.forEach(i=>dem[i]=(dem[i]||0)+1);const loi=T.kiemBo(nhap,s.co,s.dang);
@@ -271,7 +296,7 @@ function chuyenTiep(){const s=kho.doc();if(!s.dangChoi)return trangChu();const {
 const luuTran=()=>{if(tr?.hoc!=null)return;try{kho.sua(s=>{s.dangChoi=S&&(S.xong==null||!tr.tra)?{S,...tr}:null})}catch{}};
 const cho=()=>ngang()?CHO_N:CHO_D;
 function moBan(){Do=kho.doc().deo;man_='dau';chon=null;ban=false;lan={};nhanh=PREP_SPEED;luot_++;giu=[];SAN=null;giuDich=null;NV=null;
- app.innerHTML=`<main class="dau"><div id="c"></div><canvas id="hat"></canvas><section class="hud b1"></section><section class="hud b0"></section><section class="duoi_"></section><button class="het" data-het></button><button class="menu" data-thoat aria-label="Rời bàn">≡</button><button class="tocUX" data-toc aria-label="Đổi tốc độ hoạt ảnh" title="Đổi tốc độ hoạt ảnh">${TOC===1?'×1':'×2'}</button><section class="tay" aria-label="Hồ sơ trên tay"></section></main>`;const field=$('.dau');field.addEventListener('scroll',()=>{if(field.scrollTop||field.scrollLeft){field.scrollTop=0;field.scrollLeft=0}},{passive:true});boTri();ve();AM.nhac(banNay().nhac+(S.buoc==='xong'?'-hook':'-alt'))}
+ app.innerHTML=`<main class="dau"><div id="c"></div><canvas id="hat"></canvas><section class="hud b1"></section><section class="hud b0"></section><section class="duoi_"></section><button class="het" data-het></button><button class="menu" data-thoat aria-label="Rời bàn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 4h14M2 9h14M2 14h14"/></svg></button><button class="tocUX" data-toc aria-label="Đổi tốc độ hoạt ảnh" title="Đổi tốc độ hoạt ảnh">${TOC===1?'×1':'×2'}</button><section class="tay" aria-label="Hồ sơ trên tay"></section></main>`;const field=$('.dau');field.addEventListener('scroll',()=>{if(field.scrollTop||field.scrollLeft){field.scrollTop=0;field.scrollLeft=0}},{passive:true});boTri();ve();AM.nhac(banNay().nhac+(S.buoc==='xong'?'-hook':'-alt'))}
 function boTri(){const n=ngang(),P=cho(),c=$('#c'),W=innerWidth,Ho=innerHeight;c.style.backgroundImage=nenCua(banNay());const cw=c.clientWidth,chh=c.clientHeight;let h=(Do.nen==='theo'?banNay().nen:Do.nen)==='dao'?'<div class="matdao"></div>':'';h+=P.den.map(([x,y],i)=>`<i class="densan" style="left:${x}%;top:${y}%;--i:${i}"></i>`).join('')+'<div class="suong"></div>';
  for(const b of [1,0])P['b'+b].forEach(([x,y,p],i)=>{const w=cw*p/100;h+=`<div class="o o${b}" data-cho="o:${b}:${i}" role="button" tabindex="0" aria-label="${b===0?'Ống bạn':'Ống địch'} ${i+1}" style="left:${x}%;top:${y}%;--w:${w}px;--h:${w*1.4}px;z-index:${Math.round(y)}">${ongTinh()}<div class="tt"></div><div class="nham"></div></div>`});
  for(const b of [1,0]){const [x,y,p]=P['n'+b],hh=chh*p/100;h+=`<button class="nth nth${b}" style="left:${x}%;top:${y}%;height:${hh}px;--hh:${hh}px;z-index:${n?50:b?20:55}"></button>`}
