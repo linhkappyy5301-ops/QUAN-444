@@ -7,7 +7,7 @@
 - Bảy Móc gây tai nạn cho Bà Tư; Duy, Linh, Dũng phải đối diện hệ quả lựa chọn của mình. Mắt Xanh tối ưu dữ liệu, đề nghị khôi phục cư dân mắt nâu về trạng thái ban đầu; không phải ác nhân một chiều.
 - Giữ hai kết thay thế và phần thưởng trang phục. Khi đã trải qua cả hai, mở True Ending trực tiếp; không còn bắt sưu tập 21 bộ gốc. Hồ sơ cũ đã mở True Ending vẫn giữ quyền. Kho Dị Bản sau kết vẫn giữ nguyên các đường dẫn cũ.
 - Không dùng các cảnh Ngày 29 trong tuyến chính. Giữ tài nguyên thử cũ để đối chiếu. Không tạo lại phông Đấu bài bị bác; chỉ loại lớp vật treo hình mắt, không đổi cơ chế hay tọa độ bàn.
-- Kiểm thử tuyến mới: `CHROMIUM_PATH=/path/to/chromium node tests/story1444.cjs`. Các bài `doithuong118`, `diban114` và `story-route1393` ghi lịch sử hành vi bản cũ, không phải đặc tả canon 14.4.4.
+- Kiểm thử tuyến mới: `CHROMIUM_PATH=/path/to/chromium node tests/story1444.cjs`. Bài `diban114` đi tuyến Rách Dị Bản từ Kho Dị Bản; `doithuong118` giữ thứ tự cảnh của tuyến này và các cảnh cũ. Riêng `story-route1393` ghi lịch sử hành vi bản cũ.
 
 ## 14.4.1 · Đời Sống & Tiêu Bản Chiến
 
