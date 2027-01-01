@@ -7,7 +7,7 @@
 const G=globalThis,{sin,cos,min,max,abs,PI}=Math,U=132,GATE=282;
 const clamp=(v,a=0,b=1)=>max(a,min(b,v)),soft=v=>{v=clamp(v);return v*v*(3-2*v)};
 const NAME={tu:'Bà Tư',nho:'Đứa nhỏ',duy:'QUÁI! lêDUY',quai:'QUÁI! lêDUY',linh:'Phương Linh',dung:'Anh Dũng',boss:'Bảy Móc'};
-const TALL={duy:1,quai:1.1,dung:.95,linh:.965,tu:.9,nho:.6,boss:1.55};
+const TALL={duy:1,quai:1.1,dung:.971,linh:.959,tu:.9,nho:.6,boss:1.55};
 const HANDS=122; // tay Bà Tư giơ tới đâu thì mép cổng nằm ở đó
 
 // Mỗi nhịp: w ai nói ('-' lời dẫn, không có w là nhịp im, tự qua sau `hold` giây), t lời,

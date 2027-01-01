@@ -6,7 +6,7 @@
 const G=globalThis,D=document,{sin,cos,min,max,abs,PI,exp}=Math,TAU=PI*2;
 const kep=(v,a=0,b=1)=>max(a,min(b,v)),em=v=>{v=kep(v);return v*v*(3-2*v)};
 const TEN={tu:'Bà Tư',duy:'QUÁI! lêDUY',linh:'Phương Linh',dung:'Anh Dũng',khoa:'Người mới',ban:'Cô bán xôi',chu:'Chú đeo kính',nho:'Đứa nhỏ',mx:'Mắt Xanh',lai:'Mắt Xanh · Phát lại',sau:'Chú Sáu'};
-const CAO={duy:1,dung:.95,linh:.965,tu:.9,khoa:.95,nho:.6,mx:1.2,sau:.8};
+const CAO={duy:1,dung:.971,linh:.959,tu:.9,khoa:.95,nho:.6,mx:1.2,sau:.8};
 const ngay=()=>G.Q25Clock?.read?.().day||1;
 
 const CANH={

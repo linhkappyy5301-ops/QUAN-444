@@ -244,7 +244,7 @@ mob25=function(e,t){
 };
 const db=drawBuilding;
 drawBuilding=function(b,t){if(!b.lw)return db.apply(this,arguments);
- const n=b.lw,a=n.actor,q=pr(b.x,b.y),h=Math.round(Math.min(66,(a.renderHeight||b.h||62)*.93)),mo=a.motion;
+ const n=b.lw,a=n.actor,q=pr(b.x,b.y),h=Math.round(Math.min(71,a.renderHeight||b.h||66)),mo=a.motion;
  if(q[0]<=-100||q[0]>=VW+100||q[1]<=-100||q[1]>=VH+100)return;
  shadow3(b.x,b.y,h*.21);
  const state=n.contact>.9?'hurt':n.defend?'attack':n.moving?'walk':n.role==='vendor'&&Math.sin(t*1.9+n.phase)>.2?'attack':'idle';

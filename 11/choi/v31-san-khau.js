@@ -13,7 +13,7 @@ const pics=new Map();
 function pic(src){let im=pics.get(src);if(!im){im=new Image();im.decoding='async';im.v10Inked=true;im.src=src;pics.set(src,im)}return G.Q40Net?.(src)||im}
 const ok=im=>im.complete&&im.naturalWidth;
 // Chiều cao so với QUÁI! lêDUY.
-const TALL={d:1,a:.95,l:.965,m:1.2,s:.8,b:.86,u:.98,v:.95,k:.66,n:.88};
+const TALL={d:1,a:.971,l:.959,m:1.2,s:.8,b:.86,u:.98,v:.95,k:.66,n:.88};
 const CREW={d:0,a:1,l:2},FOLK={u:27,v:28,k:20,n:5,b:17};
 // Chỉ dẫn diễn xuất theo câu: off (chưa/không có mặt), in, dance, fall, leave, shake.
 const CUES={
