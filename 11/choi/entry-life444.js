@@ -43,7 +43,7 @@
   // not a duplicate shop, a free motorbike or a new price.
   if(opt[0]==='ship'&&!G.QBike99?.owned()){
    const old=G.QReview444?.snapshot()?.shipper;
-   const note=old?.phase==='street'?'Ca cũ đã lưu. Có xe máy rồi quay lại để giao tiếp.':'Quái Lê Duy cần xe máy của mình để giao cơm hoặc chở người.';
+   const note=old?.phase==='street'?'Ca cũ đã lưu. Có xe máy rồi quay lại để giao tiếp.':'QUÁI! lêDUY cần xe máy của mình để giao cơm hoặc chở người.';
    ldModal('QUÁI XẾ','CẦN XE MÁY','<section id="deliveryNeedBike1460"><h3>Chưa có xe máy</h3><p>'+note+'</p><div class="ldActions"><button type="button" data-bike-garage1460>Xem xe ở Hẻm cơ khí</button><button type="button" data-bike-back1460>Về việc làm</button></div></section>',[],'work444');
    const card=by('deliveryNeedBike1460');
    card.querySelector('[data-bike-garage1460]').onclick=()=>{menu();if(!G.QDo99?.enter(false,'activity-bike'))deskOpen()};

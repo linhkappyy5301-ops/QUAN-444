@@ -309,7 +309,7 @@
  }
  function walk(stage=s.stage){
   s.stage=stage;cast();ship.cast();set('walk');hints();
-  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(touch()?'Kéo cần để lái · Chạm điểm đến':'Quái Lê Duy · Lái xe bằng cần hoặc WASD · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
+  if(ship.active()){const tip=$('doTip');tip.hidden=false;tip.textContent=ship.active().zone===g.zone?(g.ride?(touch()?'Kéo cần để lái · Chạm điểm đến':'QUÁI! lêDUY · Lái xe bằng cần hoặc WASD · Chạm điểm đến'):'Chạm tên đơn để tới khách · Bản đồ mở sổ ca'):'Ca đang dở ở '+places[ship.active().zone]+' · Mở Hoạt động';}
   $('doPlace').textContent=stamp();$('doTitle').textContent=g.goal.title;
   $('do99Quest').setAttribute('aria-label',g.goal.title);
   near=undefined;proximity();save();
