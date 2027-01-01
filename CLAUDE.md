@@ -51,3 +51,13 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - `xe-art99.js`: the riding plate must be checked for ink before its poses are cached; without a plate the walking hero is drawn.
 - Any `display:…!important` on `#dialog` or `#titleScreen` must leave `.hidden` alone (the menu once showed beside HQ).
 - Outfit picker: one row of picture cards (`dressCards`, `flipCard` in `skins444.js`). TB = tiêu bản in tight labels. `QTien999.gon` is for headers only, never for prices.
+
+## 14.7.9 "xuất kích" 1 (1 Jan 2027, owner)
+- Trigger word from the owner: when he says "xuất kích", split the work over several agents, research, find and fix what he did not ask for. Still ask before `main`, and propose artwork changes instead of making them.
+- `Q38Nhip` (`v30-nhe.js`) paces every game loop; iOS frame times are treated as rounded to 1 ms. Do not add a second accumulator.
+- Every source of shake obeys "Rung màn hình" (`q444-rung-v1`, Tắt/Nhẹ/Vừa). New shake must read the same level, settle to 0 and never stack.
+- `the-gioi1479.css` is the shared UI kit (in layer `qmenu1464`): green = main action, red = going into a fight, leaving or resetting, iron ticket = secondary, brass gear = close, glass tube with green liquid = gauge. Use it for new panels.
+- `hem-song1479.js`: street moments that react to a tap. No reward, text, sound or save.
+- `iphone1479.js`: edge-swipe guard, remembered mute, stalled-audio wake, screen wake lock, persistent storage.
+- Heights in fights and story: Duy 1.72, Dũng 1.67, Linh 1.65 (`ti-le999.js`, `v31-san-khau.js`).
+- `tests/ban-nay.cjs` gives the current version; tests must not hard-code it.

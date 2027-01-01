@@ -6,7 +6,8 @@ if (( $# == 0 )); then
   bai=(story1444 v30 dung11 net1141 anhsang131 ro132 net133
        sua134 muot135 soi136 gon137 chieu138 nhe138 doi1403 polish141 ui142
        portrait1421 portrait1421-skins portrait1421-battle tile444 join1423 keo1423 skin1425 nhat1425 loive1473 new444
-       diban114 doithuong118 pho143 viec143)
+       diban114 doithuong118 pho143 viec143
+       xk-loi1479 xk-muot1479 xk-hem1479 xk-iphone1479 xk-giaodien1479 xk-tyle1479)
 fi
 
 log=$(mktemp) || exit 1
