@@ -373,7 +373,7 @@
   const m=ship.active();
   // [native id, concise action, existing action, location / requirement]
   const rows=[
-   ...(G.QQuan1500?[['quan1500','Quán Đêm',direct444(0,'quan1500'),G.QQuan1500.ready?'Có '+G.QQuan1500.total()+' phần để bán':'Đi săn để có đồ nấu']]:[]),
+   ...(G.QQuan1500?[['quan1500','Sạp Đồ Nghề',direct444(0,'quan1500'),G.QQuan1500.ready?'Có '+G.QQuan1500.total()+' món để bán':'Đi săn để có hàng']]:[]),
    ...(G.QBen444?.enterFishing?[['fish444','Câu cá',direct444(1,'fish444'),'Bến Hàm Cá']]:[]),
    ...(G.QBen444?.enterLab?[['lab444','Khu ươm dị thể',direct444(1,'lab444'),'Bến Hàm Cá · khu ươm']]:[]),
    ...(G.QReview444?[['photoReview444','Săn ảnh',direct444(1,'photoReview444'),'Bến Hàm Cá']]:[]),

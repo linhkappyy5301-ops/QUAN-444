@@ -26,7 +26,7 @@
  hunt.addEventListener('click',()=>{if(!ready())return;if(G.Q72Life?.read?.().run){resume();return;}if(!G.Q72Life?.contract(G.Q75.main))resume()});
  const options=[
  ['fish','Câu cá','Bến Hàm Cá',done=>G.QBen444?.enterFishing(G.Q75.main,done,'menu'),null,'ben'],
- ['quan','Quán Đêm','Bán đồ săn được',done=>G.QQuan1500?.enter(done),null,'quan'],
+ ['quan','Sạp Đồ Nghề','Bán đồ chế từ quái',done=>G.QQuan1500?.enter(done),null,'quan'],
  ['ship','Giao hàng','Nhận đơn tại quán',null,'shipper-review444.mjs','rice'],
  ['photo','Chụp ảnh dị thể','Máy ảnh của anh Dũng',null,'photo-review444.mjs','photo'],
  ['mine','Đào đá','Xưởng Bơm 08',done=>G.QPumpReview444?.enter(done,'menu'),null,'mine']

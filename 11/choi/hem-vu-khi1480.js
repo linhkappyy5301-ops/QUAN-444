@@ -40,7 +40,7 @@
   day:n=>['Nổ một cái, kéo theo cả hẻm.','Ở đây cái gì cũng nối với nhau.'],
   gay:n=>['Nó tự bắn trúng đồ rồi nó bay.','Tui đứng trên gác, thấy hết.'],
   trum:n=>['Con trùm bị giật dựng tóc.','Nó có tóc hả?'],
-  quan:n=>['Duy mang về '+n+' phần đồ nấu kìa.','Dọn xe ra đi, đói quá rồi!']}}
+  quan:n=>['Duy vác về '+n+' món đồ nghề kìa.','Mở sạp đi, nhà tui dột quá rồi!']}}
  const WEIGHT={loa:1,nuocdien:2,ga3:3,gay:4,day:5,phao:6,trum:7,karaoke:8};
  let seed=1,run=null,things=[],pools=[],shocks=[],booms=[],lastSet=-1,wasAttack=0,best=null,now=0,blasts=0;
  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -65,8 +65,10 @@
   const cells=Q4.cells||[];if(!cells.length)return;
   const free=(x,y,r)=>clearAt(x,y,22)&&dist({x,y},START)>r&&dist({x,y},EXIT)>120&&
    ![...crystals,...specimens,...heals].some(o=>dist(o,{x,y})<44)&&!things.some(o=>dist(o,{x,y})<62);
+  // Đỡ được chuyện của hẻm ở Sạp Đồ Nghề thì xóm để sẵn thêm một món ở chặng đầu.
+  const gift=i===0?G.QQuan1500?.gift:'';if(gift)set=[...set,gift];
   let mid=null;
-  for(const kind of set){
+  for(const [j0,kind] of set.entries()){
    let at=null;
    for(let j=0;j<160&&!at;j++){
     const q=cells[floor(rnd()*cells.length)],x=q[0]+(rnd()-.5)*12,y=q[1]+(rnd()-.5)*12;
@@ -75,7 +77,7 @@
     if(free(x,y,mid?100:150))at={x,y};
    }
    if(!at)continue;
-   mid??=at;things.push({kind,...at,id:things.length,state:'yen',t:0,seen:0,vx:0,vy:0,spin:0,phase:rnd()*6});
+   mid??=at;things.push({kind,...at,id:things.length,state:'yen',t:0,seen:0,vx:0,vy:0,spin:0,phase:rnd()*6});if(gift&&j0===set.length-1){things.at(-1).gui=true;G.QQuan1500.take()}
   }
  }
  const alive=e=>e&&!e.dead&&e.hp>0&&!e.hide&&!e.c80?.buried&&!(e.lwSpawn>0);
@@ -279,7 +281,8 @@
     else if(o.kind==='nuoc')put(nuoc(o.state!=='yen'),x+shakeX,y);
     else{const on=o.state==='hat',b=on&&!calm?abs(sin(now*11.3)):0;put(loa(),x+shakeX,y,0,1+b*.05,1-b*.06);
      if(on)for(let i=0;i<3;i++){const u=(now*.55+i/3)%1;ctx.globalAlpha=min(1,(1-u)*2);put(note(),x+sin(u*6+i*2)*17+(i-1)*13,y-46-u*48,sin(u*7)*.24,.9+u*.3);ctx.globalAlpha=1}}
-    if(o===first&&(book.used[o.kind]||0)<2)label(o.x,o.y,KINDS[o.kind][1]+13,KINDS[o.kind][0]+' · ĐẬP','#ffe2a6',13);
+    if(o.gui&&o.state==='yen')label(o.x,o.y,KINDS[o.kind][1]+13,'XÓM GỬI','#cfe58d',13);
+    else if(o===first&&(book.used[o.kind]||0)<2)label(o.x,o.y,KINDS[o.kind][1]+13,KINDS[o.kind][0]+' · ĐẬP','#ffe2a6',13);
    });
   }
   for(const s of shocks)if(s.t<.55)add(s.x,s.y,()=>{
@@ -311,7 +314,7 @@
   c.fillStyle='#2a1710';lines.forEach((l,i)=>c.fillText(l,bx,top+18+i*20));c.restore();
  }
  function street(list,g,o){
-  // Có đồ mà chưa mở quán lần nào: xóm nhắc một câu mỗi lần vào game.
+  // Có hàng mà chưa mở sạp lần nào: xóm nhắc một câu mỗi lần vào game.
   if(!nhac&&(!book.feat||book.feat.told)&&G.QQuan1500?.ready&&!G.QQuan1500.opened){nhac=true;book.feat={id:'quan',n:min(40,G.QQuan1500.total()),told:false}}
   if(!book.feat||book.feat.told||g.ride||g.longMount||g.cut||!G.V10Residents){if(pair&&(g.ride||g.cut))pair=null;if(!pair)return}
   const hero=list[0];if(!hero)return;

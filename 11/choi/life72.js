@@ -988,7 +988,7 @@
   const ngayMai=()=>{
    if(s.slot===14||owed23())return '';
    let t='';
-   if(G.QQuan1500?.ready)t='Có '+G.QQuan1500.total()+' phần đồ nấu. Ghé phố mở Quán Đêm.';
+   if(G.QQuan1500?.ready)t='Có '+G.QQuan1500.total()+' món đồ nghề. Ghé phố mở sạp.';
    else if(s.clues===3)t='Còn 1 dấu là nhận công tuần.';
    else{
     const r=ldRank(),left=(LD_THRESH[r+1]??0)-LD.xp;

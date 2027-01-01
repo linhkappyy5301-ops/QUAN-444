@@ -115,13 +115,13 @@ html body:not(#v1473) #quan1500 h2{margin:0!important;font:400 24px/1.1 ChuDe147
 html body:not(#v1473) #quan1500 header p{margin:3px 0 0!important;font-size:15px!important;color:#cfe58d!important;white-space:nowrap!important}
 html body:not(#v1473) #quan1500 .q15tien{font-size:20px!important;color:#ffd76f!important;white-space:nowrap!important}
 html body:not(#v1473) #quan1500 .q15x{flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:0!important;padding:0!important;border:2px solid #b98f55!important;border-radius:50%!important;background:radial-gradient(#3b2b20,#17100c)!important;color:#ffe2a6!important;font:400 26px/1 BangDo444,sans-serif!important}
-html body:not(#v1473) #quan1500 footer{position:relative!important;z-index:2;grid-row:3!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;padding:8px 9px calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(#2a1710,#140c08)!important;margin:0!important}
+html body:not(#v1473) #quan1500 footer{position:relative!important;z-index:2;grid-row:3!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;padding:8px 7px calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(#2a1710,#140c08)!important;margin:0!important}
 html body:not(#v1473) #quan1500 footer button{position:relative!important;display:grid!important;justify-items:center!important;align-content:center!important;gap:1px!important;min-width:0!important;min-height:98px!important;padding:6px 2px 7px!important;margin:0!important;border:2px solid color-mix(in srgb,var(--c) 70%,#20160f)!important;border-radius:7px!important;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--c) 34%,#2a1f17),#1a120d 75%)!important;box-shadow:0 4px 0 #0b0705!important;color:#ffecc6!important;transition:transform .08s!important;touch-action:manipulation}
 html body:not(#v1473) #quan1500 footer button:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #0b0705!important}
 html body:not(#v1473) #quan1500 footer button:disabled{filter:grayscale(.7) brightness(.62)!important;opacity:1!important}
 html body:not(#v1473) #quan1500 footer button.sai{animation:sai1500 .28s linear}
 html body:not(#v1473) #quan1500 footer canvas{width:min(78px,100%)!important;height:auto!important;display:block!important;pointer-events:none}
-html body:not(#v1473) #quan1500 footer b{font-size:16px!important;font-weight:400!important;line-height:1.1!important}
+html body:not(#v1473) #quan1500 footer b{display:grid!important;place-items:center!important;min-height:32px!important;font-size:14.5px!important;font-weight:400!important;line-height:1.1!important}
 html body:not(#v1473) #quan1500 footer span{position:absolute!important;right:5px!important;top:4px!important;font-size:14px!important;color:#cfe58d!important}
 html body:not(#v1473) #quan1500 .q15bang{position:relative!important;z-index:3;grid-row:2!important;align-self:center!important;justify-self:center!important;box-sizing:border-box!important;width:min(360px,calc(100vw - 26px))!important;max-height:100%!important;overflow:auto!important;padding:16px!important;margin:0!important;border:2px solid #b98f55!important;border-radius:6px!important;background:linear-gradient(#241a14f7,#140d0af7)!important;box-shadow:0 8px 0 #0006!important}
 html body:not(#v1473) #quan1500 .q15bang[hidden]{display:none!important}
@@ -164,4 +164,24 @@ html body:not(#v1473) #jobsDesk444 .mission60 .place60{font-size:12px!important}
 #rift11 .luoi1500 button{min-height:54px;background:none;border:1px solid transparent;border-image:url(assets/ink-ui444-ticket.svg) 0 16 fill/0 11px stretch;color:#f3ddb0;font-size:16px;line-height:1.15;outline-offset:-5px}
 #rift11 .luoi1500 button:first-child:nth-last-child(even),#rift11 .luoi1500 button:last-child:nth-child(even){grid-column:auto}
 #rift11 .luoi1500 button:last-child:nth-child(odd){grid-column:1/-1}
+@layer qmenu1464{
+html body:not(#v1473) #quan1500 .q15anh{position:absolute!important;inset:0!important;z-index:2;display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;gap:7px!important;padding:8px 9px calc(10px + env(safe-area-inset-bottom))!important;background:#1b110c!important;box-sizing:border-box!important}
+html body:not(#v1473) #quan1500 .q15anh[hidden]{display:none!important}
+html body:not(#v1473) #quan1500 .q15anh button{--c:#e0c48a}
+html body:not(#v1473) #quan1500 .q15anh canvas{width:min(108px,100%)!important}
+html body:not(#v1473) #quan1500 .q15anh .q15lui{font:400 16px/1.1 BangDo444,sans-serif!important;--c:#6c8378}
+html body:not(#v1473) #quan1500 footer button.goi{border-color:#e9ffb0!important;box-shadow:0 0 0 2px #b8df77,0 0 14px #b8df7799!important}
+html body:not(#v1473) #quan1500 .q15bang li[data-nay]{border-left-color:#ffc861!important;background:#4a2c16c4!important}
+html body:not(#v1473) #quan1500 .q15bang li{padding:4px 10px!important}
+html body:not(#v1473) #quan1500 .q15bang>div{position:sticky!important;bottom:-4px!important}
+@media(orientation:landscape) and (max-height:480px){html body:not(#v1473) #quan1500 .q15anh{padding-block:5px 7px!important}html body:not(#v1473) #quan1500 .q15anh canvas{width:66px!important}html body:not(#v1473) #quan1500 footer b{min-height:0!important}html body:not(#v1473) #quan1500 .q15bang p{margin-bottom:6px!important}}
+}
+@layer qmenu1464{html body:not(#v1473) #quan1500 footer span{top:3px!important;right:3px!important;padding:0 4px!important;border-radius:3px!important;background:#120b08e0!important;font-size:13px!important;line-height:17px!important}}
+@layer qmenu1464{
+html body:not(#v1473) #quan1500 footer b{white-space:nowrap!important;min-height:22px!important}
+@media(max-width:360px){html body:not(#v1473) #quan1500 footer b{font-size:13px!important}}
+@media(orientation:portrait) and (max-height:620px){html body:not(#v1473) #quan1500 .q15bang{padding:10px 12px!important}html body:not(#v1473) #quan1500 .q15bang ul{grid-template-columns:1fr 1fr!important}html body:not(#v1473) #quan1500 .q15bang li{padding:4px 7px!important}html body:not(#v1473) #quan1500 .q15bang li span{font-size:13px!important;line-height:1.15!important}}
+@media(orientation:landscape) and (max-height:480px){html body:not(#v1473) #quan1500 .q15bang ul{grid-template-columns:repeat(3,1fr)!important}html body:not(#v1473) #quan1500 .q15bang li span{font-size:13px!important;line-height:1.15!important}}
+}
+@layer qmenu1464{@media(max-width:360px){html body:not(#v1473) #quan1500 footer b{font-size:12px!important;letter-spacing:-.2px!important}}}
 

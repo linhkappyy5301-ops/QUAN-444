@@ -74,9 +74,13 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - `hat1490.js` draws all combat particles from one baked sheet (count and motion unchanged) plus a small glow for blasts and arcs.
 - `nhac-tran1490.js`: the playing song goes through the speaker, dips after a blast, and turns dull below 25% HP. It adds no sound of its own.
 
-## 15.0.0 Quán Đêm (1 Jan 2027, owner approved the idea and asked to make it easy to find)
-- `quan-dem1500.js` (`QQuan1500`): kills in real hunts become four ingredients (win = all, loss = half), sold at the night cart. One portion pays 3% of the rank's hunt coins, +50% when served quickly, so ten guests stay under the 90% side-job cap. It costs no session of the day. Key `qt444-quan-dem-v1`; coins and stock are written at every serving.
-- Ways in: result screen, "Kiếm việc làm", the cart in zone 0, the street map, the day-end line, and a street remark until the stall has been opened once. Dish names and remarks are DRAFT until the owner approves them.
+## 15.0.0 Sạp Đồ Nghề (1 Jan 2027, owner)
+- OWNER RULE: the stall never sells food. It may learn from Dave the Diver, but must differ through the city of Quận 444.
+- `sap-nghe1500.js` (`QQuan1500`): kills in real hunts become gear by body shape (`STUFF`: slime = lamp, shell = helmet, wing = umbrella, tentacle = antenna), and up to 4 species per hunt are photographed. Win = all, loss = half.
+- Customers never name the item: they tell their trouble (`ke`) and the player works out what helps. Photo customers show a silhouette; the player picks the right photo.
+- Each evening the alley has one trouble (`NIGHT`). Selling 3 of the matching item clears it and the neighbours leave one extra alley object in the next ordinary hunt (`gift` / `take()`, placed by `enter` in `hem-vu-khi1480.js`).
+- An item pays 3% of the rank's hunt coins, a photo 5%, +50% when quick: at most 51% a night, under the 90% side-job cap. No session of the day is spent. Key `qt444-sap-nghe-v1`; written at every sale.
+- Ways in: result screen, "Kiếm việc làm", the cart in zone 0, the street map, the day-end line, and a street remark until the stall has been opened once. Item names and lines are DRAFT until the owner approves them.
 - Heights (owner): Bé Hồng 1.10 m; evolved Dũng has exactly the human body scale, only added gear.
 - Ngày 29 and the five "Đợi ghe" scenes are replayable from Kho Dị Bản (`portal()` in `rift11.js`). They write nothing to the save.
 - Test: `tests/quan1500.cjs`.
