@@ -394,7 +394,7 @@
   html body #app #overlay #dialog.selection .roster72 #stage72.widePose72 #bench75{white-space:nowrap!important;padding-inline:6px!important}
  }
 }
-/* 14.7.9 · Én Chớp của Thiện bè ngang nên khung hẹp ép còn 141 px, thấp hơn dạng người (166 px) ở 390 px.
+/* 14.8.0 · Én Chớp của Thiện bè ngang nên khung hẹp ép còn 141 px, thấp hơn dạng người (166 px) ở 390 px.
    Khung rộng thêm đúng phần cánh để hai dạng cao bằng nhau, chữ gọn lại bên trái. */
 @layer gon30{
  @media (orientation:portrait){

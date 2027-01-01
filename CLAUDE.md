@@ -61,3 +61,9 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - `iphone1479.js`: edge-swipe guard, remembered mute, stalled-audio wake, screen wake lock, persistent storage.
 - Heights in fights and story: Duy 1.72, Dũng 1.67, Linh 1.65 (`ti-le999.js`, `v31-san-khau.js`).
 - `tests/ban-nay.cjs` gives the current version; tests must not hard-code it.
+
+## 14.8.0 alley as a weapon (1 Jan 2027, owner asked for bolder gameplay)
+- `hem-vu-khi1480.js`: gas bottle, power cabinet, water drum, kẹo kéo speaker in ordinary hunts after the first one. Triggered by strikes, dashes, shots and enemy fire; they combine. Balance sits in `N` (share of max HP; bosses 3%). They never hurt the player, never touch coins, XP or rewards. Own random seed: do not use `q4R` there.
+- Street gossip: two unnamed residents tell the best moment of the last hunt once (`street`). Lines are in `TALK`. Key `qt444-hem-vu-khi-v1`.
+- `tay-cam1480.js`: `targets()` prefers the side the stick points to (order only); support taps are buffered 0.22 s.
+- No new sound: the owner has not asked for combat sounds.

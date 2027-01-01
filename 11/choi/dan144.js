@@ -92,7 +92,7 @@
     const rows=g.rows.filter(o=>o!==first),full=!g.rows.length;
     return '<details class="group1473"'+(g===open?' open':'')+'><summary><span>'+g.name+'</span><i class="bar1473" aria-hidden="true"><i style="width:'+Math.round(100*g.have/Math.max(1,g.all))+'%"></i></i><strong>'+g.have+'/'+g.all+'</strong></summary><p>'+(full?'Đã xong hết phần này.':g.why)+'</p>'+
      (rows.length?'<div class="links144">'+rows.map(row).join('')+'</div>':'')+'</details>';
-   }).join('');
+   }).join('')+(G.QHem1480?.page()||'');
  }
  function goal(p,c){
   const [name,how,go]=next(p,c),done=!p||p.over;

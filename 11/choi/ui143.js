@@ -149,12 +149,14 @@
   const payout=win?
    '<div class="loot143">'+gain((r.cash>0?'+':'')+cash,'Tiền','◈')+gain(fmt(r.jar),'Tiêu bản','✦')+gain(fmt(r.xp),'Kinh nghiệm','↑')+'</div>':
    '<div class="lesson143"><b>'+text(miss)+'</b>'+(penalty?'<span>'+text(penalty)+'</span>':'')+'</div>';
+  // Chuyện hay nhất trong kèo; người trong phố sẽ kể lại.
+  const chuyenHem=()=>{const h=G.QHem1480,t=h?.receipt();if(!t)return '';h.settle();return '<p class="scoreHint444 hem1480">Chuyện hẻm · '+text(t)+'</p>'};
   const label=win?(dragon?'HẠ LONG MẠCH!':ldRank()>r.before.rank?'LÊN HẠNG '+LD_RANKS[ldRank()]+'!':'XONG KÈO!'):'BỂ KÈO!';
   const mission=dragon?'Truy săn Long Mạch':ldContract.title||'Săn dị thể';
   const pet=rewardPet&&win?'<div class="petLoot444"><img src="long-mach444/result-card.webp" alt="Long Mạch Con"><div><small>THÚ NUÔI MỚI</small><b>LONG MẠCH CON</b><span>Cưỡi được trong phố</span></div></div>':'';
   receipt.innerHTML='<header class="outcome444"><div><span class="eyebrow444">KÈO '+text(ldContract.rank)+' · '+(win?'HOÀN THÀNH':'CHƯA HOÀN THÀNH')+'</span><h3 id="resultTitle143">'+label+'</h3><span class="mission444">'+text(mission)+'</span></div>'+
    (win?'<div class="grade444" data-grade="'+text(r.grade)+'"><span>ĐIỂM TRẬN</span><b>'+text(r.grade)+'</b></div>':'')+'</header>'+pet+payout+
-   (win&&scoreHint?'<p class="scoreHint444">'+text(scoreHint)+'</p>':'')+(!win&&retry?remaining1435(ldContract):'')+rank();
+   (win&&scoreHint?'<p class="scoreHint444">'+text(scoreHint)+'</p>':'')+(!win&&retry?remaining1435(ldContract):'')+chuyenHem()+rank();
   rewardUse444(receipt,receipt.querySelector('.loot143'),r,state,!!rewardPet||dragon,ldContract);
   if(rewardPet)rewardPet.remove();
   let goal=lin?'Mở Linh · '+Math.min(2,LD.completed)+'/2 kèo thắng':dung?'Mở Dũng · '+(LD.roster75?.scans?1:0)+'/2 kèo có vật chứng':'';

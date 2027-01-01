@@ -125,3 +125,13 @@ html body:not(.ui57-contrast):not(.keyboard59):not(#a):not(#b):not(#c) :is(#sett
   & :is(#missions82 .track82,#dialog .ldXP,#dialog .level143>i,#dan144 .bar1473)>*{animation:dich1479 .42s cubic-bezier(.2,.7,.3,1) backwards}
  }
 }
+/* 14.8 · Sổ mẹo hẻm trong Lối về */
+@layer qmenu1464{
+ html body:not(#v1473) #dan144 .hem1480 ul{list-style:none!important;margin:4px 0 8px!important;padding:0!important;display:grid!important;gap:6px!important}
+ html body:not(#v1473) #dan144 .hem1480 li{display:grid!important;gap:1px!important;padding:8px 11px!important;border-left:3px solid #6d5136!important;background:#150f0bb0!important}
+ html body:not(#v1473) #dan144 .hem1480 li[data-on=true]{border-left-color:#8fc96a!important}
+ html body:not(#v1473) #dan144 .hem1480 li b{font-size:16px!important;color:#ffe2a6!important}
+ html body:not(#v1473) #dan144 .hem1480 li[data-on=false] b{color:#a08a6c!important}
+ html body:not(#v1473) #dan144 .hem1480 li small{font-size:14px!important;color:#d8c29c!important}
+}
+@layer qmenu1464{html body:not(#v1473) #life72 .mai1480{margin:8px 0!important;padding:9px 12px!important;border-left:3px solid #8fc96a!important;background:#150f0bb0!important;color:#ffe2a6!important;font-size:16px!important;line-height:1.3!important}}

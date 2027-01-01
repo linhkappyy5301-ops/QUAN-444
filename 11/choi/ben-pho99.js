@@ -1745,7 +1745,7 @@ function frame(state,dt){
   if(g.pet444){const n=g.pet444;list.push({kind:'pet444',petID,x:n.x,z:n.y,dir:n.dir,running:n.moving,h:streetHeight(hero.id)})}
  }else g.pet444=null;
 
- window.QHem1479?.join(list,g,{project,W,H,dt,reduce});
+ window.QHem1479?.join(list,g,{project,W,H,dt,reduce});window.QHem1480?.street(list,g,{project,W,H,dt});
  list.sort((a,b)=>a.z-b.z);
  for(const a of list){
   if(a.hem){a.hem(c,a,t);continue}
