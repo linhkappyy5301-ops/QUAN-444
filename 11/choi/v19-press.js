@@ -28,6 +28,193 @@ const marks={
  [534,530,1,0,0],[901,909,1,0,0],[1267,1263,.673,1193,1353]]
 };
 const actions={human:'strike',quai:'howl',ally:'aim',evo:'rise'};
+// Explicit RC02 patch manifest. Only verified, registered cels are listed.
+// A patch is a local crop, not an edited copy of a whole sheet. This keeps
+// all unmodified atlas bytes unchanged and avoids allocating eight duplicate
+// full-size canvases on a phone.
+const patchManifest={human:[5],quai:[5],strike:[5],howl:[5]};
+const reverseAction={strike:'human',howl:'quai',aim:'ally',rise:'evo'};
+const patchInfo=new Map();
+const patchKey=(key,idx)=>key+'/'+idx;
+function patchFor(key,idx){
+ const rec=patchInfo.get(patchKey(key,idx));
+ // Reading naturalWidth promotes a requested Image in the existing idle
+ // queue. A slow or missing optional patch never blocks the native sheet.
+ if(rec?.state==='pending')void rec.im.naturalWidth;
+ return rec?.state==='ready'?rec.im:null;
+}
+function rectFor(key,idx){
+ const row=sheets[key]?.[idx];if(!row)return null;
+ const [x,y,u,v]=row;
+ return actions[key]?[x,y,u-x,v-y]:[x,y,u,v];
+}
+let noticeTimer=0;
+function invalidatePatch(key,idx){
+ const tag=reverseAction[key]||key;
+ const n=idx+(tag==='ally'||tag==='evo'?9:0),e=tag==='quai'||tag==='evo';
+ const ref=n*2+Number(e);
+ cache.delete(ref);portraits.delete(ref);
+ // Coalesce rapid file arrivals, so the outer wardrobe/standing cache can
+ // safely repaint without touching choices, inventory or animation clocks.
+ if(!noticeTimer)noticeTimer=setTimeout(()=>{
+  noticeTimer=0;D.dispatchEvent(new Event('q19patch'));
+ },0);
+}
+function loadPatch(key,idx){
+ const rect=rectFor(key,idx);if(!rect)return Promise.resolve(false);
+ const im=new Image();im.decoding='async';im.v10Inked=true;
+ const rec={key,idx,im,rect,state:'pending'};
+ patchInfo.set(patchKey(key,idx),rec);
+ return G.Q30Img(im,'assets/thay/skin-rc02/'+key+'-'+idx+'.webp?v=paper-cut02',1).then(ok=>{
+  if(!ok||im.naturalWidth!==rect[2]||im.naturalHeight!==rect[3]){
+   rec.state='fallback';return false
+  }
+  rec.state='ready';invalidatePatch(key,idx);return true
+ }).catch(()=>{rec.state='fallback';return false});
+}
+const patchReady=Promise.all(Object.entries(patchManifest).flatMap(([key,ids])=>ids.map(idx=>loadPatch(key,idx))));
+// Thiên Mệnh Anh Hùng S+ • Sáu Sắc. Approved reference separated along
+// its actual ink seams; six distinct rear mechanical arms, each with an
+// upper linkage and elbow-forearm linkage, plus two natural hands and feet.
+// Independent optional images: legacy Q19 atlases still provide fallback.
+const SUN='thien-menh-anh-hung';
+const sunParts={"gold":{"pivot":[471,419],"elbow":[394,360],"tip":[272,121],"color":"#f7bd5e"},"orange":{"pivot":[422,522],"elbow":[354,490],"tip":[125,316],"color":"#ef8d3d"},"red":{"pivot":[405,625],"elbow":[320,627],"tip":[75,519],"color":"#d94f45"},"green":{"pivot":[784,419],"elbow":[872,361],"tip":[994,119],"color":"#9bc16a"},"cyan":{"pivot":[842,523],"elbow":[912,496],"tip":[1135,331],"color":"#7bcfd1"},"violet":{"pivot":[865,620],"elbow":[927,625],"tip":[1180,520],"color":"#b49bd0"},"leftHand":{"xy":[409,569],"pivot":[483,600],"size":[172,281],"rect":[254,1095,129,211]},"rightHand":{"xy":[773,581],"pivot":[825,597],"size":[156,272],"rect":[387,1095,117,204]},"leftLeg":{"xy":[426,783],"pivot":[581,823],"size":[237,396],"rect":[642,2,178,297]},"rightLeg":{"xy":[654,781],"pivot":[747,813],"size":[262,396],"rect":[824,2,196,297]},"core":{"xy":[68,4],"pivot":[675,760],"size":[848,1097],"rect":[2,2,636,823]},"gold-upper":{"xy":[312,326],"pivot":[471,419],"size":[170,106],"rect":[398,1329,128,80]},"gold-fore":{"xy":[151,51],"pivot":[394,360],"size":[281,350],"rect":[2,829,211,262]},"orange-upper":{"xy":[296,456],"pivot":[422,522],"size":[106,115],"rect":[238,1329,80,86]},"orange-fore":{"xy":[44,244],"pivot":[354,490],"size":[345,311],"rect":[744,829,259,233]},"red-upper":{"xy":[282,583],"pivot":[405,625],"size":[96,107],"rect":[322,1329,72,80]},"red-fore":{"xy":[0,445],"pivot":[320,627],"size":[355,261],"rect":[508,1095,266,196]},"green-upper":{"xy":[767,327],"pivot":[784,419],"size":[185,118],"rect":[95,1329,139,88]},"green-fore":{"xy":[830,52],"pivot":[872,361],"size":[273,348],"rect":[217,829,205,261]},"cyan-upper":{"xy":[859,451],"pivot":[842,523],"size":[107,126],"rect":[1053,1095,80,94]},"cyan-fore":{"xy":[878,248],"pivot":[912,496],"size":[331,307],"rect":[2,1095,248,230]},"violet-upper":{"xy":[852,582],"pivot":[865,620],"size":[119,122],"rect":[2,1329,89,92]},"violet-fore":{"xy":[893,445],"pivot":[927,625],"size":[361,261],"rect":[778,1095,271,196]},"lining":{"xy":[453,553],"pivot":[675,760],"size":[419,322],"rect":[426,829,314,242]}};
+const sunNames=['red','orange','gold','green','cyan','violet'];
+const sunGems=[[210,615],[239,447],[316,281],[966,286],[1036,448],[1054,613]];
+const sunAtlas=new Image(),sunStill=new Image();
+sunAtlas.decoding=sunStill.decoding='async';sunAtlas.v10Inked=sunStill.v10Inked=true;
+let sunReady=false;
+const sunLoad=Promise.all([
+ G.Q30Img(sunAtlas,'assets/thay/sun-legend/rig.webp?v=sau-sac01',1),
+ G.Q30Img(sunStill,'assets/thay/sun-legend/still.webp?v=sau-sac01',1)
+]).then(ok=>{
+ sunReady=ok.every(Boolean)&&sunAtlas.naturalWidth===1160&&sunAtlas.naturalHeight===1423&&sunStill.naturalWidth===1254&&sunStill.naturalHeight===1254;
+ if(sunReady)invalidatePatch('quai',5);return sunReady
+}).catch(()=>false);
+const sunRoot=675,sunFoot=1178,sunHip=760;
+const sunAction={hit:'attack',rush:'skill',claw:'ult',sample:'support',cloak:'dash'};
+const sunPeak=(p,begin,at,end)=>pulse(p,begin,at,end);
+function sunPose(o,freeze=false){
+ const raw=o.kind||o.action||o.move||'idle',move=sunAction[raw]||raw;
+ const p=limit(o.progress??o.p??0),t=freeze?0:(o.time??0),k=o.cycle??t*1.64;
+ const stride=freeze?0:(move==='run'||move==='walk'?limit(o.run??1)*(move==='walk'?.5:1):0);
+ const phase=TAU*k,step=o.step||0;
+ const rush=move==='skill'||move==='dash',ult=move==='ult',ev=move==='evolve',support=move==='support';
+ const hit=move==='attack',wind=hit?sunPeak(p,.03,.16,.34):rush?sunPeak(p,.03,.16,.37):ult?sunPeak(p,.03,.13,.29):0;
+ const impact=hit?sunPeak(p,.13,.33,.76):rush?sunPeak(p,.17,.36,.86):ult?sunPeak(p,.18,.48,.91):support?sunPeak(p,.15,.28,.79):0;
+ const ascend=ev?sunPeak(p,.07,.43,.95):0;
+ const breath=freeze?0:sin(t*3.2);
+ const dx=32*impact-14*wind+8*stride*sin(phase);
+ const dy=freeze?0:-(ascend*13)+stride*(3+4*cos(phase*2))-2*breath;
+ const tilt=freeze?0:.026*breath*(1-stride)+.09*stride+.065*impact-.028*wind;
+ const rear=sunNames.map((name,j)=>{
+  const side=j<3?-1:1,level=j<3?2-j:j-3;
+  let fl=freeze?0:.022*sin(t*2.9+j*.59)+.034*stride*sin(phase+j*.72);
+  let elbow=freeze?0:.023*cos(t*3.4+j*.8);
+  if(hit){
+   const selected=3+(step%3);
+   if(j===selected){fl+=.24*impact-.14*wind;elbow+=.19*impact-.10*wind}
+   else {fl+=side*(level-1)*.15*impact;elbow+=side*(level-1)*.11*impact}
+  }
+  if(rush||support){
+   const k=sunPeak(p,.11+level*.03,.36+level*.035,.83+level*.03);
+   fl+=side*((level-1)*.18*k-.04*wind);elbow+=side*((level-1)*.16*k+.05*k);
+  }
+  if(ult){
+   // Each actual linkage chambers, snaps into one of six staggered
+   // strike bands, and retracts. No scaling of bones or fists.
+   const at=.28+j*.06;
+   const chamber=sunPeak(p,at-.17,at-.09,at-.015);
+   const thrust=sunPeak(p,at-.065,at,at+.15);
+   const turns=[-.15,.19,.24,.22,.16,.12];
+   const folds=[-.12,-.16,-.18,.20,.18,.23];
+   // Chamber travels much farther than contact: the fist snaps from a
+   // compact folded arm into its original clear, extended fan band.
+   const load=[.15,-.19,-.24,-.20,-.17,-.12];
+   const foldLoad=[.58,-.57,-.62,-.60,-.62,-.65];
+   fl+=turns[j]*thrust+load[j]*chamber;
+   elbow+=folds[j]*thrust+foldLoad[j]*chamber;
+   // Top/middle arms leave clearance for the adjacent moving linkage.
+   const before=j>0?sunPeak(p,at-.145,at-.06,at+.04):0;
+   const after=j<5?sunPeak(p,at-.025,at+.06,at+.16):0;
+   fl+=side*(level-1)*(.13*before+.13*after)
+  }
+  if(ev){fl+=side*(level-1)*.19*ascend;elbow+=side*(level-1)*.16*ascend}
+  return {name,j,angle:fl,fold:elbow,reach:Math.max(impact,ascend)}
+ });
+ const left=freeze?0:.024*breath+.23*stride*sin(phase+.2)+.30*wind+.20*impact;
+ const right=freeze?0:-.019*breath-.24*stride*sin(phase+.2)+.23*wind-(hit?1.1*impact:rush||ult?.78*impact:support?.4*impact:.1*impact);
+ const legA=freeze?0:stride*.28*sin(phase)-.035*impact;
+ const legB=freeze?0:-stride*.28*sin(phase)+.025*impact;
+ const liftA=stride*max(0,sin(phase))*33,liftB=stride*max(0,-sin(phase))*33;
+ return {move,p,t,dx,dy,tilt,rear,left,right,legA,legB,liftA,liftB,impact,ascend,freeze}
+}
+function sunPiece(c,key){
+ const a=sunParts[key];c.drawImage(sunAtlas,...a.rect,...a.xy,...a.size)
+}
+function sunRotate(c,p,a,paint){
+ c.save();c.translate(...p);c.rotate(a);c.translate(-p[0],-p[1]);paint();c.restore()
+}
+function sunBody(c,v,paint){
+ c.save();c.translate(sunRoot+v.dx,sunHip+v.dy);c.rotate(v.tilt);c.translate(-sunRoot,-sunHip);paint();c.restore()
+}
+function sunBoot(c,key,ang,lift){
+ // Foot placement is on the existing floor; lift only swinging boot.
+ const a=sunParts[key],x=key==='leftLeg'?532:763,ankleY=1047;
+ const ankle=sunRot([x,ankleY],a.pivot,ang);
+ // The shin tracks the hip; the shoe follows the translated ankle but
+ // stays flat. The overlapping original cuff hides the ankle seam.
+ c.save();c.translate(0,ankleY-ankle[1]-lift);
+ sunRotate(c,a.pivot,ang,()=>{c.save();c.beginPath();c.rect(0,0,1254,1064);c.clip();sunPiece(c,key);c.restore()});c.restore();
+ c.save();c.translate(ankle[0]-x,-lift);c.beginPath();c.rect(0,1034,1254,220);c.clip();sunPiece(c,key);c.restore()
+}
+function sunPaint(c,o,freeze,sz){
+ const v=sunPose(o,freeze),z=sz/sunFoot;
+ c.save();
+ try {
+  c.globalAlpha*=o.alpha??1;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='medium';
+  c.scale((o.face||o.dx||1)<0?-z:z,z);c.translate(-sunRoot,-sunFoot);
+  if(freeze&&v.move==='idle'){c.drawImage(sunStill,0,0);return true}
+  sunBody(c,v,()=>{
+   for(const a of v.rear){
+    const q=sunParts[a.name];
+    sunRotate(c,q.pivot,a.angle,()=>{
+     sunPiece(c,a.name+'-upper');
+     sunRotate(c,q.elbow,a.fold,()=>sunPiece(c,a.name+'-fore'));
+    });
+   }
+  });
+  sunBoot(c,'leftLeg',v.legA,v.liftA);
+  sunBoot(c,'rightLeg',v.legB,v.liftB);
+  sunBody(c,v,()=>{
+   if(abs(v.left)>.05||abs(v.right)>.05||v.move==='run'||v.move==='walk')sunPiece(c,'lining');
+   sunPiece(c,'core');
+   sunRotate(c,sunParts.leftHand.pivot,v.left,()=>sunPiece(c,'leftHand'));
+   sunRotate(c,sunParts.rightHand.pivot,v.right,()=>sunPiece(c,'rightHand'));
+  });
+  return true
+ }finally{c.restore()}
+}
+function sunRot(pt,p,a){const x=pt[0]-p[0],y=pt[1]-p[1];return [p[0]+x*cos(a)-y*sin(a),p[1]+x*sin(a)+y*cos(a)]}
+function sunWorld(v,xy){
+ const p=sunRot(xy,[sunRoot,sunHip],v.tilt);
+ return {x:(p[0]+v.dx-sunRoot)*100/sunFoot,y:(p[1]+v.dy-sunFoot)*100/sunFoot}
+}
+// FX follows the same articulated hands in 100-high units: order red,
+// orange, gold, green, cyan, violet. No extra game physics or effect state.
+function sunPoints(o={}){
+ const freeze=!!(o.still||G.Q4J?.state?.reduce||media?.matches),v=sunPose(o,freeze);
+ const hands=v.rear.map(a=>{
+  const q=sunParts[a.name],xy=sunRot(sunRot(q.tip,q.elbow,a.fold),q.pivot,a.angle);
+  const gem=sunRot(sunRot(sunGems[a.j],q.elbow,a.fold),q.pivot,a.angle);
+  return {...sunWorld(v,xy),gem:sunWorld(v,gem),color:q.color,name:a.name}
+ });
+ const core=sunWorld(v,[721,529]);
+ const natural=[sunWorld(v,sunRot([510,790],sunParts.leftHand.pivot,v.left)),sunWorld(v,sunRot([868,790],sunParts.rightHand.pivot,v.right))];
+ return {hands,gems:hands.map(a=>({...a.gem,color:a.color,name:a.name})),core,natural,reach:v.impact}
+}
+G.QSunLegend=Object.freeze({ready:sunLoad,isReady:()=>sunReady,points:sunPoints,handles:(o)=>sunReady&&o?.skin===SUN&&!!o.evo});
+
 // Standing sheets first: they are what the wardrobe and the first step need.
 const load=key=>{
  const img=source[key]=new Image();
@@ -51,12 +238,21 @@ function register(skin,e){
  if(!img?.naturalWidth)return null;
  const [x,y,r,b]=sheets[tag][idx],w=r-x,h=b-y;
  const [root,face,hip,lo,hi]=marks[tag][idx],bird=e&&(n===17||n===18),ghost=e&&n===19;
+ // Keep atlas destination coordinates for native masks/feet/hinges.
+ // Only the source rectangle changes to (0,0,w,h) for a registered patch.
  const rec={n,e,tag,idx,img,x,y,w,h,b,r,root,face,hip,lo,hi,bird,ghost,ref};
+ rec.paint=c=>plate(c,rec);
+ if(actions[tag])patchFor(actions[tag],idx);
+ patchFor(tag,idx);
  // Moving layers are made only for the actors present in a scene.
  if(cache.size>=12)cache.delete(cache.keys().next().value);
  cache.set(ref,rec);return rec
 }
-function plate(c,q){c.drawImage(q.img,q.x,q.y,q.w,q.h,q.x,q.y,q.w,q.h)}
+function paintCel(c,key,idx,img,x,y,w,h,dx,dy,dw,dh){
+ const patch=patchFor(key,idx);
+ c.drawImage(patch||img,patch?0:x,patch?0:y,w,h,dx,dy,dw,dh)
+}
+function plate(c,q){paintCel(c,q.tag,q.idx,q.img,q.x,q.y,q.w,q.h,q.x,q.y,q.w,q.h)}
 // Hinges belong to the actual costume: fists and elbow bearings, tail,
 // camera barrel, lantern or flight feather. Points are on the drawn seams.
 const hinges={
@@ -187,7 +383,7 @@ function runningShot(c,q,m,dx,dy){
  if(!q.release){
    const cut=shotHems[+q.e][q.idx-3].map((v,j)=>v*(j%2?h:w)/100);
    const cv=canvas(w,h),p=cv.getContext('2d');
-   p.clip(path([0,0,...cut,w,0]));p.drawImage(im,x,y,w,h,0,0,w,h);
+   p.clip(path([0,0,...cut,w,0]));paintCel(p,key,q.idx,im,x,y,w,h,0,0,w,h);
    q.release=cv;
  }
  const scale=q.h/h*(.68+.32*size);
@@ -210,7 +406,7 @@ function strike(c,q,m,move,freeze){
  c.scale(a,a);c.translate(-waist,-h);
  const clip=G.Q19Masks?.[key]?.[q.idx];
  if(clip)c.clip(path(clip));
- c.drawImage(im,x,y,w,h,0,0,w,h);c.restore();
+ paintCel(c,key,q.idx,im,x,y,w,h,0,0,w,h);c.restore();
  return true
 }
 function draw(c,o){
@@ -219,6 +415,10 @@ function draw(c,o){
  if(q.e!==!!o.evo)o={...o,evo:q.e};
  const freeze=!!(o.still||G.Q4J?.state?.reduce||media?.matches);
  const move=freeze&&!o.poseOnly?'idle':o.move||'idle';
+ if(sunReady&&o.skin===SUN&&o.evo){
+  let sz=o.height||75*175/172;if(sz===84||sz===99)sz=75*175/172;
+  return sunPaint(c,{...o,move,action:move,kind:move,progress:freeze&&o.poseOnly?.39:o.progress},freeze,sz)
+ }
  const k=freeze&&o.poseOnly?.39:limit(o.progress||0),t=freeze?0:(o.time??G.Q4J?.state?.clock??performance.now()*.001);
  const m={i:o.i,k,t,step:o.step||0,action:move,phase:freeze?.18:((o.cycle??t*1.64)%1+1)%1,run:limit(o.run??1),stride:o.stride,
   striding:move==='run'||move==='walk',planted:['attack','skill','ult','support'].includes(move),
@@ -254,10 +454,17 @@ function portrait(i,id,evo){
  if(portraits.has(q.ref))return portraits.get(q.ref);
  const cv=canvas(120,120),c=cv.getContext('2d');
  c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ if(sunReady&&id===SUN&&evo){
+  // Exact approved eye/mouth/head and chest in the usual HUD framing.
+  c.drawImage(sunStill,380,12,480,480,0,0,120,120);
+  portraits.set(q.ref,cv);return cv
+ }
  const pct=q.bird?min(110/q.w,106/q.h):120*(q.ghost?1.82:q.n===11&&q.e?1.86:q.n===5&&q.e?1.84:q.e&&i===0?1.98:2.23)/q.h;
  c.translate(60,q.bird?60:7);c.scale(pct,pct);
  c.translate(-q.face,-q.y-(q.bird?q.h/2:0));plate(c,q);
  portraits.set(q.ref,cv);return cv
 }
-G.Q19Press=Object.freeze({ready,draw,portrait});
+G.Q19Press=Object.freeze({ready,patchReady,draw,portrait,
+ patchStatus:()=>[...patchInfo.values()].map(({key,idx,rect,state})=>({key,idx,rect:[...rect],state}))
+});
 })();
