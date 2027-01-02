@@ -7,7 +7,7 @@
  const prices=[12,15],effects=['Hồi 12% máu tối đa','Giảm 20% mức chậm do địa hình'];
  // Private, isolated pilot: no change to ordinary saves or the approved
  // calendar. Only committed work after the garden was fed/watered can help.
- const flowKinds=Object.freeze({hunt:'Thắng kèo săn',photo:'Nộp ảnh',ship:'Chốt ca giao hàng',mine:'Nhặt khoáng',fish:'Câu được cá'});
+ const flowKinds=Object.freeze({hunt:'Thắng kèo săn',ship:'Chốt ca giao hàng',mine:'Nhặt khoáng',fish:'Câu được cá'});
  const flowEnabled=()=>G.Q444Trial==='gardenflow1504';
  const flowDay=v=>typeof v==='string'&&/^\d+:[0-6]$/.test(v);
  function flowRead(v){return v?.v===1?{v:1,day:flowDay(v.day)?v.day:null,used:num(v.used,2),

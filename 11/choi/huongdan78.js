@@ -112,7 +112,7 @@ const PHONE_SHORT=[PHONE[0],PHONE[1],PHONE[2],PHONE[3],PHONE[5],PHONE[9]];
 const LOOP=[
  ['Mở Linh','Thắng <b>2 kèo săn</b>. Đủ mục tiêu, đi qua cổng.'],
  ['Sau trận','<b>Kèo tiếp</b> đi săn ngay. <b>Về đảo</b> để dùng xu, tiêu bản rèn đội.'],
- ['Làm nghề','Chụp ảnh lấy giấy ảnh, đào đá lấy hóa chất để rửa thẻ. Trồng nấm dùng trong trận hoặc bán lấy xu.'],
+ ['Làm nghề','Đấu bài hoặc đổi tiêu bản lấy giấy ảnh; đào đá lấy hóa chất để rửa thẻ. Trồng nấm dùng trong trận hoặc bán lấy xu.'],
  ['Xây phố','<b>Giao cơm</b> để mở Cơm sườn miễn phí. Xây Khu bảo hộ cho dân đánh phụ, Chốt gác để thuê người.'],
  ['Nhận công','Thắng kèo săn được <b>1 dấu</b>. Đủ 4 dấu chọn tiền hoặc tiêu bản.'],
  ['Cốt truyện','Có <b>28 ngày</b> để hạ Mắt Xanh. Mỗi ngày hai buổi. Chạm <b>Lối về</b> trên đảo để xem bước kế.']
@@ -123,7 +123,7 @@ const TIPS=[
  ['Lên hạng từ F đến S','Hạng săn cao hơn, kèo khó hơn và thưởng lớn hơn.'],
  ['Đào đá','Menu → Kiếm việc làm → Đào đá. Hóa chất từ mạch đã nhặt dùng rửa thẻ; pha khoáng để hỗ trợ săn, ươm hoặc xây phố.'],
  ['Radio 444','Đảo → Thêm → Radio 444.'],
- ['Mở trang phục','Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
+ ['Mở trang phục','Thu mẫu từ 3 loài dị thể hoặc giao cơm để mở Hip Hop. Xem từng bộ ở Nhiệm vụ → Phần thưởng.'],
  ['Hạng kèo ngẫu nhiên','Kèo đầu hạng F. Sang buổi hoặc thắng săn nhanh sẽ bốc hạng mới, tối đa bằng hạng đội. Đổi hồ sơ vẫn giữ hạng.'],
  ['Hồ sơ quái','Đánh trúng, hồ sơ tự lưu và dấu trên quái sáng trong 5 giây. Dũng gọi được dị thể có thẻ.'],
  ['Thấy vệt đỏ là né',()=>''+(touch()?'Chạm »':'Bấm K')+' để lướt ngang. Mỗi lần lướt tốn năng lượng.'],
@@ -147,7 +147,7 @@ function dayHTML(){
 function collectionHTML(){
  const c=G.Q72Life.collection();
  const rows=[
-  ['Bài nhạc',c.songs,c.totalSongs,'Săn ảnh hoặc phát tờ rơi để mở nhạc.'],
+  ['Bài nhạc',c.songs,c.totalSongs,'Phát tờ rơi để mở nhạc.'],
   ['Nhân vật',c.heroes,c.totalHeroes,!G.Q75.unlocked(2)?'Thắng 2 kèo Săn quái để Linh vào đội.':'Xem cách mở từng người ở Mục tiêu.'],
   ['Hồ sơ quái',c.samples,c.totalSamples,'Hạ quái, mẫu rơi tự lưu vào Sổ tay.']
  ];

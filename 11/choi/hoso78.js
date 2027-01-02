@@ -155,7 +155,7 @@
   let foot='Sổ tay · '+species+'/'+types.size+' loài';
   if(fresh&&species===wideAt)foot='Mở khóa · Hút vật chứng xa hơn';
   if(fresh&&species===markAt)foot='Hạ quái còn dấu để lấy mẫu mới';
-  try{Q98Save.local.setItem(key,JSON.stringify(book))}catch{foot='Chỉ giữ tới khi tải lại'}
+  try{Q98Save.local.setItem(key,JSON.stringify(book));if(fresh)G.QReview444?.specimenNew?.(id)}catch{foot='Chỉ giữ tới khi tải lại'}
   G.Q82?.event('scan',1);
   if(fresh)celebrate(types.get(id),species===types.size?'Đủ bộ tiêu bản!':'Tiêu bản mới!',foot,1,true);
   G.Q4J?.num(e.x,e.y,50,'+1 MẪU · '+types.get(id).name,'#9bddff',true);

@@ -2,9 +2,10 @@
 (()=>{
  'use strict';
  const G=globalThis,sg=G.Q4SG;
- const id=kind=>kind==='food'||kind==='rice'?2:kind==='photo'?0:-1;
+ const id=kind=>kind==='food'||kind==='rice'?2:-1;
  function preview(kind){
   const life=G.Q72Life;
+  if(id(kind)<0)return '';
   if(!life?.shift86())return '';
   if(life.shift86()==='Hết tuần')return 'Hết tuần';
   return life.jobs86().find(t=>t.i===id(kind))?.benefit||'Đào dở ở B3';
@@ -39,134 +40,6 @@
   if(quiet)return;
   el.animate?.([{boxShadow:'inset 0 0 0 4px '+(bad?'#e78b56':'#e5c77d')},{boxShadow:'inset 0 0 0 4px transparent'}],{duration:320});
  }
- // Track a moving subject with a sliding focus plane. A sharp photo converts to
- // a starred negative. Focus locks are limited; reduced motion uses manual framing.
- function photo({field,controls,say,point,open,spec,limit,slip,begin,active,quiet,action,focus,sound,img,shuffle}){
-  const root=field.parentElement,help=root.querySelector('.talk79>p');
-  const roll=shuffle(sg.USABLE).slice(0,limit);
-  const width=[40,36,32,28,25,22,19][spec.level];
-  let shot=0,locks=quiet?0:spec.locks,sharp=0;
-  let pos=.5,frame=.5,hold=false,age=0,speed=0,last=0,drag=null;
-  field.innerHTML='<div class="lens79 rest79" style="--focus86:'+width+'%">'+
-   '<i aria-hidden="true"><span></span></i><div class="still79"></div>'+
-   '<small class="shots86"></small><b class="counter143"></b><span class="read143"></span></div>'+
-   '<div class="roll79" aria-label="Ảnh đã chụp">'+roll.map((m,i)=>'<div><span>0'+(i+1)+'</span></div>').join('')+'</div>';
-  const lens=field.firstChild,reticle=lens.firstChild,strip=field.lastChild;
-  const layer=lens.querySelector('.still79'),tag=lens.querySelector('.shots86'),live=lens.querySelector('.read143'),score=lens.querySelector('.counter143');
-  controls.innerHTML=action('snap',camera+'Chụp','class="l72primary"')+(locks?action('lock','Khóa nét × '+locks):'');
-  const snap=controls.firstChild,lock=controls.querySelector('[data-work=lock]');
-  const center=()=>Math.abs(frame-pos)*200/width;
-  const hint=()=>{
-   help.textContent=hold?'Đã giữ nét. Bấm Chụp!':quiet?(touch()?'Chạm quái rồi bấm Chụp.':'Dùng ← → canh khung rồi Enter.'):
-    touch()?'Kéo khung theo quái. Xanh thì chụp!':'← → ngắm · Enter chụp'+(locks?' · F khóa nét':'');
-  };
-  function paint(){
-   const miss=center(),state=miss<=.42?'sharp':miss<=1?'ready':'move';
-   if(lens.dataset.focus!==state){
-    lens.dataset.focus=state;
-    live.textContent=state==='sharp'?'★ Đúng tâm':state==='ready'?'Chụp!':pos<frame?'← Sang trái':'Sang phải →';
-    snap.classList.toggle('ready143',miss<=1);
-   }
-   reticle.style.left=(frame*100)+'%';
-   layer.style.left=pos*100+'%';
-  }
-  function travel(now){
-   if(!open())return;
-   if(!hold&&active()&&now-last>=32){
-    age+=Math.min(90,now-last)*.001;
-    const a=age*speed,side=shot%2?1:-1;
-    // A pass and a short reversal on advanced ranks. Both shapes cross the centre.
-    pos=.5+side*(.32*Math.cos(a)+(spec.level>2 ? .045*Math.sin(3*a) : 0));
-    layer.style.setProperty('--turn',Math.sin(a)*side>0?1:-1);
-    last=now;paint();
-   }else if(hold||document.hidden)last=now;
-   requestAnimationFrame(travel);
-  }
-  function target(){
-   const m=roll[shot],scene='assets/ban71/'+['z0a','z0b','z1b','z2a','z3a','z3b'][shot]+'.webp';
-   lens.style.setProperty('--shot','url('+scene+')');
-   tag.textContent=m.name;score.innerHTML=star+sharp+'/'+limit;
-   layer.innerHTML=action('aim',img(m.asset)+'<em></em>','aria-label="Ngắm '+m.name+'"');
-   const aim=layer.firstChild;
-   age=0;frame=.5;hold=false;
-   pos=quiet?[.25,.75,.35,.65,.23,.8][shot]:shot%2?.82:.18;
-   speed=Math.PI/([2.45,2.25,2.05,1.95,1.8,1.6,1.45][spec.level]*(shot ? .9+Math.random()*.24 : 1));
-   if(lock){lock.disabled=!locks;lock.textContent='Khóa nét × '+locks}
-   if(!quiet&&m.motion){
-    // Keep the single original still until the four-frame walk strip decodes.
-    const film=new Image();
-    film.onload=()=>{
-     if(!aim.isConnected)return;
-     const tile=document.createElement('span');
-     tile.className='stride143';
-     tile.style.backgroundImage='url('+m.motion.asset+')';
-     aim.firstChild.replaceWith(tile);
-    };
-    film.src=m.motion.asset;
-   }
-   aim.onclick=()=>{
-    if(!open()||hold||!aim.isConnected)return;
-    if(locks)secure();else{frame=pos;paint();focus(snap)}
-   };
-   strip.children[shot].classList.add('current143');
-   hint();paint();
-  }
-  function secure(){
-   if(!open()||!locks||hold)return;
-   begin();locks--;hold=true;frame=pos;
-   lock.disabled=true;lock.textContent='Khóa nét × '+locks;
-   hint();paint();sound('leaf');focus(snap);
-  }
-  if(lock)lock.onclick=secure;
-  const steer=x=>{
-   if(!open()||hold)return;
-   begin();frame=Math.min(.87,Math.max(.13,x));paint();
-  };
-  const set=e=>{const box=lens.getBoundingClientRect();steer((e.clientX-box.left)/box.width)};
-  lens.onpointerdown=e=>{
-   if(!e.isPrimary||e.button!==0||hold||!open())return;
-   drag={id:e.pointerId,x:e.clientX,onTarget:!!e.target.closest('[data-work=aim]')};
-   if(!drag.onTarget){lens.setPointerCapture(e.pointerId);set(e)}
-  };
-  lens.onpointermove=e=>{
-   if(e.pointerId!==drag?.id)return;
-   if(drag.onTarget&&Math.abs(e.clientX-drag.x)<5)return;
-   if(drag.onTarget){drag.onTarget=false;lens.setPointerCapture(e.pointerId)}
-   set(e);
-  };
-  lens.onpointerup=lens.onpointercancel=()=>{drag=null;focus(snap)};
-  snap.onclick=()=>{
-   if(!open())return;
-   const miss=center();
-   begin();
-   if(miss>1){
-    pulse(lens,quiet,true);say('Lệch khung · −3 giây');slip(3);
-    return;
-   }
-   sound('attack',1);pulse(lens,quiet);
-   const mark=miss<=.42,print=strip.children[shot];
-   if(mark)sharp++;
-   print.className='print143';print.style.setProperty('--shot',lens.style.getPropertyValue('--shot'));
-   print.innerHTML=img(roll[shot].asset)+(mark?star:'');
-   print.setAttribute('aria-label',roll[shot].name+(mark?' · Đúng tâm':''));
-   shot=point(sharp+'/'+limit+' ảnh đúng tâm',sharp>=Math.ceil(limit*.66));
-   if(shot===limit){
-    hold=true;score.innerHTML=star+sharp+'/'+limit;live.textContent='Đủ ảnh';
-    return;
-   }
-   target();focus(snap);
-   say(mark?'★ Đúng tâm!':'Ảnh rõ · Canh giữa lấy sao');
-  };
-  bind.set(root,(k,repeat)=>{
-   if(k.toLowerCase()==='f'&&lock){if(!repeat)secure();return true}
-   if(k!=='ArrowLeft'&&k!=='ArrowRight')return false;
-   steer(frame+(k==='ArrowLeft'?-.05:.05));focus(snap);return true;
-  });
-  target();say('Canh giữa khung để lấy sao.');
-  if(!quiet){last=performance.now();requestAnimationFrame(travel)}
- }
- // Draw a single connected street, then derive both the real move budget and
- // the hint from it. Never require a detour through the customer to get heat.
  function roads(spec,limit,shuffle){
   const cols=spec.level<2?4:spec.level<5?5:6,size=cols*3,home=cols*2;
   const cells=Array.from({length:size},(_,i)=>i);
@@ -305,5 +178,5 @@
   });
   start();
  }
- G.QViec143=Object.freeze({open,preview,photo,rice,key});
+ G.QViec143=Object.freeze({open,preview,rice,key});
 })();

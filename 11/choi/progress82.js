@@ -113,7 +113,7 @@
   ['lan-go-cua',0,2,1,'người','Mở QUÁI! lêDUY để nhận áo Chợ Tắt Đèn.',()=>+hero(0)],
   ['rap-deo-vai',1,2,1,'người','Mở Khứa Dũng để nhận áo Chợ Tắt Đèn.',()=>+hero(1)],
   ['dieu-ca-nguoc-gio',2,2,1,'người','Mở Phương Linh để nhận áo Chợ Tắt Đèn.',()=>+hero(2)],
-  ['hip-hop',0,0,3,'kèo','Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm trong phố.',()=>G.Q72Life?.favors?.()],
+  ['hip-hop',0,0,3,'kèo','Thu mẫu từ 3 loài dị thể hoặc giao cơm trong phố.',()=>G.Q72Life?.favors?.()],
   ['dung-may',1,0,3,'mẫu','Thu 3 vật chứng hoặc mẫu quái rơi trong hợp đồng.'],
   ['linh-bang',2,0,6,'lọ','Nhặt 6 tiêu bản trong hợp đồng.'],
   ['hac-hoa',0,1,2,'kèo','QUÁI! lêDUY dẫn đội thắng 2 hợp đồng.'],

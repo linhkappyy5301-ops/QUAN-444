@@ -290,7 +290,6 @@
   if(here===1&&G.QBen444?.enterFishing)g.spots.push({id:'fish444',x:45,z:-213,h:85,marker:'service',name:'Bến Hàm Cá · Câu cá',verb:'Đi câu'});
   g.labGate=here===1&&G.QBen444?.enterLab?labGate:null;
   if(g.labGate)g.spots.push(g.labGate);
-  if(here===1&&G.QReview444)g.spots.push({id:'photoReview444',x:495,z:-200,h:85,marker:'service',name:'Âm bản · Phòng ảnh',verb:'Săn ảnh'});
   if(here===4&&G.QPumpReview444)g.spots.push({id:'pump444',x:-220,z:-200,h:85,marker:'service',name:'Xưởng Bơm 08',verb:'Vào xưởng'});
   if((here===0||here===3)&&G.QReview444?.snapshot().nu>=1&&G.QReview444.snapshot().nu<4)g.spots.push({id:'nu444',x:here===0?-440:420,z:118,h:85,marker:'service',name:'Nu · con hẻm',verb:'Tìm Nu'});
   // Services and destinations are independent from the hunt.
@@ -403,7 +402,6 @@
    ...(G.QQuan1500?[['quan1500','Sạp Đồ Nghề',direct444(0,'quan1500'),G.QQuan1500.ready?'Có '+G.QQuan1500.total()+' món để bán':'Đi săn để có hàng']]:[]),
    ...(G.QBen444?.enterFishing?[['fish444','Câu cá',direct444(1,'fish444'),'Bến Hàm Cá']]:[]),
    ...(G.QBen444?.enterLab?[['lab444','Khu ươm dị thể',direct444(1,'lab444'),'Bến Hàm Cá · khu ươm']]:[]),
-   ...(G.QReview444?[['photoReview444','Săn ảnh',direct444(1,'photoReview444'),'Bến Hàm Cá']]:[]),
    ...(G.QPumpReview444?[['pump444','Khai khoáng',direct444(4,'pump444'),'Hẻm cơ khí · Bơm 08']]:[]),
    m?['shipBook',m.ride!=null?'Chuyến đang chở':'Ca giao hàng',ship.book,'Mở lại ca đang dở']:
     ['shipVisit','Giao hàng',direct444(g.zone===3?3:0,'rice',()=>ship.visit()),QBike99.owned()?'Quán cơm · nhận đơn':'Quán cơm · cần xe máy'],
@@ -411,7 +409,7 @@
    ...(G.QPho143?[['build444','Xây phố',()=>{walk();openBuild()},'Khu đang đứng']]:[]),
    ...(G.QReview444?[['petFollow','Thú đồng hành',petMenu,pet?(G.QPetFollow444?.name(pet)||'Đang đi cùng'):'Thú đã mở khóa']]:[])
   ];
-  const areaNotes=['Giao hàng · Trang phục','Câu cá · Ươm quái · Săn ảnh','Đò · Săn thủy quái','Trụ sở · Quán cơm','Khai khoáng · Xe máy · Xưởng Sắt'];
+  const areaNotes=['Giao hàng · Trang phục','Câu cá · Ươm dị thể','Đò · Săn thủy quái','Trụ sở · Quán cơm','Khai khoáng · Xe máy · Xưởng Sắt'];
   const districts=streets.map(n=>[
    'area'+n,places[n],()=>{if(openZone(n)){if(n===g.zone)walk();else travel(n)}},
    !openZone(n)?'Chưa mở · theo cốt truyện':n===g.zone?'Đang ở đây · '+areaNotes[n]:
@@ -570,11 +568,6 @@
   if((s.streetLearn||0)<2){s.streetLearn=2;save()}
   h.dir=target.x<h.x?-1:1;
   if(target.id==='rideStop')return ship.arrive();
-  if(target.id==='photoReview444'){
-   save();set('lab');snd.pause(true);
-   const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
-   import(new URL('photo-review444.mjs?v=1504',document.baseURI).href).then(m=>{if(!active()||g.view!=='lab')return;if(!m.enter(resume))resume()}).catch(e=>{console.error('Âm bản review',e);resume()});return;
-  }
   if(target.id==='quan1500'){
    save();set('lab');snd.pause(true);
    const resume=()=>{if(active()&&g.view==='lab'){last=0;g.cut=true;set('walk');proximity();syncAudio()}};
@@ -778,32 +771,33 @@
   if(key==='fish'||key==='lab')return G.QBen444?.[key==='fish'?'enterFishing':'enterLab'](lead,back,island?'island':'menu')||false;
   if(key==='pump')return G.QPumpReview444?.enter(back,island?'island':'menu')||false;
   if(key==='quan')return G.QQuan1500?.enter(back)||false;
-  if(key!=='photo'&&key!=='ship')return false;
+  if(key!=='ship')return false;
   if(key==='ship'&&!G.QBike99?.owned())return false;
   const waiting=D.createElement('dialog');waiting.id='activityDirect1504';waiting.setAttribute('aria-label','Đang mở khu hoạt động');
-  const name=key==='photo'?'Săn ảnh':'Giao hàng';
+  const name='Giao hàng';
   waiting.innerHTML='<p role="status">Đang mở '+name+'…</p><button type="button">'+label+'</button>';
   D.body.append(waiting);waiting.showModal();
   let cancelled=false;
   const cancel=()=>{cancelled=true;waiting.close();waiting.remove();back()};
   waiting.querySelector('button').onclick=cancel;
   waiting.addEventListener('cancel',e=>{e.preventDefault();cancel()});
-  import(new URL((key==='photo'?'photo-review444.mjs':'shipper-review444.mjs')+'?v=1504',D.baseURI).href).then(mod=>{
+  import(new URL('shipper-review444.mjs'+'?v=1504',D.baseURI).href).then(mod=>{
    if(cancelled||!waiting.open)return;
    waiting.close();waiting.remove();
    if(mode!=='menu'||D.querySelector('dialog[open]')||!mod.enter(back)){back();return}
-   const shell=D.querySelector('#'+(key==='photo'?'photoReview444':'shipperReview444')+' > div')?.shadowRoot;
+   const shell=D.querySelector('#'+'shipperReview444'+' > div')?.shadowRoot;
    for(const id of ['cityReturn','briefReturn']){const b=shell?.getElementById(id);if(b){b.textContent=label;b.setAttribute('aria-label',label.replace('‹ ',''))}}
   }).catch(e=>{console.error('Mở khu trực tiếp',e);if(!cancelled){waiting.close();waiting.remove();back()}});
   return true;
  }
  function enter(island=false,prefer){
+  if(prefer==='activity-photo')return false;
   if(active())return true;
   if(mode==='hq'&&ldAccepted&&ldRewarded)ldResetMenu();
   if(ldAccepted||G.Q59Tap?.active||!art||!D.body||D.querySelector('dialog[open]'))return false;
   if(String(prefer).startsWith('activity-')){
    const key=String(prefer).slice(9);
-   if(['fish','lab','pump','photo','quan'].includes(key)||key==='ship'&&G.QBike99?.owned())return nativeActivity444(key,island===true);
+   if(['fish','lab','pump','quan'].includes(key)||key==='ship'&&G.QBike99?.owned())return nativeActivity444(key,island===true);
   }
   fromMap=island===true;
   clearKeys();s=read();const lead=mode==='board'&&G.Q75.unlocked(chosen)?chosen:G.Q75.main;
@@ -835,7 +829,7 @@
    if(!active()||generation!==sceneGen)return;
    frameReady=true;last=0;
    if(g.view==='loading'){
-    if(prefer){s.started=true;walk();if(String(prefer).startsWith('activity-')){const key=String(prefer).slice(9),d={photo:[1,'photoReview444'],lab:[1,'lab444'],fish:[1,'fish444'],pump:[4,'pump444'],ship:[0,'rice'],bike:[4,'mechanic'],nu:[g.zone===3?3:0,(G.QReview444?.snapshot()?.nu||0)===0?'rice':'nu444']}[key];if(d){if(key==='nu'&&G.QReview444?.snapshot()?.nu===4)petMenu();else direct444(d[0],d[1],key==='ship'?()=>ship.visit():undefined)();}}else openBuild(prefer)}
+    if(prefer){s.started=true;walk();if(String(prefer).startsWith('activity-')){const key=String(prefer).slice(9),d={lab:[1,'lab444'],fish:[1,'fish444'],pump:[4,'pump444'],ship:[0,'rice'],bike:[4,'mechanic'],nu:[g.zone===3?3:0,(G.QReview444?.snapshot()?.nu||0)===0?'rice':'nu444']}[key];if(d){if(key==='nu'&&G.QReview444?.snapshot()?.nu===4)petMenu();else direct444(d[0],d[1],key==='ship'?()=>ship.visit():undefined)();}}else openBuild(prefer)}
     else if(!s.started){s.started=true;intro(0)}
     else walk();
    }

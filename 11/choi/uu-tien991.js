@@ -25,15 +25,15 @@
    if(task.action==='armour993')G.QHard991.set(true);
    return true;
   }
-  if(!['tree992','forge992','mine992','rice992','photo992','bike992','quan992'].includes(task.action))return false;
+  if(!['tree992','forge992','mine992','rice992','bike992','quan992'].includes(task.action))return false;
   const island=document.getElementById('life72');
   if(!island?.open||!island.querySelector('.home86'))return false;
   if(task.action==='bike992'||task.action==='quan992'){
    const state=life.read();if(mode!=='menu'||state.run||state.dig85||state.slot>=14)return false;
    island.querySelector('[data-life=exit]')?.click();
    if(!G.QDo99?.enter(true,task.action==='bike992'?'activity-bike':'activity-quan'))life.open(true);
-  }else if(['mine992','rice992','photo992'].includes(task.action)){
-   if(!life.work992?.(task.action==='photo992'?0:task.action==='mine992'?1:2))island.querySelector('[data-life=mission]')?.click();
+  }else if(['mine992','rice992'].includes(task.action)){
+   if(!life.work992?.(task.action==='mine992'?1:2))island.querySelector('[data-life=mission]')?.click();
   }else{
    if(G.Q16Forge)return G.Q16Forge.open(role,task.action==='tree992'?'tree':'stats');
    island.querySelector('[data-life=hq]')?.click();
@@ -199,8 +199,8 @@
    }else if(id==='hip-hop'){
     points=Math.max(83,score);
     const bike=!!G.QBike99?.owned?.(),rice=bike&&owned(1)&&!P.skin('dung-hao');
-    action=bike?'rice992':'photo992';cta=bike?'Giao cơm':'Săn ảnh';
-    advice='Hoàn thành thêm '+remaining(id)+' việc.'+(rice?' Giao cơm để tích cả Há Cảo.':bike?' Hồ sơ săn ảnh và ca giao cơm đều tính.':' Chưa có xe: nộp ảnh dị thể để tiến tới Hip Hop.');
+    action=bike?'rice992':'mission';cta=bike?'Giao cơm':'Nhận kèo săn';
+    advice='Thu mẫu loài mới hoặc giao cơm thêm '+remaining(id)+' lần.'+(rice?' Giao cơm để tích cả Há Cảo.':bike?' Mẫu mới và ca giao cơm đều tính.':' Chưa có xe: săn dị thể để tiến tới Hip Hop.');
    }else if(id==='dung-hao'){
     const bike=!!G.QBike99?.owned?.(),quote=G.QBike99?.price?.()??Infinity,afford=LD.coins>=quote;
     const route=cashRoute();

@@ -29,7 +29,7 @@
  function photoProofs(photo){return Object.entries(photo?.receipts||{}).filter(([key,r])=>r?.event==='photo.evidence'&&typeof r.proof==='string'&&r.proof.length>0&&(['cua-kim-sat','ma-ao-mua','ho-kim-giay'].includes(r.subject)||r.rare===true&&['long-mach','long-mach-con','map-loc'].includes(r.subject))&&key==='photo444/'+r.subject+(r.rare===true?'/rare':'/base'))}
  function petProgress(id){
   if(id==='u-mua')return {ready:LD.ben444?.garden?.seen===true,text:LD.ben444?.garden?.seen===true?'Đã tạo biến dị':'Tạo biến dị một luống trong vườn'};
-  if(id==='muc-am-ban'){const count=new Set(photoProofs(LD.review444?.photo).map(([,r])=>r.subject)).size;return {ready:count>=2,text:Math.min(2,count)+'/2 dị thể khác nhau có ảnh đã nộp Dũng'}}
+  if(id==='muc-am-ban'){const count=new Set([...photoProofs(LD.review444?.photo).map(([,r])=>r.subject),...(G.Q78Album?.collected?.()||[]).map(r=>r.id)]).size;return {ready:count>=2,text:Math.min(2,count)+'/2 loài dị thể có mẫu đã thu'}}
   if(id==='ham-sap'){const count=Array.isArray(LD.review444?.mine?.ore)?LD.review444.mine.ore.slice(0,6).filter(x=>x===3).length:0;return {ready:count>=3,text:Math.min(3,count)+'/3 mạch khoáng đã khai thác ở Bơm 08'}}
   return {ready:false,text:''};
  }
@@ -86,12 +86,6 @@
  function gardenActivity(id,before,after){
   if(!G.QVuon444?.flowEnabled?.()||!LD.ben444?.garden)return null;
   let proof=null,kind=null;
-  const nursery=id.startsWith('photo:mission-complete:nursery1504-')||id.startsWith('photo:receipt:photo444/')&&id.endsWith('/nursery1504');
-  const field=nursery?'focusNursery1504':'focus1457',a=before?.photo?.[field],b=after?.photo?.[field];
-  if((id.startsWith('photo:receipt:')||id.startsWith('photo:mission-complete:'))&&a?.id&&b?.id===a.id&&
-   a.status==='active'&&b.status==='done'&&b.proof&&after.photo.shots?.some(s=>s.uid===b.proof&&s.mission===b.id&&s.ok===true)){
-   proof=b.id;kind='photo';
-  }
   const d=before?.shipper,e=after?.shipper;
   if(id.startsWith('shipper:rev:')&&d?.phase==='street'&&e?.phase==='receipt'&&d.shiftId===e.shiftId&&
    e.log?.length===d.log?.length+1&&e.log.at(-1)?.id===e.shiftId&&e.orders?.some(o=>o.status==='done')){
@@ -103,32 +97,21 @@
   }
   return proof&&kind?G.QVuon444.externalStep(LD.ben444,proof,kind,dayKey()):null;
  }
- function change(id,mutate){const d=snapshot();if(typeof id!=='string'||!id||d.receipts.includes(id))return false;const w={coins:LD.coins,crystals:LD.crystals,trust:{...LD.trust}};
-  // Mực Âm Bản rewards only a new, accepted native photo proof, once per game day.
-  const key=id.startsWith('photo:receipt:photo444/')?id.slice('photo:receipt:'.length):null,prior=key&&d.photo?.receipts?.[key];
+ function change(id,mutate){const d=snapshot();if(typeof id!=='string'||!id||id.startsWith('photo:')||d.receipts.includes(id))return false;const w={coins:LD.coins,crystals:LD.crystals,trust:{...LD.trust}};
   if(!mutate(d,w))return false;
-  if(key&&!prior&&d.following==='muc-am-ban'&&ownsNew(d,'muc-am-ban')&&photoProofs(d.photo).some(([k])=>k===key)){
-   const today=dayKey();if(today&&d.petSkillDays.muc!==today&&Number.isSafeInteger(w.crystals+1)){d.petSkillDays.muc=today;w.crystals++}
-  }
   // Apply the same once-only household tick in the verified job transaction.
   const garden=gardenActivity(id,LD.review444,d);
   d.rev++;d.receipts.push(id);d.receipts=d.receipts.slice(-200);return commitPatch({review444:d,...w,...(garden?{ben444:garden}:{})})
  }
  function claimPet(id){if(!Object.hasOwn(newPets,id)||has(id)||!petProgress(id).ready)return false;return change(newPets[id],d=>{if(ownsNew(d,id)||!petProgress(id).ready)return false;d.petGrants[id]=newPets[id];d.pets.push(id);return true})}
- // In bóng is a daily reprint of a NEW real valid photograph, never replay
- // an archived image or duplicate its evidence/collection receipt.
- function reprintable(d,uid,today){
-  if(!today||typeof uid!=='string'||!uid||d.following!=='muc-am-ban'||!ownsNew(d,'muc-am-ban')||d.petSkillDays.muc===today)return false;
-  const shot=Array.isArray(d.photo?.shots)?d.photo.shots.find(x=>x?.uid===uid):null;
-  if(!shot||shot.capturedDay!==today||shot.ok!==true||shot.rare!==true)return false;
-  const key='photo444/'+shot.id+'/rare';
-  const old=photoProofs(d.photo).find(([k])=>k===key)?.[1];
-  return !!old&&old.proof!==uid;
+ // Existing Mực companion remains useful: one benefit per day for a genuinely collected new specimen.
+ function specimenNew(id){
+  const d=snapshot(),today=dayKey();
+  if(!today||d.following!=='muc-am-ban'||!ownsNew(d,'muc-am-ban')||d.petSkillDays.muc===today||!(G.Q78Album?.collected?.()||[]).some(m=>m.id===id&&m.count===1))return false;
+  return change('muc:specimen-day:'+today,(n,w)=>{if(n.petSkillDays.muc===today||!Number.isSafeInteger(w.crystals+1))return false;n.petSkillDays.muc=today;w.crystals++;return true});
  }
- const canReprint=uid=>reprintable(snapshot(),uid,dayKey());
- function reprintPhoto(uid){const today=dayKey();if(!reprintable(snapshot(),uid,today))return false;
-  return change('photo:muc:day:'+today,(d,w)=>{if(!reprintable(d,uid,today)||dayKey()!==today||!Number.isSafeInteger(w.crystals+1))return false;d.petSkillDays.muc=today;w.crystals++;return true});
- }
+ const canReprint=()=>false,reprintPhoto=()=>false;
+
  function nu(step){const d=snapshot(),steps=['hoi','tim','cho-an','nhan-nu'];if(steps[d.nu]!==step)return false;return change('nu:v1:'+step,(n)=>{if(n.nu!==d.nu)return false;n.nu++;if(n.nu===4){n.pets.push('nu');n.following='nu'}return true})}
  function follow(id){const d=snapshot();if(id!==null&&!d.pets.includes(id))return false;if(d.following===id)return true;return change('follow:'+d.rev+':'+id,n=>{n.following=id;return true})}
  const benefits=()=>({rank:LD_RANKS[ldRank()],npcTrust:clone(LD.trust),shopDiscount:ldRank()>=5?.10:ldRank()>=4?.05:0,tier:ldRank()>=4?'Ưu tiên dịch vụ':'Dịch vụ cơ bản'});
@@ -138,5 +121,5 @@
  const artPreview=true;const nuImage=new Image();if(artPreview)nuImage.src='review444/nu.png';
  function drawNu(c,x,y,heroHeight,dir,moving,ms){if(!artPreview||!nuImage.complete||!nuImage.naturalWidth)return;const base=dir<0?18:0,frame=moving?base+2+Math.floor(ms/110)%6:base+(Math.floor(ms/3210)%2),k=heroHeight*.22/154;c.save();c.translate(x,y);c.drawImage(nuImage,frame%6*384,Math.floor(frame/6)*224,384,224,-192*k,-200*k,384*k,224*k);c.restore()}
 
- G.QReview444=Object.freeze({snapshot,directRiceTurns,deliveryRice,deliveryBlock,following,commitPatch,change,nu,follow,claimPet,petProgress,dayKey,canReprint,reprintPhoto,benefits,price,skill,drawNu,artPreview,wallet:()=>({coins:LD.coins,crystals:LD.crystals}),cityLots:()=>clone(G.QPho143?.read()||LD.pho143?.lots||[]),registry:Object.freeze([{id:'nu',name:'Nu',kind:'đồng hành',role:'exploration',skillId:'mat-meo',skillName:'Mắt mèo',skillEffect:'Gợi ý hướng tới vật kỷ niệm còn ẩn, một lần mỗi ca ghé khu',origin:'Nhiệm vụ phố không chiến đấu',art:'Duy duyệt tạo hình Nu, chờ duyệt build',sale:false},{id:'ca-bong-kinh',name:'Cá bóng kính',kind:'đồng hành',role:'garden',skillId:'tuoi-nam',skillName:'Tưới nấm',skillEffect:'Cá trưởng thành phụ chăm vườn; dùng hook B',origin:'Ảnh và ươm ở Bến Hàm Cá',sale:false},{id:'u-mua',name:'Ú Mưa',role:'garden',skillId:'hung-suong',skillName:'Hứng sương',origin:'Tạo biến dị một luống trong vườn',skillEffect:'Tưới Nấm mang không cần bình · một lần mỗi ngày trong game',asset:'review444/rain.json',sale:false},{id:'muc-am-ban',name:'Mực Âm Bản',role:'specimen',skillId:'in-bong',skillName:'In bóng',origin:'Nộp ảnh của 2 dị thể khác nhau cho Dũng',skillEffect:'+1 tiêu bản mỗi ngày trong game khi nộp hoặc in bóng ảnh hợp lệ mới chụp',asset:'review444/negative.json',sale:false},{id:'ham-sap',name:'Hàm Sập',role:'combat',skillId:'khien-song-sat',skillName:'Khiên song sắt',origin:'Khai thác 3 mạch khoáng ở Bơm 08',skillEffect:'Giảm 10% một đòn trúng trong kèo PvE thông thường',asset:'review444/gate.json',sale:false},{id:'long-mach-con',name:'Long Mạch Con',role:'mount',lengthM:3.5,rideable:true,terrain:'land-wide',sale:false,skillId:'luot-dia-mach',skillName:'Lướt địa mạch',skillEffect:'Cưỡi đi nhanh trên đường rộng · báo vùng nguy hiểm khi đi săn',status:'Art đã duyệt · mở lần đầu thắng Long Mạch S'},{id:'map-loc',name:'Mập Lọc',role:'mount',lengthM:3,rideable:true,terrain:'water',sale:false,status:'Art đã duyệt · chưa mở điều kiện nhận hoặc đường nước'}]),skinRoutes:Object.freeze(['photo','garden','delivery','relationship','exploration'])});
+ G.QReview444=Object.freeze({snapshot,directRiceTurns,deliveryRice,deliveryBlock,following,commitPatch,change,nu,follow,claimPet,petProgress,dayKey,canReprint,reprintPhoto,specimenNew,benefits,price,skill,drawNu,artPreview,wallet:()=>({coins:LD.coins,crystals:LD.crystals}),cityLots:()=>clone(G.QPho143?.read()||LD.pho143?.lots||[]),registry:Object.freeze([{id:'nu',name:'Nu',kind:'đồng hành',role:'exploration',skillId:'mat-meo',skillName:'Mắt mèo',skillEffect:'Gợi ý hướng tới vật kỷ niệm còn ẩn, một lần mỗi ca ghé khu',origin:'Nhiệm vụ phố không chiến đấu',art:'Duy duyệt tạo hình Nu, chờ duyệt build',sale:false},{id:'ca-bong-kinh',name:'Cá bóng kính',kind:'đồng hành',role:'garden',skillId:'tuoi-nam',skillName:'Tưới nấm',skillEffect:'Cá trưởng thành phụ chăm vườn; dùng hook B',origin:'Ảnh và ươm ở Bến Hàm Cá',sale:false},{id:'u-mua',name:'Ú Mưa',role:'garden',skillId:'hung-suong',skillName:'Hứng sương',origin:'Tạo biến dị một luống trong vườn',skillEffect:'Tưới Nấm mang không cần bình · một lần mỗi ngày trong game',asset:'review444/rain.json',sale:false},{id:'muc-am-ban',name:'Mực Âm Bản',role:'specimen',skillId:'in-bong',skillName:'In bóng',origin:'Thu mẫu từ 2 loài dị thể khác nhau',skillEffect:'+1 tiêu bản rèn mỗi ngày trong game khi thu mẫu loài mới',asset:'review444/negative.json',sale:false},{id:'ham-sap',name:'Hàm Sập',role:'combat',skillId:'khien-song-sat',skillName:'Khiên song sắt',origin:'Khai thác 3 mạch khoáng ở Bơm 08',skillEffect:'Giảm 10% một đòn trúng trong kèo PvE thông thường',asset:'review444/gate.json',sale:false},{id:'long-mach-con',name:'Long Mạch Con',role:'mount',lengthM:3.5,rideable:true,terrain:'land-wide',sale:false,skillId:'luot-dia-mach',skillName:'Lướt địa mạch',skillEffect:'Cưỡi đi nhanh trên đường rộng · báo vùng nguy hiểm khi đi săn',status:'Art đã duyệt · mở lần đầu thắng Long Mạch S'},{id:'map-loc',name:'Mập Lọc',role:'mount',lengthM:3,rideable:true,terrain:'water',sale:false,status:'Art đã duyệt · chưa mở điều kiện nhận hoặc đường nước'}]),skinRoutes:Object.freeze(['garden','delivery','relationship','exploration'])});
 })();

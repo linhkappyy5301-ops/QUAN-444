@@ -45,7 +45,6 @@
    arr(LD.ben444?.garden?.plots).some(Boolean)||arr(garden.inventory).some(i=>['nam-mang','la-gi'].includes(i.id)&&i.type!=='seed'&&i.quantity>0);
   const rice=safely(()=>G.Q72Life.deliveries(),0)>0,ship=rice||arr(review.shipper?.log).some(r=>r?.n>0)||!!(LD.ship99?.paid&&arr(LD.ship99?.orders).some(o=>o?.done));
   const bike=!!safely(()=>G.QBike99.owned(),false),bikePrice=safely(()=>G.QBike99.price(),Infinity);
-  const deliveredPhoto=Object.values(review.photo?.receipts||{}).some(r=>r?.event==='photo.evidence'&&typeof r.proof==='string'&&r.proof.length>0);
   const ore=arr(review.mine?.ore).filter(n=>n===3).length,food=!!safely(()=>G.QPho143.read().some(l=>l?.id==='food'),false);
   const cards=LD.tbc1500?.cards||safely(()=>JSON.parse(store.getItem('q444-card-prototype-v1')||'null'),null);
   const played=Number(cards?.thang||0)+Number(cards?.thua||0)+Number(cards?.hoaTran||0)>0;
@@ -59,10 +58,9 @@
    ...(stall?[{id:'sap',title:'Thử Sạp Đồ Nghề',note:stallReady?'Dùng đồ nhặt từ quái giúp cư dân. Bán đủ món cần, xóm gửi đồ hỗ trợ kèo săn sau.':'Săn quái lấy ít nhất '+stall.N.least+' đồ nghề để mở sạp.',done:stallOpened,available:stallReady,go:stallReady?'job-quan':'mission',cta:stallReady?'Mở sạp':'Nhận kèo'}]:[]),
    hero(1,'Khứa Dũng'),
    {id:'cau',title:'Câu cá',note:'Bán cá lấy xu hoặc nấu cơm, tặng cư dân ở bến.',done:sum(LD.ben444?.log)>0,go:'fishmap444',cta:'Đi câu'},
-   {id:'anh',title:'Săn ảnh dị thể',note:'Nộp ảnh cho anh Dũng. Mỗi loài mới có giấy ảnh rửa thẻ ở Đấu bài.',done:deliveredPhoto,go:'job-0',cta:'Đi chụp'},
    {id:'bom',title:'Khai thác 1 mạch ở Bơm 08',note:'Nhặt hết vỉa đá lấy hóa chất rửa thẻ. Pha khoáng để hỗ trợ săn, ươm hoặc xây phố.',done:ore>0,state:ore+'/6 mạch',go:'job-1',cta:'Đào đá'},
    {id:'vuon',title:'Chăm vườn hoặc ươm dị thể',note:'Nấm mang hồi máu khi săn. Mẫu đã quét đem ươm trong bình hoặc dùng rửa thẻ.',done:lab,go:'labmap444',cta:'Vào vườn'},
-   {id:'bai',title:'Thử Tiêu Bản Chiến',note:'Ảnh, khoáng và mẫu săn là vật liệu để rửa thẻ. Đấu bài dùng chung ví xu.',done:played,go:'kham-bai',cta:'Đấu bài'},
+   {id:'bai',title:'Thử Tiêu Bản Chiến',note:'Đấu bài và đổi tiêu bản để lấy giấy ảnh; khoáng và mẫu săn dùng rửa thẻ. Đấu bài dùng chung ví xu.',done:played,go:'kham-bai',cta:'Đấu bài'},
    {id:'xe',title:'Mua xe máy',note:LD.coins>=bikePrice?'Dùng xu mua xe máy để mở việc giao hàng.':'Săn quái, bán đồ hoặc câu cá gom xu để mua xe.',done:bike,available:LD.coins>=bikePrice,go:'kham-xe',cta:'Xem xe'},
    {id:'com',title:'Giao hàng',note:bike?'Giao cơm để có xu và mở quán miễn phí.':'Cần xe máy của QUÁI! lêDUY để nhận đơn.',done:ship,available:bike,go:'job-2',cta:'Nhận đơn'},
    {id:'pho',title:'Xây quán đầu tiên',note:rice?'Cơm đã giao: xây Cơm sườn miễn phí, ghép với Xe bánh mì cho cả đội thêm máu.':'Giao cơm trước để mở quán miễn phí, hoặc dùng xu để xây.',done:food,available:rice||LD.coins>=foodCost,go:'build-food',cta:'Xây quán'},
@@ -213,7 +211,7 @@
    if(host)G.QThu1436.mount(host,id);
   }else if(action==='story')G.Q25Campaign.go(id);
   else if(action==='forge')G.Q16Forge.open(+id,'stats');
-  else if(action==='job'){island('exit');const target=id==='quan'?'quan':['photo','pump','ship'][+id];if(!target||!G.QDo99?.enter(true,'activity-'+target))G.Q72Life.open(true)}
+  else if(action==='job'){island('exit');const target=id==='quan'?'quan':[null,'pump','ship'][+id];if(!target||!G.QDo99?.enter(true,'activity-'+target))G.Q72Life.open(true)}
   else if(action==='build'){
    island('exit');
    if(!G.QDo99?.enter(true,id))G.Q72Life.open(true);

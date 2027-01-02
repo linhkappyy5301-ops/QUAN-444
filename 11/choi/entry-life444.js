@@ -36,7 +36,6 @@
  ['fish','Câu cá','Bến Hàm Cá',done=>G.QBen444?.enterFishing(G.Q75.main,done,'menu'),null,'ben'],
  ['quan','Sạp Đồ Nghề','Bán đồ chế từ quái',done=>G.QQuan1500?.enter(done),null,'quan'],
  ['ship','Giao hàng','Nhận đơn tại quán',null,'shipper-review444.mjs','rice'],
- ['photo','Chụp ảnh dị thể','Máy ảnh của anh Dũng',null,'photo-review444.mjs','photo'],
  ['mine','Đào đá','Xưởng Bơm 08',done=>G.QPumpReview444?.enter(done,'menu'),null,'mine']
  ];
  // Actual outputs; no promise of a new reward on repeat work.
@@ -44,7 +43,6 @@
   fish:['Cá, xu khi bán cá','Nuôi pet, giao đơn, dùng xu rèn đồ'],
   quan:['Xu khi bán được đồ','Rèn nhân vật, xây phố; giúp cư dân'],
   ship:['Xu theo đơn giao thành công','Rèn đồ, xây phố; giao cơm mở quán'],
-  photo:G.Q444Trial==='gardenflow1504'?['Tiêu bản loài mới','Nuôi dị thể ở Vườn ươm']:['Giấy ảnh từ hồ sơ mới','Rửa thẻ Đấu bài, mở hồ sơ săn'],
   mine:['Khoáng, hóa chất','Rửa thẻ; pha hồi sức, ươm, xây phố']
  };
  const dossier=(o,i)=>'<button type="button" class="ldContract mission60" id="jobTitle444'+o[0]+'" data-kind87="'+o[0]+'" data-print="work444" aria-label="'+o[1]+'"><span aria-hidden="true" class="tab71">HS · 0'+(i+1)+'</span><span class="shot60">'+(o[5]==='quan'?G.QQuan1500?.picture()||'':G.V10Ink.art(o[5]))+'<span class="place60">'+o[2]+'</span></span><span class="info60"><span class="docket110"><strong class="name60">'+o[1]+'</strong></span><span class="jobValue1504"><span><b>THƯỞNG:</b> '+jobValue[o[0]][0]+'</span><span><b>DÙNG ĐỂ:</b> '+jobValue[o[0]][1]+'</span></span><span class="ldRewards"><span>Nhận việc</span><span class="open60" aria-hidden="true"><i>›</i></span></span></span></button>';
@@ -74,7 +72,7 @@
    if(blocked()){cancelLoad();resume();return}
    try {
     if(!ready()||!(mod?mod.enter(done):opt[3](done))){cancelLoad();if(ready()){deskOpen();deskStatus('Chưa mở được công việc. Hãy thử lại.')}return;}
-    if(mod){const host=D.querySelector('#'+(opt[0]==='ship'?'shipperReview444':'photoReview444')+' > div')?.shadowRoot;for(const id of ['cityReturn','briefReturn']){const b=host?.getElementById(id);if(b){b.textContent='‹ Về việc làm';b.setAttribute('aria-label','Về việc làm')}}}
+    if(mod){const host=D.querySelector('#'+'shipperReview444'+' > div')?.shadowRoot;for(const id of ['cityReturn','briefReturn']){const b=host?.getElementById(id);if(b){b.textContent='‹ Về việc làm';b.setAttribute('aria-label','Về việc làm')}}}
    } catch(e){console.error(e);cancelLoad();if(ready()){deskOpen();deskStatus('Chưa mở được công việc. Hãy thử lại.')}}
   };
   if(opt[4]){

@@ -124,7 +124,6 @@
  }
  function choose(base){
   if(D.getElementById('pumpReview444')?.open)return explicit==='activity.cave'?'activity.cave':'activity.pump';
-  if(D.getElementById('photoReview444')?.open)return 'activity.photo';
   const b=D.getElementById('ben444');if(b?.open)return ['fish','river'].includes(b.dataset.view)?'activity.fish':b.dataset.view==='garden'?'activity.garden':'activity.lab';
   if(D.getElementById('pho143')?.open)return 'activity.build';
   if(G.QDo99?.active){if(G.QDo99.riding)return 'activity.ride';const a=G.QDo99.state?.area;return sceneNames[a]||base}

@@ -28,14 +28,14 @@
    shuffle:[0,0,0,5,4,3.2,2.5][k]
   };
  }
- const tasks={photo:p=>G.QViec143.photo(p),mine,rice:p=>G.QViec143.rice(p),leaf};
+ const tasks={mine,rice:p=>G.QViec143.rice(p),leaf};
  function mount(dlg,{list,icon,esc,done,first,shaft,field:inRun,back:goBack,fromDesk=false}){
   const back=icon('back');
   function start(i,tries=0){
-   const t=list[i],spec=rules(t.level),arcade=t.id==='photo'||t.id==='rice';
+   const t=list[i];if(!t||!tasks[t.id]){goBack();return}
+   const spec=rules(t.level),arcade=t.id==='rice';
    const limit=t.id==='rice'?(t.receipt?2:spec.stops):t.id==='leaf'?spec.flyers:spec.shots;
    const advice={
-    photo:'Khung sáng thì chụp.',
     mine:'Tìm 1 tiêu bản. Hụt hết nhát là về tay không.',
     rice:'Vuốt đường tới nhà sáng đèn.',
     leaf:'Chạm đúng khách hoặc kéo tờ rơi đến chỗ họ.'

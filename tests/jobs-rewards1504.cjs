@@ -68,7 +68,8 @@ const D="for(const d of document.querySelectorAll('dialog[open]'))d.close();if(Q
   await p.locator('#jobsDesk444').waitFor();await verify('Kiếm việc làm','#jobsDesk444');
   await p.setViewportSize({width:390,height:700});
   const cards=p.locator('#jobsDesk444 .jobValue1504');
-  assert.equal(await cards.count(),5);
+  assert.equal(await cards.count(),4);
+  assert.equal(await p.locator('#jobTitle444photo').count(),0);
   for(const text of await cards.allTextContents())assert(text.includes('THƯỞNG:')&&text.includes('DÙNG ĐỂ:'),text);
   assert(await p.locator('#jobsDesk444').evaluate(e=>getComputedStyle(e).zoom==='1'),'Job list bị tự thu nhỏ');
   const mine=p.locator('#jobTitle444mine');await mine.scrollIntoViewIfNeeded();

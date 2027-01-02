@@ -68,7 +68,6 @@ const jobs=[
  ['Câu cá',"QBen444.enterFishing(Q75.main,()=>{},'menu')",'#ben444'],
  ['Sạp đồ nghề',"QQuan1500.enter(()=>{})",'#quan1500'],
  ['Giao hàng',"import(new URL('shipper-review444.mjs',document.baseURI)).then(m=>m.enter(()=>{}))",'#shipperReview444'],
- ['Săn ảnh',"import(new URL('photo-review444.mjs',document.baseURI)).then(m=>m.enter(()=>{}))",'#photoFocus1457'],
  ['Đào đá',"QPumpReview444.enter(()=>{},'menu')",'#pumpReview444']
 ];
 (async()=>{
@@ -106,7 +105,7 @@ const jobs=[
   await p.locator('#doMap').click();
   await verify('Hoạt động trong phố','#doPaper');
   for(const [name,code,selector] of jobs){
-   try{await setup();await p.evaluate(code);await p.locator(selector).first().waitFor({state:'visible',timeout:45000});if(name==='Đào đá')await p.locator('#pumpReview444 .stick1502').waitFor({state:'visible',timeout:45000});if(name==='Săn ảnh')await p.locator('#photoFocus1457 .stick1502').waitFor({state:'visible',timeout:45000});await verify(name,selector);
+   try{await setup();await p.evaluate(code);await p.locator(selector).first().waitFor({state:'visible',timeout:45000});if(name==='Đào đá')await p.locator('#pumpReview444 .stick1502').waitFor({state:'visible',timeout:45000});await verify(name,selector);
     await p.keyboard.press('Escape');await p.waitForTimeout(250);
    }catch(e){missing.push(name+': '+String(e.message).slice(0,130));console.log('MISSING',missing.at(-1));}
   }

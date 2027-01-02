@@ -1,6 +1,10 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**15.0.4 · Liên mạch** · [Link chính](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1504)
+**15.0.5 · Tinh gọn** · [Link chính](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1505)
+
+## 15.0.5 · Tinh gọn
+
+- Bỏ toàn bộ chế độ săn ảnh dị thể (kể cả phiên bản cũ), lối vào và hướng dẫn. Giữ anh Dũng, hồ sơ combat, Vườn ươm, Tiêu Bản Chiến, dữ liệu cũ. Chuyển các điều kiện từng cần ảnh sang mẫu thu khi săn hoặc các nguồn tài nguyên hiện hữu.
 
 ## 15.0.4 · Liên mạch
 

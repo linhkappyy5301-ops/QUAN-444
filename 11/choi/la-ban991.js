@@ -71,7 +71,7 @@
    html='<section class="tasks991">'+jobs.map((o,i)=>'<button data-focus="pick'+i+'"><b>'+safe(o.title)+'</b><span>'+safe(o.progress)+' ›</span></button>').join('')+'</section>'+btn('return','Trở lại');
   }else if(page==='stats'){
    html='<h3>'+cl+'/4 dấu tuần</h3><p>Thắng kèo săn được 1 dấu. Đủ 4 dấu, chọn tiền hoặc tiêu bản. Kèo sau tăng 10% sát thương.</p>'+
-    '<h3>Vào phố</h3><p>Ghé Cô Tư giao cơm, Bến Hàm Cá săn ảnh hoặc Hẻm cơ khí đào đá. Dạo phố không tốn lượt săn.</p>'+
+    '<h3>Vào phố</h3><p>Ghé Cô Tư giao cơm, Bến Hàm Cá câu cá hoặc Hẻm cơ khí đào đá. Dạo phố không tốn lượt săn.</p>'+
     ''+btn('return','Về nhiệm vụ','go991');
   }else{
    html='<article><small>'+safe(task.progress)+(task.hero!=null?'   /   '+safe(people[task.hero]):'')+'</small><h3>'+safe(task.title)+'</h3><p>'+safe(task.advice)+'</p></article>'+

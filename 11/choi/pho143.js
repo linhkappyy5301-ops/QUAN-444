@@ -7,7 +7,7 @@
  const shops=[
   {id:'food',name:'Cơm sườn',art:'com-tam',stat:'hp',cost:120,up:1600,job:'Giao cơm',discount:120},
   {id:'bread',name:'Xe bánh mì',art:'banh-mi',stat:'hp',cost:700,up:4200},
-  {id:'photo',name:'Tiệm ảnh',stat:'atk',cost:180,up:2200,job:'Săn ảnh',discount:60},
+  {id:'photo',name:'Tiệm ảnh',stat:'atk',cost:180,up:2200,job:'Thu mẫu dị thể',discount:60},
   {id:'shop',name:'Sửa xe',art:'sua-xe',stat:'atk',cost:900,up:6400},
   {id:'shelter',name:'Khu bảo hộ',art:'nha-pho',stat:'shelter',cost:360,up:2400},
   {id:'watch',name:'Chốt gác',art:'chot-bao-ve',stat:'watch',cost:450,up:3000},
@@ -108,7 +108,7 @@
   const b=bonus();
   return [b.hp&&'Máu '+fmt(b.hp),b.atk&&'Công '+fmt(b.atk)].filter(Boolean).join(' · ')||'Xây quán · +1% máu';
  }
- const eligible=s=>s.id==='food'?G.Q72Life.deliveries()>0:(G.Q72Life.read().work86[0]>0||Object.keys(G.QReview444?.snapshot().photo?.receipts||{}).length>0);
+ const eligible=s=>s.id==='food'?G.Q72Life.deliveries()>0:(G.Q72Life.read().work86[0]>0||Object.keys(G.QReview444?.snapshot().photo?.receipts||{}).length>0||(G.Q78Album?.status()?.count||0)>0);
  function jobTip(kind){
   const i=shops.findIndex(s=>s.job&&s.id===kind);
   if(i<0||slot(read(),i)>=0||eligible(shops[i]))return '';
@@ -485,7 +485,7 @@
   q('.name143 h3').textContent=s.name;
   q('.name143 span').textContent=move?'Dời chỗ':p.iron?'Rỉ âm −'+p.iron+'%':own?'Cấp '+level+'/'+cap:discounted?'Đã giảm '+money(s.discount):'Ô '+cellNames[where];
   const paired=pair(next,which),mate=shops[which^1].name;
-  const deal=s.id==='food'?'Giao cơm để xây miễn phí':'Săn ảnh giảm '+money(s.discount||0);
+  const deal=s.id==='food'?'Giao cơm để xây miễn phí':'Thu mẫu dị thể giảm '+money(s.discount||0);
   const to=level+Number(ready&&!move);
   const post=which===6?'Chặn đòn đầu khi săn. Dân và đội gác +'+to*10+'% công.':
     which===7?'Hồi '+(to+Number(paired))+' EN/giây cho cả đội khi săn.':

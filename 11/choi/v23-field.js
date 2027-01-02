@@ -28,7 +28,6 @@
    [LD.crystals<price.crystals,'dig','Thiếu tiêu bản? Đào B3, nghe tiếng dội nghen.'],
    [!ready&&!n,'cash','Kẹt tiền thì giao cơm. Nhớ coi chừng ổ gà!'],
    [hand?.some(c=>ldBossPay23(c)),'boss','Kèo có trùm, chú trả thêm tiêu bản. Dám hông?'],
-   [true,'photo','Săn ảnh cũng ra tiêu bản. Tay đừng có run!'],
    [true,'lens','Ghi đủ sáu loài, ghé kho lấy ống kính nha!'],
    [true,'scan','Cứ đánh đi, mẫu rơi tự bay về túi!']
   ];

@@ -20,6 +20,9 @@ Do not use the rejected XUÂNVỀ “Đêm nay đội về” triptych or faux-c
 
 For Thiên Mệnh Anh Hùng human form, Duy also rejected both local head expansion and face-only cheek/jaw resampling. Restore original source proportions, not individual facial feature warps; preserve the six-arm monster form.
 
+## Retired gameplay mode (Duy, 2 Jan 2027, 03:46 ICT)
+Remove the stand-alone Chụp ảnh dị thể / Săn ảnh activity permanently from QUẬN 444, including legacy shortcuts, tutorial, menu, city locations and photo pilot. Do not resurrect it from earlier builds or use its rejected visual assets as active references. Keep Dũng’s combat kit, in-world story, specimen loot, the nursery, card printing and already earned player receipts. Existing progress must not require the removed activity; do not erase save history. This does not apply to the separate CON HẺM LÀ CON THÚ project.
+
 ## Nursery UI reference (Duy, 1 Jan 2027)
 
 Use [Vườn ươm](11/Art-direction/Vuon-uom.md) for the farm and specimen picker. Preserve the copper machinery, dark green estate, worn paper labels and four-card mobile view. Exclude the old loading screen, font mismatch and low-contrast names. Keep Đảo 08 and actor references in their existing roles.

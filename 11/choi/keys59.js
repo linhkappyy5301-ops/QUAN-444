@@ -216,11 +216,11 @@
  }
 
  window.addEventListener('keydown',e=>{
-  // The garden and photo room listen on this same window in capture phase.
+  // The garden listens on this same window in capture phase.
   // Let their listeners and native dialog defaults run, shielding shortcuts on
   // the document and window bubble phase. Leave keyup free to release held keys.
   const garden=by('ben444');
-  if(by('photoReview444')?.open||(garden?.open&&garden.querySelector('.beds444'))){
+  if(garden?.open&&garden.querySelector('.beds444')){
    if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault();
    e.stopPropagation();return;
   }

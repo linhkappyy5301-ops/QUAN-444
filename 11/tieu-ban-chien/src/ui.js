@@ -168,7 +168,7 @@ function manRua(){const s=kho.doc();ve_('rua',`<main class="man darkroom1462">${
  </main>`);
  $('#supplies1500').onclick=()=>{
   const ma=T.maMoi('vat-lieu'),ok=s.tb>=1&&s.xu>=20;
-  const h=hop(`<h3>Giấy ảnh và hóa chất</h3><p>Nộp ảnh cho Dũng được 1 giấy ảnh mỗi loài. Nhặt khoáng ở Bơm 08 được 1 hóa chất mỗi mạch. Thắng bài cũng có cả hai.</p><p>Đổi 1 TB rèn và 200k lấy 2 giấy ảnh và 1 hóa chất. Giữ nguyên mẫu ươm.</p><ul class="dk"><li><span>Đang có</span><b>${s.tb} TB · ${money(s.xu)}</b></li></ul><p class="loi" id="supplyMsg1500">${ok?'':'Chưa đủ tiền hoặc TB.'}</p><div class="doi"><button class="nut" data-dong>Để sau</button><button class="nut chinh" id="pay1500" ${ok?'':'disabled'}>Đổi ngay</button></div>`);
+  const h=hop(`<h3>Giấy ảnh và hóa chất</h3><p>Giấy ảnh nhận khi thắng bài hoặc đổi tiêu bản. Nhặt khoáng ở Bơm 08 được 1 hóa chất mỗi mạch. Thắng bài cũng có cả hai.</p><p>Đổi 1 TB rèn và 200k lấy 2 giấy ảnh và 1 hóa chất. Giữ nguyên mẫu ươm.</p><ul class="dk"><li><span>Đang có</span><b>${s.tb} TB · ${money(s.xu)}</b></li></ul><p class="loi" id="supplyMsg1500">${ok?'':'Chưa đủ tiền hoặc TB.'}</p><div class="doi"><button class="nut" data-dong>Để sau</button><button class="nut chinh" id="pay1500" ${ok?'':'disabled'}>Đổi ngay</button></div>`);
   $('#pay1500',h).onclick=()=>{
    const r=kho.vatLieu(ma);
    if(!r.ok){$('#supplyMsg1500',h).textContent=r.ly;return}

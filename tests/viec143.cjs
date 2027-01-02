@@ -32,10 +32,10 @@ async function ready(p,url){
    await ready(p,url);
    await p.evaluate(()=>{Q25Campaign.start();const L=Q98Save.local,s=JSON.parse(L.getItem('qt444-mvs25'));s.next=5;L.setItem('qt444-mvs25',JSON.stringify(s));L.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}));LD.coins=900000;if(QBike99.buy(QBike99.price())!=='ok')throw Error('chưa mua được xe')});
    await ready(p,url);const start=await p.evaluate(state);
-   // Săn ảnh: lối tắt tới thẳng phòng ảnh, bỏ ngang không mất gì.
-   assert(await p.evaluate(()=>QViec143.open('photo')));
-   await p.waitForSelector('#photoReview444[open]',{timeout:60000});await shot(p,'photo');
-   await ready(p,url);assert.deepEqual(await p.evaluate(state),start,'bỏ ngang săn ảnh không mất gì');
+   // Retired photo shortcut cannot open, create a receipt, or spend resources.
+   assert.equal(await p.evaluate(()=>QViec143.open('photo')),false);
+   assert.equal(await p.locator('#photoReview444').count(),0);
+   assert.deepEqual(await p.evaluate(state),start,'lối đã bỏ không đổi ví/lịch');
    // Giao cơm: nhận đơn, gặp khách, về quán lấy công.
    assert(await p.evaluate(()=>QViec143.open('food')));
    await paper.waitFor({state:'visible',timeout:60000});await shot(p,'food');

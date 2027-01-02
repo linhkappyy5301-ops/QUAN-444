@@ -24,14 +24,16 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'ht
   await p.setViewportSize({width:390,height:700});
   if(process.env.PREVIEW_DIR)await p.screenshot({path:path.join(process.env.PREVIEW_DIR,'menu-vao-thang.png')});
   await p.locator('#arena999Open').click();await p.waitForSelector('#arena999[open]');assert.equal(await p.locator('#do99').count(),0);assert.deepEqual(await p.evaluate(()=>QArena999.state.team),[0,1,2]);await p.locator('#arena999 .a9x').click();
+  assert.equal(await p.evaluate(()=>QDo99.enter(false,'activity-photo')),false);
+  assert.equal(await p.locator('#photoReview444,#do99').count(),0);
   // Each native island direct entry has its own room and never constructs a street.
-  for(const [key,sel] of [['fish','#ben444[open]'],['lab','#ben444[open]'],['pump','#pumpReview444'],['photo','#photoReview444'],['ship','#shipperReview444']]){
+  for(const [key,sel] of [['fish','#ben444[open]'],['lab','#ben444[open]'],['pump','#pumpReview444'],['ship','#shipperReview444']]){
    await reset();
    assert(await p.evaluate(key=>QDo99.enter(false,'activity-'+key),key),'entry '+key);
    await p.waitForSelector(sel);assert.equal(await p.locator('#do99').count(),0,key+' entered street');console.log('Direct native',key);
    if(key==='fish'||key==='lab'){await p.evaluate(()=>document.querySelector('#ben444').close());}
    if(key==='pump'){await p.locator('#pumpReview444 #exit').waitFor();await p.locator('#pumpReview444 #exit').click();await p.locator('#pumpReview444 #back').waitFor();const host=p.locator('#pumpReview444');const leave=host.getByRole('button',{name:'Về việc làm',exact:true});if(await leave.count()>0)await leave.last().click();else await p.keyboard.press('Escape');await host.waitFor({state:'detached'});}
-   if(key==='photo'||key==='ship'){const host=p.locator(sel);await host.locator('#cityReturn').click();await host.waitFor({state:'detached'});}
+   if(key==='ship'){const host=p.locator(sel);await host.locator('#cityReturn').click();await host.waitFor({state:'detached'});}
   }
   // Island origin must reopen that island, never the street, when a job is closed.
   await reset();
@@ -45,11 +47,11 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'ht
   await p.evaluate(()=>{Q98Save.local.setItem('qt444-chuyendo99',JSON.stringify({stage:7,area:0,x:-870,z:24,dir:1,started:true,tipsOff:true}));QDo99.enter(false)});
   await p.waitForFunction(()=>QDo99.active&&QDo99.state.view==='walk');
   for(const [id,sel] of [['lab444','#ben444[open]'],['fish444','#ben444[open]']]){
-   await p.locator('#doMap').click();await p.locator('#doPaper [data-do="'+id+'"]').click();
+   await p.locator('#doMap').click();assert.equal(await p.locator('#doPaper [data-do=photoReview444]').count(),0);await p.locator('#doPaper [data-do="'+id+'"]').click();
    assert.equal(await p.evaluate(()=>QDo99.position.remaining),0,'walk remaining for '+id);
    await p.waitForSelector(sel);assert.equal(await p.evaluate(()=>QDo99.state.view),'lab');
    await p.evaluate(()=>document.querySelector('#ben444').close());await p.waitForFunction(()=>QDo99.state.view==='walk');console.log('Street atlas direct',id);
   }
-  await p.evaluate(()=>QDo99.close(false));const after=await p.evaluate(()=>JSON.stringify([LD.coins,LD.crystals,Q72Life.read().slot]));assert.equal(after,saved,'navigation changed wallet/slot');assert.deepEqual(errors,[]);console.log('✓ 5 direct modes, 2 city atlas, arena at four sizes; wallet and slot preserved');
+  await p.evaluate(()=>QDo99.close(false));const after=await p.evaluate(()=>JSON.stringify([LD.coins,LD.crystals,Q72Life.read().slot]));assert.equal(after,saved,'navigation changed wallet/slot');assert.deepEqual(errors,[]);console.log('✓ 4 direct modes, 2 city atlas, arena at four sizes; wallet and slot preserved');
  }finally{await browser.close();srv.close()}
 })().catch(e=>{console.error(e);process.exitCode=1;srv.close()});

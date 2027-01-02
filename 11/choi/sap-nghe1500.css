@@ -52,7 +52,7 @@
  html body:not(#v1473) #jobsDesk444 .mission60 .name60{font-size:21px!important;line-height:1.15!important;white-space:nowrap!important}
  html body:not(#v1473) #jobsDesk444 .mission60 .ldRewards{font-size:14px!important}
  html body:not(#v1473) #jobsDesk444 .mission60 .place60{font-size:12px!important}
- @media(orientation:portrait) and (max-width:500px){html body:not(#v1473) #jobsDesk444 .ldContractGrid{gap:6px!important}html body:not(#v1473) #jobsDesk444 .mission60{height:auto!important;min-height:148px!important;max-height:none!important}}
+ @media(orientation:portrait) and (max-width:500px){html body:not(#v1473) #jobsDesk444 .ldContractGrid{gap:6px!important}html body:not(#v1473) #jobsDesk444 .mission60{height:auto!important;min-height:134px!important;max-height:none!important}}
 }
 /* Kho Dị Bản: nhiều lối vào thì xếp hai cột vé sắt, Về đảo nằm cuối. */
 #rift11 .luoi1500{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}

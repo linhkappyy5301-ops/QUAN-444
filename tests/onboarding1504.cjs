@@ -46,9 +46,9 @@ test('a mining consumable cannot mark gardening done; actual planted/hatched ite
  assert.equal(fixture({garden:{ranch:[{species:'cua-kim-sat',count:1}]}}).get('vuon').done,true);
  assert.equal(fixture({ben:{garden:{plots:[{kind:0,stage:0}]}}}).get('vuon').done,true);
 });
-test('a real submitted photo counts, a cache or empty receipt does not',()=>{
- assert.equal(fixture({review:{photo:{receipts:{x:{event:'unrelated'}}}}}).get('anh').done,false);
- assert.equal(fixture({review:{photo:{receipts:{x:{event:'photo.evidence',proof:'photo'}}}}}).get('anh').done,true);
+test('removed photo goal cannot reappear even with legacy saved photos',()=>{
+ assert.equal(fixture().get('anh'),undefined);
+ assert.equal(fixture({review:{photo:{receipts:{x:{event:'photo.evidence',proof:'photo'}}}}}).get('anh'),undefined);
 });
 test('card participation means a played outcome, not opening the card app',()=>{
  assert.equal(fixture({card:{thang:0,thua:0,hoaTran:0}}).get('bai').done,false);

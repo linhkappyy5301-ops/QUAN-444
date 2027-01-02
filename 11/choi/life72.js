@@ -241,18 +241,18 @@
  }
  function errandList(tier=0,field=false,huntPay=0){
   return errands.map((base,i)=>{
+   if(i===0)return null; // Retired slot stays reserved for historical saves.
    const done=s.work86[i],baseLevel=wins86.filter(n=>done>=n).length-1,next=wins86[baseLevel+1]??null;
    const top30=Math.min(6,baseLevel+tier87(tier)),level=!field&&i===1&&s.dig85?Math.min(6,s.dig85.level30??top30):workLevel(top30);
    const spec=G.Q79Work.rules(level),{rank,locks,flyers,people,stops,blocks}=spec,hot=!field&&hot30(i),bonus=Math.min(cap30(),Math.round(BONUS30[level]*(hot?1.4:1)));
-   const gems=i===1?(field?1:3+Math.floor(level/2)):i===0?(field?1:2+Math.floor(level/3)):0;
+   const gems=i===1?(field?1:3+Math.floor(level/2)):0;
    const research=0;
    const coins=i>=2?Math.min(cap30(),Math.round(PAY30[level]*(hot?1.4:1))):bonus;
    const t={...base,i,done,level,top30,hot,rank,next,bonus,gems,research,coins,who:rosters[base.kind][base.index],
-    label:['Săn ảnh','Đào B3','Giao cơm','Phát tờ rơi'][i],pic:'assets/'+base.sprite+'.webp'};
+    label:['','Đào B3','Giao cơm','Phát tờ rơi'][i],pic:'assets/'+base.sprite+'.webp'};
    if(i===2)t.ask='Giao đủ '+stops+' điểm trước khi hết giờ.';
-   if(!field&&(i===0||i===2))t.jobTip143=G.QPho143?.jobTip?.(i===0?'photo':'food')||'';
-   if(i===0){t.ask='Chụp đủ '+spec.shots+' ảnh.';t.result='Đã chụp đủ '+spec.shots+' ảnh.'}
-   t.rule=(hot?'KHÁCH SỘP · ':'')+['Chụp '+spec.shots+' ảnh · '+(locks?locks+' lần khóa nét':'Tự canh nét'),
+   if(!field&&i===2)t.jobTip143=G.QPho143?.jobTip?.('food')||'';
+   t.rule=(hot?'KHÁCH SỘP · ':'')+['',
     digs30(level)+' nhát · '+widths86[level]*3+' ô',stops+' điểm giao · '+blocks+' rào chắn',flyers+' tờ · '+people+' khách'][i];
    t.benefit='+'+G.QTien999.balance(coins)+(gems?' · +'+gems+' tiêu bản':'');
    t.reward=wages(t).reward;
@@ -275,7 +275,7 @@
   return s.slot===14?'Hết tuần':s.slot%2?'Tối · 1 lượt':'Sáng · 2 lượt';
  }
  function jobs86(tier=0,huntPay=0){
-  return s.dig85?errandList(s.dig85.tier87,false,huntPay).filter(t=>t.i===1).map(t=>({...t,bg:'assets/'+t.bg+'.webp?v=1402'})):[];
+  return s.dig85?errandList(s.dig85.tier87,false,huntPay).filter(t=>t?.i===1).map(t=>({...t,bg:'assets/'+t.bg+'.webp?v=1402'})):[];
  }
  let returning86=null;
  function take86(i,huntPay=0){
@@ -414,7 +414,7 @@
   const field=!!side,list=errandList(field?0:s.dig85?tier87(s.dig85.tier87):returning86?.tier,field,returning86?.huntPay);
   const shaft=list[first]?.id==='mine'?dig85(id,list[first],field):null;
   G.Q79Work.mount(dlg,{list,icon,esc,first,field,shaft,fromDesk:!!returning86&&!field,back:()=>goto(field||returning86?'board':'jobs23',first),done:(i,g='B')=>{
-   if(!dlg.open||view!=='viec'||!index(i,errands)||list[i].id==='mine')return;
+   if(!dlg.open||view!=='viec'||i===0||!index(i,errands)||list[i].id==='mine')return;
    const t=list[i];
    if(field){if(i<2)fieldPay(t);return}
    if(!turnOK(id)){goto('home');return}
@@ -428,7 +428,7 @@
   const card=(code,bg,pic,owner,label,benefit,tag='')=>button(code,
    '<img alt="" src="assets/'+pic+'"><span><small>'+esc(owner)+'</small><b>'+esc(label)+'</b><em>'+esc(benefit)+'</em></span>',
    tag,'style="--scene:url(assets/'+bg+'.webp?v=1402)"');
-  const work=errandList(0,true).slice(0,2).map(t=>card('viec-'+t.i,t.bg,t.sprite+'.webp','Hạng '+t.rank+' · '+t.rule,t.label,t.benefit));
+  const work=errandList(0,true).filter(t=>t?.i===1).map(t=>card('viec-'+t.i,t.bg,t.sprite+'.webp','Hạng '+t.rank+' · '+t.rule,t.label,t.benefit));
   dlg.innerHTML='<div class="viec79 keo794 side794" data-screen="board">'+
    '<div class="ve79">'+button('leave',icon('back'),'l72square','aria-label="Về ngã rẽ"')+
    '<h2 id="lifeTitle72">Việc giữa ải</h2><strong>Không mất lượt</strong></div>'+
@@ -457,7 +457,7 @@
   return [
    goal('case','jobs23','Công tuần',n+'/4',
     n===4?s.paid23?'Đã nhận công tuần':'Chọn tiền hoặc tiêu bản':'Thắng kèo săn',n,4),
-   goal('skin',wear?'skin':'activity-ship','Bộ Hip Hop',wear?'Đã mở':favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Hoàn tất 3 hồ sơ ảnh hoặc ca giao cơm',favors,3,wear?'Mặc thử ngay':'Săn ảnh hoặc giao cơm'),
+   goal('skin',wear?'skin':G.QBike99?.owned()?'activity-ship':'mission','Bộ Hip Hop',wear?'Đã mở':favors+'/3',wear?'Mặc thử bộ của QUÁI! lêDUY':'Thu mẫu từ 3 loài dị thể hoặc giao cơm',favors,3,wear?'Mặc thử ngay':'Săn dị thể hoặc giao cơm'),
    goal('crew23','forge','Rèn cả đội',trained+'/'+chars.length,'Rèn mỗi người lần đầu · Cả đội thêm 3% máu',trained,chars.length),
    goal('practice',craft,'Rèn '+['QUÁI! lêDUY','Dũng','Linh','Thiện','Khang','Dacol','Bé Hồng','HEAVEN','An & U Nhi','Giấc Mơ'][lead],v+'/5',v>=5?'Đã tối đa · Luyện chiêu':'Cần '+price+' xu và '+gem+' tiêu bản',v,5,
     v>=5?'Luyện chiêu tại Xưởng Sắt':craft==='forge'?'Dùng '+price+' xu, '+gem+' tiêu bản · tăng mạnh máu và công':craft==='mission'?'Đi săn · Thiếu '+(gem-LD.crystals)+' tiêu bản':'Giao cơm · Thiếu '+(price-LD.coins)+' xu'),
@@ -649,7 +649,7 @@
  // confirming it in the original studio or work panel.
  // Native life activities use the city's real destinations, never the retired menu.
  function openLifeActivity(i){
-  const target=['photo','pump','ship','ship'][i];
+  const target=[null,'pump','ship','ship'][i];
   if(!target||mode!=='menu'||s.run||side)return false;
   close();if(G.QDo99?.enter(true,'activity-'+target))return true;
   open(true);return false;
@@ -660,7 +660,7 @@
  }
  // Preserve old completed jobs; add only persistent, unique verified native
  // evidence / completed rice shifts. No extra currency or calendar stamp minted.
- function favorsNative(){return s.favors+Object.keys(G.QReview444?.snapshot()?.photo?.receipts||{}).length+(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))}
+ function favorsNative(){const old=Object.keys(G.QReview444?.snapshot()?.photo?.receipts||{}).length;const collected=G.Q78Album?.status()?.count||0;return s.favors+Math.max(old,Math.min(3,collected))+(G.QReview444?.deliveryRice?.()??(LD.ship99?.rice||0))}
  G.Q72Life=Object.freeze({
   showJobs143(){if(!dlg.open||side||!['home','wrap86'].includes(view)||s.run)return false;goto('jobs23');return true},
   work992:i=>activity992('viec',i),read:()=>({...copy(s),cash:LD.coins}),nextWeek,contract,open,setLead,jobs86,shift86,take86,turn,
@@ -991,15 +991,15 @@
  function result(){
   const e=s.journal.at(-1),note=e.grade30?'Hạng làm việc '+e.grade30+(e.grade30==='S'?' · Tính 2 lần lên hạng':''):'Đã nhận vào túi đội';
   const job30=errands.findIndex(t=>t.gift===e.gift);
-  if(job30>=0){
-   const t=errands[job30],part=job30===0?'photo':job30===2?'food':'';
+  if(job30>0){
+   const t=errands[job30],part=job30===2?'food':'';
    const canContinue=turnOK(clock()),end=s.slot===14;
-   const use=part&&!end&&G.QPho143?button('build143-'+part,LD.pho143?.lots?.some(b=>b?.id===part)?'Xem khu phố':part==='photo'?'Xây tiệm ảnh':'Xây quán cơm miễn phí'):'';
-   return title(job30===0?'Săn ảnh':t.title,e.grade30?'Kết quả '+e.grade30:'Đã nhận')+
+   const use=part&&!end&&G.QPho143?button('build143-'+part,LD.pho143?.lots?.some(b=>b?.id===part)?'Xem khu phố':'Xây quán cơm miễn phí'):'';
+   return title(t.title,e.grade30?'Kết quả '+e.grade30:'Đã nhận')+
     '<div class="l72receipt earned143"><b>'+esc(e.reward)+'</b><span>'+icon('mark')+
     Math.min(4,s.clues)+'/4 dấu tuần · '+esc(e.gift)+'</span></div>'+
     button('home',esc(end?'Tổng kết tuần':'Về đảo')+' '+icon('next'),'l72primary')+
-    (canContinue?'<div class="tiep30">'+button('activity-'+(job30===0?'photo':job30===1?'pump':'ship'),job30===0?'Săn ảnh':job30===1?'Đào đá':'Giao hàng')+button('hunt30','Săn quái')+'</div>'+use:'');
+    (canContinue?'<div class="tiep30">'+button('activity-'+(job30===1?'pump':'ship'),job30===1?'Đào đá':'Giao hàng')+button('hunt30','Săn quái')+'</div>'+use:'');
   }
   // Một lý do duy nhất để chơi tiếp, đọc từ tiến độ thật. Không thưởng mới.
   const ngayMai=()=>{
@@ -1020,7 +1020,7 @@
    '<div class="l72receipt"><small>'+esc(note)+'</small><b>'+esc(e.gift)+'</b><span>'+icon('mark')+
    Math.min(4,s.clues)+'/4 dấu tuần'+'</span><span>'+esc(e.reward)+'</span></div>'+
    ngayMai()+
-   (s.slot<14&&turnOK(clock())?'<div class="tiep30">'+(job30>=0?button('activity-'+(job30===0?'photo':job30===1?'pump':'ship'),job30===0?'Săn ảnh':job30===1?'Đào đá':'Giao hàng'):'')+button('hunt30','Săn quái ngay '+icon('next'))+'</div>':'')+
+   (s.slot<14&&turnOK(clock())?'<div class="tiep30">'+(job30>0?button('activity-'+(job30===1?'pump':'ship'),job30===1?'Đào đá':'Giao hàng'):'')+button('hunt30','Săn quái ngay '+icon('next'))+'</div>':'')+
    button('home',esc(next)+' '+icon('next'),'l72primary');
  }
  const playButton=()=>button('listen',icon('mark')+' Nghe thử','', 'id="l72play" aria-pressed="false"');
@@ -1192,8 +1192,8 @@
   if(cmd==='hunt'&&!side){contract(G.Q75?.main??s.hero,id);return}
   if(cmd==='lineup'&&!side){goto('mission');return}
 
-  if(cmd==='activity'){openLifeActivity(({photo:0,pump:1,ship:2})[arg]);return}
-  if(cmd==='viec'&&G.Q79Work&&index(i,errands)&&(turnOK(id)||inField()&&i<2)){if(s.dig85||inField())goto('viec',i);else openLifeActivity(i);return}
+  if(cmd==='activity'){openLifeActivity(({pump:1,ship:2})[arg]);return}
+  if(cmd==='viec'&&G.Q79Work&&i!==0&&index(i,errands)&&(turnOK(id)||inField()&&i<2)){if(s.dig85||inField())goto('viec',i);else openLifeActivity(i);return}
   if(cmd==='unpin'){if(G.Q75?.pin?.()!=null)G.Q75.unpin();else{delete LD.goal80;ldSave()}goto('goals');return}
   if(cmd==='forge'){if(G.Q16Forge?.open(G.Q75.main,'stats'))return;close();ldUpgrade();return}
   if(cmd==='album'){goto('book','tab-album');return}

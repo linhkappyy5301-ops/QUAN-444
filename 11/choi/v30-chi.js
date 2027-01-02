@@ -141,9 +141,6 @@
   ['viec',()=>dlg('life72')?.querySelector('[data-screen=jobs23]'),[
    
    ['.docket23','the','Công tuần','Thắng kèo săn. Đủ 4 dấu thì nhận công.']]],
-  ['photo',()=>dlg('life72')?.querySelector('[data-screen=photo]'),[
-   ['.lens79','anh','Săn ảnh','Chụp khi quái vào khung. Hụt mất 3 giây.'],
-   ['.dong30','gio','Đồng hồ','Lần chạm đầu bắt đầu tính giờ. Chụp nhanh và chuẩn để đạt S.']]],
   ['mine',()=>dlg('life72')?.querySelector('[data-screen=mine]'),[
    ['.earth79','bup','Đào B3','Số trên ô là bước tới tiêu bản. Chỉ tính ngang và dọc.']]],
   ['rice',()=>dlg('life72')?.querySelector('[data-screen=rice]'),[

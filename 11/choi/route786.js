@@ -206,7 +206,7 @@
   box.showModal();
   if(G.Q72Life?.sideAvailable()){
    const work=document.createElement('button');work.type='button';work.id='extra794';
-   work.textContent='Giữa ải · Săn ảnh hoặc đào B3';
+   work.textContent='Giữa ải · Đào B3';
    work.onclick=()=>G.Q72Life.fieldStart(work);
    box.querySelector('p').replaceWith(work);
   }
