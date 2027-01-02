@@ -37,7 +37,7 @@ const suits=[jacket,'rap-deo-vai','dieu-ca-nguoc-gio','thien-dieu-xuan-ve','tiet
    Q25Awards.grant('rush');
    for(const id of ids.slice(3,6))LD.missions82.tailor85[id]=Q82.outfit(id).need;
    ldSave();
-   await Promise.all([Q16Skins.ready,Q15Team.ready,Q16Cast.ready,Q27Art.ready]);
+   await Promise.all([(window.Q39Tai?.goi?.(),Q16Skins.ready),(window.Q39Tai?.goi?.(),Q15Team.ready),(window.Q39Tai?.goi?.(),Q16Cast.ready),(window.Q39Tai?.goi?.(),Q27Art.ready)]);
    // Lưu dấu vết ở ranh giới vẽ thật. Không thay sprite, vị trí, đồng hồ hay kết quả vẽ.
    const rig=Q73Rig.draw,skins=Q16Skins;
    let pass=null;

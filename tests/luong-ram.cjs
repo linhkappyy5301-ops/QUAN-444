@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
  await p.waitForFunction(()=>window.Q77Acc?.account&&window.QBen444&&window.QStick1502&&window.Q73Rig);
  await p.evaluate(async()=>{
    QCompass991.skip();Q14Story.skipIntro(true);for(const d of document.querySelectorAll("dialog[open]"))d.close();menu();
-   LD.completed=100; Q25Awards.grant('rush'); Q444Skins.set('khong-ngay-tro-ve'); ldSave(); await Promise.all([Q16Skins.ready,Q15Team.ready,Q16Cast.ready,Q27Art.ready]);
+   LD.completed=100; Q25Awards.grant('rush'); Q444Skins.set('khong-ngay-tro-ve'); ldSave(); await Promise.all([(window.Q39Tai?.goi?.(),Q16Skins.ready),(window.Q39Tai?.goi?.(),Q15Team.ready),(window.Q39Tai?.goi?.(),Q16Cast.ready),(window.Q39Tai?.goi?.(),Q27Art.ready)]);
    const rig=Q73Rig.draw;
    Q73Rig.draw=function(c,o){const t=c.getTransform();const ok=rig.apply(this,arguments);if(o.actor20?.x!=null&&c.canvas.classList.contains('beds444')){window.pl=o.actor20;window.lastArt={ok,t,skin:o.skin,face:o.face,height:o.height,i:o.i};}return ok};
    window.go=async(x,z,face=1)=>{Object.assign(pl,{x,z,face});const next=()=>new Promise(requestAnimationFrame);await next();await next();};

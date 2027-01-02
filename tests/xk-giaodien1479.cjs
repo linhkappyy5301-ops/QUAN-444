@@ -12,7 +12,6 @@ const MAN={
  'nhánh luyện':[dao("Q16Forge.open(0,'tree')"),'#tree992','#treeExit992','#tree992 [aria-selected=true]'],
  'xưởng':[dao("Q16Forge.open(0,'stats')"),'#forge16'],
  'trang phục':["ldHQ();Q444Skins.open('hip-hop')",'#skin444','#skinExit444'],
- 'đấu trường':["document.querySelector('#arena999Open').click()",'#arena999','.a9x'],
  'cài đặt':["document.querySelector('#prefs57').click()",'#settings57',null,'#settings57 [data-pref142][aria-pressed=true]'],
  'cách chơi':[dao("document.querySelector('[data-life=guide92]').click()"),'#hd78guide',null,'#hd78guide [aria-selected=true]'],
  'sổ tay':[dao("document.querySelector('#menu143 [data-life=book]').click()"),'#life72','#life72 .l72square','#life72 [data-life^=tab-][aria-pressed=true]'],

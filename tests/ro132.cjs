@@ -11,7 +11,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
   await p.goto(goc+'/11/index.html');await p.waitForFunction(()=>globalThis.Q30Coach,null,{timeout:60000});
   assert.ok(await p.evaluate(()=>Q39Tai.n.hoan)>100,'hình khởi động được xếp hàng');
   await p.waitForFunction(()=>Q39Tai.con===0,null,{timeout:90000});
-  assert.equal(await p.evaluate(async()=>{await Q15Team.ready;return Q15Team.available({i:0})}),true,'hình đội đủ');
+  assert.equal(await p.evaluate(async()=>{await (window.Q39Tai?.goi?.(),Q15Team.ready);return Q15Team.available({i:0})}),true,'hình đội đủ');
   assert.equal(await p.evaluate(()=>String(CanvasRenderingContext2D.prototype.drawImage).includes('native code')),true,'hết hàng chờ thì trả hàm gốc');
   // Ải bốc ngẫu nhiên, có ải ít quái: bốc lại tối đa bốn lần cho tới khi có hai con cùng lúc.
   for(let lan=0;lan<4;lan++){

@@ -15,6 +15,8 @@
  const glass=q('.glass16');
  let target,at,anim,stop21,detail,timer;
  const still=()=>G.Q4J?.state?.reduce||matchMedia('(prefers-reduced-motion:reduce)').matches||D.body.classList.contains('ui57-still');
+ // 15.1 (chủ game): chạm một khu thì phóng to và dừng lại để ngắm bản đồ: không bảng tên trên bản đồ, không tự vào.
+ // Chạm bất kỳ đâu lần nữa là vào. Tên khu và nút Đi vào ở đáy giữ nguyên.
  function fit(move){
   if(!dlg.open||!at)return;
   const w=dlg.clientWidth,h=dlg.clientHeight,[x,y]=at;
@@ -50,10 +52,9 @@
   if(map?.width)pen.drawImage(map,0,0,1600,900);
   q('strong').textContent=pair[0];q('small').textContent=pair[1];
   enter.setAttribute('aria-label','Vào '+pair[0]);
-  dlg.dataset.dest=id;dlg.showModal();fit(true);
+  dlg.dataset.dest=id;dlg.showModal();fit(true);mo=performance.now();
   stop21=G.Q21Isle?.inspect(dlg,print);
   enter.focus({preventScroll:true});
-  if(['team997','fishmap444','labmap444','forge'].includes(id))timer=setTimeout(()=>end(true),still()?80:550);
   if(typeof sound==='function')sound(204,.085,'sine',.021);
   return true;
  }
@@ -64,7 +65,13 @@
   if(!b?.isConnected||!life.open)return;
   if(next)b.click();else b.focus({preventScroll:true})
  }
- dlg.onclick=e=>end(!e.target.closest('.out16'));
+ let mo=0;
+ dlg.onclick=e=>{
+  if(e.target.closest('.out16'))return end(false);
+  // Ngón tay chạm đúp lúc bản đồ còn đang bay tới thì chưa tính là vào.
+  if(e.detail&&performance.now()-mo<(still()?120:420))return;
+  end(true)
+ };
  dlg.oncancel=e=>{e.preventDefault();end(false)};
  life.addEventListener('close',()=>end(false));
  life.addEventListener('click',e=>{

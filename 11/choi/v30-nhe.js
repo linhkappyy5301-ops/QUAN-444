@@ -130,7 +130,10 @@
  // Máy yếu thì hạ từng nấc, nhưng không bao giờ dưới nét gốc và không nhớ sang lần chơi sau.
  // Chế độ tiết kiệm pin khóa 30 hình/giây: hạ nét không giúp gì, nên hạ thử một nấc mà không nhanh hơn thì trả lại.
  const steps=[1,.84,.7];
- let level=0,slow=0,fast=0,last=0,since=0,frames=0,sum=0,before=0,cappedUntil=0;
+ // 15.1 · Điện thoại bắt đầu ở nấc giữa: ít hơn 30% điểm ảnh, máy đỡ nóng; đã hạ thì không leo lại giữa chừng
+ // vì mỗi lần đổi nấc là một cú khựng.
+ const cham=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch{return false}})();
+ let level=cham?1:0,slow=0,fast=0,last=0,since=0,frames=0,sum=0,before=0,cappedUntil=0;
  try{localStorage.removeItem('q444-net-v30')}catch{}
  function change(n){
   n=Math.max(0,Math.min(steps.length-1,Math.trunc(n)));
@@ -143,9 +146,10 @@
   const dt=ms-last;last=ms;
   // Không lấy nhịp khi màn hình ẩn, đổi cảnh, nghỉ hoặc GPU đang làm phép đo.
   // Một lần chuyển cảnh giữa lúc thử hạ nét cũng không được kết luận sai là khóa FPS.
-  if(G.Q38Sang?.on&&G.Q38Sang.ban||D.hidden||typeof mode!=='string'||mode!=='play'||dt>400||dt<=0){
+  if(G.Q38Sang?.on&&G.Q38Sang.ban||D.hidden||typeof mode!=='string'||mode!=='play'||dt>4000||dt<=0){
    frames=sum=slow=fast=before=0;return
   }
+  if(dt>400)return; // một cú khựng lẻ không tính vào nhịp, cũng không xóa phép đo đang có
   frames++;sum+=dt;
   if(sum<1500)return;
   const mean=sum/frames;frames=sum=0;
@@ -157,7 +161,7 @@
   }
   // Một phép đo không có lợi chỉ nghỉ thử trong 30 giây, không khóa suốt buổi chơi.
   if(mean>25&&ms>=cappedUntil){slow++;fast=0;if(slow>=2&&level<2){before=mean;change(level+1)}}
-  else if(mean<18.5){fast++;slow=0;if(fast>=6&&level>0)change(level-1)}
+  else if(mean<18.5){fast++;slow=0;if(fast>=6&&level>0&&!cham)change(level-1)}
   else slow=fast=0;
  }
  requestAnimationFrame(watch);

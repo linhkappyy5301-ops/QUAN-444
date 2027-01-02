@@ -15,7 +15,7 @@ try{
  await p.goto('http://127.0.0.1:'+srv.address().port+'/11/?khach=1');await p.waitForFunction(()=>window.Q75&&window.Q16Skins&&window.Q30Khung&&window.Q444Skins&&window.Q30Coach,null,{timeout:70000});
  await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();Q98Save.local.setItem('q444-chi-duong-v1',JSON.stringify({off:1,seen:{}}));for(const d of document.querySelectorAll('dialog[open]'))d.close();for(let i=0;i<10;i++)if(!LD.roster75.joined.includes(i))LD.roster75.joined.push(i);LD.completed=40;ldSave()});
  await p.reload();await p.waitForFunction(()=>window.Q16Skins&&window.Q75&&window.Q444Skins&&window.Q30Coach,null,{timeout:70000});
- await p.evaluate(async()=>{await Q16Skins.ready;for(const d of document.querySelectorAll('dialog[open]'))d.close();menu()});
+ await p.evaluate(async()=>{await (window.Q39Tai?.goi?.(),Q16Skins.ready);for(const d of document.querySelectorAll('dialog[open]'))d.close();menu()});
  if(out)fs.mkdirSync(out,{recursive:true});
  // Every costume authored in the wardrobe. Pair art uses one fixed scale,
  // tested on its exact two rendered pixel canvases even if not owned.

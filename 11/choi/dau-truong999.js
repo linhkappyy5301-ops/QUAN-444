@@ -19,22 +19,8 @@ const openBtn=D.createElement('button');
 openBtn.type='button';openBtn.id='arena999Open';
 openBtn.textContent='ĐẤU TRƯỜNG';
 openBtn.title='Đấu ngẫu nhiên với một đội nhà thám hiểm cùng hạng';
-nav.insertBefore(openBtn,prefs);
-// Nút dùng chung kiểu với các nút menu khác: chép mọi luật CSS đang áp cho nút PVE sang nút Đấu trường,
-// đặt ngay sau luật gốc để thứ tự ưu tiên giữ nguyên.
-(function cloneMenuStyle(){
- const ID='#life72Open',NEW='#arena999Open';
- const walk=list=>{
-  for(let i=0;i<list.length;i++){
-   const r=list[i];
-   if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue}
-   if(!r.selectorText||!r.selectorText.includes(ID)||r.selectorText.includes(NEW))continue;
-   try{const host=r.parentRule||r.parentStyleSheet;host.insertRule(r.cssText.split(ID).join(NEW),i+1);i++}catch{}
-  }
- };
- for(const sh of D.styleSheets){try{walk(sh.cssRules)}catch{}}
-})();
-
+// 15.1 (chủ game, 3/1/2027): bỏ Đấu trường khỏi game. Nút không gắn vào menu nữa; bộ máy bên dưới
+// vẫn chạy trận Mắt Xanh và Dị Bản của cốt truyện (QArena999.launch).
 // Đội người chơi dùng danh sách đã đăng ký, đội máy chỉ lấy người có bộ chiêu AI.
 const HEROES=chars.map((_,i)=>i);
 // Đội đối thủ luôn mạnh gấp đôi sức mạnh hiện tại của đội trưởng người chơi

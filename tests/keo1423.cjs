@@ -29,7 +29,7 @@ async function test(p,url,mobile){
  await p.reload();await ready();
  // Keep the completion signal in the page. CDP can lose an unreferenced
  // evaluation promise under memory pressure on a fourth full reload.
- await p.evaluate(()=>{window.__wardrobeLoaded=false;Q16Skins.ready.then(()=>{window.__wardrobeLoaded=true})});
+ await p.evaluate(()=>{window.__wardrobeLoaded=false;(window.Q39Tai?.goi?.(),Q16Skins.ready).then(()=>{window.__wardrobeLoaded=true})});
  await p.waitForFunction(()=>window.__wardrobeLoaded===true,null,{timeout:60000});
  await p.evaluate(()=>{
   for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();

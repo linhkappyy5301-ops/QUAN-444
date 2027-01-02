@@ -4469,6 +4469,7 @@ font:clamp(16px,min(1.8vw,3.1dvh),25px)/1.2 BangDo444,sans-serif;overflow:auto;-
 #zoom16 .note16 strong{display:block;font-size:clamp(33px,8.1vmin,77px);line-height:1.1}
 #zoom16 .note16 small{display:block;font:clamp(17px,3.45vmin,28px)/1.26 BangDo444,sans-serif;color:#ffd795}
 @media(max-aspect-ratio:4/5),(max-width:500px){#zoom16 .enter16{left:var(--gap);width:calc(100% - 2 * var(--gap));min-height:54px}#zoom16 .note16{bottom:calc(75px + max(6dvh,env(safe-area-inset-bottom)));width:calc(100% - 2 * var(--gap))}}
+#zoom16 section{background:linear-gradient(0deg,#0b0705f0,#0b0705b0 20%,transparent 38%)}
 
 
 @font-face{font-family:ButDeDau444;src:url(ChuDe1477.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -6749,6 +6750,14 @@ background-image:url(../tieu-ban-chien/asset/khung/be-kinh.webp),linear-gradient
 @media(max-width:410px){
 #ben444[data-view=river] nav.south444{padding-left:calc(max(12px,env(safe-area-inset-left)) + 106px)}
 #ben444[data-view=river] nav.south444 :is([data-ben=bait],[data-ben=reset]){white-space:normal;min-width:48px;padding-inline:5px}
+}
+@layer qmenu1464{
+html body:not(#v1473) #ben444[data-view=river] nav.south444{align-items:flex-end!important;gap:7px!important}
+html body:not(#v1473) #ben444[data-view=river] nav.south444 :is([data-ben=bait],[data-ben=reset]){box-sizing:border-box!important;flex:0 1 auto!important;min-width:84px!important;height:56px!important;min-height:0!important;margin:0!important;padding:5px 13px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;border:1px solid transparent!important;border-radius:0!important;border-image:var(--tg-ve) 0 16 fill/0 11px stretch!important;background:none!important;box-shadow:none!important;clip-path:none!important;color:#f3ddb0!important;font:400 15px/1.15 BangDo444,sans-serif!important;white-space:nowrap!important;text-shadow:none!important}
+html body:not(#v1473) #ben444[data-view=river] nav.south444 [data-ben=bait]::after{content:"còn " attr(data-count)!important;font-size:12.5px!important;color:#cfe58d!important}
+html body:not(#v1473) #ben444[data-view=river] nav.south444 [data-ben=reel]{flex:0 0 auto!important;width:68px!important;height:68px!important;border:3px solid #b98f55!important;border-radius:50%!important;background:radial-gradient(circle at 38% 30%,#c4512e,#7d2716 72%)!important;box-shadow:inset 0 0 0 2px #2a120a,0 3px 0 #0b0705!important;color:#fff0cf!important;font:400 20px/1 BangDo444,sans-serif!important}
+@media(max-width:410px){html body:not(#v1473) #ben444[data-view=river] nav.south444{padding-left:calc(max(12px,env(safe-area-inset-left)) + 120px)!important}html body:not(#v1473) #ben444[data-view=river] nav.south444 :is([data-ben=bait],[data-ben=reset]){min-width:0!important;padding-inline:10px!important}}
+@media(max-width:350px){html body:not(#v1473) #ben444[data-view=river] nav.south444{gap:3px!important;padding-right:5px!important;padding-left:112px!important}html body:not(#v1473) #ben444[data-view=river] nav.south444 :is([data-ben=bait],[data-ben=reset]){font-size:13px!important;padding-inline:6px!important}html body:not(#v1473) #ben444[data-view=river] nav.south444 [data-ben=reel]{width:58px!important;height:58px!important;font-size:17px!important}}
 }
 
 

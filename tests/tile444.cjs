@@ -101,7 +101,7 @@ async function check(p){
  await p.evaluate(async()=>{
   QCompass991.skip();Q14Story.skipIntro();
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu();ldHQ();
-  await Promise.all([Q15Team.ready,Q16Skins.ready,QPortrait1421.prepare(),document.fonts.ready]);
+  await Promise.all([(window.Q39Tai?.goi?.(),Q15Team.ready),(window.Q39Tai?.goi?.(),Q16Skins.ready),QPortrait1421.prepare(),document.fonts.ready]);
  });
  await p.waitForSelector('#hallPick78');
  if(await p.locator('#chi30 [data-c30=off]').isVisible())await p.locator('#chi30 [data-c30=off]').click();

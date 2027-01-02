@@ -21,7 +21,7 @@ async function main(){
   await p.evaluate(async()=>{
     QCompass991.skip();Q14Story.skipIntro();
     for(const d of document.querySelectorAll('dialog[open]')) d.close();
-    menu();await Promise.all([Q16Skins.ready,Q15Team.ready,document.fonts.ready]);
+    menu();await Promise.all([(window.Q39Tai?.goi?.(),Q16Skins.ready),(window.Q39Tai?.goi?.(),Q15Team.ready),document.fonts.ready]);
     LD.roster75.joined=Array.from({length:10},(_,i)=>i);ldHQ();
   });
   await p.waitForSelector('#room57');

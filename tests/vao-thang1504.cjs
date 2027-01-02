@@ -18,12 +18,10 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(new URL(q.url,'ht
   const reset=async()=>{await p.evaluate(()=>{if(QDo99.active)QDo99.close(false);for(const d of document.querySelectorAll('dialog[open]'))d.close();menu()});await p.waitForFunction(()=>mode==='menu'&&!document.querySelector('dialog[open]'));};
   // Visible title control, not a synthetic .click() of the previously hidden button.
   for(const [w,h] of [[320,568],[390,700],[844,390],[1280,800]]){
-   await p.setViewportSize({width:w,height:h});const button=p.locator('#arena999Open');
-   assert(await button.isVisible(),'Arena hidden '+w);const b=await button.boundingBox();assert(b&&b.x>=0&&b.y>=0&&b.x+b.width<=w+1&&b.y+b.height<=h+1,'Arena beyond screen '+w+': '+JSON.stringify(b));
+   await p.setViewportSize({width:w,height:h});assert.equal(await p.locator('#arena999Open').count(),0,'Đấu trường đã bỏ khỏi menu');
   }
   await p.setViewportSize({width:390,height:700});
   if(process.env.PREVIEW_DIR)await p.screenshot({path:path.join(process.env.PREVIEW_DIR,'menu-vao-thang.png')});
-  await p.locator('#arena999Open').click();await p.waitForSelector('#arena999[open]');assert.equal(await p.locator('#do99').count(),0);assert.deepEqual(await p.evaluate(()=>QArena999.state.team),[0,1,2]);await p.locator('#arena999 .a9x').click();
   assert.equal(await p.evaluate(()=>QDo99.enter(false,'activity-photo')),false);
   assert.equal(await p.locator('#photoReview444,#do99').count(),0);
   // Each native island direct entry has its own room and never constructs a street.

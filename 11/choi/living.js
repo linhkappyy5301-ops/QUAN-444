@@ -111,7 +111,7 @@ function ldGoCards1500(){
  const g=globalThis;
  if(g.Q82?.skin)LD.tbcSkins1500=[['qua-tai','duy:qua-tai'],['linh-hoa','linh:hoa'],['dung-long','dung:long']].filter(([id])=>g.Q82.skin(id)).map(([,form])=>form);
  if(!ldSave()){if(typeof toast==='function')toast(ldSaveNotice11());return false}
- const url=new URL('../tieu-ban-chien/index.html?v=1506',document.baseURI);
+ const url=new URL('../tieu-ban-chien/index.html?v=1510',document.baseURI);
  if(g.Q25Volatile)url.searchParams.set('fresh','1');else if(g.Q444Trial)url.searchParams.set('trial',g.Q444Trial);
  location.assign(url.href);return true;
 }

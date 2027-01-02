@@ -106,3 +106,14 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 
 ## 15.0.8 · 02/01/2027 · Đào đá
 - Ảnh lỗi iPhone của Duy: mắc ở nút Vào xưởng. Không dùng màn bấm lần hai. Mở tự động từ Đào đá, tải tranh nền kết xuất từ chính bake() đã duyệt (không vẽ lại); giữ chuyển động và phần tương tác. Không chờ promise decode, font hoặc createImageBitmap. Có thể rời/thử lại khi thiếu tài nguyên, không ghi mất lượt/tiến trình. Dùng test dao-da1508.cjs.
+
+## 15.1.0 · 03/01/2027 · Nhẹ máy (chủ game)
+- **Đấu trường is removed from the game** (menu, Lối về, lessons). Duy also rejected a two-player duel: do not bring either back. `dau-truong999.js` stays only because Mắt Xanh and the rift duel run on `QArena999.launch`.
+- Island: tapping a place zooms into the map and STOPS there; the place name and "Đi vào" stay at the bottom, and a second tap anywhere enters. No signs on top of the map itself (owner): the zoom is for looking at it. Never auto-enter again (`v16-zoom.js`). Synthetic clicks still go straight in.
+- iPhone memory: on touch screens `v39-tai.js` opens only the title's own pictures while the title is up; the rest are fetched compressed into the browser cache and open once the player leaves the title. Code or tests that wait for `*.ready` on the title must call `Q39Tai.goi()` first. A new title picture must sit in `/island/`, `/team15/`, or have `fetchPriority='high'`.
+- Touch starts at sharpness step 2 of 3 (`v30-nhe.js`) and never climbs back during a session.
+- Card table, portrait: `ban1510.css` keeps both status plates under 70 px so the two fighters are fully visible; the lesson card is wide and low.
+- Test: `tests/nhe1510.cjs`.
+- Monsters walk around houses (`tim-duong1600.js`, `QDuong1600`): it wraps `moveO` and only bends a CHASE step when the body has no straight path to the player. Speed, damage and timing are untouched. Any new mover must go through `moveO`.
+- Street junk with simple physics (`do-pho1600.js`, `QDoPho1600`): stools, foam boxes, cans, sandals, helmets. Visual only: never blocks, never hurts. Props are code-drawn in the ink style and await the owner's look.
+- From the owner's list of 20 repos: engines (Godot, Unity, Bevy, Phaser, raylib, Babylon) are NOT adopted, because that means rebuilding the game. Ideas are borrowed one at a time in our own code.

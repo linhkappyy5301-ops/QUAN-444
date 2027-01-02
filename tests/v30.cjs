@@ -115,7 +115,7 @@ for(let i=0;i<70&&!await p.evaluate(()=>{(window.__log??=[]).push([Q30Coach.page
 
   // Ảnh skin: file bị rớt lần đầu vẫn tự tải lại và hiện đủ hai dạng.
   let dropped=0;await p.route(/v19\/(quai|evo)\.png/,r=>dropped++<2?r.abort():r.continue());
-  await open();await p.evaluate(()=>Q16Skins.ready);
+  await open();await p.evaluate(()=>(window.Q39Tai?.goi?.(),Q16Skins.ready));
   const blank=await p.evaluate(()=>{const bad=[];for(const o of Q82.outfits())for(const evo of [false,true]){const cv=document.createElement('canvas');cv.width=390;cv.height=404;const ok=Q16Skins.preview(cv,o.id,evo),d=cv.getContext('2d').getImageData(0,0,390,404).data;let n=0;for(let i=3;i<d.length;i+=16)if(d[i]>40)n++;if(!ok||n<1500)bad.push(o.id+evo)}return bad});
   assert.deepEqual(blank,[]);assert(dropped>=2);
   // 11.2: tên, khu, hai dạng trong tủ đồ, Kho chiêu không được trống.

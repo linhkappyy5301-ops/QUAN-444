@@ -13,7 +13,7 @@ const id='thien-menh-anh-hung',fps=24;
  const p=await b.newPage({viewport:{width:1280,height:720},reducedMotion:'no-preference'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('http://127.0.0.1:'+server.address().port+'/11/?khach=1',{waitUntil:'domcontentloaded',timeout:90000});await p.waitForFunction(()=>window.QSunLegend&&window.Q16Skins&&window.Q16FX&&window.Q77Acc?.account,null,{timeout:70000});
  const spec=await p.evaluate(async id=>{
- await Promise.all([QSunLegend.ready,Q19Press.ready,Q16Skins.ready,document.fonts.ready]);if(!QSunLegend.isReady())throw Error('Legend art unavailable');
+ await Promise.all([QSunLegend.ready,Q19Press.ready,(window.Q39Tai?.goi?.(),Q16Skins.ready),document.fonts.ready]);if(!QSunLegend.isReady())throw Error('Legend art unavailable');
  QCompass991.skip();Q14Story.skipIntro();for(const d of document.querySelectorAll('dialog[open]'))d.close();
  Q4J.state.reduce=false;document.body.classList.remove('ui57-still');
  const bg=new Image();bg.src='v10-private/pho.webp';await bg.decode();

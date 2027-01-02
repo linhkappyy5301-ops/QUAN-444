@@ -18,7 +18,7 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
    QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu();LD.completed=12;
    const c={...ldMake('C',0),evt:'none',boss:false,zone:0};Q75.main=chosen=0;ldContract=c;ldAccepted=ldRewarded=false;mode='brief';Q75.launchReady(c);
    for(let i=0;i<80&&mode!=='play';i++){document.querySelector('#firstHunt1458 .fh1458Go')?.click();await new Promise(r=>setTimeout(r,200))}
-   await Promise.all([Q15Team.ready,Q16Skins.ready]);await new Promise(r=>setTimeout(r,800));
+   await Promise.all([(window.Q39Tai?.goi?.(),Q15Team.ready),(window.Q39Tai?.goi?.(),Q16Skins.ready)]);await new Promise(r=>setTimeout(r,800));
    const S=4,W=canvas.width,H=canvas.height,y0=Math.min(900,H-160);
    const cao=ve=>{ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.setTransform(S,0,0,S,W>>1,y0);ve();ctx.restore();
     const d=ctx.getImageData(0,0,W,H).data;let t=-1;for(let y=0;y<H&&t<0;y++){let n=0;for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>130)n++;if(n>3)t=y}return (y0-t)/S};

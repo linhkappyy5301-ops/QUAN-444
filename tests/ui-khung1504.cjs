@@ -51,7 +51,6 @@ const MAN=[
  ['Nhánh luyện',I+"Q16Forge.open(0,'tree')",'#tree992'],
  ['Xưởng sắt',I+"Q16Forge.open(0,'stats')",'#forge16'],
  ['Trang phục',"ldHQ();Q444Skins.open('hip-hop')",'#skin444'],
- ['Đấu trường',"document.querySelector('#arena999Open').click()",'#arena999'],
  ['Cài đặt',"document.querySelector('#prefs57').click()",'#settings57'],
  ['Cách chơi',I+"document.querySelector('[data-life=guide92]').click()",'#hd78guide'],
  ['Sổ tay',I+"document.querySelector('#menu143 [data-life=book]').click()",'#life72'],

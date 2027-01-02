@@ -40,7 +40,7 @@
  // These are hints, not quests: no unlock, grant, new timer or price is introduced.
  function features(){
   const T=G.Q75,review=safely(()=>G.QReview444.snapshot(),{}),garden=safely(()=>G.QBen444.snapshot(),{});
-  const stage=safely(()=>G.QDo99.state.stage,0),duel=safely(()=>JSON.parse(store.getItem('q444-arena999-v1')||'{}').played,0);
+  const stage=safely(()=>G.QDo99.state.stage,0);
   const lab=arr(garden.ranch).some(r=>r.egg||r.count>0||r.goods>0)||!!garden.album?.mutated||
    arr(LD.ben444?.garden?.plots).some(Boolean)||arr(garden.inventory).some(i=>['nam-mang','la-gi'].includes(i.id)&&i.type!=='seed'&&i.quantity>0);
   const rice=safely(()=>G.Q72Life.deliveries(),0)>0,ship=rice||arr(review.shipper?.log).some(r=>r?.n>0)||!!(LD.ship99?.paid&&arr(LD.ship99?.orders).some(o=>o?.done));
@@ -65,7 +65,6 @@
    {id:'com',title:'Giao hàng',note:bike?'Giao cơm để có xu và mở quán miễn phí.':'Cần xe máy của QUÁI! lêDUY để nhận đơn.',done:ship,available:bike,go:'job-2',cta:'Nhận đơn'},
    {id:'pho',title:'Xây quán đầu tiên',note:rice?'Cơm đã giao: xây Cơm sườn miễn phí, ghép với Xe bánh mì cho cả đội thêm máu.':'Giao cơm trước để mở quán miễn phí, hoặc dùng xu để xây.',done:food,available:rice||LD.coins>=foodCost,go:'build-food',cta:'Xây quán'},
    {id:'nu',title:'Nhận nuôi mèo Nu',note:'Cô Tư nghe tiếng mèo trong hẻm. Hỏi cô trước.',done:(review.pets||[]).includes('nu'),state:(review.nu||0)+'/4',go:'kham-nu',cta:(review.nu||0)===0?'Hỏi Cô Tư':'Tìm Nu'},
-   {id:'dau',title:'Đấu trường',note:'3 đấu 3, không tốn lượt trong ngày.',done:duel>0,go:'kham-dau',cta:'Vào đấu'},
    {id:'song',title:'Qua sông săn thủy quái',note:'Mở Bến Cửa Mang. Đi từ bến trong phố.',done:stage>=7,state:Math.max(0,Math.min(4,stage-2))+'/4',go:'street99',cta:'Vào phố'},
    ...(trio?[hero(3,'Thiện Tori'),hero(4,'Lâm Di Khang'),hero(5,'Dacol')]:[])
   ];
@@ -164,7 +163,7 @@
    ].filter(x=>x[0]!==part).map(([id,t,d])=>link('build-'+id,t,d)).join('')+'</div>';
  }
  function explore(){
-  const labels=['Né, đánh trả, hóa thân','Kèo, công tuần, truyện','Xếp đội, đồ, đấu trường','Rèn, chiêu, tiêu bản','Ảnh, đào, cơm, tờ rơi','Xây, bài tập thẻ, săn trùm'];
+  const labels=['Né, đánh trả, hóa thân','Kèo, công tuần, truyện','Xếp đội, đồ','Rèn, chiêu, tiêu bản','Ảnh, đào, cơm, tờ rơi','Xây, bài tập thẻ, săn trùm'];
   const icons=['danh','cong','goi','cay','tieu','the'];
   return '<p>Tập từng thao tác. <b>Không tốn lượt hoặc vật phẩm.</b></p><div class="learn144">'+
    G.QThu1436.groups.map(({name,lessons},i)=>btn('lesson-'+lessons[0],(G.Q30Coach?.icon(icons[i])||'')+'<b>'+name+' · '+lessons.length+'</b><small>'+labels[i]+'</small>')).join('')+'</div>';
@@ -201,7 +200,6 @@
    island('exit');
    if(id==='xe'||id==='nu'){if(!G.QDo99?.enter(true,'activity-'+(id==='xe'?'bike':'nu')))G.Q72Life.open(true)}
    else if(id==='bai'){if(!ldGoCards1500())G.Q72Life.open(true)}
-   else by('arena999Open')?.click();
    return;
   }
   if(action==='lesson'){

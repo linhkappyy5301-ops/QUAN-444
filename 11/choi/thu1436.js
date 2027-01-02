@@ -28,7 +28,6 @@
   ['anh','Ống kính của Dũng','J','Đánh','Đánh trúng quái để tự ghi hồ sơ.','Đã ghi hồ sơ. Dũng có thể gọi loài này!'],
   ['ao','Trang phục','','Xem hai dạng','Xem tạo hình trước khi mặc.','Mở tủ để xem thử thách của từng bộ.'],
   ['tui','Túi cứu thương','H','Dùng túi','Tự hồi khi máu dưới 40%. Có thể dùng sớm.','Hồi tối đa 35 máu, 1 lần mỗi kèo.'],
-  ['dau104','Đấu trường','','Xem đối thủ','Chọn đội trưởng và tối đa 2 hỗ trợ.','Hai đội đối đầu. Né đòn rồi phản công!']
  ]],
  ['Xưởng Sắt',[
   ['ren','Rèn chỉ số','','Gõ búa','Xem giá xu và tiêu bản trước khi rèn.','Máu và công cùng tăng.'],

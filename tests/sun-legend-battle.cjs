@@ -18,7 +18,7 @@ async function open(b,width,height,reduce='no-preference'){
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
   LD.roster75.joined=[0,1,2];LD.completed=40;Q82.state.second.fill(true);
   Q82.state.tailor85[id]=Q82.outfit(id).need;
-  await Promise.all([Q19Press.ready,Q19Press.patchReady,Q16Skins.ready,window.QSunLegend?.ready,document.fonts.ready]);
+  await Promise.all([Q19Press.ready,Q19Press.patchReady,(window.Q39Tai?.goi?.(),Q16Skins.ready),window.QSunLegend?.ready,document.fonts.ready]);
   menu();if(!Q444Skins.set(id))throw Error('skin unlock fixture unsuccessful');
   ldSave();
  },id);

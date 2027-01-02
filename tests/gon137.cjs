@@ -21,7 +21,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
     return raw.apply(this,arguments);
    };
   });
-  const goc='http://localhost:'+srv.address().port;const code=new Set(),demRoi=new Set(),dem=s=>q=>{if(['script','stylesheet'].includes(q.resourceType()))s.add(new URL(q.url()).pathname.split('/').pop())};p.on('request',dem(code));await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);
+  const goc='http://localhost:'+srv.address().port;const code=new Set(),demRoi=new Set(),dem=s=>q=>{if(['script','stylesheet'].includes(q.resourceType()))s.add(new URL(q.url()).pathname.split('/').pop())};p.on('request',dem(code));await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>(window.Q39Tai?.goi?.(),Q15Team.ready));
   const ten=()=>Object.getOwnPropertyNames(window).filter(k=>k!=='Q37'&&!/^\d+$/.test(k)).sort().join();
   const gom=await p.evaluate(ten),roi=await(await b.newContext({viewport:{width:900,height:600}})).newPage();roi.on('request',dem(demRoi));
   await roi.goto(goc+'/11/goc.html?khach=1');await roi.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});

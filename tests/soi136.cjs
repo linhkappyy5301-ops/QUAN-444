@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio']});
  try{
   const p=await(await b.newContext({viewport:{width:900,height:600}})).newPage(),loi=[];p.on('pageerror',e=>loi.push(e.message));
-  await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);
+  await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>(window.Q39Tai?.goi?.(),Q15Team.ready));
   const ra=await p.evaluate(async()=>{
    const o={},ve=f=>{const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d',{willReadFrequently:true});g.translate(150,280);f(g);return g.getImageData(0,0,300,300).data},cao=d=>{for(let y=0;y<300;y++)for(let x=0;x<300;x++)if(d[(y*300+x)*4+3]>90)return 280-y};
    for(const i of [0,1,2]){const h=s=>cao(ve(g=>Q73Rig.draw(g,{i,skin:'original',height:200,move:'idle',time:0,cycle:0,run:0,progress:0,step:0,sit:s})));o[i]=[h(''),h('ngoi'),h('quy')]}

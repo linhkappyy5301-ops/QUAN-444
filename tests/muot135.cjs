@@ -8,7 +8,7 @@ const srv=http.createServer((q,r)=>fs.readFile(path.join(root,decodeURIComponent
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--mute-audio']});
  try{
   const p=await(await b.newContext({viewport:{width:900,height:600}})).newPage(),loi=[];p.on('pageerror',e=>loi.push(e.message));
-  await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>Q15Team.ready);
+  await p.goto(url);await p.waitForFunction(()=>globalThis.Q11&&globalThis.Q30Coach&&Q39Tai.con===0,null,{timeout:90000});await p.evaluate(()=>(window.Q39Tai?.goi?.(),Q15Team.ready));
   const khop=await p.evaluate(async()=>{
    const A=Q14Beasts,pi=Math.PI;for(const id of A.ids)A.warm(id);
    for(let i=0;i<900&&A.ids.some(id=>!A.rig(id).ready&&!A.rig(id).bad);i++)await new Promise(r=>setTimeout(r,50));

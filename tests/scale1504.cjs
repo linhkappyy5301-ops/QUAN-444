@@ -14,7 +14,7 @@ const server=http.createServer((q,r)=>{let p=decodeURIComponent(new URL(q.url,'h
   await page.goto('http://127.0.0.1:'+server.address().port+'/11/'+(source?'goc.html':'')+'?khach=1',{waitUntil:'domcontentloaded',timeout:90000});
   await page.waitForFunction(()=>Q75Team&&Q72Life&&Q77Acc?.account&&QTiLe999?.standee&&Q16Show);
   // Isolated guest entitlement only; do not alter the real player profile.
-  await page.evaluate(async()=>{QCompass991.skip();Q14Story.skipIntro();for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();await Promise.all([Q16Skins.ready,Q15Team.ready,document.fonts.ready]);LD.roster75.joined=Array.from({length:10},(_,i)=>i);window.Q82={...Q82,skin:()=>true};ldHQ()});
+  await page.evaluate(async()=>{QCompass991.skip();Q14Story.skipIntro();for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();await Promise.all([(window.Q39Tai?.goi?.(),Q16Skins.ready),(window.Q39Tai?.goi?.(),Q15Team.ready),document.fonts.ready]);LD.roster75.joined=Array.from({length:10},(_,i)=>i);window.Q82={...Q82,skin:()=>true};ldHQ()});
   await page.waitForSelector('#room57');
   await page.waitForFunction(()=>QTiLe999.nativeDuy(document.querySelector('#talk57-0 img')));
   const equip=async(ids)=>{

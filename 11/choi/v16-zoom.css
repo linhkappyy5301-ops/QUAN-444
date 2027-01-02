@@ -14,3 +14,5 @@
 #zoom16 .note16 strong{display:block;font-size:clamp(33px,8.1vmin,77px);line-height:1.1}
 #zoom16 .note16 small{display:block;font:clamp(17px,3.45vmin,28px)/1.26 BangDo444,sans-serif;color:#ffd795}
 @media(max-aspect-ratio:4/5),(max-width:500px){#zoom16 .enter16{left:var(--gap);width:calc(100% - 2 * var(--gap));min-height:54px}#zoom16 .note16{bottom:calc(75px + max(6dvh,env(safe-area-inset-bottom)));width:calc(100% - 2 * var(--gap))}}
+/* 15.1 · Bớt màn tối để ngắm bản đồ cho rõ. */
+#zoom16 section{background:linear-gradient(0deg,#0b0705f0,#0b0705b0 20%,transparent 38%)}

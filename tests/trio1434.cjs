@@ -49,7 +49,7 @@ function preview(){
   await p.evaluate(async ids=>{
    QCompass991.skip();Q14Story.skipIntro();
    document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu();ldHQ();
-   await Promise.all([Q15Team.ready,Q16Skins.ready,QPortrait1421.prepare(),document.fonts.ready]);
+   await Promise.all([(window.Q39Tai?.goi?.(),Q15Team.ready),(window.Q39Tai?.goi?.(),Q16Skins.ready),QPortrait1421.prepare(),document.fonts.ready]);
    window.Q72Life={...Q72Life,deliveries:()=>6};
    LD.completed=30;LD.roster75.joined=[0,1,2,3,4,5];
    for(const t of Q82.outfits())LD.missions82.tailor85[t.id]=t.need;
