@@ -1,4 +1,4 @@
-// Cần di chuyển ở Vườn ươm và Săn ảnh. Chạy trên bản gom hoặc thêm --source.
+// Cần di chuyển ở Vườn ươm. Chạy trên bản gom hoặc thêm --source.
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
@@ -24,8 +24,6 @@ async function run(){
   await p.evaluate(()=>{
    Q14Story.skipIntro(true);for(const d of document.querySelectorAll('dialog[open]'))d.close();menu();
    window.readFeet=()=>{
-    const a=document.querySelector('#photoReview444[open]')?.dataset.pose;
-    if(a){const {x,y}=JSON.parse(a);return [x,y]}
     return document.querySelector('#ben444[open] .beds444')?.dataset.pose?.split(',').slice(0,2).map(Number);
    };
   });
@@ -34,22 +32,10 @@ async function run(){
    await p.waitForFunction(([i,d,x,n])=>d*(readFeet()[i]-x)>=n,[axis,dir,start[axis],amount],{timeout:5500});
    return feet();
   };
-  for(const garden of [true,false]){
-   const host=garden?'#ben444[open]':'#photoReview444[open]',stick=p.locator(host+' .stick1502');
-   if(garden)await p.tap('#gardenTitle444');
-   else{
-    await p.tap('#jobsTitle444');await p.tap('#jobTitle444photo');
-    await p.waitForFunction(()=>{const raw=document.querySelector('#photoReview444')?.dataset.pose;return raw&&!JSON.parse(raw).locked});
-   }
+  {
+   const host='#ben444[open]',stick=p.locator(host+' .stick1502');
+   await p.tap('#gardenTitle444');
    await p.waitForFunction(()=>readFeet()?.length===2);
-   if(!garden){
-    const marker=p.locator('#hide1502');
-    await marker.waitFor({state:'visible'});
-    assert(await marker.evaluate(el=>{
-     const r=el.getBoundingClientRect();
-     return el.getRootNode().elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.tagName==='CANVAS';
-    }),'Nhãn thùng gỗ không được chặn ngón kéo');
-   }
    const idle=async reason=>{
     await p.locator(host+' .stick1502[data-active="1"]').waitFor({state:'hidden',timeout:1500});
     // Allow a last accrued frame to be painted. The next frames must agree.
@@ -102,20 +88,15 @@ async function run(){
     await p.evaluate(()=>window.dispatchEvent(new Event('blur')));
     await touch('touchMove',x+40,y);await idle('mất tiêu điểm');await touch('touchEnd');
    }
-   if(garden){
-    await p.tap('[data-ben=focus]');await p.waitForSelector('.beds444[data-view=map]');await stick.waitFor({state:'hidden'});
-    await p.tap('[data-ben=focus]');await stick.waitFor({state:'visible'});
-    await p.tap('[data-ben=back]');await p.waitForSelector(host,{state:'detached'});
-   }else{
-    await p.tap('#album1457');await stick.waitFor({state:'hidden'});
-    await p.tap('#again1457');await stick.waitFor({state:'visible'});
-    await p.tap('#primary1457');
-    await p.waitForFunction(()=>JSON.parse(document.querySelector('#photoReview444').dataset.pose).mode==='aim');
-    await stick.waitFor({state:'hidden'});await p.tap('#cover1457');await stick.waitFor({state:'visible'});
-    await p.tap('#cityReturn');await p.waitForSelector(host,{state:'detached'});
-   }
+   await p.tap('[data-ben=focus]');await p.waitForSelector('.beds444[data-view=map]');await stick.waitFor({state:'hidden'});
+   await p.tap('[data-ben=focus]');await stick.waitFor({state:'visible'});
+   await p.tap('[data-ben=back]');await p.waitForSelector(host,{state:'detached'});
   }
-  assert.deepEqual(errors,[]);console.log('PASS canvuon1502 · hai cảnh, dọc/ngang, giữ, đổi hướng, kéo ngoài đế, nhả/hủy/mất tiêu điểm');
+  // Săn ảnh đã ngừng từ 15.0.5. Kiểm tra menu hiện hành sau khi rời vườn.
+  await p.tap('#jobsTitle444');
+  await p.locator('#jobTitle444fish').waitFor({state:'visible'});
+  assert.equal(await p.locator('#jobTitle444photo').count(),0);
+  assert.deepEqual(errors,[]);console.log('PASS canvuon1502 · Bãi Ươm, dọc/ngang, giữ, đổi hướng, kéo ngoài đế, nhả/hủy/mất tiêu điểm');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

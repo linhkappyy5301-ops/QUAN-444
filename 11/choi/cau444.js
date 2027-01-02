@@ -517,12 +517,107 @@
    }
    c.restore();
   }
+  // Cần Tre mật / Đèn bến. Đo dọc thân thay vì kéo dài ngọn khi cá ghì.
+  // Tất cả tọa độ ở đây đều tính từ bàn tay, theo hướng nhìn của nhân vật.
+  let crank=.74,load=0;
+  function paintRod(handX,handY,dt,grip){
+   const live=!scene.reduce,age=t-castTime;
+   const cast=live&&phase==='flight'?sin(PI*clamp(age/.46,0,1)):0;
+   const reeling=lure&&phase!=='flight'&&down('reel')&&!snag;
+   if(live&&reeling)crank=(crank+dt*8)%(PI*2);
+   const pull=target?clamp(tension+(reeling ? .22 : 0),0,1):0;
+   const stress=(target ? .68 : 0)+pull*.82+(snag ? .43 : 0);
+   load=live?load+(stress-load)*(1-Math.exp(-14*dt)):stress;
+   const tremble=live&&target ? .045*sin(13*(t-biteTime)):0;
+   const lift=-.875+(live ? .016*sin(t*2):0)+cast*.35-pull*.1;
+   const bend=.6+load+tremble;
+   const dark='#1a1013',brass='#bc7839',gleam='#f5ca80';
+   const bamboo=preview?'#147b78':'#b65c27',grain=preview?'#83f1d0':'#edb65b';
+   const silk=preview?'#22b9ae':'#b12519';
+   const dir=hero.dir,seg=24;
+   // The tip, guide rings and fishing line all use the same centreline.
+   const shaft=[],upper=[],lower=[],shine=[];
+   let x=0,y=0;
+   for(let i=0;i<=seg;i++){
+    const u=i/seg,a=lift+bend*u*(.28+.72*u),nx=-sin(a),ny=cos(a);
+    if(i){x+=6.5*cos(a);y+=6.5*sin(a)}
+    const r=3.1-2.35*u;
+    shaft.push([x,y,a]);
+    upper.push([x-nx*r,y-ny*r]);lower.push([x+nx*r,y+ny*r]);
+    shine.push([x-nx*r*.52,y-ny*r*.52]);
+   }
+   c.save();c.translate(handX,handY);c.scale(dir*scale,scale);
+   c.lineJoin='round';c.lineCap='round';
+   // Keep the native forward hand above the wrap, without repainting the skin.
+   if(grip){
+    c.beginPath();c.rect(-32,-180,230,365);c.moveTo(5,0);
+    c.ellipse(0,0,5,5.3,0,0,2*PI);c.clip('evenodd');
+   }
+   const disc=(x,y,r,fill,edge=dark,weight=1.25)=>{
+    c.beginPath();c.arc(x,y,r,0,PI*2);c.fillStyle=fill;c.fill();
+    if(edge){c.lineWidth=weight;c.strokeStyle=edge;c.stroke()}
+   };
+   // Tapered split cane, dark underside, a single unequally cut glint.
+   c.beginPath();c.moveTo(...upper[0]);
+   for(let j=1;j<=seg;j++)c.lineTo(...upper[j]);
+   for(let j=seg;j>=0;j--)c.lineTo(...lower[j]);
+   c.closePath();c.fillStyle=bamboo;c.fill();c.strokeStyle=dark;c.lineWidth=2;c.stroke();
+   stroke(shine,grain,1.27);
+   const thread=[[19,-3]],bands=[6,12,17,21,24];
+   for(const i of bands){
+    const [px,py,a]=shaft[i],k=1-i*.021;
+    c.save();c.translate(px,py);c.rotate(a);c.scale(k,k);
+    // Silk binding with a brass collar and a real eye underneath.
+    ink('M-5 -4L3 -4L4 4L-5 4Z',silk,dark,1.6);
+    stroke([[-3,-3],[-3,3]],brass,1.6);stroke([[1,-3],[1,3]],gleam,1.5);
+    ink('M-3 4L0 9L3 4',brass,dark,1.25);
+    disc(0,8,2.45,'#302326',gleam,1.15);
+    thread.push([px-8*k*sin(a),py+8*k*cos(a)]);
+    c.restore();
+   }
+   stroke(thread,'#27181bc4',1.7);stroke(thread,'#f9dda3',.86);
+   // Leather grip, brass pommel and a short, forked cloth tie at the ferrule.
+   c.save();c.rotate(lift);c.scale(.92,.82);
+   ink('M-20 -3L-17 -5L20 -5L26 -3L26 3L20 5L-17 5L-20 3Z','#392021',dark,2);
+   for(let j=-15;j<18;j+=5)stroke([[j,-3.6],[j+3,3.6]],'#83523a',1.55);
+   for(const j of [-17,9,21]){
+    stroke([[j,-4],[j,4]],dark,5);stroke([[j,-4],[j,4]],brass,3);stroke([[j,-3],[j,-1]],gleam,2);
+   }
+   ink('M15 4L23 4L25 14L18 15Z','#82472b',dark,1.8);
+   c.restore();
+   c.save();c.translate(shaft[8][0],shaft[8][1]);c.rotate(live ? .14*sin(4*t)-cast*.55:0);
+   ink('M-3 -1Q1 9 -4 16L-2 23L1 19L4 24Q2 19 7 14L4 8L3 -2Z',silk,dark,1.45);
+   ink('M-1 2L2 1L2 9L-3 17L0 10Z',preview?'#83ffe5':'#ff7940',null);
+   c.restore();
+   // Side plate, recessed spool, rivets and a crank that winds while reeling.
+   c.save();c.translate(20,-4.8);c.scale(.9,.9);
+   disc(0,1,11,'#6b361f',dark,2.25);
+   disc(0,-.6,9.6,brass,dark,1.3);
+   disc(0,-.6,7.1,'#282124',gleam,1);
+   ink('M-9 -1Q-6 -11 3 -9L-4 -6Z',gleam,null);
+   c.rotate(crank);
+   for(let j=0;j<5;j++){
+    c.rotate(PI*.4);disc(0,-5,1.52,preview?grain:'#b56936',null);
+   }
+   disc(0,0,3.8,bamboo,gleam,1.1);
+   stroke([[0,0],[11,0]],dark,4.6);stroke([[0,0],[11,0]],gleam,2.1);
+   disc(12,0,2.9,'#86472e',dark,1.5);disc(11.3,-.7,1,gleam,null);
+   c.restore();c.restore();
+   const eye=thread[thread.length-1];
+   return [handX+dir*eye[0]*scale,handY+eye[1]*scale];
+  }
   function paint(){
    const width=d.clientWidth,height=d.clientHeight;
+   if(!width||!height)return;
    if(w!==width||h!==height){
-    w=width;h=height;cv.width=w;cv.height=h;edge=h*.477;vz=h*.00144;scene.cut=true;
+    w=width;h=height;edge=h*.477;vz=h*.00144;scene.cut=true;
+    // Keep thin cane and line details sharp on phones. The water cache stays at CSS size.
+    const res=clamp(Math.min(devicePixelRatio||1,Math.sqrt(1300000/(w*h))),1,2);
+    cv.width=Math.round(w*res);cv.height=Math.round(h*res);
+    c.setTransform(cv.width/w,0,0,cv.height/h,0,0);
    }
-   if(!art.frame(top,scene,Math.min(.09,t-priorScene||.01)))return;
+   const drawDt=Math.min(.09,t-priorScene||.01);
+   if(!art.frame(top,scene,drawDt))return;
    priorScene=t;
    const r=top.getBoundingClientRect(),y=r.top+r.height*.64;
    const a=art.aim(top,r.left+r.width/2,y),b=art.aim(top,r.left+r.width/2+50,y);
@@ -566,8 +661,9 @@
     stroke([[0,-1],[9,2],[17,1]],'#ff8a48',1.6);c.restore();
    }
    if(target)paintFish(target);
-   const foot=r.top+r.height*(r.width<=r.height?.615:.662),handX=sx(hero.x)+hero.dir*14*scale,handY=foot-40*scale;
-   const flex=tension*58+(scene.reduce?0:2*sin(t*2)),endX=handX+hero.dir*103*scale,endY=handY-(61-flex)*scale;
+   const foot=r.top+r.height*(r.width<=r.height?.615:.662);
+   const grip=hero.id===0&&!hero.running;
+   const [endX,endY]=paintRod(sx(hero.x)+hero.dir*(grip?21:14)*scale,foot-(grip?36:40)*scale,drawDt,grip);
    const nearShop=Math.abs(hero.x+688)<200&&phase==='walk';
    if(marker.hidden!==(!nearShop||!shop.hidden))marker.hidden=!nearShop||!shop.hidden;
    if(nearShop){
@@ -575,20 +671,6 @@
     marker.style.left=Math.round(px)+'px';
     marker.style.top=Math.round(edge*.78)+'px';
    }
-   c.save();c.translate(handX,handY);c.scale(hero.dir*scale,scale);
-   const shaft=Array.from({length:21},(_,i)=>[i*5.15,-i*5.8+(55+flex)*(i/20)**2]);
-   c.lineJoin='round';c.lineCap='round';
-   stroke(shaft,'#100e12',6);stroke(shaft,preview?'#078d88':'#b54e25',3.7);
-   stroke(shaft.map(([x,y])=>[x,y-1]),preview?'#a9ffce':'#ffd389',1.3);
-   for(let j=3;j<21;j+=4){
-    const [x,y]=shaft[j];stroke([[x-2,y-2],[x+2,y+3]],'#151423',4);
-    stroke([[x-2,y-2],[x+2,y+2]],'#ffd775',1.6);
-   }
-   stroke([[-12,13],[14,-16]],'#100e0c',9);stroke([[-12,13],[14,-16]],'#884622',5);
-   stroke([[-8,10],[8,-9]],'#251820',5);
-   c.translate(14,-3);ink('M8 0A8 8 0 1 0 8 .01',preview?'#28dcc6':'#bd5823','#190f11',2);
-   ink('M5 0A5 5 0 1 0 5 .01','#2a2523','#ffdb84');
-   stroke([[0,0],[6,6],[10,6]],'#ffd575',2);c.restore();
    if(!lure){
     const x=sx(hero.x+aimX),y=sy(aimZ);
     c.setLineDash([3,6]);stroke([[endX,endY],[x,y]],'#f8e7b68f',1);c.setLineDash([]);
@@ -596,9 +678,18 @@
    }else{
     const u=phase==='flight'?clamp((t-castTime)/.46,0,1):1;
     const x=endX+(sx(lure.x)-endX)*u,y=endY+(sy(lure.z)-endY)*u-sin(u*PI)*h*.19;
-    const line=snag?[[endX,endY],[sx(snag.x),sy(snag.z)-12],[x,y]]:[[endX,endY],[(endX+x)/2,(endY+y)/2+(down('reel')?0:19)],[x,y]];
-    stroke(line,'#02100a',3);stroke(line,tension>.60||snag?'#ff6541':'#ffefc4',1.6);
-    ring(x,y,12+sin(t*5)*4,'#f0fff5');c.fillStyle='#fff7ce';c.fillRect(x-3,y-14,6,13);c.fillStyle='#ff4424';c.fillRect(x-3,y-16,6,7);
+    // Slack follows the current. A taut or snagged line keeps its original warning colour.
+    const slack=down('reel')||phase==='flight'?0:1-tension;
+    c.beginPath();c.moveTo(endX,endY);
+    if(snag){c.lineTo(sx(snag.x),sy(snag.z)-12);c.lineTo(x,y)}
+    else c.quadraticCurveTo((endX+x)*.5+slack*(scene.reduce?6:7+3*sin(t*2)),(endY+y)*.5+slack*23,x,y);
+    c.strokeStyle='#0b1617bd';c.lineWidth=2.1;c.stroke();
+    c.strokeStyle=tension>.60||snag?'#ff6541':'#ffefc4';c.lineWidth=tension>.60||snag?1.6:1;c.stroke();
+    ring(x,y,12+(scene.reduce?0:sin(t*5)*4),'#f0fff5');
+    c.save();c.translate(x,y);c.rotate(scene.reduce?0:(target ? .15 : .06)*sin(t*5));
+    ink('M-1 2L-1 -2Q-6 -6 -1 -12L-1 -16H1V-12Q6 -6 1 -2L1 2Z','#ffefbb','#311715',1);
+    ink('M-3 -7L-1 -12V-16H1V-12L3 -7Z','#f04923',null);
+    stroke([[-2,-6],[2,-6]],'#542823',1);c.restore();
    }
    const place=o.places[zone];
    const change=(n,v)=>{if(n.textContent!==v)n.textContent=v};

@@ -268,10 +268,10 @@ function mount(d,o){
    box=[Math.min(...xs),Math.min(...ys),Math.max(...xs)];maskBounds.set(art,box)}
   return occludable.some(([x,y,r])=>y<fy&&y>box[1]&&x+r>box[0]&&x-r<box[2]);
  }
- function stationState(id,x,z,b,g,t,im){
+ function stationState(id,x,z,b,g,t,im,depth){
   const art=ESTATE_ART[id],foot=art?platePt(...art.foot):P(x,z+b),labelY=foot[1]+12;
   const isPlot=cropIDs.includes(id),isPen=penIDs.includes(id),isTube=tubeIDs.includes(id);
-  if(occludes(art,foot[1]))plateShape(im,art.mask);const e=liveEvent(id);if(painted)envLife?.impulses(im,id,art,t,e,reduce);
+  if(occludes(art,depth))plateShape(im,art.mask);const e=liveEvent(id);if(painted)envLife?.impulses(im,id,art,t,e,reduce);
   if(isPlot){const s=g.plots[cropIDs.indexOf(id)];if(s&&art?.soil){const st=Math.max(0,Math.min(2,s.stage)),plant=loadNative('assets/farm-crop-'+s.kind+'-'+st+'444.webp');const spots=art.soil;for(const [j,pp] of spots.entries()){if(st===0&&j!==1||st===1&&j===1)continue;const [u,v]=platePt(...pp);const age=e?Math.max(0,time-e.t):99,respond=!reduce&&e&&['sow','mutate','water','rain','help'].includes(e.op)?Math.exp(-age*3.1)*sin(age*9+j*.6):0;const hh=[24,38,49][st]*(s.stage===3?1.13:1)*(j===1?.9:1)*(1+.075*respond);c.save();c.translate(u,v);c.rotate(reduce?0:sin(t*1.15+j*2+id*.6)*.038+respond*.045);oval(c,0,0,hh*.22,3,'#13190f75');if(plant){const ww=hh*plant.width/plant.height;c.drawImage(plant,-ww/2,-hh,ww,hh)}else{c.scale(.5,.5);o.grow(s.kind,s.stage,0,t+j*4)}c.restore()}}
   }else if(isPen){const i=penIDs.indexOf(id),st=g.ranch[i];if(art?.interior){const [l,top,rr,bot]=art.interior;for(let j=0;j<st.count;j++){const phase=j*2.1+i*4,tempo=st.fed?.24:.57,ax=(l+rr)/2,ay=(top+bot)/2;let px=ax+sin(t*tempo+phase)*(rr-l)*.29,py=ay+sin(t*tempo*1.42+phase*2)*(bot-top)*.28,face=cos(t*tempo+phase),moving=!st.fed||Math.abs(face)>.6;if(!reduce&&e?.op==='ranch-feed'){const u=Math.min(1,Math.max(0,(time-e.t)*.85));px+=(rr-22-px)*Math.sin(u*Math.PI*.5)*.67;py+=(bot-12-py)*Math.sin(u*Math.PI*.5)*.67;face=1;moving=true}if(!reduce&&e?.op==='release'&&j===st.count-1){const u=Math.min(1,Math.max(0,(time-e.t)/1.6));px=l+10+(px-l-10)*u;py=ay+(py-ay)*u;face=1;moving=true}const q=platePt(px,py);animal(st.species,q[0],q[1],t,phase,.82,{face,moving})}if(st.count&&art.front)plateShape(im,art.front);if(st.fed){const q=platePt(rr-13,bot-7);oval(c,q[0],q[1],9,4,'#8eac5d88')}}
    if(mapLabel&&id===17)label('3 chuồng dị thể',foot[0],labelY,near===id);return;
@@ -315,7 +315,10 @@ function mount(d,o){
   for(const [id,[x,z,a,b,name]] of map){const [u,v]=screen(x,z),isPen=penIDs.includes(id),isPlot=cropIDs.includes(id),m=hit.get(id),art=ESTATE_ART[id];let ww=Math.max(40,a*2*scale),hh=Math.max(40,(b*tilt*2+100)*scale),left=u-ww/2,top_=v-hh/2;
    if(art.mask){const xx=art.mask.map(p=>p[0]),yy=art.mask.map(p=>p[1]),q=platePt(Math.min(...xx),Math.min(...yy)),q2=platePt(Math.max(...xx),Math.max(...yy));left=sx+q[0]*scale;top_=sy+q[1]*scale;ww=(q2[0]-q[0])*scale;hh=(q2[1]-q[1])*scale}
    m.hidden=mapMode;Object.assign(m.style,{left:left+'px',top:top_+'px',width:ww+'px',height:hh+'px'});m.classList.toggle('near',near===id);
-   queue.push({z:platePt(...art.foot)[1],run:()=>stationState(id,x,z,b,g,t,im)})}
+   // The low beds are wider in the painting than their solid footprint. Only
+   // feet behind the back edge can be hidden. Keep both side aisles in front.
+   const depth=isPlot?P(x,z-b)[1]:platePt(...art.foot)[1];
+   queue.push({z:depth,run:()=>stationState(id,x,z,b,g,t,im,depth)})}
   for(const a of gates)queue.push({z:platePt(a.center[0],875)[1],run:()=>{if(occludes(a,platePt(a.center[0],875)[1]))plateShape(im,a.mask)}});
   // Dũng checks the darkroom and inspects beds from the same clear cobbled
   // aisle; foot position is depth-sorted with the player and native equipment.
