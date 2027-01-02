@@ -16,6 +16,8 @@ Duy chose **13.9.2**, commit `a8176af0de3036505f591ddba8364ca69c1f852e`, as the 
 `11/di-ban-cu/`, `11/low-poly/` and `11/dau-di-ban.html` serve Rách Dị Bản. Treat them solely as runtime dependencies. Keep their paths and progress bridges. File-name numbers in `11/choi/` identify modules. Never remove a dependency by its number. The aliases `/`, `/98/`, `/choi/` and `/tai/` lead to the active game. Keep `404.html` and the cache cleanup in `sw444.js`. Protect the `mvs-10.25/` namespace, previous saves and local accounts. Never clear player storage to repair a field.
 
 ## Rejected reference examples (Duy, 2 Jan 2027)
+In Tiêu Bản Chiến, never use the grey hunting sprite `choi/assets/q444/foe-vo.png` for Vồ Mái Tôn in the red jar. Each specimen uses its card's cutout in `tieu-ban-chien/asset/the/` for the lobby, workshop, incubation and battle. Preserve the hunting assets in their own game mode. Verify the three decks and both jars with `node tests/binh1506.cjs`.
+
 Do not use the rejected XUÂNVỀ “Đêm nay đội về” triptych or faux-creased “ALO MR QUÁI” poster, including their anime Dũng/Linh, overrendered human faces, glossy fantasy armor or conspicuous AI paper mockups, as art references, conditioning images, prompt sources or mood-board anchors. Quarantine them as rejected examples only; never use the rejected look to replace approved native characters, sprites, HUD, backgrounds or animations. The accepted in-game paper-cut/ink models and environments remain the reference. Photo-real alley research belongs to the separate CON HẺM LÀ CON THÚ project, not the 2.5D game.
 
 For Thiên Mệnh Anh Hùng human form, Duy also rejected both local head expansion and face-only cheek/jaw resampling. Restore original source proportions, not individual facial feature warps; preserve the six-arm monster form.
@@ -96,3 +98,11 @@ Edit `11/goc.html` and individual sources in `11/choi/`. Keep script order. Use 
 - Heights (owner): Bé Hồng 1.10 m; evolved Dũng has exactly the human body scale, only added gear.
 - Ngày 29 and the five "Đợi ghe" scenes are replayable from Kho Dị Bản (`portal()` in `rift11.js`). They write nothing to the save.
 - Test: `tests/quan1500.cjs`.
+
+## 15.0.7 · 02/01/2027 · Êm nhịp
+- Duy duyệt bố cục 15.0.6; không làm lại giao diện. Chú Sáu bình kèo, nút đỏ tăng độ khó, không đổi thuật toán bốc hạng. Bỏ phim đến nơi lặp của kèo thường, giữ hướng dẫn lần đầu/cốt truyện.
+- Migrate rung màn hình mặc định Tắt bằng q444-rung-v2, đồng bộ khóa cũ; cho phép người chơi chủ động bật. Đừng thêm lắc, lật/nhún cả bảng, auto zoom khi đổi kèo. Bảng hồ sơ cuộn trong khung, chuyển cảnh fade; giữ animation nhân vật và môi trường.
+- Túi cứu thương dùng hình asset mới cùng ngôn ngữ paper-cut với Lá gỉ; không thay lượng hồi, miễn phí, hay quy tắc buff.
+
+## 15.0.8 · 02/01/2027 · Đào đá
+- Ảnh lỗi iPhone của Duy: mắc ở nút Vào xưởng. Không dùng màn bấm lần hai. Mở tự động từ Đào đá, tải tranh nền kết xuất từ chính bake() đã duyệt (không vẽ lại); giữ chuyển động và phần tương tác. Không chờ promise decode, font hoặc createImageBitmap. Có thể rời/thử lại khi thiếu tài nguyên, không ghi mất lượt/tiến trình. Dùng test dao-da1508.cjs.

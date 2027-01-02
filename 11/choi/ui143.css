@@ -25,7 +25,7 @@
  #life72 .guide143 button:focus-visible,#menu143 button:focus-visible{outline:2px solid #ffd481!important;outline-offset:-2px!important}
  #dialog.ldBoard:not(.aux60)>.mode997{display:none!important}
  #dialog.ldBoard.aux60>.mode997{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;grid-column:1/-1!important;position:relative!important}
- #dialog.ldBoard:not(.aux60) .live107 .say71>.quip112{display:none!important}
+ #dialog.ldBoard:not(.aux60) .live107 .say71>.quip112{display:block!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important;font-size:clamp(12px,2.3vmin,18px)!important;line-height:1.13!important;text-wrap:balance!important}
  #dialog.ldBoard .mission60.next1424 .open60::before{display:none!important}
  #dialog.ldBoard:not(.aux60) .ldContractGrid .mission60.next1424 .info60{box-shadow:inset 5px 0 #bc4123,inset 0 0 0 2px #ab3617!important}
  #dialog.ldBoard:not(.aux60) .mission60 .type87{letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}

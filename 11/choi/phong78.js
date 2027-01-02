@@ -91,6 +91,14 @@ function wallet(){
 function paintTrain(){
  const box=by('train78');if(!box)return;
  const i=sel,open=has(i),price=ldForgePrice(i);
+ // Distinguish the person being inspected from the saved squad. Show the
+ // same approved portrait sources as the picker, even on a borrowed hero.
+ const portrait=id=>'url("'+QPortrait1421.icon(id)+'")';
+ box.style.setProperty('--inspect1506',portrait(i));
+ const main=G.Q75?.main??0;
+ const squad=[main,...(G.Q75?.supports(main)??[])];
+ by('hqMissions')?.style.setProperty('--squad1506',squad.map((id,n)=>
+   portrait(id)+' left '+(10+n*27)+'px bottom/auto 92% no-repeat').join(','));
  by('practice140').setAttribute('aria-label','Thử chiêu · '+NAMES[i]);
  wallet();
  const button=by('captain997'),pinned=G.Q75?.pin?.()===i;
@@ -234,13 +242,16 @@ function decorate(){
  const d=by('dialog'),h=d?.querySelector('h2'),room=by('room57'),opts=d?.querySelector('.ldHQOptions');
  if(!h||!room||!opts||h===rendered)return;
  rendered=h;S=read();at=Array(N).fill(0);
- h.textContent='TRỤ SỞ XUÂN VỀ';
+ h.innerHTML='TRỤ SỞ <span>XUÂN VỀ</span>';
  const tag=d.querySelector('.dialogtag');if(tag)tag.textContent='TRỤ SỞ XUÂN VỀ　/　QUẬN 444';
  room.setAttribute('aria-label','Dãy phòng của đội');
  hall(room);
  const comm=room.querySelector('.comm57');if(comm&&!by('train78'))comm.insertAdjacentHTML('afterend',trainHTML());
  by('train78btn').onclick=train;
- by('practice140').onclick=()=>G.Q18Practice?.choose(sel,by('practice140'));
+ by('practice140').onclick=()=>{
+  G.Q18Practice?.choose(sel,by('practice140'));
+  by('drill140')?.style.setProperty('--inspect1506',by('train78').style.getPropertyValue('--inspect1506'));
+ };
  const upgradeButton=by('hqUpgrade');
  upgradeButton.onclick=e=>{
   if(e.detail>1||upgradeButton.disabled)return;

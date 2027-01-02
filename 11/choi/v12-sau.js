@@ -5,6 +5,7 @@
  // Một vòng riêng cho mỗi tình huống. Đọc hồ sơ không đổi tiền, hạng hay quái.
  const lines={
   open:[
+   'Bảy nói: Thơm nhất là mùi nhang.',
    'Tụi bây kiếm tiền hay kiếm chuyện vậy?',
    'Có mối thơm nè. Chú đứng đầu gió.',
    'Chú vô máy rồi. Nợ xăng vẫn theo.',
@@ -18,11 +19,13 @@
    'Hồi chạy xe chú còn được nghỉ đèn đỏ.'
   ],
   harder:[
+   'Ủa, dễ quá hả? Để chú tháo thắng!',
    'À, kiếm chuyện. Chú ghi vô sổ.',
    'Chê dễ hả? Để chú tháo thắng.',
    'Lên giá rồi. Bên bó bột đó.'
   ],
   hardest:[
+   'Trời đất! Chú chở đi, cấp cứu chở về!',
    'Chú chở đi. Xe cứu thương chở về!',
    'Mối này chú chở đi. Về thì… hên.',
    'Đưa nón đây. Để chú giữ giùm.'
@@ -92,7 +95,8 @@
      else topic=filter===last.filter?'redraw':'filter';
    }
    hold=performance.now()+(topic==='open'?1750:1150);
-   return last={hand,tier,filter,topic,line:(topic==='open'&&globalThis.Q23Field?.coach(hand))||next(topic)};
+   const line=topic==='open'&&last&&globalThis.Q23Field?.coach(hand)||next(topic);
+   return last={hand,tier,filter,topic,line};
  }
  function brief(c,print){
    if(!files.has(c))files.set(c,globalThis.Q23Field?.huntTip(c)||next(Object.hasOwn(lines,print)?print:'hunt'));

@@ -15,8 +15,8 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.QPho143&&window.Q14Story&&window.QCompass991,null,{timeout:60000});
   await p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();for(const d of document.querySelectorAll('dialog[open]'))d.close();menu()});
 
-  // Mức rung: điện thoại mặc định Nhẹ, có trong Cài đặt, nhớ theo máy, Giảm chuyển động là tắt hẳn.
-  assert.deepEqual(await p.evaluate(()=>[Q38Rung.muc,Q38Rung.he,document.getElementById('rung1479').querySelector('select').value]),[1,.6,'1']);
+  // Mức rung: mặc định Tắt, có trong Cài đặt, nhớ theo máy, Giảm chuyển động là tắt hẳn.
+  assert.deepEqual(await p.evaluate(()=>[Q38Rung.muc,Q38Rung.he,document.getElementById('rung1479').querySelector('select').value]),[0,0,'0']);
   assert.deepEqual(await p.evaluate(()=>{const s=document.querySelector('#rung1479 select'),o=[];for(const v of ['0','2','1']){s.value=v;s.onchange();o.push(Q38Rung.he,localStorage.getItem('q444-rung-v1'))}document.body.classList.add('ui57-still');o.push(Q38Rung.he);document.body.classList.remove('ui57-still');return o}),[0,'0',1,'2',.6,'1',0]);
   for(const [w,h] of [[320,568],[390,700],[844,390]]){await p.setViewportSize({width:w,height:h});
    const r=await p.evaluate(()=>{const s=document.getElementById('settings57');s.showModal();s.querySelector('[data-pref142=battle]').click();const e=document.querySelector('#rung1479 select').getBoundingClientRect(),a=s.getBoundingClientRect(),o=[e.width>40,e.height>=40,e.right<=a.right,s.scrollWidth<=s.clientWidth+1];s.close();return o});

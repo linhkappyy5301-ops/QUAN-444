@@ -215,11 +215,11 @@ body.ui57-contrast #app #viewport #u4quest .route67 .here{background:#fff5bc;hei
  body:not(.ui57-still) #app #viewport #u4quest.open .u4more,
  body:not(.ui57-still) #app #overlay #dialog:not(.hidden)>.witness61{animation:invite67 .15s ease-out}
 }
-@keyframes arrive67{from{opacity:.68;transform:scale(1.045)}to{opacity:1;transform:none}}
+@keyframes arrive67{from{opacity:.68}to{opacity:1}}
 @keyframes swing67{0%,100%{transform:rotate(-7deg)}52%{transform:rotate(5deg)}}
 @keyframes wick67{0%,100%{opacity:.64}34%{opacity:.93}53%{opacity:.76}72%{opacity:1}}
 @keyframes puddle67{0%{opacity:0;transform:scale(.1)}4%{opacity:.92}34%,100%{opacity:0;transform:scale(1)}}
 @keyframes catch67{0%{opacity:0;transform:translateX(-85%)}3%{opacity:.62}10%,100%{opacity:0;transform:translateX(90%)}}
 @keyframes ink67{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
 @keyframes arriveRail67{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
-@keyframes invite67{from{opacity:.55;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes invite67{from{opacity:.55}to{opacity:1}}

@@ -82,6 +82,7 @@ function ldRead(raw){let d=LD_DEFAULT();if(!raw||typeof raw!=='object')return d;
  if(raw.tbcA144?.v===1)d.tbcA144=tbcRead144(raw.tbcA144);
  if(raw.specimenSpent&&typeof raw.specimenSpent==='object'&&!Array.isArray(raw.specimenSpent))d.specimenSpent=Object.fromEntries(Object.entries(raw.specimenSpent).filter(([id,n])=>/^[a-z0-9_-]{1,80}$/i.test(id)&&!['constructor','prototype','__proto__'].includes(id)&&Number.isSafeInteger(n)&&n>0));
  if(raw.ben444?.v===1)d.ben444=raw.ben444;
+ if(Array.isArray(raw.stowed1506))d.stowed1506=['nam-mang','la-gi','tuy-den'].filter(id=>raw.stowed1506.includes(id));
  if(raw.sapNghe1500?.v===1&&Array.isArray(raw.sapNghe1500.co))d.sapNghe1500=raw.sapNghe1500;
  if(raw.review444?.v===1)d.review444=raw.review444;
  if(globalThis.QBike99?.valid(raw.bike99))d.bike99=raw.bike99;
@@ -110,7 +111,7 @@ function ldGoCards1500(){
  const g=globalThis;
  if(g.Q82?.skin)LD.tbcSkins1500=[['qua-tai','duy:qua-tai'],['linh-hoa','linh:hoa'],['dung-long','dung:long']].filter(([id])=>g.Q82.skin(id)).map(([,form])=>form);
  if(!ldSave()){if(typeof toast==='function')toast(ldSaveNotice11());return false}
- const url=new URL('../tieu-ban-chien/index.html?v=1504',document.baseURI);
+ const url=new URL('../tieu-ban-chien/index.html?v=1506',document.baseURI);
  if(g.Q25Volatile)url.searchParams.set('fresh','1');else if(g.Q444Trial)url.searchParams.set('trial',g.Q444Trial);
  location.assign(url.href);return true;
 }
@@ -243,8 +244,7 @@ function ldHQ(){ldStopVoice();stage=0;audioStart();ldModal('TRỤ SỞ QUẬN 44
 // spend is needed for the one kit issued at the start of every hunt.
 function ldInventory(){
  const old=LD.equipment.filter(k=>k!=='medkit'&&Object.hasOwn(LD_GEARS,k)).map(k=>LD_GEARS[k].name);
- ldModal('KHO ĐỒ','TRỤ SỞ',ldProfile()+'<h3>✚ Túi cứu thương ×1</h3><p>Mỗi kèo được cấp miễn phí một túi. '+LD_GEARS.medkit.desc+
-  ' Có thể dùng sớm bằng nút túi hoặc phím H.</p>'+(old.length?'<p>Đồ cũ trong kho · '+old.join(' · ')+'</p>':''),[['VỀ TRỤ SỞ',ldHQ]],'inventory');
+ globalThis.QFood444.inventory(old);
 }
 // Permanent upgrades only. The second skill slot uses the entry multiplier.
 // The five tree choices, equipment and consumables have separate economies.
@@ -279,7 +279,18 @@ function ldUpgrade(){
   if(!button.disabled)button.focus({preventScroll:true})
  })
 }
-function ldRelationships(){ldModal('QUAN HỆ KHU PHỐ','TRỤ SỞ',ldProfile()+LD_NPCS.map(n=>'<div class="ldClient">'+ldPortrait(n)+'<div><b>'+n.name+' · '+ldTrust(n.id)+'/10</b><small>'+n.job+' · '+n.tone+'</small><span>'+(ldTrust(n.id)>=3?'Tin mật, chiết khấu đã mở':'Làm thêm hợp đồng để tăng tin cậy')+'</span></div></div>').join('')+'<p>ĐỘI KÍNH GỈ • Quan hệ '+LD.rival+' / 5</p>',[['VỀ TRỤ SỞ',ldHQ]],'relations')}
+function ldRelationships(){
+ const rows=LD_NPCS.map(n=>{
+  const trust=ldTrust(n.id);
+  return '<div class="ldClient bond1506'+(trust>=3?' known1506':'')+'">'+ldPortrait(n)+
+   '<div><b>'+n.name+' · '+trust+'/10</b><small>'+n.job+' · '+n.tone+'</small>'+
+   '<i aria-hidden="true" style="--trust1506:'+trust*10+'%"></i>'+
+   (trust>=3?'<span>Đã mở tin mật và chiết khấu</span>':'')+'</div></div>';
+ }).join('');
+ ldModal('QUAN HỆ KHU PHỐ','TRỤ SỞ',ldProfile()+
+  '<p class="trust1506">Làm hợp đồng để tăng tin cậy. Đạt 3/10 mở tin mật và chiết khấu.</p>'+
+  rows+'<p>ĐỘI KÍNH GỈ · Quan hệ '+LD.rival+' / 5</p>',[['VỀ TRỤ SỞ',ldHQ]],'relations');
+}
 function ldCardHTML(c,click=false,idx=0){return '<'+(click?'button id="duelCard'+idx+'"':'div')+' class="ldTCG rank'+c.rarity+'"><img src="assets/'+(c.art.startsWith('npc-')?c.art+'.webp':c.art+'.png')+'" alt=""><b>'+c.name+'</b><span>'+c.kind+' · Sức '+c.power+' · '+c.rarity+'</span></'+(click?'button':'div')+'>'}
 function ldCards(){ldModal('KHO THẺ BÀI','TRỤ SỞ',ldProfile()+'<div class="ldCardGrid">'+LD.cards.map(id=>ldCardHTML(LD_CARDS.find(c=>c.id===id))).join('')+'</div><p>Card Duel: 3 lượt. Máu thắng Điện, Điện thắng Sắt, Sắt thắng Máu (+3 sức). Chọn một thẻ mỗi lượt, không dùng lại.</p>',[['ĐẤU VỚI KÍNH GỈ',ldBeginDuel],['VỀ TRỤ SỞ',ldHQ]],'cards')}
 function ldBeginDuel(){ldDuel={hand:ldShuffle(LD.cards).slice(0,Math.min(5,LD.cards.length)),enemy:ldShuffle(LD_CARDS).slice(0,3),turn:0,you:0,them:0,log:[]};ldDuelScreen()}

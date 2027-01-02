@@ -133,6 +133,10 @@
  function startEntry(...args){
   if(!ldContract||ldAccepted||!D.defaultView||!G.Q69Film?.start||!G.requestAnimationFrame)
    return deploy.apply(this,args);
+  // Duy: ordinary hunts go from the briefing straight into play.
+  // Keep the genuine campaign/preview sequences in Q14Story and Q25Lines,
+  // and the one-time firstHunt1458 controls above.
+  if(ldContract.quick60)return deploy.apply(this,args);
   const arrival=(G.Q72Life?.read?.().week||1)+'/'+chosen;
   if(G.Q27Skip?.direct(ldContract))introductions.add(arrival);
   if(introductions.has(arrival))return deploy.apply(this,args);

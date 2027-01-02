@@ -7,7 +7,7 @@
 --tg-dong:#b17b46;--tg-dich:#b8df77;--tg-kinh:#0b120c;
 --tg-tua:26px;--tg-nut:17px;--tg-chu:14px;--tg-nho:12px;
 }
-@keyframes cua1479{from{opacity:.25;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes cua1479{from{opacity:.25}to{opacity:1}}
 @keyframes mo1479{from{opacity:.25}to{opacity:1}}
 @keyframes den1479{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
 @keyframes dich1479{from{scale:0 1}to{scale:1 1}}

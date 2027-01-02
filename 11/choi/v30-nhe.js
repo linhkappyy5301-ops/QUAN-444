@@ -92,15 +92,19 @@
  // Safari làm tròn mốc giờ về 1 ms, nên khung 16,67 ms báo thành 16 hoặc 17: vòng mô phỏng lúc đứng lúc nhảy hai
  // bước. Lệch dưới 1,6 ms so với bội của 1/120 giây thì coi là đúng nhịp.
  G.Q38Nhip=d=>{const k=Math.round(d*120);return k>0&&Math.abs(d-k/120)<.0016?k/120:d};
- // Một nút cho mọi nguồn rung: 0 tắt, 1 nhẹ (mặc định trên điện thoại), 2 vừa. "Giảm chuyển động" luôn là tắt.
- const KR='q444-rung-v1',tay=matchMedia('(pointer:coarse)').matches;
- let muc=tay?1:2;
- try{const v=localStorage.getItem(KR);if(/^[012]$/.test(v))muc=+v;else if(parent!==G&&parent.Q38Rung)muc=parent.Q38Rung.muc}catch{}
+ // 15.0.7: mặc định tắt rung trên mọi thiết bị, kể cả hồ sơ trước đây.
+ // Lưu lựa chọn mới nếu người chơi chủ động bật lại. Đồng bộ khóa cũ cho Rách Dị Bản.
+ const KR='q444-rung-v2',OLD='q444-rung-v1';
+ let muc=0;
+ try{const v=localStorage.getItem(KR);if(/^[012]$/.test(v))muc=+v;
+  else if(parent!==G&&parent.Q38Rung)muc=parent.Q38Rung.muc;
+  localStorage.setItem(KR,String(muc));localStorage.setItem(OLD,String(muc))
+ }catch{}
  const dan=()=>{const c=D.body?.classList;if(c){c.toggle('rung0',!muc);c.toggle('rung1',muc===1)}};
  G.Q38Rung={get muc(){return muc},get he(){return D.body?.classList.contains('ui57-still')||G.Q4J?.state?.reduce?0:[0,.6,1][muc]},
   // Độ rung kiểu "chấn động": bình phương để tắt êm. m = biên độ tối đa theo điểm ảnh của canvas c, không bị máy quay phóng to thêm.
   day(c,k,m){const M=c.getTransform(),z=Math.max(1,Math.hypot(M.a,M.b)*960/c.canvas.width);k=Math.min(1,Math.max(0,k));return m*k*k*this.he/z},
-  chon(n){muc=Math.max(0,Math.min(2,Math.trunc(n)||0));try{localStorage.setItem(KR,muc)}catch{}dan()}};
+  chon(n){muc=Math.max(0,Math.min(2,Math.trunc(n)||0));try{localStorage.setItem(KR,muc);localStorage.setItem(OLD,muc)}catch{}dan()}};
  D.addEventListener('DOMContentLoaded',()=>{dan();
   const f=D.querySelector('#settings57 .musicLevel63');if(!f||D.getElementById('rung1479'))return;
   const l=D.createElement('label'),ten=['Tắt','Nhẹ','Vừa'];l.id='rung1479';l.dataset.prefGroup142='battle';

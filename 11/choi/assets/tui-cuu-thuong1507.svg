@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 160" fill="none">
+ <title>Túi cứu thương</title>
+ <defs>
+  <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 1H7 M0 5H3" stroke="#241613" stroke-width="1.1" opacity=".68"/></pattern>
+  <pattern id="s" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 1l2 3m3 1l2 2M0 8h3" stroke="#3b221c" stroke-width="1.1" opacity=".7"/></pattern>
+  <pattern id="p" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><path d="M0 0H5" stroke="#796448" stroke-width=".9" opacity=".65"/></pattern>
+ </defs>
+ <path d="M20 131l2-65 11-19 45-13 74 8 22 22 4 62-13 17-43 9-89-8Z" fill="#190f0e" stroke="#130d0b" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M67 42 69 24 84 12 113 12 129 23 130 42 117 42 115 28 85 28 81 43Z" fill="#866046" stroke="#170f11" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M75 32 78 22 91 19 109 19 119 25 120 35" stroke="#c7975e" stroke-width="3" stroke-linecap="round"/>
+ <path d="M21 65 32 54 49 58 47 133 34 143 20 128Z" fill="#563427" stroke="#170f11" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M22 65 33 56 44 61 41 129 32 135 23 124Z" fill="url(#h)"/>
+ <path d="M34 58 49 43 137 42 163 55 173 117 163 137 121 145 46 137Z" fill="#9e482c" stroke="#170f11" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M38 83 50 79 54 132 118 140 160 133 167 121 162 103 149 117 110 126 72 118 50 114Z" fill="#69372a"/>
+ <path d="M35 61 50 43 139 42 161 52 164 76 149 91 97 98 47 89Z" fill="#b5653b" stroke="#170f11" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M37 62 48 53 79 49 137 47 152 54 160 65" stroke="#d6a271" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M39 70 48 89 97 98 149 91 164 76 165 69 152 82 103 89 55 82Z" fill="#763b27"/>
+ <path d="M38 72 51 90 97 97 149 91 162 78 162 71 147 84 96 92 51 84Z" fill="url(#h)"/>
+ <path d="M49 97 57 126 77 131 134 135 159 127 168 115 164 133 121 144 47 136Z" fill="url(#h)"/>
+ <path d="M49 45h88l19 11 2 17-11 7-51 9-45-9-10-16Z" fill="url(#s)" opacity=".48"/>
+ <path d="M76 55 112 52 124 61 126 91 119 109 83 112 73 100 71 65Z" fill="#d1b180" stroke="#382618" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M76 55 112 52 124 61 126 91 119 109 83 112 73 100 71 65Z" fill="url(#p)" opacity=".37"/>
+ <path d="m94 62 11-1 1 14 14-1 1 10-14 2 1 15-11 1-2-15-15 1-1-10 15-2Z" fill="#a1442f" stroke="#512b21" stroke-width="1.7" stroke-linejoin="round"/>
+ <path d="M75 59l5-2m8-2 5 0m18-1 4 3m9 9 0 5m1 10 0 5m-3 13-2 5m-8 5-5 1m-16 1-5-1m-9-6-2-5m-3-13 0-5" stroke="#7e6544" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="m50 53 11-1 4 55-12 1Z" fill="#6a4831" stroke="#241510" stroke-width="2.7"/>
+ <path d="M135 52l9 1 10 57-11 3Z" fill="#6a4831" stroke="#241510" stroke-width="2.7"/>
+ <path d="m49 88 16-1 2 14-15 2Z" fill="#be9a58" stroke="#23140e" stroke-width="2.8"/>
+ <path d="m53 91 9 0 1 8-8 1Z" fill="#4d3524" stroke="#d5af70" stroke-width="1.3"/>
+ <path d="m140 88 14-2 4 14-14 3Z" fill="#ae8b51" stroke="#23140e" stroke-width="2.8"/>
+ <path d="m143 91 8-2 3 8-8 2Z" fill="#4a3224" stroke="#d5af70" stroke-width="1.4"/>
+ <path d="M31 68l-3 46 3 10m15 6 17 3m73 1 19-5m-91-6 4 1 5-2m70-7 3-4m-107-41 1 7" stroke="#d0a16a" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 4"/>
+ <path d="m40 115 8 4-2 11-7 0m117-3 6-6 3-14" stroke="#3b221b" stroke-width="2.3" stroke-linecap="round"/>
+ <g fill="#d7af70" stroke="#281b13" stroke-width="1.7"><circle cx="36" cy="63" r="2.7"/><circle cx="35" cy="131" r="2.5"/><circle cx="158" cy="60" r="2.3"/><circle cx="162" cy="125" r="2.4"/></g>
+</svg>

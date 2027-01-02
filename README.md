@@ -1,6 +1,24 @@
 # QUẬN 444 · MẮT XANH VÀ MẮT NÂU
 
-**15.0.5 · Tinh gọn** · [Link chính](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1505)
+**15.0.8 · Vào thẳng** · [Link chính](https://linhkappyy5301-ops.github.io/QUAN-444/11/index.html?khach=1&v=1508)
+
+## 15.0.8 · Vào thẳng
+
+- Đào đá vào trực tiếp ngay giàn khoáng còn khai thác được (không phải đi từ bàn pha), không có nút “Vào xưởng”. Dùng tranh nền chính xác từ renderer đã duyệt, kết xuất sẵn thay cho việc tạo canvas lớn trên mỗi điện thoại. Tài nguyên tùy chọn, font, decode và tạo bitmap không chặn vào khu. Khi lỗi mạng có nút thử lại/về việc làm, không mất lượt hoặc tài nguyên.
+
+## 15.0.7 · Êm nhịp
+- Trả lại lời bình của Chú Sáu và nút đỏ tăng độ khó theo đúng hạng ngẫu nhiên. Giữ lời thoại vui, có câu Thơm nhất là mùi nhang.
+- Kèo thường vào trận trực tiếp sau xếp đội và hướng dẫn lần đầu, không chiếu lại đoạn phim đến nơi. Không động cốt truyện.
+- Rung màn hình mặc định Tắt, thiết lập mới vẫn cho phép tự bật. Hồ sơ và cửa sổ giữ vị trí, chỉ đổi độ sáng; bỏ co tự động khi đổi kèo.
+- Kho đồ và túi đi săn dùng cùng hình túi cứu thương paper-cut, giữ công dụng.
+
+## 15.0.6 · Trụ sở
+
+- Trong Tiêu Bản Chiến, Vồ Mái Tôn trong bình đỏ dùng đúng tạo hình của lá bài từ lúc ấp tới khi ra sân. Ba lá ở sảnh được dàn lại để đọc được tên. Giữ nguyên đội hình, bàn, luật và ví.
+- Trụ sở dùng chân dung của người đang xem và đội đang chọn. Các lối đi có hình riêng. Trang Quan hệ hiện thanh tin cậy. Nút luyện chiêu và nâng cấp hiện tiến độ.
+- Mở **Trụ sở → Kho đồ** để mang hoặc cất Nấm mang, Lá gỉ và Tủy đèn. Hồ sơ cũ tự mang các món đã chuẩn bị cho đến khi người chơi chọn cất. Cất đồ giữ nguyên số lượng và lựa chọn được lưu trên máy.
+- Trong kèo săn thường, mở **Túi** (phím H trên máy tính). Chọn tối đa một món mỗi kèo, ngoài túi cứu thương miễn phí. Nấm mang và Tủy đèn hồi 12% máu tối đa. Lá gỉ giảm 20% phần tốc độ bị mất vì địa hình. Esc đóng túi.
+- Chữ Đề dùng cho tiêu đề. Chữ Hẻm dùng cho nút, tên bài và nội dung. Kiểm tra cả màn dọc nhỏ và ngang thấp bằng `bash tests/chay.sh tru-so1506 chu1506 kho1506 binh1506`. Chạy thêm `node tests/ui-khung1504.cjs` để kiểm tra khung trên các màn khác.
 
 ## 15.0.5 · Tinh gọn
 

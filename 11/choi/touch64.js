@@ -22,7 +22,8 @@
   }
   // A zoom made in a dialog can survive a mode change with no resize event.
   // Restore the exact original viewport policy when leaving the map.
-  const limit=play&&!!(w.navigator?.maxTouchPoints||v?.scale>1.01||limited);
+  // Do not rewrite the viewport meta on a normal tap: iOS recalculates the visual viewport, which jars the UI.
+  const limit=play&&!!(v?.scale>1.01||limited);
   if(meta&&limit!==limited){
    limited=limit;
    meta.content=limit?original+',minimum-scale=1,maximum-scale=1':original;

@@ -47,10 +47,10 @@ html body #app #overlay #dialog#dialog.ldBoard .hdFilters button[class*=rank]:en
  body:not(.ui57-still) :is(.boc30A .rankA,.boc30S .rankS) .anh30::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff,var(--hang) 32%,transparent 72%);animation:loe30 .85s .62s ease-out both}
 }
 @keyframes quet30{0%,62%{left:-60%}100%{left:130%}}
-@keyframes vang30{from{transform:translateY(26px) scale(.9);opacity:0}}
-@keyframes bach30{0%{transform:perspective(900px) translateY(40px) rotateY(88deg) scale(.82);opacity:0}55%{transform:perspective(900px) rotateY(-9deg) scale(1.07);opacity:1}100%{transform:none}}
+@keyframes vang30{from{opacity:.35}to{opacity:1}}
+@keyframes bach30{from{opacity:.35}to{opacity:1}}
 @keyframes nhuong30{0%{opacity:0}22%,70%{opacity:.35;filter:brightness(.5)}100%{opacity:1;filter:none}}
-@keyframes dong30{from{scale:3.2;opacity:0}}
+@keyframes dong30{from{opacity:.35}to{opacity:1}}
 @keyframes loe30{0%{opacity:0;transform:scale(.3)}25%{opacity:.85}100%{opacity:0;transform:scale(1.5)}}
 
 @layer gon30{

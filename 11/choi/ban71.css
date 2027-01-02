@@ -254,12 +254,7 @@
 @keyframes delivery71{0%,84%{opacity:1}100%{opacity:0}}
 @keyframes glance71{from{scale:1.16;translate:0 46%}32%{scale:1.05;translate:0 45%}45%{scale:1;translate:0 -1%}to{scale:1.04;translate:0}}
 @keyframes deskImpact71{0%{opacity:0;translate:0 -11%;scale:1.18}16%{opacity:1;translate:0 2%;scale:1.03}31%{translate:0 -1%}100%{scale:1;translate:0}}
-@keyframes file71{
- 0%{opacity:0;translate:var(--dx71,0) -26px;scale:.93}
- 25%{opacity:1}
- 80%{translate:0 2px;scale:1}
- to{opacity:1;translate:0 0}
-}
+@keyframes file71{from{opacity:.35}to{opacity:1}}
 #dialog .deal71>.mission60:first-child{--dx71:30%}
 #dialog .deal71>.mission60:nth-child(3){--dx71:-30%}
 @media(prefers-reduced-motion:no-preference){

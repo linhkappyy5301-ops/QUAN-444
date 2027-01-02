@@ -7,7 +7,7 @@ if (( $# == 0 )); then
        sua134 muot135 soi136 gon137 chieu138 nhe138 doi1403 polish141 ui142
        portrait1421 portrait1421-skins portrait1421-battle tile444 join1423 keo1423 skin1425 nhat1425 loive1473 new444
        diban114 doithuong118 pho143 viec143
-       xk-loi1479 xk-muot1479 xk-hem1479 xk-iphone1479 xk-giaodien1479 xk-tyle1479 hem1480 tran1490 quan1500 no-photo1505)
+       xk-loi1479 xk-muot1479 xk-hem1479 xk-iphone1479 xk-giaodien1479 xk-tyle1479 hem1480 tran1490 quan1500 no-photo1505 chusau1506 on-dinh1507 kho1506 tru-so1506 chu1506 binh1506 dao-da1508)
 fi
 
 log=$(mktemp) || exit 1

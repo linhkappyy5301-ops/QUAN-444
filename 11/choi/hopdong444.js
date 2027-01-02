@@ -204,7 +204,7 @@ function riskBar68(tier,hand){
  const tip=tier?'Thua mất tối đa '+rule.loss+' xu · Lượt sau −'+rule.wound+'% HP':hand.some(t=>t.id==='mine')?'Đào hụt hết thì trắng tay':'Đổi hồ sơ vẫn giữ hạng';
  const grade=!LD.completed||ldRank()===0?'TÂN BINH · HẠNG F':'BỐC TRÚNG HẠNG '+hand[0].c.rank;
  const status=tier?['','MẠO HIỂM','LIỀU MẠNG'][tier]+' · '+(tier+1)+'/3':grade;
- const label=['Mạo hiểm','Liều mạng','Tối đa'][tier];
+ const label=['Kèo khó hơn đi chú!','Dễ quá, khó nữa!','Hết mức rồi!'][tier];
  const up='<svg viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="m2 10 11-7 11 7v5L13 8 2 15zm0 9 11-7 11 7v5l-11-7-11 7z"/></svg>';
  return '<div class="risk68" data-tier="'+tier+'"><button id="draw87" type="button" title="Đổi hồ sơ, giữ nguyên hạng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a9 9 0 1 1 0 8M4 2v6h6"/></svg>Đổi hồ sơ</button><button type="button" id="harder68" aria-describedby="stake68"'+(cap?' disabled':'')+'>'+up+'<span>'+label+'</span></button>'+
  '<div aria-live="polite" id="stake68"><b>'+status+'</b><span>'+tip+'</span></div></div>';
@@ -255,15 +255,27 @@ function dossier87({c,t,id},i){
 }
 
 let lastBoard60=null,dealTier87=0;
+function keepDesk1507(){
+ const d=$('dialog');
+ if(mode!=='board'||!d.classList.contains('ldBoard')||d.classList.contains('aux60')||!d.querySelector('.risk68'))return;
+ if(d.style.getPropertyValue('--board-1507-h'))return;
+ // Fix the outer board to its settled, native height before the next tap.
+ // Longer prices/notes may scroll inside it but cannot move the whole panel.
+ const h=d.getBoundingClientRect().height;
+ if(h>0)d.style.setProperty('--board-1507-h',h.toFixed(2)+'px');
+}
+W.addEventListener('resize',()=>{const d=$('dialog');d?.style.removeProperty('--board-1507-h');requestAnimationFrame(keepDesk1507)});
 ldBoard=function(reroll=true){
  const rank=drawRank();
  if(ldOffers.some(c=>c.ri!==rank||c.rank!==R[rank]))reroll=true;
- const from=mode, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
+ const from=mode, drawer=$('dialog'),previousScroll=from==='board'&&!drawer.classList.contains('aux60')?drawer.scrollTop:0, redraw=reroll||!ldOffers.length||ldOffers!==lastBoard60;
  ldAccepted=false;ldRewarded=false;ldContract=null;stage=0;ldStopVoice();audioStart();
+ if(from!=='board'||drawer.classList.contains('aux60'))drawer.style.removeProperty('--board-1507-h');
  if(redraw){
   if(reroll||!ldOffers.length)ldRoll();
   standard68(dealTier87);lastBoard60=ldOffers;
  }
+ if(from==='board'&&!drawer.classList.contains('aux60'))drawer.dataset.keepBoardScroll=String(previousScroll);
  const board=ldOffers,tier=board[0]?.risk68||0;
  if(redraw)deal71(board);
  const hand=hand87(board,tier);
@@ -284,11 +296,13 @@ ldBoard=function(reroll=true){
  reveal71(redraw||from==='board'&&tier>0);
  // Secondary action: the recommended hunt card is the visual primary action.
  const harder=$('harder68');
- harder.style.setProperty('background','var(--q12-iron,#241b13)','important');
- harder.style.setProperty('border-color','#986e45','important');
- harder.style.setProperty('box-shadow','inset 0 0 0 1px #5d3c26','important');
- harder.style.setProperty('color','#f3d4a7','important');
- harder.style.setProperty('text-shadow','none','important');
+ if(!harder.disabled){
+  harder.style.setProperty('background','var(--press95, #952c1d)','important');
+  harder.style.setProperty('border-color','#edaa70','important');
+  harder.style.setProperty('box-shadow','inset 0 0 0 2px #581714','important');
+  harder.style.setProperty('color','#fff3d4','important');
+  harder.style.setProperty('text-shadow','none','important');
+ }
  harder.onclick=()=>raise68(board);
  $('draw87').onclick=()=>{
   if(mode!=='board'||board!==ldOffers)return;
@@ -311,6 +325,8 @@ ldBoard=function(reroll=true){
  };
  hand.forEach((o,i)=>$('ldOffer'+i).onclick=()=>accept(o));
  $('ldRandom').onclick=()=>accept(ldRand(hand));$('ldReroll').onclick=()=>ldBoard(true);$('ldHQ').onclick=ldHQ;$('ldSwap').onclick=selectHero;
+ if(drawer.dataset.keepBoardScroll!==undefined)drawer.scrollTop=previousScroll;
+ requestAnimationFrame(()=>requestAnimationFrame(keepDesk1507));
 };
 // One dispatch line per offer. Reopening a file cannot consume a gameplay roll.
 const tips70={

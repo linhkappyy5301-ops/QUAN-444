@@ -14,11 +14,60 @@
   leafReady=terrain.pace!==basePace;
  }catch{}
  const count=(s,id)=>s?.inventory?.find(x=>x.type==='consumable'&&x.id===id)?.quantity||0;
+ // Packed stock stays in the garden / mine. A preference only hides a stack
+ // from the hunt bag. Existing profiles keep carrying every prepared stack.
+ const carried=id=>!LD.stowed1506?.includes(id)&&(id!=='la-gi'||leafReady);
+ const art={'nam-mang':'farm-crop-0-2444','la-gi':'farm-crop-1-2444','tuy-den':'mining1460/crystal-amethyst'};
+ function inventory(old){
+  const stock=G.QBen444.snapshot();
+  const row=id=>{
+   const n=count(stock,id),raw=stock.inventory.find(x=>x.type==='produce'&&x.id===id)?.quantity||0;
+   const effect=id==='la-gi'?'Giảm 20% mức chậm do địa hình':'Hồi 12% máu tối đa';
+   const source=id==='tuy-den'?'Pha ở Xưởng Bơm 08':(raw?raw+' chưa gói · ':'')+'Gói ở Vườn ươm';
+   const ready=n>0&&(id!=='la-gi'||leafReady);
+   return '<article data-stack="'+id+'"><div class="mau1506"><img alt="" src="assets/'+art[id]+'.webp">'+
+    (ready?'<div class="nhan1506"></div>':'')+'</div>'+
+    '<div><div class="ten1506">'+names[id]+' <span>×'+n+'</span></div>'+effect+
+    (ready?'':'<div class="nguon1506">'+(n?'Chưa dùng được':source)+'</div>')+'</div>'+
+    (ready?'<button type="button"></button>':'')+'</article>';
+  };
+  const intro='<div class="tui1506"><div class="cap1506"><div id="thuoc1506"><img alt="" src="assets/tui-cuu-thuong1507.svg"></div><div>'+
+   '<div class="ten1506">Túi cứu thương ×1</div>Miễn phí mỗi kèo. Tự hồi 35 máu khi còn dưới 40%.</div></div>'+
+   '<div class="cach1506">Mở Túi'+(U4.touch?'':' (H)')+' để dùng sớm. Mỗi kèo săn thường được dùng thêm 1 món.</div>'+
+   (old.length?'<div class="cu1506">Đồ cũ · '+old.join(' · ')+'</div>':'')+'</div>';
+  ldModal('KHO ĐỒ','TRỤ SỞ','<section id="kho1506">'+intro+'<div class="ke1506">'+Object.keys(names).map(row).join('')+
+   '</div></section>',[['VỀ TRỤ SỞ',ldHQ]],'inventory');
+  for(const b of document.querySelectorAll('#kho1506 button')){
+   const item=b.parentElement,id=item.dataset.stack;
+   function paint(){
+    const on=carried(id);
+    item.dataset.packed=String(on);
+    item.querySelector('.nhan1506').textContent=on?'Đã mang':'Đã cất';
+    b.setAttribute('aria-label',on?'Cất '+names[id]+' vào kho':'Mang '+names[id]+' đi săn');
+    b.textContent=on?'Cất':'Mang';
+   }
+   paint();
+   b.onclick=()=>{
+    if(mode!=='inventory'||!b.isConnected||!count(G.QBen444.snapshot(),id))return;
+    const old=LD.stowed1506;
+    LD.stowed1506=carried(id)?[...(old||[]),id]:old.filter(k=>k!==id);
+    if(!ldSave()){
+     if(old===undefined)delete LD.stowed1506;else LD.stowed1506=old;
+     toast(ldSaveNotice11());return;
+    }
+    paint();
+   };
+  }
+ }
  // Fast HUD predicate reads only packed counts; avoid cloning photo data each frame.
- function available(){return !!(ordinary()&&!used.has(ldContract)&&(G.QVuon444?.doses?.(LD.ben444?.garden)>0||LD.ben444?.garden?.packed?.[0]>0||leafReady&&LD.ben444?.garden?.packed?.[1]>0))}
+ function available(){
+  if(!ordinary()||used.has(ldContract))return false;
+  const g=LD.ben444?.garden;
+  return G.QVuon444?.doses?.(g)>0&&carried('tuy-den')||g?.packed?.[0]>0&&carried('nam-mang')||g?.packed?.[1]>0&&carried('la-gi');
+ }
  function leave(){pending=null;if(mode==='pause')play()}
  function use(id){
-  if(!ordinary('pause')||pending!==ldContract||used.has(ldContract)||!Object.hasOwn(names,id)||id==='la-gi'&&!leafReady)return false;
+  if(!ordinary('pause')||pending!==ldContract||used.has(ldContract)||!Object.hasOwn(names,id)||!carried(id))return false;
   const s=G.QBen444?.snapshot(),c=party[active];if(!(c?.hp>0)||!count(s,id)||id!=='la-gi'&&c.hp>=c.maxhp)return false;
   const seq=s.match.sequence+1,contract=ldContract,before=c.hp;
   // The only persistent spend. QBen444.commit -> QReview444.commitPatch saves
@@ -34,14 +83,21 @@
  }
  function openBag(){
   if(!available()||typeof G.QBen444?.snapshot!=='function')return false;
-  const s=G.QBen444.snapshot(),c=party[active],a=count(s,'nam-mang'),b=leafReady?count(s,'la-gi'):0,v=count(s,'tuy-den');if(!a&&!b&&!v)return false;
-  pending=ldContract;const buttons=[];
-  if(ldGear==='medkit'&&!ldKitUsed&&c.hp<c.maxhp)buttons.push(['CỨU THƯƠNG · +35 HP',()=>{leave();u4UseKit(true)}]);
-  if(a&&c.hp<c.maxhp)buttons.push(['NẤM MANG ×'+a+' · HỒI 12% HP TỐI ĐA',()=>use('nam-mang')]);
-  if(v&&c.hp<c.maxhp)buttons.push(['TỦY ĐÈN ×'+v+' · HỒI 12% HP TỐI ĐA',()=>use('tuy-den')]);
-  if(b)buttons.push(['LÁ GỈ ×'+b+' · GIẢM MỨC CHẬM 20%',()=>use('la-gi')]);
-  buttons.push(['CHƠI TIẾP',leave]);
-  ldStopVoice();ldModal('TÚI ĐỒ','VẬT PHẨM ĐI SĂN','<p>Tự chọn · tối đa 1 món mỗi kèo.</p>'+((a||v)&&c.hp>=c.maxhp?'<p>Máu đầy, giữ lại đồ hồi sức.</p>':'')+(b?'<p>Lá gỉ chỉ giúp khi địa hình thực sự làm chậm, không tăng tốc trên đất thường.</p>':''),buttons,'pause');return true;
+  const s=G.QBen444.snapshot(),c=party[active],inBag=id=>carried(id)?count(s,id):0;
+  const a=inBag('nam-mang'),b=inBag('la-gi'),v=inBag('tuy-den');if(!a&&!b&&!v)return false;
+  // keys59 routes Escape to db0 in pause mode. Never spend HP items on back.
+  pending=ldContract;const buttons=[['CHƠI TIẾP',leave]];
+  if(ldGear==='medkit'&&!ldKitUsed&&c.hp<c.maxhp)buttons.push(['<img id="kit1506" alt="" src="assets/tui-cuu-thuong1507.svg"><span>CỨU THƯƠNG</span><span>+35 HP</span>',()=>{leave();u4UseKit(true)}]);
+  for(const id of ['nam-mang','la-gi','tuy-den']){
+   const n=inBag(id);
+   if(!n||id!=='la-gi'&&c.hp>=c.maxhp)continue;
+   const effect=id==='la-gi'?'Giảm 20% mức chậm do địa hình':'Hồi 12% HP tối đa';
+   buttons.push(['<img alt="" src="assets/'+art[id]+'.webp"><span>'+names[id].toUpperCase()+' ×'+n+'</span><span>'+effect+'</span>',()=>use(id)]);
+  }
+  ldStopVoice();ldModal('TÚI ĐỒ','VẬT PHẨM ĐI SĂN','<div id="keo1506">1 món mỗi kèo, ngoài túi cứu thương.'+
+   ((a||v)&&c.hp>=c.maxhp?' Máu đầy, giữ lại đồ hồi sức.':'')+'</div>',buttons,'pause');
+  document.getElementById('dialog').append(document.getElementById('db0'));
+  return true;
  }
- G.QFood444=Object.freeze({available,openBag});
+ G.QFood444=Object.freeze({available,openBag,inventory});
 })();

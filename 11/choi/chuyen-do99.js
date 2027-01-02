@@ -781,7 +781,7 @@
   const cancel=()=>{cancelled=true;waiting.close();waiting.remove();back()};
   waiting.querySelector('button').onclick=cancel;
   waiting.addEventListener('cancel',e=>{e.preventDefault();cancel()});
-  import(new URL('shipper-review444.mjs'+'?v=1504',D.baseURI).href).then(mod=>{
+  import(new URL('shipper-review444.mjs'+'?v=1506',D.baseURI).href).then(mod=>{
    if(cancelled||!waiting.open)return;
    waiting.close();waiting.remove();
    if(mode!=='menu'||D.querySelector('dialog[open]')||!mod.enter(back)){back();return}

@@ -1,4 +1,4 @@
-(()=>{'use strict';const real=globalThis;let current=null;function enter(done,source='city'){const returnText=source==='island'?'Về đảo':source==='menu'?'Về việc làm':'Về phố';if(current||typeof done!=='function')return false;const host=document.createElement('dialog');host.id='pumpReview444';host.setAttribute('aria-label','Xưởng Bơm 08 · bản duyệt');host.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#100e0b';const pane=document.createElement('div');host.append(pane);const root=pane.attachShadow({mode:'open'});root.innerHTML="<style>\n@font-face{font-family:ButDe444;src:url(pump444/ChuDe1477.woff2)}\n@font-face{font-family:moc;src:url(pump444/moc.woff2)}\n*{box-sizing:border-box;touch-action:none;user-select:none}\n:host{margin:0;background:#100e0b;color:#ffe6a5;font:18px moc,sans-serif;overflow:hidden}\ncanvas,#entry{position:fixed;inset:0;width:100%;height:100%;display:block}\n#entry{background:#100e0b url(pump444/dao.webp) center/contain no-repeat;display:grid;place-items:end center;padding:8vh 0}\n[hidden]{display:none!important}\nbutton,.plate{background:#1a1911f2;color:#ffdf9b;font:inherit;border:1px solid #b07737;box-shadow:0 0 0 3px #100d09, inset 0 0 18px #0006;padding:8px 14px}\nbutton{cursor:pointer;min-height:46px}\nbutton:active{color:#1b110b;background:#ffc461}\n#play{font-size:25px;padding:10px 28px}\n#hud,#hint,#act,#exit{position:fixed}\n#hud{top:16px;left:16px}#exit{right:16px;top:16px}\n#hint{bottom:22px;left:50%;transform:translateX(-50%);max-width:55%;text-align:center;width:max-content;pointer-events:none}\n#act{right:20px;bottom:25px;max-width:152px;color:#ffcf76;font-size:21px}\ndialog{background:#16170f;color:#ffe3ac;border:1px solid #d39247;text-align:center;width:min(385px,92vw);box-shadow:0 0 0 5px #19120f}\ndialog::backdrop{background:#090a066e}\ndialog img{height:96px;display:block;margin:auto}p{font:16px BangDo444,system-ui}dialog button{margin:5px}\n@media(max-width:720px),(max-height:460px){:host{font-size:15px}#hint{bottom:128px;max-width:92%}#act{font-size:17px}#hud{max-width:70%}#entry{background-size:cover}}\n@media(max-height:460px){#hint{bottom:12px;max-width:48%}dialog img{height:63px}}\n\n:host{display:block!important;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;font-family:ButDe444,serif;isolation:isolate}button,#hint,#hud{font-family:ButDe444,serif}dialog{position:fixed;inset:auto;max-height:85vh;overflow:auto;margin:auto}#entry{padding:0;place-items:center}</style>\n<canvas></canvas>\n<div hidden id=\"ui\"><span id=\"hud\" class=\"plate\"></span><button id=\"exit\">V\u1ec1 ph\u1ed1</button><span id=\"hint\" class=\"plate\"></span><button id=\"act\">E \u00b7 D\u00f2</button></div>\n<div id=\"entry\"><button disabled id=\"play\">V\u00e0o x\u01b0\u1edfng</button></div>\n<dialog><img id=\"portrait\" hidden src=\"pump444/khang.webp\"><div id=\"title\"></div><p id=\"details\"></p><button id=\"back\">Quay l\u1ea1i</button><button id=\"ok\"></button></dialog>\n";document.body.append(host);host.showModal();const controller=new AbortController(),signal=controller.signal;const privateG={matchMedia:real.matchMedia.bind(real)};const globalThis=privateG,window=privateG;let closed=false;const finish=()=>{if(closed)return;closed=true;controller.abort();host.close();host.remove();current=null;done()};current={host,finish};host.addEventListener('cancel',e=>{e.preventDefault();if(typeof leave==='function')leave();else finish()});
+(()=>{'use strict';const real=globalThis;let current=null;function enter(done,source='city'){const returnText=source==='island'?'Về đảo':source==='menu'?'Về việc làm':'Về phố';if(current||typeof done!=='function')return false;const host=document.createElement('dialog');host.id='pumpReview444';host.setAttribute('aria-label','Khu đào đá · Xưởng Bơm 08');host.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#100e0b';const pane=document.createElement('div');host.append(pane);const root=pane.attachShadow({mode:'open'});root.innerHTML="<style>\n@font-face{font-family:ButDe444;src:url(ChuDe1477.woff2)}\n@font-face{font-family:moc;src:url(ChuHem1477.woff2)}\n*{box-sizing:border-box;touch-action:none;user-select:none}\n:host{margin:0;background:#100e0b;color:#ffe6a5;font:18px moc,sans-serif;overflow:hidden}\ncanvas,#entry{position:fixed;inset:0;width:100%;height:100%;display:block}\n#entry{background:#100e0b url(pump444/dao.webp) center/contain no-repeat;display:grid;place-items:end center;padding:8vh 0}\n[hidden]{display:none!important}\nbutton,.plate{background:#1a1911f2;color:#ffdf9b;font:inherit;border:1px solid #b07737;box-shadow:0 0 0 3px #100d09, inset 0 0 18px #0006;padding:8px 14px}\nbutton{cursor:pointer;min-height:46px}\nbutton:active{color:#1b110b;background:#ffc461}\n#play{font-size:25px;padding:10px 28px}\n#hud,#hint,#act,#exit{position:fixed}\n#hud{top:16px;left:16px}#exit{right:16px;top:16px}\n#hint{bottom:22px;left:50%;transform:translateX(-50%);max-width:55%;text-align:center;width:max-content;pointer-events:none}\n#act{right:20px;bottom:25px;max-width:152px;color:#ffcf76;font-size:21px}\ndialog{background:#16170f;color:#ffe3ac;border:1px solid #d39247;text-align:center;width:min(385px,92vw);box-shadow:0 0 0 5px #19120f}\ndialog::backdrop{background:#090a066e}\ndialog img{height:96px;display:block;margin:auto}p{font:16px BangDo444,sans-serif}dialog button{margin:5px}\n@media(max-width:720px),(max-height:460px){:host{font-size:15px}#hint{bottom:128px;max-width:92%}#act{font-size:17px}#hud{max-width:70%}#entry{background-size:cover}}\n@media(max-height:460px){#hint{bottom:12px;max-width:48%}dialog img{height:63px}}\n\n:host{display:block!important;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;font-family:ButDe444,serif;isolation:isolate}button,#hint,#hud{font-family:ButDe444,serif}dialog{position:fixed;inset:auto;max-height:85vh;overflow:auto;margin:auto}#entry{padding:0;place-items:center}\n#entry{background:#131911!important;display:grid;place-items:center!important;padding:18px!important}\n#entry[hidden]{display:none!important}\n.load1508{width:min(370px,92vw);padding:20px;text-align:center;background:#1a2118;border:2px solid #957548;box-shadow:inset 0 0 0 4px #0d120d;color:#eedcb2}\n.load1508 strong{display:block;line-height:1.3;font-size:clamp(20px,5vw,28px);color:#d8e79d}\n.load1508 p{font-size:16px;line-height:1.4;margin:9px 0 14px}\n.load1508 button{min-height:44px;min-width:105px;margin:4px;touch-action:manipulation}\n@media(max-height:500px){.load1508{padding:12px}.load1508 p{margin:4px 0 8px}}\n</style>\n<canvas></canvas>\n<div hidden id=\"ui\"><span id=\"hud\" class=\"plate\"></span><button id=\"exit\">V\u1ec1 ph\u1ed1</button><span id=\"hint\" class=\"plate\"></span><button id=\"act\">E \u00b7 D\u00f2</button></div>\n<div id=\"entry\" role=\"status\" aria-live=\"polite\"><div class=\"load1508\"><strong id=\"mineLoad1508\">\u0110ANG M\u1ede KHU \u0110\u00c0O \u0110\u00c1\u2026</strong><p id=\"mineDetail1508\">\u0110ang chu\u1ea9n b\u1ecb l\u1ed1i xu\u1ed1ng v\u00e0 d\u1ee5ng c\u1ee5.</p><div><button id=\"mineRetry1508\" hidden>TH\u1eec L\u1ea0I</button><button id=\"mineBack1508\">TR\u1ede V\u1ec0</button></div></div></div>\n<dialog><img id=\"portrait\" hidden src=\"pump444/khang.webp\"><div id=\"title\"></div><p id=\"details\"></p><button id=\"back\">Quay l\u1ea1i</button><button id=\"ok\"></button></dialog>\n";document.body.append(host);host.showModal();const controller=new AbortController(),signal=controller.signal;const privateG={matchMedia:real.matchMedia.bind(real)};const globalThis=privateG,window=privateG;let closed=false;const finish=()=>{if(closed)return;closed=true;controller.abort();host.close();host.remove();current=null;done()};current={host,finish};host.addEventListener('cancel',e=>{e.preventDefault();if(typeof leave==='function')leave();else finish()});
 // district25.js · 14.3.9
 const IW=1840,IH=1200,IX=.9888,IY=.14925,IZ=.91,IZOOM=1.04;
 let ID=.555; // Depth scale. The low camera changes it only while painting a frame.
@@ -3694,7 +3694,11 @@ const MinePort={read:()=>real.QReview444.snapshot().mine||Shaft.init(),commit:as
 const $=id=>root.querySelector("#"+id);$('exit').textContent=returnText;const screen444=root.querySelector('canvas'),g=screen444.getContext('2d',{alpha:false})
 const {sin,cos,PI,hypot}=Math,clamp=(n,a,b)=>Math.min(b,Math.max(a,n)),{z,seams,decks,bridge}=Shaft
 
-const miningFonts=[['MineCopy1459','ChuHem1477.woff2'],['MineBrush1459','ChuDe1477.woff2']].map(([name,file])=>new FontFace(name,'url('+new URL(file,document.baseURI).href+')',{weight:'400 900'}).load().then(font=>document.fonts.add(font)));
+// Font load is decorative, not a condition to enter the game. Safari can leave
+// FontFace.load()/fonts.load()/decode() pending when a web view resumes.
+if(typeof real.FontFace==='function'&&document.fonts)for(const [name,file] of [['MineCopy1459','ChuHem1477.woff2'],['MineBrush1459','ChuDe1477.woff2']]){
+ try{new real.FontFace(name,'url('+new URL(file,document.baseURI).href+')',{weight:'400 900'}).load().then(font=>document.fonts.add(font)).catch(()=>{})}catch{}
+}
 const miningStyle=document.createElement('style');miningStyle.textContent=`
 @font-face{font-family:MineCopy1459;src:url(ChuHem1477.woff2) format('woff2')}
 @font-face{font-family:MineBrush1459;src:url(ChuDe1477.woff2) format('woff2')}
@@ -3704,7 +3708,7 @@ const miningStyle=document.createElement('style');miningStyle.textContent=`
 #bag1459{position:fixed;top:57px;left:9px;max-width:calc(100vw - 18px);padding:6px 9px;background:#18251be8;border-left:3px solid #b8ac71;color:#d9e2aa;font:700 12px MineCopy1459,sans-serif;line-height:1.2;pointer-events:none}
 #exit{top:8px;right:9px;min-height:44px;padding:8px 12px;min-width:89px;font:700 14px MineCopy1459,sans-serif}
 #hint{bottom:max(162px,calc(146px + env(safe-area-inset-bottom)));padding:7px 12px;max-width:calc(100vw - 18px);font:700 13px MineCopy1459,sans-serif;background:#141e14e8;border-left:3px solid #c6d58b;text-align:left;line-height:1.2}
-#act{right:max(11px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-width:112px;min-height:53px;padding:7px 10px;font:700 17px MineBrush1459,serif;background-image:url(../tieu-ban-chien/asset/khung/a-het.webp)}
+#act{right:max(11px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-width:112px;min-height:53px;padding:7px 10px;font:700 17px MineCopy1459,sans-serif;background-image:url(../tieu-ban-chien/asset/khung/a-het.webp)}
 
 
 dialog{inset:0;margin:auto;height:fit-content;font-family:MineCopy1459,sans-serif;text-align:left;background:#182018;color:#eedbb7;border:1px solid #b39762;box-shadow:0 0 0 100vmax #080a06b0}
@@ -3717,7 +3721,10 @@ const typography1465=document.createElement('style');typography1465.textContent=
 const bag1459=document.createElement('div');bag1459.id='bag1459';root.querySelector('#ui').append(bag1459);
 
 const art={mx_cast_quai:new Image(),dao:new Image()}
-art.mx_cast_quai.src='pump444/quai.webp';art.dao.src='pump444/dao.webp'
+art.mx_cast_quai.src='pump444/quai.webp'
+// The static yard is prepared from the exact approved bake(), not a new drawing.
+// Runtime only loads the image; no giant canvas allocation / createImageBitmap stall.
+const readyArt=Object.fromEntries([['plate','webp'],['bridge','png'],['fly','png'],['mist','png'],['grain','png']].map(([name,ext])=>{const im=new Image();im.src='pump444/baked1508-'+name+'.'+ext;return [name,im]}));
 // Native environment review: ALL terrain, rail, pool, supports, ore and actor
 // are drawn in one explicit affine 2.5D world coordinate system. No generated plate.
 const authW=1800,authH=940,authWorld=document.createElement('canvas');
@@ -4557,7 +4564,7 @@ function paint(t){
   const X=(j*211+t*10)%VW,Y=(j*137+VH-(t*9)%VH)%VH
   ctx.fillStyle=j%4?'#e8ca7659':'#fff9c894';ctx.fillRect(X,Y,2,1)
  }
- if(s.winch&&l+750<VW&&l+1830>0)ctx.drawImage(short,950,830,800,400,Math.round(l)+950,Math.round(v)+830,800,400)
+ if(s.winch&&l+750<VW&&l+1830>0)ctx.drawImage(short,0,0,800,400,Math.round(l)+950,Math.round(v)+830,800,400)
  if(!s.lamp&&project(1580,600)[0]<VW+120){for(let j=0;j<10;j++){let u=439+j*33;beam(project(1580,u),project(1580,u,104),7,j%2?'#753422':'#876142')}
  beam(project(1580,432,56),project(1580,746,56),9,rust)
  sign(...project(1576,594,66),'KHÓA','#ffc865',20)}
@@ -4777,6 +4784,7 @@ $('act').onclick=use
 real.addEventListener('keydown',e=>{if(!playing||modal.open)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();leave();return}if(e.key!=='Tab')e.stopImmediatePropagation();let k=e.key.toLowerCase();keys[k]=true;if(['e',' ','j'].includes(k)){e.preventDefault();if(!e.repeat)use()}},{capture:true,signal});
 real.addEventListener('keyup',e=>{if(playing&&!modal.open)e.stopImmediatePropagation();keys[e.key.toLowerCase()]=false},{capture:true,signal});real.addEventListener('blur',resetInput,{signal});
 function frame(ms){
+ try{
  let dt=Math.max(0,Math.min(.09,(ms-last)/1000));last=ms
  if(!playing)return
  if(document.hidden){last=ms;resetInput();requestAnimationFrame(frame);return}
@@ -4796,14 +4804,69 @@ function frame(ms){
   paint(t);host.dataset.pose=Math.round(p.x)+","+Math.round(p.y);
   const k=Shaft.near(s,p)
   const write=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v}
-  write('hud',s.cave?'HANG VỌNG · BƠM 08':'XƯỞNG BƠM 08');write('bag1459','Rỉ âm '+s.bag[0]+' · Tinh vọng '+s.bag[1]+' · Tủy đèn '+s.bag[2]+(s.lamp?' · Đèn sáng':''))
+  write('hud',s.cave?'HANG VỌNG · BƠM 08':'KHU ĐÀO ĐÁ · BƠM 08');write('bag1459','Rỉ âm '+s.bag[0]+' · Tinh vọng '+s.bag[1]+' · Tủy đèn '+s.bag[2]+(s.lamp?' · Đèn sáng':''))
   write('act',(matchMedia('(pointer:coarse)').matches?'':'E · ')+(k==='enter08'?'Vào hang':k==='return08'?'Ra hang':k.startsWith('hit')?'Đập mạch':k==='brew'?'Gặp Khang':k==='lamp'?'Tời 08':k==='winch'?'Cầu thợ':'Dò mạch'))
   write('hint',until>t?notice:k==='enter08'?'Đèn búa mở đường xuống hang':k==='return08'?'Quay lại Bơm 08':s.cave?(k.startsWith('hit')?'Đập vỉa sáng · bước tới để nhặt':'Rẽ xuống hồ hoặc theo ray · ra bên trái'):danger?'Rết bám chân · lách sát mép giàn':p.x<505?'Bàn pha bên trái · Hai giàn bên phải':k.startsWith('hit')?'Đập tại chỗ để tách lớp vỏ':p.x>1580?'Tủy đèn phía trên · cửa hang bên phải':s.lamp?'Qua cầu giữa để về · cửa sâu bên phải':p.y<404?'Giàn cao · Rỉ âm':p.y>815?'Hầm ngập · tránh Rết Ngàn Đốt':'Đi lên giàn cao hoặc xuống hầm ngập')
  }
  requestAnimationFrame(frame)
+ }catch(err){failMine1508('Không vẽ được khu đào đá. Tiến trình vẫn được giữ.')}
 }
-$('play').onclick=()=>{if(playing)return;if(s.cave)arrive();playing=true;controls.refresh();ixCam=p.x;iyCam=p.y;$('entry').hidden=true;$('ui').hidden=false;last=performance.now();requestAnimationFrame(frame)}
-real.addEventListener('resize',()=>{size();if(playing&&modal.open)paint(t)},{signal});size()
-Promise.all([art.mx_cast_quai.decode(),art.dao.decode(),...authModules.map(im=>im.decode()),...miningFonts,real.Q15Team?.ready,document.fonts.load('20px ButDe444'),document.fonts.load('17px ButDe444')]).then(async()=>{bake();if(typeof createImageBitmap==='function'){try{plate=await createImageBitmap(plate)}catch{}}if(!closed){$('play').disabled=false;$('play').click()}}).catch(()=>finish())
+function failMine1508(msg){
+ if(closed)return;playing=false;resetInput();controls.refresh();host.dataset.ready='error';
+ $('entry').hidden=false;$('ui').hidden=true;
+ $('mineLoad1508').textContent='CHƯA MỞ ĐƯỢC KHU ĐÀO ĐÁ';
+ $('mineDetail1508').textContent=msg;$('mineRetry1508').hidden=false;
+}
+function waitImage1508(im,ms=8500){
+ return new Promise((resolve,reject)=>{
+  if(closed)return reject(Error('closed'));
+  let timer=0,settled=false;
+  const stop=(ok)=>{if(settled)return;settled=true;clearTimeout(timer);im.removeEventListener('load',onload);im.removeEventListener('error',onerror);signal.removeEventListener('abort',onerror);ok?resolve(im):reject(Error('image'))};
+  const onload=()=>stop(im.naturalWidth>0),onerror=()=>stop(false);
+  if(im.complete)return stop(im.naturalWidth>0);
+  im.addEventListener('load',onload,{once:true});im.addEventListener('error',onerror,{once:true});
+  signal.addEventListener('abort',onerror,{once:true});
+  timer=setTimeout(()=>stop(false),ms);
+  if(im.complete)onload();
+ })
+}
+let attempt1508=0,positioned1508=false;
+function placeMine1508(){
+ if(positioned1508)return;
+ positioned1508=true;
+ if(s.cave){arrive();return}
+ if(source!=='menu')return;
+ // Menu means mining, not walking from the workshop. Place the player on the
+ // first remaining accessible seam, with the same authored collision plane.
+ const spawn=[[850,245],[1040,980],[1785,536]];
+ const i=s.ore.findIndex((n,j)=>j<3&&n<3&&(j!==2||s.lamp));
+ const point=i>=0?spawn[i]:!s.lamp&&s.bag.some(Boolean)?[1428,610]:[358,613];
+ if(point&&Shaft.walk(s,point[0],point[1],16)){p.x=point[0];p.y=point[1];p.vx=p.vy=0}
+}
+async function openMine1508(retry=false){
+ const seq=++attempt1508;
+ if(closed||playing)return;
+ host.dataset.ready='loading';$('entry').hidden=false;$('mineRetry1508').hidden=true;
+ $('mineLoad1508').textContent='ĐANG MỞ KHU ĐÀO ĐÁ…';$('mineDetail1508').textContent='Đang chuẩn bị lối xuống và dụng cụ.';
+ try{
+  const imgs=[art.mx_cast_quai,...Object.values(readyArt),...authModules];
+  if(retry)for(const im of imgs)if(!im.complete||!im.naturalWidth){
+   const url=new URL(im.src,document.baseURI);url.searchParams.set('lai1508',String(seq));im.src=url.href;
+  }
+  await Promise.all(imgs.map(im=>waitImage1508(im)));
+  if(closed||seq!==attempt1508)return;
+  plate=readyArt.plate;short=readyArt.bridge;fly=readyArt.fly;mist=readyArt.mist;grain=readyArt.grain;
+  placeMine1508();ixCam=p.x;iyCam=p.y;
+  // Paint and confirm the actual world before removing only the temporary loading notice.
+  paint(t);host.dataset.pose=Math.round(p.x)+','+Math.round(p.y);playing=true;
+  $('entry').hidden=true;$('ui').hidden=false;controls.refresh();host.dataset.ready='playing';
+  last=performance.now();requestAnimationFrame(frame);
+ }catch(err){if(!closed&&seq===attempt1508)failMine1508('Kết nối hoặc tài nguyên tải chậm. Thử lại hoặc trở về. Không mất lượt hay khoáng.')}
+}
+$('mineBack1508').onclick=finish;$('mineBack1508').textContent=returnText;
+$('mineRetry1508').onclick=()=>openMine1508(true);
+real.addEventListener('resize',()=>{size();if(playing&&modal.open)paint(t)},{signal});size();
+signal.addEventListener('abort',()=>{screen444.width=1;screen444.height=1;authWorld.width=1;authWorld.height=1;},{once:true});
+openMine1508();
 
 return true;}real.QPumpReview444=Object.freeze({enter,get active(){return !!current}});})();

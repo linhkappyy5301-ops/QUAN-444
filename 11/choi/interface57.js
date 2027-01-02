@@ -132,9 +132,9 @@
    const lead=globalThis.Q75?.main??lastTrip?.leader??0;
    say(lead<3?lead:0);
    const names={
-     hqMissions:['Chọn đội','Đội hình và tập luyện','map'],hqBag:['Kho đồ','Túi cứu thương miễn phí','bag'],
-     hqCards:['Đấu bài','Nuôi quái · Ghép thẻ','cards'],
-     hqFriends:['Quan hệ','Cư dân','book'],hqHome:['Về đảo','Quận 444','home']
+     hqMissions:['Chọn đội','Đội hình và tập luyện','map'],hqBag:['Kho đồ','Cứu thương · Đồ đi săn','bag'],
+     hqCards:['Đấu bài','Tiêu Bản Chiến','cards'],
+     hqFriends:['Quan hệ','Cư dân khu phố','book'],hqHome:['Về đảo','Đảo 08','home']
    };
    for(const b of stations.querySelectorAll('button')){
      const item=names[b.id];
@@ -184,7 +184,9 @@
  function decorate(){
    const h=panel.querySelector('h2');if(!h||h===rendered)return;
    rendered=h; h.id='panelTitle57';panel.setAttribute('aria-labelledby',h.id);
-   panel.scrollTop=0;
+   const savedBoardScroll=mode==='board'&&panel.dataset.keepBoardScroll!==undefined?Number(panel.dataset.keepBoardScroll):null;
+   delete panel.dataset.keepBoardScroll;
+   if(savedBoardScroll===null)panel.scrollTop=0;
    if(panel.classList.contains('selection')){selectFeedback();globalThis.Q444Skins?.refresh?.()}
    const stations=panel.querySelector('.ldHQOptions');
    if(stations)headquarters(stations,h);
@@ -208,13 +210,14 @@
      const back=by('db0');
      if(back&&back.textContent.includes('TRỤ SỞ'))back.textContent='VỀ TRỤ SỞ XUÂN VỀ';
    }
-   if(mode==='pause'){
+   if(mode==='pause'&&!by('keo1506')){
      const b=document.createElement('button');b.className='secondary';b.textContent='CÀI ĐẶT';b.onclick=()=>sheet.showModal();
      (by('db0')||h).before(b);
    }
    if(!panel.classList.contains('hidden')){
      h.tabIndex=-1;h.focus({preventScroll:true});
    }
+   if(savedBoardScroll!==null)panel.scrollTop=savedBoardScroll;
  }
  new MutationObserver(decorate).observe(panel,{childList:true});
  decorate();

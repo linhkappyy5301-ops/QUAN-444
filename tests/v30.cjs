@@ -36,13 +36,15 @@ const srv=http.createServer((q,r)=>{
   const giaiTan=()=>p.evaluate(()=>{QCompass991.skip();Q14Story.skipIntro();document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu()});
   await giaiTan();let truoc=await vi();
   await p.locator('#jobsTitle444').click();await ban();
-  assert.deepEqual(await p.locator('#jobsDesk444 .mission60').evaluateAll(a=>a.map(b=>b.dataset.kind87)),['fish','quan','ship','photo','mine']);
+  assert.deepEqual(await p.locator('#jobsDesk444 .mission60').evaluateAll(a=>a.map(b=>b.dataset.kind87)),['fish','quan','ship','mine']);
+  // 15.0.5: Săn ảnh đã bỏ theo Duy; lối cũ không được mở.
+  assert.equal(await p.locator('#jobTitle444photo').count(),0);
   // Chưa có xe thì nói rõ cần gì và chỉ chỗ mua, không đứng im.
   await p.locator('#jobTitle444ship').click();await p.locator('#deliveryNeedBike1460 [data-bike-garage1460]').waitFor({state:'visible'});
   await p.locator('#deliveryNeedBike1460 [data-bike-back1460]').click();await ban();
   assert.deepEqual(await vi(),truoc);
   assert.equal(await p.evaluate(()=>{LD.coins+=QBike99.price();return QBike99.buy(QBike99.price())}),'ok');truoc=await vi();
-  for(const [job,man] of [['fish','#ben444'],['ship','#shipperReview444'],['photo','#photoReview444'],['mine','#pumpReview444']]){
+  for(const [job,man] of [['fish','#ben444'],['ship','#shipperReview444'],['mine','#pumpReview444']]){
    await p.locator('#jobTitle444'+job).click();
    await p.locator(man).waitFor({state:'visible',timeout:30000});await p.waitForTimeout(700);
    await p.keyboard.press('Escape');

@@ -101,7 +101,9 @@
   // The compact result owns its responsive layout and detail disclosure.
   // Do not paginate or shrink it a second time (old text was unreadable on phones).
   if((root===panel&&root.querySelector(':scope>.receipt444V8'))||root.closest('.report143'))return;
-  if(root===panel&&root.classList.contains('ldBoard')&&!root.classList.contains('aux60')&&!over(root))return;
+  // The dossier list already owns its scrolling layout. Shrinking the cards after a new
+  // deal caused a conspicuous second reflow (and reset the user's scroll position).
+  if(root===panel&&root.classList.contains('ldBoard')&&!root.classList.contains('aux60'))return;
   const elems=children(root).filter(n=>n.clientHeight&&!n.matches('script,style'));
   const direct=elems.filter(n=>!n.matches('button,h2,.dialogtag,.actions75,.turn791'));
   let host,limit=Infinity,items,where,lead;

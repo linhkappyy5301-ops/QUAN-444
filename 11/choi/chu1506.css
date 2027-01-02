@@ -1,0 +1,141 @@
+/* Chu De for headlines, Chu Hem for the labels a player reads or taps.
+   Aliases in v10-ui.css already point at the two local 1477 files.
+   Put only type and text-fit rules in this layer. Older page-specific
+   font shorthands are !important and also set sizes and line heights. */
+@layer chu1506 {
+ :root {
+  --chu-doc:BangDo444,sans-serif;
+  --chu-de:ButDe444,BangDo444,sans-serif;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+ }
+ :where(button,button :is(b,strong,small,em,i,span,bdi),[role=button],select,option,
+        input,textarea,kbd,.ldStats,.ldStats>b,.ldWallet b,.ldWallet small,
+        #u4name,#u4goal,.ldRewards,.keyHint59) {
+  font-family:var(--chu-doc)!important;
+  font-synthesis:none!important;
+ }
+ :where(h1,h2,h3,[role=heading],.mission60 .name60,.jobsMast444 h2,
+        #panelTitle57,#forgeTitle16,.farmHop>strong,#farmSpecies444 header b) {
+  font-family:var(--chu-de)!important;
+  font-synthesis:none!important;
+ }
+ :where(h1,h2,h3) :where(em,strong,b,span):not(:where(button *,small)) {
+  font-family:inherit!important;
+ }
+ /* Chữ Hẻm has tall Vietnamese accents. Keep the ink visible even if
+    the labels are on one line. Preserve independently scrolling lists. */
+ #missions82 .caption82 p {
+  line-height:1.42!important;overflow:visible!important;
+ }
+ .ldProfile .ldStats>b, #life72 .dock92 [data-life=dan144] small {
+  line-height:1.45!important;padding-block:2px!important;
+  margin-block:-2px!important;
+ }
+ #life72 .quick997 button{
+  box-sizing:border-box!important;min-inline-size:0!important;
+  white-space:normal!important;text-wrap:balance!important;
+  line-height:1.25!important;letter-spacing:0!important;
+ }
+ #u4stat #u4name,#u4quest #u4goal {
+  padding-block:3px!important;margin-block:-3px!important;box-sizing:content-box!important;
+ }
+ #jobsDesk444 .mission60 .name60 {
+  white-space:normal!important;text-wrap:balance!important;line-height:1.24!important;
+ }
+ @media (max-width:720px) and (orientation:landscape) {
+  #life72 .quick997 button{padding-inline:4px!important}
+  #life72 .quick997 [data-life=guide92] .chonThu1436{display:none!important}
+ }
+ /* The inventory count stays over the picture, off the item name. */
+ @media (orientation:landscape) and (max-height:480px) {
+  #quan1500 footer>button {
+   grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)!important;
+   gap:3px!important;align-items:center!important;padding:4px!important;
+  }
+  #quan1500 footer>button>canvas {width:min(58px,100%)!important}
+  #quan1500 footer>button>b {
+   min-width:0!important;max-width:100%!important;white-space:normal!important;
+   text-wrap:balance!important;line-height:1.24!important;
+   font-size:clamp(12px,1.9vw,14px)!important;
+  }
+  #quan1500 footer>button>span {right:auto!important;left:2px!important;top:1px!important}
+ }
+}
+@layer chu1506 {
+ #dialog .receipt444V8 .rewardUseCopy444>:is(b,span),
+ #dialog #next30 small {
+  line-height:1.36!important;white-space:normal!important;
+  text-wrap:balance!important;overflow:visible!important;
+ }
+ /* A character's caption and the outfit names must fit *above* the
+    fixed footer, including at 568 x 320 in landscape. */
+ @media (orientation:landscape) and (max-height:480px) {
+  #skin444 .skinWho444 button[data-who]{
+   container-type:inline-size;gap:1px!important;min-width:0!important;
+  }
+  #skin444 .skinWho444 button[data-who]>span {
+   font-size:clamp(10px,16cqi,12px)!important;
+   line-height:1.22!important;letter-spacing:0!important;
+   white-space:nowrap!important;
+  }
+  #skin444 .skinWho444 button[data-who]>img{
+   width:23px!important;height:23px!important;object-fit:contain!important;
+  }
+  #skin444 .skinChoices444{
+   align-items:stretch!important;min-height:0!important;
+   padding-block:7px 4px!important;
+  }
+  #skin444 .skinChoices444 button[data-skin]{
+   height:auto!important;max-height:100%!important;
+  }
+  #skin444 .skinChoices444 button[data-skin][aria-pressed=true] {
+   transform:translateY(-4px)!important;
+  }
+  #skin444 .skinChoices444 button[data-skin] .anh1478{
+   height:calc(100% - 37px)!important;
+  }
+  #skin444 .skinChoices444 button[data-skin]>span {
+   line-height:1.14!important;
+  }
+  #quan1500 .q15bang>div {position:static!important}
+ }
+ @media (orientation:landscape) and (max-height:400px){
+  #quan1500 .q15bang{padding:7px 10px!important}
+  #quan1500 .q15bang h3{font-size:19px!important;margin-bottom:3px!important}
+  #quan1500 .q15bang p{font-size:14px!important;margin-bottom:4px!important}
+  #quan1500 .q15bang ul{gap:3px!important;margin-bottom:5px!important}
+  #quan1500 .q15bang li{padding:2px 5px!important}
+  #quan1500 .q15bang li b{font-size:14px!important}
+  #quan1500 .q15bang li span{font-size:12px!important}
+  #quan1500 .q15bang :is(.q15chinh,.q15phu){min-height:44px!important}
+ }
+}
+
+/* 15.0.7: tap feedback must not move the root or trigger scroll anchoring.
+   Keep illustrated scenery, character idle and particles alive. */
+html,body,#app,#viewport,#overlay,#titleScreen,#dialog,dialog[open]{overflow-anchor:none}
+html body button,html body [role=button]{touch-action:manipulation}
+
+@layer chu1506 {
+ #dialog.ldBoard.ldModal:not(.aux60,.hidden):has(>.risk68) {overflow-y:auto!important;overscroll-behavior:contain;scrollbar-gutter:stable;height:var(--board-1507-h,auto)!important}
+ /* Both risk descriptions occupy the same baseline; no collapse at tier zero. */
+ #dialog.ldBoard:not(.aux60) #stake68 span {display:block!important}
+ #dialog.ldBoard:not(.aux60) #stake68 {min-block-size:2.7em;align-content:center}
+ @media(max-width:355px) and (orientation:portrait) {
+  #dialog.ldBoard.ldModal:not(.aux60,.hidden):has(>.risk68){height:96dvh!important;max-height:96dvh!important}
+  #dialog.ldBoard:not(.aux60) #stake68 {min-block-size:3.5em}
+ }
+}
+@layer chu1506 {
+ @media(orientation:landscape) and (max-height:500px) {
+  #dialog.ldBoard.ldModal:not(.aux60,.hidden):has(>.risk68){height:96dvh!important;max-height:96dvh!important}
+  #dialog.ldBoard:not(.aux60) .ldContractGrid .mission60 .ldRewards {min-block-size:2.32em;align-items:center}
+ }
+}
+
+@layer chu1506 {
+ @media(min-width:1000px) {
+  #dialog.ldBoard:not(.aux60) .ldContractGrid .mission60:is(.rankA,.rankS) .ldRewards {min-block-size:2.3em;align-items:center}
+ }
+}

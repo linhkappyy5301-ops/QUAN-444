@@ -43,7 +43,7 @@ const validTrial=/^[a-z0-9-]{1,48}$/i.test(routeParams.get('trial')||'');
 let volatile=routeParams.has('fresh')||window.top!==window||routeParams.has('trial')&&!validTrial;
 let trial=!volatile&&validTrial?routeParams.get('trial'):'';
 try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin){if(ref.searchParams.has('fresh')||ref.searchParams.has('trial')&&!/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))volatile=true;else if(!trial&&/^[a-z0-9-]{1,48}$/i.test(ref.searchParams.get('trial')||''))trial=ref.searchParams.get('trial')}}}catch{}
-const island=()=>new URL('../index.html?v=1503'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
+const island=()=>new URL('../index.html?v=1506'+(volatile?'&fresh=1':trial?'&trial='+encodeURIComponent(trial):''),location.href);
 const back=()=>location.assign(island().href);
 function blocked(message){
  const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
@@ -112,7 +112,7 @@ function table1503(deck,arena){
  const rest=unique.filter(id=>id!==hero);
  const hand=[rest[1]||rest[0]||hero,rest[0]||hero,hero];
  const rival=({duy:'ret',linh:'guong',dung:'bat'})[arena.bo];
- const art=(id,cls)=>IM(hinhCon(id),cls+(id==='foe-vo'?' turn1503':''));
+ const art=(id,cls)=>IM(hinhCon(id),cls);
  const plate=side=>IM('khung/a-o-'+side+'.webp','socket1503');
  const jar=(id,side)=>`<div class="jar1503 ${side}" style="--fluid:${MA[THE[id].he]}">
   ${plate(side==='near1503'?'sang':'dich')}
@@ -188,8 +188,9 @@ function hopMon(id){const s=kho.doc(),k=kho.kiem(id,s),ma=T.maMoi('rua'),d=id[0]
 const DICH={mau:'#854638b8',sat:'#9b7742b8',tinh:'#427a87b8',anh:'#668251b8'};
 const ongTinh=()=>`<div class="mieng">${IM('khung/a-o.webp')}${IM('khung/a-o-sang.webp','s xanh')}${IM('khung/a-o-dich.webp','s do')}</div><div class="binh">${IM('khung/be-day.webp','day')}<div class="dichl"></div><div class="mang"></div>${IM('khung/be-kinh.webp','kinh')}${IM('khung/be-nap.webp','nap mo_')}${IM('khung/be-nap-kep.webp','nap kep')}</div>`;
 const lop=(id,c)=>{const t=THE[id],b=T.bac(id,c);return b?'bac'+b:c/t.u<.5?'bac0 g0':'bac0 g1'};
-const nativeFoe444={'foe-vo':'assets/q444/foe-vo.png','foe-mai':'assets/q444/foe-mai.png','foe-kim':'assets/q444/foe-kim.png','foe-nhieu':'assets/q444/foe-nhieu.png','banh-mi-rang':'assets/saigon444/monsters/banh-mi-rang.webp','com-suon-quy':'assets/saigon444/monsters/com-suon-quy.webp','cua-kim-sat':'assets/saigon444/monsters/cua-kim-sat.webp','ma-ao-mua':'assets/saigon444/monsters/ma-ao-mua.webp','ma-lon':'assets/saigon444/monsters/ma-lon.webp','xe-may-quy':'assets/saigon444/monsters/xe-may-quy.webp','ho-kim-giay':'assets/tape/monsters/ho-kim-giay.webp','tay-troi':'assets/tape/monsters/tay-troi.webp'};
-const hinhCon=id=>nativeFoe444[id]?'../choi/'+nativeFoe444[id]:id[0]==='*'?'nguoi/'+FORM[id.slice(1)]+'-idle.webp':approvedExplorerArt1462[id]?approvedExplorerArt1462[id]:id==='nv-duy'?'nguoi/quai-idle.webp':'the/'+THE[id].hinh+'.webp';
+// Cùng một mẫu cắt với lá bài, từ bình ở sảnh đến lúc ra đời.
+// Bộ ảnh săn cũ có cùng mã loài nhưng khác hẳn tạo hình (nhất là Vồ Mái Tôn).
+const hinhCon=id=>id[0]==='*'?'nguoi/'+FORM[id.slice(1)]+'-idle.webp':approvedExplorerArt1462[id]?approvedExplorerArt1462[id]:id==='nv-duy'?'nguoi/quai-idle.webp':'the/'+THE[id].hinh+'.webp';
 /* chỗ đứng trên sân, theo % của khung cảnh: b1 = địch, b0 = mình; [x,y chân,% bề ngang] */
 const CHO_N={b0:[[42.0,47.2,6.9],[34.1,56.2,7.2],[25.4,66.6,7.7]],b1:[[58.0,47.2,6.9],[65.9,56.2,7.2],[74.6,66.6,7.7]],s0:[[43.6,48.5,8.6],[36.6,57.1,9.0],[28.4,67.1,9.6],[39.1,73.8,9.9]],s1:[[56.4,48.5,8.6],[63.4,57.1,9.0],[71.6,67.1,9.6],[60.9,73.8,9.9]],n0:[8.9,67.1,26.5],n1:[91.1,67.1,23.5],den:[[24.5,23.6],[40.0,15.7],[60.0,15.7],[75.5,23.6]]};
 const CHO_D={b0:[[33.0,40.8,17.0],[15.2,51.6,17.9],[33.0,66.3,19.1]],b1:[[67.0,40.8,17.0],[84.8,51.6,17.9],[67.0,66.3,19.1]],s0:[[35.2,42.7,20.5],[18.5,52.8,21.5],[37.2,66.7,22.9],[13.2,64.0,22.6]],s1:[[64.8,42.7,20.5],[81.5,52.8,21.5],[62.8,66.7,22.9],[86.8,64.0,22.6]],n0:[14.4,22.8,10.6],n1:[85.6,22.8,9.6],den:[[4.5,32.7],[31.9,24.8],[68.1,24.8],[95.5,32.7]]};
@@ -198,7 +199,7 @@ const pip=(t,c,k)=>Array.from({length:t.u+2},(_,i)=>`<i class="${i<c?'d':i<k?'k'
 // ── Sạp Đồ Nghề: thử trước trên bàn, thích mới mua
 let quay='ban',thuDo=null,maMua='';
 function manSap(){const s=kho.doc();thuDo??={...s.deo};const id=thuDo[quay],m=DO[quay].mon[id],co=kho.coDo(quay,id,s),dang=s.deo[quay]===id,cu=Do;Do=thuDo;
- const con=(b,i,id,c)=>{const [x,y,w]=CHO_N['b'+b][i];return `<div class="o o${b} co" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1/1.4;--dich:${DICH[b?'anh':'mau']}">${ongTinh().replace('<div class="mang"></div>',`<div class="v ${lop(id,c)}" data-thu="${id}">${IM('the/'+id+'.webp','q')}</div>`)}</div>`};
+ const con=(b,i,id,c)=>{const [x,y,w]=CHO_N['b'+b][i];return `<div class="o o${b} co" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:1/1.4;--dich:${DICH[b?'anh':'mau']}">${ongTinh().replace('<div class="mang"></div>',`<div class="v ${lop(id,c)}" data-thu="${id}">${IM(hinhCon(id),'q')}</div>`)}</div>`};
  const h=`<main class="man workshop1462">${dauMan('Sạp Đồ Nghề',`<span class="xu">Ví · ${money(s.xu)}</span>`)}<section class="ledgerIntro1462"><small>XƯỞNG SẮT · PHỤ KIỆN</small><p>Thử thay vật liệu trên bàn trước khi mua.</p></section><div class="xemthu" style="background-image:${nenCua(BAN[0],'ngang',thuDo)}">${con(1,0,'loa81',2)+con(1,1,'cot',1)+con(1,2,'bat',3)+con(0,0,'ret',2)+con(0,1,'boss',4)+con(0,2,'pounce',1)}<img class="lg" src="${U('khung/lung-'+thuDo.lung+'.webp')}" alt="">${['ret','ma-ao-mua','cua-kim-sat'].map((i,n)=>`<div class="la1" style="transform:translateX(${-155+n*105}%) rotate(${(n-1)*6}deg)">${the(i)}</div>`).join('')}</div>
  <h3 class="ledgerSection1462"><small>01</small>Chi tiết bàn</h3><div class="loc">${Object.entries(DO).map(([k,v])=>`<button data-quay="${k}" class="${k===quay?'c':''}">${v.ten}</button>`).join('')}</div>
  <h3 class="ledgerSection1462"><small>02</small>Chọn vật liệu</h3><div class="mon itemShelf1462">${Object.entries(DO[quay].mon).map(([k,v])=>`<button data-thumon="${k}" class="${k===id?'c':''}" aria-pressed="${k===id}">${quay==='phep'?'<i class="sampleInk1462 '+k+'"></i>':IM(quay==='ban'?'ban/san-'+k+'-ngang.webp':quay==='nen'?'ban/nen-'+(k==='theo'?BAN[0].nen:k)+'-ngang.webp':quay==='lung'?'khung/lung-'+k+'.webp':khung('sat',k),'sampleThumb1462')}<span>${v[0]}<small>${s.deo[quay]===k?'Đang dùng':kho.coDo(quay,k,s)?'Đã có':money(v[1])}</small></span></button>`).join('')}</div>
@@ -267,21 +268,28 @@ const buocHoc=()=>{if(tr?.hoc==null)return null;while(HOC[tr.hoc]&&!H.some(HOC[t
 function chiHoc(){$('.chi')?.remove();const b=tr?.hoc!=null&&!ban&&S.den===0&&S.xong==null&&buocHoc(),e=b&&$(b.den());
  const panel=$('.dau .chu:not(.duoi2)');
  if(panel&&!KC.n){
-  panel.classList.add('tactical1462');const ph=panel.getBoundingClientRect().height,topSafe=$('.hud.b0').getBoundingClientRect().bottom+45,foot=$('.het').getBoundingClientRect().top-6;
+  panel.classList.add('tactical1462');
+  const topSafe=$('.hud.b0').getBoundingClientRect().bottom+45,foot=$('.het').getBoundingClientRect().top-8;
+  panel.style.setProperty('--panelHeight1506',Math.max(92,foot-topSafe)+'px');
+  const ph=panel.getBoundingClientRect().height;
   const target=e?e.getBoundingClientRect():null,slots=$$('.o', $('#c')).map(q=>q.getBoundingClientRect()),w=panel.getBoundingClientRect().width,L=(innerWidth-w)/2,R=L+w;
   const hits=(r,y)=>r?Math.max(0,Math.min(R,r.right)-Math.max(L,r.left))*Math.max(0,Math.min(y+ph,r.bottom)-Math.max(y,r.top)):0;
   const maxY=Math.max(topSafe,foot-ph);const candidates=[innerHeight*.425,innerHeight*.175,innerHeight*.70,innerHeight*.54,topSafe,maxY].map(y=>Math.max(topSafe,Math.min(maxY,y)));
   const score=y=>(target?hits(target,y)*22:0)+slots.reduce((sum,r)=>sum+hits(r,y),0)*.8+Math.abs(y-innerHeight*.425)*.18;
-  candidates.sort((a,b)=>score(a)-score(b));panel.style.setProperty('--panelY1462',Math.round(candidates[0])+'px');
+  candidates.sort((a,b)=>score(a)-score(b));const y=Math.round(candidates[0]);
+  panel.style.setProperty('--panelY1462',y+'px');
+  $('.dau').style.setProperty('--feedbackY1506',Math.round(y-topSafe>foot-y-ph?y-37:y+ph+4)+'px');
  }
- if(!e)return;const r=e.getBoundingClientRect(),n=document.createElement('div');n.className='chi';n.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;width:${Math.max(56,r.width*1.12)}px;height:${Math.max(56,r.height*1.08)}px`;n.innerHTML='<i></i>';$('.dau').append(n)}
+ if(!e)return;
+ const cue=e.matches('.nth0')&&e.querySelector('.hoat');
+ const r=(cue||e).getBoundingClientRect(),n=document.createElement('div');n.className='chi';n.style.cssText=`left:${r.x+r.width/2}px;top:${r.y+r.height/2}px;width:${Math.max(56,r.width*1.12)}px;height:${Math.max(56,r.height*1.08)}px`;n.innerHTML='<i></i>';$('.dau').append(n)}
 function xongHoc(){ban=true;const idBan=hocKe||'ca-phe';hocKe=null;kho.sua(s=>{s.hoc=1;s.nhac2=9});AM.keu('thang');const h=hop('<h3 style="font-size:40px;color:#d7ff7a">Bạn làm được rồi!</h3><p>Bạn đã biết nuôi, ghép quái và tung chiêu!<br>Thử các cặp quái khác trong trận thật!</p><div class="doi"><button class="nut" id="ve">Về</button><button class="nut chinh" id="that">Đấu trận đầu</button></div>');h.addEventListener('click',e=>{if(e.target===h)e.stopImmediatePropagation()},true);$('#ve',h).onclick=()=>{luot_++;S=null;SAN=null;trangChu()};$('#that',h).onclick=()=>{h.remove();SAN=null;vaoTran(idBan)}}
 function hop(h){const d=document.createElement('div');d.className='hop';d.setAttribute('role','dialog');d.innerHTML=`<div class="tam">${h}</div>`;app.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-dong]')){d.remove();const f=veSau;veSau=null;f?.()}});return d}
 // gợi ý phối hợp: cùng bộ, cùng màu, quà của nó đúng thứ con này cần
 const CAN={chan:['do_','lu'],vo:['lu','xa'],xa:['chan','lu'],lu:['do_','vo'],do_:['chan','xa']};
 const hopVoi=t=>Object.values(THE).filter(x=>x.loai==='di'&&x.id!==t.id&&!x.don&&CAN[t.vai].includes(x.vai)).sort((a,b)=>(b.he===t.he)-(a.he===t.he)||a.phi-b.phi).slice(0,3);
 const xemThe=id=>{const t=THE[id];if(!t)return;const q=kho.doc().quen[id]||0,d=t.loai==='di',n=x=>Math.ceil(x/2);AM.keu('giay');AM.giong(id);const H_=(a,b)=>`<div><small>${a}</small><b>${b}</b></div>`;
- hop(`<div class="hoso he-${t.he}"><div class="to">${the(id)}</div><div class="giayhs"><small>HỒ SƠ ${t.ma}</small><h3>${t.ten}</h3><div class="luoihs">${H_('Loại',LOAI[t.loai])}${H_('Màu bình',HE[t.he].ten)}${H_('Giá thẻ',t.phi+' năng lượng')}${d?H_('Vai trò',VAI[t.vai][0])+H_('Điểm nuôi để lớn',t.u)+H_('Kỹ năng riêng',t.nang.map(k=>NANG[k][0]).join(', ')||'Không'):''}</div>${d?`<table><tr><th></th><th>Nhỏ</th><th>Lớn</th><th>Biến dị</th></tr><tr><td>Công</td><td>${n(t.suc)}</td><td>${t.suc}</td><td>${t.suc+2}</td></tr><tr><td>Máu</td><td>${n(t.ben)}</td><td>${t.ben}</td><td>${t.ben+2}</td></tr></table>`:''}<p>${moTa(t)}</p>${d?`<p><b>Tuyệt chiêu: ${TUYET[t.vai][0]}.</b> ${TUYET[t.vai][2]}</p><p><b>Tặng quái cạnh mình: ${VAI[t.vai][3]}.</b> Thử ghép với:</p><div class="hopvoi">${hopVoi(t).map(x=>`<span class="he-${x.he}">${IM('the/'+x.hinh+'.webp')}<small>${x.ten}</small></span>`).join('')}</div>`:''}${q?`<p><b>Vết khắc:</b> ${q} trận thắng</p>`:''}</div></div><button class="nut" data-dong style="width:100%;margin-top:10px">Đóng</button>`)};
+ hop(`<div class="hoso he-${t.he}"><div class="to">${the(id)}</div><div class="giayhs"><small>HỒ SƠ ${t.ma}</small><h3>${t.ten}</h3><div class="luoihs">${H_('Loại',LOAI[t.loai])}${H_('Màu bình',HE[t.he].ten)}${H_('Giá thẻ',t.phi+' năng lượng')}${d?H_('Vai trò',VAI[t.vai][0])+H_('Điểm nuôi để lớn',t.u)+H_('Kỹ năng riêng',t.nang.map(k=>NANG[k][0]).join(', ')||'Không'):''}</div>${d?`<table><tr><th></th><th>Nhỏ</th><th>Lớn</th><th>Biến dị</th></tr><tr><td>Công</td><td>${n(t.suc)}</td><td>${t.suc}</td><td>${t.suc+2}</td></tr><tr><td>Máu</td><td>${n(t.ben)}</td><td>${t.ben}</td><td>${t.ben+2}</td></tr></table>`:''}<p>${moTa(t)}</p>${d?`<p><b>Tuyệt chiêu: ${TUYET[t.vai][0]}.</b> ${TUYET[t.vai][2]}</p><p><b>Tặng quái cạnh mình: ${VAI[t.vai][3]}.</b> Thử ghép với:</p><div class="hopvoi">${hopVoi(t).map(x=>`<span class="he-${x.he}">${IM(hinhCon(x.id))}<small>${x.ten}</small></span>`).join('')}</div>`:''}${q?`<p><b>Vết khắc:</b> ${q} trận thắng</p>`:''}</div></div><button class="nut" data-dong style="width:100%;margin-top:10px">Đóng</button>`)};
 function hopLoa(){const s=kho.doc(),h=hop(`<h3>Âm thanh</h3><p>Bản xem thử dùng hiệu ứng âm thanh gốc, chưa kèm nhạc.</p><div class="doi"><button class="nut ${s.cai.nhac?'xanh':''}" data-c="nhac">Nhạc: ${s.cai.nhac?'bật':'tắt'}</button><button class="nut ${s.cai.tieng?'xanh':''}" data-c="tieng">Tiếng động: ${s.cai.tieng?'bật':'tắt'}</button></div><button class="nut" data-dong style="width:100%;margin-top:8px">Xong</button>`);
  $$('[data-c]',h).forEach(b=>b.onclick=()=>{const k=b.dataset.c,q=kho.sua(s=>s.cai[k]=s.cai[k]?0:1).cai;AM.cai(q);b.classList.toggle('xanh',!!q[k]);b.textContent=(k==='nhac'?'Nhạc: ':'Tiếng động: ')+(q[k]?'bật':'tắt');AM.keu('tha')})}
 
@@ -319,7 +327,7 @@ function ve(){if(!S||!$('.dau'))return;const D=$('.dau');if(D.scrollTop||D.scrol
  // dây cộng sinh giữa hai bình kề nhau
  $$('.day_').forEach(e=>e.remove());for(const x of san)for(const y of san)if(x.b===y.b&&y.o===x.o+1&&x.o<3&&y.o<3){const L=[...x.ly.filter(l=>l.endsWith(':'+y.u)),...y.ly.filter(l=>l.endsWith(':'+x.u))].map(l=>l.split(':')[0]);if(!L.length)continue;const [ax,ay]=P['b'+x.b][x.o],[bx,by]=P['b'+x.b][y.o],e=document.createElement('button'),dx=(bx-ax)*KC.cw/100,dy=(by-ay)*KC.chh/100;e.className='day_ he-'+x.he;e.dataset.ly=[...new Set(L)].join();e.innerHTML=`<i></i>`;e.setAttribute('aria-label','Quái cạnh nhau: '+[...new Set(L)].map(k=>LY[k]).join('<br>'));e.style.cssText=`left:${(ax+bx)/2}%;top:${(ay+by)/2-1.6}%;width:${Math.hypot(dx,dy)*.5}px;rotate:${Math.atan2(dy,dx)}rad`;$('#c').append(e)}
  for(const b of [0,1]){const B=S.ben[b],n=NGUOI[B.nguoi],d=DANG[B.dang],hi=nguoiHinh(B,b),e=$('.nth'+b),hoa=b===0&&H.some(a=>a.k==='hoa'),xu=b===0&&H.some(a=>a.k==='xuat');e.className=`nth nth${b}${hoa||xu?' san_':''}${B.hoa?' hoa':''}${B.vao&&xong?' vang':''}${b===0&&['hoa','xuat'].includes(chon?.k)?' chon':''}`;e.setAttribute('aria-label',b?'Đối thủ':'Nhà thám hiểm');
-  doi('n'+b,e,`<div class="than">${hi?IM(hi):'<div class="bang_">CHỜ<br>HÌNH<br>DUYỆT</div>'}</div>${hoa?`<span class="hoat">${d.ten}</span>`:xu?`<span class="hoat">Ra tay · ${LUAT.xuat} năng lượng</span>`:''}`);
+  doi('n'+b,e,`<div class="than">${hi?IM(hi):'<div class="bang_">CHỜ<br>HÌNH<br>DUYỆT</div>'}</div>${hoa?`<span class="hoat">${d.ten}</span>`:xu?`<span class="hoat">Ra tay <span>${LUAT.xuat} năng lượng</span></span>`:''}`);
   const od=`<div class="od${B.on<=4?' nguy_':''}" aria-label="Máu bể ${B.on}"><b title="Máu bể">${B.on}</b><div>${Array.from({length:LUAT.on},(_,i)=>`<i class="${i<B.on?'d':''}"></i>`).join('')}</div></div>`,mc=`<div class="mocs he-${n.he}">${B.hoa?`<span>${d.ten}</span>`:`<span>Biến hình</span>${Array.from({length:n.can},(_,i)=>`<i class="${i<B.moc?'d':''}"></i>`).join('')}`}</div>`;
   doi('b'+b,$('.b'+b),`<strong><span class="hudSide444">${b?'ĐỊCH':'BẠN'}</span><small title="${cardEsc444(b?banNay().doi:n.ten)}">${cardEsc444(b?banNay().doi:n.ten)}</small></strong>${od}<div class="hang2">${mc}</div><div class="hang2 hang3"><span class="dichso energyGauge" data-energy="${B.dich}" aria-label="${b?'Địch':'Bạn'} còn ${B.dich} năng lượng">${IM('khung/dien.webp')}<span><small>NĂNG LƯỢNG</small><b>${B.dich}</b></span></span><span class="dichso dh he-${T.heDich(S,b)}">${HE[T.heDich(S,b)].ten}</span>${B.bao?`<button class="baoup" aria-label="Bảo hộ" ${b?'data-bao1':`data-xem="${B.bao}"`}><img src="${U('khung/lung-'+(b?'mat':Do.lung)+'.webp')}" alt=""></button>`:''}</div>`)}
  const c=NGUOI[M.nguoi].chieu,u_=S.buoc==='u',cOk=u_?H.some(x=>x.k==='dich'):H.some(x=>x.k==='chieu'),conLan=S.buoc==='xong'?0:Math.max(0,LUAT.lan[S.buoc]-M.lan);
@@ -408,7 +416,7 @@ const giat=(e,m=1.9)=>chayA(e,[{transform:'none'},{transform:'translateX(7px) ro
 
 // ── sân xổng
 function themCon(x){const [l,t,w]=cho()['s'+x.b][x.o],W=KC.cw*w/100,e=document.createElement('div');e.className=`con con${x.b} bac${x.bac} he-${x.he}${x.con?' con_':''}`;e.dataset.u=x.u;e.dataset.con=x.u;e.dataset.z=Math.round(t);e.style.cssText=`left:${l}%;top:${t}%;width:${W}px;height:${W*.98}px;z-index:${Math.round(t)}`;
- e.innerHTML=`<div class="bongd"></div>${IM(hinhCon(x.id),'q')}<b class="so suc"></b><b class="so ben"></b><span class="tag">${IM('khung/vai-'+x.vai+'.webp')}${tenX(x)}</span><div class="nos"></div><i class="chec">Che</i><span class="hoat">Chiêu!</span>`;$('.san').append(e);x.e=e;capNhat(x);return e}
+ e.innerHTML=`<div class="bongd"></div>${IM(hinhCon(x.id),'q')}<b class="so suc"></b><b class="so ben"></b><span class="tag" title="${cardEsc444(tenX(x))}">${IM('khung/vai-'+x.vai+'.webp')}<span data-full="${cardEsc444(tenX(x))}" aria-label="${cardEsc444(tenX(x))}">${cardEsc444(tenX(x))}</span></span><div class="nos"></div><i class="chec">Che</i><span class="hoat">Chiêu!</span>`;$('.san').append(e);x.e=e;capNhat(x);return e}
 let fightBeat=0, fightLead=null, fightMax=[1,1], fightUlt=null, fightFallen=new Map(), fightNote='';
 const fightHp=()=>[0,1].map(b=>Object.values(SAN||{}).filter(q=>q.b===b&&q.ben>0).reduce((sum,q)=>sum+Math.max(0,q.ben),0));
 function scoreFight(initial=false){
@@ -610,6 +618,7 @@ addEventListener('pointercancel',()=>{clearTimeout(giuL);keo=null;boKeo();if(cho
 app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){back();return}AM.mo();if(daGiu){daGiu=false;return}if(daKeo||e.target.closest('.hop'))return;const t=q=>e.target.closest(`[data-${q}]`),g=q=>t(q)?.dataset[q];
  if($('.dau')){if(t('guide')){
  if(ban||S?.den!==0||tr?.hoc==null||S.xong!=null)return;
+ $('.liveFeedback')?.remove();
  const z=buocHoc();if(!z)return;if(z.den()==='[data-nuoi]'){const a=ung().find(v=>v.k==='nuoi'&&v.o===1);if(a)lamDi(a);return}
  const target=$(z.den());if(target&&target!==t('guide')&&!target.disabled)target.click();return;
  }if(t('toc')){TOC=TOC===1?.55:1;nhanh=SAN?TOC:PREP_SPEED;t('toc').textContent=TOC===1?'×1':'×2';return}if(t('thoat')){const h=hop('<h3>Rời bàn?</h3><p>'+(tr.hoc!=null?'Trận tập mở lại lúc nào cũng được.':'Trận được giữ lại, vào chơi tiếp được.')+'</p><div class="doi"><button class="nut" data-dong>Ở lại</button><button class="nut chinh" id="roi">Rời bàn</button></div><button class="nut" id="loa2" style="width:100%;margin-top:8px">Âm thanh</button>');$('#roi',h).onclick=()=>{hocKe=null;luot_++;S=null;SAN=null;trangChu()};$('#loa2',h).onclick=()=>{h.remove();hopLoa()};return}
@@ -633,6 +642,14 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-tbc-return]')){back(
 addEventListener('contextmenu',e=>{const l=e.target.closest('[data-id]');e.preventDefault();if(l&&!$('.hop')){clearTimeout(giuL);keo=null;xemThe(l.dataset.id)}});
 addEventListener('keydown',e=>{AM.mo();const h=$('.hop');if(h){if(e.key==='Escape')h.querySelector('[data-dong]')?.click();else if(e.key==='Enter')$('#vongtiep',h)?.click();return}if(!$('.dau')||!S)return;
  if(e.key==='Escape'){chon=null;xem=null;ve()}else if(e.key==='e'||e.key==='E'){if(!ban&&S.den===0&&S.xong==null)lamDi(SAN?{k:'danh'}:{k:'thoi',giu:[...giu]})}else if(/^[1-8]$/.test(e.key)){const q=S.ben[0].tay[e.key-1];if(q)toi('tay:'+q.u)}else if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('.la')){e.preventDefault();toi(e.target.closest('.la').dataset.cho)}else if(e.key==='Enter'&&chon)dungNgay()});
-let co=0;addEventListener('resize',()=>{clearTimeout(co);co=setTimeout(()=>{if(!$('.dau')||!S)return;if(SAN){SAN=null;$('.san')?.remove()}boTri();ve()},120)});
+let co=0;
+addEventListener('resize',()=>{
+ cancelAnimationFrame(co);
+ co=requestAnimationFrame(()=>{
+  if(!$('.dau')||!S)return;
+  if(SAN){SAN=null;$('.san')?.remove()}
+  boTri();ve();
+ });
+});
 AM.cai(kho.doc().cai);trangChu();globalThis.TBCUI={get S(){return S},get ban(){return ban},get SAN(){return SAN},get giu(){return giu},toi,lamDi,kho,H:()=>H,set nhanh(v){nhanh=v}};
 })();

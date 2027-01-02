@@ -1,0 +1,109 @@
+/* Dụng cụ đi săn. Keep the same glyph and native cutouts as the hand,
+   garden and mine. Wrap long text instead of shrinking a whole panel. */
+@layer qmenu1464 {
+ html body #app #overlay #dialog.ldModal {
+  & #kho1506, & #keo1506 {
+   min-width:0; color:#f0dfb8; font:400 14px/1.48 BangDo444; text-align:left;
+   letter-spacing:normal; overflow-wrap:anywhere;
+  }
+  & #keo1506 {margin:0 0 8px}
+  & #keo1506~button.secondary {
+   display:grid!important;
+   grid-template-columns:clamp(28px,9vw,52px) auto minmax(0,1fr)!important;
+   align-items:center!important;gap:7px!important;text-align:left!important;
+   padding:6px 18px!important;min-height:46px!important;
+   font-size:clamp(14px,3.7vw,17px)!important;line-height:1.45!important;
+   white-space:normal!important;letter-spacing:0!important;
+   & img,& #kit1506 {width:100%;height:34px;display:grid;place-items:center;object-fit:contain}
+   & #kit1506 {height:34px;object-fit:contain;filter:drop-shadow(0 2px 2px #120a04)}
+   & span:last-of-type {
+    color:#c7e791!important;text-align:right!important;
+    font-size:clamp(13px,3.55vw,16px)!important;text-wrap:balance;
+   }
+  }
+  @media(orientation:landscape) and (max-height:500px) {
+   & #keo1506~button.secondary {margin-block:1px!important;padding:3px 19px!important;min-height:44px!important}
+  }
+  & #keo1506~button.secondary.keyAnchor59 {padding-inline-end:27px!important}
+  & #kho1506 {
+   --side:clamp(54px,17vw,84px);
+   display:grid;gap:8px;max-height:calc(100dvh - 164px);
+   margin:2px 0 8px;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;
+   & * {min-width:0;box-sizing:border-box}
+   & .tui1506 {display:flex;flex-direction:column;justify-content:center;gap:6px}
+   & .cap1506 {
+    display:grid;grid-template-columns:var(--side) 1fr;align-items:center;
+    border:1px solid #986637;box-shadow:inset 0 0 0 2px #201006;
+    background:linear-gradient(90deg,#20130666,#160e08ed 35%),url(assets/lab-workshop444.webp) center/cover;
+    color:#f2e4c6;padding:9px 10px 9px 0;
+   }
+   & #thuoc1506 {display:grid;place-items:center;color:#ffad70;filter:drop-shadow(0 2px 2px #120a04)}
+   & #thuoc1506 img {display:block;width:100%;height:clamp(48px,14vw,76px);object-fit:contain}
+   & .ten1506 {color:#ffe4a2;font-size:17px;line-height:1.48}
+   & .ten1506 span {display:inline-block;color:#fff3d9}
+   & .cach1506 {color:#e4d6b6; padding:0 4px}
+   & .cu1506 {color:#d4bea2;padding:0 4px;font-size:12px}
+   & .ke1506 {display:grid;gap:5px}
+   & article {
+    display:grid;align-items:center;grid-template-columns:var(--side) 1fr auto;gap:6px;
+    padding:7px 9px 7px 2px; min-height:70px;
+    background:linear-gradient(105deg,#302719,#171510 40%,#130e0ac9);
+    border:1px solid #694929;border-left:3px solid #936039;
+   }
+   & article>div:nth-child(2) {text-wrap:balance}
+   & article[data-packed=true] {
+    border-color:#648046;border-left-color:#bfe57a;
+    background:linear-gradient(105deg,#303f22,#191e12 40%,#122116);
+   }
+   & article img {display:block;width:100%;height:55px;object-fit:contain;filter:drop-shadow(0 2px 2px #0c0606)}
+   & article[data-packed] img {height:38px}
+   & .nhan1506 {color:#edc286;text-align:center;font-size:12px;line-height:1.5;white-space:nowrap}
+   & [data-packed=true] .nhan1506 {color:var(--tg-dich)}
+   & .nguon1506 {color:#e9b879;font-size:13px}
+   & button {
+    width:74px!important;min-height:44px!important;margin:0!important;padding:6px 8px!important;
+    border:1px solid transparent!important;box-shadow:none!important;clip-path:none!important;
+    border-image:var(--tg-xanh) 0 34 fill/0 9px stretch!important;border-radius:0!important;
+    font:400 15px/1.32 BangDo444!important;color:#fff3d1!important;white-space:normal!important;
+    text-shadow:0 1px #120b04!important;letter-spacing:0!important;background:none!important;
+    outline-offset:-5px!important;
+   }
+   & [data-packed=true] button {border-image:var(--tg-ve) 0 16 fill/0 8px stretch!important}
+  }
+  @media(min-width:640px) {
+   & #kho1506 {
+    grid-template-columns:minmax(0,.89fr) minmax(0,1.35fr);gap:12px;
+    & .cap1506 {flex:1;grid-template-columns:1fr;justify-items:center;align-content:center;
+     text-align:center;gap:10px;padding:14px;background-image:linear-gradient(#160e0840,#160e08e6 55%),url(assets/lab-workshop444.webp)}
+    & #thuoc1506 {width:100%}
+    & .ke1506 {gap:8px}
+    & article {min-height:86px;padding-right:12px}
+    & article[data-packed] img {height:52px}
+   }
+  }
+  @media(max-height:500px) {
+   & #kho1506 {
+    --side:59px;
+    max-height:calc(100dvh - 148px);
+    & .cap1506 {display:flex;text-align:left;gap:6px;padding:8px}
+    & #thuoc1506 {width:54px;flex:none}
+    & article {min-height:56px;padding-block:5px}
+    & article img {height:44px}
+    & article[data-packed] img {height:30px}
+    & .ke1506 {gap:4px}
+   }
+  }
+  @media(max-width:355px) {
+   & #kho1506 {
+    & .tui1506 {gap:4px}
+    & .cap1506 {padding-block:6px}
+    & .ten1506 {font-size:16px}
+    & article {padding:5px 5px 5px 2px;gap:4px;min-height:64px}
+    & button {width:60px!important}
+   }
+  }
+ }
+ @media(prefers-reduced-motion:no-preference) {
+  body:not(.ui57-still) #kho1506 article[data-packed=true] img {animation:cua1479 .22s ease-out backwards}
+ }
+}

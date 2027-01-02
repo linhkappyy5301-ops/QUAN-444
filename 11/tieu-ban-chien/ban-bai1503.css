@@ -75,16 +75,11 @@
 .far1503 .sample1503{scale:-1 1}
 .lid1503{position:absolute;width:100%;left:0;top:-12%}
 .fan1503{position:absolute;inset:0;z-index:3}
-.leaf1503{position:absolute;left:7.5%;width:19%;bottom:7%;transform:rotate(-18deg);transform-origin:50% 84%;filter:drop-shadow(1px 2px 1px #110c08aa)}
-.leaf1503:nth-child(2){left:16%;bottom:10%;transform:rotate(-4deg)}
-.leaf1503:last-child{left:25%;bottom:7%;transform:rotate(11deg)}
-#app .fan1503 .leaf1503 .the{width:100%}
-#app .fan1503 .leaf1503 .the .so{width:25%!important;font-size:18cqw!important;line-height:1.1}
-#app .fan1503 .leaf1503 :is(.suc,.phi){left:0}
-#app .fan1503 .leaf1503 :is(.ben,.utg){right:0}
-#app .fan1503 .leaf1503 .the .ten[data-full]{color:#22150b!important;text-shadow:none!important}
+.leaf1503{position:absolute;left:1.75%;width:15.8%;bottom:8%;transform:rotate(-4deg);transform-origin:50% 84%}
+.leaf1503:nth-child(2){left:17.65%;bottom:11%;transform:none}
+.leaf1503:last-child{left:33.55%;bottom:8%;transform:rotate(4deg)}
+#app .fan1503 .leaf1503 .the{width:100%;box-shadow:1px 2px 2px #110c0899}
 .actor1503{width:100%;height:100%;object-fit:contain}
-.turn1503{scale:-1 1}
 .live1503{position:absolute;z-index:5;width:27%;height:44%;left:47%;bottom:15%;opacity:0;transform-origin:50% 80%;filter:drop-shadow(0 1cqw 1cqw #0b0805)}
 .flare1503,.impact1503{position:absolute;z-index:4;left:40%;bottom:0;width:41%;aspect-ratio:1;opacity:0;background:radial-gradient(closest-side,#fffcd2 3%,var(--tone) 27%,transparent 94%)}
 .impact1503{z-index:6;left:68%;bottom:25%;width:24%;background:#fff8bb;clip-path:polygon(50% 2%,55% 37%,85% 12%,64% 45%,100% 50%,62% 57%,88% 87%,56% 64%,45% 99%,41% 62%,5% 80%,35% 51%,0 38%,39% 41%,20% 7%,47% 35%)}
@@ -103,12 +98,12 @@
  .motes1503{animation:dust1503 3.6s ease-in-out infinite}
 }
 @keyframes deal1503 {
- 0%,15%,100%{transform:rotate(11deg);opacity:1}
+ 0%,15%,100%{transform:rotate(4deg);opacity:1}
  22%{transform:translate(6%,-18%) rotate(3deg) scale(1.07)}
  31%{transform:translate(132%,-26%) rotate(-4deg) scale(.84);opacity:1}
  37%{transform:translate(132%,-43%) scale(.1);opacity:0}
  38%,72%{transform:translate(-35%,32%) rotate(-13deg) scale(.85);opacity:0}
- 84%{transform:translateY(-3%) rotate(12deg);opacity:1}
+ 84%{transform:translateY(-3%) rotate(8deg);opacity:1}
 }
 @keyframes swim1503{from{transform:translateY(4%) rotate(-3deg)}to{transform:translateY(-6%) rotate(3deg)}}
 @keyframes bubbles1503{0%{opacity:0}18%,70%{opacity:.85}100%{opacity:0;transform:translate(.8cqw,-7cqw)}}
@@ -138,3 +133,116 @@
  #app>.dau:not(.xong) #c .o.co .mieng:before{animation:charge1503 2.8s ease-in-out infinite alternate}
 }
 @keyframes charge1503{from{opacity:.38;transform:scale(.88)}to{opacity:.74;transform:scale(1.06)}}
+
+/* 15.0.6 · Chữ Đề cho đề mục. Chừa khoảng cho dấu tiếng Việt,
+   số hai chữ số và số dư chính xác, kể cả trên máy hẹp. */
+#app .the .ten[data-full]{
+ left:3%;right:3%;color:#1e1008!important;text-shadow:none!important;
+ background:#f2dcae;border-block:1px solid #4d3520;border-radius:1px
+}
+#app .the .ten[data-full][data-wrap],#app>.dau .la .the .ten[data-full][data-wrap]{
+ white-space:normal!important;text-wrap:balance!important;height:2.65em!important;
+ line-height:1.12!important;padding:0!important
+}
+#app .the:has(.ten[data-wrap]) .t{height:57%}
+#app>.dau .duoi_:empty,#app>.dau:has(.hocUX.duoi2) .het:disabled{display:none}
+#app>.dau .nth0 .hoat{font-size:clamp(10px,2.9vw,13px);line-height:1.22;padding:3px 4px 4px;text-align:center}
+#app>.dau .nth0 .hoat span{display:block;font-size:.95em}
+@media(min-aspect-ratio:1/1){
+ #app>.dau.xong .nth0 .hoat{top:calc(100% + 3px);bottom:auto}
+}
+@media(max-aspect-ratio:1/1) and (max-width:480px){
+ #app>.dau:has(.tactical1462.hocUX) [data-cho="o:0:1"] .tag{left:26%}
+ #app>.dau:has(.tactical1462.hocUX) [data-cho="o:1:1"] .tag{left:74%}
+}
+#app>.dau .chu.hocUX .lessonButton span{font-size:16px;line-height:1}
+#app>.dau .chu.hocUX .lessonV5>header{line-height:1.6!important}
+#app>.dau .o .tag[data-full],#app>.dau .con .tag{
+ width:106%;max-width:106%;padding-inline:1px;line-height:1.34!important;text-align:center;justify-content:center
+}
+#app>.dau .con .tag [data-full]{font-size:var(--cardFit444,10px);flex:1;min-width:0}
+#app>.dau .con .tag img{margin:0;width:1.1em}
+#app>.dau .chu.hocUX:not(.duoi2){pointer-events:auto}
+#app>.dau .tactical1462.hocUX:not(.duoi2):has(.growthForecast){
+ max-height:var(--panelHeight1506,42dvh)!important;width:min(72vw,272px)!important
+}
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+ #app>.dau .chu.hocUX .lessonV5 .growStats>div{display:flex;align-items:center;justify-content:center;gap:3px}
+}
+#app>.dau .hud strong,#app>.dau .hud strong small,#app>.dau .hud strong .hudSide444{line-height:1.56!important}
+#app>.dau .lanc{gap:6px;line-height:1.35;padding-right:3px;flex-wrap:nowrap}
+#app>.dau .lanc i:first-child{margin-left:3px}
+#app>.dau .lanc i{flex-shrink:0}
+@media(max-aspect-ratio:1/1) and (max-width:355px){
+ #app>.dau .lanc{flex-wrap:wrap;justify-content:center;max-width:65px;gap:4px 7px;padding:0}
+ #app>.dau .lanc i:first-child{margin:0}
+}
+@layer readable444{
+ #app>.dau .ht .buoc i.d{color:#fff2cc!important}
+ #app .the .ten[data-full],#app>.dau .la .the .ten[data-full],#app>.dau .tag,#app>.dau .num,#app .sanL h3 i{
+  font-family:var(--ink444-copy)!important;letter-spacing:0!important
+ }
+ #app .the .ten[data-full][data-tight],#app .con [data-full][data-tight],#app>.dau .la .the .ten[data-full][data-tight],#app>.dau .o .tag[data-full][data-tight]{
+  letter-spacing:-.035em!important
+ }
+ #app>.man.homeCinema444 .homeDeckInfo444>small,#app>.man.homeCinema444 .homeArena444>small,
+ #app>.man.homeCinema444 .homeIdentity444 p,#app>.man.homeCinema444 .homeTraining444,
+ #app>.man.homeCinema444 .homeInfo444 :is(h2,p),#app .ledgerSection1462,
+ #app>.man[data-ledger1462]>.dau2 h2,#app .deckRoster1462 span{
+  line-height:1.38!important;text-wrap:balance
+ }
+ #app>.man.homeCinema444 .homeIdentity444 :is(p,strong){min-width:0;white-space:normal;overflow:visible}
+ #app>.man.homeCinema444 .homeIdentity444 p{max-width:54%}
+ #app>.man.homeCinema444 #arenaNote444{text-wrap:balance;min-width:0}
+ #app>.man.homeCinema444 .homeArena444 select{padding-inline:12px 20px!important;appearance:none;-webkit-appearance:none;grid-area:2/1}
+ #app>.man.homeCinema444 .homeArena444::after{
+  content:"";grid-area:2/1;justify-self:end;align-self:center;margin-right:13px;width:6px;height:6px;
+  border:solid #ffe3aa;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);pointer-events:none
+ }
+ #app>.man[data-ledger1462] .loc{flex-wrap:wrap;overflow:visible}
+ #app>.man[data-ledger1462] .loc button{flex:1 0 auto;line-height:1.35!important;max-width:100%;padding:4px 7px!important}
+ #app>.man[data-ledger1462] .dau2 .xu{white-space:nowrap;font-size:clamp(14px,4vw,18px)}
+ #app>.man .resourceGrid1462>div{min-width:0}
+ #app>.man .resourceGrid1462 b{font-size:clamp(16px,5vw,23px);overflow-wrap:anywhere;line-height:1.35}
+ #app .the .utg{align-items:center}
+ #app .the :is(.suc,.ben,.utg,.phi){font-style:normal}
+ #app .meoL .the .so,#app .canhL .the .so,#app .fan1503 .leaf1503 .the .so{width:25%!important;font-size:17cqw!important;line-height:1.1!important}
+ #app .meoL .the :is(.phi,.suc),#app .canhL .the :is(.phi,.suc),#app .fan1503 .leaf1503 :is(.suc,.phi){left:1%!important}
+ #app .meoL .the :is(.utg,.ben),#app .canhL .the :is(.utg,.ben),#app .fan1503 .leaf1503 :is(.utg,.ben){right:1%!important}
+ #app :is(.meoL,.canhL,.fan1503) .the :is(.phi,.utg){top:2%!important}
+ #app :is(.meoL,.canhL,.fan1503) .the :is(.suc,.ben){bottom:0!important}
+ @media(max-aspect-ratio:1/1){
+  #app>.dau:not(.xong):has(.tactical1462) .liveFeedback{
+   top:var(--feedbackY1506)!important;bottom:auto!important;width:max-content!important;max-width:94vw!important;
+   font-size:11px!important;line-height:1.3!important;padding:5px!important
+  }
+ }
+ @media(max-width:360px){
+  #app>.man.homeCinema444 .homeIdentity444 p{font-size:11px!important}
+  #app>.man.homeCinema444 .homeArena444 select{font-size:14px!important}
+  #app>.man.workshop1462[data-ledger1462]>.dau2 h2{font-size:21px!important}
+ }
+ @media(min-aspect-ratio:1/1) and (max-height:520px){
+  #app>.man.homeCinema444 .homeDeckInfo444>small,#app>.man.homeCinema444 .homeArena444>small{line-height:1.2!important}
+  #app>.man.homeCinema444 .homeIdentity444 p{line-height:1.22!important}
+  #app>.man.homeCinema444 .homeArena444 select{font-size:13px!important}
+  #app>.man.homeCinema444 .stageSig444{font-size:11px!important}
+  #app>.dau .chu.hocUX:not(.duoi2){max-height:calc(100dvh - var(--l)*1.4 - 61px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+  #app>.dau .chu.hocUX .lessonV5 .lessonCopy:has(.growthForecast)>p{display:none}
+  #app>.dau .chu.hocUX .lessonV5 .lessonCopy>b{font-size:14px!important;line-height:1.22!important}
+  #app>.dau .chu.hocUX .lessonV5 .lessonCopy p,#app>.dau .chu.hocUX .lessonV5 .lessonButton{font-size:12px!important;line-height:1.23!important}
+  #app>.dau .chu.hocUX .lessonV5{gap:2px!important;padding:4px!important}
+  #app>.dau .chu.hocUX:not(.duoi2){padding:0!important;border-width:7px!important}
+  #app>.dau .hud strong small{font-size:clamp(11px,1.8vw,14px)!important}
+  #app>.dau .hud .energyGauge b{font-size:22px!important}
+  #app>.dau .chu.hocUX .lessonV5 header{padding:0!important}
+  @media(max-width:680px){
+   #app>.dau .hud{min-width:0!important;width:22vw!important;grid-template-columns:minmax(0,1fr)!important}
+   #app>.dau .hud .od::before,#app>.dau .hud .energyGauge small{font-size:8px!important}
+   #app>.dau .hud .energyGauge{padding:1px 2px!important}
+   #app>.dau .ht .buoc{left:calc(50% - 26px)!important}
+   #app>.dau .ht .buoc i{font-size:10px!important;padding-inline:3px!important}
+  }
+  #app>.dau:not(.xong) .liveFeedback{top:auto!important;bottom:calc(var(--l)*1.4 + 15px + env(safe-area-inset-bottom))!important;font-size:11px!important;min-width:0!important;padding:5px!important}
+ }
+}
